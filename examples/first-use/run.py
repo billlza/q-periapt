@@ -39,11 +39,11 @@ for crate, pin in SDK_PINS.items():
 
 def asset(name, directory):
     url, expected = FILES[name]
-    if directory is not None:
-        data = (directory / name).read_bytes()
-    else:
-        with urlopen(url, timeout=60) as response:
-            data = response.read(4 * 1024 * 1024)
+    limit = 8 * 1024 * 1024
+    with ((directory / name).open("rb") if directory is not None else urlopen(url, timeout=60)) as source:
+        data = source.read(limit + 1)
+    if len(data) > limit:
+        raise ValueError(f"release asset exceeds the supported size: {name}")
     if hashlib.sha256(data).hexdigest() != expected:
         raise ValueError(f"release checksum mismatch for {name}")
     return data

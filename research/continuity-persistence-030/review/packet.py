@@ -79,6 +79,11 @@ def packet(output, rust, android, android_record, npm, qualification):
                 for p in git("ls-tree", "-r", "--name-only", heads["study"], STUDY).decode().splitlines()
                 if not p.endswith(("development-diagnostics.zip", "/packet.py"))
             ]
+            study_files += (
+                git("ls-tree", "-r", "--name-only", heads["study"], "examples/first-use")
+                .decode()
+                .splitlines()
+            )
             study_files += [
                 "artifact/" + s
                 for s in ("python-run.sh", "python-env.sh", "python_bootstrap.py", "evidence_io.py")
@@ -121,8 +126,24 @@ standalone scope and human response form are in
 `snapshot/research/continuity-persistence-030/review/README.md`.
 
 For a public evidence replay, extract the packet into an empty directory.
-Verify the member hashes against MANIFEST.json. With Python 3.12+ and
-z3-solver 4.16.0.0 available, run:
+Check every member before running the enclosed code. Use Python 3.12+ from
+the extracted directory.
+
+```sh
+python3 - <<'VERIFY'
+import hashlib, json
+from pathlib import Path
+manifest = json.loads(Path("MANIFEST.json").read_bytes())
+for name, digest in manifest.items():
+    if hashlib.sha256(Path(name).read_bytes()).hexdigest() != digest:
+        raise SystemExit("Digest mismatch for " + name)
+print("Verified", len(manifest), "members")
+VERIFY
+```
+
+With z3-solver 4.16.0.0 installed in that Python environment, run the
+research checks. The three separately runnable first-use tasks are in
+`snapshot/examples/first-use/README.md`.
 
 ```sh
 python3 snapshot/research/continuity-persistence-030/review/replay.py --paper snapshot
