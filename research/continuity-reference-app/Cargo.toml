@@ -26,10 +26,10 @@ path = "tests/support/credential_recovery_probe.rs"
 axum = { version = "=0.8.9", default-features = false, features = ["http1", "json", "tokio"] }
 base64 = "=0.22.1"
 getrandom = "=0.4.0"
-q-periapt-host-store = { version = "=0.2.0", path = "../../crates/q-periapt-host-store" }
+q-periapt-host-store = { version = "=0.2.1", path = "../../crates/q-periapt-host-store" }
 q-periapt-continuity-identity-candidate = { package = "q-periapt-continuity", version = "=0.2.0", path = "../continuity-identity-candidate" }
-q-periapt-sdk = { version = "=0.2.0", path = "../../crates/q-periapt-sdk" }
-q-periapt-policy = { version = "=0.2.0", path = "../../crates/q-periapt-policy" }
+q-periapt-sdk = { version = "=0.2.1", path = "../../crates/q-periapt-sdk" }
+q-periapt-policy = { version = "=0.2.1", path = "../../crates/q-periapt-policy" }
 redb = "=4.3.0"
 serde = { version = "=1.0.229", features = ["derive"] }
 serde_json = "=1.0.151"
@@ -38,9 +38,9 @@ uuid = { version = "1", features = ["v4", "serde"] }
 webauthn-rs = "=0.5.5"
 
 [dev-dependencies]
-q-periapt-backends = { version = "=0.2.0", path = "../../crates/q-periapt-backends" }
-q-periapt-core = { version = "=0.2.0", path = "../../crates/q-periapt-core" }
-q-periapt-sig = { version = "=0.2.0", path = "../../crates/q-periapt-sig" }
+q-periapt-backends = { version = "=0.2.1", path = "../../crates/q-periapt-backends" }
+q-periapt-core = { version = "=0.2.1", path = "../../crates/q-periapt-core" }
+q-periapt-sig = { version = "=0.2.1", path = "../../crates/q-periapt-sig" }
 zeroize = "=1.9.1"
 webauthn-authenticator-rs = { version = "=0.5.5", default-features = false, features = ["softpasskey"] }
 tower = { version = "0.5", features = ["util"] }

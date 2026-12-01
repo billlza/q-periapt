@@ -1353,7 +1353,7 @@ dependencies = [
 
 [[package]]
 name = "q-periapt-backends"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "fips204",
  "q-periapt-core",
@@ -1419,11 +1419,11 @@ dependencies = [
 
 [[package]]
 name = "q-periapt-core"
-version = "0.2.0"
+version = "0.2.1"
 
 [[package]]
 name = "q-periapt-host-store"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "getrandom 0.4.0",
  "q-periapt-backends",
@@ -1439,21 +1439,21 @@ dependencies = [
 
 [[package]]
 name = "q-periapt-kem"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "q-periapt-core",
 ]
 
 [[package]]
 name = "q-periapt-mlkem-native-sys"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "cc",
 ]
 
 [[package]]
 name = "q-periapt-policy"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "q-periapt-core",
  "q-periapt-sig",
@@ -1464,7 +1464,7 @@ dependencies = [
 
 [[package]]
 name = "q-periapt-sdk"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "chacha20poly1305",
  "getrandom 0.4.0",
@@ -1480,7 +1480,7 @@ dependencies = [
 
 [[package]]
 name = "q-periapt-sig"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "q-periapt-core",
 ]

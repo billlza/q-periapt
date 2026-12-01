@@ -252,7 +252,7 @@ dependencies = [
 
 [[package]]
 name = "q-periapt-backends"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "fips204",
  "q-periapt-core",
@@ -265,7 +265,7 @@ dependencies = [
 
 [[package]]
 name = "q-periapt-core"
-version = "0.2.0"
+version = "0.2.1"
 
 [[package]]
 name = "q-periapt-fuzz"
@@ -279,14 +279,14 @@ dependencies = [
 
 [[package]]
 name = "q-periapt-mlkem-native-sys"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "cc",
 ]
 
 [[package]]
 name = "q-periapt-sig"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "q-periapt-core",
 ]
