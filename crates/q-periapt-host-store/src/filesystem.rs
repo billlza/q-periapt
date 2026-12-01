@@ -554,8 +554,9 @@ fn open_private_leaf_with(
 /// crate's safety argument excludes. It is refused untouched instead. A file
 /// too short to carry the header is left for redb to reject.
 ///
-/// Layout (redb 4.3 file format v3): nine magic bytes, then the god byte at
-/// offset 9 with bit 2 = recovery required and bit 4 = two-phase commit.
+/// The v3 header in redb 4.3 and 5.0 has nine magic bytes followed by the god
+/// byte at offset 9. Its recovery and two-phase masks are 2 and 4. redb 5.0
+/// reserves mask 8 for a multi-process primary slot awaiting publication.
 /// This format check does not establish private-file ownership. In particular,
 /// private-file admission is a separate platform boundary. The already-locked backend
 /// performs the read through the same handle that owns the lifetime lock. Reading
@@ -631,7 +632,7 @@ mod redb_header_tests {
                 }
                 thread::sleep(Duration::from_millis(10));
             }
-            // redb 4.3's Windows range-lock retry waits on its reserved query
+            // redb's Windows range-lock retry waits on its reserved query
             // byte, which the existing whole-file owner also covers. This
             // stock open must not finish or mutate the file while that owner lives.
             thread::sleep(Duration::from_millis(100));
@@ -740,14 +741,27 @@ mod redb_header_tests {
     #[test]
     fn header_inspection_requires_two_phase_commit_for_unclean_files(
     ) -> Result<(), Box<dyn std::error::Error>> {
-        for (flags, accepted) in [(0u8, true), (2, false), (4, true), (6, true)] {
+        for (flags, accepted) in [
+            (0u8, true),
+            (2, false),
+            (4, true),
+            (6, true),
+            (8, false),
+            (10, false),
+            (12, false),
+            (14, false),
+        ] {
             let mut file = tempfile::tempfile()?;
             let header = [0, 0, 0, 0, 0, 0, 0, 0, 0, flags];
             file.write_all(&header)?;
             // The read must use offset 9, independent of the current cursor.
             file.seek(SeekFrom::Start(3))?;
             let backend = FileBackend::new(file);
-            assert_eq!(refuse_unclean_foreign_redb(&backend).is_ok(), accepted);
+            assert_eq!(
+                refuse_unclean_foreign_redb(&backend).is_ok(),
+                accepted,
+                "flags {flags}"
+            );
         }
         let file = tempfile::tempfile()?;
         file.set_len(9)?;
