@@ -24,8 +24,22 @@ fn fault_owner(c: &Case, after: bool) -> (Owners, Arc<AtomicUsize>, Arc<AtomicUs
 }
 #[test]
 fn witness_journal_adoption_sync_faults_reconcile_each_phase_without_changing_pending_bytes() {
+    for inspect_original in [true, false] {
+        exercise_adoption_cuts(inspect_original);
+    }
+}
+
+fn exercise_adoption_cuts(inspect_original: bool) {
+    let observe = |c: &Case| {
+        if inspect_original {
+            c.original_rows()
+        } else {
+            c.read_closed_snapshot(rows)
+        }
+    };
     for adopting in [false, true] {
         let c = Case::new(Some(2));
+        let original = observe(&c);
         if adopting {
             WitnessJournalAdoption::prepare_original(&c.path(), c.key(), c.plan.clone(), || {
                 Ok(180)
@@ -49,6 +63,7 @@ fn witness_journal_adoption_sync_faults_reconcile_each_phase_without_changing_pe
         let barriers = count.load(Ordering::SeqCst);
         assert!((2..=8).contains(&barriers));
         calibration.close();
+        assert_eq!(c.original_rows(), original);
         eprintln!(
             "WITNESS_JOURNAL_CALIBRATION phase={} commit_syncs={barriers} owner_close_syncs={}",
             if adopting { "adopt" } else { "prepare" },
@@ -57,7 +72,7 @@ fn witness_journal_adoption_sync_faults_reconcile_each_phase_without_changing_pe
         for after in [false, true] {
             for cut in 1..=barriers {
                 let c = Case::new(Some(2));
-                let before = c.original_rows();
+                let before = observe(&c);
                 if adopting {
                     WitnessJournalAdoption::prepare_original(
                         &c.path(),
@@ -113,7 +128,7 @@ fn witness_journal_adoption_sync_faults_reconcile_each_phase_without_changing_pe
             }
         }
         eprintln!(
-            "WITNESS_JOURNAL_SYNC phase={} barriers={barriers} faults={}",
+            "WITNESS_JOURNAL_SYNC phase={} inspected={inspect_original} barriers={barriers} faults={}",
             if adopting { "adopt" } else { "prepare" },
             2 * barriers
         );

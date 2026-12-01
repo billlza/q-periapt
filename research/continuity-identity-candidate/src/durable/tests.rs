@@ -477,6 +477,20 @@ struct FaultBackend {
     count: Arc<AtomicUsize>,
     after_sync: bool,
     fail_write: Arc<std::sync::atomic::AtomicBool>,
+    growth: Option<Arc<GrowthSyncs>>,
+}
+
+#[derive(Debug, Default)]
+pub(super) struct GrowthSyncs {
+    pending: std::sync::atomic::AtomicBool,
+    ordinals: std::sync::Mutex<Vec<usize>>,
+}
+
+impl GrowthSyncs {
+    pub(super) fn commit_barriers(&self, total: usize) -> Vec<usize> {
+        let growth = self.ordinals.lock().expect("measurement lock");
+        (1..=total).filter(|cut| !growth.contains(cut)).collect()
+    }
 }
 impl StorageBackend for FaultBackend {
     fn len(&self) -> Result<u64, redb::BackendError> {
@@ -492,6 +506,14 @@ impl StorageBackend for FaultBackend {
         self.inner.write(offset, bytes)
     }
     fn set_len(&self, len: u64) -> Result<(), redb::BackendError> {
+        if let Some(trace) = &self.growth {
+            let previous = self.inner.len()?;
+            self.inner.set_len(len)?;
+            if len > previous {
+                trace.pending.store(true, Ordering::SeqCst);
+            }
+            return Ok(());
+        }
         self.inner.set_len(len)
     }
     fn try_lock_range(
@@ -505,7 +527,16 @@ impl StorageBackend for FaultBackend {
         self.inner.close()
     }
     fn sync_data(&self) -> Result<(), redb::BackendError> {
-        self.count.fetch_add(1, Ordering::SeqCst);
+        let ordinal = self.count.fetch_add(1, Ordering::SeqCst) + 1;
+        if let Some(trace) = &self.growth {
+            if trace.pending.swap(false, Ordering::SeqCst) {
+                trace
+                    .ordinals
+                    .lock()
+                    .expect("measurement lock")
+                    .push(ordinal);
+            }
+        }
         let mut remaining = self.remaining.load(Ordering::SeqCst);
         while remaining != 0 {
             match self.remaining.compare_exchange_weak(
@@ -536,58 +567,60 @@ impl StorageBackend for FaultBackend {
         }
     }
 }
+type FaultHandles<T> = (
+    T,
+    Arc<AtomicUsize>,
+    Arc<AtomicUsize>,
+    Arc<std::sync::atomic::AtomicBool>,
+);
+
 pub(super) fn fault_store(
     dir: &Path,
     device: &VerifiedDevice,
     after_sync: bool,
-) -> (
-    DeviceJournal,
-    Arc<AtomicUsize>,
-    Arc<AtomicUsize>,
-    Arc<std::sync::atomic::AtomicBool>,
-) {
+) -> FaultHandles<DeviceJournal> {
     let (db, remaining, count, fail_write) = fault_database(dir, after_sync);
+    (test_journal(dir, device, db), remaining, count, fail_write)
+}
+
+pub(super) fn measure_store_syncs(
+    dir: &Path,
+    device: &VerifiedDevice,
+) -> (DeviceJournal, Arc<AtomicUsize>, Arc<GrowthSyncs>) {
+    let trace = Arc::new(GrowthSyncs::default());
+    let (db, _, count, _) = fault_backend(&dir.join("state.redb"), false, Some(Arc::clone(&trace)));
+    (test_journal(dir, device, db), count, trace)
+}
+
+fn test_journal(dir: &Path, device: &VerifiedDevice, db: Database) -> DeviceJournal {
     let key = JournalKey::open(&dir.join("key")).expect("key");
     let owner = bootstrap::storage_owner(device);
     let image = load(&db, &key, owner).expect("existing authenticated image");
-    (
-        DeviceJournal {
-            active: Some(Active {
-                db,
-                key,
-                owner,
-                id: image.id,
-                protection: image.protection,
-                anchor: None,
-                account_authority: None,
-                enrollment_completion: None,
-            }),
-        },
-        remaining,
-        count,
-        fail_write,
-    )
+    DeviceJournal {
+        active: Some(Active {
+            db,
+            key,
+            owner,
+            id: image.id,
+            protection: image.protection,
+            anchor: None,
+            account_authority: None,
+            enrollment_completion: None,
+        }),
+    }
 }
-pub(super) fn fault_database(
-    dir: &Path,
-    after_sync: bool,
-) -> (
-    Database,
-    Arc<AtomicUsize>,
-    Arc<AtomicUsize>,
-    Arc<std::sync::atomic::AtomicBool>,
-) {
+pub(super) fn fault_database(dir: &Path, after_sync: bool) -> FaultHandles<Database> {
     fault_database_path(&dir.join("state.redb"), after_sync)
 }
-pub(crate) fn fault_database_path(
+pub(crate) fn fault_database_path(path: &Path, after_sync: bool) -> FaultHandles<Database> {
+    fault_backend(path, after_sync, None)
+}
+
+fn fault_backend(
     path: &Path,
     after_sync: bool,
-) -> (
-    Database,
-    Arc<AtomicUsize>,
-    Arc<AtomicUsize>,
-    Arc<std::sync::atomic::AtomicBool>,
-) {
+    growth: Option<Arc<GrowthSyncs>>,
+) -> FaultHandles<Database> {
     let file = open_private_file(path, false).expect("private file");
     let remaining = Arc::new(AtomicUsize::new(0));
     let count = Arc::new(AtomicUsize::new(0));
@@ -599,23 +632,23 @@ pub(crate) fn fault_database_path(
             count: Arc::clone(&count),
             after_sync,
             fail_write: Arc::clone(&fail_write),
+            growth: growth.clone(),
         })
         .expect("fault backend");
     count.store(0, Ordering::SeqCst);
+    if let Some(trace) = growth {
+        trace.pending.store(false, Ordering::SeqCst);
+        trace.ordinals.lock().expect("measurement lock").clear();
+    }
     (db, remaining, count, fail_write)
 }
 
-#[test]
-fn every_sync_cut_reconciles_exact_reserved_responder_computations() {
-    let f = fixture(PrekeyQuality::OneTimeBoth);
-    let i = InitiatorOperation::start(Arc::clone(&f.initiator), &f.signer_i, 150).expect("initial");
-    let initial = i.initial_message(150).expect("wire");
-    let saved_i = i.checkpoint().expect("original initiator state");
+fn response_barriers(f: &crate::bootstrap::tests::Fixture, initial: &[u8]) -> (usize, Vec<usize>) {
     let (pq, classic) = f.sources();
     let folder = directory();
     let dir = folder.path().canonicalize().expect("canonical");
     drop(new_store(&dir, f.local_device()));
-    let (mut normal, _, count, _) = fault_store(&dir, f.local_device(), false);
+    let (mut normal, count, growth) = measure_store_syncs(&dir, f.local_device());
     normal
         .respond(
             Arc::clone(&f.responder),
@@ -627,33 +660,48 @@ fn every_sync_cut_reconciles_exact_reserved_responder_computations() {
         )
         .expect("normal durable response");
     let syncs = count.load(Ordering::SeqCst);
+    let commits = growth.commit_barriers(syncs);
     assert_eq!(
-        syncs, 20,
-        "five intent/state pairs each use two two-phase commits"
+        commits.len(),
+        20,
+        "five intent/state pairs each commit twice"
     );
-    drop(normal);
+    assert!((21..=64).contains(&syncs));
+    (syncs, commits)
+}
+
+#[test]
+fn every_sync_cut_reconciles_exact_reserved_responder_computations() {
+    let f = fixture(PrekeyQuality::OneTimeBoth);
+    let i = InitiatorOperation::start(Arc::clone(&f.initiator), &f.signer_i, 150).expect("initial");
+    let initial = i.initial_message(150).expect("wire");
+    let saved_i = i.checkpoint().expect("original initiator state");
+    let (pq, classic) = f.sources();
+    let (syncs, commits) = response_barriers(&f, initial);
     let mut statuses = BTreeSet::new();
     for after_sync in [false, true] {
+        let mut before_commit = false;
         for cut in 1..=syncs {
             let folder = directory();
             let dir = folder.path().canonicalize().expect("canonical");
             drop(new_store(&dir, f.local_device()));
             let (mut store, remaining, _, _) = fault_store(&dir, f.local_device(), after_sync);
             remaining.store(cut, Ordering::SeqCst);
-            assert!(
-                matches!(
-                    store.respond(
-                        Arc::clone(&f.responder),
-                        initial,
-                        &f.signer_r,
-                        pq,
-                        classic,
-                        150
-                    ),
-                    Err(DurableError::CommitUncertain(_))
+            let site = assert_sync_failure(
+                store.respond(
+                    Arc::clone(&f.responder),
+                    initial,
+                    &f.signer_r,
+                    pq,
+                    classic,
+                    150,
                 ),
-                "cut={cut} after_sync={after_sync}"
+                after_sync,
             );
+            if commits.contains(&cut) {
+                assert_eq!(site, SyncFailureSite::Commit);
+            }
+            before_commit |= site == SyncFailureSite::BeforeCommit;
             assert!(store.active.is_none(), "uncertain writer stayed active");
             let mut recovered = reopen(&dir, f.local_device());
             let status = recovered
@@ -704,6 +752,7 @@ fn every_sync_cut_reconciles_exact_reserved_responder_computations() {
                 outcome.pending_session().id()
             );
         }
+        assert!(before_commit, "allocation before commit was not exercised");
     }
     assert!(statuses.contains(&(DurableStatus::Executing as u8)));
     assert!(statuses.contains(&(DurableStatus::ResponseKemReserved as u8)));
@@ -948,7 +997,12 @@ fn reserved_response_keeps_claims_and_rejects_corruption_without_original_prekey
         let path = dir.path().canonicalize().expect("path");
         drop(new_store(&path, f.local_device()));
         let (mut store, fault, _, _) = fault_store(&path, f.local_device(), true);
-        fault.store(8, Ordering::SeqCst); // Fail after the contribution state's second sync.
+        let (_, commits) = response_barriers(&f, &initial);
+        // Lose the second commit sync of the contribution state, after any file growth.
+        fault.store(
+            *commits.get(7).expect("fourth two-phase commit"),
+            Ordering::SeqCst,
+        );
         let (pq, classic) = f.sources();
         assert!(matches!(
             store.respond(

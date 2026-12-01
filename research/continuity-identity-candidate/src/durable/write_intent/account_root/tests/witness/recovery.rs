@@ -24,9 +24,28 @@ fn prepare_fault(
 
 #[test]
 fn transferred_root_journal_sync_failures_preserve_exact_secrets_selection_and_decision() {
+    for inspect_original in [true, false] {
+        exercise_root_cuts(inspect_original);
+    }
+}
+
+fn exercise_root_cuts(inspect_original: bool) {
+    let observe = |c: &WitnessCase| {
+        if inspect_original {
+            (c.original_rows(), control(c))
+        } else {
+            c.read_closed_snapshot(|db| {
+                (
+                    witness_handoff::tests::support::rows(db),
+                    selection_from_database(db),
+                )
+            })
+        }
+    };
     for receipt in [false, true] {
         for closed in [false, true] {
             let mut f = Ready::new();
+            let (original, selection) = observe(&f.c);
             let outcome = f.decide(closed);
             let barriers = if receipt {
                 let mut owner = f.open().expect("calibration fence");
@@ -46,11 +65,12 @@ fn transferred_root_journal_sync_failures_preserve_exact_secrets_selection_and_d
                 n
             };
             assert!((2..=8).contains(&barriers));
+            assert_eq!(f.c.original_rows(), original);
+            assert_eq!(control(&f.c), selection);
             for after in [false, true] {
                 for cut in 1..=barriers {
                     let mut f = Ready::new();
-                    let old = f.c.original_rows();
-                    let selected = control(&f.c);
+                    let (old, selected) = observe(&f.c);
                     let outcome = f.decide(closed);
                     if receipt {
                         let mut owner = f.open().expect("original fence");
@@ -94,7 +114,7 @@ fn transferred_root_journal_sync_failures_preserve_exact_secrets_selection_and_d
                     assert_eq!(control(&f.c), selected);
                 }
             }
-            eprintln!("TRANSFERRED_ROOT_SYNC receipt={receipt} closed={closed} barriers={barriers} faults={}", barriers * 2);
+            eprintln!("TRANSFERRED_ROOT_SYNC receipt={receipt} closed={closed} inspected={inspect_original} barriers={barriers} faults={}", barriers * 2);
         }
     }
 }

@@ -397,6 +397,26 @@ impl Case {
         WitnessJournalAdoption::resume_original(&self.path(), self.key(), self.plan.clone())
             .expect("same original adoption")
     }
+    /// Read expected bytes without opening the original file and changing redb's allocation layout.
+    pub(in crate::durable::write_intent) fn read_closed_snapshot<T>(
+        &self,
+        read: impl FnOnce(&Database) -> T,
+    ) -> T {
+        assert!(
+            self.journal.active.is_none(),
+            "fixture database must be closed"
+        );
+        let dir = crate::durable::tests::directory();
+        let path = dir
+            .path()
+            .canonicalize()
+            .expect("private directory")
+            .join("observation.redb");
+        fs::copy(self.path(), &path).expect("independent copy of closed database");
+        let db = open_private_database(&path).expect("read original bytes from copy");
+        read(&db)
+    }
+
     pub(in crate::durable::write_intent) fn original_rows(&self) -> (Vec<u8>, Option<Vec<u8>>) {
         if let Some(active) = &self.journal.active {
             rows(&active.db)

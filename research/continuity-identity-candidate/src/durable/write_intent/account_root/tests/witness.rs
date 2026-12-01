@@ -215,6 +215,10 @@ fn plan(c: &WitnessCase, approval: &Approval, selected: bool) -> TransferredAcco
 }
 fn control(c: &WitnessCase) -> Option<Vec<u8>> {
     let db = open_private_database(&c.path()).expect("same original journal");
+    selection_from_database(&db)
+}
+
+fn selection_from_database(db: &Database) -> Option<Vec<u8>> {
     let tx = db.begin_read().expect("read");
     let table = image_table(&tx).expect("table");
     table
