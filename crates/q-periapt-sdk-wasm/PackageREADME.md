@@ -1,6 +1,6 @@
-# Q-Periapt WASM SDK — 0.2.0
+# Q-Periapt WASM SDK 0.3.0-alpha.1
 
-Source builds for the next release add a browser entry for signed policy,
+This preview adds a browser entry for signed policy,
 key encapsulation and derivation. Import the default initializer and the
 owned SDK classes from `q-periapt-sdk-wasm/web/sdk`. Call `await initialize()`
 before using them. Each entry owns its WASM instance. Exchange encoded public
@@ -9,14 +9,11 @@ instance. For durable sessions and recovery, select `q-periapt-sdk-wasm/web`.
 
 The product entry verifies ML-DSA-65 signed policy, obtains fresh platform
 cryptographic randomness and keeps hybrid private keys in explicit owners.
-Install the [0.2.0 npm tarball](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-sdk-wasm-0.2.0.tgz) directly from GitHub Releases.
+Install the archive supplied with the preview.
 
 ```sh
-npm install https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-sdk-wasm-0.2.0.tgz
+npm install ./q-periapt-sdk-wasm-0.3.0-alpha.1.tgz
 ```
-
-For an offline installation after downloading the tarball, run
-`npm install ./q-periapt-sdk-wasm-0.2.0.tgz`.
 
 The tarball has no npm dependencies, install scripts or native compilation step.
 The Node entry requires Node 24 or newer. CommonJS and ESM share one WASM

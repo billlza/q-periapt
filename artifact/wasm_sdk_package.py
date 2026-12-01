@@ -22,7 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 CRATE = ROOT / "crates/q-periapt-sdk-wasm"
 CANDIDATE = ROOT / "research/continuity-identity-candidate"
 NAME = "q-periapt-sdk-wasm"
-VERSION = "0.2.0"
+VERSION = "0.3.0-alpha.1"
+SOURCE_SDK_VERSION = "0.2.0"
 TARGET = "wasm32-unknown-unknown"
 CONTENTS = "PACKAGE_CONTENTS.json"
 MTIME = 946684800
@@ -256,7 +257,7 @@ def consume(archive: Path, archive_sha: str, manifest_sha: str, output: Path, *,
 def build(output: Path) -> dict:
     require(not output.exists(), "WASM SDK output must be a fresh directory")
     require(shutil.disk_usage(ROOT).free >= 1024 ** 3, "WASM SDK build needs at least 1 GiB free")
-    require(tomllib.loads((ROOT / "Cargo.toml").read_text())["workspace"]["package"]["version"] == VERSION,
+    require(tomllib.loads((ROOT / "Cargo.toml").read_text())["workspace"]["package"]["version"] == SOURCE_SDK_VERSION,
             "WASM SDK version differs from workspace")
     output.mkdir(parents=True)
     before = sources()
