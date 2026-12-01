@@ -4,11 +4,11 @@ import argparse
 import hashlib
 import io
 import json
-from pathlib import Path
 import subprocess
 import tarfile
 import tempfile
 import zipfile
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -29,12 +29,15 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def packet(output, rust, android, android_record, npm, qualification):
+def packet(output, rust, android, android_record, npm, qualification, study_ref=STUDY_BRANCH):
     if output.exists():
         raise ValueError("choose a new packet path")
+    if not study_ref.startswith("refs/heads/"):
+        raise ValueError("study ref must name a local branch")
+    git("check-ref-format", study_ref)
     heads = {
-        name: git("rev-parse", ref).decode().strip()
-        for name, ref in (("maintenance", PATCH), ("study", STUDY_BRANCH))
+        name: git("show-ref", "--verify", "--hash", ref).decode().strip()
+        for name, ref in (("maintenance", PATCH), ("study", study_ref))
     }
     if git("status", "--porcelain") or heads["study"] != git("rev-parse", "HEAD").decode().strip():
         raise ValueError("select a clean study checkout")
@@ -52,8 +55,16 @@ def packet(output, rust, android, android_record, npm, qualification):
     with tempfile.TemporaryDirectory() as td:
         root = Path(td)
         bundle = root / "sources.bundle"
-        git("bundle", "create", bundle, PATCH, STUDY_BRANCH, "^" + BASE, "^" + STAGE, "^" + DOCS)
+        git("bundle", "create", bundle, PATCH, study_ref, "^" + BASE, "^" + STAGE, "^" + DOCS)
         git("bundle", "verify", bundle)
+        packed = {
+            ref: oid
+            for oid, ref in (
+                line.split() for line in git("bundle", "list-heads", bundle).decode().splitlines()
+            )
+        }
+        if packed != {PATCH: heads["maintenance"], study_ref: heads["study"]}:
+            raise ValueError("branch changed during review bundle creation")
         staging = root / "packet.zip"
         with zipfile.ZipFile(staging, "x", compression=zipfile.ZIP_DEFLATED) as z:
 
@@ -126,7 +137,7 @@ standalone scope and human response form are in
 `snapshot/research/continuity-persistence-030/review/README.md`.
 
 For a public evidence replay, extract the packet into an empty directory.
-Check every member before running the enclosed code. Use Python 3.12+ from
+Check every member before running the enclosed code. Use Python 3.12 or later from
 the extracted directory.
 
 ```sh
@@ -141,12 +152,14 @@ print("Verified", len(manifest), "members")
 VERIFY
 ```
 
-With z3-solver 4.16.0.0 installed in that Python environment, run the
-research checks. The three separately runnable first-use tasks are in
+Install the pinned solver into a local environment and run the research
+checks. The three separately runnable first-use tasks are in
 `snapshot/examples/first-use/README.md`.
 
 ```sh
-python3 snapshot/research/continuity-persistence-030/review/replay.py --paper snapshot
+python3 -m venv .venv
+.venv/bin/python -m pip install z3-solver==4.16.0.0
+QPERIAPT_PYTHON="$PWD/.venv/bin/python" .venv/bin/python snapshot/research/continuity-persistence-030/review/replay.py --paper snapshot
 ```
 
 The readback uses committed experiments, a pinned symbolic certificate, and a
@@ -159,7 +172,7 @@ git clone --no-checkout https://github.com/billlza/q-periapt.git q-periapt
 cd q-periapt
 git fetch origin {BASE} {STAGE} {DOCS} {PAPER}
 git bundle verify ../sources.bundle
-git fetch ../sources.bundle {PATCH}:refs/heads/review-maintenance {STUDY_BRANCH}:refs/heads/review-study
+git fetch ../sources.bundle {PATCH}:refs/heads/review-maintenance {study_ref}:refs/heads/review-study
 git switch --detach {heads["study"]}
 ```
 
@@ -193,5 +206,8 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for flag in ("output", "rust", "android", "android-record", "npm", "qualification"):
         p.add_argument("--" + flag, type=Path, required=True)
+    p.add_argument(
+        "--study-ref", default=STUDY_BRANCH, help="full local branch ref for the checked-out study"
+    )
     a = p.parse_args()
-    packet(a.output, a.rust, a.android, a.android_record, a.npm, a.qualification)
+    packet(a.output, a.rust, a.android, a.android_record, a.npm, a.qualification, a.study_ref)

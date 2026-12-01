@@ -1,0 +1,462 @@
+{
+  "archive_sha256": "af0cf8a1d6535cebe4d7ba8428a5964258d7b251f6e7089e0148ca4c741b733a",
+  "binaries": {
+    "control": {
+      "measure_installed_lifecycle": "e9b0ba665be76aec9993fffefb98a1dc86e4c1d636e17095dd7ae9e0ff9c03b6"
+    },
+    "delta": {
+      "measure_installed_lifecycle": "58380b11a97c4a6072e04b96bb27279e051b6ccf9688c77e9f22d9977431e0d3"
+    },
+    "shadow": {
+      "measure_installed_lifecycle": "f3ff3184afa2e164d8b77566ce7cb0911b8b5b36d7f0c290d11cf0e12168b287"
+    }
+  },
+  "cohorts": 36,
+  "design": "attribution",
+  "groups": {
+    "local-serial": {
+      "attribution": {
+        "delta_minus_shadow": {
+          "median_paired_difference_ms": -0.7653954999999968,
+          "paired_block_difference_ms": [
+            33.9528335,
+            1.309937500000018,
+            -14.455417000000011,
+            -7.8063330000000235,
+            29.235104000000007,
+            -2.8407285000000115
+          ]
+        },
+        "shadow_minus_control": {
+          "median_paired_difference_ms": -7.815041750000006,
+          "paired_block_difference_ms": [
+            -22.435228999999993,
+            -16.738625000000013,
+            7.702395999999993,
+            6.136124500000022,
+            -30.644645999999995,
+            1.1085415000000012
+          ]
+        }
+      },
+      "control": {
+        "application_ms": 37.609875,
+        "cpu_ms": 35.3875,
+        "median_ms": 151.9141875,
+        "n": 48,
+        "ordinary_deliveries_per_second": 6.190475010222416,
+        "per_block_ms": [
+          146.2615205,
+          171.1848545,
+          152.2393125,
+          150.777021,
+          153.6825625,
+          151.5705
+        ],
+        "redb": {
+          "sync_ns": 82282563.5,
+          "syncs": 20.0,
+          "write_bytes": 846080.0,
+          "writes": 75.0
+        },
+        "stages": {
+          "advance": {
+            "median_calls": 5.0,
+            "median_ms": 0.0005205
+          },
+          "apply": {
+            "median_calls": 5.0,
+            "median_ms": 41.3050215
+          },
+          "compact": {
+            "median_calls": 0.0,
+            "median_ms": 0.0
+          },
+          "head": {
+            "median_calls": 17.0,
+            "median_ms": 0.0008335
+          },
+          "intent": {
+            "median_calls": 5.0,
+            "median_ms": 10.1629375
+          },
+          "open": {
+            "median_calls": 12.0,
+            "median_ms": 22.413873
+          },
+          "release": {
+            "median_calls": 5.0,
+            "median_ms": 0.0033125
+          },
+          "reserve": {
+            "median_calls": 5.0,
+            "median_ms": 43.026397
+          },
+          "restore": {
+            "median_calls": 0.0,
+            "median_ms": 0.0
+          },
+          "seal": {
+            "median_calls": 5.0,
+            "median_ms": 0.5795415
+          }
+        },
+        "witness_handle_ms": 0.0,
+        "witness_requests": 0.0
+      },
+      "delta": {
+        "application_ms": 38.224875,
+        "cpu_ms": 36.411,
+        "median_ms": 152.186666,
+        "n": 48,
+        "ordinary_deliveries_per_second": 6.157597179030147,
+        "per_block_ms": [
+          157.779125,
+          155.756167,
+          145.4862915,
+          149.1068125,
+          152.2730205,
+          149.838313
+        ],
+        "redb": {
+          "sync_ns": 82265958.0,
+          "syncs": 20.0,
+          "write_bytes": 538880.0,
+          "writes": 75.0
+        },
+        "stages": {
+          "advance": {
+            "median_calls": 5.0,
+            "median_ms": 0.000292
+          },
+          "apply": {
+            "median_calls": 5.0,
+            "median_ms": 40.974105
+          },
+          "compact": {
+            "median_calls": 5.0,
+            "median_ms": 1.8165415
+          },
+          "head": {
+            "median_calls": 17.0,
+            "median_ms": 0.00071
+          },
+          "intent": {
+            "median_calls": 5.0,
+            "median_ms": 9.939292
+          },
+          "open": {
+            "median_calls": 12.0,
+            "median_ms": 22.26298
+          },
+          "release": {
+            "median_calls": 5.0,
+            "median_ms": 0.002958
+          },
+          "reserve": {
+            "median_calls": 5.0,
+            "median_ms": 42.8243335
+          },
+          "restore": {
+            "median_calls": 0.0,
+            "median_ms": 0.0
+          },
+          "seal": {
+            "median_calls": 5.0,
+            "median_ms": 0.5495635
+          }
+        },
+        "witness_handle_ms": 0.0,
+        "witness_requests": 0.0
+      },
+      "shadow": {
+        "application_ms": 34.231833,
+        "cpu_ms": 34.4655,
+        "median_ms": 149.8878125,
+        "n": 48,
+        "ordinary_deliveries_per_second": 6.244640322106454,
+        "per_block_ms": [
+          123.8262915,
+          154.4462295,
+          159.9417085,
+          156.9131455,
+          123.0379165,
+          152.6790415
+        ],
+        "redb": {
+          "sync_ns": 82475644.5,
+          "syncs": 20.0,
+          "write_bytes": 846080.0,
+          "writes": 75.0
+        },
+        "stages": {
+          "advance": {
+            "median_calls": 5.0,
+            "median_ms": 0.000334
+          },
+          "apply": {
+            "median_calls": 5.0,
+            "median_ms": 40.9469165
+          },
+          "compact": {
+            "median_calls": 5.0,
+            "median_ms": 1.595083
+          },
+          "head": {
+            "median_calls": 17.0,
+            "median_ms": 0.0007065
+          },
+          "intent": {
+            "median_calls": 5.0,
+            "median_ms": 8.993668
+          },
+          "open": {
+            "median_calls": 12.0,
+            "median_ms": 20.944021
+          },
+          "release": {
+            "median_calls": 5.0,
+            "median_ms": 0.002666
+          },
+          "reserve": {
+            "median_calls": 5.0,
+            "median_ms": 42.483292
+          },
+          "restore": {
+            "median_calls": 0.0,
+            "median_ms": 0.0
+          },
+          "seal": {
+            "median_calls": 5.0,
+            "median_ms": 0.5101245
+          }
+        },
+        "witness_handle_ms": 0.0,
+        "witness_requests": 0.0
+      }
+    },
+    "witness-serial": {
+      "attribution": {
+        "delta_minus_shadow": {
+          "median_paired_difference_ms": -12.750156500000031,
+          "paired_block_difference_ms": [
+            1.7413540000000012,
+            -43.88737500000002,
+            -19.331354499999975,
+            -6.7837295000000495,
+            -18.716583500000013,
+            -5.185354000000018
+          ]
+        },
+        "shadow_minus_control": {
+          "median_paired_difference_ms": 12.930697750000007,
+          "paired_block_difference_ms": [
+            -16.75422900000001,
+            31.005540999999994,
+            20.496666500000003,
+            2.9641050000000178,
+            21.385688000000016,
+            5.364729000000011
+          ]
+        }
+      },
+      "control": {
+        "application_ms": 37.3140415,
+        "cpu_ms": 102.4345,
+        "median_ms": 274.4954585,
+        "n": 48,
+        "ordinary_deliveries_per_second": 3.3083636232330087,
+        "per_block_ms": [
+          280.2,
+          277.311688,
+          261.603396,
+          277.9612495,
+          266.149875,
+          266.2784375
+        ],
+        "redb": {
+          "sync_ns": 122636854.0,
+          "syncs": 30.0,
+          "write_bytes": 972160.0,
+          "writes": 110.0
+        },
+        "stages": {
+          "advance": {
+            "median_calls": 5.0,
+            "median_ms": 61.2475
+          },
+          "apply": {
+            "median_calls": 5.0,
+            "median_ms": 41.394042
+          },
+          "compact": {
+            "median_calls": 0.0,
+            "median_ms": 0.0
+          },
+          "head": {
+            "median_calls": 17.0,
+            "median_ms": 65.893563
+          },
+          "intent": {
+            "median_calls": 5.0,
+            "median_ms": 7.436187
+          },
+          "open": {
+            "median_calls": 12.0,
+            "median_ms": 16.321228
+          },
+          "release": {
+            "median_calls": 5.0,
+            "median_ms": 18.62875
+          },
+          "reserve": {
+            "median_calls": 5.0,
+            "median_ms": 42.4916665
+          },
+          "restore": {
+            "median_calls": 0.0,
+            "median_ms": 0.0
+          },
+          "seal": {
+            "median_calls": 5.0,
+            "median_ms": 0.409042
+          }
+        },
+        "witness_handle_ms": 75.8738955,
+        "witness_requests": 22.0
+      },
+      "delta": {
+        "application_ms": 38.078167,
+        "cpu_ms": 101.917,
+        "median_ms": 266.1483745,
+        "n": 48,
+        "ordinary_deliveries_per_second": 3.252964954629649,
+        "per_block_ms": [
+          265.187125,
+          264.429854,
+          262.768708,
+          274.141625,
+          268.8189795,
+          266.4578125
+        ],
+        "redb": {
+          "sync_ns": 123239273.0,
+          "syncs": 30.0,
+          "write_bytes": 664960.0,
+          "writes": 110.0
+        },
+        "stages": {
+          "advance": {
+            "median_calls": 5.0,
+            "median_ms": 59.635063
+          },
+          "apply": {
+            "median_calls": 5.0,
+            "median_ms": 41.41423
+          },
+          "compact": {
+            "median_calls": 5.0,
+            "median_ms": 1.355812
+          },
+          "head": {
+            "median_calls": 17.0,
+            "median_ms": 62.8576665
+          },
+          "intent": {
+            "median_calls": 5.0,
+            "median_ms": 7.424979
+          },
+          "open": {
+            "median_calls": 12.0,
+            "median_ms": 16.4962705
+          },
+          "release": {
+            "median_calls": 5.0,
+            "median_ms": 18.3648535
+          },
+          "reserve": {
+            "median_calls": 5.0,
+            "median_ms": 42.581125
+          },
+          "restore": {
+            "median_calls": 0.0,
+            "median_ms": 0.0
+          },
+          "seal": {
+            "median_calls": 5.0,
+            "median_ms": 0.4059585
+          }
+        },
+        "witness_handle_ms": 75.5481455,
+        "witness_requests": 22.0
+      },
+      "shadow": {
+        "application_ms": 38.512125,
+        "cpu_ms": 104.449,
+        "median_ms": 276.4469795,
+        "n": 48,
+        "ordinary_deliveries_per_second": 3.2246240773516437,
+        "per_block_ms": [
+          263.445771,
+          308.317229,
+          282.1000625,
+          280.9253545,
+          287.535563,
+          271.6431665
+        ],
+        "redb": {
+          "sync_ns": 122995380.0,
+          "syncs": 30.0,
+          "write_bytes": 972160.0,
+          "writes": 110.0
+        },
+        "stages": {
+          "advance": {
+            "median_calls": 5.0,
+            "median_ms": 60.3139375
+          },
+          "apply": {
+            "median_calls": 5.0,
+            "median_ms": 41.535416
+          },
+          "compact": {
+            "median_calls": 5.0,
+            "median_ms": 1.3581255
+          },
+          "head": {
+            "median_calls": 17.0,
+            "median_ms": 66.344251
+          },
+          "intent": {
+            "median_calls": 5.0,
+            "median_ms": 7.4364175
+          },
+          "open": {
+            "median_calls": 12.0,
+            "median_ms": 16.5347085
+          },
+          "release": {
+            "median_calls": 5.0,
+            "median_ms": 19.5189585
+          },
+          "reserve": {
+            "median_calls": 5.0,
+            "median_ms": 42.683354
+          },
+          "restore": {
+            "median_calls": 0.0,
+            "median_ms": 0.0
+          },
+          "seal": {
+            "median_calls": 5.0,
+            "median_ms": 0.411208
+          }
+        },
+        "witness_handle_ms": 76.5490405,
+        "witness_requests": 22.0
+      }
+    }
+  },
+  "historical_changed_record_controls": 900,
+  "physical_effect_records": 1764
+}

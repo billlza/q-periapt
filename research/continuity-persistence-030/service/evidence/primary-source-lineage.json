@@ -1,0 +1,55 @@
+{
+  "binaries": {
+    "candidate": {
+      "concurrent_service": "ac84244ed68d4e0fd84010d8239ed5301281814d5639d42b0c7917045a00c570",
+      "journal_lifecycle": "56c62200fa156681218d878d5409d95ce9f4b9388e7f92043f0f269de3e63e7d"
+    },
+    "control": {
+      "concurrent_service": "f2af35fee720c3c698ef3fce146fc2ab0e11ca29aec4768f0030a16ef46e2fcf",
+      "journal_lifecycle": "d55ffe3eaa27ccdbd7f404852a3cccbd66435bef82102fb42e3b09bbad231df8"
+    }
+  },
+  "measured_candidate_product_members": {
+    "q-periapt-backends/src/lib.rs": "467e2d2b60b9d5e83ed66d75540f08d089b56a559e1d66fbad9dce95f8610aef",
+    "q-periapt-backends/src/mldsa.rs": "3317e67de5c3f640948f418b3b0b9d2793928f269a8a631f6c0dbdcae62dc400",
+    "q-periapt-continuity/src/connection_transport/client.rs": "1444b4a97aee091f0eabbe89135c13f99cb22d87745c9f919c11be1d57514cd3",
+    "q-periapt-continuity/src/connection_transport/server.rs": "05cad59a70778fdf42504e758261de3f53d771949d4ce4b02f63cb72bd4a239e",
+    "q-periapt-continuity/src/crypto.rs": "6a5969f76f528994ff9a0c285fd3bd71b8d0fa487bc598144b422a0d7c778e5f",
+    "q-periapt-continuity/src/crypto/sdk_policy.rs": "cea96aaa4b10f89d008a80387ef4340de16425ad7ec05b3586b03039972d44bc",
+    "q-periapt-continuity/src/durable.rs": "846ee3675b4bd0ec740da2c1a743857a8caf344b2a0a2b374149c37abba34a39",
+    "q-periapt-continuity/src/durable/anchoring.rs": "29024ee1b3c5e32ab8b317aedf7ac4cfebdf84fd9c8fc3867877ba47d3df3bb1",
+    "q-periapt-continuity/src/durable/cancellation.rs": "67db321f0f502d08c893388bae97635e21b096ab70c96627169862008dcbb582",
+    "q-periapt-continuity/src/durable/messages/closure/archive.rs": "1b7b59eaec77ac19621827ddf0bed174b060e4a89178dffc72653cf9021191dd",
+    "q-periapt-continuity/src/durable/messages/fanout/archive.rs": "9d3e35f4682a3d92e8bf2dec1567daa84a24bf16f93e6166989aa6700c853829",
+    "q-periapt-continuity/src/durable/messages/tests.rs": "3f1ef2cf7cdbb65262c3f7406aa8238d41a327b2789b2a96c95d3e8f4466ada5",
+    "q-periapt-continuity/src/durable/messages/tests/fanout/installation.rs": "6479431c6aac9a09555ebb510d3c4a105e3601dcdaa28a3cbfc194a70b2a1ee0",
+    "q-periapt-continuity/src/durable/rosters/decode_cache.rs": "fcbaba5a7a248944bc1cdf5bf9dc15ac1c8ba94670ad84fc2f0cfdfd6fc2f9e8",
+    "q-periapt-continuity/src/durable/tests.rs": "cbb47230ca5eb31148c3872b5fe0539ffe416c6a2609221ad6ef0acc58eb7fda",
+    "q-periapt-continuity/src/durable/write_intent.rs": "ebbf27543c805c02be6c7347169e74ee3d46ad071b07ade3e6e86a01f73bbac0",
+    "q-periapt-continuity/src/durable/write_intent/witness_handoff/tests/operating/process.rs": "e2e4ed8b9799d71817aa257c806821cd288e35ba0892295410a6911e7d8ba4f6"
+  },
+  "observer_sources_shared_by_both_arms": {
+    "tests/concurrent_service.rs": "79fc0eb905aabb069cd8a6ceaac53bee5ef1ae8d1629cab62e1363cf60ac5e3d",
+    "tests/journal_fanout.rs": "4335ee7c4826f7e9f6c3d32f3f41c7b42c6347bf2291776e8dc9bc36a10ea9cf",
+    "tests/journal_lifecycle.rs": "ace759e8f2b7dc11be3e652762a22bd30e1fad3f40400dbad6f3465510b90264",
+    "tests/observer_account.rs": "10a41eb4e9f5a4b9dd571f92bff0fed709ecf25b4cfc5da6a448fb0d4646fc93",
+    "tests/observer_io.rs": "b8f6c8cdfafbe0c3f46fbfc254775305e6c8c9c9a478481896bf481c04fa40c2",
+    "tests/observer_peer.rs": "7f2b7c3d2b10b7ea30c87463c96eec10357b26f48c33be5c1d4b239aee451cfe",
+    "tests/observer_phase.rs": "320ec1b2b0b7e8b152b321d4e29cf9a0e63a6d85e88b2cfac9d4071e3bc5eb76"
+  },
+  "recorded_after_measurement": true,
+  "regression_added_after_performance_build": [
+    "q-periapt-continuity/src/durable/messages/tests.rs"
+  ],
+  "release_product_members": "../candidate-inputs.json",
+  "shared_manifest_lock_build_script": {
+    "Cargo.lock": "1797c4db63bae69db6f9f7ae9256a1c6266322a3119fa26f52b1aaff52a5fecc",
+    "Cargo.toml": "521f6beca743e333e1021b11d762c1f0e2b204b0189b5821696db6907a5f9d1c",
+    "build.rs": "82411fcbb810cabb97aaf4a169b10da6fa4bab272f1fa558b344a1b144b40cfd"
+  },
+  "source_base": "e6dad901dab607b8c86a255e8e1de7ef0e638fbf",
+  "test_only_constructor_updates_after_performance_build": [
+    "q-periapt-continuity/src/durable/tests.rs",
+    "q-periapt-continuity/src/durable/write_intent/witness_handoff/tests/operating/process.rs"
+  ]
+}

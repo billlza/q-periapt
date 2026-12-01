@@ -1,0 +1,117 @@
+{
+  "test_revision": "e3a70fb717c187a2093280cf153884b647caa305",
+  "initiator_initial": {
+    "barriers": 22,
+    "commit_barriers": 20,
+    "faults": 44
+  },
+  "responder": {
+    "barriers": 22,
+    "faults": 44,
+    "commit_barriers": 20
+  },
+  "initiator_reply": [
+    {
+      "layout": "fresh",
+      "barriers": 12,
+      "faults": 24,
+      "reported_error_sites": [
+        "Commit"
+      ]
+    },
+    {
+      "layout": "reopened-before-initial",
+      "barriers": 13,
+      "faults": 26,
+      "reported_error_sites": [
+        "Commit",
+        "BeforeCommit"
+      ]
+    }
+  ],
+  "witness_journal_adoption": [
+    {
+      "phase": "prepare",
+      "inspected_before_measurement": true,
+      "barriers": 3,
+      "faults": 6
+    },
+    {
+      "phase": "adopt",
+      "inspected_before_measurement": true,
+      "barriers": 2,
+      "faults": 4
+    },
+    {
+      "phase": "prepare",
+      "inspected_before_measurement": false,
+      "barriers": 2,
+      "faults": 4
+    },
+    {
+      "phase": "adopt",
+      "inspected_before_measurement": false,
+      "barriers": 3,
+      "faults": 6
+    }
+  ],
+  "transferred_account_root": [
+    {
+      "receipt": false,
+      "closed_decision": false,
+      "inspected_before_measurement": true,
+      "barriers": 3,
+      "faults": 6
+    },
+    {
+      "receipt": false,
+      "closed_decision": true,
+      "inspected_before_measurement": true,
+      "barriers": 3,
+      "faults": 6
+    },
+    {
+      "receipt": true,
+      "closed_decision": false,
+      "inspected_before_measurement": true,
+      "barriers": 2,
+      "faults": 4
+    },
+    {
+      "receipt": true,
+      "closed_decision": true,
+      "inspected_before_measurement": true,
+      "barriers": 2,
+      "faults": 4
+    },
+    {
+      "receipt": false,
+      "closed_decision": false,
+      "inspected_before_measurement": false,
+      "barriers": 3,
+      "faults": 6
+    },
+    {
+      "receipt": false,
+      "closed_decision": true,
+      "inspected_before_measurement": false,
+      "barriers": 3,
+      "faults": 6
+    },
+    {
+      "receipt": true,
+      "closed_decision": false,
+      "inspected_before_measurement": false,
+      "barriers": 3,
+      "faults": 6
+    },
+    {
+      "receipt": true,
+      "closed_decision": true,
+      "inspected_before_measurement": false,
+      "barriers": 3,
+      "faults": 6
+    }
+  ],
+  "closed_file_observation": "An independent file copy supplies the expected bytes in cold cases. Fault injection, retry and recovery always operate on the original."
+}

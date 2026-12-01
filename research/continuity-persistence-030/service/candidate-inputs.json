@@ -1,0 +1,19 @@
+{
+  "q-periapt-backends/src/lib.rs": "a91f2ddb28ee793ea253cc3a44470cde46d8c8bf8ee08eeb569c6ac1c4bb01dd",
+  "q-periapt-backends/src/mldsa.rs": "3bc9f5f37847ac203214f9ac50f6358df90ba25a1e8262401b3556636b2fb093",
+  "q-periapt-continuity/src/connection_transport/client.rs": "ba2ab431988b88a53a1a5d4ea2808aedf3f1265e8715ffa9b6343cff02047735",
+  "q-periapt-continuity/src/connection_transport/server.rs": "6fb0a72131bc372e00072d8e4f4b0ada24e53d9c1ab8d58793a4f25732a64118",
+  "q-periapt-continuity/src/crypto.rs": "612dfaa0244219602a559cee7e14c5de5dde496d0f2c72e2d86864d39071f5a4",
+  "q-periapt-continuity/src/crypto/sdk_policy.rs": "4463b921f96152882130c67f95f08645073f6491bb3044f00d40b65968c552e0",
+  "q-periapt-continuity/src/durable.rs": "664bc3bfad790cc4639168b54bea30fdcdb80520310454cddd80ac66a5b37c42",
+  "q-periapt-continuity/src/durable/anchoring.rs": "70d260b3c43029461fe14accc8c1ef3c14390b84d25e48771f64b6cf9f819885",
+  "q-periapt-continuity/src/durable/cancellation.rs": "813c2b03e0d33044955cda73428a0aa6f0543d9d7bf9c4317b6deb1f1c71f901",
+  "q-periapt-continuity/src/durable/messages/closure/archive.rs": "4ab4395d1927e88636ea2fcbb30f83a3ab2dceea97ba72887d4939506a098938",
+  "q-periapt-continuity/src/durable/messages/fanout/archive.rs": "20ece4a9edb3f5f8c1bd2727771fb91077c003abbcf885a5aa5115e0cd3ca2b2",
+  "q-periapt-continuity/src/durable/messages/tests.rs": "3f1ef2cf7cdbb65262c3f7406aa8238d41a327b2789b2a96c95d3e8f4466ada5",
+  "q-periapt-continuity/src/durable/messages/tests/fanout/installation.rs": "ce79fdba9a8de2b2fe02e65a80cd282493e2fc66827f4272581d35b0e8f0bce9",
+  "q-periapt-continuity/src/durable/rosters/decode_cache.rs": "9928ffbf27402c8a723ca819569c2c38eca1f2aae1b10a2e1dcad36cfbb9a640",
+  "q-periapt-continuity/src/durable/tests.rs": "cbb47230ca5eb31148c3872b5fe0539ffe416c6a2609221ad6ef0acc58eb7fda",
+  "q-periapt-continuity/src/durable/write_intent.rs": "502bbd9de26958575704edbd0207c6579c4a07e3b9ed4a57650f407f3fdb312d",
+  "q-periapt-continuity/src/durable/write_intent/witness_handoff/tests/operating/process.rs": "e2e4ed8b9799d71817aa257c806821cd288e35ba0892295410a6911e7d8ba4f6"
+}

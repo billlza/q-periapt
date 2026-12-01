@@ -1,0 +1,97 @@
+--- a/tests/concurrent_service.rs
++++ b/tests/concurrent_service.rs
+@@ -5,6 +5,7 @@
+ mod fixture;
+ mod observer_io;
+ mod observer_peer;
++mod shared_queue;
+ use observer_peer::{Server, Task};
+ use p::connection_transport::{
+     Cancellation, ConnectionEndpoint, Consumption, Run, RunLimits, Submission,
+@@ -75,6 +76,8 @@
+     let start = Instant::now();
+     let mut rows = Vec::new();
+     let mut ids = Vec::new();
++    let mut tickets = Vec::new();
++    let callers = shared_queue::Callers::start(start)?;
+     let mut rekey_ns = None;
+     for i in 0..MESSAGES {
+         if i == MESSAGES / 2 {
+@@ -108,8 +111,10 @@
+             }
+             rekey_ns = Some(mark.elapsed().as_nanos());
+         }
+-        let offered = start.elapsed().as_nanos();
+-        let (body, ad) = workload_bytes(index, i);
++        let job = callers.next()?;
++        let offered = job.offered_ns;
++        let service_started = start.elapsed().as_nanos();
++        let (body, ad) = (&job.body, &job.ad);
+         let id = client
+             .service
+             .stores()?
+@@ -123,8 +128,8 @@
+             Submission {
+                 session,
+                 message: id,
+-                plaintext: &body,
+-                associated_data: &ad,
++                plaintext: body,
++                associated_data: ad,
+             },
+             Run {
+                 address: server.address,
+@@ -155,12 +160,24 @@
+         {
+             return Err("missing original durable effect or sender confirmation".into());
+         }
+-        rows.push(json!({"index":i,"epoch":usize::from(i>=MESSAGES/2),"payload":body.len(),"ad":ad.len(),
+-            "id":fixture::hex(id.as_bytes()),"offered_ns":offered,"confirmed_ns":start.elapsed().as_nanos()}));
++        let service_finished = start.elapsed().as_nanos();
++        rows.push(json!({"ticket":job.ticket,"service_started_ns":service_started,"service_finished_ns":service_finished,"index":i,"epoch":usize::from(i>=MESSAGES/2),"payload":body.len(),"ad":ad.len(),
++            "id":fixture::hex(id.as_bytes()),"offered_ns":offered}));
++        job.confirm(*id.as_bytes())?;
++        tickets.push(job.ticket);
+         ids.push(id);
+     }
++    let arrivals = callers.finish()?;
+     let lane_ns = start.elapsed().as_nanos();
+     finish.send(index)?;
++    for ((ticket, id), row) in tickets.iter().zip(&ids).zip(&mut rows) {
++        let (acknowledged, received_at) = arrivals.get(ticket).ok_or("caller lost its reply")?;
++        if acknowledged != id.as_bytes() {
++            return Err("caller received another submission's confirmation".into());
++        }
++        row["confirmed_ns"] = json!(received_at);
++        row["caller_message_id"] = json!(fixture::hex(acknowledged));
++    }
+     // No verification I/O can perturb other still-timed lanes.
+     go.recv_timeout(Duration::from_secs(90))?;
+     server.begin(Task::Reopen)?;
+@@ -180,7 +197,7 @@
+     for (i, id) in ids.iter().enumerate() {
+         let mut expected = session.to_vec();
+         expected.extend_from_slice(id.as_bytes());
+-        expected.extend_from_slice(&workload_bytes(index, i).0);
++        expected.extend_from_slice(&shared_queue::payload(tickets[i]).0);
+         if fs::read(effects.join(fixture::hex(id.as_bytes())))? != expected
+             || reopen
+                 .service
+@@ -202,7 +219,7 @@
+ #[test]
+ fn measure_concurrent_service() -> Result<()> {
+     let lanes: usize = std::env::var("QPC_SERVICE_LANES")?.parse()?;
+-    if !matches!(lanes, 1 | 4 | 8) {
++    if lanes != 1 {
+         return Err("unsupported lane count".into());
+     }
+     let profile = std::env::var("QPC_JOURNAL_PROFILE")?;
+@@ -289,7 +306,7 @@
+     if let Some(w) = &mut witness {
+         w.finish()?;
+     }
+-    let data = json!({"completed":true,"profile":profile,"lanes":lanes,"messages_per_lane":MESSAGES,
++    let data = json!({"callers":shared_queue::CALLERS,"topology":"single-installed-pair","completed":true,"profile":profile,"lanes":lanes,"messages_per_lane":MESSAGES,
+         "confirmed":lanes*MESSAGES,"elapsed_ns":elapsed,"backend_io":io,"witness_before":before,"witness_after":after,"workloads":rows});
+     let mut file = fs::OpenOptions::new()
+         .create_new(true)

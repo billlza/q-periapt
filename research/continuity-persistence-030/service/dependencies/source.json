@@ -1,0 +1,5 @@
+{
+  "revision": "c88b13fcd39efcbf716953c2614eaf411f7ee26d",
+  "final_revision": "7705db47f31df65b2b856a00b9d88a2849eea331",
+  "selection": "Prepared signer only. The released full intent, two-phase commits and per-delivery checks remain active."
+}

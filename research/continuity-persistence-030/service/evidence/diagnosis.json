@@ -1,0 +1,273 @@
+{
+  "archive_sha256": "427d90c329f65b151431fb9abb1d22aeed39f515fc7840fde0e82b722d83f9e4",
+  "binaries": {
+    "control": {
+      "measure_installed_lifecycle": "e9b0ba665be76aec9993fffefb98a1dc86e4c1d636e17095dd7ae9e0ff9c03b6"
+    },
+    "delta": {
+      "measure_installed_lifecycle": "58380b11a97c4a6072e04b96bb27279e051b6ccf9688c77e9f22d9977431e0d3"
+    }
+  },
+  "cohorts": 16,
+  "design": "diagnosis",
+  "groups": {
+    "local-serial": {
+      "control": {
+        "application_ms": 39.3123745,
+        "cpu_ms": 36.416,
+        "median_ms": 153.163729,
+        "n": 32,
+        "ordinary_deliveries_per_second": 6.088659483838373,
+        "per_block_ms": [
+          150.450958,
+          158.5337705,
+          158.141354,
+          152.452583
+        ],
+        "redb": {
+          "sync_ns": 83264124.5,
+          "syncs": 20.0,
+          "write_bytes": 846080.0,
+          "writes": 75.0
+        },
+        "stages": {
+          "advance": {
+            "median_calls": 5.0,
+            "median_ms": 0.0005
+          },
+          "apply": {
+            "median_calls": 5.0,
+            "median_ms": 41.381562
+          },
+          "compact": {
+            "median_calls": 0.0,
+            "median_ms": 0.0
+          },
+          "head": {
+            "median_calls": 17.0,
+            "median_ms": 0.0008765
+          },
+          "intent": {
+            "median_calls": 5.0,
+            "median_ms": 10.7546465
+          },
+          "open": {
+            "median_calls": 12.0,
+            "median_ms": 23.434062
+          },
+          "release": {
+            "median_calls": 5.0,
+            "median_ms": 0.003167
+          },
+          "reserve": {
+            "median_calls": 5.0,
+            "median_ms": 43.6659795
+          },
+          "restore": {
+            "median_calls": 0.0,
+            "median_ms": 0.0
+          },
+          "seal": {
+            "median_calls": 5.0,
+            "median_ms": 0.602958
+          }
+        },
+        "witness_handle_ms": 0.0,
+        "witness_requests": 0.0
+      },
+      "delta": {
+        "application_ms": 41.00625,
+        "cpu_ms": 36.9585,
+        "median_ms": 159.7390415,
+        "n": 32,
+        "ordinary_deliveries_per_second": 6.058546089530862,
+        "per_block_ms": [
+          161.8099585,
+          155.7516875,
+          156.965979,
+          160.861583
+        ],
+        "redb": {
+          "sync_ns": 84538647.0,
+          "syncs": 20.0,
+          "write_bytes": 538880.0,
+          "writes": 75.0
+        },
+        "stages": {
+          "advance": {
+            "median_calls": 5.0,
+            "median_ms": 0.0003125
+          },
+          "apply": {
+            "median_calls": 5.0,
+            "median_ms": 43.0021035
+          },
+          "compact": {
+            "median_calls": 5.0,
+            "median_ms": 1.836562
+          },
+          "head": {
+            "median_calls": 17.0,
+            "median_ms": 0.00098
+          },
+          "intent": {
+            "median_calls": 5.0,
+            "median_ms": 10.059522
+          },
+          "open": {
+            "median_calls": 12.0,
+            "median_ms": 22.466043
+          },
+          "release": {
+            "median_calls": 5.0,
+            "median_ms": 0.003416
+          },
+          "reserve": {
+            "median_calls": 5.0,
+            "median_ms": 43.542855
+          },
+          "restore": {
+            "median_calls": 0.0,
+            "median_ms": 0.0
+          },
+          "seal": {
+            "median_calls": 5.0,
+            "median_ms": 0.575605
+          }
+        },
+        "witness_handle_ms": 0.0,
+        "witness_requests": 0.0
+      }
+    },
+    "witness-serial": {
+      "control": {
+        "application_ms": 35.398479,
+        "cpu_ms": 100.0305,
+        "median_ms": 267.436583,
+        "n": 32,
+        "ordinary_deliveries_per_second": 3.342876432986786,
+        "per_block_ms": [
+          279.4579795,
+          248.6292085,
+          288.5394585,
+          264.450062
+        ],
+        "redb": {
+          "sync_ns": 121739460.5,
+          "syncs": 30.0,
+          "write_bytes": 972160.0,
+          "writes": 110.0
+        },
+        "stages": {
+          "advance": {
+            "median_calls": 5.0,
+            "median_ms": 59.753375
+          },
+          "apply": {
+            "median_calls": 5.0,
+            "median_ms": 41.0881035
+          },
+          "compact": {
+            "median_calls": 0.0,
+            "median_ms": 0.0
+          },
+          "head": {
+            "median_calls": 17.0,
+            "median_ms": 65.099291
+          },
+          "intent": {
+            "median_calls": 5.0,
+            "median_ms": 7.307813
+          },
+          "open": {
+            "median_calls": 12.0,
+            "median_ms": 16.0485635
+          },
+          "release": {
+            "median_calls": 5.0,
+            "median_ms": 19.3154795
+          },
+          "reserve": {
+            "median_calls": 5.0,
+            "median_ms": 42.0543335
+          },
+          "restore": {
+            "median_calls": 0.0,
+            "median_ms": 0.0
+          },
+          "seal": {
+            "median_calls": 5.0,
+            "median_ms": 0.395104
+          }
+        },
+        "witness_handle_ms": 75.580542,
+        "witness_requests": 22.0
+      },
+      "delta": {
+        "application_ms": 39.5104165,
+        "cpu_ms": 105.3145,
+        "median_ms": 281.122354,
+        "n": 32,
+        "ordinary_deliveries_per_second": 3.2868788830509525,
+        "per_block_ms": [
+          274.245687,
+          286.336271,
+          270.608521,
+          288.5482085
+        ],
+        "redb": {
+          "sync_ns": 126240146.5,
+          "syncs": 30.0,
+          "write_bytes": 664960.0,
+          "writes": 110.0
+        },
+        "stages": {
+          "advance": {
+            "median_calls": 5.0,
+            "median_ms": 61.8739795
+          },
+          "apply": {
+            "median_calls": 5.0,
+            "median_ms": 41.7177085
+          },
+          "compact": {
+            "median_calls": 5.0,
+            "median_ms": 1.379292
+          },
+          "head": {
+            "median_calls": 17.0,
+            "median_ms": 66.3122505
+          },
+          "intent": {
+            "median_calls": 5.0,
+            "median_ms": 7.583376
+          },
+          "open": {
+            "median_calls": 12.0,
+            "median_ms": 16.769374
+          },
+          "release": {
+            "median_calls": 5.0,
+            "median_ms": 19.361917
+          },
+          "reserve": {
+            "median_calls": 5.0,
+            "median_ms": 44.4422715
+          },
+          "restore": {
+            "median_calls": 0.0,
+            "median_ms": 0.0
+          },
+          "seal": {
+            "median_calls": 5.0,
+            "median_ms": 0.4082285
+          }
+        },
+        "witness_handle_ms": 77.1471675,
+        "witness_requests": 22.0
+      }
+    }
+  },
+  "historical_changed_record_controls": 400,
+  "physical_effect_records": 784
+}

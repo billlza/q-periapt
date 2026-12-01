@@ -1,0 +1,21 @@
+{
+  "concurrency": "one process, loopback hybrid TLS, shared local filesystem, common independently signed TCP Witness when required",
+  "flags": "-Dwarnings, --release --locked --offline, thin LTO and one codegen unit",
+  "host": "Apple M4 Max",
+  "kernel": "Darwin 25.6.0 arm64",
+  "mailbox_observer_lock": "2e238328f7051b21ec11ad19e71eb38cceb3eb7a409ed6ada53abe4bc1888ac3",
+  "macos": "26.7.3",
+  "storage": "Internal APFS solid-state volume, Apple Fabric",
+  "logical_cpus": 16,
+  "memory_bytes": 51539607552,
+  "observer_capsule_sha256": "febe57f043c78f09a77ec36a2694cdb156b3e184e287ff62871712f54b1ebdde",
+  "release_snapshot": {
+    "Cargo.lock": "1797c4db63bae69db6f9f7ae9256a1c6266322a3119fa26f52b1aaff52a5fecc",
+    "Cargo.toml": "e6d3bcfacfc9618bcb62c40c840de9b4077d8cacb381ca54b5b2a81e27076d12",
+    "build.rs": "82411fcbb810cabb97aaf4a169b10da6fa4bab272f1fa558b344a1b144b40cfd"
+  },
+  "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: aarch64-apple-darwin\nrelease: 1.98.1\nLLVM version: 22.1.8",
+  "source_base": "e6dad901dab607b8c86a255e8e1de7ef0e638fbf",
+  "measured_product_revision": "4351757c46fc0b2891c40649b3f0e3b243cc9667",
+  "system_scheduling": "Benchmark arms ran sequentially under the ordinary operating system scheduler and host CPU frequency and thermal policy."
+}

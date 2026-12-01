@@ -1,0 +1,50 @@
+{
+  "product_revision": "1fbb6193330eb7cbf0044d3da1d69baab3ac2352",
+  "mixed_version_host": {
+    "record": "final-recovery.json",
+    "product_revision": "1fbb6193330eb7cbf0044d3da1d69baab3ac2352",
+    "control_count": 18,
+    "fixture_pairs": [
+      "release-to-candidate-peer-release",
+      "release-to-candidate-peer-candidate",
+      "candidate-to-release-peer-release"
+    ]
+  },
+  "physical_volume": {
+    "fixture_binaries": {
+      "mode": "disk",
+      "candidate_revision": "1fbb6193330eb7cbf0044d3da1d69baab3ac2352",
+      "sha256": {
+        "release": "16136b00feac57b82b9bfbc498a8cfc5a59ef049061a61c8961143f866da0d59",
+        "candidate": "8ac6d83de132f3bc027f6a61a713884dd0ee84d254a0bd5e314c464240d092a9"
+      }
+    },
+    "completely_full": "final-disk-full.json",
+    "8192_bytes_headroom": "final-disk-short-write.json"
+  },
+  "ipad": {
+    "target": "aarch64-apple-ios",
+    "deployment_target": "16.0",
+    "model_observed": "11-inch iPad Pro (M4)",
+    "ipados_observed": "27.2.1",
+    "unsigned_builds": {
+      "release": "8371fcd8787bfe1efebdc8bad592f4a287753eace0012ca8cd4f0ad210081928",
+      "candidate": "f7806aa070ea5e659d8d7e0eada450533d60ee65375f3d517497edca6da12ce7"
+    },
+    "compiler_warnings": {
+      "release": 0,
+      "candidate": 0
+    },
+    "ipa_installed": false,
+    "physical_recovery_observed": false,
+    "signing_result": "Xcode provisioning service reported PLA Update available; no development profile issued for this app."
+  },
+  "ios_assembler": {
+    "section": "__TEXT,__text",
+    "bytes": 17344,
+    "before_sha256": "c368c4096bcbf9009ed7ced3ec5dcd0d152cdef389b65078d39f28c85513f79e",
+    "after_sha256": "c368c4096bcbf9009ed7ced3ec5dcd0d152cdef389b65078d39f28c85513f79e",
+    "assembler_diagnostics_before": 2,
+    "assembler_diagnostics_after": 0
+  }
+}

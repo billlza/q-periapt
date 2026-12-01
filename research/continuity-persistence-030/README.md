@@ -103,3 +103,9 @@ sync calls, latency and confirmed application throughput on the distributed
 packages. [Local group commit](group/README.md) tests atomic acknowledgement
 retirement. The [phase-5 model](phase5/README.md) states precisely when peer
 acceptance and local recovery agree with the selected signing plan.
+The final signer and dependency update reduced the median time from application
+submission to durable confirmation by 0.28% locally and 5.39% with a required
+Witness. Four-pair throughput was 0.984× and 1.041× the released control,
+respectively. Neither profile reached the 30% or 2× target. The raw service
+outcomes, compact-writer attribution and recovery results are available in
+the [full-service comparison](service/README.md).

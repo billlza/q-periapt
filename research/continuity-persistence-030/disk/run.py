@@ -4,16 +4,44 @@ import argparse
 import errno
 import json
 import os
-from pathlib import Path
 import plistlib
 import re
 import runpy
 import shutil
 import subprocess
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 upgrade = runpy.run_path(str(HERE.parent / "upgrade/run.py"))
 CASE = "full_volume::original_outbox_recovers_after_a_full_application_volume"
+
+
+def attach_effect_volume(engine, version):
+    p = engine / "tests/owned_connection.rs"
+    text = p.read_text()
+    key = """    let mut app = Application {
+        path: root.into(),
+        mode,
+    };"""
+    if text.count(key) != 1:
+        raise ValueError("original application driver changed")
+    text += '\n#[path = "owned_connection/full_volume.rs"]\nmod full_volume;\n'
+    text = text.replace(
+        key,
+        key.replace(
+            "root.into()",
+            'std::env::var_os("QPC_TEST_EFFECT_VOLUME").map(PathBuf::from).unwrap_or_else(|| root.into())',
+        ),
+    )
+    expected = (
+        "publish_private_bytes(&self.path.join(&name)"
+        if version == "candidate"
+        else "provision_private_file(&self.path.join(&name)"
+    )
+    if text.count(expected) != 1:
+        raise ValueError("installed application effect writer differs")
+    p.write_text(text)
+    shutil.copyfile(HERE / "full_volume.rs", engine / "tests/owned_connection/full_volume.rs")
 
 
 def build(work, output):
@@ -24,31 +52,7 @@ def build(work, output):
         shutil.copytree(source / "q-periapt-continuity-0.2.0", out / "engine")
         shutil.copytree(source / ".cargo", out / ".cargo")
         engine = out / "engine"
-        p = engine / "tests/owned_connection.rs"
-        text = p.read_text()
-        key = """    let mut app = Application {
-        path: root.into(),
-        mode,
-    };"""
-        if text.count(key) != 1:
-            raise ValueError("original application driver changed")
-        text += '\n#[path = "owned_connection/full_volume.rs"]\nmod full_volume;\n'
-        text = text.replace(
-            key,
-            key.replace(
-                "root.into()",
-                'std::env::var_os("QPC_TEST_EFFECT_VOLUME").map(PathBuf::from).unwrap_or_else(|| root.into())',
-            ),
-        )
-        expected = (
-            "publish_private_bytes(&self.path.join(&name)"
-            if version == "candidate"
-            else "provision_private_file(&self.path.join(&name)"
-        )
-        if text.count(expected) != 1:
-            raise ValueError("installed application effect writer differs")
-        p.write_text(text)
-        shutil.copyfile(HERE / "full_volume.rs", engine / "tests/owned_connection/full_volume.rs")
+        attach_effect_volume(engine, version)
         upgrade["compile_one"](
             engine, work / "build", "owned_connection", ["--test", "owned_connection"], out / "consumer"
         )
@@ -117,6 +121,7 @@ def run(work, output, headroom):
                 capture_output=True,
                 env=env,
                 timeout=180,
+                check=False,
             )
             (owner / "stdout").write_bytes(result.stdout)
             (owner / "stderr").write_bytes(result.stderr)

@@ -1,16 +1,16 @@
 """Replay the public research observations and check the precisely scoped result of each experiment."""
 
 import argparse
-from collections import Counter
 import hashlib
 import json
-from pathlib import Path
 import re
 import runpy
 import statistics
 import subprocess
 import sys
 import zipfile
+from collections import Counter
+from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 STUDY = HERE.parent
@@ -42,7 +42,7 @@ def replay(paper=None):
         == "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f",
         "symbolic certificate differs",
     )
-    reused = [v.decode() for v in re.findall(rb"^lemma ([a-zA-Z0-9_]+) \[reuse\b", certificate, re.M)]
+    reused = [v.decode() for v in re.findall(rb"^lemma ([a-zA-Z0-9_]+) \[reuse\b", certificate, re.MULTILINE)]
     queries = proof["queries"]
     require(
         len(reused) == 24
@@ -83,6 +83,16 @@ def replay(paper=None):
         STUDY / "delta/evidence/observations.zip",
         STUDY / "delta/evidence/RESULTS.json",
     )
+    service = STUDY / "service"
+    designs = runpy.run_path(str(service / "readback.py"))["DESIGNS"]
+    service_cohorts = service_effects = 0
+    for name in designs:
+        result = service / "evidence" / (name + ".json")
+        frozen(service / "readback.py", result.with_suffix(".zip"), result)
+        report = read(result)
+        require(report["design"] == name, "wrong service experiment")
+        service_cohorts += report["cohorts"]
+        service_effects += report["physical_effect_records"]
     matched = runpy.run_path(str(HERE / "matched.py"))
     if paper:
         book = paper / "paper/continuity/artifacts/matched-comparison"
@@ -153,7 +163,8 @@ def replay(paper=None):
     )
     print(
         "Verified 27 symbolic queries, 24 reused dependencies, the phase-5 model, 24 Stage-4 executions, "
-        "32 storage cohorts, 49 matched configurations, 16 concurrent ACK windows, 20 browser pages and recorded recovery outcomes."
+        "32 storage cohorts, 49 matched configurations, 16 concurrent ACK windows, 20 browser pages, "
+        f"{service_cohorts} service cohorts, {service_effects} service effect records and recorded recovery outcomes."
     )
 
 

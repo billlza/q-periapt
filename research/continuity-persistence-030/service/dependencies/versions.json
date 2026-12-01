@@ -1,0 +1,618 @@
+{
+  "date_utc": "2026-12-01",
+  "product_revision": "c88b13fcd39efcbf716953c2614eaf411f7ee26d",
+  "index": "https://index.crates.io/",
+  "selection": "Non-yanked stable registry releases and declared Rust compatibility. Direct edges are read from each checked-in Cargo.lock. Missing upstream MSRV declarations require build verification.",
+  "direct_registry_packages": 50,
+  "compatibility_exceptions": {
+    "ml-kem": "Test-only independent expanded decapsulation key byte comparison uses the 0.2.3 API. The 0.3.4 expanded key interface is deprecated.",
+    "rand_core": "Optional SLH-DSA feature implements the rand_core 0.6 RNG trait required by fips205 0.5.0.",
+    "redb": "Live storage uses 5.0.0. The migration-only dependency named redb-legacy reads 2.6.4 format under the original database lock."
+  },
+  "packages": {
+    "async-trait": {
+      "latest_stable": "0.1.92",
+      "latest_with_declared_msrv_at_most_1_90": "0.1.92",
+      "index_checksum": "82f6aeea286b8eb4dd3431a1be1b59d290ace00f5bfd8e2a159bc2a05e2c1667",
+      "direct_resolutions": {
+        "continuity": [
+          "0.1.92"
+        ]
+      }
+    },
+    "axum": {
+      "latest_stable": "0.8.9",
+      "latest_with_declared_msrv_at_most_1_90": "0.8.9",
+      "index_checksum": "31b698c5f9a010f6573133b09e0de5408834d0c82f8d7475a89fc1867a71cd90",
+      "direct_resolutions": {
+        "reference-app": [
+          "0.8.9"
+        ]
+      }
+    },
+    "base64": {
+      "latest_stable": "0.23.1",
+      "latest_with_declared_msrv_at_most_1_90": "0.23.1",
+      "index_checksum": "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5",
+      "direct_resolutions": {
+        "reference-app": [
+          "0.23.1"
+        ]
+      }
+    },
+    "cap-fs-ext": {
+      "latest_stable": "4.0.3",
+      "latest_with_declared_msrv_at_most_1_90": "4.0.3",
+      "index_checksum": "56ff379b70af8e08307a8f65e7040c7301cb4a572538ade16b4984f0da77847f",
+      "direct_resolutions": {
+        "workspace": [
+          "4.0.3"
+        ]
+      }
+    },
+    "cap-std": {
+      "latest_stable": "4.0.3",
+      "latest_with_declared_msrv_at_most_1_90": "4.0.3",
+      "index_checksum": "c1ec78e242cfa2cfe276807ac2ecc00315a6c97786977414bcd1c3963b6c91b8",
+      "direct_resolutions": {
+        "workspace": [
+          "4.0.3"
+        ]
+      }
+    },
+    "cc": {
+      "latest_stable": "1.12.0",
+      "latest_with_declared_msrv_at_most_1_90": "1.12.0",
+      "index_checksum": "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66",
+      "direct_resolutions": {
+        "workspace": [
+          "1.12.0"
+        ]
+      }
+    },
+    "chacha20poly1305": {
+      "latest_stable": "0.11.0",
+      "latest_with_declared_msrv_at_most_1_90": "0.11.0",
+      "index_checksum": "9b89e1c441e926b9c82a8d023f6e1b7ae0adcfaa7d621814e4d60789bac751cb",
+      "direct_resolutions": {
+        "workspace": [
+          "0.11.0"
+        ],
+        "continuity": [
+          "0.11.0"
+        ]
+      }
+    },
+    "clap": {
+      "latest_stable": "4.6.10",
+      "latest_with_declared_msrv_at_most_1_90": "4.6.10",
+      "index_checksum": "50066ca966813ca8957ee15361752f19424a8ff620dbe9c8993d9f99d99b04b3",
+      "direct_resolutions": {
+        "workspace": [
+          "4.6.10"
+        ]
+      }
+    },
+    "criterion": {
+      "latest_stable": "0.8.2",
+      "latest_with_declared_msrv_at_most_1_90": "0.8.2",
+      "index_checksum": "950046b2aa2492f9a536f5f4f9a3de7b9e2476e575e05bd6c333371add4d98f3",
+      "direct_resolutions": {
+        "workspace": [
+          "0.8.2"
+        ]
+      }
+    },
+    "fips204": {
+      "latest_stable": "0.5.0",
+      "latest_with_declared_msrv_at_most_1_90": "0.5.0",
+      "index_checksum": "a823e139c2d539b1b735d31cdce8b0b356671585eac3d54dec79d1d15052093b",
+      "direct_resolutions": {
+        "workspace": [
+          "0.5.0"
+        ]
+      }
+    },
+    "fips205": {
+      "latest_stable": "0.5.0",
+      "latest_with_declared_msrv_at_most_1_90": "0.5.0",
+      "index_checksum": "4a5a5dcc490a93ad15deabf0534af8b2b6e9d20e01e8066f6fcba4da7e316100",
+      "direct_resolutions": {
+        "workspace": [
+          "0.5.0"
+        ]
+      }
+    },
+    "getrandom": {
+      "latest_stable": "0.4.3",
+      "latest_with_declared_msrv_at_most_1_90": "0.4.3",
+      "index_checksum": "300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099",
+      "direct_resolutions": {
+        "workspace": [
+          "0.4.3"
+        ],
+        "continuity": [
+          "0.4.3"
+        ],
+        "reference-app": [
+          "0.4.3"
+        ]
+      }
+    },
+    "hkdf": {
+      "latest_stable": "0.13.0",
+      "latest_with_declared_msrv_at_most_1_90": "0.13.0",
+      "index_checksum": "4aaa26c720c68b866f2c96ef5c1264b3e6f473fe5d4ce61cd44bbe913e553018",
+      "direct_resolutions": {
+        "workspace": [
+          "0.13.0"
+        ],
+        "continuity": [
+          "0.13.0"
+        ]
+      }
+    },
+    "hmac": {
+      "latest_stable": "0.13.0",
+      "latest_with_declared_msrv_at_most_1_90": "0.13.0",
+      "index_checksum": "6303bc9732ae41b04cb554b844a762b4115a61bfaa81e3e83050991eeb56863f",
+      "direct_resolutions": {
+        "workspace": [
+          "0.13.0"
+        ],
+        "continuity": [
+          "0.13.0"
+        ]
+      }
+    },
+    "js-sys": {
+      "latest_stable": "0.3.107",
+      "latest_with_declared_msrv_at_most_1_90": "0.3.107",
+      "index_checksum": "8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a",
+      "direct_resolutions": {
+        "workspace": [
+          "0.3.107"
+        ],
+        "continuity": [
+          "0.3.107"
+        ]
+      }
+    },
+    "libc": {
+      "latest_stable": "0.2.191",
+      "latest_with_declared_msrv_at_most_1_90": "0.2.191",
+      "index_checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+      "direct_resolutions": {
+        "workspace": [
+          "0.2.191"
+        ]
+      }
+    },
+    "maybe-async": {
+      "latest_stable": "0.2.11",
+      "latest_with_declared_msrv_at_most_1_90": "0.2.11",
+      "index_checksum": "746873a384ad60adc5db74471dfaba74bd278afbdcfd81db93fafcdfc8b5ca0c",
+      "direct_resolutions": {
+        "continuity": [
+          "0.2.11"
+        ]
+      }
+    },
+    "mio": {
+      "latest_stable": "1.2.5",
+      "latest_with_declared_msrv_at_most_1_90": "1.2.5",
+      "index_checksum": "20521a903f02b0a573cd6840e9d0a5a0cc043d361fe924092cd70f8556cc9c4a",
+      "direct_resolutions": {
+        "continuity": [
+          "1.2.5"
+        ]
+      }
+    },
+    "ml-dsa": {
+      "latest_stable": "0.1.2",
+      "latest_with_declared_msrv_at_most_1_90": "0.1.2",
+      "index_checksum": "6f6d49c3f3f0e10e18ca975ffda66f8da0ec36521c1d911adcbc521bf0743f5c",
+      "direct_resolutions": {
+        "workspace": [
+          "0.1.2"
+        ]
+      }
+    },
+    "ml-kem": {
+      "latest_stable": "0.3.4",
+      "latest_with_declared_msrv_at_most_1_90": "0.3.4",
+      "index_checksum": "84ca78b66f46050d49fa21693ae8adab2081d8101b65d8067316b6b70b64a0d1",
+      "direct_resolutions": {
+        "workspace": [
+          "0.2.3"
+        ]
+      }
+    },
+    "orion": {
+      "latest_stable": "0.18.1",
+      "latest_with_declared_msrv_at_most_1_90": "0.18.1",
+      "index_checksum": "ce166f9a98c32a49ccf0684ea3be1a99cdebc0694d96e487ee5df844591a3403",
+      "direct_resolutions": {
+        "workspace": [
+          "0.18.1"
+        ]
+      }
+    },
+    "p256": {
+      "latest_stable": "0.14.0",
+      "latest_with_declared_msrv_at_most_1_90": "0.14.0",
+      "index_checksum": "d2c9239b2dbc807adbbe147e8cf72ea7450c3a0aabe62cb8e75ff4ec22e1f72a",
+      "direct_resolutions": {
+        "continuity": [
+          "0.14.0"
+        ]
+      }
+    },
+    "proptest": {
+      "latest_stable": "1.12.0",
+      "latest_with_declared_msrv_at_most_1_90": "1.12.0",
+      "index_checksum": "b8530004ccb15eae51c7e40009fbe317f341f804db54dc033eec1c50be28cfa0",
+      "direct_resolutions": {
+        "workspace": [
+          "1.12.0"
+        ]
+      }
+    },
+    "rand_core": {
+      "latest_stable": "0.10.1",
+      "latest_with_declared_msrv_at_most_1_90": "0.10.1",
+      "index_checksum": "63b8176103e19a2643978565ca18b50549f6101881c443590420e4dc998a3c69",
+      "direct_resolutions": {
+        "workspace": [
+          "0.6.4"
+        ]
+      }
+    },
+    "rcgen": {
+      "latest_stable": "0.14.10",
+      "latest_with_declared_msrv_at_most_1_90": "0.14.10",
+      "index_checksum": "8774e05a7d0de114588e6a28fe7e71694b82614ed569d86d8b389dfbc98b8ad8",
+      "direct_resolutions": {
+        "workspace": [
+          "0.14.10"
+        ],
+        "continuity": [
+          "0.14.10"
+        ]
+      }
+    },
+    "redb": {
+      "latest_stable": "5.0.0",
+      "latest_with_declared_msrv_at_most_1_90": "5.0.0",
+      "index_checksum": "11175cc688ba1b9d3cec4fe582fd82cb97e2a82e28ccc8101b7b8030a8003280",
+      "direct_resolutions": {
+        "workspace": [
+          "2.6.4",
+          "5.0.0"
+        ],
+        "continuity": [
+          "5.0.0"
+        ],
+        "reference-app": [
+          "5.0.0"
+        ]
+      }
+    },
+    "rustix": {
+      "latest_stable": "1.1.6",
+      "latest_with_declared_msrv_at_most_1_90": "1.1.6",
+      "index_checksum": "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+      "direct_resolutions": {
+        "workspace": [
+          "1.1.6"
+        ]
+      }
+    },
+    "rustls": {
+      "latest_stable": "0.23.46",
+      "latest_with_declared_msrv_at_most_1_90": "0.23.46",
+      "index_checksum": "48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf",
+      "direct_resolutions": {
+        "workspace": [
+          "0.23.46"
+        ],
+        "continuity": [
+          "0.23.46"
+        ]
+      }
+    },
+    "semver": {
+      "latest_stable": "1.0.28",
+      "latest_with_declared_msrv_at_most_1_90": "1.0.28",
+      "index_checksum": "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd",
+      "direct_resolutions": {
+        "workspace": [
+          "1.0.28"
+        ]
+      }
+    },
+    "serde": {
+      "latest_stable": "1.0.229",
+      "latest_with_declared_msrv_at_most_1_90": "1.0.229",
+      "index_checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+      "direct_resolutions": {
+        "workspace": [
+          "1.0.229"
+        ],
+        "reference-app": [
+          "1.0.229"
+        ]
+      }
+    },
+    "serde_json": {
+      "latest_stable": "1.0.154",
+      "latest_with_declared_msrv_at_most_1_90": "1.0.154",
+      "index_checksum": "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6",
+      "direct_resolutions": {
+        "workspace": [
+          "1.0.154"
+        ],
+        "reference-app": [
+          "1.0.154"
+        ]
+      }
+    },
+    "sha2": {
+      "latest_stable": "0.11.3",
+      "latest_with_declared_msrv_at_most_1_90": "0.11.3",
+      "index_checksum": "820083d430c52864bf834423fc988cbcf61685d6f9d22a765a64e3f6cfe3521c",
+      "direct_resolutions": {
+        "workspace": [
+          "0.11.3"
+        ],
+        "continuity": [
+          "0.11.3"
+        ]
+      }
+    },
+    "sha3": {
+      "latest_stable": "0.12.0",
+      "latest_with_declared_msrv_at_most_1_90": "0.12.0",
+      "index_checksum": "bc9bad02c26382724b2d2692c6f179285e4b54eeecd7968f52a50059c3c11759",
+      "direct_resolutions": {
+        "workspace": [
+          "0.12.0"
+        ],
+        "continuity": [
+          "0.12.0"
+        ]
+      }
+    },
+    "shake": {
+      "latest_stable": "0.1.0",
+      "latest_with_declared_msrv_at_most_1_90": "0.1.0",
+      "index_checksum": "09057cb2149ad4cbd2da1e26b351f9a4c354219421229c69c3063e6f61947c4a",
+      "direct_resolutions": {
+        "workspace": [
+          "0.1.0"
+        ]
+      }
+    },
+    "socket2": {
+      "latest_stable": "0.6.5",
+      "latest_with_declared_msrv_at_most_1_90": "0.6.5",
+      "index_checksum": "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4",
+      "direct_resolutions": {
+        "workspace": [
+          "0.6.5"
+        ],
+        "continuity": [
+          "0.6.5"
+        ]
+      }
+    },
+    "tempfile": {
+      "latest_stable": "3.27.0",
+      "latest_with_declared_msrv_at_most_1_90": "3.27.0",
+      "index_checksum": "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd",
+      "direct_resolutions": {
+        "workspace": [
+          "3.27.0"
+        ],
+        "continuity": [
+          "3.27.0"
+        ],
+        "reference-app": [
+          "3.27.0"
+        ]
+      }
+    },
+    "tokio": {
+      "latest_stable": "1.54.1",
+      "latest_with_declared_msrv_at_most_1_90": "1.54.1",
+      "index_checksum": "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3",
+      "direct_resolutions": {
+        "reference-app": [
+          "1.54.1"
+        ]
+      }
+    },
+    "toml": {
+      "latest_stable": "1.2.3+spec-1.1.0",
+      "latest_with_declared_msrv_at_most_1_90": "1.2.3+spec-1.1.0",
+      "index_checksum": "26b1f26e9485c1fa43ee89fe76e9f3fb9e2e52bb227f8594b4d687496b83d073",
+      "direct_resolutions": {
+        "workspace": [
+          "1.2.3+spec-1.1.0"
+        ]
+      }
+    },
+    "tower": {
+      "latest_stable": "0.5.3",
+      "latest_with_declared_msrv_at_most_1_90": "0.5.3",
+      "index_checksum": "ebe5ef63511595f1344e2d5cfa636d973292adc0eec1f0ad45fae9f0851ab1d4",
+      "direct_resolutions": {
+        "reference-app": [
+          "0.5.3"
+        ]
+      }
+    },
+    "twox-hash": {
+      "latest_stable": "2.1.5",
+      "latest_with_declared_msrv_at_most_1_90": "2.1.5",
+      "index_checksum": "86a801b3cea342a06d468c8710662aa29e5e05e4f5c0d62f00bbb7f2ad7941c2",
+      "direct_resolutions": {
+        "workspace": [
+          "2.1.5"
+        ]
+      }
+    },
+    "uuid": {
+      "latest_stable": "1.29.3",
+      "latest_with_declared_msrv_at_most_1_90": "1.29.3",
+      "index_checksum": "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64",
+      "direct_resolutions": {
+        "reference-app": [
+          "1.29.3"
+        ]
+      }
+    },
+    "wasm-bindgen": {
+      "latest_stable": "0.2.130",
+      "latest_with_declared_msrv_at_most_1_90": "0.2.130",
+      "index_checksum": "a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c",
+      "direct_resolutions": {
+        "workspace": [
+          "0.2.130"
+        ],
+        "continuity": [
+          "0.2.130"
+        ]
+      }
+    },
+    "wasm-bindgen-futures": {
+      "latest_stable": "0.4.80",
+      "latest_with_declared_msrv_at_most_1_90": "0.4.80",
+      "index_checksum": "5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501",
+      "direct_resolutions": {
+        "workspace": [
+          "0.4.80"
+        ],
+        "continuity": [
+          "0.4.80"
+        ]
+      }
+    },
+    "wasm-bindgen-test": {
+      "latest_stable": "0.3.80",
+      "latest_with_declared_msrv_at_most_1_90": "0.3.80",
+      "index_checksum": "5b4913c0ade07e01ab574b20d2741538f070efa12cb7a1a1e2d5df6ea41cf522",
+      "direct_resolutions": {
+        "workspace": [
+          "0.3.80"
+        ]
+      }
+    },
+    "web-time": {
+      "latest_stable": "1.1.0",
+      "latest_with_declared_msrv_at_most_1_90": "1.1.0",
+      "index_checksum": "5a6580f308b1fad9207618087a65c04e7a10bc77e02c8e84e9b00dd4b12fa0bb",
+      "direct_resolutions": {
+        "continuity": [
+          "1.1.0"
+        ]
+      }
+    },
+    "webauthn-authenticator-rs": {
+      "latest_stable": "0.6.2",
+      "latest_with_declared_msrv_at_most_1_90": "0.6.2",
+      "index_checksum": "4bf162a8f7b5d6cd5448576d3468ae151428480a6f7d1a381ed84eaa3c8c5566",
+      "direct_resolutions": {
+        "reference-app": [
+          "0.6.2"
+        ]
+      }
+    },
+    "webauthn-rs": {
+      "latest_stable": "0.6.2",
+      "latest_with_declared_msrv_at_most_1_90": "0.6.2",
+      "index_checksum": "13a354e6b2ef6edc62835901fc18dd413b1370d624c8cd1aa328493bd809249b",
+      "direct_resolutions": {
+        "reference-app": [
+          "0.6.2"
+        ]
+      }
+    },
+    "windows-sys": {
+      "latest_stable": "0.101.0",
+      "latest_with_declared_msrv_at_most_1_90": "0.101.0",
+      "index_checksum": "eed2df9f5f458664c87437f6758f0d93085b06433bf66b2b84c23c19f3d2012c",
+      "direct_resolutions": {
+        "workspace": [
+          "0.101.0"
+        ]
+      }
+    },
+    "x25519-dalek": {
+      "latest_stable": "3.0.0",
+      "latest_with_declared_msrv_at_most_1_90": "3.0.0",
+      "index_checksum": "e7e8131a03190127fb2263afc72b322ecadae46b6ff8c6f399ff5d02f5559af6",
+      "direct_resolutions": {
+        "workspace": [
+          "3.0.0"
+        ]
+      }
+    },
+    "zeroize": {
+      "latest_stable": "1.9.2",
+      "latest_with_declared_msrv_at_most_1_90": "1.9.2",
+      "index_checksum": "85ccff8a4805aba1eaa4cd4afcd49f7557dd2cf5fd79ffc37f8959466effc5aa",
+      "direct_resolutions": {
+        "workspace": [
+          "1.9.2"
+        ],
+        "continuity": [
+          "1.9.2"
+        ],
+        "reference-app": [
+          "1.9.2"
+        ]
+      }
+    }
+  },
+  "vendored_mlkem_native": {
+    "tag": "v2.1.0",
+    "repository": "https://github.com/pq-code-package/mlkem-native",
+    "commit": "4d69d6b0358e678e3a694ea1bb8404a41770f68e",
+    "kind": "commit",
+    "commit_verification": "unsigned",
+    "archive_sha256": "679a75ea434f5fde5bbb5ff6e08a17bda13d7bfbb0b89220c0a721b6832b70b7",
+    "size": 1717621,
+    "subtree_archive_sha256": "c26e6378cf8423b59a7025b0298d07514579fb40af883ffd41dc01bcff0e55c8",
+    "file_count": 145,
+    "license_sha256": "1c730e3c2cd4f70e058519ef3e910d8bdd4ed822ae2ce689f3c63d32fc52314b"
+  },
+  "rustsec": {
+    "database_commit": "8b46c1ad6c00f8bf237b4b12a64652364eb3b2e8",
+    "locked_graphs": {
+      "workspace": {
+        "vulnerabilities": 0,
+        "warnings": []
+      },
+      "engine": {
+        "vulnerabilities": 0,
+        "warnings": []
+      },
+      "app": {
+        "vulnerabilities": 0,
+        "warnings": [
+          {
+            "category": "unmaintained",
+            "crate": "chrono",
+            "version": "0.4.45",
+            "advisory": "RUSTSEC-2026-0543"
+          }
+        ]
+      },
+      "fuzz": {
+        "vulnerabilities": 0,
+        "warnings": []
+      }
+    }
+  }
+}
