@@ -84,7 +84,7 @@ def replay(paper=None):
         STUDY / "delta/evidence/RESULTS.json",
     )
     service = STUDY / "service"
-    designs = runpy.run_path(str(service / "readback.py"))["DESIGNS"]
+    designs = read(service / "designs.json")
     service_cohorts = service_effects = 0
     for name in designs:
         result = service / "evidence" / (name + ".json")

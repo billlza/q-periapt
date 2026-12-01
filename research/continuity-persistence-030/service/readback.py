@@ -35,21 +35,8 @@ def read_json(data, label):
 
 
 DESIGNS = {
-    "diagnosis": ("diagnostic", 4, [0], "files"),
-    "primary": ("qualification", 8, [0, 4], "files"),
-    "eight-lanes": ("qualification", 4, [8], "files"),
-    "offered": ("qualification", 8, [1], "files"),
-    "components": ("components", 4, [0, 4], "files"),
-    "shared-owner": ("shared", 8, [1], "files"),
-    "latest-primary": ("qualification", 8, [0, 4], "files"),
-    "latest-offered": ("qualification", 8, [1], "files"),
-    "latest-shared": ("shared", 8, [1], "files"),
-    "final-primary": ("qualification", 8, [0, 4], "files"),
-    "final-offered": ("qualification", 8, [1], "files"),
-    "final-shared": ("shared", 8, [1], "files"),
-    "attribution": ("attribution", 6, [0], "files"),
-    "advice": ("advice", 2, [0, 4], "files"),
-    "mailbox": ("qualification", 4, [0, 4], "mailbox"),
+    name: (spec["mode"], spec["blocks"], spec["lanes"], spec["application_store"])
+    for name, spec in read_json((HERE / "designs.json").read_bytes(), "registered designs").items()
 }
 schedule_for = runpy.run_path(str(HERE / "collect.py"))["make_schedule"]
 

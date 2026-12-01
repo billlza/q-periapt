@@ -1,0 +1,128 @@
+{
+  "diagnosis": {
+    "mode": "diagnostic",
+    "blocks": 4,
+    "lanes": [
+      0
+    ],
+    "application_store": "files"
+  },
+  "primary": {
+    "mode": "qualification",
+    "blocks": 8,
+    "lanes": [
+      0,
+      4
+    ],
+    "application_store": "files"
+  },
+  "eight-lanes": {
+    "mode": "qualification",
+    "blocks": 4,
+    "lanes": [
+      8
+    ],
+    "application_store": "files"
+  },
+  "offered": {
+    "mode": "qualification",
+    "blocks": 8,
+    "lanes": [
+      1
+    ],
+    "application_store": "files"
+  },
+  "components": {
+    "mode": "components",
+    "blocks": 4,
+    "lanes": [
+      0,
+      4
+    ],
+    "application_store": "files"
+  },
+  "shared-owner": {
+    "mode": "shared",
+    "blocks": 8,
+    "lanes": [
+      1
+    ],
+    "application_store": "files"
+  },
+  "latest-primary": {
+    "mode": "qualification",
+    "blocks": 8,
+    "lanes": [
+      0,
+      4
+    ],
+    "application_store": "files"
+  },
+  "latest-offered": {
+    "mode": "qualification",
+    "blocks": 8,
+    "lanes": [
+      1
+    ],
+    "application_store": "files"
+  },
+  "latest-shared": {
+    "mode": "shared",
+    "blocks": 8,
+    "lanes": [
+      1
+    ],
+    "application_store": "files"
+  },
+  "final-primary": {
+    "mode": "qualification",
+    "blocks": 8,
+    "lanes": [
+      0,
+      4
+    ],
+    "application_store": "files"
+  },
+  "final-offered": {
+    "mode": "qualification",
+    "blocks": 8,
+    "lanes": [
+      1
+    ],
+    "application_store": "files"
+  },
+  "final-shared": {
+    "mode": "shared",
+    "blocks": 8,
+    "lanes": [
+      1
+    ],
+    "application_store": "files"
+  },
+  "attribution": {
+    "mode": "attribution",
+    "blocks": 6,
+    "lanes": [
+      0
+    ],
+    "application_store": "files"
+  },
+  "advice": {
+    "mode": "advice",
+    "blocks": 2,
+    "lanes": [
+      0,
+      4
+    ],
+    "application_store": "files"
+  },
+  "mailbox": {
+    "mode": "qualification",
+    "blocks": 4,
+    "lanes": [
+      0,
+      4
+    ],
+    "application_store": "mailbox"
+  }
+}

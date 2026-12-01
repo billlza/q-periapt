@@ -7,6 +7,8 @@ and signed TCP Witness with Rust 1.98.1, release optimization, and warnings
 denied. The historical compact-intent format is a diagnostic treatment. The
 candidate writes the original full-length encrypted journal and intent format.
 Fresh fixtures and equal work are required in each arm.
+The machine-readable registry specifies each workload, block count, lane
+count and application store. [Registered designs](designs.json)
 
 ## Measurements fixed before the qualification run
 
