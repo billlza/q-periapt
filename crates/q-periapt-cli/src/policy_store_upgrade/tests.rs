@@ -275,8 +275,8 @@ impl Control {
     fn event<T>(
         &self,
         name: &'static str,
-        operation: impl FnOnce() -> io::Result<T>,
-    ) -> io::Result<T> {
+        operation: impl FnOnce() -> BackendResult<T>,
+    ) -> BackendResult<T> {
         let n = self.next.fetch_add(1, Ordering::SeqCst) + 1;
         self.events.lock().expect("event list").push(name);
         if let Some(path) = self.peer_path.as_ref() {
@@ -316,13 +316,13 @@ fn existing_legacy_flock_refuses_migration_before_content_reads() -> TestResult 
     fixture.verify(&path, true)
 }
 impl StorageBackend for Instrumented {
-    fn len(&self) -> Result<u64, redb::BackendError> {
+    fn len(&self) -> BackendResult<u64> {
         self.control.event("len", || self.inner.len())
     }
-    fn read(&self, o: u64, b: &mut [u8]) -> Result<(), redb::BackendError> {
+    fn read(&self, o: u64, b: &mut [u8]) -> BackendResult<()> {
         self.control.event("read", || self.inner.read(o, b))
     }
-    fn write(&self, o: u64, b: &[u8]) -> Result<(), redb::BackendError> {
+    fn write(&self, o: u64, b: &[u8]) -> BackendResult<()> {
         let partial = self.control.partial
             && self.control.target == self.control.next.load(Ordering::SeqCst) + 1;
         self.control.event("write", || {
@@ -332,15 +332,15 @@ impl StorageBackend for Instrumented {
                     .ok_or_else(|| io::Error::other("partial-write fixture"))?;
                 self.inner.write(o, prefix)?;
                 self.control.hit.store(true, Ordering::SeqCst);
-                return Err(io::Error::other(InjectedIo));
+                return Err(io::Error::other(InjectedIo).into());
             }
             self.inner.write(o, b)
         })
     }
-    fn set_len(&self, n: u64) -> Result<(), redb::BackendError> {
+    fn set_len(&self, n: u64) -> BackendResult<()> {
         self.control.event("resize", || self.inner.set_len(n))
     }
-    fn sync_data(&self) -> Result<(), redb::BackendError> {
+    fn sync_data(&self) -> BackendResult<()> {
         self.control.event("sync", || self.inner.sync_data())
     }
     fn try_lock_range(
@@ -350,7 +350,7 @@ impl StorageBackend for Instrumented {
     ) -> std::result::Result<bool, redb::BackendError> {
         self.inner.try_lock_range(s, e)
     }
-    fn close(&self) -> Result<(), redb::BackendError> {
+    fn close(&self) -> BackendResult<()> {
         self.control.event("close", || self.inner.close())
     }
 }

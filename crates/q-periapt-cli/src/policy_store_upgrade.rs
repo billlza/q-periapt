@@ -22,6 +22,7 @@ use std::{
 };
 
 type Result<T> = std::result::Result<T, Error>;
+type BackendResult<T> = std::result::Result<T, redb::BackendError>;
 type Image = BTreeMap<String, Vec<u8>>;
 #[cfg(test)]
 mod tests;
@@ -107,19 +108,19 @@ struct MigrationBackend {
     legacy_lock: File,
 }
 impl StorageBackend for MigrationBackend {
-    fn len(&self) -> Result<u64, redb::BackendError> {
+    fn len(&self) -> BackendResult<u64> {
         self.current.len()
     }
-    fn read(&self, offset: u64, bytes: &mut [u8]) -> Result<(), redb::BackendError> {
+    fn read(&self, offset: u64, bytes: &mut [u8]) -> BackendResult<()> {
         self.current.read(offset, bytes)
     }
-    fn write(&self, offset: u64, bytes: &[u8]) -> Result<(), redb::BackendError> {
+    fn write(&self, offset: u64, bytes: &[u8]) -> BackendResult<()> {
         self.current.write(offset, bytes)
     }
-    fn set_len(&self, len: u64) -> Result<(), redb::BackendError> {
+    fn set_len(&self, len: u64) -> BackendResult<()> {
         self.current.set_len(len)
     }
-    fn sync_data(&self) -> Result<(), redb::BackendError> {
+    fn sync_data(&self) -> BackendResult<()> {
         self.current.sync_data()
     }
     fn try_lock_range(
@@ -129,22 +130,23 @@ impl StorageBackend for MigrationBackend {
     ) -> std::result::Result<bool, redb::BackendError> {
         self.current.try_lock_range(start, end)
     }
-    fn close(&self) -> Result<(), redb::BackendError> {
+    fn close(&self) -> BackendResult<()> {
         let current = self.current.close();
         #[cfg(target_os = "linux")]
         {
             // Attempt both unlocks, and do not turn one successful unlock into
             // success when the other failed. Final descriptor drop is still owned.
             let legacy = self.legacy_lock.unlock();
-            current.and(legacy)
+            current.and(legacy.map_err(Into::into))
         }
         #[cfg(not(target_os = "linux"))]
         current
     }
 }
 impl Attempt {
-    fn record<T>(&self, result: io::Result<T>) -> io::Result<T> {
+    fn record<T>(&self, result: std::result::Result<T, impl Into<io::Error>>) -> io::Result<T> {
         result.map_err(|error| {
+            let error = error.into();
             let kind = error.kind();
             let shared = SharedIo(Arc::new(error));
             match self.failure.lock() {
@@ -234,20 +236,20 @@ impl redb_legacy::StorageBackend for Legacy {
 #[derive(Debug)]
 struct Current(Arc<Attempt>);
 impl StorageBackend for Current {
-    fn len(&self) -> Result<u64, redb::BackendError> {
-        self.0.len()
+    fn len(&self) -> BackendResult<u64> {
+        self.0.len().map_err(Into::into)
     }
-    fn read(&self, offset: u64, out: &mut [u8]) -> Result<(), redb::BackendError> {
-        self.0.read(offset, out)
+    fn read(&self, offset: u64, out: &mut [u8]) -> BackendResult<()> {
+        self.0.read(offset, out).map_err(Into::into)
     }
-    fn write(&self, offset: u64, bytes: &[u8]) -> Result<(), redb::BackendError> {
-        self.0.write(offset, bytes)
+    fn write(&self, offset: u64, bytes: &[u8]) -> BackendResult<()> {
+        self.0.write(offset, bytes).map_err(Into::into)
     }
-    fn set_len(&self, len: u64) -> Result<(), redb::BackendError> {
-        self.0.set_len(len)
+    fn set_len(&self, len: u64) -> BackendResult<()> {
+        self.0.set_len(len).map_err(Into::into)
     }
-    fn sync_data(&self) -> Result<(), redb::BackendError> {
-        self.0.sync()
+    fn sync_data(&self) -> BackendResult<()> {
+        self.0.sync().map_err(Into::into)
     }
     fn try_lock_range(
         &self,
@@ -257,11 +259,11 @@ impl StorageBackend for Current {
         self.0.check()?;
         self.0.backend.try_lock_range(start, end)
     }
-    fn close(&self) -> Result<(), redb::BackendError> {
+    fn close(&self) -> BackendResult<()> {
         // Finish this provider's I/O while the original migration owner retains
         // the lease. convert() releases it exactly once after all providers have
         // dropped, including when no current provider was constructed.
-        self.0.sync()
+        self.0.sync().map_err(Into::into)
     }
 }
 
