@@ -1,6 +1,5 @@
 """Materialize a native packaging checkout whose SDK sources match the verified 0.2.1 crates."""
 import argparse
-import hashlib
 import os
 from pathlib import Path
 import subprocess
@@ -9,6 +8,28 @@ import tomllib
 from evidence_io import load_json_object_snapshot
 import rust_sdk_profile as sdk
 from rust_sdk_maintenance import GENERATED, VERSION, external
+
+
+def android_coordinates(root):
+    """Select closed consumer coordinates in the standalone maintenance checkout."""
+    def replace(path, old, new, count):
+        file = root / path
+        data = file.read_text()
+        sdk.require(data.count(old) == count, "unexpected Android packaging input: " + path)
+        file.write_text(data.replace(old, new))
+
+    replace("artifact/android_sdk_package.py", 'VERSION = "0.2.0"', 'VERSION = "0.2.1"', 1)
+    replace("artifact/android_sdk_package.py", 'PROFILE = "sdk-020"', 'PROFILE = "sdk-021"', 1)
+    replace("bindings/android/publish/build.gradle.kts", 'version = "0.2.0"', 'version = "0.2.1"', 1)
+    replace("artifact/android-agp-consumer/app/build.gradle.kts", "dev.qperiapt:q-periapt-android:0.2.0",
+            "dev.qperiapt:q-periapt-android:0.2.1", 3)
+    readme = root / "bindings/android/PackageREADME.md"
+    body = readme.read_text().split("The released SDK archive contains", 1)
+    sdk.require(len(body) == 2, "Android package instructions changed")
+    readme.write_text("# Q-Periapt Android SDK 0.2.1\n\n"
+                      "Extract the supplied `q-periapt-android-sdk-0.2.1.tar.gz` archive. "
+                      "The candidate contains" + body[1].replace("0.2.0", VERSION)
+                      .replace("43-function", "51-function"))
 
 
 def prepare(report_path, pin, target):
@@ -57,6 +78,7 @@ def prepare(report_path, pin, target):
         expected = '"' + sdk.VERSION + '".equals('
         sdk.require(text.count(expected) == 1, "Android native version assertion differs")
         path.write_text(text.replace(expected, '"' + VERSION + '".equals('))
+    android_coordinates(target)
     subprocess.run(["git", "add", "-u"], cwd=target, check=True)
     subprocess.run(["git", "commit", "-m", "Select verified 0.2.1 SDK sources for platform packaging"], cwd=target,
                    env=os.environ, check=True)
