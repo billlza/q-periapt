@@ -15,11 +15,11 @@ publish = ["crates-io"]
 workspace = true
 
 [dependencies]
-q-periapt-core = { version = "=0.2.0", path = "../q-periapt-core" }
-q-periapt-sdk = { version = "=0.2.0", path = "../q-periapt-sdk" }
-q-periapt-policy = { version = "=0.2.0", path = "../q-periapt-policy" }
-q-periapt-backends = { version = "=0.2.0", path = "../q-periapt-backends" }
-q-periapt-sig = { version = "=0.2.0", path = "../q-periapt-sig" }
+q-periapt-core = { version = "=0.2.1", path = "../q-periapt-core" }
+q-periapt-sdk = { version = "=0.2.1", path = "../q-periapt-sdk" }
+q-periapt-policy = { version = "=0.2.1", path = "../q-periapt-policy" }
+q-periapt-backends = { version = "=0.2.1", path = "../q-periapt-backends" }
+q-periapt-sig = { version = "=0.2.1", path = "../q-periapt-sig" }
 sha2 = { version = "=0.11.0", default-features = false, features = ["zeroize"] }
 # Reuse the workspace's pinned storage implementation and reviewed file format.
 redb = "=4.3.0"

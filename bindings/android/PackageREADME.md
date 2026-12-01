@@ -1,14 +1,7 @@
-# Q-Periapt Android SDK 0.2.0
+# Q-Periapt Android SDK 0.2.1
 
-[Download the Android SDK with its Maven repository.](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-android-sdk-0.2.0.tar.gz)
-
-```sh
-curl -fLO https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-android-sdk-0.2.0.tar.gz
-tar -xzf q-periapt-android-sdk-0.2.0.tar.gz
-```
-
-The released SDK archive contains the Maven coordinate
-`dev.qperiapt:q-periapt-android:0.2.0`, a sources JAR, project and native
+Extract the supplied `q-periapt-android-sdk-0.2.1.tar.gz` archive. The candidate contains the Maven coordinate
+`dev.qperiapt:q-periapt-android:0.2.1`, a sources JAR, project and native
 dependency notices, and the source-bound AAR manifest. It has not been uploaded
 to Maven Central. Native ABI major remains **2**, the owner extension is 1, and
 the two library names remain `q_periapt_ffi_abi2` and `qperiapt_jni_abi2`.
@@ -30,7 +23,7 @@ dependencyResolutionManagement {
 }
 ```
 
-Add `implementation("dev.qperiapt:q-periapt-android:0.2.0")` in the
+Add `implementation("dev.qperiapt:q-periapt-android:0.2.1")` in the
 application module. Use this exact version; the bundled Maven repository does not
 provide dynamic-version metadata. The AAR has no Maven runtime dependencies.
 AGP's own built-in Kotlin support may add Kotlin stdlib to the application;
@@ -38,7 +31,7 @@ that dependency is separate from the AAR's POM.
 
 The SDK requires Android API 23 or later and ships arm64-v8a, armeabi-v7a, x86_64
 and x86 native libraries. They are stripped, use 16 KiB ELF load alignment and
-retain the closed 43-function C/26-method JNI contracts. The AAR supplies the
+retain the closed 51-function C/26-method JNI contracts. The AAR supplies the
 exact consumer keep rules for registered JNI methods and the native exception
 callback constructor. Applications should use their normal optimized R8 rules;
 do not add blanket Q-Periapt keep rules to conceal a registration defect. The
