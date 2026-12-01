@@ -4,7 +4,7 @@ use crate::filesystem::{
     open_private_database, provision_private_database, publish_private_bytes,
     test_directory::directory, OwnedPrivateDirectory, PrivateDatabaseError,
 };
-use redb::ReadableDatabase;
+use redb::{ReadableDatabase, ReadableTable};
 use std::{ffi::OsStr, fs, sync::mpsc, time::Duration};
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;

@@ -527,9 +527,9 @@ pub(super) fn directory_entries(parent: &File, limit: usize) -> io::Result<Vec<O
                 buffer.as_mut_ptr().cast(),
                 size_of_val(&buffer) as u32,
                 FileNamesInformation,
-                true,
+                1,
                 ptr::null(),
-                restart,
+                u8::from(restart),
             )
         };
         if result == STATUS_NO_MORE_FILES {
@@ -598,9 +598,9 @@ pub(super) fn directory_entries_preserve_cursor_for_test(
                 buffer.as_mut_ptr().cast(),
                 size_of_val(buffer) as u32,
                 FileNamesInformation,
-                true,
+                1,
                 name,
-                restart,
+                u8::from(restart),
             )
         }
     };
@@ -656,7 +656,7 @@ fn rename_synchronous_handle(file: &File, parent: &File, destination: &OsStr) ->
     unsafe {
         info.write(FILE_RENAME_INFORMATION {
             Anonymous: FILE_RENAME_INFORMATION_0 {
-                ReplaceIfExists: false,
+                ReplaceIfExists: 0,
             },
             RootDirectory: parent.as_raw_handle(),
             FileNameLength: name_bytes as u32,
