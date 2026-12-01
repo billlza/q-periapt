@@ -357,6 +357,11 @@ impl ManagedAttempt {
         // lease remains held until the control name is gone and the parent synced.
         ops::remove_file(self.source(), OsStr::new(RECORD), &self.control.record_file)?;
         ops::remove_file(self.source(), OsStr::new(LEASE), &self.control.lease_probe)?;
+        // On Unix rmdir requires this directory to be empty. The following
+        // parent sync makes its removal durable. No result is released between
+        // the unlinks and rmdir. The published inode and both rename parents
+        // have already been synced by sync_publication.
+        #[cfg(windows)]
         ops::sync_directory(self.source())?;
         ops::remove_directory(&self.control.parent, &self.control.name, self.source())?;
         ops::sync_directory(&self.control.parent)?;

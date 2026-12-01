@@ -902,18 +902,40 @@ impl DeviceJournal {
         }
     }
     async fn persist(&mut self, image: &mut Image) -> Result<(), DurableError> {
-        let result = self.persist_attempt(image).await;
+        self.persist_checked(image, None).await
+    }
+    async fn persist_checked(
+        &mut self,
+        image: &mut Image,
+        session_release: Option<(&BootstrapContext, u64)>,
+    ) -> Result<(), DurableError> {
+        let result = self.persist_attempt(image, session_release).await;
         if result.is_err() {
             self.close();
         }
         result
     }
-    async fn persist_attempt(&mut self, image: &mut Image) -> Result<(), DurableError> {
+    async fn persist_attempt(
+        &mut self,
+        image: &mut Image,
+        session_release: Option<(&BootstrapContext, u64)>,
+    ) -> Result<(), DurableError> {
         let sealed = self.seal_next_image(image)?;
         let active = self.active.as_mut().ok_or(DurableError::Closed)?;
         active.check_account_authority(image)?;
         write_intent::commit(active, image, &sealed).await?;
         image.digest = image_hash(&sealed);
+        if let Some((context, now)) = session_release {
+            // The operational release checks this exact post-commit head and
+            // current authorities, including continued policy where applicable.
+            // The intermediate send reservation continues to use the ordinary check.
+            #[cfg(all(test, unix))]
+            tests::after_commit(image);
+            context.check_session_identity(now)?;
+            return self
+                .check_session_context_release(image, context, now)
+                .await;
+        }
         active.check_current(image).await?;
         active.check_account_authority(image)?;
         #[cfg(all(test, unix))]
