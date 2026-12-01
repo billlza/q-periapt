@@ -1,0 +1,180 @@
+--- a/tests/owned_connection.rs
++++ b/tests/owned_connection.rs
+@@ -27,6 +27,8 @@
+ };
+ use zeroize::Zeroizing;
+ 
++#[path = "owned_connection/remote_genesis.rs"]
++mod remote_genesis;
+ #[path = "owned_connection/platform.rs"]
+ mod platform;
+ #[cfg(unix)]
+@@ -705,11 +707,22 @@
+                 p::DeviceDescription::new([u8::try_from(ordinal + 1)?; 16], 1, family, validity)?;
+             if enrolled {
+                 let intent = p::EnrollmentIntent::new(root.public_key()?, description);
+-                let mut owner =
+-                    p::DeviceEnrollment::provision(enrollment::paths(path)?, intent.clone())?;
+-                let request = owner.request(time)?;
++                let (owner, request) = if ordinal == 1 && remote_genesis::configured() {
++                    store(path, "lab-root", &root.public_key()?.encode())?;
++                    store(path, "lab-time", &time.to_be_bytes())?;
++                    store(path, "lab-from", &validity.from().to_be_bytes())?;
++                    store(path, "lab-until", &validity.until().to_be_bytes())?;
++                    store(path, "lab-device", &[u8::try_from(ordinal + 1)?; 16])?;
++                    remote_genesis::call(path, "request")?;
++                    (None, read(path, "lab-request", 8192)?)
++                } else {
++                    let mut owner = p::DeviceEnrollment::provision(enrollment::paths(path)?, intent.clone())?;
++                    let request = owner.request(time)?;
++                    let verified = p::VerifiedEnrollmentRequest::verify(&request, &intent, time)?;
++                    assert_eq!(owner.identity()?, verified.identity());
++                    (Some(enrollment::PendingOwner::Enrolling(Box::new(owner))), request)
++                };
+                 let verified = p::VerifiedEnrollmentRequest::verify(&request, &intent, time)?;
+-                assert_eq!(owner.identity()?, verified.identity());
+                 store(path, "signer-id", verified.identity().as_bytes())?;
+                 store(path, "request", &request)?;
+                 store(path, "public-key", &verified.public_key().encode())?;
+@@ -723,14 +736,14 @@
+                     .concat(),
+                 )?;
+                 certificates.push(root.issue_enrollment(&verified, time)?);
+-                pending.push(enrollment::PendingOwner::Enrolling(Box::new(owner)));
++                pending.push(owner);
+             } else {
+                 let id = p::SigningKeyId::generate()?;
+                 store(path, "signer-id", id.as_bytes())?;
+                 let signer =
+                     p::DeviceSigningKey::provision(&path.join("signer.key"), &key(path)?, id)?;
+                 certificates.push(root.issue_device(description, signer.public_key()?)?);
+-                pending.push(enrollment::PendingOwner::Installed(Box::new(signer)));
++                pending.push(Some(enrollment::PendingOwner::Installed(Box::new(signer))));
+             }
+         }
+         let entries = certificates
+@@ -810,7 +823,7 @@
+             ] {
+                 store(path, &format!("local-{name}"), &bytes)?;
+             }
+-            if let enrollment::PendingOwner::Enrolling(owner) =
++            if let Some(enrollment::PendingOwner::Enrolling(owner)) =
+                 pending.get_mut(ordinal).ok_or("enrollment owner")?
+             {
+                 let policy = protocol_policy(path, stores.get(ordinal).ok_or("SDK owner")?)?;
+@@ -873,7 +886,7 @@
+         identities.push(tls);
+     }
+     if !operational {
+-        for owner in &mut pending {
++        for owner in pending.iter_mut().flatten() {
+             owner.close();
+         }
+         for policy in &mut stores {
+@@ -895,9 +908,8 @@
+     for ((index, path), owner) in all_paths.iter().enumerate().zip(pending) {
+         let policy = protocol_policy(path, stores.get(index).ok_or("SDK owner")?)?;
+         let device = devices.get(index).ok_or("device")?;
+-        services.push(enrollment::activate_pending(
+-            owner, path, device, &policy, time, witness,
+-        )?);
++        services.push(owner.map(|owner| enrollment::activate_pending(
++            owner, path, device, &policy, time, witness)).transpose()?);
+     }
+     if advertisement_seconds.is_some() {
+         for path in &all_paths {
+@@ -912,75 +924,17 @@
+         let peer = peers.get(index - 1).ok_or("sender peer")?;
+         let server_device = devices.get(index).ok_or("responder")?;
+         let server_policy = protocol_policy(responder, stores.get(index).ok_or("responder SDK")?)?;
+-        let mut leaves = Vec::new();
+-        for (leaf_index, kind) in [
+-            p::LeafKind::SignedClassical,
+-            p::LeafKind::OneTimeClassical,
+-            p::LeafKind::LastResortPq,
+-            p::LeafKind::OneTimePq,
+-        ]
+-        .into_iter()
+-        .enumerate()
+-        {
+-            let request = p::PrekeyId::from_trusted_state([u8::try_from(leaf_index + 1)?; 32])?;
+-            leaves.push(
+-                services
+-                    .get_mut(index)
+-                    .ok_or("server service")?
+-                    .stores()?
+-                    .0
+-                    .generate_prekey(
+-                        &server_policy,
+-                        server_device,
+-                        request,
+-                        kind,
+-                        advertisement,
+-                        time,
+-                    )?,
+-            );
+-        }
+-        let manifest = services
+-            .get_mut(index)
+-            .ok_or("responder owner")?
+-            .parts()?
+-            .1
+-            .issue_manifest(
+-                server_device,
+-                p::ManifestContext::new(
+-                    1,
+-                    sdk.trusted_state().digest(),
+-                    p::bootstrap_suite_digest(),
+-                    [99; 32],
+-                    advertisement,
+-                )?,
+-                &leaves,
+-            )?;
+-        let verified = server_device.verify_manifest(manifest.as_bytes(), time)?;
+-        let mut proofs = BTreeMap::new();
+-        for index in 0..manifest.leaf_count() {
+-            let proof = manifest.proof(index)?;
+-            proofs.insert(
+-                verified.verify_leaf(&proof, time)?.kind() as u8,
+-                proof.encode()?,
+-            );
+-        }
+-        let proof = |kind: p::LeafKind| -> Result<&[u8]> {
+-            Ok(proofs.get(&(kind as u8)).ok_or("required proof")?)
++        let bundle = if let Some(service) = services.get_mut(index).ok_or("responder index")? {
++            remote_genesis::advertisement(service, &server_policy, server_device, &sdk.trusted_state().digest(),
++                advertisement, time, &credentials[0], &rosters[0], &credentials[index], &rosters[index])?
++        } else {
++            store(responder, "lab-initiator-certificate", &credentials[0])?;
++            store(responder, "lab-initiator-roster", &rosters[0])?;
++            store(responder, "lab-ad-from", &advertisement.from().to_be_bytes())?;
++            store(responder, "lab-ad-until", &advertisement.until().to_be_bytes())?;
++            remote_genesis::call(responder, "advertise")?;
++            p::BootstrapBundle::from_bytes(&read(responder,"lab-bundle",p::MAX_BOOTSTRAP_BUNDLE_BYTES)?)?
+         };
+-        let bundle = p::BootstrapBundle::from_materials(
+-            p::PrekeyQuality::OneTimeBoth,
+-            p::BootstrapMaterials {
+-                initiator_credential: credentials.first().ok_or("initiator credential")?,
+-                initiator_roster: rosters.first().ok_or("initiator roster")?.as_slice(),
+-                responder_credential: credentials.get(index).ok_or("responder credential")?,
+-                responder_roster: rosters.get(index).ok_or("responder roster")?.as_slice(),
+-                responder_manifest: manifest.as_bytes(),
+-                signed_classical: proof(p::LeafKind::SignedClassical)?,
+-                last_resort_pq: proof(p::LeafKind::LastResortPq)?,
+-                one_time_classical: Some(proof(p::LeafKind::OneTimeClassical)?),
+-                one_time_pq: Some(proof(p::LeafKind::OneTimePq)?),
+-            },
+-        )?;
+         let left_tls = identities.first().ok_or("sender TLS")?;
+         let right_tls = identities.get(index).ok_or("receiver TLS")?;
+         for (path, remote, name) in [
+@@ -992,7 +946,7 @@
+             store(path, "tls-peer-name", name.as_bytes())?;
+         }
+     }
+-    for service in &mut services {
++    for service in services.iter_mut().flatten() {
+         service.close();
+     }
+     for policy in &mut stores {

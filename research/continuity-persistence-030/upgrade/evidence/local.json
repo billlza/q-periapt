@@ -1,0 +1,44 @@
+{
+  "builds": {
+    "candidate": "2c4642309b2ba46db4b19309912993a00a9f97df3060c29c341d2859f17db922",
+    "release": "717b56bd17a7ac3d56e42533f4cf27dc4486709d96a00534d05a82af0eca47fd"
+  },
+  "passed_controls": [
+    "complete_original_acknowledgements_share_one_revision_and_replay_after_reopening",
+    "actual_sealed_journal_target_is_the_exact_joint_witness_commit_after_a_lost_reply",
+    "account_fanout_sync_faults_reconcile_all_members_together_at_every_measured_barrier"
+  ],
+  "peer_processes": "same macOS host over real TLS",
+  "reopen": {
+    "candidate": {
+      "application_readbacks": 2,
+      "context": "b4a2e0b05348854d1bff31079c3e1f2dd190284a5c95f85fead934bd12b118aa",
+      "enrollment_roster_refresh": true,
+      "exact_outbox": true,
+      "fresh_bootstrap_refused": true,
+      "independent_processes": true,
+      "injected_protocol_clock": true,
+      "message": "00000000000000000000000000000000a412b3d371d5d9cfb384b850fd69eee7",
+      "original_context": true,
+      "original_wire_sha256": "909182d87262c61f2d9107b3d5b5bde26b3f1ed8d4a912acfc475a6abc08218e",
+      "session": "c8c978c20e80002ca2cd075e070677b281cae4bf27a953f99fbbea76d5151907",
+      "test_protocol_time": 1796143188,
+      "unknown_commit_reconciled": true
+    },
+    "release": {
+      "application_readbacks": 2,
+      "context": "8586b7f801db6821717a13178945af3a937dba513c78115786850f81690d72bc",
+      "enrollment_roster_refresh": true,
+      "exact_outbox": true,
+      "fresh_bootstrap_refused": true,
+      "independent_processes": true,
+      "injected_protocol_clock": true,
+      "message": "0000000000000000000000000000000057f4a25cb61ced3afe106a2537a5c989",
+      "original_context": true,
+      "original_wire_sha256": "cc83c9314ea55a61073a8e9379d9daf5c0d94d2075c4bdda9c3f0fd1b14d63e0",
+      "session": "9d6bbe0cc7f899f434d64e8a7d834034752127d17468eae79f4d7087ce338efd",
+      "test_protocol_time": 1796143183,
+      "unknown_commit_reconciled": true
+    }
+  }
+}

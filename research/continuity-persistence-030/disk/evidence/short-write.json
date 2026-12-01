@@ -1,0 +1,22 @@
+{
+  "candidate": {
+    "ballast_errno": 28,
+    "capacity": 33513472,
+    "code": 0,
+    "confirmed_after_retry": true,
+    "effect_absent_after_failure": true,
+    "filled": 32731136,
+    "partial_effect_bytes": null,
+    "released_before_attempt": 8192
+  },
+  "release": {
+    "ballast_errno": 28,
+    "capacity": 33513472,
+    "code": 101,
+    "confirmed_after_retry": false,
+    "effect_absent_after_failure": false,
+    "filled": 32731136,
+    "partial_effect_bytes": 0,
+    "released_before_attempt": 8192
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "solver": "4.16.0",
+  "checks": {
+    "initial invariant": "unsat",
+    "inductive step": "unsat",
+    "first selection is immutable": "unsat",
+    "accepted wire survives a crash": "unsat",
+    "public return follows Ready": "unsat",
+    "authorized reopen can reproduce a previously accepted wire": "unsat",
+    "accept before Ready and recover local": "sat",
+    "accept before Ready and recover witnessed": "sat"
+  }
+}

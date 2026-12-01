@@ -1,0 +1,1079 @@
+{
+  "input_sha256": "66d854b5c720a614008bef27593834a395ac41e1766510b28901507f3ba60f6b",
+  "manuscript": "2d360085c7265ef549992c9b856c53bdfc37ea23",
+  "rows": [
+    {
+      "admission_boundary": "DeviceJournal committed application ciphertext",
+      "admitted_after_capture": 687,
+      "authentication_authority": "separately owned ML-DSA identity signer; session record disclosed",
+      "common_admitted": 687,
+      "common_request_set_sha256": "54fa1e8ca6940f947f4bb879a74a0e609126b5cc9c6434350b762be0b6a4043e",
+      "delivered": 688,
+      "emitted_bytes": 565288,
+      "observed_reconstructed": [
+        63,
+        63
+      ],
+      "offered": 2048,
+      "physical_sync_data": [
+        7110,
+        7109
+      ],
+      "profile": "continuity-32",
+      "reconstructed_on_common_ids": [
+        63,
+        63
+      ],
+      "schedule": "alternating"
+    },
+    {
+      "admission_boundary": "DeviceJournal committed application ciphertext",
+      "admitted_after_capture": 717,
+      "authentication_authority": "separately owned ML-DSA identity signer; session record disclosed",
+      "common_admitted": 687,
+      "common_request_set_sha256": "54fa1e8ca6940f947f4bb879a74a0e609126b5cc9c6434350b762be0b6a4043e",
+      "delivered": 718,
+      "emitted_bytes": 407596,
+      "observed_reconstructed": [
+        127,
+        127
+      ],
+      "offered": 2048,
+      "physical_sync_data": [
+        7286,
+        7293
+      ],
+      "profile": "continuity-64",
+      "reconstructed_on_common_ids": [
+        127,
+        127
+      ],
+      "schedule": "alternating"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 687,
+      "common_request_set_sha256": "54fa1e8ca6940f947f4bb879a74a0e609126b5cc9c6434350b762be0b6a4043e",
+      "delivered": 2048,
+      "emitted_bytes": 172339,
+      "observed_reconstructed": [
+        172,
+        85
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "spqr-32",
+      "reconstructed_on_common_ids": [
+        172,
+        85
+      ],
+      "schedule": "alternating"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 687,
+      "common_request_set_sha256": "54fa1e8ca6940f947f4bb879a74a0e609126b5cc9c6434350b762be0b6a4043e",
+      "delivered": 2048,
+      "emitted_bytes": 227268,
+      "observed_reconstructed": [
+        88,
+        43
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "spqr-64",
+      "reconstructed_on_common_ids": [
+        88,
+        43
+      ],
+      "schedule": "alternating"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 687,
+      "common_request_set_sha256": "54fa1e8ca6940f947f4bb879a74a0e609126b5cc9c6434350b762be0b6a4043e",
+      "delivered": 2048,
+      "emitted_bytes": 1785156,
+      "observed_reconstructed": [
+        4,
+        1
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-1",
+      "reconstructed_on_common_ids": [
+        4,
+        1
+      ],
+      "schedule": "alternating"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 687,
+      "common_request_set_sha256": "54fa1e8ca6940f947f4bb879a74a0e609126b5cc9c6434350b762be0b6a4043e",
+      "delivered": 2048,
+      "emitted_bytes": 196704,
+      "observed_reconstructed": [
+        66,
+        1
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-32",
+      "reconstructed_on_common_ids": [
+        66,
+        1
+      ],
+      "schedule": "alternating"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 687,
+      "common_request_set_sha256": "54fa1e8ca6940f947f4bb879a74a0e609126b5cc9c6434350b762be0b6a4043e",
+      "delivered": 2048,
+      "emitted_bytes": 157744,
+      "observed_reconstructed": [
+        130,
+        1
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-64",
+      "reconstructed_on_common_ids": [
+        130,
+        1
+      ],
+      "schedule": "alternating"
+    },
+    {
+      "admission_boundary": "DeviceJournal committed application ciphertext",
+      "admitted_after_capture": 516,
+      "authentication_authority": "separately owned ML-DSA identity signer; session record disclosed",
+      "common_admitted": 516,
+      "common_request_set_sha256": "9677572018a5695abc9c8e458ac9ec688e7b41369e73b3fab0287bba0c453d3e",
+      "delivered": 517,
+      "emitted_bytes": 3527883,
+      "observed_reconstructed": [
+        35,
+        35
+      ],
+      "offered": 2048,
+      "physical_sync_data": [
+        4718,
+        4665
+      ],
+      "profile": "continuity-32",
+      "reconstructed_on_common_ids": [
+        35,
+        35
+      ],
+      "schedule": "asymmetric"
+    },
+    {
+      "admission_boundary": "DeviceJournal committed application ciphertext",
+      "admitted_after_capture": 719,
+      "authentication_authority": "separately owned ML-DSA identity signer; session record disclosed",
+      "common_admitted": 516,
+      "common_request_set_sha256": "9677572018a5695abc9c8e458ac9ec688e7b41369e73b3fab0287bba0c453d3e",
+      "delivered": 720,
+      "emitted_bytes": 2322296,
+      "observed_reconstructed": [
+        71,
+        71
+      ],
+      "offered": 2048,
+      "physical_sync_data": [
+        6282,
+        6253
+      ],
+      "profile": "continuity-64",
+      "reconstructed_on_common_ids": [
+        71,
+        71
+      ],
+      "schedule": "asymmetric"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 516,
+      "common_request_set_sha256": "9677572018a5695abc9c8e458ac9ec688e7b41369e73b3fab0287bba0c453d3e",
+      "delivered": 2048,
+      "emitted_bytes": 154641,
+      "observed_reconstructed": [
+        748,
+        349
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "spqr-32",
+      "reconstructed_on_common_ids": [
+        516,
+        349
+      ],
+      "schedule": "asymmetric"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 516,
+      "common_request_set_sha256": "9677572018a5695abc9c8e458ac9ec688e7b41369e73b3fab0287bba0c453d3e",
+      "delivered": 2048,
+      "emitted_bytes": 189503,
+      "observed_reconstructed": [
+        388,
+        179
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "spqr-64",
+      "reconstructed_on_common_ids": [
+        388,
+        179
+      ],
+      "schedule": "asymmetric"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 516,
+      "common_request_set_sha256": "9677572018a5695abc9c8e458ac9ec688e7b41369e73b3fab0287bba0c453d3e",
+      "delivered": 2048,
+      "emitted_bytes": 1784588,
+      "observed_reconstructed": [
+        28,
+        9
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-1",
+      "reconstructed_on_common_ids": [
+        28,
+        9
+      ],
+      "schedule": "asymmetric"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 516,
+      "common_request_set_sha256": "9677572018a5695abc9c8e458ac9ec688e7b41369e73b3fab0287bba0c453d3e",
+      "delivered": 2048,
+      "emitted_bytes": 149567,
+      "observed_reconstructed": [
+        338,
+        9
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-32",
+      "reconstructed_on_common_ids": [
+        338,
+        9
+      ],
+      "schedule": "asymmetric"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 516,
+      "common_request_set_sha256": "9677572018a5695abc9c8e458ac9ec688e7b41369e73b3fab0287bba0c453d3e",
+      "delivered": 2048,
+      "emitted_bytes": 133973,
+      "observed_reconstructed": [
+        658,
+        9
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-64",
+      "reconstructed_on_common_ids": [
+        512,
+        9
+      ],
+      "schedule": "asymmetric"
+    },
+    {
+      "admission_boundary": "DeviceJournal committed application ciphertext",
+      "admitted_after_capture": 687,
+      "authentication_authority": "separately owned ML-DSA identity signer; session record disclosed",
+      "common_admitted": 687,
+      "common_request_set_sha256": "54fa1e8ca6940f947f4bb879a74a0e609126b5cc9c6434350b762be0b6a4043e",
+      "delivered": 688,
+      "emitted_bytes": 565288,
+      "observed_reconstructed": [
+        63,
+        63
+      ],
+      "offered": 2048,
+      "physical_sync_data": [
+        7110,
+        7109
+      ],
+      "profile": "continuity-32",
+      "reconstructed_on_common_ids": [
+        63,
+        63
+      ],
+      "schedule": "duplicates"
+    },
+    {
+      "admission_boundary": "DeviceJournal committed application ciphertext",
+      "admitted_after_capture": 717,
+      "authentication_authority": "separately owned ML-DSA identity signer; session record disclosed",
+      "common_admitted": 687,
+      "common_request_set_sha256": "54fa1e8ca6940f947f4bb879a74a0e609126b5cc9c6434350b762be0b6a4043e",
+      "delivered": 718,
+      "emitted_bytes": 407596,
+      "observed_reconstructed": [
+        127,
+        127
+      ],
+      "offered": 2048,
+      "physical_sync_data": [
+        7286,
+        7293
+      ],
+      "profile": "continuity-64",
+      "reconstructed_on_common_ids": [
+        127,
+        127
+      ],
+      "schedule": "duplicates"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 687,
+      "common_request_set_sha256": "54fa1e8ca6940f947f4bb879a74a0e609126b5cc9c6434350b762be0b6a4043e",
+      "delivered": 2048,
+      "emitted_bytes": 172339,
+      "observed_reconstructed": [
+        172,
+        85
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "spqr-32",
+      "reconstructed_on_common_ids": [
+        172,
+        85
+      ],
+      "schedule": "duplicates"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 687,
+      "common_request_set_sha256": "54fa1e8ca6940f947f4bb879a74a0e609126b5cc9c6434350b762be0b6a4043e",
+      "delivered": 2048,
+      "emitted_bytes": 227268,
+      "observed_reconstructed": [
+        88,
+        43
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "spqr-64",
+      "reconstructed_on_common_ids": [
+        88,
+        43
+      ],
+      "schedule": "duplicates"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 687,
+      "common_request_set_sha256": "54fa1e8ca6940f947f4bb879a74a0e609126b5cc9c6434350b762be0b6a4043e",
+      "delivered": 2048,
+      "emitted_bytes": 1785156,
+      "observed_reconstructed": [
+        4,
+        1
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-1",
+      "reconstructed_on_common_ids": [
+        4,
+        1
+      ],
+      "schedule": "duplicates"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 687,
+      "common_request_set_sha256": "54fa1e8ca6940f947f4bb879a74a0e609126b5cc9c6434350b762be0b6a4043e",
+      "delivered": 2048,
+      "emitted_bytes": 196704,
+      "observed_reconstructed": [
+        66,
+        1
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-32",
+      "reconstructed_on_common_ids": [
+        66,
+        1
+      ],
+      "schedule": "duplicates"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 687,
+      "common_request_set_sha256": "54fa1e8ca6940f947f4bb879a74a0e609126b5cc9c6434350b762be0b6a4043e",
+      "delivered": 2048,
+      "emitted_bytes": 157744,
+      "observed_reconstructed": [
+        130,
+        1
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-64",
+      "reconstructed_on_common_ids": [
+        130,
+        1
+      ],
+      "schedule": "duplicates"
+    },
+    {
+      "admission_boundary": "DeviceJournal committed application ciphertext",
+      "admitted_after_capture": 664,
+      "authentication_authority": "separately owned ML-DSA identity signer; session record disclosed",
+      "common_admitted": 664,
+      "common_request_set_sha256": "25991b6ae4abe3dbacf19ffadf8e92715a02ffa19d5e24696dbe49199bf35a59",
+      "delivered": 665,
+      "emitted_bytes": 613767,
+      "observed_reconstructed": [
+        63,
+        63
+      ],
+      "offered": 2048,
+      "physical_sync_data": [
+        6866,
+        6625
+      ],
+      "profile": "continuity-32",
+      "reconstructed_on_common_ids": [
+        63,
+        63
+      ],
+      "schedule": "lossy"
+    },
+    {
+      "admission_boundary": "DeviceJournal committed application ciphertext",
+      "admitted_after_capture": 680,
+      "authentication_authority": "separately owned ML-DSA identity signer; session record disclosed",
+      "common_admitted": 664,
+      "common_request_set_sha256": "25991b6ae4abe3dbacf19ffadf8e92715a02ffa19d5e24696dbe49199bf35a59",
+      "delivered": 681,
+      "emitted_bytes": 434694,
+      "observed_reconstructed": [
+        127,
+        127
+      ],
+      "offered": 2048,
+      "physical_sync_data": [
+        6910,
+        6657
+      ],
+      "profile": "continuity-64",
+      "reconstructed_on_common_ids": [
+        127,
+        127
+      ],
+      "schedule": "lossy"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 664,
+      "common_request_set_sha256": "25991b6ae4abe3dbacf19ffadf8e92715a02ffa19d5e24696dbe49199bf35a59",
+      "delivered": 1843,
+      "emitted_bytes": 171943,
+      "observed_reconstructed": [
+        198,
+        105
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "spqr-32",
+      "reconstructed_on_common_ids": [
+        198,
+        105
+      ],
+      "schedule": "lossy"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 664,
+      "common_request_set_sha256": "25991b6ae4abe3dbacf19ffadf8e92715a02ffa19d5e24696dbe49199bf35a59",
+      "delivered": 1843,
+      "emitted_bytes": 225968,
+      "observed_reconstructed": [
+        102,
+        54
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "spqr-64",
+      "reconstructed_on_common_ids": [
+        102,
+        54
+      ],
+      "schedule": "lossy"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 664,
+      "common_request_set_sha256": "25991b6ae4abe3dbacf19ffadf8e92715a02ffa19d5e24696dbe49199bf35a59",
+      "delivered": 1843,
+      "emitted_bytes": 1784964,
+      "observed_reconstructed": [
+        6,
+        1
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-1",
+      "reconstructed_on_common_ids": [
+        6,
+        1
+      ],
+      "schedule": "lossy"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 664,
+      "common_request_set_sha256": "25991b6ae4abe3dbacf19ffadf8e92715a02ffa19d5e24696dbe49199bf35a59",
+      "delivered": 1843,
+      "emitted_bytes": 196704,
+      "observed_reconstructed": [
+        66,
+        1
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-32",
+      "reconstructed_on_common_ids": [
+        66,
+        1
+      ],
+      "schedule": "lossy"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 664,
+      "common_request_set_sha256": "25991b6ae4abe3dbacf19ffadf8e92715a02ffa19d5e24696dbe49199bf35a59",
+      "delivered": 1843,
+      "emitted_bytes": 154664,
+      "observed_reconstructed": [
+        130,
+        1
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-64",
+      "reconstructed_on_common_ids": [
+        130,
+        1
+      ],
+      "schedule": "lossy"
+    },
+    {
+      "admission_boundary": "DeviceJournal committed application ciphertext",
+      "admitted_after_capture": 612,
+      "authentication_authority": "separately owned ML-DSA identity signer; session record disclosed",
+      "common_admitted": 612,
+      "common_request_set_sha256": "11d0e3b43e4bf94f4b9ab37ce22c28f8f13c659bc5adbdf2877d2e942d377372",
+      "delivered": 613,
+      "emitted_bytes": 1017981,
+      "observed_reconstructed": [
+        32,
+        32
+      ],
+      "offered": 2048,
+      "physical_sync_data": [
+        6298,
+        6297
+      ],
+      "profile": "continuity-32",
+      "reconstructed_on_common_ids": [
+        32,
+        32
+      ],
+      "schedule": "offline_then_exchange"
+    },
+    {
+      "admission_boundary": "DeviceJournal committed application ciphertext",
+      "admitted_after_capture": 652,
+      "authentication_authority": "separately owned ML-DSA identity signer; session record disclosed",
+      "common_admitted": 612,
+      "common_request_set_sha256": "11d0e3b43e4bf94f4b9ab37ce22c28f8f13c659bc5adbdf2877d2e942d377372",
+      "delivered": 653,
+      "emitted_bytes": 714533,
+      "observed_reconstructed": [
+        64,
+        64
+      ],
+      "offered": 2048,
+      "physical_sync_data": [
+        6514,
+        6517
+      ],
+      "profile": "continuity-64",
+      "reconstructed_on_common_ids": [
+        64,
+        64
+      ],
+      "schedule": "offline_then_exchange"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 612,
+      "common_request_set_sha256": "11d0e3b43e4bf94f4b9ab37ce22c28f8f13c659bc5adbdf2877d2e942d377372",
+      "delivered": 2048,
+      "emitted_bytes": 173991,
+      "observed_reconstructed": [
+        424,
+        337
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "spqr-32",
+      "reconstructed_on_common_ids": [
+        405,
+        337
+      ],
+      "schedule": "offline_then_exchange"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 612,
+      "common_request_set_sha256": "11d0e3b43e4bf94f4b9ab37ce22c28f8f13c659bc5adbdf2877d2e942d377372",
+      "delivered": 2048,
+      "emitted_bytes": 230147,
+      "observed_reconstructed": [
+        342,
+        297
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "spqr-64",
+      "reconstructed_on_common_ids": [
+        342,
+        297
+      ],
+      "schedule": "offline_then_exchange"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 612,
+      "common_request_set_sha256": "11d0e3b43e4bf94f4b9ab37ce22c28f8f13c659bc5adbdf2877d2e942d377372",
+      "delivered": 2048,
+      "emitted_bytes": 1888200,
+      "observed_reconstructed": [
+        260,
+        257
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-1",
+      "reconstructed_on_common_ids": [
+        260,
+        257
+      ],
+      "schedule": "offline_then_exchange"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 612,
+      "common_request_set_sha256": "11d0e3b43e4bf94f4b9ab37ce22c28f8f13c659bc5adbdf2877d2e942d377372",
+      "delivered": 2048,
+      "emitted_bytes": 196863,
+      "observed_reconstructed": [
+        322,
+        257
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-32",
+      "reconstructed_on_common_ids": [
+        322,
+        257
+      ],
+      "schedule": "offline_then_exchange"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 612,
+      "common_request_set_sha256": "11d0e3b43e4bf94f4b9ab37ce22c28f8f13c659bc5adbdf2877d2e942d377372",
+      "delivered": 2048,
+      "emitted_bytes": 157937,
+      "observed_reconstructed": [
+        386,
+        257
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-64",
+      "reconstructed_on_common_ids": [
+        386,
+        257
+      ],
+      "schedule": "offline_then_exchange"
+    },
+    {
+      "admission_boundary": "DeviceJournal committed application ciphertext",
+      "admitted_after_capture": 31,
+      "authentication_authority": "separately owned ML-DSA identity signer; session record disclosed",
+      "common_admitted": 31,
+      "common_request_set_sha256": "ccc72dfbc0a1fc67cabc4a3e771bcf51fd437abb12f79bc1a79faeea76fd486a",
+      "delivered": 32,
+      "emitted_bytes": 4861533,
+      "observed_reconstructed": [
+        31,
+        31
+      ],
+      "offered": 2048,
+      "physical_sync_data": [
+        270,
+        269
+      ],
+      "profile": "continuity-32",
+      "reconstructed_on_common_ids": [
+        31,
+        31
+      ],
+      "schedule": "one_way"
+    },
+    {
+      "admission_boundary": "DeviceJournal committed application ciphertext",
+      "admitted_after_capture": 63,
+      "authentication_authority": "separately owned ML-DSA identity signer; session record disclosed",
+      "common_admitted": 31,
+      "common_request_set_sha256": "ccc72dfbc0a1fc67cabc4a3e771bcf51fd437abb12f79bc1a79faeea76fd486a",
+      "delivered": 64,
+      "emitted_bytes": 4714173,
+      "observed_reconstructed": [
+        63,
+        63
+      ],
+      "offered": 2048,
+      "physical_sync_data": [
+        526,
+        525
+      ],
+      "profile": "continuity-64",
+      "reconstructed_on_common_ids": [
+        31,
+        31
+      ],
+      "schedule": "one_way"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 31,
+      "common_request_set_sha256": "ccc72dfbc0a1fc67cabc4a3e771bcf51fd437abb12f79bc1a79faeea76fd486a",
+      "delivered": 2048,
+      "emitted_bytes": 186113,
+      "observed_reconstructed": [
+        2047,
+        2047
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "spqr-32",
+      "reconstructed_on_common_ids": [
+        31,
+        31
+      ],
+      "schedule": "one_way"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 31,
+      "common_request_set_sha256": "ccc72dfbc0a1fc67cabc4a3e771bcf51fd437abb12f79bc1a79faeea76fd486a",
+      "delivered": 2048,
+      "emitted_bytes": 251649,
+      "observed_reconstructed": [
+        2047,
+        2047
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "spqr-64",
+      "reconstructed_on_common_ids": [
+        31,
+        31
+      ],
+      "schedule": "one_way"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 31,
+      "common_request_set_sha256": "ccc72dfbc0a1fc67cabc4a3e771bcf51fd437abb12f79bc1a79faeea76fd486a",
+      "delivered": 2048,
+      "emitted_bytes": 2613121,
+      "observed_reconstructed": [
+        2047,
+        2047
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-1",
+      "reconstructed_on_common_ids": [
+        31,
+        31
+      ],
+      "schedule": "one_way"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 31,
+      "common_request_set_sha256": "ccc72dfbc0a1fc67cabc4a3e771bcf51fd437abb12f79bc1a79faeea76fd486a",
+      "delivered": 2048,
+      "emitted_bytes": 198593,
+      "observed_reconstructed": [
+        2047,
+        2047
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-32",
+      "reconstructed_on_common_ids": [
+        31,
+        31
+      ],
+      "schedule": "one_way"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 31,
+      "common_request_set_sha256": "ccc72dfbc0a1fc67cabc4a3e771bcf51fd437abb12f79bc1a79faeea76fd486a",
+      "delivered": 2048,
+      "emitted_bytes": 159649,
+      "observed_reconstructed": [
+        2047,
+        2047
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-64",
+      "reconstructed_on_common_ids": [
+        31,
+        31
+      ],
+      "schedule": "one_way"
+    },
+    {
+      "admission_boundary": "DeviceJournal committed application ciphertext",
+      "admitted_after_capture": 670,
+      "authentication_authority": "separately owned ML-DSA identity signer; session record disclosed",
+      "common_admitted": 670,
+      "common_request_set_sha256": "e8a142eee258646ed35b74ce23c6eee6e1ff728a8bea3bab74df826c5cb63598",
+      "delivered": 671,
+      "emitted_bytes": 857999,
+      "observed_reconstructed": [
+        63,
+        63
+      ],
+      "offered": 2048,
+      "physical_sync_data": [
+        6658,
+        6585
+      ],
+      "profile": "continuity-32",
+      "reconstructed_on_common_ids": [
+        63,
+        63
+      ],
+      "schedule": "reordered"
+    },
+    {
+      "admission_boundary": "DeviceJournal committed application ciphertext",
+      "admitted_after_capture": 699,
+      "authentication_authority": "separately owned ML-DSA identity signer; session record disclosed",
+      "common_admitted": 670,
+      "common_request_set_sha256": "e8a142eee258646ed35b74ce23c6eee6e1ff728a8bea3bab74df826c5cb63598",
+      "delivered": 700,
+      "emitted_bytes": 601099,
+      "observed_reconstructed": [
+        127,
+        127
+      ],
+      "offered": 2048,
+      "physical_sync_data": [
+        6802,
+        6801
+      ],
+      "profile": "continuity-64",
+      "reconstructed_on_common_ids": [
+        127,
+        127
+      ],
+      "schedule": "reordered"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 670,
+      "common_request_set_sha256": "e8a142eee258646ed35b74ce23c6eee6e1ff728a8bea3bab74df826c5cb63598",
+      "delivered": 2048,
+      "emitted_bytes": 171778,
+      "observed_reconstructed": [
+        219,
+        108
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "spqr-32",
+      "reconstructed_on_common_ids": [
+        219,
+        108
+      ],
+      "schedule": "reordered"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 670,
+      "common_request_set_sha256": "e8a142eee258646ed35b74ce23c6eee6e1ff728a8bea3bab74df826c5cb63598",
+      "delivered": 2048,
+      "emitted_bytes": 233053,
+      "observed_reconstructed": [
+        121,
+        58
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "spqr-64",
+      "reconstructed_on_common_ids": [
+        121,
+        58
+      ],
+      "schedule": "reordered"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 670,
+      "common_request_set_sha256": "e8a142eee258646ed35b74ce23c6eee6e1ff728a8bea3bab74df826c5cb63598",
+      "delivered": 2048,
+      "emitted_bytes": 1781757,
+      "observed_reconstructed": [
+        37,
+        16
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-1",
+      "reconstructed_on_common_ids": [
+        37,
+        16
+      ],
+      "schedule": "reordered"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 670,
+      "common_request_set_sha256": "e8a142eee258646ed35b74ce23c6eee6e1ff728a8bea3bab74df826c5cb63598",
+      "delivered": 2048,
+      "emitted_bytes": 186219,
+      "observed_reconstructed": [
+        93,
+        16
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-32",
+      "reconstructed_on_common_ids": [
+        93,
+        16
+      ],
+      "schedule": "reordered"
+    },
+    {
+      "admission_boundary": "component serialized state returned; separate honest transcript AEAD audit",
+      "admitted_after_capture": 2047,
+      "authentication_authority": "session shared-secret component MAC; no separate identity signer in this harness",
+      "common_admitted": 670,
+      "common_request_set_sha256": "e8a142eee258646ed35b74ce23c6eee6e1ff728a8bea3bab74df826c5cb63598",
+      "delivered": 2048,
+      "emitted_bytes": 153719,
+      "observed_reconstructed": [
+        163,
+        16
+      ],
+      "offered": 2048,
+      "physical_sync_data": null,
+      "profile": "whole-kem-64",
+      "reconstructed_on_common_ids": [
+        163,
+        16
+      ],
+      "schedule": "reordered"
+    }
+  ],
+  "scope": "Configuration-specific capture interfaces and journal costs; selection can favor early FIFO admissions.",
+  "unit": "Original request IDs admitted after the capture by all seven configurations within each schedule"
+}

@@ -54,18 +54,25 @@ def unpack(data, destination):
         archive.extractall(destination, filter="data")
 
 
-def continuity(work, assets):
+def continuity_source(work, assets):
     unpack(asset(ENGINE, assets), work)
     engine = work / "q-periapt-continuity-0.2.0"
     patches = []
     for crate in SDK_PINS:
         name = f"{crate}-0.2.0"
         unpack(asset(name + ".crate", assets), work / "packages")
-        patches.append(f'{crate} = {{ path = "packages/{name}" }}')
-    (work / "Cargo.toml").write_text(
-        '[workspace]\nresolver="3"\nmembers=["q-periapt-continuity-0.2.0"]\n'
-        'exclude=["packages/*"]\n[patch.crates-io]\n' + "\n".join(patches) + "\n")
-    shutil.copyfile(engine / "Cargo.lock", work / "Cargo.lock")
+        patches.append(f'{crate} = {{ path = {json.dumps(str((work / "packages" / name).resolve()))} }}')
+    # Preserve the release crate as the root so Cargo applies its build profiles.
+    with (engine / "Cargo.toml").open("a") as manifest:
+        manifest.write("\n[workspace]\n")
+    config = work / ".cargo"
+    config.mkdir()
+    (config / "config.toml").write_text("[patch.crates-io]\n" + "\n".join(patches) + "\n")
+    return engine
+
+
+def continuity(work, assets):
+    engine = continuity_source(work, assets)
     args = ["cargo", "test", "--locked", "--features", "connection-tls,anchor-tls,control-tls",
             "--test", "owned_connection", "--no-run", "--message-format=json"]
     compiled = subprocess.run(args, cwd=engine, stdout=subprocess.PIPE, text=True, check=True, timeout=900)

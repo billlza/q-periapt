@@ -1,0 +1,127 @@
+{
+  "measured_blocks": 8,
+  "rows": [
+    {
+      "block": 0,
+      "grouped": true,
+      "ns": 41627958,
+      "revisions": 1
+    },
+    {
+      "block": 0,
+      "grouped": false,
+      "ns": 91801375,
+      "revisions": 2
+    },
+    {
+      "block": 1,
+      "grouped": false,
+      "ns": 77918041,
+      "revisions": 2
+    },
+    {
+      "block": 1,
+      "grouped": true,
+      "ns": 42468958,
+      "revisions": 1
+    },
+    {
+      "block": 2,
+      "grouped": true,
+      "ns": 39909833,
+      "revisions": 1
+    },
+    {
+      "block": 2,
+      "grouped": false,
+      "ns": 75853708,
+      "revisions": 2
+    },
+    {
+      "block": 3,
+      "grouped": false,
+      "ns": 72849958,
+      "revisions": 2
+    },
+    {
+      "block": 3,
+      "grouped": true,
+      "ns": 36514584,
+      "revisions": 1
+    },
+    {
+      "block": 4,
+      "grouped": true,
+      "ns": 37831333,
+      "revisions": 1
+    },
+    {
+      "block": 4,
+      "grouped": false,
+      "ns": 72782875,
+      "revisions": 2
+    },
+    {
+      "block": 5,
+      "grouped": false,
+      "ns": 73620833,
+      "revisions": 2
+    },
+    {
+      "block": 5,
+      "grouped": true,
+      "ns": 36733166,
+      "revisions": 1
+    },
+    {
+      "block": 6,
+      "grouped": true,
+      "ns": 36905750,
+      "revisions": 1
+    },
+    {
+      "block": 6,
+      "grouped": false,
+      "ns": 73828750,
+      "revisions": 2
+    },
+    {
+      "block": 7,
+      "grouped": false,
+      "ns": 78418667,
+      "revisions": 2
+    },
+    {
+      "block": 7,
+      "grouped": true,
+      "ns": 36920000,
+      "revisions": 1
+    },
+    {
+      "block": 8,
+      "grouped": true,
+      "ns": 36836916,
+      "revisions": 1
+    },
+    {
+      "block": 8,
+      "grouped": false,
+      "ns": 73619125,
+      "revisions": 2
+    }
+  ],
+  "scope": "Two synchronized local ACK callers, including queue and return",
+  "source_binary_sha256": "a74ec28cd42965ad9c110b836c0d0ef07cba9f27912b411fadfa4df148a04591",
+  "statistics": {
+    "grouped": {
+      "acknowledgements_per_second": 52.61071810539334,
+      "median_pair_ms": 36.912875
+    },
+    "unary": {
+      "acknowledgements_per_second": 26.716004135617403,
+      "median_pair_ms": 73.7247915
+    }
+  },
+  "throughput_ratio": 1.9692584953321468,
+  "warmup_blocks": 1
+}

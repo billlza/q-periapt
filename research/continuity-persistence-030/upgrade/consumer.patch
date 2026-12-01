@@ -1,0 +1,154 @@
+--- a/tests/owned_connection/reopen.rs
++++ b/tests/owned_connection/reopen.rs
+@@ -142,10 +142,28 @@
+     let public_root = s.initiator.parent().ok_or("evidence root")?;
+     store(public_root, "original-outbox", &original_wire)?;
+     client.close();
+-    let at = u64::from_be_bytes(array(&s.initiator, "reopen-test-time")?);
+-    let policy_store = sdk(&s.initiator)?;
+-    let policy = protocol_policy(&s.initiator, &policy_store)?;
+-    let fresh = with_bundle(&s.initiator, |bundle, required| {
++    store(public_root, "upgrade-original-context", &original_context)?;
++    store(public_root, "upgrade-original-message", id.as_bytes())?;
++    Ok(())
++}
++
++// Only the test driver changes. The next executable reopens the exact private
++// directories and checks the original archive's acceptance and effect criteria.
++#[test]
++fn reopen_upgraded_owners() -> Result<()> {
++    let public_root = PathBuf::from(std::env::var_os("QPC_UPGRADE_ROOT").ok_or("upgrade root")?);
++    let public_root = public_root.as_path();
++    let initiator = public_root.join("initiator");
++    let responder = public_root.join("responder");
++    let session = array::<32>(&initiator, "session")?;
++    let original_context = array::<32>(public_root, "upgrade-original-context")?;
++    let id = p::MessageId::from_trusted_state(array(public_root, "upgrade-original-message")?)?;
++    let body = b"original application commit before advertisement expiry";
++    let original_wire = read(public_root, "original-outbox", 1024 * 1024)?;
++    let at = u64::from_be_bytes(array(&initiator, "reopen-test-time")?);
++    let policy_store = sdk(&initiator)?;
++    let policy = protocol_policy(&initiator, &policy_store)?;
++    let fresh = with_bundle(&initiator, |bundle, required| {
+         Ok(bundle.verify(policy, required, at)?)
+     });
+     assert!(matches!(
+@@ -157,19 +175,17 @@
+     ));
+     drop(policy_store);
+     assert!(matches!(
+-        open_existing(&s.initiator, at)
++        open_existing(&initiator, at)
+             .err()
+             .and_then(|error| error.downcast::<p::DurableError>().ok())
+             .as_deref(),
+         Some(p::DurableError::Protocol(p::Error::Validity))
+     ));
+-    for path in [&s.initiator, &s.responder] {
+-        let mut store = sdk(path)?;
+-        let policy = protocol_policy(path, &store)?;
+-        enrollment::refresh_original_roster(path, &policy, at)?;
+-        store.close();
++    refresh_owner(&initiator, at)?;
++    if std::env::var_os("QPC_UPGRADE_REMOTE_RESPONDER").is_none() {
++        refresh_owner(&responder, at)?;
+     }
+-    let mut client = open_existing(&s.initiator, at)?;
++    let mut client = open_existing(&initiator, at)?;
+     assert_eq!(client.context.digest(), original_context);
+     let context = Arc::clone(&client.context);
+     assert_eq!(
+@@ -177,7 +193,7 @@
+             .service
+             .stores()?
+             .0
+-            .resume_message(&context, established.session, id, at)?,
++            .resume_message(&context, session, id, at)?,
+         original_wire
+     );
+     store(
+@@ -187,15 +203,15 @@
+             .service
+             .stores()?
+             .0
+-            .resume_message(&context, established.session, id, at)?,
++            .resume_message(&context, session, id, at)?,
+     )?;
+     let endpoint = ConnectionEndpoint::client(&client.context, client.credentials(), tls_limits())?;
+-    let (mut server, address) = spawn(&s.responder, 2, "reopen-application")?;
++    let (mut server, address) = spawn(&responder, 2, "reopen-application")?;
+     let name = client.peer_name.clone();
+     let delivered = endpoint.send(
+         client.actor()?,
+         Submission {
+-            session: established.session,
++            session: session,
+             message: id,
+             plaintext: body,
+             associated_data: b"owned-service",
+@@ -210,31 +226,46 @@
+     )?;
+     assert_eq!(delivered.consumption, Consumption::Confirmed);
+     assert!(wait(&mut server)?.success());
+-    effect(&s.responder, established.session, id, body)?;
++    effect(&responder, session, id, body)?;
+     assert_eq!(
+         client
+             .service
+             .stores()?
+             .0
+-            .message_status(&context, established.session, id)?,
++            .message_status(&context, session, id)?,
+         p::MessageStatus::Acknowledged
+     );
+     client.close();
+-    let mut reopened = open_existing(&s.initiator, at)?;
++    let mut reopened = open_existing(&initiator, at)?;
+     let context = Arc::clone(&reopened.context);
+     assert_eq!(
+         reopened
+             .service
+             .stores()?
+             .0
+-            .message_status(&context, established.session, id)?,
++            .message_status(&context, session, id)?,
+         p::MessageStatus::Acknowledged
+     );
+     let report = format!(
+         "{{\"session\":\"{}\",\"message\":\"{}\",\"context\":\"{}\",\"test_protocol_time\":{},\"original_context\":true,\"exact_outbox\":true,\"unknown_commit_reconciled\":true,\"fresh_bootstrap_refused\":true,\"independent_processes\":true,\"injected_protocol_clock\":true,\"application_readbacks\":2,\"enrollment_roster_refresh\":true}}\n",
+-        hex(&established.session), hex(id.as_bytes()), hex(&original_context), at,
++        hex(&session), hex(id.as_bytes()), hex(&original_context), at,
+     );
+     store(public_root, "public-reopen-result.json", report.as_bytes())?;
+     eprintln!("PUBLIC_SESSION_REOPEN original_context=true exact_outbox=true unknown_commit_reconciled=true app_readbacks=2 independent_processes=true injected_protocol_clock=true enrollment_roster_refresh=true");
+     Ok(())
+ }
++
++fn refresh_owner(path: &Path, at: u64) -> Result<()> {
++    let mut store = sdk(path)?;
++    let policy = protocol_policy(path, &store)?;
++    enrollment::refresh_original_roster(path, &policy, at)?;
++    store.close();
++    Ok(())
++}
++
++#[test]
++fn refresh_upgraded_responder() -> Result<()> {
++    let path = PathBuf::from(std::env::var_os("QPC_UPGRADE_REMOTE_RESPONDER").ok_or("responder root")?);
++    let at = u64::from_be_bytes(array(&path, "reopen-test-time")?);
++    refresh_owner(&path, at)
++}
+--- a/tests/owned_connection.rs
++++ b/tests/owned_connection.rs
+@@ -1104,7 +1104,10 @@
+         |(_, module)| format!("{module}::service_peer_process"),
+     );
+     Ok(OwnedChild(
+-        Command::new(std::env::current_exe()?)
++        Command::new(match std::env::var_os("QPC_UPGRADE_PEER") {
++            Some(binary) => PathBuf::from(binary),
++            None => std::env::current_exe()?,
++        })
+             .args(["--exact", &process_test, "--nocapture"])
+             .env(
+                 "QPERIAPT_PUBLIC_SERVICE_PARENT_PID",

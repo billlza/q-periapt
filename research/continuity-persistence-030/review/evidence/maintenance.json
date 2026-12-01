@@ -1,0 +1,268 @@
+{
+  "android": {
+    "abis": {
+      "contract_path": "crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-020.json",
+      "contract_sha256": "f39be62e663e95291d37f0acdb5aa0f2375cdee3e93ac6de0cef322c287e9836",
+      "export_count": 51,
+      "exports_sha256": "ed5845661ad54fa37b4fc7b143cb833471bcfbd5d08a8b368b808c68b5ed2e39",
+      "major": 2,
+      "platform": "android-aar",
+      "runtime_identity": {
+        "abis": [
+          "arm64-v8a",
+          "x86_64",
+          "armeabi-v7a",
+          "x86"
+        ],
+        "jni_library": "libqperiapt_jni_abi2.so",
+        "loader_order": [
+          "q_periapt_ffi_abi2",
+          "qperiapt_jni_abi2"
+        ],
+        "runtime_library": "libq_periapt_ffi_abi2.so"
+      },
+      "shared_filename": "libq_periapt_ffi_abi2.so",
+      "static_filename": "not-shipped-abi2"
+    },
+    "bundle_sha256": "73f542d98064c0cac109d356bb3fcc926797f7b4ed7f0081d1f2b099431a0338",
+    "c_exports": 51,
+    "control_020": "Optimized physical consumer rejected the retained input after queued cancellation",
+    "control_020_raw_sha256": "92180c8549d413c3becab3ae5a841648e6f0e9e6c8d67d8beb77a85f16be23c0",
+    "coordinate": "dev.qperiapt:q-periapt-android:0.2.1",
+    "installed_minified_consumer_apks": {
+      "full": "6f34c90fb8506dc09c645f429924b631201923c78662ddc50113725399210e9e",
+      "minimal": "bf106a1fa1271616146e88acadb9e96b9745a37450d97eed91a729ee6f026148"
+    },
+    "jni_methods": 26,
+    "runtime": {
+      "aar_sha256": "bd020b508f8d23945a880b7efbd3bbe70611b0b753de703b2f367bb2366245bc",
+      "abi": "arm64-v8a",
+      "apk_sha256": "62e788fa43c09ca38d036aa9f81b9345dbf8203eaae956bfc9e7b87694875291",
+      "device_api": "37",
+      "facade": "aar",
+      "passed": true,
+      "sdk_jar_sha256": "491d4309dfeee4f980a30d77879bd0fcfb10484306147b7d142478893b58147b"
+    }
+  },
+  "apple_020_r1": {
+    "archives": {
+      "QPeriapt": {
+        "name": "QPeriapt-Swift-SDK-0.2.0.zip",
+        "sha256": "599786db581f641525353f32ac7c63b2c0f69fcbb70f159a82c5d1e1b47d2706"
+      },
+      "QPeriaptContinuity": {
+        "name": "QPeriaptContinuity-Apple-0.2.0-r1.zip",
+        "sha256": "273f2dcdd7521a0c55f8ec36c879c7823ed276b9f0f8cbdc38d1f86e84fca16a"
+      }
+    },
+    "ios_builds": [
+      {
+        "architecture": "arm64",
+        "configuration": "Release",
+        "platform": "iphoneos",
+        "products": [
+          "QPeriaptSDK",
+          "QPeriaptContinuity"
+        ]
+      },
+      {
+        "architecture": "arm64",
+        "configuration": "Release",
+        "platform": "iphonesimulator",
+        "products": [
+          "QPeriaptSDK",
+          "QPeriaptContinuity"
+        ]
+      },
+      {
+        "architecture": "x86_64",
+        "configuration": "Release",
+        "platform": "iphonesimulator",
+        "products": [
+          "QPeriaptSDK",
+          "QPeriaptContinuity"
+        ]
+      }
+    ],
+    "macos": [
+      {
+        "configuration": "Debug",
+        "products": [
+          "QPeriaptSDK"
+        ],
+        "runtime": [
+          "SDK_KEM_KDF_PASS"
+        ]
+      },
+      {
+        "configuration": "Release",
+        "products": [
+          "QPeriaptSDK"
+        ],
+        "runtime": [
+          "SDK_KEM_KDF_PASS"
+        ]
+      },
+      {
+        "configuration": "Debug",
+        "products": [
+          "QPeriaptContinuity"
+        ],
+        "runtime": [
+          "CONTINUITY_NATIVE_OWNER_PASS"
+        ]
+      },
+      {
+        "configuration": "Release",
+        "products": [
+          "QPeriaptContinuity"
+        ],
+        "runtime": [
+          "CONTINUITY_NATIVE_OWNER_PASS"
+        ]
+      },
+      {
+        "configuration": "Debug",
+        "products": [
+          "QPeriaptSDK",
+          "QPeriaptContinuity"
+        ],
+        "runtime": [
+          "SDK_KEM_KDF_PASS",
+          "CONTINUITY_NATIVE_OWNER_PASS"
+        ]
+      },
+      {
+        "configuration": "Release",
+        "products": [
+          "QPeriaptSDK",
+          "QPeriaptContinuity"
+        ],
+        "runtime": [
+          "SDK_KEM_KDF_PASS",
+          "CONTINUITY_NATIVE_OWNER_PASS"
+        ]
+      }
+    ]
+  },
+  "clippy": "CLI all features and all targets; warnings denied",
+  "first_user_timings_received": 0,
+  "independent_human_reviews_received": 0,
+  "maintenance_commit": "174fd74ce7016ffc9bc2fd8270f1f3c5d87d6c15",
+  "npm_preview": {
+    "installed_nodes": [
+      "v24.22.3",
+      "v26.10.0"
+    ],
+    "sha256": "414452fdc43eb75023c800a0b3e844cde1b04009d716019ce79d195b026a363e",
+    "typescript": "7.0.2 strict NodeNext passed",
+    "version": "0.3.0-alpha.1"
+  },
+  "registry_publication": false,
+  "released_c": {
+    "archive_sha256": "3f949a7cf0b7f7b07579c70465741e7c0549fe10528cf400e0f58de1b4261def",
+    "consumers": {
+      "dynamic": {
+        "exit": 0,
+        "linked_product_dylib": true,
+        "output": "SDK_ABI2_C_CONSUMER_PASS"
+      },
+      "static": {
+        "exit": 0,
+        "linked_product_dylib": false,
+        "output": "SDK_ABI2_C_CONSUMER_PASS"
+      }
+    }
+  },
+  "rust": {
+    "archives": {
+      "q-periapt-backends": {
+        "bytes": 4945570,
+        "file": "q-periapt-backends-0.2.1.crate",
+        "sha256": "f8bbc2cbe89771a752ce629cd494b183abd7286e1540eeb0a57f5d63d6a23a72"
+      },
+      "q-periapt-cli": {
+        "bytes": 58840,
+        "file": "q-periapt-cli-0.2.1.crate",
+        "sha256": "267d0b79a52b46d0cac07950e4d4f2f84c1a5c7fb4ddf5f12158df4f4cfb0afd"
+      },
+      "q-periapt-core": {
+        "bytes": 19737,
+        "file": "q-periapt-core-0.2.1.crate",
+        "sha256": "41c3131a9e2662bde3f6a60a260a1533113a2976a7e42eb1183274cde029e5cf"
+      },
+      "q-periapt-ffi": {
+        "bytes": 98752,
+        "file": "q-periapt-ffi-0.2.1.crate",
+        "sha256": "7f714e8965901aa00412a31389f187b5af0f8a830a988a0b433a7b0bb0c9249d"
+      },
+      "q-periapt-host-store": {
+        "bytes": 97962,
+        "file": "q-periapt-host-store-0.2.1.crate",
+        "sha256": "97e8026fb8af51a5ae75722c377cc003d38218282e8e91452496a05d53b12d1f"
+      },
+      "q-periapt-kem": {
+        "bytes": 12887,
+        "file": "q-periapt-kem-0.2.1.crate",
+        "sha256": "b4d52f44a44382feeaab98a00b90a2756c4fdec06939a45cb181cdd6285364a7"
+      },
+      "q-periapt-mlkem-native-sys": {
+        "bytes": 219080,
+        "file": "q-periapt-mlkem-native-sys-0.2.1.crate",
+        "sha256": "0d7b765b00a59146cf23b512fefd8ef23a9c37de5c1d9462c422c8154a2792a2"
+      },
+      "q-periapt-policy": {
+        "bytes": 22780,
+        "file": "q-periapt-policy-0.2.1.crate",
+        "sha256": "ae43bd1ca433ff5788250aad70b1da3dbde571c00cf71bf5759e8019cd8d3e12"
+      },
+      "q-periapt-rustls": {
+        "bytes": 52591,
+        "file": "q-periapt-rustls-0.2.1.crate",
+        "sha256": "378e78522a487e17d675155bbf9357c8af3ff0e3a2b2e4ee28c8e41d569be00f"
+      },
+      "q-periapt-sdk": {
+        "bytes": 34909,
+        "file": "q-periapt-sdk-0.2.1.crate",
+        "sha256": "51fad0564be2cc84ea67cb728003d9e758d76bf1599768acdcf79ef1eb3a911f"
+      },
+      "q-periapt-sig": {
+        "bytes": 7799,
+        "file": "q-periapt-sig-0.2.1.crate",
+        "sha256": "881ff650bd16f3f3f2edbdc523e6b65365c9de1db172cb08384e4e9982d84c70"
+      },
+      "q-periapt-wasm": {
+        "bytes": 23459,
+        "file": "q-periapt-wasm-0.2.1.crate",
+        "sha256": "1723ce965e0bfbb3c735361feff120ebdb2ec682cfed1912f4fb85b7a44645fc"
+      }
+    },
+    "cli_sha256": "88850716e2c0715e8d391dac1fbb1ddd8edcec5485ce637e3e58d8f5b59745af",
+    "consumer_tests": 4,
+    "external_consumer_packages": 101,
+    "input_report_sha256": "3b1f4c50e86e32b36e7babcbe6553f82ee990f9177c115bed07703782f9fc1da",
+    "installed_cli_reports": "passed",
+    "publication_performed": false,
+    "source_commit": "04745149bc9f40020ae3602d3c17563e616f7737",
+    "version": "0.2.1"
+  },
+  "rust_audits": {
+    "fuzz": {
+      "advisory_db_commit": "de4a3c7e9234de943aab02d2def9a317873c6dc4",
+      "lockfile_sha256": "5ba72b497c3bd919ba30b14d92f1769c1c4df75727bac8c42560ad6beef3303e",
+      "packages": 51,
+      "vulnerabilities": 0,
+      "warnings": 0
+    },
+    "workspace": {
+      "advisory_db_commit": "de4a3c7e9234de943aab02d2def9a317873c6dc4",
+      "lockfile_sha256": "8b4622d872a61f7dbe70f008b4c9cd8e7e6a7c8bc93142f9a11bdbc3befcd6ac",
+      "packages": 290,
+      "vulnerabilities": 0,
+      "warnings": 0
+    }
+  },
+  "source_tree_sha256": "f87a83ca90122aca2d467a97340f16a772d659958939bbff07b2c86fb8103357",
+  "test_suites": 55,
+  "workspace_release_tests": 711
+}

@@ -1,0 +1,26 @@
+diff --git a/tests/owned_connection.rs b/tests/owned_connection.rs
+index ab462a50..c930005b 100644
+--- a/tests/owned_connection.rs
++++ b/tests/owned_connection.rs
+@@ -9,7 +9,7 @@ use p::connection_transport::{
+ use q_periapt_continuity_identity_candidate as p;
+ use q_periapt_host_store::{
+     filesystem::{
+-        open_private_database, provision_private_file, OwnedPrivateDirectory, PrivateDatabaseError,
++        open_private_database, publish_private_bytes, OwnedPrivateDirectory, PrivateDatabaseError,
+     },
+     PolicyStore,
+ };
+@@ -1059,10 +1059,8 @@ impl Consumer for Application {
+             Err(e) if e.kind() == io::ErrorKind::NotFound => {}
+             Err(e) => return Err(e),
+         }
+-        provision_private_file(&self.path.join(&name), io::Error::other, |mut file| {
+-            file.write_all(&bytes)?;
+-            file.sync_all()
+-        })?;
++        publish_private_bytes(&self.path.join(&name), &bytes)
++            .map_err(|error| io::Error::new(error.operation().kind(), error))?;
+         if self.mode == "crash-after-application" {
+             std::process::exit(77);
+         }

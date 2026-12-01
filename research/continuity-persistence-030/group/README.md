@@ -16,3 +16,20 @@ retrying after reopening preserves the digest and every acknowledged message
 ID. Run it using the [migration workload](../upgrade/run.py). The submission
 window, queue wait, cancellation and concurrent application service throughput
 of a production batch scheduler have yet to be measured.
+
+Two concurrent callers submitted authenticated ACKs to the same owner after
+the original receivers had durably consumed their messages. Eight paired
+windows per variant followed one warm-up pair, with order alternated. From
+synchronized admission through both replies, unary retirement reached 26.72
+ACKs/s and grouped retirement reached 52.61 ACKs/s. The median for the pair
+changed from 73.72 ms to 36.91 ms. Revisions were two and one, respectively.
+The observed 1.97× ratio applies to this ACK-only local stage. No production
+queue, Witness group, connection traffic or service-level gain is inferred.
+A preliminary run hit its four-message rekey requirement. The measured
+fixture selected the documented budget of 32 for all 18 windows and both
+variants. The source and both window timings are in
+[the executable experiment](measure.py) and the [observations](evidence/RESULTS.json).
+
+```sh
+python3 research/continuity-persistence-030/group/measure.py target/upgrade-build target/group-measurements
+```

@@ -1,0 +1,350 @@
+{
+  "browser": "156.0.8078.80",
+  "interoperability": [
+    {
+      "encodedAssetBytes": 1834583,
+      "firstEncapsulationMs": 40.799999952316284,
+      "other": "web/sdk",
+      "profile": "web",
+      "resources": [
+        {
+          "decoded": 4206041,
+          "encoded": 1617234,
+          "path": "/web/q_periapt_sdk_wasm_bg.wasm"
+        },
+        {
+          "decoded": 368684,
+          "encoded": 167887,
+          "path": "/web/sdk/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "encodedAssetBytes": 1834583,
+      "firstEncapsulationMs": 31.90000009536743,
+      "other": "web",
+      "profile": "web/sdk",
+      "resources": [
+        {
+          "decoded": 368684,
+          "encoded": 167887,
+          "path": "/web/sdk/q_periapt_sdk_wasm_bg.wasm"
+        },
+        {
+          "decoded": 4206041,
+          "encoded": 1617234,
+          "path": "/web/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    }
+  ],
+  "medians": {
+    "web": 25.700000047683716,
+    "web/sdk": 11.700000047683716
+  },
+  "modules": {
+    "web": {
+      "gzip": 1617234,
+      "raw": 4206041,
+      "sha256": "e73a60de684492f4a512d055acc230dc874aec05d5fd5ccafdf911b14c1f6de2"
+    },
+    "web/sdk": {
+      "gzip": 167887,
+      "raw": 368684,
+      "sha256": "fcea4058e804a5065be93c6f9d7f6ae334a2036b4cc77bc746b54c999a201998"
+    }
+  },
+  "observations": [
+    {
+      "block": 0,
+      "encodedAssetBytes": 1660694,
+      "firstEncapsulationMs": 31.299999952316284,
+      "other": null,
+      "profile": "web",
+      "resources": [
+        {
+          "decoded": 4206041,
+          "encoded": 1617234,
+          "path": "/web/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 0,
+      "encodedAssetBytes": 173889,
+      "firstEncapsulationMs": 12,
+      "other": null,
+      "profile": "web/sdk",
+      "resources": [
+        {
+          "decoded": 368684,
+          "encoded": 167887,
+          "path": "/web/sdk/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 1,
+      "encodedAssetBytes": 173889,
+      "firstEncapsulationMs": 13.5,
+      "other": null,
+      "profile": "web/sdk",
+      "resources": [
+        {
+          "decoded": 368684,
+          "encoded": 167887,
+          "path": "/web/sdk/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 1,
+      "encodedAssetBytes": 1660694,
+      "firstEncapsulationMs": 26.09999990463257,
+      "other": null,
+      "profile": "web",
+      "resources": [
+        {
+          "decoded": 4206041,
+          "encoded": 1617234,
+          "path": "/web/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "encodedAssetBytes": 1660694,
+      "firstEncapsulationMs": 25.799999952316284,
+      "other": null,
+      "profile": "web",
+      "resources": [
+        {
+          "decoded": 4206041,
+          "encoded": 1617234,
+          "path": "/web/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "encodedAssetBytes": 173889,
+      "firstEncapsulationMs": 11.399999856948853,
+      "other": null,
+      "profile": "web/sdk",
+      "resources": [
+        {
+          "decoded": 368684,
+          "encoded": 167887,
+          "path": "/web/sdk/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 3,
+      "encodedAssetBytes": 173889,
+      "firstEncapsulationMs": 11.799999952316284,
+      "other": null,
+      "profile": "web/sdk",
+      "resources": [
+        {
+          "decoded": 368684,
+          "encoded": 167887,
+          "path": "/web/sdk/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 3,
+      "encodedAssetBytes": 1660694,
+      "firstEncapsulationMs": 24.399999856948853,
+      "other": null,
+      "profile": "web",
+      "resources": [
+        {
+          "decoded": 4206041,
+          "encoded": 1617234,
+          "path": "/web/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "encodedAssetBytes": 1660694,
+      "firstEncapsulationMs": 24.200000047683716,
+      "other": null,
+      "profile": "web",
+      "resources": [
+        {
+          "decoded": 4206041,
+          "encoded": 1617234,
+          "path": "/web/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "encodedAssetBytes": 173889,
+      "firstEncapsulationMs": 11.5,
+      "other": null,
+      "profile": "web/sdk",
+      "resources": [
+        {
+          "decoded": 368684,
+          "encoded": 167887,
+          "path": "/web/sdk/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 5,
+      "encodedAssetBytes": 173889,
+      "firstEncapsulationMs": 11.5,
+      "other": null,
+      "profile": "web/sdk",
+      "resources": [
+        {
+          "decoded": 368684,
+          "encoded": 167887,
+          "path": "/web/sdk/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 5,
+      "encodedAssetBytes": 1660694,
+      "firstEncapsulationMs": 28.399999856948853,
+      "other": null,
+      "profile": "web",
+      "resources": [
+        {
+          "decoded": 4206041,
+          "encoded": 1617234,
+          "path": "/web/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 6,
+      "encodedAssetBytes": 1660694,
+      "firstEncapsulationMs": 26.399999856948853,
+      "other": null,
+      "profile": "web",
+      "resources": [
+        {
+          "decoded": 4206041,
+          "encoded": 1617234,
+          "path": "/web/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 6,
+      "encodedAssetBytes": 173889,
+      "firstEncapsulationMs": 11.600000143051147,
+      "other": null,
+      "profile": "web/sdk",
+      "resources": [
+        {
+          "decoded": 368684,
+          "encoded": 167887,
+          "path": "/web/sdk/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 7,
+      "encodedAssetBytes": 173889,
+      "firstEncapsulationMs": 12.200000047683716,
+      "other": null,
+      "profile": "web/sdk",
+      "resources": [
+        {
+          "decoded": 368684,
+          "encoded": 167887,
+          "path": "/web/sdk/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 7,
+      "encodedAssetBytes": 1660694,
+      "firstEncapsulationMs": 25.600000143051147,
+      "other": null,
+      "profile": "web",
+      "resources": [
+        {
+          "decoded": 4206041,
+          "encoded": 1617234,
+          "path": "/web/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 8,
+      "encodedAssetBytes": 1660694,
+      "firstEncapsulationMs": 24.59999990463257,
+      "other": null,
+      "profile": "web",
+      "resources": [
+        {
+          "decoded": 4206041,
+          "encoded": 1617234,
+          "path": "/web/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 8,
+      "encodedAssetBytes": 173889,
+      "firstEncapsulationMs": 11,
+      "other": null,
+      "profile": "web/sdk",
+      "resources": [
+        {
+          "decoded": 368684,
+          "encoded": 167887,
+          "path": "/web/sdk/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 9,
+      "encodedAssetBytes": 173889,
+      "firstEncapsulationMs": 13.599999904632568,
+      "other": null,
+      "profile": "web/sdk",
+      "resources": [
+        {
+          "decoded": 368684,
+          "encoded": 167887,
+          "path": "/web/sdk/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    },
+    {
+      "block": 9,
+      "encodedAssetBytes": 1660694,
+      "firstEncapsulationMs": 25.399999856948853,
+      "other": null,
+      "profile": "web",
+      "resources": [
+        {
+          "decoded": 4206041,
+          "encoded": 1617234,
+          "path": "/web/q_periapt_sdk_wasm_bg.wasm"
+        }
+      ]
+    }
+  ],
+  "package": {
+    "installed_node_tests": "passed",
+    "manifest_sha256": "a65103e64062ae4d2e3347cfebb38cc1a280e91a611d3fb204bbc655fb32e0fe",
+    "name": "q-periapt-sdk-wasm",
+    "npm_version": "12.1.0",
+    "sha256": "414452fdc43eb75023c800a0b3e844cde1b04009d716019ce79d195b026a363e",
+    "source_bound": true,
+    "sources_unchanged": true,
+    "typescript": "7.0.2 strict NodeNext passed",
+    "version": "0.3.0-alpha.1"
+  }
+}
