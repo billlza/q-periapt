@@ -1,5 +1,12 @@
 # Q-Periapt WASM SDK — 0.2.0
 
+Source builds for the next release add a browser entry for signed policy,
+key encapsulation and derivation. Import the default initializer and the
+owned SDK classes from `q-periapt-sdk-wasm/web/sdk`. Call `await initialize()`
+before using them. Each entry owns its WASM instance. Exchange encoded public
+keys and ciphertexts between entries and keep handles in their originating
+instance. For durable sessions and recovery, select `q-periapt-sdk-wasm/web`.
+
 The product entry verifies ML-DSA-65 signed policy, obtains fresh platform
 cryptographic randomness and keeps hybrid private keys in explicit owners.
 Install the [0.2.0 npm tarball](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-sdk-wasm-0.2.0.tgz) directly from GitHub Releases.

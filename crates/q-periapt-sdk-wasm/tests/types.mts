@@ -4,6 +4,10 @@ import initialize, { QPeriaptRuntime as WebRuntime,
   QPeriaptContinuityPolicyRequest } from 'q-periapt-sdk-wasm/web';
 import { QPeriaptExpert as WebExpert } from 'q-periapt-sdk-wasm/web/expert';
 import { QPeriaptPolicyStore } from 'q-periapt-sdk-wasm/web/storage';
+import initializeSDK, { QPeriaptRuntime as BrowserSDKRuntime } from 'q-periapt-sdk-wasm/web/sdk';
+const sdkInitialization: Promise<void> = initializeSDK();
+void sdkInitialization;
+void BrowserSDKRuntime;
 const data = new Uint8Array();
 const policyOperation: Uint8Array = QPeriaptContinuityPolicyRequest.new_operation_id();
 void policyOperation;

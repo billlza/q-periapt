@@ -27,12 +27,14 @@ TARGET = "wasm32-unknown-unknown"
 CONTENTS = "PACKAGE_CONTENTS.json"
 MTIME = 946684800
 GENERATED = ("q_periapt_sdk_wasm.js", "q_periapt_sdk_wasm.d.ts", "q_periapt_sdk_wasm_bg.wasm")
+# (wasm-pack target, package directory, Cargo features).
+BUILDS = (("nodejs", "node", ()), ("web", "web", ("browser-continuity",)), ("web", "web/sdk", ()))
 POLICIES = ("signed-policy-vectors.json", "sdk-policy-revocation-vectors.json", "sdk-policy-update-vectors.json")
 HOST_MODULES = {f"web/{name}": CANDIDATE / "src/storage/browser" / name
                  for name in ("storage-root.js", "storage-database.js", "storage-catalogue.js", "storage-opening.js")}
 HOST_MODULES["web/bounded-fetch.js"] = CANDIDATE / "src/browser/bounded-fetch.js"
 HOST_MODULES["web/application.js"] = CANDIDATE / "src/browser/application.js"
-HOST_MODULES.update({f"{target}/input.mjs": CRATE / "src/input.mjs" for target in ("node", "web")})
+HOST_MODULES.update({f"{folder}/input.mjs": CRATE / "src/input.mjs" for _, folder, _ in BUILDS})
 NOTICES = ("LICENSE", "LICENSES/Apache-2.0.txt", "LICENSES/MIT.txt", "LICENSES/Rust-1.98.1-library.html")
 VENDOR_NOTICES = ("LICENSE.mlkem-native", "PROVENANCE.md", "INVENTORY.sha256", "LICENSE-INVENTORY.md")
 CONSUMER_FILES = ("product.cjs", "installed.mjs", "browser.html", "browser-acceptance.js",
@@ -149,7 +151,7 @@ def verify(root: Path, manifest_sha256: str) -> dict:
         source = snapshot(path)
         require(actual.get(relative) == {"sha256": source.sha256, "bytes": source.size},
                 f"WASM SDK notice or README differs: {relative}")
-    for environment in ("node", "web"):
+    for _, environment, _ in BUILDS:
         for name in GENERATED:
             require(f"{environment}/{name}" in actual, "WASM SDK generated payload is incomplete")
     for relative, path in HOST_MODULES.items():
@@ -266,19 +268,20 @@ def build(output: Path) -> dict:
     require(tools["npm"] == "12.1.0", "WASM SDK producer requires npm 12.1.0")
     require(tools["wasm-pack"] == "wasm-pack 0.15.0", "WASM SDK requires pinned wasm-pack 0.15.0")
     require(int(tools["node"].split(".")[0].lstrip("v")) >= 24, "WASM SDK requires Node >=24")
-    for target in ("nodejs", "web"):
+    for target, folder, features in BUILDS:
+        build_name = folder.replace("/", "-")
         run(["wasm-pack", "build", str(CRATE), "--mode", "no-install", "--target", target,
-             "--release", "--out-dir", str(output / "generated" / target), "--", "--locked",
+             "--release", "--out-dir", str(output / "generated" / build_name), "--", "--locked",
              "--target-dir", str(output / "cargo-target"),
-             *(["--features", "browser-continuity"] if target == "web" else [])],
-             output / f"build-{target}", ROOT)
+             *(["--features", ",".join(features)] if features else [])],
+             output / f"build-{build_name}", ROOT)
     package = output / "package"
     package.mkdir()
     for relative in entries(CRATE / "package"):
         copy(CRATE / "package" / relative, package / relative)
-    for source, destination in (("nodejs", "node"), ("web", "web")):
+    for _, destination, _ in BUILDS:
         for name in GENERATED:
-            copy(output / "generated" / source / name, package / destination / name)
+            copy(output / "generated" / destination.replace("/", "-") / name, package / destination / name)
     for relative, path in HOST_MODULES.items():
         copy(path, package / relative)
     copy(CRATE / "PackageREADME.md", package / "README.md")
