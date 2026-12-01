@@ -1,7 +1,7 @@
 //! `qperiapt` — auditability & migration CLI for the PQ/T hybrid suite.
 
 use clap::{Parser, Subcommand};
-use q_periapt_cli::{cbom, sbom, scan, scan_report_to_json, Finding, ScanError};
+use q_periapt_cli::{cbom, scan, scan_report_to_json, try_sbom, ScanError, ScanReport};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -125,7 +125,8 @@ fn emit(value: &serde_json::Value, out: Option<&Path>) -> ExitCode {
     emit_to_writer(value, out, &mut std::io::stdout().lock())
 }
 
-fn print_findings(findings: &[Finding]) {
+fn print_findings(report: &ScanReport) {
+    let findings = &report.findings;
     let (mut crit, mut high, mut adv) = (0u32, 0u32, 0u32);
     for f in findings {
         match f.severity {
@@ -138,9 +139,9 @@ fn print_findings(findings: &[Finding]) {
             f.file, f.line, f.severity, f.category, f.token, f.recommendation
         );
     }
-    if findings.is_empty() {
+    if findings.is_empty() && report.errors.is_empty() {
         println!("no legacy / quantum-vulnerable crypto found.");
-    } else {
+    } else if !findings.is_empty() {
         println!(
             "\n{} finding(s): {crit} critical, {high} high, {adv} advisory",
             findings.len()
@@ -268,7 +269,13 @@ fn main() -> ExitCode {
             }
         }
         Cmd::Sbom { lock, out } => match std::fs::read_to_string(&lock) {
-            Ok(text) => emit(&sbom(&text), out.as_deref()),
+            Ok(text) => match try_sbom(&text) {
+                Ok(bom) => emit(&bom, out.as_deref()),
+                Err(error) => {
+                    eprintln!("error: invalid lockfile {}: {error}", lock.display());
+                    ExitCode::FAILURE
+                }
+            },
             Err(e) => {
                 eprintln!("error: cannot read {}: {e}", lock.display());
                 ExitCode::FAILURE
@@ -281,7 +288,7 @@ fn main() -> ExitCode {
                     serde_json::to_string_pretty(&scan_report_to_json(&report)).expect("serialize");
                 println!("{text}");
             } else {
-                print_findings(&report.findings);
+                print_findings(&report);
                 print_scan_errors(&report.errors);
             }
             if !report.errors.is_empty() {

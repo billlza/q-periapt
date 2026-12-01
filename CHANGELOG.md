@@ -6,6 +6,14 @@ connects each release to its source, packages, proofs and measurements.
 
 ## Unreleased
 
+### 0.2.1 maintenance
+
+- The CLI parses Cargo's TOML package records before opening an SBOM output
+  file. It reports invalid input explicitly. A partial text scan reports its
+  errors and emits the clean summary only after a complete scan.
+- Android async operations release their context snapshot when the worker
+  finishes. Cancelling an undispatched task releases its snapshot immediately.
+
 ### Documentation
 
 - Add a public evidence index with absolute links to the verified 0.2.0 release,

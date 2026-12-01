@@ -7,7 +7,7 @@
 //! - [`cbom`] — a CycloneDX 1.6 **Crypto** Bill of Materials of the suite's
 //!   cryptographic assets (algorithms, parameter sets, quantum-security levels),
 //!   derived from the crates that define them rather than retyped from them.
-//! - [`sbom`] — a CycloneDX 1.6 SBOM derived from a `Cargo.lock`.
+//! - [`try_sbom`] — a CycloneDX 1.6 SBOM derived from a `Cargo.lock`.
 //! - [`scan`] — a migration scanner that flags legacy / quantum-vulnerable
 //!   primitives (RSA, ECDSA, ECDH, DSA, NIST curves, MD5/SHA-1, 3DES, RC4) and
 //!   recommends a PQ/T replacement + policy.
@@ -26,6 +26,9 @@ use q_periapt_backends::{
 use q_periapt_core::{Kem, Xof256};
 use q_periapt_sig::{SigAlg, Signer};
 use serde_json::{json, Value};
+
+mod lock_inventory;
+pub use lock_inventory::{sbom, try_sbom};
 
 #[cfg(feature = "sdk-cbom")]
 mod sdk_cbom;
@@ -399,51 +402,6 @@ pub fn cbom() -> Value {
             "component": { "type": "application", "name": "q-periapt-hybrid-suite" },
             "tools": [{ "name": "q-periapt-cli", "vendor": "q-periapt-hybrid-suite" }],
         },
-        "components": components,
-    })
-}
-
-/// Build a CycloneDX 1.6 SBOM from the text of a `Cargo.lock`.
-#[must_use]
-pub fn sbom(cargo_lock: &str) -> Value {
-    let mut components = Vec::new();
-    let (mut name, mut version): (Option<String>, Option<String>) = (None, None);
-    let mut in_pkg = false;
-
-    let flush = |components: &mut Vec<Value>, name: &Option<String>, version: &Option<String>| {
-        if let (Some(n), Some(v)) = (name, version) {
-            components.push(json!({
-                "type": "library",
-                "bom-ref": format!("pkg:cargo/{n}@{v}"),
-                "name": n,
-                "version": v,
-                "purl": format!("pkg:cargo/{n}@{v}"),
-            }));
-        }
-    };
-
-    for line in cargo_lock.lines() {
-        let t = line.trim();
-        if t == "[[package]]" {
-            flush(&mut components, &name, &version);
-            name = None;
-            version = None;
-            in_pkg = true;
-        } else if in_pkg {
-            if let Some(v) = t.strip_prefix("name = ") {
-                name = Some(v.trim_matches('"').to_string());
-            } else if let Some(v) = t.strip_prefix("version = ") {
-                version = Some(v.trim_matches('"').to_string());
-            }
-        }
-    }
-    flush(&mut components, &name, &version);
-
-    json!({
-        "bomFormat": "CycloneDX",
-        "specVersion": "1.6",
-        "version": 1,
-        "metadata": { "component": { "type": "application", "name": "q-periapt-hybrid-suite" } },
         "components": components,
     })
 }

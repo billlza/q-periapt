@@ -54,7 +54,9 @@ Use try-with-resources or explicit `close` for every runtime, key, secret, deriv
 key and pending update. Runtime close revokes children; already admitted native
 operations keep their leases until they finish. Garbage collection is not a
 disposal mechanism in this binding. Caller-supplied executors must have bounded
-queues/concurrency. Cancellation before execution skips native work; a running
+queues/concurrency. The 0.2.1 source clears and releases the task's context copy
+on cancellation before dispatch and after a running operation finishes.
+Cancellation before execution skips native work; a running
 worker disposes an undelivered result after completion. A cancelled future is
 not proof that a native call has ended.
 
