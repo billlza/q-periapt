@@ -191,7 +191,6 @@ impl Managed {
         assert_eq!(image.protection, Protection::Local);
         *journal = DeviceJournal {
             active: Some(Active {
-                request_rosters: None,
                 db,
                 key,
                 owner,

@@ -13,7 +13,7 @@ fn selected_binding(enrollment: &DeviceEnrollment) -> Result<Option<[u8; 32]>, D
     let tx = active.database.begin_read().map_err(storage)?;
     let table = tx.open_table(TABLE).map_err(storage)?;
     Ok(table
-        .get(witness_handoff::ROW)
+        .get_owned(witness_handoff::ROW)
         .map_err(storage)?
         .map(|row| selection_binding(row.value())))
 }

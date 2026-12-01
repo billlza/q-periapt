@@ -52,7 +52,7 @@ impl Owners {
     ) -> Result<Option<[u8; 32]>, DurableError> {
         let read = self.db.begin_read().map_err(storage)?;
         let table = image_table(&read)?;
-        let wire = table.get(witness_handoff::ROW).map_err(storage)?;
+        let wire = table.get_owned(witness_handoff::ROW).map_err(storage)?;
         match (&plan.selection, wire) {
             (None, None) => Ok(None),
             (Some(selected), Some(wire)) => {

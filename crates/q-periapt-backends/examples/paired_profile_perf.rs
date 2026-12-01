@@ -41,10 +41,10 @@ const IMPLEMENTATION_IMPROVEMENT: &str = "implementation_improvement";
 const RELEASE_EVIDENCE_MODE: &str = "release_evidence";
 const PROFILE_DIAGNOSTIC_MODE: &str = "profile_diagnostic";
 #[cfg(qperiapt_performance_evidence)]
-const NATIVE_IMPLEMENTATION_ID: &str = "mlkem-native-2.0.0/aarch64-native-arith+fips202-v84a";
+const NATIVE_IMPLEMENTATION_ID: &str = "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a";
 #[cfg(qperiapt_performance_evidence)]
 const PORTABLE_REFERENCE_IMPLEMENTATION_ID: &str =
-    "mlkem-native-2.0.0/portable-c/evidence-only-reference";
+    "mlkem-native-2.1.0/portable-c/evidence-only-reference";
 #[cfg(qperiapt_performance_evidence)]
 const PORTABLE_REFERENCE_SCOPE: &str = "evidence_only_non_product_reference";
 #[cfg(qperiapt_performance_evidence)]

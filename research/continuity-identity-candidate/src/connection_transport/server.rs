@@ -22,8 +22,6 @@ impl ConnectionEndpoint {
             context,
             signer,
         } = actor;
-        let mut request_rosters = journal.request_rosters();
-        let journal = &mut *request_rosters;
         self.binding(context, false)?;
         let deadline = limits.deadline()?;
         check(context, cancel, deadline, &mut clock)?;

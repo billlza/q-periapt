@@ -333,7 +333,7 @@ fn child_rows(f: &Fixture) -> (Vec<u8>, Option<Vec<u8>>) {
         .expect("actual journal schema");
     (
         table
-            .get("image")
+            .get_owned("image")
             .expect("image")
             .expect("original image")
             .value()

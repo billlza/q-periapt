@@ -474,16 +474,16 @@ impl fmt::Debug for SyncFailure {
     }
 }
 impl StorageBackend for SyncFailure {
-    fn len(&self) -> io::Result<u64> {
+    fn len(&self) -> std::result::Result<u64, redb::BackendError> {
         self.inner.len()
     }
-    fn read(&self, offset: u64, out: &mut [u8]) -> io::Result<()> {
+    fn read(&self, offset: u64, out: &mut [u8]) -> std::result::Result<(), redb::BackendError> {
         self.inner.read(offset, out)
     }
-    fn write(&self, offset: u64, data: &[u8]) -> io::Result<()> {
+    fn write(&self, offset: u64, data: &[u8]) -> std::result::Result<(), redb::BackendError> {
         self.inner.write(offset, data)
     }
-    fn set_len(&self, len: u64) -> io::Result<()> {
+    fn set_len(&self, len: u64) -> std::result::Result<(), redb::BackendError> {
         self.inner.set_len(len)
     }
     fn try_lock_range(
@@ -493,17 +493,17 @@ impl StorageBackend for SyncFailure {
     ) -> std::result::Result<bool, redb::BackendError> {
         self.inner.try_lock_range(start, end)
     }
-    fn close(&self) -> io::Result<()> {
+    fn close(&self) -> std::result::Result<(), redb::BackendError> {
         self.inner.close()
     }
-    fn sync_data(&self) -> io::Result<()> {
+    fn sync_data(&self) -> std::result::Result<(), redb::BackendError> {
         if self.armed.swap(false, Ordering::SeqCst) {
             if let Some(runtime) = &self.close_on_sync {
                 self.inner.sync_data()?;
                 runtime.close();
                 Ok(())
             } else {
-                Err(io::Error::other("injected disk sync failure"))
+                Err(io::Error::other("injected disk sync failure").into())
             }
         } else {
             self.inner.sync_data()
@@ -977,9 +977,19 @@ fn recovery_requires_independent_roles_exact_predecessor_and_first_use_enrollmen
     Ok(())
 }
 
+thread_local! {
+    static RECOVERY_COMMIT_FAULT: std::cell::RefCell<Option<Arc<AtomicBool>>> = const { std::cell::RefCell::new(None) };
+}
+
+pub(super) fn arm_recovery_commit_fault() {
+    if let Some(armed) = RECOVERY_COMMIT_FAULT.take() {
+        armed.store(true, Ordering::SeqCst);
+    }
+}
+
 #[test]
 fn authority_recovery_commit_failures_reconcile_original_authorization() -> Result<()> {
-    for close_after_sync in [false, true] {
+    for (fail_during_growth, close_after_sync) in [(false, false), (false, true), (true, false)] {
         let folder = directory()?;
         let path = folder.path().canonicalize()?.join("recoverable.redb");
         let initial = signed(u32::MAX, true);
@@ -1031,7 +1041,11 @@ fn authority_recovery_commit_failures_reconcile_original_authorization() -> Resu
                 recovery,
             }),
         };
-        armed.store(true, Ordering::SeqCst);
+        if fail_during_growth {
+            armed.store(true, Ordering::SeqCst);
+        } else {
+            RECOVERY_COMMIT_FAULT.set(Some(Arc::clone(&armed)));
+        }
         let error = store.recover_authority(&auth, &next.policy, &next.signature);
         if close_after_sync {
             assert!(matches!(
@@ -1040,8 +1054,17 @@ fn authority_recovery_commit_failures_reconcile_original_authorization() -> Resu
                     q_periapt_sdk::Error::Closed
                 ))
             ));
+        } else if fail_during_growth {
+            assert!(
+                matches!(&error, Err(StoreError::Storage(e))
+                if matches!(e.as_ref(), redb::Error::Io(cause) if cause.to_string() == "injected disk sync failure")),
+                "recovery returned {error:?}"
+            );
         } else {
-            assert!(matches!(error, Err(StoreError::CommitUncertain(_))));
+            assert!(
+                matches!(error, Err(StoreError::CommitUncertain(_))),
+                "recovery returned {error:?}"
+            );
         }
         assert!(matches!(
             runtime.is_enabled(),

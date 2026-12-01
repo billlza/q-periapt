@@ -8,7 +8,7 @@ use crate::{
     policy_publisher::{Anchor, BootstrapMode, Publisher, Request},
 };
 use std::path::PathBuf;
-use webauthn_authenticator_rs::{softpasskey::SoftPasskey, WebauthnAuthenticator};
+use webauthn_authenticator_rs::softpasskey::SoftPasskey;
 
 mod crash;
 mod inputs;
@@ -19,7 +19,7 @@ mod witness;
 struct Case {
     path: PathBuf,
     host: Service,
-    auth: WebauthnAuthenticator<SoftPasskey>,
+    auth: SoftPasskey,
     token: String,
     invitation: Invitation,
     first: Vec<u8>,

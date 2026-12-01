@@ -10,7 +10,7 @@ cargo add 'q-periapt-mlkem-native-sys@=0.2.0'
 
 This crate is the single native-code and `unsafe` boundary for Q-Periapt's
 target-selected ML-KEM implementation. It vendors the `mlkem/` subtree from
-`pq-code-package/mlkem-native` v2.0.0 and exposes only safe, allocation-free,
+`pq-code-package/mlkem-native` v2.1.0 and exposes only safe, allocation-free,
 exact-array Rust operations for ML-KEM-512, ML-KEM-768, and ML-KEM-1024. The
 public `IMPLEMENTATION_ID` reports the build configuration;
 `active_implementation_id()` reports the implementation selected in the process.
@@ -62,7 +62,7 @@ functions and upstream's `SecureZeroMemory` path. These helpers and the selected
 assembly are part of this crate's integration TCB. The crate is `no_std` at the
 Rust runtime boundary, but building it requires a supported C compiler.
 
-mlkem-native v2.0.0 declares its randomized functions even when their
+mlkem-native v2.1.0 declares its randomized functions even when their
 definitions are disabled, which conflicts with strict GCC diagnostics once the
 upstream API has static linkage. The translation unit therefore retains those
 functions as unreachable static-inline code and binds a private random-byte
@@ -102,7 +102,7 @@ their default implementation mapping is unchanged. Higher-level backends, SDK,
 FFI and CT harness crates forward the same feature. It is not enabled by default
 until native Linux qualification and performance/release gates are complete.
 
-The candidate compiles the unchanged v2.0.0 portable implementation and the
+The candidate compiles the v2.1.0 portable implementation and the
 upstream AVX2 arithmetic/four-way Keccak implementation into distinct hidden
 namespaces. C code in both units uses `-march=x86-64 -mno-avx -mno-avx2`; only the
 separate assembly unit contains AVX instructions. Rust CPU/feature overrides and
@@ -119,8 +119,8 @@ process, and never contains key or policy material. Capability-based portable
 selection preserves the exact ML-KEM algorithm, key/ciphertext encodings, key
 checks and implicit rejection. There is no classical KEM fallback.
 
-Build identity is `mlkem-native-2.0.0/x86_64-avx2+portable-dispatch`. Active identity
-is either `mlkem-native-2.0.0/x86_64-native-arith+fips202-avx2` or the unchanged
+Build identity is `mlkem-native-2.1.0/x86_64-avx2+portable-dispatch`. Active identity
+is either `mlkem-native-2.1.0/x86_64-native-arith+fips202-avx2` or the unchanged
 portable identity. Capture the active identity inside instrumentation as well:
 an AVX2 build running the portable path is not an AVX2 CT/performance result.
 This new dispatcher and its assembly are integration TCB; upstream proofs do

@@ -308,7 +308,7 @@ impl StateRepository {
             |_| RepositoryError::InsecureOrMissingStore,
             |file| {
                 let database = Database::builder()
-                    .create_file(file)
+                    .create_with_backend(redb::backends::FileBackend::new(file))
                     .map_err(|_| RepositoryError::CorruptStore)?;
                 let transaction = durable_write(&database)?;
                 {
@@ -1131,7 +1131,7 @@ fn replay_history(
         return Err(RepositoryError::InvalidHistory);
     }
     let mut entries = history
-        .range::<u64>(..)
+        .range(..)
         .map_err(|_| RepositoryError::CorruptStore)?;
     let Some(first) = entries.next() else {
         return Err(RepositoryError::InvalidHistory);
@@ -1313,7 +1313,7 @@ fn read_pending(database: &Database) -> Result<Option<PendingRecord>, Repository
     let meta = transaction
         .open_table(META_TABLE)
         .map_err(|_| RepositoryError::CorruptStore)?;
-    meta.get(META_PENDING)
+    meta.get_owned(META_PENDING)
         .map_err(|_| RepositoryError::CorruptStore)?
         .map(|value| decode_pending(value.value()))
         .transpose()
@@ -1330,7 +1330,7 @@ fn reject_restart_sessions(database: &Database) -> Result<u64, RepositoryError> 
             return Err(RepositoryError::CorruptStore);
         }
         for entry in sessions
-            .range::<&[u8]>(..)
+            .range(..)
             .map_err(|_| RepositoryError::CorruptStore)?
         {
             let (id, head) = entry.map_err(|_| RepositoryError::CorruptStore)?;
@@ -1371,7 +1371,7 @@ fn validate_used_capabilities(
         return Err(RepositoryError::CorruptStore);
     }
     for entry in capabilities
-        .range::<&[u8]>(..)
+        .range(..)
         .map_err(|_| RepositoryError::CorruptStore)?
     {
         let (session_id, head) = entry.map_err(|_| RepositoryError::CorruptStore)?;
@@ -1411,7 +1411,7 @@ fn decode_ack_journal(
     ids.try_reserve(usize::try_from(count).map_err(|_| RepositoryError::CorruptStore)?)
         .map_err(|_| RepositoryError::CorruptStore)?;
     for entry in journal
-        .range::<&[u8]>(..)
+        .range(..)
         .map_err(|_| RepositoryError::CorruptStore)?
     {
         let (key, value) = entry.map_err(|_| RepositoryError::CorruptStore)?;

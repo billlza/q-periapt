@@ -33,7 +33,7 @@ pub(super) fn expired_snapshot(
         let table = tx.open_table(roots)?;
         serde_json::from_slice(
             table
-                .get(account.application_id.as_slice())?
+                .get_owned(account.application_id.as_slice())?
                 .ok_or("root")?
                 .value(),
         )?

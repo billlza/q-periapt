@@ -139,7 +139,10 @@ impl AuthorityStore {
         if table.len().map_err(fail)? != 1 {
             return Err(Error::Internal);
         }
-        let value = table.get("state").map_err(fail)?.ok_or(Error::Internal)?;
+        let value = table
+            .get_owned("state")
+            .map_err(fail)?
+            .ok_or(Error::Internal)?;
         let config: Config = decode(value.value())?;
         let operations = tx.open_table(OPERATIONS).map_err(fail)?;
         if config.schema != 1
@@ -161,7 +164,7 @@ impl AuthorityStore {
         }
         if let Cursor::Pending { operation } = config.cursor {
             let value = operations
-                .get(operation.as_slice())
+                .get_owned(operation.as_slice())
                 .map_err(fail)?
                 .ok_or(Error::Internal)?;
             let record: Record = decode(value.value())?;
@@ -180,7 +183,7 @@ impl AuthorityStore {
         let tx = self.db.begin_read().map_err(fail)?;
         let table = tx.open_table(OPERATIONS).map_err(fail)?;
         let record = table
-            .get(operation.as_slice())
+            .get_owned(operation.as_slice())
             .map_err(fail)?
             .map(|v| decode::<Record>(v.value()))
             .transpose()?;

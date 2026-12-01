@@ -483,7 +483,6 @@ impl BootstrapCancellationJournal {
             _ => return Err(DurableError::Conflict),
         }
         let mut active = Active {
-            request_rosters: None,
             db,
             key,
             owner,

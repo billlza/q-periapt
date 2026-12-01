@@ -153,6 +153,11 @@ strict verification run. Node 24.0.0 remains the independent minimum-runtime
 check; it is not the package producer. Fresh platform, package and runtime
 qualification must bind this updated source before release.
 
+The 0.3.0 research candidate updates the C provider to mlkem-native 2.1.0
+and the storage backend to redb 5.0. The source inventory and archive pins
+for the current C build are in [vendor provenance](../crates/q-periapt-mlkem-native-sys/vendor/PROVENANCE.md).
+The dated release qualifications below retain their original input versions.
+
 ## C dependency and compiler selection
 
 The 2026-10-01 upstream check found the selected native implementation

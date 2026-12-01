@@ -222,7 +222,6 @@ impl FanoutAbandonmentJournal {
             })
             .transpose()?;
         let mut active = Active {
-            request_rosters: None,
             db,
             key,
             owner: image.owner,

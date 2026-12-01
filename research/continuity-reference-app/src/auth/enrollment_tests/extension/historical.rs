@@ -81,7 +81,7 @@ fn credential_extension_does_not_restore_a_member_removed_from_the_current_root(
         let table = tx.open_table(roots)?;
         serde_json::from_slice(
             table
-                .get(account.application_id.as_slice())?
+                .get_owned(account.application_id.as_slice())?
                 .ok_or("root")?
                 .value(),
         )?

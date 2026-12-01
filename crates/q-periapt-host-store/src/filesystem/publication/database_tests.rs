@@ -25,7 +25,11 @@ fn seed(db: &Database, value: u64) -> Result<(), PrivateDatabaseError> {
 fn value(db: &Database) -> u64 {
     let tx = db.begin_read().expect("read");
     let table = tx.open_table(TABLE).expect("schema");
-    table.get("genesis").expect("lookup").expect("row").value()
+    table
+        .get_owned("genesis")
+        .expect("lookup")
+        .expect("row")
+        .value()
 }
 fn directory() -> PrivateTestDirectory {
     test_directory::directory().expect("private directory")

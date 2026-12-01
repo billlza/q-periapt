@@ -1,5 +1,6 @@
 use super::*;
 use crate::filesystem::publish_private_bytes;
+use redb::ReadableTable;
 use std::{
     fs,
     os::unix::fs::{symlink, PermissionsExt},

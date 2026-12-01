@@ -16,12 +16,12 @@ pub(super) fn service() -> Result<(TempDir, Service)> {
     let webauthn = WebauthnBuilder::new("localhost", &Url::parse(ORIGIN)?)?.build()?;
     Ok((directory, Service::new(webauthn, store)))
 }
-pub(super) fn authenticator() -> WebauthnAuthenticator<SoftPasskey> {
-    WebauthnAuthenticator::new(SoftPasskey::new(true))
+pub(super) fn authenticator() -> SoftPasskey {
+    SoftPasskey::new(true)
 }
 pub(super) fn register(
     service: &mut Service,
-    device: &mut WebauthnAuthenticator<SoftPasskey>,
+    device: &mut SoftPasskey,
     name: &str,
 ) -> Result<Identity> {
     let (id, options) = service.start_registration(name, None, None)?;
@@ -30,7 +30,7 @@ pub(super) fn register(
 }
 pub(super) fn login(
     service: &mut Service,
-    device: &mut WebauthnAuthenticator<SoftPasskey>,
+    device: &mut SoftPasskey,
     name: &str,
 ) -> Result<(String, Identity)> {
     let (id, options) = service.start_login(name, None)?;

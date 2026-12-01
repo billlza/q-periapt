@@ -667,7 +667,7 @@ impl WitnessStore {
             |_| WitnessError::Persistence,
             |file| {
                 let database = Database::builder()
-                    .create_file(file)
+                    .create_with_backend(redb::backends::FileBackend::new(file))
                     .map_err(|_| WitnessError::Persistence)?;
                 let mut transaction = database
                     .begin_write()
@@ -735,7 +735,7 @@ impl WitnessStore {
             copy_to_anonymous_scratch(&mut reader, &mut scratch)
                 .map_err(|_| WitnessError::Persistence)?;
             let database = Database::builder()
-                .create_file(scratch)
+                .create_with_backend(redb::backends::FileBackend::new(scratch))
                 .map_err(|_| WitnessError::Persistence)?;
             let mut validation = Self { database };
             validation.validate_existing()?;
@@ -1144,7 +1144,7 @@ pub(crate) mod test_support {
     ) -> Result<(), WitnessError> {
         let file = open_private_file(path, false).map_err(|_| WitnessError::Persistence)?;
         let database = Database::builder()
-            .create_file(file)
+            .create_with_backend(redb::backends::FileBackend::new(file))
             .map_err(|_| WitnessError::Persistence)?;
         let mut transaction = database
             .begin_write()
@@ -1194,7 +1194,7 @@ pub(crate) mod test_support {
     ) -> Result<(), WitnessError> {
         let file = open_private_file(path, false).map_err(|_| WitnessError::Persistence)?;
         let database = Database::builder()
-            .create_file(file)
+            .create_with_backend(redb::backends::FileBackend::new(file))
             .map_err(|_| WitnessError::Persistence)?;
         let mut transaction = database
             .begin_write()
@@ -1272,7 +1272,7 @@ pub(crate) mod test_support {
     pub(crate) fn desynchronize_operation_count(path: &Path) -> Result<(), WitnessError> {
         let file = open_private_file(path, false).map_err(|_| WitnessError::Persistence)?;
         let database = Database::builder()
-            .create_file(file)
+            .create_with_backend(redb::backends::FileBackend::new(file))
             .map_err(|_| WitnessError::Persistence)?;
         let mut transaction = database
             .begin_write()

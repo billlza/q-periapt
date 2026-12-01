@@ -261,8 +261,6 @@ impl ConnectionEndpoint {
             context,
             ..
         } = actor;
-        let mut request = journal.request_rosters();
-        let journal = &mut *request;
         let mut invocation = Invocation::new(self, context, run)?;
         archives
             .require(journal, context, input.session)

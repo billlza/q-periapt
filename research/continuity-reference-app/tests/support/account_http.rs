@@ -10,7 +10,7 @@ use std::{
 use webauthn_authenticator_rs::{softpasskey::SoftPasskey, WebauthnAuthenticator};
 use webauthn_rs::prelude::Url;
 pub type Result<T = ()> = std::result::Result<T, Box<dyn std::error::Error>>;
-pub type Authenticator = WebauthnAuthenticator<SoftPasskey>;
+pub type Authenticator = SoftPasskey;
 pub struct Endpoint {
     pub address: SocketAddr,
     pub origin: String,
@@ -180,7 +180,7 @@ impl Client {
         self.request(server, path, None, None).await
     }
     pub async fn register(&mut self, server: &Endpoint, name: &str) -> Result<Authenticator> {
-        let mut authenticator = WebauthnAuthenticator::new(SoftPasskey::new(true));
+        let mut authenticator = SoftPasskey::new(true);
         let options = self
             .post(
                 server,

@@ -2,6 +2,7 @@
 use super::*;
 use crate::{codec::Decoder, PUBLIC_KEY_BYTES};
 use hmac::{Hmac, Mac};
+use redb::ReadableTable;
 use redb::{ReadableDatabase, ReadableTableMetadata, TableHandle};
 use sha2::Sha256;
 

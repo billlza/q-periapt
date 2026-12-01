@@ -41,7 +41,7 @@ in the source tree do not rewrite those archives or their verification receipts.
 
 ## SDK and protocol scope
 
-The **current 0.2.0 source** selects `mlkem-native` **2.0.0**, `sha3` **0.12.0**,
+The **published 0.2.0 source** selects `mlkem-native` **2.0.0**, `sha3` **0.12.0**,
 `shake` **0.1.0**, and `x25519-dalek` **3.0.0** with fixed-base precomputed tables.
 The tables reduce observed key-generation and encapsulation latency in the
 [installed-archive Rust SDK comparison](docs/SDK_X25519_TABLES.md), with a measured

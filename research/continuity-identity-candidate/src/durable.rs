@@ -210,6 +210,11 @@ impl From<io::Error> for DurableError {
         Self::Io(e)
     }
 }
+impl From<redb::BackendError> for DurableError {
+    fn from(error: redb::BackendError) -> Self {
+        io::Error::from(error).into()
+    }
+}
 impl From<PrivateDatabaseError> for DurableError {
     fn from(e: PrivateDatabaseError) -> Self {
         Self::Database(e)
@@ -635,7 +640,6 @@ impl Image {
     }
 }
 struct Active {
-    request_rosters: Option<rosters::RosterDecodeCache>,
     db: Database,
     key: JournalKey,
     owner: [u8; 32],
@@ -650,7 +654,16 @@ impl Active {
         self.anchor.as_ref().map(|a| &a.client)
     }
     fn load_image(&self) -> Result<Image, DurableError> {
-        write_intent::load_active_image(self)
+        let (image, pending) = write_intent::load_snapshot_with_client(
+            &self.db,
+            &self.key,
+            self.owner,
+            self.anchor_client(),
+        )?;
+        if pending.is_some() {
+            return Err(DurableError::Suspended);
+        }
+        Ok(image)
     }
 }
 
@@ -662,58 +675,6 @@ impl Active {
 pub struct DeviceJournal {
     active: Option<Active>,
 }
-
-#[cfg(all(
-    feature = "connection-tls",
-    not(all(target_arch = "wasm32", target_os = "unknown"))
-))]
-mod public_roster_scope {
-    use super::DeviceJournal;
-    use std::ops::{Deref, DerefMut};
-
-    /// Keeps only pure verification of signed public rosters until this request ends.
-    pub(crate) struct Request<'a> {
-        journal: &'a mut DeviceJournal,
-        installed: bool,
-    }
-
-    impl DeviceJournal {
-        pub(crate) fn request_rosters(&mut self) -> Request<'_> {
-            let installed = self.active.as_mut().is_some_and(|active| {
-                if active.request_rosters.is_some() {
-                    return false;
-                }
-                active.request_rosters = Some(Default::default());
-                true
-            });
-            Request {
-                journal: self,
-                installed,
-            }
-        }
-    }
-    impl Deref for Request<'_> {
-        type Target = DeviceJournal;
-        fn deref(&self) -> &DeviceJournal {
-            self.journal
-        }
-    }
-    impl DerefMut for Request<'_> {
-        fn deref_mut(&mut self) -> &mut DeviceJournal {
-            self.journal
-        }
-    }
-    impl Drop for Request<'_> {
-        fn drop(&mut self) {
-            if self.installed {
-                if let Some(active) = &mut self.journal.active {
-                    active.request_rosters = None;
-                }
-            }
-        }
-    }
-}
-
 #[cfg_attr(
     not(all(target_arch = "wasm32", target_os = "unknown")),
     maybe_async::must_be_sync
@@ -812,7 +773,6 @@ impl DeviceJournal {
         tests::provisioning::genesis_boundary("after-publication", &id, image_hash(&sealed));
         Ok(Self {
             active: Some(Active {
-                request_rosters: None,
                 db,
                 key,
                 owner,
@@ -869,7 +829,6 @@ impl DeviceJournal {
         account_authority::admit_reopen(&image, None, &key, None)?;
         Ok(Self {
             active: Some(Active {
-                request_rosters: None,
                 db,
                 key,
                 owner,
@@ -1234,16 +1193,7 @@ fn seal(key: &JournalKey, image: &Image) -> Result<Vec<u8>, DurableError> {
     Ok(wire)
 }
 fn unseal(key: &JournalKey, owner: [u8; 32], wire: &[u8]) -> Result<Image, DurableError> {
-    unseal_with_rosters(key, owner, wire, rosters::RosterDecodeCache::default())
-}
-
-fn unseal_with_rosters(
-    key: &JournalKey,
-    owner: [u8; 32],
-    wire: &[u8],
-    cache: rosters::RosterDecodeCache,
-) -> Result<Image, DurableError> {
-    match unseal_image(key, owner, wire, cache) {
+    match unseal_image(key, owner, wire) {
         Err(DurableError::Protocol(Error::Encoding)) => Err(DurableError::Corrupt),
         result => result,
     }
@@ -1256,12 +1206,7 @@ fn image_tags(publication: bool, managed: bool) -> (&'static [u8; 8], &'static [
         (true, true) => (b"QPVLT024", b"QPVIMG24"),
     }
 }
-fn unseal_image(
-    key: &JournalKey,
-    owner: [u8; 32],
-    wire: &[u8],
-    cache: rosters::RosterDecodeCache,
-) -> Result<Image, DurableError> {
+fn unseal_image(key: &JournalKey, owner: [u8; 32], wire: &[u8]) -> Result<Image, DurableError> {
     if !(HEADER + 16 + 115..=HEADER + 16 + MAX_IMAGE).contains(&wire.len()) {
         return Err(DurableError::Corrupt);
     }
@@ -1412,7 +1357,7 @@ fn unseal_image(
         account_authority,
         authority_access: None,
         enrollment_completion: None,
-        roster_decode_cache: cache,
+        roster_decode_cache: rosters::RosterDecodeCache::default(),
     };
     if let Some(scope) = image.account_authority {
         scope.check_shape(&image)?;

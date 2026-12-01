@@ -183,13 +183,7 @@ impl PendingWrite {
         let mut auth = authenticator(&active.key)?;
         auth.update(&wire);
         wire.extend_from_slice(&auth.finalize().into_bytes());
-        Self::decode_with_rosters(
-            &active.key,
-            active.owner,
-            active.id,
-            &wire,
-            image.roster_decode_cache.clone(),
-        )
+        Self::decode(&active.key, active.owner, active.id, &wire)
     }
     fn decode(
         key: &JournalKey,
@@ -197,17 +191,7 @@ impl PendingWrite {
         id: [u8; 32],
         wire: &[u8],
     ) -> Result<Self, DurableError> {
-        Self::decode_with_rosters(key, owner, id, wire, rosters::RosterDecodeCache::default())
-    }
-
-    fn decode_with_rosters(
-        key: &JournalKey,
-        owner: [u8; 32],
-        id: [u8; 32],
-        wire: &[u8],
-        cache: rosters::RosterDecodeCache,
-    ) -> Result<Self, DurableError> {
-        match Self::decode_checked(key, owner, id, wire, cache) {
+        match Self::decode_checked(key, owner, id, wire) {
             Err(DurableError::Protocol(Error::Encoding)) => Err(DurableError::Corrupt),
             result => result,
         }
@@ -217,7 +201,6 @@ impl PendingWrite {
         owner: [u8; 32],
         id: [u8; 32],
         wire: &[u8],
-        cache: rosters::RosterDecodeCache,
     ) -> Result<Self, DurableError> {
         if !(INTENT_HEADER + HEADER + 16 + 115 + 32
             ..=INTENT_HEADER + MAX_BOUND_BINDING_BYTES + MAX_TARGET + 32)
@@ -297,7 +280,7 @@ impl PendingWrite {
         if image_hash(&target) != next_digest {
             return Err(DurableError::Corrupt);
         }
-        let next = unseal_with_rosters(key, owner, &target, cache)?;
+        let next = unseal(key, owner, &target)?;
         if next.id != id || next.revision != next_revision {
             return Err(DurableError::Conflict);
         }
@@ -474,46 +457,13 @@ fn load_pending_snapshot_with_client(
     admission: SnapshotAdmission<'_>,
     client: Option<&crate::AnchorClient>,
 ) -> Result<(Image, Option<PendingIntent>), DurableError> {
-    load_pending_with_rosters(
-        db,
-        key,
-        owner,
-        admission,
-        client,
-        rosters::RosterDecodeCache::default(),
-    )
-}
-
-pub(super) fn load_active_image(active: &Active) -> Result<Image, DurableError> {
-    let (image, pending) = load_pending_with_rosters(
-        &active.db,
-        &active.key,
-        active.owner,
-        SnapshotAdmission::Ordinary,
-        active.anchor_client(),
-        active.request_rosters.clone().unwrap_or_default(),
-    )?;
-    if pending.is_some() {
-        return Err(DurableError::Suspended);
-    }
-    Ok(image)
-}
-
-fn load_pending_with_rosters(
-    db: &Database,
-    key: &JournalKey,
-    owner: [u8; 32],
-    admission: SnapshotAdmission<'_>,
-    client: Option<&crate::AnchorClient>,
-    cache: rosters::RosterDecodeCache,
-) -> Result<(Image, Option<PendingIntent>), DurableError> {
     let read = db.begin_read().map_err(storage)?;
     let table = image_table(&read)?;
     let value = table
         .get("image")
         .map_err(storage)?
         .ok_or(DurableError::Corrupt)?;
-    let image = unseal_with_rosters(key, owner, value.value(), cache)?;
+    let image = unseal(key, owner, value.value())?;
     let pending = table.get("pending").map_err(storage)?;
     let root_fence = table.get("account-root-fence").map_err(storage)?;
     let witness_fence = table.get(witness_handoff::ROW).map_err(storage)?;

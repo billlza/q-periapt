@@ -49,7 +49,7 @@ pub use directory_publication::publish_private_directory;
 
 /// A file backend whose exclusive whole-file lock precedes all content checks.
 ///
-/// redb 4.3 takes locks when opening the database rather than constructing its
+/// redb takes locks when opening the database rather than constructing its
 /// file backend. This owner acquires the nonblocking whole-file lock first and
 /// exposes only redb's whole-storage locking contract. Subrange/shared locking
 /// is deliberately unsupported: these protected stores have one lifetime owner.
@@ -62,7 +62,7 @@ pub struct LockedFileBackend {
 impl LockedFileBackend {
     /// Acquire an exclusive lifetime lock, failing if locking is unavailable or busy.
     pub fn new(file: File) -> Result<Self, redb::DatabaseError> {
-        let inner = redb::backends::FileBackend::new(file)?;
+        let inner = redb::backends::FileBackend::new(file);
         if !inner.try_lock_range(Bound::Unbounded, Bound::Unbounded)? {
             return Err(redb::DatabaseError::DatabaseAlreadyOpen);
         }
@@ -74,19 +74,19 @@ impl LockedFileBackend {
 }
 
 impl StorageBackend for LockedFileBackend {
-    fn len(&self) -> std::io::Result<u64> {
+    fn len(&self) -> Result<u64, redb::BackendError> {
         self.inner.len()
     }
-    fn read(&self, offset: u64, out: &mut [u8]) -> std::io::Result<()> {
+    fn read(&self, offset: u64, out: &mut [u8]) -> Result<(), redb::BackendError> {
         self.inner.read(offset, out)
     }
-    fn write(&self, offset: u64, data: &[u8]) -> std::io::Result<()> {
+    fn write(&self, offset: u64, data: &[u8]) -> Result<(), redb::BackendError> {
         self.inner.write(offset, data)
     }
-    fn set_len(&self, len: u64) -> std::io::Result<()> {
+    fn set_len(&self, len: u64) -> Result<(), redb::BackendError> {
         self.inner.set_len(len)
     }
-    fn sync_data(&self) -> std::io::Result<()> {
+    fn sync_data(&self) -> Result<(), redb::BackendError> {
         self.inner.sync_data()
     }
     fn try_lock_range(
@@ -103,7 +103,7 @@ impl StorageBackend for LockedFileBackend {
         // The exact whole-file lock was acquired by new(), and has never been released.
         Ok(true)
     }
-    fn close(&self) -> std::io::Result<()> {
+    fn close(&self) -> Result<(), redb::BackendError> {
         self.locked.store(false, Ordering::Release);
         self.inner.close()
     }
@@ -208,22 +208,22 @@ fn database_extent(offset: u64, length: u64) -> std::io::Result<()> {
     }
 }
 impl redb::StorageBackend for BoundedBackend {
-    fn len(&self) -> std::io::Result<u64> {
+    fn len(&self) -> Result<u64, redb::BackendError> {
         self.0.len()
     }
-    fn read(&self, offset: u64, out: &mut [u8]) -> std::io::Result<()> {
+    fn read(&self, offset: u64, out: &mut [u8]) -> Result<(), redb::BackendError> {
         database_extent(offset, out.len() as u64)?;
         self.0.read(offset, out)
     }
-    fn write(&self, offset: u64, data: &[u8]) -> std::io::Result<()> {
+    fn write(&self, offset: u64, data: &[u8]) -> Result<(), redb::BackendError> {
         database_extent(offset, data.len() as u64)?;
         self.0.write(offset, data)
     }
-    fn set_len(&self, len: u64) -> std::io::Result<()> {
+    fn set_len(&self, len: u64) -> Result<(), redb::BackendError> {
         database_extent(0, len)?;
         self.0.set_len(len)
     }
-    fn sync_data(&self) -> std::io::Result<()> {
+    fn sync_data(&self) -> Result<(), redb::BackendError> {
         #[cfg(all(
             test,
             any(
@@ -256,7 +256,7 @@ impl redb::StorageBackend for BoundedBackend {
     ) -> Result<bool, redb::BackendError> {
         self.0.try_lock_range(start, end)
     }
-    fn close(&self) -> std::io::Result<()> {
+    fn close(&self) -> Result<(), redb::BackendError> {
         self.0.close()
     }
 }
@@ -591,7 +591,8 @@ mod redb_header_tests {
             .write(true)
             .open(directory.join("owned.redb"))?;
         std::fs::write(directory.join("probe-ready"), b"ready")?;
-        let database = redb::Database::builder().create_file(file)?;
+        let database = redb::Database::builder()
+            .create_with_backend(redb::backends::FileBackend::new(file))?;
         drop(database);
         std::fs::write(directory.join("probe-complete"), b"opened-after-release")?;
         Ok(())
@@ -710,7 +711,8 @@ mod redb_header_tests {
         #[cfg(not(windows))]
         {
             assert!(matches!(
-                redb::Database::builder().create_file(open()?),
+                redb::Database::builder()
+                    .create_with_backend(redb::backends::FileBackend::new(open()?)),
                 Err(redb::DatabaseError::DatabaseAlreadyOpen)
             ));
             assert_eq!(std::fs::metadata(&path)?.len(), 0);
@@ -744,13 +746,13 @@ mod redb_header_tests {
             file.write_all(&header)?;
             // The read must use offset 9, independent of the current cursor.
             file.seek(SeekFrom::Start(3))?;
-            let backend = FileBackend::new(file)?;
+            let backend = FileBackend::new(file);
             assert_eq!(refuse_unclean_foreign_redb(&backend).is_ok(), accepted);
         }
         let file = tempfile::tempfile()?;
         file.set_len(9)?;
         // The storage engine, not this narrow header check, rejects short files.
-        let backend = FileBackend::new(file)?;
+        let backend = FileBackend::new(file);
         assert_eq!(refuse_unclean_foreign_redb(&backend), Ok(()));
         Ok(())
     }
@@ -761,7 +763,7 @@ mod redb_header_tests {
         let directory = tempfile::tempdir()?;
         let file = File::create(directory.path().join("write-only.redb"))?;
         file.set_len(10)?;
-        let backend = FileBackend::new(file)?;
+        let backend = FileBackend::new(file);
         assert_eq!(refuse_unclean_foreign_redb(&backend), Err(PrivateFileError));
         Ok(())
     }

@@ -479,19 +479,19 @@ struct FaultBackend {
     fail_write: Arc<std::sync::atomic::AtomicBool>,
 }
 impl StorageBackend for FaultBackend {
-    fn len(&self) -> io::Result<u64> {
+    fn len(&self) -> Result<u64, redb::BackendError> {
         self.inner.len()
     }
-    fn read(&self, offset: u64, out: &mut [u8]) -> io::Result<()> {
+    fn read(&self, offset: u64, out: &mut [u8]) -> Result<(), redb::BackendError> {
         self.inner.read(offset, out)
     }
-    fn write(&self, offset: u64, bytes: &[u8]) -> io::Result<()> {
+    fn write(&self, offset: u64, bytes: &[u8]) -> Result<(), redb::BackendError> {
         if self.fail_write.swap(false, Ordering::SeqCst) {
-            return Err(io::Error::other("injected pre-write error"));
+            return Err(io::Error::other("injected pre-write error").into());
         }
         self.inner.write(offset, bytes)
     }
-    fn set_len(&self, len: u64) -> io::Result<()> {
+    fn set_len(&self, len: u64) -> Result<(), redb::BackendError> {
         self.inner.set_len(len)
     }
     fn try_lock_range(
@@ -501,10 +501,10 @@ impl StorageBackend for FaultBackend {
     ) -> Result<bool, redb::BackendError> {
         self.inner.try_lock_range(start, end)
     }
-    fn close(&self) -> io::Result<()> {
+    fn close(&self) -> Result<(), redb::BackendError> {
         self.inner.close()
     }
-    fn sync_data(&self) -> io::Result<()> {
+    fn sync_data(&self) -> Result<(), redb::BackendError> {
         self.count.fetch_add(1, Ordering::SeqCst);
         let mut remaining = self.remaining.load(Ordering::SeqCst);
         while remaining != 0 {
@@ -526,11 +526,11 @@ impl StorageBackend for FaultBackend {
             );
         }
         if last && !self.after_sync {
-            return Err(io::Error::other(InjectedSyncFault { after_sync: false }));
+            return Err(io::Error::other(InjectedSyncFault { after_sync: false }).into());
         }
         self.inner.sync_data()?;
         if last {
-            Err(io::Error::other(InjectedSyncFault { after_sync: true }))
+            Err(io::Error::other(InjectedSyncFault { after_sync: true }).into())
         } else {
             Ok(())
         }
@@ -553,7 +553,6 @@ pub(super) fn fault_store(
     (
         DeviceJournal {
             active: Some(Active {
-                request_rosters: None,
                 db,
                 key,
                 owner,

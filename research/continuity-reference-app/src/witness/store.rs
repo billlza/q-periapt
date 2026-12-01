@@ -88,7 +88,7 @@ impl Witness {
             return Err("Witness host configuration inventory differs".into());
         }
         let raw = table
-            .get("state")?
+            .get_owned("state")?
             .ok_or("Witness host configuration missing")?;
         if raw.value().is_empty() || raw.value().len() > MAX_CONFIG {
             return Err("Witness host configuration size differs".into());

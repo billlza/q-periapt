@@ -107,19 +107,19 @@ struct MigrationBackend {
     legacy_lock: File,
 }
 impl StorageBackend for MigrationBackend {
-    fn len(&self) -> io::Result<u64> {
+    fn len(&self) -> Result<u64, redb::BackendError> {
         self.current.len()
     }
-    fn read(&self, offset: u64, bytes: &mut [u8]) -> io::Result<()> {
+    fn read(&self, offset: u64, bytes: &mut [u8]) -> Result<(), redb::BackendError> {
         self.current.read(offset, bytes)
     }
-    fn write(&self, offset: u64, bytes: &[u8]) -> io::Result<()> {
+    fn write(&self, offset: u64, bytes: &[u8]) -> Result<(), redb::BackendError> {
         self.current.write(offset, bytes)
     }
-    fn set_len(&self, len: u64) -> io::Result<()> {
+    fn set_len(&self, len: u64) -> Result<(), redb::BackendError> {
         self.current.set_len(len)
     }
-    fn sync_data(&self) -> io::Result<()> {
+    fn sync_data(&self) -> Result<(), redb::BackendError> {
         self.current.sync_data()
     }
     fn try_lock_range(
@@ -129,7 +129,7 @@ impl StorageBackend for MigrationBackend {
     ) -> std::result::Result<bool, redb::BackendError> {
         self.current.try_lock_range(start, end)
     }
-    fn close(&self) -> io::Result<()> {
+    fn close(&self) -> Result<(), redb::BackendError> {
         let current = self.current.close();
         #[cfg(target_os = "linux")]
         {
@@ -234,19 +234,19 @@ impl redb_legacy::StorageBackend for Legacy {
 #[derive(Debug)]
 struct Current(Arc<Attempt>);
 impl StorageBackend for Current {
-    fn len(&self) -> io::Result<u64> {
+    fn len(&self) -> Result<u64, redb::BackendError> {
         self.0.len()
     }
-    fn read(&self, offset: u64, out: &mut [u8]) -> io::Result<()> {
+    fn read(&self, offset: u64, out: &mut [u8]) -> Result<(), redb::BackendError> {
         self.0.read(offset, out)
     }
-    fn write(&self, offset: u64, bytes: &[u8]) -> io::Result<()> {
+    fn write(&self, offset: u64, bytes: &[u8]) -> Result<(), redb::BackendError> {
         self.0.write(offset, bytes)
     }
-    fn set_len(&self, len: u64) -> io::Result<()> {
+    fn set_len(&self, len: u64) -> Result<(), redb::BackendError> {
         self.0.set_len(len)
     }
-    fn sync_data(&self) -> io::Result<()> {
+    fn sync_data(&self) -> Result<(), redb::BackendError> {
         self.0.sync()
     }
     fn try_lock_range(
@@ -257,7 +257,7 @@ impl StorageBackend for Current {
         self.0.check()?;
         self.0.backend.try_lock_range(start, end)
     }
-    fn close(&self) -> io::Result<()> {
+    fn close(&self) -> Result<(), redb::BackendError> {
         // Finish this provider's I/O while the original migration owner retains
         // the lease. convert() releases it exactly once after all providers have
         // dropped, including when no current provider was constructed.

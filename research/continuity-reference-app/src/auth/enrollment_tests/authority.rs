@@ -8,14 +8,14 @@ use crate::{
     witness::Witness,
 };
 use std::path::PathBuf;
-use webauthn_authenticator_rs::{softpasskey::SoftPasskey, WebauthnAuthenticator};
+use webauthn_authenticator_rs::softpasskey::SoftPasskey;
 mod crash;
 mod cutover;
 
 struct Case {
     path: PathBuf,
     host: Service,
-    auth: WebauthnAuthenticator<SoftPasskey>,
+    auth: SoftPasskey,
     token: String,
     request: AssociationRequest,
     root: RootInfo,

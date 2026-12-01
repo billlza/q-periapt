@@ -50,7 +50,7 @@ fn archived_bytes(current: &AnchorStore) -> Vec<u8> {
         ))
         .expect("source archive");
     table
-        .get("source")
+        .get_owned("source")
         .expect("read")
         .expect("original source")
         .value()

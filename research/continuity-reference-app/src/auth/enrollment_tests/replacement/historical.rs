@@ -73,7 +73,7 @@ fn replacement_missing_intent_is_corruption_not_ordinary_enrollment() -> Result 
         let table = tx.open_table(operations)?;
         serde_json::from_slice(
             table
-                .get(next.operation.as_slice())?
+                .get_owned(next.operation.as_slice())?
                 .ok_or("operation")?
                 .value(),
         )?

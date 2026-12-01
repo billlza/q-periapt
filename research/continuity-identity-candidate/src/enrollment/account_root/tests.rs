@@ -250,7 +250,7 @@ fn parent_rows(db: &Database) -> (Vec<u8>, Option<Vec<u8>>) {
     let table = tx.open_table(TABLE).expect("table");
     (
         table
-            .get("enrollment")
+            .get_owned("enrollment")
             .expect("read")
             .expect("original")
             .value()

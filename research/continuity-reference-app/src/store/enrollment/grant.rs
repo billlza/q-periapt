@@ -31,7 +31,7 @@ impl Store {
         let tx = self.db.begin_read().map_err(db_error)?;
         let table = tx.open_table(GRANTS).map_err(db_error)?;
         table
-            .get(key(account, operation).as_slice())
+            .get_owned(key(account, operation).as_slice())
             .map_err(db_error)?
             .map(|v| decode(v.value(), MAX_GRANT_RECORD))
             .transpose()

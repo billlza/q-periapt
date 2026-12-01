@@ -6,7 +6,7 @@ fn row(c: &WitnessCase, name: &str) -> Vec<u8> {
     let tx = db.begin_read().expect("read");
     let table = image_table(&tx).expect("table");
     table
-        .get(name)
+        .get_owned(name)
         .expect("row")
         .expect("present original row")
         .value()

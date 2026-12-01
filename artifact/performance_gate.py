@@ -61,10 +61,10 @@ IMPLEMENTATIONS = ("native", "portable")
 RELEASE_EVIDENCE_MODE = "release_evidence"
 PROFILE_DIAGNOSTIC_MODE = "profile_diagnostic"
 NATIVE_IMPLEMENTATION_ID = (
-    "mlkem-native-2.0.0/aarch64-native-arith+fips202-v84a"
+    "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a"
 )
 PORTABLE_REFERENCE_IMPLEMENTATION_ID = (
-    "mlkem-native-2.0.0/portable-c/evidence-only-reference"
+    "mlkem-native-2.1.0/portable-c/evidence-only-reference"
 )
 PORTABLE_REFERENCE_SCOPE = "evidence_only_non_product_reference"
 IMPLEMENTATION_SURFACE = "hybrid_core"

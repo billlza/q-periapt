@@ -10,6 +10,7 @@ use crate::{
 };
 #[cfg(all(test, unix))]
 use q_periapt_host_store::filesystem::open_private_database;
+use redb::ReadableTable;
 use redb::{Database, ReadableDatabase, ReadableTableMetadata, TableDefinition, TableHandle};
 use std::path::{Component, Path, PathBuf};
 

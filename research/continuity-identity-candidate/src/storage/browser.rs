@@ -202,10 +202,10 @@ impl fmt::Debug for Backend {
     }
 }
 impl StorageBackend for Backend {
-    fn len(&self) -> io::Result<u64> {
-        width(self.file.file_size().map_err(host)?, MAX)
+    fn len(&self) -> Result<u64, redb::BackendError> {
+        width(self.file.file_size().map_err(host)?, MAX).map_err(Into::into)
     }
-    fn read(&self, offset: u64, out: &mut [u8]) -> io::Result<()> {
+    fn read(&self, offset: u64, out: &mut [u8]) -> Result<(), redb::BackendError> {
         extent(offset, out.len())?;
         let data = Uint8Array::new_with_length(out.len() as u32);
         if width(
@@ -213,12 +213,12 @@ impl StorageBackend for Backend {
             out.len() as u64,
         )? != out.len() as u64
         {
-            return Err(io::ErrorKind::UnexpectedEof.into());
+            return Err(io::Error::from(io::ErrorKind::UnexpectedEof).into());
         }
         data.copy_to(out);
         Ok(())
     }
-    fn write(&self, offset: u64, bytes: &[u8]) -> io::Result<()> {
+    fn write(&self, offset: u64, bytes: &[u8]) -> Result<(), redb::BackendError> {
         extent(offset, bytes.len())?;
         if width(
             self.file
@@ -227,16 +227,19 @@ impl StorageBackend for Backend {
             bytes.len() as u64,
         )? != bytes.len() as u64
         {
-            return Err(io::ErrorKind::WriteZero.into());
+            return Err(io::Error::from(io::ErrorKind::WriteZero).into());
         }
         Ok(())
     }
-    fn set_len(&self, len: u64) -> io::Result<()> {
+    fn set_len(&self, len: u64) -> Result<(), redb::BackendError> {
         extent(len, 0)?;
-        self.file.file_resize(len as f64).map_err(host)
+        self.file
+            .file_resize(len as f64)
+            .map_err(host)
+            .map_err(Into::into)
     }
-    fn sync_data(&self) -> io::Result<()> {
-        self.file.file_sync().map_err(host)
+    fn sync_data(&self) -> Result<(), redb::BackendError> {
+        self.file.file_sync().map_err(host).map_err(Into::into)
     }
     fn try_lock_range(
         &self,
@@ -249,7 +252,7 @@ impl StorageBackend for Backend {
         self.len()?;
         Ok(true)
     }
-    fn close(&self) -> io::Result<()> {
+    fn close(&self) -> Result<(), redb::BackendError> {
         match self.file.file_close().map_err(host) {
             Ok(()) => Ok(()),
             Err(e) => {
@@ -258,7 +261,7 @@ impl StorageBackend for Backend {
                     .close_error
                     .lock()
                     .map_err(|_| io::Error::other("OPFS cleanup lock"))? = Some(e);
-                Err(io::Error::new(kind, "OPFS close failed"))
+                Err(io::Error::new(kind, "OPFS close failed").into())
             }
         }
     }
