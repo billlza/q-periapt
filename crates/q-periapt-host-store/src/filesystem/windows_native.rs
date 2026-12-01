@@ -655,9 +655,7 @@ fn rename_synchronous_handle(file: &File, parent: &File, destination: &OsStr) ->
     // trailing storage for the complete UTF-16 name and NUL, with checked lengths.
     unsafe {
         info.write(FILE_RENAME_INFORMATION {
-            Anonymous: FILE_RENAME_INFORMATION_0 {
-                ReplaceIfExists: 0,
-            },
+            Anonymous: FILE_RENAME_INFORMATION_0 { ReplaceIfExists: 0 },
             RootDirectory: parent.as_raw_handle(),
             FileNameLength: name_bytes as u32,
             FileName: [0],
