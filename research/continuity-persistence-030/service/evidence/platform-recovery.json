@@ -37,7 +37,7 @@
     },
     "ipa_installed": false,
     "physical_recovery_observed": false,
-    "signing_result": "Xcode provisioning service reported PLA Update available; no development profile issued for this app."
+    "signing_result": "Xcode provisioning returned PLA Update available. The app-specific development profile was not issued."
   },
   "ios_assembler": {
     "section": "__TEXT,__text",
@@ -46,5 +46,10 @@
     "after_sha256": "c368c4096bcbf9009ed7ced3ec5dcd0d152cdef389b65078d39f28c85513f79e",
     "assembler_diagnostics_before": 2,
     "assembler_diagnostics_after": 0
+  },
+  "first_updated_host_recovery": {
+    "record": "latest-recovery.json",
+    "product_revision": "e8861b5e8ee146c172627da38d348c1967f8eac3",
+    "provenance": "Git commit ID in the staged product source archive"
   }
 }

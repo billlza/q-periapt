@@ -30,7 +30,10 @@ and Witness process observations are independently replayable in the
 [pinned Stage 4 study](../stage4/README.md). This correspondence uses its
 specific implementation and trust boundaries.
 
-Run from the repository root with Python 3.11+ and `z3-solver==4.16.0.0`.
+Run from the repository root with Python 3.11+ and `z3-solver==5.4.1.0`.
+The original run used 4.16.0.0. Both pinned solvers gave the same six
+unsatisfiable obligations and two satisfiable execution witnesses.
+[Original observations](../review/evidence/phase5.json) · [Updated solver observations](../review/evidence/phase5-z3-5.4.1.json)
 
 ```sh
 python3 research/continuity-persistence-030/phase5/selection.py

@@ -158,7 +158,7 @@ checks. The three separately runnable first-use tasks are in
 
 ```sh
 python3 -m venv .venv
-.venv/bin/python -m pip install z3-solver==4.16.0.0
+.venv/bin/python -m pip install z3-solver==5.4.1.0
 QPERIAPT_PYTHON="$PWD/.venv/bin/python" .venv/bin/python snapshot/research/continuity-persistence-030/review/replay.py --paper snapshot
 ```
 

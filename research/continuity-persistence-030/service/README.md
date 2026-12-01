@@ -300,7 +300,7 @@ Witness response, a restored database behind its original Witness, process
 exits around inbox/effect/ACK, and synchronization faults across fanout and
 the last send-budget slot. [Recovery evidence](evidence/recovery.json)
 
-With the selected signer and upgraded dependencies, three further mixed-version
+At `e8861b5e`, with the selected signer and upgraded dependencies, three further mixed-version
 runs passed the same outbox, session, unknown-result and double-readback
 checks. The 18 controls included installed-roster expiry and renewal in the
 released cache scope. The native tests used separate local

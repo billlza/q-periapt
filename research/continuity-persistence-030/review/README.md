@@ -26,6 +26,10 @@ fresh output directory. Running the archived certificate checker alone reads
 the existing proof and receipts. Rebuilding the storage, group and physical
 experiments has its own commands in their directories.
 
+To build a new review packet from a named study branch, pass
+`--study-ref "$(git symbolic-ref HEAD)"` to `packet.py` together with the
+recorded maintenance package inputs. The packet includes both source commits.
+
 Please record the source commit, artifact digest, tool versions, OS, command,
 result and any changed assumptions. For a proof observation, cite the
 transition, lemma or line and its consequence. For a performance discrepancy,

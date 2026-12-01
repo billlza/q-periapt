@@ -614,5 +614,23 @@
         "warnings": []
       }
     }
+  },
+  "research_replay": {
+    "package": "z3-solver",
+    "current": "5.4.1.0",
+    "published_source": "https://pypi.org/project/z3-solver/5.4.1.0/",
+    "historical": "4.16.0.0",
+    "model": "../../phase5/selection.py",
+    "outcomes": "Six UNSAT obligations and two SAT execution witnesses agreed in both solver versions."
+  },
+  "other_package_edges": {
+    "wasm_npm": "The published package manifests declare no third-party npm runtime dependencies. The WebAssembly implementation uses the Rust graph.",
+    "swift": "The inspected Swift package manifests use local product targets and packages.",
+    "kotlin_sdk": {
+      "version": "2.4.21",
+      "latest_stable_on_maven_central": "2.4.21",
+      "source": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/maven-metadata.xml"
+    },
+    "release_consumers": "The 0.2.0 Continuity Kotlin, Gradle and Android Gradle Plugin versions are part of released consumer evidence. The separate Python/OpenSSL research peer records its own exact provider version. They are outside the native service treatment."
   }
 }

@@ -67,7 +67,15 @@ def replay(paper=None):
         "incomplete query modes differ",
     )
     observed = json.loads(subprocess.check_output([sys.executable, STUDY / "phase5/selection.py"]))
-    require(observed == read(evidence / "phase5.json"), "phase 5 model differs")
+    original_model = read(evidence / "phase5.json")
+    current_model = read(evidence / "phase5-z3-5.4.1.json")
+    require(
+        original_model["solver"] == "4.16.0"
+        and current_model["solver"] == "5.4.1"
+        and original_model["checks"] == current_model["checks"],
+        "solver versions disagree on the phase 5 obligations",
+    )
+    require(observed in (original_model, current_model), "phase 5 model differs from its pinned replay")
     frozen(
         STUDY / "stage4/verify.py",
         STUDY / "stage4/evidence/observations.zip",
