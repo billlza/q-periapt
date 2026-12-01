@@ -337,6 +337,23 @@ fault injection. In a cold case the expected bytes came from a disposable
 copy of the closed file. All retries used the original file and plan.
 [Fault counts and layouts](evidence/recovery-boundaries.json)
 
+## Native validation
+
+At revision `21c30bcb4715e35e2e389ed77a7a3736b50bcf7b`, all 1,461 native
+Continuity library tests passed in the release build with the connection,
+anchor and control TLS features enabled. Every test listed by the executable
+produced a passing result. The root workspace passed 712 tests and the
+reference application passed 179. None of these three runs ignored or
+filtered a test.
+
+An earlier debug run passed 1,460 tests and failed the case for abandoning
+a staged roster before Witness preparation. A file-growth sync in redb 5
+moved the intended fault relative to the start of the operation. The fixture
+now measures the second configuration commit barrier and injects the fault
+there. It still checks the staged state, abandonment and the original Witness
+result. The corrected case passed in debug and in the full release run.
+[Commands, counts and binary digests](evidence/validation.json) · [Individual optimized native tests](evidence/native-passed.txt)
+
 ## Reproduction
 
 Run the offline public readback from the repository root. The original

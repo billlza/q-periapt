@@ -1,0 +1,80 @@
+{
+  "performance_product_revision": "7705db47f31df65b2b856a00b9d88a2849eea331",
+  "native_test_revision": "21c30bcb4715e35e2e389ed77a7a3736b50bcf7b",
+  "focused_recovery_cases": "recovery-boundaries.json",
+  "physical_platform_checks": "platform-recovery.json",
+  "locked_dependency_audits": "../dependencies/versions.json",
+  "checks": {
+    "workspace": {
+      "passed": 712,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "command": "cargo +1.98.1 test --workspace --locked --offline"
+    },
+    "native_continuity": {
+      "passed": 1461,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "command": "RUSTFLAGS=-Dwarnings cargo +1.98.1 test --release --manifest-path research/continuity-identity-candidate/Cargo.toml --locked --offline --features connection-tls,anchor-tls,control-tls --lib -- --test-threads=8",
+      "test_names_sha256": "2744256b8090e4f87540d33e7aebfb141e44bbdb360d86e3f520069a9295e2df",
+      "test_binary_sha256": "4fa12de5013bdb3131d4e2b019305e815aa521139a2d242e7fa98c9c88dbd350"
+    },
+    "reference_app": {
+      "passed": 179,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "command": "cargo +1.98.1 test --manifest-path research/continuity-reference-app/Cargo.toml --locked --offline"
+    },
+    "legacy_migration": {
+      "passed": 11,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 26,
+      "command": "cargo +1.98.1 test --locked --offline -p q-periapt-cli --features policy-store-migration policy_store_upgrade::tests -- --test-threads=2"
+    },
+    "optional_slh_dsa": {
+      "passed": 9,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 69,
+      "command": "cargo +1.98.1 test --locked --offline -p q-periapt-backends --features slh-dsa --lib slhdsa -- --test-threads=2"
+    },
+    "Rust 1.90 workspace": {
+      "outcome": "passed"
+    },
+    "Rust 1.90 native Continuity": {
+      "outcome": "passed"
+    },
+    "Rust 1.90 reference app": {
+      "outcome": "passed"
+    },
+    "Windows GNU host-store Clippy including tests": {
+      "outcome": "passed"
+    },
+    "Windows GNU migration CLI Clippy including tests": {
+      "outcome": "passed"
+    },
+    "Browser WASM compile": {
+      "outcome": "passed"
+    },
+    "Fuzz target compile": {
+      "outcome": "passed"
+    },
+    "Native Continuity Clippy including tests": {
+      "outcome": "passed"
+    },
+    "debug_continuity_before_last_fixture_correction": {
+      "test_revision": "e3a70fb717c187a2093280cf153884b647caa305",
+      "passed": 1460,
+      "failed": [
+        "enrollment::tests::witness_renewal::independent_policy::operational::roster_atomicity::journal::enrollment::staged_but_unprepared_roster_can_be_abandoned_without_inventing_a_witness_result"
+      ],
+      "test_binary_sha256": "85fefed80c987af17929b528559db67e7732a0174b3c3ca8220eb89c3fa1afbb",
+      "corrected_case_debug_rerun": "passed",
+      "correction": "Measure the second configuration commit sync independently of preceding file growth. All staged state, abandonment, and original Witness result assertions were retained."
+    }
+  }
+}

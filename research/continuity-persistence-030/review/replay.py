@@ -101,6 +101,23 @@ def replay(paper=None):
         require(report["design"] == name, "wrong service experiment")
         service_cohorts += report["cohorts"]
         service_effects += report["physical_effect_records"]
+    checks = read(service / "evidence/validation.json")["checks"]
+    native = checks["native_continuity"]
+    inventory = (service / "evidence/native-passed.txt").read_bytes()
+    names = inventory.decode("utf-8").splitlines()
+    require(
+        hashlib.sha256(inventory).hexdigest() == native["test_names_sha256"]
+        and names == sorted(set(names))
+        and len(names) == native["passed"] == 1461
+        and "" not in names,
+        "optimized native test inventory differs from its qualification record",
+    )
+    for suite, passed in (("native_continuity", 1461), ("workspace", 712), ("reference_app", 179)):
+        counts = checks[suite]
+        require(
+            (counts["passed"], counts["failed"], counts["ignored"], counts["filtered"]) == (passed, 0, 0, 0),
+            f"qualification counts differ for {suite}",
+        )
     matched = runpy.run_path(str(HERE / "matched.py"))
     if paper:
         book = paper / "paper/continuity/artifacts/matched-comparison"
@@ -172,7 +189,8 @@ def replay(paper=None):
     print(
         "Verified 27 symbolic queries, 24 reused dependencies, the phase-5 model, 24 Stage-4 executions, "
         "32 storage cohorts, 49 matched configurations, 16 concurrent ACK windows, 20 browser pages, "
-        f"{service_cohorts} service cohorts, {service_effects} service effect records and recorded recovery outcomes."
+        f"{service_cohorts} service cohorts, {service_effects} service effect records, "
+        f"{len(names)} recorded optimized native test outcomes and recorded recovery outcomes."
     )
 
 
