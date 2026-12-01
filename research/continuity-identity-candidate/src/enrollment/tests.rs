@@ -490,20 +490,20 @@ fn active_enrollment_never_recreates_missing_original_installation_or_children()
 
 fn faulty(c: &Case, after: bool) -> (DeviceEnrollment, Arc<AtomicUsize>, Arc<AtomicUsize>) {
     let (database, remaining, count, _) = fault_database_path(&c.paths.configuration, after);
+    (enrollment_with_database(c, database), remaining, count)
+}
+
+fn enrollment_with_database(c: &Case, database: redb::Database) -> DeviceEnrollment {
     let key = JournalKey::open(&c.paths.wrapping).expect("key");
     let binding = c.paths.binding(&key, &c.intent).expect("scope");
-    (
-        DeviceEnrollment {
-            storage: crate::storage::Storage::native().expect("native storage"),
-            active: Some(Active { database, key }),
-            paths: c.paths.clone(),
-            intent: c.intent.clone(),
-            binding,
-            account_authority: None,
-        },
-        remaining,
-        count,
-    )
+    DeviceEnrollment {
+        storage: crate::storage::Storage::native().expect("native storage"),
+        active: Some(Active { database, key }),
+        paths: c.paths.clone(),
+        intent: c.intent.clone(),
+        binding,
+        account_authority: None,
+    }
 }
 #[test]
 fn every_request_commit_sync_fault_withholds_output_and_recovers_original_key_and_request() {

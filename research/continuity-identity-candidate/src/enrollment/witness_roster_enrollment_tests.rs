@@ -542,12 +542,40 @@ fn original_roster_cleanup_sync_errors_retry_with_the_same_persisted_terminal() 
 
 #[test]
 fn staged_but_unprepared_roster_can_be_abandoned_without_inventing_a_witness_result() {
+    let stage_commit = {
+        let c = case(true);
+        // Open the original journal in the same order as the faulted fixture below.
+        drop(journal(&c.f));
+        let (db, count, growth) =
+            crate::durable::tests::measure_database_syncs(&c.f.c.paths.configuration);
+        let mut owner = enrollment_with_database(&c.f.c, db);
+        let client = policy_client(&c.f, &mut owner);
+        let start = count.load(Ordering::SeqCst);
+        owner
+            .prepare_witnessed_roster_refresh(
+                RosterRefreshId::generate().expect("calibration ID"),
+                c.f.c.policy.historical(),
+                &c.policy,
+                &c.target,
+                150,
+                client,
+            )
+            .expect("measure original-stage commit");
+        // The first configuration commit is durable at its second non-growth sync.
+        growth
+            .commit_barriers(count.load(Ordering::SeqCst))
+            .into_iter()
+            .filter(|cut| *cut > start)
+            .nth(1)
+            .expect("two-phase staging transaction")
+            - start
+    };
     let c = case(true);
     let before = journal(&c.f);
     let operation = RosterRefreshId::generate().expect("original ID");
     let (mut owner, remaining, _) = faulty(&c.f.c, true);
     let client = policy_client(&c.f, &mut owner);
-    remaining.store(2, Ordering::SeqCst);
+    remaining.store(stage_commit, Ordering::SeqCst);
     assert_sync_failure(
         owner.prepare_witnessed_roster_refresh(
             operation,

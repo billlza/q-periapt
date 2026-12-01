@@ -481,13 +481,13 @@ struct FaultBackend {
 }
 
 #[derive(Debug, Default)]
-pub(super) struct GrowthSyncs {
+pub(crate) struct GrowthSyncs {
     pending: std::sync::atomic::AtomicBool,
     ordinals: std::sync::Mutex<Vec<usize>>,
 }
 
 impl GrowthSyncs {
-    pub(super) fn commit_barriers(&self, total: usize) -> Vec<usize> {
+    pub(crate) fn commit_barriers(&self, total: usize) -> Vec<usize> {
         let growth = self.ordinals.lock().expect("measurement lock");
         (1..=total).filter(|cut| !growth.contains(cut)).collect()
     }
@@ -587,9 +587,16 @@ pub(super) fn measure_store_syncs(
     dir: &Path,
     device: &VerifiedDevice,
 ) -> (DeviceJournal, Arc<AtomicUsize>, Arc<GrowthSyncs>) {
-    let trace = Arc::new(GrowthSyncs::default());
-    let (db, _, count, _) = fault_backend(&dir.join("state.redb"), false, Some(Arc::clone(&trace)));
+    let (db, count, trace) = measure_database_syncs(&dir.join("state.redb"));
     (test_journal(dir, device, db), count, trace)
+}
+
+pub(crate) fn measure_database_syncs(
+    path: &Path,
+) -> (Database, Arc<AtomicUsize>, Arc<GrowthSyncs>) {
+    let trace = Arc::new(GrowthSyncs::default());
+    let (db, _, count, _) = fault_backend(path, false, Some(Arc::clone(&trace)));
+    (db, count, trace)
 }
 
 fn test_journal(dir: &Path, device: &VerifiedDevice, db: Database) -> DeviceJournal {
