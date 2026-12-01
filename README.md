@@ -99,6 +99,9 @@ X-Wing's single fixed construction does not have), audit transparency, and P99
 *transport* measurement done on the constraint that actually binds (bytes and
 packets, not encap/decap cycles).
 
+Try [key derivation, an authenticated connection or delivery after restart](examples/first-use/README.md)
+with released packages and temporary demo identities.
+
 ## Honest positioning
 
 ML-KEM-768 is the **same standardized primitive family** used by X-Wing and the

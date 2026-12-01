@@ -14,6 +14,10 @@ The release links above identify the matching platform downloads.
 
 ## Choose your language
 
+For a first successful operation, run one of the [release-package examples](../examples/first-use/README.md).
+Choose key derivation, a mutually authenticated TLS exchange, or a durable
+delivery that survives a receiver restart.
+
 | Platform | Download | Installation |
 | --- | --- | --- |
 | Rust | [q-periapt-sdk](https://crates.io/crates/q-periapt-sdk/0.2.0) · [all twelve crates](SDK_RUST_PACKAGE.md#install-from-cratesio) | In your Cargo project run `cargo add 'q-periapt-sdk@=0.2.0'`. Minimum Rust 1.90. |
