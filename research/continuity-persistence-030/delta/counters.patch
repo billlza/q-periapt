@@ -1,0 +1,63 @@
+--- a/packages/q-periapt-host-store-0.2.0/src/filesystem.rs
++++ b/packages/q-periapt-host-store-0.2.0/src/filesystem.rs
+@@ -73,6 +73,9 @@
+     }
+ }
+ 
++mod io_counts;
++pub use io_counts::research_io_counts;
++
+ impl StorageBackend for LockedFileBackend {
+     fn len(&self) -> std::io::Result<u64> {
+         self.inner.len()
+@@ -81,13 +84,18 @@
+         self.inner.read(offset, out)
+     }
+     fn write(&self, offset: u64, data: &[u8]) -> std::io::Result<()> {
+-        self.inner.write(offset, data)
++        self.inner.write(offset, data)?;
++        io_counts::written(data.len());
++        Ok(())
+     }
+     fn set_len(&self, len: u64) -> std::io::Result<()> {
+         self.inner.set_len(len)
+     }
+     fn sync_data(&self) -> std::io::Result<()> {
+-        self.inner.sync_data()
++        let start = std::time::Instant::now();
++        self.inner.sync_data()?;
++        io_counts::synced(start.elapsed());
++        Ok(())
+     }
+     fn try_lock_range(
+         &self,
+--- a/tests/observer_phase.rs
++++ b/tests/observer_phase.rs
+@@ -10,6 +10,7 @@
+     start_ns: u128,
+     cpu_before: [u64; 2],
+     witness_before: Value,
++    io_before: [u64; 4],
+ }
+ 
+ impl<'a> Phase<'a> {
+@@ -23,11 +24,18 @@
+         let witness_before = witness_snapshot(witness)?;
+         let cpu_before = cpu()?;
+         let start_ns = clock.elapsed().as_nanos();
+-        Ok(Self { clock, name, epoch, first_span, start_ns, cpu_before, witness_before })
++        Ok(Self { clock, name, epoch, first_span, start_ns, cpu_before, witness_before,
++            io_before: q_periapt_host_store::filesystem::research_io_counts() })
+     }
+ 
+     pub fn finish(self, witness: Option<&observer_io::Witness>, spans: &[Value]) -> Result<Value> {
+         let end_ns = self.clock.elapsed().as_nanos();
++        let io_after = q_periapt_host_store::filesystem::research_io_counts();
++        let mut counts = [0u64; 4];
++        for ((count, end), start) in counts.iter_mut().zip(io_after).zip(self.io_before) {
++            *count = end.checked_sub(start).ok_or("I/O counter moved backwards")?;
++        }
++        println!("STUDY_REDB_IO {} {} {} {} {}", self.name, counts[0], counts[1], counts[2], counts[3]);
+         let cpu_after = cpu()?;
+         let witness_after = witness_snapshot(witness)?;
+         let elapsed_ns = end_ns.checked_sub(self.start_ns).ok_or("phase clock moved backwards")?;

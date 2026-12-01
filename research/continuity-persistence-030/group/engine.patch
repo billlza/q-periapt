@@ -1,0 +1,49 @@
+--- a/src/durable/messages/acknowledgement.rs
++++ b/src/durable/messages/acknowledgement.rs
+@@ -2,6 +2,8 @@
+ //! Cumulative application-consumption acknowledgements and bounded retention.
+ use super::*;
+ use hmac::{Hmac, Mac};
++
++mod group_ack;
+ 
+ const ACK_TAG: &[u8; 8] = b"QPCMACK1";
+ const ACK_PREFIX: usize = 8 + 32 + 1 + 8;
+@@ -191,17 +193,8 @@
+         now: u64,
+     ) -> Result<u64, DurableError> {
+         let mut image = self.image().await?;
+-        let mut state = self.message_state(&image, context, &session, now)?;
+-        let epoch = wire_epoch(wire)?;
+-        if epoch > state.send_epoch {
+-            return Err(DurableError::Suspended);
+-        }
+-        if state.traffic_mut(epoch)?.accept_acknowledgement(wire)? {
+-            image
+-                .records
+-                .get_mut(&record_id(&session))
+-                .ok_or(DurableError::Corrupt)?
+-                .payload = state.encode()?;
++        let (changed, floor) = self.stage_acknowledgement(&mut image, context, session, wire, now)?;
++        if changed {
+             self.persist(&mut image).await?;
+             #[cfg(all(test, unix))]
+             super::tests::after_stage("acknowledged");
+@@ -209,6 +202,6 @@
+         context.check_session_identity(now)?;
+         self.check_session_context_release(&image, context, now)
+             .await?;
+-        Ok(state.traffic(epoch)?.send_floor)
++        Ok(floor)
+     }
+ }
+--- a/src/durable/messages/tests/fanout.rs
++++ b/src/durable/messages/tests/fanout.rs
+@@ -13,6 +13,7 @@
+ mod connection;
+ mod installation;
+ mod lifecycle;
++mod group_ack;
+ mod policy_continuation;
+ mod process;
+ mod roles;

@@ -1,0 +1,686 @@
+{
+  "altered_observation_controls": 800,
+  "archive_sha256": "fd3f207340511c972aa7362fa8ff9a41947e612f9fc7936bdef7c15c4e6f336b",
+  "binaries": {
+    "control": {
+      "fanout": "c5f4194a85f608b6cd5ae0f4d5234422140d66a90929151a903560a0b39f698e",
+      "lifecycle": "eccedcf43c2079404fdefbbb84759955357ada4d4138a1e7914c64b263424eff"
+    },
+    "delta": {
+      "fanout": "76ab515cc092897514955242eb95fdccb901fde923fa82981e1766a2e8bee960",
+      "lifecycle": "05941f3b6c8a656149ac4a5e6f9768ebd85af18dc327a0ab27b1883a178d70c7"
+    }
+  },
+  "groups": {
+    "fanout-local-control": {
+      "deliveries_per_second": 5.772102699394842,
+      "intervals": [
+        {
+          "block": 0,
+          "deliveries": 24,
+          "elapsed_ns": 4406352042,
+          "epoch1_1024B_32B_AD_ns": [],
+          "sync_calls": 528,
+          "sync_ns": 2274871667,
+          "witness_bytes": 0,
+          "witness_requests": 0,
+          "write_bytes": 25143808,
+          "write_calls": 1950
+        },
+        {
+          "block": 1,
+          "deliveries": 24,
+          "elapsed_ns": 4164819750,
+          "epoch1_1024B_32B_AD_ns": [],
+          "sync_calls": 528,
+          "sync_ns": 2136123287,
+          "witness_bytes": 0,
+          "witness_requests": 0,
+          "write_bytes": 25143808,
+          "write_calls": 1950
+        },
+        {
+          "block": 2,
+          "deliveries": 24,
+          "elapsed_ns": 3961342709,
+          "epoch1_1024B_32B_AD_ns": [],
+          "sync_calls": 528,
+          "sync_ns": 2110264906,
+          "witness_bytes": 0,
+          "witness_requests": 0,
+          "write_bytes": 25143808,
+          "write_calls": 1950
+        },
+        {
+          "block": 3,
+          "deliveries": 24,
+          "elapsed_ns": 4099206208,
+          "epoch1_1024B_32B_AD_ns": [],
+          "sync_calls": 528,
+          "sync_ns": 2158826126,
+          "witness_bytes": 0,
+          "witness_requests": 0,
+          "write_bytes": 25143808,
+          "write_calls": 1950
+        }
+      ],
+      "totals": {
+        "deliveries": 96,
+        "elapsed_ns": 16631720709,
+        "sync_calls": 2112,
+        "sync_ns": 8680085986,
+        "witness_bytes": 0,
+        "witness_requests": 0,
+        "write_bytes": 100575232,
+        "write_calls": 7800
+      }
+    },
+    "fanout-local-delta": {
+      "deliveries_per_second": 5.820125931425233,
+      "intervals": [
+        {
+          "block": 0,
+          "deliveries": 24,
+          "elapsed_ns": 4053764333,
+          "epoch1_1024B_32B_AD_ns": [],
+          "sync_calls": 525,
+          "sync_ns": 2155720852,
+          "witness_bytes": 0,
+          "witness_requests": 0,
+          "write_bytes": 17455616,
+          "write_calls": 1950
+        },
+        {
+          "block": 1,
+          "deliveries": 24,
+          "elapsed_ns": 4249849750,
+          "epoch1_1024B_32B_AD_ns": [],
+          "sync_calls": 532,
+          "sync_ns": 2224235045,
+          "witness_bytes": 0,
+          "witness_requests": 0,
+          "write_bytes": 17713664,
+          "write_calls": 1950
+        },
+        {
+          "block": 2,
+          "deliveries": 24,
+          "elapsed_ns": 4242362875,
+          "epoch1_1024B_32B_AD_ns": [],
+          "sync_calls": 535,
+          "sync_ns": 2212673423,
+          "witness_bytes": 0,
+          "witness_requests": 0,
+          "write_bytes": 17598976,
+          "write_calls": 1950
+        },
+        {
+          "block": 3,
+          "deliveries": 24,
+          "elapsed_ns": 3948511500,
+          "epoch1_1024B_32B_AD_ns": [],
+          "sync_calls": 526,
+          "sync_ns": 2157363903,
+          "witness_bytes": 0,
+          "witness_requests": 0,
+          "write_bytes": 18057728,
+          "write_calls": 1950
+        }
+      ],
+      "totals": {
+        "deliveries": 96,
+        "elapsed_ns": 16494488458,
+        "sync_calls": 2118,
+        "sync_ns": 8749993223,
+        "witness_bytes": 0,
+        "witness_requests": 0,
+        "write_bytes": 70825984,
+        "write_calls": 7800
+      }
+    },
+    "fanout-witness-control": {
+      "deliveries_per_second": 2.897261467341082,
+      "intervals": [
+        {
+          "block": 0,
+          "deliveries": 24,
+          "elapsed_ns": 8292390750,
+          "epoch1_1024B_32B_AD_ns": [],
+          "sync_calls": 788,
+          "sync_ns": 3274964119,
+          "witness_bytes": 6709674,
+          "witness_requests": 914,
+          "write_bytes": 28421888,
+          "write_calls": 2860
+        },
+        {
+          "block": 1,
+          "deliveries": 24,
+          "elapsed_ns": 8655340500,
+          "epoch1_1024B_32B_AD_ns": [],
+          "sync_calls": 788,
+          "sync_ns": 3259403637,
+          "witness_bytes": 6709674,
+          "witness_requests": 914,
+          "write_bytes": 28421888,
+          "write_calls": 2860
+        },
+        {
+          "block": 2,
+          "deliveries": 24,
+          "elapsed_ns": 8231013125,
+          "epoch1_1024B_32B_AD_ns": [],
+          "sync_calls": 788,
+          "sync_ns": 3626661534,
+          "witness_bytes": 6709674,
+          "witness_requests": 914,
+          "write_bytes": 28421888,
+          "write_calls": 2860
+        },
+        {
+          "block": 3,
+          "deliveries": 24,
+          "elapsed_ns": 7955993750,
+          "epoch1_1024B_32B_AD_ns": [],
+          "sync_calls": 788,
+          "sync_ns": 3668169685,
+          "witness_bytes": 6709674,
+          "witness_requests": 914,
+          "write_bytes": 28421888,
+          "write_calls": 2860
+        }
+      ],
+      "totals": {
+        "deliveries": 96,
+        "elapsed_ns": 33134738125,
+        "sync_calls": 3152,
+        "sync_ns": 13829198975,
+        "witness_bytes": 26838696,
+        "witness_requests": 3656,
+        "write_bytes": 113687552,
+        "write_calls": 11440
+      }
+    },
+    "fanout-witness-delta": {
+      "deliveries_per_second": 2.8268933212801177,
+      "intervals": [
+        {
+          "block": 0,
+          "deliveries": 24,
+          "elapsed_ns": 8603708333,
+          "epoch1_1024B_32B_AD_ns": [],
+          "sync_calls": 784,
+          "sync_ns": 3241915406,
+          "witness_bytes": 6709674,
+          "witness_requests": 914,
+          "write_bytes": 21765888,
+          "write_calls": 2860
+        },
+        {
+          "block": 1,
+          "deliveries": 24,
+          "elapsed_ns": 8456342167,
+          "epoch1_1024B_32B_AD_ns": [],
+          "sync_calls": 785,
+          "sync_ns": 3398408690,
+          "witness_bytes": 6709674,
+          "witness_requests": 914,
+          "write_bytes": 21921536,
+          "write_calls": 2860
+        },
+        {
+          "block": 2,
+          "deliveries": 24,
+          "elapsed_ns": 8530461292,
+          "epoch1_1024B_32B_AD_ns": [],
+          "sync_calls": 787,
+          "sync_ns": 3273417962,
+          "witness_bytes": 6709674,
+          "witness_requests": 914,
+          "write_bytes": 21827328,
+          "write_calls": 2860
+        },
+        {
+          "block": 3,
+          "deliveries": 24,
+          "elapsed_ns": 8369029333,
+          "epoch1_1024B_32B_AD_ns": [],
+          "sync_calls": 793,
+          "sync_ns": 3833112024,
+          "witness_bytes": 6709674,
+          "witness_requests": 914,
+          "write_bytes": 20827904,
+          "write_calls": 2860
+        }
+      ],
+      "totals": {
+        "deliveries": 96,
+        "elapsed_ns": 33959541125,
+        "sync_calls": 3149,
+        "sync_ns": 13746854082,
+        "witness_bytes": 26838696,
+        "witness_requests": 3656,
+        "write_bytes": 86342656,
+        "write_calls": 11440
+      }
+    },
+    "lifecycle-local-control": {
+      "deliveries_per_second": 6.358921560875814,
+      "intervals": [
+        {
+          "block": 0,
+          "deliveries": 48,
+          "elapsed_ns": 7621131542,
+          "epoch1_1024B_32B_AD_ns": [
+            150830750,
+            136655083,
+            151105667,
+            137545292,
+            159021000,
+            156825292,
+            151803667,
+            145688208
+          ],
+          "sync_calls": 1010,
+          "sync_ns": 4115718495,
+          "witness_bytes": 0,
+          "witness_requests": 0,
+          "write_bytes": 35919616,
+          "write_calls": 3765
+        },
+        {
+          "block": 1,
+          "deliveries": 48,
+          "elapsed_ns": 7743777417,
+          "epoch1_1024B_32B_AD_ns": [
+            152060250,
+            151297583,
+            132292416,
+            149397209,
+            157050000,
+            152711459,
+            164475667,
+            156370500
+          ],
+          "sync_calls": 1010,
+          "sync_ns": 4154079879,
+          "witness_bytes": 0,
+          "witness_requests": 0,
+          "write_bytes": 35919616,
+          "write_calls": 3765
+        },
+        {
+          "block": 2,
+          "deliveries": 48,
+          "elapsed_ns": 7950604417,
+          "epoch1_1024B_32B_AD_ns": [
+            188670167,
+            161998584,
+            153874042,
+            157653125,
+            165894334,
+            167767375,
+            155968584,
+            158795417
+          ],
+          "sync_calls": 1010,
+          "sync_ns": 4199405889,
+          "witness_bytes": 0,
+          "witness_requests": 0,
+          "write_bytes": 35919616,
+          "write_calls": 3765
+        },
+        {
+          "block": 3,
+          "deliveries": 48,
+          "elapsed_ns": 6878285708,
+          "epoch1_1024B_32B_AD_ns": [
+            131861875,
+            137626500,
+            120499416,
+            128049875,
+            135640916,
+            121955375,
+            122942042,
+            126925250
+          ],
+          "sync_calls": 1010,
+          "sync_ns": 4579285291,
+          "witness_bytes": 0,
+          "witness_requests": 0,
+          "write_bytes": 35919616,
+          "write_calls": 3765
+        }
+      ],
+      "latency": {
+        "max_ms": 188.670167,
+        "median_ms": 151.550625,
+        "n": 32
+      },
+      "totals": {
+        "deliveries": 192,
+        "elapsed_ns": 30193799084,
+        "sync_calls": 4040,
+        "sync_ns": 17048489554,
+        "witness_bytes": 0,
+        "witness_requests": 0,
+        "write_bytes": 143678464,
+        "write_calls": 15060
+      }
+    },
+    "lifecycle-local-delta": {
+      "deliveries_per_second": 5.994659850974206,
+      "intervals": [
+        {
+          "block": 0,
+          "deliveries": 48,
+          "elapsed_ns": 7800946750,
+          "epoch1_1024B_32B_AD_ns": [
+            153308750,
+            147980750,
+            157569000,
+            158912958,
+            195604250,
+            134208334,
+            135926833,
+            147904667
+          ],
+          "sync_calls": 1013,
+          "sync_ns": 4221857991,
+          "witness_bytes": 0,
+          "witness_requests": 0,
+          "write_bytes": 25270016,
+          "write_calls": 3765
+        },
+        {
+          "block": 1,
+          "deliveries": 48,
+          "elapsed_ns": 7821108750,
+          "epoch1_1024B_32B_AD_ns": [
+            154432209,
+            158176042,
+            124767333,
+            150753584,
+            168117584,
+            147361708,
+            152097208,
+            155766708
+          ],
+          "sync_calls": 1007,
+          "sync_ns": 4103069920,
+          "witness_bytes": 0,
+          "witness_requests": 0,
+          "write_bytes": 25270016,
+          "write_calls": 3765
+        },
+        {
+          "block": 2,
+          "deliveries": 48,
+          "elapsed_ns": 7855912583,
+          "epoch1_1024B_32B_AD_ns": [
+            146785375,
+            153075166,
+            152485583,
+            169032625,
+            159516083,
+            158643000,
+            143396958,
+            156492833
+          ],
+          "sync_calls": 1012,
+          "sync_ns": 4133717953,
+          "witness_bytes": 0,
+          "witness_requests": 0,
+          "write_bytes": 25270016,
+          "write_calls": 3765
+        },
+        {
+          "block": 3,
+          "deliveries": 48,
+          "elapsed_ns": 8550538083,
+          "epoch1_1024B_32B_AD_ns": [
+            162226708,
+            186261792,
+            155332917,
+            177299084,
+            168439167,
+            156151667,
+            169046542,
+            156322667
+          ],
+          "sync_calls": 1013,
+          "sync_ns": 4475831454,
+          "witness_bytes": 0,
+          "witness_requests": 0,
+          "write_bytes": 25270016,
+          "write_calls": 3765
+        }
+      ],
+      "latency": {
+        "max_ms": 195.60425,
+        "median_ms": 155.9591875,
+        "n": 32
+      },
+      "totals": {
+        "deliveries": 192,
+        "elapsed_ns": 32028506166,
+        "sync_calls": 4045,
+        "sync_ns": 16934477318,
+        "witness_bytes": 0,
+        "witness_requests": 0,
+        "write_bytes": 101080064,
+        "write_calls": 15060
+      }
+    },
+    "lifecycle-witness-control": {
+      "deliveries_per_second": 3.0178156847025424,
+      "intervals": [
+        {
+          "block": 0,
+          "deliveries": 48,
+          "elapsed_ns": 20130464292,
+          "epoch1_1024B_32B_AD_ns": [
+            265366833,
+            307586042,
+            247607834,
+            268575542,
+            261856917,
+            280529584,
+            271359833,
+            322189708
+          ],
+          "sync_calls": 1512,
+          "sync_ns": 6219271727,
+          "witness_bytes": 9124863,
+          "witness_requests": 1243,
+          "write_bytes": 42248832,
+          "write_calls": 5522
+        },
+        {
+          "block": 1,
+          "deliveries": 48,
+          "elapsed_ns": 14688696167,
+          "epoch1_1024B_32B_AD_ns": [
+            265541167,
+            341821583,
+            231406750,
+            266511375,
+            260077125,
+            266966875,
+            302467750,
+            337596416
+          ],
+          "sync_calls": 1512,
+          "sync_ns": 6154250387,
+          "witness_bytes": 9124863,
+          "witness_requests": 1243,
+          "write_bytes": 42248832,
+          "write_calls": 5522
+        },
+        {
+          "block": 2,
+          "deliveries": 48,
+          "elapsed_ns": 14630432500,
+          "epoch1_1024B_32B_AD_ns": [
+            253991792,
+            365902375,
+            263245167,
+            287893791,
+            247649916,
+            238656208,
+            273365125,
+            275226333
+          ],
+          "sync_calls": 1512,
+          "sync_ns": 6212402154,
+          "witness_bytes": 9124863,
+          "witness_requests": 1243,
+          "write_bytes": 42248832,
+          "write_calls": 5522
+        },
+        {
+          "block": 3,
+          "deliveries": 48,
+          "elapsed_ns": 14172582833,
+          "epoch1_1024B_32B_AD_ns": [
+            308758750,
+            233670334,
+            235222417,
+            272865000,
+            278575958,
+            234172792,
+            244501875,
+            282822709
+          ],
+          "sync_calls": 1512,
+          "sync_ns": 6374248190,
+          "witness_bytes": 9124863,
+          "witness_requests": 1243,
+          "write_bytes": 42248832,
+          "write_calls": 5522
+        }
+      ],
+      "latency": {
+        "max_ms": 365.902375,
+        "median_ms": 267.7712085,
+        "n": 32
+      },
+      "totals": {
+        "deliveries": 192,
+        "elapsed_ns": 63622175792,
+        "sync_calls": 6048,
+        "sync_ns": 24960172458,
+        "witness_bytes": 36499452,
+        "witness_requests": 4972,
+        "write_bytes": 168995328,
+        "write_calls": 22088
+      }
+    },
+    "lifecycle-witness-delta": {
+      "deliveries_per_second": 3.3206364651903195,
+      "intervals": [
+        {
+          "block": 0,
+          "deliveries": 48,
+          "elapsed_ns": 14289825167,
+          "epoch1_1024B_32B_AD_ns": [
+            237030625,
+            313319416,
+            256393459,
+            275605417,
+            277735791,
+            276729042,
+            276695459,
+            330066958
+          ],
+          "sync_calls": 1507,
+          "sync_ns": 6155217188,
+          "witness_bytes": 9124863,
+          "witness_requests": 1243,
+          "write_bytes": 31599232,
+          "write_calls": 5522
+        },
+        {
+          "block": 1,
+          "deliveries": 48,
+          "elapsed_ns": 14307661750,
+          "epoch1_1024B_32B_AD_ns": [
+            254651250,
+            231401375,
+            313976958,
+            279666458,
+            275030916,
+            258840250,
+            230119125,
+            231696250
+          ],
+          "sync_calls": 1508,
+          "sync_ns": 6249423721,
+          "witness_bytes": 9124863,
+          "witness_requests": 1243,
+          "write_bytes": 31599232,
+          "write_calls": 5522
+        },
+        {
+          "block": 2,
+          "deliveries": 48,
+          "elapsed_ns": 14399339625,
+          "epoch1_1024B_32B_AD_ns": [
+            268036333,
+            302119916,
+            284645375,
+            330773583,
+            286645333,
+            303003042,
+            235818292,
+            298432667
+          ],
+          "sync_calls": 1508,
+          "sync_ns": 6352046777,
+          "witness_bytes": 9124863,
+          "witness_requests": 1243,
+          "write_bytes": 31599232,
+          "write_calls": 5522
+        },
+        {
+          "block": 3,
+          "deliveries": 48,
+          "elapsed_ns": 14823414250,
+          "epoch1_1024B_32B_AD_ns": [
+            268920417,
+            342428916,
+            231328208,
+            274441666,
+            278345667,
+            262005292,
+            272649292,
+            273658250
+          ],
+          "sync_calls": 1515,
+          "sync_ns": 6181336983,
+          "witness_bytes": 9124863,
+          "witness_requests": 1243,
+          "write_bytes": 31599232,
+          "write_calls": 5522
+        }
+      ],
+      "latency": {
+        "max_ms": 342.428916,
+        "median_ms": 275.3181665,
+        "n": 32
+      },
+      "totals": {
+        "deliveries": 192,
+        "elapsed_ns": 57820240792,
+        "sync_calls": 6038,
+        "sync_ns": 24938024669,
+        "witness_bytes": 36499452,
+        "witness_requests": 4972,
+        "write_bytes": 126396928,
+        "write_calls": 22088
+      }
+    }
+  },
+  "paired_blocks": 4,
+  "verified_effect_records": 1200
+}

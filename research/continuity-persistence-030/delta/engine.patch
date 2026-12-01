@@ -1,0 +1,31 @@
+--- a/packages/q-periapt-continuity-0.2.0/src/durable/write_intent.rs
++++ b/packages/q-periapt-continuity-0.2.0/src/durable/write_intent.rs
+@@ -4,6 +4,8 @@
+ use hmac::{Hmac, Mac};
+ use redb::ReadableDatabase;
+ use sha2::Sha256;
++
++mod pending_delta;
+ 
+ const INTENT_HEADER: usize = 8 + 32 + 32 + 8 + 32 + 8 + 32 + 4;
+ const MAX_TARGET: usize = HEADER + MAX_IMAGE + 16;
+@@ -127,7 +129,9 @@
+     }
+ 
+     fn new(active: &Active, image: &Image, target: &[u8]) -> Result<Self, DurableError> {
+-        Self::new_bound(active, image, target, None)
++        let mut pending = Self::new_bound(active, image, target, None)?;
++        pending_delta::compact(active, &mut pending)?;
++        Ok(pending)
+     }
+     fn new_bound(
+         active: &Active,
+@@ -482,7 +486,7 @@
+             {
+                 PendingCancellation::decode(key, bytes.value()).map(PendingIntent::Cancellation)
+             } else {
+-                PendingWrite::decode(key, owner, image.id, bytes.value()).map(PendingIntent::Write)
++                pending_delta::restore(key, owner, image.id, value.value(), bytes.value()).map(PendingIntent::Write)
+             }
+         })
+         .transpose()?;

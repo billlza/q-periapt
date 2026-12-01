@@ -95,3 +95,11 @@ sh artifact/python-run.sh "$study/baseline_readback.py" "$fresh_archive" --colle
 For a candidate comparison, freeze the same engine dependencies, host, storage durability, trust policy, faults, payloads and complete delivery boundary. Run the reference, delta-only (batch size one), fixed batching and adaptive scheduling under matched paired orders. Count application-visible completion after the original durable effect/ACK contract, write bytes and syncs at their stated layer, per-member Witness work, low-load queue time, recovery scanning, and state growth. A 30% median reduction and 2× sustained concurrent throughput are design objectives. The latter requires a separate offered-load experiment. Report timeout and incomplete counts, and predefine tail sample sizes, independent runs, censoring and interval estimates before collecting p99 data.
 
 For migration, generate the original stores with a released 0.2.0 writer. Resume old uncertain intents, outstanding exact outputs and in-progress entropy reservations under their original contracts. Switch formats with an exclusive recoverable publication step. Check both sides of that step, including old-reader refusal after an incompatible new write. The named SkyBridge pilot is reconnect and rekey of a durable session-control operation across process restart and an installed application upgrade. Preserve the original session, application effect ID and deduplication transaction across both peers over a real network. Latency-sensitive screen frames have a distinct delivery contract. [Upgrade contract](../../docs/continuity/UPGRADE_MAINTENANCE_V1.md) · [Application effect ordering](../../docs/continuity/STORAGE_RECOVERY_V1.md#installation-archives-and-application-transactions)
+
+## Follow-up experiments
+
+The [incremental-intent comparison](delta/README.md) measures write bytes,
+sync calls, latency and confirmed application throughput on the distributed
+packages. [Local group commit](group/README.md) tests atomic acknowledgement
+retirement. The [phase-5 model](phase5/README.md) states precisely when peer
+acceptance and local recovery agree with the selected signing plan.
