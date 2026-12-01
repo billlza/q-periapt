@@ -1,5 +1,12 @@
 # SDK dependency maintenance
 
+The 0.2.1 maintenance candidate locks `curve25519-dalek` 5.1.0 in the workspace,
+fuzz targets and active native Continuity workspaces. The dependency comes through
+`x25519-dalek` 3.0.0. RustSec identifies an AVX-512 Edwards/Ristretto arithmetic
+defect and explicitly excludes the x-only multiplication used by X25519.
+Published 0.2.0 measurements retain their original lockfiles.
+[RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620.html)
+
 Use the newest stable compiler and dependencies that pass the SDK's actual
 contracts. Pin the selected versions and checksums for reproducible qualification.
 A new upstream version is a candidate for validation, not evidence that all
