@@ -34,6 +34,32 @@
       "minimal": "bf106a1fa1271616146e88acadb9e96b9745a37450d97eed91a729ee6f026148"
     },
     "jni_methods": 26,
+    "maven_physical_consumers": {
+      "aar_sha256": "bd020b508f8d23945a880b7efbd3bbe70611b0b753de703b2f367bb2366245bc",
+      "consumers": {
+        "full": {
+          "installed_signed_sha256": "43a208f757f3a6cfdc31d4e471bd63a4dfaeccf355c2282cc50ceb364b8c0284",
+          "passed_tests": [
+            "sdkOwnersAndPurposeKeys",
+            "sdkExpertCancellationAndInputSnapshot",
+            "sdkSignedPolicyRevocationAndRecovery"
+          ],
+          "run_id": "abbc849c27a83c7b214d443b2f1a5d6e",
+          "status": "pass",
+          "unsigned_sha256": "6f34c90fb8506dc09c645f429924b631201923c78662ddc50113725399210e9e"
+        },
+        "minimal": {
+          "installed_signed_sha256": "e7f8d93f33ac036f8b6c226e81efede600dde8fd3f924232ff723f314bdd87d5",
+          "passed_tests": [
+            "runtimeVersionOnly"
+          ],
+          "run_id": "193f9518af267ee765744c7cee7cb124",
+          "status": "pass",
+          "unsigned_sha256": "bf106a1fa1271616146e88acadb9e96b9745a37450d97eed91a729ee6f026148"
+        }
+      },
+      "device_api": "37"
+    },
     "runtime": {
       "aar_sha256": "bd020b508f8d23945a880b7efbd3bbe70611b0b753de703b2f367bb2366245bc",
       "abi": "arm64-v8a",
