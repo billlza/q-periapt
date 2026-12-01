@@ -381,6 +381,7 @@ impl SessionClosureJournal {
         // An aggregate intent may also belong to another operation. Only its
         // already authenticated original command is reconciled, without new work.
         let mut active = Active {
+            request_rosters: None,
             db,
             key,
             owner: image.owner,

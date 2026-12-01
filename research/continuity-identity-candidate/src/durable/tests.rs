@@ -553,6 +553,7 @@ pub(super) fn fault_store(
     (
         DeviceJournal {
             active: Some(Active {
+                request_rosters: None,
                 db,
                 key,
                 owner,

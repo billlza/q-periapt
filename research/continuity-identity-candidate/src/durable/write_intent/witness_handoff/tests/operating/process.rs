@@ -37,6 +37,7 @@ fn transferred_witness_operating_process_child() {
         ..
     } = selected;
     let mut active = Active {
+        request_rosters: None,
         db,
         key,
         owner: image.owner,

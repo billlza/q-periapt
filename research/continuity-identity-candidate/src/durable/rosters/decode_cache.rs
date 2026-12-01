@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
-//! Reuse timeless signature/codec verification within one authenticated image.
+//! Reuse timeless signature/codec verification for byte-identical public rosters.
 use super::{DurableError, VerifiedRoster, MAX_ROSTERS};
-use std::sync::Mutex;
+use std::sync::{Arc, Mutex};
 use zeroize::Zeroizing;
 
 // This limits encoded cache inputs, not accepted roster size or journal capacity.
@@ -19,12 +19,12 @@ struct State {
     encoded_bytes: usize,
 }
 
-/// Private to one decoded Image, dropped with it and absent from sealed bytes.
+/// Scoped to a decoded image or one native transport invocation, and absent from sealed bytes.
 /// The complete input includes account, family, checkpoint, root and signed wire.
 /// This memo never caches current time, membership, image scope or witness state.
-#[derive(Default)]
+#[derive(Clone, Default)]
 pub(in crate::durable) struct RosterDecodeCache {
-    state: Mutex<State>,
+    state: Arc<Mutex<State>>,
 }
 
 impl RosterDecodeCache {
