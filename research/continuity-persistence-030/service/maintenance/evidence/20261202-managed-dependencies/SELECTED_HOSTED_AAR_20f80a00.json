@@ -1,0 +1,30 @@
+{
+  "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+  "archive_members": 163,
+  "ci_artifact": 15652157663,
+  "ci_run": 46964069410,
+  "compared_at": "2026-12-02T21:33:35.092466+00:00",
+  "current_fresh_execution_attempt": "The previously tested Samsung was absent from ADB. The current hosted archive was then compared with the original physically instrumented bytes.",
+  "fresh_device_execution": false,
+  "model": "SM-S948U1",
+  "original_adb_attempt_log_sha256": "e5f81b4ceb2d612dc563ce02ed1b046ccf0d2883086d69048b59e8c227e88a5b",
+  "original_observed_at": "2026-12-02T15:43:46.196263+00:00",
+  "physical_artifact": 15618294535,
+  "physical_ci_run": 46907379828,
+  "physical_record_sha256": "8f8e9765c45a1ad775f63debc39c1752596d68a16e03986001b32d1ecd88dfbc",
+  "physical_result": {
+    "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+    "abi": "arm64-v8a",
+    "apk_sha256": "92a6c7d7184971121c8dddc6162f283d4b6691e5cf95b00ab5a22794d0f6c7df",
+    "device_api": "37",
+    "facade": "aar",
+    "passed": true,
+    "sdk_jar_sha256": "491d4309dfeee4f980a30d77879bd0fcfb10484306147b7d142478893b58147b"
+  },
+  "physical_source": "bff9257f1bc1a93044516aa1e021dade22524311",
+  "previous_and_current_aar_byte_identical": true,
+  "result_sha256": "7ba9c29f60aa02f53ce31ecec5592efb6f0277cbe93a83770fd1ec03cb8c2937",
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+  "tree": "c7774c30b8d90716e8c4daadf9a3a405fde7add3",
+  "workflow_container_sha256": "sha256:17b4b984dae92bd1eb77ce0af7941a515b0243c5eb2cb6ab9b3b2b4149939fe5"
+}

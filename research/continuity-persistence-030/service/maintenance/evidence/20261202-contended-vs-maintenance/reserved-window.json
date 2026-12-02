@@ -1,0 +1,15 @@
+{
+  "free": 26563547136,
+  "load": [
+    5.05029296875,
+    4.9423828125,
+    5.35693359375
+  ],
+  "opened_utc": "2026-12-02T20:54:57.643602+00:00",
+  "pins": {
+    "021-contended": "7fe6bbee837e0102eff97cf0dacf33b27cf507484bbd036f12222b49d6e6633a"
+  },
+  "power": "Now drawing from 'AC Power'",
+  "registration": "99662467c462e235a56a8f627475675a774738f8",
+  "source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a"
+}

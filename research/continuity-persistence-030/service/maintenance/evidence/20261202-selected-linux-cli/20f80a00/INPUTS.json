@@ -1,0 +1,16 @@
+{
+  "arms": {
+    "0.2.0": {
+      "archive": "5abc4d9b2fcb596d20bce66dd2a4158a28e1f93fa3f942c640123b455971d72e",
+      "binary": "15b93f20068d2e9d213387e702bdd219eb5430c757232cd60d1407ec8992e471"
+    },
+    "0.2.1": {
+      "archive": "b34107182113cc4baa582b3e71215617180eccd5a2acb0c4be1770af09cbadad",
+      "binary": "9cd24a89f8c608bfe84cbadd1cc945a3c62b85261715a89ec01b53fec67e147a"
+    }
+  },
+  "manifest020": "d356332ccc5008c61b8c8bec6c9a3abb120f58623c66da63b47ad0848435f07c",
+  "official_candidate_artifact": 15654494679,
+  "official_candidate_run": 46964069410,
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838"
+}

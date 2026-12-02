@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 import runpy
 import tarfile
+import zipfile
 
 HERE = Path(__file__).resolve().parent
 EVIDENCE = HERE / "evidence"
@@ -70,13 +71,43 @@ def installed_tls():
     return {name: row["exchanges"] for name, row in public.items()}
 
 
-def tablet(revision):
+def tablet(revision, *, require_original=False):
     require(re.fullmatch(r"[0-9a-f]{40}", revision) is not None, "invalid tablet source revision")
     device = EVIDENCE / "20261202-ipad-existing"
     suffix = revision[:8]
     source = device / ("producer-" + suffix)
     selected = device / ("SELECTED_WEB_" + suffix + ".json")
     record = read(selected)
+    if record.get("fresh_device_execution") is False:
+        require(not require_original and record["source"] == revision and record["same_whole_archive"] is True,
+                "missing original physical observation")
+        earlier = record["previous_source"]
+        require(earlier != revision and re.fullmatch(r"[0-9a-f]{40}", earlier), "unexpected physical source")
+        observed = tablet(earlier, require_original=True)
+        prior_report = device / ("SELECTED_WEB_" + earlier[:8] + ".json")
+        restored = device / ("INSPECTOR_CLOSED_" + earlier[:8] + ".json")
+        previous = read(prior_report)
+        require(digest(prior_report) == record["physical_readback_sha256"]
+                and digest(restored) == record["final_usb_setting_receipt_sha256"]
+                and record["resources"] == previous["resources"] and record["browser"] == previous["browser"],
+                "referenced device data differs")
+        provider = read(source / "HOSTED_ARTIFACT.json")
+        packed = source / "wasm-sdk-package.zip"
+        require(provider["id"] == record["producer_artifact"] and provider["name"] == "wasm-sdk-package"
+                and provider["workflow_run"]["id"] == record["producer_run"]
+                and provider["workflow_run"]["head_sha"] == record["pr_head"]
+                and provider["size_in_bytes"] == packed.stat().st_size and provider["digest"] == "sha256:" + digest(packed),
+                "hosted artifact identity or bytes differ")
+        package = device / ("producer-" + earlier[:8]) / "q-periapt-sdk-wasm-0.2.1.tgz"
+        with zipfile.ZipFile(packed) as archive:
+            member = "sdk-wasm-package/" + package.name
+            require(archive.namelist().count(member) == 1 and archive.getinfo(member).file_size == package.stat().st_size
+                    and archive.read(member) == package.read_bytes(), "hosted distribution differs from the device package")
+        require(observed["archive_sha256"] == record["candidate_archive_sha256"]
+                and record["manifest_sha256"] == previous["manifest_sha256"], "package manifest differs")
+        return dict(observed, source=revision, producer_run=record["producer_run"],
+                    producer_artifact=record["producer_artifact"], physically_executed_source=earlier,
+                    fresh_device_execution=False)
     raw = read(source / "OBSERVED.json")
     capture = read(source / "CANDIDATE_WEB.json")
     restored = read(device / ("INSPECTOR_CLOSED_" + suffix + ".json"))
@@ -197,6 +228,38 @@ def lane_budgets(revision):
     return budgets
 
 
+def overlapping_orders():
+    root = EVIDENCE / "20261202-macos-overlap"
+    spec = read(HERE / "overlap-inputs.json")
+    qualification = read(root / "QUALIFICATION.json")
+    require(qualification["source"] == spec["maintenance_source"]
+            and qualification["product_patch"] == spec["patch"] == digest(HERE.parent / "overlap-flush.patch")
+            and qualification["tool_patch"] == spec["tool_patch"] == digest(HERE / "overlap-tools.patch")
+            and qualification["recovery_receipt"] == digest(root / "recovery/proof/RESULTS.json"),
+            "independent ordering source or recovery record differs")
+    pairs = ("mixed-overlap", "020-overlap", "021-overlap")
+    require(set(spec["timing_pairs"]) == set(pairs), "incomplete registered ordering comparisons")
+    for name in pairs:
+        path = root / name / "inputs.json"
+        arms = read(path)
+        left, right = arms["control"], arms["candidate"]
+        require(qualification["inputs"][name] == digest(path)
+                and [left.get("treatment", "released"), right["treatment"]] == spec["timing_pairs"][name]
+                and right["product_revision"] == spec["maintenance_source"]
+                and right["file_completion_sources"] == spec["overlap"], "incorrect paired executables")
+        if name != "020-overlap":
+            require(left["product_revision"] == right["product_revision"] and left["release_lock"] == right["release_lock"]
+                    and left["workload_sources"] == right["workload_sources"]
+                    and left["product_archives"] == right["product_archives"] and len(right["product_archives"]) == 13,
+                    "source-matched control differs")
+    summarize = runpy.run_path(str(HERE / "results.py"))["summarize"]
+    summarize.__globals__["SUITES"]["overlap"] = pairs
+    rebuilt = summarize(root, "overlap")
+    require(rebuilt == read(root / "results.json") and rebuilt["independently_reopened_effects"] == 11520,
+            "independent ordering effects or recorded results differ")
+    return {"effects": rebuilt["independently_reopened_effects"], "rows": rebuilt["rows"]}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--linux-source", action="append", default=[])
@@ -204,6 +267,7 @@ def main():
     p.add_argument("--tablet-source")
     p.add_argument("--include-maintenance-control", action="store_true")
     p.add_argument("--budget-source")
+    p.add_argument("--include-overlap", action="store_true")
     args = p.parse_args()
     require(len(args.linux_source) == len(set(args.linux_source)), "duplicate source")
     result = {"maintenance_linux": {source: maintenance(source) for source in args.linux_source},
@@ -217,6 +281,8 @@ def main():
         result["maintenance_control"] = maintenance_control()
     if args.budget_source:
         result["counterfactual_lane_budgets"] = lane_budgets(args.budget_source)
+    if args.include_overlap:
+        result["overlapping_orders"] = overlapping_orders()
     print(json.dumps(result, sort_keys=True, indent=2))
 
 

@@ -1,0 +1,36 @@
+{
+  "admission": "one ordering caller after a frozen durable snapshot",
+  "checked_event_prefixes": 540,
+  "event_orders": 10,
+  "observable_control_cases": {
+    "order_can_finish_first": {
+      "full": "ok",
+      "order": "io",
+      "prefix": [
+        "full_start",
+        "order_start",
+        "order_result",
+        "order_return"
+      ]
+    },
+    "use_full_outcome_for_order": {
+      "full": "ok",
+      "order": "io",
+      "required_result": "io",
+      "wrong_success_for": "order"
+    },
+    "use_order_as_durability": {
+      "later_selector_survives": false,
+      "ordering_return": "ok",
+      "original_writes_survive": false
+    },
+    "use_order_outcome_for_full": {
+      "full": "io",
+      "order": "ok",
+      "required_result": "io",
+      "wrong_success_for": "full"
+    }
+  },
+  "outcome_pairs": 9,
+  "scope": "command ownership and exact returned errors; the mixed-round model supplies the storage assumptions"
+}

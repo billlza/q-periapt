@@ -1,0 +1,61 @@
+{
+  "final_state": [
+    "19643985",
+    "CANCELLED by 34794",
+    "0:0",
+    "01:07:38",
+    "128",
+    "cn041"
+  ],
+  "new_source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+  "observed_failures_on_old_source": {
+    "hosted_job": 143650595263,
+    "previous_managed_profiles": [
+      "19643986",
+      "19643987"
+    ],
+    "school_paired_check": "19644116"
+  },
+  "original_state": [
+    "19643985",
+    "RUNNING",
+    "0:0",
+    "01:07:37",
+    "128",
+    "cn041"
+  ],
+  "queued_corrected_job": "19644155",
+  "reason": "The older full source reproduced the strict C consumer error. Original artifacts already contain complete Debug and Release runtime observations. The corrected native job requested an exclusive 128-CPU node and was waiting for resources.",
+  "saved_public_originals": {
+    "C_ACCOUNT_DELIVERY_DEBUG.json": {
+      "bytes": 21408,
+      "sha256": "4881a8f3cfb206be0011d1f22dc92092c89592b87acaf4da910dfa5e5cc13d19"
+    },
+    "C_OWN_ACCOUNT_DELIVERY_DEBUG.json": {
+      "bytes": 21445,
+      "sha256": "7f97ff78b3dadca59608cd1795a5989938cfe65392bcaf56068ac8b7e00f9ae6"
+    },
+    "SDK_ADMISSION.json": {
+      "bytes": 615,
+      "sha256": "4da0fcaa01032f017efd59c3d4036c65773602b8f2c1117fcfbe42903fa21cd4"
+    },
+    "c-witness-openssl-identity-debug.stdout": {
+      "bytes": 83,
+      "sha256": "d60f226eaa2f48e8b6187b30db84db49359c1d6fecda6e5f62529a4e46d161c9"
+    },
+    "c-witness-openssl-version-debug.stdout": {
+      "bytes": 63,
+      "sha256": "ce02e695a9cdef937642d2397d874af20e0dbca21e9f43e0395d6809813a0547"
+    }
+  },
+  "source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a",
+  "superseded_job": "19643985",
+  "time": "2026-12-02T21:09:35.885335+00:00",
+  "waiting_before": [
+    "19644155",
+    "multi",
+    "PENDING",
+    "128",
+    "(Resources)"
+  ]
+}

@@ -28,7 +28,8 @@ def verified_files(root):
         require(match, "invalid checksum entry")
         expected, name = match.groups()
         relative = Path(name)
-        require(not relative.is_absolute() and ".." not in relative.parts and name not in files,
+        require(not relative.is_absolute() and "\\" not in name and relative.as_posix() == name
+                and ".." not in relative.parts and name not in files,
                 "nonlocal or repeated checksum entry")
         path = root / relative
         require(path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(root),
@@ -44,11 +45,11 @@ def verify(root):
             "incomplete packet inventory")
 
     def read(name):
-        require(str(name) in files, f"unlisted input {name}")
+        require(Path(name).as_posix() in files, f"unlisted input {name}")
         return json.loads((root / name).read_bytes())
 
     def run(program, *arguments):
-        require(str(program) in files, f"unlisted reader {program}")
+        require(Path(program).as_posix() in files, f"unlisted reader {program}")
         result = subprocess.run([sys.executable, "-B", str(program), *map(str, arguments)], cwd=root,
                                 check=True, stdout=subprocess.PIPE)
         return json.loads(result.stdout)
@@ -70,6 +71,8 @@ def verify(root):
     require(measured == read("RESULTS.json"), "service or recovery results differ")
     platform_args = ["--include-contended", "--include-maintenance-control", "--tablet-source",
                      inputs["tablet_source"], "--budget-source", inputs["budget_source"]]
+    if inputs.get("include_overlap", False):
+        platform_args.append("--include-overlap")
     for rev in inputs["linux_sources"]:
         platform_args.extend(("--linux-source", rev))
     platforms = run(service / "replay_platform_results.py", *platform_args)
@@ -79,6 +82,8 @@ def verify(root):
     require(run(service / "mixed_completion_model.py") ==
             read(service / "evidence/20261202-contended-recovery/MIXED_COMMANDS.json"),
             "file completion model differs")
+    require(run(service / "overlap_model.py") == read(service / "evidence/20261202-overlap/COMMAND_OWNERSHIP.json"),
+            "independent ordering model differs")
 
     paper = study / "review"
     record = paper / "evidence/manuscript-dbb958f9"
@@ -100,6 +105,8 @@ def verify(root):
     count = (measured["matched_effects"] + sum(row["effects"] for row in platforms["maintenance_linux"].values())
              + sum(row["effects"] for row in platforms["grouped_advances"].values())
              + platforms["contended"]["effects"] + platforms["maintenance_control"]["effects"])
+    if "overlapping_orders" in platforms:
+        count += platforms["overlapping_orders"]["effects"]
     return {"files_checked": len(files), "application_effect_readbacks": count,
             "diagnostic_effect_readbacks": measured["diagnostic_effects"], "shake_vectors": measured["shake_vectors"],
             "signed_tls_exchanges": sum(platforms["installed_tls_exchanges"].values()),

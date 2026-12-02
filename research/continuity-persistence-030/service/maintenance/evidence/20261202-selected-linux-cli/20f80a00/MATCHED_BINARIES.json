@@ -1,0 +1,185 @@
+{
+  "executed_glibc": "glibc 2.39",
+  "executed_userspace": "digest-pinned Ubuntu 24.04 on school node",
+  "host_glibc": "glibc 2.28",
+  "job": "19644193",
+  "native_version_probe": {
+    "0.2.0": {
+      "diagnostic_prefix_bytes": 250,
+      "diagnostic_sha256": "2b00af9653860d4468c5855f609fdd6ad7314f45d2c04801217d96c96d476168",
+      "exit": 1,
+      "highest_required_glibc_symbol": "2.34",
+      "required_glibc_symbols": [
+        "2.2.5",
+        "2.3",
+        "2.3.4",
+        "2.14",
+        "2.16",
+        "2.18",
+        "2.25",
+        "2.28",
+        "2.30",
+        "2.32",
+        "2.33",
+        "2.34"
+      ],
+      "runtime_versions_visible_in_retained_prefix": [
+        "2.30"
+      ]
+    },
+    "0.2.1": {
+      "diagnostic_prefix_bytes": 250,
+      "diagnostic_sha256": "035071822bb9f87fd791a53d88fb74b914728d9d38206a145caff06188953dd8",
+      "exit": 1,
+      "highest_required_glibc_symbol": "2.34",
+      "required_glibc_symbols": [
+        "2.2.5",
+        "2.3",
+        "2.3.4",
+        "2.4",
+        "2.14",
+        "2.16",
+        "2.17",
+        "2.18",
+        "2.25",
+        "2.28",
+        "2.30",
+        "2.32",
+        "2.33",
+        "2.34"
+      ],
+      "runtime_versions_visible_in_retained_prefix": [
+        "2.30"
+      ]
+    }
+  },
+  "node": "cn025",
+  "results": {
+    "0.2.0": {
+      "compact": {
+        "components": [],
+        "exit": 0,
+        "prior_preserved": false
+      },
+      "extra": {
+        "components": [],
+        "exit": 0,
+        "prior_preserved": false
+      },
+      "malformed": {
+        "components": [
+          [
+            "audit-fixture",
+            "0.1.0"
+          ]
+        ],
+        "exit": 0,
+        "prior_preserved": false
+      },
+      "missing-version": {
+        "components": [],
+        "exit": 0,
+        "prior_preserved": false
+      },
+      "partial_scan": {
+        "exit": 1,
+        "json_complete": false,
+        "text_claimed_clean": true
+      },
+      "spaced": {
+        "components": [
+          [
+            "audit-fixture",
+            "0.1.0"
+          ]
+        ],
+        "exit": 0,
+        "prior_preserved": false
+      },
+      "truncated_write": {
+        "exit": 1,
+        "prior_preserved": false,
+        "retry_exit": 0,
+        "symlink_and_mode_preserved": true
+      }
+    },
+    "0.2.1": {
+      "compact": {
+        "components": [
+          [
+            "audit-fixture",
+            "0.1.0"
+          ]
+        ],
+        "exit": 0,
+        "prior_preserved": false
+      },
+      "extra": {
+        "components": [
+          [
+            "audit-fixture",
+            "0.1.0"
+          ]
+        ],
+        "exit": 0,
+        "prior_preserved": false
+      },
+      "malformed": {
+        "components": null,
+        "exit": 1,
+        "prior_preserved": true
+      },
+      "missing-version": {
+        "components": null,
+        "exit": 1,
+        "prior_preserved": true
+      },
+      "partial_scan": {
+        "exit": 1,
+        "json_complete": false,
+        "text_claimed_clean": false
+      },
+      "spaced": {
+        "components": [
+          [
+            "audit-fixture",
+            "0.1.0"
+          ]
+        ],
+        "exit": 0,
+        "prior_preserved": false
+      },
+      "truncated_write": {
+        "exit": 1,
+        "prior_preserved": true,
+        "retry_exit": 0,
+        "symlink_and_mode_preserved": true
+      }
+    }
+  },
+  "scheduler": [
+    "19644193",
+    "COMPLETED",
+    "0:0",
+    "00:00:06",
+    "2",
+    "cn025"
+  ],
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+  "source_inputs": {
+    "arms": {
+      "0.2.0": {
+        "archive": "5abc4d9b2fcb596d20bce66dd2a4158a28e1f93fa3f942c640123b455971d72e",
+        "binary": "15b93f20068d2e9d213387e702bdd219eb5430c757232cd60d1407ec8992e471"
+      },
+      "0.2.1": {
+        "archive": "b34107182113cc4baa582b3e71215617180eccd5a2acb0c4be1770af09cbadad",
+        "binary": "9cd24a89f8c608bfe84cbadd1cc945a3c62b85261715a89ec01b53fec67e147a"
+      }
+    },
+    "manifest020": "d356332ccc5008c61b8c8bec6c9a3abb120f58623c66da63b47ad0848435f07c",
+    "official_candidate_artifact": 15654494679,
+    "official_candidate_run": 46964069410,
+    "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838"
+  }
+}

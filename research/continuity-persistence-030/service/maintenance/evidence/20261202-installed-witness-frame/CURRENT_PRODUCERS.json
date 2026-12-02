@@ -1,0 +1,21 @@
+{
+  "archive_sha256": {
+    "q-periapt-backends": "86febe084598ec0d9515a99cbf65142e0b74e0a8eb742c36dc16a4eecc2157af",
+    "q-periapt-cli": "e0486fefec9522d2f3b0c762ad77307c3226109bbc4391bc0c84548ebe47925a",
+    "q-periapt-core": "ba05ef967c0c19053c113849e652ec3012b45210ce1e387535adfc02a5d0649e",
+    "q-periapt-ffi": "fd1f0dfba3ea55a4cfce2e1002fa1fab439c808fd8498328fcc67b916a04c821",
+    "q-periapt-host-store": "d5a74cb7e448b92bbcbf4f60562cb8cd7a116c3180c5b2b725d88c457398a3aa",
+    "q-periapt-kem": "a8c7887688cfe282629d1c267b343c5e6e9db2ab9b0aeaa77e645940ce83834c",
+    "q-periapt-mlkem-native-sys": "2420448f29a9b9213ee35cca52471ce66facdcaf7dcc8380e2fe81c68229a5fb",
+    "q-periapt-policy": "70cc5d22bbd14819bbed6932a02af06e14c57d0897b3d6f7ec99facae397a45d",
+    "q-periapt-rustls": "eee2645c1a4e83539dd00656cd6ea82fd5f7d56de3a14aaed5f35ec8457ee47e",
+    "q-periapt-sdk": "d0779bc23904cbb1ae722d3ec291f2f3f051d64e3d25e3adb5d808b714d4cca1",
+    "q-periapt-sig": "75e87db2d7474710c64b1d34fb5ff397619a6aad8112443d71a4aec7a2da99f3",
+    "q-periapt-wasm": "b848d374eb166c4ab467c5e94ac808a4ea0b44b9742d32174282577d9002c74e"
+  },
+  "hosted_artifact_id": 15654432376,
+  "hosted_linux_package_report_sha256": "e5e817e06dbb8835fa47b7c9da37b827a6159a9b908db218e851bf72fbe72ca3",
+  "hosted_workflow": 46964069410,
+  "native_macos_package_report_sha256": "5d2a3003c8c8a237156979d9fcf40115de4665d178bc1a5a44ef44f0c891aff0",
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838"
+}

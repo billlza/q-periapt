@@ -1,0 +1,11 @@
+{
+  "attempt_utc": "2026-12-02T21:23:50.728427+00:00",
+  "existing_identifier_profile_found": false,
+  "existing_qperiapt_identifier": "dev.qperiapt.ContinuityCurrent.run389b5507f565a91ccf451169",
+  "installed_app_changed": false,
+  "log_sha256": "6236cc334a2e7a7b9b294795ccaeefb46f5ac8d6e0707bffb72ae8a777c531f4",
+  "missing_profile_reported": true,
+  "new_pla_reported": true,
+  "release_fixture_build_exit": 65,
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838"
+}

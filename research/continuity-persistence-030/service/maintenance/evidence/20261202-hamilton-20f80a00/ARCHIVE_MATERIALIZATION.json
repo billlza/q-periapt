@@ -1,0 +1,74 @@
+{
+  "all_thirteen_package_digests": {
+    "q-periapt-backends": "86febe084598ec0d9515a99cbf65142e0b74e0a8eb742c36dc16a4eecc2157af",
+    "q-periapt-cli": "e0486fefec9522d2f3b0c762ad77307c3226109bbc4391bc0c84548ebe47925a",
+    "q-periapt-continuity": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb",
+    "q-periapt-core": "ba05ef967c0c19053c113849e652ec3012b45210ce1e387535adfc02a5d0649e",
+    "q-periapt-ffi": "fd1f0dfba3ea55a4cfce2e1002fa1fab439c808fd8498328fcc67b916a04c821",
+    "q-periapt-host-store": "d5a74cb7e448b92bbcbf4f60562cb8cd7a116c3180c5b2b725d88c457398a3aa",
+    "q-periapt-kem": "a8c7887688cfe282629d1c267b343c5e6e9db2ab9b0aeaa77e645940ce83834c",
+    "q-periapt-mlkem-native-sys": "2420448f29a9b9213ee35cca52471ce66facdcaf7dcc8380e2fe81c68229a5fb",
+    "q-periapt-policy": "70cc5d22bbd14819bbed6932a02af06e14c57d0897b3d6f7ec99facae397a45d",
+    "q-periapt-rustls": "eee2645c1a4e83539dd00656cd6ea82fd5f7d56de3a14aaed5f35ec8457ee47e",
+    "q-periapt-sdk": "d0779bc23904cbb1ae722d3ec291f2f3f051d64e3d25e3adb5d808b714d4cca1",
+    "q-periapt-sig": "75e87db2d7474710c64b1d34fb5ff397619a6aad8112443d71a4aec7a2da99f3",
+    "q-periapt-wasm": "b848d374eb166c4ab467c5e94ac808a4ea0b44b9742d32174282577d9002c74e"
+  },
+  "changed_verified_archive_metadata": {
+    "q-periapt-backends": [
+      ".cargo_vcs_info.json",
+      "Cargo.lock"
+    ],
+    "q-periapt-continuity": [],
+    "q-periapt-core": [
+      ".cargo_vcs_info.json"
+    ],
+    "q-periapt-host-store": [
+      ".cargo_vcs_info.json",
+      "Cargo.lock"
+    ],
+    "q-periapt-kem": [
+      ".cargo_vcs_info.json",
+      "Cargo.lock"
+    ],
+    "q-periapt-mlkem-native-sys": [
+      ".cargo_vcs_info.json"
+    ],
+    "q-periapt-policy": [
+      ".cargo_vcs_info.json",
+      "Cargo.lock"
+    ],
+    "q-periapt-rustls": [
+      ".cargo_vcs_info.json",
+      "Cargo.lock"
+    ],
+    "q-periapt-sdk": [
+      ".cargo_vcs_info.json",
+      "Cargo.lock"
+    ],
+    "q-periapt-sig": [
+      ".cargo_vcs_info.json",
+      "Cargo.lock"
+    ]
+  },
+  "corpus_sha256": "275a9bb6741a11d93ec0afedbfa2536aa52b78c7667d9ab26c316a92c762578f",
+  "engine_report": "1b116d2c620dc6e1521c9287e719613de1238db3393a32f2e81afd338a257000",
+  "original_corpus": "8992d14c89b5934d660a756b67dbe48d4c16d41059c35153a4e391637002917e",
+  "original_source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a",
+  "prepare_job": "19644188",
+  "product_archives": {
+    "q-periapt-backends": "86febe084598ec0d9515a99cbf65142e0b74e0a8eb742c36dc16a4eecc2157af",
+    "q-periapt-continuity": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb",
+    "q-periapt-core": "ba05ef967c0c19053c113849e652ec3012b45210ce1e387535adfc02a5d0649e",
+    "q-periapt-host-store": "d5a74cb7e448b92bbcbf4f60562cb8cd7a116c3180c5b2b725d88c457398a3aa",
+    "q-periapt-kem": "a8c7887688cfe282629d1c267b343c5e6e9db2ab9b0aeaa77e645940ce83834c",
+    "q-periapt-mlkem-native-sys": "2420448f29a9b9213ee35cca52471ce66facdcaf7dcc8380e2fe81c68229a5fb",
+    "q-periapt-policy": "70cc5d22bbd14819bbed6932a02af06e14c57d0897b3d6f7ec99facae397a45d",
+    "q-periapt-rustls": "eee2645c1a4e83539dd00656cd6ea82fd5f7d56de3a14aaed5f35ec8457ee47e",
+    "q-periapt-sdk": "d0779bc23904cbb1ae722d3ec291f2f3f051d64e3d25e3adb5d808b714d4cca1",
+    "q-periapt-sig": "75e87db2d7474710c64b1d34fb5ff397619a6aad8112443d71a4aec7a2da99f3"
+  },
+  "sdk_report": "e5e817e06dbb8835fa47b7c9da37b827a6159a9b908db218e851bf72fbe72ca3",
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+  "source_inventory_sha256": "9e95b350a311adf7077314b535371b8650097a3a95ec88068ab08928d5c9fea7"
+}
