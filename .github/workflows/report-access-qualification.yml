@@ -1,0 +1,30 @@
+name: Installed report access controls
+on:
+  push:
+    branches: [qualification/windows-report-cleanup-8a915c4f]
+permissions:
+  contents: read
+jobs:
+  metadata:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 8a915c4f99cfc9d3056e6b99ea329532fca7503b
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Check private creation, final access, short writes, and unwinding
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -cne '8a915c4f99cfc9d3056e6b99ea329532fca7503b') { throw 'Source differs' }
+          $output = & cargo +1.98.1 test --locked -p q-periapt-cli --all-features --bin qperiapt report_file:: 2>&1
+          $result = $LASTEXITCODE
+          $output | ForEach-Object { Write-Host $_ }
+          if ($result -ne 0 -or ($output -join [Environment]::NewLine) -notmatch '4 passed; 0 failed') { throw 'The complete native report group did not pass' }
