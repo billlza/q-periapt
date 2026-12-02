@@ -1,0 +1,32 @@
+{
+  "base": {
+    "crates/q-periapt-host-store/src/filesystem/media.rs": "c22a88e85125da4de62f342dd623936a74252ef22a114d6a77dee36ff64e1527",
+    "crates/q-periapt-host-store/src/filesystem/media/drains.rs": "70253061bc6c45f9265902f5bf441c6351f0f363872590848c992341afd7abe0",
+    "crates/q-periapt-host-store/src/filesystem/media/drains_file_tests.rs": "d595cb95ff6113f62b49b14abef61bb5cffa54b83ae93d7d9b07652b2795cefe"
+  },
+  "collection_wait_us": 0,
+  "independent_order_slots": 1,
+  "maintenance_source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+  "mixed_control_patch": "d0bd73b218cdf4a7a4ff8d9a734bcedc86348daeac8a41782a1bbf7e106d86e1",
+  "overlap": {
+    "crates/q-periapt-host-store/src/filesystem/media.rs": "1e7aecea694eb66686869426609125049035fd1546a2a56a6bba22a2d853ee9c",
+    "crates/q-periapt-host-store/src/filesystem/media/drains.rs": "e7ee235e66122d1b6d5bb74487b661032df3c4815702e347481c0fa9381b2a88",
+    "crates/q-periapt-host-store/src/filesystem/media/drains_file_tests.rs": "ee47efc2bb7ee295873b115d7f5201717df368e0fffe13e08b13cc8427e7e826"
+  },
+  "patch": "4ae659efc94f99bf7eb19b7a2ad9063678f376486307a60d1e14bd973cfae47f",
+  "timing_pairs": {
+    "020-overlap": [
+      "released",
+      "overlap"
+    ],
+    "021-overlap": [
+      "maintenance",
+      "overlap"
+    ],
+    "mixed-overlap": [
+      "mixed-order",
+      "overlap"
+    ]
+  },
+  "tool_patch": "56826d2c31b6b4d25ab5e9f74c234e341bf9c61af8873127ef8909686fe3c4fb"
+}
