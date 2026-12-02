@@ -18,7 +18,8 @@ from evidence_io import consume_regular_snapshot, parse_strict_json_bytes, read_
 from publication_receipt_io import canonical_json_bytes
 from rust_sdk_profile import COHORT
 
-VERSION = "0.2.0"
+HISTORICAL_VERSION = "0.2.0"
+SUPPORTED_VERSIONS = (HISTORICAL_VERSION, "0.2.1")
 MANIFEST_KIND = "qperiapt.continuity_release_manifest"
 LOCK_KIND = "qperiapt.continuity_spec_lock"
 NORMATIVE_ROLES = frozenset({"protocol", "wire", "state", "storage", "metadata", "budgets", "upgrade"})
@@ -170,7 +171,7 @@ def _contract(value: object, *, frozen: bool) -> dict:
     return value
 
 
-def _interfaces(value: object, inputs: Inputs, *, frozen: bool) -> dict[str, int]:
+def _interfaces(value: object, inputs: Inputs, *, frozen: bool, version: str) -> dict[str, int]:
     interfaces = object_with_keys(value, {"sdk_c", "continuity_c"}, "interface inventory")
     counts = {}
     for name, expected_abi in (("sdk_c", 2), ("continuity_c", "qpc-owner/1")):
@@ -188,7 +189,7 @@ def _interfaces(value: object, inputs: Inputs, *, frozen: bool) -> dict[str, int
             require(type(package) is dict and type(abi) is dict
                     and type(package.get("abi_major")) is int and package["abi_major"] == 2
                     and type(abi.get("major")) is int and abi["major"] == 2
-                    and package.get("semver") == row["package_version"] == VERSION,
+                    and package.get("semver") == row["package_version"] == version,
                     "SDK C version or ABI differs")
             declared = _sequence(abi.get("exports"), 512, "SDK C declared exports", nonempty=True)
             require(all(type(item) is dict and type(item.get("name")) is str
@@ -205,7 +206,7 @@ def _interfaces(value: object, inputs: Inputs, *, frozen: bool) -> dict[str, int
                     and document["package_version"] == row["package_version"]
                     and document["frozen_product_contract"] is frozen,
                     "Continuity C identity or freeze state differs")
-            require(row["package_version"] in ({VERSION} if frozen else {"0.0.0", VERSION}),
+            require(row["package_version"] in ({version} if frozen else {"0.0.0", version}),
                     "Continuity C package version differs")
             declarations = _sequence(document["declarations"], 1024, "Continuity C declarations", nonempty=True)
             require(all(type(item) is str and 0 < len(item) <= 65536 for item in declarations),
@@ -411,7 +412,7 @@ def _package_identity(row: dict, inputs: Inputs, cargo_names: dict[str, dict], n
                 and document["artifacts"] == row["artifacts"], "distribution identity binding differs")
 
 
-def _release_package_version(row: dict, inputs: Inputs) -> None:
+def _release_package_version(row: dict, inputs: Inputs, version: str) -> None:
     if row["role"] == "service" and row["format"] == "cargo":
         # The frozen graph and SERVICE_DISTRIBUTION_0_2 contract retain this
         # private source identity. The executable distribution is still 0.2.0.
@@ -423,10 +424,10 @@ def _release_package_version(row: dict, inputs: Inputs) -> None:
         require(type(document.get("package")) is dict and document["package"].get("publish") is False,
                 "reference source must remain private")
     else:
-        require(row["version"] == VERSION, "product package version differs")
+        require(row["version"] == version, "product package version differs")
 
 
-def _packages(value: object, inputs: Inputs, *, stage: str, source: dict, interfaces: dict) -> dict:
+def _packages(value: object, inputs: Inputs, *, stage: str, source: dict, interfaces: dict, version: str) -> dict:
     packages = _sequence(value, 64, "package inventory", nonempty=True)
     by_id, by_identity, cargo_names, npm_names = {}, {}, {}, {}
     roles = set()
@@ -444,7 +445,7 @@ def _packages(value: object, inputs: Inputs, *, stage: str, source: dict, interf
         require(type(row["version"]) is str and re.fullmatch(r"[0-9]{1,4}\.[0-9]{1,4}\.[0-9]{1,4}", row["version"]),
                 "package version is not an exact version")
         if row["role"] == "sdk" or (stage == "release" and row["role"] != "independent"):
-            _release_package_version(row, inputs)
+            _release_package_version(row, inputs, version)
         dependencies = _names(row["dependencies"], 64, "package dependencies")
         require(all(name in by_id for name in dependencies), "package dependency is missing, cyclic or out of build order")
         if row["role"] == "sdk":
@@ -496,7 +497,8 @@ def _packages(value: object, inputs: Inputs, *, stage: str, source: dict, interf
 
 
 def verify_manifest(root: Path, manifest_path: str, *, expected_sha256: str,
-                    source_commit: str, source_tree: str, stage: str) -> dict:
+                    source_commit: str, source_tree: str, stage: str, version: str = HISTORICAL_VERSION) -> dict:
+    require(version in SUPPORTED_VERSIONS, "unsupported release version")
     """Compare actual bytes with independently supplied manifest/source pins."""
     require(stage in {"candidate", "release"}, "selected stage differs")
     digest(expected_sha256, 64, "selected manifest SHA-256")
@@ -511,7 +513,7 @@ def verify_manifest(root: Path, manifest_path: str, *, expected_sha256: str,
                                 "packages", "interfaces", "release_claim_eligible", "publication_performed"}, "manifest")
     require(type(manifest["schema_version"]) is int and manifest["schema_version"] == 1
             and manifest["kind"] == MANIFEST_KIND and manifest["stage"] == stage
-            and manifest["product_version"] == VERSION, "manifest identity or selected stage differs")
+            and manifest["product_version"] == version, "manifest identity or selected stage differs")
     require(manifest["release_claim_eligible"] is False and manifest["publication_performed"] is False,
             "identity manifest cannot authorize release or claim publication")
     require(_source(manifest["source"]) == expected_source, "manifest source differs from independent selection")
@@ -523,7 +525,7 @@ def verify_manifest(root: Path, manifest_path: str, *, expected_sha256: str,
                            "interfaces_sha256"}, "specification lock")
     frozen = stage == "release"
     require(type(lock["schema_version"]) is int and lock["schema_version"] in {1, 2} and lock["kind"] == LOCK_KIND
-            and lock["stage"] == stage and lock["product_version"] == VERSION
+            and lock["stage"] == stage and lock["product_version"] == version
             and lock["frozen_product_contract"] is frozen, "specification lock identity or freeze state differs")
     normative = object_with_keys(lock["normative_files"], NORMATIVE_ROLES, "normative inventory")
     references = list(normative.values()) + _sequence(lock["supporting_files"], 256, "supporting normative files")
@@ -540,8 +542,8 @@ def verify_manifest(root: Path, manifest_path: str, *, expected_sha256: str,
                 and compiled["path"] not in {path, manifest["spec_lock"]["path"]},
                 "compiled descriptor must be a separate retained output")
         require(_contract(inputs.json(compiled), frozen=frozen) == reviewed, "compiled descriptor differs from normative budgets")
-    exports = _interfaces(manifest["interfaces"], inputs, frozen=frozen)
-    summary = _packages(manifest["packages"], inputs, stage=stage, source=expected_source, interfaces=manifest["interfaces"])
+    exports = _interfaces(manifest["interfaces"], inputs, frozen=frozen, version=version)
+    summary = _packages(manifest["packages"], inputs, stage=stage, source=expected_source, interfaces=manifest["interfaces"], version=version)
     graph_digest = package_graph_digest(manifest["packages"], schema_version=lock["schema_version"])
     require(digest(lock["package_graph_sha256"], 64, "locked package graph") == graph_digest,
             "package graph differs from the specification lock")
@@ -566,9 +568,10 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--source-commit", required=True)
     parser.add_argument("--source-tree", required=True)
     parser.add_argument("--stage", choices=("candidate", "release"), required=True)
+    parser.add_argument("--product-version", choices=SUPPORTED_VERSIONS, default=HISTORICAL_VERSION)
     args = parser.parse_args(argv)
     result = verify_manifest(args.root, args.manifest, expected_sha256=args.manifest_sha256,
-                             source_commit=args.source_commit, source_tree=args.source_tree, stage=args.stage)
+                             source_commit=args.source_commit, source_tree=args.source_tree, stage=args.stage, version=args.product_version)
     print(json.dumps(result, indent=2, sort_keys=True))
 
 

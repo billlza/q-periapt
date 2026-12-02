@@ -128,8 +128,8 @@ class IndependentPackageTests(unittest.TestCase):
         original = (installed.SOURCE / "Cargo.toml").read_bytes()
         for before, after in (
             (b'package = "q-periapt-continuity"', b'package = "unreviewed-continuity"'),
-            (b'version = "=0.2.0"', b'version = "=0.1.0"'),
-            (b'version = "=0.2.0"', b'version = "0.2.0"'),
+            (b'version = "=0.2.1"', b'version = "=0.1.0"'),
+            (b'version = "=0.2.1"', b'version = "0.2.1"'),
             (b'q-periapt-continuity-identity-candidate =', b'q-periapt-continuity ='),
         ):
             changed = original.replace(before, after)

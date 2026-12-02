@@ -141,6 +141,7 @@ SDK_020_TAG_REFS = (
     "refs/tags/v0.2.0",
     "refs/tags/abi2-platforms-v0.2.0",
 )
+SDK_021_TAG_REFS = ("refs/tags/v0.2.1", "refs/tags/abi2-platforms-v0.2.1")
 # Ruleset protection must keep every stable release tag immutable, not only the
 # current one: the earlier stable tags remain permanent history — the 0.1.0
 # through 0.1.2 pairs as tagged-unpublished history, and the v0.1.3 and v0.1.4
@@ -552,15 +553,15 @@ def _sdk020_github_cli_path() -> pathlib.Path:
 
 
 def _release_tag_refs(release_profile: str) -> tuple[str, str]:
-    _require(type(release_profile) is str and release_profile in {"legacy", "sdk-020"},
+    _require(type(release_profile) is str and release_profile in {"legacy", "sdk-020", "sdk-021"},
              "GitHub release profile is unknown")
-    return STABLE_TAG_REFS if release_profile == "legacy" else SDK_020_TAG_REFS
+    return {"legacy": STABLE_TAG_REFS, "sdk-020": SDK_020_TAG_REFS, "sdk-021": SDK_021_TAG_REFS}[release_profile]
 
 
 def _select_github_cli_untyped(*, profile: str = "legacy") -> GitHubCliIdentity:
     """Snapshot one explicitly selected source-pinned GitHub CLI authority."""
 
-    _require(type(profile) is str and profile in {"legacy", "sdk-020"},
+    _require(type(profile) is str and profile in {"legacy", "sdk-020", "sdk-021"},
              "GitHub CLI profile is unknown")
     supplied = GITHUB_CLI_PATH if profile == "legacy" else _sdk020_github_cli_path()
     expected_digest = GITHUB_CLI_SHA256 if profile == "legacy" else SDK_020_GITHUB_CLI_SHA256
@@ -1564,13 +1565,15 @@ def parse_stable_tag_rulesets(
         if profile.is_maintenance
         else ()
     )
-    if release_profile == "sdk-020":
+    if release_profile in {"sdk-020", "sdk-021"}:
         protected_tag_refs += (
             "refs/tags/v0.1.4-verified-cohort", "refs/tags/v0.1.5-verified-cohort",
             *(reference for old in PlatformReleaseProfile if old.is_maintenance
               for reference in (old.release_ref, f"refs/tags/{old.verification_tag}")),
             *SDK_020_TAG_REFS, "refs/tags/v0.2.0-verified-cohort",
         )
+    if release_profile == "sdk-021":
+        protected_tag_refs += (*SDK_021_TAG_REFS, "refs/tags/v0.2.1-verified-cohort")
     ordered_ids = _parse_stable_tag_ruleset_ids(ruleset_list_raw)
     _require(
         set(ruleset_details_raw) == set(ordered_ids)
