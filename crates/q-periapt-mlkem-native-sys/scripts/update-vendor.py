@@ -16,18 +16,18 @@ import tempfile
 from typing import BinaryIO
 import urllib.request
 
-UPSTREAM_COMMIT = "d1b2fe782888bdb761a50336012923180be7f502"
+UPSTREAM_COMMIT = "4d69d6b0358e678e3a694ea1bb8404a41770f68e"
 ARCHIVE_URL = (
     "https://github.com/pq-code-package/mlkem-native/archive/"
     f"{UPSTREAM_COMMIT}.tar.gz"
 )
 EXPECTED_ARCHIVE_SHA256 = (
-    "7c7a10464ba3c62d5657a70da495539ab7f28e464cff80eb9d8173e2bc91c4d3"
+    "679a75ea434f5fde5bbb5ff6e08a17bda13d7bfbb0b89220c0a721b6832b70b7"
 )
 EXPECTED_LICENSE_SHA256 = (
     "1c730e3c2cd4f70e058519ef3e910d8bdd4ed822ae2ce689f3c63d32fc52314b"
 )
-EXPECTED_FILE_COUNT = 125
+EXPECTED_FILE_COUNT = 145
 ARCHIVE_ROOT = f"mlkem-native-{UPSTREAM_COMMIT}"
 MAX_ARCHIVE_BYTES = 8 * 1024 * 1024
 DOWNLOAD_CHUNK_BYTES = 1024 * 1024

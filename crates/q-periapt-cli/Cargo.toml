@@ -7,6 +7,7 @@ rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
+documentation = "https://docs.rs/q-periapt-cli"
 readme = "README.md"
 
 [lints]
@@ -17,6 +18,7 @@ name = "qperiapt"
 path = "src/main.rs"
 
 [dependencies]
+tempfile = "=3.27.0"
 # The CBOM does not retype the suite's inventory, it derives it from the crates
 # that define it: every row's identifier comes from the backend's own
 # `Kem::algorithm` / `Signer::algorithm`, and its NIST level from
@@ -34,20 +36,23 @@ path = "src/main.rs"
 # ordinary edges carrying the same exact `=` requirement as
 # every other internal dependency in the workspace, so the published crate
 # resolves them from crates.io and must be uploaded after all four.
-q-periapt-core = { version = "=0.2.0", path = "../q-periapt-core" }
-q-periapt-sig = { version = "=0.2.0", path = "../q-periapt-sig" }
-q-periapt-policy = { version = "=0.2.0", path = "../q-periapt-policy" }
-q-periapt-backends = { version = "=0.2.0", path = "../q-periapt-backends" }
+q-periapt-core = { version = "=0.2.1", path = "../q-periapt-core" }
+q-periapt-sig = { version = "=0.2.1", path = "../q-periapt-sig" }
+q-periapt-policy = { version = "=0.2.1", path = "../q-periapt-policy" }
+q-periapt-backends = { version = "=0.2.1", path = "../q-periapt-backends" }
 clap = { version = "4", features = ["derive"] }
 serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+semver = { version = "1", features = ["serde"] }
+toml = "1"
 # Keep scanner traversal relative to opened directories on Unix and Windows.
 # The no-follow extensions close metadata/open races without unsafe platform code.
 cap-std = "=4.0.3"
 cap-fs-ext = "=4.0.3"
-q-periapt-rustls = { version = "=0.2.0", path = "../q-periapt-rustls", features = ["reference-connection"], optional = true }
+q-periapt-rustls = { version = "=0.2.1", path = "../q-periapt-rustls", features = ["reference-connection"], optional = true }
 rustls = { version = "0.23.46", default-features = false, optional = true }
-q-periapt-host-store = { version = "=0.2.0", path = "../q-periapt-host-store", optional = true }
-q-periapt-sdk = { version = "=0.2.0", path = "../q-periapt-sdk", optional = true }
+q-periapt-host-store = { version = "=0.2.1", path = "../q-periapt-host-store", optional = true }
+q-periapt-sdk = { version = "=0.2.1", path = "../q-periapt-sdk", optional = true }
 redb = { version = "=4.3.0", optional = true }
 # Offline format conversion only; never linked into the default CLI or SDK.
 redb-legacy = { package = "redb", version = "=2.6.4", optional = true }
@@ -70,5 +75,13 @@ sdk-cbom = ["dep:q-periapt-rustls", "dep:rustls"]
 # asserted by whoever passed the flag.
 slh-dsa = ["q-periapt-backends/slh-dsa"]
 
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "=1.1.6", features = ["fs", "process"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "=0.2.191"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.101.0", features = ["Win32_Storage_FileSystem"] }
+
 [dev-dependencies]
-tempfile = "=3.27.0"

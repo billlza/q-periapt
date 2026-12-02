@@ -323,3 +323,60 @@ mldsa_backends!(
         "ML-DSA-44 backend (FIPS 204, NIST level 2) via fips204."
     },
 );
+
+/// ML-DSA-65 signing owner created from the original key generation seed.
+/// The provider erases the prepared private key on drop.
+pub struct PreparedMlDsa65Signer(Box<ml_dsa_65::PrivateKey>);
+
+impl PreparedMlDsa65Signer {
+    /// Generate the same verification key and keep the provider's private signing representation.
+    #[must_use]
+    pub fn from_seed(
+        seed: &ZeroizingBytes<ML_DSA_65_KEYGEN_SEED_LEN>,
+    ) -> (Self, [u8; ML_DSA_65_VK_LEN]) {
+        let (public, private) = ml_dsa_65::KG::keygen_from_seed(seed.as_bytes());
+        (Self(Box::new(private)), public.into_bytes())
+    }
+
+    /// Sign exactly this message and context with the caller's original randomness.
+    pub fn sign_ctx(
+        &self,
+        message: &[u8],
+        context: &[u8],
+        randomness: &ZeroizingBytes<ML_DSA_65_SIGN_RAND_LEN>,
+    ) -> Result<[u8; ML_DSA_65_SIG_LEN], Error> {
+        validate_context(context)?;
+        self.0
+            .try_sign_with_seed(randomness.as_bytes(), message, context)
+            .map_err(|_| Error::Backend)
+    }
+}
+
+#[cfg(test)]
+mod prepared_signer_tests {
+    use super::*;
+    #[test]
+    fn original_seed_context_and_coins_reproduce_the_wire() {
+        let seed = ZeroizingBytes::from_bytes([7; 32]);
+        let coins = ZeroizingBytes::from_bytes([11; 32]);
+        let (signer, public) = PreparedMlDsa65Signer::from_seed(&seed);
+        let (sk, expected) = MlDsa65::generate(*seed.as_bytes());
+        assert_eq!(public, expected);
+        for context in [b"".as_slice(), b"session".as_slice()] {
+            let mut wire = [0; ML_DSA_65_SIG_LEN];
+            MlDsa65
+                .sign_ctx(&sk, b"message", context, coins.as_bytes(), &mut wire)
+                .expect("original signature");
+            assert_eq!(
+                signer
+                    .sign_ctx(b"message", context, &coins)
+                    .expect("prepared signature"),
+                wire
+            );
+            MlDsa65
+                .verify_ctx(&public, b"message", context, &wire)
+                .expect("both components match");
+        }
+        assert!(signer.sign_ctx(b"message", &[1; 256], &coins).is_err());
+    }
+}
