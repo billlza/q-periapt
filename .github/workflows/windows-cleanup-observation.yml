@@ -1,0 +1,93 @@
+name: Windows build directory removal comparison
+on:
+  push:
+    branches: [diagnostic/windows-cleanup-021]
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: windows-2022
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.14.7"
+          check-latest: false
+      - name: Compare the original cleanup with a fresh NTFS enumeration
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $env:QPERIAPT_PYTHON = (Get-Command python.exe).Source
+          $repo = (Get-Location).Path
+          $target = Join-Path $repo 'target'
+          [void][IO.Directory]::CreateDirectory($target)
+          $version = $PSVersionTable.PSVersion.ToString()
+          Write-Host "cleanup host PowerShell $version, runtime $([Environment]::Version), OS $([Environment]::OSVersion.Version)"
+          function Snapshot([string]$root) {
+            $items = [Collections.Generic.List[object]]::new()
+            $dirs = [Collections.Generic.Stack[string]]::new()
+            $dirs.Push($root)
+            while ($dirs.Count -gt 0) {
+              $dir = $dirs.Pop()
+              foreach ($entry in [IO.Directory]::GetFileSystemEntries($dir)) {
+                $attr = [IO.File]::GetAttributes($entry)
+                $rel = [IO.Path]::GetRelativePath($root,$entry)
+                $items.Add([PSCustomObject]@{path=$rel; attributes=$attr.ToString()})
+                if ($items.Count -gt 8000) { throw "fixture inventory exceeded 8000" }
+                if (($attr -band [IO.FileAttributes]::Directory) -and -not ($attr -band [IO.FileAttributes]::ReparsePoint)) { $dirs.Push($entry) }
+              }
+            }
+            return $items.ToArray()
+          }
+          $report = [Collections.Generic.List[object]]::new()
+          $before = @(Get-ChildItem -LiteralPath $target -Directory -Filter 'windows-toolchain-tests-*').FullName
+          if ($before.Count) { throw "unexpected pre-existing resolver fixture" }
+          for ($i=0; $i -lt 8; $i++) {
+            $before = @(Get-ChildItem -LiteralPath $target -Directory -Filter 'windows-toolchain-tests-*')
+            if ($before.Count) { throw "input root is not fresh" }
+            $discard = $null
+            try { & ./artifact/windows-toolchain-tests.ps1 }
+            catch { $discard = $_ }
+            $remaining = @(Get-ChildItem -LiteralPath $target -Directory -Filter 'windows-toolchain-tests-*')
+            if ($null -eq $discard) {
+              if ($remaining.Count) { throw "resolver returned success with a remaining fixture" }
+              $report.Add([PSCustomObject]@{workload='actual resolver'; round=$i; status='original removed'})
+              continue
+            }
+            if ($remaining.Count -ne 1 -or $discard.FullyQualifiedErrorId -notlike '*Remove*') { throw $discard }
+            $root = $remaining[0].FullName
+            $items = @(Snapshot $root)
+            Write-Host ("original resolver remaining " + ($items | ConvertTo-Json -Compress))
+            $report.Add([PSCustomObject]@{workload='actual resolver'; round=$i; status='original failed'; hresult=$discard.Exception.HResult; remaining=$items})
+            [IO.Directory]::Delete($root,$true)
+            if ([IO.Directory]::Exists($root)) { throw "independent native removal retained actual resolver input" }
+          }
+          foreach ($driver in @('provider','dotnet')) {
+            for ($i=0; $i -lt 100; $i++) {
+              $root=Join-Path $target ('cleanup-comparison-'+[Guid]::NewGuid().ToString('N'))
+              $inner=Join-Path $root 'include/qperiapt'
+              [void][IO.Directory]::CreateDirectory($inner)
+              foreach ($leaf in 0..15) { [IO.File]::WriteAllText((Join-Path $inner ("header-$leaf.h")),'controlled fixture') }
+              try {
+                if ($driver -eq 'provider') { Remove-Item -LiteralPath $root -Recurse -Force -ErrorAction Stop }
+                else { [IO.Directory]::Delete($root,$true) }
+              } catch {
+                $items=@(Snapshot $root)
+                $report.Add([PSCustomObject]@{workload='headers'; driver=$driver; round=$i; hresult=$_.Exception.HResult; remaining=$items})
+                if ([IO.Directory]::Exists($root)) { [IO.Directory]::Delete($root,$true) }
+              }
+              if ([IO.Directory]::Exists($root)) { throw "retained header directory" }
+            }
+          }
+          $dest=Join-Path $target 'cleanup-observation.json'
+          ConvertTo-Json -InputObject $report.ToArray() -Depth 6 | Set-Content -LiteralPath $dest
+          Get-Content -LiteralPath $dest
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: windows-cleanup-observation
+          path: target/cleanup-observation.json
+          if-no-files-found: warn
