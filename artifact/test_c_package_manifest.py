@@ -471,9 +471,21 @@ class CPackageManifestTests(unittest.TestCase):
         self.assertIn("bytes.push(b'\\n');", cli)
         self.assertIn("report_file::write(p, &bytes)", cli)
         writer = (self.repository / "crates/q-periapt-cli/src/report_file.rs").read_text()
-        self.assertIn("fill(pending.as_file_mut())?", writer)
-        self.assertIn("pending.as_file().sync_all()?", writer)
-        self.assertIn("pending.persist(&target)", writer)
+        self.assertIn("out.write_all(bytes)", writer)
+        previous = -1
+        for operation in (
+            "pending.into_parts()",
+            "fill(&mut file)?",
+            "permissions::copy(original, &file)?",
+            "file.sync_all()",
+            "drop(file);",
+            "pending.close()",
+            "pending.persist(&target)",
+            "pending.persist_noclobber(&target)",
+        ):
+            position = writer.find(operation, previous + 1)
+            self.assertGreater(position, previous, f"missing or out-of-order report operation: {operation}")
+            previous = position
         self.assertIn("stdout.write_all(&bytes)", cli)
 
         c_package = (self.repository / "artifact/c-package.sh").read_text(
