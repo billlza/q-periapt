@@ -2,16 +2,18 @@
 \subsection{From an accepted ContextBound operation to the message continuation}
 \label{sec:contextbound-connection}
 
-We now discharge the ContextBound comparison left explicit in
-Section~\ref{sec:joint-continuation} for one concrete native profile.
-The protected component is ML-KEM-768 with a real-versus-uniform 32-byte
-shared-secret challenge. X25519 supplies its native output and rejection
-behavior. Write $H$ for the whole SHA3-256 random oracle and
-$h$ for the independent SHA-256 compression oracle of
-Section~\ref{sec:joint-continuation}. Both remain available throughout every
-comparison. All oracle-dependent preparation, including construction of an
-established starting state, is executed and counted as part of the complete
-reduction.
+To enter the joint schedule, we need to justify replacing the combined
+contribution by a uniform value. Continuity derives that contribution
+from the complete ContextBound tuple, while
+the component challenger supplies a real or uniform 32-byte ML-KEM-768
+shared secret. We therefore compare the complete ContextBound operation,
+retaining the native X25519 computation and its rejection path.
+Write $H$ for the whole SHA3-256 random oracle and $h$ for
+the independent SHA-256 compression oracle of
+Section~\ref{sec:joint-continuation}. Both are available in every
+comparison. The query budget includes all oracle-dependent preparation,
+including construction of the established starting state, and the
+entire continuation.
 
 \paragraph{Complete effective tuples.}
 For a byte string $x$, let
@@ -34,8 +36,8 @@ Here
                 \Vert\operatorname{LP}(O)\bigr),
 \end{aligned}
 \]
-with $O$ the entire retained signed offer and the policy digest that of the
-verified admitted policy. In the pinned suite the complete encoded input
+Here $O$ is the entire retained signed offer, and the policy digest is that of
+the verified admitted policy. In the pinned suite the complete encoded input
 has 2639 bytes, and the 32-byte $s_M$ field occupies offsets 76--107.
 The reservation's trust-root binding, original-slot identifiers, operation
 identifiers and journal identities are kept in the provenance ledger.
@@ -79,15 +81,16 @@ counted in $Q_H$. The comparison covers the unconditional experiment,
 including collisions and executions that end without acceptance.
 \end{proof}
 
-The cache key in this lemma cannot be replaced by an origin identifier.
-Two different original calls can have the same effective tuple: their real
-answers agree with probability one, whereas two independent per-origin
-ideal answers agree with probability $2^{-256}$. Conversely, dropping the
-other shared secret or any effective field could merge distinct real hash
-inputs. Provenance and hash consistency therefore require separate tables.
+Two original calls can supply the same effective tuple. Hashing that
+tuple twice gives the same answer with certainty. Assigning independent
+ideal answers to the two calls would give agreement with probability
+only $2^{-256}$. Conversely, omitting the other shared secret or another
+effective field can merge distinct inputs. We therefore use the original
+call to track provenance and the complete tuple to cache the hash
+answer.
 
 \paragraph{Accepted original component calls.}
-Fix $j=(g,a)$ in the existing original-reservation ledger. The component
+Fix $j=(g,a)$ in the original-reservation ledger. The component
 adapter assigns its ML-KEM challenge public key only to generation origin
 $g$, retaining the locally sampled X25519 scalar, runtime admission and
 owner metadata. It obtains its challenge pair $(c_M^*,K_{\rm ch})$ at the
@@ -95,8 +98,18 @@ first actual private encapsulation computation of $a$ on the original
 retained offer from $g$. It computes the X25519 leg locally and caches the
 whole result before subsequent persistence. Exact retries reuse that
 challenge; a fresh entropy reservation, including one after an unsuccessful
-attempt, receives its actual new original slot. Copies and reopenings do
+attempt, receives a new original slot. Copies and reopenings do
 not create a new challenge invocation.
+
+The operational component game has two stages. It first supplies its
+generated public key and permits ordinary prechallenge decapsulation.
+A single challenge is requested at the specified first computation of
+$a$; it returns a fresh encapsulation ciphertext and either its real key
+or an independent uniform 32-byte key. Thereafter its decapsulation
+oracle rejects that challenge ciphertext. Before challenge creation,
+selected-key decapsulation follows the prechallenge interface. Any answer
+returned before that point remains in the transcript, including one for a
+query that happens to equal the later sampled $c_M^*$.
 
 After challenge creation, a PQ decapsulation under the selected generation
 owner with ciphertext $c_M^*$ returns the cached $K_{\rm ch}$, regardless
@@ -104,24 +117,17 @@ of accompanying traditional ciphertext or context. All other PQ
 ciphertexts are routed to the component decapsulation interface. The
 traditional decapsulation and its rejection path remain native; a rejected
 traditional leg produces no ContextBound call. The challenged PQ
-ciphertext is never submitted to the postchallenge CCA oracle. The operational component game first supplies its generated public key
-and permits an ordinary prechallenge decapsulation phase. A single
-challenge is requested at the specified first computation of $a$; it
-returns a fresh encapsulation ciphertext and either its real key or an
-independent uniform 32-byte key. Thereafter its decapsulation oracle
-rejects that challenge ciphertext. Before challenge creation, selected-key
-decapsulation follows this ordinary prechallenge interface; a query that
-happens to equal the later sampled $c_M^*$ retains its original answer
-throughout the execution. Other original owners use their locally known
-keys, even when public-key bytes happen to coincide. The component costs
-below refer to this two-stage game.
+ciphertext is never submitted to the postchallenge CCA oracle. Decapsulation
+under any other original key-pair handle uses its locally known secret key,
+even when public-key bytes happen to coincide. The component costs below
+refer to this two-stage game.
 
 The immutable admitted binding must show that $a$ consumes the original
 offer from $g$. An immutable contrary binding makes attribution to $j$
 permanently impossible and gives a free stop $U_j$ under
 Section~\ref{sec:candidate-local-accounting}. Provenance follows that
-original binding. Missing or unaccepted operations otherwise retain the
-native execution. Reveal and projection cases use the established free
+original binding. Missing or unaccepted operations otherwise follow their
+native behavior. Reveal and projection cases use the established free
 stops, charged stops and local record correspondence. Thus the existing
 component costs $a_j^+,a_j^-,\delta_j$ retain exactly their meanings.
 Correctness and permitted-projection costs remain at their established
@@ -158,8 +164,8 @@ processing, the marked first-message interface of
 Corollary~\ref{cor:joint-first-message}, and subsequent epochs. Selected
 private owners are used exclusively through this call surface; read-only
 copies remain passive.
-These are an initial state and call surface; the original eligibility
-predicate is unchanged.
+This profile specifies the starting state and permitted calls; eligibility
+remains the original recovery predicate.
 
 \begin{lemma}[Next-rekey root-use correspondence]
 \label{lem:cb-native-root-use}
@@ -192,12 +198,14 @@ encapsulation-token stage by the stage retaining the derived root.
 The proposer replaces the generation-token stage before root installation.
 The final/receipt installation sites are the live updates of the rekey
 root. A crash before a transition recovers the same token and old root; a
-committed transition recovers the retained result. Neither resumes an old
-selected token under a newly installed root. This invariant is preserved
+committed transition recovers the retained result. In either case, recovery
+does not resume an old selected token under a newly installed root. This invariant is preserved
 by every supported call, authoritative write outcome and recovery step.
-The source artifact records the corresponding pinned call sites and the
-complete induction. The statement concerns protected-family uses; it
-makes no claim that independently sampled numeric secrets never coincide.
+Appendix~\ref{app:native-control-induction} gives the complete transition
+induction, including failed writes and receipt completion;
+Appendix~\ref{app:native-storage-induction} covers each durable outcome.
+The source map identifies the corresponding pinned call sites. The statement concerns uses in the protected family
+and permits independently sampled secrets to coincide numerically.
 \end{proof}
 
 \paragraph{Fresh allocation and score semantics.}
@@ -212,9 +220,9 @@ become the target. If the selected original $a$ never supplies a usable
 target, the original candidate score is zero; no substitute tuple is chosen.
 In the private-random-function game,
 $S^*=\mathcal T(m^*)$ is a freshly allocated uniform 32-byte value;
-replays and aliases retrieve that same entry. It can be presampled and
-withheld at this allocation. This is an online allocation argument,
-not a claim of uniformity after conditioning on the future transcript.
+replays and aliases retrieve that same entry. Its uniformity holds at
+this online allocation, before the future transcript is generated.
+Equivalently, the value can be presampled and withheld until allocation.
 Other entries of $\mathcal T$ can be sampled by the controller. By
 Lemma~\ref{lem:cb-native-root-use}, all selected uses of $S^*$ are the
 one Extract/Expand required by Appendix~\ref{app:joint-root-entry}.
@@ -223,7 +231,7 @@ Section~\ref{sec:joint-continuation}, including its fresh traffic-entry
 and direction mark, confirmations, ACKs, successors, shared $h$ work and
 private retained state.
 
-Every hop runs the same efficient terminal code $\Psi_j$ on its own actual
+Each comparison runs the same efficient terminal code $\Psi_j$ on its own
 trace. Its value is zero after the established local stops. The qualifying
 predicate in the message game must be computable from the available
 classical view and provenance ledger, as required by
@@ -231,10 +239,9 @@ Corollary~\ref{cor:joint-first-message}. A hidden challenge bit is not an
 additional input to that predicate. This condition matters: if the guess
 is always zero and a fictitious predicate accepts exactly when the hidden
 bit is zero, the qualified signed score has expectation $1/2$ even for an
-otherwise bit-independent view. For the admitted predicate, making an
-independent fair guess on disqualified runs implements the full qualified
-score in the actual AEAD game; no unsupported zero-mean idealization is
-needed.
+otherwise bit-independent view. For the admitted predicate, an independent
+fair guess on disqualified runs realizes the full qualified score in the
+actual AEAD game.
 
 \begin{theorem}[ContextBound connection for the next native rekey]
 \label{thm:cb-next-rekey}
@@ -288,12 +295,13 @@ continuation then give
 $|b_j^{\rm cont}|\le2\Delta_{{\rm init},j}
  +2\Delta_{{\rm sched},j}+2\varepsilon_{{\rm AEAD},j}$.
 All derived distinguishers include the complete preparation and continuation;
-no oracle budget resets at a hop. Combine these inequalities, use
+no oracle budget resets between comparisons. Combine these inequalities, use
 $|b_j|\le1$, and substitute in
 Proposition~\ref{prop:native-local-accounting}.
 \end{proof}
 
-The result supplies the previously explicit ContextBound comparison for the
-next-rekey instance. Its source requirement is expressed through the root-use
-descriptor, so extensions can retain the same tuple-level comparison while
-establishing their corresponding root-entry interface.
+The theorem completes the next-rekey continuation bound by supplying the
+ContextBound comparison from the original component game. Its
+source-specific step is the one-entry root-use invariant. Extensions can
+reuse the complete-tuple comparison once their corresponding root-entry
+interface is established.

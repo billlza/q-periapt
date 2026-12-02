@@ -1,0 +1,174 @@
+{
+  "baseline_commit": "47d74f7f557d3302bc24eea75d3cd50d1624dc9a",
+  "review_date": "2026-12-02",
+  "review_kind": "internal mathematical and computational verification",
+  "result": "finite proof and conditional numerical instances verified in their stated scope",
+  "proof_or_theorem_coefficient_changes": false,
+  "ordinary_primitive_advantage_caps_established": false,
+  "original_numeric_outputs_byte_identical": {
+    "results.json": true,
+    "results.csv": true,
+    "numerical-table.tex": true
+  },
+  "command_results": [
+    {
+      "command": "python3 paper/continuity/artifacts/concrete-bounds/concrete_bounds.py",
+      "exit_code": 0,
+      "output_files": [
+        "results.json",
+        "results.csv",
+        "numerical-table.tex"
+      ]
+    },
+    {
+      "command": "python3 paper/continuity/artifacts/concrete-bounds/check_bounds.py",
+      "exit_code": 0,
+      "output_report": {
+        "status": "passed",
+        "checks": [
+          "exact Phi values, zero query cases and probability cap",
+          "integer certificate of upward and minimal dyadic square-root rounding",
+          "finite primitive boundary cases and exact collision/birthday factors",
+          "independent 160-digit Decimal evaluation of full theorem for A/B/C",
+          "confidentiality half-factor and single attribution charge via exact envelope identity",
+          "explicit nonzero primitive caps and complete-computation headroom validation",
+          "independent initialization budget B+8: exact boundary admitted, one-query excess rejected",
+          "15 symbolic prefix exclusions over all traffic metadata and predecessor outputs",
+          "negative control rejecting a blanket prefix-free SHA-padding claim"
+        ],
+        "symbolic_cross_length_pairs": 15,
+        "scope": "arithmetic and native input-language verification; not a machine-checked cryptographic proof"
+      }
+    }
+  ],
+  "numerical_results": [
+    {
+      "profile": "A",
+      "confidentiality": {
+        "numerator": "14424201639454372579752964478670541590150347564464199824132070868182962861417732109367159295209637",
+        "denominator": "4925250774549309901534880012517951725634967408808180833493536675530715221437151326426783281860614455100828498788352",
+        "decimal": "2.928622784851858405326588157712485831154602504064052266163404460989572513301631149421852826232763657E-18",
+        "guaranteed_bits": 58
+      },
+      "integrity": {
+        "numerator": "14691200018945457674498455056477195386851124000473585056320613258814738846478744200188174982607013",
+        "denominator": "4925250774549309901534880012517951725634967408808180833493536675530715221437151326426783281860614455100828498788352",
+        "decimal": "2.982832893476330842253266050707335859307701278823804517465641673974998953555540568782446875368894362E-18",
+        "guaranteed_bits": 58
+      },
+      "query_sweep": {
+        "lowest_headroom_feasible_query_exponent": 16,
+        "largest_tested_query_exponent": 62,
+        "largest_nontrivial_confidentiality_exponent": 62,
+        "largest_nontrivial_integrity_exponent": 62,
+        "largest_both_at_most_2^-32_exponent": 50
+      }
+    },
+    {
+      "profile": "B",
+      "confidentiality": {
+        "numerator": "111373261880788457674293988559601584476907612109326772933909642132746370390520042653474038318848959425",
+        "denominator": "38478521676166483605741250097796497856523182881313912761668255277583712667477744737709244389536050430475222646784",
+        "decimal": "2.894426735468187820896868729994786590361223745437141075378995561148533847581479018345305493177988933E-12",
+        "guaranteed_bits": 38
+      },
+      "integrity": {
+        "numerator": "111373528879168196449672492830635940102032682353298369137814315438410108821792325990632565885519160257",
+        "denominator": "38478521676166483605741250097796497856523182881313912761668255277583712667477744737709244389536050430475222646784",
+        "decimal": "2.894433674362098190473781948221422266030891829973527229585203714536409656842233586004710078532565709E-12",
+        "guaranteed_bits": 38
+      },
+      "query_sweep": {
+        "lowest_headroom_feasible_query_exponent": 24,
+        "largest_tested_query_exponent": 62,
+        "largest_nontrivial_confidentiality_exponent": 62,
+        "largest_nontrivial_integrity_exponent": 62,
+        "largest_both_at_most_2^-32_exponent": 38
+      }
+    },
+    {
+      "profile": "C",
+      "confidentiality": {
+        "numerator": "456120692097506181079254028021097687690645813175817856663105746058190169703684056396677739149242701559529",
+        "denominator": "150306725297525326584926758194517569752043683130132471725266622178061377607334940381676735896625196994043838464",
+        "decimal": "0.000003034599358043600617490153332586623063537295560371284740412643809100582331358153941758910158921349520",
+        "guaranteed_bits": 18
+      },
+      "integrity": {
+        "numerator": "456120692114193583775972029318102373724919620047004135568841821059816535421044582286246074480849404671721",
+        "denominator": "150306725297525326584926758194517569752043683130132471725266622178061377607334940381676735896625196994043838464",
+        "decimal": "0.000003034599358154622946422448588325874764967332801597160106653577400091899672972560198418845543373103374",
+        "guaranteed_bits": 18
+      },
+      "query_sweep": {
+        "lowest_headroom_feasible_query_exponent": 28,
+        "largest_tested_query_exponent": 62,
+        "largest_nontrivial_confidentiality_exponent": 57,
+        "largest_nontrivial_integrity_exponent": 58,
+        "largest_both_at_most_2^-32_exponent": null
+      }
+    }
+  ],
+  "corrected_regression": {
+    "description": "custom initialization budget B can differ from other compression-query caps",
+    "accepted_before_fix": true,
+    "initialization_budget": 33554432,
+    "required_initialization_queries": 33554440,
+    "primitive_query_cap": 33554432,
+    "accepted_after_fix": false,
+    "rejection_message": "primitive envelope omits root-initialization reduction work",
+    "exact_boundary_admitted": "B = primitive_query_cap - 8",
+    "one_query_excess_rejected": "B = primitive_query_cap - 7",
+    "published_profiles_affected": false
+  },
+  "native_aead_resources": {
+    "max_plaintext_bytes": 16384,
+    "max_decryption_ciphertext_bytes_including_tag": 16400,
+    "complete_associated_data_profile_cap": 4096,
+    "native_application_associated_data_cap": 1024,
+    "message_domain_bytes": 43,
+    "purpose_label_bytes": 4,
+    "header_bytes": 93,
+    "application_length_field_bytes": 2,
+    "total_encoding_bytes": 142,
+    "maximum_complete_native_associated_data_bytes": 1166
+  },
+  "primary_sources_checked": [
+    {
+      "url": "https://arxiv.org/pdf/2206.08132",
+      "location": "Theorem 2",
+      "check": "classical private-call interface, adaptive all-secret freshness, explicit Phi coefficients"
+    },
+    {
+      "url": "https://ir.cwi.nl/pub/31044/31044.pdf",
+      "location": "Theorem 5.29, printed page 21, parallel width one",
+      "check": "explicit collision expression and 441 < 512 coefficient estimate"
+    }
+  ],
+  "source_sha256": {
+    "paper/continuity/concrete-bounds.tex": "88f92264c967bf40a13bbbcb7b61362554040c0ad1a918f417d52f8f22fff802",
+    "paper/continuity/artifacts/concrete-bounds/proof.md": "1d8c97ac0b864146445a9a9e73954b306ccb22276ede599d8c9e8b024287d9f4",
+    "paper/continuity/artifacts/concrete-bounds/concrete_bounds.py": "3588cf98e3e346d23404023fcfb575258a6c6fdc2b8ddf9aa3f9cdf6fbb4a490",
+    "paper/continuity/artifacts/concrete-bounds/check_bounds.py": "a69f4abaa557eef81f9aa2193b18d27e2c42c84f09df38989fdd8e73c6a7eb31",
+    "paper/continuity/main-security-result.tex": "3880951a61203c908e95ff615658386ab62373148dff6daaaa86e193ff3b47b4",
+    "paper/continuity/primitive-inputs.tex": "6dbc0c25146ea7ffd61d00b8af0cfc59143da566b1e6c2f32aaf11d15a361916",
+    "paper/continuity/joint-primitive-bounds.tex": "b1b3f3bdc43f219341c729c36e64921351730149410fde144ca585d901b7d605",
+    "paper/continuity/joint-continuation.tex": "f1e354e6df0e7e18290588f70286c0869f42cb8cf79d136409db2bba4c6070c6",
+    "paper/continuity/chain-prefix-continuation.tex": "49d3f700476ccb5e01bb00424479d387c3b59405957e46e5d17b1b6e1ba7c807",
+    "paper/continuity/live-core-instantiation.tex": "a83fe9cd3e0fa97a73438e19f6323b2ed23e3dff088d49aba9dc0f14747e2837",
+    "paper/continuity/reservation-signature-bridge.tex": "a4c99948e9c497c0c5337cfb62d13c757202aedbf99ad750c0dfe8bd20331a55",
+    "research/continuity-identity-candidate/src/contract.rs": "3e6285fee34e5a785655d60cebf0704ba1a1d1385e6fb3e945ee79f682108f7e",
+    "research/continuity-identity-candidate/src/durable/messages.rs": "3a8c16f24214fcd624ff5de77144a5b3ece9f0981cc2e4c80d4290685f894d82",
+    "research/continuity-identity-candidate/src/durable/messages/traffic.rs": "5e19c0a6719895888a7018db2583c89da50c1de029d443834c357bce342cb6e2",
+    "research/continuity-identity-candidate/src/durable/messages/rekey.rs": "74f8b76dad4fc7f95a5cbaf47bc7cf51ef2231f18bc1f940e68793a050483a10",
+    "research/continuity-identity-candidate/src/durable/messages/rekey/response.rs": "e2c1dfe4122c9f2ae41101dfb7b392abcd801f09dd63b5f39e6722f3585cee59",
+    "research/continuity-identity-candidate/src/durable/messages/rekey/completion.rs": "d2ba085119db3cff2ebda780f4824b8b4cbd3a9f6e44531df45db48144a65c1e"
+  },
+  "output_sha256": {
+    "results.json": "d633ea91a6020b85ef0d5ffd1c0bce8ea685813503dc11827ee2bd0d262f54fa",
+    "results.csv": "9e443d46ff7537a0482d0af5dd3ca5de90d904b7b6d5d5cfce5e616bbb374e62",
+    "numerical-table.tex": "1b0a89a9b8f0ff8fce97d740f33148b73ce67a05125beec0ee6d3a7215be0fca",
+    "checks.json": "32eee66501acf7795a7321156fe8ed989153442a20c9afd3485b0f91333da501",
+    "prefix-free-check.json": "e84b4016d2c5a7b6d4ce725b4a1a00e1c62de42bcba8dda11693582be5207564"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "qperiapt-completion-main-integration/1",
+  "integrated_main_commit": "14c94c0d812fbdfd83a250b86a449d5aa5d6c2fe",
+  "common_base_commit": "d54e6d0096584235737a9bf8d29119ffc96234fa",
+  "retained_changes": [
+    "Published 0.2.0 installation documentation",
+    "Apple SDK and Continuity SwiftPM coexistence checks",
+    "Removal of unsupported author-confirmation and approval narratives",
+    "Accurate internal-automated-review attribution and historical digest baselines",
+    "Completed 2 December manuscript results and their new execution packages"
+  ],
+  "metadata_identity_baseline": "f70fa0970d7cbe27718309b8da11e7db4288c0e7",
+  "historical_identity_entries_checked": 83,
+  "historical_identity_entries_matched": 83,
+  "rename_detection_resolution": "Retained the later record-history-and-selection/source-export-check.json and recovery-exposition/build-check.json as their own historical execution receipts. The removed author-declarations packet remains deleted.",
+  "rendered_document_changed_by_merge": false,
+  "pdf_sha256_before_and_after": "ce4d7271cb58241cf5e991a5b8ca095357d7da3bc0a40b40d2addd8289a46f5e"
+}

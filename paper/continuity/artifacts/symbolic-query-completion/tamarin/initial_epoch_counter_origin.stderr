@@ -1,0 +1,11 @@
+maude tool: 'maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory ContinuityMultiEpochRecoveryProjection] Theory loaded
+[Theory ContinuityMultiEpochRecoveryProjection] Theory translated
+[Theory ContinuityMultiEpochRecoveryProjection] Derivation checks started
+[Theory ContinuityMultiEpochRecoveryProjection] Derivation checks ended
+[Theory ContinuityMultiEpochRecoveryProjection] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done

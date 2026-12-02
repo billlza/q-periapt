@@ -1,0 +1,26 @@
+{
+  "preprint_date": "2026-12-02",
+  "build_cycles": 2,
+  "cross_references_converged": true,
+  "documents": [
+    {
+      "path": "skybridge-supplement.pdf",
+      "pages": 18,
+      "sha256": "efc7145868f757a0ccaf399ec6448e2cf5f2d427ab47bbfbf5ce66f8c0de570c",
+      "final_diagnostics": []
+    },
+    {
+      "path": "skybridge-main.pdf",
+      "pages": 17,
+      "sha256": "38d6e4b97cdde4b1b9077a3e0f46339d74dc01ac332addb84f9b1ea07955cd73",
+      "final_diagnostics": []
+    }
+  ],
+  "archive": "skybridge-preprint-source-20261202.zip",
+  "archive_sha256": "6e9d552f4d8c2b747c938d87f27ded35526cfb479b6b93d5ea3a526b1b4608e3",
+  "exact_pdf_byte_identity_with_prepared_build": true,
+  "fresh_extraction_with_no_auxiliary_files": true,
+  "source_files_in_archive": 48,
+  "engine_version": "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+  "invocation": "python3 build.py (with the shared TeX environment wrapper)"
+}

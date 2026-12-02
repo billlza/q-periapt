@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-02",
+  "status": "pass",
+  "method": "Rendered every page; reviewed four whole-document contact sheets and detailed selected pages.",
+  "documents": [
+    {
+      "path": "skybridge-main-preprint-20261202.pdf",
+      "sha256": "38d6e4b97cdde4b1b9077a3e0f46339d74dc01ac332addb84f9b1ea07955cd73",
+      "pages_reviewed_in_overview": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "detail_pages": [
+        1,
+        6,
+        8,
+        10
+      ],
+      "overviews": [
+        "checks/visual/skybridge-main-overview-1.png",
+        "checks/visual/skybridge-main-overview-2.png"
+      ],
+      "detail_renderings": [
+        "checks/visual/skybridge-main-page-01.png",
+        "checks/visual/skybridge-main-page-06.png",
+        "checks/visual/skybridge-main-page-08.png",
+        "checks/visual/skybridge-main-page-10.png"
+      ]
+    },
+    {
+      "path": "skybridge-supplement-preprint-20261202.pdf",
+      "sha256": "efc7145868f757a0ccaf399ec6448e2cf5f2d427ab47bbfbf5ce66f8c0de570c",
+      "pages_reviewed_in_overview": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18
+      ],
+      "detail_pages": [
+        1,
+        15,
+        17,
+        18
+      ],
+      "overviews": [
+        "checks/visual/skybridge-supplement-overview-1.png",
+        "checks/visual/skybridge-supplement-overview-2.png"
+      ],
+      "detail_renderings": [
+        "checks/visual/skybridge-supplement-page-01.png",
+        "checks/visual/skybridge-supplement-page-15.png",
+        "checks/visual/skybridge-supplement-page-17.png",
+        "checks/visual/skybridge-supplement-page-18.png"
+      ]
+    }
+  ],
+  "resolved_issues": [
+    "Long identifier line breaking and narrow table column spacing",
+    "Architecture figure vertical fit and float-page overflow",
+    "Undefined historical event-table reference",
+    "Introduction heading overlapped new provenance paragraph; normal section heading now used",
+    "Artifact-map heading kept with its final table"
+  ],
+  "final_observations": [
+    "Original authors and affiliations retained",
+    "No observed clipping, content overlaps, missing glyphs or unresolved reference placeholders",
+    "Formal inventory and implementation map legible",
+    "All pages retain dated preprint header and visible page number"
+  ]
+}

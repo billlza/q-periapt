@@ -1,13 +1,17 @@
 \section{Construction and the motivating execution}
 \label{sec:construction}
 
-\qperiapt{} combines ML-KEM-768 and X25519 in its ContextBound hybrid KEM
-and authenticates protocol controls with an ML-DSA-65/P-256 identity.
-Our analysis follows the persistent session and rekey machinery: an original
-operation first reserves its entropy, places the resulting token in a retained
-plan, and later computes or replays the corresponding KEM operation. An exact
-retry uses the same reservation. The protocol alternates the proposing endpoint
-across epochs and carries separate send, receive, and confirmed-epoch state.
+\qperiapt{} combines ML-KEM-768 and X25519 in its ContextBound hybrid
+KEM and authenticates control messages with an ML-DSA-65/P-256
+identity. The peers take turns proposing rekeys and each tracks its own
+send, receive and confirmed epochs. To carry a reserved operation through
+a crash, an endpoint saves the token for the original draw in a durable
+plan before execution. Recovery reopens that plan and finishes the
+operation with the same token and inputs.
+Here, \emph{native} denotes the pinned Rust implementation and its
+execution interfaces. The computational result instantiates the KEM
+assumption through ML-KEM; its reduction computes X25519 locally.
+Security when only X25519 remains secure requires a separate reduction.
 
 \paragraph{Fixed cryptographic context.}
 The combiner hashes a length-delimited encoding of the two component secrets,
@@ -15,9 +19,31 @@ both public keys and ciphertexts, and domain, suite, policy and
 application-context fields. On the rekey path, the application context is a
 domain-separated digest of the complete retained offer wire and is nested
 with the admitted policy digest. These fields form fixed inputs of the
-original operation; exact replay retains that binding and its reserved tape.
+original operation; exact replay uses the same binding and reserved tape.
 The source correspondence in Appendix~\ref{app:contextbound-source} identifies
 the encoding and reservation constructors used here.
+
+\paragraph{One rekey, in execution order.}
+The proposer first saves a generation reservation, reconstructs its key
+pair from that reservation, and saves the signed offer before releasing it.
+The responder authenticates the complete offer, saves its encapsulation
+reservation, and uses the resulting contribution to prepare the next root
+and confirmation material. It then saves and releases the signed response.
+The proposer checks the response and its binding to the saved offer,
+replays its generation reservation for decapsulation, and prepares the final.
+
+After committing \textsf{FinalReady}, the proposer installs the new root
+and opens the new send direction; its receive and confirmed epochs still
+refer to the preceding epoch. The responder verifies the final, then
+commits its receipt together with the new traffic state and confirmation.
+On receipt of that authenticated message, the proposer closes its old
+receive direction and completes confirmation. It does not derive the root
+or traffic material again. Thus sending and confirmation can advance at
+different times, as the execution below shows.
+Appendix~\ref{app:native-protocol} gives every phase, guard, state update
+and persistence boundary, including the signing stages and failure paths.
+The accompanying experiment in Appendix~\ref{app:native-experiment}
+specifies which calls and observations the adversary receives.
 
 \subsection{Reservations and persistent representations}
 
@@ -28,23 +54,26 @@ the host wrapping key. It persists the selected target in a pending write before
 installing that target as the next journal image. Applying or reopening that
 write preserves its original contents.
 
-A journal image aggregates state from multiple sessions. Updating a sibling
-session advances the global image revision and samples a new outer encryption
-nonce, while the target session's retained reservation can remain unchanged.
-Consequently, the journal revision, outer nonce, local operation identifier,
-and original entropy reservation represent distinct identities. We preserve
-these distinctions in the model and relate them to the native execution boundaries.
+The distinction between an operation and its stored representation becomes
+visible when several sessions share one image. A write to a sibling
+session advances the journal revision and draws a new outer encryption
+nonce while the target session can retain precisely its earlier
+reservation. Note that the new image records a later write, while the
+target operation still uses the earlier draw. We track that draw
+separately from the local operation identifier, journal revision and outer
+nonce. Table~\ref{tab:events} shows which events create a source and which
+give the adversary another copy.
 
 \begin{table}[t]
 \centering
 \small
-\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
 \toprule
 Event & Effect on the target operation & Provenance fact \\
 \midrule
 Reserve & Draw KEM entropy and seal its replay token & Creates an original source \\
-Persist target & Retain the original pending-write bytes & Creates an acquisition opportunity \\
-Apply or retry & Install or replay the retained target & Preserves the source \\
+Persist target & Durably store the pending-write bytes & Creates an acquisition opportunity \\
+Apply or retry & Install or replay the saved target & Preserves the source \\
 Sibling write & Re-encode the aggregate journal with a new outer nonce & Preserves unchanged target sources \\
 Confirm & Advance the relevant endpoint's protocol state & Records protocol progress \\
 \bottomrule
@@ -75,13 +104,14 @@ length in bytes. $T_e$ supplies two directional traffic chains and two
 acknowledgement keys. The actual domain strings and encodings are pinned by the
 source locations in Appendix~\ref{app:artifacts}.
 
-These equations describe a concrete derivation path. A captured generation
-reservation and matching wrapping key reconstruct the private key; a subsequent
-public ciphertext then yields $S_e$. A captured encapsulation reservation yields
-the same contribution using its retained offer. Combining $S_e$ with a disclosed
-$R_{e-1}$ and the public control wires reproduces $R_e$ and the traffic material.
-Honest admission checks can still reject an operation inside the SDK while an
-adversary holding these inputs performs the underlying computation independently.
+These equations also show how the captured inputs expose traffic. A generation
+reservation and its matching wrapping key reconstruct the private key, which
+decapsulates a subsequent public ciphertext to obtain $S_e$. An encapsulation
+reservation reaches the same contribution by replaying its retained offer.
+From either route, combining $S_e$ with a disclosed $R_{e-1}$ and the public
+control wires completes the computation of $R_e$ and the traffic material.
+This computation is available to an adversary holding the inputs even when
+the SDK's admission checks reject the corresponding operation.
 
 \subsection{Asynchronous confirmation and a later exposed epoch}
 
@@ -101,16 +131,17 @@ the public exchange reconstruct epoch-two traffic.
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/confirmation-cut.pdf}
-\caption{A retained native disclosure execution. The smaller confirmed counter
+\caption{A native disclosure execution. The smaller confirmed counter
 is zero at capture, while the captured reservation enables epoch-two traffic
 recovery after the public exchange. The dotted Cut orders the exposure and the subsequent
 fresh encapsulation; it does not refresh the earlier generation reservation.}
 \label{fig:delayed-receipt}
 \end{figure}
 
-The resulting counterexample targets the proposed bound
-$\min(c_A,c_B)+1$: its value is one, yet epoch-two traffic is exposed.
-The protocol permits this asymmetric progress. Recovery reasoning therefore
-follows the retained inputs and their descendants, with each endpoint's
-confirmation counter retaining its own value.
+At capture, $\min(c_A,c_B)+1$ equals one. The six messages recovered
+in the native run belong to epoch two because the responder had already
+reserved the inputs for that later epoch. Both counters correctly report
+confirmed progress at capture. Exposure follows a different dependency:
+the saved inputs survive the delay and enter the subsequent exchange.
+Following those inputs determines which traffic the snapshot exposes.
 

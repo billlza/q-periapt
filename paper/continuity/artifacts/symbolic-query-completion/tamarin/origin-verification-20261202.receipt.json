@@ -1,0 +1,39 @@
+{
+  "started_utc": "2026-12-02T10:26:01.933454+00:00",
+  "elapsed_seconds": 54.68256406800003,
+  "command": [
+    "/workspace/scratch/8346de29aa48/symbolic-tools/tamarin/tamarin-prover",
+    "/workspace/scratch/8346de29aa48/q-periapt/paper/continuity/artifacts/symbolic-query-completion/tamarin/initial-counter-origin-replay.proof.spthy",
+    "--with-maude=/workspace/scratch/8346de29aa48/symbolic-tools/maude/maude",
+    "--derivcheck-timeout=60",
+    "--quit-on-warning",
+    "--output=/workspace/scratch/8346de29aa48/q-periapt/paper/continuity/artifacts/symbolic-query-completion/tamarin/origin-verification-20261202.proof.spthy",
+    "+RTS",
+    "-N1",
+    "-M1500M",
+    "-c30",
+    "-RTS"
+  ],
+  "input": "tamarin/initial-counter-origin-replay.proof.spthy",
+  "input_sha256": "6dfb43939b45c7dfd232791b4f0d3a1c74b65d70512e4c329e377f37a6d73da1",
+  "input_unchanged": true,
+  "output": "tamarin/origin-verification-20261202.proof.spthy",
+  "output_sha256": "6dfb43939b45c7dfd232791b4f0d3a1c74b65d70512e4c329e377f37a6d73da1",
+  "stdout_sha256": "1c31f1c8b460ed3531d5a6a88b6327a7f594b87957d1de307d6b6e3bb241f402",
+  "stderr_sha256": "12aa3e11e07b14b71f2e545487bcefc81b2b629ad3c00ec625be85cd6737b39d",
+  "returncode": 0,
+  "resource_stop": null,
+  "peak_process_tree_rss_bytes": 242151424,
+  "rss_limit_mib": 2300,
+  "heap_limit_mib": 1500,
+  "workers": 1,
+  "search": false,
+  "results": {
+    "initial_epoch_counter_origin": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 7
+    }
+  },
+  "complete_terminal_summary": true
+}

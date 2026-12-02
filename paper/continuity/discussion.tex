@@ -1,146 +1,99 @@
-\section{Consequences and further instantiation}
+\section{Consequences and limitations}
 \label{sec:discussion}
 
-\paragraph{A recovery condition attached to original operations.}
-The model distinguishes an operation's original entropy reservation, the
-first save of a session-record version, acquisition of a retained
-representation, and later availability of matching decryption material.
-This distinction
-makes exact replay compatible with precise recovery statements: retries and
-aggregate writes preserve the original source, while fresh operations obtain
-new origins. The guarded characterization explains how records and keys
-combine to expose that source. On a fixed indexed graph,
-Proposition~\ref{prop:guarded-worklist} maintains the exact readable-source set
-through cumulative acquisitions and disclosures, reporting each newly exposed
-source once. Its total work follows the stored incidences and input events,
-with complete-set exports charged by their output size.
+\paragraph{The event that a recovery claim must follow.}
+In the restart execution, both peers completed the rekey and delivered
+new messages. The earlier capture still let us read those messages
+because it contained the tape for the operation completed after restart.
+Retries and aggregate copies preserve that original draw. For an encrypted
+copy, acquisition and readability can occur at different times, so the
+relevant history includes the saved version, its wrapping keys and the
+original reservation.
 
-The recovery experiment binds its selected send and cut to the original
-reservation and first-save events through~\eqref{eq:eligibility}.
-The graph closure supplies the record model's source-readability semantics;
-the native proof preserves those original event predicates through each
-comparison. The native executions demonstrate their operational significance
-at the persistence and asynchronous-confirmation boundaries.
+Proposition~\ref{prop:guarded-worklist} computes the exact readable-source
+set on a fixed indexed record and key-derivation graph as acquisitions
+and disclosures arrive. Theorem~\ref{thm:native-online-message} then gives
+a sufficient condition for confidentiality and fresh-message integrity
+of one send after the next rekey. Both original KEM reservations follow
+the cut; every acquired target-session version first reached durable
+storage by that cut; the target signing secrets and designated epoch
+entropy remain undisclosed. The observer may use earlier message keys
+to choose the target before either endpoint first computes its step,
+and may subsequently learn the paired successor seed.
 
-\paragraph{From a recovered epoch to application security.}
-The computational composition carries an original contribution through its
-root, confirmation, traffic material and selected message. Its native
-controller fixes the target before that step's first private computation
-across endpoint aliases, including receive advances followed by failed
-authentication or persistence. Earlier message keys may inform that choice;
-the paired successor seed may then be disclosed and used for real suffix
-computation. Exact retries retain the original computation.
+However, the computational theorem uses the acquisition condition,
+which is stronger than asking whether the protected reservation becomes
+readable. The reduction uses acquisition to stop before it must reveal
+a protected record. Replacing that condition with the broader
+readable-source closure requires a corresponding simulation argument.
+This is the precise remaining connection between the exposure analysis
+and a more permissive recovery experiment.
 
-Theorem~\ref{thm:native-online-message} applies confidentiality and fresh-message
-integrity to the resulting eligible send, while
-Theorem~\ref{thm:native-selected-authentication} accounts for the selected
-root's earlier confirmation history. Candidate-local stopping preserves the
-original acquisition condition through these observations. Each terminal
-event is evaluated in its own comparison world with complete-execution
-resources. Table~\ref{tab:native-online-substitutions} makes the ordinary
-primitive and record costs visible beside the main theorem.
-
-\paragraph{Primitive instantiation and reusable interfaces.}
-For root derivation, the placement of a surviving secret determines the
-required comparison. Equation~\eqref{eq:root} gives
-\[
- p_e=\operatorname{HMAC}_{R_{e-1}}(S_e).
-\]
-Disclosure of the parent root leaves the new contribution in HMAC's
-message input, as studied by
-extractor and swap-PRF formulations~\cite{hmacswap2023,rfc5869}.
+\paragraph{Why the primitive interfaces matter.}
+After disclosure of the parent root, the root-extraction call is
+$p_e=\operatorname{HMAC}_{R_{e-1}}(S_e)$. Note that HMAC's key is now
+known; the fresh contribution is its secret message input.
 The shared-oracle entry proof in Appendix~\ref{app:joint-root-entry}
-supplies the uniform-root interface after the complete-tuple comparison
-of Section~\ref{sec:contextbound-connection}. The finite-family extension
-preserves exact pad-state and information-string aliases
-(Section~\ref{sec:multiple-root-entry}). Its purpose-key instance permits
-all outputs of the declared derivation table to be exported while
-retaining a separate lifecycle for each returned owner
-(Section~\ref{sec:sdk-purpose-connection}). A marked private entry supports
-the corresponding one-key application experiment.
+justifies this use after the complete-tuple replacement, in the setting
+also studied by extractor and swap-PRF formulations~\cite{hmacswap2023,rfc5869}.
+The ordinary ML-KEM connection preserves the real decapsulation prefix,
+and the hedged ML-DSA connection preserves original signing randomizers
+and exact retries. Their costs appear separately in
+Table~\ref{tab:native-online-substitutions}, so a reader can check which
+assumption supplies each step of the final bound.
 
-At the component interface, the deferred-challenge bridge gives an
-ordinary ML-KEM IND-CCA instantiation while preserving the actual
-decapsulation prefix. Its additional cost is the prefix's intersection
-with an unused honest challenge ciphertext, bounded through uniform
-encapsulation messages and deterministic message recovery
-(Proposition~\ref{prop:kem-deferred-challenge}).
+Appendix~\ref{app:concrete-bounds} specializes these costs to the
+prefix-free input languages used by the native HMAC calls. It gives
+finite constants and complete query budgets for three numerical
+instances. Table~\ref{tab:main-concrete-bounds} states the resulting
+confidentiality and integrity bounds together with their primitive
+advantage inputs, making the cost of a longer horizon or a larger
+candidate set directly calculable.
 
-Source attribution associates an accepted allocation with its original
-KEM calls through executed-slot registration, retained plans and complete
-signed-body bindings
-(Proposition~\ref{prop:executed-source-attribution}). The native signing
-adapter carries original randomizers and exact retries into a shared-XOF
-comparison, expressing the native reservation-interface bound through
-ordinary hedged ML-DSA unforgeability, with explicit replay-coupling and
-oracle-query losses
-(Theorem~\ref{thm:native-mldsa-reservation-bridge}). These two connections
-instantiate different parts of the final bound: the key-entry argument
-supplies recovered secret material, and the signature bridge supplies
-its original-source attribution.
+The native computational result covers one next rekey of an established
+session. The symbolic theorem covers unbounded epochs in its own
+phase-level model. Appendix~\ref{app:symbolic-model} states that model
+and its checked query; the native persistence correspondence is proved
+separately in Appendix~\ref{app:native-correspondence}. The multiple-root,
+SDK-purpose and bootstrap results in Appendix~\ref{app:extensions}
+state their additional interfaces explicitly.
 
-\paragraph{From original bootstrap sources to peer activation.}
-The bootstrap connection preserves the source order in which initial
-confirmation uses the first contribution before the response contribution
-exists. Its joint short/long entry retains that shared use, and the terminal
-comparison protects the ACK while preserving sibling outputs. The reply-source
-profile establishes the expected responder's historical activation of the
-exact transcript even when the first contribution and initiator signing
-identity are disclosed. The initial-source profile supplies the complementary
-case with the responder identity and later reply contributions available.
+\paragraph{The storage policy and the measured service.}
+The prototype resumes a saved operation after a crash. Before an
+operation produces a commitment or public output, a different design
+could durably cancel its intent and reserve fresh randomness. It would
+have to prevent the old intent from being resumed later. The present
+reservation-disclosure execution evaluates the replay policy, while
+cancel-and-resample needs its own state machine and recovery argument.
+Likewise, two live endpoints advancing one copied state require fork
+semantics beyond the authoritative histories used here.
 
-These conclusions retain meaning through exact retries and delayed READY
-delivery because the original sources and complete signed transcript remain
-fixed. In the initial-source composition, replacing the complete joint entry
-before partitioning reply families confines the family multiplicity to the
-later tail terms. Each profile keeps its own immutable-version acquisition
-contribution. Section~\ref{sec:bootstrap-authentication} specifies the joint
-journal/derived-key interface for a broader captured-byte simulation.
-
-\paragraph{Exposure budgets and completed service.}
-The send budget and retry readiness control different parts of the native
-execution. The budget $b$ caps first allocations in each direction of the
-captured epoch, with alternating derived sets at the declared cut attaining
-$2b-1$. Reducing $b$ from 64 to 32 changes that observed set from 127 to 63
-applications. Under immediate retry readiness, the same change reduces
-completed service from 718 to 688 and increases emitted bytes from 407,596 to
-565,288 as the endpoints complete more rekeys. The original-source condition
-identifies recovery on later eligible sends; the admission denominator and
-backlog retain the service consequence of the selected budget.
-
-Retry readiness determines when an existing ciphertext competes for another
-transmission opportunity. Holding $b$ and the opportunity list fixed, the
-age-four intervention increases alternating deliveries from 688 to 971 and
-from 718 to 999, with the same respective derived counts of 63 and 127.
-Application retries fall from 604 to 16 and from 579 to 8. Total communication
-and persistence work increase with the additional service. At $b=32$, the
-reduction of 588 application retries is balanced by 283 additional first
-applications, 265 ACKs and 40 control frames; the four frame classes still
-sum to 2,048 (Appendix~\ref{app:retry-readiness}). Bytes and
-\texttt{sync\_data} calls per delivered application decrease in these
-alternating runs. Across all twelve bidirectional or resumed pairs, delivered
-service increases and the complete byte accounting retains the measured
-schedule-dependent unit costs.
-
-The one-way control completes the budget's 32 or 64 applications, retains
-the remaining offered demand in its queue and leaves both confirmed epochs
-at zero under either retry policy. Every admitted post-capture key is
-reconstructed there. Recording allocations, completed service and queued
-demand together therefore distinguishes the effects of the admission rule,
-the actual exchange schedule and the sender's retry policy.
+The allocation and retry experiments identify separate effects within
+the native implementation. At the alternating cut, reducing the send
+budget from 64 to 32 reduced the reconstructed set from 127 to 63 keys,
+attaining $2b-1$ in both runs. Holding that budget fixed and waiting four
+sender turns before retry increased deliveries from 688 to 971 at
+$b=32$, and from 718 to 999 at $b=64$. The trace accounting identifies
+the reduction in retries that freed those opportunities. The one-way
+control delivered only the allocations admitted by its budget because
+no return traffic arrived. The paired results establish these effects
+on the stated deterministic schedules; the reference profiles give
+separate observations under their own capture and storage interfaces.
+The expanded 360-run sweep finds delivery gains at ages four, eight and
+sixteen throughout its loss and reorder grid; age two has mixed effects.
+The byte cost per delivered request also depends on those transport
+conditions, as the complete paired results show
+(Section~\ref{subsec:experiment-completion}).
+The timing captures measure the local file-journal path with the interval
+boundaries in Section~\ref{sec:latency}. The new 4,096-interval capture
+retains each session pair and collection order, so its empirical tail
+can be checked under both pair and consecutive-block resampling.
 
 \paragraph{Conclusion.}
-Persistent recovery is governed by original secret sources and their
-acquisition histories. Exact record-exposure semantics identifies readable
-sources, and its indexed realization processes cumulative acquisitions and
-disclosures with
-total work linear in the fixed stored graph and input history. Constructive
-record/report simulations connect an eligible native rekey to confidentiality
-and authentication of its marked message. Original-operation and shared-XOF
-reductions preserve source attribution through retained randomizers and exact
-replay. The finite key-entry comparison supplies a purpose-key instance,
-and the bootstrap composition connects an original surviving source to
-historical peer activation. The mechanized multi-epoch theorem and concrete executions establish
-the corresponding provenance-based recovery statements. These results
-preserve the meaning of fresh randomness across durable retries, copies and
-asynchronous progress.
+Persistent recovery connects a later send to inputs drawn earlier.
+By keeping the reservation, the first durable save and each acquisition
+separate, we can follow those inputs through restart and exact replay,
+prove the eligible send's confidentiality and integrity, and exhibit
+executions in which earlier captured inputs still expose later traffic.
+The accompanying measurements report the messages committed and
+delivered under the allocation and retry rules that produce that traffic.

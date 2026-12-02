@@ -1,0 +1,475 @@
+\section{Symbolic model and checked secrecy statement}
+\label{app:symbolic-model}
+
+The checked model represents an endpoint by a persistent control phase
+and a current sending state. Reservations become capturable records
+before their later phases produce public flights. This makes the
+reservation event, rather than flight publication or confirmation,
+the relevant point in its recovery query.
+We specify the transition system and that query here.
+The specification follows the actual replayed certificate
+\citep{qperiaptSymbolic2026}, whose theory name is
+\texttt{ContinuityMultiEpochRecoveryProjection}.
+Its archive member is
+\path{replay-01/01-baseline-replay.proof.spthy}; its SHA-256 digest and
+replay record are given in Appendix~\ref{app:artifacts}.
+
+The certificate is the reference for this appendix. The earlier
+\path{research/continuity-recovery-symbolic/multi-epoch.spthy}
+declaration is not the replay input: the certificate uses natural-number
+counters, positioned phase states, additional proof events and enabled
+initial traffic. The transition description below includes those
+features and specifies this archived joint replay. The two new
+completion replays are identified separately in
+Appendix~\ref{app:symbolic-query-completion}.
+
+\subsection{Terms, equations and adversarial knowledge}
+\label{app:symbolic-equations}
+
+Terms are formed from fresh names, public constants, pairing and the
+following public functions:
+\[
+\begin{gathered}
+ \mathsf{kempk}/1,\ \mathsf{kemct}/2,\ \mathsf{decap}/2,\quad
+ \mathsf{pk}/1,\ \mathsf{sign}/2,\ \mathsf{verify}/3,\\
+ \mathsf{senc}/2,\ \mathsf{sdec}/2,\ h_{\rm s}/1,\quad
+ \mathsf{pair}/2,\ \mathsf{fst}/1,\ \mathsf{snd}/1,\\
+ \mathsf{scope}/6,\quad \mathsf{scope}_{j}/1,\quad\mathsf{true}/0,\\
+ j\in\{\mathsf{session},\mathsf{context},\mathsf{epoch},
+             \mathsf{target},\mathsf{role},\mathsf{parent}\}.
+\end{gathered}
+\]
+Here $h_{\rm s}$ denotes the certificate's \texttt{h/1}; it is a free
+symbolic hash constructor, not either of the computational oracles
+$H,h$. Tuple notation is the certificate's nested pairing notation.
+The equations are exactly
+\[
+\begin{aligned}
+ \mathsf{decap}(x,\mathsf{kemct}(\mathsf{kempk}(x),y))&=y,\\
+ \mathsf{sdec}(\mathsf{senc}(m,k),k)&=m,\\
+ \mathsf{verify}(\mathsf{sign}(m,k),m,\mathsf{pk}(k))&=\mathsf{true},\\
+ \mathsf{fst}(\langle x,y\rangle)&=x,\qquad
+ \mathsf{snd}(\langle x,y\rangle)=y,\\
+ \mathsf{scope}_{j}(\mathsf{scope}(s,C,n,e,q,\beta))&=x_j,
+ \qquad (x_j)_j=(s,C,n,e,q,\beta).
+\end{aligned}
+\]
+The last line denotes its six separately declared projection equations.
+There is no hash inversion equation, no equation extracting a signing
+key or KEM secret from its public key, and no additional KEM failure
+equation.
+The \texttt{natural-numbers} builtin supplies the public natural-number
+sort and its addition. In the certificate, the initial epoch and message
+counter are both \texttt{\%1}; the successor is
+\texttt{\%n\%+\%1}. We preserve this encoding below by writing $1$ and
+$n+1$. When relating this labeling to the native zero-based epoch and
+message counters, the initial label $1$ denotes their initial position.
+The symbolic query itself uses the certificate's numeric labels.
+
+The adversary has the standard multiset-rewriting network interface:
+\texttt{Out} terms enter its knowledge, and it may supply any deducible
+term to \texttt{In}, delay a flight, replay it or replace it.
+It can construct public terms and use the equations above. Rule instances
+and all disclosed terms remain in the same trace.
+The only trace restriction is
+\[
+ \forall x,y,t.\quad \mathsf{Eq}(x,y)@t\ \Longrightarrow\ x=_E y .
+\]
+Thus signature and confirmation tests in the rules require equality
+modulo this equational theory. The model uses perfect symbolic
+cryptography; it has neither quantum oracle queries nor computational
+collision events.
+
+\subsection{Facts and the initial compromise interface}
+\label{app:symbolic-facts}
+
+A fact prefixed by $!$ is persistent and can be used repeatedly; other
+state facts are linear. Write
+\[
+ \mathsf{PS}(\omega,s,q,n,\phi,v,z)
+\]
+for the certificate's \path{PositionedPhaseState/7}.
+Its arguments are the phase owner, session, role, epoch, phase, payload
+and position, in that order.
+The fresh owner $\omega$ follows one endpoint throughout its control
+history. Every control-phase transition consumes its $\mathsf{PS}$ fact,
+produces its successor, and increases the position $z$ by one.
+The auxiliary \textsf{PhaseMarker} and \textsf{PhaseStepMarker} events
+record that position; they do not reveal its private payload.
+The other linear state is
+\[
+ \mathsf{SendState}(s,q,e,R,O,Y,k),\qquad
+ \mathsf{SendPermit}(s,q),\qquad \mathsf{CutPermit}(s).
+\]
+$k$ is the next symbolic sending counter. A phase can consume
+\textsf{SendPermit} while retaining \textsf{SendState}, thereby fencing
+application sends during final or receipt signing.
+
+The persistent facts are
+\textsf{IdentityKey}, \textsf{StorageKey}, \textsf{Context},
+\textsf{Signer}, \textsf{Pinned}, \textsf{Wrap}, \textsf{SignerFile},
+\textsf{Peers}, \textsf{Entropy}, \textsf{Stored} and
+\textsf{ApplicationEpoch}, with the arguments specified below.
+The setup and disclosure rules are as follows.
+
+\begin{longtable}{@{}L{0.23\linewidth}L{0.71\linewidth}@{}}
+\caption{Setup and disclosure transitions in the checked model.}
+\label{tab:symbolic-observations}\\
+\toprule
+Rule & Premise, effect and observable event\\
+\midrule
+\endfirsthead
+\toprule Rule & Premise, effect and observable event\\ \midrule
+\endhead
+\texttt{Identity\_Key} &
+Generate a fresh signer $a$, record $\mathsf{SigningSecret}(a)$,
+produce $!\mathsf{IdentityKey}(a)$, and output $\mathsf{pk}(a)$.\\[4pt]
+\texttt{Storage\_Key} &
+Generate a fresh $w$ and produce $!\mathsf{StorageKey}(w)$.
+The key has no output at creation.\\[4pt]
+\texttt{Setup} &
+Choose existing identity keys $a,b$ and storage keys $w_A,w_B$;
+receive a public context $C$; generate fresh $s,r_0,\omega_A,\omega_B$.
+Associate the actual signers and wrapping keys with both roles, their
+pinned verification keys and signer files; record both directions of
+$!\mathsf{Peers}(s,A,B)$.
+Initialize the two phase states and sending states described below.
+Record $\mathsf{SessionKeys}(s,a,b)$ and
+$\mathsf{SessionStorage}(s,w_A,w_B)$, and output
+$\langle s,C,r_0,\mathsf{pk}(a),\mathsf{pk}(b)\rangle$.\\[4pt]
+\texttt{Cut} &
+Consume $\mathsf{CutPermit}(s)$, read the two $!\mathsf{Wrap}$ facts,
+record $\mathsf{Cut}(s)$ and
+$\mathsf{WrappingKeyLeak}(w_A),\mathsf{WrappingKeyLeak}(w_B)$,
+and output $\langle w_A,w_B\rangle$.
+There is at most one such cut for each session.\\[4pt]
+\texttt{Snapshot} &
+Read $!\mathsf{Stored}(s,q,e,\phi,v,P)$ and
+$!\mathsf{Wrap}(s,q,w)$. Record
+$\mathsf{Snapshot}(s,q,e,v)$ and
+$\mathsf{CapturedPhase}(s,q,e,\phi)$; output
+$\mathsf{senc}(\langle\texttt{record},s,q,e,\phi,v,P\rangle,w)$.
+The persistent saved object remains available for later captures.\\[4pt]
+\texttt{Reveal\_Identity} &
+Read $!\mathsf{Signer}(s,q,a)$, record
+$\mathsf{IdentityLeak}(s,q)$ and $\mathsf{IdentityKeyLeak}(a)$,
+and output the actual $a$.\\[4pt]
+\path{Snapshot_Signer_File} &
+Read $!\mathsf{SignerFile}(s,q,a)$ and $!\mathsf{Wrap}(s,q,w)$.
+Record the same identity-leak events and
+$\mathsf{SignerFileCaptured}(s,q)$; output
+$\mathsf{senc}(\langle\texttt{signer},s,q,a\rangle,
+ h_{\rm s}(\langle\texttt{signing-owner},w\rangle))$.\\[4pt]
+\texttt{Reveal\_Entropy} &
+Read $!\mathsf{Entropy}(s,e,\mathit{kind},x)$,
+record $\mathsf{EntropyLeak}(s,e,\mathit{kind})$, and output $x$.\\
+\bottomrule
+\end{longtable}
+
+The key facts chosen by \texttt{Setup} are persistent. They can therefore
+be shared between roles or sessions; the rule does not assert
+$a\ne b$ or $w_A\ne w_B$. Disclosure is recorded by actual key identity.
+The initial root $r_0$ is already public.
+With $\beta_0=h_{\rm s}(\langle\texttt{genesis},s,C\rangle)$,
+setup produces, for each $q\in\{A,B\}$,
+\[
+\begin{gathered}
+ \mathsf{PS}(\omega_q,s,q,1,\texttt{Ready},
+             \langle\beta_0,r_0,A\rangle,1),\\
+ \mathsf{SendState}(s,q,1,r_0,
+          \texttt{initial-offer},\texttt{initial-response},1),
+ \quad \mathsf{SendPermit}(s,q),
+\end{gathered}
+\]
+and $!\mathsf{ApplicationEpoch}(s,1)$.
+It also records the initial \textsf{ReadyState}, \textsf{CounterState},
+\textsf{ProducedSendRoot}, \textsf{ProducedPhaseRoot} and
+\textsf{InitialPhaseRoot} events used by the dependency proofs.
+
+\subsection{The eleven control transitions}
+\label{app:symbolic-transitions}
+
+The following notation expands the terms in the rules without changing
+them. Let $p$ be the next proposer, $r$ its peer, $n$ the locally
+confirmed epoch, $e=n+1$, $\beta$ the parent and $\rho$ the old root.
+Put $S_q=\mathsf{scope}(s,C,n,e,q,\beta)$ and write
+$\mathsf{signed}_q(B)=\langle B,\mathsf{sign}(B,a_q)\rangle$
+for an honest signature under that role's associated signer.
+For a generation secret $x$ and encapsulation secret $y$, define
+\[
+\begin{aligned}
+ O&=\mathsf{signed}_p(
+       \langle\texttt{offer},S_p,\mathsf{kempk}(x)\rangle),\\
+ C_R&=\langle\texttt{response},S_r,h_{\rm s}(O),
+                       \mathsf{kemct}(\mathit{peer},y)\rangle,\\
+ R&=h_{\rm s}(\langle\texttt{pending-root},\rho,y,h_{\rm s}(C_R)\rangle),\\
+ B_R&=\langle C_R,
+              h_{\rm s}(\langle\texttt{response-confirmation},R,C_R\rangle)
+        \rangle,\qquad Y=\mathsf{signed}_r(B_R),\\
+ C_F&=\langle\texttt{final},S_p,h_{\rm s}(O),h_{\rm s}(Y),u\rangle,\\
+ B_F&=\langle C_F,
+              h_{\rm s}(\langle\texttt{final-confirmation},R,C_F\rangle)
+        \rangle,\qquad Z=\mathsf{signed}_p(B_F),\\
+ C_A&=\langle\texttt{receipt},S_r,h_{\rm s}(O),h_{\rm s}(Y),
+                                     h_{\rm s}(Z),v\rangle,\\
+ B_A&=\langle C_A,
+              h_{\rm s}(\langle\texttt{receipt-confirmation},R,C_A\rangle)
+        \rangle,\qquad W=\mathsf{signed}_r(B_A),\\
+ \beta'&=h_{\rm s}(\langle\texttt{completed-epoch},O,Y,Z,W\rangle).
+\end{aligned}
+\]
+Here $\mathit{peer}$ is extracted from the received offer, and $u,v$
+are the respective old sending counters when final/receipt signing
+begins. These equations describe honest construction. At a receive
+rule, $O,Y,Z$ denote its actual incoming or saved wires;
+the offered $\mathit{peer}$ is not required to have an honest generation
+origin merely by the input pattern. Symbols for roots, parents and
+epochs denote that rule's local state, without an additional
+cross-endpoint equality premise.
+In particular, on response acceptance the proposer computes
+$R=h_{\rm s}(\langle\texttt{pending-root},\rho,
+\mathsf{decap}(x,ct),h_{\rm s}(C_R)\rangle)$ from the received ciphertext
+$ct$ and verifies the response tag for this value.
+
+Every row of Table~\ref{tab:symbolic-control} consumes and replaces the
+named endpoint's phase state, increments its position, draws a fresh
+revision $\nu$, emits $\mathsf{Saved}(s,q,e,\nu,\phi)$, and creates
+$!\mathsf{Stored}(s,q,e,\phi,\nu,P_\phi)$.
+The phase code $\phi$ and exact stored payload $P_\phi$ are given in
+Table~\ref{tab:symbolic-payloads}. The last two rows use $\phi=0$ and
+the advanced confirmed epoch $e$.
+These phase codes denote the public string constants
+\texttt{'0'},\ldots,\texttt{'9'}, separately from the natural-number
+epoch and counter sort.
+The $!\mathsf{Wrap}$, $!\mathsf{Context}$, configured peer,
+pinned-verifier and signer premises are used at their named operations.
+
+\begin{longtable}{@{}L{0.26\linewidth}L{0.68\linewidth}@{}}
+\caption{All control-rule classes in the replayed certificate.}
+\label{tab:symbolic-control}\\
+\toprule Rule and local phase & Transition and guards\\ \midrule
+\endfirsthead
+\toprule Rule and local phase & Transition and guards\\ \midrule
+\endhead
+\texttt{Key\_Reservation\_1}: Ready $\to$ Offer1 &
+Requires the ready payload $\langle\beta,\rho,p\rangle$ at role $p$.
+Draw fresh $x$, retain it in the phase and
+$!\mathsf{Entropy}(s,e,\texttt{generation},x)$, and emit
+$\mathsf{KeyReserved}(s,e,p)$,
+$\mathsf{GenerationSecret}(s,e,x)$ and
+$\mathsf{RootBefore}(s,p,e,\rho,\beta)$.\\[4pt]
+\texttt{Offer\_Signing\_2}: Offer1 $\to$ Offer2 &
+Preserve $\beta,\rho,x$ and save the next phase.
+This symbolic step has no explicit signing-randomness variable.\\[4pt]
+\texttt{Offer\_Commit\_3}: Offer2 $\to$ Offer3 &
+Construct $O$ from $x$ and the current scope using the configured signer,
+retain $x,O$, and output $O$.
+Emit \textsf{OfferCommitted} and the corresponding
+$\mathsf{WireSent}(s,e,p,\texttt{offer},O)$.\\[4pt]
+\path{Response_Reservation_4}: Ready $\to$ Response4 &
+At role $r$, read its local ready payload $\langle\beta,\rho,p\rangle$
+at epoch $n$. Receive an offer with precisely that scope and a public
+key term $\mathit{peer}$. Verify its signature with the pinned key for
+$p$. Draw fresh $y$, retain the complete offer and $y$, and create
+$!\mathsf{Entropy}(s,e,\texttt{encapsulation},y)$.
+Emit \textsf{WireReceived}, $\mathsf{EncapReserved}(s,e,r)$,
+$\mathsf{EncapsulationSecret}(s,e,\mathit{peer},y)$ and
+$\mathsf{RootBefore}(s,r,e,\rho,\beta)$.\\[4pt]
+\texttt{Response\_Compute\_5}: Response4 $\to$ Response5 &
+Construct $C_R,R$ from the saved offer, peer and $y$.
+Replace the phase's encapsulation secret by the response core and
+pending root; emit $\mathsf{ResponseRoot}(s,e,r,\rho,R)$.\\[4pt]
+\texttt{Response\_Commit\_6}: Response5 $\to$ Response6 &
+Construct the confirmation and signature $Y$ with the configured signer,
+save $O,Y,R$, output $Y$, and emit \textsf{ResponseCommitted} and
+the response \textsf{WireSent}.\\[4pt]
+\path{Final_Reservation_7}: Offer3 $\to$ Final7 &
+Receive a response whose scope and offer hash match the saved $O$.
+Verify its signature and confirmation using the decapsulated root.
+Consume $\mathsf{SendPermit}(s,p)$ and read and reproduce the old
+$\mathsf{SendState}$ at counter $u$.
+Save $R,B_F,u$ and the complete response, emit
+$\mathsf{AcceptedRoot}(s,e,p,\rho,R)$ and response
+\textsf{WireReceived}.\\[4pt]
+\texttt{Final\_Commit\_8}: Final7 $\to$ Final8 &
+Require that same old $\mathsf{SendState}$ and counter $u$.
+Sign and output $Z$; replace the sending state by
+$\mathsf{SendState}(s,p,e,R,O,Y,1)$.
+Restore the send permit and create $!\mathsf{ApplicationEpoch}(s,e)$.
+Emit \textsf{FinalCommitted}, \textsf{EpochInstalled} and final
+\textsf{WireSent}. The control state still awaits a receipt.\\[4pt]
+\path{Receipt_Reservation_9}: Response6 $\to$ Receipt9 &
+Receive a final matching the scopes and hashes of the saved $O,Y$.
+Verify its signature and root confirmation.
+Consume $\mathsf{SendPermit}(s,r)$ and read and reproduce its old
+$\mathsf{SendState}$ at counter $v$.
+Save the final and $B_A,v$; emit final \textsf{WireReceived}.\\[4pt]
+\texttt{Receipt\_Commit\_0}: Receipt9 $\to$ Ready &
+Require that old sending state and $v$. Sign and output $W$, set the
+confirmed phase to $(e,\beta',R)$ with next proposer $r$, replace
+the sending state by $\mathsf{SendState}(s,r,e,R,O,Y,1)$,
+restore its send permit and create $!\mathsf{ApplicationEpoch}(s,e)$.
+Emit \textsf{Confirmed}, \textsf{ReadyState},
+\textsf{EpochInstalled} and receipt \textsf{WireSent}.\\[4pt]
+\texttt{Receipt\_Accept\_0}: Final8 $\to$ Ready &
+Receive a receipt matching the saved $O,Y,Z$ and scope.
+Verify its signature and root confirmation, set the confirmed phase to
+$(e,\beta',R)$ with next proposer $r$, and emit
+\textsf{Confirmed}, \textsf{ReadyState} and receipt
+\textsf{WireReceived}. This rule does not replace the sending state
+already installed by \texttt{Final\_Commit\_8}.\\
+\bottomrule
+\end{longtable}
+
+The auxiliary \textsf{ProducedPhaseRoot} events enumerate the old and/or
+pending roots carried by the produced phase. Each produced sending
+state has \textsf{ProducedSendRoot} and \textsf{CounterState} events;
+receipt acceptance does not produce a new sending state.
+These are observation events for the reusable invariants, not additional
+outputs or restrictions.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{0.19\linewidth}Y@{}}
+\toprule
+Saved phase $\phi$ & Exact payload $P_\phi$\\
+\midrule
+$1,2$ & $\langle n,\beta,\rho,x\rangle$\\
+$3$ & $\langle n,\beta,\rho,x,O\rangle$\\
+$4$ & $\langle n,\beta,\rho,O,y\rangle$\\
+$5$ & $\langle n,\beta,\rho,O,C_R,R\rangle$\\
+$6$ & $\langle n,\beta,\rho,O,Y,R\rangle$\\
+$7$ & $\langle n,\beta,\rho,O,Y,R,B_F\rangle$\\
+$8$ & $\langle n,\beta,R,O,Y,Z\rangle$\\
+$9$ & $\langle n,\beta,\rho,R,O,Y,Z,B_A\rangle$\\
+$0$ at either completion &
+$\langle e,\beta',R,O,Y,Z,W\rangle$\\
+\bottomrule
+\end{tabularx}
+\caption{Saved contents used by the \texttt{Snapshot} rule.
+Revision names and the outer record tuple are added separately.
+The old persistent records remain capturable after the live phase changes.}
+\label{tab:symbolic-payloads}
+\end{table}
+
+The recurrence in the ready payload makes the responder of the completed
+epoch the next proposer. It can reserve its next key once it has
+committed the receipt, even if its peer has not received that receipt.
+The peer can later accept it and respond in the next round.
+There is no fixed epoch bound in these rules.
+
+\subsection{Application messages and the exact query}
+\label{app:symbolic-main-query}
+
+The twentieth rule, \texttt{Application\_Message}, requires
+$\mathsf{SendState}(s,q,e,R,O,Y,k)$, its send permit,
+$!\mathsf{ApplicationEpoch}(s,e)$ and the session context.
+It draws a fresh payload $m$ and computes
+\[
+\begin{aligned}
+ t&=h_{\rm s}(\langle\texttt{traffic},s,C,e,q,R,
+              h_{\rm s}(\langle\texttt{traffic-transcript},O,Y\rangle)
+           \rangle),\\
+ K&=h_{\rm s}(\langle\texttt{message-key},t,k\rangle).
+\end{aligned}
+\]
+It records $\mathsf{Message}(s,e,q,K,m)$,
+$\mathsf{TrafficInput}(s,e,q,R,K)$,
+$\mathsf{CounterState}(s,q,e,k+1)$ and
+$\mathsf{ProducedSendRoot}(s,q,e,R)$.
+It replaces the sending state by the same state with counter $k+1$,
+returns the send permit, and outputs
+$\langle s,e,q,k,\mathsf{senc}(m,K)\rangle$.
+This is a per-counter symbolic message-key abstraction: it has no
+receive-chain, skipped-key, ACK or AEAD-integrity transition, and it
+creates no additional \textsf{Stored} record.
+
+The main lemma is named
+\path{multi_epoch_fresh_reservations_recover_symbolic_message_secrecy}.
+After replacing the certificate's pretty-printed logical symbols by
+Tamarin's ASCII syntax and reflowing whitespace, its exact all-traces
+formula is:
+\begingroup\footnotesize
+\begin{verbatim}
+All s sa sb %epoch proposer responder role key payload
+    #setup #c #g #e #m.
+  SessionKeys(s,sa,sb)@setup & Cut(s)@c
+  & KeyReserved(s,%epoch,proposer)@g
+  & EncapReserved(s,%epoch,responder)@e
+  & Message(s,%epoch,role,key,payload)@m
+  & #c < #g & #c < #e
+  & not (Ex #x. IdentityKeyLeak(sa)@x)
+  & not (Ex #x. IdentityKeyLeak(sb)@x)
+  & not (Ex kind #x. EntropyLeak(s,%epoch,kind)@x)
+  & not (Ex captured_role %captured_epoch revision phase
+            #saved #seen.
+      Saved(s,captured_role,%captured_epoch,
+            revision,phase)@saved
+      & Snapshot(s,captured_role,%captured_epoch,
+                 revision)@seen
+      & #c < #saved)
+  ==> not (Ex #x. K(payload)@x)
+\end{verbatim}
+\endgroup
+
+The save event and the snapshot are matched on session, role, epoch and
+revision. The quantified captured epoch can be any epoch of that
+session. The forbidden event is acquisition of a matching record whose
+save is after the cut; the formula does not replace this with a condition
+on the later capture time or the currently confirmed epoch.
+The identity and target-epoch entropy exclusions range over the whole
+trace. They do not exclude other epochs' entropy.
+Capturing a signer file emits \textsf{IdentityKeyLeak} for its actual
+key, so a shared target identity cannot evade this condition by being
+captured through another session.
+The consequent excludes every adversarial knowledge event for the
+selected payload, not only knowledge before a chosen terminal time.
+
+\subsection{What the atomic phases establish}
+\label{app:symbolic-native-boundary}
+
+In \texttt{Key\_Reservation\_1} and
+\texttt{Response\_Reservation\_4}, the fresh secret,
+reservation event, \textsf{Saved} event and persistent
+\textsf{Stored} fact are created by one atomic rewrite. A later phase
+uses the same saved secret. A pause between rewrites can therefore
+leave a capturable reservation while delaying its public flight.
+The ciphertext returned by \texttt{Snapshot} can be captured before
+the wrapping key is disclosed and decrypted after \texttt{Cut}.
+Persistent records preserve the earlier save event when captured again.
+These are the persistence and compromise relationships expressed by the
+checked model.
+
+The native sequence in Appendix~\ref{app:native-protocol} separates a
+random draw, outer sealing, pending-intent retention, image application,
+private computation and output release. A successful durable
+reservation has the stage relationship represented by the atomic rule.
+A native draw followed by failure before authoritative retention has
+no separate symbolic reservation transition in this certificate.
+There is no explicit crash, uncertain-write, reopen, rollback or active
+fork rule; nor does the model serialize aggregate native images.
+Their computational treatment is the case induction in
+Appendix~\ref{app:native-correspondence}, with the original native
+reservation and save times. In particular, the symbolic KEM equation
+uses one ideal secret $y$ as its recovered contribution, and its
+root/confirmation hashes abstract the actual hybrid KEM and HKDF/HMAC
+program. The symbolic certificate is not a mechanical refinement proof
+of those algorithms or their storage code.
+
+The recorded joint replay checked this main lemma and all 24 reusable
+dependencies in one Tamarin process. The inventory contains 40 queries:
+27 verified and 13 incomplete. The incomplete entries are eleven
+multi-round existence queries and the two historical all-trace queries
+\path{epoch_generation_secret_derivation_origin} and
+\path{initial_epoch_counter_is_zero}; neither supplies a reusable premise
+to the main lemma. The replay used Tamarin 1.12.0 and Maude 3.5.1 and
+returned the byte-identical certificate identified in
+Appendix~\ref{app:artifacts}. Appendix~\ref{app:symbolic-query-completion}
+now resolves each of those thirteen declarations by complete witnesses,
+an exact-formula proof transfer or a counterexample. It also states and
+proves the corrected counter-history invariant. The original replay and
+the supplementary completion retain separate execution identities.
+The computational native theorem
+(Theorem~\ref{thm:native-online-message}) uses its native correspondence
+and cryptographic comparisons directly; this symbolic result is
+complementary evidence, not one of its computational premises.

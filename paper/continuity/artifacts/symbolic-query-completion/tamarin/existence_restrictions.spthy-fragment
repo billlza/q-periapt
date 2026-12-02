@@ -1,0 +1,18 @@
+
+restriction Completion_One_Application:
+  "All s e role key payload s2 e2 role2 key2 payload2 #i #j.
+    Message(s,e,role,key,payload)@i
+    & Message(s2,e2,role2,key2,payload2)@j ==> #i = #j"
+
+restriction Completion_Unique_Receive:
+  "All s e role kind wire wire2 #i #j.
+    WireReceived(s,e,role,kind,wire)@i
+    & WireReceived(s,e,role,kind,wire2)@j ==> #i = #j"
+
+restriction Completion_Unique_Send:
+  "All s e role kind wire wire2 #i #j.
+    WireSent(s,e,role,kind,wire)@i
+    & WireSent(s,e,role,kind,wire2)@j ==> #i = #j"
+
+restriction Completion_One_Setup:
+  "All s s2 #i #j. Setup(s)@i & Setup(s2)@j ==> #i = #j"

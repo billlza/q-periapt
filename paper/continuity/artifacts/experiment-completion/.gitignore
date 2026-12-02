@@ -1,0 +1,6 @@
+# Retain native build receipts and all original execution/build logs here.
+!/build/
+!/build/**
+!*.log
+__pycache__/
+*.pyc
