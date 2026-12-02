@@ -1,0 +1,20 @@
+--- a/crates/q-periapt-host-store/src/filesystem/media/commit.rs
++++ b/crates/q-periapt-host-store/src/filesystem/media/commit.rs
+@@ -66,7 +66,16 @@
+ fn full(file: &File, media: &FileSync) -> io::Result<()> {
+     #[cfg(test)]
+     tests::boundary("before-full")?;
+-    media.sync(file)?;
++    if media.matches(file)? {
++        #[cfg(qperiapt_performance_evidence)]
++        crate::filesystem::io_observations::eligible();
++        let result = rustix::fs::fcntl_fullfsync(file);
++        #[cfg(qperiapt_performance_evidence)]
++        crate::filesystem::io_observations::drained();
++        result?;
++    } else {
++        file.sync_all()?;
++    }
+     #[cfg(test)]
+     tests::boundary("after-full")?;
+     Ok(())
