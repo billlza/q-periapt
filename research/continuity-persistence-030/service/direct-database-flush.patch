@@ -1,0 +1,22 @@
+--- a/crates/q-periapt-host-store/src/filesystem/media/commit.rs
++++ b/crates/q-periapt-host-store/src/filesystem/media/commit.rs
+@@ -70,7 +70,18 @@
+         if pending {
+             #[cfg(test)]
+             tests::boundary("before-full").map_err(io_err)?;
+-            self.media.sync(&self.file).map_err(io_err)?;
++            // Complete this database's own descriptor in the kernel. Every caller
++            // waits for its own result, including overlapping transactions.
++            if self.media.matches(&self.file).map_err(io_err)? {
++                #[cfg(qperiapt_performance_evidence)]
++                crate::filesystem::io_observations::eligible();
++                let result = rustix::fs::fcntl_fullfsync(&self.file);
++                #[cfg(qperiapt_performance_evidence)]
++                crate::filesystem::io_observations::drained();
++                result.map_err(io::Error::from).map_err(io_err)?;
++            } else {
++                self.file.sync_all().map_err(io_err)?;
++            }
+             #[cfg(qperiapt_performance_evidence)]
+             crate::filesystem::io_observations::completed();
+             #[cfg(test)]

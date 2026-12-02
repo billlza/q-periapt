@@ -1,0 +1,150 @@
+{
+  "four_pair_witness_confirmations": 192,
+  "four_pair_witness_ms_per_confirmation": {
+    "authenticated_image": 2.8986009635416665,
+    "authorization_and_signatures": 7.238359338541667,
+    "execute": 0.001261,
+    "parse": 0.03422684375,
+    "persistence": 41.91149156770834,
+    "signed_reply": 15.079143427083334
+  },
+  "four_pair_witness_ns": {
+    "authenticated_image": 556531385,
+    "authorization_and_signatures": 1389764993,
+    "execute": 242112,
+    "parse": 6571554,
+    "persistence": 8047006381,
+    "signed_reply": 2895195538
+  },
+  "runs": [
+    {
+      "effects": 24,
+      "elapsed_ns": 2345176333,
+      "eligible": 322,
+      "full": 322,
+      "full_busy_ns": 809406510,
+      "next_other_arrival_within_us": {
+        "100": 0,
+        "1000": 0,
+        "2000": 0,
+        "25": 0,
+        "250": 0,
+        "500": 0
+      },
+      "run": "0-local-1"
+    },
+    {
+      "effects": 96,
+      "elapsed_ns": 6296009125,
+      "eligible": 1288,
+      "full": 1248,
+      "full_busy_ns": 5117358529,
+      "next_other_arrival_within_us": {
+        "100": 143,
+        "1000": 235,
+        "2000": 265,
+        "25": 130,
+        "250": 161,
+        "500": 210
+      },
+      "run": "0-local-4"
+    },
+    {
+      "effects": 24,
+      "elapsed_ns": 4892251041,
+      "eligible": 453,
+      "full": 453,
+      "full_busy_ns": 1075044349,
+      "next_other_arrival_within_us": {
+        "100": 0,
+        "1000": 0,
+        "2000": 0,
+        "25": 0,
+        "250": 0,
+        "500": 0
+      },
+      "run": "0-witness-1"
+    },
+    {
+      "effects": 96,
+      "elapsed_ns": 8606762834,
+      "eligible": 1812,
+      "full": 1798,
+      "full_busy_ns": 5371694785,
+      "next_other_arrival_within_us": {
+        "100": 72,
+        "1000": 126,
+        "2000": 232,
+        "25": 65,
+        "250": 91,
+        "500": 116
+      },
+      "run": "0-witness-4"
+    },
+    {
+      "effects": 24,
+      "elapsed_ns": 2756267500,
+      "eligible": 322,
+      "full": 322,
+      "full_busy_ns": 915932420,
+      "next_other_arrival_within_us": {
+        "100": 0,
+        "1000": 0,
+        "2000": 0,
+        "25": 0,
+        "250": 0,
+        "500": 0
+      },
+      "run": "1-local-1"
+    },
+    {
+      "effects": 96,
+      "elapsed_ns": 6152379458,
+      "eligible": 1288,
+      "full": 1241,
+      "full_busy_ns": 5216906848,
+      "next_other_arrival_within_us": {
+        "100": 179,
+        "1000": 255,
+        "2000": 272,
+        "25": 165,
+        "250": 199,
+        "500": 240
+      },
+      "run": "1-local-4"
+    },
+    {
+      "effects": 24,
+      "elapsed_ns": 4749609208,
+      "eligible": 453,
+      "full": 453,
+      "full_busy_ns": 1331144086,
+      "next_other_arrival_within_us": {
+        "100": 0,
+        "1000": 0,
+        "2000": 0,
+        "25": 0,
+        "250": 0,
+        "500": 0
+      },
+      "run": "1-witness-1"
+    },
+    {
+      "effects": 96,
+      "elapsed_ns": 9786406167,
+      "eligible": 1812,
+      "full": 1789,
+      "full_busy_ns": 5483896162,
+      "next_other_arrival_within_us": {
+        "100": 117,
+        "1000": 168,
+        "2000": 229,
+        "25": 113,
+        "250": 133,
+        "500": 153
+      },
+      "run": "1-witness-4"
+    }
+  ],
+  "verified_effects": 480
+}

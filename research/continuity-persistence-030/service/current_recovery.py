@@ -45,7 +45,11 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
         if ordered_storage or grouped_storage:
             raise ValueError("select one source-qualified storage treatment")
         builds = runpy.run_path(str(HERE / "maintenance/build.py"))
-        installers = {"preenrolled": builds["install_preenrolled"], "terminal-full": builds["install_terminal_full"]}
+        installers = {
+            "preenrolled": builds["install_preenrolled"],
+            "terminal-full": builds["install_terminal_full"],
+            "direct-full": builds["install_direct_full"],
+        }
         treatment_sources = installers[maintenance_treatment](product)
     if ordered_storage or grouped_storage:
         ordered = runpy.run_path(str(HERE / "ordered.py"))
@@ -74,6 +78,15 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
     if baseline["sha"](reference) != expected:
         raise ValueError("released writer changed")
     shutil.copy2(reference, release / "consumer")
+    if maintenance_treatment == "direct-full":
+        with (candidate / "direct-media-tests.log").open("xb") as out:
+            subprocess.run(
+                ["cargo", "+1.98.1", "test", "--locked", "--offline", "-p", "q-periapt-host-store",
+                 "--lib", "filesystem::media::", "--", "--test-threads=1", "--nocapture"],
+                cwd=product, env=os.environ | dict(CARGO_TARGET_DIR=str(cache),
+                    QPERIAPT_REQUIRE_PHYSICAL_MEDIA_PROOF="1"),
+                stdout=out, stderr=subprocess.STDOUT, check=True, timeout=1800,
+            )
     if ordered_storage or grouped_storage:
         shutil.copyfile(HERE / "ordered_cuts.rs", engine / "tests/ordered_cuts.rs")
         check_env = dict(os.environ, CARGO_TARGET_DIR=str(cache), QPC_ORDER_TEST_VOLUME=str(work))
@@ -180,6 +193,17 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
     if treatment_sources:
         result["maintenance_treatment"] = maintenance_treatment
         result["storage_sources"] = treatment_sources
+    if maintenance_treatment == "direct-full":
+        log = (candidate / "direct-media-tests.log").read_text()
+        steps = re.findall(r"\bOWNED_MEDIA_CUT ([a-z-]+) (old|new)\b", log)
+        cuts = dict(steps)
+        if (len(steps) != 5 or set(cuts) != {"before-order", "after-order", "before-full",
+                                               "after-full", "failed-full"}
+                or cuts["before-order"] != "old" or cuts["after-order"] != "old"
+                or cuts["after-full"] != "new"):
+            raise ValueError("incomplete direct full-flush process cuts")
+        result["direct_media_cuts"] = cuts
+        result["direct_media_tests_sha256"] = baseline["sha"](candidate / "direct-media-tests.log")
     if permutation_sources:
         result["maintenance_treatment"] = "current-keccak"
         result["permutation_sources"] = permutation_sources
@@ -216,7 +240,7 @@ if __name__ == "__main__":
     for name in ("work", "released_workload", "cache"):
         p.add_argument(name, type=Path)
     p.add_argument("--revision", help="test a later product commit against the same released workload")
-    p.add_argument("--maintenance-treatment", choices=("preenrolled", "terminal-full"))
+    p.add_argument("--maintenance-treatment", choices=("preenrolled", "terminal-full", "direct-full"))
     p.add_argument("--permutation-archive", type=Path)
     p.add_argument("--ordered-storage", action="store_true", help="test the Apple ordering experiment")
     p.add_argument(

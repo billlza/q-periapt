@@ -1,0 +1,293 @@
+{
+  "cases": [
+    {
+      "effects": 24,
+      "effects_sha256": "c661a3991275c5580f7a9e4e6cc675cdcc7c338b233e99e8560ecec827bbf351",
+      "eligible": 322,
+      "full": 322,
+      "lanes": 1,
+      "other_arrival_within_us": {
+        "100": 0,
+        "1000": 0,
+        "2000": 0,
+        "25": 0,
+        "250": 0,
+        "500": 0
+      },
+      "profile": "local",
+      "pushes": 0,
+      "repeat": 0,
+      "source_sha256": "6cdbc7bb1053c49a0a1b6ca3e804093befd2712ef06c0f581777ee6ef36f687c",
+      "witness_phase_ns": {
+        "read_only": {
+          "requests": 0,
+          "sum_ns": []
+        },
+        "write": {
+          "requests": 0,
+          "sum_ns": []
+        }
+      }
+    },
+    {
+      "effects": 96,
+      "effects_sha256": "4a9f0f6146dc1c1cbf8c1ae12e94c009b304b703ab43b778ac481b5d74d8da76",
+      "eligible": 1812,
+      "full": 1798,
+      "lanes": 4,
+      "other_arrival_within_us": {
+        "100": 72,
+        "1000": 126,
+        "2000": 232,
+        "25": 65,
+        "250": 91,
+        "500": 116
+      },
+      "profile": "witness",
+      "pushes": 186,
+      "repeat": 0,
+      "source_sha256": "3c50fbd78cf10327fd7cb171906c4919cb36510c16d7e38c86c4bbc046250f62",
+      "witness_phase_ns": {
+        "read_only": {
+          "requests": 1568,
+          "sum_ns": [
+            2350899,
+            201321751,
+            503783802,
+            73941,
+            72166,
+            1050658966
+          ]
+        },
+        "write": {
+          "requests": 524,
+          "sum_ns": [
+            811375,
+            67024710,
+            167012862,
+            38255,
+            3952387429,
+            352919365
+          ]
+        }
+      }
+    },
+    {
+      "effects": 24,
+      "effects_sha256": "37674b0e5d87864452ba4f2a2e6c1da0adcdab934e867b5c69ca0c4fb317f808",
+      "eligible": 453,
+      "full": 453,
+      "lanes": 1,
+      "other_arrival_within_us": {
+        "100": 0,
+        "1000": 0,
+        "2000": 0,
+        "25": 0,
+        "250": 0,
+        "500": 0
+      },
+      "profile": "witness",
+      "pushes": 0,
+      "repeat": 0,
+      "source_sha256": "e6c7b973d71cbb2272340b028bab003969a1455e8945cd3157726eafcb7270af",
+      "witness_phase_ns": {
+        "read_only": {
+          "requests": 392,
+          "sum_ns": [
+            753429,
+            15840279,
+            142612213,
+            20629,
+            18289,
+            289015951
+          ]
+        },
+        "write": {
+          "requests": 131,
+          "sum_ns": [
+            263461,
+            5397708,
+            48134668,
+            12961,
+            430079408,
+            112417716
+          ]
+        }
+      }
+    },
+    {
+      "effects": 96,
+      "effects_sha256": "138ec5edb1ed2d0f357a65fafe49ca27dc6878783f47cf3c5a197ff0b22449f9",
+      "eligible": 1288,
+      "full": 1248,
+      "lanes": 4,
+      "other_arrival_within_us": {
+        "100": 143,
+        "1000": 235,
+        "2000": 265,
+        "25": 130,
+        "250": 161,
+        "500": 210
+      },
+      "profile": "local",
+      "pushes": 349,
+      "repeat": 0,
+      "source_sha256": "68331ea96d4af5631ff59d7cbaeab374a47d3c5cc8c250f95444332fe725bcc7",
+      "witness_phase_ns": {
+        "read_only": {
+          "requests": 0,
+          "sum_ns": []
+        },
+        "write": {
+          "requests": 0,
+          "sum_ns": []
+        }
+      }
+    },
+    {
+      "effects": 96,
+      "effects_sha256": "9303183bb2500c7620bf99e981f76df828b69e7d5357574b9a72636752c53ecd",
+      "eligible": 1288,
+      "full": 1241,
+      "lanes": 4,
+      "other_arrival_within_us": {
+        "100": 179,
+        "1000": 255,
+        "2000": 272,
+        "25": 165,
+        "250": 199,
+        "500": 240
+      },
+      "profile": "local",
+      "pushes": 384,
+      "repeat": 1,
+      "source_sha256": "f490588337768de04ef7a1e69f092af885a5815b46dc4a278e555af945c5f414",
+      "witness_phase_ns": {
+        "read_only": {
+          "requests": 0,
+          "sum_ns": []
+        },
+        "write": {
+          "requests": 0,
+          "sum_ns": []
+        }
+      }
+    },
+    {
+      "effects": 24,
+      "effects_sha256": "85446611535758aa436d2ea4dbba741953e734e1477fe756c488a301a02b5c62",
+      "eligible": 453,
+      "full": 453,
+      "lanes": 1,
+      "other_arrival_within_us": {
+        "100": 0,
+        "1000": 0,
+        "2000": 0,
+        "25": 0,
+        "250": 0,
+        "500": 0
+      },
+      "profile": "witness",
+      "pushes": 0,
+      "repeat": 1,
+      "source_sha256": "241a88209179b11eb2f3e1f391315e020ad90f82cd98db9bcfcc87db0b39525d",
+      "witness_phase_ns": {
+        "read_only": {
+          "requests": 392,
+          "sum_ns": [
+            708117,
+            15882006,
+            146222379,
+            17751,
+            16660,
+            291688970
+          ]
+        },
+        "write": {
+          "requests": 131,
+          "sum_ns": [
+            242415,
+            5281666,
+            47936500,
+            9077,
+            534999547,
+            105085962
+          ]
+        }
+      }
+    },
+    {
+      "effects": 96,
+      "effects_sha256": "cdc8f9edb23768a05babd9a5d847063a8ed3c98cae60eb880799e8b0c9ee5be2",
+      "eligible": 1812,
+      "full": 1789,
+      "lanes": 4,
+      "other_arrival_within_us": {
+        "100": 117,
+        "1000": 168,
+        "2000": 229,
+        "25": 113,
+        "250": 133,
+        "500": 153
+      },
+      "profile": "witness",
+      "pushes": 217,
+      "repeat": 1,
+      "source_sha256": "a6667471ef807cdb6f1de7a2ad155412b39b5535a445ec4e6ca2334f4ffd6951",
+      "witness_phase_ns": {
+        "read_only": {
+          "requests": 1568,
+          "sum_ns": [
+            2562700,
+            217744972,
+            542503745,
+            79910,
+            75745,
+            1104463880
+          ]
+        },
+        "write": {
+          "requests": 524,
+          "sum_ns": [
+            846580,
+            70439952,
+            176464584,
+            50006,
+            4094471041,
+            387153327
+          ]
+        }
+      }
+    },
+    {
+      "effects": 24,
+      "effects_sha256": "076d98dc9e135081876c43eead2c593fd2019bdb235194cf933a717e41e98ab0",
+      "eligible": 322,
+      "full": 322,
+      "lanes": 1,
+      "other_arrival_within_us": {
+        "100": 0,
+        "1000": 0,
+        "2000": 0,
+        "25": 0,
+        "250": 0,
+        "500": 0
+      },
+      "profile": "local",
+      "pushes": 0,
+      "repeat": 1,
+      "source_sha256": "52730c21817c7dddb28d931fffb00ab0a92b22e558382bcd5cefbbb202b171c7",
+      "witness_phase_ns": {
+        "read_only": {
+          "requests": 0,
+          "sum_ns": []
+        },
+        "write": {
+          "requests": 0,
+          "sum_ns": []
+        }
+      }
+    }
+  ],
+  "purpose": "diagnostic_only"
+}

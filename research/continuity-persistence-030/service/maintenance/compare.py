@@ -82,16 +82,18 @@ def pin(args):
                 "maintenance": BUILD["BASE_STORAGE"],
                 "preenrolled": BUILD["RESEARCH_STORAGE"],
                 "terminal-full": BUILD["BASE_STORAGE"],
+                "direct-full": BUILD["BASE_STORAGE"],
                 "current-keccak": BUILD["BASE_STORAGE"],
             }
             require(
                 identity["scheduler"] == source_pin[identity["treatment"]],
                 "unregistered storage source",
             )
+            completion = {"terminal-full": "terminal", "direct-full": "direct"}.get(
+                identity["treatment"]
+            )
             expected_files = (
-                load(HERE / "terminal-inputs.json")["terminal"]
-                if identity["treatment"] == "terminal-full"
-                else None
+                load(HERE / (completion + "-inputs.json"))[completion] if completion else None
             )
             require(
                 identity.get("file_completion_sources") == expected_files,

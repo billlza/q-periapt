@@ -166,18 +166,26 @@ def installed_source(args, product):
     return pins
 
 
-def install_terminal_full(product):
-    inputs = info(HERE / "terminal-inputs.json")
-    patch = SERVICE / "terminal-full.patch"
-    require(sha(patch) == inputs["patch"], "terminal flush treatment changed")
+def install_file_completion(product, name, filename):
+    inputs = info(HERE / (name + "-inputs.json"))
+    patch = SERVICE / filename
+    require(sha(patch) == inputs["patch"], "file completion treatment changed")
     for path, expected in inputs["base"].items():
         require(
             sha(product / path) == expected, "unexpected maintenance source " + path
         )
     subprocess.run(["patch", "-f", "-p1", "-i", str(patch)], cwd=product, check=True)
     actual = {path: sha(product / path) for path in inputs["base"]}
-    require(actual == inputs["terminal"], "terminal flush inputs differ")
+    require(actual == inputs[name], "file completion inputs differ")
     return actual
+
+
+def install_terminal_full(product):
+    return install_file_completion(product, "terminal", "terminal-full.patch")
+
+
+def install_direct_full(product):
+    return install_file_completion(product, "direct", "direct-database-flush.patch")
 
 
 def install_preenrolled(product):
@@ -218,7 +226,14 @@ def run(args):
         install_preenrolled(product)
     expected_storage = RESEARCH_STORAGE if args.preenrolled else BASE_STORAGE
     require(sha(product / STORAGE) == expected_storage, "wrong compiled scheduler")
-    terminal_sources = install_terminal_full(product) if args.terminal_full else None
+    treatment = "preenrolled" if args.preenrolled else "maintenance"
+    completion_sources = None
+    if args.terminal_full:
+        treatment = "terminal-full"
+        completion_sources = install_terminal_full(product)
+    if getattr(args, "direct_full", False):
+        treatment = "direct-full"
+        completion_sources = install_direct_full(product)
     lock = product / "research/continuity-identity-candidate/Cargo.lock"
     permutation = None
     permutation_sources = None
@@ -327,11 +342,7 @@ def run(args):
                 "workload_sources": sha(HERE / "observer-inputs.json"),
                 "scheduler": sha(product / STORAGE),
                 "sink": "files",
-                "treatment": "current-keccak"
-                if permutation
-                else "terminal-full"
-                if terminal_sources
-                else ("preenrolled" if args.preenrolled else "maintenance"),
+                "treatment": "current-keccak" if permutation else treatment,
                 **(
                     {
                         "permutation_sources": permutation_sources,
@@ -341,8 +352,8 @@ def run(args):
                     else {}
                 ),
                 **(
-                    {"file_completion_sources": terminal_sources}
-                    if terminal_sources
+                    {"file_completion_sources": completion_sources}
+                    if completion_sources
                     else {}
                 ),
             },
@@ -361,6 +372,7 @@ if __name__ == "__main__":
     treatment = parser.add_mutually_exclusive_group()
     treatment.add_argument("--preenrolled", action="store_true")
     treatment.add_argument("--terminal-full", action="store_true")
+    treatment.add_argument("--direct-full", action="store_true")
     treatment.add_argument("--permutation-archive", type=Path)
     parser.add_argument("--control-lock", type=Path)
     args = parser.parse_args()
