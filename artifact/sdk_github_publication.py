@@ -94,6 +94,8 @@ def read_committed_admission(expected_sha256: str, *, repository_root: Path | No
                      "committed release manifest")
     manifest.require(type(selected) is dict and selected.get("source") == source
                      and selected.get("stage") == "release", "committed package manifest source or stage differs")
+    manifest.require(selected.get("product_version") == admission["product_version"],
+                     "committed package manifest version differs from admission")
     for role, ref in admission["qualifications"].items():
         record = contract.parse_qualification(_json(_committed_reference(
             root, commit, ref, maximum=manifest.MAX_ASSESSMENT), role), role=role, source=source)

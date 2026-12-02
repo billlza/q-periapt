@@ -195,26 +195,29 @@ class ContinuityReleaseManifestTests(unittest.TestCase):
         arguments.update(overrides)
         return manifest.verify_manifest(self.root, "MANIFEST.json", **arguments)
 
-    def release_fixture(self):
+    def release_fixture(self, version=manifest.HISTORICAL_VERSION):
         """Construct a complete synthetic identity graph, never product proof."""
+        self.document["product_version"] = self.lock["product_version"] = version
+        self.sdk_abi["package"]["semver"] = version
+        self.interfaces["sdk_c"].update(package_version=version, contract=self.json_file("abi/sdk.json", self.sdk_abi))
         self.document["stage"] = self.lock["stage"] = "release"
         self.lock["frozen_product_contract"] = True
         self.budgets["frozen_product_contract"] = True
         self.lock["normative_files"]["budgets"] = self.json_file("spec/budgets.json", self.budgets)
         self.lock["compiled_descriptor"] = self.json_file("compiled/descriptor.json", self.budgets)
-        self.owner_abi.update(package_version="0.2.0", frozen_product_contract=True)
-        self.interfaces["continuity_c"].update(package_version="0.2.0", contract=self.json_file("abi/owner.json", self.owner_abi))
-        packages = [self.cargo(name, "sdk", name, "0.2.0") for name in manifest.COHORT]
+        self.owner_abi.update(package_version=version, frozen_product_contract=True)
+        self.interfaces["continuity_c"].update(package_version=version, contract=self.json_file("abi/owner.json", self.owner_abi))
+        packages = [self.cargo(name, "sdk", name, version) for name in manifest.COHORT]
         sdk = next(row for row in packages if row["name"] == "q-periapt-sdk")
-        engine = self.cargo("engine", "engine", "q-periapt-continuity", "0.2.0", dependencies=[sdk])
+        engine = self.cargo("engine", "engine", "q-periapt-continuity", version, dependencies=[sdk])
         packages.append(engine)
         for role in ("native", "swift", "kotlin", "android", "browser", "service"):
-            row = {"id": role, "role": role, "name": "q-periapt-" + role, "version": "0.2.0",
+            row = {"id": role, "role": role, "name": "q-periapt-" + role, "version": version,
                    "format": "npm" if role == "browser" else "distribution", "metadata": None,
                    "workspace": None, "dependencies": ["engine"], "interfaces": ["continuity_c"] if role == "native" else [],
                    "artifacts": [], "assessments": []}
             if role == "browser":
-                bridge = self.cargo("browser-bridge", "browser", "q-periapt-sdk-wasm", "0.2.0", dependencies=[engine])
+                bridge = self.cargo("browser-bridge", "browser", "q-periapt-sdk-wasm", version, dependencies=[engine])
                 packages.append(bridge)
                 row["name"] = bridge["name"]
                 row["dependencies"] = [bridge["id"]]

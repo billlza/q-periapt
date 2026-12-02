@@ -28,7 +28,7 @@ class SdkGitHubPublicationTests(unittest.TestCase):
         self.fixture.setUp()
         self.addCleanup(self.fixture.doCleanups)
         f = self.fixture
-        f.release_fixture()
+        f.release_fixture(version="0.2.1")
         self.root = f.root
         self.scratch = tempfile.TemporaryDirectory()
         self.addCleanup(self.scratch.cleanup)
@@ -146,6 +146,15 @@ class SdkGitHubPublicationTests(unittest.TestCase):
                     self.assertEqual(leaf.stat().st_mode & 0o777, 0o600)
             legacy = transaction.expected_state_root()
             self.assertEqual({p.name for p in legacy.iterdir()}, {transaction.LOCK_LEAF})
+
+    def test_committed_manifest_must_select_the_admitted_product_version(self):
+        document = dict(self.fixture.document, product_version="0.2.0")
+        admission = dict(self.admission, manifest=self.fixture.json_file(contract.MANIFEST_PATH, document))
+        changed = self.fixture.json_file(contract.ADMISSION_PATH, admission)
+        self.git("add", contract.EVIDENCE_PREFIX)
+        self.git("commit", "--amend", "--no-edit", "-q")
+        with self.assertRaisesRegex(ValueError, "version"):
+            sdk.read_committed_admission(changed["sha256"], repository_root=self.root)
 
     def test_source_or_checkout_mutation_prevents_preparation(self):
         (self.root / "Cargo.toml").write_text("unreviewed change\n")

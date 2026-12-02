@@ -161,7 +161,7 @@ def verify_admission_inputs(root: Path, admission: dict) -> dict:
     selected = d["manifest"]
     result = manifest.verify_manifest(root, selected["path"], expected_sha256=selected["sha256"],
                                       source_commit=d["source"]["commit"],
-                                      source_tree=d["source"]["tree"], stage="release")
+                                      source_tree=d["source"]["tree"], stage="release", version=d["product_version"])
     selected_manifest = inputs.json(selected, maximum=manifest.MAX_MANIFEST)
     public_files = {manifest.canonical_digest(row["file"])
                     for rows in d["assets"].values() for row in rows}
