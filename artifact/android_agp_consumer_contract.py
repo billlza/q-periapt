@@ -149,29 +149,29 @@ class ProfileSpec:
 
     @property
     def agp_version(self) -> str:
-        return SDK_AGP_VERSION if self.aar_profile == "sdk-020" else AGP_VERSION
+        return SDK_AGP_VERSION if self.aar_profile == "sdk-021" else AGP_VERSION
 
     @property
     def gradle_version(self) -> str:
-        return SDK_GRADLE_VERSION if self.aar_profile == "sdk-020" else GRADLE_VERSION
+        return SDK_GRADLE_VERSION if self.aar_profile == "sdk-021" else GRADLE_VERSION
 
     @property
     def proof_kind(self) -> str:
-        return SDK_PROOF_KIND if self.aar_profile == "sdk-020" else PROOF_KIND
+        return SDK_PROOF_KIND if self.aar_profile == "sdk-021" else PROOF_KIND
 
     @property
     def build_kind(self) -> str:
-        return SDK_BUILD_KIND if self.aar_profile == "sdk-020" else BUILD_KIND
+        return SDK_BUILD_KIND if self.aar_profile == "sdk-021" else BUILD_KIND
 
 
 PROFILE_SPECS = {
     "agp_full_release": ProfileSpec("legacy", "0.1.5", "Full", "full",
         "QPeriaptSmokeWorkload.java", ("signed-policy-vectors.json",)),
     "agp_minimal_release": ProfileSpec("legacy", "0.1.5", "Minimal", "minimal", None, ()),
-    "agp_sdk_full_release": ProfileSpec("sdk-020", "0.2.0", "Full", "sdk",
+    "agp_sdk_full_release": ProfileSpec("sdk-021", "0.2.1", "Full", "sdk",
         "QPeriaptSDKWorkload.java", ("signed-policy-vectors.json",
             "sdk-policy-revocation-vectors.json", "sdk-policy-update-vectors.json")),
-    "agp_sdk_minimal_release": ProfileSpec("sdk-020", "0.2.0", "Minimal", "sdk-minimal", None, ()),
+    "agp_sdk_minimal_release": ProfileSpec("sdk-021", "0.2.1", "Minimal", "sdk-minimal", None, ()),
 }
 
 

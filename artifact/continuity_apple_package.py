@@ -31,7 +31,7 @@ SLICES = {
     "simulator": ("aarch64-apple-ios-sim", "x86_64-apple-ios"),
 }
 NAME = "QPeriaptContinuity"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 PACKAGING_REVISION = 1
 ARCHIVE = f"{NAME}-Apple-{VERSION}-r{PACKAGING_REVISION}.zip"
 LIBRARY = "libq_periapt_continuity_c_consumer.a"
@@ -171,9 +171,9 @@ def verify_package(root: Path, expected: dict, slices: dict, header: bytes) -> N
         licenses.verify(root / "LICENSES" / target, expected_target=target, root_package=c.NAME)
 
 
-def write_contents(root: Path) -> dict:
+def write_contents(root: Path, *, version: str = VERSION) -> dict:
     contents = {"schema_version": 1, "kind": "qperiapt.continuity_apple_contents",
-                "name": NAME, "version": VERSION, "abi": "qpc-owner/1",
+                "name": NAME, "version": version, "abi": "qpc-owner/1",
                 "targets": list(TARGETS), "files": file_hashes(root)}
     write(root / CONTENTS, (json.dumps(contents, indent=2, sort_keys=True) + "\n").encode())
     return contents

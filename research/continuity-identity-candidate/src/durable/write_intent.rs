@@ -575,12 +575,31 @@ fn apply(
     pending: &PendingWrite,
     client: Option<&crate::AnchorClient>,
 ) -> Result<(), DurableError> {
-    // Ordinary recovery cannot commit a credential or independent-policy
-    // transition without its exact witness head-and-authority transaction.
+    let tx = transaction(db)?;
+    if !stage_apply(&tx, key, pending, client)? {
+        return Ok(());
+    }
+    #[cfg(all(test, unix))]
+    if client.is_some_and(crate::AnchorClient::is_transferred) {
+        witness_handoff::test_boundary("ordinary-apply", false);
+    }
+    tx.commit().map_err(DurableError::CommitUncertain)?;
+    #[cfg(all(test, unix))]
+    if client.is_some_and(crate::AnchorClient::is_transferred) {
+        witness_handoff::test_boundary("ordinary-apply", true);
+    }
+    Ok(())
+}
+
+fn stage_apply(
+    tx: &redb::WriteTransaction,
+    key: &JournalKey,
+    pending: &PendingWrite,
+    client: Option<&crate::AnchorClient>,
+) -> Result<bool, DurableError> {
     if pending.binding.is_some() {
         return Err(DurableError::Suspended);
     }
-    let tx = transaction(db)?;
     {
         let mut table = tx.open_table(TABLE).map_err(storage)?;
         let guard = witness_handoff::Guard::read(&table, key, client)?;
@@ -598,7 +617,7 @@ fn apply(
             None if current_digest == pending.next_digest
                 && table.len().map_err(storage)? == 1 + guard.rows() =>
             {
-                return Ok(()); // Exact state already committed; no second advance.
+                return Ok(false); // Exact state already committed; no second advance.
             }
             Some(saved)
                 if saved.value() == pending.wire
@@ -618,16 +637,7 @@ fn apply(
         table.remove("pending").map_err(storage)?;
         guard.update(&mut table, key)?;
     }
-    #[cfg(all(test, unix))]
-    if client.is_some_and(crate::AnchorClient::is_transferred) {
-        witness_handoff::test_boundary("ordinary-apply", false);
-    }
-    tx.commit().map_err(DurableError::CommitUncertain)?;
-    #[cfg(all(test, unix))]
-    if client.is_some_and(crate::AnchorClient::is_transferred) {
-        witness_handoff::test_boundary("ordinary-apply", true);
-    }
-    Ok(())
+    Ok(true)
 }
 
 #[cfg_attr(
@@ -635,15 +645,50 @@ fn apply(
     maybe_async::must_be_sync
 )]
 pub(super) async fn commit(
-    active: &mut Active,
+    owner: &mut Option<Active>,
     image: &Image,
     target: &[u8],
 ) -> Result<(), DurableError> {
-    let pending = PendingWrite::new(active, image, target)?;
-    reserve(active, &pending)?;
+    let mut active = owner.take().ok_or(DurableError::Closed)?;
+    let pending = PendingWrite::new(&active, image, target)?;
+    let client = active.anchor.as_ref().map(|a| &a.client);
+    active.db = active.db.write(|tx| {
+        stage_reserve(
+            tx,
+            &active.key,
+            pending.expected_digest,
+            &pending.wire,
+            witness_handoff::Selection::Client(client),
+        )?;
+        #[cfg(all(test, unix))]
+        if client.is_some_and(crate::AnchorClient::is_transferred) {
+            witness_handoff::test_boundary("ordinary-reserve", false);
+        }
+        Ok::<_, DurableError>(true)
+    })?;
     #[cfg(all(test, unix))]
-    tests::after_intent(&pending, image);
-    reconcile(active, &pending).await
+    {
+        if client.is_some_and(crate::AnchorClient::is_transferred) {
+            witness_handoff::test_boundary("ordinary-reserve", true);
+        }
+        tests::after_intent(&pending, image);
+    }
+    advance_pending(&mut active, &pending).await?;
+    let client = active.anchor.as_ref().map(|a| &a.client);
+    active.db = active.db.write(|tx| {
+        let changed = stage_apply(tx, &active.key, &pending, client)?;
+        #[cfg(all(test, unix))]
+        if changed && client.is_some_and(crate::AnchorClient::is_transferred) {
+            witness_handoff::test_boundary("ordinary-apply", false);
+        }
+        Ok::<_, DurableError>(changed)
+    })?;
+    #[cfg(all(test, unix))]
+    if client.is_some_and(crate::AnchorClient::is_transferred) {
+        witness_handoff::test_boundary("ordinary-apply", true);
+    }
+    *owner = Some(active);
+    Ok(())
 }
 
 #[cfg_attr(
@@ -654,6 +699,15 @@ pub(super) async fn reconcile(
     active: &mut Active,
     pending: &PendingWrite,
 ) -> Result<(), DurableError> {
+    advance_pending(active, pending).await?;
+    apply(&active.db, &active.key, pending, active.anchor_client())
+}
+
+#[cfg_attr(
+    not(all(target_arch = "wasm32", target_os = "unknown")),
+    maybe_async::must_be_sync
+)]
+async fn advance_pending(active: &mut Active, pending: &PendingWrite) -> Result<(), DurableError> {
     if pending.binding.is_some() {
         return Err(DurableError::Suspended);
     }
@@ -667,7 +721,7 @@ pub(super) async fn reconcile(
             pending.next_digest,
         )
         .await?;
-    apply(&active.db, &active.key, pending, active.anchor_client())
+    Ok(())
 }
 
 pub(super) fn reserve_credential_renewal(
@@ -1028,14 +1082,13 @@ fn reserve_bytes(
         witness_handoff::Selection::Client(client),
     )
 }
-fn reserve_bytes_selected(
-    db: &Database,
+fn stage_reserve(
+    tx: &redb::WriteTransaction,
     key: &JournalKey,
     expected_digest: [u8; 32],
     wire: &[u8],
     selection: witness_handoff::Selection<'_>,
 ) -> Result<(), DurableError> {
-    let tx = transaction(db)?;
     {
         let mut table = tx.open_table(TABLE).map_err(storage)?;
         let guard = witness_handoff::Guard::read_selected(&table, key, selection)?;
@@ -1055,6 +1108,17 @@ fn reserve_bytes_selected(
         table.insert("pending", wire).map_err(storage)?;
         guard.update(&mut table, key)?;
     }
+    Ok(())
+}
+fn reserve_bytes_selected(
+    db: &Database,
+    key: &JournalKey,
+    expected_digest: [u8; 32],
+    wire: &[u8],
+    selection: witness_handoff::Selection<'_>,
+) -> Result<(), DurableError> {
+    let tx = transaction(db)?;
+    stage_reserve(&tx, key, expected_digest, wire, selection)?;
     #[cfg(all(test, unix))]
     if matches!(selection, witness_handoff::Selection::Client(Some(c)) if c.is_transferred()) {
         witness_handoff::test_boundary("ordinary-reserve", false);

@@ -13,12 +13,13 @@ cd "$ROOT" || exit 2
 . "$ROOT/artifact/python-env.sh"
 
 if [ "$#" -gt 0 ]; then
-	if [ "$#" -ge 2 ] && [ "$1" = "--profile" ] && [ "$2" = "sdk-020" ]; then
+	if [ "$#" -ge 2 ] && [ "$1" = "--profile" ] && { [ "$2" = "sdk-020" ] || [ "$2" = "sdk-021" ]; }; then
+		expected_profile=$2
 		shift 2
-		python3 "$ROOT/artifact/rust_sdk_profile.py" "$@"
+		python3 "$ROOT/artifact/rust_sdk_profile.py" --expected-profile "$expected_profile" "$@"
 		exit $?
 	fi
-	printf 'error: supported explicit Rust package profile is --profile sdk-020 --output DIR\n' >&2
+	printf 'error: select the matching SDK source profile using --profile sdk-020 or sdk-021 --output DIR\n' >&2
 	exit 2
 fi
 

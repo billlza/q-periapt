@@ -539,7 +539,7 @@ impl DeviceJournal {
         admission: AccountAuthorityOpen,
     ) -> Result<Self, DurableError> {
         let db = crate::storage::Storage::native()?
-            .open_database(path)
+            .open_journal_database(path)
             .await?;
         Self::open_anchored_database_admitted(
             db,
@@ -557,7 +557,7 @@ impl DeviceJournal {
     // Keep the seam private: arbitrary public StorageBackend injection would
     // bypass the platform's durability and exclusive-owner requirements.
     pub(crate) async fn open_anchored_database_admitted(
-        db: Database,
+        db: impl Into<OwnedDatabase>,
         key: JournalKey,
         device: &VerifiedDevice,
         policy: &crate::HistoricalSessionPolicy,
@@ -565,6 +565,7 @@ impl DeviceJournal {
         client: AnchorClient,
         admission: AccountAuthorityOpen,
     ) -> Result<Self, DurableError> {
+        let db = db.into();
         let owner = bootstrap::storage_owner(device);
         let (image, pending) =
             write_intent::load_snapshot_with_client(&db, &key, owner, Some(&client))?;

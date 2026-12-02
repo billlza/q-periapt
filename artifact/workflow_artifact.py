@@ -132,16 +132,16 @@ ANDROID_AAR_PROFILE = ProfileSpec(
 )
 
 ANDROID_SDK_AAR_PROFILE = ProfileSpec(
-    name="android-sdk-020-aar",
+    name="android-sdk-021-aar",
     destination=pathlib.PurePosixPath(
-        "target/qperiapt-android-aar/q-periapt-android-0.2.0"
+        "target/qperiapt-android-aar/q-periapt-android-0.2.1"
     ),
     nested_raw_containers=False,
     containers=(
         ContainerSpec(
-            artifact_name="abi2-android-sdk-020-aar",
+            artifact_name="abi2-android-sdk-021-aar",
             members=(
-                MemberSpec("q-periapt-android-0.2.0.aar", "q-periapt-android-0.2.0.aar", _MAX_PAYLOAD_BYTES),
+                MemberSpec("q-periapt-android-0.2.1.aar", "q-periapt-android-0.2.1.aar", _MAX_PAYLOAD_BYTES),
                 MemberSpec("MANIFEST.json", "MANIFEST.json", _MAX_METADATA_BYTES),
                 MemberSpec("SHA256SUMS", "SHA256SUMS", _MAX_CHECKSUM_BYTES),
             ),
@@ -198,11 +198,11 @@ PLATFORM_CANDIDATE_PROFILE = ProfileSpec(
 
 ANDROID_SDK_RUNTIME_REPLAY_PROFILES = {
     runtime_profile: ProfileSpec(
-        name=f"android-sdk-020-runtime-{runtime_profile}",
+        name=f"android-sdk-021-runtime-{runtime_profile}",
         destination=pathlib.PurePosixPath(f"target/android-sdk-runtime-intake-{runtime_profile}"),
         nested_raw_containers=False,
         containers=(ContainerSpec(
-            artifact_name=f"abi2-android-sdk-020-export-{runtime_profile}-x86_64",
+            artifact_name=f"abi2-android-sdk-021-export-{runtime_profile}-x86_64",
             members=tuple(MemberSpec(
                 leaf, leaf,
                 _MAX_PAYLOAD_BYTES if relative.endswith((".apk", ".aar"))

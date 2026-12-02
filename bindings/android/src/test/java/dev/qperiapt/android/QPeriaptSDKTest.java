@@ -49,6 +49,19 @@ public final class QPeriaptSDKTest {
     private static void require(boolean value, String message) {
         if (!value) throw new AssertionError(message);
     }
+    private static byte[] retainedInput(Future<?> task) throws ReflectiveOperationException {
+        java.lang.reflect.Field field = QPeriaptSDK.OwnedTask.class.getDeclaredField("input");
+        field.setAccessible(true);
+        return (byte[]) field.get(task);
+    }
+
+    private static void cancelWithoutDispatch(Future<?> task) throws ReflectiveOperationException {
+        byte[] snapshot = retainedInput(task);
+        require(snapshot != null && snapshot.length == 65536 && snapshot[0] == 42, "missing input snapshot");
+        require(task.cancel(false), "queued context cancellation was refused");
+        require(Arrays.equals(snapshot, new byte[snapshot.length]), "undispatched input still contains context");
+        require(retainedInput(task) == null, "cancelled future retained its input allocation");
+    }
     private static void denied(int expected, Runnable call) {
         try {
             call.run();
@@ -259,12 +272,14 @@ public final class QPeriaptSDKTest {
                 task.run(); // FutureTask permits a second run; it must not wipe the first worker's input.
                 require(Arrays.equals(input, new byte[]{1, 2, 3}), "concurrent duplicate run erased live input");
                 require(task.cancel(true), "cancel accepted");
+                require(Arrays.equals(input, new byte[]{1, 2, 3}), "cancel erased a running worker's input");
                 denied(-10, runtime::generateKey);
                 try { task.get(); throw new AssertionError("cancelled result escaped"); }
                 catch (CancellationException expected) { require(task.isCancelled(), "cancel state"); }
             } finally { release.countDown(); }
             require(finished.await(10, TimeUnit.SECONDS), "cancel cleanup timeout");
             require(Arrays.equals(input, new byte[3]), "worker input not cleared after completion");
+            require(retainedInput(task) == null, "finished worker retained input allocation");
             runtime.generateKey().close();
         }
     }
@@ -277,15 +292,46 @@ public final class QPeriaptSDKTest {
             require(cancelled.cancel(false), "queued cancellation");
             queue.getAndSet(null).run();
             try (QPeriaptSDK.Key key = runtime.generateKey()) {
+                byte[] large = new byte[65536];
+                Arrays.fill(large, (byte)42);
+                try (QPeriaptSDK.Encapsulation enc = runtime.encapsulate(key.publicKey(), large)) {
+                    cancelWithoutDispatch(runtime.encapsulateAsync(executor, key.publicKey(), large));
+                    queue.set(null);
+                    cancelWithoutDispatch(key.decapsulateAsync(executor, enc.ciphertext(), large));
+                    queue.set(null);
+                    require(large[0] == 42, "caller-owned context was erased");
+                }
+                AtomicReference<Future<?>> rejected = new AtomicReference<>();
+                try {
+                    runtime.encapsulateAsync(task -> {
+                        rejected.set((Future<?>)task);
+                        throw new java.util.concurrent.RejectedExecutionException();
+                    }, key.publicKey(), large);
+                    throw new AssertionError("executor rejection lost");
+                } catch (java.util.concurrent.RejectedExecutionException expected) {
+                    require(retainedInput(rejected.get()) == null, "rejected executor retained snapshot");
+                }
                 byte[] context = {1, 2, 3};
                 Future<QPeriaptSDK.Encapsulation> result = runtime.encapsulateAsync(executor, key.publicKey(), context);
                 Arrays.fill(context, (byte)9);
                 queue.getAndSet(null).run();
+                require(retainedInput(result) == null, "completed future retained input allocation");
                 try (QPeriaptSDK.Encapsulation enc = result.get(10, TimeUnit.SECONDS);
                         QPeriaptSDK.Secret dec = key.decapsulate(enc.ciphertext(), new byte[]{1, 2, 3})) {
                     sameSecret(enc.secret(), dec, true);
                 }
             }
+        }
+    }
+
+    /** Run the same JNI-backed task ownership cases from a host or device consumer. */
+    public static void verifyAsyncLifecycle(String signedPolicyJson) throws Exception {
+        QPeriaptSDKTest test = new QPeriaptSDKTest(signedPolicyJson);
+        ExecutorService pool = Executors.newSingleThreadExecutor();
+        try { test.queuedCancellationAndSnapshot(); test.cancellation(pool); }
+        finally {
+            pool.shutdown();
+            require(pool.awaitTermination(10, TimeUnit.SECONDS), "workers did not stop");
         }
     }
 
