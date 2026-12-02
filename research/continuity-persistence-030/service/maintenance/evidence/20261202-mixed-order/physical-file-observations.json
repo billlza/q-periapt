@@ -1,0 +1,17 @@
+{
+  "assertions": [
+    "test filesystem::media::commit::tests::only_the_old_snapshot_is_available_while_owner_completion_is_pending ... ok",
+    "test filesystem::media::commit::tests::owned_commit_child ... OWNED_MEDIA_CUT before-order old",
+    "test filesystem::media::commit::tests::owned_commit_child ... OWNED_MEDIA_CUT after-order old",
+    "test filesystem::media::commit::tests::owned_commit_child ... OWNED_MEDIA_CUT before-full new",
+    "test filesystem::media::commit::tests::owned_commit_child ... OWNED_MEDIA_CUT after-full new",
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 85 filtered out; finished in 0.31s",
+    "OWNED_MEDIA_CUT failed-full new",
+    "test filesystem::media::drains::file_tests::a_file_order_and_a_durable_peer_survive_one_promoted_media_flush ... ",
+    "test filesystem::media::drains::file_tests::two_files_survive_a_process_exit_after_one_shared_media_drain ... ",
+    "test filesystem::media::drains::tests::a_durable_waiter_promotes_an_ordering_leaders_command ... ok",
+    "test filesystem::media::drains::tests::a_full_after_an_ordering_snapshot_needs_a_later_full_success ... ok",
+    "test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 73 filtered out; finished in 6.80s"
+  ],
+  "original_log_sha256": "3b50342d66c358856ce6a4ed03b76178de1f8573bebc9a4ec22576c934dfd0e7"
+}
