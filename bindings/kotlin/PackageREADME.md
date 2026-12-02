@@ -1,14 +1,14 @@
-# Q-Periapt JVM SDK 0.2.0
+# Q-Periapt JVM SDK 0.2.1
 
-[Download the JVM SDK for GNU/Linux x86_64.](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-jvm-0.2.0-x86_64-unknown-linux-gnu.tar.gz)
+[Download the JVM SDK for GNU/Linux x86_64.](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-jvm-0.2.1-x86_64-unknown-linux-gnu.tar.gz)
 
 ```sh
-curl -fLO https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-jvm-0.2.0-x86_64-unknown-linux-gnu.tar.gz
-tar -xzf q-periapt-jvm-0.2.0-x86_64-unknown-linux-gnu.tar.gz
+curl -fLO https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-jvm-0.2.1-x86_64-unknown-linux-gnu.tar.gz
+tar -xzf q-periapt-jvm-0.2.1-x86_64-unknown-linux-gnu.tar.gz
 ```
 
 The GNU/Linux x86_64 release contains a Maven repository with the fixed coordinate
-`dev.qperiapt:q-periapt-hybrid:0.2.0` and one host-specific C SDK archive.
+`dev.qperiapt:q-periapt-hybrid:0.2.1` and one host-specific C SDK archive.
 It has not been published to Maven Central. ABI major remains **2**; the owner
 extension version is 1. Use a 64-bit **JDK 25** or later. The package producer
 qualifies JDK 25; later JVMs and other operating systems need their own runs.
@@ -28,7 +28,7 @@ repositories {
     }
     mavenCentral()
 }
-dependencies { implementation("dev.qperiapt:q-periapt-hybrid:0.2.0") }
+dependencies { implementation("dev.qperiapt:q-periapt-hybrid:0.2.1") }
 ```
 
 Extract the archive under `native/`, check its `MANIFEST.json` and library hashes
@@ -102,4 +102,4 @@ or create a different recovery request to conceal an unknown outcome.
 The binary and sources JARs contain the project's Apache-2.0 and MIT license
 texts. The native archive includes its own third-party notices and SBOM/CBOM.
 External Kotlin dependencies are resolved separately with their upstream notices.
-The package manifest identifies the build. The [verified release record](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0) identifies the distributed archive.
+The package manifest identifies the build. The [verified release record](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1) identifies the distributed archive.

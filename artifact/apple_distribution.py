@@ -539,10 +539,10 @@ def _openssl_certificate_metadata(certificate: bytes) -> dict[str, str]:
 
 
 def _expected_archive_entries(require_signature: bool, *, profile: str = "legacy") -> frozenset[str]:
-    if profile not in {"legacy", "sdk-020"}:
+    if profile not in {"legacy", "sdk-021"}:
         _fail("unsupported XCFramework profile")
     entries = set(EXPECTED_XCFRAMEWORK_DIRECTORIES | EXPECTED_XCFRAMEWORK_FILES)
-    if profile == "sdk-020":
+    if profile == "sdk-021":
         entries = {name.replace("macos-arm64_x86_64", "macos-arm64") for name in entries}
     if require_signature:
         entries.update(EXPECTED_SIGNATURE_DIRECTORIES)
@@ -554,7 +554,7 @@ def _expected_static_libraries(profile: str) -> frozenset[str]:
     _expected_archive_entries(False, profile=profile)
     return frozenset(
         name.replace("macos-arm64_x86_64", "macos-arm64")
-        if profile == "sdk-020" else name
+        if profile == "sdk-021" else name
         for name in EXPECTED_XCFRAMEWORK_LIBRARIES
     )
 
@@ -1318,9 +1318,9 @@ def build_signing_evidence(
         code_resources, maximum=MAX_TEXT_BYTES, label="XCFramework CodeResources"
     )
     return {
-        "schema_version": 2 if profile == "sdk-020" else 1,
+        "schema_version": 2 if profile == "sdk-021" else 1,
         "kind": "qperiapt.apple_xcframework_signature",
-        **({"profile": profile} if profile == "sdk-020" else {}),
+        **({"profile": profile} if profile == "sdk-021" else {}),
         "signature": signature,
         "certificate": {
             "sha1": certificate_sha1,
@@ -1339,18 +1339,18 @@ def _validate_signing_evidence(
 ) -> None:
     libraries_expected = _expected_static_libraries(profile)
     fields = {"schema_version", "kind", "signature", "certificate", "sealed_resources"}
-    if profile == "sdk-020":
+    if profile == "sdk-021":
         fields.add("profile")
     _require_exact_keys(
         evidence,
         fields,
         "signing evidence",
     )
-    expected_schema = 2 if profile == "sdk-020" else 1
+    expected_schema = 2 if profile == "sdk-021" else 1
     if (type(evidence["schema_version"]) is not int
             or evidence["schema_version"] != expected_schema
             or evidence["kind"] != "qperiapt.apple_xcframework_signature"
-            or (profile == "sdk-020" and evidence["profile"] != profile)):
+            or (profile == "sdk-021" and evidence["profile"] != profile)):
         _fail("signing evidence has the wrong schema or kind")
     signature = evidence["signature"]
     certificate = evidence["certificate"]
@@ -1475,14 +1475,14 @@ def build_static_xcframework_distribution_evidence(
     )
     if code_resources_sha256 != signing_evidence["sealed_resources"]["code_resources_sha256"]:
         _fail("signed ZIP CodeResources hash differs from signing evidence")
-    version = "0.2.0" if profile == "sdk-020" else PRODUCT_VERSION
-    tag = "v0.2.0" if profile == "sdk-020" else RELEASE_TAG
+    version = "0.2.1" if profile == "sdk-021" else PRODUCT_VERSION
+    tag = "v0.2.1" if profile == "sdk-021" else RELEASE_TAG
     url = f"https://github.com/billlza/q-periapt/releases/tag/{tag}"
     return {
-        "schema_version": 4 if profile == "sdk-020" else 3,
+        "schema_version": 4 if profile == "sdk-021" else 3,
         "kind": "qperiapt.apple_static_xcframework_distribution",
         **({"profile": profile, "release_claim_eligible": False,
-            "publication_performed": False} if profile == "sdk-020" else {}),
+            "publication_performed": False} if profile == "sdk-021" else {}),
         "source_commit": source_commit,
         "release_identity": {
             "product_version": version,
@@ -2611,7 +2611,7 @@ def _parser() -> argparse.ArgumentParser:
     validate = subparsers.add_parser("validate-zip")
     validate.add_argument("--artifact", type=pathlib.Path, required=True)
     validate.add_argument("--require-signature", action="store_true")
-    validate.add_argument("--profile", choices=("legacy", "sdk-020"), default="legacy")
+    validate.add_argument("--profile", choices=("legacy", "sdk-021"), default="legacy")
     validate.add_argument("--forbidden-build-prefix", action="append", default=[])
     validate.set_defaults(handler=_command_validate_zip)
 
@@ -2623,7 +2623,7 @@ def _parser() -> argparse.ArgumentParser:
     static_archive.set_defaults(handler=_command_validate_static_archive)
 
     signing = subparsers.add_parser("signing-evidence")
-    signing.add_argument("--profile", choices=("legacy", "sdk-020"), default="legacy")
+    signing.add_argument("--profile", choices=("legacy", "sdk-021"), default="legacy")
     signing.add_argument("--xcframework", type=pathlib.Path, required=True)
     signing.add_argument("--codesign-display", type=pathlib.Path, required=True)
     signing.add_argument("--certificate", type=pathlib.Path, required=True)
@@ -2634,7 +2634,7 @@ def _parser() -> argparse.ArgumentParser:
     signing.set_defaults(handler=_command_signing_evidence)
 
     distribution = subparsers.add_parser("apple-distribution-evidence")
-    distribution.add_argument("--profile", choices=("legacy", "sdk-020"), default="legacy")
+    distribution.add_argument("--profile", choices=("legacy", "sdk-021"), default="legacy")
     distribution.add_argument("--artifact", type=pathlib.Path, required=True)
     distribution.add_argument("--source-commit", required=True)
     distribution.add_argument("--swiftpm-checksum", required=True)

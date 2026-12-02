@@ -181,13 +181,13 @@ class ServicePackageControls(unittest.TestCase):
         result = self.result()
         service.records(self.root, result, "continuity-engine")
         self.file(service.REPORT, service.canonical(result))
-        engine = {"id": "continuity-engine", "role": "engine", "name": "q-periapt-continuity", "version": "0.2.0",
+        engine = {"id": "continuity-engine", "role": "engine", "name": "q-periapt-continuity", "version": "0.2.1",
                   "format": "cargo", "metadata": self.file("engine/Cargo.toml",
-                    b'[package]\nname="q-periapt-continuity"\nversion="0.2.0"\n'),
+                    b'[package]\nname="q-periapt-continuity"\nversion="0.2.1"\n'),
                   "workspace": None, "dependencies": [], "interfaces": [], "artifacts": [], "assessments": []}
         row = json.loads((self.root / service.ROW).read_text())
         inputs = manifest.Inputs(self.root)
-        accepted = manifest._packages([engine, row], inputs, stage="candidate", source=self.source, interfaces={})
+        accepted = manifest._packages([engine, row], inputs, stage="candidate", version="0.2.1", source=self.source, interfaces={})
         inputs.unchanged()
         self.assertEqual(accepted["roles"], ["engine", "service"])
         self.assertEqual(len(accepted["assessments"]), 2)

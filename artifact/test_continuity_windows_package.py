@@ -36,13 +36,13 @@ class InstalledWindowsInputs(unittest.TestCase):
             name, consumer = 'q-periapt-example', 'q-periapt-consumer'
             good = {'packages': [
                 {'name': consumer, 'source': None, 'manifest_path': str(root / 'Cargo.toml')},
-                {'name': name, 'source': None, 'version': '0.2.0',
-                 'manifest_path': str(root / 'packages/q-periapt-example-0.2.0/Cargo.toml')}]}
+                {'name': name, 'source': None, 'version': '0.2.1',
+                 'manifest_path': str(root / 'packages/q-periapt-example-0.2.1/Cargo.toml')}]}
             lock = ('version = 4\n[[package]]\nname="external"\nversion="1.0.0"\n'
                     'source="registry+https://github.com/rust-lang/crates.io-index"\nchecksum="' + 'a'*64 + '"\n').encode()
             def check(metadata, selected_lock=lock):
                 return verify_resolution(metadata, root, selected_lock, lock,
-                    consumer_name=consumer, versions={name: '0.2.0'})
+                    consumer_name=consumer, versions={name: '0.2.1'})
             self.assertEqual(check(good)['product_crates'], 1)
             for field, value in (('manifest_path', str(root / 'checkout/Cargo.toml')), ('version', '0.1.5'), ('source', 'registry+wrong')):
                 changed = copy.deepcopy(good)

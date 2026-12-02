@@ -45,3 +45,19 @@ impl Storage {
         q_periapt_host_store::filesystem::provision_private_database(path, initialize)
     }
 }
+
+impl Storage {
+    pub(crate) fn open_journal_database(
+        &self,
+        path: &Path,
+    ) -> Result<q_periapt_host_store::filesystem::OwnedDatabase, DurableError> {
+        Ok(q_periapt_host_store::filesystem::OwnedDatabase::open(path)?)
+    }
+    pub(crate) fn provision_journal_database(
+        &self,
+        path: &Path,
+        initialize: impl FnOnce(&Database) -> Result<(), DurableError>,
+    ) -> Result<q_periapt_host_store::filesystem::OwnedDatabase, DurableError> {
+        q_periapt_host_store::filesystem::OwnedDatabase::provision(path, initialize)
+    }
+}

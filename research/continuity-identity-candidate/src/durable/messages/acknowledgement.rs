@@ -131,19 +131,13 @@ impl DeviceJournal {
         let mut image = self.image().await?;
         let mut state = self.message_state(&image, context, &session, now)?;
         let epoch = id.epoch()?;
-        if state.traffic_mut(epoch)?.consume(id)? {
-            image
-                .records
-                .get_mut(&record_id(&session))
-                .ok_or(DurableError::Corrupt)?
-                .payload = state.encode()?;
-            self.persist(&mut image).await?;
-            #[cfg(all(test, unix))]
+        let changed = state.traffic_mut(epoch)?.consume(id)?;
+        self.release_message_state(&mut image, &state, changed, context, now)
+            .await?;
+        #[cfg(all(test, unix))]
+        if changed {
             super::tests::after_stage("consumed");
         }
-        context.check_session_identity(now)?;
-        self.check_session_context_release(&image, context, now)
-            .await?;
         Ok(state.traffic(epoch)?.receive_floor)
     }
     /// Return a MAC of the currently committed contiguous application-consumed
@@ -196,19 +190,13 @@ impl DeviceJournal {
         if epoch > state.send_epoch {
             return Err(DurableError::Suspended);
         }
-        if state.traffic_mut(epoch)?.accept_acknowledgement(wire)? {
-            image
-                .records
-                .get_mut(&record_id(&session))
-                .ok_or(DurableError::Corrupt)?
-                .payload = state.encode()?;
-            self.persist(&mut image).await?;
-            #[cfg(all(test, unix))]
+        let changed = state.traffic_mut(epoch)?.accept_acknowledgement(wire)?;
+        self.release_message_state(&mut image, &state, changed, context, now)
+            .await?;
+        #[cfg(all(test, unix))]
+        if changed {
             super::tests::after_stage("acknowledged");
         }
-        context.check_session_identity(now)?;
-        self.check_session_context_release(&image, context, now)
-            .await?;
         Ok(state.traffic(epoch)?.send_floor)
     }
 }
