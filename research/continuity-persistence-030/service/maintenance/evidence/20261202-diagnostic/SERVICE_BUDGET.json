@@ -1,0 +1,157 @@
+{
+  "observed_effects": 480,
+  "runs": [
+    {
+      "actual_full_calls": 322,
+      "application_ns_sum_across_lanes": 885270333,
+      "confirmed": 24,
+      "elapsed_ns": 2345176333,
+      "eligible_calls": 322,
+      "minimum_max_wait_ns_to_halve_actual_call_count": 8670166,
+      "minimum_snapshots_at_wait_us": {
+        "1000": 322,
+        "2000": 321,
+        "250": 322,
+        "500": 322
+      },
+      "run": "0-local-1"
+    },
+    {
+      "actual_full_calls": 322,
+      "application_ns_sum_across_lanes": 887763834,
+      "confirmed": 24,
+      "elapsed_ns": 2756267500,
+      "eligible_calls": 322,
+      "minimum_max_wait_ns_to_halve_actual_call_count": 9993042,
+      "minimum_snapshots_at_wait_us": {
+        "1000": 322,
+        "2000": 319,
+        "250": 322,
+        "500": 322
+      },
+      "run": "1-local-1"
+    },
+    {
+      "actual_full_calls": 1248,
+      "application_ns_sum_across_lanes": 5513719084,
+      "confirmed": 96,
+      "elapsed_ns": 6296009125,
+      "eligible_calls": 1288,
+      "minimum_max_wait_ns_to_halve_actual_call_count": 5845416,
+      "minimum_snapshots_at_wait_us": {
+        "1000": 1055,
+        "2000": 1024,
+        "250": 1128,
+        "500": 1083
+      },
+      "run": "0-local-4"
+    },
+    {
+      "actual_full_calls": 1241,
+      "application_ns_sum_across_lanes": 5388563494,
+      "confirmed": 96,
+      "elapsed_ns": 6152379458,
+      "eligible_calls": 1288,
+      "minimum_max_wait_ns_to_halve_actual_call_count": 5964417,
+      "minimum_snapshots_at_wait_us": {
+        "1000": 1034,
+        "2000": 1015,
+        "250": 1090,
+        "500": 1052
+      },
+      "run": "1-local-4"
+    },
+    {
+      "actual_full_calls": 453,
+      "application_ns_sum_across_lanes": 877600584,
+      "confirmed": 24,
+      "elapsed_ns": 4892251041,
+      "eligible_calls": 453,
+      "minimum_max_wait_ns_to_halve_actual_call_count": 9763333,
+      "minimum_snapshots_at_wait_us": {
+        "1000": 453,
+        "2000": 453,
+        "250": 453,
+        "500": 453
+      },
+      "run": "0-witness-1",
+      "serialized_witness": {
+        "handler_ns": 1044566712,
+        "read_only_requests": 392,
+        "twice_available_update_persistence_ns": 860158816,
+        "twice_required_saving_ns_for_double_observed_rate": 0,
+        "update_persistence_ns": 430079408,
+        "updates": 131
+      }
+    },
+    {
+      "actual_full_calls": 453,
+      "application_ns_sum_across_lanes": 909953540,
+      "confirmed": 24,
+      "elapsed_ns": 4749609208,
+      "eligible_calls": 453,
+      "minimum_max_wait_ns_to_halve_actual_call_count": 11541125,
+      "minimum_snapshots_at_wait_us": {
+        "1000": 453,
+        "2000": 453,
+        "250": 453,
+        "500": 453
+      },
+      "run": "1-witness-1",
+      "serialized_witness": {
+        "handler_ns": 1148091050,
+        "read_only_requests": 392,
+        "twice_available_update_persistence_ns": 1069999094,
+        "twice_required_saving_ns_for_double_observed_rate": 0,
+        "update_persistence_ns": 534999547,
+        "updates": 131
+      }
+    },
+    {
+      "actual_full_calls": 1798,
+      "application_ns_sum_across_lanes": 4710867754,
+      "confirmed": 96,
+      "elapsed_ns": 8606762834,
+      "eligible_calls": 1812,
+      "minimum_max_wait_ns_to_halve_actual_call_count": 5871208,
+      "minimum_snapshots_at_wait_us": {
+        "1000": 1685,
+        "2000": 1579,
+        "250": 1722,
+        "500": 1695
+      },
+      "run": "0-witness-4",
+      "serialized_witness": {
+        "handler_ns": 6298455521,
+        "read_only_requests": 1568,
+        "twice_available_update_persistence_ns": 7904774858,
+        "twice_required_saving_ns_for_double_observed_rate": 3990148208,
+        "update_persistence_ns": 3952387429,
+        "updates": 524
+      }
+    },
+    {
+      "actual_full_calls": 1789,
+      "application_ns_sum_across_lanes": 4551403582,
+      "confirmed": 96,
+      "elapsed_ns": 9786406167,
+      "eligible_calls": 1812,
+      "minimum_max_wait_ns_to_halve_actual_call_count": 6167750,
+      "minimum_snapshots_at_wait_us": {
+        "1000": 1646,
+        "2000": 1585,
+        "250": 1680,
+        "500": 1660
+      },
+      "run": "1-witness-4",
+      "serialized_witness": {
+        "handler_ns": 6596856442,
+        "read_only_requests": 1568,
+        "twice_available_update_persistence_ns": 8188942082,
+        "twice_required_saving_ns_for_double_observed_rate": 3407306717,
+        "update_persistence_ns": 4094471041,
+        "updates": 524
+      }
+    }
+  ]
+}

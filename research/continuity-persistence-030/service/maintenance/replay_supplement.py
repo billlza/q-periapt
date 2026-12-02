@@ -95,10 +95,14 @@ def replay(with_interaction=False, release_sources=()):
     diagnostics = runpy.run_path(str(HERE / "trace_readback.py"))["review"](directory)
     if diagnostics != read(directory / "READBACK.json"):
         raise ValueError("diagnostic phase accounting differs")
+    budget = runpy.run_path(str(HERE / "service_budget.py"))["calculate"](directory)
+    if budget != read(directory / "SERVICE_BUDGET.json"):
+        raise ValueError("service timing budget differs from the observed traces")
     return {
         "matched_effects": sum(v["independently_reopened_effects"] for v in metrics.values()),
         "diagnostic_effects": diagnostics["verified_effects"],
         "shake_vectors": verify_vectors(),
+        "fixed_trace_timing_budget": budget,
         "service_comparisons": metrics,
     }
 
