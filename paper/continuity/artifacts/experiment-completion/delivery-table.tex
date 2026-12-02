@@ -1,0 +1,17 @@
+% Derived from every interval in the fresh 64-pair by 64-message capture.
+\begin{table}[t]
+\centering
+\small
+\caption{Expanded same-host delivery capture on the separately recorded host.
+All 4,096 individual message intervals are retained. Times are milliseconds;
+P95 and P99 use nearest rank.}
+\label{tab:expanded-delivery-latency}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\toprule
+Interval & Mean & Median & P95 & P99 & Maximum\\
+\midrule
+Wall-clock & 15.267 & 14.757 & 17.912 & 24.810 & 69.836\\
+Process CPU & 12.771 & 12.489 & 14.213 & 18.700 & 36.424\\
+\bottomrule
+\end{tabularx}
+\end{table}
