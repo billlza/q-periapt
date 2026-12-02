@@ -184,6 +184,11 @@ def install_terminal_full(product):
     return install_file_completion(product, "terminal", "terminal-full.patch")
 
 
+def install_terminal_direct(product):
+    install_terminal_full(product)
+    return install_file_completion(product, "terminal-direct", "terminal-direct.patch")
+
+
 def install_direct_full(product):
     return install_file_completion(product, "direct", "direct-database-flush.patch")
 
@@ -231,6 +236,9 @@ def run(args):
     if args.terminal_full:
         treatment = "terminal-full"
         completion_sources = install_terminal_full(product)
+    if getattr(args, "terminal_direct", False):
+        treatment = "terminal-direct"
+        completion_sources = install_terminal_direct(product)
     if getattr(args, "direct_full", False):
         treatment = "direct-full"
         completion_sources = install_direct_full(product)
@@ -373,6 +381,7 @@ if __name__ == "__main__":
     treatment.add_argument("--preenrolled", action="store_true")
     treatment.add_argument("--terminal-full", action="store_true")
     treatment.add_argument("--direct-full", action="store_true")
+    treatment.add_argument("--terminal-direct", action="store_true")
     treatment.add_argument("--permutation-archive", type=Path)
     parser.add_argument("--control-lock", type=Path)
     args = parser.parse_args()

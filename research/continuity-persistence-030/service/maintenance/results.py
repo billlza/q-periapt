@@ -20,6 +20,7 @@ SUITES = {
     "permutation": ("020-final", "021-permutation", "020-permutation"),
     "database": ("020-selected", "021-direct", "020-direct"),
     "release": ("020-maintenance",),
+    "interaction": ("021-terminal-direct", "020-terminal-direct"),
 }
 
 

@@ -82,6 +82,7 @@ def pin(args):
                 "maintenance": BUILD["BASE_STORAGE"],
                 "preenrolled": BUILD["RESEARCH_STORAGE"],
                 "terminal-full": BUILD["BASE_STORAGE"],
+                "terminal-direct": BUILD["BASE_STORAGE"],
                 "direct-full": BUILD["BASE_STORAGE"],
                 "current-keccak": BUILD["BASE_STORAGE"],
             }
@@ -89,7 +90,7 @@ def pin(args):
                 identity["scheduler"] == source_pin[identity["treatment"]],
                 "unregistered storage source",
             )
-            completion = {"terminal-full": "terminal", "direct-full": "direct"}.get(
+            completion = {"terminal-full": "terminal", "direct-full": "direct", "terminal-direct": "terminal-direct"}.get(
                 identity["treatment"]
             )
             expected_files = (
@@ -144,6 +145,8 @@ def pin(args):
             ("maintenance", "terminal-full"),
             ("released", "direct-full"),
             ("maintenance", "direct-full"),
+            ("released", "terminal-direct"),
+            ("maintenance", "terminal-direct"),
             ("released", "current-keccak"),
             ("maintenance", "current-keccak"),
         ),

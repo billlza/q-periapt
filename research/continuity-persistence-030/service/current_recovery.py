@@ -49,6 +49,7 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
             "preenrolled": builds["install_preenrolled"],
             "terminal-full": builds["install_terminal_full"],
             "direct-full": builds["install_direct_full"],
+            "terminal-direct": builds["install_terminal_direct"],
         }
         treatment_sources = installers[maintenance_treatment](product)
     if ordered_storage or grouped_storage:
@@ -78,7 +79,7 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
     if baseline["sha"](reference) != expected:
         raise ValueError("released writer changed")
     shutil.copy2(reference, release / "consumer")
-    if maintenance_treatment == "direct-full":
+    if maintenance_treatment in ("direct-full", "terminal-direct"):
         with (candidate / "direct-media-tests.log").open("xb") as out:
             subprocess.run(
                 ["cargo", "+1.98.1", "test", "--locked", "--offline", "-p", "q-periapt-host-store",
@@ -193,7 +194,7 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
     if treatment_sources:
         result["maintenance_treatment"] = maintenance_treatment
         result["storage_sources"] = treatment_sources
-    if maintenance_treatment == "direct-full":
+    if maintenance_treatment in ("direct-full", "terminal-direct"):
         log = (candidate / "direct-media-tests.log").read_text()
         steps = re.findall(r"\bOWNED_MEDIA_CUT ([a-z-]+) (old|new)\b", log)
         cuts = dict(steps)
@@ -202,6 +203,11 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
                 or cuts["before-order"] != "old" or cuts["after-order"] != "old"
                 or cuts["after-full"] != "new"):
             raise ValueError("incomplete direct full-flush process cuts")
+        if maintenance_treatment == "terminal-direct":
+            name = "filesystem::media::commit::tests::a_selector_flush_covers_only_the_file_contents_it_completed"
+            if name + " ... ok" not in log:
+                raise ValueError("missing positive concurrent failed-mutation control")
+            result["concurrent_file_completion_test"] = name
         result["direct_media_cuts"] = cuts
         result["direct_media_tests_sha256"] = baseline["sha"](candidate / "direct-media-tests.log")
     if permutation_sources:
@@ -240,7 +246,7 @@ if __name__ == "__main__":
     for name in ("work", "released_workload", "cache"):
         p.add_argument(name, type=Path)
     p.add_argument("--revision", help="test a later product commit against the same released workload")
-    p.add_argument("--maintenance-treatment", choices=("preenrolled", "terminal-full", "direct-full"))
+    p.add_argument("--maintenance-treatment", choices=("preenrolled", "terminal-full", "direct-full", "terminal-direct"))
     p.add_argument("--permutation-archive", type=Path)
     p.add_argument("--ordered-storage", action="store_true", help="test the Apple ordering experiment")
     p.add_argument(
