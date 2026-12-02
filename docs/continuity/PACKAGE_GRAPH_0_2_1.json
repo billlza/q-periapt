@@ -500,9 +500,9 @@
       "id": "q-periapt-cli",
       "interfaces": [],
       "metadata": {
-        "bytes": 4421,
+        "bytes": 4453,
         "path": "crates/q-periapt-cli/Cargo.toml",
-        "sha256": "a5fb2c572bf9034f94f968ec5f9b38633bb83995b169f0b8e35cb5c5f9e2a167"
+        "sha256": "9e9dd5fc8bcce3d7a92c23fc2a9d6c4805818d9faa41ece4fa4788ba25f1c61e"
       },
       "name": "q-periapt-cli",
       "role": "sdk",
