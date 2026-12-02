@@ -1,0 +1,26 @@
+{
+  "executables": {
+    "020-components": {
+      "candidate": "3f634b4243db32ae651ea5e086911cdae3cf8fb80ec7cc0002e3bb36263d8675",
+      "control": "ba155dacbacecded7f318306a22f44cc0b80a7e994d92dea437d02d07521d657"
+    },
+    "021-components": {
+      "candidate": "3f634b4243db32ae651ea5e086911cdae3cf8fb80ec7cc0002e3bb36263d8675",
+      "control": "7b399adabc8bdb484e0edfc42a3fa2e94fe10b9a1a7804d9b01a519e10238fc7"
+    },
+    "point-components": {
+      "candidate": "3f634b4243db32ae651ea5e086911cdae3cf8fb80ec7cc0002e3bb36263d8675",
+      "control": "52a558bdc9791b965e325be52f181501ea12f51188b9fa110c31fc47edc49233"
+    }
+  },
+  "initial_registration": "a06c7abb4b910c87414b2cc5a712287fa68be75f",
+  "premeasurement": {
+    "020-components": "45317f95f3c267a5cd99a78c93c19f54ddfca393442bd8df9e72dd34c46e8177",
+    "021-components": "ac09fc7bd87ff8bfd3c62cb82b5034bf7ddcdf6da09157a82132ed3643eb6aa0",
+    "point-components": "c9327168904ce264f072923c9b64e79ae972d4b97df22c2ac7f12477aeeedd75"
+  },
+  "previous_job": "19645010",
+  "previous_readback_sha256": "f7d86146e3a650f34c719219b75457798a71f607e896f02fa9c1855cbb2f7420",
+  "program_sha256": "2ce5f80e26865ad0e5ea979914cca1e1d1f2d91ca3bbb519ecc837ad249464d0",
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838"
+}

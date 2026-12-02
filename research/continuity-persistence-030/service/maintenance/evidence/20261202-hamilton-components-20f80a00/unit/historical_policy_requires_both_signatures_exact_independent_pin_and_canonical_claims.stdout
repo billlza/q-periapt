@@ -1,0 +1,6 @@
+
+running 1 test
+test tests::historical_policy_requires_both_signatures_exact_independent_pin_and_canonical_claims ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1447 filtered out; finished in 0.01s
+

@@ -1,0 +1,6 @@
+
+running 1 test
+test crypto::component_signing_tests::original_reserved_coins_and_both_encodings_survive_concurrent_signing ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1447 filtered out; finished in 0.01s
+
