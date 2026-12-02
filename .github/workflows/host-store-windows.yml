@@ -5,6 +5,7 @@ on:
     branches: [lza/windows-private-store]
     paths:
       - .github/workflows/host-store-windows.yml
+      - artifact/windows-private-test-root.ps1
       - crates/q-periapt-host-store/**
       - research/continuity-identity-candidate/**
       - bindings/c/ContinuityPackageConsumer/src/**
@@ -122,29 +123,14 @@ jobs:
           $consumer = Join-Path $env:RUNNER_TEMP 'continuity-consumer-source'
           $manifest = Join-Path $consumer 'Cargo.toml'
           $env:CARGO_TARGET_DIR = Join-Path (Get-Location).Path 'research/continuity-identity-candidate/target'
-          $env:QPC_FIRST_USE_ROOT = Join-Path $env:RUNNER_TEMP 'continuity-first-use-private'
-          New-Item -ItemType Directory -Path $env:QPC_FIRST_USE_ROOT | Out-Null
-          $privateRoot = @'
-          $ErrorActionPreference = 'Stop'
-          $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User
-          $acl = New-Object System.Security.AccessControl.DirectorySecurity
-          $acl.SetOwner($sid)
-          $acl.SetAccessRuleProtection($true, $false)
-          $inherit = [System.Security.AccessControl.InheritanceFlags]'ContainerInherit, ObjectInherit'
-          $allow = [System.Security.AccessControl.AccessControlType]::Allow
-          $none = [System.Security.AccessControl.PropagationFlags]::None
-          $acl.AddAccessRule((New-Object System.Security.AccessControl.FileSystemAccessRule($sid, 'FullControl', $inherit, $none, $allow)))
-          [System.IO.Directory]::SetAccessControl($env:QPC_FIRST_USE_ROOT, $acl)
-          '@
-          $powershell = Join-Path $env:SystemRoot 'System32/WindowsPowerShell/v1.0/powershell.exe'
-          & $powershell -NoLogo -NoProfile -NonInteractive -Command $privateRoot
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $env:QPC_FIRST_USE_ROOT = & ./artifact/windows-private-test-root.ps1 -Label continuity-first-use
           cargo clippy --locked --manifest-path $manifest --lib --tests -- -D warnings 2>&1 | Tee-Object target/private-store-evidence/first-use-clippy.log
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo test --locked --manifest-path $manifest --lib first_install::windows_tests -- --nocapture 2>&1 | Tee-Object target/private-store-evidence/first-use-tests.log
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           cargo test --locked --release --manifest-path $manifest --lib first_install::windows_tests -- --nocapture 2>&1 | Tee-Object target/private-store-evidence/first-use-release-tests.log
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          [IO.Directory]::Delete($env:QPC_FIRST_USE_ROOT, $false)
       - name: Reject source-check diagnostics
         shell: pwsh
         run: |

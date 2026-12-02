@@ -161,9 +161,8 @@ function Assert-ResolvedTools {
 
 $TargetRoot = [System.IO.Path]::GetFullPath((Join-Path $Root "target"))
 New-Item -ItemType Directory -Path $TargetRoot -Force | Out-Null
-$TestRoot = Join-Path $TargetRoot (
-    "windows-toolchain-tests-" + [System.Guid]::NewGuid().ToString("N")
-)
+$fixtureId = [System.Guid]::NewGuid().ToString("N")
+$TestRoot = Join-Path $TargetRoot ("windows-toolchain-tests-" + $fixtureId)
 $savedHostArch = $env:VSCMD_ARG_HOST_ARCH
 $savedTargetArch = $env:VSCMD_ARG_TGT_ARCH
 $savedVsInstall = $env:VSINSTALLDIR
@@ -1075,6 +1074,8 @@ finally {
     Restore-FixtureEnvironment -Name "CARGO_HOME" -Value $savedCargoHome
     Restore-FixtureEnvironment -Name "USERPROFILE" -Value $savedUserProfile
     Restore-FixtureEnvironment -Name "HOME" -Value $savedHome
-    & $Python -I -S -B -W error (Join-Path $PSScriptRoot "windows_build_cleanup.py") $TestRoot
-    if ($LASTEXITCODE -ne 0) { throw "Windows resolver fixture cleanup failed" }
+    & $Python -I -S -B -W error (Join-Path $PSScriptRoot "windows_build_cleanup.py") resolver $fixtureId
+    if ($LASTEXITCODE -ne 0 -or (Test-Path -LiteralPath $TestRoot -ErrorAction Stop)) {
+        throw "Windows resolver fixture cleanup failed"
+    }
 }

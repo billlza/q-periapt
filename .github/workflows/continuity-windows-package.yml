@@ -188,22 +188,8 @@ jobs:
           foreach ($line in $lines) {
             if ($line -match '^([^=]+)=(.*)$' -and $Matches[1] -in $selected) { "$($Matches[1])=$($Matches[2])" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append }
           }
-          $env:QPC_FIRST_USE_ROOT = Join-Path $env:RUNNER_TEMP 'installed-c-private'
-          New-Item -ItemType Directory -Path $env:QPC_FIRST_USE_ROOT | Out-Null
-          $privateRoot = @'
-          $ErrorActionPreference = 'Stop'
-          $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User
-          $acl = New-Object System.Security.AccessControl.DirectorySecurity
-          $acl.SetOwner($sid)
-          $acl.SetAccessRuleProtection($true, $false)
-          $inherit = [System.Security.AccessControl.InheritanceFlags]'ContainerInherit, ObjectInherit'
-          $allow = [System.Security.AccessControl.AccessControlType]::Allow
-          $none = [System.Security.AccessControl.PropagationFlags]::None
-          $acl.AddAccessRule((New-Object System.Security.AccessControl.FileSystemAccessRule($sid, 'FullControl', $inherit, $none, $allow)))
-          [System.IO.Directory]::SetAccessControl($env:QPC_FIRST_USE_ROOT, $acl)
-          '@
-          & "$env:SystemRoot/System32/WindowsPowerShell/v1.0/powershell.exe" -NoLogo -NoProfile -NonInteractive -Command $privateRoot
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $privateRoot = & ./artifact/windows-private-test-root.ps1 -Label installed-c
+          "QPC_FIRST_USE_ROOT=$privateRoot" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
       - name: Execute installed C and Rust lifecycle
         shell: bash
         env:
@@ -219,7 +205,10 @@ jobs:
           test "$(command -v link.exe)" = "$msvc_bin/link.exe"
           QPERIAPT_PYTHON="$(cygpath -u "$WINDOWS_PYTHON")"
           export QPERIAPT_PYTHON
-          sh artifact/python-run.sh artifact/continuity_windows_consume.py --input target/windows-installed-input/INPUT.json --output target/windows-installed-results --private-root "$RUNNER_TEMP/installed-c-private" --profile "${{ matrix.profile }}"
+          sh artifact/python-run.sh artifact/continuity_windows_consume.py --input target/windows-installed-input/INPUT.json --output target/windows-installed-results --private-root "$QPC_FIRST_USE_ROOT" --profile "${{ matrix.profile }}"
+      - name: Remove the empty qualification directory
+        shell: pwsh
+        run: '[IO.Directory]::Delete($env:QPC_FIRST_USE_ROOT, $false)'
       - name: Preserve public results and exact C library inputs
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

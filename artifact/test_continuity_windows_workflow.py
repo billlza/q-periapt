@@ -109,7 +109,7 @@ def required_inputs(root):
     pending.update(path for path in tracked
                    if path.startswith("artifact/test_continuity_windows_") and path.endswith(".py"))
     selected.update({"artifact/rust-publish-contract.sh", "artifact/python-run.sh",
-                     "artifact/python-env.sh"})
+                     "artifact/python-env.sh", "artifact/windows-private-test-root.ps1"})
     # Follow real local imports, including imports inside functions, so a new
     # reader dependency cannot silently escape the triggering input boundary.
     visited = set()

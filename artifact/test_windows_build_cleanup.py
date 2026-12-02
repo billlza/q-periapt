@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest import mock
+from uuid import uuid4
 
 import windows_build_cleanup as cleanup
 
@@ -20,7 +21,7 @@ class WindowsBuildCleanupTests(unittest.TestCase):
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
         self.base = Path(scratch.name)
-        self.target = self.base / "target"
+        self.target = self.base / "build target"
         self.tree = self.target / "package"
         self.tree.mkdir(parents=True)
         self.header = self.tree / "header.h"
@@ -28,6 +29,27 @@ class WindowsBuildCleanupTests(unittest.TestCase):
 
     def remove(self, path):
         cleanup.remove_generated_tree(path, target=self.target)
+
+    def test_commands_remove_only_their_own_producers_or_selected_resolver(self):
+        package = self.target / cleanup.SDK_PACKAGE
+        generated = [package / name for name in cleanup.SDK_TREES]
+        resolver = uuid4()
+        owned = self.target / ("windows-toolchain-tests-" + resolver.hex)
+        other = self.target / ("windows-toolchain-tests-" + uuid4().hex)
+        for tree in [*generated, owned, other]:
+            tree.mkdir(parents=True)
+            (tree / "built.h").write_bytes(b"fixture")
+        archive = package / "release.zip"
+        archive.write_bytes(b"qualified archive")
+        cleanup.main(["sdk-021"], target=self.target)
+        self.assertTrue(all(not tree.exists() for tree in generated))
+        self.assertTrue(owned.is_dir())
+        cleanup.main(["resolver", resolver.hex], target=self.target)
+        cleanup.main(["resolver", resolver.hex], target=self.target)
+        self.assertFalse(owned.exists())
+        self.assertEqual((other / "built.h").read_bytes(), b"fixture")
+        self.assertEqual(archive.read_bytes(), b"qualified archive")
+        self.assertEqual(self.header.read_bytes(), b"generated header")
 
     def test_removes_readonly_payload_and_leaves_a_junction_target_intact(self):
         kept = self.base / "independent"

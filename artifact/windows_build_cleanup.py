@@ -7,11 +7,14 @@ import stat
 import sys
 import time
 from pathlib import Path
+from uuid import UUID
 
 TARGET = Path(__file__).resolve().parents[1] / "target"
 # Win32 ERROR_DIR_NOT_EMPTY occurred on hosted Windows after child removal.
 # Every retry enumerates the remaining children from scratch.
 DELAYS = (0.05, 0.15, 0.4)
+SDK_PACKAGE = Path("qperiapt-windows-sdk-021")
+SDK_TREES = ("native-dynamic", "native-static", "q-periapt-c-abi2-0.2.1-x86_64-pc-windows-msvc")
 
 
 def owned_directory_exists(path: Path) -> bool:
@@ -93,8 +96,34 @@ def remove_generated_tree(path: Path, *, target: Path = TARGET) -> None:
             return
 
 
-if __name__ == "__main__":
+def resolver_id(text: str) -> UUID:
+    identifier = UUID(text)
+    if identifier.hex != text:
+        raise argparse.ArgumentTypeError("expected the original lowercase resolver fixture ID")
+    return identifier
+
+
+def main(argv=None, *, target: Path = TARGET) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("paths", nargs="+", type=Path)
-    for selected in parser.parse_args().paths:
-        remove_generated_tree(selected)
+    jobs = parser.add_subparsers(dest="job", required=True)
+    jobs.add_parser("sdk-021", help="remove the three local SDK producer trees")
+    resolver = jobs.add_parser("resolver", help="remove one resolver's generated fixture")
+    resolver.add_argument("id", type=resolver_id)
+    args = parser.parse_args(argv)
+    if os.name != "nt":
+        raise OSError("Windows build-directory cleanup requires Windows")
+    if args.job == "sdk-021":
+        for name in SDK_TREES:
+            remove_generated_tree(target / SDK_PACKAGE / name, target=target)
+        return
+
+    if owned_directory_exists(target):
+        expected = "windows-toolchain-tests-" + args.id.hex
+        for entry in target.iterdir():
+            if entry.name == expected:
+                remove_generated_tree(entry, target=target)
+                return
+
+
+if __name__ == "__main__":
+    main()

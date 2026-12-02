@@ -352,8 +352,11 @@ jobs:
           $nativePython = (Get-Command python -CommandType Application -ErrorAction Stop).Source
           $env:QPERIAPT_PYTHON = sh -c 'cygpath -au "$1"' sh $nativePython
           if ($LASTEXITCODE -ne 0) { throw "Unable to resolve the native Python interpreter" }
-          sh artifact/python-run.sh artifact/windows_build_cleanup.py @cleanupInputs
+          sh artifact/python-run.sh artifact/windows_build_cleanup.py sdk-021
           if ($LASTEXITCODE -ne 0) { throw "Windows producer tree cleanup failed" }
+          foreach ($inputPath in $cleanupInputs) {
+            if (Test-Path -LiteralPath $inputPath -ErrorAction Stop) { throw "Original producer tree remains: $inputPath" }
+          }
 
           $wrongSha256 = "0" * 64
           foreach ($wrongArguments in @(
@@ -454,8 +457,11 @@ jobs:
           $nativePython = (Get-Command python -CommandType Application -ErrorAction Stop).Source
           $env:QPERIAPT_PYTHON = sh -c 'cygpath -au "$1"' sh $nativePython
           if ($LASTEXITCODE -ne 0) { throw "Unable to resolve the native Python interpreter" }
-          sh artifact/python-run.sh artifact/windows_build_cleanup.py @cleanupInputs
+          sh artifact/python-run.sh artifact/windows_build_cleanup.py sdk-021
           if ($LASTEXITCODE -ne 0) { throw "Windows producer tree cleanup failed" }
+          foreach ($inputPath in $cleanupInputs) {
+            if (Test-Path -LiteralPath $inputPath -ErrorAction Stop) { throw "Original producer tree remains: $inputPath" }
+          }
           artifact/windows-package.ps1 -Profile sdk-021 -Mode VerifyArchive `
             -Archive $archive `
             -ExpectedSha256 $archiveSha256 `
