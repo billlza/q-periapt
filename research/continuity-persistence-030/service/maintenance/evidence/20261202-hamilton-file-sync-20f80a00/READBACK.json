@@ -1,0 +1,72 @@
+{
+  "cases": {
+    "0-local": {
+      "any_sync_ns": 400783000,
+      "calls": 2884,
+      "different_files_overlap_ns": 97312000,
+      "distinct_targets": 396,
+      "operations": {
+        "fdatasync": 2116,
+        "fsync": 768
+      },
+      "roles": {
+        "qp-client": 1248,
+        "qp-receiver": 1636
+      },
+      "summed_sync_ns": 517860000,
+      "wall_window_ns": 1252506246
+    },
+    "0-witness": {
+      "any_sync_ns": 539003000,
+      "calls": 3932,
+      "different_files_overlap_ns": 26227000,
+      "distinct_targets": 397,
+      "operations": {
+        "fdatasync": 3164,
+        "fsync": 768
+      },
+      "roles": {
+        "qp-client": 1248,
+        "qp-receiver": 1636,
+        "qp-witness": 1048
+      },
+      "summed_sync_ns": 566240000,
+      "wall_window_ns": 5457143562
+    },
+    "1-local": {
+      "any_sync_ns": 394450000,
+      "calls": 2884,
+      "different_files_overlap_ns": 91514000,
+      "distinct_targets": 396,
+      "operations": {
+        "fdatasync": 2116,
+        "fsync": 768
+      },
+      "roles": {
+        "qp-client": 1248,
+        "qp-receiver": 1636
+      },
+      "summed_sync_ns": 503617000,
+      "wall_window_ns": 1239904313
+    },
+    "1-witness": {
+      "any_sync_ns": 536791000,
+      "calls": 3932,
+      "different_files_overlap_ns": 15889000,
+      "distinct_targets": 397,
+      "operations": {
+        "fdatasync": 3164,
+        "fsync": 768
+      },
+      "roles": {
+        "qp-client": 1248,
+        "qp-receiver": 1636,
+        "qp-witness": 1048
+      },
+      "summed_sync_ns": 552762000,
+      "wall_window_ns": 5446305518
+    }
+  },
+  "effects": 384,
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838"
+}

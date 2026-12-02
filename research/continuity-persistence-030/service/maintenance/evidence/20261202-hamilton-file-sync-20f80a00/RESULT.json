@@ -1,0 +1,163 @@
+{
+  "binary": "9b415f6a95717236738d2dbac50ddee59d6958922a7f06bcd98cd0ec8ea83895",
+  "cases": {
+    "0-local": {
+      "files": {
+        "clock-offsets.json": "36deba7b74fbc72ca4362380f2d72014cf18de8e6f6d7933e5366993da146901",
+        "clock.json": "a5fb19c9719463e78afbc43e5c93901ab7230f5383ed9bd7bc7650b6a9da15f0",
+        "effects.zip": "f94ecdbacda1c00b0f45a370250995d228baaa5b873051fe4c0f1069dab32f2e",
+        "intervals.json": "47835f27656fc4eede3493563759623375d7626e46f22bf009b3982f4d4f25ea",
+        "result.json": "189ac30d7c9eb8d84976bbce4b56378b92aa543b3b7fdf21d1b75785b5c86f93"
+      },
+      "original_archive_sha256": "94ea062e9392eb276e9af46e452afb9ce08aed5dee3b9a806ab402efe8cddda6",
+      "original_traces": {
+        "syscalls.2494083": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "syscalls.2494084": "2137b461bdcfead1ad69d7e5b0742ecdbb76e6465278dd0b634614943183b074",
+        "syscalls.2494085": "d9de9e72b91a9580ae7964f85b7d511f24a0b09e34865de3c5319c9d892eed04",
+        "syscalls.2494086": "c91a65c650b666055d0e88693543ce0261b20002d8fa11f9da05925ff93cc8a4",
+        "syscalls.2494087": "f9b21607f926598941d4e5a04a0574cb646629723215fbc87df5df5d9df34323",
+        "syscalls.2494088": "e40db78e065c40b4b6bc2c5b808af31db502c5d613aeea795489c17cfb223ec1",
+        "syscalls.2494089": "6a9a5670b67569b0958913d96ab7bfe59a68a6d16f53631dc39ab8c54217a0ac",
+        "syscalls.2494090": "e9e20711ed484fe3378665773cf6df709e56c17d20d94fbc40c410faa9c08d3b",
+        "syscalls.2494091": "64aaaca6906803ab971791255f259ba765dae312147564196351f3811c587cd3",
+        "syscalls.2494092": "f0966cc3e75d0ba0facbf390f8763377ee8732cd259c6c383484e7f858735449"
+      },
+      "statistics": {
+        "any_sync_ns": 400783000,
+        "calls": 2884,
+        "different_files_overlap_ns": 97312000,
+        "distinct_targets": 396,
+        "operations": {
+          "fdatasync": 2116,
+          "fsync": 768
+        },
+        "roles": {
+          "qp-client": 1248,
+          "qp-receiver": 1636
+        },
+        "summed_sync_ns": 517860000,
+        "wall_window_ns": 1252506246
+      }
+    },
+    "0-witness": {
+      "files": {
+        "clock-offsets.json": "df1ba238b22d778c303e7117a1185e0f46764dd42efeac4fe0d50257d1ab725f",
+        "clock.json": "9081e18f196cbcc06513f03c9cdb36412f987f11f482fb1fa6a8f3ea2c660967",
+        "effects.zip": "da2fd4cce199a5c43891d842f7ac107b37fbca82670390b8f5870fbfca103480",
+        "intervals.json": "9f59b264b42c64c587873997082449d2c3d808dcbc7b16e749b414695c341773",
+        "result.json": "0d71f8e2ad1e241863089329b99cb5a7712121685cb9d800b78b6dfdb0e5169a"
+      },
+      "original_archive_sha256": "78565b1dcb25251659eadb34611975817596088bf77285f6fdd54f4db3196766",
+      "original_traces": {
+        "syscalls.2494096": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "syscalls.2494097": "73ae1796fb47b163492bcc93de27d7fb17cbbcbff58c72126d0cd69d32353d21",
+        "syscalls.2494098": "f0883cb38406b7dfabfd4ac48b3f47ff12a086d6b37bff432835dc0f1fd658a1",
+        "syscalls.2494099": "3042d802cdef8a4f007c838421e5e983063be5188a89aa4b553d6e996142fd99",
+        "syscalls.2494100": "296e3c0a72f2defd3ca00b02fdcd5388f2f4b811b1d704f708063052fb605e2c",
+        "syscalls.2494101": "032554e8596b68ba8cb2d1620f8ce3e93a3828935ace793db4160a145a86353f",
+        "syscalls.2494102": "4bfe2db655b04936d4ee2327d99ab82b7e0307b00be9470bc2bd0c1282c385a9",
+        "syscalls.2494103": "000b1d56bdf24dd675ad985dd9f2cd7f1c6e23edbd88e67c8baf0dedf3398257",
+        "syscalls.2494104": "06dae0e7227031e46bebd25db914df29b9dc3fbfcd3d37040b955ae5be82a3fe",
+        "syscalls.2494105": "afa61c0cc504c8c4284163ee62e3b2b5c20d81c7ab75922ba5bec1b907c69c97",
+        "syscalls.2494106": "5d6f0e330ff669f3fe6a003feb7565430e1eaa3664e5964ad3191d22cf7fc135"
+      },
+      "statistics": {
+        "any_sync_ns": 539003000,
+        "calls": 3932,
+        "different_files_overlap_ns": 26227000,
+        "distinct_targets": 397,
+        "operations": {
+          "fdatasync": 3164,
+          "fsync": 768
+        },
+        "roles": {
+          "qp-client": 1248,
+          "qp-receiver": 1636,
+          "qp-witness": 1048
+        },
+        "summed_sync_ns": 566240000,
+        "wall_window_ns": 5457143562
+      }
+    },
+    "1-local": {
+      "files": {
+        "clock-offsets.json": "6ddbb6e85037e9e23eeaece7b1b5d5d14c491a7186624141ee2be31e409243cf",
+        "clock.json": "d41a02b7846df88f303375b5b887ab6cf0d3b44982c5153b8a7e1094e303af4e",
+        "effects.zip": "bcc9e93e7aeb795aed8ebc0311581d048f5a31c71a4195076930e050870da4fe",
+        "intervals.json": "c26967157c792fe34dd8c664b65e9a1e248c9588f3361c213c1b5cf98dc2ebe9",
+        "result.json": "64b520684da39ff56a11e263d733855d57b09aeccb7065a13a4e465bead6eae2"
+      },
+      "original_archive_sha256": "29b96da5e42b6d498985817734a7d1c43cd0454dfcc4276ada36f9a0599927b2",
+      "original_traces": {
+        "syscalls.2494125": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "syscalls.2494126": "098fa40822bc24e5a08f7deb82dd8d6c958780b1d4056043147a7ffdfbf6b764",
+        "syscalls.2494127": "842944a4c6efb9cf5795718cfbf0749777ff2de3f9f5c433b011fdd69fe582d4",
+        "syscalls.2494128": "fde6194e7db832cec7fff2bafd7896f488f46d74b6a092e31f687c5249d9fe35",
+        "syscalls.2494129": "e880450be0bd1db04378bd6159df2e2346bf26880e4fcac5aa2506e0d368a61e",
+        "syscalls.2494130": "bb6ad576ccc955533d1e7330716649746f4947c128027fae47a70872a281a12f",
+        "syscalls.2494131": "96628f6ee218bfe474d8491d201869a661efdda3647a9219c28c6542a0ad4254",
+        "syscalls.2494132": "62e8f70506d1a9861989b2e1c84734954ae5cfa35e5b178ac51512d5872c9ae4",
+        "syscalls.2494133": "7562d2bd669d62fc9d4f2b7f28ab39fc9e9947a2a5f66676617049a4d0bfd88e",
+        "syscalls.2494134": "e1fc45c98568e541e10e93d5120aca1f591c273b15433d49180b27a93b90e25b"
+      },
+      "statistics": {
+        "any_sync_ns": 394450000,
+        "calls": 2884,
+        "different_files_overlap_ns": 91514000,
+        "distinct_targets": 396,
+        "operations": {
+          "fdatasync": 2116,
+          "fsync": 768
+        },
+        "roles": {
+          "qp-client": 1248,
+          "qp-receiver": 1636
+        },
+        "summed_sync_ns": 503617000,
+        "wall_window_ns": 1239904313
+      }
+    },
+    "1-witness": {
+      "files": {
+        "clock-offsets.json": "f306040a06ca11e0db732f5a56296edcae45c55ef03f5f22a967ac4ddc00c775",
+        "clock.json": "efefbef4e1427a15030a6ad6c6e00a0b6e9efaf3adf3bfeda5ffe5a6aaeb8fbc",
+        "effects.zip": "371f715657e5c2b38a50736f1f1edcbff0146a774e65ecfed7623f03983ed35b",
+        "intervals.json": "a638e185d334776009774ab3ebb216d9c345a679d701167a69fc81dbba76e6a1",
+        "result.json": "2cc6d873a0edc70c550449652055060a394d594e71d48653a2afb038a768f600"
+      },
+      "original_archive_sha256": "7463b47f1322a745c181b5f8885d92a792a0c03d121f241d642a2cc6bae6bdd2",
+      "original_traces": {
+        "syscalls.2494110": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "syscalls.2494111": "313c4a49260f2a6e6b66b67c2d5eca669affd8393d31b9d76b0d2217d2d7b5b4",
+        "syscalls.2494112": "493e9400d74df394297175e3f8bfce82ce1f6bcf0c82da13cbfa4b735ada4914",
+        "syscalls.2494113": "50416b93631c75f07e5dbcd7fd06a1ea16d3b4c8cbfb2a407ea563d3576ac02d",
+        "syscalls.2494114": "3df645c848b13c2c925c1f33fd2ce84576ea17c7a3199d182517c830280e6cc0",
+        "syscalls.2494115": "3b29635c9c69b44cbeab44b9bc1ed2ed2d23d951d7d7686a24d7fdeca520830a",
+        "syscalls.2494116": "22aee2bce8772a20bdbfbfcdc209529213a561beb2f23f427ec213edb4e8ecdd",
+        "syscalls.2494117": "d5cd9f221939b754c711fbb85ebd31b08e4f7f1b1bb22d1215756db2fd2aad4e",
+        "syscalls.2494118": "225de2a064494e55f5bd9f889cfe8cd1ae2d55640001ad307c78140442bea731",
+        "syscalls.2494119": "55f2fef6eb61a39020e659bed8c46cb8aeba9bfd6c65a93e679fce48f681294f",
+        "syscalls.2494120": "b2d7526dc7e37d9d0bb2da96f241434a69665bbe10d23b123d5bf2ab67153ee5"
+      },
+      "statistics": {
+        "any_sync_ns": 536791000,
+        "calls": 3932,
+        "different_files_overlap_ns": 15889000,
+        "distinct_targets": 397,
+        "operations": {
+          "fdatasync": 3164,
+          "fsync": 768
+        },
+        "roles": {
+          "qp-client": 1248,
+          "qp-receiver": 1636,
+          "qp-witness": 1048
+        },
+        "summed_sync_ns": 552762000,
+        "wall_window_ns": 5446305518
+      }
+    }
+  },
+  "job": "19645015",
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838"
+}

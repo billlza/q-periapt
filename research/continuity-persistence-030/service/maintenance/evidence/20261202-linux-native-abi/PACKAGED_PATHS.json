@@ -1,0 +1,48 @@
+{
+  "hamilton_021": {
+    "actual_abi_members": [
+      "include/abi/qpc-owner-v1-0.2.1.json"
+    ],
+    "archive_sha256": "e1830804ceacb35f5755e176aab6da48570980b26255977c3c27a4b220452e6a",
+    "current_snapshot_sha256": "2851be8188ad33e8b0679fdd2dcdedbf3a4d08f7d75649c302d42c2efb1bcdbc",
+    "declared": [
+      "include/abi/qpc-owner-v1.json",
+      "include/qpc_owner.h",
+      "lib/libq_periapt_continuity_c_consumer.so"
+    ],
+    "header_sha256": "3afebb297275ba85ae1089d18a51a828adbe8e70823c8a544e2e5db3258771b7",
+    "missing": [
+      "include/abi/qpc-owner-v1.json"
+    ]
+  },
+  "hosted_021": {
+    "actual_abi_members": [
+      "include/abi/qpc-owner-v1-0.2.1.json"
+    ],
+    "archive_sha256": "4a7acbd33d9d44666469b111445286425107d7d9ff392367a12ba4c35c14d69b",
+    "current_snapshot_sha256": "2851be8188ad33e8b0679fdd2dcdedbf3a4d08f7d75649c302d42c2efb1bcdbc",
+    "declared": [
+      "include/abi/qpc-owner-v1.json",
+      "include/qpc_owner.h",
+      "lib/libq_periapt_continuity_c_consumer.so"
+    ],
+    "header_sha256": "3afebb297275ba85ae1089d18a51a828adbe8e70823c8a544e2e5db3258771b7",
+    "missing": [
+      "include/abi/qpc-owner-v1.json"
+    ]
+  },
+  "released_020": {
+    "actual_abi_members": [
+      "include/abi/qpc-owner-v1.json"
+    ],
+    "archive_sha256": "2c316e88772b2e0813d3c93497f0bd627cb8f7eaf95a48011ed33749fa49f1ac",
+    "current_snapshot_sha256": "e7c8886f19ff58e50e00f1dc146100acb06c690cba6afcd72f385963d35c6111",
+    "declared": [
+      "include/abi/qpc-owner-v1.json",
+      "include/qpc_owner.h",
+      "lib/libq_periapt_continuity_c_consumer.so"
+    ],
+    "header_sha256": "3afebb297275ba85ae1089d18a51a828adbe8e70823c8a544e2e5db3258771b7",
+    "missing": []
+  }
+}
