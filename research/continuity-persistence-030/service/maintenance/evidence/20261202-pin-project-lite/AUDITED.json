@@ -1,0 +1,41 @@
+{
+  "cargo_versions": [
+    "1.90.0",
+    "1.98.1"
+  ],
+  "crate_sha256": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe",
+  "locks": {
+    "Cargo.lock": {
+      "advisory_count": 1596,
+      "advisory_revision": "9f3c50ad6a9b0dd1c74c5a15e16df52c7e29604c",
+      "raw_sha256": "48b34e03be1be71204945e8247b96c738967ade64f8431420e8081516a533c98",
+      "sha256": "76dea5730857d4d499e13e57e3dd630bb3380c38e48e1b97d1c62beb247ec8e5",
+      "vulnerabilities": 0,
+      "warnings": 0
+    },
+    "research/continuity-identity-candidate/Cargo.lock": {
+      "advisory_count": 1596,
+      "advisory_revision": "9f3c50ad6a9b0dd1c74c5a15e16df52c7e29604c",
+      "raw_sha256": "410385f72711bfa1b8f3f9be3604ab1139192d7dea52b4d444f1790d7fdee9fd",
+      "sha256": "48f2cce9d4ebbce0287ac128cf80189cc8701b2784f04e6b8446f7232cf73c88",
+      "vulnerabilities": 0,
+      "warnings": 0
+    },
+    "research/continuity-openssl-peer/native/Cargo.lock": {
+      "advisory_count": 1596,
+      "advisory_revision": "9f3c50ad6a9b0dd1c74c5a15e16df52c7e29604c",
+      "raw_sha256": "e1753586d9b10c27b3f795cccbc59882b692015c962cd5c90bc984736f8e5b52",
+      "sha256": "18aa044e85d54c6ce09e05bb0c98ca92310adad9c30afb99ce053f7402d12a4f",
+      "vulnerabilities": 0,
+      "warnings": 0
+    },
+    "research/continuity-reference-app/Cargo.lock": {
+      "advisory_count": 1596,
+      "advisory_revision": "9f3c50ad6a9b0dd1c74c5a15e16df52c7e29604c",
+      "raw_sha256": "6e71c1c6c39f0bb5ac4391573f0d9675d9c5df517ff51cab05d9dff54996a0cb",
+      "sha256": "d63131881b67888f99a9bd6d4081700ee0c952752c290f1dba769a250092ca9f",
+      "vulnerabilities": 0,
+      "warnings": 0
+    }
+  }
+}

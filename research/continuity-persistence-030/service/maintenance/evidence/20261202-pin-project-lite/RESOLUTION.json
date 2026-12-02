@@ -1,0 +1,24 @@
+{
+  "locks": {
+    "Cargo.lock": {
+      "new": "76dea5730857d4d499e13e57e3dd630bb3380c38e48e1b97d1c62beb247ec8e5",
+      "old": "92dd6a6fd5d4cf657f963b88752e4631a39a4e64eb52e9f8a95af6b2bf874afc"
+    },
+    "research/continuity-identity-candidate/Cargo.lock": {
+      "new": "48f2cce9d4ebbce0287ac128cf80189cc8701b2784f04e6b8446f7232cf73c88",
+      "old": "0b8dd04c49e72cd752e267a30ae9150c74228f0b5426451bd9c5e0bc890d75b2"
+    },
+    "research/continuity-openssl-peer/native/Cargo.lock": {
+      "new": "18aa044e85d54c6ce09e05bb0c98ca92310adad9c30afb99ce053f7402d12a4f",
+      "old": "b3218a625f7a7d2d94138b247cfbe96b80e02fd99e6ba4b1d1aa7da49372dd5c"
+    },
+    "research/continuity-reference-app/Cargo.lock": {
+      "new": "d63131881b67888f99a9bd6d4081700ee0c952752c290f1dba769a250092ca9f",
+      "old": "46e5608d37670f1102179555a00d035c0c19172dba756a80b5d2357ce1b9160a"
+    }
+  },
+  "new_yanked": false,
+  "old_yanked": true,
+  "rust_version": "1.37",
+  "upstream_checksum": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+}

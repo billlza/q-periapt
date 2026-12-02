@@ -1,0 +1,14 @@
+{
+  "packages": [
+    "q-periapt-sdk-wasm",
+    "q-periapt-wasm"
+  ],
+  "target": "wasm32-unknown-unknown",
+  "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "clang": "Android (13989888, +pgo, -bolt, +lto, -mlgo, based on r563880c) clang version 21.0.0 (https://android.googlesource.com/toolchain/llvm-project 5e96669f06077099aa41290cdb4c5e6fa0f59349)",
+  "compiled_package_ids": [
+    "registry+https://github.com/rust-lang/crates.io-index#pin-project-lite@0.2.19"
+  ],
+  "compiler_log_sha256": "a6dc7dabecf147c5083df599557696fb2d259ab1530feab0fab51ed8458854c1",
+  "success": true
+}
