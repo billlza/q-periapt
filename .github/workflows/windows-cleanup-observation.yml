@@ -1,97 +1,80 @@
-name: Release infrastructure observations
+name: Verify isolated package intake
 on:
   push:
     branches: [diagnostic/windows-cleanup-021]
 permissions:
   contents: read
+  actions: read
 jobs:
-  signed-arm64-archive:
-    runs-on: ubuntu-24.04-arm
-    timeout-minutes: 15
+  counterpart-cold-locked:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 2b8b35c17eaa8b60fe6b59d9b6a84d9f16825e04
           persist-credentials: false
-      - name: Run the selected source's original signed APT acquisition
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: clippy
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        id: python
+        with:
+          python-version: "3.14.7"
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: rust-sdk-package
+          run-id: 46819121477
+          github-token: ${{ github.token }}
+          path: target/independent-sdk-input
+      - name: Build the previous counterpart lock with a fresh cache
+        env:
+          QPERIAPT_PYTHON: ${{ steps.python.outputs.python-path }}
         run: |
-          test "$(git rev-parse HEAD)" = 2b8b35c17eaa8b60fe6b59d9b6a84d9f16825e04
-          bash artifact/ci_apt.sh valgrind
-          valgrind --version
-  directory:
-    strategy:
-      fail-fast: false
-      matrix:
-        runner: [windows-2022, windows-2025]
-    runs-on: ${{ matrix.runner }}
+          set -eu
+          echo '00c83c5befb1d5ee1339ef96fc52d500a53226e16ecbd276ae61d2a32d0fe6fe  research/continuity-openssl-peer/native/Cargo.lock' | sha256sum -c -
+          sh artifact/python-run.sh artifact/continuity_independent_package.py \
+            --report target/independent-sdk-input/sdk-rust-package/RUST_SDK_PACKAGE.json \
+            --report-sha256 0b04355cd18e122e62c46325cb749731c2cd9f72fc553042a46e5e6bcdf0a36a \
+            --toolchain-root "$(rustc +1.98.1 --print sysroot)" --output target/cold-counterpart
+          cmp research/continuity-openssl-peer/native/Cargo.lock target/cold-counterpart/consumer-Cargo.lock
+          grep -F 'Downloaded bumpalo v3.20.3' target/cold-counterpart/consumer-fetch.stderr
+          test -x target/cold-counterpart/counterpart
+          test -x target/cold-counterpart/importer
+          echo 'COLD_COUNTERPART_ORIGINAL_LOCK_AND_OFFLINE_BUILDS_PASSED'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: isolated-cold-intake-record
+          if-no-files-found: error
+          path: |
+            target/cold-counterpart/RESULT.json
+            target/cold-counterpart/consumer-Cargo.lock
+            target/cold-counterpart/consumer-fetch.*
+            target/cold-counterpart/consumer-metadata.stderr
+            target/cold-counterpart/consumer-build.json
+            target/cold-counterpart/consumer-clippy.json
+  windows-shell:
+    runs-on: windows-2022
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 2b8b35c17eaa8b60fe6b59d9b6a84d9f16825e04
+          ref: a275292fa77ab7bbf2d555d8ab0c3764d90026e2
           persist-credentials: false
-      - name: Exercise the private publication directory on the installed fixture volume
+      - name: Use the production shell launcher on native Windows paths
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          if ((git rev-parse HEAD) -cne '2b8b35c17eaa8b60fe6b59d9b6a84d9f16825e04') { throw "source differs" }
-          $root = Join-Path $env:RUNNER_TEMP 'installed-c-private'
-          $env:QPC_FIRST_USE_ROOT = $root
-          New-Item -ItemType Directory -Path $root | Out-Null
-          $privateRoot = @'
-          $ErrorActionPreference = 'Stop'
-          $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User
-          $acl = New-Object System.Security.AccessControl.DirectorySecurity
-          $acl.SetOwner($sid)
-          $acl.SetAccessRuleProtection($true, $false)
-          $inherit = [System.Security.AccessControl.InheritanceFlags]'ContainerInherit, ObjectInherit'
-          $allow = [System.Security.AccessControl.AccessControlType]::Allow
-          $none = [System.Security.AccessControl.PropagationFlags]::None
-          $acl.AddAccessRule((New-Object System.Security.AccessControl.FileSystemAccessRule($sid, 'FullControl', $inherit, $none, $allow)))
-          [System.IO.Directory]::SetAccessControl($env:QPC_FIRST_USE_ROOT, $acl)
-          '@
-          & "$env:SystemRoot/System32/WindowsPowerShell/v1.0/powershell.exe" -NoLogo -NoProfile -NonInteractive -Command $privateRoot
-          if ($LASTEXITCODE -ne 0) { throw "fixture creation failed" }
-          $dir = Get-Item -LiteralPath $root
-          $volume = Get-Volume -DriveLetter $dir.PSDrive.Name
-          $security = Get-Acl -LiteralPath $root
-          $actualOwner = $security.GetOwner([System.Security.Principal.SecurityIdentifier])
-          $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User
-          Write-Host "FIXTURE volume=$($volume.FileSystem) reparse=$([bool]($dir.Attributes -band [IO.FileAttributes]::ReparsePoint)) self_owner=$($actualOwner -eq $sid) protected=$($security.AreAccessRulesProtected)"
-          $work = Join-Path $env:RUNNER_TEMP 'native-dir-readback'
-          New-Item -ItemType Directory -Path $work | Out-Null
-          Copy-Item 'bindings/c/ContinuityPackageConsumer/windows_publication_probe.c','bindings/c/ContinuityPackageConsumer/private_files_windows.h','bindings/c/ContinuityPackageConsumer/consumer_entry.h' -Destination $work
-          Push-Location $work
-          try {
-            clang -std=c11 -O0 -g -Wall -Wextra -Werror -Wpedantic windows_publication_probe.c -lntdll -ladvapi32 -o original.exe
-            if ($LASTEXITCODE -ne 0) { throw "compile failed" }
-            $code = @'
-          from pathlib import Path
-          p=Path("private_files_windows.h")
-          s=p.read_text(); lo=s.index("static inline HANDLE qpc_file_directory("); hi=s.index("static inline HANDLE qpc_file_create(",lo)
-          lines=s[lo:hi].splitlines(keepends=True)
-          for i,line in enumerate(lines):
-              for jump in ("goto failed;", "goto done;"):
-                  if jump in line and line.strip()!=jump:
-                      where = "directory_gate_%d" % (i+1)
-                      line=line.replace(jump,"{ fprintf(stderr, \""+where+" GetLastError=%lu\\n\", (unsigned long)GetLastError()); "+jump+" }")
-              lines[i]=line
-          s=s[:lo]+"".join(lines)+s[hi:]
-          old="DWORD error=RtlNtStatusToDosError(status!=0 ? status : completion.Status);"
-          assert s[:lo].count(old)==1
-          s=s[:lo].replace(old,old+' fprintf(stderr,"relative_open primary=%08lx completion=%08lx winerr=%lu\\n",(unsigned long)(ULONG)status,(unsigned long)(ULONG)completion.Status,(unsigned long)error);')+s[lo:]
-          p.write_text(s)
-          '@
-            $code | python -
-            if ($LASTEXITCODE -ne 0) { throw "diagnostic source preparation failed" }
-            clang -std=c11 -O0 -g -Wall -Wextra -Werror -Wpedantic windows_publication_probe.c -lntdll -ladvapi32 -o observed.exe
-            if ($LASTEXITCODE -ne 0) { throw "diagnostic compile failed" }
-            foreach ($round in 1..12) {
-              foreach ($exe in @('.\original.exe','.\observed.exe')) {
-                & $exe $root > $null
-                if ($LASTEXITCODE -ne 0) { throw "probe=$exe round=$round exit=$LASTEXITCODE" }
-                if (@(Get-ChildItem -LiteralPath $root -Force).Count -ne 0) { throw "residual fixture after successful probe" }
-              }
-            }
-            Write-Host 'TWELVE_NATIVE_DIRECTORY_COMPARISONS_PASSED'
-          } finally { Pop-Location }
+          $inputs = @('target/path with spaces/producer','target/alternate')
+          foreach ($path in $inputs) {
+            New-Item -ItemType Directory -Path $path -Force | Out-Null
+            Set-Content -LiteralPath "$path/header.h" -Value 'test header'
+          }
+          $nativePython = (Get-Command python -CommandType Application -ErrorAction Stop).Source
+          $env:QPERIAPT_PYTHON = sh -c 'cygpath -au "$1"' sh $nativePython
+          if ($LASTEXITCODE -ne 0) { throw 'resolve failed' }
+          sh artifact/python-run.sh artifact/windows_build_cleanup.py @inputs
+          if ($LASTEXITCODE -ne 0) { throw 'cleanup failed' }
+          foreach ($path in $inputs) { if (Test-Path -LiteralPath $path) { throw 'producer root remains' } }
+          Write-Host 'WINDOWS_ISOLATED_PYTHON_INTAKE_PASSED'
