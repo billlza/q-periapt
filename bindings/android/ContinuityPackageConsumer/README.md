@@ -1,13 +1,13 @@
 # Android Continuity owner candidate
 
-[Download the Continuity Android Maven bundle.](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-continuity-android-0.2.0-maven.zip)
+[Download the Continuity Android Maven bundle.](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-continuity-android-0.2.1-maven.zip)
 
 ```sh
-curl -fLO https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-continuity-android-0.2.0-maven.zip
-unzip q-periapt-continuity-android-0.2.0-maven.zip
+curl -fLO https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-continuity-android-0.2.1-maven.zip
+unzip q-periapt-continuity-android-0.2.1-maven.zip
 ```
 
-Add its extracted `maven/` repository and `implementation("dev.qperiapt:q-periapt-continuity-android:0.2.0")`. The [standalone AAR](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-continuity-android-0.2.0.aar) is also available.
+Add its extracted `maven/` repository and `implementation("dev.qperiapt:q-periapt-continuity-android:0.2.1")`. The [standalone AAR](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-continuity-android-0.2.1.aar) is also available.
 
 This released adapter calls the existing `qpc-owner/1` engine through JNI.
 It is separate from the product SDK's ABI 2 Android package. Its present public

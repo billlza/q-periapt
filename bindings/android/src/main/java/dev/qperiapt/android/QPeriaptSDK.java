@@ -7,7 +7,6 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Future;
 import java.util.concurrent.FutureTask;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -255,12 +254,18 @@ public final class QPeriaptSDK {
      */
     static final class OwnedTask<T extends AutoCloseable> extends FutureTask<T> {
         private final Object publication = new Object();
-        private final AtomicBoolean started = new AtomicBoolean();
-        private final byte[] input;
+        // Both fields are guarded by publication. Once started, only the worker
+        // may release its snapshot, even if cancel(false) has already returned.
+        private boolean started;
+        private byte[] input;
         OwnedTask(Callable<T> work, byte[] input) { super(work); this.input = input; }
 
         @Override public boolean cancel(boolean mayInterruptIfRunning) {
-            synchronized (publication) { return super.cancel(false); }
+            synchronized (publication) {
+                boolean cancelled = super.cancel(false);
+                if (cancelled && !started) clearInput();
+                return cancelled;
+            }
         }
         @Override protected void set(T value) {
             synchronized (publication) {
@@ -287,21 +292,41 @@ public final class QPeriaptSDK {
         @Override public void run() {
             // FutureTask permits repeated run calls; only its admitted worker
             // may erase a snapshot still being read by the native operation.
-            if (!started.compareAndSet(false, true)) return;
-            try { super.run(); } finally { clearInput(); }
+            synchronized (publication) {
+                if (started || isCancelled()) return;
+                started = true;
+            }
+            try { super.run(); }
+            finally { synchronized (publication) { clearInput(); } }
         }
-        void clearInput() { if (input != null) Arrays.fill(input, (byte) 0); }
+        private void clearInput() {
+            if (input != null) {
+                Arrays.fill(input, (byte) 0);
+                input = null;
+            }
+        }
     }
 
     private static <T extends AutoCloseable> Future<T> submit(Executor executor, Callable<T> work, byte[] input) {
         // Clear the task-owned snapshot even when executor validation/allocation fails.
+        OwnedTask<T> task = null;
         try {
             Objects.requireNonNull(executor, "executor");
-            OwnedTask<T> task = new OwnedTask<>(work, input);
+            task = new OwnedTask<>(work, input);
             executor.execute(task);
             return task;
         } catch (RuntimeException | Error failure) {
-            if (input != null) Arrays.fill(input, (byte) 0);
+            if (task == null) {
+                if (input != null) Arrays.fill(input, (byte) 0);
+            } else if (!task.cancel(false) && !task.isCancelled()) {
+                // An executor may run inline before throwing. No caller can
+                // receive this completed result, so dispose of its native owner.
+                try { task.get().close(); }
+                catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    failure.addSuppressed(interrupted);
+                } catch (Exception | LinkageError cleanup) { failure.addSuppressed(cleanup); }
+            }
             throw failure;
         }
     }

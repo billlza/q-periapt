@@ -144,11 +144,11 @@ class JvmSDKPackageTests(unittest.TestCase):
             jvm.verify_maven(self.repository)
 
     def test_rehashed_coordinate_dependency_and_redirect_rejected(self):
-        self.pom = self.pom.replace("0.2.0", "0.1.5")
+        self.pom = self.pom.replace("0.2.1", "0.1.5")
         self.write_repository()
         with self.assertRaisesRegex(ValueError, "coordinate differs"):
             jvm.verify_maven(self.repository)
-        self.pom = self.pom.replace("0.1.5", "0.2.0")
+        self.pom = self.pom.replace("0.1.5", "0.2.1")
         self.write_repository()
         self.module["variants"][0]["dependencies"][0]["version"]["requires"] = "2.+"
         self.write_module_checksums()

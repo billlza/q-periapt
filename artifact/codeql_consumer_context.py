@@ -26,7 +26,7 @@ CONSUMERS = {
     "sdk-rust": sdk.FIXTURE,
 }
 CANDIDATE = "research/continuity-identity-candidate"
-ALIAS = "packages/q-periapt-continuity-0.2.0"
+ALIAS = "packages/q-periapt-continuity-0.2.1"
 
 
 def identity(path: Path) -> dict:

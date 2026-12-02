@@ -83,10 +83,10 @@ need shasum
 
 APPLE_RELEASE_PROFILE=legacy
 if [ "$#" -ne 0 ]; then
-	if [ "$#" -eq 2 ] && [ "$1" = "--profile" ] && [ "$2" = "sdk-020" ]; then
-		APPLE_RELEASE_PROFILE=sdk-020
+	if [ "$#" -eq 2 ] && [ "$1" = "--profile" ] && [ "$2" = "sdk-021" ]; then
+		APPLE_RELEASE_PROFILE=sdk-021
 	else
-		printf 'error: swift-xcframework-release.sh accepts only --profile sdk-020 or no arguments\n' >&2
+		printf 'error: swift-xcframework-release.sh accepts only --profile sdk-021 or no arguments\n' >&2
 		exit 2
 	fi
 fi
@@ -99,13 +99,13 @@ EXPECTED_IDENTITY_SHA1="2DA7764ED42B213AE04925B6261238B24C758FE1"
 EXPECTED_CERTIFICATE_SHA256="806673908A3DDCD558DCC8D3EF055085F1FFF100BDA0ACFB2E1315AFD652AC8D"
 CHECKSUM_COUNT=3
 CHECKSUM_FILES="CQPeriapt.xcframework.zip APPLE_DISTRIBUTION.json MANIFEST.json"
-if [ "$APPLE_RELEASE_PROFILE" = "sdk-020" ]; then
-	PRODUCT_VERSION="0.2.0"
+if [ "$APPLE_RELEASE_PROFILE" = "sdk-021" ]; then
+	PRODUCT_VERSION="0.2.1"
 	RELEASE_TAG="v$PRODUCT_VERSION"
 	EXPECTED_IDENTITY_SHA1="4C727F97A10E1721685E13D339D04047265EECCF"
 	EXPECTED_CERTIFICATE_SHA256="6C8412FD1C9FAEB286EEFE4518D20D500ED911CFE5695020F125B73B89A509B3"
 	CHECKSUM_COUNT=4
-	CHECKSUM_FILES="$CHECKSUM_FILES QPeriapt-Swift-SDK-0.2.0.zip"
+	CHECKSUM_FILES="$CHECKSUM_FILES QPeriapt-Swift-SDK-0.2.1.zip"
 fi
 RELEASE_FILES="$CHECKSUM_FILES SHA256SUMS"
 
@@ -171,8 +171,8 @@ case "$identity_line" in
 esac
 
 RELEASES_ROOT="$ROOT/target/qperiapt-apple-release-worktrees"
-if [ "$APPLE_RELEASE_PROFILE" = "sdk-020" ]; then
-	RELEASES_ROOT="$ROOT/target/qperiapt-apple-sdk-020-release-worktrees"
+if [ "$APPLE_RELEASE_PROFILE" = "sdk-021" ]; then
+	RELEASES_ROOT="$ROOT/target/qperiapt-apple-sdk-021-release-worktrees"
 fi
 RELEASE_ROOT="$RELEASES_ROOT/$SOURCE_COMMIT"
 WORKTREE_ROOT="$RELEASE_ROOT/source"
@@ -249,7 +249,7 @@ cleanup_owned_release_worktree() {
 cleanup_release_exit() {
 	exit_status=$?
 	trap - EXIT INT TERM
-	if [ "$APPLE_RELEASE_PROFILE" = "sdk-020" ] && [ "$RELEASE_COMPLETED" != "1" ]; then
+	if [ "$APPLE_RELEASE_PROFILE" = "sdk-021" ] && [ "$RELEASE_COMPLETED" != "1" ]; then
 		printf 'error: retained incomplete SDK signing attempt and diagnostics at %s\n' "$RELEASE_ROOT" >&2
 		if [ "$exit_status" -eq 0 ]; then exit_status=1; fi
 		exit "$exit_status"
@@ -338,8 +338,8 @@ sh "$WORKTREE_ROOT/artifact/swift-xcframework.sh" "$@"
 
 SOURCE_DIST="$SOURCE_OUT/q-periapt-swift-$PRODUCT_VERSION"
 PUBLIC_OUT="$ROOT/target/qperiapt-swift-xcframework"
-if [ "$APPLE_RELEASE_PROFILE" = "sdk-020" ]; then
-	PUBLIC_OUT="$ROOT/target/qperiapt-swift-sdk-020-release/$SOURCE_COMMIT"
+if [ "$APPLE_RELEASE_PROFILE" = "sdk-021" ]; then
+	PUBLIC_OUT="$ROOT/target/qperiapt-swift-sdk-021-release/$SOURCE_COMMIT"
 	if [ -e "$PUBLIC_OUT" ] || [ -L "$PUBLIC_OUT" ]; then
 		printf 'error: refusing to replace an existing SDK signed distribution\n' >&2
 		exit 1
@@ -391,7 +391,7 @@ codesign --verify --strict --verbose=4 "$PUBLIC_DIST/CQPeriapt.xcframework"
 release_worktree_python \
 	"$WORKTREE_ROOT/artifact/apple_distribution.py" validate-zip \
 	--artifact "$PUBLIC_DIST/CQPeriapt.xcframework.zip" --require-signature --profile "$APPLE_RELEASE_PROFILE"
-if [ "$APPLE_RELEASE_PROFILE" = "sdk-020" ]; then
+if [ "$APPLE_RELEASE_PROFILE" = "sdk-021" ]; then
 	mkdir "$PUBLIC_OUT/evidence"
 	mkdir "$PUBLIC_OUT/evidence/apple-consumer-evidence" "$PUBLIC_OUT/evidence/installed-consumer-evidence"
 	for evidence_file in SCHEMES.json SCHEMES.log MACOS_ARM64-arm64.log MACOS_ARM64-arm64.linkmap IOS_DEVICE.log IOS_SIMULATOR.log IOS_DEVICE-arm64 IOS_SIMULATOR-arm64 IOS_SIMULATOR-x86_64; do
@@ -448,13 +448,13 @@ names = (
     "MANIFEST.json",
     "SHA256SUMS",
 )
-if profile == "sdk-020":
-    names += ("QPeriapt-Swift-SDK-0.2.0.zip",)
+if profile == "sdk-021":
+    names += ("QPeriapt-Swift-SDK-0.2.1.zip",)
 document = {
-    "schema_version": 3 if profile == "sdk-020" else 2,
+    "schema_version": 3 if profile == "sdk-021" else 2,
     "kind": "qperiapt.apple_static_xcframework_release_completion",
     **({"profile": profile, "release_claim_eligible": False,
-        "publication_performed": False} if profile == "sdk-020" else {}),
+        "publication_performed": False} if profile == "sdk-021" else {}),
     "source_commit": source_commit,
     "release_identity": {
         "product_version": product_version,

@@ -92,10 +92,10 @@ RUST_SPARSE_AGGREGATE_MAX_BYTES = 128 * 1024 * 1024
 RUST_SPARSE_INDEX_MAX_WORKERS = 8
 RUST_SPARSE_LOCK_MAX_BYTES = 4 * 1024 * 1024
 RUST_SPARSE_MAX_REGISTRY_PACKAGES = 256
-# Browser Continuity has 259 registry entries. Handle-relative CLI scanning
-# adds twelve reviewed entries (271 total), without upgrading existing packages.
-# Keep the smaller normalized/fuzz resource bound and all byte/time bounds unchanged.
-RUST_WORKSPACE_MAX_REGISTRY_PACKAGES = 271
+# The released workspace had 271 entries. The 0.2.1 graph contains 276,
+# including plist and quick-xml for the macOS storage probe. Each locked
+# version/checksum is verified under the existing network and byte limits.
+RUST_WORKSPACE_MAX_REGISTRY_PACKAGES = 276
 RUST_SPARSE_ACCEPTANCE_TIMEOUT_SECONDS = 275
 RUST_SPARSE_HELPER_TIMEOUT_SECONDS = 295
 RUST_SPARSE_TOTAL_TIMEOUT_SECONDS = 300
@@ -604,7 +604,11 @@ def _parse_cargo_lock_scope(
                 raise RustPublishContractError(
                     f"{lock_label} contains a duplicate local package: {name}"
                 )
-            if name == "q-periapt-continuity" and version != "0.2.0":
+            if name == "q-periapt-continuity" and not (
+                version in {"0.2.0", "0.2.1"}
+                and any(isinstance(p, dict) and p.get("name") == "q-periapt-core"
+                        and "source" not in p and p.get("version") == version for p in raw_packages)
+            ):
                 raise RustPublishContractError(
                     f"{lock_label} private browser candidate version differs"
                 )
@@ -2927,11 +2931,24 @@ class MlKemArchiveContract:
     symbol_count: int
 
 
+# The maintained wrapper is the qualified mlkem-native 2.1.0 source with its Darwin assembler spelling.
+_SDK_021_LOCAL_SOURCE_SHA256 = {
+    **_SDK_020_LOCAL_SOURCE_SHA256,
+    "build.rs": "1e89c501e60b698e8fa0f590a03af59d9fafe930da687c9da043cdec0977bd8f",
+    "src/mlkem_config.h": "fdb7d118a0a9e679fa240dc5549d4078c385a240bb228f7f51ff17713e76345b",
+    "src/build_support.rs": "0cf0cbce143fc4d5c065de1c4c9afc8038d413b6871ec341be36b1afa486a85d",
+    "src/lib.rs": "940cc339899d0262c66d5b7066fd740515d79842b797828435c50f77f0daf275",
+    "src/tests.rs": "d3e2de2ca5b6999232935b93a1711ac0fceeb86a687291ed3cd392bd0372d385",
+}
+
+
 def _mlkem_source_digests(package_version: str) -> Mapping[str, str]:
     if package_version == "0.1.5":
         return _EXPECTED_LOCAL_SOURCE_SHA256
     if package_version == "0.2.0":
         return _SDK_020_LOCAL_SOURCE_SHA256
+    if package_version == "0.2.1":
+        return _SDK_021_LOCAL_SOURCE_SHA256
     raise RustPublishContractError(
         f"unsupported sys crate source profile: {package_version!r}"
     )

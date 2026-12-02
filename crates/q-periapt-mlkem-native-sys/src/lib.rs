@@ -39,9 +39,9 @@ pub fn active_implementation_id() -> &'static str {
     #[cfg(qpn_mlkem_x86_dispatch)]
     {
         if raw::avx2_available() {
-            "mlkem-native-2.0.0/x86_64-native-arith+fips202-avx2"
+            "mlkem-native-2.1.0/x86_64-native-arith+fips202-avx2"
         } else {
-            "mlkem-native-2.0.0/portable-c"
+            "mlkem-native-2.1.0/portable-c"
         }
     }
     #[cfg(not(qpn_mlkem_x86_dispatch))]

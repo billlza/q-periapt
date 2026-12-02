@@ -35,6 +35,7 @@ def manifest(data: bytes, root: Path) -> bytes:
     require((parsed['package']['name'], parsed['package']['version']) in {
                 ('q-periapt-continuity-identity-candidate', '0.0.0'),
                 ('q-periapt-continuity', '0.2.0'),
+                ('q-periapt-continuity', '0.2.1'),
             } and parsed['package']['publish'] is False,
             'candidate package identity differs')
     require(parsed['profile']['release'] == {'opt-level': 3, 'lto': 'thin', 'codegen-units': 1,

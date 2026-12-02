@@ -495,7 +495,7 @@ fn unknown_commit_outcomes_reconcile_the_same_command_without_a_second_advance()
             c.store = AnchorStore {
                 active: Some(Box::new(Active {
                     transferred: None,
-                    db,
+                    db: db.into(),
                     wrapping,
                     signer,
                     pin,
@@ -1029,7 +1029,7 @@ fn with_fault_database(
     c.store = AnchorStore {
         active: Some(Box::new(Active {
             transferred: None,
-            db,
+            db: db.into(),
             wrapping,
             signer,
             pin,

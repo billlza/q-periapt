@@ -1,10 +1,10 @@
 # Installed Continuity C owner companion
 
-[Download the Linux x86_64 Continuity C header and library.](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-continuity-native-0.2.0-x86_64-unknown-linux-gnu.zip)
+[Download the Linux x86_64 Continuity C header and library.](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-continuity-native-0.2.1-x86_64-unknown-linux-gnu.zip)
 
 ```sh
-curl -fLO https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-continuity-native-0.2.0-x86_64-unknown-linux-gnu.zip
-unzip q-periapt-continuity-native-0.2.0-x86_64-unknown-linux-gnu.zip
+curl -fLO https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-continuity-native-0.2.1-x86_64-unknown-linux-gnu.zip
+unzip q-periapt-continuity-native-0.2.1-x86_64-unknown-linux-gnu.zip
 ```
 
 Use the extracted `include/qpc_owner.h` and `lib/libq_periapt_continuity_c_consumer.so`.
@@ -15,7 +15,7 @@ publishes the initial configuration and wrapping key, then creates the original
 enrollment owner. The host obtains account approval and signed grants from its
 chosen authority. Use the explicit reconcile/open paths for uncertain or existing
 state; an open failure never authorizes creating a replacement identity.
-The 0.2.0 companion snapshot retains `qpc-owner/1`, separate from SDK ABI 2.
+The 0.2.1 companion snapshot retains `qpc-owner/1`, separate from SDK ABI 2.
 Its 158 functions, 70 records, callback and 112 constants keep their existing
 declarations. The [distribution contract](../../../docs/continuity/SOURCE_DISTRIBUTION_0_2.md)
 records the formal package identity and selected-archive admission steps.

@@ -121,7 +121,7 @@ class PhysicalSDKAdmissionTests(unittest.TestCase):
             result = subprocess.run(['sh','-c',block], env={**clean,**selected,'QPERIAPT_ANDROID_CONSUMER_PROFILE':profile},
                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=30, check=False)
             self.assertEqual(result.returncode, 0, result.stderr.decode())
-            self.assertEqual(result.stdout, b'sdk-020:36:4096:page-size:device-time\n')
+            self.assertEqual(result.stdout, b'sdk-021:36:4096:page-size:device-time\n')
         for key, value in (('QPERIAPT_ANDROID_RELEASE_MODE','0'),('QPERIAPT_ALLOW_DIRTY_ANDROID_DEVICE','1'),
                            ('QPERIAPT_ANDROID_BOOT_AVD','1'),('QPERIAPT_ANDROID_EXPECT_DEVICE_KIND','emulator'),
                            ('QPERIAPT_ANDROID_EXPECT_DEVICE_KIND','any'),('QPERIAPT_ANDROID_EXPECT_ABI','x86_64'),
