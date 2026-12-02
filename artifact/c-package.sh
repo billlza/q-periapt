@@ -813,9 +813,9 @@ require(
     "mlkem-native license choices are incomplete",
 )
 if profile == "sdk-021":
-    vendor_count = "119 vendored"
-    vendor_commit = "d1b2fe782888bdb761a50336012923180be7f502"
-    vendor_archive = "7c7a10464ba3c62d5657a70da495539ab7f28e464cff80eb9d8173e2bc91c4d3"
+    vendor_count = "139 vendored"
+    vendor_commit = "4d69d6b0358e678e3a694ea1bb8404a41770f68e"
+    vendor_archive = "679a75ea434f5fde5bbb5ff6e08a17bda13d7bfbb0b89220c0a721b6832b70b7"
 else:
     vendor_count = "118 vendored"
     vendor_commit = "0ba906cb14b1c241476134d7403a811b382ca498"

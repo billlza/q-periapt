@@ -11,7 +11,7 @@ import tomllib
 
 import rust_sdk_profile as sdk
 from crates_io_registry_metadata import registry_metadata
-from evidence_io import load_json_object_snapshot
+from evidence_io import load_json_object_snapshot, parse_strict_json_bytes
 from installed_rust_graph import verify_resolution
 
 VERSION = "0.2.1"
@@ -37,7 +37,7 @@ def exercise_cli(cli, work):
     lock.write_text('version=4\n[[package]]\nname="sample"\nversion="1.0.0"\n')
     subprocess.run([cli, "sbom", "--lock", lock, "--out", report], check=True, capture_output=True, timeout=30)
     saved = report.read_bytes()
-    sdk.require([c["purl"] for c in json.loads(saved)["components"]] == ["pkg:cargo/sample@1.0.0"],
+    sdk.require([c["purl"] for c in parse_strict_json_bytes(saved, label="installed SBOM")["components"]] == ["pkg:cargo/sample@1.0.0"],
                 "installed CLI lost a package")
     lock.write_text('version=4\n[[package]]\nname="unterminated\n')
     failure = subprocess.run([cli, "sbom", "--lock", lock, "--out", report], capture_output=True, timeout=30)
@@ -47,7 +47,7 @@ def exercise_cli(cli, work):
     text = subprocess.run([cli, "scan", absent], capture_output=True, timeout=30)
     structured = subprocess.run([cli, "scan", absent, "--json"], capture_output=True, timeout=30)
     sdk.require(text.returncode == structured.returncode == 1 and b"scan incomplete" in text.stderr
-                and b"no legacy" not in text.stdout and json.loads(structured.stdout)["complete"] is False,
+                and b"no legacy" not in text.stdout and parse_strict_json_bytes(structured.stdout, label="installed scan")["complete"] is False,
                 "installed scan reports disagree on incomplete input")
 
 
@@ -142,8 +142,8 @@ def build(source_report, pin, out):
         (consumer / "Cargo.lock").write_bytes(lock)
         stdout = sdk.command(["cargo", "test", "--offline"], out / "consumer-test", consumer, environment=env)
         sdk.verify_consumer_tests(stdout)
-        metadata = json.loads(sdk.command(["cargo", "metadata", "--locked", "--offline", "--format-version", "1"],
-                                          out / "consumer-metadata", consumer, environment=env))
+        metadata = parse_strict_json_bytes(sdk.command(["cargo", "metadata", "--locked", "--offline", "--format-version", "1"],
+                                          out / "consumer-metadata", consumer, environment=env), label="installed Cargo metadata")
         resolution = verify_resolution(metadata, consumer, (consumer / "Cargo.lock").read_bytes(), lock,
                                       consumer_name=sdk.CONSUMER_NAME,
                                       versions={n:VERSION for n in sdk.CONSUMER_CRATES})

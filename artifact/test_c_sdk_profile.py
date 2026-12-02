@@ -47,6 +47,8 @@ class CSDKProfileTests(unittest.TestCase):
         cbom = cbom_fixture.SDKCBOMContractTests()
         cbom.setUp()
         self.addCleanup(cbom.doCleanups)
+        cbom.document["metadata"]["component"]["version"] = "0.2.1"
+        cbom.document["metadata"]["properties"][0]["value"] = "native-sdk-021"
         (self.package / "share/q-periapt/bom/cbom.cdx.json").write_bytes(cpm.canonical_json(cbom.document))
         self.seal()
 

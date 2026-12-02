@@ -79,7 +79,7 @@ def normalized_cargo_lock(
             (
                 "[[package]]",
                 f'name = "{name}"',
-                'version = "0.2.0"' if name == "q-periapt-continuity"
+                'version = "0.2.1"' if "q-periapt-continuity" in local_names
                 else 'version = "0.1.5"',
                 "",
             )
@@ -1351,6 +1351,7 @@ class RustPublishContractTests(unittest.TestCase):
         # alongside syn 2.0.119 (46 -> 47), preserving the workspace graph.
         # fips204 0.5 removes its sha2 dependency, so the detached fuzz graph
         # drops that sole-use package (47 -> 46); the workspace still uses it.
+        # The maintenance workspace adds four registry entries for its updated dependency graph.
         workspace = (ROOT / "Cargo.lock").read_bytes()
         fuzz = (ROOT / "fuzz" / "Cargo.lock").read_bytes()
         self.assertEqual(
@@ -1360,7 +1361,7 @@ class RustPublishContractTests(unittest.TestCase):
                     scope="workspace",
                 )
             ),
-            271,
+            275,
         )
         self.assertEqual(
             len(
@@ -1408,9 +1409,10 @@ class RustPublishContractTests(unittest.TestCase):
                 rust_publish_contract._parse_cargo_lock_scope(
                     normalized_cargo_lock(local_names=local | {candidate}), scope=scope
                 )
-        marker = f'name = "{candidate}"\nversion = "0.2.0"'.encode()
+        marker = f'name = "{candidate}"\nversion = "0.2.1"'.encode()
         for replacement, message in (
-            (marker.replace(b'0.2.0', b'0.0.0'), "version differs"),
+            (marker.replace(b'0.2.1', b'0.2.0'), "version differs"),
+            (marker.replace(b'0.2.1', b'0.0.0'), "version differs"),
             (marker + b'\nsource = "registry+https://github.com/rust-lang/crates.io-index"\nchecksum = "'
              + b'a' * 64 + b'"', "required local package from crates.io"),
         ):
@@ -1428,7 +1430,7 @@ class RustPublishContractTests(unittest.TestCase):
 
     def test_browser_dependency_capacity_is_bounded_by_lock_scope(self) -> None:
         for scope, local, limit in (
-            ("workspace", RUST_WORKSPACE_LOCAL_CRATES, 271),
+            ("workspace", RUST_WORKSPACE_LOCAL_CRATES, 275),
             ("normalized-backends", RUST_NORMALIZED_LOCAL_CRATES, 256),
             ("fuzz", RUST_FUZZ_LOCAL_CRATES, 256),
         ):
@@ -1447,7 +1449,7 @@ class RustPublishContractTests(unittest.TestCase):
 
     def test_sparse_helper_receipt_uses_the_same_scope_capacity(self) -> None:
         for scope, local, limit in (
-            ("workspace", RUST_WORKSPACE_LOCAL_CRATES, 271),
+            ("workspace", RUST_WORKSPACE_LOCAL_CRATES, 275),
             ("normalized-backends", RUST_NORMALIZED_LOCAL_CRATES, 256),
             ("fuzz", RUST_FUZZ_LOCAL_CRATES, 256),
         ):

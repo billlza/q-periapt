@@ -186,7 +186,7 @@ fn configured_build(
             build.flag(flag);
         }
         if build.get_compiler().is_like_gnu() {
-            // Pinned cc 1.11.1 supplies this exact GNU/Linux x86-64 baseline.
+            // Pinned cc 1.12.0 supplies this exact GNU/Linux x86-64 baseline.
             // Remove only our builder flag; defaults and environment flags
             // remain subject to the full uniqueness and ISA checks below.
             build.remove_flag("-march=x86-64");
@@ -304,6 +304,9 @@ fn compile_native_assembly(
         .into());
     }
     let wrapper = if implementation == build_support::MlKemImplementation::X86_64Dispatch {
+        // 2.1.0 guards the hand-written AVX2 kernels with the assembler's
+        // target feature. Keep the dispatcher and all C code at baseline ISA.
+        assembly.asm_flag("-mavx2");
         X86_ASSEMBLY_WRAPPER
     } else {
         NATIVE_ASSEMBLY_WRAPPER
