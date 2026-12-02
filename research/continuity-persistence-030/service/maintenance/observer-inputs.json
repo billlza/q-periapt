@@ -1,0 +1,23 @@
+{
+  "Cargo.lock": "18f5b236b2cbac19ae851a575189c2f602318c5846b7d618b896424e749971c7",
+  "Cargo.toml": "e9ca074f8496a6ad7c9acb7423b1efb5f7aa9f882570df32b435b62a1256c18d",
+  "build.rs": "82411fcbb810cabb97aaf4a169b10da6fa4bab272f1fa558b344a1b144b40cfd",
+  "native/memory.c": "30df6547cc8938dff4b2b17bed0b282fb0112939641470a9468bd2f282010153",
+  "packages/q-periapt-continuity-0.2.0/tests/owned_connection.rs": "00373b22f74044346f192638728a0c4c80d9930d799f3b99e7b4dfc24ffb940a",
+  "packages/q-periapt-continuity-0.2.0/tests/owned_connection/enrollment.rs": "bd784dde18a7ba198790398b062164078a4da3803c5a461355bf7473ebd80717",
+  "packages/q-periapt-continuity-0.2.0/tests/owned_connection/platform.rs": "2cdc7adbe135b62fdb2c34c7bf198d2eb1b9091bc34890de3cbc77926baba0a6",
+  "packages/q-periapt-continuity-0.2.0/tests/owned_connection/publication.rs": "2cb0cb114e76b49f7fafae71f83cca944cd72b2d141c00acd32f7e3fcfc5e883",
+  "packages/q-periapt-continuity-0.2.0/tests/owned_connection/reopen.rs": "462e53fe62c1a52b84039380e1f70aab09c4d0da2df49475a857c07e69f5570f",
+  "packages/q-periapt-continuity-0.2.0/tests/owned_connection/replacement.rs": "1e08a4eaf5c5da3bdd003a5c7daf34e5f41c3971d37e543f00f2fb806e98d0cc",
+  "packages/q-periapt-continuity-0.2.0/tests/owned_connection/retirement.rs": "32b82527076e1aa9b9e1955efd34524f68ff34b48bf5fe3f92076d9b2a71e64e",
+  "packages/q-periapt-continuity-0.2.0/tests/owned_connection/roster_renewal.rs": "0c506bc5dde1782280ba15a65864fd6290564a06394898551da32efbb93a6cad",
+  "tests/concurrent_service.rs": "79fc0eb905aabb069cd8a6ceaac53bee5ef1ae8d1629cab62e1363cf60ac5e3d",
+  "tests/journal_fanout.rs": "4335ee7c4826f7e9f6c3d32f3f41c7b42c6347bf2291776e8dc9bc36a10ea9cf",
+  "tests/journal_lifecycle.rs": "ace759e8f2b7dc11be3e652762a22bd30e1fad3f40400dbad6f3465510b90264",
+  "tests/observer_account.rs": "10a41eb4e9f5a4b9dd571f92bff0fed709ecf25b4cfc5da6a448fb0d4646fc93",
+  "tests/observer_io.rs": "b8f6c8cdfafbe0c3f46fbfc254775305e6c8c9c9a478481896bf481c04fa40c2",
+  "tests/observer_peer.rs": "7f2b7c3d2b10b7ea30c87463c96eec10357b26f48c33be5c1d4b239aee451cfe",
+  "tests/observer_phase.rs": "320ec1b2b0b7e8b152b321d4e29cf9a0e63a6d85e88b2cfac9d4071e3bc5eb76",
+  "tests/shared_queue.rs": "0ad9c177998f5e8e8d9592163a71c6b92cb0f6fc4be33da5f6235ca337c7777f",
+  "tests/shared_service.rs": "8a6f02e8628ac097cb4da9700ca4f1e5c79c3befd0b7711e62e2a1f192ea6804"
+}

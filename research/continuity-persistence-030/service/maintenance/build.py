@@ -1,0 +1,310 @@
+"""Build the unchanged public service workloads against the maintenance or research engine."""
+
+import argparse
+import hashlib
+import json
+import os
+import shutil
+import subprocess
+import tarfile
+import tomllib
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SERVICE = HERE.parent
+ROOT = SERVICE.parents[2]
+ENGINE = "q-periapt-continuity"
+VERSION = "0.2.1"
+STORAGE = "crates/q-periapt-host-store/src/filesystem/media/drains.rs"
+BASE_STORAGE = "70253061bc6c45f9265902f5bf441c6351f0f363872590848c992341afd7abe0"
+RESEARCH_STORAGE = "8b48b88b2b4c58740730a7679f7426d051e58e205a47ff5c50715e33637476c4"
+PATCH_SHA256 = "979a72d86d4eb554dff7c2cb20d046cb4dc779e9cb94ff8c885252f3dd21faf2"
+NAMES = ("journal_lifecycle", "concurrent_service", "shared_service")
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def info(path):
+    return json.loads(path.read_bytes())
+
+
+def emit(path, value):
+    with path.open("x") as target:
+        json.dump(value, target, indent=2, sort_keys=True)
+        target.write("\n")
+
+
+def replace(path, old, new):
+    source = path.read_text()
+    require(source.count(old) == 1, f"unexpected observer input in {path.name}")
+    path.write_text(source.replace(old, new))
+
+
+def prepare_observer(source, dest):
+    inputs = info(HERE / "observer-inputs.json")
+    frozen = info(SERVICE / "dependencies/coalescing-sources.json")["merged"][
+        "observers"
+    ]
+    require(
+        all(inputs.get(k) == v for k, v in frozen.items()),
+        "registered workload differs",
+    )
+    for name, digest in inputs.items():
+        src = source / name
+        require(sha(src) == digest, "changed workload file " + name)
+        path = dest / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, path)
+    for name in ("concurrent_service", "shared_service"):
+        path = dest / "tests" / (name + ".rs")
+        replace(
+            path,
+            "let io = q_periapt_host_store::filesystem::research_io_counts();",
+            "let io = q_periapt_host_store::filesystem::research_io_counts();\n        let media_before = q_periapt_host_store::filesystem::service_media_counts();",
+        )
+        replace(
+            path,
+            "let after = q_periapt_host_store::filesystem::research_io_counts();",
+            "let after = q_periapt_host_store::filesystem::research_io_counts();\n        let media_after = q_periapt_host_store::filesystem::service_media_counts();",
+        )
+        replace(
+            path,
+            "            before,\n            end,",
+            "            before,\n            end,\n            media_after.iter().zip(media_before).map(|(a,b)| a-b).collect::<Vec<_>>(),",
+        )
+        replace(
+            path,
+            "let (elapsed, io, before, after) = timed?;",
+            "let (elapsed, io, before, after, media) = timed?;",
+        )
+        replace(path, '"backend_io":io,', '"backend_io":io,"media_io":media,')
+    manifest = dest / "Cargo.toml"
+    manifest.write_text(
+        manifest.read_text().replace('version="=0.2.0"', 'version="=0.2.1"')
+    )
+
+
+def archive_source(revision, product, work):
+    required = [
+        "Cargo.toml",
+        "Cargo.lock",
+        "crates",
+        "research/continuity-identity-candidate",
+        "ctstats",
+        "models",
+        "services",
+    ]
+    with (work / "source.tar").open("xb") as output:
+        subprocess.run(
+            ["git", "archive", revision, *required], check=True, cwd=ROOT, stdout=output
+        )
+    with tarfile.open(work / "source.tar") as source:
+        source.extractall(product, filter="data")
+
+
+def installed_source(args, product):
+    sdk, engine = info(args.sdk_report), info(args.engine_report)
+    require(
+        sha(args.sdk_report) == args.sdk_sha
+        and sha(args.engine_report) == args.engine_sha,
+        "installed report pin differs",
+    )
+    require(
+        sdk["base_commit"] == args.revision
+        and sdk["version"] == VERSION
+        and sdk["profile"] == "sdk-021"
+        and sdk["git_dirty"] is False
+        and sdk["diagnostic_only"] is False
+        and sdk["sources_unchanged"] is True
+        and engine["completed"] is True
+        and engine["source_commit"] == args.revision,
+        "installed packages have a different source or qualification status",
+    )
+    pins = {}
+    for name, record in [*sdk["crates"].items(), (ENGINE, engine["archive"])]:
+        filename = f"{name}-{VERSION}.crate"
+        require(record["file"] == filename, "wrong archive name")
+        path = (
+            args.engine_report.parent
+            if name == ENGINE
+            else args.sdk_report.parent / "crates"
+        ) / filename
+        require(sha(path) == record["sha256"], "archive differs: " + name)
+        pins[name] = sha(path)
+        prefix = filename.removesuffix(".crate") + "/"
+        directory = product / (
+            "research/continuity-identity-candidate"
+            if name == ENGINE
+            else "crates/" + name
+        )
+        directory.mkdir(parents=True)
+        with tarfile.open(path) as archive:
+            for member in archive.getmembers():
+                require(
+                    member.isfile() and member.name.startswith(prefix),
+                    "unexpected archive member",
+                )
+                relative = member.name.removeprefix(prefix)
+                require(
+                    relative in record["files"]
+                    and not Path(relative).is_absolute()
+                    and ".." not in Path(relative).parts,
+                    "archive member not in report",
+                )
+                target = directory / relative
+                target.parent.mkdir(parents=True, exist_ok=True)
+                with archive.extractfile(member) as source, target.open("xb") as dest:
+                    shutil.copyfileobj(source, dest)
+    return pins
+
+
+def run(args):
+    work = args.work.resolve()
+    work.mkdir(mode=0o700)
+    observer = work / "observer"
+    prepare_observer(args.observer, observer)
+    product = work / "product"
+    require(
+        len(args.revision) == 40
+        and subprocess.check_output(
+            ["git", "rev-parse", args.revision + "^{commit}"], cwd=ROOT, text=True
+        ).strip()
+        == args.revision,
+        "select an exact source commit",
+    )
+    pins = {}
+    if args.sdk_report:
+        pins = installed_source(args, product)
+    else:
+        archive_source(args.revision, product, work)
+    require(
+        sha(product / STORAGE) == BASE_STORAGE, "unregistered maintenance scheduler"
+    )
+    if args.preenrolled:
+        patch = SERVICE / "preenrolled-drains.patch"
+        require(sha(patch) == PATCH_SHA256, "unregistered research patch")
+        subprocess.run(
+            ["patch", "-f", "-p1", "-i", str(patch)], cwd=product, check=True
+        )
+    expected_storage = RESEARCH_STORAGE if args.preenrolled else BASE_STORAGE
+    require(sha(product / STORAGE) == expected_storage, "wrong compiled scheduler")
+    lock = product / "research/continuity-identity-candidate/Cargo.lock"
+    shutil.copyfile(lock, observer / "Cargo.lock")
+    environment = dict(
+        os.environ,
+        CARGO_TARGET_DIR=str(args.cache.resolve()),
+        RUSTFLAGS="-Dwarnings --cfg qperiapt_performance_evidence",
+    )
+
+    def cargo(command, stem):
+        with (
+            (work / (stem + ".jsonl")).open("xb") as out,
+            (work / (stem + ".log")).open("xb") as err,
+        ):
+            subprocess.run(
+                ["cargo", "+1.98.1", *command],
+                cwd=observer,
+                env=environment,
+                check=True,
+                stdout=out,
+                stderr=err,
+            )
+
+    cargo(["metadata", "--offline", "--format-version", "1"], "resolution")
+    metadata = info(work / "resolution.jsonl")
+    internal = {
+        p["name"]: p
+        for p in metadata["packages"]
+        if p["name"].startswith("q-periapt-")
+        and p["name"] != "q-periapt-continuity-throughput-observer"
+    }
+    expected = set(
+        tomllib.loads((observer / "Cargo.toml").read_text())["patch"]["crates-io"]
+    )
+    require(set(internal) == expected, "different Q-Periapt dependency closure")
+    for name, p in internal.items():
+        folder = (
+            "research/continuity-identity-candidate"
+            if name == ENGINE
+            else "crates/" + name
+        )
+        require(
+            p["source"] is None
+            and p["version"] == VERSION
+            and Path(p["manifest_path"]).resolve() == product / folder / "Cargo.toml",
+            "unbound product " + name,
+        )
+    cargo(
+        [
+            "test",
+            "--release",
+            "--locked",
+            "--offline",
+            "--no-run",
+            "--message-format=json",
+            *[part for name in NAMES for part in ("--test", name)],
+        ],
+        "build",
+    )
+    binaries = {}
+    for line in (work / "build.jsonl").read_bytes().splitlines():
+        row = json.loads(line)
+        if row.get("executable") and row["target"]["name"] in NAMES:
+            binaries[row["target"]["name"]] = Path(row["executable"])
+    require(set(binaries) == set(NAMES), "missing workload executable")
+    for mode in ("qualification", "shared"):
+        directory = work / mode / "qual-candidate"
+        directory.mkdir(parents=True)
+        files = {}
+        for name in NAMES[:2]:
+            compiled = binaries[
+                "shared_service"
+                if mode == "shared" and name == "concurrent_service"
+                else name
+            ]
+            shutil.copy2(compiled, directory / name)
+            files[name] = sha(directory / name)
+        emit(
+            directory / "identity.json",
+            {
+                "mode": mode,
+                "variant": "candidate",
+                "binaries": files,
+                "release_lock": sha(observer / "Cargo.lock"),
+                "rustc": subprocess.check_output(
+                    ["rustc", "+1.98.1", "-V"], text=True
+                ).strip(),
+                "product_revision": args.revision,
+                "product_archives": pins,
+                "workload_sources": sha(HERE / "observer-inputs.json"),
+                "scheduler": sha(product / STORAGE),
+                "sink": "files",
+                "treatment": "preenrolled" if args.preenrolled else "maintenance",
+            },
+        )
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ("observer", "work", "cache"):
+        parser.add_argument(key, type=Path)
+    parser.add_argument("--revision", required=True)
+    parser.add_argument("--sdk-report", type=Path)
+    parser.add_argument("--sdk-sha")
+    parser.add_argument("--engine-report", type=Path)
+    parser.add_argument("--engine-sha")
+    parser.add_argument("--preenrolled", action="store_true")
+    args = parser.parse_args()
+    credentials = (args.sdk_report, args.sdk_sha, args.engine_report, args.engine_sha)
+    if any(credentials) and not all(credentials):
+        parser.error(
+            "installed builds require both source reports and their independently supplied digests"
+        )
+    run(args)

@@ -1,0 +1,318 @@
+--- a/crates/q-periapt-host-store/src/filesystem/media/drains.rs
++++ b/crates/q-periapt-host-store/src/filesystem/media/drains.rs
+@@ -1,27 +1,37 @@
+ // SPDX-License-Identifier: Apache-2.0 OR MIT
+-//! One full media flush can acknowledge only files pushed before its snapshot.
++//! Register contended files before their individual pushes. A full completion
++//! can cover a frozen registration only after that file's push succeeded.
+ use rustix::io::Errno;
+-use std::sync::atomic::{AtomicU64, Ordering};
++use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
+ use std::sync::{Arc, Mutex, OnceLock, TryLockError};
+ 
+ const MAX_WAITERS: usize = 16;
+ type Completion = Arc<OnceLock<rustix::io::Result<()>>>;
+ 
+-// One enrolled caller drives the next flush. If it unwinds or the owner
+-// mutex is poisoned, every caller waiting on this round receives an error.
+-struct Elected(Completion);
+-impl Drop for Elected {
++// A panic while pushing one file or driving a full flush must wake its waiters.
++struct Signal(Completion);
++impl Signal {
++    fn finish(&self, result: rustix::io::Result<()>) -> rustix::io::Result<()> {
++        self.0.set(result).map_err(|_| Errno::IO)?;
++        result
++    }
++}
++impl Drop for Signal {
+     fn drop(&mut self) {
+         self.0.get_or_init(|| Err(Errno::IO));
+     }
+ }
+ 
+ #[derive(Default)]
++struct Round {
++    result: Completion,
++    driver: AtomicBool,
++}
++#[derive(Default)]
+ struct Waiting {
+-    completion: Option<Completion>,
+-    count: usize,
+-}
+-
++    round: Option<Arc<Round>>,
++    members: Vec<Completion>,
++}
+ #[derive(Default)]
+ pub(super) struct Drains {
+     owner: Mutex<()>,
+@@ -32,18 +42,25 @@
+ }
+ 
+ impl Drains {
+-    fn drain(&self, full: impl FnOnce() -> rustix::io::Result<()>) -> rustix::io::Result<()> {
+-        // Every member of this snapshot finished its own fsync before enrolment.
+-        // New arrivals join the next round even if this full sync is still running.
+-        let ready = std::mem::take(&mut *self.waiting.lock().map_err(|_| Errno::IO)?);
+-        let result = full();
++    fn full(&self, full: impl FnOnce() -> rustix::io::Result<()>) -> rustix::io::Result<()> {
+         self.drains.fetch_add(1, Ordering::Relaxed);
+         #[cfg(qperiapt_performance_evidence)]
+         crate::filesystem::io_observations::drained();
+-        if let Some(completion) = ready.completion {
+-            completion.set(result).map_err(|_| Errno::IO)?;
+-        }
+-        result
++        full()
++    }
++
++    fn drain(&self, full: impl FnOnce() -> rustix::io::Result<()>) -> rustix::io::Result<()> {
++        let frozen = std::mem::take(&mut *self.waiting.lock().map_err(|_| Errno::IO)?);
++        let Some(round) = frozen.round else {
++            return self.full(full);
++        };
++        let signal = Signal(Arc::clone(&round.result));
++        for member in frozen.members {
++            // The member itself reports a failed push. Independent successful
++            // members can still be covered by the following full completion.
++            let _individual_outcome = member.wait();
++        }
++        signal.finish(self.full(full))
+     }
+ 
+     pub(super) fn sync(
+@@ -59,36 +76,45 @@
+             Err(TryLockError::WouldBlock) => {}
+             Err(TryLockError::Poisoned(_)) => return Err(Errno::IO),
+         }
+-        push()?;
++        let (registration, round) = {
++            let mut pending = self.waiting.lock().map_err(|_| Errno::IO)?;
++            if pending.members.len() == MAX_WAITERS {
++                drop(pending);
++                push()?;
++                self.pushes.fetch_add(1, Ordering::Relaxed);
++                return self.full(full);
++            }
++            let registration = Signal(Completion::default());
++            let round = Arc::clone(pending.round.get_or_insert_with(Arc::default));
++            pending.members.push(Arc::clone(&registration.0));
++            (registration, round)
++        };
++        // Registering establishes no durability. The driver waits outside the
++        // admission lock, and each caller checks its own push result first.
++        if let Err(error) = registration.finish(push()) {
++            let mut pending = self.waiting.lock().map_err(|_| Errno::IO)?;
++            pending
++                .members
++                .retain(|member| !Arc::ptr_eq(member, &registration.0));
++            if pending.members.is_empty() {
++                pending.round = None;
++            }
++            return Err(error);
++        }
+         self.pushes.fetch_add(1, Ordering::Relaxed);
+-        let (completion, elected) = {
+-            let mut waiting = self.waiting.lock().map_err(|_| Errno::IO)?;
+-            if waiting.count == MAX_WAITERS {
+-                drop(waiting);
+-                self.drains.fetch_add(1, Ordering::Relaxed);
+-                #[cfg(qperiapt_performance_evidence)]
+-                crate::filesystem::io_observations::drained();
+-                return full();
+-            }
+-            let first = waiting.count == 0;
+-            waiting.count += 1;
+-            (
+-                Arc::clone(waiting.completion.get_or_insert_with(Completion::default)),
+-                first,
+-            )
+-        };
+-        if !elected {
+-            // Once this batch completes, an unrelated slow flush cannot hold
+-            // these callers behind the media-owner lock.
+-            return *completion.wait();
+-        }
+-        let elected = Elected(completion);
++        if round.driver.swap(true, Ordering::AcqRel) {
++            return *round.result.wait();
++        }
++        let _driver = Signal(Arc::clone(&round.result));
++        if let Some(outcome) = round.result.get() {
++            return *outcome;
++        }
+         let _owner = match self.owner.lock() {
+             Ok(owner) => owner,
+-            Err(_) => return elected.0.get().copied().unwrap_or(Err(Errno::IO)),
++            Err(_) => return round.result.get().copied().unwrap_or(Err(Errno::IO)),
+         };
+-        if let Some(result) = elected.0.get() {
+-            return *result;
++        if let Some(outcome) = round.result.get() {
++            return *outcome;
+         }
+         self.drain(full)
+     }
+@@ -103,13 +129,128 @@
+ 
+     fn wait_for(group: &Drains, expected: usize) {
+         let deadline = Instant::now() + Duration::from_secs(5);
+-        while group.waiting.lock().expect("waiting").count != expected {
++        while group.waiting.lock().expect("waiting").members.len() != expected {
+             assert!(
+                 Instant::now() < deadline,
+                 "flush participants did not arrive"
+             );
+             thread::yield_now();
+         }
++    }
++
++    #[test]
++    fn frozen_unfinished_push_precedes_full_completion() {
++        let group = Drains::default();
++        let (entered, started) = mpsc::sync_channel(0);
++        let (allow, resume) = mpsc::sync_channel(0);
++        let (full, completed) = mpsc::channel();
++        let pushed = AtomicBool::new(false);
++        thread::scope(|scope| {
++            let owner = group.owner.lock().expect("hold admission");
++            let seen = &pushed;
++            let waiting = &group;
++            let slow = scope.spawn(move || {
++                waiting.sync(
++                    move || {
++                        entered.send(()).expect("signal unfinished push");
++                        resume
++                            .recv_timeout(Duration::from_secs(5))
++                            .expect("allow push");
++                        seen.store(true, Ordering::Release);
++                        Ok(())
++                    },
++                    || Err(Errno::INVAL),
++                )
++            });
++            started
++                .recv_timeout(Duration::from_secs(5))
++                .expect("push started");
++            let fast = scope.spawn(|| {
++                group.sync(
++                    || Ok(()),
++                    || {
++                        assert!(pushed.load(Ordering::Acquire));
++                        full.send(()).expect("record completion");
++                        Ok(())
++                    },
++                )
++            });
++            wait_for(&group, 2);
++            drop(owner);
++            // Zero pending members proves the driver froze both registrations.
++            wait_for(&group, 0);
++            assert!(completed.try_recv().is_err());
++            allow.send(()).expect("allow member to finish push");
++            assert_eq!(fast.join().expect("driver"), Ok(()));
++            assert_eq!(slow.join().expect("member"), Ok(()));
++            completed.try_recv().expect("full completion");
++        });
++        assert_eq!(group.drains.load(Ordering::Relaxed), 1);
++    }
++
++    #[test]
++    fn a_failed_frozen_push_retains_its_error_when_other_files_commit() {
++        let group = Drains::default();
++        let (entered, started) = mpsc::sync_channel(0);
++        let (allow, resume) = mpsc::sync_channel(0);
++        thread::scope(|scope| {
++            let gate = group.owner.lock().expect("block driver");
++            let failed = scope.spawn(|| {
++                group.sync(
++                    move || {
++                        entered.send(()).expect("registered push");
++                        resume
++                            .recv_timeout(Duration::from_secs(5))
++                            .expect("return error");
++                        Err(Errno::NOSPC)
++                    },
++                    || Err(Errno::INVAL),
++                )
++            });
++            started
++                .recv_timeout(Duration::from_secs(5))
++                .expect("push started");
++            let peer = scope.spawn(|| group.sync(|| Ok(()), || Ok(())));
++            wait_for(&group, 2);
++            drop(gate);
++            wait_for(&group, 0);
++            allow.send(()).expect("release failed push");
++            assert_eq!(peer.join().expect("peer"), Ok(()));
++            assert_eq!(failed.join().expect("failed member"), Err(Errno::NOSPC));
++        });
++        assert_eq!(group.drains.load(Ordering::Relaxed), 1);
++    }
++
++    #[test]
++    fn a_member_unwinding_during_push_cannot_strand_a_frozen_round() {
++        let group = Drains::default();
++        let (entered, started) = mpsc::sync_channel(0);
++        let (allow, resume) = mpsc::sync_channel(0);
++        thread::scope(|scope| {
++            let owner = group.owner.lock().expect("hold admission");
++            let interrupted = scope.spawn(|| {
++                group.sync(
++                    move || {
++                        entered.send(()).expect("push started");
++                        resume
++                            .recv_timeout(Duration::from_secs(5))
++                            .expect("interrupt member");
++                        std::panic::resume_unwind(Box::new("interrupted file push"))
++                    },
++                    || Err(Errno::INVAL),
++                )
++            });
++            started
++                .recv_timeout(Duration::from_secs(5))
++                .expect("push started");
++            let other = scope.spawn(|| group.sync(|| Ok(()), || Ok(())));
++            wait_for(&group, 2);
++            drop(owner);
++            wait_for(&group, 0);
++            allow.send(()).expect("interrupt");
++            assert!(interrupted.join().is_err());
++            assert_eq!(other.join().expect("independent member"), Ok(()));
++        });
+     }
+ 
+     #[test]
+@@ -174,7 +315,10 @@
+                 .collect();
+             wait_for(&group, MAX_WAITERS);
+             assert_eq!(group.sync(|| Ok(()), || Err(Errno::IO)), Err(Errno::IO));
+-            assert_eq!(group.waiting.lock().expect("capacity").count, MAX_WAITERS);
++            assert_eq!(
++                group.waiting.lock().expect("capacity").members.len(),
++                MAX_WAITERS
++            );
+             drop(gate);
+             for call in calls {
+                 assert_eq!(call.join().expect("member"), Ok(()));
+--- a/crates/q-periapt-host-store/src/filesystem/media/drains_file_tests.rs
++++ b/crates/q-periapt-host-store/src/filesystem/media/drains_file_tests.rs
+@@ -41,7 +41,15 @@
+     let a = thread::spawn(move || sync.sync(&first));
+     let b = thread::spawn(move || peer.sync(&second));
+     let deadline = Instant::now() + Duration::from_secs(5);
+-    while volume.drains.waiting.lock().expect("pending pushes").count != 2 {
++    while volume
++        .drains
++        .waiting
++        .lock()
++        .expect("pending pushes")
++        .members
++        .len()
++        != 2
++    {
+         assert!(Instant::now() < deadline, "missing per-file push");
+         thread::yield_now();
+     }
