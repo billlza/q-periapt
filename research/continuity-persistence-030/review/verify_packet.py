@@ -71,6 +71,38 @@ def finite_bounds(root, files, recorded):
     return bits
 
 
+def linux_native_packages(root, directory, source, read):
+    comparison = read(directory / "NATIVE_LINUX_PAIR.json")
+    loader = read(directory / "NATIVE_GLIBC_READBACK.json")
+    installed = read(directory / "SELECTED_NATIVE_INSTALLED.json")
+    require(comparison["source"] == loader["source"] == installed["source"] == source
+            and comparison["hamilton_job"] == installed["job"], "different Linux native source or installation")
+    members = {}
+    for producer, metadata in comparison["archives"].items():
+        label = directory / "packages" / (producer + ".zip")
+        require(checksum(root / label) == metadata["archive_sha256"] == loader["original_archives"][producer],
+                f"different original native distribution from {producer}")
+        with ZipFile(root / label) as archive:
+            names = archive.namelist()
+            require(len(set(names)) == len(names) == metadata["members"], "repeated or missing native members")
+            members[producer] = {name: hashlib.sha256(archive.read(name)).hexdigest() for name in names}
+        libraries = [digest for name, digest in members[producer].items() if name.endswith(".so")]
+        require(libraries == [metadata["elf_sha256"]] == [loader["elf"][producer]], "different shared library")
+    github, campus = members["github"], members["hamilton"]
+    require(github.keys() == campus.keys(), "different native archive layout")
+    differences = sorted(name for name in github if github[name] != campus[name])
+    identical = len(github) - len(differences)
+    require(differences == comparison["different_members"] and identical == comparison["identical_members"] == 353,
+            "different native distribution comparison")
+    require(loader["host"] == "glibc 2.28" and loader["outcomes"]["github"]["exit"] != 0
+            and loader["outcomes"]["github"]["highest_version_in_entire_elf"] == "GLIBC_2.38"
+            and loader["outcomes"]["hamilton"]["exit"] == 0
+            and checksum(root / directory / "packages/probe.c") == loader["source_probe_sha256"]
+            and installed["native_distribution"]["sha256"] == loader["original_archives"]["hamilton"],
+            "different campus loader or C probe evidence")
+    return identical
+
+
 def verify(root):
     files = verified_files(root)
     require({"REVIEW_INPUTS.json", "RESULTS.json", "PLATFORM_RESULTS.json", "SOURCES.json"} <= files,
@@ -178,6 +210,42 @@ def verify(root):
         require(observations == read(directory / "READBACK.json") and observations["effects"] == 11520,
                 "read-only Witness results differ")
         results["read_only_witness_effect_readbacks"] = observations["effects"]
+    if source := inputs.get("sampled_cpu_source"):
+        require(source in inputs["linux_sources"], "unregistered sampled release")
+        directory = service / "evidence" / ("20261202-hamilton-samples-" + source[:8])
+        provenance = read(directory / "PROVENANCE.json")
+        require(provenance["source"] == source and provenance["registration"] == pins["cpu_sampling_registration"]
+                and provenance["source_sha256"] == checksum(root / service / "linux_cpu_samples.py")
+                and provenance["original_result_sha256"] == checksum(root / directory / "RESULT.json"),
+                "different sampled binary or observer")
+        samples = run(service / "cpu_sample_results.py", directory)
+        require(samples == read(directory / "READBACK.json") and samples["effects"] == 384,
+                "sampled functions or original application effects differ")
+        results["sampled_service_effect_readbacks"] = samples["effects"]
+        results["userspace_cycle_samples"] = samples["sample_count"]
+    if source := inputs.get("prepared_point_source"):
+        require(source == inputs.get("read_only_witness_source"), "wrong control for public point reuse")
+        directory = service / "evidence" / ("20261202-hamilton-point-" + source[:8])
+        provenance = read(directory / "PROVENANCE.json")
+        design = read(service / "prepared-point-inputs.json")
+        require(provenance["release_source"] == source == design["source"]
+                and provenance["registration"] == pins["prepared_point_registration"]
+                and provenance["inputs"] == checksum(root / service / "prepared-point-inputs.json")
+                and provenance["engine_patch"] == design["patch"] == checksum(root / study / "service/prepared-public-point.patch"),
+                "different public point treatment")
+        point = run(service / "prepared_point_service.py", "review", directory)
+        require(point == read(directory / "READBACK.json") and point["effects"] == 11520,
+                "public point comparison differs")
+        results["prepared_point_effect_readbacks"] = point["effects"]
+    if source := inputs.get("linux_native_source"):
+        require(source in inputs["linux_sources"], "unregistered native release")
+        directory = service / "evidence/20261202-managed-dependencies" / source[:8]
+        results["identical_linux_native_members"] = linux_native_packages(root, directory, source, read)
+    results["total_full_service_effect_readbacks"] = sum((count, results.get("read_only_witness_effect_readbacks", 0),
+                                                         results.get("prepared_point_effect_readbacks", 0)))
+    results["total_diagnostic_effect_readbacks"] = sum((results["diagnostic_effect_readbacks"],
+                                                       results.get("cpu_diagnostic_effect_readbacks", 0),
+                                                       results.get("sampled_service_effect_readbacks", 0)))
     return results
 
 

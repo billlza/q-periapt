@@ -1,0 +1,22 @@
+{
+  "allocation": 128,
+  "engine_archive_sha256": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb",
+  "full_report_sha256": "afca58f2bf46b8ded03fcc812af0356bc4653de9747e75e84e4687ea6c3dd442",
+  "job": "19644155",
+  "native_distribution": {
+    "bytes": 4923960,
+    "path": "q-periapt-continuity-native-0.2.1-x86_64-unknown-linux-gnu.zip",
+    "sha256": "e1830804ceacb35f5755e176aab6da48570980b26255977c3c27a4b220452e6a"
+  },
+  "native_installed_report_sha256": "36580a2bf56c9cb1df2cb3bfb359ac524f0f9454da69ace2d99662a64b93111f",
+  "node": "cn041",
+  "profile": "native",
+  "rust_profiles": [
+    "debug",
+    "release"
+  ],
+  "sdk_report_sha256": "e5e817e06dbb8835fa47b7c9da37b827a6159a9b908db218e851bf72fbe72ca3",
+  "selected_openssl_source_sha256": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+  "slurm_elapsed": "01:57:00",
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838"
+}

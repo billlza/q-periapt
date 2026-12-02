@@ -1,0 +1,38 @@
+{
+  "elf": {
+    "github": "7e503a7254c49141061d1f91b8baef3c590ac5462c98437903c253160792efac",
+    "hamilton": "64b3b36a12b8860328ee1dd38f8bf8fb68ca42fecdc4de14d74a8751b860a115"
+  },
+  "host": "glibc 2.28",
+  "initial_capture_sha256": "d1fd6104e6c0e801a2d3feebd3e2439aac198cf3777738ad7e7fa0afe1a489d3",
+  "initial_loader_probe": "19644913",
+  "job": "19644914",
+  "original_archives": {
+    "github": "4a7acbd33d9d44666469b111445286425107d7d9ff392367a12ba4c35c14d69b",
+    "hamilton": "e1830804ceacb35f5755e176aab6da48570980b26255977c3c27a4b220452e6a"
+  },
+  "outcomes": {
+    "github": {
+      "exit": 1,
+      "highest_version_in_entire_elf": "GLIBC_2.38",
+      "reported_missing_symbol_versions": [
+        "GLIBC_2.30"
+      ]
+    },
+    "hamilton": {
+      "actual_native_c_probe": "NATIVE_OWNER_PASS installed_library=true argument_refusal=true",
+      "exit": 0
+    }
+  },
+  "scope": "The loader named its first missing version. ELF version requirements were checked separately.",
+  "slurm": [
+    "19644914",
+    "COMPLETED",
+    "0:0",
+    "00:00:01",
+    "2",
+    "cn025"
+  ],
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+  "source_probe_sha256": "720f5786caa356cc3f8d3eb90195dab4f1011e3a1c3d252753afabf8628b9313"
+}

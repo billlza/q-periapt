@@ -1,0 +1,43 @@
+{
+  "benchmark_sha256": "f2a419ab4e12cbcf33a61444e47a84f084c0d7343fe16df31dd826b7a750d691",
+  "build_slurm": [
+    "19644905",
+    "COMPLETED",
+    "0:0",
+    "00:01:56",
+    "128",
+    "cn120"
+  ],
+  "effects": 11520,
+  "engine_patch": "4f616d77e9fb83aee1077e4806374a22c14027e9b81c5c93013b187fbf1d8340",
+  "inputs": "faa1e7bf576bbd5ef2a99d5cd8cbae7ca8ce5d5daea8438482329fe601b07c38",
+  "job": "19644906",
+  "original_cargo_clippy_stderr": "38f4288dc02d7b0ad818513f4db1aced651a141a615c4bfbe6f5d44ef454110c",
+  "previous_full_service_run": "19644860",
+  "registration": "d49548e0b1449b5cdfe166fffb675e3fd0e3987b",
+  "release_source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+  "slurm": [
+    "19644906",
+    "COMPLETED",
+    "0:0",
+    "00:10:42",
+    "128",
+    "cn120"
+  ],
+  "test_execution": {
+    "complete_publication_requires_independent_context_current_identity_and_both_signatures": 1,
+    "historical_policy_requires_both_signatures_exact_independent_pin_and_canonical_claims": 1,
+    "prepared_point_tests": 1,
+    "ready_observations": 2,
+    "wrong_purpose_each_signature_and_container_corruption_are_refused": 1
+  },
+  "unit_job": "19644902",
+  "unit_slurm": [
+    "19644902",
+    "COMPLETED",
+    "0:0",
+    "00:07:02",
+    "24",
+    "cn002"
+  ]
+}

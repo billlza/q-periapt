@@ -1,0 +1,276 @@
+{
+  "effects": 11520,
+  "rows": [
+    {
+      "candidate": 29.506773,
+      "comparison": "reads-point",
+      "control": 29.735754,
+      "gate": {
+        "block_ratios": [
+          0.9916431996458988,
+          0.9914715913483364,
+          1.0016978717688618,
+          0.9957736934479435,
+          0.9857142266435442,
+          0.9945465703564621,
+          0.9928334084449807,
+          0.991225610504527
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "pooled_ratio": 0.99229947221113
+      },
+      "metric": "offered_1k_epoch1_median_ms",
+      "profile": "local-C1"
+    },
+    {
+      "candidate": 105.0961335,
+      "comparison": "reads-point",
+      "control": 106.250732,
+      "gate": {
+        "block_ratios": [
+          0.9592833570551768,
+          0.9911192552581174,
+          0.9643104775723669,
+          1.0253374744286148,
+          0.9492301026943286,
+          0.9802878154210516,
+          0.9811574849804767,
+          0.9782782699479973
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "pooled_ratio": 0.9891332654536441
+      },
+      "metric": "offered_1k_epoch1_median_ms",
+      "profile": "witness-C1"
+    },
+    {
+      "candidate": 122.31215568002402,
+      "comparison": "reads-point",
+      "control": 121.47358557047848,
+      "gate": {
+        "block_ratios": [
+          1.0331364612196623,
+          0.961615710107095,
+          1.0145271764848858,
+          0.968817089855593,
+          1.0373251183432795,
+          1.0075229691140362,
+          1.0254827120126628,
+          1.0093640780590831
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "one_sided_bound": 0.968817089855593,
+        "pooled_ratio": 1.0069033124000362
+      },
+      "metric": "confirmed_per_second",
+      "profile": "local-C4"
+    },
+    {
+      "candidate": 22.278469523207335,
+      "comparison": "reads-point",
+      "control": 22.191289900735548,
+      "gate": {
+        "block_ratios": [
+          0.9980267894821343,
+          1.017503855982188,
+          1.001749690401865,
+          1.0128401094301067,
+          0.9955148190762417,
+          1.0060947905308684,
+          0.9875346291608228,
+          1.012806197285621
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "one_sided_bound": 0.9955148190762417,
+        "pooled_ratio": 1.0039285513758665
+      },
+      "metric": "confirmed_per_second",
+      "profile": "witness-C4"
+    },
+    {
+      "candidate": 29.4397615,
+      "comparison": "020-point",
+      "control": 43.3278765,
+      "gate": {
+        "block_ratios": [
+          0.6775727272194869,
+          0.6791743766489821,
+          0.6801111811402615,
+          0.6764370143502567,
+          0.6863333236502612,
+          0.6764137127367568,
+          0.6779072236142829,
+          0.6862389615681833
+        ],
+        "blocks_meeting_target": 8,
+        "gate": true,
+        "pooled_ratio": 0.6794646744342525
+      },
+      "metric": "offered_1k_epoch1_median_ms",
+      "profile": "local-C1"
+    },
+    {
+      "candidate": 106.821031,
+      "comparison": "020-point",
+      "control": 181.9488825,
+      "gate": {
+        "block_ratios": [
+          0.5811458689061736,
+          0.5806479227364015,
+          0.5636429893503835,
+          0.580846826580537,
+          0.5708643925590421,
+          0.6009496950631289,
+          0.580252651133903,
+          0.5804529540520456
+        ],
+        "blocks_meeting_target": 8,
+        "gate": true,
+        "pooled_ratio": 0.5870936360381329
+      },
+      "metric": "offered_1k_epoch1_median_ms",
+      "profile": "witness-C1"
+    },
+    {
+      "candidate": 123.94545914280114,
+      "comparison": "020-point",
+      "control": 85.59843699982488,
+      "gate": {
+        "block_ratios": [
+          1.4520736861250234,
+          1.454179769003923,
+          1.45047880841404,
+          1.441172720644893,
+          1.443582606891612,
+          1.429786141138168,
+          1.4537075500894139,
+          1.4593251883254492
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "one_sided_bound": 1.441172720644893,
+        "pooled_ratio": 1.4479874106002042
+      },
+      "metric": "confirmed_per_second",
+      "profile": "local-C4"
+    },
+    {
+      "candidate": 22.52350717626118,
+      "comparison": "020-point",
+      "control": 11.845260381044683,
+      "gate": {
+        "block_ratios": [
+          1.8859804594656389,
+          1.884581386961305,
+          1.904487747928139,
+          1.9221314365928108,
+          1.9086339445383722,
+          1.9051242064772473,
+          1.8924392852638434,
+          1.9088903944453175
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "one_sided_bound": 1.8859804594656389,
+        "pooled_ratio": 1.901478435400568
+      },
+      "metric": "confirmed_per_second",
+      "profile": "witness-C4"
+    },
+    {
+      "candidate": 29.4447365,
+      "comparison": "021-point",
+      "control": 29.6768985,
+      "gate": {
+        "block_ratios": [
+          0.9990858193743235,
+          0.9873195048395186,
+          0.9911896480392436,
+          0.9925350842148042,
+          0.9866935746178729,
+          0.9946537339750579,
+          0.9977010492791165,
+          0.9882233540230141
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "pooled_ratio": 0.9921770127023214
+      },
+      "metric": "offered_1k_epoch1_median_ms",
+      "profile": "local-C1"
+    },
+    {
+      "candidate": 105.005053,
+      "comparison": "021-point",
+      "control": 105.363498,
+      "gate": {
+        "block_ratios": [
+          0.9793745848605616,
+          0.9857168250097541,
+          1.0155935907471754,
+          1.0084387690937213,
+          1.043675473074305,
+          1.0541512258383112,
+          0.9638714850950196,
+          0.9533499513333324
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "pooled_ratio": 0.9965980153772039
+      },
+      "metric": "offered_1k_epoch1_median_ms",
+      "profile": "witness-C1"
+    },
+    {
+      "candidate": 122.35438954355793,
+      "comparison": "021-point",
+      "control": 123.04557628957771,
+      "gate": {
+        "block_ratios": [
+          0.9675541359838271,
+          0.9958588563470234,
+          1.001309904002676,
+          0.9913377262927138,
+          1.0099292094930548,
+          0.9731738930451961,
+          1.0290617209363455,
+          0.9879045632811395
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "one_sided_bound": 0.9731738930451961,
+        "pooled_ratio": 0.9943826769977238
+      },
+      "metric": "confirmed_per_second",
+      "profile": "local-C4"
+    },
+    {
+      "candidate": 22.478304770440147,
+      "comparison": "021-point",
+      "control": 20.657063035440913,
+      "gate": {
+        "block_ratios": [
+          1.089124197970599,
+          1.0984973234408824,
+          1.088751281127143,
+          1.096924546779855,
+          1.1020764044199602,
+          1.068364884558241,
+          1.075246557197049,
+          1.086510266324167
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "one_sided_bound": 1.075246557197049,
+        "pooled_ratio": 1.0881655699009374
+      },
+      "metric": "confirmed_per_second",
+      "profile": "witness-C4"
+    }
+  ],
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838"
+}
