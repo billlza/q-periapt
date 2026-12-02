@@ -18,7 +18,7 @@ PAIRS = (
 SUITES = {
     "storage": PAIRS,
     "permutation": ("020-final", "021-permutation", "020-permutation"),
-    "database": ("021-direct", "020-direct"),
+    "database": ("020-selected", "021-direct", "020-direct"),
 }
 
 
