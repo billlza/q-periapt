@@ -21,3 +21,9 @@ Use the input manifest from the same experiment and its registered SHA-256. Run 
     python3 compare.py verify inputs.json --pin "$INPUTS_SHA256" throughput.zip
 
 The verifier reports the durable application effects, individual paired ratios, pooled ratio and gate decision for each protection profile. Replaying a public archive uses Python 3.12 or newer. Repeating the timings also requires the named Mac storage topology and the original real service binaries.
+
+## Separate experiment with the final redb flush
+
+The terminal-full treatment starts again from the 0.2.1 scheduler. A normal owned two-phase write first orders the inactive slot, then selects it and calls a full-device sync inside redb. On return, the owner accepts that full sync only if the same file has had no subsequent data or length mutation. A per-file mutex spans each write, resize and qualifying full sync, including failed writes. A mutation invalidates the earlier completion. If a file changed, the owner waits for another successful full sync before returning. Initial conversion, growth and shrink operations retain conservative synchronization. The public journal intent, both redb commits, application effect and signed Witness exchanges retain their original boundaries.
+
+Compare this isolated treatment with fresh 0.2.0 and 0.2.1 controls using the same one-pair and four-pair workload, eight counterbalanced blocks and the same decision thresholds. The predicted change for the normal two-sync owned transaction is one ordering barrier and one full completion, down from two ordering barriers and one full completion. Measure the actual OS operations and the end-to-end effect independently. Keep this comparison separate from early enrolment. Its source pins, process cuts and concurrent failed-write test identify the specific implementation being evaluated. [Pinned inputs](terminal-inputs.json) · [Storage change](../terminal-full.patch)

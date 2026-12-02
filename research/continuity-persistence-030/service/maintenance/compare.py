@@ -77,10 +77,20 @@ def pin(args):
             source_pin = {
                 "maintenance": BUILD["BASE_STORAGE"],
                 "preenrolled": BUILD["RESEARCH_STORAGE"],
+                "terminal-full": BUILD["BASE_STORAGE"],
             }
             require(
                 identity["scheduler"] == source_pin[identity["treatment"]],
                 "unregistered storage source",
+            )
+            expected_files = (
+                load(HERE / "terminal-inputs.json")["terminal"]
+                if identity["treatment"] == "terminal-full"
+                else None
+            )
+            require(
+                identity.get("file_completion_sources") == expected_files,
+                "unregistered file-completion source",
             )
             require(
                 set(identity.get("product_archives", {})) == package_names
@@ -114,6 +124,8 @@ def pin(args):
             ("released", "maintenance"),
             ("maintenance", "preenrolled"),
             ("released", "preenrolled"),
+            ("released", "terminal-full"),
+            ("maintenance", "terminal-full"),
         ),
         "invalid pair of service implementations",
     )
@@ -122,7 +134,8 @@ def pin(args):
         require(
             left["product_archives"] == right["product_archives"]
             and left["release_lock"] == right["release_lock"]
-            and left["scheduler"] != right["scheduler"],
+            and (left["scheduler"], left.get("file_completion_sources"))
+            != (right["scheduler"], right.get("file_completion_sources")),
             "the storage treatment is not isolated",
         )
     save(directory / "inputs.json", identities)

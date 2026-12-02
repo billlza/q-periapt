@@ -1,0 +1,331 @@
+--- a/crates/q-periapt-host-store/src/filesystem.rs
++++ b/crates/q-periapt-host-store/src/filesystem.rs
+@@ -240,7 +240,29 @@
+ }
+ 
+ #[derive(Debug)]
+-struct BoundedBackend(LockedFileBackend);
++struct BoundedBackend(
++    LockedFileBackend,
++    #[cfg(target_os = "macos")] Option<std::sync::Arc<media::commit::FileCompletion>>,
++);
++impl BoundedBackend {
++    fn new(file: LockedFileBackend) -> Self {
++        #[cfg(target_os = "macos")]
++        let proof = file.media.0.is_shared().then(std::sync::Arc::default);
++        Self(
++            file,
++            #[cfg(target_os = "macos")]
++            proof,
++        )
++    }
++
++    fn change(&self, operation: impl FnOnce() -> std::io::Result<()>) -> std::io::Result<()> {
++        #[cfg(target_os = "macos")]
++        if let Some(proof) = &self.1 {
++            return proof.change(operation);
++        }
++        operation()
++    }
++}
+ fn database_extent(offset: u64, length: u64) -> std::io::Result<()> {
+     if offset
+         .checked_add(length)
+@@ -264,13 +286,13 @@
+     }
+     fn write(&self, offset: u64, data: &[u8]) -> std::io::Result<()> {
+         database_extent(offset, data.len() as u64)?;
+-        self.0.write(offset, data)
++        self.change(|| self.0.write(offset, data))
+     }
+     fn set_len(&self, len: u64) -> std::io::Result<()> {
+         database_extent(0, len)?;
+         #[cfg(target_os = "macos")]
+         media::commit::before_resize(self.0.media.2, &self.0.media.1, &self.0.media.0)?;
+-        self.0.set_len(len)
++        self.change(|| self.0.set_len(len))
+     }
+     fn sync_data(&self) -> std::io::Result<()> {
+         #[cfg(all(
+@@ -288,7 +310,12 @@
+         {
+             #[cfg(qperiapt_performance_evidence)]
+             let start = std::time::Instant::now();
+-            media::commit::sync(self.0.media.2, &self.0.media.1, &self.0.media.0)?;
++            media::commit::sync(
++                self.0.media.2,
++                &self.0.media.1,
++                &self.0.media.0,
++                self.1.as_ref(),
++            )?;
+             #[cfg(qperiapt_performance_evidence)]
+             io_observations::synced(start.elapsed());
+         }
+@@ -351,7 +378,7 @@
+     let mut builder = redb::Database::builder();
+     builder.set_cache_size(2 * 1024 * 1024);
+     builder
+-        .create_with_backend(BoundedBackend(backend))
++        .create_with_backend(BoundedBackend::new(backend))
+         .map_err(database_error)
+ }
+ 
+@@ -775,7 +802,8 @@
+         }
+         #[cfg(windows)]
+         let backend = windows_stock_contention(directory.path(), backend)?;
+-        let database = redb::Database::builder().create_with_backend(BoundedBackend(backend))?;
++        let database =
++            redb::Database::builder().create_with_backend(BoundedBackend::new(backend))?;
+         let transaction = database.begin_write()?;
+         drop(database);
+         // A transaction can outlive Database; its backend must still own the lock.
+--- a/crates/q-periapt-host-store/src/filesystem/media/commit.rs
++++ b/crates/q-periapt-host-store/src/filesystem/media/commit.rs
+@@ -1,12 +1,13 @@
+ // SPDX-License-Identifier: Apache-2.0 OR MIT
+-//! A synchronous, exclusive redb transaction. Every original sync orders the
+-//! same pinned file; an additional full completion precedes return of its owner.
++//! The inactive redb slot is ordered before its selector. A full completion
++//! covers the selector and any later file mutation before returning the owner.
+ use super::FileSync;
+ use redb::{CommitError, StorageError, WriteTransaction};
+-use std::cell::Cell;
++use std::cell::RefCell;
+ use std::fs::File;
+ use std::io;
+ use std::os::unix::fs::{FileExt, MetadataExt};
++use std::sync::{Arc, Mutex};
+ 
+ #[derive(Copy, Clone, Debug, PartialEq, Eq)]
+ pub(in crate::filesystem) struct Identity(u64, u64);
+@@ -16,18 +17,59 @@
+         Ok(Self(m.dev(), m.ino()))
+     }
+ }
+-#[derive(Clone, Copy)]
+ struct Window {
+     file: Identity,
+     ordered: bool,
+     allow_order: bool,
++    completed: Option<Arc<FileCompletion>>,
+ }
+-thread_local! {static WINDOW:Cell<Option<Window>>=const{Cell::new(None)};}
++thread_local! {static WINDOW:RefCell<Option<Window>>=const{RefCell::new(None)};}
+ struct Reset;
+ impl Drop for Reset {
+     fn drop(&mut self) {
+-        WINDOW.set(None);
++        WINDOW.take();
+     }
++}
++
++/// Shared exclusively by clones of a single bounded backend. Every data or
++/// length change invalidates the last successful full flush before it starts.
++#[derive(Debug, Default)]
++pub(in crate::filesystem) struct FileCompletion(Mutex<bool>);
++
++impl FileCompletion {
++    pub(in crate::filesystem) fn change(
++        &self,
++        operation: impl FnOnce() -> io::Result<()>,
++    ) -> io::Result<()> {
++        let mut covered = self
++            .0
++            .lock()
++            .map_err(|_| io::Error::other("file completion lock poisoned"))?;
++        *covered = false;
++        operation()
++    }
++
++    fn flush(&self, required: bool, operation: impl FnOnce() -> io::Result<()>) -> io::Result<()> {
++        let mut covered = self
++            .0
++            .lock()
++            .map_err(|_| io::Error::other("file completion lock poisoned"))?;
++        if required || !*covered {
++            *covered = false;
++            operation()?;
++            *covered = true;
++        }
++        Ok(())
++    }
++}
++
++fn full(file: &File, media: &FileSync) -> io::Result<()> {
++    #[cfg(test)]
++    tests::boundary("before-full")?;
++    media.sync(file)?;
++    #[cfg(test)]
++    tests::boundary("after-full")?;
++    Ok(())
+ }
+ 
+ #[derive(Debug)]
+@@ -53,35 +95,58 @@
+         // conversion from one-phase recovery keeps upstream's full completions.
+         if !prefix.starts_with(b"redb\x1a\x0a\xa9\x0d\x0a")
+             || prefix[9] & 4 == 0
+-            || WINDOW.get().is_some()
++            || WINDOW.with_borrow(Option::is_some)
+         {
+             return tx.commit();
+         }
+-        WINDOW.set(Some(Window {
++        WINDOW.replace(Some(Window {
+             file: self.id,
+             ordered: false,
+             allow_order: true,
++            completed: None,
+         }));
+         let restore = Reset;
+         let committed = tx.commit();
+-        let pending = WINDOW.get().is_some_and(|state| state.ordered);
++        let window = WINDOW.take();
+         drop(restore);
+         committed?;
+-        if pending {
+-            #[cfg(test)]
+-            tests::boundary("before-full").map_err(io_err)?;
+-            self.media.sync(&self.file).map_err(io_err)?;
++        let window =
++            window.ok_or_else(|| io_err(io::Error::other("missing owned commit window")))?;
++        if window.ordered {
++            let finish = || full(&self.file, &self.media);
++            match window.completed {
++                Some(proof) => proof.flush(false, finish),
++                None => finish(),
++            }
++            .map_err(io_err)?;
+             #[cfg(qperiapt_performance_evidence)]
+             crate::filesystem::io_observations::completed();
+-            #[cfg(test)]
+-            tests::boundary("after-full").map_err(io_err)?;
+         }
+         Ok(())
+     }
+ }
+ 
+-pub(in crate::filesystem) fn sync(id: Identity, file: &File, media: &FileSync) -> io::Result<()> {
+-    if let Some(mut state) = WINDOW.get().filter(|s| s.file == id && s.allow_order) {
++pub(in crate::filesystem) fn sync(
++    id: Identity,
++    file: &File,
++    media: &FileSync,
++    proof: Option<&Arc<FileCompletion>>,
++) -> io::Result<()> {
++    let ordered = WINDOW.with_borrow(|w| {
++        w.as_ref()
++            .filter(|s| s.file == id && s.allow_order)
++            .map(|s| s.ordered)
++    });
++    if let Some(ordered) = ordered {
++        if let Some(proof) = proof.filter(|_| ordered) {
++            proof.flush(true, || full(file, media))?;
++            WINDOW.with_borrow_mut(|w| {
++                if let Some(state) = w {
++                    state.completed = Some(Arc::clone(proof));
++                }
++            });
++            return Ok(());
++        }
+         #[cfg(test)]
+         tests::boundary("before-order")?;
+         media.order(file)?;
+@@ -89,8 +154,11 @@
+         crate::filesystem::io_observations::ordered();
+         #[cfg(test)]
+         tests::boundary("after-order")?;
+-        state.ordered = true;
+-        WINDOW.set(Some(state));
++        WINDOW.with_borrow_mut(|w| {
++            if let Some(state) = w {
++                state.ordered = true;
++            }
++        });
+         return Ok(());
+     }
+     media.sync(file)
+@@ -100,12 +168,16 @@
+     file: &File,
+     media: &FileSync,
+ ) -> io::Result<()> {
+-    if let Some(mut state) = WINDOW.get().filter(|s| s.file == id) {
+-        if state.ordered {
++    let ordered = WINDOW.with_borrow(|w| w.as_ref().filter(|s| s.file == id).map(|s| s.ordered));
++    if let Some(ordered) = ordered {
++        if ordered {
+             media.sync(file)?;
+         }
+-        state.allow_order = false;
+-        WINDOW.set(Some(state));
++        WINDOW.with_borrow_mut(|w| {
++            if let Some(state) = w {
++                state.allow_order = false;
++            }
++        });
+     }
+     Ok(())
+ }
+--- a/crates/q-periapt-host-store/src/filesystem/media/commit_tests.rs
++++ b/crates/q-periapt-host-store/src/filesystem/media/commit_tests.rs
+@@ -10,6 +10,59 @@
+ 
+ const TABLE: TableDefinition<u64, &[u8]> = TableDefinition::new("owned_commit_cut");
+ const EXIT_CUT: i32 = 73;
++
++#[test]
++fn a_selector_flush_covers_only_the_file_contents_it_completed() {
++    let proof = FileCompletion::default();
++    proof.flush(true, || Ok(())).expect("selector is durable");
++    proof
++        .flush(false, || Err(io::Error::from_raw_os_error(libc::EIO)))
++        .expect("unchanged selector has already completed");
++    std::thread::scope(|scope| {
++        let (entered, active) = std::sync::mpsc::sync_channel(0);
++        let (release, resumed) = std::sync::mpsc::sync_channel(0);
++        let (finished, outcome) = std::sync::mpsc::sync_channel(1);
++        let (starting, started) = std::sync::mpsc::sync_channel(0);
++        let p = &proof;
++        let writer = scope.spawn(move || {
++            p.change(|| {
++                entered.send(()).expect("mutation started");
++                resumed.recv().expect("resume mutation");
++                Err(io::Error::from_raw_os_error(libc::ENOSPC))
++            })
++        });
++        active
++            .recv()
++            .expect("file change has invalidated the flush");
++        scope.spawn(move || {
++            starting.send(()).expect("begin post-commit validation");
++            finished
++                .send(p.flush(false, || Err(io::Error::from_raw_os_error(libc::EIO))))
++                .expect("report outstanding full");
++        });
++        started.recv().expect("validation started");
++        assert!(matches!(
++            outcome.recv_timeout(std::time::Duration::from_millis(20)),
++            Err(std::sync::mpsc::RecvTimeoutError::Timeout)
++        ));
++        release.send(()).expect("release writer");
++        let write_error = writer
++            .join()
++            .expect("writer joined")
++            .expect_err("partial write failed");
++        assert_eq!(write_error.raw_os_error(), Some(libc::ENOSPC));
++        let error = outcome
++            .recv()
++            .expect("completed outer call")
++            .expect_err("changed bytes need a full");
++        assert_eq!(error.raw_os_error(), Some(libc::EIO));
++    });
++    let err = proof
++        .flush(false, || Err(io::Error::from_raw_os_error(libc::ENOSPC)))
++        .expect_err("a failed full cannot cover any later caller");
++    assert_eq!(err.raw_os_error(), Some(libc::ENOSPC));
++}
++
+ static SERIAL: AtomicUsize = AtomicUsize::new(0);
+ thread_local! {static ARMED:Cell<bool>=const{Cell::new(false)};}
+ type Pause = (

@@ -165,6 +165,20 @@ def installed_source(args, product):
     return pins
 
 
+def install_terminal_full(product):
+    inputs = info(HERE / "terminal-inputs.json")
+    patch = SERVICE / "terminal-full.patch"
+    require(sha(patch) == inputs["patch"], "terminal flush treatment changed")
+    for path, expected in inputs["base"].items():
+        require(
+            sha(product / path) == expected, "unexpected maintenance source " + path
+        )
+    subprocess.run(["patch", "-f", "-p1", "-i", str(patch)], cwd=product, check=True)
+    actual = {path: sha(product / path) for path in inputs["base"]}
+    require(actual == inputs["terminal"], "terminal flush inputs differ")
+    return actual
+
+
 def run(args):
     work = args.work.resolve()
     work.mkdir(mode=0o700)
@@ -195,6 +209,7 @@ def run(args):
         )
     expected_storage = RESEARCH_STORAGE if args.preenrolled else BASE_STORAGE
     require(sha(product / STORAGE) == expected_storage, "wrong compiled scheduler")
+    terminal_sources = install_terminal_full(product) if args.terminal_full else None
     lock = product / "research/continuity-identity-candidate/Cargo.lock"
     shutil.copyfile(lock, observer / "Cargo.lock")
     environment = dict(
@@ -286,7 +301,14 @@ def run(args):
                 "workload_sources": sha(HERE / "observer-inputs.json"),
                 "scheduler": sha(product / STORAGE),
                 "sink": "files",
-                "treatment": "preenrolled" if args.preenrolled else "maintenance",
+                "treatment": "terminal-full"
+                if terminal_sources
+                else ("preenrolled" if args.preenrolled else "maintenance"),
+                **(
+                    {"file_completion_sources": terminal_sources}
+                    if terminal_sources
+                    else {}
+                ),
             },
         )
 
@@ -300,7 +322,9 @@ if __name__ == "__main__":
     parser.add_argument("--sdk-sha")
     parser.add_argument("--engine-report", type=Path)
     parser.add_argument("--engine-sha")
-    parser.add_argument("--preenrolled", action="store_true")
+    treatment = parser.add_mutually_exclusive_group()
+    treatment.add_argument("--preenrolled", action="store_true")
+    treatment.add_argument("--terminal-full", action="store_true")
     args = parser.parse_args()
     credentials = (args.sdk_report, args.sdk_sha, args.engine_report, args.engine_sha)
     if any(credentials) and not all(credentials):
