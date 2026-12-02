@@ -322,7 +322,7 @@ jobs:
           python -I -S -c "import sys; raise SystemExit(0 if sys.implementation.name == 'cpython' and sys.version_info >= (3, 11) else 2)"
           python -I -S -B -W error python_bootstrap.py -m unittest -v `
             test_evidence_io test_c_abi_contract test_deterministic_archive `
-            test_release_binary_scan test_third_party_licenses test_windows_package test_windows_sdk_profile
+            test_release_binary_scan test_third_party_licenses test_windows_package test_windows_build_cleanup test_windows_sdk_profile
           ./windows-toolchain-tests.ps1
           ./windows-sdk-profile-tests.ps1 -Python (Get-Command python).Source
       # ABI2 C link smoke: cl.exe links a C consumer against q_periapt_ffi_abi2.dll.
@@ -342,15 +342,13 @@ jobs:
           $contractSha256 = (Get-FileHash -LiteralPath "crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-021.json" -Algorithm SHA256).Hash.ToLowerInvariant()
           $gitCommit = (git rev-parse --verify 'HEAD^{commit}').Trim()
           $gitTree = (git rev-parse --verify 'HEAD^{tree}').Trim()
-          foreach ($path in @(
+          $cleanupInputs = @(
             "target/qperiapt-windows-sdk-021/native-dynamic",
             "target/qperiapt-windows-sdk-021/native-static",
             $packageRoot
-          )) {
-            if (Test-Path -LiteralPath $path) {
-              Remove-Item -LiteralPath $path -Recurse -Force -ErrorAction Stop
-            }
-          }
+          )
+          python -I -S -B -W error artifact/windows_build_cleanup.py @cleanupInputs
+          if ($LASTEXITCODE -ne 0) { throw "Windows producer tree cleanup failed" }
 
           $wrongSha256 = "0" * 64
           foreach ($wrongArguments in @(
@@ -424,7 +422,7 @@ jobs:
         run: |
           python -I -S -B -W error python_bootstrap.py -m unittest -v `
             test_evidence_io test_c_abi_contract test_deterministic_archive `
-            test_release_binary_scan test_third_party_licenses test_windows_package test_windows_sdk_profile
+            test_release_binary_scan test_third_party_licenses test_windows_package test_windows_build_cleanup test_windows_sdk_profile
           ./windows-toolchain-tests.ps1
           ./windows-sdk-profile-tests.ps1 -Python (Get-Command python).Source
       - name: Build, archive, extract, and consume the Windows 2022 SDK
@@ -442,15 +440,13 @@ jobs:
           $contractSha256 = (Get-FileHash -LiteralPath "crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-021.json" -Algorithm SHA256).Hash.ToLowerInvariant()
           $gitCommit = (git rev-parse --verify 'HEAD^{commit}').Trim()
           $gitTree = (git rev-parse --verify 'HEAD^{tree}').Trim()
-          foreach ($path in @(
+          $cleanupInputs = @(
             "target/qperiapt-windows-sdk-021/native-dynamic",
             "target/qperiapt-windows-sdk-021/native-static",
             $packageRoot
-          )) {
-            if (Test-Path -LiteralPath $path) {
-              Remove-Item -LiteralPath $path -Recurse -Force -ErrorAction Stop
-            }
-          }
+          )
+          python -I -S -B -W error artifact/windows_build_cleanup.py @cleanupInputs
+          if ($LASTEXITCODE -ne 0) { throw "Windows producer tree cleanup failed" }
           artifact/windows-package.ps1 -Profile sdk-021 -Mode VerifyArchive `
             -Archive $archive `
             -ExpectedSha256 $archiveSha256 `

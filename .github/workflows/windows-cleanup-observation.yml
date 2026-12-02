@@ -1,13 +1,92 @@
-name: Windows build directory removal comparison
+name: Windows release cleanup validation
 on:
   push:
     branches: [diagnostic/windows-cleanup-021]
 permissions:
   contents: read
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+  # Retry transient crates.io download failures; the default is 3.
+  CARGO_NET_RETRY: "10"
+  # Force HTTP/1.1 for registry downloads: cargo's curl hits intermittent "[16] Error in the HTTP2
+  # framing layer" on the runners, which CARGO_NET_RETRY does NOT cover. Disabling multiplexing is
+  # the documented workaround and makes crate fetches deterministic.
+  CARGO_HTTP_MULTIPLEXING: "false"
+
 jobs:
-  comparison:
+  abi2-windows-package-2022:
     runs-on: windows-2022
-    timeout-minutes: 18
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: main
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: llvm-tools
+      - run: cargo +1.98.1 install cbindgen --version 0.29.4 --locked
+      - name: Verify exact Windows 2022 source and toolchain
+        shell: pwsh
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: |
+          if ((git rev-parse --verify 'HEAD^{commit}') -ne $env:EXPECTED_COMMIT) { throw "checkout commit differs" }
+          if (git status --porcelain=v1 --untracked-files=all) { throw "checkout is dirty" }
+          $rustcVersion = rustc +1.98.1 --version
+          if ($rustcVersion -cne "rustc 1.98.1 (48a229cea 2026-09-01)") { throw "unexpected rustc: $rustcVersion" }
+          $cargoVersion = cargo +1.98.1 --version
+          if ($cargoVersion -cne "cargo 1.98.1 (797e8a9bc 2026-08-05)") { throw "unexpected cargo: $cargoVersion" }
+          $hostLines = @(rustc +1.98.1 -vV | Where-Object { $_ -clike "host: *" })
+          if ($hostLines.Count -ne 1 -or $hostLines[0] -cne "host: x86_64-pc-windows-msvc") { throw "unexpected Rust host: $hostLines" }
+      - name: Test Windows 2022 package trust boundary
+        shell: pwsh
+        working-directory: artifact
+        run: |
+          python -I -S -B -W error python_bootstrap.py -m unittest -v `
+            test_evidence_io test_c_abi_contract test_deterministic_archive `
+            test_release_binary_scan test_third_party_licenses test_windows_package test_windows_build_cleanup test_windows_sdk_profile
+          ./windows-toolchain-tests.ps1
+          ./windows-sdk-profile-tests.ps1 -Python (Get-Command python).Source
+      - name: Build, archive, extract, and consume the Windows 2022 SDK
+        shell: pwsh
+        env:
+          QPERIAPT_EXPECTED_GIT_COMMIT: ${{ github.sha }}
+        run: artifact/windows-package.ps1 -Profile sdk-021
+      - name: Reconsume only the Windows 2022 candidate archive
+        shell: pwsh
+        run: |
+          $archive = "target/qperiapt-windows-sdk-021/q-periapt-c-abi2-0.2.1-x86_64-pc-windows-msvc.zip"
+          $packageRoot = "target/qperiapt-windows-sdk-021/q-periapt-c-abi2-0.2.1-x86_64-pc-windows-msvc"
+          $archiveSha256 = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
+          $manifestSha256 = (Get-FileHash -LiteralPath "$packageRoot/MANIFEST.json" -Algorithm SHA256).Hash.ToLowerInvariant()
+          $contractSha256 = (Get-FileHash -LiteralPath "crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-021.json" -Algorithm SHA256).Hash.ToLowerInvariant()
+          $gitCommit = (git rev-parse --verify 'HEAD^{commit}').Trim()
+          $gitTree = (git rev-parse --verify 'HEAD^{tree}').Trim()
+          $cleanupInputs = @(
+            "target/qperiapt-windows-sdk-021/native-dynamic",
+            "target/qperiapt-windows-sdk-021/native-static",
+            $packageRoot
+          )
+          python -I -S -B -W error artifact/windows_build_cleanup.py @cleanupInputs
+          if ($LASTEXITCODE -ne 0) { throw "Windows producer tree cleanup failed" }
+          artifact/windows-package.ps1 -Profile sdk-021 -Mode VerifyArchive `
+            -Archive $archive `
+            -ExpectedSha256 $archiveSha256 `
+            -ExpectedManifestSha256 $manifestSha256 `
+            -ExpectedContractSha256 $contractSha256 `
+            -ExpectedGitCommit $gitCommit `
+            -ExpectedGitTree $gitTree
+
+  environment-and-files:
+    runs-on: windows-2025
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -16,90 +95,20 @@ jobs:
         with:
           python-version: "3.14.7"
           check-latest: false
-      - name: Compare the original cleanup with a fresh NTFS enumeration
+      - name: Run NTFS cleanup and replay the resolver in the same process
         shell: pwsh
+        working-directory: artifact
         run: |
           $ErrorActionPreference = "Stop"
-          $env:QPERIAPT_PYTHON = (Get-Command python.exe).Source
-          $repo = (Get-Location).Path
-          $target = Join-Path $repo 'target'
-          [void][IO.Directory]::CreateDirectory($target)
-          $version = $PSVersionTable.PSVersion.ToString()
-          Write-Host "cleanup host PowerShell $version, runtime $([Environment]::Version), OS $([Environment]::OSVersion.Version)"
-          function Snapshot([string]$root) {
-            $items = [Collections.Generic.List[object]]::new()
-            $dirs = [Collections.Generic.Stack[string]]::new()
-            $dirs.Push($root)
-            while ($dirs.Count -gt 0) {
-              $dir = $dirs.Pop()
-              foreach ($entry in [IO.Directory]::GetFileSystemEntries($dir)) {
-                $attr = [IO.File]::GetAttributes($entry)
-                $rel = [IO.Path]::GetRelativePath($root,$entry)
-                $items.Add([PSCustomObject]@{path=$rel; attributes=$attr.ToString()})
-                if ($items.Count -gt 8000) { throw "fixture inventory exceeded 8000" }
-                if (($attr -band [IO.FileAttributes]::Directory) -and -not ($attr -band [IO.FileAttributes]::ReparsePoint)) { $dirs.Push($entry) }
-              }
-            }
-            return $items.ToArray()
-          }
-          $report = [Collections.Generic.List[object]]::new()
-          $before = @(Get-ChildItem -LiteralPath $target -Directory -Filter 'windows-toolchain-tests-*').FullName
-          if ($before.Count) { throw "unexpected pre-existing resolver fixture" }
-          for ($i=0; $i -lt 8; $i++) {
-            $before = @(Get-ChildItem -LiteralPath $target -Directory -Filter 'windows-toolchain-tests-*')
-            if ($before.Count) { throw "input root is not fresh" }
-            $child = (& (Get-Command pwsh.exe).Source -NoLogo -NoProfile -File ./artifact/windows-toolchain-tests.ps1 2>&1 | Out-String)
-            $status = $LASTEXITCODE
-            Write-Host "Original resolver round $i exit $status"
-            Write-Host $child
-            $remaining = @(Get-ChildItem -LiteralPath $target -Directory -Filter 'windows-toolchain-tests-*')
-            if ($status -eq 0) {
-              if ($remaining.Count) { throw "resolver returned success with a remaining fixture" }
-              $report.Add([PSCustomObject]@{workload='actual resolver'; round=$i; status='original removed'})
-              continue
-            }
-            if ($remaining.Count -ne 1 -or $child -notlike '*directory is not empty*') { throw "unexpected resolver failure; see child output" }
-            $root = $remaining[0].FullName
-            $items = @(Snapshot $root)
-            Write-Host ("original resolver remaining " + ($items | ConvertTo-Json -Compress))
-            $report.Add([PSCustomObject]@{workload='actual resolver'; round=$i; status='original failed'; original_exit=$status; remaining=$items})
-            [IO.Directory]::Delete($root,$true)
-            if ([IO.Directory]::Exists($root)) { throw "independent native removal retained actual resolver input" }
-          }
-          foreach ($driver in @('provider','dotnet')) {
-            for ($i=0; $i -lt 100; $i++) {
-              $root=Join-Path $target ('cleanup-comparison-'+[Guid]::NewGuid().ToString('N'))
-              $inner=Join-Path $root 'include/qperiapt'
-              [void][IO.Directory]::CreateDirectory($inner)
-              foreach ($leaf in 0..15) { [IO.File]::WriteAllText((Join-Path $inner ("header-$leaf.h")),'controlled fixture') }
-              try {
-                if ($driver -eq 'provider') { Remove-Item -LiteralPath $root -Recurse -Force -ErrorAction Stop }
-                else { [IO.Directory]::Delete($root,$true) }
-              } catch {
-                $items=@(Snapshot $root)
-                $report.Add([PSCustomObject]@{workload='headers'; driver=$driver; round=$i; hresult=$_.Exception.HResult; remaining=$items})
-                if ([IO.Directory]::Exists($root)) { [IO.Directory]::Delete($root,$true) }
-              }
-              if ([IO.Directory]::Exists($root)) { throw "retained header directory" }
+          python -I -S -B -W error python_bootstrap.py -m unittest -v test_windows_build_cleanup
+          if ($LASTEXITCODE -ne 0) { throw "NTFS tests failed" }
+          $before = [Environment]::GetEnvironmentVariables("Process")
+          foreach ($round in 1..4) {
+            & ./windows-toolchain-tests.ps1
+            $after = [Environment]::GetEnvironmentVariables("Process")
+            $names = @($before.Keys) + @($after.Keys) | Sort-Object -Unique
+            foreach ($name in $names) {
+              if ($before.Contains($name) -ne $after.Contains($name) -or -not [object]::Equals($before[$name], $after[$name])) { throw "environment changed after resolver: $name" }
             }
           }
-          $heldRoot=Join-Path $target ('cleanup-held-'+[Guid]::NewGuid().ToString('N'))
-          [void][IO.Directory]::CreateDirectory($heldRoot)
-          $file=Join-Path $heldRoot 'own-header.h'
-          [IO.File]::WriteAllText($file,'owned file')
-          $held=[IO.File]::Open($file,[IO.FileMode]::Open,[IO.FileAccess]::Read,([IO.FileShare]::ReadWrite -bor [IO.FileShare]::Delete))
-          try {
-            try { Remove-Item -LiteralPath $heldRoot -Recurse -Force -ErrorAction Stop; $heldStatus='removed' }
-            catch { $heldStatus=$_.Exception.Message; Write-Host "controlled open handle: $heldStatus" }
-          } finally { $held.Dispose() }
-          if ([IO.Directory]::Exists($heldRoot)) { [IO.Directory]::Delete($heldRoot,$true) }
-          $report.Add([PSCustomObject]@{workload='owned open handle';status=$heldStatus;removed_after_close=(-not [IO.Directory]::Exists($heldRoot))})
-          $dest=Join-Path $target 'cleanup-observation.json'
-          ConvertTo-Json -InputObject $report.ToArray() -Depth 6 | Set-Content -LiteralPath $dest
-          Get-Content -LiteralPath $dest
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always()
-        with:
-          name: windows-cleanup-observation
-          path: target/cleanup-observation.json
-          if-no-files-found: warn
+          Write-Host "FOUR_RESOLVER_REPLAYS_ENVIRONMENT_EXACT"
