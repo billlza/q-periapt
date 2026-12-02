@@ -37,7 +37,7 @@ fn transferred_witness_operating_process_child() {
         ..
     } = selected;
     let mut active = Active {
-        db,
+        db: db.into(),
         key,
         owner: image.owner,
         id: image.id,
@@ -55,8 +55,7 @@ fn transferred_witness_operating_process_child() {
     let (image, sealed) = super::storage::target(&mut journal);
     fs::write(root.join("operating-original-target"), &sealed)
         .expect("retain exact encrypted target");
-    commit(journal.active.as_mut().expect("active"), &image, &sealed)
-        .expect("original transaction");
+    commit(&mut journal.active, &image, &sealed).expect("original transaction");
     fs::write(root.join("returned"), b"returned").expect("unexpected returned marker");
 }
 

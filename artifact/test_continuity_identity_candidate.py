@@ -32,19 +32,19 @@ class ContinuityIdentityIsolationTests(unittest.TestCase):
         self.assertEqual(len(candidate["workspace_members"]), 1)
         package, = candidate["packages"]
         self.assertEqual(package["name"], NAME)
-        self.assertEqual(package["version"], "0.2.0")
+        self.assertEqual(package["version"], "0.2.1")
         self.assertEqual(package["publish"], [])
         library, = [target for target in package["targets"] if "rlib" in target["crate_types"]]
         self.assertEqual(library["name"], "q_periapt_continuity_identity_candidate")
         self.assertEqual(package["metadata"]["qperiapt"], {
-            "distribution": "cargo-source-archive", "product-version": "0.2.0",
+            "distribution": "cargo-source-archive", "product-version": "0.2.1",
         })
         self.assertNotIn("q-periapt-continuity-model", {
             dependency["name"] for dependency in package["dependencies"]
         })
         for dependency in package["dependencies"]:
             if dependency["name"].startswith("q-periapt"):
-                self.assertEqual(dependency["req"], "=0.2.0")
+                self.assertEqual(dependency["req"], "=0.2.1")
         lock = tomllib.loads((CANDIDATE / "Cargo.lock").read_text())
         self.assertIn(NAME, {package["name"] for package in lock["package"]})
 
@@ -68,7 +68,7 @@ class ContinuityIdentityIsolationTests(unittest.TestCase):
         lock = tomllib.loads((ROOT / "Cargo.lock").read_text())
         self.assertEqual(edges, ["q-periapt-sdk-wasm"])
         candidate, = [package for package in lock["package"] if package["name"] == NAME]
-        self.assertEqual(candidate["version"], "0.2.0")
+        self.assertEqual(candidate["version"], "0.2.1")
         self.assertNotIn("source", candidate)
         self.assertNotIn("checksum", candidate)
 

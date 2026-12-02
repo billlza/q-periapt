@@ -36,7 +36,8 @@ impl DeviceJournal {
     ) -> Result<Delivery, DurableError> {
         let image = self.image().await?;
         let state = self.message_state(&image, context, &session, now)?;
-        let header = Header::decode(wire)?;
+        let frame = IncomingFrame::parse(wire, ad)?;
+        let header = &frame.header;
         if header.session != session || header.role == state.role {
             return Err(Error::Scope.into());
         }
@@ -77,10 +78,8 @@ impl DeviceJournal {
                 .await?;
             return Ok(Delivery::PreviouslyConsumed(header.id));
         }
-        drop(state);
-        drop(image);
         Ok(Delivery::Pending(
-            self.receive_message(context, session, wire, ad, now)
+            self.receive_admitted(image, state, context, frame, now)
                 .await?,
         ))
     }

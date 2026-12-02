@@ -213,6 +213,9 @@ impl StagedFile {
                 &self.name,
                 file,
             )?;
+            #[cfg(target_os = "macos")]
+            super::FileSync::for_file(file)?.sync(file)?;
+            #[cfg(not(target_os = "macos"))]
             file.sync_all()?;
             hook(
                 Step::FileSynced,
@@ -322,6 +325,50 @@ fn provision_database_with<E>(
 where
     E: From<PrivateDatabaseError>,
 {
+    provision_with(
+        path,
+        |file| open_locked_database(file, DatabaseOpenMode::New),
+        initialize,
+        publish,
+    )
+}
+#[cfg(any(
+    target_os = "macos",
+    target_os = "ios",
+    target_os = "linux",
+    target_os = "android",
+    target_os = "windows"
+))]
+pub(super) fn provision_owned_database<E>(
+    path: &Path,
+    initialize: impl FnOnce(&redb::Database) -> Result<(), E>,
+) -> Result<super::OwnedDatabase, E>
+where
+    E: From<PrivateDatabaseError>,
+{
+    provision_with(
+        path,
+        |file| super::OwnedDatabase::from_admitted(file, DatabaseOpenMode::New),
+        |db| initialize(db),
+        StagedFile::publish,
+    )
+}
+#[cfg(any(
+    target_os = "macos",
+    target_os = "ios",
+    target_os = "linux",
+    target_os = "android",
+    target_os = "windows"
+))]
+fn provision_with<T, E>(
+    path: &Path,
+    open: impl FnOnce(File) -> Result<T, PrivateDatabaseError>,
+    initialize: impl FnOnce(&T) -> Result<(), E>,
+    publish: impl FnOnce(&StagedFile) -> Result<(), PrivatePublicationError>,
+) -> Result<T, E>
+where
+    E: From<PrivateDatabaseError>,
+{
     let staged = StagedFile::new(path)
         .map_err(PrivateDatabaseError::from)
         .map_err(E::from)?;
@@ -331,7 +378,7 @@ where
         .map_err(E::from)?;
     // Exactly one backend manages this open description's lock. Plain staging
     // probes may be dropped, but a second backend's close could explicitly unlock it.
-    let database = open_locked_database(file, DatabaseOpenMode::New).map_err(E::from)?;
+    let database = open(file).map_err(E::from)?;
     initialize(&database)?;
     publish(&staged)
         .map_err(PrivateDatabaseError::from)

@@ -28,7 +28,7 @@ class SdkGitHubPublicationTests(unittest.TestCase):
         self.fixture.setUp()
         self.addCleanup(self.fixture.doCleanups)
         f = self.fixture
-        f.release_fixture()
+        f.release_fixture(version="0.2.1")
         self.root = f.root
         self.scratch = tempfile.TemporaryDirectory()
         self.addCleanup(self.scratch.cleanup)
@@ -81,7 +81,7 @@ class SdkGitHubPublicationTests(unittest.TestCase):
         for name in ("RELEASE_EVIDENCE.zip", "SHA256SUMS"):
             self.platform_assets.append({"name": name, "file": self.asset("platform", name, name.encode())})
         self.admission = {
-            "schema_version": 1, "kind": contract.ADMISSION_KIND, "product_version": "0.2.0",
+            "schema_version": 1, "kind": contract.ADMISSION_KIND, "product_version": "0.2.1",
             "boundary": contract.BOUNDARY, "source": f.source, "manifest": selected,
             "qualifications": qualifications,
             "assets": {"apple": apple, "platform": sorted(self.platform_assets, key=lambda a: a["name"])},
@@ -137,7 +137,7 @@ class SdkGitHubPublicationTests(unittest.TestCase):
             self.assertNotEqual(plan.source_commit, plan.tag_commit)
             self.assertGreater(plan.action_count, transaction.MAX_ACTIONS)
             for call in cli.call_args_list:
-                self.assertEqual(call.kwargs, {"profile": "sdk-020"})
+                self.assertEqual(call.kwargs, {"profile": "sdk-021"})
             self.assertEqual(list((state / "journal").iterdir()), [])
             for release in plan.releases:
                 for asset in release.assets:
@@ -146,6 +146,15 @@ class SdkGitHubPublicationTests(unittest.TestCase):
                     self.assertEqual(leaf.stat().st_mode & 0o777, 0o600)
             legacy = transaction.expected_state_root()
             self.assertEqual({p.name for p in legacy.iterdir()}, {transaction.LOCK_LEAF})
+
+    def test_committed_manifest_must_select_the_admitted_product_version(self):
+        document = dict(self.fixture.document, product_version="0.2.0")
+        admission = dict(self.admission, manifest=self.fixture.json_file(contract.MANIFEST_PATH, document))
+        changed = self.fixture.json_file(contract.ADMISSION_PATH, admission)
+        self.git("add", contract.EVIDENCE_PREFIX)
+        self.git("commit", "--amend", "--no-edit", "-q")
+        with self.assertRaisesRegex(ValueError, "version"):
+            sdk.read_committed_admission(changed["sha256"], repository_root=self.root)
 
     def test_source_or_checkout_mutation_prevents_preparation(self):
         (self.root / "Cargo.toml").write_text("unreviewed change\n")
@@ -172,7 +181,7 @@ class SdkGitHubPublicationTests(unittest.TestCase):
         (self.input_root / row["file"]["path"]).write_bytes(b"substitute")
         with self.local_tools(), self.assertRaisesRegex(ValueError, "digest"):
             self.prepare()
-        state = self.account / ".q-periapt/publication-state/github-sdk-v0.2.0"
+        state = self.account / ".q-periapt/publication-state/github-sdk-v0.2.1"
         self.assertFalse((state / transaction.PLAN_LEAF).exists())
         self.assertFalse((state / transaction.PREPARATION_INTENT_LEAF).exists())
 
@@ -301,11 +310,11 @@ class SdkGitHubPublicationTests(unittest.TestCase):
         with self.local_tools():
             plan = self.plan()
         state = github.StableTagStateObservation(
-            repository=transaction.REPOSITORY, state="exact", tag_refs=github.SDK_020_TAG_REFS,
+            repository=transaction.REPOSITORY, state="exact", tag_refs=github.SDK_021_TAG_REFS,
             tag_objects=tuple(r.tag_object for r in plan.releases), commit=plan.tag_commit,
             tree=plan.tag_tree, observation_sha256="d" * 64)
         protection = github.StableTagProtectionObservation(repository=transaction.REPOSITORY,
-            ruleset_ids=(1,), tag_refs=github.SDK_020_TAG_REFS, observation_sha256="c" * 64)
+            ruleset_ids=(1,), tag_refs=github.SDK_021_TAG_REFS, observation_sha256="c" * 64)
         with mock.patch.object(github, "sample_stable_tag_state_once", return_value=state) as tags, \
              mock.patch.object(github, "sample_stable_tag_protection_once", return_value=protection) as rules, \
              mock.patch.object(github, "sample_mutable_release_transaction_once",
@@ -314,9 +323,9 @@ class SdkGitHubPublicationTests(unittest.TestCase):
         self.assertEqual(transaction.classify_remote_state(plan, observed).index, 0)
         self.assertEqual((tags.call_count, rules.call_count, releases.call_count), (4, 4, 2))
         for call in tags.call_args_list + rules.call_args_list:
-            self.assertEqual(call.kwargs["release_profile"], "sdk-020")
+            self.assertEqual(call.kwargs["release_profile"], "sdk-021")
         for call in releases.call_args_list:
-            self.assertEqual(call.kwargs["cli_profile"], "sdk-020")
+            self.assertEqual(call.kwargs["cli_profile"], "sdk-021")
 
     def test_shared_mutation_transport_receives_only_exact_staged_request_fd(self):
         with self.local_tools() as cli:
@@ -333,7 +342,7 @@ class SdkGitHubPublicationTests(unittest.TestCase):
                 payload = os.read(options["input_fd"], options["input_size"])
                 self.assertEqual(len(payload), options["input_size"])
                 self.assertEqual(hashlib.sha256(payload).hexdigest(), options["input_sha256"])
-                self.assertEqual(json.loads(payload)["tag_name"], "v0.2.0")
+                self.assertEqual(json.loads(payload)["tag_name"], "v0.2.1")
                 self.assertEqual(json.loads(payload)["target_commitish"], plan.tag_commit)
                 captured.append(payload)
 
@@ -345,7 +354,7 @@ class SdkGitHubPublicationTests(unittest.TestCase):
                 transaction.execute_production_mutation(handle, plan, action, fixture_snapshot(plan, 0),
                                                        source_environment={"GH_TOKEN": "fixture-token"})
             self.assertEqual(len(captured), 1)
-            self.assertEqual(cli.call_args.kwargs, {"profile": "sdk-020"})
+            self.assertEqual(cli.call_args.kwargs, {"profile": "sdk-021"})
 
     def test_public_verification_requires_attestations_fresh_bytes_and_final_reread(self):
         with self.local_tools():

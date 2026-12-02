@@ -92,7 +92,7 @@ impl DeviceEnrollment {
         self.check_witness_client(Some(&client))?;
         let db = self
             .storage
-            .open_database(self.paths.installation.files()[1])
+            .open_journal_database(self.paths.installation.files()[1])
             .await?;
         crate::DeviceJournal::open_anchored_database_admitted(
             db,

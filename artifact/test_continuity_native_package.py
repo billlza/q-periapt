@@ -34,6 +34,22 @@ Version needs section:
 
 
 class NativeMetadataTests(unittest.TestCase):
+    def test_documented_public_paths_and_versioned_snapshot_agree(self):
+        guide = (native.package.ROOT / "docs/continuity/NATIVE_DISTRIBUTION_0_2_1.md").read_text()
+        stable = "include/abi/qpc-owner-v1.json"
+        versioned = f"include/{abi.CONTRACT}"
+        files = {"include/qpc_owner.h": "header", stable: "current", versioned: "current",
+                 f"lib/{native.LIBRARY}": "library"}
+        native.verify_install_paths(guide, files)
+        for absent in files:
+            with self.subTest(absent=absent), self.assertRaises(ValueError):
+                native.verify_install_paths(guide, {name: digest for name, digest in files.items() if name != absent})
+        with self.assertRaisesRegex(ValueError, "versioned snapshot"):
+            native.verify_install_paths(guide, files | {stable: "previous"})
+        for changed in (guide.replace(stable, versioned), guide + "\n`lib/mistyped.so`"):
+            with self.assertRaisesRegex(ValueError, "native installation guide"):
+                native.verify_install_paths(changed, files)
+
     def test_existing_linux_job_retains_archive_and_public_package_receipts(self):
         text = (native.package.ROOT / ".github/workflows/ci.yml").read_text()
         block = text.split("  continuity-installed-rust:\n", 1)[1].split("\n  continuity-installed-swift:", 1)[0]
@@ -183,6 +199,10 @@ class NativeArchiveControls(unittest.TestCase):
         result = self.qualify()
         self.assertTrue(result["completed"])
         self.assertTrue(result["installed_probe"]["completed"])
+        installed = self.outside / "native-package/installed" / Path(result["archive"]["path"]).stem
+        declared = (installed / "include/abi/qpc-owner-v1.json").read_bytes()
+        self.assertEqual(declared, (installed / "include" / abi.CONTRACT).read_bytes())
+        self.assertEqual(declared, (c.FIXTURE / abi.CONTRACT).read_bytes())
         self.assertFalse(result["release_claim_eligible"])
         self.assertFalse(result["publication_performed"])
         self.assertEqual(result["native"]["sha256"], sdk.snapshot(self.library).sha256)
@@ -195,14 +215,14 @@ class NativeArchiveControls(unittest.TestCase):
         inputs.unchanged()
         self.assertEqual(row["artifacts"][0]["sha256"], sdk.snapshot(self.output / result["archive"]["path"]).sha256)
         engine_path = self.output / "engine/Cargo.toml"
-        native.write(engine_path, b'[package]\nname = "q-periapt-continuity"\nversion = "0.2.0"\n')
+        native.write(engine_path, b'[package]\nname = "q-periapt-continuity"\nversion = "0.2.1"\n')
         engine_file = sdk.snapshot(engine_path)
-        engine = {"id": "continuity-engine", "role": "engine", "name": "q-periapt-continuity", "version": "0.2.0",
+        engine = {"id": "continuity-engine", "role": "engine", "name": "q-periapt-continuity", "version": "0.2.1",
                   "format": "cargo", "metadata": {"path": "engine/Cargo.toml", "bytes": engine_file.size,
                   "sha256": engine_file.sha256}, "workspace": None, "dependencies": [], "interfaces": [],
                   "artifacts": [], "assessments": []}
-        accepted = manifest._packages([engine, row], manifest.Inputs(self.output), stage="candidate",
-            source=self.source, interfaces={"continuity_c": {"package_version": "0.2.0"}})
+        accepted = manifest._packages([engine, row], manifest.Inputs(self.output), stage="candidate", version="0.2.1",
+            source=self.source, interfaces={"continuity_c": {"package_version": "0.2.1"}})
         self.assertEqual(accepted["packages"], 2)
         self.assertEqual(accepted["artifacts"], 1)
         self.assertEqual(accepted["assessments"][0]["kind"], "qperiapt.continuity_native_package")
@@ -210,8 +230,8 @@ class NativeArchiveControls(unittest.TestCase):
         c_receipt = sdk.snapshot(self.output / "C_CONSUMER.json")
         bad["assessments"].append({"path": "C_CONSUMER.json", "bytes": c_receipt.size, "sha256": c_receipt.sha256})
         with self.assertRaisesRegex(ValueError, "assessment report identity"):
-            manifest._packages([engine, bad], manifest.Inputs(self.output), stage="candidate",
-                source=self.source, interfaces={"continuity_c": {"package_version": "0.2.0"}})
+            manifest._packages([engine, bad], manifest.Inputs(self.output), stage="candidate", version="0.2.1",
+                source=self.source, interfaces={"continuity_c": {"package_version": "0.2.1"}})
 
     def test_reopened_member_injection_blocks_success_and_distribution_row(self):
         original = native.extract_zip

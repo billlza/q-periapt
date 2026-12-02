@@ -5,12 +5,11 @@ use p256::ecdsa::{
     Signature, SigningKey, VerifyingKey,
 };
 use q_periapt_backends::{
-    MlDsa65, ML_DSA_65_SIGN_RAND_LEN, ML_DSA_65_SIG_LEN, ML_DSA_65_SK_LEN, ML_DSA_65_VK_LEN,
+    MlDsa65, PreparedMlDsa65Signer, ML_DSA_65_SIGN_RAND_LEN, ML_DSA_65_SIG_LEN, ML_DSA_65_VK_LEN,
 };
 use q_periapt_core::ZeroizingBytes;
 use sha3::{Digest, Sha3_256};
 use std::fmt;
-use zeroize::Zeroize;
 
 #[cfg(test)]
 pub(crate) mod classical_compromise_tests;
@@ -224,7 +223,7 @@ fn digest_start(domain: &[u8], length: usize) -> Sha3_256 {
 }
 
 struct Material {
-    pq: Box<ZeroizingBytes<ML_DSA_65_SK_LEN>>,
+    pq: PreparedMlDsa65Signer,
     classic: Box<SigningKey>,
     public: PublicKey,
 }
@@ -265,10 +264,7 @@ impl Material {
     }
 
     fn from_seed(pq_seed: ZeroizingBytes<32>, classic: SigningKey) -> Result<Self, Error> {
-        let (mut expanded, pq_public) = MlDsa65::generate(*pq_seed.as_bytes());
-        let mut pq = Box::new(ZeroizingBytes::zeroed());
-        pq.as_mut_bytes().copy_from_slice(&expanded);
-        expanded.zeroize();
+        let (pq, pq_public) = PreparedMlDsa65Signer::from_seed(&pq_seed);
         let classic_public = classic
             .verifying_key()
             .to_sec1_point(true)
@@ -307,19 +303,10 @@ impl Material {
         message: &[u8],
         randomness: &ZeroizingBytes<ML_DSA_65_SIGN_RAND_LEN>,
     ) -> Result<Vec<u8>, Error> {
-        let mut pq_signature = [0u8; ML_DSA_65_SIG_LEN];
-        let written = MlDsa65
-            .sign_ctx(
-                self.pq.as_bytes(),
-                message,
-                SIGNATURE_CONTEXT,
-                randomness.as_bytes(),
-                &mut pq_signature,
-            )
+        let pq_signature = self
+            .pq
+            .sign_ctx(message, SIGNATURE_CONTEXT, randomness)
             .map_err(|_| Error::Provider)?;
-        if written != ML_DSA_65_SIG_LEN {
-            return Err(Error::Provider);
-        }
         let signature: Signature = self
             .classic
             .try_sign(message)

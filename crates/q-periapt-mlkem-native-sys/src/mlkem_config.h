@@ -78,7 +78,11 @@
 #if defined(QPN_MLKEM_FREESTANDING) || defined(MLK_CONFIG_NO_ASM)
 #error The owned AVX2 candidate requires its assembly unit
 #endif
-#if defined(__AVX__) || defined(__AVX2__)
+#if defined(__ASSEMBLER__)
+#if !defined(__AVX2__)
+#error Compile the isolated x86 assembly unit with AVX2 enabled
+#endif
+#elif defined(__AVX__) || defined(__AVX2__)
 #error Compile the candidate C unit for baseline x86-64, not with global AVX flags
 #endif
 /* The Rust raw boundary admits this fixed AVX2 unit only after checking

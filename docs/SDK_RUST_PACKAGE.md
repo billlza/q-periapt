@@ -263,3 +263,22 @@ public API tests; canonical Clippy and workspace/fuzz/consumer dependency audits
 also pass. This refresh includes the borrowed public-key storage and reference
 listener changes, without changing external dependency identities between the
 two consumers. That September checkpoint used a dirty local tree. The November publication has its own tagged release evidence.
+## 0.2.1 maintenance candidates
+
+The maintenance producer accepts a clean, audited SDK source-cohort receipt
+and its SHA-256. It runs Cargo's package verification on all twelve 0.2.1
+archives. The new archives must preserve every qualified source and license
+member and pin their internal dependencies to the same version. The producer
+checks packaged dependency checksums, compiles the CLI from the resulting
+archives and runs an external SDK consumer and Clippy. The existing 0.2.0
+publication records retain their source and artifact identities.
+
+```sh
+sh artifact/python-run.sh artifact/rust_sdk_maintenance.py \
+  --source-report /path/to/RUST_SDK_PACKAGE.json \
+  --source-report-sha256 "$trusted_report_sha256" --output /fresh/maintenance-output
+```
+
+The output includes the archives under `crates/`, the installed CLI under
+`build/release/` and their identities in `REPORT.json`. Publication and
+platform qualification are separate release steps.

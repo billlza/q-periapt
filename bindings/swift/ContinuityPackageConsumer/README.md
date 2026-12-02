@@ -1,15 +1,15 @@
 # Installed Continuity Swift owner
 
-[Download the 0.2.0 r1 Apple Swift package and XCFramework.](https://github.com/billlza/q-periapt/releases/download/continuity-apple-v0.2.0-r1/QPeriaptContinuity-Apple-0.2.0-r1.zip)
+[Download the 0.2.1 r1 Apple Swift package and XCFramework.](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/QPeriaptContinuity-Apple-0.2.1-r1.zip)
 
 ```sh
-curl -fLO https://github.com/billlza/q-periapt/releases/download/continuity-apple-v0.2.0-r1/QPeriaptContinuity-Apple-0.2.0-r1.zip
-unzip QPeriaptContinuity-Apple-0.2.0-r1.zip
+curl -fLO https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/QPeriaptContinuity-Apple-0.2.1-r1.zip
+unzip QPeriaptContinuity-Apple-0.2.1-r1.zip
 ```
 
 Select the `QPeriaptContinuity` product from the extracted `QPeriaptContinuity` directory.
 
-The `QPeriaptContinuity` 0.2.0 companion uses the existing `qpc-owner/1` owner and
+The `QPeriaptContinuity` 0.2.1 companion uses the existing `qpc-owner/1` owner and
 shared Rust Continuity engine. Its versioned archive preserves the Swift product,
 module and native interface alongside the separate SDK ABI 2 package. Selected
 release artifacts follow the [distribution contract](../../../docs/continuity/SOURCE_DISTRIBUTION_0_2.md).
@@ -48,7 +48,7 @@ transaction handling, simulator execution and canonical release-pipeline admissi
 remain separate work.
 
 The installed native qualification now accepts `--with-apple-package` alongside
-`--with-c-consumer`. It builds `QPeriaptContinuity-Apple-0.2.0-r1.zip` from the
+`--with-c-consumer`. It builds `QPeriaptContinuity-Apple-0.2.1-r1.zip` from the
 same admitted C source and normalized dependency graph, with macOS arm64, iOS
 arm64, arm64 simulator and x86_64 simulator static slices. The existing Swift CI job selects this
 step. Each slice must expose the exact owner functions, and target-specific
