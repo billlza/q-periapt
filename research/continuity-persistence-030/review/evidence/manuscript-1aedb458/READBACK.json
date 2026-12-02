@@ -1,0 +1,202 @@
+{
+  "base": "47d74f7f557d3302bc24eea75d3cd50d1624dc9a",
+  "benchmark_replay": {
+    "alternating_budgets": {
+      "backend_sync_calls": {
+        "32": [
+          14219,
+          20015
+        ],
+        "64": [
+          14579,
+          20255
+        ]
+      },
+      "common_opportunities": 2048,
+      "immediate_deliveries_at_32_and_64": [
+        688,
+        718
+      ],
+      "opportunity_yield_reduction_percentage_points": 1.46484375,
+      "relative_delivery_reduction_percent": 4.178272980501393
+    },
+    "checks": {
+      "latency": {
+        "all_samples_retained": true,
+        "delivery_samples": 256,
+        "files": 43,
+        "paper_table_checked": true,
+        "primitive_calls_per_operation": 1600,
+        "status": "pass",
+        "verified_source_blobs": 625
+      },
+      "matched-comparison": {
+        "capture_cases": 98,
+        "mode": "check",
+        "outputs": [
+          "analysis.json",
+          "matched-opportunity-tables.tex"
+        ],
+        "rows": 49,
+        "status": "passed"
+      },
+      "reference-comparison": {
+        "configuration_schedule_pairs": 35,
+        "mode": "check",
+        "selected_rows": 35,
+        "source_files": 4,
+        "status": "passed",
+        "validated_snapshot_cases": 420
+      },
+      "retry-readiness": {
+        "fresh_baseline_rows_equal_to_retained": 14,
+        "mode": "check",
+        "native_executions": 28,
+        "paired_cases": 14,
+        "status": "passed"
+      }
+    },
+    "common_request_counts": {
+      "alternating": 687,
+      "asymmetric": 516,
+      "duplicates": 687,
+      "lossy": 664,
+      "offline_then_exchange": 612,
+      "one_way": 31,
+      "reordered": 670
+    },
+    "delivery": {
+      "findmnt_filesystem": "ext4",
+      "instrumented_sync_status": "blocked_by_ptrace_permissions",
+      "max_ms": 257.105098,
+      "mean_ms": 24.53129784765625,
+      "median_ms": 17.0071,
+      "n": 256,
+      "p99_ms": 200.310737,
+      "p99_rank_one_based": 254,
+      "pairs": 16,
+      "source_sha256": "52e617ac81968ff80a7eba2dca3acf1993e3205f5921489e36d082f5432178ed",
+      "stat_filesystem_label": "ext2/ext3"
+    },
+    "latency_readme_mentions_42": true,
+    "manuscript": "2d360085c7265ef549992c9b856c53bdfc37ea23",
+    "matched_rows": 49,
+    "pdf_sha256": "6f20c85e926faec7df80044bcaf783104315c0c24226916e282ef4fd14eb0916"
+  },
+  "bound_and_completion_sections_in_main": false,
+  "bound_regression": {
+    "accepted_after_fix": false,
+    "accepted_before_fix": true,
+    "description": "custom initialization budget B can differ from other compression-query caps",
+    "exact_boundary_admitted": "B = primitive_query_cap - 8",
+    "initialization_budget": 33554432,
+    "one_query_excess_rejected": "B = primitive_query_cap - 7",
+    "primitive_query_cap": 33554432,
+    "published_profiles_affected": false,
+    "rejection_message": "primitive envelope omits root-initialization reduction work",
+    "required_initialization_queries": 33554440
+  },
+  "bounds_outputs_sha256": {
+    "numerical-table.tex": "1b0a89a9b8f0ff8fce97d740f33148b73ce67a05125beec0ee6d3a7215be0fca",
+    "results.csv": "9e443d46ff7537a0482d0af5dd3ca5de90d904b7b6d5d5cfce5e616bbb374e62",
+    "results.json": "d633ea91a6020b85ef0d5ffd1c0bce8ea685813503dc11827ee2bd0d262f54fa"
+  },
+  "decimal_check": {
+    "checks": [
+      "exact Phi values, zero query cases and probability cap",
+      "integer certificate of upward and minimal dyadic square-root rounding",
+      "finite primitive boundary cases and exact collision/birthday factors",
+      "independent 160-digit Decimal evaluation of full theorem for A/B/C",
+      "confidentiality half-factor and single attribution charge via exact envelope identity",
+      "explicit nonzero primitive caps and complete-computation headroom validation",
+      "independent initialization budget B+8: exact boundary admitted, one-query excess rejected",
+      "15 symbolic prefix exclusions over all traffic metadata and predecessor outputs",
+      "negative control rejecting a blanket prefix-free SHA-padding claim"
+    ],
+    "scope": "arithmetic and native input-language verification; not a machine-checked cryptographic proof",
+    "status": "passed",
+    "symbolic_cross_length_pairs": 15
+  },
+  "fresh_tamarin": [
+    {
+      "executed_locally": true,
+      "identical_except_reported_build_metadata": true,
+      "identical_output_bytes": false,
+      "input_sha256": "992678e1d723ff8f6403e08d3f7cb4d40eaa0154575bfc45c47378d402fdedfd",
+      "metadata_differences": [
+        {
+          "line": 1442,
+          "local": "Git revision: UNKNOWN, branch: UNKNOWN",
+          "original": "Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master"
+        },
+        {
+          "line": 1443,
+          "local": "Compiled at: 2026-03-08 09:49:47.765662 UTC",
+          "original": "Compiled at: 2026-03-07 14:22:39.174278293 UTC"
+        }
+      ],
+      "output_sha256": "7c464a202329ea58f33ed9048810988abdc6ab0532925806c1192e4e07d682e1",
+      "receipt_sha256": "2886a45d3d94d2839e054e4ca64f56defd868fae6889372db53fa21b84bef5c0",
+      "status": "falsified - found trace",
+      "steps": 18,
+      "target": "initial_epoch_counter_is_zero"
+    },
+    {
+      "executed_locally": true,
+      "identical_except_reported_build_metadata": true,
+      "identical_output_bytes": false,
+      "input_sha256": "6dfb43939b45c7dfd232791b4f0d3a1c74b65d70512e4c329e377f37a6d73da1",
+      "metadata_differences": [
+        {
+          "line": 1421,
+          "local": "Git revision: UNKNOWN, branch: UNKNOWN",
+          "original": "Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master"
+        },
+        {
+          "line": 1422,
+          "local": "Compiled at: 2026-03-08 09:49:47.765662 UTC",
+          "original": "Compiled at: 2026-03-07 14:22:39.174278293 UTC"
+        }
+      ],
+      "output_sha256": "3607e1bab50da702644acbb9fdfe79f590460565f469113322c7d2eb2ab7d0e6",
+      "receipt_sha256": "1fe29b7a0aac69d13ca9802eeded248b71ea985091786bc6d4f066fcaacdda32",
+      "status": "verified",
+      "steps": 7,
+      "target": "initial_epoch_counter_origin"
+    }
+  ],
+  "full_secrecy_replayed_in_this_check": false,
+  "historical_preprint": "Proof-to-Byte; earlier unpublished manuscript, separate from the 156-page continuity paper",
+  "main_secrecy_certificate_steps": 508,
+  "native_aead_resources": {
+    "application_length_field_bytes": 2,
+    "complete_associated_data_profile_cap": 4096,
+    "header_bytes": 93,
+    "max_decryption_ciphertext_bytes_including_tag": 16400,
+    "max_plaintext_bytes": 16384,
+    "maximum_complete_native_associated_data_bytes": 1166,
+    "message_domain_bytes": 43,
+    "native_application_associated_data_cap": 1024,
+    "purpose_label_bytes": 4,
+    "total_encoding_bytes": 142
+  },
+  "original_terminal_inventory": {
+    "incomplete": 13,
+    "total": 40,
+    "verified": 27
+  },
+  "pages": 156,
+  "pdf_sha256": "6f20c85e926faec7df80044bcaf783104315c0c24226916e282ef4fd14eb0916",
+  "reachable_main_source_identical_to_base": true,
+  "reachable_tex_count": 51,
+  "retained_premises": 24,
+  "source": "1aedb458d65f2147bd7b5db32d7748a76ff6b7dc",
+  "symbolic_completion": {
+    "complete_existential_witnesses": 11,
+    "logically_resolved": 13,
+    "originally_incomplete": 13,
+    "refuted_historical_invariants": 1,
+    "unresolved_logical_propositions": 0,
+    "verified_formula_identity": 1
+  }
+}

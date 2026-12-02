@@ -1,0 +1,32 @@
+{
+  "build_metadata_only": [
+    {
+      "line": 1442,
+      "local": "Git revision: UNKNOWN, branch: UNKNOWN",
+      "original": "Git revision: 82780bbaf3328a45f624ddb41e51bf75425f851c (with uncommited changes), branch: master"
+    },
+    {
+      "line": 1443,
+      "local": "Compiled at: 2026-03-08 09:49:47.765662 UTC",
+      "original": "Compiled at: 2026-03-07 14:22:39.174278293 UTC"
+    }
+  ],
+  "complete_terminal_summary": true,
+  "input_sha256": "992678e1d723ff8f6403e08d3f7cb4d40eaa0154575bfc45c47378d402fdedfd",
+  "input_unchanged": true,
+  "observed": {
+    "mode": "all-traces",
+    "status": "falsified - found trace",
+    "steps": 18
+  },
+  "original_local_receipt_sha256": "2886a45d3d94d2839e054e4ca64f56defd868fae6889372db53fa21b84bef5c0",
+  "output_sha256": "7c464a202329ea58f33ed9048810988abdc6ab0532925806c1192e4e07d682e1",
+  "resource_stop": null,
+  "returncode": 0,
+  "search": false,
+  "tamarin_argv_options": [
+    "--derivcheck-timeout=60",
+    "--quit-on-warning"
+  ],
+  "target": "initial_epoch_counter_is_zero"
+}
