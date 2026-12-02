@@ -12,7 +12,7 @@ import re
 from evidence_io import parse_strict_json_bytes
 import rust_sdk_profile as sdk
 
-CONTRACT = "abi/qpc-owner-v1.json"
+CONTRACT = "abi/qpc-owner-v1-0.2.1.json"
 TEST = "abi_contract::declared_c_types_match_native_owners"
 PREFIX = "QPC_ABI "
 NATIVE_PREFIX = "QPC_ABI_NATIVE "
@@ -97,7 +97,7 @@ def load(consumer: Path, *, stage: str = "candidate") -> dict:
         "schema_version", "abi", "package_version", "frozen_product_contract", "declarations"},
         "C ABI snapshot fields differ")
     sdk.require(type(document["schema_version"]) is int and document["schema_version"] == 1
-                and document["abi"] == "qpc-owner/1" and document["package_version"] == "0.2.0"
+                and document["abi"] == "qpc-owner/1" and document["package_version"] == "0.2.1"
                 and document["frozen_product_contract"] is (stage == "release"),
                 "C ABI snapshot identity or admission claim differs")
     expected = document["declarations"]

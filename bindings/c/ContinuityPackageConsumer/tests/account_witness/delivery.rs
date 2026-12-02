@@ -248,8 +248,36 @@ fn execute(same_account: bool) -> Result<()> {
     retain_account_identities(&setup, &second)?;
     fixture::store(root, "account-delivery-phases", phases.as_bytes())?;
     let admissions = tls.admitted.load(Ordering::Acquire);
+    let records = tls
+        .records
+        .lock()
+        .map_err(|_| "TLS delivery records lock")?;
+    if records.len() != admissions || admissions > 4096 {
+        return Err("unexpected TLS delivery record count".into());
+    }
+    let mut operations = Vec::with_capacity(records.len());
+    let mut challenges = std::collections::BTreeSet::new();
+    for record in records.iter() {
+        let request = record.request();
+        let reply = record.reply();
+        // The native TLS owner has authenticated both the peer and the signed frame.
+        // Keep the observed operation paired with its actual successful disposition.
+        if request.len() != 3674
+            || reply.len() != 3659
+            || &request[4..12] != b"QPANRQ01"
+            || &reply[4..12] != b"QPANRS01"
+            || request[12..140] != reply[12..140]
+            || !matches!((request[204], reply[204]), (1, 1) | (2, 2))
+            || request[172..204] == [0; 32]
+            || !challenges.insert(&request[172..204])
+        {
+            return Err("invalid account delivery Witness exchange".into());
+        }
+        operations.push(request[204]);
+    }
+    fixture::store(root, "account-delivery-operations", &operations)?;
     let layout = if same_account { "own" } else { "peer" };
-    let result = format!("{{\"schema_version\":2,\"language\":\"{}\",\"account_layout\":\"{layout}\",\"completed\":true,\"carrier\":\"q-periapt-anchor/1\",\"witness_admissions\":{admissions},\"batch\":\"{batch}\",\"release_claim_eligible\":false}}\n", language()?);
+    let result = format!("{{\"schema_version\":3,\"language\":\"{}\",\"account_layout\":\"{layout}\",\"completed\":true,\"carrier\":\"q-periapt-anchor/1\",\"witness_admissions\":{admissions},\"batch\":\"{batch}\",\"release_claim_eligible\":false}}\n", language()?);
     fixture::store(root, "account-delivery-result.json", result.as_bytes())?;
     Ok(())
 }

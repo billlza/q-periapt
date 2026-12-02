@@ -222,7 +222,7 @@ impl FanoutAbandonmentJournal {
             })
             .transpose()?;
         let mut active = Active {
-            db,
+            db: db.into(),
             key,
             owner: image.owner,
             id: image.id,

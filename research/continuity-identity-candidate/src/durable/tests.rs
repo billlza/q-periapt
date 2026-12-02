@@ -553,7 +553,7 @@ pub(super) fn fault_store(
     (
         DeviceJournal {
             active: Some(Active {
-                db,
+                db: db.into(),
                 key,
                 owner,
                 id: image.id,
@@ -1310,7 +1310,10 @@ pub(crate) fn fault_existing_journal(
     let active = journal.active.take().expect("existing journal");
     drop(active.db);
     let (db, remaining, count, _) = fault_database_path(path, after);
-    journal.active = Some(Active { db, ..active });
+    journal.active = Some(Active {
+        db: db.into(),
+        ..active
+    });
     (remaining, count)
 }
 pub(crate) fn observe_bound_preparation(action: impl FnOnce() + 'static) {

@@ -4,7 +4,7 @@ This does not replace the immutable 0.1.5 nine-symbol contract. Changes to these
 declarations/layouts and their machine-readable snapshot require explicit review.
 """
 
-PACKAGE_SEMVER = "0.2.0"
+PACKAGE_SEMVER = "0.2.1"
 JNI_METHODS = {
     "sdkExtensionVersionNative": "()I",
     "sdkRuntimeNewNative": "([B[B[B[BII)J",

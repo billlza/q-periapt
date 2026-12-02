@@ -22,8 +22,8 @@ case "$APPLE_PACKAGE_PROFILE" in
 	legacy)
 		CONTRACT_RELATIVE=crates/q-periapt-ffi/abi/q-periapt-c-abi-v2.json
 		EXPECTED_EXPORT_COUNT=9 ;;
-	sdk-020)
-		CONTRACT_RELATIVE=crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-020.json
+	sdk-021)
+		CONTRACT_RELATIVE=crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-021.json
 		EXPECTED_EXPORT_COUNT=51 ;;
 	*) printf 'error: unknown Apple consumer package profile\n' >&2; exit 2 ;;
 esac
@@ -50,8 +50,8 @@ case "$REQUIRE_DUAL_MACOS_RUNTIME" in
 		exit 2
 		;;
 esac
-if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ] && [ "$REQUIRE_DUAL_MACOS_RUNTIME" = "1" ]; then
-	printf 'error: SDK 0.2.0 macOS support is Apple Silicon only; dual macOS runtime policy is legacy-only\n' >&2
+if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ] && [ "$REQUIRE_DUAL_MACOS_RUNTIME" = "1" ]; then
+	printf 'error: SDK 0.2.1 macOS support is Apple Silicon only; dual macOS runtime policy is legacy-only\n' >&2
 	exit 2
 fi
 
@@ -153,7 +153,7 @@ run_macos_link_gate() (
 	gate=MACOS_UNIVERSAL
 	macos_architectures="arm64 x86_64"
 	expected="$XCFRAMEWORK/macos-arm64_x86_64/libq_periapt_ffi_abi2.a"
-	if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+	if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 		gate=MACOS_ARM64
 		macos_architectures=arm64
 		expected="$XCFRAMEWORK/macos-arm64/libq_periapt_ffi_abi2.a"
@@ -177,7 +177,7 @@ run_macos_link_gate() (
 		log="$EVIDENCE_DIR/$gate-$arch.log"
 		link_map="$EVIDENCE_DIR/$gate-$arch.linkmap"
 		set --
-		if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+		if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 			# SwiftPM's default engine can omit copy/link progress text. Retain
 			# the actual linker input map in addition to checking final bytes.
 			set -- -Xswiftc -strict-concurrency=complete -Xswiftc -warnings-as-errors \
@@ -216,7 +216,7 @@ run_macos_link_gate() (
 			exit 1
 		fi
 		product="$scratch/${arch}-apple-macosx/debug"
-		if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+		if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 			product=$(swift build "$@" --package-path "$PACKAGE_DIR" --scratch-path "$scratch" \
 				--triple "$triple" --show-bin-path)
 		fi
@@ -227,7 +227,7 @@ run_macos_link_gate() (
 			exit 1
 		fi
 		probe="$product/QPeriaptLinkProbe"
-		if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+		if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 			python3 artifact/apple_sdk_profile.py check-link-map --map "$link_map" \
 				--library "$selected" --probe "$probe" --architecture "$arch"
 		fi
@@ -268,7 +268,7 @@ run_ios_link_gate() (
 	derived="$EVIDENCE_DIR/$gate-derived"
 	log="$EVIDENCE_DIR/$gate.log"
 	set --
-	if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+	if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 		# Xcode 26 suppresses warnings in package dependencies by default. Keep
 		# their diagnostics visible as well as fatal in this SDK qualification.
 		set -- SWIFT_STRICT_CONCURRENCY=complete SWIFT_SUPPRESS_WARNINGS=NO SWIFT_TREAT_WARNINGS_AS_ERRORS=YES GCC_TREAT_WARNINGS_AS_ERRORS=YES
@@ -379,7 +379,7 @@ run_ios_link_gate() (
 
 run_macos_link_gate
 IOS_SCHEME=QPeriaptLinkProbe
-if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 	if [ "$MODE" = "build" ]; then
 		(cd "$PACKAGE_DIR" && xcodebuild -list -json) \
 			>"$EVIDENCE_DIR/SCHEMES.json" 2>"$EVIDENCE_DIR/SCHEMES.log"

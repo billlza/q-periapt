@@ -2,7 +2,7 @@
 //! Independent SDK policy role using the existing protected signing-file owner.
 use super::{persistence, Material, SigningKeyId};
 use crate::{DurableError, Error, JournalKey};
-use q_periapt_backends::{MlDsa65, ML_DSA_65_SIGN_RAND_LEN, ML_DSA_65_SIG_LEN, ML_DSA_65_VK_LEN};
+use q_periapt_backends::{MlDsa65, ML_DSA_65_SIGN_RAND_LEN, ML_DSA_65_VK_LEN};
 use q_periapt_core::ZeroizingBytes;
 use q_periapt_policy::{policy_signature_message, Policy, MAX_SIGNED_POLICY_BYTES};
 use std::{fmt, path::Path};
@@ -58,19 +58,11 @@ impl SdkPolicySigningKey {
         let mut randomness = ZeroizingBytes::<ML_DSA_65_SIGN_RAND_LEN>::zeroed();
         getrandom::fill(randomness.as_mut_bytes()).map_err(|_| Error::Entropy)?;
         let message = policy_signature_message(document);
-        let mut signature = vec![0; ML_DSA_65_SIG_LEN];
-        let written = MlDsa65
-            .sign_ctx(
-                material.pq.as_bytes(),
-                &message,
-                &[],
-                randomness.as_bytes(),
-                &mut signature,
-            )
-            .map_err(|_| Error::Provider)?;
-        if written != ML_DSA_65_SIG_LEN {
-            return Err(Error::Provider);
-        }
+        let signature = material
+            .pq
+            .sign_ctx(&message, &[], &randomness)
+            .map_err(|_| Error::Provider)?
+            .to_vec();
         Policy::load_signed(&MlDsa65, &material.public.pq, document, &signature)
             .map_err(|_| Error::Provider)?;
         Ok(signature)
