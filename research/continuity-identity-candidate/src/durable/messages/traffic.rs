@@ -449,7 +449,7 @@ impl Traffic {
         self.sent += 1;
         Ok(entry.insert(Outgoing { intent, wire }).wire.as_slice())
     }
-    #[cfg(test)]
+    #[cfg(all(test, unix))]
     pub(super) fn receive(&mut self, wire: &[u8], ad: &[u8]) -> Result<CommittedPlaintext, Error> {
         self.receive_frame(&IncomingFrame::parse(wire, ad)?)
     }
