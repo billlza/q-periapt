@@ -1,0 +1,90 @@
+--- a/research/continuity-persistence-030/service/maintenance/build.py
++++ b/research/continuity-persistence-030/service/maintenance/build.py
+@@ -254,6 +254,11 @@
+     if getattr(args, "mixed_order", False):
+         treatment = "mixed-order"
+         completion_sources = install_mixed_order(product)
++    witness_sources = None
++    if getattr(args, "ready_witness", None):
++        treatment = args.ready_witness
++        importer = runpy.run_path(str(HERE / "ready_witness.py"))
++        witness_sources = importer["install"](product, observer, treatment)
+     lock = product / "research/continuity-identity-candidate/Cargo.lock"
+     permutation = None
+     permutation_sources = None
+@@ -381,6 +386,7 @@
+                 "scheduler": sha(product / STORAGE),
+                 "sink": "files",
+                 "treatment": "current-keccak" if permutation else treatment,
++                **({"witness_sources": witness_sources} if witness_sources else {}),
+                 **(
+                     {
+                         "permutation_sources": permutation_sources,
+@@ -413,6 +419,7 @@
+     treatment.add_argument("--direct-full", action="store_true")
+     treatment.add_argument("--terminal-direct", action="store_true")
+     treatment.add_argument("--mixed-order", action="store_true")
++    treatment.add_argument("--ready-witness", choices=("serial-ingress", "grouped-advances"))
+     treatment.add_argument("--permutation-archive", type=Path)
+     parser.add_argument("--control-lock", type=Path)
+     args = parser.parse_args()
+--- a/research/continuity-persistence-030/service/maintenance/compare.py
++++ b/research/continuity-persistence-030/service/maintenance/compare.py
+@@ -86,6 +86,8 @@
+                 "mixed-order": load(HERE / "mixed-order-inputs.json")["mixed-order"][BUILD["STORAGE"]],
+                 "direct-full": BUILD["BASE_STORAGE"],
+                 "current-keccak": BUILD["BASE_STORAGE"],
++                "serial-ingress": BUILD["BASE_STORAGE"],
++                "grouped-advances": BUILD["BASE_STORAGE"],
+             }
+             require(
+                 identity["scheduler"] == source_pin[identity["treatment"]],
+@@ -101,6 +103,14 @@
+                 identity.get("file_completion_sources") == expected_files,
+                 "unregistered file-completion source",
+             )
++            ready = identity["treatment"] in ("serial-ingress", "grouped-advances")
++            if ready:
++                registration = load(HERE / "ready-witness-inputs.json")
++                require(identity["product_revision"] == registration["maintenance_source"]
++                        and identity["witness_sources"] == registration[identity["treatment"]],
++                        "the registered signed store or framed Witness source differs")
++            else:
++                require("witness_sources" not in identity, "unexpected alternate Witness")
+             if identity["treatment"] == "current-keccak":
+                 require(
+                     identity.get("permutation_sources")
+@@ -152,6 +162,10 @@
+             ("maintenance", "mixed-order"),
+             ("released", "current-keccak"),
+             ("maintenance", "current-keccak"),
++            ("maintenance", "serial-ingress"),
++            ("maintenance", "grouped-advances"),
++            ("serial-ingress", "grouped-advances"),
++            ("released", "grouped-advances"),
+         ),
+         "invalid pair of service implementations",
+     )
+@@ -164,6 +178,13 @@
+             and left["release_lock"] != right["release_lock"],
+             "the permutation treatment is not isolated",
+         )
++    elif pair[1] in ("serial-ingress", "grouped-advances") and pair[0] != "released":
++        require(left["product_revision"] == right["product_revision"]
++                and left["product_archives"] == right["product_archives"]
++                and left["release_lock"] == right["release_lock"]
++                and left["scheduler"] == right["scheduler"]
++                and left.get("witness_sources") != right["witness_sources"],
++                "the installed package set, device scheduler or selected Witness arm differs")
+     elif pair[0] == "maintenance":
+         require(
+             left["product_archives"] == right["product_archives"]
+@@ -274,6 +295,8 @@
+             expected.update(effects)
+             evidence_count += len(effects)
+             validate_media(res, pins[arm])
++            if pins[arm].get("witness_sources") and profile == "witness":
++                runpy.run_path(str(HERE / "ready_witness.py"))["check_dispatch"](res, pins[arm]["treatment"])
+             if treatment:
+                 media[profile + "-" + arm].append(res["media_io"])
+             if (arm, profile) not in negatives:

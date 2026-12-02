@@ -1,0 +1,32 @@
+{
+  "grouped-advances": {
+    "engine": {
+      "research/continuity-identity-candidate/src/anchor/store.rs": "906b764c3bf77def38677577a37d71f94db8ac07ba5d916a3ad3a864f8e7aca4",
+      "research/continuity-identity-candidate/src/anchor/store/grouped_advances.rs": "583186bed1fcb6a87f3578707e8984b63d09ad030b09dace53756d14d9110275",
+      "research/continuity-identity-candidate/src/anchor/store/tests.rs": "027a1bfbbc703485d59dde99ce2730d2c4a4c0e39285544f19a35f8de704e9a5"
+    },
+    "framed_witness_sha256": "00e99c94a2b87a5069ecb804551002e3f6d19f8c772019e2c60fa3437fdc5108"
+  },
+  "grouped_engine": {
+    "research/continuity-identity-candidate/src/anchor/store.rs": "906b764c3bf77def38677577a37d71f94db8ac07ba5d916a3ad3a864f8e7aca4",
+    "research/continuity-identity-candidate/src/anchor/store/grouped_advances.rs": "583186bed1fcb6a87f3578707e8984b63d09ad030b09dace53756d14d9110275",
+    "research/continuity-identity-candidate/src/anchor/store/tests.rs": "027a1bfbbc703485d59dde99ce2730d2c4a4c0e39285544f19a35f8de704e9a5"
+  },
+  "installer": "eaa8dfc988f670687d52457111a8d67c67326f87afd21e3bdfd6fe08d3058572",
+  "maintenance_source": "e092a079e9ff3732efe84f7a67fc53768cf97029",
+  "original_engine": {
+    "research/continuity-identity-candidate/src/anchor/store.rs": "68384ee5978187ea1e77d264ac3a35aa3c4f1141ed7a1ee588d2bc3e686bedab",
+    "research/continuity-identity-candidate/src/anchor/store/tests.rs": "1c861cb95ab07d9c8ef015402f1c399dff9c8ad41b891c3b75dc7fdf72d596f2"
+  },
+  "original_framed_witness": "b8f6c8cdfafbe0c3f46fbfc254775305e6c8c9c9a478481896bf481c04fa40c2",
+  "patch": "50059a6aeafc671c7173d6d54d1026e81057d820fc0891c19a27bd178ebf5dca",
+  "serial-ingress": {
+    "engine": {
+      "research/continuity-identity-candidate/src/anchor/store.rs": "68384ee5978187ea1e77d264ac3a35aa3c4f1141ed7a1ee588d2bc3e686bedab",
+      "research/continuity-identity-candidate/src/anchor/store/tests.rs": "1c861cb95ab07d9c8ef015402f1c399dff9c8ad41b891c3b75dc7fdf72d596f2"
+    },
+    "framed_witness_sha256": "403c75ee45a1a657c2d13cdfa7ee2561e8aefd86621d8d76541eef1650665bfe"
+  },
+  "shared_ingress": "93c89b1264004b7db5760268a8312e024b33657bde10fbcaacadec0bd9354e6b",
+  "tool_patch": "c6fb0d3647aae0680a7e282c04fe9a9948f8749e2ae0a9c77c1f363e0e3ad93e"
+}
