@@ -26,6 +26,8 @@ These instructions select the matching 0.2.1 packages. The preceding links ident
 | Node and browser | Install the [WASM tarball](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-sdk-wasm-0.2.1.tgz) with npm. Browser ESM uses `q-periapt-sdk-wasm/web` and `await initialize()`. |
 | C | Choose the `q-periapt-c-abi2-0.2.1` archive matching your operating system and architecture on the [platform release](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.1). The installed archive includes the header and a smoke-test consumer. |
 
+For persistent sessions in a Linux C application, extract the Continuity native ZIP for your architecture. Use `include/qpc_owner.h` and the stable ABI declaration at `include/abi/qpc-owner-v1.json`. Compare the glibc version reported by `getconf GNU_LIBC_VERSION` with the required symbol versions in `PACKAGE_CONTENTS.json`. The native package guide includes instructions for building on the deployment system. [Linux native package guide](continuity/NATIVE_DISTRIBUTION_0_2_1.md#produce-from-the-installed-package-qualification)
+
 ## Choose your language
 
 | Platform | Download | Installation |

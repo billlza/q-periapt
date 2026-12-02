@@ -25,6 +25,7 @@ from git_provenance import run_git_text
 
 NAME, VERSION, ABI = "q-periapt-continuity-native", "0.2.1", "qpc-owner/1"
 LIBRARY = "libq_periapt_continuity_c_consumer.so"
+PUBLIC_ABI = "include/abi/qpc-owner-v1.json"
 CONTENTS = "PACKAGE_CONTENTS.json"
 TARGETS = {"x86_64": ("x86_64-unknown-linux-gnu", 62, "ld-linux-x86-64.so.2"),
            "aarch64": ("aarch64-unknown-linux-gnu", 183, "ld-linux-aarch64.so.1")}
@@ -101,12 +102,22 @@ def verify_native(path: Path, target: str, run) -> dict:
     return {"sha256": before.sha256, "bytes": before.size, "owner_exports": len(names), **result}
 
 
+def verify_install_paths(guide: str, files: dict[str, str]) -> None:
+    references = {path for path in re.findall(r"`((?:include|lib)/[^`\s]+)`", guide) if not path.endswith("/")}
+    required = {"include/qpc_owner.h", PUBLIC_ABI, f"lib/{LIBRARY}"}
+    sdk.require(required <= references and references <= files.keys(),
+                "native installation guide must name the installed header, public ABI and library")
+    sdk.require(files[PUBLIC_ABI] == files.get(f"include/{abi.CONTRACT}"),
+                "public ABI declaration differs from its versioned snapshot")
+
+
 def verify_package(root: Path, expected: dict) -> None:
     actual = parse_strict_json_bytes(sdk.snapshot(root / CONTENTS).data, label="native package contents")
     sdk.require(actual == expected, "native package contents identity differs")
     files = inventory(root)
     files.pop(CONTENTS)
     sdk.require(files == expected["files"], "native package members or bytes changed")
+    verify_install_paths(sdk.snapshot(root / "README.md").data.decode("utf-8"), files)
     contract = abi.load(root / "include", stage="release")
     sdk.require(len(contract["functions"]) == 158, "native package owner ABI differs")
     licenses.verify(root / "LICENSES/dependencies", expected_target=expected["target"], root_package=c.NAME)
@@ -197,6 +208,7 @@ def qualify_native(outside: Path, output: Path, native: dict, cargo: list[str], 
             sdk.require(sdk.snapshot(consumer / relative).data == sdk.snapshot(c.FIXTURE / relative).data,
                         "installed native header or ABI differs from current source")
             sdk.copy(consumer / relative, staging / "include" / relative)
+        sdk.copy(staging / "include" / abi.CONTRACT, staging / PUBLIC_ABI)
         result["native"] = verify_native(staging / "lib" / LIBRARY, target, run)
         sdk.require(result["native"]["sha256"] == selected["sha256"], "native package selected another build")
         metadata = parse_strict_json_bytes(run([*cargo, "metadata", "--locked", "--offline", "--format-version", "1",
