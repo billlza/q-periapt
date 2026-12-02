@@ -21,6 +21,7 @@ struct Server {
     replies: Vec<Vec<u8>>,
     fail: Option<(usize, bool)>,
     substitute: Option<Vec<u8>>,
+    close_policy: Option<(usize, Arc<BootstrapContext>)>,
 }
 struct Carrier(Arc<Mutex<Server>>);
 impl AnchorTransport for Carrier {
@@ -40,6 +41,11 @@ impl AnchorTransport for Carrier {
             .handle(request, now)
             .map_err(io::Error::other)?;
         server.replies.push(reply.clone());
+        if let Some((at, context)) = &server.close_policy {
+            if *at == attempt {
+                context.current_policy().expect("original policy").close();
+            }
+        }
         if server.fail == Some((attempt, true)) {
             return Err(io::ErrorKind::ConnectionReset.into());
         }
@@ -201,6 +207,7 @@ fn case_with_witness_signer(budget: u16, signer: AnchorSigningKey) -> Case {
         replies: Vec::new(),
         fail: None,
         substitute: None,
+        close_policy: None,
     }));
     server
         .lock()
@@ -415,6 +422,7 @@ fn both_real_journals_complete_handshake_under_required_witness_policy() {
         .journal
         .next_message_id(&c.peer.initiator, session, 150)
         .expect("message id");
+    let send_start = c.server.lock().expect("server").requests.len();
     let wire = c
         .journal
         .send_message(
@@ -426,6 +434,10 @@ fn both_real_journals_complete_handshake_under_required_witness_policy() {
             150,
         )
         .expect("anchored send");
+    let send_exchanges = c.server.lock().expect("server").requests.len() - send_start;
+    // Admission, reserve Advance, its head check, outbox Advance and the fresh
+    // post-commit release check. Inject the loss at that last observed exchange.
+    assert_eq!(send_exchanges, 5);
     assert_eq!(
         responder
             .receive_message(&c.peer.responder, session, &wire, b"application", 150)
@@ -520,7 +532,7 @@ fn both_real_journals_complete_handshake_under_required_witness_policy() {
         .next_message_id(&c.peer.initiator, session, 150)
         .expect("old slot");
     let start = c.server.lock().expect("server").requests.len();
-    c.server.lock().expect("server").fail = Some((start + 6, false));
+    c.server.lock().expect("server").fail = Some((start + send_exchanges, false));
     assert!(matches!(
         c.journal.send_message(
             &c.peer.initiator,
@@ -532,7 +544,10 @@ fn both_real_journals_complete_handshake_under_required_witness_policy() {
         ),
         Err(DurableError::Anchor(_))
     ));
-    assert_eq!(c.server.lock().expect("server").requests.len(), start + 6);
+    assert_eq!(
+        c.server.lock().expect("server").requests.len(),
+        start + send_exchanges
+    );
     assert!(c.journal.active.is_none());
     c.server.lock().expect("server").fail = None;
     c.journal = reopen(&c).expect("last slot committed before lost witness release");
@@ -849,6 +864,34 @@ fn both_real_journals_complete_handshake_under_required_witness_policy() {
     responder
         .acknowledge_closed_epoch_resolution(&c.peer.responder, session, 0, resolution, 150)
         .expect("idempotent authorized recovery");
+    let final_id = c
+        .journal
+        .next_message_id(&c.peer.initiator, session, 150)
+        .expect("remaining slot");
+    let start = c.server.lock().expect("server").requests.len();
+    c.server.lock().expect("server").close_policy =
+        Some((start + send_exchanges - 1, Arc::clone(&c.peer.initiator)));
+    assert!(matches!(
+        c.journal.send_message(
+            &c.peer.initiator,
+            session,
+            final_id,
+            b"closed at outbox commit",
+            b"",
+            150
+        ),
+        Err(DurableError::Protocol(Error::Closed))
+    ));
+    assert_eq!(
+        c.server.lock().expect("server").requests.len(),
+        start + send_exchanges
+    );
+    assert_eq!(
+        c.journal
+            .message_status(&c.peer.initiator, session, final_id)
+            .expect("historical status on the original owner"),
+        crate::MessageStatus::Committed
+    );
 }
 
 #[test]
