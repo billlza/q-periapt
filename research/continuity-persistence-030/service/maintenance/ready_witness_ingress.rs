@@ -196,15 +196,14 @@ fn serve_ready_witness(
                 // Count the shared critical section exactly once in the aggregate handler metric.
                 let mut first_error = None;
                 for (i, (item, reply)) in frames.iter_mut().zip(replies).enumerate() {
-                    if let Err(error) = release_witness_reply(
+                    let sent = release_witness_reply(
                         item,
                         &reply,
                         &cancel,
                         if i == 0 { elapsed } else { 0 },
                         &mut log,
-                    ) {
-                        if first_error.is_none() { first_error = Some(error); }
-                    }
+                    );
+                    first_error = first_error.or(sent.err());
                 }
                 if let Some(error) = first_error {
                     return Err(error);

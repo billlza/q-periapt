@@ -88,3 +88,41 @@
              if treatment:
                  media[profile + "-" + arm].append(res["media_io"])
              if (arm, profile) not in negatives:
+--- a/research/continuity-persistence-030/service/current_recovery.py
++++ b/research/continuity-persistence-030/service/current_recovery.py
+@@ -55,6 +55,8 @@
+             "direct-full": builds["install_direct_full"],
+             "terminal-direct": builds["install_terminal_direct"],
+             "mixed-order": builds["install_mixed_order"],
++            "grouped-advances": lambda selected: runpy.run_path(str(HERE / "maintenance/ready_witness.py"))["install_engine"](
++                selected, "grouped-advances", json.loads((HERE / "maintenance/ready-witness-inputs.json").read_bytes())) ,
+         }
+         treatment_sources = installers[maintenance_treatment](product)
+     if ordered_storage or grouped_storage:
+@@ -84,7 +86,7 @@
+     if baseline["sha"](reference) != expected:
+         raise ValueError("released writer changed")
+     shutil.copy2(reference, release / "consumer")
+-    physical_cuts = maintenance_default or maintenance_treatment in ("direct-full", "terminal-direct", "mixed-order")
++    physical_cuts = maintenance_default or maintenance_treatment in ("direct-full", "terminal-direct", "mixed-order", "grouped-advances")
+     if physical_cuts:
+         with (candidate / "direct-media-tests.log").open("xb") as out:
+             subprocess.run(
+@@ -202,7 +204,7 @@
+     result["isolated_cargo_target"] = True
+     if treatment_sources:
+         result["maintenance_treatment"] = maintenance_treatment
+-        result["storage_sources"] = treatment_sources
++        result["witness_sources" if maintenance_treatment == "grouped-advances" else "storage_sources"] = treatment_sources
+     if physical_cuts:
+         log = (candidate / "direct-media-tests.log").read_text()
+         steps = re.findall(r"\bOWNED_MEDIA_CUT ([a-z-]+) (old|new)\b", log)
+@@ -273,7 +275,7 @@
+     for name in ("work", "released_workload", "cache"):
+         p.add_argument(name, type=Path)
+     p.add_argument("--revision", help="test a later product commit against the same released workload")
+-    p.add_argument("--maintenance-treatment", choices=("preenrolled", "terminal-full", "direct-full", "terminal-direct", "mixed-order"))
++    p.add_argument("--maintenance-treatment", choices=("preenrolled", "terminal-full", "direct-full", "terminal-direct", "mixed-order", "grouped-advances"))
+     p.add_argument("--permutation-archive", type=Path)
+     p.add_argument("--maintenance-default", action="store_true", help="require the selected default storage's physical-file and Witness controls")
+     p.add_argument("--ordered-storage", action="store_true", help="test the Apple ordering experiment")
