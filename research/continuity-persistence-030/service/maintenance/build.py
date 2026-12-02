@@ -179,6 +179,18 @@ def install_terminal_full(product):
     return actual
 
 
+def install_preenrolled(product):
+    require(sha(product / STORAGE) == BASE_STORAGE, "unexpected maintenance scheduler")
+    patch = SERVICE / "preenrolled-drains.patch"
+    require(sha(patch) == PATCH_SHA256, "unregistered research patch")
+    subprocess.run(["patch", "-f", "-p1", "-i", str(patch)], cwd=product, check=True)
+    require(
+        sha(product / STORAGE) == RESEARCH_STORAGE,
+        "different early-enrolment implementation",
+    )
+    return {STORAGE: RESEARCH_STORAGE}
+
+
 def run(args):
     work = args.work.resolve()
     work.mkdir(mode=0o700)
@@ -202,11 +214,7 @@ def run(args):
         sha(product / STORAGE) == BASE_STORAGE, "unregistered maintenance scheduler"
     )
     if args.preenrolled:
-        patch = SERVICE / "preenrolled-drains.patch"
-        require(sha(patch) == PATCH_SHA256, "unregistered research patch")
-        subprocess.run(
-            ["patch", "-f", "-p1", "-i", str(patch)], cwd=product, check=True
-        )
+        install_preenrolled(product)
     expected_storage = RESEARCH_STORAGE if args.preenrolled else BASE_STORAGE
     require(sha(product / STORAGE) == expected_storage, "wrong compiled scheduler")
     terminal_sources = install_terminal_full(product) if args.terminal_full else None

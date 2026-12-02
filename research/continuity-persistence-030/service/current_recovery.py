@@ -15,7 +15,8 @@ assurance = runpy.run_path(str(HERE / "assurance.py"))
 baseline = assurance["old"]
 
 
-def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grouped_storage=False):
+def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grouped_storage=False,
+            maintenance_treatment=None):
     work.mkdir(mode=0o700)
     pin = revision or json.loads((HERE / "dependencies/source.json").read_bytes())["revision"]
     pin = subprocess.check_output(
@@ -24,6 +25,13 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
     product = current["snapshot"](work, pin)
     engine = product / "research/continuity-identity-candidate"
     group_sources = None
+    treatment_sources = None
+    if maintenance_treatment:
+        if ordered_storage or grouped_storage:
+            raise ValueError("select one source-qualified storage treatment")
+        builds = runpy.run_path(str(HERE / "maintenance/build.py"))
+        installers = {"preenrolled": builds["install_preenrolled"], "terminal-full": builds["install_terminal_full"]}
+        treatment_sources = installers[maintenance_treatment](product)
     if ordered_storage or grouped_storage:
         ordered = runpy.run_path(str(HERE / "ordered.py"))
         builder = current["original"]
@@ -148,12 +156,15 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
         request_memo=False,
         media_volume=work if grouped_storage else None,
         additional_cases=("both_real_journals_complete_handshake_under_required_witness_policy",)
-        if pin == json.loads((HERE / "dependencies/source.json").read_bytes()).get("merged_revision")
+        if maintenance_treatment or pin == json.loads((HERE / "dependencies/source.json").read_bytes()).get("merged_revision")
         else (),
     )
     path = work / "proof/RESULTS.json"
     result = json.loads(path.read_bytes())
     result["product_revision"] = pin
+    if treatment_sources:
+        result["maintenance_treatment"] = maintenance_treatment
+        result["storage_sources"] = treatment_sources
     if ordered_storage or grouped_storage:
         result["ordered_redb_patch_sha256"] = current["original"]["sha"](work / "ordered-redb.patch")
         log = (candidate / "process-cuts.log").read_text()
@@ -187,6 +198,7 @@ if __name__ == "__main__":
     for name in ("work", "released_workload", "cache"):
         p.add_argument(name, type=Path)
     p.add_argument("--revision", help="test a later product commit against the same released workload")
+    p.add_argument("--maintenance-treatment", choices=("preenrolled", "terminal-full"))
     p.add_argument("--ordered-storage", action="store_true", help="test the Apple ordering experiment")
     p.add_argument(
         "--grouped-storage", action="store_true", help="test explicitly selected same-device drains"
@@ -199,4 +211,5 @@ if __name__ == "__main__":
         a.revision,
         ordered_storage=a.ordered_storage,
         grouped_storage=a.grouped_storage,
+        maintenance_treatment=a.maintenance_treatment,
     )

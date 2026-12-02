@@ -1,0 +1,156 @@
+{
+  "alternating_budgets": {
+    "backend_sync_calls": {
+      "32": [
+        14219,
+        20015
+      ],
+      "64": [
+        14579,
+        20255
+      ]
+    },
+    "common_opportunities": 2048,
+    "immediate_deliveries_at_32_and_64": [
+      688,
+      718
+    ],
+    "opportunity_yield_reduction_percentage_points": 1.46484375,
+    "relative_delivery_reduction_percent": 4.178272980501393
+  },
+  "checks": {
+    "arithmetic": {
+      "checks": [
+        "exact Phi values, zero query cases and probability cap",
+        "integer certificate of upward and minimal dyadic square-root rounding",
+        "finite primitive boundary cases and exact collision/birthday factors",
+        "independent 160-digit Decimal evaluation of full theorem for A/B/C",
+        "confidentiality half-factor and single attribution charge via exact envelope identity",
+        "explicit nonzero primitive caps and complete-computation headroom validation",
+        "15 symbolic prefix exclusions over all traffic metadata and predecessor outputs",
+        "negative control rejecting a blanket prefix-free SHA-padding claim"
+      ],
+      "scope": "arithmetic and native input-language verification; not a machine-checked cryptographic proof",
+      "status": "passed",
+      "symbolic_cross_length_pairs": 15
+    },
+    "latency": {
+      "all_samples_retained": true,
+      "delivery_samples": 256,
+      "files": 43,
+      "paper_table_checked": true,
+      "primitive_calls_per_operation": 1600,
+      "status": "pass",
+      "verified_source_blobs": 625
+    },
+    "matched": {
+      "capture_cases": 98,
+      "mode": "check",
+      "outputs": [
+        "analysis.json",
+        "matched-opportunity-tables.tex"
+      ],
+      "rows": 49,
+      "status": "passed"
+    },
+    "reference": {
+      "configuration_schedule_pairs": 35,
+      "mode": "check",
+      "selected_rows": 35,
+      "source_files": 4,
+      "status": "passed",
+      "validated_snapshot_cases": 420
+    },
+    "retry": {
+      "fresh_baseline_rows_equal_to_retained": 14,
+      "mode": "check",
+      "native_executions": 28,
+      "paired_cases": 14,
+      "status": "passed"
+    },
+    "symbolic": {
+      "complete_existential_witnesses": 11,
+      "logically_resolved": 13,
+      "originally_incomplete": 13,
+      "refuted_historical_invariants": 1,
+      "unresolved_logical_propositions": 0,
+      "verified_formula_identity": 1
+    }
+  },
+  "delivery": {
+    "milliseconds": {
+      "maximum": 257.105098,
+      "mean": 24.531298,
+      "median": 17.0071,
+      "p95": 37.045552,
+      "p99": 200.310737
+    },
+    "mounted_filesystem": "ext4",
+    "nearest_ranks": [
+      244,
+      254
+    ],
+    "observations_per_pair": 16,
+    "page": 45,
+    "pairs": 16,
+    "raw_sha256": "52e617ac81968ff80a7eba2dca3acf1993e3205f5921489e36d082f5432178ed",
+    "rows": 256,
+    "table": 19
+  },
+  "desktop_review_copy_pages": 133,
+  "desktop_review_sha256": "cd86232619e0d2ed81395eade4e21de72482966555b90e5ad2d81754ad4f79aa",
+  "finite_profiles": [
+    {
+      "Q": "16777216",
+      "confidentiality": "2.92862278485185840532659E-18",
+      "confidentiality_certified_bits": "58",
+      "integrity": "2.98283289347633084225327E-18",
+      "integrity_certified_bits": "58",
+      "profile": "A"
+    },
+    {
+      "Q": "4294967296",
+      "confidentiality": "2.89442673546818782089687E-12",
+      "confidentiality_certified_bits": "38",
+      "integrity": "2.89443367436209819047378E-12",
+      "integrity_certified_bits": "38",
+      "profile": "B"
+    },
+    {
+      "Q": "1099511627776",
+      "confidentiality": "0.00000303459935804360061749015",
+      "confidentiality_certified_bits": "18",
+      "integrity": "0.00000303459935815462294642245",
+      "integrity_certified_bits": "18",
+      "profile": "C"
+    }
+  ],
+  "main_and_pdf_equal_parent": {
+    "continuity.pdf": "4a0c80923d9872db35fa0abbf540a0221609c89a",
+    "main.tex": "a8efcf14200eb4ecefbcfc68b3bc2d836b2d3a73"
+  },
+  "new_appendices_in_current_pdf": false,
+  "original_query_inventory": {
+    "analysis_incomplete": 13,
+    "total": 40,
+    "unchanged": true,
+    "verified": 27
+  },
+  "pages": 156,
+  "paper_commit": "47d74f7f557d3302bc24eea75d3cd50d1624dc9a",
+  "pdf_sha256": "6f20c85e926faec7df80044bcaf783104315c0c24226916e282ef4fd14eb0916",
+  "reachable_tex_count": 51,
+  "reproduced_bound_files": {
+    "numerical-table.tex": "1b0a89a9b8f0ff8fce97d740f33148b73ce67a05125beec0ee6d3a7215be0fca",
+    "results.csv": "9e443d46ff7537a0482d0af5dd3ca5de90d904b7b6d5d5cfce5e616bbb374e62",
+    "results.json": "d633ea91a6020b85ef0d5ffd1c0bce8ea685813503dc11827ee2bd0d262f54fa"
+  },
+  "separate_completion": {
+    "complete_existential_witnesses": 11,
+    "logically_resolved": 13,
+    "originally_incomplete": 13,
+    "refuted_historical_invariants": 1,
+    "unresolved_logical_propositions": 0,
+    "verified_formula_identity": 1
+  }
+}
