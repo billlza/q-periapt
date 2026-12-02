@@ -150,24 +150,31 @@
 +}
 --- a/research/continuity-identity-candidate/src/anchor/store/tests.rs
 +++ b/research/continuity-identity-candidate/src/anchor/store/tests.rs
-@@ -2507,3 +2507,109 @@
+@@ -2507,3 +2507,113 @@
  
  #[path = "replacement_tests.rs"]
  mod replacement;
 +
-+fn two_ready_advances(first: &mut Case, second: &Case) -> [AnchorRequest; 2] {
-+    let (policy, device, _) = second.peer.responder.inventory_inputs().expect("second owner");
-+    first.store.enroll(&second.genesis, device, policy, 150).expect("enroll second journal");
-+    let one = AnchorOperation::advance(initial(first), [41; 32]).expect("first Advance");
-+    let two = AnchorOperation::advance(initial(second), [42; 32]).expect("second Advance");
-+    [request(first, one), AnchorRequest::new(&first.pin, second.genesis.subject(), two, &second.peer.signer_r).expect("second signed Advance")]
++fn two_ready_advances(first: &mut Case) -> ([AnchorRequest; 2], AnchorSubject) {
++    let directory = first._directory.path().join("batch-initiator");
++    fs::DirBuilder::new().mode(0o700).create(&directory).expect("private initiator directory");
++    let device = first.peer.initiator_device();
++    let policy = first.peer.initiator.current_policy().expect("initiator policy");
++    let mut journal = new_store(&directory, device);
++    let genesis = journal.anchor_genesis(device, policy).expect("initiator genesis");
++    assert!(genesis.subject().owner != first.genesis.subject().owner);
++    first.store.enroll(&genesis, device, policy, 150).expect("trusted initiator enrollment");
++    let first_op = AnchorOperation::advance(initial(first), [41;32]).expect("responder Advance");
++    let head = AnchorHead::from_trusted_state(1, 1, genesis.image_digest()).expect("initiator expectation");
++    let second_op = AnchorOperation::advance(head, [42;32]).expect("initiator Advance");
++    let second = AnchorRequest::new(&first.pin, genesis.subject(), second_op, &first.peer.signer_i).expect("initiator signed request");
++    ([request(first, first_op), second], genesis.subject())
 +}
 +
 +#[test]
 +fn ready_advances_reopen_both_exact_commands_and_preserve_individual_replies() {
 +    let mut c = case();
-+    let second = case();
-+    let requests = two_ready_advances(&mut c, &second);
++    let (requests, _) = two_ready_advances(&mut c);
 +    let frames = requests.each_ref().map(AnchorRequest::as_bytes);
 +    let before = c.store.image().expect("prior authenticated image").revision;
 +    let replies = c.store.try_handle_ready_advances(&frames, 150, || Ok(())).expect("selected").expect("coalesced");
@@ -189,8 +196,7 @@
 +#[test]
 +fn ready_advances_keep_serial_admission_for_shared_subjects_queries_and_expiry() {
 +    let mut c = case();
-+    let other = case();
-+    let requests = two_ready_advances(&mut c, &other);
++    let (requests, _) = two_ready_advances(&mut c);
 +    let query = request(&c, AnchorOperation::query());
 +    let frames = requests.each_ref().map(AnchorRequest::as_bytes);
 +    let prior = c.store.image().expect("prior").revision;
@@ -207,8 +213,7 @@
 +#[test]
 +fn ready_advances_cancelled_commit_withholds_both_replies_and_recovers_the_old_image() {
 +    let mut c = case();
-+    let other = case();
-+    let requests = two_ready_advances(&mut c, &other);
++    let (requests, _) = two_ready_advances(&mut c);
 +    let frames = requests.each_ref().map(AnchorRequest::as_bytes);
 +    let prior = c.store.image().expect("prior").revision;
 +    assert!(matches!(c.store.try_handle_ready_advances(&frames, 150, || Err(DurableError::Closed)), Err(AnchorError::Storage(_))));
@@ -238,8 +243,7 @@
 +fn ready_advances_process_exit_exposes_only_the_old_or_complete_group_without_a_reply() {
 +    for (stage,expected_code,revision_delta,outcome) in [("before",74,0,AnchorOutcome::Advanced),("after",75,2,AnchorOutcome::AlreadyAppliedExact)] {
 +        let mut c=case();
-+        let second=case();
-+        let requests=two_ready_advances(&mut c,&second);
++        let (requests, second_subject)=two_ready_advances(&mut c);
 +        let before=c.store.image().expect("old image").revision;
 +        fs::write(c.server.join("group-first-public-request"),requests[0].as_bytes()).expect("first original request");
 +        fs::write(c.server.join("group-second-public-request"),requests[1].as_bytes()).expect("second original request");
@@ -253,7 +257,7 @@
 +        c.store=reopen(&c.server);
 +        let state=c.store.image().expect("authenticated recovered image");
 +        assert_eq!(state.revision,before+revision_delta);
-+        for (r,subject) in requests.iter().zip([c.genesis.subject(),second.genesis.subject()]) {
++        for (r,subject) in requests.iter().zip([c.genesis.subject(),second_subject]) {
 +            let entry=&state.entries[&subject.id(&state.namespace)];
 +            if stage=="before" {assert_eq!(entry.last,None)} else {assert_eq!(entry.last,Some(r.command_id()))}
 +            assert_eq!(apply_request(&mut c,r).outcome(),outcome);
