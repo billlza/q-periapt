@@ -1,0 +1,33 @@
+{
+  "additional_tools_patch": "9c7fbcdc5db60a1eaa8a60ae879e11512d7d7e010bf487cea18c796c9cc421cf",
+  "arms": {
+    "candidate": {
+      "binaries": {
+        "concurrent_service": "8b9f58322099a3ee5911c2795cc75d31545858319578cb8b1cc72b35283843d6",
+        "journal_lifecycle": "ac32df936b038b5767bbaae5a73109b87d40e3d329c0a6ec4985faeed363e30e"
+      },
+      "original_identity_sha256": "69e8c396aa1ca29b03de03380056d793dbe13183be7ff412e588182eaacbe5b4",
+      "treatment": "contended"
+    },
+    "control": {
+      "binaries": {
+        "concurrent_service": "c0970145d1d81db4604c36afaa0a0fe1b31893898ba2e57dd0a554f06da063d0",
+        "journal_lifecycle": "d2d8825a0cbb9a4006d4eff37b88d95998f94d8f054195dd9e4481f8e9b1708f"
+      },
+      "original_identity_sha256": "d9c6e9bf2e0ecb66547926c4484d8fa47f799e496b211f47ef52f30e5a2e3b2b",
+      "treatment": "maintenance"
+    }
+  },
+  "blocks": 8,
+  "initial_experiment_registration": "12a13728f23016bc13df181503d973c534c22552",
+  "latency_ratio_at_most": 0.7,
+  "original_tools_patch": "b19d8c8b55e03bc7e39ceaf948e1ce024a2904fbf5af01817fd804f96f287f4b",
+  "original_workload_inputs": "6a38f16c585e5e1a6721fefc6498a93aafdd804ad96e7bc791afcf537b4a6165",
+  "pair": "021-contended",
+  "rate_ratio_at_least": 2.0,
+  "registered_at_utc": "2026-12-02T20:13:28.275351+00:00",
+  "required_passing_blocks": 7,
+  "scope": "One additional direct comparison. The original two study pairs and their decision rules remain as registered.",
+  "source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a",
+  "source_of_control": "Selected default 0.2.1 whole SDK and engine archives"
+}

@@ -1,0 +1,35 @@
+--- a/research/continuity-persistence-030/service/maintenance/compare.py
++++ b/research/continuity-persistence-030/service/maintenance/compare.py
+@@ -151,6 +151,7 @@
+             ("maintenance", "terminal-direct"),
+             ("released", "mixed-order"),
+             ("mixed-order", "contended"),
++            ("maintenance", "contended"),
+             ("released", "contended"),
+             ("maintenance", "mixed-order"),
+             ("released", "current-keccak"),
+@@ -178,6 +179,14 @@
+                 and set(left["file_completion_sources"]) == set(right["file_completion_sources"])
+                 and all(left["file_completion_sources"][f] == right["file_completion_sources"][f] for f in unchanged),
+                 "the collection-window observation needs identical files outside the registered scheduler")
++    elif pair == ("maintenance", "contended"):
++        selected = load(HERE / "contended-inputs.json")["maintenance_source"]
++        require(left["product_revision"] == right["product_revision"] == selected
++                and left["product_archives"] == right["product_archives"]
++                and left["release_lock"] == right["release_lock"]
++                and left["scheduler"] == BUILD["BASE_STORAGE"]
++                and right["file_completion_sources"] == load(HERE / "contended-inputs.json")["contended"],
++                "the shipping default and the treatment must use the same selected packages and lock")
+     elif pair[0] == "maintenance":
+         require(
+             left["product_archives"] == right["product_archives"]
+--- a/research/continuity-persistence-030/service/maintenance/results.py
++++ b/research/continuity-persistence-030/service/maintenance/results.py
+@@ -23,6 +23,7 @@
+     "interaction": ("021-terminal-direct", "020-terminal-direct"),
+     "mixed-order": ("021-mixed-order", "020-mixed-order"),
+     "contended": ("mixed-contended", "020-contended"),
++    "maintenance-contended": ("021-contended",),
+ }
+ 
+ 
