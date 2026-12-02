@@ -45,7 +45,7 @@ def journal(witness):
         if advanced and observed == "prior":
             raise ValueError("advanced Witness without recoverable target")
         seen.add((reserved, advanced, applied, reported, observed))
-    return sorted(seen)
+    return [list(observation) for observation in sorted(seen)]
 
 
 def media_round():
