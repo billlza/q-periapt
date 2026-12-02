@@ -43,6 +43,7 @@ fn c_tls_witness_connects_and_revoked_cleanup_keeps_original_authority() -> Resu
     let right = &setup.responder;
     let mut witness = TlsWitness::start(Arc::clone(&original.configured.store), [left, right])?;
     let address = witness.address;
+    let admitted = Arc::clone(&witness.admitted);
     fs::rename(
         left.join("witness-tls-key"),
         left.join("saved-witness-tls-key"),
@@ -81,6 +82,7 @@ fn c_tls_witness_connects_and_revoked_cleanup_keeps_original_authority() -> Resu
         run_tls(left, "tls-owner-kind", "recover-kind", &[], address, 0)?,
         "operational-owner-not-recovery\n"
     );
+    let preflight_end = admitted.load(Ordering::Acquire);
     let (receiver, endpoint) = serve_tls(right, "tls-bootstrap-server", "bootstrap", address)?;
     let initiation = p::InitiationId::generate()?;
     let session = id(run_tls(
@@ -94,6 +96,7 @@ fn c_tls_witness_connects_and_revoked_cleanup_keeps_original_authority() -> Resu
     assert!(
         finish(receiver, 0)?.contains(&format!("served:1:0:0:0\n{session}\n{}\n", "0".repeat(64)))
     );
+    let bootstrap_end = admitted.load(Ordering::Acquire);
     let message = id(run_tls(
         right,
         "tls-next",
@@ -102,6 +105,7 @@ fn c_tls_witness_connects_and_revoked_cleanup_keeps_original_authority() -> Resu
         address,
         0,
     )?)?;
+    let next_end = admitted.load(Ordering::Acquire);
     let (receiver, endpoint) = serve_tls(left, "tls-message-server", "message", address)?;
     assert_eq!(
         run_tls(
@@ -115,6 +119,7 @@ fn c_tls_witness_connects_and_revoked_cleanup_keeps_original_authority() -> Resu
         "consumed\n"
     );
     assert!(finish(receiver, 0)?.contains(&format!("served:2:0:1:1\n{session}\n{message}\n")));
+    let delivery_end = admitted.load(Ordering::Acquire);
     let mut expected = bytes(&session)?.to_vec();
     expected.extend_from_slice(&bytes(&message)?);
     expected.extend_from_slice(b"persisted before process exit");
@@ -187,10 +192,67 @@ fn c_tls_witness_connects_and_revoked_cleanup_keeps_original_authority() -> Resu
     );
     assert!(witness.admitted.load(Ordering::Acquire) > 0);
     let root = right.parent().ok_or("TLS fixture root")?;
+    {
+        let records = witness
+            .records
+            .lock()
+            .map_err(|_| "native TLS record lock")?;
+        retain_owner_exchanges(
+            root,
+            [
+                preflight_end,
+                bootstrap_end,
+                next_end,
+                delivery_end,
+                admitted.load(Ordering::Acquire),
+            ],
+            records.iter().map(|r| (r.request(), r.reply())),
+        )?;
+    }
     fixture::store(root,"c-witness-tls-public-result.json",format!(concat!(
         "{{\"schema_version\":2,\"language\":\"{}\",\"completed\":true,\"carrier\":\"q-periapt-anchor/1\",",
         "\"session\":\"{}\",\"message\":\"{}\",\"witness_exchanges\":{},",
         "\"rejected_connections\":2,\"sdk_revoked_cleanup\":true,\"release_claim_eligible\":false}}\n"),
         installed_language()?,session,message,witness.admitted.load(Ordering::Acquire)).as_bytes())?;
+    Ok(())
+}
+/// Record only public operation/outcome tags after the original peers have authenticated the exchange.
+pub(super) fn retain_owner_exchanges<'a>(
+    root: &Path,
+    ends: [usize; 5],
+    exchanges: impl Iterator<Item = (&'a [u8], &'a [u8])>,
+) -> Result<()> {
+    let mut tags = Vec::new();
+    let mut challenges = std::collections::BTreeSet::new();
+    for (request, reply) in exchanges {
+        let request: &[u8; 3674] = request.try_into()?;
+        let reply: &[u8; 3659] = reply.try_into()?;
+        if &request[..4] != 297_u32.to_be_bytes().as_slice()
+            || &reply[..4] != 282_u32.to_be_bytes().as_slice()
+            || &request[4..12] != b"QPANRQ01"
+            || &reply[4..12] != b"QPANRS01"
+            || request[12..140] != reply[12..140]
+            || request[140..172] != reply[172..204]
+            || request[172..204] == [0; 32]
+            || !challenges.insert(&request[172..204])
+        {
+            return Err("invalid recorded Witness owner exchange".into());
+        }
+        tags.extend_from_slice(&[request[204], reply[204]]);
+    }
+    let total = tags.len() / 2;
+    if total > 4096 || ends.last() != Some(&total) || !ends.is_sorted() {
+        return Err("Witness phases do not cover the recorded exchanges".into());
+    }
+    let mut phases = String::new();
+    for (name, end) in ["preflight", "bootstrap", "next", "delivery", "cleanup"]
+        .into_iter()
+        .zip(ends)
+    {
+        use std::fmt::Write as _;
+        writeln!(phases, "{name} {end}")?;
+    }
+    fixture::store(root, "owner-witness-phases", phases.as_bytes())?;
+    fixture::store(root, "owner-witness-operations", &tags)?;
     Ok(())
 }
