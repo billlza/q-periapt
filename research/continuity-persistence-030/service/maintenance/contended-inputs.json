@@ -1,0 +1,29 @@
+{
+  "base": {
+    "crates/q-periapt-host-store/src/filesystem/media.rs": "c22a88e85125da4de62f342dd623936a74252ef22a114d6a77dee36ff64e1527",
+    "crates/q-periapt-host-store/src/filesystem/media/drains.rs": "70253061bc6c45f9265902f5bf441c6351f0f363872590848c992341afd7abe0",
+    "crates/q-periapt-host-store/src/filesystem/media/drains_file_tests.rs": "d595cb95ff6113f62b49b14abef61bb5cffa54b83ae93d7d9b07652b2795cefe"
+  },
+  "collection_us": 6250,
+  "contended": {
+    "crates/q-periapt-host-store/src/filesystem/media.rs": "1e7aecea694eb66686869426609125049035fd1546a2a56a6bba22a2d853ee9c",
+    "crates/q-periapt-host-store/src/filesystem/media/drains.rs": "f435e4366342adc66546812c7cc84beab0657023e239b65e68a502836f68174d",
+    "crates/q-periapt-host-store/src/filesystem/media/drains_file_tests.rs": "ee47efc2bb7ee295873b115d7f5201717df368e0fffe13e08b13cc8427e7e826"
+  },
+  "maintenance_source": "bff9257f1bc1a93044516aa1e021dade22524311",
+  "mixed_control_patch": "d0bd73b218cdf4a7a4ff8d9a734bcedc86348daeac8a41782a1bbf7e106d86e1",
+  "patch": "28018432978be8ae6ebfc23da20b7c179ad63f756b56e672cc6fe41c7eed4156",
+  "recent_contention_us": 12500,
+  "target_files": 4,
+  "timing_pairs": {
+    "020-contended": [
+      "released",
+      "contended"
+    ],
+    "mixed-contended": [
+      "mixed-order",
+      "contended"
+    ]
+  },
+  "tool_patch": "6640df5d14dec03b40a8629fd204d221e3f3df60a4e40b51c5790e56d2305a6e"
+}

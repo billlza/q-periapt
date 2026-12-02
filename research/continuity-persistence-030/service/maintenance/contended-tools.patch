@@ -1,0 +1,115 @@
+--- a/research/continuity-persistence-030/service/maintenance/build.py
++++ b/research/continuity-persistence-030/service/maintenance/build.py
+@@ -199,4 +199,8 @@
+     return install_file_completion(product, "direct", "direct-database-flush.patch")
+
++def install_contended(product):
++    return install_file_completion(product, "contended", "contended-flush.patch")
++
++
+ def install_mixed_order(product):
+     return install_file_completion(product, "mixed-order", "mixed-order-flush.patch")
+@@ -252,4 +256,7 @@
+         treatment = "direct-full"
+         completion_sources = install_direct_full(product)
++    if getattr(args, "contended", False):
++        treatment = "contended"
++        completion_sources = install_contended(product)
+     if getattr(args, "mixed_order", False):
+         treatment = "mixed-order"
+@@ -413,4 +420,5 @@
+     treatment.add_argument("--direct-full", action="store_true")
+     treatment.add_argument("--terminal-direct", action="store_true")
++    treatment.add_argument("--contended", action="store_true")
+     treatment.add_argument("--mixed-order", action="store_true")
+     treatment.add_argument("--permutation-archive", type=Path)
+--- a/research/continuity-persistence-030/service/maintenance/compare.py
++++ b/research/continuity-persistence-030/service/maintenance/compare.py
+@@ -85,4 +85,5 @@
+                 "terminal-direct": BUILD["BASE_STORAGE"],
+                 "mixed-order": load(HERE / "mixed-order-inputs.json")["mixed-order"][BUILD["STORAGE"]],
++                "contended": load(HERE / "contended-inputs.json")["contended"][BUILD["STORAGE"]],
+                 "direct-full": BUILD["BASE_STORAGE"],
+                 "current-keccak": BUILD["BASE_STORAGE"],
+@@ -92,5 +93,5 @@
+                 "unregistered storage source",
+             )
+-            completion = {"terminal-full": "terminal", "direct-full": "direct", "terminal-direct": "terminal-direct", "mixed-order": "mixed-order"}.get(
++            completion = {"terminal-full": "terminal", "direct-full": "direct", "terminal-direct": "terminal-direct", "mixed-order": "mixed-order", "contended": "contended"}.get(
+                 identity["treatment"]
+             )
+@@ -150,4 +151,6 @@
+             ("maintenance", "terminal-direct"),
+             ("released", "mixed-order"),
++            ("mixed-order", "contended"),
++            ("released", "contended"),
+             ("maintenance", "mixed-order"),
+             ("released", "current-keccak"),
+@@ -165,4 +168,15 @@
+             "the permutation treatment is not isolated",
+         )
++    elif pair == ("mixed-order", "contended"):
++        selected = load(HERE / "contended-inputs.json")["maintenance_source"]
++        unchanged = {file for file in left["file_completion_sources"] if file != BUILD["STORAGE"]}
++        require(left["product_revision"] == right["product_revision"] == selected
++                and left["product_archives"] == right["product_archives"]
++                and left["release_lock"] == right["release_lock"]
++                and left["workload_sources"] == right["workload_sources"]
++                and left["scheduler"] != right["scheduler"]
++                and set(left["file_completion_sources"]) == set(right["file_completion_sources"])
++                and all(left["file_completion_sources"][f] == right["file_completion_sources"][f] for f in unchanged),
++                "the collection-window observation needs identical files outside the registered scheduler")
+     elif pair[0] == "maintenance":
+         require(
+--- a/research/continuity-persistence-030/service/current_recovery.py
++++ b/research/continuity-persistence-030/service/current_recovery.py
+@@ -56,4 +56,5 @@
+             "terminal-direct": builds["install_terminal_direct"],
+             "mixed-order": builds["install_mixed_order"],
++            "contended": builds["install_contended"],
+         }
+         treatment_sources = installers[maintenance_treatment](product)
+@@ -85,5 +86,5 @@
+         raise ValueError("released writer changed")
+     shutil.copy2(reference, release / "consumer")
+-    physical_cuts = maintenance_default or maintenance_treatment in ("direct-full", "terminal-direct", "mixed-order")
++    physical_cuts = maintenance_default or maintenance_treatment in ("direct-full", "terminal-direct", "mixed-order", "contended")
+     if physical_cuts:
+         with (candidate / "direct-media-tests.log").open("xb") as out:
+@@ -218,5 +219,5 @@
+         if maintenance_treatment == "terminal-direct":
+             result["concurrent_file_completion_test"] = name
+-        if maintenance_treatment == "mixed-order":
++        if maintenance_treatment in {"mixed-order", "contended"}:
+             expectations = (
+                 "a_durable_waiter_promotes_an_ordering_leaders_command",
+@@ -224,8 +225,13 @@
+                 "a_file_order_and_a_durable_peer_survive_one_promoted_media_flush",
+             )
++            physical_count = 13
++            if maintenance_treatment == "contended":
++                expectations += ("a_collection_window_requires_recent_successful_enrolment",
++                                 "four_preflushed_waiters_wake_the_collector_and_share_its_error")
++                physical_count = 15
+             if not all(
+                 re.search(r"(?m)^test [\w:]+::" + re.escape(test) + r" \.\.\. (?:ok|\n+running 1 test\n+ok)$", log)
+                 for test in expectations
+-            ) or "13 passed; 0 failed;" not in log:
++            ) or f"{physical_count} passed; 0 failed;" not in log:
+                 raise ValueError("mixed ordering and durable completion cases did not execute")
+             result["mixed_media_tests"] = list(expectations)
+@@ -274,5 +280,5 @@
+         p.add_argument(name, type=Path)
+     p.add_argument("--revision", help="test a later product commit against the same released workload")
+-    p.add_argument("--maintenance-treatment", choices=("preenrolled", "terminal-full", "direct-full", "terminal-direct", "mixed-order"))
++    p.add_argument("--maintenance-treatment", choices=("preenrolled", "terminal-full", "direct-full", "terminal-direct", "mixed-order", "contended"))
+     p.add_argument("--permutation-archive", type=Path)
+     p.add_argument("--maintenance-default", action="store_true", help="require the selected default storage's physical-file and Witness controls")
+--- a/research/continuity-persistence-030/service/maintenance/results.py
++++ b/research/continuity-persistence-030/service/maintenance/results.py
+@@ -23,4 +23,5 @@
+     "interaction": ("021-terminal-direct", "020-terminal-direct"),
+     "mixed-order": ("021-mixed-order", "020-mixed-order"),
++    "contended": ("mixed-contended", "020-contended"),
+ }
+
