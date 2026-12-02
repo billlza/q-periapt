@@ -1,0 +1,16 @@
+{
+  "both_commands_used_identical_executable_path": true,
+  "earlier_unadmitted_checks": [
+    "5 file-operation cuts and 19 controls require source-isolated confirmation."
+  ],
+  "experimental_source_contains_test": true,
+  "experimental_test_source_sha256": "a665025d7424c60f636355106efcc5ed5f04dc25d01a24e9e387215d0528e1e3",
+  "formal_schedules_opened_using_those_checks": false,
+  "raw_release_log_sha256": "2da1320ab991724c9696a183f27a23a4d8d6fad4f23d1440ef95f2f186a38b3f",
+  "raw_treatment_log_sha256": "44677225e482d658908d8759c504f53e3f2ec08ef43854a87523e857929714d6",
+  "release_source_contains_test": false,
+  "release_test_source_sha256": "cb03e85eb3f47b863b32b94068a12388eab96ebb3ed83e9812df1f50673b49cf",
+  "selected_release_source": "268a899e349f769cf486e8e319fb06025fa134e5",
+  "shared_test_executable_name": "q_periapt_host_store-a235546c29576b8e",
+  "unexpected_executed_test": "a_selector_flush_covers_only_the_file_contents_it_completed"
+}
