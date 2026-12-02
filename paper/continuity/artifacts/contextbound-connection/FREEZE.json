@@ -19,7 +19,7 @@
     "source_audit.md": "7d318029e9921d1c4d8d2c08a5730656d6f5672c8495e17ec3c2d0f6a16af635",
     "source_map.json": "8d1eedcd7f9d711dfaf6f9fe32b5825107f6cdb332ae6762153c1778661dfe05"
   },
-  "identity_baseline_commit": "288133c3c695d773c011d7db1f378b2958180b47",
+  "identity_baseline_commit": "f70fa0970d7cbe27718309b8da11e7db4288c0e7",
   "identity_scope": "The files entries identify the artifact snapshot at identity_baseline_commit, before editorial attribution corrections. These historical digests do not validate later review or README revisions.",
   "historical_automated_review_status": "PASS",
   "internal_automated_check_count": 24

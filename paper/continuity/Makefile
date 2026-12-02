@@ -2,7 +2,9 @@
 
 BUILD := build
 PYTHON ?= python3
-TEX_SOURCES := $(filter-out joc-submission.tex,$(wildcard *.tex))
+TEX_SOURCES := $(filter-out joc-submission.tex,$(wildcard *.tex)) \
+  $(wildcard artifacts/concrete-bounds/*.tex) \
+  $(wildcard artifacts/experiment-completion/*-table.tex)
 SOURCES := $(TEX_SOURCES) references.bib sn-jnl.cls joc-basic.bst
 
 all: continuity.pdf
@@ -38,6 +40,12 @@ check: continuity.pdf
 	$(PYTHON) "$(CURDIR)/artifacts/matched-comparison/test_audit_input_boundaries.py"
 	$(PYTHON) "$(CURDIR)/artifacts/retry-readiness/analyze_retry.py" --check
 	$(PYTHON) "$(CURDIR)/artifacts/latency/analyze_latency.py" --check
+	$(PYTHON) "$(CURDIR)/artifacts/concrete-bounds/check_bounds.py"
+	$(PYTHON) "$(CURDIR)/artifacts/symbolic-query-completion/verify_completion.py"
+	$(PYTHON) "$(CURDIR)/artifacts/experiment-completion/check_sweep_archive.py" > "$(CURDIR)/$(BUILD)/expanded-sweep-check.json"
+	$(PYTHON) "$(CURDIR)/artifacts/experiment-completion/analyze_latency.py" --check > "$(CURDIR)/$(BUILD)/expanded-latency-check.json"
+	$(PYTHON) "$(CURDIR)/artifacts/experiment-completion/render_tables.py" --check > "$(CURDIR)/$(BUILD)/expanded-table-check.json"
+	$(PYTHON) "$(CURDIR)/artifacts/experiment-completion/verify_packet.py" > "$(CURDIR)/$(BUILD)/expanded-packet-check.json"
 	$(PYTHON) "$(CURDIR)/check_build.py" $(if $(REVIEWED_PDF),--reference-stdin < "$(REVIEWED_PDF)")
 
 source: check

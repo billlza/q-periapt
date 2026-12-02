@@ -1,6 +1,11 @@
 # SkyBridge Compass material and the scope of the Continuity manuscript
 
-Reviewed 7 November 2026.
+Historical source review: 7 November 2026. Preprint preparation update: 2 December 2026.
+
+The [prepared SkyBridge main and supplementary drafts](../artifacts/preprints/skybridge/PREPRINT-NOTES.md)
+now incorporate the version-aware formal mapping described below. The frozen
+historical sources remain unchanged, and their measurements and retained
+Tamarin summary retain their original execution identities.
 
 ## Editorial decision
 
@@ -55,7 +60,7 @@ The later supplementary manuscript's **Formal-to-Code Traceability** table lists
 - `ConcurrentOpenSingleFlight`
 - `AuthenticatedSupersedeBinding`
 
-They are not lemma names in the examined `skybridge_v2.spthy` or its retained 13-result summary. The actual names include `NoSilentClassicFallback_Default`, `ClassicRequiresDowngradeOrClassicPolicy` and `ForwardSecrecy_v2`, with their own event predicates and conditions. The table therefore needs a version-aware mapping before it is used to attribute additional mechanized results. In this manuscript, D4 supplies design context; the current record and report theorems use their separately stated interfaces. This editorial decision does not depend on revising or rerunning the SkyBridge artifact.
+They are not lemma names in the examined `skybridge_v2.spthy` or its retained 13-result summary. The actual names include `NoSilentClassicFallback_Default`, `ClassicRequiresDowngradeOrClassicPolicy` and `ForwardSecrecy_v2`, with their own event predicates and conditions. The prepared supplementary draft now provides the exact 13-lemma inventory and places these six implementation properties in a separate mapping table. It also corrects mutual agreement to the initiator-to-responder direction actually represented by the saved lemmas, and separates the bootstrap business-traffic gate and 300-second cooldown from the policy predicates that the model contains. In the Continuity manuscript, D4 supplies design context; the current record and report theorems use their separately stated interfaces.
 
 ## Application to the current manuscript
 

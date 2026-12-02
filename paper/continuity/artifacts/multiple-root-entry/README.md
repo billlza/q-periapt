@@ -2,7 +2,7 @@
 
 This artifact contains the complete proof of the finite multiple-root entry comparison and its first-message consequence.
 
-`multiple-root-entry.tex` is the integrated manuscript module. `multiple_root_entry_proof.md` gives the exact controller, complete query accounting, constructive example and counterexamples. The internal automated review files record the argument checks and inspected input identities. `FREEZE.json` records the artifact identities at repository commit `288133c3c695d773c011d7db1f378b2958180b47`, before the attribution wording was corrected.
+`multiple-root-entry.tex` is the integrated manuscript module. `multiple_root_entry_proof.md` gives the exact controller, complete query accounting, constructive example and counterexamples. The internal automated review files record the argument checks and inspected input identities. `FREEZE.json` records the artifact identities at repository commit `f70fa0970d7cbe27718309b8da11e7db4288c0e7`, before the attribution wording was corrected.
 
 ## Result
 

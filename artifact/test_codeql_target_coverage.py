@@ -3,7 +3,10 @@ from __future__ import annotations
 import dataclasses
 import unittest
 
-from codeql_rust_quality import ARCHIVE_ROOT, LATENCY_ARCHIVE_SOURCES, CodeQLRustQualityError, pinned_archive_sources
+from codeql_rust_quality import (
+    ARCHIVE_ROOT, EXPERIMENT_ARCHIVE_SOURCES, LATENCY_ARCHIVE_SOURCES,
+    CodeQLRustQualityError, pinned_archive_sources,
+)
 from codeql_target_coverage import MacroCall, MacroProfile, parse_macro_calls, validate_macro_profiles
 
 
@@ -87,8 +90,8 @@ class TargetMacroCoverageTests(unittest.TestCase):
         with self.assertRaisesRegex(CodeQLRustQualityError, "archived paper source appears in compiler inputs"):
             validate_macro_profiles(pair)
 
-    def test_latency_copies_preserve_raw_counts_without_claiming_current_compilation(self) -> None:
-        for archived in LATENCY_ARCHIVE_SOURCES:
+    def test_measurement_copies_preserve_raw_counts_without_claiming_current_compilation(self) -> None:
+        for archived in (*LATENCY_ARCHIVE_SOURCES, *EXPERIMENT_ARCHIVE_SOURCES):
             with self.subTest(source=archived):
                 pair, _ = self._archived_pair(archived)
                 result = validate_macro_profiles(pair)

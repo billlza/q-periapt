@@ -1,10 +1,21 @@
 #!/usr/bin/env python3
 """Feed exact ZIP members to the frozen independent recount without extraction."""
 import hashlib
+import importlib.util
 import json
 from pathlib import Path
+import sys
 import zipfile
-from analyze_sweep import ROOT, derive, audit, cases, case_id
+
+ROOT = Path(__file__).resolve().parent
+SPEC = importlib.util.spec_from_file_location(
+    '_q_periapt_archive_sweep_analysis', ROOT / 'analyze_sweep.py')
+if SPEC is None or SPEC.loader is None:
+    raise ImportError('cannot load retained sweep analysis source')
+analysis = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = analysis
+SPEC.loader.exec_module(analysis)
+derive, audit, cases, case_id = analysis.derive, analysis.audit, analysis.cases, analysis.case_id
 
 class ArchivePath:
     def __init__(self,index,archives,name=''):

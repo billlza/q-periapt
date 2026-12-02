@@ -117,6 +117,10 @@ jobs:
             paper/continuity/build/bootstrap-reply.json
             paper/continuity/build/bootstrap-initial.json
             paper/continuity/build/source-export-check.json
+            paper/continuity/build/expanded-sweep-check.json
+            paper/continuity/build/expanded-latency-check.json
+            paper/continuity/build/expanded-table-check.json
+            paper/continuity/build/expanded-packet-check.json
           if-no-files-found: error
       - name: Preserve build diagnostics
         if: always()
@@ -132,6 +136,10 @@ jobs:
             paper/continuity/build/build-check.json
             paper/continuity/build/indexed-exposure.json
             paper/continuity/build/indexed-exposure-review.json
+            paper/continuity/build/expanded-sweep-check.json
+            paper/continuity/build/expanded-latency-check.json
+            paper/continuity/build/expanded-table-check.json
+            paper/continuity/build/expanded-packet-check.json
             paper/continuity/build/source-commit.txt
             paper/continuity/build/native-source-commit.txt
           if-no-files-found: warn

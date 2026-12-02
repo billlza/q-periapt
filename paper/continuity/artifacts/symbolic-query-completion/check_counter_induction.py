@@ -6,12 +6,19 @@ not an enumerated finite-state test and not a Tamarin proof certificate.
 """
 from pathlib import Path
 import hashlib
+import importlib.util
 import json
 import sys
 
 BASE = Path(__file__).resolve().parent
-sys.path.insert(0, str(BASE / 'frozen'))
-import ground_trace as gt
+SPEC = importlib.util.spec_from_file_location(
+    '_q_periapt_symbolic_counter_source', BASE / 'complete_ground_queries.py')
+if SPEC is None or SPEC.loader is None:
+    raise ImportError('cannot load complete symbolic witness source')
+complete = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = complete
+SPEC.loader.exec_module(complete)
+gt = complete.gt
 
 
 def main():

@@ -19,7 +19,9 @@ The certificate is the reference for this appendix. The earlier
 declaration is not the replay input: the certificate uses natural-number
 counters, positioned phase states, additional proof events and enabled
 initial traffic. The transition description below includes those
-features. No new Tamarin run is asserted here.
+features and specifies this archived joint replay. The two new
+completion replays are identified separately in
+Appendix~\ref{app:symbolic-query-completion}.
 
 \subsection{Terms, equations and adversarial knowledge}
 \label{app:symbolic-equations}
@@ -462,8 +464,11 @@ multi-round existence queries and the two historical all-trace queries
 \path{initial_epoch_counter_is_zero}; neither supplies a reusable premise
 to the main lemma. The replay used Tamarin 1.12.0 and Maude 3.5.1 and
 returned the byte-identical certificate identified in
-Appendix~\ref{app:artifacts}. The later finite positive and separating
-ground traces retain their separate records.
+Appendix~\ref{app:artifacts}. Appendix~\ref{app:symbolic-query-completion}
+now resolves each of those thirteen declarations by complete witnesses,
+an exact-formula proof transfer or a counterexample. It also states and
+proves the corrected counter-history invariant. The original replay and
+the supplementary completion retain separate execution identities.
 The computational native theorem
 (Theorem~\ref{thm:native-online-message}) uses its native correspondence
 and cryptographic comparisons directly; this symbolic result is

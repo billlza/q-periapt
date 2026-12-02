@@ -13,7 +13,7 @@
     "multiple-root-entry.tex": "60f842d35f1a86c7e478bb7c60358ab7944aa78c5388b1c5d7305eb77d921e34",
     "multiple_root_entry_proof.md": "6fd92f5673f48e39658a8968d9ed1b4b9c7f45c6e6c6d66b3b5b88d415ab704e"
   },
-  "identity_baseline_commit": "288133c3c695d773c011d7db1f378b2958180b47",
+  "identity_baseline_commit": "f70fa0970d7cbe27718309b8da11e7db4288c0e7",
   "identity_scope": "The files entries identify the artifact snapshot at identity_baseline_commit, before editorial attribution corrections. These historical digests do not validate later review or README revisions.",
   "historical_automated_review_status": "PASS",
   "internal_automated_check_count": 25

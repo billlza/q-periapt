@@ -101,6 +101,11 @@ the deferred-challenge comparison for ML-KEM IND-CCA security
 comparison for hedged ML-DSA unforgeability with reserved signing
 randomness (Theorem~\ref{thm:native-mldsa-reservation-bridge}). Each
 comparison counts the rest of its execution in its query budget.
+The actual native HMAC inputs form prefix-free padded languages. This
+lets us replace the asymptotic NMAC cost with an explicit finite bound
+and evaluate three complete resource profiles
+(Appendix~\ref{app:concrete-bounds}). The resulting numbers state exactly
+what follows from the specified ordinary-primitive advantage inputs.
 
 The same storage question arises when a later authentication report
 depends on an earlier private key. We replace those reports in reverse
@@ -118,7 +123,10 @@ under its provenance condition (Theorem~\ref{thm:symbolic}). It allows
 inherited roots, shared key identities, alternating proposers and
 asynchronous confirmation. Its main secrecy lemma and dependencies were
 verified in Tamarin; the concrete two-round execution was checked by a
-separate source-derived evaluator. In one implementation execution we recovered six
+separate source-derived evaluator. Appendix~\ref{app:symbolic-query-completion}
+also resolves every query left unfinished in the historical search,
+including a counterexample to an obsolete constant-counter assertion.
+In one implementation execution we recovered six
 epoch-two messages although the peers' confirmed counters still read
 zero and one. Finite-record checks exercise acquisition, deletion and
 late disclosure. Pinned SPQR and whole-KEM snapshots show which
@@ -137,6 +145,11 @@ The alternating schedule yielded the same number of reconstructible
 keys. The one-way schedule exhausted the send budget and left the
 remaining requests queued. These observations connect the exposure
 measurement to the traffic the protocol was able to carry.
+The expanded sweep in Section~\ref{subsec:experiment-completion} keeps
+the native protocol fixed across 360 executions with loss and bounded
+reordering. Waiting four, eight or sixteen sender turns increased
+deliveries in every matched case at both budgets, while age two had
+mixed outcomes.
 
 Section~\ref{sec:construction} follows the protocol execution that
 motivates the record model in Section~\ref{sec:security-model}.

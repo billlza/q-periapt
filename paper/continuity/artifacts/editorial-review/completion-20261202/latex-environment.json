@@ -1,0 +1,62 @@
+{
+  "engine": "pdfLaTeX/BibTeX",
+  "tools": [
+    {
+      "command": [
+        "pdflatex",
+        "--version"
+      ],
+      "returncode": 0,
+      "version": [
+        "pdfTeX 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian)",
+        "kpathsea version 6.4.0/dev",
+        "Copyright 2024 Han The Thanh (pdfTeX) et al."
+      ]
+    },
+    {
+      "command": [
+        "latexmk",
+        "--version"
+      ],
+      "returncode": 0,
+      "version": [
+        "Latexmk, John Collins, 11 Dec. 2024. Version 4.86"
+      ]
+    },
+    {
+      "command": [
+        "bibtex",
+        "--version"
+      ],
+      "returncode": 0,
+      "version": [
+        "BibTeX 0.99d (TeX Live 2025/dev/Debian)",
+        "kpathsea version 6.4.0/dev",
+        "Copyright 2024 Oren Patashnik."
+      ]
+    },
+    {
+      "command": [
+        "pdftoppm",
+        "-v"
+      ],
+      "returncode": 0,
+      "version": [
+        "pdftoppm version 26.05.0",
+        "Copyright 2005-2026 The Poppler Developers - http://poppler.freedesktop.org",
+        "Copyright 1996-2011, 2022 Glyph & Cog, LLC"
+      ]
+    }
+  ],
+  "local_setup": "System TeX sources required task-local format generation and font-map configuration; package warnings are not suppressed. Official CTAN IEEEtran is used only for the historical preprints.",
+  "ieee_class": {
+    "url": "https://mirrors.ctan.org/macros/latex/contrib/IEEEtran.zip",
+    "archive_sha256": "e0cd4f5afbd42c8076092280e72b3e0a5111efe501d35de9f715cfb8da313cb4",
+    "cls_sha256": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7"
+  },
+  "algorithm2e": {
+    "source": "https://mirrors.ctan.org/macros/latex/contrib/algorithm2e.zip",
+    "archive_sha256": "1893a76fd3fb59d49fd484674d27e744a773ce1904bde073d85e92123a6d671a",
+    "scope": "Historical Q-Periapt preprint only."
+  }
+}

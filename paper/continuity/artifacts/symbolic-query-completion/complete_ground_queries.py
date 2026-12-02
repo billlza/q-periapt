@@ -11,9 +11,22 @@ import json
 import sys
 
 BASE = Path(__file__).resolve().parent
-sys.path.insert(0, str(BASE / 'frozen'))
-import ground_trace as gt
-import continuity_multi_epoch_search as contract
+
+
+def load_source(name, filename):
+    """Load the exact retained source without changing import-path precedence."""
+    spec = importlib.util.spec_from_file_location(name, BASE / filename)
+    if spec is None or spec.loader is None:
+        raise ImportError('cannot load retained symbolic source: ' + filename)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+load_source('evidence_io', 'frozen/evidence_io.py')
+contract = load_source('continuity_multi_epoch_search', 'frozen/continuity_multi_epoch_search.py')
+gt = load_source('ground_trace', 'frozen/ground_trace.py')
 
 SOURCE = (BASE / 'frozen/reference.spthy').read_bytes()
 THEORY = contract.theory(SOURCE)
@@ -96,9 +109,13 @@ def initial_counterexample():
 
 
 def main():
-    spec = importlib.util.spec_from_file_location('frozen_delayed', BASE / 'frozen/delayed_trace.py')
-    delayed = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(delayed)
+    # The unchanged historical helper adjusts sys.path for its original layout.
+    # Its exact dependencies are already loaded; retain the caller's path order.
+    import_paths = sys.path.copy()
+    try:
+        delayed = load_source('frozen_delayed', 'frozen/delayed_trace.py')
+    finally:
+        sys.path[:] = import_paths
     recover = gt.construct(select(TARGETS[0]))
     disclose = delayed.construct(select(delayed.TARGET))
     traces = {'recovery': recover, 'delayed-receipt': disclose}

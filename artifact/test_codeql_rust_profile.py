@@ -555,6 +555,8 @@ class RustProfileTests(unittest.TestCase):
             retained = "research/sdk-alpha1/evidence/20261110-native-distribution/consumer-Cargo.lock"
             tracked = profile_module.run_git_bytes(root, ["ls-files", "--", "*Cargo.lock"]).decode().splitlines()
             self.assertIn(retained, tracked)
+            for name in ("delivery-Cargo.lock", "native-Cargo.lock"):
+                self.assertIn("paper/continuity/artifacts/experiment-completion/sources/" + name, tracked)
             # The prefixed manifest is retained evidence; Cargo.toml would
             # instead activate an unreviewed workspace next to this snapshot.
             (root / retained).with_name("consumer-Cargo.toml").write_text("[workspace]\n")
@@ -585,6 +587,19 @@ class RustProfileTests(unittest.TestCase):
             "paper/continuity/artifacts/latency/locks/delivery-358b-Cargo.lock",
             "paper/continuity/artifacts/latency/locks/primitives-358b-Cargo.lock",
             "paper/continuity/artifacts/latency/preliminary-9503/Cargo.lock",
+        })
+        for relative, digest in retained.items():
+            with self.subTest(lock=relative):
+                self.assertEqual(hashlib.sha256((root / relative).read_bytes()).hexdigest(), digest)
+
+    def test_expanded_experiment_lock_pins_match_the_retained_inputs(self) -> None:
+        root = profile_module.quality.REPOSITORY_ROOT
+        prefix = "paper/continuity/artifacts/experiment-completion/"
+        retained = {path: digest for path, digest in profile_module.ARCHIVE_LOCKFILES.items()
+                    if path.startswith(prefix)}
+        self.assertEqual(set(retained), {
+            prefix + "sources/delivery-Cargo.lock",
+            prefix + "sources/native-Cargo.lock",
         })
         for relative, digest in retained.items():
             with self.subTest(lock=relative):

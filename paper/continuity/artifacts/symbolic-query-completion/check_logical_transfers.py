@@ -2,12 +2,19 @@
 """Check exact formula identity, conjunct projection and trace restriction maps."""
 from pathlib import Path
 import hashlib
+import importlib.util
 import json
 import re
-
-import complete_ground_queries as complete
+import sys
 
 BASE = Path(__file__).resolve().parent
+SPEC = importlib.util.spec_from_file_location(
+    '_q_periapt_symbolic_transfer_source', BASE / 'complete_ground_queries.py')
+if SPEC is None or SPEC.loader is None:
+    raise ImportError('cannot load complete symbolic witness source')
+complete = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = complete
+SPEC.loader.exec_module(complete)
 STRONG = 'two_rounds_with_complete_phase_anchors_is_executable'
 
 

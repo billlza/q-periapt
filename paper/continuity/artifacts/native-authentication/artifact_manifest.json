@@ -31,6 +31,6 @@
       "sha256": "0e93c1e4ff47780593c20996e38b2ec751a60acdd799da1a5094395e007e28c2"
     }
   },
-  "identity_baseline_commit": "288133c3c695d773c011d7db1f378b2958180b47",
+  "identity_baseline_commit": "f70fa0970d7cbe27718309b8da11e7db4288c0e7",
   "identity_scope": "The files entries identify the artifact snapshot at identity_baseline_commit, before editorial attribution corrections. These historical digests do not validate later review or README revisions."
 }

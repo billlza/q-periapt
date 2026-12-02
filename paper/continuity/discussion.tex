@@ -42,6 +42,14 @@ and exact retries. Their costs appear separately in
 Table~\ref{tab:native-online-substitutions}, so a reader can check which
 assumption supplies each step of the final bound.
 
+Appendix~\ref{app:concrete-bounds} specializes these costs to the
+prefix-free input languages used by the native HMAC calls. It gives
+finite constants and complete query budgets for three numerical
+instances. Table~\ref{tab:main-concrete-bounds} states the resulting
+confidentiality and integrity bounds together with their primitive
+advantage inputs, making the cost of a longer horizon or a larger
+candidate set directly calculable.
+
 The native computational result covers one next rekey of an established
 session. The symbolic theorem covers unbounded epochs in its own
 phase-level model. Appendix~\ref{app:symbolic-model} states that model
@@ -71,9 +79,15 @@ control delivered only the allocations admitted by its budget because
 no return traffic arrived. The paired results establish these effects
 on the stated deterministic schedules; the reference profiles give
 separate observations under their own capture and storage interfaces.
-The timing experiment measures the local file-journal path, including
-its empirical tail, with the interval boundaries in
-Section~\ref{sec:latency}.
+The expanded 360-run sweep finds delivery gains at ages four, eight and
+sixteen throughout its loss and reorder grid; age two has mixed effects.
+The byte cost per delivered request also depends on those transport
+conditions, as the complete paired results show
+(Section~\ref{subsec:experiment-completion}).
+The timing captures measure the local file-journal path with the interval
+boundaries in Section~\ref{sec:latency}. The new 4,096-interval capture
+retains each session pair and collection order, so its empirical tail
+can be checked under both pair and consecutive-block resampling.
 
 \paragraph{Conclusion.}
 Persistent recovery connects a later send to inputs drawn earlier.

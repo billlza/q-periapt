@@ -2,15 +2,31 @@
   "schema": "qperiapt-joc-single-source/1",
   "input_entry": "main.tex",
   "output": "joc-submission.tex",
-  "output_sha256": "1b749e2c0dc7b267ff5921ba0f37735ac5264572f6328ab250dc778b99540ea4",
+  "output_sha256": "5aaf7826928ee0ae4caac609696c7c26e866582d2de7ec09643df75b404347cb",
   "inputs": {
     "acquisition-nonadditivity.tex": {
       "sha256": "0311dfc66f4592921e1c1ff876d406dab47edc24969791e0341309be003364e8",
       "bytes": 2497
     },
     "artifact-map.tex": {
-      "sha256": "621f0a2857379c7c7c4e96a33df19bc34b1fcbcf99282044ad322cea15077528",
-      "bytes": 12806
+      "sha256": "b94c106bdf75dc298fd8e180e2d48590c52815de23d787b1778eb2c42aa18cfa",
+      "bytes": 17405
+    },
+    "artifacts/concrete-bounds/main-summary.tex": {
+      "sha256": "9b72274672ca858cc2f49974824bbedb83dd2ba3ed37cd43beb2b3242d9e1587",
+      "bytes": 2218
+    },
+    "artifacts/concrete-bounds/numerical-table.tex": {
+      "sha256": "1b0a89a9b8f0ff8fce97d740f33148b73ce67a05125beec0ee6d3a7215be0fca",
+      "bytes": 332
+    },
+    "artifacts/experiment-completion/delivery-table.tex": {
+      "sha256": "5f4deeb214d02dea2250474df000809b131a152035b1d2722f476a7f85607f93",
+      "bytes": 599
+    },
+    "artifacts/experiment-completion/sweep-table.tex": {
+      "sha256": "204519da5e59e06abab9e97eea10d4aeea9326dbb91adca43b9e11985fa22366",
+      "bytes": 1357
     },
     "bootstrap-authentication.tex": {
       "sha256": "f5720279ef2f63b850771230d5db18019845f3c3e6f85fb2cfbeeb6dc439765f",
@@ -41,8 +57,12 @@
       "bytes": 982
     },
     "computational-roadmap.tex": {
-      "sha256": "57bcba236d0d3cdcea8734bbd79c1e059cbb41f675faaba8e68f88f934507892",
-      "bytes": 8512
+      "sha256": "effdf34b7b3e0835fa28fa6e09dd7391194df573f135c118aa4b85f176e25fe8",
+      "bytes": 8559
+    },
+    "concrete-bounds.tex": {
+      "sha256": "88f92264c967bf40a13bbbcb7b61362554040c0ad1a918f417d52f8f22fff802",
+      "bytes": 15370
     },
     "confirmation-traffic.tex": {
       "sha256": "79dfde262cb7b575b0679432c0f5729cf15a7b5aac25b03a36910857d7533462",
@@ -65,16 +85,20 @@
       "bytes": 646
     },
     "discussion.tex": {
-      "sha256": "f7292166994bd85efab37bc38433e8bfb177a92dea0719062e40de90178d64d1",
-      "bytes": 5004
+      "sha256": "73acb8dd33bf1243a0035b9abcf1ae11372b8a8ed1f90926ebba97d412072ce1",
+      "bytes": 5879
     },
     "established-results.tex": {
-      "sha256": "7e2a80859ca25201977f1b54d7f595ac80fa74bdc616766c175266544cadb833",
-      "bytes": 7660
+      "sha256": "3ec077e102c54cf93af0c1082c07ef2fa46f3f0bfcf89806c6c78aec5cc0c4eb",
+      "bytes": 8016
     },
     "evaluation.tex": {
-      "sha256": "3f065e0cb227920b5fdd29b91248c2cdf64081260e42e71a945d585d410e9f60",
-      "bytes": 15012
+      "sha256": "224d4dc716ee735cbfb1996e7844b9122e83c890afb8657638e82d1fc95b59ac",
+      "bytes": 15108
+    },
+    "experiment-completion.tex": {
+      "sha256": "9feba00b993068a5941ee230c591f1dc105fae0b7c7a25ff4922ec03c04a724d",
+      "bytes": 5019
     },
     "extended-interfaces.tex": {
       "sha256": "39fd1ed4d0339a1c60afe97e2767291d1f481c654b3f23f59e52c9ee8880e1f7",
@@ -85,8 +109,8 @@
       "bytes": 12083
     },
     "introduction.tex": {
-      "sha256": "1e951767c6c6a9d5aa6aa6280aad40e48e5ad54e2f9f52f53706dfd64f7e595d",
-      "bytes": 9494
+      "sha256": "f67b595e949d6d463dedffe06d1a909a87d029e563a01b40a8aba30bb0a54cd9",
+      "bytes": 10298
     },
     "joint-continuation.tex": {
       "sha256": "f1e354e6df0e7e18290588f70286c0869f42cb8cf79d136409db2bba4c6070c6",
@@ -117,8 +141,8 @@
       "bytes": 14935
     },
     "main.tex": {
-      "sha256": "c786e6246953fbd848c3634931ec951ebca6f53d2a32f333baf743550e5c22d2",
-      "bytes": 5232
+      "sha256": "cf1755802c58e00c67291a1f4591ecee657a752f6e8867d7dc8b5cdaa1cd79c9",
+      "bytes": 5395
     },
     "matched-opportunities.tex": {
       "sha256": "dac97e4d23fc454cb42d7df1d19c04a26fec835eeb4d1594bff7b9c2a718251c",
@@ -205,8 +229,12 @@
       "bytes": 13477
     },
     "symbolic-model-specification.tex": {
-      "sha256": "f98fa455a9e7473ad0405d1a892b18027ae00faebb7d736abed43b56799e9a4f",
-      "bytes": 22263
+      "sha256": "da166d8321bc79eb8325d6590a2ed10d6e2c070dba9217d7aa2335b8c38dd543",
+      "bytes": 22615
+    },
+    "symbolic-query-completion.tex": {
+      "sha256": "c775fd5e4377a6f1745536c060245a402f3e83e9bb95664420b9c4985c5909da",
+      "bytes": 10333
     }
   },
   "figure": "figures/confirmation-cut.pdf",

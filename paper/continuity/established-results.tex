@@ -44,13 +44,16 @@ knowledge event $\mathsf K(m)$.
 
 Tamarin verified the main secrecy lemma and all 24 reusable dependencies
 in one process. A second replay produced a byte-identical proof certificate.
-The complete inventory contains 27 verified and 13 incomplete queries;
-eleven incomplete queries are multi-round execution witnesses, and two
-are unused historical all-trace queries. A separate source-derived checker
-validates the concrete two-round execution described below. That finite
-witness is recorded separately from the Tamarin proof certificate.
-Appendix~\ref{app:artifacts} identifies the exact queries, source, toolchain,
-replay receipt and auxiliary-query inventory.
+That archived search records 27 verified and 13 incomplete queries.
+Appendix~\ref{app:symbolic-query-completion} now settles the remaining
+declarations: eleven have complete existential witnesses, one historical
+universal formula is identical to an already proved formula, and the
+other has a concrete counterexample. The false historical formula keeps
+the initial-epoch counter at its initial value; one application message
+increments it. This formula is not a reusable dependency of the secrecy
+theorem. The completed inventory records each conclusion together with
+its proof, witness or counterexample. Appendix~\ref{app:artifacts}
+identifies the exact source, toolchain and archived replay.
 
 The theorem's key condition uses actual identity ownership within the modeled
 cryptographic constructors and record interface. Exposing a shared signer
@@ -64,9 +67,10 @@ a later aggregate image preserves its first-save history.
 The two-round execution provides a concrete witness after an
 ancestor root has been exposed. The source-derived evaluator checks each
 rule instance and the complete positive existential formula, including its
-global quantifiers. This finite construction provides executability
-evidence while the multi-round Tamarin witness queries
-remain incomplete.
+global quantifiers. The complete witnesses now satisfy all eleven
+retained multi-round existential formulas. Two separately implemented
+checkers replay their rule instances and evaluate the original quantified
+formulas, as detailed in Appendix~\ref{app:symbolic-complete-witnesses}.
 
 The delayed-receipt construction isolates the reservation-time condition.
 It contains a pre-Cut epoch-two generation reservation and a post-Cut

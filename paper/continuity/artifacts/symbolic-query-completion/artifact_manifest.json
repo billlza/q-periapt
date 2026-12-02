@@ -6,20 +6,20 @@
       "sha256": "cf272c00622cf2ce550e9fdb47e612d0466fea46a1c5f28b460d405e1a8f1330"
     },
     "check_controls.py": {
-      "bytes": 4574,
-      "sha256": "e4a8bf2af0f02a054fbc9199dd4dc74733e1639999ce5ed13978b14e69501e81"
+      "bytes": 4983,
+      "sha256": "c7fe9ae60032e534e986a09976000191260e5e4297532e542766a9cf5eb01639"
     },
     "check_counter_induction.py": {
-      "bytes": 4220,
-      "sha256": "492e33cbcda934ef4d834d12b3701d75007ba81ddd51202838017afff3b8d477"
+      "bytes": 4545,
+      "sha256": "871d720c6bedee32fea8fca68d03ad6e5dc1e08736ccb0974f428c05058c397c"
     },
     "check_logical_transfers.py": {
-      "bytes": 8034,
-      "sha256": "ff5529f3226a6ef677172f5e77f651130b9f45c9ce7323d8ab18484274a79e15"
+      "bytes": 8377,
+      "sha256": "369ede99ce577912f5c56a13e7ea5a06cadcdbe23f438f1315247d9be2947cf6"
     },
     "complete_ground_queries.py": {
-      "bytes": 7938,
-      "sha256": "77a438a5d8605c60ad9efc47da624adbcde52972f39c44fb86541ef5acfa564b"
+      "bytes": 8625,
+      "sha256": "14f1d75e071ed050f13910a8555e2db6c45788fb284419f65387aaff24f3249c"
     },
     "completion_manifest.json": {
       "bytes": 8663,
@@ -414,8 +414,8 @@
       "sha256": "6387b3ee240d030230995eba88d376d6e3873448123de2170755cd32a625f154"
     },
     "verify_completion.py": {
-      "bytes": 8242,
-      "sha256": "c7b875b7d8a5d63f8852dd61f5ac8d83ecf849c4c8018a03cb68800c1e38bbe2"
+      "bytes": 8434,
+      "sha256": "68ef56f12dd32b2f68ea3fedadc8dab6498d4f8f6a789e832b7c81e71eeadd68"
     }
   }
 }

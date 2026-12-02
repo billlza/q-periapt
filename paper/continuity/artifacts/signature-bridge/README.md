@@ -70,4 +70,4 @@ The checked context literal has 42 bytes, giving a protocol descriptor input of 
 
 [author_check_receipt.json](author_check_receipt.json) records the normal/optimized pairs for the self-contained audit, finite controls, and external-checkpoint/original-archive comparison. All three pairs are byte-identical. [independent_bridge_review_checks.json](independent_bridge_review_checks.json) records the independent control and source checks. The original outputs are retained alongside the receipts.
 
-`artifact_manifest.json` records this supplement at repository commit `288133c3c695d773c011d7db1f378b2958180b47`, before editorial attribution corrections. It includes the literature note and applicable source licenses. The recorded hashes identify the historical inputs; they do not certify the corrected review text.
+`artifact_manifest.json` records this supplement at repository commit `f70fa0970d7cbe27718309b8da11e7db4288c0e7`, before editorial attribution corrections. It includes the literature note and applicable source licenses. The recorded hashes identify the historical inputs; they do not certify the corrected review text.

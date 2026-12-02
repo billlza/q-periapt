@@ -2,14 +2,21 @@
 """Adversarial checks of the independent finite-certificate validator."""
 from pathlib import Path
 import copy
+import importlib.util
 import json
 import subprocess
 import sys
 import tempfile
 
-import complete_ground_queries as complete
-gt = complete.gt
 BASE = Path(__file__).resolve().parent
+SPEC = importlib.util.spec_from_file_location(
+    '_q_periapt_symbolic_control_source', BASE / 'complete_ground_queries.py')
+if SPEC is None or SPEC.loader is None:
+    raise ImportError('cannot load complete symbolic witness source')
+complete = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = complete
+SPEC.loader.exec_module(complete)
+gt = complete.gt
 TARGET = 'two_rounds_with_complete_phase_anchors_is_executable'
 
 
@@ -80,7 +87,8 @@ def main():
             trace_path, witness_path = temp / (name + '.trace.json'), temp / (name + '.witness.json')
             trace_path.write_text(json.dumps(trace))
             witness_path.write_text(json.dumps(assignment))
-            process = subprocess.run([sys.executable, str(BASE / 'independent_check.py'),
+            process = subprocess.run(['sh', str(BASE.parents[3] / 'artifact/python-run.sh'),
+                                      str(BASE / 'independent_check.py'),
                                       str(trace_path), str(witness_path)], text=True, capture_output=True)
             passed = process.returncode == 0
             assert passed == expected, (name, expected, process.returncode, process.stderr)

@@ -3,17 +3,24 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import re
+import sys
 from dataclasses import replace
 from decimal import Decimal, localcontext
 from fractions import Fraction
 from pathlib import Path
 
-import concrete_bounds as c
-
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[3]
+SPEC = importlib.util.spec_from_file_location(
+    '_q_periapt_concrete_bounds', HERE / 'concrete_bounds.py')
+if SPEC is None or SPEC.loader is None:
+    raise ImportError('cannot load concrete-bounds arithmetic source')
+c = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = c
+SPEC.loader.exec_module(c)
 
 
 def decimal(x):

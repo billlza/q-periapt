@@ -61,9 +61,8 @@
 \abstract{Crash recovery can resume a key exchange with randomness saved
 before compromise. We analyse this persistence policy in Q-Periapt
 Continuity by tracking where each random input was reserved and which
-stored versions contain it. For the next rekey of an established session,
-we identify the source reservations through the private KEM computations that
-first use them.
+stored versions contain it. For an established session's next rekey,
+we identify source reservations through their first private KEM uses.
 We prove confidentiality and fresh-message integrity for one application
 send. The rekey tuple, traffic entry and direction are designated before
 their first protected uses; the message step is selected online before
@@ -77,12 +76,14 @@ The reduction reproduces commitments and exact retries from public
 operation outputs without receiving the reserved tape. Its bound connects
 record simulation and source attribution to ordinary ML-KEM and
 hedged ML-DSA security, shared-oracle key derivation and authenticated
-encryption in the stated quantum random-oracle models. Separately, indexed
+encryption in the stated quantum random-oracle models. Explicit finite
+constants give numerical consequences for stated resource and primitive-advantage
+budgets. Separately, indexed
 Horn propagation tracks readable sources on a fixed graph when record
 acquisition and wrapping-key disclosure occur in either order. A symbolic
 secrecy theorem covers unbounded epochs under its provenance condition.
-Deterministic executions demonstrate reservation exposure and measure
-message delivery under two retry policies.}
+Native executions demonstrate reservation exposure; paired retry sweeps and
+session-grouped timings measure delivered service and its cost.}
 \keywords{Post-compromise security, Persistent state, Randomness reservations, Ratcheting protocols, Record exposure, Provable security, Post-quantum cryptography}
 \maketitle
 
@@ -104,9 +105,11 @@ message delivery under two retry policies.}
 \input{computational-proofs}
 \input{primitive-inputs}
 \input{joint-primitive-bounds}
+\input{concrete-bounds}
 \input{extended-interfaces}
 \input{bootstrap-entry}
 \input{common-virtual-accounting}
 \input{symbolic-model-specification}
+\input{symbolic-query-completion}
 \input{artifact-map}
 \end{document}

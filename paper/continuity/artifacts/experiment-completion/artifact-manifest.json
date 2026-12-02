@@ -67,8 +67,8 @@
     },
     {
       "path": "check_sweep_archive.py",
-      "bytes": 3539,
-      "sha256": "a64c3975ef71a3539f536229879ee9717450c9ebc70991944fcf630fc8ff30cd"
+      "bytes": 3988,
+      "sha256": "2265b08f1ec2cafa2c94f9d0cc0d877d6608230e41da5f54f697902c7db4a3ed"
     },
     {
       "path": "collect_latency.py",

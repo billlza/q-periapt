@@ -35,10 +35,11 @@ FIXED_CODEQL_DATABASE = pathlib.Path(
 FIXED_RUNNER_TEMP = pathlib.Path("/home/runner/work/_temp")
 # Keep current compiler inputs and pinned paper snapshots in the full extraction.
 EXPECTED_CURRENT_RUST_SOURCE_COUNT = 1174
-EXPECTED_ARCHIVED_RUST_SOURCE_COUNT = 71
+EXPECTED_ARCHIVED_RUST_SOURCE_COUNT = 74
 ARCHIVE_ROOT = "paper/continuity/artifacts/bootstrap"
 LATENCY_ARCHIVE_ROOT = "paper/continuity/artifacts/latency"
-ARCHIVE_ROOTS = (ARCHIVE_ROOT, LATENCY_ARCHIVE_ROOT)
+EXPERIMENT_ARCHIVE_ROOT = "paper/continuity/artifacts/experiment-completion"
+ARCHIVE_ROOTS = (ARCHIVE_ROOT, LATENCY_ARCHIVE_ROOT, EXPERIMENT_ARCHIVE_ROOT)
 EXPECTED_TRACKED_RUST_SOURCE_COUNT = EXPECTED_CURRENT_RUST_SOURCE_COUNT + EXPECTED_ARCHIVED_RUST_SOURCE_COUNT
 CODEQL_COMMAND_TIMEOUT_SECONDS = 300
 # Metrics requires a whole-program consistency evaluation. Keep its deadline
@@ -115,7 +116,8 @@ class SourcePacket:
 
 
 # The pinned manifests enumerate each source path, byte length, SHA-256 and Git
-# blob identity. CODEQL_RUST_ARCHIVES.md records the role of all 68 retained paths.
+# blob identity. These five bootstrap packets contain 68 retained paths;
+# CODEQL_RUST_ARCHIVES.md also records the six measurement sources below.
 PAPER_ARCHIVE_PACKETS = {
     "ack": SourcePacket("471900bfe8070d1021a1feb67481437d599d80ba",
                         "cf9c16f4dc8069717c1a40386f96290cae0aec89c356f02f824d8b3143c73eb5", 19),
@@ -162,6 +164,25 @@ LATENCY_ARCHIVE_MANIFESTS = {
         760, "e7ae8e88d1189e395de35634ddc15fd38525768c21b68261961b4c03ae8d57a2"),
     f"{LATENCY_ARCHIVE_ROOT}/harness/primitives/Cargo.toml": (
         367, "71b6987ad8cba939d618d8ddbb1f5feb777215c52245d4e9e3e98270673b72a8"),
+}
+
+# The expanded sweep and grouped delivery harnesses were first retained in the
+# separately published experiment packet. They are measurement additions, not
+# upstream protocol sources at 358b921a; prepare.py installs their working tree.
+EXPERIMENT_ARCHIVE_COMMIT = "2fa8bedfed3a5548c9b330d518994356f84215e9"
+EXPERIMENT_ARCHIVE_SOURCES = {
+    f"{EXPERIMENT_ARCHIVE_ROOT}/harness/delivery_fixture.rs": ArchivedRustSource(
+        EXPERIMENT_ARCHIVE_COMMIT, "harness/delivery_fixture.rs", 11403,
+        "f7b889421a2b2ab2e8f23968988395b41007c13091ae5a6b0e7cd097cd699d6f",
+        "d50b91a099d5400a3de7f11d2bc9133c5c1b576e"),
+    f"{EXPERIMENT_ARCHIVE_ROOT}/harness/delivery_main.rs": ArchivedRustSource(
+        EXPERIMENT_ARCHIVE_COMMIT, "harness/delivery_main.rs", 5695,
+        "81758850c1f2eb8572db5f759737552bc2673bed63b25d844ac5feb1aa5bfe87",
+        "d8b96b0a0b8ea5cd9fed425627b3d0a8726eab67"),
+    f"{EXPERIMENT_ARCHIVE_ROOT}/harness/parameter_sweep.rs": ArchivedRustSource(
+        EXPERIMENT_ARCHIVE_COMMIT, "harness/parameter_sweep.rs", 25625,
+        "650d04bddb91b5127967bb7e9c8efe46e039c934329192924c400de307437e79",
+        "79a66a21b9c279216984d67d1dc6adc114aae253"),
 }
 
 
@@ -212,6 +233,7 @@ def pinned_archive_sources(root: pathlib.Path = REPOSITORY_ROOT) -> dict[str, Ar
         if count != packet.rust_sources:
             raise ValueError(f"paper Rust source packet count differs: {name}")
     sources.update(LATENCY_ARCHIVE_SOURCES)
+    sources.update(EXPERIMENT_ARCHIVE_SOURCES)
     if len(sources) != EXPECTED_ARCHIVED_RUST_SOURCE_COUNT:
         raise ValueError("paper Rust source inventory count differs")
     return sources

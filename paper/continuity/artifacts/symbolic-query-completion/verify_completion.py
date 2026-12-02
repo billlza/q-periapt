@@ -11,13 +11,14 @@ import hashlib
 import json
 import re
 import subprocess
-import sys
 
 BASE = Path(__file__).resolve().parent
 
 
 def invoke(*args):
-    result = subprocess.run([sys.executable, *args], cwd=BASE, capture_output=True, text=True)
+    result = subprocess.run(
+        ['sh', str(BASE.parents[3] / 'artifact/python-run.sh'), str(BASE / args[0]), *args[1:]],
+        cwd=BASE, capture_output=True, text=True)
     if result.returncode:
         raise RuntimeError(' '.join(args) + '\n' + result.stderr)
     return result.stdout
@@ -70,14 +71,16 @@ def main():
     ground = json.loads((BASE / 'ground_results.json').read_text())
     independent = []
     for query in ground['existential_queries']:
-        report = json.loads(invoke('independent_check.py', query['trace'], query['witness']))
+        report = json.loads(invoke('independent_check.py', str(BASE / query['trace']),
+                                   str(BASE / query['witness'])))
         assert report['formula_sha256'] == query['formula_sha256']
         assert report['complete_formula_true'] and not report['counterexample_to_all_traces']
         independent.append(report)
     (BASE / 'independent_results.json').write_text(json.dumps({
         'queries': independent, 'all_passed': True, 'count': len(independent)}, indent=2) + '\n')
     counter = ground['historical_counter']
-    counter_report = json.loads(invoke('independent_check.py', counter['trace'], counter['witness']))
+    counter_report = json.loads(invoke('independent_check.py', str(BASE / counter['trace']),
+                                       str(BASE / counter['witness'])))
     assert not counter_report['complete_formula_true'] and counter_report['counterexample_to_all_traces']
     (BASE / 'initial_counterexample_independent.json').write_text(json.dumps(counter_report, indent=2) + '\n')
     invoke('check_controls.py')

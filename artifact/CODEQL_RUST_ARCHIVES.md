@@ -4,9 +4,11 @@ The CodeQL source census at integration commit `0e2ca2d79ab0000bed79130cec97b311
 
 The isolated `services/q-periapt-policy-agent/tests/private_file_umask.rs` integration test adds one current source, bringing that census to 1242 tracked Rust files: 1174 current sources and the same 68 snapshots. Cargo includes the new test in its existing all-targets compilation.
 
-The latency packet at manuscript snapshot `947297e59be9d7fc8febb5d81a4e2b945e328208` adds three retained measurement sources. The current census requires **1245 tracked Rust files: 1174 current sources and 71 archived sources**. The three measurement sources are additions to the measurement setup, not files attributed to the measured protocol commit `358b921ab3469ce49f166633fc9a762ff6ed7e3d`.
+The latency packet at manuscript snapshot `947297e59be9d7fc8febb5d81a4e2b945e328208` adds three retained measurement sources, bringing that census to 1245 tracked Rust files: 1174 current sources and 71 archived sources. The three measurement sources are additions to the measurement setup, not files attributed to the measured protocol commit `358b921ab3469ce49f166633fc9a762ff6ed7e3d`.
 
-`codeql_rust_quality.py` pins the exact five bootstrap `SOURCE_PINS.json` manifests and the three latency paths, byte lengths, SHA-256 values and Git blob identities. Inventory admission checks those identities before extraction and again when publication validates current checkout bytes. The complete 1245-file extraction requirement and its zero-diagnostic/integrity checks remain in force.
+The expanded native sweep and grouped delivery packet at public checkpoint `2fa8bedfed3a5548c9b330d518994356f84215e9` adds three separately retained harness sources. The current census requires **1248 tracked Rust files: 1174 current sources and 74 archived sources**. This checkpoint identifies the new measurement harnesses; the upstream protocol remains separately identified by `358b921ab3469ce49f166633fc9a762ff6ed7e3d`.
+
+`codeql_rust_quality.py` pins the exact five bootstrap `SOURCE_PINS.json` manifests and all six measurement paths, byte lengths, SHA-256 values and Git blob identities. Inventory admission checks those identities before extraction and again when publication validates current checkout bytes. The complete 1248-file extraction requirement and its zero-diagnostic/integrity checks remain in force.
 
 The raw macro census retains every snapshot entity and its unresolved state. Paired coverage reports their expanded and unresolved counts separately; only current source macros participate in executable target coverage. A snapshot cannot be admitted as a compiler input, cover an active-source failure, or supply the current-source macro sentinel.
 
@@ -14,10 +16,10 @@ For each bootstrap table, the retained path is `paper/continuity/artifacts/boots
 
 ## File loading for the pinned Rust extractor
 
-The producer explicitly includes both reviewed archive directories through
-`CODEQL_EXTRACTOR_RUST_OPTION_EXTRA_INCLUDES`: the bootstrap packet root and the
-latency packet root, each at its original absolute path. The source-pin check
-authenticates all 71 file paths and bytes before the extraction command.
+The producer explicitly includes all three reviewed archive directories through
+`CODEQL_EXTRACTOR_RUST_OPTION_EXTRA_INCLUDES`: the bootstrap, latency and expanded
+experiment packet roots, each at its original absolute path. The source-pin check
+authenticates all 74 file paths and bytes before the extraction command.
 
 This inclusion loads the snapshot bytes into the file view. Their existing
 non-module status remains visible in the extractor diagnostics and raw macro
@@ -67,6 +69,35 @@ archive bytes, and an adjacent `Cargo.toml` still fail their existing checks.
 | `locks/delivery-358b-Cargo.lock` | `31e3a20d5826f5f5e8503101197ce674d6eadae5f305bba65175fc7a3e4be573` |
 | `locks/primitives-358b-Cargo.lock` | `80ee2f22b3dfd7ec76a5824a7b6aa1edd7f27f489a0a9abc3e8b8abd8c95eb5f` |
 | `preliminary-9503/Cargo.lock` | `4d00439bc6b0ec7ce060d12ee583fc6e109486fdbb35beb2853a0fefb9ecc573` |
+
+## Expanded experiment: three retained harness sources
+
+Paths below are relative to `paper/continuity/artifacts/experiment-completion/`.
+The source checkpoint is `2fa8bedfed3a5548c9b330d518994356f84215e9`; the exact
+lengths, SHA-256 values and Git blob identities are bound in
+`EXPERIMENT_ARCHIVE_SOURCES`. `prepare.py` installs these measurement additions
+into a separate working tree derived from the independently pinned protocol.
+No Cargo manifest is admitted above these retained sources in the checkout.
+
+| Retained path | Role |
+| --- | --- |
+| `harness/delivery_fixture.rs` | Provision each measured session pair and its file journals |
+| `harness/delivery_main.rs` | Collect the grouped delivery intervals with retained pair identities |
+| `harness/parameter_sweep.rs` | Execute the fixed retry-age, loss and reverse-flush configurations |
+
+All three files remain required in extraction and the raw macro census. Their
+expanded and unresolved entities are recorded separately from current-source
+coverage, using the same rules as the historical snapshots above. Their source
+identities cannot be replaced by the measured protocol's commit.
+
+The two retained locks also belong to this experiment checkpoint. They are
+byte-authenticated by `ARCHIVE_LOCKFILES`; the eight live Cargo fetch roots stay
+unchanged. The archive locks cannot acquire an adjacent `Cargo.toml`.
+
+| Retained lock path | SHA-256 |
+| --- | --- |
+| `sources/delivery-Cargo.lock` | `31e3a20d5826f5f5e8503101197ce674d6eadae5f305bba65175fc7a3e4be573` |
+| `sources/native-Cargo.lock` | `fda2e0592f7e013816b343d461da1e32346b4256603eda317d12b4ebd200c26b` |
 
 ## Historical bootstrap file-loading observation
 

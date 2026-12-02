@@ -4,24 +4,19 @@ Research manuscript for Journal of Cryptology.
 
 **Author:** Ziang Li (李子昂), Department of Engineering, Durham University. **Correspondence:** 2403871950@qq.com. The alternative contact, bhmq03@durham.ac.uk, is retained in `author-metadata.json`.
 
-The repository maintains one manuscript on **`paper/joc-persistent-recovery`**. [Manuscript PR #119](https://github.com/billlza/q-periapt/pull/119) integrated it into `main` on 13 November 2026; subsequent focused updates continue on the same research branch. The reading copy is [continuity.pdf](continuity.pdf). External copies use the stable filenames `Q-Periapt_JoC_Manuscript.pdf` and `Q-Periapt_JoC_Research.zip`; Git commits and artifact hashes identify the research history.
+The manuscript is maintained on **`paper/joc-persistent-recovery`** in [PR #200](https://github.com/billlza/q-periapt/pull/200). The complete reading copy is [continuity.pdf](continuity.pdf). Git revisions and artifact hashes identify the document and each evidence package separately.
 
-## Reading the 2 December revision
+## Reading the 2 December completion revision
 
-The main reading route is construction → record and recovery model → online
-experiment and main theorem → symbolic/native executions → evaluation.
-The main theorem is now Theorem 5.1 on page 28, rather than page 70 in the
-133-page predecessor. Main text and conclusions end on page 47; declarations
-and references end on page 53. The complete manuscript is 156 pages because
-it now includes the previously dispersed native specification, full source
-correspondence induction and checked symbolic model. These technical additions
-are separate from the main reading route.
+The main reading route follows construction → record and recovery model → online experiment and main theorem → symbolic/native executions → evaluation. The complete protocol, durable outcomes, security experiment, source correspondence and proofs are included in the manuscript. The explicit finite-query instances appear next to the main theorem, with their derivation and complete budgets in Appendix F.
+
+The completed manuscript has **169 pages**. The **56-page main reading copy** includes the main text, declarations and bibliography. The main theorem is on **page 28**, the numerical summary on **page 30**, and the main conclusion ends on **page 50**. Technical appendices start on page 57. The final source archive rebuilds independently to the same complete plain and layout text, with all 55 fonts embedded.
 
 - [Complete reading copy](continuity.pdf): all statements, proofs and evidence map.
-- [Main reading copy](artifacts/editorial-review/audit-structure-20261202/main-reading.pdf): pages 1–53, including the complete bibliography; appendix references refer to the complete copy.
-- [Revision details](notes/REVISION_20261202.md): the changes, actual checks and remaining work.
-- [Current status](notes/SUBMISSION_READINESS.md): completed revision items and the still-open numerical-instantiation item.
-- [Validation record](artifacts/editorial-review/audit-structure-20261202/validation.json): source comparison, page map, build and export identities.
+- [Main reading copy](artifacts/editorial-review/completion-20261202/main-reading.pdf): complete main text, declarations and bibliography, extracted from the full manuscript; appendix references refer to the full copy.
+- [Revision details](notes/REVISION_20261202.md): the completed work, new results and actual verification records.
+- [Current status](notes/SUBMISSION_READINESS.md): result scope, evidence identities and final assembly status.
+- [Validation record](artifacts/editorial-review/completion-20261202/validation.json): source preservation, document and export checks.
 
 ### Proof and implementation route
 
@@ -29,57 +24,34 @@ are separate from the main reading route.
 |---|---|
 | What execution is protected? | `construction.tex`, `security-model.tex`, `main-security-result.tex` |
 | What are the native calls, state changes and durable outcomes? | `native-protocol-specification.tex`, `native-experiment.tex` (Appendix A) |
-| Why do those calls preserve source, root and message identities? | `native-correspondence-proof.tex` (Appendix B) |
+| Why do the calls preserve source, root and message identities? | `native-correspondence-proof.tex` (Appendix B) |
 | How are the computational comparisons composed? | `computational-proofs.tex` and its component modules (Appendix C) |
 | Which primitive costs enter? | `primitive-inputs.tex`, `joint-primitive-bounds.tex` (Appendices D–E) |
-| What do the extended interfaces establish? | `extended-interfaces.tex`, `bootstrap-entry.tex`, `common-virtual-accounting.tex` (Appendices F–H) |
-| What exact symbolic model was checked? | `symbolic-model-specification.tex` (Appendix I) |
-| Which code, executions and commands support each observation? | `artifact-map.tex` (Appendix J) |
+| What explicit constants and complete budgets yield finite numerical instances? | `concrete-bounds.tex` (Appendix F); the summary table follows the main theorem |
+| What do the extended interfaces establish? | `extended-interfaces.tex`, `bootstrap-entry.tex`, `common-virtual-accounting.tex` (Appendices G–I) |
+| What exact symbolic model was checked? | `symbolic-model-specification.tex` (Appendix J) |
+| What resolves the thirteen unfinished historical queries? | `symbolic-query-completion.tex` (Appendix K) |
+| Which code, executions and commands support the observations? | `artifact-map.tex` (Appendix L) |
 
-All 58 pre-existing labelled formal statements retain their text, modulo
-whitespace. The two new correspondence propositions collect the source and
-message invariants used by the existing proofs. Main-theorem formulas and
-its confidentiality/integrity proof remain unchanged. The record, component,
-source-attribution and selected-message conditions are preserved.
+All 60 labelled formal statements and all 54 proof bodies in the recovered `47d74f7f` reading source retain their text modulo whitespace. The new finite-compression lemma has its own complete proof. This comparison is separate from the earlier 133-to-156-page structural revision, whose 58-statement/52-proof baseline and two correspondence additions remain recorded in the historical audit directory.
 
-The revised related work directly compares ACD19, reset/VM randomness reuse,
-PQXDH and both PQ3 analyses, ratcheted key exchange, clone detection and
-self-encryption. The experimental interface table distinguishes native
-identity authentication and physical persistence from the reference harnesses'
-interfaces. Allocation-budget contrasts, retry-readiness pairs and semantic
-controls retain their respective scope. Timing tables retain the original
-samples and now explain batching, nearest-rank tails and session grouping.
+The finite numerical profiles supply nonzero ordinary-primitive advantage inputs of at most `2^-64` and correctness inputs of at most `2^-128`, at complete stated resources. Their confidentiality and integrity bounds are conservatively `2^-58`, `2^-38` and `2^-18` for profiles A, B and C. The explicit constants, every reduction budget and each contribution are reproduced by exact-rational and independent decimal evaluators. The numerical implications are conditional on those primitive inputs; they do not infer primitive advantages from NIST categories.
 
-The writing follows concrete operations and their consequences. The revision
-preserves ordinary explanatory transitions such as “note that” and “however”;
-it does not impose a replacement vocabulary for the author's voice.
+The thirteen retained symbolic declarations now have determined logical outcomes: eleven complete existential witnesses, one formula identical to an existing verified theorem, and one refuted constant-counter assertion. The counter-history induction records the correct message-count relation. Two separate no-search Tamarin replays reproduce the 18-step counterexample and the seven-step counter-origin proof. The original 27/13 search transcript and the 508-step main secrecy certificate retain their historical identities; all 24 reusable premises remain verified.
+
+The evaluation keeps the native/reference interface matrix, allocation contrasts, original paired retry intervention and historical timing captures. The [expanded native experiment packet](artifacts/experiment-completion/README.md) adds the frozen multi-parameter sweep and separately identified grouped latency capture; its raw records, manifests and offline reanalysis support the added tables. The final counts and numerical findings are recorded in the revision notes and validation record.
+
+The [Q-Periapt preprint package](artifacts/preprints/qperiapt/README.md) and [SkyBridge main/supplementary package](artifacts/preprints/skybridge/PREPRINT-NOTES.md) preserve the original sources and historical measurements while providing independently buildable, explicitly unpublished drafts. Their public checkpoint is `1aedb458d65f2147bd7b5db32d7748a76ff6b7dc`. The prepared SkyBridge text maps the actual thirteen symbolic declarations separately from six implementation properties.
+
+The revised related work directly compares ACD19, reset/VM randomness reuse, PQXDH, both PQ3 analyses, ratcheted key exchange, clone detection and self-encryption. English follows the author's operation → consequence → explanation order and retains ordinary explanatory transitions where they help the argument.
 
 ### Evidence identities
 
-The original native protocol pin is `228c944fc476e3e57d6c08063cacb19bca5b360e`.
-The [fixed evidence distribution](https://github.com/billlza/q-periapt/tree/947297e59be9d7fc8febb5d81a4e2b945e328208/paper/continuity)
-contains the retained experimental and primitive packages. Each later
-execution records its own source, executable and host identities. The new
-symbolic appendix follows the actual replay certificate, not the earlier
-bare theory declaration: 27 of 40 recorded queries are verified, including
-the main lemma and all 24 reusable dependencies. No new Tamarin run or
-mechanical Rust-refinement result is claimed.
+The original native protocol pin is `228c944fc476e3e57d6c08063cacb19bca5b360e`. The [fixed historical evidence distribution](https://github.com/billlza/q-periapt/tree/947297e59be9d7fc8febb5d81a4e2b945e328208/paper/continuity) preserves the earlier experimental and primitive packages. The [numerical and symbolic completion checkpoint](https://github.com/billlza/q-periapt/tree/9d7402d6c17b07afaf75c09d77641642d32047f4/paper/continuity/artifacts) records the new finite checks and replays. Each later native execution has its own frozen protocol, harness, executable and host identities.
 
-The packages under `artifacts/` preserve the finite exposure checks,
-ContextBound and ordinary-KEM connections, candidate-local accounting,
-joint/finite-chain continuations, source attribution and signature bridge,
-confirmation/message authentication, multiple-root and purpose-key
-extensions, bootstrap connections, reference/matched workloads, retry pairs
-and timing data. Appendix J gives their exact paths and reproduction commands.
-[RESEARCH_HANDOFF.md](notes/RESEARCH_HANDOFF.md) records the earlier research
-connections; [the SkyBridge scope note](notes/skybridge-scope.md) distinguishes
-the earlier establishment/admission work from this recovery manuscript.
+The packages under `artifacts/` also retain finite exposure checks, ContextBound and ordinary-KEM connections, candidate-local accounting, joint and finite-chain continuations, source attribution and signature bridging, confirmation/message authentication, multiple-root and purpose-key extensions, bootstrap connections and the original workloads. Appendix L gives their paths and reproduction commands. [RESEARCH_HANDOFF.md](notes/RESEARCH_HANDOFF.md) records earlier research connections; [the SkyBridge scope note](notes/skybridge-scope.md) identifies the separate establishment/admission research line.
 
-Historical editing records remain under `artifacts/editorial-review/`.
-They are internal automated checks, not independent human peer review or
-author approval. The present result is a revised manuscript with reproduced
-checks; submission approval and a complete numerical security instance
-have not been supplied by these records.
+Historical editing records remain under `artifacts/editorial-review/`. The final local validation and the hosted workflow each identify the document revision they actually checked. Internal automated records do not establish independent human peer review.
 
 ## Edit, build and review
 

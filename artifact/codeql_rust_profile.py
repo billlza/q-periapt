@@ -68,6 +68,12 @@ ARCHIVE_LOCKFILES = {
         "80ee2f22b3dfd7ec76a5824a7b6aa1edd7f27f489a0a9abc3e8b8abd8c95eb5f",
     "paper/continuity/artifacts/latency/preliminary-9503/Cargo.lock":
         "4d00439bc6b0ec7ce060d12ee583fc6e109486fdbb35beb2853a0fefb9ecc573",
+    # Expanded experiment packet at 2fa8bedfed3a5548c9b330d518994356f84215e9.
+    # These retained reproduction inputs do not add live Cargo fetch roots.
+    "paper/continuity/artifacts/experiment-completion/sources/delivery-Cargo.lock":
+        "31e3a20d5826f5f5e8503101197ce674d6eadae5f305bba65175fc7a3e4be573",
+    "paper/continuity/artifacts/experiment-completion/sources/native-Cargo.lock":
+        "fda2e0592f7e013816b343d461da1e32346b4256603eda317d12b4ebd200c26b",
 }
 
 

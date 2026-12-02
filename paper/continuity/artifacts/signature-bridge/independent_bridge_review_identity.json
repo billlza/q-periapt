@@ -68,6 +68,6 @@
   "review_time_utc": "2026-11-08 21:45:55 UTC",
   "record_type": "historical internal automated argument review",
   "historical_assessment": "accepted under the stated owner, lineage, and joint-oracle interfaces",
-  "identity_baseline_commit": "288133c3c695d773c011d7db1f378b2958180b47",
+  "identity_baseline_commit": "f70fa0970d7cbe27718309b8da11e7db4288c0e7",
   "identity_scope": "The files entries identify the historical inputs at identity_baseline_commit, before editorial attribution corrections. The recorded digests are unchanged."
 }
