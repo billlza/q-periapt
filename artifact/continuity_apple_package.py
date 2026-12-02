@@ -31,7 +31,7 @@ SLICES = {
     "simulator": ("aarch64-apple-ios-sim", "x86_64-apple-ios"),
 }
 NAME = "QPeriaptContinuity"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 PACKAGING_REVISION = 1
 ARCHIVE = f"{NAME}-Apple-{VERSION}-r{PACKAGING_REVISION}.zip"
 LIBRARY = "libq_periapt_continuity_c_consumer.a"

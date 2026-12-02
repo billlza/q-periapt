@@ -234,6 +234,11 @@ impl ManagedAttempt {
                 ops::clone_file(&ops::create_file(&directory, OsStr::new(LEASE))?)?;
             let lease = tree::lock(lease_probe.try_clone()?).map_err(as_io)?;
             lease_probe.write_all(&record::lease_bytes(nonce))?;
+            #[cfg(target_os = "macos")]
+            let media = crate::filesystem::FileSync::for_file(&lease_probe)?;
+            #[cfg(target_os = "macos")]
+            media.order(&lease_probe)?;
+            #[cfg(not(target_os = "macos"))]
             lease_probe.sync_all()?;
             let (payload, payload_identity) = match kind {
                 Kind::File => {
@@ -259,6 +264,9 @@ impl ManagedAttempt {
             let mut record_file =
                 ops::clone_file(&ops::create_file(&directory, OsStr::new(RECORD))?)?;
             record_file.write_all(&record.encode())?;
+            #[cfg(target_os = "macos")]
+            media.sync_record(&lease_probe, &record_file)?;
+            #[cfg(not(target_os = "macos"))]
             record_file.sync_all()?;
             ops::sync_directory(&directory)?;
             ops::sync_directory(&parent)?;

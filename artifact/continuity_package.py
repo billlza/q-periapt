@@ -23,7 +23,7 @@ from rust_sdk_msrv import tool_identity, validate_report
 ROOT = Path(__file__).resolve().parent.parent
 CANDIDATE = ROOT / "research/continuity-identity-candidate"
 NAME = "q-periapt-continuity"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 LIBRARY = "q_periapt_continuity_identity_candidate"
 DISTRIBUTION = "cargo-source-archive"
 CONSUMER = "q-periapt-continuity-package-consumer"

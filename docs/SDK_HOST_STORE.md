@@ -457,3 +457,13 @@ lock path; shared and byte-range modes are unavailable for protected stores.
 The lock remains held through database recovery and transactions that outlive
 the `Database` handle. Every write continues to require immediate durability
 and two-phase commit; errors setting either storage policy are propagated.
+
+## macOS media completion in 0.2.1
+
+The filesystem adapter identifies its already-open file and pins the matching mount. It admits a local APFS volume only when the system utility reports exactly one physical store on an internal Apple Fabric SSD. Device discovery is bounded and shared between live owners. An unavailable capability, an unsupported volume or an occupied group with 16 pending callers uses an individual full file completion. Errors from a selected ordering or full-sync operation reach the owner. Applications do not need a volume path or an environment setting.
+
+Every contending member completes its own file push before enrolling. A later successful full sync covers precisely the members in that snapshot under Darwin's same-device contract. A late arrival waits for another full sync. The publication lease is ordered before the control record, and the payload and rename parents remain separately durable.
+
+The native Continuity journal and Witness own a single exclusive redb database. The application prepares one immediate two-phase transaction before entering the synchronous commit. The owner stays unavailable across all internal ordering barriers and the final full sync. A previously opened read transaction sees its old snapshot. If a commit or the final device completion fails, the caller loses the database owner and must reopen using the original identity. Freshly converting a one-phase primary, growing or shrinking the file, injected custom backends, and raw redb consumers use full completions at the corresponding boundaries. Each journal intent completes before a signed Witness transition and the installation of its target is another complete transaction.
+
+The SDK keeps its public redb 4.3 types. The final media completion is part of the installed owner API, independent of a Cargo workspace patch. [Darwin storage contract](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/man/man2/fcntl.2)

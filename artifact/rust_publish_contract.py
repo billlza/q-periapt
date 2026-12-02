@@ -604,7 +604,11 @@ def _parse_cargo_lock_scope(
                 raise RustPublishContractError(
                     f"{lock_label} contains a duplicate local package: {name}"
                 )
-            if name == "q-periapt-continuity" and version != "0.2.0":
+            if name == "q-periapt-continuity" and not (
+                version in {"0.2.0", "0.2.1"}
+                and any(isinstance(p, dict) and p.get("name") == "q-periapt-core"
+                        and "source" not in p and p.get("version") == version for p in raw_packages)
+            ):
                 raise RustPublishContractError(
                     f"{lock_label} private browser candidate version differs"
                 )
@@ -2927,11 +2931,23 @@ class MlKemArchiveContract:
     symbol_count: int
 
 
+# The maintained wrapper is the qualified mlkem-native 2.1.0 source with its Darwin assembler spelling.
+_SDK_021_LOCAL_SOURCE_SHA256 = {
+    **_SDK_020_LOCAL_SOURCE_SHA256,
+    "build.rs": "8f0858e67593e9b44d01731a5d499595cc1b8d3bc278699c87472befae81a9fe",
+    "src/build_support.rs": "0cf0cbce143fc4d5c065de1c4c9afc8038d413b6871ec341be36b1afa486a85d",
+    "src/lib.rs": "940cc339899d0262c66d5b7066fd740515d79842b797828435c50f77f0daf275",
+    "src/tests.rs": "d3e2de2ca5b6999232935b93a1711ac0fceeb86a687291ed3cd392bd0372d385",
+}
+
+
 def _mlkem_source_digests(package_version: str) -> Mapping[str, str]:
     if package_version == "0.1.5":
         return _EXPECTED_LOCAL_SOURCE_SHA256
     if package_version == "0.2.0":
         return _SDK_020_LOCAL_SOURCE_SHA256
+    if package_version == "0.2.1":
+        return _SDK_021_LOCAL_SOURCE_SHA256
     raise RustPublishContractError(
         f"unsupported sys crate source profile: {package_version!r}"
     )

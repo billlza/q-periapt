@@ -1,5 +1,6 @@
 //! `qperiapt` — auditability & migration CLI for the PQ/T hybrid suite.
 
+mod report_file;
 use clap::{Parser, Subcommand};
 use q_periapt_cli::{cbom, scan, scan_report_to_json, try_sbom, ScanError, ScanReport};
 use std::io::Write;
@@ -101,7 +102,7 @@ fn emit_to_writer(
         }
     };
     match out {
-        Some(p) => match std::fs::write(p, bytes) {
+        Some(p) => match report_file::write(p, &bytes) {
             Ok(()) => {
                 eprintln!("wrote {}", p.display());
                 ExitCode::SUCCESS

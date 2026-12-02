@@ -18,6 +18,7 @@ name = "qperiapt"
 path = "src/main.rs"
 
 [dependencies]
+tempfile = "=3.27.0"
 # The CBOM does not retype the suite's inventory, it derives it from the crates
 # that define it: every row's identifier comes from the backend's own
 # `Kem::algorithm` / `Signer::algorithm`, and its NIST level from
@@ -74,5 +75,13 @@ sdk-cbom = ["dep:q-periapt-rustls", "dep:rustls"]
 # asserted by whoever passed the flag.
 slh-dsa = ["q-periapt-backends/slh-dsa"]
 
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "=1.1.6", features = ["fs", "process"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+libc = "=0.2.191"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.101.0", features = ["Win32_Storage_FileSystem"] }
+
 [dev-dependencies]
-tempfile = "=3.27.0"

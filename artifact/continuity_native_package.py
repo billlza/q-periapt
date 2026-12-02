@@ -23,7 +23,7 @@ from deterministic_archive import ArchiveLimits, create_zip, extract_zip
 from evidence_io import parse_strict_json_bytes
 from git_provenance import run_git_text
 
-NAME, VERSION, ABI = "q-periapt-continuity-native", "0.2.0", "qpc-owner/1"
+NAME, VERSION, ABI = "q-periapt-continuity-native", "0.2.1", "qpc-owner/1"
 LIBRARY = "libq_periapt_continuity_c_consumer.so"
 CONTENTS = "PACKAGE_CONTENTS.json"
 TARGETS = {"x86_64": ("x86_64-unknown-linux-gnu", 62, "ld-linux-x86-64.so.2"),

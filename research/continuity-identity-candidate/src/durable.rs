@@ -12,7 +12,8 @@ use q_periapt_host_store::filesystem::open_private_file;
 #[cfg(any(unix, windows))]
 use q_periapt_host_store::filesystem::open_private_parent;
 use q_periapt_host_store::filesystem::{
-    open_private_database, publish_private_bytes, PrivateDatabaseError, PrivatePublicationError,
+    open_private_database, publish_private_bytes, OwnedDatabase, OwnedWriteError,
+    PrivateDatabaseError, PrivatePublicationError,
 };
 use q_periapt_sdk::expert::{PqKeySource, TraditionalKeySource};
 use redb::{
@@ -192,6 +193,15 @@ impl std::error::Error for DurableError {
             Self::Anchor(e) => Some(e.as_ref()),
             Self::Protocol(e) | Self::InvalidCheckpoint(e) => Some(e),
             _ => None,
+        }
+    }
+}
+impl From<OwnedWriteError> for DurableError {
+    fn from(error: OwnedWriteError) -> Self {
+        match error {
+            OwnedWriteError::Begin(e) => storage(e),
+            OwnedWriteError::Configure(e) => storage(e),
+            OwnedWriteError::Commit(e) => Self::CommitUncertain(e),
         }
     }
 }
@@ -635,7 +645,7 @@ impl Image {
     }
 }
 struct Active {
-    db: Database,
+    db: OwnedDatabase,
     key: JournalKey,
     owner: [u8; 32],
     id: [u8; 32],
@@ -745,7 +755,7 @@ impl DeviceJournal {
         };
         let sealed = seal(&key, &image)?;
         let db = store
-            .provision_database(path, |db| {
+            .provision_journal_database(path, |db| {
                 let transaction = transaction(db)?;
                 {
                     transaction
@@ -803,7 +813,7 @@ impl DeviceJournal {
         device: &VerifiedDevice,
         expected_id: JournalIdentity,
     ) -> Result<Self, DurableError> {
-        let db = store.open_database(path).await?;
+        let db = store.open_journal_database(path).await?;
         Self::open_database(db, key, device, expected_id)
     }
 
@@ -811,12 +821,13 @@ impl DeviceJournal {
     // shared. Keep this seam private so callers cannot substitute an arbitrary
     // backend for a durable journal owner.
     fn open_database(
-        db: Database,
+        db: impl Into<OwnedDatabase>,
         key: JournalKey,
         device: &VerifiedDevice,
         expected_id: JournalIdentity,
     ) -> Result<Self, DurableError> {
         let owner = bootstrap::storage_owner(device);
+        let db = db.into();
         let image = write_intent::recover(&db, &key, owner, expected_id)?;
         if image.local_account != device.account_id() {
             return Err(DurableError::Conflict);
@@ -915,9 +926,9 @@ impl DeviceJournal {
 
     async fn install_next_image_attempt(&mut self, image: &mut Image) -> Result<(), DurableError> {
         let sealed = self.seal_next_image(image)?;
-        let active = self.active.as_mut().ok_or(DurableError::Closed)?;
+        let active = self.active.as_ref().ok_or(DurableError::Closed)?;
         active.check_account_authority(image)?;
-        write_intent::commit(active, image, &sealed).await?;
+        write_intent::commit(&mut self.active, image, &sealed).await?;
         image.digest = image_hash(&sealed);
         Ok(())
     }

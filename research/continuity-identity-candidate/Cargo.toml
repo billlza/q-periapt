@@ -1,6 +1,6 @@
 [package]
 name = "q-periapt-continuity"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
 rust-version = "1.90"
 publish = false
@@ -13,7 +13,7 @@ readme = "README.md"
 # resolves this engine through the SDK workspace lockfile.
 [package.metadata.qperiapt]
 distribution = "cargo-source-archive"
-product-version = "0.2.0"
+product-version = "0.2.1"
 
 [workspace]
 resolver = "2"
@@ -39,19 +39,19 @@ getrandom = "0.4"
 zeroize = "1"
 hkdf = "=0.13.0"
 hmac = { version = "=0.13.0", features = ["zeroize"] }
-sha2 = { version = "=0.11.0", default-features = false, features = ["zeroize"] }
+sha2 = { version = "=0.11.3", default-features = false, features = ["zeroize"] }
 q-periapt-rustls = { version = "=0.2.1", path = "../../crates/q-periapt-rustls", features = ["reference-connection"], optional = true }
 rustls = { version = "=0.23.46", default-features = false, features = ["std"], optional = true }
 
 # Raw sockets are a native carrier, not a protocol or browser dependency.
 [target.'cfg(not(all(target_arch = "wasm32", target_os = "unknown")))'.dependencies]
-mio = { version = "=1.2.3", default-features = false, features = ["net", "os-poll"] }
+mio = { version = "=1.2.5", default-features = false, features = ["net", "os-poll"] }
 
 [target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
 web-time = "=1.1.0"
-wasm-bindgen = "=0.2.129"
-js-sys = "=0.3.106"
-wasm-bindgen-futures = "=0.4.79"
+wasm-bindgen = "=0.2.130"
+js-sys = "=0.3.107"
+wasm-bindgen-futures = "=0.4.80"
 async-trait = "=0.1.92"
 
 [features]

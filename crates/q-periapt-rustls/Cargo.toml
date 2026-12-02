@@ -23,7 +23,7 @@ q-periapt-kem = { version = "=0.2.1", path = "../q-periapt-kem" }
 q-periapt-backends = { version = "=0.2.1", path = "../q-periapt-backends" }
 q-periapt-policy = { version = "=0.2.1", path = "../q-periapt-policy" }
 q-periapt-sdk = { version = "=0.2.1", path = "../q-periapt-sdk", optional = true }
-sha2 = { version = "=0.11.0", default-features = false, features = ["zeroize"], optional = true }
+sha2 = { version = "=0.11.3", default-features = false, features = ["zeroize"], optional = true }
 
 [features]
 # Separate wire/security contract; never silently selected by a private provider.

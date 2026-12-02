@@ -35,8 +35,8 @@ from rust_publish_contract import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "0.2.0"
-PROFILE = "sdk-020"
+VERSION = "0.2.1"
+PROFILE = "sdk-021"
 REPOSITORY = "https://github.com/billlza/q-periapt"
 # Normal, optional and target-specific production edges must point backwards.
 COHORT = (
@@ -112,7 +112,7 @@ def validate_browser_candidate_dependency(name: str, dependency: dict) -> None:
     """Admit the private browser edge without adding a crate to the SDK cohort."""
     candidate = ROOT / "research/continuity-identity-candidate"
     expected = {
-        "req": "=0.2.0", "path": str(candidate), "source": None,
+        "req": "=" + VERSION, "path": str(candidate), "source": None,
         "registry": None, "rename": "q-periapt-continuity-identity-candidate", "kind": None, "optional": True,
         "uses_default_features": True, "features": [],
         "target": 'cfg(all(target_arch = "wasm32", target_os = "unknown"))',
@@ -122,7 +122,7 @@ def validate_browser_candidate_dependency(name: str, dependency: dict) -> None:
             "private browser candidate dependency differs")
     package = tomllib.loads(snapshot(candidate / "Cargo.toml").data.decode())["package"]
     require(package["name"] == "q-periapt-continuity"
-            and package["version"] == "0.2.0" and package["publish"] is False,
+            and package["version"] == VERSION and package["publish"] is False,
             "browser candidate package identity or publication boundary differs")
 
 
@@ -494,7 +494,9 @@ def build(output: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--expected-profile", choices=("sdk-020", "sdk-021"), default=PROFILE)
     args = parser.parse_args()
+    require(args.expected_profile == PROFILE, "select the checkout for the requested SDK profile")
     report = build(args.output.absolute())
     print(json.dumps({"profile": PROFILE, "version": VERSION, "crates": len(report["crates"]),
         "consumer": report["consumer"], "release_claim_eligible": False}, indent=2))

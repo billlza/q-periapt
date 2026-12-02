@@ -303,19 +303,35 @@ fn compile_native_assembly(
         )
         .into());
     }
+    let wrapper = if implementation == build_support::MlKemImplementation::X86_64Dispatch {
+        X86_ASSEMBLY_WRAPPER
+    } else {
+        NATIVE_ASSEMBLY_WRAPPER
+    };
     assembly
-        .file(
-            if implementation == build_support::MlKemImplementation::X86_64Dispatch {
-                X86_ASSEMBLY_WRAPPER
-            } else {
-                NATIVE_ASSEMBLY_WRAPPER
-            },
-        )
         .warnings(true)
         .warnings_into_errors(true)
         .flag("-Wall")
         .flag("-Wextra")
         .flag("-Werror");
+    if env::var("TARGET")? == "aarch64-apple-ios" {
+        // Apple's device assembler rewrites these two vector clears to MOVI.16B
+        // for the generic device CPU. Spell its emitted instruction explicitly
+        // while preserving the complete upstream SCU and the device ISA floor.
+        let expanded = String::from_utf8(assembly.clone().file(wrapper).try_expand()?)?;
+        let original = "movi v24.2d, #0000000000000000";
+        if expanded.lines().filter(|s| s.trim() == original).count() != 2 {
+            return Err(io::Error::other("unexpected upstream iOS vector clear sites").into());
+        }
+        let source = PathBuf::from(
+            env::var_os("OUT_DIR").ok_or_else(|| io::Error::other("missing OUT_DIR"))?,
+        )
+        .join("mlkem_bridge_ios.S");
+        std::fs::write(&source, expanded.replace(original, "movi v24.16b, #0"))?;
+        assembly.file(source);
+    } else {
+        assembly.file(wrapper);
+    }
     validate_compiler(&assembly.get_compiler(), implementation, target_os)?;
     let objects = assembly.try_compile_intermediates().map_err(|source| {
         io::Error::other(format!(

@@ -10,7 +10,7 @@ fn faulted(
     let old = journal.active.take().expect("original active owner");
     drop(old.db);
     let (db, remaining, count, _) = crate::durable::tests::fault_database_path(path, after);
-    journal.active = Some(Active { db, ..old });
+    journal.active = Some(Active { db: db.into(), ..old });
     (remaining, count)
 }
 pub(super) fn target(journal: &mut DeviceJournal) -> (Image, Vec<u8>) {
@@ -30,7 +30,7 @@ fn transferred_witness_operating_sync_faults_keep_control_intent_and_image_atomi
         let (image, sealed) = target(&mut journal);
         let (_, count) = faulted(&mut journal, &c.path(), false);
         count.store(0, Ordering::SeqCst);
-        commit(journal.active.as_mut().expect("owner"), &image, &sealed).expect("calibration");
+        commit(&mut journal.active, &image, &sealed).expect("calibration");
         let barriers = count.load(Ordering::SeqCst);
         journal.close();
         barriers
@@ -47,7 +47,7 @@ fn transferred_witness_operating_sync_faults_keep_control_intent_and_image_atomi
                 let (image, sealed) = target(&mut journal);
                 let (remaining, _) = faulted(&mut journal, &c.path(), after);
                 remaining.store(cut, Ordering::SeqCst);
-                let result = commit(journal.active.as_mut().expect("owner"), &image, &sealed);
+                let result = commit(&mut journal.active, &image, &sealed);
                 crate::durable::tests::assert_sync_failure(result, after);
                 journal.close();
                 let owner = c.resume();

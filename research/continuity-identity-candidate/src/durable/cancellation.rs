@@ -483,7 +483,7 @@ impl BootstrapCancellationJournal {
             _ => return Err(DurableError::Conflict),
         }
         let mut active = Active {
-            db,
+            db: db.into(),
             key,
             owner,
             id: image.id,

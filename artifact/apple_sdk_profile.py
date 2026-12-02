@@ -30,7 +30,7 @@ from third_party_licenses import collect as collect_licenses, verify as verify_l
 
 ROOT = Path(__file__).resolve().parent.parent
 PROFILE = "sdk-020"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 CONTRACT = "crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-020.json"
 SDK_FILES = (
     "ConnectionEngine.swift", "NetworkTransport.swift", "QPeriaptConnection.swift",
@@ -43,7 +43,7 @@ TARGETS = (*HOST_TARGETS, "aarch64-apple-ios",
 SLICES = ("macos-arm64", "ios-arm64", "ios-arm64_x86_64-simulator")
 POLICIES = ("signed-policy-vectors.json", "sdk-policy-revocation-vectors.json", "sdk-policy-update-vectors.json", "sdk-policy-recovery-vectors.json")
 CONTENTS = "PACKAGE_CONTENTS.json"
-ARCHIVE_NAME = "QPeriapt-Swift-SDK-0.2.0.zip"
+ARCHIVE_NAME = "QPeriapt-Swift-SDK-0.2.1.zip"
 MTIME = 946684800
 LIMITS = ArchiveLimits(maximum_archive_bytes=512 * 1024 * 1024,
                        maximum_total_bytes=384 * 1024 * 1024)

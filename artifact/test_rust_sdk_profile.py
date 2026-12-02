@@ -29,7 +29,7 @@ def browser_metadata():
     value = metadata()
     package = next(p for p in value["packages"] if p["name"] == "q-periapt-sdk-wasm")
     package["dependencies"].append({
-        "name": "q-periapt-continuity", "req": "=0.2.0",
+        "name": "q-periapt-continuity", "req": "=" + sdk.VERSION,
         "path": str(sdk.ROOT / "research/continuity-identity-candidate"),
         "source": None, "registry": None, "rename": "q-periapt-continuity-identity-candidate", "kind": None,
         "optional": True, "uses_default_features": True, "features": [],
@@ -93,7 +93,7 @@ class RustSDKProfileTests(unittest.TestCase):
             for name, version, publish in (
                 ("another-candidate", "0.0.0", "false"),
                 ("q-periapt-continuity", "0.0.0", "false"),
-                ("q-periapt-continuity", "0.2.0", "true"),
+                ("q-periapt-continuity", sdk.VERSION, "true"),
             ):
                 (candidate / "Cargo.toml").write_text(
                     f'[package]\nname="{name}"\nversion="{version}"\npublish={publish}\n')
@@ -137,16 +137,16 @@ class RustSDKProfileTests(unittest.TestCase):
     def test_optional_and_target_dependencies_also_constrain_publication_order(self):
         original = metadata()
         for dependency in (
-            {"name": "q-periapt-core", "req": "^0.2.0", "kind": None},
-            {"name": "q-periapt-policy-agent", "req": "=0.2.0", "kind": None},
-            {"name": "q-periapt-ffi", "req": "=0.2.0", "kind": None, "optional": True},
+            {"name": "q-periapt-core", "req": "^" + sdk.VERSION, "kind": None},
+            {"name": "q-periapt-policy-agent", "req": "=" + sdk.VERSION, "kind": None},
+            {"name": "q-periapt-ffi", "req": "=" + sdk.VERSION, "kind": None, "optional": True},
         ):
             changed = copy.deepcopy(original)
             changed["packages"][0]["dependencies"] = [dependency]
             with self.subTest(dependency=dependency), self.assertRaises(ValueError):
                 sdk.classify(changed)
         changed = copy.deepcopy(original)
-        changed["packages"][0]["dependencies"] = [{"name": "q-periapt-ffi", "req": "=0.2.0", "kind": "dev"}]
+        changed["packages"][0]["dependencies"] = [{"name": "q-periapt-ffi", "req": "=" + sdk.VERSION, "kind": "dev"}]
         sdk.classify(changed)  # Dev cycles do not define registry upload order.
 
     def test_archive_closed_tree_and_integrity_boundaries(self):
