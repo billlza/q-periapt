@@ -1,0 +1,38 @@
+{
+  "started_utc": "2026-12-02T01:45:26.562052+00:00",
+  "elapsed_seconds": 34.91819020699995,
+  "command": [
+    "/workspace/scratch/a51c350abf91/formal-tools/tamarin-prover",
+    "/workspace/scratch/a51c350abf91/q-periapt/paper/continuity/artifacts/symbolic-query-completion/tamarin/initial_epoch_counter_origin.proof.spthy",
+    "--with-maude=/workspace/scratch/a51c350abf91/formal-tools/maude-3.5.1/maude",
+    "--derivcheck-timeout=60",
+    "--quit-on-warning",
+    "--output=/workspace/scratch/a51c350abf91/q-periapt/paper/continuity/artifacts/symbolic-query-completion/tamarin/initial-counter-origin-replay.proof.spthy",
+    "+RTS",
+    "-N1",
+    "-M1500M",
+    "-RTS"
+  ],
+  "input": "tamarin/initial_epoch_counter_origin.proof.spthy",
+  "input_sha256": "497d740deb12ccf35b1732aed4b3c2e315e67f36edd6d9fbc1e0f1c09d39c761",
+  "input_unchanged": true,
+  "output": "tamarin/initial-counter-origin-replay.proof.spthy",
+  "output_sha256": "6dfb43939b45c7dfd232791b4f0d3a1c74b65d70512e4c329e377f37a6d73da1",
+  "stdout_sha256": "5a56266270679fab1f02e658a46fd416d8b49774299bd592f28ea058ef244a35",
+  "stderr_sha256": "5b586c58286e2d27d2ff3c1766f8792bd64da43a0d512922de20b8029c85dc2f",
+  "returncode": 0,
+  "resource_stop": null,
+  "peak_process_tree_rss_bytes": 257781760,
+  "rss_limit_mib": 2300,
+  "heap_limit_mib": 1500,
+  "workers": 1,
+  "search": false,
+  "results": {
+    "initial_epoch_counter_origin": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 7
+    }
+  },
+  "complete_terminal_summary": true
+}

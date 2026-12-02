@@ -1,0 +1,34 @@
+{
+  "review_kind": "internal independent model and proof review",
+  "external_peer_review": false,
+  "reviewer_role": "symbolic-query completion agent, separate from finite-bound author",
+  "result": "no blocking defect identified in reviewed scope",
+  "scope": [
+    "DFH hidden-input hypotheses and adaptive family selection",
+    "classical private W / public quantum h separation",
+    "terminal-label coupling and union-bound direction",
+    "fixed prefix-free domain partition for NMAC depth induction",
+    "native joint confirmation/traffic language including all predecessor output bytes",
+    "complete ordinary query additions and ell=k+1 conversion",
+    "manuscript formula and resource-envelope consistency"
+  ],
+  "source_sha256": {
+    "paper/continuity/artifacts/concrete-bounds/proof.md": "1d8c97ac0b864146445a9a9e73954b306ccb22276ede599d8c9e8b024287d9f4",
+    "paper/continuity/concrete-bounds.tex": "8db6d14888c0a2eee3da7d66393f5ecb27e6436c504670a796a3bd716359231e",
+    "paper/continuity/primitive-inputs.tex": "6dbc0c25146ea7ffd61d00b8af0cfc59143da566b1e6c2f32aaf11d15a361916",
+    "paper/continuity/joint-primitive-bounds.tex": "b1b3f3bdc43f219341c729c36e64921351730149410fde144ca585d901b7d605",
+    "paper/continuity/joint-continuation.tex": "f1e354e6df0e7e18290588f70286c0869f42cb8cf79d136409db2bba4c6070c6"
+  },
+  "arithmetic_tests_rerun": false,
+  "published_DFH_or_CFHL_proofs_independently_reproduced": false,
+  "ordinary_primitive_advantage_caps_established": false,
+  "required_conditions": [
+    "classical private function calls",
+    "fixed prefix-free nonempty padded message language",
+    "same public quantum compression oracle",
+    "all preparation and continuation included in query accounting"
+  ],
+  "nonblocking_clarification": "retain complete preparation-and-continuation accounting explicitly in final lemma statement",
+  "formula_changes_requested": false,
+  "coefficient_changes_requested": false
+}

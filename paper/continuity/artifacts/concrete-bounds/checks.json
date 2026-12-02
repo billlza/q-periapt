@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "checks": [
+    "exact Phi values, zero query cases and probability cap",
+    "integer certificate of upward and minimal dyadic square-root rounding",
+    "finite primitive boundary cases and exact collision/birthday factors",
+    "independent 160-digit Decimal evaluation of full theorem for A/B/C",
+    "confidentiality half-factor and single attribution charge via exact envelope identity",
+    "explicit nonzero primitive caps and complete-computation headroom validation",
+    "15 symbolic prefix exclusions over all traffic metadata and predecessor outputs",
+    "negative control rejecting a blanket prefix-free SHA-padding claim"
+  ],
+  "symbolic_cross_length_pairs": 15,
+  "scope": "arithmetic and native input-language verification; not a machine-checked cryptographic proof"
+}

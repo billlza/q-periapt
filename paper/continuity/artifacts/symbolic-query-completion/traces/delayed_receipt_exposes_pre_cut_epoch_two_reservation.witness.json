@@ -1,0 +1,91 @@
+{
+  "target": "delayed_receipt_exposes_pre_cut_epoch_two_reservation",
+  "source_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f",
+  "trace": "traces/delayed-receipt.json",
+  "witness": {
+    "s": [
+      "term",
+      7
+    ],
+    "sa": [
+      "term",
+      0
+    ],
+    "sb": [
+      "term",
+      2
+    ],
+    "root1": [
+      "term",
+      84
+    ],
+    "parent1": [
+      "term",
+      194
+    ],
+    "root2": [
+      "term",
+      255
+    ],
+    "parent2": [
+      "term",
+      349
+    ],
+    "revision": [
+      "term",
+      209
+    ],
+    "key": [
+      "term",
+      374
+    ],
+    "payload": [
+      "term",
+      358
+    ],
+    "#setup": [
+      "time",
+      6
+    ],
+    "#b1": [
+      "time",
+      19
+    ],
+    "#g2": [
+      "time",
+      20
+    ],
+    "#snap": [
+      "time",
+      23
+    ],
+    "#c": [
+      "time",
+      24
+    ],
+    "#a1": [
+      "time",
+      26
+    ],
+    "#e2": [
+      "time",
+      28
+    ],
+    "#a2": [
+      "time",
+      36
+    ],
+    "#b2": [
+      "time",
+      38
+    ],
+    "#m": [
+      "time",
+      39
+    ],
+    "#known": [
+      "time",
+      40
+    ]
+  }
+}

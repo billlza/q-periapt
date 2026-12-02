@@ -1,0 +1,665 @@
+{
+  "source_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f",
+  "trace": "initial-counterexample",
+  "scope": "Exact finite multiset-rewriting witness; not a Tamarin proof.",
+  "nodes": [
+    [
+      "fresh",
+      "1:Identity_Key:~signer",
+      []
+    ],
+    [
+      "fun",
+      "pk",
+      [
+        0
+      ]
+    ],
+    [
+      "fresh",
+      "2:Identity_Key:~signer",
+      []
+    ],
+    [
+      "fun",
+      "pk",
+      [
+        2
+      ]
+    ],
+    [
+      "fresh",
+      "3:Storage_Key:~wrapping",
+      []
+    ],
+    [
+      "fresh",
+      "4:Storage_Key:~wrapping",
+      []
+    ],
+    [
+      "public",
+      "counterexample-context",
+      []
+    ],
+    [
+      "fresh",
+      "6:Setup:~sid",
+      []
+    ],
+    [
+      "fresh",
+      "6:Setup:~old",
+      []
+    ],
+    [
+      "fresh",
+      "6:Setup:~phase_owner_a",
+      []
+    ],
+    [
+      "fresh",
+      "6:Setup:~phase_owner_b",
+      []
+    ],
+    [
+      "public",
+      "A",
+      []
+    ],
+    [
+      "nat",
+      1,
+      []
+    ],
+    [
+      "public",
+      "genesis",
+      []
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        7,
+        6
+      ]
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        13,
+        14
+      ]
+    ],
+    [
+      "fun",
+      "h",
+      [
+        15
+      ]
+    ],
+    [
+      "public",
+      "B",
+      []
+    ],
+    [
+      "public",
+      "Ready",
+      []
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        8,
+        11
+      ]
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        16,
+        19
+      ]
+    ],
+    [
+      "public",
+      "initial-offer",
+      []
+    ],
+    [
+      "public",
+      "initial-response",
+      []
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        1,
+        3
+      ]
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        8,
+        23
+      ]
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        6,
+        24
+      ]
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        7,
+        25
+      ]
+    ],
+    [
+      "fresh",
+      "7:Application_Message:~payload",
+      []
+    ],
+    [
+      "public",
+      "message-key",
+      []
+    ],
+    [
+      "public",
+      "traffic",
+      []
+    ],
+    [
+      "public",
+      "traffic-transcript",
+      []
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        21,
+        22
+      ]
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        30,
+        31
+      ]
+    ],
+    [
+      "fun",
+      "h",
+      [
+        32
+      ]
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        8,
+        33
+      ]
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        11,
+        34
+      ]
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        12,
+        35
+      ]
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        6,
+        36
+      ]
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        7,
+        37
+      ]
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        29,
+        38
+      ]
+    ],
+    [
+      "fun",
+      "h",
+      [
+        39
+      ]
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        40,
+        12
+      ]
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        28,
+        41
+      ]
+    ],
+    [
+      "fun",
+      "h",
+      [
+        42
+      ]
+    ],
+    [
+      "nat",
+      2,
+      []
+    ],
+    [
+      "fun",
+      "senc",
+      [
+        27,
+        43
+      ]
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        12,
+        45
+      ]
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        11,
+        46
+      ]
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        12,
+        47
+      ]
+    ],
+    [
+      "fun",
+      "pair",
+      [
+        7,
+        48
+      ]
+    ]
+  ],
+  "steps": [
+    {
+      "kind": "rule",
+      "rule": "Identity_Key",
+      "substitution": {
+        "~signer": 0
+      },
+      "outputs": [
+        0
+      ]
+    },
+    {
+      "kind": "rule",
+      "rule": "Identity_Key",
+      "substitution": {
+        "~signer": 2
+      },
+      "outputs": [
+        1
+      ]
+    },
+    {
+      "kind": "rule",
+      "rule": "Storage_Key",
+      "substitution": {
+        "~wrapping": 4
+      },
+      "outputs": []
+    },
+    {
+      "kind": "rule",
+      "rule": "Storage_Key",
+      "substitution": {
+        "~wrapping": 5
+      },
+      "outputs": []
+    },
+    {
+      "kind": "intruder-send",
+      "recipe": {
+        "public": "counterexample-context"
+      },
+      "term": 6
+    },
+    {
+      "kind": "rule",
+      "rule": "Setup",
+      "substitution": {
+        "context": 6,
+        "sa": 0,
+        "sb": 2,
+        "wa": 4,
+        "wb": 5,
+        "~old": 8,
+        "~phase_owner_a": 9,
+        "~phase_owner_b": 10,
+        "~sid": 7
+      },
+      "outputs": [
+        2
+      ]
+    },
+    {
+      "kind": "rule",
+      "rule": "Application_Message",
+      "substitution": {
+        "%counter": 12,
+        "%epoch": 12,
+        "context": 6,
+        "offer": 21,
+        "response": 22,
+        "role": 11,
+        "root": 8,
+        "s": 7,
+        "~payload": 27
+      },
+      "outputs": [
+        3
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "step": 1,
+      "term": 1
+    },
+    {
+      "step": 2,
+      "term": 3
+    },
+    {
+      "step": 6,
+      "term": 26
+    },
+    {
+      "step": 7,
+      "term": 49
+    }
+  ],
+  "events": [
+    [
+      1,
+      "SigningSecret",
+      [
+        0
+      ]
+    ],
+    [
+      2,
+      "SigningSecret",
+      [
+        2
+      ]
+    ],
+    [
+      5,
+      "K",
+      [
+        6
+      ]
+    ],
+    [
+      6,
+      "Setup",
+      [
+        7
+      ]
+    ],
+    [
+      6,
+      "SessionKeys",
+      [
+        7,
+        0,
+        2
+      ]
+    ],
+    [
+      6,
+      "SessionStorage",
+      [
+        7,
+        4,
+        5
+      ]
+    ],
+    [
+      6,
+      "ReadyState",
+      [
+        7,
+        11,
+        12,
+        8,
+        16
+      ]
+    ],
+    [
+      6,
+      "ReadyState",
+      [
+        7,
+        17,
+        12,
+        8,
+        16
+      ]
+    ],
+    [
+      6,
+      "CounterState",
+      [
+        7,
+        11,
+        12,
+        12
+      ]
+    ],
+    [
+      6,
+      "CounterState",
+      [
+        7,
+        17,
+        12,
+        12
+      ]
+    ],
+    [
+      6,
+      "PhaseMarker",
+      [
+        9,
+        7,
+        11,
+        12,
+        18
+      ]
+    ],
+    [
+      6,
+      "PhaseMarker",
+      [
+        10,
+        7,
+        17,
+        12,
+        18
+      ]
+    ],
+    [
+      6,
+      "PhaseStepMarker",
+      [
+        9,
+        7,
+        11,
+        12,
+        18,
+        12
+      ]
+    ],
+    [
+      6,
+      "PhaseStepMarker",
+      [
+        10,
+        7,
+        17,
+        12,
+        18,
+        12
+      ]
+    ],
+    [
+      6,
+      "ProducedSendRoot",
+      [
+        7,
+        11,
+        12,
+        8
+      ]
+    ],
+    [
+      6,
+      "ProducedSendRoot",
+      [
+        7,
+        17,
+        12,
+        8
+      ]
+    ],
+    [
+      6,
+      "ProducedPhaseRoot",
+      [
+        7,
+        11,
+        12,
+        18,
+        8
+      ]
+    ],
+    [
+      6,
+      "ProducedPhaseRoot",
+      [
+        7,
+        17,
+        12,
+        18,
+        8
+      ]
+    ],
+    [
+      6,
+      "InitialPhaseRoot",
+      [
+        7,
+        8
+      ]
+    ],
+    [
+      7,
+      "Message",
+      [
+        7,
+        12,
+        11,
+        43,
+        27
+      ]
+    ],
+    [
+      7,
+      "TrafficInput",
+      [
+        7,
+        12,
+        11,
+        8,
+        43
+      ]
+    ],
+    [
+      7,
+      "CounterState",
+      [
+        7,
+        11,
+        12,
+        44
+      ]
+    ],
+    [
+      7,
+      "ProducedSendRoot",
+      [
+        7,
+        11,
+        12,
+        8
+      ]
+    ]
+  ]
+}

@@ -1,0 +1,42 @@
+\paragraph{Finite numerical instances.}
+The native HMAC input languages admit an explicit finite specialization
+of the continuation bound. Appendix~\ref{app:concrete-bounds} proves this
+specialization from the hidden-input replacement theorem and supplies an
+explicit quantum collision constant. Thus these instances use no unknown
+constant from the asymptotic NMAC bound.
+
+For the complete resources specified there, suppose that each ordinary
+ML-KEM component advantage, the single-user ML-DSA forgery probability,
+and the ordered one-key AEAD confidentiality and integrity terms are at
+most $2^{-64}$. Suppose separately that shared-key and message-recovery
+failure probabilities are at most $2^{-128}$. These are nonzero
+computational and correctness inputs. Table~\ref{tab:main-concrete-bounds}
+gives their end-to-end consequences for three finite horizons. The common
+$Q$ covers each complete comparison, including its preparation, failed
+attempts, real suffix and terminal test; each record family permits
+$d_i\le81$. The appendix gives the remaining signing, traffic and
+component-call budgets and the dependence on different primitive inputs.
+
+\begin{table}[htbp]
+\caption{Conditional live-core selected-message instances. The displayed
+coordinates summarize the complete budget profiles in
+Appendix~\ref{app:concrete-bounds}; all probability bounds are rounded upward.}
+\label{tab:main-concrete-bounds}
+\centering\small
+\begin{tabular}{@{}lrrrrcc@{}}
+\toprule
+Profile & $|J|$ & $M^{\rm seal}$ & $L$ & $Q$ & Confidentiality & Integrity\\
+\midrule
+A & $1$ & $2^8$ & $2^{12}$ & $2^{24}$ & $2^{-58}$ & $2^{-58}$\\
+B & $2^8$ & $2^{12}$ & $2^{20}$ & $2^{32}$ & $2^{-38}$ & $2^{-38}$\\
+C & $2^{16}$ & $2^{16}$ & $2^{24}$ & $2^{40}$ & $2^{-18}$ & $2^{-18}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The seal and candidate counts amplify the 192-bit record replacement
+term, which is the largest oracle cost at these horizons. Exact-rational
+evaluation and an independent decimal calculation reproduce all terms.
+The numerical implications establish what follows from the stated
+primitive caps; they are not estimates of the implemented primitives'
+security or a bit-security claim derived from their NIST categories.

@@ -1,0 +1,28 @@
+{
+  "scope": "finite native selected-message bounds",
+  "files": {
+    "paper/continuity/artifacts/concrete-bounds/README.md": "0ff9adc3681145a5308ac8d366f165211c56cb2b6fadcd6c47db42f923ce6786",
+    "paper/continuity/artifacts/concrete-bounds/check_bounds.py": "58e4e1ed5a0b77e43fb5ea41c50776de4daf68ca68e34948c527b0fcd864e60d",
+    "paper/continuity/artifacts/concrete-bounds/checks.json": "2e8eac41c1dc748ca9eb7edcdf2d747285b033f9bb8989f863abb7e3f93173cf",
+    "paper/continuity/artifacts/concrete-bounds/concrete_bounds.py": "156ed3c05eb613ac2991428b5e8bf54c04b823ee92532716d489a0e58afee41e",
+    "paper/continuity/artifacts/concrete-bounds/independent-review.json": "38c3ebf3a4765197d2f6225416cd7acdf2e1d6bec3cd50c3316dc93c48a120f1",
+    "paper/continuity/artifacts/concrete-bounds/independent-review.md": "7a18fcbdddbc544f9d71dd5b6baa5f0849e720240bc3aacd2bdfa0112a566204",
+    "paper/continuity/artifacts/concrete-bounds/layout-check.json": "7460a66cac2e5b7e3403e7f408d94b357c66d8b7aec6d1d916ca10744cefe4d1",
+    "paper/continuity/artifacts/concrete-bounds/main-summary.tex": "9b72274672ca858cc2f49974824bbedb83dd2ba3ed37cd43beb2b3242d9e1587",
+    "paper/continuity/artifacts/concrete-bounds/numerical-table.tex": "1b0a89a9b8f0ff8fce97d740f33148b73ce67a05125beec0ee6d3a7215be0fca",
+    "paper/continuity/artifacts/concrete-bounds/prefix-free-check.json": "e84b4016d2c5a7b6d4ce725b4a1a00e1c62de42bcba8dda11693582be5207564",
+    "paper/continuity/artifacts/concrete-bounds/primary-sources.json": "17b7a928b27070022b657a1545c50683156675451f6e567793f2edac5f7ad8c6",
+    "paper/continuity/artifacts/concrete-bounds/profile_A.json": "ea9e097cabeb6c273e863b87d99c69a89d177f0f8d6ad3fe07393927cec49bbe",
+    "paper/continuity/artifacts/concrete-bounds/profile_B.json": "9b1eeaceb8c228d11e8162e6e7b762d746185d96e3872eeb8eceed81d03597cb",
+    "paper/continuity/artifacts/concrete-bounds/profile_C.json": "3efe80b611dc2353858536d65f78e5f4ed84f391ca27eb3ea7b9076f76c0f7de",
+    "paper/continuity/artifacts/concrete-bounds/proof.md": "1d8c97ac0b864146445a9a9e73954b306ccb22276ede599d8c9e8b024287d9f4",
+    "paper/continuity/artifacts/concrete-bounds/references-additions.bib": "3189da02abdc38f7be66b284ab10eccb1779cfe78dd9c3190bbc0656183cb952",
+    "paper/continuity/artifacts/concrete-bounds/results.csv": "9e443d46ff7537a0482d0af5dd3ca5de90d904b7b6d5d5cfce5e616bbb374e62",
+    "paper/continuity/artifacts/concrete-bounds/results.json": "d633ea91a6020b85ef0d5ffd1c0bce8ea685813503dc11827ee2bd0d262f54fa",
+    "paper/continuity/concrete-bounds.tex": "06067b037065ac27b16ff54700ace49af7ac92956a857c65582ac3c8db0a2aae"
+  },
+  "verification_commands": [
+    "python3 paper/continuity/artifacts/concrete-bounds/concrete_bounds.py",
+    "python3 paper/continuity/artifacts/concrete-bounds/check_bounds.py"
+  ]
+}

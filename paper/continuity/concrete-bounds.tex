@@ -1,0 +1,295 @@
+\section{Finite-query instances of the native message bound}
+\label{app:concrete-bounds}
+
+The native derivations use short, structured HMAC messages. Their padded
+inputs form prefix-free languages under each protected row key. We use
+this property to give a finite compression-QROM bound with explicit
+constants for the calls in Theorem~\ref{thm:native-online-message}.
+The resulting numerical instances count the whole reductions and retain
+the ordinary computational advantages as named inputs. They do not assign
+a bit-security value to ML-KEM, ML-DSA or ChaCha20 from a parameter-set name.
+
+\subsection{An explicit bound for the actual private calls}
+
+Recall that private row and column calls are classical, while public
+compression queries may be quantum. For a hidden-input parameter $n$, put
+\begin{align}
+ \mathcal F_n(C,q)
+  &=\min\{1,C\Phi_n(C,q+C)\},
+  \label{eq:finite-f1}\\
+ \mathcal N_n(T,q,k)
+  &=\min\bigl\{1,2\Phi_n(T,q+kT)
+       +(k-1)\mathcal F_n(T,q+kT)+kT^2 2^{-n}\bigr\}.
+  \label{eq:finite-prefixfree-nmac}
+\end{align}
+These expressions apply to every finite nonnegative call budget, with
+$k\ge1$. Their constants come from the displayed $\Phi_n$ bound and the
+classical private-table comparison below.
+
+\begin{lemma}[Finite bounds for classical private compression interfaces]
+\label{lem:finite-private-compression}
+Let $h$ be the same public compression oracle throughout the experiment.
+All budgets include preparation, the complete continuation and the
+terminal test.
+For an independent private random function $f$, the function
+$F_1(u,v)=h(v,f(u))$, with at most $C$ classical calls and $q$ ordinary
+public queries, has distinguishing advantage at most
+$\mathcal F_n(C,q)$ from an independent private random function on
+the complete pair $(u,v)$. The domain of $u$ may consist of arbitrary
+fixed public prefix encodings.
+
+For independent uniform $n$-bit inner and outer NMAC keys, suppose that
+the allowed padded messages form a fixed prefix-free language of nonempty
+block strings of length at most $k$ blocks. Suppose also that the outer
+digest encoding is injective and occupies one compression block.
+With at most $T$ classical NMAC calls and $q$ ordinary public queries,
+the distinguishing advantage from an independent private random function
+is at most $\mathcal N_n(T,q,k)$.
+\end{lemma}
+\begin{proof}
+For $F_1$, order distinct $u$ values by their first private use. Replace
+one family at a time, leaving earlier families as independent tables and
+sampling the other families locally. Install a presampled hidden uniform
+$x$ as $f(u)$ at the selected family's first allocation. Its family is
+$v\mapsto h(v,x)$: distinct effective $v$ values have distinct encodings
+for every $x$, and each encoded point has probability $2^{-n}$.
+There are at most $C$ private calls. All other real families together add
+at most $C$ ordinary compression calls to the complete budget $q$.
+The hidden-input theorem~\cite[Theorem~2]{dfh2022} charges
+$\Phi_n(C,q+C)$ for this comparison. There are at most $C$ families,
+which gives~\eqref{eq:finite-f1}. The creation choice uses no bytes of
+the as-yet-unused challenge sample. Numerical coincidences between family
+values are represented through the common $h$, without an equality test.
+
+We next record a private-table comparison. Let $W$ be a private random
+function, accessed classically at most $T$ times. Some arguments are
+independent uniform labels $x_s$, indexed by terminal handles $s$, and
+each label has only the use $W(x_s)$. Replace those replies by an
+independent private table $G(s)$. In the ideal experiment every remaining
+computation is independent of these unused labels. Couple the real table
+by assigning $W(x_s)=G(s)$ when $s$ is first used. A discrepancy requires
+two terminal labels to coincide, or another classical $W$ argument to
+equal a terminal label. At most $T^2$ ordered pairs are relevant, each
+with probability at most $2^{-n}$. This includes arguments evaluated
+before the terminal handle appears. Until the first equality, both
+executions return the same values. The comparison therefore costs at
+most $T^2 2^{-n}$, even when the other arguments are chosen using quantum
+computation with a public oracle independent of the terminal labels.
+
+For NMAC, first replace its outer call
+$z\mapsto h(B(z),D)$ by such a private $W(z)$, where $D$ is the hidden
+outer key and $B$ is its injective one-block encoding. At most $kT$ real
+inner compression calls accompany the $q$ ordinary queries, giving
+$\Phi_n(T,q+kT)$. Next replace the first inner compression
+$b_1\mapsto h(b_1,A)$ by a private random function $f_1(b_1)$.
+Its remaining real suffix also fits within $q+kT$, giving the second
+$\Phi_n$ term. The returned inner states let each reduction compute its
+complete continuation.
+
+Proceed by block depth. At depth $i$, the current state is $f_i(p)$ for
+the complete $i$-block prefix $p$. Prefix-freeness partitions its domain
+into two disjoint predetermined sets: complete messages and prefixes
+that can be extended. The corresponding restrictions of $f_i$ are
+independent. For a terminal $p$, the label $f_i(p)$ has only the use
+$W(f_i(p))$, so the preceding private-table comparison makes its reply
+independent at cost at most $T^2 2^{-n}$. That label can then be omitted.
+For a continuing $p$ and next block $v$, the next state is exactly
+$h(v,f_i(p))$. The first part of the lemma replaces it by an independent
+$f_{i+1}(p,v)$. There are at most $T$ such calls, and all other real suffix
+work is bounded by $kT$, so the cost is
+$\mathcal F_n(T,q+kT)$.
+
+There are $k$ terminal-table comparisons and $k-1$ depth changes.
+At the end, the independent terminal tables together form a private
+random function on the complete padded language. Injective padding
+identifies it with a private random function on the messages. Summing
+gives~\eqref{eq:finite-prefixfree-nmac}. All other real rows and columns
+remain computations through the common $h$ and are included in $q$.
+\end{proof}
+
+\paragraph{The native languages.}
+The root row's successor contributions have 32 bytes and one inner
+block. The root-initialization Expand message has 98 bytes and two inner
+blocks. A chain row has 57- and 89-byte messages, both padded to two
+blocks. Thus those rows have $k=1,2,2$, respectively.
+
+The combined confirmation/traffic language needs a further check because
+its lengths differ. Its confirmation messages have lengths $59,61,63$
+and two inner blocks; the first traffic message has length $156$ and
+three blocks; later traffic messages have length $188$ and four blocks.
+Use zero-based byte positions and the fixed domain
+\[
+ D=\texttt{Q-PERIAPT-CONTINUITY-REKEY-CANDIDATE/v1/}.
+\]
+Here $|D|=40$, $D[0]=\texttt{Q}$ and $D[32]=\texttt{D}$.
+A confirmation and a first traffic message differ at byte $40$, where
+their labels start with \texttt{r} or \texttt{f}, and \texttt{e}, respectively.
+A confirmation or first traffic message starts with $D$, whereas a later
+traffic message starts with a 32-byte previous block followed by $D$.
+They therefore differ at byte $32$, independently of that previous block
+and all traffic metadata. Equal padded lengths admit no strict prefix.
+These fixed-byte differences exclude every cross-length prefix pair.
+In particular, the union of the confirmation and traffic roles is covered
+when zero salt and session salt belong to the same PRK class.
+
+Since the consumed-key-pad offset is included in the length encoding,
+the manuscript's row count is $\ell=k+1$. Consequently every NMAC call
+used in the native initialization and continuation costs can use
+\[
+ E_{\rm NMAC}(T,q,\ell)\le\mathcal N_{256}(T,q,\ell-1),
+ \qquad E_{F_1}(C,q)\le\mathcal F_{256}(C,q).
+\]
+This is a specialization to those actual interfaces. The general
+multiple-message NMAC bound in Appendix~\ref{app:primitive-inputs} still
+applies to other input languages. The live-core record term used here
+contains the image/intent replacements and seal-collision allowance;
+it does not use the separate report-row composition.
+
+\paragraph{An explicit collision term.}
+Theorem~5.29 in the full author version of Chung et al.~\cite{cfhl2021}
+gives, for a $q$-query algorithm and a random-oracle range of size $N$,
+\[
+ p_{\rm coll}\le
+ \left(2e(q+1)\sqrt{10(q+1)/N}+\sqrt{2/N}\right)^2.
+\]
+For $N=2^{256}$ this permits
+\begin{equation}
+ \chi_H(q)\le\min\{1,512(q+1)^3 2^{-256}\}.
+ \label{eq:finite-sha3-collision}
+\end{equation}
+Indeed, $q+1\ge1$, $e<3$, $\sqrt{10}<13/4$ and $\sqrt2<3/2$ bound the
+coefficient by $441<512$. The budget still includes the complete finder,
+its honest evaluations and witness extraction. Thus no unknown
+asymptotic constant remains in these native ideal-oracle costs.
+
+\subsection{Finite lifetime and query profiles}
+
+Table~\ref{tab:concrete-query-budgets} gives three horizons for the
+live-core selected-message experiment. A common $Q$ bounds every
+complete $Q_{H,j}$, record comparison $Q_{j,i}$, compression budget
+$q_R,q_0,q_1,q_{s,i},q_{M,i}$, initialization budget $B$, and the two
+remaining shared-XOF budgets. These are whole-experiment caps,
+including preparation, failed attempts, other real rows, the real suffix
+and the terminal test. They are fixed before interaction. The table
+specifies possible bounded workloads, rather than measured deployment
+limits or a claim that the current API enforces those limits.
+
+\begin{table}[htbp]
+\caption{Complete-query horizons for the live-core numerical instances.
+Every record family permits at most $16$ original intent prefixes,
+so $d_i\le1+5\cdot16=81$.}
+\label{tab:concrete-query-budgets}
+\centering\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Budget & A & B & C\\
+\midrule
+Original candidate pairs $|J|$ & $1$ & $2^8$ & $2^{16}$\\
+Signing-owner families $U$ & $2$ & $2^8$ & $2^{12}$\\
+Fresh seals $M^{\rm seal}$ per comparison & $2^8$ & $2^{12}$ & $2^{16}$\\
+ContextBound private queries $d$ & $2^4$ & $2^8$ & $2^{12}$\\
+Traffic entries $M$ & $2^5$ & $2^8$ & $2^{12}$\\
+Successor contributions $t_+$ & $2^5$ & $2^8$ & $2^{12}$\\
+Selectable chain steps $L$ & $2^{12}$ & $2^{20}$ & $2^{24}$\\
+Complete ordinary query cap $Q$ & $2^{24}$ & $2^{32}$ & $2^{40}$\\
+Executed target signing pairs $q$ & $2^{12}$ & $2^{16}$ & $2^{20}$\\
+Prechallenge decapsulations $q^-$ & $2^{12}$ & $2^{16}$ & $2^{20}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The primitive resource envelope allows at most $2^{20}$ total ordinary
+KEM decapsulation requests, the displayed target signing-query cap,
+and $2^{20}$ ordered AEAD decryption requests with at most one encryption.
+Application plaintexts have at most $2^{14}$ bytes and associated data
+at most $2^{12}$ bytes; decryption inputs obey the same length caps.
+The complete reductions have at most $2Q$ queries to each relevant
+public oracle and $2^{64}$ elementary operations in a fixed machine
+model. The factor $2Q$ covers the additive compression work inside
+Lemma~\ref{lem:finite-private-compression}. The checked headroom includes
+$14L$ compression calls for one full native chain and
+$Q+\max\{5(3+4M),6+2t_+,8\}$ for the displayed reductions.
+Any additional computation must fit the same complete caps.
+
+\paragraph{Ordinary primitive inputs.}
+Let $\kappa_K$ bound each of the three ordinary ML-KEM component tests,
+$\kappa_S$ the single-user ML-DSA EUF experiment, and
+$\kappa_C,\kappa_I$ the ordered one-key AEAD guessing advantage and
+integrity probability. Let $\delta$ and $\nu$ bound the separate
+shared-key and message-recovery correctness events. The evaluated
+instances use the explicit, nonzero conditions
+\begin{equation}
+ \kappa_K,\kappa_S,\kappa_C,\kappa_I\le2^{-64},
+ \qquad \delta,\nu\le2^{-128},
+ \label{eq:concrete-primitive-inputs}
+\end{equation}
+at the complete resources just specified. These are declared inputs to
+the numerical implication. The calculations establish their consequences;
+they do not establish these advantage caps for the ordinary implemented
+primitives.
+
+The dependence on other proposed primitive caps is explicit. Write
+$K_C,K_I$ for the corresponding computed oracle costs, including record,
+ContextBound, initialization, prefix, prechallenge-hit, signature-bridge
+and collision terms, with the original confidentiality half-factor on
+attribution. Direct substitution in
+Theorem~\ref{thm:native-online-message} gives
+\begin{align}
+ \operatorname{Adv}_{\rm msg}^{\rm chain}
+ &\le\min\left\{\tfrac12,
+ K_C+\tfrac U2\kappa_S+
+ |J|(\kappa_K+\kappa_C+\delta+\nu)\right\},
+ \label{eq:concrete-conf-envelope}\\
+ \Pr[E\wedge\mathsf{Bad}_{\rm msg}^{\rm chain}]
+ &\le\min\left\{1,
+ K_I+U\kappa_S+
+ |J|(\kappa_K+\kappa_I+\delta+\nu)\right\}.
+ \label{eq:concrete-int-envelope}
+\end{align}
+The executable evaluation also retains every internal cap from the
+original theorem. The two expressions above expose the sensitivity to
+the ordinary primitive inputs without requiring them to have equal values.
+
+\begin{table}[htbp]
+\caption{Live-core selected-message numerical implications under
+Table~\ref{tab:concrete-query-budgets} and
+\eqref{eq:concrete-primitive-inputs}. Every displayed power of two is
+rounded upward. $K_I$ is the explicit oracle envelope before the
+ordinary primitive and correctness inputs.}
+\label{tab:concrete-native-results}
+\centering\small
+\input{artifacts/concrete-bounds/numerical-table.tex}
+\end{table}
+
+Before rounding to powers of two, the confidentiality and integrity
+bounds are at most $2.929\cdot10^{-18}$ and $2.983\cdot10^{-18}$ for A,
+$2.895\cdot10^{-12}$ for both in B, and $3.035\cdot10^{-6}$ for both in C.
+The computed envelopes identify the per-seal 192-bit hidden-input term,
+multiplied by the seal and candidate counts, as the largest oracle cost
+at all three horizons. This explains why increasing those lifetime
+counts changes the displayed bounds even when the primitive inputs
+are held fixed.
+
+The same evaluator checks the useful query range. Keep each horizon's
+counts fixed, replace its common $Q$ by powers of two, and impose the
+same advantage caps at each resulting complete resource envelope.
+Both bounds remain at most $2^{-32}$ through $Q=2^{50}$ in A and
+$Q=2^{38}$ in B. In C the chain headroom already requires
+$Q\ge2^{28}$; no tested feasible power-of-two query cap gives
+$2^{-32}$ under that horizon's seal and candidate counts. C still has
+nontrivial confidentiality through $Q=2^{57}$ and nontrivial integrity
+through $Q=2^{58}$; the next powers reach the respective trivial caps.
+A and B remain nontrivial through the largest tested $Q=2^{62}$.
+These are limits of the displayed certificate for those declared inputs.
+
+\paragraph{Reproduction.}
+The supplement's \texttt{concrete-bounds} directory contains the
+calculation, full per-term results, the three input profiles and the
+prefix-language check. Arithmetic uses exact rationals and rounds each
+square root upward to a grid of $2^{-384}$. An independent 160-digit
+decimal calculation verifies the full substitutions. The source-derived
+language check uses wildcard templates for every traffic field and
+previous output; fixed-byte witnesses exclude all 15 cross-length
+pairs. Its negative control confirms that unrestricted SHA-256 padding
+is not prefix-free. These checks validate the arithmetic and the native
+encoding property used in the proof.
