@@ -258,13 +258,11 @@ fn execute(same_account: bool) -> Result<()> {
     let mut operations = Vec::with_capacity(records.len());
     let mut challenges = std::collections::BTreeSet::new();
     for record in records.iter() {
-        let request = record.request();
-        let reply = record.reply();
+        let request: &[u8; 3674] = record.request().try_into()?;
+        let reply: &[u8; 3659] = record.reply().try_into()?;
         // The native TLS owner has authenticated both the peer and the signed frame.
         // Keep the observed operation paired with its actual successful disposition.
-        if request.len() != 3674
-            || reply.len() != 3659
-            || &request[4..12] != b"QPANRQ01"
+        if &request[4..12] != b"QPANRQ01"
             || &reply[4..12] != b"QPANRS01"
             || request[12..140] != reply[12..140]
             || !matches!((request[204], reply[204]), (1, 1) | (2, 2))
