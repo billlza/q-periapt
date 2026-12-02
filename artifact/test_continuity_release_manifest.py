@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
 import continuity_contract
@@ -14,11 +15,34 @@ import continuity_release_manifest as manifest
 
 
 class AdoptedSpecificationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        root=Path(__file__).resolve().parent.parent
+        cls.archive_dir = tempfile.TemporaryDirectory()
+        legacy=Path(cls.archive_dir.name).resolve()
+        fixture=root / "artifact/fixtures/continuity-0.2.0-contract-inputs.zip"
+        if hashlib.sha256(fixture.read_bytes()).hexdigest() != "2411bac1d03eb5472517836ff512745c56c6dbd456d122f237d6ffc2f15771fa":
+            raise ValueError("frozen 0.2.0 inputs differ from the verified release")
+        with zipfile.ZipFile(fixture) as archive:
+            for name in archive.namelist():
+                target=legacy / manifest.relative_path(name)
+                target.parent.mkdir(parents=True,exist_ok=True)
+                target.write_bytes(archive.read(name))
+        cls.cases=((legacy,"0_2","0.2.0"),(root,"0_2_1","0.2.1"))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.archive_dir.cleanup()
+
     def test_actual_frozen_graph_accepts_complete_release_identity_inputs(self):
+        for root, suffix, version in self.cases:
+            with self.subTest(version=version):
+                self.check_release_graph(root,suffix,version)
+
+    def check_release_graph(self, source_root, suffix, version):
         """Real frozen metadata with explicitly synthetic, non-qualifying payloads."""
-        source_root = Path(__file__).resolve().parent.parent
-        graph = json.loads((source_root / "docs/continuity/PACKAGE_GRAPH_0_2.json").read_bytes())
-        lock_path = "docs/continuity/SPEC_LOCK_0_2.json"
+        graph = json.loads((source_root / f"docs/continuity/PACKAGE_GRAPH_{suffix}.json").read_bytes())
+        lock_path = f"docs/continuity/SPEC_LOCK_{suffix}.json"
         lock = json.loads((source_root / lock_path).read_bytes())
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary).resolve()
@@ -56,21 +80,25 @@ class AdoptedSpecificationTests(unittest.TestCase):
                         "artifacts": row["artifacts"]})
             selected = document("MANIFEST.json", {
                 "schema_version": 1, "kind": manifest.MANIFEST_KIND, "stage": "release",
-                "product_version": "0.2.0", "source": source,
+                "product_version": version, "source": source,
                 "spec_lock": write(lock_path, (source_root / lock_path).read_bytes()),
                 "packages": graph["packages"], "interfaces": graph["interfaces"],
                 "release_claim_eligible": False, "publication_performed": False})
             result = manifest.verify_manifest(root, selected["path"], expected_sha256=selected["sha256"],
-                                              source_commit=source["commit"], source_tree=source["tree"], stage="release")
+                                              source_commit=source["commit"], source_tree=source["tree"], stage="release", version=version)
             self.assertEqual(result["packages"], 21)
             self.assertEqual(result["exports"], {"sdk_c": 51, "continuity_c": 158})
             self.assertFalse(result["release_claim_eligible"])
 
     def test_locked_current_sources_interfaces_and_compiled_values_agree(self):
-        root = Path(__file__).resolve().parent.parent
-        lock = json.loads((root / "docs/continuity/SPEC_LOCK_0_2.json").read_bytes())
-        graph = json.loads((root / "docs/continuity/PACKAGE_GRAPH_0_2.json").read_bytes())
-        self.assertEqual((lock["schema_version"], lock["stage"], lock["product_version"]), (2, "release", "0.2.0"))
+        for root, suffix, version in self.cases:
+            with self.subTest(version=version):
+                self.check_interfaces(root,suffix,version)
+
+    def check_interfaces(self,root,suffix,version):
+        lock = json.loads((root / f"docs/continuity/SPEC_LOCK_{suffix}.json").read_bytes())
+        graph = json.loads((root / f"docs/continuity/PACKAGE_GRAPH_{suffix}.json").read_bytes())
+        self.assertEqual((lock["schema_version"], lock["stage"], lock["product_version"]), (2, "release", version))
         self.assertIs(lock["frozen_product_contract"], True)
         inputs = manifest.Inputs(root)
         for reference in [*lock["normative_files"].values(), *lock["supporting_files"]]:
@@ -78,7 +106,7 @@ class AdoptedSpecificationTests(unittest.TestCase):
         reviewed = inputs.json(lock["normative_files"]["budgets"])
         compiled = inputs.json(lock["compiled_descriptor"])
         continuity_contract.compare(reviewed, compiled, stage="release")
-        self.assertEqual(manifest._interfaces(graph["interfaces"], inputs, frozen=True),
+        self.assertEqual(manifest._interfaces(graph["interfaces"], inputs, frozen=True, version=version),
                          {"sdk_c": 51, "continuity_c": 158})
         self.assertEqual(manifest.canonical_digest(graph["interfaces"]), lock["interfaces_sha256"])
         packages = graph["packages"]
@@ -167,26 +195,29 @@ class ContinuityReleaseManifestTests(unittest.TestCase):
         arguments.update(overrides)
         return manifest.verify_manifest(self.root, "MANIFEST.json", **arguments)
 
-    def release_fixture(self):
+    def release_fixture(self, version=manifest.HISTORICAL_VERSION):
         """Construct a complete synthetic identity graph, never product proof."""
+        self.document["product_version"] = self.lock["product_version"] = version
+        self.sdk_abi["package"]["semver"] = version
+        self.interfaces["sdk_c"].update(package_version=version, contract=self.json_file("abi/sdk.json", self.sdk_abi))
         self.document["stage"] = self.lock["stage"] = "release"
         self.lock["frozen_product_contract"] = True
         self.budgets["frozen_product_contract"] = True
         self.lock["normative_files"]["budgets"] = self.json_file("spec/budgets.json", self.budgets)
         self.lock["compiled_descriptor"] = self.json_file("compiled/descriptor.json", self.budgets)
-        self.owner_abi.update(package_version="0.2.0", frozen_product_contract=True)
-        self.interfaces["continuity_c"].update(package_version="0.2.0", contract=self.json_file("abi/owner.json", self.owner_abi))
-        packages = [self.cargo(name, "sdk", name, "0.2.0") for name in manifest.COHORT]
+        self.owner_abi.update(package_version=version, frozen_product_contract=True)
+        self.interfaces["continuity_c"].update(package_version=version, contract=self.json_file("abi/owner.json", self.owner_abi))
+        packages = [self.cargo(name, "sdk", name, version) for name in manifest.COHORT]
         sdk = next(row for row in packages if row["name"] == "q-periapt-sdk")
-        engine = self.cargo("engine", "engine", "q-periapt-continuity", "0.2.0", dependencies=[sdk])
+        engine = self.cargo("engine", "engine", "q-periapt-continuity", version, dependencies=[sdk])
         packages.append(engine)
         for role in ("native", "swift", "kotlin", "android", "browser", "service"):
-            row = {"id": role, "role": role, "name": "q-periapt-" + role, "version": "0.2.0",
+            row = {"id": role, "role": role, "name": "q-periapt-" + role, "version": version,
                    "format": "npm" if role == "browser" else "distribution", "metadata": None,
                    "workspace": None, "dependencies": ["engine"], "interfaces": ["continuity_c"] if role == "native" else [],
                    "artifacts": [], "assessments": []}
             if role == "browser":
-                bridge = self.cargo("browser-bridge", "browser", "q-periapt-sdk-wasm", "0.2.0", dependencies=[engine])
+                bridge = self.cargo("browser-bridge", "browser", "q-periapt-sdk-wasm", version, dependencies=[engine])
                 packages.append(bridge)
                 row["name"] = bridge["name"]
                 row["dependencies"] = [bridge["id"]]

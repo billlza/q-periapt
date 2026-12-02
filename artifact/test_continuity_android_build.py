@@ -206,7 +206,7 @@ class BuildTests(unittest.TestCase):
         def package_candidate(cargo, producer, producer_build, sdk_output, cohort, packages, logs, run, env):
             run(["git", "ls-files", build.ENGINE], "candidate-sources")
             data = b"synthetic source archive"
-            name = package_name = "q-periapt-continuity-0.2.0.crate"
+            name = package_name = "q-periapt-continuity-0.2.1.crate"
             build.write_file(logs / name, data)
             return {"file": package_name, "sha256": distribution.sha(data), "bytes": len(data)}, {
                 "Cargo.toml.orig": sources[build.ENGINE + "/Cargo.toml"], "src/lib.rs": b"current engine"}

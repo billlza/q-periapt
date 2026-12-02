@@ -242,7 +242,7 @@ def fixture_snapshot(
         "latest_tag": (
             plan.apple.tag
             if apple_public
-            else ("v0.1.5" if isinstance(plan, publication.SdkPublicationPlan)
+            else ("v0.2.0" if isinstance(plan, publication.SdkPublicationPlan)
                   else apple_contract.APPLE_V0_1_4_IDENTITY["release_tag"])
         ),
         "releases": [

@@ -469,7 +469,11 @@ class CPackageManifestTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("bytes.push(b'\\n');", cli)
-        self.assertIn("std::fs::write(p, bytes)", cli)
+        self.assertIn("report_file::write(p, &bytes)", cli)
+        writer = (self.repository / "crates/q-periapt-cli/src/report_file.rs").read_text()
+        self.assertIn("fill(pending.as_file_mut())?", writer)
+        self.assertIn("pending.as_file().sync_all()?", writer)
+        self.assertIn("pending.persist(&target)", writer)
         self.assertIn("stdout.write_all(&bytes)", cli)
 
         c_package = (self.repository / "artifact/c-package.sh").read_text(

@@ -278,6 +278,7 @@ class PublicationRelease(enum.Enum):
 
     ABI2_V0_1_5 = "0.1.5"
     SDK_V0_2_0 = "0.2.0"
+    SDK_V0_2_1 = "0.2.1"
 
     @property
     def state_leaf(self) -> str:

@@ -74,10 +74,10 @@ class SdkUploaderTests(unittest.TestCase):
 
     def test_twelve_crates_load_in_real_generated_uploader(self):
         self.report = write_candidate(self.root, {
-            "q-periapt-sdk": '[dependencies]\nq-periapt-core = "=0.2.0"\n',
-            "q-periapt-host-store": '[dependencies]\nq-periapt-sdk = "=0.2.0"\n',
-            "q-periapt-rustls": '[dependencies]\nq-periapt-sdk = "=0.2.0"\n',
-            "q-periapt-ffi": '[dependencies]\nq-periapt-host-store = "=0.2.0"\nq-periapt-rustls = "=0.2.0"\n',
+            "q-periapt-sdk": '[dependencies]\nq-periapt-core = "=0.2.1"\n',
+            "q-periapt-host-store": '[dependencies]\nq-periapt-sdk = "=0.2.1"\n',
+            "q-periapt-rustls": '[dependencies]\nq-periapt-sdk = "=0.2.1"\n',
+            "q-periapt-ffi": '[dependencies]\nq-periapt-host-store = "=0.2.1"\nq-periapt-rustls = "=0.2.1"\n',
         })
         summary = self.prepare()
         loader = SourceFileLoader("sdk_uploader_under_test", str(self.output))
@@ -89,7 +89,7 @@ class SdkUploaderTests(unittest.TestCase):
             sys.modules.pop(loader.name, None)
         self.assertEqual(summary["crates"], 12)
         self.assertEqual(summary["dependency_count"], 5)
-        self.assertEqual(module.PRODUCT_VERSION, "0.2.0")
+        self.assertEqual(module.PRODUCT_VERSION, "0.2.1")
         self.assertEqual(module.FIXED_HANDOFF_MANIFEST_SHA256, hashlib.sha256(self.manifest.read_bytes()).hexdigest())
         self.assertEqual(set(module.COHORT_CONTRACTS), set(sdk.COHORT))
         for name, contract in module.COHORT_CONTRACTS.items():
@@ -120,7 +120,7 @@ class SdkUploaderTests(unittest.TestCase):
         for key, value in (("git_dirty", True), ("diagnostic_only", True), ("sources_unchanged", False),
                            ("cargo_home_isolated", False), ("publication_performed", True),
                            ("release_claim_eligible", True), ("native_abi_major", 3),
-                           ("schema_version", True), ("version", "0.2.0-alpha.1"),
+                           ("schema_version", True), ("version", "0.2.1-alpha.1"),
                            ("profile", "sdk-alpha1"), ("base_commit", "not-a-commit")):
             self.report = copy.deepcopy(original)
             self.report[key] = value
@@ -143,19 +143,19 @@ class SdkUploaderTests(unittest.TestCase):
     def test_dependency_pins_and_production_order_are_enforced(self):
         for table in ("dependencies", "build-dependencies", 'target.\'cfg(unix)\'.dependencies'):
             self.report = write_candidate(self.root, {"q-periapt-core":
-                f'[{table}]\nq-periapt-sdk = {{ version = "=0.2.0", optional = true }}\n'
+                f'[{table}]\nq-periapt-sdk = {{ version = "=0.2.1", optional = true }}\n'
                 '[features]\nextra = ["dep:q-periapt-sdk"]\n'})
             with self.subTest(table=table), self.assertRaisesRegex(build.UploaderBuildError, "not earlier"):
                 self.prepare()
-        for dependency, version in (("q-periapt-core", "^0.2.0"), ("q-periapt-core", "=0.1.5"),
-                                    ("q-periapt-policy-agent", "=0.2.0")):
+        for dependency, version in (("q-periapt-core", "^0.2.1"), ("q-periapt-core", "=0.1.5"),
+                                    ("q-periapt-policy-agent", "=0.2.1")):
             self.report = write_candidate(self.root, {"q-periapt-sdk":
                 f'[dev-dependencies]\n{dependency} = "{version}"\n'})
             with self.subTest(dependency=dependency, version=version), self.assertRaisesRegex(build.UploaderBuildError, "internal dependency"):
                 self.prepare()
 
     def test_dev_dependency_does_not_invert_publication_order(self):
-        self.report = write_candidate(self.root, {"q-periapt-core": '[dev-dependencies]\nq-periapt-sdk = "=0.2.0"\n'})
+        self.report = write_candidate(self.root, {"q-periapt-core": '[dev-dependencies]\nq-periapt-sdk = "=0.2.1"\n'})
         self.assertEqual(self.prepare()["dependency_count"], 1)
 
     def test_archive_inventory_source_and_cargo_are_bound(self):
