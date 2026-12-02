@@ -1,0 +1,30 @@
+name: Installed report access controls
+on:
+  push:
+    branches: [qualification/windows-report-access-d82c2d4a]
+permissions:
+  contents: read
+jobs:
+  metadata:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: d82c2d4a457ed33b6434f61206ccffb5dc977f37
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Check the protected staging and final access descriptor
+        shell: pwsh
+        run: |
+          if ((git rev-parse HEAD) -cne 'd82c2d4a457ed33b6434f61206ccffb5dc977f37') { throw 'Source differs' }
+          $output = & cargo +1.98.1 test --locked -p q-periapt-cli --bin qperiapt report_file::access_tests::staged_replacement_has_private_access_before_receiving_report_bytes -- --exact --nocapture 2>&1
+          $result = $LASTEXITCODE
+          $output | ForEach-Object { Write-Host $_ }
+          if ($result -ne 0 -or ($output -join [Environment]::NewLine) -notmatch '1 passed; 0 failed') { throw 'The native access check did not pass' }
