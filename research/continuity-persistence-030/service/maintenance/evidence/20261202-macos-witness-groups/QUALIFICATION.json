@@ -1,0 +1,60 @@
+{
+  "core": {
+    "checked_files": {
+      "research/continuity-identity-candidate/src/anchor/store.rs": "906b764c3bf77def38677577a37d71f94db8ac07ba5d916a3ad3a864f8e7aca4",
+      "research/continuity-identity-candidate/src/anchor/store/grouped_advances.rs": "e59f590ebe462bf077043050270e2baacd357cc23f55cc9ea5b11a578290130c",
+      "research/continuity-identity-candidate/src/anchor/store/tests.rs": "f3001929384baae0838f9e74a0c8f99f52bd876ac9ba30f057121d0bd716ec77"
+    },
+    "completed": true,
+    "maintenance_source": "e092a079e9ff3732efe84f7a67fc53768cf97029",
+    "observed_commands": [
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "research/continuity-identity-candidate/Cargo.toml",
+          "--locked",
+          "--lib",
+          "ready_advances",
+          "--",
+          "--test-threads=1"
+        ],
+        "elapsed_seconds": 91.032,
+        "label": "core",
+        "returncode": 0,
+        "sha256": "bb8dde7bb03c5369d97eaee70ddf2b0196866d2d069da7455660b5549c2016c1"
+      },
+      {
+        "command": [
+          "cargo",
+          "clippy",
+          "--manifest-path",
+          "research/continuity-identity-candidate/Cargo.toml",
+          "--locked",
+          "--lib",
+          "--tests",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "elapsed_seconds": 16.09,
+        "label": "clippy",
+        "returncode": 0,
+        "sha256": "ce0fdde94768d78f170a421742e732dca8b35aae4952adf025dd2bf5420f7044"
+      }
+    ],
+    "registered_patch_sha256": "64ee362aa8024e0a54a05d54e332bb9c08ea1022ad3f56a94054718747f31640"
+  },
+  "mixed_source_recovery_sha256": "0770eaa8a5d0fd598ff0ce7ba4740eb57879a55676d46097bee528e6ce64d54f",
+  "original_sdk_report": "608b99984eea161a126f230a0e2aa7756ee790450cac2c53c4d212b644396c08",
+  "registered_inputs": {
+    "020-grouped-advances": "abd2fac0f3e012aae45a5cdb2348af7dbb2e645b219d36a6fda084023adcfead",
+    "021-grouped-advances": "aa506cbaa7421c3eb87703056a9c47873af181a0d64815801dcb00eed0eea657",
+    "021-serial-ingress": "24f8e4e76ceefc32bd49529d69c56bbccbdf8b1812a1612ac954498563612676",
+    "ingress-grouped-advances": "4a6dec90f9b4d9866cc63da76cd3a0afe46dad91949d61a71baa989890d2230d"
+  },
+  "registration": "f80550d1350af181eb6a80537f5243bc8307807f",
+  "separate_engine_report": "4eba8266ef5eee86ce3ec6547a9674123eff4adeef2aba7042f7a12925c4a8ac",
+  "source": "e092a079e9ff3732efe84f7a67fc53768cf97029"
+}

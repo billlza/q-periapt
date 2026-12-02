@@ -1,0 +1,203 @@
+{
+  "archive_sha256": "7e4316b58daf635f600ac211ff14f9cbafb79bd057a5098a3ea7252ee2799111",
+  "cases": {
+    "0.2.0-native": {
+      "application_sha256": "24f74d34294fccc2946867a58d3697f301f95a7c19699bd0066b560f6093305d",
+      "distinct_challenges": 146,
+      "exchanges": 146,
+      "phases": {
+        "bootstrap": {
+          "admitted": 64,
+          "operations": {
+            "1/1": 48,
+            "2/2": 16
+          }
+        },
+        "cleanup": {
+          "admitted": 45,
+          "operations": {
+            "1/1": 43,
+            "2/2": 2
+          }
+        },
+        "delivery": {
+          "admitted": 29,
+          "operations": {
+            "1/1": 24,
+            "2/2": 5
+          }
+        },
+        "next": {
+          "admitted": 5,
+          "operations": {
+            "1/1": 5
+          }
+        },
+        "preflight": {
+          "admitted": 3,
+          "operations": {
+            "1/1": 3
+          }
+        }
+      },
+      "recording_sha256": "eee084c3262261fed1f18bde2cb968d7ab9e9751cad6374e36e9249ae4207485"
+    },
+    "0.2.0-openssl": {
+      "application_sha256": "2d0347f8dd7c0e6843649398080f8e48c98a2ae2bd571d7e3be83caf2fb69818",
+      "distinct_challenges": 146,
+      "exchanges": 146,
+      "phases": {
+        "bootstrap": {
+          "admitted": 64,
+          "operations": {
+            "1/1": 48,
+            "2/2": 16
+          }
+        },
+        "cleanup": {
+          "admitted": 45,
+          "operations": {
+            "1/1": 43,
+            "2/2": 2
+          }
+        },
+        "delivery": {
+          "admitted": 29,
+          "operations": {
+            "1/1": 24,
+            "2/2": 5
+          }
+        },
+        "next": {
+          "admitted": 5,
+          "operations": {
+            "1/1": 5
+          }
+        },
+        "preflight": {
+          "admitted": 3,
+          "operations": {
+            "1/1": 3
+          }
+        }
+      },
+      "recording_sha256": "d631c8845a93eca9341323cab5ef199f27ae8cdc2f843745ce9a9a76af959b04"
+    },
+    "0.2.1-native": {
+      "application_sha256": "42c37fc1b20dd0492dac52de9901f212c3aad4bcd5c1e2dc86ad7ec63174ecf4",
+      "distinct_challenges": 141,
+      "exchanges": 141,
+      "phases": {
+        "bootstrap": {
+          "admitted": 64,
+          "operations": {
+            "1/1": 48,
+            "2/2": 16
+          }
+        },
+        "cleanup": {
+          "admitted": 45,
+          "operations": {
+            "1/1": 43,
+            "2/2": 2
+          }
+        },
+        "delivery": {
+          "admitted": 24,
+          "operations": {
+            "1/1": 19,
+            "2/2": 5
+          }
+        },
+        "next": {
+          "admitted": 5,
+          "operations": {
+            "1/1": 5
+          }
+        },
+        "preflight": {
+          "admitted": 3,
+          "operations": {
+            "1/1": 3
+          }
+        }
+      },
+      "recording_sha256": "53d77ad22b317dd3e8ec6478f901472a1fd62ab5f69e9e2b87182ee094292669"
+    },
+    "0.2.1-openssl": {
+      "application_sha256": "15430e1c3bd1dfed4d0cb3ddbbf0038cc281ce1d22bd8a7327b698f13e90adae",
+      "distinct_challenges": 141,
+      "exchanges": 141,
+      "phases": {
+        "bootstrap": {
+          "admitted": 64,
+          "operations": {
+            "1/1": 48,
+            "2/2": 16
+          }
+        },
+        "cleanup": {
+          "admitted": 45,
+          "operations": {
+            "1/1": 43,
+            "2/2": 2
+          }
+        },
+        "delivery": {
+          "admitted": 24,
+          "operations": {
+            "1/1": 19,
+            "2/2": 5
+          }
+        },
+        "next": {
+          "admitted": 5,
+          "operations": {
+            "1/1": 5
+          }
+        },
+        "preflight": {
+          "admitted": 3,
+          "operations": {
+            "1/1": 3
+          }
+        }
+      },
+      "recording_sha256": "899c66fce6c9e7100171737d3aa54fb94f422bb2c4667bd396ca6150bed6a9f4"
+    }
+  },
+  "first_host_observation": "Hamilton default glibc 2.28 could not load the published Linux ELF. Both real libraries ran in the same digest-pinned Ubuntu 24.04 userspace.",
+  "job": "19641951",
+  "oci": {
+    "linux_amd64_manifest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
+    "original_index_sha256": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
+    "repository": "docker.io/library/ubuntu",
+    "tag": "24.04"
+  },
+  "openssl": [
+    "OPENSSL_HEADER OpenSSL 3.5.9 29 Sep 2026",
+    "OPENSSL_RUNTIME OpenSSL 3.5.9 29 Sep 2026"
+  ],
+  "published_artifact": "q-periapt-continuity-native-0.2.0-x86_64-unknown-linux-gnu.zip",
+  "published_zip_sha256": "2c316e88772b2e0813d3c93497f0bd627cb8f7eaf95a48011ed33749fa49f1ac",
+  "released": "af4618c8065d7133adfb86e1d116577089161ff0",
+  "released_library": "5c27a67dbfd5bc080d571f12befaef17db511aa2355af3c4e14f765db66e60d3",
+  "same_caller": "36357186e1843ebc53bd0c70226205d51abdd26398f5ba4c8bf31e95be0380de",
+  "same_fixture": "d3c457af30826740df29df5808b2b0de5ceda80f18560eab3ec86c8bb787047f",
+  "same_openssl_peer": "303dcda214e07f399c858c8e3c05fb85f308ac02de077a8bb2275928976d09f2",
+  "selected_archives": {
+    "q-periapt-backends-0.2.1": "ea2d1b7c378f27c01376e2ba151c1dcfb494e1a8bba35f32be6a5cebb5612ec4",
+    "q-periapt-continuity-0.2.1": "1983dfc7cfbd070f239ff6c02aadb65837510e1742b7054092436573529732da",
+    "q-periapt-core-0.2.1": "d870b3ad192ac5540bbb67313d56e878725aa4cd988ea9e78803e93063fb66b8",
+    "q-periapt-host-store-0.2.1": "74f5409853c2156e8e17fee2d83fd9e599369b12fdbef230d9ba078c3794ccb9",
+    "q-periapt-kem-0.2.1": "b073abdb14f6e3470a706b99de1e0670c2a54cf8f84f4b26eadd916d424e0280",
+    "q-periapt-mlkem-native-sys-0.2.1": "b8cd99940b727da23b19d61ce05d027147eff954cf37d4bd54b97b720e6b651f",
+    "q-periapt-policy-0.2.1": "28fcca31720dbb26e349583cd0e541c4c129ebbe64b63bda0c7ca60c72c5e240",
+    "q-periapt-rustls-0.2.1": "60972e9c2f23a28c0cb900b1015f84b538f4c50b8f43506b5b2fadbe71a96fc7",
+    "q-periapt-sdk-0.2.1": "c75adf48145c87d223d8c343024f8bfb1eb6d1b1242d938c1e6f83df894665cb",
+    "q-periapt-sig-0.2.1": "4b8d76fa98eb9c444239a2e696c5dd846a6a0f7e426f148e1f29972b42826be1"
+  },
+  "source": "bff9257f1bc1a93044516aa1e021dade22524311",
+  "ubuntu_sif_sha256": "f3490be0726c1ba082ced2b634d1b12c1591639740dd0910dc35ebe7bd003b43",
+  "userspace": "glibc 2.39"
+}

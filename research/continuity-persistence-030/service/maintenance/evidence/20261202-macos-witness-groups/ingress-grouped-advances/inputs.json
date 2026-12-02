@@ -1,0 +1,77 @@
+{
+  "candidate": {
+    "binaries": {
+      "concurrent_service": "3db88ac8ed45ca3cef706bf1939aa58fc193adb9340164034ac4b88aa9329f68",
+      "journal_lifecycle": "2b7c1f26eefb5b790cf8878852a643fb4071788b24b0730df7fda8f2b7eae6ca"
+    },
+    "mode": "qualification",
+    "product_archives": {
+      "q-periapt-backends": "8274d6d3b39c31927ac6f0ec825607bb029a4036f3648514f4ff289e2b8560a0",
+      "q-periapt-cli": "2adee6978426da0924a7cdef5f076ce228cb3e44da8e45c3b6c75591ca8b7753",
+      "q-periapt-continuity": "1983dfc7cfbd070f239ff6c02aadb65837510e1742b7054092436573529732da",
+      "q-periapt-core": "13332a101500451d7234ac9bbec2968884d2d93442f2dfe17bd2ff0d727d9946",
+      "q-periapt-ffi": "c24f216e7de3ac4b072871d8c3d39b85f146ae425e053418298e81b1fe52337a",
+      "q-periapt-host-store": "02c77677a4e53e396101f193e16819e47e6095cc2139765cf05ab1db8acd12cc",
+      "q-periapt-kem": "0eba8b32712bee6c6a20755def8acc84636373542343305f26ebe74d38054e23",
+      "q-periapt-mlkem-native-sys": "22d966666f945138479352bfbf2ff3ed473be2bd48f301f7549b4363ad9f4e17",
+      "q-periapt-policy": "a7bc89d82f3b50e536be5169e2b1f43fe93f4e8ef883abfce787f00e433de45c",
+      "q-periapt-rustls": "e65d636df19f646583eca2da0d121312fcada1ae7b09949c6efc868cc0a6ce2f",
+      "q-periapt-sdk": "1d92c5912ea6c098494a5bfa7bc6cb07b96f09c5d4ddf953c58b2f9df0b50acc",
+      "q-periapt-sig": "ab0f962b68589da9c2e6108e0c17adb8d3af38bfa5fb8de0a25990be08c3d2d9",
+      "q-periapt-wasm": "5929d63a18e5f0430300308259c2de69a392777de8dfaf6cdd644de903a7973e"
+    },
+    "product_revision": "e092a079e9ff3732efe84f7a67fc53768cf97029",
+    "release_lock": "6ff20428f7e0be117c8d1346f7f5ff32d3fdc59c5889a1d9206e9770a300822e",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "scheduler": "70253061bc6c45f9265902f5bf441c6351f0f363872590848c992341afd7abe0",
+    "sink": "files",
+    "treatment": "grouped-advances",
+    "variant": "candidate",
+    "witness_sources": {
+      "engine": {
+        "research/continuity-identity-candidate/src/anchor/store.rs": "906b764c3bf77def38677577a37d71f94db8ac07ba5d916a3ad3a864f8e7aca4",
+        "research/continuity-identity-candidate/src/anchor/store/grouped_advances.rs": "583186bed1fcb6a87f3578707e8984b63d09ad030b09dace53756d14d9110275",
+        "research/continuity-identity-candidate/src/anchor/store/tests.rs": "471c00662d9719dab6922451f4b1b4dfc338ec1cbd1669a3a9126f23bdf27bb8"
+      },
+      "framed_witness_sha256": "fca2f5a5d0a82ed0767b1526e533ccff827f5c27638ffbfc753803e7162c3342"
+    },
+    "workload_sources": "6a38f16c585e5e1a6721fefc6498a93aafdd804ad96e7bc791afcf537b4a6165"
+  },
+  "control": {
+    "binaries": {
+      "concurrent_service": "ecad0c3785e13787fb075dea26ef99705e9c498bb27b254f8d4979930960a7cd",
+      "journal_lifecycle": "c87eb5450d0d374e9a27bedb322ad82aba5030591c6fe4e15fe6ddb0cae82a6c"
+    },
+    "mode": "qualification",
+    "product_archives": {
+      "q-periapt-backends": "8274d6d3b39c31927ac6f0ec825607bb029a4036f3648514f4ff289e2b8560a0",
+      "q-periapt-cli": "2adee6978426da0924a7cdef5f076ce228cb3e44da8e45c3b6c75591ca8b7753",
+      "q-periapt-continuity": "1983dfc7cfbd070f239ff6c02aadb65837510e1742b7054092436573529732da",
+      "q-periapt-core": "13332a101500451d7234ac9bbec2968884d2d93442f2dfe17bd2ff0d727d9946",
+      "q-periapt-ffi": "c24f216e7de3ac4b072871d8c3d39b85f146ae425e053418298e81b1fe52337a",
+      "q-periapt-host-store": "02c77677a4e53e396101f193e16819e47e6095cc2139765cf05ab1db8acd12cc",
+      "q-periapt-kem": "0eba8b32712bee6c6a20755def8acc84636373542343305f26ebe74d38054e23",
+      "q-periapt-mlkem-native-sys": "22d966666f945138479352bfbf2ff3ed473be2bd48f301f7549b4363ad9f4e17",
+      "q-periapt-policy": "a7bc89d82f3b50e536be5169e2b1f43fe93f4e8ef883abfce787f00e433de45c",
+      "q-periapt-rustls": "e65d636df19f646583eca2da0d121312fcada1ae7b09949c6efc868cc0a6ce2f",
+      "q-periapt-sdk": "1d92c5912ea6c098494a5bfa7bc6cb07b96f09c5d4ddf953c58b2f9df0b50acc",
+      "q-periapt-sig": "ab0f962b68589da9c2e6108e0c17adb8d3af38bfa5fb8de0a25990be08c3d2d9",
+      "q-periapt-wasm": "5929d63a18e5f0430300308259c2de69a392777de8dfaf6cdd644de903a7973e"
+    },
+    "product_revision": "e092a079e9ff3732efe84f7a67fc53768cf97029",
+    "release_lock": "6ff20428f7e0be117c8d1346f7f5ff32d3fdc59c5889a1d9206e9770a300822e",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "scheduler": "70253061bc6c45f9265902f5bf441c6351f0f363872590848c992341afd7abe0",
+    "sink": "files",
+    "treatment": "serial-ingress",
+    "variant": "control",
+    "witness_sources": {
+      "engine": {
+        "research/continuity-identity-candidate/src/anchor/store.rs": "68384ee5978187ea1e77d264ac3a35aa3c4f1141ed7a1ee588d2bc3e686bedab",
+        "research/continuity-identity-candidate/src/anchor/store/tests.rs": "1c861cb95ab07d9c8ef015402f1c399dff9c8ad41b891c3b75dc7fdf72d596f2"
+      },
+      "framed_witness_sha256": "a4a9a2c4d14c9533288b13deb9ec237ca2314599389b05cd05139514799e2a42"
+    },
+    "workload_sources": "6a38f16c585e5e1a6721fefc6498a93aafdd804ad96e7bc791afcf537b4a6165"
+  }
+}

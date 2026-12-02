@@ -1,0 +1,130 @@
+{
+  "cases": {
+    "0.2.0-native": {
+      "original": {
+        "exchanges": 146,
+        "exported_files": 34,
+        "phases": null,
+        "release_claim_eligible": false
+      },
+      "updated": {
+        "exchanges": 146,
+        "exported_files": 34,
+        "phases": null,
+        "release_claim_eligible": false
+      }
+    },
+    "0.2.0-openssl": {
+      "original": {
+        "exchanges": 146,
+        "exported_files": 29,
+        "phases": null,
+        "release_claim_eligible": false
+      },
+      "updated": {
+        "exchanges": 146,
+        "exported_files": 29,
+        "phases": null,
+        "release_claim_eligible": false
+      }
+    },
+    "0.2.1-native": {
+      "original": {
+        "original_rejection": "C TLS witness exchange census differs: expected={'witness_exchanges': 146, 'rejected_connections': 2} observed={'witness_exchanges': 141, 'rejected_connections': 2}"
+      },
+      "updated": {
+        "exchanges": 141,
+        "exported_files": 36,
+        "phases": {
+          "bootstrap": {
+            "advances": 16,
+            "queries": 48
+          },
+          "cleanup": {
+            "advances": 2,
+            "queries": 43
+          },
+          "delivery": {
+            "advances": 5,
+            "queries": 19
+          },
+          "next": {
+            "advances": 0,
+            "queries": 5
+          },
+          "preflight": {
+            "advances": 0,
+            "queries": 3
+          }
+        },
+        "release_claim_eligible": false
+      }
+    },
+    "0.2.1-openssl": {
+      "original": {
+        "original_rejection": "OpenSSL server exchange census differs: expected=146 observed=141"
+      },
+      "updated": {
+        "exchanges": 141,
+        "exported_files": 31,
+        "phases": {
+          "bootstrap": {
+            "advances": 16,
+            "queries": 48
+          },
+          "cleanup": {
+            "advances": 2,
+            "queries": 43
+          },
+          "delivery": {
+            "advances": 5,
+            "queries": 19
+          },
+          "next": {
+            "advances": 0,
+            "queries": 5
+          },
+          "preflight": {
+            "advances": 0,
+            "queries": 3
+          }
+        },
+        "release_claim_eligible": false
+      }
+    },
+    "openssl-client": {
+      "exported_files": 7,
+      "outcomes": [
+        1,
+        2
+      ],
+      "store_calls": null
+    },
+    "openssl-rejections": {
+      "exported_files": 5,
+      "outcomes": null,
+      "store_calls": 0
+    }
+  },
+  "clippy_sha256": "796e574b363488b3ac755ce2062c5ff70664100b2f46a8da634923717b41b931",
+  "helper_sha256": "1641fff7f5961aa3193db47c6b70e8d02c8735407334ed1a6df7491ed5706612",
+  "native_test_outputs": {
+    "0.2.0-native": "8974edbb9c4c7d0b6872ba6514b0f1e4e82dec45bae319aee76fdf11f4d02290",
+    "0.2.0-openssl": "872f5d179c1a55e6c1e7cb15562dd6a64e1167d3f081109023bdbfd58b1a20b9",
+    "0.2.1-native": "11b163b031daba72aeffdc7db5bc57e7cc95eabc31b0abeffe8338db562068f5",
+    "0.2.1-openssl": "4dbf6994af715ada4699a7dd682c4a4c8881cdef670572946f279a377de2f03a",
+    "openssl-client": "7291de14db55c63f326f432e32c056e6eee7cf256e08ed61d7771918e49fd3c2",
+    "openssl-rejections": "5850f12accdcb90b904bb79788907da3d9a1721a1a6fd98be18d24d1903d4ae6"
+  },
+  "original_caller_sha256": "36357186e1843ebc53bd0c70226205d51abdd26398f5ba4c8bf31e95be0380de",
+  "slurm_job": "19641951",
+  "slurm_step": "6",
+  "source_base": "bff9257f1bc1a93044516aa1e021dade22524311",
+  "ubuntu_sif_sha256": "f3490be0726c1ba082ced2b634d1b12c1591639740dd0910dc35ebe7bd003b43",
+  "updated_files": {
+    "artifact/continuity_c_witness_openssl.py": "e7df8bbeb248120acfe7b554612668843c39c79b6d7a86900aac63e754800011",
+    "artifact/continuity_c_witness_tls.py": "f2fd33625fd335679b8d9b1642a11726bb7718df90beb38b63110a63c8b57b8f",
+    "bindings/c/ContinuityPackageConsumer/tests/witness/openssl.rs": "d072f2e05b090a2e66d0235f93570f8e02f2d88a352592b7d1a61279fb2b7b15",
+    "bindings/c/ContinuityPackageConsumer/tests/witness/tls.rs": "6e5c7beb19b1949c712d05b511d4e76dc1db6ce32f7aca7eab881a9ed156b0ea"
+  }
+}

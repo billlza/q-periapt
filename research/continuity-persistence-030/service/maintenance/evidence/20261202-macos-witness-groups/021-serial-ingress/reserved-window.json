@@ -1,0 +1,14 @@
+{
+  "benchmark_execution": "one real service process at a time, existing eight-block counterbalanced schedule",
+  "free_bytes": 56853770240,
+  "inputs_sha256": "24f8e4e76ceefc32bd49529d69c56bbccbdf8b1812a1612ac954498563612676",
+  "load": [
+    4.5517578125,
+    6.0107421875,
+    6.4677734375
+  ],
+  "opened_utc": "2026-12-02T15:37:20.485758+00:00",
+  "other_registered_service_windows": "none active",
+  "power": "Now drawing from 'AC Power'",
+  "source": "e092a079e9ff3732efe84f7a67fc53768cf97029"
+}

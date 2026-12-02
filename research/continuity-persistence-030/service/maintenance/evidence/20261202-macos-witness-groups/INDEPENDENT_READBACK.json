@@ -1,0 +1,657 @@
+{
+  "comparisons": {
+    "020-grouped-advances": {
+      "offered": {
+        "archive_sha256": "1e0ae2baf60be8fd89693a37ec9d33042cf95bbd3ea187375ad97dfc27e0b141",
+        "dispatch": {
+          "grouped-advances": {
+            "advances_in_shared_selections": 0,
+            "blocks": 8,
+            "eligible_widths": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "group_widths": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ready_widths": [
+              4184,
+              0,
+              0,
+              0
+            ],
+            "selections_saved": 0,
+            "signed_frames": 4184
+          }
+        },
+        "effects": 768,
+        "profiles": {
+          "local-C1": {
+            "candidate": 84.882521,
+            "control": 158.9922705,
+            "decision": {
+              "block_ratios": [
+                0.5557592529962446,
+                0.6425197424347121,
+                0.513467569309,
+                0.5497557939613392,
+                0.5784744057573553,
+                0.4795988833060919,
+                0.4995472853682119,
+                0.5051105068432921
+              ],
+              "blocks_meeting_target": 8,
+              "gate": true,
+              "pooled_ratio": 0.5338782868692978
+            },
+            "metric": "offered_1k_epoch1_median_ms"
+          },
+          "witness-C1": {
+            "candidate": 163.0653955,
+            "control": 281.400771,
+            "decision": {
+              "block_ratios": [
+                0.5770634433037645,
+                0.5837348469073657,
+                0.5993168024219708,
+                0.39268128468831254,
+                0.7593202664663534,
+                0.5003724978809878,
+                0.5530578125119785,
+                0.6130253195172856
+              ],
+              "blocks_meeting_target": 7,
+              "gate": true,
+              "pooled_ratio": 0.5794774297189114
+            },
+            "metric": "offered_1k_epoch1_median_ms"
+          }
+        }
+      },
+      "throughput": {
+        "archive_sha256": "07f24470847cf884a25fd558e06a10f883ba8a02f084cc65af4e839a675a9cf9",
+        "dispatch": {
+          "grouped-advances": {
+            "advances_in_shared_selections": 1307,
+            "blocks": 8,
+            "eligible_widths": [
+              0,
+              469,
+              123,
+              0
+            ],
+            "group_widths": [
+              0,
+              469,
+              123,
+              0
+            ],
+            "ready_widths": [
+              9433,
+              2098,
+              1017,
+              14
+            ],
+            "selections_saved": 715,
+            "signed_frames": 16736
+          }
+        },
+        "effects": 3072,
+        "profiles": {
+          "local-C4": {
+            "candidate": 14.104563855180816,
+            "control": 12.193833486520251,
+            "decision": {
+              "block_ratios": [
+                1.2362080815366085,
+                1.0888755272609156,
+                1.3292743745788191,
+                1.0966971546897257,
+                1.335382974080355,
+                0.856382635297618,
+                1.1662342269213297,
+                1.272678396866635
+              ],
+              "blocks_meeting_target": 0,
+              "gate": false,
+              "one_sided_bound": 1.0888755272609156,
+              "pooled_ratio": 1.1566964458529627
+            },
+            "metric": "confirmed_per_second"
+          },
+          "witness-C4": {
+            "candidate": 8.162796698774498,
+            "control": 5.330539259329329,
+            "decision": {
+              "block_ratios": [
+                1.9534869545632656,
+                1.3348006907243073,
+                2.1069055798700407,
+                1.208017995598557,
+                1.7747638993495438,
+                1.089288952524496,
+                1.9498989496370878,
+                1.2577488060094653
+              ],
+              "blocks_meeting_target": 1,
+              "gate": false,
+              "one_sided_bound": 1.208017995598557,
+              "pooled_ratio": 1.5313266260047234
+            },
+            "metric": "confirmed_per_second"
+          }
+        }
+      }
+    },
+    "021-grouped-advances": {
+      "offered": {
+        "archive_sha256": "bef90f1922e7bb96ae5cdf234a372e6d6fa584721c44172be7bee05486845a8d",
+        "dispatch": {
+          "grouped-advances": {
+            "advances_in_shared_selections": 0,
+            "blocks": 8,
+            "eligible_widths": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "group_widths": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ready_widths": [
+              4184,
+              0,
+              0,
+              0
+            ],
+            "selections_saved": 0,
+            "signed_frames": 4184
+          }
+        },
+        "effects": 768,
+        "profiles": {
+          "local-C1": {
+            "candidate": 96.164834,
+            "control": 96.743583,
+            "decision": {
+              "block_ratios": [
+                1.0647967605590922,
+                1.0017904990434239,
+                0.8638736677410771,
+                1.016313333364821,
+                0.8816152778466081,
+                0.6440428269821779,
+                1.0287135329620956,
+                0.9792841470055808
+              ],
+              "blocks_meeting_target": 1,
+              "gate": false,
+              "pooled_ratio": 0.9940177014117825
+            },
+            "metric": "offered_1k_epoch1_median_ms"
+          },
+          "witness-C1": {
+            "candidate": 175.1890415,
+            "control": 164.03825,
+            "decision": {
+              "block_ratios": [
+                0.7859673446549963,
+                1.6752157812570176,
+                1.4402273957400356,
+                1.1325941187828916,
+                0.8782196484384515,
+                1.373267157910535,
+                0.8030535113301297,
+                0.9979494142971806
+              ],
+              "blocks_meeting_target": 0,
+              "gate": false,
+              "pooled_ratio": 1.0679767767578598
+            },
+            "metric": "offered_1k_epoch1_median_ms"
+          }
+        }
+      },
+      "throughput": {
+        "archive_sha256": "ccc4e16b494caca23a7546b59fe551c4e080c600de5ae70a7352fb340903e2ac",
+        "dispatch": {
+          "grouped-advances": {
+            "advances_in_shared_selections": 1323,
+            "blocks": 8,
+            "eligible_widths": [
+              0,
+              459,
+              135,
+              0
+            ],
+            "group_widths": [
+              0,
+              459,
+              135,
+              0
+            ],
+            "ready_widths": [
+              8962,
+              2353,
+              1012,
+              8
+            ],
+            "selections_saved": 729,
+            "signed_frames": 16736
+          }
+        },
+        "effects": 3072,
+        "profiles": {
+          "local-C4": {
+            "candidate": 14.340883505572751,
+            "control": 14.147843950118164,
+            "decision": {
+              "block_ratios": [
+                1.133394459747589,
+                0.9856865886033384,
+                1.1274390817692335,
+                0.8367282976685718,
+                1.1012041895018765,
+                0.9157965483897178,
+                1.224232419799539,
+                0.8635349623017315
+              ],
+              "blocks_meeting_target": 0,
+              "gate": false,
+              "one_sided_bound": 0.8635349623017315,
+              "pooled_ratio": 1.013644450428998
+            },
+            "metric": "confirmed_per_second"
+          },
+          "witness-C4": {
+            "candidate": 8.48429145372796,
+            "control": 8.034596060383231,
+            "decision": {
+              "block_ratios": [
+                1.2539329174266178,
+                0.8644005647853749,
+                1.0951629290968419,
+                0.8461285580610838,
+                1.1592540029155838,
+                0.9643993894316709,
+                1.3137755653435796,
+                1.0804735996303678
+              ],
+              "blocks_meeting_target": 0,
+              "gate": false,
+              "one_sided_bound": 0.8644005647853749,
+              "pooled_ratio": 1.055969881990966
+            },
+            "metric": "confirmed_per_second"
+          }
+        }
+      }
+    },
+    "021-serial-ingress": {
+      "offered": {
+        "archive_sha256": "027bf24a0f260c1628f624d322c2a5cb27d121fd23438945e8d38674af4af1f4",
+        "dispatch": {
+          "serial-ingress": {
+            "advances_in_shared_selections": 0,
+            "blocks": 8,
+            "eligible_widths": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "group_widths": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ready_widths": [
+              4184,
+              0,
+              0,
+              0
+            ],
+            "selections_saved": 0,
+            "signed_frames": 4184
+          }
+        },
+        "effects": 768,
+        "profiles": {
+          "local-C1": {
+            "candidate": 94.6638125,
+            "control": 95.016292,
+            "decision": {
+              "block_ratios": [
+                1.2202042775168722,
+                1.033541688483886,
+                1.0268488110987393,
+                1.0983164641961736,
+                1.8104041195294385,
+                1.043872901992129,
+                0.840362696226541,
+                0.8876504284968578
+              ],
+              "blocks_meeting_target": 0,
+              "gate": false,
+              "pooled_ratio": 0.9962903256633083
+            },
+            "metric": "offered_1k_epoch1_median_ms"
+          },
+          "witness-C1": {
+            "candidate": 166.6462085,
+            "control": 159.519563,
+            "decision": {
+              "block_ratios": [
+                1.0908374544398016,
+                1.2169927718580578,
+                0.9457198507674075,
+                0.9672149952133261,
+                1.5606280620743922,
+                0.9678727102065714,
+                0.9431341413341191,
+                1.4295752437354454
+              ],
+              "blocks_meeting_target": 0,
+              "gate": false,
+              "pooled_ratio": 1.0446756834457978
+            },
+            "metric": "offered_1k_epoch1_median_ms"
+          }
+        }
+      },
+      "throughput": {
+        "archive_sha256": "7eb553a9333f7c5681aa982d85a21bfa1348a089f29f3ccfcbaf958449d1126e",
+        "dispatch": {
+          "serial-ingress": {
+            "advances_in_shared_selections": 0,
+            "blocks": 8,
+            "eligible_widths": [
+              0,
+              445,
+              267,
+              0
+            ],
+            "group_widths": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ready_widths": [
+              7846,
+              2718,
+              1126,
+              19
+            ],
+            "selections_saved": 0,
+            "signed_frames": 16736
+          }
+        },
+        "effects": 3072,
+        "profiles": {
+          "local-C4": {
+            "candidate": 13.992568808592715,
+            "control": 14.441621542791724,
+            "decision": {
+              "block_ratios": [
+                0.9827103112700629,
+                0.8564817166501997,
+                1.0700086476270403,
+                0.8835009227779375,
+                1.1288683300049274,
+                0.8613563234901669,
+                1.198888502417394,
+                0.8360052178382636
+              ],
+              "blocks_meeting_target": 0,
+              "gate": false,
+              "one_sided_bound": 0.8564817166501997,
+              "pooled_ratio": 0.9689056569673683
+            },
+            "metric": "confirmed_per_second"
+          },
+          "witness-C4": {
+            "candidate": 8.239400501989344,
+            "control": 8.201045428652577,
+            "decision": {
+              "block_ratios": [
+                1.1045621347089483,
+                0.7672568780764933,
+                1.3745021656360648,
+                1.0033508933403594,
+                1.1454614545378439,
+                0.7941125349878684,
+                1.190882815113415,
+                0.8761355385196248
+              ],
+              "blocks_meeting_target": 0,
+              "gate": false,
+              "one_sided_bound": 0.7941125349878684,
+              "pooled_ratio": 1.0046768517099982
+            },
+            "metric": "confirmed_per_second"
+          }
+        }
+      }
+    },
+    "ingress-grouped-advances": {
+      "offered": {
+        "archive_sha256": "119d2c9f955516d6d5f6ef885cc060b8dd1e2b1724bfd5e655b09d7743e0f101",
+        "dispatch": {
+          "grouped-advances": {
+            "advances_in_shared_selections": 0,
+            "blocks": 8,
+            "eligible_widths": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "group_widths": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ready_widths": [
+              4182,
+              1,
+              0,
+              0
+            ],
+            "selections_saved": 0,
+            "signed_frames": 4184
+          },
+          "serial-ingress": {
+            "advances_in_shared_selections": 0,
+            "blocks": 8,
+            "eligible_widths": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "group_widths": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ready_widths": [
+              4184,
+              0,
+              0,
+              0
+            ],
+            "selections_saved": 0,
+            "signed_frames": 4184
+          }
+        },
+        "effects": 768,
+        "profiles": {
+          "local-C1": {
+            "candidate": 92.802792,
+            "control": 85.864438,
+            "decision": {
+              "block_ratios": [
+                0.9782248956086192,
+                1.029779854501946,
+                0.9285626607660307,
+                1.221596261315817,
+                0.9192237235099041,
+                1.093260832456183,
+                1.4973163207023747,
+                1.1986866199627708
+              ],
+              "blocks_meeting_target": 0,
+              "gate": false,
+              "pooled_ratio": 1.0808059094266709
+            },
+            "metric": "offered_1k_epoch1_median_ms"
+          },
+          "witness-C1": {
+            "candidate": 160.8852085,
+            "control": 157.437479,
+            "decision": {
+              "block_ratios": [
+                1.1253591523369102,
+                0.8989433216678471,
+                0.9729070813569346,
+                0.8802921597693164,
+                1.0490963943527738,
+                1.005463037840839,
+                1.1252611771517758,
+                0.9559076569013163
+              ],
+              "blocks_meeting_target": 0,
+              "gate": false,
+              "pooled_ratio": 1.0218990390464777
+            },
+            "metric": "offered_1k_epoch1_median_ms"
+          }
+        }
+      },
+      "throughput": {
+        "archive_sha256": "7cf8401e52a3b6d80af410999ab68ee8c1c304748f92fe29ad14cf8f17314ec7",
+        "dispatch": {
+          "grouped-advances": {
+            "advances_in_shared_selections": 1246,
+            "blocks": 8,
+            "eligible_widths": [
+              0,
+              437,
+              124,
+              0
+            ],
+            "group_widths": [
+              0,
+              437,
+              124,
+              0
+            ],
+            "ready_widths": [
+              9324,
+              2155,
+              1010,
+              18
+            ],
+            "selections_saved": 685,
+            "signed_frames": 16736
+          },
+          "serial-ingress": {
+            "advances_in_shared_selections": 0,
+            "blocks": 8,
+            "eligible_widths": [
+              0,
+              448,
+              236,
+              0
+            ],
+            "group_widths": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "ready_widths": [
+              7945,
+              2754,
+              1069,
+              19
+            ],
+            "selections_saved": 0,
+            "signed_frames": 16736
+          }
+        },
+        "effects": 3072,
+        "profiles": {
+          "local-C4": {
+            "candidate": 14.158052237681863,
+            "control": 14.41323380338539,
+            "decision": {
+              "block_ratios": [
+                1.0251477950712704,
+                0.8467977640500798,
+                1.000009419220047,
+                0.951043052393675,
+                1.0931764419522063,
+                0.9466854020653782,
+                1.1209081138716275,
+                0.9067471785864708
+              ],
+              "blocks_meeting_target": 0,
+              "gate": false,
+              "one_sided_bound": 0.9067471785864708,
+              "pooled_ratio": 0.9822953287801666
+            },
+            "metric": "confirmed_per_second"
+          },
+          "witness-C4": {
+            "candidate": 8.56318039383765,
+            "control": 8.33397190394558,
+            "decision": {
+              "block_ratios": [
+                1.1493886595675655,
+                0.8701732314539256,
+                1.1980211641775735,
+                0.8203402666265726,
+                1.3715753763542504,
+                0.8178056496110221,
+                1.387305693150369,
+                0.8317906935764159
+              ],
+              "blocks_meeting_target": 0,
+              "gate": false,
+              "one_sided_bound": 0.8203402666265726,
+              "pooled_ratio": 1.027502911280941
+            },
+            "metric": "confirmed_per_second"
+          }
+        }
+      }
+    }
+  },
+  "effects": 15360,
+  "inputs": {
+    "020-grouped-advances": "abd2fac0f3e012aae45a5cdb2348af7dbb2e645b219d36a6fda084023adcfead",
+    "021-grouped-advances": "aa506cbaa7421c3eb87703056a9c47873af181a0d64815801dcb00eed0eea657",
+    "021-serial-ingress": "24f8e4e76ceefc32bd49529d69c56bbccbdf8b1812a1612ac954498563612676",
+    "ingress-grouped-advances": "4a6dec90f9b4d9866cc63da76cd3a0afe46dad91949d61a71baa989890d2230d"
+  },
+  "platform": "macos",
+  "source": {
+    "maintenance": "e092a079e9ff3732efe84f7a67fc53768cf97029",
+    "original_recovery_sha256": "0770eaa8a5d0fd598ff0ce7ba4740eb57879a55676d46097bee528e6ce64d54f",
+    "registered_changes": "f80550d1350af181eb6a80537f5243bc8307807f"
+  }
+}
