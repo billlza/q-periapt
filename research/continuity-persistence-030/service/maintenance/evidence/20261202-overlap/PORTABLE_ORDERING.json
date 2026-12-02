@@ -1,0 +1,29 @@
+{
+  "arms": {
+    "mixed": {
+      "first_observation": "push",
+      "sha256": "149b4e97a203e83f5fb70052a3d2110dc46a59e2b5a0320b71ec4f6e07b1e2f8",
+      "steps": 32
+    },
+    "overlap": {
+      "first_observation": "barrier",
+      "sha256": "71aed5e2ee3a4b08146829b23cbae82a4ffe7b1b8f08b5745d7553a5209c7912",
+      "steps": 32
+    }
+  },
+  "job": "19644141",
+  "registration": "c649bbfa2fe7d48e8604b9e6771c5d0621437951",
+  "scope": "Real threads call the original two Rust schedulers with injected command outcomes on Linux. File persistence and timing are qualified on the actual Apple filesystem.",
+  "slurm": [
+    "19644141",
+    "COMPLETED",
+    "0:0",
+    "00:00:05",
+    "8",
+    "cn002"
+  ],
+  "sources": {
+    "mixed.rs": "4edb21437b9502c7e099215a1de46685cc237f078abbdacc766edf3577cd931c",
+    "overlap.rs": "e7ee235e66122d1b6d5bb74487b661032df3c4815702e347481c0fa9381b2a88"
+  }
+}

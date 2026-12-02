@@ -1,0 +1,13 @@
+{
+  "engine": "836faf2368bfeebdc1672c40076b853ca451969372fedf7818143ff840f4d208",
+  "inputs": {
+    "020-contended": "2da3bbad142e68c800d7782fc4128ff42a188cd8f4ec45df600af85fcc40c4f8",
+    "mixed-contended": "f5739a5f537be736d52f226947851fa08381a191418a39f87b1b0c60269a9c9f"
+  },
+  "product_patch": "28018432978be8ae6ebfc23da20b7c179ad63f756b56e672cc6fe41c7eed4156",
+  "recovery_receipt": "567ee671b7d698c3804afc879045984b84967d50cd93dd7da961e5ec5f54a31e",
+  "registration": "12a13728f23016bc13df181503d973c534c22552",
+  "sdk": "1f489e5e408aa71a6a3b4781b846d5d089dfcda5c62f1a2d55dfac21ed681ad3",
+  "source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a",
+  "tool_patch": "b19d8c8b55e03bc7e39ceaf948e1ce024a2904fbf5af01817fd804f96f287f4b"
+}

@@ -182,12 +182,28 @@ def maintenance_control():
     return {"effects": observed["independently_reopened_effects"], "rows": observed["rows"]}
 
 
+def lane_budgets(revision):
+    require(re.fullmatch(r"[0-9a-f]{40}", revision), "invalid source for the four-pair budget")
+    calculate = runpy.run_path(str(HERE / "lane_budget.py"))["calculate"]
+    budgets = {}
+    cases = (("macos", "release", "020-maintenance/inputs.json", "product_revision", "020-maintenance-throughput.zip"),
+             ("linux", "hamilton", "inputs.json", "source_revision", "throughput.zip"))
+    for platform, folder, manifest, source_field, archive in cases:
+        root = EVIDENCE / ("20261202-" + folder + "-" + revision[:8])
+        require(read(root / manifest)["candidate"][source_field] == revision, "wrong source for the service budget")
+        rebuilt = calculate(root / archive)
+        require(rebuilt == read(root / "LANE_BUDGET.json"), "recorded lane budget differs")
+        budgets[platform] = {mode: row["budgets"] for mode, row in rebuilt["profiles"].items()}
+    return budgets
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--linux-source", action="append", default=[])
     p.add_argument("--include-contended", action="store_true")
     p.add_argument("--tablet-source")
     p.add_argument("--include-maintenance-control", action="store_true")
+    p.add_argument("--budget-source")
     args = p.parse_args()
     require(len(args.linux_source) == len(set(args.linux_source)), "duplicate source")
     result = {"maintenance_linux": {source: maintenance(source) for source in args.linux_source},
@@ -199,6 +215,8 @@ def main():
         result["tablet"] = tablet(args.tablet_source)
     if args.include_maintenance_control:
         result["maintenance_control"] = maintenance_control()
+    if args.budget_source:
+        result["counterfactual_lane_budgets"] = lane_budgets(args.budget_source)
     print(json.dumps(result, sort_keys=True, indent=2))
 
 

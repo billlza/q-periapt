@@ -1,0 +1,48 @@
+{
+  "debug": {
+    "c_runtime_observations": {
+      "account_delivery": true,
+      "own_account_delivery": true,
+      "witness_openssl": true,
+      "witness_tls": true
+    },
+    "job": "19643986",
+    "kotlin_completed": false,
+    "official_installed_c_artifact": "20c0252b370f81ee1e5fe198906adbe5ca1563d30eeb8fb3dd11a62b22156602",
+    "openssl": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+    "original_clippy_stderr_sha256": "b8f3c3fac5bc5943d14bc461d8b82cd1458a9a0b12008a70449e96632da25820",
+    "slurm": [
+      "19643986",
+      "FAILED",
+      "1:0",
+      "01:00:09",
+      "16",
+      "cn023"
+    ],
+    "source": "32d30f1cb25c7767d8ea72e00279927eeaf61c57",
+    "strict_clippy_diagnostics": 9
+  },
+  "release": {
+    "c_runtime_observations": {
+      "account_delivery": true,
+      "own_account_delivery": true,
+      "witness_openssl": true,
+      "witness_tls": true
+    },
+    "job": "19643987",
+    "kotlin_completed": false,
+    "official_installed_c_artifact": "8824472af1b77ea0fc380e4f0affc5764c58d2a5f69deac0b8ea72777c4b5c80",
+    "openssl": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+    "original_clippy_stderr_sha256": "f2ebb5842b9c9ea32bbd95893b99d9477e6c813e3611e87f6cf72f64c2884210",
+    "slurm": [
+      "19643987",
+      "FAILED",
+      "1:0",
+      "01:07:23",
+      "16",
+      "cn023"
+    ],
+    "source": "32d30f1cb25c7767d8ea72e00279927eeaf61c57",
+    "strict_clippy_diagnostics": 9
+  }
+}

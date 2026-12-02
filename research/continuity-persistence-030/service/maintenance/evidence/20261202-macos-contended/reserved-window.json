@@ -1,0 +1,15 @@
+{
+  "free": 27989590016,
+  "load": [
+    4.03369140625,
+    5.59228515625,
+    7.46923828125
+  ],
+  "pins": {
+    "020-contended": "2da3bbad142e68c800d7782fc4128ff42a188cd8f4ec45df600af85fcc40c4f8",
+    "mixed-contended": "f5739a5f537be736d52f226947851fa08381a191418a39f87b1b0c60269a9c9f"
+  },
+  "power": "Now drawing from 'AC Power'",
+  "source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a",
+  "time_utc": "2026-12-02T20:24:56.195570+00:00"
+}

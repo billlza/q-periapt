@@ -1,0 +1,13 @@
+[package]
+name = "q-periapt-file-order-observation"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+rustix = "=1.1.6"
+
+[lints.rust]
+unexpected_cfgs = { level = "deny", check-cfg = ['cfg(qperiapt_performance_evidence)'] }
