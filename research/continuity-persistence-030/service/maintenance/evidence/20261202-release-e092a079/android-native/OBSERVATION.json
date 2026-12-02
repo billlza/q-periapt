@@ -1,0 +1,53 @@
+{
+  "completed": true,
+  "device": "SM-S948U1",
+  "discovery": "wired ADB",
+  "native_build": {
+    "binary_sha256": "399bd42a4b92bce35830ace36e3da8f5c0cfddafedef497acd46610e562269ed",
+    "fixture_sha256": "1bfea2a27f6a059f21e04db5a85b3d3d201d31b08a4bee3f275a3310ad59317c",
+    "isolated_cargo_target": true,
+    "ndk_revision": "29.0.14206865",
+    "rebuilt_manifests": {
+      "q_periapt_continuity_identity_candidate": "9ae4c2e111fe74250d1fb25331f69155e45a005b6a7748e0d300512f78d27d9f",
+      "q_periapt_host_store": "d16708034bb60fdfb2121008d2385b731b6f0c74b27fca4ffb31589e8b488629"
+    },
+    "target": "aarch64-linux-android",
+    "unstripped_sha256": "b1e4ba23bfdea2dbfe03fddddb82c051abda09aec3b50e284d845f667f88b68f"
+  },
+  "native_build_sha256": "1d43f04e79e3edc4c90cdab5b4b7ee3071fc7a76faacdc7479bba74a177fab66",
+  "original_and_reopened_ciphertext_bytes": 164,
+  "original_and_reopened_ciphertext_sha256": "90335c04dacafc1d0fe9eace03925902b6c6515df398190eb7d7825647e5a589",
+  "result": {
+    "android_abi": "arm64-v8a",
+    "android_api": "37",
+    "android_binaries": {
+      "candidate": "399bd42a4b92bce35830ace36e3da8f5c0cfddafedef497acd46610e562269ed",
+      "release": "2a02b653e4700bc484265754f3120d82178db77cc21f8574fb39b3c0f4f195a8"
+    },
+    "android_build_receipt_sha256": "1d43f04e79e3edc4c90cdab5b4b7ee3071fc7a76faacdc7479bba74a177fab66",
+    "application_readbacks": 2,
+    "carrier": "TLS over a temporary USB adb TCP forward",
+    "context": "ca722a665d77784c9685718c3a4c79bbfeb55b8e40c6bfe2981c03db0ca8cff6",
+    "enrollment_roster_refresh": true,
+    "exact_outbox": true,
+    "fresh_bootstrap_refused": true,
+    "host_binaries": {
+      "candidate": "a509676d316db3f84a53a6e93d3f37783aee70caf09432e8c0d6ba5e4e743513",
+      "release": "a310cbc3a3098ffe9c2a54212ddc58059507893ccd9dc30f4443556d2dffe40d"
+    },
+    "independent_processes": true,
+    "injected_protocol_clock": true,
+    "message": "00000000000000000000000000000000bb743857c5b75478599d1c2d2fd780e7",
+    "original_context": true,
+    "product_revision": "e092a079e9ff3732efe84f7a67fc53768cf97029",
+    "remote_effect_records": 1,
+    "responder_roster_refreshed_on_device": true,
+    "session": "24e4e312917a542c9dbed1a14d6d92f613f93c452f956a8a9c1161f2e2ba30dc",
+    "test_protocol_time": 1796214078,
+    "unknown_commit_reconciled": true
+  },
+  "result_sha256": "0f55b50324ff8f3c3b314fe5dce65fc45b3e22bfe74b5e52ae4aee6ed82b9127",
+  "scope": "Two independently compiled native test consumers ran on the physical phone. The Mac and Android responder reopened their original state, exercised signed Witness reconciliation, and independently read the durable application effect. SDK AAR lifecycle execution has its own receipt.",
+  "source": "e092a079e9ff3732efe84f7a67fc53768cf97029",
+  "tree": "b15d0a2b5615bc8943572db8bcf9de5906c0662d"
+}

@@ -42,6 +42,14 @@ def run(args):
         args.cache.resolve(),
         offline=True,
     )
+    build_report = work / "candidate/android-consumer.build.json"
+    build = json.loads(build_report.read_bytes())
+    if not (
+        build["isolated_cargo_target"] and build["target"] == "aarch64-linux-android"
+        and build["binary_sha256"] == candidate
+        and set(build["rebuilt_manifests"]) == {"q_periapt_host_store", "q_periapt_continuity_identity_candidate"}
+    ):
+        raise ValueError("Android compiler receipt differs from the selected consumer")
     mobile = {"release": original, "candidate": candidate}
     if candidate == original:
         raise ValueError("the two mobile versions have identical executable identities")
@@ -55,6 +63,7 @@ def run(args):
     if evidence["host_binaries"] != host_bins or evidence["android_binaries"] != mobile:
         raise ValueError("physical run did not use the selected programs")
     evidence["product_revision"] = args.revision
+    evidence["android_build_receipt_sha256"] = sha(build_report)
     proof.write_text(json.dumps(evidence, indent=2, sort_keys=True) + "\n")
 
 

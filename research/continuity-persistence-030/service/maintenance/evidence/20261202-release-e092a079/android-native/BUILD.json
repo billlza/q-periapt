@@ -1,0 +1,12 @@
+{
+  "binary_sha256": "399bd42a4b92bce35830ace36e3da8f5c0cfddafedef497acd46610e562269ed",
+  "fixture_sha256": "1bfea2a27f6a059f21e04db5a85b3d3d201d31b08a4bee3f275a3310ad59317c",
+  "isolated_cargo_target": true,
+  "ndk_revision": "29.0.14206865",
+  "rebuilt_manifests": {
+    "q_periapt_continuity_identity_candidate": "9ae4c2e111fe74250d1fb25331f69155e45a005b6a7748e0d300512f78d27d9f",
+    "q_periapt_host_store": "d16708034bb60fdfb2121008d2385b731b6f0c74b27fca4ffb31589e8b488629"
+  },
+  "target": "aarch64-linux-android",
+  "unstripped_sha256": "b1e4ba23bfdea2dbfe03fddddb82c051abda09aec3b50e284d845f667f88b68f"
+}

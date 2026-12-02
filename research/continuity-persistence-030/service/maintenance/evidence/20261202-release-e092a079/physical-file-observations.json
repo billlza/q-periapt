@@ -1,0 +1,14 @@
+{
+  "assertions": [
+    "test filesystem::media::commit::tests::only_the_old_snapshot_is_available_while_owner_completion_is_pending ... ok",
+    "test filesystem::media::commit::tests::owned_commit_child ... OWNED_MEDIA_CUT before-order old",
+    "test filesystem::media::commit::tests::owned_commit_child ... OWNED_MEDIA_CUT after-order old",
+    "test filesystem::media::commit::tests::owned_commit_child ... OWNED_MEDIA_CUT before-full new",
+    "test filesystem::media::commit::tests::owned_commit_child ... OWNED_MEDIA_CUT after-full new",
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 82 filtered out; finished in 0.34s",
+    "OWNED_MEDIA_CUT failed-full new",
+    "test filesystem::media::drains::file_tests::two_files_survive_a_process_exit_after_one_shared_media_drain ... ",
+    "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 73 filtered out; finished in 5.95s"
+  ],
+  "original_log_sha256": "584d3c1b9acc82bbb55e182bd4b4fef962e8ef202c7edc4aef25899b00aa950a"
+}

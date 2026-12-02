@@ -5,12 +5,17 @@ import hashlib
 import json
 import os
 import subprocess
+import tempfile
 from pathlib import Path
 
 TARGET = "aarch64-linux-android"
 
 
 def build_consumer(package, output, ndk, cache, *, offline=False):
+    package = package.resolve(strict=True)
+    report = output.with_suffix(".build.json")
+    if any(path.exists() or path.is_symlink() for path in (output, report)):
+        raise ValueError("mobile executable already exists")
     (bins,) = (ndk / "toolchains/llvm/prebuilt").glob("*/bin")
     cc = bins / "aarch64-linux-android23-clang"
     if (
@@ -18,10 +23,13 @@ def build_consumer(package, output, ndk, cache, *, offline=False):
         or "Pkg.Revision = 29.0.14206865" not in (ndk / "source.properties").read_text()
     ):
         raise ValueError("select the recorded NDK r29")
+    cache.mkdir(parents=True, exist_ok=True)
+    target = Path(tempfile.mkdtemp(dir=cache.resolve(), prefix="android-consumer-"))
     env = dict(
         os.environ,
         ANDROID_NDK_HOME=str(ndk),
-        CARGO_TARGET_DIR=str(cache),
+        CARGO_TARGET_DIR=str(target),
+        CARGO_BUILD_BUILD_DIR=str(target),
         CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=str(cc),
         CC_aarch64_linux_android=str(cc),
         CXX_aarch64_linux_android=str(bins / "aarch64-linux-android23-clang++"),
@@ -50,18 +58,52 @@ def build_consumer(package, output, ndk, cache, *, offline=False):
         stdout=subprocess.PIPE,
         timeout=1800,
     )
-    (artifact,) = [
-        Path(r["executable"])
-        for l in run.stdout.splitlines()
-        if (r := json.loads(l)).get("executable")
-        and r["target"]["name"] == "owned_connection"
+    records = [json.loads(line) for line in run.stdout.splitlines()]
+    products = [r for r in records if r["reason"] == "compiler-artifact"]
+    (consumer,) = [
+        r for r in products if r.get("executable") and r["target"]["name"] == "owned_connection"
     ]
-    if output.exists():
-        raise ValueError("mobile executable already exists")
-    subprocess.run(
-        [bins / "llvm-strip", "--strip-debug", "-o", output, artifact], check=True
-    )
-    return hashlib.sha256(output.read_bytes()).hexdigest()
+    artifact = Path(consumer["executable"]).resolve(strict=True)
+    if (
+        consumer["fresh"]
+        or not artifact.is_relative_to(target)
+        or Path(consumer["manifest_path"]).resolve() != package / "Cargo.toml"
+    ):
+        raise ValueError("Android consumer was not built from the selected source in its own target")
+    rebuilt = {}
+    for name in ("q_periapt_host_store", "q_periapt_continuity_identity_candidate"):
+        (owner,) = [
+            r for r in products
+            if r["target"]["name"] == name and {"lib", "rlib"}.intersection(r["target"]["kind"])
+        ]
+        if not owner["filenames"] or owner["fresh"] or not all(
+            Path(f).resolve(strict=True).is_relative_to(target) for f in owner["filenames"]
+        ):
+            raise ValueError(f"Android compiler reused an outside {name} artifact")
+        rebuilt[name] = hashlib.sha256(Path(owner["manifest_path"]).read_bytes()).hexdigest()
+    with tempfile.TemporaryDirectory(dir=output.parent) as directory:
+        stripped = Path(directory) / "consumer"
+        subprocess.run([bins / "llvm-strip", "--strip-debug", "-o", stripped, artifact], check=True)
+        digest = hashlib.sha256(stripped.read_bytes()).hexdigest()
+        info = {
+            "target": TARGET,
+            "isolated_cargo_target": True,
+            "ndk_revision": "29.0.14206865",
+            "rebuilt_manifests": rebuilt,
+            "fixture_sha256": hashlib.sha256((package / "tests/owned_connection.rs").read_bytes()).hexdigest(),
+            "unstripped_sha256": hashlib.sha256(artifact.read_bytes()).hexdigest(),
+            "binary_sha256": digest,
+        }
+        observation = Path(directory) / "build.json"
+        observation.write_text(json.dumps(info, sort_keys=True, indent=2) + "\n")
+        os.link(stripped, output)
+        try:
+            os.link(observation, report)
+        except OSError:
+            if output.samefile(stripped):
+                output.unlink()
+            raise
+    return digest
 
 
 def build(work, ndk, cache):
