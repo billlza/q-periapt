@@ -1,0 +1,38 @@
+{
+  "compiler_records_sha256": "d2c687d9f655bd748d241f46358c29333f95adc46b063260b6e630480743a71b",
+  "product_and_observer_compilations": {
+    "concurrent_service": {
+      "fresh": false,
+      "output_name": "concurrent_service-46da40b39ec1ee9f",
+      "source": "observer/tests/concurrent_service.rs",
+      "timed_hash": "f2af35fee720c3c698ef3fce146fc2ab0e11ca29aec4768f0030a16ef46e2fcf"
+    },
+    "journal_lifecycle": {
+      "fresh": false,
+      "output_name": "journal_lifecycle-6ff8f3ab0143e576",
+      "source": "observer/tests/journal_lifecycle.rs",
+      "timed_hash": "d55ffe3eaa27ccdbd7f404852a3cccbd66435bef82102fb42e3b09bbad231df8"
+    },
+    "q_periapt_continuity_identity_candidate": {
+      "fresh": false,
+      "output_name": "libq_periapt_continuity_identity_candidate.rlib",
+      "source": "observer/packages/q-periapt-continuity-0.2.0/src/lib.rs"
+    },
+    "q_periapt_host_store": {
+      "fresh": false,
+      "output_name": "libq_periapt_host_store-0925182c8411cb69.rlib",
+      "source": "observer/packages/q-periapt-host-store-0.2.0/src/lib.rs"
+    }
+  },
+  "registered_identity": {
+    "binaries": {
+      "concurrent_service": "f2af35fee720c3c698ef3fce146fc2ab0e11ca29aec4768f0030a16ef46e2fcf",
+      "journal_lifecycle": "d55ffe3eaa27ccdbd7f404852a3cccbd66435bef82102fb42e3b09bbad231df8"
+    },
+    "mode": "qualification",
+    "release_lock": "1797c4db63bae69db6f9f7ae9256a1c6266322a3119fa26f52b1aaff52a5fecc",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "variant": "control"
+  },
+  "selected_release": "0.2.0"
+}

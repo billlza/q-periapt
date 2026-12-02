@@ -1,0 +1,353 @@
+{
+  "builds": [
+    {
+      "build": "release-c4af820e/installed-021",
+      "compilations": {
+        "concurrent_service": {
+          "compiler_output": "concurrent_service-5d254d3a96c970bd",
+          "contains_another_measured_engine_or_host_store_path": false,
+          "contains_own_engine_and_host_store_paths": true,
+          "fresh": false,
+          "manifest_in_selected_workspace": true,
+          "retained_compiler_executable_sha256": "3d2699f4657398d6e4a245b698c366d392ffe9f7c91f53f48831086a5078db89",
+          "timed_sha256": "3d2699f4657398d6e4a245b698c366d392ffe9f7c91f53f48831086a5078db89"
+        },
+        "journal_lifecycle": {
+          "compiler_output": "journal_lifecycle-54ff6f0d9b67d0b4",
+          "contains_another_measured_engine_or_host_store_path": false,
+          "contains_own_engine_and_host_store_paths": true,
+          "fresh": false,
+          "manifest_in_selected_workspace": true,
+          "retained_compiler_executable_sha256": "d806229028f0fdc95b3c5969587160388dd68ef1b307bca6195ae231bb5173de",
+          "timed_sha256": "d806229028f0fdc95b3c5969587160388dd68ef1b307bca6195ae231bb5173de"
+        },
+        "q_periapt_continuity_identity_candidate": {
+          "compiler_output": "libq_periapt_continuity_identity_candidate.rlib",
+          "fresh": false,
+          "manifest_in_selected_workspace": true
+        },
+        "q_periapt_host_store": {
+          "compiler_output": "libq_periapt_host_store-5cd8d65f0b8fe4f5.rlib",
+          "fresh": false,
+          "manifest_in_selected_workspace": true
+        }
+      },
+      "compiler_records_sha256": "39d552215799b091d7029fff260a58323e630ac5d49d70424cf33fca1d0011a3",
+      "product_revision": "c4af820e88d9456fb54a1a7f4c159a5a0f998deb",
+      "product_storage_patch": {},
+      "scheduler_sha256": "70253061bc6c45f9265902f5bf441c6351f0f363872590848c992341afd7abe0",
+      "timed_arms": [
+        "storage/020-021/candidate",
+        "storage/021-preenrolled/control",
+        "storage/021-terminal/control",
+        "permutation/021-permutation/control"
+      ],
+      "treatment": "maintenance"
+    },
+    {
+      "build": "release-c4af820e/installed-preenrolled",
+      "compilations": {
+        "concurrent_service": {
+          "compiler_output": "concurrent_service-ea8ccd8e0c261193",
+          "contains_another_measured_engine_or_host_store_path": false,
+          "contains_own_engine_and_host_store_paths": true,
+          "fresh": false,
+          "manifest_in_selected_workspace": true,
+          "retained_compiler_executable_sha256": "2af13c6b9ee2f2556cae8c44bae31c73f1af595d75d451b376831556c57acc0e",
+          "timed_sha256": "2af13c6b9ee2f2556cae8c44bae31c73f1af595d75d451b376831556c57acc0e"
+        },
+        "journal_lifecycle": {
+          "compiler_output": "journal_lifecycle-ba5cd4f84af3e18f",
+          "contains_another_measured_engine_or_host_store_path": false,
+          "contains_own_engine_and_host_store_paths": true,
+          "fresh": false,
+          "manifest_in_selected_workspace": true,
+          "retained_compiler_executable_sha256": "68290231c36b27eb4ee91c5c91e65a67f5cd8d53e678cd8075fb19afb6afc12e",
+          "timed_sha256": "68290231c36b27eb4ee91c5c91e65a67f5cd8d53e678cd8075fb19afb6afc12e"
+        },
+        "q_periapt_continuity_identity_candidate": {
+          "compiler_output": "libq_periapt_continuity_identity_candidate.rlib",
+          "fresh": false,
+          "manifest_in_selected_workspace": true
+        },
+        "q_periapt_host_store": {
+          "compiler_output": "libq_periapt_host_store-2733e05bafb1a0cc.rlib",
+          "fresh": false,
+          "manifest_in_selected_workspace": true
+        }
+      },
+      "compiler_records_sha256": "bff18b881a7fb2ba0e1476fb44a4c893fa0bde59d16b5809ef456478a19b3607",
+      "product_revision": "c4af820e88d9456fb54a1a7f4c159a5a0f998deb",
+      "product_storage_patch": {},
+      "scheduler_sha256": "8b48b88b2b4c58740730a7679f7426d051e58e205a47ff5c50715e33637476c4",
+      "timed_arms": [
+        "storage/021-preenrolled/candidate",
+        "storage/020-preenrolled/candidate"
+      ],
+      "treatment": "preenrolled"
+    },
+    {
+      "build": "release-c4af820e/installed-terminal",
+      "compilations": {
+        "concurrent_service": {
+          "compiler_output": "concurrent_service-db6da08eb226546c",
+          "contains_another_measured_engine_or_host_store_path": false,
+          "contains_own_engine_and_host_store_paths": true,
+          "fresh": false,
+          "manifest_in_selected_workspace": true,
+          "retained_compiler_executable_sha256": "57de7bbb81354ffddc58430dbdfadc8b188166370973f3962ab813f70d7e0cd8",
+          "timed_sha256": "57de7bbb81354ffddc58430dbdfadc8b188166370973f3962ab813f70d7e0cd8"
+        },
+        "journal_lifecycle": {
+          "compiler_output": "journal_lifecycle-ffac81da68c949e7",
+          "contains_another_measured_engine_or_host_store_path": false,
+          "contains_own_engine_and_host_store_paths": true,
+          "fresh": false,
+          "manifest_in_selected_workspace": true,
+          "retained_compiler_executable_sha256": "004a7a96862e63bc52981b36d0d3a52adbb85ca6e82391fa00cff66038da0f6e",
+          "timed_sha256": "004a7a96862e63bc52981b36d0d3a52adbb85ca6e82391fa00cff66038da0f6e"
+        },
+        "q_periapt_continuity_identity_candidate": {
+          "compiler_output": "libq_periapt_continuity_identity_candidate.rlib",
+          "fresh": false,
+          "manifest_in_selected_workspace": true
+        },
+        "q_periapt_host_store": {
+          "compiler_output": "libq_periapt_host_store-79cd320050a845a2.rlib",
+          "fresh": false,
+          "manifest_in_selected_workspace": true
+        }
+      },
+      "compiler_records_sha256": "0e96974e2abe2be332a380a4eb142482df57b89571eee7d0d994e1a42012dae9",
+      "product_revision": "c4af820e88d9456fb54a1a7f4c159a5a0f998deb",
+      "product_storage_patch": {
+        "crates/q-periapt-host-store/src/filesystem.rs": "91aa5ca5221d65495aca2c8f031a0bf4720c51cd8273ef697d1afa1ca4fe6cad",
+        "crates/q-periapt-host-store/src/filesystem/media/commit.rs": "05c7c2d540860dcd745829db4ca6c426ecbcc77a645ab8c3f06f1e0a0cac8fbb",
+        "crates/q-periapt-host-store/src/filesystem/media/commit_tests.rs": "a665025d7424c60f636355106efcc5ed5f04dc25d01a24e9e387215d0528e1e3"
+      },
+      "scheduler_sha256": "70253061bc6c45f9265902f5bf441c6351f0f363872590848c992341afd7abe0",
+      "timed_arms": [
+        "storage/021-terminal/candidate",
+        "storage/020-terminal/candidate"
+      ],
+      "treatment": "terminal-full"
+    },
+    {
+      "build": "fixed-round-provider/candidate",
+      "compilations": {
+        "concurrent_service": {
+          "compiler_output": "concurrent_service-ee9770d39b58f270",
+          "contains_another_measured_engine_or_host_store_path": false,
+          "contains_own_engine_and_host_store_paths": true,
+          "fresh": false,
+          "manifest_in_selected_workspace": true,
+          "retained_compiler_executable_sha256": "2dfa1b4ca5b1e6a54222f46fd648ba775aeb73ee1b2d4dbcbb9870d133d03908",
+          "timed_sha256": "2dfa1b4ca5b1e6a54222f46fd648ba775aeb73ee1b2d4dbcbb9870d133d03908"
+        },
+        "journal_lifecycle": {
+          "compiler_output": "journal_lifecycle-3996395a409763ae",
+          "contains_another_measured_engine_or_host_store_path": false,
+          "contains_own_engine_and_host_store_paths": true,
+          "fresh": false,
+          "manifest_in_selected_workspace": true,
+          "retained_compiler_executable_sha256": "7f1760673a125594bc2f6d9b7b2fcc3f781aee32c83fee7aec9aa5f234cdad6d",
+          "timed_sha256": "7f1760673a125594bc2f6d9b7b2fcc3f781aee32c83fee7aec9aa5f234cdad6d"
+        },
+        "q_periapt_continuity_identity_candidate": {
+          "compiler_output": "libq_periapt_continuity_identity_candidate.rlib",
+          "fresh": false,
+          "manifest_in_selected_workspace": true
+        },
+        "q_periapt_host_store": {
+          "compiler_output": "libq_periapt_host_store-9bcd50e02e18a8e4.rlib",
+          "fresh": false,
+          "manifest_in_selected_workspace": true
+        }
+      },
+      "compiler_records_sha256": "84a5db05947f0f711400b8f9d27dd299cd56b27e1d5253407d5b01f94ff9b875",
+      "product_revision": "c4af820e88d9456fb54a1a7f4c159a5a0f998deb",
+      "product_storage_patch": {},
+      "scheduler_sha256": "70253061bc6c45f9265902f5bf441c6351f0f363872590848c992341afd7abe0",
+      "timed_arms": [
+        "permutation/021-permutation/candidate",
+        "permutation/020-permutation/candidate"
+      ],
+      "treatment": "current-keccak"
+    },
+    {
+      "build": "fixed-round-provider/final-maintenance",
+      "compilations": {
+        "concurrent_service": {
+          "compiler_output": "concurrent_service-ff46b2c3982ffacb",
+          "contains_another_measured_engine_or_host_store_path": false,
+          "contains_own_engine_and_host_store_paths": true,
+          "fresh": false,
+          "manifest_in_selected_workspace": true,
+          "retained_compiler_executable_sha256": "5c39478f264ce15a5c4660458c9d9dfa1d49de3de99967f9a0c95b0a8dc59fae",
+          "timed_sha256": "5c39478f264ce15a5c4660458c9d9dfa1d49de3de99967f9a0c95b0a8dc59fae"
+        },
+        "journal_lifecycle": {
+          "compiler_output": "journal_lifecycle-760a296e7bab8391",
+          "contains_another_measured_engine_or_host_store_path": false,
+          "contains_own_engine_and_host_store_paths": true,
+          "fresh": false,
+          "manifest_in_selected_workspace": true,
+          "retained_compiler_executable_sha256": "4791237beb339a601bfd6438a109899f08fea389b249f3d74022825280f753e4",
+          "timed_sha256": "4791237beb339a601bfd6438a109899f08fea389b249f3d74022825280f753e4"
+        },
+        "q_periapt_continuity_identity_candidate": {
+          "compiler_output": "libq_periapt_continuity_identity_candidate.rlib",
+          "fresh": false,
+          "manifest_in_selected_workspace": true
+        },
+        "q_periapt_host_store": {
+          "compiler_output": "libq_periapt_host_store-29df2be1a05aff0b.rlib",
+          "fresh": false,
+          "manifest_in_selected_workspace": true
+        }
+      },
+      "compiler_records_sha256": "cbc1bd44d3ad73f93650503044c653909b86089ebd3987bdadff86abdb07d8ab",
+      "product_revision": "a275292fa77ab7bbf2d555d8ab0c3764d90026e2",
+      "product_storage_patch": {},
+      "scheduler_sha256": "70253061bc6c45f9265902f5bf441c6351f0f363872590848c992341afd7abe0",
+      "timed_arms": [
+        "permutation/020-final/candidate"
+      ],
+      "treatment": "maintenance"
+    },
+    {
+      "build": "direct-database-completion/default",
+      "compilations": {
+        "concurrent_service": {
+          "compiler_output": "concurrent_service-554291d9a0748986",
+          "contains_another_measured_engine_or_host_store_path": false,
+          "contains_own_engine_and_host_store_paths": true,
+          "fresh": false,
+          "manifest_in_selected_workspace": true,
+          "retained_compiler_executable_sha256": "ef937738482065bb4a36298a0f6a439980d98927c281e6c25eab2c258ad3cb32",
+          "timed_sha256": "ef937738482065bb4a36298a0f6a439980d98927c281e6c25eab2c258ad3cb32"
+        },
+        "journal_lifecycle": {
+          "compiler_output": "journal_lifecycle-602e2be3bbef847c",
+          "contains_another_measured_engine_or_host_store_path": false,
+          "contains_own_engine_and_host_store_paths": true,
+          "fresh": false,
+          "manifest_in_selected_workspace": true,
+          "retained_compiler_executable_sha256": "e42cd5769a62880ca607efc5db6e014238e4cec899e1013f58177ad93fdceabf",
+          "timed_sha256": "e42cd5769a62880ca607efc5db6e014238e4cec899e1013f58177ad93fdceabf"
+        },
+        "q_periapt_continuity_identity_candidate": {
+          "compiler_output": "libq_periapt_continuity_identity_candidate.rlib",
+          "fresh": false,
+          "manifest_in_selected_workspace": true
+        },
+        "q_periapt_host_store": {
+          "compiler_output": "libq_periapt_host_store-9e6fc61529793918.rlib",
+          "fresh": false,
+          "manifest_in_selected_workspace": true
+        }
+      },
+      "compiler_records_sha256": "ab6ae45ffd5c0598cfb063cc16920b518bb2dbb742e621c9ee4d0e0793e9bfe0",
+      "product_revision": "867e92510a776d14e65bcfd9ae37395461047478",
+      "product_storage_patch": {},
+      "scheduler_sha256": "70253061bc6c45f9265902f5bf441c6351f0f363872590848c992341afd7abe0",
+      "timed_arms": [
+        "direct/020-selected/candidate",
+        "direct/021-direct/control"
+      ],
+      "treatment": "maintenance"
+    },
+    {
+      "build": "direct-database-completion/treatment",
+      "compilations": {
+        "concurrent_service": {
+          "compiler_output": "concurrent_service-80e6541f2cd953cd",
+          "contains_another_measured_engine_or_host_store_path": false,
+          "contains_own_engine_and_host_store_paths": true,
+          "fresh": false,
+          "manifest_in_selected_workspace": true,
+          "retained_compiler_executable_sha256": "90c0724cfbc57cc0e5deae14e571e1547324d882d13c15cdbf45bf3f276e5c69",
+          "timed_sha256": "90c0724cfbc57cc0e5deae14e571e1547324d882d13c15cdbf45bf3f276e5c69"
+        },
+        "journal_lifecycle": {
+          "compiler_output": "journal_lifecycle-72e10e2ad4ce977a",
+          "contains_another_measured_engine_or_host_store_path": false,
+          "contains_own_engine_and_host_store_paths": true,
+          "fresh": false,
+          "manifest_in_selected_workspace": true,
+          "retained_compiler_executable_sha256": "68a554a248a8eced23ad6e9987f70176994400d34d343392b8c29400c1993af8",
+          "timed_sha256": "68a554a248a8eced23ad6e9987f70176994400d34d343392b8c29400c1993af8"
+        },
+        "q_periapt_continuity_identity_candidate": {
+          "compiler_output": "libq_periapt_continuity_identity_candidate.rlib",
+          "fresh": false,
+          "manifest_in_selected_workspace": true
+        },
+        "q_periapt_host_store": {
+          "compiler_output": "libq_periapt_host_store-c068b7c06f014bb0.rlib",
+          "fresh": false,
+          "manifest_in_selected_workspace": true
+        }
+      },
+      "compiler_records_sha256": "c06e2604adb3a635e3ca24d34f3517f4cd07903e1318e262dbc97f7faf16affb",
+      "product_revision": "867e92510a776d14e65bcfd9ae37395461047478",
+      "product_storage_patch": {
+        "crates/q-periapt-host-store/src/filesystem/media/commit.rs": "f46808e8bac58a65d1ceeeae444df9b88ab8ac8ca09595820413e1c3f6ad1675"
+      },
+      "scheduler_sha256": "70253061bc6c45f9265902f5bf441c6351f0f363872590848c992341afd7abe0",
+      "timed_arms": [
+        "direct/021-direct/candidate",
+        "direct/020-direct/candidate"
+      ],
+      "treatment": "direct-full"
+    },
+    {
+      "build": "release-0a9131b1/product",
+      "compilations": {
+        "concurrent_service": {
+          "compiler_output": "concurrent_service-5db925a617261878",
+          "contains_another_measured_engine_or_host_store_path": false,
+          "contains_own_engine_and_host_store_paths": true,
+          "fresh": false,
+          "manifest_in_selected_workspace": true,
+          "retained_compiler_executable_sha256": "82bdef77422e1aa548e57e9429c0ef004d07e3d9a0f7a7a7432364325f65eb0a",
+          "timed_sha256": "82bdef77422e1aa548e57e9429c0ef004d07e3d9a0f7a7a7432364325f65eb0a"
+        },
+        "journal_lifecycle": {
+          "compiler_output": "journal_lifecycle-5cbaa629b2cc2a78",
+          "contains_another_measured_engine_or_host_store_path": false,
+          "contains_own_engine_and_host_store_paths": true,
+          "fresh": false,
+          "manifest_in_selected_workspace": true,
+          "retained_compiler_executable_sha256": "3eb3ec1176870fe18db229cb3ea36bc87dc528085a68b9c7f5c683d4a5f9607b",
+          "timed_sha256": "3eb3ec1176870fe18db229cb3ea36bc87dc528085a68b9c7f5c683d4a5f9607b"
+        },
+        "q_periapt_continuity_identity_candidate": {
+          "compiler_output": "libq_periapt_continuity_identity_candidate.rlib",
+          "fresh": false,
+          "manifest_in_selected_workspace": true
+        },
+        "q_periapt_host_store": {
+          "compiler_output": "libq_periapt_host_store-f0336aab9784e267.rlib",
+          "fresh": false,
+          "manifest_in_selected_workspace": true
+        }
+      },
+      "compiler_records_sha256": "bc6fc51fde877dd227854a669a5578bd0c0fc561d95c42ffb5407654d32911b7",
+      "product_revision": "0a9131b12a0397a533bf652815f90d79ee4ed976",
+      "product_storage_patch": {},
+      "scheduler_sha256": "70253061bc6c45f9265902f5bf441c6351f0f363872590848c992341afd7abe0",
+      "timed_arms": [
+        "release/020-maintenance/candidate"
+      ],
+      "treatment": "maintenance"
+    }
+  ],
+  "effects_by_recorded_suite": {
+    "direct": 11520,
+    "permutation": 11520,
+    "release": 3840,
+    "storage": 19200
+  },
+  "scope": "Observed provenance for all earlier measured 0.2.1 timing executables. Separate physical-file recovery runs require their own source-bound evidence."
+}
