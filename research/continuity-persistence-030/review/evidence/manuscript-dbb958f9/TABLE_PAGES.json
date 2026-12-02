@@ -1,0 +1,21 @@
+{
+  "document_sha256": "ce4d7271cb58241cf5e991a5b8ca095357d7da3bc0a40b40d2addd8289a46f5e",
+  "visually_checked": {
+    "30": {
+      "render_sha256": "cef46587a222dbb31ae703d834c9adfaf0b7d7550cda4f9cb865183e2db648f3",
+      "table": 7
+    },
+    "46": {
+      "render_sha256": "2ba1c1162e73f719e879e8e06f8db51fca651f106166095a66b249864e19bff0",
+      "table": 20
+    },
+    "47": {
+      "render_sha256": "a3db5888c9d443a75b2f21b5d77ce73ba6ae3702e869a821913ba2149053f2a9",
+      "table": 21
+    },
+    "48": {
+      "render_sha256": "18f37d227b1f640aa55a8f9899f48256cd2d2b299989d861c0b902b0e076be3f",
+      "table": 22
+    }
+  }
+}

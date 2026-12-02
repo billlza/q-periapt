@@ -1,10 +1,12 @@
 """Cross-check the published manuscript's delivery numbers, denominators and measurement scope."""
 
+import argparse
 import csv
 import gzip
 import hashlib
 import json
 import math
+import re
 import runpy
 import statistics
 import subprocess
@@ -35,8 +37,22 @@ def alternating_budgets(artifacts):
     }
 
 
-def verify(paper):
+def verify(paper, manuscript_revision=None):
     artifacts = paper / "artifacts"
+    pdf_sha = hashlib.sha256((paper / "continuity.pdf").read_bytes()).hexdigest()
+    if manuscript_revision is None:
+        previous = json.loads((HERE / "evidence/manuscript-service-audit.json").read_bytes())
+        if pdf_sha != previous["pdf_sha256"]:
+            raise ValueError("supply the revision of this manuscript PDF")
+        manuscript_revision = PAPER
+    else:
+        if not re.fullmatch(r"[0-9a-f]{40}", manuscript_revision):
+            raise ValueError("select the complete manuscript Git revision")
+        for name in ("continuity.pdf", "delivery-latency-table.tex", "artifacts/latency/results/358b/delivery-raw.csv",
+                     "artifacts/matched-comparison/sources/matched-report.json.gz"):
+            committed = subprocess.check_output(["git", "show", f"{manuscript_revision}:paper/continuity/{name}"], cwd=HERE)
+            if committed != (paper / name).read_bytes():
+                raise ValueError("manuscript revision and input bytes differ: " + name)
     results = {}
     for family, script in (
         ("latency", "analyze_latency"),
@@ -84,8 +100,8 @@ def verify(paper):
     if common != json.loads((HERE / "COMMON_REQUESTS.json").read_bytes()):
         raise ValueError("common request intersection differs")
     return {
-        "manuscript": PAPER,
-        "pdf_sha256": hashlib.sha256((paper / "continuity.pdf").read_bytes()).hexdigest(),
+        "manuscript": manuscript_revision,
+        "pdf_sha256": pdf_sha,
         "checks": results,
         "delivery": latency,
         "matched_rows": len(common["rows"]),
@@ -98,4 +114,8 @@ def verify(paper):
 
 
 if __name__ == "__main__":
-    print(json.dumps(verify(Path(sys.argv[1]).resolve()), indent=2, sort_keys=True))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("paper", type=Path)
+    parser.add_argument("--manuscript-revision")
+    args = parser.parse_args()
+    print(json.dumps(verify(args.paper.resolve(), args.manuscript_revision), indent=2, sort_keys=True))

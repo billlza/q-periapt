@@ -1,0 +1,18 @@
+{
+  "input_sha256": "6dfb43939b45c7dfd232791b4f0d3a1c74b65d70512e4c329e377f37a6d73da1",
+  "lemma": "initial_epoch_counter_origin",
+  "metadata_only_lines_changed": 2,
+  "output_sha256": "3607e1bab50da702644acbb9fdfe79f590460565f469113322c7d2eb2ab7d0e6",
+  "receipt_sha256": "c13997492373ad59ba44d2446857f4415dc02477998f4caf33f8b66cc2d0cb7b",
+  "resource_stop": null,
+  "returncode": 0,
+  "search": false,
+  "status": "verified",
+  "steps": 7,
+  "terminal_result": {
+    "mode": "all-traces",
+    "status": "verified",
+    "steps": 7
+  },
+  "workers": 1
+}
