@@ -1,5 +1,6 @@
 """Replay the matched service windows, diagnostic traces and primitive outputs."""
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -35,10 +36,13 @@ def verify_vectors():
     return len(observed)
 
 
-def replay():
+def replay(with_interaction=False):
     summarize = runpy.run_path(str(HERE / "results.py"))["summarize"]
     metrics = {}
-    for suite, suffix in (("permutation", "permutation"), ("database", "direct"), ("release", "release")):
+    suites = [("permutation", "permutation"), ("database", "direct"), ("release", "release")]
+    if with_interaction:
+        suites.append(("interaction", "interaction"))
+    for suite, suffix in suites:
         directory = EVIDENCE / ("20261202-" + suffix)
         value = summarize(directory, suite=suite)
         if value != read(directory / "results.json"):
@@ -57,4 +61,6 @@ def replay():
 
 
 if __name__ == "__main__":
-    print(json.dumps(replay(), indent=2, sort_keys=True))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--with-interaction", action="store_true")
+    print(json.dumps(replay(parser.parse_args().with_interaction), indent=2, sort_keys=True))
