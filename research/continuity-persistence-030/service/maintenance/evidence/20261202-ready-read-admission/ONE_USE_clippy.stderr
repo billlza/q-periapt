@@ -1,0 +1,122 @@
+    Checking subtle v2.6.1
+    Checking typenum v1.20.1
+    Checking cfg-if v1.0.5
+    Checking rand_core v0.10.1
+    Checking cmov v0.5.4
+    Checking const-oid v0.10.3
+    Checking cpufeatures v0.3.1
+    Checking cpubits v0.1.1
+    Checking q-periapt-core v0.2.1 (/local/slurm.19644795/read-tests-84p1C1j3/repo/crates/q-periapt-core)
+    Checking libc v0.2.191
+    Checking winnow v1.0.5
+    Checking keccak v0.1.6
+    Checking untrusted v0.9.0
+    Checking rand_core v0.6.4
+    Checking serde_core v1.0.229
+    Checking toml_writer v1.2.0+spec-1.1.0
+    Checking base16ct v1.0.0
+    Checking num-traits v0.2.19
+    Checking linux-raw-sys v0.12.1
+    Checking bitflags v2.13.2
+    Checking keccak v0.2.2
+    Checking zeroize v1.9.2
+    Checking aws-lc-sys v0.47.0
+    Checking q-periapt-mlkem-native-sys v0.2.1 (/local/slurm.19644795/read-tests-84p1C1j3/repo/crates/q-periapt-mlkem-native-sys)
+    Checking once_cell v1.21.4
+    Checking num-conv v0.2.2
+    Checking deranged v0.5.9
+    Checking time-core v0.1.9
+    Checking ff v0.14.0
+    Checking q-periapt-sig v0.2.1 (/local/slurm.19644795/read-tests-84p1C1j3/repo/crates/q-periapt-sig)
+    Checking q-periapt-kem v0.2.1 (/local/slurm.19644795/read-tests-84p1C1j3/repo/crates/q-periapt-kem)
+    Checking ctutils v0.4.8
+    Checking log v0.4.35
+    Checking group v0.14.0
+    Checking powerfmt v0.2.1
+    Checking base64 v0.23.1
+    Checking fastrand v2.5.0
+    Checking sponge-cursor v0.1.0
+    Checking der v0.8.3
+    Checking curve25519-dalek v5.1.0
+    Checking rustls-pki-types v1.16.0
+    Checking rustix v1.1.6
+    Checking toml_parser v1.1.7+spec-1.1.0
+    Checking aws-lc-rs v1.19.0
+    Checking pem v4.0.0
+    Checking hybrid-array v0.4.15
+    Checking generic-array v0.14.7
+    Checking time v0.3.55
+    Checking x25519-dalek v3.0.0
+    Checking getrandom v0.4.3
+    Checking getrandom v0.2.17
+    Checking redb v4.3.0
+    Checking mio v1.2.5
+    Checking socket2 v0.6.5
+    Checking crypto-common v0.1.7
+    Checking block-buffer v0.10.4
+    Checking block-buffer v0.12.1
+    Checking inout v0.2.6
+    Checking ring v0.17.14
+    Checking crypto-common v0.2.2
+    Checking crypto-bigint v0.7.11
+    Checking digest v0.10.7
+    Checking sha3 v0.10.9
+    Checking yasna v0.6.0
+    Checking toml_datetime v1.1.3+spec-1.1.0
+    Checking serde_spanned v1.1.3
+    Checking serde v1.0.229
+    Checking fips204 v0.5.0
+    Checking toml v1.2.3+spec-1.1.0
+    Checking digest v0.11.3
+    Checking universal-hash v0.6.1
+    Checking cipher v0.5.2
+    Checking aead v0.6.1
+    Checking poly1305 v0.9.1
+    Checking sec1 v0.8.1
+    Checking spki v0.8.1
+    Checking hmac v0.13.0
+    Checking sha3 v0.12.0
+    Checking shake v0.1.0
+    Checking sha2 v0.11.3
+    Checking signature v3.0.0
+    Checking chacha20 v0.10.2
+    Checking tempfile v3.27.0
+    Checking hkdf v0.13.0
+    Checking q-periapt-backends v0.2.1 (/local/slurm.19644795/read-tests-84p1C1j3/repo/crates/q-periapt-backends)
+    Checking chacha20poly1305 v0.11.0
+    Checking rustls-webpki v0.103.17
+    Checking rcgen v0.14.10
+    Checking q-periapt-policy v0.2.1 (/local/slurm.19644795/read-tests-84p1C1j3/repo/crates/q-periapt-policy)
+    Checking q-periapt-sdk v0.2.1 (/local/slurm.19644795/read-tests-84p1C1j3/repo/crates/q-periapt-sdk)
+    Checking rustls v0.23.46
+    Checking primefield v0.14.0
+    Checking elliptic-curve v0.14.3
+    Checking rfc6979 v0.6.0
+    Checking wnaf v0.14.1
+    Checking ecdsa v0.17.0
+    Checking primeorder v0.14.0
+    Checking q-periapt-host-store v0.2.1 (/local/slurm.19644795/read-tests-84p1C1j3/repo/crates/q-periapt-host-store)
+    Checking p256 v0.14.0
+    Checking q-periapt-rustls v0.2.1 (/local/slurm.19644795/read-tests-84p1C1j3/repo/crates/q-periapt-rustls)
+    Checking q-periapt-continuity v0.2.1 (/local/slurm.19644795/read-tests-84p1C1j3/repo/research/continuity-identity-candidate)
+error: `panic` should not be present in production code
+   --> src/anchor/store/tests.rs:227:60
+    |
+227 |             .try_handle_ready_observations(&wrong, 150, || panic!("unreachable admission"))
+    |                                                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#panic
+    = note: requested on the command line with `-D clippy::panic`
+
+error: `panic` should not be present in production code
+   --> src/anchor/store/tests.rs:235:70
+    |
+235 |           .try_handle_ready_observations(&[frame, &malformed], 150, || panic!(
+    |  ______________________________________________________________________^
+236 | |             "unauthenticated group"
+237 | |         ))
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#panic
+
+error: could not compile `q-periapt-continuity` (lib test) due to 2 previous errors

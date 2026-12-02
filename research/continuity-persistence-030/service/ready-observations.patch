@@ -186,7 +186,7 @@
 +}
 --- a/research/continuity-identity-candidate/src/anchor/store/tests.rs
 +++ b/research/continuity-identity-candidate/src/anchor/store/tests.rs
-@@ -118,6 +118,140 @@
+@@ -118,6 +118,146 @@
  }
  fn initial(c: &Case) -> AnchorHead {
      AnchorHead::from_trusted_state(1, 1, c.genesis.image_digest()).expect("genesis expectation")
@@ -293,10 +293,14 @@
 +    let rq = request(&c, AnchorOperation::query());
 +    let frame = rq.as_bytes();
 +    let before = c.store.image().expect("original").digest;
++    let mut unexpected_admissions = 0;
 +    for wrong in [vec![], vec![frame], vec![frame; 5]] {
 +        assert!(c
 +            .store
-+            .try_handle_ready_observations(&wrong, 150, || panic!("unreachable admission"))
++            .try_handle_ready_observations(&wrong, 150, || {
++                unexpected_admissions += 1;
++                Ok(())
++            })
 +            .expect("individual dispatch")
 +            .is_none());
 +    }
@@ -304,11 +308,13 @@
 +    *malformed.last_mut().expect("signature") ^= 1;
 +    assert!(c
 +        .store
-+        .try_handle_ready_observations(&[frame, &malformed], 150, || panic!(
-+            "unauthenticated group"
-+        ))
++        .try_handle_ready_observations(&[frame, &malformed], 150, || {
++            unexpected_admissions += 1;
++            Ok(())
++        })
 +        .expect("individual check")
 +        .is_none());
++    assert_eq!(unexpected_admissions, 0);
 +    assert!(c.store.handle(&malformed, 150).is_err());
 +    assert!(
 +        matches!(c.store.try_handle_ready_observations(&[frame,frame],150,|| Err(DurableError::Io(std::io::Error::from(std::io::ErrorKind::Interrupted)))),

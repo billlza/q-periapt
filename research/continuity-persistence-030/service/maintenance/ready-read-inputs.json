@@ -7,7 +7,7 @@
     "ready-reads": {
       "research/continuity-identity-candidate/src/anchor/store.rs": "dcd71bdcbb7020adf2537abdf81fb92f59a8684b31e528db384c2ef7ee4f34e6",
       "research/continuity-identity-candidate/src/anchor/store/ready_reads.rs": "5187bf73da92aa025fc6515d153933b2b41ce747f307af434259be58d84605ff",
-      "research/continuity-identity-candidate/src/anchor/store/tests.rs": "563e3c7f1f6ea47f0c1effbc5d0b6d9c27e3997bf5a8b15ea8294e3a1fc979c5"
+      "research/continuity-identity-candidate/src/anchor/store/tests.rs": "a082651a4a7949639ecdade665095eb9dce965daa7ee9ae8eafbbff260e16709"
     }
   },
   "observer": "f56f77b47e614f592bde5575382dbff94cc157297656bfa0b163364031af0392",
@@ -27,7 +27,7 @@
       "ready-reads"
     ]
   },
-  "patch": "20032374e6924a0a0ede85904f6e540672b97a22fdb937289dfe27c0cad63ddd",
+  "patch": "cba69d48129c4f31c0599de6e15672e71f7885c51609f9fd1b9732c72527aeaf",
   "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
   "source_cpu_evidence": "796ebdd5631efcdca1561fdf3d8723e9a7aeb26c7e9f06b24d3a43d9d1295bf3",
   "wires": {
