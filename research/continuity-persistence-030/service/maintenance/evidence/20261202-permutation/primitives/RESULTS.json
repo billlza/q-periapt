@@ -1,0 +1,22 @@
+{
+  "apple_feat_sha3": true,
+  "backend_executable_sha256": "4213fbbc9071ff27577e2ac206c1b4021cb5a42de3dc65c867a76bb26f00972b",
+  "hashlib_shake_module": "_hashlib",
+  "independent_hash_provider": "Python hashlib SHAKE128/SHAKE256",
+  "native_log_sha256": "f82d4a473790038297eb0a8607c56c9b1642faba7874ead3eaea3ea1372ea02f",
+  "native_tests": 69,
+  "original_cargo_lock_sha256": "92dd6a6fd5d4cf657f963b88752e4631a39a4e64eb52e9f8a95af6b2bf874afc",
+  "provider_sources": {
+    "adapted_sha3_manifest_sha256": "4c7125fa016167b860f3244b3bb34f07ea6c6063bbc6dacbfae33001b95e4d9c",
+    "adapted_sha3_state_sha256": "a5df135f9b6013d49cb1601218f807bd1053a3200b4b569b302809d1b8cb1e51",
+    "current_keccak_archive_sha256": "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598",
+    "sha3_archive_sha256": "77fd7028345d415a4034cf8777cd4f8ab1851274233b45f84e3d955502d93874"
+  },
+  "python_ssl_library": "OpenSSL 3.5.9 29 Sep 2026",
+  "research_cargo_lock_sha256": "271c61e1477734af3e6edaf0f2592955212bed264cc834c98e193396d99c7134",
+  "shake_vectors": 220,
+  "source": "c4af820e88d9456fb54a1a7f4c159a5a0f998deb",
+  "vector_binary_sha256": "ed14a2cd5a82f3570815fac5826a263a06e7d69c5949ac3f2ed5bdbdabc3c76a",
+  "vector_output_sha256": "9c2fbe28bb7adf34e399ef49a49fce927fe4f6f100e2da69560a3f17b39f23a5",
+  "vectors_code_sha256": "b7e079f3f2c5057254e86f728513eec7d4ee35b2e766b9d528c5d7c50c1305c3"
+}

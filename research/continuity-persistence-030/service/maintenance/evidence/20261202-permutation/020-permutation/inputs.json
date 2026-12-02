@@ -1,0 +1,49 @@
+{
+  "candidate": {
+    "binaries": {
+      "concurrent_service": "2dfa1b4ca5b1e6a54222f46fd648ba775aeb73ee1b2d4dbcbb9870d133d03908",
+      "journal_lifecycle": "7f1760673a125594bc2f6d9b7b2fcc3f781aee32c83fee7aec9aa5f234cdad6d"
+    },
+    "mode": "qualification",
+    "original_observer_lock": "6ff20428f7e0be117c8d1346f7f5ff32d3fdc59c5889a1d9206e9770a300822e",
+    "permutation_sources": {
+      "adapted_sha3_manifest_sha256": "4c7125fa016167b860f3244b3bb34f07ea6c6063bbc6dacbfae33001b95e4d9c",
+      "adapted_sha3_state_sha256": "a5df135f9b6013d49cb1601218f807bd1053a3200b4b569b302809d1b8cb1e51",
+      "current_keccak_archive_sha256": "d8f198d1db720e4940b5a493201d199d9f24f568f8f746bd13706243a2f71598",
+      "sha3_archive_sha256": "77fd7028345d415a4034cf8777cd4f8ab1851274233b45f84e3d955502d93874"
+    },
+    "product_archives": {
+      "q-periapt-backends": "2001e7024c6a15ba2a0939b15a55530132e32da51b7634ce1b8e238fadfe497a",
+      "q-periapt-cli": "6fcffd2cc0b45e574c72f474e08793646056f59ce4ee64e4d4b47377a0b5ad51",
+      "q-periapt-continuity": "01a006791cd9d3c2f6bdcfd9a452656cb9cbc87d88baeba6774ca51f249c31e4",
+      "q-periapt-core": "cba9273e8f95d0a19d6842bf188d3671fa7272aa8976d1438146649d347d8362",
+      "q-periapt-ffi": "4ac5db6ed2229a8b9887f2b4461ea8cdb5217c98fc38588d938b9e2226dbe72b",
+      "q-periapt-host-store": "b6079111e13c0d48fb5a04ce515aaca68d5198c42ebaa4273b4c9840ec625d0b",
+      "q-periapt-kem": "69040343fe12385548e7a51f33a9a7d13ca9bd0d37b73c97544c922b5c11ac45",
+      "q-periapt-mlkem-native-sys": "5cbca2bcd58ef0a2236818b14f2bac423a9bf579a673fc8a55305b569c78823c",
+      "q-periapt-policy": "bd27c85bd9f07bd76bf90cd82c765e38ea61c31acef0d75f6c39f31386b265fc",
+      "q-periapt-rustls": "3228834d3851501addabdbf2ab147ee046ab05ee605d5b057dbee7ab0a19f99d",
+      "q-periapt-sdk": "724307ce601a1df01d992d0f8954c701fa7bd80ca8c2a6134b66f0aa8744fdee",
+      "q-periapt-sig": "1a1ee780f1bef129f8cfb9578017149518ad000d3d4eb323cbffaa592af2a4d6",
+      "q-periapt-wasm": "bae05bd346155e98722590a38c15695331d381c32d9472ad9962e8a8faad86ca"
+    },
+    "product_revision": "c4af820e88d9456fb54a1a7f4c159a5a0f998deb",
+    "release_lock": "57b9e2e5d75ef5f7b506222ac08e79b1ee2dd59fe81c20bfe611d47076673f90",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "scheduler": "70253061bc6c45f9265902f5bf441c6351f0f363872590848c992341afd7abe0",
+    "sink": "files",
+    "treatment": "current-keccak",
+    "variant": "candidate",
+    "workload_sources": "6a38f16c585e5e1a6721fefc6498a93aafdd804ad96e7bc791afcf537b4a6165"
+  },
+  "control": {
+    "binaries": {
+      "concurrent_service": "f2af35fee720c3c698ef3fce146fc2ab0e11ca29aec4768f0030a16ef46e2fcf",
+      "journal_lifecycle": "d55ffe3eaa27ccdbd7f404852a3cccbd66435bef82102fb42e3b09bbad231df8"
+    },
+    "mode": "qualification",
+    "release_lock": "1797c4db63bae69db6f9f7ae9256a1c6266322a3119fa26f52b1aaff52a5fecc",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "variant": "control"
+  }
+}

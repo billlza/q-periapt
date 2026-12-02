@@ -1,0 +1,13 @@
+{
+  "final": {
+    "concurrent_service": "5c39478f264ce15a5c4660458c9d9dfa1d49de3de99967f9a0c95b0a8dc59fae",
+    "journal_lifecycle": "4791237beb339a601bfd6438a109899f08fea389b249f3d74022825280f753e4"
+  },
+  "final_source": "a275292fa77ab7bbf2d555d8ab0c3764d90026e2",
+  "identical_binaries": false,
+  "old_source": "c4af820e88d9456fb54a1a7f4c159a5a0f998deb",
+  "original": {
+    "concurrent_service": "3d2699f4657398d6e4a245b698c366d392ffe9f7c91f53f48831086a5078db89",
+    "journal_lifecycle": "d806229028f0fdc95b3c5969587160388dd68ef1b307bca6195ae231bb5173de"
+  }
+}
