@@ -1,0 +1,28 @@
+{
+  "android_abi": "arm64-v8a",
+  "android_api": "37",
+  "android_binaries": {
+    "candidate": "ed67a0710fc48a7d401cc5545283d830a8da2c1676d3b1fc3175b05066e53189",
+    "release": "2a02b653e4700bc484265754f3120d82178db77cc21f8574fb39b3c0f4f195a8"
+  },
+  "application_readbacks": 2,
+  "carrier": "TLS over a temporary USB adb TCP forward",
+  "context": "bdf7f5aba1dac88ac7f8d88dd76249f51f3f097b4f6dbc5a923fa8b39ce9ee1d",
+  "enrollment_roster_refresh": true,
+  "exact_outbox": true,
+  "fresh_bootstrap_refused": true,
+  "host_binaries": {
+    "candidate": "17a06c3d712ce260cdddcf7dfc9304f813e88da76c05658ceedb313f005d8f29",
+    "release": "a310cbc3a3098ffe9c2a54212ddc58059507893ccd9dc30f4443556d2dffe40d"
+  },
+  "independent_processes": true,
+  "injected_protocol_clock": true,
+  "message": "00000000000000000000000000000000d94ef25feb426971b4f6cdd8857c8f61",
+  "original_context": true,
+  "product_revision": "c4af820e88d9456fb54a1a7f4c159a5a0f998deb",
+  "remote_effect_records": 1,
+  "responder_roster_refreshed_on_device": true,
+  "session": "46626d8bee99baa4a5a771dda3e3a1d2ac13d049a67c5011f7e5c126b0f06f88",
+  "test_protocol_time": 1796191038,
+  "unknown_commit_reconciled": true
+}

@@ -1,0 +1,42 @@
+{
+  "candidate": {
+    "binaries": {
+      "concurrent_service": "3d2699f4657398d6e4a245b698c366d392ffe9f7c91f53f48831086a5078db89",
+      "journal_lifecycle": "d806229028f0fdc95b3c5969587160388dd68ef1b307bca6195ae231bb5173de"
+    },
+    "mode": "qualification",
+    "product_archives": {
+      "q-periapt-backends": "2001e7024c6a15ba2a0939b15a55530132e32da51b7634ce1b8e238fadfe497a",
+      "q-periapt-cli": "6fcffd2cc0b45e574c72f474e08793646056f59ce4ee64e4d4b47377a0b5ad51",
+      "q-periapt-continuity": "01a006791cd9d3c2f6bdcfd9a452656cb9cbc87d88baeba6774ca51f249c31e4",
+      "q-periapt-core": "cba9273e8f95d0a19d6842bf188d3671fa7272aa8976d1438146649d347d8362",
+      "q-periapt-ffi": "4ac5db6ed2229a8b9887f2b4461ea8cdb5217c98fc38588d938b9e2226dbe72b",
+      "q-periapt-host-store": "b6079111e13c0d48fb5a04ce515aaca68d5198c42ebaa4273b4c9840ec625d0b",
+      "q-periapt-kem": "69040343fe12385548e7a51f33a9a7d13ca9bd0d37b73c97544c922b5c11ac45",
+      "q-periapt-mlkem-native-sys": "5cbca2bcd58ef0a2236818b14f2bac423a9bf579a673fc8a55305b569c78823c",
+      "q-periapt-policy": "bd27c85bd9f07bd76bf90cd82c765e38ea61c31acef0d75f6c39f31386b265fc",
+      "q-periapt-rustls": "3228834d3851501addabdbf2ab147ee046ab05ee605d5b057dbee7ab0a19f99d",
+      "q-periapt-sdk": "724307ce601a1df01d992d0f8954c701fa7bd80ca8c2a6134b66f0aa8744fdee",
+      "q-periapt-sig": "1a1ee780f1bef129f8cfb9578017149518ad000d3d4eb323cbffaa592af2a4d6",
+      "q-periapt-wasm": "bae05bd346155e98722590a38c15695331d381c32d9472ad9962e8a8faad86ca"
+    },
+    "product_revision": "c4af820e88d9456fb54a1a7f4c159a5a0f998deb",
+    "release_lock": "6ff20428f7e0be117c8d1346f7f5ff32d3fdc59c5889a1d9206e9770a300822e",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "scheduler": "70253061bc6c45f9265902f5bf441c6351f0f363872590848c992341afd7abe0",
+    "sink": "files",
+    "treatment": "maintenance",
+    "variant": "candidate",
+    "workload_sources": "6a38f16c585e5e1a6721fefc6498a93aafdd804ad96e7bc791afcf537b4a6165"
+  },
+  "control": {
+    "binaries": {
+      "concurrent_service": "f2af35fee720c3c698ef3fce146fc2ab0e11ca29aec4768f0030a16ef46e2fcf",
+      "journal_lifecycle": "d55ffe3eaa27ccdbd7f404852a3cccbd66435bef82102fb42e3b09bbad231df8"
+    },
+    "mode": "qualification",
+    "release_lock": "1797c4db63bae69db6f9f7ae9256a1c6266322a3119fa26f52b1aaff52a5fecc",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "variant": "control"
+  }
+}

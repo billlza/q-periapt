@@ -1,0 +1,8 @@
+{
+  "binary_sha256": "54885afd8f33318b3a4154073e50ec58b495ef8fef79ce4e5645c5ca7ba265db",
+  "host_store_sha256": "b6079111e13c0d48fb5a04ce515aaca68d5198c42ebaa4273b4c9840ec625d0b",
+  "internal_apfs": "verified selection=true reopened=42",
+  "report_sha256": "a171bf4ffdc85e813e6a5953f5ab4f0489d1cd88020d5f5423ee0f3f2b7fa28d",
+  "source_commit": "c4af820e88d9456fb54a1a7f4c159a5a0f998deb",
+  "virtual_apfs": "verified selection=false reopened=42"
+}

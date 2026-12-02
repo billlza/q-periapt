@@ -1,0 +1,82 @@
+{
+  "binaries": {
+    "release": "a310cbc3a3098ffe9c2a54212ddc58059507893ccd9dc30f4443556d2dffe40d",
+    "candidate": "c0f67972bf0e7600dbf0d09a27efa8693978e08cb82a3ed8886c4cd8ee910085"
+  },
+  "mixed_version": {
+    "release-to-candidate-peer-release": {
+      "session": "f27f16c0c09293876eaad5384c6f08c4431e3229ad71134a3445747ee098bd17",
+      "message": "0000000000000000000000000000000032d383f3dec7f7a3a95b1ac9be412a92",
+      "context": "4ccbe03fa833bb08b915c6f20a9a8c60df5ff0113530913f29d5a40b5ab48718",
+      "test_protocol_time": 1796191388,
+      "original_context": true,
+      "exact_outbox": true,
+      "unknown_commit_reconciled": true,
+      "fresh_bootstrap_refused": true,
+      "independent_processes": true,
+      "injected_protocol_clock": true,
+      "application_readbacks": 2,
+      "enrollment_roster_refresh": true,
+      "original_wire_sha256": "7dbc83f101a8e1e59c409e897655b5179c45824cfa8f919ea3fd77f0bb4fcfe2"
+    },
+    "release-to-candidate-peer-candidate": {
+      "session": "9f256cd78f6c11681ad8de195618c5ea8a67d021dfbbf1726acb30c9abd25518",
+      "message": "00000000000000000000000000000000aa740aae4fcc26e7f55b25d2533d21c1",
+      "context": "ff963c36a2af10fda7ff4f5e6a023fa71bbd3871ee4a40563a3177b4d1223279",
+      "test_protocol_time": 1796191394,
+      "original_context": true,
+      "exact_outbox": true,
+      "unknown_commit_reconciled": true,
+      "fresh_bootstrap_refused": true,
+      "independent_processes": true,
+      "injected_protocol_clock": true,
+      "application_readbacks": 2,
+      "enrollment_roster_refresh": true,
+      "original_wire_sha256": "e14438c56609752e0ad69bc2d406eedc7169592f3a96cfe419b1999a1635cd11"
+    },
+    "candidate-to-release-peer-release": {
+      "session": "40cd6c24bbaaff70abed6d331678b350e539f6c364e2ad5b7bea195c1617306e",
+      "message": "000000000000000000000000000000006b7466e43215084fcb2997bddfcabec5",
+      "context": "6d3c817e7781f562e45e747415c0940c8919fffb4de7357f1cc009dfac04fcee",
+      "test_protocol_time": 1796191400,
+      "original_context": true,
+      "exact_outbox": true,
+      "unknown_commit_reconciled": true,
+      "fresh_bootstrap_refused": true,
+      "independent_processes": true,
+      "injected_protocol_clock": true,
+      "application_readbacks": 2,
+      "enrollment_roster_refresh": true,
+      "original_wire_sha256": "2ebdbca7d1e1458542ad4d8bee5bf77ecc65b9ce1c6d05eb8f3e235561c2e641"
+    }
+  },
+  "controls": [
+    "durable::messages::tests::installed_roster_expiry_blocks_cached_context_but_retained_renewal_recovers_messages",
+    "durable::anchoring::tests::credential_preparation::actual_sealed_journal_target_is_the_exact_joint_witness_commit_after_a_lost_reply",
+    "durable::anchoring::tests::restored_client_database_is_rejected_while_witness_remains_ahead",
+    "durable::anchoring::tests::publication_lost_witness_replies_reconcile_every_original_advance_before_release",
+    "durable::messages::tests::fanout::account_fanout_sync_faults_reconcile_all_members_together_at_every_measured_barrier",
+    "durable::messages::tests::send_budget::send_budget_last_slot_sync_faults_never_refund_or_double_charge",
+    "durable::messages::tests::closure::archive::archived_session_closure_recovers_only_sealed_activation_after_sync_faults",
+    "durable::messages::tests::fanout::committed_account_members_cannot_bypass_revoked_recipient_via_individual_replay",
+    "durable::messages::tests::connection_tls::failures::connection_tls_application_failure_and_post_commit_cancellation_never_invent_consumption",
+    "durable::messages::tests::connection_tls::failures::connection_tls_process_cuts_preserve_prekeys_inbox_external_effect_and_exact_ack",
+    "durable::messages::tests::connection_tls::connection_tls_out_of_order_consumption_remains_pending_until_the_real_prefix_closes",
+    "durable::messages::tests::connection_tls::lifecycle::connection_tls_valid_old_epoch_ack_cannot_confirm_a_new_message",
+    "durable::anchoring::tests::both_real_journals_complete_handshake_under_required_witness_policy",
+    "durable::rosters::decode_cache::tests::cache_capacity_does_not_change_valid_input_admission",
+    "durable::rosters::decode_cache::tests::cached_signature_does_not_cache_time_or_current_membership",
+    "durable::rosters::decode_cache::tests::complete_pin_metadata_is_part_of_the_cache_input",
+    "durable::rosters::decode_cache::tests::concurrent_identical_decodes_do_not_duplicate_cache_entries",
+    "durable::rosters::decode_cache::tests::exact_input_reuses_only_successful_historical_verification",
+    "durable::rosters::decode_cache::tests::warm_roster_never_bypasses_record_kind_scope_or_metadata"
+  ],
+  "unit_sha256": "35275e8d2b1ad51994a7f7d08d5a22dc46281c8940aa973604dee074572a955f",
+  "product_revision": "c4af820e88d9456fb54a1a7f4c159a5a0f998deb",
+  "maintenance_treatment": "terminal-full",
+  "storage_sources": {
+    "crates/q-periapt-host-store/src/filesystem.rs": "91aa5ca5221d65495aca2c8f031a0bf4720c51cd8273ef697d1afa1ca4fe6cad",
+    "crates/q-periapt-host-store/src/filesystem/media/commit.rs": "05c7c2d540860dcd745829db4ca6c426ecbcc77a645ab8c3f06f1e0a0cac8fbb",
+    "crates/q-periapt-host-store/src/filesystem/media/commit_tests.rs": "a665025d7424c60f636355106efcc5ed5f04dc25d01a24e9e387215d0528e1e3"
+  }
+}
