@@ -1,0 +1,12 @@
+{
+  "source": "0a9131b12a0397a533bf652815f90d79ee4ed976",
+  "tested_source": "c4af820e88d9456fb54a1a7f4c159a5a0f998deb",
+  "tested_aar_sha256": "eef4551a4ef68ba1e9adfc6448f9e7f5f3253b799b71a8fca6b29195c5958407",
+  "candidate_aar_sha256": "eef4551a4ef68ba1e9adfc6448f9e7f5f3253b799b71a8fca6b29195c5958407",
+  "identical_whole_archive": true,
+  "identical_all_members": true,
+  "changed_members": [],
+  "physical_result_sha256": "64a94bc1d6249be94ff2eda18c1faab85e00ee10e9e97103eb59b51965ef545c",
+  "fresh_device_execution": false,
+  "physical_retest_required": false
+}

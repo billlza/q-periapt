@@ -1,0 +1,163 @@
+{
+  "completed_subruns_before_failure": 22,
+  "error": "unfinished server cleanup: Ok(Err(Disconnected))\nunfinished server cleanup: Ok(Err(Disconnected))\nunfinished server cleanup: Ok(Err(Disconnected))\nunfinished server cleanup: Ok(Err(Disconnected))\nError: Durable(Anchor(Transport(Custom { kind: TimedOut, error: \"anchor attempt deadline expired\" })))\n",
+  "failed": {
+    "binary_sha256": "f2af35fee720c3c698ef3fce146fc2ab0e11ca29aec4768f0030a16ef46e2fcf",
+    "block": 5,
+    "elapsed_ns": 14727376459,
+    "exit": 101,
+    "lanes": 4,
+    "profile": "witness",
+    "test": "measure_concurrent_service",
+    "variant": "control"
+  },
+  "files_retained": {
+    "0-local-4-candidate": {
+      "result.json": "76072dd72c0499d4bb71fccfc98ae82f3539dec3ac00da065d301641b3c60cd5",
+      "run.json": "2c30d83c33b300e36b7714eb397d4d8034225878319c82446ae12d75f45889c1",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "0afe067b6fa897559fb75c9ad50af0ce6b1c2654c4c1d95eb864b286283299ec"
+    },
+    "0-local-4-control": {
+      "result.json": "4d13700194dc31c6bf9c9b3faac93afdb4e7ec62c6954d1eecb3405e5c8a4a83",
+      "run.json": "2a9dc19a5b4a106b61ee89f776bae14e693e63bcb086da091bcd2caf5e642878",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "c7484c967762ee507b1a89293579e6739fd6a7e5e5d272211c657c70efa5888c"
+    },
+    "0-witness-4-candidate": {
+      "result.json": "8b78a23edb72086311b29b7caf5b29d63d2d556ccce6e9408d2d2b4f567646a4",
+      "run.json": "d7290452e6675aa33140d3ac9710f56bba132a6bee8b2502aefd9c0bf8a0125a",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "7872470d919313a3d3005abe0f12c2492c9e2d58baa1347bfcb56dd73beb7156"
+    },
+    "0-witness-4-control": {
+      "result.json": "d6c832c024a349abdbcf1b92d6eb821349b7843eb7cc39656bd43dd918e85450",
+      "run.json": "b618806befb66026a83da978da9bdae89c2ff5e5ca62e7526b1c09a994e03583",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "60a762f1599f8ab23170106facde3562870eb1ff22d2c5b382592de30d239aad"
+    },
+    "1-local-4-candidate": {
+      "result.json": "e827190b56aec5b41b83d2c479569d71c2bfd392a92547023e635b85825a667d",
+      "run.json": "fb8d1b8832700fa74c105c73b29b59c534f95ba95a16fef75162e341fade59be",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "7ac235eb798dc00368521852d8dd601cbd95004dea0b0c4198b0afed2a733c8f"
+    },
+    "1-local-4-control": {
+      "result.json": "b07dce1b4634707da729c0ba8eda0e337708799c7b424b52350652bd54bce75d",
+      "run.json": "4d8789219add8a55e397a9b13d837022f99dd8428cdc11a2fb8befd6c32f950b",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "7112fe8ec18377410815d0bdccc9ef1532bce760945e99e033ff800287015dec"
+    },
+    "1-witness-4-candidate": {
+      "result.json": "2d725cee99ad42709b68cfd73cdf64c5926e9e9bbfc679c8c81036af922e795f",
+      "run.json": "e4b8b4f5a2f1bc4a9c6f7bd4869d2314960fed63030c4cfa2667393cc39414cb",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "6aad009f021500cfd1b620fc214ac2f8e0826adf40a7578b3d618462a63d1639"
+    },
+    "1-witness-4-control": {
+      "result.json": "6c3ca29f1d369bd813f0021187a1db1dcf33c0867a17577e7c3dfa2ff99781e9",
+      "run.json": "309430835400cafc7966bb75f2ec91ee4eb79f591511a73b4b1d3f44f74e5d26",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "53c6eff95cb002d2a01de3b5ce60eae2eb8d94984bb32c768ee2e90607c78b0b"
+    },
+    "2-local-4-candidate": {
+      "result.json": "b6bac6014e1a1de3e8b154fdd09996b610268484666e205d2c9d97be7a0d6f4c",
+      "run.json": "7b103d92e0cf6980bb67ee527268629e1f24a0d192a0e0f6dfbb16fa178e6727",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "6c8b68946a7afa19ef39f7c6ee89582e49d1475c6ec66e20c2ba7872e0910b98"
+    },
+    "2-local-4-control": {
+      "result.json": "cdf877ea274d82863539caa7cb6d66f471ae23f7f99d5c384c9f7358938b9fba",
+      "run.json": "46838f2d9473f9156dd36191728462047ca76f72b88e54c5d6e8b3585f673244",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "9e66e42c9aa5b6330560378386f2b1594d595af53f3dc05ecf91efd20ce182db"
+    },
+    "2-witness-4-candidate": {
+      "result.json": "1edd6f53220ed36bfde18af64a2a49a6c7608d9da7d650c807f492c2e58aada2",
+      "run.json": "85d2a9b0161f00d0fe41e1cfb30bf36002b44e8b95ff8183df371a2c59999aa5",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "65f0179e5b8e59a23bd0b7dc1bd09e48f655bde027f43ffc50722cd2ab2ff0a8"
+    },
+    "2-witness-4-control": {
+      "result.json": "39d004ddd20dceb54df22f368b9656d617cfe6e195dffde63fb211ee45c7e937",
+      "run.json": "adb2233b9709a05836956f0528b81632749759c1cbc0279b2919abd0e8afeda5",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "7c200715859aea1659b61c8d62f615b4f583076254cae5067d39a8e480badfd2"
+    },
+    "3-local-4-candidate": {
+      "result.json": "308265bd380961acf6e0fe86b7f10147583a9d0f5494fdd6b08ecaacaac35d2b",
+      "run.json": "bcac4d817af47eb8eed3d271462fdd951f647f251638cf706efe3000fb85da5d",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "58cd766d405d5d171d580c0c60b2e0af3f5325e89e59370daf3ce579694ecdb3"
+    },
+    "3-local-4-control": {
+      "result.json": "db0698eb4e9ea488062898aa22065f65c90e0b14b623b61086b2cd319c2ee215",
+      "run.json": "66c7fa6f909888faa966f6ce4fffc049a72e6f1909d1aa0f001ed120c754c80c",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "8f9017714b16294d69603bddb57d5335ae924d288803d0fe7061f4b16794c381"
+    },
+    "3-witness-4-candidate": {
+      "result.json": "d9fce8addf5a1f27d0e0e9c8c609acc6cee3b0f932ae5e7335fae6914b6352e9",
+      "run.json": "ca19bb03c9f848993b70dc4fd68823a8f4e2bf7f854264164a23d2bd6d890a9f",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "3ef5db1fae4710f7d39a3618112363efa6dac171b6519be63afac1bc03ac75c8"
+    },
+    "3-witness-4-control": {
+      "result.json": "cf4a1393f881e30e47e977e82042e52be35f21215e42ebff90b4220570ba12d0",
+      "run.json": "2951a98771f8da04187bf90c178bdb296f13710c90e70751fc50e1d3f941485e",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "2c403a5b34b0e31eac8560c598af41e3b39e9715a340671f42af980d48a1c60f"
+    },
+    "4-local-4-candidate": {
+      "result.json": "4141fde2eec059c398bd3c9e3636fff4f962e3c13bb6d917ddce7ddb81afdfc7",
+      "run.json": "b8b411815ecd65472248af95fc8ecd85536924a84b3b593492295edb6ba28b3d",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "ec4a73d76b793454eda73b5291810e58e1303143bacd0df5257c039d1ed6ba62"
+    },
+    "4-local-4-control": {
+      "result.json": "aa84a98573a8abb5b9924d62eac2a909a0c5b2c494206f86456d3cc911373a58",
+      "run.json": "cf6c87564c34154620fc9eb2f6be1879cf8422a8eed77a9fe4d728f9b4e55c5a",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "698c010dbd1b0f8daa7c9451fe789ec9c5c465c0370a5954de3a5624b6d0e26a"
+    },
+    "4-witness-4-candidate": {
+      "result.json": "04417ad70f4a398290b7231af1134f037e154d4de9ecb8c493bd96bd996742c7",
+      "run.json": "bf96be9fc8ac49969806971dbc52863c130b7f7d61b54802f88be61fdd34dfeb",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "d91ad9c91157a2e78b79fc092443c80377da778705d0964e7f93763ea47f31cc"
+    },
+    "4-witness-4-control": {
+      "result.json": "3f59ab29dc8c5b2e473da39e23a23e290555bfb052ad2361f4e18e745aae46fe",
+      "run.json": "e635b068356ab699e9c25471772c14f2c68e576114ea4eb254339c4373ffd8d6",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "b47cf28342f6e2450f722ca98c11f4393f79d0a632bbc3a64486129e75cade7d"
+    },
+    "5-local-4-candidate": {
+      "result.json": "ad92b7ec1167cb1d41a02ee8c5923b7bc6c66126dde45579b58ebc96d8d8cc8b",
+      "run.json": "c4d8fa1f365796383794df1b2a9d60258eae9af73643b9580396c93b8d8725af",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "777dc3b80d6862ceb76a9d92b457f04faa0ac4c7d6db5cc9920fce6e6bf26f2e"
+    },
+    "5-local-4-control": {
+      "result.json": "7ba3324948078e469c8350a6effeb35499ab6904a0c1670f1909ecf8ed777f88",
+      "run.json": "0df05e6e907d3ac37d575ce02416604f5b29efcc11ac7926ad5b6d98d457f650",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "e90f6cf200c8b49733889484eaa4e10d16aa6b080e902f4d226cdf212b608dd8"
+    },
+    "5-witness-4-control": {
+      "run.json": "ca1ef572f91f71ad2d4b882ef632150bf81bfa8b73ee7f9ebcee21d1d5c18a92",
+      "stderr": "fee5c32e061f03c32ce3d3d75a3ea0eea3af6876c63726227783b1f56632427e",
+      "stdout": "1caa041148599b312f39b20fd3233e3c35c3c10db339ee3b6e07c5ee3aee5e5c"
+    }
+  },
+  "inputs_sha256": "564585eef801c6e6e7df4d118b6f416252931e3f92f6eac94ca0142c4ff22008",
+  "original_archive_created": false,
+  "original_schedule_sha256": "28161b823098238bcf62d0fa18b5a45f2c0fb0175327be757b92ef3c0b7a769e",
+  "power_observations": [
+    "2026-12-02 09:32:10 +0000 Sleep               \tEntering Sleep state due to 'Clamshell Sleep':TCPKeepAlive=active Using Batt (Charge:100%) 490 secs  ",
+    "2026-12-02 09:40:20 +0000 DarkWake            \tDarkWake from Deep Idle [CDNP] : due to smc.sysState.Wake(0x70070000) wifibt SMC.OutboxNotEmpty/ Using BATT (Charge:100%) 45 secs   "
+  ],
+  "rates_admitted_from_partial_window": false,
+  "retry": "all eight paired blocks for both profiles with the original inputs, deadlines and schedule",
+  "source": "0a9131b12a0397a533bf652815f90d79ee4ed976"
+}

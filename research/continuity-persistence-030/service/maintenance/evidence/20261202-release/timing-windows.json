@@ -1,0 +1,100 @@
+{
+  "events": [
+    {
+      "at": "2026-12-02T08:34:03.402823+00:00",
+      "message": "local release operators reserved"
+    },
+    {
+      "at": "2026-12-02T08:34:07.222989+00:00",
+      "message": "isolated workload started",
+      "workload": "020-selected-offered"
+    },
+    {
+      "archive_bytes": 507010,
+      "at": "2026-12-02T08:38:41.553955+00:00",
+      "message": "original measurement finished",
+      "workload": "020-selected-offered"
+    },
+    {
+      "at": "2026-12-02T08:38:43.062467+00:00",
+      "message": "isolated workload started",
+      "workload": "020-selected-throughput"
+    },
+    {
+      "archive_bytes": 1906068,
+      "at": "2026-12-02T08:48:18.688803+00:00",
+      "message": "original measurement finished",
+      "workload": "020-selected-throughput"
+    },
+    {
+      "at": "2026-12-02T08:48:20.998385+00:00",
+      "message": "isolated workload started",
+      "workload": "021-direct-offered"
+    },
+    {
+      "archive_bytes": 507102,
+      "at": "2026-12-02T08:52:11.726307+00:00",
+      "message": "original measurement finished",
+      "workload": "021-direct-offered"
+    },
+    {
+      "at": "2026-12-02T08:52:13.167014+00:00",
+      "message": "isolated workload started",
+      "workload": "021-direct-throughput"
+    },
+    {
+      "archive_bytes": 1906180,
+      "at": "2026-12-02T09:00:32.272281+00:00",
+      "message": "original measurement finished",
+      "workload": "021-direct-throughput"
+    },
+    {
+      "at": "2026-12-02T09:00:39.662356+00:00",
+      "available": true,
+      "message": "original SDK dispatch checked"
+    },
+    {
+      "at": "2026-12-02T09:00:40.676528+00:00",
+      "message": "isolated workload started",
+      "workload": "020-direct-offered"
+    },
+    {
+      "archive_bytes": 506944,
+      "at": "2026-12-02T09:05:13.768966+00:00",
+      "message": "original measurement finished",
+      "workload": "020-direct-offered"
+    },
+    {
+      "at": "2026-12-02T09:05:14.780921+00:00",
+      "message": "isolated workload started",
+      "workload": "020-direct-throughput"
+    },
+    {
+      "archive_bytes": 1905879,
+      "at": "2026-12-02T09:21:10.987547+00:00",
+      "message": "original measurement finished",
+      "workload": "020-direct-throughput"
+    },
+    {
+      "at": "2026-12-02T09:21:11.981990+00:00",
+      "message": "isolated workload started",
+      "workload": "020-maintenance-offered"
+    },
+    {
+      "archive_bytes": 506834,
+      "at": "2026-12-02T09:25:40.184366+00:00",
+      "message": "original measurement finished",
+      "workload": "020-maintenance-offered"
+    },
+    {
+      "at": "2026-12-02T09:25:41.227965+00:00",
+      "message": "isolated workload started",
+      "workload": "020-maintenance-throughput"
+    },
+    {
+      "at": "2026-12-02T09:40:22.098680+00:00",
+      "message": "local producer scheduling restored"
+    }
+  ],
+  "source": "0a9131b12a0397a533bf652815f90d79ee4ed976"
+}

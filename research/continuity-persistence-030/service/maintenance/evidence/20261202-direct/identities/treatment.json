@@ -1,0 +1,33 @@
+{
+  "binaries": {
+    "concurrent_service": "90c0724cfbc57cc0e5deae14e571e1547324d882d13c15cdbf45bf3f276e5c69",
+    "journal_lifecycle": "68a554a248a8eced23ad6e9987f70176994400d34d343392b8c29400c1993af8"
+  },
+  "file_completion_sources": {
+    "crates/q-periapt-host-store/src/filesystem/media/commit.rs": "f46808e8bac58a65d1ceeeae444df9b88ab8ac8ca09595820413e1c3f6ad1675"
+  },
+  "mode": "qualification",
+  "product_archives": {
+    "q-periapt-backends": "e41c8619c6f1cee366b2cc29f29eeeb7527e0f432ca75b44a1feebce8babd026",
+    "q-periapt-cli": "643884974ab794568aab74fdf485c54d1e92867b54aa24242d5824b381a624e4",
+    "q-periapt-continuity": "01a006791cd9d3c2f6bdcfd9a452656cb9cbc87d88baeba6774ca51f249c31e4",
+    "q-periapt-core": "8386cc581a39deb77d3c2345633b7723856239cfdd9d34f0527bd44858028560",
+    "q-periapt-ffi": "5c42facd2c1f9b2b31bf0556c97352a214495e1aa8da75a9909e594a326e1e82",
+    "q-periapt-host-store": "878fb0110505bbc19081510a441c09795b4fdbb46e8b60a7c07e3f6c80113a01",
+    "q-periapt-kem": "2fd8249a11fd14c5f54310d98bbeabd05d5a4369e6c3367665fd62f414d2cd36",
+    "q-periapt-mlkem-native-sys": "ef7d3d780ed0245a1b576e118b23462fe907e9e6be9e0fc1057b3b6e596eccda",
+    "q-periapt-policy": "5a30ac1c7cb432dec0bb8cefb7a98a7bad423f9f7674ece4d4cca5a08fd9964e",
+    "q-periapt-rustls": "6cd2a4810956a16fbfa182c042ee8593e3931828505ddfeda83373abfe31b324",
+    "q-periapt-sdk": "8d654f2a36bf3949f85aedefb369c5e5b475f404d4df84175c70666f662aede6",
+    "q-periapt-sig": "3c3ea999452e1d997e9e6231d67971d5f6818ef5d872f51d2c0334b6dc21fff9",
+    "q-periapt-wasm": "e442ef30d654f6fa798de0136ad2ef212acfa107aaa83644c6fb738b7f35006d"
+  },
+  "product_revision": "867e92510a776d14e65bcfd9ae37395461047478",
+  "release_lock": "6ff20428f7e0be117c8d1346f7f5ff32d3fdc59c5889a1d9206e9770a300822e",
+  "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "scheduler": "70253061bc6c45f9265902f5bf441c6351f0f363872590848c992341afd7abe0",
+  "sink": "files",
+  "treatment": "direct-full",
+  "variant": "candidate",
+  "workload_sources": "6a38f16c585e5e1a6721fefc6498a93aafdd804ad96e7bc791afcf537b4a6165"
+}

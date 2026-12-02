@@ -1,0 +1,12 @@
+{
+  "all_32_subruns_completed": true,
+  "archive_sha256": "3919312d0236d6c24dbc2013d9181734adf1d90863867504ed88eee109135132",
+  "end": "2026-12-02T10:31:32.551054+00:00",
+  "genuine_control_failure": "9ee0e6ba1504d76f396f9e15dcf05f4597ce39c5a714371aa57845b8f1f917bf",
+  "pin": "564585eef801c6e6e7df4d118b6f416252931e3f92f6eac94ca0142c4ff22008",
+  "receipt_sha256": "be190731c348de177ff410307286643f329064c4259dd2ea5ccabdbaf1917e99",
+  "source": "0a9131b12a0397a533bf652815f90d79ee4ed976",
+  "start": "2026-12-02T10:22:05.567506+00:00",
+  "unchanged_schedules": true,
+  "workload": "020-maintenance-throughput"
+}

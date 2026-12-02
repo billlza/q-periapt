@@ -1,0 +1,10 @@
+{
+  "source": "0a9131b12a0397a533bf652815f90d79ee4ed976",
+  "pin": "564585eef801c6e6e7df4d118b6f416252931e3f92f6eac94ca0142c4ff22008",
+  "all_pairs": 8,
+  "opened": "2026-12-02T10:22:03.279949+00:00",
+  "completed_preflight": "239b2b105717e31cead840ac198cbb630a864202",
+  "clamshell_open": true,
+  "temporary_idle_sleep_assertion": true,
+  "power_source": "Now drawing from 'Battery Power'"
+}

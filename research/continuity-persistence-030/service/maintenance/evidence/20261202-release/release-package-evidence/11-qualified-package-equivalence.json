@@ -1,0 +1,240 @@
+{
+  "source_pair": [
+    "867e92510a776d14e65bcfd9ae37395461047478",
+    "0a9131b12a0397a533bf652815f90d79ee4ed976"
+  ],
+  "archives": {
+    "q-periapt-backends": {
+      "members": 42,
+      "readme_source_digests": [
+        "b33accad8659c3437bfb14af3372ffb8de2b7fd31441e6d434a18424f89e3c83",
+        "6772ec63264e7a443092bda4376400f8166d4cef18d06511fd09180c31d4e09c"
+      ],
+      "original_differing_members": [
+        ".cargo_vcs_info.json",
+        "Cargo.lock",
+        "README.md"
+      ],
+      "checked_local_archive_references": [
+        "q-periapt-core",
+        "q-periapt-kem",
+        "q-periapt-mlkem-native-sys",
+        "q-periapt-sig"
+      ],
+      "canonical_members_sha256": "0e26d37aa0414a81acedbe99c42c6377a84521d5c3d8ce7ba996856b1317c129"
+    },
+    "q-periapt-cli": {
+      "members": 21,
+      "readme_source_digests": [
+        "83089428134b7a583faf161ffad3c50dd45363bd58908287ad708ea224a290dc",
+        "59960c4c5c628807ddd37e8ec4b12a812ca3faf20ae80d4bfe160aecf89e2b01"
+      ],
+      "original_differing_members": [
+        ".cargo_vcs_info.json",
+        "Cargo.lock",
+        "README.md"
+      ],
+      "checked_local_archive_references": [
+        "q-periapt-backends",
+        "q-periapt-core",
+        "q-periapt-host-store",
+        "q-periapt-kem",
+        "q-periapt-mlkem-native-sys",
+        "q-periapt-policy",
+        "q-periapt-rustls",
+        "q-periapt-sdk",
+        "q-periapt-sig"
+      ],
+      "canonical_members_sha256": "eddf75bec70d4f19217bb9964c11433c6dab390ca82b298591587264e6c6cd3f"
+    },
+    "q-periapt-core": {
+      "members": 9,
+      "readme_source_digests": [
+        "75146e8d58565646a059550bba5a133eb9cc559e1136915dc689b655e38a83d3",
+        "644582c96a292e296b4640e92d92ce166614b8221bbe8de0292f48abc206e302"
+      ],
+      "original_differing_members": [
+        ".cargo_vcs_info.json",
+        "README.md"
+      ],
+      "checked_local_archive_references": [],
+      "canonical_members_sha256": "b26cbe657b6039d555eda8bcc5b0fbbcb7a4ac3df688d76ba7a4dacdf0660df2"
+    },
+    "q-periapt-ffi": {
+      "members": 29,
+      "readme_source_digests": [
+        "7f68fb3321faa7d4a6c8604b64795e7a86134b334f1c5be27aa43a3e265b7a3b",
+        "f0a6fc6166c6463908937b58ece1e11671afd11a38a1046aea6bb466252f0f9f"
+      ],
+      "original_differing_members": [
+        ".cargo_vcs_info.json",
+        "Cargo.lock",
+        "README.md"
+      ],
+      "checked_local_archive_references": [
+        "q-periapt-backends",
+        "q-periapt-core",
+        "q-periapt-host-store",
+        "q-periapt-kem",
+        "q-periapt-mlkem-native-sys",
+        "q-periapt-policy",
+        "q-periapt-rustls",
+        "q-periapt-sdk",
+        "q-periapt-sig"
+      ],
+      "canonical_members_sha256": "a2d6b860f4fd54b2aa7a8c2cf5ea323da062fcff0ae2df20138589f880a9c8f8"
+    },
+    "q-periapt-host-store": {
+      "members": 44,
+      "readme_source_digests": [
+        "21df921daed1aa5e88f5af7c165467dd2adcfb011bd2feb38d48d449f19fe50f",
+        "919ab36e379f02b39d0794edc32980997649b5e61fc74f0150f64b60b4077282"
+      ],
+      "original_differing_members": [
+        ".cargo_vcs_info.json",
+        "Cargo.lock",
+        "README.md"
+      ],
+      "checked_local_archive_references": [
+        "q-periapt-backends",
+        "q-periapt-core",
+        "q-periapt-kem",
+        "q-periapt-mlkem-native-sys",
+        "q-periapt-policy",
+        "q-periapt-sdk",
+        "q-periapt-sig"
+      ],
+      "canonical_members_sha256": "188d9456adc7419835260d1b3a49c2ea1b79c302eb9a1f7ffc5311468bc5238f"
+    },
+    "q-periapt-kem": {
+      "members": 9,
+      "readme_source_digests": [
+        "2066233894f8d37f5e04546aab2b6c6e06bea302418e9d0d7cf47c582192ee04",
+        "16dd09babf1fd0bc2c4ee63a86db5839810e393c0d5da224d306f4cafb7598a7"
+      ],
+      "original_differing_members": [
+        ".cargo_vcs_info.json",
+        "Cargo.lock",
+        "README.md"
+      ],
+      "checked_local_archive_references": [
+        "q-periapt-core"
+      ],
+      "canonical_members_sha256": "7552ec9dec9d8ba60d9c65aa98777cd0d649fdd47069c23ef4812b2fcabc6526"
+    },
+    "q-periapt-mlkem-native-sys": {
+      "members": 167,
+      "readme_source_digests": [
+        "a803bc0deefefe572e69f278271fa0c24d31810a5a6b77e754e7ddaab5cc8c66",
+        "9df840d3388462a6dcc01622347154feffcd227a6482b143bcf7314662ed67ea"
+      ],
+      "original_differing_members": [
+        ".cargo_vcs_info.json",
+        "README.md"
+      ],
+      "checked_local_archive_references": [],
+      "canonical_members_sha256": "15afba4e6b25e5fd26a0530dfc6cb143c6468f1892c895b3fc1cf4941d2c8ee0"
+    },
+    "q-periapt-policy": {
+      "members": 9,
+      "readme_source_digests": [
+        "a29b78fc02f369f6553b0ada5200db37f3434bdcd150c09752ef21e1de181c9b",
+        "e7e90fc785dfb0a8ae2b12fc43699146848f1a546a134ba83a4ea4eddc62f34c"
+      ],
+      "original_differing_members": [
+        ".cargo_vcs_info.json",
+        "Cargo.lock",
+        "README.md"
+      ],
+      "checked_local_archive_references": [
+        "q-periapt-backends",
+        "q-periapt-core",
+        "q-periapt-mlkem-native-sys",
+        "q-periapt-sig"
+      ],
+      "canonical_members_sha256": "586c96b4e039a554ddc6fe3586321091b9bdc59c3e6a04c55ab52cf55fc536f7"
+    },
+    "q-periapt-rustls": {
+      "members": 18,
+      "readme_source_digests": [
+        "e67644611b7d596cc6f6c18ef40d1e5af65a525d538278f625c9d9a3bb58c690",
+        "8e7e9c10ba9b8eb88a164766f9ad1397b55bd5532c8deb97e0ec972db1db231c"
+      ],
+      "original_differing_members": [
+        ".cargo_vcs_info.json",
+        "Cargo.lock",
+        "README.md"
+      ],
+      "checked_local_archive_references": [
+        "q-periapt-backends",
+        "q-periapt-core",
+        "q-periapt-host-store",
+        "q-periapt-kem",
+        "q-periapt-mlkem-native-sys",
+        "q-periapt-policy",
+        "q-periapt-sdk",
+        "q-periapt-sig"
+      ],
+      "canonical_members_sha256": "7813bd28bdfe34859b63398c912b9db55d8b7ec997b5d5291f768a3953644622"
+    },
+    "q-periapt-sdk": {
+      "members": 14,
+      "readme_source_digests": [
+        "2d07388f05207a92eeaa47ec5fb1d9d32508b0699bad18ae8e7dc76010087b45",
+        "c7264c631daf9f46332630289f0ad70a2e9de3f2bd94a12d9f0d2426f01101f2"
+      ],
+      "original_differing_members": [
+        ".cargo_vcs_info.json",
+        "Cargo.lock",
+        "README.md"
+      ],
+      "checked_local_archive_references": [
+        "q-periapt-backends",
+        "q-periapt-core",
+        "q-periapt-kem",
+        "q-periapt-mlkem-native-sys",
+        "q-periapt-policy",
+        "q-periapt-sig"
+      ],
+      "canonical_members_sha256": "30ff1da5cd267c487110663c5c9c5b6d010fc9e5ca1d95e3458907c7ad0ae34f"
+    },
+    "q-periapt-sig": {
+      "members": 9,
+      "readme_source_digests": [
+        "49172ef5054b591f94c89ba33a6ff0264ecc1a951be6de7aebbc8695ebf36ab6",
+        "3338d9c11fb975961fa28b4d9d558583ed2fa485337de4399bd70e9f36bfc79e"
+      ],
+      "original_differing_members": [
+        ".cargo_vcs_info.json",
+        "Cargo.lock",
+        "README.md"
+      ],
+      "checked_local_archive_references": [
+        "q-periapt-core"
+      ],
+      "canonical_members_sha256": "691cc4cbb8ff43825897de2c6931efb242304223b60a96ff4b99c447a2b57829"
+    },
+    "q-periapt-wasm": {
+      "members": 9,
+      "readme_source_digests": [
+        "1f74f6f78bffefd26246e41585502d537816ef5318a0cb980530832a9ce0eb06",
+        "ab0bbf93d8f2d4ee08dda18af76b5aeba88c84a025be4118d36696cf5f1698a2"
+      ],
+      "original_differing_members": [
+        ".cargo_vcs_info.json",
+        "Cargo.lock",
+        "README.md"
+      ],
+      "checked_local_archive_references": [
+        "q-periapt-backends",
+        "q-periapt-core",
+        "q-periapt-kem",
+        "q-periapt-mlkem-native-sys",
+        "q-periapt-policy",
+        "q-periapt-sig"
+      ],
+      "canonical_members_sha256": "f3c450ef527c4c9682e5b3c8c196a17034e2722bef47e83e5d62f66c34ad3f04"
+    }
+  },
+  "equal_runtime_sources_after_verifying_both_distinct_readmes_vcs_and_internal_checksums": true
+}

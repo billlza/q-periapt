@@ -21,3 +21,20 @@ Package readback subsequently found stale installation commands in all twelve pu
 A later release check found that the CLI's temporary replacement could inherit access entries before receiving report bytes. The product repair selected `268a899e349f769cf486e8e319fb06025fa134e5`. Its ordinary service, Witness and host-store source files match the preceding candidate. Build the workload from its own thirteen installed archives and repeat the same two original 0.2.0 comparisons in a separate directory under the release suite. Perform that replication regardless of its result, and keep the earlier source and the registered research treatments identifiable in their own comparisons. A new mixed-version recovery run uses the same selected source.
 
 The release team subsequently corrected the Windows metadata test's PowerShell dependency and the package and static-analysis inventories. The selected merge source is `77e47f44e2b7fe4498b817a54e32fceafc8378ed`, tree `e384dfc5dffb19d0103a6cd16b6810d27a91cab7`. Repeat both registered workloads with this source's own twelve SDK archives and Continuity archive, and retain the previously registered comparison at `268a899e`. Each uses the original published 0.2.0 control and eight alternating blocks per profile. Freeze each binary pair before opening its timing window. Verify all three mixed-version cases, the original Witness and local recovery controls, and the five physical-file completion cuts on the qualified Mac. The patch release accepts its existing correctness and recovery contract. The twofold-throughput objective remains a separate research decision for 0.3.0.
+
+## Observed service results
+
+The direct completion increased local four-pair throughput by 18.4% against its 0.2.1 control and Witness throughput by 4.0%. Its offered latencies increased by 2.1% and 2.3%. The call site matters even where both variants require each database to complete the same full-device flush. These results do not justify shipping the direct treatment. Each row below uses fresh paired runs. The support columns give the number of pairs meeting the 30% latency or twofold throughput threshold, out of eight. [Replayed direct comparison](evidence/20261202-direct/results.json) · [Physical-file and mixed-version recovery](evidence/20261202-direct/recovery/proof/RESULTS.json)
+
+| Control and candidate | Profile | Offer p50 in ms | Latency support | Confirmations per second | Throughput ratio | Throughput support |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 0.2.0 and 0.2.1 default at `867e9251` | Local | 161.53 → 90.08 | 8/8 | 12.75 → 15.42 | 1.210× | 0/8 |
+| Same comparison | Witness | 289.00 → 156.79 | 8/8 | 5.62 → 9.62 | 1.712× | 2/8 |
+| 0.2.1 default and direct completion | Local | 91.29 → 93.19 | 0/8 | 13.82 → 16.37 | 1.184× | 0/8 |
+| Same comparison | Witness | 155.34 → 158.84 | 0/8 | 9.52 → 9.91 | 1.040× | 0/8 |
+| 0.2.0 and direct completion | Local | 157.24 → 93.99 | 8/8 | 12.81 → 16.72 | 1.305× | 0/8 |
+| Same comparison | Witness | 297.94 → 165.75 | 8/8 | 5.63 → 9.81 | 1.744× | 1/8 |
+| 0.2.0 and 0.2.1 default at `0a9131b1` | Local | 151.59 → 90.63 | 8/8 | 12.97 → 15.59 | 1.202× | 0/8 |
+| Same comparison | Witness | 279.38 → 158.21 | 8/8 | 6.05 → 10.23 | 1.693× | 1/8 |
+
+The first throughput run at `0a9131b1` ended during the published 0.2.0 Witness control when its original deadline expired. macOS recorded 490 seconds of clamshell sleep in that window. We retained its exit status, file digests and the power log, excluded the incomplete window, and repeated the entire 32-run schedule with the same executables, inputs and deadlines. The completed repeat and the original offered run recovered 3,840 application effects. The three direct-completion comparisons recovered another 11,520. These counts refer to separate workload runs. [Release results](evidence/20261202-release/results.json) · [Interrupted run](evidence/20261202-release/interruptions/interrupted-throughput.json) · [Repeat receipt](evidence/20261202-release/interruptions/retry-success.json)
