@@ -1,0 +1,262 @@
+--- a/research/continuity-identity-candidate/src/anchor/store.rs
++++ b/research/continuity-identity-candidate/src/anchor/store.rs
+@@ -72,6 +72,7 @@
+ use renewal::{CredentialRenewalRecord, PolicyAuthority};
+ 
+ mod commands;
++mod grouped_advances;
+ mod transferred;
+ mod transferred_control;
+ pub use transferred_control::AnchorTransferredControl;
+@@ -453,33 +454,11 @@
+         let pin = self.pin()?;
+         let request = incoming(&pin, wire)?;
+         let mut image = self.image()?;
+-        if image.subject_retired(request.subject) || image.subject_frozen(request.subject) {
+-            return Err(Error::Scope.into());
+-        }
+-        image.require_adopted(request.subject)?;
+-        let entry = image
+-            .entries
+-            .get_mut(&request.subject.id(&image.namespace))
+-            .ok_or(Error::Scope)?;
+-        if entry.subject != request.subject {
+-            return Err(Error::Scope.into());
+-        }
+-        entry
+-            .device
+-            .verify(Purpose::AnchorRequest, request.body, request.signature)?;
+-        let (outcome, changed) = entry.execute(&request, now)?;
+-        let (head, last) = (entry.head, entry.last);
+-        if changed {
++        let decision = image.evaluate_original(&request, now)?;
++        if decision.changed {
+             self.persist(&mut image)?;
+         }
+-        let active = self.active.as_ref().ok_or(DurableError::Closed)?;
+-        match reply(&pin, &active.signer, &request, outcome, head, last) {
+-            Ok(wire) => Ok(wire),
+-            Err(error) => {
+-                self.close();
+-                Err(AnchorError::ReplyUnavailable(error))
+-            }
+-        }
++        self.sign_final(&pin, &request, &decision)
+     }
+     fn image(&mut self) -> Result<Image, DurableError> {
+         let image = self.handoff_image()?;
+--- /dev/null
++++ b/research/continuity-identity-candidate/src/anchor/store/grouped_advances.rs
+@@ -0,0 +1,100 @@
++// SPDX-License-Identifier: Apache-2.0 OR MIT
++//! Sharing a durable commit among already pending, independent ordinary Advances.
++use super::*;
++
++pub(super) struct Decision {
++    outcome: AnchorOutcome,
++    pub(super) changed: bool,
++    head: AnchorHead,
++    last: Option<[u8; 32]>,
++}
++
++impl Image {
++    pub(super) fn evaluate_original(&mut self, request: &Incoming<'_>, now: u64) -> Result<Decision, AnchorError> {
++        if self.subject_retired(request.subject) || self.subject_frozen(request.subject) {
++            return Err(Error::Scope.into());
++        }
++        self.require_adopted(request.subject)?;
++        let entry = self.entries.get_mut(&request.subject.id(&self.namespace)).ok_or(Error::Scope)?;
++        if entry.subject != request.subject {
++            return Err(Error::Scope.into());
++        }
++        entry.device.verify(Purpose::AnchorRequest, request.body, request.signature)?;
++        let (outcome, changed) = entry.execute(request, now)?;
++        Ok(Decision { outcome, changed, head: entry.head, last: entry.last })
++    }
++}
++
++impl AnchorStore {
++    pub(super) fn sign_final(&mut self, pin: &AnchorPin, request: &Incoming<'_>, decision: &Decision)
++        -> Result<Vec<u8>, AnchorError> {
++        let active = self.active.as_ref().ok_or(DurableError::Closed)?;
++        match reply(pin, &active.signer, request, decision.outcome, decision.head, decision.last) {
++            Ok(wire) => Ok(wire),
++            Err(error) => {
++                self.close();
++                Err(AnchorError::ReplyUnavailable(error))
++            }
++        }
++    }
++
++    /// Try a single durable image selection for two to four already received requests.
++    /// The caller owns the writer and samples its trusted clock when dispatching the group.
++    /// `Ok(None)` selects the ordinary single-request handler for each original frame.
++    /// No response has been issued and this call has committed no state in that case.
++    /// On a storage or signing error, withhold every reply and reconcile the exact requests.
++    /// The admission callback checks each member's original deadline before the shared commit.
++    pub fn try_handle_ready_advances(
++        &mut self,
++        frames: &[&[u8]],
++        now: u64,
++        admit_commit: impl FnOnce() -> Result<(), DurableError>,
++    ) -> Result<Option<Vec<Vec<u8>>>, AnchorError> {
++        if !(2..=4).contains(&frames.len()) {
++            return Ok(None);
++        }
++        let active = self.active.as_ref().ok_or(DurableError::Closed)?;
++        if active.transferred.is_some() {
++            return Ok(None);
++        }
++        let pin = self.pin()?;
++        let mut requests: Vec<Incoming<'_>> = Vec::with_capacity(frames.len());
++        for frame in frames {
++            if crate::anchor::transferred::is_request(frame) {
++                return Ok(None);
++            }
++            let Ok(request) = incoming(&pin, frame) else {
++                return Ok(None);
++            };
++            if !matches!(request.operation.0, Command::Advance(_, _))
++                || requests.iter().any(|other| other.subject == request.subject) {
++                return Ok(None);
++            }
++            requests.push(request);
++        }
++        let mut image = self.image()?;
++        if image.handoff.is_some() {
++            return Ok(None);
++        }
++        let Some(final_revision) = image.revision.checked_add(requests.len() as u64)
++            .filter(|r| *r < u64::MAX) else {
++            return Ok(None);
++        };
++        let mut decisions = Vec::with_capacity(requests.len());
++        for request in &requests {
++            match image.evaluate_original(request, now) {
++                Ok(d) if d.changed && d.outcome == AnchorOutcome::Advanced => decisions.push(d),
++                Ok(_) | Err(AnchorError::Rejected(_)) => return Ok(None),
++                Err(error) => return Err(error),
++            }
++        }
++        // Selection performs the final increment and checks the old authenticated image digest.
++        // Every accepted Advance consumes its ordinary per-image revision.
++        image.revision = final_revision - 1;
++        self.persist_image_checked(&mut image, true, admit_commit)?;
++        let wires = requests.iter().zip(&decisions)
++            .map(|(r, d)| self.sign_final(&pin, r, d))
++            .collect::<Result<Vec<_>, _>>()?;
++        Ok(Some(wires))
++    }
++}
+--- a/research/continuity-identity-candidate/src/anchor/store/tests.rs
++++ b/research/continuity-identity-candidate/src/anchor/store/tests.rs
+@@ -2507,3 +2507,109 @@
+ 
+ #[path = "replacement_tests.rs"]
+ mod replacement;
++
++fn two_ready_advances(first: &mut Case, second: &Case) -> [AnchorRequest; 2] {
++    let (policy, device, _) = second.peer.responder.inventory_inputs().expect("second owner");
++    first.store.enroll(&second.genesis, device, policy, 150).expect("enroll second journal");
++    let one = AnchorOperation::advance(initial(first), [41; 32]).expect("first Advance");
++    let two = AnchorOperation::advance(initial(second), [42; 32]).expect("second Advance");
++    [request(first, one), AnchorRequest::new(&first.pin, second.genesis.subject(), two, &second.peer.signer_r).expect("second signed Advance")]
++}
++
++#[test]
++fn ready_advances_reopen_both_exact_commands_and_preserve_individual_replies() {
++    let mut c = case();
++    let second = case();
++    let requests = two_ready_advances(&mut c, &second);
++    let frames = requests.each_ref().map(AnchorRequest::as_bytes);
++    let before = c.store.image().expect("prior authenticated image").revision;
++    let replies = c.store.try_handle_ready_advances(&frames, 150, || Ok(())).expect("selected").expect("coalesced");
++    assert_eq!(replies.len(), 2);
++    for (i, r) in requests.iter().enumerate() {
++        assert_eq!(c.pin.verify_reply(r, &replies[i]).expect("own signed receipt").outcome(), AnchorOutcome::Advanced);
++        assert!(c.pin.verify_reply(r, &replies[1-i]).is_err());
++    }
++    c.store.close();
++    c.store = reopen(&c.server);
++    assert_eq!(c.store.image().expect("reopened authenticated image").revision, before+2);
++    assert!(c.store.try_handle_ready_advances(&frames, 250, || panic!("retry cannot select a new image")).expect("retry admission").is_none());
++    for r in &requests {
++        let reply = c.store.handle(r.as_bytes(), 250).expect("exact retry after expiry");
++        assert_eq!(c.pin.verify_reply(r, &reply).expect("authenticated retry").outcome(), AnchorOutcome::AlreadyAppliedExact);
++    }
++}
++
++#[test]
++fn ready_advances_keep_serial_admission_for_shared_subjects_queries_and_expiry() {
++    let mut c = case();
++    let other = case();
++    let requests = two_ready_advances(&mut c, &other);
++    let query = request(&c, AnchorOperation::query());
++    let frames = requests.each_ref().map(AnchorRequest::as_bytes);
++    let prior = c.store.image().expect("prior").revision;
++    for group in [[frames[0],frames[0]], [frames[0],query.as_bytes()]] {
++        assert!(c.store.try_handle_ready_advances(&group, 150, || panic!("unexpected commit")).expect("ordinary dispatch").is_none());
++    }
++    assert!(c.store.try_handle_ready_advances(&frames, 250, || panic!("expired command selected")).expect("ordinary dispatch").is_none());
++    for r in &requests {
++        assert!(matches!(c.store.handle(r.as_bytes(), 250), Err(AnchorError::Rejected(Error::Validity))));
++    }
++    assert_eq!(c.store.image().expect("original image").revision, prior);
++}
++
++#[test]
++fn ready_advances_cancelled_commit_withholds_both_replies_and_recovers_the_old_image() {
++    let mut c = case();
++    let other = case();
++    let requests = two_ready_advances(&mut c, &other);
++    let frames = requests.each_ref().map(AnchorRequest::as_bytes);
++    let prior = c.store.image().expect("prior").revision;
++    assert!(matches!(c.store.try_handle_ready_advances(&frames, 150, || Err(DurableError::Closed)), Err(AnchorError::Storage(_))));
++    c.store.close();
++    c.store = reopen(&c.server);
++    assert_eq!(c.store.image().expect("recovered prior image").revision, prior);
++    for r in &requests { assert_eq!(apply_request(&mut c,r).outcome(),AnchorOutcome::Advanced); }
++}
++
++#[test]
++fn ready_advances_process_cut_child() {
++    let Some(root) = std::env::var_os("QPERIAPT_GROUPED_ADVANCE_CUT") else {return};
++    let root = PathBuf::from(root);
++    let mut store = reopen(&root);
++    let one = fs::read(root.join("group-first-public-request")).expect("first original request");
++    let two = fs::read(root.join("group-second-public-request")).expect("second original request");
++    let before = fs::read(root.join("group-cut-stage")).expect("original cut selection") == b"before";
++    let receipts=store.try_handle_ready_advances(&[&one,&two],150,|| {
++        if before {std::process::exit(74)}
++        Ok(())
++    }).expect("normal durable commit").expect("one group");
++    assert_eq!(receipts.len(),2);
++    std::process::exit(75);
++}
++
++#[test]
++fn ready_advances_process_exit_exposes_only_the_old_or_complete_group_without_a_reply() {
++    for (stage,expected_code,revision_delta,outcome) in [("before",74,0,AnchorOutcome::Advanced),("after",75,2,AnchorOutcome::AlreadyAppliedExact)] {
++        let mut c=case();
++        let second=case();
++        let requests=two_ready_advances(&mut c,&second);
++        let before=c.store.image().expect("old image").revision;
++        fs::write(c.server.join("group-first-public-request"),requests[0].as_bytes()).expect("first original request");
++        fs::write(c.server.join("group-second-public-request"),requests[1].as_bytes()).expect("second original request");
++        fs::write(c.server.join("group-cut-stage"),stage).expect("cut selection");
++        c.store.close();
++        let exit=Process::new(std::env::current_exe().expect("test executable"))
++            .args(["--exact","anchor::store::tests::ready_advances_process_cut_child","--test-threads=1"])
++            .env("QPERIAPT_GROUPED_ADVANCE_CUT",&c.server)
++            .status().expect("physical process cut");
++        assert_eq!(exit.code(),Some(expected_code));
++        c.store=reopen(&c.server);
++        let state=c.store.image().expect("authenticated recovered image");
++        assert_eq!(state.revision,before+revision_delta);
++        for (r,subject) in requests.iter().zip([c.genesis.subject(),second.genesis.subject()]) {
++            let entry=&state.entries[&subject.id(&state.namespace)];
++            if stage=="before" {assert_eq!(entry.last,None)} else {assert_eq!(entry.last,Some(r.command_id()))}
++            assert_eq!(apply_request(&mut c,r).outcome(),outcome);
++        }
++    }
++}
