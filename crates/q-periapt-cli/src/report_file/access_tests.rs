@@ -23,11 +23,11 @@ fn inspect(path: &Path, command: &str) -> io::Result<Vec<u8>> {
         .args(["-NoProfile", "-NonInteractive", "-Command", command])
         .env("QPERIAPT_REPORT_FIXTURE", path)
         .output()?;
-    assert!(
-        reply.status.success(),
-        "{}",
-        String::from_utf8_lossy(&reply.stderr)
-    );
+    if !reply.status.success() {
+        return Err(io::Error::other(
+            String::from_utf8_lossy(&reply.stderr).into_owned(),
+        ));
+    }
     Ok(reply.stdout)
 }
 
@@ -82,24 +82,26 @@ $rules.SetAccessRule([System.Security.AccessControl.FileSystemAccessRule]::new($
         let path = pending.pop().expect("staged report");
         assert_eq!(staged.metadata()?.len(), 0);
         #[cfg(target_os = "macos")]
-        assert!(
-            acl(&path)?.is_empty(),
-            "private staging inherited access entries"
-        );
+        let private = acl(&path)?.is_empty();
         #[cfg(windows)]
-        inspect(
+        let private = inspect(
             &path,
             r#"$ErrorActionPreference='Stop'
 $acl=[System.IO.File]::GetAccessControl($env:QPERIAPT_REPORT_FIXTURE)
 $entries=$acl.GetAccessRules($true,$true,[System.Security.Principal.SecurityIdentifier])
-if (!$acl.AreAccessRulesProtected -or $entries.Count -ne 1 -or $entries[0].IdentityReference.Value -ne 'S-1-3-4' -or $entries[0].AccessControlType -ne 'Allow') { throw 'Staging access differs from the protected owner-rights descriptor' }"#,
-        )?;
+$acl.AreAccessRulesProtected -and $entries.Count -eq 1 -and $entries[0].IdentityReference.Value -eq 'S-1-3-4' -and $entries[0].AccessControlType -eq 'Allow'"#,
+        )?.trim_ascii() == b"True";
+        assert!(
+            private,
+            "staged report access differs from the private descriptor"
+        );
         staged.write_all(b"complete report")
     })?;
     assert_eq!(fs::read(&target)?, b"complete report");
     #[cfg(target_os = "macos")]
-    assert_eq!(acl(&target)?, original);
+    let published = acl(&target)?;
     #[cfg(windows)]
-    assert_eq!(inspect(&target, ORIGINAL)?, original);
+    let published = inspect(&target, ORIGINAL)?;
+    assert_eq!(published, original);
     Ok(())
 }

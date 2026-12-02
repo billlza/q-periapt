@@ -2,7 +2,7 @@
 
 The CodeQL source census at integration commit `0e2ca2d79ab0000bed79130cec97b31181e936ea` contains 1241 tracked Rust files: 1173 current sources and the 68 snapshots below. These snapshots preserve the implementation inputs assessed by the proof packets. They are partial source exports with no Cargo manifests, not additional compilation roots.
 
-The isolated `services/q-periapt-policy-agent/tests/private_file_umask.rs` integration test adds one current source. The 0.2.1 census adds fourteen CLI and host-storage Rust files, including the private report staging implementation and its native access regression. It covers 1,188 current files and the same 68 archived snapshots, for a total of 1,256. Cargo includes the new test in its existing all-targets compilation.
+The isolated `services/q-periapt-policy-agent/tests/private_file_umask.rs` integration test adds one current source. The 0.2.1 census adds fourteen CLI and host-storage Rust files, including the private report staging implementation and its native access regression. It covers 1,188 current files and the same 68 archived snapshots, for a total of 1,256. The Windows cross-compiler builds the CLI binary's unit-test harness with all features. Native Windows Server and macOS execute its report tests.
 
 `codeql_rust_quality.py` pins the exact five `SOURCE_PINS.json` manifests. Each manifest binds every listed file by original path, byte length, SHA-256 and Git blob identity. Inventory admission checks those identities before extraction and again when publication validates current checkout bytes. The complete 1,256-file extraction requirement and its zero-diagnostic/integrity checks remain in force.
 
