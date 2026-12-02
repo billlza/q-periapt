@@ -1,0 +1,9 @@
+{
+  "effects": 11520,
+  "job": "19644860",
+  "pins": {
+    "020-reads": "8a18fb762e973ff017faaa11cf47fcce2e62ff99ec33059646e9abaaecfe0d93",
+    "021-reads": "00073b24cf00d83cb73290e31b1768033c6154a669a372772318328bfcae3ca7",
+    "ingress-reads": "b216761874891d138cf06d5a3a35f3ad2f282fea9e09537ca8d534319ccc481b"
+  }
+}

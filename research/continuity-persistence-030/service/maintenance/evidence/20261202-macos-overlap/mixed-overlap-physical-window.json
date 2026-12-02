@@ -1,0 +1,9 @@
+{
+  "begin": "2026-12-02T22:07:09.073284+00:00",
+  "end": "2026-12-02T22:19:27.759735+00:00",
+  "reason": "idle local package readers; a required hosted workflow still outstanding",
+  "remote": {
+    "ci_run": 46964069410,
+    "readers": 15
+  }
+}

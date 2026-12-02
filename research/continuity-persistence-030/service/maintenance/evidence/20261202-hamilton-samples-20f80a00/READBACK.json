@@ -1,0 +1,287 @@
+{
+  "effects": 384,
+  "groups": {
+    "local/qp-client": {
+      "samples": 590,
+      "top": [
+        {
+          "samples": 114,
+          "share": 0.19322033898305085,
+          "symbol": "concurrent_service _RINvNtNtCsbmKBBXPEplV_6keccak8backends4soft8keccak_pyKj18_ECs4lgoFKjGc7D_39q_periapt_continuity_identity_candidate"
+        },
+        {
+          "samples": 57,
+          "share": 0.09661016949152543,
+          "symbol": "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl17montgomery_reduce.llvm.9914676212125253990"
+        },
+        {
+          "samples": 53,
+          "share": 0.08983050847457627,
+          "symbol": "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl3add"
+        },
+        {
+          "samples": 52,
+          "share": 0.08813559322033898,
+          "symbol": "concurrent_service _RINvCsiaSwCcLHjer_6keccak8keccak_pyEB2_.llvm.772373894946429401"
+        },
+        {
+          "samples": 28,
+          "share": 0.04745762711864407,
+          "symbol": "concurrent_service _RINvNtNtNtCs2s9gQtTJwIv_13crypto_bigint4uint3mul9karatsuba18widening_mul_fixedKj4_KB1f_ECs3JWeSA7nIq3_4p256.llvm.9914676212125253990"
+        },
+        {
+          "samples": 25,
+          "share": 0.0423728813559322,
+          "symbol": "concurrent_service _RNvXs_NtCsdWGVzJcQ0Sf_10primeorder16point_arithmeticNtB4_21EquationAIsMinusThreeINtNtB4_6sealed15PointArithmeticNtCs3JWeSA7nIq3_4p2568NistP256E15double_in_placeCs4lgoFKjGc7D_39q_periapt_continuity_identity_candidate"
+        },
+        {
+          "samples": 24,
+          "share": 0.04067796610169491,
+          "symbol": "concurrent_service _RNvNtNtCs83qiMVngkqx_4sha26sha2567x86_sha8compress"
+        },
+        {
+          "samples": 20,
+          "share": 0.03389830508474576,
+          "symbol": "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl3sub"
+        },
+        {
+          "samples": 19,
+          "share": 0.03220338983050847,
+          "symbol": "concurrent_service _RINvNtCskzHCTCN0stZ_7fips2047hashing12rej_ntt_polyKb0_EB4_"
+        },
+        {
+          "samples": 18,
+          "share": 0.030508474576271188,
+          "symbol": "libc-2.28.so __memmove_avx_unaligned_erms"
+        }
+      ],
+      "unresolved": 4
+    },
+    "local/qp-receiver": {
+      "samples": 422,
+      "top": [
+        {
+          "samples": 92,
+          "share": 0.21800947867298578,
+          "symbol": "concurrent_service _RINvNtNtCsbmKBBXPEplV_6keccak8backends4soft8keccak_pyKj18_ECs4lgoFKjGc7D_39q_periapt_continuity_identity_candidate"
+        },
+        {
+          "samples": 38,
+          "share": 0.09004739336492891,
+          "symbol": "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl17montgomery_reduce.llvm.9914676212125253990"
+        },
+        {
+          "samples": 31,
+          "share": 0.07345971563981042,
+          "symbol": "concurrent_service _RINvCsiaSwCcLHjer_6keccak8keccak_pyEB2_.llvm.772373894946429401"
+        },
+        {
+          "samples": 29,
+          "share": 0.06872037914691943,
+          "symbol": "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl3add"
+        },
+        {
+          "samples": 18,
+          "share": 0.04265402843601896,
+          "symbol": "concurrent_service _RNvXs_NtCsdWGVzJcQ0Sf_10primeorder16point_arithmeticNtB4_21EquationAIsMinusThreeINtNtB4_6sealed15PointArithmeticNtCs3JWeSA7nIq3_4p2568NistP256E15double_in_placeCs4lgoFKjGc7D_39q_periapt_continuity_identity_candidate"
+        },
+        {
+          "samples": 13,
+          "share": 0.030805687203791468,
+          "symbol": "libc-2.28.so __memmove_avx_unaligned_erms"
+        },
+        {
+          "samples": 12,
+          "share": 0.02843601895734597,
+          "symbol": "concurrent_service _RINvNtNtNtCs2s9gQtTJwIv_13crypto_bigint4uint3mul9karatsuba18widening_mul_fixedKj4_KB1f_ECs3JWeSA7nIq3_4p256.llvm.9914676212125253990"
+        },
+        {
+          "samples": 11,
+          "share": 0.026066350710900472,
+          "symbol": "concurrent_service _RNvXse_NtNtCs3JWeSA7nIq3_4p25610arithmetic5fieldNtB5_12FieldElementNtCs2L7uEwuQ3vp_2ff5Field4sqrt"
+        },
+        {
+          "samples": 11,
+          "share": 0.026066350710900472,
+          "symbol": "concurrent_service _RINvNtCskzHCTCN0stZ_7fips2047hashing12rej_ntt_polyKb0_EB4_"
+        },
+        {
+          "samples": 9,
+          "share": 0.02132701421800948,
+          "symbol": "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl3sub"
+        }
+      ],
+      "unresolved": 8
+    },
+    "witness/qp-client": {
+      "samples": 1605,
+      "top": [
+        {
+          "samples": 177,
+          "share": 0.1102803738317757,
+          "symbol": "concurrent_service _RINvCsiaSwCcLHjer_6keccak8keccak_pyEB2_.llvm.772373894946429401"
+        },
+        {
+          "samples": 161,
+          "share": 0.10031152647975078,
+          "symbol": "concurrent_service _RINvNtCskzHCTCN0stZ_7fips2046ml_dsa13sign_internalKb0_Kj6_Kj5_Kj30_Kjced_Kjfc0_Kj300_ECs7vCiEnjy4am_18q_periapt_backends"
+        },
+        {
+          "samples": 123,
+          "share": 0.07663551401869159,
+          "symbol": "concurrent_service _RINvNtNtCsbmKBBXPEplV_6keccak8backends4soft8keccak_pyKj18_ECs4lgoFKjGc7D_39q_periapt_continuity_identity_candidate"
+        },
+        {
+          "samples": 113,
+          "share": 0.07040498442367601,
+          "symbol": "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl17montgomery_reduce.llvm.9914676212125253990"
+        },
+        {
+          "samples": 105,
+          "share": 0.06542056074766354,
+          "symbol": "concurrent_service _RINvNtCskzHCTCN0stZ_7fips2043ntt7inv_nttKj6_ECs7vCiEnjy4am_18q_periapt_backends"
+        },
+        {
+          "samples": 77,
+          "share": 0.047975077881619935,
+          "symbol": "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl3add"
+        },
+        {
+          "samples": 65,
+          "share": 0.040498442367601244,
+          "symbol": "libc-2.28.so __memmove_avx_unaligned_erms"
+        },
+        {
+          "samples": 61,
+          "share": 0.038006230529595016,
+          "symbol": "concurrent_service _RINvNtNtNtCs2s9gQtTJwIv_13crypto_bigint4uint3mul9karatsuba18widening_mul_fixedKj4_KB1f_ECs3JWeSA7nIq3_4p256.llvm.9914676212125253990"
+        },
+        {
+          "samples": 59,
+          "share": 0.0367601246105919,
+          "symbol": "concurrent_service _RNvXs_NtCsdWGVzJcQ0Sf_10primeorder16point_arithmeticNtB4_21EquationAIsMinusThreeINtNtB4_6sealed15PointArithmeticNtCs3JWeSA7nIq3_4p2568NistP256E15double_in_placeCs4lgoFKjGc7D_39q_periapt_continuity_identity_candidate"
+        },
+        {
+          "samples": 52,
+          "share": 0.032398753894081,
+          "symbol": "concurrent_service _RNvNtCskzHCTCN0stZ_7fips2048high_low9decompose.llvm.8201827995864960321"
+        }
+      ],
+      "unresolved": 43
+    },
+    "witness/qp-receiver": {
+      "samples": 1132,
+      "top": [
+        {
+          "samples": 124,
+          "share": 0.10954063604240283,
+          "symbol": "concurrent_service _RINvNtCskzHCTCN0stZ_7fips2046ml_dsa13sign_internalKb0_Kj6_Kj5_Kj30_Kjced_Kjfc0_Kj300_ECs7vCiEnjy4am_18q_periapt_backends"
+        },
+        {
+          "samples": 122,
+          "share": 0.10777385159010601,
+          "symbol": "concurrent_service _RINvCsiaSwCcLHjer_6keccak8keccak_pyEB2_.llvm.772373894946429401"
+        },
+        {
+          "samples": 96,
+          "share": 0.08480565371024736,
+          "symbol": "concurrent_service _RINvNtNtCsbmKBBXPEplV_6keccak8backends4soft8keccak_pyKj18_ECs4lgoFKjGc7D_39q_periapt_continuity_identity_candidate"
+        },
+        {
+          "samples": 81,
+          "share": 0.0715547703180212,
+          "symbol": "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl3add"
+        },
+        {
+          "samples": 75,
+          "share": 0.06625441696113074,
+          "symbol": "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl17montgomery_reduce.llvm.9914676212125253990"
+        },
+        {
+          "samples": 55,
+          "share": 0.04858657243816254,
+          "symbol": "[unknown] [unknown]"
+        },
+        {
+          "samples": 48,
+          "share": 0.04240282685512368,
+          "symbol": "concurrent_service _RINvNtCskzHCTCN0stZ_7fips2043ntt7inv_nttKj6_ECs7vCiEnjy4am_18q_periapt_backends"
+        },
+        {
+          "samples": 36,
+          "share": 0.03180212014134275,
+          "symbol": "concurrent_service _RINvNtNtNtCs2s9gQtTJwIv_13crypto_bigint4uint3mul9karatsuba18widening_mul_fixedKj4_KB1f_ECs3JWeSA7nIq3_4p256.llvm.9914676212125253990"
+        },
+        {
+          "samples": 35,
+          "share": 0.030918727915194347,
+          "symbol": "concurrent_service _RNvNtCskzHCTCN0stZ_7fips2048high_low9decompose.llvm.8201827995864960321"
+        },
+        {
+          "samples": 32,
+          "share": 0.028268551236749116,
+          "symbol": "concurrent_service _RNvXs_NtCsdWGVzJcQ0Sf_10primeorder16point_arithmeticNtB4_21EquationAIsMinusThreeINtNtB4_6sealed15PointArithmeticNtCs3JWeSA7nIq3_4p2568NistP256E15double_in_placeCs4lgoFKjGc7D_39q_periapt_continuity_identity_candidate"
+        }
+      ],
+      "unresolved": 55
+    },
+    "witness/qp-witness": {
+      "samples": 1781,
+      "top": [
+        {
+          "samples": 321,
+          "share": 0.180235822571589,
+          "symbol": "concurrent_service _RINvNtCskzHCTCN0stZ_7fips2046ml_dsa13sign_internalKb0_Kj6_Kj5_Kj30_Kjced_Kjfc0_Kj300_ECs7vCiEnjy4am_18q_periapt_backends"
+        },
+        {
+          "samples": 231,
+          "share": 0.12970241437394722,
+          "symbol": "concurrent_service _RINvCsiaSwCcLHjer_6keccak8keccak_pyEB2_.llvm.772373894946429401"
+        },
+        {
+          "samples": 182,
+          "share": 0.10218978102189781,
+          "symbol": "concurrent_service _RINvNtCskzHCTCN0stZ_7fips2043ntt7inv_nttKj6_ECs7vCiEnjy4am_18q_periapt_backends"
+        },
+        {
+          "samples": 135,
+          "share": 0.07580011229646266,
+          "symbol": "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl17montgomery_reduce.llvm.9914676212125253990"
+        },
+        {
+          "samples": 132,
+          "share": 0.07411566535654127,
+          "symbol": "concurrent_service _RINvNtNtCsbmKBBXPEplV_6keccak8backends4soft8keccak_pyKj18_ECs4lgoFKjGc7D_39q_periapt_continuity_identity_candidate"
+        },
+        {
+          "samples": 99,
+          "share": 0.05558674901740595,
+          "symbol": "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl3add"
+        },
+        {
+          "samples": 75,
+          "share": 0.04211117349803481,
+          "symbol": "concurrent_service _RNvNtCskzHCTCN0stZ_7fips2048high_low9decompose.llvm.8201827995864960321"
+        },
+        {
+          "samples": 68,
+          "share": 0.0381807973048849,
+          "symbol": "concurrent_service _RNvXse_NtNtCs3JWeSA7nIq3_4p25610arithmetic5fieldNtB5_12FieldElementNtCs2L7uEwuQ3vp_2ff5Field4sqrt"
+        },
+        {
+          "samples": 63,
+          "share": 0.03537338573834924,
+          "symbol": "concurrent_service _RINvNtCskzHCTCN0stZ_7fips2047helpers13infinity_normKj6_ECs7vCiEnjy4am_18q_periapt_backends"
+        },
+        {
+          "samples": 58,
+          "share": 0.03256597417181359,
+          "symbol": "concurrent_service _RINvNtNtNtCs2s9gQtTJwIv_13crypto_bigint4uint3mul9karatsuba18widening_mul_fixedKj4_KB1f_ECs3JWeSA7nIq3_4p256.llvm.9914676212125253990"
+        }
+      ],
+      "unresolved": 10
+    }
+  },
+  "sample_count": 5530,
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838"
+}

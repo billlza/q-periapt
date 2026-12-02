@@ -1,0 +1,85 @@
+{
+  "candidate": {
+    "binaries": {
+      "concurrent_service": "a38dabf9137893114017dd9ff0d2477d19e0838a1ec3ca84419fc64f6b4261b9"
+    },
+    "lock": "db92b6c48d8934478e318fe7e92e42dceb047e8bda72d79a679fd2b2c6a5820e",
+    "mode": "qualification",
+    "original_source": "9e95b350a311adf7077314b535371b8650097a3a95ec88068ab08928d5c9fea7",
+    "platform": "x86_64-linux",
+    "product_archives": {
+      "q-periapt-backends": "86febe084598ec0d9515a99cbf65142e0b74e0a8eb742c36dc16a4eecc2157af",
+      "q-periapt-continuity": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb",
+      "q-periapt-core": "ba05ef967c0c19053c113849e652ec3012b45210ce1e387535adfc02a5d0649e",
+      "q-periapt-host-store": "d5a74cb7e448b92bbcbf4f60562cb8cd7a116c3180c5b2b725d88c457398a3aa",
+      "q-periapt-kem": "a8c7887688cfe282629d1c267b343c5e6e9db2ab9b0aeaa77e645940ce83834c",
+      "q-periapt-mlkem-native-sys": "2420448f29a9b9213ee35cca52471ce66facdcaf7dcc8380e2fe81c68229a5fb",
+      "q-periapt-policy": "70cc5d22bbd14819bbed6932a02af06e14c57d0897b3d6f7ec99facae397a45d",
+      "q-periapt-rustls": "eee2645c1a4e83539dd00656cd6ea82fd5f7d56de3a14aaed5f35ec8457ee47e",
+      "q-periapt-sdk": "d0779bc23904cbb1ae722d3ec291f2f3f051d64e3d25e3adb5d808b714d4cca1",
+      "q-periapt-sig": "75e87db2d7474710c64b1d34fb5ff397619a6aad8112443d71a4aec7a2da99f3"
+    },
+    "resolved": {
+      "q-periapt-backends": "product/crates/q-periapt-backends",
+      "q-periapt-continuity": "product/research/continuity-identity-candidate",
+      "q-periapt-core": "product/crates/q-periapt-core",
+      "q-periapt-host-store": "product/crates/q-periapt-host-store",
+      "q-periapt-kem": "product/crates/q-periapt-kem",
+      "q-periapt-mlkem-native-sys": "product/crates/q-periapt-mlkem-native-sys",
+      "q-periapt-policy": "product/crates/q-periapt-policy",
+      "q-periapt-rustls": "product/crates/q-periapt-rustls",
+      "q-periapt-sdk": "product/crates/q-periapt-sdk",
+      "q-periapt-sig": "product/crates/q-periapt-sig"
+    },
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.1\nLLVM version: 22.1.8",
+    "source_inventory": "45cfd170d3daf63494feb0fe4ae8c8779c90725b6a163f43b5c8c8cce130b3fa",
+    "source_revision": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+    "storage": "native-local-block",
+    "treatment": "ready-reads",
+    "variant": "candidate",
+    "wire": "57e3df345a707ac882301b5fd52f949e8c15afe8adfa701a302051f0d8ceb1f5",
+    "witness_sources": {
+      "research/continuity-identity-candidate/src/anchor/store.rs": "dcd71bdcbb7020adf2537abdf81fb92f59a8684b31e528db384c2ef7ee4f34e6",
+      "research/continuity-identity-candidate/src/anchor/store/ready_reads.rs": "5187bf73da92aa025fc6515d153933b2b41ce747f307af434259be58d84605ff",
+      "research/continuity-identity-candidate/src/anchor/store/tests.rs": "a082651a4a7949639ecdade665095eb9dce965daa7ee9ae8eafbbff260e16709"
+    }
+  },
+  "control": {
+    "binaries": {
+      "concurrent_service": "7b399adabc8bdb484e0edfc42a3fa2e94fe10b9a1a7804d9b01a519e10238fc7"
+    },
+    "lock": "db92b6c48d8934478e318fe7e92e42dceb047e8bda72d79a679fd2b2c6a5820e",
+    "mode": "qualification",
+    "platform": "x86_64-linux",
+    "product_archives": {
+      "q-periapt-backends": "86febe084598ec0d9515a99cbf65142e0b74e0a8eb742c36dc16a4eecc2157af",
+      "q-periapt-continuity": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb",
+      "q-periapt-core": "ba05ef967c0c19053c113849e652ec3012b45210ce1e387535adfc02a5d0649e",
+      "q-periapt-host-store": "d5a74cb7e448b92bbcbf4f60562cb8cd7a116c3180c5b2b725d88c457398a3aa",
+      "q-periapt-kem": "a8c7887688cfe282629d1c267b343c5e6e9db2ab9b0aeaa77e645940ce83834c",
+      "q-periapt-mlkem-native-sys": "2420448f29a9b9213ee35cca52471ce66facdcaf7dcc8380e2fe81c68229a5fb",
+      "q-periapt-policy": "70cc5d22bbd14819bbed6932a02af06e14c57d0897b3d6f7ec99facae397a45d",
+      "q-periapt-rustls": "eee2645c1a4e83539dd00656cd6ea82fd5f7d56de3a14aaed5f35ec8457ee47e",
+      "q-periapt-sdk": "d0779bc23904cbb1ae722d3ec291f2f3f051d64e3d25e3adb5d808b714d4cca1",
+      "q-periapt-sig": "75e87db2d7474710c64b1d34fb5ff397619a6aad8112443d71a4aec7a2da99f3"
+    },
+    "resolved": {
+      "q-periapt-backends": "product/crates/q-periapt-backends",
+      "q-periapt-continuity": "product/research/continuity-identity-candidate",
+      "q-periapt-core": "product/crates/q-periapt-core",
+      "q-periapt-host-store": "product/crates/q-periapt-host-store",
+      "q-periapt-kem": "product/crates/q-periapt-kem",
+      "q-periapt-mlkem-native-sys": "product/crates/q-periapt-mlkem-native-sys",
+      "q-periapt-policy": "product/crates/q-periapt-policy",
+      "q-periapt-rustls": "product/crates/q-periapt-rustls",
+      "q-periapt-sdk": "product/crates/q-periapt-sdk",
+      "q-periapt-sig": "product/crates/q-periapt-sig"
+    },
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.1\nLLVM version: 22.1.8",
+    "source_inventory": "9e95b350a311adf7077314b535371b8650097a3a95ec88068ab08928d5c9fea7",
+    "source_revision": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+    "storage": "native-local-block",
+    "treatment": "maintenance",
+    "variant": "control"
+  }
+}

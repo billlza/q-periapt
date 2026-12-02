@@ -11,3 +11,18 @@ Register three fresh comparisons on maintenance source `20f80a0010f217d14f3e01e0
 The flag is set after a shared snapshot is frozen and immediately before its durable command. A later order can complete first, including when both calls name the same inode. Its success certifies only the ordering of its own submitted writes. The full round remains responsible for its own success or error. The existing per-file transaction and ownership rules still govern callers that require another operation to finish first. A finite enumeration checks the result delivered at every event prefix, including distinct I/O and space errors. The original crash model supplies a legal state in which an acknowledged ordering operation loses both the original data and the later selector. This state rules out using that acknowledgement as durability. [Event-order calculation](overlap_model.py) · [Enumerated outcomes](evidence/20261202-overlap/COMMAND_OWNERSHIP.json)
 
 On Hamilton, two real threads exercised each Rust scheduler for 32 rounds with injected kernel outcomes. The mixed scheduler first performed the late caller's file push and queued it. The new scheduler reached that caller's own barrier while the earlier full command still awaited a result. In all 64 rounds the ordering caller received its own space error and the durable caller received its own I/O error. [Source identities and observations](evidence/20261202-overlap/PORTABLE_ORDERING.json) · [Runnable thread harness](evidence/20261202-overlap/portable/main.rs)
+
+## Observed complete-service results
+
+The four-pair rate includes 96 confirmed application effects and four rekeys in each window. The single-pair median starts at application submission. Each comparison reran the control and the treatment in eight counterbalanced blocks. All six original archives yielded 11,520 reopened application effects. [Original measurements, decisions and block counts](evidence/20261202-macos-overlap/results.json) · [Source and recovery qualification](evidence/20261202-macos-overlap/QUALIFICATION.json)
+
+| Control | Profile | Offered p50 in ms | Reduction | Blocks ≥30% | Confirmed/s | Ratio | Blocks ≥2× |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Immediate mixed scheduler | local | 97.70 → 102.22 | -4.63% | 0/8 | 18.536 → 16.481 | 0.889× | 0/8 |
+| Immediate mixed scheduler | witness | 170.92 → 170.81 | 0.06% | 0/8 | 9.890 → 9.506 | 0.961× | 0/8 |
+| Published 0.2.0 | local | 167.81 → 98.87 | 41.08% | 8/8 | 12.372 → 17.754 | 1.435× | 0/8 |
+| Published 0.2.0 | witness | 298.06 → 174.49 | 41.46% | 5/8 | 5.465 → 9.575 | 1.752× | 4/8 |
+| Maintenance 0.2.1 | local | 102.35 → 103.89 | -1.51% | 0/8 | 15.039 → 17.480 | 1.162× | 0/8 |
+| Maintenance 0.2.1 | witness | 177.66 → 165.59 | 6.79% | 1/8 | 9.430 → 10.075 | 1.068× | 0/8 |
+
+Compared with the immediate mixed scheduler, the median number of actual full commands increased from 1041 to 1139 locally and from 1743 to 1760.5 with Witness. Across the local threads, the median accumulated time in backend synchronizations changed from 5.969 to 7.295 seconds per 96-message window. Those intervals can overlap. The new path lets an ordering caller finish while a full flush is still in flight. On this machine it also left fewer ready operations together for later full flushes. The maintenance default keeps its independently qualified scheduling policy.

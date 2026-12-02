@@ -1,0 +1,16 @@
+{
+  "free": 18561900544,
+  "load": [
+    3.6484375,
+    4.81640625,
+    5.46533203125
+  ],
+  "pins": {
+    "020-overlap": "bbd39d1d6e71b397e55ca17c4db30c32a81c650d573d428240b3ed809621c85d",
+    "021-overlap": "4f34b2d09080e9ac0789d949ff5f42191862ae692e5c9b90d2a3281eba2e5c48",
+    "mixed-overlap": "b9bef08a61ee63458e21169b1d5789b16c95d8675b271787e2017798bd823b85"
+  },
+  "power": "Now drawing from 'AC Power'",
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+  "time_utc": "2026-12-02T22:07:09.088813+00:00"
+}

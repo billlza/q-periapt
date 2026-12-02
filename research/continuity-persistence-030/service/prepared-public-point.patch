@@ -1,0 +1,107 @@
+--- a/research/continuity-identity-candidate/src/crypto.rs
++++ b/research/continuity-identity-candidate/src/crypto.rs
+@@ -97,7 +97,7 @@
+ #[derive(Clone, Eq, PartialEq)]
+ pub struct PublicKey {
+     pq: [u8; ML_DSA_65_VK_LEN],
+-    classic: [u8; CLASSIC_PUBLIC_BYTES],
++    classic: VerifyingKey,
+ }
+ 
+ impl fmt::Debug for PublicKey {
+@@ -114,20 +114,20 @@
+     pub fn decode(bytes: &[u8]) -> Result<Self, Error> {
+         let mut decoder = Decoder::new(bytes);
+         let pq = decoder.array()?;
+-        let classic = decoder.array()?;
++        let classic = decoder.array::<CLASSIC_PUBLIC_BYTES>()?;
+         decoder.finish()?;
+         let key = VerifyingKey::from_sec1_bytes(&classic).map_err(|_| Error::Encoding)?;
+         if key.to_sec1_point(true).as_bytes() != classic {
+             return Err(Error::Encoding);
+         }
+-        Ok(Self { pq, classic })
++        Ok(Self { pq, classic: key })
+     }
+ 
+     /// Return public key bytes in the fixed candidate encoding.
+     pub fn encode(&self) -> Vec<u8> {
+         let mut result = Vec::with_capacity(PUBLIC_KEY_BYTES);
+         result.extend_from_slice(&self.pq);
+-        result.extend_from_slice(&self.classic);
++        result.extend_from_slice(self.classic.to_sec1_point(true).as_bytes());
+         result
+     }
+ 
+@@ -148,8 +148,8 @@
+         if classic_signature.normalize_s() != classic_signature {
+             return Err(Error::Authentication);
+         }
+-        let key = VerifyingKey::from_sec1_bytes(&self.classic).map_err(|_| Error::Encoding)?;
+-        key.verify(&bound, &classic_signature)
++        self.classic
++            .verify(&bound, &classic_signature)
+             .map_err(|_| Error::Authentication)?;
+         MlDsa65
+             .verify_ctx(&self.pq, &bound, SIGNATURE_CONTEXT, pq_signature)
+@@ -265,12 +265,10 @@
+ 
+     fn from_seed(pq_seed: ZeroizingBytes<32>, classic: SigningKey) -> Result<Self, Error> {
+         let (pq, pq_public) = PreparedMlDsa65Signer::from_seed(&pq_seed);
+-        let classic_public = classic
+-            .verifying_key()
+-            .to_sec1_point(true)
+-            .as_bytes()
+-            .try_into()
+-            .map_err(|_| Error::Provider)?;
++        let classic_public = *classic.verifying_key();
++        if classic_public.to_sec1_point(true).as_bytes().len() != CLASSIC_PUBLIC_BYTES {
++            return Err(Error::Provider);
++        }
+         Ok(Self {
+             pq,
+             classic: Box::new(classic),
+@@ -508,3 +506,43 @@
+         Ok(())
+     }
+ }
++
++#[cfg(test)]
++mod prepared_point_tests {
++    use super::*;
++
++    #[test]
++    fn canonical_wire_and_both_signature_components_survive_public_point_reuse() {
++        let owner = DeviceSigningKey::generate().expect("owner");
++        let original = owner.public_key().expect("public key");
++        let wire = original.encode();
++        let restored = PublicKey::decode(&wire).expect("canonical pair");
++        assert_eq!(restored, original);
++        assert_eq!(restored.encode(), wire);
++        let body = b"public witness observation";
++        let signature = owner
++            .sign(Purpose::AnchorRequest, body)
++            .expect("fresh dual signature");
++        for key in [&original, &restored] {
++            key.verify(Purpose::AnchorRequest, body, &signature)
++                .expect("same signed body");
++            assert!(key.verify(Purpose::AnchorReply, body, &signature).is_err());
++            assert!(key
++                .verify(Purpose::AnchorRequest, b"different", &signature)
++                .is_err());
++            for at in [0, ML_DSA_65_SIG_LEN] {
++                let mut damaged = signature.clone();
++                *damaged.get_mut(at).expect("signature component") ^= 1;
++                assert!(key.verify(Purpose::AnchorRequest, body, &damaged).is_err());
++            }
++        }
++        let other = DeviceSigningKey::generate().expect("independent key");
++        assert!(!restored.shares_component(&other.public_key().expect("independent public key")));
++        assert!(restored.shares_component(&original));
++        let mut malformed = wire;
++        *malformed.get_mut(ML_DSA_65_VK_LEN).expect("SEC1 prefix") = 0;
++        assert!(PublicKey::decode(&malformed).is_err());
++        malformed.push(0);
++        assert!(PublicKey::decode(&malformed).is_err());
++    }
++}

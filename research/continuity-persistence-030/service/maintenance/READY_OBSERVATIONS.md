@@ -11,3 +11,18 @@ Register the exact engine files and the ordinary and experimental TCP ingress be
 ### Native node allocation
 
 Hamilton's 128-core test node grants up to fifteen minutes per job. The single 35-minute request was still queued before any observation. Freeze and hash all four executables in a first exclusive allocation on cn120. A second exclusive allocation on that same node rehashes every executable and runs all three registered comparisons consecutively. The CPU affinity and XFS device must match. Each complete one-pair and four-pair timing window retains its original schedule, input, application callback and clock boundary. The original store unit tests and strict Clippy completed before this scheduling change. The source archives, product code, negative tests, wire code, baselines and four acceptance thresholds are identical to the preceding registration.
+
+## Observed complete-service results on Linux
+
+Both executables in each pair ran on the same exclusive 128-core node and the same node-local XFS device. The offline reader reopened 11,520 original application effects, checked every block and bound all three controls to their original executable hashes. The native tests checked current and expired authority, per-attempt single use, a subsequent head change, denied admission and the closed store. Strict Clippy passed. [Original scores and grouped frame census](evidence/20261202-hamilton-reads-20f80a00/READBACK.json) · [Build, source, scheduler and unit-test identities](evidence/20261202-hamilton-reads-20f80a00/PROVENANCE.json)
+
+| Control | Profile | Offered p50 in ms | Reduction | Blocks ≥30% | Confirmed/s | Ratio | Blocks ≥2× |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Identical serial ingress | local | 29.799 → 29.888 | -0.30% | 0/8 | 121.492 → 120.422 | 0.991× | 0/8 |
+| Identical serial ingress | witness | 105.719 → 104.729 | 0.94% | 0/8 | 20.732 → 22.257 | 1.074× | 0/8 |
+| Published 0.2.0 | local | 43.533 → 29.820 | 31.50% | 8/8 | 84.622 → 122.432 | 1.447× | 0/8 |
+| Published 0.2.0 | witness | 182.259 → 105.313 | 42.22% | 8/8 | 11.918 → 22.309 | 1.872× | 0/8 |
+| Maintenance 0.2.1 | local | 29.796 → 29.855 | -0.20% | 0/8 | 120.860 → 121.591 | 1.006× | 0/8 |
+| Maintenance 0.2.1 | witness | 106.187 → 107.313 | -1.06% | 0/8 | 20.761 → 22.334 | 1.076× | 0/8 |
+
+In the equal-ingress four-pair comparison, the treatment signed 7,061 of the 16,736 original Witness requests in shared observations. Each retained its own wire response. No multi-request observation occurred at concurrency one. The table reports the running service with the receiver’s durable effect, its acknowledgement and the sender’s state readback.

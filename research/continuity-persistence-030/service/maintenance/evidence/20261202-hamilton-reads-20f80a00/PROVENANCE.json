@@ -1,0 +1,39 @@
+{
+  "benchmark_sha256": "0f854d2495dc587d0c14adc0479994a599c2520198d53a21d991f9c9119e3af1",
+  "build_slurm": [
+    "19644859",
+    "COMPLETED",
+    "0:0",
+    "00:03:46",
+    "128",
+    "cn120"
+  ],
+  "effects": 11520,
+  "engine_patch": "cba69d48129c4f31c0599de6e15672e71f7885c51609f9fd1b9732c72527aeaf",
+  "inputs": "d385190d1c71a6676926d337f3fa13af5c3f5699d26b07626e79b1d9526a687e",
+  "job": "19644860",
+  "original_cargo_clippy_stderr": "fa85891cb9ab0c000a4b9856d284e37ad6ee4458c998af9e1e399f6b550bd957",
+  "registration": "146dce7ec8a6fa8eac7ffb572452da9cf96bcb33",
+  "release_source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+  "slurm": [
+    "19644860",
+    "COMPLETED",
+    "0:0",
+    "00:10:48",
+    "128",
+    "cn120"
+  ],
+  "test_execution": {
+    "current_authority_observation_is_fresh_scoped_and_never_a_mutation_receipt": 1,
+    "ready_observations": 2
+  },
+  "unit_job": "19644832",
+  "unit_slurm": [
+    "19644832",
+    "COMPLETED",
+    "0:0",
+    "00:06:52",
+    "24",
+    "cn004"
+  ]
+}
