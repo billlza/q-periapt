@@ -389,7 +389,7 @@ def _validate_layout(name: str, layout: Any) -> None:
         _fail(f"ABI layout {name} fields cover {cursor} bytes, expected {size}")
 
 
-def _validate_contract_document(document: dict[str, Any]) -> None:
+def _validate_contract_document(document: dict[str, Any], sdk_version: str) -> None:
     _require_exact_keys(
         document,
         {"schema", "kind", "abi", "migration", "package"},
@@ -400,11 +400,11 @@ def _validate_contract_document(document: dict[str, Any]) -> None:
 
     abi = document["abi"]
     package = document["package"]
-    is_sdk = isinstance(package, dict) and package.get("semver") == sdk_abi2_spec.PACKAGE_SEMVER
+    is_sdk = isinstance(package, dict) and package.get("semver") == sdk_version
     expected_macros = {**EXPECTED_MACROS, **(sdk_abi2_spec.MACROS if is_sdk else {})}
     expected_status = {**EXPECTED_STATUS_CODES, **(sdk_abi2_spec.STATUS_CODES if is_sdk else {})}
     expected_exports = EXPECTED_EXPORTS + (sdk_abi2_spec.EXPORTS if is_sdk else ())
-    expected_package = {**EXPECTED_PACKAGE, "semver": sdk_abi2_spec.PACKAGE_SEMVER} if is_sdk else EXPECTED_PACKAGE
+    expected_package = {**EXPECTED_PACKAGE, "semver": sdk_version} if is_sdk else EXPECTED_PACKAGE
     if not isinstance(abi, dict):
         _fail("contract abi must be an object")
     _require_exact_keys(
@@ -458,7 +458,9 @@ def load_contract(path: pathlib.Path) -> CAbiContract:
         )
     except EvidenceIOError as exc:
         raise CAbiContractError(str(exc)) from exc
-    _validate_contract_document(snapshot.value)
+    sdk_version = ("0.2.0" if path.name == "q-periapt-c-abi-v2-sdk-020.json"
+                   else sdk_abi2_spec.PACKAGE_SEMVER)
+    _validate_contract_document(snapshot.value, sdk_version)
     return CAbiContract(
         path=snapshot.file.path,
         sha256=snapshot.file.sha256,
@@ -1454,7 +1456,7 @@ def _parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--contract",
         type=pathlib.Path,
-        default=root / "crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-020.json",
+        default=root / "crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-021.json",
     )
     parser.add_argument(
         "--header",

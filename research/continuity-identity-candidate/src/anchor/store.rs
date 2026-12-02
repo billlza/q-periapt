@@ -5,6 +5,7 @@ use crate::{
     DurableError, JournalKey, PrekeyQuality, Validity, PUBLIC_KEY_BYTES,
 };
 use hmac::{Hmac, Mac};
+use q_periapt_host_store::filesystem::OwnedDatabase;
 use q_periapt_host_store::filesystem::{open_private_database, provision_private_database};
 use redb::ReadableDatabase;
 use redb::{Database, ReadableTable, ReadableTableMetadata, TableDefinition, TableHandle};
@@ -114,7 +115,7 @@ struct Image {
 }
 struct Active {
     transferred: Option<handoff::Transferred>,
-    db: Database,
+    db: OwnedDatabase,
     wrapping: JournalKey,
     signer: AnchorSigningKey,
     pin: AnchorPin,
@@ -155,7 +156,7 @@ impl AnchorStore {
             handoff: None,
         };
         let bytes = encode(&wrapping, &pin, &image)?;
-        let db = provision_private_database(path, |db| {
+        let db = OwnedDatabase::provision(path, |db| {
             let tx = transaction(db)?;
             tx.open_table(TABLE)
                 .map_err(storage)?
@@ -183,7 +184,7 @@ impl AnchorStore {
         identity: AnchorIdentity,
     ) -> Result<Self, DurableError> {
         let pin = AnchorPin::new(identity, signer.public_key()?);
-        let db = open_private_database(path)?;
+        let db = OwnedDatabase::open(path)?;
         load(&db, &wrapping, &pin)?;
         Ok(Self {
             active: Some(Box::new(Active {
@@ -526,60 +527,49 @@ impl AnchorStore {
         advance_revision: bool,
         admit_commit: impl FnOnce() -> Result<(), DurableError>,
     ) -> Result<(), DurableError> {
-        let result = (|| {
-            let active = self.active.as_ref().ok_or(DurableError::Closed)?;
-            if advance_revision {
-                image.revision = increment(image.revision)?;
-            }
-            #[cfg(all(test, unix))]
-            let commit_revision = image.revision;
-            let checked_commit = || {
-                admit_commit()?;
-                #[cfg(all(test, unix))]
-                tests::before_commit(commit_revision);
-                Ok(())
-            };
-            if let Some(transferred) = &active.transferred {
-                if advance_revision {
-                    transferred.persist(&active.db, &active.wrapping, image, checked_commit)?;
-                } else {
-                    transferred.persist_handoff(
-                        &active.db,
-                        &active.wrapping,
-                        image,
-                        checked_commit,
-                    )?;
-                }
-            } else {
-                let bytes = encode(&active.wrapping, &active.pin, image)?;
-                let tx = transaction(&active.db)?;
-                {
-                    let mut table = tx.open_table(TABLE).map_err(storage)?;
-                    if table.len().map_err(storage)? != 1 {
-                        return Err(DurableError::Corrupt);
-                    }
-                    let current = table
-                        .get("image")
-                        .map_err(storage)?
-                        .ok_or(DurableError::Corrupt)?;
-                    if image_digest(current.value()) != image.digest {
-                        return Err(DurableError::Conflict);
-                    }
-                    drop(current);
-                    table.insert("image", bytes.as_slice()).map_err(storage)?;
-                }
-                checked_commit()?;
-                tx.commit().map_err(DurableError::CommitUncertain)?;
-                image.digest = image_digest(&bytes);
-            }
-            #[cfg(all(test, unix))]
-            tests::after_commit(image);
-            Ok(())
-        })();
-        if result.is_err() {
-            self.close();
+        let mut active = self.active.take().ok_or(DurableError::Closed)?;
+        if advance_revision {
+            image.revision = increment(image.revision)?;
         }
-        result
+        #[cfg(all(test, unix))]
+        let commit_revision = image.revision;
+        let checked_commit = || {
+            admit_commit()?;
+            #[cfg(all(test, unix))]
+            tests::before_commit(commit_revision);
+            Ok(())
+        };
+        if let Some(transferred) = &active.transferred {
+            if advance_revision {
+                transferred.persist(&active.db, &active.wrapping, image, checked_commit)?;
+            } else {
+                transferred.persist_handoff(&active.db, &active.wrapping, image, checked_commit)?;
+            }
+        } else {
+            let bytes = encode(&active.wrapping, &active.pin, image)?;
+            active.db = active.db.write(|tx| {
+                let mut table = tx.open_table(TABLE).map_err(storage)?;
+                if table.len().map_err(storage)? != 1 {
+                    return Err(DurableError::Corrupt);
+                }
+                let current = table
+                    .get("image")
+                    .map_err(storage)?
+                    .ok_or(DurableError::Corrupt)?;
+                if image_digest(current.value()) != image.digest {
+                    return Err(DurableError::Conflict);
+                }
+                drop(current);
+                table.insert("image", bytes.as_slice()).map_err(storage)?;
+                checked_commit()?;
+                Ok::<_, DurableError>(true)
+            })?;
+            image.digest = image_digest(&bytes);
+        }
+        #[cfg(all(test, unix))]
+        tests::after_commit(image);
+        self.active = Some(active);
+        Ok(())
     }
 }
 

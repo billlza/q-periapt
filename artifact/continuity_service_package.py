@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build, archive and independently reopen the existing Linux Continuity services.
 
-The outer 0.2.0 distribution retains the reference Cargo package's 0.0.0 identity
+The outer 0.2.1 distribution retains the reference Cargo package's 0.0.0 identity
 and existing commands, configuration and persisted formats. Packaging evidence
 is separate from account/directory protocol qualification and release admission.
 """
@@ -33,11 +33,11 @@ from rust_sdk_msrv import tool_identity
 ROOT = Path(__file__).resolve().parent.parent
 APP = "research/continuity-reference-app"
 SOURCE_PACKAGE = "q-periapt-continuity-reference-app"
-NAME, VERSION = "q-periapt-continuity-services", "0.2.0"
+NAME, VERSION = "q-periapt-continuity-services", "0.2.1"
 BINARIES = ("q-periapt-prekey-directory", "q-periapt-continuity-witness",
             "q-periapt-policy-publisher", "q-periapt-sdk-policy-authority", "q-periapt-native-device")
 EXECUTABLES = frozenset("bin/" + name for name in BINARIES)
-DOCS = {"docs/continuity/SERVICE_DISTRIBUTION_0_2.md": "README.md",
+DOCS = {"docs/continuity/SERVICE_DISTRIBUTION_0_2_1.md": "README.md",
         APP + "/DIRECTORY_LEASES.md": "docs/DIRECTORY_LEASES.md",
         APP + "/SDK_AUTHORITY.md": "docs/SDK_AUTHORITY.md",
         APP + "/POLICY_PUBLISHER.md": "docs/POLICY_PUBLISHER.md",

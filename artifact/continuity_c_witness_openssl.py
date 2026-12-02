@@ -8,7 +8,8 @@ import re
 
 import rust_sdk_profile as sdk
 from continuity_c_witness import commit, export_selected
-from continuity_c_witness_tls import WITNESS_EXCHANGES as SERVER_WITNESS_EXCHANGES, verify_owner_readbacks
+from continuity_c_witness_tls import exchange_count, owner_operations, verify_owner_readbacks
+from continuity_package import VERSION
 from evidence_io import parse_strict_json_bytes
 
 SCOPE = "installed C owners and OpenSSL TLS reference peer in both directions; shared native witness engine; same host"
@@ -38,7 +39,7 @@ def negotiated(text: bytes, role: str, count: int) -> None:
     sdk.require(text == expected.encode(), "independent TLS negotiation receipt differs")
 
 
-def verify_execution(kind: str, stdout: bytes, directory: Path) -> dict:
+def verify_execution(kind: str, stdout: bytes, directory: Path, *, package_version: str = VERSION) -> dict:
     sdk.require(kind in TESTS, "unknown OpenSSL witness workload")
     text = stdout.decode()
     sdk.require(re.findall(r"^test ([a-z_:]+) \.\.\. ok$", text, re.MULTILINE) == [TESTS[kind]]
@@ -61,11 +62,10 @@ def verify_execution(kind: str, stdout: bytes, directory: Path) -> dict:
                 "OpenSSL qualification scope differs")
     logs = {}
     if kind == "server":
-        # This carries the same single-session QPCNET02 workload as native TLS:
-        # READY generation and verification add four read-only witness Queries.
+        required = exchange_count(package_version)
         sdk.require(type(report["witness_exchanges"]) is int
-                    and report["witness_exchanges"] == SERVER_WITNESS_EXCHANGES,
-                    "OpenSSL server exchange census differs: expected=" + str(SERVER_WITNESS_EXCHANGES)
+                    and report["witness_exchanges"] == required,
+                    "OpenSSL server exchange census differs: expected=" + str(required)
                     + " observed=" + repr(report["witness_exchanges"])[:128])
         for name in ("session", "message"):
             sdk.require(type(report[name]) is str and re.fullmatch(r"[0-9a-f]{64}", report[name])
@@ -82,7 +82,9 @@ def verify_execution(kind: str, stdout: bytes, directory: Path) -> dict:
         servers = {"responder/openssl-bootstrap-server": f"served:1:0:0:0\n{session}\n{'0' * 64}\n",
                    "initiator/openssl-message-server": f"served:2:0:1:1\n{session}\n{message}\n"}
         logs = verify_owner_readbacks(read, directory, session, message, expected, servers)
-        negotiated(read("openssl-witness-server.stderr", 65536), "server", SERVER_WITNESS_EXCHANGES)
+        negotiated(read("openssl-witness-server.stderr", 65536), "server", required)
+        if package_version != "0.2.0":
+            report["witness_phases"] = owner_operations(read, package_version)
     elif kind == "client":
         sdk.require(type(report["exchanges"]) is int and report["exchanges"] == 2
                     and report["outcomes"] == [1, 2] and all(type(n) is int for n in report["outcomes"]),
@@ -122,9 +124,9 @@ def verify_execution(kind: str, stdout: bytes, directory: Path) -> dict:
                 full_tls_fault_matrix_qualified=False, cross_host_qualified=False)
 
 
-def export_public(kind: str, stdout: bytes, directory: Path, destination: Path) -> dict:
-    return export_selected(verify_execution(kind, stdout, directory), directory, destination, SCOPE,
-                           replay=lambda path: verify_execution(kind, stdout, path))
+def export_public(kind: str, stdout: bytes, directory: Path, destination: Path, *, package_version: str = VERSION) -> dict:
+    return export_selected(verify_execution(kind, stdout, directory, package_version=package_version), directory, destination, SCOPE,
+                           replay=lambda path: verify_execution(kind, stdout, path, package_version=package_version))
 
 
 def build_peer(prefix: Path, cc: Path, platform_flags: list[str], consumer: Path,

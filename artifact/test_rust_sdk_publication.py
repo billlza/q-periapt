@@ -29,7 +29,7 @@ class SdkPublicationTests(unittest.TestCase):
         self.receipts = self.root / "receipts"
         self.receipts.mkdir(mode=0o700)
         self.journal = self.root / "journal"
-        overrides = {name: "[dependencies]\n" + "".join(f'{dependency} = "=0.2.0"\n' for dependency in dependencies)
+        overrides = {name: "[dependencies]\n" + "".join(f'{dependency} = "=0.2.1"\n' for dependency in dependencies)
                      for name, dependencies in publication.TOPOLOGY if dependencies}
         self.report = write_candidate(self.root, overrides)
         self.report.update(completed_at="2026-08-14T00:00:00Z", source_inputs={"fixture": "explicit synthetic package source"})

@@ -49,41 +49,69 @@ class AccountDeliveryTests(unittest.TestCase):
                 with self.subTest(value=value), self.assertRaisesRegex(ValueError, 'completely'):
                     delivery.verify_execution(value, Path(folder))
 
-    def test_ready_confirmation_preserves_exact_delivery_work(self):
-        # Synthetic metadata: Swift/Kotlin counts remain derived expectations.
-        def encoded(counts):
-            rows, before = [], 0
-            for name, count in zip(delivery.PHASES, counts, strict=True):
-                rows.append(f"{name} {before} {before + count} 0\n")
-                before += count
-            return "".join(rows).encode()
-        for language, bootstrap in (("C", 129), ("Swift", 135), ("Kotlin", 134)):
-            counts = (bootstrap, 5, 21, 52, 4, 37, 14, 39, 14)
-            observed = delivery.phase_workload(encoded(counts), language)
-            self.assertEqual(observed["retained1"]["after_last_admission"], bootstrap + 186)
-            for missing in (1, 8):
-                with self.subTest(language=language, missing=missing), self.assertRaisesRegex(
-                        ValueError, "phase workload differs"):
-                    delivery.phase_workload(encoded((bootstrap - missing,) + counts[1:]), language)
-            with self.assertRaisesRegex(ValueError, "phase workload differs"):
-                delivery.phase_workload(encoded(counts), "Swift" if language == "C" else "C")
+    @staticmethod
+    def encoded(counts):
+        rows, before = [], 0
+        for name, count in zip(delivery.PHASES, counts, strict=True):
+            rows.append(f"{name} {before} {before + count} 0\n")
+            before += count
+        return "".join(rows).encode()
 
-    def test_same_total_cannot_hide_work_moved_across_original_phases(self):
-        # Synthetic metadata only. Keep 315 total while moving one admission
-        # from bootstrap to batch: the generic monotonic parser still accepts it.
-        data = (b'bootstrap 0 128 0\nbatch 128 134 0\nrefusal 134 155 0\nunknown 155 207 0\nstatus 207 211 0\n'
-                b'delivery0 211 248 0\nretained0 248 262 0\ndelivery1 262 301 0\nretained1 301 315 0\n')
-        self.assertEqual(delivery.tls.phases(data, expected_phases=delivery.PHASES)['retained1']['after_last_admission'], 315)
-        with self.assertRaisesRegex(ValueError, 'phase workload differs'):
-            delivery.phase_workload(data, 'C')
+    def test_installed_package_selects_exact_work_for_each_owner(self):
+        for language, bootstrap in (("C", 129), ("Swift", 135), ("Kotlin", 134)):
+            for version, counts, total, other in (
+                    ("0.2.0", (bootstrap, 5, 21, 52, 4, 37, 14, 39, 14), 186, "0.2.1"),
+                    ("0.2.1", (bootstrap, 5, 21, 50, 4, 34, 14, 35, 14), 177, "0.2.0")):
+                data = self.encoded(counts)
+                with self.subTest(language=language, version=version):
+                    observed = delivery.phase_workload(data, language, package_version=version)
+                    self.assertEqual(observed["retained1"]["after_last_admission"], bootstrap + total)
+                    with self.assertRaisesRegex(ValueError, "phase workload differs"):
+                        delivery.phase_workload(data, language, package_version=other)
+                    with self.assertRaisesRegex(ValueError, "phase workload differs"):
+                        delivery.phase_workload(data, "Swift" if language == "C" else "C", package_version=version)
+                    for missing in (1, 8):
+                        with self.assertRaisesRegex(ValueError, "phase workload differs"):
+                            delivery.phase_workload(self.encoded((bootstrap - missing,) + counts[1:]),
+                                                    language, package_version=version)
+                    displaced = self.encoded((bootstrap - 1, 6, *counts[2:]))
+                    self.assertEqual(delivery.tls.phases(displaced, expected_phases=delivery.PHASES)
+                                     ["retained1"]["after_last_admission"], bootstrap + total)
+                    with self.assertRaisesRegex(ValueError, "phase workload differs"):
+                        delivery.phase_workload(displaced, language, package_version=version)
+        with self.assertRaisesRegex(ValueError, "package version"):
+            delivery.expected_phases("C", "0.3.0")
+
+    def test_read_only_queries_cannot_replace_writes_or_move_them_between_phases(self):
+        counts = (129, 5, 21, 50, 4, 34, 14, 35, 14)
+        writes = (32, 0, 0, 3, 0, 2, 0, 3, 0)
+        sequence = bytearray()
+        for total, advances in zip(counts, writes, strict=True):
+            sequence.extend(bytes([2]) * advances + bytes([1]) * (total - advances))
+        phases = delivery.phase_workload(self.encoded(counts), "C")
+        observed = delivery.operation_workload(sequence, phases, "C")
+        self.assertEqual(sum(p["advances"] for p in observed.values()), 40)
+        for position, value in ((0, 1), (155, 1), (155, 3), (209, 1), (257, 1)):
+            changed = sequence.copy()
+            changed[position] = value
+            with self.subTest(position=position, value=value), self.assertRaises(ValueError):
+                delivery.operation_workload(changed, phases, "C")
+        changed = sequence.copy()
+        changed[155], changed[205] = changed[205], changed[155]
+        with self.assertRaisesRegex(ValueError, "required Witness advance"):
+            delivery.operation_workload(changed, phases, "C")
+        for wrong_size in (sequence[:-1], sequence + b"\x01"):
+            with self.assertRaisesRegex(ValueError, "Witness operation"):
+                delivery.operation_workload(wrong_size, phases, "C")
 
     def test_carrier_language_census_and_completion_cannot_be_relabelled(self):
         stdout = (f'test {delivery.TEST} ... ok\n' + 'test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out;\n').encode()
-        base = dict(schema_version=2, account_layout='peer', language='C', completed=True, carrier='q-periapt-anchor/1', witness_admissions=315,
+        base = dict(schema_version=3, account_layout='peer', language='C', completed=True, carrier='q-periapt-anchor/1', witness_admissions=306,
                     batch='11' * 32, release_claim_eligible=False)
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder); (root/'initiator').mkdir()
             for row, language in ((base, 'Swift'), (base, 'Kotlin'), (list(base), 'C'), (dict(base, completed=1), 'C'),
+                    (dict(base, schema_version=2, witness_admissions=315), 'C'), (dict(base, witness_admissions=315), 'C'),
                     (dict(base, witness_admissions=307), 'C'), (dict(base, witness_admissions=314), 'C'), (dict(base, witness_admissions=265), 'C'), (dict(base, witness_admissions=283), 'C'), (dict(base, carrier='signed-tcp'), 'C'),
                     (dict(base, release_claim_eligible=True), 'C'), (dict(base, schema_version=True), 'C')):
                 (root/'initiator/account-delivery-result.json').write_text(json.dumps(row))
@@ -92,8 +120,8 @@ class AccountDeliveryTests(unittest.TestCase):
 
     def test_own_account_requires_its_own_executed_target_and_report_scope(self):
         stdout = (f'test {delivery.OWN_DELIVERY_TEST} ... ok\n' + 'test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out;\n').encode()
-        peer = dict(schema_version=2, account_layout='peer', language='C', completed=True, carrier='q-periapt-anchor/1',
-                    witness_admissions=315, batch='11' * 32, release_claim_eligible=False)
+        peer = dict(schema_version=3, account_layout='peer', language='C', completed=True, carrier='q-periapt-anchor/1',
+                    witness_admissions=306, batch='11' * 32, release_claim_eligible=False)
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder); (root/'initiator').mkdir(); (root/'initiator/account-delivery-result.json').write_text(json.dumps(peer))
             with self.assertRaisesRegex(ValueError, 'scope or census'):

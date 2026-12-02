@@ -536,7 +536,7 @@ impl AnchorHandoffTarget {
         Ok((
             AnchorStore {
                 active: Some(Box::new(Active {
-                    db: owner.db,
+                    db: owner.db.into(),
                     wrapping: owner.wrapping,
                     signer,
                     pin,
