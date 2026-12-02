@@ -8,6 +8,7 @@ import runpy
 import shutil
 import subprocess
 import tarfile
+import tempfile
 import tomllib
 from pathlib import Path
 
@@ -34,6 +35,11 @@ def sha(path):
 
 def info(path):
     return json.loads(path.read_bytes())
+
+
+def fresh_target(parent, label):
+    parent.mkdir(parents=True, exist_ok=True)
+    return Path(tempfile.mkdtemp(dir=parent.resolve(), prefix=label + "-"))
 
 
 def emit(path, value):
@@ -256,9 +262,11 @@ def run(args):
         )
         lock = args.control_lock
     shutil.copyfile(lock, observer / "Cargo.lock")
+    target = fresh_target(args.cache, args.revision[:12] + "-" + treatment)
     environment = dict(
         os.environ,
-        CARGO_TARGET_DIR=str(args.cache.resolve()),
+        CARGO_TARGET_DIR=str(target),
+        CARGO_BUILD_BUILD_DIR=str(target),
         RUSTFLAGS="-Dwarnings --cfg qperiapt_performance_evidence",
     )
 
@@ -318,11 +326,27 @@ def run(args):
         "build",
     )
     binaries = {}
+    rebuilt = set()
+    product_ids = {p["id"] for p in internal.values()}
     for line in (work / "build.jsonl").read_bytes().splitlines():
         row = json.loads(line)
+        if row.get("reason") == "compiler-artifact" and row["package_id"] in product_ids:
+            require(not row["fresh"], "expected fresh product compilation")
+            rebuilt.add(row["package_id"])
         if row.get("executable") and row["target"]["name"] in NAMES:
-            binaries[row["target"]["name"]] = Path(row["executable"])
+            executable = Path(row["executable"]).resolve(strict=True)
+            require(not row["fresh"] and executable.is_relative_to(target),
+                    "workload was not built in its private target directory")
+            binaries[row["target"]["name"]] = executable
     require(set(binaries) == set(NAMES), "missing workload executable")
+    core_packages = {internal[name]["id"] for name in (ENGINE, "q-periapt-host-store")}
+    require(core_packages <= rebuilt, "missing freshly compiled storage or engine")
+    emit(work / "build-provenance.json", {
+        "revision": args.revision, "isolated_target": True,
+        "product_packages_rebuilt": sorted(p["name"] for p in internal.values() if p["id"] in rebuilt),
+        "binaries": {name: sha(binary) for name, binary in binaries.items()},
+        "cargo_output_sha256": sha(work / "build.jsonl"),
+    })
     for mode in ("qualification", "shared"):
         directory = work / mode / "qual-candidate"
         directory.mkdir(parents=True)

@@ -16,12 +16,17 @@ baseline = assurance["old"]
 
 
 def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grouped_storage=False,
-            maintenance_treatment=None, permutation_archive=None):
+            maintenance_treatment=None, permutation_archive=None, maintenance_default=False):
     work.mkdir(mode=0o700)
     pin = revision or json.loads((HERE / "dependencies/source.json").read_bytes())["revision"]
     pin = subprocess.check_output(
         ["git", "rev-parse", "--verify", pin + "^{commit}"], cwd=HERE, text=True
     ).strip()
+    builds = runpy.run_path(str(HERE / "maintenance/build.py"))
+    cache = builds["fresh_target"](cache, pin[:12] + "-recovery")
+    build_env = os.environ | dict(CARGO_TARGET_DIR=str(cache), CARGO_BUILD_BUILD_DIR=str(cache))
+    if maintenance_default and (ordered_storage or grouped_storage or maintenance_treatment or permutation_archive):
+        raise ValueError("select the default maintenance implementation alone")
     product = current["snapshot"](work, pin)
     engine = product / "research/continuity-identity-candidate"
     group_sources = None
@@ -44,7 +49,6 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
     if maintenance_treatment:
         if ordered_storage or grouped_storage:
             raise ValueError("select one source-qualified storage treatment")
-        builds = runpy.run_path(str(HERE / "maintenance/build.py"))
         installers = {
             "preenrolled": builds["install_preenrolled"],
             "terminal-full": builds["install_terminal_full"],
@@ -79,18 +83,18 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
     if baseline["sha"](reference) != expected:
         raise ValueError("released writer changed")
     shutil.copy2(reference, release / "consumer")
-    if maintenance_treatment in ("direct-full", "terminal-direct"):
+    physical_cuts = maintenance_default or maintenance_treatment in ("direct-full", "terminal-direct")
+    if physical_cuts:
         with (candidate / "direct-media-tests.log").open("xb") as out:
             subprocess.run(
                 ["cargo", "+1.98.1", "test", "--locked", "--offline", "-p", "q-periapt-host-store",
                  "--lib", "filesystem::media::", "--", "--test-threads=1", "--nocapture"],
-                cwd=product, env=os.environ | dict(CARGO_TARGET_DIR=str(cache),
-                    QPERIAPT_REQUIRE_PHYSICAL_MEDIA_PROOF="1"),
+                cwd=product, env=build_env | dict(QPERIAPT_REQUIRE_PHYSICAL_MEDIA_PROOF="1"),
                 stdout=out, stderr=subprocess.STDOUT, check=True, timeout=1800,
             )
     if ordered_storage or grouped_storage:
         shutil.copyfile(HERE / "ordered_cuts.rs", engine / "tests/ordered_cuts.rs")
-        check_env = dict(os.environ, CARGO_TARGET_DIR=str(cache), QPC_ORDER_TEST_VOLUME=str(work))
+        check_env = dict(build_env, QPC_ORDER_TEST_VOLUME=str(work))
         if grouped_storage:
             check_env["QPC_VERIFIED_MEDIA_VOLUME"] = str(work)
             root_lock = product / "Cargo.lock"
@@ -165,17 +169,20 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
             subprocess.run(
                 argv,
                 cwd=engine,
-                env=dict(os.environ, CARGO_TARGET_DIR=str(cache)),
+                env=build_env,
                 check=True,
                 stdout=out,
                 stderr=err,
                 timeout=1800,
             )
         (exe,) = [
-            Path(r["executable"])
+            Path(r["executable"]).resolve(strict=True)
             for s in (candidate / (dest + ".jsonl")).read_bytes().splitlines()
             if (r := json.loads(s)).get("executable") and r["target"]["name"] == selector
+            and not r["fresh"]
         ]
+        if not exe.is_relative_to(cache):
+            raise ValueError("recovery executable was built outside its private target")
         shutil.copy2(exe, candidate / dest)
     ids = {v: baseline["sha"](work / v / "consumer") for v in ("release", "candidate")}
     (work / "binaries.json").write_text(json.dumps(ids, indent=2) + "\n")
@@ -185,16 +192,17 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
         request_memo=False,
         media_volume=work if grouped_storage else None,
         additional_cases=("both_real_journals_complete_handshake_under_required_witness_policy",)
-        if maintenance_treatment or permutation_sources or pin == json.loads((HERE / "dependencies/source.json").read_bytes()).get("merged_revision")
+        if maintenance_default or maintenance_treatment or permutation_sources or pin == json.loads((HERE / "dependencies/source.json").read_bytes()).get("merged_revision")
         else (),
     )
     path = work / "proof/RESULTS.json"
     result = json.loads(path.read_bytes())
     result["product_revision"] = pin
+    result["isolated_cargo_target"] = True
     if treatment_sources:
         result["maintenance_treatment"] = maintenance_treatment
         result["storage_sources"] = treatment_sources
-    if maintenance_treatment in ("direct-full", "terminal-direct"):
+    if physical_cuts:
         log = (candidate / "direct-media-tests.log").read_text()
         steps = re.findall(r"\bOWNED_MEDIA_CUT ([a-z-]+) (old|new)\b", log)
         cuts = dict(steps)
@@ -203,11 +211,17 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
                 or cuts["before-order"] != "old" or cuts["after-order"] != "old"
                 or cuts["after-full"] != "new"):
             raise ValueError("incomplete direct full-flush process cuts")
+        name = "filesystem::media::commit::tests::a_selector_flush_covers_only_the_file_contents_it_completed"
+        if (name + " ... ok" in log) != (maintenance_treatment == "terminal-direct"):
+            raise ValueError("physical-file test inventory does not match the selected source")
         if maintenance_treatment == "terminal-direct":
-            name = "filesystem::media::commit::tests::a_selector_flush_covers_only_the_file_contents_it_completed"
-            if name + " ... ok" not in log:
-                raise ValueError("missing positive concurrent failed-mutation control")
             result["concurrent_file_completion_test"] = name
+        if maintenance_default:
+            media_path = "crates/q-periapt-host-store/src/filesystem/media/commit_tests.rs"
+            selected_tests = subprocess.check_output(["git", "show", pin + ":" + media_path], cwd=HERE)
+            if (product / media_path).read_bytes() != selected_tests:
+                raise ValueError("default media test source differs from its selected commit")
+            result["maintenance_default"] = True
         result["direct_media_cuts"] = cuts
         result["direct_media_tests_sha256"] = baseline["sha"](candidate / "direct-media-tests.log")
     if permutation_sources:
@@ -248,6 +262,7 @@ if __name__ == "__main__":
     p.add_argument("--revision", help="test a later product commit against the same released workload")
     p.add_argument("--maintenance-treatment", choices=("preenrolled", "terminal-full", "direct-full", "terminal-direct"))
     p.add_argument("--permutation-archive", type=Path)
+    p.add_argument("--maintenance-default", action="store_true", help="require the selected default storage's physical-file and Witness controls")
     p.add_argument("--ordered-storage", action="store_true", help="test the Apple ordering experiment")
     p.add_argument(
         "--grouped-storage", action="store_true", help="test explicitly selected same-device drains"
@@ -262,4 +277,5 @@ if __name__ == "__main__":
         grouped_storage=a.grouped_storage,
         maintenance_treatment=a.maintenance_treatment,
         permutation_archive=a.permutation_archive,
+        maintenance_default=a.maintenance_default,
     )
