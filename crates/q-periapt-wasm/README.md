@@ -1,6 +1,6 @@
 # q-periapt-wasm
 
-Install [q-periapt-wasm 0.2.0](https://crates.io/crates/q-periapt-wasm/0.2.0) from crates.io in your Cargo project.
+Install [q-periapt-wasm 0.2.1](https://crates.io/crates/q-periapt-wasm/0.2.1) from crates.io in your Cargo project.
 
 ```sh
 cargo add 'q-periapt-wasm@=0.2.1'
@@ -10,14 +10,14 @@ WASM bindings for the PQ/T hybrid suite (ML-KEM-768 + X25519 + SHA3) via
 `wasm-bindgen` — the same one Rust core, exposed to JavaScript/TypeScript.
 
 This package retains the **expert/conformance** interface with caller randomness
-and raw secret exports. For the 0.2.0 product API,
-use [the product WASM SDK](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-sdk-wasm-0.2.0.tgz): signed policy,
+and raw secret exports. For the 0.2.1 product API,
+use [the product WASM SDK](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-sdk-wasm-0.2.1.tgz): signed policy,
 platform randomness, explicit object lifetimes and no private-key getter.
 
 The WASM face is the current stateless KEM/policy API, not a prekey or ratchet
 implementation. It provides no persistent session, multi-device, recovery, or
 PQ3/Signal parity claim. See
-[`../../docs/CONTINUITY_RESEARCH.md`](https://github.com/billlza/q-periapt/blob/v0.2.0-verified-cohort/docs/CONTINUITY_RESEARCH.md) for the research background. The [Continuity browser entry](https://github.com/billlza/q-periapt/blob/main/crates/q-periapt-sdk-wasm/PackageREADME.md#browser-continuity-lifecycle) ships in the product tarball.
+[`../../docs/CONTINUITY_RESEARCH.md`](https://github.com/billlza/q-periapt/blob/v0.2.1/docs/CONTINUITY_RESEARCH.md) for the research background. The [Continuity browser entry](https://github.com/billlza/q-periapt/blob/main/crates/q-periapt-sdk-wasm/PackageREADME.md#browser-continuity-lifecycle) ships in the product tarball.
 
 Randomness (encapsulation coins, key seeds) is supplied **by the JS caller** as a
 `Uint8Array`, so there is no in-WASM entropy dependency.
@@ -138,7 +138,7 @@ gated in CI.
 
 ## Release and evidence
 
-- [0.2.0 Rust API](https://docs.rs/q-periapt-wasm/0.2.0/q_periapt_wasm/)
-- [Published 0.2.0 package and qualification record](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0)
+- [0.2.1 Rust API](https://docs.rs/q-periapt-wasm/0.2.1/q_periapt_wasm/)
+- [0.2.1 package and qualification record](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1)
 - [Proofs, performance results and reproduction entry points](https://github.com/billlza/q-periapt/blob/main/docs/EVIDENCE_INDEX.md)
 - [Changelog](https://github.com/billlza/q-periapt/blob/main/CHANGELOG.md)

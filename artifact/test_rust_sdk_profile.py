@@ -184,6 +184,21 @@ class RustSDKProfileTests(unittest.TestCase):
 """
         sdk.validate_readme_links(text, {"README.md", "vendor/PROVENANCE.md"})
 
+    def test_installation_readme_keeps_its_command_registry_and_api_on_one_version(self):
+        name = "q-periapt-sdk"
+        readme = (
+            f"# Owned SDK {sdk.VERSION}\n\n"
+            f"Install [the SDK](https://crates.io/crates/{name}/{sdk.VERSION}).\n"
+            f"\n```sh\ncargo add '{name}@={sdk.VERSION}'\n```\n"
+            f"[Rust API {sdk.VERSION}](https://docs.rs/{name}/{sdk.VERSION}/q_periapt_sdk/)\n"
+            "[Previous qualification](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0)\n"
+        )
+        sdk.validate_installation_readme(readme.encode(), name)
+        for marker in ("Owned SDK ", "crates/q-periapt-sdk/", "q-periapt-sdk@=", "docs.rs/q-periapt-sdk/", "Rust API "):
+            with self.subTest(marker=marker), self.assertRaisesRegex(ValueError, "README"):
+                wrong = readme.replace(marker + sdk.VERSION, marker + "0.2.0")
+                sdk.validate_installation_readme(wrong.encode(), name)
+
     def test_readme_rejects_missing_reference_image_and_encoded_parent_links(self):
         for text in (b"[proof]: docs/BINDING_SECURITY.md", b"![figure](images/missing.png)",
                      b"[API](%2e%2e/docs/SDK_HOST_STORE.md)", b"[API](/docs/SDK_HOST_STORE.md)"):

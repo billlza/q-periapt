@@ -2,7 +2,7 @@
 
 Auditability & migration tooling for the PQ/T hybrid suite.
 
-Install the [0.2.0 CLI](https://crates.io/crates/q-periapt-cli/0.2.0) with native SDK inventory support.
+Install the [0.2.1 CLI](https://crates.io/crates/q-periapt-cli/0.2.1) with native SDK inventory support.
 
 ```sh
 cargo install --locked --version 0.2.1 --features sdk-cbom q-periapt-cli
@@ -12,7 +12,7 @@ qperiapt cbom --native-sdk
 This emits the distinct 37-asset
 [native SDK inventory](https://github.com/billlza/q-periapt/blob/main/docs/SDK_CBOM.md), including configured TLS choices.
 The default command below remains the backend catalogue and is insufficient for
-new native packages. Package validators must select `BomProfile.NATIVE_SDK_020`.
+new native packages. Package validators must select `BomProfile.NATIVE_SDK_021`.
 
 ## Commands
 
@@ -56,7 +56,7 @@ qperiapt publication-reclaim /absolute/private/.private-attempt-v2-ORIGINAL_NONC
 ```
 
 The actual 32-character lowercase hex nonce replaces `ORIGINAL_NONCE`. Read the
-[publication maintenance contract](https://github.com/billlza/q-periapt/blob/v0.2.0-verified-cohort/docs/PRIVATE_PUBLICATION_MAINTENANCE.md)
+[publication maintenance contract](https://github.com/billlza/q-periapt/blob/v0.2.1/docs/PRIVATE_PUBLICATION_MAINTENANCE.md)
 before selecting an attempt. `reclaimed` repeats the original durable totals;
 `no-payload` is only an absence observation and does not authorize reprovisioning.
 A live owner, wrong scope, legacy/incomplete record or insufficient budget refuses
@@ -167,7 +167,7 @@ The CBOM/SBOM JSON is standard CycloneDX 1.6 and feeds any compliant consumer
 
 ## Release and evidence
 
-- [0.2.0 Rust API](https://docs.rs/q-periapt-cli/0.2.0/q_periapt_cli/)
-- [Published 0.2.0 package and qualification record](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0)
+- [0.2.1 Rust API](https://docs.rs/q-periapt-cli/0.2.1/q_periapt_cli/)
+- [0.2.1 package and qualification record](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1)
 - [Proofs, performance results and reproduction entry points](https://github.com/billlza/q-periapt/blob/main/docs/EVIDENCE_INDEX.md)
 - [Changelog](https://github.com/billlza/q-periapt/blob/main/CHANGELOG.md)

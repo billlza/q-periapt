@@ -1,9 +1,9 @@
-# Q-Periapt product WASM SDK 0.2.0
+# Q-Periapt product WASM SDK 0.2.1
 
-Install the [official npm tarball](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-sdk-wasm-0.2.0.tgz) in a Node 24+ project.
+Install the [official npm tarball](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-sdk-wasm-0.2.1.tgz) in a Node 24+ project.
 
 ```sh
-npm install https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-sdk-wasm-0.2.0.tgz
+npm install https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-sdk-wasm-0.2.1.tgz
 ```
 
 This separate entry point uses the owned Rust SDK. Its default build verifies
@@ -23,7 +23,7 @@ wasm-pack 0.15.0, Node >=24, and the cached TypeScript 5.9.3 tool offline. The n
 archive has no installation scripts or npm runtime dependencies. It exposes
 owned APIs by default; deliberate plaintext transfer uses the `/expert` subpath.
 See the self-contained [package quickstart](https://github.com/billlza/q-periapt/blob/main/crates/q-periapt-sdk-wasm/PackageREADME.md) and
-[packaging/validation guide](https://github.com/billlza/q-periapt/blob/v0.2.0-verified-cohort/docs/SDK_WASM_PACKAGE.md). Generated `pkg-node`
+[packaging/validation guide](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/docs/SDK_WASM_PACKAGE.md). Generated `pkg-node`
 is a development artifact and is not the recommended installation entry.
 
 For direct binding development:

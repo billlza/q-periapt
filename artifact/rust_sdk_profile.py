@@ -16,6 +16,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import shlex
 import shutil
 import tarfile
 import tempfile
@@ -215,10 +216,47 @@ def validate_readme_links(readme: bytes, packaged_files: set[str]) -> None:
                 f"README references a file outside the package: {target}; use an absolute documentation URL")
 
 
+def validate_installation_readme(readme: bytes, name: str) -> None:
+    """Check the user-facing version in the installed crate's commands and links."""
+    text = readme.decode("utf-8")
+    heading = next((line for line in text.splitlines() if line.startswith("# ")), "")
+    for declared in re.findall(r"\b\d+\.\d+\.\d+\b", heading):
+        require(declared == VERSION, f"README heading version differs for {name}")
+
+    installed = False
+    for line in text.splitlines():
+        if line.startswith(("cargo add ", "cargo install ")):
+            args = shlex.split(line)
+            if args[1] == "add":
+                for spec in args[2:]:
+                    if spec.partition("@")[0] == name:
+                        require(spec == f"{name}@={VERSION}", f"README Cargo requirement differs for {name}")
+                        installed = True
+            elif name in args[2:]:
+                require("--version" in args and args[args.index("--version") + 1:][:1] == [VERSION],
+                        f"README Cargo install version differs for {name}")
+                installed = True
+    require(installed, f"README lacks the matching Cargo installation command for {name}")
+    for label, url in re.findall(r"\[([^\]\n]+)\]\((https://[^\s)]+)\)", text):
+        if label.lower().startswith(("previous ", "historical ", "legacy ")):
+            continue
+        link = urlsplit(url)
+        parts = link.path.strip("/").split("/")
+        if link.netloc == "crates.io" and parts[:1] == ["crates"]:
+            parts = parts[1:]
+        elif link.netloc != "docs.rs":
+            continue
+        if len(parts) >= 2 and parts[0] in COHORT:
+            require(parts[1] == VERSION, f"README registry or API version differs: {url}")
+            for declared in re.findall(r"\b\d+\.\d+\.\d+\b", label):
+                require(declared == VERSION, f"README link text and package version differ: {label}")
+
+
 def validate_archive(data: bytes, name: str, package: dict, expected_files: set[str]) -> dict[str, bytes]:
     files = archive_files(data, name)
     require(set(files) == expected_files, f"crate differs from Cargo's source package list: {name}")
     validate_readme_links(files["README.md"], set(files))
+    validate_installation_readme(files["README.md"], name)
     manifest = tomllib.loads(files["Cargo.toml"].decode())
     require(manifest["package"]["name"] == name and manifest["package"]["version"] == VERSION,
             "normalized crate identity differs")

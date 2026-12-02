@@ -12,7 +12,7 @@ tar -xzf q-periapt-continuity-0.2.1.crate -C packages
 continuity = { package = "q-periapt-continuity", version = "=0.2.1", path = "packages/q-periapt-continuity-0.2.1" }
 ```
 
-The companion uses nine version-matched SDK dependencies. Its full installation recipe is in the [source distribution guide](https://github.com/billlza/q-periapt/blob/release/sdk-0.2.1/docs/continuity/SOURCE_DISTRIBUTION_0_2.md).
+The companion uses nine version-matched SDK dependencies. Its full installation recipe is in the [source distribution guide](https://github.com/billlza/q-periapt/blob/v0.2.1/docs/continuity/SOURCE_DISTRIBUTION_0_2.md#install-the-021-candidate-from-its-source-archive).
 
 The existing library target and protocol/storage identifiers are retained.
 

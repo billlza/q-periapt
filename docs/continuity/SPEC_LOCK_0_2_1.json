@@ -156,13 +156,13 @@
     },
     {
       "bytes": 3719,
-      "path": "docs/continuity/NATIVE_DISTRIBUTION_0_2.md",
-      "sha256": "3fbb450edbe0872894bef45bd033b0424be3f7ee1ac3dedadd8867a1de280514"
+      "path": "docs/continuity/NATIVE_DISTRIBUTION_0_2_1.md",
+      "sha256": "cd291bba9d8023bf68bc952759e59c1fec279c2bc900110b0b5950f64485514c"
     },
     {
-      "bytes": 6454,
-      "path": "docs/continuity/SERVICE_DISTRIBUTION_0_2.md",
-      "sha256": "51687f0ab954e355060568608e99b8190485bb7f088e3ae91abcb6a2cddd01b7"
+      "bytes": 6525,
+      "path": "docs/continuity/SERVICE_DISTRIBUTION_0_2_1.md",
+      "sha256": "d41418b091f15ed0fbcf55a296f1c2a2a353bfc4b274d23f0dc8f020489a1018"
     },
     {
       "bytes": 17541,

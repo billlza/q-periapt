@@ -2,7 +2,7 @@
 
 # q-periapt-mlkem-native-sys
 
-Install [q-periapt-mlkem-native-sys 0.2.0](https://crates.io/crates/q-periapt-mlkem-native-sys/0.2.0) from crates.io in your Cargo project.
+Install [q-periapt-mlkem-native-sys 0.2.1](https://crates.io/crates/q-periapt-mlkem-native-sys/0.2.1) from crates.io in your Cargo project.
 
 ```sh
 cargo add 'q-periapt-mlkem-native-sys@=0.2.1'
@@ -91,7 +91,7 @@ and may change without ABI notice. The exact-nine claim therefore applies to all
 named exports of the `cdylib`/DLL. For a `staticlib`, only the reserved public
 `q_periapt_*` namespace is constrained to those nine names; the embedding process
 is a trusted same-address-space boundary, not a sandbox. The nine-symbol count
-above is the retained 0.1.5 contract; the 0.2.0 SDK extension remains ABI 2 with
+above is the retained 0.1.5 contract; the 0.2.1 SDK extension remains ABI 2 with
 its separate exact export allowlist.
 
 ## Linux x86-64 candidate
@@ -130,8 +130,8 @@ See [candidate validation and open gates](https://github.com/billlza/q-periapt/b
 
 ## Vendored source
 
-[`vendor/PROVENANCE.md`](https://github.com/billlza/q-periapt/blob/v0.2.0-verified-cohort/crates/q-periapt-mlkem-native-sys/vendor/PROVENANCE.md) records the immutable commit and
-archive hashes. [`vendor/INVENTORY.sha256`](https://github.com/billlza/q-periapt/blob/v0.2.0-verified-cohort/crates/q-periapt-mlkem-native-sys/vendor/INVENTORY.sha256) covers all
+[`vendor/PROVENANCE.md`](https://github.com/billlza/q-periapt/blob/v0.2.1/crates/q-periapt-mlkem-native-sys/vendor/PROVENANCE.md) records the immutable commit and
+archive hashes. [`vendor/INVENTORY.sha256`](https://github.com/billlza/q-periapt/blob/v0.2.1/crates/q-periapt-mlkem-native-sys/vendor/INVENTORY.sha256) covers all
 125 files in the repository copy of the upstream `mlkem/` subtree. From a full
 Q-Periapt repository checkout, run:
 
@@ -181,7 +181,7 @@ These bounds do not include caller, Rust, or native assembly stack use.
 
 ## Release and evidence
 
-- [0.2.0 Rust API](https://docs.rs/q-periapt-mlkem-native-sys/0.2.0/q_periapt_mlkem_native_sys/)
-- [Published 0.2.0 package and qualification record](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0)
+- [0.2.1 Rust API](https://docs.rs/q-periapt-mlkem-native-sys/0.2.1/q_periapt_mlkem_native_sys/)
+- [0.2.1 package and qualification record](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1)
 - [Proofs, performance results and reproduction entry points](https://github.com/billlza/q-periapt/blob/main/docs/EVIDENCE_INDEX.md)
 - [Changelog](https://github.com/billlza/q-periapt/blob/main/CHANGELOG.md)

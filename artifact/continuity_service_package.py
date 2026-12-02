@@ -37,7 +37,7 @@ NAME, VERSION = "q-periapt-continuity-services", "0.2.1"
 BINARIES = ("q-periapt-prekey-directory", "q-periapt-continuity-witness",
             "q-periapt-policy-publisher", "q-periapt-sdk-policy-authority", "q-periapt-native-device")
 EXECUTABLES = frozenset("bin/" + name for name in BINARIES)
-DOCS = {"docs/continuity/SERVICE_DISTRIBUTION_0_2.md": "README.md",
+DOCS = {"docs/continuity/SERVICE_DISTRIBUTION_0_2_1.md": "README.md",
         APP + "/DIRECTORY_LEASES.md": "docs/DIRECTORY_LEASES.md",
         APP + "/SDK_AUTHORITY.md": "docs/SDK_AUTHORITY.md",
         APP + "/POLICY_PUBLISHER.md": "docs/POLICY_PUBLISHER.md",

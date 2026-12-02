@@ -1,15 +1,15 @@
-# Q-Periapt WASM SDK — 0.2.0
+# Q-Periapt WASM SDK — 0.2.1
 
 The product entry verifies ML-DSA-65 signed policy, obtains fresh platform
 cryptographic randomness and keeps hybrid private keys in explicit owners.
-Install the [0.2.0 npm tarball](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-sdk-wasm-0.2.0.tgz) directly from GitHub Releases.
+Install the [0.2.1 npm tarball](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-sdk-wasm-0.2.1.tgz) directly from GitHub Releases.
 
 ```sh
-npm install https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-sdk-wasm-0.2.0.tgz
+npm install https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-sdk-wasm-0.2.1.tgz
 ```
 
 For an offline installation after downloading the tarball, run
-`npm install ./q-periapt-sdk-wasm-0.2.0.tgz`.
+`npm install ./q-periapt-sdk-wasm-0.2.1.tgz`.
 
 The tarball has no npm dependencies, install scripts or native compilation step.
 The Node entry requires Node 24 or newer. CommonJS and ESM share one WASM
@@ -217,7 +217,7 @@ HTTP loopback diagnostics. Peer pins remain independent of the untrusted carrier
 Requests omit ambient credentials and redirects, and bound each streamed response
 to 32 KiB. Source-integrated APIs still require installed browser/native network
 qualification; full identity lifecycle and migration require further browser
-integration. The [tagged 0.2.0 release record](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0) identifies the qualified browser and native workloads.
+integration. The [tagged 0.2.1 release record](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1) identifies the qualified browser and native workloads.
 
 `session_rekey_progress(session)` reads local confirmed, sending, receiving and
 pending epochs. `drive_session_rekey(session, target, exchanges, endpoint,
