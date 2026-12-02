@@ -21,6 +21,7 @@ SUITES = {
     "database": ("020-selected", "021-direct", "020-direct"),
     "release": ("020-maintenance",),
     "interaction": ("021-terminal-direct", "020-terminal-direct"),
+    "mixed-order": ("021-mixed-order", "020-mixed-order"),
 }
 
 

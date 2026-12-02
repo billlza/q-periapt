@@ -54,6 +54,7 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
             "terminal-full": builds["install_terminal_full"],
             "direct-full": builds["install_direct_full"],
             "terminal-direct": builds["install_terminal_direct"],
+            "mixed-order": builds["install_mixed_order"],
         }
         treatment_sources = installers[maintenance_treatment](product)
     if ordered_storage or grouped_storage:
@@ -83,7 +84,7 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
     if baseline["sha"](reference) != expected:
         raise ValueError("released writer changed")
     shutil.copy2(reference, release / "consumer")
-    physical_cuts = maintenance_default or maintenance_treatment in ("direct-full", "terminal-direct")
+    physical_cuts = maintenance_default or maintenance_treatment in ("direct-full", "terminal-direct", "mixed-order")
     if physical_cuts:
         with (candidate / "direct-media-tests.log").open("xb") as out:
             subprocess.run(
@@ -216,6 +217,18 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
             raise ValueError("physical-file test inventory does not match the selected source")
         if maintenance_treatment == "terminal-direct":
             result["concurrent_file_completion_test"] = name
+        if maintenance_treatment == "mixed-order":
+            expectations = (
+                "a_durable_waiter_promotes_an_ordering_leaders_command",
+                "a_full_after_an_ordering_snapshot_needs_a_later_full_success",
+                "a_file_order_and_a_durable_peer_survive_one_promoted_media_flush",
+            )
+            if not all(
+                re.search(r"(?m)^test [\w:]+::" + re.escape(test) + r" \.\.\. (?:ok|\n+running 1 test\n+ok)$", log)
+                for test in expectations
+            ) or "13 passed; 0 failed;" not in log:
+                raise ValueError("mixed ordering and durable completion cases did not execute")
+            result["mixed_media_tests"] = list(expectations)
         if maintenance_default:
             media_path = "crates/q-periapt-host-store/src/filesystem/media/commit_tests.rs"
             selected_tests = subprocess.check_output(["git", "show", pin + ":" + media_path], cwd=HERE)
@@ -260,7 +273,7 @@ if __name__ == "__main__":
     for name in ("work", "released_workload", "cache"):
         p.add_argument(name, type=Path)
     p.add_argument("--revision", help="test a later product commit against the same released workload")
-    p.add_argument("--maintenance-treatment", choices=("preenrolled", "terminal-full", "direct-full", "terminal-direct"))
+    p.add_argument("--maintenance-treatment", choices=("preenrolled", "terminal-full", "direct-full", "terminal-direct", "mixed-order"))
     p.add_argument("--permutation-archive", type=Path)
     p.add_argument("--maintenance-default", action="store_true", help="require the selected default storage's physical-file and Witness controls")
     p.add_argument("--ordered-storage", action="store_true", help="test the Apple ordering experiment")

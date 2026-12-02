@@ -1,0 +1,259 @@
+--- a/crates/q-periapt-host-store/src/filesystem/media.rs
++++ b/crates/q-periapt-host-store/src/filesystem/media.rs
+@@ -95,11 +95,21 @@
+         file.sync_all()
+     }
+     pub(super) fn order(&self, file: &File) -> io::Result<()> {
+-        if self.matches(file)? {
+-            barrier(file)
+-        } else {
+-            file.sync_all()
++        if let Some(group) = self.group() {
++            if file.metadata()?.dev() == group.mount.device {
++                group.drains.order(
++                    || rustix::fs::fsync(file),
++                    || {
++                        barrier(file).map_err(|e| {
++                            rustix::io::Errno::from_io_error(&e).unwrap_or(rustix::io::Errno::IO)
++                        })
++                    },
++                    || rustix::fs::fcntl_fullfsync(file),
++                )?;
++                return Ok(());
++            }
+         }
++        file.sync_all()
+     }
+     pub(super) fn sync_record(&self, lease: &File, record: &File) -> io::Result<()> {
+         if self.matches(lease)? && !self.matches(record)? {
+--- a/crates/q-periapt-host-store/src/filesystem/media/drains.rs
++++ b/crates/q-periapt-host-store/src/filesystem/media/drains.rs
+@@ -16,8 +16,16 @@
+     }
+ }
+ 
++#[derive(Clone, Copy, Default, PartialEq, Eq, PartialOrd, Ord)]
++enum Requirement {
++    #[default]
++    Ordered,
++    Durable,
++}
++
+ #[derive(Default)]
+ struct Waiting {
++    strongest: Requirement,
+     completion: Option<Completion>,
+     count: usize,
+ }
+@@ -32,14 +40,29 @@
+ }
+ 
+ impl Drains {
+-    fn drain(&self, full: impl FnOnce() -> rustix::io::Result<()>) -> rustix::io::Result<()> {
+-        // Every member of this snapshot finished its own fsync before enrolment.
+-        // New arrivals join the next round even if this full sync is still running.
++    fn complete(
++        &self,
++        required: Requirement,
++        finish: impl FnOnce(Requirement) -> rustix::io::Result<()>,
++    ) -> rustix::io::Result<()> {
++        let result = finish(required);
++        if required == Requirement::Durable {
++            self.drains.fetch_add(1, Ordering::Relaxed);
++            #[cfg(qperiapt_performance_evidence)]
++            crate::filesystem::io_observations::drained();
++        }
++        result
++    }
++
++    fn drain(
++        &self,
++        mine: Requirement,
++        finish: impl FnOnce(Requirement) -> rustix::io::Result<()>,
++    ) -> rustix::io::Result<()> {
++        // Every waiting file has completed its push. The leader's command
++        // also pushes its own descriptor. Later arrivals require a new round.
+         let ready = std::mem::take(&mut *self.waiting.lock().map_err(|_| Errno::IO)?);
+-        let result = full();
+-        self.drains.fetch_add(1, Ordering::Relaxed);
+-        #[cfg(qperiapt_performance_evidence)]
+-        crate::filesystem::io_observations::drained();
++        let result = self.complete(mine.max(ready.strongest), finish);
+         if let Some(completion) = ready.completion {
+             completion.set(result).map_err(|_| Errno::IO)?;
+         }
+@@ -54,8 +77,29 @@
+         self.requests.fetch_add(1, Ordering::Relaxed);
+         #[cfg(qperiapt_performance_evidence)]
+         crate::filesystem::io_observations::eligible();
++        self.join(Requirement::Durable, push, |_| full())
++    }
++
++    pub(super) fn order(
++        &self,
++        push: impl FnOnce() -> rustix::io::Result<()>,
++        barrier: impl FnOnce() -> rustix::io::Result<()>,
++        full: impl FnOnce() -> rustix::io::Result<()>,
++    ) -> rustix::io::Result<()> {
++        self.join(Requirement::Ordered, push, |required| match required {
++            Requirement::Ordered => barrier(),
++            Requirement::Durable => full(),
++        })
++    }
++
++    fn join(
++        &self,
++        mine: Requirement,
++        push: impl FnOnce() -> rustix::io::Result<()>,
++        finish: impl FnOnce(Requirement) -> rustix::io::Result<()>,
++    ) -> rustix::io::Result<()> {
+         match self.owner.try_lock() {
+-            Ok(_owner) => return self.drain(full),
++            Ok(_owner) => return self.drain(mine, finish),
+             Err(TryLockError::WouldBlock) => {}
+             Err(TryLockError::Poisoned(_)) => return Err(Errno::IO),
+         }
+@@ -65,13 +109,11 @@
+             let mut waiting = self.waiting.lock().map_err(|_| Errno::IO)?;
+             if waiting.count == MAX_WAITERS {
+                 drop(waiting);
+-                self.drains.fetch_add(1, Ordering::Relaxed);
+-                #[cfg(qperiapt_performance_evidence)]
+-                crate::filesystem::io_observations::drained();
+-                return full();
++                return self.complete(mine, finish);
+             }
+             let first = waiting.count == 0;
+             waiting.count += 1;
++            waiting.strongest = waiting.strongest.max(mine);
+             (
+                 Arc::clone(waiting.completion.get_or_insert_with(Completion::default)),
+                 first,
+@@ -90,7 +132,7 @@
+         if let Some(result) = elected.0.get() {
+             return *result;
+         }
+-        self.drain(full)
++        self.drain(mine, finish)
+     }
+ }
+ 
+@@ -158,6 +200,56 @@
+             assert_eq!(late.join().expect("second"), Err(Errno::IO));
+         });
+         assert_eq!(group.drains.load(Ordering::Relaxed), 2);
++    }
++
++    #[test]
++    fn a_durable_waiter_promotes_an_ordering_leaders_command() {
++        for result in [Ok(()), Err(Errno::NOSPC)] {
++            let group = Drains::default();
++            thread::scope(|scope| {
++                let held = group.owner.lock().expect("hold device");
++                let order = scope.spawn(|| group.order(|| Ok(()), || Err(Errno::INVAL), || result));
++                wait_for(&group, 1);
++                let full = scope.spawn(|| group.sync(|| Ok(()), || Err(Errno::INVAL)));
++                wait_for(&group, 2);
++                drop(held);
++                assert_eq!(order.join().expect("ordering leader"), result);
++                assert_eq!(full.join().expect("durable member"), result);
++                assert_eq!(group.drains.load(Ordering::Relaxed), 1);
++            });
++        }
++    }
++
++    #[test]
++    fn a_full_after_an_ordering_snapshot_needs_a_later_full_success() {
++        let group = Drains::default();
++        let (announced, started) = mpsc::channel();
++        let (release, proceed) = mpsc::channel();
++        thread::scope(|scope| {
++            let g = &group;
++            let order = scope.spawn(move || {
++                g.order(
++                    || Ok(()),
++                    || {
++                        announced.send(()).expect("announce snapshot");
++                        proceed
++                            .recv_timeout(Duration::from_secs(5))
++                            .expect("finish order");
++                        Ok(())
++                    },
++                    || Err(Errno::INVAL),
++                )
++            });
++            started
++                .recv_timeout(Duration::from_secs(5))
++                .expect("ordering snapshot");
++            let full = scope.spawn(|| group.sync(|| Ok(()), || Err(Errno::NOSPC)));
++            wait_for(&group, 1);
++            release.send(()).expect("release ordering call");
++            assert_eq!(order.join().expect("order"), Ok(()));
++            assert_eq!(full.join().expect("late full"), Err(Errno::NOSPC));
++            assert_eq!(group.drains.load(Ordering::Relaxed), 1);
++        });
+     }
+ 
+     #[test]
+--- a/crates/q-periapt-host-store/src/filesystem/media/drains_file_tests.rs
++++ b/crates/q-periapt-host-store/src/filesystem/media/drains_file_tests.rs
+@@ -38,7 +38,19 @@
+         .lock()
+         .map_err(|_| io::Error::other("poisoned test gate"))?;
+     let sync = handle.clone();
+-    let a = thread::spawn(move || sync.sync(&first));
++    let mixed = std::env::var_os("QPERIAPT_TEST_MIXED_ORDER_CHILD").is_some();
++    let a = thread::spawn(move || {
++        if mixed {
++            sync.order(&first)
++        } else {
++            sync.sync(&first)
++        }
++    });
++    let first_deadline = Instant::now() + Duration::from_secs(5);
++    while volume.drains.waiting.lock().expect("first file push").count != 1 {
++        assert!(Instant::now() < first_deadline, "first file did not enrol");
++        thread::yield_now();
++    }
+     let b = thread::spawn(move || peer.sync(&second));
+     let deadline = Instant::now() + Duration::from_secs(5);
+     while volume.drains.waiting.lock().expect("pending pushes").count != 2 {
+@@ -55,13 +67,22 @@
+             &volume.drains.drains
+         ]
+         .map(|v| v.load(Ordering::Relaxed)),
+-        [2, 2, 1]
++        [if mixed { 1 } else { 2 }, 2, 1]
+     );
+     std::process::exit(74);
+ }
+ 
+ #[test]
+ fn two_files_survive_a_process_exit_after_one_shared_media_drain() -> TestResult {
++    check_shared_files(false)
++}
++
++#[test]
++fn a_file_order_and_a_durable_peer_survive_one_promoted_media_flush() -> TestResult {
++    check_shared_files(true)
++}
++
++fn check_shared_files(mixed: bool) -> TestResult {
+     let tmp = tempfile::tempdir()?;
+     let probe = File::open(tmp.path())?;
+     let mode = FileSync::for_file(&probe)?;
+@@ -75,7 +96,13 @@
+         file.sync_all()?;
+     }
+     rustix::fs::fsync(File::open(tmp.path())?)?;
+-    let ended = Command::new(std::env::current_exe()?)
++    let mut child = Command::new(std::env::current_exe()?);
++    if mixed {
++        child.env("QPERIAPT_TEST_MIXED_ORDER_CHILD", "1");
++    } else {
++        child.env_remove("QPERIAPT_TEST_MIXED_ORDER_CHILD");
++    }
++    let ended = child
+         .args(["--exact", CHILD])
+         .env("QPERIAPT_TEST_TWO_FILE_CHILD", tmp.path())
+         .status()?;

@@ -198,6 +198,9 @@ def install_terminal_direct(product):
 def install_direct_full(product):
     return install_file_completion(product, "direct", "direct-database-flush.patch")
 
+def install_mixed_order(product):
+    return install_file_completion(product, "mixed-order", "mixed-order-flush.patch")
+
 
 def install_preenrolled(product):
     require(sha(product / STORAGE) == BASE_STORAGE, "unexpected maintenance scheduler")
@@ -248,6 +251,9 @@ def run(args):
     if getattr(args, "direct_full", False):
         treatment = "direct-full"
         completion_sources = install_direct_full(product)
+    if getattr(args, "mixed_order", False):
+        treatment = "mixed-order"
+        completion_sources = install_mixed_order(product)
     lock = product / "research/continuity-identity-candidate/Cargo.lock"
     permutation = None
     permutation_sources = None
@@ -406,6 +412,7 @@ if __name__ == "__main__":
     treatment.add_argument("--terminal-full", action="store_true")
     treatment.add_argument("--direct-full", action="store_true")
     treatment.add_argument("--terminal-direct", action="store_true")
+    treatment.add_argument("--mixed-order", action="store_true")
     treatment.add_argument("--permutation-archive", type=Path)
     parser.add_argument("--control-lock", type=Path)
     args = parser.parse_args()
