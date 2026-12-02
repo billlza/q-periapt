@@ -82,6 +82,7 @@ def pin(args):
                 "maintenance": BUILD["BASE_STORAGE"],
                 "preenrolled": BUILD["RESEARCH_STORAGE"],
                 "terminal-full": BUILD["BASE_STORAGE"],
+                "current-keccak": BUILD["BASE_STORAGE"],
             }
             require(
                 identity["scheduler"] == source_pin[identity["treatment"]],
@@ -96,6 +97,15 @@ def pin(args):
                 identity.get("file_completion_sources") == expected_files,
                 "unregistered file-completion source",
             )
+            if identity["treatment"] == "current-keccak":
+                require(
+                    identity.get("permutation_sources")
+                    == load(HERE / "permutation-inputs.json")
+                    and re.fullmatch(
+                        r"[0-9a-f]{64}", identity.get("original_observer_lock", "")
+                    ),
+                    "unregistered SHAKE permutation source or base lock",
+                )
             require(
                 set(identity.get("product_archives", {})) == package_names
                 and all(
@@ -130,11 +140,21 @@ def pin(args):
             ("released", "preenrolled"),
             ("released", "terminal-full"),
             ("maintenance", "terminal-full"),
+            ("released", "current-keccak"),
+            ("maintenance", "current-keccak"),
         ),
         "invalid pair of service implementations",
     )
     require(left["rustc"] == right["rustc"], "different compilers")
-    if pair[0] == "maintenance":
+    if pair == ("maintenance", "current-keccak"):
+        require(
+            left["product_archives"] == right["product_archives"]
+            and left["release_lock"] == right["original_observer_lock"]
+            and left["scheduler"] == right["scheduler"]
+            and left["release_lock"] != right["release_lock"],
+            "the permutation treatment is not isolated",
+        )
+    elif pair[0] == "maintenance":
         require(
             left["product_archives"] == right["product_archives"]
             and left["release_lock"] == right["release_lock"]

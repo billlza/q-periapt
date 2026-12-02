@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 import os
+import runpy
 import shutil
 import subprocess
 import tarfile
@@ -219,6 +220,18 @@ def run(args):
     require(sha(product / STORAGE) == expected_storage, "wrong compiled scheduler")
     terminal_sources = install_terminal_full(product) if args.terminal_full else None
     lock = product / "research/continuity-identity-candidate/Cargo.lock"
+    permutation = None
+    permutation_sources = None
+    if getattr(args, "permutation_archive", None):
+        permutation = runpy.run_path(str(HERE / "permutation.py"))
+        permutation_sources = permutation["install"](
+            args.permutation_archive, work, observer / "Cargo.toml"
+        )
+        require(
+            permutation_sources == info(HERE / "permutation-inputs.json"),
+            "the hash implementation differs from the registered treatment",
+        )
+        lock = args.control_lock
     shutil.copyfile(lock, observer / "Cargo.lock")
     environment = dict(
         os.environ,
@@ -251,6 +264,11 @@ def run(args):
     expected = set(
         tomllib.loads((observer / "Cargo.toml").read_text())["patch"]["crates-io"]
     )
+    if permutation:
+        expected.remove(permutation["SELECTION"])
+        permutation["check_lock_and_features"](
+            lock, observer / "Cargo.lock", metadata, work
+        )
     require(set(internal) == expected, "different Q-Periapt dependency closure")
     for name, p in internal.items():
         folder = (
@@ -309,9 +327,19 @@ def run(args):
                 "workload_sources": sha(HERE / "observer-inputs.json"),
                 "scheduler": sha(product / STORAGE),
                 "sink": "files",
-                "treatment": "terminal-full"
+                "treatment": "current-keccak"
+                if permutation
+                else "terminal-full"
                 if terminal_sources
                 else ("preenrolled" if args.preenrolled else "maintenance"),
+                **(
+                    {
+                        "permutation_sources": permutation_sources,
+                        "original_observer_lock": sha(lock),
+                    }
+                    if permutation
+                    else {}
+                ),
                 **(
                     {"file_completion_sources": terminal_sources}
                     if terminal_sources
@@ -333,7 +361,13 @@ if __name__ == "__main__":
     treatment = parser.add_mutually_exclusive_group()
     treatment.add_argument("--preenrolled", action="store_true")
     treatment.add_argument("--terminal-full", action="store_true")
+    treatment.add_argument("--permutation-archive", type=Path)
+    parser.add_argument("--control-lock", type=Path)
     args = parser.parse_args()
+    if bool(args.permutation_archive) != bool(args.control_lock):
+        parser.error(
+            "the permutation treatment requires its source archive and measured control lock"
+        )
     credentials = (args.sdk_report, args.sdk_sha, args.engine_report, args.engine_sha)
     if any(credentials) and not all(credentials):
         parser.error(

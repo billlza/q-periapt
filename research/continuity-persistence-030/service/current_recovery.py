@@ -16,7 +16,7 @@ baseline = assurance["old"]
 
 
 def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grouped_storage=False,
-            maintenance_treatment=None):
+            maintenance_treatment=None, permutation_archive=None):
     work.mkdir(mode=0o700)
     pin = revision or json.loads((HERE / "dependencies/source.json").read_bytes())["revision"]
     pin = subprocess.check_output(
@@ -26,6 +26,21 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
     engine = product / "research/continuity-identity-candidate"
     group_sources = None
     treatment_sources = None
+    permutation_sources = None
+    if permutation_archive:
+        if ordered_storage or grouped_storage or maintenance_treatment:
+            raise ValueError("select a single recovery treatment")
+        provider = runpy.run_path(str(HERE / "maintenance/permutation.py"))
+        original_lock = work / "original-engine.lock"
+        shutil.copyfile(engine / "Cargo.lock", original_lock)
+        permutation_sources = provider["install"](permutation_archive, work, engine / "Cargo.toml")
+        if permutation_sources != json.loads((HERE / "maintenance/permutation-inputs.json").read_bytes()):
+            raise ValueError("unregistered recovery provider")
+        with (work / "provider-metadata.json").open("xb") as out:
+            subprocess.run(["cargo", "+1.98.1", "metadata", "--offline", "--format-version", "1"],
+                           cwd=engine, stdout=out, check=True)
+        provider["check_lock_and_features"](original_lock, engine / "Cargo.lock",
+                                           json.loads((work / "provider-metadata.json").read_bytes()), work)
     if maintenance_treatment:
         if ordered_storage or grouped_storage:
             raise ValueError("select one source-qualified storage treatment")
@@ -156,7 +171,7 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
         request_memo=False,
         media_volume=work if grouped_storage else None,
         additional_cases=("both_real_journals_complete_handshake_under_required_witness_policy",)
-        if maintenance_treatment or pin == json.loads((HERE / "dependencies/source.json").read_bytes()).get("merged_revision")
+        if maintenance_treatment or permutation_sources or pin == json.loads((HERE / "dependencies/source.json").read_bytes()).get("merged_revision")
         else (),
     )
     path = work / "proof/RESULTS.json"
@@ -165,6 +180,9 @@ def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grou
     if treatment_sources:
         result["maintenance_treatment"] = maintenance_treatment
         result["storage_sources"] = treatment_sources
+    if permutation_sources:
+        result["maintenance_treatment"] = "current-keccak"
+        result["permutation_sources"] = permutation_sources
     if ordered_storage or grouped_storage:
         result["ordered_redb_patch_sha256"] = current["original"]["sha"](work / "ordered-redb.patch")
         log = (candidate / "process-cuts.log").read_text()
@@ -199,6 +217,7 @@ if __name__ == "__main__":
         p.add_argument(name, type=Path)
     p.add_argument("--revision", help="test a later product commit against the same released workload")
     p.add_argument("--maintenance-treatment", choices=("preenrolled", "terminal-full"))
+    p.add_argument("--permutation-archive", type=Path)
     p.add_argument("--ordered-storage", action="store_true", help="test the Apple ordering experiment")
     p.add_argument(
         "--grouped-storage", action="store_true", help="test explicitly selected same-device drains"
@@ -212,4 +231,5 @@ if __name__ == "__main__":
         ordered_storage=a.ordered_storage,
         grouped_storage=a.grouped_storage,
         maintenance_treatment=a.maintenance_treatment,
+        permutation_archive=a.permutation_archive,
     )
