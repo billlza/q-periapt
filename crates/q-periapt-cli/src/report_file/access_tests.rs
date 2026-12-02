@@ -51,18 +51,18 @@ fn staged_replacement_has_private_access_before_receiving_report_bytes() -> io::
         acl(&target)?
     };
     #[cfg(windows)]
-    const ORIGINAL: &str = "$ErrorActionPreference='Stop'; (Get-Acl -LiteralPath $env:QPERIAPT_REPORT_FIXTURE).GetSecurityDescriptorSddlForm([System.Security.AccessControl.AccessControlSections]::Access)";
+    const ORIGINAL: &str = "$ErrorActionPreference='Stop'; ([System.IO.File]::GetAccessControl($env:QPERIAPT_REPORT_FIXTURE)).GetSecurityDescriptorSddlForm([System.Security.AccessControl.AccessControlSections]::Access)";
     #[cfg(windows)]
     let original = {
         inspect(
             &target,
             r#"$ErrorActionPreference='Stop'
 $path=$env:QPERIAPT_REPORT_FIXTURE
-$rules=Get-Acl -LiteralPath $path
+$rules=[System.IO.File]::GetAccessControl($path)
 $rules.SetAccessRuleProtection($true,$false)
 $sid=[System.Security.Principal.WindowsIdentity]::GetCurrent().User
 $rules.SetAccessRule([System.Security.AccessControl.FileSystemAccessRule]::new($sid,'FullControl','Allow'))
-Set-Acl -LiteralPath $path -AclObject $rules"#,
+[System.IO.File]::SetAccessControl($path,$rules)"#,
         )?;
         inspect(&target, ORIGINAL)?
     };
@@ -90,7 +90,7 @@ Set-Acl -LiteralPath $path -AclObject $rules"#,
         inspect(
             &path,
             r#"$ErrorActionPreference='Stop'
-$acl=Get-Acl -LiteralPath $env:QPERIAPT_REPORT_FIXTURE
+$acl=[System.IO.File]::GetAccessControl($env:QPERIAPT_REPORT_FIXTURE)
 $entries=$acl.GetAccessRules($true,$true,[System.Security.Principal.SecurityIdentifier])
 if (!$acl.AreAccessRulesProtected -or $entries.Count -ne 1 -or $entries[0].IdentityReference.Value -ne 'S-1-3-4' -or $entries[0].AccessControlType -ne 'Allow') { throw 'Staging access differs from the protected owner-rights descriptor' }"#,
         )?;
