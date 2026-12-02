@@ -150,7 +150,7 @@
 +}
 --- a/research/continuity-identity-candidate/src/anchor/store/tests.rs
 +++ b/research/continuity-identity-candidate/src/anchor/store/tests.rs
-@@ -2507,3 +2507,113 @@
+@@ -2507,3 +2507,118 @@
  
  #[path = "replacement_tests.rs"]
  mod replacement;
@@ -180,16 +180,21 @@
 +    let replies = c.store.try_handle_ready_advances(&frames, 150, || Ok(())).expect("selected").expect("coalesced");
 +    assert_eq!(replies.len(), 2);
 +    for (i, r) in requests.iter().enumerate() {
++        assert!(matches!(c.pin.verify_reply(r, &replies[1-i]), Err(Error::Scope)));
 +        assert_eq!(c.pin.verify_reply(r, &replies[i]).expect("own signed receipt").outcome(), AnchorOutcome::Advanced);
-+        assert!(c.pin.verify_reply(r, &replies[1-i]).is_err());
++        assert!(matches!(c.pin.verify_reply(r, &replies[i]), Err(Error::Closed)));
 +    }
 +    c.store.close();
 +    c.store = reopen(&c.server);
 +    assert_eq!(c.store.image().expect("reopened authenticated image").revision, before+2);
 +    assert!(c.store.try_handle_ready_advances(&frames, 250, || panic!("retry cannot select a new image")).expect("retry admission").is_none());
-+    for r in &requests {
-+        let reply = c.store.handle(r.as_bytes(), 250).expect("exact retry after expiry");
-+        assert_eq!(c.pin.verify_reply(r, &reply).expect("authenticated retry").outcome(), AnchorOutcome::AlreadyAppliedExact);
++    for (index,(original,signer)) in requests.iter().zip([&c.peer.signer_r,&c.peer.signer_i]).enumerate() {
++        let retry = AnchorRequest::new(&c.pin, original.subject, original.operation, signer).expect("new signed attempt");
++        assert_eq!(retry.command_id(), original.command_id());
++        assert_ne!(retry.as_bytes(), original.as_bytes());
++        assert!(matches!(c.pin.verify_reply(&retry, &replies[index]), Err(Error::Scope)));
++        let reply = c.store.handle(retry.as_bytes(), 250).expect("exact retry after expiry");
++        assert_eq!(c.pin.verify_reply(&retry, &reply).expect("authenticated fresh retry").outcome(), AnchorOutcome::AlreadyAppliedExact);
 +    }
 +}
 +
