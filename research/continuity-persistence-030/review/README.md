@@ -4,16 +4,14 @@ The research question is whether one original responder slot can release a
 response that survives a crash and whether reducing the persistent state
 improves real delivered service under the same workload. A reviewer can
 check the safety argument and the performance estimates independently.
-The [manuscript audit](MANUSCRIPT_AUDIT.md) reproduces the published delivery
-quantiles, matched and retry comparisons, and identifies the trace-count
-discrepancy in the latency artifact README.
+The 156-page manuscript at 47d74f7f places the delivery quantiles in Table 19. Its two new proof appendices have separate verified artifacts and still need to be included in the PDF. The earlier audit records Table 18 in the 133-page version. [Current manuscript and artifact review](MANUSCRIPT_47D74F7F.md) · [Earlier manuscript audit](MANUSCRIPT_AUDIT.md)
 
 ## Claims to examine
 
 | Claim | Evidence and boundaries |
 | --- | --- |
 | Computational message secrecy | The frozen manuscript (`2d360085c7265ef549992c9b856c53bdfc37ea23`) concerns one online selected message after an executed rekey. Review the post-cut original generation and encapsulation reservations, the uncompromised actual signing key, unrevealed target-epoch entropy, acquisition of post-cut versions and the original-slot interface. The new storage format has a separate leakage obligation. |
-| Symbolic result | The complete Tamarin certificate replayed under the original 900 s / 12 GiB bounds. The secrecy query and its 24 reusable dependencies verified together. The other 13 open queries comprise eleven execution witnesses and two historical all-traces properties. The receipt includes every query and its status. |
+| Symbolic result | The complete Tamarin certificate replayed under the original 900 s / 12 GiB bounds. The secrecy query and its 24 reusable dependencies verified together. The original search left 13 queries incomplete. The separate 47d74f7f artifacts supply 11 checked existential witnesses, transfer one previously verified formula and refute one historical invariant. The original search receipt retains its own 40 statuses. |
 | Stage 4 and phase 5 | Check the original 24 archived native observations, including acceptance before Ready and recovery of the identical 4,714-byte signed response. In the new inductive model, authenticated original-slot selection, an isolated signer and deterministic replay are assumptions. Confirm whether these match the implementation for the claimed observer. Local return and peer acceptance have separate events. |
 | Incremental records | Trace the pending-write constructor, persistence before Witness, target installation, and restore/reconciliation through the release `durable/write_intent.rs` and the delta overlay. Check that prefix/suffix compression and its timing change the observable interface. The measured redb savings alone do not discharge this obligation. |
 | Full-service performance | Replay the paired local and witnessed cohorts against the released writer. Check the application submission boundary, four independent pairs and four callers sharing one session. Evaluate the 30% and 2× thresholds on one candidate at a time. Each receiver effect has an independent byte-level readback. [Current comparisons and synchronization contracts](../service/COALESCING.md) · [Earlier measurements](../service/README.md) |
