@@ -5,8 +5,10 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 from zipfile import ZipFile
 
 
@@ -37,6 +39,36 @@ def verified_files(root):
         require(checksum(path) == expected, f"checksum differs for {name}")
         files.add(name)
     return files
+
+
+def finite_bounds(root, files, recorded):
+    directory = Path("paper/continuity/artifacts/concrete-bounds")
+    contract = Path("research/continuity-identity-candidate/src/contract.rs")
+    inputs = [directory / "concrete_bounds.py", directory / "check_bounds.py", contract]
+    reports = ("profile_A.json", "profile_B.json", "profile_C.json", "results.json", "results.csv",
+               "numerical-table.tex", "prefix-free-check.json", "checks.json")
+    require(all(path.as_posix() in files for path in [*inputs, *(directory / name for name in reports)]),
+            "incomplete numerical bound replay inputs")
+    require(all(checksum(root / directory / name) == value for name, value in recorded.items()),
+            "different published finite bound outputs")
+    with tempfile.TemporaryDirectory() as scratch:
+        scratch = Path(scratch)
+        for path in inputs:
+            target = scratch / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(root / path, target)
+        exact = subprocess.check_output([sys.executable, "-B", str(scratch / inputs[0])], cwd=scratch)
+        reference = json.loads(subprocess.check_output([sys.executable, "-B", str(scratch / inputs[1])], cwd=scratch))
+        for name in reports:
+            path = directory / name
+            require((scratch / path).read_bytes().replace(b"\r\n", b"\n") == (root / path).read_bytes(),
+                    f"regenerated finite bound output differs for {name}")
+    rows = [json.loads(line) for line in exact.splitlines()]
+    bits = {row["profile"]: [row["confidentiality_certified_bits"], row["integrity_certified_bits"]] for row in rows}
+    require(len(rows) == 3 and bits == {"A": [58, 58], "B": [38, 38], "C": [18, 18]}
+            and reference["status"] == "passed" and reference["symbolic_cross_length_pairs"] == 15,
+            "finite bounds or native input-language checks differ")
+    return bits
 
 
 def verify(root):
@@ -111,6 +143,8 @@ def verify(root):
                "diagnostic_effect_readbacks": measured["diagnostic_effects"], "shake_vectors": measured["shake_vectors"],
                "signed_tls_exchanges": sum(platforms["installed_tls_exchanges"].values()),
                "paper_tables_recomputed": True, "saved_tamarin_proof_steps": replay["main_result"]["steps"]}
+    if inputs.get("finite_bound_arithmetic"):
+        results["conditional_finite_bound_exponents"] = finite_bounds(root, files, reviewed["finite_bounds"])
     if source := inputs.get("cpu_role_source"):
         require(source in inputs["linux_sources"], "unregistered CPU diagnostic release source")
         diagnostic = service / "evidence" / ("20261202-hamilton-cpu-" + source[:8])
@@ -130,6 +164,20 @@ def verify(root):
                 and sum(len(cells) for cells in clocks["blocks"].values()) == receipt["timed_cells"] == 32,
                 "CPU samples differ from the 32 four-pair service windows")
         results["cpu_diagnostic_effect_readbacks"] = service_receipt["effects"]
+    if source := inputs.get("read_only_witness_source"):
+        require(source in inputs["linux_sources"], "unregistered Witness query release source")
+        directory = service / "evidence" / ("20261202-hamilton-reads-" + source[:8])
+        history = read(directory / "PROVENANCE.json")
+        design = read(service / "ready-read-inputs.json")
+        require(source == history["release_source"] == design["source"]
+                and history["registration"] == pins["read_only_witness_registration"]
+                and history["inputs"] == checksum(root / service / "ready-read-inputs.json")
+                and history["engine_patch"] == design["patch"] == checksum(root / study / "service/ready-observations.patch"),
+                "different registered read-only Witness inputs")
+        observations = run(service / "read_observation_results.py", directory)
+        require(observations == read(directory / "READBACK.json") and observations["effects"] == 11520,
+                "read-only Witness results differ")
+        results["read_only_witness_effect_readbacks"] = observations["effects"]
     return results
 
 

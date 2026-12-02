@@ -1,0 +1,16 @@
+--- a/artifact/continuity_c_consumer.py
++++ b/artifact/continuity_c_consumer.py
+@@ -513,8 +513,12 @@
+         result.setdefault("process_diagnostics_contract", {})[profile] = {
+             "completed": True, "tests": len(process_failure.CONTRACT_TESTS),
+             "binary_sha256": sdk.snapshot(diagnostic_test, maximum=MAX_BINARY).sha256}
++        link_args = ["-C", "link-arg=" + linker_name]
++        if not darwin and profile == "debug":
++            # Keep the full DWARF in the exact installed ELF and inside the managed archive bound.
++            link_args.extend(["-C", "link-arg=-Wl,--compress-debug-sections=zlib"])
+         built = run([*cargo, "rustc", "--locked", "--offline", "--lib", "--message-format=json", "-j", "2",
+-                     *extra, "--", "-C", "link-arg=" + linker_name], "library-" + profile)
++                     *extra, "--", *link_args], "library-" + profile)
+         library = built_artifact(built, consumer, build, library=True)
+         library_identity = sdk.snapshot(library, maximum=MAX_BINARY)
+         installed = outside / ("c-installed-" + profile)

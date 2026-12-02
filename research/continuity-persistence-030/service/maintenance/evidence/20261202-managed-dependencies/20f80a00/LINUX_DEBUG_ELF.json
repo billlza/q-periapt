@@ -1,0 +1,138 @@
+{
+  "actual_full_managed_archive_run": false,
+  "engine_sha256": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb",
+  "hard_bound": 67108864,
+  "identical_inflated_sections": [
+    ".debug_abbrev",
+    ".debug_aranges",
+    ".debug_info",
+    ".debug_line",
+    ".debug_loc",
+    ".debug_macro",
+    ".debug_ranges",
+    ".debug_str"
+  ],
+  "observations": {
+    "compressed": {
+      "archive": "completed",
+      "debug_sections": {
+        ".debug_abbrev": {
+          "compressed": true,
+          "sha256": "e7af7d3147be10b3e799bca6b0e98d23d97a71b24e6b7090579f965187054e26",
+          "size": 486793,
+          "stored": 148970
+        },
+        ".debug_aranges": {
+          "compressed": true,
+          "sha256": "c192c4789fc843102f0b7f10d1a1502470480a52554c14f3022ea1c0008f5e03",
+          "size": 494672,
+          "stored": 115879
+        },
+        ".debug_info": {
+          "compressed": true,
+          "sha256": "4e6b7e33a057c3d398a9519147bea778082350e4128e9e17ac2562c45c4d4d16",
+          "size": 46036620,
+          "stored": 18558387
+        },
+        ".debug_line": {
+          "compressed": true,
+          "sha256": "9a873ff866285d67e52618b7e4d6f81aa748bf1d4cbe586b0f93a9a8624697ad",
+          "size": 9073154,
+          "stored": 3017516
+        },
+        ".debug_loc": {
+          "compressed": true,
+          "sha256": "4042399285fdb5f58174cbefaddff189e4d46e5f64962edcb6667044fc7df3b6",
+          "size": 43411673,
+          "stored": 5594500
+        },
+        ".debug_macro": {
+          "compressed": true,
+          "sha256": "3206c307f0e260856a5314ef98568649e75274effe179e03123dae671e235a16",
+          "size": 30923,
+          "stored": 15087
+        },
+        ".debug_ranges": {
+          "compressed": true,
+          "sha256": "c6b1f94c29ee78d504ae038ade1d4d749d18b1b01d8fc33e2897da5f68ac3536",
+          "size": 10206288,
+          "stored": 1177763
+        },
+        ".debug_str": {
+          "compressed": true,
+          "sha256": "2fa7f2c3408fbc4564fd88acc05ceddfa2333262207430d3b9129b6164918482",
+          "size": 29302397,
+          "stored": 5853389
+        }
+      },
+      "elf_bytes": 51350840,
+      "elf_sha256": "51b50859e70b3780c1442d3783077ce7caf5392d2ea10443b37b61269daeb700",
+      "exports": 158,
+      "exports_sha256": "e42028cb67e25e9b87472955e40d3a0bcea5c1cd7b0d69c64b1ffe0f2ccd5642",
+      "product_bytes_below_bound": 15758024
+    },
+    "original": {
+      "archive": "Continuity expanded package exceeds bound",
+      "debug_sections": {
+        ".debug_abbrev": {
+          "compressed": false,
+          "sha256": "e7af7d3147be10b3e799bca6b0e98d23d97a71b24e6b7090579f965187054e26",
+          "size": 486793,
+          "stored": 486793
+        },
+        ".debug_aranges": {
+          "compressed": false,
+          "sha256": "c192c4789fc843102f0b7f10d1a1502470480a52554c14f3022ea1c0008f5e03",
+          "size": 494672,
+          "stored": 494672
+        },
+        ".debug_info": {
+          "compressed": false,
+          "sha256": "4e6b7e33a057c3d398a9519147bea778082350e4128e9e17ac2562c45c4d4d16",
+          "size": 46036620,
+          "stored": 46036620
+        },
+        ".debug_line": {
+          "compressed": false,
+          "sha256": "9a873ff866285d67e52618b7e4d6f81aa748bf1d4cbe586b0f93a9a8624697ad",
+          "size": 9073154,
+          "stored": 9073154
+        },
+        ".debug_loc": {
+          "compressed": false,
+          "sha256": "4042399285fdb5f58174cbefaddff189e4d46e5f64962edcb6667044fc7df3b6",
+          "size": 43411673,
+          "stored": 43411673
+        },
+        ".debug_macro": {
+          "compressed": false,
+          "sha256": "3206c307f0e260856a5314ef98568649e75274effe179e03123dae671e235a16",
+          "size": 30923,
+          "stored": 30923
+        },
+        ".debug_ranges": {
+          "compressed": false,
+          "sha256": "c6b1f94c29ee78d504ae038ade1d4d749d18b1b01d8fc33e2897da5f68ac3536",
+          "size": 10206288,
+          "stored": 10206288
+        },
+        ".debug_str": {
+          "compressed": false,
+          "sha256": "2fa7f2c3408fbc4564fd88acc05ceddfa2333262207430d3b9129b6164918482",
+          "size": 29302397,
+          "stored": 29302397
+        }
+      },
+      "elf_bytes": 155911880,
+      "elf_sha256": "645c21d822a2abf9468f13dfa35953f2134d785c1734189648ca21852dbbb9c6",
+      "exports": 158,
+      "exports_sha256": "e42028cb67e25e9b87472955e40d3a0bcea5c1cd7b0d69c64b1ffe0f2ccd5642",
+      "product_bytes_below_bound": -88803016
+    }
+  },
+  "same_export_set": true,
+  "sdk_report_sha256": "e5e817e06dbb8835fa47b7c9da37b827a6159a9b908db218e851bf72fbe72ca3",
+  "separately_loadable": true,
+  "slurm_job": "19644793",
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838"
+}

@@ -1,0 +1,23 @@
+{
+  "compiler": "Kotlin 2.5.0",
+  "gradle": "9.9.3",
+  "installed_consumer": true,
+  "observed": {
+    "C_CONSUMER.json": "3a16c06adb761f34496b5eedb16141d1a87f6355053565ecdd274fc6d9942e37",
+    "KOTLIN_CONSUMER.json": "0be65a24dbc843e1bf3db0599bf0fa17074061b90db24c3a6903b98ab2335c7b",
+    "kotlin-install-release.stderr": "eaef17072e1246d761e2e87ee66c62e2f7022772e641cdfd86fd726f6f42ee3f",
+    "kotlin-install-release.stdout": "6d1ad0cd80fa19298c9963916e322e4f9b411be7949dff45493424084bd2338b"
+  },
+  "release_job": "19644158",
+  "same_consumer_in_compression_source": "ea946754b12303a4b03ba82dfaf0cdf7e75787b1",
+  "slurm": [
+    "19644158",
+    "FAILED",
+    "1:0",
+    "01:18:10",
+    "16",
+    "cn035"
+  ],
+  "source": "b72b95c5484a78d268d8b005eca0dbe582488c61",
+  "strict_compiler_diagnostics": 12
+}

@@ -1,0 +1,60 @@
+{
+  "bounds": {
+    "A": [
+      58,
+      58
+    ],
+    "B": [
+      38,
+      38
+    ],
+    "C": [
+      18,
+      18
+    ]
+  },
+  "files_sha256": {
+    "paper/continuity/artifacts/concrete-bounds/check_bounds.py": "a39eb1cd90fc3b1e4ac7fc0463147b5fac9e726d7148f504a8f23e662bd7275c",
+    "paper/continuity/artifacts/concrete-bounds/checks.json": "32eee66501acf7795a7321156fe8ed989153442a20c9afd3485b0f91333da501",
+    "paper/continuity/artifacts/concrete-bounds/concrete_bounds.py": "3588cf98e3e346d23404023fcfb575258a6c6fdc2b8ddf9aa3f9cdf6fbb4a490",
+    "paper/continuity/artifacts/concrete-bounds/numerical-table.tex": "1b0a89a9b8f0ff8fce97d740f33148b73ce67a05125beec0ee6d3a7215be0fca",
+    "paper/continuity/artifacts/concrete-bounds/prefix-free-check.json": "e84b4016d2c5a7b6d4ce725b4a1a00e1c62de42bcba8dda11693582be5207564",
+    "paper/continuity/artifacts/concrete-bounds/profile_A.json": "ea9e097cabeb6c273e863b87d99c69a89d177f0f8d6ad3fe07393927cec49bbe",
+    "paper/continuity/artifacts/concrete-bounds/profile_B.json": "9b1eeaceb8c228d11e8162e6e7b762d746185d96e3872eeb8eceed81d03597cb",
+    "paper/continuity/artifacts/concrete-bounds/profile_C.json": "3efe80b611dc2353858536d65f78e5f4ed84f391ca27eb3ea7b9076f76c0f7de",
+    "paper/continuity/artifacts/concrete-bounds/results.csv": "9e443d46ff7537a0482d0af5dd3ca5de90d904b7b6d5d5cfce5e616bbb374e62",
+    "paper/continuity/artifacts/concrete-bounds/results.json": "d633ea91a6020b85ef0d5ffd1c0bce8ea685813503dc11827ee2bd0d262f54fa",
+    "research/continuity-identity-candidate/src/contract.rs": "3e6285fee34e5a785655d60cebf0704ba1a1d1385e6fb3e945ee79f682108f7e"
+  },
+  "independent_local_replay": {
+    "A": [
+      58,
+      58
+    ],
+    "B": [
+      38,
+      38
+    ],
+    "C": [
+      18,
+      18
+    ]
+  },
+  "independently_checked_prefix_pairs": 15,
+  "job": "19644862",
+  "node": "cn025.ham8.dur.ac.uk",
+  "original_archive_sha256": "ac379b37a47d7efd7979f61639ce3302727eb17c4925bf4e6974ad1de61cede9",
+  "original_remote_sha256": "a63bac34e8a11d80a9011879537a975fd701392d07a2264c0cf8813bfba317ea",
+  "paper": "dbb958f94605631e470816b78986a6b0f27c46cb",
+  "python": "3.13.9",
+  "reader": "f12c9f3909e52d62417525f3b74bd5c187e6606268ac61bca9b3a95215d42860",
+  "regenerated_outputs": 8,
+  "slurm": [
+    "19644862",
+    "COMPLETED",
+    "0:0",
+    "00:00:01",
+    "2",
+    "cn025"
+  ]
+}

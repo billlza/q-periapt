@@ -1,0 +1,29 @@
+{
+  "fixed_compiler_exit": 0,
+  "fixed_files": {
+    "consumer/src/main/kotlin/consumer/Cancellation.kt": "183b9197df8ba875c94ed129b9d53ccdbc99e748936a5dd9eca89df75e64742b",
+    "consumer/src/main/kotlin/consumer/ContinuityClient.kt": "430c3234d58b046f7b519fb451c8112f9da37b78a660d835939e306260b5d8bf",
+    "consumer/src/main/kotlin/consumer/IndependentPolicy.kt": "0a9460baedb026c01343c379061b8c694ccc54b83e2e62d9fe671ff84d5d45e7",
+    "consumer/src/main/kotlin/consumer/RootTraffic.kt": "f3d483e33816aacd7f3f7a9189ec91255486490d7715634bc1779a9af19a145a"
+  },
+  "installed_jar": "3d2da496cf0fe69109c7bdf7b183e55087e37d2e2152ea3cb80010379874055f",
+  "job": "19644844",
+  "logs": {
+    "fixed.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fixed.stdout": "9934596a95478a2927cbc9887e41e69c3150b0a599a8611853096b79904674e8",
+    "old.stderr": "ea87deba40b6b144a392d977db739d891404a99543069542d626a13c2169ebfc",
+    "old.stdout": "048d110c538c049533f288bf0129c17029ace28181d86365e2575b91884b812f"
+  },
+  "native_library": "85a0fe39ebe44ba658e2e6b13425627f03d26dcc4d11c5ac91b31b3fdb004e60",
+  "old_diagnostics": 12,
+  "original_archive": "7b92505387a4c1b315270b8a7a70ea837e4f4ff445852563a3fab105b6b094d2",
+  "original_compiler_exit": 1,
+  "runtime": {
+    "dev.qperiapt:q-periapt-continuity-kotlin:0.2.1": "3d2da496cf0fe69109c7bdf7b183e55087e37d2e2152ea3cb80010379874055f",
+    "org.jetbrains.kotlin:kotlin-stdlib:2.5.0": "6163cdd7e635d01bf9f0329f9b4e7f67bb46454497c235e82d129fee470183a7",
+    "org.jetbrains:annotations:13.0": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+  },
+  "source": "b72b95c5484a78d268d8b005eca0dbe582488c61",
+  "strict_dependency_verification": true,
+  "warnings_are_errors": true
+}

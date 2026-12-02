@@ -1,0 +1,79 @@
+--- a/bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/ContinuityClient.kt
++++ b/bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/ContinuityClient.kt
+@@ -16,12 +16,15 @@
+     return HexFormat.of().parseHex(value)
+ }
+ internal fun hex(value: ContinuityID): String = HexFormat.of().formatHex(value.encoded())
+-internal fun refused(expected: Set<Int>, action: () -> Unit) {
+-    try { action() } catch (error: ContinuityFailure) {
+-        check(error.code in expected) { "unexpected native failure $error" }
+-        return
+-    }
+-    error("operation unexpectedly succeeded")
++internal fun <T> nativeFailure(action: () -> T): ContinuityFailure {
++    val returned = try { action() } catch (failure: ContinuityFailure) { return failure }
++    val type = returned?.let { it::class.java.simpleName } ?: "null"
++    error("native operation unexpectedly returned $type")
++}
++
++internal fun <T> refused(expected: Set<Int>, action: () -> T) {
++    val failure = nativeFailure(action)
++    check(failure.code in expected) { "unexpected native failure $failure" }
+ }
+ internal fun waitMarker(name: String) {
+     val end = System.nanoTime() + 10_000_000_000L
+--- a/bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/Cancellation.kt
++++ b/bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/Cancellation.kt
+@@ -8,11 +8,11 @@
+  * including barrier/cancel failure or interruption of this controlling thread.
+  * The enclosing native fixture bounds and reaps the whole consumer process.
+  */
+-internal fun cancelledInvocation(expected: Int, barrier: () -> Unit, cancel: () -> Unit,
+-                                 operation: () -> Unit): Long {
++internal fun <T> cancelledInvocation(expected: Int, barrier: () -> Unit, cancel: () -> Unit,
++                                 operation: () -> T): Long {
+     val outcome = AtomicReference<Throwable?>()
+     val worker = Thread({
+-        try { operation() } catch (failure: Throwable) { outcome.set(failure) }
++        outcome.set(try { nativeFailure(operation) } catch (failure: Throwable) { failure })
+     }, "continuity-consumer-operation")
+     worker.start()
+     val barrierFailure = try { barrier(); null } catch (failure: Throwable) { failure }
+--- a/bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/IndependentPolicy.kt
++++ b/bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/IndependentPolicy.kt
+@@ -99,7 +99,7 @@
+             val stage={owner.stagePolicyRenewal(request,pin,pin,records.read("independent-approvals"),policyDocument(Path.of(path)))}
+             if(mode=="stage") independentStatus(stage()) else {
+                 val expected=when(mode){"stage-corrupt-scope"->103;"stage-corrupt-certificate"->102;"stage-cancelled"->302;else->error("unreachable stage mode")}
+-                val failure=try {stage();error("invalid policy request succeeded")} catch(failure:ContinuityFailure){failure}
++                val failure = nativeFailure(stage)
+                 check(failure.code==expected){"wrong native policy refusal: $failure"}
+                 if(expected!=302) refused(setOf(2)){owner.status()}
+                 "stage-refused:${failure.code}"
+@@ -175,7 +175,7 @@
+         else -> { { owner.reconcileWitnessedPolicyRenewal(proposal) } }
+     }
+     if (expected != 0) {
+-        val failure = try { command(); error("witness P failure was accepted") } catch (failure: ContinuityFailure) { failure }
++        val failure = nativeFailure(command)
+         check(failure.code == expected) { "unexpected witness P failure: $failure" }
+         refused(setOf(if (expected == 302) 302 else 2)) { owner.status() }
+         return "witness-refused:$expected"
+--- a/bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/RootTraffic.kt
++++ b/bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/RootTraffic.kt
+@@ -57,11 +57,10 @@
+     }
+     val send = { peer.send(address, session, message, "persisted before process exit".toByteArray(), "owned-service".toByteArray()) }
+     if (unknown) {
+-        try { send(); error("receiver loss falsely confirmed") } catch (failure: ContinuityFailure) {
+-            check(failure.code in setOf(303, 309, 310, 311))
+-            check(peer.messageStatus(session, message) == MessageStatus.COMMITTED)
+-            rootNumber(path, "uncertain-code", failure.code.toLong())
+-        }
++        val failure = nativeFailure(send)
++        check(failure.code in setOf(303, 309, 310, 311))
++        check(peer.messageStatus(session, message) == MessageStatus.COMMITTED)
++        rootNumber(path, "uncertain-code", failure.code.toLong())
+         rootPause(path, "sender")
+     }
+     val result = send()

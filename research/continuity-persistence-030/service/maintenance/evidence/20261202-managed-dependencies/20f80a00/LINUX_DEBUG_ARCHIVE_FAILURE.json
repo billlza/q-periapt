@@ -1,0 +1,30 @@
+{
+  "c_debug_library": {
+    "bytes": 156260520,
+    "sha256": "369f8fd4aa19d6db2fa6d81871fe350633365457a82046831a1e2a501df7b39c"
+  },
+  "c_debug_partition_completed": true,
+  "expanded_package_limit": 67108864,
+  "failure": "Continuity expanded package exceeds bound",
+  "jar_sha256": "3d2da496cf0fe69109c7bdf7b183e55087e37d2e2152ea3cb80010379874055f",
+  "kotlin_owner_tests": 79,
+  "kotlin_partition_completed": false,
+  "library_alone_exceeds_limit_by": 89151656,
+  "managed_source": "b72b95c5484a78d268d8b005eca0dbe582488c61",
+  "maven_coordinate": "dev.qperiapt:q-periapt-continuity-kotlin:0.2.1",
+  "original_trace_sha256": "4208ce9c152b272b10e5d0688bb06d8bec0c4a7eb38cdf34724c143af65dbc8f",
+  "release_source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+  "slurm": [
+    "19644157",
+    "FAILED",
+    "1:0",
+    "01:04:06",
+    "16",
+    "cn004"
+  ],
+  "source_report_digests": {
+    "CONTINUITY_PACKAGE.json": "f8a504d2a95f68162922940d16551852d7bb74c6b1bdfdfe4d4cd2df776b87fb",
+    "C_CONSUMER.json": "22e0e75e0752dd4d3ac42c7e6741361a0020790d4ddc0427d1485b7c05220438",
+    "KOTLIN_CONSUMER.json": "9f85f2c58fd16a65d4eb91fd2768db56f63820f10dc7e2659e4c7dd68fcf4fc7"
+  }
+}

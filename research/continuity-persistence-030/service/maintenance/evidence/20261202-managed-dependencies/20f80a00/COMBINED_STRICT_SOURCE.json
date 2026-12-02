@@ -1,0 +1,42 @@
+{
+  "branch": "refs/heads/research/managed-installed-consumers-20f80a00",
+  "changed_files": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/codeql.yml",
+    "artifact/android-agp-consumer/app/build.gradle.kts",
+    "artifact/android-agp-consumer/build.gradle.kts",
+    "artifact/android-agp-consumer/gradle/wrapper/gradle-wrapper.properties",
+    "artifact/android_agp_consumer.py",
+    "artifact/android_agp_consumer_contract.py",
+    "artifact/android_sdk_package.py",
+    "artifact/continuity_c_consumer.py",
+    "artifact/continuity_kotlin_consumer.py",
+    "artifact/continuity_package.py",
+    "artifact/jvm_sdk_package.py",
+    "artifact/test_android_agp_consumer.py",
+    "artifact/test_continuity_kotlin_consumer.py",
+    "artifact/test_jvm_sdk_package.py",
+    "artifact/test_proof_to_byte_release.py",
+    "bindings/kotlin/ContinuityPackageConsumer/build.gradle.kts",
+    "bindings/kotlin/ContinuityPackageConsumer/consumer/build.gradle.kts",
+    "bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/Cancellation.kt",
+    "bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/ContinuityClient.kt",
+    "bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/IndependentPolicy.kt",
+    "bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/RootTraffic.kt",
+    "bindings/kotlin/ContinuityPackageConsumer/gradle/verification-metadata.xml",
+    "bindings/kotlin/build.gradle.kts",
+    "bindings/kotlin/consumer/build.gradle.kts",
+    "bindings/kotlin/gradle/verification-metadata.xml"
+  ],
+  "checks": {
+    "consumer_compiler": "19644844",
+    "dwarf": "19644793"
+  },
+  "consumer_patch": "0cd01aee519a35d2ec3b1e76e7c1cb8e8c66b48ad39804764147700421e58038",
+  "managed_files": 26,
+  "parent": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+  "previous_managed": "ea946754b12303a4b03ba82dfaf0cdf7e75787b1",
+  "source": "5d4f82879d7f2a796fb88d5425cd6aa900d9f160",
+  "source_bundle": "224a188aa6319238d518abbb22fd9cf31207afbb6caf574b80eee7e3b9753a43",
+  "tree": "9719d2dfff11076ff29c421773e11d6cbc06c92a"
+}
