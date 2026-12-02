@@ -349,7 +349,10 @@ jobs:
             "target/qperiapt-windows-sdk-021/native-static",
             $packageRoot
           )
-          python -I -S -B -W error artifact/windows_build_cleanup.py @cleanupInputs
+          $nativePython = (Get-Command python -CommandType Application -ErrorAction Stop).Source
+          $env:QPERIAPT_PYTHON = sh -c 'cygpath -au "$1"' sh $nativePython
+          if ($LASTEXITCODE -ne 0) { throw "Unable to resolve the native Python interpreter" }
+          sh artifact/python-run.sh artifact/windows_build_cleanup.py @cleanupInputs
           if ($LASTEXITCODE -ne 0) { throw "Windows producer tree cleanup failed" }
 
           $wrongSha256 = "0" * 64
@@ -448,7 +451,10 @@ jobs:
             "target/qperiapt-windows-sdk-021/native-static",
             $packageRoot
           )
-          python -I -S -B -W error artifact/windows_build_cleanup.py @cleanupInputs
+          $nativePython = (Get-Command python -CommandType Application -ErrorAction Stop).Source
+          $env:QPERIAPT_PYTHON = sh -c 'cygpath -au "$1"' sh $nativePython
+          if ($LASTEXITCODE -ne 0) { throw "Unable to resolve the native Python interpreter" }
+          sh artifact/python-run.sh artifact/windows_build_cleanup.py @cleanupInputs
           if ($LASTEXITCODE -ne 0) { throw "Windows producer tree cleanup failed" }
           artifact/windows-package.ps1 -Profile sdk-021 -Mode VerifyArchive `
             -Archive $archive `

@@ -6074,7 +6074,7 @@ with _temporary_release_test_directories(parents):
             stop = trust_step.index('if ($LASTEXITCODE -ne 0)', suite)
             self.assertLess(stop, trust_step.index("./windows-toolchain-tests.ps1"))
         for replay_step in (verify, latest_verify):
-            cleanup = replay_step.index("artifact/windows_build_cleanup.py @cleanupInputs")
+            cleanup = replay_step.index("sh artifact/python-run.sh artifact/windows_build_cleanup.py @cleanupInputs")
             stop = replay_step.index('if ($LASTEXITCODE -ne 0)', cleanup)
             self.assertLess(stop, replay_step.index("-Mode VerifyArchive"))
         self.assertNotIn("SilentlyContinue", latest_verify)
