@@ -1,0 +1,23 @@
+{
+  "maintenance_source": "d58318c5eac96b2a40ae6f233f2ab7805720961e",
+  "profiles": {
+    "debug": {
+      "exit": 1,
+      "job": "19642978",
+      "producer_stderr_sha256": "e7aa597fd339ab2a57b0b65f159a5195767c2089adf336f043ee40975ea1c4ff",
+      "stage": "installed Cargo package qualification before the Kotlin consumer",
+      "trace_sha256": "25d03eaa531ffeec788e21f0ab47f30f59559bb910f46b85bf5cdeffea97786d",
+      "warning": "pin-project-lite v0.2.18 is yanked"
+    },
+    "release": {
+      "exit": 1,
+      "job": "19642977",
+      "producer_stderr_sha256": "23bc838ec7f1b40bd0436281c394fd7a16f2fe40856f63329ac16076be43edf6",
+      "stage": "installed Cargo package qualification before the Kotlin consumer",
+      "trace_sha256": "9bb665c5115df1b8ebbe42ecb691df002d6da20e649a59d7262b574fa0d16b50",
+      "warning": "pin-project-lite v0.2.18 is yanked"
+    }
+  },
+  "sdk_source": "bff9257f1bc1a93044516aa1e021dade22524311",
+  "source": "34ea3b9dd647ff85c4d054e18d1c62fde3b04a59"
+}

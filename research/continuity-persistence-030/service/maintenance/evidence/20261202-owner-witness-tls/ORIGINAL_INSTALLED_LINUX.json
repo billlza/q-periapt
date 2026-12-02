@@ -1,0 +1,10 @@
+{
+  "cpus": 128,
+  "elapsed_seconds": 3532.353,
+  "job": "19641951",
+  "observed_error": "ValueError: C TLS witness exchange census differs: expected={'witness_exchanges': 146, 'rejected_connections': 2} observed={'witness_exchanges': 141, 'rejected_connections': 2}",
+  "original_stdout_sha256": "2c37fb4c2922409b19c3c35db50c854e80f9379c09d8cd1891063d4c74838da6",
+  "returncode": 1,
+  "same_failure_as_hosted_ci": 143559932916,
+  "source": "bff9257f1bc1a93044516aa1e021dade22524311"
+}
