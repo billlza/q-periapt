@@ -59,7 +59,16 @@ def install_observer(observer, mode):
     if mode == "grouped-advances":
         selector = """fn try_ready_group(owner: &mut p::AnchorStore, frames: &[&[u8]], now: u64,
             run: &p::session_exchange::Run<'_>) -> Result<Option<Vec<Vec<u8>>>> {
-            Ok(owner.try_handle_ready_advances(frames, now, || run.check().map_err(p::DurableError::Protocol))?)
+            Ok(owner.try_handle_ready_advances(frames, now, || {
+                run.check().map_err(|error| {
+                    let kind = match &error {
+                        p::session_exchange::Error::Cancelled => io::ErrorKind::Interrupted,
+                        p::session_exchange::Error::Deadline => io::ErrorKind::TimedOut,
+                        _ => io::ErrorKind::Other,
+                    };
+                    p::DurableError::Io(io::Error::new(kind, error))
+                })
+            })?)
         }"""
     else:
         selector = """fn try_ready_group(_owner: &mut p::AnchorStore, _frames: &[&[u8]], _now: u64,

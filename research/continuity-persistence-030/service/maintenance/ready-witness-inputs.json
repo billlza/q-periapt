@@ -5,14 +5,14 @@
       "research/continuity-identity-candidate/src/anchor/store/grouped_advances.rs": "583186bed1fcb6a87f3578707e8984b63d09ad030b09dace53756d14d9110275",
       "research/continuity-identity-candidate/src/anchor/store/tests.rs": "471c00662d9719dab6922451f4b1b4dfc338ec1cbd1669a3a9126f23bdf27bb8"
     },
-    "framed_witness_sha256": "deaea77c82b5e11daa448fc1d8cc43e0852971ad32b265579a284f5edc637ff6"
+    "framed_witness_sha256": "fca2f5a5d0a82ed0767b1526e533ccff827f5c27638ffbfc753803e7162c3342"
   },
   "grouped_engine": {
     "research/continuity-identity-candidate/src/anchor/store.rs": "906b764c3bf77def38677577a37d71f94db8ac07ba5d916a3ad3a864f8e7aca4",
     "research/continuity-identity-candidate/src/anchor/store/grouped_advances.rs": "583186bed1fcb6a87f3578707e8984b63d09ad030b09dace53756d14d9110275",
     "research/continuity-identity-candidate/src/anchor/store/tests.rs": "471c00662d9719dab6922451f4b1b4dfc338ec1cbd1669a3a9126f23bdf27bb8"
   },
-  "installer": "eaa8dfc988f670687d52457111a8d67c67326f87afd21e3bdfd6fe08d3058572",
+  "installer": "9313d8e93ef78921c33f1ee3c8e89a2519570d153457fb1811d134f5f6b2b9eb",
   "maintenance_source": "e092a079e9ff3732efe84f7a67fc53768cf97029",
   "original_engine": {
     "research/continuity-identity-candidate/src/anchor/store.rs": "68384ee5978187ea1e77d264ac3a35aa3c4f1141ed7a1ee588d2bc3e686bedab",
