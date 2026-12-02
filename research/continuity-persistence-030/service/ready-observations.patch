@@ -186,7 +186,7 @@
 +}
 --- a/research/continuity-identity-candidate/src/anchor/store/tests.rs
 +++ b/research/continuity-identity-candidate/src/anchor/store/tests.rs
-@@ -118,6 +118,129 @@
+@@ -118,6 +118,140 @@
  }
  fn initial(c: &Case) -> AnchorHead {
      AnchorHead::from_trusted_state(1, 1, c.genesis.image_digest()).expect("genesis expectation")
@@ -198,27 +198,41 @@
 +    let (_, device, _) = c.peer.responder.inventory_inputs().expect("device");
 +    let admission =
 +        AnchorOperation::admit_authority(device.authority_binding()).expect("authority");
-+    let requests = [
-+        request(&c, AnchorOperation::query()),
-+        request(&c, admission),
-+        request(&c, AnchorOperation::query()),
-+        request(&c, admission),
-+    ];
-+    let frames: Vec<_> = requests.iter().map(AnchorRequest::as_bytes).collect();
++    let attempts = |c: &Case| {
++        [
++            request(c, AnchorOperation::query()),
++            request(c, admission),
++            request(c, AnchorOperation::query()),
++            request(c, admission),
++        ]
++    };
 +    let initial_head = initial(&c);
 +    let original = c.store.image().expect("image").digest;
 +    for width in 2..=4 {
-+        let selected = frames.get(..width).expect("registered width");
 +        for (at, admitted) in [
 +            (150, AnchorOutcome::AuthorityCurrent),
 +            (200, AnchorOutcome::AuthorityDenied),
 +        ] {
++            let requests = attempts(&c);
++            let frames: Vec<_> = requests
++                .iter()
++                .take(width)
++                .map(AnchorRequest::as_bytes)
++                .collect();
 +            let replies = c
 +                .store
-+                .try_handle_ready_observations(selected, at, || Ok(()))
++                .try_handle_ready_observations(&frames, at, || Ok(()))
 +                .expect("observe")
 +                .expect("eligible");
 +            assert_eq!(replies.len(), width);
++            for (rq, wire) in requests.iter().zip(&replies) {
++                for other in requests
++                    .iter()
++                    .filter(|other| other.as_bytes() != rq.as_bytes())
++                {
++                    assert!(matches!(c.pin.verify_reply(other, wire), Err(Error::Scope)));
++                }
++            }
 +            for (index, (rq, wire)) in requests.iter().zip(&replies).enumerate() {
 +                let rr = c
 +                    .pin
@@ -233,16 +247,13 @@
 +                        admitted
 +                    }
 +                );
-+                for other in requests
-+                    .iter()
-+                    .filter(|other| other.as_bytes() != rq.as_bytes())
-+                {
-+                    assert!(c.pin.verify_reply(other, wire).is_err());
-+                }
++                assert!(matches!(c.pin.verify_reply(rq, wire), Err(Error::Closed)));
 +            }
 +        }
 +    }
 +    assert_eq!(c.store.image().expect("same image").digest, original);
++    let requests = attempts(&c);
++    let frames: Vec<_> = requests.iter().map(AnchorRequest::as_bytes).collect();
 +    let advance = request(
 +        &c,
 +        AnchorOperation::advance(initial_head, [27; 32]).expect("advance"),

@@ -1,0 +1,6 @@
+{
+  "changes": "New attempts per observation time, width, and head. Cross-attempt checks precede consumption. The original consumed attempt must independently return Closed. Product and both transports remain byte-identical.",
+  "job": "19644743",
+  "registration": "87a756dee1e4f934abea09693acac9968e6f19ff",
+  "return_code": 101
+}

@@ -1,0 +1,19 @@
+
+running 2 tests
+test anchor::store::tests::ready_observations_decline_ineligible_frames_and_propagate_cancelled_admission ... ok
+test anchor::store::tests::ready_observations_sign_each_current_attempt_and_preserve_the_image ... FAILED
+
+failures:
+
+---- anchor::store::tests::ready_observations_sign_each_current_attempt_and_preserve_the_image stdout ----
+
+thread 'anchor::store::tests::ready_observations_sign_each_current_attempt_and_preserve_the_image' (1963444) panicked at src/anchor/store/tests.rs:154:22:
+both signatures and original challenge: Closed
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    anchor::store::tests::ready_observations_sign_each_current_attempt_and_preserve_the_image
+
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 1444 filtered out; finished in 0.09s
+
