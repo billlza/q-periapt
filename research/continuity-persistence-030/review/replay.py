@@ -92,15 +92,107 @@ def replay(paper=None):
         STUDY / "delta/evidence/RESULTS.json",
     )
     service = STUDY / "service"
+    ordering = runpy.run_path(str(service / "ordering_model.py"))["verify"]()
+    require(ordering == read(service / "evidence/ordering-model.json"), "storage ordering model differs")
     designs = read(service / "designs.json")
+    coalescing_sources = read(service / "dependencies/coalescing-sources.json")
     service_cohorts = service_effects = 0
     for name in designs:
         result = service / "evidence" / (name + ".json")
         frozen(service / "readback.py", result.with_suffix(".zip"), result)
         report = read(result)
         require(report["design"] == name, "wrong service experiment")
+        family = name.partition("-")[0]
+        if family in coalescing_sources:
+            pins = coalescing_sources[family]["binaries"][designs[name]["mode"]]
+            for variant, cases in report["binaries"].items():
+                for case, executable_hash in cases.items():
+                    binary = {
+                        "measure_installed_lifecycle": "journal_lifecycle",
+                        "measure_concurrent_service": "concurrent_service",
+                    }[case]
+                    require(pins[variant][binary] == executable_hash, "frozen service executable differs")
+            for profile, group in report["groups"].items():
+                if profile.endswith("-serial"):
+                    continue
+                lanes = 4 if profile.endswith("-C4") else 1
+                for arm, per_lane in (("control", 643), ("candidate", 523)):
+                    signed = lanes * per_lane if profile.startswith("witness-") else 0
+                    require(
+                        group[arm]["signed_witness_requests_per_window"] == [signed] * 8,
+                        "reported Witness exchanges differ from the registered service trace",
+                    )
         service_cohorts += report["cohorts"]
         service_effects += report["physical_effect_records"]
+    joint = runpy.run_path(str(service / "coalescing_summary.py"))["summarize"](service / "evidence")
+    require(joint == read(service / "evidence/coalescing-gates.json"), "joint application gates differ")
+    original_controls = read(service / "evidence/merged-recovery.json")["controls"]
+    for family in joint:
+        recovery = read(service / "evidence" / (family + "-recovery.json"))
+        exchanges = recovery["mixed_version"]
+        require(
+            recovery["product_revision"] == coalescing_sources[family]["product_revision"]
+            and set(exchanges)
+            == {
+                "release-to-candidate-peer-release",
+                "release-to-candidate-peer-candidate",
+                "candidate-to-release-peer-release",
+            }
+            and recovery["controls"] == original_controls
+            and len(set(original_controls)) == 19,
+            "incomplete coalescing recovery controls",
+        )
+        for run in exchanges.values():
+            require(
+                all(
+                    run[k]
+                    for k in (
+                        "original_context",
+                        "exact_outbox",
+                        "unknown_commit_reconciled",
+                        "fresh_bootstrap_refused",
+                        "enrollment_roster_refresh",
+                        "independent_processes",
+                    )
+                )
+                and run["application_readbacks"] == 2
+                and re.fullmatch("[0-9a-f]{64}", run["original_wire_sha256"]),
+                "upgraded owner did not establish the original delivery",
+            )
+        if family in ("ordered", "grouped"):
+            cuts = recovery["original_redb_process_cuts"]
+            require(
+                cuts["before-order"] == cuts["after-order"] == "old"
+                and cuts["after-full"] == "new"
+                and cuts["before-full"] in ("old", "new")
+                and recovery["ordered_redb_patch_sha256"]
+                == hashlib.sha256(runpy.run_path(str(service / "ordered.py"))["patch_bytes"]()).hexdigest(),
+                "incomplete original-file process cuts",
+            )
+        if family == "grouped":
+            timing_code = (service / "media_group.rs").read_bytes()
+            test_import = b'\n#[cfg(test)]\n#[path = "media_group_file_tests.rs"]\nmod file_tests;\n'
+            require(
+                recovery["media_group_tests"]["passed"] == 6
+                and coalescing_sources[family]["media_group_sources"]["media_group.rs"]
+                == hashlib.sha256(timing_code).hexdigest()
+                and recovery["media_group_sources"]["media_group.rs"]
+                == hashlib.sha256(timing_code + test_import).hexdigest(),
+                "grouped media controls or tested source differ",
+            )
+    for headroom in (0, 8192):
+        disk = read(service / "evidence" / f"merged-disk-{headroom}.json")
+        require(
+            all(
+                outcome["ballast_errno"] == 28 and outcome["released_before_attempt"] == headroom
+                for outcome in disk.values()
+            )
+            and disk["candidate"]["effect_absent_after_failure"]
+            and disk["candidate"]["confirmed_after_retry"]
+            and disk["release"]["confirmed_after_retry"] == (headroom == 0)
+            and (headroom == 0 or disk["release"]["partial_effect_bytes"] == 0),
+            "short-write results differ for the tested remaining capacity",
+        )
     checks = read(service / "evidence/validation.json")["checks"]
     native = checks["native_continuity"]
     inventory = (service / "evidence/native-passed.txt").read_bytes()
@@ -118,10 +210,37 @@ def replay(paper=None):
             (counts["passed"], counts["failed"], counts["ignored"], counts["filtered"]) == (passed, 0, 0, 0),
             f"qualification counts differ for {suite}",
         )
+    latest = read(service / "evidence/coalescing-validation.json")
+    require(
+        {pin["product_revision"] for pin in coalescing_sources.values()}
+        == {latest["measured_product_revision"]}
+        and latest["native_test_revision"] == "3febdf1009b00014a4b44e9db3836eeff0f41e54"
+        and latest["native_test_names"] == "native-passed.txt"
+        and latest["native_test_names_sha256"] == hashlib.sha256(inventory).hexdigest()
+        and re.fullmatch("[0-9a-f]{64}", latest["native_binary_sha256"]),
+        "current optimized test or product identity differs",
+    )
+    for suite, passed in (("native-tests", len(names)), ("workspace", 712), ("reference", 179)):
+        row = latest["counts"][suite]
+        require(
+            (row["passed"], row["failed"], row["ignored"], row["filtered"]) == (passed, 0, 0, 0)
+            and re.fullmatch("[0-9a-f]{64}", row["log_sha256"]),
+            f"current test qualification differs for {suite}",
+        )
+    extra = latest["additional_checks"]
+    require(
+        set(extra) == {"host-clippy", "engine-clippy", "minimum-rust", "windows-host", "wasm"}
+        and all(
+            r["exit"] == 0 and re.fullmatch("[0-9a-f]{64}", r["log_sha256"])
+            for r in (*extra.values(), latest["grouped_host_clippy"], latest["grouped_host_rust_1_90"])
+        ),
+        "current platform or compiler observations differ",
+    )
     matched = runpy.run_path(str(HERE / "matched.py"))
     if paper:
         book = paper / "paper/continuity/artifacts/matched-comparison"
-        subprocess.run([sys.executable, book / "analyze_matched.py", "--check"], check=True)
+        audit = runpy.run_path(str(HERE / "manuscript_audit.py"))["verify"](paper / "paper/continuity")
+        require(audit == read(evidence / "manuscript-service-audit.json"), "manuscript evidence differs")
         packet = book / "sources/matched-report.json.gz"
         raw = packet.read_bytes()
     else:
@@ -190,7 +309,8 @@ def replay(paper=None):
         "Verified 27 symbolic queries, 24 reused dependencies, the phase-5 model, 24 Stage-4 executions, "
         "32 storage cohorts, 49 matched configurations, 16 concurrent ACK windows, 20 browser pages, "
         f"{service_cohorts} service cohorts, {service_effects} service effect records, "
-        f"{len(names)} recorded optimized native test outcomes and recorded recovery outcomes."
+        f"{len(names)} recorded optimized native test outcomes on the current candidate, "
+        "712 workspace and 179 reference tests, three coalescing recovery designs and the storage ordering model."
     )
 
 

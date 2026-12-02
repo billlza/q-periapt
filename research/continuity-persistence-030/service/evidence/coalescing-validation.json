@@ -1,0 +1,122 @@
+{
+  "measured_product_revision": "a48e3240c82e1b21ae738bbf35e5c591c3fbdde4",
+  "native_test_revision": "3febdf1009b00014a4b44e9db3836eeff0f41e54",
+  "counts": {
+    "workspace": {
+      "passed": 712,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "log_sha256": "4f4b86b94f1fe1dc3042e558e315d14d58675b1a25e893d6eb33940fb967d516"
+    },
+    "reference": {
+      "passed": 179,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "log_sha256": "0fb87bda3787b3fdb352406c6492e882cb3e10715e4c53cafa7c8f20e2273524"
+    },
+    "native-tests": {
+      "passed": 1461,
+      "failed": 0,
+      "ignored": 0,
+      "filtered": 0,
+      "log_sha256": "db4c9f5f6c907e30d5feb5343705e93fdb196beeea0861d026ff1b2eeae0017f"
+    }
+  },
+  "native_binary_sha256": "b09c9d606c4a3493a1d68ba6da453db69e469aa1a472a0d0482a0732c7f3cadf",
+  "native_test_names_sha256": "2744256b8090e4f87540d33e7aebfb141e44bbdb360d86e3f520069a9295e2df",
+  "native_test_names": "native-passed.txt",
+  "native_features": [
+    "connection-tls",
+    "control-tls",
+    "anchor-tls"
+  ],
+  "additional_checks": {
+    "host-clippy": {
+      "exit": 0,
+      "log_sha256": "459f716d9bdda18b9dd2211b121cf2cd73bdf0d2929d166bf2706baa96895a52"
+    },
+    "engine-clippy": {
+      "exit": 0,
+      "log_sha256": "455a3a98d9fd0959e41928955dd3cd565ef6d4a633e4d711efad22f073e363b5"
+    },
+    "minimum-rust": {
+      "exit": 0,
+      "log_sha256": "a8f914feb9d74969b8aa23984d1c5920608a0390b4244db08e49d3540f1a2c2c"
+    },
+    "windows-host": {
+      "exit": 0,
+      "log_sha256": "9e9d4385f82e793bcdfdea49952bd2a297fb3c8156ac02319f405ad5426a24d6"
+    },
+    "wasm": {
+      "exit": 0,
+      "log_sha256": "f24529161a24f25f7e135e9204b0a325b9e821ab254661212d1c51b0df300802"
+    }
+  },
+  "grouped_host_clippy": {
+    "exit": 0,
+    "log_sha256": "8d7169028d41a6a44b1f3de1b174bbee280857508a4cae5f3af4c27edb56ece6"
+  },
+  "grouped_host_rust_1_90": {
+    "exit": 0,
+    "log_sha256": "fb955cc15cfc21b495573862d3d3fa55b548cdd2faa82710c60777c7d81541d7"
+  },
+  "development": {
+    "policy_closure": {
+      "first_revision": "683a207a3f2970f6f5645f2870529030c6878a8c",
+      "observation": "The final required head observation was absent after the policy closed at the actual outbox Advance. The corrected owner rejects dispatch and returns Committed for the same ID on historical readback.",
+      "red_log_sha256": "8d315dc8e9daa66b4f216e9a7365fa947887e603ab9f500f63e009e1559c3750",
+      "green_log_sha256": "c0414b8488300d1b5e82d70679170a85b5899b6d68e493195435643e5841a9bb"
+    },
+    "bounded_backend_default": {
+      "complete_candidate_cohorts_with_zero_ordering_barriers": 7,
+      "included_in_performance_gates": false
+    },
+    "process_cut_fixture": {
+      "initial_compile": "The isolated cut test initially omitted the ReadableTable import. Both corrected storage builds ran all four cut sites.",
+      "ordered_log_sha256": "712b8a9792b6ae2f802a35357027bff6745a18931e9219c052e1d6ed31ae3bbe",
+      "grouped_log_sha256": "464c6188017b91f68e85f392b664c2b68b22edde1435f52ee1e10d399cb0338d"
+    },
+    "wasm_driver": {
+      "initial_exit": 101,
+      "initial_log_sha256": "e202f95f83cf4f2a903f8b3218e5737d03b1ce046e1d839fee79783001c51bf5",
+      "corrected_exit": 0,
+      "cargo": "cargo 1.98.1 (797e8a9bc 2026-08-05)",
+      "reason": "The recorded target PATH selected cargo directly. The initial rustup-style version argument failed before compilation. The corrected check uses the same pinned toolchain cargo without a rustup shim argument."
+    },
+    "grouped_counter_readback": {
+      "corrected_signed_request_arrays": [
+        "grouped-offered/local-C1",
+        "grouped-offered/witness-C1",
+        "grouped-primary/local-C4",
+        "grouped-primary/witness-C4",
+        "grouped-shared/local-shared-4",
+        "grouped-shared/witness-shared-4"
+      ],
+      "raw_archive_and_all_other_result_fields_identical": true
+    }
+  },
+  "recovery": {
+    "merged": {
+      "mixed_version_cases": 3,
+      "native_controls": 19,
+      "source": "merged-recovery.json"
+    },
+    "ordered": {
+      "mixed_version_cases": 3,
+      "native_controls": 19,
+      "source": "ordered-recovery.json"
+    },
+    "grouped": {
+      "mixed_version_cases": 3,
+      "native_controls": 19,
+      "source": "grouped-recovery.json"
+    }
+  },
+  "disk_headroom_bytes": [
+    0,
+    8192
+  ],
+  "platform": "One M4 Max host with one internal Apple SSD and local APFS. The bounded capacity tests used a mounted HFS+ image. Real process exits and I/O faults were exercised. Device power was not interrupted."
+}

@@ -5,6 +5,7 @@ import hashlib
 import itertools
 import json
 import os
+import runpy
 import subprocess
 import time
 from pathlib import Path
@@ -39,6 +40,12 @@ def make_schedule(mode, blocks, lanes):
 
 def run(binaries, out, mode, blocks, lanes):
     out.mkdir(mode=0o700, parents=True)
+    if mode in ("qualification", "shared"):
+        candidate = json.loads((binaries / "qual-candidate/identity.json").read_bytes())
+        if "ordered_redb_patch_sha256" in candidate:
+            runpy.run_path(str(Path(__file__).with_name("ordered.py")))["check_volume"](out)
+        if "media_group_sources" in candidate:
+            runpy.run_path(str(Path(__file__).with_name("grouped.py")))["single_store"](out)
     pairs = make_schedule(mode, blocks, lanes)
     write(out / "schedule.json", pairs)
     for row in pairs:
@@ -68,6 +75,9 @@ def run(binaries, out, mode, blocks, lanes):
             QPERIAPT_PUBLIC_SERVICE_EVIDENCE=str(here / "private"),
             QPC_SERVICE_LANES=str(c),
         )
+        grouped = "media_group_sources" in identity
+        if grouped:
+            cfg["QPC_VERIFIED_MEDIA_VOLUME"] = str(out)
         case = "measure_installed_lifecycle" if not c else "measure_concurrent_service"
         args = [str(exe), "--exact", case, "--nocapture", "--test-threads=1"]
         before = time.monotonic_ns()
@@ -90,6 +100,10 @@ def run(binaries, out, mode, blocks, lanes):
         print(label, code, flush=True)
         if code != 0 or b"1 passed; 0 failed; 0 ignored;" not in (here / "stdout").read_bytes():
             raise RuntimeError(f"cohort {label} failed; original output retained")
+        if c and "ordered_redb_patch_sha256" in identity:
+            syncs = json.loads((here / "result.json").read_bytes())["backend_io"]
+            if len(syncs) != (8 if grouped else 5) or not 0 < syncs[4] <= syncs[2] // 2:
+                raise ValueError(f"cohort {label} did not exercise the specified storage implementation")
 
 
 if __name__ == "__main__":

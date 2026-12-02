@@ -1,0 +1,13 @@
+{
+  "machine": "Apple M4 Max",
+  "macos": "26.7.3",
+  "kernel": "25.6.0",
+  "filesystem": "apfs",
+  "physical_stores": 1,
+  "internal": true,
+  "solid_state": true,
+  "transport": "Apple Fabric",
+  "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "darwin_fcntl_manpage_sha256": "75f4c8574c1778d501de61708cf08b785dd6adca432b9162c23ea042ba4ab644",
+  "scope": "A single pinned local APFS mount on one internal Apple SSD. Device power was not interrupted."
+}

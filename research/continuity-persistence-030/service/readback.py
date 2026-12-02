@@ -43,10 +43,17 @@ schedule_for = runpy.run_path(str(HERE / "collect.py"))["make_schedule"]
 
 def product_revision(design):
     prefix = design.partition("-")[0]
-    if prefix not in ("latest", "final"):
+    keys = {
+        "latest": "revision",
+        "final": "final_revision",
+        "merged": "merged_revision",
+        "ordered": "merged_revision",
+        "grouped": "merged_revision",
+    }
+    if prefix not in keys:
         return None
     selected = read_json((HERE / "dependencies/source.json").read_bytes(), "candidate revision")
-    return selected["final_revision" if prefix == "final" else "revision"]
+    return selected[keys[prefix]]
 
 
 def tag(row):
@@ -93,7 +100,7 @@ def effect_records(z, names, prefix):
     return {p[len(prefix) :]: z.read(p) for p in names if p.startswith(prefix)}
 
 
-def serial(z, names, pre, result, stdout, historical, variant, diagnostic):
+def serial(z, names, pre, result, stdout, historical, variant, diagnostic, merged=False):
     def records(mark):
         return [read_json(s, mark.decode()) for s in re.findall(mark + rb" (.+)$", stdout, re.MULTILINE)]
 
@@ -148,10 +155,39 @@ def serial(z, names, pre, result, stdout, historical, variant, diagnostic):
                 and x["redb"]["syncs"] == (30 if result["profile"] == "witness" else 20),
                 "unexpected compaction, recovery or durability work",
             )
+        expected_requests = 17 if merged else 22
+        witnessed = result["profile"] == "witness"
         require(
-            x["witness_requests"] == (22 if result["profile"] == "witness" else 0),
+            x["witness_requests"] == (expected_requests if witnessed else 0),
             "changed per-delivery Witness work",
         )
+        if merged and witnessed:
+            commands = result["witness"]["rows"][before["requests"] : after["requests"]]
+            tags = [(cmd["request_tag"], cmd["reply_tag"]) for cmd in commands]
+            query, advance = (1, 1), (2, 2)
+            require(
+                tags
+                == [
+                    query,
+                    advance,
+                    query,
+                    advance,
+                    query,
+                    query,
+                    advance,
+                    query,
+                    query,
+                    advance,
+                    query,
+                    query,
+                    query,
+                    query,
+                    advance,
+                    query,
+                    query,
+                ],
+                "missing original Advance or fresh post-commit observation",
+            )
         timing.append(x)
     (whole,) = [p for p in phases if p["phase"] == "ordinary-workload"]
     return {
@@ -189,7 +225,7 @@ def shared_callers(workload):
             )
 
 
-def concurrent(z, names, pre, r, shared=False):
+def concurrent(z, names, pre, r, shared=False, merged=False, ordered=False, grouped=False):
     lanes = r["lanes"]
     n = r["messages_per_lane"]
     elapsed = r["elapsed_ns"]
@@ -264,19 +300,38 @@ def concurrent(z, names, pre, r, shared=False):
                 if shared:
                     queue_ns.append(row["service_started_ns"] - row["offered_ns"])
     before, after = r["witness_before"], r["witness_after"]
-    requests = after["requests"] - before["requests"]
+    witness_requests = after["requests"] - before["requests"]
     framed = after["framed_bytes"] - before["framed_bytes"]
+    per_lane = 643 - 5 * n if merged else 643
     require(
-        requests == (643 * lanes if r["profile"] == "witness" else 0) and framed == requests * 7341,
+        witness_requests == (per_lane * lanes if r["profile"] == "witness" else 0)
+        and framed == witness_requests * 7341,
         "Witness service work changed",
     )
     io = r["backend_io"]
-    require(len(io) == 4 and all(type(i) is int and i > 0 for i in io), "invalid backend measurements")
+    require(
+        len(io) == (8 if grouped else 5 if ordered else 4) and all(type(i) is int and i > 0 for i in io[:4]),
+        "invalid backend measurements",
+    )
+    if ordered:
+        require(
+            type(io[4]) is int and 0 < io[4] <= io[2] // 2,
+            "a storage ordering barrier lacks its durable completion",
+        )
+    if grouped:
+        media_requests, pushes, drains = io[5:]
+        require(
+            all(type(k) is int for k in io[5:])
+            and media_requests >= io[2] - io[4]
+            and 0 < drains <= media_requests
+            and 0 <= media_requests - drains <= pushes <= media_requests,
+            "uncounted or premature media drain",
+        )
     return {
         "confirmed": r["confirmed"],
         "elapsed_ns": elapsed,
         "effects": len(all_ids),
-        "witness_requests": requests,
+        "witness_requests": witness_requests,
         "witness_bytes": framed,
         "backend_io": io,
         "offered_ns": offered_ns,
@@ -285,13 +340,15 @@ def concurrent(z, names, pre, r, shared=False):
     }
 
 
-def changed_concurrent_records(z, names, pre, result, shared=False):
+def changed_concurrent_records(
+    z, names, pre, result, shared=False, merged=False, ordered=False, grouped=False
+):
     """Six changes to public observations must be detected before accepting gates."""
     cases = []
 
     def reject(test, description):
         try:
-            concurrent(z, names, pre, test, shared)
+            concurrent(z, names, pre, test, shared, merged, ordered, grouped)
         except (ValueError, KeyError):
             cases.append(description)
             return
@@ -329,7 +386,8 @@ def med(rows, key):
 
 
 def summarize(group, design):
-    design = design.removeprefix("latest-").removeprefix("final-")
+    if design.partition("-")[0] in ("latest", "final", "merged", "ordered", "grouped"):
+        design = design.partition("-")[2]
     shared = design in ("shared-owner", "shared")
     out = {}
     for (lanes, profile), variants in sorted(group.items()):
@@ -388,6 +446,13 @@ def summarize(group, design):
                     data["epoch1_median_queue_ms"] = (
                         statistics.median(q for x in rows for q in x["queue_ns"]) / 1e6
                     )
+                if len(rows[0]["backend_io"]) >= 5:
+                    data["ordering_barriers_per_window"] = [x["backend_io"][4] for x in rows]
+                    data["durable_syncs_per_window"] = [x["backend_io"][2] - x["backend_io"][4] for x in rows]
+                if len(rows[0]["backend_io"]) == 8:
+                    data["media_completion_requests"] = [x["backend_io"][5] for x in rows]
+                    data["contended_file_pushes"] = [x["backend_io"][6] for x in rows]
+                    data["physical_media_drains"] = [x["backend_io"][7] for x in rows]
             stats[v] = data
         key = "median_ms" if lanes == 0 else "confirmed_per_second"
         block_key = "per_block_ms" if lanes == 0 else "per_block_per_s"
@@ -489,7 +554,30 @@ def verify(archive):
         revision = product_revision(design["name"])
         locks = {v: lock for v in design["binaries"]}
         if revision:
-            locks["candidate"] = sha((HERE / "dependencies/observer.lock").read_bytes())
+            original_lock = (HERE / "dependencies/observer.lock").read_bytes()
+            if design["name"].startswith(("ordered-", "grouped-")):
+                ordered = runpy.run_path(str(HERE / "ordered.py"))
+                original_lock = ordered["lock_bytes"](original_lock)
+                ids = design["binaries"]["candidate"]
+                pins = read_json(
+                    (HERE / "dependencies/coalescing-sources.json").read_bytes(), "storage source pins"
+                )
+                family = design["name"].partition("-")[0]
+                require(
+                    ids["storage_adapter_sha256"] == pins[family]["storage_adapter_sha256"],
+                    "different storage adapter",
+                )
+                if family == "grouped":
+                    require(
+                        ids["media_group_sources"] == pins[family]["media_group_sources"],
+                        "different same-device scheduler",
+                    )
+                require(
+                    design["binaries"]["candidate"]["ordered_redb_patch_sha256"]
+                    == sha(ordered["patch_bytes"]()),
+                    "different ordered-storage implementation",
+                )
+            locks["candidate"] = sha(original_lock)
             require(
                 design["binaries"]["candidate"].get("product_revision") == revision,
                 "different dependency-updated product revision",
@@ -541,16 +629,27 @@ def verify(archive):
                 "unbound test or binary",
             )
             require(ident == run["binary_sha256"] and re.fullmatch("[0-9a-f]{64}", ident), "binary changed")
+            merged = variant == "candidate" and design["name"].startswith(("ordered-", "merged-", "grouped-"))
+            ordered = variant == "candidate" and design["name"].startswith(("ordered-", "grouped-"))
+            grouped = variant == "candidate" and design["name"].startswith("grouped-")
             data = (
-                concurrent(z, names, pre, result, mode == "shared")
+                concurrent(z, names, pre, result, mode == "shared", merged, ordered, grouped)
                 if lane
                 else serial(
-                    z, names, pre, result, stdout, historical, variant, mode in ("diagnostic", "attribution")
+                    z,
+                    names,
+                    pre,
+                    result,
+                    stdout,
+                    historical,
+                    variant,
+                    mode in ("diagnostic", "attribution"),
+                    merged,
                 )
             )
             if lane and profile not in concurrent_controls:
                 concurrent_controls[profile] = changed_concurrent_records(
-                    z, names, pre, result, mode == "shared"
+                    z, names, pre, result, mode == "shared", merged, ordered, grouped
                 )
             target = groups[(lane, profile)][variant]
             require(

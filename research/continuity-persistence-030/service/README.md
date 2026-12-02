@@ -5,14 +5,16 @@ application effect 30% sooner and whether four concurrent pairs can complete
 twice as many such deliveries per second. Both profiles must meet the targets
 under the existing authority, persistent state and restart contracts.
 The reference uses the verified 0.2.0 distribution. The candidate keeps the
-original full encrypted image and intent encoding. The selected signer with
-updated dependencies missed both qualification targets on this Mac.
+original full encrypted image and intent encoding. The new synchronization
+study compares terminal Witness checks, ordered commit slots and same-device
+grouped media drains against the released workload. Its report includes the
+paired gates and recovery controls. [Synchronization experiments](COALESCING.md)
 [Experiment design](PROTOCOL.md)
 · [Host, toolchain and release inputs](environment.json) · [Compiled source and executable identities](evidence/primary-source-lineage.json)
 
-## Final product comparison
+## December 1 comparison before synchronization changes
 
-The final performance comparison uses the exclusive-writer recovery check and
+The December 1 performance comparison uses the exclusive-writer recovery check and
 the pinned product at `7705db47f31df65b2b856a00b9d88a2849eea331`. Both arms ran
 the same original application workloads on the same volume. Each comparison
 has eight independently provisioned paired blocks per protection profile.

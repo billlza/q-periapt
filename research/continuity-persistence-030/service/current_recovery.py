@@ -3,6 +3,7 @@
 import argparse
 import json
 import os
+import re
 import runpy
 import shutil
 import subprocess
@@ -14,7 +15,7 @@ assurance = runpy.run_path(str(HERE / "assurance.py"))
 baseline = assurance["old"]
 
 
-def qualify(work, old_work, cache, revision=None):
+def qualify(work, old_work, cache, revision=None, *, ordered_storage=False, grouped_storage=False):
     work.mkdir(mode=0o700)
     pin = revision or json.loads((HERE / "dependencies/source.json").read_bytes())["revision"]
     pin = subprocess.check_output(
@@ -22,6 +23,17 @@ def qualify(work, old_work, cache, revision=None):
     ).strip()
     product = current["snapshot"](work, pin)
     engine = product / "research/continuity-identity-candidate"
+    group_sources = None
+    if ordered_storage or grouped_storage:
+        ordered = runpy.run_path(str(HERE / "ordered.py"))
+        builder = current["original"]
+        ordered["prepare"](work, engine / "Cargo.toml", engine / "Cargo.lock", builder["patch"])
+        ordered["recovery_backend"](engine, product / "crates/q-periapt-host-store/src", builder["edit"])
+        if grouped_storage:
+            group = runpy.run_path(str(HERE / "grouped.py"))
+            group_sources = group["install"](
+                work, product / "crates/q-periapt-host-store/src", builder["edit"], measured=False
+            )
     old_engine = old_work / "candidate/q-periapt-continuity-0.2.0"
     for f in ("owned_connection.rs", "owned_connection"):
         src = old_engine / "tests" / f
@@ -39,6 +51,60 @@ def qualify(work, old_work, cache, revision=None):
     if baseline["sha"](reference) != expected:
         raise ValueError("released writer changed")
     shutil.copy2(reference, release / "consumer")
+    if ordered_storage or grouped_storage:
+        shutil.copyfile(HERE / "ordered_cuts.rs", engine / "tests/ordered_cuts.rs")
+        check_env = dict(os.environ, CARGO_TARGET_DIR=str(cache), QPC_ORDER_TEST_VOLUME=str(work))
+        if grouped_storage:
+            check_env["QPC_VERIFIED_MEDIA_VOLUME"] = str(work)
+            root_lock = product / "Cargo.lock"
+            root_lock.write_bytes(ordered["lock_bytes"](root_lock.read_bytes()))
+            override = f'patch.crates-io.redb.path="{work / "redb-5.0.0"}"'
+            with (candidate / "media-group-tests.log").open("xb") as stream:
+                subprocess.run(
+                    [
+                        "cargo",
+                        "+1.98.1",
+                        "test",
+                        "--manifest-path",
+                        product / "Cargo.toml",
+                        "--config",
+                        override,
+                        "--locked",
+                        "--offline",
+                        "-p",
+                        "q-periapt-host-store",
+                        "--lib",
+                        "filesystem::media_group::",
+                        "--",
+                        "--test-threads=1",
+                        "--nocapture",
+                    ],
+                    env=check_env,
+                    stdout=stream,
+                    stderr=subprocess.STDOUT,
+                    check=True,
+                )
+        with (candidate / "process-cuts.log").open("xb") as out:
+            subprocess.run(
+                [
+                    "cargo",
+                    "+1.98.1",
+                    "test",
+                    "--offline",
+                    "--locked",
+                    "--test",
+                    "ordered_cuts",
+                    "--",
+                    "--exact",
+                    "original_file_recovers_both_rows_at_each_physical_boundary",
+                    "--nocapture",
+                ],
+                cwd=engine,
+                env=check_env,
+                stdout=out,
+                stderr=subprocess.STDOUT,
+                check=True,
+            )
     for selector, args, dest in (
         ("owned_connection", ["--test", "owned_connection"], "consumer"),
         ("q_periapt_continuity_identity_candidate", ["--lib"], "unit"),
@@ -76,10 +142,43 @@ def qualify(work, old_work, cache, revision=None):
         shutil.copy2(exe, candidate / dest)
     ids = {v: baseline["sha"](work / v / "consumer") for v in ("release", "candidate")}
     (work / "binaries.json").write_text(json.dumps(ids, indent=2) + "\n")
-    assurance["run"](work, work / "proof", request_memo=False)
+    assurance["run"](
+        work,
+        work / "proof",
+        request_memo=False,
+        media_volume=work if grouped_storage else None,
+        additional_cases=("both_real_journals_complete_handshake_under_required_witness_policy",)
+        if pin == json.loads((HERE / "dependencies/source.json").read_bytes()).get("merged_revision")
+        else (),
+    )
     path = work / "proof/RESULTS.json"
     result = json.loads(path.read_bytes())
     result["product_revision"] = pin
+    if ordered_storage or grouped_storage:
+        result["ordered_redb_patch_sha256"] = current["original"]["sha"](work / "ordered-redb.patch")
+        log = (candidate / "process-cuts.log").read_text()
+        observations = re.findall(r"\bORDERED_CUT ([a-z-]+) (old|new)\b", log)
+        cuts = dict(observations)
+        if not (
+            len(observations) == len(cuts) == 4
+            and cuts.get("before-order") == cuts.get("after-order") == "old"
+            and cuts.get("before-full") in ("old", "new")
+            and cuts.get("after-full") == "new"
+        ):
+            raise ValueError("incomplete ordered commit cut inventory")
+        result["original_redb_process_cuts"] = cuts
+    if group_sources:
+        result["media_group_sources"] = group_sources
+        tests = (candidate / "media-group-tests.log").read_text()
+        if (
+            "6 passed; 0 failed;" not in tests
+            or "two_files_survive_a_process_exit_after_one_shared_media_drain" not in tests
+        ):
+            raise ValueError("missing group synchronization and two-file process-exit tests")
+        result["media_group_tests"] = {
+            "passed": 6,
+            "log_sha256": current["original"]["sha"](candidate / "media-group-tests.log"),
+        }
     path.write_text(json.dumps(result, indent=2) + "\n")
 
 
@@ -88,5 +187,16 @@ if __name__ == "__main__":
     for name in ("work", "released_workload", "cache"):
         p.add_argument(name, type=Path)
     p.add_argument("--revision", help="test a later product commit against the same released workload")
+    p.add_argument("--ordered-storage", action="store_true", help="test the Apple ordering experiment")
+    p.add_argument(
+        "--grouped-storage", action="store_true", help="test explicitly selected same-device drains"
+    )
     a = p.parse_args()
-    qualify(a.work.resolve(), a.released_workload.resolve(), a.cache.resolve(), a.revision)
+    qualify(
+        a.work.resolve(),
+        a.released_workload.resolve(),
+        a.cache.resolve(),
+        a.revision,
+        ordered_storage=a.ordered_storage,
+        grouped_storage=a.grouped_storage,
+    )

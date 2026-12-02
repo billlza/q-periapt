@@ -1,0 +1,128 @@
+{
+  "ordered": {
+    "storage_adapter_sha256": "d3becc227dc071d371e1b7bb7a14de8d2bb6a674b30103c63dbf88542fc0d6f7",
+    "product_revision": "a48e3240c82e1b21ae738bbf35e5c591c3fbdde4",
+    "observers": {
+      "Cargo.toml": "d33672527c2d0e50dfd578723442bfb7cce734595adbe9333a802a3909a5ecc1",
+      "Cargo.lock": "6f447eeb2449fd3cfceb896e250546e2f7c684489856c9e52659e429b7f151bf",
+      "tests/journal_lifecycle.rs": "ace759e8f2b7dc11be3e652762a22bd30e1fad3f40400dbad6f3465510b90264",
+      "tests/concurrent_service.rs": "4174f4c50c6f20b38c0a1ce36d8de07af9c44be9aa46c4b21204a6f0032d3194",
+      "tests/shared_service.rs": "14f7791870268ad1c12128920db5c00ea54dd1f2388cd1711ccf8f3b28e0a59c",
+      "tests/shared_queue.rs": "0ad9c177998f5e8e8d9592163a71c6b92cb0f6fc4be33da5f6235ca337c7777f",
+      "tests/observer_peer.rs": "7f2b7c3d2b10b7ea30c87463c96eec10357b26f48c33be5c1d4b239aee451cfe",
+      "tests/observer_io.rs": "b8f6c8cdfafbe0c3f46fbfc254775305e6c8c9c9a478481896bf481c04fa40c2"
+    },
+    "compiled_storage": {
+      "crates/q-periapt-host-store/src/filesystem.rs": "d3becc227dc071d371e1b7bb7a14de8d2bb6a674b30103c63dbf88542fc0d6f7",
+      "crates/q-periapt-host-store/src/filesystem/io_counts.rs": "1ccc0ad3a29af66da68b1d00a5ff7480a5a37c102fd2b74f21651cace5b5b743"
+    },
+    "binaries": {
+      "qualification": {
+        "control": {
+          "concurrent_service": "f2af35fee720c3c698ef3fce146fc2ab0e11ca29aec4768f0030a16ef46e2fcf",
+          "journal_lifecycle": "d55ffe3eaa27ccdbd7f404852a3cccbd66435bef82102fb42e3b09bbad231df8"
+        },
+        "candidate": {
+          "journal_lifecycle": "ee4ee96c27b0aca5a211a6d98f42dd557d405c9a6ef0c72a4dc08e2404513d31",
+          "concurrent_service": "ca3319da773edb2ee8d15fb4bc0214162095939811fd02afe6694c8f76912400"
+        }
+      },
+      "shared": {
+        "control": {
+          "journal_lifecycle": "79174d653dcff83b9cf41ea551d896859efd7223351aa432be2f676c5e09a6c5",
+          "concurrent_service": "362f945d049b3489a1898de91c82d44b59ca5fb2f25f040cbc0d53d0d0e78760"
+        },
+        "candidate": {
+          "journal_lifecycle": "ee4ee96c27b0aca5a211a6d98f42dd557d405c9a6ef0c72a4dc08e2404513d31",
+          "concurrent_service": "8bad2e0e9a88bb46ae36c5766a36c2217d7d18fcdd9f43777cf8cf2c0c88df3a"
+        }
+      }
+    }
+  },
+  "grouped": {
+    "storage_adapter_sha256": "523d0deba7e4740bf3fc8a558f276bc6d0ee65c7226dba19906e9ea275f5a843",
+    "media_group_sources": {
+      "optimized.rs": "e71967a9e6ab29a02986924d5aa3e436fc88e6965977c855e58e6e4f54777a5f",
+      "media_group.rs": "a302579fe85442b5ecb8bd658247b7217b1649731333a71c539ba631508ba35c",
+      "filesystem.rs": "523d0deba7e4740bf3fc8a558f276bc6d0ee65c7226dba19906e9ea275f5a843",
+      "publication.rs": "58919b4f7ee419c64daf43376784445fd33a36917ff714241cf2526d30d11c02",
+      "attempt.rs": "7dd992cb3efc3337343a48ba4dc279e0d4e3af784f7db4a9868021d242ad85f8"
+    },
+    "product_revision": "a48e3240c82e1b21ae738bbf35e5c591c3fbdde4",
+    "observers": {
+      "Cargo.toml": "d33672527c2d0e50dfd578723442bfb7cce734595adbe9333a802a3909a5ecc1",
+      "Cargo.lock": "6f447eeb2449fd3cfceb896e250546e2f7c684489856c9e52659e429b7f151bf",
+      "tests/journal_lifecycle.rs": "ace759e8f2b7dc11be3e652762a22bd30e1fad3f40400dbad6f3465510b90264",
+      "tests/concurrent_service.rs": "4174f4c50c6f20b38c0a1ce36d8de07af9c44be9aa46c4b21204a6f0032d3194",
+      "tests/shared_service.rs": "14f7791870268ad1c12128920db5c00ea54dd1f2388cd1711ccf8f3b28e0a59c",
+      "tests/shared_queue.rs": "0ad9c177998f5e8e8d9592163a71c6b92cb0f6fc4be33da5f6235ca337c7777f",
+      "tests/observer_peer.rs": "7f2b7c3d2b10b7ea30c87463c96eec10357b26f48c33be5c1d4b239aee451cfe",
+      "tests/observer_io.rs": "b8f6c8cdfafbe0c3f46fbfc254775305e6c8c9c9a478481896bf481c04fa40c2"
+    },
+    "compiled_storage": {
+      "crates/q-periapt-host-store/src/filesystem.rs": "523d0deba7e4740bf3fc8a558f276bc6d0ee65c7226dba19906e9ea275f5a843",
+      "crates/q-periapt-host-store/src/filesystem/io_counts.rs": "15ffdffd7c220cec63209fc57eb299213371df353822ba252edd1f803ec3c192"
+    },
+    "binaries": {
+      "qualification": {
+        "control": {
+          "concurrent_service": "f2af35fee720c3c698ef3fce146fc2ab0e11ca29aec4768f0030a16ef46e2fcf",
+          "journal_lifecycle": "d55ffe3eaa27ccdbd7f404852a3cccbd66435bef82102fb42e3b09bbad231df8"
+        },
+        "candidate": {
+          "journal_lifecycle": "4c7cf6990165a46eb8490b50e6819bf970b9d89b5c27d052294e681743635d62",
+          "concurrent_service": "36d719d2d19ea0f3a5d53f1863b31fd2f241b01994f24740ac0a10061be6aed8"
+        }
+      },
+      "shared": {
+        "control": {
+          "journal_lifecycle": "79174d653dcff83b9cf41ea551d896859efd7223351aa432be2f676c5e09a6c5",
+          "concurrent_service": "362f945d049b3489a1898de91c82d44b59ca5fb2f25f040cbc0d53d0d0e78760"
+        },
+        "candidate": {
+          "journal_lifecycle": "4c7cf6990165a46eb8490b50e6819bf970b9d89b5c27d052294e681743635d62",
+          "concurrent_service": "67593fa4a4e282d5061e9df8785b7d5ddc0ca4bc5f55d404884a8e4e63549121"
+        }
+      }
+    }
+  },
+  "merged": {
+    "product_revision": "a48e3240c82e1b21ae738bbf35e5c591c3fbdde4",
+    "observers": {
+      "Cargo.toml": "e9ca074f8496a6ad7c9acb7423b1efb5f7aa9f882570df32b435b62a1256c18d",
+      "Cargo.lock": "18f5b236b2cbac19ae851a575189c2f602318c5846b7d618b896424e749971c7",
+      "tests/journal_lifecycle.rs": "ace759e8f2b7dc11be3e652762a22bd30e1fad3f40400dbad6f3465510b90264",
+      "tests/concurrent_service.rs": "79fc0eb905aabb069cd8a6ceaac53bee5ef1ae8d1629cab62e1363cf60ac5e3d",
+      "tests/shared_service.rs": "8a6f02e8628ac097cb4da9700ca4f1e5c79c3befd0b7711e62e2a1f192ea6804",
+      "tests/shared_queue.rs": "0ad9c177998f5e8e8d9592163a71c6b92cb0f6fc4be33da5f6235ca337c7777f",
+      "tests/observer_peer.rs": "7f2b7c3d2b10b7ea30c87463c96eec10357b26f48c33be5c1d4b239aee451cfe",
+      "tests/observer_io.rs": "b8f6c8cdfafbe0c3f46fbfc254775305e6c8c9c9a478481896bf481c04fa40c2"
+    },
+    "compiled_storage": {
+      "crates/q-periapt-host-store/src/filesystem.rs": "3c9fc73ffefe623c6e82ab9097264ef3b0915dcab849895a9b66557fb6d6ebed",
+      "crates/q-periapt-host-store/src/filesystem/io_counts.rs": "60197048a1b0c07ca75a0ea039d090ec4981c7abd66294b1d7153f2ddebded64"
+    },
+    "binaries": {
+      "qualification": {
+        "control": {
+          "concurrent_service": "f2af35fee720c3c698ef3fce146fc2ab0e11ca29aec4768f0030a16ef46e2fcf",
+          "journal_lifecycle": "d55ffe3eaa27ccdbd7f404852a3cccbd66435bef82102fb42e3b09bbad231df8"
+        },
+        "candidate": {
+          "journal_lifecycle": "4661ef0864576e4db750b1f80d9301ad5d813aa33ff00fb9b4756dcfe8c83bbc",
+          "concurrent_service": "8538ff8f72a63e3117b682974ad4d3ac34dd7977e07889b14f79a1718138893a"
+        }
+      },
+      "shared": {
+        "control": {
+          "journal_lifecycle": "79174d653dcff83b9cf41ea551d896859efd7223351aa432be2f676c5e09a6c5",
+          "concurrent_service": "362f945d049b3489a1898de91c82d44b59ca5fb2f25f040cbc0d53d0d0e78760"
+        },
+        "candidate": {
+          "journal_lifecycle": "4661ef0864576e4db750b1f80d9301ad5d813aa33ff00fb9b4756dcfe8c83bbc",
+          "concurrent_service": "8563d6d66a65d1c68b3bf9c0e4343ff5a7a1e58f56fedb40b0719eeca8949058"
+        }
+      }
+    }
+  }
+}

@@ -43,7 +43,7 @@ def snapshot(work, revision):
     return dest
 
 
-def build(control, assets, work, cache, revision):
+def build(control, assets, work, cache, revision, *, ordered_storage=False, grouped_storage=False):
     source = original["original"]["verify_control"](control, assets)
     work.mkdir(mode=0o700)
     product = snapshot(work, revision)
@@ -117,6 +117,14 @@ def build(control, assets, work, cache, revision):
         lines.extend(["\n[[test]]\n", f'name="{name}"\n', f'path="tests/{name}.rs"\n'])
     manifest.write_text("".join(lines))
     shutil.copyfile(HERE / "dependencies/observer.lock", observer / "Cargo.lock")
+    if ordered_storage or grouped_storage:
+        ordered = runpy.run_path(str(HERE / "ordered.py"))
+        ordered["prepare"](work, manifest, observer / "Cargo.lock", original["patch"])
+        ordered["instrument"](host, [concurrent, observer / "tests/shared_service.rs"], edit)
+    group_sources = None
+    if grouped_storage:
+        group = runpy.run_path(str(HERE / "grouped.py"))
+        group_sources = group["install"](work, host, edit, measured=True)
     names = ("journal_lifecycle", "concurrent_service", "shared_service")
     argv = [
         "cargo",
@@ -164,6 +172,11 @@ def build(control, assets, work, cache, revision):
             "binaries": ids,
             "rustc": subprocess.check_output(["rustc", "+1.98.1", "-V"], text=True).strip(),
         }
+        if ordered_storage or grouped_storage:
+            ident["ordered_redb_patch_sha256"] = original["sha"](work / "ordered-redb.patch")
+            ident["storage_adapter_sha256"] = original["sha"](host / "filesystem.rs")
+        if group_sources:
+            ident["media_group_sources"] = group_sources
         (out / "identity.json").write_text(json.dumps(ident, indent=2) + "\n")
 
 
@@ -171,6 +184,17 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for key in ("control", "assets", "work", "cache"):
         p.add_argument(key, type=Path)
+    p.add_argument("--revision", help="full product revision to measure")
+    p.add_argument("--ordered-storage", action="store_true", help="enable the internal Apple SSD experiment")
+    p.add_argument("--grouped-storage", action="store_true", help="combine same-device full media drains")
     args = p.parse_args()
     revision = json.loads((HERE / "dependencies/source.json").read_bytes())["revision"]
-    build(args.control.resolve(), args.assets.resolve(), args.work.resolve(), args.cache.resolve(), revision)
+    build(
+        args.control.resolve(),
+        args.assets.resolve(),
+        args.work.resolve(),
+        args.cache.resolve(),
+        args.revision or revision,
+        ordered_storage=args.ordered_storage,
+        grouped_storage=args.grouped_storage,
+    )

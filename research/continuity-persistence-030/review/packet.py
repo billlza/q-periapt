@@ -122,6 +122,23 @@ def packet(output, rust, android, android_record, npm, qualification, study_ref=
                     "established-results",
                 )
             ]
+            for family in ("latency", "retry-readiness", "reference-comparison"):
+                papers += (
+                    git("ls-tree", "-r", "--name-only", PAPER, f"paper/continuity/artifacts/{family}")
+                    .decode()
+                    .splitlines()
+                )
+            papers += [
+                "paper/continuity/" + name
+                for name in (
+                    "continuity.pdf",
+                    "latency.tex",
+                    "latency-table.tex",
+                    "delivery-latency-table.tex",
+                    "retry-readiness-table.tex",
+                    "reference-schedule-table.tex",
+                )
+            ]
             for commit, paths in ((heads["study"], study_files), (PAPER, papers)):
                 archive = git("archive", "--format=tar", commit, "--", *paths)
                 with tarfile.open(fileobj=io.BytesIO(archive)) as items:
@@ -135,6 +152,15 @@ are `{heads["maintenance"]}` (0.2.1) and `{heads["study"]}` (0.3.0 study).
 The included browser package uses its own 0.3.0-alpha.1 npm coordinate. The
 standalone scope and human response form are in
 `snapshot/research/continuity-persistence-030/review/README.md`.
+
+For the current performance and recovery experiment, start with
+`snapshot/research/continuity-persistence-030/service/COALESCING.md`.
+Its nine paired comparisons use the released 0.2.0 service. The two Apple
+storage treatments are experimental. The historical qualification at the
+packet root describes the earlier release checks. The current test and
+recovery record is `service/evidence/coalescing-validation.json` under the
+same study directory. The reconciliation of the paper's timing boundaries,
+trace counts and exposure denominators is in `review/MANUSCRIPT_AUDIT.md`.
 
 For a public evidence replay, extract the packet into an empty directory.
 Check every member before running the enclosed code. Use Python 3.12 or later from

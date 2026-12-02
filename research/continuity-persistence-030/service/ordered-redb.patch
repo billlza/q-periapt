@@ -1,0 +1,103 @@
+--- a/src/db.rs
++++ b/src/db.rs
+@@ -85,6 +85,12 @@
+
+     /// Syncs all buffered data with the persistent storage.
+     fn sync_data(&self) -> core::result::Result<(), BackendError>;
++
++    /// Orders completed writes before the next write to the primary selector.
++    /// A separate durable sync is required before the transaction can return.
++    fn order_before_primary(&self) -> core::result::Result<(), BackendError> {
++        self.sync_data()
++    }
+
+     /// Writes the specified array to the storage.
+     fn write(&self, offset: u64, data: &[u8]) -> core::result::Result<(), BackendError>;
+--- a/src/tree_store/page_store/cached_file.rs
++++ b/src/tree_store/page_store/cached_file.rs
+@@ -303,6 +303,15 @@
+     fn set_len(&self, len: u64) -> Result<()> {
+         let _gate = self.enter()?;
+         let result = self.file.set_len(len);
++        if result.is_err() {
++            self.io_failed.store(true, Ordering::Release);
++        }
++        result.map_err(StorageError::from)
++    }
++
++    fn order_before_primary(&self) -> Result<()> {
++        let _gate = self.enter()?;
++        let result = self.file.order_before_primary();
+         if result.is_err() {
+             self.io_failed.store(true, Ordering::Release);
+         }
+@@ -721,6 +730,11 @@
+         Ok(())
+     }
+
++    pub(super) fn order_before_primary(&self) -> Result {
++        self.flush_write_buffer()?;
++        self.file.order_before_primary()
++    }
++
+     pub(super) fn flush(&self) -> Result {
+         self.flush_write_buffer()?;
+
+--- a/src/tree_store/page_store/page_manager.rs
++++ b/src/tree_store/page_store/page_manager.rs
+@@ -1847,7 +1847,13 @@
+
+         // Use 2-phase commit, if checksums are disabled
+         if two_phase {
+-            self.storage.flush()?;
++            if self.concurrency_mode.is_multi_process_writable() || !header.two_phase_commit {
++                self.storage.flush()?;
++            } else {
++                // With a previous two-phase primary, recovery trusts the selector.
++                // Its next value must not reach media ahead of the complete slot.
++                self.storage.order_before_primary()?;
++            }
+         }
+
+         // Make our new commit the primary, and record whether it was a 2-phase commit.
+--- a/src/tree_store/page_store/file_backend/optimized.rs
++++ b/src/tree_store/page_store/file_backend/optimized.rs
+@@ -64,6 +64,17 @@
+ }
+
+ impl FileBackend {
++    #[cfg(target_os = "macos")]
++    fn apple_sync(&self, operation: libc::c_int) -> Result<(), BackendError> {
++        use std::os::fd::AsRawFd;
++        // Both selected fcntl commands take a live file descriptor and no argument.
++        let result = unsafe { libc::fcntl(self.file.as_raw_fd(), operation) };
++        if result == -1 {
++            return Err(io::Error::last_os_error().into());
++        }
++        Ok(())
++    }
++
+     /// Creates a new backend which stores data to the given file.
+     pub fn new(file: File) -> Self {
+         Self::from_file(file)
+@@ -331,9 +342,20 @@
+         Ok(())
+     }
+
++    #[cfg(target_os = "macos")]
++    fn sync_data(&self) -> Result<(), BackendError> {
++        self.apple_sync(libc::F_FULLFSYNC)
++    }
++
++    #[cfg(not(target_os = "macos"))]
+     fn sync_data(&self) -> Result<(), BackendError> {
+         self.file.sync_data()?;
+         Ok(())
++    }
++
++    #[cfg(target_os = "macos")]
++    fn order_before_primary(&self) -> Result<(), BackendError> {
++        self.apple_sync(libc::F_BARRIERFSYNC)
+     }
+
+     #[cfg(unix)]

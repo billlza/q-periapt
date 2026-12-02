@@ -57,12 +57,14 @@ def build(assets, work, cache):
     (work / "binaries.json").write_text(json.dumps(pins, indent=2) + "\n")
 
 
-def run(work, out, *, request_memo=True):
+def run(work, out, *, request_memo=True, media_volume=None, additional_cases=()):
     out.mkdir(mode=0o700)
     pins = json.loads((work / "binaries.json").read_bytes())
     if any(old["sha"](work / v / "consumer") != h for v, h in pins.items()):
         raise ValueError("unbound mixed-version owner")
     env = {k: v for k, v in os.environ.items() if not k.startswith(("QPC_", "QPERIAPT_"))}
+    if media_volume is not None:
+        env["QPC_VERIFIED_MEDIA_VOLUME"] = str(media_volume)
     results = {}
     for writer, reader, peer in (
         ("release", "candidate", "release"),
@@ -101,6 +103,7 @@ def run(work, out, *, request_memo=True):
         if line.endswith(": test")
     ]
     selected = list(TESTS)
+    selected.extend(additional_cases)
     if not request_memo:
         selected[0] = "installed_roster_expiry_blocks_cached_context_but_retained_renewal_recovers_messages"
     controls = [next(t for t in cases if t.endswith("::" + short)) for short in selected]

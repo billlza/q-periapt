@@ -1,0 +1,215 @@
+{
+  "merged": {
+    "profiles": {
+      "local": {
+        "application_offer_ms": {
+          "control": 161.664313,
+          "candidate": 152.405521,
+          "ratio": 0.9427282878442071,
+          "blocks_meeting_target": 0,
+          "passed": false
+        },
+        "existing_id_ms": {
+          "control": 159.3816875,
+          "candidate": 158.683125,
+          "ratio": 0.9956170466572578,
+          "blocks_meeting_target": 0,
+          "passed": false
+        },
+        "four_pair_confirmations_per_s": {
+          "control": 13.062020650832492,
+          "candidate": 12.654675499311601,
+          "ratio": 0.9688145377801918,
+          "blocks_meeting_target": 0,
+          "passed": false
+        },
+        "shared_owner_confirmations_per_s": {
+          "control": 5.976690045378086,
+          "candidate": 6.125118822986479,
+          "ratio": 1.024834611880731,
+          "blocks_meeting_target": 0,
+          "passed": false
+        }
+      },
+      "witness": {
+        "application_offer_ms": {
+          "control": 285.253521,
+          "candidate": 259.7779375,
+          "ratio": 0.9106914319210104,
+          "blocks_meeting_target": 0,
+          "passed": false
+        },
+        "existing_id_ms": {
+          "control": 281.2295,
+          "candidate": 256.823167,
+          "ratio": 0.9132156014927312,
+          "blocks_meeting_target": 0,
+          "passed": false
+        },
+        "four_pair_confirmations_per_s": {
+          "control": 5.576742404673548,
+          "candidate": 5.987034888806675,
+          "ratio": 1.073572070280543,
+          "blocks_meeting_target": 0,
+          "passed": false
+        },
+        "shared_owner_confirmations_per_s": {
+          "control": 3.183084646113149,
+          "candidate": 3.5088170322946355,
+          "ratio": 1.102332304162642,
+          "blocks_meeting_target": 0,
+          "passed": false
+        }
+      }
+    },
+    "cohorts": 128,
+    "original_effect_records": 6176,
+    "application_latency_passed_in_both_profiles": false,
+    "four_pair_throughput_passed_in_both_profiles": false,
+    "both_application_targets_passed_in_both_profiles": false,
+    "existing_id_latency_passed_in_both_profiles": false,
+    "shared_owner_throughput_passed_in_both_profiles": false
+  },
+  "ordered": {
+    "profiles": {
+      "local": {
+        "application_offer_ms": {
+          "control": 158.8367295,
+          "candidate": 107.4716045,
+          "ratio": 0.676616830617883,
+          "blocks_meeting_target": 3,
+          "passed": false
+        },
+        "existing_id_ms": {
+          "control": 160.375625,
+          "candidate": 112.755104,
+          "ratio": 0.7030688360528602,
+          "blocks_meeting_target": 4,
+          "passed": false
+        },
+        "four_pair_confirmations_per_s": {
+          "control": 13.160549362464646,
+          "candidate": 17.046304776818946,
+          "ratio": 1.2952578427642927,
+          "blocks_meeting_target": 0,
+          "passed": false
+        },
+        "shared_owner_confirmations_per_s": {
+          "control": 5.576759950829533,
+          "candidate": 8.436524110428742,
+          "ratio": 1.512800297092548,
+          "blocks_meeting_target": 0,
+          "passed": false
+        }
+      },
+      "witness": {
+        "application_offer_ms": {
+          "control": 285.6794165,
+          "candidate": 181.4155,
+          "ratio": 0.6350317507036773,
+          "blocks_meeting_target": 8,
+          "passed": true
+        },
+        "existing_id_ms": {
+          "control": 273.4235625,
+          "candidate": 175.2749795,
+          "ratio": 0.6410383139529169,
+          "blocks_meeting_target": 8,
+          "passed": true
+        },
+        "four_pair_confirmations_per_s": {
+          "control": 5.393200025957489,
+          "candidate": 8.273798147817375,
+          "ratio": 1.5341166854549355,
+          "blocks_meeting_target": 0,
+          "passed": false
+        },
+        "shared_owner_confirmations_per_s": {
+          "control": 3.133837845210128,
+          "candidate": 4.901784320954205,
+          "ratio": 1.5641474010680771,
+          "blocks_meeting_target": 0,
+          "passed": false
+        }
+      }
+    },
+    "cohorts": 128,
+    "original_effect_records": 6176,
+    "application_latency_passed_in_both_profiles": false,
+    "four_pair_throughput_passed_in_both_profiles": false,
+    "both_application_targets_passed_in_both_profiles": false,
+    "existing_id_latency_passed_in_both_profiles": false,
+    "shared_owner_throughput_passed_in_both_profiles": false
+  },
+  "grouped": {
+    "profiles": {
+      "local": {
+        "application_offer_ms": {
+          "control": 162.2621045,
+          "candidate": 110.5508125,
+          "ratio": 0.6813101114437968,
+          "blocks_meeting_target": 7,
+          "passed": true
+        },
+        "existing_id_ms": {
+          "control": 157.4508545,
+          "candidate": 105.286375,
+          "ratio": 0.6686935763819561,
+          "blocks_meeting_target": 7,
+          "passed": true
+        },
+        "four_pair_confirmations_per_s": {
+          "control": 13.032848906363036,
+          "candidate": 18.15442100940521,
+          "ratio": 1.3929741025802627,
+          "blocks_meeting_target": 0,
+          "passed": false
+        },
+        "shared_owner_confirmations_per_s": {
+          "control": 5.883428422879568,
+          "candidate": 9.026714915822556,
+          "ratio": 1.5342610238478174,
+          "blocks_meeting_target": 0,
+          "passed": false
+        }
+      },
+      "witness": {
+        "application_offer_ms": {
+          "control": 290.380938,
+          "candidate": 180.845479,
+          "ratio": 0.6227870198559659,
+          "blocks_meeting_target": 8,
+          "passed": true
+        },
+        "existing_id_ms": {
+          "control": 282.1956035,
+          "candidate": 179.5958125,
+          "ratio": 0.6364231415107783,
+          "blocks_meeting_target": 7,
+          "passed": true
+        },
+        "four_pair_confirmations_per_s": {
+          "control": 5.40722546307244,
+          "candidate": 8.476263783590872,
+          "ratio": 1.5675809787251913,
+          "blocks_meeting_target": 0,
+          "passed": false
+        },
+        "shared_owner_confirmations_per_s": {
+          "control": 3.255501767785148,
+          "candidate": 5.115816563651089,
+          "ratio": 1.571437194190679,
+          "blocks_meeting_target": 0,
+          "passed": false
+        }
+      }
+    },
+    "cohorts": 128,
+    "original_effect_records": 6176,
+    "application_latency_passed_in_both_profiles": true,
+    "four_pair_throughput_passed_in_both_profiles": false,
+    "both_application_targets_passed_in_both_profiles": false,
+    "existing_id_latency_passed_in_both_profiles": true,
+    "shared_owner_throughput_passed_in_both_profiles": false
+  }
+}

@@ -47,6 +47,56 @@ count and application store. [Registered designs](designs.json)
 
 ## Attribution and application sensitivity
 
+### Coalescing experiment
+
+Two new treatments run against independently repeated instances of the same
+0.2.0 control. Each has eight alternating pairs per profile for serial/C4,
+application offer and shared-owner service. The implementation at `a48e3240`
+combines the final post-commit head and session-authority check, admits an
+incoming frame once on the exclusive journal, and syncs retirement of the
+empty Unix staging directory at its parent. The commitments before message
+encryption, plaintext release, application consumption and ACK remain distinct.
+In one ordinary delivery five original Witness advances must still be present.
+The candidate removes five duplicated queries, predicting 17 signed exchanges
+between the serial observation boundaries and 523 per concurrent lane including
+the original rekey. The release expectations remain 22 and 643.
+An earlier application-offer pilot at `683a207a` identified the request count.
+The final revision preserves historical queries on an original owner when its
+operational policy closes during commit. All acceptance blocks use the final revision.
+
+The second treatment uses this same engine with a patch to the digest-pinned
+redb 5.0.0. On the registered internal Apple SSD an explicit ordering barrier
+precedes the primary-selector write inside an exclusive two-phase transaction
+whose previous primary also used two phases. A full media sync follows the
+selector before commit can succeed. File growth, first conversion, other
+transactions and the original intent/Advance/apply boundaries retain their
+durable syncs. Its instrumentation counts ordering barriers separately. The
+storage patch is an experimental dependency. Its power-loss argument depends
+on the named device honoring its ordering and durable completion contracts.
+
+Both treatments keep the frozen application payloads, TLS, rekey, effect
+publication, confirmation timer, reopen/readback and acceptance criteria.
+Every paired window and failed control is retained. The two treatments each
+use their own released arm for inference. Storage changes alone cannot be
+isolated by comparing observations from different paired experiments.
+[Apple's storage synchronization semantics](https://developer.apple.com/videos/play/wwdc2019/419/?time=1170)
+
+A third treatment was registered after the ordered application-offer comparison
+and before collecting any grouped windows. It uses the same eight-block
+designs and repeats the released arm. The APFS container must have one internal
+Apple physical store. The process pins the selected volume and checks each
+participating descriptor's device. A contended caller first completes its
+own `fsync`. A leader snapshots those completed pushes and issues one
+`F_FULLFSYNC`. Every member observes that call's result. An arrival after
+the snapshot requires a later full sync. At 16 enrolled waiters another
+caller issues its own full sync. There is no timer to fill a batch.
+The control lease is ordered before the publication record. That record's
+completed full sync covers both files before application data can be written.
+The payload retains its full sync before the no-replace rename. The additional
+counters report requests, completed pushes and actual full-sync invocations.
+The macOS SDK's `fcntl(2)` documents the same-device durability guarantee for
+previously fsynced data. [Apple's specification](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/man/man2/fcntl.2)
+
 After the primary experiment and before collecting any one-lane runs, we added
 a serial comparison timed from the application offer. It uses the exact
 concurrent executable with one lane and eight counterbalanced pairs per

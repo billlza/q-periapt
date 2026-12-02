@@ -124,5 +124,80 @@
       4
     ],
     "application_store": "mailbox"
+  },
+  "merged-primary": {
+    "mode": "qualification",
+    "blocks": 8,
+    "lanes": [
+      0,
+      4
+    ],
+    "application_store": "files"
+  },
+  "merged-offered": {
+    "mode": "qualification",
+    "blocks": 8,
+    "lanes": [
+      1
+    ],
+    "application_store": "files"
+  },
+  "merged-shared": {
+    "mode": "shared",
+    "blocks": 8,
+    "lanes": [
+      1
+    ],
+    "application_store": "files"
+  },
+  "ordered-primary": {
+    "mode": "qualification",
+    "blocks": 8,
+    "lanes": [
+      0,
+      4
+    ],
+    "application_store": "files"
+  },
+  "ordered-offered": {
+    "mode": "qualification",
+    "blocks": 8,
+    "lanes": [
+      1
+    ],
+    "application_store": "files"
+  },
+  "ordered-shared": {
+    "mode": "shared",
+    "blocks": 8,
+    "lanes": [
+      1
+    ],
+    "application_store": "files"
+  },
+  "grouped-primary": {
+    "mode": "qualification",
+    "blocks": 8,
+    "lanes": [
+      0,
+      4
+    ],
+    "application_store": "files"
+  },
+  "grouped-offered": {
+    "mode": "qualification",
+    "blocks": 8,
+    "lanes": [
+      1
+    ],
+    "application_store": "files"
+  },
+  "grouped-shared": {
+    "mode": "shared",
+    "blocks": 8,
+    "lanes": [
+      1
+    ],
+    "application_store": "files"
   }
 }

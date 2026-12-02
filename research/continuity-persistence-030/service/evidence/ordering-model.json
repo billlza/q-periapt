@@ -1,0 +1,79 @@
+{
+  "model": "exclusive previous two-phase primary; ordered writes; durable return",
+  "slot_observations": 10,
+  "invalid_slots": 0,
+  "invalid_without_ordering": 7,
+  "invalid_without_final_durability": 8,
+  "local": [
+    [
+      0,
+      0,
+      0,
+      0,
+      "prior"
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      "prior-with-exact-intent"
+    ],
+    [
+      1,
+      0,
+      1,
+      0,
+      "exact-target"
+    ],
+    [
+      1,
+      0,
+      1,
+      1,
+      "exact-target"
+    ]
+  ],
+  "required_witness": [
+    [
+      0,
+      0,
+      0,
+      0,
+      "prior"
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      "prior-with-exact-intent"
+    ],
+    [
+      1,
+      1,
+      0,
+      0,
+      "prior-with-exact-intent"
+    ],
+    [
+      1,
+      1,
+      1,
+      0,
+      "exact-target"
+    ],
+    [
+      1,
+      1,
+      1,
+      1,
+      "exact-target"
+    ]
+  ],
+  "media_round": {
+    "two_file_interleavings": 90,
+    "invalid_members_with_early_enrolment": 120,
+    "invalid_members_if_late_joins_share_the_inflight_result": 30
+  }
+}

@@ -28,7 +28,15 @@ def measure(design, assets, work, control):
     for arm in arms:
         if arm == "candidate" and revision:
             latest = runpy.run_path(str(HERE / "current.py"))
-            latest["build"](control, assets, work / "current", work / "cargo", revision)
+            latest["build"](
+                control,
+                assets,
+                work / "current",
+                work / "cargo",
+                revision,
+                ordered_storage=design.startswith("ordered-"),
+                grouped_storage=design.startswith("grouped-"),
+            )
             builds.mkdir(exist_ok=True)
             shutil.copytree(work / "current" / observer / "qual-candidate", builds / "qual-candidate")
         else:
