@@ -1,4 +1,4 @@
-name: Observe installed Windows directory acceptance
+name: Compare supported and runner workspace volumes
 on:
   push:
     branches: [diagnostic/windows-cleanup-021]
@@ -6,115 +6,70 @@ permissions:
   contents: read
   actions: read
 jobs:
-  native:
+  compare:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - os: windows-2022
-            profile: debug
-          - os: windows-2025
-            profile: release
+        os: [windows-2022, windows-2025]
     runs-on: ${{ matrix.os }}
-    # Each job executes one complete profile, including the six real-expiry
-    # registration routes. Public readback requires both profiles from the same
-    # producer input. Individual command and protocol deadlines stay unchanged.
-    timeout-minutes: 45
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          ref: a275292fa77ab7bbf2d555d8ab0c3764d90026e2
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-          path: target/diagnostic-source
-          sparse-checkout: .github/diagnostics
-      - name: Add observation labels to the copied publication probe only
-        shell: pwsh
-        run: |
-          $ErrorActionPreference = 'Stop'
-          Copy-Item target/diagnostic-source/.github/diagnostics/observe_private_directory.py target/observe_private_directory.py
-          python target/observe_private_directory.py --prepare
-          if ($LASTEXITCODE -ne 0) { throw 'observational setup failed' }
-      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
-        with:
-          toolchain: 1.98.1
-          components: clippy
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
-        id: native_python
-        with:
-          python-version: "3.14.7"
-          check-latest: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: windows-installed-input
           run-id: 46827827928
           github-token: ${{ github.token }}
           path: target/windows-installed-input
-      - name: Verify the selected input receipt 
-        shell: pwsh
+      - name: Read the original C caller and the matching observational copy
+        shell: python
         run: |
-          if ((Get-FileHash -Algorithm SHA256 target/windows-installed-input/INPUT.json).Hash.ToLower() -cne 'eb8183c65a54d71a9c834bf3503d67fc02f5bf1edf2c305fbfce7572354cdb88') { throw 'installed input differs' }
-      - name: Check native public C reader import and contracts
-        shell: bash
-        env:
-          WINDOWS_PYTHON: ${{ steps.native_python.outputs.python-path }}
-        run: |
-          QPERIAPT_PYTHON="$(cygpath -u "$WINDOWS_PYTHON")"
-          export QPERIAPT_PYTHON
-          sh artifact/python-run.sh -m unittest discover -s artifact -p 'test_continuity_windows_*.py'
-      - name: Select native MSVC environment and owned private test root
+          from pathlib import Path
+          import hashlib,io,json,runpy,zipfile
+          d=Path('target/windows-installed-input')
+          raw=(d/'INPUT.json').read_bytes()
+          assert hashlib.sha256(raw).hexdigest()=='eb8183c65a54d71a9c834bf3503d67fc02f5bf1edf2c305fbfce7572354cdb88'
+          receipt=json.loads(raw)
+          data=(d/'consumer.zip').read_bytes()
+          assert hashlib.sha256(data).hexdigest()==receipt['zip_sha256']
+          with zipfile.ZipFile(io.BytesIO(data)) as z:
+              for mode in ('original','observed'):
+                  p=Path('target')/mode;p.mkdir()
+                  for name in ('private_files_windows.h','windows_publication_probe.c','consumer_entry.h'):
+                      content=z.read(name);assert hashlib.sha256(content).hexdigest()==receipt['files'][name]
+                      (p/name).write_bytes(content)
+          runpy.run_path('.github/diagnostics/observe_private_directory.py')['observe'](Path('target/observed/private_files_windows.h'))
+      - name: Compare the actual file systems, descriptors and publication outcomes
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
-          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-          $installation = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
-          if ($LASTEXITCODE -ne 0 -or -not $installation) { throw 'MSVC installation unavailable' }
-          $vcvars = Join-Path $installation 'VC/Auxiliary/Build/vcvars64.bat'
-          $lines = & $env:ComSpec /d /s /c "`"$vcvars`" >nul && set"
-          if ($LASTEXITCODE -ne 0) { throw 'MSVC environment failed' }
-          $selected = @('PATH', 'INCLUDE', 'LIB', 'LIBPATH', 'VCToolsInstallDir', 'WindowsSdkDir', 'WindowsSDKVersion', 'VCINSTALLDIR', 'VSINSTALLDIR', 'VSCMD_ARG_HOST_ARCH', 'VSCMD_ARG_TGT_ARCH')
-          foreach ($line in $lines) {
-            if ($line -match '^([^=]+)=(.*)$' -and $Matches[1] -in $selected) { "$($Matches[1])=$($Matches[2])" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append }
+          $first = & ./.github/diagnostics/windows-private-test-root.ps1 -Label installed-c
+          $second = Join-Path $env:RUNNER_TEMP 'installed-c-private'
+          if (Test-Path -LiteralPath $second) { throw 'Old comparison directory already exists.' }
+          $acl = [IO.FileSystemAclExtensions]::GetAccessControl([IO.DirectoryInfo]::new($first))
+          [IO.FileSystemAclExtensions]::Create([IO.DirectoryInfo]::new($second), $acl)
+          foreach ($mode in 'original','observed') {
+            clang -std=c11 -O2 -Wall -Wextra -Werror -Wpedantic "target/$mode/windows_publication_probe.c" -lntdll -ladvapi32 -o "target/$mode/probe.exe"
+            if ($LASTEXITCODE -ne 0) { throw "Compile failed for $mode." }
           }
-          $env:QPC_FIRST_USE_ROOT = Join-Path $env:RUNNER_TEMP 'installed-c-private'
-          New-Item -ItemType Directory -Path $env:QPC_FIRST_USE_ROOT | Out-Null
-          $privateRoot = @'
-          $ErrorActionPreference = 'Stop'
-          $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User
-          $acl = New-Object System.Security.AccessControl.DirectorySecurity
-          $acl.SetOwner($sid)
-          $acl.SetAccessRuleProtection($true, $false)
-          $inherit = [System.Security.AccessControl.InheritanceFlags]'ContainerInherit, ObjectInherit'
-          $allow = [System.Security.AccessControl.AccessControlType]::Allow
-          $none = [System.Security.AccessControl.PropagationFlags]::None
-          $acl.AddAccessRule((New-Object System.Security.AccessControl.FileSystemAccessRule($sid, 'FullControl', $inherit, $none, $allow)))
-          [System.IO.Directory]::SetAccessControl($env:QPC_FIRST_USE_ROOT, $acl)
-          '@
-          & "$env:SystemRoot/System32/WindowsPowerShell/v1.0/powershell.exe" -NoLogo -NoProfile -NonInteractive -Command $privateRoot
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-      - name: Execute installed C and Rust lifecycle
-        shell: bash
-        env:
-          WINDOWS_PYTHON: ${{ steps.native_python.outputs.python-path }}
-        run: |
-          # Git Bash prepends its Unix utilities, including an unrelated link.exe.
-          # Restore the selected native compiler directory ahead of those tools.
-          msvc_root="$(cygpath -u "$VCToolsInstallDir")"
-          msvc_bin="${msvc_root%/}/bin/Hostx64/x64"
-          test -x "$msvc_bin/link.exe"
-          PATH="$msvc_bin:$PATH"
-          export PATH
-          test "$(command -v link.exe)" = "$msvc_bin/link.exe"
-          QPERIAPT_PYTHON="$(cygpath -u "$WINDOWS_PYTHON")"
-          export QPERIAPT_PYTHON
-          sh artifact/python-run.sh artifact/continuity_windows_consume.py --input target/windows-installed-input/INPUT.json --output target/windows-installed-results --private-root "$RUNNER_TEMP/installed-c-private" --profile "${{ matrix.profile }}"
-      - name: Preserve public results and exact C library inputs
-        if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: diagnostic-installed-c-${{ matrix.os }}-${{ matrix.profile }}
-          path: target/windows-installed-results/
-          if-no-files-found: error
-
+          foreach ($label in 'profile','runner-temp') {
+            $path = if ($label -ceq 'profile') { $first } else { $second }
+            $disk = [IO.DriveInfo]::new([IO.Path]::GetPathRoot($path))
+            $installed = [IO.FileSystemAclExtensions]::GetAccessControl([IO.DirectoryInfo]::new($path))
+            $sections = [Security.AccessControl.AccessControlSections]'Owner, Access'
+            if ($installed.GetSecurityDescriptorSddlForm($sections) -cne $acl.GetSecurityDescriptorSddlForm($sections)) { throw 'Fixture identity or rules differ.' }
+            $expect = if ($disk.DriveFormat -ceq 'NTFS') { 0 } elseif ($disk.DriveFormat -ceq 'ReFS') { 65 } else { throw "Unexpected filesystem $($disk.DriveFormat)" }
+            foreach ($mode in 'original','observed') {
+              $exe = (Resolve-Path "target/$mode/probe.exe").Path
+              $proc = Start-Process -FilePath $exe -ArgumentList ('"' + $path + '"') -Wait -PassThru -NoNewWindow -RedirectStandardError "target/$mode-$label.stderr" -RedirectStandardOutput "target/$mode-$label.stdout"
+              Write-Host "VOLUME_COMPARISON path=$label filesystem=$($disk.DriveFormat) probe=$mode exit=$($proc.ExitCode) expected=$expect same_private_acl=true"
+              Get-Content "target/$mode-$label.stderr"
+              if ($proc.ExitCode -ne $expect -or @(Get-ChildItem -LiteralPath $path -Force).Count -ne 0) { throw 'Original completion or residual state differs.' }
+              $stdout = [IO.File]::ReadAllText((Resolve-Path "target/$mode-$label.stdout"))
+              if ($expect -eq 0 -and -not $stdout.Contains('WINDOWS_RENAME_EXPERIMENT_COMPLETE')) { throw 'Original success record absent.' }
+              if ($expect -eq 65 -and ($stdout.Length -ne 0 -or ($mode -ceq 'observed' -and -not (Select-String -Quiet -Path "target/$mode-$label.stderr" -Pattern 'gate=volume-type')))) { throw 'Unsupported filesystem was not refused at the claimed boundary.' }
+            }
+            [IO.Directory]::Delete($path, $false)
+          }
