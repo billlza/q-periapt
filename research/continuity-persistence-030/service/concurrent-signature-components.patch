@@ -1,0 +1,95 @@
+--- a/research/continuity-identity-candidate/src/crypto.rs
++++ b/research/continuity-identity-candidate/src/crypto.rs
+@@ -301,14 +301,40 @@
+         message: &[u8],
+         randomness: &ZeroizingBytes<ML_DSA_65_SIGN_RAND_LEN>,
+     ) -> Result<Vec<u8>, Error> {
+-        let pq_signature = self
+-            .pq
+-            .sign_ctx(message, SIGNATURE_CONTEXT, randomness)
+-            .map_err(|_| Error::Provider)?;
+-        let signature: Signature = self
+-            .classic
+-            .try_sign(message)
+-            .map_err(|_| Error::Provider)?;
++        let post_quantum = || {
++            self.pq
++                .sign_ctx(message, SIGNATURE_CONTEXT, randomness)
++                .map_err(|_| Error::Provider)
++        };
++        let classical = || -> Result<Signature, Error> {
++            self.classic.try_sign(message).map_err(|_| Error::Provider)
++        };
++        // Both original algorithms consume the same immutable message. Only ML-DSA uses
++        // the reserved coins. The caller waits for both before publishing any signature.
++        #[cfg(target_os = "linux")]
++        let (pq_signature, signature) = std::thread::scope(|scope| -> Result<_, Error> {
++            match std::thread::Builder::new().spawn_scoped(scope, classical) {
++                Ok(worker) => {
++                    let pq = post_quantum();
++                    let ec = worker.join().map_err(|_| Error::Provider)?;
++                    Ok((pq?, ec?))
++                }
++                Err(error)
++                    if matches!(
++                        error.kind(),
++                        std::io::ErrorKind::WouldBlock
++                            | std::io::ErrorKind::OutOfMemory
++                            | std::io::ErrorKind::PermissionDenied
++                            | std::io::ErrorKind::Unsupported
++                    ) =>
++                {
++                    Ok((post_quantum()?, classical()?))
++                }
++                Err(_) => Err(Error::Provider),
++            }
++        })?;
++        #[cfg(not(target_os = "linux"))]
++        let (pq_signature, signature) = (post_quantum()?, classical()?);
+         let canonical = signature.normalize_s();
+         let mut result = Vec::with_capacity(SIGNATURE_BYTES);
+         result.extend_from_slice(&pq_signature);
+@@ -546,3 +572,43 @@
+         assert!(PublicKey::decode(&malformed).is_err());
+     }
+ }
++
++#[cfg(all(test, target_os = "linux"))]
++mod component_signing_tests {
++    use super::*;
++
++    #[test]
++    fn original_reserved_coins_and_both_encodings_survive_concurrent_signing() {
++        let material = SigningSeed::generate()
++            .expect("keys")
++            .materialize()
++            .expect("signer");
++        for (purpose, body) in [
++            (Purpose::AnchorRequest, b"original request".as_slice()),
++            (Purpose::RekeyOffer, b"rekey offer".as_slice()),
++        ] {
++            let value = signed_message(purpose, body).expect("bound message");
++            for coin in [3_u8, 42, 170] {
++                let coins = ZeroizingBytes::from_bytes([coin; ML_DSA_65_SIGN_RAND_LEN]);
++                let pq = material
++                    .pq
++                    .sign_ctx(&value, SIGNATURE_CONTEXT, &coins)
++                    .expect("ML-DSA");
++                let classic: Signature = material.classic.try_sign(&value).expect("ECDSA");
++                let expected = [pq.as_slice(), &classic.normalize_s().to_bytes()].concat();
++                let actual = material
++                    .sign_message(&value, &coins)
++                    .expect("both signatures");
++                assert_eq!(actual, expected);
++                material
++                    .public
++                    .verify(purpose, body, &actual)
++                    .expect("purpose and both components");
++                assert!(material
++                    .public
++                    .verify(Purpose::Manifest, body, &actual)
++                    .is_err());
++            }
++        }
++    }
++}

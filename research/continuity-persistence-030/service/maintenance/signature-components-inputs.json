@@ -1,0 +1,27 @@
+{
+  "after": "fd66e34b38fc9ddadc4cbc2ec2d5be7e46b7e51785f6a6176261c7bf728e7df4",
+  "before": "382ef8dc13fc6575a5d24fa1da5a969042f14c224cdff7ad8e4e963deecba7ec",
+  "pairs": {
+    "020-components": [
+      "released",
+      "concurrent-components"
+    ],
+    "021-components": [
+      "maintenance",
+      "concurrent-components"
+    ],
+    "point-components": [
+      "ready-reads-point",
+      "concurrent-components"
+    ]
+  },
+  "patch": "6decfb8b5f44236bc4ec2b4581c266ed2981d9a0411f5a60c6d0c0c4c2873299",
+  "path": "research/continuity-identity-candidate/src/crypto.rs",
+  "previous_inputs": {
+    "020-point": "be148fb1399073ed5807ea46cab01995ec97e285223d333e638182e293f34d77",
+    "021-point": "c41a9b18066d666e6b9c14f53ba207f5e343ca8c184f10443ca7577d1128ceeb",
+    "reads-point": "5510271ca203223076f113726031209b46e0a650454393a6b36e4feb442d7cd0"
+  },
+  "previous_point_design": "faa1e7bf576bbd5ef2a99d5cd8cbae7ca8ce5d5daea8438482329fe601b07c38",
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838"
+}
