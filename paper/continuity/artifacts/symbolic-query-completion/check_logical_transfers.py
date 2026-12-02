@@ -60,6 +60,15 @@ def main():
     old = 'epoch_generation_secret_derivation_origin'
     new = old + '_with_phase_roots'
     assert complete.THEORY.by_name[old].formula == complete.THEORY.by_name[new].formula
+    original = json.loads((BASE / 'frozen/reference_result.json').read_text())
+    reusable = [query for query in complete.THEORY.queries if query.reusable]
+    assert len(reusable) == 24
+    assert all(original['final_results'][query.name]['status'] == 'verified' for query in reusable)
+    assert not complete.THEORY.by_name['initial_epoch_counter_is_zero'].reusable
+    assert not complete.THEORY.by_name[old].reusable
+    main_name = 'multi_epoch_fresh_reservations_recover_symbolic_message_secrecy'
+    assert original['final_results'][main_name]['status'] == 'verified'
+    assert original['final_results'][main_name]['steps'] == 508
     extensions = []
     for label in ('recovery', 'delayed-receipt'):
         trace = json.loads((BASE / 'traces' / (label + '.json')).read_text())
@@ -96,7 +105,8 @@ def main():
         assert selected.formula == complete.THEORY.by_name[record['target']].formula
     counter_files = ['initial_epoch_counter_origin.input.spthy',
                      'initial_epoch_counter_origin.proof.spthy',
-                     'initial-counter-origin-replay.proof.spthy']
+                     'initial-counter-origin-replay.proof.spthy',
+                     'origin-verification-20261202.proof.spthy']
     counter_contract = None
     counter_formula = None
     for name in counter_files:
@@ -114,7 +124,8 @@ def main():
             assert theory.queries[0].name == counter_contract.queries[0].name
             assert theory.queries[0].attributes == counter_contract.queries[0].attributes
             assert formula == counter_formula, 'Corrected counter proof changed the proposition'
-    for name in ['counter-unrestricted-replay.input.spthy', 'counter-unrestricted-replay.proof.spthy']:
+    for name in ['counter-unrestricted-replay.input.spthy', 'counter-unrestricted-replay.proof.spthy',
+                 'counter-verification-20261202.proof.spthy']:
         theory = complete.contract.theory((BASE / 'tamarin' / name).read_bytes())
         assert theory.prefix == complete.THEORY.prefix, name
         query = theory.by_name['initial_epoch_counter_is_zero']
@@ -123,6 +134,10 @@ def main():
     result = {
         'reference_sha256': complete.gt.SOURCE_SHA,
         'historical_origin_formula_identity': {'old': old, 'verified': new, 'exact_token_identity': True},
+        'all_reusable_premises_verified': True,
+        'reusable_premise_count': len(reusable),
+        'obsolete_counter_is_not_a_reusable_premise': True,
+        'main_secrecy_certificate_unchanged': {'name': main_name, 'verified_steps': 508},
         'strongest_exists_query': STRONG, 'existential_projections': projections,
         'witness_restriction_checks': extensions,
         'only_trace_restrictions_added_to_restricted_inputs': True,

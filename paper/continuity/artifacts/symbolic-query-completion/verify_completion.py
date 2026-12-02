@@ -27,6 +27,23 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def frozen_identity():
+    """Validate fixed inputs before executing them; never rebaseline evidence."""
+    identity_path = BASE / 'source_identity.json'
+    identity = json.loads(identity_path.read_text())
+    expected = identity['frozen_support']
+    actual = {path.name: sha(path) for path in (BASE / 'frozen').iterdir() if path.is_file()}
+    if set(actual) != set(expected):
+        raise ValueError('Frozen support-file inventory differs from source_identity.json')
+    for name, digest in expected.items():
+        if actual[name] != digest:
+            raise ValueError('Frozen support-file digest differs: ' + name)
+    if actual['reference.spthy'] != identity['member_sha256']:
+        raise ValueError('Frozen reference differs from the recorded archive member')
+    return {'manifest_sha256': sha(identity_path), 'frozen_files': len(actual),
+            'reference_sha256': actual['reference.spthy']}
+
+
 def formal_receipt(name, target, expected):
     receipt_path = BASE / 'tamarin' / (name + '.receipt.json')
     receipt = json.loads(receipt_path.read_text())
@@ -38,6 +55,7 @@ def formal_receipt(name, target, expected):
     stderr = BASE / 'tamarin' / (name + '.stderr')
     assert sha(stdout) == receipt['stdout_sha256'] and sha(stderr) == receipt['stderr_sha256']
     assert receipt['results'][target]['status'] == expected
+    assert receipt['results'][target]['mode'] == 'all-traces'
     text = stdout.read_text()
     assert re.search(r'^\s*' + re.escape(target) + r' \(all-traces\): '
                      + re.escape(expected) + r' \(\d+ steps\)', text, re.M)
@@ -47,6 +65,7 @@ def formal_receipt(name, target, expected):
 
 
 def main():
+    source_identity = frozen_identity()
     invoke('complete_ground_queries.py')
     ground = json.loads((BASE / 'ground_results.json').read_text())
     independent = []
@@ -74,6 +93,10 @@ def main():
     assert old_results[origin['already_verified']]['steps'] == 591
     direct_counter = formal_receipt('counter-unrestricted-replay', 'initial_epoch_counter_is_zero', 'falsified - found trace')
     corrected_counter = formal_receipt('initial-counter-origin-replay', 'initial_epoch_counter_origin', 'verified')
+    fresh_replays = [
+        formal_receipt('counter-verification-20261202', 'initial_epoch_counter_is_zero', 'falsified - found trace'),
+        formal_receipt('origin-verification-20261202', 'initial_epoch_counter_origin', 'verified'),
+    ]
     dispositions = []
     for query in ground['existential_queries']:
         dispositions.append({'name': query['name'], 'original_search_status': 'analysis incomplete',
@@ -107,11 +130,11 @@ def main():
                            'skeleton_expands_by_fresh_and_public_deduction_rules_preserving_query_events': True,
                            'original_unbounded_secrecy_certificate_is_unchanged': True},
         'tamarin_invoked_by_this_verifier': False,
+        'additional_no_search_replays': fresh_replays,
+        'frozen_input_identity': source_identity,
     }
     (BASE / 'completion_manifest.json').write_text(json.dumps(result, indent=2) + '\n')
-    identity = json.loads((BASE / 'source_identity.json').read_text())
-    identity['frozen_support'] = {p.name: sha(p) for p in (BASE / 'frozen').iterdir() if p.is_file()}
-    (BASE / 'source_identity.json').write_text(json.dumps(identity, indent=2) + '\n')
+    assert sha(BASE / 'source_identity.json') == source_identity['manifest_sha256']
     print(json.dumps(result['completion'], indent=2))
 
 

@@ -32,6 +32,10 @@ message-recovery failure each have cap `2^-128`. These are **conditional
 inputs**, not proven or measured security levels of the concrete primitives.
 All resource caps, including total decapsulation/decryption calls and
 application lengths, appear in each `profile_*.json`.
+The AEAD plaintext cap is 16,384 bytes; decryption ciphertexts may include
+the additional 16-byte authentication tag. The 4,096-byte associated-data
+cap covers the complete AEAD input, including its native header and domain
+encoding. In the pinned source that input is at most 1,166 bytes.
 
 Under those inputs the evaluated bounds are:
 
@@ -86,6 +90,10 @@ explicit and positive; it rejects zero-cap examples, missing chain/record
 headroom and a primitive query envelope that omits the reduction work.
 The headroom checks are necessary consistency checks. An admitted complete
 execution must still fit every declared cap, including its other work.
+For a custom profile, the initialization budget is checked separately:
+its largest nested query budget is `B+8`, even when `B` differs from the
+other compression budgets. The verification includes the exact admissible
+boundary and rejects a one-query excess.
 
 ## Files
 
@@ -104,6 +112,9 @@ execution must still fit every declared cap, including its other work.
 - `primary-sources.json`: source roles, locations and applicability.
 - `independent-review.md`, `independent-review.json`: separate internal proof
   review and its exact scope; this is not external peer review.
+- `verification-20261202.md`, `verification-20261202.json`: recovered-source
+  proof/substitution review, actual reproduction results, and the corrected
+  custom initialization-budget boundary.
 - `layout-check.json`: independent rendered inspection of the appendix and
   the short main-text summary.
 - `artifact-manifest.json`: SHA-256 identities for the calculation, proof,

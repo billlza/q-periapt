@@ -153,6 +153,11 @@ class Profile:
                     6 + 2 * self.successor_contributions, 8)
         if self.compression_queries + extra > self.primitive_query_cap:
             raise ValueError("primitive envelope omits reduction compression work")
+        # Custom profiles may give initialization its own complete budget B.
+        # Its largest nested ordinary-query budget is B+8, independently of
+        # the q_R/q_0/q_1/q_s/q_M cap checked above.
+        if self.initialization_budget + 8 > self.primitive_query_cap:
+            raise ValueError("primitive envelope omits root-initialization reduction work")
 
 
 def profiles() -> list[Profile]:

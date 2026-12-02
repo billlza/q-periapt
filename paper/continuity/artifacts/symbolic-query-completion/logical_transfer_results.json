@@ -5,6 +5,13 @@
     "verified": "epoch_generation_secret_derivation_origin_with_phase_roots",
     "exact_token_identity": true
   },
+  "all_reusable_premises_verified": true,
+  "reusable_premise_count": 24,
+  "obsolete_counter_is_not_a_reusable_premise": true,
+  "main_secrecy_certificate_unchanged": {
+    "name": "multi_epoch_fresh_reservations_recover_symbolic_message_secrecy",
+    "verified_steps": 508
+  },
   "strongest_exists_query": "two_rounds_with_complete_phase_anchors_is_executable",
   "existential_projections": [
     {

@@ -7,6 +7,7 @@
     "independent 160-digit Decimal evaluation of full theorem for A/B/C",
     "confidentiality half-factor and single attribution charge via exact envelope identity",
     "explicit nonzero primitive caps and complete-computation headroom validation",
+    "independent initialization budget B+8: exact boundary admitted, one-query excess rejected",
     "15 symbolic prefix exclusions over all traffic metadata and predecessor outputs",
     "negative control rejecting a blanket prefix-free SHA-padding claim"
   ],

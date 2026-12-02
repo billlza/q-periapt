@@ -174,6 +174,18 @@ def main():
         else:
             raise AssertionError(f"invalid profile accepted: {mutation}")
     checks.append("explicit nonzero primitive caps and complete-computation headroom validation")
+    initialization_edge = replace(
+        base, initialization_budget=base.primitive_query_cap - 8)
+    c.evaluate(initialization_edge)
+    try:
+        c.evaluate(replace(
+            initialization_edge,
+            initialization_budget=initialization_edge.initialization_budget + 1))
+    except ValueError as exc:
+        assert str(exc) == "primitive envelope omits root-initialization reduction work"
+    else:
+        raise AssertionError("initialization reduction exceeds its declared query envelope")
+    checks.append("independent initialization budget B+8: exact boundary admitted, one-query excess rejected")
     language = native_language_check()
     checks.append("15 symbolic prefix exclusions over all traffic metadata and predecessor outputs")
     checks.append("negative control rejecting a blanket prefix-free SHA-padding claim")

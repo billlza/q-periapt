@@ -114,8 +114,9 @@ unrestricted theory.  Its 18-step certificate passes a separate
 no-search replay, with the original operational prefix and target
 formula checked for equality.
 
-The correct counter invariant is stronger and more useful than a
-constant initial counter.  For a finite trace prefix through $t$, let
+The counter-history invariant records the exact effect of application
+traffic on each epoch's sending counter.  For a finite trace prefix
+through $t$, let
 \[
  N_{s,q,e}(t)=
  \bigl|\{u\le t:\exists K,m.\,
@@ -163,10 +164,10 @@ digests and verified terminal result.
 
 The artifact additionally prepares restricted search copies by copying
 the entire original operational prefix and adding only explicit trace
-restrictions.  For the two-round witnesses these require one setup,
-one application message, and at most one send or receive for each
+restrictions.  For the two-round witnesses these permit at most one setup,
+at most one application message, and at most one send or receive for each
 session, epoch, role and flight kind.  For the initial-counter
-counterexample they require one application message and no control
+counterexample they permit at most one application message and no control
 receive.  Each supplied ground witness satisfies its corresponding
 restrictions.  No original rule, equation, action or equality
 restriction is changed, and every target formula is retained exactly.
@@ -182,5 +183,9 @@ copy transfers to the original theory by the identity map on its
 trace.  A positive universal theorem does not transfer in this
 direction.  The artifact checks this construction separately from
 prover execution and records incomplete or resource-limited searches
-as such.  The original 508-step secrecy theorem and its dependency
-certificate remain unchanged.
+as such.  All 24 reusable premises in the original certificate are
+verified; the obsolete counter declaration has no reuse attribute.
+Its refutation leaves the original 508-step secrecy theorem and its
+dependency certificate unchanged.  A fresh no-search replay reproduces
+both the 18-step counterexample and the seven-step counter-origin proof
+with byte-identical output certificates.

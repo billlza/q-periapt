@@ -195,5 +195,26 @@
     "skeleton_expands_by_fresh_and_public_deduction_rules_preserving_query_events": true,
     "original_unbounded_secrecy_certificate_is_unchanged": true
   },
-  "tamarin_invoked_by_this_verifier": false
+  "tamarin_invoked_by_this_verifier": false,
+  "additional_no_search_replays": [
+    {
+      "receipt": "tamarin/counter-verification-20261202.receipt.json",
+      "proof": "tamarin/counter-verification-20261202.proof.spthy",
+      "status": "falsified - found trace",
+      "steps": 18,
+      "no_search_replay": true
+    },
+    {
+      "receipt": "tamarin/origin-verification-20261202.receipt.json",
+      "proof": "tamarin/origin-verification-20261202.proof.spthy",
+      "status": "verified",
+      "steps": 7,
+      "no_search_replay": true
+    }
+  ],
+  "frozen_input_identity": {
+    "manifest_sha256": "a05d978b3ae46bffe2aebfe132d079fae6506d19d0b8d5e9b7c9f8a30fa585f8",
+    "frozen_files": 8,
+    "reference_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f"
+  }
 }

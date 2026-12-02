@@ -7,6 +7,14 @@ The original archive is unchanged. Its historical terminal summary remains
 27 verified / 13 analysis incomplete; the present logical dispositions are
 recorded separately in `completion_manifest.json`.
 
+The restored revision was checked again on 2 December 2026. Both semantic
+implementations reproduce all eleven complete witnesses, and fresh no-search
+Tamarin executions reproduce the 18-step counterexample and the seven-step
+counter-origin proof. The output proof bytes equal the respective input
+certificate bytes. The new execution receipts and logs are retained as
+`tamarin/counter-verification-20261202.*` and
+`tamarin/origin-verification-20261202.*`.
+
 The source is the *actual replayed* certificate
 `replay-01/01-baseline-replay.proof.spthy`, recovered from commit
 `228c944fc476e3e57d6c08063cacb19bca5b360e`, archive
@@ -42,6 +50,10 @@ The old counter invariant is preserved and refuted, not silently removed. Its
 replacement is the precise unbounded message-count invariant below. The old
 origin query is the same proposition as the proved successor, not a weaker or
 conditionally substituted claim.
+All 24 reusable premises in the original joint certificate have verified
+terminal results. Neither historical incomplete universal declaration has a
+`reuse` or `sources` attribute. The counterexample therefore leaves the
+508-step main secrecy certificate and its discharged premises unchanged.
 
 ## The eleven existential witnesses
 
@@ -260,6 +272,11 @@ replays every original existential formula in both implementations, runs the
 thirteen controls, verifies the counter induction's twenty rule cases, checks
 the exact logical transfers, and validates the retained Tamarin receipt/file
 identities. It does not silently rerun Tamarin.
+Before executing a frozen support file, it checks every frozen filename and
+digest against the fixed `source_identity.json`. That manifest is preserved
+byte-for-byte; verification never replaces the expected digests with the
+files it happens to find. A changed frozen helper is rejected before any
+generated evidence is rewritten.
 
 For an actual new no-search formal replay, use the pinned tools and a fresh
 execution label, for example:

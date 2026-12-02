@@ -201,8 +201,11 @@ Prechallenge decapsulations $q^-$ & $2^{12}$ & $2^{16}$ & $2^{20}$\\
 The primitive resource envelope allows at most $2^{20}$ total ordinary
 KEM decapsulation requests, the displayed target signing-query cap,
 and $2^{20}$ ordered AEAD decryption requests with at most one encryption.
-Application plaintexts have at most $2^{14}$ bytes and associated data
-at most $2^{12}$ bytes; decryption inputs obey the same length caps.
+Application plaintexts have at most $2^{14}$ bytes. Complete AEAD
+associated-data strings, including the native header and domain encoding,
+have at most $2^{12}$ bytes. Decryption ciphertexts have at most
+$2^{14}+16$ bytes, including the authentication tag, and use the same
+complete associated-data cap.
 The complete reductions have at most $2Q$ queries to each relevant
 public oracle and $2^{64}$ elementary operations in a fixed machine
 model. The factor $2Q$ covers the additive compression work inside
