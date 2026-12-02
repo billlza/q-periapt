@@ -1,0 +1,402 @@
+{
+  "repository": "billlza/Skybridge-Compass",
+  "revision": "d49d2a9ed4e1fb00905adeb06c02989562e375af",
+  "files": [
+    {
+      "path": "Docs/README_SUBMISSION_TDSC-2026-01-0318.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b25aa5e35d17b13d29e0825fde8cd39fa7727f68",
+      "size": 1019,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/b25aa5e35d17b13d29e0825fde8cd39fa7727f68",
+      "sha256": "ae367a0bc86a3b1dfeebb15cf6cb4dfa5039c1c5b5a80e645287b62d3d06a137"
+    },
+    {
+      "path": "Docs/TDSC-2026-01-0318_IEEE_Paper_SkyBridge_Compass_patched.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f1659c1e75680d422cfdea8b2322e6daa6366ba",
+      "size": 122627,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/6f1659c1e75680d422cfdea8b2322e6daa6366ba",
+      "sha256": "25cca2ccb04e09a63dc91be1cc7e67b7d1fe0be59e29323636a1436f1b8b3e99"
+    },
+    {
+      "path": "Docs/TDSC-2026-01-0318_supplementary.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2391317f81556ba72974ac1e77196c8532291f72",
+      "size": 72572,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/2391317f81556ba72974ac1e77196c8532291f72",
+      "sha256": "6c2c67be86e360e2dda578e0b6e9dcf427c2c08d923d8e88c97790ee92c0213d"
+    },
+    {
+      "path": "Docs/generated/claims_macros.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71b05d7740c1b1e58841d972d7ba93611b98ddb4",
+      "size": 1611,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/71b05d7740c1b1e58841d972d7ba93611b98ddb4",
+      "sha256": "f0a7a25612a25309ff8f71de005ad1042fec2a8bd1ec9d714973cab454528e7d"
+    },
+    {
+      "path": "Docs/supp_tables/s10_kernel_emulation.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "947c37f83cd48e7d1815a96089322cde93532a04",
+      "size": 1901,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/947c37f83cd48e7d1815a96089322cde93532a04",
+      "sha256": "051800ea6170e68aaaf3a3d008f3c9c1d47b4b91d85ab24ba63e1f54b517def3"
+    },
+    {
+      "path": "Docs/supp_tables/s11_ios_microbench_devices.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8157b0b04d3631b30785623ccc493db2df6fc17",
+      "size": 577,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/b8157b0b04d3631b30785623ccc493db2df6fc17",
+      "sha256": "b1d1ff7477ca5cbc5f6461743a473ef43a87e474e4a32b3d8f36984ba1bf756b"
+    },
+    {
+      "path": "Docs/supp_tables/s12_v2_v1_compare.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4bf64610d1aa6aa595ba7e633eab8d6636eae931",
+      "size": 702,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/4bf64610d1aa6aa595ba7e633eab8d6636eae931",
+      "sha256": "6dfcfc708cf15749265372d7ba6beb97d20bbb1b8a33bca6dc94d871b75ab36a"
+    },
+    {
+      "path": "Docs/supp_tables/s13_apple_contrast.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6559fe501d969df7f2a791b4c4a9fb651b85a213",
+      "size": 611,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/6559fe501d969df7f2a791b4c4a9fb651b85a213",
+      "sha256": "30c1ada4f76e0ad377e79f8b624650ebd8c6e1deddc693f8667d3528ef3f74c3"
+    },
+    {
+      "path": "Docs/supp_tables/s13_interop_matrix.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "375ce3a5bd20b95349466735b6d1d1283dd17e4f",
+      "size": 2046,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/375ce3a5bd20b95349466735b6d1d1283dd17e4f",
+      "sha256": "e4b02a29018287908f634a9e1fef1ac0a73df7cd9004c08520f6d26f38ea40d5"
+    },
+    {
+      "path": "Docs/supp_tables/s14_novelty_delta.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa80ec296c72dd6040b548a34ca0dbecb3052a16",
+      "size": 1942,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/aa80ec296c72dd6040b548a34ca0dbecb3052a16",
+      "sha256": "d9bf1519fe5026da714f051c79da954b38635998575ef0e92397dfb56ebcce4a"
+    },
+    {
+      "path": "Docs/supp_tables/s15_migration_design_space.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d3515ce6f3029fbe8645a5920ec42f27609418d",
+      "size": 1745,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/3d3515ce6f3029fbe8645a5920ec42f27609418d",
+      "sha256": "a2009e215b7da6505e91be7ba38573c46f54d4ae9b31e5c2e8204603d63d35c5"
+    },
+    {
+      "path": "Docs/supp_tables/s16_claim_evidence_strength.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e83cbe59734162f3bdd2386194469146509cc614",
+      "size": 2377,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/e83cbe59734162f3bdd2386194469146509cc614",
+      "sha256": "3fa476807ce4541730bc0f43004f8a08ee453d581395baf0f20cc1de5340e966"
+    },
+    {
+      "path": "Docs/supp_tables/s17_migration_provider_matrix.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5e3d81800fa02f8f525e84b625862f10478c3bfa",
+      "size": 1305,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/5e3d81800fa02f8f525e84b625862f10478c3bfa",
+      "sha256": "d143547195c415a5b224f5dc12447f485f5793eafa15d08607170c81b1c2c216"
+    },
+    {
+      "path": "Docs/supp_tables/s18_migration_fleet_behavior.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "221baff4ce3c4b09fca605361f9a9d7715900b8c",
+      "size": 1349,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/221baff4ce3c4b09fca605361f9a9d7715900b8c",
+      "sha256": "129ec57716d7bfa435df07b51a7ac1c164ae8ea2f6580c707f7f97e16905a6a7"
+    },
+    {
+      "path": "Docs/supp_tables/s19_failure_mode_robustness.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c2ab11120d314ff1fcd5c75e3df958bad1e4e9e3",
+      "size": 2228,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/c2ab11120d314ff1fcd5c75e3df958bad1e4e9e3",
+      "sha256": "a64e789b8bd484adefc1c30f06cbf2493b045b3ec65bc4318e33d93e91162bd5"
+    },
+    {
+      "path": "Docs/supp_tables/s1_latency.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0115ca5ad1e78a87d1947d29dfe91ceaece93e75",
+      "size": 514,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/0115ca5ad1e78a87d1947d29dfe91ceaece93e75",
+      "sha256": "323f4e4ac71f1c3cfb417741147a2cf978fd8529b4e4f6b66f85c27ed3be145d"
+    },
+    {
+      "path": "Docs/supp_tables/s20_aead_mapping.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c0240045caafd091b41df682464cff614316e31",
+      "size": 343,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/9c0240045caafd091b41df682464cff614316e31",
+      "sha256": "fc05d28b8642ed61858b68c0aedfb77645b59dc6997a2094fa1de8c49a1207c4"
+    },
+    {
+      "path": "Docs/supp_tables/s21_network_conditions.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c470bd47a14012a15260f24b3659c7242dcfd0d",
+      "size": 940,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/7c470bd47a14012a15260f24b3659c7242dcfd0d",
+      "sha256": "3fd86b4db7a3928781f5b34442eda4f2368024ad9fc7fc234a4702a410e61953"
+    },
+    {
+      "path": "Docs/supp_tables/s22_ablation_by_property.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30a3d5b41be4696d3cc2b0426e30404108ceca1f",
+      "size": 1385,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/30a3d5b41be4696d3cc2b0426e30404108ceca1f",
+      "sha256": "c3cafeffc3f3b5b681a9e22f47c7e9878c8976a2b0db230aa525b608b0af2fc4"
+    },
+    {
+      "path": "Docs/supp_tables/s23_suite_negotiation_scenarios.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbbebb053f8e240b2600132656428557dabeabfa",
+      "size": 1430,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/cbbebb053f8e240b2600132656428557dabeabfa",
+      "sha256": "fbba4b402e34afd66144e42be15d8a13a262f3012c3204f927c1ecf870aaefe3"
+    },
+    {
+      "path": "Docs/supp_tables/s24_system_impact.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a6b119cc1e115591e1c86e29eab4fb31d0c9073",
+      "size": 176,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/4a6b119cc1e115591e1c86e29eab4fb31d0c9073",
+      "sha256": "9cb41ac0904405fc7b1051a2c163a44afcd800148f192c1c3507c1a84a28a656"
+    },
+    {
+      "path": "Docs/supp_tables/s25_boundary_stress_empirical.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eac8c97c52374dd3ae45c1819df44dbde8c078b3",
+      "size": 946,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/eac8c97c52374dd3ae45c1819df44dbde8c078b3",
+      "sha256": "491a112268c1c2d46b7008fb7b6a4bc583b039790fc30398b01222dbe9d01733"
+    },
+    {
+      "path": "Docs/supp_tables/s2_rtt.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f5cdde0244b74258624b65876cb4ad978ddd223",
+      "size": 460,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/6f5cdde0244b74258624b65876cb4ad978ddd223",
+      "sha256": "49f263a336d93c9fe507e4f6db5c3eaabda0cfceab2463eb88828b54f49d6c7c"
+    },
+    {
+      "path": "Docs/supp_tables/s3_message_sizes.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "530dd610681611a7a5e3ee3a8cfb42b167c5e100",
+      "size": 1018,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/530dd610681611a7a5e3ee3a8cfb42b167c5e100",
+      "sha256": "130a0943c4b8f1beae6f0dbd78f0fcf130e8d08e9c2d03b5f62d5c3e50fb89ce"
+    },
+    {
+      "path": "Docs/supp_tables/s5_repeatability_latency.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bcd92b73128b42ea777eb96dcb3a9d01cd76d8c",
+      "size": 763,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/5bcd92b73128b42ea777eb96dcb3a9d01cd76d8c",
+      "sha256": "fb93d665990c7933ae590edb530f90826dd04fdc0eec3c54349f55d84214b380"
+    },
+    {
+      "path": "Docs/supp_tables/s6_repeatability_rtt.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b197936f0aab0a205eb4f9a40aedc3352c029376",
+      "size": 755,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/b197936f0aab0a205eb4f9a40aedc3352c029376",
+      "sha256": "50f240502bd547c74cf39c4102ed7692712990413a3706f5b47092e05e66dd32"
+    },
+    {
+      "path": "Docs/supp_tables/s7_traffic_padding.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b21497ef1c103951fa57c6ab256a52bd76870ef8",
+      "size": 1245,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/b21497ef1c103951fa57c6ab256a52bd76870ef8",
+      "sha256": "91f9124ef4a90865b17bcaae2a7356c7311617329bc2e7baa958d707d3341514"
+    },
+    {
+      "path": "Docs/supp_tables/s8_traffic_padding_sensitivity.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8be8e6be1d323fd87e1d789a33a0bda8d9ac53ce",
+      "size": 3263,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/8be8e6be1d323fd87e1d789a33a0bda8d9ac53ce",
+      "sha256": "4ee88ed20dab44ad8dec8ff0a4519e471379f74bf085a7bc76016960fc67cd18"
+    },
+    {
+      "path": "Docs/supp_tables/s9_realnet_microstudy.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21cdb80cb38a39021ccf98a65a9226f5af46f811",
+      "size": 1344,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/21cdb80cb38a39021ccf98a65a9226f5af46f811",
+      "sha256": "711eef814c39cfc1b7b231fe7597165fcc03de1bcf684d1c10cfaaaddc62fd8a"
+    },
+    {
+      "path": "Docs/tables/ios_microbench.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c6f95305430b5fe7197c9a6723d5207517a3768a",
+      "size": 1220,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/c6f95305430b5fe7197c9a6723d5207517a3768a",
+      "sha256": "6be94b47ff3c6d1dc35d4c144182125cb0c9d1f4f137e984aefb73380f655872"
+    },
+    {
+      "path": "Docs/tables/perf_summary.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d48c0a4516667a4d0a00a19e1a123aaeddcbfd3b",
+      "size": 1188,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/d48c0a4516667a4d0a00a19e1a123aaeddcbfd3b",
+      "sha256": "8747ab3c1989b2f55226c1c1a8db2e86f2e090c6e3a0c8035760c85f7238fcfa"
+    },
+    {
+      "path": "Docs/tables/system_impact.tex",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9effbaeaeae2a91c565c08a2f1c76f21199e4a77",
+      "size": 1472,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/9effbaeaeae2a91c565c08a2f1c76f21199e4a77",
+      "sha256": "a17c43161dbf298fda759080177c6888d732860f84d940111bd03c550888eb23"
+    },
+    {
+      "path": "figures/fig_downgrade_matrix.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "69a5508fb70898838d30c34af08b2ff207883ea7",
+      "size": 40031,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/69a5508fb70898838d30c34af08b2ff207883ea7",
+      "sha256": "686d1c4d39d8f78a881cffde5653c0ee7f68ff66abce049a01c4103a382666e6"
+    },
+    {
+      "path": "figures/fig_event_traces.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38f796146074d43cb63c8e78740ec796f717284a",
+      "size": 22102,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/38f796146074d43cb63c8e78740ec796f717284a",
+      "sha256": "851c485834d2f82ed94bce271a5fe46081b16634fa2b70d4a3c671929d5bd238"
+    },
+    {
+      "path": "figures/fig_failure_histogram.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b535a45e80739e9f14f7d2ab3429e72dbbc8958",
+      "size": 31592,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/0b535a45e80739e9f14f7d2ab3429e72dbbc8958",
+      "sha256": "c36093d12ee24ece832d74f63fb1b153de29f4cd9ae003cf1324049c6117cd02"
+    },
+    {
+      "path": "figures/fig_handshake_latency.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a0072bf3808914cdf331b3ef152bdf31e1199af",
+      "size": 28708,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/6a0072bf3808914cdf331b3ef152bdf31e1199af",
+      "sha256": "c003cc2698ea43670772f7305aeb26d49aaf41e77569c95916f1fac65bb80180"
+    },
+    {
+      "path": "figures/fig_handshake_sequence.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f84e8e00c829efd7af30a3da3c182a90acfe3124",
+      "size": 55817,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/f84e8e00c829efd7af30a3da3c182a90acfe3124",
+      "sha256": "433c45438376a2f476bb9e48b5e42560bbeb33c4208ad7669c44f4ab854b87e6"
+    },
+    {
+      "path": "figures/fig_message_size_breakdown.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1cbf9f0212654afd82f9b395edc9561d2138ebcb",
+      "size": 29746,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/1cbf9f0212654afd82f9b395edc9561d2138ebcb",
+      "sha256": "956728e5b16d4c42b176bc99ab5436d4d01e48eeefaaa4e14de601bfcb5653e5"
+    },
+    {
+      "path": "figures/fig_policy_downgrade.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de0d9cff7a0c50263ecb0a783a010698f4ffde95",
+      "size": 27272,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/de0d9cff7a0c50263ecb0a783a010698f4ffde95",
+      "sha256": "3c75a04080bb67f48d5377e9ef9f4e3e016ce1a98a0fac8fc2a8f58ba9809905"
+    },
+    {
+      "path": "figures/fig_system_impact_amortization.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2b08e526525a5a1b46a21ce548262689f85dd1fd",
+      "size": 33046,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/2b08e526525a5a1b46a21ce548262689f85dd1fd",
+      "sha256": "6625e54e04949518f1060dffb807f0041cca481098691f8b1aed8cb42914a206"
+    },
+    {
+      "path": "figures/fig_traffic_padding_overhead.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb9d3a56635915651e5b47feaaf323e8d288dbbc",
+      "size": 32956,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/fb9d3a56635915651e5b47feaaf323e8d288dbbc",
+      "sha256": "365919552ba7e0a87ca52dcc11ebfbcf3982ad150a5b5eaaa2358e433953d2a9"
+    },
+    {
+      "path": "figures/fig_traffic_padding_sensitivity.pdf",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "664601f7ec01f6d55c7e87bf30ff59bddb2f751b",
+      "size": 33534,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/664601f7ec01f6d55c7e87bf30ff59bddb2f751b",
+      "sha256": "2769740baf083ca784f68949f3eb3825ce1a185f587b02f8f9ecafc66a6ae390"
+    },
+    {
+      "path": "formal/skybridge_v2.spthy",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85cba3402be55b30e62b6bb0d3c4f6f3f67387d3",
+      "size": 25844,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/85cba3402be55b30e62b6bb0d3c4f6f3f67387d3",
+      "sha256": "14e584dc86126af26d7018ba2a9df8959eb7a2e6b3e3f4668e9a25f26a5236c1"
+    },
+    {
+      "path": "formal/tamarin-report/skybridge_v2_summary.txt",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "46155ef36912ebe1610af865d29671b42de0cfd4",
+      "size": 995,
+      "url": "https://api.github.com/repos/billlza/Skybridge-Compass/git/blobs/46155ef36912ebe1610af865d29671b42de0cfd4",
+      "sha256": "fc63d83dbafe76cf3a7967098b0f9fbb5c821d4e21c4d2e1ce2d415c9c32dddc"
+    }
+  ]
+}

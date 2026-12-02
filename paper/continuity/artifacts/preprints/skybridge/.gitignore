@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+prepared/*.aux
+prepared/*.out
+prepared/*.fdb_latexmk
+prepared/*.fls
+prepared/*.log
+!checks/final-build/*.log
+!checks/independent-build-final/*.log
+!checks/visual/*.png
