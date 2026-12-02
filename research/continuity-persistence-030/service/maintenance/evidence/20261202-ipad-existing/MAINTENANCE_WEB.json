@@ -1,0 +1,14 @@
+{
+  "archive_sha256": "22db7b4d5833be18258510494f3c3a4bcf635d9f0e1ef8fcf30c83c5f3f85b24",
+  "equality": "entire distribution archive byte-identical; every fetched module and the WASM separately rehashed",
+  "exporter_agreement": true,
+  "original_physical_source": "e092a079e9ff3732efe84f7a67fc53768cf97029",
+  "original_qualified_current_component": "b8285bb7deba0bf17b3404d6133645e67ca3fe2b694b75a68f2e056b6b8b11ba",
+  "physical_browser_receipt": "910837738ecd6b30f67ee84998b51e571ba325224751bf51dbb4dce29b5623cf",
+  "pr_head": "d27796fdcf24133aca835f590db1982bd8b86928",
+  "source": "bff9257f1bc1a93044516aa1e021dade22524311",
+  "source_tree": "55af8479a767a9c0e353ed31536a2c3cfee2694e",
+  "wasm_bytes": 5431850,
+  "wasm_sha256": "4adeb0168e89d2843fe63b0dfedda2fbd57c1e80b55e7cdeda819fe5aae64228",
+  "wrong_context_distinct": true
+}

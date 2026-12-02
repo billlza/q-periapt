@@ -1,0 +1,8 @@
+{
+  "change": "Empty context lines use the Git suppressBlankEmpty representation. Applying each patch to a clean index produces the same tree.",
+  "combined_source": "b710be24c3a4a94ca17279bcf204820497f3355c",
+  "maintenance_source": "bff9257f1bc1a93044516aa1e021dade22524311",
+  "original_compiler_input_patch_sha256": "7694b66cd04e1ea72f194ea6a0cbb1b63348396a514ceb60df6ff0c3155c0ef0",
+  "public_patch_sha256": "0c36dd1390cebdd00378e6cf97430d1051cd6c11db602941e1b0f1df38e29ef0",
+  "tree_from_each_patch": "f32d26217d4db20bdba18bf44240548eaba646f9"
+}

@@ -1,0 +1,35 @@
+{
+  "agp": "9.5.3",
+  "api": 37,
+  "gradle": "9.9.3",
+  "initial_inventory_restored": true,
+  "model": "SM-S948U1",
+  "prior_build_result": "01a40d4f20b6690f1f1876a5990ca6c41402b4d514cb4f9b25a0ee581645fd6f",
+  "profiles": {
+    "full": {
+      "device_tests": [
+        "sdkOwnersAndPurposeKeys",
+        "sdkExpertCancellationAndInputSnapshot",
+        "sdkSignedPolicyRevocationAndRecovery"
+      ],
+      "installed_signed_apk": "37bdb50c4cd036a9c630812a1bc77eeac189ce68d530d5d6cce8a0f0743ebafe",
+      "readback_sha256": "dc2786b4d76346aba61c16052ebfbe88df08e10ba63eaaafd92b24076411a02f",
+      "run": "8aec28cf43088bc0ee5b30259c546aaf",
+      "source_agp_consumer": "ab3ef0a3b8d804fe2fde8015af0cf88bd79a3e8cd9e7efaf9abfa200cc3cf5ea",
+      "unsigned_apk": "9bf85d8fb22ce14f6732c8658b0d4e91771a8ab96b555010e7e37c0180afdf60"
+    },
+    "minimal": {
+      "device_tests": [
+        "runtimeVersionOnly"
+      ],
+      "installed_signed_apk": "fb8dad861217d78a94711caf45c5b17e8b8d1a8682dd79e739996792d070aff0",
+      "readback_sha256": "8285a5c4658a0a8980d140c29af2bbe4a28aef5b25a1ca5f5f72943ade79eca6",
+      "run": "91119712bae5f98895b56c1392d2fb8f",
+      "source_agp_consumer": "ab3ef0a3b8d804fe2fde8015af0cf88bd79a3e8cd9e7efaf9abfa200cc3cf5ea",
+      "unsigned_apk": "96472afc77eb3e700ce83625a879a7729cc2b9e190242c314160e1fc10daca70"
+    }
+  },
+  "source": "447c683e24311587680d4cca214297597088ce9e",
+  "source_release": "e092a079e9ff3732efe84f7a67fc53768cf97029",
+  "utc": "2026-12-02T15:35:33.954999+00:00"
+}

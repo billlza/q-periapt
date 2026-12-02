@@ -1,0 +1,90 @@
+{
+  "archive_sha256": "22db7b4d5833be18258510494f3c3a4bcf635d9f0e1ef8fcf30c83c5f3f85b24",
+  "browser": {
+    "agreement": true,
+    "ciphertextBytes": 1120,
+    "exporterBytes": 32,
+    "otherContextDistinct": true,
+    "platform": "MacIntel",
+    "run": "dc6b161263a62a7b97f6ea061d0bd001",
+    "success": true,
+    "touches": 5,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+    "wasm": true
+  },
+  "completed": "2026-12-02T15:12:57.919479+00:00",
+  "inspection_permission": {
+    "after": false,
+    "before": false,
+    "independent_reconnect": "device reports Safari Web Inspector is disabled",
+    "while_testing": true
+  },
+  "model": "iPad Pro 11-inch (M4)",
+  "operating_system": "iPadOS 27.2.1",
+  "scope": "iPad Safari ran the unmodified browser package supplied over the paired USB WebKit connection. Key generation, encapsulation, decapsulation and both exporter derivations ran on the tablet.",
+  "source": "e092a079e9ff3732efe84f7a67fc53768cf97029",
+  "verified_resources": [
+    {
+      "bytes": 3504,
+      "file": "web/index.js",
+      "sha256": "5a61df9e31ce519fbdb1d1d84b4567324c85f97debb06a86ef8e4396b350788c"
+    },
+    {
+      "bytes": 244023,
+      "file": "web/q_periapt_sdk_wasm.js",
+      "sha256": "de246113fb6a10d8249374a3ff98f3918d2eac2f5dbc6d99ed69480085d58f50"
+    },
+    {
+      "bytes": 2704,
+      "file": "web/application.js",
+      "sha256": "d25c682910de68933c939a99acef8ddbfaa793b1874b44fb21e226c92187a036"
+    },
+    {
+      "bytes": 4558,
+      "file": "web/bounded-fetch.js",
+      "sha256": "e4debc248756f6e643e022222b90876b3b4cfdb674ee892c3d89baa796244c28"
+    },
+    {
+      "bytes": 1205,
+      "file": "web/input.mjs",
+      "sha256": "9c50fe62d1edc247af7222d103f0ab6cd361d43d835e77ffe451e6a634614219"
+    },
+    {
+      "bytes": 20975,
+      "file": "web/storage-root.js",
+      "sha256": "0a87b7410ca265b0fa66c7e8963ab75ee0a19de55e9531f8df04c086fcd45ac2"
+    },
+    {
+      "bytes": 2376,
+      "file": "web/storage-io.js",
+      "sha256": "e5e4be3695332dd6afb4f5e7b1345adb06e7974272f081b517f474f311f10388"
+    },
+    {
+      "bytes": 7259,
+      "file": "web/storage-catalogue.js",
+      "sha256": "ecbe1666155e30d6134a175029f829255565efd989b2d5eccb8d0ee4fbf478ea"
+    },
+    {
+      "bytes": 4683,
+      "file": "web/storage-database.js",
+      "sha256": "03eaea77e21cb5d8716b52550f10d02ca1dba9d8165b16d38a95a3148e66fac9"
+    },
+    {
+      "bytes": 1417,
+      "file": "web/storage-opening.js",
+      "sha256": "0c55e5ee5a498c95066aeae7e0c583aecf0db15df41cf66ee25709ddc89a9b98"
+    },
+    {
+      "bytes": 5431850,
+      "file": "web/q_periapt_sdk_wasm_bg.wasm",
+      "sha256": "4adeb0168e89d2843fe63b0dfedda2fbd57c1e80b55e7cdeda819fe5aae64228"
+    },
+    {
+      "bytes": 11198,
+      "file": "policy.json",
+      "sha256": "83110fa4c73679e7b4b8d117cffe4f8388408500de2a354fb3d7982a129382f5"
+    }
+  ],
+  "wasm_bytes": 5431850,
+  "wasm_sha256": "4adeb0168e89d2843fe63b0dfedda2fbd57c1e80b55e7cdeda819fe5aae64228"
+}

@@ -1,0 +1,100 @@
+{
+  "also_applies_cleanly_to_release_tree": "55af8479a767a9c0e353ed31536a2c3cfee2694e",
+  "android": {
+    "aar_sha256": "eef4551a4ef68ba1e9adfc6448f9e7f5f3253b799b71a8fca6b29195c5958407",
+    "agp_version": "9.5.3",
+    "c_exports": 51,
+    "coordinate": "dev.qperiapt:q-periapt-android:0.2.1",
+    "gradle_version": "9.9.3",
+    "installed": "q-periapt-android-sdk-0.2.1",
+    "jni_methods": 26,
+    "runtime_executed": false
+  },
+  "android_consumers": {
+    "full": {
+      "apk": "app-full-release-unsigned.apk",
+      "bytes": 13893380,
+      "debuggable": false,
+      "jni_methods": 26,
+      "minified": true,
+      "native_libraries": {
+        "lib/arm64-v8a/libq_periapt_ffi_abi2.so": "9e75c870d9ea4a69cd722d5f75744832b8069ce3c0db4bb0cf272a46de3cc315",
+        "lib/arm64-v8a/libqperiapt_jni_abi2.so": "427ec12069b8d0e998167990db48148721c657592697952aae9b040ba4c2dbf6",
+        "lib/armeabi-v7a/libq_periapt_ffi_abi2.so": "dee6933812435578c251b551864b49f3646346ab1dfb9533acceb28d0af4321c",
+        "lib/armeabi-v7a/libqperiapt_jni_abi2.so": "d83f39a3ff697d58d524d6a84b070135ffefd9cf76b3c3dbb827ee0eee9c279a",
+        "lib/x86/libq_periapt_ffi_abi2.so": "41cb91f99202307f048812db51f71683bb1979fa7e06ab7b1a316f29121a117f",
+        "lib/x86/libqperiapt_jni_abi2.so": "abef01313a1de70b426c073b5afce69e2bf4c738ef9c1447961503391e0eee1b",
+        "lib/x86_64/libq_periapt_ffi_abi2.so": "a647133076efbc44eca6749f49e69f74b336f6c5d2686f2107704d49ce53834b",
+        "lib/x86_64/libqperiapt_jni_abi2.so": "526a4b8c621b68ba01d04d6d2960f8cf1d970f88de7854a7cb7599815733c7c5"
+      },
+      "native_unchanged": true,
+      "page_alignment": 16384,
+      "runtime_executed": false,
+      "sha256": "9bf85d8fb22ce14f6732c8658b0d4e91771a8ab96b555010e7e37c0180afdf60",
+      "signed": false
+    },
+    "minimal": {
+      "apk": "app-minimal-release-unsigned.apk",
+      "bytes": 13873351,
+      "debuggable": false,
+      "jni_methods": 26,
+      "minified": true,
+      "native_libraries": {
+        "lib/arm64-v8a/libq_periapt_ffi_abi2.so": "9e75c870d9ea4a69cd722d5f75744832b8069ce3c0db4bb0cf272a46de3cc315",
+        "lib/arm64-v8a/libqperiapt_jni_abi2.so": "427ec12069b8d0e998167990db48148721c657592697952aae9b040ba4c2dbf6",
+        "lib/armeabi-v7a/libq_periapt_ffi_abi2.so": "dee6933812435578c251b551864b49f3646346ab1dfb9533acceb28d0af4321c",
+        "lib/armeabi-v7a/libqperiapt_jni_abi2.so": "d83f39a3ff697d58d524d6a84b070135ffefd9cf76b3c3dbb827ee0eee9c279a",
+        "lib/x86/libq_periapt_ffi_abi2.so": "41cb91f99202307f048812db51f71683bb1979fa7e06ab7b1a316f29121a117f",
+        "lib/x86/libqperiapt_jni_abi2.so": "abef01313a1de70b426c073b5afce69e2bf4c738ef9c1447961503391e0eee1b",
+        "lib/x86_64/libq_periapt_ffi_abi2.so": "a647133076efbc44eca6749f49e69f74b336f6c5d2686f2107704d49ce53834b",
+        "lib/x86_64/libqperiapt_jni_abi2.so": "526a4b8c621b68ba01d04d6d2960f8cf1d970f88de7854a7cb7599815733c7c5"
+      },
+      "native_unchanged": true,
+      "page_alignment": 16384,
+      "runtime_executed": false,
+      "sha256": "96472afc77eb3e700ce83625a879a7729cc2b9e190242c314160e1fc10daca70",
+      "signed": false
+    }
+  },
+  "artifacts": {
+    "additional_registry_hashes": "3d7310a7b6cf21fdc331f46381b7d099ad466a727bcdb7dd7725918a11a2fbaf",
+    "kotlin_installed": "f3031104f9a76890dd46562cc9df6c64b6dc7a11a551ccdbb1ce8737d0117928",
+    "original_gradle_r8": "01a40d4f20b6690f1f1876a5990ca6c41402b4d514cb4f9b25a0ee581645fd6f"
+  },
+  "base": "e092a079e9ff3732efe84f7a67fc53768cf97029",
+  "experiment": "447c683e24311587680d4cca214297597088ce9e",
+  "kotlin": {
+    "jdk_module_path": "passed",
+    "kotlin": "passed",
+    "new_checksum_rows": 65,
+    "package_sha256": "8c888c92baae6b3345afad4ba8d0298eff5e45fea972b5d40bf30a61dc02d747",
+    "reader_result_sha256": "12a6a2e2781758d15283115f79da49b36c3ea6d960c3fb730b2860220d66fa55",
+    "tests": 29,
+    "version": "2.5.0"
+  },
+  "patch_sha256": "7694b66cd04e1ea72f194ea6a0cbb1b63348396a514ceb60df6ff0c3155c0ef0",
+  "separate_full_continuity_owner": "Requires the two installed native owner profiles on the combined source.",
+  "updated_files": [
+    ".github/workflows/ci.yml",
+    ".github/workflows/codeql.yml",
+    "artifact/android-agp-consumer/app/build.gradle.kts",
+    "artifact/android-agp-consumer/build.gradle.kts",
+    "artifact/android-agp-consumer/gradle/wrapper/gradle-wrapper.properties",
+    "artifact/android_agp_consumer.py",
+    "artifact/android_agp_consumer_contract.py",
+    "artifact/android_sdk_package.py",
+    "artifact/continuity_kotlin_consumer.py",
+    "artifact/continuity_package.py",
+    "artifact/jvm_sdk_package.py",
+    "artifact/test_android_agp_consumer.py",
+    "artifact/test_continuity_kotlin_consumer.py",
+    "artifact/test_jvm_sdk_package.py",
+    "artifact/test_proof_to_byte_release.py",
+    "bindings/kotlin/ContinuityPackageConsumer/build.gradle.kts",
+    "bindings/kotlin/ContinuityPackageConsumer/consumer/build.gradle.kts",
+    "bindings/kotlin/ContinuityPackageConsumer/gradle/verification-metadata.xml",
+    "bindings/kotlin/build.gradle.kts",
+    "bindings/kotlin/consumer/build.gradle.kts",
+    "bindings/kotlin/gradle/verification-metadata.xml"
+  ]
+}

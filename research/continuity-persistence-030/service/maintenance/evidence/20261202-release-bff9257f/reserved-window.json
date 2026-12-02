@@ -1,0 +1,20 @@
+{
+  "benchmark_execution": "one real service process at a time, existing eight-block counterbalanced schedule",
+  "binaries": {
+    "concurrent_service": "f3fba2b48a1f9d0264ac05030aead3c0a12b9b94002d9356c812cba4fdc60768",
+    "journal_lifecycle": "0d2102857a86ac1a963ea6173a9080234dd269990f6ac105f8260dfc25eb721f"
+  },
+  "free_bytes": 57887105024,
+  "load": [
+    5.498046875,
+    6.2998046875,
+    7.134765625
+  ],
+  "opened_utc": "2026-12-02T15:20:25.870529+00:00",
+  "other_registered_service_windows": "none active",
+  "pins": {
+    "020-maintenance": "e9bca13fe8dc70b0ff6951f3c2ee98dcf519f7b7d7893082296a578b976c27b8"
+  },
+  "power": "Now drawing from 'AC Power'",
+  "source": "bff9257f1bc1a93044516aa1e021dade22524311"
+}

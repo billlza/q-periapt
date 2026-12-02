@@ -1,5 +1,18 @@
 # Native Linux service comparison on Hamilton
 
+The current 0.2.1 release candidate, `bff9257f1bc1a93044516aa1e021dade22524311`, was compared with published 0.2.0 on the same 128-core node, cn120. Slurm job 19641949 used the scheduler-provisioned node-local XFS volume. The original workload, eight alternating pairs of blocks, file-backed application, signed loopback Witness, and decision thresholds were identical in each arm. Both the Linux reader and an independent replay on the Mac reopened all 3,840 original application effects. [Raw service records, source identities and individual block ratios](evidence/20261202-hamilton-bff9257f/INDEPENDENT_READBACK.json)
+
+| Endpoint | 0.2.0 | Current 0.2.1 candidate | Change | Blocks at target |
+| --- | ---: | ---: | ---: | ---: |
+| Local, one pair, 1 KiB offer to durable confirmation | 43.441 ms | 29.847 ms | −31.29% | 8/8 |
+| Witness, one pair, 1 KiB offer to durable confirmation | 181.828 ms | 105.822 ms | −41.80% | 8/8 |
+| Local, four independently enrolled pairs | 85.356 confirmations/s | 121.878 confirmations/s | 1.4279× | 0/8 |
+| Witness, four independently enrolled pairs | 11.892 confirmations/s | 20.653 confirmations/s | 1.7367× | 0/8 |
+
+An earlier attempt at this source exhausted the compute node’s 2 GiB system temporary volume while compiling, before the first timed block. The rerun placed build and application files under the allocated job scratch directory and verified its native block device before measurement. The ext4 cohort below uses a different source revision and retains its own results. Both evaluations used the conservative Linux storage backend.
+
+## Earlier maintenance candidate
+
 The registered maintenance comparison ran on one exclusive Durham Hamilton node with two 64-core AMD EPYC 7702 CPUs, one hardware thread per core, and a node-local ext4 volume. Slurm job 19641747 allocated all 128 cores to each arm in turn. The clients, shared signed TCP Witness, and durable file-backed application callbacks ran on that node. The candidate used the conservative Linux storage path. The baseline was the released 0.2.0 product. The candidate’s source was `e092a079e9ff3732efe84f7a67fc53768cf97029`.
 
 | Endpoint | 0.2.0 | Maintenance | Change | Blocks at target |

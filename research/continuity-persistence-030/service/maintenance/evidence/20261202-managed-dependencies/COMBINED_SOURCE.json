@@ -1,0 +1,12 @@
+{
+  "android_plugin": "9.5.3",
+  "branch": "research/managed-runtime-qualification-030",
+  "compiler": "Kotlin 2.5.0",
+  "created": "2026-12-02T15:23:54.743596+00:00",
+  "gradle": "9.9.3",
+  "maintenance_source": "bff9257f1bc1a93044516aa1e021dade22524311",
+  "previous_measured_android_source": "447c683e24311587680d4cca214297597088ce9e",
+  "runtime_update_patch": "7694b66cd04e1ea72f194ea6a0cbb1b63348396a514ceb60df6ff0c3155c0ef0",
+  "source": "b710be24c3a4a94ca17279bcf204820497f3355c",
+  "tree": "f32d26217d4db20bdba18bf44240548eaba646f9"
+}

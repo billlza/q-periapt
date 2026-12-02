@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "run_id": "8aec28cf43088bc0ee5b30259c546aaf",
+  "test_count": 3,
+  "passed_tests": ["sdkOwnersAndPurposeKeys", "sdkExpertCancellationAndInputSnapshot", "sdkSignedPolicyRevocationAndRecovery"]
+}

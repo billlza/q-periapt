@@ -1,0 +1,56 @@
+{
+  "base_binary_pin": "38473008fb69743f255fc953db9c535618b283f67c8ad5cd646ec232b7768612",
+  "base_inventory": "b6ba1a2d6bbf2488bd57643174aaa5ac386f19be8a3324a5818709988e879e07",
+  "core_registration": "f80550d1350af181eb6a80537f5243bc8307807f",
+  "files": {
+    "grouped-advances/observer_io.rs": "fca2f5a5d0a82ed0767b1526e533ccff827f5c27638ffbfc753803e7162c3342",
+    "grouped-advances/research/continuity-identity-candidate/src/anchor/store.rs": "906b764c3bf77def38677577a37d71f94db8ac07ba5d916a3ad3a864f8e7aca4",
+    "grouped-advances/research/continuity-identity-candidate/src/anchor/store/grouped_advances.rs": "583186bed1fcb6a87f3578707e8984b63d09ad030b09dace53756d14d9110275",
+    "grouped-advances/research/continuity-identity-candidate/src/anchor/store/tests.rs": "471c00662d9719dab6922451f4b1b4dfc338ec1cbd1669a3a9126f23bdf27bb8",
+    "serial-ingress/observer_io.rs": "a4a9a2c4d14c9533288b13deb9ec237ca2314599389b05cd05139514799e2a42",
+    "tools/linux_witness.py": "954d80a951663c8627094dc3173e0caa3ed301a29ae5a398fef6a8a83054b0a1",
+    "tools/ready_witness.py": "9313d8e93ef78921c33f1ee3c8e89a2519570d153457fb1811d134f5f6b2b9eb"
+  },
+  "implementations": {
+    "grouped-advances": {
+      "engine": {
+        "research/continuity-identity-candidate/src/anchor/store.rs": "906b764c3bf77def38677577a37d71f94db8ac07ba5d916a3ad3a864f8e7aca4",
+        "research/continuity-identity-candidate/src/anchor/store/grouped_advances.rs": "583186bed1fcb6a87f3578707e8984b63d09ad030b09dace53756d14d9110275",
+        "research/continuity-identity-candidate/src/anchor/store/tests.rs": "471c00662d9719dab6922451f4b1b4dfc338ec1cbd1669a3a9126f23bdf27bb8"
+      },
+      "framed_witness_sha256": "fca2f5a5d0a82ed0767b1526e533ccff827f5c27638ffbfc753803e7162c3342"
+    },
+    "serial-ingress": {
+      "engine": {
+        "research/continuity-identity-candidate/src/anchor/store.rs": "68384ee5978187ea1e77d264ac3a35aa3c4f1141ed7a1ee588d2bc3e686bedab",
+        "research/continuity-identity-candidate/src/anchor/store/tests.rs": "1c861cb95ab07d9c8ef015402f1c399dff9c8ad41b891c3b75dc7fdf72d596f2"
+      },
+      "framed_witness_sha256": "a4a9a2c4d14c9533288b13deb9ec237ca2314599389b05cd05139514799e2a42"
+    }
+  },
+  "original_engine": {
+    "research/continuity-identity-candidate/src/anchor/store.rs": "68384ee5978187ea1e77d264ac3a35aa3c4f1141ed7a1ee588d2bc3e686bedab",
+    "research/continuity-identity-candidate/src/anchor/store/tests.rs": "1c861cb95ab07d9c8ef015402f1c399dff9c8ad41b891c3b75dc7fdf72d596f2"
+  },
+  "original_recovery_source": "e092a079e9ff3732efe84f7a67fc53768cf97029",
+  "original_wire": "b8f6c8cdfafbe0c3f46fbfc254775305e6c8c9c9a478481896bf481c04fa40c2",
+  "pairs": {
+    "020-grouped-advances": [
+      "released",
+      "grouped-advances"
+    ],
+    "021-grouped-advances": [
+      "maintenance",
+      "grouped-advances"
+    ],
+    "021-serial-ingress": [
+      "maintenance",
+      "serial-ingress"
+    ],
+    "ingress-grouped-advances": [
+      "serial-ingress",
+      "grouped-advances"
+    ]
+  },
+  "prior_native_checks": "ae408c02ecd6aab9e2b697b273de871757a7c9a3cc74be38b5dfb2322bda7eb5"
+}

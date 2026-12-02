@@ -1,0 +1,2 @@
+--------- beginning of main
+I/QPeriaptSmoke(19259): QPERIAPT_ANDROID_DEVICE_PASS run-id=8aec28cf43088bc0ee5b30259c546aaf tests=3

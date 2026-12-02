@@ -17,3 +17,16 @@ The bounded-ingress experiment admits at most four completed frames and holds at
 Four comparisons are registered. The first two use maintained 0.2.1 as the control for the serial-ingress and grouped-Advance arms. The third compares those two new arms directly. The fourth compares the grouped-Advance arm with published 0.2.0. Each uses the original one-pair latency and four-pair throughput observers under both configurations. A Witness-only treatment still measures the local profile. [Ingress implementation](ready_witness_ingress.rs) · [Build and reader extension](ready-witness-tools.patch) · [Input identities](ready-witness-inputs.json)
 
 The first native fixture tried to enroll two separately generated copies of the responder identity. The real store rejected all four two-owner setups with `Conflict` before any grouped commit. The revised fixture provisions the independently authenticated initiator and responder of the enrolled peer pair, checks that the two owners differ, and reaches the same enrollment entry point. The shipping admission check and the candidate group handler are unchanged.
+
+## Native Linux results
+
+Slurm job 19641950 on Durham Hamilton ran all four comparisons on an exclusive 128-core node, cn016, with node-local XFS. Each arm ran sequentially in the same allocation. The original baseline and maintenance executables were rehashed before use. The two experimental executables were compiled in separate directories. All eight timing archives were replayed from their bytes on the Mac, including 15,360 original application effects, one signed response per measured frame and a complete census of committed groups. [Inputs, block ratios, decisions and group counts](evidence/20261202-hamilton-witness-groups/INDEPENDENT_READBACK.json)
+
+| Control and candidate | Local p50 ratio | Witness p50 ratio | Local four-pair rate ratio | Witness four-pair rate ratio |
+| --- | ---: | ---: | ---: | ---: |
+| Maintenance → serial ingress | 1.0017 | 0.9981 | 0.9936 | 1.0040 |
+| Maintenance → grouped Advances | 0.9988 | 0.9967 | 1.0086 | 1.0109 |
+| Same ingress, serial → grouped Advances | 0.9975 | 0.9820 | 0.9923 | 1.0149 |
+| Published 0.2.0 → grouped Advances | 0.6853 | 0.5802 | 1.4342 | 1.7691 |
+
+Against the release, the local median fell from 43.557 to 29.852 ms and the Witness median from 182.362 to 105.808 ms. Both met the 30% threshold in eight of eight blocks. Four-pair throughput rose from 84.663 to 121.427 confirmations/s locally and from 11.903 to 21.057 with Witness. Neither cell reached 2× in any block. At concurrency one, every frame arrived alone. At concurrency four, the grouped arm in this comparison handled 16,736 signed frames, placing 1,070 Advances into 517 two-member and 12 three-member durable selections and saving 541 selections. The same-ingress comparison isolated the effect of committing eligible Advances together. It saved 525 selections and increased Witness throughput from 20.668 to 20.975 confirmations/s. Each frame still crossed the transport and received its original signed reply.
