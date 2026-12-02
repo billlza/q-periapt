@@ -1573,8 +1573,7 @@ def parse_stable_tag_rulesets(
             *SDK_020_TAG_REFS, "refs/tags/v0.2.0-verified-cohort",
         )
     if release_profile == "sdk-021":
-        protected_tag_refs += (*SDK_021_TAG_REFS, "refs/tags/v0.2.1-verified-cohort",
-                               "refs/tags/continuity-apple-v0.2.0-r1")
+        protected_tag_refs += (*SDK_021_TAG_REFS, "refs/tags/v0.2.1-verified-cohort")
     ordered_ids = _parse_stable_tag_ruleset_ids(ruleset_list_raw)
     _require(
         set(ruleset_details_raw) == set(ordered_ids)
