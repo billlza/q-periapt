@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 //! Publish a complete regular-file report without truncating the previous one.
+#[cfg(all(test, any(target_os = "macos", windows)))]
+mod access_tests;
 mod permissions;
+#[cfg(any(target_os = "macos", windows))]
+mod private_stage;
 use std::fs::{self, OpenOptions};
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
@@ -61,6 +65,13 @@ fn write_with(path: &Path, fill: impl FnOnce(&mut fs::File) -> io::Result<()>) -
             0o666
         }));
     }
+    #[cfg(any(target_os = "macos", windows))]
+    let mut pending = if existing {
+        builder.make_in(directory, private_stage::create)?
+    } else {
+        builder.tempfile_in(directory)?
+    };
+    #[cfg(not(any(target_os = "macos", windows)))]
     let mut pending = builder.tempfile_in(directory)?;
     fill(pending.as_file_mut())?;
     if let Some(original) = &original {

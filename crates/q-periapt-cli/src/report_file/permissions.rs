@@ -13,7 +13,6 @@ pub(super) fn copy(original: &File, staged: &File) -> io::Result<()> {
             Some(rustix::process::Gid::from_raw(old.gid())),
         )?;
     }
-    staged.set_permissions(std::fs::Permissions::from_mode(old.mode() & 0o777))?;
     #[cfg(target_os = "macos")]
     {
         use std::os::fd::AsRawFd;
@@ -31,7 +30,7 @@ pub(super) fn copy(original: &File, staged: &File) -> io::Result<()> {
         }
     }
     #[cfg(any(target_os = "linux", target_os = "android"))]
-    for attr in ["system.posix_acl_access", "security.selinux"] {
+    for attr in ["security.selinux", "system.posix_acl_access"] {
         let read = |fd: &File| -> io::Result<Option<Vec<u8>>> {
             let mut buf = vec![0u8; 65536]; // Linux XATTR_SIZE_MAX.
             match rustix::fs::fgetxattr(fd, attr, buf.as_mut_slice()) {
@@ -53,7 +52,9 @@ pub(super) fn copy(original: &File, staged: &File) -> io::Result<()> {
             }
         }
     }
-    Ok(())
+    // Establish the source label and access ACL before allowing its group
+    // or other mode bits on the completed replacement.
+    staged.set_permissions(std::fs::Permissions::from_mode(old.mode() & 0o777))
 }
 
 #[cfg(not(unix))]
