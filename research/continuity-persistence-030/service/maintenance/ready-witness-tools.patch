@@ -82,11 +82,11 @@
 @@ -274,6 +295,8 @@
              expected.update(effects)
              evidence_count += len(effects)
-             validate_media(res, pins[arm])
+             storage = storage_readback(res, pins[arm])
 +            if pins[arm].get("witness_sources") and profile == "witness":
 +                runpy.run_path(str(HERE / "ready_witness.py"))["check_dispatch"](res, pins[arm]["treatment"])
-             if treatment:
-                 media[profile + "-" + arm].append(res["media_io"])
+             if storage is not None:
+                 media[profile + "-" + arm].append(storage)
              if (arm, profile) not in negatives:
 --- a/research/continuity-persistence-030/service/current_recovery.py
 +++ b/research/continuity-persistence-030/service/current_recovery.py

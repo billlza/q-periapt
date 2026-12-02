@@ -1,0 +1,48 @@
+{
+  "case": "2e78fd661e46f645aaa44b7007007c51",
+  "device_created_and_reopened_registration": true,
+  "installed_binary_revision_attested": false,
+  "model": "iPad Pro 11-inch (M4)",
+  "observed_utc": "2026-12-02T14:32:48.990678+00:00",
+  "operations": {
+    "create": {
+      "bytes": 5506,
+      "device_markers": [
+        "QPC_IOS_READY run=f47adc5933cf6b396c58a82416aa4757",
+        "QPC_CONFIGURATION_REQUEST_PASS",
+        "QPC_IOS_CONFIGURATION_PASS mode=create profile=fixed run=f47adc5933cf6b396c58a82416aa4757",
+        "QPC_IOS_TASK_ENDED code=0"
+      ],
+      "public_sha256": "a9327880b79d09036d0459887529f6cff66bebff79d13eaebc83cc95aca834df",
+      "run": "f47adc5933cf6b396c58a82416aa4757"
+    },
+    "reconcile": {
+      "bytes": 5506,
+      "device_markers": [
+        "QPC_IOS_READY run=2aa9eacf1ca10a06fa5b5f199cdf6576",
+        "QPC_CONFIGURATION_REQUEST_PASS",
+        "QPC_IOS_CONFIGURATION_PASS mode=reconcile profile=fixed run=2aa9eacf1ca10a06fa5b5f199cdf6576",
+        "QPC_IOS_TASK_ENDED code=0"
+      ],
+      "public_sha256": "a9327880b79d09036d0459887529f6cff66bebff79d13eaebc83cc95aca834df",
+      "run": "2aa9eacf1ca10a06fa5b5f199cdf6576"
+    },
+    "resume": {
+      "bytes": 5506,
+      "device_markers": [
+        "QPC_IOS_READY run=4718dc3556231404571d0646955d9f11",
+        "QPC_IOS_STORAGE_BOUNDARY_PASS symlink=203 mode=203",
+        "QPC_CONFIGURATION_REQUEST_PASS",
+        "QPC_IOS_CONFIGURATION_PASS mode=resume profile=fixed run=4718dc3556231404571d0646955d9f11",
+        "QPC_IOS_TASK_ENDED code=0"
+      ],
+      "public_sha256": "a9327880b79d09036d0459887529f6cff66bebff79d13eaebc83cc95aca834df",
+      "run": "4718dc3556231404571d0646955d9f11"
+    }
+  },
+  "os": "27.2.1",
+  "raw_public_record": "public-enrollment-request.bin",
+  "scope": "Three fresh native process invocations using a newly provisioned disposable identity. Exact maintenance binary and cross-version installation remain separate verification steps.",
+  "target": "dev.qperiapt.ContinuityCurrent.run389b5507f565a91ccf451169",
+  "transport": "wired"
+}

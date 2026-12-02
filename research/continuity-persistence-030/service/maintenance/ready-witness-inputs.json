@@ -28,5 +28,5 @@
     "framed_witness_sha256": "a4a9a2c4d14c9533288b13deb9ec237ca2314599389b05cd05139514799e2a42"
   },
   "shared_ingress": "59e7505b32e538423c6095f32abb97c19e41d81a3138c965bb3a986195c2eab8",
-  "tool_patch": "b8dbe5b63a765db766c95cba9f8ce0ecd7422904bba556f062b9ff25f5ccec9c"
+  "tool_patch": "39fe7bf0723b8f9f637dc88495b7a705161d4d4c9fa03bad36178326f9f19cee"
 }

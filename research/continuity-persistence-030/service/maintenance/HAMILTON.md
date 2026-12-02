@@ -1,0 +1,14 @@
+# Native Linux service comparison on Hamilton
+
+The registered maintenance comparison ran on one exclusive Durham Hamilton node with two 64-core AMD EPYC 7702 CPUs, one hardware thread per core, and a node-local ext4 volume. Slurm job 19641747 allocated all 128 cores to each arm in turn. The clients, shared signed TCP Witness, and durable file-backed application callbacks ran on that node. The candidate used the conservative Linux storage path. The baseline was the released 0.2.0 product. The candidate’s source was `e092a079e9ff3732efe84f7a67fc53768cf97029`.
+
+| Endpoint | 0.2.0 | Maintenance | Change | Blocks at target |
+| --- | ---: | ---: | ---: | ---: |
+| Local, one pair, 1 KiB offer to durable confirmation | 43.893 ms | 30.022 ms | −31.60% | 8/8 |
+| Witness, one pair, 1 KiB offer to durable confirmation | 182.274 ms | 105.639 ms | −42.04% | 8/8 |
+| Local, four independently enrolled pairs | 83.345 confirmations/s | 118.209 confirmations/s | 1.4183× | 0/8 |
+| Witness, four independently enrolled pairs | 11.889 confirmations/s | 20.743 confirmations/s | 1.7446× | 0/8 |
+
+Both arms used Rust 1.98.1 and freshly compiled x86-64 Linux executables in separate build directories. Their application workload source was byte-identical. The instrumentation on the historical host-store package measures I/O, and the historical fixture delivers the measured public application records. The package and observer inventories identify every differing file. At four pairs each arm completed 96 original messages and four rekeys per block. The eight blocks alternated run order. A target requires the pooled result and at least seven qualifying blocks. The native Linux replay and a second replay on the Mac checked 3,840 reopened application effects against the original identifiers. The checks include changed-record controls on every profile and arm. The separate 32-core precheck in job 19641746 exercised one block per cell and contributes zero samples to this table. [Raw comparisons and build inputs](evidence/20261202-hamilton-e092a079/INDEPENDENT_READBACK.json)
+
+The account-delivery qualification uses an independent three-installation, two-recipient mutual-TLS trace. With the same C client and recording Witness, the published native library made 315 authenticated requests and the maintenance library made 306 in each account layout. The unknown-outcome phase saved two read-only queries. The first and second member deliveries saved three and four. All 40 successful Advances were present in both traces. The earlier reader still expected the original 315. The repaired reader selects the package version explicitly, checks each phase independently, and checks the successful operation classes from the native TLS fixture. Both original recipient application records were reopened in each layout. [Observed operations and original artifact digests](evidence/20261202-account-delivery/READBACK.json)

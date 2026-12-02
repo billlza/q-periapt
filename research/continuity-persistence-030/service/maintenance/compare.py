@@ -189,6 +189,7 @@ def validate_media(result, identity):
         0 < returned <= ordered and returned <= requested and 0 < flushed <= requested,
         "the physical default or its completion did not execute",
     )
+    return metrics
 
 
 def record(args):
@@ -214,7 +215,7 @@ def record(args):
     collect(args.archive, args.raw, args.workload, binaries)
 
 
-def verify(args):
+def verify(args, *, storage_readback=validate_media):
     require(digest(args.inputs) == args.pin, "wrong pinned inputs")
     pins = load(args.inputs)
     result_groups = defaultdict(lambda: defaultdict(dict))
@@ -273,9 +274,9 @@ def verify(args):
             )
             expected.update(effects)
             evidence_count += len(effects)
-            validate_media(res, pins[arm])
-            if treatment:
-                media[profile + "-" + arm].append(res["media_io"])
+            storage = storage_readback(res, pins[arm])
+            if storage is not None:
+                media[profile + "-" + arm].append(storage)
             if (arm, profile) not in negatives:
                 negatives[(arm, profile)] = READ["changed_concurrent_records"](
                     archive, names, pre, res, False, treatment

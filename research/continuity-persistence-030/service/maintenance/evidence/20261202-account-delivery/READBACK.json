@@ -1,0 +1,281 @@
+{
+  "common_client": "fd4f6a77e559bbf13cdae532bb675060b317ed746a1535fc54f0d5c9750b4ba0",
+  "common_recording_witness_helper": "1dd81fc2103ffc3af9037c9f05792c00d9a3d8d9bc0f37429c16692f3de3772f",
+  "comparisons": {
+    "maintenance-mutual-tls-delivery": {
+      "library": "16aaa73115fe21fe5e0c8a06628dbff6eb94bc79d6eca6b231442e49a46ba981",
+      "observed_admissions": 306,
+      "phases": {
+        "batch": {
+          "advances": 0,
+          "queries": 5
+        },
+        "bootstrap": {
+          "advances": 32,
+          "queries": 97
+        },
+        "delivery0": {
+          "advances": 2,
+          "queries": 32
+        },
+        "delivery1": {
+          "advances": 3,
+          "queries": 32
+        },
+        "refusal": {
+          "advances": 0,
+          "queries": 21
+        },
+        "retained0": {
+          "advances": 0,
+          "queries": 14
+        },
+        "retained1": {
+          "advances": 0,
+          "queries": 14
+        },
+        "status": {
+          "advances": 0,
+          "queries": 4
+        },
+        "unknown": {
+          "advances": 3,
+          "queries": 47
+        }
+      },
+      "signed_transcript_sha256": "586eb69076c1e9a78be254c6ef275ed903bf13704c86cc0bfef4778711a6a174"
+    },
+    "maintenance-own-tls-delivery": {
+      "library": "16aaa73115fe21fe5e0c8a06628dbff6eb94bc79d6eca6b231442e49a46ba981",
+      "observed_admissions": 306,
+      "phases": {
+        "batch": {
+          "advances": 0,
+          "queries": 5
+        },
+        "bootstrap": {
+          "advances": 32,
+          "queries": 97
+        },
+        "delivery0": {
+          "advances": 2,
+          "queries": 32
+        },
+        "delivery1": {
+          "advances": 3,
+          "queries": 32
+        },
+        "refusal": {
+          "advances": 0,
+          "queries": 21
+        },
+        "retained0": {
+          "advances": 0,
+          "queries": 14
+        },
+        "retained1": {
+          "advances": 0,
+          "queries": 14
+        },
+        "status": {
+          "advances": 0,
+          "queries": 4
+        },
+        "unknown": {
+          "advances": 3,
+          "queries": 47
+        }
+      },
+      "signed_transcript_sha256": "f20371a86078af7b79d207fe42fc6afd5961f6e319301187fe867da541ddc3b1"
+    },
+    "v020-mutual-tls-delivery": {
+      "library": "ffef533801b5f9affc65b1a37ac397c67bb1da468e17ab8294f9621d92a3e847",
+      "observed_admissions": 315,
+      "phases": {
+        "batch": {
+          "advances": 0,
+          "queries": 5
+        },
+        "bootstrap": {
+          "advances": 32,
+          "queries": 97
+        },
+        "delivery0": {
+          "advances": 2,
+          "queries": 35
+        },
+        "delivery1": {
+          "advances": 3,
+          "queries": 36
+        },
+        "refusal": {
+          "advances": 0,
+          "queries": 21
+        },
+        "retained0": {
+          "advances": 0,
+          "queries": 14
+        },
+        "retained1": {
+          "advances": 0,
+          "queries": 14
+        },
+        "status": {
+          "advances": 0,
+          "queries": 4
+        },
+        "unknown": {
+          "advances": 3,
+          "queries": 49
+        }
+      },
+      "signed_transcript_sha256": "6a38fbd73ffb10172448fcd35d0e24fb2264b2097d5ae529b90b6b2bd5115ae1"
+    },
+    "v020-own-tls-delivery": {
+      "library": "ffef533801b5f9affc65b1a37ac397c67bb1da468e17ab8294f9621d92a3e847",
+      "observed_admissions": 315,
+      "phases": {
+        "batch": {
+          "advances": 0,
+          "queries": 5
+        },
+        "bootstrap": {
+          "advances": 32,
+          "queries": 97
+        },
+        "delivery0": {
+          "advances": 2,
+          "queries": 35
+        },
+        "delivery1": {
+          "advances": 3,
+          "queries": 36
+        },
+        "refusal": {
+          "advances": 0,
+          "queries": 21
+        },
+        "retained0": {
+          "advances": 0,
+          "queries": 14
+        },
+        "retained1": {
+          "advances": 0,
+          "queries": 14
+        },
+        "status": {
+          "advances": 0,
+          "queries": 4
+        },
+        "unknown": {
+          "advances": 3,
+          "queries": 49
+        }
+      },
+      "signed_transcript_sha256": "e9e9bc12474dd87828dacee60da44fa38c2146234a9ae86969d3c3106e179a02"
+    }
+  },
+  "maintained_runtime": "e092a079e9ff3732efe84f7a67fc53768cf97029",
+  "native_owners_after_repair": {
+    "own": {
+      "admissions": 306,
+      "distinct_application_readbacks": 2,
+      "per_phase": {
+        "batch": {
+          "advances": 0,
+          "queries": 5
+        },
+        "bootstrap": {
+          "advances": 32,
+          "queries": 97
+        },
+        "delivery0": {
+          "advances": 2,
+          "queries": 32
+        },
+        "delivery1": {
+          "advances": 3,
+          "queries": 32
+        },
+        "refusal": {
+          "advances": 0,
+          "queries": 21
+        },
+        "retained0": {
+          "advances": 0,
+          "queries": 14
+        },
+        "retained1": {
+          "advances": 0,
+          "queries": 14
+        },
+        "status": {
+          "advances": 0,
+          "queries": 4
+        },
+        "unknown": {
+          "advances": 3,
+          "queries": 47
+        }
+      }
+    },
+    "peer": {
+      "admissions": 306,
+      "distinct_application_readbacks": 2,
+      "per_phase": {
+        "batch": {
+          "advances": 0,
+          "queries": 5
+        },
+        "bootstrap": {
+          "advances": 32,
+          "queries": 97
+        },
+        "delivery0": {
+          "advances": 2,
+          "queries": 32
+        },
+        "delivery1": {
+          "advances": 3,
+          "queries": 32
+        },
+        "refusal": {
+          "advances": 0,
+          "queries": 21
+        },
+        "retained0": {
+          "advances": 0,
+          "queries": 14
+        },
+        "retained1": {
+          "advances": 0,
+          "queries": 14
+        },
+        "status": {
+          "advances": 0,
+          "queries": 4
+        },
+        "unknown": {
+          "advances": 3,
+          "queries": 47
+        }
+      }
+    }
+  },
+  "original_linux_archive_sha256": "3eacc05d6918597a5da4eb880112b8f26d86d6b60ffa605bcf3e99c1ee7487b5",
+  "original_linux_failure_job": 143464439645,
+  "published_reader_checks": {
+    "v020-own": {
+      "admissions": 315,
+      "applications": 2,
+      "cross_version_rejected": true
+    },
+    "v020-peer": {
+      "admissions": 315,
+      "applications": 2,
+      "cross_version_rejected": true
+    }
+  },
+  "released_apple_debug_archive": "114c0f0ef4654fb2f8a38de095a10e9b9e41f006df27902ba74af89b6dbd226a",
+  "repaired_pr_head": "d27796fdcf24133aca835f590db1982bd8b86928"
+}

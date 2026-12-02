@@ -1,0 +1,96 @@
+{
+  "control": "af4618c8065d7133adfb86e1d116577089161ff0",
+  "cpus": 128,
+  "effects": 3840,
+  "filesystem": "ext4",
+  "inputs_sha256": "38473008fb69743f255fc953db9c535618b283f67c8ad5cd646ec232b7768612",
+  "job": "19641747",
+  "node": "cn120",
+  "private_collector_scope": "Single node native x86-64, socket loopback, durable application files, no physical power-loss claim.",
+  "scores": {
+    "local-C1": {
+      "candidate": 30.0219215,
+      "control": 43.8926455,
+      "gate": {
+        "block_ratios": [
+          0.6867762895072319,
+          0.6844712896975716,
+          0.6903575674195573,
+          0.6831070251013419,
+          0.6805462947677582,
+          0.6863753298951079,
+          0.6796494286502186,
+          0.6799639931657567
+        ],
+        "blocks_meeting_target": 8,
+        "gate": true,
+        "pooled_ratio": 0.6839852362054596
+      },
+      "metric": "offered_1k_epoch1_median_ms"
+    },
+    "local-C4": {
+      "candidate": 118.20945875758039,
+      "control": 83.34500151597992,
+      "gate": {
+        "block_ratios": [
+          1.3882008534937902,
+          1.410546160568729,
+          1.4200315506156114,
+          1.4154147234736865,
+          1.4144600646780041,
+          1.4464928190035964,
+          1.4448357392795657,
+          1.4070552540228547
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "one_sided_bound": 1.4070552540228547,
+        "pooled_ratio": 1.4183149152011933
+      },
+      "metric": "confirmed_per_second"
+    },
+    "witness-C1": {
+      "candidate": 105.638734,
+      "control": 182.274185,
+      "gate": {
+        "block_ratios": [
+          0.5743532299297863,
+          0.6039744429781966,
+          0.569316138837104,
+          0.5719027842594293,
+          0.601227627733395,
+          0.5626068177575979,
+          0.6054959735259974,
+          0.5563208689534193
+        ],
+        "blocks_meeting_target": 8,
+        "gate": true,
+        "pooled_ratio": 0.5795594916526441
+      },
+      "metric": "offered_1k_epoch1_median_ms"
+    },
+    "witness-C4": {
+      "candidate": 20.742958776599796,
+      "control": 11.88949106249296,
+      "gate": {
+        "block_ratios": [
+          1.7604442300710337,
+          1.7115873307701117,
+          1.695930364721644,
+          1.7211765088901485,
+          1.7526764160727977,
+          1.7627296168704931,
+          1.7809768339149088,
+          1.774692453361166
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "one_sided_bound": 1.7115873307701117,
+        "pooled_ratio": 1.744646483821021
+      },
+      "metric": "confirmed_per_second"
+    }
+  },
+  "source": "e092a079e9ff3732efe84f7a67fc53768cf97029",
+  "source_inventory_sha256": "b6ba1a2d6bbf2488bd57643174aaa5ac386f19be8a3324a5818709988e879e07"
+}
