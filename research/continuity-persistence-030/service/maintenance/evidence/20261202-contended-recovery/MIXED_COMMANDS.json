@@ -1,0 +1,60 @@
+{
+  "assumed_device": "one verified physical store",
+  "checked_decisions": 2340,
+  "different_strength_snapshots": 370,
+  "maximum_callers_in_enumeration": 4,
+  "negative_controls": {
+    "ignore_per_file_push_failure": {
+      "command": "ORDER",
+      "medium_reported_success": true,
+      "others": [
+        [
+          "push_failed",
+          "ORDER"
+        ]
+      ],
+      "owner": "ORDER",
+      "uncovered_callers": [
+        1
+      ]
+    },
+    "include_late_arrivals": {
+      "command": "ORDER",
+      "medium_reported_success": true,
+      "others": [
+        [
+          "late",
+          "ORDER"
+        ]
+      ],
+      "owner": "ORDER",
+      "uncovered_callers": [
+        1
+      ]
+    },
+    "release_success_on_media_error": {
+      "command": "ORDER",
+      "medium_reported_success": false,
+      "others": [],
+      "owner": "ORDER",
+      "uncovered_callers": [
+        0
+      ]
+    },
+    "weak_command_for_durable_member": {
+      "command": "ORDER",
+      "medium_reported_success": true,
+      "others": [
+        [
+          "ready",
+          "DURABLE"
+        ]
+      ],
+      "owner": "ORDER",
+      "uncovered_callers": [
+        1
+      ]
+    }
+  },
+  "uncovered_successes": 0
+}

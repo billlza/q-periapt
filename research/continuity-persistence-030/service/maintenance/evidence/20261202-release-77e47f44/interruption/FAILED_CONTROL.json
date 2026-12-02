@@ -1,0 +1,10 @@
+{
+  "binary_sha256": "f2af35fee720c3c698ef3fce146fc2ab0e11ca29aec4768f0030a16ef46e2fcf",
+  "block": 5,
+  "elapsed_ns": 27164847000,
+  "exit": 101,
+  "lanes": 4,
+  "profile": "witness",
+  "test": "measure_concurrent_service",
+  "variant": "control"
+}

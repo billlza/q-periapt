@@ -1,0 +1,25 @@
+{
+  "observations": [
+    "test filesystem::media::commit::tests::only_the_old_snapshot_is_available_while_owner_completion_is_pending ... ok",
+    "test filesystem::media::commit::tests::owned_commit_child ... ok",
+    "test filesystem::media::commit::tests::owned_commit_child ... OWNED_MEDIA_CUT before-order old",
+    "test filesystem::media::commit::tests::owned_commit_child ... OWNED_MEDIA_CUT after-order old",
+    "test filesystem::media::commit::tests::owned_commit_child ... OWNED_MEDIA_CUT before-full new",
+    "test filesystem::media::commit::tests::owned_commit_child ... OWNED_MEDIA_CUT after-full new",
+    "test filesystem::media::commit::tests::owned_commit_child ... ok",
+    "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 87 filtered out; finished in 0.29s",
+    "OWNED_MEDIA_CUT failed-full new",
+    "test filesystem::media::drains::file_tests::two_file_child ... ok",
+    "test filesystem::media::drains::tests::a_collection_window_requires_recent_successful_enrolment ... ok",
+    "test filesystem::media::drains::tests::a_durable_waiter_promotes_an_ordering_leaders_command ... ok",
+    "test filesystem::media::drains::tests::a_full_after_an_ordering_snapshot_needs_a_later_full_success ... ok",
+    "test filesystem::media::drains::tests::arrival_after_snapshot_waits_for_its_own_flush ... ok",
+    "test filesystem::media::drains::tests::every_preflushed_member_observes_the_same_real_result ... ok",
+    "test filesystem::media::drains::tests::four_preflushed_waiters_wake_the_collector_and_share_its_error ... ok",
+    "test filesystem::media::drains::tests::refused_push_never_enrols_and_full_queue_uses_its_own_flush ... ok",
+    "test filesystem::media::drains::tests::unwinding_leader_wakes_every_member_with_a_failure ... ok",
+    "test filesystem::media::probe::tests::incomplete_virtual_and_multi_store_volumes_cannot_share_a_media_completion ... ok",
+    "test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 73 filtered out; finished in 6.78s"
+  ],
+  "original_log_sha256": "1ead5d9b5aa606886d69d91a01a1a77e9d92c477d8b76ad7a5cef00796b7ab0d"
+}

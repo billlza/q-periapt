@@ -1,0 +1,54 @@
+{
+  "debug": {
+    "identity": "OPENSSL_HEADER OpenSSL 3.5.9 29 Sep 2026\nOPENSSL_RUNTIME OpenSSL 3.5.9 29 Sep 2026",
+    "version": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)"
+  },
+  "debug-qualification": {
+    "job": "19643064",
+    "originals": {
+      "CONTINUITY_PACKAGE.json": "2eb5c9892715c44f0dfac607a5c8802fe0fb8501d4252f82c474ea14c7630a97",
+      "ENVIRONMENT.txt": "fcfc9799b71aa869cc6214015f1c088946f7b7bbb27cf5ab102e1e526ed2a755",
+      "EXIT_CODE": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "SDK_ADMISSION.json": "12c00a6a66c16b8763212b18a3b469154c9b0966de163fb1f5e6695cf0d46469",
+      "trace.log": "109f4757a95706b7e9f098e8c9518d2097e8e2878f585ead92737e01a0d94d91"
+    },
+    "profiles": [
+      "debug"
+    ],
+    "source": "32d30f1cb25c7767d8ea72e00279927eeaf61c57"
+  },
+  "native-qualification": {
+    "job": "19643062",
+    "originals": {
+      "CONTINUITY_PACKAGE.json": "b18b7f30b44d085f5a6d3f91f68b724b9f27258c593069f1652fab67c85d2ff2",
+      "C_CONSUMER.json": "1c2815fd333fd7e094496d7d3b7928c062b15d79e9bf61a96008d1922b209755",
+      "ENVIRONMENT.txt": "a80c7fcee8194ac5211f8a6a7e562ea40d668f26620034ee3844d6e3ead647ca",
+      "SDK_ADMISSION.json": "4da0fcaa01032f017efd59c3d4036c65773602b8f2c1117fcfbe42903fa21cd4",
+      "TERMINAL.json": "a1064b3738a4af56f2c3105f8ca6b95d4677207e3af8adcec9a932ab276fb3e3",
+      "job.stdout": "9b3c4bd898c22887dca9cfdfcb9afbaad6ced1a7b9c908451a80255a777694bb"
+    },
+    "profiles": [
+      "debug",
+      "release"
+    ],
+    "source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a"
+  },
+  "release": {
+    "identity": "OPENSSL_HEADER OpenSSL 3.5.9 29 Sep 2026\nOPENSSL_RUNTIME OpenSSL 3.5.9 29 Sep 2026",
+    "version": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.5 27 Jan 2026)"
+  },
+  "release-qualification": {
+    "job": "19643065",
+    "originals": {
+      "CONTINUITY_PACKAGE.json": "dce2f1e1f342ffd4d164119d9704a3dca9c9a68c3bb5b968c70af87831526704",
+      "ENVIRONMENT.txt": "df5a9f47fd5fc021a4633180b9d7a5f8ab2ac76327c5ea14909f315a1004f3c1",
+      "EXIT_CODE": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "SDK_ADMISSION.json": "12c00a6a66c16b8763212b18a3b469154c9b0966de163fb1f5e6695cf0d46469",
+      "trace.log": "57b1ced45e3bbafad73e5ecbead1a0fede16cc4b6f6fdcdb21be47ae86e58095"
+    },
+    "profiles": [
+      "release"
+    ],
+    "source": "32d30f1cb25c7767d8ea72e00279927eeaf61c57"
+  }
+}

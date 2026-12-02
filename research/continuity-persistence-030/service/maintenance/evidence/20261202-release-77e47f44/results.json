@@ -1,0 +1,64 @@
+{
+  "independently_reopened_effects": 3840,
+  "pairs": [
+    "020-maintenance"
+  ],
+  "rows": [
+    {
+      "comparison": "020-maintenance",
+      "confirmed_per_arm": 768,
+      "confirmed_per_second": [
+        12.62661413278627,
+        15.07034580608281
+      ],
+      "latency_blocks_meeting_target": 8,
+      "latency_gate": true,
+      "latency_reduction_percent": 45.4053707363719,
+      "median_media_counts_per_four_pair_window": {
+        "candidate": [
+          2096.0,
+          1048.0,
+          1288.0,
+          1245.5
+        ]
+      },
+      "offered_p50_ms": [
+        163.016417,
+        88.9982085
+      ],
+      "offered_samples_per_arm": 32,
+      "profile": "local",
+      "throughput_blocks_meeting_target": 0,
+      "throughput_gate": false,
+      "throughput_ratio": 1.193538160554946
+    },
+    {
+      "comparison": "020-maintenance",
+      "confirmed_per_arm": 768,
+      "confirmed_per_second": [
+        5.731423528900743,
+        9.100947810918345
+      ],
+      "latency_blocks_meeting_target": 8,
+      "latency_gate": true,
+      "latency_reduction_percent": 44.12758514695591,
+      "median_media_counts_per_four_pair_window": {
+        "candidate": [
+          3144.0,
+          1572.0,
+          1812.0,
+          1793.5
+        ]
+      },
+      "offered_p50_ms": [
+        292.387875,
+        163.3641665
+      ],
+      "offered_samples_per_arm": 32,
+      "profile": "witness",
+      "throughput_blocks_meeting_target": 0,
+      "throughput_gate": false,
+      "throughput_ratio": 1.587903557471674
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import runpy
+import tarfile
 
 HERE = Path(__file__).resolve().parent
 EVIDENCE = HERE / "evidence"
@@ -68,6 +69,56 @@ def installed_tls():
     return {name: row["exchanges"] for name, row in public.items()}
 
 
+def tablet(revision):
+    device = EVIDENCE / "20261202-ipad-existing"
+    suffix = revision[:8]
+    source = device / ("producer-" + suffix)
+    selected = device / ("SELECTED_WEB_" + suffix + ".json")
+    record = read(selected)
+    raw = read(source / "OBSERVED.json")
+    capture = read(source / "CANDIDATE_WEB.json")
+    restored = read(device / ("INSPECTOR_CLOSED_" + suffix + ".json"))
+    require(record["source"] == raw["source"] == capture["source"] == restored["source"] == revision,
+            "different sources in the tablet records")
+    require(digest(source / "OBSERVED.json") == capture["raw_evidence_sha256"] == record["raw_evidence_sha256"]
+            and digest(selected) == restored["selected_web_receipt_sha256"], "tablet receipt digest differs")
+    package = source / "q-periapt-sdk-wasm-0.2.1.tgz"
+    require(digest(package) == raw["archive_sha256"] == capture["archive_sha256"] == record["candidate_archive_sha256"],
+            "different tablet distribution")
+    resources = {item["file"]: item for item in raw["package_files_delivered"]}
+    expected_names = {item["file"] for item in read(device / "WEB_SDK.json")["verified_resources"]}
+    require(set(resources) == expected_names and len(resources) == len(raw["package_files_delivered"]) == 12
+            and resources == {item["file"]: item for item in record["resources"]}, "tablet resource population differs")
+    with tarfile.open(package) as archive:
+        manifest = archive.extractfile("package/PACKAGE_CONTENTS.json").read()
+        require(hashlib.sha256(manifest).hexdigest() == record["manifest_sha256"], "wrong SDK manifest")
+        files = json.loads(manifest)["files"]
+        for name, row in resources.items():
+            if name == "policy.json":
+                data = (source / name).read_bytes()
+            else:
+                member = archive.getmember("package/" + name)
+                require(member.isfile() and member.size == row["bytes"], "wrong browser module size")
+                data = archive.extractfile(member).read()
+                require(files[name] == {"bytes": len(data), "sha256": row["sha256"]}, "wrong manifest entry")
+            require(row == {"file": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()},
+                    "different bytes delivered to Safari")
+    wasm = resources["web/q_periapt_sdk_wasm_bg.wasm"]
+    response = raw["browser_result"]
+    require(capture["wasm_bytes"] == wasm["bytes"] and capture["wasm_sha256"] == wasm["sha256"]
+            and capture["verified_resources"] == 12 and not raw["transport_errors"], "incomplete wired execution")
+    require(response == record["browser"] == capture["result"] and response["run"] == raw["case"]
+            and all(response[key] is True for key in ("success", "wasm", "agreement", "otherContextDistinct"))
+            and response["ciphertextBytes"] == 1120 and response["exporterBytes"] == 32, "browser result differs")
+    require(restored["switch"]["verified"] is True and restored["switch"]["after"] is False
+            and restored["independent_wired_observation"]["wireless"] is False
+            and restored["independent_wired_observation"]["enabled"] is False, "missing USB setting readback")
+    return {"source": revision, "producer_run": record["producer_run"], "producer_artifact": record["producer_artifact"],
+            "archive_sha256": digest(package), "wasm_bytes": wasm["bytes"], "packaged_resources": 11,
+            "external_policy_vectors": 1, "ciphertext_bytes": response["ciphertextBytes"],
+            "exporter_bytes": response["exporterBytes"], "final_web_inspector_enabled": False}
+
+
 def contended():
     root = EVIDENCE / "20261202-macos-contended"
     definition = read(HERE / "contended-inputs.json")
@@ -99,6 +150,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--linux-source", action="append", default=[])
     p.add_argument("--include-contended", action="store_true")
+    p.add_argument("--tablet-source")
     args = p.parse_args()
     require(len(args.linux_source) == len(set(args.linux_source)), "duplicate source")
     result = {"maintenance_linux": {source: maintenance(source) for source in args.linux_source},
@@ -106,6 +158,8 @@ def main():
               "installed_tls_exchanges": installed_tls()}
     if args.include_contended:
         result["contended"] = contended()
+    if args.tablet_source:
+        result["tablet"] = tablet(args.tablet_source)
     print(json.dumps(result, sort_keys=True, indent=2))
 
 

@@ -1,0 +1,94 @@
+{
+  "browser": {
+    "agreement": true,
+    "ciphertextBytes": 1120,
+    "exporterBytes": 32,
+    "otherContextDistinct": true,
+    "platform": "MacIntel",
+    "run": "32c61c88f64fa253e6b498d8de7a30ed",
+    "success": true,
+    "touches": 5,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+    "wasm": true
+  },
+  "candidate_archive_sha256": "6476a168a35e508d21e40470dd762ad52298877f7b9b1ee24f24b6fc41593e8a",
+  "inspection_permission": {
+    "after": true,
+    "before": true,
+    "independent_reconnection": true
+  },
+  "manifest_sha256": "1c7e959cacc4f525fdfd61b70000d5a592b8e634750e75bb99a761f8b80d9132",
+  "method": "Freshly executed current browser distribution over paired USB",
+  "model": "iPad Pro 11-inch (M4)",
+  "original_observed_browser_receipt": "0e06c63779f68ddb9649b43a9040e80706556f829f6bfb9eb206cb6684703f4e",
+  "pr_head": "18437b5a356cd7e0e1b8b9be6554e6d785f91edc",
+  "previous_source": "e092a079e9ff3732efe84f7a67fc53768cf97029",
+  "producer_artifact": 15636207372,
+  "producer_run": 46933356409,
+  "producer_sha256": "sha256:3d358f095b2ce8ab43f2cc6b86ffe7fe8ee309cede8ab153de593f853a2ad8ec",
+  "raw_evidence_sha256": "e44d947c7f219572cbb901a77296d67c22785322896d1a6a65dc1a8d2eb8d207",
+  "resources": [
+    {
+      "bytes": 3504,
+      "file": "web/index.js",
+      "sha256": "5a61df9e31ce519fbdb1d1d84b4567324c85f97debb06a86ef8e4396b350788c"
+    },
+    {
+      "bytes": 244011,
+      "file": "web/q_periapt_sdk_wasm.js",
+      "sha256": "2dfcc84205ccd7730f330ac66ba77a256414c764f7695021af98878d340ca5dd"
+    },
+    {
+      "bytes": 2704,
+      "file": "web/application.js",
+      "sha256": "d25c682910de68933c939a99acef8ddbfaa793b1874b44fb21e226c92187a036"
+    },
+    {
+      "bytes": 4558,
+      "file": "web/bounded-fetch.js",
+      "sha256": "e4debc248756f6e643e022222b90876b3b4cfdb674ee892c3d89baa796244c28"
+    },
+    {
+      "bytes": 1205,
+      "file": "web/input.mjs",
+      "sha256": "9c50fe62d1edc247af7222d103f0ab6cd361d43d835e77ffe451e6a634614219"
+    },
+    {
+      "bytes": 20975,
+      "file": "web/storage-root.js",
+      "sha256": "0a87b7410ca265b0fa66c7e8963ab75ee0a19de55e9531f8df04c086fcd45ac2"
+    },
+    {
+      "bytes": 2376,
+      "file": "web/storage-io.js",
+      "sha256": "e5e4be3695332dd6afb4f5e7b1345adb06e7974272f081b517f474f311f10388"
+    },
+    {
+      "bytes": 7259,
+      "file": "web/storage-catalogue.js",
+      "sha256": "ecbe1666155e30d6134a175029f829255565efd989b2d5eccb8d0ee4fbf478ea"
+    },
+    {
+      "bytes": 4683,
+      "file": "web/storage-database.js",
+      "sha256": "03eaea77e21cb5d8716b52550f10d02ca1dba9d8165b16d38a95a3148e66fac9"
+    },
+    {
+      "bytes": 1417,
+      "file": "web/storage-opening.js",
+      "sha256": "0c55e5ee5a498c95066aeae7e0c583aecf0db15df41cf66ee25709ddc89a9b98"
+    },
+    {
+      "bytes": 5433409,
+      "file": "web/q_periapt_sdk_wasm_bg.wasm",
+      "sha256": "ffd9a0e48fef74700c6952683c574974431c0839d3a7437d4fb6611b191be938"
+    },
+    {
+      "bytes": 11198,
+      "file": "policy.json",
+      "sha256": "83110fa4c73679e7b4b8d117cffe4f8388408500de2a354fb3d7982a129382f5"
+    }
+  ],
+  "source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a",
+  "tree": "9fa4a5f60e8aa60e73af977334547a7e102f9b30"
+}

@@ -1,0 +1,22 @@
+{
+  "complete_offered_archive_sha256": "aaee77296383c4ece92bf43ab5f17fa521c8a7a012859e420d523bf2f1e8e3b0",
+  "events": [
+    "2026-12-02 17:32:30 +0000 Sleep               \tEntering Sleep state due to 'Clamshell Sleep':TCPKeepAlive=active Using AC (Charge:100%) 7 secs    ",
+    "2026-12-02 17:32:44 +0000 Sleep               \tEntering Sleep state due to 'Maintenance Sleep':TCPKeepAlive=active Using Batt (Charge:100%) 538 secs  "
+  ],
+  "interrupted_control": {
+    "binary_sha256": "f2af35fee720c3c698ef3fce146fc2ab0e11ca29aec4768f0030a16ef46e2fcf",
+    "block": 5,
+    "elapsed_ns": 27164847000,
+    "exit": 101,
+    "lanes": 4,
+    "profile": "witness",
+    "test": "measure_concurrent_service",
+    "variant": "control"
+  },
+  "new_attempt_started_utc": "2026-12-02T19:25:42.421977+00:00",
+  "original_failure_sha256": "98d3539e22e2248f6cc818a45d9989c85c344a8de0615996922cbff719ef971d",
+  "registered_pin": "c48f4e6974b38e2c18d9d5a1126b8bcdcd9fee1dbd8c3056bda8229d99b9a152",
+  "rule": "The entire original C4 schedule is repeated for both arms and both profiles. Incomplete blocks are retained separately.",
+  "source": "77e47f44e2b7fe4498b817a54e32fceafc8378ed"
+}

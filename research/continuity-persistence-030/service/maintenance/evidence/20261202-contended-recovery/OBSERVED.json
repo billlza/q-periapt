@@ -1,0 +1,64 @@
+{
+  "control_count": 19,
+  "interruption": {
+    "after-full": "new",
+    "after-order": "old",
+    "before-full": "new",
+    "before-order": "old",
+    "failed-full": "new"
+  },
+  "mixed_versions": {
+    "candidate-to-release-peer-release": {
+      "application_readbacks": 2,
+      "context": "5f99da7637ff45974f639213a9539436d557562a2c3a731f7ffdd3c7e85e8331",
+      "enrollment_roster_refresh": true,
+      "exact_outbox": true,
+      "fresh_bootstrap_refused": true,
+      "independent_processes": true,
+      "injected_protocol_clock": true,
+      "message": "000000000000000000000000000000009c67e38f7881bc01d5859100245bffcd",
+      "original_context": true,
+      "original_wire_sha256": "844071f3bf4596f9ab4e5743cbcc14492c6fb39e5d7268c49dce84c57d69d127",
+      "session": "253f3344dbe9812e5f6c736e42349e111d7c652e81a23bde3ab456304d5ba879",
+      "test_protocol_time": 1796232391,
+      "unknown_commit_reconciled": true
+    },
+    "release-to-candidate-peer-candidate": {
+      "application_readbacks": 2,
+      "context": "94f4cf7d8d772aac7e6bda785996fcb17737b02beb75754818efdb0f920460f5",
+      "enrollment_roster_refresh": true,
+      "exact_outbox": true,
+      "fresh_bootstrap_refused": true,
+      "independent_processes": true,
+      "injected_protocol_clock": true,
+      "message": "00000000000000000000000000000000d14785c15cb9caa3c63e91ad3464431b",
+      "original_context": true,
+      "original_wire_sha256": "61ddf0d2899fde84836f730d3f2d83f346f291028544e685db6187f374895739",
+      "session": "c6a148d02ea56865d745b3feb80bb1c7c47f166e9c95e4aa070cb180b25d4d45",
+      "test_protocol_time": 1796232385,
+      "unknown_commit_reconciled": true
+    },
+    "release-to-candidate-peer-release": {
+      "application_readbacks": 2,
+      "context": "0a9540b4d17ad13446153b7ba5ad7129b23bc4898ada26ed956a35ea6611d4b9",
+      "enrollment_roster_refresh": true,
+      "exact_outbox": true,
+      "fresh_bootstrap_refused": true,
+      "independent_processes": true,
+      "injected_protocol_clock": true,
+      "message": "000000000000000000000000000000003a30751bffc65afba247b34ce6ab95ce",
+      "original_context": true,
+      "original_wire_sha256": "cddc57c82cb9a0a371a862aacd3aff1295a2a9f8750c1ed6f6737619433c5b5b",
+      "session": "7853e682cc822810c86090bc513955d784621965126bf6ed9460ea7277410dd0",
+      "test_protocol_time": 1796232379,
+      "unknown_commit_reconciled": true
+    }
+  },
+  "physical_tests": 15,
+  "product_patch": "28018432978be8ae6ebfc23da20b7c179ad63f756b56e672cc6fe41c7eed4156",
+  "raw_log_sha256": "1ead5d9b5aa606886d69d91a01a1a77e9d92c477d8b76ad7a5cef00796b7ab0d",
+  "recovery_sha256": "cab19c9e90a9492c0a15329105a619ee878c5e7363cb527caae473aee0c180f0",
+  "registration": "12a13728f23016bc13df181503d973c534c22552",
+  "release_source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a",
+  "tool_patch": "b19d8c8b55e03bc7e39ceaf948e1ce024a2904fbf5af01817fd804f96f287f4b"
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-02T19:25:52.681170+00:00",
+  "device": "iPad Pro 11-inch (M4)",
+  "independent_wired_observation": {
+    "enabled": false,
+    "failure": "device reports Safari Web Inspector is disabled",
+    "service": "Web Inspector",
+    "wireless": false
+  },
+  "observed_before_browser_run": true,
+  "selected_web_receipt_sha256": "d47bf5d29a4242e0f8d386b8bb08a8d570d03cd6fd8e02c40c62dc1ee7a9b341",
+  "setting_after_requested_restoration": false,
+  "source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a",
+  "switch": {
+    "after": false,
+    "before": true,
+    "host_exit": 0,
+    "requested": false,
+    "utc": "2026-12-02T19:25:42.516041+00:00",
+    "verified": true
+  }
+}

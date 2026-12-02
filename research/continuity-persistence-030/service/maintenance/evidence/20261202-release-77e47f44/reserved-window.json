@@ -1,0 +1,14 @@
+{
+  "binaries": {
+    "concurrent_service": "ba71915e9432c4e5606832813f992d1981af49a086c8f4040e0668aa411362ff",
+    "journal_lifecycle": "3e83d8305ab250d09de0f4af707e8672a10a4c4a73d643221f26b16c6182961d"
+  },
+  "isolated_compiler_outputs": true,
+  "opened": "2026-12-02T17:20:41.766827+00:00",
+  "pins": {
+    "020-maintenance": "c48f4e6974b38e2c18d9d5a1126b8bcdcd9fee1dbd8c3056bda8229d99b9a152"
+  },
+  "power_at_start": "Now drawing from 'AC Power'",
+  "release_readbacks_gated": true,
+  "source": "77e47f44e2b7fe4498b817a54e32fceafc8378ed"
+}

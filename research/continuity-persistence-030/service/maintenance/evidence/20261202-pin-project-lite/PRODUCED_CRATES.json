@@ -1,0 +1,59 @@
+{
+  "ci_run": 46933356409,
+  "hosted_sdk_sha256": "422aab75ce4fde230148827671facda04b676548a588ac45434f9c39f85b1e01",
+  "hosted_workflow_zip_sha256": "d003ea0fb0bf5f2a64d982a04dbb9e628212db5b40c43c519c716bc96f64a85d",
+  "local_sdk_sha256": "1f489e5e408aa71a6a3b4781b846d5d089dfcda5c62f1a2d55dfac21ed681ad3",
+  "packages": {
+    "q-periapt-backends": {
+      "bytes": 4946130,
+      "sha256": "2e52154f265fd6ba6f30ca3827551ffff047294d5a67731388dfc348b8ce6597"
+    },
+    "q-periapt-cli": {
+      "bytes": 65048,
+      "sha256": "06b9de15d536a6485538ff65a1b8991ece19cbf5034911c521a8c37768bf33ef"
+    },
+    "q-periapt-core": {
+      "bytes": 19868,
+      "sha256": "4a3ca9f8cf343ed6503fff8ce91c5a8c5631d3e4cfd328c7d5403b2bb4cb85e2"
+    },
+    "q-periapt-ffi": {
+      "bytes": 99389,
+      "sha256": "78caa6aa5d0f912270864ceda3544f9b93e427e958e7d330d6c7718aa306ee91"
+    },
+    "q-periapt-host-store": {
+      "bytes": 110552,
+      "sha256": "532a35128871a96f8b5ba7add1799580d95e0790dfb5d52fc7612b3611a0eaba"
+    },
+    "q-periapt-kem": {
+      "bytes": 13009,
+      "sha256": "0a670b1daecee21af533ca8fd41728793949f3700e5426c2873481edfba97d9a"
+    },
+    "q-periapt-mlkem-native-sys": {
+      "bytes": 238490,
+      "sha256": "39729392ccb8925161698a6dccca05fb1b1ece5785a25647a599228b946dc27b"
+    },
+    "q-periapt-policy": {
+      "bytes": 22894,
+      "sha256": "2761d4ca192917d919cea40db0af3cf142f7afe706bcd89d422251a67e0998db"
+    },
+    "q-periapt-rustls": {
+      "bytes": 52938,
+      "sha256": "129e42b0ddd671538e392f49eb665df70fcfcaad971662eca71ce16066cc3ad7"
+    },
+    "q-periapt-sdk": {
+      "bytes": 34905,
+      "sha256": "5752ff44d06b2fa1a5b3d8789edcc0a7a5f480d6becb7332546bd281c1689496"
+    },
+    "q-periapt-sig": {
+      "bytes": 7912,
+      "sha256": "11a58218a78f19ad1abe76d8ef083519a4dd8e8e99de39d556fc100d1e121730"
+    },
+    "q-periapt-wasm": {
+      "bytes": 23433,
+      "sha256": "329472ef6fa834cdf7c93af30d67ef00299bc7ef9235a1a842538639cb43bb24"
+    }
+  },
+  "source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a",
+  "tree": "9fa4a5f60e8aa60e73af977334547a7e102f9b30",
+  "workflow_head": "18437b5a356cd7e0e1b8b9be6554e6d785f91edc"
+}

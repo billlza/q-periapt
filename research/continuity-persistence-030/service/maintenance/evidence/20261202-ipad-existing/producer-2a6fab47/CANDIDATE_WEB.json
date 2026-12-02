@@ -1,0 +1,22 @@
+{
+  "archive_sha256": "6476a168a35e508d21e40470dd762ad52298877f7b9b1ee24f24b6fc41593e8a",
+  "raw_evidence_sha256": "e44d947c7f219572cbb901a77296d67c22785322896d1a6a65dc1a8d2eb8d207",
+  "result": {
+    "agreement": true,
+    "ciphertextBytes": 1120,
+    "exporterBytes": 32,
+    "otherContextDistinct": true,
+    "platform": "MacIntel",
+    "run": "32c61c88f64fa253e6b498d8de7a30ed",
+    "success": true,
+    "touches": 5,
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+    "wasm": true
+  },
+  "source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a",
+  "transport": "paired USB WebKit Inspector; unmodified registered modules and WASM; new dedicated iPad Safari tab",
+  "utc": "2026-12-02T19:23:52.227535+00:00",
+  "verified_resources": 12,
+  "wasm_bytes": 5433409,
+  "wasm_sha256": "ffd9a0e48fef74700c6952683c574974431c0839d3a7437d4fb6611b191be938"
+}

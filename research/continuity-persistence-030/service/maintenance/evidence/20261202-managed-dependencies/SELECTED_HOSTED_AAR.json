@@ -1,0 +1,29 @@
+{
+  "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+  "archive_members": 163,
+  "ci_artifact": 15636637163,
+  "ci_run": 46933356409,
+  "compared_at": "2026-12-02T19:38:06.166804+00:00",
+  "fresh_device_execution": false,
+  "instrumentation": "INSTRUMENTATION_RESULT: lifecycle=SDK_ANDROID_TASK_INPUT_PASS\nINSTRUMENTATION_CODE: -1\n",
+  "model": "SM-S948U1",
+  "original_observed_at": "2026-12-02T15:43:46.196263+00:00",
+  "physical_artifact": 15618294535,
+  "physical_ci_run": 46907379828,
+  "physical_record_sha256": "8f8e9765c45a1ad775f63debc39c1752596d68a16e03986001b32d1ecd88dfbc",
+  "physical_result": {
+    "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+    "abi": "arm64-v8a",
+    "apk_sha256": "92a6c7d7184971121c8dddc6162f283d4b6691e5cf95b00ab5a22794d0f6c7df",
+    "device_api": "37",
+    "facade": "aar",
+    "passed": true,
+    "sdk_jar_sha256": "491d4309dfeee4f980a30d77879bd0fcfb10484306147b7d142478893b58147b"
+  },
+  "physical_source": "bff9257f1bc1a93044516aa1e021dade22524311",
+  "previous_and_current_aar_byte_identical": true,
+  "result_sha256": "7ba9c29f60aa02f53ce31ecec5592efb6f0277cbe93a83770fd1ec03cb8c2937",
+  "source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a",
+  "tree": "9fa4a5f60e8aa60e73af977334547a7e102f9b30",
+  "workflow_container_sha256": "sha256:51f057717e933d586605574112f6f8e351e3471d233e2c232d29e69924c4de6e"
+}
