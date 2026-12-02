@@ -12,6 +12,13 @@ event discloses entropy from another epoch. This gives the multi-epoch
 secrecy statement alongside the native theorem for one send after the
 next rekey.
 
+The model represents reservation and save at phase boundaries. It has
+no crash, reopen or failed-write transitions. Its unbounded-epoch result
+therefore concerns this symbolic transition system; the native failure
+and persistence ordering is handled by the separate computational
+correspondence. Appendix~\ref{app:symbolic-model} gives the facts, rules
+and exact secrecy query from the checked certificate.
+
 Let $\tau$ be a trace of that model. Write
 $\mathsf{SessionKeys}(s,a,b)$ for the actual identity keys associated with session
 $s$, $\mathsf{KeyReserved}(s,e,P)$ and $\mathsf{EncapReserved}(s,e,Q)$ for the

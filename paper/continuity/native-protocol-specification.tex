@@ -1,0 +1,476 @@
+\section{Native protocol and persistence semantics}
+\label{app:native-protocol}
+
+An endpoint saves a rekey reservation before using it, and saves a message
+plan before encrypting it. A crash can therefore occur between the draw,
+the computation and the release of its result. This appendix specifies
+those boundaries for the established-session profile used in
+Sections~\ref{sec:live-core-instantiation} and
+\ref{sec:native-online-chain}. Its transitions retain the actual guards,
+private computations, durable outcomes and output audiences of the pinned
+program. The source identities and inspected ranges are recorded in
+Appendices~\ref{app:joint-artifacts}, \ref{app:contextbound-source} and
+\ref{app:native-online-chain}.
+
+\subsection{State and admitted calls}
+\label{app:native-supported-calls}
+
+Start from the next rekey of one established session. Its two endpoints
+have the same preceding root, confirmed epoch and control parent, and no
+pending rekey. The context fixes the session identifier, the two device
+identities, their roles, the admitted policy and journal ownership. The
+preparation producing this state is executed and counted, or its auxiliary
+input is independent of the initially sampled ideal oracles and hidden
+values, as specified in Section~\ref{sec:contextbound-connection}.
+Each endpoint has one authoritative journal history. A captured copy
+remains available to the observer as data.
+
+Write an endpoint's storage state as $(D,\mu,V)$. Here $D$ contains the
+current image, an optional complete pending-write intent and the declared
+historical objects; $\mu$ is either an open journal owner or closed; and
+$V$ is the transaction-private candidate and current substep, if a call is
+running. Decoding a live session in an image gives
+\[
+ (\mathit{sid},\mathit{role},\mathit{source},R,c,p,
+     e_{\rm s},e_{\rm r},\Pi,\mathit{last},\{\mathcal T_q\}_q).
+\]
+The field $R$ is \texttt{state.rekey}; $c$ and $p$ are the confirmed epoch
+and control-parent digest; $e_{\rm s},e_{\rm r}$ are the send and receive
+epochs; $\Pi$ is the pending control plan; and $\mathit{last}$ holds the
+four complete wires of the last completed exchange. The bootstrap-source
+handle and context binding remain fixed. The next target is $e=c+1$,
+provided it is below $2^{64}-1$. Role 1 proposes odd targets and role 2
+proposes even targets. These roles are also the global message directions.
+
+For each retained epoch, the traffic entry $\mathcal T_q$ contains two
+chain seeds, two directional ACK keys, send and receive counters
+$(n^{\rm s}_q,n^{\rm r}_q)$, acknowledged and consumed floors
+$(f^{\rm s}_q,f^{\rm r}_q)$, a send-closed flag, an optional receive limit,
+a skipped-key map, an optional send plan, an outbox and an inbox. A send
+plan contains the exact $(\mathit{id},m,ad)$; an outbox entry contains
+the ciphertext wire and its send-intent digest. An inbox entry contains
+its index, receive-intent digest, plaintext and consumed flag. The core
+keeps the source's resolution state at \texttt{Unrequested} and its
+session-closure field empty.
+
+The call alphabet is the following finite collection of schemas, with
+arguments and lengths bounded before interaction:
+\begin{itemize}
+\item control: \textsf{PrepareOffer}, \textsf{RespondOffer}$(O)$,
+  \textsf{AcceptResponse}$(P)$, \textsf{FinishFinal}$(F)$,
+  \textsf{AcceptReceipt}$(A)$ and \textsf{ControlOutbox}$(e,f)$;
+\item application and traffic: \textsf{NextId},
+  \textsf{Send}$(\mathit{id},m,ad)$,
+  \textsf{Resume}$(\mathit{id})$, \textsf{Receive}$(w,ad)$,
+  \textsf{Consume}$(\mathit{id})$, \textsf{MakeACK}$(q)$ and
+  \textsf{AcceptACK}$(w)$;
+\item storage and observation: the persistence substeps below,
+  \textsf{Crash}, \textsf{Close}, \textsf{Reopen}, passive copying and
+  capture, the typed disclosures in Appendix~\ref{app:native-experiment},
+  and public status, progress, head and intent-metadata queries.
+\end{itemize}
+Calls on another session use the same transition schemas with that
+session's state. Their aggregate writes can change the physical image
+containing the selected session. A front-end action denotes its expansion
+into these calls when it supplies exactly their outputs. In particular,
+the source's separately signed rekey-request preparation is not an
+additional oracle of this profile. Cleanup, resolution and fanout have
+the separate report interface described in
+Section~\ref{sec:native-correspondence}. Restoring a captured image as a
+second active history, importing a selected private owner into another
+SDK interface, and submitting modified disk bytes are outside this call
+alphabet. The active network can submit arbitrary public control,
+message and ACK wires through the listed receive calls.
+
+Every live call first loads an authenticated image and checks its journal
+identity, owner, protection and context binding. The native admission
+checks also enforce the current policy, account/roster authority and any
+required witness evidence. Before returning dispatchable bytes or a
+payload, the release check is run at its source site; thus a call can
+have committed a state change and still fail to release an output.
+Read-only status calls use their own authentication and ownership checks
+and can remain available after live-operation admission has expired.
+We retain these checks and their actual errors as guards. They use the
+declared public context, authority state and corresponding authentication
+interfaces.
+
+The source retains at most four consecutive traffic epochs, 64 outstanding
+entries per direction and epoch, and 128 skipped keys. Plaintexts have at
+most $16\,384$ bytes and application associated data at most $1024$ bytes.
+The signed policy supplies the application-send allowance $N$. New input
+is admitted only if
+\[
+ \sum_{q=c}^{e_{\rm s}}n^{\rm s}_q+
+       \mathbf1[\mathcal T_{e_{\rm s}}\text{ has a pending send}]<N.
+\]
+An existing exact reservation keeps its admitted slot. Receive indices
+and signed closing counts are checked against $N$ as well. A rekey that
+would retire an older traffic entry requires that entry to have closed
+both directions, have no pending send or unacknowledged outbox, and have
+consumed the peer's signed prefix. The source may then discard skipped
+indices outside that prefix and already-consumed metadata. A pending
+application send suspends cutover. These bounds produce the source's
+capacity, retirement and suspension outcomes; they are distinct from
+the proof's predetermined lifetime and query budgets.
+
+\subsection{Control state and authenticated flights}
+\label{app:native-control-semantics}
+
+The offer binds the profile and context digests, session, preceding and
+target epochs, proposer role, control parent and hybrid public key. The
+response binds the same control coordinates, the responder role, a
+digest of the complete signed offer and the hybrid ciphertext. Its
+confirmation tag authenticates this response core. The final binds the
+complete offer and response wires and the proposer's old sending-chain
+length. The receipt also binds the complete final wire and the responder's
+old sending-chain length. Final and receipt have their own confirmation
+keys and purpose-bound signatures; their tags are those in
+\eqref{eq:native-confirmation-tag}. All wire digests include the envelope
+and signature bytes. On completion the parent becomes the domain-separated
+digest of $O\Vert P\Vert F\Vert A$.
+
+Table~\ref{tab:native-control-transitions} gives all ten control phases,
+including the idle phase. A transition to a phase means that its complete
+candidate has passed the persistence procedure in
+Table~\ref{tab:native-persistence-order}; intermediate computation alone
+does not install that phase. A single successful API call can pass through
+several rows. If interrupted, the next call starts from the phase recovered
+from $D$. The phase names below abbreviate the corresponding Rust plans;
+the parenthesized numbers are their encoded tags.
+
+\begingroup\small
+\begin{longtable}{@{}L{0.17\linewidth}L{0.28\linewidth}L{0.48\linewidth}@{}}
+\caption{Complete control phases and their advancing transitions. The four
+flight calls return only a committed wire after the release check.}
+\label{tab:native-control-transitions}\\
+\toprule
+Phase and saved data & Input and guard & Update and next phase\\
+\midrule
+\endfirsthead
+\toprule
+Phase and saved data & Input and guard & Update and next phase\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\textsf{Idle} (0), $\Pi=\varnothing$
+& \textsf{PrepareOffer} at the designated proposer; matching signer and
+admissible history.
+& Draw generation origin $g$, seal its bound token and save
+\textsf{Key} (1). At the other role, \textsf{RespondOffer} first verifies
+the complete offer and its signer, then draws encapsulation origin $a$
+and saves $(O,a)$ as \textsf{Encap} (4).\\
+\textsf{Key} (1), generation token
+& Continue \textsf{PrepareOffer} with the admitted generation binding.
+& Replay $g$, form the offer body from the regenerated public key,
+reserve the signature on that exact body, and save \textsf{OfferSign} (2).
+The generation token remains in the plan.\\
+\textsf{OfferSign} (2), token, body, signing reservation
+& Continue \textsf{PrepareOffer}; regenerate the key and require the saved
+body to match.
+& Sign with that reservation, save the complete $O$ and generation token
+as \textsf{OfferReady} (3), then return $O$.\\
+\textsf{OfferReady} (3), token and $O$
+& \textsf{AcceptResponse}$(P)$ at the proposer; verify the saved offer,
+response signature, exact response prefix and ciphertext, and admit cutover.
+& Reconstruct $g$ and check its public key against $O$; decapsulate with
+the offer-derived context, derive $R_e$ by~\eqref{eq:root} and verify the
+response confirmation. Reserve a signature on the final body with the
+current old send count, and save $(O,P,R_e)$ with that body and reservation
+as \textsf{FinalSign} (7).\\
+\textsf{Encap} (4), $O$ and encapsulation token
+& Continue \textsf{RespondOffer} on exactly $O$; a different saved offer
+conflicts.
+& Replay $a$ on $O$, construct the response core, derive $R_e$ and its
+confirmation tag, and reserve the response signature. Save the body,
+$R_e$ and signing reservation as \textsf{ResponseSign} (5). The token is
+replaced by its result.\\
+\textsf{ResponseSign} (5), $O$, body, $R_e$, signing reservation
+& Continue \textsf{RespondOffer} on the saved $O$.
+& Sign the saved body, save $(O,P,R_e)$ as \textsf{ResponseReady} (6),
+then return $P$.\\
+\textsf{ResponseReady} (6), $O,P,R_e$
+& \textsf{FinishFinal}$(F)$ at the responder; admit cutover, verify the
+saved flights, final signature, wire bindings and final confirmation.
+& Form a receipt with the local old send count; reserve its signature and
+save $(O,P,F,R_e)$, receipt body and reservation as \textsf{ReceiptSign} (9).\\
+\textsf{FinalSign} (7), $O,P,R_e$, final body and reservation
+& Continue \textsf{AcceptResponse} on exactly the saved $P$; new sends
+are fenced.
+& Sign the final; install traffic from $(R_e,O,P)$; close the old send
+chain and erase its seed; set $R\gets R_e$, $e_{\rm s}\gets e$.
+Save $(O,P,F)$ as \textsf{FinalReady} (8), then return $F$.
+The fields $c,e_{\rm r},p$ are unchanged.\\
+\textsf{FinalReady} (8), $O,P,F$ and installed $R_e$
+& \textsf{AcceptReceipt}$(A)$ at the proposer; verify its signature,
+complete wire bindings, closing count and confirmation under $R_e$.
+& Close the old receive direction at the peer's signed count; set
+$e_{\rm r}\gets e$, $c\gets e$ and the completed parent; save all four
+wires in $\mathit{last}$ and return to \textsf{Idle}. Return $e$.
+This transition reuses the installed root and traffic.\\
+\textsf{ReceiptSign} (9), $O,P,F,R_e$, receipt body and reservation
+& Continue \textsf{FinishFinal} on exactly the saved $F$; new sends are
+fenced.
+& Sign the receipt; install traffic from $(R_e,O,P)$; close the old send
+direction at the local count and receive direction at the final's count;
+set $R\gets R_e$ and $(c,e_{\rm s},e_{\rm r})\gets(e,e,e)$.
+Save the completed parent and four wires, return to \textsf{Idle}, then
+return $A$.\\
+\end{longtable}
+\endgroup
+
+Installing traffic evaluates~\eqref{eq:traffic} on the complete signed
+$O,P$ produced in that execution. Its four blocks are the role-1 and
+role-2 chain seeds followed by their ACK keys. Role 1 assigns these blocks
+to local send, receive, send-ACK and receive-ACK; role 2 swaps the two
+directions. New counters and floors are zero, and the maps and pending
+send are empty. Closing a send direction records its exact committed
+count and erases its active seed. Closing a receive direction fixes the
+peer's signed limit and erases its active seed once its receive counter
+has reached that limit. Previously installed skipped keys and inbox
+entries retain their own lifecycle.
+
+Note that \textsf{FinalReady} permits new sends before receipt acceptance.
+At that phase $(c,e_{\rm s},e_{\rm r})=(e-1,e,e-1)$, whereas the responder
+has $(e,e,e)$ after committing its receipt. The responder may therefore
+begin its next offer while the first proposer is still awaiting that
+receipt. This is the asynchronous execution in
+Section~\ref{sec:construction}.
+
+\paragraph{Repeated and rejected control inputs.}
+The source keeps full input wires in each plan. A changed offer while a
+response plan exists, a changed response while completion is pending,
+or a changed final during receipt signing returns \texttt{Conflict}.
+An exact repeated \textsf{PrepareOffer} in \textsf{OfferReady} returns
+$O$; an exact repeated offer in \textsf{ResponseReady} or receipt signing
+returns $P$; an exact repeated response in \textsf{FinalReady} returns
+$F$. The completed record similarly maps its saved offer, response and
+final to the saved response, final and receipt. Repeating its receipt
+returns the completed epoch. Each cached public return performs the
+source's authentication and release checks.
+
+\textsf{ControlOutbox}$(e,f)$ returns an available saved flight at the
+pending target or last completed epoch after those checks. A phase that
+has not yet committed the requested flight suspends; an older target is
+retired. Other invalid roles, scopes, encodings, signatures, confirmation
+tags or capacities return their native errors at the corresponding
+guard. In particular, a failed decapsulation or confirmation can perform
+private cryptographic work without installing a new phase. Rejection
+does not allocate a replacement reservation for an existing plan.
+
+\subsection{Messages, consumption and ACKs}
+\label{app:native-message-semantics}
+
+\textsf{NextId} returns the current send epoch and counter encoded in the
+native 32-byte identifier. Its final 16 bytes bind the session, direction,
+epoch and index by a domain-separated digest. The call checks the send
+fence, admitted allowance, individual-message ownership and release
+authority; it neither increments the counter nor reserves an input.
+
+\paragraph{Send and Resume.}
+\textsf{Send} checks the identifier's session, role, epoch and index,
+the message and associated-data lengths, and the traffic entry. An index
+below $f^{\rm s}_q$ is retired. If its outbox already exists, the call
+compares the actual send-intent digest of $(m,ad)$ and returns the saved
+wire on equality, or \texttt{Conflict} otherwise. This comparison is
+why the application owns \textsf{Send} in the experiment below.
+
+For a new send, the epoch must be $e_{\rm s}$, the control phase must
+allow sending, and the index must be $n^{\rm s}_q$. If a plan exists,
+all three fields $(\mathit{id},m,ad)$ must equal it. Otherwise the call
+checks allowance and outbox capacity and first persists that exact plan.
+Only then does it derive the next seed and message key by
+\eqref{eq:prefix-chain}. It builds the 93-byte header, which contains
+the tag, session, role, epoch, index, identifier and plaintext length,
+and encrypts with ChaCha20-Poly1305 using nonce $0^{96}$ and
+\[
+ \mathit{AAD}=D_M\Vert\texttt{aead}\Vert\mathit{header}_{93}
+       \Vert\operatorname{BE16}(|ad|)\Vert ad.
+\]
+In the transaction-private candidate it removes the plan, replaces the
+send seed by its successor, increments $n^{\rm s}_q$ and inserts the
+wire and send-intent digest in the outbox. It persists these changes
+together before returning the wire. A first-plan persistence failure
+therefore precedes encryption. A later failure can leave that plan or
+the completed outbox durable, as determined by the storage outcome.
+
+\textsf{Resume} accepts only the identifier. After the same scope,
+retirement and release checks it returns an existing outbox, or recovers
+the matching pending plan and invokes \textsf{Send} with that plan's
+unchanged plaintext and associated data. An absent plan/outbox returns
+\texttt{Absent}. A retry consequently retains its original logical
+send, even when the first ciphertext computation preceded a failed
+write. An ACK removes an outbox but does not reset $n^{\rm s}_q$ or
+make its identifier fresh again.
+
+\paragraph{Receive.}
+\textsf{Receive} parses the complete header and checks its lengths,
+session, peer role, identifier, admitted index and retained epoch. An
+epoch above $e_{\rm r}$ suspends. An index below the consumed floor or
+at or above a signed receive limit is retired. For an existing inbox
+entry, equality of the actual receive-intent digest of $(w,ad)$ returns
+the saved unconsumed plaintext privately; a consumed entry returns
+\texttt{Retired}, and a different intent returns
+\texttt{Authentication}. These are cached results of an earlier
+authenticated installation.
+
+For a fresh entry, the call checks inbox and skipped-key capacities.
+If the index is below $n^{\rm r}_q$, it uses the retained skipped key
+for that index or fails authentication if none exists. Otherwise it
+steps the receive chain through each missing index, retains the skipped
+message keys and derives the requested key, advancing $n^{\rm r}_q$
+past that index. It then verifies the AEAD on the complete header and
+associated data. All of this work is on a transaction-private candidate.
+An AEAD failure discards that candidate, including tentative removals
+from the skipped-key map; the previous durable seeds and counters
+remain authoritative. However, the private step computations have
+already occurred and remain in the experiment's computation ledger.
+
+After successful authentication the candidate inserts the plaintext and
+receive-intent digest with consumed flag false, and persists the inbox,
+chain advancement and skipped keys together. The plaintext is returned
+to the private application only after persistence and release checks.
+An uncertain commit can already have installed the inbox without
+returning a delivery. Reopening and exact retry follow that installed
+entry. The delivery wrapper's \texttt{PreviouslyConsumed} result, where
+used, reports earlier consumption of an identifier; below the floor it
+performs no new authentication or delivery of the submitted bytes.
+
+\paragraph{Consumption and acknowledgement.}
+\textsf{Consume} checks a peer-direction identifier and its inbox,
+erases its retained plaintext and marks it consumed. It removes the
+contiguous consumed prefix beginning at $f^{\rm r}_q$ and advances that
+floor, persisting a change before returning the floor. Consuming an
+already-consumed identifier makes no further state change.
+\textsf{MakeACK}$(q)$ returns a MAC of the committed
+$(\mathit{sid},\mathit{direction},q,f^{\rm r}_q)$ prefix under that
+direction's ACK key. Epoch zero uses the source's legacy tag and omits
+the explicit epoch field. The call consumes no chain key; a retained
+older epoch can supply its own ACK after cutover.
+
+\textsf{AcceptACK} first checks the epoch, session and local send
+direction, verifies the MAC, and requires the advertised floor to be
+at most $n^{\rm s}_q$. A floor at or below $f^{\rm s}_q$ returns the
+existing floor. A larger valid floor removes the corresponding outboxes
+and persists the new $f^{\rm s}_q$ before returning it. The send count
+and active seed are unchanged. Thus ACK authority is scoped to its
+epoch and to application consumption, while the rekey flights separately
+authenticate the old sending-chain lengths.
+
+\subsection{Persistence, failure and reopening}
+\label{app:native-persistence-semantics}
+
+For any state update above, first encode and validate the complete
+candidate image. Increment the journal revision, draw a fresh 24-byte
+outer nonce and seal the image with XChaCha20-Poly1305. Construct a
+pending write containing the journal and owner identities, expected and
+next revisions and image digests, target length, the complete sealed
+target, and the intent-key HMAC. Ordinary live-core updates use the
+\texttt{QPWINT01} format. This prefix contains the image commitment and
+length, while the send plan and its plaintext remain inside the sealed
+target. The image/intent renderer treats the actual public commitments
+as described in Section~\ref{sec:native-correspondence}.
+
+\begingroup\small
+\begin{longtable}{@{}L{0.21\linewidth}L{0.35\linewidth}L{0.37\linewidth}@{}}
+\caption{Persistence order and the outcomes retained after failure. Let
+$I$ be the previous image, $I'$ the complete target and $W$ its exact intent.}
+\label{tab:native-persistence-order}\\
+\toprule
+Boundary & Guard and effect & State after an interrupted or failed step\\
+\midrule
+\endfirsthead
+\toprule
+Boundary & Guard and effect & State after an interrupted or failed step\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Prepare and seal
+& Validate and encode the candidate; seal $I'$ and authenticate $W$.
+These objects are still transaction-private.
+& $I$ remains installed. An original reservation draw or fresh sealing
+invocation is recorded if it occurred, even if no target became durable.\\
+Retain intent
+& In a write transaction require the current head to equal $W$'s
+expected head and require no pending intent. Commit the complete $W$.
+& The transaction either leaves $(I,\varnothing)$ or installs $(I,W)$.
+A commit error is \texttt{CommitUncertain}; its reply alone does not
+identify which outcome occurred. First durable retention of an intact
+target version emits its $\mathsf{Saved}$ event here.\\
+Reconcile authority
+& Check the configured protection and, when required, advance or
+reconcile the exact expected and target witness heads.
+& The complete $(I,W)$ survives failure. The native authority checks
+govern whether later application of $W$ may proceed.\\
+Apply target
+& Under the writer lease, recheck the image head and byte equality of
+the saved $W$ inside the transaction. Install its exact $I'$ and remove
+$W$ in the same commit.
+& An uncertain commit leaves either $(I,W)$ or $(I',\varnothing)$.
+It creates neither a replacement target nor a new outer nonce. The
+already-installed exact target is the same completed update.\\
+Readback and release
+& Record the installed digest, perform the source's current-head and
+authority checks, then the call's output-release checks.
+& A later error can leave $I'$ durable without returning its wire or
+plaintext. Every error from image loading or persistence closes the
+active journal owner.\\
+Crash or close
+& Discard the volatile candidate and owner; keep the durable directory
+and passive copies.
+& The subsequent owner must reopen the image and any pending intent.
+Previously acquired copies and computation-ledger events remain.\\
+Reopen
+& Authenticate the journal, expected identity, owner, image and intent;
+validate their relationship and the decoded state. Reconcile an
+admitted pending target and re-read its exact head.
+& Recover the old state when no target was retained, or the original
+pending/installed target when it was. An admission, validation or
+storage failure returns its error without an active usable owner.\\
+\end{longtable}
+\endgroup
+
+The local recovery path applies an ordinary pending write directly after
+authentication. A required-witness journal uses its corresponding
+authenticated reconciliation before application. In either case, recovery
+installs the target already present in the intent. Normal live loading
+while an unresolved intent remains returns \texttt{Suspended} and closes
+the owner. The storage contract supplies the actual durable outcome of
+each atomic commit, including when the caller receives
+\texttt{CommitUncertain}; it does not select a rollback merely because
+the call failed.
+
+When $I'$ first contains a new session version $v$, its first retention
+fixes $\mathsf{save}(v)$. Installing, copying or later resealing that
+version preserves the time. A sibling update may draw a new outer nonce
+while embedding the selected session's unchanged $v$. Reopening a
+generation or encapsulation plan similarly preserves its original draw
+$o$ and binding; a new draw after an attempt that never retained its
+plan receives a new $o$. This is the distinction between
+$\mathsf{res}(o)$, $\mathsf{save}(v)$ and the physical sealing invocation
+in Section~\ref{sec:security-model}.
+
+\paragraph{Stuttering and output coverage.}
+An idle scheduling step, a read-only status reply, an exact cached
+control return, a duplicate inbox result and an ACK whose floor does
+not increase leave the decoded protocol state unchanged. We call that
+a semantic stutter, while retaining its actual output, validation calls,
+query cost and any owner closure. Likewise a sibling update can stutter
+on the selected session while changing its enclosing journal and
+commitments. A rejected receive can stutter on durable state while
+adding first-computation events. Such events are not erased by the
+abstraction.
+
+Every output of the admitted calls is therefore one of a public wire,
+public metadata or error, an image/intent commitment, a declared capture
+or disclosure, or a payload delivered to the private application.
+Rekey computations use bound reservation replay, hybrid encapsulation
+and decapsulation, root and traffic derivation, confirmation and
+signature operations. Traffic uses the chain, AEAD and ACK operations
+specified above. These are the concrete primitive interface $F$ of the
+record comparison. A further API with a new private-byte output needs
+its declared projection or report interface; it is not a stuttering
+case of this transition system.
+
+\input{native-experiment}

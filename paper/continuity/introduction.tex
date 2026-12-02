@@ -138,10 +138,20 @@ keys. The one-way schedule exhausted the send budget and left the
 remaining requests queued. These observations connect the exposure
 measurement to the traffic the protocol was able to carry.
 
-Section~\ref{sec:construction} gives the protocol execution that
-motivates the model in Section~\ref{sec:security-model}. The computational
-argument in Section~\ref{sec:computation} leads to the native message
-theorem and its primitive bounds in Section~\ref{sec:native-online-chain}.
-Section~\ref{sec:established} gives the symbolic theorem and the native
-executions. Sections~\ref{sec:evaluation} and~\ref{sec:discussion}
-relate the exposure measurements to the service each protocol delivered.
+Section~\ref{sec:construction} follows the protocol execution that
+motivates the record model in Section~\ref{sec:security-model}.
+Section~\ref{sec:computation} states the security experiment, the main
+message theorem and its primitive costs before the detailed proofs.
+Section~\ref{sec:established} gives the separate symbolic theorem and
+native disclosure executions. Sections~\ref{sec:evaluation}
+and~\ref{sec:discussion} connect exposure to delivered traffic and discuss
+the resulting conditions.
+
+For a proof audit, start with the calls and persistence transitions in
+Appendix~\ref{app:native-protocol}, then the invariants in
+Appendix~\ref{app:native-correspondence}. The computational comparisons
+follow in Appendix~\ref{app:computational-proofs}, with primitive
+derivations and extensions in the subsequent appendices.
+Appendix~\ref{app:symbolic-model} specifies the checked symbolic model,
+and Appendix~\ref{app:artifacts} maps each executed result to its source
+and reproduction command.

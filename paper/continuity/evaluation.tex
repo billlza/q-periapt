@@ -24,7 +24,11 @@ deliveries and costs.
 Separate wall-clock and CPU measurements identify the cost of the
 underlying operations on a stated host.
 Table~\ref{tab:validation-questions} connects each question to its
-measurement.
+measurement. We distinguish finite semantic checks, descriptive
+cross-profile observations, paired changes within one implementation,
+and timing measurements. These evidence types answer different questions.
+The five semantic controls below test modeling choices; the allocation
+and retry contrasts test executable policy choices.
 
 \begin{table}[t]
 \centering
@@ -38,24 +42,24 @@ separate outcomes.}
 Question & Design and observation\\
 \midrule
 Which event fixes a contribution's origin? &
-Reservation-boundary captures, delayed receipts and sibling aggregate writes;
+\emph{Native separating executions.} Reservation-boundary captures, delayed receipts and sibling aggregate writes;
 reconstruction of subsequent traffic from the captured original inputs.\\
 Which acquired objects jointly expose a source? &
-Iterative decryption, indexed closure and guarded routes on the same finite graphs, with
+\emph{Finite semantics and controls.} Iterative decryption, indexed closure and guarded routes on the same finite graphs, with
 explicit expected cases for key dependencies and later disclosures.\\
 How does retained state interact with communication opportunities? &
-Pinned component snapshots across seven schedules, with reconstructed keys
+\emph{Descriptive reference observations.} Pinned component snapshots across seven schedules, with reconstructed keys
 indexed by direction, epoch and message number.\\
 What commitment, delivery and reconstructed-key counts occur under each allocation budget? &
-Continuity budget variants and descriptive reference runs under common
+\emph{Allocation contrast and workload accounting.} Continuity budget variants and descriptive reference runs under common
 directed opportunities, with stated capture and persistence interfaces,
 first commitments, logical deliveries, derived sets and frame costs.\\
 How does retry readiness affect logical deliveries? &
-Paired native immediate and age-four policies with the same protocol, send
+\emph{Paired intervention.} Native immediate and age-four policies with the same protocol, send
 budget, request stream and opportunity list; complete frame and durability
 accounting.\\
 How long do the underlying operations take? &
-Warmed wall-clock and process CPU measurements with fixed source and
+\emph{Timing capture.} Warmed wall-clock and process CPU measurements with fixed source and
 dependency versions, explicit timing boundaries and retained raw samples.\\
 \bottomrule
 \end{tabularx}

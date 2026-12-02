@@ -14,7 +14,10 @@ establishing the baseline for the comparison.
 Each condition uses one deterministic schedule, and the tested minimum
 retry ages are zero and four. The results describe those paired traces;
 an optimal retry age and variability over random schedules require
-additional measurements.
+additional measurements. Together with the $b=32$ versus $b=64$
+comparison, this gives two controlled factors: allocation capacity and
+retry readiness. Each contrast changes one factor with the other fixed;
+it does not estimate a full response surface over budgets and retry ages.
 
 \paragraph{A public retry clock.}
 The clock counts the sender's own turns. Each endpoint advances its

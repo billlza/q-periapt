@@ -24,6 +24,44 @@ changing the send budget with the driver fixed isolates the allocation-cap
 effect. Section~\ref{sec:retry-readiness} fixes the budget and changes only
 the minimum retry age.
 
+\begin{table}[t]
+\caption{Interfaces behind the matched workload. Common requests and
+transmission opportunities fix the offered workload; the rows below
+identify the services and disclosures counted by each implementation.}
+\label{tab:matched-interfaces}
+\small
+\begin{tabularx}{\textwidth}{@{}L{0.19\textwidth}YY@{}}
+\toprule
+Boundary & Native Continuity & Reference profiles \\
+\midrule
+Captured material & Selected session record and its wrapping key;
+separately owned identity signer excluded. & Serialized component state,
+including the session authentication state used by the reference harness. \\
+Authentication & Identity-authenticated control exchange and native
+message/ACK processing. & Reference session-MAC interface and its
+component update rules. \\
+First commitment & Ciphertext committed to the durable DeviceJournal. &
+Component state returned, with a separate application-AEAD envelope audit. \\
+Transport and storage & Native control, ACKs, exact retries and physical
+journal writes. & Harness scheduling and state returns, without the same
+native transport or durable journal. \\
+Reported costs & Full emitted frames and observed persistence counters. &
+Full harness envelopes; returned component state is counted separately
+from native physical persistence. \\
+Controlled contrast & Send budgets 32 and 64; retry ages zero and four
+with the other inputs fixed. & Chunk-width or update-interval variants
+within the specified reference interfaces. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:matched-interfaces} makes the comparison boundary explicit.
+A common opportunity budget lets us compare what happened under that
+workload. Attributing a cross-profile difference to one mechanism would
+also require matching the authentication, capture, storage and admission
+interfaces in this table. The within-implementation contrasts supply the
+controlled mechanism comparisons used below.
+
 \paragraph{Workload and capture.}
 Each schedule contains 2,048 directed transmission opportunities, indexed
 0--2,047. The designated sender receives one 32-byte application request at

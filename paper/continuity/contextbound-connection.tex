@@ -201,8 +201,10 @@ root. A crash before a transition recovers the same token and old root; a
 committed transition recovers the retained result. In either case, recovery
 does not resume an old selected token under a newly installed root. This invariant is preserved
 by every supported call, authoritative write outcome and recovery step.
-The source artifact records the corresponding pinned call sites and the
-complete induction. The statement concerns uses in the protected family
+Appendix~\ref{app:native-control-induction} gives the complete transition
+induction, including failed writes and receipt completion;
+Appendix~\ref{app:native-storage-induction} covers each durable outcome.
+The source map identifies the corresponding pinned call sites. The statement concerns uses in the protected family
 and permits independently sampled secrets to coincide numerically.
 \end{proof}
 

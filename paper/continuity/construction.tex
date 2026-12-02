@@ -23,6 +23,28 @@ original operation; exact replay uses the same binding and reserved tape.
 The source correspondence in Appendix~\ref{app:contextbound-source} identifies
 the encoding and reservation constructors used here.
 
+\paragraph{One rekey, in execution order.}
+The proposer first saves a generation reservation, reconstructs its key
+pair from that reservation, and saves the signed offer before releasing it.
+The responder authenticates the complete offer, saves its encapsulation
+reservation, and uses the resulting contribution to prepare the next root
+and confirmation material. It then saves and releases the signed response.
+The proposer checks the response and its binding to the saved offer,
+replays its generation reservation for decapsulation, and prepares the final.
+
+After committing \textsf{FinalReady}, the proposer installs the new root
+and opens the new send direction; its receive and confirmed epochs still
+refer to the preceding epoch. The responder verifies the final, then
+commits its receipt together with the new traffic state and confirmation.
+On receipt of that authenticated message, the proposer closes its old
+receive direction and completes confirmation. It does not derive the root
+or traffic material again. Thus sending and confirmation can advance at
+different times, as the execution below shows.
+Appendix~\ref{app:native-protocol} gives every phase, guard, state update
+and persistence boundary, including the signing stages and failure paths.
+The accompanying experiment in Appendix~\ref{app:native-experiment}
+specifies which calls and observations the adversary receives.
+
 \subsection{Reservations and persistent representations}
 
 A generation reservation determines the future hybrid key pair. An encapsulation

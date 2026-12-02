@@ -1,181 +1,151 @@
 \section{Related work}
 \label{sec:related-work}
 
-\paragraph{Ratcheting and fine-grained exposure.}
-Cohn-Gordon et al. model Signal's key-exchange core as a branching multi-stage
-authenticated key exchange and prove security for that abstraction
-\cite{signal2020}. Auerbach et al. develop SCKA with vulnerable epoch sets and
-derive secure messaging relative to direction- and index-sensitive vulnerable
-message sets \cite{scka2025}. Their Definition~3.2 includes current chains,
-already produced future-epoch keys, and pending out-of-order messages;
-Theorem~3.3 gives the corresponding messaging composition. Persistence
-adds a question about the origin of this material: an endpoint may
-already have reserved the randomness for a key it has yet to compute.
-The reservation then fixes the future key's inputs and becomes the
-relevant object in a storage exposure.
+\paragraph{Ratcheting, freshness, and exposure.}
+Cohn-Gordon et al. analyze Signal's key-exchange core as a branching
+multi-stage authenticated key exchange~\cite{signal2020}. Alwen, Coretti,
+and Dodis give a secure-messaging model and a modular construction from
+continuous key agreement, forward-secure AEAD, and a two-input key
+derivation primitive~\cite{alwen2019double}. Their send and challenge
+oracles accept adversarially supplied coins, distinguish these from fresh
+coins through \emph{bad}/\emph{good} flags, and make recovery depend on
+fresh randomness. Thus both the dependence of PCS on a new secret
+contribution and the treatment of compromised randomness precede this work.
 
-Triple Ratchet distributes its larger post-quantum messages across
-transmissions while combining classical and post-quantum key agreement
-\cite{tripleratchet2025}. Remark~4.3 already accounts for next-epoch
-material sampled during distribution. Our delayed-receipt execution
-illustrates that point. We follow the material through a further
-step: several encrypted copies of one reservation can survive, be
-acquired at different times and become readable under different keys.
-Their exposure histories differ while their original operation remains
-the same. The model therefore records both the identity of the draw and
-the acquisition history of each copy.
+Poettering and R\"osler model bidirectional ratcheted key exchange under
+state exposure, including the keys an adversary can trace by continuing
+from an exposed state~\cite{poettering2018bidirectional}. Jaeger and
+Stepanovs study bidirectional channels under fine-grained compromise~\cite{jaeger2018channel}. Balli, R\"osler, and Vaudenay combine state
+exposure with attacks on execution randomness and characterize the
+key-updatable primitive required by their recovery notions~\cite{balli2020ratcheting}. Bounded leakage between send calls is a further
+interface studied by Collins, Colombo, and Schaeffler~\cite{collins2025leakage}. These models identify consequences of exposed
+state and coins. Our additional question is how a protocol input reaches
+that exposure through storage.
 
-\paragraph{State and randomness compromise.}
-Jaeger and Stepanovs define bidirectional channel security under repeated
-fine-grained state compromise and construct key-updating encryption and
-signature primitives for that setting~\cite{jaeger2018channel}.
-Balli, R\"osler, and Vaudenay combine local-state exposure with attacks on
-execution randomness in ratcheted key exchange, and characterize the
-key-updatable primitive needed by their strongest recovery requirements
-\cite{balli2020ratcheting}. Collins, Colombo, and Schaeffler extend
-unidirectional ratcheting to bounded leakage between send calls, with
-separate key-indistinguishability and one-way formulations
-\cite{collins2025leakage}.
-In the record interface studied here, compromise accumulates across
-time: an adversary can acquire an encrypted record first and a key
-that helps open it later. We characterize which original operations
-become reconstructible from the combined observations. The native
-message experiment then requires a simulation of the corresponding
-images and reports while the undisclosed operation inputs remain private.
+Stebila's computational analysis of PQ3 makes this input dependence
+explicit~\cite{stebila2024pq3}. Definition~16 and Table~4 recursively
+express stage freshness through previous stages and new ratchet inputs,
+including the encapsulation randomness \texttt{pqrnd}; Figure~9 gives its
+reveal interface. SCKA includes already produced future-epoch keys in its
+vulnerable message sets and composes these with secure messaging~\cite[Definition~3.2 and Theorem~3.3]{scka2025}. Triple Ratchet also
+accounts for next-epoch material sampled during message distribution~\cite[Remark~4.3]{tripleratchet2025}. We follow such material one step
+further: a tape may be saved before its KEM call, carried by several
+images, and opened after its host copy is deleted. Reservation, first
+save, acquisition, and readability then refer to different events.
+Table~\ref{tab:model-comparison} summarizes the interfaces relevant to
+this distinction.
 
-\paragraph{Persistence, exact replay, and crash recovery.}
-The Signal specification discusses deferring ratchet-key generation to shorten
-the lifetime of sensitive state \cite[Section~8.5]{doubleratchet2025}.
-Persistence changes when that lifetime begins. If an endpoint has
-reserved the tape for a deferred call, its inputs are already fixed.
-We date the operation from that reservation. Replaying the call uses
-the same tape, even when the new image has a fresh sealing nonce.
+\input{model-comparison}
 
-GoJournal gives storage applications verified atomicity through
-concurrent crash specifications~\cite{gojournal2021}. Crash consistency
-identifies the operation that an endpoint resumes. The exposure question
-then depends on which copies of its inputs the adversary acquired and
-when it obtained the keys to open them. Our restart experiment connects
-these questions: the peers and the adversary derived traffic keys from
-the same original inputs. The guarded normalization theorem characterizes
-when those inputs become readable in the encrypted-record fragment.
+\paragraph{Persistence, replay, and delayed exposure.}
+Ristenpart and Yilek demonstrate TLS failures caused by VM resets~\cite{ristenpart2010reset}. Their analysis explicitly considers a
+premaster secret or its randomness generated before a snapshot and
+consumed after resumption. Our restart execution shares this timing
+issue: completing a call after restart does not make its saved inputs
+new. The Signal specification's recommendation to defer ratchet-key
+generation likewise concerns the lifetime of sensitive material~\cite[Section~8.5]{doubleratchet2025}; reserving its tape already starts
+that lifetime. GoJournal's verified crash specifications address which
+storage operation survives a crash~\cite{gojournal2021}. Here that
+surviving operation also determines which random draw an exact retry uses.
 
-Lehmann and Tackmann model updatable encryption under adaptive key and
-update-token compromise~\cite{lehmann2018updatable}. Their leakage profiles
-distinguish directly acquired keys, tokens and challenge ciphertexts from
-the values those observations allow the adversary to derive; security requires
-the inferred key and challenge-ciphertext epoch sets to be disjoint. This gives
-a related treatment of exposures accumulated across time. Here the acquired
-records contain inputs to protocol operations. A draw, an immutable session
-version and a sealed image have separate identities. Copies and resealings
-preserve the original reservation and first-save times, while acquisition
-history and wrapping keys determine which copies become readable.
-We use this provenance to connect pending writes and exact replay to later
-traffic keys, and to simulate saved records from public operation outputs
-when the original tape is opaque.
+Lehmann and Tackmann's updatable-encryption model distinguishes acquired
+keys and update tokens from the keys and ciphertext epochs derivable
+from them~\cite{lehmann2018updatable}. Choi, Durak, and Vaudenay study
+PCS for self-encryption, where a device preserves ciphertexts for its
+own later use, and bound the state needed for that protection~\cite{choi2021self}. These works make stored ciphertexts and accumulated
+exposure part of the security question. In our model, the encrypted
+payloads contain inputs to later protocol operations. A reservation
+identifies the draw, a version identifies the session state, and an
+image identifies its storage representation. Copying and resealing
+preserve the first two identities. Acquisition and wrapping-key
+disclosure jointly determine readability, in either arrival order,
+including through nested wrappers and declared key derivations.
 
-\paragraph{Simulation under adaptive compromise.}
-Jaeger and Tyagi give a modular framework for encryption and PRFs under
-adaptive key compromise, including practical symmetric constructions in
-ideal models~\cite{jaeger2020adaptive}. Jaeger develops composable variants
-that support multi-user reductions, cascaded PRFs, and constructions
-sharing one ideal primitive~\cite{jaeger2023program}.
-Our record simulation addresses the case in which a simulator
-receives an original operation's public outputs while its random tape
-remains private. Immutable record identities let the simulator preserve
-equality and retries; replacing dependent reports in reverse causal order
-preserves their dependencies. Candidate-local stopping certificates carry
-the original execution's eligibility event through these simulations.
-The subsequent shared-oracle key-schedule comparisons include real
-verification operations and disclosed successor values within the same
-continuation, so these dependent uses enter the reduction's accounting.
+Theorem~\ref{thm:native-online-message} uses an acquisition-based condition: both
+target KEM reservations follow the cut, the target signing secrets and
+designated epoch tapes remain undisclosed, and every acquired version of
+that session was first saved by the cut. This condition protects one selected
+send in the stated continuation. The separate normalization result
+describes readability for the finite record graph, including executions
+that violate the message theorem's eligibility condition.
 
-\paragraph{Signing-randomness leakage.}
-Damm et al. recover ML-DSA secret-key material from noisy bit leakage of
-the internal masking vector $y$ \cite{damm2026}. The retained signing
-record studied here contains the external 32-byte randomizer
-\texttt{rnd}. FIPS~204 derives $y$ through a secret-key-dependent seed
-from the key seed, \texttt{rnd} and the message representative
-\cite[Algorithm~7]{fips204}. These are distinct observation interfaces.
-Section~\ref{sec:executed-source-attribution} specifies the corresponding
-reservation-aware signature experiment and uses it to associate an accepted
-rekey with its original KEM calls. Section~\ref{sec:reservation-ordinary-bridge}
-then connects this interface to ordinary native hedged-signature security.
+\paragraph{Binding contributions to an accepted exchange.}
+Bhargavan, Jacomme, Kiefer, and Schmidt's PQXDH analysis identifies
+public-key confusion and KEM re-encapsulation attacks and verifies
+revisions with ProVerif and CryptoVerif~\cite{pqxdh2024}. Their
+semi-honest collision-resistance property addresses agreement on KEM
+public keys and ciphertexts beyond what IND-CCA alone supplies in that
+setting. This is directly relevant to separating secrecy of a KEM
+output from attribution of the accepted exchange. Our ContextBound
+comparison uses the complete encoded tuple, including component public
+keys, ciphertexts, secrets, and policy context; source attribution then
+connects the accepted rekey to its reserved calls. The bootstrap
+authentication results similarly bind delayed confirmation to the
+responder's earlier activation of the complete signed transcript.
 
-Nonce-based cryptography treats nonce handling as an explicit security
-interface; Bellare and Tackmann develop this perspective and introduce
-hedged extractors~\cite{bellare2016nonce}. Aranha et al. analyze hedged
-Fiat--Shamir signatures under fault attacks~\cite{aranha2020hedged}, and
-Grilo et al. give quantum random-oracle analyses of hedged Fiat--Shamir
-security against nonce and fault attacks~\cite{grilo2021reprogramming}.
-Kosuge and Xagawa study the fault security of ML-DSA
-\cite{kosuge2025mldsa}.
-Here we account for exact retries and the XOF shared by key generation
-and hedging, alongside exposure of the external randomizer. A signer can
-reserve randomness before it has published a signature. The message ledger
-records the first private signing call
-even if publication fails. Opening the randomizer or retrying the call
-preserves that history. The reduction compares the XOF shared by key
-generation and hedging with a private random function, then relates the
-reservation experiment to ordinary hedged ML-DSA unforgeability
-(Theorem~\ref{thm:native-mldsa-reservation-bridge}).
+\paragraph{Simulation and dependent uses.}
+Jaeger and Tyagi develop modular encryption and PRF proofs under
+adaptive compromise~\cite{jaeger2020adaptive}; Jaeger extends this
+approach to composable ideal models, cascaded PRFs, and a shared ideal
+primitive~\cite{jaeger2023program}. Our simulator receives a selected
+operation's public outputs while its tape remains opaque. It must still
+answer storage commitments, equality checks, exact retries, and reports
+about durable outcomes. Immutable image and intent handles preserve
+those observations. Candidate-local stopping certificates retain the
+execution's eligibility event, and reverse causal replacement preserves
+dependencies between reports. The root and traffic comparisons then
+include real verification calls, earlier message keys, and the selected
+step's disclosed successor within the same continuation.
 
-\paragraph{Session handling and state loss.}
-Cremers, Jacomme, and Naska analyze how the session-handling layer determines
-conversation security and give a Tamarin analysis of Signal's Sesame
-\cite{sessionhandling2023}. Cremers, Medinger, and Naska prove incompatibilities
-between full end-user PCS and specified state-loss resilience requirements
-\cite{stateloss2025}. These questions make the surviving state and actual
-key ownership part of a recovery claim. In our setting the endpoint
-resumes its operations from the bound journal. A disclosure in another
-session can reveal the target's signer when the two share a key. An
-aggregate journal image can also carry a saved target version alongside
-versions of other sessions. The symbolic theorem follows the actual
-signing keys and target-session projections through both forms of sharing.
+HKDF-Extract places the input key material in HMAC's message argument~\cite{rfc5869}. Backendal et al.'s analysis of swapped HMAC and its
+feasible input domains therefore informs the root-extraction step when
+the predecessor root is exposed~\cite{hmacswap2023}. We account for that
+primitive use together with the storage and message interfaces above.
 
-\paragraph{Admissible network behavior.}
-Fischlin, G\"unther, and Janson formalize robustness for channels over unreliable
-networks and analyze the record layers of QUIC and DTLS~1.3
-\cite{robustchannels2024}. Their correctness and security notions account for
-supported delivery histories. Our model likewise allows delayed receipts and
-asymmetric progress as ordinary executions. The resulting provenance question
-concerns the secret inputs saved along such a history. In particular, the
-delayed-receipt witness is evaluated using both endpoints' state and the
-captured reservation, preserving their separate confirmed-epoch counters.
+\paragraph{Signing randomness.}
+Damm et al. recover ML-DSA secret-key material from noisy leakage of the
+internal masking vector $y$~\cite{damm2026}. Our signing record instead
+contains the external randomizer \texttt{rnd}, from which FIPS~204 derives
+the masking seed together with secret-key material and the message
+representative~\cite[Algorithm~7]{fips204}. Nonce-based cryptography and
+hedged signatures provide the relevant surrounding framework~\cite{bellare2016nonce,aranha2020hedged,grilo2021reprogramming,kosuge2025mldsa}.
+The reservation-aware experiment records the first private signing call
+even if publication fails; opening its randomizer or retrying preserves
+that history. Theorem~\ref{thm:native-mldsa-reservation-bridge} connects
+this experiment to ordinary hedged ML-DSA unforgeability while accounting
+for the XOF shared by key generation and hedging.
 
-\paragraph{Mechanized ratchet analyses.}
-Cheval, Jacomme, and Richards give an automated Double Ratchet analysis covering
-out-of-order messages and key-compromise scenarios, including PCS results and
-forward-secrecy attacks and fixes \cite{doubleratchet2026}. H\'erouard et al.
-mechanize computational PCS for a two-party asymmetric ratchet with unbounded
-steps and a fixed non-adaptive compromise scenario \cite{squirrel2026}.
-Their proof distinguishes non-deduction of intermediate roots from
-real-or-random security of derived keys. Our analysis states the symbolic
-and computational questions separately: secrecy across unbounded epochs,
-and security of one send selected online. The latter includes storage
-calls while some original operation inputs remain private. Our record
-simulator supplies the responses needed to carry that interface through
-the computational reduction.
+\paragraph{Session histories and active clones.}
+Cremers, Jacomme, and Naska analyze how session handling determines
+conversation security~\cite{sessionhandling2023}. Cremers, Medinger,
+and Naska establish incompatibilities between full end-user PCS and
+specified state-loss resilience requirements~\cite{stateloss2025}.
+Cremers, Fairoze, Kiesl, and Naska study attacks in which a copied device
+state becomes an active participant and give a clone-detecting ratchet~\cite{cremers2020clone}. Our endpoint has one authoritative history;
+captured copies remain passive, and recovery follows its bound journal.
+The corresponding theorem concerns that execution policy. Active forks
+and adversarial rollback require transitions beyond it. Within this
+policy, shared signer identities and aggregate journals still connect
+exposure across sessions. Delayed receipts and asymmetric progress are
+also admitted histories, consistent with the broader channel-robustness
+question studied by Fischlin, G\"unther, and Janson~\cite{robustchannels2024}.
 
-Bhargavan et al. study SPQR and its implementation \cite{spqr2026}. The authors'
-public account describes ProVerif protocol models and hax/F* verification of
-panic-freedom and selected correctness properties of the Rust core
-\cite{spqrverification2025}.
-Our source correspondence identifies the native constructors and
-transitions that implement the original-record model. The SPQR reference
-corpus supplies a separate measurement: from an endpoint snapshot and
-later public traffic, its predictor reconstructs a specified set of
-component keys. We report that set alongside the component's transmitted
-bytes, and identify the source revision and predictor that produced both
-measurements. This relates the saved material to the communication history
-that determines its later use.
+\paragraph{Mechanized analyses.}
+Linker, Sasse, and Basin verify PQ3 in Tamarin with unbounded sessions
+and both nested ratchet loops~\cite{linker2025pq3}. Cheval, Jacomme,
+and Richards analyze Double Ratchet with out-of-order messages and
+compromise scenarios~\cite{doubleratchet2026}. H\'erouard et al.
+mechanize computational PCS for an asymmetric ratchet with unbounded
+steps and a fixed non-adaptive compromise scenario~\cite{squirrel2026}.
+Unbounded ratchet reasoning is therefore established prior work. Our
+symbolic theorem follows reservation and saved-version provenance across
+epochs; the computational theorem separately protects one send selected
+online and supplies the storage simulation needed for that experiment.
 
-\paragraph{Key extraction and dependent uses.}
-HKDF-Extract places its input key material in HMAC's message argument
-\cite{rfc5869}. In the root update studied here, this input remains the secret
-contribution when the predecessor root is disclosed. Backendal et al. analyze
-HMAC's swapped PRF use and characterize its feasible input domains
-\cite{hmacswap2023}. This is the relevant primitive-level distinction for the
-root-extraction step. Our computational accounting places that use alongside
-the record, report, confirmation, and traffic interfaces of the same recovery
-experiment.
+Bhargavan et al. also analyze SPQR and its implementation~\cite{spqr2026}. Their public verification account describes ProVerif
+models and hax/F* checks of panic-freedom and selected Rust correctness
+properties~\cite{spqrverification2025}. Our source correspondence maps
+native constructors and transitions to the record interface. The pinned
+SPQR corpus has a separate empirical role: it measures component keys
+reconstructible from a snapshot and subsequent traffic alongside the
+bytes transmitted by that component.

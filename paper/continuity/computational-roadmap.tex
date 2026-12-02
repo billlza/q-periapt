@@ -1,4 +1,4 @@
-\section{Computational interfaces and composition}
+\section{Security experiment and main result}
 \label{sec:computation}
 
 The argument links exact exposure analysis, sufficient recovery conditions
@@ -148,34 +148,10 @@ we use the score and event in~\eqref{eq:native-online-confidentiality}--%
 order of first computations established by
 Lemma~\ref{lem:native-online-chain-correspondence}.
 
-We next apply the same source and record reasoning to adaptive descriptor
-families for multiple roots and SDK purpose keys. Bootstrap adds the
-question of which earlier responder activation a delayed confirmation
-authenticates. Its two original-source connections resolve that question
-under their respective observation interfaces. The reply-source profile
-defines its record-acquisition term in
-Section~\ref{sec:bootstrap-authentication}; the initial-source construction
-charges the complete joint entry before partitioning its adaptive reply families
-(Theorem~\ref{thm:bootstrap-initial-schedule}). Appendix~\ref{app:common-virtual}
-gives the common-virtual-game accounting variant.
+The main result is stated next. Appendix~\ref{app:computational-proofs}
+gives the complete computational comparisons in the order shown in
+Table~\ref{tab:computational-dependencies}. Appendix~\ref{app:extensions}
+develops the multiple-root, SDK-purpose and bootstrap interfaces; these
+extensions can be read after the established-session result.
 
-\input{opaque-rendering}
-\input{report-composition}
-\input{candidate-local-accounting}
-\input{native-correspondence}
-\input{joint-continuation}
-\input{chain-prefix-continuation}
-\input{contextbound-connection}
-\input{kem-ordinary-bridge}
-\input{live-core-instantiation}
-\input{confirmation-traffic}
-\input{source-attribution}
-\input{reservation-signature-bridge}
-\input{native-authentication}
-\input{native-chain-composition}
-
-\input{multiple-root-entry}
-\input{sdk-purpose-connection}
-
-\input{bootstrap-authentication}
-\input{bootstrap-initial-source}
+\input{main-security-result}

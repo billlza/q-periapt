@@ -1,599 +1,237 @@
 \section{Source and evidence map}
 \label{app:artifacts}
 
-The repository \href{https://github.com/billlza/q-periapt}{\texttt{billlza/q-periapt}}
-contains the protocol snapshot used for the established runs at commit
-\path{228c944fc476e3e57d6c08063cacb19bca5b360e}.
-Each result is tied to the source revision, toolchain and output of
-the run that produced it. The table below locates the mechanized
-certificate and native observations, allowing their claims to be traced
-back to those executions. We prove the results for the record model and
-derive the computational bounds in the manuscript; the supplements
-identify the source correspondences and executable checks used by those arguments.
+The mathematical statements and proofs are in the manuscript. The packages
+below identify the inspected implementation, executed checks and original
+outputs supporting their interfaces. Paths are relative to
+\path{paper/continuity} in the
+\href{https://github.com/billlza/q-periapt/tree/947297e59be9d7fc8febb5d81a4e2b945e328208/paper/continuity}{fixed evidence distribution},
+commit \path{947297e59be9d7fc8febb5d81a4e2b945e328208}.
+The original native protocol pin is
+\path{228c944fc476e3e57d6c08063cacb19bca5b360e}; later executions
+identify their own protocol and harness revisions below.
 
-Supplementary review notes were produced by internal automated checks.
+From the repository root, \texttt{make -C paper/continuity source}
+rebuilds the manuscript, runs the integrated checks and exports its
+single-file submission source. The exported \path{SHA256SUMS.json}
+binds that archive's inputs. The manuscript CI artifact's
+\path{source-commit.txt} identifies the checked manuscript revision.
+These document identities are separate from the historical execution
+identities in the packages.
+
 Historical filenames containing \texttt{independent\_review} or
-\texttt{author\_check} identify those records; they do not denote
-independent human peer review or author approval. The mathematical
-arguments, executed checks and verifier certificates are the evidence
-to inspect for the corresponding claims.
+\texttt{author\_check} refer to internal automated records. They do not
+establish independent human peer review or author approval. For each
+claim, the evidence is its mathematical argument, source correspondence,
+executed check or verifier certificate, as specified below.
 
-\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.69\linewidth}@{}}
-\toprule
-Result & Reproduction source\\
-\midrule
-\endhead
-Joint symbolic replay &
+\subsection{Symbolic certificate and native disclosure executions}
+
+Appendix~\ref{app:symbolic-model} specifies the checked symbolic theory.
+Its certificate is member
+\path{replay-01/01-baseline-replay.proof.spthy} of \texttt{CAPTURE.zip} in
 \href{https://github.com/billlza/q-periapt/tree/228c944fc476e3e57d6c08063cacb19bca5b360e/research/sdk-alpha1/evidence/20261104-multi-epoch-replay}{20261104-multi-epoch-replay}.
-The original archive is \texttt{CAPTURE.zip}; the checked certificate member is
-\texttt{replay-01/01-baseline-replay.proof.spthy}.\\[5pt]
-Positive two-round trace &
-\href{https://github.com/billlza/q-periapt/tree/228c944fc476e3e57d6c08063cacb19bca5b360e/research/sdk-alpha1/evidence/20261105-two-round-ground-trace}{20261105-two-round-ground-trace}.\\[5pt]
-Delayed-receipt ground trace &
-\href{https://github.com/billlza/q-periapt/tree/228c944fc476e3e57d6c08063cacb19bca5b360e/research/sdk-alpha1/evidence/20261105-delayed-receipt-ground-trace}{20261105-delayed-receipt-ground-trace}.\\[5pt]
-Native reservation disclosure &
-\href{https://github.com/billlza/q-periapt/blob/228c944fc476e3e57d6c08063cacb19bca5b360e/research/continuity-identity-candidate/RESERVATION_DISCLOSURE.md}{RESERVATION\_DISCLOSURE.md}
-and \path{src/durable/messages/tests/reservation_disclosure.rs}
-in the identity candidate.\\[5pt]
-Aggregate-copy execution &
-\href{https://github.com/billlza/q-periapt/tree/228c944fc476e3e57d6c08063cacb19bca5b360e/research/sdk-alpha1/evidence/20261105-aggregate-reservation-copy}{20261105-aggregate-reservation-copy}.\\[5pt]
-Root, traffic and phase mapping &
-\href{https://github.com/billlza/q-periapt/blob/228c944fc476e3e57d6c08063cacb19bca5b360e/docs/continuity/RECOVERY_DEPENDENCIES_V1.md}{RECOVERY\_DEPENDENCIES\_V1.md};
-native \texttt{rekey/response.rs} and \texttt{rekey/completion.rs}.\\[5pt]
-SPQR snapshot corpus &
-\href{https://github.com/billlza/q-periapt/tree/228c944fc476e3e57d6c08063cacb19bca5b360e/research/continuity-spqr-reference}{continuity-spqr-reference}:
-\texttt{TRACE\_CORPUS.json}, \texttt{COMPROMISE\_CORPUS.json}, and
-\texttt{COMPROMISE\_EXPERIMENT.md}.\\[5pt]
-Whole-KEM corpus &
-\href{https://github.com/billlza/q-periapt/tree/228c944fc476e3e57d6c08063cacb19bca5b360e/research/continuity-whole-kem-reference}{continuity-whole-kem-reference}:
-\texttt{TRACE\_CORPUS.json}, \texttt{README.md}, and
-\texttt{ACTIVE\_COMPROMISE.md}.\\[5pt]
-Computational component arguments &
-\href{https://github.com/billlza/q-periapt/blob/228c944fc476e3e57d6c08063cacb19bca5b360e/docs/continuity/COMPUTATIONAL_RECOVERY_V1.md}{COMPUTATIONAL\_RECOVERY\_V1.md}
-and its linked KEM adapter, hidden-record, shared-HMAC,
-root-extraction and adaptive-target notes.\\
-\bottomrule
-\end{longtable}
-
-The complete seven-schedule reference tables can be regenerated and checked
-by running
-\path{artifacts/reference-comparison/analyze_reference.py} with
-\texttt{-{}-check}. Its four corpus files are bound to the source
-snapshot above by Git blob and SHA-256 identities in
-\path{artifacts/reference-comparison/source_identity.json}.
-\path{analysis.json} in that directory records all 420 snapshot cases and
-the 35 configuration--schedule rows; the generated
-\path{reference-schedule-table.tex} supplies Table~\ref{tab:reference-schedules}.
-A separate arithmetic check recomputes every displayed count and decimal mean
-with integer arithmetic and rejects eight altered-input controls.
-
-The jointly checked certificate has SHA-256
+The SHA-256 digest is
 \begin{center}
 \small\texttt{dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f}.
 \end{center}
-Its source-base receipt identifies
-\texttt{6084f3bfb09333f6b66291b38809ed512296a27b}.
-The 4 November replay includes all 40 queries and records the exact tools,
-resources and outputs. Its certificate and receipts document the
-mechanized results used in this manuscript.
+The source-base receipt identifies
+\path{6084f3bfb09333f6b66291b38809ed512296a27b}.
+The replay used Tamarin 1.12.0 and Maude 3.5.1, one worker, a 12-GiB
+heap bound and a 900-second limit. It completed in 816.903 seconds
+with a byte-identical certificate. Of 40 queries, 27 were verified;
+the 11 incomplete execution witnesses and two incomplete historical
+all-trace queries lie outside the main secrecy lemma and its 24
+dependencies.
 
-
-
-\subsection{Mechanization and replay record}
-
-Theorem~\ref{thm:symbolic} corresponds to the query
-\path{multi_epoch_fresh_reservations_recover_symbolic_message_secrecy}.
-Its certificate was replayed with all 24 reusable dependencies in the same
-Tamarin process. The independent 4 November replay used Tamarin 1.12.0 and
-Maude 3.5.1, one worker, a 12-GiB heap bound and the unchanged 900-second limit;
-it completed in 816.903 seconds. The output certificate was byte-identical to
-the input certificate. Its digest and archive member are given above,
-allowing the theorem's exact formula and proof to be inspected.
-
-Tamarin verified 27 of the 40 queries in the recorded inventory,
-including the main theorem and its dependency group. Eleven multi-round
-existence queries and two historical all-trace queries remained
-incomplete; all thirteen lie outside that group. The two later
-ground-trace constructions establish concrete finite executions under
-their own checked formulas, with a separate evidence record for each.
-
-
-\subsection{Guarded-normalization supplement}
-
-The \href{https://github.com/billlza/q-periapt/tree/947297e59be9d7fc8febb5d81a4e2b945e328208/paper/continuity}{complete evidence distribution}
-is fixed at commit
-\begin{center}
-\small\texttt{947297e59be9d7fc8febb5d81a4e2b945e328208}.
-\end{center}
-The filenames below are relative to \path{paper/continuity} in this
-snapshot, which includes the latency and both bootstrap source packages.
-The earlier commit \texttt{1c68aa666db22d36ee136be1ec712545a9e74f03}
-identifies the preceding development checkpoint. Each component's package
-records its original source and execution identities.
-From the repository root, \texttt{make -C paper/continuity source} runs
-the integrated document and retained-evidence checks and exports the
-single-file manuscript source.
-
-The source archive accompanying this manuscript revision contains
-\path{SHA256SUMS.json}, binding every exported input. Its manuscript CI
-artifact includes the reading copy, source archive and
-\path{source-commit.txt}, which records the exact checked manuscript
-commit. These identifiers connect the revised document to its build
-while the evidence snapshot above fixes the research inputs.
-
-The explicit normalization theorem and its proof are in
-\path{guarded-provenance.tex}; the conjunctive-exposure proposition and proof
-are in \path{acquisition-nonadditivity.tex}. The executable supplement is in
-\path{artifacts/guarded-provenance/}:
-\begin{itemize}
-\item \path{check_exposure.py} evaluates both record semantics;
-\path{results.json} records the finite enumeration and history checks.
-\item \path{review_exposure.py} checks 17 independently stated expected
-results; \path{review_results.json} records their outcomes.
-\item \path{indexed_exposure.py} implements the cumulative closure of
-Proposition~\ref{prop:guarded-worklist} without path enumeration.
-\path{check_indexed_exposure.py} checks equivalence, histories and structural
-work; \path{indexed-results.json} records its results and source hashes.
-The independent least-model oracle is \path{review_indexed_exposure.py},
-with results in \path{indexed-review-results.json} and argument review in
-\path{indexed-review.md}.
-\item \path{review.md} documents the theorem and implementation review;
-\path{review_optimized_guard.json} records fail-closed optimized-mode
-rejection. The separately named
-\path{review_optimized_run_before_guard.json} retains the earlier execution
-that motivated the guard.
-\item \path{native_source_map.json} records source correspondence for the
-journal-to-wrapping-key derivation, durable image serialization, pending
-targets and the aggregate-copy test. It pins five source files
-at commit \texttt{228c944}; this inspection records no new native execution.
-\end{itemize}
-From that artifact directory, the reproduction commands are
-\begin{quote}
-\small
-\begin{verbatim}
-python3 check_exposure.py --output results.json
-python3 review_exposure.py
-python3 check_indexed_exposure.py --output indexed-results.json
-python3 review_indexed_exposure.py --output indexed-review-results.json
-\end{verbatim}
-\end{quote}
-These commands reproduce the finite record evaluations and compare their
-outputs with the independent expected cases. They connect the executable
-semantics to the normalization argument. The preceding map connects
-each native observation and the Tamarin proof to its source checkpoint.
-
-\subsection{Constructive image/intent simulation}
-\label{app:opaque-artifacts}
-
-Section~\ref{sec:opaque-rendering} integrates the complete finite-interface
-algorithm and proof from \path{artifacts/record-rendering/opaque-renderer-v1.2.md}.
-The corresponding mathematical review is in
-\path{artifacts/record-rendering/independent-review.md}. The source
-modules defining the commitment experiment are
-\href{https://github.com/billlza/q-periapt/blob/228c944fc476e3e57d6c08063cacb19bca5b360e/docs/continuity/HIDDEN_RECORD_COMMITMENTS_V1.md}{\nolinkurl{HIDDEN_RECORD_COMMITMENTS_V1.md}}
+The separately checked positive and delayed-receipt executions are in
+\href{https://github.com/billlza/q-periapt/tree/228c944fc476e3e57d6c08063cacb19bca5b360e/research/sdk-alpha1/evidence/20261105-two-round-ground-trace}{20261105-two-round-ground-trace}
 and
-\href{https://github.com/billlza/q-periapt/blob/228c944fc476e3e57d6c08063cacb19bca5b360e/docs/continuity/MULTI_RECORD_COMMITMENTS_V1.md}{\nolinkurl{MULTI_RECORD_COMMITMENTS_V1.md}}.
-Their actual domains and complete oracle budgets define the
-$\epsilon_{\rm com}$ term; the table construction supplies the
-image/intent implementation after that replacement.
+\href{https://github.com/billlza/q-periapt/tree/228c944fc476e3e57d6c08063cacb19bca5b360e/research/sdk-alpha1/evidence/20261105-delayed-receipt-ground-trace}{20261105-delayed-receipt-ground-trace}.
+The native capture procedure and predictor are specified in
+\href{https://github.com/billlza/q-periapt/blob/228c944fc476e3e57d6c08063cacb19bca5b360e/research/continuity-identity-candidate/RESERVATION_DISCLOSURE.md}{RESERVATION\_DISCLOSURE.md}
+and its \path{src/durable/messages/tests/reservation_disclosure.rs}.
+The aggregate-copy execution has its own
+\href{https://github.com/billlza/q-periapt/tree/228c944fc476e3e57d6c08063cacb19bca5b360e/research/sdk-alpha1/evidence/20261105-aggregate-reservation-copy}{source and execution receipt}.
 
-The source correspondence of Section~\ref{sec:native-correspondence} is
-recorded in \path{artifacts/native-interface/native_interface_map.md} and
-\path{artifacts/native-interface/map.json}. The machine-readable map binds
-the source ranges and file identities to the fixed protocol checkpoint.
-\path{artifacts/native-interface/native_map_validation.json} records the
-source checks. The map locates each declared interface in the inspected
-source. The execution receipts record when, and at which source revision,
-each native result was obtained.
+\subsection{Finite exposure and indexed closure}
 
-\subsection{Immutable report composition}
+\path{artifacts/guarded-provenance/} contains the two record evaluators,
+17 independent expected-result cases, cumulative-history checks and
+indexed implementation. Its \path{native_source_map.json} binds the
+five inspected native files at the protocol pin. The executable entry
+points are \path{check_exposure.py}, \path{review_exposure.py},
+\path{check_indexed_exposure.py} and \path{review_indexed_exposure.py}.
+The first and third accept \texttt{-{}-output}; the fourth compares the
+indexed result with the intersection of all satisfying models of each
+finite Horn theory. Their JSON outputs retain case counts and source
+hashes. These checks support the finite observations in
+Section~\ref{sec:guarded-checks}; the general proofs appear in
+Section~\ref{sec:guarded-provenance}.
+
+\subsection{Native records and immutable reports}
+\label{app:opaque-artifacts}
 \label{app:report-artifacts}
 
-Section~\ref{sec:report-composition} gives the finite-interface algorithm,
-reverse-order theorem and real-disclosure corollary. Its complete proof note
-is \path{artifacts/report-composition/multi_report_theorem.md}; the independent
-review is \path{artifacts/report-composition/multi_report_review.md}.
-The fixed-source
-\href{https://github.com/billlza/q-periapt/blob/228c944fc476e3e57d6c08063cacb19bca5b360e/docs/continuity/CLEANUP_REPORT_MAC_V1.md}{\nolinkurl{CLEANUP_REPORT_MAC_V1.md}}
-records the fixed-source one-row interface. The paper states its operational
-game in Section~\ref{sec:report-composition} and its primitive instantiation
-in Appendix~\ref{app:primitive-inputs}.
-\href{https://github.com/billlza/q-periapt/blob/228c944fc476e3e57d6c08063cacb19bca5b360e/docs/continuity/SHARED_ROOT_HMAC_V1.md}{\nolinkurl{SHARED_ROOT_HMAC_V1.md}}
-specifies the compression-oracle functions and their query regimes.
-In the paper's notation, $\Phi_{256}$ bounds the two secret HMAC key-pad
-replacements, and $E_{\rm NMAC}$ bounds the ensuing row replacement with
-the stated length and query budgets. The composition theorem accepts the
-one-row distinguishing bound as a modular input and adds the complete
-ordinary-query work of every derived reduction.
+The image/intent algorithm and proof are in
+Section~\ref{sec:opaque-rendering}; their development record is
+\path{artifacts/record-rendering/opaque-renderer-v1.2.md}.
+\path{artifacts/native-interface/map.json} records the constructors,
+source ranges and SHA-256 identities for
+Section~\ref{sec:native-correspondence}. The normal native transitions
+and induction are now collected in
+Appendices~\ref{app:native-protocol} and~\ref{app:native-correspondence}.
+The report extension in Section~\ref{sec:report-composition} has its
+proof note and immutable-row source correspondence in
+\path{artifacts/report-composition/}. Appendix~\ref{app:primitive-inputs}
+gives both interfaces' primitive costs.
 
-\subsection{Candidate-local computational connection}
-
-Section~\ref{sec:candidate-local-accounting} incorporates the frozen proof
-fragment paired with \path{artifacts/candidate-local/candidate_local_composition.md}.
-The independent derivation and its artifact identities are
-recorded in \path{artifacts/candidate-local/independent_review.md} and
-\path{artifacts/candidate-local/independent_review.json}. They check the
-all-continuations stopping certificate, the exact native-score identity,
-the selected-candidate residual, and the local component comparisons.
-The score identity applies to bounded scores; the positive/negative-event
-conversion is specialized to the message experiment's three-valued score.
-
-\subsection{Joint schedule and live recovery profile}
+\subsection{Component, root and traffic connections}
+\label{app:contextbound-source}
 \label{app:joint-artifacts}
 
-Section~\ref{sec:joint-continuation} and Appendix~\ref{app:joint-primitives}
-give the joint schedule and its shared-oracle primitive derivations.
-The complete proof record is
-\path{artifacts/joint-continuation/joint_continuation.md}; its separate
-review and frozen source identities are in the same directory.
-The live recovery profile in \path{artifacts/live-profile/source_profile.md}
-maps the actual root, confirmation, traffic, message and ACK calls, together
-with the private application and persistent-record interfaces. The map and
-encoding inventory record the exact full information strings and source
-locations. Its 24 source files are byte-identical between the protocol pin
-\sourcecommit{} and the inspected development revision
-\texttt{1c68aa66}; this identity check is separate from the native
-execution receipts.
+The complete ContextBound encoding is implemented by
+\texttt{combine\_policy\_bound} and \texttt{combine\_validated} in
+\path{crates/q-periapt-core/src/lib.rs}. The original reservation
+constructors are in \path{crates/q-periapt-sdk/src/expert/replay.rs};
+\texttt{kem\_context} in the native \path{rekey/response.rs} binds the
+complete retained offer. \path{artifacts/contextbound-connection/}
+contains the fourteen-file source map and six core-vector checks.
+Its source induction is integrated into
+Appendix~\ref{app:native-correspondence}.
 
-The live-core instantiation and joint authentication consequence are documented
-in \path{artifacts/confirmation-traffic/}. Their proof and separate reviews
-record the complete observation surface, the reservation-selector witness,
-the native confirmation cores and the original encryption ledger. The source
-map fixes each inspected file at the protocol checkpoint. The authentication
-argument starts at the uniform-root interface and assigns its own terminal
-event to any preceding comparison.
+\path{artifacts/candidate-local/}, \path{artifacts/joint-continuation/},
+\path{artifacts/live-profile/} and \path{artifacts/confirmation-traffic/}
+record the corresponding accounting, full information strings, source
+maps and application/confirmation interfaces. Their complete arguments
+are in Appendix~\ref{app:computational-proofs} and the primitive appendices.
+The multiple-root and purpose-key source packages are
+\path{artifacts/multiple-root-entry/} and
+\path{artifacts/sdk-purpose-connection/}; the latter records five
+passing Rust purpose-key tests at \texttt{1c68aa66} on 7 November 2026.
 
-\subsection{ContextBound and original-operation inputs}
-\label{app:contextbound-source}
+Earlier Q-Periapt material documents the reused ContextBound substrate.
+The related SkyBridge Compass
+\href{https://github.com/billlza/Skybridge-Compass/blob/d49d2a9ed4e1fb00905adeb06c02989562e375af/Docs/TDSC-2026-01-0318_IEEE_Paper_SkyBridge_Compass_patched.tex}{unpublished manuscript at \texttt{d49d2a9}}
+studies authenticated establishment, transcript binding and control-only
+recovery. \path{notes/skybridge-scope.md} records that division of scope.
+Neither manuscript supplies an unproved lemma in the present recovery
+argument; the relevant definitions and proofs are stated here.
 
-The core \texttt{combine\_policy\_bound} and \texttt{combine\_validated}
-functions in
-\href{https://github.com/billlza/q-periapt/blob/228c944fc476e3e57d6c08063cacb19bca5b360e/crates/q-periapt-core/src/lib.rs}{\path{crates/q-periapt-core/src/lib.rs}}
-fix the length-delimited component and context encoding. The SDK replay
-constructor's \texttt{reserve}, \texttt{open} and \texttt{binding} operations in
-\href{https://github.com/billlza/q-periapt/blob/228c944fc476e3e57d6c08063cacb19bca5b360e/crates/q-periapt-sdk/src/expert/replay.rs}{\path{crates/q-periapt-sdk/src/expert/replay.rs}}
-retain the admitted operation and its original tape. The rekey response
-module's \texttt{kem\_context} in
-\href{https://github.com/billlza/q-periapt/blob/228c944fc476e3e57d6c08063cacb19bca5b360e/research/continuity-identity-candidate/src/durable/messages/rekey/response.rs}{\path{research/continuity-identity-candidate/src/durable/messages/rekey/response.rs}}
-binds the complete retained offer into the application context.
-The artifact also includes an earlier Q-Periapt manuscript on ContextBound
-binding and implementation assurance. Those materials document the reused
-cryptographic substrate; the original reservation, acquisition and persistent
-simulation results are developed in the present paper.
-
-The connection artifact, \path{artifacts/contextbound-connection/},
-contains the proof note, internal automated review and source induction for the
-next rekey of one established session. Its source map fixes fourteen files
-at \sourcecommit{} and the inspected development checkpoint. The
-self-contained checker recomputes six recorded core vectors and exercises
-complete-tuple aliases, original-operation retries and component-challenge
-routing, with explicit incorrect-cache controls. The source audit is a
-separate command requiring the declared native revisions; its receipt records
-source identity and static assertions.
-
-\paragraph{Relation to earlier project material.}
-Earlier project work on SkyBridge Compass studies policy-governed
-authenticated establishment, complete-transcript binding, and a control-only
-recovery phase before application traffic
-(\href{https://github.com/billlza/Skybridge-Compass/blob/d49d2a9ed4e1fb00905adeb06c02989562e375af/Docs/TDSC-2026-01-0318_IEEE_Paper_SkyBridge_Compass_patched.tex}{unpublished manuscript, revision \texttt{d49d2a9}}).
-It supplies the operation-admission and traffic-release perspective.
-Following an admitted operation through persistence raises the further
-question of which original randomness survives and becomes available
-after acquisition. The record and report simulations in this paper
-address that question. The artifact's
-\path{notes/skybridge-scope.md} fixes the source versions and allocates material
-between these research questions.
-
-
-\subsection{Finite multiple-root entry}
-
-Section~\ref{sec:multiple-root-entry} gives the finite controller, joint
-root-entry comparison and first-message corollary. The complete argument,
-including the class-allocation reduction, query budgets and a constructive
-controller, is in
-\path{artifacts/multiple-root-entry/multiple_root_entry_proof.md}.
-The same directory contains the frozen TeX module, independent derivation,
-25-point mathematical review and exact file identities. The controller
-permits available unmarked roots to become later salts; the marked root and
-all its aliases use the retained schedule handle. The review checks this
-interface and its composition with the preceding primitive bounds.
-
-The editorial correspondence in \path{artifacts/editorial-review/}
-maps the manuscript's presentation to its mathematical sources. Historical
-proof snapshots keep their exact identities; the semantic review checks the
-current definitions, hypotheses, interfaces and budgets against them.
-
-\subsection{SDK purpose-key correspondence}
-
-Section~\ref{sec:sdk-purpose-connection} uses the owned purpose-key API in
-\href{https://github.com/billlza/q-periapt/blob/228c944fc476e3e57d6c08063cacb19bca5b360e/crates/q-periapt-sdk/src/purpose.rs}{\path{crates/q-periapt-sdk/src/purpose.rs}}.
-Its complete proof and source map are in
-\path{artifacts/sdk-purpose-connection/}. The map checks the effective
-information fields, HKDF calls, owner guards and retained native tests at
-the protocol pin and development checkpoint. The accompanying review
-checks the variable-length compression budgets, complete-input aliases,
-owner transitions and selected-key experiment.
-
-The Rust check job at development revision \texttt{1c68aa66} passed all
-five purpose-key tests on 7 November 2026. The execution receipt lists their
-outcomes, covering the RFC~5869 vector, domain separation, dual-peer
-derivation, runtime closure, input admission and trust-root binding.
-The source correspondence and mathematical review record the additional
-manuscript claims.
-
-\subsection{Executed sources and signing-reservation interfaces}
+\subsection{Source attribution and signatures}
 \label{app:source-attribution}
-
-Section~\ref{sec:executed-source-attribution} has its complete proof,
-source identities and independent mathematical review in
-\path{artifacts/source-attribution/}. The directly inspected native
-revision is \texttt{72acaaccde1ca9ea27e5af022da5fbce932ed4e9}; five of its
-seven inspected files additionally match the earlier native-pin receipt.
-The source map records the exact reservation/persistence/computation order,
-complete-wire bindings, original-signing-randomizer encoding and the
-separate signer-seed-file interface.
-
-The executable model explores 34 recovered states for generation and
-34 for encapsulation, with up to three original draws and two epochs.
-Its 486 call-boundary edges include failed writes with absent or retained
-targets, private-computation failure, process loss, release denial and
-completion. Six deliberate source-tracking mutations have explicit
-counterexamples. An independent expected matrix covers offer, response
-and final signature aliases; the response alias permits proposer traffic
-allocation with unchanged sources and changed complete traffic information.
-The signature checks preserve original randomizers and private-query
-ledgers across unpublished results, and enumerate the generic separation's
-64 small key/randomizer assignments. These are finite interface checks
-and exact source audits. Their receipts report native Rust execution and
-mechanized-proof execution separately.
-
-\subsection{Reservation-to-ordinary signature connection}
 \label{app:signature-bridge}
-
-Section~\ref{sec:reservation-ordinary-bridge} has its full reduction,
-source identities, finite controls and a separate internal argument review
-in \path{artifacts/signature-bridge/}. The native correspondence uses
-revision \texttt{358b921ab3469ce49f166633fc9a762ff6ed7e3d} and the
-lockfile-authenticated \texttt{fips204} 0.4.6 source archive. Its upstream
-revision is \texttt{8d456d989dce681233ef963d3c3306da8f76d7c7}.
-The package includes the inspected sources and their licenses, so
-its identity and call-length checks run from the manuscript checkout.
-
-The controls distinguish exact pair caching from per-slot oracle queries,
-preserve original-message freshness under descriptor aliases, and record
-private invocations whose publication fails. Independent finite enumeration
-checks the shared-XOF construction's joint distribution and its disjoint
-hidden-input sectors. Owner controls distinguish declared lineage, actual
-signing-state identity and public-key equality, and exercise non-target
-disclosure. The mathematical review covers the complete two-comparison
-ROM/QROM argument and its ordinary native signing endpoint; executable
-controls validate the specified finite distributions and source interfaces.
-
-\subsection{Native authentication composition}
 \label{app:native-authentication}
 
-Section~\ref{sec:native-authentication} gives the complete selected-root
-authentication proof. Its argument review and executable accounting
-controls are in \path{artifacts/native-authentication/}.
-The controls check the native Boolean decomposition on 160 compatible
-assignments, including free and charged stops. Separate finite examples
-distinguish the selected authentication event from the confidentiality
-score events, joint eligibility from conditional probability, and the
-selected root from other root histories. The proof uses the source and
-primitive correspondences identified in the preceding supplements; its
-event-bit comparisons retain their own complete continuation budgets.
+\path{artifacts/source-attribution/} binds its inspection to
+\path{72acaaccde1ca9ea27e5af022da5fbce932ed4e9} and records which
+files also match the earlier protocol pin. Its finite model checks 486
+call-boundary edges, 34 recovered states for each KEM operation and
+six deliberate tracking mutations.
+\path{artifacts/signature-bridge/} includes native source at
+\path{358b921ab3469ce49f166633fc9a762ff6ed7e3d}, the
+lockfile-authenticated fips204 0.4.6 source and licenses, and exact-pair,
+private-query and owner-identity controls.
+\path{artifacts/native-authentication/} checks the Boolean decomposition
+on 160 compatible assignments. The corresponding full proofs are in
+Sections~\ref{sec:executed-source-attribution},
+\ref{sec:reservation-ordinary-bridge} and~\ref{sec:native-authentication}.
 
-\subsection{Matched directed-opportunity executions}
+\subsection{Reference snapshots and matched workloads}
 \label{app:matched-comparison}
 
-Section~\ref{sec:matched-opportunities} uses research revision
-\texttt{fec8472060728cc1bb35cf15042c117dda00e336}, executed by GitHub run
-\href{https://github.com/billlza/q-periapt/actions/runs/42537214047}{42537214047}.
-Its checkout is the synthetic merge \texttt{0d12e77d}; preparation archives
-protocol source \texttt{358b921a} into an isolated execution tree. The
-preparation and executable receipts identify the native driver, SPQR and its
-64-byte chunk variant, and the whole-KEM reference. The run completed all
-49 profile--schedule pairs.
+\path{artifacts/reference-comparison/source_identity.json} binds the four
+original corpus files at the protocol pin. Running that directory's
+\path{analyze_reference.py} with \texttt{-{}-check} reconstructs all 420
+snapshot cases and 35 configuration--schedule rows, with the stated
+component-wire interpretation.
 
-\path{artifacts/matched-comparison/} contains the complete execution report,
-its 49-row JSON/CSV projection, original public-audit and qualification
-receipts, source digests and deterministic manuscript-table generator.
-The functions \texttt{sender()} and \texttt{schedule()} in
-\path{artifacts/matched-comparison/sources/schedule.py.txt} define the
-seven directed-opportunity schedules in
-Table~\ref{tab:matched-schedule-rules}. Running
-\texttt{python3 artifacts/matched-comparison/sources/schedule.py.txt}
-prints their counts and canonical schedule hashes. The archived native
-drivers retain the corresponding delivery and terminal-drain rules.
-The compressed report preserves the exact original JSON bytes. The generator
-checks complete profile/schedule and capture-owner inventories, admission and
-exposure partitions, frame budgets, full-envelope bytes and the distinction
-between native physical persistence and reference state returns. Input
-controls exercise altered denominators, duplicate rows, inconsistent request
-sets, fabricated physical counters and omitted frame-envelope work.
-
-The original public audit recomputed 14 native traces, 35 reference
-trace/snapshot cases and 35 public envelope schedules, and checked all 126
-public-evidence manifest entries. The hosted run performed the real native
-plaintext and reference AEAD key checks. The qualification receipt
-binds archive 13641008832, its SHA-256, the exact source and execution, and
-these verification outcomes. The manuscript projection preserves those
-execution identities and can be regenerated from this package alone:
-\begin{samepage}
-\begin{quote}
-\small
+The matched experiment used harness revision
+\path{fec8472060728cc1bb35cf15042c117dda00e336}, synthetic checkout
+\texttt{0d12e77d} and native protocol source \texttt{358b921a} in
+\href{https://github.com/billlza/q-periapt/actions/runs/42537214047}{run 42537214047}.
+\path{artifacts/matched-comparison/} retains the exact compressed report,
+49-row projection, public audit, qualification receipt and source hashes.
+The audit checked 14 native traces, 35 reference cases and 35 envelope
+schedules against 126 manifest entries. Its schedule generator is
+\path{sources/schedule.py.txt}; table and altered-input checks are:
 \begin{verbatim}
 python3 artifacts/matched-comparison/analyze_matched.py --check
 python3 artifacts/matched-comparison/check_input_controls.py
 \end{verbatim}
-\end{quote}
-\end{samepage}
 
-\subsection{Retry-readiness ablation}
+\subsection{Paired retry-readiness intervention}
 \label{app:retry-readiness}
 
-Section~\ref{sec:retry-readiness} uses research revision
-\texttt{29f1c362b67bcd06123ea1bef847af82e9f9e100}, executed by GitHub run
-\href{https://github.com/billlza/q-periapt/actions/runs/42551086845}{42551086845}
-at synthetic checkout \texttt{23f600f5}. The fixed protocol source remains
-\texttt{358b921a}. Its source comparison covers 2,687 files and identifies
-only the addition of the two experiment modules to the native test file;
-the original immediate-policy driver retains its exact bytes. The executed
-test binary is hash-bound before and after both policy runs.
-
-\path{artifacts/retry-readiness/} contains the exact compressed execution
-report, source and executable identities, fourteen paired result rows, the
-source/readiness control log and the independent public-trace audit. The
-source-bound provenance receipt identifies job 128946601334 and archive
-13650034930, checks all 42 archive members, and records fourteen passing
-source/readiness controls. The trace audit checks 29 public evidence files,
-recounts all 28 executions, and matches all fourteen fresh immediate-policy
-rows to the original matched comparison.
-
-The table generator checks the two policies' complete profile/schedule
-inventories, application and exposure partitions, emitted-frame classes and
-bytes, public retry ages and physical persistence counters. It compares the
-executed report with the independent recount and the fourteen-pair result
-projection before emitting the manuscript table. The complete archived
-counts distinguish first commitments from deliveries and retain each
-post-capture denominator. Reproduction from the compact packet is:
-\begin{quote}
-\small
+The retry experiment used harness revision
+\path{29f1c362b67bcd06123ea1bef847af82e9f9e100}, synthetic checkout
+\texttt{23f600f5} and the same native source \texttt{358b921a} in
+\href{https://github.com/billlza/q-periapt/actions/runs/42551086845}{run 42551086845}.
+\path{artifacts/retry-readiness/} retains source/executable identities,
+14 paired rows, the 14 source/readiness controls and the separate public
+recount of all 28 executions. Its audit matches every fresh immediate
+baseline to the earlier matched run. The generator checks retry ages,
+frame classes, first-commitment denominators and physical counters:
 \begin{verbatim}
 python3 artifacts/retry-readiness/analyze_retry.py --check
 \end{verbatim}
-\end{quote}
 
-\subsection{Wall-clock and CPU measurements}
+\subsection{Wall-clock and CPU capture}
 \label{app:latency}
 
-Section~\ref{sec:latency} uses the native source at
-\path{358b921ab3469ce49f166633fc9a762ff6ed7e3d}, with mlkem-native 2.0.0 and
-fips204 0.4.6. The measurement records are in
-\path{artifacts/latency/}. They identify the source files, resolved
-dependencies, compiler, build options, executable and host environment.
-The primitive harness first checks KEM agreement and signature acceptance
-and rejection on all 64 input cases. It rotates operation order between
-batches and retains all 1,600 measured calls for each operation.
-Wall time uses \texttt{CLOCK\_MONOTONIC\_RAW}; CPU time uses
-\texttt{CLOCK\_PROCESS\_CPUTIME\_ID}. The CPU interval encloses the wall-clock
-reads, and no timer overhead is subtracted. Means divide the accumulated
-batch times by the total number of calls. The recorded batch dispersion
-does not measure the tail latency of individual calls.
-
-The delivery measurements cover 16 independently established pairs with two
-distinct file journals each. The 256 measured intervals contain 128 sends
-in each direction, after two warm-up deliveries per pair. The payload,
-message identifier and returned plaintext are checked for every delivery;
-sender and receiver wall times sum to the complete interval. Provisioning
-and the acknowledgement exchange are outside the measurement. The source
-map follows the public journal calls through pending-intent reservation
-and application to the native file backend's immediate two-phase commits.
-Our attempt to trace system calls was blocked by the capture environment.
-We therefore report no observed synchronization-call count for this timing
-capture.
-The recorded values and both manuscript tables are regenerated and checked
-with:
+\path{artifacts/latency/} binds native revision \texttt{358b921a},
+mlkem-native 2.0.0, fips204 0.4.6, compiler, executable and host.
+Its timers are \texttt{CLOCK\_MONOTONIC\_RAW} and
+\texttt{CLOCK\_PROCESS\_CPUTIME\_ID}; no overhead is subtracted.
+The primitive harness checks agreement and signature acceptance/rejection
+on all 64 input cases, rotates operation order, and retains 200 batches
+of eight calls per operation. The delivery CSV retains all 256 individual
+intervals with pair, sample and direction identifiers. Payload and
+identifier checks passed for every delivery; sender and receiver wall
+times sum to the complete interval. The capture environment blocked
+system-call tracing, so this timing packet reports no observed
+synchronization-call count. Recompute the summaries and both tables with:
 \begin{verbatim}
 python3 artifacts/latency/analyze_latency.py --check
 \end{verbatim}
 
-\subsection{Online finite-chain selection}
+\subsection{Online chain and ordinary KEM connection}
 \label{app:chain-prefix}
-
-The complete proof and source correspondence for
-Theorem~\ref{thm:online-chain-leaf} are in
-\path{artifacts/chain-prefix/}. Three native files retain identical
-source identities at the original pin \texttt{228c944f} and inspected
-integration checkpoint \texttt{6a0ac0bb}. They identify the fixed-width
-chain derivation, zero nonce, exact outbox resumption and
-transaction-private skipped-key advancement.
-
-Exact finite enumeration covers all 128 online marking policies over
-a binary three-step ideal chain, together with eight four-valued
-policies. The selected key remains uniform conditional on earlier
-returned keys, the mark and the disclosed successor. Separate controls
-exhibit retrospective-selection bias, reconstruct later keys from an
-exposed prefix seed, and reject marking after an alias's first private
-computation. These controls validate the selection and source
-interfaces used by the mathematical comparison.
-\begin{quote}
-\small
-\begin{verbatim}
-python3 artifacts/chain-prefix/check_prefix.py
-\end{verbatim}
-\end{quote}
-
-\subsection{Native online-chain composition}
 \label{app:native-online-chain}
-
-The original-experiment composition of
-Theorem~\ref{thm:native-online-message} is in
-\path{artifacts/native-online-chain/}. Its source map binds six native
-files to the original evidence pin \texttt{228c944f} and inspected
-integration checkpoint \texttt{a4c08957}. The identical source blobs
-fix pending-plan retention before encryption, directional aliases,
-transaction-private receive advancement, skipped-key reuse and the
-complete originating KEM plans.
-
-Finite controls enumerate 19,440 traces with marking choices and
-77,760 first-computation decisions. Independent temporal and algebraic
-enumerations check 450 reservation/cut/version assignments and 256
-signed-score or Boolean-event partition identities. Counterexample
-controls exercise a rolled-back receive ledger, collapsed material
-identities, complete-image acquisition, candidate-local stopping and
-a fresh receive event followed by later honest encryption. Eighteen
-source-order anchors bind these interfaces to the retained source.
-The complete native bounds are proved in the manuscript; the controls
-check the finite accounting and source interfaces used by that proof.
-\begin{quote}
-\small
-\begin{verbatim}
-python3 artifacts/native-online-chain/check_native_chain.py
-\end{verbatim}
-\end{quote}
-
-\subsection{Ordinary KEM game connection}
 \label{app:kem-ordinary-bridge}
 
-The complete reduction of
-Proposition~\ref{prop:kem-deferred-challenge}, its source-algorithm
-locators and separate argument review are in
-\path{artifacts/kem-game-bridge/}. The ordinary-game adversary withholds
-its challenge through the real decapsulation prefix. A common
-prechallenge intersection event gives one additional cost for each
-Boolean component test; the manuscript's signed-score conversion
-retains its existing factor two. Deterministic K-PKE message recovery
-and the uniform 32-byte encapsulation input bound that event while
-leaving message-recovery failure separately named. The argument fixes
-the same static public oracles and accounts for adaptive challenge
-timing and classical component calls by a quantum adversary.
+\path{artifacts/chain-prefix/} binds three native files at
+\texttt{228c944f} and \texttt{6a0ac0bb}. Its finite checks cover all
+128 binary three-step marking policies, eight four-valued policies,
+retrospective-selection bias and alias-first-computation controls.
+\path{artifacts/native-online-chain/} binds six native files at
+\texttt{228c944f} and \texttt{a4c08957}; its checks cover 19,440 traces,
+77,760 first-computation decisions, 450 temporal assignments and 256
+partition identities, with 18 source-order anchors. Run:
+\begin{verbatim}
+python3 artifacts/chain-prefix/check_prefix.py
+python3 artifacts/native-online-chain/check_native_chain.py
+\end{verbatim}
+The proofs are in Sections~\ref{sec:chain-prefix} and
+\ref{sec:native-online-chain-proof}.
+\path{artifacts/kem-game-bridge/} locates the ordinary-game reduction,
+message-recovery source algorithms and argument checks supporting
+Proposition~\ref{prop:kem-deferred-challenge}.
 
-
-\subsection{Bootstrap source and terminal connection}
+\subsection{Bootstrap extensions}
 \label{app:bootstrap-artifacts}
 
-The bootstrap supplement is in \path{artifacts/bootstrap/}.
-Its entry, terminal-schedule, original reply-source and original initial-source
-packages contain their complete proof notes, source identities, executable controls and original
-results. The four assessments use \texttt{b1cff2a0}, \texttt{360aa810},
-\texttt{68549dbc} and \texttt{471900bf}, respectively. Each source
-snapshot records the full commit identity, Git blob and SHA-256 checks.
-The manuscript integration separately binds the added ACK-row correspondence
-to \texttt{471900bf}. The mathematical statements appear in
-Sections~\ref{sec:bootstrap-authentication}
-and~\ref{sec:bootstrap-initial-source}, and
-Appendix~\ref{app:bootstrap-entry}.
-
-The controls check the actual short/long compression equations against HMAC,
-complete-descriptor aliasing, source-order and token-layout assertions,
-eager/deferred root-table distributions, the full-table ACK coupling,
-original-slot sampling budgets, and two-endpoint capture accounting.
-The initial-source packet additionally checks the 35 pinned files,
-29 source-order assertions and the two-level source/allocation partition
-over 49,152 finite endpoint executions.
-Countermodels distinguish pre-registration leakage, replacement feedback
-into Expand's fifth block and an executed-call budget that omits reserved
-but selectively unused samples. The integration receipt records their
-reproduction, the independent argument review and the exact source/paper
-identities. These finite checks exercise the analytical proof's interfaces.
+\path{artifacts/bootstrap/} contains entry, terminal, reply-source and
+initial-source packages at \texttt{b1cff2a0}, \texttt{360aa810},
+\texttt{68549dbc} and \texttt{471900bf}, respectively. Each pins the full
+commit, Git blobs, SHA-256 identities and executed results. The controls
+check the short/long HMAC equations, descriptor aliases, source order,
+token layouts, root-table distributions, ACK coupling and original-slot
+budgets. The initial-source package additionally checks 35 source files,
+29 order assertions and 49,152 finite endpoint executions. Their
+\path{check_entry.py}, \path{check_connection.py},
+\path{check_source_adapter.py} and \path{check_initial_source.py}
+commands are included in the integrated \texttt{make} target. The
+mathematical statements and proofs are in
+Sections~\ref{sec:bootstrap-authentication} and
+\ref{sec:bootstrap-initial-source}, and Appendix~\ref{app:bootstrap-entry}.

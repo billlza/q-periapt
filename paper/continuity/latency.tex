@@ -19,7 +19,10 @@ but exclude operating-system random-number acquisition, journal work and
 message transport. We retain every batch, including scheduling delays.
 The artifact records the source and executable hashes, build settings,
 timer control, raw wall-clock and CPU readings, and the corresponding
-dispersion (Appendix~\ref{app:latency}).
+dispersion (Appendix~\ref{app:latency}). These samples are batch
+times: dividing a batch by eight gives its average call cost, so the
+batch distribution does not estimate the latency tail of individual
+primitive calls.
 
 \input{latency-table}
 
@@ -44,6 +47,13 @@ and a maximum of 257.105\,ms (Table~\ref{tab:delivery-latency}).
 Process CPU time averaged 18.691\,ms, with a 99th percentile of
 149.392\,ms. The sender and receiver portions averaged 16.296 and
 8.236\,ms of wall time, respectively. The artifact includes all samples.
+The displayed delivery quantiles are empirical nearest-rank values:
+for $n=256$, P95 and P99 are the 244th and 254th sorted observations.
+Thus P99 is the third-largest observed interval. The 16 messages within
+a session pair share its journals and execution history; we keep the
+pair identifier in the raw data and do not treat the pooled observations
+as 256 independent session trials. These quantiles describe this capture;
+they do not attach a population tail guarantee to a new host or workload.
 These measurements characterize the stated same-host journal path;
 the experiment contains no matched implementation baseline. Mobile
 scheduling, SQLite/WAL performance and waiting for communication
