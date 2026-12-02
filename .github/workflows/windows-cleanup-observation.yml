@@ -1,114 +1,97 @@
-name: Windows release cleanup validation
+name: Release infrastructure observations
 on:
   push:
     branches: [diagnostic/windows-cleanup-021]
 permissions:
   contents: read
-env:
-  CARGO_TERM_COLOR: always
-  RUSTFLAGS: "-D warnings"
-  # Retry transient crates.io download failures; the default is 3.
-  CARGO_NET_RETRY: "10"
-  # Force HTTP/1.1 for registry downloads: cargo's curl hits intermittent "[16] Error in the HTTP2
-  # framing layer" on the runners, which CARGO_NET_RETRY does NOT cover. Disabling multiplexing is
-  # the documented workaround and makes crate fetches deterministic.
-  CARGO_HTTP_MULTIPLEXING: "false"
-
 jobs:
-  abi2-windows-package-2022:
-    runs-on: windows-2022
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        env:
-          GIT_CONFIG_COUNT: "1"
-          GIT_CONFIG_KEY_0: init.defaultBranch
-          GIT_CONFIG_VALUE_0: main
-        with:
-          persist-credentials: false
-          fetch-depth: 0
-      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
-        with:
-          toolchain: 1.98.1
-          components: llvm-tools
-      - run: cargo +1.98.1 install cbindgen --version 0.29.4 --locked
-      - name: Verify exact Windows 2022 source and toolchain
-        shell: pwsh
-        env:
-          EXPECTED_COMMIT: ${{ github.sha }}
-        run: |
-          if ((git rev-parse --verify 'HEAD^{commit}') -ne $env:EXPECTED_COMMIT) { throw "checkout commit differs" }
-          if (git status --porcelain=v1 --untracked-files=all) { throw "checkout is dirty" }
-          $rustcVersion = rustc +1.98.1 --version
-          if ($rustcVersion -cne "rustc 1.98.1 (48a229cea 2026-09-01)") { throw "unexpected rustc: $rustcVersion" }
-          $cargoVersion = cargo +1.98.1 --version
-          if ($cargoVersion -cne "cargo 1.98.1 (797e8a9bc 2026-08-05)") { throw "unexpected cargo: $cargoVersion" }
-          $hostLines = @(rustc +1.98.1 -vV | Where-Object { $_ -clike "host: *" })
-          if ($hostLines.Count -ne 1 -or $hostLines[0] -cne "host: x86_64-pc-windows-msvc") { throw "unexpected Rust host: $hostLines" }
-      - name: Test Windows 2022 package trust boundary
-        shell: pwsh
-        working-directory: artifact
-        run: |
-          python -I -S -B -W error python_bootstrap.py -m unittest -v `
-            test_evidence_io test_c_abi_contract test_deterministic_archive `
-            test_release_binary_scan test_third_party_licenses test_windows_package test_windows_build_cleanup test_windows_sdk_profile
-          ./windows-toolchain-tests.ps1
-          ./windows-sdk-profile-tests.ps1 -Python (Get-Command python).Source
-      - name: Build, archive, extract, and consume the Windows 2022 SDK
-        shell: pwsh
-        env:
-          QPERIAPT_EXPECTED_GIT_COMMIT: ${{ github.sha }}
-        run: artifact/windows-package.ps1 -Profile sdk-021
-      - name: Reconsume only the Windows 2022 candidate archive
-        shell: pwsh
-        run: |
-          $archive = "target/qperiapt-windows-sdk-021/q-periapt-c-abi2-0.2.1-x86_64-pc-windows-msvc.zip"
-          $packageRoot = "target/qperiapt-windows-sdk-021/q-periapt-c-abi2-0.2.1-x86_64-pc-windows-msvc"
-          $archiveSha256 = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash.ToLowerInvariant()
-          $manifestSha256 = (Get-FileHash -LiteralPath "$packageRoot/MANIFEST.json" -Algorithm SHA256).Hash.ToLowerInvariant()
-          $contractSha256 = (Get-FileHash -LiteralPath "crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-021.json" -Algorithm SHA256).Hash.ToLowerInvariant()
-          $gitCommit = (git rev-parse --verify 'HEAD^{commit}').Trim()
-          $gitTree = (git rev-parse --verify 'HEAD^{tree}').Trim()
-          $cleanupInputs = @(
-            "target/qperiapt-windows-sdk-021/native-dynamic",
-            "target/qperiapt-windows-sdk-021/native-static",
-            $packageRoot
-          )
-          python -I -S -B -W error artifact/windows_build_cleanup.py @cleanupInputs
-          if ($LASTEXITCODE -ne 0) { throw "Windows producer tree cleanup failed" }
-          artifact/windows-package.ps1 -Profile sdk-021 -Mode VerifyArchive `
-            -Archive $archive `
-            -ExpectedSha256 $archiveSha256 `
-            -ExpectedManifestSha256 $manifestSha256 `
-            -ExpectedContractSha256 $contractSha256 `
-            -ExpectedGitCommit $gitCommit `
-            -ExpectedGitTree $gitTree
-
-  environment-and-files:
-    runs-on: windows-2025
-    timeout-minutes: 25
+  signed-arm64-archive:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          ref: 2b8b35c17eaa8b60fe6b59d9b6a84d9f16825e04
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
-        with:
-          python-version: "3.14.7"
-          check-latest: false
-      - name: Run NTFS cleanup and replay the resolver in the same process
-        shell: pwsh
-        working-directory: artifact
+      - name: Run the selected source's original signed APT acquisition
         run: |
-          $ErrorActionPreference = "Stop"
-          python -I -S -B -W error python_bootstrap.py -m unittest -v test_windows_build_cleanup
-          if ($LASTEXITCODE -ne 0) { throw "NTFS tests failed" }
-          $before = [Environment]::GetEnvironmentVariables("Process")
-          foreach ($round in 1..4) {
-            & ./windows-toolchain-tests.ps1
-            $after = [Environment]::GetEnvironmentVariables("Process")
-            $names = @($before.Keys) + @($after.Keys) | Sort-Object -Unique
-            foreach ($name in $names) {
-              if ($before.Contains($name) -ne $after.Contains($name) -or -not [object]::Equals($before[$name], $after[$name])) { throw "environment changed after resolver: $name" }
+          test "$(git rev-parse HEAD)" = 2b8b35c17eaa8b60fe6b59d9b6a84d9f16825e04
+          bash artifact/ci_apt.sh valgrind
+          valgrind --version
+  directory:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 2b8b35c17eaa8b60fe6b59d9b6a84d9f16825e04
+          persist-credentials: false
+      - name: Exercise the private publication directory on the installed fixture volume
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          if ((git rev-parse HEAD) -cne '2b8b35c17eaa8b60fe6b59d9b6a84d9f16825e04') { throw "source differs" }
+          $root = Join-Path $env:RUNNER_TEMP 'installed-c-private'
+          $env:QPC_FIRST_USE_ROOT = $root
+          New-Item -ItemType Directory -Path $root | Out-Null
+          $privateRoot = @'
+          $ErrorActionPreference = 'Stop'
+          $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User
+          $acl = New-Object System.Security.AccessControl.DirectorySecurity
+          $acl.SetOwner($sid)
+          $acl.SetAccessRuleProtection($true, $false)
+          $inherit = [System.Security.AccessControl.InheritanceFlags]'ContainerInherit, ObjectInherit'
+          $allow = [System.Security.AccessControl.AccessControlType]::Allow
+          $none = [System.Security.AccessControl.PropagationFlags]::None
+          $acl.AddAccessRule((New-Object System.Security.AccessControl.FileSystemAccessRule($sid, 'FullControl', $inherit, $none, $allow)))
+          [System.IO.Directory]::SetAccessControl($env:QPC_FIRST_USE_ROOT, $acl)
+          '@
+          & "$env:SystemRoot/System32/WindowsPowerShell/v1.0/powershell.exe" -NoLogo -NoProfile -NonInteractive -Command $privateRoot
+          if ($LASTEXITCODE -ne 0) { throw "fixture creation failed" }
+          $dir = Get-Item -LiteralPath $root
+          $volume = Get-Volume -DriveLetter $dir.PSDrive.Name
+          $security = Get-Acl -LiteralPath $root
+          $actualOwner = $security.GetOwner([System.Security.Principal.SecurityIdentifier])
+          $sid = [System.Security.Principal.WindowsIdentity]::GetCurrent().User
+          Write-Host "FIXTURE volume=$($volume.FileSystem) reparse=$([bool]($dir.Attributes -band [IO.FileAttributes]::ReparsePoint)) self_owner=$($actualOwner -eq $sid) protected=$($security.AreAccessRulesProtected)"
+          $work = Join-Path $env:RUNNER_TEMP 'native-dir-readback'
+          New-Item -ItemType Directory -Path $work | Out-Null
+          Copy-Item 'bindings/c/ContinuityPackageConsumer/windows_publication_probe.c','bindings/c/ContinuityPackageConsumer/private_files_windows.h','bindings/c/ContinuityPackageConsumer/consumer_entry.h' -Destination $work
+          Push-Location $work
+          try {
+            clang -std=c11 -O0 -g -Wall -Wextra -Werror -Wpedantic windows_publication_probe.c -lntdll -ladvapi32 -o original.exe
+            if ($LASTEXITCODE -ne 0) { throw "compile failed" }
+            $code = @'
+          from pathlib import Path
+          p=Path("private_files_windows.h")
+          s=p.read_text(); lo=s.index("static inline HANDLE qpc_file_directory("); hi=s.index("static inline HANDLE qpc_file_create(",lo)
+          lines=s[lo:hi].splitlines(keepends=True)
+          for i,line in enumerate(lines):
+              for jump in ("goto failed;", "goto done;"):
+                  if jump in line and line.strip()!=jump:
+                      where = "directory_gate_%d" % (i+1)
+                      line=line.replace(jump,"{ fprintf(stderr, \""+where+" GetLastError=%lu\\n\", (unsigned long)GetLastError()); "+jump+" }")
+              lines[i]=line
+          s=s[:lo]+"".join(lines)+s[hi:]
+          old="DWORD error=RtlNtStatusToDosError(status!=0 ? status : completion.Status);"
+          assert s[:lo].count(old)==1
+          s=s[:lo].replace(old,old+' fprintf(stderr,"relative_open primary=%08lx completion=%08lx winerr=%lu\\n",(unsigned long)(ULONG)status,(unsigned long)(ULONG)completion.Status,(unsigned long)error);')+s[lo:]
+          p.write_text(s)
+          '@
+            $code | python -
+            if ($LASTEXITCODE -ne 0) { throw "diagnostic source preparation failed" }
+            clang -std=c11 -O0 -g -Wall -Wextra -Werror -Wpedantic windows_publication_probe.c -lntdll -ladvapi32 -o observed.exe
+            if ($LASTEXITCODE -ne 0) { throw "diagnostic compile failed" }
+            foreach ($round in 1..12) {
+              foreach ($exe in @('.\original.exe','.\observed.exe')) {
+                & $exe $root > $null
+                if ($LASTEXITCODE -ne 0) { throw "probe=$exe round=$round exit=$LASTEXITCODE" }
+                if (@(Get-ChildItem -LiteralPath $root -Force).Count -ne 0) { throw "residual fixture after successful probe" }
+              }
             }
-          }
-          Write-Host "FOUR_RESOLVER_REPLAYS_ENVIRONMENT_EXACT"
+            Write-Host 'TWELVE_NATIVE_DIRECTORY_COMPARISONS_PASSED'
+          } finally { Pop-Location }
