@@ -142,6 +142,8 @@ def pin(args):
             ("released", "preenrolled"),
             ("released", "terminal-full"),
             ("maintenance", "terminal-full"),
+            ("released", "direct-full"),
+            ("maintenance", "direct-full"),
             ("released", "current-keccak"),
             ("maintenance", "current-keccak"),
         ),

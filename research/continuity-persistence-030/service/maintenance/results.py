@@ -1,4 +1,4 @@
-"""Replay the ten registered service archives and tabulate the separate release and maintenance comparisons."""
+"""Replay each registered service comparison and tabulate its release or maintenance control."""
 
 import argparse
 import json
@@ -15,15 +15,21 @@ PAIRS = (
     "021-terminal",
     "020-terminal",
 )
+SUITES = {
+    "storage": PAIRS,
+    "permutation": ("020-final", "021-permutation", "020-permutation"),
+    "database": ("021-direct", "020-direct"),
+}
 
 
-def summarize(root):
+def summarize(root, suite="storage"):
+    pairs = SUITES[suite]
     pins = COMPARE["load"](root / "registered-inputs.json")
-    if set(pins) != set(PAIRS):
+    if set(pins) != set(pairs):
         raise ValueError("the registered set of comparisons differs")
     rows = []
     effects = 0
-    for pair in PAIRS:
+    for pair in pairs:
         results = {}
         for workload in ("offered", "throughput"):
             stem = pair + "-" + workload
@@ -82,7 +88,7 @@ def summarize(root):
                 }
             )
     return {
-        "pairs": list(PAIRS),
+        "pairs": list(pairs),
         "independently_reopened_effects": effects,
         "rows": rows,
     }
@@ -91,4 +97,6 @@ def summarize(root):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
-    print(json.dumps(summarize(parser.parse_args().root), indent=2, sort_keys=True))
+    parser.add_argument("--suite", choices=SUITES, default="storage")
+    args = parser.parse_args()
+    print(json.dumps(summarize(args.root, args.suite), indent=2, sort_keys=True))
