@@ -444,7 +444,7 @@ def candidate_output(manifest_sha256: str, profile: str) -> pathlib.Path:
              "candidate manifest digest is malformed")
     # Construct a hexadecimal identifier, never an operator-supplied path.
     identifier = f"{int(manifest_sha256, 16):064x}"
-    profile_roots = {LEGACY_PROFILE: CANDIDATE_ROOT / "abi2-legacy", sdk.PROFILE: CANDIDATE_ROOT / "sdk-020"}
+    profile_roots = {LEGACY_PROFILE: CANDIDATE_ROOT / "abi2-legacy", sdk.PROFILE: CANDIDATE_ROOT / sdk.PROFILE}
     return profile_roots[profile] / identifier / UPLOADER_LEAF
 
 
@@ -456,7 +456,7 @@ def main(argv: Sequence[str]) -> int:
     parser.add_argument("output", type=pathlib.Path, nargs="?",
                         help="optional confirmation of the derived candidate path; cannot select another write location")
     parser.add_argument("--profile", choices=PROFILES, default=LEGACY_PROFILE)
-    parser.add_argument("--input-sha256", help="explicit input digest (required for sdk-020)")
+    parser.add_argument("--input-sha256", help="explicit input digest (required for the selected SDK)")
     parser.add_argument(
         "--template",
         type=pathlib.Path,

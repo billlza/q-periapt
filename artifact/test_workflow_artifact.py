@@ -164,9 +164,9 @@ class WorkflowArtifactTests(unittest.TestCase):
         profile = workflow_artifact.ANDROID_SDK_AAR_PROFILE
         expected = self._write_profile(profile)
         destination = workflow_artifact.extract_profile(profile.name)
-        self.assertEqual(destination, self.repository / "target/qperiapt-android-aar/q-periapt-android-0.2.0")
+        self.assertEqual(destination, self.repository / "target/qperiapt-android-aar/q-periapt-android-0.2.1")
         self._assert_outputs(destination, expected)
-        self.assertEqual(set(expected), {"q-periapt-android-0.2.0.aar", "MANIFEST.json", "SHA256SUMS"})
+        self.assertEqual(set(expected), {"q-periapt-android-0.2.1.aar", "MANIFEST.json", "SHA256SUMS"})
 
     def test_sdk_runtime_intakes_extract_complete_fixed_profile_pairs(self) -> None:
         for target, profile in workflow_artifact.ANDROID_SDK_RUNTIME_REPLAY_PROFILES.items():

@@ -643,7 +643,9 @@ impl DeviceInstallation {
             }
             (Some(_), Some(client), account) => {
                 DeviceJournal::open_anchored_database_admitted(
-                    self.storage.open_database(&self.paths.journal).await?,
+                    self.storage
+                        .open_journal_database(&self.paths.journal)
+                        .await?,
                     key,
                     device,
                     policy,

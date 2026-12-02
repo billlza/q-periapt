@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Admit the 0.2.0 cohort into the existing journaled GitHub transaction.
+"""Admit the 0.2.1 cohort into the existing journaled GitHub transaction.
 
 No alternate upload, retry or reconciliation implementation lives here. This
 adapter owns only the version-specific source/evidence admission and staging.
@@ -94,6 +94,8 @@ def read_committed_admission(expected_sha256: str, *, repository_root: Path | No
                      "committed release manifest")
     manifest.require(type(selected) is dict and selected.get("source") == source
                      and selected.get("stage") == "release", "committed package manifest source or stage differs")
+    manifest.require(selected.get("product_version") == admission["product_version"],
+                     "committed package manifest version differs from admission")
     for role, ref in admission["qualifications"].items():
         record = contract.parse_qualification(_json(_committed_reference(
             root, commit, ref, maximum=manifest.MAX_ASSESSMENT), role), role=role, source=source)
@@ -126,7 +128,7 @@ def build_plan(expected_admission_sha256: str, *, repository_root: Path | None =
     plan = transaction.SdkPublicationPlan(
         source_commit=admission["source"]["commit"], source_tree=admission["source"]["tree"],
         tag_commit=commit, tag_tree=tree, admission_sha256=expected_admission_sha256,
-        github_cli_sha256=github.select_github_cli(profile="sdk-020").sha256,
+        github_cli_sha256=github.select_github_cli(profile="sdk-021").sha256,
         releases=(releases[0], releases[1]),
     )
     manifest.require(transaction.parse_plan(plan.document()) == plan, "SDK plan is not canonical")
@@ -220,7 +222,7 @@ def verify_published_assets(*, verification_root: Path, repository_root: Path | 
     safe = normalize_safe_root(verification_root, label="SDK publication verification")
     state = transaction.expected_state_root(contract.PROFILE)
     environment = github.github_cli_environment(os.environ if source_environment is None else source_environment)
-    tool = github.select_github_cli(profile="sdk-020")
+    tool = github.select_github_cli(profile="sdk-021")
     deadline = time.monotonic() + 3600
 
     def remaining():

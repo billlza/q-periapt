@@ -150,7 +150,7 @@ def qualify(args: argparse.Namespace) -> dict:
     profile = tomllib.loads(sdk.snapshot(ROOT / "Cargo.toml").data.decode())["profile"]["release"]
     sdk.require(all(type(v) in (str, bool, int) for v in profile.values()),
                 "maintenance release profile contains unmodeled nested settings")
-    manifest = '[workspace]\nresolver = "3"\nmembers = ["packages/q-periapt-cli-0.2.0"]\n\n[profile.release]\n'
+    manifest = '[workspace]\nresolver = "3"\nmembers = ["packages/q-periapt-cli-0.2.1"]\n\n[profile.release]\n'
     manifest += "".join(f"{key} = {json.dumps(value)}\n" for key, value in profile.items())
     (consumer / "Cargo.toml").write_text(manifest)
     sdk.extract_recorded_crates(consumer, args.report.parent, report["crates"])
@@ -216,7 +216,7 @@ def qualify(args: argparse.Namespace) -> dict:
         run("binary-elf", ["readelf", "-hW", str(package / "bin/qperiapt")])
         run("binary-linkage", ["ldd", str(package / "bin/qperiapt")])
     version = run("binary-version", [str(package / "bin/qperiapt"), "--version"]).decode().strip()
-    sdk.require(version == "qperiapt 0.2.0", "maintenance executable version differs")
+    sdk.require(version == "qperiapt 0.2.1", "maintenance executable version differs")
     epoch = int(run_git_text(ROOT, ["show", "-s", "--format=%ct", commit]))
     manifest = {"schema_version": 1, "kind": KIND, "version": sdk.VERSION, "target": target,
         "source_commit": report["base_commit"], "builder_commit": commit,

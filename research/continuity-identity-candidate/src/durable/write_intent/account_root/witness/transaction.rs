@@ -94,7 +94,7 @@ impl DeviceJournal {
     ) -> Result<AccountRootJournalRecovery, DurableError> {
         let owners = self.active.take().ok_or(DurableError::Closed)?;
         AccountRootJournalRecovery::prepare_transferred_database(
-            owners.db,
+            owners.db.into_database(),
             owners.key,
             owners.owner,
             JournalIdentity(owners.id),

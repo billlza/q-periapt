@@ -23,7 +23,7 @@ from deterministic_archive import ArchiveLimits, create_zip, extract_zip
 from evidence_io import parse_strict_json_bytes
 from git_provenance import run_git_text
 
-NAME, VERSION, ABI = "q-periapt-continuity-native", "0.2.0", "qpc-owner/1"
+NAME, VERSION, ABI = "q-periapt-continuity-native", "0.2.1", "qpc-owner/1"
 LIBRARY = "libq_periapt_continuity_c_consumer.so"
 CONTENTS = "PACKAGE_CONTENTS.json"
 TARGETS = {"x86_64": ("x86_64-unknown-linux-gnu", 62, "ld-linux-x86-64.so.2"),
@@ -218,7 +218,7 @@ def qualify_native(outside: Path, output: Path, native: dict, cargo: list[str], 
             sdk.require(not path.is_symlink(), "Rust license tree contains a symlink")
             if path.is_file():
                 sdk.copy(path, staging / "LICENSES/rust-standard-library" / path.relative_to(rust_docs / "licenses"))
-        sdk.copy(package.ROOT / "docs/continuity/NATIVE_DISTRIBUTION_0_2.md", staging / "README.md")
+        sdk.copy(package.ROOT / "docs/continuity/NATIVE_DISTRIBUTION_0_2_1.md", staging / "README.md")
         contents = {"schema_version": 1, "kind": "qperiapt.continuity_native_contents",
                     "name": NAME, "version": VERSION, "abi": ABI, "target": target, "source": source,
                     "native": result["native"], "c_execution_sha256": receipt.sha256, "files": inventory(staging)}

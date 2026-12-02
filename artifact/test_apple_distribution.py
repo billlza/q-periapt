@@ -1072,11 +1072,11 @@ class SigningEvidenceTests(unittest.TestCase):
 
     def test_sdk_signing_requires_its_exact_layout_and_separate_profile(self) -> None:
         with self.assertRaises(apple_distribution.AppleDistributionError):
-            self.build(profile="sdk-020")
+            self.build(profile="sdk-021")
         (self.xcframework / "macos-arm64_x86_64").rename(self.xcframework / "macos-arm64")
-        evidence = self.build(profile="sdk-020")
-        self.assertEqual((evidence["schema_version"], evidence["profile"]), (2, "sdk-020"))
-        apple_distribution._validate_signing_evidence(evidence, profile="sdk-020")
+        evidence = self.build(profile="sdk-021")
+        self.assertEqual((evidence["schema_version"], evidence["profile"]), (2, "sdk-021"))
+        apple_distribution._validate_signing_evidence(evidence, profile="sdk-021")
         with self.assertRaises(apple_distribution.AppleDistributionError):
             apple_distribution._validate_signing_evidence(evidence)
         with self.assertRaises(apple_distribution.AppleDistributionError):
@@ -1194,9 +1194,9 @@ class SdkDistributionEvidenceTests(ZipFixture):
     def setUp(self) -> None:
         super().setUp()
         hashes = self.write_archive(signed=True, sdk_020=True)
-        self.signing = dict(signing_evidence(hashes), schema_version=2, profile="sdk-020")
+        self.signing = dict(signing_evidence(hashes), schema_version=2, profile="sdk-021")
 
-    def build(self, *, profile="sdk-020"):
+    def build(self, *, profile="sdk-021"):
         return apple_distribution.build_static_xcframework_distribution_evidence(
             artifact=self.archive, source_commit=SOURCE_COMMIT,
             swiftpm_checksum=hashlib.sha256(self.archive.read_bytes()).hexdigest(),
@@ -1205,9 +1205,9 @@ class SdkDistributionEvidenceTests(ZipFixture):
     def test_exact_sdk_signature_binds_020_without_admitting_legacy_or_publication(self):
         result = self.build()
         self.assertEqual(result["schema_version"], 4)
-        self.assertEqual(result["profile"], "sdk-020")
-        self.assertEqual(result["release_identity"]["product_version"], "0.2.0")
-        self.assertEqual(result["release_identity"]["tag"], "v0.2.0")
+        self.assertEqual(result["profile"], "sdk-021")
+        self.assertEqual(result["release_identity"]["product_version"], "0.2.1")
+        self.assertEqual(result["release_identity"]["tag"], "v0.2.1")
         self.assertFalse(result["release_claim_eligible"])
         self.assertFalse(result["publication_performed"])
         self.assertFalse(result["notarization"]["notarized"])
@@ -1234,7 +1234,7 @@ class SdkDistributionEvidenceTests(ZipFixture):
         with self.assertRaisesRegex(apple_distribution.AppleDistributionError, "library hashes differ"):
             self.build()
         hashes = self.write_archive(signed=True, sdk_020=True)
-        self.signing = dict(signing_evidence(hashes), schema_version=2, profile="sdk-020")
+        self.signing = dict(signing_evidence(hashes), schema_version=2, profile="sdk-021")
         self.signing["sealed_resources"]["code_resources_sha256"] = "00" * 32
         with self.assertRaisesRegex(apple_distribution.AppleDistributionError, "CodeResources hash differs"):
             self.build()
@@ -2167,7 +2167,7 @@ class ReleaseWorkflowSourceTests(unittest.TestCase):
         self.assertNotIn('"notarized": apple_release_mode', self.builder)
         self.assertIn('"notarized": False', self.builder)
         self.assertIn("not_applicable_static_sdk_payload", self.builder)
-        self.assertIn('"schema_version": 6 if package_profile == "sdk-020" else 5', self.builder)
+        self.assertIn('"schema_version": 6 if package_profile == "sdk-021" else 5', self.builder)
 
     def test_release_revision_and_toolchain_are_exactly_bound(self) -> None:
         self.assertEqual(apple_distribution.PRODUCT_VERSION, "0.1.5")

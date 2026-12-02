@@ -2,7 +2,7 @@ name: Android runtime control
 
 on:
   push:
-    branches: [lza/sdk-020-alpha1]
+    branches: [lza/sdk-021-alpha1]
     paths:
       - .github/workflows/android-runtime-control.yml
       - artifact/android_runtime_control.py
