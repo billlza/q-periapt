@@ -126,3 +126,9 @@
      p.add_argument("--permutation-archive", type=Path)
      p.add_argument("--maintenance-default", action="store_true", help="require the selected default storage's physical-file and Witness controls")
      p.add_argument("--ordered-storage", action="store_true", help="test the Apple ordering experiment")
+--- a/research/continuity-persistence-030/service/maintenance/results.py
++++ b/research/continuity-persistence-030/service/maintenance/results.py
+@@ -24,2 +24,3 @@
+     "mixed-order": ("021-mixed-order", "020-mixed-order"),
++    "ready-witness": ("021-serial-ingress", "021-grouped-advances", "ingress-grouped-advances", "020-grouped-advances"),
+ }
