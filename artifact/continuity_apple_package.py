@@ -171,9 +171,9 @@ def verify_package(root: Path, expected: dict, slices: dict, header: bytes) -> N
         licenses.verify(root / "LICENSES" / target, expected_target=target, root_package=c.NAME)
 
 
-def write_contents(root: Path) -> dict:
+def write_contents(root: Path, *, version: str = VERSION) -> dict:
     contents = {"schema_version": 1, "kind": "qperiapt.continuity_apple_contents",
-                "name": NAME, "version": VERSION, "abi": "qpc-owner/1",
+                "name": NAME, "version": version, "abi": "qpc-owner/1",
                 "targets": list(TARGETS), "files": file_hashes(root)}
     write(root / CONTENTS, (json.dumps(contents, indent=2, sort_keys=True) + "\n").encode())
     return contents

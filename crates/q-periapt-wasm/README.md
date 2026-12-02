@@ -3,7 +3,7 @@
 Install [q-periapt-wasm 0.2.0](https://crates.io/crates/q-periapt-wasm/0.2.0) from crates.io in your Cargo project.
 
 ```sh
-cargo add 'q-periapt-wasm@=0.2.0'
+cargo add 'q-periapt-wasm@=0.2.1'
 ```
 
 WASM bindings for the PQ/T hybrid suite (ML-KEM-768 + X25519 + SHA3) via

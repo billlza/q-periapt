@@ -5,7 +5,7 @@ Auditability & migration tooling for the PQ/T hybrid suite.
 Install the [0.2.0 CLI](https://crates.io/crates/q-periapt-cli/0.2.0) with native SDK inventory support.
 
 ```sh
-cargo install --locked --version 0.2.0 --features sdk-cbom q-periapt-cli
+cargo install --locked --version 0.2.1 --features sdk-cbom q-periapt-cli
 qperiapt cbom --native-sdk
 ```
 

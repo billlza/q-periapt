@@ -4,7 +4,7 @@ Q-Periapt's separately configured standard TLS and private-group integrations
 for rustls.
 
 ```sh
-cargo add 'q-periapt-rustls@=0.2.0'
+cargo add 'q-periapt-rustls@=0.2.1'
 ```
 
 ## Select the integration

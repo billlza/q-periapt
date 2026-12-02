@@ -5,7 +5,7 @@
 Install [q-periapt-mlkem-native-sys 0.2.0](https://crates.io/crates/q-periapt-mlkem-native-sys/0.2.0) from crates.io in your Cargo project.
 
 ```sh
-cargo add 'q-periapt-mlkem-native-sys@=0.2.0'
+cargo add 'q-periapt-mlkem-native-sys@=0.2.1'
 ```
 
 This crate is the single native-code and `unsafe` boundary for Q-Periapt's

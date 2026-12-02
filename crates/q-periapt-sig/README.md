@@ -5,7 +5,7 @@ It supplies the signer/verifier traits and signature-algorithm metadata used
 by the policy layer. Concrete implementations live in `q-periapt-backends`.
 
 ```sh
-cargo add 'q-periapt-sig@=0.2.0'
+cargo add 'q-periapt-sig@=0.2.1'
 ```
 
 ## API and backends

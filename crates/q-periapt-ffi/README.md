@@ -15,7 +15,7 @@ for prebuilt native/Apple packages and the matching headers. For Rust-hosted
 embedding builds:
 
 ```sh
-cargo add 'q-periapt-ffi@=0.2.0'
+cargo add 'q-periapt-ffi@=0.2.1'
 ```
 
 - [0.2.0 Rust declarations](https://docs.rs/q-periapt-ffi/0.2.0/q_periapt_ffi_abi2/)

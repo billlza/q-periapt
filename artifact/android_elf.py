@@ -283,9 +283,9 @@ def package_profile(name: str) -> AndroidPackageProfile:
     exports = FFI_EXPORTS | frozenset(row[0] for row in EXPORTS)
     methods = {**JNI_NATIVE_METHOD_DESCRIPTORS, **JNI_METHODS}
     require(len(exports) == 51 and len(methods) == 26, "Android SDK closed export/registration count differs")
-    version = PACKAGE_SEMVER if name == "sdk-020" else "0.2.1"
+    version = "0.2.0" if name == "sdk-020" else PACKAGE_SEMVER
     return AndroidPackageProfile(version, 5, "qperiapt.android_sdk_aar_manifest",
-        "crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-020.json", exports, methods)
+        f"crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-{name}.json", exports, methods)
 
 
 class AndroidVerificationError(RuntimeError):
@@ -1037,9 +1037,9 @@ def verify_minimal_consumer_dump(output: str, *, package_version: str = "0.1.5")
     # the separately closed SDK extension; unknown versions are never accepted.
     from sdk_abi2_spec import JNI_METHODS, PACKAGE_SEMVER as SDK_VERSION
 
-    require(package_version in {"0.1.5", SDK_VERSION, "0.2.1"}, "unsupported JNI consumer package version")
+    require(package_version in {"0.1.5", "0.2.0", SDK_VERSION}, "unsupported JNI consumer package version")
     expected_methods = JNI_NATIVE_METHOD_DESCRIPTORS
-    if package_version in {SDK_VERSION, "0.2.1"}:
+    if package_version in {"0.2.0", SDK_VERSION}:
         expected_methods = {**expected_methods, **JNI_METHODS}
     classes = parse_consumer_dex_classes(output)
     facade = classes.get("Ldev/qperiapt/android/QPeriaptAndroid;", [])

@@ -6,7 +6,7 @@ through `x25519-dalek`, and SHA3 through RustCrypto. Optional SLH-DSA uses
 `fips205`.
 
 ```sh
-cargo add 'q-periapt-backends@=0.2.0'
+cargo add 'q-periapt-backends@=0.2.1'
 ```
 
 ## API and selection

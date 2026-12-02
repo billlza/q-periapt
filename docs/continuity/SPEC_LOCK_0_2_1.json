@@ -44,7 +44,7 @@
       "sha256": "aaa14d0ee975c4fbcc67ba7e0aef6cbfec1c3bf461a25f3c325d052fea2d27c2"
     }
   },
-  "package_graph_sha256": "18b6023f4c87cee9d2393addbcab75c4e697859efe22c43690d9a7557b1c4fcc",
+  "package_graph_sha256": "1462ad2e74431ff6732a224655aa5c61f80b357661829a69627f176a2ff7a034",
   "product_version": "0.2.1",
   "schema_version": 2,
   "stage": "release",
@@ -150,9 +150,9 @@
       "sha256": "bde8e73f8ae912f0a38b724ad4d16fd81eb0ce573561aa0fa52b1b64ff8af50e"
     },
     {
-      "bytes": 7880,
+      "bytes": 7893,
       "path": "docs/continuity/SOURCE_DISTRIBUTION_0_2.md",
-      "sha256": "e15db6d14b148175882006dc504b3ea1731decfb1fdab1d7f796ea39fd2a3c53"
+      "sha256": "a732b6046f32ad44a56a172bf0836cca0682332532e23ae63b4bee940990b000"
     },
     {
       "bytes": 3719,
@@ -192,7 +192,7 @@
     {
       "bytes": 22497,
       "path": "docs/continuity/PACKAGE_GRAPH_0_2_1.json",
-      "sha256": "ae40efb025ea5c19132ccba75580dca42099170c26e79c69d23e8cdc21e81680"
+      "sha256": "ef86c92b846b0ebef61dad16c34c53fee195637223009ab1275e529ebfdc703e"
     }
   ]
 }

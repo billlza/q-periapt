@@ -3,7 +3,7 @@
 Install [q-periapt-host-store 0.2.0](https://crates.io/crates/q-periapt-host-store/0.2.0) from crates.io in your Cargo project.
 
 ```sh
-cargo add 'q-periapt-host-store@=0.2.0'
+cargo add 'q-periapt-host-store@=0.2.1'
 ```
 
 Rust host persistence for the owned SDK. `PolicyStore` verifies and

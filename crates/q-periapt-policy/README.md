@@ -4,7 +4,7 @@ Signed algorithm policy, rollback/equivocation state and suite resolution for
 Q-Periapt. Policy parsing and signature verification remain explicit operations.
 
 ```sh
-cargo add 'q-periapt-policy@=0.2.0'
+cargo add 'q-periapt-policy@=0.2.1'
 ```
 
 ## API and host responsibilities

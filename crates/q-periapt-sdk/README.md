@@ -3,7 +3,7 @@
 Install [q-periapt-sdk 0.2.0](https://crates.io/crates/q-periapt-sdk/0.2.0) from crates.io in your Cargo project.
 
 ```sh
-cargo add 'q-periapt-sdk@=0.2.0'
+cargo add 'q-periapt-sdk@=0.2.1'
 ```
 
 Create `Runtime::from_signed_policy(policy, signature, pinned_root,

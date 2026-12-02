@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build, archive and independently reopen the existing Linux Continuity services.
 
-The outer 0.2.0 distribution retains the reference Cargo package's 0.0.0 identity
+The outer 0.2.1 distribution retains the reference Cargo package's 0.0.0 identity
 and existing commands, configuration and persisted formats. Packaging evidence
 is separate from account/directory protocol qualification and release admission.
 """

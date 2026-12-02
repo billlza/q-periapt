@@ -352,11 +352,11 @@ EXPECTED_PAYLOAD_FILES = frozenset(
     }
 )
 EXPECTED_ALL_FILES = EXPECTED_PAYLOAD_FILES | {"MANIFEST.json", "SHA256SUMS"}
-PACKAGE_PROFILES = ("legacy", "sdk-020")
+PACKAGE_PROFILES = ("legacy", "sdk-021")
 SDK_SCHEMA_VERSION = 4
 SDK_KIND = "qperiapt.windows_sdk_package_manifest"
-SDK_CONTRACT_PATH = "crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-020.json"
-SDK_EMBEDDED_CONTRACT = "share/q-periapt/abi/q-periapt-c-abi-v2-sdk-020.json"
+SDK_CONTRACT_PATH = "crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-021.json"
+SDK_EMBEDDED_CONTRACT = "share/q-periapt/abi/q-periapt-c-abi-v2-sdk-021.json"
 SDK_RUST_LIBRARY_NOTICE = "LICENSES/Rust-1.98.1-library.html"
 SDK_UNSIGNED_REASON = (
     "This alpha candidate is unsigned; hashes and source records do not "
@@ -625,7 +625,7 @@ def create_static_distribution_copy(source: pathlib.Path, destination: pathlib.P
 
 def _sdk_profile(profile: str) -> bool:
     _require(profile in PACKAGE_PROFILES, "unknown Windows package profile")
-    return profile == "sdk-020"
+    return profile == "sdk-021"
 
 
 def profile_source_paths(profile: str) -> dict[str, str]:
@@ -900,7 +900,7 @@ def _validate_boms(package_root: pathlib.Path, repository_root: pathlib.Path | N
         verify_package_boms(
             package_root,
             cargo_lock=(repository_root / "Cargo.lock") if repository_root else None,
-            profile=BomProfile.NATIVE_SDK_020 if _sdk_profile(profile) else BomProfile.BACKENDS_V0_1_5,
+            profile=BomProfile.NATIVE_SDK_021 if _sdk_profile(profile) else BomProfile.BACKENDS_V0_1_5,
         )
     except PackageBomError as exc:
         raise WindowsPackageError(str(exc)) from exc
@@ -1004,9 +1004,9 @@ def parse_rustc_native_static_libraries(output: bytes, *, profile: str = "legacy
     """Parse and freeze rustc's ordered Windows static-link contract."""
 
     _require(profile in PACKAGE_PROFILES, "unknown Windows native static library profile")
-    expected = (SDK_WINDOWS_NATIVE_STATIC_LIBRARY_TOKENS if profile == "sdk-020"
+    expected = (SDK_WINDOWS_NATIVE_STATIC_LIBRARY_TOKENS if profile == "sdk-021"
                 else EXPECTED_WINDOWS_NATIVE_STATIC_LIBRARY_TOKENS)
-    canonical = (SDK_WINDOWS_NATIVE_STATIC_LIBRARIES if profile == "sdk-020"
+    canonical = (SDK_WINDOWS_NATIVE_STATIC_LIBRARIES if profile == "sdk-021"
                  else CANONICAL_WINDOWS_NATIVE_STATIC_LIBRARIES)
     _require(isinstance(output, bytes), "rustc native-static-libs output must be bytes")
     _require(

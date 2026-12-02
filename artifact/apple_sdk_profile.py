@@ -29,9 +29,9 @@ from package_bom import BomProfile, verify as verify_boms
 from third_party_licenses import collect as collect_licenses, verify as verify_licenses
 
 ROOT = Path(__file__).resolve().parent.parent
-PROFILE = "sdk-020"
+PROFILE = "sdk-021"
 VERSION = "0.2.1"
-CONTRACT = "crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-020.json"
+CONTRACT = "crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-021.json"
 SDK_FILES = (
     "ConnectionEngine.swift", "NetworkTransport.swift", "QPeriaptConnection.swift",
     "QPeriaptPersistentRuntime.swift", "QPeriaptPolicyRecovery.swift", "QPeriaptSDK.swift",
@@ -259,7 +259,7 @@ def prepare(xcframework_zip: Path, parent: Path, host_target: str, *, require_si
                                     stderr=log.fileno(), output_sink=output.write)
         if result.returncode:
             raise ValueError(f"SDK {name} generation failed; retained {name}-build.log")
-    verify_boms(package, cargo_lock=ROOT / "Cargo.lock", profile=BomProfile.NATIVE_SDK_020)
+    verify_boms(package, cargo_lock=ROOT / "Cargo.lock", profile=BomProfile.NATIVE_SDK_021)
     for target in TARGETS:
         target_notices = package / "Notices" / target
         target_notices.mkdir(parents=True)
@@ -347,7 +347,7 @@ def verify_package(package: Path, expected_source: dict, *, cargo_lock: Path | N
     contract = load_contract(ROOT / CONTRACT)
     for slice_name in SLICES:
         verify_header(contract, package / "Binaries/CQPeriapt.xcframework" / slice_name / "Headers/q_periapt.h")
-    verify_boms(package, cargo_lock=cargo_lock, profile=BomProfile.NATIVE_SDK_020)
+    verify_boms(package, cargo_lock=cargo_lock, profile=BomProfile.NATIVE_SDK_021)
     return manifest
 
 

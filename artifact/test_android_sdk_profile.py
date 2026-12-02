@@ -16,7 +16,8 @@ class AndroidSDKProfileTests(unittest.TestCase):
         self.assertEqual((previous.version, patch.version), ("0.2.0", "0.2.1"))
         self.assertEqual(patch.exports, previous.exports)
         self.assertEqual(patch.jni_methods, previous.jni_methods)
-        self.assertEqual(patch.contract, previous.contract)
+        self.assertTrue(previous.contract.endswith("v2-sdk-020.json"))
+        self.assertTrue(patch.contract.endswith("v2-sdk-021.json"))
         with self.assertRaises(android.AndroidVerificationError):
             android.package_profile("sdk-022")
 

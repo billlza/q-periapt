@@ -1162,7 +1162,7 @@ def expected_state_root(
             PlatformReleaseProfile.MAINTENANCE_R2: "github-platform-v0.1.5-r2",
             PlatformReleaseProfile.MAINTENANCE_R3: "github-platform-v0.1.5-r3",
             PlatformReleaseProfile.MAINTENANCE_R4: "github-platform-v0.1.5-r4",
-            sdk_contract.PROFILE: "github-sdk-v0.2.0",
+            sdk_contract.PROFILE: "github-sdk-v0.2.1",
         }[profile]
     )
 
@@ -2990,7 +2990,7 @@ def _sample_publication_tags(
             source_environment=source_environment,
             http_connect_proxy=http_connect_proxy,
             runner=runner,
-            **({"release_profile": "sdk-020"} if isinstance(plan, SdkPublicationPlan) else {}),
+            **({"release_profile": "sdk-021"} if isinstance(plan, SdkPublicationPlan) else {}),
         )
     original = github_release.sample_stable_tag_state_once(
         expected_commit=maintenance_contract.BASE_TAG_COMMIT,
@@ -3043,7 +3043,7 @@ def _observe_remote_composite_once(
         source_environment=source_environment,
         http_connect_proxy=http_connect_proxy,
         runner=runner,
-        **({"release_profile": "sdk-020"} if isinstance(plan, SdkPublicationPlan) else {}),
+        **({"release_profile": "sdk-021"} if isinstance(plan, SdkPublicationPlan) else {}),
     )
     tag_before = _sample_publication_tags(
         plan,
@@ -3056,7 +3056,7 @@ def _observe_remote_composite_once(
         source_environment=source_environment,
         http_connect_proxy=http_connect_proxy,
         runner=runner,
-        **({"cli_profile": "sdk-020"} if isinstance(plan, SdkPublicationPlan) else {}),
+        **({"cli_profile": "sdk-021"} if isinstance(plan, SdkPublicationPlan) else {}),
     )
     tag_after = _sample_publication_tags(
         plan,
@@ -3069,7 +3069,7 @@ def _observe_remote_composite_once(
         source_environment=source_environment,
         http_connect_proxy=http_connect_proxy,
         runner=runner,
-        **({"release_profile": "sdk-020"} if isinstance(plan, SdkPublicationPlan) else {}),
+        **({"release_profile": "sdk-021"} if isinstance(plan, SdkPublicationPlan) else {}),
     )
     _require(
         tag_before == tag_after
@@ -3670,7 +3670,7 @@ def execute_production_mutation(
         classify_remote_state(plan, before).index == action.index,
         "mutation does not follow the observed publication state",
     )
-    tool = (github_release.select_github_cli(profile="sdk-020")
+    tool = (github_release.select_github_cli(profile="sdk-021")
             if isinstance(plan, SdkPublicationPlan) else github_release.select_github_cli())
     _require(
         tool.sha256 == plan.github_cli_sha256,

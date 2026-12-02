@@ -4,7 +4,7 @@ Generic post-quantum/traditional hybrid-KEM composition over two compatible
 primitive backends and a combiner hash implementation.
 
 ```sh
-cargo add 'q-periapt-kem@=0.2.0'
+cargo add 'q-periapt-kem@=0.2.1'
 ```
 
 ## API and profiles

@@ -5,7 +5,7 @@ hybrid-KEM combiner, canonical context encoding, primitive traits and owned
 secret buffers. Primitive implementations are supplied through those traits.
 
 ```sh
-cargo add 'q-periapt-core@=0.2.0'
+cargo add 'q-periapt-core@=0.2.1'
 ```
 
 ## API and construction

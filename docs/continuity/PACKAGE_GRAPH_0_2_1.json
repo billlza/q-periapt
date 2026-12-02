@@ -242,7 +242,7 @@
       "metadata": {
         "bytes": 1520,
         "path": "crates/q-periapt-mlkem-native-sys/Cargo.toml",
-        "sha256": "a8fd496fe972b4529a2c8329bc74e4167b8ebf59153409b75e9223bd9a847789"
+        "sha256": "50567dbd166ada3e57f0ea7eeb274b8e9b1aee9408b41092a10f49a30f2b248e"
       },
       "name": "q-periapt-mlkem-native-sys",
       "role": "sdk",

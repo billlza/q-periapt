@@ -10,7 +10,10 @@ fn faulted(
     let old = journal.active.take().expect("original active owner");
     drop(old.db);
     let (db, remaining, count, _) = crate::durable::tests::fault_database_path(path, after);
-    journal.active = Some(Active { db: db.into(), ..old });
+    journal.active = Some(Active {
+        db: db.into(),
+        ..old
+    });
     (remaining, count)
 }
 pub(super) fn target(journal: &mut DeviceJournal) -> (Image, Vec<u8>) {

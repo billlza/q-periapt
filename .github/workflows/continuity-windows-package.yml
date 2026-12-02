@@ -76,7 +76,7 @@ jobs:
         run: |
           PATH="$RUNNER_TEMP/sdk-package-tools/bin:$PATH"
           export PATH
-          sh artifact/rust-publish-contract.sh --profile sdk-020 --output target/sdk-rust-package
+          sh artifact/rust-publish-contract.sh --profile sdk-021 --output target/sdk-rust-package
       - name: Preserve SDK archives and producer evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

@@ -89,26 +89,26 @@ class AppleSDKProfileTests(unittest.TestCase):
     def test_sdk_and_legacy_archives_have_separate_closed_layouts(self):
         legacy_entries = (apple_distribution.EXPECTED_XCFRAMEWORK_DIRECTORIES |
                           apple_distribution.EXPECTED_XCFRAMEWORK_FILES)
-        for profile in ("legacy", "sdk-020"):
+        for profile in ("legacy", "sdk-021"):
             payload = io.BytesIO()
             with zipfile.ZipFile(payload, "w") as archive:
                 for legacy_name in sorted(legacy_entries):
                     name = (legacy_name.replace("macos-arm64_x86_64", "macos-arm64")
-                            if profile == "sdk-020" else legacy_name)
+                            if profile == "sdk-021" else legacy_name)
                     if name.endswith("/"):
                         data, mode = b"", stat.S_IFDIR | 0o755
                     else:
                         relative = legacy_name.removeprefix("CQPeriapt.xcframework/")
                         data = (archive_bytes(relative) if relative in apple_distribution.EXPECTED_XCFRAMEWORK_LIBRARIES
                                 else b"fixture")
-                        if profile == "sdk-020" and name.endswith("macos-arm64/libq_periapt_ffi_abi2.a"):
+                        if profile == "sdk-021" and name.endswith("macos-arm64/libq_periapt_ffi_abi2.a"):
                             data = thin_archive(b"arm64")
                         mode = stat.S_IFREG | 0o644
                     write_zip_entry(archive, name, data, mode=mode)
             with self.subTest(profile=profile):
                 apple_distribution._validate_xcframework_zip_bytes(
                     payload.getvalue(), require_signature=False, profile=profile)
-                other = "sdk-020" if profile == "legacy" else "legacy"
+                other = "sdk-021" if profile == "legacy" else "legacy"
                 with self.assertRaisesRegex(apple_distribution.AppleDistributionError, "exact static-only layout"):
                     apple_distribution._validate_xcframework_zip_bytes(
                         payload.getvalue(), require_signature=False, profile=other)
@@ -118,7 +118,7 @@ class AppleSDKProfileTests(unittest.TestCase):
         # remains invalid when its caller requires a signed distribution.
         with self.assertRaisesRegex(apple_distribution.AppleDistributionError, "exact static-only layout"):
             apple_distribution._validate_xcframework_zip_bytes(
-                payload.getvalue(), require_signature=True, profile="sdk-020")
+                payload.getvalue(), require_signature=True, profile="sdk-021")
         with self.assertRaisesRegex(apple_distribution.AppleDistributionError, "unsupported XCFramework profile"):
             apple_distribution._expected_archive_entries(False, profile="unknown")
 
@@ -127,7 +127,7 @@ class AppleSDKProfileTests(unittest.TestCase):
         result = subprocess.run(
             ["sh", str(sdk.ROOT / "artifact/swift-xcframework-consumer-check.sh"),
              "/unused/package", "/unused/evidence", "/unused/framework", "--validate-only"],
-            env={**environment, "QPERIAPT_INTERNAL_APPLE_PACKAGE_PROFILE": "sdk-020",
+            env={**environment, "QPERIAPT_INTERNAL_APPLE_PACKAGE_PROFILE": "sdk-021",
                  "QPERIAPT_INTERNAL_REQUIRE_DUAL_MACOS_RUNTIME": "1"},
             text=True, capture_output=True, timeout=30, check=False)
         self.assertEqual(result.returncode, 2, result.stderr)
@@ -195,8 +195,8 @@ class AppleSDKProfileTests(unittest.TestCase):
 
     def test_direct_signing_mode_and_unknown_profiles_fail_before_build(self):
         environment = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
-        for arguments, mode, expected in ((["--profile", "sdk-020"], "1", "available only through artifact/swift-xcframework-release.sh"),
-                                          (["--profile", "abi3"], "0", "accepts only --profile sdk-020")):
+        for arguments, mode, expected in ((["--profile", "sdk-021"], "1", "available only through artifact/swift-xcframework-release.sh"),
+                                          (["--profile", "abi3"], "0", "accepts only --profile sdk-021")):
             with self.subTest(arguments=arguments):
                 result = subprocess.run(["sh", str(sdk.ROOT / "artifact/swift-xcframework.sh"), *arguments],
                     env={**environment, "QPERIAPT_INTERNAL_APPLE_RELEASE_MODE": mode},

@@ -22,8 +22,8 @@ rustix = { version = "=1.1.6", features = ["event"] }
 # The diagnostic peer code comes from the shipped crate, not the checkout.
 [[bin]]
 name = "connection_peer"
-path = "packages/q-periapt-rustls-0.2.0/examples/connection_peer.rs"
+path = "packages/q-periapt-rustls-0.2.1/examples/connection_peer.rs"
 
 [[bin]]
 name = "standard_peer"
-path = "packages/q-periapt-rustls-0.2.0/examples/standard_peer.rs"
+path = "packages/q-periapt-rustls-0.2.1/examples/standard_peer.rs"
