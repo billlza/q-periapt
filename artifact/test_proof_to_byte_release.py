@@ -6068,6 +6068,15 @@ with _temporary_release_test_directories(parents):
         latest_verify = extract_named_workflow_step(
             latest, "Reconsume only the Windows candidate archive"
         )
+        latest_trust = extract_named_workflow_step(latest, "Test Windows packaging trust boundary")
+        for trust_step in (trust, latest_trust):
+            suite = trust_step.index("test_windows_build_cleanup")
+            stop = trust_step.index('if ($LASTEXITCODE -ne 0)', suite)
+            self.assertLess(stop, trust_step.index("./windows-toolchain-tests.ps1"))
+        for replay_step in (verify, latest_verify):
+            cleanup = replay_step.index("artifact/windows_build_cleanup.py @cleanupInputs")
+            stop = replay_step.index('if ($LASTEXITCODE -ne 0)', cleanup)
+            self.assertLess(stop, replay_step.index("-Mode VerifyArchive"))
         self.assertNotIn("SilentlyContinue", latest_verify)
         self.assertIn("-ErrorAction Stop", latest_verify)
 
