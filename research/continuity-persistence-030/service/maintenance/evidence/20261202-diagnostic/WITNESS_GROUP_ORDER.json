@@ -1,0 +1,39 @@
+{
+  "assumptions": "Original request order. Independent subjects and simultaneous readiness are assumed for each contiguous changed-state run. A group has at most four members; a read-only request ends it.",
+  "repetitions": [
+    {
+      "all_update_persistence_ns": 3952387429,
+      "changed_state_requests": 524,
+      "confirmed": 96,
+      "contiguous_changed_run_lengths": {
+        "1": 180,
+        "2": 49,
+        "3": 18,
+        "4": 48
+      },
+      "minimum_selections_with_contiguous_groups_of_four": 295,
+      "repeat": 0,
+      "requests": 2092,
+      "source_sha256": "3c50fbd78cf10327fd7cb171906c4919cb36510c16d7e38c86c4bbc046250f62",
+      "update_persistence_ns_in_runs_of_at_least_two": 2640695428,
+      "updates_in_runs_of_at_least_two": 344
+    },
+    {
+      "all_update_persistence_ns": 4094471041,
+      "changed_state_requests": 524,
+      "confirmed": 96,
+      "contiguous_changed_run_lengths": {
+        "1": 73,
+        "2": 21,
+        "3": 3,
+        "4": 100
+      },
+      "minimum_selections_with_contiguous_groups_of_four": 197,
+      "repeat": 1,
+      "requests": 2092,
+      "source_sha256": "a6667471ef807cdb6f1de7a2ad155412b39b5535a445ec4e6ca2334f4ffd6951",
+      "update_persistence_ns_in_runs_of_at_least_two": 3506557752,
+      "updates_in_runs_of_at_least_two": 451
+    }
+  ]
+}
