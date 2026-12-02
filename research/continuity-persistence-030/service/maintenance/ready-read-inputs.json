@@ -10,7 +10,8 @@
       "research/continuity-identity-candidate/src/anchor/store/tests.rs": "a082651a4a7949639ecdade665095eb9dce965daa7ee9ae8eafbbff260e16709"
     }
   },
-  "observer": "f56f77b47e614f592bde5575382dbff94cc157297656bfa0b163364031af0392",
+  "node_allocation": "Two exclusive allocations on cn120, one for creating and pinning the four executables and one for all timed measurements.",
+  "observer": "a2fee7ca4528bdfc7430d403e579fcd8f1304271979bcbc609e25ec858af7514",
   "original_binary_pin": "91b6c28a4724c06808fe1e47021558379aa263e3c2456734d701b0acdb4462ac",
   "original_source_inventory": "9e95b350a311adf7077314b535371b8650097a3a95ec88068ab08928d5c9fea7",
   "pairs": {
@@ -28,6 +29,7 @@
     ]
   },
   "patch": "cba69d48129c4f31c0599de6e15672e71f7885c51609f9fd1b9732c72527aeaf",
+  "previous_combined_runner": "f56f77b47e614f592bde5575382dbff94cc157297656bfa0b163364031af0392",
   "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
   "source_cpu_evidence": "796ebdd5631efcdca1561fdf3d8723e9a7aeb26c7e9f06b24d3a43d9d1295bf3",
   "wires": {
