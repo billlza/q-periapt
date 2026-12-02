@@ -4,6 +4,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import runpy
 
 
@@ -36,7 +37,37 @@ def verify_vectors():
     return len(observed)
 
 
-def replay(with_interaction=False):
+def verify_release_recovery(directory, revision):
+    inputs = read(directory / "020-maintenance/inputs.json")["candidate"]
+    build = read(directory / "build-provenance.json")
+    recovery = read(directory / "release-recovery.json")
+    proof = directory / "recovery/proof/RESULTS.json"
+    if not (
+        inputs["product_revision"] == revision == build["revision"] == recovery["source"]
+        and build["isolated_target"] and recovery["isolated_cargo_target"]
+        and {"q-periapt-host-store", "q-periapt-continuity"} <= set(build["product_packages_rebuilt"])
+        and all(build["binaries"][name] == digest for name, digest in inputs["binaries"].items())
+        and hashlib.sha256(proof.read_bytes()).hexdigest() == recovery["original_proof_sha256"]
+    ):
+        raise ValueError("release build or recovery receipt differs from the timed input")
+    raw = read(proof)
+    cuts = recovery["physical_cuts"]
+    if not (
+        raw["maintenance_default"] and raw["isolated_cargo_target"]
+        and raw["product_revision"] == revision and raw["direct_media_cuts"] == cuts
+        and set(cuts) == {"before-order", "after-order", "before-full", "after-full", "failed-full"}
+        and cuts["before-order"] == cuts["after-order"] == "old" and cuts["after-full"] == "new"
+        and len(set(recovery["controls"])) == 19 and raw["controls"] == recovery["controls"]
+        and recovery["physical_tests_passed"] == 10 and len(raw["mixed_version"]) == 3
+        and raw["mixed_version"] == recovery["mixed_version"]
+        and all(row["exact_outbox"] and row["original_context"] and row["unknown_commit_reconciled"]
+                and row["fresh_bootstrap_refused"] and row["application_readbacks"] == 2
+                for row in raw["mixed_version"].values())
+    ):
+        raise ValueError("incomplete release recovery or physical-file coverage")
+
+
+def replay(with_interaction=False, release_sources=()):
     summarize = runpy.run_path(str(HERE / "results.py"))["summarize"]
     metrics = {}
     suites = [("permutation", "permutation"), ("database", "direct"), ("release", "release")]
@@ -48,6 +79,18 @@ def replay(with_interaction=False):
         if value != read(directory / "results.json"):
             raise ValueError(f"original receiver evidence or measurements differ in {suite}")
         metrics[suite] = value
+    for revision in release_sources:
+        if not re.fullmatch(r"[0-9a-f]{40}", revision):
+            raise ValueError("supply a complete release source commit")
+        key = "release-" + revision[:8]
+        if key in metrics:
+            raise ValueError("duplicate release source")
+        directory = EVIDENCE / ("20261202-" + key)
+        verify_release_recovery(directory, revision)
+        result = summarize(directory, suite="release")
+        if result != read(directory / "results.json"):
+            raise ValueError("release-source service measurements differ")
+        metrics[key] = result
     directory = EVIDENCE / "20261202-diagnostic"
     diagnostics = runpy.run_path(str(HERE / "trace_readback.py"))["review"](directory)
     if diagnostics != read(directory / "READBACK.json"):
@@ -63,4 +106,6 @@ def replay(with_interaction=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--with-interaction", action="store_true")
-    print(json.dumps(replay(parser.parse_args().with_interaction), indent=2, sort_keys=True))
+    parser.add_argument("--release-source", action="append", default=[])
+    args = parser.parse_args()
+    print(json.dumps(replay(args.with_interaction, args.release_source), indent=2, sort_keys=True))
