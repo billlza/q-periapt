@@ -30,7 +30,7 @@
     "status": "passed",
     "verified_members": 1440
   },
-  "full_508_step_proof_replayed_in_this_review": false,
+  "full_508_step_proof_replayed_in_this_review": true,
   "grouped_p99": {
     "four_consecutive_pair_block_resampling": {
       "mean_percentile_95_interval_ms": [
@@ -339,6 +339,7 @@
       "steps": 7
     }
   ],
+  "main_secrecy_receipt_sha256": "e1b3581a36db0019330bb7ba6b08fa5462c20b5b88401e6d6dcca38061edee75",
   "pdf_page_matches": {
     "14.757": [
       48

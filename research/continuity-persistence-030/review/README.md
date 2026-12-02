@@ -4,7 +4,7 @@ The research question is whether one original responder slot can release a
 response that survives a crash and whether reducing the persistent state
 improves real delivered service under the same workload. A reviewer can
 check the safety argument and the performance estimates independently.
-The 156-page manuscript at 47d74f7f places the delivery quantiles in Table 19. Its two new proof appendices have separate verified artifacts and still need to be included in the PDF. The earlier audit records Table 18 in the 133-page version. [Current manuscript and artifact review](MANUSCRIPT_47D74F7F.md) · [Earlier manuscript audit](MANUSCRIPT_AUDIT.md)
+The 169-page manuscript at dbb958f9 includes the finite bounds, the symbolic query dispositions and the expanded service and delivery experiments. Table 20 reports the older 256 observations and Table 22 reports 4,096 messages on a separate host. The main 508-step Tamarin certificate and all 24 reusable premises were replayed locally. [Current manuscript review](MANUSCRIPT_DBB958F9.md) · [Proof replay](evidence/manuscript-dbb958f9/MAIN_SECRECY_REPLAY.json) · [156-page revision](MANUSCRIPT_47D74F7F.md) · [Earlier manuscript audit](MANUSCRIPT_AUDIT.md)
 
 ## Claims to examine
 
