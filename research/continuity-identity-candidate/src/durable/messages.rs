@@ -462,11 +462,24 @@ impl DeviceJournal {
                 .get_mut(&record_id(&state.session))
                 .ok_or(DurableError::Corrupt)?
                 .payload = state.encode()?;
-            return self.persist_checked(image, Some((context, now))).await;
+            self.install_next_image(image).await?;
+            #[cfg(all(test, unix))]
+            super::tests::after_commit(image);
         }
-        context.check_session_identity(now)?;
-        self.check_session_context_release(image, context, now)
-            .await
+        // The operational release verifies this exact head and current session
+        // authority. On a local policy denial the outbox can still be queried
+        // historically, provided the original post-commit head is confirmed.
+        let release = match context.check_session_identity(now) {
+            Ok(()) => {
+                self.check_session_context_release(image, context, now)
+                    .await
+            }
+            Err(error) => Err(error.into()),
+        };
+        if changed && release.is_err() && self.active.is_some() {
+            self.confirm_committed_image(image).await?;
+        }
+        release
     }
     /// Transfer a committed initiator bootstrap root into durable message chains.
     /// Dispatch its already committed final flight before application frames.

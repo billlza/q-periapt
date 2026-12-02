@@ -902,45 +902,41 @@ impl DeviceJournal {
         }
     }
     async fn persist(&mut self, image: &mut Image) -> Result<(), DurableError> {
-        self.persist_checked(image, None).await
+        self.install_next_image(image).await?;
+        self.confirm_committed_image(image).await?;
+        #[cfg(all(test, unix))]
+        tests::after_commit(image);
+        Ok(())
     }
-    async fn persist_checked(
-        &mut self,
-        image: &mut Image,
-        session_release: Option<(&BootstrapContext, u64)>,
-    ) -> Result<(), DurableError> {
-        let result = self.persist_attempt(image, session_release).await;
+
+    // All callers confirm this durable revision before continuing or returning.
+    async fn install_next_image(&mut self, image: &mut Image) -> Result<(), DurableError> {
+        let result = self.install_next_image_attempt(image).await;
         if result.is_err() {
             self.close();
         }
         result
     }
-    async fn persist_attempt(
-        &mut self,
-        image: &mut Image,
-        session_release: Option<(&BootstrapContext, u64)>,
-    ) -> Result<(), DurableError> {
+
+    async fn install_next_image_attempt(&mut self, image: &mut Image) -> Result<(), DurableError> {
         let sealed = self.seal_next_image(image)?;
         let active = self.active.as_mut().ok_or(DurableError::Closed)?;
         active.check_account_authority(image)?;
         write_intent::commit(active, image, &sealed).await?;
         image.digest = image_hash(&sealed);
-        if let Some((context, now)) = session_release {
-            // The operational release checks this exact post-commit head and
-            // current authorities, including continued policy where applicable.
-            // The intermediate send reservation continues to use the ordinary check.
-            #[cfg(all(test, unix))]
-            tests::after_commit(image);
-            context.check_session_identity(now)?;
-            return self
-                .check_session_context_release(image, context, now)
-                .await;
-        }
-        active.check_current(image).await?;
-        active.check_account_authority(image)?;
-        #[cfg(all(test, unix))]
-        tests::after_commit(image);
         Ok(())
+    }
+
+    async fn confirm_committed_image(&mut self, image: &Image) -> Result<(), DurableError> {
+        let active = self.active.as_mut().ok_or(DurableError::Closed)?;
+        let result = active
+            .check_current(image)
+            .await
+            .and_then(|()| active.check_account_authority(image));
+        if result.is_err() {
+            self.close();
+        }
+        result
     }
 
     fn seal_next_image(&self, image: &mut Image) -> Result<Vec<u8>, DurableError> {
