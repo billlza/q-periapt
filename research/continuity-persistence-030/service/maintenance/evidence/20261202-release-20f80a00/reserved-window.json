@@ -1,0 +1,18 @@
+{
+  "available_bytes": 27929563136,
+  "binaries": {
+    "concurrent_service": "4eb455167f979d604e218bf7ba502476cd927549c63832ab4e21c38185d84733",
+    "journal_lifecycle": "26a8884251064b7d80339b223e2bee2dcfcda650ab79b4dffa2f541a02fce414"
+  },
+  "load": [
+    4.83837890625,
+    6.6474609375,
+    7.76171875
+  ],
+  "pins": {
+    "020-maintenance": "98afb3533d2bee82e694951b6ff254d0f991242194fc6a1e0609916602945417"
+  },
+  "power": "Now drawing from 'AC Power'",
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+  "utc": "2026-12-02T21:43:26.452421+00:00"
+}

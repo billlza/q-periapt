@@ -1,0 +1,22 @@
+{
+  "actual_compiled_binaries": {
+    "candidate": "534abc04f278197f0e2a743ee9471284a513205d0fa9ae366be365bdd2bd7cf7",
+    "control": "4c06768a07564b9f102ea9fb43e0fd40e5c4c0d6f50d0522b590e8e59c0d99e2"
+  },
+  "diagnostic_effects": 3072,
+  "inputs_sha256": "7bdf0b10fb468d0fe411332649870abbbb0c3784497b5e6376b98d2b68d9a5d5",
+  "original_archive": "275a9bb6741a11d93ec0afedbfa2536aa52b78c7667d9ab26c316a92c762578f",
+  "original_source_inventory": "9e95b350a311adf7077314b535371b8650097a3a95ec88068ab08928d5c9fea7",
+  "registration": "78608743ac4296b9880c1132c98b20cc700bde4c",
+  "release_source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+  "role_readback_sha256": "796ebdd5631efcdca1561fdf3d8723e9a7aeb26c7e9f06b24d3a43d9d1295bf3",
+  "slurm": [
+    "19644701",
+    "COMPLETED",
+    "0:0",
+    "00:06:22",
+    "128",
+    "cn120"
+  ],
+  "timed_cells": 32
+}

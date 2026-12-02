@@ -1,0 +1,37 @@
+{
+  "engine": {
+    "read-ingress": {
+      "research/continuity-identity-candidate/src/anchor/store.rs": "68384ee5978187ea1e77d264ac3a35aa3c4f1141ed7a1ee588d2bc3e686bedab",
+      "research/continuity-identity-candidate/src/anchor/store/tests.rs": "1c861cb95ab07d9c8ef015402f1c399dff9c8ad41b891c3b75dc7fdf72d596f2"
+    },
+    "ready-reads": {
+      "research/continuity-identity-candidate/src/anchor/store.rs": "dcd71bdcbb7020adf2537abdf81fb92f59a8684b31e528db384c2ef7ee4f34e6",
+      "research/continuity-identity-candidate/src/anchor/store/ready_reads.rs": "5187bf73da92aa025fc6515d153933b2b41ce747f307af434259be58d84605ff",
+      "research/continuity-identity-candidate/src/anchor/store/tests.rs": "dfb8ac20abb45470c0298909897d88b43ab05f54718566008b336dfdc006908a"
+    }
+  },
+  "observer": "f56f77b47e614f592bde5575382dbff94cc157297656bfa0b163364031af0392",
+  "original_binary_pin": "91b6c28a4724c06808fe1e47021558379aa263e3c2456734d701b0acdb4462ac",
+  "original_source_inventory": "9e95b350a311adf7077314b535371b8650097a3a95ec88068ab08928d5c9fea7",
+  "pairs": {
+    "020-reads": [
+      "released",
+      "ready-reads"
+    ],
+    "021-reads": [
+      "maintenance",
+      "ready-reads"
+    ],
+    "ingress-reads": [
+      "read-ingress",
+      "ready-reads"
+    ]
+  },
+  "patch": "bda995def70674e39cbcaa8a3fad0a4ff94b63517e247258e01a8fb7eb8001f8",
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+  "source_cpu_evidence": "796ebdd5631efcdca1561fdf3d8723e9a7aeb26c7e9f06b24d3a43d9d1295bf3",
+  "wires": {
+    "read-ingress": "445f3896926947f51d24ae7f9b451954e3263948c5287f4f461fa9bb7b51b414",
+    "ready-reads": "57e3df345a707ac882301b5fd52f949e8c15afe8adfa701a302051f0d8ceb1f5"
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "blocks": {
+    "local-candidate": [
+      {
+        "block": 0,
+        "clients_ns": 1452529946,
+        "process_ns": 2555199924,
+        "servers_ns": 1102624411,
+        "wall_ns": 783191262,
+        "witness_ns": 0
+      },
+      {
+        "block": 1,
+        "clients_ns": 1456008097,
+        "process_ns": 2557536612,
+        "servers_ns": 1101478761,
+        "wall_ns": 785193922,
+        "witness_ns": 0
+      },
+      {
+        "block": 2,
+        "clients_ns": 1458753738,
+        "process_ns": 2568679797,
+        "servers_ns": 1109876725,
+        "wall_ns": 785518814,
+        "witness_ns": 0
+      },
+      {
+        "block": 3,
+        "clients_ns": 1450338969,
+        "process_ns": 2547777875,
+        "servers_ns": 1097392769,
+        "wall_ns": 784105543,
+        "witness_ns": 0
+      },
+      {
+        "block": 4,
+        "clients_ns": 1450029893,
+        "process_ns": 2550178875,
+        "servers_ns": 1100097393,
+        "wall_ns": 793722129,
+        "witness_ns": 0
+      },
+      {
+        "block": 5,
+        "clients_ns": 1451710835,
+        "process_ns": 2555813233,
+        "servers_ns": 1104052976,
+        "wall_ns": 789509868,
+        "witness_ns": 0
+      },
+      {
+        "block": 6,
+        "clients_ns": 1449704477,
+        "process_ns": 2545574340,
+        "servers_ns": 1095817934,
+        "wall_ns": 787665206,
+        "witness_ns": 0
+      },
+      {
+        "block": 7,
+        "clients_ns": 1452170944,
+        "process_ns": 2549616394,
+        "servers_ns": 1097396106,
+        "wall_ns": 770703293,
+        "witness_ns": 0
+      }
+    ],
+    "local-control": [
+      {
+        "block": 0,
+        "clients_ns": 2182782009,
+        "process_ns": 3984405375,
+        "servers_ns": 1801568604,
+        "wall_ns": 1156429073,
+        "witness_ns": 0
+      },
+      {
+        "block": 1,
+        "clients_ns": 2164439479,
+        "process_ns": 3940560731,
+        "servers_ns": 1776067691,
+        "wall_ns": 1123997537,
+        "witness_ns": 0
+      },
+      {
+        "block": 2,
+        "clients_ns": 2177678173,
+        "process_ns": 3959301620,
+        "servers_ns": 1781574676,
+        "wall_ns": 1141038008,
+        "witness_ns": 0
+      },
+      {
+        "block": 3,
+        "clients_ns": 2173762332,
+        "process_ns": 3955733373,
+        "servers_ns": 1781918973,
+        "wall_ns": 1132080434,
+        "witness_ns": 0
+      },
+      {
+        "block": 4,
+        "clients_ns": 2172584750,
+        "process_ns": 3957349681,
+        "servers_ns": 1784720678,
+        "wall_ns": 1130326943,
+        "witness_ns": 0
+      },
+      {
+        "block": 5,
+        "clients_ns": 2168719987,
+        "process_ns": 3952898151,
+        "servers_ns": 1784128832,
+        "wall_ns": 1131951702,
+        "witness_ns": 0
+      },
+      {
+        "block": 6,
+        "clients_ns": 2174339988,
+        "process_ns": 3964082357,
+        "servers_ns": 1789692185,
+        "wall_ns": 1130872951,
+        "witness_ns": 0
+      },
+      {
+        "block": 7,
+        "clients_ns": 2175003516,
+        "process_ns": 3961196296,
+        "servers_ns": 1786146001,
+        "wall_ns": 1131503398,
+        "witness_ns": 0
+      }
+    ],
+    "witness-candidate": [
+      {
+        "block": 0,
+        "clients_ns": 3845021041,
+        "process_ns": 10926050048,
+        "servers_ns": 2654476271,
+        "wall_ns": 4605012034,
+        "witness_ns": 4426841769
+      },
+      {
+        "block": 1,
+        "clients_ns": 3759577608,
+        "process_ns": 10828340591,
+        "servers_ns": 2616693477,
+        "wall_ns": 4631125566,
+        "witness_ns": 4452615259
+      },
+      {
+        "block": 2,
+        "clients_ns": 3820612345,
+        "process_ns": 10946863948,
+        "servers_ns": 2656643791,
+        "wall_ns": 4654177553,
+        "witness_ns": 4469554643
+      },
+      {
+        "block": 3,
+        "clients_ns": 3789160371,
+        "process_ns": 10856011165,
+        "servers_ns": 2630158369,
+        "wall_ns": 4612045104,
+        "witness_ns": 4436639586
+      },
+      {
+        "block": 4,
+        "clients_ns": 3787936691,
+        "process_ns": 10885996612,
+        "servers_ns": 2678604744,
+        "wall_ns": 4608137629,
+        "witness_ns": 4419382451
+      },
+      {
+        "block": 5,
+        "clients_ns": 3764141531,
+        "process_ns": 10847976918,
+        "servers_ns": 2662232052,
+        "wall_ns": 4607942421,
+        "witness_ns": 4421538144
+      },
+      {
+        "block": 6,
+        "clients_ns": 3792723627,
+        "process_ns": 10889096637,
+        "servers_ns": 2652298884,
+        "wall_ns": 4627369034,
+        "witness_ns": 4444230638
+      },
+      {
+        "block": 7,
+        "clients_ns": 3763229833,
+        "process_ns": 10923064977,
+        "servers_ns": 2651173429,
+        "wall_ns": 4683862780,
+        "witness_ns": 4508615509
+      }
+    ],
+    "witness-control": [
+      {
+        "block": 0,
+        "clients_ns": 6102939861,
+        "process_ns": 18891796307,
+        "servers_ns": 4875924093,
+        "wall_ns": 8111079927,
+        "witness_ns": 7912882791
+      },
+      {
+        "block": 1,
+        "clients_ns": 6134906856,
+        "process_ns": 18929980545,
+        "servers_ns": 4876817403,
+        "wall_ns": 8135515850,
+        "witness_ns": 7918192478
+      },
+      {
+        "block": 2,
+        "clients_ns": 6133191907,
+        "process_ns": 18957476204,
+        "servers_ns": 4862472254,
+        "wall_ns": 8152460480,
+        "witness_ns": 7961757812
+      },
+      {
+        "block": 3,
+        "clients_ns": 6105187043,
+        "process_ns": 18864179003,
+        "servers_ns": 4840862062,
+        "wall_ns": 8102603960,
+        "witness_ns": 7918075895
+      },
+      {
+        "block": 4,
+        "clients_ns": 6085710075,
+        "process_ns": 18900723402,
+        "servers_ns": 4876899332,
+        "wall_ns": 8130496511,
+        "witness_ns": 7938065946
+      },
+      {
+        "block": 5,
+        "clients_ns": 6077006358,
+        "process_ns": 18838324076,
+        "servers_ns": 4856816578,
+        "wall_ns": 8093345991,
+        "witness_ns": 7904440737
+      },
+      {
+        "block": 6,
+        "clients_ns": 6181460662,
+        "process_ns": 19022622457,
+        "servers_ns": 4872364058,
+        "wall_ns": 8182320676,
+        "witness_ns": 7968737604
+      },
+      {
+        "block": 7,
+        "clients_ns": 6083578602,
+        "process_ns": 18787759796,
+        "servers_ns": 4839987761,
+        "wall_ns": 8064462124,
+        "witness_ns": 7864134462
+      }
+    ]
+  },
+  "cpu_archive_sha256": "92c479b9626cc3e6159b89b813d3b9d4d69b5325d0956640c235d67a5a2b7858",
+  "observed_application_effects": 3072,
+  "roles": {
+    "local-candidate": {
+      "clients_cpu_seconds_per_wall_second": 1.8506319390100052,
+      "process_cpu_seconds_per_wall_second": 3.2534467792780872,
+      "servers_cpu_seconds_per_wall_second": 1.402752244661399,
+      "witness_cpu_seconds_per_wall_second": 0.0
+    },
+    "local-control": {
+      "clients_cpu_seconds_per_wall_second": 1.9155019878265414,
+      "process_cpu_seconds_per_wall_second": 3.4891858984707813,
+      "servers_cpu_seconds_per_wall_second": 1.5736398809910077,
+      "witness_cpu_seconds_per_wall_second": 0.0
+    },
+    "witness-candidate": {
+      "clients_cpu_seconds_per_wall_second": 0.8188677163523621,
+      "process_cpu_seconds_per_wall_second": 2.352259577437699,
+      "servers_cpu_seconds_per_wall_second": 0.5725754456512164,
+      "witness_cpu_seconds_per_wall_second": 0.9608353507084514
+    },
+    "witness-control": {
+      "clients_cpu_seconds_per_wall_second": 0.7526898734337872,
+      "process_cpu_seconds_per_wall_second": 2.327036221402221,
+      "servers_cpu_seconds_per_wall_second": 0.5987498089415949,
+      "witness_cpu_seconds_per_wall_second": 0.9755896259254078
+    }
+  },
+  "service_archive_sha256": "a4584326ba0e55e162140ae0b685117251380a40f49956c49e26a7ba152347d5"
+}

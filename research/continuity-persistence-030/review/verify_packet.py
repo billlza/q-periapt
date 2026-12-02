@@ -107,10 +107,30 @@ def verify(root):
              + platforms["contended"]["effects"] + platforms["maintenance_control"]["effects"])
     if "overlapping_orders" in platforms:
         count += platforms["overlapping_orders"]["effects"]
-    return {"files_checked": len(files), "application_effect_readbacks": count,
-            "diagnostic_effect_readbacks": measured["diagnostic_effects"], "shake_vectors": measured["shake_vectors"],
-            "signed_tls_exchanges": sum(platforms["installed_tls_exchanges"].values()),
-            "paper_tables_recomputed": True, "saved_tamarin_proof_steps": replay["main_result"]["steps"]}
+    results = {"files_checked": len(files), "application_effect_readbacks": count,
+               "diagnostic_effect_readbacks": measured["diagnostic_effects"], "shake_vectors": measured["shake_vectors"],
+               "signed_tls_exchanges": sum(platforms["installed_tls_exchanges"].values()),
+               "paper_tables_recomputed": True, "saved_tamarin_proof_steps": replay["main_result"]["steps"]}
+    if source := inputs.get("cpu_role_source"):
+        require(source in inputs["linux_sources"], "unregistered CPU diagnostic release source")
+        diagnostic = service / "evidence" / ("20261202-hamilton-cpu-" + source[:8])
+        receipt = read(diagnostic / "INDEPENDENT_READBACK.json")
+        population = read(diagnostic / "inputs.json")
+        original = service / "evidence" / ("20261202-hamilton-" + source[:8]) / "SOURCES.json"
+        require(receipt["release_source"] == source == population["candidate"]["source_revision"]
+                and receipt["registration"] == pins["cpu_clock_registration"]
+                and receipt["original_source_inventory"] == checksum(root / original)
+                and receipt["inputs_sha256"] == checksum(root / diagnostic / "inputs.json"),
+                "incorrect CPU diagnostic source or executable identity")
+        service_receipt = run(service / "linux_service.py", diagnostic, "--replay", "throughput",
+                              "--pin", receipt["inputs_sha256"])
+        clocks = run(service / "linux_cpu_diagnostic.py", "analyze", diagnostic)
+        require(service_receipt == read(diagnostic / "throughput.json") and clocks == read(diagnostic / "CPU_READBACK.json")
+                and service_receipt["effects"] == clocks["observed_application_effects"] == receipt["diagnostic_effects"] == 3072
+                and sum(len(cells) for cells in clocks["blocks"].values()) == receipt["timed_cells"] == 32,
+                "CPU samples differ from the 32 four-pair service windows")
+        results["cpu_diagnostic_effect_readbacks"] = service_receipt["effects"]
+    return results
 
 
 if __name__ == "__main__":
