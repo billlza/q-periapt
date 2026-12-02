@@ -17,7 +17,7 @@ connects each release to its source, packages, proofs and measurements.
 - On macOS the original open file selects same-volume media sharing automatically when its local APFS volume has one internal Apple Fabric solid-state physical store. The sole native journal and Witness owner retains both phases of each transaction and returns only after a full media completion. Other storage uses individual full completions.
 - Keep all five signed Witness advances for delivery while sharing the final committed-head observation with its matching session-release check. Historical status for the original message remains available when local authority closes during its last commit.
 - Publish regular-file CLI reports only after the new contents are complete. A short write or exhausted output volume preserves the preceding report. Application-effect publication also keeps a zero-length partial result out of the original message namespace.
-- When replacing an existing report on macOS or Windows, the CLI creates the temporary file with private access before writing any report bytes. The published replacement retains the original report's access rules.
+- When replacing an existing report on macOS or Windows, the CLI creates the temporary file with private access before writing any report bytes. The published replacement retains the original report's access rules. On Windows the writer closes its private handle before removing an incomplete report, including after a short write or a panic.
 - Use the verified mlkem-native 2.1.0 sources and the prepared ML-DSA-65 signer with fresh or explicitly reserved signing randomness. SDK ABI 2, the Continuity owner wire interface and the encrypted journal remain compatible.
 
 ### Documentation

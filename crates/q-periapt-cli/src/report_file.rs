@@ -66,23 +66,38 @@ fn write_with(path: &Path, fill: impl FnOnce(&mut fs::File) -> io::Result<()>) -
         }));
     }
     #[cfg(any(target_os = "macos", windows))]
-    let mut pending = if existing {
+    let pending = if existing {
         builder.make_in(directory, private_stage::create)?
     } else {
         builder.tempfile_in(directory)?
     };
     #[cfg(not(any(target_os = "macos", windows)))]
-    let mut pending = builder.tempfile_in(directory)?;
-    fill(pending.as_file_mut())?;
-    if let Some(original) = &original {
-        permissions::copy(original, pending.as_file())?;
+    let pending = builder.tempfile_in(directory)?;
+    let (handle, pending) = pending.into_parts();
+    // The private Windows handle denies delete sharing. Close it before
+    // unlink or replacement, including when an unwinding writer drops it.
+    let mut file = handle;
+    let prepared = (|| {
+        fill(&mut file)?;
+        if let Some(original) = &original {
+            permissions::copy(original, &file)?;
+        }
+        file.sync_all()
+    })();
+    drop(file);
+    if let Err(write_error) = prepared {
+        if let Err(cleanup_error) = pending.close() {
+            return Err(io::Error::new(
+                write_error.kind(),
+                format!("report preparation failed ({write_error}) and staging cleanup failed ({cleanup_error})"),
+            ));
+        }
+        return Err(write_error);
     }
-    pending.as_file().sync_all()?;
     drop(original);
     #[cfg(windows)]
     if existing {
         use std::os::windows::ffi::OsStrExt;
-        let pending = pending.into_temp_path();
         let destination: Vec<u16> = target.as_os_str().encode_wide().chain(Some(0)).collect();
         let replacement: Vec<u16> = pending.as_os_str().encode_wide().chain(Some(0)).collect();
         // ReplaceFileW preserves the destination's security descriptor and alternate streams.
@@ -158,6 +173,27 @@ mod tests {
         })
         .expect_err("partial report");
         assert_eq!(e.kind(), io::ErrorKind::WriteZero);
+        assert_eq!(fs::read(&path)?, b"previous");
+        assert_eq!(fs::read_dir(dir.path())?.count(), 1);
+        Ok(())
+    }
+
+    #[test]
+    fn unwinding_writer_removes_its_partial_stage() -> io::Result<()> {
+        struct WriterInterrupted;
+
+        let dir = tempfile::tempdir()?;
+        let path = dir.path().join("report.json");
+        fs::write(&path, b"previous")?;
+        let outcome = std::panic::catch_unwind(|| {
+            write_with(&path, |out| {
+                out.write_all(b"partial")?;
+                std::panic::resume_unwind(Box::new(WriterInterrupted));
+            })
+        });
+        assert!(outcome
+            .expect_err("writer should unwind")
+            .is::<WriterInterrupted>());
         assert_eq!(fs::read(&path)?, b"previous");
         assert_eq!(fs::read_dir(dir.path())?.count(), 1);
         Ok(())
