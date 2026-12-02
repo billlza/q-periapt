@@ -6,12 +6,16 @@ import json
 import re
 import runpy
 import shutil
+import sys
 import zipfile
 from collections import defaultdict
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 SERVICE = HERE.parent
+# The historical reader shares the repository's strict evidence decoder.
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(SERVICE.parents[2] / "artifact"))
 COLLECT = runpy.run_path(str(SERVICE / "collect.py"))
 READ = runpy.run_path(str(SERVICE / "readback.py"))
 WORKLOADS = {"offered": (1, "offered"), "throughput": (4, "primary")}

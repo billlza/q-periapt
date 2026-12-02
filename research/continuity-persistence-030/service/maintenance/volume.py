@@ -31,6 +31,9 @@ def run(args):
         and report["diagnostic_only"] is False,
         "require a clean 0.2.1 package report",
     )
+    # Release readers also verify ignored source-directory entries. Import the
+    # selected extractor without adding Python cache files to that checkout.
+    sys.dont_write_bytecode = True
     sys.path.insert(0, str(args.source.resolve() / "artifact"))
     import rust_sdk_profile as sdk
 
