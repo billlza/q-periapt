@@ -156,7 +156,7 @@
  mod replacement;
 +
 +fn two_ready_advances(first: &mut Case) -> ([AnchorRequest; 2], AnchorSubject) {
-+    let directory = first._directory.path().join("batch-initiator");
++    let directory = first.server.parent().expect("canonical private fixture root").join("batch-initiator");
 +    fs::DirBuilder::new().mode(0o700).create(&directory).expect("private initiator directory");
 +    let device = first.peer.initiator_device();
 +    let policy = first.peer.initiator.current_policy().expect("initiator policy");

@@ -3,14 +3,14 @@
     "engine": {
       "research/continuity-identity-candidate/src/anchor/store.rs": "906b764c3bf77def38677577a37d71f94db8ac07ba5d916a3ad3a864f8e7aca4",
       "research/continuity-identity-candidate/src/anchor/store/grouped_advances.rs": "583186bed1fcb6a87f3578707e8984b63d09ad030b09dace53756d14d9110275",
-      "research/continuity-identity-candidate/src/anchor/store/tests.rs": "5835dbbef6bf32a72d887eef187f1c533ee9d4675c6a2ae37c96a9426cf8496a"
+      "research/continuity-identity-candidate/src/anchor/store/tests.rs": "52facf720662373ff9cf6112bb701022c819238936d5481605e8d2b737bf66b3"
     },
     "framed_witness_sha256": "deaea77c82b5e11daa448fc1d8cc43e0852971ad32b265579a284f5edc637ff6"
   },
   "grouped_engine": {
     "research/continuity-identity-candidate/src/anchor/store.rs": "906b764c3bf77def38677577a37d71f94db8ac07ba5d916a3ad3a864f8e7aca4",
     "research/continuity-identity-candidate/src/anchor/store/grouped_advances.rs": "583186bed1fcb6a87f3578707e8984b63d09ad030b09dace53756d14d9110275",
-    "research/continuity-identity-candidate/src/anchor/store/tests.rs": "5835dbbef6bf32a72d887eef187f1c533ee9d4675c6a2ae37c96a9426cf8496a"
+    "research/continuity-identity-candidate/src/anchor/store/tests.rs": "52facf720662373ff9cf6112bb701022c819238936d5481605e8d2b737bf66b3"
   },
   "installer": "eaa8dfc988f670687d52457111a8d67c67326f87afd21e3bdfd6fe08d3058572",
   "maintenance_source": "e092a079e9ff3732efe84f7a67fc53768cf97029",
@@ -19,7 +19,7 @@
     "research/continuity-identity-candidate/src/anchor/store/tests.rs": "1c861cb95ab07d9c8ef015402f1c399dff9c8ad41b891c3b75dc7fdf72d596f2"
   },
   "original_framed_witness": "b8f6c8cdfafbe0c3f46fbfc254775305e6c8c9c9a478481896bf481c04fa40c2",
-  "patch": "5ca868becd30db9e3d8cb067d74094322f3bb8a64de8e75d4e4938b4302b081c",
+  "patch": "55f50a9dd96e538019de8202d296a73f6bd3bb9eac87c0caf5943b3b4f4c440a",
   "serial-ingress": {
     "engine": {
       "research/continuity-identity-candidate/src/anchor/store.rs": "68384ee5978187ea1e77d264ac3a35aa3c4f1141ed7a1ee588d2bc3e686bedab",
