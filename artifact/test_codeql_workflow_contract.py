@@ -311,7 +311,7 @@ class CodeQLWorkflowContractTests(unittest.TestCase):
                       "            bundle: linux64\n            rust_target: x86_64-pc-windows-gnu", job)
         self.assertIn("targets: ${{ matrix.rust_target }}", job)
         self.assertIn("if: matrix.profile == 'windows'", job)
-        self.assertIn("gcc-mingw-w64-x86-64-posix binutils-mingw-w64-x86-64", job)
+        self.assertIn("bash artifact/ci_apt.sh -n -t 900 gcc-mingw-w64-x86-64-posix binutils-mingw-w64-x86-64", job)
         self.assertNotIn("continue-on-error:", job)
         self.assertEqual(job.count('codeql_rust_profile.py analyze --profile "$RUST_PROFILE"'), 1)
         self.assertEqual(job.count("--summary-plan-mode official"), 1)

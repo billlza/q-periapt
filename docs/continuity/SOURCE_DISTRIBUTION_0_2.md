@@ -1,6 +1,6 @@
-# Continuity 0.2.0 package identity and source distribution
+# Continuity 0.2 package identity and source distribution
 
-The Continuity companion has Cargo package identity **`q-periapt-continuity`
+The released 0.2.0 Continuity companion has Cargo package identity **`q-periapt-continuity`
 `0.2.0`** and ships through a versioned **Cargo source archive**. Its manifest
 keeps `publish = false`: the selected distribution channel is an archive, while
 the existing twelve SDK crates keep their registry publication topology. The
@@ -13,16 +13,16 @@ budgets and coordinated specification lock retain their acceptance steps in the
 not a publication receipt. Existing platform receipts retain their recorded
 source commits and artifact digests.
 
-## Install the source archive with a public Rust alias
+## Install the 0.2.1 candidate from its source archive
 
-Extract the selected `q-periapt-continuity-0.2.0.crate` beside the consuming
+Extract the selected `q-periapt-continuity-0.2.1.crate` beside the consuming
 application, and verify its digest against the selected release manifest. Cargo
-archives contain one root directory, `q-periapt-continuity-0.2.0/`. For an
+archives contain one root directory, `q-periapt-continuity-0.2.1/`. For an
 application whose `Cargo.toml` is beside `packages/`, use:
 
 ```toml
 [dependencies]
-continuity = { package = "q-periapt-continuity", version = "=0.2.0", path = "packages/q-periapt-continuity-0.2.0", features = ["connection-tls", "control-tls"] }
+continuity = { package = "q-periapt-continuity", version = "=0.2.1", path = "packages/q-periapt-continuity-0.2.1", features = ["connection-tls", "control-tls"] }
 ```
 
 The dependency key is the name used by application code:
@@ -51,15 +51,15 @@ extract these nine archives into the same `packages/` directory and add:
 
 ```toml
 [patch.crates-io]
-q-periapt-mlkem-native-sys = { path = "packages/q-periapt-mlkem-native-sys-0.2.0" }
-q-periapt-core = { path = "packages/q-periapt-core-0.2.0" }
-q-periapt-kem = { path = "packages/q-periapt-kem-0.2.0" }
-q-periapt-sig = { path = "packages/q-periapt-sig-0.2.0" }
-q-periapt-backends = { path = "packages/q-periapt-backends-0.2.0" }
-q-periapt-policy = { path = "packages/q-periapt-policy-0.2.0" }
-q-periapt-sdk = { path = "packages/q-periapt-sdk-0.2.0" }
-q-periapt-host-store = { path = "packages/q-periapt-host-store-0.2.0" }
-q-periapt-rustls = { path = "packages/q-periapt-rustls-0.2.0" }
+q-periapt-mlkem-native-sys = { path = "packages/q-periapt-mlkem-native-sys-0.2.1" }
+q-periapt-core = { path = "packages/q-periapt-core-0.2.1" }
+q-periapt-kem = { path = "packages/q-periapt-kem-0.2.1" }
+q-periapt-sig = { path = "packages/q-periapt-sig-0.2.1" }
+q-periapt-backends = { path = "packages/q-periapt-backends-0.2.1" }
+q-periapt-policy = { path = "packages/q-periapt-policy-0.2.1" }
+q-periapt-sdk = { path = "packages/q-periapt-sdk-0.2.1" }
+q-periapt-host-store = { path = "packages/q-periapt-host-store-0.2.1" }
+q-periapt-rustls = { path = "packages/q-periapt-rustls-0.2.1" }
 ```
 
 Use the selected dependency lock and fetch its external registry dependencies

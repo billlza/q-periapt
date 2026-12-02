@@ -4,18 +4,46 @@ import re
 
 import rust_sdk_profile as sdk
 from continuity_c_witness import export_selected
+from continuity_package import VERSION
 from evidence_io import parse_strict_json_bytes
 
 TEST = "tls::c_tls_witness_connects_and_revoked_cleanup_keeps_original_authority"
 SCOPE = "installed C operational/recovery owners over native mutual TLS witness; same host"
-# QPCNET02 authenticates READY with one epoch-zero acknowledgement. Its producer
-# and verifier each perform two read-only witness Queries: one original session
-# adds four to the QPCNET01 workload of 142. This is a derived exact expectation,
-# not a measurement of a run; all original command and effect checks remain below.
-WITNESS_EXCHANGES = 146
+# Native and independent TLS peers observed the same exchange classes with the
+# same installed C caller. Five post-commit Queries change in message delivery.
+OWNER_PHASES = ("preflight", "bootstrap", "next", "delivery", "cleanup")
+OWNER_QUERIES = {"0.2.0": (3, 48, 5, 24, 43), "0.2.1": (3, 48, 5, 19, 43)}
+OWNER_ADVANCES = (0, 16, 0, 5, 2)
 
 
-def verify_execution(stdout: bytes, directory: Path, *, language: str = "C") -> dict:
+def exchange_count(package_version: str) -> int:
+    sdk.require(isinstance(package_version, str) and package_version in OWNER_QUERIES,
+                "unqualified installed Witness owner version")
+    return sum(OWNER_QUERIES[package_version]) + sum(OWNER_ADVANCES)
+
+
+def owner_operations(read, package_version: str) -> dict:
+    count = exchange_count(package_version)
+    tags = read("owner-witness-operations", 4096 * 2)
+    sdk.require(len(tags) == 2 * count, "Witness operation and response census differs")
+    phases = read("owner-witness-phases", 256)
+    report = {}
+    start = 0
+    expected_lines = []
+    for name, queries, advances in zip(OWNER_PHASES, OWNER_QUERIES[package_version], OWNER_ADVANCES, strict=True):
+        end = start + queries + advances
+        expected_lines.append(f"{name} {end}\n".encode())
+        operations = list(zip(tags[2*start:2*end:2], tags[2*start+1:2*end:2], strict=True))
+        sdk.require(operations.count((1, 1)) == queries and operations.count((2, 2)) == advances,
+                    f"Witness owner {name} operation or response differs")
+        report[name] = {"queries": queries, "advances": advances}
+        start = end
+    sdk.require(phases == b"".join(expected_lines), "Witness owner phase boundaries differ")
+    return report
+
+
+def verify_execution(stdout: bytes, directory: Path, *, language: str = "C", package_version: str = VERSION) -> dict:
+    required = exchange_count(package_version)
     sdk.require(language in {"C", "Swift", "Kotlin"}, "unsupported TLS witness language")
     text = stdout.decode()
     sdk.require(re.findall(r"^test ([a-z_:]+) \.\.\. ok$", text, re.MULTILINE) == [TEST]
@@ -42,10 +70,10 @@ def verify_execution(stdout: bytes, directory: Path, *, language: str = "C") -> 
                 + " observed=" + repr({name: report[name] for name in
                     ("schema_version", "language", "completed", "sdk_revoked_cleanup",
                      "carrier", "release_claim_eligible")})[:512])
-    sdk.require(type(report["witness_exchanges"]) is int and report["witness_exchanges"] == WITNESS_EXCHANGES
+    sdk.require(type(report["witness_exchanges"]) is int and report["witness_exchanges"] == required
                 and type(report["rejected_connections"]) is int and report["rejected_connections"] == 2,
                 "C TLS witness exchange census differs: expected="
-                + repr(dict(witness_exchanges=WITNESS_EXCHANGES, rejected_connections=2))
+                + repr(dict(witness_exchanges=required, rejected_connections=2))
                 + " observed=" + repr({name: report[name] for name in
                     ("witness_exchanges", "rejected_connections")})[:512])
     for name in ("session", "message"):
@@ -64,6 +92,8 @@ def verify_execution(stdout: bytes, directory: Path, *, language: str = "C") -> 
     servers = {"responder/tls-bootstrap-server": f"served:1:0:0:0\n{session}\n{'0' * 64}\n",
                "initiator/tls-message-server": f"served:2:0:1:1\n{session}\n{message}\n"}
     logs = verify_owner_readbacks(read, directory, session, message, expected, servers)
+    if package_version != "0.2.0":
+        report["witness_phases"] = owner_operations(read, package_version)
     return dict(report, scope=SCOPE.replace("installed C operational", "installed " + language + " operational"), public_readbacks=public, command_logs=logs,
                 independent_implementation_qualified=False, full_tls_fault_matrix_qualified=False)
 
@@ -101,6 +131,6 @@ def verify_owner_readbacks(read, directory: Path, session: str, message: str, ex
     return logs
 
 
-def export_public(stdout: bytes, directory: Path, destination: Path) -> dict:
-    return export_selected(verify_execution(stdout, directory), directory, destination, SCOPE,
-                           replay=lambda path: verify_execution(stdout, path))
+def export_public(stdout: bytes, directory: Path, destination: Path, *, package_version: str = VERSION) -> dict:
+    return export_selected(verify_execution(stdout, directory, package_version=package_version), directory, destination, SCOPE,
+                           replay=lambda path: verify_execution(stdout, path, package_version=package_version))

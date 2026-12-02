@@ -7,7 +7,7 @@ on:
       - artifact/continuity_service*.py
       - artifact/continuity_service_license_pins.json
       - LICENSES/continuity-services/**
-      - docs/continuity/SERVICE_DISTRIBUTION_0_2.md
+      - docs/continuity/SERVICE_DISTRIBUTION_0_2_1.md
   workflow_dispatch:
 
 permissions:

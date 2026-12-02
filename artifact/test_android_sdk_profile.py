@@ -10,6 +10,17 @@ import test_android_elf as fixtures
 
 
 class AndroidSDKProfileTests(unittest.TestCase):
+    def test_maintenance_identity_and_export_contract(self):
+        previous = android.package_profile("sdk-020")
+        patch = android.package_profile("sdk-021")
+        self.assertEqual((previous.version, patch.version), ("0.2.0", "0.2.1"))
+        self.assertEqual(patch.exports, previous.exports)
+        self.assertEqual(patch.jni_methods, previous.jni_methods)
+        self.assertTrue(previous.contract.endswith("v2-sdk-020.json"))
+        self.assertTrue(patch.contract.endswith("v2-sdk-021.json"))
+        with self.assertRaises(android.AndroidVerificationError):
+            android.package_profile("sdk-022")
+
     def setUp(self):
         self.fixture = fixtures.AndroidElfVerifierTests()
         self.fixture.setUp()

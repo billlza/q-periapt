@@ -485,6 +485,7 @@ fn process_kill_after_exact_target_commit_reopens_with_original_pending_and_fres
         replies: Vec::new(),
         fail: None,
         substitute: None,
+        close_policy: None,
     }));
     let c = Case {
         peer,

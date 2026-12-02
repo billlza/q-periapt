@@ -195,14 +195,14 @@ class NativeArchiveControls(unittest.TestCase):
         inputs.unchanged()
         self.assertEqual(row["artifacts"][0]["sha256"], sdk.snapshot(self.output / result["archive"]["path"]).sha256)
         engine_path = self.output / "engine/Cargo.toml"
-        native.write(engine_path, b'[package]\nname = "q-periapt-continuity"\nversion = "0.2.0"\n')
+        native.write(engine_path, b'[package]\nname = "q-periapt-continuity"\nversion = "0.2.1"\n')
         engine_file = sdk.snapshot(engine_path)
-        engine = {"id": "continuity-engine", "role": "engine", "name": "q-periapt-continuity", "version": "0.2.0",
+        engine = {"id": "continuity-engine", "role": "engine", "name": "q-periapt-continuity", "version": "0.2.1",
                   "format": "cargo", "metadata": {"path": "engine/Cargo.toml", "bytes": engine_file.size,
                   "sha256": engine_file.sha256}, "workspace": None, "dependencies": [], "interfaces": [],
                   "artifacts": [], "assessments": []}
-        accepted = manifest._packages([engine, row], manifest.Inputs(self.output), stage="candidate",
-            source=self.source, interfaces={"continuity_c": {"package_version": "0.2.0"}})
+        accepted = manifest._packages([engine, row], manifest.Inputs(self.output), stage="candidate", version="0.2.1",
+            source=self.source, interfaces={"continuity_c": {"package_version": "0.2.1"}})
         self.assertEqual(accepted["packages"], 2)
         self.assertEqual(accepted["artifacts"], 1)
         self.assertEqual(accepted["assessments"][0]["kind"], "qperiapt.continuity_native_package")
@@ -210,8 +210,8 @@ class NativeArchiveControls(unittest.TestCase):
         c_receipt = sdk.snapshot(self.output / "C_CONSUMER.json")
         bad["assessments"].append({"path": "C_CONSUMER.json", "bytes": c_receipt.size, "sha256": c_receipt.sha256})
         with self.assertRaisesRegex(ValueError, "assessment report identity"):
-            manifest._packages([engine, bad], manifest.Inputs(self.output), stage="candidate",
-                source=self.source, interfaces={"continuity_c": {"package_version": "0.2.0"}})
+            manifest._packages([engine, bad], manifest.Inputs(self.output), stage="candidate", version="0.2.1",
+                source=self.source, interfaces={"continuity_c": {"package_version": "0.2.1"}})
 
     def test_reopened_member_injection_blocks_success_and_distribution_row(self):
         original = native.extract_zip

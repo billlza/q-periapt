@@ -55,10 +55,10 @@ APPLE_PACKAGE_PROFILE=legacy
 MACOS_SLICE=macos-arm64_x86_64
 MACOS_ARCHITECTURES="arm64 x86_64"
 if [ "$#" -ne 0 ]; then
-	if [ "$#" -eq 2 ] && [ "$1" = "--profile" ] && [ "$2" = "sdk-020" ]; then
-		APPLE_PACKAGE_PROFILE=sdk-020
+	if [ "$#" -eq 2 ] && [ "$1" = "--profile" ] && [ "$2" = "sdk-021" ]; then
+		APPLE_PACKAGE_PROFILE=sdk-021
 	else
-		printf 'error: swift-xcframework.sh accepts only --profile sdk-020 or no arguments\n' >&2
+		printf 'error: swift-xcframework.sh accepts only --profile sdk-021 or no arguments\n' >&2
 		exit 2
 	fi
 fi
@@ -68,11 +68,11 @@ EXPECTED_PRODUCT_VERSION="0.1.5"
 ABI_CONTRACT_RELATIVE="crates/q-periapt-ffi/abi/q-periapt-c-abi-v2.json"
 EXPECTED_ABI_EXPORT_COUNT=9
 EXPECTED_CONSUMER_TESTS=3
-if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 	MACOS_SLICE=macos-arm64
 	MACOS_ARCHITECTURES=arm64
-	EXPECTED_PRODUCT_VERSION="0.2.0"
-	ABI_CONTRACT_RELATIVE="crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-020.json"
+	EXPECTED_PRODUCT_VERSION="0.2.1"
+	ABI_CONTRACT_RELATIVE="crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-021.json"
 	EXPECTED_ABI_EXPORT_COUNT=51
 	EXPECTED_CONSUMER_TESTS=6
 fi
@@ -86,7 +86,7 @@ EXPECTED_RELEASE_RUST_HOST="aarch64-apple-darwin"
 EXPECTED_SWIFT_VERSION="swift-driver version: 1.148.6 Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101) Target: arm64-apple-macosx28.0"
 EXPECTED_XCODE_VERSION='Xcode 26.6
 Build version 17F113'
-if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 	EXPECTED_SWIFT_VERSION="swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1) Target: arm64-apple-macosx26.0"
 	EXPECTED_XCODE_VERSION='Xcode 27.2
 Build version 27B52'
@@ -106,7 +106,7 @@ case "$APPLE_RELEASE_MODE" in
 esac
 SDK_SIGNATURE_ARGUMENT=
 REQUIRE_DUAL_MACOS_RUNTIME=$APPLE_RELEASE_MODE
-if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 	REQUIRE_DUAL_MACOS_RUNTIME=0
 	if [ "$APPLE_RELEASE_MODE" = "1" ]; then
 		SDK_SIGNATURE_ARGUMENT=--require-signature
@@ -319,8 +319,8 @@ if [ "$CARGO_VERSION" != "$EXPECTED_CARGO_VERSION" ]; then
 	printf 'error: Swift release requires the exact Cargo version: %s\n' "$CARGO_VERSION" >&2
 	exit 2
 fi
-if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ] && [ "$RUST_HOST" != "aarch64-apple-darwin" ]; then
-	printf 'error: SDK 0.2.0 macOS support requires Apple Silicon\n' >&2
+if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ] && [ "$RUST_HOST" != "aarch64-apple-darwin" ]; then
+	printf 'error: SDK 0.2.1 macOS support requires Apple Silicon\n' >&2
 	exit 2
 fi
 case "$RUST_HOST" in
@@ -444,7 +444,7 @@ fi
 
 OUT_ROOT=${QPERIAPT_SWIFT_XCFRAMEWORK_OUT_DIR:-"$ROOT/target/qperiapt-swift-xcframework"}
 require_under_target "$OUT_ROOT" "QPERIAPT_SWIFT_XCFRAMEWORK_OUT_DIR"
-if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ] && [ -e "$OUT_ROOT" ]; then
+if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ] && [ -e "$OUT_ROOT" ]; then
 	printf 'error: SDK alpha output directory already exists; retain the attempt and choose a fresh path\n' >&2
 	exit 2
 fi
@@ -457,7 +457,7 @@ LIBS="$WORK/libs"
 XCFRAMEWORK="$DIST/CQPeriapt.xcframework"
 ZIP_PATH="$DIST/CQPeriapt.xcframework.zip"
 CONSUMER="$OUT_ROOT/consumer"
-if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 	CONSUMER="$OUT_ROOT/sdk-layout/QPeriaptSDKConsumer"
 fi
 MANIFEST="$DIST/MANIFEST.json"
@@ -467,7 +467,7 @@ APPLE_CONSUMER_EVIDENCE="$OUT_ROOT/apple-consumer-evidence"
 SIGNING_EVIDENCE="$WORK/apple-signing.json"
 APPLE_DISTRIBUTION="$DIST/APPLE_DISTRIBUTION.json"
 required_targets="aarch64-apple-darwin x86_64-apple-darwin aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios"
-if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 	required_targets="aarch64-apple-darwin aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios"
 fi
 mkdir -p "$ROOT/target"
@@ -595,7 +595,7 @@ PY
 )
 CC_SHELL_ESCAPED_FLAGS=1
 export CFLAGS CC_SHELL_ESCAPED_FLAGS
-if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 	# rustc and cc-rs otherwise choose different defaults (iOS 10 vs SDK 27).
 	# Bind every native dependency to the platforms promised by Package.swift.
 	MACOSX_DEPLOYMENT_TARGET=13.0
@@ -719,7 +719,7 @@ if [ -n "$missing_targets" ]; then
 	exit 2
 fi
 
-if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 	mkdir "$OUT_ROOT"
 	python3 artifact/apple_sdk_profile.py snapshot >"$OUT_ROOT/SOURCE_INPUTS.before.json"
 fi
@@ -741,7 +741,7 @@ printf 'PASS: generated C header freshness\n'
 
 # BEGIN_ABI2_EXPORT_VALIDATOR
 validate_abi2_exports() {
-	if [ "${APPLE_PACKAGE_PROFILE:-legacy}" = "sdk-020" ]; then
+	if [ "${APPLE_PACKAGE_PROFILE:-legacy}" = "sdk-021" ]; then
 		python3 artifact/apple_sdk_profile.py check-exports --library "$1" --llvm-nm "$LLVM_NM"
 		return
 	fi
@@ -791,7 +791,7 @@ END {
 
 printf '\n=== Build Apple static libraries ===\n'
 for target in $required_targets; do
-	if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+	if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 		python3 - "$ROOT" <<'PY'
 import shutil
 import sys
@@ -799,7 +799,7 @@ if shutil.disk_usage(sys.argv[1]).free < 2 * 1024 ** 3:
     raise SystemExit("error: less than 2 GiB free for the next Apple SDK build; preserve this attempt and free space separately")
 PY
 	fi
-	if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+	if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 		set +e
 		cargo rustc -p q-periapt-ffi --lib --crate-type staticlib --release --locked --target "$target" \
 			>"$OUT_ROOT/$target-build.log" 2>&1
@@ -844,7 +844,7 @@ module CQPeriapt {
 EOF
 
 printf '\n=== Assemble release slices ===\n'
-if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 	cp "$SANITIZED_TARGET_ARCHIVES/aarch64-apple-darwin/libq_periapt_ffi_abi2.a" "$LIBS/macos/libq_periapt_ffi_abi2.a"
 else
 	lipo -create \
@@ -922,7 +922,7 @@ if not isinstance(libraries, list):
     raise SystemExit("error: XCFramework Info.plist missing AvailableLibraries")
 
 required = {
-    ("macos", None): {"arm64"} if sys.argv[2] == "sdk-020" else {"arm64", "x86_64"},
+    ("macos", None): {"arm64"} if sys.argv[2] == "sdk-021" else {"arm64", "x86_64"},
     ("ios", None): {"arm64"},
     ("ios", "simulator"): {"arm64", "x86_64"},
 }
@@ -1035,7 +1035,7 @@ fi
 SWIFTPM_CHECKSUM=$(swift package --scratch-path "$WORK/swift-checksum-build" compute-checksum "$ZIP_PATH")
 
 printf '\n=== Generate isolated SwiftPM binary consumer ===\n'
-if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 	mkdir "$OUT_ROOT/sdk-layout"
 	python3 artifact/apple_sdk_profile.py prepare --xcframework-zip "$ZIP_PATH" \
 		--parent "$OUT_ROOT/sdk-layout" --host-target "$RUST_HOST" \
@@ -1121,7 +1121,7 @@ QPERIAPT_INTERNAL_APPLE_PACKAGE_PROFILE="$APPLE_PACKAGE_PROFILE" \
 sh artifact/swift-xcframework-consumer-check.sh \
 	"$CONSUMER" "$APPLE_CONSUMER_EVIDENCE" "$CONSUMER_XCFRAMEWORK"
 
-if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 	printf '\n=== Install and test the complete Swift SDK package outside the checkout ===\n'
 	python3 artifact/apple_sdk_profile.py finish --parent "$OUT_ROOT/sdk-layout" \
 		--dist "$DIST" --source-snapshot "$OUT_ROOT/SOURCE_INPUTS.before.json" \
@@ -1197,9 +1197,9 @@ package_profile = sys.argv[20]
 contract_relative = sys.argv[21]
 expected_exports = int(sys.argv[22])
 expected_consumer_tests = int(sys.argv[23])
-macos_architectures = ["arm64"] if package_profile == "sdk-020" else ["arm64", "x86_64"]
-macos_gate = "MACOS_ARM64" if package_profile == "sdk-020" else "MACOS_UNIVERSAL"
-macos_link_key = "macos_link" if package_profile == "sdk-020" else "macos_universal_link"
+macos_architectures = ["arm64"] if package_profile == "sdk-021" else ["arm64", "x86_64"]
+macos_gate = "MACOS_ARM64" if package_profile == "sdk-021" else "MACOS_UNIVERSAL"
+macos_link_key = "macos_link" if package_profile == "sdk-021" else "macos_universal_link"
 
 def sha(path: pathlib.Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -1266,7 +1266,7 @@ if len(export_names) != expected_exports or len(set(export_names)) != expected_e
 exports_digest = hashlib.sha256(("\n".join(export_names) + "\n").encode("utf-8")).hexdigest()
 
 manifest = {
-    "schema_version": 6 if package_profile == "sdk-020" else 5,
+    "schema_version": 6 if package_profile == "sdk-021" else 5,
     "kind": "qperiapt.swift_xcframework_manifest",
     "package": "q-periapt-swift",
     "version": version,
@@ -1391,10 +1391,10 @@ manifest = {
 }
 if apple_release_mode:
     distribution = json.loads(apple_distribution_path.read_text(encoding="utf-8"))
-    if distribution.get("schema_version") != (4 if package_profile == "sdk-020" else 3):
+    if distribution.get("schema_version") != (4 if package_profile == "sdk-021" else 3):
         raise SystemExit("error: Apple distribution evidence has the wrong schema")
-    if package_profile == "sdk-020" and (
-            distribution.get("profile") != "sdk-020"
+    if package_profile == "sdk-021" and (
+            distribution.get("profile") != "sdk-021"
             or distribution.get("release_claim_eligible") is not False
             or distribution.get("publication_performed") is not False):
         raise SystemExit("error: SDK signature evidence does not establish product admission or publication")
@@ -1451,7 +1451,7 @@ if apple_release_mode:
     manifest["source_inputs"]["swift_remote_consumer_script_sha256"] = sha(
         root / "artifact/swift-xcframework-remote-consumer.sh"
     )
-if package_profile == "sdk-020":
+if package_profile == "sdk-021":
     from apple_sdk_profile import FIXTURE, SDK_FILES, check_source_snapshot
     manifest["package_profile"] = package_profile
     manifest["type"] = "swiftpm-source-wrappers-and-static-xcframework"
@@ -1479,8 +1479,8 @@ assert_toolchain_snapshot
 	cd "$DIST"
 	{
 		shasum -a 256 "CQPeriapt.xcframework.zip"
-		if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
-			shasum -a 256 "QPeriapt-Swift-SDK-0.2.0.zip"
+		if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
+			shasum -a 256 "QPeriapt-Swift-SDK-0.2.1.zip"
 		fi
 		if [ "$APPLE_RELEASE_MODE" = "1" ]; then
 			shasum -a 256 "APPLE_DISTRIBUTION.json"
@@ -1513,7 +1513,7 @@ PY
 
 assert_release_source_snapshot
 assert_toolchain_snapshot
-if [ "$APPLE_PACKAGE_PROFILE" = "sdk-020" ]; then
+if [ "$APPLE_PACKAGE_PROFILE" = "sdk-021" ]; then
 	python3 artifact/apple_sdk_profile.py check-source --snapshot "$OUT_ROOT/SOURCE_INPUTS.before.json" \
 		>"$OUT_ROOT/SOURCE_INPUTS.after.json"
 fi

@@ -22,6 +22,12 @@
 //! This is the single high-level primitive-adapter crate. Native C and `unsafe`
 //! integration stay below it in `q-periapt-mlkem-native-sys`; security-critical
 //! composition stays in the dependency-free `q-periapt-core`.
+//!
+//! ## Guides and evidence
+//!
+//! - [Dependency policy](https://github.com/billlza/q-periapt/blob/v0.2.0-verified-cohort/docs/SDK_DEPENDENCY_POLICY.md)
+//! - [Proofs, performance and release evidence](https://github.com/billlza/q-periapt/blob/main/docs/EVIDENCE_INDEX.md)
+//! - [Changelog](https://github.com/billlza/q-periapt/blob/main/CHANGELOG.md)
 
 use q_periapt_core::{Error, Kem, PreparedKem, Xof256, ZeroizingBytes, SHARED_SECRET_LEN};
 use q_periapt_mlkem_native_sys::{
@@ -87,11 +93,11 @@ pub use slhdsa::{SlhDsaSha2_128s, SlhDsaSha2_192s, SlhDsaSha2_256s, SLH_DSA_BACK
 
 mod mldsa;
 pub use mldsa::{
-    MlDsa44, MlDsa65, MlDsa87, ML_DSA_44_KEYGEN_SEED_LEN, ML_DSA_44_SIGN_RAND_LEN,
-    ML_DSA_44_SIG_LEN, ML_DSA_44_SK_LEN, ML_DSA_44_VK_LEN, ML_DSA_65_KEYGEN_SEED_LEN,
-    ML_DSA_65_SIGN_RAND_LEN, ML_DSA_65_SIG_LEN, ML_DSA_65_SK_LEN, ML_DSA_65_VK_LEN,
-    ML_DSA_87_KEYGEN_SEED_LEN, ML_DSA_87_SIGN_RAND_LEN, ML_DSA_87_SIG_LEN, ML_DSA_87_SK_LEN,
-    ML_DSA_87_VK_LEN, ML_DSA_BACKEND_ALGORITHMS,
+    MlDsa44, MlDsa65, MlDsa87, PreparedMlDsa65Signer, ML_DSA_44_KEYGEN_SEED_LEN,
+    ML_DSA_44_SIGN_RAND_LEN, ML_DSA_44_SIG_LEN, ML_DSA_44_SK_LEN, ML_DSA_44_VK_LEN,
+    ML_DSA_65_KEYGEN_SEED_LEN, ML_DSA_65_SIGN_RAND_LEN, ML_DSA_65_SIG_LEN, ML_DSA_65_SK_LEN,
+    ML_DSA_65_VK_LEN, ML_DSA_87_KEYGEN_SEED_LEN, ML_DSA_87_SIGN_RAND_LEN, ML_DSA_87_SIG_LEN,
+    ML_DSA_87_SK_LEN, ML_DSA_87_VK_LEN, ML_DSA_BACKEND_ALGORITHMS,
 };
 
 // NIST ACVP (FIPS 205) ground-truth conformance vectors for SLH-DSA-SHA2-{128,192,256}s.

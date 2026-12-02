@@ -1,12 +1,12 @@
 # Offline native maintenance tool
 
-The 0.2.0 maintenance archive contains a precompiled `bin/qperiapt`.
-Select the archive for your store host from [Apple Silicon](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-policy-maintenance-0.2.0-aarch64-apple-darwin.tar.gz), [Linux x86_64](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-policy-maintenance-0.2.0-x86_64-unknown-linux-gnu.tar.gz), [Linux arm64](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-policy-maintenance-0.2.0-aarch64-unknown-linux-gnu.tar.gz).
+The 0.2.1 maintenance archive contains a precompiled `bin/qperiapt`.
+Select the archive for your store host from [Apple Silicon](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-policy-maintenance-0.2.1-aarch64-apple-darwin.tar.gz), [Linux x86_64](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-policy-maintenance-0.2.1-x86_64-unknown-linux-gnu.tar.gz), [Linux arm64](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-policy-maintenance-0.2.1-aarch64-unknown-linux-gnu.tar.gz).
 On Apple Silicon, run the following commands.
 
 ```sh
-curl -fLO https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-policy-maintenance-0.2.0-aarch64-apple-darwin.tar.gz
-tar -xzf q-periapt-policy-maintenance-0.2.0-aarch64-apple-darwin.tar.gz
+curl -fLO https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-policy-maintenance-0.2.1-aarch64-apple-darwin.tar.gz
+tar -xzf q-periapt-policy-maintenance-0.2.1-aarch64-apple-darwin.tar.gz
 ```
 
 The package also includes `publication-reclaim` for one bound inactive
@@ -54,7 +54,9 @@ is not promised for every partial write or power-loss state.
 
 `MANIFEST.json` binds the binary, documentation and notices to their build inputs;
 it is an integrity inventory, not a signature or independent builder attestation.
-The package qualification records execution on the build host. macOS deployment
-metadata does not establish testing on macOS 13, and Linux runtime requirements
-are recorded for the producing runner. Physical minimum-OS, signing/notarization
-and release approval remain separate gates.
+The [0.2.1 package qualification](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/release/0.2.1/qualification/package_readback.json)
+records execution on the build hosts, and the [verified publication cohort](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/release/0.2.1/publication/VERIFIED_COHORT.json)
+records the released archive bytes. macOS deployment metadata does not establish
+testing on macOS 13, and Linux runtime requirements are recorded for the producing
+runner. Physical minimum-OS execution and signing/notarization retain their
+separate qualification scope.
