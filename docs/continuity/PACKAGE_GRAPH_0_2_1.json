@@ -574,7 +574,7 @@
       "metadata": {
         "bytes": 2050,
         "path": "research/continuity-reference-app/Cargo.toml",
-        "sha256": "17fa8ae98b556de6de5dab08a1ffac838d49144a16b95f432434c74d2f36abe0"
+        "sha256": "e441261d4b70e9cb82086360ac601f2039b03955f0f267c5e2823a08a6f70215"
       },
       "name": "q-periapt-continuity-reference-app",
       "role": "service",

@@ -92,10 +92,10 @@ RUST_SPARSE_AGGREGATE_MAX_BYTES = 128 * 1024 * 1024
 RUST_SPARSE_INDEX_MAX_WORKERS = 8
 RUST_SPARSE_LOCK_MAX_BYTES = 4 * 1024 * 1024
 RUST_SPARSE_MAX_REGISTRY_PACKAGES = 256
-# The released workspace had 271 entries. The 0.2.1 graph contains 275,
+# The released workspace had 271 entries. The 0.2.1 graph contains 276,
 # including plist and quick-xml for the macOS storage probe. Each locked
 # version/checksum is verified under the existing network and byte limits.
-RUST_WORKSPACE_MAX_REGISTRY_PACKAGES = 275
+RUST_WORKSPACE_MAX_REGISTRY_PACKAGES = 276
 RUST_SPARSE_ACCEPTANCE_TIMEOUT_SECONDS = 275
 RUST_SPARSE_HELPER_TIMEOUT_SECONDS = 295
 RUST_SPARSE_TOTAL_TIMEOUT_SECONDS = 300

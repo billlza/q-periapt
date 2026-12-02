@@ -7,6 +7,19 @@ defect and explicitly excludes the x-only multiplication used by X25519.
 Published 0.2.0 measurements retain their original lockfiles.
 [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620.html)
 
+The 0.2.1 candidate uses mlkem-native 2.1.0, fips204 0.5.0, `cc` 1.12.0,
+`toml` 1.2.3, `clap` 4.6.10, `zeroize` 1.9.2 and `wasm-bindgen` 0.2.130.
+Its deployed host-store types and recovery reader use redb 4.3.0. The optional
+migration command retains redb 2.6.4 to read the older disk format.
+
+Reference services use `tokio` 1.54.1, `base64` 0.23.1, `getrandom` 0.4.3
+and `serde_json` 1.0.154. The selected WebAuthn provider is 0.5.5. The 0.6.2
+trial authenticated the original stored Passkey after an upgrade and a
+downgrade. Its Linux distribution selects `kbkdf` 0.1.0-rc.1 and
+`crypto-glue` 0.2.3. The crate archives and recorded upstream crate directories
+lack the standalone license texts required by the existing service package
+verifier. [Service package evidence requirements](continuity/SERVICE_DISTRIBUTION_0_2.md)
+
 Use the newest stable compiler and dependencies that pass the SDK's actual
 contracts. Pin the selected versions and checksums for reproducible qualification.
 A new upstream version is a candidate for validation, not evidence that all

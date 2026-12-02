@@ -95,9 +95,9 @@ fn directory() -> TestDir {
     TestDir(root.canonicalize().expect("admitted absolute directory"))
 }
 #[test]
-fn owned_commit_child() {
+fn owned_commit_child() -> Result<(), String> {
     let Some(path) = std::env::var_os("QPERIAPT_TEST_OWNED_FILE") else {
-        return;
+        return Ok(());
     };
     let db = OwnedDatabase::open(Path::new(&path)).expect("reopen original");
     assert!(
@@ -110,9 +110,11 @@ fn owned_commit_child() {
     if std::env::var("QPERIAPT_TEST_OWNED_CUT").as_deref() == Ok("failed-full") {
         let error = outcome.expect_err("must withhold the owner on media error");
         assert!(error.0.contains("28"), "{error}");
-        return;
+        return Ok(());
     }
-    panic!("requested process cut was never exercised: {outcome:?}");
+    Err(format!(
+        "requested process cut was never exercised: {outcome:?}"
+    ))
 }
 #[test]
 fn owned_commits_reopen_complete_generations_at_original_media_boundaries() {
