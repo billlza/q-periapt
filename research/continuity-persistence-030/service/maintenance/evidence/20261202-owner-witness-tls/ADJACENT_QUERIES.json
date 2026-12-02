@@ -1,0 +1,53 @@
+{
+  "arms": {
+    "0.2.0-native": {
+      "adjacent_equal_queries_by_phase": {
+        "bootstrap": 26,
+        "cleanup": 40,
+        "delivery": 15,
+        "next": 4,
+        "preflight": 2
+      },
+      "exchanges": 146,
+      "fresh_challenges": 146,
+      "total": 87
+    },
+    "0.2.0-openssl": {
+      "adjacent_equal_queries_by_phase": {
+        "bootstrap": 26,
+        "cleanup": 40,
+        "delivery": 15,
+        "next": 4,
+        "preflight": 2
+      },
+      "exchanges": 146,
+      "fresh_challenges": 146,
+      "total": 87
+    },
+    "0.2.1-native": {
+      "adjacent_equal_queries_by_phase": {
+        "bootstrap": 26,
+        "cleanup": 40,
+        "delivery": 10,
+        "next": 4,
+        "preflight": 2
+      },
+      "exchanges": 141,
+      "fresh_challenges": 141,
+      "total": 82
+    },
+    "0.2.1-openssl": {
+      "adjacent_equal_queries_by_phase": {
+        "bootstrap": 26,
+        "cleanup": 40,
+        "delivery": 10,
+        "next": 4,
+        "preflight": 2
+      },
+      "exchanges": 141,
+      "fresh_challenges": 141,
+      "total": 82
+    }
+  },
+  "raw_sha256": "7e4316b58daf635f600ac211ff14f9cbafb79bd057a5098a3ea7252ee2799111"
+}

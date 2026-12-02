@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import runpy
 import tarfile
 
@@ -70,6 +71,7 @@ def installed_tls():
 
 
 def tablet(revision):
+    require(re.fullmatch(r"[0-9a-f]{40}", revision) is not None, "invalid tablet source revision")
     device = EVIDENCE / "20261202-ipad-existing"
     suffix = revision[:8]
     source = device / ("producer-" + suffix)
@@ -90,7 +92,9 @@ def tablet(revision):
     require(set(resources) == expected_names and len(resources) == len(raw["package_files_delivered"]) == 12
             and resources == {item["file"]: item for item in record["resources"]}, "tablet resource population differs")
     with tarfile.open(package) as archive:
-        manifest = archive.extractfile("package/PACKAGE_CONTENTS.json").read()
+        descriptor = archive.getmember("package/PACKAGE_CONTENTS.json")
+        require(descriptor.isfile() and 0 < descriptor.size <= 4 * 1024**2, "invalid SDK manifest")
+        manifest = archive.extractfile(descriptor).read()
         require(hashlib.sha256(manifest).hexdigest() == record["manifest_sha256"], "wrong SDK manifest")
         files = json.loads(manifest)["files"]
         for name, row in resources.items():
@@ -98,7 +102,7 @@ def tablet(revision):
                 data = (source / name).read_bytes()
             else:
                 member = archive.getmember("package/" + name)
-                require(member.isfile() and member.size == row["bytes"], "wrong browser module size")
+                require(member.isfile() and 0 < member.size == row["bytes"] <= 16 * 1024**2, "wrong browser module size")
                 data = archive.extractfile(member).read()
                 require(files[name] == {"bytes": len(data), "sha256": row["sha256"]}, "wrong manifest entry")
             require(row == {"file": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()},
@@ -110,7 +114,8 @@ def tablet(revision):
     require(response == record["browser"] == capture["result"] and response["run"] == raw["case"]
             and all(response[key] is True for key in ("success", "wasm", "agreement", "otherContextDistinct"))
             and response["ciphertextBytes"] == 1120 and response["exporterBytes"] == 32, "browser result differs")
-    require(restored["switch"]["verified"] is True and restored["switch"]["after"] is False
+    require(restored["setting_after_requested_restoration"] is False and restored["switch"]["verified"] is True
+            and restored["switch"]["after"] is False
             and restored["independent_wired_observation"]["wireless"] is False
             and restored["independent_wired_observation"]["enabled"] is False, "missing USB setting readback")
     return {"source": revision, "producer_run": record["producer_run"], "producer_artifact": record["producer_artifact"],
@@ -146,11 +151,43 @@ def contended():
     return {"effects": actual["independently_reopened_effects"], "rows": actual["rows"]}
 
 
+def maintenance_control():
+    root = EVIDENCE / "20261202-contended-vs-maintenance"
+    definition = read(HERE / "contended-default-control.json")
+    pair = definition["pair"]
+    source = definition["source"]
+    pins = read(root / "registered-inputs.json")
+    inputs = root / pair / "inputs.json"
+    require(pins == {pair: digest(inputs)}, "unexpected direct-comparison input")
+    arms = read(inputs)
+    originals = {
+        "control": read(EVIDENCE / ("20261202-release-" + source[:8]) / "020-maintenance/inputs.json")["candidate"],
+        "candidate": read(EVIDENCE / "20261202-macos-contended/mixed-contended/inputs.json")["candidate"],
+    }
+    for role, original in originals.items():
+        require(arms[role] == dict(original, variant=role) and arms[role]["product_revision"] == source
+                and arms[role]["binaries"] == definition["arms"][role]["binaries"]
+                and arms[role]["treatment"] == definition["arms"][role]["treatment"], "wrong executable pair")
+    require(arms["control"]["release_lock"] == arms["candidate"]["release_lock"]
+            and arms["control"]["product_archives"] == arms["candidate"]["product_archives"]
+            and len(arms["control"]["product_archives"]) == 13, "the two packaging inputs differ")
+    end = read(root / "completed.json")
+    require(end["source"] == source and end["effects"] == 3840 and end["sleep_events"] == []
+            and end["results_sha256"] == digest(root / "results.json"), "incomplete direct comparison")
+    summarize = runpy.run_path(str(HERE / "results.py"))["summarize"]
+    summarize.__globals__["SUITES"]["maintenance-contended"] = (pair,)
+    observed = summarize(root, "maintenance-contended")
+    require(observed == read(root / "results.json") and observed["independently_reopened_effects"] == 3840,
+            "direct maintenance-to-research replay differs")
+    return {"effects": observed["independently_reopened_effects"], "rows": observed["rows"]}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--linux-source", action="append", default=[])
     p.add_argument("--include-contended", action="store_true")
     p.add_argument("--tablet-source")
+    p.add_argument("--include-maintenance-control", action="store_true")
     args = p.parse_args()
     require(len(args.linux_source) == len(set(args.linux_source)), "duplicate source")
     result = {"maintenance_linux": {source: maintenance(source) for source in args.linux_source},
@@ -160,6 +197,8 @@ def main():
         result["contended"] = contended()
     if args.tablet_source:
         result["tablet"] = tablet(args.tablet_source)
+    if args.include_maintenance_control:
+        result["maintenance_control"] = maintenance_control()
     print(json.dumps(result, sort_keys=True, indent=2))
 
 

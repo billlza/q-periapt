@@ -1,0 +1,26 @@
+{
+  "artifact_digest": "sha256:8fe048a089a7b48ab46ecd03ce1cec6d1c33b2c764158d0f80f422ce4710e5cf",
+  "artifact_id": 15644733162,
+  "highest_level_completed": false,
+  "job": 143650595263,
+  "original_runtime_observations": {
+    "debug": {
+      "account_delivery": true,
+      "own_account_delivery": true,
+      "witness_openssl": true,
+      "witness_tls": true
+    },
+    "release": {
+      "account_delivery": true,
+      "own_account_delivery": true,
+      "witness_openssl": true,
+      "witness_tls": true
+    }
+  },
+  "original_stderr_sha256": "159f3e008debfd0f806021e4118b1773c12a700f7b40c8f6d64046c59c96f16c",
+  "pr_head": "649154ad6d1b3410b476794aa7720a8c36819fc9",
+  "previous_source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a",
+  "repair_source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+  "strict_clippy_diagnostics": 9,
+  "workflow": 46933356409
+}

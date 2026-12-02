@@ -1,0 +1,10 @@
+{
+  "local_log_sha256": "4a6911d1004e68cbc15b32d41c8faf0e62136e1e6fae8ad93e834155712f9748",
+  "missing_dedicated_profile": true,
+  "new_pla_reported": true,
+  "observed": "2026-12-02T19:48:32.802189+00:00",
+  "physical_device": "11-inch iPad Pro (M4)",
+  "profile_obtained": false,
+  "provisioning_probe_exit": 65,
+  "scope": "Provisioning probe for the isolated upgrade fixture."
+}

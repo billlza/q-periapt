@@ -1,0 +1,16 @@
+{
+  "build_log_sha256": "564e3374af8f2a35ad8ccf5be9bce2635b8baad7d2b8d1d1a936e7264b17c20b",
+  "compiled_binary_sha256": "59672c2a90f9e33f9005ca0d9ba7f6f7b966306f7095d8be34445577c03e807c",
+  "components": 1,
+  "cpus": 16,
+  "crate_sha256": "06b9de15d536a6485538ff65a1b8991ece19cbf5034911c521a8c37768bf33ef",
+  "glibc": "glibc 2.28",
+  "job": "19644072",
+  "malformed_toml_exit": 1,
+  "native_host": "cn029",
+  "prior_preserved": true,
+  "source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a",
+  "source_of_packages": "selected original SDK archives",
+  "toolchain": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "version": "qperiapt 0.2.1"
+}

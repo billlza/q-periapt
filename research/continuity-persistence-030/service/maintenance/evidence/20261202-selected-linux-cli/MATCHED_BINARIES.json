@@ -1,0 +1,171 @@
+{
+  "executed_glibc": "glibc 2.39",
+  "executed_userspace": "digest-pinned Ubuntu 24.04 on school node",
+  "host_glibc": "glibc 2.28",
+  "job": "19644067",
+  "native_version_probe": {
+    "0.2.0": {
+      "diagnostic_sha256": "344967ed2bcfdf76ecb9d83bc24241e914ba0c694abeb47777f0a35a313d9385",
+      "exit": 1,
+      "highest_required_glibc_symbol": "2.34",
+      "required_glibc_symbols": [
+        "2.2.5",
+        "2.3",
+        "2.3.4",
+        "2.14",
+        "2.16",
+        "2.18",
+        "2.25",
+        "2.28",
+        "2.30",
+        "2.32",
+        "2.33",
+        "2.34"
+      ]
+    },
+    "0.2.1": {
+      "diagnostic_sha256": "8a9d91adc98293e81852d26d549e417c66f4be9b43c3d1dee0922e98514da88f",
+      "exit": 1,
+      "highest_required_glibc_symbol": "2.34",
+      "required_glibc_symbols": [
+        "2.2.5",
+        "2.3",
+        "2.3.4",
+        "2.4",
+        "2.14",
+        "2.16",
+        "2.17",
+        "2.18",
+        "2.25",
+        "2.28",
+        "2.30",
+        "2.32",
+        "2.33",
+        "2.34"
+      ]
+    }
+  },
+  "node": "cn025",
+  "origin_note": "The original result is identified by its digest. The two host loader diagnostics are represented by their digests and the required glibc symbol versions read from the same ELF files.",
+  "original_terminal_receipt_sha256": "83c4f4488a6557d8298131607f6657e9613bb37166c7b335d5ff605ff668ac68",
+  "results": {
+    "0.2.0": {
+      "compact": {
+        "components": [],
+        "exit": 0,
+        "prior_preserved": false
+      },
+      "extra": {
+        "components": [],
+        "exit": 0,
+        "prior_preserved": false
+      },
+      "malformed": {
+        "components": [
+          [
+            "audit-fixture",
+            "0.1.0"
+          ]
+        ],
+        "exit": 0,
+        "prior_preserved": false
+      },
+      "missing-version": {
+        "components": [],
+        "exit": 0,
+        "prior_preserved": false
+      },
+      "partial_scan": {
+        "exit": 1,
+        "json_complete": false,
+        "text_claimed_clean": true
+      },
+      "spaced": {
+        "components": [
+          [
+            "audit-fixture",
+            "0.1.0"
+          ]
+        ],
+        "exit": 0,
+        "prior_preserved": false
+      },
+      "truncated_write": {
+        "exit": 1,
+        "prior_preserved": false,
+        "retry_exit": 0,
+        "symlink_and_mode_preserved": true
+      }
+    },
+    "0.2.1": {
+      "compact": {
+        "components": [
+          [
+            "audit-fixture",
+            "0.1.0"
+          ]
+        ],
+        "exit": 0,
+        "prior_preserved": false
+      },
+      "extra": {
+        "components": [
+          [
+            "audit-fixture",
+            "0.1.0"
+          ]
+        ],
+        "exit": 0,
+        "prior_preserved": false
+      },
+      "malformed": {
+        "components": null,
+        "exit": 1,
+        "prior_preserved": true
+      },
+      "missing-version": {
+        "components": null,
+        "exit": 1,
+        "prior_preserved": true
+      },
+      "partial_scan": {
+        "exit": 1,
+        "json_complete": false,
+        "text_claimed_clean": false
+      },
+      "spaced": {
+        "components": [
+          [
+            "audit-fixture",
+            "0.1.0"
+          ]
+        ],
+        "exit": 0,
+        "prior_preserved": false
+      },
+      "truncated_write": {
+        "exit": 1,
+        "prior_preserved": true,
+        "retry_exit": 0,
+        "symlink_and_mode_preserved": true
+      }
+    }
+  },
+  "source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a",
+  "source_inputs": {
+    "arms": {
+      "0.2.0": {
+        "archive": "5abc4d9b2fcb596d20bce66dd2a4158a28e1f93fa3f942c640123b455971d72e",
+        "binary": "15b93f20068d2e9d213387e702bdd219eb5430c757232cd60d1407ec8992e471"
+      },
+      "0.2.1": {
+        "archive": "8b0367e89afd81188396cd523071422bceb72bbc7d71317c8896344dfe849351",
+        "binary": "9cd24a89f8c608bfe84cbadd1cc945a3c62b85261715a89ec01b53fec67e147a"
+      }
+    },
+    "manifest020": "d356332ccc5008c61b8c8bec6c9a3abb120f58623c66da63b47ad0848435f07c",
+    "official_candidate_artifact": 15635367980,
+    "official_candidate_run": 46933356409,
+    "source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a"
+  }
+}

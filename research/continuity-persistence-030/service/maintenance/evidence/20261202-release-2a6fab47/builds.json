@@ -1,0 +1,71 @@
+{
+  "control_identity": {
+    "binaries": {
+      "concurrent_service": "f2af35fee720c3c698ef3fce146fc2ab0e11ca29aec4768f0030a16ef46e2fcf",
+      "journal_lifecycle": "d55ffe3eaa27ccdbd7f404852a3cccbd66435bef82102fb42e3b09bbad231df8"
+    },
+    "mode": "qualification",
+    "release_lock": "1797c4db63bae69db6f9f7ae9256a1c6266322a3119fa26f52b1aaff52a5fecc",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "variant": "control"
+  },
+  "corrected_release_identity": {
+    "binaries": {
+      "concurrent_service": "c0970145d1d81db4604c36afaa0a0fe1b31893898ba2e57dd0a554f06da063d0",
+      "journal_lifecycle": "d2d8825a0cbb9a4006d4eff37b88d95998f94d8f054195dd9e4481f8e9b1708f"
+    },
+    "mode": "qualification",
+    "product_archives": {
+      "q-periapt-backends": "2e52154f265fd6ba6f30ca3827551ffff047294d5a67731388dfc348b8ce6597",
+      "q-periapt-cli": "06b9de15d536a6485538ff65a1b8991ece19cbf5034911c521a8c37768bf33ef",
+      "q-periapt-continuity": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb",
+      "q-periapt-core": "4a3ca9f8cf343ed6503fff8ce91c5a8c5631d3e4cfd328c7d5403b2bb4cb85e2",
+      "q-periapt-ffi": "78caa6aa5d0f912270864ceda3544f9b93e427e958e7d330d6c7718aa306ee91",
+      "q-periapt-host-store": "532a35128871a96f8b5ba7add1799580d95e0790dfb5d52fc7612b3611a0eaba",
+      "q-periapt-kem": "0a670b1daecee21af533ca8fd41728793949f3700e5426c2873481edfba97d9a",
+      "q-periapt-mlkem-native-sys": "39729392ccb8925161698a6dccca05fb1b1ece5785a25647a599228b946dc27b",
+      "q-periapt-policy": "2761d4ca192917d919cea40db0af3cf142f7afe706bcd89d422251a67e0998db",
+      "q-periapt-rustls": "129e42b0ddd671538e392f49eb665df70fcfcaad971662eca71ce16066cc3ad7",
+      "q-periapt-sdk": "5752ff44d06b2fa1a5b3d8789edcc0a7a5f480d6becb7332546bd281c1689496",
+      "q-periapt-sig": "11a58218a78f19ad1abe76d8ef083519a4dd8e8e99de39d556fc100d1e121730",
+      "q-periapt-wasm": "329472ef6fa834cdf7c93af30d67ef00299bc7ef9235a1a842538639cb43bb24"
+    },
+    "product_revision": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a",
+    "release_lock": "db92b6c48d8934478e318fe7e92e42dceb047e8bda72d79a679fd2b2c6a5820e",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "scheduler": "70253061bc6c45f9265902f5bf441c6351f0f363872590848c992341afd7abe0",
+    "sink": "files",
+    "treatment": "maintenance",
+    "variant": "candidate",
+    "workload_sources": "6a38f16c585e5e1a6721fefc6498a93aafdd804ad96e7bc791afcf537b4a6165"
+  },
+  "isolated_build_registration": "a6a15dfffcbffac706acd20b18a938b054bad8ab",
+  "observer_compilation": {
+    "binaries": {
+      "concurrent_service": "c0970145d1d81db4604c36afaa0a0fe1b31893898ba2e57dd0a554f06da063d0",
+      "journal_lifecycle": "d2d8825a0cbb9a4006d4eff37b88d95998f94d8f054195dd9e4481f8e9b1708f",
+      "shared_service": "8b55597df2bcbc1573b9b3c9e606a5c8cd5928446ea3fb210b5860e8bfe6a760"
+    },
+    "cargo_output_sha256": "ea12ce689372eaec97c101577ac74ae6d696aca8681463c27c1b2733c36b017e",
+    "isolated_target": true,
+    "product_packages_rebuilt": [
+      "q-periapt-backends",
+      "q-periapt-continuity",
+      "q-periapt-core",
+      "q-periapt-host-store",
+      "q-periapt-kem",
+      "q-periapt-mlkem-native-sys",
+      "q-periapt-policy",
+      "q-periapt-rustls",
+      "q-periapt-sdk",
+      "q-periapt-sig"
+    ],
+    "revision": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a"
+  },
+  "registered_source": "12a13728f23016bc13df181503d973c534c22552",
+  "report_digests": [
+    "1f489e5e408aa71a6a3b4781b846d5d089dfcda5c62f1a2d55dfac21ed681ad3",
+    "836faf2368bfeebdc1672c40076b853ca451969372fedf7818143ff840f4d208"
+  ],
+  "source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a"
+}

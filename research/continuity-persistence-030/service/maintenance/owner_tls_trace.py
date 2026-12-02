@@ -14,7 +14,7 @@ def commit(domain, body):
                            + struct.pack(">Q", len(body)) + body).digest()
 
 
-def analyze(directory):
+def analyze(directory, *, adjacent_queries=False):
     report, = directory.glob("c-witness-*-public-result.json")
     facts = json.loads(report.read_bytes())
     data = (directory / "owner-tls-audit-wire").read_bytes()
@@ -24,6 +24,7 @@ def analyze(directory):
         raise ValueError("unknown TLS phase registration")
     start = 0
     tags = []
+    observations = []
     nonces = set()
     while start < len(data):
         frames = []
@@ -46,6 +47,10 @@ def analyze(directory):
             raise ValueError("misbound signed operation or reused attempt")
         nonces.add(challenge)
         tags.append((request[200], response[200]))
+        if adjacent_queries:
+            # Subject, command ID, outcome, observed head and last command.
+            # The nonce and response's attempt binding must remain unique.
+            observations.append((request[8:168], response[200:]))
     if start != len(data) or len(tags) != facts["witness_exchanges"] or ends[-1][1] != len(tags):
         raise ValueError("mismatching original census")
     phase = {}
@@ -55,6 +60,11 @@ def analyze(directory):
             raise ValueError("nonmonotone phase boundary")
         counts = Counter(tags[before:end])
         phase[name] = {"admitted":end-before, "operations":{f"{a}/{b}":n for (a,b),n in sorted(counts.items())}}
+        if adjacent_queries:
+            phase[name]["adjacent_equal_query_observations"] = sum(
+                tags[i-1] == tags[i] == (1, 1) and observations[i-1] == observations[i]
+                for i in range(before + 1, end)
+            )
         before = end
     expected = bytes.fromhex(facts["session"]+facts["message"])+b"persisted before process exit"
     if (directory/"application.bin").read_bytes() != expected:
@@ -65,7 +75,7 @@ def analyze(directory):
             "signed_operation_outcome_tags":bytes(o for pair in tags for o in pair).hex()}
 
 
-def replay(archive):
+def replay(archive, *, adjacent_queries=False):
     arms = [(version, carrier) for version in ("0.2.0", "0.2.1") for carrier in ("native", "openssl")]
     results = {}
     with zipfile.ZipFile(archive) as reader, tempfile.TemporaryDirectory() as work:
@@ -85,7 +95,7 @@ def replay(archive):
                     raise ValueError("invalid size for " + name)
                 (folder / leaf).write_bytes(reader.read(member))
                 expected.add(name)
-            results[key] = analyze(folder)
+            results[key] = analyze(folder, adjacent_queries=adjacent_queries)
             if carrier == "openssl":
                 count = results[key]["exchanges"]
                 original = "".join("OPENSSL_WITNESS_OK role=server tls=1.3 group=X25519MLKEM768 "
@@ -103,4 +113,6 @@ def replay(archive):
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("archive", type=Path)
-    print(json.dumps(replay(cli.parse_args().archive), sort_keys=True, indent=2))
+    cli.add_argument("--adjacent-queries", action="store_true")
+    args = cli.parse_args()
+    print(json.dumps(replay(args.archive, adjacent_queries=args.adjacent_queries), sort_keys=True, indent=2))

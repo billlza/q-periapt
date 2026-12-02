@@ -1,0 +1,13 @@
+{
+  "id": 15635367980,
+  "name": "policy-maintenance-x86_64-unknown-linux-gnu",
+  "size_in_bytes": 1503453,
+  "digest": "sha256:c591823e7e8eeaac0fa1d1b90330dc43ae2a75537319ef55be03d7868ee81dc1",
+  "workflow_run": {
+    "id": 46933356409,
+    "repository_id": 1279236693,
+    "head_repository_id": 1279236693,
+    "head_branch": "release/sdk-0.2.1",
+    "head_sha": "18437b5a356cd7e0e1b8b9be6554e6d785f91edc"
+  }
+}

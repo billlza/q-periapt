@@ -1,8 +1,27 @@
 # Native Linux service comparison on Hamilton
 
-The current 0.2.1 release candidate, `bff9257f1bc1a93044516aa1e021dade22524311`, was compared with published 0.2.0 on the same 128-core node, cn120. Slurm job 19641949 used the scheduler-provisioned node-local XFS volume. The original workload, eight alternating pairs of blocks, file-backed application, signed loopback Witness, and decision thresholds were identical in each arm. Both the Linux reader and an independent replay on the Mac reopened all 3,840 original application effects. [Raw service records, source identities and individual block ratios](evidence/20261202-hamilton-bff9257f/INDEPENDENT_READBACK.json)
+The dependency-corrected release candidate `2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a` ran against published 0.2.0 on cn120 in Slurm job 19644035. Both arms used the same workload on the same exclusive 128-core node and node-local XFS. The ordinary Linux storage path and one shared signed TCP Witness were selected. The Linux verifier and an independent replay on the Mac checked 3,840 reopened application effects and the altered-record controls. [Inputs, eight paired blocks and decisions](evidence/20261202-hamilton-2a6fab47/INDEPENDENT_READBACK.json)
 
-| Endpoint | 0.2.0 | Current 0.2.1 candidate | Change | Blocks at target |
+| Endpoint | 0.2.0 | Candidate 2a6fab47 | Change | Blocks at target |
+| --- | ---: | ---: | ---: | ---: |
+| Local offer to durable confirmation (ms) | 43.716 | 29.854 | −31.71% | 8/8 |
+| Witness offer to durable confirmation (ms) | 183.624 | 103.865 | −43.44% | 8/8 |
+| Local confirmed messages/s, four pairs | 85.113 | 120.254 | 1.4129× | 0/8 |
+| Witness confirmed messages/s, four pairs | 11.901 | 20.738 | 1.7425× | 0/8 |
+
+At the measured 0.2.0 rates the 2× targets are 170.225 confirmations/s locally and 23.803 with Witness. For the same number of confirmations those targets would require 29.36% and 12.88% less elapsed time, respectively, than the current candidate. Both offered-latency cells pass the 30% rule in all eight pairs. The source and workload used in the Apple collection-window experiment are identified separately.
+
+### Installed Linux CLI
+
+On the same school cluster, the published 0.2.0 CLI and the exact 0.2.1 candidate executable ran against seven matching cases in Ubuntu 24.04 userspace. In 0.2.0, changing only the spaces around the TOML equals sign dropped the package from the SBOM. Missing and malformed fields returned success and replaced the prior report. An incomplete text scan printed a clean summary. A constrained output write also damaged the prior contents. Version 0.2.1 returned the correct component for all three valid spellings, rejected both invalid inputs with the prior bytes intact, reported incomplete scan coverage, and preserved the prior regular file, symlink and mode through the failed write and successful retry. [Two executable hashes and all seven paired results](evidence/20261202-selected-linux-cli/MATCHED_BINARIES.json)
+
+Both x86-64 policy-maintenance binaries require glibc symbol versions through 2.34. Hamilton's default glibc 2.28 could not start either binary. On the same native glibc 2.28 environment, Slurm job 19644072 successfully installed the exact 0.2.1 CLI crate and its selected SDK dependencies with Rust 1.98.1. The resulting executable handled a compact lockfile and preserved the existing report after an invalid one. This gives older Linux users a tested source-build path. [Native source install and SBOM readback](evidence/20261202-selected-linux-cli/SOURCE_INSTALL.json)
+
+## Previous maintenance qualification
+
+The preceding 0.2.1 release candidate, `bff9257f1bc1a93044516aa1e021dade22524311`, was compared with published 0.2.0 on the same 128-core node, cn120. Slurm job 19641949 used the scheduler-provisioned node-local XFS volume. The original workload, eight alternating pairs of blocks, file-backed application, signed loopback Witness, and decision thresholds were identical in each arm. Both the Linux reader and an independent replay on the Mac reopened all 3,840 original application effects. [Raw service records, source identities and individual block ratios](evidence/20261202-hamilton-bff9257f/INDEPENDENT_READBACK.json)
+
+| Endpoint | 0.2.0 | Candidate bff9257f | Change | Blocks at target |
 | --- | ---: | ---: | ---: | ---: |
 | Local, one pair, 1 KiB offer to durable confirmation | 43.441 ms | 29.847 ms | −31.29% | 8/8 |
 | Witness, one pair, 1 KiB offer to durable confirmation | 181.828 ms | 105.822 ms | −41.80% | 8/8 |

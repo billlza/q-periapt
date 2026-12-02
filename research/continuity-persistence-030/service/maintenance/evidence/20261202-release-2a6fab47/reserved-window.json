@@ -1,0 +1,19 @@
+{
+  "binaries": {
+    "concurrent_service": "c0970145d1d81db4604c36afaa0a0fe1b31893898ba2e57dd0a554f06da063d0",
+    "journal_lifecycle": "d2d8825a0cbb9a4006d4eff37b88d95998f94d8f054195dd9e4481f8e9b1708f"
+  },
+  "free_bytes": 32719486976,
+  "load": [
+    4.9560546875,
+    5.48486328125,
+    8.5546875
+  ],
+  "opened_utc": "2026-12-02T19:49:48.464070+00:00",
+  "other_registered_service_windows": "none active",
+  "pins": {
+    "020-maintenance": "5faccbfde6ba3c0b168344ae60a6b6fab75916c7e133ed5e3c03add78fbf098a"
+  },
+  "power": "Now drawing from 'AC Power'",
+  "source": "2a6fab479d1e21a94b4c02453370bdd8e2e9cb9a"
+}
