@@ -207,6 +207,10 @@ def build(args: argparse.Namespace) -> dict:
             path = destination / relative; path.parent.mkdir(parents=True, exist_ok=True)
             with path.open("xb") as stream: stream.write(body)
         environment["CARGO_TARGET_DIR"] = str(outside / "consumer-build")
+        # The isolated counterpart has its own checked-in lock. The producer's
+        # fetch does not populate versions used only by that second graph.
+        run([*cargo, "fetch", "--locked"], "consumer-fetch", consumer,
+            env=dict(environment, CARGO_NET_OFFLINE="false"))
         metadata = parse_strict_json_bytes(run([*cargo, "metadata", "--locked", "--offline", "--format-version", "1"],
                                                "consumer-metadata", consumer), label="installed counterpart metadata")
         result["resolution"] = verify_graph(metadata, consumer, sdk.snapshot(consumer / "Cargo.lock").data, original)

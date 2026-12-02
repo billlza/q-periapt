@@ -16,7 +16,7 @@ from rust_publish_contract import (
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SYS_CRATE = ROOT / "crates/q-periapt-mlkem-native-sys"
-SDK_VERSION = "0.2.0"
+SDK_VERSION = "0.2.1"
 
 
 class MlKemSourceProfilesTests(unittest.TestCase):
@@ -47,8 +47,12 @@ class MlKemSourceProfilesTests(unittest.TestCase):
                         other, package_version=version,
                     )
 
+    def test_maintenance_source_cannot_be_relabelled_as_previous_sdk(self) -> None:
+        with self.assertRaisesRegex(RustPublishContractError, "source bytes differ"):
+            validate_packaged_mlkem_native_source_contract(self.current, package_version="0.2.0")
+
     def test_unknown_profiles_do_not_inherit_sdk_or_historical_trust(self) -> None:
-        for version in ("0.2.1", "0.2.0-alpha.1", "0.2.0-alpha.2", "0.1.6", "", None, 2):
+        for version in ("0.2.2", "0.2.0-alpha.1", "0.2.0-alpha.2", "0.1.6", "", None, 2):
             with self.subTest(version=version):
                 with self.assertRaisesRegex(RustPublishContractError, "unsupported"):
                     validate_packaged_mlkem_native_source_contract(
@@ -135,7 +139,7 @@ class MlKemSourceProfilesTests(unittest.TestCase):
                                     self.assertIs(section, manifest["target"]['cfg(all(target_arch = "wasm32", target_os = "unknown"))'])
                                     self.assertEqual(key, "dependencies")
                                     self.assertEqual(dependency, {
-                                        "package": "q-periapt-continuity", "version": "=0.2.0", "optional": True,
+                                        "package": "q-periapt-continuity", "version": "=0.2.1", "optional": True,
                                         "path": "../../research/continuity-identity-candidate",
                                     })
                                 else:

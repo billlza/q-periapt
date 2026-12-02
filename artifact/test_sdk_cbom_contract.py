@@ -43,6 +43,17 @@ class SDKCBOMContractTests(unittest.TestCase):
         self.write("cbom", document)
         return bom.verify(self.root, cargo_lock=None, profile=profile)
 
+    def test_maintenance_profile_requires_matching_component_and_inventory(self):
+        current = copy.deepcopy(self.document)
+        current["metadata"]["component"]["version"] = "0.2.1"
+        with self.assertRaises(bom.PackageBomError):
+            self.verify(current, bom.BomProfile.NATIVE_SDK_021)
+        current["metadata"]["properties"][0]["value"] = "native-sdk-021"
+        self.assertEqual(self.verify(current, bom.BomProfile.NATIVE_SDK_021),
+                         {"cbom_components": 37, "sbom_components": 1})
+        with self.assertRaises(bom.PackageBomError):
+            self.verify(current, bom.BomProfile.NATIVE_SDK_020)
+
     def test_closed_native_profile_and_legacy_profile_are_distinct(self):
         self.assertEqual(self.verify(self.document), {"cbom_components": 37, "sbom_components": 1})
         with self.assertRaises(bom.PackageBomError): self.verify(self.document, bom.BomProfile.BACKENDS_V0_1_5)

@@ -1,15 +1,15 @@
 # Continuity Kotlin/JVM companion
 
-[Download the native Apple Silicon release and file Maven repository.](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-continuity-kotlin-0.2.0-aarch64-apple-darwin-release.zip)
+[Download the native Apple Silicon release and file Maven repository.](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-release.zip)
 
 ```sh
-curl -fLO https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-continuity-kotlin-0.2.0-aarch64-apple-darwin-release.zip
-unzip q-periapt-continuity-kotlin-0.2.0-aarch64-apple-darwin-release.zip -d continuity-kotlin
+curl -fLO https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-release.zip
+unzip q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-release.zip -d continuity-kotlin
 ```
 
-Configure `continuity-kotlin/maven` in your build and use `implementation("dev.qperiapt:q-periapt-continuity-kotlin:0.2.0")`. The matching native library is under `continuity-kotlin/native/lib/`.
+Configure `continuity-kotlin/maven` in your build and use `implementation("dev.qperiapt:q-periapt-continuity-kotlin:0.2.1")`. The matching native library is under `continuity-kotlin/native/lib/`.
 
-The `dev.qperiapt:q-periapt-continuity-kotlin:0.2.0` module calls the existing
+The `dev.qperiapt:q-periapt-continuity-kotlin:0.2.1` module calls the existing
 `qpc-owner/1` C/Rust engine. Its producer and installed Maven consumer use that
 exact coordinate. The companion keeps the `dev.qperiapt.continuity` module and
 its separate native ABI; SDK ABI 2 keeps its own package. Selected release

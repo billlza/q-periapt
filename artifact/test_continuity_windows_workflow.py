@@ -46,7 +46,7 @@ def validate_provenance(text):
         checkouts = steps(block, "checkout")
         if len(checkouts) != 1 or re.search(r"(?m)^          (?:ref|repository):", checkouts[0]):
             raise ValueError("producer and prepare must use the workflow checkout")
-    command = "sh artifact/rust-publish-contract.sh --profile sdk-020 --output target/sdk-rust-package"
+    command = "sh artifact/rust-publish-contract.sh --profile sdk-021 --output target/sdk-rust-package"
     if producer.count(command) != 1:
         raise ValueError("the current SDK cohort must actually be produced")
     uploads = [part for part in steps(producer, "upload-artifact")
@@ -109,7 +109,7 @@ def required_inputs(root):
     pending.update(path for path in tracked
                    if path.startswith("artifact/test_continuity_windows_") and path.endswith(".py"))
     selected.update({"artifact/rust-publish-contract.sh", "artifact/python-run.sh",
-                     "artifact/python-env.sh"})
+                     "artifact/python-env.sh", "artifact/windows-private-test-root.ps1"})
     # Follow real local imports, including imports inside functions, so a new
     # reader dependency cannot silently escape the triggering input boundary.
     visited = set()
@@ -162,7 +162,7 @@ class WindowsWorkflowInputsTests(unittest.TestCase):
             ('--sdk-commit "$EXPECTED_SDK_COMMIT"', "--sdk-commit " + "a" * 40),
             ("--report target/windows-sdk-input/RUST_SDK_PACKAGE.json",
              "--report target/windows-sdk-input/sdk-rust-package/RUST_SDK_PACKAGE.json"),
-            ("--profile sdk-020 --output target/sdk-rust-package", "--profile legacy"),
+            ("--profile sdk-021 --output target/sdk-rust-package", "--profile legacy"),
             ("    needs: sdk-package\n", "    needs: sdk-package\n    if: always()\n"),
             ("  sdk-package:\n", "  sdk-package:\n    continue-on-error: true\n"),
             ("          persist-credentials: false\n",

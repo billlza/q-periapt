@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prepare, observe or publish the exact source-bound 0.2.0 Rust SDK cohort.
+"""Prepare, observe or publish the exact source-bound 0.2.1 Rust SDK cohort.
 
 Package production remains in rust_sdk_profile. Uploads, persistent locking,
 intent/outcome journals and unknown-outcome recovery use crates_io_publication.
@@ -27,17 +27,17 @@ from evidence_io import FileSnapshot, parse_strict_json_bytes, read_regular_snap
 from git_provenance import run_git_text
 from publication_receipt_io import PublicationReceiptCommittedError, canonical_json_bytes
 
-RELEASE = transaction.PublicationRelease.SDK_V0_2_0
+RELEASE = transaction.PublicationRelease.SDK_V0_2_1
 RECEIPT_KIND = "qperiapt.sdk_crates_io_publication_receipt"
 RECEIPT_BOUNDARY = (
-    "Q-Periapt 0.2.0 ABI 2 Rust package publication. The selected clean source, "
+    "Q-Periapt 0.2.1 ABI 2 Rust package publication. The selected clean source, "
     "package report and exact archives remain bound throughout the transaction. "
     "Published crates form a dependency-safe prefix and require matching "
     "non-yanked checksums from both the official API and sparse index. Upload "
     "success or an unknown outcome alone is not a published observation."
 )
-RECEIPT_ROOT = sdk.ROOT / "target/qperiapt-sdk-020-publication-receipts"
-JOURNAL_ROOT = sdk.ROOT / "target/qperiapt-sdk-020-publication-journal"
+RECEIPT_ROOT = sdk.ROOT / "target/qperiapt-sdk-021-publication-receipts"
+JOURNAL_ROOT = sdk.ROOT / "target/qperiapt-sdk-021-publication-journal"
 TOPOLOGY = (
     ("q-periapt-mlkem-native-sys", ()),
     ("q-periapt-core", ()),
@@ -77,7 +77,7 @@ def digest(value: object, length: int, label: str) -> str:
 def receipt_header() -> dict[str, object]:
     return {"boundary": RECEIPT_BOUNDARY, "kind": RECEIPT_KIND, "schema_version": 1,
             "identity": {"abi_version": 2, "product_version": sdk.VERSION,
-                         "publication_key": "crates_io_v0_2_0", "registry": transaction.CRATES_IO_REGISTRY}}
+                         "publication_key": "crates_io_v0_2_1", "registry": transaction.CRATES_IO_REGISTRY}}
 
 
 def validate_receipt(value: object) -> None:

@@ -1,18 +1,19 @@
-# Q-Periapt Continuity 0.2.0
+# Q-Periapt Continuity 0.2.1
 
-[Download the 0.2.0 Rust source archive.](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-continuity-0.2.0.crate)
+Extract the source archive from the 0.2.1 distribution and point Cargo at the extracted directory.
 
 ```sh
-curl -fLO https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-continuity-0.2.0.crate
 mkdir -p packages
-tar -xzf q-periapt-continuity-0.2.0.crate -C packages
+tar -xzf q-periapt-continuity-0.2.1.crate -C packages
 ```
 
-The `q-periapt-continuity` `0.2.0` companion uses the
-[Cargo source archive channel](../../docs/continuity/SOURCE_DISTRIBUTION_0_2.md).
-Its `publish = false` setting keeps the separate engine outside the twelve-crate
-SDK registry topology. Applications can import the public API through
-`continuity = { package = "q-periapt-continuity", version = "=0.2.0", path = "packages/q-periapt-continuity-0.2.0" }`.
+```toml
+[dependencies]
+continuity = { package = "q-periapt-continuity", version = "=0.2.1", path = "packages/q-periapt-continuity-0.2.1" }
+```
+
+The companion uses nine version-matched SDK dependencies. Its full installation recipe is in the [source distribution guide](https://github.com/billlza/q-periapt/blob/v0.2.1/docs/continuity/SOURCE_DISTRIBUTION_0_2.md#install-the-021-candidate-from-its-source-archive).
+
 The existing library target and protocol/storage identifiers are retained.
 
 The [installed Rust package gate](PACKAGE_CONSUMER.md) exercises the public

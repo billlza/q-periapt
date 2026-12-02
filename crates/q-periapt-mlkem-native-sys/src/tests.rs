@@ -18,10 +18,10 @@ fn all_zero(bytes: &[u8]) -> bool {
 fn implementation_identity_is_exact() {
     assert!(matches!(
         IMPLEMENTATION_ID,
-        "mlkem-native-2.0.0/portable-c"
-            | "mlkem-native-2.0.0/aarch64-native-arith+fips202-v8a-scalar"
-            | "mlkem-native-2.0.0/aarch64-native-arith+fips202-v84a"
-            | "mlkem-native-2.0.0/x86_64-avx2+portable-dispatch"
+        "mlkem-native-2.1.0/portable-c"
+            | "mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar"
+            | "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a"
+            | "mlkem-native-2.1.0/x86_64-avx2+portable-dispatch"
     ));
     #[cfg(not(qpn_mlkem_x86_dispatch))]
     assert_eq!(active_implementation_id(), IMPLEMENTATION_ID);
@@ -29,9 +29,9 @@ fn implementation_identity_is_exact() {
     assert_eq!(
         active_implementation_id(),
         if raw::avx2_available() {
-            "mlkem-native-2.0.0/x86_64-native-arith+fips202-avx2"
+            "mlkem-native-2.1.0/x86_64-native-arith+fips202-avx2"
         } else {
-            "mlkem-native-2.0.0/portable-c"
+            "mlkem-native-2.1.0/portable-c"
         }
     );
 }

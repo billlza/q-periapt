@@ -23,7 +23,7 @@ from rust_sdk_msrv import tool_identity, validate_report
 ROOT = Path(__file__).resolve().parent.parent
 CANDIDATE = ROOT / "research/continuity-identity-candidate"
 NAME = "q-periapt-continuity"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 LIBRARY = "q_periapt_continuity_identity_candidate"
 DISTRIBUTION = "cargo-source-archive"
 CONSUMER = "q-periapt-continuity-package-consumer"
@@ -34,7 +34,17 @@ TESTS = {"service_peer_process", "owned_services_connect_restart_rekey_and_recon
 
 def source_inputs() -> dict:
     identity = sdk.source_identity()
-    files = [*CANDIDATE.rglob("*"), *(ROOT / n for n in (
+    # Preserve source-tree coverage, including changes during qualification.
+    # A standalone Cargo workspace can have a local target directory.
+    workspace_files = []
+    for folder, directories, names in os.walk(CANDIDATE):
+        base = Path(folder)
+        if base == CANDIDATE and "target" in directories:
+            directories.remove("target")
+        sdk.require(all(not (base / name).is_symlink() for name in directories),
+                    "candidate source contains a directory symlink")
+        workspace_files.extend(base / name for name in names)
+    files = [*workspace_files, *(ROOT / n for n in (
         "artifact/continuity_profiles.py", "artifact/test_continuity_profiles.py",
         "artifact/continuity_c_abi.py", "artifact/test_continuity_c_abi.py",
         "artifact/continuity_process_failure.py", "artifact/continuity_process_crash.py",
@@ -58,7 +68,7 @@ def source_inputs() -> dict:
         "artifact/continuity_android_roster_qualification.py", "artifact/continuity_android_retirement.py",
         "artifact/continuity_android_root.py", "artifact/continuity_apple_package.py", "artifact/continuity_apple_native.py",
         "artifact/continuity_apple_consumer.py", "artifact/apple_sdk_profile.py",
-        "artifact/continuity_native_package.py", "docs/continuity/NATIVE_DISTRIBUTION_0_2.md",
+        "artifact/continuity_native_package.py", "docs/continuity/NATIVE_DISTRIBUTION_0_2_1.md",
         "artifact/deterministic_archive.py"))
     files.extend((ROOT / "bindings/swift/ContinuityBinaryConsumer").rglob("*"))
     from continuity_android_jni import source_files as android_source_files

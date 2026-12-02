@@ -52,7 +52,7 @@ class ContinuityPackageIdentityTests(unittest.TestCase):
         self.assertNotIn(package.NAME, sdk.COHORT)
         for change in (
             {"name": ALIAS}, {"version": "0.0.0"}, {"publish": True},
-            {"metadata": {"qperiapt": {"distribution": "registry", "product-version": "0.2.0"}}},
+            {"metadata": {"qperiapt": {"distribution": "registry", "product-version": "0.2.1"}}},
         ):
             altered = copy.deepcopy(manifest)
             altered["package"].update(change)
@@ -116,8 +116,8 @@ class ContinuityPackageIdentityTests(unittest.TestCase):
             normalized.replace(package.LIBRARY.encode(), b"q_periapt_continuity"),
             normalized.replace(b'publish = false', b'publish = true'),
             normalized.replace(b'cargo-source-archive', b'crates-io'),
-            normalized.replace(b'q-periapt-core = { version = "=0.2.0" }',
-                               b'q-periapt-core = { version = "=0.2.0", path = "../../checkout" }'),
+            normalized.replace(b'q-periapt-core = { version = "=0.2.1" }',
+                               b'q-periapt-core = { version = "=0.2.1", path = "../../checkout" }'),
         )
         for altered in changes:
             self.assertNotEqual(altered, normalized)
@@ -146,7 +146,7 @@ class ContinuityPackageIdentityTests(unittest.TestCase):
         self.assertEqual(apple.PACKAGING_REVISION, 1)
         self.assertEqual(apple.ARCHIVE, f"{apple.NAME}-Apple-{package.VERSION}-r1.zip")
         contract = kotlin.maven_contract()
-        self.assertEqual(contract.coordinate, "dev.qperiapt:q-periapt-continuity-kotlin:0.2.0")
+        self.assertEqual(contract.coordinate, "dev.qperiapt:q-periapt-continuity-kotlin:0.2.1")
         self.assertEqual(contract.manifest_extensions, (("QPeriapt-Continuity-ABI", "qpc-owner/1"),))
         producer = (ROOT / "bindings/kotlin/ContinuityPackageConsumer/build.gradle.kts").read_text()
         consumer = (ROOT / "bindings/kotlin/ContinuityPackageConsumer/consumer/build.gradle.kts").read_text()
