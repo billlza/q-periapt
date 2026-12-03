@@ -1,0 +1,9 @@
+{
+  "design": "eef1adab738b05ad6e513449bcf4825a691cd89a67471a8780904d648e8035bf",
+  "host": "mac",
+  "pins": {
+    "020": "edccbafeb26fc87f950397258b62b8f16df1023dd1e12a1b837264953b139777",
+    "021": "0ca3db86b56152bf24be6dee95eda7000e09f8ab00418798b789fc2dd6854886",
+    "roster": "54e64fb7c1a1dbf3477d2dd9752dc9c3a3e95d812255c62ffe8f7c021b98babc"
+  }
+}

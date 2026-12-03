@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "exit": 0,
+      "original": [
+        1027757,
+        1027757
+      ],
+      "phase": "before-verification",
+      "restored": [
+        1027757,
+        1027757
+      ],
+      "restricted": [
+        0,
+        1027757
+      ]
+    },
+    {
+      "exit": 0,
+      "original": [
+        1027757,
+        1027757
+      ],
+      "phase": "after-verification",
+      "restored": [
+        1027757,
+        1027757
+      ],
+      "restricted": [
+        0,
+        1027757
+      ]
+    }
+  ],
+  "parent_before_and_after": [
+    1027757,
+    1027757
+  ]
+}

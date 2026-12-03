@@ -1,0 +1,102 @@
+{
+  "against_maintenance": {
+    "linux": {
+      "minimum_handler_reduction_fraction": 0.31291242884898496,
+      "observed_handler_ceiling_per_second": 28.516248286868237,
+      "observed_handler_ms_per_confirmation": 35.06772664973958,
+      "target_confirmed_per_second": 41.503076877227706,
+      "target_handler_ms_at_perfect_overlap": 24.09459912955729
+    },
+    "linux-repeat": {
+      "minimum_handler_reduction_fraction": 0.3129477828512066,
+      "observed_handler_ceiling_per_second": 28.586602916668152,
+      "observed_handler_ms_per_confirmation": 34.98142129427083,
+      "target_confirmed_per_second": 41.607613225236435,
+      "target_handler_ms_at_perfect_overlap": 24.03406305924479
+    },
+    "mac": {
+      "minimum_handler_reduction_fraction": 0.18005363207473946,
+      "observed_handler_ceiling_per_second": 16.891457120105553,
+      "observed_handler_ms_per_confirmation": 59.2015237578125,
+      "target_confirmed_per_second": 20.600685338538188,
+      "target_handler_ms_at_perfect_overlap": 48.542074380859376
+    }
+  },
+  "diagnostic_hamilton": {
+    "1": {
+      "effects": 48,
+      "ms_per_confirmation": 37.89751195833333,
+      "phases": {
+        "authentication": {
+          "ms_per_confirmation": 11.255260145833333,
+          "share_of_handler": 0.29699206001196077
+        },
+        "image": {
+          "ms_per_confirmation": 1.5973188125,
+          "share_of_handler": 0.04214838204302653
+        },
+        "persistence": {
+          "ms_per_confirmation": 1.8936575416666668,
+          "share_of_handler": 0.049967859202700714
+        },
+        "reply_signing": {
+          "ms_per_confirmation": 23.031544145833333,
+          "share_of_handler": 0.6077323538061157
+        }
+      },
+      "share_of_service": 0.4061595618283046
+    },
+    "4": {
+      "effects": 192,
+      "ms_per_confirmation": 35.191165416666664,
+      "phases": {
+        "authentication": {
+          "ms_per_confirmation": 9.958852692708334,
+          "share_of_handler": 0.28299297777708105
+        },
+        "image": {
+          "ms_per_confirmation": 3.5497780989583334,
+          "share_of_handler": 0.10087128564594638
+        },
+        "persistence": {
+          "ms_per_confirmation": 2.715852171875,
+          "share_of_handler": 0.07717426063385677
+        },
+        "reply_signing": {
+          "ms_per_confirmation": 18.847047942708333,
+          "share_of_handler": 0.5355619150305918
+        }
+      },
+      "share_of_service": 0.9476038381834344
+    }
+  },
+  "four_pair_dispatch": {
+    "linux": {
+      "dispatches_by_width": [
+        5384,
+        3936,
+        1144,
+        12
+      ],
+      "requests": 16736
+    },
+    "linux-repeat": {
+      "dispatches_by_width": [
+        5227,
+        4018,
+        1143,
+        11
+      ],
+      "requests": 16736
+    },
+    "mac": {
+      "dispatches_by_width": [
+        10781,
+        1782,
+        789,
+        6
+      ],
+      "requests": 16736
+    }
+  }
+}

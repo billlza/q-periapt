@@ -1,0 +1,16 @@
+{
+  "engine_patch": "854dcc6668753dcab91110c5b2539dbacd9992b7864a6c5c682b78e6b9d85a0f",
+  "fmt": "passed",
+  "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.1\nLLVM version: 22.1.8",
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+  "strict_clippy": "passed",
+  "tests": {
+    "cancellation_and_lost_signer_reconcile_at_opposite_sides_of_selection": 1,
+    "each_sync_fault_reopens_either_all_selected_heads_or_all_predecessors": 1,
+    "ineligible_duplicate_unauthorized_and_expired_members_leave_prior_state": 1,
+    "mixed_receipts_bind_each_attempt_and_reopen_both_original_advances": 1,
+    "process_kill_before_and_after_commit_recovers_the_complete_selection": 1,
+    "ready_observations_": 2
+  },
+  "tests_patch": "723224673b5f1a84c9216416a0209669c4a2280e9586c45ba53244c72c740e49"
+}

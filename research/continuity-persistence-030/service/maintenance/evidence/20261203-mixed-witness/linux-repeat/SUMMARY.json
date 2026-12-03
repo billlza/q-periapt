@@ -1,0 +1,327 @@
+{
+  "candidate_commands": {
+    "020-offered": {
+      "advance_requests": 0,
+      "changed_heads": 0,
+      "command_groups": 0,
+      "durable_selections": 0,
+      "mixed_groups": 0,
+      "selections_saved": 0
+    },
+    "020-throughput": {
+      "advance_requests": 2917,
+      "changed_heads": 2917,
+      "command_groups": 2427,
+      "durable_selections": 2427,
+      "mixed_groups": 2136,
+      "selections_saved": 490
+    },
+    "021-offered": {
+      "advance_requests": 0,
+      "changed_heads": 0,
+      "command_groups": 0,
+      "durable_selections": 0,
+      "mixed_groups": 0,
+      "selections_saved": 0
+    },
+    "021-throughput": {
+      "advance_requests": 2911,
+      "changed_heads": 2911,
+      "command_groups": 2395,
+      "durable_selections": 2395,
+      "mixed_groups": 2107,
+      "selections_saved": 516
+    },
+    "roster-offered": {
+      "advance_requests": 0,
+      "changed_heads": 0,
+      "command_groups": 0,
+      "durable_selections": 0,
+      "mixed_groups": 0,
+      "selections_saved": 0
+    },
+    "roster-throughput": {
+      "advance_requests": 2882,
+      "changed_heads": 2882,
+      "command_groups": 2375,
+      "durable_selections": 2375,
+      "mixed_groups": 2065,
+      "selections_saved": 507
+    }
+  },
+  "effects": 11520,
+  "host": "linux",
+  "rows": [
+    {
+      "candidate": 20.231212,
+      "control": 20.17963,
+      "control_name": "roster",
+      "decision": {
+        "block_ratios": [
+          1.0085855138049398,
+          1.0015464623260948,
+          1.0065605298570468,
+          1.0003708698650955,
+          1.003023989756067,
+          1.0048396935169117,
+          1.00269929856111,
+          1.0042981931259236
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "pooled_ratio": 1.0025561420105324
+      },
+      "metric": "offered_1k_epoch1_median_ms",
+      "profile": "local-C1"
+    },
+    {
+      "candidate": 86.642821,
+      "control": 88.207411,
+      "control_name": "roster",
+      "decision": {
+        "block_ratios": [
+          0.9587028567507582,
+          0.9681901109909576,
+          1.0310165756439627,
+          1.0171375604589832,
+          1.015116409773793,
+          1.027724525427159,
+          0.9313885251822958,
+          0.9841898331460115
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "pooled_ratio": 0.9822623747566971
+      },
+      "metric": "offered_1k_epoch1_median_ms",
+      "profile": "witness-C1"
+    },
+    {
+      "candidate": 175.25004580124576,
+      "control": 175.42765718864126,
+      "control_name": "roster",
+      "decision": {
+        "block_ratios": [
+          1.0210898491675406,
+          0.9991837217284948,
+          0.9910218538574438,
+          1.0271831527024318,
+          0.9931294089426392,
+          0.9759916118832391,
+          0.9967639620190467,
+          0.9887026553946002
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "one_sided_bound": 0.9887026553946002,
+        "pooled_ratio": 0.9989875519616356
+      },
+      "metric": "confirmed_per_second",
+      "profile": "local-C4"
+    },
+    {
+      "candidate": 26.986617173780488,
+      "control": 24.744191330541376,
+      "control_name": "roster",
+      "decision": {
+        "block_ratios": [
+          1.117548171823742,
+          1.080458495257789,
+          1.0871174560652013,
+          1.0850682220369865,
+          1.0773724697949154,
+          1.094619961546125,
+          1.0852218099624975,
+          1.097959724742077
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "one_sided_bound": 1.080458495257789,
+        "pooled_ratio": 1.0906243333348025
+      },
+      "metric": "confirmed_per_second",
+      "profile": "witness-C4"
+    },
+    {
+      "candidate": 20.083053,
+      "control": 29.7790295,
+      "control_name": "021",
+      "decision": {
+        "block_ratios": [
+          0.6758402358934555,
+          0.6722252787463744,
+          0.6763300682275346,
+          0.6708308995405249,
+          0.6702085894102668,
+          0.6752848678295578,
+          0.6755115394166721,
+          0.6786654278660669
+        ],
+        "blocks_meeting_target": 8,
+        "gate": true,
+        "pooled_ratio": 0.6744025355158065
+      },
+      "metric": "offered_1k_epoch1_median_ms",
+      "profile": "local-C1"
+    },
+    {
+      "candidate": 89.341285,
+      "control": 105.885332,
+      "control_name": "021",
+      "decision": {
+        "block_ratios": [
+          0.8734358049261984,
+          0.865566274728556,
+          0.8388748040440985,
+          0.7920805575884892,
+          0.8569908103099027,
+          0.8451290688615849,
+          0.8412962237053367,
+          0.8053148700506256
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "pooled_ratio": 0.8437550632603201
+      },
+      "metric": "offered_1k_epoch1_median_ms",
+      "profile": "witness-C1"
+    },
+    {
+      "candidate": 176.082308053475,
+      "control": 121.3440802564893,
+      "control_name": "021",
+      "decision": {
+        "block_ratios": [
+          1.4564641750592295,
+          1.497818296050644,
+          1.4303541813914338,
+          1.4238304579198826,
+          1.4558789570547315,
+          1.4576523602021714,
+          1.4644120455288152,
+          1.4241179029946256
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "one_sided_bound": 1.4241179029946256,
+        "pooled_ratio": 1.4510992846233912
+      },
+      "metric": "confirmed_per_second",
+      "profile": "local-C4"
+    },
+    {
+      "candidate": 27.19918703131585,
+      "control": 20.803806612618217,
+      "control_name": "021",
+      "decision": {
+        "block_ratios": [
+          1.3080206217763444,
+          1.3053977574753055,
+          1.3103009949039666,
+          1.305328475236273,
+          1.2994836403230874,
+          1.3073980173180246,
+          1.2968606798162226,
+          1.3269651952956971
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "one_sided_bound": 1.2994836403230874,
+        "pooled_ratio": 1.3074139525416766
+      },
+      "metric": "confirmed_per_second",
+      "profile": "witness-C4"
+    },
+    {
+      "candidate": 20.0411195,
+      "control": 43.4811565,
+      "control_name": "020",
+      "decision": {
+        "block_ratios": [
+          0.4562288846555804,
+          0.46131186332336777,
+          0.4577498407745263,
+          0.4609185722495628,
+          0.4643417718901086,
+          0.4586616738711964,
+          0.46059136328450556,
+          0.46444515090231897
+        ],
+        "blocks_meeting_target": 8,
+        "gate": true,
+        "pooled_ratio": 0.4609150517880085
+      },
+      "metric": "offered_1k_epoch1_median_ms",
+      "profile": "local-C1"
+    },
+    {
+      "candidate": 87.549883,
+      "control": 181.3154015,
+      "control_name": "020",
+      "decision": {
+        "block_ratios": [
+          0.4755134638657745,
+          0.44703438505395005,
+          0.47546690306306166,
+          0.4921906064923836,
+          0.4854916486432653,
+          0.4657597685887815,
+          0.5004330238198419,
+          0.5027062366312004
+        ],
+        "blocks_meeting_target": 8,
+        "gate": true,
+        "pooled_ratio": 0.48285960417984675
+      },
+      "metric": "offered_1k_epoch1_median_ms",
+      "profile": "witness-C1"
+    },
+    {
+      "candidate": 173.38805867445404,
+      "control": 84.92744272034622,
+      "control_name": "020",
+      "decision": {
+        "block_ratios": [
+          2.0769706576717932,
+          1.9844311926706226,
+          2.0076052127020816,
+          2.055976199446167,
+          2.048856416199935,
+          2.035935516189982,
+          2.0983952764122513,
+          2.0278544315693114
+        ],
+        "blocks_meeting_target": 7,
+        "gate": true,
+        "one_sided_bound": 2.0076052127020816,
+        "pooled_ratio": 2.041602256238844
+      },
+      "metric": "confirmed_per_second",
+      "profile": "local-C4"
+    },
+    {
+      "candidate": 27.247402179609395,
+      "control": 11.879245691965169,
+      "control_name": "020",
+      "decision": {
+        "block_ratios": [
+          2.281650441337344,
+          2.280790907449852,
+          2.3131165067859807,
+          2.292626745071858,
+          2.293098138983661,
+          2.2959782467389753,
+          2.291517936862898,
+          2.301139920471312
+        ],
+        "blocks_meeting_target": 8,
+        "gate": true,
+        "one_sided_bound": 2.281650441337344,
+        "pooled_ratio": 2.2936980079500224
+      },
+      "metric": "confirmed_per_second",
+      "profile": "witness-C4"
+    }
+  ],
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33"
+}

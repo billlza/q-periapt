@@ -1,0 +1,139 @@
+{
+  "diagnostic_executable": "18c6c1a845a09c66eda199aa5e43c4e3716bbdafa68ce82242eb1298a6f5df84",
+  "effects": 240,
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+  "windows": [
+    {
+      "effect_archive": "712d50168291205064c1741c43237bf8d1ce21193d7049cb64901f217a557999",
+      "effects": 24,
+      "groups": {
+        "advance_requests": 0,
+        "changed_heads": 0,
+        "command_groups": 0,
+        "durable_selections": 0,
+        "mixed_groups": 0,
+        "selections_saved": 0
+      },
+      "handler_ns": 932700832,
+      "lanes": 1,
+      "phases": {
+        "authentication": {
+          "calls": 523,
+          "ns": 270019618
+        },
+        "image": {
+          "calls": 523,
+          "ns": 38156148
+        },
+        "persistence": {
+          "calls": 131,
+          "ns": 44142631
+        },
+        "reply_signing": {
+          "calls": 523,
+          "ns": 577516502
+        }
+      },
+      "service_ns": 2267559072
+    },
+    {
+      "effect_archive": "9ff3be021cb5e911626f793b9e6f3b3c6299c1a593f0ee403950afd2359b6834",
+      "effects": 96,
+      "groups": {
+        "advance_requests": 356,
+        "changed_heads": 356,
+        "command_groups": 295,
+        "durable_selections": 295,
+        "mixed_groups": 253,
+        "selections_saved": 61
+      },
+      "handler_ns": 3416783594,
+      "lanes": 4,
+      "phases": {
+        "authentication": {
+          "calls": 1718,
+          "ns": 958054345
+        },
+        "image": {
+          "calls": 1314,
+          "ns": 341691015
+        },
+        "persistence": {
+          "calls": 463,
+          "ns": 258429779
+        },
+        "reply_signing": {
+          "calls": 1314,
+          "ns": 1847246280
+        }
+      },
+      "service_ns": 3590223548
+    },
+    {
+      "effect_archive": "c2129ef865e12a89f905122a236f1653779fbe0a4fcbef847b1006b267e0569a",
+      "effects": 96,
+      "groups": {
+        "advance_requests": 365,
+        "changed_heads": 365,
+        "command_groups": 298,
+        "durable_selections": 298,
+        "mixed_groups": 262,
+        "selections_saved": 67
+      },
+      "handler_ns": 3339920166,
+      "lanes": 4,
+      "phases": {
+        "authentication": {
+          "calls": 1711,
+          "ns": 954045372
+        },
+        "image": {
+          "calls": 1307,
+          "ns": 339866380
+        },
+        "persistence": {
+          "calls": 457,
+          "ns": 263013838
+        },
+        "reply_signing": {
+          "calls": 1307,
+          "ns": 1771386925
+        }
+      },
+      "service_ns": 3540080792
+    },
+    {
+      "effect_archive": "64e9572b75cc48bcf6f32aa54422c34429c8035a35f941bc8ad5544fa366a664",
+      "effects": 24,
+      "groups": {
+        "advance_requests": 0,
+        "changed_heads": 0,
+        "command_groups": 0,
+        "durable_selections": 0,
+        "mixed_groups": 0,
+        "selections_saved": 0
+      },
+      "handler_ns": 886379742,
+      "lanes": 1,
+      "phases": {
+        "authentication": {
+          "calls": 523,
+          "ns": 270232869
+        },
+        "image": {
+          "calls": 523,
+          "ns": 38515155
+        },
+        "persistence": {
+          "calls": 131,
+          "ns": 46752931
+        },
+        "reply_signing": {
+          "calls": 523,
+          "ns": 527997617
+        }
+      },
+      "service_ns": 2211174768
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "binaries": {
+    "concurrent_service": "3ea056f4bac64f21db0a4ea9bf6078ef0a3f11f464fd4869b04fb23bd0fdfc07",
+    "journal_lifecycle": "7feacf925245dfd02fb353699c67d7834d69a8f1b6e19a1304dcd00dadc799dc",
+    "shared_service": "c41aab042ee71fb259d0f7fb0c44d5060c2497bb7a17bfa2ffb60d6e52003efa"
+  },
+  "cargo_output_sha256": "ca548a1a660f2a62965d89ec3a34d620afdf76e9d870be1fbd7ad4adede5eb54",
+  "isolated_target": true,
+  "product_packages_rebuilt": [
+    "q-periapt-backends",
+    "q-periapt-continuity",
+    "q-periapt-core",
+    "q-periapt-host-store",
+    "q-periapt-kem",
+    "q-periapt-mlkem-native-sys",
+    "q-periapt-policy",
+    "q-periapt-rustls",
+    "q-periapt-sdk",
+    "q-periapt-sig"
+  ],
+  "revision": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33"
+}

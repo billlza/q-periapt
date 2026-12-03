@@ -1,0 +1,16 @@
+{
+  "build_script_sha256": "1a931e4f824dd3e32b0716b608df3c63d690f7402164c9c2f24a9ccee6e09180",
+  "files": {
+    "QUALIFIED.json": "792947d6ec79af72ed48f33f49fdf7a9ad0d02f6754db87833e9cd81eeb5f99c",
+    "transcripts.zip": "badae0482720c4fe79db0cbb827173e3e9562d4f37a50d2b4f86ad09e79c2b58"
+  },
+  "registration": "c73347713eec595ea4bd0f3c27ceec4a4347c0a6",
+  "slurm": [
+    "19646516",
+    "COMPLETED",
+    "0:0",
+    "00:06:47",
+    "24",
+    "cn058"
+  ]
+}

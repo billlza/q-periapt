@@ -12,7 +12,9 @@ paired gates and recovery controls. [Synchronization experiments](COALESCING.md)
 [Experiment design](PROTOCOL.md)
 · [Host, toolchain and release inputs](environment.json) · [Compiled source and executable identities](evidence/primary-source-lineage.json)
 
-The December 3 request-scoped roster experiment met both targets against published 0.2.0 in two independent Hamilton allocations. The Mac met the witnessed latency criterion, and its four-pair throughput remained below 2× in both profiles. The study includes the separate comparison with 0.2.1, all paired decisions and an offline replay. [December 3 performance and recovery evidence](maintenance/TRANSPORT_ROSTERS.md)
+The December 3 mixed-command candidate lets the Witness commit independent advances together and sign each original receipt. Four-pair Witness throughput increased 9.8% and 9.1% over the preceding candidate in two exclusive Hamilton allocations. The pooled Mac gain was 8.1%, with gains confined to the four candidate-first blocks. On Hamilton the comparison with maintenance 0.2.1 reached 1.30–1.31× witnessed throughput. Fresh reply signing occupied 53.6% of the candidate's four-pair Witness handler time in a separate diagnostic build. [Mixed-command results, recovery and replay](maintenance/MIXED_WITNESS.md)
+
+The preceding December 3 request-scoped roster experiment met both targets against published 0.2.0 in two independent Hamilton allocations. In that experiment the Mac met the witnessed latency criterion, and its four-pair throughput remained below 2× in both profiles. The study includes the separate comparison with 0.2.1, all paired decisions and an offline replay. [Request-scoped roster results](maintenance/TRANSPORT_ROSTERS.md)
 
 ## December 1 comparison before synchronization changes
 

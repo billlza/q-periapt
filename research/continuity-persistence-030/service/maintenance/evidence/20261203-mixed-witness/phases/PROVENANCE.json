@@ -1,0 +1,30 @@
+{
+  "files": {
+    "0/effects.zip": "712d50168291205064c1741c43237bf8d1ce21193d7049cb64901f217a557999",
+    "0/result.json": "0a85a0d5a606daca915f2d23da7ca0844f62f2751149aa41f88593ec2674b310",
+    "1/effects.zip": "9ff3be021cb5e911626f793b9e6f3b3c6299c1a593f0ee403950afd2359b6834",
+    "1/result.json": "f9a84d12c16d08fcfb308e22b4461f9e4fba71ae79128062aad67284ad80e2a5",
+    "2/effects.zip": "c2129ef865e12a89f905122a236f1653779fbe0a4fcbef847b1006b267e0569a",
+    "2/result.json": "b6319d9b7bd87aaf437b5ed7099a05a78c55de4501253b2f094521df5c38741f",
+    "3/effects.zip": "64e9572b75cc48bcf6f32aa54422c34429c8035a35f941bc8ad5544fa366a664",
+    "3/result.json": "a0d4535a2a2835ce867e390736af89f910468b1f669f3b52ca08856ab92f4e55",
+    "ENVIRONMENT.json": "cb7a10d5f1f7fb4c1fb5bc1f246598d71fc4874fcb694a5cb11e2a22e2e26892",
+    "EXIT_CODE": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "PHASES.json": "7a974fd2d1785c0496e897a8c25411f7dafbbf7697b96acd227cf4acd95fbd83",
+    "SOURCES.json": "f92364ec4433d79a5d049b28c40733240e3568159ea9bb71d8b072749a1f1b06",
+    "identity.json": "d1bb86f67a9a1de14d6f3f509504a3e3f73b711b0e9eec04d0112c272de27a97",
+    "transcripts.zip": "d3d91a39e96e80642da5c50c93a44dc11018508d0eb1d85906a8f5cb80625fb2"
+  },
+  "registration": "344573ee8bd6b29f13af629f6c7f0bfd6684d16a",
+  "script_sha256": "bff5c420a4d006e77aa331c53e2ad5a67d710b8e3121ccd8eeb5781cf1a35830",
+  "slurm": [
+    "19646674",
+    "COMPLETED",
+    "0:0",
+    "00:02:13",
+    "128",
+    "cn120"
+  ],
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+  "tools_sha256": "96ad9f20524b812ce532bcc340656103d919b00a09c87f589a2344ed6016a54b"
+}

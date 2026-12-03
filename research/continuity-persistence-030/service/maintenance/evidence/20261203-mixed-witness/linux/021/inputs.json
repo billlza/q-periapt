@@ -1,0 +1,111 @@
+{
+  "candidate": {
+    "binaries": {
+      "concurrent_service": "16feb5db45a4cd10fdd997772d9eff6bf7a8de515502274901dfdfb5bdda2080"
+    },
+    "lock": "db92b6c48d8934478e318fe7e92e42dceb047e8bda72d79a679fd2b2c6a5820e",
+    "mixed_witness": {
+      "design": "eef1adab738b05ad6e513449bcf4825a691cd89a67471a8780904d648e8035bf",
+      "files": {
+        "research/continuity-identity-candidate/src/anchor/store/ready_commands.rs": "89e65e9c8075140f1b47a7c2df5736b53ae2b7b25e60a3f0c6f60175a2e228db",
+        "research/continuity-identity-candidate/src/anchor/store/ready_reads.rs": "4d7883df29b26afcfc560db1fb099b48a6a09cab07bd0033415285736a102291"
+      },
+      "wire": "54e9143434f5060b06217101ed5ac3b7e110b9340180ae1cec7d390c971ddbd9"
+    },
+    "mode": "qualification",
+    "original_source": "069d07123e74a2fbad2ae9d4579145bc4ac7da4f5a13cccf22adae4b21733d0f",
+    "platform": "x86_64-linux",
+    "product_archives": {
+      "q-periapt-backends": "de0bc5f4c45a3a5638a71bb9ff6e8a522a46c0eb16184124c3778c73714de6c7",
+      "q-periapt-continuity": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb",
+      "q-periapt-core": "9b94fc3087936023d3fbf7610caa37165348fc6c33251d40e9f38e9ae31a41eb",
+      "q-periapt-host-store": "162ec6da8b12fd27e23d2822e00cd4bd5d08258fec685f3dcd75c2ea0d338282",
+      "q-periapt-kem": "f8a7b14f52f1b2feda301f3d15095a09a7e1ffc6fce874b304e2bc8cb369a010",
+      "q-periapt-mlkem-native-sys": "bcd79b3673015bf62823c7bab42cf91d3374105cfd69bbfc9738653e4e6aa8dd",
+      "q-periapt-policy": "48632fbe7ece4c3631105640632c3e926794fbbde89ae749464851cae69cacbe",
+      "q-periapt-rustls": "02e530140c365a0bb8f8ff547a0c5d676db8c6a771a06c4bfd5e8b182dd4e33b",
+      "q-periapt-sdk": "ca7391ddbf6668590c0e2fd5ee47c57348e1b71b47acbd5b929f0a3285f26d67",
+      "q-periapt-sig": "4db4d62f3521d2ceee92d7f997a83f4f361cfe1bc31f1ac048f048d0afcd3602"
+    },
+    "resolved": {
+      "q-periapt-backends": "product/crates/q-periapt-backends",
+      "q-periapt-continuity": "product/research/continuity-identity-candidate",
+      "q-periapt-core": "product/crates/q-periapt-core",
+      "q-periapt-host-store": "product/crates/q-periapt-host-store",
+      "q-periapt-kem": "product/crates/q-periapt-kem",
+      "q-periapt-mlkem-native-sys": "product/crates/q-periapt-mlkem-native-sys",
+      "q-periapt-policy": "product/crates/q-periapt-policy",
+      "q-periapt-rustls": "product/crates/q-periapt-rustls",
+      "q-periapt-sdk": "product/crates/q-periapt-sdk",
+      "q-periapt-sig": "product/crates/q-periapt-sig"
+    },
+    "roster_files": {
+      "research/continuity-identity-candidate/src/connection_transport/client.rs": "1444b4a97aee091f0eabbe89135c13f99cb22d87745c9f919c11be1d57514cd3",
+      "research/continuity-identity-candidate/src/connection_transport/server.rs": "05cad59a70778fdf42504e758261de3f53d771949d4ce4b02f63cb72bd4a239e",
+      "research/continuity-identity-candidate/src/durable.rs": "ed355f15b6109b75ef6f8f04bfe8e0fb6c63a740d13f21e5482efed036a934a1",
+      "research/continuity-identity-candidate/src/durable/anchoring.rs": "0514d491a9b07c8dd708b16e5f71f7b5c7f716425c00087e5f79dd5fcd26beed",
+      "research/continuity-identity-candidate/src/durable/cancellation.rs": "62860076cfa71f3ea3f10182dc66d94bf99ed1d40f2c6a04a00cd137c8d5436e",
+      "research/continuity-identity-candidate/src/durable/messages/closure/archive.rs": "14e1a9876bdc4b506e272114b77a2e2f1d09ace61c8d5e916895e972149d4a79",
+      "research/continuity-identity-candidate/src/durable/messages/fanout/archive.rs": "1cb8f28e546d2c97d8cb9950fe31bfac1397d4a86861e91de3af4511b456c0d7",
+      "research/continuity-identity-candidate/src/durable/messages/tests.rs": "3a83ae5f127f0e16eabb63828b9c0b0274bbe4d54948d49ffe54e004c9e50842",
+      "research/continuity-identity-candidate/src/durable/messages/tests/fanout/installation.rs": "1032afdddbbca2953eee1870f6296704968570f8f531453c2d2668cfa2e94962",
+      "research/continuity-identity-candidate/src/durable/rosters/decode_cache.rs": "fcbaba5a7a248944bc1cdf5bf9dc15ac1c8ba94670ad84fc2f0cfdfd6fc2f9e8",
+      "research/continuity-identity-candidate/src/durable/tests.rs": "d523e5fd2a18900486f04ec02815500301b8d2b67a6c060b3f95e1c3cd5dba0f",
+      "research/continuity-identity-candidate/src/durable/write_intent.rs": "2992f38f897293938a44486da2dba0e766429017014692c4d3bbef352928ad63",
+      "research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/operating/process.rs": "b3351f3e763f02a7b8ce8bfca24726312b859c6f6502d4afbd40ec8de828eaf8",
+      "research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/operating/storage.rs": "bf7b2df7806f0fcafa284b5ad1eefcc1987dba0de1f06f4db8a7603115cc4c8f"
+    },
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.1\nLLVM version: 22.1.8",
+    "signing_source": "fd66e34b38fc9ddadc4cbc2ec2d5be7e46b7e51785f6a6176261c7bf728e7df4",
+    "source_inventory": "7c10c4369044e6b32ca939fc65c5145d87abe2831bfc8b35f2e6bdf2cb5225ee",
+    "source_revision": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+    "storage": "native-local-block",
+    "treatment": "mixed-witness",
+    "variant": "candidate",
+    "wire": "54e9143434f5060b06217101ed5ac3b7e110b9340180ae1cec7d390c971ddbd9",
+    "witness_sources": {
+      "research/continuity-identity-candidate/src/anchor/store.rs": "dcd71bdcbb7020adf2537abdf81fb92f59a8684b31e528db384c2ef7ee4f34e6",
+      "research/continuity-identity-candidate/src/anchor/store/ready_commands.rs": "89e65e9c8075140f1b47a7c2df5736b53ae2b7b25e60a3f0c6f60175a2e228db",
+      "research/continuity-identity-candidate/src/anchor/store/ready_reads.rs": "4d7883df29b26afcfc560db1fb099b48a6a09cab07bd0033415285736a102291",
+      "research/continuity-identity-candidate/src/anchor/store/tests.rs": "a082651a4a7949639ecdade665095eb9dce965daa7ee9ae8eafbbff260e16709"
+    }
+  },
+  "control": {
+    "binaries": {
+      "concurrent_service": "22b884ae94c3ccde07043bc01e1ed00813c2bc41aa4567b37e7cb079e2cbd616"
+    },
+    "lock": "db92b6c48d8934478e318fe7e92e42dceb047e8bda72d79a679fd2b2c6a5820e",
+    "mode": "qualification",
+    "platform": "x86_64-linux",
+    "product_archives": {
+      "q-periapt-backends": "de0bc5f4c45a3a5638a71bb9ff6e8a522a46c0eb16184124c3778c73714de6c7",
+      "q-periapt-continuity": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb",
+      "q-periapt-core": "9b94fc3087936023d3fbf7610caa37165348fc6c33251d40e9f38e9ae31a41eb",
+      "q-periapt-host-store": "162ec6da8b12fd27e23d2822e00cd4bd5d08258fec685f3dcd75c2ea0d338282",
+      "q-periapt-kem": "f8a7b14f52f1b2feda301f3d15095a09a7e1ffc6fce874b304e2bc8cb369a010",
+      "q-periapt-mlkem-native-sys": "bcd79b3673015bf62823c7bab42cf91d3374105cfd69bbfc9738653e4e6aa8dd",
+      "q-periapt-policy": "48632fbe7ece4c3631105640632c3e926794fbbde89ae749464851cae69cacbe",
+      "q-periapt-rustls": "02e530140c365a0bb8f8ff547a0c5d676db8c6a771a06c4bfd5e8b182dd4e33b",
+      "q-periapt-sdk": "ca7391ddbf6668590c0e2fd5ee47c57348e1b71b47acbd5b929f0a3285f26d67",
+      "q-periapt-sig": "4db4d62f3521d2ceee92d7f997a83f4f361cfe1bc31f1ac048f048d0afcd3602"
+    },
+    "resolved": {
+      "q-periapt-backends": "product/crates/q-periapt-backends",
+      "q-periapt-continuity": "product/research/continuity-identity-candidate",
+      "q-periapt-core": "product/crates/q-periapt-core",
+      "q-periapt-host-store": "product/crates/q-periapt-host-store",
+      "q-periapt-kem": "product/crates/q-periapt-kem",
+      "q-periapt-mlkem-native-sys": "product/crates/q-periapt-mlkem-native-sys",
+      "q-periapt-policy": "product/crates/q-periapt-policy",
+      "q-periapt-rustls": "product/crates/q-periapt-rustls",
+      "q-periapt-sdk": "product/crates/q-periapt-sdk",
+      "q-periapt-sig": "product/crates/q-periapt-sig"
+    },
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.1\nLLVM version: 22.1.8",
+    "source_inventory": "069d07123e74a2fbad2ae9d4579145bc4ac7da4f5a13cccf22adae4b21733d0f",
+    "source_revision": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+    "storage": "native-local-block",
+    "treatment": "maintenance",
+    "variant": "control"
+  }
+}

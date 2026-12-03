@@ -1,0 +1,554 @@
+{
+  "020": {
+    "archive_sha256": "602562a0c19dd9b3a9d2cf3928c4e9ae285c6b8ddb19f24a41fd02e0ddb7d524",
+    "arms": {
+      "candidate": {
+        "actual_confirmed_per_second": 27.021060830807276,
+        "ceiling_at_observed_handler_cost_per_second": 28.42677122282054,
+        "handler_ms_per_confirmed": 35.17810700911458,
+        "handler_share_of_wall": 0.950549769405933,
+        "minimum_handler_reduction_for_twice_own_rate": 0.47398861575392737,
+        "per_block": [
+          {
+            "block": 0,
+            "confirmed": 96,
+            "handle_ns": 3364047379,
+            "read_ns": 8957263,
+            "requests": 2092,
+            "wall_ns": 3548789387,
+            "write_ns": 33907428
+          },
+          {
+            "block": 1,
+            "confirmed": 96,
+            "handle_ns": 3375682805,
+            "read_ns": 8564455,
+            "requests": 2092,
+            "wall_ns": 3535934741,
+            "write_ns": 33472140
+          },
+          {
+            "block": 2,
+            "confirmed": 96,
+            "handle_ns": 3386653359,
+            "read_ns": 8216925,
+            "requests": 2092,
+            "wall_ns": 3555897056,
+            "write_ns": 33828668
+          },
+          {
+            "block": 3,
+            "confirmed": 96,
+            "handle_ns": 3340269862,
+            "read_ns": 8725144,
+            "requests": 2092,
+            "wall_ns": 3522932997,
+            "write_ns": 32869280
+          },
+          {
+            "block": 4,
+            "confirmed": 96,
+            "handle_ns": 3424866959,
+            "read_ns": 8576756,
+            "requests": 2092,
+            "wall_ns": 3607473881,
+            "write_ns": 33284611
+          },
+          {
+            "block": 5,
+            "confirmed": 96,
+            "handle_ns": 3390653131,
+            "read_ns": 9000240,
+            "requests": 2092,
+            "wall_ns": 3570442716,
+            "write_ns": 34398742
+          },
+          {
+            "block": 6,
+            "confirmed": 96,
+            "handle_ns": 3362425107,
+            "read_ns": 8948366,
+            "requests": 2092,
+            "wall_ns": 3548183908,
+            "write_ns": 34228290
+          },
+          {
+            "block": 7,
+            "confirmed": 96,
+            "handle_ns": 3372187581,
+            "read_ns": 8776102,
+            "requests": 2092,
+            "wall_ns": 3532619510,
+            "write_ns": 33325353
+          }
+        ],
+        "pooled": {
+          "confirmed": 768,
+          "handle_ns": 27016786183,
+          "read_ns": 69765251,
+          "requests": 16736,
+          "wall_ns": 28422274196,
+          "write_ns": 269314512
+        }
+      },
+      "control": {
+        "actual_confirmed_per_second": 11.913947734093679,
+        "ceiling_at_observed_handler_cost_per_second": 12.062747014684062,
+        "handler_ms_per_confirmed": 82.8998567890625,
+        "handler_share_of_wall": 0.9876645609487416,
+        "minimum_handler_reduction_for_twice_own_rate": 0.4937552487256356,
+        "per_block": [
+          {
+            "block": 0,
+            "confirmed": 96,
+            "handle_ns": 7925769798,
+            "read_ns": 5400318,
+            "requests": 2572,
+            "wall_ns": 8018534901,
+            "write_ns": 36060031
+          },
+          {
+            "block": 1,
+            "confirmed": 96,
+            "handle_ns": 7932988420,
+            "read_ns": 6458872,
+            "requests": 2572,
+            "wall_ns": 8036207206,
+            "write_ns": 37198002
+          },
+          {
+            "block": 2,
+            "confirmed": 96,
+            "handle_ns": 7985561990,
+            "read_ns": 6216334,
+            "requests": 2572,
+            "wall_ns": 8081065876,
+            "write_ns": 38159041
+          },
+          {
+            "block": 3,
+            "confirmed": 96,
+            "handle_ns": 7967365964,
+            "read_ns": 6498017,
+            "requests": 2572,
+            "wall_ns": 8062848114,
+            "write_ns": 36759214
+          },
+          {
+            "block": 4,
+            "confirmed": 96,
+            "handle_ns": 7965024012,
+            "read_ns": 6964809,
+            "requests": 2572,
+            "wall_ns": 8068079651,
+            "write_ns": 38943367
+          },
+          {
+            "block": 5,
+            "confirmed": 96,
+            "handle_ns": 7982904867,
+            "read_ns": 6441661,
+            "requests": 2572,
+            "wall_ns": 8075509837,
+            "write_ns": 38069309
+          },
+          {
+            "block": 6,
+            "confirmed": 96,
+            "handle_ns": 7978807280,
+            "read_ns": 5997183,
+            "requests": 2572,
+            "wall_ns": 8077080844,
+            "write_ns": 37753971
+          },
+          {
+            "block": 7,
+            "confirmed": 96,
+            "handle_ns": 7928667683,
+            "read_ns": 8227110,
+            "requests": 2572,
+            "wall_ns": 8042933868,
+            "write_ns": 43073501
+          }
+        ],
+        "pooled": {
+          "confirmed": 768,
+          "handle_ns": 63667090014,
+          "read_ns": 52204304,
+          "requests": 20576,
+          "wall_ns": 64462260297,
+          "write_ns": 306016436
+        }
+      }
+    },
+    "comparison": "020"
+  },
+  "021": {
+    "archive_sha256": "f75aac39ff8321802c184c1fda5082a29c775b6938e83a36cf7f73844a315f26",
+    "arms": {
+      "candidate": {
+        "actual_confirmed_per_second": 27.04837018622586,
+        "ceiling_at_observed_handler_cost_per_second": 28.516248286868237,
+        "handler_ms_per_confirmed": 35.06772664973958,
+        "handler_share_of_wall": 0.9485248520115341,
+        "minimum_handler_reduction_for_twice_own_rate": 0.472865683023854,
+        "per_block": [
+          {
+            "block": 0,
+            "confirmed": 96,
+            "handle_ns": 3338038458,
+            "read_ns": 9240155,
+            "requests": 2092,
+            "wall_ns": 3518193315,
+            "write_ns": 34222807
+          },
+          {
+            "block": 1,
+            "confirmed": 96,
+            "handle_ns": 3376870165,
+            "read_ns": 8769210,
+            "requests": 2092,
+            "wall_ns": 3570828462,
+            "write_ns": 33466794
+          },
+          {
+            "block": 2,
+            "confirmed": 96,
+            "handle_ns": 3348370160,
+            "read_ns": 8765768,
+            "requests": 2092,
+            "wall_ns": 3520784954,
+            "write_ns": 34178837
+          },
+          {
+            "block": 3,
+            "confirmed": 96,
+            "handle_ns": 3374802910,
+            "read_ns": 8618666,
+            "requests": 2092,
+            "wall_ns": 3544068120,
+            "write_ns": 33548681
+          },
+          {
+            "block": 4,
+            "confirmed": 96,
+            "handle_ns": 3359582053,
+            "read_ns": 8906755,
+            "requests": 2092,
+            "wall_ns": 3553830667,
+            "write_ns": 34660352
+          },
+          {
+            "block": 5,
+            "confirmed": 96,
+            "handle_ns": 3344155449,
+            "read_ns": 8147979,
+            "requests": 2092,
+            "wall_ns": 3523081667,
+            "write_ns": 32396490
+          },
+          {
+            "block": 6,
+            "confirmed": 96,
+            "handle_ns": 3383304780,
+            "read_ns": 9670156,
+            "requests": 2092,
+            "wall_ns": 3571874852,
+            "write_ns": 35238030
+          },
+          {
+            "block": 7,
+            "confirmed": 96,
+            "handle_ns": 3406890092,
+            "read_ns": 9432122,
+            "requests": 2092,
+            "wall_ns": 3590915643,
+            "write_ns": 34902238
+          }
+        ],
+        "pooled": {
+          "confirmed": 768,
+          "handle_ns": 26932014067,
+          "read_ns": 71550811,
+          "requests": 16736,
+          "wall_ns": 28393577680,
+          "write_ns": 272614229
+        }
+      },
+      "control": {
+        "actual_confirmed_per_second": 20.751538438613853,
+        "ceiling_at_observed_handler_cost_per_second": 21.154352739307235,
+        "handler_ms_per_confirmed": 47.27159522786458,
+        "handler_share_of_wall": 0.980958325425627,
+        "minimum_handler_reduction_for_twice_own_rate": 0.49029435090113993,
+        "per_block": [
+          {
+            "block": 0,
+            "confirmed": 96,
+            "handle_ns": 4523003795,
+            "read_ns": 5855048,
+            "requests": 2092,
+            "wall_ns": 4609533182,
+            "write_ns": 31345994
+          },
+          {
+            "block": 1,
+            "confirmed": 96,
+            "handle_ns": 4575963684,
+            "read_ns": 5617455,
+            "requests": 2092,
+            "wall_ns": 4661760801,
+            "write_ns": 31733648
+          },
+          {
+            "block": 2,
+            "confirmed": 96,
+            "handle_ns": 4512931509,
+            "read_ns": 4977665,
+            "requests": 2092,
+            "wall_ns": 4604573315,
+            "write_ns": 29577459
+          },
+          {
+            "block": 3,
+            "confirmed": 96,
+            "handle_ns": 4514841668,
+            "read_ns": 4876803,
+            "requests": 2092,
+            "wall_ns": 4593593547,
+            "write_ns": 29206752
+          },
+          {
+            "block": 4,
+            "confirmed": 96,
+            "handle_ns": 4602047377,
+            "read_ns": 5179809,
+            "requests": 2092,
+            "wall_ns": 4702727314,
+            "write_ns": 29659514
+          },
+          {
+            "block": 5,
+            "confirmed": 96,
+            "handle_ns": 4544115296,
+            "read_ns": 5728984,
+            "requests": 2092,
+            "wall_ns": 4631881758,
+            "write_ns": 30377157
+          },
+          {
+            "block": 6,
+            "confirmed": 96,
+            "handle_ns": 4498137005,
+            "read_ns": 4963936,
+            "requests": 2092,
+            "wall_ns": 4589531071,
+            "write_ns": 30496545
+          },
+          {
+            "block": 7,
+            "confirmed": 96,
+            "handle_ns": 4533544801,
+            "read_ns": 5487433,
+            "requests": 2092,
+            "wall_ns": 4615703275,
+            "write_ns": 31494423
+          }
+        ],
+        "pooled": {
+          "confirmed": 768,
+          "handle_ns": 36304585135,
+          "read_ns": 42687133,
+          "requests": 16736,
+          "wall_ns": 37009304263,
+          "write_ns": 243891492
+        }
+      }
+    },
+    "comparison": "021"
+  },
+  "roster": {
+    "archive_sha256": "b128b58b3cacdb8e51256ab36a8c8b644f5223ed627220dc05f5c2dc2d000533",
+    "arms": {
+      "candidate": {
+        "actual_confirmed_per_second": 27.012356810536758,
+        "ceiling_at_observed_handler_cost_per_second": 28.425899964248256,
+        "handler_ms_per_confirmed": 35.179185223958335,
+        "handler_share_of_wall": 0.9502727035735249,
+        "minimum_handler_reduction_for_twice_own_rate": 0.4738352494818202,
+        "per_block": [
+          {
+            "block": 0,
+            "confirmed": 96,
+            "handle_ns": 3353916269,
+            "read_ns": 10772587,
+            "requests": 2092,
+            "wall_ns": 3544334393,
+            "write_ns": 37849567
+          },
+          {
+            "block": 1,
+            "confirmed": 96,
+            "handle_ns": 3341679559,
+            "read_ns": 10205886,
+            "requests": 2092,
+            "wall_ns": 3505547261,
+            "write_ns": 33904369
+          },
+          {
+            "block": 2,
+            "confirmed": 96,
+            "handle_ns": 3411976934,
+            "read_ns": 9200868,
+            "requests": 2092,
+            "wall_ns": 3577797380,
+            "write_ns": 35378234
+          },
+          {
+            "block": 3,
+            "confirmed": 96,
+            "handle_ns": 3374418196,
+            "read_ns": 9371061,
+            "requests": 2092,
+            "wall_ns": 3556562889,
+            "write_ns": 35557916
+          },
+          {
+            "block": 4,
+            "confirmed": 96,
+            "handle_ns": 3420961598,
+            "read_ns": 10515181,
+            "requests": 2092,
+            "wall_ns": 3607155411,
+            "write_ns": 36995557
+          },
+          {
+            "block": 5,
+            "confirmed": 96,
+            "handle_ns": 3346024103,
+            "read_ns": 9458181,
+            "requests": 2092,
+            "wall_ns": 3515456013,
+            "write_ns": 35918002
+          },
+          {
+            "block": 6,
+            "confirmed": 96,
+            "handle_ns": 3388480613,
+            "read_ns": 9378477,
+            "requests": 2092,
+            "wall_ns": 3574959007,
+            "write_ns": 35643794
+          },
+          {
+            "block": 7,
+            "confirmed": 96,
+            "handle_ns": 3380156980,
+            "read_ns": 9102708,
+            "requests": 2092,
+            "wall_ns": 3549620171,
+            "write_ns": 34429876
+          }
+        ],
+        "pooled": {
+          "confirmed": 768,
+          "handle_ns": 27017614252,
+          "read_ns": 78004949,
+          "requests": 16736,
+          "wall_ns": 28431432525,
+          "write_ns": 285677315
+        }
+      },
+      "control": {
+        "actual_confirmed_per_second": 24.610113076315027,
+        "ceiling_at_observed_handler_cost_per_second": 25.67081003895926,
+        "handler_ms_per_confirmed": 38.9547504921875,
+        "handler_share_of_wall": 0.9586808144723729,
+        "minimum_handler_reduction_for_twice_own_rate": 0.4784499778738308,
+        "per_block": [
+          {
+            "block": 0,
+            "confirmed": 96,
+            "handle_ns": 3750542412,
+            "read_ns": 7791893,
+            "requests": 2092,
+            "wall_ns": 3895505485,
+            "write_ns": 36520331
+          },
+          {
+            "block": 1,
+            "confirmed": 96,
+            "handle_ns": 3716051543,
+            "read_ns": 8395214,
+            "requests": 2092,
+            "wall_ns": 3880371736,
+            "write_ns": 36929583
+          },
+          {
+            "block": 2,
+            "confirmed": 96,
+            "handle_ns": 3748118508,
+            "read_ns": 7576362,
+            "requests": 2092,
+            "wall_ns": 3902643319,
+            "write_ns": 36193644
+          },
+          {
+            "block": 3,
+            "confirmed": 96,
+            "handle_ns": 3770564626,
+            "read_ns": 9096712,
+            "requests": 2092,
+            "wall_ns": 3930549578,
+            "write_ns": 40070988
+          },
+          {
+            "block": 4,
+            "confirmed": 96,
+            "handle_ns": 3725036493,
+            "read_ns": 7574791,
+            "requests": 2092,
+            "wall_ns": 3896158562,
+            "write_ns": 34711178
+          },
+          {
+            "block": 5,
+            "confirmed": 96,
+            "handle_ns": 3709458327,
+            "read_ns": 8142230,
+            "requests": 2092,
+            "wall_ns": 3881298841,
+            "write_ns": 35431384
+          },
+          {
+            "block": 6,
+            "confirmed": 96,
+            "handle_ns": 3771457476,
+            "read_ns": 8076875,
+            "requests": 2092,
+            "wall_ns": 3933014247,
+            "write_ns": 36285489
+          },
+          {
+            "block": 7,
+            "confirmed": 96,
+            "handle_ns": 3726018993,
+            "read_ns": 8452339,
+            "requests": 2092,
+            "wall_ns": 3887141339,
+            "write_ns": 37200304
+          }
+        ],
+        "pooled": {
+          "confirmed": 768,
+          "handle_ns": 29917248378,
+          "read_ns": 65106416,
+          "requests": 16736,
+          "wall_ns": 31206683107,
+          "write_ns": 293342901
+        }
+      }
+    },
+    "comparison": "roster"
+  }
+}

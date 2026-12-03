@@ -1,0 +1,28 @@
+{
+  "checksums": "4e9be6431b78c99ecbe5cd7d58660f2e342cedce076eed83f202242c80613603",
+  "files": {
+    "COMPILER": "778fbc643a806f0dd123c056e66201d7e8a56a61928ec0a33171be8d6c2d5a37",
+    "EXIT_CODE": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "KERNEL_LIMIT.json": "c81ad9ffb4d16e79717c5d3122fb3638a7512f092a3fd6997ff029170b01738d",
+    "SOURCE": "e3d9070142d40a2c238bdbed4bc02bc8d50d94f19ce086d57addcf9e1479809b",
+    "transcripts.zip": "5b41595b80f1973331ac406cd5897291f6e2083ea1523825118b8b7fa84ddcc5"
+  },
+  "initial_attempt": "19646533",
+  "initial_failure": "Cargo named the library target kinds rlib and cdylib. The initial coordinator selected lib, before starting either process.",
+  "initial_log_sha256": "d0d0d8c633e633a7ba9fb397350e3d079c750a38df52e6eb8a232a60224cbed3",
+  "registration": "7dae92c3d8cc286f51733f545af15a00378415eb",
+  "slurm": [
+    "19646687",
+    "COMPLETED",
+    "0:0",
+    "00:07:19",
+    "24",
+    "cn031"
+  ],
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+  "source_files": {
+    "limit.sbatch": "44be17b12e7936a81ad09cdfb09d18c3d3dcd49ca2288b8edf1410ecd2859e5b",
+    "mixed_witness_worker_limit.py": "5c075316bc2a5de9153fe4971390f4b5c7ffffd16be26ae186b283fb051e0b27",
+    "mixed_witness_worker_limit.rs": "e4d7172440b641f28c56a2e8eb5cf98d6875c17ac5c916d543292efd0af3655c"
+  }
+}
