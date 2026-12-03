@@ -208,11 +208,17 @@ def measure(host, work, out):
     write(out / "COMPLETED.json", {"effects": total, "pins": pins, "host": host, "job": observed.get("job")})
 
 
-def review(out):
+def review(out, *, frozen=False):
     registered = read(out / "PREMEASUREMENT.json")
     host, pins = registered["host"], registered["pins"]
     require(host in ("linux","mac") and set(pins) == set(LABELS) and registered["design"] == mixed_inputs()["design"],
             "different study design")
+    if frozen:
+        cohort = read(HERE / "mixed-witness-cohorts.json")
+        require(pins == cohort[host + "_inputs"] and registered["design"] == cohort["design"]
+                and SPEC["source"] == cohort["source"], "different frozen cohort")
+        if host == "linux":
+            require(digest(out / "SOURCES.json") == cohort["linux_selected_sources"], "different frozen build")
     complete = read(out / "COMPLETED.json")
     require(complete["pins"] == pins and complete["host"] == host and complete["job"] == read(out / "ENVIRONMENT.json").get("job"),
             "mismatched completion")
@@ -221,6 +227,9 @@ def review(out):
         pair = out / label
         require(digest(pair / "inputs.json") == pins[label], "different measurement inputs")
         identities = read(pair / "inputs.json")
+        if frozen:
+            require({k:v["binaries"]["concurrent_service"] for k,v in identities.items()} == cohort[host + "_executables"][label],
+                    "different frozen service executable")
         require(identities["control"] == dict(reference(host,label),variant="control"), "different frozen control")
         candidate = identities["candidate"]
         verify_candidate(host, candidate)
@@ -253,6 +262,8 @@ if __name__ == "__main__":
         cmd = commands.add_parser(name)
         for field in fields:
             cmd.add_argument(field,type=Path)
+        if name == "review":
+            cmd.add_argument("--frozen",action="store_true",help="verify the preregistered native executable hashes")
     args = parser.parse_args()
     out = args.out.resolve()
     if args.action == "prepare":
@@ -263,4 +274,4 @@ if __name__ == "__main__":
     elif args.action == "measure":
         measure(read(out / "PREMEASUREMENT.json")["host"],args.work.resolve(),out)
     else:
-        print(json.dumps(review(out),indent=2,sort_keys=True))
+        print(json.dumps(review(out,frozen=args.frozen),indent=2,sort_keys=True))

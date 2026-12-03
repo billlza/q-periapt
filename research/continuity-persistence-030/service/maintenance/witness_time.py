@@ -24,6 +24,12 @@ def timings(root, pair, *, roster_linux=False):
         verified = COMPARE["verify"](SimpleNamespace(inputs=inputs, pin=pin, archive=path))
     if verified != COMPARE["load"](path.with_suffix(".json")):
         raise ValueError("the archive differs from its original independent readback")
+    return handler_times(path, pair, verified)
+
+
+def handler_times(path, pair, verified):
+    if verified["archive_sha256"] != COMPARE["digest"](path) or verified["workload"] != "throughput":
+        raise ValueError("the handler needs its verified four-pair capture")
     results = {}
     with zipfile.ZipFile(path) as archive:
         schedule = COMPARE["READ"]["read_json"](

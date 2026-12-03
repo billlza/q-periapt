@@ -1,0 +1,45 @@
+{
+  "design": "eef1adab738b05ad6e513449bcf4825a691cd89a67471a8780904d648e8035bf",
+  "linux_executables": {
+    "020": {
+      "candidate": "16feb5db45a4cd10fdd997772d9eff6bf7a8de515502274901dfdfb5bdda2080",
+      "control": "ba155dacbacecded7f318306a22f44cc0b80a7e994d92dea437d02d07521d657"
+    },
+    "021": {
+      "candidate": "16feb5db45a4cd10fdd997772d9eff6bf7a8de515502274901dfdfb5bdda2080",
+      "control": "22b884ae94c3ccde07043bc01e1ed00813c2bc41aa4567b37e7cb079e2cbd616"
+    },
+    "roster": {
+      "candidate": "16feb5db45a4cd10fdd997772d9eff6bf7a8de515502274901dfdfb5bdda2080",
+      "control": "09321dbd5ea922e9961bc8164e3f04559633f79e6906e7adf038bcbc13a22e8a"
+    }
+  },
+  "linux_inputs": {
+    "020": "c0a0c587e6d9dee4d797060a1178cb510f439eb2a308caffe6f4f0096f9c9905",
+    "021": "ac62d591f7962bb552a466b39d4114a74940d90d182c87bef732a84637d0b074",
+    "roster": "ec0b6f12d2be22cda3dc582808724fed4c0f849ac670b69f1ebda5b240726958"
+  },
+  "linux_original_job": "19646523",
+  "linux_selected_sources": "7c10c4369044e6b32ca939fc65c5145d87abe2831bfc8b35f2e6bdf2cb5225ee",
+  "mac_executables": {
+    "020": {
+      "candidate": "3ea056f4bac64f21db0a4ea9bf6078ef0a3f11f464fd4869b04fb23bd0fdfc07",
+      "control": "f2af35fee720c3c698ef3fce146fc2ab0e11ca29aec4768f0030a16ef46e2fcf"
+    },
+    "021": {
+      "candidate": "3ea056f4bac64f21db0a4ea9bf6078ef0a3f11f464fd4869b04fb23bd0fdfc07",
+      "control": "aa2158bad4e6c604fb4bfd5a2fb527cf3e47d3af6eceb3f3a90d3204ecb0d9f6"
+    },
+    "roster": {
+      "candidate": "3ea056f4bac64f21db0a4ea9bf6078ef0a3f11f464fd4869b04fb23bd0fdfc07",
+      "control": "cbcbc989eeca32a59da62a72a28fff666e1863ab18b4316da71f6a2fc24da23c"
+    }
+  },
+  "mac_inputs": {
+    "020": "edccbafeb26fc87f950397258b62b8f16df1023dd1e12a1b837264953b139777",
+    "021": "0ca3db86b56152bf24be6dee95eda7000e09f8ab00418798b789fc2dd6854886",
+    "roster": "54e64fb7c1a1dbf3477d2dd9752dc9c3a3e95d812255c62ffe8f7c021b98babc"
+  },
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+  "study": "c73347713eec595ea4bd0f3c27ceec4a4347c0a6"
+}
