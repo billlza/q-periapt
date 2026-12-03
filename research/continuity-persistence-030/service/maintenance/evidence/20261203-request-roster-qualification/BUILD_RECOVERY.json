@@ -1,0 +1,37 @@
+{
+  "corrected_hamilton_stage_sha256": "a85d2d6bbe45249edb4f00845b14ab6edf75cf469a7594cf9acd1e57321d823f",
+  "corrected_study": "6f5d20757b847e3c74fdfd995af20220a3c0be24",
+  "failed_build": "19645192",
+  "failed_build_log_sha256": "c476eae9f7d17bd3a38bd2a50769207bb9f61d96dc55cbf233a7d14144bd0b9c",
+  "failure": "FileNotFoundError reading work/arms/SOURCES.json while identifying the first experimental binary.",
+  "independent_mac_stage_sha256": "a85d2d6bbe45249edb4f00845b14ab6edf75cf469a7594cf9acd1e57321d823f",
+  "jobs": [
+    [
+      "19645192",
+      "FAILED",
+      "1:0",
+      "00:01:56",
+      "128",
+      "cn120"
+    ],
+    [
+      "19645193",
+      "CANCELLED",
+      "0:0",
+      "00:00:00",
+      "0",
+      "None assigned"
+    ],
+    [
+      "19645222",
+      "COMPLETED",
+      "0:0",
+      "00:03:50",
+      "128",
+      "cn120"
+    ]
+  ],
+  "observations_in_failed_build": 0,
+  "original_study": "4f228c43bfdde3694c196f0298c6a9d6eaa3ddd6",
+  "unstarted_measurement": "19645193"
+}

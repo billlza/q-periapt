@@ -1,0 +1,33 @@
+{
+  "accepted_cases": 10,
+  "checks": [
+    "cargo fmt --check",
+    "cargo clippy --locked --offline --release --features connection-tls,control-tls --tests -- -Dwarnings"
+  ],
+  "compiled_tests_file_sha256": "9b2d19fda27e53c2c3177b2ffe8ae3695f1a0fed2a84a3aedd94e766f091017c",
+  "compiler": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: aarch64-apple-darwin\nrelease: 1.98.1\nLLVM version: 22.1.8",
+  "experiment_registration": "ccf046c783444c0302116a333d8b33aa5cdefa8e",
+  "features": [
+    "connection-tls",
+    "control-tls"
+  ],
+  "patches": {
+    "concurrent-signature-components.patch": "6decfb8b5f44236bc4ec2b4581c266ed2981d9a0411f5a60c6d0c0c4c2873299",
+    "prepared-public-point.patch": "4f616d77e9fb83aee1077e4806374a22c14027e9b81c5c93013b187fbf1d8340",
+    "ready-observations.patch": "cba69d48129c4f31c0599de6e15672e71f7885c51609f9fd1b9732c72527aeaf",
+    "transport-roster-reuse.patch": "ac9a2c2e8e07cc308a508529472d95d8713f94d0e33649baca7fbd0175d7f63c"
+  },
+  "profile": "release",
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+  "strict_clippy_stderr_sha256": "7453d172f355ebc9101627478755e1df6eaa48e9ed4596ad680ca410eff1008f",
+  "test_executable_sha256": "ac000b437cf6c65f58a021b944b5cc17cbf541937982f15b3847a28a309427ac",
+  "test_executions": {
+    "actual_process_kills_recover_original_independent_roster_at_four_cross_store_boundaries": 1,
+    "actual_sealed_journal_target_is_the_exact_joint_witness_commit_after_a_lost_reply": 1,
+    "cache": 6,
+    "every_sync_cut_reconciles_exact_reserved_responder_computations": 1,
+    "revocation": 1
+  },
+  "test_output_sha256": "da70f696ef00025468695d25e07fba65de5dd4b02a1c76b0bb770bf99635eac5",
+  "test_source_sha256": "5f9ba1a77c1a9727c9170c812d9321848d780c62562b61b7bae60e88b31b5e31"
+}

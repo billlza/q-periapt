@@ -1,0 +1,24 @@
+{
+  "architecture": "arm64",
+  "compiler": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: aarch64-apple-darwin\nrelease: 1.98.1\nLLVM version: 22.1.8",
+  "cpu_count": 16,
+  "host_model": "Mac16,5",
+  "initial": {
+    "available_bytes": 246822531072,
+    "load": [
+      10.69775390625,
+      12.18115234375,
+      9.9775390625
+    ],
+    "power": "Now drawing from 'AC Power'",
+    "utc": "2026-12-03T00:47:01.106252+00:00"
+  },
+  "kernel": "25.6.0",
+  "macOS": "26.7.3",
+  "pins": {
+    "020-rosters": "88303792ba67b7fee971dd149ec116e32ba471e0ef8a44275ddc028816149f98",
+    "021-rosters": "bb239dbad73a9e650d6a3cf5b6aef1034ef63901909a032310a732c5b0f40b9c"
+  },
+  "registration": "2d7bf315fc75f5b093e775865d635c469954a2c7",
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33"
+}
