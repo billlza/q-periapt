@@ -10,11 +10,18 @@ from types import SimpleNamespace
 COMPARE = runpy.run_path(str(Path(__file__).with_name("compare.py")))
 
 
-def timings(root, pair):
-    inputs = root / pair / "inputs.json"
-    pin = COMPARE["load"](root / "registered-inputs.json")[pair]
-    path = root / (pair + "-throughput.zip")
-    verified = COMPARE["verify"](SimpleNamespace(inputs=inputs, pin=pin, archive=path))
+def timings(root, pair, *, roster_linux=False):
+    if roster_linux:
+        import request_roster_service as rosters
+
+        pin = rosters.read(rosters.HERE / "request-roster-replication.json")["premeasurement"][pair]
+        path = root / pair / "throughput.zip"
+        verified = rosters.verify_window(path.parent, pair, "throughput", pin)
+    else:
+        inputs = root / pair / "inputs.json"
+        pin = COMPARE["load"](root / "registered-inputs.json")[pair]
+        path = root / (pair + "-throughput.zip")
+        verified = COMPARE["verify"](SimpleNamespace(inputs=inputs, pin=pin, archive=path))
     if verified != COMPARE["load"](path.with_suffix(".json")):
         raise ValueError("the archive differs from its original independent readback")
     results = {}
@@ -64,8 +71,7 @@ def timings(root, pair):
                     "requests",
                 )
             }
-            # A single worker handles one authenticated request at a time. Even
-            # perfect overlap elsewhere cannot remove time spent in this worker.
+            # The dispatcher charges elapsed handler time once per request or group.
             handler = counts["handle_ns"]
             wall = counts["wall_ns"]
             results[arm] = {
@@ -92,5 +98,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("bundle_root", type=Path)
     parser.add_argument("pair")
+    parser.add_argument("--roster-linux", action="store_true", help="read the frozen Hamilton roster comparison")
     args = parser.parse_args()
-    print(json.dumps(timings(args.bundle_root, args.pair), sort_keys=True, indent=2))
+    print(json.dumps(timings(args.bundle_root, args.pair, roster_linux=args.roster_linux), sort_keys=True, indent=2))

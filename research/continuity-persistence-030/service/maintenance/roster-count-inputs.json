@@ -1,0 +1,9 @@
+{
+  "blocks": 1,
+  "diagnostic_sha256": "b63c4b935eb8f8d5c1c1320e7b9d611f146cf6ddb52f1ef3a2645af2ff52d060",
+  "expected_effects": 384,
+  "instrumented_inventory_sha256": "a9f47f29b745039127fbe693c29033f90b16bf58b0e666ac40ad9d51a1412252",
+  "lanes": 4,
+  "original_selection_sha256": "a85d2d6bbe45249edb4f00845b14ab6edf75cf469a7594cf9acd1e57321d823f",
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33"
+}
