@@ -19,7 +19,9 @@ def wait_marker(child, marker):
 def run(out):
     artifacts = (json.loads(line) for line in (out / "compiler.jsonl").read_bytes().splitlines())
     exe, = [record["executable"] for record in artifacts if record.get("reason") == "compiler-artifact"
-            and record.get("executable") and record["profile"]["test"] and "lib" in record["target"]["kind"]]
+            and record.get("executable") and record["profile"]["test"]
+            and record["target"]["name"] == "q_periapt_continuity_identity_candidate"
+            and set(record["target"]["kind"]) == {"rlib", "cdylib"}]
     test = "anchor::store::tests::mixed_commands::worker_limit::kernel_refusal_preserves_original_mixed_commands_and_receipts"
     parent = resource.getrlimit(resource.RLIMIT_NPROC)
     results = []
