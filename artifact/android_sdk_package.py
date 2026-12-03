@@ -26,14 +26,14 @@ from evidence_io import fresh_output_directory, load_json_object_snapshot, read_
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME = "q-periapt-android"
-VERSION = "0.2.0"
+VERSION = "0.2.1"
 COORDINATE = f"dev.qperiapt:{NAME}:{VERSION}"
 MAVEN_PATH = Path("dev/qperiapt") / NAME / VERSION
 PREFIX = f"{NAME}-{VERSION}"
 CONTENTS = "PACKAGE_CONTENTS.json"
 FIXTURES = ("signed-policy-vectors.json", "sdk-policy-revocation-vectors.json", "sdk-policy-update-vectors.json")
 SMOKE = ROOT / "bindings/android/smoke"
-PROFILE = "sdk-020"
+PROFILE = "sdk-021"
 
 
 def require(value: bool, message: str) -> None:

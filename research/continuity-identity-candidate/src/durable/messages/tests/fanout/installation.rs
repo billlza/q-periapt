@@ -191,7 +191,7 @@ impl Managed {
         assert_eq!(image.protection, Protection::Local);
         *journal = DeviceJournal {
             active: Some(Active {
-                db,
+                db: db.into(),
                 key,
                 owner,
                 id: image.id,

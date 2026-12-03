@@ -28,6 +28,16 @@ def configure(root: Path, suite: str = "noble", architecture: str = "amd64"):
 
 
 class AptSourceConfigurationTests(unittest.TestCase):
+    def test_invalid_acquisition_options_fail_before_using_apt(self):
+        for arguments in (["-t", "0"], ["-t", "901"], ["-t", "15m"], ["-x"]):
+            with self.subTest(arguments=arguments):
+                result = subprocess.run(
+                    ["bash", str(SCRIPT), *arguments, "binutils-mingw-w64-x86-64"],
+                    capture_output=True, text=True, check=False, timeout=5,
+                )
+                self.assertEqual(result.returncode, 2)
+                self.assertNotIn("sudo", result.stderr)
+
     def test_all_supported_targets_keep_archive_trust_and_architecture_selection(self):
         for suite, arch in (("jammy", "amd64"), ("noble", "amd64"),
                             ("resolute", "amd64"), ("resolute", "amd64v3"),

@@ -155,10 +155,14 @@ fn native_c_owners_and_openssl_witness_reconcile_revoked_cleanup() -> Result<()>
         false,
     )?;
     let address = witness.address;
+    let recording = Arc::clone(&witness.captured);
+    let admitted =
+        || -> Result<usize> { Ok(recording.lock().map_err(|_| "OpenSSL capture lock")?.len()) };
     assert_eq!(
         run_tls(left, "openssl-kind", "recover-kind", &[], address, 0)?,
         "operational-owner-not-recovery\n"
     );
+    let preflight_end = admitted()?;
     let (receiver, peer) = serve_tls(right, "openssl-bootstrap-server", "bootstrap", address)?;
     let initiation = p::InitiationId::generate()?;
     let session = id(run_tls(
@@ -172,6 +176,7 @@ fn native_c_owners_and_openssl_witness_reconcile_revoked_cleanup() -> Result<()>
     assert!(
         finish(receiver, 0)?.contains(&format!("served:1:0:0:0\n{session}\n{}\n", "0".repeat(64)))
     );
+    let bootstrap_end = admitted()?;
     let message = id(run_tls(
         right,
         "openssl-next",
@@ -180,6 +185,7 @@ fn native_c_owners_and_openssl_witness_reconcile_revoked_cleanup() -> Result<()>
         address,
         0,
     )?)?;
+    let next_end = admitted()?;
     let (receiver, peer) = serve_tls(left, "openssl-message-server", "message", address)?;
     assert_eq!(
         run_tls(
@@ -193,6 +199,7 @@ fn native_c_owners_and_openssl_witness_reconcile_revoked_cleanup() -> Result<()>
         "consumed\n"
     );
     assert!(finish(receiver, 0)?.contains(&format!("served:2:0:1:1\n{session}\n{message}\n")));
+    let delivery_end = admitted()?;
     let mut expected = bytes(&session)?.to_vec();
     expected.extend_from_slice(&bytes(&message)?);
     expected.extend_from_slice(b"persisted before process exit");
@@ -259,6 +266,22 @@ fn native_c_owners_and_openssl_witness_reconcile_revoked_cleanup() -> Result<()>
     );
     let exchanges = witness.finish()?;
     assert!(exchanges > 0);
+    {
+        let records = recording.lock().map_err(|_| "OpenSSL capture lock")?;
+        super::tls::retain_owner_exchanges(
+            root,
+            [
+                preflight_end,
+                bootstrap_end,
+                next_end,
+                delivery_end,
+                exchanges,
+            ],
+            records
+                .iter()
+                .map(|r| (r.request.as_slice(), r.reply.as_slice())),
+        )?;
+    }
     fixture::store(root,"c-witness-openssl-public-result.json",format!(
         "{{\"completed\":true,\"witness_exchanges\":{exchanges},\"session\":\"{session}\",\"message\":\"{message}\",\"independent_tls_implementation\":true,\"independent_witness_engine\":false,\"release_claim_eligible\":false}}\n").as_bytes())?;
     Ok(())

@@ -1,10 +1,10 @@
 # Continuity reference account application
 
-[Download the Linux x86_64 service binaries.](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-continuity-services-0.2.0-x86_64-unknown-linux-gnu.tar.gz)
+[Download the Linux x86_64 service binaries.](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-continuity-services-0.2.1-x86_64-unknown-linux-gnu.tar.gz)
 
 ```sh
-curl -fLO https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-continuity-services-0.2.0-x86_64-unknown-linux-gnu.tar.gz
-tar -xzf q-periapt-continuity-services-0.2.0-x86_64-unknown-linux-gnu.tar.gz
+curl -fLO https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-continuity-services-0.2.1-x86_64-unknown-linux-gnu.tar.gz
+tar -xzf q-periapt-continuity-services-0.2.1-x86_64-unknown-linux-gnu.tar.gz
 ```
 
 The archive provides the prekey directory, witness, native device, SDK policy authority and policy publisher under `bin/`. The account application in this workspace is a source example.

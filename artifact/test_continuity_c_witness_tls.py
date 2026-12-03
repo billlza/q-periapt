@@ -8,15 +8,19 @@ import unittest
 import continuity_c_witness_tls as tls
 
 
-def fixture(root: Path) -> tuple[bytes, dict]:
+def fixture(root: Path, *, released: bool = False) -> tuple[bytes, dict]:
     """Synthetic format fixture, never evidence of a real TLS or signed-state run."""
     session, message = "11" * 32, "22" * 32
     report = {"schema_version": 2, "language": "C", "completed": True, "carrier": "q-periapt-anchor/1",
-              "session": session, "message": message, "witness_exchanges": 146,
+              "session": session, "message": message, "witness_exchanges": 146 if released else 141,
               "rejected_connections": 2, "sdk_revoked_cleanup": True, "release_claim_eligible": False}
     for role in ("initiator", "responder"):
         (root / role).mkdir()
     (root / "c-witness-tls-public-result.json").write_text(json.dumps(report))
+    if not released:
+        (root / "owner-witness-phases").write_bytes(b"preflight 3\nbootstrap 67\nnext 72\ndelivery 96\ncleanup 141\n")
+        operations = b"".join(b"\1\1" * q + b"\2\2" * a for q, a in ((3, 0), (48, 16), (5, 0), (19, 5), (43, 2)))
+        (root / "owner-witness-operations").write_bytes(operations)
     (root / "initiator" / ("application-" + message)).write_bytes(
         bytes.fromhex(session + message) + b"persisted before process exit")
     (root / "responder/c-loss-report").write_text(
@@ -50,6 +54,36 @@ def fixture(root: Path) -> tuple[bytes, dict]:
 
 
 class TlsWitnessEvidenceTests(unittest.TestCase):
+    def test_release_workload_is_explicit_and_current_readbacks_are_mandatory(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            stdout, _ = fixture(root, released=True)
+            with self.assertRaisesRegex(ValueError, "exchange census differs"):
+                tls.verify_execution(stdout, root)
+            tls.export_public(stdout, root, root / "archive", package_version="0.2.0")
+            self.assertEqual(tls.verify_execution(stdout, root / "archive", package_version="0.2.0")["witness_exchanges"], 146)
+            with self.assertRaisesRegex(ValueError, "unqualified"):
+                tls.verify_execution(stdout, root, package_version="0.2.2")
+
+    def test_same_total_cannot_hide_a_moved_advance_or_wrong_reply(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            stdout, _ = fixture(root)
+            tags = root / "owner-witness-operations"
+            original = tags.read_bytes()
+            a, b = 2 * 66, 2 * 72
+            changed = bytearray(original)
+            changed[a:a+2], changed[b:b+2] = changed[b:b+2], changed[a:a+2]
+            for bad in (changed, original[:a+1] + b"\1" + original[a+2:], original[:-2]):
+                tags.write_bytes(bad)
+                with self.subTest(edited=bytes(bad)[a:a+2]), self.assertRaisesRegex(ValueError, "Witness"):
+                    tls.verify_execution(stdout, root)
+            tags.write_bytes(original)
+            phases = root / "owner-witness-phases"
+            phases.write_bytes(phases.read_bytes().replace(b"delivery 96", b"delivery 95"))
+            with self.assertRaisesRegex(ValueError, "phase boundaries differ"):
+                tls.verify_execution(stdout, root)
+
     def test_actual_language_is_required_and_cannot_be_relabelled(self):
         for language in ("Swift", "Kotlin"):
             with self.subTest(language=language), tempfile.TemporaryDirectory() as folder:
@@ -99,14 +133,12 @@ class TlsWitnessEvidenceTests(unittest.TestCase):
                 report["language"] = language
                 target = root / "c-witness-tls-public-result.json"
                 target.write_text(json.dumps(report))
-                self.assertEqual(tls.verify_execution(stdout, root, language=language)["witness_exchanges"], 146)
-                # The old QPCNET01 count, a missing READY query and an extra
-                # exchange must not satisfy the current exact workload.
-                for count in (142, 145, 147):
+                self.assertEqual(tls.verify_execution(stdout, root, language=language)["witness_exchanges"], 141)
+                for count in (140, 142, 145, 146, 147):
                     changed = dict(report, witness_exchanges=count)
                     target.write_text(json.dumps(changed))
                     with self.subTest(count=count), self.assertRaisesRegex(
-                            ValueError, r"census differs: expected=.*146.*observed=.*" + str(count)):
+                            ValueError, r"census differs: expected=.*141.*observed=.*" + str(count)):
                         tls.verify_execution(stdout, root, language=language)
                 target.write_text(json.dumps(report))
                 # A correct aggregate cannot excuse a result moved to the wrong
@@ -138,7 +170,7 @@ class TlsWitnessEvidenceTests(unittest.TestCase):
             stdout, _ = fixture(root)
             (root / "responder/witness-tls-key").write_bytes(b"private fixture bytes")
             exported = tls.export_public(stdout, root, root / "export")
-            self.assertEqual(len(exported), 34)
+            self.assertEqual(len(exported), 36)
             self.assertFalse((root / "export/responder/witness-tls-key").exists())
             result = tls.verify_execution(stdout, root / "export")
             self.assertFalse(result["release_claim_eligible"])
