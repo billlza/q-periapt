@@ -1,0 +1,57 @@
+{
+  "build_registration": "6f5d20757b847e3c74fdfd995af20220a3c0be24",
+  "build_slurm": [
+    "19645222",
+    "COMPLETED",
+    "0:0",
+    "00:03:50",
+    "128",
+    "cn120"
+  ],
+  "design_sha256": "d048061ff1768df6c32a523fcfd0587de7ae11afd21594bb1a26bb5b2fc79f01",
+  "files": {
+    "020-rosters/inputs.json": "4befaa89ff21b77f315d24bdc48392f56d04b142b3810c59f88f935a1a946aa7",
+    "020-rosters/offered.json": "7faf2340cc0723319b14b937227461c0072e9fdf0eda78e25ac11622e1c31583",
+    "020-rosters/offered.zip": "7cef3ac42f31666ed0f74fabb01bb07b84251831ca07393dc9ddea4fcf04e6ad",
+    "020-rosters/throughput.json": "8ebc3947687b6b2e26c967d73dd84c03580702eda84fdd11c21f9d08731463a6",
+    "020-rosters/throughput.zip": "8f7b7f8c4ed805c0c2a50e4047a7ed4a568046509f30498b1f2e818f4a375a79",
+    "021-rosters/inputs.json": "37c20f3eab3494adadd4d4fb17751b36502c4f29f007c1b4f05c0a6963b6cfc1",
+    "021-rosters/offered.json": "dcf9582e0d071fb4dee62dd632de7a788545005cb15516d3276c2574de695908",
+    "021-rosters/offered.zip": "d33518480bac465da152a2a5b2bf7fbad3a3b171326dcdf4514ef0da58e5d999",
+    "021-rosters/throughput.json": "3d0ba6948e4c0fb7ea898f8790a8294f5f926ee3bf19721f2b405396f606c682",
+    "021-rosters/throughput.zip": "f0d92ee187dd978c2d5eabad77f10fd72c80936574552ce8b35646b0cea639de",
+    "BUILD_ENVIRONMENT.json": "782a08457bf99897a6089f2099e8f4ebedcf194cb25247ea22c46ddd5dbbf060",
+    "COMPLETED.json": "4cfc784f1b9ed87fdd6d11d5b6286f1fc5e22720e6cb162a6e6e2b28690e9b20",
+    "ENVIRONMENT.json": "78a496221b6d59ff89c9bbe3f345c97a956f7a2621da081c94e4518b5ab58054",
+    "EXIT_CODE": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "PREMEASUREMENT.json": "e18d662ac53ef5f3119df5b0d5e65673248782acc53d470470982ec009be3910",
+    "SOURCES.json": "a85d2d6bbe45249edb4f00845b14ab6edf75cf469a7594cf9acd1e57321d823f",
+    "signature-rosters/inputs.json": "d194214c0ac3a49b61312b77213cde918b791b2dfd01dc4febe58d105ddff8a5",
+    "signature-rosters/offered.json": "9d3d005f24b5dbcbdb2d6281455538e2d590ffd04f6ce88351adde4b1c6da43f",
+    "signature-rosters/offered.zip": "e752eee6d0d93a4f2678bd362678e88fa399194f6791234677c70544d318c64e",
+    "signature-rosters/throughput.json": "93a0f1b4824c7fa31a8fe189f7fbeea35ebe9fddf93a8659018fae0f9b50a54b",
+    "signature-rosters/throughput.zip": "62f982800faae0b0344a0eafe5a988fffce7ead7edecca9247eca6ca26617002"
+  },
+  "frozen_inputs_sha256": "85b55b8ff4c9214124a3ae13a9b9faa26d4b0b6acb6abd57075c788165454bc7",
+  "original_job": "19645223",
+  "replication_registration": "2d7bf315fc75f5b093e775865d635c469954a2c7",
+  "replication_script_sha256": "e4e35744ddeef35ff83ee7c464670ae53f3cd92a5d0bec12e9fa2fe46415733e",
+  "slurm": [
+    "19645229",
+    "COMPLETED",
+    "0:0",
+    "00:09:58",
+    "128",
+    "cn120"
+  ],
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+  "tools_sha256": "3ece324a63f16bd5eeeda71533fc1c876d0d218b01d9107546c8590bb73a4193",
+  "unit_slurm": [
+    "19645191",
+    "COMPLETED",
+    "0:0",
+    "00:06:44",
+    "24",
+    "cn002"
+  ]
+}
