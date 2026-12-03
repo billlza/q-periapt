@@ -21,22 +21,26 @@ def apply(product, name, pin):
     subprocess.run(["patch", "-p1", "-f", "-i", path], cwd=product, check=True)
 
 
-def prepare(source, work, baseline, out):
+def source_selection(original):
+    signer = read(HERE / "signature-components-inputs.json")["after"]
+    records = {}
+    for mode, column in (("current-components", "before"), ("request-rosters", "after")):
+        records[mode] = dict(original, treatment=mode,
+                             roster_files={name: row[column] for name, row in SPEC["runtime_files"].items()},
+                             signing_source=signer, wire=SPEC["common_wire"], witness_sources=SPEC["common_witness"],
+                             original_source=SPEC["source_inventory_sha256"])
+    return {"arms": records, "design_sha256": digest(HERE / "request-roster-inputs.json")}
+
+
+def stage_sources(source, arms):
     registered = read(source / "SOURCES.json")
     require(digest(source / "SOURCES.json") == SPEC["source_inventory_sha256"]
             and SPEC["pairs"] == {name: list(pair) for name, pair in PAIRS.items()}, "different registered service")
     for name, expected in registered["files"].items():
         require(digest(source / name) == expected, "different original input " + name)
-    require(read(baseline / "COMPLETED.json")["effects"] == 3840, "unfinished maintenance comparison")
-    prior.check_pair(baseline, SPEC["baseline_inputs_sha256"])
-    controls = read(baseline / "inputs.json")
-    require({arm: row["binaries"]["concurrent_service"] for arm, row in controls.items()}
-            == SPEC["original_control_executables"], "different released service controls")
-    write(out / "BUILD_ENVIRONMENT.json", prior.READS["allocation"](work))
-    arms = work / "arms"
+    selection = source_selection(registered["arms"]["candidate"])
     arms.mkdir()
-    records = {}
-    for mode in PAIRS["signature-rosters"]:
+    for mode, expected in selection["arms"].items():
         dest = arms / mode
         shutil.copytree(source / "candidate", dest)
         product = dest / "product"
@@ -46,20 +50,30 @@ def prepare(source, work, baseline, out):
             require(digest(product / name) == versions["before"], "different shipping roster input " + name)
         if mode == "request-rosters":
             apply(product, "transport-roster-reuse.patch", SPEC["patch_sha256"])
-        version = "after" if mode == "request-rosters" else "before"
         rosters = {name: digest(product / name) for name in SPEC["runtime_files"]}
-        require(rosters == {name: v[version] for name, v in SPEC["runtime_files"].items()}, "different roster treatment")
+        require(rosters == expected["roster_files"], "different roster treatment")
         wire = prior.READS["observer"](dest / "observer", "ready-reads")
         require(wire == SPEC["common_wire"], "different signed ingress")
-        expected_signer = read(HERE / "signature-components-inputs.json")["after"]
-        require(digest(product / "research/continuity-identity-candidate/src/crypto.rs") == expected_signer
+        require(digest(product / "research/continuity-identity-candidate/src/crypto.rs") == expected["signing_source"]
                 and all(digest(product / name) == pin for name, pin in SPEC["common_witness"].items()), "different common engine")
-        records[mode] = dict(registered["arms"]["candidate"], treatment=mode, roster_files=rosters, signing_source=expected_signer,
-                             wire=wire, witness_sources=SPEC["common_witness"], original_source=SPEC["source_inventory_sha256"])
+    write(arms / "SOURCES.json", selection)
+    return selection
+
+
+def prepare(source, work, baseline, out):
+    require(read(baseline / "COMPLETED.json")["effects"] == 3840, "unfinished maintenance comparison")
+    prior.check_pair(baseline, SPEC["baseline_inputs_sha256"])
+    controls = read(baseline / "inputs.json")
+    require({arm: row["binaries"]["concurrent_service"] for arm, row in controls.items()}
+            == SPEC["original_control_executables"], "different released service controls")
+    write(out / "BUILD_ENVIRONMENT.json", prior.READS["allocation"](work))
+    arms = work / "arms"
+    selection = stage_sources(source, arms)
+    shutil.copyfile(arms / "SOURCES.json", out / "SOURCES.json")
     compiler = out / "compiler"
     compiler.mkdir()
-    prior.LINUX["build"](arms, work, {"arms": records}, compiler)
-    bins = {name: compiler / ("qual-" + name) for name in records}
+    prior.LINUX["build"](arms, work, selection, compiler)
+    bins = {name: compiler / ("qual-" + name) for name in selection["arms"]}
     bins.update(released=baseline / "qual-control", maintenance=baseline / "qual-candidate")
     pins = {}
     for label, pair in PAIRS.items():
@@ -115,6 +129,9 @@ def review(out):
     require(digest(release / "inputs.json") == SPEC["baseline_inputs_sha256"]
             and digest(release / "SOURCES.json") == SPEC["source_inventory_sha256"], "different maintenance source or binaries")
     originals = read(release / "inputs.json")
+    selected = source_selection(read(release / "SOURCES.json")["arms"]["candidate"])
+    require(read(out / "SOURCES.json") == selected, "different experimental build inventory")
+    source_pin = digest(out / "SOURCES.json")
     pins = read(out / "PREMEASUREMENT.json")
     require(read(out / "COMPLETED.json")["pins"] == pins and pins.keys() == PAIRS.keys(), "different measured pairs")
     rows, total, candidate = [], 0, None
@@ -128,12 +145,8 @@ def review(out):
                 ref = originals["control" if name == "released" else "candidate"]
                 require(item == dict(ref, variant=arm), "different frozen production control")
             else:
-                index = "after" if name == "request-rosters" else "before"
-                require(item["treatment"] == name and item["source_revision"] == SPEC["source"] and
-                        item["original_source"] == SPEC["source_inventory_sha256"] and item["wire"] == SPEC["common_wire"]
-                        and item["witness_sources"] == SPEC["common_witness"]
-                        and item["signing_source"] == read(HERE / "signature-components-inputs.json")["after"]
-                        and item["roster_files"] == {k: v[index] for k, v in SPEC["runtime_files"].items()},
+                require(item["variant"] == arm and item["source_inventory"] == source_pin
+                        and all(item[key] == value for key, value in selected["arms"][name].items()),
                         "different verification or signing implementation")
         binary = identities["candidate"]["binaries"]["concurrent_service"]
         require(candidate in (None, binary), "different candidate between controls")
