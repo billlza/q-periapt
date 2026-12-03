@@ -243,7 +243,9 @@ def run(args):
     treatment = "preenrolled" if args.preenrolled else "maintenance"
     completion_sources = None
     roster_sources = None
-    if getattr(args, "request_rosters", False):
+    mixed_witness = getattr(args, "mixed_witness", False)
+    mixed_inputs = None
+    if getattr(args, "request_rosters", False) or mixed_witness:
         import request_roster_service as rosters
 
         baseline = rosters.mac_controls()["candidate"]
@@ -251,6 +253,12 @@ def run(args):
                 "request-roster comparison requires the registered Mac distribution")
         treatment = "request-rosters"
         roster_sources = rosters.configure_arm(product, observer, treatment)
+        if mixed_witness:
+            import mixed_witness_service as mixed
+
+            treatment = mixed.MODE
+            mixed_inputs = mixed.install(product, observer)
+            roster_sources = mixed.current_engine()
     if args.terminal_full:
         treatment = "terminal-full"
         completion_sources = install_terminal_full(product)
@@ -391,6 +399,7 @@ def run(args):
                 "sink": "files",
                 "treatment": "current-keccak" if permutation else treatment,
                 **({"roster_sources": roster_sources} if roster_sources else {}),
+                **({"mixed_witness": mixed_inputs} if mixed_inputs else {}),
                 **(
                     {
                         "permutation_sources": permutation_sources,
@@ -424,6 +433,7 @@ if __name__ == "__main__":
     treatment.add_argument("--terminal-direct", action="store_true")
     treatment.add_argument("--mixed-order", action="store_true")
     treatment.add_argument("--request-rosters", action="store_true")
+    treatment.add_argument("--mixed-witness", action="store_true")
     treatment.add_argument("--permutation-archive", type=Path)
     parser.add_argument("--control-lock", type=Path)
     args = parser.parse_args()

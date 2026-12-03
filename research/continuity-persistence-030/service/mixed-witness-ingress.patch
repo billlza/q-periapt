@@ -1,0 +1,80 @@
+--- a/tests/observer_io.rs
++++ b/tests/observer_io.rs
+@@ -39,7 +39,7 @@
+ }
+-
++
+ #[derive(Default)]
+-struct Measurements { rows:Vec<Value>,handle_ns:u128,read_ns:u128,write_ns:u128 ,ready_widths:[u64;4],eligible_widths:[u64;4],group_widths:[u64;4] }
++struct Measurements { rows:Vec<Value>,handle_ns:u128,read_ns:u128,write_ns:u128 ,ready_widths:[u64;4],eligible_widths:[u64;4],group_widths:[u64;4],command_groups:[u64;4],mixed_groups:[u64;4],grouped_advances:u64,selected_advances:u64,group_selections:u64 }
+ pub struct Witness {
+     pub configured:fixture::WitnessFixture,
+     metrics:Arc<Mutex<Measurements>>,
+@@ -59,14 +59,14 @@
+     }
+     pub fn snapshot(&self)->Result<Value>{
+         let v=self.metrics.lock().map_err(|_|"witness timing lock poisoned")?;
+-        Ok(json!({"requests":v.rows.len(),"handle_ns":v.handle_ns,"read_ns":v.read_ns,"write_ns":v.write_ns,"framed_bytes":v.rows.len()*7341,"ready_widths":v.ready_widths,"eligible_widths":v.eligible_widths,"group_widths":v.group_widths}))
++        Ok(json!({"requests":v.rows.len(),"handle_ns":v.handle_ns,"read_ns":v.read_ns,"write_ns":v.write_ns,"framed_bytes":v.rows.len()*7341,"ready_widths":v.ready_widths,"eligible_widths":v.eligible_widths,"group_widths":v.group_widths,"command_groups":v.command_groups,"mixed_groups":v.mixed_groups,"grouped_advances":v.grouped_advances,"selected_advances":v.selected_advances,"group_selections":v.group_selections}))
+     }
+     pub fn finish(&mut self)->Result<Value>{
+         self.stop.cancel();
+         self.worker.take().ok_or("witness already joined")?.join().map_err(|_|"witness panicked")??;
+         self.configured.store.lock().map_err(|_|"witness store poisoned")?.close();
+         let v=self.metrics.lock().map_err(|_|"witness timing lock poisoned")?;
+-        Ok(json!({"rows":v.rows,"handle_ns":v.handle_ns,"read_ns":v.read_ns,"write_ns":v.write_ns,"framed_bytes":v.rows.len()*7341,"ready_widths":v.ready_widths,"eligible_widths":v.eligible_widths,"group_widths":v.group_widths,"closed":true}))
++        Ok(json!({"rows":v.rows,"handle_ns":v.handle_ns,"read_ns":v.read_ns,"write_ns":v.write_ns,"framed_bytes":v.rows.len()*7341,"ready_widths":v.ready_widths,"eligible_widths":v.eligible_widths,"group_widths":v.group_widths,"command_groups":v.command_groups,"mixed_groups":v.mixed_groups,"grouped_advances":v.grouped_advances,"selected_advances":v.selected_advances,"group_selections":v.group_selections,"closed":true}))
+     }
+ }
+ impl Drop for Witness {
+@@ -240,8 +240,8 @@
+         while at < ready.len() {
+             let mut end = at + 1;
+             // The wire tag only proposes a candidate. The engine independently parses and verifies every frame.
+-            if matches!(ready[at].request[204], 1 | 4) {
+-                while end < ready.len() && matches!(ready[end].request[204], 1 | 4) {
++            if matches!(ready[at].request[204], 1 | 2 | 4) {
++                while end < ready.len() && matches!(ready[end].request[204], 1 | 2 | 4) {
+                     end += 1
+                 }
+             }
+@@ -268,6 +268,17 @@
+                 }
+                 let elapsed = started.elapsed().as_nanos();
+                 log.group_widths[frames.len() - 1] += 1;
++                let advances = frames.iter().filter(|f| f.request.get(204) == Some(&2)).count();
++                if advances > 0 {
++                    log.command_groups[frames.len() - 1] += 1;
++                    if advances < frames.len() {
++                        log.mixed_groups[frames.len() - 1] += 1;
++                    }
++                    let changed = replies.iter().filter(|reply| reply.get(204) == Some(&2)).count();
++                    log.grouped_advances += advances as u64;
++                    log.selected_advances += changed as u64;
++                    log.group_selections += u64::from(changed > 0);
++                }
+                 // Count the shared critical section exactly once in the aggregate handler metric.
+                 let mut first_error = None;
+                 for (i, (item, reply)) in frames.iter_mut().zip(replies).enumerate() {
+@@ -306,12 +317,17 @@
+-
++
+ fn try_ready_group(owner: &mut p::AnchorStore, frames: &[&[u8]], now: u64,
+                 run: &p::session_exchange::Run<'_>) -> Result<Option<Vec<Vec<u8>>>> {
+-            Ok(owner.try_handle_ready_observations(frames, now, || run.check().map_err(|e| {
++            let admit = || run.check().map_err(|e| {
+                 let kind = match &e {
+                     p::session_exchange::Error::Cancelled => io::ErrorKind::Interrupted,
+                     p::session_exchange::Error::Deadline => io::ErrorKind::TimedOut,
+                     _ => io::ErrorKind::Other,
+                 };
+                 p::DurableError::Io(io::Error::new(kind, e))
+-            }))?)
+-        }
++            });
++            if frames.iter().any(|frame| frame.get(204) == Some(&2)) {
++                Ok(owner.try_handle_ready_commands(frames, now, admit)?)
++            } else {
++                Ok(owner.try_handle_ready_observations(frames, now, admit)?)
++            }
++        }

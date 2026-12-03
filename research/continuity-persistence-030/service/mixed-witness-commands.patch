@@ -1,0 +1,267 @@
+--- a/research/continuity-identity-candidate/src/anchor/store/ready_reads.rs
++++ b/research/continuity-identity-candidate/src/anchor/store/ready_reads.rs
+@@ -3,26 +3,59 @@
+ use super::*;
+-
++
+ impl Image {
++    fn scoped_entry(&self, request: &Incoming<'_>) -> Result<([u8; 32], &PublicKey), AnchorError> {
++        if self.subject_retired(request.subject) || self.subject_frozen(request.subject) {
++            return Err(Error::Scope.into());
++        }
++        self.require_adopted(request.subject)?;
++        let id = request.subject.id(&self.namespace);
++        let entry = self.entries.get(&id).ok_or(Error::Scope)?;
++        if entry.subject != request.subject {
++            return Err(Error::Scope.into());
++        }
++        Ok((id, &entry.device))
++    }
++
+     pub(super) fn authenticated_entry(
+         &mut self,
+         request: &Incoming<'_>,
+     ) -> Result<&mut Entry, AnchorError> {
+-        if self.subject_retired(request.subject) || self.subject_frozen(request.subject) {
+-            return Err(Error::Scope.into());
+-        }
+-        self.require_adopted(request.subject)?;
+-        let entry = self
+-            .entries
+-            .get_mut(&request.subject.id(&self.namespace))
+-            .ok_or(Error::Scope)?;
+-        if entry.subject != request.subject {
+-            return Err(Error::Scope.into());
+-        }
+-        entry
+-            .device
+-            .verify(Purpose::AnchorRequest, request.body, request.signature)?;
+-        Ok(entry)
++        let (id, key) = self.scoped_entry(request)?;
++        verify_original(key, request)?;
++        self.entries.get_mut(&id).ok_or(Error::Scope.into())
+     }
++}
++
++fn verify_original(key: &PublicKey, request: &Incoming<'_>) -> Result<(), AnchorError> {
++    key.verify(Purpose::AnchorRequest, request.body, request.signature)?;
++    Ok(())
++}
++
++// The caller distinguishes resource refusal before a commit from refusal after selection.
++fn try_halves<T: Sync, U: Send>(
++    items: &[T],
++    work: impl Fn(&[T]) -> Result<U, AnchorError> + Sync,
++) -> Result<Option<(U, U)>, AnchorError> {
++    let (first, second) = items.split_at(items.len() / 2);
++    std::thread::scope(|scope| {
++        let worker = match std::thread::Builder::new().spawn_scoped(scope, || work(first)) {
++            Ok(worker) => worker,
++            Err(error)
++                if matches!(
++                    error.kind(),
++                    std::io::ErrorKind::WouldBlock | std::io::ErrorKind::OutOfMemory
++                ) =>
++            {
++                return Ok(None)
++            }
++            Err(error) => return Err(AnchorError::Storage(DurableError::Io(error))),
++        };
++        let right = work(second);
++        let left = worker
++            .join()
++            .map_err(|_| AnchorError::ReplyUnavailable(Error::Provider))??;
++        Ok(Some((left, right?)))
++    })
+ }
+-
++
+ struct Observation<'a> {
+@@ -52,6 +85,24 @@
+         })
+         .collect()
+ }
++
++fn try_sign_group(
++    observations: &[Observation<'_>],
++    pin: &AnchorPin,
++    signer: &AnchorSigningKey,
++) -> Result<Option<Vec<Vec<u8>>>, AnchorError> {
++    Ok(
++        try_halves(observations, |items| sign_observations(items, pin, signer))?.map(
++            |(mut first, second)| {
++                first.extend(second);
++                first
++            },
++        ),
++    )
++}
++
++#[path = "ready_commands.rs"]
++mod ready_commands;
+-
++
+ impl AnchorStore {
+     /// Observe two to four pending original Query or AdmitAuthority operations on one live image.
+@@ -119,30 +170,7 @@
+         }
+         admit()?;
+         let signer = &self.active.as_ref().ok_or(DurableError::Closed)?.signer;
+-        let (first, second) = observations.split_at(observations.len() / 2);
+-        let result = std::thread::scope(|scope| {
+-            let worker = match std::thread::Builder::new()
+-                .spawn_scoped(scope, || sign_observations(first, &pin, signer))
+-            {
+-                Ok(worker) => worker,
+-                // No signing has started. Individual handling retains its normal bounded cost.
+-                Err(error)
+-                    if matches!(
+-                        error.kind(),
+-                        std::io::ErrorKind::WouldBlock | std::io::ErrorKind::OutOfMemory
+-                    ) =>
+-                {
+-                    return Ok(None)
+-                }
+-                Err(error) => return Err(AnchorError::Storage(DurableError::Io(error))),
+-            };
+-            let right = sign_observations(second, &pin, signer);
+-            let mut left = worker
+-                .join()
+-                .map_err(|_| AnchorError::ReplyUnavailable(Error::Provider))??;
+-            left.extend(right?);
+-            Ok(Some(left))
+-        });
++        let result = try_sign_group(&observations, &pin, signer);
+         if matches!(result, Err(AnchorError::ReplyUnavailable(_))) {
+             self.close();
+         }
+--- /dev/null
++++ b/research/continuity-identity-candidate/src/anchor/store/ready_commands.rs
+@@ -0,0 +1,127 @@
++// SPDX-License-Identifier: Apache-2.0 OR MIT
++//! One durable selection for independent ordinary commands already at the Witness.
++use super::*;
++
++impl AnchorStore {
++    /// Try a group of two to four original requests, with at least one Advance and
++    /// a distinct subject per request. Query and AdmitAuthority may share the group.
++    /// All member replies bind their original attempts. Each changed head consumes
++    /// its usual store revision. The writer stays exclusive until signing finishes.
++    /// `Ok(None)` means nothing was selected or signed and every frame still
++    /// requires individual handling. On an error, withhold replies and reconcile
++    /// each original command. The callback admits the final storage operation.
++    pub fn try_handle_ready_commands(
++        &mut self,
++        frames: &[&[u8]],
++        now: u64,
++        admit: impl FnOnce() -> Result<(), DurableError>,
++    ) -> Result<Option<Vec<Vec<u8>>>, AnchorError> {
++        if !(2..=4).contains(&frames.len()) {
++            return Ok(None);
++        }
++        if self
++            .active
++            .as_ref()
++            .ok_or(DurableError::Closed)?
++            .transferred
++            .is_some()
++        {
++            return Ok(None);
++        }
++        let pin = self.pin()?;
++        let mut requests: Vec<Incoming<'_>> = Vec::with_capacity(frames.len());
++        for frame in frames {
++            if crate::anchor::transferred::is_request(frame) {
++                return Ok(None);
++            }
++            let Ok(request) = incoming(&pin, frame) else {
++                return Ok(None);
++            };
++            if !matches!(
++                request.operation.0,
++                Command::Query | Command::AdmitAuthority(_) | Command::Advance(_, _)
++            ) || requests
++                .iter()
++                .any(|other| other.subject == request.subject)
++            {
++                return Ok(None);
++            }
++            requests.push(request);
++        }
++        if !requests
++            .iter()
++            .any(|r| matches!(r.operation.0, Command::Advance(_, _)))
++        {
++            return Ok(None);
++        }
++        let mut image = self.image()?;
++        if image.handoff.is_some() {
++            return Ok(None);
++        }
++        let mut ids = Vec::with_capacity(requests.len());
++        {
++            let mut checks = Vec::with_capacity(requests.len());
++            for request in &requests {
++                let (id, key) = match image.scoped_entry(request) {
++                    Ok(value) => value,
++                    Err(AnchorError::Rejected(_)) => return Ok(None),
++                    Err(error) => return Err(error),
++                };
++                ids.push(id);
++                checks.push((key, request));
++            }
++            match try_halves(&checks, |part| {
++                part.iter().try_for_each(|(key, r)| verify_original(key, r))
++            }) {
++                Ok(Some(((), ()))) => {}
++                Ok(None) | Err(AnchorError::Rejected(_)) => return Ok(None),
++                Err(error) => return Err(error),
++            }
++        }
++
++        let mut changes = 0_u64;
++        let mut decisions = Vec::with_capacity(requests.len());
++        for (id, request) in ids.into_iter().zip(requests) {
++            let entry = image.entries.get_mut(&id).ok_or(Error::Scope)?;
++            let (outcome, changed) = match entry.execute(&request, now) {
++                Ok(result) => result,
++                Err(Error::Validity | Error::State) => return Ok(None),
++                Err(error) => return Err(error.into()),
++            };
++            changes += u64::from(changed);
++            decisions.push(Observation {
++                request,
++                outcome,
++                head: entry.head,
++                last: entry.last,
++            });
++        }
++        if changes == 0 {
++            admit()?;
++        } else {
++            let Some(next) = image
++                .revision
++                .checked_add(changes)
++                .filter(|r| *r < u64::MAX)
++            else {
++                return Ok(None);
++            };
++            // persist_image_checked consumes the last increment, compares the original
++            // authenticated image digest and admits the actual transaction before committing.
++            image.revision = next - 1;
++            self.persist_image_checked(&mut image, true, admit)?;
++        }
++
++        let signer = &self.active.as_ref().ok_or(DurableError::Closed)?.signer;
++        let result = match try_sign_group(&decisions, &pin, signer) {
++            Ok(Some(wires)) => Ok(wires),
++            // A worker could not start. Sign the selected decisions exactly once.
++            Ok(None) => sign_observations(&decisions, &pin, signer),
++            Err(error) => Err(error),
++        };
++        if result.is_err() {
++            self.close();
++        }
++        result.map(Some)
++    }
++}

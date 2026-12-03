@@ -1,0 +1,61 @@
+{
+  "controls": {
+    "linux": {
+      "020": {
+        "arm": "control",
+        "file": "evidence/20261203-hamilton-request-rosters-25c009c5/020-rosters/inputs.json",
+        "sha256": "4befaa89ff21b77f315d24bdc48392f56d04b142b3810c59f88f935a1a946aa7"
+      },
+      "021": {
+        "arm": "control",
+        "file": "evidence/20261203-hamilton-request-rosters-25c009c5/021-rosters/inputs.json",
+        "sha256": "37c20f3eab3494adadd4d4fb17751b36502c4f29f007c1b4f05c0a6963b6cfc1"
+      },
+      "roster": {
+        "arm": "candidate",
+        "file": "evidence/20261203-hamilton-request-rosters-25c009c5/020-rosters/inputs.json",
+        "sha256": "4befaa89ff21b77f315d24bdc48392f56d04b142b3810c59f88f935a1a946aa7"
+      }
+    },
+    "mac": {
+      "020": {
+        "arm": "control",
+        "file": "evidence/20261203-macos-request-rosters-25c009c5/020-rosters/inputs.json",
+        "sha256": "88303792ba67b7fee971dd149ec116e32ba471e0ef8a44275ddc028816149f98"
+      },
+      "021": {
+        "arm": "control",
+        "file": "evidence/20261203-macos-request-rosters-25c009c5/021-rosters/inputs.json",
+        "sha256": "bb239dbad73a9e650d6a3cf5b6aef1034ef63901909a032310a732c5b0f40b9c"
+      },
+      "roster": {
+        "arm": "candidate",
+        "file": "evidence/20261203-macos-request-rosters-25c009c5/020-rosters/inputs.json",
+        "sha256": "88303792ba67b7fee971dd149ec116e32ba471e0ef8a44275ddc028816149f98"
+      }
+    }
+  },
+  "engine_patch": "854dcc6668753dcab91110c5b2539dbacd9992b7864a6c5c682b78e6b9d85a0f",
+  "files": {
+    "research/continuity-identity-candidate/src/anchor/store/ready_commands.rs": {
+      "after": "89e65e9c8075140f1b47a7c2df5736b53ae2b7b25e60a3f0c6f60175a2e228db",
+      "before": null
+    },
+    "research/continuity-identity-candidate/src/anchor/store/ready_reads.rs": {
+      "after": "4d7883df29b26afcfc560db1fb099b48a6a09cab07bd0033415285736a102291",
+      "before": "5187bf73da92aa025fc6515d153933b2b41ce747f307af434259be58d84605ff"
+    }
+  },
+  "four_pair_throughput_ratio_min": 2.0,
+  "ingress_patch": "1ec7e194bf76fa75d11631293b5125460a76c3c1214484735f281cfafde24990",
+  "minimum_qualifying_blocks": 7,
+  "offered_latency_ratio_max": 0.7,
+  "paired_blocks": 8,
+  "profiles": [
+    "local",
+    "witness"
+  ],
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+  "wire_after": "54e9143434f5060b06217101ed5ac3b7e110b9340180ae1cec7d390c971ddbd9",
+  "wire_before": "57e3df345a707ac882301b5fd52f949e8c15afe8adfa701a302051f0d8ceb1f5"
+}
