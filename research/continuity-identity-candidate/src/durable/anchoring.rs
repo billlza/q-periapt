@@ -574,6 +574,7 @@ impl DeviceJournal {
         }
         let account_authority = admission.admit(&image, pending.as_ref(), &key)?;
         let mut active = Active {
+            request_rosters: None,
             db,
             key,
             owner,

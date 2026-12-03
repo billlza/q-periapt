@@ -33,6 +33,8 @@ struct Case {
     server: PathBuf,
     _directory: tempfile::TempDir,
 }
+#[path = "mixed_commands_tests.rs"]
+mod mixed_commands;
 fn case() -> Case {
     case_with_peer(fixture(PrekeyQuality::OneTimeBoth))
 }
@@ -118,6 +120,146 @@ fn apply_request(c: &mut Case, request: &AnchorRequest) -> AnchorReply {
 }
 fn initial(c: &Case) -> AnchorHead {
     AnchorHead::from_trusted_state(1, 1, c.genesis.image_digest()).expect("genesis expectation")
+}
+
+#[test]
+fn ready_observations_sign_each_current_attempt_and_preserve_the_image() {
+    let mut c = case();
+    let (_, device, _) = c.peer.responder.inventory_inputs().expect("device");
+    let admission =
+        AnchorOperation::admit_authority(device.authority_binding()).expect("authority");
+    let attempts = |c: &Case| {
+        [
+            request(c, AnchorOperation::query()),
+            request(c, admission),
+            request(c, AnchorOperation::query()),
+            request(c, admission),
+        ]
+    };
+    let initial_head = initial(&c);
+    let original = c.store.image().expect("image").digest;
+    for width in 2..=4 {
+        for (at, admitted) in [
+            (150, AnchorOutcome::AuthorityCurrent),
+            (200, AnchorOutcome::AuthorityDenied),
+        ] {
+            let requests = attempts(&c);
+            let frames: Vec<_> = requests
+                .iter()
+                .take(width)
+                .map(AnchorRequest::as_bytes)
+                .collect();
+            let replies = c
+                .store
+                .try_handle_ready_observations(&frames, at, || Ok(()))
+                .expect("observe")
+                .expect("eligible");
+            assert_eq!(replies.len(), width);
+            for (rq, wire) in requests.iter().zip(&replies) {
+                for other in requests
+                    .iter()
+                    .filter(|other| other.as_bytes() != rq.as_bytes())
+                {
+                    assert!(matches!(c.pin.verify_reply(other, wire), Err(Error::Scope)));
+                }
+            }
+            for (index, (rq, wire)) in requests.iter().zip(&replies).enumerate() {
+                let rr = c
+                    .pin
+                    .verify_reply(rq, wire)
+                    .expect("both signatures and original challenge");
+                assert_eq!(rr.observed_head(), initial_head);
+                assert_eq!(
+                    rr.outcome(),
+                    if index % 2 == 0 {
+                        AnchorOutcome::Current
+                    } else {
+                        admitted
+                    }
+                );
+                assert!(matches!(c.pin.verify_reply(rq, wire), Err(Error::Closed)));
+            }
+        }
+    }
+    assert_eq!(c.store.image().expect("same image").digest, original);
+    let requests = attempts(&c);
+    let frames: Vec<_> = requests.iter().map(AnchorRequest::as_bytes).collect();
+    let advance = request(
+        &c,
+        AnchorOperation::advance(initial_head, [27; 32]).expect("advance"),
+    );
+    assert!(c
+        .store
+        .try_handle_ready_observations(
+            &[
+                frames.first().copied().expect("first query"),
+                advance.as_bytes()
+            ],
+            150,
+            || Ok(())
+        )
+        .expect("individual mutation")
+        .is_none());
+    let updated = apply_request(&mut c, &advance);
+    let replies = c
+        .store
+        .try_handle_ready_observations(&frames, 150, || Ok(()))
+        .expect("observe again")
+        .expect("eligible");
+    for (rq, wire) in requests.iter().zip(replies) {
+        assert_eq!(
+            c.pin
+                .verify_reply(rq, &wire)
+                .expect("fresh current head")
+                .observed_head(),
+            updated.observed_head()
+        );
+    }
+}
+
+#[test]
+fn ready_observations_decline_ineligible_frames_and_propagate_cancelled_admission() {
+    let mut c = case();
+    let rq = request(&c, AnchorOperation::query());
+    let frame = rq.as_bytes();
+    let before = c.store.image().expect("original").digest;
+    let mut unexpected_admissions = 0;
+    for wrong in [vec![], vec![frame], vec![frame; 5]] {
+        assert!(c
+            .store
+            .try_handle_ready_observations(&wrong, 150, || {
+                unexpected_admissions += 1;
+                Ok(())
+            })
+            .expect("individual dispatch")
+            .is_none());
+    }
+    let mut malformed = frame.to_vec();
+    *malformed.last_mut().expect("signature") ^= 1;
+    assert!(c
+        .store
+        .try_handle_ready_observations(&[frame, &malformed], 150, || {
+            unexpected_admissions += 1;
+            Ok(())
+        })
+        .expect("individual check")
+        .is_none());
+    assert_eq!(unexpected_admissions, 0);
+    assert!(c.store.handle(&malformed, 150).is_err());
+    assert!(
+        matches!(c.store.try_handle_ready_observations(&[frame,frame],150,|| Err(DurableError::Io(std::io::Error::from(std::io::ErrorKind::Interrupted)))),
+                     Err(AnchorError::Storage(DurableError::Io(ref e))) if e.kind()==std::io::ErrorKind::Interrupted)
+    );
+    assert_eq!(
+        c.store.image().expect("no durable selection").digest,
+        before
+    );
+    c.store.close();
+    assert!(matches!(
+        c.store
+            .try_handle_ready_observations(&[frame, frame], 150, || Ok(())),
+        Err(AnchorError::Storage(DurableError::Closed))
+    ));
 }
 
 #[test]

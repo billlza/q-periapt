@@ -97,7 +97,7 @@ signature_purposes! {
 #[derive(Clone, Eq, PartialEq)]
 pub struct PublicKey {
     pq: [u8; ML_DSA_65_VK_LEN],
-    classic: [u8; CLASSIC_PUBLIC_BYTES],
+    classic: VerifyingKey,
 }
 
 impl fmt::Debug for PublicKey {
@@ -114,20 +114,20 @@ impl PublicKey {
     pub fn decode(bytes: &[u8]) -> Result<Self, Error> {
         let mut decoder = Decoder::new(bytes);
         let pq = decoder.array()?;
-        let classic = decoder.array()?;
+        let classic = decoder.array::<CLASSIC_PUBLIC_BYTES>()?;
         decoder.finish()?;
         let key = VerifyingKey::from_sec1_bytes(&classic).map_err(|_| Error::Encoding)?;
         if key.to_sec1_point(true).as_bytes() != classic {
             return Err(Error::Encoding);
         }
-        Ok(Self { pq, classic })
+        Ok(Self { pq, classic: key })
     }
 
     /// Return public key bytes in the fixed candidate encoding.
     pub fn encode(&self) -> Vec<u8> {
         let mut result = Vec::with_capacity(PUBLIC_KEY_BYTES);
         result.extend_from_slice(&self.pq);
-        result.extend_from_slice(&self.classic);
+        result.extend_from_slice(self.classic.to_sec1_point(true).as_bytes());
         result
     }
 
@@ -148,8 +148,8 @@ impl PublicKey {
         if classic_signature.normalize_s() != classic_signature {
             return Err(Error::Authentication);
         }
-        let key = VerifyingKey::from_sec1_bytes(&self.classic).map_err(|_| Error::Encoding)?;
-        key.verify(&bound, &classic_signature)
+        self.classic
+            .verify(&bound, &classic_signature)
             .map_err(|_| Error::Authentication)?;
         MlDsa65
             .verify_ctx(&self.pq, &bound, SIGNATURE_CONTEXT, pq_signature)
@@ -265,12 +265,10 @@ impl Material {
 
     fn from_seed(pq_seed: ZeroizingBytes<32>, classic: SigningKey) -> Result<Self, Error> {
         let (pq, pq_public) = PreparedMlDsa65Signer::from_seed(&pq_seed);
-        let classic_public = classic
-            .verifying_key()
-            .to_sec1_point(true)
-            .as_bytes()
-            .try_into()
-            .map_err(|_| Error::Provider)?;
+        let classic_public = *classic.verifying_key();
+        if classic_public.to_sec1_point(true).as_bytes().len() != CLASSIC_PUBLIC_BYTES {
+            return Err(Error::Provider);
+        }
         Ok(Self {
             pq,
             classic: Box::new(classic),
@@ -303,14 +301,40 @@ impl Material {
         message: &[u8],
         randomness: &ZeroizingBytes<ML_DSA_65_SIGN_RAND_LEN>,
     ) -> Result<Vec<u8>, Error> {
-        let pq_signature = self
-            .pq
-            .sign_ctx(message, SIGNATURE_CONTEXT, randomness)
-            .map_err(|_| Error::Provider)?;
-        let signature: Signature = self
-            .classic
-            .try_sign(message)
-            .map_err(|_| Error::Provider)?;
+        let post_quantum = || {
+            self.pq
+                .sign_ctx(message, SIGNATURE_CONTEXT, randomness)
+                .map_err(|_| Error::Provider)
+        };
+        let classical = || -> Result<Signature, Error> {
+            self.classic.try_sign(message).map_err(|_| Error::Provider)
+        };
+        // Both original algorithms consume the same immutable message. Only ML-DSA uses
+        // the reserved coins. The caller waits for both before publishing any signature.
+        #[cfg(target_os = "linux")]
+        let (pq_signature, signature) = std::thread::scope(|scope| -> Result<_, Error> {
+            match std::thread::Builder::new().spawn_scoped(scope, classical) {
+                Ok(worker) => {
+                    let pq = post_quantum();
+                    let ec = worker.join().map_err(|_| Error::Provider)?;
+                    Ok((pq?, ec?))
+                }
+                Err(error)
+                    if matches!(
+                        error.kind(),
+                        std::io::ErrorKind::WouldBlock
+                            | std::io::ErrorKind::OutOfMemory
+                            | std::io::ErrorKind::PermissionDenied
+                            | std::io::ErrorKind::Unsupported
+                    ) =>
+                {
+                    Ok((post_quantum()?, classical()?))
+                }
+                Err(_) => Err(Error::Provider),
+            }
+        })?;
+        #[cfg(not(target_os = "linux"))]
+        let (pq_signature, signature) = (post_quantum()?, classical()?);
         let canonical = signature.normalize_s();
         let mut result = Vec::with_capacity(SIGNATURE_BYTES);
         result.extend_from_slice(&pq_signature);
@@ -506,5 +530,85 @@ impl DeviceSigningKey {
             return Err(Error::Scope);
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod prepared_point_tests {
+    use super::*;
+
+    #[test]
+    fn canonical_wire_and_both_signature_components_survive_public_point_reuse() {
+        let owner = DeviceSigningKey::generate().expect("owner");
+        let original = owner.public_key().expect("public key");
+        let wire = original.encode();
+        let restored = PublicKey::decode(&wire).expect("canonical pair");
+        assert_eq!(restored, original);
+        assert_eq!(restored.encode(), wire);
+        let body = b"public witness observation";
+        let signature = owner
+            .sign(Purpose::AnchorRequest, body)
+            .expect("fresh dual signature");
+        for key in [&original, &restored] {
+            key.verify(Purpose::AnchorRequest, body, &signature)
+                .expect("same signed body");
+            assert!(key.verify(Purpose::AnchorReply, body, &signature).is_err());
+            assert!(key
+                .verify(Purpose::AnchorRequest, b"different", &signature)
+                .is_err());
+            for at in [0, ML_DSA_65_SIG_LEN] {
+                let mut damaged = signature.clone();
+                *damaged.get_mut(at).expect("signature component") ^= 1;
+                assert!(key.verify(Purpose::AnchorRequest, body, &damaged).is_err());
+            }
+        }
+        let other = DeviceSigningKey::generate().expect("independent key");
+        assert!(!restored.shares_component(&other.public_key().expect("independent public key")));
+        assert!(restored.shares_component(&original));
+        let mut malformed = wire;
+        *malformed.get_mut(ML_DSA_65_VK_LEN).expect("SEC1 prefix") = 0;
+        assert!(PublicKey::decode(&malformed).is_err());
+        malformed.push(0);
+        assert!(PublicKey::decode(&malformed).is_err());
+    }
+}
+
+#[cfg(all(test, target_os = "linux"))]
+mod component_signing_tests {
+    use super::*;
+
+    #[test]
+    fn original_reserved_coins_and_both_encodings_survive_concurrent_signing() {
+        let material = SigningSeed::generate()
+            .expect("keys")
+            .materialize()
+            .expect("signer");
+        for (purpose, body) in [
+            (Purpose::AnchorRequest, b"original request".as_slice()),
+            (Purpose::RekeyOffer, b"rekey offer".as_slice()),
+        ] {
+            let value = signed_message(purpose, body).expect("bound message");
+            for coin in [3_u8, 42, 170] {
+                let coins = ZeroizingBytes::from_bytes([coin; ML_DSA_65_SIGN_RAND_LEN]);
+                let pq = material
+                    .pq
+                    .sign_ctx(&value, SIGNATURE_CONTEXT, &coins)
+                    .expect("ML-DSA");
+                let classic: Signature = material.classic.try_sign(&value).expect("ECDSA");
+                let expected = [pq.as_slice(), &classic.normalize_s().to_bytes()].concat();
+                let actual = material
+                    .sign_message(&value, &coins)
+                    .expect("both signatures");
+                assert_eq!(actual, expected);
+                material
+                    .public
+                    .verify(purpose, body, &actual)
+                    .expect("purpose and both components");
+                assert!(material
+                    .public
+                    .verify(Purpose::Manifest, body, &actual)
+                    .is_err());
+            }
+        }
     }
 }

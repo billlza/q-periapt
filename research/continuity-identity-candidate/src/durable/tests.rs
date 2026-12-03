@@ -553,6 +553,7 @@ pub(super) fn fault_store(
     (
         DeviceJournal {
             active: Some(Active {
+                request_rosters: None,
                 db: db.into(),
                 key,
                 owner,
@@ -1311,6 +1312,7 @@ pub(crate) fn fault_existing_journal(
     drop(active.db);
     let (db, remaining, count, _) = fault_database_path(path, after);
     journal.active = Some(Active {
+        request_rosters: None,
         db: db.into(),
         ..active
     });

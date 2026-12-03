@@ -11,6 +11,7 @@ fn faulted(
     drop(old.db);
     let (db, remaining, count, _) = crate::durable::tests::fault_database_path(path, after);
     journal.active = Some(Active {
+        request_rosters: None,
         db: db.into(),
         ..old
     });

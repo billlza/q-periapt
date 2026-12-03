@@ -72,6 +72,7 @@ mod renewal;
 use renewal::{CredentialRenewalRecord, PolicyAuthority};
 
 mod commands;
+mod ready_reads;
 mod transferred;
 mod transferred_control;
 pub use transferred_control::AnchorTransferredControl;
@@ -453,20 +454,7 @@ impl AnchorStore {
         let pin = self.pin()?;
         let request = incoming(&pin, wire)?;
         let mut image = self.image()?;
-        if image.subject_retired(request.subject) || image.subject_frozen(request.subject) {
-            return Err(Error::Scope.into());
-        }
-        image.require_adopted(request.subject)?;
-        let entry = image
-            .entries
-            .get_mut(&request.subject.id(&image.namespace))
-            .ok_or(Error::Scope)?;
-        if entry.subject != request.subject {
-            return Err(Error::Scope.into());
-        }
-        entry
-            .device
-            .verify(Purpose::AnchorRequest, request.body, request.signature)?;
+        let entry = image.authenticated_entry(&request)?;
         let (outcome, changed) = entry.execute(&request, now)?;
         let (head, last) = (entry.head, entry.last);
         if changed {
