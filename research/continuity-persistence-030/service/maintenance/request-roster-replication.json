@@ -1,0 +1,29 @@
+{
+  "build_job": "19645222",
+  "build_registration": "6f5d20757b847e3c74fdfd995af20220a3c0be24",
+  "executables": {
+    "020-rosters": {
+      "candidate": "09321dbd5ea922e9961bc8164e3f04559633f79e6906e7adf038bcbc13a22e8a",
+      "control": "ba155dacbacecded7f318306a22f44cc0b80a7e994d92dea437d02d07521d657"
+    },
+    "021-rosters": {
+      "candidate": "09321dbd5ea922e9961bc8164e3f04559633f79e6906e7adf038bcbc13a22e8a",
+      "control": "22b884ae94c3ccde07043bc01e1ed00813c2bc41aa4567b37e7cb079e2cbd616"
+    },
+    "signature-rosters": {
+      "candidate": "09321dbd5ea922e9961bc8164e3f04559633f79e6906e7adf038bcbc13a22e8a",
+      "control": "7bd5df6479c0ca65fd49b74a8427d24769dba11a5d3911e302bbd1f64c0c3511"
+    }
+  },
+  "expected_effects": 11520,
+  "inventory_sha256": "a85d2d6bbe45249edb4f00845b14ab6edf75cf469a7594cf9acd1e57321d823f",
+  "original_job": "19645223",
+  "original_tools_sha256": "3ece324a63f16bd5eeeda71533fc1c876d0d218b01d9107546c8590bb73a4193",
+  "premeasurement": {
+    "020-rosters": "4befaa89ff21b77f315d24bdc48392f56d04b142b3810c59f88f935a1a946aa7",
+    "021-rosters": "37c20f3eab3494adadd4d4fb17751b36502c4f29f007c1b4f05c0a6963b6cfc1",
+    "signature-rosters": "d194214c0ac3a49b61312b77213cde918b791b2dfd01dc4febe58d105ddff8a5"
+  },
+  "program_sha256": "62562b59c152840eecdfbb4c3d57922894439b440e8683a63e59e5b6bfbe32a1",
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33"
+}

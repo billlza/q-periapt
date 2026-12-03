@@ -242,6 +242,15 @@ def run(args):
     require(sha(product / STORAGE) == expected_storage, "wrong compiled scheduler")
     treatment = "preenrolled" if args.preenrolled else "maintenance"
     completion_sources = None
+    roster_sources = None
+    if getattr(args, "request_rosters", False):
+        import request_roster_service as rosters
+
+        baseline = rosters.mac_controls()["candidate"]
+        require(args.revision == baseline["product_revision"] and pins == baseline["product_archives"],
+                "request-roster comparison requires the registered Mac distribution")
+        treatment = "request-rosters"
+        roster_sources = rosters.configure_arm(product, observer, treatment)
     if args.terminal_full:
         treatment = "terminal-full"
         completion_sources = install_terminal_full(product)
@@ -381,6 +390,7 @@ def run(args):
                 "scheduler": sha(product / STORAGE),
                 "sink": "files",
                 "treatment": "current-keccak" if permutation else treatment,
+                **({"roster_sources": roster_sources} if roster_sources else {}),
                 **(
                     {
                         "permutation_sources": permutation_sources,
@@ -413,6 +423,7 @@ if __name__ == "__main__":
     treatment.add_argument("--direct-full", action="store_true")
     treatment.add_argument("--terminal-direct", action="store_true")
     treatment.add_argument("--mixed-order", action="store_true")
+    treatment.add_argument("--request-rosters", action="store_true")
     treatment.add_argument("--permutation-archive", type=Path)
     parser.add_argument("--control-lock", type=Path)
     args = parser.parse_args()

@@ -21,15 +21,53 @@ def apply(product, name, pin):
     subprocess.run(["patch", "-p1", "-f", "-i", path], cwd=product, check=True)
 
 
+def engine_inputs(mode):
+    column = {"current-components": "before", "request-rosters": "after"}[mode]
+    return {"roster_files": {name: row[column] for name, row in SPEC["runtime_files"].items()},
+            "signing_source": read(HERE / "signature-components-inputs.json")["after"],
+            "wire": SPEC["common_wire"], "witness_sources": SPEC["common_witness"]}
+
+
 def source_selection(original):
-    signer = read(HERE / "signature-components-inputs.json")["after"]
-    records = {}
-    for mode, column in (("current-components", "before"), ("request-rosters", "after")):
-        records[mode] = dict(original, treatment=mode,
-                             roster_files={name: row[column] for name, row in SPEC["runtime_files"].items()},
-                             signing_source=signer, wire=SPEC["common_wire"], witness_sources=SPEC["common_witness"],
-                             original_source=SPEC["source_inventory_sha256"])
+    records = {mode: dict(original, treatment=mode, original_source=SPEC["source_inventory_sha256"],
+                          **engine_inputs(mode)) for mode in PAIRS["signature-rosters"]}
     return {"arms": records, "design_sha256": digest(HERE / "request-roster-inputs.json")}
+
+
+def configure_arm(product, observer, mode):
+    expected = engine_inputs(mode)
+    for name in ("ready-observations.patch", "prepared-public-point.patch", "concurrent-signature-components.patch"):
+        apply(product, name, SPEC["common_patches"][name])
+    for name, versions in SPEC["runtime_files"].items():
+        require(digest(product / name) == versions["before"], "different shipping roster input " + name)
+    if mode == "request-rosters":
+        apply(product, "transport-roster-reuse.patch", SPEC["patch_sha256"])
+    require(all(digest(product / name) == pin for name, pin in expected["roster_files"].items()),
+            "different roster treatment")
+    require(prior.READS["observer"](observer, "ready-reads") == expected["wire"], "different signed ingress")
+    require(digest(product / "research/continuity-identity-candidate/src/crypto.rs") == expected["signing_source"]
+            and all(digest(product / name) == pin for name, pin in expected["witness_sources"].items()),
+            "different common engine")
+    return expected
+
+
+def mac_controls():
+    path = HERE / "evidence/20261202-release-25c009c5/020-maintenance/inputs.json"
+    require(digest(path) == "ce8bdaffd4150668d0219ec1592af42b744cb9d9a61e4dd25435acd44c1ab2e3",
+            "different original Mac release or maintenance control")
+    return read(path)
+
+
+def check_mac_pair(pair, control):
+    original = mac_controls()
+    require(pair["control"] == dict(original[control], variant="control"), "different native Mac control")
+    candidate = pair["candidate"]
+    maintenance = original["candidate"]
+    require(candidate["treatment"] == "request-rosters" and candidate["variant"] == "candidate"
+            and candidate["roster_sources"] == engine_inputs("request-rosters")
+            and all(candidate[key] == maintenance[key] for key in
+                    ("product_revision", "product_archives", "release_lock", "rustc", "scheduler", "workload_sources", "sink", "mode")),
+            "different Mac package sources, workload or engine")
 
 
 def stage_sources(source, arms):
@@ -40,22 +78,10 @@ def stage_sources(source, arms):
         require(digest(source / name) == expected, "different original input " + name)
     selection = source_selection(registered["arms"]["candidate"])
     arms.mkdir()
-    for mode, expected in selection["arms"].items():
+    for mode in selection["arms"]:
         dest = arms / mode
         shutil.copytree(source / "candidate", dest)
-        product = dest / "product"
-        for name in ("ready-observations.patch", "prepared-public-point.patch", "concurrent-signature-components.patch"):
-            apply(product, name, SPEC["common_patches"][name])
-        for name, versions in SPEC["runtime_files"].items():
-            require(digest(product / name) == versions["before"], "different shipping roster input " + name)
-        if mode == "request-rosters":
-            apply(product, "transport-roster-reuse.patch", SPEC["patch_sha256"])
-        rosters = {name: digest(product / name) for name in SPEC["runtime_files"]}
-        require(rosters == expected["roster_files"], "different roster treatment")
-        wire = prior.READS["observer"](dest / "observer", "ready-reads")
-        require(wire == SPEC["common_wire"], "different signed ingress")
-        require(digest(product / "research/continuity-identity-candidate/src/crypto.rs") == expected["signing_source"]
-                and all(digest(product / name) == pin for name, pin in SPEC["common_witness"].items()), "different common engine")
+        configure_arm(dest / "product", dest / "observer", mode)
     write(arms / "SOURCES.json", selection)
     return selection
 
@@ -124,7 +150,7 @@ def measure(work, out):
     write(out / "COMPLETED.json", {"effects": total, "pins": pins, "job": os.environ["SLURM_JOB_ID"]})
 
 
-def review(out):
+def review(out, *, frozen=False):
     release = HERE / "evidence" / ("20261202-hamilton-" + SPEC["source"][:8])
     require(digest(release / "inputs.json") == SPEC["baseline_inputs_sha256"]
             and digest(release / "SOURCES.json") == SPEC["source_inventory_sha256"], "different maintenance source or binaries")
@@ -134,11 +160,18 @@ def review(out):
     source_pin = digest(out / "SOURCES.json")
     pins = read(out / "PREMEASUREMENT.json")
     require(read(out / "COMPLETED.json")["pins"] == pins and pins.keys() == PAIRS.keys(), "different measured pairs")
+    if frozen:
+        registration = read(HERE / "request-roster-replication.json")
+        require(pins == registration["premeasurement"] and source_pin == registration["inventory_sha256"]
+                and SPEC["source"] == registration["source"], "changed frozen experiment inputs")
     rows, total, candidate = [], 0, None
     for label, pair in PAIRS.items():
         directory = out / label
         require(digest(directory / "inputs.json") == pins[label], "different binary registration")
         identities = read(directory / "inputs.json")
+        if frozen:
+            require({arm: item["binaries"]["concurrent_service"] for arm, item in identities.items()}
+                    == registration["executables"][label], "changed frozen executable")
         for arm, name in zip(("control", "candidate"), pair, strict=True):
             item = identities[arm]
             if name in ("released", "maintenance"):
@@ -170,10 +203,12 @@ if __name__ == "__main__":
         command = cmds.add_parser(name)
         for field in fields:
             command.add_argument(field, type=Path)
+        if name == "review":
+            command.add_argument("--frozen", action="store_true", help="check the registered Hamilton binaries")
     args = parser.parse_args()
     if args.stage == "prepare":
         prepare(args.source.resolve(), args.work.resolve(), args.baseline.resolve(), args.out.resolve())
     elif args.stage == "measure":
         measure(args.work.resolve(), args.out.resolve())
     else:
-        print(json.dumps(review(args.out.resolve()), sort_keys=True, indent=2))
+        print(json.dumps(review(args.out.resolve(), frozen=args.frozen), sort_keys=True, indent=2))

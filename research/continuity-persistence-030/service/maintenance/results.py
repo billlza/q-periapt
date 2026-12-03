@@ -22,6 +22,7 @@ SUITES = {
     "release": ("020-maintenance",),
     "interaction": ("021-terminal-direct", "020-terminal-direct"),
     "mixed-order": ("021-mixed-order", "020-mixed-order"),
+    "request-rosters": ("020-rosters", "021-rosters"),
 }
 
 
@@ -32,7 +33,16 @@ def summarize(root, suite="storage"):
         raise ValueError("the registered set of comparisons differs")
     rows = []
     effects = 0
+    roster_candidate = None
     for pair in pairs:
+        if suite == "request-rosters":
+            import request_roster_service as rosters
+
+            identities = COMPARE["load"](root / pair / "inputs.json")
+            rosters.check_mac_pair(identities, "control" if pair == "020-rosters" else "candidate")
+            if roster_candidate is not None and identities["candidate"] != roster_candidate:
+                raise ValueError("different Mac candidate between controls")
+            roster_candidate = identities["candidate"]
         results = {}
         for workload in ("offered", "throughput"):
             stem = pair + "-" + workload

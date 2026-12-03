@@ -86,6 +86,7 @@ def pin(args):
                 "mixed-order": load(HERE / "mixed-order-inputs.json")["mixed-order"][BUILD["STORAGE"]],
                 "direct-full": BUILD["BASE_STORAGE"],
                 "current-keccak": BUILD["BASE_STORAGE"],
+                "request-rosters": BUILD["BASE_STORAGE"],
             }
             require(
                 identity["scheduler"] == source_pin[identity["treatment"]],
@@ -152,11 +153,17 @@ def pin(args):
             ("maintenance", "mixed-order"),
             ("released", "current-keccak"),
             ("maintenance", "current-keccak"),
+            ("released", "request-rosters"),
+            ("maintenance", "request-rosters"),
         ),
         "invalid pair of service implementations",
     )
     require(left["rustc"] == right["rustc"], "different compilers")
-    if pair == ("maintenance", "current-keccak"):
+    if pair[1] == "request-rosters":
+        import request_roster_service as rosters
+
+        rosters.check_mac_pair(identities, "control" if pair[0] == "released" else "candidate")
+    elif pair == ("maintenance", "current-keccak"):
         require(
             left["product_archives"] == right["product_archives"]
             and left["release_lock"] == right["original_observer_lock"]
@@ -189,6 +196,10 @@ def validate_media(result, identity):
         0 < returned <= ordered and returned <= requested and 0 < flushed <= requested,
         "the physical default or its completion did not execute",
     )
+    if result["profile"] == "witness" and identity["treatment"] == "request-rosters":
+        import request_roster_service as rosters
+
+        rosters.prior.READY["check_dispatch"](result, "grouped-advances")
     return metrics
 
 
