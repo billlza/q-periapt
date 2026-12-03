@@ -52,7 +52,7 @@ def command(argv, directory, env, output):
         subprocess.run(argv, cwd=directory, env=env, stdout=stdout, stderr=stderr, check=True)
 
 
-def build(source, work, records, output):
+def build(source, work, records, output, *, compiled_identity=None):
     identities = {}
     rustc = subprocess.check_output(["rustc", "-vV"], text=True).strip()
     require("host: x86_64-unknown-linux-gnu" in rustc and "release: 1.98.1" in rustc,
@@ -99,6 +99,10 @@ def build(source, work, records, output):
                                mode="qualification", variant=arm, rustc=rustc,
                                source_inventory=digest(source / "SOURCES.json"),
                                binaries={"concurrent_service": digest(exe)})
+        if compiled_identity is not None:
+            additional = compiled_identity(output / (arm + "-metadata.json"), output / (arm + "-compiler.jsonl"))
+            require(identities[arm].keys().isdisjoint(additional), "duplicate compiler identity field")
+            identities[arm].update(additional)
         require(digest(dest / "concurrent_service") == digest(exe), "copied ELF differs")
         write(dest / "identity.json", identities[arm])
     write(output / "inputs.json", identities)

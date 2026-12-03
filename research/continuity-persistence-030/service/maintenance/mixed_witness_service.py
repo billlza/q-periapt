@@ -153,19 +153,20 @@ def command_counts(row):
             "changed_heads": selected, "durable_selections": commits, "selections_saved": selected - commits}
 
 
-def window(host, pair, kind, pin):
+def window(host, pair, kind, pin, *, candidate_mode=MODE):
     counts = {}
     def validate(row, identity):
         if host == "mac":
             media = COMPARE["validate_media"](row, identity)
         else:
             media = roster.prior.LINUX["storage_readback"](row, identity)
-        if row["profile"] == "witness" and identity.get("treatment") in ("request-rosters", MODE):
+        if row["profile"] == "witness" and identity.get("treatment") in ("request-rosters", MODE, candidate_mode):
             roster.prior.READY["check_dispatch"](row, "grouped-advances")
-            if identity["treatment"] == MODE:
+            if identity["treatment"] in (MODE, candidate_mode):
                 record = command_counts(row)
-                for key, value in record.items():
-                    counts[key] = counts.get(key, 0) + value
+                if identity["variant"] == "candidate" and identity["treatment"] == candidate_mode:
+                    for key, value in record.items():
+                        counts[key] = counts.get(key, 0) + value
         return media
     args = argparse.Namespace(inputs=pair / "inputs.json", pin=pin, archive=pair / (kind + ".zip"))
     result = COMPARE["verify"](args, storage_readback=validate)
@@ -185,9 +186,13 @@ def host_environment(host, work):
 
 
 def measure(host, work, out):
+    return measure_registered(host, work, out, LABELS, mixed_inputs()["design"], window)
+
+
+def measure_registered(host, work, out, labels, design, reader):
     registration = read(out / "PREMEASUREMENT.json")
     pins = registration["pins"]
-    require(set(pins) == set(LABELS) and registration["host"] == host and registration["design"] == mixed_inputs()["design"],
+    require(set(pins) == set(labels) and registration["host"] == host and registration["design"] == design,
             "changed premeasurement registration")
     observed = host_environment(host, work)
     if host == "linux":
@@ -197,7 +202,7 @@ def measure(host, work, out):
     for name, pin in pins.items():
         roster.prior.check_pair(out / name, pin)
     total = 0
-    for label in LABELS:
+    for label in labels:
         pair = out / label
         for kind in ("offered","throughput"):
             before = host_environment(host, work)
@@ -205,7 +210,7 @@ def measure(host, work, out):
                                       archive=pair / (kind + ".zip"), raw=work / (label + "-" + kind))
             COMPARE["record"](args)
             write(pair / (kind + "-environment.json"), {"before": before, "after": host_environment(host, work)})
-            result = window(host, pair, kind, pins[label])
+            result = reader(host, pair, kind, pins[label])
             write(pair / (kind + ".json"), result)
             total += result["effects"]
             print(label,kind,result["effects"],flush=True)

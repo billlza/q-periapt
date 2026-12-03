@@ -243,7 +243,8 @@ def run(args):
     treatment = "preenrolled" if args.preenrolled else "maintenance"
     completion_sources = None
     roster_sources = None
-    mixed_witness = getattr(args, "mixed_witness", False)
+    basepoint = getattr(args, "precomputed_p256", False)
+    mixed_witness = getattr(args, "mixed_witness", False) or basepoint
     mixed_inputs = None
     if getattr(args, "request_rosters", False) or mixed_witness:
         import request_roster_service as rosters
@@ -259,6 +260,11 @@ def run(args):
             treatment = mixed.MODE
             mixed_inputs = mixed.install(product, observer)
             roster_sources = mixed.current_engine()
+            if basepoint:
+                import basepoint_feature
+
+                basepoint_feature.enable(product)
+                treatment = basepoint_feature.MODE
     if args.terminal_full:
         treatment = "terminal-full"
         completion_sources = install_terminal_full(product)
@@ -362,6 +368,12 @@ def run(args):
                     "workload was not built in its private target directory")
             binaries[row["target"]["name"]] = executable
     require(set(binaries) == set(NAMES), "missing workload executable")
+    provider = None
+    if basepoint:
+        require(sha(lock) == basepoint_feature.spec()["package_lock"]
+                and sha(observer / "Cargo.lock") == baseline["release_lock"],
+                "basepoint selection changed the registered package or observer lock")
+        provider = basepoint_feature.receipt("mac", work / "resolution.jsonl", work / "build.jsonl")
     core_packages = {internal[name]["id"] for name in (ENGINE, "q-periapt-host-store")}
     require(core_packages <= rebuilt, "missing freshly compiled storage or engine")
     emit(work / "build-provenance.json", {
@@ -400,6 +412,7 @@ def run(args):
                 "treatment": "current-keccak" if permutation else treatment,
                 **({"roster_sources": roster_sources} if roster_sources else {}),
                 **({"mixed_witness": mixed_inputs} if mixed_inputs else {}),
+                **({"basepoint": provider} if provider else {}),
                 **(
                     {
                         "permutation_sources": permutation_sources,
@@ -434,6 +447,7 @@ if __name__ == "__main__":
     treatment.add_argument("--mixed-order", action="store_true")
     treatment.add_argument("--request-rosters", action="store_true")
     treatment.add_argument("--mixed-witness", action="store_true")
+    treatment.add_argument("--precomputed-p256", action="store_true")
     treatment.add_argument("--permutation-archive", type=Path)
     parser.add_argument("--control-lock", type=Path)
     args = parser.parse_args()

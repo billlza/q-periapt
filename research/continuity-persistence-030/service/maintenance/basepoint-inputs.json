@@ -1,0 +1,111 @@
+{
+  "compiler_features": {
+    "ecdsa": [
+      "algorithm",
+      "alloc",
+      "der",
+      "digest",
+      "spki",
+      "std"
+    ],
+    "fips204": [
+      "ml-dsa-44",
+      "ml-dsa-65",
+      "ml-dsa-87"
+    ],
+    "p256": [
+      "alloc",
+      "arithmetic",
+      "digest",
+      "ecdsa",
+      "ecdsa-core",
+      "getrandom",
+      "sha2",
+      "sha256",
+      "std"
+    ],
+    "primeorder": [
+      "alloc",
+      "std"
+    ]
+  },
+  "controls": {
+    "linux": {
+      "020": {
+        "arm": "control",
+        "path": "evidence/20261203-mixed-witness/linux/020/inputs.json",
+        "sha256": "c0a0c587e6d9dee4d797060a1178cb510f439eb2a308caffe6f4f0096f9c9905"
+      },
+      "021": {
+        "arm": "control",
+        "path": "evidence/20261203-mixed-witness/linux/021/inputs.json",
+        "sha256": "ac62d591f7962bb552a466b39d4114a74940d90d182c87bef732a84637d0b074"
+      },
+      "mixed": {
+        "arm": "candidate",
+        "path": "evidence/20261203-mixed-witness/linux/roster/inputs.json",
+        "sha256": "ec0b6f12d2be22cda3dc582808724fed4c0f849ac670b69f1ebda5b240726958"
+      }
+    },
+    "mac": {
+      "020": {
+        "arm": "control",
+        "path": "evidence/20261203-mixed-witness/mac/020/inputs.json",
+        "sha256": "edccbafeb26fc87f950397258b62b8f16df1023dd1e12a1b837264953b139777"
+      },
+      "021": {
+        "arm": "control",
+        "path": "evidence/20261203-mixed-witness/mac/021/inputs.json",
+        "sha256": "0ca3db86b56152bf24be6dee95eda7000e09f8ab00418798b789fc2dd6854886"
+      },
+      "mixed": {
+        "arm": "candidate",
+        "path": "evidence/20261203-mixed-witness/mac/roster/inputs.json",
+        "sha256": "54e64fb7c1a1dbf3477d2dd9752dc9c3a3e95d812255c62ffe8f7c021b98babc"
+      }
+    }
+  },
+  "manifests": {
+    "packaged": {
+      "after": "749810264855e3a0befcfcd6883ab2fb42956a0affdefebc17b37222297cf157",
+      "before": "1539f015a737f155632320275093a52a3db4ea9abbc8039cbab69f8f51d094a8"
+    },
+    "source": {
+      "after": "890e7bf9ac1e9f73652b46864514e7939f0f97fbcd59fa9b767c5ad081afcc18",
+      "before": "9ae4c2e111fe74250d1fb25331f69155e45a005b6a7748e0d300512f78d27d9f"
+    }
+  },
+  "original_graph": {
+    "linux": "664e5f6b43d6fdb2845128f58fef428cfb3a122f1dda67c6d2ad3a5da06e5027",
+    "mac": "664e5f6b43d6fdb2845128f58fef428cfb3a122f1dda67c6d2ad3a5da06e5027"
+  },
+  "package_lock": "48f2cce9d4ebbce0287ac128cf80189cc8701b2784f04e6b8446f7232cf73c88",
+  "previous": "cacdbcbe806d7bc831f2083458168263737cbaf1",
+  "provider_archives": {
+    "ecdsa-0.17.0.crate": "c0681a4fc24c767085329728d8dfba959af91228aa4610cca4f8ce317ba46ae0",
+    "fips204-0.5.0.crate": "a823e139c2d539b1b735d31cdce8b0b356671585eac3d54dec79d1d15052093b",
+    "p256-0.14.0.crate": "d2c9239b2dbc807adbbe147e8cf72ea7450c3a0aabe62cb8e75ff4ec22e1f72a",
+    "primeorder-0.14.0.crate": "5c9f42978c78a00e3d68f69fc03e57a234debae69da4020a4fb588fcdcd07b06"
+  },
+  "qualification_patches": {
+    "concurrent-signature-components.patch": "6decfb8b5f44236bc4ec2b4581c266ed2981d9a0411f5a60c6d0c0c4c2873299",
+    "mixed-witness-commands.patch": "854dcc6668753dcab91110c5b2539dbacd9992b7864a6c5c682b78e6b9d85a0f",
+    "mixed-witness-tests.patch": "723224673b5f1a84c9216416a0209669c4a2280e9586c45ba53244c72c740e49",
+    "prepared-public-point.patch": "4f616d77e9fb83aee1077e4806374a22c14027e9b81c5c93013b187fbf1d8340",
+    "ready-observations.patch": "cba69d48129c4f31c0599de6e15672e71f7885c51609f9fd1b9732c72527aeaf",
+    "transport-roster-reuse.patch": "ac9a2c2e8e07cc308a508529472d95d8713f94d0e33649baca7fbd0175d7f63c"
+  },
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+  "source_inventory_sha256": "7c10c4369044e6b32ca939fc65c5145d87abe2831bfc8b35f2e6bdf2cb5225ee",
+  "wire_test_source": "e19ff7b1e83504b4066d218a45b4699f4f2ed54dd197860e5eed54d97d518b0d",
+  "workloads": {
+    "blocks": 8,
+    "latency_ratio_max": 0.7,
+    "pairs": [
+      1,
+      4
+    ],
+    "qualifying_blocks_min": 7,
+    "rate_ratio_min": 2
+  }
+}
