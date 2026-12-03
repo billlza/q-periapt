@@ -1,0 +1,34 @@
+{
+  "archive_sha256": "f099ea23fdc4162601cbf2728decb324986e0cd0363f15514ad7b85000589778",
+  "effects": 384,
+  "rows": [
+    {
+      "arm": "current-components",
+      "decodes": 2680,
+      "effects": 96,
+      "hits": 7308,
+      "profile": "local"
+    },
+    {
+      "arm": "request-rosters",
+      "decodes": 864,
+      "effects": 96,
+      "hits": 9124,
+      "profile": "local"
+    },
+    {
+      "arm": "request-rosters",
+      "decodes": 864,
+      "effects": 96,
+      "hits": 9736,
+      "profile": "witness"
+    },
+    {
+      "arm": "current-components",
+      "decodes": 2680,
+      "effects": 96,
+      "hits": 7920,
+      "profile": "witness"
+    }
+  ]
+}

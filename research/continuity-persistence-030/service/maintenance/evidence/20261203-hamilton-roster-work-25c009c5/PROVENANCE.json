@@ -1,0 +1,14 @@
+{
+  "registration": "c819f19a6970a3effc2d468e4c235196a84c7669",
+  "script_sha256": "500112365c4f150a98b0bba4d7dbb68bcd676a77280e7cc176da196afef566f3",
+  "slurm": [
+    "19645267",
+    "COMPLETED",
+    "0:0",
+    "00:05:04",
+    "24",
+    "cn019"
+  ],
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+  "tools_sha256": "a9af08155e36d288cf9e1c16da29b5057a4f583c4c591d256d54d66db161e32a"
+}
