@@ -1,0 +1,56 @@
+{
+  "design": "f88804dcaf8237a27a92c18709749e0f571d6eb06347ad80855b29fa066cd4ee",
+  "linux": {
+    "executables": {
+      "020": {
+        "candidate": "6c34621a54050469f00dc4b79b5bedddd4d0ed2a95305284aafe508cccae63f5",
+        "control": "ba155dacbacecded7f318306a22f44cc0b80a7e994d92dea437d02d07521d657"
+      },
+      "021": {
+        "candidate": "6c34621a54050469f00dc4b79b5bedddd4d0ed2a95305284aafe508cccae63f5",
+        "control": "22b884ae94c3ccde07043bc01e1ed00813c2bc41aa4567b37e7cb079e2cbd616"
+      },
+      "mixed": {
+        "candidate": "6c34621a54050469f00dc4b79b5bedddd4d0ed2a95305284aafe508cccae63f5",
+        "control": "16feb5db45a4cd10fdd997772d9eff6bf7a8de515502274901dfdfb5bdda2080"
+      }
+    },
+    "registration": {
+      "design": "f88804dcaf8237a27a92c18709749e0f571d6eb06347ad80855b29fa066cd4ee",
+      "host": "linux",
+      "pins": {
+        "020": "38b3780f3f54be260926e6475fcc05c3b180f8c8e5bb06d6d89357ac726c2d00",
+        "021": "341c8a13092c3f040045e2923e461c752a3747697caa24e33e78459aeb41c767",
+        "mixed": "51dbf586b53a780ea28be51ebdb72e51aa65151df3948119f81edf93eaf802e4"
+      }
+    },
+    "sources": "7de0040cf04f748da3a971407893bb7e20a56a286fee8f3f0d45729485b19951"
+  },
+  "mac": {
+    "executables": {
+      "020": {
+        "candidate": "6a3fee8814da5aa65b521d53e298a6c8a9242f54e74bf5ba7d3c253e3c55480f",
+        "control": "f2af35fee720c3c698ef3fce146fc2ab0e11ca29aec4768f0030a16ef46e2fcf"
+      },
+      "021": {
+        "candidate": "6a3fee8814da5aa65b521d53e298a6c8a9242f54e74bf5ba7d3c253e3c55480f",
+        "control": "aa2158bad4e6c604fb4bfd5a2fb527cf3e47d3af6eceb3f3a90d3204ecb0d9f6"
+      },
+      "mixed": {
+        "candidate": "6a3fee8814da5aa65b521d53e298a6c8a9242f54e74bf5ba7d3c253e3c55480f",
+        "control": "3ea056f4bac64f21db0a4ea9bf6078ef0a3f11f464fd4869b04fb23bd0fdfc07"
+      }
+    },
+    "registration": {
+      "design": "f88804dcaf8237a27a92c18709749e0f571d6eb06347ad80855b29fa066cd4ee",
+      "host": "mac",
+      "pins": {
+        "020": "3cd2b7c867eb5b039acb660870ccfca074d487a58d6f18441beca074369e8ece",
+        "021": "63eb6ef36dfd19e039073370e1c74422614c21a02ca6023c89703ce993a589a9",
+        "mixed": "f0014ae76b4ed650e0d2f5f0b3592a3b197d966a7a036dd0c75b5f442bde4923"
+      }
+    },
+    "sources": null
+  },
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33"
+}
