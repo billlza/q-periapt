@@ -1,0 +1,19 @@
+{
+  "available_bytes": 20735614976,
+  "binaries": {
+    "concurrent_service": "aa2158bad4e6c604fb4bfd5a2fb527cf3e47d3af6eceb3f3a90d3204ecb0d9f6",
+    "journal_lifecycle": "2046f28ab2473c914c19487a2a5aba443b99ace06caa2e85a2d79f79c49442d4"
+  },
+  "load": [
+    5.87939453125,
+    7.337890625,
+    7.44189453125
+  ],
+  "pins": {
+    "020-maintenance": "ce8bdaffd4150668d0219ec1592af42b744cb9d9a61e4dd25435acd44c1ab2e3"
+  },
+  "power": "Now drawing from 'AC Power'",
+  "qualified_local_sha256": "90920bb28c0cac7802afcc5e015157cfd196c554b8a127fa6a57e14e6bdc24e8",
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+  "utc": "2026-12-02T23:59:28.407188+00:00"
+}

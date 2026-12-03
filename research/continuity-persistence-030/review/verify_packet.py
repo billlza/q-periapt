@@ -325,13 +325,53 @@ def verify(root):
                 row["profile"]: {k: row["gate"][k] for k in ("pooled_ratio", "blocks_meeting_target", "gate")}
                 for row in checked["rows"] if row["comparison"] == "020-components"
             }
+    if source := inputs.get("updated_maintenance_source"):
+        require(source == pins["updated_maintenance_source"] and source not in inputs["release_sources"]
+                and source not in inputs["linux_sources"], "repeated or unregistered maintenance comparison")
+        mac = service / "evidence" / ("20261202-release-" + source[:8])
+        linux = service / "evidence" / ("20261202-hamilton-" + source[:8])
+        mac_report = run(service / "results.py", mac, "--suite", "release")
+        require(mac_report == read(mac / "results.json") and mac_report["independently_reopened_effects"] == 3840,
+                "different Mac release comparison")
+        runpy.run_path(str(root / service / "replay_supplement.py"))["verify_release_recovery"](root / mac, source)
+        campus = read(linux / "INDEPENDENT_READBACK.json")
+        paired = read(linux / "inputs.json")
+        require(campus["source"] == paired["candidate"]["source_revision"] == source
+                and campus["inputs_sha256"] == checksum(root / linux / "inputs.json")
+                and campus["source_inventory_sha256"] == checksum(root / linux / "SOURCES.json"),
+                "different campus source or binaries")
+        effect_count = 0
+        for kind in ("offered", "throughput"):
+            checked = run(service / "linux_service.py", linux, "--replay", kind, "--pin", campus["inputs_sha256"])
+            require(checked == read(linux / (kind + ".json")), "different campus release comparison")
+            effect_count += checked["effects"]
+        require(effect_count == campus["effects"] == 3840, "incomplete campus application readbacks")
+        results["updated_maintenance_effect_readbacks"] = mac_report["independently_reopened_effects"] + effect_count
+    if source := inputs.get("local_caller_source"):
+        require(source == inputs.get("sampled_cpu_source"), "different source under local sampling")
+        results["local_caller_effect_readbacks"] = 0
+        for name, registration in (("local-call-paths", "ordinary_caller_registration"),
+                                   ("local-frame-paths", "frame_pointer_registration")):
+            directory = service / "evidence" / ("20261203-hamilton-" + name + "-" + source[:8])
+            history = read(directory / "PROVENANCE.json")
+            require(history["source"] == source and history["registration"] == pins[registration]
+                    and history["program_sha256"] == checksum(root / service / "local_call_paths.py")
+                    and history["original_result_sha256"] == checksum(root / directory / "RESULT.json"),
+                    "different caller observation or executable")
+            checked = run(service / "local_call_paths.py", "review", directory)
+            require(checked == read(directory / "READBACK.json") and checked["effects"] == 384
+                    and checked["binary_sha256"] == history["binary_sha256"], "different diagnostic caller population")
+            results["local_caller_effect_readbacks"] += checked["effects"]
     results["total_full_service_effect_readbacks"] = sum((count, results.get("read_only_witness_effect_readbacks", 0),
                                                          results.get("prepared_point_effect_readbacks", 0),
-                                                         results.get("signing_effect_readbacks", 0)))
+                                                         results.get("signing_effect_readbacks", 0),
+                                                         results.get("updated_maintenance_effect_readbacks", 0),
+                                                         results.get("request_roster_effect_readbacks", 0)))
     results["total_diagnostic_effect_readbacks"] = sum((results["diagnostic_effect_readbacks"],
                                                        results.get("cpu_diagnostic_effect_readbacks", 0),
                                                        results.get("sampled_service_effect_readbacks", 0),
-                                                       results.get("sync_trace_effect_readbacks", 0)))
+                                                       results.get("sync_trace_effect_readbacks", 0),
+                                                       results.get("local_caller_effect_readbacks", 0)))
     return results
 
 
