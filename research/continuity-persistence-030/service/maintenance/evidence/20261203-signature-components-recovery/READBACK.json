@@ -1,0 +1,40 @@
+{
+  "checksums": "c590ea494cca5cfce4607d2f8b9fc4a1ca9cc9e39db6f8ddcd67cef5e96803a6",
+  "clippy_sha256": "9f068b1651047c94c9c275ed3c884ebf59d5457ace6a74d1a065c804d07a01e4",
+  "kernel": {
+    "child_exit": 0,
+    "child_limit_observed": [
+      0,
+      1027757
+    ],
+    "one_process_restricted": true,
+    "parent_limit_before_and_after": [
+      1027757,
+      1027757
+    ],
+    "sequential_match": true,
+    "signed_child_original": [
+      1027757,
+      1027757
+    ]
+  },
+  "original_target_reader_job": "19645100",
+  "registration": "a2665a43641b98adbca1436239beb69826bc0a46",
+  "slurm": [
+    "19645115",
+    "COMPLETED",
+    "0:0",
+    "00:06:56",
+    "24",
+    "cn057"
+  ],
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+  "test_source_sha256": "7e992cf2499c08e8395e3f7d2eeda1b326a76f1ee215ae248f0a18186cd6168c",
+  "verified_cases": {
+    "all_signing_roles_reopen_exact_keys_and_cannot_cross_roles_or_identities": "dac61d3ece053459f31e0e092375310d38697bde83e8332bd75026b4a6c1bc45",
+    "every_sync_cut_reconciles_exact_reserved_responder_computations": "ff1601aa2ad419089bfeadd0822ebdd85b786afbd558d8e8ccca8a1c33dfa4c5",
+    "failed_first_write_reconciles_as_absent_before_any_crypto_execution": "128e87cff40220301497c8a24401690eb2439c862f61bd3952e9866b40f701a9",
+    "limited": "9e5532593dcce30ba0d265fd5185f6b88162d2791f2ffe69d34e92a36d1e7cf1",
+    "restored_device_owner_replays_exact_reserved_signature": "b2e9c7f24259f53848ecd0e588d0e7f6508b931d7cc8ddffca4a44f090ed097b"
+  }
+}

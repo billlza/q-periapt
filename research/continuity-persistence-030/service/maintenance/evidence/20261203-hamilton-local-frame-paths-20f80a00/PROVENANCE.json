@@ -1,0 +1,16 @@
+{
+  "binary_sha256": "d4e55182ce0a76f2f745cc99b1c14653ccc5ccc4f87c72c36d14453f4428f8ab",
+  "original_result_sha256": "fc03d537bd6b5ebf19e1106ad7ac97d0dbb9905039d56279c1dd7b347f2aed9a",
+  "original_scripts_replayed": true,
+  "program_sha256": "ccacf56194daca2cde7c20a2f345460a0073ef68b71d7be4ece4c3b877af74b7",
+  "registration": "b75261f0503a4730c2122ae6b180c41fa02a5e73",
+  "slurm": [
+    "19645129",
+    "COMPLETED",
+    "0:0",
+    "00:02:01",
+    "128",
+    "cn120"
+  ],
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838"
+}

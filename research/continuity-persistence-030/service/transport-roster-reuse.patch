@@ -1,0 +1,443 @@
+--- a/research/continuity-identity-candidate/src/connection_transport/client.rs
++++ b/research/continuity-identity-candidate/src/connection_transport/client.rs
+@@ -261,6 +261,8 @@
+             context,
+             ..
+         } = actor;
++        let mut request = journal.request_rosters();
++        let journal = &mut *request;
+         let mut invocation = Invocation::new(self, context, run)?;
+         archives
+             .require(journal, context, input.session)
+--- a/research/continuity-identity-candidate/src/connection_transport/server.rs
++++ b/research/continuity-identity-candidate/src/connection_transport/server.rs
+@@ -22,6 +22,8 @@
+             context,
+             signer,
+         } = actor;
++        let mut request_rosters = journal.request_rosters();
++        let journal = &mut *request_rosters;
+         self.binding(context, false)?;
+         let deadline = limits.deadline()?;
+         check(context, cancel, deadline, &mut clock)?;
+--- a/research/continuity-identity-candidate/src/durable.rs
++++ b/research/continuity-identity-candidate/src/durable.rs
+@@ -645,6 +645,7 @@
+     }
+ }
+ struct Active {
++    request_rosters: Option<rosters::RosterDecodeCache>,
+     db: OwnedDatabase,
+     key: JournalKey,
+     owner: [u8; 32],
+@@ -659,16 +660,7 @@
+         self.anchor.as_ref().map(|a| &a.client)
+     }
+     fn load_image(&self) -> Result<Image, DurableError> {
+-        let (image, pending) = write_intent::load_snapshot_with_client(
+-            &self.db,
+-            &self.key,
+-            self.owner,
+-            self.anchor_client(),
+-        )?;
+-        if pending.is_some() {
+-            return Err(DurableError::Suspended);
+-        }
+-        Ok(image)
++        write_intent::load_active_image(self)
+     }
+ }
+ 
+@@ -680,6 +672,58 @@
+ pub struct DeviceJournal {
+     active: Option<Active>,
+ }
++
++#[cfg(all(
++    feature = "connection-tls",
++    not(all(target_arch = "wasm32", target_os = "unknown"))
++))]
++mod public_roster_scope {
++    use super::DeviceJournal;
++    use std::ops::{Deref, DerefMut};
++
++    /// Keeps only pure verification of signed public rosters until this request ends.
++    pub(crate) struct Request<'a> {
++        journal: &'a mut DeviceJournal,
++        installed: bool,
++    }
++
++    impl DeviceJournal {
++        pub(crate) fn request_rosters(&mut self) -> Request<'_> {
++            let installed = self.active.as_mut().is_some_and(|active| {
++                if active.request_rosters.is_some() {
++                    return false;
++                }
++                active.request_rosters = Some(Default::default());
++                true
++            });
++            Request {
++                journal: self,
++                installed,
++            }
++        }
++    }
++    impl Deref for Request<'_> {
++        type Target = DeviceJournal;
++        fn deref(&self) -> &DeviceJournal {
++            self.journal
++        }
++    }
++    impl DerefMut for Request<'_> {
++        fn deref_mut(&mut self) -> &mut DeviceJournal {
++            self.journal
++        }
++    }
++    impl Drop for Request<'_> {
++        fn drop(&mut self) {
++            if self.installed {
++                if let Some(active) = &mut self.journal.active {
++                    active.request_rosters = None;
++                }
++            }
++        }
++    }
++}
++
+ #[cfg_attr(
+     not(all(target_arch = "wasm32", target_os = "unknown")),
+     maybe_async::must_be_sync
+@@ -778,6 +822,7 @@
+         tests::provisioning::genesis_boundary("after-publication", &id, image_hash(&sealed));
+         Ok(Self {
+             active: Some(Active {
++                request_rosters: None,
+                 db,
+                 key,
+                 owner,
+@@ -835,6 +880,7 @@
+         account_authority::admit_reopen(&image, None, &key, None)?;
+         Ok(Self {
+             active: Some(Active {
++                request_rosters: None,
+                 db,
+                 key,
+                 owner,
+@@ -1217,7 +1263,16 @@
+     Ok(wire)
+ }
+ fn unseal(key: &JournalKey, owner: [u8; 32], wire: &[u8]) -> Result<Image, DurableError> {
+-    match unseal_image(key, owner, wire) {
++    unseal_with_rosters(key, owner, wire, rosters::RosterDecodeCache::default())
++}
++
++fn unseal_with_rosters(
++    key: &JournalKey,
++    owner: [u8; 32],
++    wire: &[u8],
++    cache: rosters::RosterDecodeCache,
++) -> Result<Image, DurableError> {
++    match unseal_image(key, owner, wire, cache) {
+         Err(DurableError::Protocol(Error::Encoding)) => Err(DurableError::Corrupt),
+         result => result,
+     }
+@@ -1230,7 +1285,12 @@
+         (true, true) => (b"QPVLT024", b"QPVIMG24"),
+     }
+ }
+-fn unseal_image(key: &JournalKey, owner: [u8; 32], wire: &[u8]) -> Result<Image, DurableError> {
++fn unseal_image(
++    key: &JournalKey,
++    owner: [u8; 32],
++    wire: &[u8],
++    cache: rosters::RosterDecodeCache,
++) -> Result<Image, DurableError> {
+     if !(HEADER + 16 + 115..=HEADER + 16 + MAX_IMAGE).contains(&wire.len()) {
+         return Err(DurableError::Corrupt);
+     }
+@@ -1381,7 +1441,7 @@
+         account_authority,
+         authority_access: None,
+         enrollment_completion: None,
+-        roster_decode_cache: rosters::RosterDecodeCache::default(),
++        roster_decode_cache: cache,
+     };
+     if let Some(scope) = image.account_authority {
+         scope.check_shape(&image)?;
+--- a/research/continuity-identity-candidate/src/durable/anchoring.rs
++++ b/research/continuity-identity-candidate/src/durable/anchoring.rs
+@@ -574,6 +574,7 @@
+         }
+         let account_authority = admission.admit(&image, pending.as_ref(), &key)?;
+         let mut active = Active {
++            request_rosters: None,
+             db,
+             key,
+             owner,
+--- a/research/continuity-identity-candidate/src/durable/cancellation.rs
++++ b/research/continuity-identity-candidate/src/durable/cancellation.rs
+@@ -483,6 +483,7 @@
+             _ => return Err(DurableError::Conflict),
+         }
+         let mut active = Active {
++            request_rosters: None,
+             db: db.into(),
+             key,
+             owner,
+--- a/research/continuity-identity-candidate/src/durable/messages/closure/archive.rs
++++ b/research/continuity-identity-candidate/src/durable/messages/closure/archive.rs
+@@ -381,6 +381,7 @@
+         // An aggregate intent may also belong to another operation. Only its
+         // already authenticated original command is reconciled, without new work.
+         let mut active = Active {
++            request_rosters: None,
+             db: db.into(),
+             key,
+             owner: image.owner,
+--- a/research/continuity-identity-candidate/src/durable/messages/fanout/archive.rs
++++ b/research/continuity-identity-candidate/src/durable/messages/fanout/archive.rs
+@@ -222,6 +222,7 @@
+             })
+             .transpose()?;
+         let mut active = Active {
++            request_rosters: None,
+             db: db.into(),
+             key,
+             owner: image.owner,
+--- a/research/continuity-identity-candidate/src/durable/messages/tests.rs
++++ b/research/continuity-identity-candidate/src/durable/messages/tests.rs
+@@ -3352,3 +3352,57 @@
+         );
+     }
+ }
++
++#[cfg(feature = "connection-tls")]
++#[test]
++fn request_roster_memo_ends_on_unwind_and_preserves_live_expiry_checks() {
++    let mut pair = Pair::new();
++    pair.activate();
++    let short = rosters::tests::update_with_validity(
++        pair.f.initiator_device(),
++        90,
++        2,
++        true,
++        crate::Validity::new(100, 160).expect("short interval"),
++    );
++    pair.ji
++        .install_roster(&short, 150)
++        .expect("install short-lived roster");
++    let before = pair.ji.test_snapshot().digest;
++    let unwind = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
++        let mut request = pair.ji.request_rosters();
++        let id = request
++            .next_message_id(&pair.f.initiator, pair.session, 159)
++            .expect("current owner");
++        {
++            let mut nested = request.request_rosters();
++            assert_eq!(
++                nested
++                    .next_message_id(&pair.f.initiator, pair.session, 159)
++                    .expect("same verified inputs"),
++                id
++            );
++        }
++        assert!(request
++            .active
++            .as_ref()
++            .expect("open journal")
++            .request_rosters
++            .is_some());
++        assert!(matches!(
++            request.next_message_id(&pair.f.initiator, pair.session, 160),
++            Err(DurableError::Protocol(Error::Validity))
++        ));
++        panic!("injected host unwind");
++    }));
++    let reason = unwind.expect_err("host callback must unwind");
++    assert_eq!(reason.downcast_ref::<&str>(), Some(&"injected host unwind"));
++    assert!(pair
++        .ji
++        .active
++        .as_ref()
++        .expect("unchanged owner")
++        .request_rosters
++        .is_none());
++    assert_eq!(pair.ji.test_snapshot().digest, before);
++}
+--- a/research/continuity-identity-candidate/src/durable/messages/tests/fanout/installation.rs
++++ b/research/continuity-identity-candidate/src/durable/messages/tests/fanout/installation.rs
+@@ -191,6 +191,7 @@
+         assert_eq!(image.protection, Protection::Local);
+         *journal = DeviceJournal {
+             active: Some(Active {
++                request_rosters: None,
+                 db: db.into(),
+                 key,
+                 owner,
+--- a/research/continuity-identity-candidate/src/durable/rosters/decode_cache.rs
++++ b/research/continuity-identity-candidate/src/durable/rosters/decode_cache.rs
+@@ -1,7 +1,7 @@
+ // SPDX-License-Identifier: Apache-2.0 OR MIT
+-//! Reuse timeless signature/codec verification within one authenticated image.
++//! Reuse timeless signature/codec verification for byte-identical public rosters.
+ use super::{DurableError, VerifiedRoster, MAX_ROSTERS};
+-use std::sync::Mutex;
++use std::sync::{Arc, Mutex};
+ use zeroize::Zeroizing;
+ 
+ // This limits encoded cache inputs, not accepted roster size or journal capacity.
+@@ -19,12 +19,12 @@
+     encoded_bytes: usize,
+ }
+ 
+-/// Private to one decoded Image, dropped with it and absent from sealed bytes.
++/// Scoped to a decoded image or one native transport invocation, and absent from sealed bytes.
+ /// The complete input includes account, family, checkpoint, root and signed wire.
+ /// This memo never caches current time, membership, image scope or witness state.
+-#[derive(Default)]
++#[derive(Clone, Default)]
+ pub(in crate::durable) struct RosterDecodeCache {
+-    state: Mutex<State>,
++    state: Arc<Mutex<State>>,
+ }
+ 
+ impl RosterDecodeCache {
+--- a/research/continuity-identity-candidate/src/durable/tests.rs
++++ b/research/continuity-identity-candidate/src/durable/tests.rs
+@@ -553,6 +553,7 @@
+     (
+         DeviceJournal {
+             active: Some(Active {
++                request_rosters: None,
+                 db: db.into(),
+                 key,
+                 owner,
+@@ -1311,6 +1312,7 @@
+     drop(active.db);
+     let (db, remaining, count, _) = fault_database_path(path, after);
+     journal.active = Some(Active {
++        request_rosters: None,
+         db: db.into(),
+         ..active
+     });
+--- a/research/continuity-identity-candidate/src/durable/write_intent.rs
++++ b/research/continuity-identity-candidate/src/durable/write_intent.rs
+@@ -183,7 +183,13 @@
+         let mut auth = authenticator(&active.key)?;
+         auth.update(&wire);
+         wire.extend_from_slice(&auth.finalize().into_bytes());
+-        Self::decode(&active.key, active.owner, active.id, &wire)
++        Self::decode_with_rosters(
++            &active.key,
++            active.owner,
++            active.id,
++            &wire,
++            image.roster_decode_cache.clone(),
++        )
+     }
+     fn decode(
+         key: &JournalKey,
+@@ -191,7 +197,17 @@
+         id: [u8; 32],
+         wire: &[u8],
+     ) -> Result<Self, DurableError> {
+-        match Self::decode_checked(key, owner, id, wire) {
++        Self::decode_with_rosters(key, owner, id, wire, rosters::RosterDecodeCache::default())
++    }
++
++    fn decode_with_rosters(
++        key: &JournalKey,
++        owner: [u8; 32],
++        id: [u8; 32],
++        wire: &[u8],
++        cache: rosters::RosterDecodeCache,
++    ) -> Result<Self, DurableError> {
++        match Self::decode_checked(key, owner, id, wire, cache) {
+             Err(DurableError::Protocol(Error::Encoding)) => Err(DurableError::Corrupt),
+             result => result,
+         }
+@@ -201,6 +217,7 @@
+         owner: [u8; 32],
+         id: [u8; 32],
+         wire: &[u8],
++        cache: rosters::RosterDecodeCache,
+     ) -> Result<Self, DurableError> {
+         if !(INTENT_HEADER + HEADER + 16 + 115 + 32
+             ..=INTENT_HEADER + MAX_BOUND_BINDING_BYTES + MAX_TARGET + 32)
+@@ -280,7 +297,7 @@
+         if image_hash(&target) != next_digest {
+             return Err(DurableError::Corrupt);
+         }
+-        let next = unseal(key, owner, &target)?;
++        let next = unseal_with_rosters(key, owner, &target, cache)?;
+         if next.id != id || next.revision != next_revision {
+             return Err(DurableError::Conflict);
+         }
+@@ -457,13 +474,46 @@
+     admission: SnapshotAdmission<'_>,
+     client: Option<&crate::AnchorClient>,
+ ) -> Result<(Image, Option<PendingIntent>), DurableError> {
++    load_pending_with_rosters(
++        db,
++        key,
++        owner,
++        admission,
++        client,
++        rosters::RosterDecodeCache::default(),
++    )
++}
++
++pub(super) fn load_active_image(active: &Active) -> Result<Image, DurableError> {
++    let (image, pending) = load_pending_with_rosters(
++        &active.db,
++        &active.key,
++        active.owner,
++        SnapshotAdmission::Ordinary,
++        active.anchor_client(),
++        active.request_rosters.clone().unwrap_or_default(),
++    )?;
++    if pending.is_some() {
++        return Err(DurableError::Suspended);
++    }
++    Ok(image)
++}
++
++fn load_pending_with_rosters(
++    db: &Database,
++    key: &JournalKey,
++    owner: [u8; 32],
++    admission: SnapshotAdmission<'_>,
++    client: Option<&crate::AnchorClient>,
++    cache: rosters::RosterDecodeCache,
++) -> Result<(Image, Option<PendingIntent>), DurableError> {
+     let read = db.begin_read().map_err(storage)?;
+     let table = image_table(&read)?;
+     let value = table
+         .get("image")
+         .map_err(storage)?
+         .ok_or(DurableError::Corrupt)?;
+-    let image = unseal(key, owner, value.value())?;
++    let image = unseal_with_rosters(key, owner, value.value(), cache)?;
+     let pending = table.get("pending").map_err(storage)?;
+     let root_fence = table.get("account-root-fence").map_err(storage)?;
+     let witness_fence = table.get(witness_handoff::ROW).map_err(storage)?;
+--- a/research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/operating/process.rs
++++ b/research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/operating/process.rs
+@@ -37,6 +37,7 @@
+         ..
+     } = selected;
+     let mut active = Active {
++        request_rosters: None,
+         db: db.into(),
+         key,
+         owner: image.owner,
+--- a/research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/operating/storage.rs
++++ b/research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/operating/storage.rs
+@@ -11,6 +11,7 @@
+     drop(old.db);
+     let (db, remaining, count, _) = crate::durable::tests::fault_database_path(path, after);
+     journal.active = Some(Active {
++        request_rosters: None,
+         db: db.into(),
+         ..old
+     });
