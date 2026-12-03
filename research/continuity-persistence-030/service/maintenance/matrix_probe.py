@@ -1,6 +1,5 @@
 """Time the original ExpandA call on exact signed inputs before considering a provider change."""
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -32,10 +31,10 @@ def instrument(provider):
     for file,old,new in (
         (lib,"mod ml_dsa;",DECLARATION+"\nmod ml_dsa;"),
         (algorithm,"\n    let cap_a_hat: [[T; L]; K] = expand_a::<CTEST, K, L>(rho);\n",
-         "\n    let mark = crate::std::time::Instant::now();\n    let cap_a_hat: [[T; L]; K] = expand_a::<CTEST, K, L>(rho);\n"
+         "\n    let mark = std::time::Instant::now();\n    let cap_a_hat: [[T; L]; K] = expand_a::<CTEST, K, L>(rho);\n"
          "    let ns = u64::try_from(mark.elapsed().as_nanos()).expect(\"isolated matrix interval\");\n"
-         "    crate::MATRIX_NS.fetch_add(ns, core::sync::atomic::Ordering::Relaxed);\n"
-         "    crate::MATRIX_CALLS.fetch_add(1, core::sync::atomic::Ordering::Relaxed);\n")):
+         "    let _previous_ns = crate::MATRIX_NS.fetch_add(ns, core::sync::atomic::Ordering::Relaxed);\n"
+         "    let _previous_calls = crate::MATRIX_CALLS.fetch_add(1, core::sync::atomic::Ordering::Relaxed);\n")):
         before=digest(file)
         text=file.read_text()
         require(text.count(old)==1,"different original ML-DSA instrumentation site")
