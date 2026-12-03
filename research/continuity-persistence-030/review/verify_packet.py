@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import runpy
 import shutil
 import subprocess
 import sys
@@ -101,6 +102,35 @@ def linux_native_packages(root, directory, source, read):
             and installed["native_distribution"]["sha256"] == loader["original_archives"]["hamilton"],
             "different campus loader or C probe evidence")
     return identical
+
+
+def original_sync_traces(root, files, directory, program, read):
+    parser = runpy.run_path(str(root / program))["parsed"]
+    original = read(directory / "RESULT.json")
+    validated = 0
+    for label, case in original["cases"].items():
+        folder = directory / label
+        archive = folder / "original-traces.zip"
+        require(archive.as_posix() in files and checksum(root / archive) == case["original_archive_sha256"],
+                "different original system call capture")
+        with ZipFile(root / archive) as z, tempfile.TemporaryDirectory() as tmp:
+            entries = z.infolist()
+            require(len(entries) == len(case["original_traces"]) and
+                    {entry.filename for entry in entries} == set(case["original_traces"]), "different traced threads")
+            paths = []
+            for entry in entries:
+                require(re.fullmatch(r"syscalls\.[0-9]+", entry.filename), "unexpected trace filename")
+                raw = z.read(entry)
+                require(hashlib.sha256(raw).hexdigest() == case["original_traces"][entry.filename],
+                        "different original thread trace")
+                path = Path(tmp) / entry.filename
+                path.write_bytes(raw)
+                paths.append(path)
+            rows, digests = parser(paths, read(folder / "clock.json"), read(folder / "clock-offsets.json"))
+        require(rows == read(folder / "intervals.json") and digests == case["original_traces"],
+                "different normalized file-sync calls")
+        validated += len(rows)
+    return validated
 
 
 def verify(root):
@@ -255,6 +285,9 @@ def verify(root):
         require(syncs == read(directory / "READBACK.json") and syncs["effects"] == 384,
                 "different syscall windows or application receipts")
         results["sync_trace_effect_readbacks"] = syncs["effects"]
+        if inputs.get("include_original_syscall_traces"):
+            results["original_file_sync_calls"] = original_sync_traces(
+                root, files, directory, service / "linux_sync_windows.py", read)
     if source := inputs.get("concurrent_signing_source"):
         require(source == inputs.get("prepared_point_source"), "different signing control")
         directory = service / "evidence" / ("20261202-hamilton-components-" + source[:8])

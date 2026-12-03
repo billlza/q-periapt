@@ -1,0 +1,195 @@
+{
+  "binary_sha256": "9b415f6a95717236738d2dbac50ddee59d6958922a7f06bcd98cd0ec8ea83895",
+  "effects": 384,
+  "roles": {
+    "qp-client": {
+      "depth_counts": {
+        "1": 1860,
+        "12": 1,
+        "13": 1,
+        "15": 1,
+        "2": 1059,
+        "3": 16,
+        "4": 14,
+        "5": 9,
+        "6": 3,
+        "8": 2
+      },
+      "samples": 2966,
+      "top_stacks": [
+        [
+          [
+            "concurrent_service _RINvNtNtCsbmKBBXPEplV_6keccak8backends4soft8keccak_pyKj18_ECs4lgoFKjGc7D_39q_periapt_continuity_identity_candidate"
+          ],
+          710
+        ],
+        [
+          [
+            "concurrent_service _RINvCsiaSwCcLHjer_6keccak8keccak_pyEB2_.llvm.772373894946429401"
+          ],
+          286
+        ],
+        [
+          [
+            "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl17montgomery_reduce.llvm.9914676212125253990",
+            "[unknown] [unknown]"
+          ],
+          190
+        ],
+        [
+          [
+            "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl3add",
+            "[unknown] [unknown]"
+          ],
+          172
+        ],
+        [
+          [
+            "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl3sub",
+            "[unknown] [unknown]"
+          ],
+          97
+        ],
+        [
+          [
+            "concurrent_service _RINvNtNtNtCs2s9gQtTJwIv_13crypto_bigint4uint3mul9karatsuba18widening_mul_fixedKj4_KB1f_ECs3JWeSA7nIq3_4p256.llvm.9914676212125253990"
+          ],
+          94
+        ],
+        [
+          [
+            "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl17montgomery_reduce.llvm.9914676212125253990"
+          ],
+          94
+        ],
+        [
+          [
+            "concurrent_service _RNvXse_NtNtCs3JWeSA7nIq3_4p25610arithmetic5fieldNtB5_12FieldElementNtCs2L7uEwuQ3vp_2ff5Field4sqrt"
+          ],
+          78
+        ],
+        [
+          [
+            "concurrent_service _RNvXs_NtCsdWGVzJcQ0Sf_10primeorder16point_arithmeticNtB4_21EquationAIsMinusThreeINtNtB4_6sealed15PointArithmeticNtCs3JWeSA7nIq3_4p2568NistP256E15double_in_placeCs4lgoFKjGc7D_39q_periapt_continuity_identity_candidate",
+            "[unknown] [unknown]"
+          ],
+          74
+        ],
+        [
+          [
+            "concurrent_service _RINvNtCskzHCTCN0stZ_7fips2047hashing12rej_ntt_polyKb0_EB4_",
+            "[unknown] [unknown]"
+          ],
+          71
+        ],
+        [
+          [
+            "concurrent_service _RINvNtCskzHCTCN0stZ_7fips2043ntt7inv_nttKj6_EB4_"
+          ],
+          64
+        ],
+        [
+          [
+            "concurrent_service _RNvNtCskzHCTCN0stZ_7fips20410conversion10bit_unpack"
+          ],
+          56
+        ]
+      ]
+    },
+    "qp-receiver": {
+      "depth_counts": {
+        "1": 1418,
+        "12": 1,
+        "14": 1,
+        "15": 1,
+        "2": 711,
+        "3": 19,
+        "4": 18,
+        "5": 13,
+        "6": 9,
+        "7": 3,
+        "8": 5,
+        "9": 2
+      },
+      "samples": 2201,
+      "top_stacks": [
+        [
+          [
+            "concurrent_service _RINvNtNtCsbmKBBXPEplV_6keccak8backends4soft8keccak_pyKj18_ECs4lgoFKjGc7D_39q_periapt_continuity_identity_candidate"
+          ],
+          533
+        ],
+        [
+          [
+            "concurrent_service _RINvCsiaSwCcLHjer_6keccak8keccak_pyEB2_.llvm.772373894946429401"
+          ],
+          204
+        ],
+        [
+          [
+            "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl3add",
+            "[unknown] [unknown]"
+          ],
+          145
+        ],
+        [
+          [
+            "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl17montgomery_reduce.llvm.9914676212125253990",
+            "[unknown] [unknown]"
+          ],
+          117
+        ],
+        [
+          [
+            "concurrent_service _RINvNtNtNtCs2s9gQtTJwIv_13crypto_bigint4uint3mul9karatsuba18widening_mul_fixedKj4_KB1f_ECs3JWeSA7nIq3_4p256.llvm.9914676212125253990"
+          ],
+          76
+        ],
+        [
+          [
+            "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl17montgomery_reduce.llvm.9914676212125253990"
+          ],
+          58
+        ],
+        [
+          [
+            "concurrent_service _RNvNtNtNtCs3JWeSA7nIq3_4p25610arithmetic5field10field_impl3sub",
+            "[unknown] [unknown]"
+          ],
+          52
+        ],
+        [
+          [
+            "concurrent_service _RNvXse_NtNtCs3JWeSA7nIq3_4p25610arithmetic5fieldNtB5_12FieldElementNtCs2L7uEwuQ3vp_2ff5Field4sqrt"
+          ],
+          50
+        ],
+        [
+          [
+            "concurrent_service _RINvNtCskzHCTCN0stZ_7fips2043ntt7inv_nttKj6_EB4_"
+          ],
+          43
+        ],
+        [
+          [
+            "concurrent_service _RNvXs_NtCsdWGVzJcQ0Sf_10primeorder16point_arithmeticNtB4_21EquationAIsMinusThreeINtNtB4_6sealed15PointArithmeticNtCs3JWeSA7nIq3_4p2568NistP256E15double_in_placeCs4lgoFKjGc7D_39q_periapt_continuity_identity_candidate",
+            "[unknown] [unknown]"
+          ],
+          39
+        ],
+        [
+          [
+            "concurrent_service _RNvNtNtCs83qiMVngkqx_4sha26sha2567x86_sha8compress"
+          ],
+          38
+        ],
+        [
+          [
+            "concurrent_service _RNvXs_NtCsdWGVzJcQ0Sf_10primeorder16point_arithmeticNtB4_21EquationAIsMinusThreeINtNtB4_6sealed15PointArithmeticNtCs3JWeSA7nIq3_4p2568NistP256E15double_in_placeCs4lgoFKjGc7D_39q_periapt_continuity_identity_candidate"
+          ],
+          37
+        ]
+      ]
+    }
+  }
+}
