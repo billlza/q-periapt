@@ -1,0 +1,31 @@
+{
+  "adjusted_patch_sha256": "ac9a2c2e8e07cc308a508529472d95d8713f94d0e33649baca7fbd0175d7f63c",
+  "changed_file": "research/continuity-identity-candidate/src/durable/messages/tests.rs",
+  "original_clippy_stderr_sha256": "27efa04c2c713f4c5d77a040f90a9fdeecb7b4856db6d7ee0f228545269f130d",
+  "original_job": "19645145",
+  "original_status": [
+    "19645145",
+    "FAILED",
+    "101:0",
+    "00:06:28",
+    "24",
+    "cn027"
+  ],
+  "passed_cases": {
+    "committed_roster_revocation_fences_cached_messages_and_bootstrap_after_restart": 1,
+    "component_signing_tests": 1,
+    "every_sync_cut_reconciles_exact_reserved_responder_computations": 1,
+    "installed_roster_expiry_blocks_cached_context_but_retained_renewal_recovers_messages": 1,
+    "prepared_point_tests": 1,
+    "ready_observations": 2,
+    "rekey_offer_requires_the_designated_identity_and_current_rosters": 1,
+    "request_roster_memo_ends_on_unwind_and_preserves_live_expiry_checks": 1,
+    "restored_device_owner_replays_exact_reserved_signature": 1
+  },
+  "previous_patch_sha256": "c0a5e91aaada9658c4490f693c1e88168af757eed325423a3bf56f2d43cc365c",
+  "reason": "The historical test deliberately invoked a host unwind with a panic macro. Use the existing explicit unwind injection and check the original payload and guard destruction.",
+  "two_unstarted_timing_jobs": [
+    "19645174",
+    "19645175"
+  ]
+}

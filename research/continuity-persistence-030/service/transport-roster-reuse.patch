@@ -251,7 +251,7 @@
 +            request.next_message_id(&pair.f.initiator, pair.session, 160),
 +            Err(DurableError::Protocol(Error::Validity))
 +        ));
-+        panic!("injected host unwind");
++        std::panic::resume_unwind(Box::new("injected host unwind"));
 +    }));
 +    let reason = unwind.expect_err("host callback must unwind");
 +    assert_eq!(reason.downcast_ref::<&str>(), Some(&"injected host unwind"));

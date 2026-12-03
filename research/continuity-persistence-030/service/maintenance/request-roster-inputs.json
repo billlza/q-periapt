@@ -31,7 +31,7 @@
       "request-rosters"
     ]
   },
-  "patch_sha256": "c0a5e91aaada9658c4490f693c1e88168af757eed325423a3bf56f2d43cc365c",
+  "patch_sha256": "ac9a2c2e8e07cc308a508529472d95d8713f94d0e33649baca7fbd0175d7f63c",
   "runtime_files": {
     "research/continuity-identity-candidate/src/connection_transport/client.rs": {
       "after": "1444b4a97aee091f0eabbe89135c13f99cb22d87745c9f919c11be1d57514cd3",
@@ -62,7 +62,7 @@
       "before": "08e431aa9bbfb98062545b8d641c38bd8955ba9ea41bdd4824ee1e610f5cc1f9"
     },
     "research/continuity-identity-candidate/src/durable/messages/tests.rs": {
-      "after": "2a5b895d4933403e8a652dbddd0f0342edc158866ae8ee5df28437aa920ba618",
+      "after": "3a83ae5f127f0e16eabb63828b9c0b0274bbe4d54948d49ffe54e004c9e50842",
       "before": "3f1ef2cf7cdbb65262c3f7406aa8238d41a327b2789b2a96c95d3e8f4466ada5"
     },
     "research/continuity-identity-candidate/src/durable/messages/tests/fanout/installation.rs": {
