@@ -1,0 +1,12 @@
+{
+  "candidate_source": "460d24d2c5f87864f2b35314a0bd02d4220c017b",
+  "consumer": "independent session CLI",
+  "entry_point": "q-periapt-continuity-witness serve",
+  "files": {
+    "EVALUATION.json": "acde6ac8ec456a9901c513a3bfdeb45c05c1311d6216d07d672a1b989b79f478",
+    "NATIVE.json": "9458a9269f260d9c6d247560d3bd6f5173af60526230e464f7bcdec2941be8e9",
+    "OUTCOMES.json": "804a4397e5d65a7cb9545a679ca147f5727c30be627e00fe8e6ca159de6fe2a4",
+    "public.zip": "266275af97b27deb905dd54fce88ed2e98931dc33ad3d247842b094699f8b45a"
+  },
+  "predecessor_source": "d33e715e514c4bb82796594860128eb0ef01dbca"
+}

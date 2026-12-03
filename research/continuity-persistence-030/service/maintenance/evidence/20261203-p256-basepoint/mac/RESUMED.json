@@ -1,0 +1,23 @@
+{
+  "partial_files": {
+    "021/offered": {
+      "offered.zip": "396d4741c7b530defcc1942dc4942ea2552d00d5c14913b817cb10ce50d3657b"
+    }
+  },
+  "resumed_on": {
+    "available_bytes": 314106466304,
+    "load": [
+      4.88818359375,
+      13.3232421875,
+      15.20849609375
+    ],
+    "model": "Mac16,5",
+    "power": "Now drawing from 'AC Power'",
+    "system": "26.7.3",
+    "time": "2026-12-03T13:32:43.596904+00:00"
+  },
+  "valid_prefix": [
+    "mixed/offered",
+    "mixed/throughput"
+  ]
+}

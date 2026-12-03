@@ -1,0 +1,50 @@
+{
+  "build_slurm": [
+    "19646961",
+    "COMPLETED",
+    "0:0",
+    "00:01:58",
+    "128",
+    "cn120"
+  ],
+  "files": {
+    "020/inputs.json": "38b3780f3f54be260926e6475fcc05c3b180f8c8e5bb06d6d89357ac726c2d00",
+    "020/offered-environment.json": "1e8edfb8974b3216ec57036d5daef257f9ebcdddbed35c6015fc343904ce7952",
+    "020/offered.json": "187da7f561cffa74ac709e062c3bc7ba0dbbbd860d9cd9fc2af2b542e920a66a",
+    "020/offered.zip": "e407b29609c0d3f9134cbd1ffb2256120cec31c2d602929fabedb8bf68d457dc",
+    "020/throughput-environment.json": "1e8edfb8974b3216ec57036d5daef257f9ebcdddbed35c6015fc343904ce7952",
+    "020/throughput.json": "a123843c771127c5ddad5cf416381eb318bc96051334e93f5b77c6f0a14ecc6d",
+    "020/throughput.zip": "82cb052a86f1b22bf27acf9bf9dcbe5458eccc1cc6d4ca010245a64747eae36c",
+    "021/inputs.json": "341c8a13092c3f040045e2923e461c752a3747697caa24e33e78459aeb41c767",
+    "021/offered-environment.json": "1e8edfb8974b3216ec57036d5daef257f9ebcdddbed35c6015fc343904ce7952",
+    "021/offered.json": "4c63500842370bb0be861e05a42b200754e307d84be16e5215628a7ad3b4045f",
+    "021/offered.zip": "959df17aaa95a9a9920da76420e0065e646df5284a5d82b4790b6b10435ec754",
+    "021/throughput-environment.json": "1e8edfb8974b3216ec57036d5daef257f9ebcdddbed35c6015fc343904ce7952",
+    "021/throughput.json": "bee88fc05df81adb1e0962d8d825b3d88c02cb285ee2fdc122070db68dfcc332",
+    "021/throughput.zip": "36db5dc26e3965277e1f88b9297077fe41912f7e5c9f47d8aecdd0434880fd40",
+    "BUILD_ENVIRONMENT.json": "02dbbef78a91e41cfd475e103f2f97286c024af1d3a4aec2d965a384d4fb50fd",
+    "COMPLETED.json": "b13807a588a91860a1f36cca8ccd72242ac5fd9d1a394138b03d4d0ba6f90695",
+    "ENVIRONMENT.json": "fe150462c6dcaa71a34a86050d3bc7aad0fbd9eade7ff32e75a46b1730c19c8f",
+    "EXIT_CODE": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "PREMEASUREMENT.json": "e9d3276a4ee89598881b1876854334eac183ce1cc2dfb79364dfdf19db45207c",
+    "SOURCES.json": "7de0040cf04f748da3a971407893bb7e20a56a286fee8f3f0d45729485b19951",
+    "SUMMARY.json": "16b3b2e6212e8037673805eaa0dce97d032d6f9368a134e19deb5fa6024e2dc1",
+    "mixed/inputs.json": "51dbf586b53a780ea28be51ebdb72e51aa65151df3948119f81edf93eaf802e4",
+    "mixed/offered-environment.json": "1e8edfb8974b3216ec57036d5daef257f9ebcdddbed35c6015fc343904ce7952",
+    "mixed/offered.json": "b0035140fcbb763d8c057a581caea8afed8661d0341ee3dbdae053f594301ea3",
+    "mixed/offered.zip": "178ee57b78ed67a02e96393d50c7ed9ee97f49f2b644134736f836c341e4ab7a",
+    "mixed/throughput-environment.json": "1e8edfb8974b3216ec57036d5daef257f9ebcdddbed35c6015fc343904ce7952",
+    "mixed/throughput.json": "bc53f649310d5f31e9a73a934382aebe82b1bd59325acb171db24f42887b98e4",
+    "mixed/throughput.zip": "f51d268ad06c5a5345fdd54ac65603603c83d00f484e99aa99acea86c02f7175"
+  },
+  "slurm": [
+    "19647751",
+    "COMPLETED",
+    "0:0",
+    "00:09:39",
+    "128",
+    "cn120"
+  ],
+  "source_tools": "ab652d4b72933c05f2334975da2589f287dad0307851f65c7d53a9f5988174b4",
+  "timing_script": "19e9242980e6cce8fc31206da4808c2bd516b674d48df6efaffece219c356825"
+}

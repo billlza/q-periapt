@@ -1,0 +1,17 @@
+{
+  "corrected_job": "19647781",
+  "errors": [
+    "unnecessary qualification",
+    "unused result of type `u64`",
+    "unused result of type `u64`"
+  ],
+  "original_clock_registration": "637d471329a38171e1dee46c78e817423d771be2",
+  "slurm": [
+    "19647761",
+    "FAILED",
+    "1:0",
+    "00:00:21",
+    "128",
+    "cn120"
+  ]
+}

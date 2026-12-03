@@ -1,0 +1,542 @@
+{
+  "candidate-1": {
+    "effects": 48,
+    "handler_ms_per_confirmation": 38.648059770833335,
+    "signing_ms_per_confirmation": 23.819774895833334,
+    "widths": [
+      {
+        "dispatch": {
+          "calls": 1046,
+          "ns": 1143349195,
+          "us_per_call": 1093.0680640535372
+        },
+        "ecdsa": {
+          "calls": 1046,
+          "ns": 78072343,
+          "us_per_call": 74.63895124282983
+        },
+        "join": {
+          "calls": 1046,
+          "ns": 634233,
+          "us_per_call": 0.6063413001912046
+        },
+        "ml_dsa": {
+          "calls": 1046,
+          "ns": 1090385981,
+          "us_per_call": 1042.4340162523902
+        },
+        "signature": {
+          "calls": 1046,
+          "ns": 1139851190,
+          "us_per_call": 1089.7238910133842
+        },
+        "spawn": {
+          "calls": 1046,
+          "ns": 46940627,
+          "us_per_call": 44.876316443594646
+        }
+      },
+      {
+        "dispatch": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "ecdsa": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "join": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "ml_dsa": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "signature": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "spawn": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        }
+      },
+      {
+        "dispatch": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "ecdsa": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "join": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "ml_dsa": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "signature": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "spawn": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        }
+      },
+      {
+        "dispatch": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "ecdsa": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "join": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "ml_dsa": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "signature": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "spawn": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        }
+      }
+    ]
+  },
+  "candidate-4": {
+    "effects": 192,
+    "handler_ms_per_confirmation": 35.38123675,
+    "signing_ms_per_confirmation": 19.006592411458332,
+    "widths": [
+      {
+        "dispatch": {
+          "calls": 1332,
+          "ns": 1416824622,
+          "us_per_call": 1063.6821486486485
+        },
+        "ecdsa": {
+          "calls": 1332,
+          "ns": 101687265,
+          "us_per_call": 76.34179054054054
+        },
+        "join": {
+          "calls": 1332,
+          "ns": 2978056,
+          "us_per_call": 2.235777777777778
+        },
+        "ml_dsa": {
+          "calls": 1332,
+          "ns": 1334128714,
+          "us_per_call": 1001.5981336336337
+        },
+        "signature": {
+          "calls": 1332,
+          "ns": 1411752927,
+          "us_per_call": 1059.8745698198197
+        },
+        "spawn": {
+          "calls": 1332,
+          "ns": 71643638,
+          "us_per_call": 53.78651501501501
+        }
+      },
+      {
+        "dispatch": {
+          "calls": 1007,
+          "ns": 1601986675,
+          "us_per_call": 1590.850719960278
+        },
+        "ecdsa": {
+          "calls": 2014,
+          "ns": 156694178,
+          "us_per_call": 77.80247169811321
+        },
+        "join": {
+          "calls": 2014,
+          "ns": 2263778,
+          "us_per_call": 1.124020854021847
+        },
+        "ml_dsa": {
+          "calls": 2014,
+          "ns": 2146394042,
+          "us_per_call": 1065.736862959285
+        },
+        "signature": {
+          "calls": 2014,
+          "ns": 2244163060,
+          "us_per_call": 1114.2815590863952
+        },
+        "spawn": {
+          "calls": 2014,
+          "ns": 86902267,
+          "us_per_call": 43.14908987090367
+        }
+      },
+      {
+        "dispatch": {
+          "calls": 278,
+          "ns": 626948246,
+          "us_per_call": 2255.2095179856115
+        },
+        "ecdsa": {
+          "calls": 834,
+          "ns": 64129843,
+          "us_per_call": 76.89429616306954
+        },
+        "join": {
+          "calls": 834,
+          "ns": 757749,
+          "us_per_call": 0.9085719424460431
+        },
+        "ml_dsa": {
+          "calls": 834,
+          "ns": 827449218,
+          "us_per_call": 992.145345323741
+        },
+        "signature": {
+          "calls": 834,
+          "ns": 867742486,
+          "us_per_call": 1040.4586163069544
+        },
+        "spawn": {
+          "calls": 834,
+          "ns": 36573858,
+          "us_per_call": 43.85354676258993
+        }
+      },
+      {
+        "dispatch": {
+          "calls": 1,
+          "ns": 3506200,
+          "us_per_call": 3506.2
+        },
+        "ecdsa": {
+          "calls": 4,
+          "ns": 299153,
+          "us_per_call": 74.78825
+        },
+        "join": {
+          "calls": 4,
+          "ns": 3838,
+          "us_per_call": 0.9595
+        },
+        "ml_dsa": {
+          "calls": 4,
+          "ns": 5422348,
+          "us_per_call": 1355.587
+        },
+        "signature": {
+          "calls": 4,
+          "ns": 5606273,
+          "us_per_call": 1401.56825
+        },
+        "spawn": {
+          "calls": 4,
+          "ns": 169248,
+          "us_per_call": 42.312
+        }
+      }
+    ]
+  },
+  "control-1": {
+    "effects": 48,
+    "handler_ms_per_confirmation": 37.87311564583333,
+    "signing_ms_per_confirmation": 23.0164304375,
+    "widths": [
+      {
+        "dispatch": {
+          "calls": 1046,
+          "ns": 1104788661,
+          "us_per_call": 1056.2033087954112
+        },
+        "ecdsa": {
+          "calls": 1046,
+          "ns": 259860005,
+          "us_per_call": 248.43212715105162
+        },
+        "join": {
+          "calls": 1046,
+          "ns": 747996,
+          "us_per_call": 0.7151013384321224
+        },
+        "ml_dsa": {
+          "calls": 1046,
+          "ns": 1050932561,
+          "us_per_call": 1004.7156414913958
+        },
+        "signature": {
+          "calls": 1046,
+          "ns": 1101319964,
+          "us_per_call": 1052.887154875717
+        },
+        "spawn": {
+          "calls": 1046,
+          "ns": 47827964,
+          "us_per_call": 45.724630975143405
+        }
+      },
+      {
+        "dispatch": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "ecdsa": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "join": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "ml_dsa": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "signature": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "spawn": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        }
+      },
+      {
+        "dispatch": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "ecdsa": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "join": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "ml_dsa": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "signature": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "spawn": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        }
+      },
+      {
+        "dispatch": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "ecdsa": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "join": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "ml_dsa": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "signature": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        },
+        "spawn": {
+          "calls": 0,
+          "ns": 0,
+          "us_per_call": null
+        }
+      }
+    ]
+  },
+  "control-4": {
+    "effects": 192,
+    "handler_ms_per_confirmation": 35.65180292708333,
+    "signing_ms_per_confirmation": 19.299587557291666,
+    "widths": [
+      {
+        "dispatch": {
+          "calls": 1293,
+          "ns": 1386094399,
+          "us_per_call": 1071.9987617942768
+        },
+        "ecdsa": {
+          "calls": 1293,
+          "ns": 324900262,
+          "us_per_call": 251.27630471771076
+        },
+        "join": {
+          "calls": 1293,
+          "ns": 2543529,
+          "us_per_call": 1.96715313225058
+        },
+        "ml_dsa": {
+          "calls": 1293,
+          "ns": 1305669359,
+          "us_per_call": 1009.7984215003867
+        },
+        "signature": {
+          "calls": 1293,
+          "ns": 1381365025,
+          "us_per_call": 1068.341086620263
+        },
+        "spawn": {
+          "calls": 1293,
+          "ns": 70411691,
+          "us_per_call": 54.456064191802014
+        }
+      },
+      {
+        "dispatch": {
+          "calls": 1029,
+          "ns": 1661347801,
+          "us_per_call": 1614.5265315840622
+        },
+        "ecdsa": {
+          "calls": 2058,
+          "ns": 525700561,
+          "us_per_call": 255.4424494655005
+        },
+        "join": {
+          "calls": 2058,
+          "ns": 4761799,
+          "us_per_call": 2.313799319727891
+        },
+        "ml_dsa": {
+          "calls": 2058,
+          "ns": 2210601002,
+          "us_per_call": 1074.150146744412
+        },
+        "signature": {
+          "calls": 2058,
+          "ns": 2312759779,
+          "us_per_call": 1123.7899800777454
+        },
+        "spawn": {
+          "calls": 2058,
+          "ns": 88308058,
+          "us_per_call": 42.909649173955295
+        }
+      },
+      {
+        "dispatch": {
+          "calls": 275,
+          "ns": 648812219,
+          "us_per_call": 2359.31716
+        },
+        "ecdsa": {
+          "calls": 825,
+          "ns": 208848164,
+          "us_per_call": 253.1492896969697
+        },
+        "join": {
+          "calls": 825,
+          "ns": 911255,
+          "us_per_call": 1.104551515151515
+        },
+        "ml_dsa": {
+          "calls": 825,
+          "ns": 853299096,
+          "us_per_call": 1034.3019345454545
+        },
+        "signature": {
+          "calls": 825,
+          "ns": 892107805,
+          "us_per_call": 1081.342793939394
+        },
+        "spawn": {
+          "calls": 825,
+          "ns": 35050414,
+          "us_per_call": 42.4853503030303
+        }
+      },
+      {
+        "dispatch": {
+          "calls": 2,
+          "ns": 9266392,
+          "us_per_call": 4633.196
+        },
+        "ecdsa": {
+          "calls": 8,
+          "ns": 1987361,
+          "us_per_call": 248.420125
+        },
+        "join": {
+          "calls": 8,
+          "ns": 6311,
+          "us_per_call": 0.788875
+        },
+        "ml_dsa": {
+          "calls": 8,
+          "ns": 14455839,
+          "us_per_call": 1806.979875
+        },
+        "signature": {
+          "calls": 8,
+          "ns": 14809358,
+          "us_per_call": 1851.16975
+        },
+        "spawn": {
+          "calls": 8,
+          "ns": 322868,
+          "us_per_call": 40.3585
+        }
+      }
+    ]
+  }
+}

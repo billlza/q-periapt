@@ -1,0 +1,10 @@
+{
+  "effects": 11520,
+  "host": "linux",
+  "job": "19647750",
+  "pins": {
+    "020": "38b3780f3f54be260926e6475fcc05c3b180f8c8e5bb06d6d89357ac726c2d00",
+    "021": "341c8a13092c3f040045e2923e461c752a3747697caa24e33e78459aeb41c767",
+    "mixed": "51dbf586b53a780ea28be51ebdb72e51aa65151df3948119f81edf93eaf802e4"
+  }
+}

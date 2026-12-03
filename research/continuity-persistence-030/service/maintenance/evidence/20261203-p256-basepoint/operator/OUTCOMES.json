@@ -1,0 +1,470 @@
+{
+  "candidate": {
+    "binaries": {
+      "inbox-crash-probe": "c31dc1870d8837ff48893221942e89f62bf41db4ebf712f89bc7a3b44dad1606",
+      "q-periapt-continuity-witness": "40d99fbe3dda2c5049c21b4819dd6af2e189f860a90c65b09af389e1a04ce88e",
+      "q-periapt-native-device": "01cf53fbd31d54b0d0c135b10bb9546cad6247befd3b7f63e49689cc4304be92",
+      "q-periapt-native-outgoing": "4f7f1b62aebfd5bad30d01626e58241a11893773e245f0a1bd90ecbfd648e9db",
+      "q-periapt-native-session": "9c908ed540c43adf8b6ddd987d8a54db4d3b164a94de965944614b0d3e4d02cd"
+    },
+    "command": "witness-cli-rekey",
+    "durable_readbacks": {
+      "witness-first.bin": "e33963380304a903ab4439eb9fe8ce7d05c3d07c4eaed40fc79b78869e9c7552",
+      "witness-lost.bin": "e33963380304a903ab4439eb9fe8ce7d05c3d07c4eaed40fc79b78869e9c7552"
+    },
+    "error": "TimeoutError: connection invocation deadline",
+    "outcome": "deadline",
+    "timings": [
+      {
+        "command": "witness-init",
+        "exit": 0,
+        "ns": 560904000
+      },
+      {
+        "command": "native-key",
+        "exit": 0,
+        "ns": 353050750
+      },
+      {
+        "command": "native-begin",
+        "exit": 0,
+        "ns": 377825125
+      },
+      {
+        "command": "native-request",
+        "exit": 0,
+        "ns": 393306708
+      },
+      {
+        "command": "native-accept",
+        "exit": 0,
+        "ns": 321267542
+      },
+      {
+        "command": "native-prepare",
+        "exit": 0,
+        "ns": 600708208
+      },
+      {
+        "command": "native-witness-enroll",
+        "exit": 0,
+        "ns": 369040333
+      },
+      {
+        "command": "native-publication-id",
+        "exit": 0,
+        "ns": 3878073750
+      },
+      {
+        "command": "native-publish",
+        "exit": 0,
+        "ns": 9468114209
+      },
+      {
+        "command": "native-inbox",
+        "exit": 0,
+        "ns": 365761959
+      },
+      {
+        "command": "wrong-inbox-journal",
+        "exit": 1,
+        "ns": 306370250
+      },
+      {
+        "command": "witness-cli-prepare",
+        "exit": 0,
+        "ns": 283840959
+      },
+      {
+        "command": "witness-cli-prepare-retry",
+        "exit": 0,
+        "ns": 159031208
+      },
+      {
+        "command": "witness-cli-unenrolled",
+        "exit": 1,
+        "ns": 485253125
+      },
+      {
+        "command": "wrong-head-witness-enroll",
+        "exit": 1,
+        "ns": 272203583
+      },
+      {
+        "command": "independent-witness-enroll",
+        "exit": 0,
+        "ns": 295538750
+      },
+      {
+        "command": "witness-cli-missing-carrier",
+        "exit": 1,
+        "ns": 144260833
+      },
+      {
+        "command": "witness-cli-connect",
+        "exit": 0,
+        "ns": 28109049167
+      },
+      {
+        "command": "witness-cli-connect-reopen",
+        "exit": 0,
+        "ns": 2971285125
+      },
+      {
+        "command": "witness-cli-next",
+        "exit": 0,
+        "ns": 4381822584
+      },
+      {
+        "command": "witness-cli-deliver",
+        "exit": 0,
+        "ns": 23757169333
+      },
+      {
+        "command": "witness-read-first",
+        "exit": 0,
+        "ns": 328347666
+      },
+      {
+        "command": "witness-cli-lost-next",
+        "exit": 0,
+        "ns": 4358095333
+      },
+      {
+        "command": "witness-cli-lost",
+        "exit": 1,
+        "ns": 14792668041
+      },
+      {
+        "command": "witness-cli-lost-status",
+        "exit": 0,
+        "ns": 3706077834
+      },
+      {
+        "command": "witness-cli-offline",
+        "exit": 1,
+        "ns": 167438000
+      },
+      {
+        "command": "witness-original-pin",
+        "exit": 0,
+        "ns": 296166209
+      },
+      {
+        "command": "advanced-retry-witness-enroll",
+        "exit": 0,
+        "ns": 339592333
+      },
+      {
+        "command": "witness-cli-resume",
+        "exit": 0,
+        "ns": 19978049167
+      },
+      {
+        "command": "witness-read-lost",
+        "exit": 0,
+        "ns": 317263917
+      },
+      {
+        "command": "witness-cli-rekey",
+        "exit": 1,
+        "ns": 30362916834
+      }
+    ],
+    "witness-native-service": {
+      "accepted": 6,
+      "completed_responses": 6,
+      "evicted_incomplete": 0,
+      "expired_queued": 0,
+      "last_operation_error": null,
+      "operation_errors": 0,
+      "queued_requests": 0,
+      "read_errors": 0,
+      "rejected_busy": 0
+    },
+    "witness-reopened": {
+      "accepted": 151,
+      "completed_responses": 151,
+      "evicted_incomplete": 0,
+      "expired_queued": 0,
+      "last_operation_error": null,
+      "operation_errors": 0,
+      "queued_requests": 0,
+      "read_errors": 0,
+      "rejected_busy": 0
+    }
+  },
+  "candidate_source": "460d24d2c5f87864f2b35314a0bd02d4220c017b",
+  "control": {
+    "binaries": {
+      "inbox-crash-probe": "1531321f2a19a6688e3a1e7605fe6e3d7037dcfaf05e8a7e739b568ea4ea77b9",
+      "q-periapt-continuity-witness": "19445303a836cc909da5bfd12cf02cd387221586b2915df92d7ace93981c92fb",
+      "q-periapt-native-device": "18275cacfa0dfe28a3f3124a3d7d6f9b135a3bcf9712e9a70334bfb12e74572e",
+      "q-periapt-native-outgoing": "5ec23cf9423578f7d493d1af914a41dd5596c8654ed25bc6dbb9d7fa473ebcc2",
+      "q-periapt-native-session": "ce17b87b6f5a7ec8c46f97339ab2fffeaaf6b867729d590438e6a660c48cc2ab"
+    },
+    "command": "witness-cli-rekey",
+    "durable_readbacks": {
+      "witness-first.bin": "e33963380304a903ab4439eb9fe8ce7d05c3d07c4eaed40fc79b78869e9c7552",
+      "witness-lost.bin": "e33963380304a903ab4439eb9fe8ce7d05c3d07c4eaed40fc79b78869e9c7552"
+    },
+    "error": "TimeoutError: connection invocation deadline",
+    "outcome": "deadline",
+    "stack_at_failure": [
+      {
+        "file": "session_cli.py",
+        "function": "main",
+        "line": 130
+      },
+      {
+        "file": "session_cli.py",
+        "function": "rekey",
+        "line": 93
+      },
+      {
+        "file": "connection.py",
+        "function": "complete_rekey",
+        "line": 217
+      },
+      {
+        "file": "connection.py",
+        "function": "_complete_rekey",
+        "line": 231
+      },
+      {
+        "file": "connection.py",
+        "function": "_rekey_step",
+        "line": 234
+      },
+      {
+        "file": "connection.py",
+        "function": "_admit",
+        "line": 118
+      },
+      {
+        "file": "connection_run.py",
+        "function": "now",
+        "line": 60
+      },
+      {
+        "file": "connection_run.py",
+        "function": "check",
+        "line": 57
+      }
+    ],
+    "timings": [
+      {
+        "command": "witness-init",
+        "exit": 0,
+        "ns": 894799750
+      },
+      {
+        "command": "native-key",
+        "exit": 0,
+        "ns": 591990292
+      },
+      {
+        "command": "native-begin",
+        "exit": 0,
+        "ns": 325112041
+      },
+      {
+        "command": "native-request",
+        "exit": 0,
+        "ns": 315702333
+      },
+      {
+        "command": "native-accept",
+        "exit": 0,
+        "ns": 337353208
+      },
+      {
+        "command": "native-prepare",
+        "exit": 0,
+        "ns": 561596458
+      },
+      {
+        "command": "native-witness-enroll",
+        "exit": 0,
+        "ns": 340824291
+      },
+      {
+        "command": "native-publication-id",
+        "exit": 0,
+        "ns": 3959357167
+      },
+      {
+        "command": "native-publish",
+        "exit": 0,
+        "ns": 9412496250
+      },
+      {
+        "command": "native-inbox",
+        "exit": 0,
+        "ns": 665382084
+      },
+      {
+        "command": "wrong-inbox-journal",
+        "exit": 1,
+        "ns": 309387583
+      },
+      {
+        "command": "witness-cli-prepare",
+        "exit": 0,
+        "ns": 421959375
+      },
+      {
+        "command": "witness-cli-prepare-retry",
+        "exit": 0,
+        "ns": 161720334
+      },
+      {
+        "command": "witness-cli-unenrolled",
+        "exit": 1,
+        "ns": 490954334
+      },
+      {
+        "command": "wrong-head-witness-enroll",
+        "exit": 1,
+        "ns": 324379417
+      },
+      {
+        "command": "independent-witness-enroll",
+        "exit": 0,
+        "ns": 343688458
+      },
+      {
+        "command": "witness-cli-missing-carrier",
+        "exit": 1,
+        "ns": 153755875
+      },
+      {
+        "command": "witness-cli-connect",
+        "exit": 0,
+        "ns": 28424702000
+      },
+      {
+        "command": "witness-cli-connect-reopen",
+        "exit": 0,
+        "ns": 3150843750
+      },
+      {
+        "command": "witness-cli-next",
+        "exit": 0,
+        "ns": 4362595500
+      },
+      {
+        "command": "witness-cli-deliver",
+        "exit": 0,
+        "ns": 23087437042
+      },
+      {
+        "command": "witness-read-first",
+        "exit": 0,
+        "ns": 321066000
+      },
+      {
+        "command": "witness-cli-lost-next",
+        "exit": 0,
+        "ns": 4281853334
+      },
+      {
+        "command": "witness-cli-lost",
+        "exit": 1,
+        "ns": 14060487708
+      },
+      {
+        "command": "witness-cli-lost-status",
+        "exit": 0,
+        "ns": 3744379541
+      },
+      {
+        "command": "witness-cli-offline",
+        "exit": 1,
+        "ns": 178754792
+      },
+      {
+        "command": "witness-original-pin",
+        "exit": 0,
+        "ns": 316873667
+      },
+      {
+        "command": "advanced-retry-witness-enroll",
+        "exit": 0,
+        "ns": 310016833
+      },
+      {
+        "command": "witness-cli-resume",
+        "exit": 0,
+        "ns": 19573360416
+      },
+      {
+        "command": "witness-read-lost",
+        "exit": 0,
+        "ns": 314295125
+      },
+      {
+        "command": "witness-cli-rekey",
+        "exit": 1,
+        "ns": 30257413250
+      }
+    ],
+    "witness-native-service": {
+      "accepted": 6,
+      "completed_responses": 6,
+      "evicted_incomplete": 0,
+      "expired_queued": 0,
+      "last_operation_error": null,
+      "operation_errors": 0,
+      "queued_requests": 0,
+      "read_errors": 0,
+      "rejected_busy": 0
+    },
+    "witness-reopened": {
+      "accepted": 151,
+      "completed_responses": 151,
+      "evicted_incomplete": 0,
+      "expired_queued": 0,
+      "last_operation_error": null,
+      "operation_errors": 0,
+      "queued_requests": 0,
+      "read_errors": 0,
+      "rejected_busy": 0
+    }
+  },
+  "control_source": "d33e715e514c4bb82796594860128eb0ef01dbca",
+  "deadline_seconds": 30,
+  "first_candidate": {
+    "command": "witness-cli-rekey",
+    "durable_readbacks": {
+      "witness-first.bin": "e33963380304a903ab4439eb9fe8ce7d05c3d07c4eaed40fc79b78869e9c7552",
+      "witness-lost.bin": "e33963380304a903ab4439eb9fe8ce7d05c3d07c4eaed40fc79b78869e9c7552"
+    },
+    "error": "TimeoutError: connection invocation deadline",
+    "outcome": "deadline",
+    "witness-native-service": {
+      "accepted": 6,
+      "completed_responses": 6,
+      "evicted_incomplete": 0,
+      "expired_queued": 0,
+      "last_operation_error": null,
+      "operation_errors": 0,
+      "queued_requests": 0,
+      "read_errors": 0,
+      "rejected_busy": 0
+    },
+    "witness-reopened": {
+      "accepted": 163,
+      "completed_responses": 163,
+      "evicted_incomplete": 0,
+      "expired_queued": 0,
+      "last_operation_error": null,
+      "operation_errors": 0,
+      "queued_requests": 0,
+      "read_errors": 0,
+      "rejected_busy": 0
+    }
+  },
+  "original_peer": "67356d7a4fdd6429d7daa2e5e815c63fefeccc681647dc81317cd4aa895ae737",
+  "post_error_probe": "37a7666791c7891b578550b7390209665b059e412c7e8c28e5bb6920301063f2"
+}

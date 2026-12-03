@@ -1,0 +1,23 @@
+{
+  "files": {
+    "ENVIRONMENT.json": "b5e1791f5f6be144fa101cb9e7d1bfac6c8a0cf6186579a4374b0a0e7dd5b9b4",
+    "EXIT_CODE": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "INITIAL.json": "2021666d23fef4a3227da3ad7c8e10920e01c22624b3ade5030919ff873b616e",
+    "MATRIX.json": "e9b1d0db910b9d789f6e84b9ffed68cd9ad9b0a5043f37b5f18d1c3f82bb26cb",
+    "SOURCE.json": "91dad3e3696bf25ac918168461ea9b202e9ed6d568024d205b29fd8f5a4e580c",
+    "compiler.zip": "0809dd53e955e5c2e7938a71f71433767b5dbcb492938fced5b89593f61cddda",
+    "initial-compiler.zip": "d1e24baa528ab31365522be87b85f63e1e79ab184ac8d28eca3e1793cb64bcc1",
+    "run.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "times.csv": "c824eeec2dc13235048505314173635b7fc225f419b1728c207098e12865bdea"
+  },
+  "registration": "9b2297b67a447ba5504c4aaaf6a0400e14b5ee11",
+  "slurm": [
+    "19647781",
+    "COMPLETED",
+    "0:0",
+    "00:00:08",
+    "128",
+    "cn120"
+  ],
+  "source_tools": "e7d63680099cfe7a510797d6068ad9e9d5985c6fea3e2487c703a2894ae56d7d"
+}

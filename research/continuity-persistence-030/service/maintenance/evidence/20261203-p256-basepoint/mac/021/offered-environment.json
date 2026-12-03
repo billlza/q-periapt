@@ -1,0 +1,26 @@
+{
+  "after": {
+    "available_bytes": 313905242112,
+    "load": [
+      5.3125,
+      9.2529296875,
+      13.01220703125
+    ],
+    "model": "Mac16,5",
+    "power": "Now drawing from 'AC Power'",
+    "system": "26.7.3",
+    "time": "2026-12-03T13:36:16.293309+00:00"
+  },
+  "before": {
+    "available_bytes": 314028531712,
+    "load": [
+      4.97705078125,
+      13.20166015625,
+      15.154296875
+    ],
+    "model": "Mac16,5",
+    "power": "Now drawing from 'AC Power'",
+    "system": "26.7.3",
+    "time": "2026-12-03T13:32:45.495383+00:00"
+  }
+}

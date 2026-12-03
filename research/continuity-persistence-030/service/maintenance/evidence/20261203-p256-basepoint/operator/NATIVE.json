@@ -1,0 +1,62 @@
+{
+  "candidate_binaries": {
+    "inbox-crash-probe": "c31dc1870d8837ff48893221942e89f62bf41db4ebf712f89bc7a3b44dad1606",
+    "q-periapt-continuity-witness": "40d99fbe3dda2c5049c21b4819dd6af2e189f860a90c65b09af389e1a04ce88e",
+    "q-periapt-native-device": "01cf53fbd31d54b0d0c135b10bb9546cad6247befd3b7f63e49689cc4304be92",
+    "q-periapt-native-outgoing": "4f7f1b62aebfd5bad30d01626e58241a11893773e245f0a1bd90ecbfd648e9db",
+    "q-periapt-native-session": "9c908ed540c43adf8b6ddd987d8a54db4d3b164a94de965944614b0d3e4d02cd"
+  },
+  "candidate_compiler": "14a89b775aa52d71c0cc1306a1195f1dc16526c4df66c764f935af3ddb4bb9a9",
+  "candidate_features": {
+    "p256": [
+      "alloc",
+      "arithmetic",
+      "digest",
+      "ecdsa",
+      "ecdsa-core",
+      "getrandom",
+      "precomputed-tables",
+      "sha2",
+      "sha256",
+      "std"
+    ],
+    "primeorder": [
+      "alloc",
+      "basepoint-table",
+      "std"
+    ]
+  },
+  "candidate_source": "460d24d2c5f87864f2b35314a0bd02d4220c017b",
+  "control_binaries": {
+    "inbox-crash-probe": "1531321f2a19a6688e3a1e7605fe6e3d7037dcfaf05e8a7e739b568ea4ea77b9",
+    "q-periapt-continuity-witness": "19445303a836cc909da5bfd12cf02cd387221586b2915df92d7ace93981c92fb",
+    "q-periapt-native-device": "18275cacfa0dfe28a3f3124a3d7d6f9b135a3bcf9712e9a70334bfb12e74572e",
+    "q-periapt-native-outgoing": "5ec23cf9423578f7d493d1af914a41dd5596c8654ed25bc6dbb9d7fa473ebcc2",
+    "q-periapt-native-session": "ce17b87b6f5a7ec8c46f97339ab2fffeaaf6b867729d590438e6a660c48cc2ab"
+  },
+  "control_compiler": "1c9e295a5662d2106958147eea13e57b07a1d14b840a3dbdce1e329bcb52d7fb",
+  "control_features": {
+    "p256": [
+      "alloc",
+      "arithmetic",
+      "digest",
+      "ecdsa",
+      "ecdsa-core",
+      "getrandom",
+      "sha2",
+      "sha256",
+      "std"
+    ],
+    "primeorder": [
+      "alloc",
+      "std"
+    ]
+  },
+  "control_source": "d33e715e514c4bb82796594860128eb0ef01dbca",
+  "initial_dependency_diagnostic": "946bf8f7797f725b4ced4ad6bdb03b672da4bec3fbdaab2aecb514dbb6ee4d97",
+  "reference_app_openssl": {
+    "archive": "603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a",
+    "libcrypto": "a062f438bb9c8d3bba9d0be16ae4928fcc6af5dd9f82aee6171abb9b04c28591",
+    "version": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)"
+  }
+}

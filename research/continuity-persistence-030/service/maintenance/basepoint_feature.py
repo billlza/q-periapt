@@ -66,18 +66,22 @@ def graph(metadata, candidate):
     return hashlib.sha256(raw).hexdigest()
 
 
-def compiled(path, candidate):
+def expected_features(candidate):
     baseline = spec()["compiler_features"]
+    return {name: sorted(features + ([ADDED[name]] if candidate and name in ADDED else []))
+            for name,features in baseline.items()}
+
+
+def compiled(path, candidate):
+    expected = expected_features(candidate)
     actual = {}
     with path.open("rb") as records:
         for line in records:
             item = json.loads(line)
-            if item.get("reason") == "compiler-artifact" and item["target"]["name"] in baseline:
+            if item.get("reason") == "compiler-artifact" and item["target"]["name"] in expected:
                 name = item["target"]["name"]
                 check(name not in actual, "duplicate compiler record for " + name)
                 actual[name] = sorted(item["features"])
-    expected = {name: sorted(features + ([ADDED[name]] if candidate and name in ADDED else []))
-                for name,features in baseline.items()}
     check(actual == expected, "incorrect compiled provider features")
     return actual
 

@@ -1,0 +1,929 @@
+{
+  "effects": 480,
+  "executables": {
+    "candidate": "f2d557876bcc57f92135623c4da2febb34600491a2184d8adb75e9b9a161244d",
+    "control": "83511c6eb5eb335f67f14b75c358dc2ad564041ad7d9a6395e418b0189e3216a"
+  },
+  "windows": [
+    {
+      "arm": "control",
+      "effects": 24,
+      "effects_sha256": "4b78cb35d9bbb5b4d5cac00bc525f671441165230c0589053fecbfde9899f77a",
+      "elapsed_ns": 2246295872,
+      "handler_ns": 912878223,
+      "lanes": 1,
+      "requests": 523,
+      "widths": [
+        {
+          "dispatch": {
+            "calls": 523,
+            "ns": 556721860
+          },
+          "ecdsa": {
+            "calls": 523,
+            "ns": 130086077
+          },
+          "join": {
+            "calls": 523,
+            "ns": 374994
+          },
+          "ml_dsa": {
+            "calls": 523,
+            "ns": 529540346
+          },
+          "signature": {
+            "calls": 523,
+            "ns": 554970822
+          },
+          "spawn": {
+            "calls": 523,
+            "ns": 24134989
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ecdsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "join": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ml_dsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "signature": {
+            "calls": 0,
+            "ns": 0
+          },
+          "spawn": {
+            "calls": 0,
+            "ns": 0
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ecdsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "join": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ml_dsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "signature": {
+            "calls": 0,
+            "ns": 0
+          },
+          "spawn": {
+            "calls": 0,
+            "ns": 0
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ecdsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "join": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ml_dsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "signature": {
+            "calls": 0,
+            "ns": 0
+          },
+          "spawn": {
+            "calls": 0,
+            "ns": 0
+          }
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "effects": 24,
+      "effects_sha256": "cee2ebade1a68cf0709ada274a2a49776490280c3890abdd17ab59ba805858ea",
+      "elapsed_ns": 2245301740,
+      "handler_ns": 927025385,
+      "lanes": 1,
+      "requests": 523,
+      "widths": [
+        {
+          "dispatch": {
+            "calls": 523,
+            "ns": 571251909
+          },
+          "ecdsa": {
+            "calls": 523,
+            "ns": 38906643
+          },
+          "join": {
+            "calls": 523,
+            "ns": 348384
+          },
+          "ml_dsa": {
+            "calls": 523,
+            "ns": 543768717
+          },
+          "signature": {
+            "calls": 523,
+            "ns": 569436836
+          },
+          "spawn": {
+            "calls": 523,
+            "ns": 24366942
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ecdsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "join": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ml_dsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "signature": {
+            "calls": 0,
+            "ns": 0
+          },
+          "spawn": {
+            "calls": 0,
+            "ns": 0
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ecdsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "join": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ml_dsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "signature": {
+            "calls": 0,
+            "ns": 0
+          },
+          "spawn": {
+            "calls": 0,
+            "ns": 0
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ecdsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "join": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ml_dsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "signature": {
+            "calls": 0,
+            "ns": 0
+          },
+          "spawn": {
+            "calls": 0,
+            "ns": 0
+          }
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "effects": 96,
+      "effects_sha256": "a773051062f954d4f147fcef132edc43d9924b2de1d9ea44f63f677aabf6b515",
+      "elapsed_ns": 3573658308,
+      "handler_ns": 3394702744,
+      "lanes": 4,
+      "requests": 2092,
+      "widths": [
+        {
+          "dispatch": {
+            "calls": 668,
+            "ns": 700925696
+          },
+          "ecdsa": {
+            "calls": 668,
+            "ns": 50762090
+          },
+          "join": {
+            "calls": 668,
+            "ns": 582878
+          },
+          "ml_dsa": {
+            "calls": 668,
+            "ns": 660437750
+          },
+          "signature": {
+            "calls": 668,
+            "ns": 698353082
+          },
+          "spawn": {
+            "calls": 668,
+            "ns": 35813176
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 509,
+            "ns": 810166125
+          },
+          "ecdsa": {
+            "calls": 1018,
+            "ns": 79092980
+          },
+          "join": {
+            "calls": 1018,
+            "ns": 1196356
+          },
+          "ml_dsa": {
+            "calls": 1018,
+            "ns": 1079166525
+          },
+          "signature": {
+            "calls": 1018,
+            "ns": 1128851011
+          },
+          "spawn": {
+            "calls": 1018,
+            "ns": 44046437
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 134,
+            "ns": 301973369
+          },
+          "ecdsa": {
+            "calls": 402,
+            "ns": 31014009
+          },
+          "join": {
+            "calls": 402,
+            "ns": 377582
+          },
+          "ml_dsa": {
+            "calls": 402,
+            "ns": 397603177
+          },
+          "signature": {
+            "calls": 402,
+            "ns": 417000448
+          },
+          "spawn": {
+            "calls": 402,
+            "ns": 17599314
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 1,
+            "ns": 3506200
+          },
+          "ecdsa": {
+            "calls": 4,
+            "ns": 299153
+          },
+          "join": {
+            "calls": 4,
+            "ns": 3838
+          },
+          "ml_dsa": {
+            "calls": 4,
+            "ns": 5422348
+          },
+          "signature": {
+            "calls": 4,
+            "ns": 5606273
+          },
+          "spawn": {
+            "calls": 4,
+            "ns": 169248
+          }
+        }
+      ]
+    },
+    {
+      "arm": "control",
+      "effects": 96,
+      "effects_sha256": "5d12c8393476b1729f8235ddf1d9f83b44dc1425cee34fe19c505dd2aad434a7",
+      "elapsed_ns": 3615868532,
+      "handler_ns": 3427646148,
+      "lanes": 4,
+      "requests": 2092,
+      "widths": [
+        {
+          "dispatch": {
+            "calls": 660,
+            "ns": 713795403
+          },
+          "ecdsa": {
+            "calls": 660,
+            "ns": 167020382
+          },
+          "join": {
+            "calls": 660,
+            "ns": 883118
+          },
+          "ml_dsa": {
+            "calls": 660,
+            "ns": 673393417
+          },
+          "signature": {
+            "calls": 660,
+            "ns": 711403726
+          },
+          "spawn": {
+            "calls": 660,
+            "ns": 35676064
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 475,
+            "ns": 763898232
+          },
+          "ecdsa": {
+            "calls": 950,
+            "ns": 243496688
+          },
+          "join": {
+            "calls": 950,
+            "ns": 2518399
+          },
+          "ml_dsa": {
+            "calls": 950,
+            "ns": 1010436645
+          },
+          "signature": {
+            "calls": 950,
+            "ns": 1058211001
+          },
+          "spawn": {
+            "calls": 950,
+            "ns": 41072235
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 158,
+            "ns": 372717988
+          },
+          "ecdsa": {
+            "calls": 474,
+            "ns": 120698034
+          },
+          "join": {
+            "calls": 474,
+            "ns": 581177
+          },
+          "ml_dsa": {
+            "calls": 474,
+            "ns": 490077655
+          },
+          "signature": {
+            "calls": 474,
+            "ns": 512492607
+          },
+          "spawn": {
+            "calls": 474,
+            "ns": 20183971
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 2,
+            "ns": 9266392
+          },
+          "ecdsa": {
+            "calls": 8,
+            "ns": 1987361
+          },
+          "join": {
+            "calls": 8,
+            "ns": 6311
+          },
+          "ml_dsa": {
+            "calls": 8,
+            "ns": 14455839
+          },
+          "signature": {
+            "calls": 8,
+            "ns": 14809358
+          },
+          "spawn": {
+            "calls": 8,
+            "ns": 322868
+          }
+        }
+      ]
+    },
+    {
+      "arm": "control",
+      "effects": 96,
+      "effects_sha256": "f4ff4c966e72bf510516677aa2c1e3f0422df557cdf46f0548b38c66c39b1ef0",
+      "elapsed_ns": 3603436661,
+      "handler_ns": 3417500014,
+      "lanes": 4,
+      "requests": 2092,
+      "widths": [
+        {
+          "dispatch": {
+            "calls": 633,
+            "ns": 672298996
+          },
+          "ecdsa": {
+            "calls": 633,
+            "ns": 157879880
+          },
+          "join": {
+            "calls": 633,
+            "ns": 1660411
+          },
+          "ml_dsa": {
+            "calls": 633,
+            "ns": 632275942
+          },
+          "signature": {
+            "calls": 633,
+            "ns": 669961299
+          },
+          "spawn": {
+            "calls": 633,
+            "ns": 34735627
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 554,
+            "ns": 897449569
+          },
+          "ecdsa": {
+            "calls": 1108,
+            "ns": 282203873
+          },
+          "join": {
+            "calls": 1108,
+            "ns": 2243400
+          },
+          "ml_dsa": {
+            "calls": 1108,
+            "ns": 1200164357
+          },
+          "signature": {
+            "calls": 1108,
+            "ns": 1254548778
+          },
+          "spawn": {
+            "calls": 1108,
+            "ns": 47235823
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 117,
+            "ns": 276094231
+          },
+          "ecdsa": {
+            "calls": 351,
+            "ns": 88150130
+          },
+          "join": {
+            "calls": 351,
+            "ns": 330078
+          },
+          "ml_dsa": {
+            "calls": 351,
+            "ns": 363221441
+          },
+          "signature": {
+            "calls": 351,
+            "ns": 379615198
+          },
+          "spawn": {
+            "calls": 351,
+            "ns": 14866443
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ecdsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "join": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ml_dsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "signature": {
+            "calls": 0,
+            "ns": 0
+          },
+          "spawn": {
+            "calls": 0,
+            "ns": 0
+          }
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "effects": 96,
+      "effects_sha256": "211e385a602795f74483720a5f12810b0d210d4ccdee9fabd5f5cdcfd967afcb",
+      "elapsed_ns": 3586249549,
+      "handler_ns": 3398494712,
+      "lanes": 4,
+      "requests": 2092,
+      "widths": [
+        {
+          "dispatch": {
+            "calls": 664,
+            "ns": 715898926
+          },
+          "ecdsa": {
+            "calls": 664,
+            "ns": 50925175
+          },
+          "join": {
+            "calls": 664,
+            "ns": 2395178
+          },
+          "ml_dsa": {
+            "calls": 664,
+            "ns": 673690964
+          },
+          "signature": {
+            "calls": 664,
+            "ns": 713399845
+          },
+          "spawn": {
+            "calls": 664,
+            "ns": 35830462
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 498,
+            "ns": 791820550
+          },
+          "ecdsa": {
+            "calls": 996,
+            "ns": 77601198
+          },
+          "join": {
+            "calls": 996,
+            "ns": 1067422
+          },
+          "ml_dsa": {
+            "calls": 996,
+            "ns": 1067227517
+          },
+          "signature": {
+            "calls": 996,
+            "ns": 1115312049
+          },
+          "spawn": {
+            "calls": 996,
+            "ns": 42855830
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 144,
+            "ns": 324974877
+          },
+          "ecdsa": {
+            "calls": 432,
+            "ns": 33115834
+          },
+          "join": {
+            "calls": 432,
+            "ns": 380167
+          },
+          "ml_dsa": {
+            "calls": 432,
+            "ns": 429846041
+          },
+          "signature": {
+            "calls": 432,
+            "ns": 450742038
+          },
+          "spawn": {
+            "calls": 432,
+            "ns": 18974544
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ecdsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "join": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ml_dsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "signature": {
+            "calls": 0,
+            "ns": 0
+          },
+          "spawn": {
+            "calls": 0,
+            "ns": 0
+          }
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "effects": 24,
+      "effects_sha256": "ad16d92e797f6595dbf5cf46535d7fbb96a3a703ee51f6b3404a8c5d08f9a69c",
+      "elapsed_ns": 2296619167,
+      "handler_ns": 928081484,
+      "lanes": 1,
+      "requests": 523,
+      "widths": [
+        {
+          "dispatch": {
+            "calls": 523,
+            "ns": 572097286
+          },
+          "ecdsa": {
+            "calls": 523,
+            "ns": 39165700
+          },
+          "join": {
+            "calls": 523,
+            "ns": 285849
+          },
+          "ml_dsa": {
+            "calls": 523,
+            "ns": 546617264
+          },
+          "signature": {
+            "calls": 523,
+            "ns": 570414354
+          },
+          "spawn": {
+            "calls": 523,
+            "ns": 22573685
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ecdsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "join": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ml_dsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "signature": {
+            "calls": 0,
+            "ns": 0
+          },
+          "spawn": {
+            "calls": 0,
+            "ns": 0
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ecdsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "join": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ml_dsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "signature": {
+            "calls": 0,
+            "ns": 0
+          },
+          "spawn": {
+            "calls": 0,
+            "ns": 0
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ecdsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "join": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ml_dsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "signature": {
+            "calls": 0,
+            "ns": 0
+          },
+          "spawn": {
+            "calls": 0,
+            "ns": 0
+          }
+        }
+      ]
+    },
+    {
+      "arm": "control",
+      "effects": 24,
+      "effects_sha256": "c1d2fa47b367a07951bfa60ac6aa3eeded7561625d6ff893bb63b2995e2025e0",
+      "elapsed_ns": 2238032617,
+      "handler_ns": 905031328,
+      "lanes": 1,
+      "requests": 523,
+      "widths": [
+        {
+          "dispatch": {
+            "calls": 523,
+            "ns": 548066801
+          },
+          "ecdsa": {
+            "calls": 523,
+            "ns": 129773928
+          },
+          "join": {
+            "calls": 523,
+            "ns": 373002
+          },
+          "ml_dsa": {
+            "calls": 523,
+            "ns": 521392215
+          },
+          "signature": {
+            "calls": 523,
+            "ns": 546349142
+          },
+          "spawn": {
+            "calls": 523,
+            "ns": 23692975
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ecdsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "join": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ml_dsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "signature": {
+            "calls": 0,
+            "ns": 0
+          },
+          "spawn": {
+            "calls": 0,
+            "ns": 0
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ecdsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "join": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ml_dsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "signature": {
+            "calls": 0,
+            "ns": 0
+          },
+          "spawn": {
+            "calls": 0,
+            "ns": 0
+          }
+        },
+        {
+          "dispatch": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ecdsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "join": {
+            "calls": 0,
+            "ns": 0
+          },
+          "ml_dsa": {
+            "calls": 0,
+            "ns": 0
+          },
+          "signature": {
+            "calls": 0,
+            "ns": 0
+          },
+          "spawn": {
+            "calls": 0,
+            "ns": 0
+          }
+        }
+      ]
+    }
+  ]
+}

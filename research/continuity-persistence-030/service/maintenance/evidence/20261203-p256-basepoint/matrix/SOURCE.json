@@ -1,0 +1,17 @@
+{
+  "archive": "a823e139c2d539b1b735d31cdce8b0b356671585eac3d54dec79d1d15052093b",
+  "compiler_log": "9afb83fc8b201e5aaebae6a8e028c8b7d5b10bf3f314c55f87b077e9a8140193",
+  "corpus": "4efc9af77105b1ac7c68f647d3e12bfe98abfbfaa9ef66358ebbae4eccd9737f",
+  "driver": "4db891750707087aada1c3cc095257321b1954c0373aed5970ca68410e267f1e",
+  "exe": "9caa04e492c7f478810e556ad31d44d66ecd8c7625bfaa1955f57753e1390a76",
+  "sites": {
+    "src/lib.rs": {
+      "after": "a21cb837f547308500abfeb8173bf262ac52347017bbc674d2c955d57c126742",
+      "before": "8aa71e0d2a476e238a27e26a01cc1c3e3e2aa9d77d150ebc4a38f28992badb37"
+    },
+    "src/ml_dsa.rs": {
+      "after": "3e9f7e48651c43fa17cdcad1b1692814c8ca1a02bec6fa81738144a214bb479b",
+      "before": "c898f9be72b5cce6ebb6dfd1df785fc73659c90dace67f9f573af8fc4f2e00c2"
+    }
+  }
+}

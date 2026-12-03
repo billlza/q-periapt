@@ -1,0 +1,96 @@
+{
+  "arms": {
+    "candidate": {
+      "executable": "894fd3b2c3ea8c3b2b918f8def3affe2acfd3fa4b1e9481a92aebc95f6752dba",
+      "features": {
+        "ecdsa": [
+          "algorithm",
+          "alloc",
+          "der",
+          "digest",
+          "spki",
+          "std"
+        ],
+        "fips204": [
+          "ml-dsa-44",
+          "ml-dsa-65",
+          "ml-dsa-87"
+        ],
+        "p256": [
+          "alloc",
+          "arithmetic",
+          "digest",
+          "ecdsa",
+          "ecdsa-core",
+          "getrandom",
+          "precomputed-tables",
+          "sha2",
+          "sha256",
+          "std"
+        ],
+        "primeorder": [
+          "alloc",
+          "basepoint-table",
+          "std"
+        ]
+      },
+      "public_bytes": 237380,
+      "public_corpus": "4efc9af77105b1ac7c68f647d3e12bfe98abfbfaa9ef66358ebbae4eccd9737f",
+      "tests": {
+        "anchor::store::tests::mixed_commands::cancellation_and_lost_signer_reconcile_at_opposite_sides_of_selection": 1,
+        "anchor::store::tests::mixed_commands::each_sync_fault_reopens_either_all_selected_heads_or_all_predecessors": 1,
+        "anchor::store::tests::mixed_commands::ineligible_duplicate_unauthorized_and_expired_members_leave_prior_state": 1,
+        "anchor::store::tests::mixed_commands::mixed_receipts_bind_each_attempt_and_reopen_both_original_advances": 1,
+        "anchor::store::tests::mixed_commands::process_kill_before_and_after_commit_recovers_the_complete_selection": 1,
+        "anchor::store::tests::ready_observations_": 2,
+        "crypto::basepoint_wire_tests::identical_original_hybrid_wires": 1,
+        "crypto::basepoint_wire_tests::simultaneous_cold_signers_match_rfc6979": 1
+      }
+    },
+    "control": {
+      "executable": "d1901718bd6ee1880769c99f3b714492851a6f02b4f6386294e8f64181692918",
+      "features": {
+        "ecdsa": [
+          "algorithm",
+          "alloc",
+          "der",
+          "digest",
+          "spki",
+          "std"
+        ],
+        "fips204": [
+          "ml-dsa-44",
+          "ml-dsa-65",
+          "ml-dsa-87"
+        ],
+        "p256": [
+          "alloc",
+          "arithmetic",
+          "digest",
+          "ecdsa",
+          "ecdsa-core",
+          "getrandom",
+          "sha2",
+          "sha256",
+          "std"
+        ],
+        "primeorder": [
+          "alloc",
+          "std"
+        ]
+      },
+      "public_bytes": 237380,
+      "public_corpus": "4efc9af77105b1ac7c68f647d3e12bfe98abfbfaa9ef66358ebbae4eccd9737f",
+      "tests": {
+        "crypto::basepoint_wire_tests::identical_original_hybrid_wires": 1,
+        "crypto::basepoint_wire_tests::simultaneous_cold_signers_match_rfc6979": 1
+      }
+    }
+  },
+  "clippy": "passed",
+  "compiler": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: aarch64-apple-darwin\nrelease: 1.98.1\nLLVM version: 22.1.8",
+  "fmt": "passed",
+  "original_hybrid_wires": 64,
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+  "wire_test_source": "7ff630caf5a76277f2cff1d2fb91024ce15fd70ddf4371575f3987754ee7426e"
+}

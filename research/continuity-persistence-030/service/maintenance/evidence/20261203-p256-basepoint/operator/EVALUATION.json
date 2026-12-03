@@ -1,0 +1,21 @@
+{
+  "candidate_completed_on_first_invocation": 0,
+  "candidate_trials": 2,
+  "continuation": [
+    {
+      "attempt": "continued",
+      "completed": false,
+      "failure": "second-rekey: Error: Transport(Custom { kind: TimedOut, error: \"TCP exchange deadline expired\" })"
+    },
+    {
+      "attempt": "second-retry",
+      "completed": true,
+      "failure": null
+    }
+  ],
+  "continued_bidirectional": true,
+  "durable_readbacks_before_deadline_per_trial": 2,
+  "original_retry_epoch": 1,
+  "original_retry_exit": 0,
+  "predecessor_first_invocation": "deadline"
+}

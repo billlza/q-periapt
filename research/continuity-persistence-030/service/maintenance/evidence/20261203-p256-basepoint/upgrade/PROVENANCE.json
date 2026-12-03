@@ -1,0 +1,39 @@
+{
+  "compiled_provider": {
+    "ecdsa": [
+      "algorithm",
+      "alloc",
+      "der",
+      "digest",
+      "spki",
+      "std"
+    ],
+    "fips204": [
+      "ml-dsa-44",
+      "ml-dsa-65",
+      "ml-dsa-87"
+    ],
+    "p256": [
+      "alloc",
+      "arithmetic",
+      "digest",
+      "ecdsa",
+      "ecdsa-core",
+      "getrandom",
+      "precomputed-tables",
+      "sha2",
+      "sha256",
+      "std"
+    ],
+    "primeorder": [
+      "alloc",
+      "basepoint-table",
+      "std"
+    ]
+  },
+  "compiler_log_sha256": "260acdcc34e0e7396272405062389252b4c16bfbecb381c49fdd926be7c51933",
+  "files": {
+    "RESULTS.json": "94958d6bc4821b9ffa87b4558d833b8bfe9781f3412d5d243769ae263539131d",
+    "records.zip": "f96e6e15bc225ee2e4478f91d11c9d118f2dbf9ee6fc4ec367d1e9d932a25796"
+  }
+}

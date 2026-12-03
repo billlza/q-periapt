@@ -114,9 +114,7 @@ def review(out):
     require(selected["original"] == study.SPEC["source_inventory_sha256"] and selected["design"] == study.DESIGN
             and set(native) == set(selected["arms"]) == {"control","candidate"}, "different diagnostic source")
     for arm, identity in native.items():
-        packages = study.SPEC["compiler_features"]
-        features = {k:sorted(v+([study.feature.ADDED[k]] if arm=="candidate" and k in study.feature.ADDED else []))
-                    for k,v in packages.items()}
+        features = study.feature.expected_features(arm=="candidate")
         require(identity["source_inventory"] == digest(out/"SOURCES.json") and identity["clocks"] == pin["files"]
                 and identity["manifest"] == study.SPEC["manifests"]["packaged"]["after" if arm=="candidate" else "before"]
                 and identity["providers"] == features and identity["original_graph"] == study.SPEC["original_graph"]["linux"]

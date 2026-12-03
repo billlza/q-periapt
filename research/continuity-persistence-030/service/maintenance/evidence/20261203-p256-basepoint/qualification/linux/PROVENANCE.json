@@ -1,0 +1,16 @@
+{
+  "files": {
+    "QUALIFIED.json": "d19f3d12049bc7061ee3feb8f4122549cabef679e7accda771557d0ce565cff8",
+    "transcripts.zip": "2811f2c485096cc827f800d5ddfc6e011a457555834e6d34f6128d2f47fb2b91"
+  },
+  "local_toolchain_script": "823a50a16a2d262296b38d60624abd5095e9963a8129b924ea5ded90466c06ea",
+  "slurm": [
+    "19647227",
+    "COMPLETED",
+    "0:0",
+    "00:10:42",
+    "128",
+    "cn120"
+  ],
+  "source_tools": "7838127b7ec619138e732cca11c2530eb0ca1c9787d84c8b2f1e9439d75c257b"
+}

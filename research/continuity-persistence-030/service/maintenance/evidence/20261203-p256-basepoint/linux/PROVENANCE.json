@@ -1,0 +1,51 @@
+{
+  "build_slurm": [
+    "19646961",
+    "COMPLETED",
+    "0:0",
+    "00:01:58",
+    "128",
+    "cn120"
+  ],
+  "files": {
+    "020/inputs.json": "38b3780f3f54be260926e6475fcc05c3b180f8c8e5bb06d6d89357ac726c2d00",
+    "020/offered-environment.json": "f51a5215ed29abdde6abeb7d54fbb3c2521002fceb000596ad02cd89f0a47d0b",
+    "020/offered.json": "85c811387d55d0b3553b342f5e2553ca1e372542eee41986a2d4bcbfa3ab184d",
+    "020/offered.zip": "1c63dfe3fb0a599c571422ec8e1e0c427ecc11ca067c6dbebcf6caaa647f1e20",
+    "020/throughput-environment.json": "f51a5215ed29abdde6abeb7d54fbb3c2521002fceb000596ad02cd89f0a47d0b",
+    "020/throughput.json": "585c1a56ec365619c4a720a343be56d6a264d78a6eaf13d7ec55fe18be6fcc4e",
+    "020/throughput.zip": "c085b4721903c23c95af96c972fc0664618cbeba0f93634a048b6ac5eb1b6af4",
+    "021/inputs.json": "341c8a13092c3f040045e2923e461c752a3747697caa24e33e78459aeb41c767",
+    "021/offered-environment.json": "f51a5215ed29abdde6abeb7d54fbb3c2521002fceb000596ad02cd89f0a47d0b",
+    "021/offered.json": "4c8510a49db34e566bbdc4f4d287b7dfd147615c0999836d42f062f38979e7e7",
+    "021/offered.zip": "e4d8b872044dfa399c8d6bfce1f873df9af26b4933220ede4f287cb87cc867a4",
+    "021/throughput-environment.json": "f51a5215ed29abdde6abeb7d54fbb3c2521002fceb000596ad02cd89f0a47d0b",
+    "021/throughput.json": "edc06245c040d7bf621e37155e905b0f393605bf465e3fd25c669f058319efca",
+    "021/throughput.zip": "2b3a20aa174f12ae60e3dc514aef5ea7f5dd85bcb54e39d66c4ba020592ae494",
+    "BUILD_ENVIRONMENT.json": "02dbbef78a91e41cfd475e103f2f97286c024af1d3a4aec2d965a384d4fb50fd",
+    "BUILD_EXIT_CODE": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "COMPLETED.json": "81ebd48dbabea5ed4dbf4f30bdc828bd4574f1a7a16a4732e4cea527d3cd068d",
+    "ENVIRONMENT.json": "d6455b715877aa402b126b045e367d590e72387f951a48b02a95f0bf883857f2",
+    "EXIT_CODE": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "PREMEASUREMENT.json": "e9d3276a4ee89598881b1876854334eac183ce1cc2dfb79364dfdf19db45207c",
+    "SOURCES.json": "7de0040cf04f748da3a971407893bb7e20a56a286fee8f3f0d45729485b19951",
+    "SUMMARY.json": "f337f889d7ad4b51d4d551b8c913900b30a4c4c89c419c7f5c52069a8364cafb",
+    "mixed/inputs.json": "51dbf586b53a780ea28be51ebdb72e51aa65151df3948119f81edf93eaf802e4",
+    "mixed/offered-environment.json": "f51a5215ed29abdde6abeb7d54fbb3c2521002fceb000596ad02cd89f0a47d0b",
+    "mixed/offered.json": "f98964655dd3851703d19033fbbd259c4732ec914b4ad00a64f4c01ab81f5d93",
+    "mixed/offered.zip": "0f0621fd425ceee2f73edde5753f69fe639069dd61b87fdfb631cc303695c47c",
+    "mixed/throughput-environment.json": "f51a5215ed29abdde6abeb7d54fbb3c2521002fceb000596ad02cd89f0a47d0b",
+    "mixed/throughput.json": "0b0c925ad4158946023c8762f4f5f3db00ad518e1d7a2c4f9ad0a1cfc133cc1b",
+    "mixed/throughput.zip": "bede37dba6a0fea9958dab95f363d41c13bb5c5c3c0a7943b9aa3f5fa7cb899e"
+  },
+  "slurm": [
+    "19647750",
+    "COMPLETED",
+    "0:0",
+    "00:09:44",
+    "128",
+    "cn120"
+  ],
+  "source_tools": "ab652d4b72933c05f2334975da2589f287dad0307851f65c7d53a9f5988174b4",
+  "timing_script": "6febf9973a15010977f99b5d95057ee7ad107dbc5663e7ede829709748800867"
+}

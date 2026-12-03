@@ -1,0 +1,43 @@
+{
+  "base": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+  "branch": "research/continuity-fixed-base",
+  "candidate": "460d24d2c5f87864f2b35314a0bd02d4220c017b",
+  "manifests": {
+    "packaged": {
+      "after": "749810264855e3a0befcfcd6883ab2fb42956a0affdefebc17b37222297cf157",
+      "before": "1539f015a737f155632320275093a52a3db4ea9abbc8039cbab69f8f51d094a8"
+    },
+    "source": {
+      "after": "890e7bf9ac1e9f73652b46864514e7939f0f97fbcd59fa9b767c5ad081afcc18",
+      "before": "9ae4c2e111fe74250d1fb25331f69155e45a005b6a7748e0d300512f78d27d9f"
+    }
+  },
+  "matching_installed_sources": {
+    "research/continuity-identity-candidate/src/anchor/store.rs": "dcd71bdcbb7020adf2537abdf81fb92f59a8684b31e528db384c2ef7ee4f34e6",
+    "research/continuity-identity-candidate/src/anchor/store/ready_commands.rs": "89e65e9c8075140f1b47a7c2df5736b53ae2b7b25e60a3f0c6f60175a2e228db",
+    "research/continuity-identity-candidate/src/anchor/store/ready_reads.rs": "4d7883df29b26afcfc560db1fb099b48a6a09cab07bd0033415285736a102291",
+    "research/continuity-identity-candidate/src/connection_transport/client.rs": "1444b4a97aee091f0eabbe89135c13f99cb22d87745c9f919c11be1d57514cd3",
+    "research/continuity-identity-candidate/src/connection_transport/server.rs": "05cad59a70778fdf42504e758261de3f53d771949d4ce4b02f63cb72bd4a239e",
+    "research/continuity-identity-candidate/src/crypto.rs": "fd66e34b38fc9ddadc4cbc2ec2d5be7e46b7e51785f6a6176261c7bf728e7df4",
+    "research/continuity-identity-candidate/src/durable.rs": "ed355f15b6109b75ef6f8f04bfe8e0fb6c63a740d13f21e5482efed036a934a1",
+    "research/continuity-identity-candidate/src/durable/anchoring.rs": "0514d491a9b07c8dd708b16e5f71f7b5c7f716425c00087e5f79dd5fcd26beed",
+    "research/continuity-identity-candidate/src/durable/cancellation.rs": "62860076cfa71f3ea3f10182dc66d94bf99ed1d40f2c6a04a00cd137c8d5436e",
+    "research/continuity-identity-candidate/src/durable/messages/closure/archive.rs": "14e1a9876bdc4b506e272114b77a2e2f1d09ace61c8d5e916895e972149d4a79",
+    "research/continuity-identity-candidate/src/durable/messages/fanout/archive.rs": "1cb8f28e546d2c97d8cb9950fe31bfac1397d4a86861e91de3af4511b456c0d7",
+    "research/continuity-identity-candidate/src/durable/messages/tests.rs": "3a83ae5f127f0e16eabb63828b9c0b0274bbe4d54948d49ffe54e004c9e50842",
+    "research/continuity-identity-candidate/src/durable/messages/tests/fanout/installation.rs": "1032afdddbbca2953eee1870f6296704968570f8f531453c2d2668cfa2e94962",
+    "research/continuity-identity-candidate/src/durable/rosters/decode_cache.rs": "fcbaba5a7a248944bc1cdf5bf9dc15ac1c8ba94670ad84fc2f0cfdfd6fc2f9e8",
+    "research/continuity-identity-candidate/src/durable/tests.rs": "d523e5fd2a18900486f04ec02815500301b8d2b67a6c060b3f95e1c3cd5dba0f",
+    "research/continuity-identity-candidate/src/durable/write_intent.rs": "2992f38f897293938a44486da2dba0e766429017014692c4d3bbef352928ad63",
+    "research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/operating/process.rs": "b3351f3e763f02a7b8ce8bfca24726312b859c6f6502d4afbd40ec8de828eaf8",
+    "research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/operating/storage.rs": "bf7b2df7806f0fcafa284b5ad1eefcc1987dba0de1f06f4db8a7603115cc4c8f"
+  },
+  "mixed": "d33e715e514c4bb82796594860128eb0ef01dbca",
+  "patch_sha256": "efc5a5f1a8706d2f08d114cb107b1f4c32bb0c8a83e7870983cbfef5d805a2c2",
+  "qualified_only": {
+    "research/continuity-identity-candidate/src/anchor/store/mixed_commands_tests.rs": "9f1d085ea882f4026681c8b907ba5eff68031c1e410a68c94b871fcc0f754a55",
+    "research/continuity-identity-candidate/src/anchor/store/tests.rs": "6d995a02691a8b6823df8544b4b44f2998107fbc096f59a763aef356b886aa40"
+  },
+  "release_consumer": "a310cbc3a3098ffe9c2a54212ddc58059507893ccd9dc30f4443556d2dffe40d",
+  "tree": "f150fc1a611fb438f70cbe2603435d334e652500"
+}

@@ -1,0 +1,37 @@
+{
+  "files": {
+    "0/effects.zip": "4b78cb35d9bbb5b4d5cac00bc525f671441165230c0589053fecbfde9899f77a",
+    "0/result.json": "b1e0c007408da5bb0d7f821b7ddaba16237e092349a8934e085631e91d8ea84a",
+    "1/effects.zip": "cee2ebade1a68cf0709ada274a2a49776490280c3890abdd17ab59ba805858ea",
+    "1/result.json": "93f3371a3e03a96b3eb364d657f9ce892a41c39d4fe80fa65c7209975cb3227e",
+    "2/effects.zip": "a773051062f954d4f147fcef132edc43d9924b2de1d9ea44f63f677aabf6b515",
+    "2/result.json": "64e10ed075698283c72b4bcd89d95c532aa6b24b32da885caa34fa9541fc2131",
+    "3/effects.zip": "5d12c8393476b1729f8235ddf1d9f83b44dc1425cee34fe19c505dd2aad434a7",
+    "3/result.json": "83f0f863c297efbc5e5a3ca8ff8caa383c4ab57948cf3c15b523701818abf4de",
+    "4/effects.zip": "f4ff4c966e72bf510516677aa2c1e3f0422df557cdf46f0548b38c66c39b1ef0",
+    "4/result.json": "f69fd1552f0bae68a65665d5c5b6f9eff06a94e392786e88fb954547ff277d1b",
+    "5/effects.zip": "211e385a602795f74483720a5f12810b0d210d4ccdee9fabd5f5cdcfd967afcb",
+    "5/result.json": "825a5d9e912bd3147a1ffbcb1aaeaa13410dd0022c6466689e7367d6a3028c34",
+    "6/effects.zip": "ad16d92e797f6595dbf5cf46535d7fbb96a3a703ee51f6b3404a8c5d08f9a69c",
+    "6/result.json": "e8ef24565c0bc67910a543a83f7109dbeffec1d3b2e655ec65da084e84956c46",
+    "7/effects.zip": "c1d2fa47b367a07951bfa60ac6aa3eeded7561625d6ff893bb63b2995e2025e0",
+    "7/result.json": "e151fca5bb62bd4efc369aa148f4cd0de1ced60104973879ab69e595357b2496",
+    "CLOCKS.json": "9458835db9fcb5228b4c1b86be4151cb5d99fec606e7dc3e5db2fd0c14949ea9",
+    "COST.json": "8b39b8778123374fd24d010c88f00a746d9ab2899b84ea0469362f71527823d4",
+    "ENVIRONMENT.json": "99489a6cb76af216846321862a9bc4059c721b010124fbbc9ad4b9116615d373",
+    "EXIT_CODE": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "SOURCES.json": "8b7358ce452a82caa91ec144499b191aea1aaf82213294ea468153ba7c534f8d",
+    "inputs.json": "5ea034f302fbb3470a52a665c953908b9b29ff6c1939d3ae785573b0122eb22a",
+    "transcripts.zip": "31e5cb9d63b97f4ead5f7ed71f9218bf3bc23d7f07699afec0bfb575dcf046df"
+  },
+  "script": "370181ead11124f0fc5fbdab9f8a6fcdcd8658158db5634027f3a6058172ef5f",
+  "slurm": [
+    "19647192",
+    "COMPLETED",
+    "0:0",
+    "00:04:25",
+    "128",
+    "cn120"
+  ],
+  "source_tools": "a0ae42cb0cef569348b423e4d0add1a98a366117686f8e130c60256d2de95fcf"
+}

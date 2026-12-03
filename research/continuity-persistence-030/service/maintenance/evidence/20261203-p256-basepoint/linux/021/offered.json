@@ -1,0 +1,310 @@
+{
+  "archive_sha256": "e4d8b872044dfa399c8d6bfce1f873df9af26b4933220ede4f287cb87cc867a4",
+  "candidate_commands": {
+    "advance_requests": 0,
+    "changed_heads": 0,
+    "command_groups": 0,
+    "durable_selections": 0,
+    "mixed_groups": 0,
+    "selections_saved": 0
+  },
+  "changed_record_controls": {
+    "candidate-local": [
+      "truncated service interval",
+      "partial completion",
+      "missing receiver effect",
+      "repeated delivery identity",
+      "changed receiver session",
+      "different Witness work"
+    ],
+    "candidate-witness": [
+      "truncated service interval",
+      "partial completion",
+      "missing receiver effect",
+      "repeated delivery identity",
+      "changed receiver session",
+      "different Witness work"
+    ],
+    "control-local": [
+      "truncated service interval",
+      "partial completion",
+      "missing receiver effect",
+      "repeated delivery identity",
+      "changed receiver session",
+      "different Witness work"
+    ],
+    "control-witness": [
+      "truncated service interval",
+      "partial completion",
+      "missing receiver effect",
+      "repeated delivery identity",
+      "changed receiver session",
+      "different Witness work"
+    ]
+  },
+  "cohorts": 32,
+  "effects": 768,
+  "groups": {
+    "local-C1": {
+      "candidate": {
+        "backend_syncs_per_window": [
+          529,
+          529,
+          529,
+          529,
+          529,
+          529,
+          529,
+          529
+        ],
+        "confirmed": 192,
+        "confirmed_per_second": 50.50104842714738,
+        "offered_1k_epoch1_median_ms": 20.0896905,
+        "offered_1k_per_block_ms": [
+          20.144383,
+          20.024533,
+          20.1115165,
+          20.0684755,
+          20.067058,
+          20.0774975,
+          20.07336,
+          20.133999
+        ],
+        "offered_1k_samples": 32,
+        "per_block_per_s": [
+          49.71413749513578,
+          50.30187296236413,
+          51.048549652955685,
+          50.606357361228994,
+          50.667166779751206,
+          50.39107135220121,
+          50.70335171907992,
+          50.5969894512993
+        ],
+        "signed_witness_requests_per_window": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sum_application_ms_per_confirmation": 0.92850259375,
+        "total_sync_ms_per_confirmation": 3.6308392864583334
+      },
+      "control": {
+        "backend_syncs_per_window": [
+          529,
+          529,
+          529,
+          529,
+          529,
+          529,
+          529,
+          529
+        ],
+        "confirmed": 192,
+        "confirmed_per_second": 33.25750200805463,
+        "offered_1k_epoch1_median_ms": 29.8230735,
+        "offered_1k_per_block_ms": [
+          29.867242,
+          29.658234,
+          29.861742,
+          29.8243615,
+          29.777112,
+          29.812199,
+          29.78924,
+          29.6582135
+        ],
+        "offered_1k_samples": 32,
+        "per_block_per_s": [
+          33.12527513646496,
+          33.524145505988564,
+          32.94476637780357,
+          33.175273062355046,
+          33.30345148770244,
+          33.32021141757445,
+          33.377627206232994,
+          33.29574470352346
+        ],
+        "signed_witness_requests_per_window": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "sum_application_ms_per_confirmation": 0.93591721875,
+        "total_sync_ms_per_confirmation": 3.6457849322916664
+      },
+      "offered_latency_comparison": {
+        "block_ratios": [
+          0.674464116907748,
+          0.6751761753582496,
+          0.6734877188343533,
+          0.6728886886648019,
+          0.6739088061998759,
+          0.6734658352441563,
+          0.6738459927141478,
+          0.6788675588973018
+        ],
+        "blocks_meeting_target": 8,
+        "gate": true,
+        "pooled_ratio": 0.673629111365735
+      },
+      "paired": {
+        "block_ratios": [
+          1.5007916852110754,
+          1.5004669680060447,
+          1.5495192489010785,
+          1.5254239887072252,
+          1.5213788516322537,
+          1.512327479579643,
+          1.5190819708601542,
+          1.5196233002695076
+        ],
+        "blocks_meeting_target": 0,
+        "gate": null,
+        "one_sided_bound": 1.5007916852110754,
+        "pooled_ratio": 1.518485916799059
+      }
+    },
+    "witness-C1": {
+      "candidate": {
+        "backend_syncs_per_window": [
+          791,
+          791,
+          791,
+          791,
+          791,
+          791,
+          791,
+          791
+        ],
+        "confirmed": 192,
+        "confirmed_per_second": 10.711699470088835,
+        "offered_1k_epoch1_median_ms": 87.1019155,
+        "offered_1k_per_block_ms": [
+          84.4735525,
+          90.517601,
+          84.694549,
+          86.648116,
+          84.4194455,
+          87.35403,
+          86.5416605,
+          91.3390375
+        ],
+        "offered_1k_samples": 32,
+        "per_block_per_s": [
+          10.574116980373189,
+          10.62994391438736,
+          10.87413003731444,
+          10.594065811460675,
+          10.951295694405058,
+          10.700673254080783,
+          10.759257629173614,
+          10.622476766744544
+        ],
+        "signed_witness_requests_per_window": [
+          523,
+          523,
+          523,
+          523,
+          523,
+          523,
+          523,
+          523
+        ],
+        "sum_application_ms_per_confirmation": 0.9489209427083334,
+        "total_sync_ms_per_confirmation": 4.680974890625
+      },
+      "control": {
+        "backend_syncs_per_window": [
+          791,
+          791,
+          791,
+          791,
+          791,
+          791,
+          791,
+          791
+        ],
+        "confirmed": 192,
+        "confirmed_per_second": 8.875994217199713,
+        "offered_1k_epoch1_median_ms": 106.2343485,
+        "offered_1k_per_block_ms": [
+          107.4000675,
+          105.015274,
+          107.25224,
+          106.121571,
+          107.080997,
+          102.542233,
+          105.228139,
+          106.92831
+        ],
+        "offered_1k_samples": 32,
+        "per_block_per_s": [
+          8.958400439140192,
+          8.772380056707721,
+          8.69799434840134,
+          8.959435995619772,
+          8.929898864017408,
+          8.913872810453666,
+          8.830498493119585,
+          8.953261967001572
+        ],
+        "signed_witness_requests_per_window": [
+          523,
+          523,
+          523,
+          523,
+          523,
+          523,
+          523,
+          523
+        ],
+        "sum_application_ms_per_confirmation": 0.980599921875,
+        "total_sync_ms_per_confirmation": 4.66804528125
+      },
+      "offered_latency_comparison": {
+        "block_ratios": [
+          0.7865316518539431,
+          0.8619470059183961,
+          0.789676271563186,
+          0.8164986174205807,
+          0.7883699990204611,
+          0.8518834381147131,
+          0.8224193768170699,
+          0.8542081839692408
+        ],
+        "blocks_meeting_target": 0,
+        "gate": false,
+        "pooled_ratio": 0.8199035126572081
+      },
+      "paired": {
+        "block_ratios": [
+          1.1803577047274825,
+          1.2117514113241445,
+          1.2501882160124727,
+          1.1824478479047191,
+          1.2263627910202621,
+          1.2004516422459677,
+          1.2184201874397975,
+          1.186436497211305
+        ],
+        "blocks_meeting_target": 0,
+        "gate": null,
+        "one_sided_bound": 1.1824478479047191,
+        "pooled_ratio": 1.2068168599447633
+      }
+    }
+  },
+  "media_per_block": {},
+  "pin": "341c8a13092c3f040045e2923e461c752a3747697caa24e33e78459aeb41c767",
+  "workload": "offered"
+}

@@ -1,0 +1,136 @@
+{
+  "candidate": {
+    "basepoint": {
+      "compiled_features": {
+        "ecdsa": [
+          "algorithm",
+          "alloc",
+          "der",
+          "digest",
+          "spki",
+          "std"
+        ],
+        "fips204": [
+          "ml-dsa-44",
+          "ml-dsa-65",
+          "ml-dsa-87"
+        ],
+        "p256": [
+          "alloc",
+          "arithmetic",
+          "digest",
+          "ecdsa",
+          "ecdsa-core",
+          "getrandom",
+          "precomputed-tables",
+          "sha2",
+          "sha256",
+          "std"
+        ],
+        "primeorder": [
+          "alloc",
+          "basepoint-table",
+          "std"
+        ]
+      },
+      "compiler_log_sha256": "2086b4a32920bb1750b191d97c7fb9fd527b39cec5e5dc4112311dab798c4484",
+      "manifest": {
+        "after": "749810264855e3a0befcfcd6883ab2fb42956a0affdefebc17b37222297cf157",
+        "before": "1539f015a737f155632320275093a52a3db4ea9abbc8039cbab69f8f51d094a8"
+      },
+      "original_graph": "664e5f6b43d6fdb2845128f58fef428cfb3a122f1dda67c6d2ad3a5da06e5027"
+    },
+    "binaries": {
+      "concurrent_service": "6a3fee8814da5aa65b521d53e298a6c8a9242f54e74bf5ba7d3c253e3c55480f",
+      "journal_lifecycle": "b1795873b21d5d8b451e560d7fb69c08bd451cd285f249bf6b3aa0955e58932f"
+    },
+    "mixed_witness": {
+      "design": "eef1adab738b05ad6e513449bcf4825a691cd89a67471a8780904d648e8035bf",
+      "files": {
+        "research/continuity-identity-candidate/src/anchor/store/ready_commands.rs": "89e65e9c8075140f1b47a7c2df5736b53ae2b7b25e60a3f0c6f60175a2e228db",
+        "research/continuity-identity-candidate/src/anchor/store/ready_reads.rs": "4d7883df29b26afcfc560db1fb099b48a6a09cab07bd0033415285736a102291"
+      },
+      "wire": "54e9143434f5060b06217101ed5ac3b7e110b9340180ae1cec7d390c971ddbd9"
+    },
+    "mode": "qualification",
+    "product_archives": {
+      "q-periapt-backends": "de0bc5f4c45a3a5638a71bb9ff6e8a522a46c0eb16184124c3778c73714de6c7",
+      "q-periapt-cli": "8f44fe30d6556f4853ae4bcdd50d50b2412fd1a0cccf81cd43782e4046648f47",
+      "q-periapt-continuity": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb",
+      "q-periapt-core": "9b94fc3087936023d3fbf7610caa37165348fc6c33251d40e9f38e9ae31a41eb",
+      "q-periapt-ffi": "9ff10cba78c017d221febb66fab7e6ea8ee7fadfd8acc04552f104b770502051",
+      "q-periapt-host-store": "162ec6da8b12fd27e23d2822e00cd4bd5d08258fec685f3dcd75c2ea0d338282",
+      "q-periapt-kem": "f8a7b14f52f1b2feda301f3d15095a09a7e1ffc6fce874b304e2bc8cb369a010",
+      "q-periapt-mlkem-native-sys": "bcd79b3673015bf62823c7bab42cf91d3374105cfd69bbfc9738653e4e6aa8dd",
+      "q-periapt-policy": "48632fbe7ece4c3631105640632c3e926794fbbde89ae749464851cae69cacbe",
+      "q-periapt-rustls": "02e530140c365a0bb8f8ff547a0c5d676db8c6a771a06c4bfd5e8b182dd4e33b",
+      "q-periapt-sdk": "ca7391ddbf6668590c0e2fd5ee47c57348e1b71b47acbd5b929f0a3285f26d67",
+      "q-periapt-sig": "4db4d62f3521d2ceee92d7f997a83f4f361cfe1bc31f1ac048f048d0afcd3602",
+      "q-periapt-wasm": "92d4fd563c335efca316de7f3a0f69d0bfe25ec7f53af0aa4a08b0703817bb20"
+    },
+    "product_revision": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+    "release_lock": "db92b6c48d8934478e318fe7e92e42dceb047e8bda72d79a679fd2b2c6a5820e",
+    "roster_sources": {
+      "roster_files": {
+        "research/continuity-identity-candidate/src/connection_transport/client.rs": "1444b4a97aee091f0eabbe89135c13f99cb22d87745c9f919c11be1d57514cd3",
+        "research/continuity-identity-candidate/src/connection_transport/server.rs": "05cad59a70778fdf42504e758261de3f53d771949d4ce4b02f63cb72bd4a239e",
+        "research/continuity-identity-candidate/src/durable.rs": "ed355f15b6109b75ef6f8f04bfe8e0fb6c63a740d13f21e5482efed036a934a1",
+        "research/continuity-identity-candidate/src/durable/anchoring.rs": "0514d491a9b07c8dd708b16e5f71f7b5c7f716425c00087e5f79dd5fcd26beed",
+        "research/continuity-identity-candidate/src/durable/cancellation.rs": "62860076cfa71f3ea3f10182dc66d94bf99ed1d40f2c6a04a00cd137c8d5436e",
+        "research/continuity-identity-candidate/src/durable/messages/closure/archive.rs": "14e1a9876bdc4b506e272114b77a2e2f1d09ace61c8d5e916895e972149d4a79",
+        "research/continuity-identity-candidate/src/durable/messages/fanout/archive.rs": "1cb8f28e546d2c97d8cb9950fe31bfac1397d4a86861e91de3af4511b456c0d7",
+        "research/continuity-identity-candidate/src/durable/messages/tests.rs": "3a83ae5f127f0e16eabb63828b9c0b0274bbe4d54948d49ffe54e004c9e50842",
+        "research/continuity-identity-candidate/src/durable/messages/tests/fanout/installation.rs": "1032afdddbbca2953eee1870f6296704968570f8f531453c2d2668cfa2e94962",
+        "research/continuity-identity-candidate/src/durable/rosters/decode_cache.rs": "fcbaba5a7a248944bc1cdf5bf9dc15ac1c8ba94670ad84fc2f0cfdfd6fc2f9e8",
+        "research/continuity-identity-candidate/src/durable/tests.rs": "d523e5fd2a18900486f04ec02815500301b8d2b67a6c060b3f95e1c3cd5dba0f",
+        "research/continuity-identity-candidate/src/durable/write_intent.rs": "2992f38f897293938a44486da2dba0e766429017014692c4d3bbef352928ad63",
+        "research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/operating/process.rs": "b3351f3e763f02a7b8ce8bfca24726312b859c6f6502d4afbd40ec8de828eaf8",
+        "research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/operating/storage.rs": "bf7b2df7806f0fcafa284b5ad1eefcc1987dba0de1f06f4db8a7603115cc4c8f"
+      },
+      "signing_source": "fd66e34b38fc9ddadc4cbc2ec2d5be7e46b7e51785f6a6176261c7bf728e7df4",
+      "wire": "54e9143434f5060b06217101ed5ac3b7e110b9340180ae1cec7d390c971ddbd9",
+      "witness_sources": {
+        "research/continuity-identity-candidate/src/anchor/store.rs": "dcd71bdcbb7020adf2537abdf81fb92f59a8684b31e528db384c2ef7ee4f34e6",
+        "research/continuity-identity-candidate/src/anchor/store/ready_commands.rs": "89e65e9c8075140f1b47a7c2df5736b53ae2b7b25e60a3f0c6f60175a2e228db",
+        "research/continuity-identity-candidate/src/anchor/store/ready_reads.rs": "4d7883df29b26afcfc560db1fb099b48a6a09cab07bd0033415285736a102291",
+        "research/continuity-identity-candidate/src/anchor/store/tests.rs": "a082651a4a7949639ecdade665095eb9dce965daa7ee9ae8eafbbff260e16709"
+      }
+    },
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "scheduler": "70253061bc6c45f9265902f5bf441c6351f0f363872590848c992341afd7abe0",
+    "sink": "files",
+    "treatment": "p256-basepoint",
+    "variant": "candidate",
+    "workload_sources": "6a38f16c585e5e1a6721fefc6498a93aafdd804ad96e7bc791afcf537b4a6165"
+  },
+  "control": {
+    "binaries": {
+      "concurrent_service": "aa2158bad4e6c604fb4bfd5a2fb527cf3e47d3af6eceb3f3a90d3204ecb0d9f6",
+      "journal_lifecycle": "2046f28ab2473c914c19487a2a5aba443b99ace06caa2e85a2d79f79c49442d4"
+    },
+    "mode": "qualification",
+    "product_archives": {
+      "q-periapt-backends": "de0bc5f4c45a3a5638a71bb9ff6e8a522a46c0eb16184124c3778c73714de6c7",
+      "q-periapt-cli": "8f44fe30d6556f4853ae4bcdd50d50b2412fd1a0cccf81cd43782e4046648f47",
+      "q-periapt-continuity": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb",
+      "q-periapt-core": "9b94fc3087936023d3fbf7610caa37165348fc6c33251d40e9f38e9ae31a41eb",
+      "q-periapt-ffi": "9ff10cba78c017d221febb66fab7e6ea8ee7fadfd8acc04552f104b770502051",
+      "q-periapt-host-store": "162ec6da8b12fd27e23d2822e00cd4bd5d08258fec685f3dcd75c2ea0d338282",
+      "q-periapt-kem": "f8a7b14f52f1b2feda301f3d15095a09a7e1ffc6fce874b304e2bc8cb369a010",
+      "q-periapt-mlkem-native-sys": "bcd79b3673015bf62823c7bab42cf91d3374105cfd69bbfc9738653e4e6aa8dd",
+      "q-periapt-policy": "48632fbe7ece4c3631105640632c3e926794fbbde89ae749464851cae69cacbe",
+      "q-periapt-rustls": "02e530140c365a0bb8f8ff547a0c5d676db8c6a771a06c4bfd5e8b182dd4e33b",
+      "q-periapt-sdk": "ca7391ddbf6668590c0e2fd5ee47c57348e1b71b47acbd5b929f0a3285f26d67",
+      "q-periapt-sig": "4db4d62f3521d2ceee92d7f997a83f4f361cfe1bc31f1ac048f048d0afcd3602",
+      "q-periapt-wasm": "92d4fd563c335efca316de7f3a0f69d0bfe25ec7f53af0aa4a08b0703817bb20"
+    },
+    "product_revision": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+    "release_lock": "db92b6c48d8934478e318fe7e92e42dceb047e8bda72d79a679fd2b2c6a5820e",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "scheduler": "70253061bc6c45f9265902f5bf441c6351f0f363872590848c992341afd7abe0",
+    "sink": "files",
+    "treatment": "maintenance",
+    "variant": "control",
+    "workload_sources": "6a38f16c585e5e1a6721fefc6498a93aafdd804ad96e7bc791afcf537b4a6165"
+  }
+}

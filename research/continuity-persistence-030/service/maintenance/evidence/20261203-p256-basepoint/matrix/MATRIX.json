@@ -1,0 +1,40 @@
+{
+  "blocks": [
+    {
+      "matrix_ns": 6597519,
+      "sign_ns": 46717238
+    },
+    {
+      "matrix_ns": 6603059,
+      "sign_ns": 46597059
+    },
+    {
+      "matrix_ns": 6571574,
+      "sign_ns": 46535765
+    },
+    {
+      "matrix_ns": 6589671,
+      "sign_ns": 46573253
+    },
+    {
+      "matrix_ns": 6574488,
+      "sign_ns": 46535299
+    },
+    {
+      "matrix_ns": 6576080,
+      "sign_ns": 46506938
+    },
+    {
+      "matrix_ns": 6578544,
+      "sign_ns": 46490827
+    },
+    {
+      "matrix_ns": 6566113,
+      "sign_ns": 46498937
+    }
+  ],
+  "mean_matrix_us": 102.845796875,
+  "mean_sign_us": 727.4517890625,
+  "share_of_signing": 0.1413781619913837,
+  "signatures": 512
+}

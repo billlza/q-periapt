@@ -1,0 +1,71 @@
+{
+  "compiled_provider": {
+    "compiled_features": {
+      "ecdsa": [
+        "algorithm",
+        "alloc",
+        "der",
+        "digest",
+        "spki",
+        "std"
+      ],
+      "fips204": [
+        "ml-dsa-44",
+        "ml-dsa-65",
+        "ml-dsa-87"
+      ],
+      "p256": [
+        "alloc",
+        "arithmetic",
+        "digest",
+        "ecdsa",
+        "ecdsa-core",
+        "getrandom",
+        "precomputed-tables",
+        "sha2",
+        "sha256",
+        "std"
+      ],
+      "primeorder": [
+        "alloc",
+        "basepoint-table",
+        "std"
+      ]
+    },
+    "compiler_log_sha256": "2086b4a32920bb1750b191d97c7fb9fd527b39cec5e5dc4112311dab798c4484",
+    "manifest": {
+      "after": "749810264855e3a0befcfcd6883ab2fb42956a0affdefebc17b37222297cf157",
+      "before": "1539f015a737f155632320275093a52a3db4ea9abbc8039cbab69f8f51d094a8"
+    },
+    "original_graph": "664e5f6b43d6fdb2845128f58fef428cfb3a122f1dda67c6d2ad3a5da06e5027"
+  },
+  "files": {
+    "020/inputs.json": "3cd2b7c867eb5b039acb660870ccfca074d487a58d6f18441beca074369e8ece",
+    "020/offered-environment.json": "d6d2b41cfbc5edcecf94703997c54c31d002029b5c897ecb5a717acee4b8aa76",
+    "020/offered.json": "afc78367d518100f3e3df5a747e8c5b63410dd4853698884bd5515d1040e5f43",
+    "020/offered.zip": "cc55a618d6c9d6cfc6535619172880734be1654d99a7ac17febd65fd926bfa79",
+    "020/throughput-environment.json": "d328588fe80d790b1b1fc5e5469e3290ce99f35f501b7bc70d1fe8b076f2b4e9",
+    "020/throughput.json": "17e322b2e896dbc4f1adb9ae1b857c00daeaeebffdcf844d6442bf7ce00dad63",
+    "020/throughput.zip": "d5dd7d013bf5f820fd068c0efa47cf92e89bec050abb6061c6326c250386ef1f",
+    "021/inputs.json": "63eb6ef36dfd19e039073370e1c74422614c21a02ca6023c89703ce993a589a9",
+    "021/offered-environment.json": "67ccc101185925928fedf2ecf7094477b15b34381d157b1aecb82ff56b3a14be",
+    "021/offered.json": "abf81d4cc42250d48ff8f64ffa57e7f28684acd931bbe0923c216258fd7ed60f",
+    "021/offered.zip": "807ba7b0f013ef328c5d1b8909c9ea46a82ce6a97da5198c4bd41ecc0e913bbd",
+    "021/throughput-environment.json": "9e63eabdd38fc60879682b5735690f5e33b44a5b92adbd355ae5c69ab50b5274",
+    "021/throughput.json": "91097af94ed9d428eb3c59e1a6499a2887d137f4d59f0f6cf4708d709b3ce573",
+    "021/throughput.zip": "04ab8741f70d15f16c0bf683c567bbd27c4ab1251a10fbb980f689c6e6c3e45e",
+    "COMPLETED.json": "94d0e9ef914cd838442dc31bad71649314d3215492110ec79844369ff77a4a3d",
+    "ENVIRONMENT.json": "71f53402b3d908596035719689675215664275ed164fe7e60442dacffd133209",
+    "PREMEASUREMENT.json": "3d4321065e5390d174d42d5730b76d252a1fed5e35c512481d37a2e7fceca6f7",
+    "RESUMED.json": "dfe48686f7a1797e7838e94330e470bfe982a84e8149199694bb0a5132fa787a",
+    "SUMMARY.json": "5bb1f61e7e6b32aaec77da51c610454e10a1843d9c2ce18c9770e85aae10074d",
+    "build-provenance.json": "f75d93193a5bd06e3f52d491b7275327b8abccedc0a32301bf253052ca7b5b61",
+    "mixed/inputs.json": "f0014ae76b4ed650e0d2f5f0b3592a3b197d966a7a036dd0c75b5f442bde4923",
+    "mixed/offered-environment.json": "c360bacac9cd10fa2048a2518ff4f8f42e2fe31580ba27fc2cfbbe01911fb2f6",
+    "mixed/offered.json": "6b6e05624b38bb0206fff608ce3dac678bace6119d23b4f4ad7d568dcfb6b4cc",
+    "mixed/offered.zip": "22441cfc5b802da19b20106ebfba72db64c3d4f796293996c1948894f070fa2f",
+    "mixed/throughput-environment.json": "8807e6c285f7b688026e3aa4514b8f8e9b6397f63238b381da41a109e4f297ac",
+    "mixed/throughput.json": "d4edf75fab3509dc7fec8558d582acbaf5b5015a4e3a7dfa89dbb14e17b87a54",
+    "mixed/throughput.zip": "61c770a9051831f2c67196743a32914e8926aee04babae1f7fc8962b1d47f216"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "qualifier": "05db4c1aa3bad0f10a4dffedf1089a438406405d1fe1990b561c2f47af63afb6",
+  "requirements": "fa22bf6e57989e9d5ef6e0648b993c56913128bd4a11d8410fafe2d75332450a",
+  "wheels": {
+    "cffi-2.0.0-cp314-cp314-macosx_11_0_arm64.whl": "c654de545946e0db659b3400168c9ad31b5d29593291482c43e3564effbcee13",
+    "cryptography-50.0.0-cp311-abi3-macosx_11_0_arm64.whl": "031e2d5dd4bb9caa3ca9c82e5a197fd8ae680232cee62603d1a813f3f07e3d03",
+    "pycparser-3.0-py3-none-any.whl": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992"
+  }
+}

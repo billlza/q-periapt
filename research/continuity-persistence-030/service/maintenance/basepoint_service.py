@@ -27,8 +27,7 @@ def reference(host, label):
 def verify_candidate(host, candidate):
     original = reference(host,"mixed")
     receipt = candidate["basepoint"]
-    expected = {k:sorted(v+([feature.ADDED[k]] if k in feature.ADDED else []))
-                for k,v in SPEC["compiler_features"].items()}
+    expected = feature.expected_features(True)
     require(receipt["manifest"] == SPEC["manifests"]["packaged"]
             and receipt["original_graph"] == SPEC["original_graph"][host] and receipt["compiled_features"] == expected
             and len(bytes.fromhex(receipt["compiler_log_sha256"])) == 32, "different provider implementation")

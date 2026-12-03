@@ -1,0 +1,10 @@
+{
+  "effects": 11520,
+  "host": "mac",
+  "job": null,
+  "pins": {
+    "020": "3cd2b7c867eb5b039acb660870ccfca074d487a58d6f18441beca074369e8ece",
+    "021": "63eb6ef36dfd19e039073370e1c74422614c21a02ca6023c89703ce993a589a9",
+    "mixed": "f0014ae76b4ed650e0d2f5f0b3592a3b197d966a7a036dd0c75b5f442bde4923"
+  }
+}

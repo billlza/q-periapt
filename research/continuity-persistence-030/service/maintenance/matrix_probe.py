@@ -1,5 +1,6 @@
 """Time the original ExpandA call on exact signed inputs before considering a provider change."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -7,6 +8,7 @@ import shutil
 import subprocess
 import tarfile
 import tomllib
+from zipfile import ZipFile
 
 import basepoint_service as study
 
@@ -91,6 +93,17 @@ def review(out):
     require(src["sites"]==plan["sites"] and src["archive"]==plan["provider"] and src["corpus"]==plan["public_corpus"]
             and src["driver"]==digest(HERE/"matrix_probe.rs")==plan["driver"] and not (out/"run.stderr").read_bytes(),
             "different original provider probe or input")
+    if (out/"compiler.zip").is_file():
+        with ZipFile(out/"compiler.zip") as z:
+            require(z.namelist()==["compiler.jsonl"],"unexpected compiler archive")
+            compiler=z.read("compiler.jsonl")
+    else:
+        compiler=(out/"compiler.jsonl").read_bytes()
+    require(hashlib.sha256(compiler).hexdigest()==src["compiler_log"],"different provider compiler record")
+    providers=[r for r in map(json.loads,compiler.splitlines()) if r.get("reason")=="compiler-artifact"
+               and r["target"]["name"]=="fips204"]
+    require(len(providers)==1 and sorted(providers[0]["features"])==study.SPEC["compiler_features"]["fips204"],
+            "different compiled ML-DSA provider features")
     rows=[list(map(int,line.split(","))) for line in (out/"times.csv").read_text().splitlines()]
     require(len(rows)==512,"partial signature measurements")
     totals=[]

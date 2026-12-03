@@ -116,27 +116,83 @@ def upgraded(folder, product):
 
 
 def operator(folder, product):
-    from continuity_host_witness import verify
-    native = read(folder/"QUALIFIED.json")
-    result = read(folder/"RESULT.json")
-    require(product["candidate"]==native["product"] and digest(folder/"RESULT.json")==native["result_sha256"]
-            and native["native_binaries"]=={Path(k).name:v for k,v in result["native_sha256"].items()}
-            and all(feature in native["compiled_features"][name] for name,feature in service.feature.ADDED.items()),
-            "different standalone operator binaries")
-    verify(result,result["native_sha256"],Path(result["implementation"]).parents[1])
+    native = read(folder/"NATIVE.json")
+    runs = read(folder/"OUTCOMES.json")
+    require(runs["deadline_seconds"] == 30 and runs["candidate_source"] == native["candidate_source"] == product["candidate"]
+            and runs["control_source"] == native["control_source"] == product["mixed"], "different standalone comparison")
+    for name,flag in service.feature.ADDED.items():
+        require(flag in native["candidate_features"][name] and flag not in native["control_features"][name],
+                "wrong operator provider")
+    require(all(native["candidate_binaries"][k] != h for k,h in native["control_binaries"].items()),
+            "identical standalone controls")
     with ZipFile(folder/"public.zip") as z:
-        before=json.loads(z.read("witness-key-hashes-before.json"))
-        after=json.loads(z.read("witness-key-hashes-after.json"))
-        require(before==after and len(before)==2,"different retained protected keys")
-        for svc in [*result["witness_services"],result["native_service"],result["independent_service"]]:
-            lines=z.read(svc["label"]+".stdout").splitlines()
-            require(json.loads(lines[0])["service"]=="Listening" and not z.read(svc["label"]+".stderr"),"different real service")
-            if svc["exit"]==0:
-                require(len(lines)==2 and json.loads(lines[1])=={"service":"Stopped","stats":svc["stats"]},"different service shutdown")
+        for label in ("first_candidate","control","candidate"):
+            record = runs[label]
+            read_log = lambda name: z.read(label+"/"+name)
+            observed = lambda name: json.loads(read_log(name+".stdout"))
+            require(record["outcome"] == "deadline" and record["command"] == "witness-cli-rekey"
+                    and read_log("witness-cli-rekey.stderr").strip() == b"TimeoutError: connection invocation deadline"
+                    and not read_log("witness-cli-rekey.stdout"),"different default rekey outcome")
+            if label != "first_candidate":
+                require(record["binaries"] == native[label+"_binaries"],"different measured command binaries")
+                require(record["timings"] == [json.loads(v) for v in read_log("times.jsonl").splitlines()],
+                        "different external command clocks")
+                durations = [v for v in record["timings"] if v["command"] == "witness-cli-rekey"]
+                require(len(durations)==1 and durations[0]["exit"]==1 and durations[0]["ns"] >= 30_000_000_000,
+                        "missing default deadline observation")
+            a,b = observed("witness-cli-next"),observed("witness-cli-lost-next")
+            require(a["message"] != b["message"] and a["session"] == b["session"] == observed("witness-cli-connect")["session"]
+                    and observed("witness-cli-connect") == observed("witness-cli-connect-reopen")
+                    and observed("witness-cli-lost-status") == dict(b,status="Committed")
+                    and observed("witness-cli-resume") == dict(b,consumption="Confirmed"),"different original retry")
+            for name in ("witness-first.bin","witness-lost.bin"):
+                require(read_log(name)==b"required witness original delivery" and
+                        hashlib.sha256(read_log(name)).hexdigest()==record["durable_readbacks"][name],"missing original delivery")
+            require(observed("witness-init") == observed("witness-original-pin")
+                    and json.loads(read_log("witness-key-hashes-before.json")) == json.loads(read_log("keys-after.json")),
+                    "different original witness")
+            for name in ("witness-native-service","witness-reopened"):
+                start,stop = map(json.loads,read_log(name+".stdout").splitlines())
+                stats = stop["stats"]
+                require(start["service"]=="Listening" and stop["service"]=="Stopped" and not read_log(name+".stderr")
+                        and stats==record[name] and stats["operation_errors"]==0 and stats["completed_responses"]>0,
+                        "different native process outcome")
+        trace = runs["control"]["stack_at_failure"]
+        require(trace==json.loads(z.read("control/rekey-failure.json"))
+                and [v["function"] for v in trace][-3:]==["_admit","now","check"]
+                and any(v["function"]=="complete_rekey" for v in trace),"different deadline detection point")
+        retry = json.loads(z.read("reconciliation/RESULT.json"))
+        require(retry["candidate"]==product["candidate"] and retry["default_seconds"]==30 and retry["original_keys_retained"]
+                and retry["original_session"]==json.loads(z.read("first_candidate/witness-cli-connect.stdout"))["session"],
+                "different original session during reconciliation")
+        if retry["exit"]==0:
+            result=json.loads(z.read("reconciliation/retry.stdout"))
+            require(result==retry["result"] and result["session"]==retry["original_session"] and result["epoch"]==1
+                    and not z.read("reconciliation/retry.stderr"),"different reconciled epoch")
+        else:
+            require(not z.read("reconciliation/retry.stdout")
+                    and z.read("reconciliation/retry.stderr").decode().strip()==retry["result"]["error"],
+                    "unreported retry failure")
+        progression=[]
+        for prefix in ("continued","second-retry"):
+            if prefix+"/RESULT.json" not in z.namelist():
+                continue
+            tail=json.loads(z.read(prefix+"/RESULT.json"))
+            require(retry["exit"]==0 and tail["session"]==retry["original_session"]
+                    and tail["original_keys_retained"],"different continued session")
+            if tail["completed"]:
+                epoch=json.loads(z.read(prefix+"/second-rekey.stdout"))
+                require(epoch["epoch"]==2 and 0<=epoch["exchanges"]<=2
+                        and json.loads(z.read(prefix+"/reverse-delivery.stdout"))=={"consumption":"Confirmed"}
+                        and z.read(prefix+"/reverse.bin")==b"native required witness epoch two",
+                        "missing reverse application readback")
             else:
-                require(svc["exit"]==-9 and len(lines)==1,"different interruption")
-    return {"delivered":result["effects"],"epoch":result["confirmed_epoch"],"commands":len(result["commands"]),
-            "original_witness_pid_changed":result["witness_services"][0]["pid"]!=result["witness_services"][1]["pid"]}
+                require(bool(tail["failure"]) and any(v["exit"]!=0 for v in tail["steps"]),"unreported continuation failure")
+            progression.append({"attempt":prefix,"completed":tail["completed"],"failure":tail["failure"]})
+    return {"candidate_completed_on_first_invocation":0,"candidate_trials":2,"predecessor_first_invocation":"deadline",
+            "durable_readbacks_before_deadline_per_trial":2,"original_retry_exit":retry["exit"],
+            "original_retry_epoch":retry["result"].get("epoch"),"continued_bidirectional":any(t["completed"] for t in progression),
+            "continuation":progression}
 
 
 def replay(root=ROOT):
@@ -182,7 +238,8 @@ def replay(root=ROOT):
         if tag=="linux":previous.slurm(record["slurm"],lab["jobs"]["unit"],128)
         tests[tag]=qualification(folder,corpus,target)
     folder=root/"upgrade"
-    previous.check_inventory(folder)
+    require(previous.check_inventory(folder)["compiled_provider"] == service.feature.expected_features(True),
+            "different provider in the native upgrade consumer")
     product=read(root/"PRODUCT.json")
     with ZipFile(root/"product-patches.zip") as source:
         require(source.namelist()==["product.patch"] and product["base"]==service.SPEC["source"]
@@ -193,8 +250,10 @@ def replay(root=ROOT):
     profile=matrix_probe.review(matrix)
     require(profile==read(matrix/"MATRIX.json") and profile["signatures"]==512,"different matrix cost")
     previous.check_inventory(root/"operator")
+    evaluation=operator(root/"operator",product)
+    require(evaluation==read(root/"operator/EVALUATION.json"),"default CLI outcome changed")
     return {"timed_effects":timed,"clock_effects":diagnostic["effects"],"tests":tests,"peer_verified":peer["verified"],
-            "upgrade":upgraded(folder,product),"operator":operator(root/"operator",product),"isolated_signatures":profile["signatures"],"gates":gates}
+            "upgrade":upgraded(folder,product),"operator":evaluation,"isolated_signatures":profile["signatures"],"gates":gates}
 
 
 if __name__=="__main__":

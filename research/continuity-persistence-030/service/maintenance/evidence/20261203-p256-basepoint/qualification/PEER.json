@@ -1,0 +1,9 @@
+{
+  "bytes": 237380,
+  "cryptography": "50.0.0",
+  "keys": 4,
+  "openssl": "OpenSSL 4.0.1 9 Jun 2026",
+  "public_sha256": "4efc9af77105b1ac7c68f647d3e12bfe98abfbfaa9ef66358ebbae4eccd9737f",
+  "rejected": 192,
+  "verified": 64
+}
