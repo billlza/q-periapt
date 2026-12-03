@@ -71,14 +71,12 @@ def verify_candidate(host, candidate):
                 "different Linux engine or workload")
 
 
-def prepare_linux(source, work, out):
+def stage_linux(source, arms):
     manifest = source / "SOURCES.json"
     require(digest(manifest) == roster.SPEC["source_inventory_sha256"], "different shipped sources")
     original = read(manifest)
     for name, pin in original["files"].items():
         require(digest(source / name) == pin, "changed installed file " + name)
-    write(out / "BUILD_ENVIRONMENT.json", roster.prior.READS["allocation"](work))
-    arms = work / "arms"
     arm = arms / MODE
     shutil.copytree(source / "candidate", arm)
     product, observer = arm / "product", arm / "observer"
@@ -88,6 +86,13 @@ def prepare_linux(source, work, out):
                   original_source=roster.SPEC["source_inventory_sha256"], **current_engine())
     selected = {"arms": {MODE: record}, "design_sha256": inputs["design"]}
     write(arms / "SOURCES.json", selected)
+    return selected
+
+
+def prepare_linux(source, work, out):
+    write(out / "BUILD_ENVIRONMENT.json", roster.prior.READS["allocation"](work))
+    arms = work / "arms"
+    selected = stage_linux(source, arms)
     shutil.copyfile(arms / "SOURCES.json", out / "SOURCES.json")
     compiler = out / "compiler"
     compiler.mkdir()

@@ -1,0 +1,33 @@
+{
+  "clock_source": "f24321383f9aa1bca4f049bf65357ebb04610a087ac0a0f210e0f6cb3e0bc074",
+  "files": {
+    "observer/tests/concurrent_service.rs": {
+      "after": "06f95b62ac1f5647e8cf34325accce3acbe041fb62fe36858b131d4da3bf7d69",
+      "before": "79fc0eb905aabb069cd8a6ceaac53bee5ef1ae8d1629cab62e1363cf60ac5e3d"
+    },
+    "product/research/continuity-identity-candidate/src/anchor/store.rs": {
+      "after": "1d783ba36c57fefbbafed79e12b77fb41c77b231849c39dc99223839bf4d683d",
+      "before": "dcd71bdcbb7020adf2537abdf81fb92f59a8684b31e528db384c2ef7ee4f34e6"
+    },
+    "product/research/continuity-identity-candidate/src/anchor/store/mixed_phase_clock.rs": {
+      "after": "f24321383f9aa1bca4f049bf65357ebb04610a087ac0a0f210e0f6cb3e0bc074",
+      "before": null
+    },
+    "product/research/continuity-identity-candidate/src/anchor/store/ready_commands.rs": {
+      "after": "a696ee8dcefbdcd803eaa7188fffac1a834f4621692d2c5d370eabbc1fc971e8",
+      "before": "89e65e9c8075140f1b47a7c2df5736b53ae2b7b25e60a3f0c6f60175a2e228db"
+    },
+    "product/research/continuity-identity-candidate/src/anchor/store/ready_reads.rs": {
+      "after": "498f8ddc448989d55d0354722e49be73494f6d49041bdc602cc2e0e21465dee7",
+      "before": "4d7883df29b26afcfc560db1fb099b48a6a09cab07bd0033415285736a102291"
+    }
+  },
+  "frozen_selection": "7c10c4369044e6b32ca939fc65c5145d87abe2831bfc8b35f2e6bdf2cb5225ee",
+  "schedule": [
+    1,
+    4,
+    4,
+    1
+  ],
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33"
+}
