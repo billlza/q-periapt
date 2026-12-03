@@ -1,0 +1,90 @@
+{
+  "020-rosters-offered": {
+    "end": {
+      "available_bytes": 256930996224,
+      "load": [
+        6.68798828125,
+        9.29150390625,
+        9.21435546875
+      ],
+      "power": "Now drawing from 'AC Power'",
+      "utc": "2026-12-03T00:50:45.774149+00:00"
+    },
+    "start": {
+      "available_bytes": 246822526976,
+      "load": [
+        10.69775390625,
+        12.18115234375,
+        9.9775390625
+      ],
+      "power": "Now drawing from 'AC Power'",
+      "utc": "2026-12-03T00:47:01.123997+00:00"
+    }
+  },
+  "020-rosters-throughput": {
+    "end": {
+      "available_bytes": 295945355264,
+      "load": [
+        6.05615234375,
+        7.3017578125,
+        8.18115234375
+      ],
+      "power": "Now drawing from 'AC Power'",
+      "utc": "2026-12-03T01:00:52.361197+00:00"
+    },
+    "start": {
+      "available_bytes": 256945344512,
+      "load": [
+        6.68798828125,
+        9.29150390625,
+        9.21435546875
+      ],
+      "power": "Now drawing from 'AC Power'",
+      "utc": "2026-12-03T00:50:45.981220+00:00"
+    }
+  },
+  "021-rosters-offered": {
+    "end": {
+      "available_bytes": 317253537792,
+      "load": [
+        7.3359375,
+        6.97509765625,
+        7.7763671875
+      ],
+      "power": "Now drawing from 'AC Power'",
+      "utc": "2026-12-03T01:05:25.929179+00:00"
+    },
+    "start": {
+      "available_bytes": 295945285632,
+      "load": [
+        6.05615234375,
+        7.3017578125,
+        8.18115234375
+      ],
+      "power": "Now drawing from 'AC Power'",
+      "utc": "2026-12-03T01:00:53.051386+00:00"
+    }
+  },
+  "021-rosters-throughput": {
+    "end": {
+      "available_bytes": 320005328896,
+      "load": [
+        5.08935546875,
+        6.0048828125,
+        6.9755859375
+      ],
+      "power": "Now drawing from 'AC Power'",
+      "utc": "2026-12-03T01:14:15.081992+00:00"
+    },
+    "start": {
+      "available_bytes": 317334163456,
+      "load": [
+        7.3359375,
+        6.97509765625,
+        7.7763671875
+      ],
+      "power": "Now drawing from 'AC Power'",
+      "utc": "2026-12-03T01:05:26.167891+00:00"
+    }
+  }
+}

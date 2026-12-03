@@ -196,9 +196,44 @@ def review(out, *, frozen=False):
     return {"source": SPEC["source"], "effects": total, "rows": rows}
 
 
+def replay_all():
+    from lane_budget import calculate
+    from results import summarize
+    from roster_work import review as count_work
+    from witness_time import timings
+
+    evidence = HERE / "evidence"
+    suffix = SPEC["source"][:8]
+    runs = {}
+    for host, folder in (("hamilton", "hamilton-request-rosters"), ("hamilton-repeat", "hamilton-request-rosters-repeat"),
+                         ("macos", "macos-request-rosters")):
+        root = evidence / f"20261203-{folder}-{suffix}"
+        linux = host != "macos"
+        if linux:
+            result = review(root, frozen=True)
+            require(result == read(root / "READBACK.json"), "changed Linux readback")
+            runs[host] = result["effects"]
+            throughput = root / "021-rosters/throughput.zip"
+        else:
+            result = summarize(root, "request-rosters")
+            require(result == read(root / "results.json"), "changed Mac readback")
+            runs[host] = result["independently_reopened_effects"]
+            throughput = root / "021-rosters-throughput.zip"
+        require(timings(root, "021-rosters", roster_linux=linux) == read(root / "WITNESS_TIME.json"),
+                "changed Witness accounting for " + host)
+        require(calculate(throughput) == read(root / "LANE_BUDGET.json"), "changed lane accounting for " + host)
+    counts = evidence / f"20261203-hamilton-roster-work-{suffix}"
+    work = count_work(counts)
+    require(work == read(counts / "COUNTS.json") and work["effects"] == read(HERE / "roster-count-inputs.json")["expected_effects"],
+            "changed diagnostic receiver effects or counters")
+    return {"source": SPEC["source"], "timed_effects_by_run": runs, "timed_effects": sum(runs.values()),
+            "diagnostic_effects": work["effects"], "measured_roster_work": work["rows"]}
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     cmds = parser.add_subparsers(dest="stage", required=True)
+    cmds.add_parser("replay", help="reopen the frozen Linux, Mac and work-count evidence")
     for name, fields in (("prepare", ("source", "work", "baseline", "out")), ("measure", ("work", "out")), ("review", ("out",))):
         command = cmds.add_parser(name)
         for field in fields:
@@ -210,5 +245,7 @@ if __name__ == "__main__":
         prepare(args.source.resolve(), args.work.resolve(), args.baseline.resolve(), args.out.resolve())
     elif args.stage == "measure":
         measure(args.work.resolve(), args.out.resolve())
-    else:
+    elif args.stage == "review":
         print(json.dumps(review(args.out.resolve(), frozen=args.frozen), sort_keys=True, indent=2))
+    else:
+        print(json.dumps(replay_all(), sort_keys=True, indent=2))

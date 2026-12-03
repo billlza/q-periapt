@@ -12,6 +12,8 @@ paired gates and recovery controls. [Synchronization experiments](COALESCING.md)
 [Experiment design](PROTOCOL.md)
 · [Host, toolchain and release inputs](environment.json) · [Compiled source and executable identities](evidence/primary-source-lineage.json)
 
+The December 3 request-scoped roster experiment met both targets against published 0.2.0 in two independent Hamilton allocations. The Mac met the witnessed latency criterion, and its four-pair throughput remained below 2× in both profiles. The study includes the separate comparison with 0.2.1, all paired decisions and an offline replay. [December 3 performance and recovery evidence](maintenance/TRANSPORT_ROSTERS.md)
+
 ## December 1 comparison before synchronization changes
 
 The December 1 performance comparison uses the exclusive-writer recovery check and

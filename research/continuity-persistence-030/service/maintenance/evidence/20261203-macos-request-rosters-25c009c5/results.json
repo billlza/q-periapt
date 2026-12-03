@@ -1,0 +1,133 @@
+{
+  "independently_reopened_effects": 7680,
+  "pairs": [
+    "020-rosters",
+    "021-rosters"
+  ],
+  "rows": [
+    {
+      "comparison": "020-rosters",
+      "confirmed_per_arm": 768,
+      "confirmed_per_second": [
+        11.532439162718676,
+        13.034248831246872
+      ],
+      "latency_blocks_meeting_target": 5,
+      "latency_gate": false,
+      "latency_reduction_percent": 35.04679970652236,
+      "median_media_counts_per_four_pair_window": {
+        "candidate": [
+          2096.0,
+          1048.0,
+          1288.0,
+          1249.0
+        ]
+      },
+      "offered_p50_ms": [
+        104.378646,
+        67.797271
+      ],
+      "offered_samples_per_arm": 32,
+      "profile": "local",
+      "throughput_blocks_meeting_target": 0,
+      "throughput_gate": false,
+      "throughput_ratio": 1.130224807374935
+    },
+    {
+      "comparison": "020-rosters",
+      "confirmed_per_arm": 768,
+      "confirmed_per_second": [
+        6.244585656399532,
+        7.896551484328753
+      ],
+      "latency_blocks_meeting_target": 7,
+      "latency_gate": true,
+      "latency_reduction_percent": 39.48228047081956,
+      "median_media_counts_per_four_pair_window": {
+        "candidate": [
+          3144.0,
+          1572.0,
+          1812.0,
+          1789.0
+        ]
+      },
+      "offered_p50_ms": [
+        228.85625,
+        138.4985835
+      ],
+      "offered_samples_per_arm": 32,
+      "profile": "witness",
+      "throughput_blocks_meeting_target": 0,
+      "throughput_gate": false,
+      "throughput_ratio": 1.2645437053515736
+    },
+    {
+      "comparison": "021-rosters",
+      "confirmed_per_arm": 768,
+      "confirmed_per_second": [
+        14.444953518984272,
+        14.995259994508345
+      ],
+      "latency_blocks_meeting_target": 1,
+      "latency_gate": false,
+      "latency_reduction_percent": 9.22362335932122,
+      "median_media_counts_per_four_pair_window": {
+        "candidate": [
+          2096.0,
+          1048.0,
+          1288.0,
+          1235.0
+        ],
+        "control": [
+          2096.0,
+          1048.0,
+          1288.0,
+          1247.0
+        ]
+      },
+      "offered_p50_ms": [
+        93.168375,
+        84.574875
+      ],
+      "offered_samples_per_arm": 32,
+      "profile": "local",
+      "throughput_blocks_meeting_target": 0,
+      "throughput_gate": false,
+      "throughput_ratio": 1.0380967979440594
+    },
+    {
+      "comparison": "021-rosters",
+      "confirmed_per_arm": 768,
+      "confirmed_per_second": [
+        9.507191210470566,
+        9.500701630538998
+      ],
+      "latency_blocks_meeting_target": 0,
+      "latency_gate": false,
+      "latency_reduction_percent": 0.12784554163848272,
+      "median_media_counts_per_four_pair_window": {
+        "candidate": [
+          3144.0,
+          1572.0,
+          1812.0,
+          1794.0
+        ],
+        "control": [
+          3144.0,
+          1572.0,
+          1812.0,
+          1791.5
+        ]
+      },
+      "offered_p50_ms": [
+        175.374125,
+        175.149917
+      ],
+      "offered_samples_per_arm": 32,
+      "profile": "witness",
+      "throughput_blocks_meeting_target": 0,
+      "throughput_gate": false,
+      "throughput_ratio": 0.9993174030280972
+    }
+  ]
+}

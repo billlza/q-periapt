@@ -1,5 +1,42 @@
 # Signed roster checks in the local service
 
+## Full-service results on 3 December 2026
+
+Both Hamilton allocations passed the 30% latency and 2× throughput criteria against published 0.2.0 for both protection profiles. The Mac met the witnessed latency criterion. On the Mac the pooled local latency fell by 35.05%, with five qualifying pairs. The Mac throughput target and the further two-profile targets against maintenance source `25c009c5` remain open.
+
+Each latency cell measures the offer of a 1 KiB epoch-one message through application confirmation at one active pair. Each throughput cell measures confirmations per second across four independently enrolled pairs, including four rekeys in each 96-confirmation window. A pass requires both the pooled threshold and at least seven of eight counterbalanced pairs. Each row uses fresh controls from the same run. [Registered service workloads](../PROTOCOL.md)
+
+| Run | Control | Protection | Offer p50, ms | Pairs with ≥30% lower latency | Confirmations/s | Throughput ratio | Pairs ≥2× |
+| --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Hamilton 1 | 0.2.0 | local | 43.40 → 19.97 | 8/8 | 85.53 → 173.43 | 2.028× | 7/8 |
+| Hamilton 1 | 0.2.0 | witness | 181.90 → 88.26 | 8/8 | 11.90 → 24.85 | 2.089× | 8/8 |
+| Hamilton 1 | 0.2.1 | local | 29.73 → 20.01 | 8/8 | 121.73 → 176.20 | 1.447× | 0/8 |
+| Hamilton 1 | 0.2.1 | witness | 105.05 → 86.47 | 0/8 | 20.80 → 24.87 | 1.196× | 0/8 |
+| Hamilton 2 | 0.2.0 | local | 43.42 → 20.10 | 8/8 | 84.81 → 174.90 | 2.062× | 7/8 |
+| Hamilton 2 | 0.2.0 | witness | 183.72 → 86.48 | 8/8 | 11.92 → 24.98 | 2.095× | 8/8 |
+| Hamilton 2 | 0.2.1 | local | 29.80 → 20.16 | 8/8 | 121.52 → 173.94 | 1.431× | 0/8 |
+| Hamilton 2 | 0.2.1 | witness | 105.13 → 87.68 | 0/8 | 20.83 → 24.87 | 1.194× | 0/8 |
+| Mac | 0.2.0 | local | 104.38 → 67.80 | 5/8 | 11.53 → 13.03 | 1.130× | 0/8 |
+| Mac | 0.2.0 | witness | 228.86 → 138.50 | 7/8 | 6.24 → 7.90 | 1.265× | 0/8 |
+| Mac | 0.2.1 | local | 93.17 → 84.57 | 1/8 | 14.44 → 15.00 | 1.038× | 0/8 |
+| Mac | 0.2.1 | witness | 175.37 → 175.15 | 0/8 | 9.51 → 9.50 | 0.999× | 0/8 |
+
+The two Hamilton allocations on cn120 each reopened 11,520 original receiver effects across three comparisons. The Mac reopened 7,680 across its two comparisons. All three used the file-backed application effect and a signed TCP Witness for the witnessed profile. The Mac used AC power throughout the recorded workload boundaries. Its one-minute host load at those boundaries ranged from 5.1 to 10.7 and available space ranged from 229.9 to 298.0 GiB. These shared-desktop observations limit attribution of differences between machines. [Hamilton first run](evidence/20261203-hamilton-request-rosters-25c009c5/READBACK.json) · [Frozen-binary replication](evidence/20261203-hamilton-request-rosters-repeat-25c009c5/READBACK.json) · [Mac results](evidence/20261203-macos-request-rosters-25c009c5/results.json) · [Mac workload observations](evidence/20261203-macos-request-rosters-25c009c5/WINDOWS.json)
+
+## Work saved and remaining throughput
+
+With identical signer, Witness implementation, packages and storage, changing the reuse of verified rosters raised local four-pair throughput by 39.6% and 41.1% in the two Hamilton allocations. The witnessed gains were 2.9% and 2.7%. Each 96-confirmation window in that direct comparison recorded 2,116 journal backend synchronizations locally, or 3,164 with 2,092 signed Witness requests in the witnessed configuration. [First direct comparison](evidence/20261203-hamilton-request-rosters-25c009c5/signature-rosters/throughput.json) · [Second direct comparison](evidence/20261203-hamilton-request-rosters-repeat-25c009c5/signature-rosters/throughput.json)
+
+The separate 24-core Hamilton diagnostic reopened 384 effects. In each protection profile, entries into the historical roster decoder fell from 2,680 to 864 per 96 confirmations. The 1,816 avoided entries were matched by 1,816 additional exact-input cache hits. The instrumented windows establish the work counts. The speed ratios above come from the frozen timing binaries. [Observed work and original effects](evidence/20261203-hamilton-roster-work-25c009c5/COUNTS.json)
+
+Against the 0.2.1 control, the candidate's Witness handler occupied 96.1% and 96.0% of the measured four-pair windows. It used 38.64 and 38.61 ms of serialized elapsed time per confirmation. With that cost held fixed, fully occupying the handler gives 25.88 and 25.90 confirmations/s. Doubling the two controls requires 41.59 and 41.66/s, requiring at least 37.8% and 37.8% less serialized handler time per confirmation. Locally, removing all measured application callback and rekey time while holding other work and contention fixed would yield 1.710× and 1.693×. In both allocations, the local budget still leaves all eight windows above half the maintenance control’s elapsed time. [Witness time, first run](evidence/20261203-hamilton-request-rosters-25c009c5/WITNESS_TIME.json) · [Witness time, repeat](evidence/20261203-hamilton-request-rosters-repeat-25c009c5/WITNESS_TIME.json) · [Local lane budgets](evidence/20261203-hamilton-request-rosters-repeat-25c009c5/LANE_BUDGET.json)
+
+## Offline replay
+
+From this directory, run `python3 -B -S request_roster_service.py replay`. It verifies the frozen identities and block schedules, reopens the application-effect bytes, recomputes the timing decisions and cost estimates, and reports the separate work-count windows. [Replay entry point](request_roster_service.py)
+
+## Implementation and prior observations
+
 With frame pointers enabled, four same-node local service windows yielded 2,993 client and 2,251 receiver cycle samples. An actual product call frame led from public-key verification into account roster authentication in 1,715 and 1,176 samples respectively. Both endpoints reopen the authenticated journal repeatedly during one complete delivery. These samples count executed instructions under the measured compiler configuration. [Observed caller stacks](evidence/20261203-hamilton-local-frame-paths-20f80a00/PRODUCT_CALLERS.json) · [Original application readbacks](evidence/20261203-hamilton-local-frame-paths-20f80a00/READBACK.json)
 
 An earlier four-block Mac experiment with the released dependencies found lower concurrent throughput when historical roster reuse covered an entire transport invocation. The current experiment tests that scope on the Linux node, where the new stack samples identify a large CPU cost. The treatment ports the original scoped implementation onto release candidate `25c009c5`. The signer and Witness scheduling are identical to its direct control. [Prior Mac measurements](../README.md#selecting-the-implementation-for-the-dependency-update) · [Exact source change](../transport-roster-reuse.patch)
@@ -16,7 +53,7 @@ For a fixed public encoding, the journal decoder obtains the account, family, ch
 
 The Mac release build passed all seven cases. It also recovered the reserved computation at each sync cut, the sealed target after a lost Witness reply, and the original independent roster after process death at four cross-store boundaries. Strict Clippy and the format check passed on that source with the additional test compiled in. [Source and compiler identities](evidence/20261203-request-roster-qualification/macos/RESULT.json) · [Original test output](evidence/20261203-request-roster-qualification/macos/test-output.zip)
 
-The initial Hamilton build tried to hash `arms/SOURCES.json` before the study had written that file. Build 19645192 exited with status 1 and its dependent timing job collected zero observations. The corrected build records both verified source trees in that manifest and binds each experimental executable to its digest. The Mac independently staged the same manifest from the registered package inputs. For replication, repeat all three comparisons once with exactly these executable and input hashes, fresh enrollments and a separate exclusive allocation on cn120. Keep the two decisions separate for every endpoint and baseline. [Frozen replication inputs](request-roster-replication.json)
+The initial Hamilton build tried to hash `arms/SOURCES.json` before the study had written that file. Build 19645192 exited with status 1 and its dependent timing job collected zero observations. The corrected build records both verified source trees in that manifest and binds each experimental executable to its digest. The Mac independently staged the same manifest from the registered package inputs. For replication, repeat all three comparisons once with exactly these executable and input hashes, fresh enrollments and a separate exclusive allocation on cn120. Keep the two decisions separate for every endpoint and baseline. [Failed build and cross-host inventory checks](evidence/20261203-request-roster-qualification/BUILD_RECOVERY.json) · [Frozen replication inputs](request-roster-replication.json)
 
 To identify the work saved inside a delivery, instrument the direct control and candidate at the historical roster decoder and its exact-input cache hit. Snapshot both counters after enrollment and immediately after the last confirmation. Run one four-pair window for each implementation and protection profile and reopen the 384 receiver effects. The timing comparisons use the original uninstrumented binaries. [Counter insertion sites and readback](roster_work.py) · [Registered diagnostic source](roster-count-inputs.json)
 
