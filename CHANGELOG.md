@@ -15,6 +15,7 @@ connects each release to its source, packages, proofs and measurements.
   finishes. Cancelling an undispatched task releases its snapshot immediately.
 
 - On macOS the original open file selects same-volume media sharing automatically when its local APFS volume has one internal Apple Fabric solid-state physical store. The sole native journal and Witness owner retains both phases of each transaction and returns only after a full media completion. Other storage uses individual full completions.
+- The standalone macOS Witness retains the verified volume while serving. This avoids repeated disk probes during rekey while each request still reopens and authenticates its original store.
 - Keep all five signed Witness advances for delivery while sharing the final committed-head observation with its matching session-release check. Historical status for the original message remains available when local authority closes during its last commit.
 - Publish regular-file CLI reports only after the new contents are complete. A short write or exhausted output volume preserves the preceding report. Application-effect publication also keeps a zero-length partial result out of the original message namespace.
 - When replacing an existing report on macOS or Windows, the CLI creates the temporary file with private access before writing any report bytes. The published replacement retains the original report's access rules. On Windows the writer closes its private handle before removing an incomplete report, including after a short write or a panic.

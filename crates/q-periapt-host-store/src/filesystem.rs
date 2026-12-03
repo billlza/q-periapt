@@ -18,6 +18,8 @@ mod media;
 
 #[cfg(target_os = "macos")]
 use media::FileSync;
+#[cfg(target_os = "macos")]
+pub use media::MediaVolume;
 
 mod publication;
 pub use maintenance::{

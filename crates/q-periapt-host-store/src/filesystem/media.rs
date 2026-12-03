@@ -11,18 +11,28 @@ use std::io;
 use std::os::unix::fs::MetadataExt;
 use std::sync::{Arc, Mutex, OnceLock, Weak};
 
-struct Volume {
+/// Mount state shared by files using the same macOS media completion.
+pub struct MediaVolume {
     // Pin the mount identity for exactly as long as callers can join this group.
     mount: Mount,
     eligible: OnceLock<bool>,
     drains: Drains,
 }
-static VOLUMES: Mutex<Vec<Weak<Volume>>> = Mutex::new(Vec::new());
+impl MediaVolume {
+    /// Keep the verified mount and its capability check alive across file opens.
+    /// Volumes that require independent file completions return `None`.
+    /// The caller's file and its database lock retain their own lifetimes.
+    pub fn retain_for(file: &File) -> io::Result<Option<Arc<Self>>> {
+        Ok(FileSync::for_file(file)?.group().cloned())
+    }
+}
+
+static VOLUMES: Mutex<Vec<Weak<MediaVolume>>> = Mutex::new(Vec::new());
 const MAX_ACTIVE_VOLUMES: usize = 16;
 
 /// Keep an open database's verified volume live while its backend is in use.
 #[derive(Clone)]
-pub(super) struct FileSync(Option<Arc<Volume>>);
+pub(super) struct FileSync(Option<Arc<MediaVolume>>);
 impl std::fmt::Debug for FileSync {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("FileSync")
@@ -33,7 +43,7 @@ impl std::fmt::Debug for FileSync {
 impl FileSync {
     pub(super) fn for_file(file: &File) -> io::Result<Self> {
         let device = file.metadata()?.dev();
-        let lookup = |v: &Vec<Weak<Volume>>| {
+        let lookup = |v: &Vec<Weak<MediaVolume>>| {
             v.iter()
                 .filter_map(Weak::upgrade)
                 .find(|g| g.mount.device == device)
@@ -60,7 +70,7 @@ impl FileSync {
         if list.len() >= MAX_ACTIVE_VOLUMES {
             return Ok(Self(None));
         }
-        let group = Arc::new(Volume {
+        let group = Arc::new(MediaVolume {
             mount,
             eligible: OnceLock::new(),
             drains: Drains::default(),
@@ -68,9 +78,9 @@ impl FileSync {
         list.push(Arc::downgrade(&group));
         Ok(Self(Some(group)))
     }
-    fn group(&self) -> Option<&Volume> {
+    fn group(&self) -> Option<&Arc<MediaVolume>> {
         self.0
-            .as_deref()
+            .as_ref()
             .filter(|v| *v.eligible.get_or_init(|| v.mount.supported()))
     }
     pub(super) fn is_shared(&self) -> bool {

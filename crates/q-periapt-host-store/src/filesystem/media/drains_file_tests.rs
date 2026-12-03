@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
-use super::super::FileSync;
+use super::super::{FileSync, MediaVolume};
 use super::*;
 use std::fs::OpenOptions;
 use std::io::Write;
@@ -25,10 +25,13 @@ fn two_file_child() -> TestResult {
     });
     let [first, second] = files;
     let (first, second) = (first?, second?);
+    let retained = MediaVolume::retain_for(&first)?.ok_or("no verified volume to retain")?;
+    let weak = Arc::downgrade(&retained);
     let handle = FileSync::for_file(&first)?;
     let peer = FileSync::for_file(&second)?;
     let volume = handle.group().ok_or("no verified media")?;
-    assert!(std::ptr::eq(
+    assert!(Arc::ptr_eq(&retained, volume));
+    assert!(Arc::ptr_eq(
         volume,
         peer.group().ok_or("second volume not verified")?
     ));
@@ -57,7 +60,16 @@ fn two_file_child() -> TestResult {
         .map(|v| v.load(Ordering::Relaxed)),
         [2, 2, 1]
     );
+    drop(handle);
+    drop(retained);
+    assert!(weak.upgrade().is_none());
     std::process::exit(74);
+}
+
+#[test]
+fn devfs_has_no_shared_media_volume_to_retain() -> TestResult {
+    assert!(MediaVolume::retain_for(&File::open("/dev/null")?)?.is_none());
+    Ok(())
 }
 
 #[test]
