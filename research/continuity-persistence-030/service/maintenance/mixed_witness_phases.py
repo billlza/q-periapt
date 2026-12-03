@@ -108,19 +108,29 @@ def review(out):
     identity = read(out/"identity.json")
     inputs = read(HERE/"mixed-phase-inputs.json")
     selected = read(out/"SOURCES.json")
-    require(tuple(inputs["schedule"]) == SCHEDULE and inputs["clock_source"] == digest(HERE/"mixed_witness_phase_clock.rs"),
+    require(tuple(inputs["schedule"]) == SCHEDULE and inputs["clock_source"] == digest(HERE/"mixed_witness_phase_clock.rs")
+            and inputs["source"] == study.SPEC["source"] and inputs["frozen_selection"] == selected["original"],
             "different diagnostic clocks or workload schedule")
     require(identity["source_inventory"] == digest(out/"SOURCES.json")
             and selected["original"] == read(HERE/"mixed-witness-cohorts.json")["linux_selected_sources"]
             and identity["phase_sources"] == inputs["files"]
             and all(identity[k] == v for k,v in selected["arms"][study.MODE].items()),"different phase executable sources")
     study.verify_candidate("linux",identity)
+    transcripts = {}
+    capture = out / "transcripts.zip"
+    if capture.exists():
+        with ZipFile(capture) as logs:
+            names = [f"{index}/{stream}" for index in range(len(SCHEDULE)) for stream in ("stdout", "stderr")]
+            require(sorted(logs.namelist()) == sorted(names), "different phase transcript census")
+            transcripts = {name: logs.read(name) for name in names}
     rows = []
     for index,lanes in enumerate(SCHEDULE):
         folder=out/str(index)
         result=read(folder/"result.json")
-        require(result["lanes"]==lanes and result["profile"]=="witness" and not (folder/"stderr").read_bytes()
-                and b"1 passed; 0 failed; 0 ignored;" in (folder/"stdout").read_bytes(),"different window")
+        stdout, stderr = (transcripts[f"{index}/{name}"] if transcripts else (folder/name).read_bytes()
+                          for name in ("stdout","stderr"))
+        require(result["lanes"]==lanes and result["profile"]=="witness" and not stderr
+                and b"1 passed; 0 failed; 0 ignored;" in stdout,"different window")
         with ZipFile(folder/"effects.zip") as z:
             names=z.namelist()
             effects=study.COMPARE["READ"]["concurrent"](z,names,"",result,False,True)["effects"]
