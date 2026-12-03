@@ -39,10 +39,10 @@ def slurm(record, job, cpus):
             and record[4] == str(cpus) and record[5].startswith("cn"), "unexpected Slurm receipt")
 
 
-def environment(data, host, job):
+def environment(data, host, job, labels=study.LABELS):
     initial = read(data / "ENVIRONMENT.json")
     last = initial
-    for label in study.LABELS:
+    for label in labels:
         for kind in ("offered","throughput"):
             ends = read(data / label / (kind + "-environment.json"))
             require(set(ends) == {"before","after"}, "missing environment boundary")

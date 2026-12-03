@@ -205,17 +205,22 @@ def measure_registered(host, work, out, labels, design, reader):
     for label in labels:
         pair = out / label
         for kind in ("offered","throughput"):
-            before = host_environment(host, work)
-            args = argparse.Namespace(inputs=pair / "inputs.json", pin=pins[label], workload=kind,
-                                      archive=pair / (kind + ".zip"), raw=work / (label + "-" + kind))
-            COMPARE["record"](args)
-            write(pair / (kind + "-environment.json"), {"before": before, "after": host_environment(host, work)})
-            result = reader(host, pair, kind, pins[label])
-            write(pair / (kind + ".json"), result)
+            result = record_window(host,work,pair,kind,pins[label],reader)
             total += result["effects"]
             print(label,kind,result["effects"],flush=True)
-    require(total == 11520, "incomplete confirmed receiver effects")
+    require(total == 3840 * len(labels), "incomplete confirmed receiver effects")
     write(out / "COMPLETED.json", {"effects": total, "pins": pins, "host": host, "job": observed.get("job")})
+
+
+def record_window(host, work, pair, kind, pin, reader):
+    before = host_environment(host,work)
+    args = argparse.Namespace(inputs=pair/"inputs.json", pin=pin, workload=kind,
+                              archive=pair/(kind+".zip"), raw=work/(pair.name+"-"+kind))
+    COMPARE["record"](args)
+    write(pair/(kind+"-environment.json"), {"before":before,"after":host_environment(host,work)})
+    result = reader(host,pair,kind,pin)
+    write(pair/(kind+".json"),result)
+    return result
 
 
 def review(out, *, frozen=False):

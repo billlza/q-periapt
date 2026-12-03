@@ -69,12 +69,13 @@ def graph(metadata, candidate):
 def compiled(path, candidate):
     baseline = spec()["compiler_features"]
     actual = {}
-    for line in path.open("rb"):
-        item = json.loads(line)
-        if item.get("reason") == "compiler-artifact" and item["target"]["name"] in baseline:
-            name = item["target"]["name"]
-            check(name not in actual, "duplicate compiler record for " + name)
-            actual[name] = sorted(item["features"])
+    with path.open("rb") as records:
+        for line in records:
+            item = json.loads(line)
+            if item.get("reason") == "compiler-artifact" and item["target"]["name"] in baseline:
+                name = item["target"]["name"]
+                check(name not in actual, "duplicate compiler record for " + name)
+                actual[name] = sorted(item["features"])
     expected = {name: sorted(features + ([ADDED[name]] if candidate and name in ADDED else []))
                 for name,features in baseline.items()}
     check(actual == expected, "incorrect compiled provider features")

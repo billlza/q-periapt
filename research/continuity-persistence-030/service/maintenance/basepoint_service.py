@@ -117,6 +117,64 @@ def freeze(host, out):
     return {"registration":registration,"executables":exe,"sources":digest(out/"SOURCES.json") if host == "linux" else None}
 
 
+def resume_mac(previous, out, cohort):
+    """Keep a complete AC prefix and restart the entire interrupted workload in a fresh directory."""
+    now = mixed.host_environment("mac",previous)
+    require(not out.exists() and freeze("mac",previous) == cohort["mac"], "different old run or nonempty destination")
+    old = read(previous/"ENVIRONMENT.json")
+    require(old["model"] == now["model"] and old["system"] == now["system"] and "AC Power" in old["power"],
+            "different resumed Mac")
+    pins = cohort["mac"]["registration"]["pins"]
+    retained, interrupted = [], {}
+    missing = False
+    for label in LABELS:
+        mixed.roster.prior.check_pair(previous/label,pins[label])
+        for kind in ("offered","throughput"):
+            key = label+"/"+kind
+            pair = previous/label
+            names = [kind+".zip",kind+".json",kind+"-environment.json"]
+            present = [name for name in names if (pair/name).is_file()]
+            if len(present) == len(names):
+                require(not missing and window("mac",pair,kind,pins[label]) == read(pair/(kind+".json")),
+                        "unverified or noncontiguous original window")
+                bounds = read(pair/(kind+"-environment.json"))
+                require(set(bounds) == {"before","after"} and all("AC Power" in v["power"] and v["model"] == now["model"]
+                        and v["system"] == now["system"] for v in bounds.values()),"invalid original AC interval")
+                retained.append(key)
+            else:
+                missing = True
+                if present:
+                    interrupted[key] = {name:digest(pair/name) for name in present}
+    require(retained and missing,"resume needs an identifiable valid prefix and remaining work")
+    out.mkdir(mode=0o700)
+    for name in ("PREMEASUREMENT.json","ENVIRONMENT.json"):
+        shutil.copyfile(previous/name,out/name)
+    work = out/"windows"
+    work.mkdir()
+    write(out/"RESUMED.json",{"valid_prefix":retained,"partial_files":interrupted,"resumed_on":now})
+    total = 0
+    for label in LABELS:
+        pair = out/label
+        pair.mkdir()
+        shutil.copyfile(previous/label/"inputs.json",pair/"inputs.json")
+        for side in ("control","candidate"):
+            name = "qual-"+side
+            shutil.copytree(previous/label/name,pair/name)
+        mixed.roster.prior.check_pair(pair,pins[label])
+        for kind in ("offered","throughput"):
+            if label+"/"+kind in retained:
+                for name in (kind+".zip",kind+".json",kind+"-environment.json"):
+                    shutil.copyfile(previous/label/name,pair/name)
+                result = window("mac",pair,kind,pins[label])
+                require(result == read(pair/(kind+".json")),"different copied receiver records")
+            else:
+                result = mixed.record_window("mac",work,pair,kind,pins[label],window)
+            total += result["effects"]
+    require(total == 11520,"incomplete resumed Mac experiment")
+    write(out/"COMPLETED.json",{"effects":total,"pins":pins,"host":"mac","job":None})
+    write(out/"SUMMARY.json",review(out,cohort))
+
+
 def by_order(pair, kind, group, decision):
     with ZipFile(pair/(kind+".zip")) as archive:
         schedule = json.loads(archive.read("schedule.json"))
@@ -170,7 +228,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     cmds = parser.add_subparsers(dest="action",required=True)
     for name, fields in (("prepare",("source","work","previous","out")),("register-mac",("previous","candidate","out")),
-                         ("measure",("work","out","frozen")),("review",("out","frozen")),("freeze",("out",))):
+                         ("measure",("work","out","frozen")),("resume-mac",("previous","out","frozen")),
+                         ("review",("out","frozen")),("freeze",("out",))):
         sub = cmds.add_parser(name)
         for field in fields:sub.add_argument(field,type=Path)
     args = parser.parse_args()
@@ -185,5 +244,7 @@ if __name__ == "__main__":
         host = read(out/"PREMEASUREMENT.json")["host"]
         require(freeze(host,out) == read(args.frozen)[host],"native binaries differ before timing")
         mixed.measure_registered(host,args.work.resolve(),out,LABELS,DESIGN,window)
+    elif args.action == "resume-mac":
+        resume_mac(args.previous.resolve(),out,read(args.frozen))
     else:
         print(json.dumps(review(out,read(args.frozen)),sort_keys=True,indent=2))
