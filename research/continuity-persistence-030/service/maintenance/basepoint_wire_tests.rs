@@ -5,8 +5,10 @@ use std::io::Write;
 use std::sync::Barrier;
 
 fn bytes(text: &str) -> Vec<u8> {
-    text.as_bytes()
-        .chunks_exact(2)
+    let (pairs, remainder) = text.as_bytes().as_chunks::<2>();
+    assert!(remainder.is_empty());
+    pairs
+        .iter()
         .map(|pair| u8::from_str_radix(std::str::from_utf8(pair).expect("ASCII"), 16).expect("hex"))
         .collect()
 }
@@ -67,7 +69,7 @@ fn identical_original_hybrid_wires() {
                 assert!(verifier.verify(other, decoded, received).is_err());
                 for offset in [0, ML_DSA_65_SIG_LEN] {
                     let mut changed = sig.clone();
-                    changed[offset] ^= 1;
+                    *changed.get_mut(offset).expect("component offset") ^= 1;
                     assert!(verifier.verify(purpose, decoded, &changed).is_err());
                 }
                 out.write_all(&u32::try_from(wire.len()).expect("width").to_be_bytes())

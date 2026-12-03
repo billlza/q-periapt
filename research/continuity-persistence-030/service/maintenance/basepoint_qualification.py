@@ -1,6 +1,5 @@
 """Build both feature selections and compare the complete public hybrid signature corpus."""
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -34,7 +33,7 @@ def capture(command, cwd, env, output):
         subprocess.run(command,cwd=cwd,env=env,stdout=out,stderr=err,check=True,timeout=1500)
 
 
-def run(source, work, out):
+def run(source, work, out, build_cache=None):
     spec = feature.spec()
     out.mkdir(parents=True,exist_ok=False)
     work.mkdir(parents=True,exist_ok=False)
@@ -51,13 +50,16 @@ def run(source, work, out):
         subprocess.run(["git","apply",str(HERE.parent / patch)],cwd=repo,check=True)
     crate = repo / feature.MANIFEST.parent
     test_source = HERE / "basepoint_wire_tests.rs"
-    feature.check(feature.digest(test_source) == spec["wire_test_source"], "different oracle source")
+    oracle = json.loads((HERE/"basepoint-qualification-inputs.json").read_bytes())
+    feature.check(oracle["original"] == spec["wire_test_source"] and feature.digest(test_source) == oracle["qualified"],
+                  "different oracle source")
     shutil.copyfile(test_source,crate / "src/crypto/basepoint_wire_tests.rs")
     with (crate / "src/crypto.rs").open("a") as f:
         f.write("\n#[cfg(test)]\nmod basepoint_wire_tests;\n")
     for key in ("RUSTC_WRAPPER","RUSTC_WORKSPACE_WRAPPER","CARGO_ENCODED_RUSTFLAGS"):
         feature.check(not os.environ.get(key), "inherited compiler override " + key)
-    env = dict(os.environ,CARGO_TARGET_DIR=str(work/"target"),CARGO_BUILD_BUILD_DIR=str(work/"intermediate"),
+    cache = build_cache or work
+    env = dict(os.environ,CARGO_TARGET_DIR=str(cache/"target"),CARGO_BUILD_BUILD_DIR=str(cache/"intermediate"),
                CARGO_INCREMENTAL="0",RUSTFLAGS="-Dwarnings",RUSTUP_TOOLCHAIN="1.98.1")
     compiler = subprocess.check_output(["rustc","-vV"],env=env,text=True).strip()
     feature.check("release: 1.98.1" in compiler,"unexpected compiler")
@@ -105,5 +107,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     for field in ("source","work","out"):
         cli.add_argument(field,type=Path)
+    cli.add_argument("--build-cache",type=Path)
     args = cli.parse_args()
-    run(args.source.resolve(),args.work.resolve(),args.out.resolve())
+    run(args.source.resolve(),args.work.resolve(),args.out.resolve(),args.build_cache.resolve() if args.build_cache else None)

@@ -1,0 +1,8 @@
+{
+  "changes": [
+    "Check for a trailing hex nibble and decode exact byte pairs.",
+    "Use checked indexing for the deliberate signature-byte change."
+  ],
+  "original": "e19ff7b1e83504b4066d218a45b4699f4f2ed54dd197860e5eed54d97d518b0d",
+  "qualified": "7ff630caf5a76277f2cff1d2fb91024ce15fd70ddf4371575f3987754ee7426e"
+}
