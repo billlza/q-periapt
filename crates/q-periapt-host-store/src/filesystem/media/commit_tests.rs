@@ -1,16 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 use super::*;
+use crate::filesystem::test_directory::directory;
 use crate::filesystem::{OwnedDatabase, OwnedWriteError, PrivateDatabaseError};
 use redb::{ReadableDatabase, TableDefinition};
 use std::cell::Cell;
-use std::os::unix::fs::PermissionsExt;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::process::Command;
-use std::sync::atomic::{AtomicUsize, Ordering};
 
 const TABLE: TableDefinition<u64, &[u8]> = TableDefinition::new("owned_commit_cut");
 const EXIT_CUT: i32 = 73;
-static SERIAL: AtomicUsize = AtomicUsize::new(0);
 thread_local! {static ARMED:Cell<bool>=const{Cell::new(false)};}
 type Pause = (
     std::sync::mpsc::SyncSender<()>,
@@ -78,22 +76,6 @@ fn values(owner: &OwnedDatabase) -> (Vec<u8>, Vec<u8>) {
         t.get(1).expect("row").expect("one").value().to_vec(),
     )
 }
-struct TestDir(PathBuf);
-impl Drop for TestDir {
-    fn drop(&mut self) {
-        let _ = std::fs::remove_dir_all(&self.0);
-    }
-}
-fn directory() -> TestDir {
-    let root = std::env::temp_dir().join(format!(
-        "qperiapt-owned-media-{}-{}",
-        std::process::id(),
-        SERIAL.fetch_add(1, Ordering::Relaxed)
-    ));
-    std::fs::create_dir(&root).expect("private directory");
-    std::fs::set_permissions(&root, std::fs::Permissions::from_mode(0o700)).expect("private mode");
-    TestDir(root.canonicalize().expect("admitted absolute directory"))
-}
 #[test]
 fn owned_commit_child() -> Result<(), String> {
     let Some(path) = std::env::var_os("QPERIAPT_TEST_OWNED_FILE") else {
@@ -118,7 +100,7 @@ fn owned_commit_child() -> Result<(), String> {
 }
 #[test]
 fn owned_commits_reopen_complete_generations_at_original_media_boundaries() {
-    let temp = directory();
+    let temp = directory().expect("private test directory");
     for cut in [
         "before-order",
         "after-order",
@@ -126,7 +108,7 @@ fn owned_commits_reopen_complete_generations_at_original_media_boundaries() {
         "after-full",
         "failed-full",
     ] {
-        let path = temp.0.join(cut);
+        let path = temp.path().join(cut);
         let db = OwnedDatabase::provision(&path, |db| {
             let mut tx = db.begin_write().expect("initial write");
             tx.set_two_phase_commit(true);
@@ -178,8 +160,8 @@ fn owned_commits_reopen_complete_generations_at_original_media_boundaries() {
 
 #[test]
 fn only_the_old_snapshot_is_available_while_owner_completion_is_pending() {
-    let tmp = directory();
-    let path = tmp.0.join("ownership.redb");
+    let tmp = directory().expect("private test directory");
+    let path = tmp.path().join("ownership.redb");
     let owner = OwnedDatabase::provision(&path, |db| {
         let mut tx = db.begin_write().expect("genesis");
         tx.set_two_phase_commit(true);
