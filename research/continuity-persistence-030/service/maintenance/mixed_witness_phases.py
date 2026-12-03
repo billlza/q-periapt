@@ -88,20 +88,23 @@ def run(source, work, out):
     require(read(out/"identity.json")["binaries"]["concurrent_service"] == digest(exe),"measurement executable differs")
     for index,lanes in enumerate(SCHEDULE):
         folder = out / str(index)
-        folder.mkdir()
-        effects = work / f"effects-{index}"
-        env = {k:v for k,v in os.environ.items() if not k.startswith(("QPC_","QPERIAPT_","LD_","DYLD_"))}
-        env.update(QPC_JOURNAL_PROFILE="witness",QPC_SERVICE_LANES=str(lanes),QPC_JOURNAL_OUTPUT=str(folder/"result.json"),
-                   QPERIAPT_PUBLIC_SERVICE_EVIDENCE=str(effects))
-        with (folder/"stdout").open("xb") as so,(folder/"stderr").open("xb") as se:
-            subprocess.run([exe,"--exact","measure_concurrent_service","--test-threads=1","--nocapture"],env=env,
-                           stdout=so,stderr=se,check=True,timeout=240)
-        with ZipFile(folder/"effects.zip","x",ZIP_DEFLATED) as z:
-            for lane in range(lanes):
-                for f in sorted((effects/f"lane-{lane}/responder/measured-effects").iterdir()):
-                    require(f.is_file() and not f.is_symlink(),"unexpected receiver record")
-                    z.write(f,f"effects/{lane}/"+f.name)
+        record_window(exe,work/f"effects-{index}",folder,lanes)
     write(out/"PHASES.json",review(out))
+
+
+def record_window(exe,effects,folder,lanes):
+    folder.mkdir()
+    env = {k:v for k,v in os.environ.items() if not k.startswith(("QPC_","QPERIAPT_","LD_","DYLD_"))}
+    env.update(QPC_JOURNAL_PROFILE="witness",QPC_SERVICE_LANES=str(lanes),QPC_JOURNAL_OUTPUT=str(folder/"result.json"),
+               QPERIAPT_PUBLIC_SERVICE_EVIDENCE=str(effects))
+    with (folder/"stdout").open("xb") as so,(folder/"stderr").open("xb") as se:
+        subprocess.run([exe,"--exact","measure_concurrent_service","--test-threads=1","--nocapture"],env=env,
+                       stdout=so,stderr=se,check=True,timeout=240)
+    with ZipFile(folder/"effects.zip","x",ZIP_DEFLATED) as z:
+        for lane in range(lanes):
+            for f in sorted((effects/f"lane-{lane}/responder/measured-effects").iterdir()):
+                require(f.is_file() and not f.is_symlink(),"unexpected receiver record")
+                z.write(f,f"effects/{lane}/"+f.name)
 
 
 def review(out):

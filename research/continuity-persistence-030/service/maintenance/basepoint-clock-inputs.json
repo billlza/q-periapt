@@ -1,0 +1,68 @@
+{
+  "clocks": "ab960cd349f4c39e66f10751aac4510596631a04dc00354f7bb699a95c7b6eb5",
+  "design": "f88804dcaf8237a27a92c18709749e0f571d6eb06347ad80855b29fa066cd4ee",
+  "files": {
+    "observer/tests/concurrent_service.rs": {
+      "after": "08db537d9908f2ad57eb93624bafa35341a08f9d010934e48130dd6842fdfc97",
+      "before": "79fc0eb905aabb069cd8a6ceaac53bee5ef1ae8d1629cab62e1363cf60ac5e3d"
+    },
+    "product/research/continuity-identity-candidate/src/anchor/store.rs": {
+      "after": "ee0489ca678e522a39365ae6e787f4b938a1c7c7c370518a79f84bec81d9bd7b",
+      "before": "dcd71bdcbb7020adf2537abdf81fb92f59a8684b31e528db384c2ef7ee4f34e6"
+    },
+    "product/research/continuity-identity-candidate/src/anchor/store/ready_commands.rs": {
+      "after": "b1cfa7464321aad29b332630d48ff28e8cd89bd115adff21c4a70cef4765ce9b",
+      "before": "89e65e9c8075140f1b47a7c2df5736b53ae2b7b25e60a3f0c6f60175a2e228db"
+    },
+    "product/research/continuity-identity-candidate/src/anchor/store/ready_reads.rs": {
+      "after": "157dc407f59e5dbdc932ff2d3812b247e98b3ea79bf4154a4c7035388c6632fc",
+      "before": "4d7883df29b26afcfc560db1fb099b48a6a09cab07bd0033415285736a102291"
+    },
+    "product/research/continuity-identity-candidate/src/basepoint_clocks.rs": {
+      "after": "ab960cd349f4c39e66f10751aac4510596631a04dc00354f7bb699a95c7b6eb5",
+      "before": null
+    },
+    "product/research/continuity-identity-candidate/src/crypto.rs": {
+      "after": "537a668220ebfc12abbb66c3a9b182e4322b3c92a480253a31234f6c818303d9",
+      "before": "fd66e34b38fc9ddadc4cbc2ec2d5be7e46b7e51785f6a6176261c7bf728e7df4"
+    },
+    "product/research/continuity-identity-candidate/src/lib.rs": {
+      "after": "689ef15da1bb8211bff0063957e58e64a1000ca7140994b834906dafd2d5f011",
+      "before": "f6a013a028320ee34e59f83223ccdb17b3602be30e0b4a96ca8bcbdb5b06cd39"
+    }
+  },
+  "schedule": [
+    [
+      1,
+      "control"
+    ],
+    [
+      1,
+      "candidate"
+    ],
+    [
+      4,
+      "candidate"
+    ],
+    [
+      4,
+      "control"
+    ],
+    [
+      4,
+      "control"
+    ],
+    [
+      4,
+      "candidate"
+    ],
+    [
+      1,
+      "candidate"
+    ],
+    [
+      1,
+      "control"
+    ]
+  ]
+}
