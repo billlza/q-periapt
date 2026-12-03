@@ -241,11 +241,64 @@ def verify(root):
         require(source in inputs["linux_sources"], "unregistered native release")
         directory = service / "evidence/20261202-managed-dependencies" / source[:8]
         results["identical_linux_native_members"] = linux_native_packages(root, directory, source, read)
+    if source := inputs.get("syscall_trace_source"):
+        require(source == inputs.get("sampled_cpu_source"), "different labelled service source")
+        directory = service / "evidence" / ("20261202-hamilton-file-sync-" + source[:8])
+        original = service / "evidence" / ("20261202-hamilton-samples-" + source[:8])
+        provenance = read(directory / "PROVENANCE.json")
+        require(provenance["source"] == source and provenance["registration"] == pins["syscall_trace_registration"]
+                and provenance["binary_sha256"] == read(original / "inputs.json")["candidate"]["binaries"]["concurrent_service"]
+                and provenance["program_sha256"] == checksum(root / service / "linux_sync_windows.py")
+                and provenance["original_result_sha256"] == checksum(root / directory / "RESULT.json"),
+                "different sync trace executable or input")
+        syncs = run(service / "linux_sync_windows.py", "review", directory)
+        require(syncs == read(directory / "READBACK.json") and syncs["effects"] == 384,
+                "different syscall windows or application receipts")
+        results["sync_trace_effect_readbacks"] = syncs["effects"]
+    if source := inputs.get("concurrent_signing_source"):
+        require(source == inputs.get("prepared_point_source"), "different signing control")
+        directory = service / "evidence" / ("20261202-hamilton-components-" + source[:8])
+        history = read(directory / "PROVENANCE.json")
+        spec = read(service / "signature-components-inputs.json")
+        require(source == history["release_source"] == spec["source"] and history["registration"] == pins["signing_registration"]
+                and history["inputs"] == checksum(root / service / "signature-components-inputs.json")
+                and history["engine_patch"] == spec["patch"] == checksum(root / study / "service/concurrent-signature-components.patch"),
+                "different signing treatment")
+        rounds = {"first": directory}
+        if inputs.get("repeat_concurrent_signing"):
+            manifest = read(service / "signature-replication-inputs.json")
+            repeat = service / "evidence" / ("20261202-hamilton-components-repeat-" + source[:8])
+            repeated = read(repeat / "PROVENANCE.json")
+            require(repeated["source"] == manifest["source"] == source and
+                    repeated["registration"] == pins["signing_replication_registration"]
+                    and repeated["replication_inputs_sha256"] == checksum(root / service / "signature-replication-inputs.json")
+                    and repeated["original_job"] == history["job"] == manifest["previous_job"]
+                    and manifest["previous_readback_sha256"] == checksum(root / directory / "READBACK.json")
+                    and read(repeat / "PREMEASUREMENT.json") == manifest["premeasurement"] == read(directory / "PREMEASUREMENT.json"),
+                    "different replication or previous measurement")
+            for pair, expected in manifest["executables"].items():
+                actual = read(repeat / pair / "inputs.json")
+                require({arm: item["binaries"]["concurrent_service"] for arm, item in actual.items()} == expected,
+                        "different replication binary")
+            rounds["replication"] = repeat
+        results["signing_effect_readbacks"] = 0
+        results["signing_vs_020"] = {}
+        for label, location in rounds.items():
+            checked = run(service / "signature_components_service.py", "review", location)
+            require(checked == read(location / "READBACK.json") and checked["effects"] == 11520,
+                    "different signing observations")
+            results["signing_effect_readbacks"] += checked["effects"]
+            results["signing_vs_020"][label] = {
+                row["profile"]: {k: row["gate"][k] for k in ("pooled_ratio", "blocks_meeting_target", "gate")}
+                for row in checked["rows"] if row["comparison"] == "020-components"
+            }
     results["total_full_service_effect_readbacks"] = sum((count, results.get("read_only_witness_effect_readbacks", 0),
-                                                         results.get("prepared_point_effect_readbacks", 0)))
+                                                         results.get("prepared_point_effect_readbacks", 0),
+                                                         results.get("signing_effect_readbacks", 0)))
     results["total_diagnostic_effect_readbacks"] = sum((results["diagnostic_effect_readbacks"],
                                                        results.get("cpu_diagnostic_effect_readbacks", 0),
-                                                       results.get("sampled_service_effect_readbacks", 0)))
+                                                       results.get("sampled_service_effect_readbacks", 0),
+                                                       results.get("sync_trace_effect_readbacks", 0)))
     return results
 
 

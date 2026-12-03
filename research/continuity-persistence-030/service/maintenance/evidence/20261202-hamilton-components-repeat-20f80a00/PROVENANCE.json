@@ -1,0 +1,15 @@
+{
+  "original_job": "19645010",
+  "registration": "a1be6f80745f04ca2b7fd9fef332a1a0f99491e7",
+  "replication_inputs_sha256": "d8f00fe23afa828bc1979e05d2a1ba850a275272660acf9f5809045a8032d171",
+  "slurm": [
+    "19645093",
+    "COMPLETED",
+    "0:0",
+    "00:10:24",
+    "128",
+    "cn120"
+  ],
+  "source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+  "source_program_sha256": "2ce5f80e26865ad0e5ea979914cca1e1d1f2d91ca3bbb519ecc837ad249464d0"
+}

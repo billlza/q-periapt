@@ -24,3 +24,18 @@ All 11,520 application effects were independently reopened. The four-pair witnes
 Repeat all three comparisons in a new exclusive 128-core allocation on cn120. The test partition exposes this single node. Rehash both executables and their operation, package and wire identities for each pair against the original premeasurement manifest. Use fresh enrolled pairs and original durable callbacks. Repeat the same eight counterbalanced blocks and the same four individual decisions in each comparison. Report the replication separately. No pooled result across runs substitutes for a failed replication. [Executable and input pins](signature-replication-inputs.json)
 
 A separate Linux reliability run exercises an unavailable signing worker. A parent process lowers only its already running child test process's soft process limit. The child first observes the kernel's thread-creation refusal, then signs the same reserved input and checks the complete bytes against the two original signers. The release and the service measurements include no test coordination code. The same selected experimental source also runs the existing full journal sync-cut, failed first write, signer reopening and reserved-signature recovery cases. [Isolated test source](signing_thread_fallback.rs)
+
+### Replication
+
+A second exclusive allocation ran all three comparisons with the identical binaries, fresh enrollments and independent application files. The reader reopened another 11,520 effects. [Replicated service records](evidence/20261202-hamilton-components-repeat-20f80a00/READBACK.json) · [Frozen inputs and second allocation](evidence/20261202-hamilton-components-repeat-20f80a00/PROVENANCE.json)
+
+| Control | Profile | Offered p50 in ms | Reduction | Blocks ≥30% | Confirmed/s | Ratio | Blocks ≥2× |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Same engine with sequential signing | local | 29.442 → 29.434 | 0.03% | 0/8 | 122.419 → 123.143 | 1.006× | 0/8 |
+| Same engine with sequential signing | witness | 105.886 → 98.166 | 7.29% | 0/8 | 22.493 → 24.083 | 1.071× | 0/8 |
+| Published 0.2.0 | local | 43.493 → 29.438 | 32.32% | 8/8 | 85.065 → 123.196 | 1.448× | 0/8 |
+| Published 0.2.0 | witness | 182.217 → 96.431 | 47.08% | 8/8 | 11.918 → 24.357 | 2.044× | 8/8 |
+| Maintenance 0.2.1 | local | 29.687 → 29.479 | 0.70% | 0/8 | 122.506 → 123.189 | 1.006× | 0/8 |
+| Maintenance 0.2.1 | witness | 106.981 → 97.289 | 9.06% | 0/8 | 20.683 → 24.139 | 1.167× | 0/8 |
+
+Against 0.2.0 the witnessed throughput result passed in both allocations, with 7/8 and 8/8 qualifying pairs. The local configuration had zero qualifying pairs in both. On either configuration, the additional 30% and 2× goals relative to the qualified maintenance runtime remain open.

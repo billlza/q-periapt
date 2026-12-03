@@ -1,0 +1,70 @@
+{
+  "crates": {
+    "q-periapt-backends": {
+      "archive_bytes": 4946132,
+      "byte_identical": true,
+      "sha256": "de0bc5f4c45a3a5638a71bb9ff6e8a522a46c0eb16184124c3778c73714de6c7"
+    },
+    "q-periapt-cli": {
+      "archive_bytes": 65060,
+      "byte_identical": true,
+      "sha256": "8f44fe30d6556f4853ae4bcdd50d50b2412fd1a0cccf81cd43782e4046648f47"
+    },
+    "q-periapt-core": {
+      "archive_bytes": 19872,
+      "byte_identical": true,
+      "sha256": "9b94fc3087936023d3fbf7610caa37165348fc6c33251d40e9f38e9ae31a41eb"
+    },
+    "q-periapt-ffi": {
+      "archive_bytes": 99397,
+      "byte_identical": true,
+      "sha256": "9ff10cba78c017d221febb66fab7e6ea8ee7fadfd8acc04552f104b770502051"
+    },
+    "q-periapt-host-store": {
+      "archive_bytes": 110559,
+      "byte_identical": true,
+      "sha256": "162ec6da8b12fd27e23d2822e00cd4bd5d08258fec685f3dcd75c2ea0d338282"
+    },
+    "q-periapt-kem": {
+      "archive_bytes": 13010,
+      "byte_identical": true,
+      "sha256": "f8a7b14f52f1b2feda301f3d15095a09a7e1ffc6fce874b304e2bc8cb369a010"
+    },
+    "q-periapt-mlkem-native-sys": {
+      "archive_bytes": 238491,
+      "byte_identical": true,
+      "sha256": "bcd79b3673015bf62823c7bab42cf91d3374105cfd69bbfc9738653e4e6aa8dd"
+    },
+    "q-periapt-policy": {
+      "archive_bytes": 22896,
+      "byte_identical": true,
+      "sha256": "48632fbe7ece4c3631105640632c3e926794fbbde89ae749464851cae69cacbe"
+    },
+    "q-periapt-rustls": {
+      "archive_bytes": 52949,
+      "byte_identical": true,
+      "sha256": "02e530140c365a0bb8f8ff547a0c5d676db8c6a771a06c4bfd5e8b182dd4e33b"
+    },
+    "q-periapt-sdk": {
+      "archive_bytes": 34906,
+      "byte_identical": true,
+      "sha256": "ca7391ddbf6668590c0e2fd5ee47c57348e1b71b47acbd5b929f0a3285f26d67"
+    },
+    "q-periapt-sig": {
+      "archive_bytes": 7910,
+      "byte_identical": true,
+      "sha256": "4db4d62f3521d2ceee92d7f997a83f4f361cfe1bc31f1ac048f048d0afcd3602"
+    },
+    "q-periapt-wasm": {
+      "archive_bytes": 23432,
+      "byte_identical": true,
+      "sha256": "92d4fd563c335efca316de7f3a0f69d0bfe25ec7f53af0aa4a08b0703817bb20"
+    }
+  },
+  "hosted_artifact": 15667678058,
+  "hosted_report_sha256": "8ff90dbede954edad380a003b5d239585f47889e7f1e290e798d3c0182f2af55",
+  "hosted_run": 46995974774,
+  "local_report_sha256": "e48b7d2f25bfa0678c4ee902325a07faa2cca4d610c7a2c5d73ee7249fb9d636",
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+  "tree": "f81bca8211e0eecf75434d50d59d8993587513e9"
+}

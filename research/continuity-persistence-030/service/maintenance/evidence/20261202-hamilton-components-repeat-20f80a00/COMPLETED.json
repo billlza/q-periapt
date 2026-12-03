@@ -1,0 +1,9 @@
+{
+  "effects": 11520,
+  "job": "19645093",
+  "pins": {
+    "020-components": "45317f95f3c267a5cd99a78c93c19f54ddfca393442bd8df9e72dd34c46e8177",
+    "021-components": "ac09fc7bd87ff8bfd3c62cb82b5034bf7ddcdf6da09157a82132ed3643eb6aa0",
+    "point-components": "c9327168904ce264f072923c9b64e79ae972d4b97df22c2ac7f12477aeeedd75"
+  }
+}

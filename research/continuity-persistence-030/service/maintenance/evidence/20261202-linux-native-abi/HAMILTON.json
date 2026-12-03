@@ -1,0 +1,159 @@
+{
+  "archive_checks": {
+    "hamilton_021": {
+      "checks": {
+        "after": {
+          "exit": 1,
+          "last_line": "ValueError: native installation guide must name the installed header, public ABI and library"
+        },
+        "before": {
+          "exit": 0,
+          "last_line": "Archive accepted by original inventory and ABI verifier"
+        }
+      },
+      "missing": [
+        "include/abi/qpc-owner-v1.json"
+      ]
+    },
+    "hosted_021": {
+      "checks": {
+        "after": {
+          "exit": 1,
+          "last_line": "ValueError: native installation guide must name the installed header, public ABI and library"
+        },
+        "before": {
+          "exit": 0,
+          "last_line": "Archive accepted by original inventory and ABI verifier"
+        }
+      },
+      "missing": [
+        "include/abi/qpc-owner-v1.json"
+      ]
+    },
+    "released_020": {
+      "checks": {},
+      "missing": []
+    }
+  },
+  "both_system_fixture_symbol_tables_equal": true,
+  "campus_fixture_system": {
+    "compiler": "/usr/bin/gcc",
+    "compiler_version": "gcc (GCC) 8.5.0 20210514 (Red Hat 8.5.0-30)",
+    "count": 161,
+    "extra": {
+      "__bss_start": "B",
+      "_edata": "D",
+      "_end": "B"
+    },
+    "fixture_sha256": "4efdb1407e49f9f35a63e565f631290a81d10d2d9f6f978433d60348706bff43",
+    "linker_selected_by_cc": [
+      "GNU ld version 2.30-128.el8_10",
+      "Copyright (C) 2018 Free Software Foundation, Inc.",
+      "This program is free software; you may redistribute it under the terms of",
+      "the GNU General Public License version 3 or (at your option) a later version."
+    ],
+    "missing": [],
+    "required": 158,
+    "wrong_type": {}
+  },
+  "full_clone_scratch_failures": [
+    "19645026",
+    "19645027"
+  ],
+  "initial_sparse_checkout_requires_licenses": "19645036",
+  "native_suite": {
+    "passed": 10,
+    "skipped": 0,
+    "tests": 10
+  },
+  "original_release_and_candidate_sha256": {
+    "hamilton_021": {
+      "actual_abi_members": [
+        "include/abi/qpc-owner-v1-0.2.1.json"
+      ],
+      "archive_sha256": "e1830804ceacb35f5755e176aab6da48570980b26255977c3c27a4b220452e6a",
+      "current_snapshot_sha256": "2851be8188ad33e8b0679fdd2dcdedbf3a4d08f7d75649c302d42c2efb1bcdbc",
+      "declared": [
+        "include/abi/qpc-owner-v1.json",
+        "include/qpc_owner.h",
+        "lib/libq_periapt_continuity_c_consumer.so"
+      ],
+      "header_sha256": "3afebb297275ba85ae1089d18a51a828adbe8e70823c8a544e2e5db3258771b7",
+      "missing": [
+        "include/abi/qpc-owner-v1.json"
+      ]
+    },
+    "hosted_021": {
+      "actual_abi_members": [
+        "include/abi/qpc-owner-v1-0.2.1.json"
+      ],
+      "archive_sha256": "4a7acbd33d9d44666469b111445286425107d7d9ff392367a12ba4c35c14d69b",
+      "current_snapshot_sha256": "2851be8188ad33e8b0679fdd2dcdedbf3a4d08f7d75649c302d42c2efb1bcdbc",
+      "declared": [
+        "include/abi/qpc-owner-v1.json",
+        "include/qpc_owner.h",
+        "lib/libq_periapt_continuity_c_consumer.so"
+      ],
+      "header_sha256": "3afebb297275ba85ae1089d18a51a828adbe8e70823c8a544e2e5db3258771b7",
+      "missing": [
+        "include/abi/qpc-owner-v1.json"
+      ]
+    },
+    "released_020": {
+      "actual_abi_members": [
+        "include/abi/qpc-owner-v1.json"
+      ],
+      "archive_sha256": "2c316e88772b2e0813d3c93497f0bd627cb8f7eaf95a48011ed33749fa49f1ac",
+      "current_snapshot_sha256": "e7c8886f19ff58e50e00f1dc146100acb06c690cba6afcd72f385963d35c6111",
+      "declared": [
+        "include/abi/qpc-owner-v1.json",
+        "include/qpc_owner.h",
+        "lib/libq_periapt_continuity_c_consumer.so"
+      ],
+      "header_sha256": "3afebb297275ba85ae1089d18a51a828adbe8e70823c8a544e2e5db3258771b7",
+      "missing": []
+    }
+  },
+  "previous_source": "20f80a0010f217d14f3e01e008e4f01f2d52f838",
+  "raw_sha256": {
+    "EXIT_CODE": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "SOURCE": "e3d9070142d40a2c238bdbed4bc02bc8d50d94f19ce086d57addcf9e1479809b",
+    "THREE_ARCHIVES.json": "58c09a1978a0a2cb52bf1baaba07efe834d6d67d333828bbdd469c58467dfe0f",
+    "after-selected-exports.json": "e08910faa2843df50ef06ef713f944be278d3f0380b3d5f2e906491cdf2b60f0",
+    "after-selected.stderr": "ff0ce96ad4ea0e52f36ccbf080048b234423842093559b2f250f24d92d63584c",
+    "after-system-exports.json": "1e7d219c3de2532fb05875be323f48c36c97e0f86eab75e83ebdfa77fabe50cb",
+    "after-system.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "after-system.stderr": "c6906ca1827eabaeb86d61a47702f6249bcee253d4cf75b312d41103757d8b2d",
+    "before-system-exports.json": "1e7d219c3de2532fb05875be323f48c36c97e0f86eab75e83ebdfa77fabe50cb",
+    "before-system.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "before-system.stderr": "65dca9c242c0b113cda213939cc73531bfff8fe479e36f2e360197cc0cd1eac9",
+    "diagnostic.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "pack-id": "819b6d29668701418c48b7087e153344f48dc4ae75308dd4f2a50101cd08f8fc"
+  },
+  "same_fixture_selected_linker": {
+    "compiler": "/usr/bin/gcc",
+    "compiler_version": "gcc (GCC) 8.5.0 20210514 (Red Hat 8.5.0-30)",
+    "count": 158,
+    "extra": {},
+    "fixture_sha256": "4efdb1407e49f9f35a63e565f631290a81d10d2d9f6f978433d60348706bff43",
+    "linker_selected_by_cc": [
+      "LLD 22.1.8 (/checkout/src/llvm-project/llvm 52ed14fcd56afc30f9cccd8ca8ce237c2eef7e04) (compatible with GNU linkers)"
+    ],
+    "missing": [],
+    "required": 158,
+    "wrong_type": {}
+  },
+  "scope": "The original two real package trees were checked. The C integration unit suite constructs a synthetic native library. Full newly built release assets have separate receipts.",
+  "slurm": [
+    "19645094",
+    "COMPLETED",
+    "0:0",
+    "00:00:27",
+    "4",
+    "cn118"
+  ],
+  "source": "25c009c51d3ad251b978346ea4f7d8b3ceec9d33",
+  "source_unchanged_for_fixture": true,
+  "system_linker_baseline_exit": 1,
+  "system_linker_candidate_exit": 1
+}
