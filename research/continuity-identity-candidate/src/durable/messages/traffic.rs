@@ -449,12 +449,22 @@ impl Traffic {
         self.sent += 1;
         Ok(entry.insert(Outgoing { intent, wire }).wire.as_slice())
     }
+    #[cfg(all(test, unix))]
     pub(super) fn receive(&mut self, wire: &[u8], ad: &[u8]) -> Result<CommittedPlaintext, Error> {
+        self.receive_frame(&IncomingFrame::parse(wire, ad)?)
+    }
+
+    pub(super) fn receive_frame(
+        &mut self,
+        frame: &IncomingFrame<'_>,
+    ) -> Result<CommittedPlaintext, Error> {
         self.require_unresolved()?;
+        let wire = frame.wire;
+        let ad = frame.ad;
         if ad.len() > MAX_AD {
             return Err(Error::Capacity);
         }
-        let header = Header::decode(wire)?;
+        let header = &frame.header;
         if header.session != self.session || header.role == self.role || header.epoch != self.epoch
         {
             return Err(Error::Scope);

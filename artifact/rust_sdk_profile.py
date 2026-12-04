@@ -16,10 +16,12 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import re
+import shlex
 import shutil
 import tarfile
 import tempfile
 import tomllib
+from urllib.parse import unquote, urlsplit
 
 from installed_rust_graph import external_lock, verify_resolution as verify_installed_resolution
 from bounded_process import capture_output
@@ -34,8 +36,8 @@ from rust_publish_contract import (
 )
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "0.2.0"
-PROFILE = "sdk-020"
+VERSION = "0.2.1"
+PROFILE = "sdk-021"
 REPOSITORY = "https://github.com/billlza/q-periapt"
 # Normal, optional and target-specific production edges must point backwards.
 COHORT = (
@@ -111,7 +113,7 @@ def validate_browser_candidate_dependency(name: str, dependency: dict) -> None:
     """Admit the private browser edge without adding a crate to the SDK cohort."""
     candidate = ROOT / "research/continuity-identity-candidate"
     expected = {
-        "req": "=0.2.0", "path": str(candidate), "source": None,
+        "req": "=" + VERSION, "path": str(candidate), "source": None,
         "registry": None, "rename": "q-periapt-continuity-identity-candidate", "kind": None, "optional": True,
         "uses_default_features": True, "features": [],
         "target": 'cfg(all(target_arch = "wasm32", target_os = "unknown"))',
@@ -121,7 +123,7 @@ def validate_browser_candidate_dependency(name: str, dependency: dict) -> None:
             "private browser candidate dependency differs")
     package = tomllib.loads(snapshot(candidate / "Cargo.toml").data.decode())["package"]
     require(package["name"] == "q-periapt-continuity"
-            and package["version"] == "0.2.0" and package["publish"] is False,
+            and package["version"] == VERSION and package["publish"] is False,
             "browser candidate package identity or publication boundary differs")
 
 
@@ -191,9 +193,70 @@ def archive_files(data: bytes, name: str, *, version: str = VERSION) -> dict[str
     return result
 
 
+def validate_readme_links(readme: bytes, packaged_files: set[str]) -> None:
+    """Reject Markdown links to repository files absent from a fresh crate.
+
+    Absolute URLs and same-page fragments work on registry pages. Relative
+    links may name an actual bundled file, such as vendor provenance. This
+    checks the inline/reference Markdown forms used by the package READMEs;
+    it does not perform a network availability check.
+    """
+    text = readme.decode("utf-8")
+    text = re.sub(r"(?ms)^ {0,3}(`{3,}|~{3,})[^\n]*\n.*?^ {0,3}\1[ \t]*$", "", text)
+    inline = re.findall(r"\[[^\]\n]*\]\(\s*(?:<([^>\n]*)>|([^\s)\n]+))", text)
+    references = re.findall(r"(?m)^ {0,3}\[[^\]\n]+\]:\s*(?:<([^>\n]*)>|(\S+))", text)
+    for bracketed, plain in (*inline, *references):
+        target = bracketed or plain
+        parsed = urlsplit(target)
+        if parsed.scheme or parsed.netloc or target.startswith("#"):
+            continue
+        path = PurePosixPath(unquote(parsed.path))
+        require(bool(parsed.path) and not path.is_absolute() and ".." not in path.parts
+                and path.as_posix() in packaged_files,
+                f"README references a file outside the package: {target}; use an absolute documentation URL")
+
+
+def validate_installation_readme(readme: bytes, name: str) -> None:
+    """Check the user-facing version in the installed crate's commands and links."""
+    text = readme.decode("utf-8")
+    heading = next((line for line in text.splitlines() if line.startswith("# ")), "")
+    for declared in re.findall(r"\b\d+\.\d+\.\d+\b", heading):
+        require(declared == VERSION, f"README heading version differs for {name}")
+
+    installed = False
+    for line in text.splitlines():
+        if line.startswith(("cargo add ", "cargo install ")):
+            args = shlex.split(line)
+            if args[1] == "add":
+                for spec in args[2:]:
+                    if spec.partition("@")[0] == name:
+                        require(spec == f"{name}@={VERSION}", f"README Cargo requirement differs for {name}")
+                        installed = True
+            elif name in args[2:]:
+                require("--version" in args and args[args.index("--version") + 1:][:1] == [VERSION],
+                        f"README Cargo install version differs for {name}")
+                installed = True
+    require(installed, f"README lacks the matching Cargo installation command for {name}")
+    for label, url in re.findall(r"\[([^\]\n]+)\]\((https://[^\s)]+)\)", text):
+        if label.lower().startswith(("previous ", "historical ", "legacy ")):
+            continue
+        link = urlsplit(url)
+        parts = link.path.strip("/").split("/")
+        if link.netloc == "crates.io" and parts[:1] == ["crates"]:
+            parts = parts[1:]
+        elif link.netloc != "docs.rs":
+            continue
+        if len(parts) >= 2 and parts[0] in COHORT:
+            require(parts[1] == VERSION, f"README registry or API version differs: {url}")
+            for declared in re.findall(r"\b\d+\.\d+\.\d+\b", label):
+                require(declared == VERSION, f"README link text and package version differ: {label}")
+
+
 def validate_archive(data: bytes, name: str, package: dict, expected_files: set[str]) -> dict[str, bytes]:
     files = archive_files(data, name)
     require(set(files) == expected_files, f"crate differs from Cargo's source package list: {name}")
+    validate_readme_links(files["README.md"], set(files))
+    validate_installation_readme(files["README.md"], name)
     manifest = tomllib.loads(files["Cargo.toml"].decode())
     require(manifest["package"]["name"] == name and manifest["package"]["version"] == VERSION,
             "normalized crate identity differs")
@@ -469,7 +532,9 @@ def build(output: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--expected-profile", choices=("sdk-020", "sdk-021"), default=PROFILE)
     args = parser.parse_args()
+    require(args.expected_profile == PROFILE, "select the checkout for the requested SDK profile")
     report = build(args.output.absolute())
     print(json.dumps({"profile": PROFILE, "version": VERSION, "crates": len(report["crates"]),
         "consumer": report["consumer"], "release_claim_eligible": False}, indent=2))

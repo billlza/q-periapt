@@ -1,19 +1,19 @@
-# QPeriapt Swift SDK 0.2.0
+# QPeriapt Swift SDK 0.2.1
 
-[Download the signed Swift SDK.](https://github.com/billlza/q-periapt/releases/download/v0.2.0/QPeriapt-Swift-SDK-0.2.0.zip)
+[Download the signed Swift SDK.](https://github.com/billlza/q-periapt/releases/download/v0.2.1/QPeriapt-Swift-SDK-0.2.1.zip)
 
 ```sh
-curl -fLO https://github.com/billlza/q-periapt/releases/download/v0.2.0/QPeriapt-Swift-SDK-0.2.0.zip
-unzip QPeriapt-Swift-SDK-0.2.0.zip
+curl -fLO https://github.com/billlza/q-periapt/releases/download/v0.2.1/QPeriapt-Swift-SDK-0.2.1.zip
+unzip QPeriapt-Swift-SDK-0.2.1.zip
 ```
 
-To use Continuity in the same target, add the [0.2.0 r1 Apple package](https://github.com/billlza/q-periapt/releases/download/continuity-apple-v0.2.0-r1/QPeriaptContinuity-Apple-0.2.0-r1.zip). The [integration guide](https://github.com/billlza/q-periapt/blob/main/docs/SDK_GETTING_STARTED.md#swift-package-selection) lists both product names.
+To use Continuity in the same target, add the [0.2.1 r1 Apple package](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/QPeriaptContinuity-Apple-0.2.1-r1.zip). The [integration guide](https://github.com/billlza/q-periapt/blob/v0.2.1/docs/SDK_GETTING_STARTED.md#maintenance-package-selection) lists both product names.
 
 This package provides `QPeriaptSDK` (owned runtime, keys and standard hybrid TLS
 connections) and the retained byte-oriented `QPeriaptHybrid` compatibility API.
 The native ABI remains **2**. It contains static XCFramework slices for macOS
 13+ on Apple Silicon (arm64) and iOS 16+ (arm64 device, arm64/x86_64 simulator).
-Intel macOS is outside the 0.2.0 support matrix.
+Intel macOS is outside the 0.2.1 support matrix.
 
 Add this unpacked folder as a local Swift package dependency and select the
 `QPeriaptSDK` product. It includes the binary target and Swift wrappers; it does
@@ -77,7 +77,7 @@ policy/context confirmation. It has no classic fallback or automatic request
 replay. TLS certificate authentication need not use PQ signatures. This SDK
 does not provide a ratchet, multi-device session service or exactly-once RPC.
 
-The [Apple release](https://github.com/billlza/q-periapt/releases/tag/v0.2.0) includes the signing record, checksums and manifest.
+The [Apple release](https://github.com/billlza/q-periapt/releases/tag/v0.2.1) includes the signing record, checksums and manifest.
 
 `PACKAGE_CONTENTS.json` binds the contents of this folder. The separate
 `MANIFEST.json` alongside the downloadable ZIP records the checks actually run.

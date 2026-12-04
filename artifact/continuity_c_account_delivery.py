@@ -6,6 +6,7 @@ import continuity_c_account_tls as tls
 from continuity_c_account_witness import DELIVERY_TEST as TEST, OWN_DELIVERY_TEST, account_identities
 from evidence_io import parse_strict_json_bytes
 import rust_sdk_profile as sdk
+from continuity_package import VERSION
 
 SCOPE = ("installed C complete-account delivery through the original native mutual-TLS witness; "
          "three installations, two recipient devices; application commit then receiver exit, original-ID retry and retained consumption; "
@@ -46,12 +47,25 @@ def delivered(data: bytes, session: bytes, device: bytes) -> bytes:
     return identifier(lines[2])
 
 
-def phase_workload(data: bytes, language: str) -> dict:
+# The installed caller and TLS Witness are held constant in the release comparison.
+# The old and new libraries differ only in read-only queries in these nine phases.
+POST_BOOTSTRAP = {
+    "0.2.0": (5, 21, 52, 4, 37, 14, 39, 14),
+    "0.2.1": (5, 21, 50, 4, 34, 14, 35, 14),
+}
+POST_BOOTSTRAP_ADVANCES = (0, 0, 3, 0, 2, 0, 3, 0)
+
+
+def expected_phases(language: str, package_version: str) -> dict:
     scope(language)
+    sdk.require(package_version in POST_BOOTSTRAP, "unqualified account delivery package version")
+    counts = (tls.BOOTSTRAP_ADMISSIONS[language], *POST_BOOTSTRAP[package_version])
+    return dict(zip(PHASES, counts, strict=True))
+
+
+def phase_workload(data: bytes, language: str, *, package_version: str = VERSION) -> dict:
     observed = tls.phases(data, expected_phases=PHASES)
-    # Each of the six member-operation phases reopens both retained peers;
-    # current identity preparation adds four authenticated Query exchanges.
-    counts = dict(zip(PHASES, (tls.BOOTSTRAP_ADMISSIONS[language], 5, 21, 52, 4, 37, 14, 39, 14), strict=True))
+    counts = expected_phases(language, package_version)
     actual = {name: row["after_last_admission"] - row["first_admission"] for name, row in observed.items()}
     sdk.require(actual == counts,
                 "account delivery phase workload differs: expected=" + repr(counts)
@@ -59,7 +73,22 @@ def phase_workload(data: bytes, language: str) -> dict:
     return observed
 
 
-def verify_execution(stdout: bytes, directory: Path, *, language: str = "C", same_account: bool = False) -> dict:
+def operation_workload(data: bytes, phases: dict, language: str) -> dict:
+    sdk.require(len(data) == phases["retained1"]["after_last_admission"]
+                and set(data) <= {1, 2}, "missing or unknown account Witness operation")
+    counts = {}
+    for name, phase in phases.items():
+        rows = data[phase["first_admission"]:phase["after_last_admission"]]
+        counts[name] = {"queries": rows.count(1), "advances": rows.count(2)}
+    actual = tuple(counts[name]["advances"] for name in PHASES if name != "bootstrap")
+    sdk.require(actual == POST_BOOTSTRAP_ADVANCES, "account delivery changed a required Witness advance")
+    if language == "C":
+        sdk.require(counts["bootstrap"]["advances"] == 32, "C account bootstrap advance workload differs")
+    return counts
+
+
+def verify_execution(stdout: bytes, directory: Path, *, language: str = "C", same_account: bool = False,
+                     package_version: str = VERSION) -> dict:
     selected_scope = scope(language, same_account=same_account)
     selected_test = OWN_DELIVERY_TEST if same_account else TEST
     text = stdout.decode()
@@ -77,18 +106,21 @@ def verify_execution(stdout: bytes, directory: Path, *, language: str = "C", sam
             sdk.require(output == expected, "account delivery command outcome differs: " + prefix)
         return output
 
+    expected = expected_phases(language, package_version)
+    schema = 2 if package_version == "0.2.0" else 3
     report = parse_strict_json_bytes(read("initiator/account-delivery-result.json"), label="account delivery result")
     sdk.require(isinstance(report, dict) and set(report) == {"schema_version", "language", "completed", "carrier",
         "witness_admissions", "batch", "account_layout", "release_claim_eligible"}
-        and type(report["schema_version"]) is int and report["schema_version"] == 2
+        and type(report["schema_version"]) is int and report["schema_version"] == schema
         and report["account_layout"] == ("own" if same_account else "peer")
         and report["language"] == language and report["completed"] is True and report["release_claim_eligible"] is False
         and report["carrier"] == "q-periapt-anchor/1" and type(report["witness_admissions"]) is int
-        and report["witness_admissions"] == tls.BOOTSTRAP_ADMISSIONS[language] + 186,
-        "account delivery scope or census differs")
+        and report["witness_admissions"] == sum(expected.values()),
+        "account delivery scope or census differs for " + package_version + ": expected admissions="
+        + str(sum(expected.values())) + " observed=" + repr(report.get("witness_admissions") if isinstance(report, dict) else None))
     sdk.require(type(report["batch"]) is str, "account delivery batch type differs")
     batch = identifier(report["batch"].encode())
-    phases = phase_workload(read("initiator/account-delivery-phases", 1024), language)
+    phases = phase_workload(read("initiator/account-delivery-phases", 1024), language, package_version=package_version)
     sdk.require(phases["retained1"]["after_last_admission"] == report["witness_admissions"],
                 "account delivery phase census differs")
     roots = ["initiator", "responder", "responder-2"]
@@ -139,6 +171,8 @@ def verify_execution(stdout: bytes, directory: Path, *, language: str = "C", sam
     sdk.require(len(set(certificates)) == 4 and all(certificates) and len(set(subjects)) == 3 and all(len(s) == 96 for s in subjects),
                 "account delivery TLS authority census differs")
     result = dict(report, scope=selected_scope, phases=phases, identities=identities, original_message=original.hex(), application_readbacks=application)
+    if package_version == "0.2.1":
+        result["witness_operations"] = operation_workload(read("initiator/account-delivery-operations", 4096), phases, language)
     if language == "Kotlin":
         from continuity_kotlin_consumer import account_parent_lifetime
         result["parent_lifetime"] = account_parent_lifetime(read("initiator/kotlin-account-parent-lifetime", 256))
@@ -147,5 +181,5 @@ def verify_execution(stdout: bytes, directory: Path, *, language: str = "C", sam
     return result
 
 
-def verify_own_execution(stdout: bytes, directory: Path, *, language: str = "C") -> dict:
-    return verify_execution(stdout, directory, language=language, same_account=True)
+def verify_own_execution(stdout: bytes, directory: Path, *, language: str = "C", package_version: str = VERSION) -> dict:
+    return verify_execution(stdout, directory, language=language, same_account=True, package_version=package_version)

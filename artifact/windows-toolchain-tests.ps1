@@ -89,6 +89,22 @@ function Assert-Fails {
     }
 }
 
+function Restore-FixtureEnvironment {
+    param(
+        [Parameter(Mandatory)] [string] $Name,
+        [AllowNull()] [AllowEmptyString()] [object] $Value
+    )
+
+    # PowerShell 7.5+ can convert a CLR string argument of $null into an
+    # existing empty variable. Restore absence explicitly for the next caller.
+    if ($null -ne $Value) {
+        [System.Environment]::SetEnvironmentVariable($Name, [string] $Value, "Process")
+    }
+    elseif (Test-Path -LiteralPath "Env:$Name") {
+        Remove-Item -LiteralPath "Env:$Name" -ErrorAction Stop
+    }
+}
+
 function Assert-RejectsEnvironmentOverride {
     param(
         [Parameter(Mandatory)] [string] $Name,
@@ -106,8 +122,10 @@ function Assert-RejectsEnvironmentOverride {
         }
     }
     finally {
-        [System.Environment]::SetEnvironmentVariable($Name, $saved, "Process")
+        Restore-FixtureEnvironment -Name $Name -Value $saved
     }
+    $restored = [System.Environment]::GetEnvironmentVariable($Name, "Process")
+    if (-not [object]::Equals($restored, $saved)) { throw "environment fixture changed $Name" }
 }
 
 function Assert-ResolvedTools {
@@ -143,9 +161,8 @@ function Assert-ResolvedTools {
 
 $TargetRoot = [System.IO.Path]::GetFullPath((Join-Path $Root "target"))
 New-Item -ItemType Directory -Path $TargetRoot -Force | Out-Null
-$TestRoot = Join-Path $TargetRoot (
-    "windows-toolchain-tests-" + [System.Guid]::NewGuid().ToString("N")
-)
+$fixtureId = [System.Guid]::NewGuid().ToString("N")
+$TestRoot = Join-Path $TargetRoot ("windows-toolchain-tests-" + $fixtureId)
 $savedHostArch = $env:VSCMD_ARG_HOST_ARCH
 $savedTargetArch = $env:VSCMD_ARG_TGT_ARCH
 $savedVsInstall = $env:VSINSTALLDIR
@@ -1044,44 +1061,21 @@ try {
     Write-Host "WINDOWS_MSVC_TOOLCHAIN_RESOLVER_PASS"
 }
 finally {
-    [System.Environment]::SetEnvironmentVariable(
-        "VSCMD_ARG_HOST_ARCH", $savedHostArch, "Process"
-    )
-    [System.Environment]::SetEnvironmentVariable(
-        "VSCMD_ARG_TGT_ARCH", $savedTargetArch, "Process"
-    )
-    [System.Environment]::SetEnvironmentVariable(
-        "VSINSTALLDIR", $savedVsInstall, "Process"
-    )
-    [System.Environment]::SetEnvironmentVariable(
-        "VCINSTALLDIR", $savedVcInstall, "Process"
-    )
-    [System.Environment]::SetEnvironmentVariable(
-        "VCToolsInstallDir", $savedToolsInstall, "Process"
-    )
-    [System.Environment]::SetEnvironmentVariable("PATH", $savedPath, "Process")
-    [System.Environment]::SetEnvironmentVariable(
-        "ComSpec", $savedComSpec, "Process"
-    )
-    [System.Environment]::SetEnvironmentVariable(
-        "RUSTFLAGS", $savedRustFlags, "Process"
-    )
-    [System.Environment]::SetEnvironmentVariable(
-        "CARGO_ENCODED_RUSTFLAGS", $savedCargoEncodedRustFlags, "Process"
-    )
-    [System.Environment]::SetEnvironmentVariable(
-        "CARGO_INCREMENTAL", $savedCargoIncremental, "Process"
-    )
-    [System.Environment]::SetEnvironmentVariable(
-        "CARGO_HOME", $savedCargoHome, "Process"
-    )
-    [System.Environment]::SetEnvironmentVariable(
-        "USERPROFILE", $savedUserProfile, "Process"
-    )
-    [System.Environment]::SetEnvironmentVariable(
-        "HOME", $savedHome, "Process"
-    )
-    if (Test-Path -LiteralPath $TestRoot) {
-        Remove-Item -LiteralPath $TestRoot -Recurse -Force
+    Restore-FixtureEnvironment -Name "VSCMD_ARG_HOST_ARCH" -Value $savedHostArch
+    Restore-FixtureEnvironment -Name "VSCMD_ARG_TGT_ARCH" -Value $savedTargetArch
+    Restore-FixtureEnvironment -Name "VSINSTALLDIR" -Value $savedVsInstall
+    Restore-FixtureEnvironment -Name "VCINSTALLDIR" -Value $savedVcInstall
+    Restore-FixtureEnvironment -Name "VCToolsInstallDir" -Value $savedToolsInstall
+    Restore-FixtureEnvironment -Name "PATH" -Value $savedPath
+    Restore-FixtureEnvironment -Name "ComSpec" -Value $savedComSpec
+    Restore-FixtureEnvironment -Name "RUSTFLAGS" -Value $savedRustFlags
+    Restore-FixtureEnvironment -Name "CARGO_ENCODED_RUSTFLAGS" -Value $savedCargoEncodedRustFlags
+    Restore-FixtureEnvironment -Name "CARGO_INCREMENTAL" -Value $savedCargoIncremental
+    Restore-FixtureEnvironment -Name "CARGO_HOME" -Value $savedCargoHome
+    Restore-FixtureEnvironment -Name "USERPROFILE" -Value $savedUserProfile
+    Restore-FixtureEnvironment -Name "HOME" -Value $savedHome
+    & $Python -I -S -B -W error (Join-Path $PSScriptRoot "windows_build_cleanup.py") resolver $fixtureId
+    if ($LASTEXITCODE -ne 0 -or (Test-Path -LiteralPath $TestRoot -ErrorAction Stop)) {
+        throw "Windows resolver fixture cleanup failed"
     }
 }

@@ -318,7 +318,9 @@ fn witnessed_policy_cli_preserves_original_proposal_and_recovers_lost_operator_a
 
 #[test]
 fn witnessed_policy_cli_expired_target_uses_historical_closure_without_activation() -> Result<()> {
-    let mut u = Update::new(20)?;
+    // Both signed policies must still be live during the real multi-process
+    // preparation. Closure below waits for the target's actual signed expiry.
+    let mut u = Update::new(120)?;
     invoke(&u.stage_args(), true)?;
     invoke(&u.prepare("p-preparation.json"), true)?;
     let p: Preparation =

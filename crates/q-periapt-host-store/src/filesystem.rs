@@ -6,7 +6,21 @@ use std::ops::Bound;
 use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
 
+#[cfg(qperiapt_performance_evidence)]
+mod io_observations;
 mod maintenance;
+mod owned_commit;
+#[cfg(qperiapt_performance_evidence)]
+pub use io_observations::{research_io_counts, service_media_counts};
+pub use owned_commit::{OwnedDatabase, OwnedWriteError};
+#[cfg(target_os = "macos")]
+mod media;
+
+#[cfg(target_os = "macos")]
+use media::FileSync;
+#[cfg(target_os = "macos")]
+pub use media::MediaVolume;
+
 mod publication;
 pub use maintenance::{
     reclaim_private_publication, PublicationCleanupLimits, PublicationCleanupOutcome,
@@ -56,20 +70,44 @@ pub use directory_publication::publish_private_directory;
 #[derive(Debug)]
 pub struct LockedFileBackend {
     inner: redb::backends::FileBackend,
+    #[cfg(target_os = "macos")]
+    media: (FileSync, File, media::commit::Identity),
     locked: AtomicBool,
 }
 
 impl LockedFileBackend {
     /// Acquire an exclusive lifetime lock, failing if locking is unavailable or busy.
     pub fn new(file: File) -> Result<Self, redb::DatabaseError> {
+        #[cfg(target_os = "macos")]
+        let media = (
+            FileSync::for_file(&file)?,
+            file.try_clone()?,
+            media::commit::Identity::of(&file)?,
+        );
         let inner = redb::backends::FileBackend::new(file)?;
         if !inner.try_lock_range(Bound::Unbounded, Bound::Unbounded)? {
             return Err(redb::DatabaseError::DatabaseAlreadyOpen);
         }
         Ok(Self {
             inner,
+            #[cfg(target_os = "macos")]
+            media,
             locked: AtomicBool::new(true),
         })
+    }
+}
+
+impl LockedFileBackend {
+    /// Whether this open file uses same-volume shared media completions.
+    pub fn uses_shared_media_sync(&self) -> bool {
+        #[cfg(target_os = "macos")]
+        {
+            self.media.0.is_shared()
+        }
+        #[cfg(not(target_os = "macos"))]
+        {
+            false
+        }
     }
 }
 
@@ -81,13 +119,24 @@ impl StorageBackend for LockedFileBackend {
         self.inner.read(offset, out)
     }
     fn write(&self, offset: u64, data: &[u8]) -> std::io::Result<()> {
-        self.inner.write(offset, data)
+        self.inner.write(offset, data)?;
+        #[cfg(qperiapt_performance_evidence)]
+        io_observations::written(data.len());
+        Ok(())
     }
     fn set_len(&self, len: u64) -> std::io::Result<()> {
         self.inner.set_len(len)
     }
     fn sync_data(&self) -> std::io::Result<()> {
-        self.inner.sync_data()
+        #[cfg(qperiapt_performance_evidence)]
+        let start = std::time::Instant::now();
+        #[cfg(target_os = "macos")]
+        self.media.0.sync(&self.media.1)?;
+        #[cfg(not(target_os = "macos"))]
+        self.inner.sync_data()?;
+        #[cfg(qperiapt_performance_evidence)]
+        io_observations::synced(start.elapsed());
+        Ok(())
     }
     fn try_lock_range(
         &self,
@@ -221,6 +270,8 @@ impl redb::StorageBackend for BoundedBackend {
     }
     fn set_len(&self, len: u64) -> std::io::Result<()> {
         database_extent(0, len)?;
+        #[cfg(target_os = "macos")]
+        media::commit::before_resize(self.0.media.2, &self.0.media.1, &self.0.media.0)?;
         self.0.set_len(len)
     }
     fn sync_data(&self) -> std::io::Result<()> {
@@ -235,6 +286,15 @@ impl redb::StorageBackend for BoundedBackend {
             )
         ))]
         publication::database_tests::at_database_sync(false)?;
+        #[cfg(target_os = "macos")]
+        {
+            #[cfg(qperiapt_performance_evidence)]
+            let start = std::time::Instant::now();
+            media::commit::sync(self.0.media.2, &self.0.media.1, &self.0.media.0)?;
+            #[cfg(qperiapt_performance_evidence)]
+            io_observations::synced(start.elapsed());
+        }
+        #[cfg(not(target_os = "macos"))]
         self.0.sync_data()?;
         #[cfg(all(
             test,
@@ -738,7 +798,15 @@ mod redb_header_tests {
     #[test]
     fn header_inspection_requires_two_phase_commit_for_unclean_files(
     ) -> Result<(), Box<dyn std::error::Error>> {
-        for (flags, accepted) in [(0u8, true), (2, false), (4, true), (6, true)] {
+        for (flags, accepted) in [
+            (0u8, true),
+            (2, false),
+            (4, true),
+            (6, true),
+            (8, false),
+            (12, false),
+            (14, false),
+        ] {
             let mut file = tempfile::tempfile()?;
             let header = [0, 0, 0, 0, 0, 0, 0, 0, 0, flags];
             file.write_all(&header)?;

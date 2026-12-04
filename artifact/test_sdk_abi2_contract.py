@@ -13,7 +13,7 @@ class SDKABI2ContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.root = Path(__file__).resolve().parent.parent
-        cls.contract_path = cls.root / "crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-020.json"
+        cls.contract_path = cls.root / "crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-021.json"
         cls.contract = abi.load_contract(cls.contract_path)
         cls.header = cls.root / "crates/q-periapt-ffi/include/q_periapt.h"
         cls.old = abi.load_contract(cls.root / "crates/q-periapt-ffi/abi/q-periapt-c-abi-v2.json")
@@ -23,6 +23,9 @@ class SDKABI2ContractTests(unittest.TestCase):
         self.assertEqual(self.contract.document["abi"]["major"], 2)
         self.assertEqual(len(self.contract.export_names), 51)
         self.assertEqual(self.contract.document["package"]["semver"], sdk.PACKAGE_SEMVER)
+        previous = abi.load_contract(self.contract_path.with_name("q-periapt-c-abi-v2-sdk-020.json"))
+        self.assertEqual(previous.declarations, self.contract.declarations)
+        self.assertEqual(previous.document["abi"], self.contract.document["abi"])
         for name, signature in self.old.declarations.items():
             self.assertEqual(self.contract.declarations[name], signature)
         abi.verify_header(self.old, self.root / "crates/q-periapt-ffi/abi/v0.1.5/q_periapt.h")
@@ -31,7 +34,7 @@ class SDKABI2ContractTests(unittest.TestCase):
         original = self.contract.document
         mutations = []
         changed = copy.deepcopy(original); changed["abi"]["major"] = 3; mutations.append(changed)
-        for version in ("0.2.1", "0.2.0-alpha.1"):
+        for version in ("0.2.0", "0.2.2", "0.2.0-alpha.1"):
             changed = copy.deepcopy(original); changed["package"]["semver"] = version; mutations.append(changed)
         changed = copy.deepcopy(original); changed["abi"]["exports"].pop(); mutations.append(changed)
         changed = copy.deepcopy(original); changed["abi"]["macros"]["Q_PERIAPT_SDK_MAX_CALLS"] = True; mutations.append(changed)

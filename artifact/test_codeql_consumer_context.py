@@ -69,8 +69,8 @@ class ConsumerContextTests(unittest.TestCase):
     def test_registry_wrong_checkout_and_missing_targets_fail(self):
         original = {"name": "consumer", "targets": [{"name": "test", "src_path": "/source/test.rs"}]}
         provider = {"name": "q-periapt-core", "source": None,
-                    "manifest_path": "/source/Cargo.toml", "version": "0.2.0"}
-        selected = {"q-periapt-core": (Path("/source/Cargo.toml"), "0.2.0")}
+                    "manifest_path": "/source/Cargo.toml", "version": "0.2.1"}
+        selected = {"q-periapt-core": (Path("/source/Cargo.toml"), "0.2.1")}
         context.check_metadata({"packages": [original, provider]}, original, selected)
         for replacement in ({"source": "registry"}, {"manifest_path": "/stale/Cargo.toml"},
                             {"version": "0.1.5"}, {"name": "q-periapt-other"}):

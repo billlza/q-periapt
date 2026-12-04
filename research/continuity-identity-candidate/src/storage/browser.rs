@@ -443,3 +443,19 @@ impl Storage {
         Ok(db)
     }
 }
+
+impl Storage {
+    pub(crate) async fn open_journal_database(
+        &self,
+        path: &Path,
+    ) -> Result<q_periapt_host_store::filesystem::OwnedDatabase, DurableError> {
+        Ok(self.open_database(path).await?.into())
+    }
+    pub(crate) async fn provision_journal_database(
+        &self,
+        path: &Path,
+        initialize: impl FnOnce(&Database) -> Result<(), DurableError>,
+    ) -> Result<q_periapt_host_store::filesystem::OwnedDatabase, DurableError> {
+        Ok(self.provision_database(path, initialize).await?.into())
+    }
+}
