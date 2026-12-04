@@ -1,57 +1,4 @@
-% Journal of Cryptology working manuscript.
-% Official Springer Nature authoring class, package v3.1 (December 2024).
-% JoC-specific numerical citations follow an alphabetically sorted bibliography.
-\documentclass[pdflatex]{sn-jnl}
-\usepackage[numbers,sort&compress]{natbib}
-\bibliographystyle{joc-basic}
-\setlength{\bibsep}{1em}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{lmodern}
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{booktabs,array,tabularx,longtable}
-\usepackage{graphicx}
-\usepackage{xcolor}
-\usepackage{enumitem}
-\usepackage{microtype}
-\usepackage{xurl}
-\usepackage[capitalize,noabbrev]{cleveref}
-% Older pdfLaTeX formats need explicit Unicode mappings for math extension fonts.
-\InputIfFileExists{glyphtounicode-cmex.tex}{}{%
-  \InputIfFileExists{glyphtounicode-cmr.tex}{}{%
-    \PackageError{joc-manuscript}{Math glyph Unicode mappings are missing}
-      {Install the pdfx support files or a current LaTeX base.}}}
-\pdfgentounicode=1
-\hypersetup{hidelinks,pdftitle={Exposure and Recovery with Persistent Randomness Reservations},pdfauthor={Ziang Li}}
-\theoremstyle{thmstyleone}
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{thmstylethree}
-\newtheorem{definition}[theorem]{Definition}
-\theoremstyle{thmstyletwo}
-\newtheorem{remark}[theorem]{Remark}
-\newtheorem{observation}[theorem]{Observation}
-\setlist{topsep=4pt,itemsep=3pt,parsep=0pt}
-\setlength{\emergencystretch}{1.5em}
-\newcommand{\artifact}[1]{\texttt{\small\detokenize{#1}}}
-\newcommand{\qperiapt}{Q-Periapt Continuity}
-\newcommand{\sourcecommit}{\texttt{228c944f}}
-\raggedbottom
-
-% The journal's single-column page styles print a folio and leave the header empty.
-\makeatletter
-\newcommand*\joc@emptyheads{\let\@oddhead\@empty\let\@evenhead\@empty}
-\AddToHook{cmd/ps@headings/after}{\joc@emptyheads}
-\AddToHook{cmd/ps@titlepage/after}{\joc@emptyheads}
-% Place each descriptive heading directly under its enclosing section in the PDF.
-\AddToHook{cmd/section/before}{\def\toclevel@paragraph{2}}
-\AddToHook{cmd/subsection/before}{\def\toclevel@paragraph{3}}
-\AddToHook{cmd/subsubsection/before}{\def\toclevel@paragraph{4}}
-\makeatother
-\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
-\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\input{preamble}
 
 \begin{document}
 \title[Persistent randomness: exposure and recovery]{Exposure and Recovery with Persistent Randomness Reservations}
@@ -90,6 +37,7 @@ session-grouped timings measure delivered service and its cost.}
 \input{introduction}
 \input{related-work}
 \input{construction}
+\input{persistence-optimization}
 \input{security-model}
 \input{computational-roadmap}
 \input{established-results}
@@ -106,10 +54,6 @@ session-grouped timings measure delivered service and its cost.}
 \input{primitive-inputs}
 \input{joint-primitive-bounds}
 \input{concrete-bounds}
-\input{extended-interfaces}
-\input{bootstrap-entry}
-\input{common-virtual-accounting}
-\input{symbolic-model-specification}
-\input{symbolic-query-completion}
-\input{artifact-map}
+\input{exposure-details}
+\input{pcs-preservation-021}
 \end{document}

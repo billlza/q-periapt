@@ -1,26 +1,19 @@
 {
-  "schema": "qperiapt-joc-integration/39",
+  "schema": "qperiapt-joc-integration/40",
   "title": "Exposure and Recovery with Persistent Randomness Reservations",
   "target_venue": "Journal of Cryptology",
-  "recorded_at_utc": "2026-12-02T11:43:20.810596+00:00",
-  "revision_base_commit": "47d74f7f557d3302bc24eea75d3cd50d1624dc9a",
-  "revision_status": "Completed protocol and exposition revision, finite numerical instances, symbolic-query disposition, native parameter sweep, grouped latency capture and preprint preparation; final local build, source export and full visual review passed.",
-  "previous_integration_record": "artifacts/prior-integration/20261202-before-completion.json",
-  "previous_integration_record_sha256": "bef40fb1bd069c1fdc2074daa315555a548bf1cda611eb87b08c8cc3ddad9080",
-  "historical_evidence": {
-    "scope": "Original source pins and execution identities are historical inputs, not new executions or current approval.",
-    "retained_distribution_commit": "947297e59be9d7fc8febb5d81a4e2b945e328208",
-    "native_source_checkpoint": "228c944fc476e3e57d6c08063cacb19bca5b360e",
-    "bootstrap_ack_source_checkpoint": "471900bfe8070d1021a1feb67481437d599d80ba",
-    "baseline_pdf_sha256": "02de5073b22c89af6d5d6b296d240f186003744fb3178e708af08a2f8dbfd5ed",
-    "baseline_pdf_pages": 131,
-    "prior_ci_repair_record": "artifacts/editorial-review/review-revision/codeql-archive-validation.json"
-  },
+  "recorded_on": "2026-12-04",
+  "date_timezone": "Europe/London",
+  "revision_base_commit": "dbb958f94605631e470816b78986a6b0f27c46cb",
+  "implementation_commit": "649154ad6d1b3410b476794aa7720a8c36819fc9",
+  "revision_status": "Local PCS preservation integration and shorter main review route completed; document, formal-preservation and standalone main-source export checks passed. No publication or new hosted-CI outcome is asserted.",
+  "previous_integration_record": "artifacts/prior-integration/20261204-before-pcs-integration.json",
+  "previous_integration_record_sha256": "2d370f1f8a8c888818f2164811742719057535a4c4d2b99ed1d0d75545210cf1",
   "revision": {
-    "summary": "notes/REVISION_20261202.md",
-    "status": "notes/SUBMISSION_READINESS.md",
-    "validation": "artifacts/editorial-review/completion-20261202/validation.json",
-    "validation_sha256": "cba6f8c0d21a3009fc6d9a9c7ebda9363a98d63a86e2373643726a0948221e42"
+    "summary": "notes/REVISION_20261204.md",
+    "validation": "artifacts/editorial-review/pcs-integration-20261204/validation.json",
+    "validation_sha256": "a924491a5be5f797efe3c25ce5ca2556d41244ff6f238d0772792f78b8b4e736",
+    "scope": "Document integration, exposition and evidence preservation; no new native or performance execution."
   },
   "author_metadata": "author-metadata.json",
   "author_metadata_sha256": "a58913dc6c40e866bbe091c889d6d92abcdcf4699dd000cf9d755c33ee0a2720",
@@ -30,40 +23,172 @@
     "bibliography_style": "joc-basic.bst",
     "bibliography_style_sha256": "1a3719a587bd27ac2321339315e2a67dcacca1c28fda6f5d5d8f70119bc558a1",
     "single_tex_entry": "joc-submission.tex",
-    "single_tex_sha256": "5aaf7826928ee0ae4caac609696c7c26e866582d2de7ec09643df75b404347cb",
+    "single_tex_sha256": "a3709e3f5a5c3df1422ef6a6bc3c22d06cb81398af37f41ce869608147cd8f0a",
     "layout": "single-column"
   },
   "pdf_path": "continuity.pdf",
-  "pdf_sha256": "ce4d7271cb58241cf5e991a5b8ca095357d7da3bc0a40b40d2addd8289a46f5e",
-  "pdf_pages": 169,
-  "main_reading_copy": "artifacts/editorial-review/completion-20261202/main-reading.pdf",
-  "main_reading_pages": 56,
-  "main_theorem_page": 28,
-  "main_conclusion_page": 50,
-  "bibliography_end_page": 56,
+  "pdf_sha256": "b0d510420e3eb7afbb1676f04023781da71b940e6770001af493cb59d8ed987e",
+  "pdf_pages": 121,
+  "main_reading_copy": "main-reading.pdf",
+  "main_reading_pages": 37,
+  "main_reading_sha256": "53c2039a7c209bdde3ea57e5502c4a04e25729c014d291f5db078ac8108ad743",
+  "main_reading_scope": "First 37 pages of the main manuscript: main text, declarations and bibliography; excludes proof appendices and is not the complete proof submission.",
+  "main_theorem_page": 23,
+  "main_theorem_number": "5.1",
+  "main_proof": {
+    "section": "C.14",
+    "pages": [
+      102,
+      103
+    ],
+    "source": "native-chain-composition.tex"
+  },
+  "core_appendices_start_page": 38,
   "abstract_words": 249,
   "keywords": 7,
-  "build": {
+  "documents": {
+    "continuity.pdf": {
+      "sha256": "b0d510420e3eb7afbb1676f04023781da71b940e6770001af493cb59d8ed987e",
+      "bytes": 1212530,
+      "pages": 121
+    },
+    "main-reading.pdf": {
+      "sha256": "53c2039a7c209bdde3ea57e5502c4a04e25729c014d291f5db078ac8108ad743",
+      "bytes": 924194,
+      "pages": 37
+    },
+    "supporting-extensions.pdf": {
+      "sha256": "059293533c82d2d726905005cf057d5f6e038059e19c56cd1b062115bafcdc9f",
+      "bytes": 582428,
+      "pages": 23
+    },
+    "supporting-evidence.pdf": {
+      "sha256": "70ea6e0c5ff108bc7176274550ef46e1d937c95c7b94d7e3db0a7f16f26f13aa",
+      "bytes": 618612,
+      "pages": 33
+    }
+  },
+  "document_roles": {
+    "continuity.pdf": "Complete established-session main result, core proofs, compact evaluation and PCS preservation proof.",
+    "main-reading.pdf": "Reading-only prefix; not the complete proof submission.",
+    "supporting-extensions.pdf": "Complete additional multiple-root, SDK-purpose, bootstrap and alternative-accounting results.",
+    "supporting-evidence.pdf": "Complete experimental methods/tables, symbolic specification and query outcomes, artifact map and retained finite-model evidence."
+  },
+  "length_change": {
+    "baseline_main_pages": 169,
+    "current_main_pages": 121,
+    "main_pages_removed": 48,
+    "baseline_reading_pages": 56,
+    "current_reading_pages": 37,
+    "reading_pages_removed": 19,
+    "full_document_set_pages": 177,
+    "interpretation": "Shorter main manuscript and review route; supporting documents retain separate proofs and evidence. No aggregate-page reduction is claimed.",
+    "exposition_source_counts": {
+      "method": "Whitespace-separated TeX tokens in the stated source files.",
+      "introduction.tex": {
+        "before": 1351,
+        "after": 643
+      },
+      "computational-roadmap.tex": {
+        "before": 964,
+        "after": 626
+      },
+      "discussion.tex": {
+        "before": 787,
+        "after": 353
+      }
+    }
+  },
+  "formal_preservation": {
     "status": "passed",
-    "command": "make -C paper/continuity source PYTHON=\"sh $PWD/artifact/python-run.sh\"",
-    "strict_warnings": 0,
-    "receipt": "artifacts/editorial-review/completion-20261202/build-check.json"
+    "baseline_commit": "dbb958f94605631e470816b78986a6b0f27c46cb",
+    "receipt": "artifacts/editorial-review/pcs-integration-20261204/formal-preservation.json",
+    "receipt_sha256": "7dba4c410ee32172d8ddd072f8f5ad98d23c1026717b3f4a9fbf1fb9ee2fa95d",
+    "original_modules": 58,
+    "original_modules_retained": 58,
+    "current_union_modules": 66,
+    "original_formal_blocks": 116,
+    "original_formal_blocks_retained": 116,
+    "original_statements_retained": 61,
+    "original_proofs_retained": 55,
+    "comparison": "Statement and proof bodies modulo whitespace across the combined input closure; navigation prose is outside this comparison.",
+    "main_result_source": "main-security-result.tex",
+    "main_result_byte_identical": true,
+    "main_result_sha256": "3880951a61203c908e95ff615658386ab62373148dff6daaaa86e193ff3b47b4",
+    "main_proof_source": "native-chain-composition.tex",
+    "main_proof_byte_identical": true,
+    "main_proof_sha256": "68dbfb94af4aa5c3732d5d5ae14b60f45de65bbdba8754b8160264f473b69550"
+  },
+  "pcs_integration": {
+    "source": "pcs-preservation-021.tex",
+    "source_sha256": "739dd2552da68d1b6135b5ab73d32c5e258366a48b79740cec48ec72958e8830",
+    "construction_source": "persistence-optimization.tex",
+    "appendix": "H",
+    "pages": [
+      119,
+      120,
+      121
+    ],
+    "completion_lemma": "H.1",
+    "preservation_theorem": "H.2",
+    "claim": "Under the stated contracts and original experiment premises, online weak simulation preserves eligibility and terminal score pathwise; the original main proof applies with complete budgets for the new execution and zero additional cryptographic comparison loss from persistence refinement.",
+    "storage_contract_is_a_premise": true,
+    "actual_query_schedule_preserved": true,
+    "original_main_theorem_replaced": false
+  },
+  "document_validation": {
+    "status": "passed",
+    "command": "make all",
+    "strict_document_logs": {
+      "build/joc-submission.log": {
+        "sha256": "a4fd440603f01bb99aa2d5c6e52e73bc67a28bcfd105d41696dae0b0fcf66fbd",
+        "status": "passed"
+      },
+      "build/joc-submission.blg": {
+        "sha256": "f8ab2a536ab0262cf9751c4c31918494bca2cb2bae90c2c74a0cc607a122e475",
+        "status": "passed"
+      },
+      "build/supporting-extensions-submission.log": {
+        "sha256": "48fe5649afdb8102b823938f9c158ebc27ae3c4b54e1ef14b9b13bfd4768284d",
+        "status": "passed"
+      },
+      "build/supporting-extensions-submission.blg": {
+        "sha256": "65e36b948a2cba6a917b975dd8b17c79ad120e5d4bbd92cb00a22436ad93628c",
+        "status": "passed"
+      },
+      "build/supporting-evidence-submission.log": {
+        "sha256": "5b7df47939c0f06f98d4145855b538832470920609d7f63c5bc868dfd31400ee",
+        "status": "passed"
+      },
+      "build/supporting-evidence-submission.blg": {
+        "sha256": "c831f3315d837f8847783e5df36fc78ff024e712a2a8777b34c06771bce8585f",
+        "status": "passed"
+      },
+      "build/figures/confirmation-cut.log": {
+        "sha256": "9e79e479e51d1ba4c0e17cd8f202d897966820f1311fd82ee7f045ebd876a45f",
+        "status": "passed"
+      }
+    },
+    "check_build": "passed",
+    "receipt": "artifacts/editorial-review/pcs-integration-20261204/build-check.json",
+    "receipt_sha256": "f432ff074cfb6cc93212445013d6724e8c55a14a40a4465fc37247d958bb90e3",
+    "scope": "Local document build, source identity, log, metadata and formatting checks; not a new native or physical persistence experiment."
   },
   "standalone_export": {
     "status": "passed",
     "files": 9,
-    "pages": 169,
+    "pages": 121,
     "plain_text_identical": true,
-    "plain_text_sha256": "cd7eddf28339b3fedf8537f8a522fdacb29c6dd99788bef69625f52e60402b78",
+    "plain_text_sha256": "a5dbf811849e646dbd71ce242b62d87beef154ce62a669882d781759ac5bf474",
     "layout_text_identical": true,
-    "layout_text_sha256": "330258b84df0c83a3c8566f5a9fdead159a5970ebb1782f0c7c054a93d7bfd42",
+    "layout_text_sha256": "ce39e94ed8f9b1f3ae3f37ec7a8d8fb5fdbed419cc992cd4a6c557b07803445a",
     "all_fonts_embedded": true,
-    "font_count": 55,
+    "font_count": 54,
     "undefined_references_or_citations": 0,
     "overfull_boxes": 0,
-    "zip_sha256": "47328d23432c405040976aeedd4d14ca4705edf235df456aad99a05124c147a6",
-    "pdf_sha256": "ce4d7271cb58241cf5e991a5b8ca095357d7da3bc0a40b40d2addd8289a46f5e",
-    "export_pdf_sha256": "3e5a4f9a5a16db222c1318fa720a27eaad3618deb70e56541c7954d0c54830a3",
+    "zip_sha256": "c68e04b4304d9beb101bb3176c9ce2f61125291ecedad42de6d6317621fd9ada",
+    "pdf_sha256": "b0d510420e3eb7afbb1676f04023781da71b940e6770001af493cb59d8ed987e",
+    "export_pdf_sha256": "c78c8dfa4ed1e983c04bcb08e62666ba3b6c8a764c703fab6280d7ec7e58eeeb",
     "exported_files": [
       "README.md",
       "SHA256SUMS.json",
@@ -77,32 +202,169 @@
     ],
     "verification_script_sha256": "31c7ba9ae83f1d610ec60e56f1c445c63aa43766b408510f576d908b98bee3b2",
     "method": "Exact nine-file inventory and digest verification, fresh pdfLaTeX/BibTeX build, complete plain/layout text comparison and font/log checks.",
-    "zip": "artifacts/editorial-review/completion-20261202/joc-source.zip",
-    "receipt": "artifacts/editorial-review/completion-20261202/source-export-check.json",
-    "strict_receipt": "artifacts/editorial-review/completion-20261202/source-export-strict-check.json"
+    "zip": "artifacts/editorial-review/pcs-integration-20261204/joc-source.zip",
+    "receipt": "artifacts/editorial-review/pcs-integration-20261204/source-export-check.json",
+    "receipt_sha256": "5832efc0c7f8ef6b0b2aa3f84454bba61dfb5610be195342568210f7452fb8b4",
+    "scope": "Standalone nine-file source archive for the complete main manuscript only; companion sources remain in the repository."
   },
-  "current_reproduction_checks": {
+  "main_reading_validation": {
+    "pages": 37,
+    "exact_extracted_text_matches_main_prefix": true,
+    "sha256": "53c2039a7c209bdde3ea57e5502c4a04e25729c014d291f5db078ac8108ad743",
+    "source_pdf_sha256": "b0d510420e3eb7afbb1676f04023781da71b940e6770001af493cb59d8ed987e",
+    "bytes": 924194,
+    "receipt": "artifacts/editorial-review/pcs-integration-20261204/main-reading-check.json",
+    "receipt_sha256": "94a644eb0fffe2c3346c48a916ab31bfacf4b4438e05809f52fa4f9aee252ad2"
+  },
+  "visual_review": {
     "status": "passed",
-    "scope": "Finite/source checks, retained evidence and new native sweep/latency offline validation",
-    "new_native_measurements": {
-      "sweep_cases": 360,
-      "latency_samples": 4096,
-      "manifest": "artifacts/experiment-completion/artifact-manifest.json"
+    "contact_sheet_coverage": {
+      "main": "1–121",
+      "supporting_extensions": "1–23",
+      "supporting_evidence": "1–33"
+    },
+    "enlarged_pages": {
+      "main": [
+        10,
+        23,
+        24,
+        29,
+        30,
+        45,
+        85,
+        102,
+        103,
+        114,
+        116,
+        119,
+        120,
+        121
+      ],
+      "supporting_extensions": [
+        1,
+        7,
+        14,
+        20,
+        22
+      ],
+      "supporting_evidence": [
+        5,
+        9,
+        12,
+        14,
+        15,
+        16,
+        32
+      ]
+    },
+    "final_main_vs_reviewed_snapshot": {
+      "reviewed_sha256": "40d010f5cd4ad40e2158f425f6ed805c0c10dd69e543a28111739ca9f8fc6406",
+      "changed_raster_pages": [
+        119
+      ],
+      "final_changed_page_reinspected": true
+    },
+    "observed_layout_defects": [],
+    "final_navigation_pages_reinspected": [
+      23,
+      28,
+      29,
+      30,
+      31
+    ]
+  },
+  "cross_document_links": {
+    "supporting_extensions": {
+      "resolved": 19,
+      "total": 19
+    },
+    "supporting_evidence": {
+      "resolved": 33,
+      "total": 33
     }
+  },
+  "research_execution_status": {
+    "status": "not_rerun_in_this_revision",
+    "full_research_make_check": "not_rerun",
+    "full_native_regression_suite": "not_rerun",
+    "production_latency_measurements": "not_run",
+    "physical_power_loss_qualification": "not_run",
+    "historical_execution_status_carried_forward_as_current": false
+  },
+  "finite_persistence_model": {
+    "status": "imported_unchanged",
+    "executed_in_this_revision": false,
+    "manifest": "artifacts/pcs-preservation/manifest.json",
+    "manifest_sha256": "d077edcded8103f02b2b8c1ca80a7a74d84557d904c3e77a1c8f2479174d7391",
+    "results": "artifacts/pcs-preservation/finite_model_results.json",
+    "results_sha256": "97eb34038698e9cd506d64bd53264d4f3a2219969c72903ad81be40b6da5a32e",
+    "states": 2061,
+    "transitions": 7578,
+    "assertions": 7,
+    "scope": "Previously executed finite abstract controller/media model; not a native Q-Periapt/redb execution or physical power-loss qualification."
+  },
+  "performance_status": {
+    "new_source_bound_021_packet": "not_available_in_this_revision",
+    "source_census": {
+      "new_queries": 19,
+      "new_advances": 5,
+      "earlier_queries": 24,
+      "earlier_advances": 5,
+      "measurement_kind": "Declared verifier work at pinned sources; not elapsed time."
+    },
+    "historical_latency_source": "358b921ab3469ce49f166633fc9a762ff6ed7e3d",
+    "historical_latency_samples": [
+      256,
+      4096
+    ],
+    "historical_retry_sweep_executions": 360,
+    "historical_results_relabelled_as_021": false,
+    "integration_condition": "Any new performance cohort must keep its own implementation, harness, host/storage configuration, raw samples and measurement endpoint identities."
+  },
+  "historical_revision_20261202": {
+    "record": "artifacts/prior-integration/20261204-before-pcs-integration.json",
+    "record_sha256": "2d370f1f8a8c888818f2164811742719057535a4c4d2b99ed1d0d75545210cf1",
+    "recorded_at_utc": "2026-12-02T11:43:20.810596+00:00",
+    "pdf_pages": 169,
+    "main_reading_pages": 56,
+    "main_theorem_page": 28,
+    "main_conclusion_page": 50,
+    "core_appendices_start_page": 57,
+    "embedded_fonts_reported_then": 55,
+    "pdf_sha256": "ce4d7271cb58241cf5e991a5b8ca095357d7da3bc0a40b40d2addd8289a46f5e",
+    "source_archive_sha256": "47328d23432c405040976aeedd4d14ca4705edf235df456aad99a05124c147a6",
+    "revision_note": "notes/REVISION_20261202.md",
+    "scope": "Prior dated document and execution record, preserved verbatim. Its passed/executed fields are historical and are not current-revision validation."
+  },
+  "historical_evidence": {
+    "scope": "Original source pins and execution identities retained as historical inputs; no new execution or current hosted result is inferred.",
+    "retained_distribution_commit": "947297e59be9d7fc8febb5d81a4e2b945e328208",
+    "native_source_checkpoint": "228c944fc476e3e57d6c08063cacb19bca5b360e",
+    "bootstrap_ack_source_checkpoint": "471900bfe8070d1021a1feb67481437d599d80ba",
+    "baseline_pdf_sha256": "02de5073b22c89af6d5d6b296d240f186003744fb3178e708af08a2f8dbfd5ed",
+    "baseline_pdf_pages": 131,
+    "prior_ci_repair_record": "artifacts/editorial-review/review-revision/codeql-archive-validation.json"
   },
   "paper_workflow": {
     "workflow": ".github/workflows/joc-manuscript.yml",
     "pull_request": "https://github.com/billlza/q-periapt/pull/200",
     "results": "https://github.com/billlza/q-periapt/pull/200/checks",
-    "recording": "GitHub records each run against its submitted commit. This file records local validation; exact hosted commit and outcome are recorded in the PR description and workflow receipt after publication."
+    "recording": "This is a time-stamped local observation. Consult the pull request for subsequent publication and hosted results against their actual commit; no prior-commit outcome is attributed to this revision.",
+    "local_record_at": "2026-12-04T04:25:40Z",
+    "observation_at_local_record_creation": "Local documents were complete; publication and commit-specific hosted CI had not yet been observed."
   },
   "source_hashes": {
+    "README.md": "fc5fe6efdae7d17a9e01a6b6217d455cc6e2f5da376c6562c688489182cb6e9e",
     "acquisition-nonadditivity.tex": "0311dfc66f4592921e1c1ff876d406dab47edc24969791e0341309be003364e8",
-    "artifact-map.tex": "b94c106bdf75dc298fd8e180e2d48590c52815de23d787b1778eb2c42aa18cfa",
+    "artifact-map.tex": "6f1b734a1185226b8284820728861694053690c35edc1ab45c6dd85e1da28033",
     "artifacts/concrete-bounds/main-summary.tex": "9b72274672ca858cc2f49974824bbedb83dd2ba3ed37cd43beb2b3242d9e1587",
     "artifacts/concrete-bounds/numerical-table.tex": "1b0a89a9b8f0ff8fce97d740f33148b73ce67a05125beec0ee6d3a7215be0fca",
     "artifacts/experiment-completion/delivery-table.tex": "5f4deeb214d02dea2250474df000809b131a152035b1d2722f476a7f85607f93",
     "artifacts/experiment-completion/sweep-table.tex": "204519da5e59e06abab9e97eea10d4aeea9326dbb91adca43b9e11985fa22366",
+    "artifacts/pcs-preservation/finite_model_notes.md": "147c369aaea154255414ff3eba346db3fcf6536a299c8e674b1a7fc601b667fc",
+    "artifacts/pcs-preservation/finite_model_results.json": "97eb34038698e9cd506d64bd53264d4f3a2219969c72903ad81be40b6da5a32e",
+    "artifacts/pcs-preservation/finite_persistence_model.py": "48778b203bcce54cbc5edccda09b5ada9f0b0fbae8089233049b24833137398c",
+    "artifacts/pcs-preservation/manifest.json": "d077edcded8103f02b2b8c1ca80a7a74d84557d904c3e77a1c8f2479174d7391",
     "author-metadata.json": "a58913dc6c40e866bbe091c889d6d92abcdcf4699dd000cf9d755c33ee0a2720",
     "bootstrap-authentication.tex": "f5720279ef2f63b850771230d5db18019845f3c3e6f85fb2cfbeeb6dc439765f",
     "bootstrap-entry.tex": "631045d1eb97f60b08b9d6d1754e74e5fabe755c59580aa972f01b90c26d3d51",
@@ -111,43 +373,50 @@
     "chain-prefix-continuation.tex": "49d3f700476ccb5e01bb00424479d387c3b59405957e46e5d17b1b6e1ba7c807",
     "common-virtual-accounting.tex": "330f927eb10fc1e36c048d9e7b8094748599ce3823a5d9a16d3d27f5bf6004a7",
     "computational-proofs.tex": "698b046618071f323d4d89cbc4d25a44e874d1beba1b8b66b602839a587cf4a3",
-    "computational-roadmap.tex": "effdf34b7b3e0835fa28fa6e09dd7391194df573f135c118aa4b85f176e25fe8",
+    "computational-roadmap.tex": "d89e91bcbac17d698472fb79a8c42620907addb59371728336a91f139159d42f",
     "concrete-bounds.tex": "88f92264c967bf40a13bbbcb7b61362554040c0ad1a918f417d52f8f22fff802",
     "confirmation-traffic.tex": "79dfde262cb7b575b0679432c0f5729cf15a7b5aac25b03a36910857d7533462",
-    "construction.tex": "69e641ed0cb8c672393370caad027c869c35e7530d974c5f97a3a6634676c54b",
+    "construction.tex": "de58cf130d50b7393f7ff958217e17ad99f46a4f4edf270543b650d552ab18d2",
     "contextbound-connection.tex": "590817fabfb30027c7caf730dbcb15be25ba9bbd723dce2ee65fb75db905505c",
-    "declarations.tex": "ad4fae123e451da1c04c15878705a3461d969fc89b2d4f93daa3d75a6959abe8",
+    "declarations.tex": "01b4aaa7e13881134de58f82a5c2889fcf1ed3158152067990fff20114f416c9",
     "delivery-latency-table.tex": "f3b373b76413dc2019a864ffacf545ebbbe378ba17c7b4e747129fe3bd7c53ee",
-    "discussion.tex": "73acb8dd33bf1243a0035b9abcf1ae11372b8a8ed1f90926ebba97d412072ce1",
-    "established-results.tex": "3ec077e102c54cf93af0c1082c07ef2fa46f3f0bfcf89806c6c78aec5cc0c4eb",
-    "evaluation.tex": "224d4dc716ee735cbfb1996e7844b9122e83c890afb8657638e82d1fc95b59ac",
+    "discussion.tex": "e933e4db7bae3c8231a9c96e3d5ae907ccb5b72bac96cb23e04d0d78fe1a25bc",
+    "established-results.tex": "990f4adcfa9f735ce7b5025ff1caff606be09f0be6ba50667298f670006859f3",
+    "evaluation.tex": "3d875ba4149bc1497bf0e10fdb49ba140a25260fb6c0b297712bfcbc6a93c0d9",
     "experiment-completion.tex": "9feba00b993068a5941ee230c591f1dc105fae0b7c7a25ff4922ec03c04a724d",
+    "exposure-details.tex": "f712f926892a947f3f06a383ba26e3d2593659a79de1b2a983098509b830300c",
     "extended-interfaces.tex": "39fd1ed4d0339a1c60afe97e2767291d1f481c654b3f23f59e52c9ee8880e1f7",
-    "figures/confirmation-cut.pdf": "41089d1764d5c5a21491ed04b3b50b2ba5051dd76f063c05b84d49f217cdedc3",
+    "figures/confirmation-cut.pdf": "155c874f083b00681d5a7788178a41f782e70778c20b781c78c1b5e125368520",
+    "flatten_manifest.json": "59beeb4e5207853baa3d6b16b11dfe0bd65064eedb3f77322e5a1d352eff1d03",
     "guarded-provenance.tex": "b45b0a81033e2b08962da142a638c734eb0a01cc5da4a7fea8c279acec073c3f",
-    "introduction.tex": "f67b595e949d6d463dedffe06d1a909a87d029e563a01b40a8aba30bb0a54cd9",
+    "introduction.tex": "7fbad5db3ef7e8dac8c165e114b60f727a80a0677a594f3826e0c7ff1b7407c1",
     "joc-basic.bst": "1a3719a587bd27ac2321339315e2a67dcacca1c28fda6f5d5d8f70119bc558a1",
-    "joc-submission.tex": "5aaf7826928ee0ae4caac609696c7c26e866582d2de7ec09643df75b404347cb",
+    "joc-submission.tex": "a3709e3f5a5c3df1422ef6a6bc3c22d06cb81398af37f41ce869608147cd8f0a",
     "joint-continuation.tex": "f1e354e6df0e7e18290588f70286c0869f42cb8cf79d136409db2bba4c6070c6",
     "joint-primitive-bounds.tex": "b1b3f3bdc43f219341c729c36e64921351730149410fde144ca585d901b7d605",
     "kem-ordinary-bridge.tex": "2d9bfd0696f11b51fa32a129d06d9f135431eead35aecc446e30a470625947c5",
     "latency-table.tex": "033756e576287fe3b989481efb7253099a4e818c181c08758af6ae796242d135",
     "latency.tex": "60f32fc00dc706825f9e56ef4f5b91edd413bcee08f458bb0fe3a563cc8dec72",
-    "live-core-instantiation.tex": "a83fe9cd3e0fa97a73438e19f6323b2ed23e3dff088d49aba9dc0f14747e2837",
+    "live-core-instantiation.tex": "004e519dd25d04c9001fd97e733d7a59a26f126c1517c76db40bf3c7df1e66af",
     "main-security-result.tex": "3880951a61203c908e95ff615658386ab62373148dff6daaaa86e193ff3b47b4",
-    "main.tex": "cf1755802c58e00c67291a1f4591ecee657a752f6e8867d7dc8b5cdaa1cd79c9",
-    "matched-opportunities.tex": "dac97e4d23fc454cb42d7df1d19c04a26fec835eeb4d1594bff7b9c2a718251c",
+    "main.tex": "263e2664843e5a42c2f64d0a226921a45d863a0accfc59b56a25c2090c6772d6",
+    "matched-opportunities.tex": "a19a1b380378be712ff76468ad8e9ba244f56fce75f4100c8270992a17a731ea",
     "matched-opportunity-tables.tex": "b82916a4776d71fa8a450cc4dd5e98842ae09b8db90e1b8fd4745e33873f0396",
     "model-comparison.tex": "75d392270e9ff13effc2e9f7c2d3f1218297648a13ce6041930bb940c3e664ac",
     "multiple-root-entry.tex": "8c0e0cf3118d68e16eb1e821a8b09d5cb6054c5d0a77e7d7ce5a7daefb695ada",
     "native-authentication.tex": "861d9ea5ac70836f8f04b4d96d200ca6d42b3ed25c39ef03eabeba96c6c83050",
     "native-chain-composition.tex": "68dbfb94af4aa5c3732d5d5ae14b60f45de65bbdba8754b8160264f473b69550",
-    "native-correspondence-proof.tex": "c8bea7bec2710e533cfc7ee6810761b448cc5fa2258eef5693f262ccaa58f555",
+    "native-correspondence-proof.tex": "4fcdb4223a17eb71d9cd24ebed5fa144ce7c914a68b30acdc5dcfff6adbed397",
     "native-correspondence.tex": "d2135e969e096a4efdc62125ed4d11308f5b81fbd6bdfe04fa401f748ce396e8",
     "native-experiment.tex": "6843aeef3f6f48e6cefd7a64b3019dd88de115e50d08764e6add3dee8f3018e7",
-    "native-protocol-specification.tex": "f766a12e57028ce6e6ea39063852d3df60621a8cf913908106ae7cdd56c2d4fd",
+    "native-protocol-specification.tex": "d6e0c5a742cddee54fe712b6682e803753f829a1ec02919a2edf0544ef38d4c5",
+    "notes/REVISION_20261204.md": "22ce61f1b9c8d143ee85a865f1843f719281be1c53679a49be7b5a90e8a11e9f",
     "opaque-rendering.tex": "822e719a4a434d6cc1a73782b0de7ea03b00f0f149c7fe4f508c0463b0f4d24a",
-    "primitive-inputs.tex": "6dbc0c25146ea7ffd61d00b8af0cfc59143da566b1e6c2f32aaf11d15a361916",
+    "pcs-evidence.tex": "51e45979a7caf0931fbb95f6186c92ce9419b0fa56a13494ffc21d0458acf504",
+    "pcs-preservation-021.tex": "739dd2552da68d1b6135b5ab73d32c5e258366a48b79740cec48ec72958e8830",
+    "persistence-optimization.tex": "ebe945ad3b3f88f533efb3d09aac8ff2da252dfac491963e91fe1dcc6b89151f",
+    "preamble.tex": "ba0ce28963e739108e4855e44015e1469e90993ea42c72f5c2109b5cafc42291",
+    "primitive-inputs.tex": "d2b4e00af3ca2e8f87f6d4523431b0d79c827742f9ed325018d66ab8c45096d9",
     "reference-schedule-table.tex": "2773674cdaf608cbb5999eccf913b85f6bd2ffdb7234fa0fa6338091554341c9",
     "references.bib": "c6613657a6e0ba0d32682252eba54f564a57b0a8310bd9bad6078f9078926f04",
     "related-work.tex": "6ca41ea54cbcf24ad54b10447f5b83f7679adf0e634a39e335bd55b8c86b7e61",
@@ -156,30 +425,19 @@
     "retry-readiness-table.tex": "b2350187e1567dab26f2e09f39be277f476497e8b31d23abd54a1ff880a0adf5",
     "retry-readiness.tex": "d0a1206755b5868538a98cfbc2b604444209800fc2f44d939f886b65cb75247c",
     "sdk-purpose-connection.tex": "4a647d11100db201113c21496e75971afece388d14f7fd678456441be6939ff4",
-    "security-model.tex": "1c19fdffb83febb3cbb04bc79b755c5e67acec910604e3b33c75c9911cfe82ea",
+    "security-model.tex": "6053f4798966b900954dcdd71a3fff49a17c1c0cba1a9bae4856b4e914b5d846",
     "sn-basic.bst": "4b368414cc5593169907933b417aacfdb0ce905866a39bdf55d21aad65e9d46c",
     "sn-jnl.cls": "36d0c3273a59d48dc6a9c7b080dfa1ec50dc10229d8751568d1f2e490ffa5ecc",
-    "source-attribution.tex": "fdb379d05f553ba733637227047f4eda2015e820d27d1294bca1ef991756a5c5",
-    "symbolic-model-specification.tex": "da166d8321bc79eb8325d6590a2ed10d6e2c070dba9217d7aa2335b8c38dd543",
+    "source-attribution.tex": "ffd7a279d884b7e1c73a016e387ac93ab8aedb457846075980bf3b31e8ac44dd",
+    "supporting-evidence-manifest.json": "1e8aed2afc202e1e6c55ef00bff092c7f7d2c1af773aadc0ee0d12dee0cb6b11",
+    "supporting-evidence-submission.tex": "b4e1cd76b145439c894bcbc377a1594b14814930cc3eb2a8186690b03c2d0eda",
+    "supporting-evidence.tex": "0dc6c253839873c4068b1ada72c465bafc064b1a746c032341eef7efd90f28e0",
+    "supporting-experiments.tex": "224d4dc716ee735cbfb1996e7844b9122e83c890afb8657638e82d1fc95b59ac",
+    "supporting-extensions-manifest.json": "37787a56291484109ffc9e81e7e191cf83979664bcb5a9802e3ed4393d3de3ca",
+    "supporting-extensions-submission.tex": "f54ec94352db5f2e6d4d7918602c8b430114d1367e0ebbd8ce4ce4461da21697",
+    "supporting-extensions.tex": "bbb46e27a1af7df277b83390c8b08f79d9dfb94c109d8b2e3a06ca8f0e4aabb4",
+    "symbolic-model-specification.tex": "58d4f9ab7b5ebf31809a583d51c02cd47e2007b3905b0c293458bf3d867332b8",
     "symbolic-query-completion.tex": "c775fd5e4377a6f1745536c060245a402f3e83e9bb95664420b9c4985c5909da"
   },
-  "revision_input": {
-    "commit": "2d360085c7265ef549992c9b856c53bdfc37ea23",
-    "pdf_pages": 133,
-    "pdf_sha256": "503f06bd6f0971b9ae274107d044cf3bbd09e408da84398a5911a6090b7da375",
-    "uploaded_pdf_sha256": "cd86232619e0d2ed81395eade4e21de72482966555b90e5ad2d81754ad4f79aa",
-    "uploaded_and_branch_extracted_text_identical": true
-  },
-  "pipeline_archive_check": {
-    "status": "passed",
-    "tracked_rust_sources": 1248,
-    "current_rust_sources": 1174,
-    "archived_rust_sources": 74,
-    "active_cargo_fetch_roots": 8,
-    "archived_locks": 8,
-    "local_tests_passed": 144,
-    "source_checkpoint": "2fa8bedfed3a5548c9b330d518994356f84215e9",
-    "receipt": "artifacts/editorial-review/completion-20261202/codeql-archive-validation.json",
-    "hosted_analysis": "Recorded separately against its actual GitHub Actions commit."
-  }
+  "local_record_at": "2026-12-04T04:25:40Z"
 }

@@ -2,169 +2,88 @@
 \label{sec:introduction}
 
 In our restart experiment, both peers accepted a rekey and delivered new
-messages, and the adversary could decrypt them. To understand why, we
-followed the key encapsulation mechanism (KEM) operation through the
-restart. Before the crash, the endpoint had saved its key-generation
-tape but had yet to generate the key pair. The adversary acquired that
-record, its wrapping key and the predecessor root. After restart, the
-endpoint resumed the original operation. Once the public response
-arrived, the captured inputs sufficed to derive the traffic keys.
-The rekey completed after the crash using key-generation randomness
-reserved before the crash. Recovery therefore depends on where the rekey
-inputs originated and on the records through which they become readable.
+messages, and the adversary could decrypt them. Before the crash, one
+endpoint had saved its key-generation tape but had not yet generated the
+key pair. The adversary acquired that record, its wrapping key and the
+predecessor root. After restart, the endpoint resumed the original
+operation. When the public response arrived, the captured inputs sufficed
+to derive the traffic keys. The rekey completed after restart using
+randomness reserved before the crash. Its recovery therefore depended on
+the origin of that randomness and the records through which it became
+readable.
 
-The question for post-compromise security is which secret contributions
-reach a later message~\cite{signal2020,tripleratchet2025}. SCKA includes
-retained future-epoch keys in its vulnerable message sets~\cite{scka2025}.
+Post-compromise security asks which secret contributions protect a later
+message~\cite{signal2020,tripleratchet2025}. SCKA includes retained
+future-epoch keys in its vulnerable message sets~\cite{scka2025}, and
 Triple Ratchet accounts for next-epoch material sampled during
-transmission~\cite{tripleratchet2025}. Persistence adds a further
-difficulty. A pending write, an installed journal and an archived copy
-can all contain the same draw. The adversary may acquire a copy while
-it is encrypted and learn its wrapping key after the host has deleted
-the original. To decide what recovery means for a particular send, we
-therefore follow both the draw and the records that carry it.
-The restart trace illustrates the consequence of exposing future key
-material under this replay policy. It serves as the motivating execution
-for the storage model and the subsequent conditional recovery argument.
+transmission~\cite{tripleratchet2025}. Persistence requires us to follow
+the same draw through a pending write, an installed journal and archived
+copies. A copy may be acquired while encrypted and become readable after
+the original has been deleted. We study how this history determines
+recovery for a particular send.
 
 \paragraph{The message we protect.}
-We study the next rekey of an established Q-Periapt Continuity session.
-Each endpoint maintains one authoritative history and may have passive
-copies. The adversary schedules network traffic and recovery and may
-know the predecessor root and wrapping keys. The experiment designates
-the rekey tuple before its first private ContextBound computation, and
-the traffic entry and direction before that entry's first block allocation.
-Within that entry, the adversary can observe earlier message keys before
-choosing a step on the new chain. It must mark
-that step before either endpoint first computes it, even if the
-computation is a receive attempt that later fails. After marking, the
-observer may learn the paired successor seed after derivation. It can choose the
-compromise cut at the end of the interaction.
-
 Theorem~\ref{thm:native-online-message} gives confidentiality and
-fresh-message integrity for that send under the stated finite interfaces
-and primitive assumptions. Equation~\eqref{eq:eligibility} requires
-both original KEM reservations to follow the cut. The target signing
-secrets and designated epoch entropy must remain undisclosed, and each
-version of the target session that the adversary acquires must have
-first reached durable storage by the cut. The theorem bounds the unconditional
-eligible-message advantage and the probability of an eligible fresh
-installation whose ciphertext and associated data have no matching
-entry in the earlier honest encryption ledger for the selected key.
-Corollary~\ref{cor:live-core-next-rekey} covers the first
-message, and Theorem~\ref{thm:native-selected-authentication} covers
-confirmation of the selected root.
+fresh-message integrity for one send after the next rekey of an
+established Q-Periapt Continuity session. Each endpoint has one
+authoritative history and may have passive copies. The observer can use
+earlier message keys to select the target before either endpoint first
+computes its step, and can then learn that step's paired successor seed.
+It may choose the compromise cut after interaction. Eligibility requires
+both original KEM reservations to follow the cut, every acquired
+target-session version to have first reached durable storage by the cut,
+and the target signing secrets and designated epoch entropy to remain
+undisclosed. Section~\ref{sec:computation} fixes the online selection
+boundaries and private application interface before stating the bound.
 
-\paragraph{Following a draw through storage.}
-The restart execution gives us two identities to track: the operation
-that reserved a draw and each record through which that draw can be
-read. We record the reserving owner, operation, session, epoch and event,
-then distinguish the immutable session version from its physical images.
-In Continuity, a write to a different session can place the same target
-version in a new journal image. Lemma~\ref{lem:alias-normalization}
-represents that version once while preserving the adversary's
-observations of both images. On a fixed graph of records and public
-key derivations, a path to a source opens when the adversary
-has acquired the record and can derive every key on the path
-(Theorem~\ref{thm:guarded-normalization}), in either arrival order.
-We can therefore maintain the exact exposure set by indexed Horn
-propagation~\cite{dowlingGallier1984}: $O(N+M+U)$ total work, where
-$N$ counts atoms, $M$ stored incidences with multiplicity, and $U$ input
-events including repeats. Exporting full sets adds their output size
-(Proposition~\ref{prop:guarded-worklist}).
+\paragraph{Following a draw through storage and computation.}
+We distinguish the reserving operation, the immutable session version and
+its physical images. A sibling-session write can put an unchanged target
+version into a later aggregate image. Lemma~\ref{lem:alias-normalization}
+preserves the observations of both images while retaining the original
+version and save time. On a fixed record and key-derivation graph,
+Theorem~\ref{thm:guarded-normalization} characterizes readable sources
+when acquisition and key disclosure arrive in either order. Indexed
+Horn propagation~\cite{dowlingGallier1984} maintains this closure in
+$O(N+M+U)$ total work for $N$ atoms, $M$ incidences and $U$ input events;
+exporting complete sets adds their output size.
 
-\paragraph{Following the same draw through the proof.}
-Tracking the original draw also creates a problem for the reduction.
-It may know a KEM operation's public outputs without receiving the
-reserved tape stored in the record. A retry must nevertheless
-reproduce the commitment exposed on the first attempt. We assign
-immutable handles to images and intents so that equality checks, exact
-writes and durable outcomes remain reproducible
-(Theorem~\ref{thm:opaque-rendering}). The acquisition history also gives
-an exact stopping condition for each candidate pair. Once the adversary
-acquires a target-session version first saved at or after either
-reservation, every subsequent choice of cut leaves that pair ineligible
-(Lemma~\ref{lem:adaptive-origin-stop}).
+The reduction may know an operation's public outputs while its reserved
+tape remains unavailable. Our image and intent simulation reproduces
+commitments, exact retries and durable outcomes in that setting
+(Theorem~\ref{thm:opaque-rendering}). Acquisition history supplies the
+candidate-specific stopping certificate
+(Lemma~\ref{lem:adaptive-origin-stop}). We then follow the original
+contribution through root initialization, confirmation and the traffic
+chain to the selected message. Ordinary ML-KEM and hedged ML-DSA
+connections, together with shared-oracle key-derivation comparisons,
+give the costs in Table~\ref{tab:native-online-substitutions}.
+The finite constants in Appendix~\ref{app:concrete-bounds} yield
+numerical bounds for explicitly stated resource and primitive-advantage
+budgets.
 
-We then follow each candidate pair through ContextBound, root
-initialization, confirmation and the directional traffic chain.
-Successive Extract and Expand comparisons isolate the marked key while
-leaving the earlier keys, its disclosed successor seed and the real
-suffix available. Section~\ref{sec:computation} connects these comparisons
-to the accepted send by tracking when its source, traffic entry and
-message step are first allocated.
-Table~\ref{tab:native-online-substitutions} collects the resulting costs,
-including record simulation and source attribution. Two further
-connections express those costs through ordinary primitive assumptions:
-the deferred-challenge comparison for ML-KEM IND-CCA security
-(Proposition~\ref{prop:kem-deferred-challenge}), and the shared-XOF
-comparison for hedged ML-DSA unforgeability with reserved signing
-randomness (Theorem~\ref{thm:native-mldsa-reservation-bridge}). Each
-comparison counts the rest of its execution in its query budget.
-The actual native HMAC inputs form prefix-free padded languages. This
-lets us replace the asymptotic NMAC cost with an explicit finite bound
-and evaluate three complete resource profiles
-(Appendix~\ref{app:concrete-bounds}). The resulting numbers state exactly
-what follows from the specified ordinary-primitive advantage inputs.
+The same correspondence applies to the shared-media persistence
+optimization under its storage contract
+(Theorem~\ref{thm:pcs-preservation-021}). First-save events follow actual
+durable retention, recovery retains the original target, and private use
+follows the required saved plan. The security bounds keep their form with
+the new execution's budgets. Supporting extensions treat multiple roots,
+SDK purpose keys, bootstrap and an alternative accounting construction
+in a separate document.
 
-The same storage question arises when a later authentication report
-depends on an earlier private key. We replace those reports in reverse
-causal order. For multiple root entries and SDK purpose keys we preserve
-equal-input aliases and the separate lifetimes of returned key owners.
-For bootstrap, either the original inventory source or the reply source
-can connect a delayed confirmation to the expected responder's earlier
-activation of the complete signed transcript
-(Corollary~\ref{cor:bootstrap-initial-terminal} and
-Theorem~\ref{thm:bootstrap-terminal}).
+\paragraph{Evidence and organization.}
+A separately stated symbolic theorem covers unbounded epochs in its
+phase-level model. Native restart, delayed-receipt and aggregate-copy
+executions identify the original reservations that expose later traffic
+(Section~\ref{sec:established}). Finite-record checks test acquisition and
+delayed readability. The communication experiments report reconstructed
+keys alongside commitments, deliveries and costs under their stated
+interfaces; controlled retry sweeps isolate the retry rule, and grouped
+timings retain the empirical tail (Section~\ref{sec:evaluation}).
 
-\paragraph{What the executions tell us.}
-The mechanized symbolic theorem covers secrecy across unbounded epochs
-under its provenance condition (Theorem~\ref{thm:symbolic}). It allows
-inherited roots, shared key identities, alternating proposers and
-asynchronous confirmation. Its main secrecy lemma and dependencies were
-verified in Tamarin; the concrete two-round execution was checked by a
-separate source-derived evaluator. Appendix~\ref{app:symbolic-query-completion}
-also resolves every query left unfinished in the historical search,
-including a counterexample to an obsolete constant-counter assertion.
-In one implementation execution we recovered six
-epoch-two messages although the peers' confirmed counters still read
-zero and one. Finite-record checks exercise acquisition, deletion and
-late disclosure. Pinned SPQR and whole-KEM snapshots show which
-component keys the specified predictors could reconstruct.
-
-An exposure count needs a service denominator: how many messages did the
-protocol actually send and deliver? We evaluate seven profiles on seven
-schedules, each with 2,048 directed transmission opportunities. Their
-transport, persistence and capture interfaces differ as specified in
-Section~\ref{sec:evaluation}. We count first commitments, deliveries, bytes and
-persistence work alongside the reconstructed keys. To test whether retry
-timing affects the service delivered within that budget, we change only
-the native retry rule. Across 14 pairs, waiting four sender turns
-increased deliveries on every bidirectional or resumed schedule tested.
-The alternating schedule yielded the same number of reconstructible
-keys. The one-way schedule exhausted the send budget and left the
-remaining requests queued. These observations connect the exposure
-measurement to the traffic the protocol was able to carry.
-The expanded sweep in Section~\ref{subsec:experiment-completion} keeps
-the native protocol fixed across 360 executions with loss and bounded
-reordering. Waiting four, eight or sixteen sender turns increased
-deliveries in every matched case at both budgets, while age two had
-mixed outcomes.
-
-Section~\ref{sec:construction} follows the protocol execution that
-motivates the record model in Section~\ref{sec:security-model}.
-Section~\ref{sec:computation} states the security experiment, the main
-message theorem and its primitive costs before the detailed proofs.
-Section~\ref{sec:established} gives the separate symbolic theorem and
-native disclosure executions. Sections~\ref{sec:evaluation}
-and~\ref{sec:discussion} connect exposure to delivered traffic and discuss
-the resulting conditions.
-
-For a proof audit, start with the calls and persistence transitions in
-Appendix~\ref{app:native-protocol}, then the invariants in
-Appendix~\ref{app:native-correspondence}. The computational comparisons
-follow in Appendix~\ref{app:computational-proofs}, with primitive
-derivations and extensions in the subsequent appendices.
-Appendix~\ref{app:symbolic-model} specifies the checked symbolic model,
-and Appendix~\ref{app:artifacts} maps each executed result to its source
-and reproduction command.
+The construction and record model lead to the security experiment and
+main result. Appendices~\ref{app:native-protocol}
+and~\ref{app:native-correspondence} give the protocol and implementation
+correspondence. Appendix~\ref{app:computational-proofs} provides the full
+computational proofs, and the evidence map identifies the sources and
+reproduction records.

@@ -96,6 +96,13 @@ jobs:
           name: joc-manuscript-${{ github.event.pull_request.head.sha || github.sha }}
           path: |
             paper/continuity/continuity.pdf
+            paper/continuity/main-reading.pdf
+            paper/continuity/supporting-extensions.pdf
+            paper/continuity/supporting-evidence.pdf
+            paper/continuity/supporting-extensions-submission.tex
+            paper/continuity/supporting-evidence-submission.tex
+            paper/continuity/supporting-extensions-manifest.json
+            paper/continuity/supporting-evidence-manifest.json
             paper/continuity/build/joc-source.zip
             paper/continuity/build/build-check.json
             paper/continuity/build/source-commit.txt

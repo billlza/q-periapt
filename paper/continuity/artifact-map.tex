@@ -1,7 +1,8 @@
 \section{Source and evidence map}
 \label{app:artifacts}
 
-The mathematical statements and proofs are in the manuscript. The packages
+The mathematical statements and proofs are in the main manuscript and
+\emph{Supporting extensions}. The packages
 below identify the inspected implementation, executed checks and original
 outputs supporting their interfaces. Paths are relative to
 \path{paper/continuity} in the source distribution accompanying this
@@ -88,24 +89,24 @@ indexed result with the intersection of all satisfying models of each
 finite Horn theory. Their JSON outputs retain case counts and source
 hashes. These checks support the finite observations in
 Section~\ref{sec:guarded-checks}; the general proofs appear in
-Section~\ref{sec:guarded-provenance}.
+Section~\ref{sec:guarded-provenance} of the main manuscript.
 
 \subsection{Native records and immutable reports}
 \label{app:opaque-artifacts}
 \label{app:report-artifacts}
 
 The image/intent algorithm and proof are in
-Section~\ref{sec:opaque-rendering}; their development record is
+Section~\ref{sec:opaque-rendering} of the main manuscript; their development record is
 \path{artifacts/record-rendering/opaque-renderer-v1.2.md}.
 \path{artifacts/native-interface/map.json} records the constructors,
 source ranges and SHA-256 identities for
-Section~\ref{sec:native-correspondence}. The normal native transitions
+Section~\ref{sec:native-correspondence} of the main manuscript. The normal native transitions
 and induction are now collected in
-Appendices~\ref{app:native-protocol} and~\ref{app:native-correspondence}.
-The report extension in Section~\ref{sec:report-composition} has its
+Appendices~\ref{app:native-protocol} and~\ref{app:native-correspondence} of that manuscript.
+Its report extension in Section~\ref{sec:report-composition} has its
 proof note and immutable-row source correspondence in
-\path{artifacts/report-composition/}. Appendix~\ref{app:primitive-inputs}
-gives both interfaces' primitive costs.
+\path{artifacts/report-composition/}. Both interfaces' primitive costs are in
+Appendix~\ref{app:primitive-inputs} of the main manuscript.
 
 \subsection{Component, root and traffic connections}
 \label{app:contextbound-source}
@@ -119,13 +120,14 @@ constructors are in \path{crates/q-periapt-sdk/src/expert/replay.rs};
 complete retained offer. \path{artifacts/contextbound-connection/}
 contains the fourteen-file source map and six core-vector checks.
 Its source induction is integrated into
-Appendix~\ref{app:native-correspondence}.
+Appendix~\ref{app:native-correspondence} of the main manuscript.
 
 \path{artifacts/candidate-local/}, \path{artifacts/joint-continuation/},
 \path{artifacts/live-profile/} and \path{artifacts/confirmation-traffic/}
 record the corresponding accounting, full information strings, source
 maps and application/confirmation interfaces. Their complete arguments
-are in Appendix~\ref{app:computational-proofs} and the primitive appendices.
+are in Appendix~\ref{app:computational-proofs} and the primitive appendices
+of the main manuscript.
 The multiple-root and purpose-key source packages are
 \path{artifacts/multiple-root-entry/} and
 \path{artifacts/sdk-purpose-connection/}; the latter records five
@@ -137,7 +139,7 @@ manuscript~\cite{skybridgePreprint2026}, frozen at \texttt{d49d2a9},
 studies authenticated establishment, transcript binding and control-only
 recovery. \path{notes/skybridge-scope.md} records that division of scope.
 Neither manuscript supplies an unproved lemma in the present recovery
-argument; the relevant definitions and proofs are stated here.
+argument; the relevant definitions and proofs are stated in the main manuscript.
 
 The prepared drafts and their original sources are preserved in
 \href{https://github.com/billlza/q-periapt/tree/1aedb458d65f2147bd7b5db32d7748a76ff6b7dc/paper/continuity/artifacts/preprints}{the preprint distribution at \texttt{1aedb458}}.
@@ -166,7 +168,8 @@ private-query and owner-identity controls.
 \path{artifacts/native-authentication/} checks the Boolean decomposition
 on 160 compatible assignments. The corresponding full proofs are in
 Sections~\ref{sec:executed-source-attribution},
-\ref{sec:reservation-ordinary-bridge} and~\ref{sec:native-authentication}.
+\ref{sec:reservation-ordinary-bridge} and~\ref{sec:native-authentication}
+of the main manuscript.
 
 \subsection{Reference snapshots and matched workloads}
 \label{app:matched-comparison}
@@ -274,10 +277,10 @@ python3 artifacts/chain-prefix/check_prefix.py
 python3 artifacts/native-online-chain/check_native_chain.py
 \end{verbatim}
 The proofs are in Sections~\ref{sec:chain-prefix} and
-\ref{sec:native-online-chain-proof}.
+\ref{sec:native-online-chain-proof} of the main manuscript.
 \path{artifacts/kem-game-bridge/} locates the ordinary-game reduction,
 message-recovery source algorithms and argument checks supporting
-Proposition~\ref{prop:kem-deferred-challenge}.
+Proposition~\ref{prop:kem-deferred-challenge} in that manuscript.
 
 \subsection{Bootstrap extensions}
 \label{app:bootstrap-artifacts}
@@ -295,14 +298,15 @@ budgets. The initial-source package additionally checks 35 source files,
 commands are included in the integrated \texttt{make} target. The
 mathematical statements and proofs are in
 Sections~\ref{sec:bootstrap-authentication} and
-\ref{sec:bootstrap-initial-source}, and Appendix~\ref{app:bootstrap-entry}.
+\ref{sec:bootstrap-initial-source}, and Appendix~\ref{app:bootstrap-entry}
+of \emph{Supporting extensions}.
 
 \subsection{Finite constants and numerical instances}
 
 \path{artifacts/concrete-bounds/} supplies the full A/B/C resource
 profiles, explicit ordinary-primitive inputs, exact-rational evaluator
 and independent 160-digit decimal calculation used in
-Appendix~\ref{app:concrete-bounds}. Every square root is enclosed
+Appendix~\ref{app:concrete-bounds} of the main manuscript. Every square root is enclosed
 upward by a checked dyadic rational. The input-language check inspects
 the native domain and length encodings and rejects a blanket claim
 that SHA padding is prefix-free. The budget validator includes the

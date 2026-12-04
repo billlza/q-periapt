@@ -3,8 +3,10 @@
 
 \subsection{The multi-epoch symbolic theorem}
 
-The symbolic model asks whether recovery persists across arbitrarily
-many epochs. Its peers inherit their roots, take turns proposing rekeys
+The checked theory \texttt{ContinuityMultiEpochRecoveryProjection} asks
+whether recovery persists across arbitrarily many epochs. It uses perfect
+symbolic cryptography and an adversarial network that can delay, replay
+and replace messages. Its peers inherit their roots, take turns proposing rekeys
 and can confirm at different times. It includes initial traffic and
 allows signing and wrapping keys to be shared across their modeled
 uses. A \textsf{Cut} exposes the selected wrapping keys; a separate
@@ -16,8 +18,8 @@ The model represents reservation and save at phase boundaries. It has
 no crash, reopen or failed-write transitions. Its unbounded-epoch result
 therefore concerns this symbolic transition system; the native failure
 and persistence ordering is handled by the separate computational
-correspondence. Appendix~\ref{app:symbolic-model} gives the facts, rules
-and exact secrecy query from the checked certificate.
+correspondence. The symbolic specification in \emph{Supporting evidence}
+gives the facts, rules and exact secrecy query from the checked certificate.
 
 Let $\tau$ be a trace of that model. Write
 $\mathsf{SessionKeys}(s,a,b)$ for the actual identity keys associated with session
@@ -45,15 +47,15 @@ knowledge event $\mathsf K(m)$.
 Tamarin verified the main secrecy lemma and all 24 reusable dependencies
 in one process. A second replay produced a byte-identical proof certificate.
 That archived search records 27 verified and 13 incomplete queries.
-Appendix~\ref{app:symbolic-query-completion} now settles the remaining
-declarations: eleven have complete existential witnesses, one historical
+The historical-query disposition in \emph{Supporting evidence} settles
+the remaining declarations: eleven have complete existential witnesses, one historical
 universal formula is identical to an already proved formula, and the
 other has a concrete counterexample. The false historical formula keeps
 the initial-epoch counter at its initial value; one application message
 increments it. This formula is not a reusable dependency of the secrecy
 theorem. The completed inventory records each conclusion together with
-its proof, witness or counterexample. Appendix~\ref{app:artifacts}
-identifies the exact source, toolchain and archived replay.
+its proof, witness or counterexample. Its source map identifies the
+exact source, toolchain and archived replay.
 
 The theorem's key condition uses actual identity ownership within the modeled
 cryptographic constructors and record interface. Exposing a shared signer
@@ -70,7 +72,7 @@ rule instance and the complete positive existential formula, including its
 global quantifiers. The complete witnesses now satisfy all eleven
 retained multi-round existential formulas. Two separately implemented
 checkers replay their rule instances and evaluate the original quantified
-formulas, as detailed in Appendix~\ref{app:symbolic-complete-witnesses}.
+formulas. The complete witnesses are retained in \emph{Supporting evidence}.
 
 The delayed-receipt construction isolates the reservation-time condition.
 It contains a pre-Cut epoch-two generation reservation and a post-Cut

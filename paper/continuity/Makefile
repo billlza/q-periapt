@@ -1,13 +1,15 @@
-.PHONY: all check source clean
+.PHONY: all supplements check source clean
 
 BUILD := build
 PYTHON ?= python3
-TEX_SOURCES := $(filter-out joc-submission.tex,$(wildcard *.tex)) \
+TEX_SOURCES := $(filter-out joc-submission.tex supporting-extensions-submission.tex supporting-evidence-submission.tex,$(wildcard *.tex)) \
   $(wildcard artifacts/concrete-bounds/*.tex) \
   $(wildcard artifacts/experiment-completion/*-table.tex)
 SOURCES := $(TEX_SOURCES) references.bib sn-jnl.cls joc-basic.bst
 
-all: continuity.pdf
+all: continuity.pdf supplements
+
+supplements: supporting-extensions.pdf supporting-evidence.pdf
 
 joc-submission.tex: $(TEX_SOURCES) flatten_manuscript.py
 	$(PYTHON) "$(CURDIR)/flatten_manuscript.py"
@@ -24,7 +26,25 @@ continuity.pdf: joc-submission.tex $(SOURCES) figures/confirmation-cut.pdf
 	$(PYTHON) "$(CURDIR)/check_build.py" --check-log joc-submission.blg < "$(BUILD)/joc-submission.blg"
 	cp $(BUILD)/joc-submission.pdf $@
 
-check: continuity.pdf
+supporting-extensions-submission.tex: $(TEX_SOURCES) flatten_manuscript.py joc-submission.tex
+	$(PYTHON) "$(CURDIR)/flatten_manuscript.py" --entry supporting-extensions.tex --output $@ --manifest supporting-extensions-manifest.json --label-source main=joc-submission.tex
+
+supporting-extensions.pdf: supporting-extensions-submission.tex continuity.pdf $(SOURCES)
+	latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=$(BUILD) supporting-extensions-submission.tex
+	$(PYTHON) "$(CURDIR)/check_build.py" --check-log supporting-extensions.log < "$(BUILD)/supporting-extensions-submission.log"
+	$(PYTHON) "$(CURDIR)/check_build.py" --check-log supporting-extensions.blg < "$(BUILD)/supporting-extensions-submission.blg"
+	cp $(BUILD)/supporting-extensions-submission.pdf $@
+
+supporting-evidence-submission.tex: $(TEX_SOURCES) flatten_manuscript.py joc-submission.tex supporting-extensions-submission.tex
+	$(PYTHON) "$(CURDIR)/flatten_manuscript.py" --entry supporting-evidence.tex --output $@ --manifest supporting-evidence-manifest.json --label-source main=joc-submission.tex --label-source extensions=supporting-extensions-submission.tex
+
+supporting-evidence.pdf: supporting-evidence-submission.tex supporting-extensions.pdf $(SOURCES)
+	latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=$(BUILD) supporting-evidence-submission.tex
+	$(PYTHON) "$(CURDIR)/check_build.py" --check-log supporting-evidence.log < "$(BUILD)/supporting-evidence-submission.log"
+	$(PYTHON) "$(CURDIR)/check_build.py" --check-log supporting-evidence.blg < "$(BUILD)/supporting-evidence-submission.blg"
+	cp $(BUILD)/supporting-evidence-submission.pdf $@
+
+check: all
 	mkdir -p "$(BUILD)"
 	$(PYTHON) "$(CURDIR)/test_build_diagnostics.py"
 	$(PYTHON) "$(CURDIR)/artifacts/chain-prefix/check_prefix.py"
@@ -53,4 +73,5 @@ source: check
 
 clean:
 	latexmk -C -outdir=$(BUILD) joc-submission.tex
+	latexmk -C -outdir=$(BUILD) supporting-extensions-submission.tex supporting-evidence-submission.tex
 	cd figures && latexmk -C -outdir=../$(BUILD)/figures confirmation-cut.tex

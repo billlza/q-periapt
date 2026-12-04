@@ -362,8 +362,15 @@ these observations, and a single opening of the common payload serves
 every alias of that version. Each fresh seal and each public hash or MAC
 computation still incurs its own cost.
 
-\input{guarded-provenance}
-\input{acquisition-nonadditivity}
+For a fixed record graph, a source is readable once an acquired route to
+it has all its wrapping keys available. Theorem~\ref{thm:guarded-normalization}
+proves that this route test gives exactly the sources obtained by repeated
+decryption. An indexed evaluator maintains the same closure in
+$O(N+M+U)$ total work, where $N$ counts typed facts, $M$ counts rule incidences
+and $U$ counts arriving events (Proposition~\ref{prop:guarded-worklist}).
+Appendix~\ref{app:exposure-details} gives the complete construction and
+proofs. The record and its key may arrive separately; both are needed
+before the contained source becomes readable.
 
 \subsection{A recovery experiment with acquisition-based eligibility}
 

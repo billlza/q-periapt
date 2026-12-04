@@ -1,0 +1,38 @@
+\section{Shared-completion correspondence evidence}
+\label{app:pcs-evidence}
+
+The preservation result fixes implementation
+\path{649154ad6d1b3410b476794aa7720a8c36819fc9} and reference manuscript
+\path{dbb958f94605631e470816b78986a6b0f27c46cb}.
+The relevant host-store files are \path{filesystem/media/drains.rs},
+\path{filesystem/media/commit.rs} and \path{filesystem/owned_commit.rs}.
+The protocol boundaries are \path{durable/write_intent.rs},
+\path{durable/messages.rs}, \path{durable/rosters.rs},
+\path{durable/anchoring.rs} and \path{anchor/store.rs} in the native
+Continuity implementation. These source identities support the manual
+correspondence in Theorem~\ref{thm:pcs-preservation-021}.
+
+A finite controller model in \path{artifacts/pcs-preservation/} has two
+independent files, one transaction per writer, two copy-on-write data
+pages and an abstract atomic commit marker per target. It permits
+interleaving, spontaneous persistence, late enrolment and uncertain
+completion, and checks every reachable crash projection.
+With its ordering, completion-coverage and owner-return assumptions,
+the enumeration visits 2,061 states and 7,578 transitions without a
+violation of its seven assertions. Four negative controls remove one
+condition at a time and produce the corresponding shortest counterexample:
+missing data-before-marker ordering, premature owner return, crediting a
+late arrival to an earlier batch, and file-only full-completion coverage.
+
+The model is supplementary evidence for those finite controller
+properties. Its input contracts include copy-on-write and the abstract
+commit marker; it does not execute redb or qualify a physical device
+under power loss. The stored results retain the model's complete scope
+and counterexample traces.
+
+The installed delivery verifier at the pinned new implementation
+declares 19 Queries and five Advances for its delivery phase, compared
+with 24 Queries and five Advances in its earlier branch. This source
+census records changed work. The historical latency cohorts retain
+production commit \path{358b921ab3469ce49f166633fc9a762ff6ed7e3d}; no
+new elapsed-time measurement is inferred from the census or finite model.

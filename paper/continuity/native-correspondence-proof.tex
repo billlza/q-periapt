@@ -19,8 +19,9 @@ Section~\ref{sec:contextbound-connection}. The two endpoints have the same
 root $r$, confirmed epoch and control parent before the selected next
 rekey. The admitted application is private. This is a hand correspondence
 argument for that interface. The source maps at the end of this appendix
-identify the Rust constructors and branches; the Tamarin certificate in
-Appendix~\ref{app:symbolic-model} proves a different, symbolic statement.
+identify the Rust constructors and branches. The symbolic specification
+in \emph{Supporting evidence} states the theorem proved by the Tamarin
+certificate.
 
 \subsection{The induction relation}
 \label{app:native-induction-relation}
@@ -566,9 +567,9 @@ cases are also recorded in
 \path{artifacts/source-attribution/source_attribution_proof.md},
 Sections 1--2. The message cases map to the six source snapshots and
 \path{source-map.md} in \path{artifacts/native-online-chain/}.
-Appendices~\ref{app:opaque-artifacts}, \ref{app:contextbound-source},
-\ref{app:source-attribution} and \ref{app:native-online-chain} give their
-revision and hash identities. Those identities make the source assertions
+The native-record, component, source-attribution and online-chain maps in
+\emph{Supporting evidence} give their revision and hash identities.
+Those identities make the source assertions
 auditable. The finite checks exercise named cases; the case induction
 above, together with the stated cryptographic reductions, supplies the
 correspondence argument.

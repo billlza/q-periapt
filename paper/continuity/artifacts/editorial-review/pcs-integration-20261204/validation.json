@@ -1,0 +1,195 @@
+{
+  "schema": "qperiapt-pcs-editorial-validation/1",
+  "date": "2026-12-04",
+  "baseline_commit": "dbb958f94605631e470816b78986a6b0f27c46cb",
+  "implementation_commit": "649154ad6d1b3410b476794aa7720a8c36819fc9",
+  "documents": {
+    "continuity.pdf": {
+      "sha256": "b0d510420e3eb7afbb1676f04023781da71b940e6770001af493cb59d8ed987e",
+      "bytes": 1212530,
+      "pages": 121
+    },
+    "main-reading.pdf": {
+      "sha256": "53c2039a7c209bdde3ea57e5502c4a04e25729c014d291f5db078ac8108ad743",
+      "bytes": 924194,
+      "pages": 37
+    },
+    "supporting-extensions.pdf": {
+      "sha256": "059293533c82d2d726905005cf057d5f6e038059e19c56cd1b062115bafcdc9f",
+      "bytes": 582428,
+      "pages": 23
+    },
+    "supporting-evidence.pdf": {
+      "sha256": "70ea6e0c5ff108bc7176274550ef46e1d937c95c7b94d7e3db0a7f16f26f13aa",
+      "bytes": 618612,
+      "pages": 33
+    }
+  },
+  "baseline_pages": {
+    "complete": 169,
+    "main_reading": 56
+  },
+  "structure": {
+    "main_theorem": {
+      "number": "5.1",
+      "page": 23
+    },
+    "original_main_proof": {
+      "section": "C.14",
+      "pages": [
+        102,
+        103
+      ]
+    },
+    "pcs_completion_lemma": "H.1",
+    "pcs_preservation_theorem": "H.2",
+    "pcs_appendix_pages": [
+      119,
+      120,
+      121
+    ],
+    "core_appendices_start_page": 38
+  },
+  "document_build": {
+    "status": "passed",
+    "command": "make all",
+    "strict_document_logs": {
+      "build/joc-submission.log": {
+        "sha256": "a4fd440603f01bb99aa2d5c6e52e73bc67a28bcfd105d41696dae0b0fcf66fbd",
+        "status": "passed"
+      },
+      "build/joc-submission.blg": {
+        "sha256": "f8ab2a536ab0262cf9751c4c31918494bca2cb2bae90c2c74a0cc607a122e475",
+        "status": "passed"
+      },
+      "build/supporting-extensions-submission.log": {
+        "sha256": "48fe5649afdb8102b823938f9c158ebc27ae3c4b54e1ef14b9b13bfd4768284d",
+        "status": "passed"
+      },
+      "build/supporting-extensions-submission.blg": {
+        "sha256": "65e36b948a2cba6a917b975dd8b17c79ad120e5d4bbd92cb00a22436ad93628c",
+        "status": "passed"
+      },
+      "build/supporting-evidence-submission.log": {
+        "sha256": "5b7df47939c0f06f98d4145855b538832470920609d7f63c5bc868dfd31400ee",
+        "status": "passed"
+      },
+      "build/supporting-evidence-submission.blg": {
+        "sha256": "c831f3315d837f8847783e5df36fc78ff024e712a2a8777b34c06771bce8585f",
+        "status": "passed"
+      },
+      "build/figures/confirmation-cut.log": {
+        "sha256": "9e79e479e51d1ba4c0e17cd8f202d897966820f1311fd82ee7f045ebd876a45f",
+        "status": "passed"
+      }
+    },
+    "check_build": "passed"
+  },
+  "source_export": {
+    "status": "passed",
+    "archive": "joc-source.zip",
+    "archive_sha256": "c68e04b4304d9beb101bb3176c9ce2f61125291ecedad42de6d6317621fd9ada",
+    "files": 9,
+    "fresh_build_pages": 121,
+    "plain_text_identical": true,
+    "layout_text_identical": true,
+    "all_fonts_embedded": true,
+    "font_count": 54,
+    "receipt": "source-export-check.json",
+    "scope": "Standalone source archive for the complete main manuscript. Companion sources remain in the repository."
+  },
+  "formal_preservation": {
+    "status": "passed",
+    "receipt": "formal-preservation.json",
+    "original_modules_retained": 58,
+    "original_statements_retained": 61,
+    "original_proofs_retained": 55,
+    "original_main_theorem_file_byte_identical": true,
+    "original_main_proof_file_byte_identical": true
+  },
+  "visual_review": {
+    "status": "passed",
+    "contact_sheet_coverage": {
+      "main": "1–121",
+      "supporting_extensions": "1–23",
+      "supporting_evidence": "1–33"
+    },
+    "enlarged_pages": {
+      "main": [
+        10,
+        23,
+        24,
+        29,
+        30,
+        45,
+        85,
+        102,
+        103,
+        114,
+        116,
+        119,
+        120,
+        121
+      ],
+      "supporting_extensions": [
+        1,
+        7,
+        14,
+        20,
+        22
+      ],
+      "supporting_evidence": [
+        5,
+        9,
+        12,
+        14,
+        15,
+        16,
+        32
+      ]
+    },
+    "final_main_vs_reviewed_snapshot": {
+      "reviewed_sha256": "40d010f5cd4ad40e2158f425f6ed805c0c10dd69e543a28111739ca9f8fc6406",
+      "changed_raster_pages": [
+        119
+      ],
+      "final_changed_page_reinspected": true
+    },
+    "observed_layout_defects": [],
+    "final_navigation_pages_reinspected": [
+      23,
+      28,
+      29,
+      30,
+      31
+    ]
+  },
+  "cross_document_links": {
+    "supporting_extensions": {
+      "resolved": 19,
+      "total": 19
+    },
+    "supporting_evidence": {
+      "resolved": 33,
+      "total": 33
+    }
+  },
+  "main_reading": {
+    "status": "passed",
+    "pages": 37,
+    "exact_extracted_text_matches_main_prefix": true,
+    "receipt": "main-reading-check.json",
+    "scope": "Reading copy of the main text and bibliography, without the proof appendices."
+  },
+  "not_executed_in_this_revision": [
+    "Full native regression suite",
+    "Full research make check in the sparse local checkout",
+    "New production latency measurement",
+    "Physical power-loss qualification"
+  ],
+  "retained_evidence": "Original source identities, raw historical traces and dated receipts are preserved. The finite persistence controller packet was imported with its recorded scope; it is not a native or physical device execution.",
+  "hosted_ci": {
+    "status": "pending_at_local_record_creation",
+    "scope": "Inspect the workflow for the published commit; prior-commit CI is not attributed to this revision."
+  }
+}

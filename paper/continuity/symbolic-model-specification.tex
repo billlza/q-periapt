@@ -440,7 +440,7 @@ Persistent records preserve the earlier save event when captured again.
 These are the persistence and compromise relationships expressed by the
 checked model.
 
-The native sequence in Appendix~\ref{app:native-protocol} separates a
+The native sequence in Appendix~\ref{app:native-protocol} of the main manuscript separates a
 random draw, outer sealing, pending-intent retention, image application,
 private computation and output release. A successful durable
 reservation has the stage relationship represented by the atomic rule.
@@ -449,7 +449,7 @@ no separate symbolic reservation transition in this certificate.
 There is no explicit crash, uncertain-write, reopen, rollback or active
 fork rule; nor does the model serialize aggregate native images.
 Their computational treatment is the case induction in
-Appendix~\ref{app:native-correspondence}, with the original native
+Appendix~\ref{app:native-correspondence} of the main manuscript, with the original native
 reservation and save times. In particular, the symbolic KEM equation
 uses one ideal secret $y$ as its recovered contribution, and its
 root/confirmation hashes abstract the actual hybrid KEM and HKDF/HMAC
@@ -470,6 +470,6 @@ an exact-formula proof transfer or a counterexample. It also states and
 proves the corrected counter-history invariant. The original replay and
 the supplementary completion retain separate execution identities.
 The computational native theorem
-(Theorem~\ref{thm:native-online-message}) uses its native correspondence
+(Theorem~\ref{thm:native-online-message} of the main manuscript) uses its native correspondence
 and cryptographic comparisons directly; this symbolic result is
 complementary evidence, not one of its computational premises.
