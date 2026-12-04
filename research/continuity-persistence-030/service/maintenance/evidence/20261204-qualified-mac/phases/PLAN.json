@@ -1,0 +1,43 @@
+{
+  "changes": {
+    "observer/tests/concurrent_service.rs": {
+      "after": "a1c68143b7f09789afaf76aa87477c5101711d23e59beffc3ba36a62b0b35529",
+      "before": "53280a14f9abc4f87551b729c1e0dd425fc21fc5cdc54665463b71bf8075b4a9"
+    },
+    "product/research/continuity-identity-candidate/src/anchor/store.rs": {
+      "after": "1d783ba36c57fefbbafed79e12b77fb41c77b231849c39dc99223839bf4d683d",
+      "before": "dcd71bdcbb7020adf2537abdf81fb92f59a8684b31e528db384c2ef7ee4f34e6"
+    },
+    "product/research/continuity-identity-candidate/src/anchor/store/mixed_phase_clock.rs": {
+      "after": "f24321383f9aa1bca4f049bf65357ebb04610a087ac0a0f210e0f6cb3e0bc074",
+      "before": null
+    },
+    "product/research/continuity-identity-candidate/src/anchor/store/ready_commands.rs": {
+      "after": "a696ee8dcefbdcd803eaa7188fffac1a834f4621692d2c5d370eabbc1fc971e8",
+      "before": "89e65e9c8075140f1b47a7c2df5736b53ae2b7b25e60a3f0c6f60175a2e228db"
+    },
+    "product/research/continuity-identity-candidate/src/anchor/store/ready_reads.rs": {
+      "after": "498f8ddc448989d55d0354722e49be73494f6d49041bdc602cc2e0e21465dee7",
+      "before": "4d7883df29b26afcfc560db1fb099b48a6a09cab07bd0033415285736a102291"
+    }
+  },
+  "clock_module_sha256": "f24321383f9aa1bca4f049bf65357ebb04610a087ac0a0f210e0f6cb3e0bc074",
+  "phases": [
+    "image",
+    "authentication",
+    "persistence",
+    "reply_signing"
+  ],
+  "registered_instrumentation_sha256": "fed0f875e45514a547deb27e5cd89825d5c4fc42b2046a8d5ff93aa5d4d00740",
+  "schedule": [
+    1,
+    4,
+    4,
+    1
+  ],
+  "selection": "Measure four original witnessed application windows with 24 durable deliveries per pair. Compare phase time per confirmed delivery and the observed gap to twice the maintenance rate.",
+  "source": "e30340ed6edcd78f43b9e57e278ce1227af5ce44",
+  "unmodified_service_binary": {
+    "concurrent_service": "a6f82684df01775223d77a5b6af2d221da067e98f5b68716342cf9ce2a0b6582"
+  }
+}

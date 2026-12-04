@@ -1,0 +1,41 @@
+# Witness deadlines and confirmed service on the qualified 0.2.1 source
+
+On 4 December 2026, the integrated 0.3.0 research candidate completed both rekeys within the original 30-second deadline on macOS. Against the source selected for 0.2.1, witnessed offer-to-confirmation latency fell from 161.02 to 137.14 ms, and four-pair witnessed throughput rose from 10.36 to 11.34 confirmed deliveries/s. None of the four service cells met its registered performance target.
+
+## Source and measurement
+
+The control was the qualified 0.2.1 source `189463d2eb15cb536f8760231a7c60b075f5da29`. The integrated candidate was `e30340ed6edcd78f43b9e57e278ce1227af5ce44`. It carries request-scoped roster verification, mixed independent Witness commands and the P-256 provider's fixed-base table. Both builds include the formal Witness volume-lifetime fix. The actual service and application binaries were built in separate target directories with rustc 1.98.1. All measurements used a Mac16,5 on macOS 26.7.3, native APFS and AC power. The archive contains source inventories, observer sources for both arms, binary digests and both end-of-window environment observations. [Inputs](evidence/20261204-qualified-mac/DESIGN.json)
+
+The standalone test used the signed TCP Witness, native processes and the independent application CLI. Each execution started with fresh identities. It checked the original session through a forced Witness process kill, recovered the lost acknowledgement, rekeyed in both directions and reopened the application's receiver state. Elapsed times below are seconds.
+
+| Execution order | CLI rekey | Native rekey | Reverse delivery |
+| --- | ---: | ---: | ---: |
+| 0.2.1 A | 11.257 | 10.717 | 6.110 |
+| Integrated A | 11.278 | 10.599 | 5.791 |
+| Integrated B | 10.860 | 10.071 | 5.861 |
+| 0.2.1 B | 11.285 | 10.232 | 6.778 |
+
+Each execution returned 449 responses to 449 accepted requests with zero operation errors. Both original keys survived, the session reached epoch two and all three message files matched their expected bytes. Process sampling observed zero `diskutil` children during the twelve listed intervals. On the previous research build `460d24d2`, the same CLI rekey exhausted its deadline at 31.564 s. It had 182 observed `diskutil` children. That run retains its two completed message readbacks and the original timeout. [Five runs, clocks, original transcripts, executable identities and two-commit source bundle](evidence/20261204-qualified-mac/deadlines.zip)
+
+## Service results
+
+The application comparison used eight counterbalanced paired blocks in each profile. The latency workload timed an epoch-one 1 KiB offer through durable confirmation. The throughput workload kept four independently enrolled pairs active, sent 24 messages per lane, and performed one rekey per lane. The signed workload dispatcher handled the concurrent Witness requests. The application workload, compiler flags, observer lock, timers and receiver-effect checks were shared. The observer source difference was its signed Witness dispatcher. All 3,840 receiver effects were checked from persisted bytes. [Workload protocol](../PROTOCOL.md) · [Recorded source differences](evidence/20261204-qualified-mac/DESIGN.json)
+
+| Endpoint | 0.2.1 | Integrated 0.3.0 | Candidate/control | Blocks at target |
+| --- | ---: | ---: | ---: | ---: |
+| Local offer p50, ms | 88.964 | 87.673 | 0.985 | 0/8 |
+| Witness offer p50, ms | 161.016 | 137.139 | 0.852 | 1/8 |
+| Local throughput, confirmations/s | 15.689 | 15.303 | 0.975 | 0/8 |
+| Witness throughput, confirmations/s | 10.360 | 11.337 | 1.094 | 0/8 |
+
+The latency criterion requires a pooled ratio at most 0.70 and at least seven qualifying paired blocks. Throughput requires a pooled ratio at least 2.00 and at least seven qualifying blocks. Each raw block and the receiver bytes are available for analysis of run order and variability. This comparison is specific to this Mac and these two source builds. [Latency observations](evidence/20261204-qualified-mac/pair/offered.zip) · [Throughput observations](evidence/20261204-qualified-mac/pair/throughput.zip)
+
+## Time in the signed Witness handler
+
+The main four-pair candidate windows contained 16,736 original signed requests for 768 witnessed confirmations. They spent 57.79 ms per confirmation in the serialized handler, corresponding to a ceiling of 17.30 confirmations/s at that cost. Twice the control rate is 20.72/s. Even with perfect overlap elsewhere, reaching that rate requires the serialized handler to shed at least 16.49% of its measured time. The candidate shared 1,487 durable selections for 2,239 changed heads in the recorded command groups, saving 752 individual selections. [Handler clocks](evidence/20261204-qualified-mac/pair/handler.json) · [Group counts](evidence/20261204-qualified-mac/pair/throughput.json)
+
+A separately compiled diagnostic kept the original application and storage work and added clocks around four dispatcher stages. Its lane schedule was one, four, four and one. All 240 receiver effects were verified. In the two four-pair windows, persistence accounted for 36.30 ms per confirmation (65.54% of handler time), reply signing 10.32 ms (18.63%), request authentication 6.45 ms (11.65%) and reading the authenticated image 2.27 ms (4.09%). These intervals locate the next experiment in the persistence path. They include both CPU and I/O within each bracket. The trace does not identify the time attributable to any particular barrier. [Counter locations](evidence/20261204-qualified-mac/phases/PLAN.json) · [Original phase observations](evidence/20261204-qualified-mac/phases/PHASES.json)
+
+## Replay
+
+From the research checkout run `python3 -B -S research/continuity-persistence-030/service/maintenance/qualified_source_replay.py`. The reader verifies both service archives, the clocked windows, the prior timeout and the four fresh deadline trials. It recomputes the paired criteria and the serialized-handler bound. The standalone archive includes the native test and Clippy receipts. The seed-reservation parallel-signing regression is Linux-specific and was outside this macOS execution. [Replay program](qualified_source_replay.py) · [File inventory](evidence/20261204-qualified-mac/INVENTORY.json)

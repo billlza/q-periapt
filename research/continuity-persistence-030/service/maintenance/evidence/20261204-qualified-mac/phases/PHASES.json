@@ -1,0 +1,264 @@
+{
+  "command": [
+    "cargo",
+    "+1.98.1",
+    "test",
+    "--release",
+    "--offline",
+    "--locked",
+    "--no-run",
+    "--test",
+    "concurrent_service",
+    "--message-format=json"
+  ],
+  "effects": 240,
+  "executable_sha256": "21e16ff5d248507fa7687c7e789ca1e42f9ecf5cd4ef91888b1198db61bf7ac4",
+  "plan_sha256": "743be75bb0f8e5e43407f273648883299b76888f319c9d39f47108b5da33a42a",
+  "source": "e30340ed6edcd78f43b9e57e278ce1227af5ce44",
+  "windows": [
+    {
+      "effects": 24,
+      "environment": {
+        "after": {
+          "available_bytes": 250787344384,
+          "load": [
+            8.37109375,
+            8.50048828125,
+            8.240234375
+          ],
+          "model": "Mac16,5",
+          "power": "Now drawing from 'AC Power'",
+          "system": "26.7.3",
+          "time": "2026-12-04T04:46:13.684800+00:00"
+        },
+        "before": {
+          "available_bytes": 250791325696,
+          "load": [
+            8.3291015625,
+            8.50048828125,
+            8.2373046875
+          ],
+          "model": "Mac16,5",
+          "power": "Now drawing from 'AC Power'",
+          "system": "26.7.3",
+          "time": "2026-12-04T04:46:04.849158+00:00"
+        }
+      },
+      "groups": {
+        "advance_requests": 0,
+        "changed_heads": 0,
+        "command_groups": 0,
+        "durable_selections": 0,
+        "mixed_groups": 0,
+        "selections_saved": 0
+      },
+      "handler_ns": 946722799,
+      "index": 0,
+      "lanes": 1,
+      "phases": {
+        "authentication": {
+          "calls": 523,
+          "ns": 192153660
+        },
+        "image": {
+          "calls": 522,
+          "ns": 21680490
+        },
+        "persistence": {
+          "calls": 131,
+          "ns": 419623921
+        },
+        "reply_signing": {
+          "calls": 522,
+          "ns": 311935419
+        }
+      },
+      "receiver_archive_sha256": "a58de39b6a56c622914ccb9729db818fe3375048957845014dff5dba27245e64",
+      "result_sha256": "8c8c4c41d6091e3ddf3f63ae6253e186878db960ca18aa4dddc7a1fd76d00a6b",
+      "service_ns": 3835027375
+    },
+    {
+      "effects": 96,
+      "environment": {
+        "after": {
+          "available_bytes": 250770436096,
+          "load": [
+            7.7763671875,
+            8.361328125,
+            8.19482421875
+          ],
+          "model": "Mac16,5",
+          "power": "Now drawing from 'AC Power'",
+          "system": "26.7.3",
+          "time": "2026-12-04T04:46:30.283131+00:00"
+        },
+        "before": {
+          "available_bytes": 250787344384,
+          "load": [
+            8.37109375,
+            8.50048828125,
+            8.240234375
+          ],
+          "model": "Mac16,5",
+          "power": "Now drawing from 'AC Power'",
+          "system": "26.7.3",
+          "time": "2026-12-04T04:46:13.724151+00:00"
+        }
+      },
+      "groups": {
+        "advance_requests": 292,
+        "changed_heads": 292,
+        "command_groups": 189,
+        "durable_selections": 189,
+        "mixed_groups": 131,
+        "selections_saved": 103
+      },
+      "handler_ns": 5236777959,
+      "index": 1,
+      "lanes": 4,
+      "phases": {
+        "authentication": {
+          "calls": 1818,
+          "ns": 604429274
+        },
+        "image": {
+          "calls": 1626,
+          "ns": 211899235
+        },
+        "persistence": {
+          "calls": 421,
+          "ns": 3452509295
+        },
+        "reply_signing": {
+          "calls": 1626,
+          "ns": 963139054
+        }
+      },
+      "receiver_archive_sha256": "7018f5efae63941a180cf3fa8f21abfbc47d3b155bceb7eab02e6ccf18423d2f",
+      "result_sha256": "6410ad2ce8b15ce2c4e6c28bb35f3f60f19489e778c9333194dec60db274c365",
+      "service_ns": 8082413250
+    },
+    {
+      "effects": 96,
+      "environment": {
+        "after": {
+          "available_bytes": 250754834432,
+          "load": [
+            7.912109375,
+            8.36572265625,
+            8.20068359375
+          ],
+          "model": "Mac16,5",
+          "power": "Now drawing from 'AC Power'",
+          "system": "26.7.3",
+          "time": "2026-12-04T04:46:47.297215+00:00"
+        },
+        "before": {
+          "available_bytes": 250770436096,
+          "load": [
+            7.7763671875,
+            8.361328125,
+            8.19482421875
+          ],
+          "model": "Mac16,5",
+          "power": "Now drawing from 'AC Power'",
+          "system": "26.7.3",
+          "time": "2026-12-04T04:46:30.325143+00:00"
+        }
+      },
+      "groups": {
+        "advance_requests": 293,
+        "changed_heads": 293,
+        "command_groups": 194,
+        "durable_selections": 194,
+        "mixed_groups": 140,
+        "selections_saved": 99
+      },
+      "handler_ns": 5398254860,
+      "index": 2,
+      "lanes": 4,
+      "phases": {
+        "authentication": {
+          "calls": 1822,
+          "ns": 634728449
+        },
+        "image": {
+          "calls": 1631,
+          "ns": 223047721
+        },
+        "persistence": {
+          "calls": 425,
+          "ns": 3517793831
+        },
+        "reply_signing": {
+          "calls": 1631,
+          "ns": 1017702046
+        }
+      },
+      "receiver_archive_sha256": "8ef0c0e51031d6b582324dcba52e4035e5618ae12ce0d0f3a998c46bcee3f859",
+      "result_sha256": "f0767abbafd02e1932539627b001f301206c0a392f07b98c5d33386ae1ef3810",
+      "service_ns": 8585328625
+    },
+    {
+      "effects": 24,
+      "environment": {
+        "after": {
+          "available_bytes": 250749796352,
+          "load": [
+            7.3837890625,
+            8.23779296875,
+            8.15673828125
+          ],
+          "model": "Mac16,5",
+          "power": "Now drawing from 'AC Power'",
+          "system": "26.7.3",
+          "time": "2026-12-04T04:46:56.992882+00:00"
+        },
+        "before": {
+          "available_bytes": 250754834432,
+          "load": [
+            7.912109375,
+            8.36572265625,
+            8.20068359375
+          ],
+          "model": "Mac16,5",
+          "power": "Now drawing from 'AC Power'",
+          "system": "26.7.3",
+          "time": "2026-12-04T04:46:47.343478+00:00"
+        }
+      },
+      "groups": {
+        "advance_requests": 0,
+        "changed_heads": 0,
+        "command_groups": 0,
+        "durable_selections": 0,
+        "mixed_groups": 0,
+        "selections_saved": 0
+      },
+      "handler_ns": 1061090938,
+      "index": 3,
+      "lanes": 1,
+      "phases": {
+        "authentication": {
+          "calls": 523,
+          "ns": 225583432
+        },
+        "image": {
+          "calls": 523,
+          "ns": 25568778
+        },
+        "persistence": {
+          "calls": 131,
+          "ns": 457814917
+        },
+        "reply_signing": {
+          "calls": 523,
+          "ns": 350384818
+        }
+      },
+      "receiver_archive_sha256": "e9bb152c2bad0ead37a5b91a40eb71d7e5796218373524717e02cba476d7ea56",
+      "result_sha256": "a57660f0ed37901a27238c1bd8acfe3c0624b34f446f5d332434c898887da648",
+      "service_ns": 4959132500
+    }
+  ]
+}
