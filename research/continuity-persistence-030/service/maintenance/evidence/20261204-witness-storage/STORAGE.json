@@ -1,0 +1,264 @@
+{
+  "effects": 240,
+  "executable": "6f54fa727b65f541f4dfa23d615f6877bec33853821c212179c5127d539ac526",
+  "plan": "9233989c66448535751954e789d18c494ff9fcaf1c52d27fa71506fd5fae4aa9",
+  "source": "e30340ed6edcd78f43b9e57e278ce1227af5ce44",
+  "windows": [
+    {
+      "after": {
+        "available_bytes": 250019303424,
+        "load": [
+          6.66943359375,
+          6.388671875,
+          6.88037109375
+        ],
+        "model": "Mac16,5",
+        "power": "Now drawing from 'AC Power'",
+        "system": "26.7.3",
+        "time": "2026-12-04T04:58:13.965360+00:00"
+      },
+      "before": {
+        "available_bytes": 250023215104,
+        "load": [
+          6.33349609375,
+          6.31689453125,
+          6.86181640625
+        ],
+        "model": "Mac16,5",
+        "power": "Now drawing from 'AC Power'",
+        "system": "26.7.3",
+        "time": "2026-12-04T04:58:05.296261+00:00"
+      },
+      "commits": 131,
+      "effects": 24,
+      "effects_zip_sha256": "b672b09ac89cb504d0f7300406944e9f427b6d7ef228885522cdeca12eb677cc",
+      "index": 0,
+      "lanes": 1,
+      "other_ns": 3953136,
+      "regions": {
+        "begin": {
+          "calls": 131,
+          "ns": 59881
+        },
+        "file_push_within_final": {
+          "calls": 0,
+          "ns": 0
+        },
+        "final_media": {
+          "calls": 131,
+          "ns": 268872574
+        },
+        "native_flush_within_final": {
+          "calls": 131,
+          "ns": 268725748
+        },
+        "order_within_redb": {
+          "calls": 262,
+          "ns": 131147587
+        },
+        "prepare": {
+          "calls": 131,
+          "ns": 1211535
+        },
+        "redb_commit": {
+          "calls": 131,
+          "ns": 137337462
+        }
+      },
+      "result_sha256": "11b7e043fd6a2b0365232cd7f6eb4adce32f9f9b8db867567b79a0e6b4ce62a7",
+      "storage_ns": 411434588
+    },
+    {
+      "after": {
+        "available_bytes": 250003603456,
+        "load": [
+          6.71142578125,
+          6.41650390625,
+          6.8818359375
+        ],
+        "model": "Mac16,5",
+        "power": "Now drawing from 'AC Power'",
+        "system": "26.7.3",
+        "time": "2026-12-04T04:58:30.627973+00:00"
+      },
+      "before": {
+        "available_bytes": 250019303424,
+        "load": [
+          6.66943359375,
+          6.388671875,
+          6.88037109375
+        ],
+        "model": "Mac16,5",
+        "power": "Now drawing from 'AC Power'",
+        "system": "26.7.3",
+        "time": "2026-12-04T04:58:13.996951+00:00"
+      },
+      "commits": 452,
+      "effects": 96,
+      "effects_zip_sha256": "a6c620450cbf1d17226afabea5ff961c6f94204bfc985ef9493cd154cd9b8fbb",
+      "index": 1,
+      "lanes": 4,
+      "other_ns": 39131500,
+      "regions": {
+        "begin": {
+          "calls": 452,
+          "ns": 249467
+        },
+        "file_push_within_final": {
+          "calls": 34,
+          "ns": 35751
+        },
+        "final_media": {
+          "calls": 452,
+          "ns": 1223375826
+        },
+        "native_flush_within_final": {
+          "calls": 449,
+          "ns": 1097046169
+        },
+        "order_within_redb": {
+          "calls": 904,
+          "ns": 2426706712
+        },
+        "prepare": {
+          "calls": 452,
+          "ns": 12417920
+        },
+        "redb_commit": {
+          "calls": 452,
+          "ns": 2451297204
+        }
+      },
+      "result_sha256": "54723e279a2989f44fc61ea2f7680db4d799cd50c6480ffcbfe0cd39a09336a3",
+      "storage_ns": 3726471917
+    },
+    {
+      "after": {
+        "available_bytes": 249987993600,
+        "load": [
+          6.97998046875,
+          6.50048828125,
+          6.9013671875
+        ],
+        "model": "Mac16,5",
+        "power": "Now drawing from 'AC Power'",
+        "system": "26.7.3",
+        "time": "2026-12-04T04:58:48.167751+00:00"
+      },
+      "before": {
+        "available_bytes": 250003603456,
+        "load": [
+          6.71142578125,
+          6.41650390625,
+          6.8818359375
+        ],
+        "model": "Mac16,5",
+        "power": "Now drawing from 'AC Power'",
+        "system": "26.7.3",
+        "time": "2026-12-04T04:58:30.681915+00:00"
+      },
+      "commits": 438,
+      "effects": 96,
+      "effects_zip_sha256": "811f9e021c164c65a82811eba10b50b45123b9df5da399c89e2ec6dcb38a4e9d",
+      "index": 2,
+      "lanes": 4,
+      "other_ns": 39313973,
+      "regions": {
+        "begin": {
+          "calls": 438,
+          "ns": 258832
+        },
+        "file_push_within_final": {
+          "calls": 37,
+          "ns": 43462
+        },
+        "final_media": {
+          "calls": 438,
+          "ns": 1278860832
+        },
+        "native_flush_within_final": {
+          "calls": 436,
+          "ns": 1146583535
+        },
+        "order_within_redb": {
+          "calls": 876,
+          "ns": 2446782129
+        },
+        "prepare": {
+          "calls": 438,
+          "ns": 12255086
+        },
+        "redb_commit": {
+          "calls": 438,
+          "ns": 2471728994
+        }
+      },
+      "result_sha256": "3036bb84d9f3273f50223728596cdf25b4b0dd75cd2dddc233cb0a7ebf1945e7",
+      "storage_ns": 3802417717
+    },
+    {
+      "after": {
+        "available_bytes": 249983938560,
+        "load": [
+          6.681640625,
+          6.45068359375,
+          6.87890625
+        ],
+        "model": "Mac16,5",
+        "power": "Now drawing from 'AC Power'",
+        "system": "26.7.3",
+        "time": "2026-12-04T04:58:58.131807+00:00"
+      },
+      "before": {
+        "available_bytes": 249987993600,
+        "load": [
+          6.97998046875,
+          6.50048828125,
+          6.9013671875
+        ],
+        "model": "Mac16,5",
+        "power": "Now drawing from 'AC Power'",
+        "system": "26.7.3",
+        "time": "2026-12-04T04:58:48.214406+00:00"
+      },
+      "commits": 131,
+      "effects": 24,
+      "effects_zip_sha256": "54ef63498635e81fd369e878b2ad633e42eb6d8ffe92eed4eda8f25481f45fcb",
+      "index": 3,
+      "lanes": 1,
+      "other_ns": 4704919,
+      "regions": {
+        "begin": {
+          "calls": 131,
+          "ns": 116037
+        },
+        "file_push_within_final": {
+          "calls": 0,
+          "ns": 0
+        },
+        "final_media": {
+          "calls": 131,
+          "ns": 414747711
+        },
+        "native_flush_within_final": {
+          "calls": 131,
+          "ns": 414549247
+        },
+        "order_within_redb": {
+          "calls": 262,
+          "ns": 149376503
+        },
+        "prepare": {
+          "calls": 131,
+          "ns": 1680290
+        },
+        "redb_commit": {
+          "calls": 131,
+          "ns": 158272168
+        }
+      },
+      "result_sha256": "7429edd5529e0d42042cd1ad680ac6b7cfe2f5c8fe4fbe2556c019cbfff42364",
+      "storage_ns": 579521125
+    }
+  ]
+}

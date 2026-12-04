@@ -1,0 +1,50 @@
+{
+  "changes": {
+    "observer/tests/concurrent_service.rs": {
+      "after": "b5f7b8c880e433a0d4ed4cf19f6f50c986bef93a0d4d4864fa6f98172dd1f9b4",
+      "before": "a1c68143b7f09789afaf76aa87477c5101711d23e59beffc3ba36a62b0b35529"
+    },
+    "product/crates/q-periapt-host-store/src/filesystem.rs": {
+      "after": "5fbcd1a9bcd0bfacaa5c5c63c9521ca17a51f3547adafba4fe940e03afdebedb",
+      "before": "153367027048b502b429465f3bfb2a9de832fea89edffab3b54170545bdbc2b0"
+    },
+    "product/crates/q-periapt-host-store/src/filesystem/media.rs": {
+      "after": "d479d235e44b8fceaf59e4e139703bcfa4f50596ba3d7d352ccb1f066b36285b",
+      "before": "697acff8a4c14da6b14d17a68268eac7b756e7e2271b2b41fba04666d120f774"
+    },
+    "product/crates/q-periapt-host-store/src/filesystem/media/commit.rs": {
+      "after": "04c99d9ac4db9897ccd88a846db94ffe344936c03f502406e9e6d9c3f6d73ab6",
+      "before": "40afdd5d0fdac97f0f5f8760f10c17fe5bfa2062000dab3de5e14d73ad76e218"
+    },
+    "product/crates/q-periapt-host-store/src/filesystem/owned_commit.rs": {
+      "after": "a669a1c309ee0c9a357d03538a16543d106bbd642fb6ef929eee6c3b90dd5a8b",
+      "before": "c43d966afdc03e28ba14d41fff3256d1a5fe5ef5fad1e3a3cb2f4c96201b3af0"
+    },
+    "product/crates/q-periapt-host-store/src/filesystem/witness_commit_timings.rs": {
+      "after": "e093026117aac2f49ba8e8c2c4279faae15d37b93c148620240fcef5d8a0286e",
+      "before": null
+    },
+    "product/research/continuity-identity-candidate/src/anchor/store.rs": {
+      "after": "bd8150c7d9e0469a224c46bc408bc6a7bdd1ad17003b37008605a9adc8105907",
+      "before": "1d783ba36c57fefbbafed79e12b77fb41c77b231849c39dc99223839bf4d683d"
+    }
+  },
+  "hypothesis": "If physical ordering or media completion accounts for most of the persistent path, changing image encoding alone cannot supply the gap. Measure elapsed owner work only for original Witness transactions. The ordering calls are nested in redb commit; file pushes and caller-issued full syncs are nested in final media completion. A peer may issue a shared full sync.",
+  "parent_phase_plan_sha256": "743be75bb0f8e5e43407f273648883299b76888f319c9d39f47108b5da33a42a",
+  "product_source": "e30340ed6edcd78f43b9e57e278ce1227af5ce44",
+  "regions": [
+    "begin",
+    "prepare",
+    "redb_commit",
+    "order_within_redb",
+    "final_media",
+    "file_push_within_final",
+    "native_flush_within_final"
+  ],
+  "schedule": [
+    1,
+    4,
+    4,
+    1
+  ]
+}
