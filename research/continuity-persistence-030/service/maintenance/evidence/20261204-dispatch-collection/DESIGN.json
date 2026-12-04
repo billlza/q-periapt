@@ -1,0 +1,33 @@
+{
+  "baseline": "189463d2eb15cb536f8760231a7c60b075f5da29",
+  "blocks": 8,
+  "blocks_at_target": 7,
+  "control": "original immediate dispatch, with the same measurement counters compiled in",
+  "decision": "Run this single comparison against the same integrated engine once. Report the paired ratios, both order strata, queue counters, selections and verified receiver bytes. Preserve the immediate dispatcher when evidence is inconclusive. No parameter sweep.",
+  "experimental": "A single listener poll of at most 1000 microseconds is offered only after two complete frames and at least one ordinary Advance hint, with no incomplete stream held. The earliest original operation deadline bounds the poll. Signature and persistence code, cancellation, complete-frame bound and application output are common. The original SDK still performs authentication on every frame.",
+  "limits": {
+    "frames": 4,
+    "microseconds_requested": 1000,
+    "minimum_complete_frames_before_poll": 2,
+    "polls_per_ready_group": 1
+  },
+  "observer_sha256": {
+    "candidate": "40693eef82d2beae076753601c69788763cd6c7d2286cf8f71e5c93b5abb4a6e",
+    "control": "492580bf6ba967d5e934bf5ded039ea65f97479335f9c31844a7a8c8ee8bea8f"
+  },
+  "parent_measured_source_design_sha256": "659a8ee52681f61b6ad842b3849fe7141eb2b9bb38fe36c164df8c4cf9636803",
+  "pooled_p50_ratio_target": 0.7,
+  "pooled_rate_ratio_target": 2.0,
+  "prior_storage_readback_sha256": "7a952c2e394a0ba3daa4b954b0136d7e5ee761767b02385871ae0b21f2a7aaad",
+  "product": "e30340ed6edcd78f43b9e57e278ce1227af5ce44",
+  "profiles": [
+    "local",
+    "witness"
+  ],
+  "registration_utc": "2026-12-04T05:11:16.373006+00:00",
+  "surface": "Isolated signed workload dispatcher. The formal Witness and qualified 0.2.1 product are separate entry points.",
+  "workloads": [
+    "offered at one pair",
+    "closed loop at four pairs"
+  ]
+}

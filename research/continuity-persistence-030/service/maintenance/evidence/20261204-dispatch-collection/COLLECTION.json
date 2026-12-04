@@ -1,0 +1,34 @@
+{
+  "offered": {
+    "candidate": {
+      "additional_frames": 0,
+      "collection_poll_ns": 0,
+      "collection_waits": 0,
+      "group_selections": 0,
+      "selections_saved": 0
+    },
+    "control": {
+      "additional_frames": 0,
+      "collection_poll_ns": 0,
+      "collection_waits": 0,
+      "group_selections": 0,
+      "selections_saved": 0
+    }
+  },
+  "throughput": {
+    "candidate": {
+      "additional_frames": 25,
+      "collection_poll_ns": 1717981558,
+      "collection_waits": 1533,
+      "group_selections": 1547,
+      "selections_saved": 755
+    },
+    "control": {
+      "additional_frames": 0,
+      "collection_poll_ns": 0,
+      "collection_waits": 0,
+      "group_selections": 1491,
+      "selections_saved": 791
+    }
+  }
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "label": "engine-library",
+    "source": "e30340ed6edcd78f43b9e57e278ce1227af5ce44",
+    "command": [
+      "cargo",
+      "+1.98.1",
+      "test",
+      "--release",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "research/continuity-identity-candidate/Cargo.toml",
+      "--features",
+      "connection-tls,control-tls,anchor-tls",
+      "--lib",
+      "--",
+      "--test-threads=4"
+    ],
+    "exit": 0,
+    "seconds": 3998.491,
+    "log_sha256": "64c91e9409dd00fbe440fd11f78957c41fed00c245f28e06f2f6742e03cfe7fa",
+    "summary": [
+      [
+        "ok",
+        "1471",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    ]
+  },
+  {
+    "label": "reference-witness",
+    "source": "e30340ed6edcd78f43b9e57e278ce1227af5ce44",
+    "command": [
+      "cargo",
+      "+1.98.1",
+      "test",
+      "--release",
+      "--locked",
+      "--offline",
+      "--manifest-path",
+      "research/continuity-reference-app/Cargo.toml",
+      "--lib",
+      "witness::",
+      "--",
+      "--test-threads=4"
+    ],
+    "exit": 0,
+    "seconds": 61.523,
+    "log_sha256": "63f9a487178ffe168f02bf13f3a94cce7846040a73ba368cc788fd019975ae9b",
+    "summary": [
+      [
+        "ok",
+        "15",
+        "0",
+        "0",
+        "0",
+        "119"
+      ]
+    ]
+  }
+]

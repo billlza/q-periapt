@@ -44,6 +44,23 @@ In the two four-pair windows, 192 confirmations required 890 Witness selections.
 
 On this workload the time outside begin, prepare, redb commit and final media completion is too small to cover the 9.53 ms per confirmation required by the earlier handler bound. This limits the potential of changing only image encoding at the same call sites. The diagnostic ran the original validation, ordering and full-completion calls. The counters aggregate their results within each window. The storage experiment measured elapsed time on this device. Power-loss recovery relies on the storage contract and its separately exercised recovery boundaries.
 
+## Does one extra poll collect enough concurrent requests?
+
+On the same integrated engine, we compared immediate dispatch with a single extra listener poll requesting at most 1 ms. A poll was eligible only when two complete frames were already available, at least one hinted at an ordinary advance, and no partial stream was held. Each group admitted at most four frames and kept the earliest original deadline. The signed workload dispatcher differed by one constant between the two builds. Both used the same per-request authentication, persistence calls and independent receiver checks. The eight paired blocks in each profile verified 3,840 fresh application effects. [Registered design](evidence/20261204-dispatch-collection/DESIGN.json) · [Dispatcher sources](evidence/20261204-dispatch-collection/dispatcher-sources.zip)
+
+| Endpoint | Immediate | Extra poll | Extra poll / immediate | Blocks at target |
+| --- | ---: | ---: | ---: | ---: |
+| Local offer p50, ms | 94.332 | 92.004 | 0.975 | 0/8 |
+| Witness offer p50, ms | 153.549 | 156.237 | 1.018 | 0/8 |
+| Local throughput, confirmations/s | 15.593 | 15.613 | 1.001 | 0/8 |
+| Witness throughput, confirmations/s | 11.255 | 10.923 | 0.970 | 0/8 |
+
+The single-pair workload never entered the extra poll. In the four-pair Witness workload, 1,533 polls spent 1.718 s and collected 25 additional frames. Groups sharing durable writes saved 755 selections in the extra-poll windows and 791 in the immediate windows. The witnessed throughput ratio ranged from 0.860 to 0.937 in the four blocks with immediate dispatch first and from 1.024 to 1.077 in the four blocks with the extra poll first. The direction depended on run order, and neither order approached the registered doubling criterion. The integrated candidate retains immediate dispatch. [Receiver effects and paired observations](evidence/20261204-dispatch-collection/pair/throughput.zip) · [Queue counts](evidence/20261204-dispatch-collection/COLLECTION.json)
+
+Before this measurement, the integrated source passed all 1,471 native engine library tests with its three TLS features enabled, and all 15 Witness tests in the reference application on this Mac. The reference test filter selected those 15 of 134 tests. [Commands and identities](evidence/20261204-dispatch-collection/native-regressions.json) · [Original Cargo transcripts](evidence/20261204-dispatch-collection/native-regressions.zip)
+
 ## Replay
 
 From the research checkout run `python3 -B -S research/continuity-persistence-030/service/maintenance/qualified_source_replay.py`. The reader verifies both service archives, the clocked windows, the prior timeout and the four fresh deadline trials. It recomputes the paired criteria and the serialized-handler bound. The standalone archive includes the native test and Clippy receipts. The seed-reservation parallel-signing regression is Linux-specific and was outside this macOS execution. [Replay program](qualified_source_replay.py) · [File inventory](evidence/20261204-qualified-mac/INVENTORY.json)
+
+Run `qualified_storage_replay.py` in the same directory to verify the storage counters and reconstruct the clocked source changes, and `collection_window_replay.py` to reproduce the extra-poll comparison and native test census. [Storage reader](qualified_storage_replay.py) · [Dispatcher reader](collection_window_replay.py)

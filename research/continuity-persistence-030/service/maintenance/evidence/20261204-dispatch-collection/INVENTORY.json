@@ -1,0 +1,50 @@
+{
+  "COLLECTION.json": {
+    "bytes": 755,
+    "sha256": "415020c8cc947f9e94ac9b9fd8625dac42cb39410fbe496ff5fbe64d146018fb"
+  },
+  "DESIGN.json": {
+    "bytes": 1871,
+    "sha256": "8fe5652708381fcb5dc2b52c1ab39b6c07b4ac07d539c7848da4c7a0face14b2"
+  },
+  "dispatcher-sources.zip": {
+    "bytes": 9187,
+    "sha256": "527fc030147016c46f826d982a6c94ffcfb9131003729dc3031bd0c7478a027c"
+  },
+  "native-regressions.json": {
+    "bytes": 1297,
+    "sha256": "0e884719f4e9378a742e51bfbd9cd0e7baa06f3afb3e3d801f6997f0878962fc"
+  },
+  "native-regressions.zip": {
+    "bytes": 34286,
+    "sha256": "09d0133bcd329787b1296f1890200d7ed04ae72ee6ef0b500e527ca8e10ec615"
+  },
+  "pair/inputs.json": {
+    "bytes": 2812,
+    "sha256": "34e6f838f336dd11070607254506134ae5b187609b27d6cf8ae16668bce0edad"
+  },
+  "pair/offered-environment.json": {
+    "bytes": 556,
+    "sha256": "023f80aea678a5688df9768363184e0d0509e1e1ed926bf1195283a2859afebf"
+  },
+  "pair/offered.json": {
+    "bytes": 10117,
+    "sha256": "941cef6f00e49c8cf915546d300449b9fb8d2a980858dd3dabadf85090401acd"
+  },
+  "pair/offered.zip": {
+    "bytes": 508368,
+    "sha256": "38df321225eb647b6cf07a583c44f74fd6feca2070c8cc513ddb8e2db7f515ce"
+  },
+  "pair/throughput-environment.json": {
+    "bytes": 556,
+    "sha256": "a5659da4cf1df88a9e6ee04c46bb3c55b1f478f501420a49d8afaa9626956c28"
+  },
+  "pair/throughput.json": {
+    "bytes": 9507,
+    "sha256": "3bc37984df7dbdcc7914d48c9f474a71bb9a4ca8fc444101a7564a269e69b7df"
+  },
+  "pair/throughput.zip": {
+    "bytes": 1909359,
+    "sha256": "3074f8af97d5eaa6f9cd8c41f807cb91266cab96032bc43657a05171bae941b8"
+  }
+}

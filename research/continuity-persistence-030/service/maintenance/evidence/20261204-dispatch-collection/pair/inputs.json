@@ -1,0 +1,104 @@
+{
+  "candidate": {
+    "binaries": {
+      "concurrent_service": "e2a14950dc5f4f850d11d631e6b0e189d721e4b855d27ec0b92ae108562fcb0f"
+    },
+    "collection_policy": {
+      "design": "8fe5652708381fcb5dc2b52c1ab39b6c07b4ac07d539c7848da4c7a0face14b2",
+      "microseconds": 1000,
+      "observer": "40693eef82d2beae076753601c69788763cd6c7d2286cf8f71e5c93b5abb4a6e"
+    },
+    "mode": "qualification",
+    "product_revision": "e30340ed6edcd78f43b9e57e278ce1227af5ce44",
+    "product_tree": "aad5a07c31e2d9c67b672ffbc010bc9dc542d95b",
+    "provider_features": {
+      "ecdsa": [
+        "algorithm",
+        "alloc",
+        "der",
+        "digest",
+        "spki",
+        "std"
+      ],
+      "fips204": [
+        "ml-dsa-44",
+        "ml-dsa-65",
+        "ml-dsa-87"
+      ],
+      "p256": [
+        "alloc",
+        "arithmetic",
+        "digest",
+        "ecdsa",
+        "ecdsa-core",
+        "getrandom",
+        "precomputed-tables",
+        "sha2",
+        "sha256",
+        "std"
+      ],
+      "primeorder": [
+        "alloc",
+        "basepoint-table",
+        "std"
+      ]
+    },
+    "release_lock": "db92b6c48d8934478e318fe7e92e42dceb047e8bda72d79a679fd2b2c6a5820e",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "sink": "files",
+    "treatment": "p256-basepoint",
+    "variant": "candidate",
+    "workload_sources": "659a8ee52681f61b6ad842b3849fe7141eb2b9bb38fe36c164df8c4cf9636803"
+  },
+  "control": {
+    "binaries": {
+      "concurrent_service": "8765615005625a93824547c37427bb4adb9b0ea915584aeaf70a68ac229ad825"
+    },
+    "collection_policy": {
+      "design": "8fe5652708381fcb5dc2b52c1ab39b6c07b4ac07d539c7848da4c7a0face14b2",
+      "microseconds": 0,
+      "observer": "492580bf6ba967d5e934bf5ded039ea65f97479335f9c31844a7a8c8ee8bea8f"
+    },
+    "mode": "qualification",
+    "product_revision": "e30340ed6edcd78f43b9e57e278ce1227af5ce44",
+    "product_tree": "aad5a07c31e2d9c67b672ffbc010bc9dc542d95b",
+    "provider_features": {
+      "ecdsa": [
+        "algorithm",
+        "alloc",
+        "der",
+        "digest",
+        "spki",
+        "std"
+      ],
+      "fips204": [
+        "ml-dsa-44",
+        "ml-dsa-65",
+        "ml-dsa-87"
+      ],
+      "p256": [
+        "alloc",
+        "arithmetic",
+        "digest",
+        "ecdsa",
+        "ecdsa-core",
+        "getrandom",
+        "precomputed-tables",
+        "sha2",
+        "sha256",
+        "std"
+      ],
+      "primeorder": [
+        "alloc",
+        "basepoint-table",
+        "std"
+      ]
+    },
+    "release_lock": "db92b6c48d8934478e318fe7e92e42dceb047e8bda72d79a679fd2b2c6a5820e",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)",
+    "sink": "files",
+    "treatment": "p256-basepoint",
+    "variant": "control",
+    "workload_sources": "659a8ee52681f61b6ad842b3849fe7141eb2b9bb38fe36c164df8c4cf9636803"
+  }
+}
