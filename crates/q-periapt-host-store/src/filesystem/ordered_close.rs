@@ -7,29 +7,46 @@ use super::{
 use std::{
     io,
     path::Path,
-    sync::{mpsc, Arc, Mutex},
+    sync::{mpsc, Arc, Mutex, OnceLock},
     thread,
 };
 
 #[cfg(test)]
 mod tests;
 
+type UnlockResult = Result<(), Arc<io::Error>>;
+
+#[derive(Debug, Default)]
+struct CloseState {
+    preceding: Mutex<Option<mpsc::Receiver<()>>>,
+    unlocked: OnceLock<UnlockResult>,
+}
+
 #[derive(Clone, Debug, Default)]
-pub(super) struct BeforeUnlock(Arc<Mutex<Option<mpsc::Receiver<()>>>>);
+pub(super) struct BeforeUnlock(Arc<CloseState>);
+
+fn unlock_result(result: &UnlockResult) -> io::Result<()> {
+    result
+        .as_ref()
+        .copied()
+        .map_err(|error| io::Error::new(error.kind(), Arc::clone(error)))
+}
 
 impl BeforeUnlock {
     fn arm(&self, done: mpsc::Receiver<()>) -> io::Result<()> {
         let mut slot = self
             .0
+            .preceding
             .lock()
             .map_err(|_| io::Error::other("database close state poisoned"))?;
         *slot = Some(done);
         Ok(())
     }
 
-    pub(super) fn wait(&self) -> io::Result<()> {
+    fn wait(&self) -> io::Result<()> {
         let receiver = self
             .0
+            .preceding
             .lock()
             .map_err(|_| io::Error::other("database close state poisoned"))?
             .take();
@@ -40,6 +57,31 @@ impl BeforeUnlock {
         }
         Ok(())
     }
+
+    pub(super) fn unlock(&self, release: impl FnOnce() -> io::Result<()>) -> io::Result<()> {
+        let preceding = self.wait();
+        let released = release();
+        let outcome = match (preceding, released) {
+            (Err(first), Err(last)) => Err(io::Error::new(
+                last.kind(),
+                format!("preceding close failed ({first}) and host unlock failed ({last})"),
+            )),
+            (first, last) => first.and(last),
+        }
+        .map_err(Arc::new);
+        let reported = unlock_result(&outcome);
+        self.0.unlocked.get_or_init(|| outcome);
+        reported
+    }
+
+    fn confirmed(&self) -> io::Result<()> {
+        let actual = self
+            .0
+            .unlocked
+            .get()
+            .ok_or_else(|| io::Error::other("host database did not complete its unlock"))?;
+        unlock_result(actual)
+    }
 }
 
 /// Open the original private database, then close it alongside the returned owner.
@@ -48,9 +90,21 @@ impl BeforeUnlock {
 /// and the database shutdown all run. A reply becomes available after both closes.
 /// An operation error uses the original serial drop order. If the OS refuses a
 /// helper for lack of resources, both owners also close serially.
+/// A transaction that outlives the operation can defer redb shutdown. In that
+/// case the operation fails without returning its reply.
+/// The request can open independent read snapshots of the host configuration.
+/// The enrolled anchor retains its separate write-capable store.
+///
+/// ```compile_fail,E0599
+/// use q_periapt_host_store::filesystem::{with_ordered_private_database, PrivateDatabaseError};
+/// let _ = with_ordered_private_database(std::path::Path::new("host.redb"), |host| {
+///     let _writer = host.begin_write();
+///     Ok::<_, PrivateDatabaseError>(((), ()))
+/// });
+/// ```
 pub fn with_ordered_private_database<R, T: Send, E: From<PrivateDatabaseError>>(
     path: &Path,
-    operation: impl FnOnce(&redb::Database) -> Result<(R, T), E>,
+    operation: impl FnOnce(&dyn redb::ReadableDatabase) -> Result<(R, T), E>,
 ) -> Result<R, E> {
     let file = open_private_file(path, false).map_err(|_| PrivateDatabaseError::File)?;
     let order = BeforeUnlock::default();
@@ -101,5 +155,5 @@ fn close_owners<T: Send>(db: redb::Database, preceding: T, order: &BeforeUnlock)
     });
     drop(preceding);
     drop(db);
-    result
+    result.and_then(|()| order.confirmed())
 }

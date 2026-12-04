@@ -78,7 +78,7 @@ impl Witness {
         Self::read_config(&self.database, self.identity)
     }
 
-    fn read_config(database: &Database, identity: [u8; 32]) -> Result<Config> {
+    fn read_config(database: &dyn ReadableDatabase, identity: [u8; 32]) -> Result<Config> {
         let tx = database.begin_read()?;
         let names: Vec<_> = tx
             .list_tables()?

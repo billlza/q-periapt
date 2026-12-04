@@ -39,7 +39,7 @@ fn provision(path: &Path) -> TestResult<()> {
     Ok(())
 }
 
-fn read_marker(db: &redb::Database) -> TestResult<u64> {
+fn read_marker(db: &dyn ReadableDatabase) -> TestResult<u64> {
     let tx = db.begin_read()?;
     let table = tx.open_table(TABLE)?;
     let marker = table.get("original")?.ok_or("missing marker")?.value();
@@ -96,6 +96,7 @@ fn original_file_remains_exclusive_after_shutdown_reaches_unlock() -> TestResult
         let bound = Instant::now() + Duration::from_secs(10);
         while order
             .0
+            .preceding
             .lock()
             .map_err(|_| "close state poisoned")?
             .is_some()
@@ -197,5 +198,53 @@ fn missing_close_signal_returns_an_error_and_releases_the_file() -> TestResult<(
     order.arm(receiver)?;
     drop(finish);
     assert!(redb::StorageBackend::close(&backend).is_err());
+    assert!(order.confirmed().is_err());
     probe(&path, "released")
+}
+
+#[test]
+fn a_deferred_database_shutdown_withholds_the_reply() -> TestResult<()> {
+    let directory = directory()?;
+    let path = directory.path().join("witness.redb");
+    provision(&path)?;
+    let order = BeforeUnlock::default();
+    let db = open_locked_database_with(
+        open_private_file(&path, false)?,
+        DatabaseOpenMode::Existing,
+        |file| BoundedBackend {
+            file,
+            before_unlock: Some(order.clone()),
+        },
+    )?;
+    let outstanding = db.begin_write()?;
+    let reply = close_owners(db, (), &order).map(|()| 17_u64);
+    assert!(matches!(
+        open_private_database(&path),
+        Err(PrivateDatabaseError::Busy)
+    ));
+    outstanding.abort()?;
+    probe(&path, "released")?;
+    assert!(
+        reply.is_err(),
+        "returned a reply before the original host database finished closing"
+    );
+    Ok(())
+}
+
+#[test]
+fn a_failed_unlock_preserves_its_error_for_the_handler() {
+    let order = BeforeUnlock::default();
+    let result = order.unlock(|| {
+        Err(io::Error::new(
+            io::ErrorKind::PermissionDenied,
+            "unlock refused",
+        ))
+    });
+    assert_eq!(
+        result.expect_err("original unlock failure").kind(),
+        io::ErrorKind::PermissionDenied
+    );
+    let returned = order.confirmed().expect_err("recorded unlock failure");
+    assert_eq!(returned.kind(), io::ErrorKind::PermissionDenied);
+    assert_eq!(returned.to_string(), "unlock refused");
 }

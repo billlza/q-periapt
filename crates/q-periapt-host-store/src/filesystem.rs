@@ -337,9 +337,7 @@ impl redb::StorageBackend for BoundedBackend {
     fn close(&self) -> std::io::Result<()> {
         #[cfg(target_os = "macos")]
         if let Some(order) = &self.before_unlock {
-            let preceding = order.wait();
-            let unlock = self.file.close();
-            return preceding.and(unlock);
+            return order.unlock(|| self.file.close());
         }
         self.file.close()
     }
