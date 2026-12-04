@@ -42,3 +42,5 @@ The candidate was rebuilt on macOS arm64 and in an Ubuntu 24.04 arm64 guest with
 | Host-store library | 89 | 73 |
 
 Run `python3 -I -S -B formal_close_replay.py` in this directory for the recorded measurements. Supply `--product-repo PATH` with a checkout containing the candidate commit for the additional Git source and bundle check. [Reader](formal_close_replay.py)
+
+The corrected source and its fresh validation are available in the [host unlock study](WITNESS_CLOSE_CONFIRMATION.md).
