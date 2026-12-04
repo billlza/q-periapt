@@ -138,6 +138,9 @@ fn serve(path: PathBuf, identity: [u8; 32], address: SocketAddr) -> Result<()> {
         let stop = sdk::Cancellation::default();
         let limits=Limits { queued:8, ..Limits::default() };
         let service = network::serve(listener, limits, stop.clone(), move |frame,run| {
+            #[cfg(target_os = "macos")]
+            let result = Witness::handle_existing_request(&path, identity, frame, run);
+            #[cfg(not(target_os = "macos"))]
             let result:Result<_> = (|| {
                 run.check()?;
                 let mut owner = Witness::open(&path, identity)?;

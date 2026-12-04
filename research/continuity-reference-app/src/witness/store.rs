@@ -75,7 +75,11 @@ impl Witness {
         if self.failed {
             return Err("Witness host is closed after failure; reopen original state".into());
         }
-        let tx = self.database.begin_read()?;
+        Self::read_config(&self.database, self.identity)
+    }
+
+    fn read_config(database: &Database, identity: [u8; 32]) -> Result<Config> {
+        let tx = database.begin_read()?;
         let names: Vec<_> = tx
             .list_tables()?
             .map(|table| table.name().to_owned())
@@ -94,7 +98,7 @@ impl Witness {
             return Err("Witness host configuration size differs".into());
         }
         let config: Config = serde_json::from_slice(raw.value())?;
-        if config.schema != 1 || config.identity != self.identity {
+        if config.schema != 1 || config.identity != identity {
             return Err("Witness host identity or schema differs".into());
         }
         sdk::AnchorIdentity::from_trusted_state(config.identity)?;
@@ -107,8 +111,8 @@ impl Witness {
         }
         Ok(config)
     }
-    fn paths(&self, config: &Config) -> Result<Paths> {
-        let parent = self.path.parent().ok_or("Witness host parent missing")?;
+    fn paths(path: &Path, config: &Config) -> Result<Paths> {
+        let parent = path.parent().ok_or("Witness host parent missing")?;
         let stem = URL_SAFE_NO_PAD.encode(config.signing_id);
         Ok(Paths {
             wrapping: parent.join(format!("witness-{stem}.wrap")),
@@ -116,11 +120,7 @@ impl Witness {
             store: parent.join(format!("witness-{stem}.redb")),
         })
     }
-    fn signer(
-        &self,
-        config: &Config,
-        paths: &Paths,
-    ) -> Result<(sdk::JournalKey, sdk::AnchorSigningKey)> {
+    fn signer(config: &Config, paths: &Paths) -> Result<(sdk::JournalKey, sdk::AnchorSigningKey)> {
         let wrapping = sdk::JournalKey::open(&paths.wrapping)?;
         let signer = sdk::AnchorSigningKey::open(
             &paths.signer,
@@ -135,16 +135,24 @@ impl Witness {
         Ok((wrapping, signer))
     }
     fn original_store(&self, config: &Config) -> Result<sdk::AnchorStore> {
+        Self::open_original_store(&self.path, self.identity, config)
+    }
+
+    fn open_original_store(
+        path: &Path,
+        identity: [u8; 32],
+        config: &Config,
+    ) -> Result<sdk::AnchorStore> {
         if !matches!(config.phase, Phase::Ready { .. }) {
             return Err("Witness host preparation is incomplete".into());
         }
-        let paths = self.paths(config)?;
-        let (wrapping, signer) = self.signer(config, &paths)?;
+        let paths = Self::paths(path, config)?;
+        let (wrapping, signer) = Self::signer(config, &paths)?;
         Ok(sdk::AnchorStore::open(
             &paths.store,
             wrapping,
             signer,
-            sdk::AnchorIdentity::from_trusted_state(self.identity)?,
+            sdk::AnchorIdentity::from_trusted_state(identity)?,
         )?)
     }
 
@@ -159,7 +167,7 @@ impl Witness {
     }
     fn prepare_inner(&mut self) -> Result<Pin> {
         let mut config = self.config()?;
-        let paths = self.paths(&config)?;
+        let paths = Self::paths(&self.path, &config)?;
         if matches!(config.phase, Phase::Wrapping) {
             if exists(&paths.signer)? || exists(&paths.store)? {
                 return Err("Witness dependent state precedes wrapping admission".into());
@@ -199,7 +207,7 @@ impl Witness {
             boundary("witness-store-prepared")?;
         }
         if let Phase::Store { pin } = &config.phase {
-            let (wrapping, signer) = self.signer(&config, &paths)?;
+            let (wrapping, signer) = Self::signer(&config, &paths)?;
             let identity = sdk::AnchorIdentity::from_trusted_state(self.identity)?;
             drop(if exists(&paths.store)? {
                 sdk::AnchorStore::open(&paths.store, wrapping, signer, identity)?
@@ -350,16 +358,50 @@ impl Witness {
         run: &sdk::session_exchange::Run<'_>,
         now: u64,
     ) -> Result<Vec<u8>> {
+        let (response, store) =
+            Self::handle_from(&self.path, self.identity, request, run, now, || {
+                self.config()
+            })?;
+        drop(store);
+        Ok(response)
+    }
+
+    /// Serve one frame from newly opened host and anchor files on macOS.
+    /// Both original owners finish closing before the response leaves the callback.
+    #[cfg(target_os = "macos")]
+    pub fn handle_existing_request(
+        path: &Path,
+        identity: [u8; 32],
+        request: &[u8],
+        run: &sdk::session_exchange::Run<'_>,
+    ) -> Result<Vec<u8>> {
+        run.check()?;
+        q_periapt_host_store::filesystem::with_ordered_private_database(path, |database| {
+            Self::read_config(database, identity)?;
+            let now = crate::native_device::clock()?;
+            Self::handle_from(path, identity, request, run, now, || {
+                Self::read_config(database, identity)
+            })
+        })
+    }
+
+    fn handle_from(
+        path: &Path,
+        identity: [u8; 32],
+        request: &[u8],
+        run: &sdk::session_exchange::Run<'_>,
+        now: u64,
+        config: impl FnOnce() -> Result<Config>,
+    ) -> Result<(Vec<u8>, sdk::AnchorStore)> {
         run.check()?;
         if request.len() != 3674 {
             return Err("Witness request frame size differs".into());
         }
-        let config = self.config()?;
-        let mut store = self.original_store(&config)?;
+        let mut store = Self::open_original_store(path, identity, &config()?)?;
         run.check()?;
         let response = store.handle(request, now)?;
         run.check()?;
-        Ok(response)
+        Ok((response, store))
     }
 }
 fn save(database: &Database, config: &Config) -> Result<()> {

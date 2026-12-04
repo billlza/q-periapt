@@ -15,11 +15,15 @@ pub use io_observations::{research_io_counts, service_media_counts};
 pub use owned_commit::{OwnedDatabase, OwnedWriteError};
 #[cfg(target_os = "macos")]
 mod media;
+#[cfg(target_os = "macos")]
+mod ordered_close;
 
 #[cfg(target_os = "macos")]
 use media::FileSync;
 #[cfg(target_os = "macos")]
 pub use media::MediaVolume;
+#[cfg(target_os = "macos")]
+pub use ordered_close::with_ordered_private_database;
 
 mod publication;
 pub use maintenance::{
@@ -242,7 +246,21 @@ fn database_error(error: redb::DatabaseError) -> PrivateDatabaseError {
 }
 
 #[derive(Debug)]
-struct BoundedBackend(LockedFileBackend);
+struct BoundedBackend {
+    file: LockedFileBackend,
+    #[cfg(target_os = "macos")]
+    before_unlock: Option<ordered_close::BeforeUnlock>,
+}
+
+impl BoundedBackend {
+    fn new(file: LockedFileBackend) -> Self {
+        Self {
+            file,
+            #[cfg(target_os = "macos")]
+            before_unlock: None,
+        }
+    }
+}
 fn database_extent(offset: u64, length: u64) -> std::io::Result<()> {
     if offset
         .checked_add(length)
@@ -258,21 +276,21 @@ fn database_extent(offset: u64, length: u64) -> std::io::Result<()> {
 }
 impl redb::StorageBackend for BoundedBackend {
     fn len(&self) -> std::io::Result<u64> {
-        self.0.len()
+        self.file.len()
     }
     fn read(&self, offset: u64, out: &mut [u8]) -> std::io::Result<()> {
         database_extent(offset, out.len() as u64)?;
-        self.0.read(offset, out)
+        self.file.read(offset, out)
     }
     fn write(&self, offset: u64, data: &[u8]) -> std::io::Result<()> {
         database_extent(offset, data.len() as u64)?;
-        self.0.write(offset, data)
+        self.file.write(offset, data)
     }
     fn set_len(&self, len: u64) -> std::io::Result<()> {
         database_extent(0, len)?;
         #[cfg(target_os = "macos")]
-        media::commit::before_resize(self.0.media.2, &self.0.media.1, &self.0.media.0)?;
-        self.0.set_len(len)
+        media::commit::before_resize(self.file.media.2, &self.file.media.1, &self.file.media.0)?;
+        self.file.set_len(len)
     }
     fn sync_data(&self) -> std::io::Result<()> {
         #[cfg(all(
@@ -290,12 +308,12 @@ impl redb::StorageBackend for BoundedBackend {
         {
             #[cfg(qperiapt_performance_evidence)]
             let start = std::time::Instant::now();
-            media::commit::sync(self.0.media.2, &self.0.media.1, &self.0.media.0)?;
+            media::commit::sync(self.file.media.2, &self.file.media.1, &self.file.media.0)?;
             #[cfg(qperiapt_performance_evidence)]
             io_observations::synced(start.elapsed());
         }
         #[cfg(not(target_os = "macos"))]
-        self.0.sync_data()?;
+        self.file.sync_data()?;
         #[cfg(all(
             test,
             any(
@@ -314,10 +332,16 @@ impl redb::StorageBackend for BoundedBackend {
         start: Bound<u64>,
         end: Bound<u64>,
     ) -> Result<bool, redb::BackendError> {
-        self.0.try_lock_range(start, end)
+        self.file.try_lock_range(start, end)
     }
     fn close(&self) -> std::io::Result<()> {
-        self.0.close()
+        #[cfg(target_os = "macos")]
+        if let Some(order) = &self.before_unlock {
+            let preceding = order.wait();
+            let unlock = self.file.close();
+            return preceding.and(unlock);
+        }
+        self.file.close()
     }
 }
 
@@ -328,6 +352,14 @@ impl redb::StorageBackend for BoundedBackend {
 pub(crate) fn open_locked_database(
     file: File,
     mode: DatabaseOpenMode,
+) -> Result<redb::Database, PrivateDatabaseError> {
+    open_locked_database_with(file, mode, BoundedBackend::new)
+}
+
+fn open_locked_database_with(
+    file: File,
+    mode: DatabaseOpenMode,
+    configure: impl FnOnce(LockedFileBackend) -> BoundedBackend,
 ) -> Result<redb::Database, PrivateDatabaseError> {
     let probe = file.try_clone().map_err(PrivateDatabaseError::Io)?;
     let backend = LockedFileBackend::new(file).map_err(database_error)?;
@@ -353,7 +385,7 @@ pub(crate) fn open_locked_database(
     let mut builder = redb::Database::builder();
     builder.set_cache_size(2 * 1024 * 1024);
     builder
-        .create_with_backend(BoundedBackend(backend))
+        .create_with_backend(configure(backend))
         .map_err(database_error)
 }
 
@@ -777,7 +809,8 @@ mod redb_header_tests {
         }
         #[cfg(windows)]
         let backend = windows_stock_contention(directory.path(), backend)?;
-        let database = redb::Database::builder().create_with_backend(BoundedBackend(backend))?;
+        let database =
+            redb::Database::builder().create_with_backend(BoundedBackend::new(backend))?;
         let transaction = database.begin_write()?;
         drop(database);
         // A transaction can outlive Database; its backend must still own the lock.
