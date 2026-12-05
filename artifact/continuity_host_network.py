@@ -1,6 +1,6 @@
 """Installed local TCP interoperability; no TLS or cross-host release claim."""
 import sys
-from continuity_independent_python import PACKAGE, require
+from continuity_independent_python import PACKAGE, REFERENCE_CRYPTOGRAPHY_VERSION, require
 from continuity_host_native_exchange import LABELS as FILE_LABELS, REFUSALS as FILE_REFUSALS
 from evidence_io import parse_strict_json_bytes, read_regular_snapshot
 
@@ -60,7 +60,7 @@ def verify(observed,binaries,application):
     require(type(observed) is dict and observed.get('kind')=='qperiapt.native_reference_network'
             and observed.get('completed') is True,'network completion')
     count(observed.get('schema_version'),1,'network result schema')
-    require(observed.get('native_sha256')==binaries and observed.get('provider')=='50.0.0'
+    require(observed.get('native_sha256')==binaries and observed.get('provider')==REFERENCE_CRYPTOGRAPHY_VERSION
             and observed.get('implementation')==str(application/PACKAGE/'network.py')
             and observed.get('clock')=='actual OS time','network implementation differs')
     for key,expected in (('effects',3),('effect_commit_calls',3),('confirmed_epoch',2)):
