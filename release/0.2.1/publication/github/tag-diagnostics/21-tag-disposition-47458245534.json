@@ -1,0 +1,19 @@
+{
+  "attempt": 1,
+  "basis": "No Q-Periapt SDK was installed in any of these six research runs. The source explicitly excludes them from SDK acceptance. The qualified SDK archive separately passed both hosted Android page sizes, independent replay, and both physical-device consumer profiles.",
+  "finding": "Two of three runs of the isolated stock-emulator diagnostic recorded an abnormal Android system process. The same diagnostic completed three times on the other tag of this exact commit. All original outcomes and six artifact digests are retained.",
+  "head_sha": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+  "kind": "qperiapt.tag_workflow_disposition",
+  "outcome": "failure",
+  "record_paths": [
+    "tag-workflow-investigation-47458245534/ANDROID_PLATFORM_SCOPE.json"
+  ],
+  "record_sha256": "71e7ce491746307b5a816cc07b2f95671504aed310d8e18f4735a6c16dc198a9",
+  "recorded_at": "2026-12-05T01:37:02.096243+00:00",
+  "release_correctness_blocked": false,
+  "reviewed": true,
+  "reviewed_at": "2026-12-05T03:00:44.682604+00:00",
+  "run": 47458245534,
+  "tag": "abi2-platforms-v0.2.1",
+  "workflow": "Android platform reproduction"
+}

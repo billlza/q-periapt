@@ -1,0 +1,49 @@
+{
+  "attempt": 1,
+  "basis": "The separate 16 KiB execution at this exact tagged commit completed both SDK consumer profiles on the identical AAR. An independent Linux receiver replayed the original APKs with the recorded Build Tools. On the other release tag the one-job API 23 retry ran both consumer profiles, and two fresh hosted Linux jobs replayed the API 23 and API 35 exports. All 72 jobs succeeded on that attempt. The post-merge matrix passed and the same full AAR ran on the selected physical Android device.",
+  "finding": "The original 16 KiB job stopped during classpath resolution after fifteen documented HTTP 429 responses from Maven Central. The dependent hosted replay was skipped.",
+  "head_sha": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+  "jobs": [
+    {
+      "conclusion": "failure",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47458245396/job/145486000254",
+      "id": 145486000254,
+      "name": "bindings-android-runtime-16k"
+    },
+    {
+      "conclusion": "skipped",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47458245396/job/145498276785",
+      "id": 145498276785,
+      "name": "bindings-android-runtime-replay-${{ matrix.profile }}"
+    }
+  ],
+  "kind": "qperiapt.tag_workflow_disposition",
+  "outcome": "failure",
+  "record_paths": [
+    "tag-sdk-android-attempt-1/TAGGED_PROVIDER_AND_RUNTIME.json",
+    "tag-sdk-android-attempt-1/linux-replay/INDEPENDENT_TAGGED_ANDROID_REPLAY.json",
+    "tag-sdk-android-attempt-1/linux-replay/execution/REPORT-api23-4k.json",
+    "tag-sdk-android-attempt-1/linux-replay/execution/REPORT-api35-16k.json",
+    "tag-sdk-android-attempt-2/TAGGED_ANDROID_RETRY_AND_REPLAYS.json",
+    "tag-sdk-android-attempt-2/RETRY_OBSERVATION.json",
+    "tag-sdk-android-attempt-2/HOSTED_REPLAY_api23-4k.json",
+    "tag-sdk-android-attempt-2/HOSTED_REPLAY_api35-16k.json"
+  ],
+  "record_sha256": {
+    "HOSTED_REPLAY_api23-4k.json": "bfe5024c0430b5ade0794a2a6f2176d686e5f84befba77edda4aa72e88e52c8b",
+    "HOSTED_REPLAY_api35-16k.json": "3b2f67b161c0777d758f8873ebe3a88bc5d334413e35817bae1fa74ad3bda814",
+    "INDEPENDENT_TAGGED_ANDROID_REPLAY.json": "911952808269184c27e9010d780c16dd1104f64aa82f92d64e7b8dc1a50d3f12",
+    "REPORT-api23-4k.json": "776be9da0b31fa59c307c6c6caac0862925fb0bef8994725eed7afa633d84f22",
+    "REPORT-api35-16k.json": "7f3592022e84bed988dfc6d8c4e4f749eade3b0ad053a1d43fb877093a13cc9e",
+    "RETRY_OBSERVATION.json": "9abd07c21efbb0bfd6069249d362e995c3af4fd8ddb3936831d1a26d51665ac0",
+    "TAGGED_ANDROID_RETRY_AND_REPLAYS.json": "718262df0b3ebfbb6772c890a2e9edb1867a0d4661da3637f994644ad003194d",
+    "TAGGED_PROVIDER_AND_RUNTIME.json": "80bad48ef9aabfb6c5faba57e3e93e5fae3d252061b9ef7948e00645cfd3cbb7"
+  },
+  "release_correctness_blocked": false,
+  "reviewed": true,
+  "reviewed_at": "2026-12-05T21:12:31.452449+00:00",
+  "run": 47458245396,
+  "schema_version": 1,
+  "tag": "v0.2.1",
+  "workflow": "ci"
+}

@@ -1,0 +1,85 @@
+{
+  "android_build_tools": "36.0.0",
+  "android_tool_sha256": {
+    "aapt2": "1a6a396b9cd071f7040071fdd108718cb98c3c9f4960044f373b288993d19eb7",
+    "apksigner": "b47549e373b895ce6ca620d0c7887e674d9615ffa837a86ac601dcfd04adb0f0",
+    "dexdump": "0944161e1e453ac40a16362ab42f4b1ee5e60eccf503cd87f4a6040c78247d02",
+    "lib/apksigner.jar": "3716d9311e55d2b0918a2fd9d54ba9e406c5f6abeea700b287f11259bc163dec",
+    "zipalign": "c5f559e946de5a9e7d58792181db20383b228877812136bc469d97ae00a43b0a"
+  },
+  "commit": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+  "completed": true,
+  "device_reexecuted": false,
+  "fresh_public_source_checkout": true,
+  "identical_whole_aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+  "java": "openjdk version \"21.0.13.1\" 2026-11-17 LTS",
+  "kind": "qperiapt.independent_tagged_android_replay",
+  "linux_kernel": "6.8.0-147-generic",
+  "linux_machine": "aarch64",
+  "observed_at": "2026-12-05T02:28:56.125636+00:00",
+  "original_linux_tool_execution": "recorded x86_64 Android Build Tools via qemu-user in Ubuntu arm64",
+  "python": "3.14.7",
+  "rows": [
+    {
+      "export_sha256": "4f75c7e350260d4f2bb03764b5d039b46d8e59bf95bf0868a5ee488070d602a0",
+      "independent_report_sha256": "776be9da0b31fa59c307c6c6caac0862925fb0bef8994725eed7afa633d84f22",
+      "job": 145486000291,
+      "profiles": [
+        {
+          "apk_sha256": "1798fa425a8366a4e8d6c2a03fa9161f28f6448f5f70d7f9cfbfcb0ab61078e9",
+          "passed_tests": [
+            "sdkOwnersAndPurposeKeys",
+            "sdkExpertCancellationAndInputSnapshot",
+            "sdkSignedPolicyRevocationAndRecovery"
+          ],
+          "profile": "agp_sdk_full_release",
+          "proof_sha256": "23eff52dbd928939465650b2e227010aa8b5bd59a71f81a44d8c4a212e3af8a4",
+          "result_json_sha256": "14a9e61fca59f548694c3e21e3373db5accc4d9b6f86fe438bdbf2b878e71324"
+        },
+        {
+          "apk_sha256": "d7624729fc4aac0ca3b40206002a87a2a0b62acc8929cf830df69c3e145cb14c",
+          "passed_tests": [
+            "runtimeVersionOnly"
+          ],
+          "profile": "agp_sdk_minimal_release",
+          "proof_sha256": "dd2978e297b7cca05c21704cdb2ce3031723edc3bf6a3f24a9d9ce438e9acab2",
+          "result_json_sha256": "7c892ab8765df7296acf2198bf6ebf5985f48b8f42de2bfa11487014e59582e9"
+        }
+      ],
+      "run": 47458245396,
+      "runtime_profile": "api23-4k",
+      "tag": "v0.2.1"
+    },
+    {
+      "export_sha256": "449dd32e3cb6fc6a8e6e5616d2ec24316a2411bbed47c2c3f315d4b5aa324867",
+      "independent_report_sha256": "7f3592022e84bed988dfc6d8c4e4f749eade3b0ad053a1d43fb877093a13cc9e",
+      "job": 145494385346,
+      "profiles": [
+        {
+          "apk_sha256": "84d9ea427640472b17fbded1d44afaac9b2a6100ce802a4283c235ffeaa70aa3",
+          "passed_tests": [
+            "sdkOwnersAndPurposeKeys",
+            "sdkExpertCancellationAndInputSnapshot",
+            "sdkSignedPolicyRevocationAndRecovery"
+          ],
+          "profile": "agp_sdk_full_release",
+          "proof_sha256": "9aa2629c4bc93ae3f941d4d79b674e8b9715f0fcac8b9edeb8b97b818ca95817",
+          "result_json_sha256": "7ec8138d1a9f903d863a96d4927ea4c3dfee72d61da26ff857f3fa1edb66f177"
+        },
+        {
+          "apk_sha256": "4b8a31cf3b715d219ef83c2209f241efb86aed3fbb694207b3d81c08afca872a",
+          "passed_tests": [
+            "runtimeVersionOnly"
+          ],
+          "profile": "agp_sdk_minimal_release",
+          "proof_sha256": "7e92bda0179c92323fa7a908104b336a642f1d589f2670373014d86338ef1aaf",
+          "result_json_sha256": "4ee9bbd7d1b4cd928e601fd7e93495e138f87925decb51118fdce758ab789d14"
+        }
+      ],
+      "run": 47458245575,
+      "runtime_profile": "api35-16k",
+      "tag": "abi2-platforms-v0.2.1"
+    }
+  ],
+  "tree": "0f3fd7cd8b976b6d23f9f082c13e1cb4740e7eaa"
+}

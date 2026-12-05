@@ -1,0 +1,876 @@
+{
+  "admission_sha256": "50bc87cd9b5e956de2a5a443ece8373e74e08005230cdbbefc277e0a2cfc2e2c",
+  "cli_sha256": "5f8d7527e2bdf584249b030cdd1550c91d75e8afb40aa3c11573d416817a1260",
+  "completed": true,
+  "kind": "qperiapt.sdk_github_publication_verification",
+  "plan_sha256": "62fa3d325ba9c597a8c55453ea5cd5f092b43c97e225363c4acfcd703eb2aef8",
+  "releases": [
+    {
+      "assets": [
+        {
+          "bytes": 3505,
+          "file": "apple--APPLE_DISTRIBUTION.json",
+          "name": "APPLE_DISTRIBUTION.json",
+          "sha256": "72f8fd0a66172fe37a78d87b820965726ea80a2098ead20ae551756c6bf40e01"
+        },
+        {
+          "bytes": 14358567,
+          "file": "apple--CQPeriapt.xcframework.zip",
+          "name": "CQPeriapt.xcframework.zip",
+          "sha256": "c593e19a7e406def1ddc8d2640cd74b5befd56db32e210414d6ca479364b8fb7"
+        },
+        {
+          "bytes": 76635,
+          "file": "apple--MANIFEST.json",
+          "name": "MANIFEST.json",
+          "sha256": "dbb4e3f64446d1066c0707021cdb518a4d5398893845690bf4ad28ce99016c5e"
+        },
+        {
+          "bytes": 15946931,
+          "file": "apple--QPeriapt-Swift-SDK-0.2.1.zip",
+          "name": "QPeriapt-Swift-SDK-0.2.1.zip",
+          "sha256": "b8c17cf65207eaa84fad3ca55b03ff79fb302559b965bef99b0a6e864f42ee5c"
+        },
+        {
+          "bytes": 357,
+          "file": "apple--SHA256SUMS",
+          "name": "SHA256SUMS",
+          "sha256": "bda915ef58257b8f9276eb6e786ab1e67d0aeaf181e331597ce8b89c726e6213"
+        }
+      ],
+      "attestation": {
+        "certificate_san": "https://dotcom.releases.github.com",
+        "predicate_type": "https://in-toto.io/attestation/release/v0.2",
+        "subjects": [
+          {
+            "digest": {
+              "sha1": "7d4802ba1931fd4c2515d4cb40e9a5bcc839d889"
+            },
+            "uri": "pkg:github/billlza/q-periapt@v0.2.1"
+          },
+          {
+            "digest": {
+              "sha256": "72f8fd0a66172fe37a78d87b820965726ea80a2098ead20ae551756c6bf40e01"
+            },
+            "name": "APPLE_DISTRIBUTION.json"
+          },
+          {
+            "digest": {
+              "sha256": "c593e19a7e406def1ddc8d2640cd74b5befd56db32e210414d6ca479364b8fb7"
+            },
+            "name": "CQPeriapt.xcframework.zip"
+          },
+          {
+            "digest": {
+              "sha256": "dbb4e3f64446d1066c0707021cdb518a4d5398893845690bf4ad28ce99016c5e"
+            },
+            "name": "MANIFEST.json"
+          },
+          {
+            "digest": {
+              "sha256": "b8c17cf65207eaa84fad3ca55b03ff79fb302559b965bef99b0a6e864f42ee5c"
+            },
+            "name": "QPeriapt-Swift-SDK-0.2.1.zip"
+          },
+          {
+            "digest": {
+              "sha256": "bda915ef58257b8f9276eb6e786ab1e67d0aeaf181e331597ce8b89c726e6213"
+            },
+            "name": "SHA256SUMS"
+          }
+        ],
+        "verification_record_sha256": "fb9c0c2a9592ab458f924949a546aa7f85c6317f98fa3bff3ce0ed51ad81f4da",
+        "verified": true,
+        "verified_at": "2026-12-05T03:28:39Z"
+      },
+      "published_at": "2026-12-05T03:28:38Z",
+      "raw_verification": {
+        "bytes": 5143,
+        "path": "apple--release-verification.json",
+        "sha256": "d13f7757595b4eaf92f6737cc68bb7233418756994d10ac4f6f0d38abf190504"
+      },
+      "release_id": 469903449,
+      "tag": "v0.2.1"
+    },
+    {
+      "assets": [
+        {
+          "bytes": 10510465,
+          "file": "platform--CONTINUITY_ANDROID_BUILD_EVIDENCE.zip",
+          "name": "CONTINUITY_ANDROID_BUILD_EVIDENCE.zip",
+          "sha256": "aa9550d9ab5fe866f88834b428e5829f3c95f9997515a392968cba82cb736e88"
+        },
+        {
+          "bytes": 81371483,
+          "file": "platform--CONTINUITY_ANDROID_DEBUG_LIFECYCLE_EVIDENCE.zip",
+          "name": "CONTINUITY_ANDROID_DEBUG_LIFECYCLE_EVIDENCE.zip",
+          "sha256": "25323461578a250069fe1767e16141f0d38c63459320f47523fb4b6e98d18331"
+        },
+        {
+          "bytes": 81505634,
+          "file": "platform--CONTINUITY_ANDROID_RELEASE_LIFECYCLE_EVIDENCE.zip",
+          "name": "CONTINUITY_ANDROID_RELEASE_LIFECYCLE_EVIDENCE.zip",
+          "sha256": "5acdeacc53d2f6f1ed463b15fd30d7697baaf8f7f7d2ce0e76b4bace712bdfe7"
+        },
+        {
+          "bytes": 75141,
+          "file": "platform--CONTINUITY_FOREIGN_READBACK.zip",
+          "name": "CONTINUITY_FOREIGN_READBACK.zip",
+          "sha256": "fcb3a6f2b9af9e1f3a0218ec0c5e12ed1903ebbcfd3d86700f2528e540483eb9"
+        },
+        {
+          "bytes": 134631879,
+          "file": "platform--CONTINUITY_KOTLIN_DEBUG_LIFECYCLE_EVIDENCE.zip",
+          "name": "CONTINUITY_KOTLIN_DEBUG_LIFECYCLE_EVIDENCE.zip",
+          "sha256": "dea82e6645980c9e46e912963d23ae295ca4eb62cc383e0b2e04a6a64a5d00d3"
+        },
+        {
+          "bytes": 133550861,
+          "file": "platform--CONTINUITY_KOTLIN_RELEASE_LIFECYCLE_EVIDENCE.zip",
+          "name": "CONTINUITY_KOTLIN_RELEASE_LIFECYCLE_EVIDENCE.zip",
+          "sha256": "2d5b69305ca77802ca9e1be35b43362b5a30137139de8248ff43e2ed45143a7b"
+        },
+        {
+          "bytes": 96809435,
+          "file": "platform--CONTINUITY_LINUX_LIFECYCLE_EVIDENCE.zip",
+          "name": "CONTINUITY_LINUX_LIFECYCLE_EVIDENCE.zip",
+          "sha256": "572f1762d3fb9f392d8cac65101bf89d2edb5a0f40522e2c747070fd95a9118f"
+        },
+        {
+          "bytes": 152124775,
+          "file": "platform--CONTINUITY_SWIFT_DEBUG_LIFECYCLE_EVIDENCE.zip",
+          "name": "CONTINUITY_SWIFT_DEBUG_LIFECYCLE_EVIDENCE.zip",
+          "sha256": "74890faa21d1faa7951fe777e876c1ddc924f3b4e6c84e8342f7108f4370b34c"
+        },
+        {
+          "bytes": 151177620,
+          "file": "platform--CONTINUITY_SWIFT_RELEASE_LIFECYCLE_EVIDENCE.zip",
+          "name": "CONTINUITY_SWIFT_RELEASE_LIFECYCLE_EVIDENCE.zip",
+          "sha256": "d1ece35614592e1bfa13f18eaf26e7c0b1c6cf060fe6565358797a64496b604e"
+        },
+        {
+          "bytes": 1135512,
+          "file": "platform--INDEPENDENT_CAPTURE_NOTICES.zip",
+          "name": "INDEPENDENT_CAPTURE_NOTICES.zip",
+          "sha256": "e9f9b1209786daed03e008c077980b47a193027c50650df8ade5a6534707279f"
+        },
+        {
+          "bytes": 2379,
+          "file": "platform--INDEPENDENT_linux_installed_INDEX.json",
+          "name": "INDEPENDENT_linux_installed_INDEX.json",
+          "sha256": "6026476fa1401f7a7dac6b4d4a1fbcd3c7fe5acc43301d50482cc8cce62cd150"
+        },
+        {
+          "bytes": 191532973,
+          "file": "platform--INDEPENDENT_linux_installed_part01.zip",
+          "name": "INDEPENDENT_linux_installed_part01.zip",
+          "sha256": "b06f5360a2e6ff1d97751ba66541ebca69cd2f815c689a958ca5833545173327"
+        },
+        {
+          "bytes": 109744700,
+          "file": "platform--INDEPENDENT_linux_installed_part02.zip",
+          "name": "INDEPENDENT_linux_installed_part02.zip",
+          "sha256": "526b8f70b79708dec9304913f05bd6e4f8f11b07beee7eab33a038ced084c08f"
+        },
+        {
+          "bytes": 2358,
+          "file": "platform--INDEPENDENT_linux_source_INDEX.json",
+          "name": "INDEPENDENT_linux_source_INDEX.json",
+          "sha256": "33f1208331a73747be2180fd25e54dc1ca2e14ab170016553bc82d1ce6f1cecd"
+        },
+        {
+          "bytes": 190592263,
+          "file": "platform--INDEPENDENT_linux_source_part01.zip",
+          "name": "INDEPENDENT_linux_source_part01.zip",
+          "sha256": "6147a64cd0d6f86733a044c2859896ed40c306fa0316c8613b4ac9f104e4f448"
+        },
+        {
+          "bytes": 162724909,
+          "file": "platform--INDEPENDENT_linux_source_part02.zip",
+          "name": "INDEPENDENT_linux_source_part02.zip",
+          "sha256": "340765ddf4fc633e46a99e315041a109805ae21683d198c3a60b52fc5f247869"
+        },
+        {
+          "bytes": 2375,
+          "file": "platform--INDEPENDENT_macos_installed_INDEX.json",
+          "name": "INDEPENDENT_macos_installed_INDEX.json",
+          "sha256": "3cc47c61a66868e87bf8cff754a94c89ba0045367db4408e137bcd63e44f6711"
+        },
+        {
+          "bytes": 191496699,
+          "file": "platform--INDEPENDENT_macos_installed_part01.zip",
+          "name": "INDEPENDENT_macos_installed_part01.zip",
+          "sha256": "896f2578068d6cad0cc81805b69a3836587dadb492d98ef5dfa439d4cacc0bca"
+        },
+        {
+          "bytes": 109234845,
+          "file": "platform--INDEPENDENT_macos_installed_part02.zip",
+          "name": "INDEPENDENT_macos_installed_part02.zip",
+          "sha256": "5b02ea2680d4563d8ceb99724555b4f3d05fb8d447038f895309f9ed1d091327"
+        },
+        {
+          "bytes": 2354,
+          "file": "platform--INDEPENDENT_macos_source_INDEX.json",
+          "name": "INDEPENDENT_macos_source_INDEX.json",
+          "sha256": "865fe4d2d5e82d38c097265c527e8f22adea56d11a109955fe2122deedd89874"
+        },
+        {
+          "bytes": 190642966,
+          "file": "platform--INDEPENDENT_macos_source_part01.zip",
+          "name": "INDEPENDENT_macos_source_part01.zip",
+          "sha256": "490f18fc7d3a5b90b6c5e6b1b90b2531dc509b549880a5980d0aff1cddaf360a"
+        },
+        {
+          "bytes": 161922667,
+          "file": "platform--INDEPENDENT_macos_source_part02.zip",
+          "name": "INDEPENDENT_macos_source_part02.zip",
+          "sha256": "e9f42aa5440ffbec7e674110e3599bc61fff9937eb45357b46a8702411ccf999"
+        },
+        {
+          "bytes": 20389353,
+          "file": "platform--QPeriaptContinuity-Apple-0.2.1-r1.zip",
+          "name": "QPeriaptContinuity-Apple-0.2.1-r1.zip",
+          "sha256": "98f94eed274eadd1a92f5259c26f97dee1bd6ed2e4c662dc213e6d4b34891ca2"
+        },
+        {
+          "bytes": 18934598,
+          "file": "platform--RELEASE_EVIDENCE.zip",
+          "name": "RELEASE_EVIDENCE.zip",
+          "sha256": "0816150f72774aeab226811aed1bd82918e5e74b12db62c6353a0f37aa7729a4"
+        },
+        {
+          "bytes": 6559,
+          "file": "platform--SHA256SUMS",
+          "name": "SHA256SUMS",
+          "sha256": "dbf093f99dad4d88872bcc03196532ef57345d37dfeb31b87f5005a1c14843c7"
+        },
+        {
+          "bytes": 89262426,
+          "file": "platform--WINDOWS_LIFECYCLE_EVIDENCE.zip",
+          "name": "WINDOWS_LIFECYCLE_EVIDENCE.zip",
+          "sha256": "a2384decd5a5b2f96faf203000dafada353766d79462160cf5b519afcfc717fd"
+        },
+        {
+          "bytes": 52711024,
+          "file": "platform--abi2-android-sdk-021-export-api23-4k-x86_64.zip",
+          "name": "abi2-android-sdk-021-export-api23-4k-x86_64.zip",
+          "sha256": "db7f54cde6f460964c6bd91a906cab55509ffdcd58c41ee63742b9508368da53"
+        },
+        {
+          "bytes": 52710996,
+          "file": "platform--abi2-android-sdk-021-export-api35-16k-x86_64.zip",
+          "name": "abi2-android-sdk-021-export-api35-16k-x86_64.zip",
+          "sha256": "cbe89d5f8ff1f6490c2886635931077a1d3392f52ae4a19d472b4b6387d1aefa"
+        },
+        {
+          "bytes": 72650629,
+          "file": "platform--abi2-android-sdk-021-runtime-api23-4k-x86_64.zip",
+          "name": "abi2-android-sdk-021-runtime-api23-4k-x86_64.zip",
+          "sha256": "792f4faa66ceffa883cf514612f90edcf617085d2917631ba4424a6eabcdae82"
+        },
+        {
+          "bytes": 73950060,
+          "file": "platform--abi2-android-sdk-021-runtime-api35-16k-x86_64.zip",
+          "name": "abi2-android-sdk-021-runtime-api35-16k-x86_64.zip",
+          "sha256": "38e543fa7c00e402d46ef2073c7c164885cd9feb33768a2ebf7c01f58675fd35"
+        },
+        {
+          "bytes": 16279423,
+          "file": "platform--q-periapt-android-0.2.1.aar",
+          "name": "q-periapt-android-0.2.1.aar",
+          "sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72"
+        },
+        {
+          "bytes": 6485991,
+          "file": "platform--q-periapt-android-sdk-0.2.1.tar.gz",
+          "name": "q-periapt-android-sdk-0.2.1.tar.gz",
+          "sha256": "ad87e050da5c47774f24b9d4cc21ce3710de281096a5a8a28750008d9e071c49"
+        },
+        {
+          "bytes": 4946122,
+          "file": "platform--q-periapt-backends-0.2.1.crate",
+          "name": "q-periapt-backends-0.2.1.crate",
+          "sha256": "a068798e924615617c97621857fcdfe1f59fca2f12310cac489040f72fa5840e"
+        },
+        {
+          "bytes": 6460733,
+          "file": "platform--q-periapt-c-abi2-0.2.1-aarch64-apple-darwin.tar.gz",
+          "name": "q-periapt-c-abi2-0.2.1-aarch64-apple-darwin.tar.gz",
+          "sha256": "cf74738a7029787f3c84ad0dc610f43eea0d5f17d358a110e681c680aa764b68"
+        },
+        {
+          "bytes": 6807473,
+          "file": "platform--q-periapt-c-abi2-0.2.1-aarch64-unknown-linux-gnu.tar.gz",
+          "name": "q-periapt-c-abi2-0.2.1-aarch64-unknown-linux-gnu.tar.gz",
+          "sha256": "1d5b360e45fbcbe7b4bc81ee068cba29824229fa01e27b363ae3266f22368ef5"
+        },
+        {
+          "bytes": 6689825,
+          "file": "platform--q-periapt-c-abi2-0.2.1-x86_64-pc-windows-msvc.zip",
+          "name": "q-periapt-c-abi2-0.2.1-x86_64-pc-windows-msvc.zip",
+          "sha256": "b97a2f8fe598602f0fb352b94cd81679e1a1074e4c45b1d8e72e040b0fa79acb"
+        },
+        {
+          "bytes": 7099732,
+          "file": "platform--q-periapt-c-abi2-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+          "name": "q-periapt-c-abi2-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "8630b77b3c0677fd7705f6ccf739b10f2ee04ad167cb997e00a1bf190275968f"
+        },
+        {
+          "bytes": 65056,
+          "file": "platform--q-periapt-cli-0.2.1.crate",
+          "name": "q-periapt-cli-0.2.1.crate",
+          "sha256": "ff720f4eaa80e6c0503608a04d0a3b544e1fc6cf127b177c7883568b31da40fb"
+        },
+        {
+          "bytes": 1957888,
+          "file": "platform--q-periapt-continuity-0.2.1.crate",
+          "name": "q-periapt-continuity-0.2.1.crate",
+          "sha256": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb"
+        },
+        {
+          "bytes": 4129119,
+          "file": "platform--q-periapt-continuity-android-0.2.1-maven.zip",
+          "name": "q-periapt-continuity-android-0.2.1-maven.zip",
+          "sha256": "df06689cb58fe0817af43e9eac127ec0e453d2be7ce017d162fcbb13b4df1dcd"
+        },
+        {
+          "bytes": 10843528,
+          "file": "platform--q-periapt-continuity-android-0.2.1.aar",
+          "name": "q-periapt-continuity-android-0.2.1.aar",
+          "sha256": "9d6b69562dbabf436e5d89cebb365e1d0a7af0e4c71d61d5dc97e2f27297c42c"
+        },
+        {
+          "bytes": 19542888,
+          "file": "platform--q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-debug.zip",
+          "name": "q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-debug.zip",
+          "sha256": "823a3869cbc0e766f164744f930df664039a9c1798c2e88b620252a9be155c8f"
+        },
+        {
+          "bytes": 12631856,
+          "file": "platform--q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-release.zip",
+          "name": "q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-release.zip",
+          "sha256": "a9f47b3aeccccc39ba917b7bd5477ed558e8c801a80d9ba30eb28a0636a82383"
+        },
+        {
+          "bytes": 4968732,
+          "file": "platform--q-periapt-continuity-native-0.2.1-x86_64-unknown-linux-gnu.zip",
+          "name": "q-periapt-continuity-native-0.2.1-x86_64-unknown-linux-gnu.zip",
+          "sha256": "8dab83acc4315350ec6f8c6a7ec3795cbfd8f3a22d1f944f99fae03e45790422"
+        },
+        {
+          "bytes": 7004365,
+          "file": "platform--q-periapt-continuity-services-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+          "name": "q-periapt-continuity-services-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "be63a5500b7eafe9c814cacacd17625321d306ee7280a255091671bc8da03c72"
+        },
+        {
+          "bytes": 19350529,
+          "file": "platform--q-periapt-continuity-swift-0.2.1-debug.zip",
+          "name": "q-periapt-continuity-swift-0.2.1-debug.zip",
+          "sha256": "08a13388c042634b9f736b41d2450b33ff33d0afe36e6a5e570dd2c7f066012a"
+        },
+        {
+          "bytes": 12439497,
+          "file": "platform--q-periapt-continuity-swift-0.2.1-release.zip",
+          "name": "q-periapt-continuity-swift-0.2.1-release.zip",
+          "sha256": "95aa38723a7ed36bbc6d0a0317c2af52a5399c4b04c8b838a538a689a2b1fe69"
+        },
+        {
+          "bytes": 19872,
+          "file": "platform--q-periapt-core-0.2.1.crate",
+          "name": "q-periapt-core-0.2.1.crate",
+          "sha256": "7c80b899906494f8759b1cec6d82c53e4b1745b0ce1464a99ec5354a7daffefa"
+        },
+        {
+          "bytes": 99386,
+          "file": "platform--q-periapt-ffi-0.2.1.crate",
+          "name": "q-periapt-ffi-0.2.1.crate",
+          "sha256": "0ceb11592dfa6023f0c2041fa09eaacc07d090fc74484c9a51735d06ed436dbb"
+        },
+        {
+          "bytes": 110690,
+          "file": "platform--q-periapt-host-store-0.2.1.crate",
+          "name": "q-periapt-host-store-0.2.1.crate",
+          "sha256": "eca8a628299b8d3fed2267c515360b967ec72414406902d1bcc21f43020a76a5"
+        },
+        {
+          "bytes": 7182306,
+          "file": "platform--q-periapt-jvm-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+          "name": "q-periapt-jvm-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "25ede74f53d5ca489c106fb2b5810d7d97233a606ccb2fe9b02bbb46fba6b423"
+        },
+        {
+          "bytes": 13010,
+          "file": "platform--q-periapt-kem-0.2.1.crate",
+          "name": "q-periapt-kem-0.2.1.crate",
+          "sha256": "2e34653b2828e2a5a6382fa655032b6623701b1c7d9032305310be1b2829701e"
+        },
+        {
+          "bytes": 238492,
+          "file": "platform--q-periapt-mlkem-native-sys-0.2.1.crate",
+          "name": "q-periapt-mlkem-native-sys-0.2.1.crate",
+          "sha256": "b6453326a46de9f070b7b806545a768907230465b9482708b509040d76cd949d"
+        },
+        {
+          "bytes": 22900,
+          "file": "platform--q-periapt-policy-0.2.1.crate",
+          "name": "q-periapt-policy-0.2.1.crate",
+          "sha256": "16c729b10ba4ec375b2fde36503da9cef9abc59e05cc7f8aa88ecac5a2ec19f2"
+        },
+        {
+          "bytes": 1410769,
+          "file": "platform--q-periapt-policy-maintenance-0.2.1-aarch64-apple-darwin.tar.gz",
+          "name": "q-periapt-policy-maintenance-0.2.1-aarch64-apple-darwin.tar.gz",
+          "sha256": "0a48ede6cf3d23bafd3c4509b5562a6b003d15b64e89d2d295666664d6c069c1"
+        },
+        {
+          "bytes": 1397506,
+          "file": "platform--q-periapt-policy-maintenance-0.2.1-aarch64-unknown-linux-gnu.tar.gz",
+          "name": "q-periapt-policy-maintenance-0.2.1-aarch64-unknown-linux-gnu.tar.gz",
+          "sha256": "dad50ea64012dcb0ca19646321d87aa1ff9127b795b1917ee095622d5a89924a"
+        },
+        {
+          "bytes": 1469898,
+          "file": "platform--q-periapt-policy-maintenance-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+          "name": "q-periapt-policy-maintenance-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "6afc1149593cad5bc83d37fb50c557a48ce6046b215d1f6526297aaa32c65a44"
+        },
+        {
+          "bytes": 52942,
+          "file": "platform--q-periapt-rustls-0.2.1.crate",
+          "name": "q-periapt-rustls-0.2.1.crate",
+          "sha256": "63f69e17eb533388583d5a56d942edbc1b4e600eaea0bdbd9183fea857ef8e5b"
+        },
+        {
+          "bytes": 34916,
+          "file": "platform--q-periapt-sdk-0.2.1.crate",
+          "name": "q-periapt-sdk-0.2.1.crate",
+          "sha256": "ce121fb4292382db8dec90716ddd859314d18830f356193c21471d82f046696d"
+        },
+        {
+          "bytes": 2127196,
+          "file": "platform--q-periapt-sdk-wasm-0.2.1.tgz",
+          "name": "q-periapt-sdk-wasm-0.2.1.tgz",
+          "sha256": "1fee9f0b673c86d135afbd031c1f843318be421214ec7225db08b2f5ed84745f"
+        },
+        {
+          "bytes": 7910,
+          "file": "platform--q-periapt-sig-0.2.1.crate",
+          "name": "q-periapt-sig-0.2.1.crate",
+          "sha256": "9a8b831a52587b84c5c306a5da20b24780074d731ec91f3ac5d8ac6c0fea6763"
+        },
+        {
+          "bytes": 23431,
+          "file": "platform--q-periapt-wasm-0.2.1.crate",
+          "name": "q-periapt-wasm-0.2.1.crate",
+          "sha256": "ee1519fe44cb4ac31c7ca749379fb8a88f53215ab19a79643356b3e532fdbfff"
+        }
+      ],
+      "attestation": {
+        "certificate_san": "https://dotcom.releases.github.com",
+        "predicate_type": "https://in-toto.io/attestation/release/v0.2",
+        "subjects": [
+          {
+            "digest": {
+              "sha1": "3ec104d1327874425c6e449cd3bca8a8982adc46"
+            },
+            "uri": "pkg:github/billlza/q-periapt@abi2-platforms-v0.2.1"
+          },
+          {
+            "digest": {
+              "sha256": "aa9550d9ab5fe866f88834b428e5829f3c95f9997515a392968cba82cb736e88"
+            },
+            "name": "CONTINUITY_ANDROID_BUILD_EVIDENCE.zip"
+          },
+          {
+            "digest": {
+              "sha256": "25323461578a250069fe1767e16141f0d38c63459320f47523fb4b6e98d18331"
+            },
+            "name": "CONTINUITY_ANDROID_DEBUG_LIFECYCLE_EVIDENCE.zip"
+          },
+          {
+            "digest": {
+              "sha256": "5acdeacc53d2f6f1ed463b15fd30d7697baaf8f7f7d2ce0e76b4bace712bdfe7"
+            },
+            "name": "CONTINUITY_ANDROID_RELEASE_LIFECYCLE_EVIDENCE.zip"
+          },
+          {
+            "digest": {
+              "sha256": "fcb3a6f2b9af9e1f3a0218ec0c5e12ed1903ebbcfd3d86700f2528e540483eb9"
+            },
+            "name": "CONTINUITY_FOREIGN_READBACK.zip"
+          },
+          {
+            "digest": {
+              "sha256": "dea82e6645980c9e46e912963d23ae295ca4eb62cc383e0b2e04a6a64a5d00d3"
+            },
+            "name": "CONTINUITY_KOTLIN_DEBUG_LIFECYCLE_EVIDENCE.zip"
+          },
+          {
+            "digest": {
+              "sha256": "2d5b69305ca77802ca9e1be35b43362b5a30137139de8248ff43e2ed45143a7b"
+            },
+            "name": "CONTINUITY_KOTLIN_RELEASE_LIFECYCLE_EVIDENCE.zip"
+          },
+          {
+            "digest": {
+              "sha256": "572f1762d3fb9f392d8cac65101bf89d2edb5a0f40522e2c747070fd95a9118f"
+            },
+            "name": "CONTINUITY_LINUX_LIFECYCLE_EVIDENCE.zip"
+          },
+          {
+            "digest": {
+              "sha256": "74890faa21d1faa7951fe777e876c1ddc924f3b4e6c84e8342f7108f4370b34c"
+            },
+            "name": "CONTINUITY_SWIFT_DEBUG_LIFECYCLE_EVIDENCE.zip"
+          },
+          {
+            "digest": {
+              "sha256": "d1ece35614592e1bfa13f18eaf26e7c0b1c6cf060fe6565358797a64496b604e"
+            },
+            "name": "CONTINUITY_SWIFT_RELEASE_LIFECYCLE_EVIDENCE.zip"
+          },
+          {
+            "digest": {
+              "sha256": "e9f9b1209786daed03e008c077980b47a193027c50650df8ade5a6534707279f"
+            },
+            "name": "INDEPENDENT_CAPTURE_NOTICES.zip"
+          },
+          {
+            "digest": {
+              "sha256": "6026476fa1401f7a7dac6b4d4a1fbcd3c7fe5acc43301d50482cc8cce62cd150"
+            },
+            "name": "INDEPENDENT_linux_installed_INDEX.json"
+          },
+          {
+            "digest": {
+              "sha256": "b06f5360a2e6ff1d97751ba66541ebca69cd2f815c689a958ca5833545173327"
+            },
+            "name": "INDEPENDENT_linux_installed_part01.zip"
+          },
+          {
+            "digest": {
+              "sha256": "526b8f70b79708dec9304913f05bd6e4f8f11b07beee7eab33a038ced084c08f"
+            },
+            "name": "INDEPENDENT_linux_installed_part02.zip"
+          },
+          {
+            "digest": {
+              "sha256": "33f1208331a73747be2180fd25e54dc1ca2e14ab170016553bc82d1ce6f1cecd"
+            },
+            "name": "INDEPENDENT_linux_source_INDEX.json"
+          },
+          {
+            "digest": {
+              "sha256": "6147a64cd0d6f86733a044c2859896ed40c306fa0316c8613b4ac9f104e4f448"
+            },
+            "name": "INDEPENDENT_linux_source_part01.zip"
+          },
+          {
+            "digest": {
+              "sha256": "340765ddf4fc633e46a99e315041a109805ae21683d198c3a60b52fc5f247869"
+            },
+            "name": "INDEPENDENT_linux_source_part02.zip"
+          },
+          {
+            "digest": {
+              "sha256": "3cc47c61a66868e87bf8cff754a94c89ba0045367db4408e137bcd63e44f6711"
+            },
+            "name": "INDEPENDENT_macos_installed_INDEX.json"
+          },
+          {
+            "digest": {
+              "sha256": "896f2578068d6cad0cc81805b69a3836587dadb492d98ef5dfa439d4cacc0bca"
+            },
+            "name": "INDEPENDENT_macos_installed_part01.zip"
+          },
+          {
+            "digest": {
+              "sha256": "5b02ea2680d4563d8ceb99724555b4f3d05fb8d447038f895309f9ed1d091327"
+            },
+            "name": "INDEPENDENT_macos_installed_part02.zip"
+          },
+          {
+            "digest": {
+              "sha256": "865fe4d2d5e82d38c097265c527e8f22adea56d11a109955fe2122deedd89874"
+            },
+            "name": "INDEPENDENT_macos_source_INDEX.json"
+          },
+          {
+            "digest": {
+              "sha256": "490f18fc7d3a5b90b6c5e6b1b90b2531dc509b549880a5980d0aff1cddaf360a"
+            },
+            "name": "INDEPENDENT_macos_source_part01.zip"
+          },
+          {
+            "digest": {
+              "sha256": "e9f42aa5440ffbec7e674110e3599bc61fff9937eb45357b46a8702411ccf999"
+            },
+            "name": "INDEPENDENT_macos_source_part02.zip"
+          },
+          {
+            "digest": {
+              "sha256": "98f94eed274eadd1a92f5259c26f97dee1bd6ed2e4c662dc213e6d4b34891ca2"
+            },
+            "name": "QPeriaptContinuity-Apple-0.2.1-r1.zip"
+          },
+          {
+            "digest": {
+              "sha256": "0816150f72774aeab226811aed1bd82918e5e74b12db62c6353a0f37aa7729a4"
+            },
+            "name": "RELEASE_EVIDENCE.zip"
+          },
+          {
+            "digest": {
+              "sha256": "dbf093f99dad4d88872bcc03196532ef57345d37dfeb31b87f5005a1c14843c7"
+            },
+            "name": "SHA256SUMS"
+          },
+          {
+            "digest": {
+              "sha256": "a2384decd5a5b2f96faf203000dafada353766d79462160cf5b519afcfc717fd"
+            },
+            "name": "WINDOWS_LIFECYCLE_EVIDENCE.zip"
+          },
+          {
+            "digest": {
+              "sha256": "db7f54cde6f460964c6bd91a906cab55509ffdcd58c41ee63742b9508368da53"
+            },
+            "name": "abi2-android-sdk-021-export-api23-4k-x86_64.zip"
+          },
+          {
+            "digest": {
+              "sha256": "cbe89d5f8ff1f6490c2886635931077a1d3392f52ae4a19d472b4b6387d1aefa"
+            },
+            "name": "abi2-android-sdk-021-export-api35-16k-x86_64.zip"
+          },
+          {
+            "digest": {
+              "sha256": "792f4faa66ceffa883cf514612f90edcf617085d2917631ba4424a6eabcdae82"
+            },
+            "name": "abi2-android-sdk-021-runtime-api23-4k-x86_64.zip"
+          },
+          {
+            "digest": {
+              "sha256": "38e543fa7c00e402d46ef2073c7c164885cd9feb33768a2ebf7c01f58675fd35"
+            },
+            "name": "abi2-android-sdk-021-runtime-api35-16k-x86_64.zip"
+          },
+          {
+            "digest": {
+              "sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72"
+            },
+            "name": "q-periapt-android-0.2.1.aar"
+          },
+          {
+            "digest": {
+              "sha256": "ad87e050da5c47774f24b9d4cc21ce3710de281096a5a8a28750008d9e071c49"
+            },
+            "name": "q-periapt-android-sdk-0.2.1.tar.gz"
+          },
+          {
+            "digest": {
+              "sha256": "a068798e924615617c97621857fcdfe1f59fca2f12310cac489040f72fa5840e"
+            },
+            "name": "q-periapt-backends-0.2.1.crate"
+          },
+          {
+            "digest": {
+              "sha256": "cf74738a7029787f3c84ad0dc610f43eea0d5f17d358a110e681c680aa764b68"
+            },
+            "name": "q-periapt-c-abi2-0.2.1-aarch64-apple-darwin.tar.gz"
+          },
+          {
+            "digest": {
+              "sha256": "1d5b360e45fbcbe7b4bc81ee068cba29824229fa01e27b363ae3266f22368ef5"
+            },
+            "name": "q-periapt-c-abi2-0.2.1-aarch64-unknown-linux-gnu.tar.gz"
+          },
+          {
+            "digest": {
+              "sha256": "b97a2f8fe598602f0fb352b94cd81679e1a1074e4c45b1d8e72e040b0fa79acb"
+            },
+            "name": "q-periapt-c-abi2-0.2.1-x86_64-pc-windows-msvc.zip"
+          },
+          {
+            "digest": {
+              "sha256": "8630b77b3c0677fd7705f6ccf739b10f2ee04ad167cb997e00a1bf190275968f"
+            },
+            "name": "q-periapt-c-abi2-0.2.1-x86_64-unknown-linux-gnu.tar.gz"
+          },
+          {
+            "digest": {
+              "sha256": "ff720f4eaa80e6c0503608a04d0a3b544e1fc6cf127b177c7883568b31da40fb"
+            },
+            "name": "q-periapt-cli-0.2.1.crate"
+          },
+          {
+            "digest": {
+              "sha256": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb"
+            },
+            "name": "q-periapt-continuity-0.2.1.crate"
+          },
+          {
+            "digest": {
+              "sha256": "df06689cb58fe0817af43e9eac127ec0e453d2be7ce017d162fcbb13b4df1dcd"
+            },
+            "name": "q-periapt-continuity-android-0.2.1-maven.zip"
+          },
+          {
+            "digest": {
+              "sha256": "9d6b69562dbabf436e5d89cebb365e1d0a7af0e4c71d61d5dc97e2f27297c42c"
+            },
+            "name": "q-periapt-continuity-android-0.2.1.aar"
+          },
+          {
+            "digest": {
+              "sha256": "823a3869cbc0e766f164744f930df664039a9c1798c2e88b620252a9be155c8f"
+            },
+            "name": "q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-debug.zip"
+          },
+          {
+            "digest": {
+              "sha256": "a9f47b3aeccccc39ba917b7bd5477ed558e8c801a80d9ba30eb28a0636a82383"
+            },
+            "name": "q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-release.zip"
+          },
+          {
+            "digest": {
+              "sha256": "8dab83acc4315350ec6f8c6a7ec3795cbfd8f3a22d1f944f99fae03e45790422"
+            },
+            "name": "q-periapt-continuity-native-0.2.1-x86_64-unknown-linux-gnu.zip"
+          },
+          {
+            "digest": {
+              "sha256": "be63a5500b7eafe9c814cacacd17625321d306ee7280a255091671bc8da03c72"
+            },
+            "name": "q-periapt-continuity-services-0.2.1-x86_64-unknown-linux-gnu.tar.gz"
+          },
+          {
+            "digest": {
+              "sha256": "08a13388c042634b9f736b41d2450b33ff33d0afe36e6a5e570dd2c7f066012a"
+            },
+            "name": "q-periapt-continuity-swift-0.2.1-debug.zip"
+          },
+          {
+            "digest": {
+              "sha256": "95aa38723a7ed36bbc6d0a0317c2af52a5399c4b04c8b838a538a689a2b1fe69"
+            },
+            "name": "q-periapt-continuity-swift-0.2.1-release.zip"
+          },
+          {
+            "digest": {
+              "sha256": "7c80b899906494f8759b1cec6d82c53e4b1745b0ce1464a99ec5354a7daffefa"
+            },
+            "name": "q-periapt-core-0.2.1.crate"
+          },
+          {
+            "digest": {
+              "sha256": "0ceb11592dfa6023f0c2041fa09eaacc07d090fc74484c9a51735d06ed436dbb"
+            },
+            "name": "q-periapt-ffi-0.2.1.crate"
+          },
+          {
+            "digest": {
+              "sha256": "eca8a628299b8d3fed2267c515360b967ec72414406902d1bcc21f43020a76a5"
+            },
+            "name": "q-periapt-host-store-0.2.1.crate"
+          },
+          {
+            "digest": {
+              "sha256": "25ede74f53d5ca489c106fb2b5810d7d97233a606ccb2fe9b02bbb46fba6b423"
+            },
+            "name": "q-periapt-jvm-0.2.1-x86_64-unknown-linux-gnu.tar.gz"
+          },
+          {
+            "digest": {
+              "sha256": "2e34653b2828e2a5a6382fa655032b6623701b1c7d9032305310be1b2829701e"
+            },
+            "name": "q-periapt-kem-0.2.1.crate"
+          },
+          {
+            "digest": {
+              "sha256": "b6453326a46de9f070b7b806545a768907230465b9482708b509040d76cd949d"
+            },
+            "name": "q-periapt-mlkem-native-sys-0.2.1.crate"
+          },
+          {
+            "digest": {
+              "sha256": "16c729b10ba4ec375b2fde36503da9cef9abc59e05cc7f8aa88ecac5a2ec19f2"
+            },
+            "name": "q-periapt-policy-0.2.1.crate"
+          },
+          {
+            "digest": {
+              "sha256": "0a48ede6cf3d23bafd3c4509b5562a6b003d15b64e89d2d295666664d6c069c1"
+            },
+            "name": "q-periapt-policy-maintenance-0.2.1-aarch64-apple-darwin.tar.gz"
+          },
+          {
+            "digest": {
+              "sha256": "dad50ea64012dcb0ca19646321d87aa1ff9127b795b1917ee095622d5a89924a"
+            },
+            "name": "q-periapt-policy-maintenance-0.2.1-aarch64-unknown-linux-gnu.tar.gz"
+          },
+          {
+            "digest": {
+              "sha256": "6afc1149593cad5bc83d37fb50c557a48ce6046b215d1f6526297aaa32c65a44"
+            },
+            "name": "q-periapt-policy-maintenance-0.2.1-x86_64-unknown-linux-gnu.tar.gz"
+          },
+          {
+            "digest": {
+              "sha256": "63f69e17eb533388583d5a56d942edbc1b4e600eaea0bdbd9183fea857ef8e5b"
+            },
+            "name": "q-periapt-rustls-0.2.1.crate"
+          },
+          {
+            "digest": {
+              "sha256": "ce121fb4292382db8dec90716ddd859314d18830f356193c21471d82f046696d"
+            },
+            "name": "q-periapt-sdk-0.2.1.crate"
+          },
+          {
+            "digest": {
+              "sha256": "1fee9f0b673c86d135afbd031c1f843318be421214ec7225db08b2f5ed84745f"
+            },
+            "name": "q-periapt-sdk-wasm-0.2.1.tgz"
+          },
+          {
+            "digest": {
+              "sha256": "9a8b831a52587b84c5c306a5da20b24780074d731ec91f3ac5d8ac6c0fea6763"
+            },
+            "name": "q-periapt-sig-0.2.1.crate"
+          },
+          {
+            "digest": {
+              "sha256": "ee1519fe44cb4ac31c7ca749379fb8a88f53215ab19a79643356b3e532fdbfff"
+            },
+            "name": "q-periapt-wasm-0.2.1.crate"
+          }
+        ],
+        "verification_record_sha256": "ad2cba75eb356ae14faceefd35787c9a3c097848131db8099a6ad1d31cb6f5e1",
+        "verified": true,
+        "verified_at": "2026-12-05T03:31:06Z"
+      },
+      "published_at": "2026-12-05T03:31:05Z",
+      "raw_verification": {
+        "bytes": 24126,
+        "path": "platform--release-verification.json",
+        "sha256": "8636dd7e6cc7693002f109167e0c0dba4fe30cb702515d02473b55624485dd09"
+      },
+      "release_id": 469904547,
+      "tag": "abi2-platforms-v0.2.1"
+    }
+  ],
+  "remote_observation_sha256": "b4916893152d0591d94afa252d835e24a32e9862e12329a9e0cdebb33389a338",
+  "schema_version": 1,
+  "scope": "Immutable release signatures and exact fresh download bytes; consumer qualification remains separately bound.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  },
+  "tag_commit": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+  "tag_tree": "0f3fd7cd8b976b6d23f9f082c13e1cb4740e7eaa"
+}

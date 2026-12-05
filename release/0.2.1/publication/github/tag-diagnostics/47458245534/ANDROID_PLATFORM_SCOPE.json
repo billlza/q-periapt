@@ -1,0 +1,260 @@
+{
+  "diagnostic_source_sha256": {
+    ".github/workflows/android-platform-probe.yml": "43fb762ee6b16e30396f209ea2a9974a597f17d6e6e2d1f59911525733edd7c3",
+    "research/android-platform-probe/README.md": "4a9e7fb36b1a8af73f50d717fa7e43dd0ca6490de7c12e6b61e7ce0376781646",
+    "research/android-platform-probe/run.py": "d78f68d2b430e6048f2b4f3779742e488f157dbcaba494ff0336288e69474bcb",
+    "research/android-platform-probe/run.sh": "9a63a047a0136ae787680ed3e7a4f1af74f6e7dbc4839326ea510659bcd03d36"
+  },
+  "head_sha": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+  "kind": "qperiapt.tagged_android_platform_observation",
+  "qualified_product_source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  },
+  "registered_scope": "The research workflow boots the stock Android image and queries its system service. The workflow marks its records ineligible for SDK release acceptance.",
+  "sdk_qualification": {
+    "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+    "jobs": {
+      "abi2-android-sdk-021-aar": {
+        "conclusion": "success",
+        "job": 144811885360,
+        "name": "bindings-android-aar",
+        "run": 47264550715,
+        "url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811885360"
+      },
+      "abi2-android-sdk-021-export-api23-4k-x86_64": {
+        "conclusion": "success",
+        "job": 144825412792,
+        "name": "bindings-android-runtime-minimum",
+        "run": 47264550715,
+        "url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144825412792"
+      },
+      "abi2-android-sdk-021-export-api35-16k-x86_64": {
+        "conclusion": "success",
+        "job": 144825412764,
+        "name": "bindings-android-runtime-16k",
+        "run": 47264550715,
+        "url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144825412764"
+      },
+      "abi2-android-sdk-021-replay-api23-4k-x86_64": {
+        "conclusion": "success",
+        "job": 144874536488,
+        "name": "bindings-android-runtime-replay-api23-4k",
+        "run": 47264550715,
+        "url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144874536488"
+      },
+      "abi2-android-sdk-021-replay-api35-16k-x86_64": {
+        "conclusion": "success",
+        "job": 144874536440,
+        "name": "bindings-android-runtime-replay-api35-16k",
+        "run": 47264550715,
+        "url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144874536440"
+      },
+      "abi2-android-sdk-021-runtime-api23-4k-x86_64": {
+        "conclusion": "success",
+        "job": 144825412792,
+        "name": "bindings-android-runtime-minimum",
+        "run": 47264550715,
+        "url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144825412792"
+      },
+      "abi2-android-sdk-021-runtime-api35-16k-x86_64": {
+        "conclusion": "success",
+        "job": 144825412764,
+        "name": "bindings-android-runtime-16k",
+        "run": 47264550715,
+        "url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144825412764"
+      }
+    },
+    "merge": {
+      "commit": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+      "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+    },
+    "physical_android": {
+      "completed": true,
+      "device": {
+        "abi": "arm64-v8a",
+        "api": 37,
+        "model": "SM-S948U1",
+        "page_size": 4096
+      },
+      "profiles": [
+        "agp_sdk_full_release",
+        "agp_sdk_minimal_release"
+      ]
+    },
+    "source": {
+      "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+      "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+    }
+  },
+  "tag_results": [
+    {
+      "artifact_id": 15907476212,
+      "artifact_sha256": "74229e10df9b96a1fa5035eabfb184991bb9e0d1919e8b9912e743d6273344b0",
+      "artifact_url": "https://github.com/billlza/q-periapt/actions/runs/47458245320/artifacts/15907476212",
+      "conclusion": "success",
+      "job": 145478763550,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/47458245320/job/145478763550",
+      "observation": {
+        "commands_sha256": "a74642498251ce7c81ca31609ff0d40b522593e6ecbb1ed9ae92f63ef5b5d517",
+        "driver_exit_status": 0,
+        "kind": "qperiapt.android_platform_reproduction",
+        "output_limit_bytes": 2097152,
+        "release_claim_eligible": false,
+        "routing": "private_unix_adb_with_emulator_registration",
+        "schema_version": 1,
+        "scope": "one cold API 35 / 16 KiB boot and read-only file_integrity queries; no SDK qualification",
+        "sdk_installation_attempted": false,
+        "source_commit": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+        "status": "observations_completed",
+        "timeout_seconds": 360
+      },
+      "observation_sha256": "70c9b4a64f3e61232cd198a8b36060a76e8bc4e0c1ed6e9e85d7c045181ac04e",
+      "observed_failure_class": null,
+      "platform_system_process_reported_fatal_signal": false,
+      "run": 47458245320,
+      "tag": "v0.2.1",
+      "trial": 1
+    },
+    {
+      "artifact_id": 15907905935,
+      "artifact_sha256": "9f42c78a16fe2796ad6d78df5e3107ba8201ff5ab74d5582355fa420d96fd865",
+      "artifact_url": "https://github.com/billlza/q-periapt/actions/runs/47458245320/artifacts/15907905935",
+      "conclusion": "success",
+      "job": 145478763518,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/47458245320/job/145478763518",
+      "observation": {
+        "commands_sha256": "4a4c0d8a50809a78657601c692e43453bb5c241411fa54a22efeab710a1a60ca",
+        "driver_exit_status": 0,
+        "kind": "qperiapt.android_platform_reproduction",
+        "output_limit_bytes": 2097152,
+        "release_claim_eligible": false,
+        "routing": "private_unix_adb_with_emulator_registration",
+        "schema_version": 1,
+        "scope": "one cold API 35 / 16 KiB boot and read-only file_integrity queries; no SDK qualification",
+        "sdk_installation_attempted": false,
+        "source_commit": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+        "status": "observations_completed",
+        "timeout_seconds": 360
+      },
+      "observation_sha256": "56213fe1b66874fcf0f15a235b43b79706a507cf7895269d9ea5c5032369a015",
+      "observed_failure_class": null,
+      "platform_system_process_reported_fatal_signal": false,
+      "run": 47458245320,
+      "tag": "v0.2.1",
+      "trial": 2
+    },
+    {
+      "artifact_id": 15906143925,
+      "artifact_sha256": "6bef9c07f9d9335ba10f8a77d4bb09f8ef0ae8ab94b9451012c9ed04706c3cca",
+      "artifact_url": "https://github.com/billlza/q-periapt/actions/runs/47458245320/artifacts/15906143925",
+      "conclusion": "success",
+      "job": 145478763455,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/47458245320/job/145478763455",
+      "observation": {
+        "commands_sha256": "5f5baf61d3959bbe429622f3538292ddb990f70144c3d0b1630b2e3412f089b4",
+        "driver_exit_status": 0,
+        "kind": "qperiapt.android_platform_reproduction",
+        "output_limit_bytes": 2097152,
+        "release_claim_eligible": false,
+        "routing": "private_unix_adb_with_emulator_registration",
+        "schema_version": 1,
+        "scope": "one cold API 35 / 16 KiB boot and read-only file_integrity queries; no SDK qualification",
+        "sdk_installation_attempted": false,
+        "source_commit": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+        "status": "observations_completed",
+        "timeout_seconds": 360
+      },
+      "observation_sha256": "48632e90ede264675f1e663ef186d9cb26442320818daba19925401c58dc9263",
+      "observed_failure_class": null,
+      "platform_system_process_reported_fatal_signal": false,
+      "run": 47458245320,
+      "tag": "v0.2.1",
+      "trial": 3
+    },
+    {
+      "artifact_id": 15906229017,
+      "artifact_sha256": "4de4ea79cbbd675fb49bfecea5f0b01168f0f52edbe300df035de4fc33cc73e4",
+      "artifact_url": "https://github.com/billlza/q-periapt/actions/runs/47458245534/artifacts/15906229017",
+      "conclusion": "failure",
+      "job": 145478703784,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/47458245534/job/145478703784",
+      "observation": {
+        "commands_sha256": "b52cfa2b7b06c6aa1412ee76df65e3a9de5a86f162eb4173b20b8fbdcccf784a",
+        "driver_exit_status": 1,
+        "kind": "qperiapt.android_platform_reproduction",
+        "output_limit_bytes": 2097152,
+        "release_claim_eligible": false,
+        "routing": "private_unix_adb_with_emulator_registration",
+        "schema_version": 1,
+        "scope": "one cold API 35 / 16 KiB boot and read-only file_integrity queries; no SDK qualification",
+        "sdk_installation_attempted": false,
+        "source_commit": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+        "status": "observation_failed",
+        "timeout_seconds": 360
+      },
+      "observation_sha256": "ce711aafc741206ba543dd8c662e6f7d887f4e9739aa8d745d4bc90674164589",
+      "observed_failure_class": "platform system process identity changed",
+      "platform_system_process_reported_fatal_signal": true,
+      "run": 47458245534,
+      "tag": "abi2-platforms-v0.2.1",
+      "trial": 1
+    },
+    {
+      "artifact_id": 15907406612,
+      "artifact_sha256": "809d68497ea46a1f67341482bcdb3302b3efd21af630f3e375eb26003b0623d3",
+      "artifact_url": "https://github.com/billlza/q-periapt/actions/runs/47458245534/artifacts/15907406612",
+      "conclusion": "success",
+      "job": 145478703838,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/47458245534/job/145478703838",
+      "observation": {
+        "commands_sha256": "01b8ec2958de45c5ffe6e76031b129ef4fafbf4cc6b595339182000eafbe5ec7",
+        "driver_exit_status": 0,
+        "kind": "qperiapt.android_platform_reproduction",
+        "output_limit_bytes": 2097152,
+        "release_claim_eligible": false,
+        "routing": "private_unix_adb_with_emulator_registration",
+        "schema_version": 1,
+        "scope": "one cold API 35 / 16 KiB boot and read-only file_integrity queries; no SDK qualification",
+        "sdk_installation_attempted": false,
+        "source_commit": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+        "status": "observations_completed",
+        "timeout_seconds": 360
+      },
+      "observation_sha256": "0f335b4b80b3ea4d6b1c9118d366853062ec7d798dfd429dd9abc851208fe167",
+      "observed_failure_class": null,
+      "platform_system_process_reported_fatal_signal": false,
+      "run": 47458245534,
+      "tag": "abi2-platforms-v0.2.1",
+      "trial": 2
+    },
+    {
+      "artifact_id": 15907041863,
+      "artifact_sha256": "1b90c4568b43003672272f2fcb1ed4a9bc2d647a89951f57ff28f31616744b46",
+      "artifact_url": "https://github.com/billlza/q-periapt/actions/runs/47458245534/artifacts/15907041863",
+      "conclusion": "failure",
+      "job": 145478703926,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/47458245534/job/145478703926",
+      "observation": {
+        "commands_sha256": "f08a6dea93173a1c835523dee5c40fcce91a932a0e6ab1c597ecdead80d9df01",
+        "driver_exit_status": 1,
+        "kind": "qperiapt.android_platform_reproduction",
+        "output_limit_bytes": 2097152,
+        "release_claim_eligible": false,
+        "routing": "private_unix_adb_with_emulator_registration",
+        "schema_version": 1,
+        "scope": "one cold API 35 / 16 KiB boot and read-only file_integrity queries; no SDK qualification",
+        "sdk_installation_attempted": false,
+        "source_commit": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+        "status": "observation_failed",
+        "timeout_seconds": 360
+      },
+      "observation_sha256": "bee066337c063b3f4c0744ea2038557bf606ad3371afcde3cec67f0de291457a",
+      "observed_failure_class": "platform service query returned an error",
+      "platform_system_process_reported_fatal_signal": true,
+      "run": 47458245534,
+      "tag": "abi2-platforms-v0.2.1",
+      "trial": 3
+    }
+  ]
+}

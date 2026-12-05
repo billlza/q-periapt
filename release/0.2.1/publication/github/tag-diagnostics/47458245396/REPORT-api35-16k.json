@@ -1,0 +1,63 @@
+{
+  "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+  "completed": true,
+  "finished_utc": "2026-12-05T02:28:46.281957+00:00",
+  "kind": "qperiapt.android_sdk_runtime_replay",
+  "manifest_sha256": "114d4c5dc0d001c3ce0437d748d5161ebd7da2c797555a7a54fc4b75edb76c7c",
+  "operation": "verify",
+  "profiles": [
+    {
+      "aar_manifest_sha256": "114d4c5dc0d001c3ce0437d748d5161ebd7da2c797555a7a54fc4b75edb76c7c",
+      "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+      "agp_version": "9.4.1",
+      "apk_sha256": "84d9ea427640472b17fbded1d44afaac9b2a6100ce802a4283c235ffeaa70aa3",
+      "build_receipt_sha256": "ffcac93a4427fa3ff42649fcaa1791b19ff5d123b2c15ff1bf5c8635f5e9600b",
+      "gradle_version": "9.7.1",
+      "passed_tests": [
+        "sdkOwnersAndPurposeKeys",
+        "sdkExpertCancellationAndInputSnapshot",
+        "sdkSignedPolicyRevocationAndRecovery"
+      ],
+      "profile": "agp_sdk_full_release",
+      "proof_sha256": "9aa2629c4bc93ae3f941d4d79b674e8b9715f0fcac8b9edeb8b97b818ca95817",
+      "result_json_sha256": "7ec8138d1a9f903d863a96d4927ea4c3dfee72d61da26ff857f3fa1edb66f177",
+      "run_id": "baf50822a58c37747cbc6d5e224fcda0",
+      "runtime_target": {
+        "abi": "x86_64",
+        "kind": "emulator",
+        "page_size": 16384,
+        "sdk": 35
+      },
+      "source_commit": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+      "source_tree_sha256": "74eb7a53c76c9aa442c96dd44c901db6c67b25d308120600328e427542e00100"
+    },
+    {
+      "aar_manifest_sha256": "114d4c5dc0d001c3ce0437d748d5161ebd7da2c797555a7a54fc4b75edb76c7c",
+      "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+      "agp_version": "9.4.1",
+      "apk_sha256": "4b8a31cf3b715d219ef83c2209f241efb86aed3fbb694207b3d81c08afca872a",
+      "build_receipt_sha256": "c33c0f425126879d89de2a0f83f94db89666218118a90c2fcadb763a0b1136f3",
+      "gradle_version": "9.7.1",
+      "passed_tests": [
+        "runtimeVersionOnly"
+      ],
+      "profile": "agp_sdk_minimal_release",
+      "proof_sha256": "7e92bda0179c92323fa7a908104b336a642f1d589f2670373014d86338ef1aaf",
+      "result_json_sha256": "4ee9bbd7d1b4cd928e601fd7e93495e138f87925decb51118fdce758ab789d14",
+      "run_id": "6a1123e8d9df7aa9508851bc878e5373",
+      "runtime_target": {
+        "abi": "x86_64",
+        "kind": "emulator",
+        "page_size": 16384,
+        "sdk": 35
+      },
+      "source_commit": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+      "source_tree_sha256": "74eb7a53c76c9aa442c96dd44c901db6c67b25d308120600328e427542e00100"
+    }
+  ],
+  "release_claim_eligible": false,
+  "runtime_profile": "api35-16k",
+  "schema": 1,
+  "source_commit": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+  "started_utc": "2026-12-05T02:27:56.098111+00:00"
+}

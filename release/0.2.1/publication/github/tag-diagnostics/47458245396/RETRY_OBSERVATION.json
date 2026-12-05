@@ -1,0 +1,51 @@
+{
+  "artifacts": {
+    "abi2-android-sdk-021-export-api23-4k-x86_64": {
+      "artifact": 15945811019,
+      "bytes": 52711026,
+      "name": "abi2-android-sdk-021-export-api23-4k-x86_64",
+      "path": "abi2-android-sdk-021-export-api23-4k-x86_64.zip",
+      "sha256": "3e85ce72ad7e27daac00bd27bc21a3e56467ad1286c8560b197e875e73308bf7"
+    },
+    "abi2-android-sdk-021-runtime-api23-4k-x86_64": {
+      "artifact": 15945776551,
+      "bytes": 72662160,
+      "name": "abi2-android-sdk-021-runtime-api23-4k-x86_64",
+      "path": "abi2-android-sdk-021-runtime-api23-4k-x86_64.zip",
+      "sha256": "691d8b33062b0a18267b5c68d606b6fa5cfec2fb5baa332c9c9fce908467e0bc"
+    }
+  },
+  "attempt": 2,
+  "conclusion": "success",
+  "executed_profiles": [
+    {
+      "device": {
+        "abi": "x86_64",
+        "kind": "emulator",
+        "page_size": 4096,
+        "sdk": 23
+      },
+      "profile": "agp_sdk_full_release",
+      "proof_sha256": "516e485b0af5226ecd524fca96575806eda453220fb9e81be33dbbb1d7dfd658"
+    },
+    {
+      "device": {
+        "abi": "x86_64",
+        "kind": "emulator",
+        "page_size": 4096,
+        "sdk": 23
+      },
+      "profile": "agp_sdk_minimal_release",
+      "proof_sha256": "0068d9d94d358f595ad874be47b91f7298880decd5f139b5d383d0660bccfc37"
+    }
+  ],
+  "job": 145762748835,
+  "job_log_sha256": "aba7f082e1f93e752b63a909dfaffb7ee7f9ef78e46aff6da75fc945234a7a68",
+  "maven_archive_sha256": "3702ddb5c9cbfbcbc6dddd7ff31342b7c68a74f37bc990b67e733279313cb125",
+  "members": 161,
+  "run": 47458245575,
+  "schema_version": 1,
+  "source": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+  "tree": "0f3fd7cd8b976b6d23f9f082c13e1cb4740e7eaa",
+  "whole_aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72"
+}

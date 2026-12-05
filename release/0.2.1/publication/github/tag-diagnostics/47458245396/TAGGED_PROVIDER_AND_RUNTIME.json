@@ -1,0 +1,165 @@
+{
+  "first_failed_observations": [
+    {
+      "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+      "artifact_bytes": 6456276,
+      "artifact_id": 15907601865,
+      "artifact_sha256": "f8d7282bbd92dc9d1811a9a6c00e0177ae0212ae303fb879a492838d554e4e74",
+      "gradle_boundary": "resolve consumer buildscript classpath before APK build or device execution",
+      "job": 145486000254,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/47458245396/job/145486000254",
+      "maven_package_sha256": "3702ddb5c9cbfbcbc6dddd7ff31342b7c68a74f37bc990b67e733279313cb125",
+      "maven_stderr_sha256": "67b4fc6652009af83b250c9c59e553b291c4bfdaec6d7f0730b92e1a1cf77501",
+      "maven_urls_sha256": "ee4ef766b94c02df46bee4e6c1753273fad1123b70f26a87e3b4c11c4959ec24",
+      "profile": "api35-16k",
+      "returned_http_429": 15,
+      "run": 47458245396,
+      "runtime_executed_in_this_attempt": false,
+      "tag": "v0.2.1"
+    },
+    {
+      "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+      "artifact_bytes": 6456316,
+      "artifact_id": 15907278961,
+      "artifact_sha256": "9ce3e706b00a7715204f0e9735071098fa47ec7145436c0c5da7e2044e612991",
+      "gradle_boundary": "resolve consumer buildscript classpath before APK build or device execution",
+      "job": 145494385398,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/47458245575/job/145494385398",
+      "maven_package_sha256": "3702ddb5c9cbfbcbc6dddd7ff31342b7c68a74f37bc990b67e733279313cb125",
+      "maven_stderr_sha256": "29cb577540fcd56ef7c8c1f474029784e60d831170438b5a5f403a17d73ceeb1",
+      "maven_urls_sha256": "ee4ef766b94c02df46bee4e6c1753273fad1123b70f26a87e3b4c11c4959ec24",
+      "profile": "api23-4k",
+      "returned_http_429": 15,
+      "run": 47458245575,
+      "runtime_executed_in_this_attempt": false,
+      "tag": "abi2-platforms-v0.2.1"
+    }
+  ],
+  "first_successful_tagged_observations": {
+    "api23-4k": {
+      "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+      "completed": true,
+      "export_artifact": 15908509378,
+      "export_sha256": "4f75c7e350260d4f2bb03764b5d039b46d8e59bf95bf0868a5ee488070d602a0",
+      "job": 145486000291,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/47458245396/job/145486000291",
+      "profiles": [
+        {
+          "apk_sha256": "1798fa425a8366a4e8d6c2a03fa9161f28f6448f5f70d7f9cfbfcb0ab61078e9",
+          "device": {
+            "abi": "x86_64",
+            "kind": "emulator",
+            "page_size": 4096,
+            "sdk": 23
+          },
+          "instrumentation_result_sha256": "14a9e61fca59f548694c3e21e3373db5accc4d9b6f86fe438bdbf2b878e71324",
+          "profile": "agp_sdk_full_release",
+          "proof_sha256": "23eff52dbd928939465650b2e227010aa8b5bd59a71f81a44d8c4a212e3af8a4",
+          "tests": [
+            "sdkOwnersAndPurposeKeys",
+            "sdkExpertCancellationAndInputSnapshot",
+            "sdkSignedPolicyRevocationAndRecovery"
+          ]
+        },
+        {
+          "apk_sha256": "d7624729fc4aac0ca3b40206002a87a2a0b62acc8929cf830df69c3e145cb14c",
+          "device": {
+            "abi": "x86_64",
+            "kind": "emulator",
+            "page_size": 4096,
+            "sdk": 23
+          },
+          "instrumentation_result_sha256": "7c892ab8765df7296acf2198bf6ebf5985f48b8f42de2bfa11487014e59582e9",
+          "profile": "agp_sdk_minimal_release",
+          "proof_sha256": "dd2978e297b7cca05c21704cdb2ce3031723edc3bf6a3f24a9d9ce438e9acab2",
+          "tests": [
+            "runtimeVersionOnly"
+          ]
+        }
+      ],
+      "run": 47458245396,
+      "tag": "v0.2.1",
+      "tagged_maven_package_sha256": "3702ddb5c9cbfbcbc6dddd7ff31342b7c68a74f37bc990b67e733279313cb125"
+    },
+    "api35-16k": {
+      "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+      "completed": true,
+      "export_artifact": 15908842189,
+      "export_sha256": "449dd32e3cb6fc6a8e6e5616d2ec24316a2411bbed47c2c3f315d4b5aa324867",
+      "job": 145494385346,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/47458245575/job/145494385346",
+      "profiles": [
+        {
+          "apk_sha256": "84d9ea427640472b17fbded1d44afaac9b2a6100ce802a4283c235ffeaa70aa3",
+          "device": {
+            "abi": "x86_64",
+            "kind": "emulator",
+            "page_size": 16384,
+            "sdk": 35
+          },
+          "instrumentation_result_sha256": "7ec8138d1a9f903d863a96d4927ea4c3dfee72d61da26ff857f3fa1edb66f177",
+          "profile": "agp_sdk_full_release",
+          "proof_sha256": "9aa2629c4bc93ae3f941d4d79b674e8b9715f0fcac8b9edeb8b97b818ca95817",
+          "tests": [
+            "sdkOwnersAndPurposeKeys",
+            "sdkExpertCancellationAndInputSnapshot",
+            "sdkSignedPolicyRevocationAndRecovery"
+          ]
+        },
+        {
+          "apk_sha256": "4b8a31cf3b715d219ef83c2209f241efb86aed3fbb694207b3d81c08afca872a",
+          "device": {
+            "abi": "x86_64",
+            "kind": "emulator",
+            "page_size": 16384,
+            "sdk": 35
+          },
+          "instrumentation_result_sha256": "4ee9bbd7d1b4cd928e601fd7e93495e138f87925decb51118fdce758ab789d14",
+          "profile": "agp_sdk_minimal_release",
+          "proof_sha256": "7e92bda0179c92323fa7a908104b336a642f1d589f2670373014d86338ef1aaf",
+          "tests": [
+            "runtimeVersionOnly"
+          ]
+        }
+      ],
+      "run": 47458245575,
+      "tag": "abi2-platforms-v0.2.1",
+      "tagged_maven_package_sha256": "3702ddb5c9cbfbcbc6dddd7ff31342b7c68a74f37bc990b67e733279313cb125"
+    }
+  },
+  "kind": "qperiapt.tag_android_provider_and_runtime_scope",
+  "main_qualification": {
+    "run": 47264550715,
+    "source": {
+      "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+      "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+    }
+  },
+  "maven_urls": [
+    "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom",
+    "https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink/1.7.0/tink-1.7.0.pom",
+    "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java-util/3.25.5/protobuf-java-util-3.25.5.pom",
+    "https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java/3.25.5/protobuf-java-3.25.5.pom",
+    "https://repo.maven.apache.org/maven2/com/squareup/javapoet/1.13.0/javapoet-1.13.0.pom",
+    "https://repo.maven.apache.org/maven2/commons-io/commons-io/2.16.1/commons-io-2.16.1.pom",
+    "https://repo.maven.apache.org/maven2/net/sf/jopt-simple/jopt-simple/4.9/jopt-simple-4.9.pom",
+    "https://repo.maven.apache.org/maven2/org/apache/httpcomponents/httpmime/4.5.6/httpmime-4.5.6.pom",
+    "https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/2.3.2/jaxb-runtime-2.3.2.pom",
+    "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.2.10/kotlin-gradle-plugin-2.2.10.pom",
+    "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-analysis/9.9/asm-analysis-9.9.pom",
+    "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-commons/9.9/asm-commons-9.9.pom",
+    "https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.9/asm-util-9.9.pom",
+    "https://repo.maven.apache.org/maven2/org/ow2/asm/asm/9.9/asm-9.9.pom",
+    "https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-metadata/0.2.0/tensorflow-lite-metadata-0.2.0.pom"
+  ],
+  "physical_android": {
+    "abi": "arm64-v8a",
+    "api": 37,
+    "model": "SM-S948U1",
+    "page_size": 4096
+  },
+  "schema_version": 1,
+  "tag_commit": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+  "tree": "0f3fd7cd8b976b6d23f9f082c13e1cb4740e7eaa",
+  "whole_aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72"
+}

@@ -1,0 +1,70 @@
+{
+  "actual_minimum_runtime_observation_sha256": "9abd07c21efbb0bfd6069249d362e995c3af4fd8ddb3936831d1a26d51665ac0",
+  "all_latest_jobs_succeeded": 72,
+  "attempt": 2,
+  "first_attempt_failed_job": 145494385398,
+  "first_attempt_jobs": 71,
+  "independent_hosted_replays": [
+    {
+      "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+      "archive_sha256": "b4aac3b696ac5f0a474f0c65211ad849f3b2b6619728f71110110d685734b5a9",
+      "artifact": 15944928533,
+      "consumer_profiles": [
+        "agp_sdk_full_release",
+        "agp_sdk_minimal_release"
+      ],
+      "job": 145768311961,
+      "job_log_sha256": "03a1ce2f587cfaf35613e027a62909fbb24e9485c8dff0ee5c9d644f1d2d4403",
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/47458245575/job/145768311961",
+      "manifest_sha256": "114d4c5dc0d001c3ce0437d748d5161ebd7da2c797555a7a54fc4b75edb76c7c",
+      "profile": "api23-4k",
+      "report_sha256": "bfe5024c0430b5ade0794a2a6f2176d686e5f84befba77edda4aa72e88e52c8b"
+    },
+    {
+      "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+      "archive_sha256": "25bd2a0ae749c4b6cac4df1ac7b1c66fe646b2f63b40bcf6f750f05616702651",
+      "artifact": 15945951179,
+      "consumer_profiles": [
+        "agp_sdk_full_release",
+        "agp_sdk_minimal_release"
+      ],
+      "job": 145768311942,
+      "job_log_sha256": "c1559766f8361da799dc832c63a6f92b9883a672a35c8d98abe33388a267622f",
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/47458245575/job/145768311942",
+      "manifest_sha256": "114d4c5dc0d001c3ce0437d748d5161ebd7da2c797555a7a54fc4b75edb76c7c",
+      "profile": "api35-16k",
+      "report_sha256": "3b2f67b161c0777d758f8873ebe3a88bc5d334413e35817bae1fa74ad3bda814"
+    }
+  ],
+  "kind": "qperiapt.tagged_android_retry_and_independent_replays",
+  "minimum_consumer_profiles": [
+    {
+      "device": {
+        "abi": "x86_64",
+        "kind": "emulator",
+        "page_size": 4096,
+        "sdk": 23
+      },
+      "profile": "agp_sdk_full_release",
+      "proof_sha256": "516e485b0af5226ecd524fca96575806eda453220fb9e81be33dbbb1d7dfd658"
+    },
+    {
+      "device": {
+        "abi": "x86_64",
+        "kind": "emulator",
+        "page_size": 4096,
+        "sdk": 23
+      },
+      "profile": "agp_sdk_minimal_release",
+      "proof_sha256": "0068d9d94d358f595ad874be47b91f7298880decd5f139b5d383d0660bccfc37"
+    }
+  ],
+  "outcome": "success",
+  "physical_aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+  "previous_attempt": 1,
+  "run": 47458245575,
+  "second_attempt_actual_minimum_job": 145762748835,
+  "source": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+  "tag": "abi2-platforms-v0.2.1",
+  "tree": "0f3fd7cd8b976b6d23f9f082c13e1cb4740e7eaa"
+}

@@ -1,0 +1,109 @@
+{
+  "admission_sha256": "50bc87cd9b5e956de2a5a443ece8373e74e08005230cdbbefc277e0a2cfc2e2c",
+  "completed": true,
+  "github_public_assets": 67,
+  "kind": "qperiapt.verified_publication_cohort",
+  "observed_at": "2026-12-05T21:13:52.692513+00:00",
+  "plan_sha256": "62fa3d325ba9c597a8c55453ea5cd5f092b43c97e225363c4acfcd703eb2aef8",
+  "records": [
+    {
+      "bytes": 35073,
+      "path": "release/0.2.1/publication/github/PUBLICATION_VERIFICATION.json",
+      "sha256": "6b77b257e9991c3e3960f0d116c31127a92dfbdf1b633796732b3cce3a508c32"
+    },
+    {
+      "bytes": 5143,
+      "path": "release/0.2.1/publication/github/apple--release-verification.json",
+      "sha256": "d13f7757595b4eaf92f6737cc68bb7233418756994d10ac4f6f0d38abf190504"
+    },
+    {
+      "bytes": 24126,
+      "path": "release/0.2.1/publication/github/platform--release-verification.json",
+      "sha256": "8636dd7e6cc7693002f109167e0c0dba4fe30cb702515d02473b55624485dd09"
+    },
+    {
+      "bytes": 2939,
+      "path": "release/0.2.1/publication/github/tag-diagnostics/21-tag-disposition-47458245396.json",
+      "sha256": "a3cff549fe1386eda42176b1d2a190ac3ca93d8eb354654c92e456f89d34482d"
+    },
+    {
+      "bytes": 1142,
+      "path": "release/0.2.1/publication/github/tag-diagnostics/21-tag-disposition-47458245534.json",
+      "sha256": "a0682d608639147ae66294bb0b00440ce21475e6458232d7ecd6a4e952ec5d9d"
+    },
+    {
+      "bytes": 2815,
+      "path": "release/0.2.1/publication/github/tag-diagnostics/47458245396/HOSTED_REPLAY_api23-4k.json",
+      "sha256": "bfe5024c0430b5ade0794a2a6f2176d686e5f84befba77edda4aa72e88e52c8b"
+    },
+    {
+      "bytes": 2818,
+      "path": "release/0.2.1/publication/github/tag-diagnostics/47458245396/HOSTED_REPLAY_api35-16k.json",
+      "sha256": "3b2f67b161c0777d758f8873ebe3a88bc5d334413e35817bae1fa74ad3bda814"
+    },
+    {
+      "bytes": 3810,
+      "path": "release/0.2.1/publication/github/tag-diagnostics/47458245396/INDEPENDENT_TAGGED_ANDROID_REPLAY.json",
+      "sha256": "911952808269184c27e9010d780c16dd1104f64aa82f92d64e7b8dc1a50d3f12"
+    },
+    {
+      "bytes": 2815,
+      "path": "release/0.2.1/publication/github/tag-diagnostics/47458245396/REPORT-api23-4k.json",
+      "sha256": "776be9da0b31fa59c307c6c6caac0862925fb0bef8994725eed7afa633d84f22"
+    },
+    {
+      "bytes": 2818,
+      "path": "release/0.2.1/publication/github/tag-diagnostics/47458245396/REPORT-api35-16k.json",
+      "sha256": "7f3592022e84bed988dfc6d8c4e4f749eade3b0ad053a1d43fb877093a13cc9e"
+    },
+    {
+      "bytes": 1756,
+      "path": "release/0.2.1/publication/github/tag-diagnostics/47458245396/RETRY_OBSERVATION.json",
+      "sha256": "9abd07c21efbb0bfd6069249d362e995c3af4fd8ddb3936831d1a26d51665ac0"
+    },
+    {
+      "bytes": 2800,
+      "path": "release/0.2.1/publication/github/tag-diagnostics/47458245396/TAGGED_ANDROID_RETRY_AND_REPLAYS.json",
+      "sha256": "718262df0b3ebfbb6772c890a2e9edb1867a0d4661da3637f994644ad003194d"
+    },
+    {
+      "bytes": 7814,
+      "path": "release/0.2.1/publication/github/tag-diagnostics/47458245396/TAGGED_PROVIDER_AND_RUNTIME.json",
+      "sha256": "80bad48ef9aabfb6c5faba57e3e93e5fae3d252061b9ef7948e00645cfd3cbb7"
+    },
+    {
+      "bytes": 12030,
+      "path": "release/0.2.1/publication/github/tag-diagnostics/47458245534/ANDROID_PLATFORM_SCOPE.json",
+      "sha256": "71e7ce491746307b5a816cc07b2f95671504aed310d8e18f4735a6c16dc198a9"
+    },
+    {
+      "bytes": 102528,
+      "path": "release/0.2.1/publication/github/tag-workflows.json",
+      "sha256": "92baed73e5b55be4401be5f3a936179a809512b2688a7b75c501170a93f155d6"
+    },
+    {
+      "bytes": 7416,
+      "path": "release/0.2.1/publication/registry/REGISTRY_ARCHIVE_DOWNLOADS.json",
+      "sha256": "84aa1102b06abced56058d516b9c871cf179e6b3396f3f40a770aca897485e9b"
+    },
+    {
+      "bytes": 10679,
+      "path": "release/0.2.1/publication/registry/crates-io-v0.2.1-publication-receipt.json",
+      "sha256": "910575c6a4cb430e3acc97d0690732e7367ce54d55e4caf7a82dbf87a5309b50"
+    }
+  ],
+  "registry_versions": 12,
+  "release_commit": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+  "release_tree": "0f3fd7cd8b976b6d23f9f082c13e1cb4740e7eaa",
+  "schema_version": 1,
+  "scope": "Immutable GitHub release observations and fresh asset downloads, twelve official registry observations and archive downloads, and the actual tag workflow outcomes. Runtime evidence is bound in the release admission.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  },
+  "stable_tags": [
+    "v0.2.1",
+    "abi2-platforms-v0.2.1"
+  ],
+  "verification_tag": "v0.2.1-verified-cohort"
+}
