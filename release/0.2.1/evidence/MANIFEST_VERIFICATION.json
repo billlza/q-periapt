@@ -1,0 +1,515 @@
+{
+  "artifacts": 37,
+  "assessments": [
+    {
+      "completed": true,
+      "kind": "qperiapt.rust_sdk_release_assessment",
+      "package": "q-periapt-mlkem-native-sys",
+      "path": "release/0.2.1/evidence/rust/READBACK.json",
+      "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.rust_sdk_release_assessment",
+      "package": "q-periapt-core",
+      "path": "release/0.2.1/evidence/rust/READBACK.json",
+      "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.rust_sdk_release_assessment",
+      "package": "q-periapt-kem",
+      "path": "release/0.2.1/evidence/rust/READBACK.json",
+      "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.rust_sdk_release_assessment",
+      "package": "q-periapt-sig",
+      "path": "release/0.2.1/evidence/rust/READBACK.json",
+      "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.rust_sdk_release_assessment",
+      "package": "q-periapt-backends",
+      "path": "release/0.2.1/evidence/rust/READBACK.json",
+      "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.rust_sdk_release_assessment",
+      "package": "q-periapt-policy",
+      "path": "release/0.2.1/evidence/rust/READBACK.json",
+      "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.rust_sdk_release_assessment",
+      "package": "q-periapt-sdk",
+      "path": "release/0.2.1/evidence/rust/READBACK.json",
+      "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.rust_sdk_release_assessment",
+      "package": "q-periapt-host-store",
+      "path": "release/0.2.1/evidence/rust/READBACK.json",
+      "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.rust_sdk_release_assessment",
+      "package": "q-periapt-rustls",
+      "path": "release/0.2.1/evidence/rust/READBACK.json",
+      "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.sdk021_apple_signing_readback",
+      "package": "q-periapt-ffi",
+      "path": "release/0.2.1/evidence/apple/readback/READBACK.json",
+      "sha256": "226631f41055e26a2a07dbd8d1802b8eaa21425a1bb961dcf84e659bec137a02"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.current_apple_coexistence",
+      "package": "q-periapt-ffi",
+      "path": "release/0.2.1/evidence/apple/same-release-swiftpm/READBACK.json",
+      "sha256": "6bedbe9542d369082ef0129684264e6feac8c767680111af3207434bf504cc69"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.c_sdk_archive_readback",
+      "package": "q-periapt-ffi",
+      "path": "release/0.2.1/evidence/c-macos/READBACK.json",
+      "sha256": "3b4fa45e57bdcb908f158a1be65c597a8adfb33763db4a13bfc1022378080f52"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.jvm_sdk_archive_readback",
+      "package": "q-periapt-ffi",
+      "path": "release/0.2.1/evidence/jvm/READBACK.json",
+      "sha256": "a9a3257f7bedbb3a092714906bdfae6005e6f2e31baf3e8852cc7d6ca0743bfa"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.rust_sdk_release_assessment",
+      "package": "q-periapt-ffi",
+      "path": "release/0.2.1/evidence/rust/READBACK.json",
+      "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.android_sdk_runtime_replay",
+      "package": "q-periapt-ffi",
+      "path": "release/0.2.1/evidence/sdk-android/API23_STAGE.json",
+      "sha256": "2acd03e20db74f7ed63908af0794a9575f73e95024a3d96fd9d15222263656c1"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.android_physical_sdk_assessment",
+      "package": "q-periapt-ffi",
+      "path": "release/0.2.1/evidence/sdk-android/PHYSICAL_SDK_READBACK.json",
+      "sha256": "75625e0a6b90bd9cb6454a4bf469710aaa0c2954b5e9e79ffa0fb253167fea8b"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.native_sdk_portable_readback",
+      "package": "q-periapt-ffi",
+      "path": "release/0.2.1/evidence/sdk-native/aarch64-unknown-linux-gnu/READBACK.json",
+      "sha256": "5cd789a2753694fa98feab6c224f0fc01394b9e5ad3cf3aa85bf5c06eb37550b"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.native_sdk_portable_readback",
+      "package": "q-periapt-ffi",
+      "path": "release/0.2.1/evidence/sdk-native/x86_64-pc-windows-msvc/READBACK.json",
+      "sha256": "a5593a78a636dbd7d0654fd05c9bd49bc76a57c8fb7dcc80b481095b8fd74a2b"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.native_sdk_portable_readback",
+      "package": "q-periapt-ffi",
+      "path": "release/0.2.1/evidence/sdk-native/x86_64-unknown-linux-gnu/READBACK.json",
+      "sha256": "d33caa87faace01c3ca59a5683a985cd238550ee7b3fa40e451ef49e89b3000f"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.rust_sdk_release_assessment",
+      "package": "q-periapt-wasm",
+      "path": "release/0.2.1/evidence/rust/READBACK.json",
+      "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.policy_maintenance_archive_readback",
+      "package": "q-periapt-cli",
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/READBACK.json",
+      "sha256": "f28923c6758bffc288bfec17f8ec52e792ccaaf72dc773f8ef935f8e4fdc8b36"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.policy_maintenance_archive_readback",
+      "package": "q-periapt-cli",
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/READBACK.json",
+      "sha256": "7b3e2d4a0f999b55224aaca017e84f4bddd36ad031c16f3d89d96483d55c7b1e"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.policy_maintenance_archive_readback",
+      "package": "q-periapt-cli",
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/READBACK.json",
+      "sha256": "71e3b749a3f88d156101add672b3486d6361911cedac3844e5333cdf68053ef8"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.rust_sdk_release_assessment",
+      "package": "q-periapt-cli",
+      "path": "release/0.2.1/evidence/rust/READBACK.json",
+      "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.android_engine_archive_binding",
+      "package": "continuity-engine",
+      "path": "release/0.2.1/evidence/continuity-android/readback/ENGINE_ARCHIVE_MATCH.json",
+      "sha256": "58eabe4b89179a1e16779a7f99f3cf36c9f79a401599f1e03c1e6bc1c3ec2179"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_profile_coverage",
+      "package": "continuity-engine",
+      "path": "release/0.2.1/evidence/continuity-foreign/CONTINUITY_PROFILE_COVERAGE.json",
+      "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+      "package": "continuity-engine",
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-debug/READBACK.json",
+      "sha256": "41bafa70374544778893675b60ec1b50b74aa94aa4f2a2638b649708b78b7ca5"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+      "package": "continuity-engine",
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-release/READBACK.json",
+      "sha256": "5d2d33ecd87b247109f4a04eef9bbfa3e8ed06b373a247dde0bbb505dd1b7333"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+      "package": "continuity-engine",
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-debug/READBACK.json",
+      "sha256": "25d115bf6bc406ef85e007d22c1ae7eeacc650142e91c0899ca2f607f3b0a50f"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+      "package": "continuity-engine",
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-release/READBACK.json",
+      "sha256": "2ca39ccd530c59275e9a1589185f2bd3dfa466c6dc41121e4554f243417e8044"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+      "package": "continuity-engine",
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-debug/READBACK.json",
+      "sha256": "5175677e2ad397849369a8a25d6ab102ae72b054f867d1735c2ddcc184875540"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+      "package": "continuity-engine",
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-release/READBACK.json",
+      "sha256": "7631a4d9bad701218d42a8bcd273736af7db6e31e0e8c58f63443356a9de438a"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_candidate_package",
+      "package": "continuity-engine",
+      "path": "release/0.2.1/evidence/continuity-native/producer/CONTINUITY_PACKAGE.json",
+      "sha256": "d081a74df558a8b3977c70b5fb2c636179fc92d80f69155ede38d4be4e2a9b70"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_native_archive_readback",
+      "package": "continuity-engine",
+      "path": "release/0.2.1/evidence/continuity-native/readback/READBACK.json",
+      "sha256": "8929bfff346dd848ce5227e4ddd562afc9fae541091662518fc422d0ba860359"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.installed_macos_continuity_source_archive",
+      "package": "continuity-engine",
+      "path": "release/0.2.1/evidence/engine/MACOS_READBACK.json",
+      "sha256": "ff92e9295e1f0b376523966c798bbfed1500f69895d0407ebb738ccca0814ff5"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.windows_lifecycle_archive_readback",
+      "package": "continuity-engine",
+      "path": "release/0.2.1/evidence/windows/READBACK.json",
+      "sha256": "e2040ad5340e3a392d12cde87e9da7324893d9d178b3e12c602d686be2bd7752"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_source_archive_readback",
+      "package": "continuity-engine",
+      "path": "release/0.2.1/evidence/windows/SOURCE_ARCHIVE_READBACK.json",
+      "sha256": "92863cc6d62e536c29c35a88327dfec48c1bec882d2998765bcb82e2a5cce1b5"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.wasm_sdk_archive_readback",
+      "package": "browser-bridge",
+      "path": "release/0.2.1/evidence/wasm/READBACK.json",
+      "sha256": "98121fa4ac6ff52aa83f6804ee7c74261e37b8973cb25013d41e94352beb6c8b"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_service_installation",
+      "package": "reference-service",
+      "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_INSTALLATION.json",
+      "sha256": "a0b3eec50bf2e36f0a4abf77bc7c208ded6003b849a9d569e006532e322c3013"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_service_package",
+      "package": "reference-service",
+      "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_PACKAGE.json",
+      "sha256": "80a2c5117fcecd44b612148ba0ad025ec34a0324cca9787939cf9a85096a725b"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.service_archive_readback",
+      "package": "reference-service",
+      "path": "release/0.2.1/evidence/services/readback/READBACK.json",
+      "sha256": "bb1e763608b1d59eb67949feb9692e71933524843894060eaaeb3efc1472e8fe"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.wasm_sdk_archive_readback",
+      "package": "browser-web",
+      "path": "release/0.2.1/evidence/wasm/READBACK.json",
+      "sha256": "98121fa4ac6ff52aa83f6804ee7c74261e37b8973cb25013d41e94352beb6c8b"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_profile_coverage",
+      "package": "continuity-native",
+      "path": "release/0.2.1/evidence/continuity-foreign/CONTINUITY_PROFILE_COVERAGE.json",
+      "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+      "package": "continuity-native",
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-debug/READBACK.json",
+      "sha256": "41bafa70374544778893675b60ec1b50b74aa94aa4f2a2638b649708b78b7ca5"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+      "package": "continuity-native",
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-release/READBACK.json",
+      "sha256": "5d2d33ecd87b247109f4a04eef9bbfa3e8ed06b373a247dde0bbb505dd1b7333"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+      "package": "continuity-native",
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-debug/READBACK.json",
+      "sha256": "25d115bf6bc406ef85e007d22c1ae7eeacc650142e91c0899ca2f607f3b0a50f"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+      "package": "continuity-native",
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-release/READBACK.json",
+      "sha256": "2ca39ccd530c59275e9a1589185f2bd3dfa466c6dc41121e4554f243417e8044"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+      "package": "continuity-native",
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-debug/READBACK.json",
+      "sha256": "5175677e2ad397849369a8a25d6ab102ae72b054f867d1735c2ddcc184875540"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+      "package": "continuity-native",
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-release/READBACK.json",
+      "sha256": "7631a4d9bad701218d42a8bcd273736af7db6e31e0e8c58f63443356a9de438a"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_native_package",
+      "package": "continuity-native",
+      "path": "release/0.2.1/evidence/continuity-native/producer/CONTINUITY_NATIVE_PACKAGE.json",
+      "sha256": "3727a47271b58fbc4947b79a6eeee2fa513713f7f36550be20bbe4d526b3c3f7"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_native_archive_readback",
+      "package": "continuity-native",
+      "path": "release/0.2.1/evidence/continuity-native/readback/READBACK.json",
+      "sha256": "8929bfff346dd848ce5227e4ddd562afc9fae541091662518fc422d0ba860359"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.current_apple_coexistence",
+      "package": "continuity-swift",
+      "path": "release/0.2.1/evidence/apple/same-release-swiftpm/READBACK.json",
+      "sha256": "6bedbe9542d369082ef0129684264e6feac8c767680111af3207434bf504cc69"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_profile_coverage",
+      "package": "continuity-swift",
+      "path": "release/0.2.1/evidence/continuity-foreign/CONTINUITY_PROFILE_COVERAGE.json",
+      "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+      "package": "continuity-swift",
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-debug/READBACK.json",
+      "sha256": "5175677e2ad397849369a8a25d6ab102ae72b054f867d1735c2ddcc184875540"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+      "package": "continuity-swift",
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-release/READBACK.json",
+      "sha256": "7631a4d9bad701218d42a8bcd273736af7db6e31e0e8c58f63443356a9de438a"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_profile_coverage",
+      "package": "continuity-kotlin",
+      "path": "release/0.2.1/evidence/continuity-foreign/CONTINUITY_PROFILE_COVERAGE.json",
+      "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+      "package": "continuity-kotlin",
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-debug/READBACK.json",
+      "sha256": "25d115bf6bc406ef85e007d22c1ae7eeacc650142e91c0899ca2f607f3b0a50f"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+      "package": "continuity-kotlin",
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-release/READBACK.json",
+      "sha256": "2ca39ccd530c59275e9a1589185f2bd3dfa466c6dc41121e4554f243417e8044"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_android_build",
+      "package": "continuity-android",
+      "path": "release/0.2.1/evidence/continuity-android/producer/BUILD.json",
+      "sha256": "2d2338f288078061a5d75f293bfa56b05bf3c6deea016a43c7facd3ea2081a4b"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_android_distribution",
+      "package": "continuity-android",
+      "path": "release/0.2.1/evidence/continuity-android/producer/capsule/DISTRIBUTION.json",
+      "sha256": "b1ab4b75e2950cc796ed3c2ab12b6ae104524b482959946edf12f6123401bc22"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.android_engine_archive_binding",
+      "package": "continuity-android",
+      "path": "release/0.2.1/evidence/continuity-android/readback/ENGINE_ARCHIVE_MATCH.json",
+      "sha256": "58eabe4b89179a1e16779a7f99f3cf36c9f79a401599f1e03c1e6bc1c3ec2179"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_android_capsule_readback",
+      "package": "continuity-android",
+      "path": "release/0.2.1/evidence/continuity-android/readback/READBACK.json",
+      "sha256": "3ab406f08b49ff8f2df05a0b3be9f9db7bf21188bd87ac87b39f98d473f5d222"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_profile_coverage",
+      "package": "continuity-android",
+      "path": "release/0.2.1/evidence/continuity-foreign/CONTINUITY_PROFILE_COVERAGE.json",
+      "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+      "package": "continuity-android",
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-debug/READBACK.json",
+      "sha256": "41bafa70374544778893675b60ec1b50b74aa94aa4f2a2638b649708b78b7ca5"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+      "package": "continuity-android",
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-release/READBACK.json",
+      "sha256": "5d2d33ecd87b247109f4a04eef9bbfa3e8ed06b373a247dde0bbb505dd1b7333"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_service_installation",
+      "package": "continuity-services",
+      "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_INSTALLATION.json",
+      "sha256": "a0b3eec50bf2e36f0a4abf77bc7c208ded6003b849a9d569e006532e322c3013"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.continuity_service_package",
+      "package": "continuity-services",
+      "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_PACKAGE.json",
+      "sha256": "80a2c5117fcecd44b612148ba0ad025ec34a0324cca9787939cf9a85096a725b"
+    },
+    {
+      "completed": true,
+      "kind": "qperiapt.service_archive_readback",
+      "package": "continuity-services",
+      "path": "release/0.2.1/evidence/services/readback/READBACK.json",
+      "sha256": "bb1e763608b1d59eb67949feb9692e71933524843894060eaaeb3efc1472e8fe"
+    }
+  ],
+  "compiled_descriptor_matched": true,
+  "completed": true,
+  "exports": {
+    "continuity_c": 158,
+    "sdk_c": 51
+  },
+  "files": 132,
+  "interfaces_sha256": "61805efafdb8c9c4cfb4d22f3890eddefb41f3046cb5c34b1e7f5c860408e3c4",
+  "kind": "qperiapt.continuity_release_manifest_verification",
+  "manifest_sha256": "bc4c3c1f2331c5b001e5e0e275525bec9e30a19158af1cf8e76db10e4c373c3b",
+  "missing_release_roles": [],
+  "package_graph_sha256": "51b9835b19ab620ed4e78e275ba3b2947b1d1beb319b29def2225956b143ddaa",
+  "packages": 21,
+  "publication_performed": false,
+  "release_claim_eligible": false,
+  "roles": [
+    "android",
+    "browser",
+    "engine",
+    "kotlin",
+    "native",
+    "sdk",
+    "service",
+    "swift"
+  ],
+  "schema_version": 1,
+  "scope": "Pinned manifest, normative-file, package-definition, artifact and export identity consistency. Assessment records retain their own scope; this check does not execute their validators, establish a clean checkout, authorize a release, or perform publication.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  },
+  "spec_lock_schema_version": 2,
+  "spec_lock_sha256": "35abc96d5169a7be4a6bb3ce14351e5adeb0a5cd13afb4b7199b0688707ab447",
+  "stage": "release"
+}

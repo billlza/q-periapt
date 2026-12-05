@@ -1,0 +1,951 @@
+{
+  "base": "14c94c0d812fbdfd83a250b86a449d5aa5d6c2fe",
+  "candidate_device_assessment": {
+    "bytes": 3409,
+    "path": "release/0.2.1/evidence/sdk-android/PHYSICAL_SDK_READBACK.json",
+    "sha256": "75625e0a6b90bd9cb6454a4bf469710aaa0c2954b5e9e79ffa0fb253167fea8b"
+  },
+  "main_commit": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+  "main_parents": [
+    "14c94c0d812fbdfd83a250b86a449d5aa5d6c2fe",
+    "0966407ef44476ae0e4f16fb25951e2b46d64de6"
+  ],
+  "main_tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f",
+  "merged": true,
+  "merged_at": "2026-12-04T04:10:05Z",
+  "optional_main_outcomes": [],
+  "post_merge_ci_completed": true,
+  "post_merge_jobs": [
+    {
+      "completed_at": "2026-12-04T04:19:04Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884320",
+      "id": 144811884320,
+      "name": "rust-publish-contract"
+    },
+    {
+      "completed_at": "2026-12-04T04:36:19Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884599",
+      "id": 144811884599,
+      "name": "windows"
+    },
+    {
+      "completed_at": "2026-12-04T04:15:37Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884615",
+      "id": 144811884615,
+      "name": "abi2-linux-package (ubuntu-22.04, x86_64-unknown-linux-gnu)"
+    },
+    {
+      "completed_at": "2026-12-04T04:13:20Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884624",
+      "id": 144811884624,
+      "name": "no_std"
+    },
+    {
+      "completed_at": "2026-12-04T04:13:40Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884634",
+      "id": 144811884634,
+      "name": "feature-fence"
+    },
+    {
+      "completed_at": "2026-12-04T06:34:17Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884636",
+      "id": 144811884636,
+      "name": "continuity-spqr-reference (macos-15)"
+    },
+    {
+      "completed_at": "2026-12-04T04:15:05Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884638",
+      "id": 144811884638,
+      "name": "msrv"
+    },
+    {
+      "completed_at": "2026-12-04T07:20:01Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884653",
+      "id": 144811884653,
+      "name": "continuity-identity-candidate (macos-15, 1.98.1, release)"
+    },
+    {
+      "completed_at": "2026-12-04T05:09:57Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884666",
+      "id": 144811884666,
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.98.1, suite)"
+    },
+    {
+      "completed_at": "2026-12-04T04:15:02Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884675",
+      "id": 144811884675,
+      "name": "abi2-linux-package (ubuntu-22.04-arm, aarch64-unknown-linux-gnu)"
+    },
+    {
+      "completed_at": "2026-12-04T04:56:21Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884679",
+      "id": 144811884679,
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.98.1, capacity)"
+    },
+    {
+      "completed_at": "2026-12-04T04:21:10Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884682",
+      "id": 144811884682,
+      "name": "continuity-spqr-reference (ubuntu-24.04)"
+    },
+    {
+      "completed_at": "2026-12-04T05:01:17Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884684",
+      "id": 144811884684,
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.90.0, capacity)"
+    },
+    {
+      "completed_at": "2026-12-04T04:15:51Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884692",
+      "id": 144811884692,
+      "name": "cross (riscv64gc-unknown-linux-gnu)"
+    },
+    {
+      "completed_at": "2026-12-04T04:36:25Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884695",
+      "id": 144811884695,
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.98.1, release)"
+    },
+    {
+      "completed_at": "2026-12-04T10:21:09Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884705",
+      "id": 144811884705,
+      "name": "continuity-identity-candidate (macos-15, 1.98.1, capacity)"
+    },
+    {
+      "completed_at": "2026-12-04T09:58:41Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884711",
+      "id": 144811884711,
+      "name": "continuity-identity-candidate (macos-15, 1.98.1, suite)"
+    },
+    {
+      "completed_at": "2026-12-04T04:15:59Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884727",
+      "id": 144811884727,
+      "name": "audit"
+    },
+    {
+      "completed_at": "2026-12-04T04:24:08Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884752",
+      "id": 144811884752,
+      "name": "bindings-kotlin"
+    },
+    {
+      "completed_at": "2026-12-04T05:04:01Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884758",
+      "id": 144811884758,
+      "name": "tamarin-proof"
+    },
+    {
+      "completed_at": "2026-12-04T04:13:22Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884760",
+      "id": 144811884760,
+      "name": "sidechannel"
+    },
+    {
+      "completed_at": "2026-12-04T04:13:43Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884768",
+      "id": 144811884768,
+      "name": "Binary CT [aarch64-native]"
+    },
+    {
+      "completed_at": "2026-12-04T04:15:40Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884769",
+      "id": 144811884769,
+      "name": "formal-easycrypt"
+    },
+    {
+      "completed_at": "2026-12-04T04:16:14Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884794",
+      "id": 144811884794,
+      "name": "hqc-draft-candidate"
+    },
+    {
+      "completed_at": "2026-12-04T04:15:14Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884795",
+      "id": 144811884795,
+      "name": "Binary CT [x86_64-portable]"
+    },
+    {
+      "completed_at": "2026-12-04T06:12:59Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884798",
+      "id": 144811884798,
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.90.0, suite)"
+    },
+    {
+      "completed_at": "2026-12-04T04:30:36Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884809",
+      "id": 144811884809,
+      "name": "check"
+    },
+    {
+      "completed_at": "2026-12-04T04:23:00Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884821",
+      "id": 144811884821,
+      "name": "fuzz"
+    },
+    {
+      "completed_at": "2026-12-04T04:38:59Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884843",
+      "id": 144811884843,
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.98.1, enrollment-root-transferred)"
+    },
+    {
+      "completed_at": "2026-12-04T04:25:05Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884862",
+      "id": 144811884862,
+      "name": "proverif-proof"
+    },
+    {
+      "completed_at": "2026-12-04T04:33:51Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884874",
+      "id": 144811884874,
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.98.1, roster-capacity)"
+    },
+    {
+      "completed_at": "2026-12-04T04:18:25Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884885",
+      "id": 144811884885,
+      "name": "abi2-windows-package-2022"
+    },
+    {
+      "completed_at": "2026-12-04T04:59:23Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884896",
+      "id": 144811884896,
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.98.1, enrollment-root-next-attempt)"
+    },
+    {
+      "completed_at": "2026-12-04T04:22:24Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884909",
+      "id": 144811884909,
+      "name": "pq-optional-backends"
+    },
+    {
+      "completed_at": "2026-12-04T04:14:46Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884911",
+      "id": 144811884911,
+      "name": "formal-proof"
+    },
+    {
+      "completed_at": "2026-12-04T05:08:57Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884918",
+      "id": 144811884918,
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.90.0, release)"
+    },
+    {
+      "completed_at": "2026-12-04T04:21:42Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884925",
+      "id": 144811884925,
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.90.0, enrollment-account-root)"
+    },
+    {
+      "completed_at": "2026-12-04T04:46:21Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884930",
+      "id": 144811884930,
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.90.0, enrollment-other)"
+    },
+    {
+      "completed_at": "2026-12-04T05:49:21Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811884935",
+      "id": 144811884935,
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.90.0, enrollment-root-next-attempt)"
+    },
+    {
+      "completed_at": "2026-12-04T05:11:50Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811885012",
+      "id": 144811885012,
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.90.0, enrollment-root-transferred)"
+    },
+    {
+      "completed_at": "2026-12-04T05:17:52Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811885055",
+      "id": 144811885055,
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.98.1, enrollment-account-root)"
+    },
+    {
+      "completed_at": "2026-12-04T05:11:38Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811885076",
+      "id": 144811885076,
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.90.0, roster-capacity)"
+    },
+    {
+      "completed_at": "2026-12-04T05:16:07Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811885133",
+      "id": 144811885133,
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.98.1, enrollment-other)"
+    },
+    {
+      "completed_at": "2026-12-04T04:22:12Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811885191",
+      "id": 144811885191,
+      "name": "riscv64-run"
+    },
+    {
+      "completed_at": "2026-12-04T04:37:38Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811885192",
+      "id": 144811885192,
+      "name": "transport"
+    },
+    {
+      "completed_at": "2026-12-04T05:10:40Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811885230",
+      "id": 144811885230,
+      "name": "cross (wasm32-unknown-unknown)"
+    },
+    {
+      "completed_at": "2026-12-04T04:37:09Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811885268",
+      "id": 144811885268,
+      "name": "bindings-wasm"
+    },
+    {
+      "completed_at": "2026-12-04T05:11:14Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811885311",
+      "id": 144811885311,
+      "name": "cross (x86_64-unknown-linux-gnu)"
+    },
+    {
+      "completed_at": "2026-12-04T06:36:28Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811885346",
+      "id": 144811885346,
+      "name": "bindings-swift"
+    },
+    {
+      "completed_at": "2026-12-04T04:41:50Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811885354",
+      "id": 144811885354,
+      "name": "x86-avx2-candidate"
+    },
+    {
+      "completed_at": "2026-12-04T04:43:13Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811885360",
+      "id": 144811885360,
+      "name": "bindings-android-aar"
+    },
+    {
+      "completed_at": "2026-12-04T04:26:59Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811885389",
+      "id": 144811885389,
+      "name": "cross-compiler (stable)"
+    },
+    {
+      "completed_at": "2026-12-04T04:32:29Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811885406",
+      "id": 144811885406,
+      "name": "cross-compiler (nightly)"
+    },
+    {
+      "completed_at": "2026-12-04T04:20:39Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811885408",
+      "id": 144811885408,
+      "name": "standard-tls-interop"
+    },
+    {
+      "completed_at": "2026-12-04T04:26:17Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811885436",
+      "id": 144811885436,
+      "name": "cross-compiler (beta)"
+    },
+    {
+      "completed_at": "2026-12-04T05:17:11Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144811885442",
+      "id": 144811885442,
+      "name": "cross (aarch64-unknown-linux-gnu)"
+    },
+    {
+      "completed_at": "2026-12-04T13:56:13Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144815549437",
+      "id": 144815549437,
+      "name": "continuity-android-aar-arm64"
+    },
+    {
+      "completed_at": "2026-12-04T06:15:17Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144815549484",
+      "id": 144815549484,
+      "name": "continuity-installed-rust"
+    },
+    {
+      "completed_at": "2026-12-04T04:35:14Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144815549502",
+      "id": 144815549502,
+      "name": "policy-maintenance-package (ubuntu-22.04, x86_64-unknown-linux-gnu)"
+    },
+    {
+      "completed_at": "2026-12-04T14:34:32Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144815549520",
+      "id": 144815549520,
+      "name": "policy-maintenance-package (macos-15, aarch64-apple-darwin)"
+    },
+    {
+      "completed_at": "2026-12-04T04:30:21Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144815549555",
+      "id": 144815549555,
+      "name": "policy-maintenance-package (ubuntu-22.04-arm, aarch64-unknown-linux-gnu)"
+    },
+    {
+      "completed_at": "2026-12-04T21:22:01Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144815549558",
+      "id": 144815549558,
+      "name": "continuity-installed-kotlin-debug"
+    },
+    {
+      "completed_at": "2026-12-04T18:50:23Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144815549567",
+      "id": 144815549567,
+      "name": "continuity-installed-android-debug"
+    },
+    {
+      "completed_at": "2026-12-04T13:42:14Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144815549572",
+      "id": 144815549572,
+      "name": "continuity-installed-swift-release"
+    },
+    {
+      "completed_at": "2026-12-04T17:45:40Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144815549573",
+      "id": 144815549573,
+      "name": "continuity-installed-android-release"
+    },
+    {
+      "completed_at": "2026-12-05T00:46:01Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144815549635",
+      "id": 144815549635,
+      "name": "continuity-installed-kotlin-release"
+    },
+    {
+      "completed_at": "2026-12-05T00:35:05Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144815549668",
+      "id": 144815549668,
+      "name": "continuity-installed-swift-debug"
+    },
+    {
+      "completed_at": "2026-12-04T06:39:15Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144825412764",
+      "id": 144825412764,
+      "name": "bindings-android-runtime-16k"
+    },
+    {
+      "completed_at": "2026-12-04T06:43:12Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144825412792",
+      "id": 144825412792,
+      "name": "bindings-android-runtime-minimum"
+    },
+    {
+      "completed_at": "2026-12-04T06:46:11Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144874536440",
+      "id": 144874536440,
+      "name": "bindings-android-runtime-replay-api35-16k"
+    },
+    {
+      "completed_at": "2026-12-04T06:46:43Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/144874536488",
+      "id": 144874536488,
+      "name": "bindings-android-runtime-replay-api23-4k"
+    },
+    {
+      "completed_at": "2026-12-05T00:50:26Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715/job/145471975302",
+      "id": 145471975302,
+      "name": "continuity-installed-coverage"
+    }
+  ],
+  "post_merge_run": {
+    "conclusion": "success",
+    "head_sha": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+    "html_url": "https://github.com/billlza/q-periapt/actions/runs/47264550715",
+    "id": 47264550715,
+    "run_attempt": 1,
+    "updated_at": "2026-12-05T00:50:26Z"
+  },
+  "post_merge_workflows": {
+    "CodeQL": "success",
+    "Continuity reference account": "success",
+    "Continuity service distribution": "success",
+    "Independent Continuity interoperability": "success",
+    "Installed Windows Continuity lifecycle": "success",
+    "ci": "success"
+  },
+  "protection": {
+    "checks": [
+      {
+        "app_id": 15368,
+        "context": "abi2-linux-package (ubuntu-22.04, x86_64-unknown-linux-gnu)"
+      },
+      {
+        "app_id": 15368,
+        "context": "abi2-linux-package (ubuntu-22.04-arm, aarch64-unknown-linux-gnu)"
+      },
+      {
+        "app_id": 15368,
+        "context": "audit"
+      },
+      {
+        "app_id": 15368,
+        "context": "bindings-kotlin"
+      },
+      {
+        "app_id": 15368,
+        "context": "bindings-swift"
+      },
+      {
+        "app_id": 15368,
+        "context": "bindings-wasm"
+      },
+      {
+        "app_id": 15368,
+        "context": "cross (aarch64-unknown-linux-gnu)"
+      },
+      {
+        "app_id": 15368,
+        "context": "cross (riscv64gc-unknown-linux-gnu)"
+      },
+      {
+        "app_id": 15368,
+        "context": "cross (wasm32-unknown-unknown)"
+      },
+      {
+        "app_id": 15368,
+        "context": "cross (x86_64-unknown-linux-gnu)"
+      },
+      {
+        "app_id": 15368,
+        "context": "cross-compiler (beta)"
+      },
+      {
+        "app_id": 15368,
+        "context": "cross-compiler (nightly)"
+      },
+      {
+        "app_id": 15368,
+        "context": "cross-compiler (stable)"
+      },
+      {
+        "app_id": 15368,
+        "context": "feature-fence"
+      },
+      {
+        "app_id": 15368,
+        "context": "formal-easycrypt"
+      },
+      {
+        "app_id": 15368,
+        "context": "formal-proof"
+      },
+      {
+        "app_id": 15368,
+        "context": "fuzz"
+      },
+      {
+        "app_id": 15368,
+        "context": "no_std"
+      },
+      {
+        "app_id": 15368,
+        "context": "pq-optional-backends"
+      },
+      {
+        "app_id": 15368,
+        "context": "proverif-proof"
+      },
+      {
+        "app_id": 15368,
+        "context": "riscv64-run"
+      },
+      {
+        "app_id": 15368,
+        "context": "sidechannel"
+      },
+      {
+        "app_id": 15368,
+        "context": "tamarin-proof"
+      },
+      {
+        "app_id": 15368,
+        "context": "transport"
+      },
+      {
+        "app_id": 15368,
+        "context": "abi2-windows-package-2022"
+      },
+      {
+        "app_id": 15368,
+        "context": "Binary CT [x86_64-portable]"
+      },
+      {
+        "app_id": 15368,
+        "context": "bindings-android-aar"
+      },
+      {
+        "app_id": 15368,
+        "context": "hqc-draft-candidate"
+      },
+      {
+        "app_id": 15368,
+        "context": "msrv"
+      },
+      {
+        "app_id": 15368,
+        "context": "rust-publish-contract"
+      },
+      {
+        "app_id": 15368,
+        "context": "windows"
+      },
+      {
+        "app_id": 15368,
+        "context": "Binary CT [aarch64-native]"
+      },
+      {
+        "app_id": 15368,
+        "context": "check"
+      }
+    ],
+    "contexts": [
+      "abi2-linux-package (ubuntu-22.04, x86_64-unknown-linux-gnu)",
+      "abi2-linux-package (ubuntu-22.04-arm, aarch64-unknown-linux-gnu)",
+      "audit",
+      "bindings-kotlin",
+      "bindings-swift",
+      "bindings-wasm",
+      "cross (aarch64-unknown-linux-gnu)",
+      "cross (riscv64gc-unknown-linux-gnu)",
+      "cross (wasm32-unknown-unknown)",
+      "cross (x86_64-unknown-linux-gnu)",
+      "cross-compiler (beta)",
+      "cross-compiler (nightly)",
+      "cross-compiler (stable)",
+      "feature-fence",
+      "formal-easycrypt",
+      "formal-proof",
+      "fuzz",
+      "no_std",
+      "pq-optional-backends",
+      "proverif-proof",
+      "riscv64-run",
+      "sidechannel",
+      "tamarin-proof",
+      "transport",
+      "abi2-windows-package-2022",
+      "Binary CT [x86_64-portable]",
+      "bindings-android-aar",
+      "hqc-draft-candidate",
+      "msrv",
+      "rust-publish-contract",
+      "windows",
+      "Binary CT [aarch64-native]",
+      "check"
+    ],
+    "strict": true
+  },
+  "pull_head": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+  "pull_request": 215,
+  "required_checks": [
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739671308",
+      "name": "bindings-wasm",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739658884",
+      "name": "feature-fence",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739651789",
+      "name": "bindings-swift",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739641800",
+      "name": "riscv64-run",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739671394",
+      "name": "hqc-draft-candidate",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739657185",
+      "name": "formal-easycrypt",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739665595",
+      "name": "sidechannel",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739670656",
+      "name": "cross-compiler (nightly)",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739657344",
+      "name": "cross-compiler (stable)",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739661266",
+      "name": "audit",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739651117",
+      "name": "fuzz",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739634317",
+      "name": "no_std",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739671959",
+      "name": "cross-compiler (beta)",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739646409",
+      "name": "abi2-linux-package (ubuntu-22.04-arm, aarch64-unknown-linux-gnu)",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739676320",
+      "name": "check",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739661045",
+      "name": "Binary CT [aarch64-native]",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739662389",
+      "name": "abi2-windows-package-2022",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739653864",
+      "name": "cross (riscv64gc-unknown-linux-gnu)",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739583961",
+      "name": "pq-optional-backends",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739661611",
+      "name": "transport",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739669021",
+      "name": "bindings-kotlin",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739672407",
+      "name": "Binary CT [x86_64-portable]",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739676215",
+      "name": "msrv",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739638385",
+      "name": "cross (wasm32-unknown-unknown)",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739665661",
+      "name": "formal-proof",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739676788",
+      "name": "cross (aarch64-unknown-linux-gnu)",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739645549",
+      "name": "windows",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739585006",
+      "name": "proverif-proof",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739643743",
+      "name": "cross (x86_64-unknown-linux-gnu)",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739650054",
+      "name": "bindings-android-aar",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739583731",
+      "name": "rust-publish-contract",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739633610",
+      "name": "abi2-linux-package (ubuntu-22.04, x86_64-unknown-linux-gnu)",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    },
+    {
+      "bucket": "pass",
+      "link": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739585468",
+      "name": "tamarin-proof",
+      "state": "SUCCESS",
+      "workflow": "ci"
+    }
+  ],
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

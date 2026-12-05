@@ -1,0 +1,77 @@
+{
+  "assets": [
+    {
+      "file": {
+        "bytes": 190642966,
+        "path": "release/0.2.1/assets/platform/INDEPENDENT_macos_source_part01.zip",
+        "sha256": "490f18fc7d3a5b90b6c5e6b1b90b2531dc509b549880a5980d0aff1cddaf360a"
+      },
+      "name": "INDEPENDENT_macos_source_part01.zip"
+    },
+    {
+      "file": {
+        "bytes": 161922667,
+        "path": "release/0.2.1/assets/platform/INDEPENDENT_macos_source_part02.zip",
+        "sha256": "e9f42aa5440ffbec7e674110e3599bc61fff9937eb45357b46a8702411ccf999"
+      },
+      "name": "INDEPENDENT_macos_source_part02.zip"
+    },
+    {
+      "file": {
+        "bytes": 2354,
+        "path": "release/0.2.1/assets/platform/INDEPENDENT_macos_source_INDEX.json",
+        "sha256": "865fe4d2d5e82d38c097265c527e8f22adea56d11a109955fe2122deedd89874"
+      },
+      "name": "INDEPENDENT_macos_source_INDEX.json"
+    },
+    {
+      "file": {
+        "bytes": 191496699,
+        "path": "release/0.2.1/assets/platform/INDEPENDENT_macos_installed_part01.zip",
+        "sha256": "896f2578068d6cad0cc81805b69a3836587dadb492d98ef5dfa439d4cacc0bca"
+      },
+      "name": "INDEPENDENT_macos_installed_part01.zip"
+    },
+    {
+      "file": {
+        "bytes": 109234845,
+        "path": "release/0.2.1/assets/platform/INDEPENDENT_macos_installed_part02.zip",
+        "sha256": "5b02ea2680d4563d8ceb99724555b4f3d05fb8d447038f895309f9ed1d091327"
+      },
+      "name": "INDEPENDENT_macos_installed_part02.zip"
+    },
+    {
+      "file": {
+        "bytes": 2375,
+        "path": "release/0.2.1/assets/platform/INDEPENDENT_macos_installed_INDEX.json",
+        "sha256": "3cc47c61a66868e87bf8cff754a94c89ba0045367db4408e137bcd63e44f6711"
+      },
+      "name": "INDEPENDENT_macos_installed_INDEX.json"
+    }
+  ],
+  "completed": true,
+  "kind": "qperiapt.original_independent_archive_transport",
+  "package_bindings": {},
+  "records": [
+    {
+      "bytes": 2354,
+      "path": "release/0.2.1/evidence/independent/original-index/INDEPENDENT_macos_source_INDEX.json",
+      "sha256": "865fe4d2d5e82d38c097265c527e8f22adea56d11a109955fe2122deedd89874"
+    },
+    {
+      "bytes": 2375,
+      "path": "release/0.2.1/evidence/independent/original-index/INDEPENDENT_macos_installed_INDEX.json",
+      "sha256": "3cc47c61a66868e87bf8cff754a94c89ba0045367db4408e137bcd63e44f6711"
+    },
+    {
+      "bytes": 4717,
+      "path": "release/0.2.1/evidence/independent/original-index/macos-packager.py",
+      "sha256": "8aa1b963ab86e2717341f2cff73f6918e1f9818ee98ff09a4a6ea9a072d13b7c"
+    }
+  ],
+  "scope": "Complete original macos source and installed execution captures, preserved byte-for-byte in bounded slice envelopes with fresh reconstruction verification. Original phase readback and cross-host completion retain separate decisions.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

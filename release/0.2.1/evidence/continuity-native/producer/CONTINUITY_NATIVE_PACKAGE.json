@@ -1,0 +1,66 @@
+{
+  "abi": "qpc-owner/1",
+  "archive": {
+    "bytes": 4968732,
+    "path": "q-periapt-continuity-native-0.2.1-x86_64-unknown-linux-gnu.zip",
+    "sha256": "8dab83acc4315350ec6f8c6a7ec3795cbfd8f3a22d1f944f99fae03e45790422"
+  },
+  "c_execution": {
+    "bytes": 7232034,
+    "file": "C_CONSUMER.json",
+    "sha256": "4a06a58918648244e9b3927159755efba008f258c672a47091e92cd90885242c"
+  },
+  "completed": true,
+  "installed_members_verified": true,
+  "installed_probe": {
+    "completed": true,
+    "sha256": "7aa34dbde69b570982927315573df3ef6bf6da916726f60f61b9bb3cc76b72a8"
+  },
+  "kind": "qperiapt.continuity_native_package",
+  "name": "q-periapt-continuity-native",
+  "native": {
+    "bytes": 10885072,
+    "loader_search_path": null,
+    "needed": [
+      "ld-linux-x86-64.so.2",
+      "libc.so.6",
+      "libgcc_s.so.1"
+    ],
+    "owner_exports": 158,
+    "sha256": "6cfeb0b62abdacbac5490d04ff50854528a90b743dfc25a8e09c21797ebcb264",
+    "soname": "libq_periapt_continuity_c_consumer.so",
+    "symbol_versions": [
+      "GCC_3.0",
+      "GCC_3.3",
+      "GCC_4.2.0",
+      "GLIBC_2.10",
+      "GLIBC_2.14",
+      "GLIBC_2.16",
+      "GLIBC_2.17",
+      "GLIBC_2.18",
+      "GLIBC_2.2.5",
+      "GLIBC_2.25",
+      "GLIBC_2.28",
+      "GLIBC_2.3",
+      "GLIBC_2.3.2",
+      "GLIBC_2.3.4",
+      "GLIBC_2.30",
+      "GLIBC_2.33",
+      "GLIBC_2.34",
+      "GLIBC_2.38",
+      "GLIBC_2.4",
+      "GLIBC_2.9"
+    ]
+  },
+  "publication_performed": false,
+  "qualified_library_unchanged": true,
+  "release_claim_eligible": false,
+  "schema_version": 1,
+  "scope": "unchanged qualified Linux Release C owner, deterministic archive readback and relocated public C probe",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  },
+  "target": "x86_64-unknown-linux-gnu",
+  "version": "0.2.1"
+}

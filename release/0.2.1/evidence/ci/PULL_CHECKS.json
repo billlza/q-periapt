@@ -1,0 +1,1092 @@
+{
+  "checked_utc": "2026-12-04T04:01:03Z",
+  "checks": [
+    {
+      "completedAt": "2026-12-03T15:48:01Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144377016797",
+      "name": "Analyze (actions)",
+      "startedAt": "2026-12-03T15:47:03Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "completedAt": "2026-12-03T15:40:05Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170110/job/144376766416",
+      "name": "continuity-evidence",
+      "startedAt": "2026-12-03T15:39:32Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity focused regressions"
+    },
+    {
+      "completedAt": "2026-12-03T16:21:13Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170117/job/144545627236",
+      "name": "account-validation (ubuntu-24.04, x86_64)",
+      "startedAt": "2026-12-03T15:54:12Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T16:12:46Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141148904/job/144377185878",
+      "name": "account-validation (ubuntu-24.04, x86_64)",
+      "startedAt": "2026-12-03T15:44:31Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T15:39:59Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170189/job/144376766720",
+      "name": "directory-format",
+      "startedAt": "2026-12-03T15:39:33Z",
+      "status": "COMPLETED",
+      "workflowName": "Directory lease contract"
+    },
+    {
+      "completedAt": "2026-12-03T16:38:28Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141148842/job/144376885274",
+      "name": "bootstrap (ubuntu-24.04, x86_64, source)",
+      "startedAt": "2026-12-03T15:39:40Z",
+      "status": "COMPLETED",
+      "workflowName": "Independent Continuity interoperability"
+    },
+    {
+      "completedAt": "2026-12-03T15:47:54Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170098/job/144376765449",
+      "name": "sdk-package",
+      "startedAt": "2026-12-03T15:39:30Z",
+      "status": "COMPLETED",
+      "workflowName": "Installed Windows Continuity lifecycle"
+    },
+    {
+      "completedAt": "2026-12-03T15:59:55Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739676320",
+      "name": "check",
+      "startedAt": "2026-12-03T15:40:01Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:41:39Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144377016375",
+      "name": "Analyze (c-cpp)",
+      "startedAt": "2026-12-03T15:40:05Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "completedAt": "2026-12-03T15:41:49Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170110/job/144376767113",
+      "name": "continuity-publication",
+      "startedAt": "2026-12-03T15:39:33Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity focused regressions"
+    },
+    {
+      "completedAt": "2026-12-03T17:58:07Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170117/job/144545641494",
+      "name": "account-validation (macos-15, arm64)",
+      "startedAt": "2026-12-03T17:19:41Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T17:51:36Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141148904/job/144377186500",
+      "name": "account-validation (macos-15, arm64)",
+      "startedAt": "2026-12-03T17:15:25Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T15:43:20Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170189/job/144376767316",
+      "name": "directory-behavior",
+      "startedAt": "2026-12-03T15:39:32Z",
+      "status": "COMPLETED",
+      "workflowName": "Directory lease contract"
+    },
+    {
+      "completedAt": "2026-12-03T17:09:46Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141148842/job/144376885835",
+      "name": "bootstrap (macos-15, arm64, source)",
+      "startedAt": "2026-12-03T15:40:03Z",
+      "status": "COMPLETED",
+      "workflowName": "Independent Continuity interoperability"
+    },
+    {
+      "completedAt": "2026-12-03T15:46:21Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144377016585",
+      "name": "Analyze (java-kotlin)",
+      "startedAt": "2026-12-03T15:43:27Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "completedAt": "2026-12-03T16:05:19Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170117/job/144545626606",
+      "name": "account-exchange (ubuntu-24.04, x86_64)",
+      "startedAt": "2026-12-03T15:41:52Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T16:22:08Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141148904/job/144377186511",
+      "name": "account-exchange (ubuntu-24.04, x86_64)",
+      "startedAt": "2026-12-03T15:57:48Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T16:31:46Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141148842/job/144376886005",
+      "name": "bootstrap (ubuntu-24.04, x86_64, installed)",
+      "startedAt": "2026-12-03T15:39:40Z",
+      "status": "COMPLETED",
+      "workflowName": "Independent Continuity interoperability"
+    },
+    {
+      "completedAt": "2026-12-03T15:48:35Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144377016546",
+      "name": "Analyze (python)",
+      "startedAt": "2026-12-03T15:44:12Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "completedAt": "2026-12-03T22:13:43Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170117/job/144545535586",
+      "name": "account-exchange (macos-15, arm64)",
+      "startedAt": "2026-12-03T21:22:24Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T19:30:45Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141148904/job/144377186392",
+      "name": "account-exchange (macos-15, arm64)",
+      "startedAt": "2026-12-03T18:38:29Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T16:59:32Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141148842/job/144376885928",
+      "name": "bootstrap (macos-15, arm64, installed)",
+      "startedAt": "2026-12-03T15:40:04Z",
+      "status": "COMPLETED",
+      "workflowName": "Independent Continuity interoperability"
+    },
+    {
+      "completedAt": "2026-12-03T16:26:04Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144377016763",
+      "name": "Analyze (swift)",
+      "startedAt": "2026-12-03T16:00:08Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "completedAt": "2026-12-03T16:18:09Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144377017150",
+      "name": "Analyze Rust (native)",
+      "startedAt": "2026-12-03T15:47:27Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "completedAt": "2026-12-03T15:56:47Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170117/job/144545539382",
+      "name": "root-continuation / root (ubuntu-24.04, x86_64)",
+      "startedAt": "2026-12-03T15:43:22Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T16:21:54Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141148904/job/144377186877",
+      "name": "root-continuation / root (ubuntu-24.04, x86_64)",
+      "startedAt": "2026-12-03T16:01:50Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T15:52:46Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170098/job/144382869170",
+      "name": "prepare",
+      "startedAt": "2026-12-03T15:48:18Z",
+      "status": "COMPLETED",
+      "workflowName": "Installed Windows Continuity lifecycle"
+    },
+    {
+      "completedAt": "2026-12-03T15:49:25Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739583731",
+      "name": "rust-publish-contract",
+      "startedAt": "2026-12-03T15:39:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:15:27Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144377016518",
+      "name": "Analyze Rust (wasm)",
+      "startedAt": "2026-12-03T15:44:46Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "completedAt": "2026-12-03T19:42:54Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170117/job/144545645692",
+      "name": "root-continuation / root (macos-15, arm64)",
+      "startedAt": "2026-12-03T18:56:34Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T20:18:50Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141148904/job/144377186850",
+      "name": "root-continuation / root (macos-15, arm64)",
+      "startedAt": "2026-12-03T19:30:57Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T16:20:43Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144377016718",
+      "name": "Analyze Rust (windows)",
+      "startedAt": "2026-12-03T15:44:46Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "completedAt": "2026-12-03T17:04:39Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144377016017",
+      "name": "Prepare Rust (macos)",
+      "startedAt": "2026-12-03T16:35:27Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "completedAt": "2026-12-03T16:01:58Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170117/job/144545538382",
+      "name": "root-winner / root (ubuntu-24.04, x86_64)",
+      "startedAt": "2026-12-03T15:49:28Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T16:01:27Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141148904/job/144377186747",
+      "name": "root-winner / root (ubuntu-24.04, x86_64)",
+      "startedAt": "2026-12-03T15:48:25Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T16:20:15Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170098/job/144386352966",
+      "name": "native (windows-2022, debug)",
+      "startedAt": "2026-12-03T15:56:34Z",
+      "status": "COMPLETED",
+      "workflowName": "Installed Windows Continuity lifecycle"
+    },
+    {
+      "completedAt": "2026-12-03T16:05:03Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739645549",
+      "name": "windows",
+      "startedAt": "2026-12-03T15:39:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T19:21:51Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170117/job/144545539006",
+      "name": "root-winner / root (macos-15, arm64)",
+      "startedAt": "2026-12-03T18:58:11Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T18:24:42Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141148904/job/144377186267",
+      "name": "root-winner / root (macos-15, arm64)",
+      "startedAt": "2026-12-03T17:58:10Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T16:30:40Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170098/job/144386353107",
+      "name": "native (windows-2022, release)",
+      "startedAt": "2026-12-03T15:56:50Z",
+      "status": "COMPLETED",
+      "workflowName": "Installed Windows Continuity lifecycle"
+    },
+    {
+      "completedAt": "2026-12-03T16:24:09Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170098/job/144386353088",
+      "name": "native (windows-2025, debug)",
+      "startedAt": "2026-12-03T15:59:37Z",
+      "status": "COMPLETED",
+      "workflowName": "Installed Windows Continuity lifecycle"
+    },
+    {
+      "completedAt": "2026-12-03T16:33:01Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170098/job/144386353028",
+      "name": "native (windows-2025, release)",
+      "startedAt": "2026-12-03T16:05:24Z",
+      "status": "COMPLETED",
+      "workflowName": "Installed Windows Continuity lifecycle"
+    },
+    {
+      "completedAt": "2026-12-03T17:28:49Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144437914637",
+      "name": "Analyze Rust (macos)",
+      "startedAt": "2026-12-03T17:04:42Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "completedAt": "2026-12-03T15:59:34Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170117/job/144545604137",
+      "name": "root-unactivated / root (ubuntu-24.04, x86_64)",
+      "startedAt": "2026-12-03T15:52:50Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T15:55:36Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141148904/job/144377186539",
+      "name": "root-unactivated / root (ubuntu-24.04, x86_64)",
+      "startedAt": "2026-12-03T15:47:56Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T16:36:11Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170098/job/144415320821",
+      "name": "public-readback (windows-2022)",
+      "startedAt": "2026-12-03T16:33:05Z",
+      "status": "COMPLETED",
+      "workflowName": "Installed Windows Continuity lifecycle"
+    },
+    {
+      "completedAt": "2026-12-03T15:51:45Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739662389",
+      "name": "abi2-windows-package-2022",
+      "startedAt": "2026-12-03T15:39:52Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T17:15:22Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170117/job/144545635887",
+      "name": "root-unactivated / root (macos-15, arm64)",
+      "startedAt": "2026-12-03T16:59:35Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T18:38:26Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141148904/job/144377186713",
+      "name": "root-unactivated / root (macos-15, arm64)",
+      "startedAt": "2026-12-03T18:24:46Z",
+      "status": "COMPLETED",
+      "workflowName": "Continuity reference account"
+    },
+    {
+      "completedAt": "2026-12-03T16:37:41Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170098/job/144415320868",
+      "name": "public-readback (windows-2025)",
+      "startedAt": "2026-12-03T16:33:05Z",
+      "status": "COMPLETED",
+      "workflowName": "Installed Windows Continuity lifecycle"
+    },
+    {
+      "completedAt": "2026-12-03T17:33:02Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144454804217",
+      "name": "Validate and publish Rust target analyses",
+      "startedAt": "2026-12-03T17:28:52Z",
+      "status": "COMPLETED",
+      "workflowName": "CodeQL"
+    },
+    {
+      "completedAt": "2026-12-03T15:45:23Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739633610",
+      "name": "abi2-linux-package (ubuntu-22.04, x86_64-unknown-linux-gnu)",
+      "startedAt": "2026-12-03T15:39:50Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:45:44Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739646409",
+      "name": "abi2-linux-package (ubuntu-22.04-arm, aarch64-unknown-linux-gnu)",
+      "startedAt": "2026-12-03T15:40:07Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:48:22Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739634317",
+      "name": "no_std",
+      "startedAt": "2026-12-03T15:45:10Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:47:06Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739643743",
+      "name": "cross (x86_64-unknown-linux-gnu)",
+      "startedAt": "2026-12-03T15:39:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:44:28Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739676788",
+      "name": "cross (aarch64-unknown-linux-gnu)",
+      "startedAt": "2026-12-03T15:39:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:44:43Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739653864",
+      "name": "cross (riscv64gc-unknown-linux-gnu)",
+      "startedAt": "2026-12-03T15:39:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:43:25Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739638385",
+      "name": "cross (wasm32-unknown-unknown)",
+      "startedAt": "2026-12-03T15:39:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:56:31Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739641800",
+      "name": "riscv64-run",
+      "startedAt": "2026-12-03T15:51:48Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:54:08Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739657344",
+      "name": "cross-compiler (stable)",
+      "startedAt": "2026-12-03T15:48:04Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:47:24Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739671959",
+      "name": "cross-compiler (beta)",
+      "startedAt": "2026-12-03T15:43:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:54:00Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739670656",
+      "name": "cross-compiler (nightly)",
+      "startedAt": "2026-12-03T15:48:05Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:45:07Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739676215",
+      "name": "msrv",
+      "startedAt": "2026-12-03T15:39:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:53:03Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739665595",
+      "name": "sidechannel",
+      "startedAt": "2026-12-03T15:48:38Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:44:10Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739672407",
+      "name": "Binary CT [x86_64-portable]",
+      "startedAt": "2026-12-03T15:39:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:43:48Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739661045",
+      "name": "Binary CT [aarch64-native]",
+      "startedAt": "2026-12-03T15:39:54Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:53:55Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739658091",
+      "name": "x86-avx2-candidate",
+      "startedAt": "2026-12-03T15:48:59Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:44:45Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739661611",
+      "name": "transport",
+      "startedAt": "2026-12-03T15:39:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:44:43Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739642765",
+      "name": "standard-tls-interop",
+      "startedAt": "2026-12-03T15:39:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:23:09Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739671308",
+      "name": "bindings-wasm",
+      "startedAt": "2026-12-03T16:05:06Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:52:59Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739651117",
+      "name": "fuzz",
+      "startedAt": "2026-12-03T15:47:08Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:35:23Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739651789",
+      "name": "bindings-swift",
+      "startedAt": "2026-12-03T15:53:10Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:50:35Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739669021",
+      "name": "bindings-kotlin",
+      "startedAt": "2026-12-03T15:39:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:48:00Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739650054",
+      "name": "bindings-android-aar",
+      "startedAt": "2026-12-03T15:39:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:54:57Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739661266",
+      "name": "audit",
+      "startedAt": "2026-12-03T15:48:03Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:48:01Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739583961",
+      "name": "pq-optional-backends",
+      "startedAt": "2026-12-03T15:39:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:58:24Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739671394",
+      "name": "hqc-draft-candidate",
+      "startedAt": "2026-12-03T15:50:38Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:53:21Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739670576",
+      "name": "continuity-spqr-reference (ubuntu-24.04)",
+      "startedAt": "2026-12-03T15:39:50Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:52:48Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739660035",
+      "name": "continuity-spqr-reference (macos-15)",
+      "startedAt": "2026-12-03T15:39:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:36:52Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739584940",
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.98.1, suite)",
+      "startedAt": "2026-12-03T15:39:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T17:03:27Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739585554",
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.90.0, suite)",
+      "startedAt": "2026-12-03T16:02:00Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:35:26Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739649538",
+      "name": "continuity-identity-candidate (macos-15, 1.98.1, suite)",
+      "startedAt": "2026-12-03T15:39:56Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:40:23Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739671654",
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.98.1, capacity)",
+      "startedAt": "2026-12-03T15:59:58Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:26:36Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739585542",
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.90.0, capacity)",
+      "startedAt": "2026-12-03T15:39:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:00:04Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739585961",
+      "name": "continuity-identity-candidate (macos-15, 1.98.1, capacity)",
+      "startedAt": "2026-12-03T15:39:56Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:25:08Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739585264",
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.98.1, release)",
+      "startedAt": "2026-12-03T15:58:21Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:19:05Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739586971",
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.90.0, release)",
+      "startedAt": "2026-12-03T15:39:50Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T17:44:43Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739586600",
+      "name": "continuity-identity-candidate (macos-15, 1.98.1, release)",
+      "startedAt": "2026-12-03T16:52:55Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:30:54Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739586493",
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.98.1, roster-capacity)",
+      "startedAt": "2026-12-03T16:01:30Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:17:24Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739586569",
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.90.0, roster-capacity)",
+      "startedAt": "2026-12-03T15:39:55Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:47:00Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739586188",
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.98.1, enrollment-account-root)",
+      "startedAt": "2026-12-03T15:39:50Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:01:47Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739587560",
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.90.0, enrollment-account-root)",
+      "startedAt": "2026-12-03T15:53:57Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:31:56Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739587281",
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.98.1, enrollment-root-transferred)",
+      "startedAt": "2026-12-03T16:07:45Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:54:29Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739587532",
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.90.0, enrollment-root-transferred)",
+      "startedAt": "2026-12-03T16:13:33Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:37:39Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739587987",
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.98.1, enrollment-root-next-attempt)",
+      "startedAt": "2026-12-03T15:53:24Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T17:05:21Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739587909",
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.90.0, enrollment-root-next-attempt)",
+      "startedAt": "2026-12-03T16:15:31Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:33:19Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739587780",
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.98.1, enrollment-other)",
+      "startedAt": "2026-12-03T16:17:26Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:33:06Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739588181",
+      "name": "continuity-identity-candidate (ubuntu-24.04, 1.90.0, enrollment-other)",
+      "startedAt": "2026-12-03T16:12:49Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:07:42Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739658884",
+      "name": "feature-fence",
+      "startedAt": "2026-12-03T16:03:53Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:43:14Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739665661",
+      "name": "formal-proof",
+      "startedAt": "2026-12-03T15:39:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:53:07Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739657185",
+      "name": "formal-easycrypt",
+      "startedAt": "2026-12-03T15:48:53Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:33:14Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739585468",
+      "name": "tamarin-proof",
+      "startedAt": "2026-12-03T15:39:50Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:53:54Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739585006",
+      "name": "proverif-proof",
+      "startedAt": "2026-12-03T15:39:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:56:23Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739586873",
+      "name": "policy-maintenance-package (ubuntu-22.04, x86_64-unknown-linux-gnu)",
+      "startedAt": "2026-12-03T15:52:51Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:57:46Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739586741",
+      "name": "policy-maintenance-package (ubuntu-22.04-arm, aarch64-unknown-linux-gnu)",
+      "startedAt": "2026-12-03T15:53:04Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T19:51:19Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739587123",
+      "name": "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+      "startedAt": "2026-12-03T19:42:57Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T17:48:23Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739586825",
+      "name": "continuity-installed-rust",
+      "startedAt": "2026-12-03T15:53:06Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-04T01:16:10Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739586159",
+      "name": "continuity-installed-swift-debug",
+      "startedAt": "2026-12-03T22:29:59Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T21:22:20Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739586390",
+      "name": "continuity-installed-swift-release",
+      "startedAt": "2026-12-03T18:32:59Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T23:55:38Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739587047",
+      "name": "continuity-installed-kotlin-debug",
+      "startedAt": "2026-12-03T20:18:55Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-04T00:28:15Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739587219",
+      "name": "continuity-installed-kotlin-release",
+      "startedAt": "2026-12-03T20:30:38Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T22:52:38Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739587425",
+      "name": "continuity-installed-android-debug",
+      "startedAt": "2026-12-03T19:01:17Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T23:50:28Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739588007",
+      "name": "continuity-installed-android-release",
+      "startedAt": "2026-12-03T19:51:22Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T22:29:56Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739587013",
+      "name": "continuity-android-aar-arm64",
+      "startedAt": "2026-12-03T22:13:47Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-04T01:29:36Z",
+      "conclusion": "FAILURE",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739584802",
+      "name": "bindings-android-runtime-16k",
+      "startedAt": "2026-12-04T01:25:44Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T16:37:16Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739588102",
+      "name": "bindings-android-runtime-minimum",
+      "startedAt": "2026-12-03T16:18:13Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-04T01:23:38Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739589146",
+      "name": "continuity-installed-coverage",
+      "startedAt": "2026-12-04T01:16:31Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-04T01:29:36Z",
+      "conclusion": "SKIPPED",
+      "detailsUrl": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144742013340",
+      "name": "bindings-android-runtime-replay-${{ matrix.profile }}",
+      "startedAt": "2026-12-04T01:29:38Z",
+      "status": "COMPLETED",
+      "workflowName": "ci"
+    },
+    {
+      "completedAt": "2026-12-03T15:41:37Z",
+      "conclusion": "SUCCESS",
+      "detailsUrl": "https://github.com/billlza/q-periapt/runs/144378222933",
+      "name": "CodeQL",
+      "startedAt": "2026-12-03T15:41:29Z",
+      "status": "COMPLETED",
+      "workflowName": ""
+    }
+  ],
+  "counts": {
+    "FAILURE": 1,
+    "SKIPPED": 1,
+    "SUCCESS": 117
+  },
+  "draft": true,
+  "failures": [
+    {
+      "conclusion": "FAILURE",
+      "name": "bindings-android-runtime-16k",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/47141170181/job/144739584802",
+      "workflow": "ci"
+    }
+  ],
+  "head": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+  "merge": "UNSTABLE"
+}

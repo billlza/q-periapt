@@ -1,0 +1,24 @@
+{
+  "bytes": 15946931,
+  "contents_manifest_sha256": "9bb9dc032dc9147be80eecd84bc39452e88175fc92c286a3c5fd83898a2ab91c",
+  "installed_consumer": {
+    "archive_sha256": "b8c17cf65207eaa84fad3ca55b03ff79fb302559b965bef99b0a6e864f42ee5c",
+    "executed_tests": 6,
+    "failures": 0,
+    "kind": "qperiapt.swift_sdk_installed_consumer",
+    "log_sha256": {
+      "codesign-after.log": "a81a03a43ec9f34965362002a639879d7072f474e1a0927900d9cb0166492e28",
+      "codesign-before.log": "a81a03a43ec9f34965362002a639879d7072f474e1a0927900d9cb0166492e28",
+      "link-probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "swift-bin.log": "e3c922b62f9ea7f5d4a8be9f28eb16985d1c647fbef9e5c4d0b5efa22ce46cc2",
+      "swift-test.log": "887c0e2e8ea56fc8f6fa0399dcf0d1a73829ae19ec72bf486cb4d68fc348ae70"
+    },
+    "outside_source_checkout": true,
+    "probe_sha256": "09193d2d94af5c82203f9a5a2f4c38c1158522b40e17817cd6009d5e89981529",
+    "selected_static_archive_sha256": "67bb0b524022f9c809d071ead8ea62ddf2b2aa8e2d2fedc9b749fb37aef9f903",
+    "warning_or_error_diagnostics": 0
+  },
+  "path": "QPeriapt-Swift-SDK-0.2.1.zip",
+  "sha256": "b8c17cf65207eaa84fad3ca55b03ff79fb302559b965bef99b0a6e864f42ee5c",
+  "xcframework_zip_sha256": "c593e19a7e406def1ddc8d2640cd74b5befd56db32e210414d6ca479364b8fb7"
+}

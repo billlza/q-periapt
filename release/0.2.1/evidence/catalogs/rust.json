@@ -1,0 +1,738 @@
+{
+  "assets": [
+    {
+      "file": {
+        "bytes": 4946122,
+        "path": "release/0.2.1/assets/platform/q-periapt-backends-0.2.1.crate",
+        "sha256": "a068798e924615617c97621857fcdfe1f59fca2f12310cac489040f72fa5840e"
+      },
+      "name": "q-periapt-backends-0.2.1.crate"
+    },
+    {
+      "file": {
+        "bytes": 65056,
+        "path": "release/0.2.1/assets/platform/q-periapt-cli-0.2.1.crate",
+        "sha256": "ff720f4eaa80e6c0503608a04d0a3b544e1fc6cf127b177c7883568b31da40fb"
+      },
+      "name": "q-periapt-cli-0.2.1.crate"
+    },
+    {
+      "file": {
+        "bytes": 19872,
+        "path": "release/0.2.1/assets/platform/q-periapt-core-0.2.1.crate",
+        "sha256": "7c80b899906494f8759b1cec6d82c53e4b1745b0ce1464a99ec5354a7daffefa"
+      },
+      "name": "q-periapt-core-0.2.1.crate"
+    },
+    {
+      "file": {
+        "bytes": 99386,
+        "path": "release/0.2.1/assets/platform/q-periapt-ffi-0.2.1.crate",
+        "sha256": "0ceb11592dfa6023f0c2041fa09eaacc07d090fc74484c9a51735d06ed436dbb"
+      },
+      "name": "q-periapt-ffi-0.2.1.crate"
+    },
+    {
+      "file": {
+        "bytes": 110690,
+        "path": "release/0.2.1/assets/platform/q-periapt-host-store-0.2.1.crate",
+        "sha256": "eca8a628299b8d3fed2267c515360b967ec72414406902d1bcc21f43020a76a5"
+      },
+      "name": "q-periapt-host-store-0.2.1.crate"
+    },
+    {
+      "file": {
+        "bytes": 13010,
+        "path": "release/0.2.1/assets/platform/q-periapt-kem-0.2.1.crate",
+        "sha256": "2e34653b2828e2a5a6382fa655032b6623701b1c7d9032305310be1b2829701e"
+      },
+      "name": "q-periapt-kem-0.2.1.crate"
+    },
+    {
+      "file": {
+        "bytes": 238492,
+        "path": "release/0.2.1/assets/platform/q-periapt-mlkem-native-sys-0.2.1.crate",
+        "sha256": "b6453326a46de9f070b7b806545a768907230465b9482708b509040d76cd949d"
+      },
+      "name": "q-periapt-mlkem-native-sys-0.2.1.crate"
+    },
+    {
+      "file": {
+        "bytes": 22900,
+        "path": "release/0.2.1/assets/platform/q-periapt-policy-0.2.1.crate",
+        "sha256": "16c729b10ba4ec375b2fde36503da9cef9abc59e05cc7f8aa88ecac5a2ec19f2"
+      },
+      "name": "q-periapt-policy-0.2.1.crate"
+    },
+    {
+      "file": {
+        "bytes": 52942,
+        "path": "release/0.2.1/assets/platform/q-periapt-rustls-0.2.1.crate",
+        "sha256": "63f69e17eb533388583d5a56d942edbc1b4e600eaea0bdbd9183fea857ef8e5b"
+      },
+      "name": "q-periapt-rustls-0.2.1.crate"
+    },
+    {
+      "file": {
+        "bytes": 34916,
+        "path": "release/0.2.1/assets/platform/q-periapt-sdk-0.2.1.crate",
+        "sha256": "ce121fb4292382db8dec90716ddd859314d18830f356193c21471d82f046696d"
+      },
+      "name": "q-periapt-sdk-0.2.1.crate"
+    },
+    {
+      "file": {
+        "bytes": 7910,
+        "path": "release/0.2.1/assets/platform/q-periapt-sig-0.2.1.crate",
+        "sha256": "9a8b831a52587b84c5c306a5da20b24780074d731ec91f3ac5d8ac6c0fea6763"
+      },
+      "name": "q-periapt-sig-0.2.1.crate"
+    },
+    {
+      "file": {
+        "bytes": 23431,
+        "path": "release/0.2.1/assets/platform/q-periapt-wasm-0.2.1.crate",
+        "sha256": "ee1519fe44cb4ac31c7ca749379fb8a88f53215ab19a79643356b3e532fdbfff"
+      },
+      "name": "q-periapt-wasm-0.2.1.crate"
+    }
+  ],
+  "completed": true,
+  "kind": "qperiapt.rust_release_component",
+  "package_bindings": {
+    "q-periapt-backends": {
+      "artifacts": [
+        {
+          "bytes": 4946122,
+          "path": "release/0.2.1/assets/platform/q-periapt-backends-0.2.1.crate",
+          "sha256": "a068798e924615617c97621857fcdfe1f59fca2f12310cac489040f72fa5840e"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ]
+    },
+    "q-periapt-cli": {
+      "artifacts": [
+        {
+          "bytes": 65056,
+          "path": "release/0.2.1/assets/platform/q-periapt-cli-0.2.1.crate",
+          "sha256": "ff720f4eaa80e6c0503608a04d0a3b544e1fc6cf127b177c7883568b31da40fb"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ]
+    },
+    "q-periapt-core": {
+      "artifacts": [
+        {
+          "bytes": 19872,
+          "path": "release/0.2.1/assets/platform/q-periapt-core-0.2.1.crate",
+          "sha256": "7c80b899906494f8759b1cec6d82c53e4b1745b0ce1464a99ec5354a7daffefa"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ]
+    },
+    "q-periapt-ffi": {
+      "artifacts": [
+        {
+          "bytes": 99386,
+          "path": "release/0.2.1/assets/platform/q-periapt-ffi-0.2.1.crate",
+          "sha256": "0ceb11592dfa6023f0c2041fa09eaacc07d090fc74484c9a51735d06ed436dbb"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ]
+    },
+    "q-periapt-host-store": {
+      "artifacts": [
+        {
+          "bytes": 110690,
+          "path": "release/0.2.1/assets/platform/q-periapt-host-store-0.2.1.crate",
+          "sha256": "eca8a628299b8d3fed2267c515360b967ec72414406902d1bcc21f43020a76a5"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ]
+    },
+    "q-periapt-kem": {
+      "artifacts": [
+        {
+          "bytes": 13010,
+          "path": "release/0.2.1/assets/platform/q-periapt-kem-0.2.1.crate",
+          "sha256": "2e34653b2828e2a5a6382fa655032b6623701b1c7d9032305310be1b2829701e"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ]
+    },
+    "q-periapt-mlkem-native-sys": {
+      "artifacts": [
+        {
+          "bytes": 238492,
+          "path": "release/0.2.1/assets/platform/q-periapt-mlkem-native-sys-0.2.1.crate",
+          "sha256": "b6453326a46de9f070b7b806545a768907230465b9482708b509040d76cd949d"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ]
+    },
+    "q-periapt-policy": {
+      "artifacts": [
+        {
+          "bytes": 22900,
+          "path": "release/0.2.1/assets/platform/q-periapt-policy-0.2.1.crate",
+          "sha256": "16c729b10ba4ec375b2fde36503da9cef9abc59e05cc7f8aa88ecac5a2ec19f2"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ]
+    },
+    "q-periapt-rustls": {
+      "artifacts": [
+        {
+          "bytes": 52942,
+          "path": "release/0.2.1/assets/platform/q-periapt-rustls-0.2.1.crate",
+          "sha256": "63f69e17eb533388583d5a56d942edbc1b4e600eaea0bdbd9183fea857ef8e5b"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ]
+    },
+    "q-periapt-sdk": {
+      "artifacts": [
+        {
+          "bytes": 34916,
+          "path": "release/0.2.1/assets/platform/q-periapt-sdk-0.2.1.crate",
+          "sha256": "ce121fb4292382db8dec90716ddd859314d18830f356193c21471d82f046696d"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ]
+    },
+    "q-periapt-sig": {
+      "artifacts": [
+        {
+          "bytes": 7910,
+          "path": "release/0.2.1/assets/platform/q-periapt-sig-0.2.1.crate",
+          "sha256": "9a8b831a52587b84c5c306a5da20b24780074d731ec91f3ac5d8ac6c0fea6763"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ]
+    },
+    "q-periapt-wasm": {
+      "artifacts": [
+        {
+          "bytes": 23431,
+          "path": "release/0.2.1/assets/platform/q-periapt-wasm-0.2.1.crate",
+          "sha256": "ee1519fe44cb4ac31c7ca749379fb8a88f53215ab19a79643356b3e532fdbfff"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "bytes": 24833,
+      "path": "release/0.2.1/evidence/rust/canonical/RUST_SDK_PACKAGE.json",
+      "sha256": "906b939f9e1f8a7d13c0696d7d97451bc6a6aa0d531474cfba0de15e9e1d5d8b"
+    },
+    {
+      "bytes": 6451,
+      "path": "release/0.2.1/evidence/rust/READBACK_OPERATOR.py",
+      "sha256": "88fac089f64cc1cbee53afc8660d1e831b352507497894523ba59679a1037060"
+    },
+    {
+      "bytes": 124,
+      "path": "release/0.2.1/evidence/rust/canonical/audit-version.json",
+      "sha256": "3316ac303abfcccba59ba1e4c612b0b678e2dfc0ce77add31362c714a695a7d7"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/audit-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 19,
+      "path": "release/0.2.1/evidence/rust/canonical/audit-version.stdout",
+      "sha256": "8748580845bee726903e69bc4543958fb01e2594317e6c68bf80114bff13d541"
+    },
+    {
+      "bytes": 118,
+      "path": "release/0.2.1/evidence/rust/canonical/cargo-version.json",
+      "sha256": "77d02d5f4057e4855db6458432bf7d5a600f43765467a7a0d1dfed47e48c6019"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/cargo-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 36,
+      "path": "release/0.2.1/evidence/rust/canonical/cargo-version.stdout",
+      "sha256": "9950bbb2d5c3417b1a068f0e81f6d3cac991a363193bdf2a22d447f5acf8b503"
+    },
+    {
+      "bytes": 494,
+      "path": "release/0.2.1/evidence/rust/canonical/classification.json",
+      "sha256": "6cfcadba936bc4aaa405642e6b8075b7db406212544fa3dc376015bfab3f07ff"
+    },
+    {
+      "bytes": 27737,
+      "path": "release/0.2.1/evidence/rust/canonical/consumer-Cargo.lock",
+      "sha256": "24edaf78f98bd04917af088acaaad9addf13f66f27032f81fdbb74173700ae51"
+    },
+    {
+      "bytes": 345,
+      "path": "release/0.2.1/evidence/rust/canonical/consumer-audit.json",
+      "sha256": "04116dd826a0ef051ee97540c799240a0b60da9f8a18e34bdcb4fd6429c4e454"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/consumer-audit.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 314,
+      "path": "release/0.2.1/evidence/rust/canonical/consumer-audit.stdout",
+      "sha256": "a7602c82ca8ba227d4ac53be955f8c253ec72006d4c98ca6e04c9ac4f89d5bae"
+    },
+    {
+      "bytes": 227,
+      "path": "release/0.2.1/evidence/rust/canonical/consumer-clippy.json",
+      "sha256": "bdb6e2b2d8c628d1a619acbeb31aff28a0a11f6014b52fd83709ee303003ab2f"
+    },
+    {
+      "bytes": 2960,
+      "path": "release/0.2.1/evidence/rust/canonical/consumer-clippy.stderr",
+      "sha256": "edef23d887919228937852310ea309229d8e17d92f124bfa873a7f69883cbb1c"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/consumer-clippy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 57,
+      "path": "release/0.2.1/evidence/rust/canonical/consumer-location.json",
+      "sha256": "d269965d17a46dca240df04c2615d06b45dc7a10a8700b32595dc9939578a020"
+    },
+    {
+      "bytes": 186,
+      "path": "release/0.2.1/evidence/rust/canonical/consumer-metadata.json",
+      "sha256": "7fcd5c79c47244bd83542db9dcea52ca7dab44c450e260564b9f1a1dbb2d5350"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/consumer-metadata.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 524330,
+      "path": "release/0.2.1/evidence/rust/canonical/consumer-metadata.stdout",
+      "sha256": "4829af1284624523d26831f01ec96bcd81e51502cb7e3fe4ebd0031336e98104"
+    },
+    {
+      "bytes": 152,
+      "path": "release/0.2.1/evidence/rust/canonical/consumer-test.json",
+      "sha256": "d59da0dfb134ea0914f5390452f8d64a5d4b6c30c7182bd98bc34f270f7454d7"
+    },
+    {
+      "bytes": 3685,
+      "path": "release/0.2.1/evidence/rust/canonical/consumer-test.stderr",
+      "sha256": "5e9ca60c047e2f8eef9c3f7503db31cb0b742d9be668c185f304ead231810487"
+    },
+    {
+      "bytes": 521,
+      "path": "release/0.2.1/evidence/rust/canonical/consumer-test.stdout",
+      "sha256": "c8e4398da619424f0ca7a09e4e3a719ff19753681eb109cca3f01f0059d48f05"
+    },
+    {
+      "bytes": 176,
+      "path": "release/0.2.1/evidence/rust/canonical/fetch-fuzz.json",
+      "sha256": "09c22801cefa5eeed0118c3eeb39579ef6d7cefd57412adef716898fca8ea708"
+    },
+    {
+      "bytes": 155,
+      "path": "release/0.2.1/evidence/rust/canonical/fetch-fuzz.stderr",
+      "sha256": "50816517ab42f84f50e2f6b0d81c8e6235a92f42734c08cf1500806c956691a4"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/fetch-fuzz.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 130,
+      "path": "release/0.2.1/evidence/rust/canonical/fetch.json",
+      "sha256": "f9f1ba0e5ed2f5860aca77a7abccc2ddefb119af449690226ff5c8bf1e52a5fd"
+    },
+    {
+      "bytes": 8756,
+      "path": "release/0.2.1/evidence/rust/canonical/fetch.stderr",
+      "sha256": "254413cef5705f385effac94bfb13001f3076c2a1efe635a32c5db5fab013236"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/fetch.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 349,
+      "path": "release/0.2.1/evidence/rust/canonical/fuzz-audit.json",
+      "sha256": "70e471394b646ba9c907472f5740ad1621c78b92e03ed65856d41cf27c339391"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/fuzz-audit.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 313,
+      "path": "release/0.2.1/evidence/rust/canonical/fuzz-audit.stdout",
+      "sha256": "ca114bc86189f437f17cebf729dc8d7f4047dcdc04b53ae0e5491e4de8e8c023"
+    },
+    {
+      "bytes": 234,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-backends.json",
+      "sha256": "58eaad65ecf785e9790f87dc443d11d07fa396e00ecdc5d4583b95eda774c668"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-backends.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 984,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-backends.stdout",
+      "sha256": "5bfb1c01cb5adbd416a89ed841364d370fe52c01539ddad4d6141adb26814a69"
+    },
+    {
+      "bytes": 229,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-cli.json",
+      "sha256": "2320cf06c55f03b02a7f8f2afe42ac1c90e3297e24c1843748ca62b10246a012"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-cli.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 452,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-cli.stdout",
+      "sha256": "a7196616b461cf329e8d3bc383f6af950299be93879e1b7213636774aac7a53f"
+    },
+    {
+      "bytes": 230,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-core.json",
+      "sha256": "81759240261ec745a249370407eca430482eee3b06678c7c80e1ff84713ef2b5"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-core.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 115,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-core.stdout",
+      "sha256": "befc04b62e2c7f927354352447702746aa6bf9e52b575f182f9214f063dfa73c"
+    },
+    {
+      "bytes": 229,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-ffi.json",
+      "sha256": "328669e626717e84e5ade6b3b9e8c7cf2bf88104eca9f4197630af8d108becfe"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-ffi.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 676,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-ffi.stdout",
+      "sha256": "472e77eb3f51318051f6ca23a883823a569ec6a5e14c743c507e8aa662cd2b2a"
+    },
+    {
+      "bytes": 236,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-host-store.json",
+      "sha256": "a2e129a854e6e62c6b5eb579719357dc9da120942c67a6941b0b1a1ee037da39"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-host-store.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1281,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-host-store.stdout",
+      "sha256": "5b2c92acbd04098f909d4dac461c62d9119609f0f74328657fcf9ccc8ee61fe6"
+    },
+    {
+      "bytes": 229,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-kem.json",
+      "sha256": "a9f1fd85f6b47621b3641f7c7ed85dff993961e938ae3aee163336cdfd21d61e"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-kem.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 115,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-kem.stdout",
+      "sha256": "befc04b62e2c7f927354352447702746aa6bf9e52b575f182f9214f063dfa73c"
+    },
+    {
+      "bytes": 242,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-mlkem-native-sys.json",
+      "sha256": "c6c9ed88e299572e1cf4dd9292b4655eb3b7737b6dbd27a55c3fa07551c815d9"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-mlkem-native-sys.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 9123,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-mlkem-native-sys.stdout",
+      "sha256": "202e12ae5c55467bd4cb59303889363ab0f4451eeaea52d1891f2ea1fec8a727"
+    },
+    {
+      "bytes": 232,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-policy.json",
+      "sha256": "bce607e43edf2aa40403078a5fe825af1fb3d921fd3d2c003155cb548ba97626"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-policy.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 115,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-policy.stdout",
+      "sha256": "befc04b62e2c7f927354352447702746aa6bf9e52b575f182f9214f063dfa73c"
+    },
+    {
+      "bytes": 232,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-rustls.json",
+      "sha256": "b8bb5ac50a4f3d0dc5d8c5f4ede22bfcf50629e3939501c3c842afc847ca43c2"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-rustls.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 320,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-rustls.stdout",
+      "sha256": "07e14b79ce92e7388957a2dfc2925bb50428dc5f9ff5bb762820ff6aab5bdbd4"
+    },
+    {
+      "bytes": 229,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-sdk.json",
+      "sha256": "9733c26cba6fbfcfad12fa76972174bdbd031e7a260b9e49b2204cd54999c67f"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-sdk.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 199,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-sdk.stdout",
+      "sha256": "f0940b2ed995131623cbcb8b611d1d548dd6dd4a7ad99ed64fd086a33b744c26"
+    },
+    {
+      "bytes": 229,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-sig.json",
+      "sha256": "45e42e5423dec37b8d2bdc4c6fc6af1f4c303738a8c8027fffefdc0f99e79f06"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-sig.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 115,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-sig.stdout",
+      "sha256": "befc04b62e2c7f927354352447702746aa6bf9e52b575f182f9214f063dfa73c"
+    },
+    {
+      "bytes": 230,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-wasm.json",
+      "sha256": "b7a36fce3e16e9b1de0791837fee40303ba317ab3e0f2711a68be21d6660e2e5"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-wasm.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 115,
+      "path": "release/0.2.1/evidence/rust/canonical/list-q-periapt-wasm.stdout",
+      "sha256": "befc04b62e2c7f927354352447702746aa6bf9e52b575f182f9214f063dfa73c"
+    },
+    {
+      "bytes": 200,
+      "path": "release/0.2.1/evidence/rust/canonical/metadata.json",
+      "sha256": "5195f69fc18e0f16dc4e83ffa6403e6544861f8886d18909e9ed5d72a0b73337"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/metadata.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 63534,
+      "path": "release/0.2.1/evidence/rust/canonical/metadata.stdout",
+      "sha256": "a7c4a9158db7d1cc0bd0ed5ad1c851b09e28d4e6d517555ec5bfd7f73f2ff26c"
+    },
+    {
+      "bytes": 789,
+      "path": "release/0.2.1/evidence/rust/canonical/package.json",
+      "sha256": "4b51ede0cca261e5ecb52daff7765681d3163f86856493b47e415d78e56a64f2"
+    },
+    {
+      "bytes": 12501,
+      "path": "release/0.2.1/evidence/rust/canonical/package.stderr",
+      "sha256": "1a0d3d5d26ac9610ddb53a1625e1b91a92b54696bfc4289ef203d5682ed1bc53"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/package.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 527,
+      "path": "release/0.2.1/evidence/rust/canonical/publication-dry-run.json",
+      "sha256": "a635f38a81fae9a3c40483042df48f6a124f62415a377ac7d4774ac5afc08f6f"
+    },
+    {
+      "bytes": 118,
+      "path": "release/0.2.1/evidence/rust/canonical/rustc-version.json",
+      "sha256": "379c41cd0322927e1709a1460c8bf52ad4e86a63658066aafeaef445a7582bc1"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/rustc-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 36,
+      "path": "release/0.2.1/evidence/rust/canonical/rustc-version.stdout",
+      "sha256": "2073de5abf149185c2f4d7473dc833bc921b99135560d24ae7b2293f33a9c376"
+    },
+    {
+      "bytes": 2385,
+      "path": "release/0.2.1/evidence/rust/canonical/sources-after.json",
+      "sha256": "0fb062ccc73e635bf242682fab552eb50f60fed0a7b7f78fa532d451b9863a54"
+    },
+    {
+      "bytes": 2385,
+      "path": "release/0.2.1/evidence/rust/canonical/sources-before.json",
+      "sha256": "0fb062ccc73e635bf242682fab552eb50f60fed0a7b7f78fa532d451b9863a54"
+    },
+    {
+      "bytes": 194,
+      "path": "release/0.2.1/evidence/rust/canonical/vendor.json",
+      "sha256": "7231f86c92fe6dd4bc39e22f905ff2082861e410b6e3d8518eb46cbe150ebf12"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/vendor.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 80,
+      "path": "release/0.2.1/evidence/rust/canonical/vendor.stdout",
+      "sha256": "1903568e0bb6b88ce5d7a173c2fea58b889f9ea8287a0010bd5e22fa6e04df8e"
+    },
+    {
+      "bytes": 321,
+      "path": "release/0.2.1/evidence/rust/canonical/workspace-audit.json",
+      "sha256": "0391d21f79d27d04f6e2522c92bfb73d157bc35d4bc157f7d265455d6b873ed1"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/rust/canonical/workspace-audit.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 375,
+      "path": "release/0.2.1/evidence/rust/canonical/workspace-audit.stdout",
+      "sha256": "5d1d8591fb64b7012fe08bdc841dc466693815a44f3f02fe9b85018dc797e7e4"
+    },
+    {
+      "bytes": 3581,
+      "path": "release/0.2.1/evidence/rust/READBACK.json",
+      "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+    }
+  ],
+  "scope": "All twelve Linux-produced registry archives matched the independent macOS producer byte for byte. Rust 1.90 installed tests used those exact bytes. Publication is a later operation.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

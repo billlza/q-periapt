@@ -1,0 +1,1610 @@
+{
+  "assets": [],
+  "completed": true,
+  "host": "ubuntu-24.04",
+  "kind": "qperiapt.independent_host_evidence_component",
+  "package_bindings": {},
+  "phases": [
+    "source",
+    "installed"
+  ],
+  "readbacks": [
+    {
+      "bytes": 28455,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/READBACK.json",
+      "sha256": "0cd24dd89ff81fedbd319510a268d4e98b441705b149bf4f8e83fb75ff8ca3e9"
+    },
+    {
+      "bytes": 25474,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/READBACK.json",
+      "sha256": "a21fadd73aa1e5dbe891fbc0493c488a0c7e51ad1b602e4922a05e44b3d2fa9a"
+    }
+  ],
+  "records": [
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/account-boundary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1465,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/account-boundary.stdout",
+      "sha256": "1a5cd577646e36b2a45b18f4e7642aeaef1cff7e7fb08b80ff8a5163a206594d"
+    },
+    {
+      "bytes": 26972,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/account-boundary/RESULT.json",
+      "sha256": "7336c05265cbf1b3b594152f373732c8956df4e514839565a4d924e2fe62e3f0"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/account-credential-inputs.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 51,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/account-credential-inputs.stdout",
+      "sha256": "c88e7449f47fe550a9272866c74b8faf764e6797afaa7ad00e6842e490e867df"
+    },
+    {
+      "bytes": 41570,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/account-credential-inputs/RESULT.json",
+      "sha256": "95d6be5425e6630f5fa1b3b52d902790db1efc6d1bb375bb2dc6d68cce8fb7a5"
+    },
+    {
+      "bytes": 3304,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/account-model-build.stderr",
+      "sha256": "403f5c3e9d732f2950b3e218789f32c36fdf69d705f5859023fa75df82470e25"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/account-model-build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3809,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/account-model-clippy.stderr",
+      "sha256": "0aed88a18a3b283b3bc2787972fd6fe075e21a129a9585f5b2c7443e371da23c"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/account-model-clippy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/account-state.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 206,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/account-state.stdout",
+      "sha256": "42af0599151a73f2ea8d71f0536f0373e62f99e6a89c26dc3738267165c2a9a4"
+    },
+    {
+      "bytes": 24551,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/account-state/RESULT.json",
+      "sha256": "70a42ea716950c4eb45ebc30e4912a51c7c9bca9935242cfa0ff70821cf2430f"
+    },
+    {
+      "bytes": 4000,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/build.stderr",
+      "sha256": "a0c0547a5ceaf0447ae6f08d34f241fb647cade2dd66a8cfbe5e85894e1b4d3e"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/capacity.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 91,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/capacity.stdout",
+      "sha256": "eab2a4fe2188d19d50f494138889a7a1676de1aaa10c05164758bc9a2189dac1"
+    },
+    {
+      "bytes": 28212,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/capacity/RESULT.json",
+      "sha256": "0161ab77fd3658d9cb0fdff63119320bfe5de87ed9e1afbf9b5db535757f10c0"
+    },
+    {
+      "bytes": 3495,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/clippy.stderr",
+      "sha256": "2780421a6827fc3a7751492314c882c8af5f6e3348e636af68ce711067b8ec0a"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/clippy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/control.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 128,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/control.stdout",
+      "sha256": "02f195f84c73e4de8c135b306505e30b46152c0c0ba428604a44f9807150b8a3"
+    },
+    {
+      "bytes": 90193,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/control/RESULT.json",
+      "sha256": "ad20725bb079ef612dc38771c4300a9ea31ef63807c074445cec3756d84147df"
+    },
+    {
+      "bytes": 15159,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-producer.stderr",
+      "sha256": "732d99818a37e0c1f8b312722e2f2ea1c103c1c2091f9200416ea13256e86442"
+    },
+    {
+      "bytes": 201,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-producer.stdout",
+      "sha256": "a6e3b31202942e499a8b710542a6d143086a80d8347565a34cbad30512edc5c5"
+    },
+    {
+      "bytes": 208,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-provenance.json",
+      "sha256": "c2c22ecc3af89fe56cb2766396512967562f0a944149db453a2760c09a6f2892"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-public/bad-signature.bin",
+      "sha256": "95a5f8b92b95adf781d2ae72712a8e0c4d6a8bf7c1f65f9619499c8b1d012673"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-public/cancelled.bin",
+      "sha256": "0d8941475313922f994331a9ae49d560bd1e60b29f4e44f477c0a0135eef0016"
+    },
+    {
+      "bytes": 15047,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-public/cli-trace.jsonl",
+      "sha256": "d37e0ef767c7e5e63fc902cc24ad64d7e3d36b5415ac896d6278793842ab6edb"
+    },
+    {
+      "bytes": 10354,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-public/conflict.bin",
+      "sha256": "14e8fcfc6c3046d6f73bbed3ff76735fb116d25b05586bdd42353b80bca36943"
+    },
+    {
+      "bytes": 1731,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-public/expected.json",
+      "sha256": "e89833ac501ba0f5811ec06b10640e18e6c6606b7b867badbb00ac93bc530664"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-public/first.bin",
+      "sha256": "0d8941475313922f994331a9ae49d560bd1e60b29f4e44f477c0a0135eef0016"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-public/fork.bin",
+      "sha256": "8f68bea260523f199694b622043dbcbf43769d141e054c7461570c40d1d0902c"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-public/fresh.bin",
+      "sha256": "5b4255fd353896e24ce24e726a755e5f736205deb34dee70b3216dfd8ab601b5"
+    },
+    {
+      "bytes": 1770,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-public/history-trace.jsonl",
+      "sha256": "ddc674e087deabaa7c7c5074c3c1c1f8841be3dcbd839dd166f123f865447ffc"
+    },
+    {
+      "bytes": 386,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-public/inspection.json",
+      "sha256": "58f630b1cd56fca1ae18eea17332592cb0c5f7fb8602e04507f09446ddc47abf"
+    },
+    {
+      "bytes": 1248,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-public/original-history.json",
+      "sha256": "4412b9d72e97264a74819250b0ae50b0048805cbe6368edaa7ca3a6ae5360972"
+    },
+    {
+      "bytes": 2808,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-public/pin.json",
+      "sha256": "642ae76e469ac469bfe04ce5e1df635cf17504cc238e878a6c9d741af638860d"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-public/retry.bin",
+      "sha256": "0d8941475313922f994331a9ae49d560bd1e60b29f4e44f477c0a0135eef0016"
+    },
+    {
+      "bytes": 2808,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-public/wrong-key.json",
+      "sha256": "e071d11db8edf6617ea90e14919e92118152e038bfdca563c26d8a0c63f82b8a"
+    },
+    {
+      "bytes": 2808,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-public/wrong-service.json",
+      "sha256": "8c101e3545b5c3c90cc63843e4b7b9cc583bb376ae9e384ff573ed3f2ae5fcbc"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-source.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 217,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-source.stdout",
+      "sha256": "ff73e824ef78f8e2a28c7529771d41c5c132924cf2ac35a29565c75aa95539e6"
+    },
+    {
+      "bytes": 2515,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-cli-source/RESULT.json",
+      "sha256": "c00d33d7c1e432606c3e86f64ae791c8ac9b3ccf1ef11ef040bd9554337c7d9d"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-lease.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 147,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-lease.stdout",
+      "sha256": "92f962cda39fdf929c7604aea6c7592174f6d644ceeec22852e7404863db6782"
+    },
+    {
+      "bytes": 3827,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/directory-lease/RESULT.json",
+      "sha256": "035860b2775c0dfb9b71608e5f30ddc88fd3fe62ce2a6e3f2ea5c5b6e855db66"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/durable-rekey.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 84,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/durable-rekey.stdout",
+      "sha256": "05194367a40a70ececbfb8eb4b10d8ed552e1018abf9ecbeaad6503da52e3647"
+    },
+    {
+      "bytes": 75371,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/durable-rekey/RESULT.json",
+      "sha256": "5d1220a447a02e1e91a8347fe8c7b5ecb31c2bd76e9bfdfbe9d6e1b085b1e1a2"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/exchange.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 89,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/exchange.stdout",
+      "sha256": "222e8c4fea166b7cb7a04b12ef67be32817cc99b24bae4d3341f03b5ab2c03b7"
+    },
+    {
+      "bytes": 61534,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/exchange/RESULT.json",
+      "sha256": "95f8e1815ea24088add30659d414f477ef1f31f864fc2f607a75b3e02b9d8771"
+    },
+    {
+      "bytes": 128,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/host.txt",
+      "sha256": "194a96b621c8fbb5df16eaf912671a398faeee7b00869da631f23f130a69d1d0"
+    },
+    {
+      "bytes": 196,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/importer-build.stderr",
+      "sha256": "f68ad262cf0e32089de630145efd7d52f3d82d939fae5e9af60fbf4b4adc2197"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/importer-build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 196,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/importer-clippy.stderr",
+      "sha256": "e17add63c1ebec7f9a7d3af83f353b6fe379796afd97549db94c01e65a511b77"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/importer-clippy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/local-credential-capacity.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 298,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/local-credential-capacity.stdout",
+      "sha256": "a0769069b794b18e86cb2f5ce62733bd34448c765a3cdccece2dac07011048b2"
+    },
+    {
+      "bytes": 25890,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/local-credential-capacity/RESULT.json",
+      "sha256": "71403a0c591d8ba3005a15d17f30e81e233835004dd3eb79cecc4b699f63740c"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/local-credential.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1262,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/local-credential.stdout",
+      "sha256": "2b88a0288773115aee7a9159c915674b3e9d417ba3b31f6f3b076b5c9e6ae05c"
+    },
+    {
+      "bytes": 26553,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/local-credential/RESULT.json",
+      "sha256": "c681aaac99c231ec2b05083955d48d99aa1d77d69d3fd823face954183730ed4"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/local-policy-boundary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2011,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/local-policy-boundary.stdout",
+      "sha256": "45149e3a9af82fa6851a8d5531d25f84f7b551eb29ff98da01c06abf07a02e72"
+    },
+    {
+      "bytes": 27791,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/local-policy-boundary/RESULT.json",
+      "sha256": "73e013808669624f7b4c3e780883bf2ba033f83bbb260590f6324712c7e62a60"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/local-policy.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2848,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/local-policy.stdout",
+      "sha256": "9ca34401ca2f236debb1508f2722c7a61114c8492dc32bbc08563cd53a7995a3"
+    },
+    {
+      "bytes": 28659,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/local-policy/RESULT.json",
+      "sha256": "985888faa1c73c4136d404847f6c5aace2c93f92d5932d36298ca113ff59001d"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/local-renewal.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1145,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/local-renewal.stdout",
+      "sha256": "205093a7028346f1c1a69d66e06a409a84de916e14aeeb9f4cc740f239832202"
+    },
+    {
+      "bytes": 26452,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/local-renewal/RESULT.json",
+      "sha256": "73ba56d48f90492e1f27abe47535085a6c5820038958742996ce6e72dfa6c308"
+    },
+    {
+      "bytes": 667210,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/metadata.json",
+      "sha256": "8fb9c4b9d9bb201bf235906c5584b1bf0b9867dc41c7e3a0b812605a6e6ec7b2"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/one-time-publication.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 97,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/one-time-publication.stdout",
+      "sha256": "519d806f9a3e2c90b89b594fd7f3daa1a45bed11e07a9c1e4dfcdb3fbf8c5ada"
+    },
+    {
+      "bytes": 1991,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/one-time-publication/RESULT.json",
+      "sha256": "a1b243feb0fb6981dabe2eeeaf277ffb990befb6366bb34e0184e1c10d703546"
+    },
+    {
+      "bytes": 172,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/package-tests.stderr",
+      "sha256": "11093aacfbd95e4a42d45710bf7ee1bb45c6290ddd2d90806755e7d6e403f68a"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/package-tests.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/peer-intermediate.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 24447,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/peer-intermediate.stdout",
+      "sha256": "c1d97da9c2856850eb533d6d3868e7eb519469844faaed06a4e972ec7442635a"
+    },
+    {
+      "bytes": 25421,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/peer-intermediate/RESULT.json",
+      "sha256": "27ad93d1a39674e632de1ad2f634858caaaac566971266fc1b69d1330d6579ff"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/peer-lifecycle.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 435,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/peer-lifecycle.stdout",
+      "sha256": "d0e6c1206df3a5ad52d75cdda21b8a311492e962112ecd7f50c88f3bb6a2adc4"
+    },
+    {
+      "bytes": 25826,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/peer-lifecycle/RESULT.json",
+      "sha256": "1ff4205e5a84a16a8cb78fa2df93e828fa8c8df4eea603cbc180e8f194b4f0a3"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/peer-reply-release.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 96,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/peer-reply-release.stdout",
+      "sha256": "5606188acaec89c79552c7583d07449c8413e16c7c7d5bd6a9ce11e41c64cc62"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/pending-recovery.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 672,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/pending-recovery.stdout",
+      "sha256": "1662842a59e8839440dd681e7498af61fbfbdf9e1b022172b80e7269bf098688"
+    },
+    {
+      "bytes": 25833,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/pending-recovery/RESULT.json",
+      "sha256": "0f7318aa8ff9139669b2058c7db6c023c4a5d430a1788b2b1077d1ab562abd8e"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/policy-composition-capacity.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 144,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/policy-composition-capacity.stdout",
+      "sha256": "1be36454b4672ac7d5dcf023df6a44cb4dfe5dd824f8e500d5767cda4f897125"
+    },
+    {
+      "bytes": 32235,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/policy-composition-capacity/RESULT.json",
+      "sha256": "04b2774a92a67abac35fba5801c6a8667438857c1b57eae2b0768326771c82fd"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/policy-composition.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 289,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/policy-composition.stdout",
+      "sha256": "75521232be019f6d04a300db5b9b13582feabfa196aeb5d2f73e75a7ac88b897"
+    },
+    {
+      "bytes": 48612,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/policy-composition/RESULT.json",
+      "sha256": "55ace5c0b2d5d12967a5d5a36736bf8f2e23c97a443c5e752fee03a55b74c121"
+    },
+    {
+      "bytes": 201,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/policy-proof-build.stderr",
+      "sha256": "4449a6249d739c1dd0e622f9e7018247dcd2e4845376e8c2b5f4bc87c0e6dcda"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/policy-proof-build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 201,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/policy-proof-clippy.stderr",
+      "sha256": "e3a7c5b7488d2c7ba1a280de0a36f2f89f09638eac5d39b13601578c1d7542a1"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/policy-proof-clippy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/policy-proof.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 54,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/policy-proof.stdout",
+      "sha256": "229513cb4b8633e8b3e564a73e31447ed2c82c451143139eea28270efa443b1e"
+    },
+    {
+      "bytes": 38097,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/policy-proof/RESULT.json",
+      "sha256": "241ed31ad8ea046e8ff5dc0e81dd920accbc013219f6957ae68817f97cccc296"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/policy-record.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 38,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/policy-record.stdout",
+      "sha256": "b2314b7e14d64e2d24332f60daa7c6d1d4e12ca00e9fb59aec3bd9acd5bf247c"
+    },
+    {
+      "bytes": 32959,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/policy-record/RESULT.json",
+      "sha256": "96c540b7a3decc8ff5f917ad38a2da4bff048f7a2afd1cb49f2ebf0ac4f399ab"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/provider.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 801,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/provider.stdout",
+      "sha256": "a137af24d6e446655da71618c63afec718292d289dd5a59b666e7515ee883861"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/public-inputs.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 550,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/public-inputs.stdout",
+      "sha256": "4ec23239ffdf6a69392a40a15e9053a6a1406ed4b98aada95cd1b310b35a6a4c"
+    },
+    {
+      "bytes": 25659,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/public-inputs/RESULT.json",
+      "sha256": "0a89f93f214c21dc0bc6678b59384256d56163e6625678ef7b6bb4237c23cea2"
+    },
+    {
+      "bytes": 7,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/qualification-phase.txt",
+      "sha256": "b8bb034f9b63bd0254fbc7c157cae746c75853f4643d6cea844dc48ddb57f522"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/registration.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 308,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/registration.stdout",
+      "sha256": "86a3483f3c7e97e3da387c50fbadffbf69c68f54b4995c043319b90f66820608"
+    },
+    {
+      "bytes": 25415,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/registration/RESULT.json",
+      "sha256": "d6a4347c2e515a36f6876f93e43f84f50e29ced52bbdcf4b0c34091230e1b036"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/rekey.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 55,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/rekey.stdout",
+      "sha256": "79ca595ebb5e323347f91a623bae5a28cea984c877130e083f27c6bb0adde1e5"
+    },
+    {
+      "bytes": 78727,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/rekey/RESULT.json",
+      "sha256": "57fcca76e332e9d4898e6b917af1cb359405d4111b290326d69bc0b197f6c120"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/resolution-capacity.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 78,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/resolution-capacity.stdout",
+      "sha256": "1c6a14297c4fb1cc5cf2a396163327464ed49092216198b5e6cbc107c8744234"
+    },
+    {
+      "bytes": 2105968,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/resolution-capacity/REPORT.json",
+      "sha256": "34f98368330a9580ef66e7071f8a0f07b90f66a1e05b64555b964fdaca3c9cfe"
+    },
+    {
+      "bytes": 68896,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/resolution-capacity/RESULT.json",
+      "sha256": "a85ce4e2a5a0c2a77bd2dc839f993f910f014111c580ed76ba548b71dfee38a9"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/resolution-disclosure.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 88,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/resolution-disclosure.stdout",
+      "sha256": "5a5d42dcb49cb7bc260c7414812e4ed7f8d8f101dfa298de0cf2ffbb05629af8"
+    },
+    {
+      "bytes": 55589,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/resolution-disclosure/RESULT.json",
+      "sha256": "0f3ad47f005b5826b39e84654890f45ba241113862cc593c98ab2e3d2b5ab9f1"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/resolution.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 104,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/resolution.stdout",
+      "sha256": "ff04fc6657b29c61fd266e4643f814d62e1bedf919afa8e9bd0d6ea10e66dc2d"
+    },
+    {
+      "bytes": 103417,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/resolution/RESULT.json",
+      "sha256": "b553a734192b1db5b7c908dc6ec4905d66a73fadd365ec9c1fd85e61eeba907a"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/roster-boundary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1833,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/roster-boundary.stdout",
+      "sha256": "b6e336a1e0a6345151942f988581b935f5d2ce1b43778f6bac3bffb53ca492ac"
+    },
+    {
+      "bytes": 27600,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/roster-boundary/RESULT.json",
+      "sha256": "89756965b3bfb0c78ed186f52b98e37ad4911b6a61fda37be7bd5fb1310c6974"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/roster-capacity.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 192,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/roster-capacity.stdout",
+      "sha256": "ac42f30072e48f952ebbdd6b62fbc80e356f705bd55b32aada59eeb3190fbebf"
+    },
+    {
+      "bytes": 29809,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/roster-capacity/RESULT.json",
+      "sha256": "5d130a7ca549c1e793a0c5ff3263475df6451483a29e0bd862ae35dc1c5976b6"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/roster-refresh.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3373,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/roster-refresh.stdout",
+      "sha256": "e065d0e55366c006b3421adb62b078bb5e14fae356480510451d38808d7400df"
+    },
+    {
+      "bytes": 28932,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/roster-refresh/RESULT.json",
+      "sha256": "c19ff386c2bf1077072411449d4e170ae67846a02732391f2d78077b66be8909"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/roster-revocation.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 285,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/roster-revocation.stdout",
+      "sha256": "fdc9848606bdcc20477622bbf3d9337c1fcbcbc842087e18db4f143c70aaafe8"
+    },
+    {
+      "bytes": 32548,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/roster-revocation/RESULT.json",
+      "sha256": "eb6d5f852237ba9237652847e076df9925d8fa5ac4f40de0f8065f89d8e7fead"
+    },
+    {
+      "bytes": 196,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/rustc.txt",
+      "sha256": "778fbc643a806f0dd123c056e66201d7e8a56a61928ec0a33171be8d6c2d5a37"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/session-recovery.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 68,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/session-recovery.stdout",
+      "sha256": "aad911128189af7fcdc08b103be81f4199af9fe0499a8b9a7c7b4a72c0ecbbf5"
+    },
+    {
+      "bytes": 32725,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/session-recovery/RESULT.json",
+      "sha256": "b0b21ae2e0d25a3ad27a14d0bde4d87ecc32a2c8ce6cf884c337765da88951ff"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/shared-account.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 130,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/shared-account.stdout",
+      "sha256": "d1402ab0641ac0ae1462afd75489db170d98bdeee200f98b4b0f00c756fc3970"
+    },
+    {
+      "bytes": 25441,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/shared-account/RESULT.json",
+      "sha256": "d7c885670ebc2ea91339e6253d16ca7d77409f44a4f9ffd489bc0e03a7376275"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/shared-migration.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1320,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/shared-migration.stdout",
+      "sha256": "87947a3b09eddda1a1a6a1bf7b22b87fbbff0b7978a84d76399f38d6e1eb2210"
+    },
+    {
+      "bytes": 26727,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/shared-migration/RESULT.json",
+      "sha256": "2c3d86f951e2d1c2b2d869139172280b18d2a84d4e2588d6a72f65df0b47e096"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/shared-pending.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2723,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/shared-pending.stdout",
+      "sha256": "4264c0ad0364a7b4d8c63884fd33a5b2bd2d2f63d5af3c9d368a0236a1aa1b35"
+    },
+    {
+      "bytes": 28522,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/shared-pending/RESULT.json",
+      "sha256": "6f11b44d8bbf7adbb9156cffadba9a814b49ca4a4df246ee043e3a851a52a04c"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/shared-witness-expiry.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1132,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/shared-witness-expiry.stdout",
+      "sha256": "a1e76bfb16cbc70df8e196711c4d779fdb483780f6798059b1400d81ad99cba3"
+    },
+    {
+      "bytes": 26595,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/shared-witness-expiry/RESULT.json",
+      "sha256": "2267e6c7160178d2e9a5707c6ceaf18fad4542c0da9c739fe1b5cdb2c1ed9f4f"
+    },
+    {
+      "bytes": 41,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/source-head.txt",
+      "sha256": "469275672838fc877433b86adc36985d51472d418d0a957177e100bfee6fde76"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/storage-cuts.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 172,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/storage-cuts.stdout",
+      "sha256": "c643259cdfa42820752c07db557b8b160518f33ee56b79aa5be76bf80239b41b"
+    },
+    {
+      "bytes": 5876,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/storage-cuts/RESULT.json",
+      "sha256": "0a4475c8451b91f26b0e84213bf7ed4c6ff6ef44366c5ccd117981cfe48a0b5b"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/witness-account.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 289,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/witness-account.stdout",
+      "sha256": "718e8e004a57859e66d2b24619f490c349d00acdcf528204d69c71beb3de08fb"
+    },
+    {
+      "bytes": 25656,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/witness-account/RESULT.json",
+      "sha256": "f5476ecd36cebbf4c1db93cf33a3f604ec926aa74c74ecd26ea9bfe06f123fee"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/witness-policy-boundary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1562,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/witness-policy-boundary.stdout",
+      "sha256": "b89850b306941f6b1dda7fae42b829bb5a8f5fa3cf595d832ec7ccdcbd561453"
+    },
+    {
+      "bytes": 27216,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/witness-policy-boundary/RESULT.json",
+      "sha256": "0b091774f102b76ce4723c0c560444d6731e94d80cce8408e1594400643189ab"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/witness-policy.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6522,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/witness-policy.stdout",
+      "sha256": "5c013b1aff8de0eae762b82bb8d9021a9959db8ec3777d00a7beeb2c26c9da77"
+    },
+    {
+      "bytes": 33713,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/witness-policy/RESULT.json",
+      "sha256": "b5277400b6f7174a917f7f50a031cecb8b314c2dd61f4ffcc495d71098ca264c"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/witness.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1406,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/witness.stdout",
+      "sha256": "9b230e7ec5c04598f01678eb0ef933e72db2eb95e1083352be0e14056547ab4a"
+    },
+    {
+      "bytes": 258105,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/witness/RESULT.json",
+      "sha256": "2b05c0e032b3a5dfd0377514ae0d525f7de9ded3f35db01802995d878afc1499"
+    },
+    {
+      "bytes": 28455,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/READBACK.json",
+      "sha256": "0cd24dd89ff81fedbd319510a268d4e98b441705b149bf4f8e83fb75ff8ca3e9"
+    },
+    {
+      "bytes": 4000,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/build.stderr",
+      "sha256": "c199f42416cf019e794765c01cb9ba541548d538172aaf614d7518a296027114"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3495,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/clippy.stderr",
+      "sha256": "8886b6a4af46583ef7a8896d80606c7387ceaa4cf97b4658657b690559c1445d"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/clippy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 15159,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/directory-cli-producer.stderr",
+      "sha256": "28d4f56925a527e942bdcfd00f35477846ac2181760b731d9972a6081e246a1e"
+    },
+    {
+      "bytes": 201,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/directory-cli-producer.stdout",
+      "sha256": "cbfe616c4df504b93c103ea7cd76453699038233f7ea19b8b581f2ec28be0b4c"
+    },
+    {
+      "bytes": 208,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/directory-cli-provenance.json",
+      "sha256": "c2c22ecc3af89fe56cb2766396512967562f0a944149db453a2760c09a6f2892"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/directory-cli-public/bad-signature.bin",
+      "sha256": "956c915c0527e4b049923685b71e3a07ce2f7eeac647eb4dde3a7a245b67789c"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/directory-cli-public/cancelled.bin",
+      "sha256": "90378360289266dec894c8a729bf4ca5999e9804febb4e7bbb9b4380f7ebf48f"
+    },
+    {
+      "bytes": 14975,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/directory-cli-public/cli-trace.jsonl",
+      "sha256": "a5455d9f41239781e984be662979924f1a602ec998e66d5cf6d232ed6f41e10a"
+    },
+    {
+      "bytes": 10354,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/directory-cli-public/conflict.bin",
+      "sha256": "d4e5f6cf03ed0e7579172c3d6c7d6cc27d58fbb9479ea950d07bf56182e98bf2"
+    },
+    {
+      "bytes": 1746,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/directory-cli-public/expected.json",
+      "sha256": "30f3d67289f3b717059a17fd690fde760849a25a7857b31a5c7d179452833a0f"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/directory-cli-public/first.bin",
+      "sha256": "90378360289266dec894c8a729bf4ca5999e9804febb4e7bbb9b4380f7ebf48f"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/directory-cli-public/fork.bin",
+      "sha256": "2798f1a0289924b4b893218878525efa19a26ce44acb63ed1a2d0b71eefdf26c"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/directory-cli-public/fresh.bin",
+      "sha256": "1696620b51d4acd84f630ccceb861377c9c5ec3e6e8252ba11b4404e0399ac80"
+    },
+    {
+      "bytes": 1752,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/directory-cli-public/history-trace.jsonl",
+      "sha256": "610faaf6911c47158906839b408003edb949429ccf63712341e6df18fec96122"
+    },
+    {
+      "bytes": 375,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/directory-cli-public/inspection.json",
+      "sha256": "8d53f59fc45ae983fbd62c50bcb12e28a9741416c2454242c3010c1b9fa5dde6"
+    },
+    {
+      "bytes": 1230,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/directory-cli-public/original-history.json",
+      "sha256": "54bf173234ec93d07f7c4edee311e349b75cf34a1490eb677e5193e854999cda"
+    },
+    {
+      "bytes": 2808,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/directory-cli-public/pin.json",
+      "sha256": "690da649ea849d70ad16620aecc215a9f781d5bc10f1a55e63db39cb5bd6ccea"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/directory-cli-public/retry.bin",
+      "sha256": "90378360289266dec894c8a729bf4ca5999e9804febb4e7bbb9b4380f7ebf48f"
+    },
+    {
+      "bytes": 2808,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/directory-cli-public/wrong-key.json",
+      "sha256": "23291e90a7b298607f403ab195309763fd9092b6bc94d898467de74d251da73f"
+    },
+    {
+      "bytes": 2808,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/directory-cli-public/wrong-service.json",
+      "sha256": "c08a96b3ed23ceca7a2c85a7693661e969ce4f78dfe50cb1fccd25ee7d8d9d32"
+    },
+    {
+      "bytes": 128,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/host.txt",
+      "sha256": "33af2f7815c1d309822860d461985d2474543622c72f545700b23352f4558d0a"
+    },
+    {
+      "bytes": 196,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/importer-build.stderr",
+      "sha256": "3470a8f42409764097bd647d9ded5434a6f7c80eb9c3549d8accc705f4343d6a"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/importer-build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 196,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/importer-clippy.stderr",
+      "sha256": "0927d49d340053b73188b83f3e9c90d34dc730e28cf8c64eaea2e144a58124f0"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/importer-clippy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 667210,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/metadata.json",
+      "sha256": "8c22cba19cce4e117a58368bcf4417efe11ef3a3c4b5014ec5510025c3d47442"
+    },
+    {
+      "bytes": 172,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/package-tests.stderr",
+      "sha256": "98f11e0d92196756beb0e957bffeabf120f1602a0f57d8f272e4708af6948251"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/package-tests.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/provider.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 801,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/provider.stdout",
+      "sha256": "0138f50dd5ef2c7e7f592e7c9c039f862e10b8a2b088215746879b3993143eb2"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 350,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed.stdout",
+      "sha256": "2da77367c992601a45073372948aa2c573a7a0c46016e3705535ad920d406a4c"
+    },
+    {
+      "bytes": 9641,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/EXPECTED_MODULES.json",
+      "sha256": "f0fd576eb2e2188a2ea7c12e33abe445fbe0281c2e0f8b668bd078875763c82c"
+    },
+    {
+      "bytes": 13846,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/INSTALLED_FILES.json",
+      "sha256": "e54a1a2002d62a5be6f569ef6b085251987a82b0a9fcbe80a30f36c009f5629c"
+    },
+    {
+      "bytes": 75,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/LOCATION.json",
+      "sha256": "327be5e3eff5ab519ed0d18b41bce3dd1191253055e79b004063d028d0975695"
+    },
+    {
+      "bytes": 10819,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/PROVENANCE.json",
+      "sha256": "fbe6cbed0ac55e88449bfbe232536fd70f7e905755f4c9c7ee92873b4d2d25a7"
+    },
+    {
+      "bytes": 629156,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/PYTHON_INSTALLATION.json",
+      "sha256": "0695f7e0100ee99a75034826210fabce27c1ec6808f1d75227fdc0895357ed48"
+    },
+    {
+      "bytes": 822,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/account-boundary.json",
+      "sha256": "c6e87b1435233c9e396c0ad024680c50e4602c1e5790932447b8baceb76a13a4"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/account-boundary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1465,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/account-boundary.stdout",
+      "sha256": "9b98338915c5d1f1f3a1af8f48597c41b1c3394109c24ffbbecbcb9b3f50859f"
+    },
+    {
+      "bytes": 26972,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/account-boundary/RESULT.json",
+      "sha256": "c6ce7767b25d7d64e3046a9d481d0938f8466421d7e303edd926c775424eeca4"
+    },
+    {
+      "bytes": 950,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/client-session.json",
+      "sha256": "bb78cec491b2b805b18256b2ceb78bf9852ef4105e344db9b94688fdddf9cfa9"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/client-session.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 55140,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/client-session.stdout",
+      "sha256": "a7c9156157ce5df1f375039bd03cc2c9097daefa30430fdfd945ccc40dccf0e9"
+    },
+    {
+      "bytes": 56476,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/client-session/RESULT.json",
+      "sha256": "76d19b84b3c3a06d9505f8d7eca4a738931af986c6b4379294ef35c87f34d8ef"
+    },
+    {
+      "bytes": 818,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/directory-cli.json",
+      "sha256": "746241496cc621c469ee274cf6038f00b10916e69de64b5fdf610f78442714eb"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/directory-cli.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 217,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/directory-cli.stdout",
+      "sha256": "ff73e824ef78f8e2a28c7529771d41c5c132924cf2ac35a29565c75aa95539e6"
+    },
+    {
+      "bytes": 2536,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/directory-cli/RESULT.json",
+      "sha256": "00986e49873796758e89671756d41228f80a79527235c206ff44613e1d504143"
+    },
+    {
+      "bytes": 972,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/directory-lease.json",
+      "sha256": "d8aef64a01b4dc122563fd81741d6f124e7195878ad361354ad785ac307cf48e"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/directory-lease.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 147,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/directory-lease.stdout",
+      "sha256": "92f962cda39fdf929c7604aea6c7592174f6d644ceeec22852e7404863db6782"
+    },
+    {
+      "bytes": 3827,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/directory-lease/RESULT.json",
+      "sha256": "39e5719e61a5b65d4f28ee23f6a222b3d7fa66452db42b3023b53e29c9c57fbd"
+    },
+    {
+      "bytes": 956,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/extension-session.json",
+      "sha256": "99ca67192b2db6f8b3099826cb44f98e229afea915451fd4f0ff552afbc9d65d"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/extension-session.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1019,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/extension-session.stdout",
+      "sha256": "eb27a3cace1d3c6c9e61f6ca417b31766f3d77015f5bc4298185b888d079ce3d"
+    },
+    {
+      "bytes": 1243,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/extension-session/RESULT.json",
+      "sha256": "fcbfe6a28a0ee89a7b803cda0d4d9d6b9d31ee9d932cb4d57312538e11e668be"
+    },
+    {
+      "bytes": 579,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/install.json",
+      "sha256": "615a2d60aa7650b48df439d11bd4226a01f1ea417b2d53b495547d581a2eca19"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/install.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 390,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/install.stdout",
+      "sha256": "9348f25f48fa5aca2e850f12966fbd445781c2c66de2fe03a159888ebe0b55a5"
+    },
+    {
+      "bytes": 839,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/local_policy_boundary_checks.json",
+      "sha256": "d378d1c353e68f1f772c3a2ed9d38bd83d3b54e8ae6f8a4265e1c98db68d3055"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/local_policy_boundary_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2011,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/local_policy_boundary_checks.stdout",
+      "sha256": "49dd1c3c39ad63d9754d58cd0aa0deecf9573ba914cc2c8b13048e173cad65db"
+    },
+    {
+      "bytes": 27791,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/local_policy_boundary_checks/RESULT.json",
+      "sha256": "43fa3d72003217d203a37f10a06ca8e341257c5f3220fa84941dea2a07d1a3bd"
+    },
+    {
+      "bytes": 821,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/local_policy_checks.json",
+      "sha256": "fffebb511a1d4b76ebdbf3f749f30f48035443b8152b87cb27c74263ee20943b"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/local_policy_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2848,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/local_policy_checks.stdout",
+      "sha256": "bb53a4ec0c8f94fd6121ffac055db34e14a02342d9f59fa0f2e87c6b6f575cc4"
+    },
+    {
+      "bytes": 28659,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/local_policy_checks/RESULT.json",
+      "sha256": "408b28dc8836da12bf1a8b0ffe11797fa363b7d0840d59155d062459eaedc348"
+    },
+    {
+      "bytes": 830,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/one-time-publication.json",
+      "sha256": "a85978173ab36952b4460f4093a9382b8a022f36e49375a69bab08d3d47caa63"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/one-time-publication.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 97,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/one-time-publication.stdout",
+      "sha256": "519d806f9a3e2c90b89b594fd7f3daa1a45bed11e07a9c1e4dfcdb3fbf8c5ada"
+    },
+    {
+      "bytes": 1991,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/one-time-publication/RESULT.json",
+      "sha256": "cd70ce2441147874b54994c9305030e1a7f75d9a500dda578b830489dcac012b"
+    },
+    {
+      "bytes": 824,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/peer-intermediate.json",
+      "sha256": "249479b575f78f99065af6d0dbc8dbe3325afca4dc8a9f1b195e89c9a6fb25de"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/peer-intermediate.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 24447,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/peer-intermediate.stdout",
+      "sha256": "c3f26e069940d86f1331367ef9a2138187b358212d4295f3d5f22b11c938a98e"
+    },
+    {
+      "bytes": 25421,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/peer-intermediate/RESULT.json",
+      "sha256": "96aa48aab36eb504b26f2c6ed456ac47e8074e7d3982abd6e00a1476cfebaf4c"
+    },
+    {
+      "bytes": 844,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/policy-composition-capacity.json",
+      "sha256": "3354f1ff49a929e264b66328288fc675fab1594919398730626b30144af4a3bf"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/policy-composition-capacity.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 144,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/policy-composition-capacity.stdout",
+      "sha256": "1be36454b4672ac7d5dcf023df6a44cb4dfe5dd824f8e500d5767cda4f897125"
+    },
+    {
+      "bytes": 32235,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/policy-composition-capacity/RESULT.json",
+      "sha256": "09a4bf2c34462c767e21ff17edb0f0b2a81b705a74a89ef13fcc2c15547b3d9b"
+    },
+    {
+      "bytes": 826,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/policy-composition.json",
+      "sha256": "a60efd556d7446e718dae290f0fb4c034912206cd5b7e8db79bfe87a577ae6ac"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/policy-composition.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 289,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/policy-composition.stdout",
+      "sha256": "75521232be019f6d04a300db5b9b13582feabfa196aeb5d2f73e75a7ac88b897"
+    },
+    {
+      "bytes": 48612,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/policy-composition/RESULT.json",
+      "sha256": "2b5025407bee3b6014a617cbde2b50c606f9ebee0895d3ec983865ca17ba9597"
+    },
+    {
+      "bytes": 886,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/probe.json",
+      "sha256": "844fc4e96a104028fe88e3fdbb8fd57113723fb1cb68d0a323ad1547e48c4164"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/probe.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/probe.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 814,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/registration.json",
+      "sha256": "02ab51dea4a6994fc1e7e1dfcd36c1b2f05ec195b9e817b759671afd09f31523"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/registration.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 308,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/registration.stdout",
+      "sha256": "ab4ad45e30117b8e10ef1d3b297493bfb639c9128fb56fc469d679bd03636f86"
+    },
+    {
+      "bytes": 25415,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/registration/RESULT.json",
+      "sha256": "06c81fc489b7dc2cfab8ec68f1f8c468d5a09100c3dcd9d08479848c4d8e65af"
+    },
+    {
+      "bytes": 820,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/roster-capacity.json",
+      "sha256": "2f83a82a19dd8b241ac310c940456a26298d79e574ac9a78e5ef0964187946e4"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/roster-capacity.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 192,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/roster-capacity.stdout",
+      "sha256": "ac42f30072e48f952ebbdd6b62fbc80e356f705bd55b32aada59eeb3190fbebf"
+    },
+    {
+      "bytes": 29809,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/roster-capacity/RESULT.json",
+      "sha256": "20afb2906708b4f85763e4721692c137790d4d12d76821b1d5a68b85580c6bc1"
+    },
+    {
+      "bytes": 824,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/roster-revocation.json",
+      "sha256": "394d18375ad6695ada70cf40454fe02fc4d84bc92a05c26b7807f55c46bee62d"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/roster-revocation.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 285,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/roster-revocation.stdout",
+      "sha256": "fdc9848606bdcc20477622bbf3d9337c1fcbcbc842087e18db4f143c70aaafe8"
+    },
+    {
+      "bytes": 32548,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/roster-revocation/RESULT.json",
+      "sha256": "034918b035aeb3665167af91ddc327c566b8d49c669d458d0d3553f36b493d8b"
+    },
+    {
+      "bytes": 827,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/roster_boundary_checks.json",
+      "sha256": "03efa6351f1345ec65a171139529d5707cc33f698bb9353fe926995ad5324d65"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/roster_boundary_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1833,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/roster_boundary_checks.stdout",
+      "sha256": "4d582c2d79a4849bb8aacfd0ddace6c048b9a3638e3228b12501f0d43b7dd872"
+    },
+    {
+      "bytes": 27600,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/roster_boundary_checks/RESULT.json",
+      "sha256": "99caf03b036c58ec362e3e4081470844007ceadfe8ec51e7436d8193197b2c88"
+    },
+    {
+      "bytes": 825,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/roster_refresh_checks.json",
+      "sha256": "e801117dc463e6d936f975135da106c22c39271cadf2ef888b26410aaf0f1961"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/roster_refresh_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3373,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/roster_refresh_checks.stdout",
+      "sha256": "b31695728d8816830479c9b1e5ec8a6ea437ea008ea022ec6116b8eb677e07a7"
+    },
+    {
+      "bytes": 28932,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/roster_refresh_checks/RESULT.json",
+      "sha256": "a1949c1f1e6c15b2ea2f823cb22512b79196a1ce1984f121b372286da9332ade"
+    },
+    {
+      "bytes": 822,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/shared-migration.json",
+      "sha256": "3aa4138e9bc7ec5766393d7f94275e66ba31b383f5991d8ee67d6d816a90d0cf"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/shared-migration.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1320,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/shared-migration.stdout",
+      "sha256": "b92dfdb67235929345d72ae43c100ee9c28a7a1ba978bb493ef00e101dddf291"
+    },
+    {
+      "bytes": 26727,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/shared-migration/RESULT.json",
+      "sha256": "ce187b62552dec0c90935c475589775aac4dfff1a7216edf4ae1e92ba130aa2b"
+    },
+    {
+      "bytes": 818,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/shared-pending.json",
+      "sha256": "d00da6b9d3e3d24e40bbf9fbb92e9747eb6404d6dc8ee82e7a3e755927c0691d"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/shared-pending.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2723,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/shared-pending.stdout",
+      "sha256": "e044f4e6fdcb575d64f687b61e565ac5992f0a3deae2afda6f0fbe3d010bfa6c"
+    },
+    {
+      "bytes": 28522,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/shared-pending/RESULT.json",
+      "sha256": "59688362773b3f565bfd63a72345678fa22153674bcdf33d6fac69699f8474ed"
+    },
+    {
+      "bytes": 832,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/shared-witness-expiry.json",
+      "sha256": "2eaf04e821eb674584e6c34f91c005bbc252742f9880ca813fad29a9003812ee"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/shared-witness-expiry.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1132,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/shared-witness-expiry.stdout",
+      "sha256": "1c00aa3c0ac0fc3e979e05fb3a3cda922617f186acacf858702b04b935b375c8"
+    },
+    {
+      "bytes": 26595,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/shared-witness-expiry/RESULT.json",
+      "sha256": "5564b3ec95a8765c714ed598290ce160f158d9da01fc653265e7173b6516be03"
+    },
+    {
+      "bytes": 825,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/shared_account_checks.json",
+      "sha256": "842ffa7bd9f02a7b041df1a7e33893bfbab7c916592ccf9dd73d613c61c16dc6"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/shared_account_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 130,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/shared_account_checks.stdout",
+      "sha256": "d1402ab0641ac0ae1462afd75489db170d98bdeee200f98b4b0f00c756fc3970"
+    },
+    {
+      "bytes": 25441,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/shared_account_checks/RESULT.json",
+      "sha256": "4475e5d761e2d7a296dedea6aba14eedaa4982ba4bd9ea17967edbbd28df5245"
+    },
+    {
+      "bytes": 221,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/wheel-requirements.txt",
+      "sha256": "dc520065d82b1fb53e96207bdf27bab9597f58dd19c2b3f806ea2dc6b330a1f0"
+    },
+    {
+      "bytes": 827,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/witness_account_checks.json",
+      "sha256": "b73b4b17b26bf41009d05ebb136ef354b99233789b17623371e3af2e3f35567b"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/witness_account_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 289,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/witness_account_checks.stdout",
+      "sha256": "718e8e004a57859e66d2b24619f490c349d00acdcf528204d69c71beb3de08fb"
+    },
+    {
+      "bytes": 25656,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/witness_account_checks/RESULT.json",
+      "sha256": "ca6126ec458cd8db99793ef21e4745a6414cacfb17e7cb0f6d1444b74cc40f71"
+    },
+    {
+      "bytes": 843,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/witness_policy_boundary_checks.json",
+      "sha256": "5b6fc7ca2b2e649942a0ce88965c22bf723f24db90ff1d7c23ca9490e67942b8"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/witness_policy_boundary_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1562,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/witness_policy_boundary_checks.stdout",
+      "sha256": "4950a0bed573a9e1450b84168d01c6bb35b9d192580b179f56234597c4071cc7"
+    },
+    {
+      "bytes": 27216,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/witness_policy_boundary_checks/RESULT.json",
+      "sha256": "2765e0a7605be626c409f374f084e5a9d57f0c9167851aa478d2ae11d4975194"
+    },
+    {
+      "bytes": 825,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/witness_policy_checks.json",
+      "sha256": "b0959a834096ad55b153555d46e88743184d79bbfcdbdc7a6c7786ae9255fdc1"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/witness_policy_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6522,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/witness_policy_checks.stdout",
+      "sha256": "ff5dea90ba54249b5a84e79d2ba191bd912c6f00530ccf0e17d42984f065e9bf"
+    },
+    {
+      "bytes": 33713,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/python-installed/witness_policy_checks/RESULT.json",
+      "sha256": "714a18c31d2c9b3be5eb450fe13f14d383a8dfa0adc766f462019b2f467cc66a"
+    },
+    {
+      "bytes": 10,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/qualification-phase.txt",
+      "sha256": "7d0698689b2d55cbce578d325da39bae00d260dc71c14a26909461903cc06ca6"
+    },
+    {
+      "bytes": 196,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/rustc.txt",
+      "sha256": "778fbc643a806f0dd123c056e66201d7e8a56a61928ec0a33171be8d6c2d5a37"
+    },
+    {
+      "bytes": 41,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/source-head.txt",
+      "sha256": "469275672838fc877433b86adc36985d51472d418d0a957177e100bfee6fde76"
+    },
+    {
+      "bytes": 25474,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/READBACK.json",
+      "sha256": "a21fadd73aa1e5dbe891fbc0493c488a0c7e51ad1b602e4922a05e44b3d2fa9a"
+    },
+    {
+      "bytes": 13127,
+      "path": "release/0.2.1/evidence/independent/ubuntu-24.04-readback.py",
+      "sha256": "a8ba609a7e1a61df216e5b5ad148372f7c4e574ce3abef14d56d8b2897b3cc8f"
+    }
+  ],
+  "scope": "Both actual ubuntu-24.04 source and isolated-wheel phases completed, with original source/native/wheel/workload records and fresh archive/record readback. The native counterpart consumes the selected SDK and Continuity archives. The directory CLI is built from the selected repository source. Complete raw hosted archives remain retained separately with exact IDs and hashes in each readback. This host component does not imply that the other host or full release has completed.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

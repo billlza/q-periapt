@@ -1,0 +1,108 @@
+{
+  "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+  "adb_mode": "existing workstation ADB server, explicitly selected physical USB device",
+  "completed": true,
+  "device": {
+    "abi": "arm64-v8a",
+    "api": 37,
+    "model": "SM-S948U1",
+    "page_size": 4096
+  },
+  "kind": "qperiapt.physical_sdk_consumer_execution",
+  "maven_installed_assessment_sha256": "a8237da56b070f926c4af5857665dd876ae44c23d5f56bc3d6f47d84f1fc886d",
+  "profiles": [
+    {
+      "completed_at": "2026-12-04T05:18:04.362802+00:00",
+      "installed_apk_sha256": "a8aa4db9e449ccaf0d06f33e312a6d4f1130c89616e84a9cc93f6b7bf97e9ac5",
+      "original_native_libraries_checked": 8,
+      "package_absent_after": true,
+      "profile": "agp_sdk_full_release",
+      "records": {
+        "install.stdout": {
+          "bytes": 85,
+          "sha256": "496a5e2217c095b9aa69aab75e43f416cd05e0bf7f62860d527e730e8fd7fee6"
+        },
+        "instrumentation.stdout": {
+          "bytes": 620,
+          "sha256": "5f089e69ffb6a7ba40963466743cdd7b2d05849507a399abf3224fba8d71a6af"
+        },
+        "logcat.txt": {
+          "bytes": 129,
+          "sha256": "9664a7b0ec3a6174f6402629933359ead922462c7f96cfa61196f995535b5af7"
+        },
+        "result.json": {
+          "bytes": 233,
+          "sha256": "975fd8ba62441de6eb6b7af0f66723269ad7b03cbf19c8ddf6432799f2425797"
+        },
+        "result.txt": {
+          "bytes": 77,
+          "sha256": "d643deedb2997340e3b218045b5fec9c33c5d6ec17e99f6fad274a2a833ef014"
+        },
+        "uninstall.stdout": {
+          "bytes": 8,
+          "sha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0"
+        }
+      },
+      "run_id": "09d8372afeb2aaaa08b7a492cdc6e175",
+      "sdk_jni_methods": 26,
+      "started": "2026-12-04T05:18:01.505851+00:00",
+      "temporary_signed_apk_sha256": "a8aa4db9e449ccaf0d06f33e312a6d4f1130c89616e84a9cc93f6b7bf97e9ac5",
+      "test_signer_certificate_sha256": "ba140a4e3c37ac42dcc37177abcaeac816f3bcc90b69b394237dcf21581cad12",
+      "tests": [
+        "sdkOwnersAndPurposeKeys",
+        "sdkExpertCancellationAndInputSnapshot",
+        "sdkSignedPolicyRevocationAndRecovery"
+      ],
+      "unsigned_apk_sha256": "d4aacb58bbda6dcfafabe7a2b643ff7245fa7d00c2eae6ccf3354478923067d7"
+    },
+    {
+      "completed_at": "2026-12-04T05:18:07.226637+00:00",
+      "installed_apk_sha256": "84416cbb19ae53e46500b4e5d0c0c7ff9bc329bdbaccf9ee6f5d311282ab7197",
+      "original_native_libraries_checked": 8,
+      "package_absent_after": true,
+      "profile": "agp_sdk_minimal_release",
+      "records": {
+        "install.stdout": {
+          "bytes": 85,
+          "sha256": "8672a30199ac8daadbaff5e607adc42b97db34b6159d02ec84bae022c17ed8a0"
+        },
+        "instrumentation.stdout": {
+          "bytes": 504,
+          "sha256": "33272e5bbda16d90fb0e097568dffab0d468903d4cbb47a93255dcf4dec5f87b"
+        },
+        "logcat.txt": {
+          "bytes": 129,
+          "sha256": "0dd989ac7c92c27be0b5c84c640f99f9e26c935d33322c21325a251c2565d422"
+        },
+        "result.json": {
+          "bytes": 147,
+          "sha256": "e92e28e6905017d5c70e66264d79a73858c62893c9f2a3d06401dc590e3f4c2d"
+        },
+        "result.txt": {
+          "bytes": 77,
+          "sha256": "2b746387543e4dce9f7db2dda5f0b174a8d75fde81d3b5b9080cd845c0a9e228"
+        },
+        "uninstall.stdout": {
+          "bytes": 8,
+          "sha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0"
+        }
+      },
+      "run_id": "155a047aa65d9e2cc21ced48f4d836ac",
+      "sdk_jni_methods": 26,
+      "started": "2026-12-04T05:18:05.007168+00:00",
+      "temporary_signed_apk_sha256": "84416cbb19ae53e46500b4e5d0c0c7ff9bc329bdbaccf9ee6f5d311282ab7197",
+      "test_signer_certificate_sha256": "ba140a4e3c37ac42dcc37177abcaeac816f3bcc90b69b394237dcf21581cad12",
+      "tests": [
+        "runtimeVersionOnly"
+      ],
+      "unsigned_apk_sha256": "5aba5fd688c622aae5cf2207e6a4ade2b3ecaf457255aa32f48a0c5394ce8086"
+    }
+  ],
+  "registered_private_adb_collector_executed": false,
+  "schema_version": 1,
+  "scope": "Fresh ART executions of the original R8 full and minimal APKs from the installed Maven package. Signed APK and all original native libraries were verified. Each run-bound Instrumentation message and application log passed the source result verifier. Only the newly installed APK with the verified digest was removed.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

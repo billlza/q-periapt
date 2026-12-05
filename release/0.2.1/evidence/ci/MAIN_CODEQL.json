@@ -1,0 +1,88 @@
+{
+  "analyses": [
+    {
+      "category": "/language:rust/target:windows",
+      "commit_sha": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+      "created_at": "2026-12-04T06:40:43Z",
+      "error": "",
+      "id": 2314419239,
+      "ref": "refs/heads/main",
+      "results_count": 663
+    },
+    {
+      "category": "/language:rust/target:macos",
+      "commit_sha": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+      "created_at": "2026-12-04T06:40:35Z",
+      "error": "",
+      "id": 2314418581,
+      "ref": "refs/heads/main",
+      "results_count": 1183
+    },
+    {
+      "category": "/language:rust/target:wasm",
+      "commit_sha": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+      "created_at": "2026-12-04T06:40:27Z",
+      "error": "",
+      "id": 2314417898,
+      "ref": "refs/heads/main",
+      "results_count": 592
+    },
+    {
+      "category": "/language:rust",
+      "commit_sha": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+      "created_at": "2026-12-04T06:40:18Z",
+      "error": "",
+      "id": 2314417248,
+      "ref": "refs/heads/main",
+      "results_count": 1182
+    },
+    {
+      "category": "/language:swift",
+      "commit_sha": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+      "created_at": "2026-12-04T04:36:23Z",
+      "error": "",
+      "id": 2313838162,
+      "ref": "refs/heads/main",
+      "results_count": 0
+    },
+    {
+      "category": "/language:java-kotlin",
+      "commit_sha": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+      "created_at": "2026-12-04T04:17:55Z",
+      "error": "",
+      "id": 2313752765,
+      "ref": "refs/heads/main",
+      "results_count": 0
+    },
+    {
+      "category": "/language:c-cpp",
+      "commit_sha": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+      "created_at": "2026-12-04T04:17:30Z",
+      "error": "",
+      "id": 2313751044,
+      "ref": "refs/heads/main",
+      "results_count": 3
+    },
+    {
+      "category": "/language:actions",
+      "commit_sha": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+      "created_at": "2026-12-04T04:16:03Z",
+      "error": "",
+      "id": 2313744493,
+      "ref": "refs/heads/main",
+      "results_count": 0
+    },
+    {
+      "category": "/language:python",
+      "commit_sha": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+      "created_at": "2026-12-04T04:13:43Z",
+      "error": "",
+      "id": 2313733757,
+      "ref": "refs/heads/main",
+      "results_count": 1415
+    }
+  ],
+  "commit": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+  "open_on_main_at_observation": 0,
+  "workflow": 47264550638
+}

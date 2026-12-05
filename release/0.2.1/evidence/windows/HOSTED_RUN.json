@@ -1,0 +1,1207 @@
+{
+  "jobs": {
+    "jobs": [
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144376765449",
+        "completed_at": "2026-12-03T15:47:54Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T15:39:27Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170098/job/144376765449",
+        "id": 144376765449,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "sdk-package",
+        "node_id": "CR_kwDOTD-aVc8AAAAhnYacCQ",
+        "run_attempt": 1,
+        "run_id": 47141170098,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170098",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000104976,
+        "runner_name": "GitHub Actions 1000104976",
+        "started_at": "2026-12-03T15:39:30Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T15:39:33Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T15:39:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:42:52Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T15:39:33Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:43:02Z",
+            "conclusion": "success",
+            "name": "Run dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c",
+            "number": 3,
+            "started_at": "2026-12-03T15:42:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:45:25Z",
+            "conclusion": "success",
+            "name": "Install the scoped audit tool",
+            "number": 4,
+            "started_at": "2026-12-03T15:43:02Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:51Z",
+            "conclusion": "success",
+            "name": "Produce and verify SDK archives from this checkout",
+            "number": 5,
+            "started_at": "2026-12-03T15:45:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:52Z",
+            "conclusion": "success",
+            "name": "Preserve SDK archives and producer evidence",
+            "number": 6,
+            "started_at": "2026-12-03T15:47:51Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:52Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 12,
+            "started_at": "2026-12-03T15:47:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:52Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "started_at": "2026-12-03T15:47:52Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144376765449",
+        "workflow_name": "Installed Windows Continuity lifecycle"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144382869170",
+        "completed_at": "2026-12-03T15:52:46Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T15:47:54Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170098/job/144382869170",
+        "id": 144382869170,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "prepare",
+        "node_id": "CR_kwDOTD-aVc8AAAAhneO-sg",
+        "run_attempt": 1,
+        "run_id": 47141170098,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170098",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000105040,
+        "runner_name": "GitHub Actions 1000105040",
+        "started_at": "2026-12-03T15:48:18Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T15:48:20Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T15:48:18Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:49:52Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T15:48:20Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:50:03Z",
+            "conclusion": "success",
+            "name": "Run dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c",
+            "number": 3,
+            "started_at": "2026-12-03T15:49:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:50:13Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "number": 4,
+            "started_at": "2026-12-03T15:50:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:50:16Z",
+            "conclusion": "success",
+            "name": "Check public C export and substitution refusals",
+            "number": 5,
+            "started_at": "2026-12-03T15:50:13Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:50:18Z",
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+            "number": 6,
+            "started_at": "2026-12-03T15:50:16Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:52:40Z",
+            "conclusion": "success",
+            "name": "Package candidate against admitted SDK archives",
+            "number": 7,
+            "started_at": "2026-12-03T15:50:18Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:52:43Z",
+            "conclusion": "success",
+            "name": "Preserve archive closure and producer results",
+            "number": 8,
+            "started_at": "2026-12-03T15:52:40Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:52:43Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "number": 15,
+            "started_at": "2026-12-03T15:52:43Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:52:43Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 16,
+            "started_at": "2026-12-03T15:52:43Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:52:43Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 17,
+            "started_at": "2026-12-03T15:52:43Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144382869170",
+        "workflow_name": "Installed Windows Continuity lifecycle"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144386352966",
+        "completed_at": "2026-12-03T16:20:15Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T15:52:46Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170098/job/144386352966",
+        "id": 144386352966,
+        "labels": [
+          "windows-2022"
+        ],
+        "name": "native (windows-2022, debug)",
+        "node_id": "CR_kwDOTD-aVc8AAAAhnhjnRg",
+        "run_attempt": 1,
+        "run_id": 47141170098,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170098",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000105062,
+        "runner_name": "GitHub Actions 1000105062",
+        "started_at": "2026-12-03T15:56:34Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T15:56:36Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T15:56:34Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:59:47Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T15:56:36Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:59:58Z",
+            "conclusion": "success",
+            "name": "Run dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c",
+            "number": 3,
+            "started_at": "2026-12-03T15:59:47Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:00:46Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "number": 4,
+            "started_at": "2026-12-03T15:59:58Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:00:48Z",
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+            "number": 5,
+            "started_at": "2026-12-03T16:00:46Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:00:53Z",
+            "conclusion": "success",
+            "name": "Check native public C reader import and contracts",
+            "number": 6,
+            "started_at": "2026-12-03T16:00:48Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:00:56Z",
+            "conclusion": "success",
+            "name": "Select native MSVC environment and owned private test root",
+            "number": 7,
+            "started_at": "2026-12-03T16:00:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:20:08Z",
+            "conclusion": "success",
+            "name": "Execute installed C and Rust lifecycle",
+            "number": 8,
+            "started_at": "2026-12-03T16:00:56Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:20:09Z",
+            "conclusion": "success",
+            "name": "Remove the empty qualification directory",
+            "number": 9,
+            "started_at": "2026-12-03T16:20:08Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:20:12Z",
+            "conclusion": "success",
+            "name": "Preserve public results and exact C library inputs",
+            "number": 10,
+            "started_at": "2026-12-03T16:20:09Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:20:12Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "number": 19,
+            "started_at": "2026-12-03T16:20:12Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:20:13Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 20,
+            "started_at": "2026-12-03T16:20:12Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:20:13Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "started_at": "2026-12-03T16:20:13Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144386352966",
+        "workflow_name": "Installed Windows Continuity lifecycle"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144386353028",
+        "completed_at": "2026-12-03T16:33:01Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T15:52:46Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170098/job/144386353028",
+        "id": 144386353028,
+        "labels": [
+          "windows-2025"
+        ],
+        "name": "native (windows-2025, release)",
+        "node_id": "CR_kwDOTD-aVc8AAAAhnhjnhA",
+        "run_attempt": 1,
+        "run_id": 47141170098,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170098",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000105075,
+        "runner_name": "GitHub Actions 1000105075",
+        "started_at": "2026-12-03T16:05:24Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T16:05:40Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T16:05:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:06:52Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T16:05:40Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:07:04Z",
+            "conclusion": "success",
+            "name": "Run dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c",
+            "number": 3,
+            "started_at": "2026-12-03T16:06:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:07:52Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "number": 4,
+            "started_at": "2026-12-03T16:07:04Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:07:54Z",
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+            "number": 5,
+            "started_at": "2026-12-03T16:07:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:08:00Z",
+            "conclusion": "success",
+            "name": "Check native public C reader import and contracts",
+            "number": 6,
+            "started_at": "2026-12-03T16:07:54Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:08:04Z",
+            "conclusion": "success",
+            "name": "Select native MSVC environment and owned private test root",
+            "number": 7,
+            "started_at": "2026-12-03T16:08:00Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:32:54Z",
+            "conclusion": "success",
+            "name": "Execute installed C and Rust lifecycle",
+            "number": 8,
+            "started_at": "2026-12-03T16:08:04Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:32:55Z",
+            "conclusion": "success",
+            "name": "Remove the empty qualification directory",
+            "number": 9,
+            "started_at": "2026-12-03T16:32:54Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:32:58Z",
+            "conclusion": "success",
+            "name": "Preserve public results and exact C library inputs",
+            "number": 10,
+            "started_at": "2026-12-03T16:32:55Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:32:58Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "number": 19,
+            "started_at": "2026-12-03T16:32:58Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:32:59Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 20,
+            "started_at": "2026-12-03T16:32:58Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:32:59Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "started_at": "2026-12-03T16:32:59Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144386353028",
+        "workflow_name": "Installed Windows Continuity lifecycle"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144386353088",
+        "completed_at": "2026-12-03T16:24:09Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T15:52:46Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170098/job/144386353088",
+        "id": 144386353088,
+        "labels": [
+          "windows-2025"
+        ],
+        "name": "native (windows-2025, debug)",
+        "node_id": "CR_kwDOTD-aVc8AAAAhnhjnwA",
+        "run_attempt": 1,
+        "run_id": 47141170098,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170098",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000105067,
+        "runner_name": "GitHub Actions 1000105067",
+        "started_at": "2026-12-03T15:59:37Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T15:59:39Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T15:59:38Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:00:49Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T15:59:39Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:01:01Z",
+            "conclusion": "success",
+            "name": "Run dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c",
+            "number": 3,
+            "started_at": "2026-12-03T16:00:49Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:01:38Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "number": 4,
+            "started_at": "2026-12-03T16:01:01Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:01:39Z",
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+            "number": 5,
+            "started_at": "2026-12-03T16:01:38Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:01:46Z",
+            "conclusion": "success",
+            "name": "Check native public C reader import and contracts",
+            "number": 6,
+            "started_at": "2026-12-03T16:01:39Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:01:49Z",
+            "conclusion": "success",
+            "name": "Select native MSVC environment and owned private test root",
+            "number": 7,
+            "started_at": "2026-12-03T16:01:46Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:24:01Z",
+            "conclusion": "success",
+            "name": "Execute installed C and Rust lifecycle",
+            "number": 8,
+            "started_at": "2026-12-03T16:01:49Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:24:02Z",
+            "conclusion": "success",
+            "name": "Remove the empty qualification directory",
+            "number": 9,
+            "started_at": "2026-12-03T16:24:01Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:24:05Z",
+            "conclusion": "success",
+            "name": "Preserve public results and exact C library inputs",
+            "number": 10,
+            "started_at": "2026-12-03T16:24:02Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:24:05Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "number": 19,
+            "started_at": "2026-12-03T16:24:05Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:24:07Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 20,
+            "started_at": "2026-12-03T16:24:05Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:24:07Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "started_at": "2026-12-03T16:24:07Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144386353088",
+        "workflow_name": "Installed Windows Continuity lifecycle"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144386353107",
+        "completed_at": "2026-12-03T16:30:40Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T15:52:46Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170098/job/144386353107",
+        "id": 144386353107,
+        "labels": [
+          "windows-2022"
+        ],
+        "name": "native (windows-2022, release)",
+        "node_id": "CR_kwDOTD-aVc8AAAAhnhjn0w",
+        "run_attempt": 1,
+        "run_id": 47141170098,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170098",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000105063,
+        "runner_name": "GitHub Actions 1000105063",
+        "started_at": "2026-12-03T15:56:50Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T15:56:53Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T15:56:51Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:00:03Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T15:56:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:00:19Z",
+            "conclusion": "success",
+            "name": "Run dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c",
+            "number": 3,
+            "started_at": "2026-12-03T16:00:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:01:58Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "number": 4,
+            "started_at": "2026-12-03T16:00:19Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:01:59Z",
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+            "number": 5,
+            "started_at": "2026-12-03T16:01:58Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:02:08Z",
+            "conclusion": "success",
+            "name": "Check native public C reader import and contracts",
+            "number": 6,
+            "started_at": "2026-12-03T16:01:59Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:02:15Z",
+            "conclusion": "success",
+            "name": "Select native MSVC environment and owned private test root",
+            "number": 7,
+            "started_at": "2026-12-03T16:02:08Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:30:31Z",
+            "conclusion": "success",
+            "name": "Execute installed C and Rust lifecycle",
+            "number": 8,
+            "started_at": "2026-12-03T16:02:15Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:30:31Z",
+            "conclusion": "success",
+            "name": "Remove the empty qualification directory",
+            "number": 9,
+            "started_at": "2026-12-03T16:30:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:30:35Z",
+            "conclusion": "success",
+            "name": "Preserve public results and exact C library inputs",
+            "number": 10,
+            "started_at": "2026-12-03T16:30:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:30:35Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "number": 19,
+            "started_at": "2026-12-03T16:30:35Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:30:37Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 20,
+            "started_at": "2026-12-03T16:30:35Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:30:38Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 21,
+            "started_at": "2026-12-03T16:30:37Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144386353107",
+        "workflow_name": "Installed Windows Continuity lifecycle"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144415320821",
+        "completed_at": "2026-12-03T16:36:11Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T16:33:02Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170098/job/144415320821",
+        "id": 144415320821,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "public-readback (windows-2022)",
+        "node_id": "CR_kwDOTD-aVc8AAAAhn9Lq9Q",
+        "run_attempt": 1,
+        "run_id": 47141170098,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170098",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000105086,
+        "runner_name": "GitHub Actions 1000105086",
+        "started_at": "2026-12-03T16:33:05Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T16:33:08Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T16:33:05Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:35:55Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T16:33:08Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:36:04Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "number": 3,
+            "started_at": "2026-12-03T16:35:55Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:36:05Z",
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+            "number": 4,
+            "started_at": "2026-12-03T16:36:04Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:36:06Z",
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+            "number": 5,
+            "started_at": "2026-12-03T16:36:05Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:36:08Z",
+            "conclusion": "success",
+            "name": "Verify original Rust and C public lifecycle contracts",
+            "number": 6,
+            "started_at": "2026-12-03T16:36:06Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:36:09Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "number": 7,
+            "started_at": "2026-12-03T16:36:08Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:36:09Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "number": 13,
+            "started_at": "2026-12-03T16:36:09Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:36:09Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 14,
+            "started_at": "2026-12-03T16:36:09Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:36:09Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 15,
+            "started_at": "2026-12-03T16:36:09Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144415320821",
+        "workflow_name": "Installed Windows Continuity lifecycle"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144415320868",
+        "completed_at": "2026-12-03T16:37:41Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T16:33:02Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170098/job/144415320868",
+        "id": 144415320868,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "public-readback (windows-2025)",
+        "node_id": "CR_kwDOTD-aVc8AAAAhn9LrJA",
+        "run_attempt": 1,
+        "run_id": 47141170098,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170098",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000105087,
+        "runner_name": "GitHub Actions 1000105087",
+        "started_at": "2026-12-03T16:33:05Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T16:33:10Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T16:33:06Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:37:17Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T16:33:10Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:37:27Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "number": 3,
+            "started_at": "2026-12-03T16:37:17Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:37:31Z",
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+            "number": 4,
+            "started_at": "2026-12-03T16:37:27Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:37:34Z",
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+            "number": 5,
+            "started_at": "2026-12-03T16:37:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:37:36Z",
+            "conclusion": "success",
+            "name": "Verify original Rust and C public lifecycle contracts",
+            "number": 6,
+            "started_at": "2026-12-03T16:37:34Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:37:38Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+            "number": 7,
+            "started_at": "2026-12-03T16:37:36Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:37:38Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+            "number": 13,
+            "started_at": "2026-12-03T16:37:38Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:37:38Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 14,
+            "started_at": "2026-12-03T16:37:38Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:37:38Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 15,
+            "started_at": "2026-12-03T16:37:38Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144415320868",
+        "workflow_name": "Installed Windows Continuity lifecycle"
+      }
+    ],
+    "total_count": 8
+  },
+  "run": {
+    "actor": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/149552943?v=4",
+      "events_url": "https://api.github.com/users/billlza/events{/privacy}",
+      "followers_url": "https://api.github.com/users/billlza/followers",
+      "following_url": "https://api.github.com/users/billlza/following{/other_user}",
+      "gists_url": "https://api.github.com/users/billlza/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/billlza",
+      "id": 149552943,
+      "login": "billlza",
+      "node_id": "U_kgDOCOn_Lw",
+      "organizations_url": "https://api.github.com/users/billlza/orgs",
+      "received_events_url": "https://api.github.com/users/billlza/received_events",
+      "repos_url": "https://api.github.com/users/billlza/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/billlza/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/billlza/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/billlza",
+      "user_view_type": "public"
+    },
+    "artifacts_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170098/artifacts",
+    "cancel_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170098/cancel",
+    "check_suite_id": 127492010515,
+    "check_suite_node_id": "CS_kwDOTD-aVc8AAAAdrx2yEw",
+    "check_suite_url": "https://api.github.com/repos/billlza/q-periapt/check-suites/127492010515",
+    "conclusion": "success",
+    "created_at": "2026-12-03T15:39:26Z",
+    "display_title": "Qualify Q-Periapt 0.2.1 maintenance distributions",
+    "event": "pull_request",
+    "head_branch": "release/sdk-0.2.1",
+    "head_commit": {
+      "author": {
+        "email": "149552943+billlza@users.noreply.github.com",
+        "name": "\u6708\u6e85\u661f\u6cb3"
+      },
+      "committer": {
+        "email": "149552943+billlza@users.noreply.github.com",
+        "name": "\u6708\u6e85\u661f\u6cb3"
+      },
+      "id": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+      "message": "Verify independent package roots and create private media test directories",
+      "timestamp": "2026-12-03T15:39:12Z",
+      "tree_id": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+    },
+    "head_repository": {
+      "archive_url": "https://api.github.com/repos/billlza/q-periapt/{archive_format}{/ref}",
+      "assignees_url": "https://api.github.com/repos/billlza/q-periapt/assignees{/user}",
+      "blobs_url": "https://api.github.com/repos/billlza/q-periapt/git/blobs{/sha}",
+      "branches_url": "https://api.github.com/repos/billlza/q-periapt/branches{/branch}",
+      "collaborators_url": "https://api.github.com/repos/billlza/q-periapt/collaborators{/collaborator}",
+      "comments_url": "https://api.github.com/repos/billlza/q-periapt/comments{/number}",
+      "commits_url": "https://api.github.com/repos/billlza/q-periapt/commits{/sha}",
+      "compare_url": "https://api.github.com/repos/billlza/q-periapt/compare/{base}...{head}",
+      "contents_url": "https://api.github.com/repos/billlza/q-periapt/contents/{+path}",
+      "contributors_url": "https://api.github.com/repos/billlza/q-periapt/contributors",
+      "deployments_url": "https://api.github.com/repos/billlza/q-periapt/deployments",
+      "description": "Q-Periapt: a portable, side-channel-resistant-first PQ/T hybrid cryptographic suite (ML-KEM+X25519, ML-DSA/SLH-DSA/HQC) in Rust \u2014 reused across C-ABI/WASM/Swift/Kotlin, with EasyCrypt/Tamarin/ProVerif proofs.",
+      "downloads_url": "https://api.github.com/repos/billlza/q-periapt/downloads",
+      "events_url": "https://api.github.com/repos/billlza/q-periapt/events",
+      "fork": false,
+      "forks_url": "https://api.github.com/repos/billlza/q-periapt/forks",
+      "full_name": "billlza/q-periapt",
+      "git_commits_url": "https://api.github.com/repos/billlza/q-periapt/git/commits{/sha}",
+      "git_refs_url": "https://api.github.com/repos/billlza/q-periapt/git/refs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/billlza/q-periapt/git/tags{/sha}",
+      "hooks_url": "https://api.github.com/repos/billlza/q-periapt/hooks",
+      "html_url": "https://github.com/billlza/q-periapt",
+      "id": 1279236693,
+      "issue_comment_url": "https://api.github.com/repos/billlza/q-periapt/issues/comments{/number}",
+      "issue_events_url": "https://api.github.com/repos/billlza/q-periapt/issues/events{/number}",
+      "issues_url": "https://api.github.com/repos/billlza/q-periapt/issues{/number}",
+      "keys_url": "https://api.github.com/repos/billlza/q-periapt/keys{/key_id}",
+      "labels_url": "https://api.github.com/repos/billlza/q-periapt/labels{/name}",
+      "languages_url": "https://api.github.com/repos/billlza/q-periapt/languages",
+      "merges_url": "https://api.github.com/repos/billlza/q-periapt/merges",
+      "milestones_url": "https://api.github.com/repos/billlza/q-periapt/milestones{/number}",
+      "name": "q-periapt",
+      "node_id": "R_kgDOTD-aVQ",
+      "notifications_url": "https://api.github.com/repos/billlza/q-periapt/notifications{?since,all,participating}",
+      "owner": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/149552943?v=4",
+        "events_url": "https://api.github.com/users/billlza/events{/privacy}",
+        "followers_url": "https://api.github.com/users/billlza/followers",
+        "following_url": "https://api.github.com/users/billlza/following{/other_user}",
+        "gists_url": "https://api.github.com/users/billlza/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/billlza",
+        "id": 149552943,
+        "login": "billlza",
+        "node_id": "U_kgDOCOn_Lw",
+        "organizations_url": "https://api.github.com/users/billlza/orgs",
+        "received_events_url": "https://api.github.com/users/billlza/received_events",
+        "repos_url": "https://api.github.com/users/billlza/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/billlza/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/billlza/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/billlza",
+        "user_view_type": "public"
+      },
+      "private": false,
+      "pulls_url": "https://api.github.com/repos/billlza/q-periapt/pulls{/number}",
+      "releases_url": "https://api.github.com/repos/billlza/q-periapt/releases{/id}",
+      "stargazers_url": "https://api.github.com/repos/billlza/q-periapt/stargazers",
+      "statuses_url": "https://api.github.com/repos/billlza/q-periapt/statuses/{sha}",
+      "subscribers_url": "https://api.github.com/repos/billlza/q-periapt/subscribers",
+      "subscription_url": "https://api.github.com/repos/billlza/q-periapt/subscription",
+      "tags_url": "https://api.github.com/repos/billlza/q-periapt/tags",
+      "teams_url": "https://api.github.com/repos/billlza/q-periapt/teams",
+      "trees_url": "https://api.github.com/repos/billlza/q-periapt/git/trees{/sha}",
+      "url": "https://api.github.com/repos/billlza/q-periapt"
+    },
+    "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+    "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170098",
+    "id": 47141170098,
+    "jobs_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170098/jobs",
+    "logs_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170098/logs",
+    "name": "Installed Windows Continuity lifecycle",
+    "node_id": "WFR_kwLOTD-aVc8AAAAK-dUrsg",
+    "path": ".github/workflows/continuity-windows-package.yml",
+    "previous_attempt_url": null,
+    "pull_requests": [
+      {
+        "base": {
+          "ref": "main",
+          "repo": {
+            "id": 1279236693,
+            "name": "q-periapt",
+            "url": "https://api.github.com/repos/billlza/q-periapt"
+          },
+          "sha": "14c94c0d812fbdfd83a250b86a449d5aa5d6c2fe"
+        },
+        "head": {
+          "ref": "release/sdk-0.2.1",
+          "repo": {
+            "id": 1279236693,
+            "name": "q-periapt",
+            "url": "https://api.github.com/repos/billlza/q-periapt"
+          },
+          "sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6"
+        },
+        "id": 5599783802,
+        "number": 215,
+        "url": "https://api.github.com/repos/billlza/q-periapt/pulls/215"
+      }
+    ],
+    "referenced_workflows": [],
+    "repository": {
+      "archive_url": "https://api.github.com/repos/billlza/q-periapt/{archive_format}{/ref}",
+      "assignees_url": "https://api.github.com/repos/billlza/q-periapt/assignees{/user}",
+      "blobs_url": "https://api.github.com/repos/billlza/q-periapt/git/blobs{/sha}",
+      "branches_url": "https://api.github.com/repos/billlza/q-periapt/branches{/branch}",
+      "collaborators_url": "https://api.github.com/repos/billlza/q-periapt/collaborators{/collaborator}",
+      "comments_url": "https://api.github.com/repos/billlza/q-periapt/comments{/number}",
+      "commits_url": "https://api.github.com/repos/billlza/q-periapt/commits{/sha}",
+      "compare_url": "https://api.github.com/repos/billlza/q-periapt/compare/{base}...{head}",
+      "contents_url": "https://api.github.com/repos/billlza/q-periapt/contents/{+path}",
+      "contributors_url": "https://api.github.com/repos/billlza/q-periapt/contributors",
+      "deployments_url": "https://api.github.com/repos/billlza/q-periapt/deployments",
+      "description": "Q-Periapt: a portable, side-channel-resistant-first PQ/T hybrid cryptographic suite (ML-KEM+X25519, ML-DSA/SLH-DSA/HQC) in Rust \u2014 reused across C-ABI/WASM/Swift/Kotlin, with EasyCrypt/Tamarin/ProVerif proofs.",
+      "downloads_url": "https://api.github.com/repos/billlza/q-periapt/downloads",
+      "events_url": "https://api.github.com/repos/billlza/q-periapt/events",
+      "fork": false,
+      "forks_url": "https://api.github.com/repos/billlza/q-periapt/forks",
+      "full_name": "billlza/q-periapt",
+      "git_commits_url": "https://api.github.com/repos/billlza/q-periapt/git/commits{/sha}",
+      "git_refs_url": "https://api.github.com/repos/billlza/q-periapt/git/refs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/billlza/q-periapt/git/tags{/sha}",
+      "hooks_url": "https://api.github.com/repos/billlza/q-periapt/hooks",
+      "html_url": "https://github.com/billlza/q-periapt",
+      "id": 1279236693,
+      "issue_comment_url": "https://api.github.com/repos/billlza/q-periapt/issues/comments{/number}",
+      "issue_events_url": "https://api.github.com/repos/billlza/q-periapt/issues/events{/number}",
+      "issues_url": "https://api.github.com/repos/billlza/q-periapt/issues{/number}",
+      "keys_url": "https://api.github.com/repos/billlza/q-periapt/keys{/key_id}",
+      "labels_url": "https://api.github.com/repos/billlza/q-periapt/labels{/name}",
+      "languages_url": "https://api.github.com/repos/billlza/q-periapt/languages",
+      "merges_url": "https://api.github.com/repos/billlza/q-periapt/merges",
+      "milestones_url": "https://api.github.com/repos/billlza/q-periapt/milestones{/number}",
+      "name": "q-periapt",
+      "node_id": "R_kgDOTD-aVQ",
+      "notifications_url": "https://api.github.com/repos/billlza/q-periapt/notifications{?since,all,participating}",
+      "owner": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/149552943?v=4",
+        "events_url": "https://api.github.com/users/billlza/events{/privacy}",
+        "followers_url": "https://api.github.com/users/billlza/followers",
+        "following_url": "https://api.github.com/users/billlza/following{/other_user}",
+        "gists_url": "https://api.github.com/users/billlza/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/billlza",
+        "id": 149552943,
+        "login": "billlza",
+        "node_id": "U_kgDOCOn_Lw",
+        "organizations_url": "https://api.github.com/users/billlza/orgs",
+        "received_events_url": "https://api.github.com/users/billlza/received_events",
+        "repos_url": "https://api.github.com/users/billlza/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/billlza/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/billlza/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/billlza",
+        "user_view_type": "public"
+      },
+      "private": false,
+      "pulls_url": "https://api.github.com/repos/billlza/q-periapt/pulls{/number}",
+      "releases_url": "https://api.github.com/repos/billlza/q-periapt/releases{/id}",
+      "stargazers_url": "https://api.github.com/repos/billlza/q-periapt/stargazers",
+      "statuses_url": "https://api.github.com/repos/billlza/q-periapt/statuses/{sha}",
+      "subscribers_url": "https://api.github.com/repos/billlza/q-periapt/subscribers",
+      "subscription_url": "https://api.github.com/repos/billlza/q-periapt/subscription",
+      "tags_url": "https://api.github.com/repos/billlza/q-periapt/tags",
+      "teams_url": "https://api.github.com/repos/billlza/q-periapt/teams",
+      "trees_url": "https://api.github.com/repos/billlza/q-periapt/git/trees{/sha}",
+      "url": "https://api.github.com/repos/billlza/q-periapt"
+    },
+    "rerun_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170098/rerun",
+    "run_attempt": 1,
+    "run_number": 153,
+    "run_started_at": "2026-12-03T15:39:26Z",
+    "status": "completed",
+    "triggering_actor": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/149552943?v=4",
+      "events_url": "https://api.github.com/users/billlza/events{/privacy}",
+      "followers_url": "https://api.github.com/users/billlza/followers",
+      "following_url": "https://api.github.com/users/billlza/following{/other_user}",
+      "gists_url": "https://api.github.com/users/billlza/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/billlza",
+      "id": 149552943,
+      "login": "billlza",
+      "node_id": "U_kgDOCOn_Lw",
+      "organizations_url": "https://api.github.com/users/billlza/orgs",
+      "received_events_url": "https://api.github.com/users/billlza/received_events",
+      "repos_url": "https://api.github.com/users/billlza/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/billlza/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/billlza/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/billlza",
+      "user_view_type": "public"
+    },
+    "updated_at": "2026-12-03T16:37:42Z",
+    "url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170098",
+    "workflow_id": 388058517,
+    "workflow_url": "https://api.github.com/repos/billlza/q-periapt/actions/workflows/388058517"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "completed": true,
+  "exact_reconstruction_verified": true,
+  "kind": "qperiapt.original_hosted_artifact_slices",
+  "original": {
+    "created_at": "2026-12-03T16:56:01Z",
+    "digest": "sha256:34454243f6008939f4fb90f1933225901bf6ef1f40d0eb9a7ed4196ca9974ccc",
+    "expired": false,
+    "id": 15749719532,
+    "name": "independent-bootstrap-ubuntu-24.04-source",
+    "size_in_bytes": 379479458,
+    "workflow_run": {
+      "head_branch": "qualification/sdk-0.2.1-189463d2",
+      "head_repository_id": 1279236693,
+      "head_sha": "189463d2eb15cb536f8760231a7c60b075f5da29",
+      "id": 47143200943,
+      "repository_id": 1279236693
+    }
+  },
+  "parts": [
+    {
+      "asset": {
+        "file": {
+          "bytes": 190592263,
+          "path": "release/0.2.1/assets/platform/INDEPENDENT_linux_source_part01.zip",
+          "sha256": "6147a64cd0d6f86733a044c2859896ed40c306fa0316c8613b4ac9f104e4f448"
+        },
+        "name": "INDEPENDENT_linux_source_part01.zip"
+      },
+      "bytes": 201326592,
+      "offset": 0,
+      "ordinal": 1,
+      "sha256": "d553119166a23fe9e3770de5b6976007b355abb98924fd0322f6fa7055592313",
+      "zip_member": "INDEPENDENT_linux_source_part01/CAPTURE.part"
+    },
+    {
+      "asset": {
+        "file": {
+          "bytes": 162724909,
+          "path": "release/0.2.1/assets/platform/INDEPENDENT_linux_source_part02.zip",
+          "sha256": "340765ddf4fc633e46a99e315041a109805ae21683d198c3a60b52fc5f247869"
+        },
+        "name": "INDEPENDENT_linux_source_part02.zip"
+      },
+      "bytes": 178152866,
+      "offset": 201326592,
+      "ordinal": 2,
+      "sha256": "6f924f3fcc361fff64935d800dfa8a3840ebef71dbbd0e1d0ee2a8d42f9ff82b",
+      "zip_member": "INDEPENDENT_linux_source_part02/CAPTURE.part"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Each ordinary ZIP envelope contains one unmodified contiguous byte range of the original hosted capture. Extract the named CAPTURE.part members, concatenate them in ordinal order, then require the original byte count and SHA-256 before opening the restored ZIP. This preserves the entire original container and every retained runtime record; it is transport packaging, not a new execution or a complete cross-host qualification.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

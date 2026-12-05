@@ -1,0 +1,107 @@
+[
+  {
+    "created_at": "2026-12-03T15:52:43Z",
+    "digest": "sha256:d24a5c07d0b4a514ed484c44882c3d10ba3cb1782f68f0fca4d7690d1783ae48",
+    "expired": false,
+    "id": 15743194251,
+    "name": "windows-installed-input",
+    "size_in_bytes": 9537703,
+    "workflow_run": {
+      "head_branch": "release/sdk-0.2.1",
+      "head_repository_id": 1279236693,
+      "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+      "id": 47141170098,
+      "repository_id": 1279236693
+    }
+  },
+  {
+    "created_at": "2026-12-03T16:20:12Z",
+    "digest": "sha256:2c83317e942b87a3d06db51e3be4da0e33aab2bf1c561f05c10363237307b408",
+    "expired": false,
+    "id": 15747957601,
+    "name": "windows-installed-c-windows-2022-debug",
+    "size_in_bytes": 20854584,
+    "workflow_run": {
+      "head_branch": "release/sdk-0.2.1",
+      "head_repository_id": 1279236693,
+      "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+      "id": 47141170098,
+      "repository_id": 1279236693
+    }
+  },
+  {
+    "created_at": "2026-12-03T16:24:05Z",
+    "digest": "sha256:1af6e97cbca85bf75ad0f6bb82073c6edbdf0a63024abbaf62087a5559042c18",
+    "expired": false,
+    "id": 15747897962,
+    "name": "windows-installed-c-windows-2025-debug",
+    "size_in_bytes": 20843238,
+    "workflow_run": {
+      "head_branch": "release/sdk-0.2.1",
+      "head_repository_id": 1279236693,
+      "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+      "id": 47141170098,
+      "repository_id": 1279236693
+    }
+  },
+  {
+    "created_at": "2026-12-03T16:30:35Z",
+    "digest": "sha256:28c6f7992ed5e8324e1b250dd26b0f902b0cd1d5e26f12b9fc050b00c2f73bd1",
+    "expired": false,
+    "id": 15749700371,
+    "name": "windows-installed-c-windows-2022-release",
+    "size_in_bytes": 20066142,
+    "workflow_run": {
+      "head_branch": "release/sdk-0.2.1",
+      "head_repository_id": 1279236693,
+      "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+      "id": 47141170098,
+      "repository_id": 1279236693
+    }
+  },
+  {
+    "created_at": "2026-12-03T16:32:57Z",
+    "digest": "sha256:df02d81f40de15b70c05c19039f262ea6092de302a22a8c00d773836f77ae36e",
+    "expired": false,
+    "id": 15749056935,
+    "name": "windows-installed-c-windows-2025-release",
+    "size_in_bytes": 20054758,
+    "workflow_run": {
+      "head_branch": "release/sdk-0.2.1",
+      "head_repository_id": 1279236693,
+      "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+      "id": 47141170098,
+      "repository_id": 1279236693
+    }
+  },
+  {
+    "created_at": "2026-12-03T16:36:08Z",
+    "digest": "sha256:e3d08f75161a916bd2d644de118b90737a71f4df223c2fb81343f5a9bafe84df",
+    "expired": false,
+    "id": 15747809836,
+    "name": "windows-lifecycle-readback-windows-2022",
+    "size_in_bytes": 80796,
+    "workflow_run": {
+      "head_branch": "release/sdk-0.2.1",
+      "head_repository_id": 1279236693,
+      "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+      "id": 47141170098,
+      "repository_id": 1279236693
+    }
+  },
+  {
+    "created_at": "2026-12-03T16:37:37Z",
+    "digest": "sha256:22d31bd95d5c450556259349c259455897e159bca544e22267e7e8184d58ed64",
+    "expired": false,
+    "id": 15750067484,
+    "name": "windows-lifecycle-readback-windows-2025",
+    "size_in_bytes": 80535,
+    "workflow_run": {
+      "head_branch": "release/sdk-0.2.1",
+      "head_repository_id": 1279236693,
+      "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+      "id": 47141170098,
+      "repository_id": 1279236693
+    }
+  }
+]

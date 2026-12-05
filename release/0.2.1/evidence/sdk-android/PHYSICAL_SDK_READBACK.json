@@ -1,0 +1,92 @@
+{
+  "acceptance_scope_sha256": "b4fb3b2c871f235a94a87ddd52b114c4a449f381163d4f4f523b5e3326a19df1",
+  "accepted_aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+  "completed": true,
+  "current_16k_attempts": [
+    {
+      "artifact": 15748187870,
+      "job": 144382939118,
+      "maven_urls_sha256": "ee4ef766b94c02df46bee4e6c1753273fad1123b70f26a87e3b4c11c4959ec24",
+      "stderr_sha256": "e41a829c0e03cd9b1115e7703f772b1d2ea0f016e583fd61a54ada2940912b14"
+    },
+    {
+      "artifact": 15793110613,
+      "job": 144739584802,
+      "maven_urls_sha256": "ee4ef766b94c02df46bee4e6c1753273fad1123b70f26a87e3b4c11c4959ec24",
+      "stderr_sha256": "4dc4689b72eed4bcbba3f7b823b4871b81b8e1ca7ee954759d507bd9ea26ce40"
+    }
+  ],
+  "current_16k_emulator_passed": false,
+  "current_api23_runtime_passed": true,
+  "identical_aar_members": 163,
+  "kind": "qperiapt.android_physical_sdk_assessment",
+  "minified_consumers_checked": true,
+  "package_alignment": 16384,
+  "real_device": {
+    "abi": "arm64-v8a",
+    "api": "37",
+    "fresh_execution": false,
+    "model": "SM-S948U1",
+    "observed_utc": "2026-12-02T15:43:46.196263+00:00",
+    "original_source": "bff9257f1bc1a93044516aa1e021dade22524311",
+    "page_size": "not recorded"
+  },
+  "records": [
+    {
+      "bytes": 2067,
+      "path": "release/0.2.1/evidence/sdk-android/PHYSICAL_ACCEPTANCE.json",
+      "sha256": "31ad55ad9dc88f91c6d79d386f9d18e8608d8555c1983682864832757a736fa9"
+    },
+    {
+      "bytes": 5363,
+      "path": "release/0.2.1/evidence/sdk-android/AAR_MANIFEST.json",
+      "sha256": "7318448ae6374ee12e04087f3a8c90cdf7782affd2e54b18e4b344e1299e0696"
+    },
+    {
+      "bytes": 340,
+      "path": "release/0.2.1/evidence/sdk-android/DEVICE_RESULT.json",
+      "sha256": "7ba9c29f60aa02f53ce31ecec5592efb6f0277cbe93a83770fd1ec03cb8c2937"
+    },
+    {
+      "bytes": 87,
+      "path": "release/0.2.1/evidence/sdk-android/device-instrumentation.txt",
+      "sha256": "b002ea39928fc2826c622a793f78deae6f1e2ec2993cce31df7bb73cb6511df3"
+    },
+    {
+      "bytes": 10366,
+      "path": "release/0.2.1/evidence/sdk-android/API23_STAGE.json",
+      "sha256": "2acd03e20db74f7ed63908af0794a9575f73e95024a3d96fd9d15222263656c1"
+    },
+    {
+      "bytes": 4086,
+      "path": "release/0.2.1/evidence/sdk-android/LOCAL_INSTALLED_CONSUMERS.json",
+      "sha256": "a8237da56b070f926c4af5857665dd876ae44c23d5f56bc3d6f47d84f1fc886d"
+    },
+    {
+      "bytes": 5475,
+      "path": "release/0.2.1/evidence/sdk-android/PRIOR_SAME_AAR_16K.json",
+      "sha256": "3f4efe37f468aacb8d7e3a44c5a65f78d82d12d9fef2deb7bfd943ab744248cd"
+    },
+    {
+      "bytes": 85,
+      "path": "release/0.2.1/evidence/sdk-android/device-install.txt",
+      "sha256": "42970a1ca83c5de1a070fed0052523c1085dfa2695924b64cd848c246bc5567b"
+    },
+    {
+      "bytes": 8,
+      "path": "release/0.2.1/evidence/sdk-android/device-uninstall.txt",
+      "sha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Local candidate Android acceptance by original physical instrumentation on the identical complete AAR",
+  "sdk_consumers": [
+    "full",
+    "minimal"
+  ],
+  "sdk_sha256": "ad87e050da5c47774f24b9d4cc21ce3710de281096a5a8a28750008d9e071c49",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "build_profiles": [
+    "debug",
+    "release"
+  ],
+  "completed": true,
+  "consumers": [
+    "Swift",
+    "Kotlin",
+    "AndroidJNI"
+  ],
+  "kind": "qperiapt.continuity_profile_coverage",
+  "partitions": {
+    "continuity-installed-android-debug": {
+      "build_profile": "debug",
+      "consumer": "AndroidJNI",
+      "report_bytes": 4812608,
+      "report_sha256": "03f89c76d73c172ef745617df1ce32b4a520941e54bacd2c3b0c8ebd26f85844"
+    },
+    "continuity-installed-android-release": {
+      "build_profile": "release",
+      "consumer": "AndroidJNI",
+      "report_bytes": 4824402,
+      "report_sha256": "657c20fecdb875fdb3c15ed075aa04a077ea0951c1afafeb26a0fd035a1b9331"
+    },
+    "continuity-installed-kotlin-debug": {
+      "build_profile": "debug",
+      "consumer": "Kotlin",
+      "report_bytes": 11068549,
+      "report_sha256": "42ccb630039809f7c4da5fdb8f7c3fb4d5252114b3b5fe568d39b7c1a25a9fcd"
+    },
+    "continuity-installed-kotlin-release": {
+      "build_profile": "release",
+      "consumer": "Kotlin",
+      "report_bytes": 11103720,
+      "report_sha256": "112d805a94f711acaa441a2515f48eb6fca15ab0b9552401c12b062bd234a415"
+    },
+    "continuity-installed-swift-debug": {
+      "build_profile": "debug",
+      "consumer": "Swift",
+      "report_bytes": 9158681,
+      "report_sha256": "42e7d8ba1a3c6a1dfa7fec246fbcd71e0a1532e58f7bf0e980d819ec83abca78"
+    },
+    "continuity-installed-swift-release": {
+      "build_profile": "release",
+      "consumer": "Swift",
+      "report_bytes": 9288777,
+      "report_sha256": "05ccd616baaea911811888fb9c3c6c2bb5f7e32c8c8aca420c8c63f890aa59cb"
+    }
+  },
+  "publication_performed": false,
+  "release_claim_eligible": false,
+  "rust_report_sha256": "906b939f9e1f8a7d13c0696d7d97451bc6a6aa0d531474cfba0de15e9e1d5d8b",
+  "schema_version": 1,
+  "scope": "same-source debug/release partition receipt coverage for installed Rust/C and Swift/Kotlin/Android JNI consumers; scenario evidence remains in each producer artifact; not physical-device, independent-engine, or release qualification",
+  "source_commit": "189463d2eb15cb536f8760231a7c60b075f5da29"
+}

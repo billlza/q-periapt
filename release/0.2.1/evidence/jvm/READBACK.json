@@ -1,0 +1,19 @@
+{
+  "archive": {
+    "bytes": 7182306,
+    "path": "q-periapt-jvm-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "25ede74f53d5ca489c106fb2b5810d7d97233a606ccb2fe9b02bbb46fba6b423"
+  },
+  "artifact_id": 15744108482,
+  "completed": true,
+  "kind": "qperiapt.jvm_sdk_archive_readback",
+  "manifest_sha256": "5d2f3b708d36335b8372db624b5070ebecbd407d3d3db4b75ee53b280d8009f3",
+  "producer_run": 47141170181,
+  "runtime_reexecuted": false,
+  "schema_version": 1,
+  "scope": "Fresh deterministic extraction, exact JVM/Maven/bytecode/source/license payload checks and byte identity with the independently reopened qualified Linux native SDK. The original CI producer executed 29 source tests, installed Kotlin/Java-module consumers and six refusal controls.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

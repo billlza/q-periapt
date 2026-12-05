@@ -1,0 +1,38 @@
+{
+  "completed": true,
+  "kind": "qperiapt.sdk_release_qualification",
+  "records": [
+    {
+      "bytes": 8189,
+      "path": "release/0.2.1/evidence/catalogs/apple.json",
+      "sha256": "6b03a18b2521028df4806cbe5e52818a6c831d911f65c31eb07fcd5cafeec4a6"
+    },
+    {
+      "bytes": 1321,
+      "path": "release/0.2.1/evidence/apple/producer/SDK_PACKAGE.json",
+      "sha256": "5f0592f203257a3cee4e0f1898a70807e4313ed46c30a22876a6acdebddbcb0a"
+    },
+    {
+      "bytes": 90443,
+      "path": "release/0.2.1/evidence/apple/producer/WRAPPER_INPUTS.json",
+      "sha256": "0811ea112285f9755fae9f7f5c13a393de976fe27ec789aed092456f4efabcd4"
+    },
+    {
+      "bytes": 1709,
+      "path": "release/0.2.1/evidence/apple/producer/apple-signing.json",
+      "sha256": "dc7437e7832cd790b1ca9f6e42baced3201ed04e7f81144dee197edc00adb162"
+    },
+    {
+      "bytes": 3737,
+      "path": "release/0.2.1/evidence/apple/readback/READBACK.json",
+      "sha256": "226631f41055e26a2a07dbd8d1802b8eaa21425a1bb961dcf84e659bec137a02"
+    }
+  ],
+  "role": "apple_signing",
+  "schema_version": 1,
+  "scope": "The selected source produced five Apple release assets. The installed Swift consumer passed and strict codesign readback verified the signed SDK and its native payload. The original records identify the signing identity and the exact archive digests.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

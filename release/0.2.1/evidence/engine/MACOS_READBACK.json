@@ -1,0 +1,16 @@
+{
+  "completed": true,
+  "engine_archive": {
+    "bytes": 1957888,
+    "path": "release/0.2.1/assets/platform/q-periapt-continuity-0.2.1.crate",
+    "sha256": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb"
+  },
+  "kind": "qperiapt.installed_macos_continuity_source_archive",
+  "local_installation_report_sha256": "d29b9dbd6e9596210fe2bc3617f3fcd6bccf212304788063f295a175ed36de41",
+  "scope": "Installed original macOS Rust consumer in Debug and Release from the selected source package. Each profile read back the two application records.",
+  "sdk_report_sha256": "3fb1b5dd71b8f3c06f4357c97dd6ca44d0d83ea2c0266a33395dd3cc20ffef31",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

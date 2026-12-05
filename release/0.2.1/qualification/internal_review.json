@@ -1,0 +1,38 @@
+{
+  "completed": true,
+  "kind": "qperiapt.sdk_release_qualification",
+  "records": [
+    {
+      "bytes": 6397,
+      "path": "release/0.2.1/evidence/catalogs/internal-review.json",
+      "sha256": "10ca7de644a455e3fd2de98651e53d530e8a4a8fcde416f52d70a40fcc5a8754"
+    },
+    {
+      "bytes": 4031,
+      "path": "release/0.2.1/evidence/internal-review/REVIEW.md",
+      "sha256": "ebbd6e8a9e104c695ef30cb610c3812d9f85a973f4a1ffe152915f9710aecaeb"
+    },
+    {
+      "bytes": 4550671,
+      "path": "release/0.2.1/evidence/internal-review/DISPOSITIONS.json",
+      "sha256": "89b3cd8fe26c3e595f209675bd4d314d06226bd16de202c2b2614560a7be0568"
+    },
+    {
+      "bytes": 1986252,
+      "path": "release/0.2.1/evidence/internal-review/SOURCE_DELTA.json",
+      "sha256": "c471685c817411e11bedfc87317c2042613144311fc98cb56d3c60b0e2a37f07"
+    },
+    {
+      "bytes": 4324,
+      "path": "release/0.2.1/evidence/internal-review/REVIEWED_SOURCE_DELTAS.json",
+      "sha256": "30687a8ee5368d02f68a92cc561e8bd9098e4969a1198e7e828cd6d07380acac"
+    }
+  ],
+  "role": "internal_review",
+  "schema_version": 1,
+  "scope": "The nine original analyses supplied 5038 results. The CodeQL version and rule metadata match the reviewed comparison source. For each current result the comparison bound its rule, sink, distinct related locations and ordered dataflow paths to an earlier disposition or to an explicit assessment at the selected source. The review covers the reported boundaries of these queries.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

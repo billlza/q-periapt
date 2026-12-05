@@ -1,0 +1,132 @@
+{
+  "assets": [
+    {
+      "file": {
+        "bytes": 89262426,
+        "path": "release/0.2.1/assets/platform/WINDOWS_LIFECYCLE_EVIDENCE.zip",
+        "sha256": "a2384decd5a5b2f96faf203000dafada353766d79462160cf5b519afcfc717fd"
+      },
+      "name": "WINDOWS_LIFECYCLE_EVIDENCE.zip"
+    },
+    {
+      "file": {
+        "bytes": 1957888,
+        "path": "release/0.2.1/assets/platform/q-periapt-continuity-0.2.1.crate",
+        "sha256": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb"
+      },
+      "name": "q-periapt-continuity-0.2.1.crate"
+    }
+  ],
+  "completed": true,
+  "kind": "qperiapt.windows_lifecycle_release_component",
+  "package_bindings": {
+    "continuity-engine": {
+      "artifacts": [
+        {
+          "bytes": 1957888,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-0.2.1.crate",
+          "sha256": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 870,
+          "path": "release/0.2.1/evidence/windows/SOURCE_ARCHIVE_READBACK.json",
+          "sha256": "92863cc6d62e536c29c35a88327dfec48c1bec882d2998765bcb82e2a5cce1b5"
+        },
+        {
+          "bytes": 1329,
+          "path": "release/0.2.1/evidence/windows/READBACK.json",
+          "sha256": "e2040ad5340e3a392d12cde87e9da7324893d9d178b3e12c602d686be2bd7752"
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "bytes": 1329,
+      "path": "release/0.2.1/evidence/windows/READBACK.json",
+      "sha256": "e2040ad5340e3a392d12cde87e9da7324893d9d178b3e12c602d686be2bd7752"
+    },
+    {
+      "bytes": 3494,
+      "path": "release/0.2.1/evidence/windows/ARTIFACTS.json",
+      "sha256": "e83e6d5e46d6473a395808ecfaa21e58d6923fa2baf8aba27b22bd2366a0a612"
+    },
+    {
+      "bytes": 51651,
+      "path": "release/0.2.1/evidence/windows/HOSTED_RUN.json",
+      "sha256": "7d994ee6d909b869c626961fb64eedfb136eea4cb4f1c7732799c1baee87ee32"
+    },
+    {
+      "bytes": 424599,
+      "path": "release/0.2.1/evidence/windows/windows-2022/NETWORK_REVIEW.json",
+      "sha256": "e0d94fd8ecfb84102d62be7dfdfae4d1e33b1c84af76823f98abafbc79bbfebc"
+    },
+    {
+      "bytes": 741970,
+      "path": "release/0.2.1/evidence/windows/windows-2022/debug/RESULT.json",
+      "sha256": "6d6ad02e5e3bdc0d04ebdfd00616df7e22ab257f87803c8fa884490bb134c8b7"
+    },
+    {
+      "bytes": 741973,
+      "path": "release/0.2.1/evidence/windows/windows-2022/release/RESULT.json",
+      "sha256": "239547396d35ef38ce95a256517ff6e9b558c06f733b23e751f16d84d90e9dcd"
+    },
+    {
+      "bytes": 424598,
+      "path": "release/0.2.1/evidence/windows/windows-2025/NETWORK_REVIEW.json",
+      "sha256": "920ebabb3fb8a1540ad88e71cfe10c89220d3ee9b508688b09f03ecfb8f81118"
+    },
+    {
+      "bytes": 741912,
+      "path": "release/0.2.1/evidence/windows/windows-2025/debug/RESULT.json",
+      "sha256": "255578988e67c1181e1762fe9f9d14ab9cc11378d8a1c27297aac23770a377ab"
+    },
+    {
+      "bytes": 741914,
+      "path": "release/0.2.1/evidence/windows/windows-2025/release/RESULT.json",
+      "sha256": "78b825977ff2b675e8c3abd3e92b297cf12379a82592e9fc75b496105e215b25"
+    },
+    {
+      "bytes": 3561,
+      "path": "release/0.2.1/evidence/windows/readback.py",
+      "sha256": "c25c7777603aede771a92d197c57d74b86bfa2b83a526c5b5527af372b332b23"
+    },
+    {
+      "bytes": 870,
+      "path": "release/0.2.1/evidence/windows/SOURCE_ARCHIVE_READBACK.json",
+      "sha256": "92863cc6d62e536c29c35a88327dfec48c1bec882d2998765bcb82e2a5cce1b5"
+    },
+    {
+      "bytes": 214759,
+      "path": "release/0.2.1/evidence/windows/producer/INPUT.json",
+      "sha256": "a41999fdc22d346bc5e51fea3a88117a140d2e5ef1042443ff9de23099727c12"
+    },
+    {
+      "bytes": 34144,
+      "path": "release/0.2.1/evidence/windows/producer/package-list.stdout",
+      "sha256": "67862935e4bc6cff4988ff10ab8b3d3282dc6ba536100c0d685a7dbc0e347ae1"
+    },
+    {
+      "bytes": 1506,
+      "path": "release/0.2.1/evidence/windows/producer/package-list.json",
+      "sha256": "33d67530bb2461b35701ae8064e3be03faeb3398fbc8afe4f7ca8552c93df8c5"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/windows/producer/package.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1511,
+      "path": "release/0.2.1/evidence/windows/producer/package.json",
+      "sha256": "727cf3f2bec07d60431aebc7d3b447b260d66a90354d8ef134e13574b1ad93e6"
+    }
+  ],
+  "scope": "All four original Windows native profile exports freshly unpacked; exact producer/SDK/source pins and every original public Rust/C lifecycle, root and configuration reader replayed. Results equal the two original Linux public-readback jobs. Actual Windows execution remains the completed native jobs.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

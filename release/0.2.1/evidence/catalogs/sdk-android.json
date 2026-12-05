@@ -1,0 +1,133 @@
+{
+  "assets": [
+    {
+      "file": {
+        "bytes": 6485991,
+        "path": "release/0.2.1/assets/platform/q-periapt-android-sdk-0.2.1.tar.gz",
+        "sha256": "ad87e050da5c47774f24b9d4cc21ce3710de281096a5a8a28750008d9e071c49"
+      },
+      "name": "q-periapt-android-sdk-0.2.1.tar.gz"
+    },
+    {
+      "file": {
+        "bytes": 16279423,
+        "path": "release/0.2.1/assets/platform/q-periapt-android-0.2.1.aar",
+        "sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72"
+      },
+      "name": "q-periapt-android-0.2.1.aar"
+    },
+    {
+      "file": {
+        "bytes": 52711024,
+        "path": "release/0.2.1/assets/platform/abi2-android-sdk-021-export-api23-4k-x86_64.zip",
+        "sha256": "db7f54cde6f460964c6bd91a906cab55509ffdcd58c41ee63742b9508368da53"
+      },
+      "name": "abi2-android-sdk-021-export-api23-4k-x86_64.zip"
+    },
+    {
+      "file": {
+        "bytes": 72650629,
+        "path": "release/0.2.1/assets/platform/abi2-android-sdk-021-runtime-api23-4k-x86_64.zip",
+        "sha256": "792f4faa66ceffa883cf514612f90edcf617085d2917631ba4424a6eabcdae82"
+      },
+      "name": "abi2-android-sdk-021-runtime-api23-4k-x86_64.zip"
+    }
+  ],
+  "completed": true,
+  "kind": "qperiapt.android_sdk_release_component",
+  "package_bindings": {
+    "q-periapt-ffi": {
+      "artifacts": [
+        {
+          "bytes": 6485991,
+          "path": "release/0.2.1/assets/platform/q-periapt-android-sdk-0.2.1.tar.gz",
+          "sha256": "ad87e050da5c47774f24b9d4cc21ce3710de281096a5a8a28750008d9e071c49"
+        },
+        {
+          "bytes": 16279423,
+          "path": "release/0.2.1/assets/platform/q-periapt-android-0.2.1.aar",
+          "sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3409,
+          "path": "release/0.2.1/evidence/sdk-android/PHYSICAL_SDK_READBACK.json",
+          "sha256": "75625e0a6b90bd9cb6454a4bf469710aaa0c2954b5e9e79ffa0fb253167fea8b"
+        },
+        {
+          "bytes": 10366,
+          "path": "release/0.2.1/evidence/sdk-android/API23_STAGE.json",
+          "sha256": "2acd03e20db74f7ed63908af0794a9575f73e95024a3d96fd9d15222263656c1"
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "bytes": 2067,
+      "path": "release/0.2.1/evidence/sdk-android/PHYSICAL_ACCEPTANCE.json",
+      "sha256": "31ad55ad9dc88f91c6d79d386f9d18e8608d8555c1983682864832757a736fa9"
+    },
+    {
+      "bytes": 5363,
+      "path": "release/0.2.1/evidence/sdk-android/AAR_MANIFEST.json",
+      "sha256": "7318448ae6374ee12e04087f3a8c90cdf7782affd2e54b18e4b344e1299e0696"
+    },
+    {
+      "bytes": 340,
+      "path": "release/0.2.1/evidence/sdk-android/DEVICE_RESULT.json",
+      "sha256": "7ba9c29f60aa02f53ce31ecec5592efb6f0277cbe93a83770fd1ec03cb8c2937"
+    },
+    {
+      "bytes": 87,
+      "path": "release/0.2.1/evidence/sdk-android/device-instrumentation.txt",
+      "sha256": "b002ea39928fc2826c622a793f78deae6f1e2ec2993cce31df7bb73cb6511df3"
+    },
+    {
+      "bytes": 10366,
+      "path": "release/0.2.1/evidence/sdk-android/API23_STAGE.json",
+      "sha256": "2acd03e20db74f7ed63908af0794a9575f73e95024a3d96fd9d15222263656c1"
+    },
+    {
+      "bytes": 4086,
+      "path": "release/0.2.1/evidence/sdk-android/LOCAL_INSTALLED_CONSUMERS.json",
+      "sha256": "a8237da56b070f926c4af5857665dd876ae44c23d5f56bc3d6f47d84f1fc886d"
+    },
+    {
+      "bytes": 5475,
+      "path": "release/0.2.1/evidence/sdk-android/PRIOR_SAME_AAR_16K.json",
+      "sha256": "3f4efe37f468aacb8d7e3a44c5a65f78d82d12d9fef2deb7bfd943ab744248cd"
+    },
+    {
+      "bytes": 85,
+      "path": "release/0.2.1/evidence/sdk-android/device-install.txt",
+      "sha256": "42970a1ca83c5de1a070fed0052523c1085dfa2695924b64cd848c246bc5567b"
+    },
+    {
+      "bytes": 8,
+      "path": "release/0.2.1/evidence/sdk-android/device-uninstall.txt",
+      "sha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0"
+    },
+    {
+      "bytes": 3409,
+      "path": "release/0.2.1/evidence/sdk-android/PHYSICAL_SDK_READBACK.json",
+      "sha256": "75625e0a6b90bd9cb6454a4bf469710aaa0c2954b5e9e79ffa0fb253167fea8b"
+    },
+    {
+      "bytes": 475,
+      "path": "release/0.2.1/evidence/sdk-android/abi2-android-sdk-021-export-api23-4k-x86_64-metadata.json",
+      "sha256": "aad0a754a23b426ef4fc470af80f0b67d340bcc76a7b1f9700e1043104585d8f"
+    },
+    {
+      "bytes": 476,
+      "path": "release/0.2.1/evidence/sdk-android/abi2-android-sdk-021-runtime-api23-4k-x86_64-metadata.json",
+      "sha256": "2f6e3ab8c4b5769ca481c8e3380ca5073d96f1d6cc90848c730edfc774f414d0"
+    }
+  ],
+  "scope": "Current hosted SDK/AAR, two installed minified consumers, API 23 producer evidence and byte-identical arm64 API 37 physical instrumentation accepted for this local candidate. The current API 35 emulator did not execute and the dependent replay was skipped; this is not a passing full-CI release admission.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

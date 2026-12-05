@@ -1,0 +1,33 @@
+{
+  "completed": true,
+  "kind": "qperiapt.sdk_release_qualification",
+  "records": [
+    {
+      "bytes": 27170,
+      "path": "release/0.2.1/evidence/catalogs/services.json",
+      "sha256": "544d740fda4c5463921bf6bfeb2d83debb238086db18005a9eabd8ca4be9be73"
+    },
+    {
+      "bytes": 15093,
+      "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_PACKAGE.json",
+      "sha256": "80a2c5117fcecd44b612148ba0ad025ec34a0324cca9787939cf9a85096a725b"
+    },
+    {
+      "bytes": 1572,
+      "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_INSTALLATION.json",
+      "sha256": "a0b3eec50bf2e36f0a4abf77bc7c208ded6003b849a9d569e006532e322c3013"
+    },
+    {
+      "bytes": 775,
+      "path": "release/0.2.1/evidence/services/readback/READBACK.json",
+      "sha256": "bb1e763608b1d59eb67949feb9692e71933524843894060eaaeb3efc1472e8fe"
+    }
+  ],
+  "role": "services",
+  "schema_version": 1,
+  "scope": "Linux producer run 47141254155 executed the installed services. Independent package readback validated 415 files and 5 executable images, including source, loader and dependency notices. The private Cargo identities retain their original status.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

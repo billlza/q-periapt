@@ -1,0 +1,785 @@
+{
+  "assets": [
+    {
+      "file": {
+        "bytes": 1469898,
+        "path": "release/0.2.1/assets/platform/q-periapt-policy-maintenance-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "6afc1149593cad5bc83d37fb50c557a48ce6046b215d1f6526297aaa32c65a44"
+      },
+      "name": "q-periapt-policy-maintenance-0.2.1-x86_64-unknown-linux-gnu.tar.gz"
+    },
+    {
+      "file": {
+        "bytes": 1397506,
+        "path": "release/0.2.1/assets/platform/q-periapt-policy-maintenance-0.2.1-aarch64-unknown-linux-gnu.tar.gz",
+        "sha256": "dad50ea64012dcb0ca19646321d87aa1ff9127b795b1917ee095622d5a89924a"
+      },
+      "name": "q-periapt-policy-maintenance-0.2.1-aarch64-unknown-linux-gnu.tar.gz"
+    },
+    {
+      "file": {
+        "bytes": 1410769,
+        "path": "release/0.2.1/assets/platform/q-periapt-policy-maintenance-0.2.1-aarch64-apple-darwin.tar.gz",
+        "sha256": "0a48ede6cf3d23bafd3c4509b5562a6b003d15b64e89d2d295666664d6c069c1"
+      },
+      "name": "q-periapt-policy-maintenance-0.2.1-aarch64-apple-darwin.tar.gz"
+    }
+  ],
+  "completed": true,
+  "kind": "qperiapt.policy_maintenance_release_component",
+  "package_bindings": {
+    "q-periapt-cli": {
+      "artifacts": [
+        {
+          "bytes": 1469898,
+          "path": "release/0.2.1/assets/platform/q-periapt-policy-maintenance-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "6afc1149593cad5bc83d37fb50c557a48ce6046b215d1f6526297aaa32c65a44"
+        },
+        {
+          "bytes": 1397506,
+          "path": "release/0.2.1/assets/platform/q-periapt-policy-maintenance-0.2.1-aarch64-unknown-linux-gnu.tar.gz",
+          "sha256": "dad50ea64012dcb0ca19646321d87aa1ff9127b795b1917ee095622d5a89924a"
+        },
+        {
+          "bytes": 1410769,
+          "path": "release/0.2.1/assets/platform/q-periapt-policy-maintenance-0.2.1-aarch64-apple-darwin.tar.gz",
+          "sha256": "0a48ede6cf3d23bafd3c4509b5562a6b003d15b64e89d2d295666664d6c069c1"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 1650,
+          "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/READBACK.json",
+          "sha256": "71e3b749a3f88d156101add672b3486d6361911cedac3844e5333cdf68053ef8"
+        },
+        {
+          "bytes": 1653,
+          "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/READBACK.json",
+          "sha256": "7b3e2d4a0f999b55224aaca017e84f4bddd36ad031c16f3d89d96483d55c7b1e"
+        },
+        {
+          "bytes": 1638,
+          "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/READBACK.json",
+          "sha256": "f28923c6758bffc288bfec17f8ec52e792ccaaf72dc773f8ef935f8e4fdc8b36"
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "bytes": 1090,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/RESULT.json",
+      "sha256": "387793f8121bf798f648d0bf2771b612a67aae61751f15d81b5311686667b4de"
+    },
+    {
+      "bytes": 279,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/binary-elf.json",
+      "sha256": "9c89231cb9752d3aa05fbedb9fdb38b1a840a53f3066c1933633b4164bdd07d3"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/binary-elf.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 982,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/binary-elf.stdout",
+      "sha256": "5410026c30b59041361919425e88b33f16786b04ab1d732210df10dfe988f274"
+    },
+    {
+      "bytes": 264,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/binary-linkage.json",
+      "sha256": "411981b013a69714131cb0a13839ef68cb9c1746b12652f9e61950ce10b4eadb"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/binary-linkage.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 230,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/binary-linkage.stdout",
+      "sha256": "86e1193a92be60cb3c820e7b488f4bc6cd24f0875ce520c3b305c7c769392f3a"
+    },
+    {
+      "bytes": 270,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/binary-version.json",
+      "sha256": "07c2fea6ad4b22713e621c795ffb5198a4b43e21ae1c1ed50d4a6edf8d04f393"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/binary-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 15,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/binary-version.stdout",
+      "sha256": "53f59a9fcfa75a6f7aaea77ea30a8bc1eb604ebdfced37820e4442978d78017a"
+    },
+    {
+      "bytes": 396,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/build.json",
+      "sha256": "82e1af2c2f7ec2a3c75427476029aa6b80eec2df738db2d04b3988825964a045"
+    },
+    {
+      "bytes": 3955,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/build.stderr",
+      "sha256": "9da2a11f3c3da7cc622c75668326d9115ed0b05a4dc2be9af9d5acfd2cb5a339"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 199,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/cargo.json",
+      "sha256": "0bba1c09717b57806714a70aa246c44c1c4d2860e2a6b67b92aef53250a26d7b"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/cargo.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 36,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/cargo.stdout",
+      "sha256": "9950bbb2d5c3417b1a068f0e81f6d3cac991a363193bdf2a22d447f5acf8b503"
+    },
+    {
+      "bytes": 5372,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed/RESULT.json",
+      "sha256": "106e46646f3adb31da81b68b0b1c40538e09df466c936c4e93e682c5708029de"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed/already-current-retry.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 277,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed/already-current-retry.stdout",
+      "sha256": "888c2b4f13549b807e3a33abb681c7d836b4f52e7c7f25121ebbcd376c3bde97"
+    },
+    {
+      "bytes": 200,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed/corrupt-slot-192.stderr",
+      "sha256": "aa12c49e077a7ced11f64f47254a200aee6003380e8671047b5b4b1feaca1d94"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed/corrupt-slot-192.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 200,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed/corrupt-slot-64.stderr",
+      "sha256": "aa12c49e077a7ced11f64f47254a200aee6003380e8671047b5b4b1feaca1d94"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed/corrupt-slot-64.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed/final-current-retry.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 277,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed/final-current-retry.stdout",
+      "sha256": "888c2b4f13549b807e3a33abb681c7d836b4f52e7c7f25121ebbcd376c3bde97"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed/legacy-conversion.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 276,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed/legacy-conversion.stdout",
+      "sha256": "548035964aec2e0bb5210c6289637156971aef2ec8bae6facebdff8b3455b37c"
+    },
+    {
+      "bytes": 219,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed/missing-store.stderr",
+      "sha256": "b1b98572b5e4008aac2d31cb32d658a4e5cbd7049c110bb4c235b9370289637e"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed/missing-store.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 197,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed/oversized-independent-state.stderr",
+      "sha256": "96d5d1b6d38506bf89c866621c9e1965b06c1cfe84ffab2856ef9a7363391c54"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed/oversized-independent-state.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 469,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed-publication-maintenance.json",
+      "sha256": "8e8105e249e92c540218706cc097de1bb029a6d99e3fac0da08942d324afb54c"
+    },
+    {
+      "bytes": 390,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed-publication-maintenance.stderr",
+      "sha256": "8322c54d8770e2484d91c12d803151e5d6add5421d61726d98c8995ad90abafa"
+    },
+    {
+      "bytes": 202,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed-publication-maintenance.stdout",
+      "sha256": "007fa784f7821aeff97b030e73b4e0430ebd72874899ab5118f7f6420856aa11"
+    },
+    {
+      "bytes": 433,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed.json",
+      "sha256": "46351842e8bdb273859e34c9a3e6c3abd119a314a292dc1870c38500369b2e25"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 125,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/installed.stdout",
+      "sha256": "af343cae07b7655bb255a6e8c10418e9e68d84a5079fe6974ec6bac0fbb31b62"
+    },
+    {
+      "bytes": 71,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/location.json",
+      "sha256": "8e8bce5fc5e74f29563b9a1df3a80d9924b585244e70d0fd399ca4c1aa6b8904"
+    },
+    {
+      "bytes": 377,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/metadata.json",
+      "sha256": "6ddc536c83fafd11c66d3499a406161c8120f7daeabd5e11703e30af3959b1f5"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/metadata.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 448582,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/metadata.stdout",
+      "sha256": "33578f23e551c992d07b32ab35976d6f2381b832be478f1667302425c61e820e"
+    },
+    {
+      "bytes": 133,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/q-periapt-policy-maintenance-0.2.1-x86_64-unknown-linux-gnu.tar.gz.sha256",
+      "sha256": "3dc062aa34e26e0b1e3930565dd6c02adb47e8374ab9aeb33760f8b237b68b6e"
+    },
+    {
+      "bytes": 193,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/rustc.json",
+      "sha256": "f842e122f9c4cbdbdfebf850cbc30191705cb90b7bfdc1d1d2b651368911f5aa"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/rustc.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 196,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/rustc.stdout",
+      "sha256": "778fbc643a806f0dd123c056e66201d7e8a56a61928ec0a33171be8d6c2d5a37"
+    },
+    {
+      "bytes": 4577,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/producer/sources-before.json",
+      "sha256": "b01425bdae7cbd042da962e4f1c1c2ddb78adc8b93cd5d9ba47bf69f807e255f"
+    },
+    {
+      "bytes": 1650,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/READBACK.json",
+      "sha256": "71e3b749a3f88d156101add672b3486d6361911cedac3844e5333cdf68053ef8"
+    },
+    {
+      "bytes": 1094,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/RESULT.json",
+      "sha256": "8ec803451f2c63335fdd616bbb98fc823c8d11ef53ff71290dcaf14762cc1c41"
+    },
+    {
+      "bytes": 280,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/binary-elf.json",
+      "sha256": "51c11c4e192255e5397ceaa6d744dce04527f097ebb5c7eac261d51959618ab8"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/binary-elf.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 960,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/binary-elf.stdout",
+      "sha256": "ce74cbdb4b066295af4422f19c27e96f77dc31fda820618de85521bb83c024e0"
+    },
+    {
+      "bytes": 265,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/binary-linkage.json",
+      "sha256": "0b425572f3383339e88d219d1ecf8b337660b51d742ab7d4dfcfb66b21e9509f"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/binary-linkage.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 231,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/binary-linkage.stdout",
+      "sha256": "729ea6dae33c78f600394090458dfe10ae100cf02580e936a37a89805d1789ab"
+    },
+    {
+      "bytes": 271,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/binary-version.json",
+      "sha256": "bdbf6422dde60884cbef47f1f9c993e049eb7d1b81a04e0682784f904a2c29a1"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/binary-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 15,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/binary-version.stdout",
+      "sha256": "53f59a9fcfa75a6f7aaea77ea30a8bc1eb604ebdfced37820e4442978d78017a"
+    },
+    {
+      "bytes": 398,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/build.json",
+      "sha256": "1a406d09a086020814ee08929f0d9b327d66fdb6c65c66748c4d8c163d045509"
+    },
+    {
+      "bytes": 3944,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/build.stderr",
+      "sha256": "e591af574eb419be499d6cc91c2f9a73daf35371ea84d15e8e11dabb99f1b7a4"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 200,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/cargo.json",
+      "sha256": "c7a14c92b1aa7f4d1689d8846097a135af1c12a7e03728b483efe8ae0f7eb81d"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/cargo.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 36,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/cargo.stdout",
+      "sha256": "9950bbb2d5c3417b1a068f0e81f6d3cac991a363193bdf2a22d447f5acf8b503"
+    },
+    {
+      "bytes": 5380,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed/RESULT.json",
+      "sha256": "3932bdbef90e0d038457c47502df120382c7db93108037e058bf801c9df8f1b9"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed/already-current-retry.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 277,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed/already-current-retry.stdout",
+      "sha256": "888c2b4f13549b807e3a33abb681c7d836b4f52e7c7f25121ebbcd376c3bde97"
+    },
+    {
+      "bytes": 200,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed/corrupt-slot-192.stderr",
+      "sha256": "aa12c49e077a7ced11f64f47254a200aee6003380e8671047b5b4b1feaca1d94"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed/corrupt-slot-192.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 200,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed/corrupt-slot-64.stderr",
+      "sha256": "aa12c49e077a7ced11f64f47254a200aee6003380e8671047b5b4b1feaca1d94"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed/corrupt-slot-64.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed/final-current-retry.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 277,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed/final-current-retry.stdout",
+      "sha256": "888c2b4f13549b807e3a33abb681c7d836b4f52e7c7f25121ebbcd376c3bde97"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed/legacy-conversion.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 276,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed/legacy-conversion.stdout",
+      "sha256": "548035964aec2e0bb5210c6289637156971aef2ec8bae6facebdff8b3455b37c"
+    },
+    {
+      "bytes": 219,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed/missing-store.stderr",
+      "sha256": "b1b98572b5e4008aac2d31cb32d658a4e5cbd7049c110bb4c235b9370289637e"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed/missing-store.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 197,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed/oversized-independent-state.stderr",
+      "sha256": "96d5d1b6d38506bf89c866621c9e1965b06c1cfe84ffab2856ef9a7363391c54"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed/oversized-independent-state.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 471,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed-publication-maintenance.json",
+      "sha256": "1fa777a274f57b7342c1f31ba35000fe4c92a2e65daa7abf25b013b8338ab413"
+    },
+    {
+      "bytes": 391,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed-publication-maintenance.stderr",
+      "sha256": "c6fb8a42b08bae26cdeae6ab6c473b97c2cc669ed909e0f7a6805000060556b9"
+    },
+    {
+      "bytes": 202,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed-publication-maintenance.stdout",
+      "sha256": "007fa784f7821aeff97b030e73b4e0430ebd72874899ab5118f7f6420856aa11"
+    },
+    {
+      "bytes": 434,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed.json",
+      "sha256": "5660ab5536b90fe9f9390790e4b72c23f7fae946b6738d934e89f55479fb77c8"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 125,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/installed.stdout",
+      "sha256": "1d8579ce764730319018d0519a3cd08b4f3146c878c92c55195af05416bafabc"
+    },
+    {
+      "bytes": 71,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/location.json",
+      "sha256": "b33940329c375bffdcf6f6e9b9316660a593e4621f94303723be575176131078"
+    },
+    {
+      "bytes": 379,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/metadata.json",
+      "sha256": "2301b00cb469ed918829e3bbaf40d398f434a871f73f13e2ccc543c569de8063"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/metadata.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 449808,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/metadata.stdout",
+      "sha256": "a0e371610416d500f6dbe9cf5406900d0d152a220300291d428163d7aa22312c"
+    },
+    {
+      "bytes": 134,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/q-periapt-policy-maintenance-0.2.1-aarch64-unknown-linux-gnu.tar.gz.sha256",
+      "sha256": "c288c66898b5d7646fb931cb375ef167858da5097b6b60200ca4e2177e265874"
+    },
+    {
+      "bytes": 194,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/rustc.json",
+      "sha256": "a6e36fb64f5a34ba0624d0ff72e748695b20edcef0c39fc81ffa7a4f575a1885"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/rustc.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 197,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/rustc.stdout",
+      "sha256": "eab8ee6e77a5c1774f73d75eb08f5c51fc56a577f352d22f4d9ae6d7fce56e14"
+    },
+    {
+      "bytes": 4577,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/producer/sources-before.json",
+      "sha256": "b01425bdae7cbd042da962e4f1c1c2ddb78adc8b93cd5d9ba47bf69f807e255f"
+    },
+    {
+      "bytes": 1653,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/READBACK.json",
+      "sha256": "7b3e2d4a0f999b55224aaca017e84f4bddd36ad031c16f3d89d96483d55c7b1e"
+    },
+    {
+      "bytes": 1111,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/RESULT.json",
+      "sha256": "a6008f4d83211e1c45c5469f3fa40963a95b501858270fc1f71c93db80dd39d0"
+    },
+    {
+      "bytes": 337,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/binary-arch.json",
+      "sha256": "6590b032d89ccae16375236c04db0fceab26275d543c0e4345a4781fca590bff"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/binary-arch.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/binary-arch.stdout",
+      "sha256": "c1669e1d8edca98769c37d494b76442a1d6e5ffffd7b4da1fb63aef8ebaf6f01"
+    },
+    {
+      "bytes": 334,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/binary-loads.json",
+      "sha256": "3e758501758b093b999b1cb890976184a3457f49c52e4193e5a7debb89bd79a1"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/binary-loads.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6540,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/binary-loads.stdout",
+      "sha256": "c2c033ef8924fb4cecea3f8ed2bf03016c9fd25291c4c0374687462812fa2230"
+    },
+    {
+      "bytes": 319,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/binary-version.json",
+      "sha256": "61526e8fe355f80bd4f1dbb875ef52a6c4b04f977ae2816aee576a0958697ece"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/binary-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 15,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/binary-version.stdout",
+      "sha256": "53f59a9fcfa75a6f7aaea77ea30a8bc1eb604ebdfced37820e4442978d78017a"
+    },
+    {
+      "bytes": 441,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/build.json",
+      "sha256": "58eb9dedc693608f468e27b06372147509953d85e1d6e3059f3be18fdd09282d"
+    },
+    {
+      "bytes": 4685,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/build.stderr",
+      "sha256": "49180e5b268cffec0f2c973181bc9637a8f0e5eeafc7359b372a699a09210c1f"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 248,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/cargo.json",
+      "sha256": "32d50454af8a56f22cb31cc9a5f192180fa452bce63d3278394cde4859f9af14"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/cargo.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 36,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/cargo.stdout",
+      "sha256": "9950bbb2d5c3417b1a068f0e81f6d3cac991a363193bdf2a22d447f5acf8b503"
+    },
+    {
+      "bytes": 6848,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed/RESULT.json",
+      "sha256": "a1ed867034b06a25ac3f9d7a209666c0831f401f96c69d6ffa860b3b76fd8dcc"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed/already-current-retry.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 277,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed/already-current-retry.stdout",
+      "sha256": "888c2b4f13549b807e3a33abb681c7d836b4f52e7c7f25121ebbcd376c3bde97"
+    },
+    {
+      "bytes": 200,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed/corrupt-slot-192.stderr",
+      "sha256": "aa12c49e077a7ced11f64f47254a200aee6003380e8671047b5b4b1feaca1d94"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed/corrupt-slot-192.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 200,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed/corrupt-slot-64.stderr",
+      "sha256": "aa12c49e077a7ced11f64f47254a200aee6003380e8671047b5b4b1feaca1d94"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed/corrupt-slot-64.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed/final-current-retry.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 277,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed/final-current-retry.stdout",
+      "sha256": "888c2b4f13549b807e3a33abb681c7d836b4f52e7c7f25121ebbcd376c3bde97"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed/legacy-conversion.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 276,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed/legacy-conversion.stdout",
+      "sha256": "548035964aec2e0bb5210c6289637156971aef2ec8bae6facebdff8b3455b37c"
+    },
+    {
+      "bytes": 219,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed/missing-store.stderr",
+      "sha256": "b1b98572b5e4008aac2d31cb32d658a4e5cbd7049c110bb4c235b9370289637e"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed/missing-store.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 197,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed/oversized-independent-state.stderr",
+      "sha256": "96d5d1b6d38506bf89c866621c9e1965b06c1cfe84ffab2856ef9a7363391c54"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed/oversized-independent-state.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 514,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed-publication-maintenance.json",
+      "sha256": "dc0e7eb4425926751bef8271a34dd4d64c29f924cb57dc6c1b8240ae1d31e561"
+    },
+    {
+      "bytes": 490,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed-publication-maintenance.stderr",
+      "sha256": "8f7a7e53e850f4c8d62c6e6287a3ed5862a84eaa59295394655dddee4413fbb4"
+    },
+    {
+      "bytes": 202,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed-publication-maintenance.stdout",
+      "sha256": "887545b104062f904db75d246fb4195ebe43dd986e2c2ef26f244788accf970e"
+    },
+    {
+      "bytes": 483,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed.json",
+      "sha256": "e53d77e2bdb65dac1fda9505dcf627ce6d3fe6a2ac690f209977b0275696bd38"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 125,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/installed.stdout",
+      "sha256": "fd15ce246e30ac4518a0a147fbdf41c5ffec9e557d6abcf8449bfd3f99de8baa"
+    },
+    {
+      "bytes": 123,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/location.json",
+      "sha256": "a6af418b65dca44803749b28ce6637c9e194ba60d1dcdc0aed9b3d8473c02e9e"
+    },
+    {
+      "bytes": 422,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/metadata.json",
+      "sha256": "8c19289b9060001138fda64854894d406856ecb8bcb45aad58b349ca362d88b4"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/metadata.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 483028,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/metadata.stdout",
+      "sha256": "10b9df854c1db41946e78cbb75b35cd05fcb267ccfc065b0db756d5e047f97ae"
+    },
+    {
+      "bytes": 129,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/q-periapt-policy-maintenance-0.2.1-aarch64-apple-darwin.tar.gz.sha256",
+      "sha256": "0a35aa2af257e0ce2e44b011365381301aebdd26aebd793cc6dc57b4da0410a2"
+    },
+    {
+      "bytes": 242,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/rustc.json",
+      "sha256": "bfc1bd206981ec6a2d2951e8105b0d81b892b4e33eb364aad6573d0dab958c07"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/rustc.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 192,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/rustc.stdout",
+      "sha256": "e2211d4c0760a2a3b03eab88e42f8848952b7aa2ed649277a8fdbf3ce1838fd4"
+    },
+    {
+      "bytes": 4577,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/producer/sources-before.json",
+      "sha256": "b01425bdae7cbd042da962e4f1c1c2ddb78adc8b93cd5d9ba47bf69f807e255f"
+    },
+    {
+      "bytes": 1638,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/READBACK.json",
+      "sha256": "f28923c6758bffc288bfec17f8ec52e792ccaaf72dc773f8ef935f8e4fdc8b36"
+    },
+    {
+      "bytes": 6618,
+      "path": "release/0.2.1/evidence/policy-maintenance/readback.py",
+      "sha256": "dd5883f823886dfcca32f359b60db1d36d5764ab7d68ae97670787990a3d3ebb"
+    }
+  ],
+  "scope": "The existing 0.2.1 CLI row now also binds its three actually qualified native maintenance distributions: Linux x86_64/aarch64 and Apple Silicon. Original installed execution and runtime/library constraints remain in each package and report.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

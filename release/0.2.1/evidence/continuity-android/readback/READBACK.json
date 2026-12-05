@@ -1,0 +1,92 @@
+{
+  "aar": {
+    "bytes": 10843528,
+    "path": "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.aar",
+    "sha256": "9d6b69562dbabf436e5d89cebb365e1d0a7af0e4c71d61d5dc97e2f27297c42c"
+  },
+  "art_executed": false,
+  "completed": true,
+  "distribution_receipt_sha256": "b1ab4b75e2950cc796ed3c2ab12b6ae104524b482959946edf12f6123401bc22",
+  "fresh_inspection_tools": {
+    "llvm-nm": {
+      "path": "/Users/bhmq03@durham.ac.uk/Desktop/Q-periapt/target/release020-finalization/rustup/toolchains/1.98.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/llvm-nm",
+      "sha256": "096bc03c2848d5d99d78e3e2c3671092c67cedafef9c8c46d9c1b54f63215d4a"
+    },
+    "llvm-readelf": {
+      "path": "/Users/bhmq03@durham.ac.uk/Desktop/Q-periapt/target/release020-finalization/rustup/toolchains/1.98.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/llvm-readobj",
+      "sha256": "5c388043b0ce7698cbce64e9ca94c2d397bad0018b7a104c4da5a0b8348053a4"
+    }
+  },
+  "input_selection_sha256": "708c6395a16d592ce237adc5ae716d849016c30091b594af7ee487db10238aaf",
+  "java_compilation_reexecuted": false,
+  "kind": "qperiapt.continuity_android_capsule_readback",
+  "maven_archive": {
+    "bytes": 4129119,
+    "path": "q-periapt-continuity-android-0.2.1-maven.zip",
+    "sha256": "df06689cb58fe0817af43e9eac127ec0e453d2be7ce017d162fcbb13b4df1dcd"
+  },
+  "native_compilation_reexecuted": false,
+  "physical_device_executed": false,
+  "producer_artifact": {
+    "created_at": "2026-12-03T22:29:51Z",
+    "digest": "sha256:aa9550d9ab5fe866f88834b428e5829f3c95f9997515a392968cba82cb736e88",
+    "expired": false,
+    "id": 15779104639,
+    "name": "continuity-android-aar-arm64",
+    "size_in_bytes": 10510465,
+    "workflow_run": {
+      "head_branch": "release/sdk-0.2.1",
+      "head_repository_id": 1279236693,
+      "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+      "id": 47141170181,
+      "repository_id": 1279236693
+    }
+  },
+  "producer_run": 47141170181,
+  "schema_version": 1,
+  "scope": "Original successful source-bound Rust/NDK r29/Java25 builds and independent producer capsule reopening are retained. Fresh source/selection/receipt/Maven/Java-class/license checks and real local LLVM inspection of the exact ARM64 ELF bytes reproduce the complete verification projection. The fresh LLVM inspectors are explicitly distinct from the original NDK. Deterministic Maven-capsule ZIP was freshly extracted and reread. Host JNI runtime partitions and any retained ART/device evidence keep separate identities and scopes.",
+  "sdk_report_sha256": "906b939f9e1f8a7d13c0696d7d97451bc6a6aa0d531474cfba0de15e9e1d5d8b",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  },
+  "source_tree_sha256": "666ac103bf81c4c24edcf1fe954162c43f051756a6c8e5ae92103473fec7d891",
+  "verification": {
+    "classes": {
+      "callbacks": {
+        "fail": "(Ljava/lang/String;I[BZ)V",
+        "invokeCommit": "(Ljava/lang/Object;[B[B[B)I",
+        "validCommit": "(Ljava/lang/Object;)Z"
+      },
+      "class_major": 55,
+      "classes": 131,
+      "native_methods": 23
+    },
+    "license_packages": 107,
+    "native": {
+      "c": {
+        "bytes": 7589416,
+        "compile_api": 23,
+        "exports": 158,
+        "ndk": "29.0.14206865",
+        "needed": [
+          "libc.so",
+          "libdl.so"
+        ],
+        "sha256": "3a23e239dfa5bbdcd08556bb0926db0d35fb651540517bcb83f5be469633759d"
+      },
+      "jni": {
+        "bytes": 77888,
+        "compile_api": 23,
+        "exports": 1,
+        "ndk": "29.0.14206865",
+        "needed": [
+          "libc.so",
+          "libdl.so",
+          "libq_periapt_continuity_c_consumer.so"
+        ],
+        "sha256": "a66d3f18d2fba081d79681e654f84270791f5feaa317841dc8abaaf1aeb6f4d5"
+      }
+    }
+  }
+}

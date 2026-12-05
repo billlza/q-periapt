@@ -1,0 +1,435 @@
+{
+  "assets": [
+    {
+      "file": {
+        "bytes": 10843528,
+        "path": "release/0.2.1/assets/platform/q-periapt-continuity-android-0.2.1.aar",
+        "sha256": "9d6b69562dbabf436e5d89cebb365e1d0a7af0e4c71d61d5dc97e2f27297c42c"
+      },
+      "name": "q-periapt-continuity-android-0.2.1.aar"
+    },
+    {
+      "file": {
+        "bytes": 4129119,
+        "path": "release/0.2.1/assets/platform/q-periapt-continuity-android-0.2.1-maven.zip",
+        "sha256": "df06689cb58fe0817af43e9eac127ec0e453d2be7ce017d162fcbb13b4df1dcd"
+      },
+      "name": "q-periapt-continuity-android-0.2.1-maven.zip"
+    },
+    {
+      "file": {
+        "bytes": 10510465,
+        "path": "release/0.2.1/assets/platform/CONTINUITY_ANDROID_BUILD_EVIDENCE.zip",
+        "sha256": "aa9550d9ab5fe866f88834b428e5829f3c95f9997515a392968cba82cb736e88"
+      },
+      "name": "CONTINUITY_ANDROID_BUILD_EVIDENCE.zip"
+    }
+  ],
+  "completed": true,
+  "kind": "qperiapt.continuity_android_release_component",
+  "package_bindings": {
+    "continuity-android": {
+      "artifacts": [
+        {
+          "bytes": 4129119,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-android-0.2.1-maven.zip",
+          "sha256": "df06689cb58fe0817af43e9eac127ec0e453d2be7ce017d162fcbb13b4df1dcd"
+        },
+        {
+          "bytes": 10843528,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-android-0.2.1.aar",
+          "sha256": "9d6b69562dbabf436e5d89cebb365e1d0a7af0e4c71d61d5dc97e2f27297c42c"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 65356,
+          "path": "release/0.2.1/evidence/continuity-android/producer/BUILD.json",
+          "sha256": "2d2338f288078061a5d75f293bfa56b05bf3c6deea016a43c7facd3ea2081a4b"
+        },
+        {
+          "bytes": 7927,
+          "path": "release/0.2.1/evidence/continuity-android/producer/capsule/DISTRIBUTION.json",
+          "sha256": "b1ab4b75e2950cc796ed3c2ab12b6ae104524b482959946edf12f6123401bc22"
+        },
+        {
+          "bytes": 3867,
+          "path": "release/0.2.1/evidence/continuity-android/readback/READBACK.json",
+          "sha256": "3ab406f08b49ff8f2df05a0b3be9f9db7bf21188bd87ac87b39f98d473f5d222"
+        },
+        {
+          "bytes": 608,
+          "path": "release/0.2.1/evidence/continuity-android/readback/ENGINE_ARCHIVE_MATCH.json",
+          "sha256": "58eabe4b89179a1e16779a7f99f3cf36c9f79a401599f1e03c1e6bc1c3ec2179"
+        }
+      ],
+      "metadata": {
+        "bytes": 808,
+        "path": "release/0.2.1/distributions/continuity-android.json",
+        "sha256": "cd53fee9c86c20c6f12f00f61bf0ac2a81fd9a898141f88399faa2339f0550bc"
+      }
+    },
+    "continuity-engine": {
+      "artifacts": [],
+      "assessments": [
+        {
+          "bytes": 608,
+          "path": "release/0.2.1/evidence/continuity-android/readback/ENGINE_ARCHIVE_MATCH.json",
+          "sha256": "58eabe4b89179a1e16779a7f99f3cf36c9f79a401599f1e03c1e6bc1c3ec2179"
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "bytes": 65356,
+      "path": "release/0.2.1/evidence/continuity-android/producer/BUILD.json",
+      "sha256": "2d2338f288078061a5d75f293bfa56b05bf3c6deea016a43c7facd3ea2081a4b"
+    },
+    {
+      "bytes": 1485,
+      "path": "release/0.2.1/evidence/continuity-android/producer/INPUT_SELECTION.json",
+      "sha256": "708c6395a16d592ce237adc5ae716d849016c30091b594af7ee487db10238aaf"
+    },
+    {
+      "bytes": 105,
+      "path": "release/0.2.1/evidence/continuity-android/producer/LOCATION.json",
+      "sha256": "c40c8c6fc2dec030abbe27f86b289f33ff3743151ea77f415875a4ed7d301541"
+    },
+    {
+      "bytes": 624,
+      "path": "release/0.2.1/evidence/continuity-android/producer/SDK_ADMISSION.json",
+      "sha256": "e04851b954786456847d67e23cf6133ab31db2c7c6796c37f3a9e5db21cd83c7"
+    },
+    {
+      "bytes": 7927,
+      "path": "release/0.2.1/evidence/continuity-android/producer/capsule/DISTRIBUTION.json",
+      "sha256": "b1ab4b75e2950cc796ed3c2ab12b6ae104524b482959946edf12f6123401bc22"
+    },
+    {
+      "bytes": 1485,
+      "path": "release/0.2.1/evidence/continuity-android/producer/capsule/INPUT_SELECTION.json",
+      "sha256": "708c6395a16d592ce237adc5ae716d849016c30091b594af7ee487db10238aaf"
+    },
+    {
+      "bytes": 1083,
+      "path": "release/0.2.1/evidence/continuity-android/producer/capsule/PACKAGE_IDENTITY.json",
+      "sha256": "a9bc3461bb274d15119e397cc3038f56cd5d4aa70ce78497b7e196b6f9f9600a"
+    },
+    {
+      "bytes": 11917,
+      "path": "release/0.2.1/evidence/continuity-android/producer/capsule/classes-build.json",
+      "sha256": "b22c9130dc96799d9d678ada04167258ca965f4dc17b0d4478ed97ec7631d62d"
+    },
+    {
+      "bytes": 248603,
+      "path": "release/0.2.1/evidence/continuity-android/producer/capsule/native-build.json",
+      "sha256": "972e4bdba3810c7eecd94a5957adf3e36be9fd56317302cf372d82b7704eeb94"
+    },
+    {
+      "bytes": 11917,
+      "path": "release/0.2.1/evidence/continuity-android/producer/classes-build.json",
+      "sha256": "b22c9130dc96799d9d678ada04167258ca965f4dc17b0d4478ed97ec7631d62d"
+    },
+    {
+      "bytes": 518,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/candidate-sources.json",
+      "sha256": "3982fe55bd88cb31e37f504d27e459247e584357fd1783dd65ab5f4049b1df0e"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/candidate-sources.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 64080,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/candidate-sources.stdout",
+      "sha256": "73cb48dfb65db3d216f013b284ffec13b64beeeec2f75c444d0a12fcc1922a9c"
+    },
+    {
+      "bytes": 282,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/cargo-clippy-version.json",
+      "sha256": "41dcd65f52fba15904695f2c03819573f043a977a589e6e8a8e62429aca9e1eb"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/cargo-clippy-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 38,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/cargo-clippy-version.stdout",
+      "sha256": "5b2434a8299036c6e83749c249f2837c1689942551958368a628f5e06be5c21c"
+    },
+    {
+      "bytes": 315,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/clang.json",
+      "sha256": "f60438d2e07ba1b5d89831c54a964a7356575358365518e8340bd6c1b277d1c7"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/clang.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 353,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/clang.stdout",
+      "sha256": "050fbbc0168a708cbe933ec660ab510b1530f4f354ee9abd0585ddd1485434d1"
+    },
+    {
+      "bytes": 269,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/clippy-driver-version.json",
+      "sha256": "c1261e2848ed0ab97e427920790a457bb069ae9c437a6adf4ac641e1fa08d585"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/clippy-driver-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 38,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/clippy-driver-version.stdout",
+      "sha256": "5b2434a8299036c6e83749c249f2837c1689942551958368a628f5e06be5c21c"
+    },
+    {
+      "bytes": 492,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/clippy.json",
+      "sha256": "260f05b16d351bf69b64680108c4cb3f0ad84a775bcf645f4173df43a64caa0b"
+    },
+    {
+      "bytes": 4390,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/clippy.stderr",
+      "sha256": "1580215d01d7e0fa5e74d4dbaf20bc76a12cba05ac3de96ca5bba34de30afeeb"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/clippy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 426,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/consumer-metadata.json",
+      "sha256": "1ed7551c2c62ac15c1f76dc215902666544546ede271242b9a592d32fcaa7f97"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/consumer-metadata.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 711399,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/consumer-metadata.stdout",
+      "sha256": "34b88c0b045f7ffaee21c36c58c7d9830bd803a37489da960c9f2a0c6214cfe7"
+    },
+    {
+      "bytes": 2144,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/fetch.json",
+      "sha256": "c2b9ef7e05e87ce750052cfab5d6685096a98821c5894f6ff8cc1932749bfa75"
+    },
+    {
+      "bytes": 5558,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/fetch.stderr",
+      "sha256": "ed215145283f8bab63a22f7c0ace7a497f42ce9b5cdf483033c15e1c7a23c0f8"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/fetch.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 293,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/java-version.json",
+      "sha256": "e4f234ffd7522d2a16591880ce87bd402ae119ad41b356971cd6f20d5240985c"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/java-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 190,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/java-version.stdout",
+      "sha256": "d883e18438952f267669c85c8d89fb055f01b07784796e2d8e130c2aeda14965"
+    },
+    {
+      "bytes": 294,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/javac-version.json",
+      "sha256": "3ab28092431b02347ab321abc79269acc8b18fa3751ecc795bc04c80cf64d49f"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/javac-version.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 15,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/javac-version.stdout",
+      "sha256": "a81257b3a04396da9e8b384c04f8ccbe5b4a93121d0f0b95b6e724ff8742890c"
+    },
+    {
+      "bytes": 11623,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/javac.json",
+      "sha256": "55aec2037791b928cbfafc9a05332325b232c3d66819924ad1807d86809b4aaf"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/javac.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/javac.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4284,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/jni-build.json",
+      "sha256": "d60e64acb1c38e578704e790d029864e8bbf06d735d7637fe342a3cfe62f36c3"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/jni-build.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/jni-build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 479,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/jni-strip.json",
+      "sha256": "5e48f0b79c207abbf2c87e0a528ff9dbae1d459737c09416c644b8c803e22035"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/jni-strip.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/jni-strip.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 841,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/native-build.json",
+      "sha256": "25d6ac7f89757538c4632e4bea64bf8a2542d522b1ff2db0e5099db5e8580a5b"
+    },
+    {
+      "bytes": 4996,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/native-build.stderr",
+      "sha256": "fc8ce5efd9f191ed91d28b9ad853f61bd2f6a1d5116ed402a994b364a29a5cb0"
+    },
+    {
+      "bytes": 149473,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/native-build.stdout",
+      "sha256": "de78994920beb5dad5f70d982d26b89c22f160b77f21dd05a20f8d98e3d44a3c"
+    },
+    {
+      "bytes": 487,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/native-strip.json",
+      "sha256": "cd307708bcb4af32ed9b428bc4dded0ee954c3bd5e6583d3c33582016b5e7960"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/native-strip.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/native-strip.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2200,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/package-list.json",
+      "sha256": "61c270d8209834a82247adad5a6b0a039c955815adcd3e531b6990abb42dcd24"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/package-list.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 34144,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/package-list.stdout",
+      "sha256": "67862935e4bc6cff4988ff10ab8b3d3282dc6ba536100c0d685a7dbc0e347ae1"
+    },
+    {
+      "bytes": 2208,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/package.json",
+      "sha256": "2286fcfe8636fc2e5e03c241e03b8057ae2ce1043a6facb85cf8bf4688a6a23d"
+    },
+    {
+      "bytes": 5489,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/package.stderr",
+      "sha256": "d29934c5b28683c35d55a805f441bb76032931d168d2188447da65dfa99bf775"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/package.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 255,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/rustc.json",
+      "sha256": "ce92c0f7cf701177a5da2a13dea9b56f41abce0a5ba951e65f5aa95b23441932"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/rustc.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 192,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/rustc.stdout",
+      "sha256": "e2211d4c0760a2a3b03eab88e42f8848952b7aa2ed649277a8fdbf3ce1838fd4"
+    },
+    {
+      "bytes": 342,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/workspace-metadata.json",
+      "sha256": "d37be956ad3e1528f6539814d25263530c4370d72af1197ac9feffa2a188bf58"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/workspace-metadata.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 63833,
+      "path": "release/0.2.1/evidence/continuity-android/producer/commands/workspace-metadata.stdout",
+      "sha256": "dc2103a1632c331b6d29d82a33d6c50ccf2d6cc3c24822a102c0d3cb4d1b091d"
+    },
+    {
+      "bytes": 43474,
+      "path": "release/0.2.1/evidence/continuity-android/producer/consumer-Cargo.lock",
+      "sha256": "a8e7489322ec2592e0e2d4a4e4d88f594db8a91ab3cf05aa022e93663463682f"
+    },
+    {
+      "bytes": 248603,
+      "path": "release/0.2.1/evidence/continuity-android/producer/native-build.json",
+      "sha256": "972e4bdba3810c7eecd94a5957adf3e36be9fd56317302cf372d82b7704eeb94"
+    },
+    {
+      "bytes": 3867,
+      "path": "release/0.2.1/evidence/continuity-android/readback/READBACK.json",
+      "sha256": "3ab406f08b49ff8f2df05a0b3be9f9db7bf21188bd87ac87b39f98d473f5d222"
+    },
+    {
+      "bytes": 7257,
+      "path": "release/0.2.1/evidence/continuity-android/readback/operator.py",
+      "sha256": "831fcfa56a104dcc880ecd5f2a2417f400fdf793d70a4f2b9957bf8a0bcfab38"
+    },
+    {
+      "bytes": 608,
+      "path": "release/0.2.1/evidence/continuity-android/readback/ENGINE_ARCHIVE_MATCH.json",
+      "sha256": "58eabe4b89179a1e16779a7f99f3cf36c9f79a401599f1e03c1e6bc1c3ec2179"
+    }
+  ],
+  "scope": "Original successful source-bound Rust/NDK r29/Java25 builds and independent producer capsule reopening are retained. Fresh source/selection/receipt/Maven/Java-class/license checks and real local LLVM inspection of the exact ARM64 ELF bytes reproduce the complete verification projection. The fresh LLVM inspectors are explicitly distinct from the original NDK. Deterministic Maven-capsule ZIP was freshly extracted and reread. Host JNI runtime partitions and any retained ART/device evidence keep separate identities and scopes.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "assets": [
+    {
+      "file": {
+        "bytes": 3505,
+        "path": "release/0.2.1/assets/apple/APPLE_DISTRIBUTION.json",
+        "sha256": "72f8fd0a66172fe37a78d87b820965726ea80a2098ead20ae551756c6bf40e01"
+      },
+      "name": "APPLE_DISTRIBUTION.json"
+    },
+    {
+      "file": {
+        "bytes": 14358567,
+        "path": "release/0.2.1/assets/apple/CQPeriapt.xcframework.zip",
+        "sha256": "c593e19a7e406def1ddc8d2640cd74b5befd56db32e210414d6ca479364b8fb7"
+      },
+      "name": "CQPeriapt.xcframework.zip"
+    },
+    {
+      "file": {
+        "bytes": 76635,
+        "path": "release/0.2.1/assets/apple/MANIFEST.json",
+        "sha256": "dbb4e3f64446d1066c0707021cdb518a4d5398893845690bf4ad28ce99016c5e"
+      },
+      "name": "MANIFEST.json"
+    },
+    {
+      "file": {
+        "bytes": 15946931,
+        "path": "release/0.2.1/assets/apple/QPeriapt-Swift-SDK-0.2.1.zip",
+        "sha256": "b8c17cf65207eaa84fad3ca55b03ff79fb302559b965bef99b0a6e864f42ee5c"
+      },
+      "name": "QPeriapt-Swift-SDK-0.2.1.zip"
+    },
+    {
+      "file": {
+        "bytes": 357,
+        "path": "release/0.2.1/assets/apple/SHA256SUMS",
+        "sha256": "bda915ef58257b8f9276eb6e786ab1e67d0aeaf181e331597ce8b89c726e6213"
+      },
+      "name": "SHA256SUMS"
+    }
+  ],
+  "completed": true,
+  "kind": "qperiapt.apple_release_component",
+  "package_bindings": {
+    "q-periapt-ffi": {
+      "artifacts": [
+        {
+          "bytes": 14358567,
+          "path": "release/0.2.1/assets/apple/CQPeriapt.xcframework.zip",
+          "sha256": "c593e19a7e406def1ddc8d2640cd74b5befd56db32e210414d6ca479364b8fb7"
+        },
+        {
+          "bytes": 15946931,
+          "path": "release/0.2.1/assets/apple/QPeriapt-Swift-SDK-0.2.1.zip",
+          "sha256": "b8c17cf65207eaa84fad3ca55b03ff79fb302559b965bef99b0a6e864f42ee5c"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3737,
+          "path": "release/0.2.1/evidence/apple/readback/READBACK.json",
+          "sha256": "226631f41055e26a2a07dbd8d1802b8eaa21425a1bb961dcf84e659bec137a02"
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "bytes": 1321,
+      "path": "release/0.2.1/evidence/apple/producer/SDK_PACKAGE.json",
+      "sha256": "5f0592f203257a3cee4e0f1898a70807e4313ed46c30a22876a6acdebddbcb0a"
+    },
+    {
+      "bytes": 66212,
+      "path": "release/0.2.1/evidence/apple/producer/SOURCE_INPUTS.before.json",
+      "sha256": "23f4e01c71650aa5e951eb395d3a46a6e20490108cf595421be22d61ebbde906"
+    },
+    {
+      "bytes": 90443,
+      "path": "release/0.2.1/evidence/apple/producer/WRAPPER_INPUTS.json",
+      "sha256": "0811ea112285f9755fae9f7f5c13a393de976fe27ec789aed092456f4efabcd4"
+    },
+    {
+      "bytes": 1111,
+      "path": "release/0.2.1/evidence/apple/producer/apple-codesign-display.txt",
+      "sha256": "61bba5f082a726a57a88eabf29d91d9de3e960e118871856213e04e0728d105f"
+    },
+    {
+      "bytes": 5388424,
+      "path": "release/0.2.1/evidence/apple/producer/apple-consumer-evidence/IOS_DEVICE-arm64",
+      "sha256": "a54410f24a74aa1bb0c20a6444a932689598d8293c72e0d3b68d89f06c343cb2"
+    },
+    {
+      "bytes": 217060,
+      "path": "release/0.2.1/evidence/apple/producer/apple-consumer-evidence/IOS_DEVICE.log",
+      "sha256": "aceae028fff0fb9b659c85c6f7baa7c3700bde0e8808d83d3cf9db9ab14d22de"
+    },
+    {
+      "bytes": 5430720,
+      "path": "release/0.2.1/evidence/apple/producer/apple-consumer-evidence/IOS_SIMULATOR-arm64",
+      "sha256": "bbd53d72da001aba7eae68083bde89eb9c72fa39177cff99cc52ed89d2168312"
+    },
+    {
+      "bytes": 6454736,
+      "path": "release/0.2.1/evidence/apple/producer/apple-consumer-evidence/IOS_SIMULATOR-x86_64",
+      "sha256": "092cfbd3ec7e85ea4bce751d3cafd459ad0dcd2424b9915ab69f4d528f7ed9e3"
+    },
+    {
+      "bytes": 405177,
+      "path": "release/0.2.1/evidence/apple/producer/apple-consumer-evidence/IOS_SIMULATOR.log",
+      "sha256": "1160b1948c3e00549cb12983ee37e0fbdb0e94bd1073b05194a51b6f3c6a103c"
+    },
+    {
+      "bytes": 2464689,
+      "path": "release/0.2.1/evidence/apple/producer/apple-consumer-evidence/MACOS_ARM64-arm64.linkmap",
+      "sha256": "e346bc7d94ff6e87f0db50379ffddf56be9340bc4ba230b3fa1cf9ceef895022"
+    },
+    {
+      "bytes": 617,
+      "path": "release/0.2.1/evidence/apple/producer/apple-consumer-evidence/MACOS_ARM64-arm64.log",
+      "sha256": "945e5c9c4e1329c2dfd0c65aff9140a61d6b4078e2a665d2a54c79fb0550ec9f"
+    },
+    {
+      "bytes": 114,
+      "path": "release/0.2.1/evidence/apple/producer/apple-consumer-evidence/SCHEMES.json",
+      "sha256": "81e38cb70fa0bf262316c1afc56a29b22bfeedc9c8b57320417e3362ee89ed5d"
+    },
+    {
+      "bytes": 146,
+      "path": "release/0.2.1/evidence/apple/producer/apple-consumer-evidence/SCHEMES.log",
+      "sha256": "0302ff75da008385bcc01258a514075a0c080508a57ba604c41be5f21f8f551c"
+    },
+    {
+      "bytes": 1442,
+      "path": "release/0.2.1/evidence/apple/producer/apple-signing-certificate-0",
+      "sha256": "6c8412fd1c9faeb286eefe4518d20d500ed911cfe5695020f125b73b89a509b3"
+    },
+    {
+      "bytes": 1709,
+      "path": "release/0.2.1/evidence/apple/producer/apple-signing.json",
+      "sha256": "dc7437e7832cd790b1ca9f6e42baced3201ed04e7f81144dee197edc00adb162"
+    },
+    {
+      "bytes": 325,
+      "path": "release/0.2.1/evidence/apple/producer/apple-slices-after.sha256",
+      "sha256": "115d71eb29afaf50acf863f3d58276c62b99c99132b8f435450677f9ba5dc77b"
+    },
+    {
+      "bytes": 325,
+      "path": "release/0.2.1/evidence/apple/producer/apple-slices-before.sha256",
+      "sha256": "115d71eb29afaf50acf863f3d58276c62b99c99132b8f435450677f9ba5dc77b"
+    },
+    {
+      "bytes": 323,
+      "path": "release/0.2.1/evidence/apple/producer/installed-consumer-evidence/codesign-after.log",
+      "sha256": "a81a03a43ec9f34965362002a639879d7072f474e1a0927900d9cb0166492e28"
+    },
+    {
+      "bytes": 323,
+      "path": "release/0.2.1/evidence/apple/producer/installed-consumer-evidence/codesign-before.log",
+      "sha256": "a81a03a43ec9f34965362002a639879d7072f474e1a0927900d9cb0166492e28"
+    },
+    {
+      "bytes": 87,
+      "path": "release/0.2.1/evidence/apple/producer/installed-consumer-evidence/install-location.txt",
+      "sha256": "f7b8dd5f711901c267c4069eeb82ac7a918f92040a37abfc58acac5d41390561"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/apple/producer/installed-consumer-evidence/link-probe.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 112,
+      "path": "release/0.2.1/evidence/apple/producer/installed-consumer-evidence/swift-bin.log",
+      "sha256": "e3c922b62f9ea7f5d4a8be9f28eb16985d1c647fbef9e5c4d0b5efa22ce46cc2"
+    },
+    {
+      "bytes": 3441,
+      "path": "release/0.2.1/evidence/apple/producer/installed-consumer-evidence/swift-test.log",
+      "sha256": "887c0e2e8ea56fc8f6fa0399dcf0d1a73829ae19ec72bf486cb4d68fc348ae70"
+    },
+    {
+      "bytes": 3581,
+      "path": "release/0.2.1/evidence/apple/producer/swift-binary-consumer.log",
+      "sha256": "eabf5a23a9c81a2103775c8a029d6dcfbbaec150f665065a5d7f2bf75b638bda"
+    },
+    {
+      "bytes": 3737,
+      "path": "release/0.2.1/evidence/apple/readback/READBACK.json",
+      "sha256": "226631f41055e26a2a07dbd8d1802b8eaa21425a1bb961dcf84e659bec137a02"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/apple/readback/codesign.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 457,
+      "path": "release/0.2.1/evidence/apple/readback/codesign.stderr",
+      "sha256": "f76ad97053b82c5365f9c6bee78c3e597ff4d1a93a29525150ddc50974041e5f"
+    },
+    {
+      "bytes": 6099,
+      "path": "release/0.2.1/evidence/apple/readback/operator.py",
+      "sha256": "c5aa85d44f9ee1b35097b759e06ac165912c654fd89d4d3eb25f101db1989728"
+    }
+  ],
+  "scope": "Actual signed producer completion plus fresh exact-package/source/signature readback. Producer consumer tests retain original execution identities. Whole-release admission remains pending.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

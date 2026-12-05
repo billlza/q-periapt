@@ -1,0 +1,19 @@
+{
+  "archive": {
+    "bytes": 7004365,
+    "path": "q-periapt-continuity-services-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "be63a5500b7eafe9c814cacacd17625321d306ee7280a255091671bc8da03c72"
+  },
+  "binaries_rechecked": 5,
+  "completed": true,
+  "files_rechecked": 415,
+  "kind": "qperiapt.service_archive_readback",
+  "original_installation_completed": true,
+  "runtime_reexecuted": false,
+  "schema_version": 1,
+  "scope": "Fresh deterministic archive extraction, complete file/license/source-document identities and ELF bytes with original retained loader-inspection text; original Linux execution remains separately pinned.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

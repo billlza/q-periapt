@@ -1,0 +1,28 @@
+{
+  "artifacts": [
+    {
+      "bytes": 19542888,
+      "path": "release/0.2.1/assets/platform/q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-debug.zip",
+      "sha256": "823a3869cbc0e766f164744f930df664039a9c1798c2e88b620252a9be155c8f"
+    },
+    {
+      "bytes": 12631856,
+      "path": "release/0.2.1/assets/platform/q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-release.zip",
+      "sha256": "a9f47b3aeccccc39ba917b7bd5477ed558e8c801a80d9ba30eb28a0636a82383"
+    }
+  ],
+  "dependencies": [
+    "continuity-engine"
+  ],
+  "interfaces": [
+    "continuity_c"
+  ],
+  "kind": "qperiapt.continuity_distribution_identity",
+  "name": "q-periapt-continuity-kotlin",
+  "schema_version": 1,
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  },
+  "version": "0.2.1"
+}

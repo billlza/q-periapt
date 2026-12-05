@@ -1,0 +1,257 @@
+{
+  "assets": [
+    {
+      "file": {
+        "bytes": 4968732,
+        "path": "release/0.2.1/assets/platform/q-periapt-continuity-native-0.2.1-x86_64-unknown-linux-gnu.zip",
+        "sha256": "8dab83acc4315350ec6f8c6a7ec3795cbfd8f3a22d1f944f99fae03e45790422"
+      },
+      "name": "q-periapt-continuity-native-0.2.1-x86_64-unknown-linux-gnu.zip"
+    },
+    {
+      "file": {
+        "bytes": 96809435,
+        "path": "release/0.2.1/assets/platform/CONTINUITY_LINUX_LIFECYCLE_EVIDENCE.zip",
+        "sha256": "572f1762d3fb9f392d8cac65101bf89d2edb5a0f40522e2c747070fd95a9118f"
+      },
+      "name": "CONTINUITY_LINUX_LIFECYCLE_EVIDENCE.zip"
+    }
+  ],
+  "completed": true,
+  "kind": "qperiapt.continuity_native_release_component",
+  "package_bindings": {
+    "continuity-engine": {
+      "artifacts": [],
+      "assessments": [
+        {
+          "bytes": 7842348,
+          "path": "release/0.2.1/evidence/continuity-native/producer/CONTINUITY_PACKAGE.json",
+          "sha256": "d081a74df558a8b3977c70b5fb2c636179fc92d80f69155ede38d4be4e2a9b70"
+        },
+        {
+          "bytes": 4087,
+          "path": "release/0.2.1/evidence/continuity-native/readback/READBACK.json",
+          "sha256": "8929bfff346dd848ce5227e4ddd562afc9fae541091662518fc422d0ba860359"
+        }
+      ]
+    },
+    "continuity-native": {
+      "artifacts": [
+        {
+          "bytes": 4968732,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-native-0.2.1-x86_64-unknown-linux-gnu.zip",
+          "sha256": "8dab83acc4315350ec6f8c6a7ec3795cbfd8f3a22d1f944f99fae03e45790422"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 1862,
+          "path": "release/0.2.1/evidence/continuity-native/producer/CONTINUITY_NATIVE_PACKAGE.json",
+          "sha256": "3727a47271b58fbc4947b79a6eeee2fa513713f7f36550be20bbe4d526b3c3f7"
+        },
+        {
+          "bytes": 4087,
+          "path": "release/0.2.1/evidence/continuity-native/readback/READBACK.json",
+          "sha256": "8929bfff346dd848ce5227e4ddd562afc9fae541091662518fc422d0ba860359"
+        }
+      ],
+      "metadata": {
+        "bytes": 618,
+        "path": "release/0.2.1/distributions/continuity-native.json",
+        "sha256": "069740cf16322e0136e4793eb3b7a6e9079a2e8d4624faad1fde176a8e9cea90"
+      }
+    }
+  },
+  "records": [
+    {
+      "bytes": 7842348,
+      "path": "release/0.2.1/evidence/continuity-native/producer/CONTINUITY_PACKAGE.json",
+      "sha256": "d081a74df558a8b3977c70b5fb2c636179fc92d80f69155ede38d4be4e2a9b70"
+    },
+    {
+      "bytes": 7232034,
+      "path": "release/0.2.1/evidence/continuity-native/producer/C_CONSUMER.json",
+      "sha256": "4a06a58918648244e9b3927159755efba008f258c672a47091e92cd90885242c"
+    },
+    {
+      "bytes": 1862,
+      "path": "release/0.2.1/evidence/continuity-native/producer/CONTINUITY_NATIVE_PACKAGE.json",
+      "sha256": "3727a47271b58fbc4947b79a6eeee2fa513713f7f36550be20bbe4d526b3c3f7"
+    },
+    {
+      "bytes": 588,
+      "path": "release/0.2.1/evidence/continuity-native/producer/CONTINUITY_NATIVE_DISTRIBUTION.json",
+      "sha256": "f9991b7a49668842b0fd0eaa7a16fbc5fda985030dd9d38ae647c0610ecfedd9"
+    },
+    {
+      "bytes": 835,
+      "path": "release/0.2.1/evidence/continuity-native/producer/CONTINUITY_NATIVE_PACKAGE_ROW.json",
+      "sha256": "f25e42713a06601a3a29d3281c0d4b47875895fd620e1680c1e3d7f9d3499f67"
+    },
+    {
+      "bytes": 217229,
+      "path": "release/0.2.1/evidence/continuity-native/producer/sources-before.json",
+      "sha256": "655906a8cb0d89dfd15f575205b59eca6b9bc26bd84059aad49e216a47944f88"
+    },
+    {
+      "bytes": 217229,
+      "path": "release/0.2.1/evidence/continuity-native/producer/sources-after.json",
+      "sha256": "655906a8cb0d89dfd15f575205b59eca6b9bc26bd84059aad49e216a47944f88"
+    },
+    {
+      "bytes": 43433,
+      "path": "release/0.2.1/evidence/continuity-native/producer/consumer-Cargo.lock",
+      "sha256": "abe81168c181fc8011ed2d2a3b12ccb3d1a1857606a36c98eeabcebaad22f143"
+    },
+    {
+      "bytes": 43474,
+      "path": "release/0.2.1/evidence/continuity-native/producer/c-consumer-Cargo.lock",
+      "sha256": "a8e7489322ec2592e0e2d4a4e4d88f594db8a91ab3cf05aa022e93663463682f"
+    },
+    {
+      "bytes": 58,
+      "path": "release/0.2.1/evidence/continuity-native/producer/location.json",
+      "sha256": "334aa6984a9956db95f1d3e75a80c91b7b2a55d71d9fb7de906c413cb6cca34a"
+    },
+    {
+      "bytes": 334,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/dynamic.json",
+      "sha256": "70a46afc84959277ceed99a0e585927e692f85a4328bc19e934120289c38d2fb"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/dynamic.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8647,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/dynamic.stdout",
+      "sha256": "000244a8622373858c9cf1091f3a57d075271fad688a62f121543774c112cb87"
+    },
+    {
+      "bytes": 341,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/exports.json",
+      "sha256": "2f3dd027ac1170a2b2ee0bb0c0bad43481aa50a6e425b48f1bbbea4fc02f29b2"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/exports.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 7619,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/exports.stdout",
+      "sha256": "16510ce466dd36b2e2944e8cdefb9ea0da98300ad0ae77a321180a840d72b021"
+    },
+    {
+      "bytes": 344,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/installed-dynamic.json",
+      "sha256": "26a39666bb9eb775740d8e8be3654e6d82dbd1543909c91d431a32a049841600"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/installed-dynamic.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8647,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/installed-dynamic.stdout",
+      "sha256": "000244a8622373858c9cf1091f3a57d075271fad688a62f121543774c112cb87"
+    },
+    {
+      "bytes": 351,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/installed-exports.json",
+      "sha256": "9076c26d0d76153bf8b5df52a655c12226a5f4a08558bc65e08d18378c4fd7c8"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/installed-exports.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 7619,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/installed-exports.stdout",
+      "sha256": "16510ce466dd36b2e2944e8cdefb9ea0da98300ad0ae77a321180a840d72b021"
+    },
+    {
+      "bytes": 323,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/licenses.json",
+      "sha256": "ea32af54b363b8574de54ea99eb22e4b32c5c429fc74b9a1ae8246592d0ab6c5"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/licenses.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 667629,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/licenses.stdout",
+      "sha256": "98ef2b007c42f3b844f907f52e636d3cee3585b9c707d3375ee39ff9394cd7b8"
+    },
+    {
+      "bytes": 858,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/probe-build.json",
+      "sha256": "e57dd8820ec7a1489eeff176ce17f5a861960202d9673949c44c67c40ccc2661"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/probe-build.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/probe-build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 378,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/probe-run.json",
+      "sha256": "594017b4305255c222232cf570dc77d7c45a1971300e3ac797127a6d4657d79c"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/probe-run.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 63,
+      "path": "release/0.2.1/evidence/continuity-native/producer/native-package/probe-run.stdout",
+      "sha256": "037bb67fb6f2e7ee03af41b2ee47dd1ebb0fef3f4eb1108c1c02d44a62e57bb4"
+    },
+    {
+      "bytes": 4087,
+      "path": "release/0.2.1/evidence/continuity-native/readback/READBACK.json",
+      "sha256": "8929bfff346dd848ce5227e4ddd562afc9fae541091662518fc422d0ba860359"
+    },
+    {
+      "bytes": 7619,
+      "path": "release/0.2.1/evidence/continuity-native/readback/exports.stdout",
+      "sha256": "16510ce466dd36b2e2944e8cdefb9ea0da98300ad0ae77a321180a840d72b021"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-native/readback/exports.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8482,
+      "path": "release/0.2.1/evidence/continuity-native/readback/dynamic.stdout",
+      "sha256": "79b3c94f506e60fba90a46a8c3714352fb4cad346206fdcdac8cea8827aecf89"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/continuity-native/readback/dynamic.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6206,
+      "path": "release/0.2.1/evidence/continuity-native/readback/operator.py",
+      "sha256": "3b92004f0407ee017d1205bc6d8defd47cd5c3cde033e7c258de5e2314f2a4b6"
+    }
+  ],
+  "scope": "Original complete Linux Debug/Release Rust/C installed qualification and relocated native owner probe are source/archive-bound. Fresh deterministic extraction, exact package/ABI/license inventory and actual cross-format LLVM inspection verify all 158 exports, ELF target, SONAME/dependencies and symbol-version requirements. The native library exactly matches the original executed Release C owner. Linux runtime execution is the original CI run; this macOS readback does not execute an ELF binary.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

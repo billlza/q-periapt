@@ -1,0 +1,650 @@
+{
+  "assets": [
+    {
+      "file": {
+        "bytes": 7004365,
+        "path": "release/0.2.1/assets/platform/q-periapt-continuity-services-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+        "sha256": "be63a5500b7eafe9c814cacacd17625321d306ee7280a255091671bc8da03c72"
+      },
+      "name": "q-periapt-continuity-services-0.2.1-x86_64-unknown-linux-gnu.tar.gz"
+    }
+  ],
+  "completed": true,
+  "kind": "qperiapt.services_release_component",
+  "package_bindings": {
+    "continuity-services": {
+      "artifacts": [
+        {
+          "bytes": 7004365,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-services-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "be63a5500b7eafe9c814cacacd17625321d306ee7280a255091671bc8da03c72"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 15093,
+          "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_PACKAGE.json",
+          "sha256": "80a2c5117fcecd44b612148ba0ad025ec34a0324cca9787939cf9a85096a725b"
+        },
+        {
+          "bytes": 1572,
+          "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_INSTALLATION.json",
+          "sha256": "a0b3eec50bf2e36f0a4abf77bc7c208ded6003b849a9d569e006532e322c3013"
+        },
+        {
+          "bytes": 775,
+          "path": "release/0.2.1/evidence/services/readback/READBACK.json",
+          "sha256": "bb1e763608b1d59eb67949feb9692e71933524843894060eaaeb3efc1472e8fe"
+        }
+      ],
+      "metadata": {
+        "bytes": 603,
+        "path": "release/0.2.1/distributions/continuity-services.json",
+        "sha256": "ae0fb6210c1cc4ad23fcf7a3aa0d9bc4eccf352d3f73d02b7a1190ee2a6adc66"
+      }
+    },
+    "reference-service": {
+      "artifacts": [
+        {
+          "bytes": 7004365,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-services-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "be63a5500b7eafe9c814cacacd17625321d306ee7280a255091671bc8da03c72"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 15093,
+          "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_PACKAGE.json",
+          "sha256": "80a2c5117fcecd44b612148ba0ad025ec34a0324cca9787939cf9a85096a725b"
+        },
+        {
+          "bytes": 1572,
+          "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_INSTALLATION.json",
+          "sha256": "a0b3eec50bf2e36f0a4abf77bc7c208ded6003b849a9d569e006532e322c3013"
+        },
+        {
+          "bytes": 775,
+          "path": "release/0.2.1/evidence/services/readback/READBACK.json",
+          "sha256": "bb1e763608b1d59eb67949feb9692e71933524843894060eaaeb3efc1472e8fe"
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "bytes": 573,
+      "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_DISTRIBUTION.json",
+      "sha256": "399e55895674faf8c7bd94236a811530737e2c65e734bcc3732ba02d882fe95c"
+    },
+    {
+      "bytes": 1572,
+      "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_INSTALLATION.json",
+      "sha256": "a0b3eec50bf2e36f0a4abf77bc7c208ded6003b849a9d569e006532e322c3013"
+    },
+    {
+      "bytes": 15093,
+      "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_PACKAGE.json",
+      "sha256": "80a2c5117fcecd44b612148ba0ad025ec34a0324cca9787939cf9a85096a725b"
+    },
+    {
+      "bytes": 997,
+      "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_PACKAGE_ROW.json",
+      "sha256": "bbf6f3fe07bc335e7c26d165c4300dfee1c9a895d7d6bcc2c7c5322eabcb871c"
+    },
+    {
+      "bytes": 737,
+      "path": "release/0.2.1/evidence/services/producer/commands/build.json",
+      "sha256": "f0aced62e2fdb4768f41c051e63dc65060998c7e7850e0e09bb0941a157a12df"
+    },
+    {
+      "bytes": 7288,
+      "path": "release/0.2.1/evidence/services/producer/commands/build.stderr",
+      "sha256": "32725421178206ca1e6ef5e0b917e1ee765e38e26fccd5d88de0a3abf2b649c0"
+    },
+    {
+      "bytes": 220904,
+      "path": "release/0.2.1/evidence/services/producer/commands/build.stdout",
+      "sha256": "d7bd4828c0788a529588af5afd8494ef4c8a590bcc6a075af8082cba5499bada"
+    },
+    {
+      "bytes": 244,
+      "path": "release/0.2.1/evidence/services/producer/commands/cargo.json",
+      "sha256": "c4a87efc10c7d5bea5762d12c454aa7c3fb7ff256ef1b45b78626ea7e62f1e3a"
+    },
+    {
+      "bytes": 36,
+      "path": "release/0.2.1/evidence/services/producer/commands/cargo.stdout",
+      "sha256": "9950bbb2d5c3417b1a068f0e81f6d3cac991a363193bdf2a22d447f5acf8b503"
+    },
+    {
+      "bytes": 209,
+      "path": "release/0.2.1/evidence/services/producer/commands/cc.json",
+      "sha256": "22a402378a43ccf50f094e100f460b9845bd94b70045d7dfcfac027b81bce793"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/cargo.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/cc.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 266,
+      "path": "release/0.2.1/evidence/services/producer/commands/cc.stdout",
+      "sha256": "ae487f55927d605284a32711e4ecf6bc3be2bcd5a9de414ace0936264b741f85"
+    },
+    {
+      "bytes": 575,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-after-refusal.json",
+      "sha256": "58d91721a41f7a4d21ebf803486bdee1e3a3d801916aaed2a67dc327726e1cea"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-after-refusal.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2777,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-after-refusal.stdout",
+      "sha256": "f896212f36a7be1e7dff0011c5d9474e28e00370769502d621eaa7c2cb462863"
+    },
+    {
+      "bytes": 480,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-existing-refusal.json",
+      "sha256": "b8c460d598f5660fa84a9754ade0f7fad129cddec82ea6578c10726aa8628944"
+    },
+    {
+      "bytes": 51,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-existing-refusal.stderr",
+      "sha256": "d9b6ea5277ddad70ea961d0cee3031ec93c9b2fe16d7c4f51837223e15f57599"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-existing-refusal.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-init.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 480,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-init.json",
+      "sha256": "83bce2d7e07faa19c059f604701130557a33a3e42a7d8766022dc449a56e14dd"
+    },
+    {
+      "bytes": 157,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-init.stdout",
+      "sha256": "3a44c0f6f447ac6bea32aca06bcd7fc3894947da34a6e2e70c2da27549028892"
+    },
+    {
+      "bytes": 575,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-key-reopen.json",
+      "sha256": "58d91721a41f7a4d21ebf803486bdee1e3a3d801916aaed2a67dc327726e1cea"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-key-reopen.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2777,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-key-reopen.stdout",
+      "sha256": "f896212f36a7be1e7dff0011c5d9474e28e00370769502d621eaa7c2cb462863"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-key.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 578,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-key.json",
+      "sha256": "cc677d7c9cae18a21dd676581b27016257ace72b4014a7620c5aeb6ae47fccb6"
+    },
+    {
+      "bytes": 2777,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-key.stdout",
+      "sha256": "f896212f36a7be1e7dff0011c5d9474e28e00370769502d621eaa7c2cb462863"
+    },
+    {
+      "bytes": 623,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-original-empty-lookup.json",
+      "sha256": "86bdb850f4ddc1180ee7704537ee7b7745b134eabb84640b25950931cae90362"
+    },
+    {
+      "bytes": 36,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-original-empty-lookup.stderr",
+      "sha256": "a6cc6c81de55ddbab692ec8299bbb62c2233b8816e3e4ef81d5b6444b26c4b5b"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-original-empty-lookup.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 399,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-wrapping.json",
+      "sha256": "ece5e49cc576e7199a7b3a3b13e06fcc90f3892c43c77ed29c8a2470e4454f0b"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-wrapping.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 87,
+      "path": "release/0.2.1/evidence/services/producer/commands/directory-wrapping.stdout",
+      "sha256": "f3fe01981d569496d5a33bb6c2eacc0a94e02da23b398df0803ecbe5cb292d1b"
+    },
+    {
+      "bytes": 361,
+      "path": "release/0.2.1/evidence/services/producer/commands/elf-q-periapt-continuity-witness.json",
+      "sha256": "922b0cc11e0afe87fefca0569c6f7fd036e222d296c54e05bc46c8a2b45b0827"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/elf-q-periapt-continuity-witness.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 7294,
+      "path": "release/0.2.1/evidence/services/producer/commands/elf-q-periapt-continuity-witness.stdout",
+      "sha256": "948f8f814a649e243c82b21954b12b3d1d4ba2520badb6bbf80dc15d62e9172c"
+    },
+    {
+      "bytes": 356,
+      "path": "release/0.2.1/evidence/services/producer/commands/elf-q-periapt-native-device.json",
+      "sha256": "1b0f87c8c045b8b9012839d926ceb1812f531bc531300b1de62097b7ae6abc93"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/elf-q-periapt-native-device.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6848,
+      "path": "release/0.2.1/evidence/services/producer/commands/elf-q-periapt-native-device.stdout",
+      "sha256": "a2a638533575975a29da53962f1662143b470cd1da898db23b51158f5e799102"
+    },
+    {
+      "bytes": 359,
+      "path": "release/0.2.1/evidence/services/producer/commands/elf-q-periapt-policy-publisher.json",
+      "sha256": "4881deaca5eec56e4170ce5285602dee136897115c3d100f2185051494a2bc38"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/elf-q-periapt-policy-publisher.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6447,
+      "path": "release/0.2.1/evidence/services/producer/commands/elf-q-periapt-policy-publisher.stdout",
+      "sha256": "9ba7165e327ee49117c2314266a59e98ca7a82bf066e19554004e1c5ecb3690c"
+    },
+    {
+      "bytes": 359,
+      "path": "release/0.2.1/evidence/services/producer/commands/elf-q-periapt-prekey-directory.json",
+      "sha256": "c77973df5ec1bdfda070422bacd9d040271087e926eef9e62ecd58c390a86e4e"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/elf-q-periapt-prekey-directory.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6429,
+      "path": "release/0.2.1/evidence/services/producer/commands/elf-q-periapt-prekey-directory.stdout",
+      "sha256": "8dce645a85e82a0cbf1b619fa24a271473b5ae98db027bae1b05392c22c8e8a4"
+    },
+    {
+      "bytes": 363,
+      "path": "release/0.2.1/evidence/services/producer/commands/elf-q-periapt-sdk-policy-authority.json",
+      "sha256": "1d802d4396c6a490cb99797f3969add23418ab1cf76a953d59384e9001f6a1fb"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/elf-q-periapt-sdk-policy-authority.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6374,
+      "path": "release/0.2.1/evidence/services/producer/commands/elf-q-periapt-sdk-policy-authority.stdout",
+      "sha256": "a83fee33e60f3322f9970de95a80025e5434b5442e66913a9dbe2d0267a41149"
+    },
+    {
+      "bytes": 371,
+      "path": "release/0.2.1/evidence/services/producer/commands/installed-elf-q-periapt-continuity-witness.json",
+      "sha256": "01d9f7c0ba32b9eee68d2ffd12f43fbc9adaf4736bde4ec9d0eeb19ec68b9c3d"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/installed-elf-q-periapt-continuity-witness.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 7294,
+      "path": "release/0.2.1/evidence/services/producer/commands/installed-elf-q-periapt-continuity-witness.stdout",
+      "sha256": "948f8f814a649e243c82b21954b12b3d1d4ba2520badb6bbf80dc15d62e9172c"
+    },
+    {
+      "bytes": 366,
+      "path": "release/0.2.1/evidence/services/producer/commands/installed-elf-q-periapt-native-device.json",
+      "sha256": "58fa8dda42e351189c6662ca2a1f42a910a853d7af40e80de8f044d268d330e2"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/installed-elf-q-periapt-native-device.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6848,
+      "path": "release/0.2.1/evidence/services/producer/commands/installed-elf-q-periapt-native-device.stdout",
+      "sha256": "a2a638533575975a29da53962f1662143b470cd1da898db23b51158f5e799102"
+    },
+    {
+      "bytes": 369,
+      "path": "release/0.2.1/evidence/services/producer/commands/installed-elf-q-periapt-policy-publisher.json",
+      "sha256": "2c7cb5629685dd9da822199c441b46f99698e25bd697282a879684d7af7b5441"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/installed-elf-q-periapt-policy-publisher.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6447,
+      "path": "release/0.2.1/evidence/services/producer/commands/installed-elf-q-periapt-policy-publisher.stdout",
+      "sha256": "9ba7165e327ee49117c2314266a59e98ca7a82bf066e19554004e1c5ecb3690c"
+    },
+    {
+      "bytes": 369,
+      "path": "release/0.2.1/evidence/services/producer/commands/installed-elf-q-periapt-prekey-directory.json",
+      "sha256": "ceb60dd5061dcb6b42f32c4c1eb86358e03d30086a16b920010a661eed43066d"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/installed-elf-q-periapt-prekey-directory.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6429,
+      "path": "release/0.2.1/evidence/services/producer/commands/installed-elf-q-periapt-prekey-directory.stdout",
+      "sha256": "8dce645a85e82a0cbf1b619fa24a271473b5ae98db027bae1b05392c22c8e8a4"
+    },
+    {
+      "bytes": 373,
+      "path": "release/0.2.1/evidence/services/producer/commands/installed-elf-q-periapt-sdk-policy-authority.json",
+      "sha256": "4065508547b89ae86b37b021434b5df2c3c29acb4ee6a683b092cd9087d3992c"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/installed-elf-q-periapt-sdk-policy-authority.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6374,
+      "path": "release/0.2.1/evidence/services/producer/commands/installed-elf-q-periapt-sdk-policy-authority.stdout",
+      "sha256": "a83fee33e60f3322f9970de95a80025e5434b5442e66913a9dbe2d0267a41149"
+    },
+    {
+      "bytes": 462,
+      "path": "release/0.2.1/evidence/services/producer/commands/metadata.json",
+      "sha256": "f3f0e44ca2eaa46b667f16aed265fff639c80a86f99487b8541a1bd01e04ea94"
+    },
+    {
+      "bytes": 7033,
+      "path": "release/0.2.1/evidence/services/producer/commands/metadata.stderr",
+      "sha256": "abe9547315c87ef408da52f53cc937f3673a101e6358d468643ac0a0444aaecd"
+    },
+    {
+      "bytes": 1172646,
+      "path": "release/0.2.1/evidence/services/producer/commands/metadata.stdout",
+      "sha256": "cba475a51b893f8208803d041d0f1f91621806ac8ef540c834b87f03fc7e38ca"
+    },
+    {
+      "bytes": 449,
+      "path": "release/0.2.1/evidence/services/producer/commands/publisher-after-refusal.json",
+      "sha256": "12f43681585aadec2273650fd161509026c2271a5e65ee0e6dd50c1f6edad4e3"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/publisher-after-refusal.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5549,
+      "path": "release/0.2.1/evidence/services/producer/commands/publisher-after-refusal.stdout",
+      "sha256": "35419a09644d68d9bc66de77d3a9c420e3e4bc32d0f959eb7e2375efb6ccd516"
+    },
+    {
+      "bytes": 770,
+      "path": "release/0.2.1/evidence/services/producer/commands/publisher-init.json",
+      "sha256": "8930543f8380642dc6e25690ce7118afffd977b532002e2a050e8dc495ea05e0"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/publisher-init.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 447,
+      "path": "release/0.2.1/evidence/services/producer/commands/publisher-reopen.json",
+      "sha256": "c03cea64fd677ff619c643e9acdf6515c358462eb9958bc394a92e8a499956c0"
+    },
+    {
+      "bytes": 5549,
+      "path": "release/0.2.1/evidence/services/producer/commands/publisher-init.stdout",
+      "sha256": "35419a09644d68d9bc66de77d3a9c420e3e4bc32d0f959eb7e2375efb6ccd516"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/publisher-reopen.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5549,
+      "path": "release/0.2.1/evidence/services/producer/commands/publisher-reopen.stdout",
+      "sha256": "35419a09644d68d9bc66de77d3a9c420e3e4bc32d0f959eb7e2375efb6ccd516"
+    },
+    {
+      "bytes": 502,
+      "path": "release/0.2.1/evidence/services/producer/commands/publisher-wrong-identity.json",
+      "sha256": "15589ab57db9a53e0d663dc15399df5a6176549c3224b2702d685618dcc589eb"
+    },
+    {
+      "bytes": 75,
+      "path": "release/0.2.1/evidence/services/producer/commands/publisher-wrong-identity.stderr",
+      "sha256": "e0834fa402309baf189ec78e1899ed3eba22c4e5cd88b0badcedb79d82d1d2f0"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/publisher-wrong-identity.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 238,
+      "path": "release/0.2.1/evidence/services/producer/commands/rustc.json",
+      "sha256": "807476d25b00f709e8de11cb5a91f3edd01309c38825ceb05164ae359d1f703c"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/rustc.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 196,
+      "path": "release/0.2.1/evidence/services/producer/commands/rustc.stdout",
+      "sha256": "778fbc643a806f0dd123c056e66201d7e8a56a61928ec0a33171be8d6c2d5a37"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/sdk-after-refusal.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 447,
+      "path": "release/0.2.1/evidence/services/producer/commands/sdk-after-refusal.json",
+      "sha256": "816f3b269f3f113ba921c929ce9b7cc81c275ddabb5e376f6cd340c6cb592650"
+    },
+    {
+      "bytes": 2729,
+      "path": "release/0.2.1/evidence/services/producer/commands/sdk-after-refusal.stdout",
+      "sha256": "2a5f5ef11544a3e8ad1090059529a55f9ed5545f67d19b7c419696e427077556"
+    },
+    {
+      "bytes": 442,
+      "path": "release/0.2.1/evidence/services/producer/commands/sdk-init.json",
+      "sha256": "40c70a992ae88d7f61b04a58166851101ae31aea2e7c5ce9616a314676b1eda0"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/sdk-init.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2729,
+      "path": "release/0.2.1/evidence/services/producer/commands/sdk-init.stdout",
+      "sha256": "2a5f5ef11544a3e8ad1090059529a55f9ed5545f67d19b7c419696e427077556"
+    },
+    {
+      "bytes": 635,
+      "path": "release/0.2.1/evidence/services/producer/commands/sdk-issue.json",
+      "sha256": "999ed6a51117aba2be9b0a51159d5febd979116cb0bfb8afa921d42bce406793"
+    },
+    {
+      "bytes": 7429,
+      "path": "release/0.2.1/evidence/services/producer/commands/sdk-issue.stdout",
+      "sha256": "e0bb96353c349ed12656dd069183e7075f0ad8159c9df619565b255a0ffa2b76"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/sdk-issue.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 445,
+      "path": "release/0.2.1/evidence/services/producer/commands/sdk-reopen.json",
+      "sha256": "ec650e9d67544b069930c29198d18f676bcd245f7b4d951f9f7132a156906a87"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/sdk-reopen.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 567,
+      "path": "release/0.2.1/evidence/services/producer/commands/sdk-result.json",
+      "sha256": "aa611e727795ef3f96be6b8f7b099ce86177092fa5f3bab371f384c671adb264"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/sdk-result.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2729,
+      "path": "release/0.2.1/evidence/services/producer/commands/sdk-reopen.stdout",
+      "sha256": "2a5f5ef11544a3e8ad1090059529a55f9ed5545f67d19b7c419696e427077556"
+    },
+    {
+      "bytes": 7429,
+      "path": "release/0.2.1/evidence/services/producer/commands/sdk-result.stdout",
+      "sha256": "e0bb96353c349ed12656dd069183e7075f0ad8159c9df619565b255a0ffa2b76"
+    },
+    {
+      "bytes": 504,
+      "path": "release/0.2.1/evidence/services/producer/commands/sdk-wrong-identity.json",
+      "sha256": "4b096d3afa035cd7ac72cf4951fb6678a76e62e9a1521b0c30ce6cce8210ab7a"
+    },
+    {
+      "bytes": 79,
+      "path": "release/0.2.1/evidence/services/producer/commands/sdk-wrong-identity.stderr",
+      "sha256": "7a9e52506fb1edab954006d082c1ddcc14d859ffc2f375e52be4bc14656e00fe"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/sdk-wrong-identity.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 443,
+      "path": "release/0.2.1/evidence/services/producer/commands/witness-after-refusal.json",
+      "sha256": "be9355e83d41f5ef412474711b5d3b516da9e3008d60e2190ffdc39d07d3ef6c"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/witness-after-refusal.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2735,
+      "path": "release/0.2.1/evidence/services/producer/commands/witness-after-refusal.stdout",
+      "sha256": "e99d453dadb323ba97200dee4c4876c4bc53805a2279276e5c477badc2d7183d"
+    },
+    {
+      "bytes": 444,
+      "path": "release/0.2.1/evidence/services/producer/commands/witness-init.json",
+      "sha256": "603c9b09e7bfbbc80732a9d34afd9e7ec4dfe47e3bdf262407f2dc08533aa865"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/witness-init.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2735,
+      "path": "release/0.2.1/evidence/services/producer/commands/witness-init.stdout",
+      "sha256": "e99d453dadb323ba97200dee4c4876c4bc53805a2279276e5c477badc2d7183d"
+    },
+    {
+      "bytes": 447,
+      "path": "release/0.2.1/evidence/services/producer/commands/witness-reopen.json",
+      "sha256": "a29607d312a8712081838b98611588b1c37f4a6af83a29386073829bffd7680c"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/witness-reopen.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2735,
+      "path": "release/0.2.1/evidence/services/producer/commands/witness-reopen.stdout",
+      "sha256": "e99d453dadb323ba97200dee4c4876c4bc53805a2279276e5c477badc2d7183d"
+    },
+    {
+      "bytes": 480,
+      "path": "release/0.2.1/evidence/services/producer/commands/witness-wrong-identity.json",
+      "sha256": "bb035c15024859d3fe251003c9ab513b890e32cb0cf2e2a354517922f26b7184"
+    },
+    {
+      "bytes": 49,
+      "path": "release/0.2.1/evidence/services/producer/commands/witness-wrong-identity.stderr",
+      "sha256": "dc792217046bdda6315c5b3a2778a00054540c77be2910b132a95436a1caa66d"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/services/producer/commands/witness-wrong-identity.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 775,
+      "path": "release/0.2.1/evidence/services/readback/READBACK.json",
+      "sha256": "bb1e763608b1d59eb67949feb9692e71933524843894060eaaeb3efc1472e8fe"
+    },
+    {
+      "bytes": 5746,
+      "path": "release/0.2.1/evidence/services/readback/operator.py",
+      "sha256": "11814c1edee6b5bd91ee4179fb15a759617246f787b44ec52ea3c68ac31ac3b2"
+    }
+  ],
+  "scope": "The original completed Linux producer and installed processes, plus fresh archive/source/license/ELF readback. The private Cargo source row is bound to its actual executable distribution, not advertised as a registry archive. Original report paths are preserved; only the outer distribution projection uses release inventory paths.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

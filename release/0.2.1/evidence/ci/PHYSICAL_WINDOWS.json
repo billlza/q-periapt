@@ -1,0 +1,107 @@
+{
+  "ntfs": {
+    "cases": {
+      "explicit_private_creation_and_no_replace_preserve_bytes": {
+        "name": "filesystem::windows::tests::explicit_private_creation_and_no_replace_preserve_bytes",
+        "standard_exit": 0,
+        "standard_seconds": 0.0322,
+        "stderr_sha256": "6ea178d20508eef82ccd4860b101da6ec5ff039ef4b60da6d0b1e9d8ee1bf950",
+        "stdout_sha256": "65e8883f0c903f847638f5523dd45c9a6d9c02461cc1a9dbf52035e93c7df3d1"
+      },
+      "published_database_retains_original_lock_and_committed_state": {
+        "name": "filesystem::windows::tests::published_database_retains_original_lock_and_committed_state",
+        "standard_exit": 0,
+        "standard_seconds": 0.0618,
+        "stderr_sha256": "577c762579ab025a67b6aa375ef686196bab0d488ff46a24affdce532644f752",
+        "stdout_sha256": "b7661646aba824ae2f71d2701b98c47ed1078dc351a24d7ecaf660c0eb8cad08"
+      },
+      "retained_file_identity_requires_local_private_single_link_file": {
+        "name": "filesystem::windows::tests::retained_file_identity_requires_local_private_single_link_file",
+        "standard_exit": 0,
+        "standard_seconds": 0.0913,
+        "stderr_sha256": "990574c7703dbacd37a13b9f7b025d6ccda948e66463a565e6fd15afff9a06be",
+        "stdout_sha256": "936ddd0725240e4193cecea4b636930b4a67c401ee00abe6e86dfa2036c5eaf1"
+      },
+      "signed_policy_replacement_is_durable_and_aliases_remain_owner_bound": {
+        "name": "filesystem::windows::tests::signed_policy_replacement_is_durable_and_aliases_remain_owner_bound",
+        "standard_exit": 0,
+        "standard_seconds": 0.1069,
+        "stderr_sha256": "577c762579ab025a67b6aa375ef686196bab0d488ff46a24affdce532644f752",
+        "stdout_sha256": "d86290741a1917b95d20a81b619aa19777ec8ef97faa87d27acc3fdde1a58508"
+      },
+      "windows_complete_tree_never_replaces_an_existing_name": {
+        "name": "filesystem::directory_publication::windows_tests::windows_complete_tree_never_replaces_an_existing_name",
+        "standard_exit": 101,
+        "standard_seconds": 0.0901,
+        "stderr_sha256": "42324751cd28f0ce6bece7ab3bf505b1ffc459587dd82cc85551f0105848af43",
+        "stdout_sha256": "cdf192abefeb4af183ae83241d08cfc25dd046a8f231065385eb19fc0e784c59"
+      },
+      "windows_concurrent_directory_publishers_choose_one_complete_tree": {
+        "name": "filesystem::directory_publication::windows_tests::windows_concurrent_directory_publishers_choose_one_complete_tree",
+        "standard_exit": 0,
+        "standard_seconds": 0.0563,
+        "stderr_sha256": "b73b1dc06fe20d55b45e6405a6a08bb8be636a84b0dc28ffe0cfd7587622ee35",
+        "stdout_sha256": "2620c8346efd4b175089c504147390f07a875867126e36eb0a8930917b374ae9"
+      },
+      "windows_directory_boundaries_preserve_error_and_prepared_tree": {
+        "name": "filesystem::directory_publication::windows_tests::windows_directory_boundaries_preserve_error_and_prepared_tree",
+        "standard_exit": 0,
+        "standard_seconds": 0.1901,
+        "stderr_sha256": "8212aa2079f17f4d4ceb82603281ec9be5795f730d0d133cb1322cf71234bf71",
+        "stdout_sha256": "e0012398c55e79e9c36f459cd79bb6426766189976e62e05fbf17feebadc1baf"
+      },
+      "windows_directory_keeps_live_database_lease_and_refuses_rename": {
+        "name": "filesystem::directory_publication::windows_tests::windows_directory_keeps_live_database_lease_and_refuses_rename",
+        "standard_exit": 0,
+        "standard_seconds": 0.0967,
+        "stderr_sha256": "25e589bd2462fddbec9374e3cba5208835ea9f958943cdfde9b20bdf4db43d7d",
+        "stdout_sha256": "99978fb1c78d8e46ea0e717f42d76cc65d8851d9e7a1a14b9dd71fb72ae0e939"
+      },
+      "windows_directory_process_cuts_preserve_publication_state": {
+        "name": "filesystem::directory_publication::windows_tests::process::windows_directory_process_cuts_preserve_publication_state",
+        "standard_exit": 0,
+        "standard_seconds": 0.2625,
+        "stderr_sha256": "eaf03d724db5e6fb0c8f6851bb576d0a66d7855191e4126474e126fbfc73ca18",
+        "stdout_sha256": "cbd046b52e1b20f7a521678513984075056046e0909e3c29f502126e21127aab"
+      }
+    },
+    "deadline_seconds_per_case": 30,
+    "elevated_passed": {
+      "case": "windows_complete_tree_never_replaces_an_existing_name",
+      "exit": 0,
+      "seconds": 0.1575
+    },
+    "filesystem": "NTFS",
+    "native_test_sha256": "2fa0bd682e841dc3c6c17686fb59ef7ff838024a909c37455f1454e407eede52",
+    "process_cuts": [
+      "Initialized",
+      "BeforeRename",
+      "Published",
+      "ParentSynced"
+    ],
+    "standard_passed": 8
+  },
+  "raw_assessments_sha256": {
+    "filesystem": "96a63ffe09600f1f5f71450b18ff59b4d1a95df952b26142e709a6fda424fb66",
+    "native": "aae7ce318d15580dfa2b25ccfb98fb9974c68f93495a2a72397990eae2f6ccd4"
+  },
+  "sdk": {
+    "abi": 2,
+    "dll_sha256": "21d7e71f7ea2177dcca2f848703268f09b59b88fdba92d68f8d489cf117fce2c",
+    "forbidden_exports_absent": 8,
+    "msvc_available": true,
+    "native_clients": [
+      "sdk_smoke",
+      "sdk_smoke-msvc",
+      "smoke",
+      "smoke-msvc"
+    ],
+    "original_sdk_sha256": "b97a2f8fe598602f0fb352b94cd81679e1a1074e4c45b1d8e72e040b0fa79acb",
+    "required_exports": 51,
+    "verified_package_members": 161
+  },
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "completed": true,
+  "credential_read": false,
+  "kind": "qperiapt.exact_registry_uploader_installation",
+  "materialization_record": {
+    "candidate_sha256": "cbe28aa3ca9fa746934bbd35ba05576f2c4768abd282c9816dd94a741def7ca9",
+    "cargo": "1.98.1",
+    "python_sha256": "26b5194d2beb09e648b4676ddc18a1384f182a7ed84f3db73106096aba6febf4",
+    "registry_mutation_performed": false,
+    "report_sha256": "906b939f9e1f8a7d13c0696d7d97451bc6a6aa0d531474cfba0de15e9e1d5d8b",
+    "resolved_template_sha256": "ad224d649156b2543c7bfc6a1f1ccacc2f36e10a97b5e1408e4dec6d92caf13b",
+    "source": {
+      "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+      "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+    },
+    "template_sha256": "714039c4f7fd845fef3ff710b5ec5028958e10378eb55a02e338e91f4e769a36"
+  },
+  "package_report_sha256": "906b939f9e1f8a7d13c0696d7d97451bc6a6aa0d531474cfba0de15e9e1d5d8b",
+  "registry_mutation_performed": false,
+  "schema_version": 1,
+  "source_commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+  "uploader": {
+    "bytes": 55321,
+    "mode": "0700",
+    "path": "/Users/bhmq03@durham.ac.uk/.q-periapt/publication-state/crates.io-v0.2.1/qperiapt-crates-io-uploader",
+    "sha256": "cbe28aa3ca9fa746934bbd35ba05576f2c4768abd282c9816dd94a741def7ca9",
+    "single_link": true
+  }
+}

@@ -1,0 +1,284 @@
+{
+  "archive_members": 37176,
+  "artifact": {
+    "created_at": "2026-12-04T01:16:04Z",
+    "digest": "sha256:74890faa21d1faa7951fe777e876c1ddc924f3b4e6c84e8342f7108f4370b34c",
+    "expired": false,
+    "id": 15791723217,
+    "name": "continuity-installed-swift-debug",
+    "size_in_bytes": 152124775,
+    "workflow_run": {
+      "head_branch": "release/sdk-0.2.1",
+      "head_repository_id": 1279236693,
+      "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+      "id": 47141170181,
+      "repository_id": 1279236693
+    }
+  },
+  "checks": {
+    "apple_package_files": 914,
+    "consumer_files": 311,
+    "license_packages": 116,
+    "minimum_root_package_sha256": "70d3743f6d20c8700ff9e54feb895af70fe0f7106b9c605c0c93c661b1c127d7",
+    "native_exports": 158,
+    "native_library_sha256": "ea5ece9b8f623ceac22345d006ad31c5e3519698b7a0cc8bb57ff572fa74a340"
+  },
+  "completed": true,
+  "consumer": "swift",
+  "engine_archive_sha256": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb",
+  "expanded_bytes": 219685515,
+  "fresh_inspection_commands": [
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "lipo",
+        "-archs",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-swift-debug/fresh-consumer/native/lib/libq_periapt_continuity_c_consumer.dylib"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c1669e1d8edca98769c37d494b76442a1d6e5ffffd7b4da1fb63aef8ebaf6f01"
+    },
+    {
+      "argv": [
+        "/Users/bhmq03@durham.ac.uk/Desktop/Q-periapt/target/release020-finalization/rustup/toolchains/1.98.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/llvm-nm",
+        "--defined-only",
+        "--extern-only",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-swift-debug/fresh-consumer/native/lib/libq_periapt_continuity_c_consumer.dylib"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "33ddedc5564c00d3db098165f45ad402261753ffb89886ab78cb2c2d064ba4ca"
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "lipo",
+        "-archs",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-swift-debug/fresh-apple/QPeriaptContinuity/CQPCOwner.xcframework/ios-arm64/libq_periapt_continuity_c_consumer.a"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c1669e1d8edca98769c37d494b76442a1d6e5ffffd7b4da1fb63aef8ebaf6f01"
+    },
+    {
+      "argv": [
+        "/Users/bhmq03@durham.ac.uk/Desktop/Q-periapt/target/release020-finalization/rustup/toolchains/1.98.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/llvm-nm",
+        "--defined-only",
+        "--extern-only",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-swift-debug/fresh-apple/QPeriaptContinuity/CQPCOwner.xcframework/ios-arm64/libq_periapt_continuity_c_consumer.a"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "2b5fb0851684cf4acc873c96a709d5e396cc0433e06692be5b7b1eec239dd4ba"
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "nm",
+        "--no-llvm-bc",
+        "-gU",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-swift-debug/fresh-apple/QPeriaptContinuity/CQPCOwner.xcframework/ios-arm64/libq_periapt_continuity_c_consumer.a"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "2b5fb0851684cf4acc873c96a709d5e396cc0433e06692be5b7b1eec239dd4ba"
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "lipo",
+        "-archs",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-swift-debug/fresh-apple/QPeriaptContinuity/CQPCOwner.xcframework/ios-arm64_x86_64-simulator/libq_periapt_continuity_c_consumer.a"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "9cb483fd3739db2602d4c5bf672f4af954dc6dad82b36e8642b034af58f11c11"
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "lipo",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-swift-debug/fresh-apple/QPeriaptContinuity/CQPCOwner.xcframework/ios-arm64_x86_64-simulator/libq_periapt_continuity_c_consumer.a",
+        "-thin",
+        "arm64",
+        "-output",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-swift-debug/aarch64-apple-ios-sim.a"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/bhmq03@durham.ac.uk/Desktop/Q-periapt/target/release020-finalization/rustup/toolchains/1.98.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/llvm-nm",
+        "--defined-only",
+        "--extern-only",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-swift-debug/aarch64-apple-ios-sim.a"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a6735d525199dcce06637614690b302bdcf3dadc36e6d012eca30d133b57e89a"
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "nm",
+        "--no-llvm-bc",
+        "-gU",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-swift-debug/aarch64-apple-ios-sim.a"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "a6735d525199dcce06637614690b302bdcf3dadc36e6d012eca30d133b57e89a"
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "lipo",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-swift-debug/fresh-apple/QPeriaptContinuity/CQPCOwner.xcframework/ios-arm64_x86_64-simulator/libq_periapt_continuity_c_consumer.a",
+        "-thin",
+        "x86_64",
+        "-output",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-swift-debug/x86_64-apple-ios.a"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/bhmq03@durham.ac.uk/Desktop/Q-periapt/target/release020-finalization/rustup/toolchains/1.98.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/llvm-nm",
+        "--defined-only",
+        "--extern-only",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-swift-debug/x86_64-apple-ios.a"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "3f145d80c27323db29ccf72ad09e6e3b0149ed03d8a7d379a817b5eea29b1330"
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "nm",
+        "--no-llvm-bc",
+        "-gU",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-swift-debug/x86_64-apple-ios.a"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "3f145d80c27323db29ccf72ad09e6e3b0149ed03d8a7d379a817b5eea29b1330"
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "lipo",
+        "-archs",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-swift-debug/fresh-apple/QPeriaptContinuity/CQPCOwner.xcframework/macos-arm64/libq_periapt_continuity_c_consumer.a"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c1669e1d8edca98769c37d494b76442a1d6e5ffffd7b4da1fb63aef8ebaf6f01"
+    },
+    {
+      "argv": [
+        "/Users/bhmq03@durham.ac.uk/Desktop/Q-periapt/target/release020-finalization/rustup/toolchains/1.98.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/llvm-nm",
+        "--defined-only",
+        "--extern-only",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-swift-debug/fresh-apple/QPeriaptContinuity/CQPCOwner.xcframework/macos-arm64/libq_periapt_continuity_c_consumer.a"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "77f39f5ca11b94fbe25d545433748b81cfcd12501370a4890f75aa1581fe502d"
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "nm",
+        "--no-llvm-bc",
+        "-gU",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-swift-debug/fresh-apple/QPeriaptContinuity/CQPCOwner.xcframework/macos-arm64/libq_periapt_continuity_c_consumer.a"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "77f39f5ca11b94fbe25d545433748b81cfcd12501370a4890f75aa1581fe502d"
+    }
+  ],
+  "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+  "original_records": [
+    {
+      "bytes": 195551,
+      "path": "CONTINUITY_APPLE_PACKAGE.json",
+      "sha256": "3ad6551bf53b82050d7d68c82b90362327d9b289618467f9ae517aff061bacd0"
+    },
+    {
+      "bytes": 9158681,
+      "path": "CONTINUITY_PACKAGE.json",
+      "sha256": "42e7d8ba1a3c6a1dfa7fec246fbcd71e0a1532e58f7bf0e980d819ec83abca78"
+    },
+    {
+      "bytes": 3872097,
+      "path": "C_CONSUMER.json",
+      "sha256": "9c307c08eb45ca695da459d23e1e6fbdf2200e23dd7071dc5a8d09943ea5f124"
+    },
+    {
+      "bytes": 4528917,
+      "path": "SWIFT_CONSUMER.json",
+      "sha256": "55d381af8d068730263373af3d15bc3892f251b7eb7c0fcb712926f9f11e9900"
+    },
+    {
+      "bytes": 652718,
+      "path": "SWIFT_ROOT_MINIMUM.json",
+      "sha256": "a2023b0d45db302019de1d8b77b621bc9185a000ea863b44ed6f15b4d6472ead"
+    },
+    {
+      "bytes": 43474,
+      "path": "c-consumer-Cargo.lock",
+      "sha256": "a8e7489322ec2592e0e2d4a4e4d88f594db8a91ab3cf05aa022e93663463682f"
+    },
+    {
+      "bytes": 43433,
+      "path": "consumer-Cargo.lock",
+      "sha256": "abe81168c181fc8011ed2d2a3b12ccb3d1a1857606a36c98eeabcebaad22f143"
+    },
+    {
+      "bytes": 110,
+      "path": "location.json",
+      "sha256": "18536b32eb984167fd6bbf8712ac77aa0d92dae5da5b273a0698d229a5619f6a"
+    },
+    {
+      "bytes": 217229,
+      "path": "sources-after.json",
+      "sha256": "655906a8cb0d89dfd15f575205b59eca6b9bc26bd84059aad49e216a47944f88"
+    },
+    {
+      "bytes": 217229,
+      "path": "sources-before.json",
+      "sha256": "655906a8cb0d89dfd15f575205b59eca6b9bc26bd84059aad49e216a47944f88"
+    }
+  ],
+  "original_report_sha256": "42e7d8ba1a3c6a1dfa7fec246fbcd71e0a1532e58f7bf0e980d819ec83abca78",
+  "packages": [
+    {
+      "bytes": 19350529,
+      "file": "q-periapt-continuity-swift-0.2.1-debug.zip",
+      "sha256": "08a13388c042634b9f736b41d2450b33ff33d0afe36e6a5e570dd2c7f066012a"
+    },
+    {
+      "bytes": 20389355,
+      "file": "QPeriaptContinuity-Apple-0.2.1-r1.zip",
+      "sha256": "1c48a8df05bb3fe8c4a933a46689da2c7b3df0cbf7c18f6298041c5d9dd70a8d"
+    }
+  ],
+  "producer_run": 47141170181,
+  "profile": "debug",
+  "profile_union_completed": false,
+  "runtime_reexecuted": false,
+  "schema_version": 1,
+  "scope": "Fresh original-container digest/CRC and bounded member checks, unchanged source/report/engine bindings and actual package/license/interface readback for one explicitly selected hosted profile. Original reports remain completed=false partition receipts. Static Mach-O/Java inspection where applicable does not re-execute the original runtime. Complete six-profile union is a separate qualification; no physical-device or independent-engine execution is inferred.",
+  "sdk_report_sha256": "906b939f9e1f8a7d13c0696d7d97451bc6a6aa0d531474cfba0de15e9e1d5d8b",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

@@ -1,0 +1,316 @@
+{
+  "boundary": "Q-Periapt 0.2.1 ABI 2 Rust package publication. The selected clean source, package report and exact archives remain bound throughout the transaction. Published crates form a dependency-safe prefix and require matching non-yanked checksums from both the official API and sparse index. Upload success or an unknown outcome alone is not a published observation.",
+  "crates": [
+    {
+      "crate_file": "q-periapt-mlkem-native-sys-0.2.1.crate",
+      "crate_sha256": "b6453326a46de9f070b7b806545a768907230465b9482708b509040d76cd949d",
+      "crate_size": 238492,
+      "crates_io_api": {
+        "checksum": "b6453326a46de9f070b7b806545a768907230465b9482708b509040d76cd949d",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "dependencies": [],
+      "name": "q-periapt-mlkem-native-sys",
+      "sparse_index": {
+        "checksum": "b6453326a46de9f070b7b806545a768907230465b9482708b509040d76cd949d",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "state": "published_verified",
+      "verified_at": "2026-12-05T00:54:26Z",
+      "version": "0.2.1"
+    },
+    {
+      "crate_file": "q-periapt-core-0.2.1.crate",
+      "crate_sha256": "7c80b899906494f8759b1cec6d82c53e4b1745b0ce1464a99ec5354a7daffefa",
+      "crate_size": 19872,
+      "crates_io_api": {
+        "checksum": "7c80b899906494f8759b1cec6d82c53e4b1745b0ce1464a99ec5354a7daffefa",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "dependencies": [],
+      "name": "q-periapt-core",
+      "sparse_index": {
+        "checksum": "7c80b899906494f8759b1cec6d82c53e4b1745b0ce1464a99ec5354a7daffefa",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "state": "published_verified",
+      "verified_at": "2026-12-05T00:54:38Z",
+      "version": "0.2.1"
+    },
+    {
+      "crate_file": "q-periapt-kem-0.2.1.crate",
+      "crate_sha256": "2e34653b2828e2a5a6382fa655032b6623701b1c7d9032305310be1b2829701e",
+      "crate_size": 13010,
+      "crates_io_api": {
+        "checksum": "2e34653b2828e2a5a6382fa655032b6623701b1c7d9032305310be1b2829701e",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "dependencies": [
+        "q-periapt-core"
+      ],
+      "name": "q-periapt-kem",
+      "sparse_index": {
+        "checksum": "2e34653b2828e2a5a6382fa655032b6623701b1c7d9032305310be1b2829701e",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "state": "published_verified",
+      "verified_at": "2026-12-05T00:54:48Z",
+      "version": "0.2.1"
+    },
+    {
+      "crate_file": "q-periapt-sig-0.2.1.crate",
+      "crate_sha256": "9a8b831a52587b84c5c306a5da20b24780074d731ec91f3ac5d8ac6c0fea6763",
+      "crate_size": 7910,
+      "crates_io_api": {
+        "checksum": "9a8b831a52587b84c5c306a5da20b24780074d731ec91f3ac5d8ac6c0fea6763",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "dependencies": [
+        "q-periapt-core"
+      ],
+      "name": "q-periapt-sig",
+      "sparse_index": {
+        "checksum": "9a8b831a52587b84c5c306a5da20b24780074d731ec91f3ac5d8ac6c0fea6763",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "state": "published_verified",
+      "verified_at": "2026-12-05T00:54:57Z",
+      "version": "0.2.1"
+    },
+    {
+      "crate_file": "q-periapt-backends-0.2.1.crate",
+      "crate_sha256": "a068798e924615617c97621857fcdfe1f59fca2f12310cac489040f72fa5840e",
+      "crate_size": 4946122,
+      "crates_io_api": {
+        "checksum": "a068798e924615617c97621857fcdfe1f59fca2f12310cac489040f72fa5840e",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "dependencies": [
+        "q-periapt-mlkem-native-sys",
+        "q-periapt-core",
+        "q-periapt-sig"
+      ],
+      "name": "q-periapt-backends",
+      "sparse_index": {
+        "checksum": "a068798e924615617c97621857fcdfe1f59fca2f12310cac489040f72fa5840e",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "state": "published_verified",
+      "verified_at": "2026-12-05T00:55:08Z",
+      "version": "0.2.1"
+    },
+    {
+      "crate_file": "q-periapt-policy-0.2.1.crate",
+      "crate_sha256": "16c729b10ba4ec375b2fde36503da9cef9abc59e05cc7f8aa88ecac5a2ec19f2",
+      "crate_size": 22900,
+      "crates_io_api": {
+        "checksum": "16c729b10ba4ec375b2fde36503da9cef9abc59e05cc7f8aa88ecac5a2ec19f2",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "dependencies": [
+        "q-periapt-core",
+        "q-periapt-sig"
+      ],
+      "name": "q-periapt-policy",
+      "sparse_index": {
+        "checksum": "16c729b10ba4ec375b2fde36503da9cef9abc59e05cc7f8aa88ecac5a2ec19f2",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "state": "published_verified",
+      "verified_at": "2026-12-05T00:55:18Z",
+      "version": "0.2.1"
+    },
+    {
+      "crate_file": "q-periapt-sdk-0.2.1.crate",
+      "crate_sha256": "ce121fb4292382db8dec90716ddd859314d18830f356193c21471d82f046696d",
+      "crate_size": 34916,
+      "crates_io_api": {
+        "checksum": "ce121fb4292382db8dec90716ddd859314d18830f356193c21471d82f046696d",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "dependencies": [
+        "q-periapt-core",
+        "q-periapt-kem",
+        "q-periapt-backends",
+        "q-periapt-policy"
+      ],
+      "name": "q-periapt-sdk",
+      "sparse_index": {
+        "checksum": "ce121fb4292382db8dec90716ddd859314d18830f356193c21471d82f046696d",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "state": "published_verified",
+      "verified_at": "2026-12-05T00:55:27Z",
+      "version": "0.2.1"
+    },
+    {
+      "crate_file": "q-periapt-host-store-0.2.1.crate",
+      "crate_sha256": "eca8a628299b8d3fed2267c515360b967ec72414406902d1bcc21f43020a76a5",
+      "crate_size": 110690,
+      "crates_io_api": {
+        "checksum": "eca8a628299b8d3fed2267c515360b967ec72414406902d1bcc21f43020a76a5",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "dependencies": [
+        "q-periapt-core",
+        "q-periapt-sig",
+        "q-periapt-backends",
+        "q-periapt-policy",
+        "q-periapt-sdk"
+      ],
+      "name": "q-periapt-host-store",
+      "sparse_index": {
+        "checksum": "eca8a628299b8d3fed2267c515360b967ec72414406902d1bcc21f43020a76a5",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "state": "published_verified",
+      "verified_at": "2026-12-05T00:55:36Z",
+      "version": "0.2.1"
+    },
+    {
+      "crate_file": "q-periapt-rustls-0.2.1.crate",
+      "crate_sha256": "63f69e17eb533388583d5a56d942edbc1b4e600eaea0bdbd9183fea857ef8e5b",
+      "crate_size": 52942,
+      "crates_io_api": {
+        "checksum": "63f69e17eb533388583d5a56d942edbc1b4e600eaea0bdbd9183fea857ef8e5b",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "dependencies": [
+        "q-periapt-core",
+        "q-periapt-kem",
+        "q-periapt-backends",
+        "q-periapt-policy",
+        "q-periapt-sdk"
+      ],
+      "name": "q-periapt-rustls",
+      "sparse_index": {
+        "checksum": "63f69e17eb533388583d5a56d942edbc1b4e600eaea0bdbd9183fea857ef8e5b",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "state": "published_verified",
+      "verified_at": "2026-12-05T00:55:46Z",
+      "version": "0.2.1"
+    },
+    {
+      "crate_file": "q-periapt-ffi-0.2.1.crate",
+      "crate_sha256": "0ceb11592dfa6023f0c2041fa09eaacc07d090fc74484c9a51735d06ed436dbb",
+      "crate_size": 99386,
+      "crates_io_api": {
+        "checksum": "0ceb11592dfa6023f0c2041fa09eaacc07d090fc74484c9a51735d06ed436dbb",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "dependencies": [
+        "q-periapt-core",
+        "q-periapt-kem",
+        "q-periapt-backends",
+        "q-periapt-policy",
+        "q-periapt-sdk",
+        "q-periapt-host-store",
+        "q-periapt-rustls"
+      ],
+      "name": "q-periapt-ffi",
+      "sparse_index": {
+        "checksum": "0ceb11592dfa6023f0c2041fa09eaacc07d090fc74484c9a51735d06ed436dbb",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "state": "published_verified",
+      "verified_at": "2026-12-05T00:55:56Z",
+      "version": "0.2.1"
+    },
+    {
+      "crate_file": "q-periapt-wasm-0.2.1.crate",
+      "crate_sha256": "ee1519fe44cb4ac31c7ca749379fb8a88f53215ab19a79643356b3e532fdbfff",
+      "crate_size": 23431,
+      "crates_io_api": {
+        "checksum": "ee1519fe44cb4ac31c7ca749379fb8a88f53215ab19a79643356b3e532fdbfff",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "dependencies": [
+        "q-periapt-core",
+        "q-periapt-kem",
+        "q-periapt-backends",
+        "q-periapt-policy"
+      ],
+      "name": "q-periapt-wasm",
+      "sparse_index": {
+        "checksum": "ee1519fe44cb4ac31c7ca749379fb8a88f53215ab19a79643356b3e532fdbfff",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "state": "published_verified",
+      "verified_at": "2026-12-05T00:56:11Z",
+      "version": "0.2.1"
+    },
+    {
+      "crate_file": "q-periapt-cli-0.2.1.crate",
+      "crate_sha256": "ff720f4eaa80e6c0503608a04d0a3b544e1fc6cf127b177c7883568b31da40fb",
+      "crate_size": 65056,
+      "crates_io_api": {
+        "checksum": "ff720f4eaa80e6c0503608a04d0a3b544e1fc6cf127b177c7883568b31da40fb",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "dependencies": [
+        "q-periapt-core",
+        "q-periapt-sig",
+        "q-periapt-backends",
+        "q-periapt-policy",
+        "q-periapt-sdk",
+        "q-periapt-host-store",
+        "q-periapt-rustls"
+      ],
+      "name": "q-periapt-cli",
+      "sparse_index": {
+        "checksum": "ff720f4eaa80e6c0503608a04d0a3b544e1fc6cf127b177c7883568b31da40fb",
+        "version": "0.2.1",
+        "yanked": false
+      },
+      "state": "published_verified",
+      "verified_at": "2026-12-05T00:56:20Z",
+      "version": "0.2.1"
+    }
+  ],
+  "identity": {
+    "abi_version": 2,
+    "product_version": "0.2.1",
+    "publication_key": "crates_io_v0_2_1",
+    "registry": "https://crates.io"
+  },
+  "kind": "qperiapt.sdk_crates_io_publication_receipt",
+  "observation": {
+    "observed_at": "2026-12-05T00:56:20Z",
+    "package_contract": {
+      "completed_at": "2026-12-03T15:48:15Z",
+      "report_sha256": "906b939f9e1f8a7d13c0696d7d97451bc6a6aa0d531474cfba0de15e9e1d5d8b",
+      "source_commit": "189463d2eb15cb536f8760231a7c60b075f5da29"
+    },
+    "source": {
+      "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+      "source_inputs_sha256": "0fb062ccc73e635bf242682fab552eb50f60fed0a7b7f78fa532d451b9863a54",
+      "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+    }
+  },
+  "schema_version": 1,
+  "status": "published_verified"
+}

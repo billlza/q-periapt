@@ -1,0 +1,88 @@
+{
+  "completed": true,
+  "kind": "qperiapt.sdk_release_qualification",
+  "records": [
+    {
+      "bytes": 71571,
+      "path": "release/0.2.1/evidence/independent/HOSTED_RUN.json",
+      "sha256": "50375ffa6835b1ffec9b80bb0910ca14d145f8e3f0363556f0c7c00ac335518a"
+    },
+    {
+      "bytes": 77977,
+      "path": "release/0.2.1/evidence/catalogs/independent-ubuntu-24.04.json",
+      "sha256": "700a20e4525b1f6a415ea4b14e5e4a99e43f6376a022e7f1b5b71bb518218be8"
+    },
+    {
+      "bytes": 28455,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-source/READBACK.json",
+      "sha256": "0cd24dd89ff81fedbd319510a268d4e98b441705b149bf4f8e83fb75ff8ca3e9"
+    },
+    {
+      "bytes": 25474,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-ubuntu-24.04-installed/READBACK.json",
+      "sha256": "a21fadd73aa1e5dbe891fbc0493c488a0c7e51ad1b602e4922a05e44b3d2fa9a"
+    },
+    {
+      "bytes": 76697,
+      "path": "release/0.2.1/evidence/catalogs/independent-macos-15.json",
+      "sha256": "5a637d6446b03e0016bf7625f4d6304401303d52733c19fb99a02d23e7380299"
+    },
+    {
+      "bytes": 28451,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/READBACK.json",
+      "sha256": "44eb166b3bef2afedb5b875f02bbb85e27653a315d6dc2123060fdd2864805bc"
+    },
+    {
+      "bytes": 25470,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/READBACK.json",
+      "sha256": "f309841fa7855c44cc54bf98d44e16d7ae019ab66c8394cfbb1fb7d8dc52f5c3"
+    },
+    {
+      "bytes": 2908,
+      "path": "release/0.2.1/evidence/catalogs/independent-original-linux.json",
+      "sha256": "9acadb1a3d8df17f4c92fc818896c98845c5ab79186b771cf0981e813de27a60"
+    },
+    {
+      "bytes": 2908,
+      "path": "release/0.2.1/evidence/catalogs/independent-original-macos.json",
+      "sha256": "63df046e317b47ac14246167b43c8ea845002508789b3053bd751a1cdb779136"
+    },
+    {
+      "bytes": 1358,
+      "path": "release/0.2.1/evidence/catalogs/independent-capture-notices.json",
+      "sha256": "facd0587dbed87cbb82078b138e5bae796505ae9f8c55bb74f468fea0cd3e54a"
+    },
+    {
+      "bytes": 2358,
+      "path": "release/0.2.1/evidence/independent/original-index/INDEPENDENT_linux_source_INDEX.json",
+      "sha256": "33f1208331a73747be2180fd25e54dc1ca2e14ab170016553bc82d1ce6f1cecd"
+    },
+    {
+      "bytes": 2379,
+      "path": "release/0.2.1/evidence/independent/original-index/INDEPENDENT_linux_installed_INDEX.json",
+      "sha256": "6026476fa1401f7a7dac6b4d4a1fbcd3c7fe5acc43301d50482cc8cce62cd150"
+    },
+    {
+      "bytes": 2354,
+      "path": "release/0.2.1/evidence/independent/original-index/INDEPENDENT_macos_source_INDEX.json",
+      "sha256": "865fe4d2d5e82d38c097265c527e8f22adea56d11a109955fe2122deedd89874"
+    },
+    {
+      "bytes": 2375,
+      "path": "release/0.2.1/evidence/independent/original-index/INDEPENDENT_macos_installed_INDEX.json",
+      "sha256": "3cc47c61a66868e87bf8cff754a94c89ba0045367db4408e137bcd63e44f6711"
+    },
+    {
+      "bytes": 4116,
+      "path": "release/0.2.1/evidence/independent/qualification-operator.py",
+      "sha256": "04f6082aee7cd50adafb4fff1243f5bbc319d7be13180a10d47a1ad43707be93"
+    }
+  ],
+  "role": "independent",
+  "schema_version": 1,
+  "scope": "All four selected run 47143200943 jobs completed successfully: Linux x86_64 and macOS arm64, each with source and isolated installed Python-wheel execution. Fresh original-archive readers validate exact source/native/wheel/module identities, registration and policy/composition records. Complete original captures are retained in bounded public ZIP slices with exact reconstruction checks and dependency notices. The native counterpart consumed the selected installed Rust SDK and Continuity archives. The directory CLI was built from the selected repository source. The qualification covers the recorded interoperability executions and their archived inputs, outputs and notices.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

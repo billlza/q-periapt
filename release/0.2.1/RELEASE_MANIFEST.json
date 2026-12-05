@@ -1,0 +1,1318 @@
+{
+  "interfaces": {
+    "continuity_c": {
+      "abi": "qpc-owner/1",
+      "contract": {
+        "bytes": 43162,
+        "path": "bindings/c/ContinuityPackageConsumer/abi/qpc-owner-v1-0.2.1.json",
+        "sha256": "2851be8188ad33e8b0679fdd2dcdedbf3a4d08f7d75649c302d42c2efb1bcdbc"
+      },
+      "exports": [
+        "qpc_authority_v1_associate",
+        "qpc_authority_v1_checkpoint",
+        "qpc_authority_v1_prepare_create",
+        "qpc_authority_v1_prepare_enrollment",
+        "qpc_authority_v1_prepare_open",
+        "qpc_authority_v1_prepare_owner",
+        "qpc_authority_v1_provision_wrapping_key",
+        "qpc_authority_v1_select_enrollment",
+        "qpc_configuration_v1_begin_enrollment",
+        "qpc_configuration_v1_prepare_create",
+        "qpc_configuration_v1_prepare_open",
+        "qpc_configuration_v1_prepare_reconcile",
+        "qpc_configuration_v1_select_continued_policy",
+        "qpc_device_v1_abandon_publication",
+        "qpc_device_v1_account_status",
+        "qpc_device_v1_admit_peer_credential_renewal",
+        "qpc_device_v1_admit_peer_roster",
+        "qpc_device_v1_next_account",
+        "qpc_device_v1_next_publication",
+        "qpc_device_v1_prepare_publication",
+        "qpc_device_v1_publication_size_bound",
+        "qpc_device_v1_publication_status",
+        "qpc_device_v1_retire_publication",
+        "qpc_device_v1_send_account_member",
+        "qpc_enrollment_v1_abandon_unprepared_policy_renewal",
+        "qpc_enrollment_v1_abandon_unprepared_roster_refresh",
+        "qpc_enrollment_v1_accept",
+        "qpc_enrollment_v1_activate",
+        "qpc_enrollment_v1_activate_policy_continuation",
+        "qpc_enrollment_v1_activate_policy_renewal",
+        "qpc_enrollment_v1_close_witnessed_credential_renewal",
+        "qpc_enrollment_v1_close_witnessed_policy_renewal",
+        "qpc_enrollment_v1_close_witnessed_roster_refresh",
+        "qpc_enrollment_v1_commit_witnessed_credential_renewal",
+        "qpc_enrollment_v1_commit_witnessed_policy_continuation",
+        "qpc_enrollment_v1_commit_witnessed_policy_renewal",
+        "qpc_enrollment_v1_commit_witnessed_roster_refresh",
+        "qpc_enrollment_v1_confirm_pending_write_recovery",
+        "qpc_enrollment_v1_copy_pending_write_request",
+        "qpc_enrollment_v1_credential_renewal_request",
+        "qpc_enrollment_v1_credential_renewal_status",
+        "qpc_enrollment_v1_pending_policy_renewal_approval",
+        "qpc_enrollment_v1_pending_write_request",
+        "qpc_enrollment_v1_policy_renewal_request",
+        "qpc_enrollment_v1_policy_renewal_status",
+        "qpc_enrollment_v1_prepare_create",
+        "qpc_enrollment_v1_prepare_resume",
+        "qpc_enrollment_v1_prepare_storage",
+        "qpc_enrollment_v1_prepare_witnessed_credential_cancellation",
+        "qpc_enrollment_v1_prepare_witnessed_credential_renewal",
+        "qpc_enrollment_v1_prepare_witnessed_policy_cancellation",
+        "qpc_enrollment_v1_prepare_witnessed_policy_continuation",
+        "qpc_enrollment_v1_prepare_witnessed_policy_renewal",
+        "qpc_enrollment_v1_prepare_witnessed_roster_refresh",
+        "qpc_enrollment_v1_provision_wrapping_key",
+        "qpc_enrollment_v1_reconcile_expired_credential_renewal",
+        "qpc_enrollment_v1_reconcile_policy_continuation",
+        "qpc_enrollment_v1_reconcile_policy_renewal",
+        "qpc_enrollment_v1_reconcile_witnessed_credential_renewal",
+        "qpc_enrollment_v1_reconcile_witnessed_policy_renewal",
+        "qpc_enrollment_v1_reconcile_witnessed_roster_refresh",
+        "qpc_enrollment_v1_recover_historical_policy_continuation",
+        "qpc_enrollment_v1_recover_witnessed_policy_renewal_preparation",
+        "qpc_enrollment_v1_recover_witnessed_roster_refresh_preparation",
+        "qpc_enrollment_v1_refresh_roster",
+        "qpc_enrollment_v1_refresh_roster_with_policy",
+        "qpc_enrollment_v1_request",
+        "qpc_enrollment_v1_resolve_policy_renewal",
+        "qpc_enrollment_v1_resolve_roster_refresh",
+        "qpc_enrollment_v1_select_continued_policy",
+        "qpc_enrollment_v1_stage_continued_credential_renewal",
+        "qpc_enrollment_v1_stage_credential_renewal",
+        "qpc_enrollment_v1_stage_policy_continuation",
+        "qpc_enrollment_v1_stage_policy_renewal",
+        "qpc_enrollment_v1_status",
+        "qpc_enrollment_v1_witnessed_credential_renewal_request",
+        "qpc_enrollment_v1_witnessed_policy_renewal_progress",
+        "qpc_enrollment_v1_witnessed_policy_renewal_request",
+        "qpc_enrollment_v1_witnessed_roster_refresh_progress",
+        "qpc_owner_v1_cancel",
+        "qpc_owner_v1_close",
+        "qpc_owner_v1_establish",
+        "qpc_owner_v1_finish_open",
+        "qpc_owner_v1_listen",
+        "qpc_owner_v1_message_status",
+        "qpc_owner_v1_next_message",
+        "qpc_owner_v1_open",
+        "qpc_owner_v1_open_witness",
+        "qpc_owner_v1_open_witness_tls",
+        "qpc_owner_v1_prepare_open",
+        "qpc_owner_v1_prepare_reopen",
+        "qpc_owner_v1_rekey",
+        "qpc_owner_v1_send",
+        "qpc_owner_v1_serve",
+        "qpc_owner_v1_serve_rekey",
+        "qpc_peer_v1_prepare",
+        "qpc_peer_v1_prepare_configured",
+        "qpc_peer_v1_prepare_configured_reopen",
+        "qpc_peer_v1_prepare_reopen",
+        "qpc_recovery_v1_account_acknowledge",
+        "qpc_recovery_v1_account_begin",
+        "qpc_recovery_v1_account_delivery",
+        "qpc_recovery_v1_account_epoch",
+        "qpc_recovery_v1_account_member",
+        "qpc_recovery_v1_account_reconciliation",
+        "qpc_recovery_v1_account_reserved",
+        "qpc_recovery_v1_account_retire",
+        "qpc_recovery_v1_account_skipped",
+        "qpc_recovery_v1_account_status",
+        "qpc_recovery_v1_account_unconfirmed",
+        "qpc_recovery_v1_acknowledge",
+        "qpc_recovery_v1_archive",
+        "qpc_recovery_v1_begin",
+        "qpc_recovery_v1_delivery",
+        "qpc_recovery_v1_epoch",
+        "qpc_recovery_v1_open",
+        "qpc_recovery_v1_open_witness",
+        "qpc_recovery_v1_open_witness_tls",
+        "qpc_recovery_v1_reserved",
+        "qpc_recovery_v1_restore_index",
+        "qpc_recovery_v1_retire",
+        "qpc_recovery_v1_select",
+        "qpc_recovery_v1_select_account",
+        "qpc_recovery_v1_select_archive",
+        "qpc_recovery_v1_session_at",
+        "qpc_recovery_v1_session_count",
+        "qpc_recovery_v1_skipped",
+        "qpc_recovery_v1_status",
+        "qpc_recovery_v1_unconfirmed",
+        "qpc_retired_v1_acknowledgement_proposal",
+        "qpc_retired_v1_copy_report",
+        "qpc_retired_v1_erase_journal",
+        "qpc_retired_v1_erase_signer",
+        "qpc_retired_v1_inventory",
+        "qpc_retired_v1_journal_state",
+        "qpc_retired_v1_load_report",
+        "qpc_retired_v1_prepare_acknowledgement",
+        "qpc_retired_v1_prepare_open",
+        "qpc_retired_v1_prepare_report",
+        "qpc_retired_v1_prepare_signer_erasure",
+        "qpc_retired_v1_report_proposal",
+        "qpc_retired_v1_signer_state",
+        "qpc_root_v1_activate_successor",
+        "qpc_root_v1_adopt",
+        "qpc_root_v1_begin",
+        "qpc_root_v1_bind_freeze",
+        "qpc_root_v1_resume",
+        "qpc_root_v1_resume_adoption",
+        "qpc_root_v1_resume_transition",
+        "qpc_root_v1_retain_noncommit",
+        "qpc_root_v1_retain_retirement",
+        "qpc_root_v1_state",
+        "qpc_root_v1_transition",
+        "qpc_setup_v1_activate",
+        "qpc_setup_v1_prepare_create",
+        "qpc_setup_v1_prepare_resume",
+        "qpc_setup_v1_prepare_storage",
+        "qpc_setup_v1_status"
+      ],
+      "package_version": "0.2.1"
+    },
+    "sdk_c": {
+      "abi": 2,
+      "contract": {
+        "bytes": 21767,
+        "path": "crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-021.json",
+        "sha256": "72134dede693cb4451eebb7b51e57b230efe906c4d3afd46171da26b4c636b99"
+      },
+      "exports": [
+        "q_periapt_abi_version",
+        "q_periapt_decapsulate",
+        "q_periapt_decision_from_signed_policy",
+        "q_periapt_encapsulate",
+        "q_periapt_fixed_suite_id",
+        "q_periapt_fixed_suite_id_len",
+        "q_periapt_generate_keypair",
+        "q_periapt_sdk_close",
+        "q_periapt_sdk_connection_accept",
+        "q_periapt_sdk_connection_client_new",
+        "q_periapt_sdk_connection_connect",
+        "q_periapt_sdk_connection_drain",
+        "q_periapt_sdk_connection_end_input",
+        "q_periapt_sdk_connection_feed",
+        "q_periapt_sdk_connection_message_size",
+        "q_periapt_sdk_connection_progress",
+        "q_periapt_sdk_connection_send_request",
+        "q_periapt_sdk_connection_send_response",
+        "q_periapt_sdk_connection_server_new",
+        "q_periapt_sdk_connection_shutdown",
+        "q_periapt_sdk_connection_take_request",
+        "q_periapt_sdk_connection_take_response",
+        "q_periapt_sdk_decapsulate",
+        "q_periapt_sdk_derived_key_export",
+        "q_periapt_sdk_encapsulate",
+        "q_periapt_sdk_expert_key_export",
+        "q_periapt_sdk_expert_key_import",
+        "q_periapt_sdk_extension_version",
+        "q_periapt_sdk_key_generate",
+        "q_periapt_sdk_key_public",
+        "q_periapt_sdk_policy_recovery_enrollment_message",
+        "q_periapt_sdk_policy_recovery_signing_messages",
+        "q_periapt_sdk_policy_update_activate",
+        "q_periapt_sdk_policy_update_states",
+        "q_periapt_sdk_runtime_enabled",
+        "q_periapt_sdk_runtime_enroll_recovery_store",
+        "q_periapt_sdk_runtime_new",
+        "q_periapt_sdk_runtime_open_recoverable_store",
+        "q_periapt_sdk_runtime_open_recovering_store",
+        "q_periapt_sdk_runtime_open_store",
+        "q_periapt_sdk_runtime_prepare_recovery",
+        "q_periapt_sdk_runtime_prepare_update",
+        "q_periapt_sdk_runtime_provision_recoverable_store",
+        "q_periapt_sdk_runtime_provision_store",
+        "q_periapt_sdk_runtime_recover_authority",
+        "q_periapt_sdk_runtime_state",
+        "q_periapt_sdk_runtime_update_store",
+        "q_periapt_sdk_secret_derive",
+        "q_periapt_sdk_secret_export",
+        "q_periapt_status_name",
+        "q_periapt_version"
+      ],
+      "package_version": "0.2.1"
+    }
+  },
+  "kind": "qperiapt.continuity_release_manifest",
+  "packages": [
+    {
+      "artifacts": [
+        {
+          "bytes": 238492,
+          "path": "release/0.2.1/assets/platform/q-periapt-mlkem-native-sys-0.2.1.crate",
+          "sha256": "b6453326a46de9f070b7b806545a768907230465b9482708b509040d76cd949d"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ],
+      "dependencies": [],
+      "format": "cargo",
+      "id": "q-periapt-mlkem-native-sys",
+      "interfaces": [],
+      "metadata": {
+        "bytes": 1520,
+        "path": "crates/q-periapt-mlkem-native-sys/Cargo.toml",
+        "sha256": "50567dbd166ada3e57f0ea7eeb274b8e9b1aee9408b41092a10f49a30f2b248e"
+      },
+      "name": "q-periapt-mlkem-native-sys",
+      "role": "sdk",
+      "version": "0.2.1",
+      "workspace": {
+        "bytes": 2030,
+        "path": "Cargo.toml",
+        "sha256": "1985d0ec9306f5b85c41a3c6ad5d0931612e325d9acbc37dd3bfc17ce7aa2a96"
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 19872,
+          "path": "release/0.2.1/assets/platform/q-periapt-core-0.2.1.crate",
+          "sha256": "7c80b899906494f8759b1cec6d82c53e4b1745b0ce1464a99ec5354a7daffefa"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ],
+      "dependencies": [],
+      "format": "cargo",
+      "id": "q-periapt-core",
+      "interfaces": [],
+      "metadata": {
+        "bytes": 657,
+        "path": "crates/q-periapt-core/Cargo.toml",
+        "sha256": "ea0b5d264d6c0ef27f7ce2a83897e2fe7a3a9765552901f5810c72f6b31ffb63"
+      },
+      "name": "q-periapt-core",
+      "role": "sdk",
+      "version": "0.2.1",
+      "workspace": {
+        "bytes": 2030,
+        "path": "Cargo.toml",
+        "sha256": "1985d0ec9306f5b85c41a3c6ad5d0931612e325d9acbc37dd3bfc17ce7aa2a96"
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 13010,
+          "path": "release/0.2.1/assets/platform/q-periapt-kem-0.2.1.crate",
+          "sha256": "2e34653b2828e2a5a6382fa655032b6623701b1c7d9032305310be1b2829701e"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ],
+      "dependencies": [
+        "q-periapt-core"
+      ],
+      "format": "cargo",
+      "id": "q-periapt-kem",
+      "interfaces": [],
+      "metadata": {
+        "bytes": 671,
+        "path": "crates/q-periapt-kem/Cargo.toml",
+        "sha256": "b541269c061e92015752d1ce92fe3102004a70e6753a21a0e7de9f8ad768050f"
+      },
+      "name": "q-periapt-kem",
+      "role": "sdk",
+      "version": "0.2.1",
+      "workspace": {
+        "bytes": 2030,
+        "path": "Cargo.toml",
+        "sha256": "1985d0ec9306f5b85c41a3c6ad5d0931612e325d9acbc37dd3bfc17ce7aa2a96"
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 7910,
+          "path": "release/0.2.1/assets/platform/q-periapt-sig-0.2.1.crate",
+          "sha256": "9a8b831a52587b84c5c306a5da20b24780074d731ec91f3ac5d8ac6c0fea6763"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ],
+      "dependencies": [
+        "q-periapt-core"
+      ],
+      "format": "cargo",
+      "id": "q-periapt-sig",
+      "interfaces": [],
+      "metadata": {
+        "bytes": 704,
+        "path": "crates/q-periapt-sig/Cargo.toml",
+        "sha256": "68a10be11e504fdca11fdbefb471f5d205e43af5810acf1fdfc9e9f1b5a55220"
+      },
+      "name": "q-periapt-sig",
+      "role": "sdk",
+      "version": "0.2.1",
+      "workspace": {
+        "bytes": 2030,
+        "path": "Cargo.toml",
+        "sha256": "1985d0ec9306f5b85c41a3c6ad5d0931612e325d9acbc37dd3bfc17ce7aa2a96"
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 4946122,
+          "path": "release/0.2.1/assets/platform/q-periapt-backends-0.2.1.crate",
+          "sha256": "a068798e924615617c97621857fcdfe1f59fca2f12310cac489040f72fa5840e"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ],
+      "dependencies": [
+        "q-periapt-mlkem-native-sys",
+        "q-periapt-core",
+        "q-periapt-sig"
+      ],
+      "format": "cargo",
+      "id": "q-periapt-backends",
+      "interfaces": [],
+      "metadata": {
+        "bytes": 4780,
+        "path": "crates/q-periapt-backends/Cargo.toml",
+        "sha256": "bcdd18215da68039642ab748db6da336efbec9f414b8e1d957c245eff36f6dd9"
+      },
+      "name": "q-periapt-backends",
+      "role": "sdk",
+      "version": "0.2.1",
+      "workspace": {
+        "bytes": 2030,
+        "path": "Cargo.toml",
+        "sha256": "1985d0ec9306f5b85c41a3c6ad5d0931612e325d9acbc37dd3bfc17ce7aa2a96"
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 22900,
+          "path": "release/0.2.1/assets/platform/q-periapt-policy-0.2.1.crate",
+          "sha256": "16c729b10ba4ec375b2fde36503da9cef9abc59e05cc7f8aa88ecac5a2ec19f2"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ],
+      "dependencies": [
+        "q-periapt-core",
+        "q-periapt-sig"
+      ],
+      "format": "cargo",
+      "id": "q-periapt-policy",
+      "interfaces": [],
+      "metadata": {
+        "bytes": 1211,
+        "path": "crates/q-periapt-policy/Cargo.toml",
+        "sha256": "a9ea3d53affb7fdc0bdea347faca77ad9cf1f0406b25ddb8bb95b2aa7e8f966a"
+      },
+      "name": "q-periapt-policy",
+      "role": "sdk",
+      "version": "0.2.1",
+      "workspace": {
+        "bytes": 2030,
+        "path": "Cargo.toml",
+        "sha256": "1985d0ec9306f5b85c41a3c6ad5d0931612e325d9acbc37dd3bfc17ce7aa2a96"
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 34916,
+          "path": "release/0.2.1/assets/platform/q-periapt-sdk-0.2.1.crate",
+          "sha256": "ce121fb4292382db8dec90716ddd859314d18830f356193c21471d82f046696d"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ],
+      "dependencies": [
+        "q-periapt-core",
+        "q-periapt-kem",
+        "q-periapt-backends",
+        "q-periapt-policy"
+      ],
+      "format": "cargo",
+      "id": "q-periapt-sdk",
+      "interfaces": [],
+      "metadata": {
+        "bytes": 1478,
+        "path": "crates/q-periapt-sdk/Cargo.toml",
+        "sha256": "5f80d3112d9e59ed7b60febb0c88c571a01e0d54d3024689b1671d0dc56bebc8"
+      },
+      "name": "q-periapt-sdk",
+      "role": "sdk",
+      "version": "0.2.1",
+      "workspace": {
+        "bytes": 2030,
+        "path": "Cargo.toml",
+        "sha256": "1985d0ec9306f5b85c41a3c6ad5d0931612e325d9acbc37dd3bfc17ce7aa2a96"
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 110690,
+          "path": "release/0.2.1/assets/platform/q-periapt-host-store-0.2.1.crate",
+          "sha256": "eca8a628299b8d3fed2267c515360b967ec72414406902d1bcc21f43020a76a5"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ],
+      "dependencies": [
+        "q-periapt-core",
+        "q-periapt-sig",
+        "q-periapt-backends",
+        "q-periapt-policy",
+        "q-periapt-sdk"
+      ],
+      "format": "cargo",
+      "id": "q-periapt-host-store",
+      "interfaces": [],
+      "metadata": {
+        "bytes": 1587,
+        "path": "crates/q-periapt-host-store/Cargo.toml",
+        "sha256": "d16708034bb60fdfb2121008d2385b731b6f0c74b27fca4ffb31589e8b488629"
+      },
+      "name": "q-periapt-host-store",
+      "role": "sdk",
+      "version": "0.2.1",
+      "workspace": {
+        "bytes": 2030,
+        "path": "Cargo.toml",
+        "sha256": "1985d0ec9306f5b85c41a3c6ad5d0931612e325d9acbc37dd3bfc17ce7aa2a96"
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 52942,
+          "path": "release/0.2.1/assets/platform/q-periapt-rustls-0.2.1.crate",
+          "sha256": "63f69e17eb533388583d5a56d942edbc1b4e600eaea0bdbd9183fea857ef8e5b"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ],
+      "dependencies": [
+        "q-periapt-core",
+        "q-periapt-kem",
+        "q-periapt-backends",
+        "q-periapt-policy",
+        "q-periapt-sdk"
+      ],
+      "format": "cargo",
+      "id": "q-periapt-rustls",
+      "interfaces": [],
+      "metadata": {
+        "bytes": 2332,
+        "path": "crates/q-periapt-rustls/Cargo.toml",
+        "sha256": "2a6ca6bb493013bf7704f057978153fdef4035b6a06b99f2582ee7721144b33b"
+      },
+      "name": "q-periapt-rustls",
+      "role": "sdk",
+      "version": "0.2.1",
+      "workspace": {
+        "bytes": 2030,
+        "path": "Cargo.toml",
+        "sha256": "1985d0ec9306f5b85c41a3c6ad5d0931612e325d9acbc37dd3bfc17ce7aa2a96"
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 14358567,
+          "path": "release/0.2.1/assets/apple/CQPeriapt.xcframework.zip",
+          "sha256": "c593e19a7e406def1ddc8d2640cd74b5befd56db32e210414d6ca479364b8fb7"
+        },
+        {
+          "bytes": 15946931,
+          "path": "release/0.2.1/assets/apple/QPeriapt-Swift-SDK-0.2.1.zip",
+          "sha256": "b8c17cf65207eaa84fad3ca55b03ff79fb302559b965bef99b0a6e864f42ee5c"
+        },
+        {
+          "bytes": 16279423,
+          "path": "release/0.2.1/assets/platform/q-periapt-android-0.2.1.aar",
+          "sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72"
+        },
+        {
+          "bytes": 6485991,
+          "path": "release/0.2.1/assets/platform/q-periapt-android-sdk-0.2.1.tar.gz",
+          "sha256": "ad87e050da5c47774f24b9d4cc21ce3710de281096a5a8a28750008d9e071c49"
+        },
+        {
+          "bytes": 6460733,
+          "path": "release/0.2.1/assets/platform/q-periapt-c-abi2-0.2.1-aarch64-apple-darwin.tar.gz",
+          "sha256": "cf74738a7029787f3c84ad0dc610f43eea0d5f17d358a110e681c680aa764b68"
+        },
+        {
+          "bytes": 6807473,
+          "path": "release/0.2.1/assets/platform/q-periapt-c-abi2-0.2.1-aarch64-unknown-linux-gnu.tar.gz",
+          "sha256": "1d5b360e45fbcbe7b4bc81ee068cba29824229fa01e27b363ae3266f22368ef5"
+        },
+        {
+          "bytes": 6689825,
+          "path": "release/0.2.1/assets/platform/q-periapt-c-abi2-0.2.1-x86_64-pc-windows-msvc.zip",
+          "sha256": "b97a2f8fe598602f0fb352b94cd81679e1a1074e4c45b1d8e72e040b0fa79acb"
+        },
+        {
+          "bytes": 7099732,
+          "path": "release/0.2.1/assets/platform/q-periapt-c-abi2-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "8630b77b3c0677fd7705f6ccf739b10f2ee04ad167cb997e00a1bf190275968f"
+        },
+        {
+          "bytes": 99386,
+          "path": "release/0.2.1/assets/platform/q-periapt-ffi-0.2.1.crate",
+          "sha256": "0ceb11592dfa6023f0c2041fa09eaacc07d090fc74484c9a51735d06ed436dbb"
+        },
+        {
+          "bytes": 7182306,
+          "path": "release/0.2.1/assets/platform/q-periapt-jvm-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "25ede74f53d5ca489c106fb2b5810d7d97233a606ccb2fe9b02bbb46fba6b423"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3737,
+          "path": "release/0.2.1/evidence/apple/readback/READBACK.json",
+          "sha256": "226631f41055e26a2a07dbd8d1802b8eaa21425a1bb961dcf84e659bec137a02"
+        },
+        {
+          "bytes": 2474,
+          "path": "release/0.2.1/evidence/apple/same-release-swiftpm/READBACK.json",
+          "sha256": "6bedbe9542d369082ef0129684264e6feac8c767680111af3207434bf504cc69"
+        },
+        {
+          "bytes": 977,
+          "path": "release/0.2.1/evidence/c-macos/READBACK.json",
+          "sha256": "3b4fa45e57bdcb908f158a1be65c597a8adfb33763db4a13bfc1022378080f52"
+        },
+        {
+          "bytes": 892,
+          "path": "release/0.2.1/evidence/jvm/READBACK.json",
+          "sha256": "a9a3257f7bedbb3a092714906bdfae6005e6f2e31baf3e8852cc7d6ca0743bfa"
+        },
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        },
+        {
+          "bytes": 10366,
+          "path": "release/0.2.1/evidence/sdk-android/API23_STAGE.json",
+          "sha256": "2acd03e20db74f7ed63908af0794a9575f73e95024a3d96fd9d15222263656c1"
+        },
+        {
+          "bytes": 3409,
+          "path": "release/0.2.1/evidence/sdk-android/PHYSICAL_SDK_READBACK.json",
+          "sha256": "75625e0a6b90bd9cb6454a4bf469710aaa0c2954b5e9e79ffa0fb253167fea8b"
+        },
+        {
+          "bytes": 1039,
+          "path": "release/0.2.1/evidence/sdk-native/aarch64-unknown-linux-gnu/READBACK.json",
+          "sha256": "5cd789a2753694fa98feab6c224f0fc01394b9e5ad3cf3aa85bf5c06eb37550b"
+        },
+        {
+          "bytes": 1030,
+          "path": "release/0.2.1/evidence/sdk-native/x86_64-pc-windows-msvc/READBACK.json",
+          "sha256": "a5593a78a636dbd7d0654fd05c9bd49bc76a57c8fb7dcc80b481095b8fd74a2b"
+        },
+        {
+          "bytes": 1037,
+          "path": "release/0.2.1/evidence/sdk-native/x86_64-unknown-linux-gnu/READBACK.json",
+          "sha256": "d33caa87faace01c3ca59a5683a985cd238550ee7b3fa40e451ef49e89b3000f"
+        }
+      ],
+      "dependencies": [
+        "q-periapt-core",
+        "q-periapt-kem",
+        "q-periapt-backends",
+        "q-periapt-policy",
+        "q-periapt-sdk",
+        "q-periapt-host-store",
+        "q-periapt-rustls"
+      ],
+      "format": "cargo",
+      "id": "q-periapt-ffi",
+      "interfaces": [
+        "sdk_c"
+      ],
+      "metadata": {
+        "bytes": 1500,
+        "path": "crates/q-periapt-ffi/Cargo.toml",
+        "sha256": "a6a2394b07d6fc6a631ad2653b1231e1f96fd1acb92a32952eea487a35914cf7"
+      },
+      "name": "q-periapt-ffi",
+      "role": "sdk",
+      "version": "0.2.1",
+      "workspace": {
+        "bytes": 2030,
+        "path": "Cargo.toml",
+        "sha256": "1985d0ec9306f5b85c41a3c6ad5d0931612e325d9acbc37dd3bfc17ce7aa2a96"
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 23431,
+          "path": "release/0.2.1/assets/platform/q-periapt-wasm-0.2.1.crate",
+          "sha256": "ee1519fe44cb4ac31c7ca749379fb8a88f53215ab19a79643356b3e532fdbfff"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ],
+      "dependencies": [
+        "q-periapt-core",
+        "q-periapt-kem",
+        "q-periapt-backends",
+        "q-periapt-policy"
+      ],
+      "format": "cargo",
+      "id": "q-periapt-wasm",
+      "interfaces": [],
+      "metadata": {
+        "bytes": 1496,
+        "path": "crates/q-periapt-wasm/Cargo.toml",
+        "sha256": "ad76d9dd05cfd20770110cb9c27394f4c90282eae80c3a7f15cfc646ba2cec54"
+      },
+      "name": "q-periapt-wasm",
+      "role": "sdk",
+      "version": "0.2.1",
+      "workspace": {
+        "bytes": 2030,
+        "path": "Cargo.toml",
+        "sha256": "1985d0ec9306f5b85c41a3c6ad5d0931612e325d9acbc37dd3bfc17ce7aa2a96"
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 65056,
+          "path": "release/0.2.1/assets/platform/q-periapt-cli-0.2.1.crate",
+          "sha256": "ff720f4eaa80e6c0503608a04d0a3b544e1fc6cf127b177c7883568b31da40fb"
+        },
+        {
+          "bytes": 1410769,
+          "path": "release/0.2.1/assets/platform/q-periapt-policy-maintenance-0.2.1-aarch64-apple-darwin.tar.gz",
+          "sha256": "0a48ede6cf3d23bafd3c4509b5562a6b003d15b64e89d2d295666664d6c069c1"
+        },
+        {
+          "bytes": 1397506,
+          "path": "release/0.2.1/assets/platform/q-periapt-policy-maintenance-0.2.1-aarch64-unknown-linux-gnu.tar.gz",
+          "sha256": "dad50ea64012dcb0ca19646321d87aa1ff9127b795b1917ee095622d5a89924a"
+        },
+        {
+          "bytes": 1469898,
+          "path": "release/0.2.1/assets/platform/q-periapt-policy-maintenance-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "6afc1149593cad5bc83d37fb50c557a48ce6046b215d1f6526297aaa32c65a44"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 1638,
+          "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/READBACK.json",
+          "sha256": "f28923c6758bffc288bfec17f8ec52e792ccaaf72dc773f8ef935f8e4fdc8b36"
+        },
+        {
+          "bytes": 1653,
+          "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/READBACK.json",
+          "sha256": "7b3e2d4a0f999b55224aaca017e84f4bddd36ad031c16f3d89d96483d55c7b1e"
+        },
+        {
+          "bytes": 1650,
+          "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/READBACK.json",
+          "sha256": "71e3b749a3f88d156101add672b3486d6361911cedac3844e5333cdf68053ef8"
+        },
+        {
+          "bytes": 3581,
+          "path": "release/0.2.1/evidence/rust/READBACK.json",
+          "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+        }
+      ],
+      "dependencies": [
+        "q-periapt-core",
+        "q-periapt-sig",
+        "q-periapt-backends",
+        "q-periapt-policy",
+        "q-periapt-sdk",
+        "q-periapt-host-store",
+        "q-periapt-rustls"
+      ],
+      "format": "cargo",
+      "id": "q-periapt-cli",
+      "interfaces": [],
+      "metadata": {
+        "bytes": 4453,
+        "path": "crates/q-periapt-cli/Cargo.toml",
+        "sha256": "9e9dd5fc8bcce3d7a92c23fc2a9d6c4805818d9faa41ece4fa4788ba25f1c61e"
+      },
+      "name": "q-periapt-cli",
+      "role": "sdk",
+      "version": "0.2.1",
+      "workspace": {
+        "bytes": 2030,
+        "path": "Cargo.toml",
+        "sha256": "1985d0ec9306f5b85c41a3c6ad5d0931612e325d9acbc37dd3bfc17ce7aa2a96"
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 1957888,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-0.2.1.crate",
+          "sha256": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 608,
+          "path": "release/0.2.1/evidence/continuity-android/readback/ENGINE_ARCHIVE_MATCH.json",
+          "sha256": "58eabe4b89179a1e16779a7f99f3cf36c9f79a401599f1e03c1e6bc1c3ec2179"
+        },
+        {
+          "bytes": 2116,
+          "path": "release/0.2.1/evidence/continuity-foreign/CONTINUITY_PROFILE_COVERAGE.json",
+          "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+        },
+        {
+          "bytes": 3424,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-debug/READBACK.json",
+          "sha256": "41bafa70374544778893675b60ec1b50b74aa94aa4f2a2638b649708b78b7ca5"
+        },
+        {
+          "bytes": 3428,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-release/READBACK.json",
+          "sha256": "5d2d33ecd87b247109f4a04eef9bbfa3e8ed06b373a247dde0bbb505dd1b7333"
+        },
+        {
+          "bytes": 10242,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-debug/READBACK.json",
+          "sha256": "25d115bf6bc406ef85e007d22c1ae7eeacc650142e91c0899ca2f607f3b0a50f"
+        },
+        {
+          "bytes": 10254,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-release/READBACK.json",
+          "sha256": "2ca39ccd530c59275e9a1589185f2bd3dfa466c6dc41121e4554f243417e8044"
+        },
+        {
+          "bytes": 14354,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-debug/READBACK.json",
+          "sha256": "5175677e2ad397849369a8a25d6ab102ae72b054f867d1735c2ddcc184875540"
+        },
+        {
+          "bytes": 14394,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-release/READBACK.json",
+          "sha256": "7631a4d9bad701218d42a8bcd273736af7db6e31e0e8c58f63443356a9de438a"
+        },
+        {
+          "bytes": 7842348,
+          "path": "release/0.2.1/evidence/continuity-native/producer/CONTINUITY_PACKAGE.json",
+          "sha256": "d081a74df558a8b3977c70b5fb2c636179fc92d80f69155ede38d4be4e2a9b70"
+        },
+        {
+          "bytes": 4087,
+          "path": "release/0.2.1/evidence/continuity-native/readback/READBACK.json",
+          "sha256": "8929bfff346dd848ce5227e4ddd562afc9fae541091662518fc422d0ba860359"
+        },
+        {
+          "bytes": 785,
+          "path": "release/0.2.1/evidence/engine/MACOS_READBACK.json",
+          "sha256": "ff92e9295e1f0b376523966c798bbfed1500f69895d0407ebb738ccca0814ff5"
+        },
+        {
+          "bytes": 1329,
+          "path": "release/0.2.1/evidence/windows/READBACK.json",
+          "sha256": "e2040ad5340e3a392d12cde87e9da7324893d9d178b3e12c602d686be2bd7752"
+        },
+        {
+          "bytes": 870,
+          "path": "release/0.2.1/evidence/windows/SOURCE_ARCHIVE_READBACK.json",
+          "sha256": "92863cc6d62e536c29c35a88327dfec48c1bec882d2998765bcb82e2a5cce1b5"
+        }
+      ],
+      "dependencies": [
+        "q-periapt-core",
+        "q-periapt-backends",
+        "q-periapt-policy",
+        "q-periapt-sdk",
+        "q-periapt-host-store",
+        "q-periapt-rustls"
+      ],
+      "format": "cargo",
+      "id": "continuity-engine",
+      "interfaces": [
+        "continuity_c"
+      ],
+      "metadata": {
+        "bytes": 3429,
+        "path": "research/continuity-identity-candidate/Cargo.toml",
+        "sha256": "9ae4c2e111fe74250d1fb25331f69155e45a005b6a7748e0d300512f78d27d9f"
+      },
+      "name": "q-periapt-continuity",
+      "role": "engine",
+      "version": "0.2.1",
+      "workspace": null
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 2127196,
+          "path": "release/0.2.1/assets/platform/q-periapt-sdk-wasm-0.2.1.tgz",
+          "sha256": "1fee9f0b673c86d135afbd031c1f843318be421214ec7225db08b2f5ed84745f"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 1014,
+          "path": "release/0.2.1/evidence/wasm/READBACK.json",
+          "sha256": "98121fa4ac6ff52aa83f6804ee7c74261e37b8973cb25013d41e94352beb6c8b"
+        }
+      ],
+      "dependencies": [
+        "q-periapt-core",
+        "q-periapt-policy",
+        "q-periapt-sdk",
+        "continuity-engine"
+      ],
+      "format": "cargo",
+      "id": "browser-bridge",
+      "interfaces": [],
+      "metadata": {
+        "bytes": 1106,
+        "path": "crates/q-periapt-sdk-wasm/Cargo.toml",
+        "sha256": "16109596fea3f324ed50c20dd328636d03e2eab3cf11b8772dd63cf4e47fdde6"
+      },
+      "name": "q-periapt-sdk-wasm",
+      "role": "browser",
+      "version": "0.2.1",
+      "workspace": {
+        "bytes": 2030,
+        "path": "Cargo.toml",
+        "sha256": "1985d0ec9306f5b85c41a3c6ad5d0931612e325d9acbc37dd3bfc17ce7aa2a96"
+      }
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 7004365,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-services-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "be63a5500b7eafe9c814cacacd17625321d306ee7280a255091671bc8da03c72"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 1572,
+          "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_INSTALLATION.json",
+          "sha256": "a0b3eec50bf2e36f0a4abf77bc7c208ded6003b849a9d569e006532e322c3013"
+        },
+        {
+          "bytes": 15093,
+          "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_PACKAGE.json",
+          "sha256": "80a2c5117fcecd44b612148ba0ad025ec34a0324cca9787939cf9a85096a725b"
+        },
+        {
+          "bytes": 775,
+          "path": "release/0.2.1/evidence/services/readback/READBACK.json",
+          "sha256": "bb1e763608b1d59eb67949feb9692e71933524843894060eaaeb3efc1472e8fe"
+        }
+      ],
+      "dependencies": [
+        "q-periapt-policy",
+        "q-periapt-sdk",
+        "q-periapt-host-store",
+        "continuity-engine"
+      ],
+      "format": "cargo",
+      "id": "reference-service",
+      "interfaces": [],
+      "metadata": {
+        "bytes": 2050,
+        "path": "research/continuity-reference-app/Cargo.toml",
+        "sha256": "e441261d4b70e9cb82086360ac601f2039b03955f0f267c5e2823a08a6f70215"
+      },
+      "name": "q-periapt-continuity-reference-app",
+      "role": "service",
+      "version": "0.0.0",
+      "workspace": null
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 2127196,
+          "path": "release/0.2.1/assets/platform/q-periapt-sdk-wasm-0.2.1.tgz",
+          "sha256": "1fee9f0b673c86d135afbd031c1f843318be421214ec7225db08b2f5ed84745f"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 1014,
+          "path": "release/0.2.1/evidence/wasm/READBACK.json",
+          "sha256": "98121fa4ac6ff52aa83f6804ee7c74261e37b8973cb25013d41e94352beb6c8b"
+        }
+      ],
+      "dependencies": [
+        "browser-bridge"
+      ],
+      "format": "npm",
+      "id": "browser-web",
+      "interfaces": [],
+      "metadata": {
+        "bytes": 1089,
+        "path": "crates/q-periapt-sdk-wasm/package/package.json",
+        "sha256": "8276e633f68c4d301bfe6dc48eaa6c3a8473838e94e5b4ee831b69e29b1de309"
+      },
+      "name": "q-periapt-sdk-wasm",
+      "role": "browser",
+      "version": "0.2.1",
+      "workspace": null
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 4968732,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-native-0.2.1-x86_64-unknown-linux-gnu.zip",
+          "sha256": "8dab83acc4315350ec6f8c6a7ec3795cbfd8f3a22d1f944f99fae03e45790422"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 2116,
+          "path": "release/0.2.1/evidence/continuity-foreign/CONTINUITY_PROFILE_COVERAGE.json",
+          "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+        },
+        {
+          "bytes": 3424,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-debug/READBACK.json",
+          "sha256": "41bafa70374544778893675b60ec1b50b74aa94aa4f2a2638b649708b78b7ca5"
+        },
+        {
+          "bytes": 3428,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-release/READBACK.json",
+          "sha256": "5d2d33ecd87b247109f4a04eef9bbfa3e8ed06b373a247dde0bbb505dd1b7333"
+        },
+        {
+          "bytes": 10242,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-debug/READBACK.json",
+          "sha256": "25d115bf6bc406ef85e007d22c1ae7eeacc650142e91c0899ca2f607f3b0a50f"
+        },
+        {
+          "bytes": 10254,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-release/READBACK.json",
+          "sha256": "2ca39ccd530c59275e9a1589185f2bd3dfa466c6dc41121e4554f243417e8044"
+        },
+        {
+          "bytes": 14354,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-debug/READBACK.json",
+          "sha256": "5175677e2ad397849369a8a25d6ab102ae72b054f867d1735c2ddcc184875540"
+        },
+        {
+          "bytes": 14394,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-release/READBACK.json",
+          "sha256": "7631a4d9bad701218d42a8bcd273736af7db6e31e0e8c58f63443356a9de438a"
+        },
+        {
+          "bytes": 1862,
+          "path": "release/0.2.1/evidence/continuity-native/producer/CONTINUITY_NATIVE_PACKAGE.json",
+          "sha256": "3727a47271b58fbc4947b79a6eeee2fa513713f7f36550be20bbe4d526b3c3f7"
+        },
+        {
+          "bytes": 4087,
+          "path": "release/0.2.1/evidence/continuity-native/readback/READBACK.json",
+          "sha256": "8929bfff346dd848ce5227e4ddd562afc9fae541091662518fc422d0ba860359"
+        }
+      ],
+      "dependencies": [
+        "continuity-engine"
+      ],
+      "format": "distribution",
+      "id": "continuity-native",
+      "interfaces": [
+        "continuity_c"
+      ],
+      "metadata": {
+        "bytes": 618,
+        "path": "release/0.2.1/distributions/continuity-native.json",
+        "sha256": "069740cf16322e0136e4793eb3b7a6e9079a2e8d4624faad1fde176a8e9cea90"
+      },
+      "name": "q-periapt-continuity-native",
+      "role": "native",
+      "version": "0.2.1",
+      "workspace": null
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 20389353,
+          "path": "release/0.2.1/assets/platform/QPeriaptContinuity-Apple-0.2.1-r1.zip",
+          "sha256": "98f94eed274eadd1a92f5259c26f97dee1bd6ed2e4c662dc213e6d4b34891ca2"
+        },
+        {
+          "bytes": 19350529,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-swift-0.2.1-debug.zip",
+          "sha256": "08a13388c042634b9f736b41d2450b33ff33d0afe36e6a5e570dd2c7f066012a"
+        },
+        {
+          "bytes": 12439497,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-swift-0.2.1-release.zip",
+          "sha256": "95aa38723a7ed36bbc6d0a0317c2af52a5399c4b04c8b838a538a689a2b1fe69"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 2474,
+          "path": "release/0.2.1/evidence/apple/same-release-swiftpm/READBACK.json",
+          "sha256": "6bedbe9542d369082ef0129684264e6feac8c767680111af3207434bf504cc69"
+        },
+        {
+          "bytes": 2116,
+          "path": "release/0.2.1/evidence/continuity-foreign/CONTINUITY_PROFILE_COVERAGE.json",
+          "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+        },
+        {
+          "bytes": 14354,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-debug/READBACK.json",
+          "sha256": "5175677e2ad397849369a8a25d6ab102ae72b054f867d1735c2ddcc184875540"
+        },
+        {
+          "bytes": 14394,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-release/READBACK.json",
+          "sha256": "7631a4d9bad701218d42a8bcd273736af7db6e31e0e8c58f63443356a9de438a"
+        }
+      ],
+      "dependencies": [
+        "continuity-engine"
+      ],
+      "format": "distribution",
+      "id": "continuity-swift",
+      "interfaces": [
+        "continuity_c"
+      ],
+      "metadata": {
+        "bytes": 1009,
+        "path": "release/0.2.1/distributions/continuity-swift.json",
+        "sha256": "47026187bc18d983f5ef629f74b7e16d033132fdd95b882da946aed3f68ee382"
+      },
+      "name": "QPeriaptContinuity",
+      "role": "swift",
+      "version": "0.2.1",
+      "workspace": null
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 19542888,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-debug.zip",
+          "sha256": "823a3869cbc0e766f164744f930df664039a9c1798c2e88b620252a9be155c8f"
+        },
+        {
+          "bytes": 12631856,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-release.zip",
+          "sha256": "a9f47b3aeccccc39ba917b7bd5477ed558e8c801a80d9ba30eb28a0636a82383"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 2116,
+          "path": "release/0.2.1/evidence/continuity-foreign/CONTINUITY_PROFILE_COVERAGE.json",
+          "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+        },
+        {
+          "bytes": 10242,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-debug/READBACK.json",
+          "sha256": "25d115bf6bc406ef85e007d22c1ae7eeacc650142e91c0899ca2f607f3b0a50f"
+        },
+        {
+          "bytes": 10254,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-release/READBACK.json",
+          "sha256": "2ca39ccd530c59275e9a1589185f2bd3dfa466c6dc41121e4554f243417e8044"
+        }
+      ],
+      "dependencies": [
+        "continuity-engine"
+      ],
+      "format": "distribution",
+      "id": "continuity-kotlin",
+      "interfaces": [
+        "continuity_c"
+      ],
+      "metadata": {
+        "bytes": 856,
+        "path": "release/0.2.1/distributions/continuity-kotlin.json",
+        "sha256": "d3fa1315690b97cab29e48a42a664966b243f8e707be6fb6bd3b0ae2f0c3b682"
+      },
+      "name": "q-periapt-continuity-kotlin",
+      "role": "kotlin",
+      "version": "0.2.1",
+      "workspace": null
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 4129119,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-android-0.2.1-maven.zip",
+          "sha256": "df06689cb58fe0817af43e9eac127ec0e453d2be7ce017d162fcbb13b4df1dcd"
+        },
+        {
+          "bytes": 10843528,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-android-0.2.1.aar",
+          "sha256": "9d6b69562dbabf436e5d89cebb365e1d0a7af0e4c71d61d5dc97e2f27297c42c"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 65356,
+          "path": "release/0.2.1/evidence/continuity-android/producer/BUILD.json",
+          "sha256": "2d2338f288078061a5d75f293bfa56b05bf3c6deea016a43c7facd3ea2081a4b"
+        },
+        {
+          "bytes": 7927,
+          "path": "release/0.2.1/evidence/continuity-android/producer/capsule/DISTRIBUTION.json",
+          "sha256": "b1ab4b75e2950cc796ed3c2ab12b6ae104524b482959946edf12f6123401bc22"
+        },
+        {
+          "bytes": 608,
+          "path": "release/0.2.1/evidence/continuity-android/readback/ENGINE_ARCHIVE_MATCH.json",
+          "sha256": "58eabe4b89179a1e16779a7f99f3cf36c9f79a401599f1e03c1e6bc1c3ec2179"
+        },
+        {
+          "bytes": 3867,
+          "path": "release/0.2.1/evidence/continuity-android/readback/READBACK.json",
+          "sha256": "3ab406f08b49ff8f2df05a0b3be9f9db7bf21188bd87ac87b39f98d473f5d222"
+        },
+        {
+          "bytes": 2116,
+          "path": "release/0.2.1/evidence/continuity-foreign/CONTINUITY_PROFILE_COVERAGE.json",
+          "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+        },
+        {
+          "bytes": 3424,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-debug/READBACK.json",
+          "sha256": "41bafa70374544778893675b60ec1b50b74aa94aa4f2a2638b649708b78b7ca5"
+        },
+        {
+          "bytes": 3428,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-release/READBACK.json",
+          "sha256": "5d2d33ecd87b247109f4a04eef9bbfa3e8ed06b373a247dde0bbb505dd1b7333"
+        }
+      ],
+      "dependencies": [
+        "continuity-native"
+      ],
+      "format": "distribution",
+      "id": "continuity-android",
+      "interfaces": [
+        "continuity_c"
+      ],
+      "metadata": {
+        "bytes": 808,
+        "path": "release/0.2.1/distributions/continuity-android.json",
+        "sha256": "cd53fee9c86c20c6f12f00f61bf0ac2a81fd9a898141f88399faa2339f0550bc"
+      },
+      "name": "q-periapt-continuity-android",
+      "role": "android",
+      "version": "0.2.1",
+      "workspace": null
+    },
+    {
+      "artifacts": [
+        {
+          "bytes": 7004365,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-services-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "be63a5500b7eafe9c814cacacd17625321d306ee7280a255091671bc8da03c72"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 1572,
+          "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_INSTALLATION.json",
+          "sha256": "a0b3eec50bf2e36f0a4abf77bc7c208ded6003b849a9d569e006532e322c3013"
+        },
+        {
+          "bytes": 15093,
+          "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_PACKAGE.json",
+          "sha256": "80a2c5117fcecd44b612148ba0ad025ec34a0324cca9787939cf9a85096a725b"
+        },
+        {
+          "bytes": 775,
+          "path": "release/0.2.1/evidence/services/readback/READBACK.json",
+          "sha256": "bb1e763608b1d59eb67949feb9692e71933524843894060eaaeb3efc1472e8fe"
+        }
+      ],
+      "dependencies": [
+        "continuity-engine"
+      ],
+      "format": "distribution",
+      "id": "continuity-services",
+      "interfaces": [],
+      "metadata": {
+        "bytes": 603,
+        "path": "release/0.2.1/distributions/continuity-services.json",
+        "sha256": "ae0fb6210c1cc4ad23fcf7a3aa0d9bc4eccf352d3f73d02b7a1190ee2a6adc66"
+      },
+      "name": "q-periapt-continuity-services",
+      "role": "service",
+      "version": "0.2.1",
+      "workspace": null
+    }
+  ],
+  "product_version": "0.2.1",
+  "publication_performed": false,
+  "release_claim_eligible": false,
+  "schema_version": 1,
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  },
+  "spec_lock": {
+    "bytes": 7130,
+    "path": "docs/continuity/SPEC_LOCK_0_2_1.json",
+    "sha256": "35abc96d5169a7be4a6bb3ce14351e5adeb0a5cd13afb4b7199b0688707ab447"
+  },
+  "stage": "release"
+}

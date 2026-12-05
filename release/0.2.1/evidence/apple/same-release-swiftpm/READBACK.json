@@ -1,0 +1,61 @@
+{
+  "archives": [
+    {
+      "bytes": 15946931,
+      "path": "release/0.2.1/assets/apple/QPeriapt-Swift-SDK-0.2.1.zip",
+      "sha256": "b8c17cf65207eaa84fad3ca55b03ff79fb302559b965bef99b0a6e864f42ee5c"
+    },
+    {
+      "bytes": 20389353,
+      "path": "release/0.2.1/assets/platform/QPeriaptContinuity-Apple-0.2.1-r1.zip",
+      "sha256": "98f94eed274eadd1a92f5259c26f97dee1bd6ed2e4c662dc213e6d4b34891ca2"
+    }
+  ],
+  "completed": true,
+  "ios_links": 3,
+  "kind": "qperiapt.current_apple_coexistence",
+  "macos_executions": 6,
+  "original": {
+    "bytes": 2209,
+    "path": "release/0.2.1/evidence/apple/same-release-swiftpm/SWIFTPM_VERIFICATION.json",
+    "sha256": "9ab07fb08744247baa4fda6d6e416f8cca3531c3dab5d38f0c8f11b6f2738299"
+  },
+  "runtime_records": [
+    {
+      "bytes": 17,
+      "path": "release/0.2.1/evidence/apple/same-release-swiftpm/sdk-debug-run.stdout",
+      "sha256": "03607e51d4c4d59c22a63fbe9b5bf488e31b630c797bf4e1b8508feb5d230a1e"
+    },
+    {
+      "bytes": 17,
+      "path": "release/0.2.1/evidence/apple/same-release-swiftpm/sdk-release-run.stdout",
+      "sha256": "03607e51d4c4d59c22a63fbe9b5bf488e31b630c797bf4e1b8508feb5d230a1e"
+    },
+    {
+      "bytes": 29,
+      "path": "release/0.2.1/evidence/apple/same-release-swiftpm/continuity-debug-run.stdout",
+      "sha256": "fcc4117a133e983d27e6ad5c42dec7b941dc9797a6558529395961318de28629"
+    },
+    {
+      "bytes": 29,
+      "path": "release/0.2.1/evidence/apple/same-release-swiftpm/continuity-release-run.stdout",
+      "sha256": "fcc4117a133e983d27e6ad5c42dec7b941dc9797a6558529395961318de28629"
+    },
+    {
+      "bytes": 46,
+      "path": "release/0.2.1/evidence/apple/same-release-swiftpm/both-debug-run.stdout",
+      "sha256": "4c3778f836f412e7b2f1bbcd3ce6fb20b85a5e5f298b2c48c3810a99ddd902c5"
+    },
+    {
+      "bytes": 46,
+      "path": "release/0.2.1/evidence/apple/same-release-swiftpm/both-release-run.stdout",
+      "sha256": "4c3778f836f412e7b2f1bbcd3ce6fb20b85a5e5f298b2c48c3810a99ddd902c5"
+    }
+  ],
+  "schema_version": 1,
+  "scope": "The admitted signed 0.2.1 Swift SDK and 0.2.1 r1 Continuity archives executed individually and together on macOS arm64 in Debug and Release. Combined iOS arm64 device, arm64 simulator and x86_64 simulator applications linked and passed architecture inspection. The iOS entries cover builds.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

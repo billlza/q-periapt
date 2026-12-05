@@ -1,0 +1,100 @@
+{
+  "assets": [
+    {
+      "file": {
+        "bytes": 2127196,
+        "path": "release/0.2.1/assets/platform/q-periapt-sdk-wasm-0.2.1.tgz",
+        "sha256": "1fee9f0b673c86d135afbd031c1f843318be421214ec7225db08b2f5ed84745f"
+      },
+      "name": "q-periapt-sdk-wasm-0.2.1.tgz"
+    }
+  ],
+  "completed": true,
+  "kind": "qperiapt.wasm_release_component",
+  "package_bindings": {
+    "browser-bridge": {
+      "artifacts": [
+        {
+          "bytes": 2127196,
+          "path": "release/0.2.1/assets/platform/q-periapt-sdk-wasm-0.2.1.tgz",
+          "sha256": "1fee9f0b673c86d135afbd031c1f843318be421214ec7225db08b2f5ed84745f"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 1014,
+          "path": "release/0.2.1/evidence/wasm/READBACK.json",
+          "sha256": "98121fa4ac6ff52aa83f6804ee7c74261e37b8973cb25013d41e94352beb6c8b"
+        }
+      ]
+    },
+    "browser-web": {
+      "artifacts": [
+        {
+          "bytes": 2127196,
+          "path": "release/0.2.1/assets/platform/q-periapt-sdk-wasm-0.2.1.tgz",
+          "sha256": "1fee9f0b673c86d135afbd031c1f843318be421214ec7225db08b2f5ed84745f"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 1014,
+          "path": "release/0.2.1/evidence/wasm/READBACK.json",
+          "sha256": "98121fa4ac6ff52aa83f6804ee7c74261e37b8973cb25013d41e94352beb6c8b"
+        }
+      ]
+    }
+  },
+  "records": [
+    {
+      "bytes": 1014,
+      "path": "release/0.2.1/evidence/wasm/READBACK.json",
+      "sha256": "98121fa4ac6ff52aa83f6804ee7c74261e37b8973cb25013d41e94352beb6c8b"
+    },
+    {
+      "bytes": 7541,
+      "path": "release/0.2.1/evidence/wasm/operator.py",
+      "sha256": "6df115824f975fd70d2e219512f51c1cdceefd1b54da7d6e87c592746f35910f"
+    },
+    {
+      "bytes": 3767,
+      "path": "release/0.2.1/evidence/wasm/INSTALLED_CONSUMER.json",
+      "sha256": "ab14674b2144d5acb8c50a9a5d6b98f2404c3535a7ad2da4008d857367efd83c"
+    },
+    {
+      "bytes": 3691,
+      "path": "release/0.2.1/evidence/wasm/producer/sdk-wasm-node24-minimum/INSTALLED_CONSUMER.json",
+      "sha256": "c3602701e08041cea64aa3f36224b08542e849c7a971ad5532b062f3716f7b44"
+    },
+    {
+      "bytes": 33982,
+      "path": "release/0.2.1/evidence/wasm/producer/sdk-wasm-browser/BROWSER_STORAGE.json",
+      "sha256": "aa6a0af20e221d0e58dc753ae5e24a9ba9e8dfeede50c00260d10eeb0859b333"
+    },
+    {
+      "bytes": 91556,
+      "path": "release/0.2.1/evidence/wasm/producer/continuity-browser/public/creation/RESULT.json",
+      "sha256": "ab91a92a397159366ad9e02018d4102796a8de7e1d8f539cd115f813fb98f5f9"
+    },
+    {
+      "bytes": 2872,
+      "path": "release/0.2.1/evidence/wasm/producer/continuity-browser/public/late/RESULT.json",
+      "sha256": "e0e73a0b63c190609199e5b9cfd0419c7b824675e7e7ec5186ccb6de18b317f7"
+    },
+    {
+      "bytes": 12237,
+      "path": "release/0.2.1/evidence/wasm/producer/browser-native-session/public/reverse/RESULT.json",
+      "sha256": "37f5fccaa5188737653f1cd7db60baa872dfe190241a2d2fd5acc6022cae059d"
+    },
+    {
+      "bytes": 12309,
+      "path": "release/0.2.1/evidence/wasm/producer/browser-required-witness/public/reverse/RESULT.json",
+      "sha256": "3e13b14b66826713bc0dee50404a780cd1f9627e94f9d719ed4a54a672f71817"
+    }
+  ],
+  "scope": "Fresh archive/source/license/package and Node/minimum-Node input binding; original complete browser storage, real quota/deadline, enrollment and bidirectional native/restart/required-Witness transcript readers replayed on retained public bytes. Original CI executed the runtimes. Shared browser/native engine is not an independent implementation; no TLS, Passkey, physical-device or power-loss claim.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

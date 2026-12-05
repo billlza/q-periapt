@@ -1,0 +1,153 @@
+{
+  "completed": true,
+  "key_sinks": 28,
+  "kind": "qperiapt.final_internal_review_component",
+  "raw_result_count": 5038,
+  "records": [
+    {
+      "bytes": 80931,
+      "path": "release/0.2.1/evidence/internal-review/HOSTED_RUN.json",
+      "sha256": "3cfdd2f786db60e7e4efd28646743fb274b7216b698e65a976d5555a1db703ac"
+    },
+    {
+      "bytes": 4440,
+      "path": "release/0.2.1/evidence/internal-review/ARTIFACTS.json",
+      "sha256": "bcb416a3d3c1dabe9f125478429fe56cd90cb852978e190e308fa7d6964eb1d3"
+    },
+    {
+      "bytes": 2998755,
+      "path": "release/0.2.1/evidence/internal-review/INVENTORY.json",
+      "sha256": "5e819363b60d4edf480938f3a5d1a134f0d8f74783acdf83502aa822ab98c76e"
+    },
+    {
+      "bytes": 1986252,
+      "path": "release/0.2.1/evidence/internal-review/SOURCE_DELTA.json",
+      "sha256": "c471685c817411e11bedfc87317c2042613144311fc98cb56d3c60b0e2a37f07"
+    },
+    {
+      "bytes": 3454,
+      "path": "release/0.2.1/evidence/internal-review/QUERY_PACKS.json",
+      "sha256": "079e1666fe30fb4b1dbe43ad27da5657e2df94e0954cfdcb6ee8ac9d01fc8ad0"
+    },
+    {
+      "bytes": 34118,
+      "path": "release/0.2.1/evidence/internal-review/ADDITIONAL_SOURCE_ASSESSMENTS.json",
+      "sha256": "4beb7a09454cc4e25daf0ee8bb836efeb9e6da44fa42fc184a4adcd6966c5515"
+    },
+    {
+      "bytes": 3753503,
+      "path": "release/0.2.1/evidence/internal-review/COMPARISON_DISPOSITIONS.json",
+      "sha256": "1b04ae124d88bf99855d493258e73cd87202d4fc261696545f52066b25bd3905"
+    },
+    {
+      "bytes": 10701,
+      "path": "release/0.2.1/evidence/internal-review/COMPARISON_REVIEW.md",
+      "sha256": "293cfd25e344581bb3f35f0a40935ae8a7174cd855a97d4a070085896311b914"
+    },
+    {
+      "bytes": 17847,
+      "path": "release/0.2.1/evidence/internal-review/raw/codeql-results-actions-47141170119-1-15743898392.zip",
+      "sha256": "66a562227d153fa73b33ef1dda274561ecab6dd9552371619e3ca92daf0ec58b"
+    },
+    {
+      "bytes": 68873,
+      "path": "release/0.2.1/evidence/internal-review/raw/codeql-results-c-cpp-47141170119-1-15743597565.zip",
+      "sha256": "6cbe6eddd6e153d21b66dad6a81beeaf04117db7bc81315cfc49fa29327dc543"
+    },
+    {
+      "bytes": 109861,
+      "path": "release/0.2.1/evidence/internal-review/raw/codeql-results-java-kotlin-47141170119-1-15743394538.zip",
+      "sha256": "e5dd8e7441eb84b8bba0f2cb480aa238ee0416bab808da1931269ea2de4110d7"
+    },
+    {
+      "bytes": 301605,
+      "path": "release/0.2.1/evidence/internal-review/raw/codeql-results-python-47141170119-1-15745920039.zip",
+      "sha256": "bb6a7b4f7cd3057a10c2aaff73742324d48eeef38fa2152c82722cb53223e763"
+    },
+    {
+      "bytes": 1027242,
+      "path": "release/0.2.1/evidence/internal-review/raw/codeql-rust-profile-macos-1-15754975789.zip",
+      "sha256": "1141c2366428df9b46d391032f23d413b710bab2461fbc9a20ed9c7b440550c4"
+    },
+    {
+      "bytes": 1017749,
+      "path": "release/0.2.1/evidence/internal-review/raw/codeql-rust-profile-native-1-15747058111.zip",
+      "sha256": "8c1696a6e66a02368ac8492b12aace8251596adcc949116f7d6906fcbae5cf07"
+    },
+    {
+      "bytes": 880885,
+      "path": "release/0.2.1/evidence/internal-review/raw/codeql-rust-profile-wasm-1-15747756838.zip",
+      "sha256": "6cbe1c0a155efa9f311e855fd7289d8825485838d055ce8ccbae8a9b845579fb"
+    },
+    {
+      "bytes": 932416,
+      "path": "release/0.2.1/evidence/internal-review/raw/codeql-rust-profile-windows-1-15746918475.zip",
+      "sha256": "cfcabd012d1773c0fc2f065853da7611ed131762e8874c4f6673cd452cfc54f2"
+    },
+    {
+      "bytes": 22772,
+      "path": "release/0.2.1/evidence/internal-review/raw/codeql-results-swift-47141170119-1-15748033105.zip",
+      "sha256": "1c7a7d243587a0132b403344538a3260ce8e4fb3b860bf27476dfd98bcb37e89"
+    },
+    {
+      "bytes": 8468,
+      "path": "release/0.2.1/evidence/internal-review/PR_ALERT_PLAN.json",
+      "sha256": "1441a55126c75453f728dc0b5dfd7cbd53a40a06a06a72a92b68702188c40b43"
+    },
+    {
+      "bytes": 515,
+      "path": "release/0.2.1/evidence/internal-review/pr-alerts/3470.json",
+      "sha256": "aa9eec49d9d64c18a7fc335324cb365f86ea260369a5ac9817e0a194b001afb3"
+    },
+    {
+      "bytes": 496,
+      "path": "release/0.2.1/evidence/internal-review/pr-alerts/3471.json",
+      "sha256": "59d59e00276e719fc0f81866cd9e50e9122a867e26e026461e0eaf12fe97e2d4"
+    },
+    {
+      "bytes": 524,
+      "path": "release/0.2.1/evidence/internal-review/pr-alerts/3472.json",
+      "sha256": "e04c66ee2db86b9b8f9aaaed0d49f1a5575caf54bc73f992726895f892ebc7ee"
+    },
+    {
+      "bytes": 505,
+      "path": "release/0.2.1/evidence/internal-review/pr-alerts/3473.json",
+      "sha256": "50dfbb63322828b32d5d40ec1c172b6711ad443fef24c912a73b355352ba343c"
+    },
+    {
+      "bytes": 528,
+      "path": "release/0.2.1/evidence/internal-review/pr-alerts/3474.json",
+      "sha256": "8f272cb8bfc1962bededc3ff74a672dc4ae489d8b2edc372ddd358dd0fbdca4f"
+    },
+    {
+      "bytes": 533,
+      "path": "release/0.2.1/evidence/internal-review/pr-alerts/3477.json",
+      "sha256": "9a80f11967bcb022ba7c135b6e744fdfddc203bc54b956b8d18d22d3848278ce"
+    },
+    {
+      "bytes": 520,
+      "path": "release/0.2.1/evidence/internal-review/pr-alerts/3478.json",
+      "sha256": "f8f1a1d80ffd5a14cf99175d27a22b663d162fbda1c7e5e6a1894d8750b63490"
+    },
+    {
+      "bytes": 4031,
+      "path": "release/0.2.1/evidence/internal-review/REVIEW.md",
+      "sha256": "ebbd6e8a9e104c695ef30cb610c3812d9f85a973f4a1ffe152915f9710aecaeb"
+    },
+    {
+      "bytes": 4324,
+      "path": "release/0.2.1/evidence/internal-review/REVIEWED_SOURCE_DELTAS.json",
+      "sha256": "30687a8ee5368d02f68a92cc561e8bd9098e4969a1198e7e828cd6d07380acac"
+    },
+    {
+      "bytes": 4550671,
+      "path": "release/0.2.1/evidence/internal-review/DISPOSITIONS.json",
+      "sha256": "89b3cd8fe26c3e595f209675bd4d314d06226bd16de202c2b2614560a7be0568"
+    }
+  ],
+  "scope": "The nine original analyses supplied 5038 results. The CodeQL version and rule metadata match the reviewed comparison source. For each current result the comparison bound its rule, sink, distinct related locations and ordered dataflow paths to an earlier disposition or to an explicit assessment at the selected source. The review covers the reported boundaries of these queries.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

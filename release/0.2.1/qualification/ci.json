@@ -1,0 +1,158 @@
+{
+  "completed": true,
+  "kind": "qperiapt.sdk_release_qualification",
+  "records": [
+    {
+      "bytes": 53993,
+      "path": "release/0.2.1/evidence/ci/MAIN_WORKFLOWS.json",
+      "sha256": "a3ea46ecadb3d13ea946162ebe27e422dae1bc4d8bb5a8d886bea551e677e2c0"
+    },
+    {
+      "bytes": 42302,
+      "path": "release/0.2.1/evidence/ci/PULL_CHECKS.json",
+      "sha256": "9a665277c7a4589b6f109f8239a566046f07781f121994c5cd65bac94dfcebe1"
+    },
+    {
+      "bytes": 8640,
+      "path": "release/0.2.1/evidence/ci/MAIN_ANDROID_RUNTIME.json",
+      "sha256": "42cb334ddc1781237618c2536065118a7b6a578a18f6690177dba5e31130ec54"
+    },
+    {
+      "bytes": 2522,
+      "path": "release/0.2.1/evidence/ci/MAIN_CODEQL.json",
+      "sha256": "63e4226da8623c44ec3421aafcfbf9e96d18add07e21a2521895d95a66aa36e8"
+    },
+    {
+      "bytes": 2440,
+      "path": "release/0.2.1/evidence/ci/PHYSICAL_ANDROID.json",
+      "sha256": "3aefc0b1d98673882fca73f9f08e3b3c2663778e9e1fabba3ce6a096188bdd03"
+    },
+    {
+      "bytes": 3,
+      "path": "release/0.2.1/evidence/ci/android-device/device-api.stdout",
+      "sha256": "b58a3da5fde2680191877ec88a1aa7d06927cc3b30cdf0d0db8c39b488891576"
+    },
+    {
+      "bytes": 10,
+      "path": "release/0.2.1/evidence/ci/android-device/device-abi.stdout",
+      "sha256": "7f10c3cd4593d1d6ded27d658e7c05216011c955c200aac551caad0c979d4d90"
+    },
+    {
+      "bytes": 85,
+      "path": "release/0.2.1/evidence/ci/android-device/install.stdout",
+      "sha256": "5c38b9ddf2f9a34b124eb6e0a694157d6df7f7aa623519912ff4c946e761c586"
+    },
+    {
+      "bytes": 87,
+      "path": "release/0.2.1/evidence/ci/android-device/instrument.stdout",
+      "sha256": "b002ea39928fc2826c622a793f78deae6f1e2ec2993cce31df7bb73cb6511df3"
+    },
+    {
+      "bytes": 8,
+      "path": "release/0.2.1/evidence/ci/android-device/uninstall.stdout",
+      "sha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0"
+    },
+    {
+      "bytes": 340,
+      "path": "release/0.2.1/evidence/ci/android-device/result.json",
+      "sha256": "75fa763de8f1420bd0a15e345b8b21d3cd6bc3b7ed7b714e707b03f8e06d64b6"
+    },
+    {
+      "bytes": 113,
+      "path": "release/0.2.1/evidence/ci/ANDROID_USB_TRANSPORT.json",
+      "sha256": "59ce887526d54f604986cd583d7eea382a8259b150b3431dc4710188d3374bde"
+    },
+    {
+      "bytes": 4554,
+      "path": "release/0.2.1/evidence/ci/PHYSICAL_ANDROID_SDK_CONSUMERS.json",
+      "sha256": "5304b6d05784681bddf038e1e2b6070d3a41aa86c7dda9d9c887d2daa2b041ec"
+    },
+    {
+      "bytes": 85,
+      "path": "release/0.2.1/evidence/ci/android-sdk-full/install.stdout",
+      "sha256": "496a5e2217c095b9aa69aab75e43f416cd05e0bf7f62860d527e730e8fd7fee6"
+    },
+    {
+      "bytes": 620,
+      "path": "release/0.2.1/evidence/ci/android-sdk-full/instrumentation.stdout",
+      "sha256": "5f089e69ffb6a7ba40963466743cdd7b2d05849507a399abf3224fba8d71a6af"
+    },
+    {
+      "bytes": 129,
+      "path": "release/0.2.1/evidence/ci/android-sdk-full/logcat.txt",
+      "sha256": "9664a7b0ec3a6174f6402629933359ead922462c7f96cfa61196f995535b5af7"
+    },
+    {
+      "bytes": 233,
+      "path": "release/0.2.1/evidence/ci/android-sdk-full/result.json",
+      "sha256": "975fd8ba62441de6eb6b7af0f66723269ad7b03cbf19c8ddf6432799f2425797"
+    },
+    {
+      "bytes": 77,
+      "path": "release/0.2.1/evidence/ci/android-sdk-full/result.txt",
+      "sha256": "d643deedb2997340e3b218045b5fec9c33c5d6ec17e99f6fad274a2a833ef014"
+    },
+    {
+      "bytes": 8,
+      "path": "release/0.2.1/evidence/ci/android-sdk-full/uninstall.stdout",
+      "sha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0"
+    },
+    {
+      "bytes": 85,
+      "path": "release/0.2.1/evidence/ci/android-sdk-minimal/install.stdout",
+      "sha256": "8672a30199ac8daadbaff5e607adc42b97db34b6159d02ec84bae022c17ed8a0"
+    },
+    {
+      "bytes": 504,
+      "path": "release/0.2.1/evidence/ci/android-sdk-minimal/instrumentation.stdout",
+      "sha256": "33272e5bbda16d90fb0e097568dffab0d468903d4cbb47a93255dcf4dec5f87b"
+    },
+    {
+      "bytes": 129,
+      "path": "release/0.2.1/evidence/ci/android-sdk-minimal/logcat.txt",
+      "sha256": "0dd989ac7c92c27be0b5c84c640f99f9e26c935d33322c21325a251c2565d422"
+    },
+    {
+      "bytes": 147,
+      "path": "release/0.2.1/evidence/ci/android-sdk-minimal/result.json",
+      "sha256": "e92e28e6905017d5c70e66264d79a73858c62893c9f2a3d06401dc590e3f4c2d"
+    },
+    {
+      "bytes": 77,
+      "path": "release/0.2.1/evidence/ci/android-sdk-minimal/result.txt",
+      "sha256": "2b746387543e4dce9f7db2dda5f0b174a8d75fde81d3b5b9080cd845c0a9e228"
+    },
+    {
+      "bytes": 8,
+      "path": "release/0.2.1/evidence/ci/android-sdk-minimal/uninstall.stdout",
+      "sha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0"
+    },
+    {
+      "bytes": 5324,
+      "path": "release/0.2.1/evidence/ci/PHYSICAL_WINDOWS.json",
+      "sha256": "f1971dd5f6f399b0122d11b435a0fa7601153c9853efb630d3a68e6bff1c4c24"
+    },
+    {
+      "bytes": 2207,
+      "path": "release/0.2.1/evidence/ci/FORMAL_WITNESS.json",
+      "sha256": "1728c4eb486415d89094e0d21e5689d5a5c4698a9c70fea965b33fe3f707f4c9"
+    },
+    {
+      "bytes": 32020,
+      "path": "release/0.2.1/evidence/MAIN_INTEGRATION.json",
+      "sha256": "b57837cf7925df63748486c02eedeeca5f3bcc698166f2de4bbaa191d1b54dbc"
+    },
+    {
+      "bytes": 3409,
+      "path": "release/0.2.1/evidence/sdk-android/PHYSICAL_SDK_READBACK.json",
+      "sha256": "75625e0a6b90bd9cb6454a4bf469710aaa0c2954b5e9e79ffa0fb253167fea8b"
+    }
+  ],
+  "role": "ci",
+  "schema_version": 1,
+  "scope": "Merged PR 215 through the protected main branch. Both merge parents and the Git tree were verified. All 33 required PR checks and their main counterparts passed. Individual workflow and job records, including actual Android emulator and dependent replay outcomes, are retained alongside the byte-matched physical Android SDK assessment. The standalone macOS Witness and physical Windows records identify their operations and original readbacks.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

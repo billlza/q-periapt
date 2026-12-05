@@ -1,0 +1,343 @@
+{
+  "assets": [
+    {
+      "file": {
+        "bytes": 152124775,
+        "path": "release/0.2.1/assets/platform/CONTINUITY_SWIFT_DEBUG_LIFECYCLE_EVIDENCE.zip",
+        "sha256": "74890faa21d1faa7951fe777e876c1ddc924f3b4e6c84e8342f7108f4370b34c"
+      },
+      "name": "CONTINUITY_SWIFT_DEBUG_LIFECYCLE_EVIDENCE.zip"
+    },
+    {
+      "file": {
+        "bytes": 19350529,
+        "path": "release/0.2.1/assets/platform/q-periapt-continuity-swift-0.2.1-debug.zip",
+        "sha256": "08a13388c042634b9f736b41d2450b33ff33d0afe36e6a5e570dd2c7f066012a"
+      },
+      "name": "q-periapt-continuity-swift-0.2.1-debug.zip"
+    },
+    {
+      "file": {
+        "bytes": 151177620,
+        "path": "release/0.2.1/assets/platform/CONTINUITY_SWIFT_RELEASE_LIFECYCLE_EVIDENCE.zip",
+        "sha256": "d1ece35614592e1bfa13f18eaf26e7c0b1c6cf060fe6565358797a64496b604e"
+      },
+      "name": "CONTINUITY_SWIFT_RELEASE_LIFECYCLE_EVIDENCE.zip"
+    },
+    {
+      "file": {
+        "bytes": 12439497,
+        "path": "release/0.2.1/assets/platform/q-periapt-continuity-swift-0.2.1-release.zip",
+        "sha256": "95aa38723a7ed36bbc6d0a0317c2af52a5399c4b04c8b838a538a689a2b1fe69"
+      },
+      "name": "q-periapt-continuity-swift-0.2.1-release.zip"
+    },
+    {
+      "file": {
+        "bytes": 20389353,
+        "path": "release/0.2.1/assets/platform/QPeriaptContinuity-Apple-0.2.1-r1.zip",
+        "sha256": "98f94eed274eadd1a92f5259c26f97dee1bd6ed2e4c662dc213e6d4b34891ca2"
+      },
+      "name": "QPeriaptContinuity-Apple-0.2.1-r1.zip"
+    },
+    {
+      "file": {
+        "bytes": 134631879,
+        "path": "release/0.2.1/assets/platform/CONTINUITY_KOTLIN_DEBUG_LIFECYCLE_EVIDENCE.zip",
+        "sha256": "dea82e6645980c9e46e912963d23ae295ca4eb62cc383e0b2e04a6a64a5d00d3"
+      },
+      "name": "CONTINUITY_KOTLIN_DEBUG_LIFECYCLE_EVIDENCE.zip"
+    },
+    {
+      "file": {
+        "bytes": 19542888,
+        "path": "release/0.2.1/assets/platform/q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-debug.zip",
+        "sha256": "823a3869cbc0e766f164744f930df664039a9c1798c2e88b620252a9be155c8f"
+      },
+      "name": "q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-debug.zip"
+    },
+    {
+      "file": {
+        "bytes": 133550861,
+        "path": "release/0.2.1/assets/platform/CONTINUITY_KOTLIN_RELEASE_LIFECYCLE_EVIDENCE.zip",
+        "sha256": "2d5b69305ca77802ca9e1be35b43362b5a30137139de8248ff43e2ed45143a7b"
+      },
+      "name": "CONTINUITY_KOTLIN_RELEASE_LIFECYCLE_EVIDENCE.zip"
+    },
+    {
+      "file": {
+        "bytes": 12631856,
+        "path": "release/0.2.1/assets/platform/q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-release.zip",
+        "sha256": "a9f47b3aeccccc39ba917b7bd5477ed558e8c801a80d9ba30eb28a0636a82383"
+      },
+      "name": "q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-release.zip"
+    },
+    {
+      "file": {
+        "bytes": 81371483,
+        "path": "release/0.2.1/assets/platform/CONTINUITY_ANDROID_DEBUG_LIFECYCLE_EVIDENCE.zip",
+        "sha256": "25323461578a250069fe1767e16141f0d38c63459320f47523fb4b6e98d18331"
+      },
+      "name": "CONTINUITY_ANDROID_DEBUG_LIFECYCLE_EVIDENCE.zip"
+    },
+    {
+      "file": {
+        "bytes": 81505634,
+        "path": "release/0.2.1/assets/platform/CONTINUITY_ANDROID_RELEASE_LIFECYCLE_EVIDENCE.zip",
+        "sha256": "5acdeacc53d2f6f1ed463b15fd30d7697baaf8f7f7d2ce0e76b4bace712bdfe7"
+      },
+      "name": "CONTINUITY_ANDROID_RELEASE_LIFECYCLE_EVIDENCE.zip"
+    },
+    {
+      "file": {
+        "bytes": 75141,
+        "path": "release/0.2.1/assets/platform/CONTINUITY_FOREIGN_READBACK.zip",
+        "sha256": "fcb3a6f2b9af9e1f3a0218ec0c5e12ed1903ebbcfd3d86700f2528e540483eb9"
+      },
+      "name": "CONTINUITY_FOREIGN_READBACK.zip"
+    }
+  ],
+  "completed": true,
+  "kind": "qperiapt.continuity_foreign_release_component",
+  "package_bindings": {
+    "continuity-android": {
+      "artifacts": [],
+      "assessments": [
+        {
+          "bytes": 2116,
+          "path": "release/0.2.1/evidence/continuity-foreign/CONTINUITY_PROFILE_COVERAGE.json",
+          "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+        },
+        {
+          "bytes": 3424,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-debug/READBACK.json",
+          "sha256": "41bafa70374544778893675b60ec1b50b74aa94aa4f2a2638b649708b78b7ca5"
+        },
+        {
+          "bytes": 3428,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-release/READBACK.json",
+          "sha256": "5d2d33ecd87b247109f4a04eef9bbfa3e8ed06b373a247dde0bbb505dd1b7333"
+        }
+      ]
+    },
+    "continuity-engine": {
+      "artifacts": [],
+      "assessments": [
+        {
+          "bytes": 2116,
+          "path": "release/0.2.1/evidence/continuity-foreign/CONTINUITY_PROFILE_COVERAGE.json",
+          "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+        },
+        {
+          "bytes": 14354,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-debug/READBACK.json",
+          "sha256": "5175677e2ad397849369a8a25d6ab102ae72b054f867d1735c2ddcc184875540"
+        },
+        {
+          "bytes": 14394,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-release/READBACK.json",
+          "sha256": "7631a4d9bad701218d42a8bcd273736af7db6e31e0e8c58f63443356a9de438a"
+        },
+        {
+          "bytes": 10242,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-debug/READBACK.json",
+          "sha256": "25d115bf6bc406ef85e007d22c1ae7eeacc650142e91c0899ca2f607f3b0a50f"
+        },
+        {
+          "bytes": 10254,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-release/READBACK.json",
+          "sha256": "2ca39ccd530c59275e9a1589185f2bd3dfa466c6dc41121e4554f243417e8044"
+        },
+        {
+          "bytes": 3424,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-debug/READBACK.json",
+          "sha256": "41bafa70374544778893675b60ec1b50b74aa94aa4f2a2638b649708b78b7ca5"
+        },
+        {
+          "bytes": 3428,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-release/READBACK.json",
+          "sha256": "5d2d33ecd87b247109f4a04eef9bbfa3e8ed06b373a247dde0bbb505dd1b7333"
+        }
+      ]
+    },
+    "continuity-kotlin": {
+      "artifacts": [
+        {
+          "bytes": 19542888,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-debug.zip",
+          "sha256": "823a3869cbc0e766f164744f930df664039a9c1798c2e88b620252a9be155c8f"
+        },
+        {
+          "bytes": 12631856,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-release.zip",
+          "sha256": "a9f47b3aeccccc39ba917b7bd5477ed558e8c801a80d9ba30eb28a0636a82383"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 2116,
+          "path": "release/0.2.1/evidence/continuity-foreign/CONTINUITY_PROFILE_COVERAGE.json",
+          "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+        },
+        {
+          "bytes": 10242,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-debug/READBACK.json",
+          "sha256": "25d115bf6bc406ef85e007d22c1ae7eeacc650142e91c0899ca2f607f3b0a50f"
+        },
+        {
+          "bytes": 10254,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-release/READBACK.json",
+          "sha256": "2ca39ccd530c59275e9a1589185f2bd3dfa466c6dc41121e4554f243417e8044"
+        }
+      ],
+      "metadata": {
+        "bytes": 856,
+        "path": "release/0.2.1/distributions/continuity-kotlin.json",
+        "sha256": "d3fa1315690b97cab29e48a42a664966b243f8e707be6fb6bd3b0ae2f0c3b682"
+      }
+    },
+    "continuity-native": {
+      "artifacts": [],
+      "assessments": [
+        {
+          "bytes": 2116,
+          "path": "release/0.2.1/evidence/continuity-foreign/CONTINUITY_PROFILE_COVERAGE.json",
+          "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+        },
+        {
+          "bytes": 14354,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-debug/READBACK.json",
+          "sha256": "5175677e2ad397849369a8a25d6ab102ae72b054f867d1735c2ddcc184875540"
+        },
+        {
+          "bytes": 14394,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-release/READBACK.json",
+          "sha256": "7631a4d9bad701218d42a8bcd273736af7db6e31e0e8c58f63443356a9de438a"
+        },
+        {
+          "bytes": 10242,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-debug/READBACK.json",
+          "sha256": "25d115bf6bc406ef85e007d22c1ae7eeacc650142e91c0899ca2f607f3b0a50f"
+        },
+        {
+          "bytes": 10254,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-release/READBACK.json",
+          "sha256": "2ca39ccd530c59275e9a1589185f2bd3dfa466c6dc41121e4554f243417e8044"
+        },
+        {
+          "bytes": 3424,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-debug/READBACK.json",
+          "sha256": "41bafa70374544778893675b60ec1b50b74aa94aa4f2a2638b649708b78b7ca5"
+        },
+        {
+          "bytes": 3428,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-release/READBACK.json",
+          "sha256": "5d2d33ecd87b247109f4a04eef9bbfa3e8ed06b373a247dde0bbb505dd1b7333"
+        }
+      ]
+    },
+    "continuity-swift": {
+      "artifacts": [
+        {
+          "bytes": 20389353,
+          "path": "release/0.2.1/assets/platform/QPeriaptContinuity-Apple-0.2.1-r1.zip",
+          "sha256": "98f94eed274eadd1a92f5259c26f97dee1bd6ed2e4c662dc213e6d4b34891ca2"
+        },
+        {
+          "bytes": 19350529,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-swift-0.2.1-debug.zip",
+          "sha256": "08a13388c042634b9f736b41d2450b33ff33d0afe36e6a5e570dd2c7f066012a"
+        },
+        {
+          "bytes": 12439497,
+          "path": "release/0.2.1/assets/platform/q-periapt-continuity-swift-0.2.1-release.zip",
+          "sha256": "95aa38723a7ed36bbc6d0a0317c2af52a5399c4b04c8b838a538a689a2b1fe69"
+        }
+      ],
+      "assessments": [
+        {
+          "bytes": 2116,
+          "path": "release/0.2.1/evidence/continuity-foreign/CONTINUITY_PROFILE_COVERAGE.json",
+          "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+        },
+        {
+          "bytes": 14354,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-debug/READBACK.json",
+          "sha256": "5175677e2ad397849369a8a25d6ab102ae72b054f867d1735c2ddcc184875540"
+        },
+        {
+          "bytes": 14394,
+          "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-release/READBACK.json",
+          "sha256": "7631a4d9bad701218d42a8bcd273736af7db6e31e0e8c58f63443356a9de438a"
+        }
+      ],
+      "metadata": {
+        "bytes": 1009,
+        "path": "release/0.2.1/distributions/continuity-swift.json",
+        "sha256": "47026187bc18d983f5ef629f74b7e16d033132fdd95b882da946aed3f68ee382"
+      }
+    }
+  },
+  "records": [
+    {
+      "bytes": 2116,
+      "path": "release/0.2.1/evidence/continuity-foreign/CONTINUITY_PROFILE_COVERAGE.json",
+      "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+    },
+    {
+      "bytes": 457,
+      "path": "release/0.2.1/evidence/continuity-foreign/COVERAGE_ARTIFACT.json",
+      "sha256": "ee5925dd2d7efbc02bfeed94e26e5148d8e8dd74970b5ca1494ec06cfc7feb70"
+    },
+    {
+      "bytes": 2116,
+      "path": "release/0.2.1/evidence/continuity-foreign/FRESH_PROFILE_COVERAGE.json",
+      "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+    },
+    {
+      "bytes": 14354,
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-debug/READBACK.json",
+      "sha256": "5175677e2ad397849369a8a25d6ab102ae72b054f867d1735c2ddcc184875540"
+    },
+    {
+      "bytes": 14394,
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-release/READBACK.json",
+      "sha256": "7631a4d9bad701218d42a8bcd273736af7db6e31e0e8c58f63443356a9de438a"
+    },
+    {
+      "bytes": 10242,
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-debug/READBACK.json",
+      "sha256": "25d115bf6bc406ef85e007d22c1ae7eeacc650142e91c0899ca2f607f3b0a50f"
+    },
+    {
+      "bytes": 10254,
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-release/READBACK.json",
+      "sha256": "2ca39ccd530c59275e9a1589185f2bd3dfa466c6dc41121e4554f243417e8044"
+    },
+    {
+      "bytes": 3424,
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-debug/READBACK.json",
+      "sha256": "41bafa70374544778893675b60ec1b50b74aa94aa4f2a2638b649708b78b7ca5"
+    },
+    {
+      "bytes": 3428,
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-release/READBACK.json",
+      "sha256": "5d2d33ecd87b247109f4a04eef9bbfa3e8ed06b373a247dde0bbb505dd1b7333"
+    },
+    {
+      "bytes": 9559,
+      "path": "release/0.2.1/evidence/continuity-foreign/ORIGINAL_CAPTURES.json",
+      "sha256": "bf41dbfa06f27c2b3af4f78844273cbb74d6024415538510ac63799e5d95f608"
+    },
+    {
+      "bytes": 14085,
+      "path": "release/0.2.1/evidence/continuity-foreign/staging-operator.py",
+      "sha256": "b45978a08416f73cd5ef12d017c0d703d525119ee24e553b2025284ee1ae3dbf"
+    }
+  ],
+  "scope": "Six complete original hosted captures are preserved. The main evidence archive retains their readback decisions and the byte-identical hosted profile join, without duplicating nested multi-megabyte execution reports already present in the complete public captures. Fresh static inspection stdout/stderr and the reader are retained separately. This packaging adds no runtime or physical-device claim.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "actions": {
+    "current_archive_sha256": "66a562227d153fa73b33ef1dda274561ecab6dd9552371619e3ca92daf0ec58b",
+    "driver": [
+      "CodeQL",
+      null,
+      "2.27.4"
+    ],
+    "previous_archive_sha256": "9ecc9908209b7fd5b3698c3c8d2430c3c412913cb886a3ee5d679cc856c914ff",
+    "query_definitions_sha256": "f8ade975efc6fd3ab079fe7fd1e34f90a62f5f65c3b931d9e6efc108031c2e5f"
+  },
+  "c-cpp": {
+    "current_archive_sha256": "6cbe6eddd6e153d21b66dad6a81beeaf04117db7bc81315cfc49fa29327dc543",
+    "driver": [
+      "CodeQL",
+      null,
+      "2.27.4"
+    ],
+    "previous_archive_sha256": "1f71cb0893c5ffdf80653da1d788cf2ee4a626afb781fe8c1f82448ff1f62dee",
+    "query_definitions_sha256": "1f4b1b9e3a09cd139a67975c38a3321344ec05e16ede41f0b15db3273a8fb26b"
+  },
+  "java-kotlin": {
+    "current_archive_sha256": "e5dd8e7441eb84b8bba0f2cb480aa238ee0416bab808da1931269ea2de4110d7",
+    "driver": [
+      "CodeQL",
+      null,
+      "2.27.4"
+    ],
+    "previous_archive_sha256": "7c617f0a1c42419927abcdaae19220f5711ea9a3442558dab4652916fac85429",
+    "query_definitions_sha256": "23f48a6c7329e97c1215e9bd66afa8d531ed4c338e3a3bc215b05e125ff03a95"
+  },
+  "python": {
+    "current_archive_sha256": "bb6a7b4f7cd3057a10c2aaff73742324d48eeef38fa2152c82722cb53223e763",
+    "driver": [
+      "CodeQL",
+      null,
+      "2.27.4"
+    ],
+    "previous_archive_sha256": "0439153a769f53730564e88109fc496cfa8037cc3480859d2c778cb87fb94a60",
+    "query_definitions_sha256": "e102b8567b78a71080eb85a15ae0d6f2885ac30b6cbc28a5d13d7c4a60ebb768"
+  },
+  "rust-macos": {
+    "current_archive_sha256": "1141c2366428df9b46d391032f23d413b710bab2461fbc9a20ed9c7b440550c4",
+    "driver": [
+      "CodeQL",
+      null,
+      "2.27.4"
+    ],
+    "previous_archive_sha256": "29dc7c8542ce20a136bc1c4eb272a3d0049e4773927841a426cfd77d2c711fc0",
+    "query_definitions_sha256": "19e0c051540411119b8edc1519cdfa4a814d6b9f50e8c04e42e23101d890d757"
+  },
+  "rust-native": {
+    "current_archive_sha256": "8c1696a6e66a02368ac8492b12aace8251596adcc949116f7d6906fcbae5cf07",
+    "driver": [
+      "CodeQL",
+      null,
+      "2.27.4"
+    ],
+    "previous_archive_sha256": "145d5199d0336951868c6bd5902abe32dfdd541315fef394ef8edfcf19980a24",
+    "query_definitions_sha256": "19e0c051540411119b8edc1519cdfa4a814d6b9f50e8c04e42e23101d890d757"
+  },
+  "rust-wasm": {
+    "current_archive_sha256": "6cbe1c0a155efa9f311e855fd7289d8825485838d055ce8ccbae8a9b845579fb",
+    "driver": [
+      "CodeQL",
+      null,
+      "2.27.4"
+    ],
+    "previous_archive_sha256": "d399329a92fb8756f88d641e46521342ca000900f1906228bc50849d265cafe7",
+    "query_definitions_sha256": "19e0c051540411119b8edc1519cdfa4a814d6b9f50e8c04e42e23101d890d757"
+  },
+  "rust-windows": {
+    "current_archive_sha256": "cfcabd012d1773c0fc2f065853da7611ed131762e8874c4f6673cd452cfc54f2",
+    "driver": [
+      "CodeQL",
+      null,
+      "2.27.4"
+    ],
+    "previous_archive_sha256": "ee631b5d6ae113600a0efe16e522a75ec8dc1c26a112fe5f4deea8388e8904c9",
+    "query_definitions_sha256": "19e0c051540411119b8edc1519cdfa4a814d6b9f50e8c04e42e23101d890d757"
+  },
+  "swift": {
+    "current_archive_sha256": "1c7a7d243587a0132b403344538a3260ce8e4fb3b860bf27476dfd98bcb37e89",
+    "driver": [
+      "CodeQL",
+      null,
+      "2.27.4"
+    ],
+    "previous_archive_sha256": "f6a37af48ed6c0425d248bbfca46d1ac31d99aafc799ebe68bbadf6ced60d542",
+    "query_definitions_sha256": "d23206d07db3708d6f5a1626599e2980830b21cdd5e2aa8c710e16212fdc3f8a"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "certificate": {
+    "issuer": "/CN=Developer ID Certification Authority/OU=Apple Certification Authority/O=Apple Inc./C=US",
+    "notAfter": "Feb  1 22:12:15 2027 GMT",
+    "notBefore": "Oct 28 20:11:01 2026 GMT",
+    "serial": "59517E25D89503E7",
+    "sha1": "4c727f97a10e1721685e13d339d04047265eeccf",
+    "sha256": "6c8412fd1c9faeb286eefe4518d20d500ed911cfe5695020f125b73b89a509b3",
+    "subject": "/UID=YKUPL7Z869/CN=Developer ID Application: Zi ang Li (YKUPL7Z869)/OU=YKUPL7Z869/O=Zi ang Li/C=US"
+  },
+  "kind": "qperiapt.apple_xcframework_signature",
+  "profile": "sdk-021",
+  "schema_version": 2,
+  "sealed_resources": {
+    "code_resources_sha256": "e21c702e87806dc4bff93004f46dea84163de678358dd22614eeee3f3604e7ba",
+    "static_libraries": {
+      "ios-arm64/libq_periapt_ffi_abi2.a": "95776d7ca5788df3617d80f5828745c9001678a0755855188980dca2f1e620aa",
+      "ios-arm64_x86_64-simulator/libq_periapt_ffi_abi2.a": "7eabfe2f1ef07d06ec6333f6ad898766268a39973ef43d18ba7acffb7c595261",
+      "macos-arm64/libq_periapt_ffi_abi2.a": "67bb0b524022f9c809d071ead8ea62ddf2b2aa8e2d2fedc9b749fb37aef9f903"
+    }
+  },
+  "signature": {
+    "authority": "Developer ID Application: Zi ang Li (YKUPL7Z869)",
+    "authority_chain": [
+      "Developer ID Application: Zi ang Li (YKUPL7Z869)",
+      "Developer ID Certification Authority",
+      "Apple Root CA"
+    ],
+    "cdhash": "35e7a80e75ce582646a41ca610334dc94d767f2b",
+    "code_directory_flags": "none",
+    "format": "bundle",
+    "hardened_runtime": false,
+    "identifier": "CQPeriapt",
+    "identity_class": "Developer ID Application",
+    "secure_timestamp": "4 Dec 2026 at 01:46:03",
+    "strict_verification": true,
+    "team_id": "YKUPL7Z869"
+  }
+}

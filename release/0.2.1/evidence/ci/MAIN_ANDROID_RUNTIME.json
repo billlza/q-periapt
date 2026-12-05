@@ -1,0 +1,186 @@
+{
+  "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+  "completed": true,
+  "identical_whole_aar": true,
+  "jobs": {
+    "abi2-android-sdk-021-aar": {
+      "archive_sha256": "be1780eec32c8277492042e6f8e4fe25d1cdd3e3fc83546625a237b6e835d67f",
+      "artifact": 15810755043,
+      "job": 144811885360,
+      "log_sha256": "9a2bbc17c63a8788bda2c6c5f8cffbf2131c7c9865ab9b46fc7c6512211d239d",
+      "run": 47264550715
+    },
+    "abi2-android-sdk-021-export-api23-4k-x86_64": {
+      "archive_sha256": "6fe696e242c28dfbef661bf58b5d3b71bf75cc20a17c2af31526f12d22181e07",
+      "artifact": 15815988749,
+      "job": 144825412792,
+      "log_sha256": "c122a441e7dae362f1875afac4235b3c331b2b8801bc13bdd7273f2a067252e3",
+      "run": 47264550715
+    },
+    "abi2-android-sdk-021-export-api35-16k-x86_64": {
+      "archive_sha256": "cbe89d5f8ff1f6490c2886635931077a1d3392f52ae4a19d472b4b6387d1aefa",
+      "artifact": 15815064747,
+      "job": 144825412764,
+      "log_sha256": "54cef25b334fff1795379308db5cce09549cb8ed6e07aa618d1c9fc590c249b4",
+      "run": 47264550715
+    },
+    "abi2-android-sdk-021-replay-api23-4k-x86_64": {
+      "archive_sha256": "38a449a63c2d38cf56b77e2696bead2c400388ff6478dbf38e3a7b15905ea69b",
+      "artifact": 15817101701,
+      "job": 144874536488,
+      "log_sha256": "c05d824588f694032ad86a8ff96888ca26eb1a849aac3e93d36876dfa7b747f9",
+      "run": 47264550715
+    },
+    "abi2-android-sdk-021-replay-api35-16k-x86_64": {
+      "archive_sha256": "59e32c3c4e10b363f77a2d2ea1499811d7a6732d8027867cb27b56a983280b73",
+      "artifact": 15816546335,
+      "job": 144874536440,
+      "log_sha256": "e50ceadcaa41a184212f3cd83573b9c30df66ba2d578345f5693d4952b039dc0",
+      "run": 47264550715
+    },
+    "abi2-android-sdk-021-runtime-api23-4k-x86_64": {
+      "archive_sha256": "98cb25c5cf20ad19f565fbaa0c1fbace95f015ebaff20b930fffbea2e39b09c3",
+      "artifact": 15815918810,
+      "job": 144825412792,
+      "log_sha256": "c122a441e7dae362f1875afac4235b3c331b2b8801bc13bdd7273f2a067252e3",
+      "run": 47264550715
+    },
+    "abi2-android-sdk-021-runtime-api35-16k-x86_64": {
+      "archive_sha256": "38e543fa7c00e402d46ef2073c7c164885cd9feb33768a2ebf7c01f58675fd35",
+      "artifact": 15816545286,
+      "job": 144825412764,
+      "log_sha256": "54cef25b334fff1795379308db5cce09549cb8ed6e07aa618d1c9fc590c249b4",
+      "run": 47264550715
+    }
+  },
+  "kind": "qperiapt.post_merge_android_sdk_replay",
+  "original_main_manifest_sha256": "92a31b44e410432546c884e096ac937d7019652de2bf3e44b93303587e204374",
+  "portable_readback_sha256": "33bae7746ffb810226b5043f85fc51832f8801a330a1be091a7aa8a46006ef77",
+  "portable_reader_sha256": "402ef21224316ae0692de0d7035cd5d91d299ff7190fc5ec5f71c3c7f998a109",
+  "profiles": [
+    {
+      "aar_manifest_sha256": "92a31b44e410432546c884e096ac937d7019652de2bf3e44b93303587e204374",
+      "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+      "agp_version": "9.4.1",
+      "apk_sha256": "c1c793c597580588ba1da606a252ec193210d58670d38c06cf3356a6769fd67c",
+      "build_receipt_sha256": "568f0280868c30b0712fd5095121f2b2c366cf1cdbc93ee180b9039ddec6584a",
+      "gradle_version": "9.7.1",
+      "passed_tests": [
+        "sdkOwnersAndPurposeKeys",
+        "sdkExpertCancellationAndInputSnapshot",
+        "sdkSignedPolicyRevocationAndRecovery"
+      ],
+      "profile": "agp_sdk_full_release",
+      "proof_sha256": "d6f4de001ec6d7c3753215b676eafb3c47f645a6f7b268dbba9e2faa2b35ba9f",
+      "result_json_sha256": "7d4f2618ab90ba40f0957daa3403c8170d41674b5cfc2e111c260c2be0fcec15",
+      "run_id": "c09ab351b8206a55d6ea3dda04e9d87e",
+      "runtime_target": {
+        "abi": "x86_64",
+        "kind": "emulator",
+        "page_size": 4096,
+        "sdk": 23
+      },
+      "source_commit": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+      "source_tree_sha256": "666ac103bf81c4c24edcf1fe954162c43f051756a6c8e5ae92103473fec7d891"
+    },
+    {
+      "aar_manifest_sha256": "92a31b44e410432546c884e096ac937d7019652de2bf3e44b93303587e204374",
+      "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+      "agp_version": "9.4.1",
+      "apk_sha256": "17dac8762e71d3c577c284c81d4b3003660aef02ed490ad4052c0f8aa5f1f3a9",
+      "build_receipt_sha256": "49a383000e393f872df32bcd9ce5c76d1b09066e2df71c7c543646d84c449449",
+      "gradle_version": "9.7.1",
+      "passed_tests": [
+        "runtimeVersionOnly"
+      ],
+      "profile": "agp_sdk_minimal_release",
+      "proof_sha256": "f4b971c704cfe6c019773f635aa16a27cf097de1066aa4d944dabed38d45d87f",
+      "result_json_sha256": "1b42011e28abba8fe1b76fdd14016323b69a10879e5d04d3f32f8db5c287c4f5",
+      "run_id": "d2bca16b16a9477f74de1fbf7f6461dd",
+      "runtime_target": {
+        "abi": "x86_64",
+        "kind": "emulator",
+        "page_size": 4096,
+        "sdk": 23
+      },
+      "source_commit": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+      "source_tree_sha256": "666ac103bf81c4c24edcf1fe954162c43f051756a6c8e5ae92103473fec7d891"
+    },
+    {
+      "aar_manifest_sha256": "92a31b44e410432546c884e096ac937d7019652de2bf3e44b93303587e204374",
+      "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+      "agp_version": "9.4.1",
+      "apk_sha256": "2e0f3dbcbb4faf1c91887ed60053a0e107f68fa36aa6b2b9fb62b7d36a00ed3b",
+      "build_receipt_sha256": "1dad4fe7ef5a0cf83d353b8a0be9a32939a2eafb83d95c49ea0ed0c0e02cefee",
+      "gradle_version": "9.7.1",
+      "passed_tests": [
+        "sdkOwnersAndPurposeKeys",
+        "sdkExpertCancellationAndInputSnapshot",
+        "sdkSignedPolicyRevocationAndRecovery"
+      ],
+      "profile": "agp_sdk_full_release",
+      "proof_sha256": "344b5f7a6231f5db3ebbbc8428279d42ef8245c8e1f241909b37d071dbf2b4d0",
+      "result_json_sha256": "7e606dd270b663829abbd991f1c70f04c4de1ce2140589796d72b56847a00462",
+      "run_id": "18972cc89bee126806b2a77126b05db1",
+      "runtime_target": {
+        "abi": "x86_64",
+        "kind": "emulator",
+        "page_size": 16384,
+        "sdk": 35
+      },
+      "source_commit": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+      "source_tree_sha256": "666ac103bf81c4c24edcf1fe954162c43f051756a6c8e5ae92103473fec7d891"
+    },
+    {
+      "aar_manifest_sha256": "92a31b44e410432546c884e096ac937d7019652de2bf3e44b93303587e204374",
+      "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+      "agp_version": "9.4.1",
+      "apk_sha256": "35d83afac5ebd9e8ee72ed15f65d32f0da63cb46f6dcf294078954738318b90a",
+      "build_receipt_sha256": "9f9cb7759cb67f738102bd2febd522ac9699d3e1dd2a910b5ba1b3b7a8a52db1",
+      "gradle_version": "9.7.1",
+      "passed_tests": [
+        "runtimeVersionOnly"
+      ],
+      "profile": "agp_sdk_minimal_release",
+      "proof_sha256": "56fc75e87662cb5564bc4e56abf9d343c74c9176f888d8c9816a2dee67c4633a",
+      "result_json_sha256": "50e47598971a0eaa9a702570b8c6a62c2b9eacb2ead2107547ff321b6a7ed501",
+      "run_id": "ea98d1c6c1d32646b6e4764b175b6f69",
+      "runtime_target": {
+        "abi": "x86_64",
+        "kind": "emulator",
+        "page_size": 16384,
+        "sdk": 35
+      },
+      "source_commit": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+      "source_tree_sha256": "666ac103bf81c4c24edcf1fe954162c43f051756a6c8e5ae92103473fec7d891"
+    }
+  ],
+  "public_companion_assets": [
+    {
+      "file": {
+        "bytes": 52710996,
+        "path": "release/0.2.1/assets/platform/abi2-android-sdk-021-export-api35-16k-x86_64.zip",
+        "sha256": "cbe89d5f8ff1f6490c2886635931077a1d3392f52ae4a19d472b4b6387d1aefa"
+      },
+      "name": "abi2-android-sdk-021-export-api35-16k-x86_64.zip"
+    },
+    {
+      "file": {
+        "bytes": 73950060,
+        "path": "release/0.2.1/assets/platform/abi2-android-sdk-021-runtime-api35-16k-x86_64.zip",
+        "sha256": "38e543fa7c00e402d46ef2073c7c164885cd9feb33768a2ebf7c01f58675fd35"
+      },
+      "name": "abi2-android-sdk-021-runtime-api35-16k-x86_64.zip"
+    }
+  ],
+  "qualified_source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  },
+  "run": 47264550715,
+  "runtime_source": {
+    "commit": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  },
+  "scope": "Successful post-merge Android API 23 / 4 KiB and API 35 / 16 KiB x86_64 runs, and replay of their full/minimal public exports on independent Linux runners. The two supplementary 16 KiB archives are originals from the main commit. Their entire AAR matches the qualified source. The PR 16 KiB attempts retain their original pre-runtime failures."
+}

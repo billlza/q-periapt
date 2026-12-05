@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "device_api": "37",
+  "abi": "arm64-v8a",
+  "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+  "facade": "aar",
+  "sdk_jar_sha256": "491d4309dfeee4f980a30d77879bd0fcfb10484306147b7d142478893b58147b",
+  "apk_sha256": "2e9f172e9d8916444f503080dede3a7c36901fbcddfe4cc387df3d1981955fe9"
+}

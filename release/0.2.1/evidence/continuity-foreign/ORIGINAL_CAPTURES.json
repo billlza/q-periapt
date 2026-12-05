@@ -1,0 +1,241 @@
+{
+  "android_java_payload_bridge": {
+    "class_count": 131,
+    "class_inventory_sha256": "a6a598d8ad7b270202367856103b1fed3a0e841ee7b704700ae2e1c4c7ab6dd3",
+    "formal_aar": {
+      "bytes": 10843528,
+      "path": "release/0.2.1/assets/platform/q-periapt-continuity-android-0.2.1.aar",
+      "sha256": "9d6b69562dbabf436e5d89cebb365e1d0a7af0e4c71d61d5dc97e2f27297c42c"
+    },
+    "formal_jar_sha256": "1f3af3325fe23cd22d2c3f03ced4a74cedb9891a99e956795e2fe95f09ebae39",
+    "host_profiles": {
+      "debug": {
+        "class_payload_byte_identical": true,
+        "jar_container_byte_identical": false,
+        "jar_sha256": "4d4c77e63975a693155e3693e6c76349e8df54c930af3a807b31529800126d0a"
+      },
+      "release": {
+        "class_payload_byte_identical": true,
+        "jar_container_byte_identical": false,
+        "jar_sha256": "4d4c77e63975a693155e3693e6c76349e8df54c930af3a807b31529800126d0a"
+      }
+    },
+    "native_target_equivalence_claimed": false,
+    "scope": "Every Java class byte in the formal arm64 AAR equals the classes actually executed by both selected macOS host-JNI profiles. The JAR containers retain their different original bytes. Android arm64 native static verification and macOS native runtime execution remain distinct; this bridge adds no ART or physical-device execution claim."
+  },
+  "apple_build_comparison": {
+    "archives": {
+      "debug": {
+        "bytes": 20389355,
+        "file": "QPeriaptContinuity-Apple-0.2.1-r1.zip",
+        "sha256": "1c48a8df05bb3fe8c4a933a46689da2c7b3df0cbf7c18f6298041c5d9dd70a8d"
+      },
+      "release": {
+        "bytes": 20389353,
+        "file": "QPeriaptContinuity-Apple-0.2.1-r1.zip",
+        "sha256": "98f94eed274eadd1a92f5259c26f97dee1bd6ed2e4c662dc213e6d4b34891ca2"
+      }
+    },
+    "byte_identical": false,
+    "derived_contents_manifest_excluded_from_payload_comparison": true,
+    "different_payload_members": [
+      "CQPCOwner.xcframework/ios-arm64/libq_periapt_continuity_c_consumer.a",
+      "CQPCOwner.xcframework/ios-arm64_x86_64-simulator/libq_periapt_continuity_c_consumer.a",
+      "CQPCOwner.xcframework/macos-arm64/libq_periapt_continuity_c_consumer.a"
+    ],
+    "identical_other_payload_members": 910,
+    "scope": "Both independently produced Apple packages passed their original consumers and fresh archive/static readers. Only the Release partition archive is selected as the formal Apple companion. Other native build bytes remain in the Debug original capture; no cross-run binary reproducibility or cause for native byte differences is claimed.",
+    "source_and_reported_tool_identities_equal": true
+  },
+  "captures": [
+    {
+      "consumer": "swift",
+      "exact_reconstruction_verified": true,
+      "original": {
+        "created_at": "2026-12-04T01:16:04Z",
+        "digest": "sha256:74890faa21d1faa7951fe777e876c1ddc924f3b4e6c84e8342f7108f4370b34c",
+        "expired": false,
+        "id": 15791723217,
+        "name": "continuity-installed-swift-debug",
+        "size_in_bytes": 152124775,
+        "workflow_run": {
+          "head_branch": "release/sdk-0.2.1",
+          "head_repository_id": 1279236693,
+          "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+          "id": 47141170181,
+          "repository_id": 1279236693
+        }
+      },
+      "profile": "debug",
+      "transport": [
+        {
+          "original_file": {
+            "bytes": 152124775,
+            "path": "release/0.2.1/assets/platform/CONTINUITY_SWIFT_DEBUG_LIFECYCLE_EVIDENCE.zip",
+            "sha256": "74890faa21d1faa7951fe777e876c1ddc924f3b4e6c84e8342f7108f4370b34c"
+          }
+        }
+      ]
+    },
+    {
+      "consumer": "swift",
+      "exact_reconstruction_verified": true,
+      "original": {
+        "created_at": "2026-12-03T21:22:15Z",
+        "digest": "sha256:d1ece35614592e1bfa13f18eaf26e7c0b1c6cf060fe6565358797a64496b604e",
+        "expired": false,
+        "id": 15774526274,
+        "name": "continuity-installed-swift-release",
+        "size_in_bytes": 151177620,
+        "workflow_run": {
+          "head_branch": "release/sdk-0.2.1",
+          "head_repository_id": 1279236693,
+          "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+          "id": 47141170181,
+          "repository_id": 1279236693
+        }
+      },
+      "profile": "release",
+      "transport": [
+        {
+          "original_file": {
+            "bytes": 151177620,
+            "path": "release/0.2.1/assets/platform/CONTINUITY_SWIFT_RELEASE_LIFECYCLE_EVIDENCE.zip",
+            "sha256": "d1ece35614592e1bfa13f18eaf26e7c0b1c6cf060fe6565358797a64496b604e"
+          }
+        }
+      ]
+    },
+    {
+      "consumer": "kotlin",
+      "exact_reconstruction_verified": true,
+      "original": {
+        "created_at": "2026-12-03T23:55:32Z",
+        "digest": "sha256:dea82e6645980c9e46e912963d23ae295ca4eb62cc383e0b2e04a6a64a5d00d3",
+        "expired": false,
+        "id": 15784789445,
+        "name": "continuity-installed-kotlin-debug",
+        "size_in_bytes": 134631879,
+        "workflow_run": {
+          "head_branch": "release/sdk-0.2.1",
+          "head_repository_id": 1279236693,
+          "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+          "id": 47141170181,
+          "repository_id": 1279236693
+        }
+      },
+      "profile": "debug",
+      "transport": [
+        {
+          "original_file": {
+            "bytes": 134631879,
+            "path": "release/0.2.1/assets/platform/CONTINUITY_KOTLIN_DEBUG_LIFECYCLE_EVIDENCE.zip",
+            "sha256": "dea82e6645980c9e46e912963d23ae295ca4eb62cc383e0b2e04a6a64a5d00d3"
+          }
+        }
+      ]
+    },
+    {
+      "consumer": "kotlin",
+      "exact_reconstruction_verified": true,
+      "original": {
+        "created_at": "2026-12-04T00:28:08Z",
+        "digest": "sha256:2d5b69305ca77802ca9e1be35b43362b5a30137139de8248ff43e2ed45143a7b",
+        "expired": false,
+        "id": 15787543956,
+        "name": "continuity-installed-kotlin-release",
+        "size_in_bytes": 133550861,
+        "workflow_run": {
+          "head_branch": "release/sdk-0.2.1",
+          "head_repository_id": 1279236693,
+          "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+          "id": 47141170181,
+          "repository_id": 1279236693
+        }
+      },
+      "profile": "release",
+      "transport": [
+        {
+          "original_file": {
+            "bytes": 133550861,
+            "path": "release/0.2.1/assets/platform/CONTINUITY_KOTLIN_RELEASE_LIFECYCLE_EVIDENCE.zip",
+            "sha256": "2d5b69305ca77802ca9e1be35b43362b5a30137139de8248ff43e2ed45143a7b"
+          }
+        }
+      ]
+    },
+    {
+      "consumer": "android",
+      "exact_reconstruction_verified": true,
+      "original": {
+        "created_at": "2026-12-03T22:52:34Z",
+        "digest": "sha256:25323461578a250069fe1767e16141f0d38c63459320f47523fb4b6e98d18331",
+        "expired": false,
+        "id": 15782326464,
+        "name": "continuity-installed-android-debug",
+        "size_in_bytes": 81371483,
+        "workflow_run": {
+          "head_branch": "release/sdk-0.2.1",
+          "head_repository_id": 1279236693,
+          "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+          "id": 47141170181,
+          "repository_id": 1279236693
+        }
+      },
+      "profile": "debug",
+      "transport": [
+        {
+          "original_file": {
+            "bytes": 81371483,
+            "path": "release/0.2.1/assets/platform/CONTINUITY_ANDROID_DEBUG_LIFECYCLE_EVIDENCE.zip",
+            "sha256": "25323461578a250069fe1767e16141f0d38c63459320f47523fb4b6e98d18331"
+          }
+        }
+      ]
+    },
+    {
+      "consumer": "android",
+      "exact_reconstruction_verified": true,
+      "original": {
+        "created_at": "2026-12-03T23:50:23Z",
+        "digest": "sha256:5acdeacc53d2f6f1ed463b15fd30d7697baaf8f7f7d2ce0e76b4bace712bdfe7",
+        "expired": false,
+        "id": 15787195339,
+        "name": "continuity-installed-android-release",
+        "size_in_bytes": 81505634,
+        "workflow_run": {
+          "head_branch": "release/sdk-0.2.1",
+          "head_repository_id": 1279236693,
+          "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+          "id": 47141170181,
+          "repository_id": 1279236693
+        }
+      },
+      "profile": "release",
+      "transport": [
+        {
+          "original_file": {
+            "bytes": 81505634,
+            "path": "release/0.2.1/assets/platform/CONTINUITY_ANDROID_RELEASE_LIFECYCLE_EVIDENCE.zip",
+            "sha256": "5acdeacc53d2f6f1ed463b15fd30d7697baaf8f7f7d2ce0e76b4bace712bdfe7"
+          }
+        }
+      ]
+    }
+  ],
+  "completed": true,
+  "fresh_readback_archive": {
+    "bytes": 75141,
+    "path": "release/0.2.1/assets/platform/CONTINUITY_FOREIGN_READBACK.zip",
+    "sha256": "fcb3a6f2b9af9e1f3a0218ec0c5e12ed1903ebbcfd3d86700f2528e540483eb9"
+  },
+  "kind": "qperiapt.foreign_original_capture_inventory",
+  "original_reports_remain_partition_receipts": true,
+  "schema_version": 1,
+  "scope": "Six complete original hosted captures are preserved. The main evidence archive retains their readback decisions and the byte-identical hosted profile join, without duplicating nested multi-megabyte execution reports already present in the complete public captures. Fresh static inspection stdout/stderr and the reader are retained separately. This packaging adds no runtime or physical-device claim.",
+  "selected_apple_profile": "release",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

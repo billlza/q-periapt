@@ -1,0 +1,739 @@
+{
+  "archive_members": 65984,
+  "artifact": {
+    "created_at": "2026-12-03T16:38:25Z",
+    "digest": "sha256:4475234b5ee2534f1a7bdd7e22fa4a82f8f8b30269c79edfe479de41402259a0",
+    "expired": false,
+    "id": 15750775445,
+    "name": "independent-bootstrap-ubuntu-24.04-installed",
+    "size_in_bytes": 324720113,
+    "workflow_run": {
+      "head_branch": "qualification/sdk-0.2.1-189463d2",
+      "head_repository_id": 1279236693,
+      "head_sha": "189463d2eb15cb536f8760231a7c60b075f5da29",
+      "id": 47143200943,
+      "repository_id": 1279236693
+    }
+  },
+  "completed": true,
+  "installed_commands_verified": 25,
+  "kind": "qperiapt.independent_execution_archive_readback",
+  "native_sha256": "93dea692733f8207b17da342a947146d01c8c14d15432e402c27fc7fdeab157d",
+  "phase": "installed",
+  "runtime_reexecuted": false,
+  "schema_version": 1,
+  "scope": "Original hosted archive, source, executable and execution records. The installed phase includes the wheel and module inventory.",
+  "selected_original_records": [
+    {
+      "bytes": 4000,
+      "path": "build.stderr",
+      "sha256": "c199f42416cf019e794765c01cb9ba541548d538172aaf614d7518a296027114"
+    },
+    {
+      "bytes": 0,
+      "path": "build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3495,
+      "path": "clippy.stderr",
+      "sha256": "8886b6a4af46583ef7a8896d80606c7387ceaa4cf97b4658657b690559c1445d"
+    },
+    {
+      "bytes": 0,
+      "path": "clippy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 15159,
+      "path": "directory-cli-producer.stderr",
+      "sha256": "28d4f56925a527e942bdcfd00f35477846ac2181760b731d9972a6081e246a1e"
+    },
+    {
+      "bytes": 201,
+      "path": "directory-cli-producer.stdout",
+      "sha256": "cbfe616c4df504b93c103ea7cd76453699038233f7ea19b8b581f2ec28be0b4c"
+    },
+    {
+      "bytes": 208,
+      "path": "directory-cli-provenance.json",
+      "sha256": "c2c22ecc3af89fe56cb2766396512967562f0a944149db453a2760c09a6f2892"
+    },
+    {
+      "bytes": 5173,
+      "path": "directory-cli-public/bad-signature.bin",
+      "sha256": "956c915c0527e4b049923685b71e3a07ce2f7eeac647eb4dde3a7a245b67789c"
+    },
+    {
+      "bytes": 5173,
+      "path": "directory-cli-public/cancelled.bin",
+      "sha256": "90378360289266dec894c8a729bf4ca5999e9804febb4e7bbb9b4380f7ebf48f"
+    },
+    {
+      "bytes": 14975,
+      "path": "directory-cli-public/cli-trace.jsonl",
+      "sha256": "a5455d9f41239781e984be662979924f1a602ec998e66d5cf6d232ed6f41e10a"
+    },
+    {
+      "bytes": 10354,
+      "path": "directory-cli-public/conflict.bin",
+      "sha256": "d4e5f6cf03ed0e7579172c3d6c7d6cc27d58fbb9479ea950d07bf56182e98bf2"
+    },
+    {
+      "bytes": 1746,
+      "path": "directory-cli-public/expected.json",
+      "sha256": "30f3d67289f3b717059a17fd690fde760849a25a7857b31a5c7d179452833a0f"
+    },
+    {
+      "bytes": 5173,
+      "path": "directory-cli-public/first.bin",
+      "sha256": "90378360289266dec894c8a729bf4ca5999e9804febb4e7bbb9b4380f7ebf48f"
+    },
+    {
+      "bytes": 5173,
+      "path": "directory-cli-public/fork.bin",
+      "sha256": "2798f1a0289924b4b893218878525efa19a26ce44acb63ed1a2d0b71eefdf26c"
+    },
+    {
+      "bytes": 5173,
+      "path": "directory-cli-public/fresh.bin",
+      "sha256": "1696620b51d4acd84f630ccceb861377c9c5ec3e6e8252ba11b4404e0399ac80"
+    },
+    {
+      "bytes": 1752,
+      "path": "directory-cli-public/history-trace.jsonl",
+      "sha256": "610faaf6911c47158906839b408003edb949429ccf63712341e6df18fec96122"
+    },
+    {
+      "bytes": 375,
+      "path": "directory-cli-public/inspection.json",
+      "sha256": "8d53f59fc45ae983fbd62c50bcb12e28a9741416c2454242c3010c1b9fa5dde6"
+    },
+    {
+      "bytes": 1230,
+      "path": "directory-cli-public/original-history.json",
+      "sha256": "54bf173234ec93d07f7c4edee311e349b75cf34a1490eb677e5193e854999cda"
+    },
+    {
+      "bytes": 2808,
+      "path": "directory-cli-public/pin.json",
+      "sha256": "690da649ea849d70ad16620aecc215a9f781d5bc10f1a55e63db39cb5bd6ccea"
+    },
+    {
+      "bytes": 5173,
+      "path": "directory-cli-public/retry.bin",
+      "sha256": "90378360289266dec894c8a729bf4ca5999e9804febb4e7bbb9b4380f7ebf48f"
+    },
+    {
+      "bytes": 2808,
+      "path": "directory-cli-public/wrong-key.json",
+      "sha256": "23291e90a7b298607f403ab195309763fd9092b6bc94d898467de74d251da73f"
+    },
+    {
+      "bytes": 2808,
+      "path": "directory-cli-public/wrong-service.json",
+      "sha256": "c08a96b3ed23ceca7a2c85a7693661e969ce4f78dfe50cb1fccd25ee7d8d9d32"
+    },
+    {
+      "bytes": 128,
+      "path": "host.txt",
+      "sha256": "33af2f7815c1d309822860d461985d2474543622c72f545700b23352f4558d0a"
+    },
+    {
+      "bytes": 196,
+      "path": "importer-build.stderr",
+      "sha256": "3470a8f42409764097bd647d9ded5434a6f7c80eb9c3549d8accc705f4343d6a"
+    },
+    {
+      "bytes": 0,
+      "path": "importer-build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 196,
+      "path": "importer-clippy.stderr",
+      "sha256": "0927d49d340053b73188b83f3e9c90d34dc730e28cf8c64eaea2e144a58124f0"
+    },
+    {
+      "bytes": 0,
+      "path": "importer-clippy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 667210,
+      "path": "metadata.json",
+      "sha256": "8c22cba19cce4e117a58368bcf4417efe11ef3a3c4b5014ec5510025c3d47442"
+    },
+    {
+      "bytes": 172,
+      "path": "package-tests.stderr",
+      "sha256": "98f11e0d92196756beb0e957bffeabf120f1602a0f57d8f272e4708af6948251"
+    },
+    {
+      "bytes": 0,
+      "path": "package-tests.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "provider.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 801,
+      "path": "provider.stdout",
+      "sha256": "0138f50dd5ef2c7e7f592e7c9c039f862e10b8a2b088215746879b3993143eb2"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 350,
+      "path": "python-installed.stdout",
+      "sha256": "2da77367c992601a45073372948aa2c573a7a0c46016e3705535ad920d406a4c"
+    },
+    {
+      "bytes": 9641,
+      "path": "python-installed/EXPECTED_MODULES.json",
+      "sha256": "f0fd576eb2e2188a2ea7c12e33abe445fbe0281c2e0f8b668bd078875763c82c"
+    },
+    {
+      "bytes": 13846,
+      "path": "python-installed/INSTALLED_FILES.json",
+      "sha256": "e54a1a2002d62a5be6f569ef6b085251987a82b0a9fcbe80a30f36c009f5629c"
+    },
+    {
+      "bytes": 75,
+      "path": "python-installed/LOCATION.json",
+      "sha256": "327be5e3eff5ab519ed0d18b41bce3dd1191253055e79b004063d028d0975695"
+    },
+    {
+      "bytes": 10819,
+      "path": "python-installed/PROVENANCE.json",
+      "sha256": "fbe6cbed0ac55e88449bfbe232536fd70f7e905755f4c9c7ee92873b4d2d25a7"
+    },
+    {
+      "bytes": 629156,
+      "path": "python-installed/PYTHON_INSTALLATION.json",
+      "sha256": "0695f7e0100ee99a75034826210fabce27c1ec6808f1d75227fdc0895357ed48"
+    },
+    {
+      "bytes": 822,
+      "path": "python-installed/account-boundary.json",
+      "sha256": "c6e87b1435233c9e396c0ad024680c50e4602c1e5790932447b8baceb76a13a4"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/account-boundary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1465,
+      "path": "python-installed/account-boundary.stdout",
+      "sha256": "9b98338915c5d1f1f3a1af8f48597c41b1c3394109c24ffbbecbcb9b3f50859f"
+    },
+    {
+      "bytes": 26972,
+      "path": "python-installed/account-boundary/RESULT.json",
+      "sha256": "c6ce7767b25d7d64e3046a9d481d0938f8466421d7e303edd926c775424eeca4"
+    },
+    {
+      "bytes": 950,
+      "path": "python-installed/client-session.json",
+      "sha256": "bb78cec491b2b805b18256b2ceb78bf9852ef4105e344db9b94688fdddf9cfa9"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/client-session.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 55140,
+      "path": "python-installed/client-session.stdout",
+      "sha256": "a7c9156157ce5df1f375039bd03cc2c9097daefa30430fdfd945ccc40dccf0e9"
+    },
+    {
+      "bytes": 56476,
+      "path": "python-installed/client-session/RESULT.json",
+      "sha256": "76d19b84b3c3a06d9505f8d7eca4a738931af986c6b4379294ef35c87f34d8ef"
+    },
+    {
+      "bytes": 818,
+      "path": "python-installed/directory-cli.json",
+      "sha256": "746241496cc621c469ee274cf6038f00b10916e69de64b5fdf610f78442714eb"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/directory-cli.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 217,
+      "path": "python-installed/directory-cli.stdout",
+      "sha256": "ff73e824ef78f8e2a28c7529771d41c5c132924cf2ac35a29565c75aa95539e6"
+    },
+    {
+      "bytes": 2536,
+      "path": "python-installed/directory-cli/RESULT.json",
+      "sha256": "00986e49873796758e89671756d41228f80a79527235c206ff44613e1d504143"
+    },
+    {
+      "bytes": 972,
+      "path": "python-installed/directory-lease.json",
+      "sha256": "d8aef64a01b4dc122563fd81741d6f124e7195878ad361354ad785ac307cf48e"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/directory-lease.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 147,
+      "path": "python-installed/directory-lease.stdout",
+      "sha256": "92f962cda39fdf929c7604aea6c7592174f6d644ceeec22852e7404863db6782"
+    },
+    {
+      "bytes": 3827,
+      "path": "python-installed/directory-lease/RESULT.json",
+      "sha256": "39e5719e61a5b65d4f28ee23f6a222b3d7fa66452db42b3023b53e29c9c57fbd"
+    },
+    {
+      "bytes": 956,
+      "path": "python-installed/extension-session.json",
+      "sha256": "99ca67192b2db6f8b3099826cb44f98e229afea915451fd4f0ff552afbc9d65d"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/extension-session.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1019,
+      "path": "python-installed/extension-session.stdout",
+      "sha256": "eb27a3cace1d3c6c9e61f6ca417b31766f3d77015f5bc4298185b888d079ce3d"
+    },
+    {
+      "bytes": 1243,
+      "path": "python-installed/extension-session/RESULT.json",
+      "sha256": "fcbfe6a28a0ee89a7b803cda0d4d9d6b9d31ee9d932cb4d57312538e11e668be"
+    },
+    {
+      "bytes": 579,
+      "path": "python-installed/install.json",
+      "sha256": "615a2d60aa7650b48df439d11bd4226a01f1ea417b2d53b495547d581a2eca19"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/install.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 390,
+      "path": "python-installed/install.stdout",
+      "sha256": "9348f25f48fa5aca2e850f12966fbd445781c2c66de2fe03a159888ebe0b55a5"
+    },
+    {
+      "bytes": 839,
+      "path": "python-installed/local_policy_boundary_checks.json",
+      "sha256": "d378d1c353e68f1f772c3a2ed9d38bd83d3b54e8ae6f8a4265e1c98db68d3055"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/local_policy_boundary_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2011,
+      "path": "python-installed/local_policy_boundary_checks.stdout",
+      "sha256": "49dd1c3c39ad63d9754d58cd0aa0deecf9573ba914cc2c8b13048e173cad65db"
+    },
+    {
+      "bytes": 27791,
+      "path": "python-installed/local_policy_boundary_checks/RESULT.json",
+      "sha256": "43fa3d72003217d203a37f10a06ca8e341257c5f3220fa84941dea2a07d1a3bd"
+    },
+    {
+      "bytes": 821,
+      "path": "python-installed/local_policy_checks.json",
+      "sha256": "fffebb511a1d4b76ebdbf3f749f30f48035443b8152b87cb27c74263ee20943b"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/local_policy_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2848,
+      "path": "python-installed/local_policy_checks.stdout",
+      "sha256": "bb53a4ec0c8f94fd6121ffac055db34e14a02342d9f59fa0f2e87c6b6f575cc4"
+    },
+    {
+      "bytes": 28659,
+      "path": "python-installed/local_policy_checks/RESULT.json",
+      "sha256": "408b28dc8836da12bf1a8b0ffe11797fa363b7d0840d59155d062459eaedc348"
+    },
+    {
+      "bytes": 830,
+      "path": "python-installed/one-time-publication.json",
+      "sha256": "a85978173ab36952b4460f4093a9382b8a022f36e49375a69bab08d3d47caa63"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/one-time-publication.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 97,
+      "path": "python-installed/one-time-publication.stdout",
+      "sha256": "519d806f9a3e2c90b89b594fd7f3daa1a45bed11e07a9c1e4dfcdb3fbf8c5ada"
+    },
+    {
+      "bytes": 1991,
+      "path": "python-installed/one-time-publication/RESULT.json",
+      "sha256": "cd70ce2441147874b54994c9305030e1a7f75d9a500dda578b830489dcac012b"
+    },
+    {
+      "bytes": 824,
+      "path": "python-installed/peer-intermediate.json",
+      "sha256": "249479b575f78f99065af6d0dbc8dbe3325afca4dc8a9f1b195e89c9a6fb25de"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/peer-intermediate.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 24447,
+      "path": "python-installed/peer-intermediate.stdout",
+      "sha256": "c3f26e069940d86f1331367ef9a2138187b358212d4295f3d5f22b11c938a98e"
+    },
+    {
+      "bytes": 25421,
+      "path": "python-installed/peer-intermediate/RESULT.json",
+      "sha256": "96aa48aab36eb504b26f2c6ed456ac47e8074e7d3982abd6e00a1476cfebaf4c"
+    },
+    {
+      "bytes": 844,
+      "path": "python-installed/policy-composition-capacity.json",
+      "sha256": "3354f1ff49a929e264b66328288fc675fab1594919398730626b30144af4a3bf"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/policy-composition-capacity.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 144,
+      "path": "python-installed/policy-composition-capacity.stdout",
+      "sha256": "1be36454b4672ac7d5dcf023df6a44cb4dfe5dd824f8e500d5767cda4f897125"
+    },
+    {
+      "bytes": 32235,
+      "path": "python-installed/policy-composition-capacity/RESULT.json",
+      "sha256": "09a4bf2c34462c767e21ff17edb0f0b2a81b705a74a89ef13fcc2c15547b3d9b"
+    },
+    {
+      "bytes": 826,
+      "path": "python-installed/policy-composition.json",
+      "sha256": "a60efd556d7446e718dae290f0fb4c034912206cd5b7e8db79bfe87a577ae6ac"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/policy-composition.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 289,
+      "path": "python-installed/policy-composition.stdout",
+      "sha256": "75521232be019f6d04a300db5b9b13582feabfa196aeb5d2f73e75a7ac88b897"
+    },
+    {
+      "bytes": 48612,
+      "path": "python-installed/policy-composition/RESULT.json",
+      "sha256": "2b5025407bee3b6014a617cbde2b50c606f9ebee0895d3ec983865ca17ba9597"
+    },
+    {
+      "bytes": 886,
+      "path": "python-installed/probe.json",
+      "sha256": "844fc4e96a104028fe88e3fdbb8fd57113723fb1cb68d0a323ad1547e48c4164"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/probe.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/probe.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 814,
+      "path": "python-installed/registration.json",
+      "sha256": "02ab51dea4a6994fc1e7e1dfcd36c1b2f05ec195b9e817b759671afd09f31523"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/registration.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 308,
+      "path": "python-installed/registration.stdout",
+      "sha256": "ab4ad45e30117b8e10ef1d3b297493bfb639c9128fb56fc469d679bd03636f86"
+    },
+    {
+      "bytes": 25415,
+      "path": "python-installed/registration/RESULT.json",
+      "sha256": "06c81fc489b7dc2cfab8ec68f1f8c468d5a09100c3dcd9d08479848c4d8e65af"
+    },
+    {
+      "bytes": 820,
+      "path": "python-installed/roster-capacity.json",
+      "sha256": "2f83a82a19dd8b241ac310c940456a26298d79e574ac9a78e5ef0964187946e4"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/roster-capacity.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 192,
+      "path": "python-installed/roster-capacity.stdout",
+      "sha256": "ac42f30072e48f952ebbdd6b62fbc80e356f705bd55b32aada59eeb3190fbebf"
+    },
+    {
+      "bytes": 29809,
+      "path": "python-installed/roster-capacity/RESULT.json",
+      "sha256": "20afb2906708b4f85763e4721692c137790d4d12d76821b1d5a68b85580c6bc1"
+    },
+    {
+      "bytes": 824,
+      "path": "python-installed/roster-revocation.json",
+      "sha256": "394d18375ad6695ada70cf40454fe02fc4d84bc92a05c26b7807f55c46bee62d"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/roster-revocation.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 285,
+      "path": "python-installed/roster-revocation.stdout",
+      "sha256": "fdc9848606bdcc20477622bbf3d9337c1fcbcbc842087e18db4f143c70aaafe8"
+    },
+    {
+      "bytes": 32548,
+      "path": "python-installed/roster-revocation/RESULT.json",
+      "sha256": "034918b035aeb3665167af91ddc327c566b8d49c669d458d0d3553f36b493d8b"
+    },
+    {
+      "bytes": 827,
+      "path": "python-installed/roster_boundary_checks.json",
+      "sha256": "03efa6351f1345ec65a171139529d5707cc33f698bb9353fe926995ad5324d65"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/roster_boundary_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1833,
+      "path": "python-installed/roster_boundary_checks.stdout",
+      "sha256": "4d582c2d79a4849bb8aacfd0ddace6c048b9a3638e3228b12501f0d43b7dd872"
+    },
+    {
+      "bytes": 27600,
+      "path": "python-installed/roster_boundary_checks/RESULT.json",
+      "sha256": "99caf03b036c58ec362e3e4081470844007ceadfe8ec51e7436d8193197b2c88"
+    },
+    {
+      "bytes": 825,
+      "path": "python-installed/roster_refresh_checks.json",
+      "sha256": "e801117dc463e6d936f975135da106c22c39271cadf2ef888b26410aaf0f1961"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/roster_refresh_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3373,
+      "path": "python-installed/roster_refresh_checks.stdout",
+      "sha256": "b31695728d8816830479c9b1e5ec8a6ea437ea008ea022ec6116b8eb677e07a7"
+    },
+    {
+      "bytes": 28932,
+      "path": "python-installed/roster_refresh_checks/RESULT.json",
+      "sha256": "a1949c1f1e6c15b2ea2f823cb22512b79196a1ce1984f121b372286da9332ade"
+    },
+    {
+      "bytes": 822,
+      "path": "python-installed/shared-migration.json",
+      "sha256": "3aa4138e9bc7ec5766393d7f94275e66ba31b383f5991d8ee67d6d816a90d0cf"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/shared-migration.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1320,
+      "path": "python-installed/shared-migration.stdout",
+      "sha256": "b92dfdb67235929345d72ae43c100ee9c28a7a1ba978bb493ef00e101dddf291"
+    },
+    {
+      "bytes": 26727,
+      "path": "python-installed/shared-migration/RESULT.json",
+      "sha256": "ce187b62552dec0c90935c475589775aac4dfff1a7216edf4ae1e92ba130aa2b"
+    },
+    {
+      "bytes": 818,
+      "path": "python-installed/shared-pending.json",
+      "sha256": "d00da6b9d3e3d24e40bbf9fbb92e9747eb6404d6dc8ee82e7a3e755927c0691d"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/shared-pending.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2723,
+      "path": "python-installed/shared-pending.stdout",
+      "sha256": "e044f4e6fdcb575d64f687b61e565ac5992f0a3deae2afda6f0fbe3d010bfa6c"
+    },
+    {
+      "bytes": 28522,
+      "path": "python-installed/shared-pending/RESULT.json",
+      "sha256": "59688362773b3f565bfd63a72345678fa22153674bcdf33d6fac69699f8474ed"
+    },
+    {
+      "bytes": 832,
+      "path": "python-installed/shared-witness-expiry.json",
+      "sha256": "2eaf04e821eb674584e6c34f91c005bbc252742f9880ca813fad29a9003812ee"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/shared-witness-expiry.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1132,
+      "path": "python-installed/shared-witness-expiry.stdout",
+      "sha256": "1c00aa3c0ac0fc3e979e05fb3a3cda922617f186acacf858702b04b935b375c8"
+    },
+    {
+      "bytes": 26595,
+      "path": "python-installed/shared-witness-expiry/RESULT.json",
+      "sha256": "5564b3ec95a8765c714ed598290ce160f158d9da01fc653265e7173b6516be03"
+    },
+    {
+      "bytes": 825,
+      "path": "python-installed/shared_account_checks.json",
+      "sha256": "842ffa7bd9f02a7b041df1a7e33893bfbab7c916592ccf9dd73d613c61c16dc6"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/shared_account_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 130,
+      "path": "python-installed/shared_account_checks.stdout",
+      "sha256": "d1402ab0641ac0ae1462afd75489db170d98bdeee200f98b4b0f00c756fc3970"
+    },
+    {
+      "bytes": 25441,
+      "path": "python-installed/shared_account_checks/RESULT.json",
+      "sha256": "4475e5d761e2d7a296dedea6aba14eedaa4982ba4bd9ea17967edbbd28df5245"
+    },
+    {
+      "bytes": 221,
+      "path": "python-installed/wheel-requirements.txt",
+      "sha256": "dc520065d82b1fb53e96207bdf27bab9597f58dd19c2b3f806ea2dc6b330a1f0"
+    },
+    {
+      "bytes": 827,
+      "path": "python-installed/witness_account_checks.json",
+      "sha256": "b73b4b17b26bf41009d05ebb136ef354b99233789b17623371e3af2e3f35567b"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/witness_account_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 289,
+      "path": "python-installed/witness_account_checks.stdout",
+      "sha256": "718e8e004a57859e66d2b24619f490c349d00acdcf528204d69c71beb3de08fb"
+    },
+    {
+      "bytes": 25656,
+      "path": "python-installed/witness_account_checks/RESULT.json",
+      "sha256": "ca6126ec458cd8db99793ef21e4745a6414cacfb17e7cb0f6d1444b74cc40f71"
+    },
+    {
+      "bytes": 843,
+      "path": "python-installed/witness_policy_boundary_checks.json",
+      "sha256": "5b6fc7ca2b2e649942a0ce88965c22bf723f24db90ff1d7c23ca9490e67942b8"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/witness_policy_boundary_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1562,
+      "path": "python-installed/witness_policy_boundary_checks.stdout",
+      "sha256": "4950a0bed573a9e1450b84168d01c6bb35b9d192580b179f56234597c4071cc7"
+    },
+    {
+      "bytes": 27216,
+      "path": "python-installed/witness_policy_boundary_checks/RESULT.json",
+      "sha256": "2765e0a7605be626c409f374f084e5a9d57f0c9167851aa478d2ae11d4975194"
+    },
+    {
+      "bytes": 825,
+      "path": "python-installed/witness_policy_checks.json",
+      "sha256": "b0959a834096ad55b153555d46e88743184d79bbfcdbdc7a6c7786ae9255fdc1"
+    },
+    {
+      "bytes": 0,
+      "path": "python-installed/witness_policy_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6522,
+      "path": "python-installed/witness_policy_checks.stdout",
+      "sha256": "ff5dea90ba54249b5a84e79d2ba191bd912c6f00530ccf0e17d42984f065e9bf"
+    },
+    {
+      "bytes": 33713,
+      "path": "python-installed/witness_policy_checks/RESULT.json",
+      "sha256": "714a18c31d2c9b3be5eb450fe13f14d383a8dfa0adc766f462019b2f467cc66a"
+    },
+    {
+      "bytes": 10,
+      "path": "qualification-phase.txt",
+      "sha256": "7d0698689b2d55cbce578d325da39bae00d260dc71c14a26909461903cc06ca6"
+    },
+    {
+      "bytes": 196,
+      "path": "rustc.txt",
+      "sha256": "778fbc643a806f0dd123c056e66201d7e8a56a61928ec0a33171be8d6c2d5a37"
+    },
+    {
+      "bytes": 41,
+      "path": "source-head.txt",
+      "sha256": "469275672838fc877433b86adc36985d51472d418d0a957177e100bfee6fde76"
+    }
+  ],
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  },
+  "source_maps_verified": 22,
+  "uncompressed_bytes": 395444235
+}

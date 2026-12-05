@@ -1,0 +1,63 @@
+{
+  "completed": true,
+  "kind": "qperiapt.sdk_release_qualification",
+  "records": [
+    {
+      "bytes": 14416,
+      "path": "release/0.2.1/evidence/catalogs/continuity-foreign.json",
+      "sha256": "a87dc0814c2fbd21c1dbf7b87b01ce9d81c15340e7fdd4bbd3118b5238d8f28d"
+    },
+    {
+      "bytes": 2116,
+      "path": "release/0.2.1/evidence/continuity-foreign/CONTINUITY_PROFILE_COVERAGE.json",
+      "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+    },
+    {
+      "bytes": 2116,
+      "path": "release/0.2.1/evidence/continuity-foreign/FRESH_PROFILE_COVERAGE.json",
+      "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+    },
+    {
+      "bytes": 9559,
+      "path": "release/0.2.1/evidence/continuity-foreign/ORIGINAL_CAPTURES.json",
+      "sha256": "bf41dbfa06f27c2b3af4f78844273cbb74d6024415538510ac63799e5d95f608"
+    },
+    {
+      "bytes": 14354,
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-debug/READBACK.json",
+      "sha256": "5175677e2ad397849369a8a25d6ab102ae72b054f867d1735c2ddcc184875540"
+    },
+    {
+      "bytes": 14394,
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-release/READBACK.json",
+      "sha256": "7631a4d9bad701218d42a8bcd273736af7db6e31e0e8c58f63443356a9de438a"
+    },
+    {
+      "bytes": 10242,
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-debug/READBACK.json",
+      "sha256": "25d115bf6bc406ef85e007d22c1ae7eeacc650142e91c0899ca2f607f3b0a50f"
+    },
+    {
+      "bytes": 10254,
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-release/READBACK.json",
+      "sha256": "2ca39ccd530c59275e9a1589185f2bd3dfa466c6dc41121e4554f243417e8044"
+    },
+    {
+      "bytes": 3424,
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-debug/READBACK.json",
+      "sha256": "41bafa70374544778893675b60ec1b50b74aa94aa4f2a2638b649708b78b7ca5"
+    },
+    {
+      "bytes": 3428,
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-release/READBACK.json",
+      "sha256": "5d2d33ecd87b247109f4a04eef9bbfa3e8ed06b373a247dde0bbb505dd1b7333"
+    }
+  ],
+  "role": "installed_coverage",
+  "schema_version": 1,
+  "scope": "All six selected Swift/Kotlin/Android JNI Debug/Release partitions retain their original completed=false reports and actual successful per-profile Rust/C/foreign executions. The owning verify_partitions reader freshly requires their exact same-source union; its result equals the hosted CI coverage record byte semantics. Exact Swift/Kotlin/native/Java packages, original runtime captures and fresh static readbacks remain pinned. Linux Rust/C complete execution, Windows lifecycle and independent Python qualification are separate records; no physical-device, all-JVM or new theorem claim follows from this union.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

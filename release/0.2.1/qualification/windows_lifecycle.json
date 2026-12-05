@@ -1,0 +1,43 @@
+{
+  "completed": true,
+  "kind": "qperiapt.sdk_release_qualification",
+  "records": [
+    {
+      "bytes": 4930,
+      "path": "release/0.2.1/evidence/catalogs/windows.json",
+      "sha256": "79e4b274ad9207c5d9303c1c5393e1396298c290c15cc110bae79695d4c7aa3a"
+    },
+    {
+      "bytes": 51651,
+      "path": "release/0.2.1/evidence/windows/HOSTED_RUN.json",
+      "sha256": "7d994ee6d909b869c626961fb64eedfb136eea4cb4f1c7732799c1baee87ee32"
+    },
+    {
+      "bytes": 1329,
+      "path": "release/0.2.1/evidence/windows/READBACK.json",
+      "sha256": "e2040ad5340e3a392d12cde87e9da7324893d9d178b3e12c602d686be2bd7752"
+    },
+    {
+      "bytes": 3494,
+      "path": "release/0.2.1/evidence/windows/ARTIFACTS.json",
+      "sha256": "e83e6d5e46d6473a395808ecfaa21e58d6923fa2baf8aba27b22bd2366a0a612"
+    },
+    {
+      "bytes": 424599,
+      "path": "release/0.2.1/evidence/windows/windows-2022/NETWORK_REVIEW.json",
+      "sha256": "e0d94fd8ecfb84102d62be7dfdfae4d1e33b1c84af76823f98abafbc79bbfebc"
+    },
+    {
+      "bytes": 424598,
+      "path": "release/0.2.1/evidence/windows/windows-2025/NETWORK_REVIEW.json",
+      "sha256": "920ebabb3fb8a1540ad88e71cfe10c89220d3ee9b508688b09f03ecfb8f81118"
+    }
+  ],
+  "role": "windows_lifecycle",
+  "schema_version": 1,
+  "scope": "Hosted run 47141170098 completed the full installed C and Rust service lifecycle on Windows Server 2022 and 2025 in Debug and Release. Both original public readers were replayed from the four exports. The Windows evidence archive retains the previous directory failure and its paired NTFS and ReFS observations.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

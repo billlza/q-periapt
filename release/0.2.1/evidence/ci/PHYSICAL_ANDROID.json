@@ -1,0 +1,73 @@
+{
+  "completed": true,
+  "completed_at": "2026-12-04T04:43:05.696368+00:00",
+  "device": {
+    "abi": "arm64-v8a",
+    "api": 37,
+    "model": "SM-S948U1",
+    "page_size": 4096
+  },
+  "device_properties_checked_again": true,
+  "execution_began": "2026-12-04T04:42:59.955334+00:00",
+  "facade": "aar",
+  "instrumentation": [
+    "INSTRUMENTATION_RESULT: lifecycle=SDK_ANDROID_TASK_INPUT_PASS",
+    "INSTRUMENTATION_CODE: -1"
+  ],
+  "kind": "qperiapt.fresh_android_sdk_instrumentation",
+  "observed_connected": "2026-12-04T04:35:55.254825+00:00",
+  "original_runner_sha256": "482f239391d4de836ac08f804ef4ae7c2a3985b835bb5c323074ebd00199a058",
+  "public_asset": {
+    "file": {
+      "bytes": 16279423,
+      "path": "release/0.2.1/assets/platform/q-periapt-android-0.2.1.aar",
+      "sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72"
+    },
+    "name": "q-periapt-android-0.2.1.aar"
+  },
+  "records": {
+    "consumer.apk": {
+      "bytes": 3658369,
+      "sha256": "2e9f172e9d8916444f503080dede3a7c36901fbcddfe4cc387df3d1981955fe9"
+    },
+    "device-abi.stdout": {
+      "bytes": 10,
+      "sha256": "7f10c3cd4593d1d6ded27d658e7c05216011c955c200aac551caad0c979d4d90"
+    },
+    "device-api.stdout": {
+      "bytes": 3,
+      "sha256": "b58a3da5fde2680191877ec88a1aa7d06927cc3b30cdf0d0db8c39b488891576"
+    },
+    "install.stdout": {
+      "bytes": 85,
+      "sha256": "5c38b9ddf2f9a34b124eb6e0a694157d6df7f7aa623519912ff4c946e761c586"
+    },
+    "instrument.stdout": {
+      "bytes": 87,
+      "sha256": "b002ea39928fc2826c622a793f78deae6f1e2ec2993cce31df7bb73cb6511df3"
+    },
+    "result.json": {
+      "bytes": 340,
+      "sha256": "75fa763de8f1420bd0a15e345b8b21d3cd6bc3b7ed7b714e707b03f8e06d64b6"
+    },
+    "uninstall.stdout": {
+      "bytes": 8,
+      "sha256": "7fc0023a6402c7bd7abd98bb3e580968de4833eed07d88d1cc8d70819d69c7a0"
+    }
+  },
+  "result": {
+    "aar_sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72",
+    "abi": "arm64-v8a",
+    "apk_sha256": "2e9f172e9d8916444f503080dede3a7c36901fbcddfe4cc387df3d1981955fe9",
+    "device_api": "37",
+    "facade": "aar",
+    "passed": true,
+    "sdk_jar_sha256": "491d4309dfeee4f980a30d77879bd0fcfb10484306147b7d142478893b58147b"
+  },
+  "schema_version": 1,
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  },
+  "temporary_package_absent_after": true
+}

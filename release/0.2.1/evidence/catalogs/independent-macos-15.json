@@ -1,0 +1,1610 @@
+{
+  "assets": [],
+  "completed": true,
+  "host": "macos-15",
+  "kind": "qperiapt.independent_host_evidence_component",
+  "package_bindings": {},
+  "phases": [
+    "source",
+    "installed"
+  ],
+  "readbacks": [
+    {
+      "bytes": 28451,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/READBACK.json",
+      "sha256": "44eb166b3bef2afedb5b875f02bbb85e27653a315d6dc2123060fdd2864805bc"
+    },
+    {
+      "bytes": 25470,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/READBACK.json",
+      "sha256": "f309841fa7855c44cc54bf98d44e16d7ae019ab66c8394cfbb1fb7d8dc52f5c3"
+    }
+  ],
+  "records": [
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/account-boundary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1465,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/account-boundary.stdout",
+      "sha256": "f6ffbbca228ee82f525f36cef810e607a199612bad6cc8f8bfc6eca6ea3de7cb"
+    },
+    {
+      "bytes": 26972,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/account-boundary/RESULT.json",
+      "sha256": "af80e724ce20996f014a01eee6d79d9e2644bd7e64cec2d72da5ff7e52f9b71c"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/account-credential-inputs.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 51,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/account-credential-inputs.stdout",
+      "sha256": "c88e7449f47fe550a9272866c74b8faf764e6797afaa7ad00e6842e490e867df"
+    },
+    {
+      "bytes": 41776,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/account-credential-inputs/RESULT.json",
+      "sha256": "a4ee614eeed5eff7a41461542a0231d79f4d914bbe6e91cdd0d0031d60d45d30"
+    },
+    {
+      "bytes": 3687,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/account-model-build.stderr",
+      "sha256": "c2e743f5cafdb8d665e3b11a7c45cf0d69b57135113a4937d2fd861de26fd0af"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/account-model-build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4148,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/account-model-clippy.stderr",
+      "sha256": "7673b6f72f369a194379f089a0ee50c26306a20ada93a72d1e1d7a71e9c57244"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/account-model-clippy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/account-state.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 206,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/account-state.stdout",
+      "sha256": "42af0599151a73f2ea8d71f0536f0373e62f99e6a89c26dc3738267165c2a9a4"
+    },
+    {
+      "bytes": 24551,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/account-state/RESULT.json",
+      "sha256": "d6ef1887038bfd05c21582a0cc208f98ecaeb24f081768bc684d430347f6bfea"
+    },
+    {
+      "bytes": 4849,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/build.stderr",
+      "sha256": "8ba9f7049f9038bdfaa3445d87901b4004370844e440b4008343691eac08f50d"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/capacity.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 91,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/capacity.stdout",
+      "sha256": "eab2a4fe2188d19d50f494138889a7a1676de1aaa10c05164758bc9a2189dac1"
+    },
+    {
+      "bytes": 28212,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/capacity/RESULT.json",
+      "sha256": "119fac709859c2399333af07b4083e6d8b54dea315c41a654e76b71bd9510861"
+    },
+    {
+      "bytes": 4388,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/clippy.stderr",
+      "sha256": "58a3a8a97b236802286bf85a57137a0e18fe6652c639d816dc80fa08da5b2f0c"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/clippy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/control.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 128,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/control.stdout",
+      "sha256": "02f195f84c73e4de8c135b306505e30b46152c0c0ba428604a44f9807150b8a3"
+    },
+    {
+      "bytes": 90193,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/control/RESULT.json",
+      "sha256": "4260305afc4d017a413bb6840ee674a485e480f691e70846ee169f0574287b97"
+    },
+    {
+      "bytes": 15338,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-producer.stderr",
+      "sha256": "0ba2619816f6c0b0f9f8de78ee5000e35fedf82133792ecfa180b8a52001e186"
+    },
+    {
+      "bytes": 201,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-producer.stdout",
+      "sha256": "f2d00fb239aacb07530e781bcf41f9750582a53163b972cb5ea4bc78cfaf7a42"
+    },
+    {
+      "bytes": 208,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-provenance.json",
+      "sha256": "73718924e9b77a744fc16ed9790a263eb8085a3b0aaf295370242373f9245dd4"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-public/bad-signature.bin",
+      "sha256": "67ddc1e2f7dafd39039ae5905921671c1ecdfd3939b46c819fec3038e179c6d9"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-public/cancelled.bin",
+      "sha256": "85e1b73afc959a16942080e7c0013bcf83e8dc803e54808716f67dab73bd41d4"
+    },
+    {
+      "bytes": 14991,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-public/cli-trace.jsonl",
+      "sha256": "f290536477dc38bbaabeacba54f74b2a14e9dcde7bcddcdcaac7c1aff85418f9"
+    },
+    {
+      "bytes": 10354,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-public/conflict.bin",
+      "sha256": "0579f282d8a03b5ca5b0cda50df824a11383db6beba6fcf3a17ed0320843a427"
+    },
+    {
+      "bytes": 1748,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-public/expected.json",
+      "sha256": "1807a0511fe39f0db55454009a3d08b525e259bf4fa343575849d95226ae04c2"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-public/first.bin",
+      "sha256": "85e1b73afc959a16942080e7c0013bcf83e8dc803e54808716f67dab73bd41d4"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-public/fork.bin",
+      "sha256": "62563fed7ec7ed88f2e739e4770e5fa3a7c8caa2e2527022d36cdb9a5a1ad51d"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-public/fresh.bin",
+      "sha256": "c508379eb2c8ce34953f8cbc28a8b6e970d34f25c7aef603f1f17eaefebdab8f"
+    },
+    {
+      "bytes": 1750,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-public/history-trace.jsonl",
+      "sha256": "113386778bddbd7019ff9106ada8aae83cad11e09fd898421e1f1a8446b46e2c"
+    },
+    {
+      "bytes": 379,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-public/inspection.json",
+      "sha256": "e441ea02135c6cba6303f2241092ee17d13d84fae6e6bd8382fa09f588f7bb1b"
+    },
+    {
+      "bytes": 1228,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-public/original-history.json",
+      "sha256": "3ac2062dafbdf39d972490705a7ff40c2f8f8cbeb628a0a502c9eea22148353e"
+    },
+    {
+      "bytes": 2808,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-public/pin.json",
+      "sha256": "9dbd900e9c111dd42c28a46a8f7c74b2d82ab6ac6904dfdefbbf324c213fa579"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-public/retry.bin",
+      "sha256": "85e1b73afc959a16942080e7c0013bcf83e8dc803e54808716f67dab73bd41d4"
+    },
+    {
+      "bytes": 2808,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-public/wrong-key.json",
+      "sha256": "6c601fba00e189dca39efd342b0e94839a16286ac3f309d12ff97d2342d2fbb4"
+    },
+    {
+      "bytes": 2808,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-public/wrong-service.json",
+      "sha256": "6c742b41170618966686ce2c9914e8667f06408523662da97a0497113e10b985"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-source.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 217,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-source.stdout",
+      "sha256": "ff73e824ef78f8e2a28c7529771d41c5c132924cf2ac35a29565c75aa95539e6"
+    },
+    {
+      "bytes": 2516,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-cli-source/RESULT.json",
+      "sha256": "b1b10085b29754b2dc70c204fbe26c57237c590a331cd3a7e798d492c0f3ca37"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-lease.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 147,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-lease.stdout",
+      "sha256": "92f962cda39fdf929c7604aea6c7592174f6d644ceeec22852e7404863db6782"
+    },
+    {
+      "bytes": 3827,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/directory-lease/RESULT.json",
+      "sha256": "72e26de6de1f099e43fac43f56b9ce24b4de6f317fe98cb6b6e705c7aed99e94"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/durable-rekey.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 84,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/durable-rekey.stdout",
+      "sha256": "05194367a40a70ececbfb8eb4b10d8ed552e1018abf9ecbeaad6503da52e3647"
+    },
+    {
+      "bytes": 75371,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/durable-rekey/RESULT.json",
+      "sha256": "bc4c18194ba37120964e3673b09ac294c68916b2e38761f15698b3990def6527"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/exchange.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 89,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/exchange.stdout",
+      "sha256": "222e8c4fea166b7cb7a04b12ef67be32817cc99b24bae4d3341f03b5ab2c03b7"
+    },
+    {
+      "bytes": 61620,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/exchange/RESULT.json",
+      "sha256": "f0cb2d43c9cb08525ef5c4157ad35351bba968413a707a1aa0b1c12eea741eef"
+    },
+    {
+      "bytes": 201,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/host.txt",
+      "sha256": "bb701d4e0f11adbd8c1e5dd5525ff84154881384b8376b31166351382859ed63"
+    },
+    {
+      "bytes": 248,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/importer-build.stderr",
+      "sha256": "3ace58cbf314c7834dfa3850c9d62663bf31ddf31f07cf93c2a214ea53eaaeb2"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/importer-build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 248,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/importer-clippy.stderr",
+      "sha256": "27096c3e16ebeaa96df0c6b702a910843c51460cbe9e1d92bcb515e8bc68bd86"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/importer-clippy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/local-credential-capacity.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 298,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/local-credential-capacity.stdout",
+      "sha256": "a0769069b794b18e86cb2f5ce62733bd34448c765a3cdccece2dac07011048b2"
+    },
+    {
+      "bytes": 25890,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/local-credential-capacity/RESULT.json",
+      "sha256": "2d41c5e729b3c642539e08808133d817c31b3f05f75e7b75985357b5f51250ba"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/local-credential.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1262,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/local-credential.stdout",
+      "sha256": "2b88a0288773115aee7a9159c915674b3e9d417ba3b31f6f3b076b5c9e6ae05c"
+    },
+    {
+      "bytes": 26553,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/local-credential/RESULT.json",
+      "sha256": "e38d76a88aebbbfe9350974caf3c1d7dac859994e380be124abefb261a573af1"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/local-policy-boundary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2011,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/local-policy-boundary.stdout",
+      "sha256": "7f70bcd2f8dc7c113b7879d7ee4473d27028aa3f9adae272b5a7e0a563a10689"
+    },
+    {
+      "bytes": 27791,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/local-policy-boundary/RESULT.json",
+      "sha256": "1ec08e174c76b949878924d44927ea9117d9b32c719637b5d924d5e39ca29e5b"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/local-policy.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2848,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/local-policy.stdout",
+      "sha256": "e00928be371a821e3fac05b0ad9432a1bc1097c5607562015f685238581159ce"
+    },
+    {
+      "bytes": 28659,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/local-policy/RESULT.json",
+      "sha256": "109ceaf19b67c2900fd79785219bb3976f6b1e2b252d5849ae55385483f14324"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/local-renewal.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1145,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/local-renewal.stdout",
+      "sha256": "205093a7028346f1c1a69d66e06a409a84de916e14aeeb9f4cc740f239832202"
+    },
+    {
+      "bytes": 26452,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/local-renewal/RESULT.json",
+      "sha256": "2cff89a8b29eb77d26746c682033cadef86313d21adeeb87292d060750c74de2"
+    },
+    {
+      "bytes": 714998,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/metadata.json",
+      "sha256": "257360b09f7c2cf7c147380e1d4fb19cb48d98b121fad84cda02979e7909bf65"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/one-time-publication.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 97,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/one-time-publication.stdout",
+      "sha256": "519d806f9a3e2c90b89b594fd7f3daa1a45bed11e07a9c1e4dfcdb3fbf8c5ada"
+    },
+    {
+      "bytes": 1991,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/one-time-publication/RESULT.json",
+      "sha256": "6b43da68324567d5c7017827692c73cceee957d6387dd8ea41917f13f01569d1"
+    },
+    {
+      "bytes": 172,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/package-tests.stderr",
+      "sha256": "f84e1adb257233ba39755400776bc09990f860cfad3ff2b456360f1f2a1c5832"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/package-tests.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/peer-intermediate.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 24447,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/peer-intermediate.stdout",
+      "sha256": "fe433590e3090d92748b26ab1373726778017f2cef522d8762f7793584a1059d"
+    },
+    {
+      "bytes": 25421,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/peer-intermediate/RESULT.json",
+      "sha256": "08e1bcee104f0c0a65f9390242f23f75adb068f9f2d9d7ffd0034cd1a8500f0f"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/peer-lifecycle.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 435,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/peer-lifecycle.stdout",
+      "sha256": "d0e6c1206df3a5ad52d75cdda21b8a311492e962112ecd7f50c88f3bb6a2adc4"
+    },
+    {
+      "bytes": 25826,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/peer-lifecycle/RESULT.json",
+      "sha256": "1aa56931f7578635168121b5fbb6fbd4feb60acde8aac141b3c86dece3035b90"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/peer-reply-release.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 96,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/peer-reply-release.stdout",
+      "sha256": "5606188acaec89c79552c7583d07449c8413e16c7c7d5bd6a9ce11e41c64cc62"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/pending-recovery.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 672,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/pending-recovery.stdout",
+      "sha256": "24063ef2bb33d1c97eb633033464d731cf11960e85bf8c9b072febbc242f86f9"
+    },
+    {
+      "bytes": 25833,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/pending-recovery/RESULT.json",
+      "sha256": "c203249ea004f1bc7f4463e6a74b9c9ad099fd97e5ce53e92ea7ff22b54f69f7"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/policy-composition-capacity.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 144,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/policy-composition-capacity.stdout",
+      "sha256": "1be36454b4672ac7d5dcf023df6a44cb4dfe5dd824f8e500d5767cda4f897125"
+    },
+    {
+      "bytes": 32235,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/policy-composition-capacity/RESULT.json",
+      "sha256": "163717f0cec1418f2dffd3867bc3c72d8c5381052ecd37919cecc153908be2af"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/policy-composition.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 289,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/policy-composition.stdout",
+      "sha256": "75521232be019f6d04a300db5b9b13582feabfa196aeb5d2f73e75a7ac88b897"
+    },
+    {
+      "bytes": 48612,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/policy-composition/RESULT.json",
+      "sha256": "0ab0f0d46c1af6d10deeecf10b981e89356af62bc3c1471d8ecf6f378a909ce9"
+    },
+    {
+      "bytes": 202,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/policy-proof-build.stderr",
+      "sha256": "a86d1ec3759a6d4cc3c147b3b4c01b5168ef81c9090d0503d1df1ecc5e64139c"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/policy-proof-build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 202,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/policy-proof-clippy.stderr",
+      "sha256": "1210515a49d3d83eae558d7aad1b9dc94a54abcd37aba544b55b7959a2e5e262"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/policy-proof-clippy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/policy-proof.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 54,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/policy-proof.stdout",
+      "sha256": "229513cb4b8633e8b3e564a73e31447ed2c82c451143139eea28270efa443b1e"
+    },
+    {
+      "bytes": 38097,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/policy-proof/RESULT.json",
+      "sha256": "5f6ab2a011d4f84cfea5e0d09c2f3e3c2f23ed36ad513d41f8de22d9d33fcb65"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/policy-record.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 38,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/policy-record.stdout",
+      "sha256": "b2314b7e14d64e2d24332f60daa7c6d1d4e12ca00e9fb59aec3bd9acd5bf247c"
+    },
+    {
+      "bytes": 32959,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/policy-record/RESULT.json",
+      "sha256": "fb5b228c38d9c24b8cb1b3f0366ab8b2124064a5b4f7083d50257eef52d774f2"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/provider.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 772,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/provider.stdout",
+      "sha256": "1aec037ff9098ed3d46a02ef384a6c0fe391ca47a8b2f1ac24122288d2d4b2f6"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/public-inputs.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 550,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/public-inputs.stdout",
+      "sha256": "4d095f38063be40a9dc8bff6ecaa4af8617cb5fe00bd8c042b62cbc8d45931e4"
+    },
+    {
+      "bytes": 25659,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/public-inputs/RESULT.json",
+      "sha256": "992a146ca3908b2936da36743468f721cdd3b4308baf23b64965dda2fe4e9b0e"
+    },
+    {
+      "bytes": 7,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/qualification-phase.txt",
+      "sha256": "b8bb034f9b63bd0254fbc7c157cae746c75853f4643d6cea844dc48ddb57f522"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/registration.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 308,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/registration.stdout",
+      "sha256": "215dc5448098de21b58bd92643c62799e1545a82eb088b9b6b7aaf3b40abbc40"
+    },
+    {
+      "bytes": 25415,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/registration/RESULT.json",
+      "sha256": "b050ae03f971372a4d868029c4807edfd0775401edc4e59c97d928936af1643d"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/rekey.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 55,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/rekey.stdout",
+      "sha256": "79ca595ebb5e323347f91a623bae5a28cea984c877130e083f27c6bb0adde1e5"
+    },
+    {
+      "bytes": 78727,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/rekey/RESULT.json",
+      "sha256": "6e761f16d2ff60271b8468648a952b16531a2bf5b1e0635343f88b2c57f4dda8"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/resolution-capacity.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 78,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/resolution-capacity.stdout",
+      "sha256": "1c6a14297c4fb1cc5cf2a396163327464ed49092216198b5e6cbc107c8744234"
+    },
+    {
+      "bytes": 2105968,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/resolution-capacity/REPORT.json",
+      "sha256": "9fbbf8d5c6eda76724c36bbc647097d2835cda01484a6486a3b472737cbbf661"
+    },
+    {
+      "bytes": 68896,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/resolution-capacity/RESULT.json",
+      "sha256": "a8b627713b584b8c39b7b7092789f9b79f3a112a032868d436a5d4c878b9d1bb"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/resolution-disclosure.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 88,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/resolution-disclosure.stdout",
+      "sha256": "5a5d42dcb49cb7bc260c7414812e4ed7f8d8f101dfa298de0cf2ffbb05629af8"
+    },
+    {
+      "bytes": 55589,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/resolution-disclosure/RESULT.json",
+      "sha256": "037c86a2ad7c0a8bdc1cd5b1ee6425827d19f577befb0446321aa1273c7f7994"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/resolution.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 104,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/resolution.stdout",
+      "sha256": "ff04fc6657b29c61fd266e4643f814d62e1bedf919afa8e9bd0d6ea10e66dc2d"
+    },
+    {
+      "bytes": 103417,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/resolution/RESULT.json",
+      "sha256": "fcf84cb5a7b9b92abb1889118e2486f490c485a61c609c6d3d1300bf36f62a55"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/roster-boundary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1833,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/roster-boundary.stdout",
+      "sha256": "b45354036bd998afd73739c4f503da32d76b9d6748a8a6aeb2cbba5e2290589f"
+    },
+    {
+      "bytes": 27600,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/roster-boundary/RESULT.json",
+      "sha256": "1fc29023ff5a51f149500a848eaa17b4635bda78cd07c8c4a814d89bc42eee7b"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/roster-capacity.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 192,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/roster-capacity.stdout",
+      "sha256": "ac42f30072e48f952ebbdd6b62fbc80e356f705bd55b32aada59eeb3190fbebf"
+    },
+    {
+      "bytes": 29809,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/roster-capacity/RESULT.json",
+      "sha256": "ca579141d6b4ffd16814f5278f24c7182c72c8ff226f034d231c27c86cd1fe18"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/roster-refresh.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3373,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/roster-refresh.stdout",
+      "sha256": "f7f862c265647f1b4e6c2e68904c6d21748c6a105e4251f368de71ad1fbbd9c7"
+    },
+    {
+      "bytes": 28932,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/roster-refresh/RESULT.json",
+      "sha256": "468b55c28dcf8ddec864a4b437d2f0a90e11a7ce2e0a3d6063818f8eef478a5a"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/roster-revocation.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 285,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/roster-revocation.stdout",
+      "sha256": "fdc9848606bdcc20477622bbf3d9337c1fcbcbc842087e18db4f143c70aaafe8"
+    },
+    {
+      "bytes": 32548,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/roster-revocation/RESULT.json",
+      "sha256": "dadf772152050b4a8b08b709cce6b6ce057bbfa8f3c0bb454139f9fadf60571f"
+    },
+    {
+      "bytes": 192,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/rustc.txt",
+      "sha256": "e2211d4c0760a2a3b03eab88e42f8848952b7aa2ed649277a8fdbf3ce1838fd4"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/session-recovery.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 68,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/session-recovery.stdout",
+      "sha256": "aad911128189af7fcdc08b103be81f4199af9fe0499a8b9a7c7b4a72c0ecbbf5"
+    },
+    {
+      "bytes": 32725,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/session-recovery/RESULT.json",
+      "sha256": "572ab6009d85921d12fdfa6c390211b11102d44994df833c71a17c5656740442"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/shared-account.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 130,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/shared-account.stdout",
+      "sha256": "d1402ab0641ac0ae1462afd75489db170d98bdeee200f98b4b0f00c756fc3970"
+    },
+    {
+      "bytes": 25441,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/shared-account/RESULT.json",
+      "sha256": "84152f0e126b6f7ebf393f6c3398c80970d2fc7ff9c3c072aa3ff1af890fafc5"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/shared-migration.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1320,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/shared-migration.stdout",
+      "sha256": "e1438d36c06fe1733e66a4be2077d1bc76e90a05f98e6e8c741d69f85741cd8e"
+    },
+    {
+      "bytes": 26727,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/shared-migration/RESULT.json",
+      "sha256": "5e482366ae9a620e499339f60505a3c9fbb5e48e3388c892c0c16b9c2e5c5b56"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/shared-pending.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2723,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/shared-pending.stdout",
+      "sha256": "811c5eb71a47eac48b013035ca8cc56142de7a16b8ff44a81cfa40b06f603a92"
+    },
+    {
+      "bytes": 28522,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/shared-pending/RESULT.json",
+      "sha256": "5d8e5a1cec9946758da5b488e3545653799beec95cf2e845f58d47ff00df2a2b"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/shared-witness-expiry.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1132,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/shared-witness-expiry.stdout",
+      "sha256": "33a929f1a86fd08ed709a0343e8e642bca5311f499e128fb0045cdf3eb1659a8"
+    },
+    {
+      "bytes": 26595,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/shared-witness-expiry/RESULT.json",
+      "sha256": "1fb3628828bee1e736e93626d37cb1e9b7abe66090c2777a9f83100423484c1d"
+    },
+    {
+      "bytes": 41,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/source-head.txt",
+      "sha256": "469275672838fc877433b86adc36985d51472d418d0a957177e100bfee6fde76"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/storage-cuts.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 172,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/storage-cuts.stdout",
+      "sha256": "c643259cdfa42820752c07db557b8b160518f33ee56b79aa5be76bf80239b41b"
+    },
+    {
+      "bytes": 5876,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/storage-cuts/RESULT.json",
+      "sha256": "68c62ed7f958dd15e540ef496c518b66b3b6b67ce68be4287f457dccebb1d70a"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/witness-account.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 289,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/witness-account.stdout",
+      "sha256": "718e8e004a57859e66d2b24619f490c349d00acdcf528204d69c71beb3de08fb"
+    },
+    {
+      "bytes": 25656,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/witness-account/RESULT.json",
+      "sha256": "a2e56fd138c29e03857253474c5ed21a6a740902b3a9ec960f75268b7c258726"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/witness-policy-boundary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1562,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/witness-policy-boundary.stdout",
+      "sha256": "39dde0fb4638ac513c48e0a8fa973468c0cfee2b727ac3cb5d8e66d742516b67"
+    },
+    {
+      "bytes": 27216,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/witness-policy-boundary/RESULT.json",
+      "sha256": "81b0efae65712d9c69343c1f9d526d058d21ccd8c282706e51ad4fd3a752b03e"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/witness-policy.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6522,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/witness-policy.stdout",
+      "sha256": "3b2d24e8d12488314eecd4743bb326de91f46c97aca50c85d08f09f2c0b216b4"
+    },
+    {
+      "bytes": 33713,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/witness-policy/RESULT.json",
+      "sha256": "df77aefeb813904a89d0cd94b557e3d5420926779bb9219c8ca231c6912ccee6"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/witness.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1404,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/witness.stdout",
+      "sha256": "3e1804307cde42d61f4a08351ed7c79afb78d294abaa7d5b5e52057228db58a2"
+    },
+    {
+      "bytes": 258103,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/witness/RESULT.json",
+      "sha256": "4299b33aad39789e83afa3ef0479e8a0aa0b26af305f132e2f51e6d871383aa8"
+    },
+    {
+      "bytes": 28451,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-source/READBACK.json",
+      "sha256": "44eb166b3bef2afedb5b875f02bbb85e27653a315d6dc2123060fdd2864805bc"
+    },
+    {
+      "bytes": 4849,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/build.stderr",
+      "sha256": "1e141fcdb5aef8d75b7c78f9c8c3bdd635d1350e9a35927787e262e64f11243d"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4388,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/clippy.stderr",
+      "sha256": "6a76ff60a14cb8f980bd596bfef6e54bac43d8aab3cf537c96ae34295db701ef"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/clippy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 15338,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/directory-cli-producer.stderr",
+      "sha256": "92e34526ccc8a8a325a4b09d738f2cdfa862bfbae31cc92169313c71659bf402"
+    },
+    {
+      "bytes": 201,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/directory-cli-producer.stdout",
+      "sha256": "a9d61eb0663f2b9e863e831510c47a3dd495d1c1924306ccc797d4dc61ec7acf"
+    },
+    {
+      "bytes": 208,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/directory-cli-provenance.json",
+      "sha256": "73718924e9b77a744fc16ed9790a263eb8085a3b0aaf295370242373f9245dd4"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/directory-cli-public/bad-signature.bin",
+      "sha256": "9149d120565f8fe75495e14f258481709548c7dfa1537f5c9242b7fc2f486bf0"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/directory-cli-public/cancelled.bin",
+      "sha256": "cec6443039cde36013a0fcf85962a4a34b5800a392f81eadc4a0e1149f33e704"
+    },
+    {
+      "bytes": 15019,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/directory-cli-public/cli-trace.jsonl",
+      "sha256": "34d8eb9db3fe138aa66d86ed12cc238177009ec6ae7b4a463fa70e4f979cae26"
+    },
+    {
+      "bytes": 10354,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/directory-cli-public/conflict.bin",
+      "sha256": "6f2e3ee56013b708818796b3cc4ebf409b85d724a5d1170b707b2b8240abbd7d"
+    },
+    {
+      "bytes": 1739,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/directory-cli-public/expected.json",
+      "sha256": "5ef9a510143160330e31e6e4a273fdbff4265a05806ea240c82e8ce88c35dca1"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/directory-cli-public/first.bin",
+      "sha256": "cec6443039cde36013a0fcf85962a4a34b5800a392f81eadc4a0e1149f33e704"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/directory-cli-public/fork.bin",
+      "sha256": "0f497dcacc4592cb532f3c8ee33450ef0c2cd73dfca7319d7c7ec0a7a0c2e7fd"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/directory-cli-public/fresh.bin",
+      "sha256": "83c475a854a11ef406a0a4d1df467e2c4c7018729fa38eabb7a80627951eef76"
+    },
+    {
+      "bytes": 1755,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/directory-cli-public/history-trace.jsonl",
+      "sha256": "5880e0c5aebc1641598125d53b0be455aef9f802d0960d4890a5605c4583cdcc"
+    },
+    {
+      "bytes": 378,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/directory-cli-public/inspection.json",
+      "sha256": "57964d84a5c6d6efb9f9c986a5b0d3c9d2719e7b412cfa11346152a2ab7775ee"
+    },
+    {
+      "bytes": 1233,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/directory-cli-public/original-history.json",
+      "sha256": "98ab51938ec88e5dff4e320e5a6e7c751cd641d63196c8fcdb8ca825e9384f29"
+    },
+    {
+      "bytes": 2808,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/directory-cli-public/pin.json",
+      "sha256": "d6f95057bbc7e6f2a5ee9c7806c0cc38f35643227bb90f7ac6597708b8fe7d6e"
+    },
+    {
+      "bytes": 5173,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/directory-cli-public/retry.bin",
+      "sha256": "cec6443039cde36013a0fcf85962a4a34b5800a392f81eadc4a0e1149f33e704"
+    },
+    {
+      "bytes": 2808,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/directory-cli-public/wrong-key.json",
+      "sha256": "761795af3697f0f58084a3c19e24991220e19cac945602f1a975da6c0201b182"
+    },
+    {
+      "bytes": 2808,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/directory-cli-public/wrong-service.json",
+      "sha256": "96e0bc62e5b46b393b47d53d167014140beadbff2de2e6d2ba0e92690dfc48a2"
+    },
+    {
+      "bytes": 201,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/host.txt",
+      "sha256": "48c70565de3e74a6321c0f1ef81e668bc491a789bba2fca38a922d7c247a97ab"
+    },
+    {
+      "bytes": 248,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/importer-build.stderr",
+      "sha256": "69399b8325af99df43a97fc1896570d8ef41fc9ea463a1e04c3d1a87ac5a43d9"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/importer-build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 248,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/importer-clippy.stderr",
+      "sha256": "6311b658b60bb96dfd23d7720ec6c3a80f644d46ab9bdf55595124f4e5c24c3e"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/importer-clippy.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 714998,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/metadata.json",
+      "sha256": "41f29b687ef816b8cc105a4cde272e739fa3de155b40b774bb843095ab042145"
+    },
+    {
+      "bytes": 172,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/package-tests.stderr",
+      "sha256": "7da6229a1fbebf1f726ac29d0bbf6d8b98e17264304966c4de27947bf6df337d"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/package-tests.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/provider.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 773,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/provider.stdout",
+      "sha256": "efbee116d610dd8040b8dcbc4dfe35f7dc937f72631fbe7cf9197b8d434d2eff"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 350,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed.stdout",
+      "sha256": "c7b6bd56d3b73086d0cbffcf9c54c1420ae70e458c1fa43e2b7f53af625acc83"
+    },
+    {
+      "bytes": 9641,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/EXPECTED_MODULES.json",
+      "sha256": "f0fd576eb2e2188a2ea7c12e33abe445fbe0281c2e0f8b668bd078875763c82c"
+    },
+    {
+      "bytes": 13846,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/INSTALLED_FILES.json",
+      "sha256": "67bf55fa56f29ed9181f7cef92efbd9ce55af57ef37a65471b47c933b551721e"
+    },
+    {
+      "bytes": 76,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/LOCATION.json",
+      "sha256": "5d2ac4ba9ca82b58fd370e0b9c0ca8644337ec2f4ce73c6fb6cb380f1454ff3c"
+    },
+    {
+      "bytes": 10899,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/PROVENANCE.json",
+      "sha256": "c75e163d77cf32b4f3fc3767a58ec701108b932f282bdae79db4f932b4a138e8"
+    },
+    {
+      "bytes": 629432,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/PYTHON_INSTALLATION.json",
+      "sha256": "ecefb6de97c753657a0428aa47f03f65aaaa38634fd2b48a302c8c0ef479dada"
+    },
+    {
+      "bytes": 841,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/account-boundary.json",
+      "sha256": "c1221df367a9f64f1fc6f443a78542a5ecaa778f38a1195a8036a7eff2fbe1f4"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/account-boundary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1465,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/account-boundary.stdout",
+      "sha256": "be6782f96ea5dfc054b16131dc2dd15ff6e7d508c1171632b8db418bd02eb567"
+    },
+    {
+      "bytes": 26972,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/account-boundary/RESULT.json",
+      "sha256": "7e73cbacb3844d2ea4c70db492c2af432ea0e49bbeca101932eabcc779ca0e29"
+    },
+    {
+      "bytes": 970,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/client-session.json",
+      "sha256": "f2f21be2bb96581a5afbc54bb1d2878ac1e36518542f4b23c67d78fab61fd5e5"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/client-session.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 55414,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/client-session.stdout",
+      "sha256": "c7cb3bdc5569433e6afd38c918c47004228b9af7670bcef9f535ef1398dcbf9d"
+    },
+    {
+      "bytes": 56750,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/client-session/RESULT.json",
+      "sha256": "9dccda716c9a46e46f9a7a5ae8db09c9e2475fffd9be3c7aa35f77e6e3d249ad"
+    },
+    {
+      "bytes": 837,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/directory-cli.json",
+      "sha256": "952e3e69c885b13dee4862e6d2adb0e5e6f440a9ddb8e28e6e5fa0d62b4b4dfd"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/directory-cli.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 217,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/directory-cli.stdout",
+      "sha256": "ff73e824ef78f8e2a28c7529771d41c5c132924cf2ac35a29565c75aa95539e6"
+    },
+    {
+      "bytes": 2537,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/directory-cli/RESULT.json",
+      "sha256": "898412e55a55fb00f1c41623d33221035744ec8f3ab1b8557e6a1c3405594c09"
+    },
+    {
+      "bytes": 992,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/directory-lease.json",
+      "sha256": "cfceb491d4c06f6aa4b66d867f6ac9ce04e688005022aae37829945bb870d5a3"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/directory-lease.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 147,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/directory-lease.stdout",
+      "sha256": "92f962cda39fdf929c7604aea6c7592174f6d644ceeec22852e7404863db6782"
+    },
+    {
+      "bytes": 3827,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/directory-lease/RESULT.json",
+      "sha256": "dd4418be422010560d0724f4ae2e557410e75167f16afcbd737220d8b107f3c5"
+    },
+    {
+      "bytes": 976,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/extension-session.json",
+      "sha256": "50e7cccc8e8aa2ff0aa37bd99d946993efcfee2f611009baf1458e5c28c73a83"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/extension-session.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1020,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/extension-session.stdout",
+      "sha256": "bafdffd5435a1b4e7bb7a36090ee5f080049c6e85bb1585ba702cb4ad4f8a12f"
+    },
+    {
+      "bytes": 1244,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/extension-session/RESULT.json",
+      "sha256": "7cb0658c08a57b399b66eccd90cb4c1b008c9c52d9ae0fdbe96a389b4558592a"
+    },
+    {
+      "bytes": 594,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/install.json",
+      "sha256": "3e371f2449cd61b67f4c4377e6b5c18bd1c2ac8e38981ed36be1104bcf8ad127"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/install.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 392,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/install.stdout",
+      "sha256": "efefaab90eb750bc60fcc97f6c1fd6ff1869c9365e021ba9ac206cdfafab3e98"
+    },
+    {
+      "bytes": 858,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/local_policy_boundary_checks.json",
+      "sha256": "2273693e74039ad61030df8a549000f82b6df28daed7b74f11094a83a0530487"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/local_policy_boundary_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2011,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/local_policy_boundary_checks.stdout",
+      "sha256": "21332203bfda38c8e1942d6635017ccb53ac7ba1b50ccd4ab9d2198073427be4"
+    },
+    {
+      "bytes": 27791,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/local_policy_boundary_checks/RESULT.json",
+      "sha256": "01cf353615918bf625c505ba0e584b8b9eacd97604a3149c54c191b35e2dc907"
+    },
+    {
+      "bytes": 840,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/local_policy_checks.json",
+      "sha256": "749ebc7ca6607d1c5e5502e7b7b7ebb8c3b4e9400b42d4eb657606a5eb4fbe41"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/local_policy_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2848,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/local_policy_checks.stdout",
+      "sha256": "c2ee674df11371502d5123648ec1d1f4560c0bfb0579c8298243bd186d96ff1e"
+    },
+    {
+      "bytes": 28659,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/local_policy_checks/RESULT.json",
+      "sha256": "02c3884066f9f3c4bcc7720fc3d4c8f53b9d45cc173a233ded7643e42e8ca41a"
+    },
+    {
+      "bytes": 849,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/one-time-publication.json",
+      "sha256": "e4a8e1e12b181cf1881b5743cbe3f4307d54e6aee72d1cce229ac51fe86a3394"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/one-time-publication.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 97,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/one-time-publication.stdout",
+      "sha256": "519d806f9a3e2c90b89b594fd7f3daa1a45bed11e07a9c1e4dfcdb3fbf8c5ada"
+    },
+    {
+      "bytes": 1991,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/one-time-publication/RESULT.json",
+      "sha256": "a87234328c3e43e259a1adbfe1aea9650cdb61311e99e92219d7ebf60a8d6b99"
+    },
+    {
+      "bytes": 843,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/peer-intermediate.json",
+      "sha256": "eceff9185b3cea6c943e0c73b06360c2623ddc2ba6ee667f49b47d447122540c"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/peer-intermediate.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 24447,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/peer-intermediate.stdout",
+      "sha256": "321383521c59b2ee4b3474723088c2e6ed0de44a003cf08557f09abed972ba67"
+    },
+    {
+      "bytes": 25421,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/peer-intermediate/RESULT.json",
+      "sha256": "2530ba45519f16b7535454e40974ceb2ef138ccbfbcce64b15987c30c2ffecf9"
+    },
+    {
+      "bytes": 863,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/policy-composition-capacity.json",
+      "sha256": "d633e17941310af69e77a03701103b78c09c4b7d7052011b2983c41fb52ec7bc"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/policy-composition-capacity.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 144,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/policy-composition-capacity.stdout",
+      "sha256": "1be36454b4672ac7d5dcf023df6a44cb4dfe5dd824f8e500d5767cda4f897125"
+    },
+    {
+      "bytes": 32235,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/policy-composition-capacity/RESULT.json",
+      "sha256": "8f04d5a23f02cb98d777f89e9e87d95ef5a451eb2cae82a2b0caf3e8bcf2c5b1"
+    },
+    {
+      "bytes": 845,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/policy-composition.json",
+      "sha256": "05f3748cb9de367e7eb18ab6050660823bc23a594002b2e93e81295d9727ec87"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/policy-composition.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 289,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/policy-composition.stdout",
+      "sha256": "75521232be019f6d04a300db5b9b13582feabfa196aeb5d2f73e75a7ac88b897"
+    },
+    {
+      "bytes": 48612,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/policy-composition/RESULT.json",
+      "sha256": "ac3f64d7a24d66baa5149a6371f73383c108f1d90b4c4ad0609699746890b0c3"
+    },
+    {
+      "bytes": 907,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/probe.json",
+      "sha256": "739fbeadc75f46bb0d0750b4ad1bf6e9caac34e0011abdb726ad0d934d976df6"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/probe.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/probe.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 833,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/registration.json",
+      "sha256": "db972844d1735253d671251046f67b0d702ff80f4122de368c46c95935103443"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/registration.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 308,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/registration.stdout",
+      "sha256": "f4eb4d6c88fef1b2f7c8cb1391532a2955cae6a0bfcb13849f3985faac483622"
+    },
+    {
+      "bytes": 25415,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/registration/RESULT.json",
+      "sha256": "fc395b83a5e4df4d62a1ee1858ac113293853cd32995f9664ad0bba6ed7bab33"
+    },
+    {
+      "bytes": 839,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/roster-capacity.json",
+      "sha256": "5faf98e498836dd5841fff8451cfae91bc74a1c43ed3acefef726c456ed3992d"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/roster-capacity.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 192,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/roster-capacity.stdout",
+      "sha256": "ac42f30072e48f952ebbdd6b62fbc80e356f705bd55b32aada59eeb3190fbebf"
+    },
+    {
+      "bytes": 29809,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/roster-capacity/RESULT.json",
+      "sha256": "b84c825f6b99d2eb852ab8c4f0890107e2845e29421b084b473b3b2f54d8b6bb"
+    },
+    {
+      "bytes": 843,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/roster-revocation.json",
+      "sha256": "478e730da63591c86799786c7fd3e8fbf85ca9302154148c5c2e642ce028876d"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/roster-revocation.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 285,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/roster-revocation.stdout",
+      "sha256": "fdc9848606bdcc20477622bbf3d9337c1fcbcbc842087e18db4f143c70aaafe8"
+    },
+    {
+      "bytes": 32548,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/roster-revocation/RESULT.json",
+      "sha256": "abb8c563b2d935ae396b01ed59706b1c3e455440c6b3a376cb13b54a10f4b9b1"
+    },
+    {
+      "bytes": 846,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/roster_boundary_checks.json",
+      "sha256": "3da805c1e20c3801eb4ddffdc1eba3a5e0e86c4ad7994bf9e93755023cc7031a"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/roster_boundary_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1833,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/roster_boundary_checks.stdout",
+      "sha256": "c7c8a4536897394428cb81adc66a2f17436793dc6281b30a316a51791c4eb064"
+    },
+    {
+      "bytes": 27600,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/roster_boundary_checks/RESULT.json",
+      "sha256": "ed53518c91e8d97a4b6b96947b08300d761a5e26d9a5a13d59dfd9c2f70667d0"
+    },
+    {
+      "bytes": 844,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/roster_refresh_checks.json",
+      "sha256": "6e7ba4e6d31ca0e8d264bf16d469de18228b9a18a388594d42eea65e0f6f095f"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/roster_refresh_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3373,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/roster_refresh_checks.stdout",
+      "sha256": "1bde8cf6c9ffc2bfafb95c2785105b037abcc8d3691f44f6f8ead7aa89504fca"
+    },
+    {
+      "bytes": 28932,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/roster_refresh_checks/RESULT.json",
+      "sha256": "e591c2aadacd0d3ce8e1efc52a335b8e86fc099c3791dfbedadc74fea7f0629c"
+    },
+    {
+      "bytes": 841,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/shared-migration.json",
+      "sha256": "40a4489a9f64116307bf1636fb920c0bb029f63dec12fbc27d05bb2d65ba8729"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/shared-migration.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1320,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/shared-migration.stdout",
+      "sha256": "f02c483e2513612373ddecf2c8986bcbaf376dc4fcaed011329571ecd4773b95"
+    },
+    {
+      "bytes": 26727,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/shared-migration/RESULT.json",
+      "sha256": "ec625bb68fca2c3c3f6467884d4bc8de5cb652ddd30051dfa0bdd672e19110d2"
+    },
+    {
+      "bytes": 837,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/shared-pending.json",
+      "sha256": "addc60f0553a4f05a14ebe56f39eca613feb7f5efab293c31f8945ce3cd21ffe"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/shared-pending.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2723,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/shared-pending.stdout",
+      "sha256": "21038221d9ec7989818c69bdc1334b3cead2ff0d8340980352ba65f114380507"
+    },
+    {
+      "bytes": 28522,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/shared-pending/RESULT.json",
+      "sha256": "9ae9d33b82be2f088a5704eff50625bc4248e51d645de75f6a0a2f4c52aab2d5"
+    },
+    {
+      "bytes": 851,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/shared-witness-expiry.json",
+      "sha256": "c1d2c49b2ca37ccbeddc4f0accf3d6f89ffb8a7445d4abb8d109da13b2db699d"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/shared-witness-expiry.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1132,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/shared-witness-expiry.stdout",
+      "sha256": "8f8623040a4a50271550428a5f55914906b22fdad83fb04ca5977ffba6abbe04"
+    },
+    {
+      "bytes": 26595,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/shared-witness-expiry/RESULT.json",
+      "sha256": "8ffc30b80c1f58957d8ba9d35ce459905446974e829d53667357271745c1121c"
+    },
+    {
+      "bytes": 844,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/shared_account_checks.json",
+      "sha256": "a2ee4309ce2f535f5177af0c0619e371530087be6b2b6346391402f5fce2ef8b"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/shared_account_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 130,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/shared_account_checks.stdout",
+      "sha256": "d1402ab0641ac0ae1462afd75489db170d98bdeee200f98b4b0f00c756fc3970"
+    },
+    {
+      "bytes": 25441,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/shared_account_checks/RESULT.json",
+      "sha256": "dd761af9b52563d7d37480e6899568d25e3c680ab60e9d1b7defd599c389d9f7"
+    },
+    {
+      "bytes": 222,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/wheel-requirements.txt",
+      "sha256": "0965b244e957a217cfd2d72907ca1a2bee04845ad14399dba33d8137153d2636"
+    },
+    {
+      "bytes": 846,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/witness_account_checks.json",
+      "sha256": "1bbe9934c4ab66f510ce3326ddec750db47b8277f260905419b83bffa761ac95"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/witness_account_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 289,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/witness_account_checks.stdout",
+      "sha256": "718e8e004a57859e66d2b24619f490c349d00acdcf528204d69c71beb3de08fb"
+    },
+    {
+      "bytes": 25656,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/witness_account_checks/RESULT.json",
+      "sha256": "b8d031311da014e80971d8b66871e16ee0164550fbc99b46f6c69dfe40af187f"
+    },
+    {
+      "bytes": 862,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/witness_policy_boundary_checks.json",
+      "sha256": "f233949fb80407315c4f5fd3571e0fdca71283f698f44bab4e793b2c81a756fc"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/witness_policy_boundary_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1562,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/witness_policy_boundary_checks.stdout",
+      "sha256": "11de1e87cec06b6527fa689a1358a1012c37b597ad0e1cca3bcbf3c81cc3a846"
+    },
+    {
+      "bytes": 27216,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/witness_policy_boundary_checks/RESULT.json",
+      "sha256": "c5309abfb806f3d9a7b6f295a98130bff4d37140c00d58f36ef4716f0faec1db"
+    },
+    {
+      "bytes": 844,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/witness_policy_checks.json",
+      "sha256": "c4937d0b310bd6fc624756fdcf1b1be6ea40ccb28dcff99b13bf03be81f129a1"
+    },
+    {
+      "bytes": 0,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/witness_policy_checks.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6522,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/witness_policy_checks.stdout",
+      "sha256": "6c2d6a6989e6f596c32eddb3268c934bd74508d1fe597959d2ec1fc8f02b4363"
+    },
+    {
+      "bytes": 33713,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/python-installed/witness_policy_checks/RESULT.json",
+      "sha256": "11c47825925f16c09d7d4df5d3ea96d79e246d7672a859fb3ba69603ec887180"
+    },
+    {
+      "bytes": 10,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/qualification-phase.txt",
+      "sha256": "7d0698689b2d55cbce578d325da39bae00d260dc71c14a26909461903cc06ca6"
+    },
+    {
+      "bytes": 192,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/rustc.txt",
+      "sha256": "e2211d4c0760a2a3b03eab88e42f8848952b7aa2ed649277a8fdbf3ce1838fd4"
+    },
+    {
+      "bytes": 41,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/source-head.txt",
+      "sha256": "469275672838fc877433b86adc36985d51472d418d0a957177e100bfee6fde76"
+    },
+    {
+      "bytes": 25470,
+      "path": "release/0.2.1/evidence/independent/independent-bootstrap-macos-15-installed/READBACK.json",
+      "sha256": "f309841fa7855c44cc54bf98d44e16d7ae019ab66c8394cfbb1fb7d8dc52f5c3"
+    },
+    {
+      "bytes": 13127,
+      "path": "release/0.2.1/evidence/independent/macos-15-readback.py",
+      "sha256": "a8ba609a7e1a61df216e5b5ad148372f7c4e574ce3abef14d56d8b2897b3cc8f"
+    }
+  ],
+  "scope": "Both actual macos-15 source and isolated-wheel phases completed, with original source/native/wheel/workload records and fresh archive/record readback. The native counterpart consumes the selected SDK and Continuity archives. The directory CLI is built from the selected repository source. Complete raw hosted archives remain retained separately with exact IDs and hashes in each readback. This host component does not imply that the other host or full release has completed.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

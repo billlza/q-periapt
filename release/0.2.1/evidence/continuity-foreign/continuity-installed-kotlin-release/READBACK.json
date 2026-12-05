@@ -1,0 +1,252 @@
+{
+  "archive_members": 39396,
+  "artifact": {
+    "created_at": "2026-12-04T00:28:08Z",
+    "digest": "sha256:2d5b69305ca77802ca9e1be35b43362b5a30137139de8248ff43e2ed45143a7b",
+    "expired": false,
+    "id": 15787543956,
+    "name": "continuity-installed-kotlin-release",
+    "size_in_bytes": 133550861,
+    "workflow_run": {
+      "head_branch": "release/sdk-0.2.1",
+      "head_repository_id": 1279236693,
+      "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+      "id": 47141170181,
+      "repository_id": 1279236693
+    }
+  },
+  "checks": {
+    "consumer_files": 298,
+    "license_packages": 116,
+    "maven": {
+      "classes": 241,
+      "coordinate": "dev.qperiapt:q-periapt-continuity-kotlin:0.2.1",
+      "jar_sha256": "9138f4fe9689349b9939f0ba821e8ddc2e3262a1737b56186f41655a766c111e",
+      "jvm_version": 25
+    },
+    "native_exports": 158,
+    "native_library_sha256": "a8778ce2fdc03d88b7eff5b58410cc8c50936a5f1f3c95b4994503a9f66376f9",
+    "owner_tests": {
+      "publication": {
+        "suites": {
+          "AccountAuthorityTests": {
+            "report_sha256": "4009d7651e7fc91f43763aab3778309a011c69fa695fb5abbee2cc49a254a9a3",
+            "tests": 4
+          },
+          "ConfigurationTests": {
+            "report_sha256": "b77cc1c741a0e9e053b223c059740e8dcd6e15bed0df0468c1a65bb485ee8bc4",
+            "tests": 4
+          },
+          "CredentialRenewalTests": {
+            "report_sha256": "8b8d1ac8a8bf09b63f5a43040eaa1f17f44e4dc8d21e76ad83ae85cf76bf09fd",
+            "tests": 6
+          },
+          "CredentialRequestTests": {
+            "report_sha256": "a1a7d201353caea86eff4c06efb785930ead9c6e039a54e35b4578834ae6e684",
+            "tests": 3
+          },
+          "IndependentPolicyTests": {
+            "report_sha256": "a7598eb2133c2126a0f62656d313c0e5f1c813feffcc67f1490715073b00f038",
+            "tests": 5
+          },
+          "OwnerTests": {
+            "report_sha256": "a798162f46f551e24bf984d72fc78ee346a530cc97ffba0bc84499054720eb08",
+            "tests": 20
+          },
+          "PeerConfigurationTests": {
+            "report_sha256": "7c1b4c24acc21df4d7039857fb33b1f1d89c3d51cd7a5bc4c1e6d26051616a2b",
+            "tests": 2
+          },
+          "PendingWriteRecoveryTests": {
+            "report_sha256": "b7b8c05cbafdddaabce0c79693d93155b2ee184c0bda79489256173f0f55143d",
+            "tests": 3
+          },
+          "PolicyContinuationTests": {
+            "report_sha256": "7746beabc4c745b472b393af4c19e4e181225a48ca0a88ffc472da3b75becf46",
+            "tests": 6
+          },
+          "PolicyRenewalTests": {
+            "report_sha256": "1f3e7e1cd7b7c4535279365a7e03e51f0e5375f77c2ebd1dc05ac80a6ab5952a",
+            "tests": 6
+          },
+          "PublicationTests": {
+            "report_sha256": "a38e27b5e70d6f2d1341a85c33aae0bf5b0f7da5739d96e5ec4c61cdaba26ca4",
+            "tests": 4
+          },
+          "RetirementTests": {
+            "report_sha256": "1897e44e11524c08cad70ff385dbdaedcbd158fefb37abeac0e7c89b5cb349af",
+            "tests": 4
+          },
+          "RootReplacementTests": {
+            "report_sha256": "cadfa3c39f4029b3bdbcb87237b70b5e4b6954a04ac7fba532b8d76d1b5dee58",
+            "tests": 3
+          },
+          "RosterRefreshTests": {
+            "report_sha256": "ba31a9d2bdaa28d39e7004299d12d4644091eb75c2270ce6ac36a98d70c5fc6b",
+            "tests": 5
+          },
+          "RosterResolutionTests": {
+            "report_sha256": "c55cf464a422a433562db6fee9dfe60c19acd0983251a64c7aafc75098cf4ed0",
+            "tests": 4
+          }
+        },
+        "tests": 79
+      },
+      "release": {
+        "suites": {
+          "AccountAuthorityTests": {
+            "report_sha256": "2281098214290241c6680ca43545c0f054df35ba50523b687b6789865013438c",
+            "tests": 4
+          },
+          "ConfigurationTests": {
+            "report_sha256": "49d30a6111fc329c66a42bd3ae8f44fc8ebe745acbda9f18ebb715252983dea6",
+            "tests": 4
+          },
+          "CredentialRenewalTests": {
+            "report_sha256": "73e515a22fc296beeb676462a675dd7876b8107adf8d9c357b9962613bb4df3f",
+            "tests": 6
+          },
+          "CredentialRequestTests": {
+            "report_sha256": "74b6fcca3e3d86233659f4ebe012227761d798d64563efaa8a55e78b120809b7",
+            "tests": 3
+          },
+          "IndependentPolicyTests": {
+            "report_sha256": "b0b6b0605bd3ff3be1b956ff13776f4a396495f77e8bb7592d564041063d0114",
+            "tests": 5
+          },
+          "OwnerTests": {
+            "report_sha256": "a6c4f1d8bef601001dd5c858029bf4196082b144fee5484824cd6e1a175809b2",
+            "tests": 20
+          },
+          "PeerConfigurationTests": {
+            "report_sha256": "96b6168bd46086e700237bb51a3ce5f8a8706e3ebb68c2ba36e5c39b05ab1e33",
+            "tests": 2
+          },
+          "PendingWriteRecoveryTests": {
+            "report_sha256": "8335ab4489ce10397b625fe51feef9a4cfaba4fa36fc5ff4a83a9cf7f65065f7",
+            "tests": 3
+          },
+          "PolicyContinuationTests": {
+            "report_sha256": "30c35d243cb09d649c557fd303a628ecd964b82da303dc32ebd9000f08dcd560",
+            "tests": 6
+          },
+          "PolicyRenewalTests": {
+            "report_sha256": "5431d5dd1b5cb32ce436ff334d8a202fa0a6ad9f11b317dd87b7b3006a924e93",
+            "tests": 6
+          },
+          "PublicationTests": {
+            "report_sha256": "ba41d1f509da1f224497bff87219795f03370d520d26a42e3dec92c59b01e58c",
+            "tests": 4
+          },
+          "RetirementTests": {
+            "report_sha256": "ab8dd66a3e10c1de9e53b5adeb4580ca3b632dfa81e2ad8fd70324b6a4ecf180",
+            "tests": 4
+          },
+          "RootReplacementTests": {
+            "report_sha256": "b217b1f23fc868eb67ff18234290cb10df690d8cb7e67d9c9848bde532ce752c",
+            "tests": 3
+          },
+          "RosterRefreshTests": {
+            "report_sha256": "0575fc8d686e7a82156aa4b964165bc20fe6e6b1b0a709240779721be65c8ead",
+            "tests": 5
+          },
+          "RosterResolutionTests": {
+            "report_sha256": "519500ea6c1bb4d28c85df6ef03fa4af4bcccb09de29e6cf9860961157c70cd5",
+            "tests": 4
+          }
+        },
+        "tests": 79
+      }
+    }
+  },
+  "completed": true,
+  "consumer": "kotlin",
+  "engine_archive_sha256": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb",
+  "expanded_bytes": 354586840,
+  "fresh_inspection_commands": [
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "lipo",
+        "-archs",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-kotlin-release/fresh-consumer/native/lib/libq_periapt_continuity_c_consumer.dylib"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "c1669e1d8edca98769c37d494b76442a1d6e5ffffd7b4da1fb63aef8ebaf6f01"
+    },
+    {
+      "argv": [
+        "/Users/bhmq03@durham.ac.uk/Desktop/Q-periapt/target/release020-finalization/rustup/toolchains/1.98.1-aarch64-apple-darwin/lib/rustlib/aarch64-apple-darwin/bin/llvm-nm",
+        "--defined-only",
+        "--extern-only",
+        "/Users/bhmq03@durham.ac.uk/.codex/worktrees/release-maintenance-recovery/Q-periapt/target/maintenance-witness-release-021.jFgVGM/continuity-foreign-189463d2-readback/continuity-installed-kotlin-release/fresh-consumer/native/lib/libq_periapt_continuity_c_consumer.dylib"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "ac37949b59de433ca550e688a6670268b94393c319c662a458fb932d92971844"
+    }
+  ],
+  "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+  "original_records": [
+    {
+      "bytes": 11103720,
+      "path": "CONTINUITY_PACKAGE.json",
+      "sha256": "112d805a94f711acaa441a2515f48eb6fca15ab0b9552401c12b062bd234a415"
+    },
+    {
+      "bytes": 3883912,
+      "path": "C_CONSUMER.json",
+      "sha256": "af90e83e02e3035a4fd641e16208083204979fbb9b6de5cdaa706e61aa0302c9"
+    },
+    {
+      "bytes": 6624345,
+      "path": "KOTLIN_CONSUMER.json",
+      "sha256": "10b0a66b456a7fc57dfccfdf9c35e5c3a586377433230dfdcd29ba47a1dc9482"
+    },
+    {
+      "bytes": 43474,
+      "path": "c-consumer-Cargo.lock",
+      "sha256": "a8e7489322ec2592e0e2d4a4e4d88f594db8a91ab3cf05aa022e93663463682f"
+    },
+    {
+      "bytes": 43433,
+      "path": "consumer-Cargo.lock",
+      "sha256": "abe81168c181fc8011ed2d2a3b12ccb3d1a1857606a36c98eeabcebaad22f143"
+    },
+    {
+      "bytes": 110,
+      "path": "location.json",
+      "sha256": "45275e19d58ae06ff36ad4e357afa28572c0de6f772eb61a96810989a5595945"
+    },
+    {
+      "bytes": 217229,
+      "path": "sources-after.json",
+      "sha256": "655906a8cb0d89dfd15f575205b59eca6b9bc26bd84059aad49e216a47944f88"
+    },
+    {
+      "bytes": 217229,
+      "path": "sources-before.json",
+      "sha256": "655906a8cb0d89dfd15f575205b59eca6b9bc26bd84059aad49e216a47944f88"
+    }
+  ],
+  "original_report_sha256": "112d805a94f711acaa441a2515f48eb6fca15ab0b9552401c12b062bd234a415",
+  "packages": [
+    {
+      "bytes": 12631856,
+      "file": "q-periapt-continuity-kotlin-0.2.1-aarch64-apple-darwin-release.zip",
+      "sha256": "a9f47b3aeccccc39ba917b7bd5477ed558e8c801a80d9ba30eb28a0636a82383"
+    }
+  ],
+  "producer_run": 47141170181,
+  "profile": "release",
+  "profile_union_completed": false,
+  "runtime_reexecuted": false,
+  "schema_version": 1,
+  "scope": "Fresh original-container digest/CRC and bounded member checks, unchanged source/report/engine bindings and actual package/license/interface readback for one explicitly selected hosted profile. Original reports remain completed=false partition receipts. Static Mach-O/Java inspection where applicable does not re-execute the original runtime. Complete six-profile union is a separate qualification; no physical-device or independent-engine execution is inferred.",
+  "sdk_report_sha256": "906b939f9e1f8a7d13c0696d7d97451bc6a6aa0d531474cfba0de15e9e1d5d8b",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

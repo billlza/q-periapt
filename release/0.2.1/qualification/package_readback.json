@@ -1,0 +1,328 @@
+{
+  "completed": true,
+  "kind": "qperiapt.sdk_release_qualification",
+  "records": [
+    {
+      "bytes": 21956,
+      "path": "release/0.2.1/evidence/MANIFEST_VERIFICATION.json",
+      "sha256": "c16596092551ddd675a2cb144f004e3efc098a2a0405342a98a5015c18b7bfe2"
+    },
+    {
+      "bytes": 10679,
+      "path": "release/0.2.1/evidence/rust/publication/REGISTRY_PUBLICATION.json",
+      "sha256": "910575c6a4cb430e3acc97d0690732e7367ce54d55e4caf7a82dbf87a5309b50"
+    },
+    {
+      "bytes": 7416,
+      "path": "release/0.2.1/evidence/rust/publication/REGISTRY_ARCHIVE_DOWNLOADS.json",
+      "sha256": "84aa1102b06abced56058d516b9c871cf179e6b3396f3f40a770aca897485e9b"
+    },
+    {
+      "bytes": 1315,
+      "path": "release/0.2.1/evidence/rust/publication/UPLOADER_INSTALLATION.json",
+      "sha256": "a2c18d62cb5e59f8a695701c87b27cc0ff1ef976823bb1acb89c0a670ee42549"
+    },
+    {
+      "bytes": 3291,
+      "path": "release/0.2.1/evidence/catalogs/apple-coexistence.json",
+      "sha256": "6ca80d1580bbb5211b305b4cef487a6ce5d46b112eb2fb160ebdc0f360c6afca"
+    },
+    {
+      "bytes": 8189,
+      "path": "release/0.2.1/evidence/catalogs/apple.json",
+      "sha256": "6b03a18b2521028df4806cbe5e52818a6c831d911f65c31eb07fcd5cafeec4a6"
+    },
+    {
+      "bytes": 1913,
+      "path": "release/0.2.1/evidence/catalogs/c-macos.json",
+      "sha256": "dcd83bf92ba7b5bbfe07858a064e43e6ebc22e3a43f09d214523e12434fe0b13"
+    },
+    {
+      "bytes": 18187,
+      "path": "release/0.2.1/evidence/catalogs/continuity-android.json",
+      "sha256": "5845d5d760cc47461d346d9570c3f73b7da6edb7fadc434c7da88f8c4b8333f0"
+    },
+    {
+      "bytes": 14416,
+      "path": "release/0.2.1/evidence/catalogs/continuity-foreign.json",
+      "sha256": "a87dc0814c2fbd21c1dbf7b87b01ce9d81c15340e7fdd4bbd3118b5238d8f28d"
+    },
+    {
+      "bytes": 10764,
+      "path": "release/0.2.1/evidence/catalogs/continuity-native.json",
+      "sha256": "9c77e1645fa7e0a9f410a8a3914ff40f443634d151827e4d80cad31dafc154ee"
+    },
+    {
+      "bytes": 1410,
+      "path": "release/0.2.1/evidence/catalogs/engine.json",
+      "sha256": "687d32e13bbef456997de781740fea2df91561ff2bd240f53b07edd6b7d3a457"
+    },
+    {
+      "bytes": 1358,
+      "path": "release/0.2.1/evidence/catalogs/independent-capture-notices.json",
+      "sha256": "facd0587dbed87cbb82078b138e5bae796505ae9f8c55bb74f468fea0cd3e54a"
+    },
+    {
+      "bytes": 76697,
+      "path": "release/0.2.1/evidence/catalogs/independent-macos-15.json",
+      "sha256": "5a637d6446b03e0016bf7625f4d6304401303d52733c19fb99a02d23e7380299"
+    },
+    {
+      "bytes": 2908,
+      "path": "release/0.2.1/evidence/catalogs/independent-original-linux.json",
+      "sha256": "9acadb1a3d8df17f4c92fc818896c98845c5ab79186b771cf0981e813de27a60"
+    },
+    {
+      "bytes": 2908,
+      "path": "release/0.2.1/evidence/catalogs/independent-original-macos.json",
+      "sha256": "63df046e317b47ac14246167b43c8ea845002508789b3053bd751a1cdb779136"
+    },
+    {
+      "bytes": 77977,
+      "path": "release/0.2.1/evidence/catalogs/independent-ubuntu-24.04.json",
+      "sha256": "700a20e4525b1f6a415ea4b14e5e4a99e43f6376a022e7f1b5b71bb518218be8"
+    },
+    {
+      "bytes": 6397,
+      "path": "release/0.2.1/evidence/catalogs/internal-review.json",
+      "sha256": "10ca7de644a455e3fd2de98651e53d530e8a4a8fcde416f52d70a40fcc5a8754"
+    },
+    {
+      "bytes": 1932,
+      "path": "release/0.2.1/evidence/catalogs/jvm.json",
+      "sha256": "f2943f310a3ab7f79e16c624d27eea7aaaf138fd1b8b656ea7ec461a8a367282"
+    },
+    {
+      "bytes": 36044,
+      "path": "release/0.2.1/evidence/catalogs/policy-maintenance.json",
+      "sha256": "c932707888b129d0ce3484301324fe9d203d7cb5ee798873a8dc0dfa46b57572"
+    },
+    {
+      "bytes": 26522,
+      "path": "release/0.2.1/evidence/catalogs/rust.json",
+      "sha256": "f45766e97f1010e3339d042a952e85ecc73c6cf817428a0789ab470f982dec5b"
+    },
+    {
+      "bytes": 5086,
+      "path": "release/0.2.1/evidence/catalogs/sdk-android.json",
+      "sha256": "8cf7e3bd5a44bc5d6e9ce418b6879d07c3ff880ec902d00801c7198cb40f9d0e"
+    },
+    {
+      "bytes": 4326,
+      "path": "release/0.2.1/evidence/catalogs/sdk-native.json",
+      "sha256": "f8a10ec11586d1b3915db6c2e69dd6d44fd97f6189d4f793659642ec52be375b"
+    },
+    {
+      "bytes": 27170,
+      "path": "release/0.2.1/evidence/catalogs/services.json",
+      "sha256": "544d740fda4c5463921bf6bfeb2d83debb238086db18005a9eabd8ca4be9be73"
+    },
+    {
+      "bytes": 3798,
+      "path": "release/0.2.1/evidence/catalogs/wasm.json",
+      "sha256": "ae77052e26f821ff72b96e69af79381d9804d9df4efb154a08052e76c56595f4"
+    },
+    {
+      "bytes": 4930,
+      "path": "release/0.2.1/evidence/catalogs/windows.json",
+      "sha256": "79e4b274ad9207c5d9303c1c5393e1396298c290c15cc110bae79695d4c7aa3a"
+    },
+    {
+      "bytes": 3737,
+      "path": "release/0.2.1/evidence/apple/readback/READBACK.json",
+      "sha256": "226631f41055e26a2a07dbd8d1802b8eaa21425a1bb961dcf84e659bec137a02"
+    },
+    {
+      "bytes": 2474,
+      "path": "release/0.2.1/evidence/apple/same-release-swiftpm/READBACK.json",
+      "sha256": "6bedbe9542d369082ef0129684264e6feac8c767680111af3207434bf504cc69"
+    },
+    {
+      "bytes": 977,
+      "path": "release/0.2.1/evidence/c-macos/READBACK.json",
+      "sha256": "3b4fa45e57bdcb908f158a1be65c597a8adfb33763db4a13bfc1022378080f52"
+    },
+    {
+      "bytes": 65356,
+      "path": "release/0.2.1/evidence/continuity-android/producer/BUILD.json",
+      "sha256": "2d2338f288078061a5d75f293bfa56b05bf3c6deea016a43c7facd3ea2081a4b"
+    },
+    {
+      "bytes": 7927,
+      "path": "release/0.2.1/evidence/continuity-android/producer/capsule/DISTRIBUTION.json",
+      "sha256": "b1ab4b75e2950cc796ed3c2ab12b6ae104524b482959946edf12f6123401bc22"
+    },
+    {
+      "bytes": 608,
+      "path": "release/0.2.1/evidence/continuity-android/readback/ENGINE_ARCHIVE_MATCH.json",
+      "sha256": "58eabe4b89179a1e16779a7f99f3cf36c9f79a401599f1e03c1e6bc1c3ec2179"
+    },
+    {
+      "bytes": 3867,
+      "path": "release/0.2.1/evidence/continuity-android/readback/READBACK.json",
+      "sha256": "3ab406f08b49ff8f2df05a0b3be9f9db7bf21188bd87ac87b39f98d473f5d222"
+    },
+    {
+      "bytes": 2116,
+      "path": "release/0.2.1/evidence/continuity-foreign/CONTINUITY_PROFILE_COVERAGE.json",
+      "sha256": "e63c2bd998b6de9a293f50ef729a86e8eeee6eeaf43ea396b654f7c39eed8332"
+    },
+    {
+      "bytes": 3424,
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-debug/READBACK.json",
+      "sha256": "41bafa70374544778893675b60ec1b50b74aa94aa4f2a2638b649708b78b7ca5"
+    },
+    {
+      "bytes": 3428,
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-android-release/READBACK.json",
+      "sha256": "5d2d33ecd87b247109f4a04eef9bbfa3e8ed06b373a247dde0bbb505dd1b7333"
+    },
+    {
+      "bytes": 10242,
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-debug/READBACK.json",
+      "sha256": "25d115bf6bc406ef85e007d22c1ae7eeacc650142e91c0899ca2f607f3b0a50f"
+    },
+    {
+      "bytes": 10254,
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-kotlin-release/READBACK.json",
+      "sha256": "2ca39ccd530c59275e9a1589185f2bd3dfa466c6dc41121e4554f243417e8044"
+    },
+    {
+      "bytes": 14354,
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-debug/READBACK.json",
+      "sha256": "5175677e2ad397849369a8a25d6ab102ae72b054f867d1735c2ddcc184875540"
+    },
+    {
+      "bytes": 14394,
+      "path": "release/0.2.1/evidence/continuity-foreign/continuity-installed-swift-release/READBACK.json",
+      "sha256": "7631a4d9bad701218d42a8bcd273736af7db6e31e0e8c58f63443356a9de438a"
+    },
+    {
+      "bytes": 1862,
+      "path": "release/0.2.1/evidence/continuity-native/producer/CONTINUITY_NATIVE_PACKAGE.json",
+      "sha256": "3727a47271b58fbc4947b79a6eeee2fa513713f7f36550be20bbe4d526b3c3f7"
+    },
+    {
+      "bytes": 7842348,
+      "path": "release/0.2.1/evidence/continuity-native/producer/CONTINUITY_PACKAGE.json",
+      "sha256": "d081a74df558a8b3977c70b5fb2c636179fc92d80f69155ede38d4be4e2a9b70"
+    },
+    {
+      "bytes": 4087,
+      "path": "release/0.2.1/evidence/continuity-native/readback/READBACK.json",
+      "sha256": "8929bfff346dd848ce5227e4ddd562afc9fae541091662518fc422d0ba860359"
+    },
+    {
+      "bytes": 785,
+      "path": "release/0.2.1/evidence/engine/MACOS_READBACK.json",
+      "sha256": "ff92e9295e1f0b376523966c798bbfed1500f69895d0407ebb738ccca0814ff5"
+    },
+    {
+      "bytes": 892,
+      "path": "release/0.2.1/evidence/jvm/READBACK.json",
+      "sha256": "a9a3257f7bedbb3a092714906bdfae6005e6f2e31baf3e8852cc7d6ca0743bfa"
+    },
+    {
+      "bytes": 1638,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-apple-darwin/READBACK.json",
+      "sha256": "f28923c6758bffc288bfec17f8ec52e792ccaaf72dc773f8ef935f8e4fdc8b36"
+    },
+    {
+      "bytes": 1653,
+      "path": "release/0.2.1/evidence/policy-maintenance/aarch64-unknown-linux-gnu/READBACK.json",
+      "sha256": "7b3e2d4a0f999b55224aaca017e84f4bddd36ad031c16f3d89d96483d55c7b1e"
+    },
+    {
+      "bytes": 1650,
+      "path": "release/0.2.1/evidence/policy-maintenance/x86_64-unknown-linux-gnu/READBACK.json",
+      "sha256": "71e3b749a3f88d156101add672b3486d6361911cedac3844e5333cdf68053ef8"
+    },
+    {
+      "bytes": 3581,
+      "path": "release/0.2.1/evidence/rust/READBACK.json",
+      "sha256": "9ccff9be06e3da920384503cf0a91b237e6d2caf1b99298565fc5a4557b029ae"
+    },
+    {
+      "bytes": 10366,
+      "path": "release/0.2.1/evidence/sdk-android/API23_STAGE.json",
+      "sha256": "2acd03e20db74f7ed63908af0794a9575f73e95024a3d96fd9d15222263656c1"
+    },
+    {
+      "bytes": 3409,
+      "path": "release/0.2.1/evidence/sdk-android/PHYSICAL_SDK_READBACK.json",
+      "sha256": "75625e0a6b90bd9cb6454a4bf469710aaa0c2954b5e9e79ffa0fb253167fea8b"
+    },
+    {
+      "bytes": 1039,
+      "path": "release/0.2.1/evidence/sdk-native/aarch64-unknown-linux-gnu/READBACK.json",
+      "sha256": "5cd789a2753694fa98feab6c224f0fc01394b9e5ad3cf3aa85bf5c06eb37550b"
+    },
+    {
+      "bytes": 1030,
+      "path": "release/0.2.1/evidence/sdk-native/x86_64-pc-windows-msvc/READBACK.json",
+      "sha256": "a5593a78a636dbd7d0654fd05c9bd49bc76a57c8fb7dcc80b481095b8fd74a2b"
+    },
+    {
+      "bytes": 1037,
+      "path": "release/0.2.1/evidence/sdk-native/x86_64-unknown-linux-gnu/READBACK.json",
+      "sha256": "d33caa87faace01c3ca59a5683a985cd238550ee7b3fa40e451ef49e89b3000f"
+    },
+    {
+      "bytes": 1572,
+      "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_INSTALLATION.json",
+      "sha256": "a0b3eec50bf2e36f0a4abf77bc7c208ded6003b849a9d569e006532e322c3013"
+    },
+    {
+      "bytes": 15093,
+      "path": "release/0.2.1/evidence/services/producer/CONTINUITY_SERVICE_PACKAGE.json",
+      "sha256": "80a2c5117fcecd44b612148ba0ad025ec34a0324cca9787939cf9a85096a725b"
+    },
+    {
+      "bytes": 775,
+      "path": "release/0.2.1/evidence/services/readback/READBACK.json",
+      "sha256": "bb1e763608b1d59eb67949feb9692e71933524843894060eaaeb3efc1472e8fe"
+    },
+    {
+      "bytes": 1014,
+      "path": "release/0.2.1/evidence/wasm/READBACK.json",
+      "sha256": "98121fa4ac6ff52aa83f6804ee7c74261e37b8973cb25013d41e94352beb6c8b"
+    },
+    {
+      "bytes": 1329,
+      "path": "release/0.2.1/evidence/windows/READBACK.json",
+      "sha256": "e2040ad5340e3a392d12cde87e9da7324893d9d178b3e12c602d686be2bd7752"
+    },
+    {
+      "bytes": 870,
+      "path": "release/0.2.1/evidence/windows/SOURCE_ARCHIVE_READBACK.json",
+      "sha256": "92863cc6d62e536c29c35a88327dfec48c1bec882d2998765bcb82e2a5cce1b5"
+    },
+    {
+      "bytes": 2137,
+      "path": "release/0.2.1/evidence/rust/publication/PUBLIC_CLI_INSTALL.json",
+      "sha256": "4f2a959c0adf489240b41b17759d7cfa156bdbbcd6c786c789d4722a9746fca1"
+    },
+    {
+      "bytes": 2440,
+      "path": "release/0.2.1/evidence/ci/PHYSICAL_ANDROID.json",
+      "sha256": "3aefc0b1d98673882fca73f9f08e3b3c2663778e9e1fabba3ce6a096188bdd03"
+    },
+    {
+      "bytes": 4554,
+      "path": "release/0.2.1/evidence/ci/PHYSICAL_ANDROID_SDK_CONSUMERS.json",
+      "sha256": "5304b6d05784681bddf038e1e2b6070d3a41aa86c7dda9d9c887d2daa2b041ec"
+    },
+    {
+      "bytes": 8640,
+      "path": "release/0.2.1/evidence/ci/MAIN_ANDROID_RUNTIME.json",
+      "sha256": "42cb334ddc1781237618c2536065118a7b6a578a18f6690177dba5e31130ec54"
+    }
+  ],
+  "role": "package_readback",
+  "schema_version": 1,
+  "scope": "All 21 frozen package rows are bound to the selected actual archives and original completed assessments. Source/package/license/ABI/runtime identities retain each component's explicit scope; original installed executions and fresh retained-byte readers remain distinguishable. Twelve crates.io versions have matching non-yanked official API and sparse-index observations from the exact publisher and independent public archive downloads. GitHub publication and fresh public downloads occur afterward and are not claimed by this admission. The documented sdk-cbom CLI installed from the public registry in a new Cargo home and preserved its prior report when given a malformed lockfile. The full and minimal R8 SDK consumers and the SDK task-input instrument ran on the selected physical API 37 arm64 phone with 4096-byte pages. The Android records identify the exact AAR, instrument replies and cleanup. On the merged tree, the full and minimal consumers completed on both API 23 (4 KiB) and API 35 (16 KiB). Independent Linux runners verified the exported records for both profiles. The entire AAR matched the qualified archive byte for byte.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

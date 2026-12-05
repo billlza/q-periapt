@@ -1,0 +1,2059 @@
+{
+  "jobs": {
+    "jobs": [
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144377016017",
+        "completed_at": "2026-12-03T17:04:39Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T15:39:48Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144377016017",
+        "id": 144377016017,
+        "labels": [
+          "macos-26"
+        ],
+        "name": "Prepare Rust (macos)",
+        "node_id": "CR_kwDOTD-aVc8AAAAhnYpu0Q",
+        "run_attempt": 1,
+        "run_id": 47141170119,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170119",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000105088,
+        "runner_name": "GitHub Actions 1000105088",
+        "started_at": "2026-12-03T16:35:27Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T16:35:33Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T16:35:29Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:39:50Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T16:35:33Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:40:03Z",
+            "conclusion": "success",
+            "name": "Run dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c",
+            "number": 3,
+            "started_at": "2026-12-03T16:39:50Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:40:20Z",
+            "conclusion": "success",
+            "name": "Install macOS analysis build dependencies",
+            "number": 4,
+            "started_at": "2026-12-03T16:40:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:40:40Z",
+            "conclusion": "success",
+            "name": "Check target coverage and publication rejection cases",
+            "number": 5,
+            "started_at": "2026-12-03T16:40:20Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:41:51Z",
+            "conclusion": "success",
+            "name": "Run github/codeql-action/setup-codeql@33d7b85da1a04171e211befe2c739303b9a4c066",
+            "number": 6,
+            "started_at": "2026-12-03T16:40:40Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:03:22Z",
+            "conclusion": "success",
+            "name": "Compile and extract the actual macOS target",
+            "number": 7,
+            "started_at": "2026-12-03T16:41:51Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:04:09Z",
+            "conclusion": "success",
+            "name": "Export the source-bound macOS database",
+            "number": 8,
+            "started_at": "2026-12-03T17:03:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:04:10Z",
+            "conclusion": "success",
+            "name": "Bind the transfer to the preparation job",
+            "number": 9,
+            "started_at": "2026-12-03T17:04:09Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:04:20Z",
+            "conclusion": "success",
+            "name": "Retain the exact macOS database transfer",
+            "number": 10,
+            "started_at": "2026-12-03T17:04:10Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:04:22Z",
+            "conclusion": "success",
+            "name": "Retain macOS extraction evidence",
+            "number": 11,
+            "started_at": "2026-12-03T17:04:20Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:04:22Z",
+            "conclusion": "skipped",
+            "name": "Bundle preparation failure diagnostics",
+            "number": 12,
+            "started_at": "2026-12-03T17:04:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:04:24Z",
+            "conclusion": "success",
+            "name": "Retain macOS preparation diagnostics",
+            "number": 13,
+            "started_at": "2026-12-03T17:04:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:04:25Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 26,
+            "started_at": "2026-12-03T17:04:24Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:04:30Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 27,
+            "started_at": "2026-12-03T17:04:25Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144377016017",
+        "workflow_name": "CodeQL"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144377016375",
+        "completed_at": "2026-12-03T15:41:39Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T15:39:48Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144377016375",
+        "id": 144377016375,
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "name": "Analyze (c-cpp)",
+        "node_id": "CR_kwDOTD-aVc8AAAAhnYpwNw",
+        "run_attempt": 1,
+        "run_id": 47141170119,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170119",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000105015,
+        "runner_name": "GitHub Actions 1000105015",
+        "started_at": "2026-12-03T15:40:05Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T15:40:08Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T15:40:06Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:40:22Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T15:40:08Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:40:22Z",
+            "conclusion": "skipped",
+            "name": "Set up canonical Rust toolchain",
+            "number": 3,
+            "started_at": "2026-12-03T15:40:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:40:22Z",
+            "conclusion": "skipped",
+            "name": "Set up Java 25 LTS",
+            "number": 4,
+            "started_at": "2026-12-03T15:40:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:40:22Z",
+            "conclusion": "skipped",
+            "name": "Verify Java 25 LTS",
+            "number": 5,
+            "started_at": "2026-12-03T15:40:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:40:22Z",
+            "conclusion": "skipped",
+            "name": "Set up Gradle 9.8.0",
+            "number": 6,
+            "started_at": "2026-12-03T15:40:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:40:22Z",
+            "conclusion": "skipped",
+            "name": "Restore and verify selected Java after Gradle setup",
+            "number": 7,
+            "started_at": "2026-12-03T15:40:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:40:37Z",
+            "conclusion": "success",
+            "name": "Initialize CodeQL",
+            "number": 8,
+            "started_at": "2026-12-03T15:40:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:40:38Z",
+            "conclusion": "success",
+            "name": "Verify linked CodeQL bundle",
+            "number": 9,
+            "started_at": "2026-12-03T15:40:37Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:40:38Z",
+            "conclusion": "skipped",
+            "name": "Build Kotlin binding",
+            "number": 10,
+            "started_at": "2026-12-03T15:40:38Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:40:38Z",
+            "conclusion": "skipped",
+            "name": "Build Swift binding",
+            "number": 11,
+            "started_at": "2026-12-03T15:40:38Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:41:35Z",
+            "conclusion": "success",
+            "name": "Analyze",
+            "number": 12,
+            "started_at": "2026-12-03T15:40:38Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:41:35Z",
+            "conclusion": "success",
+            "name": "Record CodeQL analysis source",
+            "number": 13,
+            "started_at": "2026-12-03T15:41:35Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:41:36Z",
+            "conclusion": "success",
+            "name": "Retain CodeQL SARIF results",
+            "number": 14,
+            "started_at": "2026-12-03T15:41:35Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:41:36Z",
+            "conclusion": "success",
+            "name": "Post Analyze",
+            "number": 26,
+            "started_at": "2026-12-03T15:41:36Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:41:37Z",
+            "conclusion": "success",
+            "name": "Post Initialize CodeQL",
+            "number": 27,
+            "started_at": "2026-12-03T15:41:36Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:41:37Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 28,
+            "started_at": "2026-12-03T15:41:37Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:41:37Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 29,
+            "started_at": "2026-12-03T15:41:37Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144377016375",
+        "workflow_name": "CodeQL"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144377016518",
+        "completed_at": "2026-12-03T16:15:27Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T15:39:48Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144377016518",
+        "id": 144377016518,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "Analyze Rust (wasm)",
+        "node_id": "CR_kwDOTD-aVc8AAAAhnYpwxg",
+        "run_attempt": 1,
+        "run_id": 47141170119,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170119",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000105026,
+        "runner_name": "GitHub Actions 1000105026",
+        "started_at": "2026-12-03T15:44:46Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T15:44:48Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T15:44:47Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:08Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T15:44:48Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:21Z",
+            "conclusion": "success",
+            "name": "Run dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c",
+            "number": 3,
+            "started_at": "2026-12-03T15:48:08Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:21Z",
+            "conclusion": "skipped",
+            "name": "Install Windows cross compiler",
+            "number": 4,
+            "started_at": "2026-12-03T15:48:21Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:21Z",
+            "conclusion": "skipped",
+            "name": "Prepare fixed native protobuf compiler",
+            "number": 5,
+            "started_at": "2026-12-03T15:48:21Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:23Z",
+            "conclusion": "success",
+            "name": "Check runner WASM C compiler",
+            "number": 6,
+            "started_at": "2026-12-03T15:48:21Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:34Z",
+            "conclusion": "success",
+            "name": "Check target coverage and publication rejection cases",
+            "number": 7,
+            "started_at": "2026-12-03T15:48:23Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:49:07Z",
+            "conclusion": "success",
+            "name": "Run github/codeql-action/setup-codeql@33d7b85da1a04171e211befe2c739303b9a4c066",
+            "number": 8,
+            "started_at": "2026-12-03T15:48:34Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:08:36Z",
+            "conclusion": "success",
+            "name": "Compile and extract the actual target",
+            "number": 9,
+            "started_at": "2026-12-03T15:49:07Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:08:37Z",
+            "conclusion": "success",
+            "name": "Download the authenticated official query runtime",
+            "number": 10,
+            "started_at": "2026-12-03T16:08:36Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:13:44Z",
+            "conclusion": "success",
+            "name": "Run every security-extended query",
+            "number": 11,
+            "started_at": "2026-12-03T16:08:37Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:13:45Z",
+            "conclusion": "success",
+            "name": "Retain profile evidence before bundling diagnostics",
+            "number": 12,
+            "started_at": "2026-12-03T16:13:44Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:13:48Z",
+            "conclusion": "success",
+            "name": "Retain Rust query logs independently of the database archive",
+            "number": 13,
+            "started_at": "2026-12-03T16:13:45Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:15:03Z",
+            "conclusion": "success",
+            "name": "Bundle the completed or partial database",
+            "number": 14,
+            "started_at": "2026-12-03T16:13:48Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:15:22Z",
+            "conclusion": "success",
+            "name": "Retain Rust database and consumer diagnostics",
+            "number": 15,
+            "started_at": "2026-12-03T16:15:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:15:22Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 30,
+            "started_at": "2026-12-03T16:15:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:15:22Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 31,
+            "started_at": "2026-12-03T16:15:22Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144377016518",
+        "workflow_name": "CodeQL"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144377016546",
+        "completed_at": "2026-12-03T15:48:35Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T15:39:48Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144377016546",
+        "id": 144377016546,
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "name": "Analyze (python)",
+        "node_id": "CR_kwDOTD-aVc8AAAAhnYpw4g",
+        "run_attempt": 1,
+        "run_id": 47141170119,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170119",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000105024,
+        "runner_name": "GitHub Actions 1000105024",
+        "started_at": "2026-12-03T15:44:12Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T15:44:16Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T15:44:13Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:44:29Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T15:44:16Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:44:29Z",
+            "conclusion": "skipped",
+            "name": "Set up canonical Rust toolchain",
+            "number": 3,
+            "started_at": "2026-12-03T15:44:29Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:44:29Z",
+            "conclusion": "skipped",
+            "name": "Set up Java 25 LTS",
+            "number": 4,
+            "started_at": "2026-12-03T15:44:29Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:44:29Z",
+            "conclusion": "skipped",
+            "name": "Verify Java 25 LTS",
+            "number": 5,
+            "started_at": "2026-12-03T15:44:29Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:44:29Z",
+            "conclusion": "skipped",
+            "name": "Set up Gradle 9.8.0",
+            "number": 6,
+            "started_at": "2026-12-03T15:44:29Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:44:29Z",
+            "conclusion": "skipped",
+            "name": "Restore and verify selected Java after Gradle setup",
+            "number": 7,
+            "started_at": "2026-12-03T15:44:29Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:44:42Z",
+            "conclusion": "success",
+            "name": "Initialize CodeQL",
+            "number": 8,
+            "started_at": "2026-12-03T15:44:29Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:44:43Z",
+            "conclusion": "success",
+            "name": "Verify linked CodeQL bundle",
+            "number": 9,
+            "started_at": "2026-12-03T15:44:42Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:44:43Z",
+            "conclusion": "skipped",
+            "name": "Build Kotlin binding",
+            "number": 10,
+            "started_at": "2026-12-03T15:44:43Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:44:43Z",
+            "conclusion": "skipped",
+            "name": "Build Swift binding",
+            "number": 11,
+            "started_at": "2026-12-03T15:44:43Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:30Z",
+            "conclusion": "success",
+            "name": "Analyze",
+            "number": 12,
+            "started_at": "2026-12-03T15:44:43Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:30Z",
+            "conclusion": "success",
+            "name": "Record CodeQL analysis source",
+            "number": 13,
+            "started_at": "2026-12-03T15:48:30Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:31Z",
+            "conclusion": "success",
+            "name": "Retain CodeQL SARIF results",
+            "number": 14,
+            "started_at": "2026-12-03T15:48:30Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:31Z",
+            "conclusion": "success",
+            "name": "Post Analyze",
+            "number": 26,
+            "started_at": "2026-12-03T15:48:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:32Z",
+            "conclusion": "success",
+            "name": "Post Initialize CodeQL",
+            "number": 27,
+            "started_at": "2026-12-03T15:48:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:32Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 28,
+            "started_at": "2026-12-03T15:48:32Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:32Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 29,
+            "started_at": "2026-12-03T15:48:32Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144377016546",
+        "workflow_name": "CodeQL"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144377016585",
+        "completed_at": "2026-12-03T15:46:21Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T15:39:48Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144377016585",
+        "id": 144377016585,
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "name": "Analyze (java-kotlin)",
+        "node_id": "CR_kwDOTD-aVc8AAAAhnYpxCQ",
+        "run_attempt": 1,
+        "run_id": 47141170119,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170119",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000105022,
+        "runner_name": "GitHub Actions 1000105022",
+        "started_at": "2026-12-03T15:43:27Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T15:43:31Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T15:43:28Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:43:44Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T15:43:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:43:51Z",
+            "conclusion": "success",
+            "name": "Set up canonical Rust toolchain",
+            "number": 3,
+            "started_at": "2026-12-03T15:43:44Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:43:51Z",
+            "conclusion": "success",
+            "name": "Set up Java 25 LTS",
+            "number": 4,
+            "started_at": "2026-12-03T15:43:51Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:43:52Z",
+            "conclusion": "success",
+            "name": "Verify Java 25 LTS",
+            "number": 5,
+            "started_at": "2026-12-03T15:43:51Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:43:59Z",
+            "conclusion": "success",
+            "name": "Set up Gradle 9.8.0",
+            "number": 6,
+            "started_at": "2026-12-03T15:43:52Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:44:00Z",
+            "conclusion": "success",
+            "name": "Restore and verify selected Java after Gradle setup",
+            "number": 7,
+            "started_at": "2026-12-03T15:43:59Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:44:12Z",
+            "conclusion": "success",
+            "name": "Initialize CodeQL",
+            "number": 8,
+            "started_at": "2026-12-03T15:44:00Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:44:13Z",
+            "conclusion": "success",
+            "name": "Verify linked CodeQL bundle",
+            "number": 9,
+            "started_at": "2026-12-03T15:44:12Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:45:42Z",
+            "conclusion": "success",
+            "name": "Build Kotlin binding",
+            "number": 10,
+            "started_at": "2026-12-03T15:44:13Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:45:42Z",
+            "conclusion": "skipped",
+            "name": "Build Swift binding",
+            "number": 11,
+            "started_at": "2026-12-03T15:45:42Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:46:15Z",
+            "conclusion": "success",
+            "name": "Analyze",
+            "number": 12,
+            "started_at": "2026-12-03T15:45:42Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:46:15Z",
+            "conclusion": "success",
+            "name": "Record CodeQL analysis source",
+            "number": 13,
+            "started_at": "2026-12-03T15:46:15Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:46:16Z",
+            "conclusion": "success",
+            "name": "Retain CodeQL SARIF results",
+            "number": 14,
+            "started_at": "2026-12-03T15:46:15Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:46:16Z",
+            "conclusion": "success",
+            "name": "Post Analyze",
+            "number": 24,
+            "started_at": "2026-12-03T15:46:16Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:46:17Z",
+            "conclusion": "success",
+            "name": "Post Initialize CodeQL",
+            "number": 25,
+            "started_at": "2026-12-03T15:46:16Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:46:17Z",
+            "conclusion": "success",
+            "name": "Post Set up Gradle 9.8.0",
+            "number": 26,
+            "started_at": "2026-12-03T15:46:17Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:46:17Z",
+            "conclusion": "success",
+            "name": "Post Set up Java 25 LTS",
+            "number": 27,
+            "started_at": "2026-12-03T15:46:17Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:46:17Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 28,
+            "started_at": "2026-12-03T15:46:17Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:46:17Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 29,
+            "started_at": "2026-12-03T15:46:17Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144377016585",
+        "workflow_name": "CodeQL"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144377016718",
+        "completed_at": "2026-12-03T16:20:43Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T15:39:48Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144377016718",
+        "id": 144377016718,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "Analyze Rust (windows)",
+        "node_id": "CR_kwDOTD-aVc8AAAAhnYpxjg",
+        "run_attempt": 1,
+        "run_id": 47141170119,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170119",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000105027,
+        "runner_name": "GitHub Actions 1000105027",
+        "started_at": "2026-12-03T15:44:46Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T15:44:48Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T15:44:47Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:45Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T15:44:48Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:58Z",
+            "conclusion": "success",
+            "name": "Run dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c",
+            "number": 3,
+            "started_at": "2026-12-03T15:47:45Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:16Z",
+            "conclusion": "success",
+            "name": "Install Windows cross compiler",
+            "number": 4,
+            "started_at": "2026-12-03T15:47:58Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:16Z",
+            "conclusion": "skipped",
+            "name": "Prepare fixed native protobuf compiler",
+            "number": 5,
+            "started_at": "2026-12-03T15:48:16Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:16Z",
+            "conclusion": "skipped",
+            "name": "Check runner WASM C compiler",
+            "number": 6,
+            "started_at": "2026-12-03T15:48:16Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:27Z",
+            "conclusion": "success",
+            "name": "Check target coverage and publication rejection cases",
+            "number": 7,
+            "started_at": "2026-12-03T15:48:16Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:49:04Z",
+            "conclusion": "success",
+            "name": "Run github/codeql-action/setup-codeql@33d7b85da1a04171e211befe2c739303b9a4c066",
+            "number": 8,
+            "started_at": "2026-12-03T15:48:27Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:12:46Z",
+            "conclusion": "success",
+            "name": "Compile and extract the actual target",
+            "number": 9,
+            "started_at": "2026-12-03T15:49:04Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:12:48Z",
+            "conclusion": "success",
+            "name": "Download the authenticated official query runtime",
+            "number": 10,
+            "started_at": "2026-12-03T16:12:46Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:18:44Z",
+            "conclusion": "success",
+            "name": "Run every security-extended query",
+            "number": 11,
+            "started_at": "2026-12-03T16:12:48Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:18:45Z",
+            "conclusion": "success",
+            "name": "Retain profile evidence before bundling diagnostics",
+            "number": 12,
+            "started_at": "2026-12-03T16:18:44Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:18:49Z",
+            "conclusion": "success",
+            "name": "Retain Rust query logs independently of the database archive",
+            "number": 13,
+            "started_at": "2026-12-03T16:18:46Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:20:17Z",
+            "conclusion": "success",
+            "name": "Bundle the completed or partial database",
+            "number": 14,
+            "started_at": "2026-12-03T16:18:49Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:20:39Z",
+            "conclusion": "success",
+            "name": "Retain Rust database and consumer diagnostics",
+            "number": 15,
+            "started_at": "2026-12-03T16:20:17Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:20:39Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 30,
+            "started_at": "2026-12-03T16:20:39Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:20:39Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 31,
+            "started_at": "2026-12-03T16:20:39Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144377016718",
+        "workflow_name": "CodeQL"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144377016763",
+        "completed_at": "2026-12-03T16:26:04Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T15:39:48Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144377016763",
+        "id": 144377016763,
+        "labels": [
+          "macos-latest"
+        ],
+        "name": "Analyze (swift)",
+        "node_id": "CR_kwDOTD-aVc8AAAAhnYpxuw",
+        "run_attempt": 1,
+        "run_id": 47141170119,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170119",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000105069,
+        "runner_name": "GitHub Actions 1000105069",
+        "started_at": "2026-12-03T16:00:08Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T16:00:13Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T16:00:09Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:00:32Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T16:00:13Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:00:40Z",
+            "conclusion": "success",
+            "name": "Set up canonical Rust toolchain",
+            "number": 3,
+            "started_at": "2026-12-03T16:00:32Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:00:40Z",
+            "conclusion": "skipped",
+            "name": "Set up Java 25 LTS",
+            "number": 4,
+            "started_at": "2026-12-03T16:00:40Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:00:40Z",
+            "conclusion": "skipped",
+            "name": "Verify Java 25 LTS",
+            "number": 5,
+            "started_at": "2026-12-03T16:00:40Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:00:40Z",
+            "conclusion": "skipped",
+            "name": "Set up Gradle 9.8.0",
+            "number": 6,
+            "started_at": "2026-12-03T16:00:40Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:00:40Z",
+            "conclusion": "skipped",
+            "name": "Restore and verify selected Java after Gradle setup",
+            "number": 7,
+            "started_at": "2026-12-03T16:00:40Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:01:07Z",
+            "conclusion": "success",
+            "name": "Initialize CodeQL",
+            "number": 8,
+            "started_at": "2026-12-03T16:00:40Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:02:56Z",
+            "conclusion": "success",
+            "name": "Verify linked CodeQL bundle",
+            "number": 9,
+            "started_at": "2026-12-03T16:01:07Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:02:56Z",
+            "conclusion": "skipped",
+            "name": "Build Kotlin binding",
+            "number": 10,
+            "started_at": "2026-12-03T16:02:56Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:23:33Z",
+            "conclusion": "success",
+            "name": "Build Swift binding",
+            "number": 11,
+            "started_at": "2026-12-03T16:02:56Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:25:31Z",
+            "conclusion": "success",
+            "name": "Analyze",
+            "number": 12,
+            "started_at": "2026-12-03T16:23:33Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:25:32Z",
+            "conclusion": "success",
+            "name": "Record CodeQL analysis source",
+            "number": 13,
+            "started_at": "2026-12-03T16:25:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:25:33Z",
+            "conclusion": "success",
+            "name": "Retain CodeQL SARIF results",
+            "number": 14,
+            "started_at": "2026-12-03T16:25:32Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:25:33Z",
+            "conclusion": "success",
+            "name": "Post Analyze",
+            "number": 26,
+            "started_at": "2026-12-03T16:25:33Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:25:49Z",
+            "conclusion": "success",
+            "name": "Post Initialize CodeQL",
+            "number": 27,
+            "started_at": "2026-12-03T16:25:33Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:25:55Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 28,
+            "started_at": "2026-12-03T16:25:49Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:26:00Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 29,
+            "started_at": "2026-12-03T16:25:55Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144377016763",
+        "workflow_name": "CodeQL"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144377016797",
+        "completed_at": "2026-12-03T15:48:01Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T15:39:48Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144377016797",
+        "id": 144377016797,
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "name": "Analyze (actions)",
+        "node_id": "CR_kwDOTD-aVc8AAAAhnYpx3Q",
+        "run_attempt": 1,
+        "run_id": 47141170119,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170119",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000105033,
+        "runner_name": "GitHub Actions 1000105033",
+        "started_at": "2026-12-03T15:47:03Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T15:47:05Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T15:47:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:18Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T15:47:05Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:18Z",
+            "conclusion": "skipped",
+            "name": "Set up canonical Rust toolchain",
+            "number": 3,
+            "started_at": "2026-12-03T15:47:18Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:18Z",
+            "conclusion": "skipped",
+            "name": "Set up Java 25 LTS",
+            "number": 4,
+            "started_at": "2026-12-03T15:47:18Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:18Z",
+            "conclusion": "skipped",
+            "name": "Verify Java 25 LTS",
+            "number": 5,
+            "started_at": "2026-12-03T15:47:18Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:18Z",
+            "conclusion": "skipped",
+            "name": "Set up Gradle 9.8.0",
+            "number": 6,
+            "started_at": "2026-12-03T15:47:18Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:18Z",
+            "conclusion": "skipped",
+            "name": "Restore and verify selected Java after Gradle setup",
+            "number": 7,
+            "started_at": "2026-12-03T15:47:18Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:32Z",
+            "conclusion": "success",
+            "name": "Initialize CodeQL",
+            "number": 8,
+            "started_at": "2026-12-03T15:47:18Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:32Z",
+            "conclusion": "success",
+            "name": "Verify linked CodeQL bundle",
+            "number": 9,
+            "started_at": "2026-12-03T15:47:32Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:32Z",
+            "conclusion": "skipped",
+            "name": "Build Kotlin binding",
+            "number": 10,
+            "started_at": "2026-12-03T15:47:32Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:32Z",
+            "conclusion": "skipped",
+            "name": "Build Swift binding",
+            "number": 11,
+            "started_at": "2026-12-03T15:47:32Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:58Z",
+            "conclusion": "success",
+            "name": "Analyze",
+            "number": 12,
+            "started_at": "2026-12-03T15:47:32Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:58Z",
+            "conclusion": "success",
+            "name": "Record CodeQL analysis source",
+            "number": 13,
+            "started_at": "2026-12-03T15:47:58Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:59Z",
+            "conclusion": "success",
+            "name": "Retain CodeQL SARIF results",
+            "number": 14,
+            "started_at": "2026-12-03T15:47:58Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:47:59Z",
+            "conclusion": "success",
+            "name": "Post Analyze",
+            "number": 26,
+            "started_at": "2026-12-03T15:47:59Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:00Z",
+            "conclusion": "success",
+            "name": "Post Initialize CodeQL",
+            "number": 27,
+            "started_at": "2026-12-03T15:47:59Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:00Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 28,
+            "started_at": "2026-12-03T15:48:00Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:48:00Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 29,
+            "started_at": "2026-12-03T15:48:00Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144377016797",
+        "workflow_name": "CodeQL"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144377017150",
+        "completed_at": "2026-12-03T16:18:09Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T15:39:48Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144377017150",
+        "id": 144377017150,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "Analyze Rust (native)",
+        "node_id": "CR_kwDOTD-aVc8AAAAhnYpzPg",
+        "run_attempt": 1,
+        "run_id": 47141170119,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170119",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000105035,
+        "runner_name": "GitHub Actions 1000105035",
+        "started_at": "2026-12-03T15:47:27Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T15:47:31Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T15:47:28Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:51:08Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T15:47:31Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:51:21Z",
+            "conclusion": "success",
+            "name": "Run dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c",
+            "number": 3,
+            "started_at": "2026-12-03T15:51:08Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:51:21Z",
+            "conclusion": "skipped",
+            "name": "Install Windows cross compiler",
+            "number": 4,
+            "started_at": "2026-12-03T15:51:21Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:51:22Z",
+            "conclusion": "success",
+            "name": "Prepare fixed native protobuf compiler",
+            "number": 5,
+            "started_at": "2026-12-03T15:51:21Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:51:22Z",
+            "conclusion": "skipped",
+            "name": "Check runner WASM C compiler",
+            "number": 6,
+            "started_at": "2026-12-03T15:51:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:51:29Z",
+            "conclusion": "success",
+            "name": "Check target coverage and publication rejection cases",
+            "number": 7,
+            "started_at": "2026-12-03T15:51:22Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T15:52:02Z",
+            "conclusion": "success",
+            "name": "Run github/codeql-action/setup-codeql@33d7b85da1a04171e211befe2c739303b9a4c066",
+            "number": 8,
+            "started_at": "2026-12-03T15:51:29Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:08:34Z",
+            "conclusion": "success",
+            "name": "Compile and extract the actual target",
+            "number": 9,
+            "started_at": "2026-12-03T15:52:02Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:08:38Z",
+            "conclusion": "success",
+            "name": "Download the authenticated official query runtime",
+            "number": 10,
+            "started_at": "2026-12-03T16:08:34Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:16:40Z",
+            "conclusion": "success",
+            "name": "Run every security-extended query",
+            "number": 11,
+            "started_at": "2026-12-03T16:08:38Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:16:42Z",
+            "conclusion": "success",
+            "name": "Retain profile evidence before bundling diagnostics",
+            "number": 12,
+            "started_at": "2026-12-03T16:16:40Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:16:46Z",
+            "conclusion": "success",
+            "name": "Retain Rust query logs independently of the database archive",
+            "number": 13,
+            "started_at": "2026-12-03T16:16:42Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:17:47Z",
+            "conclusion": "success",
+            "name": "Bundle the completed or partial database",
+            "number": 14,
+            "started_at": "2026-12-03T16:16:46Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:18:05Z",
+            "conclusion": "success",
+            "name": "Retain Rust database and consumer diagnostics",
+            "number": 15,
+            "started_at": "2026-12-03T16:17:47Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:18:05Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 30,
+            "started_at": "2026-12-03T16:18:05Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T16:18:05Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 31,
+            "started_at": "2026-12-03T16:18:05Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144377017150",
+        "workflow_name": "CodeQL"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144437914637",
+        "completed_at": "2026-12-03T17:28:49Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T17:04:39Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144437914637",
+        "id": 144437914637,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "Analyze Rust (macos)",
+        "node_id": "CR_kwDOTD-aVc8AAAAhoSusDQ",
+        "run_attempt": 1,
+        "run_id": 47141170119,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170119",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000105093,
+        "runner_name": "GitHub Actions 1000105093",
+        "started_at": "2026-12-03T17:04:42Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T17:04:44Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T17:04:43Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:08:07Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T17:04:44Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:08:45Z",
+            "conclusion": "success",
+            "name": "Run github/codeql-action/setup-codeql@33d7b85da1a04171e211befe2c739303b9a4c066",
+            "number": 3,
+            "started_at": "2026-12-03T17:08:07Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:08:51Z",
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+            "number": 4,
+            "started_at": "2026-12-03T17:08:45Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:09:05Z",
+            "conclusion": "success",
+            "name": "Import the anchored macOS database",
+            "number": 5,
+            "started_at": "2026-12-03T17:08:51Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:17:39Z",
+            "conclusion": "success",
+            "name": "Qualify the native macOS extraction on Linux",
+            "number": 6,
+            "started_at": "2026-12-03T17:09:05Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:17:39Z",
+            "conclusion": "success",
+            "name": "Download the authenticated official query runtime",
+            "number": 7,
+            "started_at": "2026-12-03T17:17:39Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:27:23Z",
+            "conclusion": "success",
+            "name": "Run every security-extended query on the macOS database",
+            "number": 8,
+            "started_at": "2026-12-03T17:17:39Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:27:25Z",
+            "conclusion": "success",
+            "name": "Retain the completed or failed macOS analysis evidence",
+            "number": 9,
+            "started_at": "2026-12-03T17:27:23Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:27:30Z",
+            "conclusion": "success",
+            "name": "Retain Rust query logs independently of the database archive",
+            "number": 10,
+            "started_at": "2026-12-03T17:27:25Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:28:28Z",
+            "conclusion": "success",
+            "name": "Bundle the completed or partial macOS-origin database",
+            "number": 11,
+            "started_at": "2026-12-03T17:27:30Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:28:46Z",
+            "conclusion": "success",
+            "name": "Retain macOS-origin analysis diagnostics",
+            "number": 12,
+            "started_at": "2026-12-03T17:28:28Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:28:47Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 24,
+            "started_at": "2026-12-03T17:28:46Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:28:47Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 25,
+            "started_at": "2026-12-03T17:28:47Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144437914637",
+        "workflow_name": "CodeQL"
+      },
+      {
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/144454804217",
+        "completed_at": "2026-12-03T17:33:02Z",
+        "conclusion": "success",
+        "created_at": "2026-12-03T17:28:49Z",
+        "head_branch": "release/sdk-0.2.1",
+        "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170119/job/144454804217",
+        "id": 144454804217,
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "name": "Validate and publish Rust target analyses",
+        "node_id": "CR_kwDOTD-aVc8AAAAhoi1i-Q",
+        "run_attempt": 1,
+        "run_id": 47141170119,
+        "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170119",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "runner_id": 1000105097,
+        "runner_name": "GitHub Actions 1000105097",
+        "started_at": "2026-12-03T17:28:52Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completed_at": "2026-12-03T17:28:56Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "started_at": "2026-12-03T17:28:53Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:32:02Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 2,
+            "started_at": "2026-12-03T17:28:56Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:32:03Z",
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+            "number": 3,
+            "started_at": "2026-12-03T17:32:02Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:32:24Z",
+            "conclusion": "success",
+            "name": "Require matching source, compiler coverage and complete suites",
+            "number": 4,
+            "started_at": "2026-12-03T17:32:03Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:32:33Z",
+            "conclusion": "success",
+            "name": "Run github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066",
+            "number": 5,
+            "started_at": "2026-12-03T17:32:24Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:32:41Z",
+            "conclusion": "success",
+            "name": "Run github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066",
+            "number": 6,
+            "started_at": "2026-12-03T17:32:33Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:32:50Z",
+            "conclusion": "success",
+            "name": "Run github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066",
+            "number": 7,
+            "started_at": "2026-12-03T17:32:41Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:32:59Z",
+            "conclusion": "success",
+            "name": "Run github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066",
+            "number": 8,
+            "started_at": "2026-12-03T17:32:50Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:32:59Z",
+            "conclusion": "success",
+            "name": "Retain paired coverage result",
+            "number": 9,
+            "started_at": "2026-12-03T17:32:59Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:33:00Z",
+            "conclusion": "success",
+            "name": "Post Run github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066",
+            "number": 14,
+            "started_at": "2026-12-03T17:32:59Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:33:00Z",
+            "conclusion": "success",
+            "name": "Post Run github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066",
+            "number": 15,
+            "started_at": "2026-12-03T17:33:00Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:33:00Z",
+            "conclusion": "success",
+            "name": "Post Run github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066",
+            "number": 16,
+            "started_at": "2026-12-03T17:33:00Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:33:00Z",
+            "conclusion": "success",
+            "name": "Post Run github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066",
+            "number": 17,
+            "started_at": "2026-12-03T17:33:00Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:33:00Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+            "number": 18,
+            "started_at": "2026-12-03T17:33:00Z",
+            "status": "completed"
+          },
+          {
+            "completed_at": "2026-12-03T17:33:00Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 19,
+            "started_at": "2026-12-03T17:33:00Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/144454804217",
+        "workflow_name": "CodeQL"
+      }
+    ],
+    "total_count": 11
+  },
+  "run": {
+    "actor": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/149552943?v=4",
+      "events_url": "https://api.github.com/users/billlza/events{/privacy}",
+      "followers_url": "https://api.github.com/users/billlza/followers",
+      "following_url": "https://api.github.com/users/billlza/following{/other_user}",
+      "gists_url": "https://api.github.com/users/billlza/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/billlza",
+      "id": 149552943,
+      "login": "billlza",
+      "node_id": "U_kgDOCOn_Lw",
+      "organizations_url": "https://api.github.com/users/billlza/orgs",
+      "received_events_url": "https://api.github.com/users/billlza/received_events",
+      "repos_url": "https://api.github.com/users/billlza/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/billlza/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/billlza/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/billlza",
+      "user_view_type": "public"
+    },
+    "artifacts_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170119/artifacts",
+    "cancel_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170119/cancel",
+    "check_suite_id": 127492010532,
+    "check_suite_node_id": "CS_kwDOTD-aVc8AAAAdrx2yJA",
+    "check_suite_url": "https://api.github.com/repos/billlza/q-periapt/check-suites/127492010532",
+    "conclusion": "success",
+    "created_at": "2026-12-03T15:39:26Z",
+    "display_title": "Qualify Q-Periapt 0.2.1 maintenance distributions",
+    "event": "pull_request",
+    "head_branch": "release/sdk-0.2.1",
+    "head_commit": {
+      "author": {
+        "email": "149552943+billlza@users.noreply.github.com",
+        "name": "\u6708\u6e85\u661f\u6cb3"
+      },
+      "committer": {
+        "email": "149552943+billlza@users.noreply.github.com",
+        "name": "\u6708\u6e85\u661f\u6cb3"
+      },
+      "id": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+      "message": "Verify independent package roots and create private media test directories",
+      "timestamp": "2026-12-03T15:39:12Z",
+      "tree_id": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+    },
+    "head_repository": {
+      "archive_url": "https://api.github.com/repos/billlza/q-periapt/{archive_format}{/ref}",
+      "assignees_url": "https://api.github.com/repos/billlza/q-periapt/assignees{/user}",
+      "blobs_url": "https://api.github.com/repos/billlza/q-periapt/git/blobs{/sha}",
+      "branches_url": "https://api.github.com/repos/billlza/q-periapt/branches{/branch}",
+      "collaborators_url": "https://api.github.com/repos/billlza/q-periapt/collaborators{/collaborator}",
+      "comments_url": "https://api.github.com/repos/billlza/q-periapt/comments{/number}",
+      "commits_url": "https://api.github.com/repos/billlza/q-periapt/commits{/sha}",
+      "compare_url": "https://api.github.com/repos/billlza/q-periapt/compare/{base}...{head}",
+      "contents_url": "https://api.github.com/repos/billlza/q-periapt/contents/{+path}",
+      "contributors_url": "https://api.github.com/repos/billlza/q-periapt/contributors",
+      "deployments_url": "https://api.github.com/repos/billlza/q-periapt/deployments",
+      "description": "Q-Periapt: a portable, side-channel-resistant-first PQ/T hybrid cryptographic suite (ML-KEM+X25519, ML-DSA/SLH-DSA/HQC) in Rust \u2014 reused across C-ABI/WASM/Swift/Kotlin, with EasyCrypt/Tamarin/ProVerif proofs.",
+      "downloads_url": "https://api.github.com/repos/billlza/q-periapt/downloads",
+      "events_url": "https://api.github.com/repos/billlza/q-periapt/events",
+      "fork": false,
+      "forks_url": "https://api.github.com/repos/billlza/q-periapt/forks",
+      "full_name": "billlza/q-periapt",
+      "git_commits_url": "https://api.github.com/repos/billlza/q-periapt/git/commits{/sha}",
+      "git_refs_url": "https://api.github.com/repos/billlza/q-periapt/git/refs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/billlza/q-periapt/git/tags{/sha}",
+      "hooks_url": "https://api.github.com/repos/billlza/q-periapt/hooks",
+      "html_url": "https://github.com/billlza/q-periapt",
+      "id": 1279236693,
+      "issue_comment_url": "https://api.github.com/repos/billlza/q-periapt/issues/comments{/number}",
+      "issue_events_url": "https://api.github.com/repos/billlza/q-periapt/issues/events{/number}",
+      "issues_url": "https://api.github.com/repos/billlza/q-periapt/issues{/number}",
+      "keys_url": "https://api.github.com/repos/billlza/q-periapt/keys{/key_id}",
+      "labels_url": "https://api.github.com/repos/billlza/q-periapt/labels{/name}",
+      "languages_url": "https://api.github.com/repos/billlza/q-periapt/languages",
+      "merges_url": "https://api.github.com/repos/billlza/q-periapt/merges",
+      "milestones_url": "https://api.github.com/repos/billlza/q-periapt/milestones{/number}",
+      "name": "q-periapt",
+      "node_id": "R_kgDOTD-aVQ",
+      "notifications_url": "https://api.github.com/repos/billlza/q-periapt/notifications{?since,all,participating}",
+      "owner": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/149552943?v=4",
+        "events_url": "https://api.github.com/users/billlza/events{/privacy}",
+        "followers_url": "https://api.github.com/users/billlza/followers",
+        "following_url": "https://api.github.com/users/billlza/following{/other_user}",
+        "gists_url": "https://api.github.com/users/billlza/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/billlza",
+        "id": 149552943,
+        "login": "billlza",
+        "node_id": "U_kgDOCOn_Lw",
+        "organizations_url": "https://api.github.com/users/billlza/orgs",
+        "received_events_url": "https://api.github.com/users/billlza/received_events",
+        "repos_url": "https://api.github.com/users/billlza/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/billlza/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/billlza/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/billlza",
+        "user_view_type": "public"
+      },
+      "private": false,
+      "pulls_url": "https://api.github.com/repos/billlza/q-periapt/pulls{/number}",
+      "releases_url": "https://api.github.com/repos/billlza/q-periapt/releases{/id}",
+      "stargazers_url": "https://api.github.com/repos/billlza/q-periapt/stargazers",
+      "statuses_url": "https://api.github.com/repos/billlza/q-periapt/statuses/{sha}",
+      "subscribers_url": "https://api.github.com/repos/billlza/q-periapt/subscribers",
+      "subscription_url": "https://api.github.com/repos/billlza/q-periapt/subscription",
+      "tags_url": "https://api.github.com/repos/billlza/q-periapt/tags",
+      "teams_url": "https://api.github.com/repos/billlza/q-periapt/teams",
+      "trees_url": "https://api.github.com/repos/billlza/q-periapt/git/trees{/sha}",
+      "url": "https://api.github.com/repos/billlza/q-periapt"
+    },
+    "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+    "html_url": "https://github.com/billlza/q-periapt/actions/runs/47141170119",
+    "id": 47141170119,
+    "jobs_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170119/jobs",
+    "logs_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170119/logs",
+    "name": "CodeQL",
+    "node_id": "WFR_kwLOTD-aVc8AAAAK-dUrxw",
+    "path": ".github/workflows/codeql.yml",
+    "previous_attempt_url": null,
+    "pull_requests": [
+      {
+        "base": {
+          "ref": "main",
+          "repo": {
+            "id": 1279236693,
+            "name": "q-periapt",
+            "url": "https://api.github.com/repos/billlza/q-periapt"
+          },
+          "sha": "14c94c0d812fbdfd83a250b86a449d5aa5d6c2fe"
+        },
+        "head": {
+          "ref": "release/sdk-0.2.1",
+          "repo": {
+            "id": 1279236693,
+            "name": "q-periapt",
+            "url": "https://api.github.com/repos/billlza/q-periapt"
+          },
+          "sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6"
+        },
+        "id": 5599783802,
+        "number": 215,
+        "url": "https://api.github.com/repos/billlza/q-periapt/pulls/215"
+      }
+    ],
+    "referenced_workflows": [],
+    "repository": {
+      "archive_url": "https://api.github.com/repos/billlza/q-periapt/{archive_format}{/ref}",
+      "assignees_url": "https://api.github.com/repos/billlza/q-periapt/assignees{/user}",
+      "blobs_url": "https://api.github.com/repos/billlza/q-periapt/git/blobs{/sha}",
+      "branches_url": "https://api.github.com/repos/billlza/q-periapt/branches{/branch}",
+      "collaborators_url": "https://api.github.com/repos/billlza/q-periapt/collaborators{/collaborator}",
+      "comments_url": "https://api.github.com/repos/billlza/q-periapt/comments{/number}",
+      "commits_url": "https://api.github.com/repos/billlza/q-periapt/commits{/sha}",
+      "compare_url": "https://api.github.com/repos/billlza/q-periapt/compare/{base}...{head}",
+      "contents_url": "https://api.github.com/repos/billlza/q-periapt/contents/{+path}",
+      "contributors_url": "https://api.github.com/repos/billlza/q-periapt/contributors",
+      "deployments_url": "https://api.github.com/repos/billlza/q-periapt/deployments",
+      "description": "Q-Periapt: a portable, side-channel-resistant-first PQ/T hybrid cryptographic suite (ML-KEM+X25519, ML-DSA/SLH-DSA/HQC) in Rust \u2014 reused across C-ABI/WASM/Swift/Kotlin, with EasyCrypt/Tamarin/ProVerif proofs.",
+      "downloads_url": "https://api.github.com/repos/billlza/q-periapt/downloads",
+      "events_url": "https://api.github.com/repos/billlza/q-periapt/events",
+      "fork": false,
+      "forks_url": "https://api.github.com/repos/billlza/q-periapt/forks",
+      "full_name": "billlza/q-periapt",
+      "git_commits_url": "https://api.github.com/repos/billlza/q-periapt/git/commits{/sha}",
+      "git_refs_url": "https://api.github.com/repos/billlza/q-periapt/git/refs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/billlza/q-periapt/git/tags{/sha}",
+      "hooks_url": "https://api.github.com/repos/billlza/q-periapt/hooks",
+      "html_url": "https://github.com/billlza/q-periapt",
+      "id": 1279236693,
+      "issue_comment_url": "https://api.github.com/repos/billlza/q-periapt/issues/comments{/number}",
+      "issue_events_url": "https://api.github.com/repos/billlza/q-periapt/issues/events{/number}",
+      "issues_url": "https://api.github.com/repos/billlza/q-periapt/issues{/number}",
+      "keys_url": "https://api.github.com/repos/billlza/q-periapt/keys{/key_id}",
+      "labels_url": "https://api.github.com/repos/billlza/q-periapt/labels{/name}",
+      "languages_url": "https://api.github.com/repos/billlza/q-periapt/languages",
+      "merges_url": "https://api.github.com/repos/billlza/q-periapt/merges",
+      "milestones_url": "https://api.github.com/repos/billlza/q-periapt/milestones{/number}",
+      "name": "q-periapt",
+      "node_id": "R_kgDOTD-aVQ",
+      "notifications_url": "https://api.github.com/repos/billlza/q-periapt/notifications{?since,all,participating}",
+      "owner": {
+        "avatar_url": "https://avatars.githubusercontent.com/u/149552943?v=4",
+        "events_url": "https://api.github.com/users/billlza/events{/privacy}",
+        "followers_url": "https://api.github.com/users/billlza/followers",
+        "following_url": "https://api.github.com/users/billlza/following{/other_user}",
+        "gists_url": "https://api.github.com/users/billlza/gists{/gist_id}",
+        "gravatar_id": "",
+        "html_url": "https://github.com/billlza",
+        "id": 149552943,
+        "login": "billlza",
+        "node_id": "U_kgDOCOn_Lw",
+        "organizations_url": "https://api.github.com/users/billlza/orgs",
+        "received_events_url": "https://api.github.com/users/billlza/received_events",
+        "repos_url": "https://api.github.com/users/billlza/repos",
+        "site_admin": false,
+        "starred_url": "https://api.github.com/users/billlza/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/billlza/subscriptions",
+        "type": "User",
+        "url": "https://api.github.com/users/billlza",
+        "user_view_type": "public"
+      },
+      "private": false,
+      "pulls_url": "https://api.github.com/repos/billlza/q-periapt/pulls{/number}",
+      "releases_url": "https://api.github.com/repos/billlza/q-periapt/releases{/id}",
+      "stargazers_url": "https://api.github.com/repos/billlza/q-periapt/stargazers",
+      "statuses_url": "https://api.github.com/repos/billlza/q-periapt/statuses/{sha}",
+      "subscribers_url": "https://api.github.com/repos/billlza/q-periapt/subscribers",
+      "subscription_url": "https://api.github.com/repos/billlza/q-periapt/subscription",
+      "tags_url": "https://api.github.com/repos/billlza/q-periapt/tags",
+      "teams_url": "https://api.github.com/repos/billlza/q-periapt/teams",
+      "trees_url": "https://api.github.com/repos/billlza/q-periapt/git/trees{/sha}",
+      "url": "https://api.github.com/repos/billlza/q-periapt"
+    },
+    "rerun_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170119/rerun",
+    "run_attempt": 1,
+    "run_number": 947,
+    "run_started_at": "2026-12-03T15:39:26Z",
+    "status": "completed",
+    "triggering_actor": {
+      "avatar_url": "https://avatars.githubusercontent.com/u/149552943?v=4",
+      "events_url": "https://api.github.com/users/billlza/events{/privacy}",
+      "followers_url": "https://api.github.com/users/billlza/followers",
+      "following_url": "https://api.github.com/users/billlza/following{/other_user}",
+      "gists_url": "https://api.github.com/users/billlza/gists{/gist_id}",
+      "gravatar_id": "",
+      "html_url": "https://github.com/billlza",
+      "id": 149552943,
+      "login": "billlza",
+      "node_id": "U_kgDOCOn_Lw",
+      "organizations_url": "https://api.github.com/users/billlza/orgs",
+      "received_events_url": "https://api.github.com/users/billlza/received_events",
+      "repos_url": "https://api.github.com/users/billlza/repos",
+      "site_admin": false,
+      "starred_url": "https://api.github.com/users/billlza/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/billlza/subscriptions",
+      "type": "User",
+      "url": "https://api.github.com/users/billlza",
+      "user_view_type": "public"
+    },
+    "updated_at": "2026-12-03T17:33:03Z",
+    "url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/47141170119",
+    "workflow_id": 315145643,
+    "workflow_url": "https://api.github.com/repos/billlza/q-periapt/actions/workflows/315145643"
+  }
+}

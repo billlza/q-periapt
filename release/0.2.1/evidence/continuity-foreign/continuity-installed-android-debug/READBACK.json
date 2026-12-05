@@ -1,0 +1,92 @@
+{
+  "archive_members": 33419,
+  "artifact": {
+    "created_at": "2026-12-03T22:52:34Z",
+    "digest": "sha256:25323461578a250069fe1767e16141f0d38c63459320f47523fb4b6e98d18331",
+    "expired": false,
+    "id": 15782326464,
+    "name": "continuity-installed-android-debug",
+    "size_in_bytes": 81371483,
+    "workflow_run": {
+      "head_branch": "release/sdk-0.2.1",
+      "head_repository_id": 1279236693,
+      "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+      "id": 47141170181,
+      "repository_id": 1279236693
+    }
+  },
+  "checks": {
+    "classes": {
+      "callbacks": {
+        "fail": "(Ljava/lang/String;I[BZ)V",
+        "invokeCommit": "(Ljava/lang/Object;[B[B[B)I",
+        "validCommit": "(Ljava/lang/Object;)Z"
+      },
+      "class_major": 55,
+      "classes": 131,
+      "native_methods": 23
+    },
+    "jar_sha256": "4d4c77e63975a693155e3693e6c76349e8df54c930af3a807b31529800126d0a"
+  },
+  "completed": true,
+  "consumer": "android",
+  "engine_archive_sha256": "8cf250b84ef3cd7b6288f4cedb85bd42c79267f87defd16a902658e0923826bb",
+  "expanded_bytes": 113638778,
+  "fresh_inspection_commands": [],
+  "kind": "qperiapt.continuity_foreign_partition_archive_readback",
+  "original_records": [
+    {
+      "bytes": 482040,
+      "path": "ANDROID_JNI_CONSUMER.json",
+      "sha256": "5850fe47a3cb9877fdefbf4352d29ab9d941594740d351f2c61b43b7bc67f81d"
+    },
+    {
+      "bytes": 4812608,
+      "path": "CONTINUITY_PACKAGE.json",
+      "sha256": "03f89c76d73c172ef745617df1ce32b4a520941e54bacd2c3b0c8ebd26f85844"
+    },
+    {
+      "bytes": 3872097,
+      "path": "C_CONSUMER.json",
+      "sha256": "6df607e7e0a8401e0eecaf38d24740ad1ece4ce30d8a4e0a1804740a439bc1c8"
+    },
+    {
+      "bytes": 43474,
+      "path": "c-consumer-Cargo.lock",
+      "sha256": "a8e7489322ec2592e0e2d4a4e4d88f594db8a91ab3cf05aa022e93663463682f"
+    },
+    {
+      "bytes": 43433,
+      "path": "consumer-Cargo.lock",
+      "sha256": "abe81168c181fc8011ed2d2a3b12ccb3d1a1857606a36c98eeabcebaad22f143"
+    },
+    {
+      "bytes": 110,
+      "path": "location.json",
+      "sha256": "70c95b82d91484a7924ee5b322635dff0e16bfad4bdb244ba6fac9299e9ff4cd"
+    },
+    {
+      "bytes": 217229,
+      "path": "sources-after.json",
+      "sha256": "655906a8cb0d89dfd15f575205b59eca6b9bc26bd84059aad49e216a47944f88"
+    },
+    {
+      "bytes": 217229,
+      "path": "sources-before.json",
+      "sha256": "655906a8cb0d89dfd15f575205b59eca6b9bc26bd84059aad49e216a47944f88"
+    }
+  ],
+  "original_report_sha256": "03f89c76d73c172ef745617df1ce32b4a520941e54bacd2c3b0c8ebd26f85844",
+  "packages": [],
+  "producer_run": 47141170181,
+  "profile": "debug",
+  "profile_union_completed": false,
+  "runtime_reexecuted": false,
+  "schema_version": 1,
+  "scope": "Fresh original-container digest/CRC and bounded member checks, unchanged source/report/engine bindings and actual package/license/interface readback for one explicitly selected hosted profile. Original reports remain completed=false partition receipts. Static Mach-O/Java inspection where applicable does not re-execute the original runtime. Complete six-profile union is a separate qualification; no physical-device or independent-engine execution is inferred.",
+  "sdk_report_sha256": "906b939f9e1f8a7d13c0696d7d97451bc6a6aa0d531474cfba0de15e9e1d5d8b",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  }
+}

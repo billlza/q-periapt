@@ -1,0 +1,164 @@
+{
+  "aar": {
+    "bytes": 10843528,
+    "path": "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.aar",
+    "sha256": "9d6b69562dbabf436e5d89cebb365e1d0a7af0e4c71d61d5dc97e2f27297c42c"
+  },
+  "abi": "qpc-owner/1",
+  "art_executed": false,
+  "completed": true,
+  "coordinate": "dev.qperiapt:q-periapt-continuity-android:0.2.1",
+  "files": {
+    "INPUT_SELECTION.json": {
+      "bytes": 1485,
+      "path": "INPUT_SELECTION.json",
+      "sha256": "708c6395a16d592ce237adc5ae716d849016c30091b594af7ee487db10238aaf"
+    },
+    "PACKAGE_IDENTITY.json": {
+      "bytes": 1083,
+      "path": "PACKAGE_IDENTITY.json",
+      "sha256": "a9bc3461bb274d15119e397cc3038f56cd5d4aa70ce78497b7e196b6f9f9600a"
+    },
+    "classes-build.json": {
+      "bytes": 11917,
+      "path": "classes-build.json",
+      "sha256": "b22c9130dc96799d9d678ada04167258ca965f4dc17b0d4478ed97ec7631d62d"
+    },
+    "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1-sources.jar": {
+      "bytes": 248621,
+      "path": "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1-sources.jar",
+      "sha256": "57b9f1a5fb0b36dc9f80e93e203d948ffa2cd7ddd529911489294cf68552305a"
+    },
+    "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1-sources.jar.md5": {
+      "bytes": 33,
+      "path": "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1-sources.jar.md5",
+      "sha256": "5024bd64877842d2de352fcd2a18fd731bb0a96e8c65cf432a74c8069d5835c2"
+    },
+    "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1-sources.jar.sha1": {
+      "bytes": 41,
+      "path": "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1-sources.jar.sha1",
+      "sha256": "97defaf2622129112c1320e73b5982b3dedf12a77bc62734cd8cd620d956c1e9"
+    },
+    "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1-sources.jar.sha256": {
+      "bytes": 65,
+      "path": "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1-sources.jar.sha256",
+      "sha256": "beec82d909a346e377e9ef754ef3bcccd1832c9ad6da12aea63a5cca55487a69"
+    },
+    "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1-sources.jar.sha512": {
+      "bytes": 129,
+      "path": "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1-sources.jar.sha512",
+      "sha256": "6f53e8b5c19e838b1fea1048ad93df81b87c705e83bd607e98fe846d044a140a"
+    },
+    "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.aar": {
+      "bytes": 10843528,
+      "path": "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.aar",
+      "sha256": "9d6b69562dbabf436e5d89cebb365e1d0a7af0e4c71d61d5dc97e2f27297c42c"
+    },
+    "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.aar.md5": {
+      "bytes": 33,
+      "path": "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.aar.md5",
+      "sha256": "2d94e356c5811872a4e17388b46c8cfa0a7949357565e2061093f90852e556dd"
+    },
+    "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.aar.sha1": {
+      "bytes": 41,
+      "path": "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.aar.sha1",
+      "sha256": "921bd8a7318be653c8164a1891527e9549c8b6c70c0cc5e0a250ffb98a4c0585"
+    },
+    "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.aar.sha256": {
+      "bytes": 65,
+      "path": "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.aar.sha256",
+      "sha256": "e9a25a211c2ea1f28275a9d1b4b0e9559200df99057f526cc6d3f5a8bbf6b4f2"
+    },
+    "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.aar.sha512": {
+      "bytes": 129,
+      "path": "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.aar.sha512",
+      "sha256": "deb51b12ce34d15b94e3b3ad78072786e207d0737afffd6e31b0bdb5b074ce57"
+    },
+    "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.pom": {
+      "bytes": 230,
+      "path": "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.pom",
+      "sha256": "c26443347be7be56143d365d51b57a29f5d5be15b1683a0fd0c4fbbe611bf313"
+    },
+    "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.pom.md5": {
+      "bytes": 33,
+      "path": "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.pom.md5",
+      "sha256": "ff0dd0225a283b4a9b3a7b2ad18a73dbeb7fdde1cd80fdab7b2826312accf6e4"
+    },
+    "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.pom.sha1": {
+      "bytes": 41,
+      "path": "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.pom.sha1",
+      "sha256": "ce399a9e7c0a801f3a929caf2deec7585360d8774c9bc58dd856888bcdbbdba9"
+    },
+    "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.pom.sha256": {
+      "bytes": 65,
+      "path": "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.pom.sha256",
+      "sha256": "350a66dbe552d96746463380192ec03d0afe0c857de7c98729ade18a6cc41aed"
+    },
+    "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.pom.sha512": {
+      "bytes": 129,
+      "path": "maven/dev/qperiapt/q-periapt-continuity-android/0.2.1/q-periapt-continuity-android-0.2.1.pom.sha512",
+      "sha256": "4971f9bf79f13815bd293d785eefc54f3daf195032485d100d881916fad3893a"
+    },
+    "native-build.json": {
+      "bytes": 248603,
+      "path": "native-build.json",
+      "sha256": "972e4bdba3810c7eecd94a5957adf3e36be9fd56317302cf372d82b7704eeb94"
+    }
+  },
+  "input_selection_sha256": "708c6395a16d592ce237adc5ae716d849016c30091b594af7ee487db10238aaf",
+  "java_compilation_executed": false,
+  "kind": "qperiapt.continuity_android_distribution",
+  "native_compilation_executed": false,
+  "physical_device_executed": false,
+  "publication_performed": false,
+  "release_claim_eligible": false,
+  "schema_version": 1,
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f",
+    "tree_sha256": "666ac103bf81c4c24edcf1fe954162c43f051756a6c8e5ae92103473fec7d891"
+  },
+  "target": "aarch64-linux-android",
+  "tool_sha256": {
+    "llvm-nm": "46696ca7535c91e656fff2db78bbe5f1289720c8f23a6ad3b549d8d5c4edd94e",
+    "llvm-readelf": "96d2f26d8528457d0edc7558f46033efb51098dc05093d7c35039d80544dcddd"
+  },
+  "verification": {
+    "classes": {
+      "callbacks": {
+        "fail": "(Ljava/lang/String;I[BZ)V",
+        "invokeCommit": "(Ljava/lang/Object;[B[B[B)I",
+        "validCommit": "(Ljava/lang/Object;)Z"
+      },
+      "class_major": 55,
+      "classes": 131,
+      "native_methods": 23
+    },
+    "license_packages": 107,
+    "native": {
+      "c": {
+        "bytes": 7589416,
+        "compile_api": 23,
+        "exports": 158,
+        "ndk": "29.0.14206865",
+        "needed": [
+          "libc.so",
+          "libdl.so"
+        ],
+        "sha256": "3a23e239dfa5bbdcd08556bb0926db0d35fb651540517bcb83f5be469633759d"
+      },
+      "jni": {
+        "bytes": 77888,
+        "compile_api": 23,
+        "exports": 1,
+        "ndk": "29.0.14206865",
+        "needed": [
+          "libc.so",
+          "libdl.so",
+          "libq_periapt_continuity_c_consumer.so"
+        ],
+        "sha256": "a66d3f18d2fba081d79681e654f84270791f5feaa317841dc8abaaf1aeb6f4d5"
+      }
+    }
+  }
+}

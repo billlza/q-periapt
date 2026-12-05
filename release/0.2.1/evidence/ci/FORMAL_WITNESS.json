@@ -1,0 +1,67 @@
+{
+  "operation_deadline_seconds": 30,
+  "original_result_sha256": "a1c1bbe154d8205f50bdaf748fc9c867eb9a5dd89849e5bd45d3eb5db05a7dd8",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  },
+  "stock_operator": {
+    "binaries": {
+      "crash-probe": "4fc22b7b6f2566c4018307982e143cb05cf588feb79466740f11791a476f4f63",
+      "native-device": "6adda1d8d1cc3f7e645f02291c2ff46f8ecac9aae4adc8a045011648605781b9",
+      "native-outgoing": "bd8bbe644e6bcfa9b8a7e7e2494b0f0e928d6d7985fdd1685549a02c3500dc60",
+      "native-session": "6b300606fb1f15a985f270fdd8005cd5e7a565302ddf1a6dabf947e330a0a497",
+      "required-witness": "304883372974bb566afd3ba9fdd28dc709b34b6216ada2e074ee7036b68613da"
+    },
+    "commands": 36,
+    "effects": 3,
+    "epoch": 2,
+    "exit": 0,
+    "label": "final-witness",
+    "original_keys": true,
+    "phases": {
+      "witness-cli-rekey": {
+        "coverage": 0.9988056716542807,
+        "diskutil_children": 0,
+        "exit": 0,
+        "s": 10.921944833,
+        "samples": 1176,
+        "witness_seen": 1.0
+      },
+      "witness-native-delivery": {
+        "coverage": 0.9946988012265519,
+        "diskutil_children": 0,
+        "exit": 0,
+        "s": 6.136877167,
+        "samples": 664,
+        "witness_seen": 1.0
+      },
+      "witness-native-rekey": {
+        "coverage": 0.9987162191897845,
+        "diskutil_children": 0,
+        "exit": 0,
+        "s": 10.496637375,
+        "samples": 1133,
+        "witness_seen": 1.0
+      }
+    },
+    "readbacks": {
+      "witness-first.bin": "e33963380304a903ab4439eb9fe8ce7d05c3d07c4eaed40fc79b78869e9c7552",
+      "witness-lost.bin": "e33963380304a903ab4439eb9fe8ce7d05c3d07c4eaed40fc79b78869e9c7552",
+      "witness-reverse.bin": "13e6a9760dba37e07d98a0eaaaea1df80efc0cb40be7f7c367889dc2c070c8c1"
+    },
+    "refusals": 13,
+    "witness_restarted": true,
+    "witness_stats": {
+      "accepted": 449,
+      "completed_responses": 449,
+      "evicted_incomplete": 0,
+      "expired_queued": 0,
+      "last_operation_error": null,
+      "operation_errors": 0,
+      "queued_requests": 0,
+      "read_errors": 0,
+      "rejected_busy": 0
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "archive": {
+    "bytes": 1469898,
+    "path": "release/0.2.1/assets/platform/q-periapt-policy-maintenance-0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+    "sha256": "6afc1149593cad5bc83d37fb50c557a48ce6046b215d1f6526297aaa32c65a44"
+  },
+  "artifact": {
+    "created_at": "2026-12-03T15:56:18Z",
+    "digest": "sha256:9f5dce087aa8a15884e888b98c6705ff2c9664f6114dbd2d9824253ea0b366ae",
+    "expired": false,
+    "id": 15745622576,
+    "name": "policy-maintenance-x86_64-unknown-linux-gnu",
+    "size_in_bytes": 1502434,
+    "workflow_run": {
+      "head_branch": "release/sdk-0.2.1",
+      "head_repository_id": 1279236693,
+      "head_sha": "0966407ef44476ae0e4f16fb25951e2b46d64de6",
+      "id": 47141170181,
+      "repository_id": 1279236693
+    }
+  },
+  "binary_sha256": "84eb7cec3620c297a4adc6b941e22062f969e9a04c0a567bcab2055e1088bb14",
+  "completed": true,
+  "kind": "qperiapt.policy_maintenance_archive_readback",
+  "manifest_sha256": "b7d64dd8e58ca9967c6ed746fc606fdd54bd993c0962abd06ece94402d91c5c1",
+  "producer_run": 47141170181,
+  "runtime_reexecuted": false,
+  "schema_version": 1,
+  "scope": "Fresh deterministic executable-preserving extraction, exact source/package/license inventory and binary architecture checks. Original successful outside-checkout policy migration/refusal and publication-maintenance executions are bound to these exact bytes. No maintenance command is run against the operator's filesystem; original producer runtime scope is unchanged.",
+  "source": {
+    "commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  },
+  "target": "x86_64-unknown-linux-gnu"
+}

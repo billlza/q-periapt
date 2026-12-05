@@ -1,0 +1,83 @@
+{
+  "artifact_sha256": {
+    "APPLE_DISTRIBUTION.json": "72f8fd0a66172fe37a78d87b820965726ea80a2098ead20ae551756c6bf40e01",
+    "CQPeriapt.xcframework.zip": "c593e19a7e406def1ddc8d2640cd74b5befd56db32e210414d6ca479364b8fb7",
+    "MANIFEST.json": "dbb4e3f64446d1066c0707021cdb518a4d5398893845690bf4ad28ce99016c5e",
+    "QPeriapt-Swift-SDK-0.2.1.zip": "b8c17cf65207eaa84fad3ca55b03ff79fb302559b965bef99b0a6e864f42ee5c",
+    "SHA256SUMS": "bda915ef58257b8f9276eb6e786ab1e67d0aeaf181e331597ce8b89c726e6213"
+  },
+  "certificate_sha256": "6c8412fd1c9faeb286eefe4518d20d500ed911cfe5695020f125b73b89a509b3",
+  "codesign_returncode": 0,
+  "completed": true,
+  "kind": "qperiapt.sdk021_apple_signing_readback",
+  "native_file_count": 14,
+  "package_file_count": 623,
+  "producer_consumer_verification": {
+    "installed_swift_sdk": {
+      "archive_sha256": "b8c17cf65207eaa84fad3ca55b03ff79fb302559b965bef99b0a6e864f42ee5c",
+      "executed_tests": 6,
+      "failures": 0,
+      "kind": "qperiapt.swift_sdk_installed_consumer",
+      "log_sha256": {
+        "codesign-after.log": "a81a03a43ec9f34965362002a639879d7072f474e1a0927900d9cb0166492e28",
+        "codesign-before.log": "a81a03a43ec9f34965362002a639879d7072f474e1a0927900d9cb0166492e28",
+        "link-probe.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "swift-bin.log": "e3c922b62f9ea7f5d4a8be9f28eb16985d1c647fbef9e5c4d0b5efa22ce46cc2",
+        "swift-test.log": "887c0e2e8ea56fc8f6fa0399dcf0d1a73829ae19ec72bf486cb4d68fc348ae70"
+      },
+      "outside_source_checkout": true,
+      "probe_sha256": "09193d2d94af5c82203f9a5a2f4c38c1158522b40e17817cd6009d5e89981529",
+      "selected_static_archive_sha256": "67bb0b524022f9c809d071ead8ea62ddf2b2aa8e2d2fedc9b749fb37aef9f903",
+      "warning_or_error_diagnostics": 0
+    },
+    "ios_consumer_scheme_inventory_sha256": "81e38cb70fa0bf262316c1afc56a29b22bfeedc9c8b57320417e3362ee89ed5d",
+    "ios_device_link": {
+      "architectures": [
+        "arm64"
+      ],
+      "deployment_target": "16.0",
+      "log_sha256": "aceae028fff0fb9b659c85c6f7baa7c3700bde0e8808d83d3cf9db9ab14d22de",
+      "platform": "IOS",
+      "warning_or_error_diagnostics": 0
+    },
+    "ios_simulator_link": {
+      "architectures": [
+        "arm64",
+        "x86_64"
+      ],
+      "deployment_target": "16.0",
+      "log_sha256": "1160b1948c3e00549cb12983ee37e0fbdb0e94bd1073b05194a51b6f3c6a103c",
+      "platform": "IOSSIMULATOR",
+      "warning_or_error_diagnostics": 0
+    },
+    "macos_link": {
+      "architectures": [
+        "arm64"
+      ],
+      "deployment_target": "13.0",
+      "link_map_sha256": {
+        "arm64": "e346bc7d94ff6e87f0db50379ffddf56be9340bc4ba230b3fa1cf9ceef895022"
+      },
+      "logs_sha256": {
+        "arm64": "945e5c9c4e1329c2dfd0c65aff9140a61d6b4078e2a665d2a54c79fb0550ec9f"
+      },
+      "platform": "MACOS",
+      "warning_or_error_diagnostics": 0
+    },
+    "macos_runtime_tests": {
+      "executed": 6,
+      "failures": 0,
+      "log_sha256": "eabf5a23a9c81a2103775c8a029d6dcfbbaec150f665065a5d7f2bf75b638bda",
+      "warning_or_error_diagnostics": 0
+    }
+  },
+  "publication_performed": false,
+  "readback_scope": "Fresh signed-package extraction, strict signature verification, exact source and file identities, and original consumer log hashes. Consumer tests are the producer's retained executions, not newly rerun here.",
+  "release_claim_eligible": false,
+  "rust_workspace_build_inputs": "43577c7c3cc822393b9b67ff5dbf472b289fda4877121f9a86e0b152ac171208",
+  "schema_version": 1,
+  "signed_at": "4 Dec 2026 at 01:46:03",
+  "source_commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+  "source_file_count": 576,
+  "source_tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+}
