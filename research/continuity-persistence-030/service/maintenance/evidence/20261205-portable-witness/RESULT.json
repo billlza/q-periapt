@@ -1,0 +1,27 @@
+{
+  "deadline_s": 30,
+  "phases_seconds": {
+    "linux": {
+      "witness-cli-rekey": 1.075615661,
+      "witness-native-delivery": 0.485194517,
+      "witness-native-rekey": 0.877862526
+    },
+    "mac": {
+      "witness-cli-rekey": 6.119418375,
+      "witness-native-delivery": 3.062614333,
+      "witness-native-rekey": 5.186498875
+    }
+  },
+  "receiver_files_per_platform": 3,
+  "restarted_replies_per_platform": 449,
+  "source": "8d7d2317e206fbc763de7a20044077e84c11ac09",
+  "source_git_verified": true,
+  "tests": {
+    "linux-host": 86,
+    "linux-reference": 183,
+    "mac-host": 97,
+    "mac-reference": 183
+  },
+  "tree": "eae56e95ce2c3318529ccfc0f26ba24cb4fca697",
+  "windows": "cross-compiled PE32+ AMD64"
+}

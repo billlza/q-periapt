@@ -44,3 +44,5 @@ Each four-pair profile completed 768 deliveries per arm. The following counts us
 The separate independent Python peer experiment at `a5625a898fa2725370ac9ce6cc914e5f9cb35fd6` exercised cryptography 51.0.1 and OpenSSL 4.1.1 on Mac arm64, including a built and installed reference wheel. The subsequent x86_64 Ubuntu study verified the installed modules and original public-directory receipts for both provider versions. [Reference-provider qualification](REFERENCE_PROVIDER_030.md)
 
 The archive includes the original failures, positive case logs, receiver files, native test registrations, service data and a Git bundle. Python 3.11 and 3.14 reproduced the offline results, and the latter reconstructed both local source branches from the official public release. The archive SHA-256 is `c59be71f8213a8ac1c3eaebbfd96303aa1274b2afaef0004c7375eebff7d166b`. [Study archive](evidence/20261205-readonly-witness-recovery/STUDY.zip) · [Replay result](evidence/20261205-readonly-witness-recovery/RESULT.json)
+
+The subsequent native Linux and macOS runs qualified the same per-request lifecycle across both systems. [Portable Witness recovery](PORTABLE_WITNESS_RECOVERY.md)
