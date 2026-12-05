@@ -19,7 +19,7 @@ Each execution returned 449 responses to 449 accepted requests with zero operati
 
 ## Service results
 
-The application comparison used eight counterbalanced paired blocks in each profile. The latency workload timed an epoch-one 1 KiB offer through durable confirmation. The throughput workload kept four independently enrolled pairs active, sent 24 messages per lane, and performed one rekey per lane. The signed workload dispatcher handled the concurrent Witness requests. The application workload, compiler flags, observer lock, timers and receiver-effect checks were shared. The observer source difference was its signed Witness dispatcher. All 3,840 receiver effects were checked from persisted bytes. [Workload protocol](../PROTOCOL.md) · [Recorded source differences](evidence/20261204-qualified-mac/DESIGN.json)
+The application comparison used eight counterbalanced paired blocks in each profile. The latency workload timed an epoch-one 1 KiB offer through durable confirmation. The throughput workload kept four independently enrolled pairs active, sent 24 messages per lane, and performed one rekey per lane. The signed workload dispatcher handled the concurrent Witness requests. The application workload, compiler flags, observer lock, timers and receiver-effect checks were shared. The observer source difference was its signed Witness dispatcher. All 3,840 receiver effects were checked from persisted bytes. [Registered workload, inputs and source differences](evidence/20261204-qualified-mac/DESIGN.json)
 
 | Endpoint | 0.2.1 | Integrated 0.3.0 | Candidate/control | Blocks at target |
 | --- | ---: | ---: | ---: | ---: |

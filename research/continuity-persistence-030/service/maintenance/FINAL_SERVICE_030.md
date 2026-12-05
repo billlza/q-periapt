@@ -1,6 +1,6 @@
 # Service and native verification of the final Witness candidate
 
-On 5 December 2026 the Mac16,5 compared the publicly qualified 0.2.1 product source `189463d2` with the final research source `83fea9ef`. Both programs were freshly built with Rust 1.98.1 from the registered workload and lock. The 64 cohorts reopened 3,840 application effects. The single-pair latency workload timed a 1 KiB offer through durable confirmation. The four-pair throughput workload kept four independently enrolled pairs active and rekeyed each lane. [Workload protocol](../PROTOCOL.md)
+On 5 December 2026 the Mac16,5 compared the publicly qualified 0.2.1 product source `189463d2` with the final research source `83fea9ef`. Both programs were freshly built with Rust 1.98.1 from the registered workload and lock. The 64 cohorts reopened 3,840 application effects. The single-pair latency workload timed a 1 KiB offer through durable confirmation. The four-pair throughput workload kept four independently enrolled pairs active and rekeyed each lane. [Registered workload and original observations](evidence/20261205-final-service-83fea9ef/SERVICE_AND_NATIVE.zip)
 
 | Endpoint | 0.2.1 | Final candidate | Candidate/control | Blocks at target |
 | --- | ---: | ---: | ---: | ---: |

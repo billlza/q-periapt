@@ -1,0 +1,39 @@
+{
+  "dated_component_matches": {
+    "4.0.1": 41,
+    "4.1.1": 0
+  },
+  "joint_witness": {
+    "commit": "b0fe0fecafca9b554849ebb042c10f0eff6f97e8",
+    "epoch": 2,
+    "phases_seconds": {
+      "witness-cli-rekey": 5.956940792,
+      "witness-native-delivery": 3.577221833,
+      "witness-native-rekey": 5.6618055
+    },
+    "responses": 449,
+    "witness": "2ca9441a5271d9621bf2d5be66100c9f3a64b45e73d921daa147e1deb05f675a"
+  },
+  "linux": {
+    "prospective": {
+      "actual_arch": "x86_64",
+      "loaded": 105,
+      "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+      "provider": "51.0.1",
+      "verified_historical_receipts": 3
+    },
+    "released": {
+      "actual_arch": "x86_64",
+      "loaded": 105,
+      "openssl": "OpenSSL 4.0.1 9 Jun 2026",
+      "provider": "50.0.0",
+      "verified_historical_receipts": 3
+    }
+  },
+  "mac_extension_profiles": [
+    "local",
+    "witness"
+  ],
+  "mac_qualified_receipt_tests": 131,
+  "scope": "Replay of the original executions and the observed signed receipts; the platform runtimes are not reexecuted by this reader."
+}
