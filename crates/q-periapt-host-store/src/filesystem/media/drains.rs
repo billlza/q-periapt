@@ -7,6 +7,12 @@ use std::sync::{Arc, Mutex, OnceLock, TryLockError};
 const MAX_WAITERS: usize = 16;
 type Completion = Arc<OnceLock<rustix::io::Result<()>>>;
 
+#[derive(Clone, Copy)]
+pub(super) enum FullSync {
+    Shared,
+    OrderedCommit,
+}
+
 // One enrolled caller drives the next flush. If it unwinds or the owner
 // mutex is poisoned, every caller waiting on this round receives an error.
 struct Elected(Completion);
@@ -25,6 +31,7 @@ struct Waiting {
 #[derive(Default)]
 pub(super) struct Drains {
     owner: Mutex<()>,
+    independent_commit: Mutex<()>,
     waiting: Mutex<Waiting>,
     requests: AtomicU64,
     pushes: AtomicU64,
@@ -32,14 +39,19 @@ pub(super) struct Drains {
 }
 
 impl Drains {
+    fn full(&self, flush: impl FnOnce() -> rustix::io::Result<()>) -> rustix::io::Result<()> {
+        let result = flush();
+        self.drains.fetch_add(1, Ordering::Relaxed);
+        #[cfg(qperiapt_performance_evidence)]
+        crate::filesystem::io_observations::drained();
+        result
+    }
+
     fn drain(&self, full: impl FnOnce() -> rustix::io::Result<()>) -> rustix::io::Result<()> {
         // Every member of this snapshot finished its own fsync before enrolment.
         // New arrivals join the next round even if this full sync is still running.
         let ready = std::mem::take(&mut *self.waiting.lock().map_err(|_| Errno::IO)?);
-        let result = full();
-        self.drains.fetch_add(1, Ordering::Relaxed);
-        #[cfg(qperiapt_performance_evidence)]
-        crate::filesystem::io_observations::drained();
+        let result = self.full(full);
         if let Some(completion) = ready.completion {
             completion.set(result).map_err(|_| Errno::IO)?;
         }
@@ -48,6 +60,7 @@ impl Drains {
 
     pub(super) fn sync(
         &self,
+        kind: FullSync,
         push: impl FnOnce() -> rustix::io::Result<()>,
         full: impl FnOnce() -> rustix::io::Result<()>,
     ) -> rustix::io::Result<()> {
@@ -59,16 +72,22 @@ impl Drains {
             Err(TryLockError::WouldBlock) => {}
             Err(TryLockError::Poisoned(_)) => return Err(Errno::IO),
         }
+        if matches!(kind, FullSync::OrderedCommit) {
+            // The shared owner is busy. One committed database can issue its
+            // own F_FULLFSYNC on its pinned file. It owns no queued callers.
+            match self.independent_commit.try_lock() {
+                Ok(_slot) => return self.full(full),
+                Err(TryLockError::WouldBlock) => {}
+                Err(TryLockError::Poisoned(_)) => return Err(Errno::IO),
+            }
+        }
         push()?;
         self.pushes.fetch_add(1, Ordering::Relaxed);
         let (completion, elected) = {
             let mut waiting = self.waiting.lock().map_err(|_| Errno::IO)?;
             if waiting.count == MAX_WAITERS {
                 drop(waiting);
-                self.drains.fetch_add(1, Ordering::Relaxed);
-                #[cfg(qperiapt_performance_evidence)]
-                crate::filesystem::io_observations::drained();
-                return full();
+                return self.full(full);
             }
             let first = waiting.count == 0;
             waiting.count += 1;
@@ -119,7 +138,7 @@ mod tests {
             thread::scope(|scope| {
                 let gate = g.owner.lock().expect("hold owner");
                 let calls: Vec<_> = (0..4)
-                    .map(|_| scope.spawn(|| g.sync(|| Ok(()), || outcome)))
+                    .map(|_| scope.spawn(|| g.sync(FullSync::Shared, || Ok(()), || outcome)))
                     .collect();
                 wait_for(&g, 4);
                 drop(gate);
@@ -141,6 +160,7 @@ mod tests {
             let g = &group;
             let first = scope.spawn(move || {
                 g.sync(
+                    FullSync::Shared,
                     || Ok(()),
                     || {
                         started.send(()).expect("barrier");
@@ -151,7 +171,7 @@ mod tests {
             });
             seen.recv_timeout(Duration::from_secs(5))
                 .expect("first snapshot");
-            let late = scope.spawn(|| group.sync(|| Ok(()), || Err(Errno::IO)));
+            let late = scope.spawn(|| group.sync(FullSync::Shared, || Ok(()), || Err(Errno::IO)));
             wait_for(&group, 1);
             release.send(()).expect("resume first");
             assert_eq!(first.join().expect("first"), Ok(()));
@@ -161,19 +181,62 @@ mod tests {
     }
 
     #[test]
+    fn one_independent_commit_cannot_complete_the_next_shared_round() {
+        let group = Drains::default();
+        thread::scope(|scope| {
+            let held = group.owner.lock().expect("hold shared owner");
+            let (started, in_flight) = mpsc::channel();
+            let (release, resume) = mpsc::channel();
+            let g = &group;
+            let independent = scope.spawn(move || {
+                g.sync(
+                    FullSync::OrderedCommit,
+                    || Err(Errno::INVAL),
+                    || {
+                        started.send(()).expect("full in flight");
+                        resume
+                            .recv_timeout(Duration::from_secs(5))
+                            .expect("resume full");
+                        Err(Errno::NOSPC)
+                    },
+                )
+            });
+            in_flight
+                .recv_timeout(Duration::from_secs(5))
+                .expect("independent slot");
+            let queued =
+                scope.spawn(|| group.sync(FullSync::OrderedCommit, || Ok(()), || Err(Errno::IO)));
+            wait_for(&group, 1);
+            release.send(()).expect("release independent operation");
+            assert_eq!(
+                independent.join().expect("independent commit"),
+                Err(Errno::NOSPC)
+            );
+            assert!(!queued.is_finished());
+            drop(held);
+            assert_eq!(queued.join().expect("shared commit"), Err(Errno::IO));
+        });
+        assert_eq!(group.pushes.load(Ordering::Relaxed), 1);
+        assert_eq!(group.drains.load(Ordering::Relaxed), 2);
+    }
+
+    #[test]
     fn refused_push_never_enrols_and_full_queue_uses_its_own_flush() {
         let group = Drains::default();
         thread::scope(|scope| {
             let gate = group.owner.lock().expect("hold owner");
             assert_eq!(
-                group.sync(|| Err(Errno::NOSPC), || Ok(())),
+                group.sync(FullSync::Shared, || Err(Errno::NOSPC), || Ok(())),
                 Err(Errno::NOSPC)
             );
             let calls: Vec<_> = (0..MAX_WAITERS)
-                .map(|_| scope.spawn(|| group.sync(|| Ok(()), || Ok(()))))
+                .map(|_| scope.spawn(|| group.sync(FullSync::Shared, || Ok(()), || Ok(()))))
                 .collect();
             wait_for(&group, MAX_WAITERS);
-            assert_eq!(group.sync(|| Ok(()), || Err(Errno::IO)), Err(Errno::IO));
+            assert_eq!(
+                group.sync(FullSync::Shared, || Ok(()), || Err(Errno::IO)),
+                Err(Errno::IO)
+            );
             assert_eq!(group.waiting.lock().expect("capacity").count, MAX_WAITERS);
             drop(gate);
             for call in calls {
@@ -192,6 +255,7 @@ mod tests {
                 .map(|_| {
                     scope.spawn(|| {
                         group.sync(
+                            FullSync::Shared,
                             || Ok(()),
                             || std::panic::resume_unwind(Box::new("interrupted drain")),
                         )
@@ -208,7 +272,10 @@ mod tests {
                 }
             }
             assert_eq!(interrupted, 1);
-            assert_eq!(group.sync(|| Ok(()), || Ok(())), Err(Errno::IO));
+            assert_eq!(
+                group.sync(FullSync::Shared, || Ok(()), || Ok(())),
+                Err(Errno::IO)
+            );
         });
     }
 }

@@ -70,7 +70,9 @@ impl Binding {
         if pending {
             #[cfg(test)]
             tests::boundary("before-full").map_err(io_err)?;
-            self.media.sync(&self.file).map_err(io_err)?;
+            self.media
+                .finish(&self.file, super::FullSync::OrderedCommit)
+                .map_err(io_err)?;
             #[cfg(qperiapt_performance_evidence)]
             crate::filesystem::io_observations::completed();
             #[cfg(test)]

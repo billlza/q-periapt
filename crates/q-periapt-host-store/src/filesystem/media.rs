@@ -4,7 +4,7 @@ pub(in crate::filesystem) mod commit;
 mod drains;
 mod probe;
 
-use drains::Drains;
+use drains::{Drains, FullSync};
 use probe::Mount;
 use std::fs::File;
 use std::io;
@@ -93,9 +93,13 @@ impl FileSync {
         }
     }
     pub(super) fn sync(&self, file: &File) -> io::Result<()> {
+        self.finish(file, FullSync::Shared)
+    }
+    fn finish(&self, file: &File, kind: FullSync) -> io::Result<()> {
         if let Some(g) = self.group() {
             if file.metadata()?.dev() == g.mount.device {
                 g.drains.sync(
+                    kind,
                     || rustix::fs::fsync(file),
                     || rustix::fs::fcntl_fullfsync(file),
                 )?;

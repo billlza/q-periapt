@@ -205,3 +205,80 @@ fn only_the_old_snapshot_is_available_while_owner_completion_is_pending() {
         .expect("durable owner");
     assert_eq!(values(&new), (vec![7; 16384], vec![8; 16384]));
 }
+
+#[test]
+fn an_ordered_database_can_finish_while_an_unrelated_volume_flush_is_blocked(
+) -> Result<(), Box<dyn std::error::Error>> {
+    use std::sync::mpsc;
+    use std::time::Duration;
+
+    // Other tests legitimately use the same process-wide volume. Isolate the
+    // two participating owners so the blocked closure always drives its round.
+    const CHILD: &str = "QPERIAPT_TEST_INDEPENDENT_COMMIT_CHILD";
+    if std::env::var_os(CHILD).is_none() {
+        let name = format!(
+            "{}::an_ordered_database_can_finish_while_an_unrelated_volume_flush_is_blocked",
+            module_path!().split_once("::").expect("crate module").1
+        );
+        let output = Command::new(std::env::current_exe()?)
+            .args(["--exact", &name, "--nocapture"])
+            .env(CHILD, "1")
+            .output()?;
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        assert!(String::from_utf8_lossy(&output.stdout).contains("1 passed; 0 failed;"));
+        return Ok(());
+    }
+
+    let tmp = directory()?;
+    let path = tmp.path().join("independent.redb");
+    let owner = OwnedDatabase::provision(&path, |db| {
+        let mut tx = db.begin_write().expect("initial transaction");
+        tx.set_two_phase_commit(true);
+        tx.open_table(TABLE).expect("initial table");
+        tx.commit().expect("initial commit");
+        Ok::<_, CaseError>(())
+    })?;
+    let owner = write(owner, 3)?;
+    let media = FileSync::for_file(&File::open(tmp.path())?)?;
+    let Some(volume) = media.group() else {
+        assert!(std::env::var_os("QPERIAPT_REQUIRE_PHYSICAL_MEDIA_PROOF").is_none());
+        return Ok(());
+    };
+    assert!(owner.has_ordered_media_commit());
+    let (at_commit, before_full) = mpsc::sync_channel(1);
+    let (resume, proceed) = mpsc::channel();
+    let (finished, result) = mpsc::channel();
+    let writer = std::thread::spawn(move || {
+        BEFORE_RETURN.with(|p| *p.borrow_mut() = Some((at_commit, proceed)));
+        let result = write(owner, 7);
+        finished.send(()).expect("report commit return");
+        result
+    });
+    before_full.recv_timeout(Duration::from_secs(10))?;
+    let mut completed_independently = false;
+    let unrelated = volume.drains.sync(
+        super::super::FullSync::Shared,
+        || Ok(()),
+        || {
+            resume.send(()).expect("run final database completion");
+            completed_independently = result.recv_timeout(Duration::from_secs(2)).is_ok();
+            Err(rustix::io::Errno::NOSPC)
+        },
+    );
+    let written = writer.join().expect("database writer")?;
+    assert_eq!(unrelated, Err(rustix::io::Errno::NOSPC));
+    assert!(
+        completed_independently,
+        "database waited for the unrelated flush"
+    );
+    drop(written);
+    assert_eq!(
+        values(&OwnedDatabase::open(&path)?),
+        (vec![7; 16384], vec![8; 16384])
+    );
+    Ok(())
+}
