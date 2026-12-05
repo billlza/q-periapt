@@ -1,0 +1,207 @@
+{
+  "four_pair_fixed_schedule_bound": {
+    "at_least_seven_blocks_fraction": 0.1957573252036483,
+    "blocks": [
+      {
+        "block": 0,
+        "candidate_serial_handler_ns": 5348913745,
+        "control_wall_ns": 10418274416,
+        "necessary_fraction": 0.02613176126286553
+      },
+      {
+        "block": 1,
+        "candidate_serial_handler_ns": 5698256239,
+        "control_wall_ns": 9355390875,
+        "necessary_fraction": 0.17910054562219907
+      },
+      {
+        "block": 2,
+        "candidate_serial_handler_ns": 5605645204,
+        "control_wall_ns": 10960758000,
+        "necessary_fraction": 0.022346438178180498
+      },
+      {
+        "block": 3,
+        "candidate_serial_handler_ns": 6314635720,
+        "control_wall_ns": 9193193583,
+        "necessary_fraction": 0.2720725319211288
+      },
+      {
+        "block": 4,
+        "candidate_serial_handler_ns": 5510152571,
+        "control_wall_ns": 10572334583,
+        "necessary_fraction": 0.040649560354977694
+      },
+      {
+        "block": 5,
+        "candidate_serial_handler_ns": 5614466638,
+        "control_wall_ns": 9030787333,
+        "necessary_fraction": 0.1957573252036483
+      },
+      {
+        "block": 6,
+        "candidate_serial_handler_ns": 5436633671,
+        "control_wall_ns": 10818433875,
+        "necessary_fraction": 0.00504296135423762
+      },
+      {
+        "block": 7,
+        "candidate_serial_handler_ns": 5499532218,
+        "control_wall_ns": 9430918167,
+        "necessary_fraction": 0.1425708775618632
+      }
+    ],
+    "blocks_with_a_strict_positive_requirement": 8,
+    "joint_necessary_fraction": 0.1957573252036483,
+    "pooled_fraction": 0.11411041261566049,
+    "scope": "Optimistic necessary bound with the observed handler work in each fixed four-pair window. All time outside the serialized handler may overlap. The same fractional handler-time reduction is assumed in every block."
+  },
+  "four_pair_storage_counts": {
+    "local": {
+      "candidate": {
+        "aggregate_sync_nanoseconds": 119397718.29947917,
+        "completed_backend_syncs": 22.083333333333332,
+        "order_barriers": 21.833333333333332,
+        "owner_finishes": 10.916666666666666,
+        "volume_full_sync_requests": 13.541666666666666,
+        "volume_full_syncs_issued": 12.98046875,
+        "write_bytes": 781642.6666666666,
+        "write_calls": 81.875
+      },
+      "control": {
+        "aggregate_sync_nanoseconds": 117001220.16145833,
+        "completed_backend_syncs": 22.041666666666668,
+        "order_barriers": 21.833333333333332,
+        "owner_finishes": 10.916666666666666,
+        "volume_full_sync_requests": 13.416666666666666,
+        "volume_full_syncs_issued": 12.9765625,
+        "write_bytes": 781642.6666666666,
+        "write_calls": 81.875
+      }
+    },
+    "witness": {
+      "candidate": {
+        "aggregate_sync_nanoseconds": 80358742.66927083,
+        "completed_backend_syncs": 30.872395833333332,
+        "order_barriers": 30.622395833333332,
+        "owner_finishes": 15.311197916666666,
+        "volume_full_sync_requests": 17.936197916666668,
+        "volume_full_syncs_issued": 17.77734375,
+        "write_bytes": 1000455.1666666666,
+        "write_calls": 112.63671875
+      },
+      "control": {
+        "aggregate_sync_nanoseconds": 78898461.79947917,
+        "completed_backend_syncs": 32.958333333333336,
+        "order_barriers": 32.75,
+        "owner_finishes": 16.375,
+        "volume_full_sync_requests": 18.875,
+        "volume_full_syncs_issued": 18.64453125,
+        "write_bytes": 1053424.0,
+        "write_calls": 120.08333333333333
+      }
+    }
+  },
+  "independent_reference_provider_trial": "a5625a898fa2725370ac9ce6cc914e5f9cb35fd6",
+  "native_linux": {
+    "engine": 1471,
+    "host": 74,
+    "reference": 183
+  },
+  "native_macos": {
+    "engine": 1471,
+    "host": 96,
+    "reference": 183
+  },
+  "parent": "56fa910e299e201633f8abebf347b4527046605e",
+  "parent_windows_seconds": {
+    "candidate-A": {
+      "witness-cli-rekey": 7.815998208,
+      "witness-native-delivery": 4.435476291,
+      "witness-native-rekey": 7.589878333
+    },
+    "candidate-B": {
+      "witness-cli-rekey": 7.815006375,
+      "witness-native-delivery": 4.174119875,
+      "witness-native-rekey": 7.49678375
+    },
+    "control-A": {
+      "witness-cli-rekey": 9.741896542,
+      "witness-native-delivery": 5.075551209,
+      "witness-native-rekey": 8.773741875
+    },
+    "control-B": {
+      "witness-cli-rekey": 9.50926475,
+      "witness-native-delivery": 4.977067292,
+      "witness-native-rekey": 8.405539208
+    }
+  },
+  "previous_native_failure_count": 7,
+  "reconstructed_from_public_source": "189463d2eb15cb536f8760231a7c60b075f5da29",
+  "reopened_receiver_effects": 3840,
+  "service_cohorts": 64,
+  "service_results": [
+    {
+      "blocks": 8,
+      "blocks_at_target": 0,
+      "candidate": 89.327146,
+      "control": 92.511854,
+      "metric": "offered_1k_epoch1_median_ms",
+      "passed": false,
+      "profile": "local-C1",
+      "ratio": 0.9655751359171766
+    },
+    {
+      "blocks": 8,
+      "blocks_at_target": 1,
+      "candidate": 155.2138545,
+      "control": 161.841688,
+      "metric": "offered_1k_epoch1_median_ms",
+      "passed": false,
+      "profile": "witness-C1",
+      "ratio": 0.9590474272611392
+    },
+    {
+      "blocks": 8,
+      "blocks_at_target": 0,
+      "candidate": 14.711610002113073,
+      "control": 14.817148263283142,
+      "metric": "confirmed_per_second",
+      "passed": false,
+      "profile": "local-C4",
+      "ratio": 0.9928772892533179
+    },
+    {
+      "blocks": 8,
+      "blocks_at_target": 0,
+      "candidate": 10.422048822567124,
+      "control": 9.62646184017571,
+      "metric": "confirmed_per_second",
+      "passed": false,
+      "profile": "witness-C4",
+      "ratio": 1.0826458355728434
+    }
+  ],
+  "source": "abe282e9169b4371bc2638d6b285730d380bac5e",
+  "successor_seconds": {
+    "witness-cli-rekey": 7.661918125,
+    "witness-native-delivery": 4.315201791,
+    "witness-native-rekey": 7.433170708
+  },
+  "two_direction_successor_replacements": {
+    "candidate-to-qualified": {
+      "effects": 3,
+      "epoch": 2,
+      "initial": "abe282e9169b4371bc2638d6b285730d380bac5e",
+      "reopened": "189463d2eb15cb536f8760231a7c60b075f5da29",
+      "requests": 449
+    },
+    "qualified-to-candidate": {
+      "effects": 3,
+      "epoch": 2,
+      "initial": "189463d2eb15cb536f8760231a7c60b075f5da29",
+      "reopened": "abe282e9169b4371bc2638d6b285730d380bac5e",
+      "requests": 449
+    }
+  }
+}
