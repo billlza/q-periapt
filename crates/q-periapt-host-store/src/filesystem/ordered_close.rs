@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 //! Preserve whole-file lock order while two independent owners flush and close.
-#[cfg(test)]
-use super::open_locked_database_with;
 use super::{
     checked_database_backend, database_error, open_private_file, private_database_builder,
     BoundedBackend, DatabaseOpenMode, PrivateDatabaseError,
@@ -16,7 +14,16 @@ use std::{
     thread,
 };
 
-#[cfg(test)]
+#[cfg(all(
+    test,
+    any(
+        windows,
+        target_os = "macos",
+        target_os = "ios",
+        target_os = "linux",
+        target_os = "android"
+    )
+))]
 mod tests;
 
 type UnlockResult = Result<(), Arc<io::Error>>;
@@ -181,9 +188,17 @@ fn finish_after<T: Send>(
                 finished.send(())
             })
         };
-        #[cfg(test)]
-        let started = tests::start_or_refuse(start);
-        #[cfg(not(test))]
+        #[cfg(all(
+            test,
+            any(
+                windows,
+                target_os = "macos",
+                target_os = "ios",
+                target_os = "linux",
+                target_os = "android"
+            )
+        ))]
+        let start = || tests::start_or_refuse(start);
         let started = start();
         let worker = match started {
             Ok(worker) => worker,

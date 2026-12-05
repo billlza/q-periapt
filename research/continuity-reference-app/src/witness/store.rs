@@ -366,9 +366,8 @@ impl Witness {
         Ok(response)
     }
 
-    /// Serve one frame from newly opened host and anchor files on macOS.
+    /// Serve one frame from newly opened host and anchor files.
     /// Both original owners finish closing before the response leaves the callback.
-    #[cfg(target_os = "macos")]
     pub fn handle_existing_request(
         path: &Path,
         identity: [u8; 32],

@@ -15,14 +15,12 @@ pub use io_observations::{research_io_counts, service_media_counts};
 pub use owned_commit::{OwnedDatabase, OwnedWriteError};
 #[cfg(target_os = "macos")]
 mod media;
-#[cfg(target_os = "macos")]
 mod ordered_close;
 
 #[cfg(target_os = "macos")]
 use media::FileSync;
 #[cfg(target_os = "macos")]
 pub use media::MediaVolume;
-#[cfg(target_os = "macos")]
 pub use ordered_close::with_ordered_private_database;
 
 mod publication;
@@ -248,7 +246,6 @@ fn database_error(error: redb::DatabaseError) -> PrivateDatabaseError {
 #[derive(Debug)]
 struct BoundedBackend {
     file: LockedFileBackend,
-    #[cfg(target_os = "macos")]
     before_unlock: Option<ordered_close::BeforeUnlock>,
 }
 
@@ -256,7 +253,6 @@ impl BoundedBackend {
     fn new(file: LockedFileBackend) -> Self {
         Self {
             file,
-            #[cfg(target_os = "macos")]
             before_unlock: None,
         }
     }
@@ -335,7 +331,6 @@ impl redb::StorageBackend for BoundedBackend {
         self.file.try_lock_range(start, end)
     }
     fn close(&self) -> std::io::Result<()> {
-        #[cfg(target_os = "macos")]
         if let Some(order) = &self.before_unlock {
             return order.unlock(|| self.file.close());
         }

@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 use super::*;
 use crate::filesystem::{
-    open_private_database, provision_private_database, test_directory::directory,
+    open_locked_database_with, open_private_database, provision_private_database,
+    test_directory::directory,
 };
 use redb::{ReadableDatabase, TableDefinition};
 use std::{
