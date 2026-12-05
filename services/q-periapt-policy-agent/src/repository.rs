@@ -307,8 +307,7 @@ impl StateRepository {
             path,
             |_| RepositoryError::InsecureOrMissingStore,
             |file| {
-                let database = Database::builder()
-                    .create_file(file)
+                let database = crate::filesystem::database_from_file(Database::builder(), file)
                     .map_err(|_| RepositoryError::CorruptStore)?;
                 let transaction = durable_write(&database)?;
                 {

@@ -472,8 +472,7 @@ impl AuthorityStoreV2 {
         limits: AuthorityLimitsV2,
         clock: &C,
     ) -> Result<Self, AuthorityStoreErrorV2> {
-        let database = store_database_builder()
-            .create_file(file)
+        let database = crate::filesystem::database_from_file(store_database_builder(), file)
             .map_err(map_database_open)?;
         let authority_epoch = generate_authority_epoch()?;
         let state = AuthorityStateV2::provision(state_head, config, limits, clock)

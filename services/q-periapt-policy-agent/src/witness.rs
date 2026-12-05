@@ -666,8 +666,7 @@ impl WitnessStore {
             path,
             |_| WitnessError::Persistence,
             |file| {
-                let database = Database::builder()
-                    .create_file(file)
+                let database = crate::filesystem::database_from_file(Database::builder(), file)
                     .map_err(|_| WitnessError::Persistence)?;
                 let mut transaction = database
                     .begin_write()
@@ -734,8 +733,7 @@ impl WitnessStore {
                 .map_err(|_| WitnessError::Persistence)?;
             copy_to_anonymous_scratch(&mut reader, &mut scratch)
                 .map_err(|_| WitnessError::Persistence)?;
-            let database = Database::builder()
-                .create_file(scratch)
+            let database = crate::filesystem::database_from_file(Database::builder(), scratch)
                 .map_err(|_| WitnessError::Persistence)?;
             let mut validation = Self { database };
             validation.validate_existing()?;
@@ -1143,8 +1141,7 @@ pub(crate) mod test_support {
         intent: WitnessIntent,
     ) -> Result<(), WitnessError> {
         let file = open_private_file(path, false).map_err(|_| WitnessError::Persistence)?;
-        let database = Database::builder()
-            .create_file(file)
+        let database = crate::filesystem::database_from_file(Database::builder(), file)
             .map_err(|_| WitnessError::Persistence)?;
         let mut transaction = database
             .begin_write()
@@ -1193,8 +1190,7 @@ pub(crate) mod test_support {
         forked_head: StateHead,
     ) -> Result<(), WitnessError> {
         let file = open_private_file(path, false).map_err(|_| WitnessError::Persistence)?;
-        let database = Database::builder()
-            .create_file(file)
+        let database = crate::filesystem::database_from_file(Database::builder(), file)
             .map_err(|_| WitnessError::Persistence)?;
         let mut transaction = database
             .begin_write()
@@ -1271,8 +1267,7 @@ pub(crate) mod test_support {
     /// present, leaving a store redb still considers structurally sound.
     pub(crate) fn desynchronize_operation_count(path: &Path) -> Result<(), WitnessError> {
         let file = open_private_file(path, false).map_err(|_| WitnessError::Persistence)?;
-        let database = Database::builder()
-            .create_file(file)
+        let database = crate::filesystem::database_from_file(Database::builder(), file)
             .map_err(|_| WitnessError::Persistence)?;
         let mut transaction = database
             .begin_write()

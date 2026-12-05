@@ -9,3 +9,11 @@ pub(crate) use q_periapt_host_store::filesystem::{
 pub(crate) use q_periapt_host_store::filesystem::{
     open_private_file, provision_private_file, refuse_unclean_foreign_redb,
 };
+
+/// Open the standard redb backend on the file already selected by the caller.
+pub(crate) fn database_from_file(
+    builder: redb::Builder,
+    file: std::fs::File,
+) -> Result<redb::Database, redb::DatabaseError> {
+    builder.create_with_backend(redb::backends::FileBackend::new(file)?)
+}

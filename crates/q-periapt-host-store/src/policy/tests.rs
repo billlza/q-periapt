@@ -977,96 +977,137 @@ fn recovery_requires_independent_roles_exact_predecessor_and_first_use_enrollmen
     Ok(())
 }
 
+thread_local! {
+    static ARM_RECOVERY_COMMIT: std::cell::Cell<Option<Arc<AtomicBool>>> = const { std::cell::Cell::new(None) };
+}
+
+pub(super) fn before_recovery_commit() {
+    if let Some(armed) = ARM_RECOVERY_COMMIT.with(std::cell::Cell::take) {
+        armed.store(true, Ordering::SeqCst);
+    }
+}
+
+#[derive(Clone, Copy)]
+enum RecoverySyncFault {
+    BeforeCommit,
+    DuringCommit,
+    CloseDuringCommit,
+}
+
 #[test]
 fn authority_recovery_commit_failures_reconcile_original_authorization() -> Result<()> {
-    for close_after_sync in [false, true] {
-        let folder = directory()?;
-        let path = folder.path().canonicalize()?.join("recoverable.redb");
-        let initial = signed(u32::MAX, true);
-        let next = signed_by(1, false, 93);
-        let (trust, enrollment) = recovery_trust(&initial)?;
-        let original = PolicyStore::provision_recoverable(
-            &path,
-            &initial.policy,
-            &initial.signature,
-            &trust,
-            &enrollment,
-            Limits::default(),
-        )?;
-        let recovery = original
-            .active
-            .as_ref()
-            .ok_or("missing initial owner")?
-            .recovery
-            .clone();
-        let auth = recovery_authorization(
-            original.prepare_authority_recovery(
-                [1; 32],
-                &next.policy,
-                &next.signature,
-                &next.root,
-            )?,
-            93,
-        )?;
-        drop(original);
-        let owner = PolicyOwner::from_signed_policy(
-            &initial.policy,
-            &initial.signature,
-            &initial.root,
-            None,
-            Limits::default(),
-        )?;
-        let runtime = owner.runtime()?;
-        let armed = Arc::new(AtomicBool::new(false));
-        let database = Database::builder().create_with_backend(SyncFailure {
-            inner: FileBackend::new(open_private_file(&path, false).map_err(|_| "private path")?)?,
-            armed: Arc::clone(&armed),
-            close_on_sync: close_after_sync.then(|| Arc::clone(&runtime)),
-        })?;
-        let mut store = PolicyStore {
-            active: Some(Active {
-                database,
-                owner,
-                root: initial.root.clone(),
-                recovery,
-            }),
-        };
-        armed.store(true, Ordering::SeqCst);
-        let error = store.recover_authority(&auth, &next.policy, &next.signature);
-        if close_after_sync {
-            assert!(matches!(
-                error,
-                Err(StoreError::ActivationAfterCommit(
-                    q_periapt_sdk::Error::Closed
-                ))
-            ));
-        } else {
-            assert!(matches!(error, Err(StoreError::CommitUncertain(_))));
+    check_recovery_sync_fault(RecoverySyncFault::DuringCommit)?;
+    check_recovery_sync_fault(RecoverySyncFault::CloseDuringCommit)
+}
+
+#[test]
+fn authority_recovery_allocation_sync_failure_reopens_the_original_head() -> Result<()> {
+    check_recovery_sync_fault(RecoverySyncFault::BeforeCommit)
+}
+
+fn check_recovery_sync_fault(fault: RecoverySyncFault) -> Result<()> {
+    let close_after_sync = matches!(fault, RecoverySyncFault::CloseDuringCommit);
+    let folder = directory()?;
+    let path = folder.path().canonicalize()?.join("recoverable.redb");
+    let initial = signed(u32::MAX, true);
+    let next = signed_by(1, false, 93);
+    let (trust, enrollment) = recovery_trust(&initial)?;
+    let original = PolicyStore::provision_recoverable(
+        &path,
+        &initial.policy,
+        &initial.signature,
+        &trust,
+        &enrollment,
+        Limits::default(),
+    )?;
+    let recovery = original
+        .active
+        .as_ref()
+        .ok_or("missing initial owner")?
+        .recovery
+        .clone();
+    let auth = recovery_authorization(
+        original.prepare_authority_recovery([1; 32], &next.policy, &next.signature, &next.root)?,
+        93,
+    )?;
+    drop(original);
+    let owner = PolicyOwner::from_signed_policy(
+        &initial.policy,
+        &initial.signature,
+        &initial.root,
+        None,
+        Limits::default(),
+    )?;
+    let runtime = owner.runtime()?;
+    let armed = Arc::new(AtomicBool::new(false));
+    let database = Database::builder().create_with_backend(SyncFailure {
+        inner: FileBackend::new(open_private_file(&path, false).map_err(|_| "private path")?)?,
+        armed: Arc::clone(&armed),
+        close_on_sync: close_after_sync.then(|| Arc::clone(&runtime)),
+    })?;
+    let mut store = PolicyStore {
+        active: Some(Active {
+            database,
+            owner,
+            root: initial.root.clone(),
+            recovery,
+        }),
+    };
+    match fault {
+        RecoverySyncFault::BeforeCommit => armed.store(true, Ordering::SeqCst),
+        RecoverySyncFault::DuringCommit | RecoverySyncFault::CloseDuringCommit => {
+            ARM_RECOVERY_COMMIT.with(|slot| {
+                assert!(slot.replace(Some(Arc::clone(&armed))).is_none());
+            });
         }
-        assert!(matches!(
-            runtime.is_enabled(),
-            Err(q_periapt_sdk::Error::Closed)
-        ));
-        assert!(matches!(store.runtime(), Err(StoreError::Closed)));
-        let (recovered, outcome) = PolicyStore::open_recovering(
-            &path,
-            &trust,
-            &auth,
-            &next.policy,
-            &next.signature,
-            Limits::default(),
-        )?;
-        if close_after_sync {
-            assert_eq!(outcome, PolicyRecoveryOutcome::AlreadyApplied);
-        } else {
-            assert!(matches!(
-                outcome,
-                PolicyRecoveryOutcome::Applied | PolicyRecoveryOutcome::AlreadyApplied
-            ));
-        }
-        assert_eq!(recovered.runtime()?.trusted_state().version(), 1);
-        assert!(!recovered.runtime()?.is_enabled()?);
     }
+    let error = store.recover_authority(&auth, &next.policy, &next.signature);
+    assert!(ARM_RECOVERY_COMMIT.with(|slot| slot.take().is_none()));
+    assert!(
+        !armed.load(Ordering::SeqCst),
+        "the requested file sync was not reached"
+    );
+    if close_after_sync {
+        assert!(matches!(
+            error,
+            Err(StoreError::ActivationAfterCommit(
+                q_periapt_sdk::Error::Closed
+            ))
+        ));
+    } else if matches!(fault, RecoverySyncFault::BeforeCommit) {
+        let Err(StoreError::Storage(cause)) = error else {
+            panic!("the original pre-commit sync error must reach the caller");
+        };
+        assert!(matches!(cause.as_ref(), redb::Error::Io(source)
+            if source.kind() == io::ErrorKind::Other && source.to_string() == "injected disk sync failure"));
+    } else {
+        assert!(matches!(error, Err(StoreError::CommitUncertain(_))));
+    }
+    assert!(matches!(
+        runtime.is_enabled(),
+        Err(q_periapt_sdk::Error::Closed)
+    ));
+    assert!(matches!(store.runtime(), Err(StoreError::Closed)));
+    let (recovered, outcome) = PolicyStore::open_recovering(
+        &path,
+        &trust,
+        &auth,
+        &next.policy,
+        &next.signature,
+        Limits::default(),
+    )?;
+    if close_after_sync {
+        assert_eq!(outcome, PolicyRecoveryOutcome::AlreadyApplied);
+    } else if matches!(fault, RecoverySyncFault::BeforeCommit) {
+        assert_eq!(outcome, PolicyRecoveryOutcome::Applied);
+    } else {
+        assert!(matches!(
+            outcome,
+            PolicyRecoveryOutcome::Applied | PolicyRecoveryOutcome::AlreadyApplied
+        ));
+    }
+    assert_eq!(recovered.runtime()?.trusted_state().version(), 1);
+    assert!(!recovered.runtime()?.is_enabled()?);
     Ok(())
 }
 

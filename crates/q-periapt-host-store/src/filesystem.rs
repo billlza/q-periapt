@@ -681,7 +681,8 @@ mod redb_header_tests {
             .write(true)
             .open(directory.join("owned.redb"))?;
         std::fs::write(directory.join("probe-ready"), b"ready")?;
-        let database = redb::Database::builder().create_file(file)?;
+        let database = redb::Database::builder()
+            .create_with_backend(redb::backends::FileBackend::new(file)?)?;
         drop(database);
         std::fs::write(directory.join("probe-complete"), b"opened-after-release")?;
         Ok(())
@@ -800,7 +801,8 @@ mod redb_header_tests {
         #[cfg(not(windows))]
         {
             assert!(matches!(
-                redb::Database::builder().create_file(open()?),
+                redb::Database::builder()
+                    .create_with_backend(redb::backends::FileBackend::new(open()?)?),
                 Err(redb::DatabaseError::DatabaseAlreadyOpen)
             ));
             assert_eq!(std::fs::metadata(&path)?.len(), 0);

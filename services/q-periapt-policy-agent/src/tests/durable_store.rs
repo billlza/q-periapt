@@ -319,7 +319,7 @@ fn witness_store_refuses_a_clean_foreign_database_without_touching_it() -> TestR
     let path = directory.join("foreign.redb");
     let file = open_private_file(&path, true)
         .map_err(|_| io::Error::other("failed to create the private foreign fixture"))?;
-    let database = redb::Database::builder().create_file(file)?;
+    let database = crate::filesystem::database_from_file(redb::Database::builder(), file)?;
     let mut transaction = database.begin_write()?;
     transaction.set_durability(redb::Durability::Immediate)?;
     transaction.set_two_phase_commit(true);
