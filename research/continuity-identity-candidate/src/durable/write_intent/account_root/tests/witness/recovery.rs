@@ -27,6 +27,8 @@ fn transferred_root_journal_sync_failures_preserve_exact_secrets_selection_and_d
     for receipt in [false, true] {
         for closed in [false, true] {
             let mut f = Ready::new();
+            let calibration_original = f.c.original_rows();
+            let calibration_control = control(&f.c);
             let outcome = f.decide(closed);
             let barriers = if receipt {
                 let mut owner = f.open().expect("calibration fence");
@@ -45,6 +47,8 @@ fn transferred_root_journal_sync_failures_preserve_exact_secrets_selection_and_d
                 owner.close();
                 n
             };
+            assert_eq!(f.c.original_rows(), calibration_original);
+            assert_eq!(control(&f.c), calibration_control);
             assert!((2..=8).contains(&barriers));
             for after in [false, true] {
                 for cut in 1..=barriers {
@@ -59,6 +63,11 @@ fn transferred_root_journal_sync_failures_preserve_exact_secrets_selection_and_d
                         crate::durable::tests::assert_sync_failure(
                             owner.retain_account_decision(outcome.as_bytes()),
                             after,
+                        );
+                        assert_eq!(
+                            remaining.load(Ordering::SeqCst),
+                            0,
+                            "selected sync was consumed"
                         );
                         assert!(matches!(owner.status(), Err(DurableError::Closed)));
                     } else {

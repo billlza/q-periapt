@@ -26,6 +26,7 @@ fn fault_owner(c: &Case, after: bool) -> (Owners, Arc<AtomicUsize>, Arc<AtomicUs
 fn witness_journal_adoption_sync_faults_reconcile_each_phase_without_changing_pending_bytes() {
     for adopting in [false, true] {
         let c = Case::new(Some(2));
+        let original = c.original_rows();
         if adopting {
             WitnessJournalAdoption::prepare_original(&c.path(), c.key(), c.plan.clone(), || {
                 Ok(180)
@@ -49,6 +50,7 @@ fn witness_journal_adoption_sync_faults_reconcile_each_phase_without_changing_pe
         let barriers = count.load(Ordering::SeqCst);
         assert!((2..=8).contains(&barriers));
         calibration.close();
+        assert_eq!(c.original_rows(), original);
         eprintln!(
             "WITNESS_JOURNAL_CALIBRATION phase={} commit_syncs={barriers} owner_close_syncs={}",
             if adopting { "adopt" } else { "prepare" },
@@ -81,6 +83,11 @@ fn witness_journal_adoption_sync_faults_reconcile_each_phase_without_changing_pe
                     owner.prepare(|| Ok(180)).map(|_| ())
                 };
                 crate::durable::tests::assert_sync_failure(result, after);
+                assert_eq!(
+                    remaining.load(Ordering::SeqCst),
+                    0,
+                    "selected sync was consumed"
+                );
                 let recovered =
                     WitnessJournalAdoption::resume_original(&c.path(), c.key(), c.plan.clone());
                 let mut recovery = match recovered {

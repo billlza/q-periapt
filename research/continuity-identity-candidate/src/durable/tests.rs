@@ -492,7 +492,12 @@ impl StorageBackend for FaultBackend {
         self.inner.write(offset, bytes)
     }
     fn set_len(&self, len: u64) -> io::Result<()> {
-        self.inner.set_len(len)
+        let previous = self.inner.len()?;
+        self.inner.set_len(len)?;
+        if len > previous {
+            commit_syncs::grew(&self.count);
+        }
+        Ok(())
     }
     fn try_lock_range(
         &self,
@@ -505,7 +510,8 @@ impl StorageBackend for FaultBackend {
         self.inner.close()
     }
     fn sync_data(&self) -> io::Result<()> {
-        self.count.fetch_add(1, Ordering::SeqCst);
+        let ordinal = self.count.fetch_add(1, Ordering::SeqCst) + 1;
+        commit_syncs::backend_sync(&self.count, ordinal);
         let mut remaining = self.remaining.load(Ordering::SeqCst);
         while remaining != 0 {
             match self.remaining.compare_exchange_weak(
@@ -617,8 +623,8 @@ fn every_sync_cut_reconciles_exact_reserved_responder_computations() {
     let dir = folder.path().canonicalize().expect("canonical");
     drop(new_store(&dir, f.local_device()));
     let (mut normal, _, count, _) = fault_store(&dir, f.local_device(), false);
-    normal
-        .respond(
+    let (reply, writes) = commit_syncs::capture(&count, || {
+        normal.respond(
             Arc::clone(&f.responder),
             initial,
             &f.signer_r,
@@ -626,35 +632,47 @@ fn every_sync_cut_reconciles_exact_reserved_responder_computations() {
             classic,
             150,
         )
-        .expect("normal durable response");
+    });
+    reply.expect("normal durable response");
+    writes.assert_intent_and_state_commits(&[
+        DurableStatus::Executing,
+        DurableStatus::ResponseKemReserved,
+        DurableStatus::ResponseSignatureReserved,
+        DurableStatus::Prepared,
+        DurableStatus::AwaitingFinal,
+    ]);
     let syncs = count.load(Ordering::SeqCst);
-    assert_eq!(
-        syncs, 20,
-        "five intent/state pairs each use two two-phase commits"
-    );
+    assert!((20..=64).contains(&syncs), "bounded response fixture");
     drop(normal);
     let mut statuses = BTreeSet::new();
     for after_sync in [false, true] {
+        let mut commit_failures = 0;
         for cut in 1..=syncs {
             let folder = directory();
             let dir = folder.path().canonicalize().expect("canonical");
             drop(new_store(&dir, f.local_device()));
             let (mut store, remaining, _, _) = fault_store(&dir, f.local_device(), after_sync);
             remaining.store(cut, Ordering::SeqCst);
-            assert!(
-                matches!(
-                    store.respond(
-                        Arc::clone(&f.responder),
-                        initial,
-                        &f.signer_r,
-                        pq,
-                        classic,
-                        150
-                    ),
-                    Err(DurableError::CommitUncertain(_))
+            let site = assert_sync_failure(
+                store.respond(
+                    Arc::clone(&f.responder),
+                    initial,
+                    &f.signer_r,
+                    pq,
+                    classic,
+                    150,
                 ),
-                "cut={cut} after_sync={after_sync}"
+                after_sync,
             );
+            assert_eq!(
+                remaining.load(Ordering::SeqCst),
+                0,
+                "uncounted original sync"
+            );
+            if !writes.growth_syncs.contains(&cut) {
+                assert_eq!(site, SyncFailureSite::Commit, "original commit barrier");
+                commit_failures += 1;
+            }
             assert!(store.active.is_none(), "uncertain writer stayed active");
             let mut recovered = reopen(&dir, f.local_device());
             let status = recovered
@@ -705,6 +723,10 @@ fn every_sync_cut_reconciles_exact_reserved_responder_computations() {
                 outcome.pending_session().id()
             );
         }
+        assert_eq!(
+            commit_failures, 20,
+            "five intent/state pairs each use two two-phase commits"
+        );
     }
     assert!(statuses.contains(&(DurableStatus::Executing as u8)));
     assert!(statuses.contains(&(DurableStatus::ResponseKemReserved as u8)));
@@ -949,7 +971,29 @@ fn reserved_response_keeps_claims_and_rejects_corruption_without_original_prekey
         let path = dir.path().canonicalize().expect("path");
         drop(new_store(&path, f.local_device()));
         let (mut store, fault, _, _) = fault_store(&path, f.local_device(), true);
-        fault.store(8, Ordering::SeqCst); // Fail after the contribution state's second sync.
+        // Measure the physical sync which completes this exact logical state.
+        let calibration = directory();
+        let sample = calibration.path().canonicalize().expect("calibration path");
+        drop(new_store(&sample, f.local_device()));
+        let (mut ordinary, _, count, _) = fault_store(&sample, f.local_device(), true);
+        let (pq, classic) = f.sources();
+        let (outcome, writes) = commit_syncs::capture(&count, || {
+            ordinary.respond(
+                Arc::clone(&f.responder),
+                &initial,
+                &f.signer_r,
+                pq,
+                classic,
+                150,
+            )
+        });
+        outcome.expect("calibrate contribution publication");
+        let mut matching = writes.writes.iter().filter(|(step, _)| {
+            *step == commit_syncs::ConfirmedWrite::Journal(DurableStatus::ResponseKemReserved)
+        });
+        let cut = matching.next().expect("committed contribution").1;
+        assert!(matching.next().is_none());
+        fault.store(cut, Ordering::SeqCst);
         let (pq, classic) = f.sources();
         assert!(matches!(
             store.respond(
@@ -1193,7 +1237,21 @@ fn final_confirmation_commit_errors_recover_the_same_session_identity() {
     }
 }
 
+pub(crate) mod commit_syncs;
+
 pub(super) fn after_commit(image: &Image) {
+    commit_syncs::record(|| {
+        // A single bootstrap exchange also retains its two authenticated rosters.
+        let mut records = image
+            .records
+            .values()
+            .filter(|record| matches!(record.kind, RecordKind::Initiator | RecordKind::Responder));
+        let phase = records.next()?.phase;
+        records
+            .next()
+            .is_none()
+            .then_some(commit_syncs::ConfirmedWrite::Journal(phase))
+    });
     let Ok(target) = std::env::var("QPERIAPT_JOURNAL_CRASH_PHASE") else {
         return;
     };

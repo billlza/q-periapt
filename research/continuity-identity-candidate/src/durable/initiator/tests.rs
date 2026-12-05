@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 use super::*;
-use crate::durable::tests::{directory, fault_store, new_store, reopen, ChildGuard};
+use crate::durable::tests::{
+    assert_sync_failure, commit_syncs, directory, fault_store, new_store, reopen, ChildGuard,
+    SyncFailureSite,
+};
 use crate::{
     bootstrap::tests::{fixture, fixture_from_public, fixture_with_initiator_limits},
     crypto::{envelope, open_envelope, Purpose},
@@ -319,22 +322,45 @@ fn signature_and_confirmation_failures_preserve_pending_initiation() {
 #[test]
 fn each_initial_sync_failure_is_reconciled_without_new_initial_randomness() {
     let f = fixture(PrekeyQuality::OneTimeBoth);
+    let measured_dir = directory();
+    let measured_path = measured_dir.path().canonicalize().expect("path");
+    drop(new_store(&measured_path, f.initiator_device()));
+    let (mut normal, _, count, _) = fault_store(&measured_path, f.initiator_device(), false);
+    let request = InitiationId::generate().expect("request");
+    let (initial_result, writes) = commit_syncs::capture(&count, || {
+        normal.initiate(Arc::clone(&f.initiator), request, &f.signer_i, 150)
+    });
+    initial_result.expect("complete ordinary initiation");
+    let syncs = count.load(Ordering::SeqCst);
+    writes.assert_intent_and_state_commits(&[
+        DurableStatus::InitialKeyReserved,
+        DurableStatus::InitialKemReserved,
+        DurableStatus::InitialSignatureReserved,
+        DurableStatus::Prepared,
+        DurableStatus::AwaitingReply,
+    ]);
+    assert!((20..=64).contains(&syncs), "bounded initialization fixture");
+    drop(normal);
     let mut states = BTreeSet::new();
     for after_sync in [false, true] {
-        for cut in 1..=20 {
+        let mut commit_failures = 0;
+        for cut in 1..=syncs {
             let dir = directory();
             let path = dir.path().canonicalize().expect("path");
             drop(new_store(&path, f.initiator_device()));
             let (mut journal, fault, _, _) = fault_store(&path, f.initiator_device(), after_sync);
             let request = InitiationId::generate().expect("request");
             fault.store(cut, Ordering::SeqCst);
-            assert!(
-                matches!(
-                    journal.initiate(Arc::clone(&f.initiator), request, &f.signer_i, 150),
-                    Err(DurableError::CommitUncertain(_))
-                ),
-                "cut={cut} after={after_sync}"
+            let site = assert_sync_failure(
+                journal.initiate(Arc::clone(&f.initiator), request, &f.signer_i, 150),
+                after_sync,
             );
+            assert_eq!(fault.load(Ordering::SeqCst), 0, "uncounted original sync");
+            assert!(journal.active.is_none(), "failed writer must be closed");
+            if !writes.growth_syncs.contains(&cut) {
+                assert_eq!(site, SyncFailureSite::Commit, "original commit barrier");
+                commit_failures += 1;
+            }
             let mut recovered = reopen(&path, f.initiator_device());
             let phase = recovered
                 .initiation_status(&f.initiator, request)
@@ -378,6 +404,7 @@ fn each_initial_sync_failure_is_reconciled_without_new_initial_randomness() {
                 _ => unreachable!("initial write produced a later phase"),
             }
         }
+        assert_eq!(commit_failures, 20, "the original ten two-phase commits");
     }
     assert!(
         states.contains(&(DurableStatus::InitialKeyReserved as u8))
@@ -386,12 +413,36 @@ fn each_initial_sync_failure_is_reconciled_without_new_initial_randomness() {
             && states.contains(&(DurableStatus::Prepared as u8))
             && states.contains(&(DurableStatus::AwaitingReply as u8))
     );
-    eprintln!("initiator initial faults: cases=20 recovered={states:?}");
+    eprintln!("initiator initial faults: syncs_per_mode={syncs} recovered={states:?}");
 }
 
 #[test]
 fn each_reply_sync_failure_recovers_the_exact_reply_final_and_session() {
-    let f = fixture(PrekeyQuality::ReusableBoth);
+    let fixture = fixture(PrekeyQuality::ReusableBoth);
+    let mut observed = BTreeSet::new();
+    for compact in [false, true] {
+        observed.extend(reply_sync_failures(&fixture, compact));
+    }
+    assert!(observed.contains(&SyncFailureSite::Commit));
+    assert!(observed.contains(&SyncFailureSite::BeforeCommit));
+}
+
+// A compacted, previously written journal has less free space and may grow
+// while preparing the next application image. Both layouts contain the same
+// committed initiating state and run against the unmodified storage provider.
+fn prepare_reply_layout(path: &Path, compact: bool) {
+    if compact {
+        let mut db =
+            q_periapt_host_store::filesystem::open_private_database(&path.join("state.redb"))
+                .expect("existing original journal");
+        db.compact().expect("compact valid initiating state");
+    }
+}
+
+fn reply_sync_failures(
+    f: &crate::bootstrap::tests::Fixture,
+    compact: bool,
+) -> BTreeSet<crate::durable::tests::SyncFailureSite> {
     let (pq, classic) = f.sources();
     let mut states = BTreeSet::new();
     let measured_dir = directory();
@@ -407,6 +458,7 @@ fn each_reply_sync_failure_recovers_the_exact_reply_final_and_session() {
         .expect("reply")
         .to_vec();
     measured.close();
+    prepare_reply_layout(&measured_path, compact);
     let (mut measured, _, count, _) = fault_store(&measured_path, f.initiator_device(), false);
     measured
         .accept_reply(
@@ -437,6 +489,7 @@ fn each_reply_sync_failure_recovers_the_exact_reply_final_and_session() {
                 .expect("reply")
                 .to_vec();
             drop(journal);
+            prepare_reply_layout(&path, compact);
             let (mut journal, fault, _, _) = fault_store(&path, f.initiator_device(), after_sync);
             fault.store(cut, Ordering::SeqCst);
             failure_sites.insert(crate::durable::tests::assert_sync_failure(
@@ -448,6 +501,11 @@ fn each_reply_sync_failure_recovers_the_exact_reply_final_and_session() {
             let phase = recovered
                 .initiation_status(&f.initiator, request)
                 .expect("query");
+            assert_eq!(
+                fault.load(Ordering::SeqCst),
+                0,
+                "selected original sync was consumed"
+            );
             states.insert(phase as u8);
             let result = if phase == DurableStatus::AwaitingReply {
                 // No reply-selection commit survived; no confirmation result escaped.
@@ -490,11 +548,12 @@ fn each_reply_sync_failure_recovers_the_exact_reply_final_and_session() {
     );
     eprintln!("initiator reply faults: cuts_per_mode={syncs} recovered={states:?}");
     assert!(failure_sites.contains(&crate::durable::tests::SyncFailureSite::Commit));
-    assert!(failure_sites.contains(&crate::durable::tests::SyncFailureSite::BeforeCommit));
+
     eprintln!(
-        "reply sync faults: barriers={syncs} cases={} sites={failure_sites:?}",
+        "reply sync faults: compacted={compact} barriers={syncs} cases={} sites={failure_sites:?}",
         syncs * 2
     );
+    failure_sites
 }
 
 #[test]

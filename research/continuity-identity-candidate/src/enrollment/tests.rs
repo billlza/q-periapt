@@ -646,6 +646,9 @@ pub(super) fn after_roster_journal_commit() {
 }
 
 pub(super) fn after_commit(bytes: &[u8]) {
+    crate::durable::tests::commit_syncs::record(|| {
+        Some(crate::durable::tests::commit_syncs::ConfirmedWrite::Enrollment)
+    });
     preinstallation::after_commit(bytes);
     // Versioned wrappers precede the fixed binding/signing-ID header. Observe
     // the actual phase rather than a byte inside that ID after a format upgrade.

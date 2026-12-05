@@ -542,12 +542,43 @@ fn original_roster_cleanup_sync_errors_retry_with_the_same_persisted_terminal() 
 
 #[test]
 fn staged_but_unprepared_roster_can_be_abandoned_without_inventing_a_witness_result() {
+    use crate::durable::tests::commit_syncs::{capture, ConfirmedWrite};
+    let cut = {
+        let sample = case(true);
+        assert!(
+            journal(&sample.f).1.is_none(),
+            "fresh enrollment has no pending journal selection"
+        );
+        let operation = RosterRefreshId::generate().expect("calibration ID");
+        let (mut owner, _, syncs) = faulty(&sample.f.c, true);
+        let client = policy_client(&sample.f, &mut owner);
+        let (result, writes) = capture(&syncs, || {
+            owner.prepare_witnessed_roster_refresh(
+                operation,
+                sample.f.c.policy.historical(),
+                &sample.policy,
+                &sample.target,
+                150,
+                client,
+            )
+        });
+        let prepared = result.expect("registered ordinary preparation");
+        assert_eq!(prepared.scope().operation, operation);
+        let cut = writes
+            .writes
+            .iter()
+            .find(|(write, _)| *write == ConfirmedWrite::Enrollment)
+            .expect("committed enrollment stage")
+            .1;
+        assert!(cut >= 2);
+        cut
+    };
     let c = case(true);
     let before = journal(&c.f);
     let operation = RosterRefreshId::generate().expect("original ID");
     let (mut owner, remaining, _) = faulty(&c.f.c, true);
     let client = policy_client(&c.f, &mut owner);
-    remaining.store(2, Ordering::SeqCst);
+    remaining.store(cut, Ordering::SeqCst);
     assert_sync_failure(
         owner.prepare_witnessed_roster_refresh(
             operation,
