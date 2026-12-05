@@ -1,9 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 //! Preserve whole-file lock order while two independent owners flush and close.
+#[cfg(test)]
+use super::open_locked_database_with;
 use super::{
-    open_locked_database_with, open_private_file, BoundedBackend, DatabaseOpenMode,
-    PrivateDatabaseError,
+    checked_database_backend, database_error, open_private_file, private_database_builder,
+    BoundedBackend, DatabaseOpenMode, PrivateDatabaseError,
 };
+use redb::StorageBackend;
+
+mod snapshot;
 use std::{
     io,
     path::Path,
@@ -84,16 +89,17 @@ impl BeforeUnlock {
     }
 }
 
-/// Open the original private database, then close it alongside the returned owner.
+/// Read the original host database through an exclusively locked private file.
+/// A clean configuration uses a read-only snapshot. If redb requires repair,
+/// the original writer recovers the same locked file before the operation runs.
 /// The operation returns its reply and the owner whose destruction must precede
-/// release of the database's exclusive file lock. Normal commits, media callbacks
-/// and the database shutdown all run. A reply becomes available after both closes.
+/// release of the database's exclusive file lock. The separate anchor keeps its
+/// ordinary commits and media completions. A reply requires both the host
+/// shutdown and the original file unlock to succeed.
 /// An operation error uses the original serial drop order. If the OS refuses a
 /// helper for lack of resources, both owners also close serially.
-/// A transaction that outlives the operation can defer redb shutdown. In that
-/// case the operation fails without returning its reply.
-/// The request can open independent read snapshots of the host configuration.
-/// The enrolled anchor retains its separate write-capable store.
+/// The request can open independent read transactions. Closing the host
+/// snapshot releases the original file even if a read transaction survives.
 ///
 /// ```compile_fail,E0599
 /// use q_periapt_host_store::filesystem::{with_ordered_private_database, PrivateDatabaseError};
@@ -107,20 +113,65 @@ pub fn with_ordered_private_database<R, T: Send, E: From<PrivateDatabaseError>>(
     operation: impl FnOnce(&dyn redb::ReadableDatabase) -> Result<(R, T), E>,
 ) -> Result<R, E> {
     let file = open_private_file(path, false).map_err(|_| PrivateDatabaseError::File)?;
+    let locked = checked_database_backend(file, DatabaseOpenMode::Existing)?;
+    let lease = Arc::new(BoundedBackend::new(locked));
+    let builder = private_database_builder();
     let order = BeforeUnlock::default();
-    let db = open_locked_database_with(file, DatabaseOpenMode::Existing, |file| BoundedBackend {
-        file,
-        before_unlock: Some(order.clone()),
-    })?;
-    let (reply, preceding) = operation(&db)?;
-    close_owners(db, preceding, &order).map_err(PrivateDatabaseError::Io)?;
-    Ok(reply)
+    match builder.open_read_only_with_backend(snapshot::SnapshotBackend::new(&lease)) {
+        Ok(database) => {
+            let result = operation(&database);
+            let close_host = || {
+                // redb closes the read view even when a read transaction escaped.
+                // The separately owned file remains locked until the preceding owner finishes.
+                let view = database.close().map_err(io::Error::other);
+                let unlock = order.unlock(|| lease.close());
+                view.and(unlock)
+            };
+            match result {
+                Ok((reply, preceding)) => {
+                    finish_after(close_host, preceding, &order)
+                        .map_err(PrivateDatabaseError::Io)?;
+                    Ok(reply)
+                }
+                Err(error) => {
+                    close_host().map_err(PrivateDatabaseError::Io)?;
+                    Err(error)
+                }
+            }
+        }
+        Err(redb::DatabaseError::RepairAborted) => {
+            // No application callback ran. Redb has released its temporary view;
+            // the original physical lock and the admitted inode are still ours.
+            let mut backend = Arc::try_unwrap(lease).map_err(|_| {
+                PrivateDatabaseError::Io(io::Error::other("host recovery still has a read view"))
+            })?;
+            backend.before_unlock = Some(order.clone());
+            let database = builder
+                .create_with_backend(backend)
+                .map_err(database_error)?;
+            let (reply, preceding) = operation(&database)?;
+            close_owners(database, preceding, &order).map_err(PrivateDatabaseError::Io)?;
+            Ok(reply)
+        }
+        Err(error) => {
+            lease.close().map_err(PrivateDatabaseError::Io)?;
+            Err(database_error(error).into())
+        }
+    }
 }
 
 fn close_owners<T: Send>(db: redb::Database, preceding: T, order: &BeforeUnlock) -> io::Result<()> {
-    // Until a worker actually starts, the original owners remain in this stack frame.
+    finish_after(|| db.close().map_err(io::Error::other), preceding, order)
+}
+
+fn finish_after<T: Send>(
+    close_host: impl FnOnce() -> io::Result<()>,
+    preceding: T,
+    order: &BeforeUnlock,
+) -> io::Result<()> {
+    // Both original owners remain in this frame until the worker starts.
     let mut preceding = Some(preceding);
-    let mut db = Some(db);
+    let mut close_host = Some(close_host);
     let result = thread::scope(|scope| {
         let (finished, receiver) = mpsc::channel();
         let first = &mut preceding;
@@ -147,13 +198,20 @@ fn close_owners<T: Send>(db: redb::Database, preceding: T, order: &BeforeUnlock)
             Err(error) => return Err(error),
         };
         order.arm(receiver)?;
-        drop(db.take());
-        worker
+        let close = close_host
+            .take()
+            .ok_or_else(|| io::Error::other("host close already consumed"))?;
+        let host = close();
+        let first = worker
             .join()
             .map_err(|_| io::Error::other("preceding database close panicked"))?
-            .map_err(|_| io::Error::other("database close receiver disappeared"))
+            .map_err(|_| io::Error::other("database close receiver disappeared"));
+        host.and(first)
     });
     drop(preceding);
-    drop(db);
-    result.and_then(|()| order.confirmed())
+    let serial = match close_host {
+        Some(close) => close(),
+        None => Ok(()),
+    };
+    result.and(serial).and_then(|()| order.confirmed())
 }

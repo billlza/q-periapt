@@ -171,6 +171,25 @@ pub(in crate::filesystem) fn at_database_sync(after: bool) -> io::Result<()> {
         }
     })
 }
+/// Exercise an actual storage synchronization during a chosen operation.
+#[cfg(target_os = "macos")]
+pub(in crate::filesystem) fn with_first_sync_failure<T>(operation: impl FnOnce() -> T) -> T {
+    let _probe = ProbeGuard::arm(Some(DatabaseSyncFault {
+        index: 1,
+        after: false,
+    }));
+    let result = operation();
+    PROBE.with(|state| {
+        let state = state.borrow();
+        let observed = state.as_ref().expect("active sync probe");
+        assert!(
+            observed.count > 0 && observed.fault.is_none(),
+            "the requested file sync did not occur"
+        );
+    });
+    result
+}
+
 struct ProbeGuard;
 impl ProbeGuard {
     fn arm(fault: Option<DatabaseSyncFault>) -> Self {

@@ -359,6 +359,22 @@ fn open_locked_database_with(
     mode: DatabaseOpenMode,
     configure: impl FnOnce(LockedFileBackend) -> BoundedBackend,
 ) -> Result<redb::Database, PrivateDatabaseError> {
+    let backend = checked_database_backend(file, mode)?;
+    private_database_builder()
+        .create_with_backend(configure(backend))
+        .map_err(database_error)
+}
+
+fn private_database_builder() -> redb::Builder {
+    let mut builder = redb::Database::builder();
+    builder.set_cache_size(2 * 1024 * 1024);
+    builder
+}
+
+fn checked_database_backend(
+    file: File,
+    mode: DatabaseOpenMode,
+) -> Result<LockedFileBackend, PrivateDatabaseError> {
     let probe = file.try_clone().map_err(PrivateDatabaseError::Io)?;
     let backend = LockedFileBackend::new(file).map_err(database_error)?;
     let metadata = probe.metadata().map_err(PrivateDatabaseError::Io)?;
@@ -380,11 +396,7 @@ fn open_locked_database_with(
     if mode == DatabaseOpenMode::Existing {
         refuse_unclean_foreign_redb(&backend).map_err(|_| PrivateDatabaseError::Corrupt)?;
     }
-    let mut builder = redb::Database::builder();
-    builder.set_cache_size(2 * 1024 * 1024);
-    builder
-        .create_with_backend(configure(backend))
-        .map_err(database_error)
+    Ok(backend)
 }
 
 /// Admit an existing database through its private absolute path, then retain

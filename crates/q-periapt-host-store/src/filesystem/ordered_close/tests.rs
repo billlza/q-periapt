@@ -12,6 +12,8 @@ use std::{
     time::{Duration, Instant},
 };
 
+mod host_snapshot;
+
 type TestResult<T> = Result<T, Box<dyn Error>>;
 const TABLE: TableDefinition<&str, u64> = TableDefinition::new("close_order");
 
