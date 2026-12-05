@@ -1,0 +1,139 @@
+{
+  "archive": {
+    "bytes": 6634188,
+    "file": "SERVICE_AND_NATIVE.zip",
+    "sha256": "6510079a5659c1a3654797bff7ba9355a157c1f774ff1ac06b3bf86b3819d3ef"
+  },
+  "kind": "qperiapt.final_service_and_native_study",
+  "measured_at": "2026-12-05T04:59:12.806991+00:00",
+  "native_engine": {
+    "linux-arm64": 1471,
+    "macos-arm64": 1471
+  },
+  "qualified_release_tag": "v0.2.1",
+  "raw_cohorts": 64,
+  "reopened_effects": 3840,
+  "retained_at": "2026-12-05T05:05:46.568098+00:00",
+  "service_cells": [
+    {
+      "blocks": 8,
+      "blocks_at_target": 0,
+      "candidate": 99.717771,
+      "control": 96.1964375,
+      "metric": "offered_1k_epoch1_median_ms",
+      "passed": false,
+      "profile": "local-C1",
+      "ratio": 1.0366056539255937
+    },
+    {
+      "blocks": 8,
+      "blocks_at_target": 0,
+      "candidate": 156.8808745,
+      "control": 160.358667,
+      "metric": "offered_1k_epoch1_median_ms",
+      "passed": false,
+      "profile": "witness-C1",
+      "ratio": 0.978312413260457
+    },
+    {
+      "blocks": 8,
+      "blocks_at_target": 0,
+      "candidate": 14.465990083251649,
+      "control": 14.560530289629304,
+      "metric": "confirmed_per_second",
+      "passed": false,
+      "profile": "local-C4",
+      "ratio": 0.9935070904357796
+    },
+    {
+      "blocks": 8,
+      "blocks_at_target": 0,
+      "candidate": 10.785699235064483,
+      "control": 9.846741757863326,
+      "metric": "confirmed_per_second",
+      "passed": false,
+      "profile": "witness-C4",
+      "ratio": 1.095357175022015
+    }
+  ],
+  "source": {
+    "candidate": {
+      "revision": "83fea9ef4c5524d5740cbbb2a8b8ed22eed1d81a",
+      "tree": "e1b20a69ed7c707a13c7b7716ccc6ace612c8e9c"
+    },
+    "control": {
+      "revision": "189463d2eb15cb536f8760231a7c60b075f5da29",
+      "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+    }
+  },
+  "source_evidence_parent": "509ec1ce31366cfe76d612a663c25f4fc00586d8",
+  "two_reader_checks": [
+    {
+      "public_source": false,
+      "python": "Python 3.11.18",
+      "result_sha256": "1e65700b07d651b6c87086b930a20c164c64b8020ff5492731a90c3801daeda3"
+    },
+    {
+      "public_source": true,
+      "python": "Python 3.14.10",
+      "result_sha256": "8faed061511340129c6304fffa7cfda5badf10c225ec5d58de03e217ecdcfff1"
+    }
+  ],
+  "witness_four_pair_fixed_work_bound": {
+    "at_least_seven_blocks_fraction": 0.2029939805959526,
+    "blocks": [
+      {
+        "block": 0,
+        "candidate_serial_handler_ns": 5598328302,
+        "control_wall_ns": 9996294833,
+        "necessary_fraction": 0.10720716133878495
+      },
+      {
+        "block": 1,
+        "candidate_serial_handler_ns": 5613143639,
+        "control_wall_ns": 8998634250,
+        "necessary_fraction": 0.19843185666248725
+      },
+      {
+        "block": 2,
+        "candidate_serial_handler_ns": 5303252434,
+        "control_wall_ns": 10395956666,
+        "necessary_fraction": 0.019850856113329794
+      },
+      {
+        "block": 3,
+        "candidate_serial_handler_ns": 5723587167,
+        "control_wall_ns": 9362258292,
+        "necessary_fraction": 0.1821336848000519
+      },
+      {
+        "block": 4,
+        "candidate_serial_handler_ns": 5521609217,
+        "control_wall_ns": 10624652625,
+        "necessary_fraction": 0.03790252013048246
+      },
+      {
+        "block": 5,
+        "candidate_serial_handler_ns": 5888911713,
+        "control_wall_ns": 9386996166,
+        "necessary_fraction": 0.2029939805959526
+      },
+      {
+        "block": 6,
+        "candidate_serial_handler_ns": 5364324466,
+        "control_wall_ns": 10180239208,
+        "necessary_fraction": 0.05111638263829062
+      },
+      {
+        "block": 7,
+        "candidate_serial_handler_ns": 5716632093,
+        "control_wall_ns": 9050310875,
+        "necessary_fraction": 0.2084228329052275
+      }
+    ],
+    "blocks_with_a_strict_positive_requirement": 8,
+    "joint_necessary_fraction": 0.2029939805959526,
+    "pooled_fraction": 0.12814989065849056,
+    "scope": "Optimistic necessary bound with the observed handler work in each fixed four-pair window. All time outside the serialized handler may overlap. The same fractional handler-time reduction is assumed in every block."
+  }
+}

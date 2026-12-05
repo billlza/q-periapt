@@ -72,3 +72,5 @@ From the research checkout run `python3 -B -S research/continuity-persistence-03
 Run `qualified_storage_replay.py` in the same directory to verify the storage counters and reconstruct the clocked source changes. `collection_window_replay.py` reproduces the extra-poll comparison, and `native_qualification_replay.py` checks the Linux and macOS test executions by name. [Storage reader](qualified_storage_replay.py) · [Dispatcher reader](collection_window_replay.py) · [Native reader](native_qualification_replay.py)
 
 The subsequent standalone Witness shutdown comparison is retained with its own source commit and operator timings. [Standalone shutdown study](FORMAL_WITNESS_CLOSE.md)
+
+The final research source was subsequently rebuilt against the published maintenance baseline and qualified on both native engines. [Final service and native results](FINAL_SERVICE_030.md)

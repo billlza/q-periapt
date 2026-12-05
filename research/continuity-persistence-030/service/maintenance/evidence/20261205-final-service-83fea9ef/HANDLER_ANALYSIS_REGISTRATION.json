@@ -1,0 +1,9 @@
+{
+  "registered_at": "2026-12-05T04:24:54.559927+00:00",
+  "primary_design_sha256": "a1174679290bf449d541d5d3a35892368094687a12cc1bfef7f851af1c283a41",
+  "source": "83fea9ef4c5524d5740cbbb2a8b8ed22eed1d81a",
+  "frozen_reader_sha256": "0fd6d34292ad8f36257d83bfb91a5a8e7dbbfdc5ac0289374e5dd5057f21ed4b",
+  "separate_from_acceptance": true,
+  "frozen_primary_outcome_observations": 0,
+  "method": "For each equal 96-delivery block b, let W be the observed control service duration and H the candidate serial handler duration, measured once per group. All time outside the handler may overlap. The necessary fractional reduction in H for double the control rate is max(0,(2H-W)/(2H)). For a uniform reduction across fixed observed workloads, take the larger of the pooled bound and the seventh-smallest of eight block bounds. This does not model timing after a change to the workload or guarantee an achieved rate."
+}

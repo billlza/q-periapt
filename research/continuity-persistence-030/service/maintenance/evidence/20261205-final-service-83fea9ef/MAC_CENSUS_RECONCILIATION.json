@@ -1,0 +1,14 @@
+{
+  "source": "83fea9ef4c5524d5740cbbb2a8b8ed22eed1d81a",
+  "original_collector_exit": 1,
+  "original_collector_reason": "unexpected test executable path",
+  "original_cargo_exit": 0,
+  "original_operator_sha256": "a8ebeb3f437f3acf5af523d95b554b72e7dc167f6e55669cd17823d6d4989881",
+  "corrected_operator_sha256": "4ca6a57540f79422f9ec61a50d4ea21341abcc38d33ddac35f9438105f66fe7f",
+  "live_process_observation_sha256": "f76c2ea1e7a3f19307dae761bd70dd47d93daa2ccbb7843a259fcbc1b372065a",
+  "cargo_log_sha256": "d8bb61302e73ddabb95addd0a10a314cc5b71fef4817d83c517c5b745f38a12b",
+  "compiled_executable_sha256": "b44d3aa3f89c3fca1cd5567f99ede37706e1f52e6ef10ca286be89269109fafd",
+  "registered_and_observed_cases": 1471,
+  "census_receipt_sha256": "ce1dd841deac00263f6e44ce059dc7f2191b9af601cd0e614d07b97f669fd29e",
+  "method": "Read the original Cargo execution, match the exact test executable to the running kernel process observed before completion, and independently reconcile the executable test list against the complete Cargo output. The suite ran once."
+}
