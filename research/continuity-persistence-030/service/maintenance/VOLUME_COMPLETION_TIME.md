@@ -14,3 +14,5 @@ For 96 deliveries, the elapsed-time budget at twice the earlier public rate R is
 The collection also clarified the scope of the original order counter. It increments after an order operation on an owned redb transaction. The file publication path independently orders its new lease. Each traced window contained exactly 96 additional order completions, matching the 96 fresh, reopened receiver files and the separate call site. Local service therefore observed 2,192 total order operations per window, including 2,096 counted within database transactions.
 
 The archive SHA-256 is `aae3900b93ebcfe3e52c22b027afd43d17b6f884424eaa94c87eb1ea2487a052`. Python 3.11 and 3.14 reproduced the captured timings, source changes and receiver readbacks.
+
+A subsequent paired experiment allowed one contended ordered database to issue its own full sync. The local full-sync wall time fell from 5.226 to 4.665 seconds per 96 deliveries. [Source, eight-block comparison and recovery results](INDEPENDENT_VOLUME_SYNC.md)
