@@ -1,0 +1,60 @@
+{
+  "effects": 768,
+  "original_order_call_sites": 2,
+  "profiles": {
+    "local": {
+      "conditional_required_reductions": [
+        0.36754174720678023,
+        0.3828034951623952
+      ],
+      "full_shares": [
+        0.862181494499156,
+        0.8607901642825081
+      ],
+      "reference_budget_seconds": 3.2394897551875004,
+      "serial_native_full_seconds": [
+        5.122061007,
+        5.248716948
+      ],
+      "storage_union_shares": [
+        0.9542151717178822,
+        0.9437648536305164
+      ],
+      "trace_off_per_second": 15.059891207190613,
+      "trace_on_per_second": 15.94900024740679,
+      "trace_to_off_rate": 1.059038211364479,
+      "traced_windows": [
+        2,
+        5
+      ]
+    },
+    "witness": {
+      "conditional_required_reductions": [
+        0.12477178986861759,
+        0.12892302064007521
+      ],
+      "full_shares": [
+        0.7753769047733027,
+        0.7765794969462408
+      ],
+      "reference_budget_seconds": 4.986255677,
+      "serial_native_full_seconds": [
+        5.697092049,
+        5.724242283
+      ],
+      "storage_union_shares": [
+        0.8916358997309338,
+        0.902567627194438
+      ],
+      "trace_off_per_second": 12.042123253060117,
+      "trace_on_per_second": 13.044710470246674,
+      "trace_to_off_rate": 1.0832566812444626,
+      "traced_windows": [
+        1,
+        6
+      ]
+    }
+  },
+  "source": "b0fe0fecafca9b554849ebb042c10f0eff6f97e8",
+  "windows": 8
+}

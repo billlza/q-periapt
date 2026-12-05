@@ -34,7 +34,7 @@ The latency threshold was 0.70 and the throughput threshold was 2.00. Each cell 
 
 At the recorded four-pair schedule, the measured serialized Witness handler requires a uniform reduction of at least 19.58% to make the pooled throughput target and seven paired blocks feasible under complete overlap of the remaining work. This is a necessary condition for that fixed schedule. The per-block inputs and assumptions are in the replay result.
 
-Each four-pair profile completed 768 deliveries per arm. The following counts use the original backend and macOS volume counters across its eight windows. Order barriers completed before media selection. A shared volume drain can serve several callers that have each pushed their file. The archive contains the per-block byte counts, write calls and successful backend syncs. Times accumulated by concurrent owners can overlap.
+Each four-pair profile completed 768 deliveries per arm. The following counts use the original backend and macOS volume counters across its eight windows. Order barriers completed before media selection. The order counter covers the barriers inside owned redb transactions. A subsequent diagnostic also measured the order operation on each new receiver-file lease and the elapsed time of the shared volume flush. [Native volume timing](VOLUME_COMPLETION_TIME.md) A shared volume drain can serve several callers that have each pushed their file. The archive contains the per-block byte counts, write calls and successful backend syncs. Times accumulated by concurrent owners can overlap.
 
 | Profile | 0.2.1 order barriers per delivery | Candidate order barriers per delivery | 0.2.1 volume drains per delivery | Candidate volume drains per delivery |
 | --- | ---: | ---: | ---: | ---: |
