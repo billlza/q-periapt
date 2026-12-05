@@ -169,7 +169,7 @@ def verify_archive(z, artifact, source, phase, sdk_digest):
                            runner.snapshot(runner.SOURCE / "README.md").data)
         peer.require(install["modules"] == {n: digest(b) for n, b in modules.items()}, "installed module inventory differs")
         p = record(prefix + "PROVENANCE.json")
-        peer.require(p["isolated"] == p["no_site"] == p["dont_write_bytecode"] == 1 and p["cryptography"] == "50.0.0"
+        peer.require(p["isolated"] == p["no_site"] == p["dont_write_bytecode"] == 1 and p["cryptography"] == peer.REFERENCE_CRYPTOGRAPHY_VERSION
                      and p["python"].startswith("3.14.7 ") and commands > 20, "installed runtime provenance differs")
     return {"schema_version": 1, "kind": "qperiapt.independent_execution_archive_readback",
             "source": source, "completed": True, "artifact": artifact, "phase": phase,

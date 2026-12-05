@@ -96,12 +96,12 @@ class DirectoryCliEvidenceTests(unittest.TestCase):
                                         "exact-retry-is-not-conflict", "bad-pq-signature"],
                   "historical_only": True, "current_authorization_or_consumption": False,
                   "session_qualified": False, "release_claim_eligible": False,
-                  "directory_cli": "source-build", "provider": {"cryptography": "50.0.0"}}
+                  "directory_cli": "source-build", "provider": {"cryptography": "51.0.1"}}
         verify_directory_cli_result(result, source, public, implementation)
         for field, value in (("completed", 1), ("verified_original_receipts", True), ("cli_processes", 30),
                              ("cli_processes", 32), ("historical_processes", 3), ("negative_controls", []),
                              ("public_files", {}), ("source_sha256", {}), ("implementation", "/checkout/module.py"),
-                             ("directory_cli", "installed-rust"), ("current_authorization_or_consumption", True),
+                             ("directory_cli", "installed-rust"), ("provider", {"cryptography": "50.0.0"}), ("current_authorization_or_consumption", True),
                              ("release_claim_eligible", True), ("canonical_conflict_matched", False)):
             with self.subTest(field=field, value=value), self.assertRaises(ValueError):
                 verify_directory_cli_result(dict(result, **{field: value}), source, public, implementation)

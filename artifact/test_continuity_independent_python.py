@@ -252,7 +252,7 @@ class RosterReceiptTests(unittest.TestCase):
 class ExtensionSessionReceiptTests(unittest.TestCase):
     def report(self):
         return {"schema_version":1,"kind":"qperiapt.enrollment_extension_session","completed":True,
-                "provider":"50.0.0","implementation":"/installed/client.py","native_sha256":"a"*64,
+                "provider":"51.0.1","implementation":"/installed/client.py","native_sha256":"a"*64,
                 "profiles":[{"completed":True,"profile":name,"native_commands":commands,
                     "witness_requests":witness,"bootstrap_time":210,"traffic_time":220,
                     "original_expiry":160,"extended_expiry":300,"confirmed_epoch":1,
@@ -275,7 +275,7 @@ class ExtensionSessionReceiptTests(unittest.TestCase):
                     self.verify(report)
 
     def test_wrong_native_installed_owner_or_missing_profile_is_rejected(self):
-        for field,value in [("native_sha256","b"*64),("implementation","/checkout/client.py"),
+        for field,value in [("native_sha256","b"*64),("implementation","/checkout/client.py"), ("provider","50.0.0"),
                             ("completed",False),("profiles",[]),("schema_version",True)]:
             with self.subTest(field=field):
                 report=self.report(); report[field]=value
@@ -305,7 +305,7 @@ class WheelBoundaryTests(unittest.TestCase):
         files[DIST + "/METADATA"] = (
             "Metadata-Version: 2.5\nName: qperiapt-continuity-reference\nVersion: 0.0.0\n"
             "Requires-Python: >=3.14,<3.15\nLicense-Expression: Apache-2.0 OR MIT\n"
-            "Classifier: Private :: Do Not Upload\nRequires-Dist: cryptography==50.0.0\n"
+            "Classifier: Private :: Do Not Upload\nRequires-Dist: cryptography==51.0.1\n"
             "Import-Name: qperiapt_continuity_reference\nLicense-File: LICENSE-APACHE\n"
             "License-File: LICENSE-MIT\n\n").encode() + self.readme + b"\n"
         files[DIST + "/WHEEL"] = b"Wheel-Version: 1.0\nGenerator: flit 4.1.0\nRoot-Is-Purelib: true\nTag: py3-none-any\n"
@@ -331,12 +331,14 @@ class WheelBoundaryTests(unittest.TestCase):
             inspect_wheel(self.wheel(lambda f: f.update({"reference.pth": b"import hidden_hook\n"})),
                           self.sources, self.licenses, self.readme)
 
-    def test_dependency_pin_cannot_be_widened(self):
-        def change(files):
-            name = DIST + "/METADATA"
-            files[name] = files[name].replace(b"cryptography==50.0.0", b"cryptography>=50")
-        with self.assertRaisesRegex(ValueError, "Requires-Dist"):
-            inspect_wheel(self.wheel(change), self.sources, self.licenses, self.readme)
+    def test_dependency_must_match_the_selected_version_exactly(self):
+        for dependency in (b"cryptography>=51", b"cryptography==50.0.0"):
+            def change(files):
+                name = DIST + "/METADATA"
+                files[name] = files[name].replace(b"cryptography==51.0.1", dependency)
+
+            with self.subTest(dependency=dependency), self.assertRaisesRegex(ValueError, "Requires-Dist"):
+                inspect_wheel(self.wheel(change), self.sources, self.licenses, self.readme)
 
     def test_description_bytes_cannot_be_rewritten(self):
         def change(files):
