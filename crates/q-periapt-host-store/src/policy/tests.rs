@@ -989,24 +989,24 @@ pub(super) fn before_recovery_commit() {
 
 #[derive(Clone, Copy)]
 enum RecoverySyncFault {
-    BeforeCommit,
-    DuringCommit,
-    CloseDuringCommit,
+    Allocation,
+    CommitSync,
+    CloseRuntime,
 }
 
 #[test]
 fn authority_recovery_commit_failures_reconcile_original_authorization() -> Result<()> {
-    check_recovery_sync_fault(RecoverySyncFault::DuringCommit)?;
-    check_recovery_sync_fault(RecoverySyncFault::CloseDuringCommit)
+    check_recovery_sync_fault(RecoverySyncFault::CommitSync)?;
+    check_recovery_sync_fault(RecoverySyncFault::CloseRuntime)
 }
 
 #[test]
 fn authority_recovery_allocation_sync_failure_reopens_the_original_head() -> Result<()> {
-    check_recovery_sync_fault(RecoverySyncFault::BeforeCommit)
+    check_recovery_sync_fault(RecoverySyncFault::Allocation)
 }
 
 fn check_recovery_sync_fault(fault: RecoverySyncFault) -> Result<()> {
-    let close_after_sync = matches!(fault, RecoverySyncFault::CloseDuringCommit);
+    let close_after_sync = matches!(fault, RecoverySyncFault::CloseRuntime);
     let folder = directory()?;
     let path = folder.path().canonicalize()?.join("recoverable.redb");
     let initial = signed(u32::MAX, true);
@@ -1054,8 +1054,8 @@ fn check_recovery_sync_fault(fault: RecoverySyncFault) -> Result<()> {
         }),
     };
     match fault {
-        RecoverySyncFault::BeforeCommit => armed.store(true, Ordering::SeqCst),
-        RecoverySyncFault::DuringCommit | RecoverySyncFault::CloseDuringCommit => {
+        RecoverySyncFault::Allocation => armed.store(true, Ordering::SeqCst),
+        RecoverySyncFault::CommitSync | RecoverySyncFault::CloseRuntime => {
             ARM_RECOVERY_COMMIT.with(|slot| {
                 assert!(slot.replace(Some(Arc::clone(&armed))).is_none());
             });
@@ -1074,9 +1074,9 @@ fn check_recovery_sync_fault(fault: RecoverySyncFault) -> Result<()> {
                 q_periapt_sdk::Error::Closed
             ))
         ));
-    } else if matches!(fault, RecoverySyncFault::BeforeCommit) {
+    } else if matches!(fault, RecoverySyncFault::Allocation) {
         let Err(StoreError::Storage(cause)) = error else {
-            panic!("the original pre-commit sync error must reach the caller");
+            return Err("the original pre-commit sync error must reach the caller".into());
         };
         assert!(matches!(cause.as_ref(), redb::Error::Io(source)
             if source.kind() == io::ErrorKind::Other && source.to_string() == "injected disk sync failure"));
@@ -1098,7 +1098,7 @@ fn check_recovery_sync_fault(fault: RecoverySyncFault) -> Result<()> {
     )?;
     if close_after_sync {
         assert_eq!(outcome, PolicyRecoveryOutcome::AlreadyApplied);
-    } else if matches!(fault, RecoverySyncFault::BeforeCommit) {
+    } else if matches!(fault, RecoverySyncFault::Allocation) {
         assert_eq!(outcome, PolicyRecoveryOutcome::Applied);
     } else {
         assert!(matches!(
