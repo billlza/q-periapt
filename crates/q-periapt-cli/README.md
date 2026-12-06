@@ -22,7 +22,7 @@ new native packages. Package validators must select `BomProfile.NATIVE_SDK_021`.
 qperiapt cbom [--out cbom.json]
 
 # CycloneDX 1.6 SBOM — every locked dependency, from a Cargo.lock:
-qperiapt sbom [--lock Cargo.lock] [--out sbom.json]
+qperiapt sbom [--lock Cargo.lock] [--subject APP_NAME] [--out sbom.json]
 
 # Migration scan — flag legacy / quantum-vulnerable crypto and recommend a PQ/T
 # replacement. Exits 2 if any high/critical finding is present (use as a CI gate):
@@ -34,6 +34,16 @@ qperiapt scan <path> [--json]
 qperiapt policy-store-upgrade /private/path/policy.redb \
   --root /trusted/path/root.bin --expected-state /trusted/path/state.bin
 ```
+
+The lockfile inventory includes legacy root records and workspace packages. To
+identify the application described by the SBOM, pass its name with `--subject`.
+A lockfile alone does not identify a workspace's application. A component's
+`cargo:source` property preserves Cargo's recorded source, including a Git
+revision or registry index. A crates.io component has a Cargo package URL
+(PURL). A workspace or path component uses a `cargo-local:` document reference.
+Git and alternate registry components use `cargo-source:` references that
+include the complete locked source. Each reference stays the same when another
+package with the same name and version is added or removed.
 
 ## Features
 

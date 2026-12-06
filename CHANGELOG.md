@@ -6,7 +6,17 @@ connects each release to its source, packages, proofs and measurements.
 
 ## Unreleased
 
-### 0.2.1 maintenance
+- The CLI now records the source of each locked dependency in the SBOM.
+  The optional `--subject` argument identifies the application described by the
+  report. The SDK packaging commands use the suite name explicitly.
+
+## 0.2.1 — 2026-12-05
+
+[Apple SDK release](https://github.com/billlza/q-periapt/releases/tag/v0.2.1)
+· [platform release](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.1)
+· [verified cohort](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/release/0.2.1/publication/VERIFIED_COHORT.json)
+
+### Maintenance
 
 - The CLI parses Cargo's TOML package records before opening an SBOM output
   file. It reports invalid input explicitly. A partial text scan reports its
