@@ -10,9 +10,9 @@
   "font_count": 53,
   "undefined_references_or_citations": 0,
   "overfull_boxes": 0,
-  "zip_sha256": "65759390ee445dbed9588831d9a8b1cc702aeba8555c647e9b399864ed209272",
-  "pdf_sha256": "ffaff1f5dccbfdecabe573b521f48819b5679af4cc2a2e1049ec3b8bf57f4194",
-  "export_pdf_sha256": "57915db14e53f2271f2328339cb09bfa11ac906882bfe3aa1c9ce205661e335a",
+  "zip_sha256": "1851d583d4f22e9f08a8537a252ae7f6b943c96c3f9f126075aeef3978d250df",
+  "pdf_sha256": "4cb0f99b29ec5191cefe18f959d6141600656517a60d5917d708c377471171f6",
+  "export_pdf_sha256": "794de5a4799e6117b28147d23e643a5a77d5c3f3fb02be120cd58af96bcd35c0",
   "exported_files": [
     "README.md",
     "SHA256SUMS.json",

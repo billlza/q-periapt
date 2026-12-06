@@ -2,7 +2,7 @@
   "schema": "qperiapt-joc-single-source/1",
   "input_entry": "main.tex",
   "output": "joc-submission.tex",
-  "output_sha256": "75beb55b51227473938986da6e75b05cdbc2061cafa64756351193a1d3e0bac7",
+  "output_sha256": "41d730823a546fb18a8a437269a82931e6e4cd54a00a9ce1eac0452887a55fe5",
   "inputs": {
     "acquisition-nonadditivity.tex": {
       "sha256": "0311dfc66f4592921e1c1ff876d406dab47edc24969791e0341309be003364e8",
@@ -49,7 +49,7 @@
       "bytes": 16734
     },
     "declarations.tex": {
-      "sha256": "9974cebab5995296b6c9f7240bd8326266b5a18cde7c8809f820732f249d5797",
+      "sha256": "218b4324f4af570c5336262863272402bc514e0caa57d93759d67b6d8301b255",
       "bytes": 1870
     },
     "discussion.tex": {

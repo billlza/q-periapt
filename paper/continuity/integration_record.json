@@ -12,12 +12,12 @@
   "documents": {
     "continuity.pdf": {
       "pages": 122,
-      "sha256": "ffaff1f5dccbfdecabe573b521f48819b5679af4cc2a2e1049ec3b8bf57f4194",
-      "bytes": 1217548
+      "sha256": "4cb0f99b29ec5191cefe18f959d6141600656517a60d5917d708c377471171f6",
+      "bytes": 1217553
     },
     "main-reading.pdf": {
       "pages": 37,
-      "sha256": "40478a8feaf23d9bcd26ffd873f3e316b5db663a932f866958591e6769c7bc0f",
+      "sha256": "89f37d68907bc21a56d5fc06ed7794aec3da34d27011cb750a15f62ce890d9c6",
       "bytes": 881246
     },
     "supporting-extensions.pdf": {
@@ -42,7 +42,7 @@
   "main_reading_pages": 37,
   "pdf_path": "continuity.pdf",
   "pdf_pages": 122,
-  "pdf_sha256": "ffaff1f5dccbfdecabe573b521f48819b5679af4cc2a2e1049ec3b8bf57f4194",
+  "pdf_sha256": "4cb0f99b29ec5191cefe18f959d6141600656517a60d5917d708c377471171f6",
   "main_reading_copy": "main-reading.pdf",
   "charts": {
     "record_acquisition": [
@@ -75,11 +75,11 @@
     "pull_request": "https://github.com/billlza/q-periapt/pull/200",
     "results": "https://github.com/billlza/q-periapt/pull/200/checks"
   },
-  "companion_snapshot_commit": "f31fc2a4d984f131534310b26ce81ba5c1079ceb",
+  "companion_snapshot_commit": "812bdd592f05acf6dbcb23f7c99efe002f9804d2",
   "standalone_export": {
     "record": "artifacts/editorial-review/preprint-20261206/source-export-check.json",
     "archive": "artifacts/editorial-review/preprint-20261206/joc-source.zip",
-    "archive_sha256": "65759390ee445dbed9588831d9a8b1cc702aeba8555c647e9b399864ed209272",
+    "archive_sha256": "1851d583d4f22e9f08a8537a252ae7f6b943c96c3f9f126075aeef3978d250df",
     "plain_text_identical": true,
     "layout_text_identical": true
   },
