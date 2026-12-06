@@ -37,7 +37,8 @@ From the repository root on Linux x86-64, use Python 3 and a GCC-compatible C
 compiler with SSE2 intrinsics. The first command compares the portable and
 candidate builds. The other two also require the features of the repository's
 existing AVX2 backend. Each command emits JSON on stdout and exits on a failed
-check.
+check. The default compiler is `/usr/bin/cc`. Use `--compiler` or `CC` to
+select an installed system driver (`cc`, `gcc` or `clang` under `/usr/bin`).
 
 ```sh
 python3 research/mlkem-forward-ntt/verify.py

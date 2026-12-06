@@ -31,6 +31,16 @@ def require(condition, description):
         raise RuntimeError(description)
 
 
+def system_compiler(name):
+    if name in ("cc", "/usr/bin/cc"):
+        return "/usr/bin/cc"
+    if name in ("gcc", "/usr/bin/gcc"):
+        return "/usr/bin/gcc"
+    if name in ("clang", "/usr/bin/clang"):
+        return "/usr/bin/clang"
+    raise argparse.ArgumentTypeError("choose a system compiler: cc, gcc or clang")
+
+
 def build(directory, compiler, name, flags):
     path = directory / (name + ".so")
     cmd = [compiler, *flags]
@@ -153,7 +163,8 @@ def main():
     run_mode.add_argument("--benchmark", action="store_true")
     run_mode.add_argument("--ubsan", action="store_true", help="compile with undefined-behavior checks")
     parser.add_argument("--avx2", action="store_true", help="also exercise the upstream Linux AVX2 profile")
-    parser.add_argument("--compiler", default=os.environ.get("CC", "cc"))
+    parser.add_argument("--compiler", type=system_compiler, default=os.environ.get("CC", "cc"),
+                        metavar="{cc,gcc,clang}")
     args = parser.parse_args()
     require(platform.system() == "Linux" and platform.machine() == "x86_64", "Linux x86-64 required")
     with tempfile.TemporaryDirectory() as temporary:
