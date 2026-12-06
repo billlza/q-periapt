@@ -28,7 +28,7 @@ def prepare(work):
     shutil.copyfile(ROOT/'locks/primitives-358b-Cargo.lock',source/'Cargo.lock')
     shutil.copyfile(ROOT/'locks/delivery-358b-Cargo.lock',work/'protocol-driver/Cargo.lock')
     (work/'protocol-source-inventory.json').write_text(json.dumps(inv['files'],indent=2))
-    for name in ['run-microbench.py','run-delivery.py','artifact_paths.py']:shutil.copyfile(ROOT/'collection'/name,work/name)
+    for name in ['run-microbench.py','run-delivery.py']:shutil.copyfile(ROOT/'collection'/name,work/name)
     return source
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--work-dir',type=pathlib.Path,required=True);a=p.parse_args();print(prepare(a.work_dir))
