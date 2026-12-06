@@ -27,7 +27,7 @@ class CPackageManifestTests(unittest.TestCase):
             "bomFormat": "CycloneDX",
             "specVersion": "1.6",
             "version": 1,
-            "metadata": {"component": {"name": "q-periapt-hybrid-suite"}},
+            "metadata": {"component": {"type": "application", "name": "q-periapt-hybrid-suite"}},
         }
         crypto = []
         for name in sorted(package_bom.EXPECTED_CRYPTO_ASSETS):
@@ -50,16 +50,14 @@ class CPackageManifestTests(unittest.TestCase):
         lock = tomllib.loads((self.repository / "Cargo.lock").read_text(encoding="utf-8"))
         sbom = []
         for entry in lock["package"]:
-            purl = f"pkg:cargo/{entry['name']}@{entry['version']}"
-            sbom.append(
-                {
-                    "type": "library",
-                    "bom-ref": purl,
-                    "name": entry["name"],
-                    "version": entry["version"],
-                    "purl": purl,
-                }
-            )
+            name, version, source = entry["name"], entry["version"], entry.get("source")
+            ref, purl = package_bom._cargo_identifiers(name, version, source)
+            component = {"type": "library", "name": name, "version": version, "bom-ref": ref}
+            if purl is not None:
+                component["purl"] = purl
+            if source is not None:
+                component["properties"] = [{"name": "cargo:source", "value": source}]
+            sbom.append(component)
         for relative, components in (
             ("share/q-periapt/bom/cbom.cdx.json", crypto),
             ("share/q-periapt/bom/sbom.cdx.json", sbom),

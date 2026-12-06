@@ -39,8 +39,11 @@ The lockfile inventory includes legacy root records and workspace packages. To
 identify the application described by the SBOM, pass its name with `--subject`.
 A lockfile alone does not identify a workspace's application. A component's
 `cargo:source` property preserves Cargo's recorded source, including a Git
-revision or registry index. Local packages have no recorded source. Components
-from alternate sources use source-qualified document references.
+revision or registry index. A crates.io component has a Cargo package URL
+(PURL). A workspace or path component uses a `cargo-local:` document reference.
+Git and alternate registry components use `cargo-source:` references that
+include the complete locked source. Each reference stays the same when another
+package with the same name and version is added or removed.
 
 ## Features
 

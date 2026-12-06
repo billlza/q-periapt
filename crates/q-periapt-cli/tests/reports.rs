@@ -21,10 +21,11 @@ fn lockfile_syntax_and_output_preservation() -> Result<(), Box<dyn std::error::E
     let parsed: serde_json::Value = serde_json::from_slice(&expected.stdout)?;
     assert_eq!(
         parsed
-            .pointer("/components/0/purl")
+            .pointer("/components/0/bom-ref")
             .and_then(serde_json::Value::as_str),
-        Some("pkg:cargo/sample@0.1.0")
+        Some("cargo-local:sample@0.1.0")
     );
+    assert!(parsed.pointer("/components/0/purl").is_none());
     fs::write(&lock, canonical.replace(" = ", "="))?;
     let compact = sbom(&lock)?;
     assert!(compact.status.success());
@@ -35,6 +36,7 @@ fn lockfile_syntax_and_output_preservation() -> Result<(), Box<dyn std::error::E
         "version = 4\n[[package]]\nname = 'sample'\n",
         "version = 4\n[[package]]\nname = \"unterminated\nversion = \"0.1.0\"\n",
         "version = 4\n[[package]]\nname = 'sample'\nversion = 'invalid'\n",
+        "version = 4\n[[package]]\nname = 'sample'\nversion = '0.1.0'\nsource=''\n",
     ] {
         fs::write(&lock, invalid)?;
         let failed = cli()
@@ -57,7 +59,7 @@ fn sbom_preserves_locked_sources_and_names_only_an_explicit_subject(
 ) -> Result<(), Box<dyn std::error::Error>> {
     let dir = tempfile::tempdir()?;
     let lock = dir.path().join("Cargo.lock");
-    let local = "[[package]]\nname='peer'\nversion='1.0.0'\n";
+    let local = "[[package]]\nname='peer'\nversion='1.0.0+build.1'\n";
     let registry = "registry+https://github.com/rust-lang/crates.io-index";
     let alternate = "registry+https://example.org/index";
     let git = "git+https://example.org/peer?branch=stable#020304";
@@ -76,35 +78,33 @@ fn sbom_preserves_locked_sources_and_names_only_an_explicit_subject(
         .get("components")
         .and_then(|v| v.as_array())
         .expect("package inventory");
-    assert_eq!(entries.len(), 4);
-    let mut references = std::collections::BTreeSet::new();
-    for (entry, source) in entries
-        .iter()
-        .zip([None, Some(registry), Some(alternate), Some(git)])
-    {
+    let public_purl = "pkg:cargo/peer@1.0.0%2Bbuild.1";
+    let alternate_ref = format!("cargo-source:peer@1.0.0+build.1#{alternate}");
+    let git_ref = format!("cargo-source:peer@1.0.0+build.1#{git}");
+    let expected = [
+        (None, "cargo-local:peer@1.0.0+build.1", None),
+        (Some(registry), public_purl, Some(public_purl)),
+        (Some(alternate), alternate_ref.as_str(), None),
+        (Some(git), git_ref.as_str(), None),
+    ];
+    assert_eq!(entries.len(), expected.len());
+    for (entry, (source, reference, purl)) in entries.iter().zip(expected) {
+        assert_eq!(
+            entry.get("bom-ref").and_then(|v| v.as_str()),
+            Some(reference)
+        );
+        assert_eq!(entry.get("purl").and_then(|v| v.as_str()), purl);
         assert_eq!(
             entry
                 .pointer("/properties/0/value")
                 .and_then(|v| v.as_str()),
             source
         );
-        assert!(references.insert(
-            entry
-                .get("bom-ref")
-                .and_then(|v| v.as_str())
-                .expect("document reference")
-        ));
-        if source.is_some() {
-            assert_eq!(
-                entry.pointer("/properties/0/name").and_then(|v| v.as_str()),
-                Some("cargo:source")
-            );
-        }
+        assert_eq!(
+            entry.pointer("/properties/0/name").and_then(|v| v.as_str()),
+            source.map(|_| "cargo:source")
+        );
     }
-    assert!(entries
-        .iter()
-        .skip(2)
-        .all(|entry| entry.get("purl").is_none()));
 
     fs::write(&lock, records.into_iter().rev().collect::<String>())?;
     let named = cli()
@@ -124,6 +124,11 @@ fn sbom_preserves_locked_sources_and_names_only_an_explicit_subject(
         .and_then(|v| v.as_array())
         .expect("package inventory");
     assert!(entries.iter().eq(reversed.iter().rev()));
+    fs::write(&lock, local)?;
+    let local_only = sbom(&lock)?;
+    assert!(local_only.status.success());
+    let local_only: serde_json::Value = serde_json::from_slice(&local_only.stdout)?;
+    assert_eq!(local_only.pointer("/components/0"), entries.first());
     Ok(())
 }
 

@@ -3,6 +3,7 @@ use serde::de::Error as _;
 use serde::Deserialize;
 use serde_json::{json, Map, Value};
 use std::collections::BTreeSet;
+use std::fmt::Write;
 
 #[derive(Deserialize)]
 struct Lockfile {
@@ -16,6 +17,23 @@ struct Package {
     name: String,
     version: semver::Version,
     source: Option<String>,
+}
+
+const CRATES_IO: &str = "registry+https://github.com/rust-lang/crates.io-index";
+
+fn registry_purl(pkg: &Package) -> String {
+    let mut purl = String::from("pkg:cargo/");
+    for byte in pkg.name.bytes() {
+        if byte.is_ascii_alphanumeric() || matches!(byte, b'-' | b'.' | b'_' | b'~') {
+            purl.push(char::from(byte));
+        } else {
+            write!(purl, "%{byte:02X}").expect("writing to a String cannot fail");
+        }
+    }
+    purl.push('@');
+    // The plus introducing SemVer build metadata is data in a PURL version.
+    purl.push_str(&pkg.version.to_string().replace('+', "%2B"));
+    purl
 }
 
 /// Parse the lockfile's package inventory and build a CycloneDX 1.6 SBOM.
@@ -43,22 +61,16 @@ pub fn try_sbom_with_subject(input: &str, subject: Option<&str>) -> Result<Value
         ));
     }
     let packages = lock.root.iter().chain(lock.package.iter().flatten());
-    let crates_io = "registry+https://github.com/rust-lang/crates.io-index";
-    let public_packages: BTreeSet<_> = packages
-        .clone()
-        .filter(|pkg| pkg.source.as_deref() == Some(crates_io))
-        .map(|pkg| (&pkg.name, &pkg.version))
-        .collect();
     let mut components = Vec::new();
     let mut identities = BTreeSet::new();
     for pkg in packages {
         if pkg.name.trim().is_empty() {
             return Err(toml::de::Error::custom("empty Cargo package name"));
         }
-        let purl = format!("pkg:cargo/{}@{}", pkg.name, pkg.version);
         if !identities.insert((&pkg.name, &pkg.version, &pkg.source)) {
             return Err(toml::de::Error::custom(format!(
-                "duplicate Cargo package {purl}"
+                "duplicate Cargo package {}@{}",
+                pkg.name, pkg.version
             )));
         }
         let mut component = Map::from_iter([
@@ -68,26 +80,24 @@ pub fn try_sbom_with_subject(input: &str, subject: Option<&str>) -> Result<Value
         ]);
         let source = pkg.source.as_deref();
         if let Some(source) = source {
+            if source.trim().is_empty() {
+                return Err(toml::de::Error::custom("empty Cargo package source"));
+            }
             component.insert(
                 "properties".into(),
                 json!([{"name":"cargo:source", "value":source}]),
             );
         }
-        // Keep a source-qualified document reference for alternate registries
-        // and Git revisions. A local package can share a name and version with
-        // its published counterpart. Neither case identifies that public crate.
-        match source {
-            Some(source) if source != crates_io => {
-                component.insert("bom-ref".into(), json!(format!("{purl}#{source}")));
-            }
-            None if public_packages.contains(&(&pkg.name, &pkg.version)) => {
-                component.insert("bom-ref".into(), json!(format!("{purl}#local")));
-            }
-            _ => {
-                component.insert("bom-ref".into(), json!(purl));
+        let reference = match source {
+            Some(CRATES_IO) => {
+                let purl = registry_purl(pkg);
                 component.insert("purl".into(), json!(purl));
+                purl
             }
-        }
+            Some(source) => format!("cargo-source:{}@{}#{source}", pkg.name, pkg.version),
+            None => format!("cargo-local:{}@{}", pkg.name, pkg.version),
+        };
+        component.insert("bom-ref".into(), json!(reference));
         components.push(Value::Object(component));
     }
     let mut bom = Map::from_iter([

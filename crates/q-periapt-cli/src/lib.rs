@@ -654,7 +654,7 @@ mod tests {
 
     #[test]
     fn sbom_parses_cargo_lock() {
-        let lock = "version = 3\n\n[[package]]\nname = \"libcrux-ml-kem\"\nversion = \"0.0.9\"\n\n[[package]]\nname = \"x25519-dalek\"\nversion = \"2.0.1\"\n";
+        let lock = "version = 3\n\n[[package]]\nname = \"libcrux-ml-kem\"\nversion = \"0.0.9\"\nsource = \"registry+https://github.com/rust-lang/crates.io-index\"\n\n[[package]]\nname = \"x25519-dalek\"\nversion = \"2.0.1\"\n";
         let b = sbom(lock);
         let comps = b["components"].as_array().unwrap();
         assert_eq!(comps.len(), 2);
