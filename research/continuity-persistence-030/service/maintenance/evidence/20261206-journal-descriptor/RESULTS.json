@@ -1,0 +1,392 @@
+{
+  "admit_to_development": false,
+  "archive_bytes": 5786399,
+  "archive_sha256": "ca5e9e214bcde18bd1887f4017fef1fd2e8ff9823fc2bf5b5f111c78b2b8eadd",
+  "c_consumer": 3,
+  "capacity": {
+    "final": 9965568,
+    "peak": 17829888,
+    "pinned_pages": 2307,
+    "released_pages": 73,
+    "revisions": 303,
+    "sealed": 67273272
+  },
+  "clocks": {
+    "linux-current": {
+      "witness-cli-rekey": 4.286822215,
+      "witness-native-delivery": 2.046713654,
+      "witness-native-rekey": 3.704974627
+    },
+    "linux-stable": {
+      "witness-cli-rekey": 4.691540163,
+      "witness-native-delivery": 3.861625789,
+      "witness-native-rekey": 4.385482972
+    },
+    "mac-current": {
+      "witness-cli-rekey": 5.949905292,
+      "witness-native-delivery": 3.377176709,
+      "witness-native-rekey": 6.114168125
+    },
+    "mac-stable": {
+      "witness-cli-rekey": 6.106802792,
+      "witness-native-delivery": 3.57499875,
+      "witness-native-rekey": 5.67036325
+    }
+  },
+  "development": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7",
+  "diagnostic_readbacks": 1536,
+  "direct": {
+    "local-C1": {
+      "candidate": 80.791,
+      "control": 88.918271,
+      "faster_blocks": 5,
+      "metric": "offered_1k_epoch1_median_ms",
+      "passed": false,
+      "qualifying": 0,
+      "ratio": 0.9085984139300234
+    },
+    "local-C4": {
+      "candidate": 17.09300042762897,
+      "control": 16.708537740465065,
+      "faster_blocks": 6,
+      "metric": "confirmed_per_second",
+      "passed": false,
+      "qualifying": 0,
+      "ratio": 1.0230099541405593
+    },
+    "witness-C1": {
+      "candidate": 149.510271,
+      "control": 145.0049795,
+      "faster_blocks": 2,
+      "metric": "offered_1k_epoch1_median_ms",
+      "passed": false,
+      "qualifying": 0,
+      "ratio": 1.031069908878543
+    },
+    "witness-C4": {
+      "candidate": 12.782609260101632,
+      "control": 12.85955858069344,
+      "faster_blocks": 5,
+      "metric": "confirmed_per_second",
+      "passed": false,
+      "qualifying": 0,
+      "ratio": 0.9940161771409995
+    }
+  },
+  "direct_readbacks": 3840,
+  "engine": {
+    "binary": "d1c6136e124d14181a391c0ebb96f52c69f270e7377d24e679cab4ccd43f4939",
+    "completed": "2026-12-06T17:20:36.829786+00:00",
+    "final_registry_sha256": "8f82a69667ca2c2e335f089aafc6773193fb55811cfd23fc87181dae400bab40",
+    "ignored": 0,
+    "passed": 1478,
+    "registered": 1478,
+    "revision": "502277adeb54061eb84cd45805271f4975b0f7ed"
+  },
+  "final_clocks": {
+    "linux-current": {
+      "witness-cli-rekey": 6.717165701,
+      "witness-native-delivery": 2.892567566,
+      "witness-native-rekey": 6.09992484
+    },
+    "linux-stable": {
+      "witness-cli-rekey": 6.404662414,
+      "witness-native-delivery": 3.549542063,
+      "witness-native-rekey": 12.452005031
+    },
+    "mac-current": {
+      "witness-cli-rekey": 6.100189459,
+      "witness-native-delivery": 3.546023334,
+      "witness-native-rekey": 6.038778792
+    },
+    "mac-stable": {
+      "witness-cli-rekey": 6.025604542,
+      "witness-native-delivery": 3.274455292,
+      "witness-native-rekey": 5.784994833
+    }
+  },
+  "final_migration_transitions": 10,
+  "final_validation": "502277adeb54061eb84cd45805271f4975b0f7ed",
+  "formal_responses": {
+    "linux-current": 449,
+    "linux-stable": 449,
+    "mac-current": 449,
+    "mac-stable": 449
+  },
+  "independent_python": [
+    "3.13.18",
+    "3.14.10"
+  ],
+  "linux_capacity": {
+    "final": 9965568,
+    "peak": 17829888,
+    "pinned_pages": 2307,
+    "released_pages": 73,
+    "revisions": 303,
+    "sealed": 67273272
+  },
+  "migration_transitions": 10,
+  "original_suite": {
+    "failed": 1,
+    "failed_name": "installation::retired::tests::erasure::journal_erasure_rejects_missing_changed_and_locked_original_inventory",
+    "passed": 1477
+  },
+  "parent": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7",
+  "physical_payloads": [
+    {
+      "counts": {
+        "apply": {
+          "(0, 0, 0, 0)": 524
+        },
+        "reserve": {
+          "(1, 1, 1, 1)": 524
+        }
+      },
+      "effects": "1c92a97099a65954aa427e1c206dce10b7b360af6492caca5c70f89b1661d08f",
+      "profile": "local",
+      "raw": "6b1c96c75c6fbcfe50ff692a3af580e6afd234daa0b0c1b519ea16008693e8c9",
+      "readbacks": 96,
+      "samples": "33c3dbae5997f4522ce8283c87b75affc14eaa74cec9a7a142dbba61381c15c6",
+      "stderr": "4344bd723f7ed1a50bb349231aa5285ac7ceb2cc277abe5f179b2aa8b084a681"
+    },
+    {
+      "counts": {
+        "apply": {
+          "(0, 0, 0, 0)": 524
+        },
+        "reserve": {
+          "(1, 1, 1, 1)": 524
+        }
+      },
+      "effects": "53038773ebefe2df039806442002da823067099dfafd7e517736e2bb213b6460",
+      "profile": "witness",
+      "raw": "801038e89610f71ae28df23f93c673112af507a8a7301a7cf2d23f48010c31fd",
+      "readbacks": 96,
+      "samples": "d8dad66ab29bd2ad3e3f214cff25190acd988bab287b58f0835ffa7e2948d9ae",
+      "stderr": "9e67e6bffe854149e5e8aaaf3e53e8abd9e2d39718fcdfd5e45d8482882915cc"
+    }
+  ],
+  "public": {
+    "local-C1": {
+      "candidate": 74.973646,
+      "control": 81.7700835,
+      "faster_blocks": 5,
+      "metric": "offered_1k_epoch1_median_ms",
+      "passed": false,
+      "qualifying": 0,
+      "ratio": 0.9168835690378132
+    },
+    "local-C4": {
+      "candidate": 17.08585834148162,
+      "control": 15.237336218308036,
+      "faster_blocks": 8,
+      "metric": "confirmed_per_second",
+      "passed": false,
+      "qualifying": 0,
+      "ratio": 1.121315307130425
+    },
+    "witness-C1": {
+      "candidate": 136.726042,
+      "control": 141.3993955,
+      "faster_blocks": 5,
+      "metric": "offered_1k_epoch1_median_ms",
+      "passed": false,
+      "qualifying": 0,
+      "ratio": 0.9669492681812774
+    },
+    "witness-C4": {
+      "candidate": 12.676108478148532,
+      "control": 10.627918487444154,
+      "faster_blocks": 7,
+      "metric": "confirmed_per_second",
+      "passed": false,
+      "qualifying": 0,
+      "ratio": 1.1927178866797026
+    }
+  },
+  "public_gates": 0,
+  "public_readbacks": 3840,
+  "published": "189463d2eb15cb536f8760231a7c60b075f5da29",
+  "slot_contrasts": {
+    "local": {
+      "elapsed_ratios": [
+        0.9597936095406745,
+        0.9944141189076721,
+        0.9821654662671664,
+        0.9364946941669036
+      ],
+      "faster_blocks": 4,
+      "median_ratio": 0.9709795379039204,
+      "slot_hits": 31
+    },
+    "witness": {
+      "elapsed_ratios": [
+        1.0056181964243465,
+        0.9542247464171631,
+        0.9873568386923144,
+        0.9713121993521702
+      ],
+      "faster_blocks": 3,
+      "median_ratio": 0.9793345190222422,
+      "slot_hits": 9
+    }
+  },
+  "source": "398f461f6182f051c880bf4a62fe8d2e34a115d2",
+  "trace_medians": {
+    "local": {
+      "enabled": {
+        "average_disjoint_full_s": {
+          "apply": 1.6661567,
+          "mixed": 0.47262386475,
+          "other": 0.76049501275,
+          "reserve": 1.7955301985
+        },
+        "elapsed_s": 5.5251375204999995,
+        "extra_slot": 7.5,
+        "extra_slot_union_s": 0.0423053545,
+        "install_bytes": 8920576.0,
+        "install_writes": 3144.0,
+        "median_full_fraction": 0.8479504872343728,
+        "native_full": 1252.0,
+        "native_full_union_s": 4.6947712935000006,
+        "reservation_bytes": 40738304.0,
+        "reservation_writes": 4716.0,
+        "reserve_any_s": 4.007178766,
+        "reserve_flush_overlap_s": 0.196973061,
+        "reserve_native_full": 547.5,
+        "reserve_native_overlap_s": 0.2240601895,
+        "reserve_overlap_s": 2.5172611895,
+        "reserve_three_s": 1.077951461,
+        "shared_pushes": 131.0
+      },
+      "ordinary": {
+        "average_disjoint_full_s": {
+          "apply": 1.697453718,
+          "mixed": 0.43448497875,
+          "other": 0.7906710715,
+          "reserve": 1.8562636755
+        },
+        "elapsed_s": 5.7235882705000005,
+        "extra_slot": 0.0,
+        "extra_slot_union_s": 0.0,
+        "install_bytes": 8920576.0,
+        "install_writes": 3144.0,
+        "median_full_fraction": 0.8352026778578489,
+        "native_full": 1246.0,
+        "native_full_union_s": 4.7590736835000005,
+        "reservation_bytes": 40738304.0,
+        "reservation_writes": 4716.0,
+        "reserve_any_s": 4.0446048095,
+        "reserve_flush_overlap_s": 0.199695978,
+        "reserve_native_full": 547.0,
+        "reserve_native_overlap_s": 0.2149586275,
+        "reserve_overlap_s": 2.695279755,
+        "reserve_three_s": 1.2297897949999999,
+        "shared_pushes": 134.5
+      },
+      "parent": {
+        "average_disjoint_full_s": {
+          "apply": 1.8523741674999998,
+          "mixed": 0.5125826505,
+          "other": 0.7415984415,
+          "reserve": 1.9430450654999998
+        },
+        "elapsed_s": 5.875180583500001,
+        "extra_slot": 0.0,
+        "extra_slot_union_s": 0.0,
+        "install_bytes": 36445696.0,
+        "install_writes": 3668.0,
+        "median_full_fraction": 0.8593168093143673,
+        "native_full": 1282.0,
+        "native_full_union_s": 5.049600325,
+        "reservation_bytes": 38592000.0,
+        "reservation_writes": 4192.0,
+        "reserve_any_s": 4.336000519000001,
+        "reserve_flush_overlap_s": 0.22956174950000002,
+        "reserve_native_full": 556.5,
+        "reserve_native_overlap_s": 0.23923822900000002,
+        "reserve_overlap_s": 2.7461840840000002,
+        "reserve_three_s": 1.024301724,
+        "shared_pushes": 152.5
+      }
+    },
+    "witness": {
+      "enabled": {
+        "average_disjoint_full_s": {
+          "apply": 1.7398418652499998,
+          "mixed": 0.209171395,
+          "other": 1.7917283,
+          "reserve": 1.82091320975
+        },
+        "elapsed_s": 7.146516957999999,
+        "extra_slot": 2.0,
+        "extra_slot_union_s": 0.0115187295,
+        "install_bytes": 8920576.0,
+        "install_writes": 3144.0,
+        "median_full_fraction": 0.777588130068175,
+        "native_full": 1677.5,
+        "native_full_union_s": 5.557096624,
+        "reservation_bytes": 40738304.0,
+        "reservation_writes": 4716.0,
+        "reserve_any_s": 3.3218778175,
+        "reserve_flush_overlap_s": 0.12672574949999998,
+        "reserve_native_full": 547.0,
+        "reserve_native_overlap_s": 0.133636625,
+        "reserve_overlap_s": 1.467171355,
+        "reserve_three_s": 0.44753524850000004,
+        "shared_pushes": 96.5
+      },
+      "ordinary": {
+        "average_disjoint_full_s": {
+          "apply": 1.779628835,
+          "mixed": 0.18570153025,
+          "other": 1.7988553674999999,
+          "reserve": 1.8930997330000001
+        },
+        "elapsed_s": 7.3043817915,
+        "extra_slot": 0.0,
+        "extra_slot_union_s": 0.0,
+        "install_bytes": 8920576.0,
+        "install_writes": 3144.0,
+        "median_full_fraction": 0.7751817043757063,
+        "native_full": 1680.5,
+        "native_full_union_s": 5.6676220495,
+        "reservation_bytes": 40738304.0,
+        "reservation_writes": 4716.0,
+        "reserve_any_s": 3.464057896,
+        "reserve_flush_overlap_s": 0.104131104,
+        "reserve_native_full": 547.5,
+        "reserve_native_overlap_s": 0.11255154,
+        "reserve_overlap_s": 1.5297263915000001,
+        "reserve_three_s": 0.430036356,
+        "shared_pushes": 113.5
+      },
+      "parent": {
+        "average_disjoint_full_s": {
+          "apply": 2.0469950615,
+          "mixed": 0.264478,
+          "other": 1.875321626,
+          "reserve": 2.028999974
+        },
+        "elapsed_s": 7.9105944795,
+        "extra_slot": 0.0,
+        "extra_slot_union_s": 0.0,
+        "install_bytes": 36445696.0,
+        "install_writes": 3668.0,
+        "median_full_fraction": 0.7856774315686018,
+        "native_full": 1710.5,
+        "native_full_union_s": 6.2157946615,
+        "reservation_bytes": 38592000.0,
+        "reservation_writes": 4192.0,
+        "reserve_any_s": 3.8011750810000002,
+        "reserve_flush_overlap_s": 0.1580089815,
+        "reserve_native_full": 559.5,
+        "reserve_native_overlap_s": 0.190822437,
+        "reserve_overlap_s": 1.7097934175,
+        "reserve_three_s": 0.5514956040000001,
+        "shared_pushes": 104.5
+      }
+    }
+  },
+  "verified_binary": "4d05aef529811727b37ff7eacfa3283dfb6fa8a50d00aab4915ccdbc5ab3f5eb"
+}
