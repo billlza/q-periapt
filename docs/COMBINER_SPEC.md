@@ -20,7 +20,7 @@
 
 Q-Periapt does **not** implement any cryptographic primitive. ML-KEM, ML-DSA,
 SHA3/SHAKE, X25519, and optional SLH-DSA come from pinned third-party backends
-(target-selected `mlkem-native` v2.0.0 through `q-periapt-mlkem-native-sys`, `fips204`
+(target-selected [`mlkem-native` v2.1.0](../crates/q-periapt-mlkem-native-sys/vendor/PROVENANCE.md) through `q-periapt-mlkem-native-sys`, `fips204`
 0.5.0, `sha3` 0.12.0, `shake` 0.1.0, x25519-dalek 3.0.0, and optional fips205),
 each with a distinct conformance/audit/constant-time
 boundary. The former timing-leaky, unmaintained PQClean-HQC adapter has been removed
@@ -39,11 +39,9 @@ retains its own transitive `sha3` 0.10.9; that is separate from the combiner's
 direct `sha3` 0.12.0 dependency. Historical 0.1.5 evidence retains its original
 dependency identities and does not qualify the current graph.
 
-The current `0.2.0` candidate retains the byte contract from the `0.1.5` ABI 2
-source/crate line. Publication and production qualification remain subject to
-the [release scope](continuity/RELEASE_0_2_SCOPE.md) and
-[product admission requirements](continuity/PRODUCT_ADMISSION.md).
-This specification is **not a production-readiness claim**. Do not deploy.
+The published 0.2.1 suite retains the ABI 2 byte contract. Its
+[frozen qualification record](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1)
+identifies the released artifacts, targets and evidence for their supported uses.
 
 ML-KEM backend selection is below this byte contract. Exactly the little-endian
 targets `aarch64-apple-darwin`, `aarch64-apple-ios`,
@@ -51,7 +49,9 @@ targets `aarch64-apple-darwin`, `aarch64-apple-ios`,
 `aarch64-linux-android` use upstream native arithmetic plus a fixed per-target
 FIPS 202 assembly profile (Armv8.4-A SHA3 x1/x2 on `aarch64-apple-darwin` and
 `aarch64-apple-ios-sim`, Armv8-A scalar x1 and scalar/Neon x4 elsewhere); every
-other target, including Wasm, uses portable C. There is no runtime dispatch. The selection
+other target, including Wasm, uses portable C by default. On GNU/Linux x86-64,
+the optional `linux-x86_64-avx2` build selects AVX2 at run time when the CPU
+and OS support it, and otherwise uses the portable implementation. The selection
 does not change ABI 2, ML-KEM key/ciphertext encodings, or any combiner input/output
 byte defined below. Upstream HOL-Light evidence is limited to selected upstream
 assembly source/object routines and is not a proof of downstream reassembly, the
@@ -59,8 +59,7 @@ Rust/C integration, or the full ABI.
 
 This specification is also **not a session protocol**. It does not define identities,
 prekeys, offline initiation, AEAD messages, ratchets, persistence, multi-device
-state, recovery, or key transparency. The implemented, unpublished Continuity
-candidate has a separate [protocol contract](continuity/PROTOCOL_V1.md),
+state, recovery, or key transparency. The separately distributed Continuity implementation has a [protocol contract](continuity/PROTOCOL_V1.md),
 [recovery analysis](continuity/RECOVERY_DEPENDENCIES_V1.md), and
 [product admission boundary](continuity/PRODUCT_ADMISSION.md). Its lifecycle
 capabilities are required in 0.2.0; their implementation and qualification are

@@ -1182,10 +1182,10 @@ fi
 
 if [ "$C_PACKAGE_PROFILE" = "sdk-021" ]; then
 	cargo_for_package run --release --locked --quiet -p q-periapt-cli --features sdk-cbom --bin qperiapt -- cbom --native-sdk >"$tmp_cbom"
-	cargo_for_package run --release --locked --quiet -p q-periapt-cli --features sdk-cbom --bin qperiapt -- sbom --lock Cargo.lock >"$tmp_sbom"
+	cargo_for_package run --release --locked --quiet -p q-periapt-cli --features sdk-cbom --bin qperiapt -- sbom --subject q-periapt-hybrid-suite --lock Cargo.lock >"$tmp_sbom"
 else
 	cargo run --locked --quiet -p q-periapt-cli --bin qperiapt -- cbom >"$tmp_cbom"
-	cargo run --locked --quiet -p q-periapt-cli --bin qperiapt -- sbom --lock Cargo.lock >"$tmp_sbom"
+	cargo run --locked --quiet -p q-periapt-cli --bin qperiapt -- sbom --subject q-periapt-hybrid-suite --lock Cargo.lock >"$tmp_sbom"
 fi
 cp "$tmp_cbom" "$PACKAGE_DIR/share/q-periapt/bom/cbom.cdx.json"
 cp "$tmp_sbom" "$PACKAGE_DIR/share/q-periapt/bom/sbom.cdx.json"

@@ -53,6 +53,81 @@ fn lockfile_syntax_and_output_preservation() -> Result<(), Box<dyn std::error::E
 }
 
 #[test]
+fn sbom_preserves_locked_sources_and_names_only_an_explicit_subject(
+) -> Result<(), Box<dyn std::error::Error>> {
+    let dir = tempfile::tempdir()?;
+    let lock = dir.path().join("Cargo.lock");
+    let local = "[[package]]\nname='peer'\nversion='1.0.0'\n";
+    let registry = "registry+https://github.com/rust-lang/crates.io-index";
+    let alternate = "registry+https://example.org/index";
+    let git = "git+https://example.org/peer?branch=stable#020304";
+    let records = [
+        local.to_owned(),
+        format!("{local}source='{registry}'\n"),
+        format!("{local}source='{alternate}'\n"),
+        format!("{local}source='{git}'\n"),
+    ];
+    fs::write(&lock, records.concat())?;
+    let output = sbom(&lock)?;
+    assert!(output.status.success());
+    let inventory: serde_json::Value = serde_json::from_slice(&output.stdout)?;
+    assert!(inventory.pointer("/metadata/component").is_none());
+    let entries = inventory
+        .get("components")
+        .and_then(|v| v.as_array())
+        .expect("package inventory");
+    assert_eq!(entries.len(), 4);
+    let mut references = std::collections::BTreeSet::new();
+    for (entry, source) in entries
+        .iter()
+        .zip([None, Some(registry), Some(alternate), Some(git)])
+    {
+        assert_eq!(
+            entry
+                .pointer("/properties/0/value")
+                .and_then(|v| v.as_str()),
+            source
+        );
+        assert!(references.insert(
+            entry
+                .get("bom-ref")
+                .and_then(|v| v.as_str())
+                .expect("document reference")
+        ));
+        if source.is_some() {
+            assert_eq!(
+                entry.pointer("/properties/0/name").and_then(|v| v.as_str()),
+                Some("cargo:source")
+            );
+        }
+    }
+    assert!(entries
+        .iter()
+        .skip(2)
+        .all(|entry| entry.get("purl").is_none()));
+
+    fs::write(&lock, records.into_iter().rev().collect::<String>())?;
+    let named = cli()
+        .args(["sbom", "--subject", "remote-client", "--lock"])
+        .arg(&lock)
+        .output()?;
+    assert!(named.status.success());
+    let named: serde_json::Value = serde_json::from_slice(&named.stdout)?;
+    assert_eq!(
+        named
+            .pointer("/metadata/component/name")
+            .and_then(|v| v.as_str()),
+        Some("remote-client")
+    );
+    let reversed = named
+        .get("components")
+        .and_then(|v| v.as_array())
+        .expect("package inventory");
+    assert!(entries.iter().eq(reversed.iter().rev()));
+    Ok(())
+}
+
+#[test]
 fn scan_text_and_json_report_the_same_completion() -> Result<(), Box<dyn std::error::Error>> {
     let dir = tempfile::tempdir()?;
     let path = dir.path().join("input.rs");

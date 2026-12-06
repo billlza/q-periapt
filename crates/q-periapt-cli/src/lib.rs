@@ -28,7 +28,7 @@ use q_periapt_sig::{SigAlg, Signer};
 use serde_json::{json, Value};
 
 mod lock_inventory;
-pub use lock_inventory::{sbom, try_sbom};
+pub use lock_inventory::{sbom, try_sbom, try_sbom_with_subject};
 
 #[cfg(feature = "sdk-cbom")]
 mod sdk_cbom;
