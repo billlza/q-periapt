@@ -66,6 +66,61 @@ budgets 32 and 64 deliver that many applications and leave 2,016 and
 1,984 requests queued. Recording this backlog keeps the exposure count
 attached to the service delivered.
 
+At the same cut, halving the budget reduces the number of reconstructed
+keys by 50.0--50.8\% across the seven schedules
+(Figure~\ref{fig:budget-delivery-exposure}). The cost in delivered
+requests depends on the schedule. It ranges from 2.3\% under loss to
+28.2\% under asymmetric traffic among the six two-way or resumed
+schedules, and reaches 50\% under one-way traffic.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x={0.081\linewidth},y=4.2mm,
+    every node/.style={font=\scriptsize,inner sep=1pt}]
+  \definecolor{budgetTeal}{RGB}{0,109,119}
+  \definecolor{budgetOchre}{RGB}{158,75,0}
+  \node[anchor=west,font=\scriptsize\bfseries] at (0,8.7) {Send budget};
+  \fill[budgetTeal] (2.8,8.7) circle[radius=1.75pt];
+  \node[anchor=west] at (3.03,8.7) {32};
+  \node[draw=budgetOchre,thick,fill=white,minimum size=3.5pt,inner sep=0pt]
+       at (4.22,8.7) {};
+  \node[anchor=west] at (4.45,8.7) {64};
+  \node[anchor=west,font=\scriptsize\bfseries] at (0,7.5) {Schedule};
+  \node[font=\scriptsize\bfseries] at (4.78,7.5) {Messages delivered};
+  \node[font=\scriptsize\bfseries] at (10.02,7.5) {Keys reconstructed};
+  \foreach \x/\tick in {2.9/0,4.8/400,6.7/800,8.1/0,10.0/64,11.9/128}{
+    \draw[black!17] (\x,0.45) -- (\x,6.7);
+    \node[anchor=north] at (\x,0.35) {\tick};
+  }
+  \foreach \labeltext/\row/\dsmall/\dlarge/\ksmall/\klarge in {
+    Alternating/6.5/688/718/63/127,
+    Lossy/5.5/665/681/63/127,
+    Reordered/4.5/671/700/63/127,
+    Duplicates/3.5/688/718/63/127,
+    Asymmetric/2.5/517/720/35/71,
+    Offline then exchange/1.5/613/653/32/64,
+    One way/0.5/32/64/31/63
+  }{
+    \node[anchor=west] at (0,\row) {\labeltext};
+    \foreach \offset/\scale/\smallvalue/\largevalue in
+        {2.9/800/\dsmall/\dlarge,8.1/128/\ksmall/\klarge}{
+      \coordinate (small) at ({\offset+3.8*\smallvalue/\scale},{\row+0.12});
+      \coordinate (large) at ({\offset+3.8*\largevalue/\scale},{\row-0.12});
+      \draw[black!45,line width=.5pt] (small) -- (large);
+      \fill[budgetTeal] (small) circle[radius=1.75pt];
+      \node[draw=budgetOchre,thick,fill=white,minimum size=3.5pt,inner sep=0pt]
+           at (large) {};
+    }
+  }
+\end{tikzpicture}
+\caption{Delivery and exposure in seven matched schedules. Each run offers
+2,048 requests. The left panel counts completed deliveries. The right panel
+counts distinct post-capture message keys reconstructed from the owner-A
+snapshot. Under one-way traffic all 31 or 63 post-capture commitments are
+exposed, although only 32 or 64 requests are delivered.}
+\label{fig:budget-delivery-exposure}
+\end{figure}
+
 \subsection{Retry readiness and transport sensitivity}
 \label{sec:retry-readiness}
 \label{subsec:experiment-completion}

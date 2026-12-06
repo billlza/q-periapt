@@ -2,7 +2,7 @@
   "schema": "qperiapt-joc-single-source/1",
   "input_entry": "supporting-evidence.tex",
   "output": "supporting-evidence-submission.tex",
-  "output_sha256": "b4e1cd76b145439c894bcbc377a1594b14814930cc3eb2a8186690b03c2d0eda",
+  "output_sha256": "8833edfffb72bed6f37b820a7b4f39da2add59125e6a2ddee12457b1ef6d87d2",
   "inputs": {
     "artifact-map.tex": {
       "sha256": "6f1b734a1185226b8284820728861694053690c35edc1ab45c6dd85e1da28033",
@@ -41,8 +41,8 @@
       "bytes": 3074
     },
     "pcs-evidence.tex": {
-      "sha256": "51e45979a7caf0931fbb95f6186c92ce9419b0fa56a13494ffc21d0458acf504",
-      "bytes": 2181
+      "sha256": "51c29c19b9cf838ce80a10a3dbb965c8d42f1cff881fb7990d6e29512b9a7879",
+      "bytes": 4755
     },
     "preamble.tex": {
       "sha256": "ba0ce28963e739108e4855e44015e1469e90993ea42c72f5c2109b5cafc42291",
@@ -65,8 +65,8 @@
       "bytes": 1247
     },
     "supporting-experiments.tex": {
-      "sha256": "224d4dc716ee735cbfb1996e7844b9122e83c890afb8657638e82d1fc95b59ac",
-      "bytes": 15108
+      "sha256": "3c6b7d8db1fd60228865ce6b2a5415350b8b1272b37627df9f918deb21c3b0eb",
+      "bytes": 16201
     },
     "symbolic-model-specification.tex": {
       "sha256": "58d4f9ab7b5ebf31809a583d51c02cd47e2007b3905b0c293458bf3d867332b8",
@@ -82,7 +82,7 @@
   "class": "sn-jnl.cls",
   "bibliography_style": "joc-basic.bst",
   "external_label_sources": {
-    "joc-submission.tex": "78a1644f180a8df466dadd69281db2f1296011264013278889343fd4dbca7865",
+    "joc-submission.tex": "c1f09d30829b02444ad0150103eefba0197e37c6e90670fe4151de94faf76e5a",
     "supporting-extensions-submission.tex": "f54ec94352db5f2e6d4d7918602c8b430114d1367e0ebbd8ce4ce4461da21697"
   }
 }

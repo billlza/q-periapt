@@ -209,6 +209,22 @@ contributed the remaining 84. In all, the comparison covers
 35 profile--schedule combinations and 420 snapshots. The 32- and
 64-byte SPQR labels specify the polynomial chunk width.
 
+The initial 32-byte driver traces include executions on macOS arm64.
+Its historical lockfile and the whole-KEM control lockfile select
+\texttt{libcrux-secrets}~0.0.5. The
+\href{https://rustsec.org/advisories/RUSTSEC-2026-0212.html}{upstream advisory}
+reports a conditional error in AArch64 selection and swap operations,
+corrected in 0.0.6. We replayed the seven original 32-byte SPQR public schedules with the
+locked dependency and with only the four upstream selector corrections
+backported to that version. On native x86-64 Linux and on emulated
+AArch64 Linux, all 28 traces matched the published SHA-256 digests
+byte for byte. Each of the four runs covered 14,336 sends and 14,131
+deliveries. This comparison concerns those public traces; the emulated
+run supplies no physical-device timing. The inputs and replay receipt
+are in \path{artifacts/spqr-selector-replay/}. The
+separate 49-case matched experiment ran on
+\href{https://github.com/billlza/q-periapt/blob/b1881d3d19ebde860df1b5f65c2dd8efedf3a899/paper/continuity/artifacts/matched-comparison/sources/runtime.json}{x86-64 Linux}.
+
 \subsection{Exposure and communication observations}
 
 

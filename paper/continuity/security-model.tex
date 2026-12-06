@@ -12,7 +12,41 @@ belongs to the new write, but the untouched reservation still belongs
 to its original draw. Describing this execution requires three identities:
 one for the draw, one for the saved version, and one for the image that
 carries it. The same distinction lets us follow a pending write before
-installation and a copy acquired before its wrapping key.
+installation and a copy acquired before its wrapping key
+(Figure~\ref{fig:record-identities}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  x=.01\linewidth,y=1cm,
+  box/.style={draw,rounded corners=1.5pt,align=center,font=\small,
+    minimum height=9mm,text width=.24\linewidth,inner sep=3pt},
+  edge/.style={-{Stealth[length=1.6mm]},semithick},
+  lab/.style={font=\footnotesize,fill=white,inner sep=1.2pt}]
+  \node[box,draw=blue!65!black,fill=blue!6] (o) at (16,0)
+    {Original draw $o$\\ tape $\rho_o$};
+  \node[box,draw=blue!65!black,fill=blue!6] (v) at (50,0)
+    {Session version $v$\\ contains $\rho_o$};
+  \node[box,draw=teal!70!black,fill=teal!8] (h) at (84,0)
+    {Sealed image $h$\\ carries $v$};
+  \draw[edge] (o)--(v);
+  \draw[edge] (v)--(h);
+  \node[box,draw=violet!65!black,fill=violet!7] (k) at (16,-1.4)
+    {Wrapping key\\ disclosed later};
+  \node[box,draw=black!75,fill=black!4] (read) at (50,-1.4)
+    {Version $v$\\ becomes readable};
+  \node[box,draw=teal!70!black,fill=teal!8] (copy) at (84,-1.4)
+    {Archived copy\\ of image $h$};
+  \draw[edge] (h)--node[lab,right]{acquire} (copy);
+  \draw[edge] (copy)--(read);
+  \draw[edge] (k)--(read);
+\end{tikzpicture}
+\caption{Acquisition and readability for an image sealed under one
+wrapping key. The copy preserves the version and its original tape.
+Disclosure of the key makes that copy readable even if the endpoint
+has since deleted its own image.}
+\label{fig:record-identities}
+\end{figure}
 
 The adversary schedules public messages, process loss, honest recovery
 and the disclosures specified below for the asynchronous machine

@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "complete_pdf_sha256": "7c49283d9c31567df390835112ec73bca444b89b86a93c2fdcd8bd0a0bb38815",
+  "reading_pdf_sha256": "7ec6f12bde4d099daf59d627ac76a4cd3a2182b1f95d1b1534b053f5a456d7b7",
+  "complete_pages": 122,
+  "main_pages": 37,
+  "text_identical_to_complete_prefix": true,
+  "scope": "Reading aid; appendix references refer to the complete manuscript.",
+  "poppler_plain_and_layout_prefix_equal": true
+}

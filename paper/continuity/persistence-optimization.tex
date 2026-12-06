@@ -6,8 +6,10 @@ installed as the active log. Thus, $\mathsf{save}(v)$ is the time when
 $v$ is first durably retained. The event $\mathsf{Saved}(v)$ records
 that time, even if the call later returns an error.
 
-In version 0.2.1, several database files on the same admitted device can
-share a full synchronization. Each waiting file first pushes its own
+In the released 0.2.1 implementation, several database files on the
+same admitted device can share a full synchronization. On macOS the
+standalone Witness can retain that device's verified volume across
+requests. Each request still opens and authenticates its original store. Each waiting file first pushes its own
 writes. The drainer then takes the waiting set and starts the full
 synchronization. Files that join later wait for another completion.
 A writer regains its database owner only after its synchronization

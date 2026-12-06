@@ -5,32 +5,30 @@
 % The alternative address is retained in author-metadata.json.
 \author*[1]{\fnm{Ziang} \sur{Li}}\email{2403871950@qq.com}
 \affil[1]{\orgdiv{Department of Engineering}, \orgname{Durham University}, \orgaddress{\city{Durham}, \country{United Kingdom}}}
-\abstract{Crash recovery can resume a key exchange with randomness saved
-before compromise. We analyse this persistence policy in Q-Periapt
-Continuity by tracking where each random input was reserved and which
-stored versions contain it. For an established session's next rekey,
-we identify source reservations through their first private KEM uses.
-We prove confidentiality and fresh-message integrity for one application
-send. The rekey tuple, traffic entry and direction are designated before
-their first protected uses; the message step is selected online before
-its first private computation at either endpoint. Both KEM reservations must occur after
-the compromise cut. Every acquired target-session version must have first
-reached durable storage by that cut; target signing secrets and designated
-epoch entropy remain undisclosed throughout the execution. The observer
-may use earlier message keys to select the target, learn its successor
-seed after derivation, and choose the cut after interaction.
+\abstract{After a crash, an endpoint can complete a new key exchange
+with randomness it saved before compromise. We study this case in
+Q-Periapt Continuity by following each original random draw through
+pending writes, installed journals and archived copies. For the next
+rekey of an established session, we prove confidentiality and
+fresh-message integrity for one application send. The rekey tuple,
+traffic entry and direction are designated before their first protected
+uses. The observer may use earlier message keys to select the message
+step before either endpoint first computes it, then learn its successor
+seed. It may choose the compromise cut after interaction. Both original
+KEM reservations must follow that cut; every acquired target-session
+version must have first reached durable storage by the cut. The target
+signing secrets and designated epoch entropy remain undisclosed.
 The reduction reproduces commitments and exact retries from public
-operation outputs without receiving the reserved tape. Its bound connects
-record simulation and source attribution to ordinary ML-KEM and
-hedged ML-DSA security, shared-oracle key derivation and authenticated
-encryption in the stated quantum random-oracle models. Explicit finite
-constants give numerical consequences for stated resource and primitive-advantage
-budgets. Separately, indexed
-Horn propagation tracks readable sources on a fixed graph when record
-acquisition and wrapping-key disclosure occur in either order. A symbolic
-secrecy theorem covers unbounded epochs under its provenance condition.
-Native executions demonstrate reservation exposure; paired retry sweeps and
-session-grouped timings measure delivered service and its cost.}
+operation outputs while the reserved tape remains hidden. Its bounds
+relate the selected send to ordinary ML-KEM and hedged ML-DSA security,
+shared-oracle key derivation and authenticated encryption in the stated
+quantum random-oracle models. We give finite constants for specified
+resource and primitive-advantage budgets. On a fixed record graph,
+indexed Horn propagation identifies readable sources as ciphertexts
+and wrapping keys are acquired. A separate symbolic theorem covers
+unbounded epochs under its provenance condition. Native executions
+trace reservation exposure and measure delivery under alternative
+retry policies.}
 \keywords{Post-compromise security, Persistent state, Randomness reservations, Ratcheting protocols, Record exposure, Provable security, Post-quantum cryptography}
 \maketitle
 

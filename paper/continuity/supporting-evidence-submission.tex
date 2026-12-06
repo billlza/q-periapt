@@ -289,6 +289,22 @@ contributed the remaining 84. In all, the comparison covers
 35 profile--schedule combinations and 420 snapshots. The 32- and
 64-byte SPQR labels specify the polynomial chunk width.
 
+The initial 32-byte driver traces include executions on macOS arm64.
+Its historical lockfile and the whole-KEM control lockfile select
+\texttt{libcrux-secrets}~0.0.5. The
+\href{https://rustsec.org/advisories/RUSTSEC-2026-0212.html}{upstream advisory}
+reports a conditional error in AArch64 selection and swap operations,
+corrected in 0.0.6. We replayed the seven original 32-byte SPQR public schedules with the
+locked dependency and with only the four upstream selector corrections
+backported to that version. On native x86-64 Linux and on emulated
+AArch64 Linux, all 28 traces matched the published SHA-256 digests
+byte for byte. Each of the four runs covered 14,336 sends and 14,131
+deliveries. This comparison concerns those public traces; the emulated
+run supplies no physical-device timing. The inputs and replay receipt
+are in \path{artifacts/spqr-selector-replay/}. The
+separate 49-case matched experiment ran on
+\href{https://github.com/billlza/q-periapt/blob/b1881d3d19ebde860df1b5f65c2dd8efedf3a899/paper/continuity/artifacts/matched-comparison/sources/runtime.json}{x86-64 Linux}.
+
 \subsection{Exposure and communication observations}
 
 
@@ -2033,9 +2049,18 @@ each contribution, its coefficient and the conservative rounding.
 \section{Shared-completion correspondence evidence}
 \label{app:pcs-evidence}
 
-The preservation result fixes implementation
-\path{649154ad6d1b3410b476794aa7720a8c36819fc9} and reference manuscript
-\path{dbb958f94605631e470816b78986a6b0f27c46cb}.
+The shared-completion implementation was first examined at
+\href{https://github.com/billlza/q-periapt/compare/649154ad6d1b3410b476794aa7720a8c36819fc9...189463d2eb15cb536f8760231a7c60b075f5da29}{\texttt{649154ad}}
+against the \href{https://github.com/billlza/q-periapt/tree/dbb958f94605631e470816b78986a6b0f27c46cb/paper/continuity}{reference manuscript}.
+The 0.2.1 distributions were qualified from
+\href{https://github.com/billlza/q-periapt/tree/189463d2eb15cb536f8760231a7c60b075f5da29}{\texttt{189463d2}};
+the release tag \texttt{77b2b6b6} adds the qualification records.
+Between those source revisions, the production change at the storage
+boundary retained the verified macOS volume across Witness requests.
+The intervening changes also updated the installed C declaration path,
+package readback, test directories and documentation. The
+\href{https://github.com/billlza/q-periapt/blob/v0.2.1/release/0.2.1/README.md}{release record}
+identifies the public tags and original sources.
 The relevant host-store files are \path{filesystem/media/drains.rs},
 \path{filesystem/media/commit.rs} and \path{filesystem/owned_commit.rs}.
 The protocol boundaries are \path{durable/write_intent.rs},
@@ -2068,6 +2093,34 @@ with 24 Queries and five Advances in its earlier branch. This source
 census records changed work. The historical latency cohorts retain
 production commit \path{358b921ab3469ce49f166633fc9a762ff6ed7e3d}; no
 new elapsed-time measurement is inferred from the census or finite model.
+
+The \href{https://github.com/billlza/q-periapt/blob/v0.2.1/release/0.2.1/evidence/ci/FORMAL_WITNESS.json}{qualified macOS run}
+completed two rekeys, a Witness restart and three application readbacks.
+Its native delivery, native rekey and CLI rekey phases took 6.137,
+10.497 and 10.922 seconds, respectively. Each value times one whole
+phase. The record supplies one observation per phase and no paired
+earlier build for estimating a speedup.
+
+The released application also avoids publishing an empty partial effect
+when a write runs out of space. This concerns what the application can
+observe after interruption. Separately, the Android SDK releases the
+input snapshot when an asynchronous worker finishes or when cancellation
+precedes dispatch. The \href{https://github.com/billlza/q-periapt/blob/v0.2.1/release/0.2.1/evidence/ci/PHYSICAL_ANDROID_SDK_CONSUMERS.json}{device record}
+covers both SDK consumer profiles on a Samsung SM-S948U1 (API~37,
+4\,KiB pages). The CLI also corrected lockfile parsing and the publication
+of reports after incomplete writes.
+
+We ran the published x86-64 Linux maintenance executables on four
+serializations of the same \texttt{Cargo.lock}. Cargo~1.98.1 accepted
+each with its lock unchanged. Both CLIs returned success in all four
+runs. Version 0.2.0 emitted the correct package name and version in two
+cases. Removing spaces around the assignment operator lost the package;
+single-quoted TOML strings left quotation marks in the reported fields.
+Version 0.2.1 returned the expected name and version in all four cases.
+The fixture, executable hashes and outputs are in
+\path{artifacts/maintenance-021/}. This check concerns dependency
+reporting. The persistence proof uses the journal, owner and Witness
+interfaces.
 % END SECTION SOURCE: pcs-evidence.tex
 
 \bibliography{references}

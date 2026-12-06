@@ -63,32 +63,30 @@
 % The alternative address is retained in author-metadata.json.
 \author*[1]{\fnm{Ziang} \sur{Li}}\email{2403871950@qq.com}
 \affil[1]{\orgdiv{Department of Engineering}, \orgname{Durham University}, \orgaddress{\city{Durham}, \country{United Kingdom}}}
-\abstract{Crash recovery can resume a key exchange with randomness saved
-before compromise. We analyse this persistence policy in Q-Periapt
-Continuity by tracking where each random input was reserved and which
-stored versions contain it. For an established session's next rekey,
-we identify source reservations through their first private KEM uses.
-We prove confidentiality and fresh-message integrity for one application
-send. The rekey tuple, traffic entry and direction are designated before
-their first protected uses; the message step is selected online before
-its first private computation at either endpoint. Both KEM reservations must occur after
-the compromise cut. Every acquired target-session version must have first
-reached durable storage by that cut; target signing secrets and designated
-epoch entropy remain undisclosed throughout the execution. The observer
-may use earlier message keys to select the target, learn its successor
-seed after derivation, and choose the cut after interaction.
+\abstract{After a crash, an endpoint can complete a new key exchange
+with randomness it saved before compromise. We study this case in
+Q-Periapt Continuity by following each original random draw through
+pending writes, installed journals and archived copies. For the next
+rekey of an established session, we prove confidentiality and
+fresh-message integrity for one application send. The rekey tuple,
+traffic entry and direction are designated before their first protected
+uses. The observer may use earlier message keys to select the message
+step before either endpoint first computes it, then learn its successor
+seed. It may choose the compromise cut after interaction. Both original
+KEM reservations must follow that cut; every acquired target-session
+version must have first reached durable storage by the cut. The target
+signing secrets and designated epoch entropy remain undisclosed.
 The reduction reproduces commitments and exact retries from public
-operation outputs without receiving the reserved tape. Its bound connects
-record simulation and source attribution to ordinary ML-KEM and
-hedged ML-DSA security, shared-oracle key derivation and authenticated
-encryption in the stated quantum random-oracle models. Explicit finite
-constants give numerical consequences for stated resource and primitive-advantage
-budgets. Separately, indexed
-Horn propagation tracks readable sources on a fixed graph when record
-acquisition and wrapping-key disclosure occur in either order. A symbolic
-secrecy theorem covers unbounded epochs under its provenance condition.
-Native executions demonstrate reservation exposure; paired retry sweeps and
-session-grouped timings measure delivered service and its cost.}
+operation outputs while the reserved tape remains hidden. Its bounds
+relate the selected send to ordinary ML-KEM and hedged ML-DSA security,
+shared-oracle key derivation and authenticated encryption in the stated
+quantum random-oracle models. We give finite constants for specified
+resource and primitive-advantage budgets. On a fixed record graph,
+indexed Horn propagation identifies readable sources as ciphertexts
+and wrapping keys are acquired. A separate symbolic theorem covers
+unbounded epochs under its provenance condition. Native executions
+trace reservation exposure and measure delivery under alternative
+retry policies.}
 \keywords{Post-compromise security, Persistent state, Randomness reservations, Ratcheting protocols, Record exposure, Provable security, Post-quantum cryptography}
 \maketitle
 
@@ -97,13 +95,14 @@ session-grouped timings measure delivered service and its cost.}
 \label{sec:introduction}
 
 In our restart experiment, both peers accepted a rekey and delivered new
-messages, and the adversary could decrypt them. Before the crash, one
-endpoint had saved its key-generation tape but had not yet generated the
-key pair. The adversary acquired that record, its wrapping key and the
-predecessor root. After restart, the endpoint used the saved tape to generate the key pair.
-When the public response arrived, the adversary could derive the traffic
-keys. Both peers had accepted a rekey whose key-generation tape the
-adversary had copied before the crash.
+messages. An observer who had copied an earlier record could still read
+them. Before the crash, one endpoint had saved the random tape for its
+next key pair. The observer obtained that record, its wrapping key and
+the predecessor root. On restart, the endpoint used the saved tape to
+generate the pair. The public response then supplied the last input the
+observer needed to derive the traffic keys. The relevant secret had
+already been drawn when the peers began what appeared to be a fresh
+exchange.
 
 Post-compromise security asks which secret contributions protect a later
 message~\cite{signal2020,tripleratchet2025}. SCKA includes retained
@@ -290,6 +289,11 @@ generation likewise concerns the lifetime of sensitive material~\cite[Section~8.
 that lifetime. GoJournal's verified crash specifications address which
 storage operation survives a crash~\cite{gojournal2021}. Here that
 surviving operation also determines which random draw an exact retry uses.
+Abdikenov et al. distribute messaging state or its wrapping key among
+relays and compare recovery, exposure and rollback across storage
+representations~\cite{abdikenov2026custody}. Their unit of recovery is
+a stored generation. We follow a reserved draw across the generations
+that carry it and identify the application send it can affect.
 
 Lehmann and Tackmann's updatable-encryption model distinguishes acquired
 keys and update tokens from the keys and ciphertext epochs derivable
@@ -550,8 +554,10 @@ installed as the active log. Thus, $\mathsf{save}(v)$ is the time when
 $v$ is first durably retained. The event $\mathsf{Saved}(v)$ records
 that time, even if the call later returns an error.
 
-In version 0.2.1, several database files on the same admitted device can
-share a full synchronization. Each waiting file first pushes its own
+In the released 0.2.1 implementation, several database files on the
+same admitted device can share a full synchronization. On macOS the
+standalone Witness can retain that device's verified volume across
+requests. Each request still opens and authenticates its original store. Each waiting file first pushes its own
 writes. The drainer then takes the waiting set and starts the full
 synchronization. Files that join later wait for another completion.
 A writer regains its database owner only after its synchronization
@@ -614,7 +620,41 @@ belongs to the new write, but the untouched reservation still belongs
 to its original draw. Describing this execution requires three identities:
 one for the draw, one for the saved version, and one for the image that
 carries it. The same distinction lets us follow a pending write before
-installation and a copy acquired before its wrapping key.
+installation and a copy acquired before its wrapping key
+(Figure~\ref{fig:record-identities}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  x=.01\linewidth,y=1cm,
+  box/.style={draw,rounded corners=1.5pt,align=center,font=\small,
+    minimum height=9mm,text width=.24\linewidth,inner sep=3pt},
+  edge/.style={-{Stealth[length=1.6mm]},semithick},
+  lab/.style={font=\footnotesize,fill=white,inner sep=1.2pt}]
+  \node[box,draw=blue!65!black,fill=blue!6] (o) at (16,0)
+    {Original draw $o$\\ tape $\rho_o$};
+  \node[box,draw=blue!65!black,fill=blue!6] (v) at (50,0)
+    {Session version $v$\\ contains $\rho_o$};
+  \node[box,draw=teal!70!black,fill=teal!8] (h) at (84,0)
+    {Sealed image $h$\\ carries $v$};
+  \draw[edge] (o)--(v);
+  \draw[edge] (v)--(h);
+  \node[box,draw=violet!65!black,fill=violet!7] (k) at (16,-1.4)
+    {Wrapping key\\ disclosed later};
+  \node[box,draw=black!75,fill=black!4] (read) at (50,-1.4)
+    {Version $v$\\ becomes readable};
+  \node[box,draw=teal!70!black,fill=teal!8] (copy) at (84,-1.4)
+    {Archived copy\\ of image $h$};
+  \draw[edge] (h)--node[lab,right]{acquire} (copy);
+  \draw[edge] (copy)--(read);
+  \draw[edge] (k)--(read);
+\end{tikzpicture}
+\caption{Acquisition and readability for an image sealed under one
+wrapping key. The copy preserves the version and its original tape.
+Disclosure of the key makes that copy readable even if the endpoint
+has since deleted its own image.}
+\label{fig:record-identities}
+\end{figure}
 
 The adversary schedules public messages, process loss, honest recovery
 and the disclosures specified below for the asynchronous machine
@@ -1840,6 +1880,61 @@ budgets 32 and 64 deliver that many applications and leave 2,016 and
 1,984 requests queued. Recording this backlog keeps the exposure count
 attached to the service delivered.
 
+At the same cut, halving the budget reduces the number of reconstructed
+keys by 50.0--50.8\% across the seven schedules
+(Figure~\ref{fig:budget-delivery-exposure}). The cost in delivered
+requests depends on the schedule. It ranges from 2.3\% under loss to
+28.2\% under asymmetric traffic among the six two-way or resumed
+schedules, and reaches 50\% under one-way traffic.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x={0.081\linewidth},y=4.2mm,
+    every node/.style={font=\scriptsize,inner sep=1pt}]
+  \definecolor{budgetTeal}{RGB}{0,109,119}
+  \definecolor{budgetOchre}{RGB}{158,75,0}
+  \node[anchor=west,font=\scriptsize\bfseries] at (0,8.7) {Send budget};
+  \fill[budgetTeal] (2.8,8.7) circle[radius=1.75pt];
+  \node[anchor=west] at (3.03,8.7) {32};
+  \node[draw=budgetOchre,thick,fill=white,minimum size=3.5pt,inner sep=0pt]
+       at (4.22,8.7) {};
+  \node[anchor=west] at (4.45,8.7) {64};
+  \node[anchor=west,font=\scriptsize\bfseries] at (0,7.5) {Schedule};
+  \node[font=\scriptsize\bfseries] at (4.78,7.5) {Messages delivered};
+  \node[font=\scriptsize\bfseries] at (10.02,7.5) {Keys reconstructed};
+  \foreach \x/\tick in {2.9/0,4.8/400,6.7/800,8.1/0,10.0/64,11.9/128}{
+    \draw[black!17] (\x,0.45) -- (\x,6.7);
+    \node[anchor=north] at (\x,0.35) {\tick};
+  }
+  \foreach \labeltext/\row/\dsmall/\dlarge/\ksmall/\klarge in {
+    Alternating/6.5/688/718/63/127,
+    Lossy/5.5/665/681/63/127,
+    Reordered/4.5/671/700/63/127,
+    Duplicates/3.5/688/718/63/127,
+    Asymmetric/2.5/517/720/35/71,
+    Offline then exchange/1.5/613/653/32/64,
+    One way/0.5/32/64/31/63
+  }{
+    \node[anchor=west] at (0,\row) {\labeltext};
+    \foreach \offset/\scale/\smallvalue/\largevalue in
+        {2.9/800/\dsmall/\dlarge,8.1/128/\ksmall/\klarge}{
+      \coordinate (small) at ({\offset+3.8*\smallvalue/\scale},{\row+0.12});
+      \coordinate (large) at ({\offset+3.8*\largevalue/\scale},{\row-0.12});
+      \draw[black!45,line width=.5pt] (small) -- (large);
+      \fill[budgetTeal] (small) circle[radius=1.75pt];
+      \node[draw=budgetOchre,thick,fill=white,minimum size=3.5pt,inner sep=0pt]
+           at (large) {};
+    }
+  }
+\end{tikzpicture}
+\caption{Delivery and exposure in seven matched schedules. Each run offers
+2,048 requests. The left panel counts completed deliveries. The right panel
+counts distinct post-capture message keys reconstructed from the owner-A
+snapshot. Under one-way traffic all 31 or 63 post-capture commitments are
+exposed, although only 32 or 64 requests are delivered.}
+\label{fig:budget-delivery-exposure}
+\end{figure}
+
 \subsection{Retry readiness and transport sensitivity}
 \label{sec:retry-readiness}
 \label{subsec:experiment-completion}
@@ -2004,14 +2099,18 @@ implemented the system, conducted the experiments, analysed the results,
 and wrote and revised the manuscript.
 
 \subsection*{Data and code availability}
-The \href{https://github.com/billlza/q-periapt/tree/947297e59be9d7fc8febb5d81a4e2b945e328208/paper/continuity}{fixed evidence distribution}
-contains the proof notes, source maps, finite checks and execution
-packages used in this manuscript, including the latency and bootstrap
-supplements. The source and evidence map in \emph{Supporting evidence}
-gives its complete commit identity and reproduction entry point. For each experiment, the archive identifies
-the source revision and includes the execution receipt. The accompanying manuscript source
-archive binds its files through \path{SHA256SUMS.json}; the manuscript CI
-artifact records the checked revision in \path{source-commit.txt}.
+The \href{https://github.com/billlza/q-periapt/blob/paper/joc-persistent-recovery/paper/continuity/supporting-evidence.pdf}{evidence supplement}
+contains the experimental methods, tables and reproduction map. The
+\href{https://github.com/billlza/q-periapt/blob/paper/joc-persistent-recovery/paper/continuity/supporting-extensions.pdf}{extensions supplement}
+gives the additional interfaces and their proofs. The
+\href{https://github.com/billlza/q-periapt/tree/947297e59be9d7fc8febb5d81a4e2b945e328208/paper/continuity}{original evidence archive}
+retains the source revision and execution receipt for each historical
+experiment. The released storage implementation and its
+\href{https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1}{qualification records}
+are identified separately. The
+\href{https://github.com/billlza/q-periapt/blob/paper/joc-persistent-recovery/paper/continuity/main-reading.pdf}{short reading copy}
+contains the main text and bibliography; the present manuscript also
+includes the proofs.
 
 \subsection*{AI-assisted preparation}
 OpenAI ChatGPT was used for language editing, exploratory proof development,
@@ -7317,8 +7416,8 @@ are available.
 % END SECTION SOURCE: acquisition-nonadditivity.tex
 % END SECTION SOURCE: exposure-details.tex
 % BEGIN SECTION SOURCE: pcs-preservation-021.tex
-% Integration draft: retain the original main theorem and its proof.
-% Implementation: 649154ad6d1b3410b476794aa7720a8c36819fc9.
+% Qualified release source: 189463d2eb15cb536f8760231a7c60b075f5da29.
+% Shared-completion implementation: 649154ad6d1b3410b476794aa7720a8c36819fc9.
 % Reference manuscript: dbb958f94605631e470816b78986a6b0f27c46cb.
 \section{PCS preservation under shared media completion}
 \label{app:pcs-preservation-021}
@@ -7329,26 +7428,27 @@ $v$ is first durably retained. The event $\mathsf{Saved}(v)$ records
 that time, even if the call later returns an error. A shared device
 completion may cause this event before the target's own write returns.
 
-We consider the shared media completion and owned database writes in
-Q-Periapt~0.2.1.\footnote{Implementation commit
-\path{649154ad6d1b3410b476794aa7720a8c36819fc9}; reference manuscript
-commit \path{dbb958f94605631e470816b78986a6b0f27c46cb}.}
-Let $N_{021}$ denote this implementation. Let $M_{021}$ use the protocol
+Let $N_{021}$ denote the
+\href{https://github.com/billlza/q-periapt/commit/189463d2eb15cb536f8760231a7c60b075f5da29}{qualified source}
+of Q-Periapt~0.2.1. The standalone macOS Witness in this release retains
+the verified volume across requests. Let $M_{021}$ use the protocol
 states of Appendix~\ref{app:native-protocol} and the record acquisitions,
 online choices and terminal tests of Section~\ref{app:native-experiment}.
 It follows the release checks of~0.2.1.
 The changed Query schedule is part of $M_{021}$. Every actual Witness
-Query, Advance, reply and public error remains visible.
+Query, Advance, reply and public error remains visible. Before serving
+requests, a start attempt either enters the running state or reports its
+admission error and leaves the service stopped.
 
 \paragraph{Storage contract.}
 An ordering barrier places previously pushed data before subsequent
 writes. A successful full completion makes the earlier pushes on the
-same device durable. These are the adopted XNU contracts for
-\texttt{F\_BARRIERFSYNC} and \texttt{F\_FULLFSYNC}.\footnote{Apple XNU,
-\path{bsd/man/man2/fcntl.2}, commit
-\path{f6217f891ac0bb64f3d375211650a4c1ff8ca1ea}.}
+same device durable. These are the adopted
+\href{https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/man/man2/fcntl.2}{XNU contracts}
+for \texttt{F\_BARRIERFSYNC} and \texttt{F\_FULLFSYNC}.
 The verified mount and physical flush domain remain stable throughout
-the lifetime of the bound \texttt{FileSync} object. The optimized path
+the lifetime of each retained volume handle, including intervals between
+requests to a running standalone Witness. The optimized path
 is admitted for the verified local APFS and single internal Apple SSD
 configuration. Other configurations retain ordinary full synchronization.
 Redb satisfies its atomic recovery contract under the retained
@@ -7448,6 +7548,20 @@ separately. Preserve reservation, version, sealing and actual-key
 identities, together with the acquisition archive and computation
 and encryption ledgers. Cache and completion state are additional
 implementation state.
+
+At service startup the macOS Witness opens its existing private file and
+asks the media layer to retain the verified volume. A reported error
+ends startup before the server accepts a request. We match this public
+outcome with a failed start and no protocol output. An ineligible
+volume uses per-file completion. An eligible one keeps the mount handle,
+its eligibility decision and its drain group until the service exits.
+Each later request reopens and authenticates its own Witness store.
+Under the stated stability assumption the cached decision still names
+the physical flush domain of the open file. A shared success therefore
+covers the same set of earlier pushes as in
+Lemma~\ref{lem:owned-release-021}. A service restart repeats admission.
+Retaining the handle adds no reservation or private protocol computation;
+any additional sharing it permits is matched at the actual first save.
 
 Every actual draw and fresh seal enters the ledger when it occurs.
 When physical writeback first retains a complete acquirable version

@@ -56,6 +56,7 @@ check: all
 	$(PYTHON) "$(CURDIR)/artifacts/bootstrap/reply/check_source_adapter.py" --source-root "$(CURDIR)/artifacts/bootstrap/reply/source" --output "$(CURDIR)/$(BUILD)/bootstrap-reply.json"
 	$(PYTHON) "$(CURDIR)/artifacts/bootstrap/initial/check_initial_source.py" --source-root "$(CURDIR)/artifacts/bootstrap/initial/source" --output "$(CURDIR)/$(BUILD)/bootstrap-initial.json"
 	$(PYTHON) "$(CURDIR)/artifacts/matched-comparison/analyze_matched.py" --check
+	$(PYTHON) "$(CURDIR)/artifacts/matched-comparison/budget_figure.py" --check "$(CURDIR)/evaluation.tex"
 	$(PYTHON) "$(CURDIR)/artifacts/matched-comparison/check_input_controls.py"
 	$(PYTHON) "$(CURDIR)/artifacts/matched-comparison/test_audit_input_boundaries.py"
 	$(PYTHON) "$(CURDIR)/artifacts/retry-readiness/analyze_retry.py" --check

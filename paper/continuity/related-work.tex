@@ -47,6 +47,11 @@ generation likewise concerns the lifetime of sensitive material~\cite[Section~8.
 that lifetime. GoJournal's verified crash specifications address which
 storage operation survives a crash~\cite{gojournal2021}. Here that
 surviving operation also determines which random draw an exact retry uses.
+Abdikenov et al. distribute messaging state or its wrapping key among
+relays and compare recovery, exposure and rollback across storage
+representations~\cite{abdikenov2026custody}. Their unit of recovery is
+a stored generation. We follow a reserved draw across the generations
+that carry it and identify the application send it can affect.
 
 Lehmann and Tackmann's updatable-encryption model distinguishes acquired
 keys and update tokens from the keys and ciphertext epochs derivable

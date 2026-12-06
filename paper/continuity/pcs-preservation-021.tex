@@ -1,5 +1,5 @@
-% Integration draft: retain the original main theorem and its proof.
-% Implementation: 649154ad6d1b3410b476794aa7720a8c36819fc9.
+% Qualified release source: 189463d2eb15cb536f8760231a7c60b075f5da29.
+% Shared-completion implementation: 649154ad6d1b3410b476794aa7720a8c36819fc9.
 % Reference manuscript: dbb958f94605631e470816b78986a6b0f27c46cb.
 \section{PCS preservation under shared media completion}
 \label{app:pcs-preservation-021}
@@ -10,26 +10,27 @@ $v$ is first durably retained. The event $\mathsf{Saved}(v)$ records
 that time, even if the call later returns an error. A shared device
 completion may cause this event before the target's own write returns.
 
-We consider the shared media completion and owned database writes in
-Q-Periapt~0.2.1.\footnote{Implementation commit
-\path{649154ad6d1b3410b476794aa7720a8c36819fc9}; reference manuscript
-commit \path{dbb958f94605631e470816b78986a6b0f27c46cb}.}
-Let $N_{021}$ denote this implementation. Let $M_{021}$ use the protocol
+Let $N_{021}$ denote the
+\href{https://github.com/billlza/q-periapt/commit/189463d2eb15cb536f8760231a7c60b075f5da29}{qualified source}
+of Q-Periapt~0.2.1. The standalone macOS Witness in this release retains
+the verified volume across requests. Let $M_{021}$ use the protocol
 states of Appendix~\ref{app:native-protocol} and the record acquisitions,
 online choices and terminal tests of Section~\ref{app:native-experiment}.
 It follows the release checks of~0.2.1.
 The changed Query schedule is part of $M_{021}$. Every actual Witness
-Query, Advance, reply and public error remains visible.
+Query, Advance, reply and public error remains visible. Before serving
+requests, a start attempt either enters the running state or reports its
+admission error and leaves the service stopped.
 
 \paragraph{Storage contract.}
 An ordering barrier places previously pushed data before subsequent
 writes. A successful full completion makes the earlier pushes on the
-same device durable. These are the adopted XNU contracts for
-\texttt{F\_BARRIERFSYNC} and \texttt{F\_FULLFSYNC}.\footnote{Apple XNU,
-\path{bsd/man/man2/fcntl.2}, commit
-\path{f6217f891ac0bb64f3d375211650a4c1ff8ca1ea}.}
+same device durable. These are the adopted
+\href{https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/man/man2/fcntl.2}{XNU contracts}
+for \texttt{F\_BARRIERFSYNC} and \texttt{F\_FULLFSYNC}.
 The verified mount and physical flush domain remain stable throughout
-the lifetime of the bound \texttt{FileSync} object. The optimized path
+the lifetime of each retained volume handle, including intervals between
+requests to a running standalone Witness. The optimized path
 is admitted for the verified local APFS and single internal Apple SSD
 configuration. Other configurations retain ordinary full synchronization.
 Redb satisfies its atomic recovery contract under the retained
@@ -129,6 +130,20 @@ separately. Preserve reservation, version, sealing and actual-key
 identities, together with the acquisition archive and computation
 and encryption ledgers. Cache and completion state are additional
 implementation state.
+
+At service startup the macOS Witness opens its existing private file and
+asks the media layer to retain the verified volume. A reported error
+ends startup before the server accepts a request. We match this public
+outcome with a failed start and no protocol output. An ineligible
+volume uses per-file completion. An eligible one keeps the mount handle,
+its eligibility decision and its drain group until the service exits.
+Each later request reopens and authenticates its own Witness store.
+Under the stated stability assumption the cached decision still names
+the physical flush domain of the open file. A shared success therefore
+covers the same set of earlier pushes as in
+Lemma~\ref{lem:owned-release-021}. A service restart repeats admission.
+Retaining the handle adds no reservation or private protocol computation;
+any additional sharing it permits is matched at the actual first save.
 
 Every actual draw and fresh seal enters the ledger when it occurs.
 When physical writeback first retains a complete acquirable version

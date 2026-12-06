@@ -2,13 +2,14 @@
 \label{sec:introduction}
 
 In our restart experiment, both peers accepted a rekey and delivered new
-messages, and the adversary could decrypt them. Before the crash, one
-endpoint had saved its key-generation tape but had not yet generated the
-key pair. The adversary acquired that record, its wrapping key and the
-predecessor root. After restart, the endpoint used the saved tape to generate the key pair.
-When the public response arrived, the adversary could derive the traffic
-keys. Both peers had accepted a rekey whose key-generation tape the
-adversary had copied before the crash.
+messages. An observer who had copied an earlier record could still read
+them. Before the crash, one endpoint had saved the random tape for its
+next key pair. The observer obtained that record, its wrapping key and
+the predecessor root. On restart, the endpoint used the saved tape to
+generate the pair. The public response then supplied the last input the
+observer needed to derive the traffic keys. The relevant secret had
+already been drawn when the peers began what appeared to be a fresh
+exchange.
 
 Post-compromise security asks which secret contributions protect a later
 message~\cite{signal2020,tripleratchet2025}. SCKA includes retained
