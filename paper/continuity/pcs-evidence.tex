@@ -59,8 +59,23 @@ observe after interruption. Separately, the Android SDK releases the
 input snapshot when an asynchronous worker finishes or when cancellation
 precedes dispatch. The \href{https://github.com/billlza/q-periapt/blob/v0.2.1/release/0.2.1/evidence/ci/PHYSICAL_ANDROID_SDK_CONSUMERS.json}{device record}
 covers both SDK consumer profiles on a Samsung SM-S948U1 (API~37,
-4\,KiB pages). The CLI also corrected lockfile parsing and the publication
-of reports after incomplete writes.
+4\,KiB pages). We also tested the original signed APKs from the
+\href{https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.1}{published SDK export}
+on two Samsung Remote Test Lab devices. Both were Galaxy A56 5G
+(SM-A566B, Android~16, API~36, arm64-v8a) and reported 16,384-byte
+kernel pages through \texttt{sysconf}. A separate launcher hashed each
+installed APK and supplied a fresh UUIDv4 run identifier. The
+\href{https://github.com/billlza/q-periapt/blob/e438fd5258a098174edf6502a1bb7cbcf31b959a/paper/continuity/artifacts/android-16k-device/full.samsung.tsv}{full consumer}
+passed all three SDK tests on one device. The
+\href{https://github.com/billlza/q-periapt/blob/e438fd5258a098174edf6502a1bb7cbcf31b959a/paper/continuity/artifacts/android-16k-device/minimal.samsung.tsv}{minimal consumer}
+passed its runtime-version test on the other. In each case the installed digest
+matched the release APK, and that APK emitted the pass marker with the
+same identifier. The two device logs, package provenance and verification
+script are in \path{artifacts/android-16k-device/}. These runs exercise
+the Android SDK consumer interfaces.
+
+The CLI also corrected lockfile parsing and the publication of reports
+after incomplete writes.
 
 We ran the published x86-64 Linux maintenance executables on four
 serializations of the same \texttt{Cargo.lock}. Cargo~1.98.1 accepted

@@ -46,6 +46,7 @@ supporting-evidence.pdf: supporting-evidence-submission.tex supporting-extension
 
 check: all
 	mkdir -p "$(BUILD)"
+	$(PYTHON) "$(CURDIR)/artifacts/android-16k-device/verify.py"
 	$(PYTHON) "$(CURDIR)/test_build_diagnostics.py"
 	$(PYTHON) "$(CURDIR)/artifacts/chain-prefix/check_prefix.py"
 	$(PYTHON) "$(CURDIR)/artifacts/native-online-chain/check_native_chain.py"

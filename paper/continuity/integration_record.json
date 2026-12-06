@@ -12,13 +12,13 @@
   "documents": {
     "continuity.pdf": {
       "pages": 122,
-      "sha256": "465245a30922943d7eb0061dc3d91bf05e8d969072d5ac7de3969e665fd01292",
+      "sha256": "ffaff1f5dccbfdecabe573b521f48819b5679af4cc2a2e1049ec3b8bf57f4194",
       "bytes": 1217548
     },
     "main-reading.pdf": {
       "pages": 37,
-      "sha256": "b9bf4420573ad447a4b99bfee0e45834d6601ee3feaad29289629f426ca554d3",
-      "bytes": 881245
+      "sha256": "40478a8feaf23d9bcd26ffd873f3e316b5db663a932f866958591e6769c7bc0f",
+      "bytes": 881246
     },
     "supporting-extensions.pdf": {
       "pages": 23,
@@ -27,8 +27,8 @@
     },
     "supporting-evidence.pdf": {
       "pages": 34,
-      "sha256": "caba39fa401c47e32a612f6af25ef995e1f39f58cb46cc85d5ef5146c64f414a",
-      "bytes": 623159
+      "sha256": "3a42b7596df790d08432be736f1d2aaf40efa4f029955eeb350b8c52eb0b6026",
+      "bytes": 623892
     }
   },
   "main_theorem": [
@@ -42,7 +42,7 @@
   "main_reading_pages": 37,
   "pdf_path": "continuity.pdf",
   "pdf_pages": 122,
-  "pdf_sha256": "465245a30922943d7eb0061dc3d91bf05e8d969072d5ac7de3969e665fd01292",
+  "pdf_sha256": "ffaff1f5dccbfdecabe573b521f48819b5679af4cc2a2e1049ec3b8bf57f4194",
   "main_reading_copy": "main-reading.pdf",
   "charts": {
     "record_acquisition": [
@@ -75,11 +75,11 @@
     "pull_request": "https://github.com/billlza/q-periapt/pull/200",
     "results": "https://github.com/billlza/q-periapt/pull/200/checks"
   },
-  "companion_snapshot_commit": "d38338cf6e55d947c70fa4a7168942352c6635a4",
+  "companion_snapshot_commit": "f31fc2a4d984f131534310b26ce81ba5c1079ceb",
   "standalone_export": {
     "record": "artifacts/editorial-review/preprint-20261206/source-export-check.json",
     "archive": "artifacts/editorial-review/preprint-20261206/joc-source.zip",
-    "archive_sha256": "a4c976a0fb5b96bef74a835766e71622494ac97dce1f5655cc2e28bc1561cead",
+    "archive_sha256": "65759390ee445dbed9588831d9a8b1cc702aeba8555c647e9b399864ed209272",
     "plain_text_identical": true,
     "layout_text_identical": true
   },
@@ -104,5 +104,16 @@
     "source_directory": "research/mlkem-forward-ntt",
     "timings": "evidence/xeon-8573c.json",
     "conformance": "evidence/ubsan.json"
+  },
+  "physical_android_sdk": {
+    "directory": "artifacts/android-16k-device",
+    "receipt": "receipt.json",
+    "model": "SM-A566B",
+    "kernel_page_size_bytes": 16384,
+    "devices": 2,
+    "api": 36,
+    "abi": "arm64-v8a",
+    "full_tests_passed": 3,
+    "minimal_tests_passed": 1
   }
 }

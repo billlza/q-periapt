@@ -12,7 +12,7 @@
     "confirmation-traffic.tex": "79dfde262cb7b575b0679432c0f5729cf15a7b5aac25b03a36910857d7533462",
     "construction.tex": "de58cf130d50b7393f7ff958217e17ad99f46a4f4edf270543b650d552ab18d2",
     "contextbound-connection.tex": "590817fabfb30027c7caf730dbcb15be25ba9bbd723dce2ee65fb75db905505c",
-    "declarations.tex": "8f6a82c2bff7d38fbb3420baa8fa5d50d77922754a6708ccc5aee1ca8c7de08b",
+    "declarations.tex": "9974cebab5995296b6c9f7240bd8326266b5a18cde7c8809f820732f249d5797",
     "discussion.tex": "e0d7fe75aaba3c240b07f0083b033272cf9c8c9882c90e7359af59f9c8003f1e",
     "established-results.tex": "990f4adcfa9f735ce7b5025ff1caff606be09f0be6ba50667298f670006859f3",
     "evaluation.tex": "60f97503014239350e56b6abcdf8b8784e156522305cf06c067ecdd337e621b7",
@@ -21,7 +21,7 @@
     "guarded-provenance.tex": "b45b0a81033e2b08962da142a638c734eb0a01cc5da4a7fea8c279acec073c3f",
     "introduction.tex": "e3093a9b913e707f9e6ed2e8e097afa109eb44319d3737600f67b64ef967760b",
     "joc-basic.bst": "1a3719a587bd27ac2321339315e2a67dcacca1c28fda6f5d5d8f70119bc558a1",
-    "joc-submission.tex": "82cb2605b84bef8eb04ae9630759ecbb7cc91bb5a8ae4ebb0706db9ab3842cac",
+    "joc-submission.tex": "75beb55b51227473938986da6e75b05cdbc2061cafa64756351193a1d3e0bac7",
     "joint-continuation.tex": "f1e354e6df0e7e18290588f70286c0869f42cb8cf79d136409db2bba4c6070c6",
     "joint-primitive-bounds.tex": "b1b3f3bdc43f219341c729c36e64921351730149410fde144ca585d901b7d605",
     "kem-ordinary-bridge.tex": "2d9bfd0696f11b51fa32a129d06d9f135431eead35aecc446e30a470625947c5",
@@ -50,7 +50,7 @@
     "source-attribution.tex": "ffd7a279d884b7e1c73a016e387ac93ab8aedb457846075980bf3b31e8ac44dd"
   },
   "status": "passed",
-  "pdf_sha256": "465245a30922943d7eb0061dc3d91bf05e8d969072d5ac7de3969e665fd01292",
+  "pdf_sha256": "ffaff1f5dccbfdecabe573b521f48819b5679af4cc2a2e1049ec3b8bf57f4194",
   "pages": 122,
   "abstract_words": 225,
   "keywords": 7,
@@ -99,7 +99,7 @@
     "\u23ad": 7,
     "\u2aaf": 2
   },
-  "generated_source_sha256": "82cb2605b84bef8eb04ae9630759ecbb7cc91bb5a8ae4ebb0706db9ab3842cac",
+  "generated_source_sha256": "75beb55b51227473938986da6e75b05cdbc2061cafa64756351193a1d3e0bac7",
   "underfull_notices": 0,
   "failures": [],
   "scope": "Build, source identity and document metadata; not a mathematical or experimental security proof."
