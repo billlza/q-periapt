@@ -141,6 +141,31 @@ impl OwnedDatabase {
     where
         E: From<OwnedWriteError>,
     {
+        self.write_inner(false, prepare)
+    }
+
+    /// Install an already reserved state after its authority checks. On eligible
+    /// storage two different installation files may complete together.
+    pub fn write_install<E>(
+        self,
+        prepare: impl FnOnce(&WriteTransaction) -> Result<bool, E>,
+    ) -> Result<Self, E>
+    where
+        E: From<OwnedWriteError>,
+    {
+        self.write_inner(true, prepare)
+    }
+
+    fn write_inner<E>(
+        self,
+        install: bool,
+        prepare: impl FnOnce(&WriteTransaction) -> Result<bool, E>,
+    ) -> Result<Self, E>
+    where
+        E: From<OwnedWriteError>,
+    {
+        #[cfg(not(target_os = "macos"))]
+        let _ = install;
         let mut tx = self.db.begin_write().map_err(OwnedWriteError::Begin)?;
         tx.set_durability(Durability::Immediate)
             .map_err(OwnedWriteError::Configure)?;
@@ -152,7 +177,9 @@ impl OwnedDatabase {
         }
         #[cfg(target_os = "macos")]
         if let Some(binding) = &self.binding {
-            binding.commit(tx).map_err(OwnedWriteError::Commit)?;
+            binding
+                .commit(tx, install)
+                .map_err(OwnedWriteError::Commit)?;
             return Ok(self);
         }
         tx.commit().map_err(OwnedWriteError::Commit)?;

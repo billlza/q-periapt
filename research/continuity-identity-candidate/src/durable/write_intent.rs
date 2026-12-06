@@ -725,7 +725,7 @@ pub(super) async fn commit(
     }
     advance_pending(&mut active, &pending).await?;
     let client = active.anchor.as_ref().map(|a| &a.client);
-    active.db = active.db.write(|tx| {
+    active.db = active.db.write_install(|tx| {
         let changed = stage_apply(tx, &active.key, &pending, client)?;
         #[cfg(all(test, unix))]
         if changed && client.is_some_and(crate::AnchorClient::is_transferred) {

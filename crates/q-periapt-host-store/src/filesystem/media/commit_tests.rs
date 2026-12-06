@@ -58,7 +58,10 @@ impl From<PrivateDatabaseError> for CaseError {
     }
 }
 fn write(owner: OwnedDatabase, mark: u8) -> Result<OwnedDatabase, CaseError> {
-    owner.write(|tx| {
+    write_as(owner, mark, false)
+}
+fn write_as(owner: OwnedDatabase, mark: u8, install: bool) -> Result<OwnedDatabase, CaseError> {
+    let prepare = |tx: &redb::WriteTransaction| {
         let mut table = tx.open_table(TABLE).expect("open table");
         for i in 0..2 {
             table
@@ -66,7 +69,12 @@ fn write(owner: OwnedDatabase, mark: u8) -> Result<OwnedDatabase, CaseError> {
                 .expect("write both pages");
         }
         Ok::<_, CaseError>(true)
-    })
+    };
+    if install {
+        owner.write_install(prepare)
+    } else {
+        owner.write(prepare)
+    }
 }
 fn values(owner: &OwnedDatabase) -> (Vec<u8>, Vec<u8>) {
     let tx = owner.begin_read().expect("read");
@@ -87,7 +95,11 @@ fn owned_commit_child() -> Result<(), String> {
         "physical process-cut proof requires the verified device"
     );
     ARMED.set(true);
-    let outcome = write(db, 0x62);
+    let outcome = write_as(
+        db,
+        0x62,
+        std::env::var_os("QPERIAPT_TEST_INSTALL_CUT").is_some(),
+    );
     ARMED.set(false);
     if std::env::var("QPERIAPT_TEST_OWNED_CUT").as_deref() == Ok("failed-full") {
         let error = outcome.expect_err("must withhold the owner on media error");
@@ -100,6 +112,13 @@ fn owned_commit_child() -> Result<(), String> {
 }
 #[test]
 fn owned_commits_reopen_complete_generations_at_original_media_boundaries() {
+    check_process_cuts(false);
+}
+#[test]
+fn state_install_reopens_complete_generations_at_original_media_boundaries() {
+    check_process_cuts(true);
+}
+fn check_process_cuts(install: bool) {
     let temp = directory().expect("private test directory");
     for cut in [
         "before-order",
@@ -125,12 +144,20 @@ fn owned_commits_reopen_complete_generations_at_original_media_boundaries() {
                 std::env::var_os("QPERIAPT_REQUIRE_PHYSICAL_MEDIA_PROOF").is_none(),
                 "requested verified physical store was not selected"
             );
-            let owner = write(OwnedDatabase::open(&path).expect("independent path"), 0x62)
-                .expect("conservative write");
+            let owner = write_as(
+                OwnedDatabase::open(&path).expect("independent path"),
+                0x62,
+                install,
+            )
+            .expect("conservative write");
             assert_eq!(values(&owner), (vec![0x62; 16384], vec![0x63; 16384]));
             continue;
         }
-        let status = Command::new(std::env::current_exe().expect("test executable"))
+        let mut command = Command::new(std::env::current_exe().expect("test executable"));
+        if install {
+            command.env("QPERIAPT_TEST_INSTALL_CUT", "1");
+        }
+        let status = command
             .args([
                 "--exact",
                 "filesystem::media::commit::tests::owned_commit_child",

@@ -21,11 +21,16 @@ struct Window {
     file: Identity,
     ordered: bool,
     allow_order: bool,
+    install: bool,
 }
-thread_local! {static WINDOW:Cell<Option<Window>>=const{Cell::new(None)};}
+thread_local! {
+    static WINDOW:Cell<Option<Window>>=const{Cell::new(None)};
+    static INSTALL:std::cell::RefCell<Option<super::Install>>=const{std::cell::RefCell::new(None)};
+}
 struct Reset;
 impl Drop for Reset {
     fn drop(&mut self) {
+        INSTALL.with(|slot| slot.borrow_mut().take());
         WINDOW.set(None);
     }
 }
@@ -45,7 +50,11 @@ impl Binding {
         let id = Identity::of(&file)?;
         Ok(Some(Self { file, media, id }))
     }
-    pub(in crate::filesystem) fn commit(&self, tx: WriteTransaction) -> Result<(), CommitError> {
+    pub(in crate::filesystem) fn commit(
+        &self,
+        tx: WriteTransaction,
+        install: bool,
+    ) -> Result<(), CommitError> {
         let io_err = |e| CommitError::Storage(StorageError::Io(e));
         let mut prefix = [0u8; 10];
         self.file.read_exact_at(&mut prefix, 0).map_err(io_err)?;
@@ -61,18 +70,24 @@ impl Binding {
             file: self.id,
             ordered: false,
             allow_order: true,
+            install,
         }));
         let restore = Reset;
         let committed = tx.commit();
         let pending = WINDOW.get().is_some_and(|state| state.ordered);
+        let installation = INSTALL.with(|slot| slot.borrow_mut().take());
         drop(restore);
         committed?;
         if pending {
             #[cfg(test)]
             tests::boundary("before-full").map_err(io_err)?;
-            self.media
-                .finish(&self.file, super::FullSync::OrderedCommit)
-                .map_err(io_err)?;
+            if let Some(installation) = installation {
+                installation.finish(&self.file).map_err(io_err)?;
+            } else {
+                self.media
+                    .finish(&self.file, super::FullSync::OrderedCommit)
+                    .map_err(io_err)?;
+            }
             #[cfg(qperiapt_performance_evidence)]
             crate::filesystem::io_observations::completed();
             #[cfg(test)]
@@ -86,6 +101,15 @@ pub(in crate::filesystem) fn sync(id: Identity, file: &File, media: &FileSync) -
     if let Some(mut state) = WINDOW.get().filter(|s| s.file == id && s.allow_order) {
         #[cfg(test)]
         tests::boundary("before-order")?;
+        if state.install && state.ordered {
+            INSTALL.with(|slot| -> io::Result<()> {
+                let mut slot = slot.borrow_mut();
+                if slot.is_none() {
+                    *slot = media.enter_install(file, id)?;
+                }
+                Ok(())
+            })?;
+        }
         media.order(file)?;
         #[cfg(qperiapt_performance_evidence)]
         crate::filesystem::io_observations::ordered();
@@ -103,6 +127,7 @@ pub(in crate::filesystem) fn before_resize(
     media: &FileSync,
 ) -> io::Result<()> {
     if let Some(mut state) = WINDOW.get().filter(|s| s.file == id) {
+        INSTALL.with(|slot| slot.borrow_mut().take());
         if state.ordered {
             media.sync(file)?;
         }

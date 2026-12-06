@@ -2,6 +2,7 @@
 //! Darwin durability with descriptor-bound membership in a verified APFS volume.
 pub(in crate::filesystem) mod commit;
 mod drains;
+mod installs;
 mod probe;
 
 use drains::{Drains, FullSync};
@@ -17,8 +18,17 @@ pub struct MediaVolume {
     mount: Mount,
     eligible: OnceLock<bool>,
     drains: Drains,
+    installs: installs::Installs,
 }
 impl MediaVolume {
+    fn full(&self, file: &File, kind: FullSync) -> rustix::io::Result<()> {
+        self.drains.sync(
+            kind,
+            || rustix::fs::fsync(file),
+            || rustix::fs::fcntl_fullfsync(file),
+        )
+    }
+
     /// Keep the verified mount and its capability check alive across file opens.
     /// Volumes that require independent file completions return `None`.
     /// The caller's file and its database lock retain their own lifetimes.
@@ -74,6 +84,7 @@ impl FileSync {
             mount,
             eligible: OnceLock::new(),
             drains: Drains::default(),
+            installs: installs::Installs::default(),
         });
         list.push(Arc::downgrade(&group));
         Ok(Self(Some(group)))
@@ -98,15 +109,23 @@ impl FileSync {
     fn finish(&self, file: &File, kind: FullSync) -> io::Result<()> {
         if let Some(g) = self.group() {
             if file.metadata()?.dev() == g.mount.device {
-                g.drains.sync(
-                    kind,
-                    || rustix::fs::fsync(file),
-                    || rustix::fs::fcntl_fullfsync(file),
-                )?;
+                g.full(file, kind)?;
                 return Ok(());
             }
         }
         file.sync_all()
+    }
+    fn enter_install(&self, file: &File, id: commit::Identity) -> io::Result<Option<Install>> {
+        if let Some(group) = self.group() {
+            if file.metadata()?.dev() == group.mount.device {
+                return Ok(group.installs.enter(id)?.map(|member| Install {
+                    group: Arc::clone(group),
+                    id,
+                    member,
+                }));
+            }
+        }
+        Ok(None)
     }
     pub(super) fn order(&self, file: &File) -> io::Result<()> {
         if self.matches(file)? {
@@ -122,6 +141,25 @@ impl FileSync {
         self.sync(record)
     }
 }
+struct Install {
+    group: Arc<MediaVolume>,
+    id: commit::Identity,
+    member: installs::Member,
+}
+impl Install {
+    fn finish(self, file: &File) -> io::Result<()> {
+        if commit::Identity::of(file)? != self.id {
+            return Err(io::Error::other("installation file identity changed"));
+        }
+        self.member.finish(
+            installs::MAX_PAIR_WAIT,
+            || rustix::fs::fsync(file),
+            || self.group.full(file, FullSync::OrderedCommit),
+        )?;
+        Ok(())
+    }
+}
+
 #[allow(unsafe_code)]
 fn barrier(file: &File) -> io::Result<()> {
     use std::os::fd::AsRawFd;
