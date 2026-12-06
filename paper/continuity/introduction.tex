@@ -5,12 +5,10 @@ In our restart experiment, both peers accepted a rekey and delivered new
 messages, and the adversary could decrypt them. Before the crash, one
 endpoint had saved its key-generation tape but had not yet generated the
 key pair. The adversary acquired that record, its wrapping key and the
-predecessor root. After restart, the endpoint resumed the original
-operation. When the public response arrived, the captured inputs sufficed
-to derive the traffic keys. The rekey completed after restart using
-randomness reserved before the crash. Its recovery therefore depended on
-the origin of that randomness and the records through which it became
-readable.
+predecessor root. After restart, the endpoint used the saved tape to generate the key pair.
+When the public response arrived, the adversary could derive the traffic
+keys. Both peers had accepted a rekey whose key-generation tape the
+adversary had copied before the crash.
 
 Post-compromise security asks which secret contributions protect a later
 message~\cite{signal2020,tripleratchet2025}. SCKA includes retained
@@ -62,12 +60,13 @@ The finite constants in Appendix~\ref{app:concrete-bounds} yield
 numerical bounds for explicitly stated resource and primitive-advantage
 budgets.
 
-The same correspondence applies to the shared-media persistence
-optimization under its storage contract
-(Theorem~\ref{thm:pcs-preservation-021}). First-save events follow actual
-durable retention, recovery retains the original target, and private use
-follows the required saved plan. The security bounds keep their form with
-the new execution's budgets. Supporting extensions treat multiple roots,
+One file's synchronization can make another file's pending target durable
+before the writer regains control. If this is the first durable copy of
+the target, that completion fixes its first-save time. Recovery installs
+the saved target, and each private operation uses its original plan.
+Under the storage contract, Theorem~\ref{thm:pcs-preservation-021} gives
+the same form of security bound with the new execution's budgets.
+Supporting extensions treat multiple roots,
 SDK purpose keys, bootstrap and an alternative accounting construction
 in a separate document.
 

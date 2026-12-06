@@ -166,6 +166,8 @@ def compiler_commands(root: Path, profile: str):
         # execution stays with the existing native Windows acceptance jobs.
         return [
             ("host-store", root, ["check", "-p", "q-periapt-host-store", "--all-targets"]),
+            ("cli-report-unit", root, ["test", "--no-run", "-p", "q-periapt-cli",
+                                       "--bin", "qperiapt", "--all-features"]),
             ("engine-unit", root / consumers.CANDIDATE, ["test", "--no-run", "--lib", "--all-features"]),
             ("engine-connection", root / consumers.CANDIDATE, ["check", "--test", "owned_connection", "--all-features"]),
             ("continuity-c-unit", root / consumers.CONSUMERS["continuity-c"], ["test", "--no-run", "--lib", "--all-features"]),

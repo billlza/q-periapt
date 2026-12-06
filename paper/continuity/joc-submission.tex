@@ -100,12 +100,10 @@ In our restart experiment, both peers accepted a rekey and delivered new
 messages, and the adversary could decrypt them. Before the crash, one
 endpoint had saved its key-generation tape but had not yet generated the
 key pair. The adversary acquired that record, its wrapping key and the
-predecessor root. After restart, the endpoint resumed the original
-operation. When the public response arrived, the captured inputs sufficed
-to derive the traffic keys. The rekey completed after restart using
-randomness reserved before the crash. Its recovery therefore depended on
-the origin of that randomness and the records through which it became
-readable.
+predecessor root. After restart, the endpoint used the saved tape to generate the key pair.
+When the public response arrived, the adversary could derive the traffic
+keys. Both peers had accepted a rekey whose key-generation tape the
+adversary had copied before the crash.
 
 Post-compromise security asks which secret contributions protect a later
 message~\cite{signal2020,tripleratchet2025}. SCKA includes retained
@@ -157,12 +155,13 @@ The finite constants in Appendix~\ref{app:concrete-bounds} yield
 numerical bounds for explicitly stated resource and primitive-advantage
 budgets.
 
-The same correspondence applies to the shared-media persistence
-optimization under its storage contract
-(Theorem~\ref{thm:pcs-preservation-021}). First-save events follow actual
-durable retention, recovery retains the original target, and private use
-follows the required saved plan. The security bounds keep their form with
-the new execution's budgets. Supporting extensions treat multiple roots,
+One file's synchronization can make another file's pending target durable
+before the writer regains control. If this is the first durable copy of
+the target, that completion fixes its first-save time. Recovery installs
+the saved target, and each private operation uses its original plan.
+Under the storage contract, Theorem~\ref{thm:pcs-preservation-021} gives
+the same form of security bound with the new execution's budgets.
+Supporting extensions treat multiple roots,
 SDK purpose keys, bootstrap and an alternative accounting construction
 in a separate document.
 
@@ -551,14 +550,14 @@ installed as the active log. Thus, $\mathsf{save}(v)$ is the time when
 $v$ is first durably retained. The event $\mathsf{Saved}(v)$ records
 that time, even if the call later returns an error.
 
-The 0.2.1 implementation shares a device completion across admitted
-database files. Each waiting file first pushes its own writes; a full
-completion then covers the waiting set fixed before it starts. An owned
-write returns its database owner only after that completion succeeds.
-The journal therefore retains its complete pending target before it
-advances the Witness, and it installs those same bytes before checking
-the current head and releasing output. Figure~\ref{fig:persistence-order}
-shows these boundaries.
+In version 0.2.1, several database files on the same admitted device can
+share a full synchronization. Each waiting file first pushes its own
+writes. The drainer then takes the waiting set and starts the full
+synchronization. Files that join later wait for another completion.
+A writer regains its database owner only after its synchronization
+succeeds. The journal therefore retains the complete pending target
+before advancing the Witness. It installs those same bytes and checks
+the current head before releasing output (Figure~\ref{fig:persistence-order}).
 
 \begin{figure}[t]
 \centering
@@ -1947,19 +1946,18 @@ restart, and the later messages remained readable. Exact retries,
 aggregate copies and delayed key disclosure therefore require a history
 of reservations, first saves and acquisitions.
 
-The exposure analysis computes which original sources are readable on a
-fixed graph. The computational theorem uses the stronger acquisition
-condition in~\eqref{eq:eligibility}: every acquired target-session version
-must have first reached durable storage by the cut. This condition lets
-the reduction stop before returning a protected record. Extending the
-theorem to the broader readable-source criterion requires a simulation
-that supports those additional acquisitions. This identifies the precise
-connection still needed between the two results.
+An adversary may copy an encrypted record and learn its wrapping key
+later. On a fixed graph, the exposure analysis tells us when the record
+becomes readable. The computational theorem also constrains the versions
+the adversary acquires. Under~\eqref{eq:eligibility}, each acquired
+target-session version must have first reached durable storage by the cut. This lets
+the reduction stop before it returns a protected record. To use readability
+alone as the criterion for exposure, the reduction would also have to
+simulate the additional acquisitions that this permits.
 
-The primitive interfaces also determine the recovery argument. After
-disclosure of the parent root, the call
-$p_e=\operatorname{HMAC}_{R_{e-1}}(S_e)$ uses the exposed root as its key.
-Note that the fresh contribution is its secret message input.
+After the parent root is disclosed, the protocol still computes
+$p_e=\operatorname{HMAC}_{R_{e-1}}(S_e)$. The adversary now knows the
+HMAC key. The fresh contribution $S_e$ enters as the secret message input.
 The shared-oracle entry proof in
 Appendix~\ref{app:joint-root-entry} justifies this use after the
 complete-tuple replacement~\cite{hmacswap2023,rfc5869}. The ML-KEM and
@@ -1969,14 +1967,15 @@ make the resulting bound calculable
 (Table~\ref{tab:native-online-substitutions} and
 Appendix~\ref{app:concrete-bounds}).
 
-The persistence optimization changes when several files complete their
-media synchronization. Its preservation theorem keeps the original
-target, first-save event and private-use order under the stated storage
-contract. Performance must be measured at an identified delivery or
-commit endpoint; the historical grouped timings retain their original
-build and measurement identities. The paired allocation and retry
-experiments likewise attach exposure to the traffic actually committed
-and delivered (Section~\ref{sec:evaluation}).
+Several files can finish a write with one device synchronization.
+Under the storage contract, successful recovery installs the saved
+target, and its first-save time still depends on when the target first
+became durable. To measure what sharing saves in elapsed time, one must
+also specify where timing ends. A local commit and a message delivered
+to its peer have different endpoints. Section~\ref{sec:evaluation}
+identifies the endpoint and build for each historical timing cohort and
+reports which messages the peers actually committed and delivered in the
+paired experiments.
 
 The established-session theorem, the unbounded-epoch symbolic theorem
 and the supporting extensions state their respective interfaces. A

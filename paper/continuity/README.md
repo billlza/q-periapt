@@ -4,7 +4,7 @@ Research manuscript for Journal of Cryptology.
 
 **Author:** Ziang Li (李子昂), Department of Engineering, Durham University. **Correspondence:** 2403871950@qq.com. The alternative contact, bhmq03@durham.ac.uk, is retained in `author-metadata.json`.
 
-The manuscript is maintained on **`paper/joc-persistent-recovery`** in [PR #200](https://github.com/billlza/q-periapt/pull/200). This page describes the **4 December 2026 local revision**, which integrates the 0.2.1 persistence correspondence and shortens the main review route. The revision record identifies the exact PDF and source bytes. It records local checks; a hosted result must identify the commit that GitHub actually checked.
+The manuscript is maintained on **`paper/joc-persistent-recovery`** in [PR #200](https://github.com/billlza/q-periapt/pull/200). The 6 December revision brings the paper branch up to date with `main`. The introduction now traces the saved random tape from the crash to the public response. The construction explains when a file joins a shared synchronization, and the discussion follows an encrypted record from acquisition to disclosure of its wrapping key. The [current integration record](integration_record.json) identifies the PDFs and links to the [reproducible source archive](artifacts/editorial-review/merge-20261206/joc-source.zip).
 
 ## Current document set
 
@@ -49,9 +49,9 @@ The complete main manuscript fell from **169 to 121 pages**; the main reading co
 
 These page reductions describe the main manuscript and its review route. The two companions retain material needed for their separate proofs and reproduction; the three full PDFs together have 177 pages, including their separate front matter and references. The revision does not claim that the total research record has become shorter. [Revision details](notes/REVISION_20261204.md) distinguish exposition edits, moved material and retained formal content.
 
-## Evidence and validation for this revision
+## Evidence and validation for the 4 December revision
 
-The [local validation record](artifacts/editorial-review/pcs-integration-20261204/validation.json) and [integration record](integration_record.json) identify the final artifacts and scope of each check:
+The [local validation record](artifacts/editorial-review/pcs-integration-20261204/validation.json) and [archived integration record](artifacts/prior-integration/20261206-before-main-sync.json) identify the 4 December artifacts and scope of each check:
 
 - `make all` built the main manuscript and both companions. The original strict TeX/BibTeX and figure-log checks passed.
 - The [nine-file main source archive](artifacts/editorial-review/pcs-integration-20261204/joc-source.zip) rebuilt in a fresh directory to the same complete plain and layout text. All **54 fonts** were embedded. This archive is the standalone main-manuscript source; companion sources remain in the repository.

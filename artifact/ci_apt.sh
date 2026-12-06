@@ -1,5 +1,6 @@
 #!/bin/bash
 # Use APT's bounded mirror failover with the runner's existing archive trust.
+# -n omits recommended packages. -t sets the deadline for update and install together.
 set -euo pipefail
 umask 022
 
@@ -30,6 +31,20 @@ write_sources() {
 }
 
 main() {
+  local OPTIND=1 option deadline=360
+  local -a install_options=()
+  while getopts ':nt:' option; do
+    case "$option" in
+      n) install_options=(--no-install-recommends) ;;
+      t)
+        [[ "$OPTARG" =~ ^[1-9][0-9]{0,2}$ && "$OPTARG" -le 900 ]] || {
+          echo 'expected a 1..900 second acquisition deadline' >&2; return 2;
+        }
+        deadline=$OPTARG ;;
+      *) echo 'usage: ci_apt.sh [-n] [-t seconds] package ...' >&2; return 2 ;;
+    esac
+  done
+  shift "$((OPTIND - 1))"
   test "$#" -gt 0
   for package in "$@"; do
     [[ "$package" =~ ^[a-z0-9][a-z0-9+.-]*$ ]] || { echo 'expected package names' >&2; exit 2; }
@@ -46,7 +61,7 @@ main() {
   write_sources "$apt_workspace" "${ID:-}" "$suite" "$architecture"
 
   # One deadline covers update and install, including every per-object retry.
-  sudo -n /usr/bin/timeout --signal=TERM --kill-after=10s 360s /bin/bash -c '
+  sudo -n /usr/bin/timeout --signal=TERM --kill-after=10s "${deadline}s" /bin/bash -c '
     set -euo pipefail
     apt_workspace=$1; shift
     options=(-o "Dir::Etc::sourcelist=$apt_workspace/sources.list"
@@ -61,7 +76,7 @@ main() {
     export DEBIAN_FRONTEND=noninteractive
     /usr/bin/apt-get "${options[@]}" update
     /usr/bin/apt-get "${options[@]}" install --yes "$@"
-  ' bash "$apt_workspace" "$@"
+  ' bash "$apt_workspace" "${install_options[@]}" "$@"
 }
 
 if [[ ${BASH_SOURCE[0]} == "$0" ]]; then

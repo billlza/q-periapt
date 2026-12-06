@@ -229,7 +229,7 @@ class DistributionTests(unittest.TestCase):
     def test_aar_exact_inventory_rejects_additional_abi_loader_metadata_rules_and_license_changes(self):
         original = aar.zip_entries(aar.make_aar(self.selection, self.inputs, self.contract), canonical_aar=True)
         for name, data in (("jni/x86_64/extra.so", native_bytes()), ("proguard.txt", b""),
-                           ("AndroidManifest.xml", aar.MANIFEST.replace(b"0.2.0", b"0.0.0")),
+                           ("AndroidManifest.xml", aar.MANIFEST.replace(b"0.2.1", b"0.0.0")),
                            (aar.METADATA, b"{}"), ("META-INF/licenses/MIT.txt", b"substituted")):
             with self.subTest(name=name), self.assertRaisesRegex(ValueError, "exact member inventory"):
                 self.verify({**original, name: data})
@@ -305,7 +305,7 @@ class DistributionTests(unittest.TestCase):
         aar.verify_maven(original, encoded, self.contract)
         for suffix in (".pom", "-sources.jar"):
             files = dict(original); name = f"{aar.MAVEN}/{aar.PREFIX}{suffix}"
-            files[name] = (files[name].replace(b"0.2.0", b"0.0.0") if suffix == ".pom"
+            files[name] = (files[name].replace(b"0.2.1", b"0.0.0") if suffix == ".pom"
                            else aar.zip_bytes({"Unexpected.java": b"class Unexpected {}"}))
             for algorithm in ("md5", "sha1", "sha256", "sha512"):
                 files[name + "." + algorithm] = (aar.hashlib.new(algorithm, files[name]).hexdigest() + "\n").encode()

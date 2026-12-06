@@ -85,6 +85,12 @@ fn main() -> Result<()> {
         {
             return Err("Invalid witness listen address".into());
         }
+        // Only the mount spans requests. Each frame reopens the original Witness.
+        #[cfg(target_os = "macos")]
+        let _volume = {
+            use q_periapt_host_store::filesystem::{open_private_file, MediaVolume};
+            MediaVolume::retain_for(&open_private_file(&path, false)?)?
+        };
         // Startup checks do not generate or repair anything.
         Witness::open(&path, identity)?.pin()?;
         return serve(path, identity, address);

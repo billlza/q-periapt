@@ -698,7 +698,7 @@ pub(in crate::anchor::store) fn fault(
     c.store = AnchorStore {
         active: Some(Box::new(Active {
             transferred: None,
-            db,
+            db: db.into(),
             wrapping,
             signer,
             pin: c.pin.clone(),

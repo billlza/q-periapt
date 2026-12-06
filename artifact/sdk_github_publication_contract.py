@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Closed 0.2.0 GitHub publication policy, separate from legacy receipts.
+"""Closed 0.2.1 GitHub publication policy, separate from legacy receipts.
 
 The admission document is an explicitly selected, committed release decision.
 It pins the original qualification records and public assets. It does not turn
@@ -15,27 +15,27 @@ import continuity_release_manifest as manifest
 
 
 class SdkReleaseProfile(enum.Enum):
-    SDK_020 = "sdk-020"
+    SDK_021 = "sdk-021"
 
     @property
     def is_maintenance(self) -> bool:
         return False
 
 
-PROFILE = SdkReleaseProfile.SDK_020
+PROFILE = SdkReleaseProfile.SDK_021
 PLAN_KIND = "qperiapt.sdk_github_publication_plan"
 PLAN_SCHEMA = 1
 ADMISSION_KIND = "qperiapt.sdk_release_admission"
-ADMISSION_PATH = "release/0.2.0/ADMISSION.json"
-MANIFEST_PATH = "release/0.2.0/RELEASE_MANIFEST.json"
-EVIDENCE_PREFIX = "release/0.2.0/"
-PREDECESSOR_TAG = "v0.1.5"
-TAGS = ("v0.2.0", "abi2-platforms-v0.2.0")
+ADMISSION_PATH = "release/0.2.1/ADMISSION.json"
+MANIFEST_PATH = "release/0.2.1/RELEASE_MANIFEST.json"
+EVIDENCE_PREFIX = "release/0.2.1/"
+PREDECESSOR_TAG = "v0.2.0"
+TAGS = ("v0.2.1", "abi2-platforms-v0.2.1")
 MAX_ASSETS = 80
 MAX_ASSET_BYTES = 256 * 1024 * 1024
 MAX_ADMISSION_BYTES = 1024 * 1024
 BOUNDARY = (
-    "One source-bound Q-Periapt 0.2.0 SDK and Continuity publication. The "
+    "One source-bound Q-Periapt 0.2.1 SDK and Continuity publication. The "
     "reviewed admission commit adds only release evidence to the qualified "
     "source. Both drafts precede all uploads; complete Apple and platform "
     "asset inventories precede publication. Every mutation uses the shared "
@@ -44,16 +44,16 @@ BOUNDARY = (
 )
 RELEASE_TEXT = {
     "apple": (
-        "Q-Periapt 0.2.0 Apple SDK",
-        "Q-Periapt 0.2.0 ABI 2 Apple SDK, including the signed XCFramework and "
+        "Q-Periapt 0.2.1 Apple SDK",
+        "Q-Periapt 0.2.1 ABI 2 Apple SDK, including the signed XCFramework and "
         "complete Swift package. Verify the asset hashes, Apple signing "
         "record and immutable GitHub release attestation. The companion "
         "platform release contains the coordinated Continuity distributions "
         "and source-bound qualification evidence.",
     ),
     "platform": (
-        "Q-Periapt 0.2.0 SDK and Continuity distributions",
-        "Coordinated Q-Periapt 0.2.0 SDK and Continuity distributions. SDK C "
+        "Q-Periapt 0.2.1 SDK and Continuity distributions",
+        "Coordinated Q-Periapt 0.2.1 SDK and Continuity distributions. SDK C "
         "ABI 2 and Continuity qpc-owner/1 remain separate. Verify the release "
         "manifest, selected-source qualification records, asset hashes and "
         "immutable GitHub release attestation. Supported platforms and "
@@ -62,7 +62,7 @@ RELEASE_TEXT = {
 }
 APPLE_ASSET_NAMES = (
     "APPLE_DISTRIBUTION.json", "CQPeriapt.xcframework.zip", "MANIFEST.json",
-    "QPeriapt-Swift-SDK-0.2.0.zip", "SHA256SUMS",
+    "QPeriapt-Swift-SDK-0.2.1.zip", "SHA256SUMS",
 )
 REQUIRED_QUALIFICATIONS = frozenset({
     "ci", "codeql", "internal_review", "apple_signing", "windows_lifecycle",
@@ -94,7 +94,7 @@ def parse_admission(value: object) -> dict:
         "qualifications", "assets", "boundary",
     }, "SDK release admission")
     manifest.require(type(d["schema_version"]) is int and d["schema_version"] == 1
-                     and d["kind"] == ADMISSION_KIND and d["product_version"] == "0.2.0"
+                     and d["kind"] == ADMISSION_KIND and d["product_version"] == "0.2.1"
                      and d["boundary"] == BOUNDARY, "SDK admission discriminant differs")
     source = manifest.object_with_keys(d["source"], {"commit", "tree"}, "SDK source")
     for field in source:
@@ -161,7 +161,7 @@ def verify_admission_inputs(root: Path, admission: dict) -> dict:
     selected = d["manifest"]
     result = manifest.verify_manifest(root, selected["path"], expected_sha256=selected["sha256"],
                                       source_commit=d["source"]["commit"],
-                                      source_tree=d["source"]["tree"], stage="release")
+                                      source_tree=d["source"]["tree"], stage="release", version=d["product_version"])
     selected_manifest = inputs.json(selected, maximum=manifest.MAX_MANIFEST)
     public_files = {manifest.canonical_digest(row["file"])
                     for rows in d["assets"].values() for row in rows}

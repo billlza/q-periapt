@@ -7,8 +7,9 @@
  */
 
 #include "../../../common.h"
-#if defined(MLK_ARITH_BACKEND_PPC64LE_DEFAULT) && \
-    !defined(MLK_CONFIG_MULTILEVEL_NO_SHARED) && defined(__POWER8_VECTOR__)
+#if defined(MLK_SYS_PPC64LE_POWER8_VECTOR) && \
+    defined(MLK_ARITH_BACKEND_PPC64LE_DEFAULT) && \
+    !defined(MLK_CONFIG_MULTILEVEL_NO_SHARED)
 /*yaml
   Name: ntt_ppc_asm
   Description: PowerPC64 VSX forward NTT
@@ -16,7 +17,7 @@
   ABI:
     Architecture: powerpc64le
     CallingConvention: ELFv2
-    Features: [VSX]
+    Features: [POWER8_VECTOR]
     r3:
       type: buffer
       size_bytes: 512
@@ -1664,8 +1665,8 @@ MLK_ASM_FN_SYMBOL(ntt_ppc_asm)
 
 MLK_ASM_FN_SIZE(ntt_ppc_asm)
 
-#endif /* MLK_ARITH_BACKEND_PPC64LE_DEFAULT && !MLK_CONFIG_MULTILEVEL_NO_SHARED \
-          && __POWER8_VECTOR__ */
+#endif /* MLK_SYS_PPC64LE_POWER8_VECTOR && MLK_ARITH_BACKEND_PPC64LE_DEFAULT && \
+          !MLK_CONFIG_MULTILEVEL_NO_SHARED */
 
 #if defined(__ELF__)
 .section .note.GNU-stack,"",%progbits

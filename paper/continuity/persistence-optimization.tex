@@ -6,14 +6,14 @@ installed as the active log. Thus, $\mathsf{save}(v)$ is the time when
 $v$ is first durably retained. The event $\mathsf{Saved}(v)$ records
 that time, even if the call later returns an error.
 
-The 0.2.1 implementation shares a device completion across admitted
-database files. Each waiting file first pushes its own writes; a full
-completion then covers the waiting set fixed before it starts. An owned
-write returns its database owner only after that completion succeeds.
-The journal therefore retains its complete pending target before it
-advances the Witness, and it installs those same bytes before checking
-the current head and releasing output. Figure~\ref{fig:persistence-order}
-shows these boundaries.
+In version 0.2.1, several database files on the same admitted device can
+share a full synchronization. Each waiting file first pushes its own
+writes. The drainer then takes the waiting set and starts the full
+synchronization. Files that join later wait for another completion.
+A writer regains its database owner only after its synchronization
+succeeds. The journal therefore retains the complete pending target
+before advancing the Witness. It installs those same bytes and checks
+the current head before releasing output (Figure~\ref{fig:persistence-order}).
 
 \begin{figure}[t]
 \centering

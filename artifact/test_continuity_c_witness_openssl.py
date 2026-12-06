@@ -18,9 +18,9 @@ def receipt(**extra):
                 independent_witness_engine=False, release_claim_eligible=False, **extra)
 
 
-def fixture(root, kind):
+def fixture(root, kind, *, released=False):
     if kind == "server":
-        _, old = native_fixture(root)
+        _, old = native_fixture(root, released=released)
         (root / "c-witness-tls-public-result.json").unlink()
         for path in root.glob("*/witness-tls-*.std*"):
             name = path.name.replace("witness-tls-", "witness-openssl-")
@@ -28,10 +28,10 @@ def fixture(root, kind):
                 path.unlink()
             else:
                 path.rename(path.with_name(name.replace("owner-kind", "kind").replace("cleanup-cancel", "cancel")))
-        report = receipt(session=old["session"], message=old["message"], witness_exchanges=146)
+        report = receipt(session=old["session"], message=old["message"], witness_exchanges=old["witness_exchanges"])
         (root / "openssl-witness-server.stderr").write_text("".join(
             f"OPENSSL_WITNESS_OK role=server tls=1.3 group=X25519MLKEM768 alpn=q-periapt-anchor/1 exchange={i}\n"
-            for i in range(1, 147)))
+            for i in range(1, old["witness_exchanges"] + 1)))
     elif kind == "rejections":
         report = receipt(cases=list(interop.REJECTIONS), store_calls=0)
         for case, reason in interop.REJECTIONS.items():
@@ -60,8 +60,18 @@ def fixture(root, kind):
 
 
 class OpenSslWitnessEvidenceTests(unittest.TestCase):
+    def test_released_server_uses_original_negotiation_census(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            stdout, _ = fixture(root, "server", released=True)
+            with self.assertRaisesRegex(ValueError, "exchange census differs"):
+                interop.verify_execution("server", stdout, root)
+            interop.export_public("server", stdout, root, root / "archive", package_version="0.2.0")
+            result = interop.verify_execution("server", stdout, root / "archive", package_version="0.2.0")
+            self.assertEqual(result["witness_exchanges"], 146)
+
     def test_server_requires_exact_ready_census_in_report_and_trace(self):
-        for count in (142, 145, 147, 146.0, "146", True):
+        for count in (140, 142, 145, 146, 147, 141.0, "141", True):
             with self.subTest(report=count), tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)
                 stdout, report = fixture(root, "server")
@@ -70,7 +80,7 @@ class OpenSslWitnessEvidenceTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "server exchange census differs"):
                     interop.export_public("server", stdout, root, root / "export")
                 self.assertFalse((root / "export").exists())
-        for count in (142, 145, 147):
+        for count in (140, 142, 145, 146, 147):
             for change_report in (False, True):
                 with self.subTest(trace=count, change_report=change_report), tempfile.TemporaryDirectory() as folder:
                     root = Path(folder)
@@ -88,7 +98,7 @@ class OpenSslWitnessEvidenceTests(unittest.TestCase):
         changes = (("role=server", "role=client"), ("tls=1.3", "tls=1.2"),
                    ("group=X25519MLKEM768", "group=X25519"),
                    ("alpn=q-periapt-anchor/1", "alpn=q-periapt-anchor/2"),
-                   ("exchange=146\n", "exchange=145\n"))
+                   ("exchange=141\n", "exchange=140\n"))
         for before, after in changes:
             with self.subTest(property=before), tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)
@@ -165,7 +175,7 @@ class OpenSslWitnessEvidenceTests(unittest.TestCase):
                 self.assertFalse((root / "export").exists())
 
     def test_exports_omit_credentials_and_cannot_promote_scope(self):
-        for kind, count in (("server", 29), ("client", 7), ("rejections", 5)):
+        for kind, count in (("server", 31), ("client", 7), ("rejections", 5)):
             with tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)
                 stdout, _ = fixture(root, kind)

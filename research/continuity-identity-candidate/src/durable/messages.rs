@@ -231,6 +231,20 @@ struct Header {
     id: MessageId,
     length: usize,
 }
+struct IncomingFrame<'a> {
+    header: Header,
+    wire: &'a [u8],
+    ad: &'a [u8],
+}
+impl<'a> IncomingFrame<'a> {
+    fn parse(wire: &'a [u8], ad: &'a [u8]) -> Result<Self, Error> {
+        Ok(Self {
+            header: Header::decode(wire)?,
+            wire,
+            ad,
+        })
+    }
+}
 impl Header {
     fn decode(wire: &[u8]) -> Result<Self, Error> {
         if !(MESSAGE_HEADER + 16..=MESSAGE_HEADER + 16 + MAX_PLAINTEXT).contains(&wire.len()) {
@@ -432,6 +446,40 @@ impl DeviceJournal {
             .ok_or(DurableError::Corrupt)?
             .payload = state.encode()?;
         self.persist(image).await
+    }
+
+    async fn release_message_state(
+        &mut self,
+        image: &mut Image,
+        state: &State,
+        changed: bool,
+        context: &BootstrapContext,
+        now: u64,
+    ) -> Result<(), DurableError> {
+        if changed {
+            image
+                .records
+                .get_mut(&record_id(&state.session))
+                .ok_or(DurableError::Corrupt)?
+                .payload = state.encode()?;
+            self.install_next_image(image).await?;
+            #[cfg(all(test, unix))]
+            super::tests::after_commit(image);
+        }
+        // The operational release verifies this exact head and current session
+        // authority. On a local policy denial the outbox can still be queried
+        // historically, provided the original post-commit head is confirmed.
+        let release = match context.check_session_identity(now) {
+            Ok(()) => {
+                self.check_session_context_release(image, context, now)
+                    .await
+            }
+            Err(error) => Err(error.into()),
+        };
+        if changed && release.is_err() && self.active.is_some() {
+            self.confirm_committed_image(image).await?;
+        }
+        release
     }
     /// Transfer a committed initiator bootstrap root into durable message chains.
     /// Dispatch its already committed final flight before application frames.
@@ -791,19 +839,12 @@ impl DeviceJournal {
         let wire = state
             .traffic_mut(epoch)?
             .send(id, plaintext, associated_data)?;
+        self.release_message_state(&mut image, &state, !already, context, now)
+            .await?;
+        #[cfg(all(test, unix))]
         if !already {
-            image
-                .records
-                .get_mut(&record_id(&session))
-                .ok_or(DurableError::Corrupt)?
-                .payload = state.encode()?;
-            self.persist(&mut image).await?;
-            #[cfg(all(test, unix))]
             tests::after_stage("sent");
         }
-        context.check_session_identity(now)?;
-        self.check_session_context_release(&image, context, now)
-            .await?;
         Ok(wire)
     }
     /// Inspect an authenticated outgoing record without executing or releasing it.
@@ -933,10 +974,10 @@ impl DeviceJournal {
         associated_data: &[u8],
         now: u64,
     ) -> Result<CommittedPlaintext, DurableError> {
-        let mut image = self.image().await?;
-        let mut state = self.message_state(&image, context, &session, now)?;
-        let header = Header::decode(wire)?;
-        if header.index
+        let image = self.image().await?;
+        let state = self.message_state(&image, context, &session, now)?;
+        let frame = IncomingFrame::parse(wire, associated_data)?;
+        if frame.header.index
             >= u64::from(
                 context
                     .original_policy()
@@ -946,27 +987,30 @@ impl DeviceJournal {
         {
             return Err(Error::PolicyDenied.into());
         }
-        let id = header.id;
-        let epoch = id.epoch()?;
-        if epoch > state.receive_epoch {
+        if frame.header.epoch > state.receive_epoch {
             return Err(DurableError::Suspended);
         }
-        let traffic = state.traffic_mut(epoch)?;
-        let already = traffic.incoming.contains_key(&id);
-        let plaintext = traffic.receive(wire, associated_data)?;
+        self.receive_admitted(image, state, context, frame, now)
+            .await
+    }
+
+    async fn receive_admitted(
+        &mut self,
+        mut image: Image,
+        mut state: State,
+        context: &BootstrapContext,
+        frame: IncomingFrame<'_>,
+        now: u64,
+    ) -> Result<CommittedPlaintext, DurableError> {
+        let traffic = state.traffic_mut(frame.header.epoch)?;
+        let already = traffic.incoming.contains_key(&frame.header.id);
+        let plaintext = traffic.receive_frame(&frame)?;
+        self.release_message_state(&mut image, &state, !already, context, now)
+            .await?;
+        #[cfg(all(test, unix))]
         if !already {
-            image
-                .records
-                .get_mut(&record_id(&session))
-                .ok_or(DurableError::Corrupt)?
-                .payload = state.encode()?;
-            self.persist(&mut image).await?;
-            #[cfg(all(test, unix))]
             tests::after_stage("received");
         }
-        context.check_session_identity(now)?;
-        self.check_session_context_release(&image, context, now)
-            .await?;
         Ok(plaintext)
     }
 }

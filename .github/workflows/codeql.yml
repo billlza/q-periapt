@@ -227,10 +227,9 @@ jobs:
           targets: ${{ matrix.rust_target }}
       - name: Install Windows cross compiler
         if: matrix.profile == 'windows'
-        timeout-minutes: 5
+        timeout-minutes: 16
         run: |
-          sudo apt-get update
-          sudo apt-get install --yes --no-install-recommends gcc-mingw-w64-x86-64-posix binutils-mingw-w64-x86-64
+          bash artifact/ci_apt.sh -n -t 900 gcc-mingw-w64-x86-64-posix binutils-mingw-w64-x86-64
       - name: Prepare fixed native protobuf compiler
         if: matrix.profile == 'native'
         timeout-minutes: 3

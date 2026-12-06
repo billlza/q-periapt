@@ -2,23 +2,47 @@
 
 [![CI](https://github.com/billlza/q-periapt/actions/workflows/ci.yml/badge.svg)](https://github.com/billlza/q-periapt/actions/workflows/ci.yml)
 
-**Q-Periapt 0.2.0 was released on 17 November 2026.** Install the
-[Rust SDK](https://crates.io/crates/q-periapt-sdk/0.2.0) in an existing Cargo project, or install the
-[CLI](https://crates.io/crates/q-periapt-cli/0.2.0) to get the `qperiapt` executable.
+**Q-Periapt 0.2.1 was released on 5 December 2026.** Install the
+[Rust SDK](https://crates.io/crates/q-periapt-sdk/0.2.1) in an existing Cargo project, or install the
+[CLI](https://crates.io/crates/q-periapt-cli/0.2.1) to get the `qperiapt` executable.
 
 ```sh
-cargo add 'q-periapt-sdk@=0.2.0'
-cargo install --locked --version 0.2.0 q-periapt-cli
+cargo add 'q-periapt-sdk@=0.2.1'
+cargo install --locked --version 0.2.1 --features sdk-cbom q-periapt-cli
+qperiapt --version
 ```
 
-Choose a [language and installation command](https://github.com/billlza/q-periapt/blob/main/docs/SDK_GETTING_STARTED.md). The twelve Rust SDK
-crates are on crates.io. Download the [Apple SDK](https://github.com/billlza/q-periapt/releases/download/v0.2.0/QPeriapt-Swift-SDK-0.2.0.zip) and [Apple Continuity 0.2.0 r1](https://github.com/billlza/q-periapt/releases/download/continuity-apple-v0.2.0-r1/QPeriaptContinuity-Apple-0.2.0-r1.zip) for Swift, or the
-[platform SDKs and Continuity distributions](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.0) for Android, JVM,
-JavaScript/WASM, native libraries and persistent sessions. The
-[verified release record](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0) identifies the published bytes and evidence.
+For Swift, download the [signed Apple SDK](https://github.com/billlza/q-periapt/releases/download/v0.2.1/QPeriapt-Swift-SDK-0.2.1.zip).
+Persistent sessions use the separate [Apple Continuity 0.2.1 r1 package](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/QPeriaptContinuity-Apple-0.2.1-r1.zip).
+The [0.2.1 platform release](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.1) provides Android, JVM, JavaScript/WASM and native downloads.
+Choose your platform in the [0.2.1 installation guide](https://github.com/billlza/q-periapt/blob/v0.2.1/docs/SDK_GETTING_STARTED.md#maintenance-package-selection).
+The [verified release record](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1) identifies the published bytes and evidence.
 SDK ABI 2 exposes 51 C functions. Continuity has its own `qpc-owner/1` interface.
 
-The **current 0.2.0 source** selects `mlkem-native` **2.0.0**, `sha3` **0.12.0**,
+## Release status and public evidence
+
+The table below links the 0.2.1 packages to their publication and qualification records.
+The [public evidence index](https://github.com/billlza/q-periapt/blob/main/docs/EVIDENCE_INDEX.md)
+collects proofs, performance results and reproduction instructions. The [changelog](https://github.com/billlza/q-periapt/blob/main/CHANGELOG.md)
+records product releases and distribution revisions separately.
+
+| Question | Public entry point |
+| --- | --- |
+| Which packages were published? | [Verified 0.2.1 publication](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/release/0.2.1/publication/VERIFIED_COHORT.json) and [installation guide](https://github.com/billlza/q-periapt/blob/v0.2.1/docs/SDK_GETTING_STARTED.md#maintenance-package-selection) |
+| Where are the API docs? | [SDK](https://docs.rs/q-periapt-sdk/0.2.1/q_periapt_sdk/), [core](https://docs.rs/q-periapt-core/0.2.1/q_periapt_core/), [host store](https://docs.rs/q-periapt-host-store/0.2.1/q_periapt_host_store/) and [rustls integration](https://docs.rs/q-periapt-rustls/0.2.1/q_periapt_rustls/) |
+| Which native and installed paths ran? | [Selected CI](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/release/0.2.1/qualification/ci.json), [installed-language coverage](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/release/0.2.1/qualification/installed_coverage.json) and [host-store guide](https://github.com/billlza/q-periapt/blob/main/docs/SDK_HOST_STORE.md) |
+| Which security statements have evidence? | [Combiner binding](https://github.com/billlza/q-periapt/blob/main/docs/BINDING_SECURITY.md), [Continuity adoption](https://github.com/billlza/q-periapt/blob/main/docs/continuity/ADOPTION_0_2.md) and [recovery manuscript/artifacts](https://github.com/billlza/q-periapt/blob/main/paper/continuity/README.md) |
+| Where are the measurements? | [SDK archive comparison](https://github.com/billlza/q-periapt/blob/main/docs/SDK_X25519_TABLES.md) and [Continuity workload observations and budgets](https://github.com/billlza/q-periapt/blob/main/docs/continuity/SUPPORTED_WORKLOAD_BUDGETS_0_2.md) |
+
+The release records bind the qualified source and exact published bytes. Some
+README text inside the immutable 0.2.0 crate archives predates publication and
+retains development status or repository-relative links. This maintained index
+supplies the current status and working evidence routes; documentation corrections
+in the source tree do not rewrite those archives or their verification receipts.
+
+## SDK and protocol scope
+
+The **0.2.1 source** selects `mlkem-native` **2.1.0**, `sha3` **0.12.0**,
 `shake` **0.1.0**, and `x25519-dalek` **3.0.0** with fixed-base precomputed tables.
 The tables reduce observed key-generation and encapsulation latency in the
 [installed-archive Rust SDK comparison](docs/SDK_X25519_TABLES.md), with a measured
@@ -27,19 +51,23 @@ or constant-time guarantee. The [dependency policy](docs/SDK_DEPENDENCY_POLICY.m
 records the current pins; historical 0.1.5 timing and binary-CT receipts do not
 qualify this dependency graph.
 
-For JavaScript and TypeScript, install the [product npm tarball](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-sdk-wasm-0.2.0.tgz)
+For JavaScript and TypeScript, install the [product npm tarball](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-sdk-wasm-0.2.1.tgz)
 from GitHub Releases. The [WASM quickstart](https://github.com/billlza/q-periapt/blob/main/crates/q-periapt-sdk-wasm/PackageREADME.md)
-covers Node CJS/ESM and browser ESM. The [Rust package guide](https://github.com/billlza/q-periapt/blob/main/docs/SDK_RUST_PACKAGE.md)
-lists the registry packages and the command for each.
+covers Node CJS/ESM and browser ESM. The [Rust and CLI installation commands](https://github.com/billlza/q-periapt/blob/v0.2.1/docs/SDK_GETTING_STARTED.md#maintenance-package-selection)
+select the published 0.2.1 packages.
 
 The opt-in [standard TLS entry point](docs/SDK_STANDARD_TLS.md) uses the maintained
 RFC 10024 group with mutual certificate authentication. It has local independent
 OpenSSL interoperability evidence. The separate [SDK connection](docs/SDK_CONNECTION.md)
 adds explicit peer pins, bound application-policy confirmation and a cancellable
-Swift TCP adapter. The [host policy store](docs/SDK_HOST_STORE.md) now supports
-Rust, C and Swift, including durable policy reconciliation on both diagnostic
-peers. This local path remains separate from the private ContextBound provider;
-installed cross-platform reference applications are not yet qualified.
+Swift TCP adapter. The [host policy store](docs/SDK_HOST_STORE.md) supplies
+durable policy reconciliation through Rust and the supported native bindings.
+[Installed SDK connection tests](docs/SDK_INSTALLED_CONNECTION.md) cover macOS
+and native Linux with separate persistent stores, while the verified release
+records identify the selected native package consumers. The retained cross-OS
+checkpoint uses one physical Mac and its native Linux VM; independent physical-host
+deployment has its own qualification scope. This standard TLS path remains
+separate from the private ContextBound provider.
 
 The [security policy](https://github.com/billlza/q-periapt/blob/main/SECURITY.md) and
 [embedding guide](https://github.com/billlza/q-periapt/blob/main/docs/EMBEDDING_READINESS.md) describe the
@@ -81,8 +109,13 @@ ongoing PQ ratchet. Signal's current public baseline is likewise no longer PQXDH
 alone: its 2025 Double Ratchet revision adds SPQR/ML-KEM Braid and a Triple Ratchet
 for ongoing hybrid FS/PCS. Sesame is the separate generic multi-device manager model;
 composition with the newer components is an integration claim, not one published stack spec.
-Q-Periapt currently implements none of those stateful lifecycle layers. You get no
-security or raw-speed edge on the primitive itself.
+Q-Periapt Continuity 0.2.1 implements its separately specified accountable
+bootstrap, full-hybrid epoch rekey and persistent lifecycle. Its
+[adopted contract](docs/continuity/ADOPTION_0_2.md) and
+[recovery analysis](paper/continuity/README.md) identify the implemented protocol
+and its security statements. PQXDH/SPQR references retain their separate comparison
+scope; Continuity does not claim wire compatibility with those protocols. The
+primitive families alone do not establish a performance or security advantage.
 
 The current IRTF hybrid-KEM draft-12 already specifies a `UniversalCombiner` over
 both secrets, ciphertexts, public keys, and a label, so that field list is not our
@@ -99,18 +132,19 @@ selected by policy, and is explicit about the trade between them:
 | **`CompatXWing`** | `ss_M ‖ ss_X ‖ ct_X ‖ pk_X ‖ label` (the MLKEM768-X25519 construction now specified in CFRG `concrete-hybrid-kems-04`, identical to X-Wing) | the same one-block combiner shape; historical draft-10 bytes and the current draft's official Appendix B.2 vector (stored as the repository vector-0 fixture) are KAT-checked | Construction-compatible control profile; only admitted for a backend whose exposed key format is X-Wing-safe (today: the ML-KEM-768 seed-dk backend). Because the construction has no suite/version/context inputs, q-periapt requires their canonical absence (`[]`, `0`, `[]`) and rejects supplied values instead of silently discarding them. The CFRG document is still an Internet-Draft, not an RFC, and external endpoint/HPKE interoperability is not yet an artifact claim. |
 | **`ContextBound`** | domain tag + length-prefixed *every* shared secret, ciphertext, public key, **and** an external context (transcript / suite / policy version) | strictly **slower** (more SHA3 input → more Keccak blocks); a deliberate robustness trade, **not** a speed win | default profile; expanded/imported keys, backends without a mapped C2PRI/API proof, or when maximal binding / downgrade resistance is required |
 
-The library core keeps both profiles for comparison and KAT research. The current
-`0.1.5` stable-version ABI 2 source boundary deliberately exposes only `ContextBound`: its nine-symbol C
-surface requires a signed-policy decision, obtains key-generation and encapsulation
-randomness from the operating system, and does not export raw hybrid, deterministic
-seed/coins, X-Wing, or combiner entry points.
+The library core keeps both profiles for comparison and KAT research. The retained
+0.1.5 ABI 2 contract has nine C functions and exposes `ContextBound` operations
+under a signed-policy decision, with operating-system randomness. The 0.2.1 SDK
+extends that compatible contract to **51 C exports**, including owned runtime,
+connection and persistent-policy operations. Its public header and retained
+compatibility contract are described in the [C SDK guide](bindings/c/README.md).
+Raw deterministic seed/coins, X-Wing and combiner entry points remain outside the
+native product API. Continuity uses the separately versioned `qpc-owner/1` interface.
 
-The exact-nine statement is the complete dynamic export table for the
-`cdylib`/DLL. For the static archive it constrains only the reserved public
-`q_periapt_*` namespace: unsupported hidden `qpn_mlkem_bridge_*` implementation
-symbols remain linkable to a consumer that deliberately declares them. Hidden
-visibility is not static-link access control, so static embedding assumes a trusted
-same-address-space consumer.
+Dynamic export validation and static-link visibility have different scopes.
+Unsupported implementation symbols in a static archive do not provide an access
+control boundary against deliberately hostile code in the same address space;
+static embedding retains the trusted-consumer assumption.
 
 ML-KEM implementation selection is a fixed compile-time target contract. Exactly
 `aarch64-apple-darwin`, `aarch64-apple-ios`, `aarch64-apple-ios-sim`,
@@ -270,8 +304,9 @@ production-X-Wing parity. We never claim a combiner speed win.
   workflow paths, and workflow-source digests are stored in an attested private receipt
   that is structurally
   retained by pending and verified publication receipts, but is not a public product
-  asset. This is a release contract, not a claim that the still-required exact-R runs
-  already exist. Earlier `libcrux` logs
+  asset. The completed [0.2.1 CI qualification](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/release/0.2.1/qualification/ci.json)
+  records the selected source and job identities; the release contract above does
+  not replace those execution records. Earlier `libcrux` logs
   are historical too. Other
   primitive paths and riscv64/wasm32 binary-CT remain **TODO**. See
   [`ctstats/README.md`](ctstats/README.md) for the honest per-cell scope.
@@ -290,7 +325,7 @@ production-X-Wing parity. We never claim a combiner speed win.
 - **Combiner CPU speed** — more binding is strictly more hashing. `CompatXWing`
   targets byte compatibility; historical combiner-only measurements are not a
   current production parity claim. `ContextBound` is intentionally slower.
-- **Primitive performance** — it wires target-selected `mlkem-native` v1.2.0 (ML-KEM), `fips204` (ML-DSA),
+- **Primitive performance** — it wires target-selected `mlkem-native` v2.1.0 (ML-KEM), `fips204` (ML-DSA),
   RustCrypto `sha3`,
   x25519-dalek, and fips205 (SLH-DSA). The isolated RustCrypto HQC candidate is a
   shadow comparison, not a product-graph primitive. There is
@@ -319,46 +354,30 @@ production-X-Wing parity. We never claim a combiner speed win.
   The CBOM, CT-CI results and formal models retain their source, build and
   assumption boundaries.
 
-### Background to the Continuity protocol
+### Released Continuity protocol and retained research models
 
-Version 0.2.0 includes the [released Continuity packages](docs/continuity/README.md#start-an-integration). The following paragraphs describe the earlier research and its evidence boundaries.
+[Q-Periapt Continuity 0.2.1](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.1)
+ships a persistent session engine with its own Cargo source archive, native and
+language bindings, browser distribution and reference services. The
+[adopted 0.2.0 contract](docs/continuity/ADOPTION_0_2.md) selects accountable hybrid
+identity signatures, the confirmed three-flight bootstrap, four-flight full-hybrid
+rekeys, signed application-send allowances, exact-operation crash recovery,
+required-Witness protection and complete-roster fanout under one sender store.
+The [selected release qualification](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1/qualification)
+binds installed executions and packages to their actual sources.
 
-The future **Q-Periapt Continuity** work is intentionally separate from the current
-KEM artifact and paper. Its reference lane will first model component-conformant PQXDH
-bootstrap and Triple Ratchet/SPQR, wrapped by a separately specified Sesame-compatible
-multi-device manager; the integrated composition and external interoperability need
-their own traces. It will not insert `ContextBound` into published KDFs and still call
-the result compatible. A distinct research lane will
-then test authenticated policy/context continuity, verifiable prekey behavior,
-active-PQ identity options, crash/rollback-safe state, measurable PQ-healing debt,
-native CryptoKit/Secure Enclave PQ provider experiments, and proof-to-state-to-byte
-evidence against that matched reference.
+The [recovery manuscript and reproduction entry](paper/continuity/README.md)
+connect original randomness reservations and record acquisition to the declared
+message-security experiments. Its computational arguments, mechanized multi-epoch
+model and native disclosure experiments retain their individual assumptions and
+source identities. The [public evidence index](docs/EVIDENCE_INDEX.md) separates
+these results from the combiner proof and the older four-flight demo models.
 
-The candidate contribution is the **conjunction** of those properties under explicit
-wire/latency/energy/healing budgets, not invention of prekeys, Merkle manifests,
-chunking, receipts, or a triple ratchet. G1 has only partially started: exact public
-reference revisions/reproducible content hashes and a `publish = false`, non-normative
-effect/journal lifecycle model plus candidate canonical `LifecycleContextV1` and
-strict `PrekeySelectionV1` bytes now exist. The model binds trusted role-ordered
-account/device generations, suite/policy, independent classical/PQ prekey quality and
-IDs, directory/roster, transcript and root epochs to exact model bytes;
-repository CAS uses exact version+digest revisions and no-op per-transition anchors
-fail before mutation. Lifecycle B21-B23 are derived from one selection record; callers
-cannot supply an opaque digest alongside an unrelated mode/manifest tuple. Rust and
-independent Python encoders/decoders agree on frozen full-byte vectors. Separate
-non-normative EasyCrypt diagnostics prove injectivity for their modeled LP8 projections
-and exhibit policy/direction plus named prekey-field omission collisions; this is not a protocol
-proof, projection-completeness result, or Rust refinement.
-It deliberately has no context-advance API. Mutable publisher pages are not archived.
-This is not credential, manifest, prekey or directory authentication: trusted genesis,
-legal stage evidence, unique leasing/consumption/tombstones, ratchet security and
-session rejection semantics remain open.
-Provider profile/epoch equality prevents only an in-flight swap; provider-policy
-authorization, downgrade resistance, and epoch attestation also remain open. There
-is still no real protocol, identity/prekey system, wire
-bytes, ratchet, or session security claim. See
-[`docs/CONTINUITY_RESEARCH.md`](docs/CONTINUITY_RESEARCH.md) and
-[`docs/continuity/README.md`](docs/continuity/README.md).
+The earlier [Continuity research plan](docs/CONTINUITY_RESEARCH.md),
+[non-normative lifecycle model](models/q-periapt-continuity-model/README.md) and
+[encoding diagnostics](formal/easycrypt/continuity/README.md) preserve their
+original component/reference questions. Their historical candidate status is not
+the publication or qualification status of the released Continuity engine.
 
 ### Authenticated migration is another separate research lane
 
@@ -386,45 +405,27 @@ The exact status and non-claims are in
 frozen phase-1 bytes remain in
 [`docs/migration/MIGRATION_CONTEXT_V1.md`](docs/migration/MIGRATION_CONTEXT_V1.md).
 
-## Retained 0.1.5 feature and research matrix
+## Released 0.2.1 capability and evidence map
 
-Legend: ✅ implemented & exercised · 🟡 partial / scaffolded · ⛔ planned, not started.
+| Surface | Released capability | Evidence and scope |
+| --- | --- | --- |
+| Rust SDK | Twelve registry crates, including owned SDK and host policy store | [Installation guide](https://github.com/billlza/q-periapt/blob/v0.2.1/docs/SDK_GETTING_STARTED.md#maintenance-package-selection) and [frozen registry verification](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/release/0.2.1/publication/registry/REGISTRY_ARCHIVE_DOWNLOADS.json) |
+| Native and language SDKs | SDK C ABI 2 with 51 exports; Apple, Android/JVM, JavaScript/WASM and native distributions | [0.2.1 installation guide](https://github.com/billlza/q-periapt/blob/v0.2.1/docs/SDK_GETTING_STARTED.md#maintenance-package-selection); target and consumer coverage are recorded per package |
+| Host policy persistence | Persist-before-activate, exclusive ownership, configured-policy reconciliation and independent online-root recovery | [Storage contract and qualification](docs/SDK_HOST_STORE.md); supported API/platform combinations are explicit |
+| TLS | Standard mutual-TLS entry and separate private ContextBound research groups | [Standard TLS](docs/SDK_STANDARD_TLS.md), [SDK connection](docs/SDK_CONNECTION.md) and [installed connection evidence](docs/SDK_INSTALLED_CONNECTION.md) |
+| Continuity | Confirmed bootstrap, accountable epoch rekeys, persistent recovery, Witness and account/device lifecycle | [Adoption](docs/continuity/ADOPTION_0_2.md), [0.2.1 packages](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.1) and [installed qualification](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/release/0.2.1/qualification/installed_coverage.json) |
+| Formal and computational security | Combiner binding reductions; separately scoped symbolic handshake and Continuity recovery results | [Evidence index](docs/EVIDENCE_INDEX.md) maps each statement to its proof, model and reproduction entry |
+| Native conformance and side channels | KAT/differential checks and selected binary-CT CI jobs | [Selected 0.2.1 CI record](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/release/0.2.1/evidence/ci/MAIN_WORKFLOWS.json); covered probes and targets do not imply whole-program CT |
+| Performance and resources | Source-bound SDK measurements and completed Continuity reference workloads | [SDK comparison](docs/SDK_X25519_TABLES.md) and [workload budgets](docs/continuity/SUPPORTED_WORKLOAD_BUDGETS_0_2.md); hardware, denominator and sample scope are retained |
 
-| Dimension | Target | Retained 0.1.5 ABI 2 source baseline |
-|---|---|---|
-| Auditable `no_std` core | dependency-free combiner + traits, builds bare-metal | ✅ `q-periapt-core` (zero crypto deps; `#![deny(unsafe_code)]` with ONE documented shared secure-wipe block; builds `thumbv7em-none-eabihf`) |
-| Hybrid KEM | ML-KEM-768 + X25519, with independently bounded algorithm-diversity research | ✅ ML-KEM-768 through the target-selected `q-periapt-mlkem-native-sys` boundary (`mlkem-native` v1.2.0) + X25519 (x25519-dalek) are wired. Exactly five little-endian AArch64 Apple/Linux/Android targets use the fixed native arithmetic/FIPS 202 profile; every other target, including Wasm, stays portable C. Real hybrid encap/decap round-trips run under `ContextBound` with expanded ML-KEM keys and under `CompatXWing` with the X-Wing seed-dk backend. The **enhanced** suite **ML-KEM-1024 + X25519** is instantiated end-to-end (real `HybridKem<MlKem1024,X25519>`, ACVP + differential + a pinned, independently cross-checked KAT) and is `ContextBound`-only. **ML-KEM-512** (L1) also has a verified backend, so the FIPS-203 family (512/768/1024) is ACVP + differential covered for agility. The old timing-leaky/unmaintained PQClean-HQC adapter and `hqc` feature are gone from the publishable graph; suite code `3` is tombstoned. RustCrypto `hqc-kem 0.1.0-rc.0` lives only in the `publish = false` HQC-v5/FIPS-207-draft shadow crate, with deterministic round-trip/size research tests but no product-suite, ABI, official-IPD-conformance, or final-standard claim. |
-| Combiner profiles | `CompatXWing` (byte-compatible control) + `ContextBound` (binding) | ✅ both profiles implemented over a trait XOF and wired to **SHA3-256** through RustCrypto `sha3` 0.10.9. The Mac gate separately enforces seed-dk profile non-regression and an O3/codegen-matched `expanded_fips203_2400` `hybrid_core` native/portable ContextBound estimand. The latter excludes FFI and OS RNG and is not a complete-ABI or competitor comparison. Exact quantitative results are published only while `artifact/results.json` selects a fresh clean controlled proof-schema-v8 run under budget schema v10; without a selected proof the claim reads as pending. |
-| Combiner safety guards | canonical metadata + C2PRI + X-Wing-safe backend guards, 32-byte length checks, implicit rejection | ✅ `CompatXWing` rejects non-empty suite/context or a nonzero policy version before XOF/backend/output work and hard-checks all four absorbed fields are exactly 32 bytes; `HybridKem::new` rejects the omitted first-slot backend unless both `Kem::C2PRI` and `Kem::COMPAT_XWING_SAFE` are true, with contradictory third-party declarations failing closed as `Error::PolicyDenied`; `ct_eq`/`ct_select32` provide the branch-free implicit-rejection primitive |
-| Signatures | ML-DSA-44/65/87, SLH-DSA | ✅ the full FIPS-204 family **ML-DSA-44/65/87** (`fips204` 0.5.0) wired & tested (NIST ACVP — external/pure deterministic and hedged, non-empty context, and SHAKE-128 pre-hash modes — + an independent RustCrypto `ml-dsa` differential); ML-DSA-65 is the default, ML-DSA-87 the enhanced-mode (L5) signature. Vendored internal-interface vectors remain explicit, **unwired reference data** and are not claimed as backend conformance. **SLH-DSA-SHA2-128s/192s/256s** (fips205) — with **NIST ACVP conformance** (`acvp_slhdsa.rs`) — are behind the off-by-default `slh-dsa` feature |
-| Crypto-agility / policy | signed policy, downgrade/equivocation state, atomic suite decision | ✅ `q-periapt-policy`: strict TOML loading (`Policy::from_toml`) + domain-separated signed-policy verification (`Policy::load_signed` / `load_signed_monotonic`); `(version, SHA3-256(exact bytes))` rollback/equivocation state; closed, private-field `ResolvedSuite` selected against concrete locally supported suites. Authentication, parsing, or resolution failure is returned as an error; there is no fallback-success API. |
-| Authenticated migration contract | canonical commitment plus bounded authenticated-transition research above ABI 2 | 🟡 phase 1 is frozen; the `publish = false` V2 reference candidate implements typed transition/state/decision bytes and a process-service reference whose role-specific typestates follow Tamarin's I -> responder accept/R -> initiator accept order independently of KEM direction. R is exposed only after durable reservation release and same-process key/cache retention. IPC is schema/domain V2 only; new-nonce exact replay can recover a lost response only while the same process/key lives, never across restart. Independent vectors and bounded MIG-BIND/MIG-ROLLBACK/MIG-AGREE/MIG-FLOOR model gates remain research evidence. It does **not** change ABI 2 or establish production permissions, protected-witness durability, hostile-host isolation, device interoperability, unbounded-state security, crash-durable accepted keys/responses, or formal-to-Rust refinement. |
-| KATs / differential tests | MLKEM768-X25519 draft history + current CFRG draft + FIPS 203 ACVP vectors, multi-backend differential | 🟡 the 3 official historical `draft-connolly-cfrg-xwing-kem-10` vectors remain byte-exact. The official MLKEM768-X25519 vector in CFRG `concrete-hybrid-kems-04` Appendix B.2 (repository vector-0 fixture) checks keygen, encapsulation, and decapsulation. A separate locally derived same-length ciphertext mutation checks deterministic implicit rejection; that invalid-ciphertext result is not an official-vector oracle. This is draft conformance, not an RFC or full-vector-set claim. **Multi-backend differential PASSES** (`src/differential.rs`) — the target-selected release-graph `mlkem-native` ML-KEM-512/768/1024 vs RustCrypto `ml-kem`, X25519 vs `orion` + RFC 7748, and the full `HybridKem` reconstructed with independent ML-KEM/X25519 components while using the same RustCrypto SHA3 implementation; the independent official/reference KATs separately protect the combiner bytes. Release-graph `fips204` ML-DSA-44/65/87 is compared with RustCrypto `ml-dsa` (byte-identical keygen + signatures, cross-verification both directions, tamper rejection). **NIST ACVP** ground-truth conformance PASSES (`src/acvp.rs`) for ML-KEM-512/768/1024 (60 cases each, incl. implicit rejection) and ML-DSA-44/65/87 external/pure deterministic + hedged, non-empty-context, and HashML-DSA SHAKE-128 pre-hash modes. Internal-interface vectors are retained but deliberately unwired and do not count as passing cases; `externalMu=true`, internal μ-entry, and non-SHAKE128 pre-hash modes remain out of scope. **SLH-DSA-SHA2-{128,192,256}s** (FIPS 205) also have NIST ACVP conformance under the `slh-dsa` feature. |
-| Side-channel CI | indistinguishability gate + binary-CT matrix; dudect local diagnostic | 🟡 failure-path indistinguishability / implicit rejection is a **hard gate** (`ctstats/`); the CI contract runs `ct_verify` plus self-validating ML-KEM-512/768/1024 shipped-provider decapsulation probes under Valgrind/Memcheck-TIMECOP on x86_64 + aarch64. Each ŝ+z probe requires exact zero reports and its planted control must report positive. `fips203` failed the cited historical run and was replaced; portable-only `mlkem-native` results captured before target selection are historical. Fresh x86_64-portable and aarch64-native source-bound runs and receipts are required. Dudect timing is local-only, other primitive paths are not covered, and riscv64/wasm32 remain unverified at binary level. |
-| Cross-platform build | ISAs: x86_64 / aarch64 / riscv64gc / wasm32 / embedded · OSes: Linux / macOS / Windows | 🟡 CI `cross` builds the core/KEM across the declared ISA targets and `no_std` builds `thumbv7em-none-eabihf`. The tag-bound `abi2-platforms-v0.1.5` pipeline rebuilds the formal Linux x86_64/aarch64 SDK archives (GLIBC 2.35 ceiling, SONAME/pkg-config/CMake consumers). Windows x64 MSVC still builds and is exercised under PE/REPRO, producer-path-scan, and `/W4 /WX` gates, but remains an unsigned unsupported diagnostic outside the formal candidate, manifest, attestation, receipt, and release assets. riscv64/wasm32/embedded remain build-only lanes without packaged release evidence. |
-| FFI / bindings | C ABI + Swift + Kotlin/JVM + Android AAR/JNI + WASM | 🟡 the stable-version **ABI 2** source/crate contract has nine exact dynamic `q_periapt_*` exports: metadata (5), signed-policy decision, OS-CSPRNG atomic key generation, OS-CSPRNG encapsulation, and decapsulation. The first dynamically allocated Rust-owned policy-bound context copy has one `ZeroizingVec` RAII owner established before allocation and is wiped on normal return, error, or unwind; caller buffers, marshalling copies, registers, paging, and abort remain outside that guarantee. Static archives constrain that public namespace but retain unsupported hidden bridge link symbols and therefore assume a trusted same-process consumer. The Apple stable lane publishes a Developer ID-signed, exact-static-only XCFramework ZIP for macOS/iOS `binaryTarget` consumption under `v0.1.5`. Apple notarization is not applicable to this SDK payload because it contains no standalone executable or notarizable bundle; the final consuming macOS product still requires its own signing and notarization. That asset is an Apple-only SDK, not a production binary or a complete Git-URL Swift package. The companion `abi2-platforms-v0.1.5` target contains the four-ABI Android AAR (with an API 35 / 16 KiB-page emulator runtime-evidence bundle) and GNU/Linux x86_64+aarch64 SDK archives. The original public cohort is recorded at `v0.1.5-verified-cohort`; the later platform r4 distribution is published and has its independent `abi2-platforms-v0.1.5-r4-verified` record. Physical-device and current-source performance evidence remain separately scoped and pending, and historical proofs are not promoted. Android JNI consumes rather than duplicates the contract. Deterministic/X-Wing/combine checks remain internal Rust/WASM conformance evidence rather than a native product bypass. The former `proc-macro-error2` advisory path was removed with `libcrux`/hax and `cargo audit --deny warnings` is clean, without an ignore, for the Rust dependency graph. RustSec does not audit the vendored C provider. Internal review of cryptographic/C-FFI/ABI contracts, same-source device/performance evidence, clean signed provenance, and platform distribution attestation remain production-promotion requirements; they are not claimed by the package version alone. |
-| Transport / P99 | private-use rustls research groups, RFC 10024 baseline, HPKE-shaped demo, netem P99 harness | 🟡 `q-periapt-tls-demo` supplies a loopback server-authenticated hybrid handshake in two suites plus a report-only P99 bench. `q-periapt-rustls` exposes only private-use `0xFE01`/`0xFE02` research groups over the Q-Periapt combiner. Its Compat client expands the stable 32-byte seed once per in-flight handshake and retains the 2,400-byte (about 2.4 KiB) decapsulation key in a non-Clone zeroizing prepared owner through completion, avoiding rustls-side repeat key generation. This is process-local direct Rust integration: there is no global secret-key cache and no C-ABI surface. A feature-gated rustls/aws-lc RFC 10024 `0x11EC` contract is a separate comparison baseline; it neither uses nor validates Q-Periapt's combiner and is not independent cross-implementation interoperability evidence. |
-| Asynchronous identity/prekeys/ratchet/multi-device | component-conformant PQXDH + Triple Ratchet/SPQR reference plus a separately specified Sesame-compatible manager, followed by Continuity research deltas | 🟡 G1 partial: selected source revisions, a non-normative exact version+digest lifecycle model, candidate role-ordered Bootstrap/RootTransition bytes, and a strict four-quadrant `PrekeySelectionV1` with independent Python full-byte correspondence/frozen SHA3 vectors are present; there is no manifest verifier, lease/consumption/tombstone state, context-advance API, credential/prekey/directory protocol, production session crate, outer wire decoder, persistent ratchet, recovery adapter, key transparency, FS/PCS, interoperability, or deployment claim |
-| Auditability tooling | CBOM / SBOM / migration scanner | 🟡 `q-periapt-cli` workspace member emitting CycloneDX CBOM/SBOM in CI |
-| Formal models | EasyCrypt combiner binding + Tamarin & ProVerif handshake models | ✅ EasyCrypt: `bind_le_cr` **machine-checked** as a generic transcript-projection collision bound; CT/PK instantiate standard X-BIND games and CTX is a separately labeled local wrapper projection. `encode_inj` is a **proved lemma**; **0 admits**. The pinned-source container gate re-runs `BindingViaCR.ec`, seven **proof-dependency regression controls**, and the non-normative Lifecycle/Prekey LP8 projection/omission diagnostics; its apt/opam dependency closure is not bit-reproducible, and none of these checks is a Rust refinement or protocol proof. Tactic failure is not called logical necessity. Semantic necessity is claimed only for checked countermodels, including the probability-one `K = bottom` context countermodel when the explicit-rejection wrapper game omits `K != bottom`. The symbolic handshake is checked by **Tamarin (5 lemmas)** and **ProVerif (6 exact queries)**, including authenticated context agreement as well as authentication and hybrid robustness. |
-
-> The mechanized formal scope is deliberately bounded and stated honestly. The
-> machine-checked theorem establishes that the `ContextBound` combiner's standard
-> `MAL-BIND-K-CT`/`K-PK` claims, plus the separately identified non-standard K-CTX
-> syntactic extension, reduce **only** to collision-resistance of the
-> hash, with no binding assumption on the component KEMs — the canonical encoding is
-> modeled concretely and its injectivity is proved. Honest residuals (see
-> [`docs/BINDING_SECURITY.md`](docs/BINDING_SECURITY.md)): `H`'s collision-resistance
-> is a modeling assumption; IND-CCA2 robustness is argued on paper, not mechanized;
-> there is no spec↔implementation linkage proof; `X-BIND-CT-*` is structurally
-> impossible for an implicitly-rejecting ML-KEM and is **not** claimed; and
-> `ContextBound` is **not** "stronger binding than X-Wing" (same malicious ceiling)
-> — its edge is assumption-minimality and proof coverage, not a stronger guarantee.
+The [retained 0.1.5 overview](https://github.com/billlza/q-periapt/blob/v0.1.5-verified-cohort/README.md)
+records that release's nine-function ABI, dependency versions and qualification
+stages. It is historical evidence rather than the current feature matrix.
 
 ## Stable release targets and published history (ABI 2)
 
 The current SDK and Continuity downloads are listed in the
-[0.2.0 release record](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0). Both official GitHub release pages carry
+[0.2.1 release record](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1). Both official GitHub release pages carry
 checksums, and the Rust packages have independent crates.io checksums.
 
 The 0.1.0 through 0.1.2 stable tags were never published.
@@ -456,6 +457,8 @@ about whether 0.1.4 shipped.
 
 | Tag | Scope | Toolchain | Status |
 |---|---|---|---|
+| [`v0.2.1`](https://github.com/billlza/q-periapt/releases/tag/v0.2.1) | Signed XCFramework and complete Swift SDK | Rust 1.98.1 | Published 2026-12-05 |
+| [`abi2-platforms-v0.2.1`](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.1) | Platform SDKs and Continuity distributions, including Apple Continuity r1 | Rust 1.98.1 | Published 2026-12-05 alongside the twelve crates.io packages |
 | [`v0.2.0`](https://github.com/billlza/q-periapt/releases/tag/v0.2.0) | Signed XCFramework and complete Swift SDK | Rust 1.98.1 | Published 2026-11-17 |
 | [`abi2-platforms-v0.2.0`](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.0) | SDKs and Continuity distributions | Rust 1.98.1 | Published 2026-11-17 alongside the twelve crates.io packages |
 | [`abi2-platforms-v0.1.5-r4`](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.1.5-r4) | Maintained Android AAR, canonical runtime and full/minimal AGP consumer evidence, GNU/Linux x86_64+aarch64 SDK tars; library SemVer 0.1.5 | Rust 1.96.1 | Published immutable on 2026-09-08; independent record at `abi2-platforms-v0.1.5-r4-verified`; preferred 0.1.5 Android/Linux distribution |
@@ -477,17 +480,17 @@ about whether 0.1.4 shipped.
 | [`v0.1.0-alpha.1`](https://github.com/billlza/q-periapt/releases/tag/v0.1.0-alpha.1) | Apple XCFramework research alpha | — | Historical |
 
 For the original 0.1.5 transaction, see the
-[historical release notes](artifact/stable-release-notes.md). For 0.2.0 use
-the [verified tag and package manifests](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0) and the checksums on the
+[historical release notes](artifact/stable-release-notes.md). For 0.2.1 use
+the [verified tag and package manifests](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1) and the checksums on the
 two release pages above.
 
 ## Quickstart
 
-For an installed package, follow the [0.2.0 installation guide](https://github.com/billlza/q-periapt/blob/main/docs/SDK_GETTING_STARTED.md).
+For an installed package, follow the [0.2.1 installation guide](https://github.com/billlza/q-periapt/blob/v0.2.1/docs/SDK_GETTING_STARTED.md#maintenance-package-selection).
 To build the matching source, use the toolchain selected by the checkout.
 
 ```sh
-git clone --branch v0.2.0 https://github.com/billlza/q-periapt.git q-periapt
+git clone --branch v0.2.1 https://github.com/billlza/q-periapt.git q-periapt
 cd q-periapt
 
 cargo build --workspace          # build the implemented crates
@@ -525,13 +528,13 @@ extraction through dynamic/static pkg-config and CMake consumers, archive licens
 CycloneDX CBOM/SBOM, Android AAR/JNI packaging through four ABI slices and an isolated Java
 consumer compile, Kotlin/Panama, WASM Node, and the proof-to-byte manifest. The
 [Rust SDK package gate](docs/SDK_RUST_PACKAGE.md) exercises the twelve published
-Rust packages with an external consumer. The [verified 0.2.0 release record](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0)
+Rust packages with an external consumer. The [verified 0.2.1 release record](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1)
 identifies the independent registry and platform checks for the distributed bytes.
 
 The `artifact/rust-publish-contract.sh` job produces a pre-publication package-ready
 report by rebuilding archives without uploading them. Uploading involves separate
 checks for upload-API acceptance, crate-name ownership, publishing credentials and
-server-side policy acceptance. The [verified 0.2.0 cohort](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0) contains
+server-side policy acceptance. The [verified 0.2.1 cohort](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1) contains
 the registry receipt for all twelve public packages.
 
 ### Crate tree
@@ -581,114 +584,29 @@ CT attestation. The differential testing (the whole KEM chain — ML-KEM-768, X2
 and the full hybrid — vs independent implementations) proves *output equality*, never
 CT equality.
 
-## Historical 0.1.5 status & disclaimer
+## Integration and assurance scope
 
-The dependencies and evidence in this section describe the retained 0.1.5
-source contract. For 0.2.0, use the current dependency policy and readiness
-ledger linked above; the historical results are not transferable.
-
-This is a **research artifact for a doctoral thesis**, not a product.
-
-- **Not FIPS-validated. Not production-ready.**
-- **What is real now** (each grounded in committed code — read it before relying on
-  any of it):
-  - Real third-party backends are wired in `q-periapt-backends`: ML-KEM-512/768/1024
-    via the target-selected `q-periapt-mlkem-native-sys` safe boundary over `mlkem-native`
-    v1.2.0, ML-DSA-44/65/87 via `fips204` 0.4.6, SHA3/SHAKE via
-    `sha3` 0.10.9, and X25519 via x25519-dalek, with SLH-DSA (fips205) behind an
-    off-by-default feature. The former `pqcrypto-hqc` feature was retired rather than
-    suppressing three maintenance advisories or carrying a known timing-leaky C path. The hybrid KEM round-trips under
-    `ContextBound` with expanded ML-KEM keys and under `CompatXWing` with the
-    X-Wing seed-dk ML-KEM-768 backend.
-  - The byte-exact construction KAT retains the 3 official historical
-    `draft-connolly-cfrg-xwing-kem-10` vectors and adds the official CFRG
-    `draft-irtf-cfrg-concrete-hybrid-kems-04` Appendix B.2 vector (stored as the
-    repository vector-0 fixture)
-    (`q-periapt-backends/src/xwing_kat.rs`). The identical MLKEM768-X25519
-    construction is now in that CFRG draft, which remains a non-RFC work in progress.
-    Beyond that, the **full NIST ACVP conformance set passes** (`src/acvp.rs`):
-    ML-KEM-512/768/1024 + ML-DSA-44/65/87 (incl. the broader signature modes) and
-    SLH-DSA-SHA2-{128,192,256}s. That is conformance to the published vectors — **not**
-    CMVP/CAVP certification (no formal FIPS validation is claimed).
-  - Combiner safety guards are implemented: `CompatXWing` hard-checks all four
-    absorbed fields are exactly 32 bytes (`q-periapt-core` `combine`);
-    `HybridKem::new` forbids any backend that is not explicitly
-    both `Kem::C2PRI` and `Kem::COMPAT_XWING_SAFE` under `CompatXWing`
-    (`Error::PolicyDenied`), confining expanded/imported ML-KEM keys to
-    `ContextBound` and preventing X25519 from occupying the omitted
-    first slot; and
-    `ct_eq`/`ct_select32` give the branch-free implicit-rejection primitive with a
-    side-channel-safe, secret-free `Error`.
-  - `q-periapt-policy` does strict TOML loading **and** domain-separated
-    signed-policy verification. `Policy::load_signed_monotonic` authenticates the
-    exact policy bytes via an injected verifier, rejects rollback and same-version
-    equivocation using persisted `(version, digest)` state, and resolves a closed
-    suite/profile/key-format/version decision against the runtime's concrete suites.
-    Verification or resolution failure remains an error; it is never converted into
-    a default-success posture.
-  - The EasyCrypt binding theorem is **machine-checked** with 0 admits, and
-    `encode_inj` is now a proved lemma rather than an axiom
-    (`formal/easycrypt/BindingViaCR.ec`); CI hard-gates against any reintroduced
-    `admit`/`sorry`.
-- **`Secret`** securely zeroizes its own storage on drop (volatile write + compiler
-  fence — the `zeroize` technique, inlined to keep the core dependency-free) and is
-  **not** `Clone`/`Copy`, preventing implicit owner duplication. A caller can still
-  copy bytes obtained through `as_bytes`; those copies are caller-managed. The core
-  is `#![deny(unsafe_code)]` with that single, documented shared wipe block as the only `unsafe`.
-  The process-local Compat rustls path similarly owns one expanded 2,400-byte
-  decapsulation key per in-flight handshake in a non-Clone RAII owner; the stable
-  serialized private key remains the 32-byte seed. The native FFI's first dynamic
-  policy-context copy has a separate RAII wipe owner. Neither mechanism creates a
-  global secret-key cache, a C-ABI prepared-key API, or a full-runtime erasure claim.
-- **Still required for production promotion** (do not infer these from historical
-  public prereleases or the current stable-version source contract): capturing fresh target-specific `mlkem-native` binary-CT cells
-  for x86_64 portable and aarch64 native builds, extending binary-level CT to
-  the other primitive paths and ISAs, production/standardized rustls interoperability,
-  and ML-DSA `externalMu=true`, internal-interface, and non-SHAKE128 pre-hash
-  ACVP modes. The vendored internal vectors are reference data only and are not wired
-  to the release-graph backend. **Done since earlier drafts** (no longer pending): the
-  NIST ACVP sets for ML-KEM-512/768/1024 and ML-DSA-44/65/87 external/context/hedged/
-  SHAKE-128 pre-hash modes, plus SLH-DSA; the multi-backend differentials; the
-  `ContextBound` reference vectors, the cargo-fuzz targets, and **both** the Tamarin and
-  ProVerif machine-checked handshake proofs (`formal/`).
-- **The former PQClean-HQC path is historical evidence, not a current gate or hedge**:
-  its decoder had documented data-dependent timing and its dependency chain was
-  unmaintained, so it was removed from the publishable graph. The recorded 193/22,849
-  Memcheck counts remain provenance for older-source experiments only. The current
-  constant-time gate validates itself with a synthetic planted secret-indexed leak.
-  The separate HQC-v5/FIPS-207-draft RustCrypto shadow has its own research boundary and makes
-  no binary-CT, production-readiness, ABI, or final-standard claim.
-- The wired backends use pinned dependency versions, including pre-1.0 dependencies.
-  The vendored ML-KEM trust anchor is upstream `mlkem-native` v1.2.0 commit
-  `0ba906cb14b1c241476134d7403a811b382ca498`, with the immutable GitHub commit
-  archive SHA-256
-  `f1975616b99c86819fb959803b090370d206d2b5fc9639146b79ce846864d677`.
-  The supplemental canonical `git archive --format=tar HEAD mlkem` SHA-256 is
-  `77603845ef1bc00cfed17635d4d6844bbf2019b656a3baea8ab18041daa74396`.
-  Exactly the five allowlisted little-endian AArch64 Apple/Linux/Android targets compile
-  upstream native arithmetic and a fixed per-target FIPS 202 assembly profile
-  (Armv8.4-A SHA3 on `aarch64-apple-darwin` and `aarch64-apple-ios-sim`, Armv8-A
-  scalar elsewhere); all other targets compile portable C. Upstream HOL-Light results apply only to the selected
-  upstream assembly source/object routines under their stated preconditions. They do not
-  prove this integration's downstream reassembly, Rust/C wrapper, full ABI, or final
-  package. RustSec scans Rust package metadata and does **not** inspect
-  vendored C for vulnerabilities, undefined behavior, side channels, or license correctness.
-  A clean dependency-advisory scan is necessary but is not an independent cryptographic,
-  side-channel, C/FFI, or ABI audit.
-
-Use it to read, learn from, and critique the *composition and CI methodology*. Do
-not deploy it.
+The [embedding guide](docs/EMBEDDING_READINESS.md) identifies the released
+interfaces, selected platform execution and host obligations. The
+[security policy](SECURITY.md) records supported publications and reporting.
+The [evidence index](docs/EVIDENCE_INDEX.md) keeps protocol assumptions, model
+coverage, physical-device observations, package readback and benchmark conditions
+attached to the claims they support. Historical 0.1.5 observations remain at the
+[verified historical source](https://github.com/billlza/q-periapt/blob/v0.1.5-verified-cohort/README.md).
 
 ## Docs
 
-Authoritative documents (refined as the code lands):
+Current navigation and versioned research documents:
 
 - [`docs/BINDING_SECURITY.md`](docs/BINDING_SECURITY.md) — **binding/committing security** (authoritative): target notion (`MAL-BIND-K-CT`/`K-PK`), construction, the machine-checked EasyCrypt reduction, honest claim vs X-Wing ✅
 - [`docs/COMBINER_SPEC.md`](docs/COMBINER_SPEC.md) — combiner definition + test-vector plan ✅
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — core/backend split, trait surface ✅
 - [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) — assets, adversary, mitigations ✅
 - [`docs/COMPETITIVE_ANALYSIS.md`](docs/COMPETITIVE_ANALYSIS.md) — primary-source capability/evidence boundaries for MLKEM768-X25519, PQ3, and the current Signal stack; no aggregate ranking ✅
-- [`docs/CONTINUITY_RESEARCH.md`](docs/CONTINUITY_RESEARCH.md) — **future-only** component-reference and Sesame-manager integration lane, research hypotheses, performance/privacy budgets, and evidence gates ✅
+- [`docs/EVIDENCE_INDEX.md`](docs/EVIDENCE_INDEX.md) — public release, package, proof, runtime and performance evidence with exact scope
+- [`CHANGELOG.md`](CHANGELOG.md) — released changes and packaging revisions
+- [`docs/continuity/ADOPTION_0_2.md`](docs/continuity/ADOPTION_0_2.md) — adopted Continuity 0.2.0 contract
+- [`docs/CONTINUITY_RESEARCH.md`](docs/CONTINUITY_RESEARCH.md) — retained early component/reference research plan; the adopted contract and released engine have their own evidence
 - [`docs/ROADMAP.md`](docs/ROADMAP.md) — milestones M0–M5 and exit criteria ✅
 - [`formal/easycrypt/README.md`](formal/easycrypt/README.md) — the mechanized binding proof: `BindingViaCR.ec`, scope, and how to reproduce `make check` ✅
 - [`docs/policy/default.policy.toml`](docs/policy/default.policy.toml) — example agility policy ✅

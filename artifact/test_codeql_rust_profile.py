@@ -498,8 +498,9 @@ class RustProfileTests(unittest.TestCase):
 
     def test_windows_profile_compiles_real_test_harnesses_for_platform_macro_coverage(self) -> None:
         commands = {label: args for label, _cwd, args in compiler_commands(Path("/source"), "windows")}
-        self.assertEqual(set(commands), {"host-store", "engine-unit", "engine-connection", "continuity-c-unit"})
+        self.assertEqual(set(commands), {"host-store", "cli-report-unit", "engine-unit", "engine-connection", "continuity-c-unit"})
         self.assertEqual(commands["host-store"], ["check", "-p", "q-periapt-host-store", "--all-targets"])
+        self.assertEqual(commands["cli-report-unit"], ["test", "--no-run", "-p", "q-periapt-cli", "--bin", "qperiapt", "--all-features"])
         self.assertEqual(commands["engine-connection"], ["check", "--test", "owned_connection", "--all-features"])
         for name in ("engine-unit", "continuity-c-unit"):
             self.assertEqual(commands[name], ["test", "--no-run", "--lib", "--all-features"])

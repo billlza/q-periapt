@@ -2,7 +2,7 @@
   "schema": "qperiapt-joc-single-source/1",
   "input_entry": "main.tex",
   "output": "joc-submission.tex",
-  "output_sha256": "a3709e3f5a5c3df1422ef6a6bc3c22d06cb81398af37f41ce869608147cd8f0a",
+  "output_sha256": "78a1644f180a8df466dadd69281db2f1296011264013278889343fd4dbca7865",
   "inputs": {
     "acquisition-nonadditivity.tex": {
       "sha256": "0311dfc66f4592921e1c1ff876d406dab47edc24969791e0341309be003364e8",
@@ -53,8 +53,8 @@
       "bytes": 1491
     },
     "discussion.tex": {
-      "sha256": "e933e4db7bae3c8231a9c96e3d5ae907ccb5b72bac96cb23e04d0d78fe1a25bc",
-      "bytes": 2782
+      "sha256": "e0d7fe75aaba3c240b07f0083b033272cf9c8c9882c90e7359af59f9c8003f1e",
+      "bytes": 2811
     },
     "established-results.tex": {
       "sha256": "990f4adcfa9f735ce7b5025ff1caff606be09f0be6ba50667298f670006859f3",
@@ -73,8 +73,8 @@
       "bytes": 12083
     },
     "introduction.tex": {
-      "sha256": "7fbad5db3ef7e8dac8c165e114b60f727a80a0677a594f3826e0c7ff1b7407c1",
-      "bytes": 5169
+      "sha256": "8f00b091202513a74ae80367acee21b0f4dc2ae264026526adff82d4f53a7cfa",
+      "bytes": 5152
     },
     "joint-continuation.tex": {
       "sha256": "f1e354e6df0e7e18290588f70286c0869f42cb8cf79d136409db2bba4c6070c6",
@@ -137,8 +137,8 @@
       "bytes": 10771
     },
     "persistence-optimization.tex": {
-      "sha256": "ebe945ad3b3f88f533efb3d09aac8ff2da252dfac491963e91fe1dcc6b89151f",
-      "bytes": 2872
+      "sha256": "2e7ae786bb8afedf26b8b94579950aa15ae9b3408f372fc8faf47ab110533cc3",
+      "bytes": 2916
     },
     "preamble.tex": {
       "sha256": "ba0ce28963e739108e4855e44015e1469e90993ea42c72f5c2109b5cafc42291",

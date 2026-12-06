@@ -12,6 +12,22 @@ Some 0.2.0 archives include a README written before publication. To check the
 version in the public registry, run `cargo info q-periapt-sdk@0.2.0 --registry crates-io`.
 The release links above identify the matching platform downloads.
 
+## Maintenance package selection
+
+These instructions select the matching 0.2.1 packages. The preceding links identify the published 0.2.0 cohort. Each GitHub release supplies a `SHA256SUMS` file for verifying its downloads.
+
+| Platform | Start with 0.2.1 |
+| --- | --- |
+| Rust | In an existing Cargo project, run `cargo add 'q-periapt-sdk@=0.2.1'`. The minimum Rust version is 1.90. |
+| CLI | Run `cargo install --locked --version 0.2.1 --features sdk-cbom q-periapt-cli` and check `qperiapt --version`. |
+| Swift | Extract the [signed Swift SDK](https://github.com/billlza/q-periapt/releases/download/v0.2.1/QPeriapt-Swift-SDK-0.2.1.zip) and add its `QPeriaptSDK` product to your Xcode target. Persistent sessions use the separate [Continuity Swift package](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/QPeriaptContinuity-Apple-0.2.1-r1.zip) and its `QPeriaptContinuity` product. |
+| Android | Extract the [Android SDK](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-android-sdk-0.2.1.tar.gz), add its `maven/` directory as a Gradle repository, and select `dev.qperiapt:q-periapt-android:0.2.1`. Persistent sessions use the [Continuity Maven bundle](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-continuity-android-0.2.1-maven.zip). |
+| Kotlin/JVM | For GNU/Linux x86_64, extract the [JVM SDK](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-jvm-0.2.1-x86_64-unknown-linux-gnu.tar.gz) and add `dev.qperiapt:q-periapt-hybrid:0.2.1` from its file Maven repository. The SDK requires JDK 25. |
+| Node and browser | Install the [WASM tarball](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-sdk-wasm-0.2.1.tgz) with npm. Browser ESM uses `q-periapt-sdk-wasm/web` and `await initialize()`. |
+| C | Choose the `q-periapt-c-abi2-0.2.1` archive matching your operating system and architecture on the [platform release](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.1). The installed archive includes the header and a smoke-test consumer. |
+
+For persistent sessions in a Linux C application, extract the Continuity native ZIP for your architecture. Use `include/qpc_owner.h` and the stable ABI declaration at `include/abi/qpc-owner-v1.json`. Compare the glibc version reported by `getconf GNU_LIBC_VERSION` with the required symbol versions in `PACKAGE_CONTENTS.json`. The native package guide includes instructions for building on the deployment system. [Linux native package guide](continuity/NATIVE_DISTRIBUTION_0_2_1.md#produce-from-the-installed-package-qualification)
+
 ## Choose your language
 
 | Platform | Download | Installation |

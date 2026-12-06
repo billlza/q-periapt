@@ -31,7 +31,7 @@ from release_binary_scan import scan_release_file
 from third_party_licenses import verify as verify_licenses
 
 ROOT = Path(__file__).resolve().parent.parent
-NAME, VERSION = "q-periapt-continuity-android", "0.2.0"
+NAME, VERSION = "q-periapt-continuity-android", "0.2.1"
 COORDINATE = f"dev.qperiapt:{NAME}:{VERSION}"
 PREFIX = f"{NAME}-{VERSION}"
 MAVEN = f"maven/dev/qperiapt/{NAME}/{VERSION}"
@@ -44,7 +44,7 @@ MAX_BYTES, MAX_ENTRY, MAX_MEMBERS = 128 * 1024**2, 64 * 1024**2, 2048
 INPUT_KIND = "qperiapt.continuity_android_distribution_inputs"
 METADATA = "META-INF/qperiapt/distribution.json"
 MANIFEST = (b'<manifest xmlns:android="http://schemas.android.com/apk/res/android" '
-            b'package="dev.qperiapt.continuity.android" android:versionName="0.2.0">'
+            b'package="dev.qperiapt.continuity.android" android:versionName="0.2.1">'
             b'<uses-sdk android:minSdkVersion="23"/></manifest>\n')
 AAR_METADATA = b"aarFormatVersion=1.0\naarMetadataVersion=1.0\nminCompileSdk=23\n"
 POM = (f'<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>'
