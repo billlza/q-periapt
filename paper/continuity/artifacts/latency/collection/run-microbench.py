@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Run the release microbenchmark once, retain clocks and machine/build provenance."""
 import argparse, datetime, hashlib, json, os, pathlib, platform, subprocess, time
-from artifact_paths import artifact_path
+import runpy
 
 ROOT = pathlib.Path(__file__).resolve().parent
+artifact_path = runpy.run_path(str(ROOT / 'artifact_paths.py'))['artifact_path']
 parser = argparse.ArgumentParser()
 parser.add_argument('--source', default='source')
 parser.add_argument('--target', default='target')

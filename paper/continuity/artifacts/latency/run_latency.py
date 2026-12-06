@@ -5,9 +5,10 @@ Requires Linux x86_64, Rust/Cargo 1.98.1 on PATH, a C compiler, and Cargo regist
 access (or a populated CARGO_HOME). Does not change the retained paper results.
 """
 import argparse, os, pathlib, shutil, subprocess, sys
-from prepare_sources import prepare
-from collection.artifact_paths import artifact_path
+import runpy
 ROOT=pathlib.Path(__file__).resolve().parent
+artifact_path = runpy.run_path(str(ROOT / 'collection' / 'artifact_paths.py'))['artifact_path']
+prepare = runpy.run_path(str(ROOT / 'prepare_sources.py'))['prepare']
 def main():
     p=argparse.ArgumentParser();p.add_argument('--work-dir',type=pathlib.Path,required=True);p.add_argument('--output-dir',type=pathlib.Path,required=True);a=p.parse_args()
     output = artifact_path(a.output_dir.parent, a.output_dir.name)

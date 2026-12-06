@@ -7,9 +7,10 @@ python analyze_latency.py --results-dir /path/to/new-results
 if not __debug__:
     raise SystemExit('Refusing optimized Python: validation requires assertions to remain enabled.')
 import argparse, csv, hashlib, json, math, pathlib, statistics, tarfile
-from collection.artifact_paths import artifact_path
+import runpy
 
 ROOT=pathlib.Path(__file__).resolve().parent
+artifact_path = runpy.run_path(str(ROOT / 'collection' / 'artifact_paths.py'))['artifact_path']
 NAMES=[('mlkem768_keygen','ML-KEM-768 key generation'),('mlkem768_encapsulate','ML-KEM-768 encapsulation'),('mlkem768_decapsulate','ML-KEM-768 decapsulation'),('mldsa65_keygen','ML-DSA-65 key generation'),('mldsa65_sign','ML-DSA-65 signing'),('mldsa65_verify','ML-DSA-65 verification')]
 HEADER=r'''% Means recomputed from the retained 358b921a raw timing batches.
 \begin{table}[t]

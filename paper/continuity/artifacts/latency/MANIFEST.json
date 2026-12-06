@@ -19,8 +19,8 @@
     },
     {
       "path": "analyze_latency.py",
-      "bytes": 8239,
-      "sha256": "74438f1900e0d18e44dd6be372f8653a831e841870fc71a12827ce4a9363979e"
+      "bytes": 8296,
+      "sha256": "88c2f59aec951e0db50d7aa76b05d202abb84bf5e4274f8c3b70cb48477bce34"
     },
     {
       "path": "build/build-protocol-delivery.log",
@@ -49,8 +49,8 @@
     },
     {
       "path": "collection/run-microbench.py",
-      "bytes": 4502,
-      "sha256": "46a3ae49e8b90522cb8315e29b9e3844595ff7d7d1b351de3c903dd348ea0cde"
+      "bytes": 4555,
+      "sha256": "0c24e27e7a1f2ba429528fdcdf1f0d21025b03486455a458f588159cb79547e5"
     },
     {
       "path": "harness/delivery/Cargo.toml",
@@ -204,8 +204,8 @@
     },
     {
       "path": "run_latency.py",
-      "bytes": 2779,
-      "sha256": "356f35db3b43b0b34c57b6a754062d3691300e9c4ad06d5187cfa98a36591b8b"
+      "bytes": 2870,
+      "sha256": "5093d604849c61b16db5b90212b73c6aa11dffe3adb23e912988c23f2cd7b278"
     },
     {
       "path": "sources/capture-source-inventory-606.json",
