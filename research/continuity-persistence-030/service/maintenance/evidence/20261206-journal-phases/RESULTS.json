@@ -1,0 +1,1660 @@
+{
+  "studies": [
+    {
+      "archive": "SLOT_COMPLETION.zip",
+      "decision": {
+        "at": "2026-12-06T00:11:10.983829+00:00",
+        "candidate": "ffdcfbfba094be04cafab253d5cff934da96d639",
+        "development": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7",
+        "summary": "实验候选保存在本地 performance/journal-parallel-030。开发线保留 b2eac39d。直接父提交对照中，本地四对吞吐只提高 0.27%，Witness 四对吞吐在全部八个区组下降，合并样本下降 8.48%。"
+      },
+      "linux": {
+        "witness-cli-rekey": 1.121887869,
+        "witness-native-delivery": 0.488039428,
+        "witness-native-rekey": 0.886175196
+      },
+      "mac": {
+        "binary_sha256": "f4f8435538c839fc1ba26e7a41fe43f1bc8461d8e2d5a94a4dbb97143b6cb026",
+        "completed_at": "2026-12-05T23:39:44.768825+00:00",
+        "epoch": 2,
+        "independent_provider": "51.0.1",
+        "original_keys": true,
+        "phases": {
+          "witness-cli-rekey": {
+            "coverage": 0.9978074788982032,
+            "diskutil_children": 0,
+            "exit": 0,
+            "s": 6.050463583,
+            "samples": 768,
+            "witness_seen": 1.0
+          },
+          "witness-native-delivery": {
+            "coverage": 0.9918910010600899,
+            "diskutil_children": 0,
+            "exit": 0,
+            "s": 3.702424917,
+            "samples": 471,
+            "witness_seen": 1.0
+          },
+          "witness-native-rekey": {
+            "coverage": 0.9949691624984341,
+            "diskutil_children": 0,
+            "exit": 0,
+            "s": 6.042322167,
+            "samples": 769,
+            "witness_seen": 1.0
+          }
+        },
+        "readbacks": {
+          "witness-first.bin": "e33963380304a903ab4439eb9fe8ce7d05c3d07c4eaed40fc79b78869e9c7552",
+          "witness-lost.bin": "e33963380304a903ab4439eb9fe8ce7d05c3d07c4eaed40fc79b78869e9c7552",
+          "witness-reverse.bin": "13e6a9760dba37e07d98a0eaaaea1df80efc0cb40be7f7c367889dc2c070c8c1"
+        },
+        "restarted": true,
+        "source": "ffdcfbfba094be04cafab253d5cff934da96d639",
+        "stats": {
+          "accepted": 449,
+          "completed_responses": 449,
+          "evicted_incomplete": 0,
+          "expired_queued": 0,
+          "last_operation_error": null,
+          "operation_errors": 0,
+          "queued_requests": 0,
+          "read_errors": 0,
+          "rejected_busy": 0
+        },
+        "tree": "1bee75ee21192396d56bc69a8220699849a6d540"
+      },
+      "other_file_opportunities": [
+        {
+          "counts": {
+            "apply": {
+              "in_flight_peer_began_too_soon": 22,
+              "later_peer_starts_during_own_full": 86,
+              "no_qualifying_peer_at_entry": 418,
+              "peer_already_begun_and_eligible": 80,
+              "peer_already_complete": 4,
+              "transactions": 524,
+              "two_order_final_full": 524
+            },
+            "reserve": {
+              "in_flight_peer_began_too_soon": 11,
+              "intervening_sync_or_resize": 36,
+              "later_peer_starts_during_own_full": 86,
+              "no_qualifying_peer_at_entry": 412,
+              "peer_already_begun_and_eligible": 65,
+              "transactions": 524,
+              "two_order_final_full": 488
+            }
+          },
+          "index": 0,
+          "profile": "local",
+          "raw": "fe2cfed779291f0852dd773ddc1b0622debf709486d97c0e635491d472bfe389",
+          "source": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7"
+        },
+        {
+          "counts": {
+            "apply": {
+              "in_flight_peer_began_too_soon": 2,
+              "later_peer_starts_during_own_full": 17,
+              "no_qualifying_peer_at_entry": 510,
+              "peer_already_begun_and_eligible": 11,
+              "peer_already_complete": 1,
+              "transactions": 524,
+              "two_order_final_full": 524
+            },
+            "reserve": {
+              "in_flight_peer_began_too_soon": 9,
+              "intervening_sync_or_resize": 36,
+              "later_peer_starts_during_own_full": 41,
+              "no_qualifying_peer_at_entry": 443,
+              "peer_already_begun_and_eligible": 35,
+              "peer_already_complete": 1,
+              "transactions": 524,
+              "two_order_final_full": 488
+            }
+          },
+          "index": 3,
+          "profile": "witness",
+          "raw": "9b50ba18951214ab8f74736ef374fda5899cab2687d40d7145f257ad613557b9",
+          "source": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7"
+        },
+        {
+          "counts": {
+            "apply": {
+              "in_flight_peer_began_too_soon": 27,
+              "later_peer_starts_during_own_full": 73,
+              "no_qualifying_peer_at_entry": 416,
+              "peer_already_begun_and_eligible": 77,
+              "peer_already_complete": 4,
+              "transactions": 524,
+              "two_order_final_full": 524
+            },
+            "reserve": {
+              "in_flight_peer_began_too_soon": 14,
+              "intervening_sync_or_resize": 36,
+              "later_peer_starts_during_own_full": 88,
+              "no_qualifying_peer_at_entry": 412,
+              "peer_already_begun_and_eligible": 57,
+              "peer_already_complete": 5,
+              "transactions": 524,
+              "two_order_final_full": 488
+            }
+          },
+          "index": 5,
+          "profile": "local",
+          "raw": "47f6248d9b194ff5e0d0eef9bc8e6bcbdbd951f3cc6e04beb182773dc333d54b",
+          "source": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7"
+        },
+        {
+          "counts": {
+            "apply": {
+              "in_flight_peer_began_too_soon": 1,
+              "later_peer_starts_during_own_full": 20,
+              "no_qualifying_peer_at_entry": 500,
+              "peer_already_begun_and_eligible": 23,
+              "transactions": 524,
+              "two_order_final_full": 524
+            },
+            "reserve": {
+              "in_flight_peer_began_too_soon": 1,
+              "intervening_sync_or_resize": 36,
+              "later_peer_starts_during_own_full": 49,
+              "no_qualifying_peer_at_entry": 454,
+              "peer_already_begun_and_eligible": 32,
+              "peer_already_complete": 1,
+              "transactions": 524,
+              "two_order_final_full": 488
+            }
+          },
+          "index": 6,
+          "profile": "witness",
+          "raw": "2c845325f99ebc96eba32a7d785ceeca3db2ebb45fde03638e3a753bf904eaba",
+          "source": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7"
+        }
+      ],
+      "parent": {
+        "binary_inputs_sha256": "ee039e06eaf979e2ed2eb9483633a2bf24640292d6ac1a7d86b1dfe6c872760b",
+        "cohorts": 64,
+        "completed_at": "2026-12-06T00:02:09.098068+00:00",
+        "design_sha256": "b8fd4e063f05f8172d77ef2a7bb8daed0259eee6a894cb515968d3d12127ef4f",
+        "effects": 3840,
+        "results": [
+          {
+            "blocks": [
+              1.2104266149491087,
+              0.8316623220025299,
+              1.0940608214769754,
+              0.9150226695236723,
+              1.132556888772378,
+              1.314667032454189,
+              1.3508308610605844,
+              0.8574517118941221
+            ],
+            "candidate": 91.756729,
+            "control": 84.2314165,
+            "metric": "offered_1k_epoch1_median_ms",
+            "passed": false,
+            "profile": "local-C1",
+            "qualifying": 0,
+            "ratio": 1.0893409230509619
+          },
+          {
+            "blocks": [
+              0.8917128003800426,
+              0.9478777921288581,
+              1.1160347914909359,
+              0.886417676166347,
+              1.1786386575140633,
+              1.1311761665966598,
+              1.130080059719803,
+              1.1570961281030756
+            ],
+            "candidate": 162.1974375,
+            "control": 149.8761245,
+            "metric": "offered_1k_epoch1_median_ms",
+            "passed": false,
+            "profile": "witness-C1",
+            "qualifying": 0,
+            "ratio": 1.0822099786814277
+          },
+          {
+            "blocks": [
+              0.9746891731335934,
+              1.0412802686513614,
+              1.081932062998827,
+              0.9684853525495695,
+              1.0125674982998722,
+              0.9875658417969444,
+              0.9943125651455451,
+              0.969311600654939
+            ],
+            "candidate": 17.00418783318152,
+            "control": 16.957568594669077,
+            "metric": "confirmed_per_second",
+            "passed": false,
+            "profile": "local-C4",
+            "qualifying": 0,
+            "ratio": 1.0027491699798932
+          },
+          {
+            "blocks": [
+              0.8600576422362338,
+              0.9673955163301332,
+              0.9631484667888303,
+              0.9621000996266816,
+              0.924749764545653,
+              0.8737052274528982,
+              0.8894539873717834,
+              0.8868530825685986
+            ],
+            "candidate": 11.764556227033502,
+            "control": 12.855250716391348,
+            "metric": "confirmed_per_second",
+            "passed": false,
+            "profile": "witness-C4",
+            "qualifying": 0,
+            "ratio": 0.915155720147322
+          }
+        ],
+        "source": {
+          "candidate": {
+            "revision": "ffdcfbfba094be04cafab253d5cff934da96d639",
+            "tree": "1bee75ee21192396d56bc69a8220699849a6d540"
+          },
+          "control": {
+            "revision": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7",
+            "tree": "ac29cc2fcf13d0e963079a5904aab5a64109c03e"
+          }
+        }
+      },
+      "phases": {
+        "effects": 768,
+        "sources": {
+          "candidate": "ffdcfbfba094be04cafab253d5cff934da96d639",
+          "parent": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7"
+        },
+        "windows": [
+          {
+            "counts": {
+              "apply": 524,
+              "apply/full": 524,
+              "apply/native-full": 547,
+              "apply/order": 1048,
+              "apply/other-full": 24,
+              "reserve": 524,
+              "reserve/full": 524,
+              "reserve/native-full": 557,
+              "reserve/order": 1048,
+              "reserve/other-full": 36
+            },
+            "device_wall_ns": {
+              "different_journals": 4064513088,
+              "full_union": 4994033843,
+              "multiple_full": 892303377,
+              "reserve_and_apply": 3169686805
+            },
+            "effects": 96,
+            "files": 8,
+            "index": 0,
+            "media_io": [
+              2096,
+              1048,
+              1300,
+              1281
+            ],
+            "ordered_pairs": 524,
+            "overlap": {
+              "apply/active_at_start": 512,
+              "apply/any_during": 516,
+              "apply/overlapping_full": 181,
+              "apply/unlike_phase": 497,
+              "reserve/active_at_start": 497,
+              "reserve/any_during": 520,
+              "reserve/overlapping_full": 179,
+              "reserve/unlike_phase": 496
+            },
+            "profile": "local",
+            "source": "parent",
+            "times_ns": {
+              "apply/cross_phase_caller_ns": 6401104052,
+              "apply/full_caller_ns": 2388445473,
+              "apply/other_full_caller_ns": 810278344,
+              "apply/other_same_phase_caller_ns": 6528839662,
+              "apply/phase_caller_ns": 8137249752,
+              "reserve/cross_phase_caller_ns": 6578983306,
+              "reserve/full_caller_ns": 2510019851,
+              "reserve/other_full_caller_ns": 809129254,
+              "reserve/other_same_phase_caller_ns": 7079446215,
+              "reserve/phase_caller_ns": 8508484757
+            },
+            "wall_ns": 5813871125
+          },
+          {
+            "counts": {
+              "apply": 524,
+              "apply/full": 524,
+              "apply/native-full": 524,
+              "apply/order": 524,
+              "apply/other-full": 24,
+              "reserve": 524,
+              "reserve/full": 560,
+              "reserve/native-full": 576,
+              "reserve/order": 524,
+              "reserve/other-full": 36
+            },
+            "device_wall_ns": {
+              "different_journals": 4379794929,
+              "full_union": 5438176389,
+              "multiple_full": 2850032168,
+              "reserve_and_apply": 3378059796
+            },
+            "effects": 96,
+            "files": 8,
+            "index": 1,
+            "media_io": [
+              1048,
+              1048,
+              1336,
+              1273
+            ],
+            "ordered_pairs": 524,
+            "overlap": {
+              "apply/active_at_start": 501,
+              "apply/any_during": 508,
+              "apply/overlapping_full": 487,
+              "apply/unlike_phase": 493,
+              "reserve/active_at_start": 493,
+              "reserve/any_during": 511,
+              "reserve/overlapping_full": 523,
+              "reserve/unlike_phase": 493
+            },
+            "profile": "local",
+            "source": "candidate",
+            "times_ns": {
+              "apply/cross_phase_caller_ns": 6103259154,
+              "apply/full_caller_ns": 4226531489,
+              "apply/other_full_caller_ns": 3365801062,
+              "apply/other_same_phase_caller_ns": 6036877823,
+              "apply/phase_caller_ns": 7740526280,
+              "reserve/cross_phase_caller_ns": 6379668792,
+              "reserve/full_caller_ns": 4225609799,
+              "reserve/other_full_caller_ns": 3366890387,
+              "reserve/other_same_phase_caller_ns": 6999758333,
+              "reserve/phase_caller_ns": 8510621457
+            },
+            "wall_ns": 5803642500
+          },
+          {
+            "counts": {
+              "apply": 524,
+              "apply/full": 524,
+              "apply/native-full": 547,
+              "apply/order": 524,
+              "apply/other-full": 24,
+              "reserve": 524,
+              "reserve/full": 560,
+              "reserve/native-full": 595,
+              "reserve/order": 524,
+              "reserve/other-full": 36
+            },
+            "device_wall_ns": {
+              "different_journals": 3055330860,
+              "full_union": 7448464453,
+              "multiple_full": 2794074759,
+              "reserve_and_apply": 1273113532
+            },
+            "effects": 96,
+            "files": 8,
+            "index": 2,
+            "media_io": [
+              1457,
+              1457,
+              1745,
+              1735
+            ],
+            "ordered_pairs": 524,
+            "overlap": {
+              "apply/active_at_start": 167,
+              "apply/any_during": 355,
+              "apply/overlapping_full": 241,
+              "apply/unlike_phase": 261,
+              "reserve/active_at_start": 459,
+              "reserve/any_during": 498,
+              "reserve/overlapping_full": 339,
+              "reserve/unlike_phase": 300
+            },
+            "profile": "witness",
+            "source": "candidate",
+            "times_ns": {
+              "apply/cross_phase_caller_ns": 1661462508,
+              "apply/full_caller_ns": 3066134998,
+              "apply/other_full_caller_ns": 1310322090,
+              "apply/other_same_phase_caller_ns": 1646212552,
+              "apply/phase_caller_ns": 4328907665,
+              "reserve/cross_phase_caller_ns": 1881734126,
+              "reserve/full_caller_ns": 3842451914,
+              "reserve/other_full_caller_ns": 1932407447,
+              "reserve/other_same_phase_caller_ns": 4506164745,
+              "reserve/phase_caller_ns": 6731299039
+            },
+            "wall_ns": 8611809959
+          },
+          {
+            "counts": {
+              "apply": 524,
+              "apply/full": 524,
+              "apply/native-full": 548,
+              "apply/order": 1048,
+              "apply/other-full": 24,
+              "reserve": 524,
+              "reserve/full": 524,
+              "reserve/native-full": 560,
+              "reserve/order": 1048,
+              "reserve/other-full": 36
+            },
+            "device_wall_ns": {
+              "different_journals": 2490239581,
+              "full_union": 5791419359,
+              "multiple_full": 635905581,
+              "reserve_and_apply": 1140773706
+            },
+            "effects": 96,
+            "files": 8,
+            "index": 3,
+            "media_io": [
+              2974,
+              1487,
+              1739,
+              1737
+            ],
+            "ordered_pairs": 524,
+            "overlap": {
+              "apply/active_at_start": 126,
+              "apply/any_during": 324,
+              "apply/overlapping_full": 31,
+              "apply/unlike_phase": 236,
+              "reserve/active_at_start": 439,
+              "reserve/any_during": 495,
+              "reserve/overlapping_full": 95,
+              "reserve/unlike_phase": 275
+            },
+            "profile": "witness",
+            "source": "parent",
+            "times_ns": {
+              "apply/cross_phase_caller_ns": 1474298418,
+              "apply/full_caller_ns": 1886455710,
+              "apply/other_full_caller_ns": 113737956,
+              "apply/other_same_phase_caller_ns": 1133820844,
+              "apply/phase_caller_ns": 3635915325,
+              "reserve/cross_phase_caller_ns": 1624128375,
+              "reserve/full_caller_ns": 2116488808,
+              "reserve/other_full_caller_ns": 398189292,
+              "reserve/other_same_phase_caller_ns": 3590727436,
+              "reserve/phase_caller_ns": 5626932460
+            },
+            "wall_ns": 7337727209
+          },
+          {
+            "counts": {
+              "apply": 524,
+              "apply/full": 524,
+              "apply/native-full": 525,
+              "apply/order": 524,
+              "apply/other-full": 24,
+              "reserve": 524,
+              "reserve/full": 560,
+              "reserve/native-full": 572,
+              "reserve/order": 524,
+              "reserve/other-full": 36
+            },
+            "device_wall_ns": {
+              "different_journals": 4026900025,
+              "full_union": 5045237903,
+              "multiple_full": 2662698207,
+              "reserve_and_apply": 2935805335
+            },
+            "effects": 96,
+            "files": 8,
+            "index": 4,
+            "media_io": [
+              1048,
+              1048,
+              1336,
+              1282
+            ],
+            "ordered_pairs": 524,
+            "overlap": {
+              "apply/active_at_start": 498,
+              "apply/any_during": 508,
+              "apply/overlapping_full": 478,
+              "apply/unlike_phase": 490,
+              "reserve/active_at_start": 491,
+              "reserve/any_during": 507,
+              "reserve/overlapping_full": 521,
+              "reserve/unlike_phase": 487
+            },
+            "profile": "local",
+            "source": "candidate",
+            "times_ns": {
+              "apply/cross_phase_caller_ns": 5252219299,
+              "apply/full_caller_ns": 3931157706,
+              "apply/other_full_caller_ns": 3019215398,
+              "apply/other_same_phase_caller_ns": 5583182287,
+              "apply/phase_caller_ns": 7178819464,
+              "reserve/cross_phase_caller_ns": 5471829932,
+              "reserve/full_caller_ns": 3807642238,
+              "reserve/other_full_caller_ns": 3047863530,
+              "reserve/other_same_phase_caller_ns": 6182104830,
+              "reserve/phase_caller_ns": 7615379751
+            },
+            "wall_ns": 5413232167
+          },
+          {
+            "counts": {
+              "apply": 524,
+              "apply/full": 524,
+              "apply/native-full": 547,
+              "apply/order": 1048,
+              "apply/other-full": 24,
+              "reserve": 524,
+              "reserve/full": 524,
+              "reserve/native-full": 559,
+              "reserve/order": 1048,
+              "reserve/other-full": 36
+            },
+            "device_wall_ns": {
+              "different_journals": 3848824517,
+              "full_union": 4714596480,
+              "multiple_full": 885198125,
+              "reserve_and_apply": 2900609141
+            },
+            "effects": 96,
+            "files": 8,
+            "index": 5,
+            "media_io": [
+              2096,
+              1048,
+              1300,
+              1284
+            ],
+            "ordered_pairs": 524,
+            "overlap": {
+              "apply/active_at_start": 510,
+              "apply/any_during": 515,
+              "apply/overlapping_full": 166,
+              "apply/unlike_phase": 497,
+              "reserve/active_at_start": 497,
+              "reserve/any_during": 520,
+              "reserve/overlapping_full": 182,
+              "reserve/unlike_phase": 496
+            },
+            "profile": "local",
+            "source": "parent",
+            "times_ns": {
+              "apply/cross_phase_caller_ns": 5774268706,
+              "apply/full_caller_ns": 2300188364,
+              "apply/other_full_caller_ns": 732230329,
+              "apply/other_same_phase_caller_ns": 6176770715,
+              "apply/phase_caller_ns": 7661711714,
+              "reserve/cross_phase_caller_ns": 5917210670,
+              "reserve/full_caller_ns": 2301270404,
+              "reserve/other_full_caller_ns": 766011706,
+              "reserve/other_same_phase_caller_ns": 6623781347,
+              "reserve/phase_caller_ns": 7963050683
+            },
+            "wall_ns": 5538514917
+          },
+          {
+            "counts": {
+              "apply": 524,
+              "apply/full": 524,
+              "apply/native-full": 548,
+              "apply/order": 1048,
+              "apply/other-full": 24,
+              "reserve": 524,
+              "reserve/full": 524,
+              "reserve/native-full": 560,
+              "reserve/order": 1048,
+              "reserve/other-full": 36
+            },
+            "device_wall_ns": {
+              "different_journals": 2696047591,
+              "full_union": 6215424484,
+              "multiple_full": 702787757,
+              "reserve_and_apply": 1006002461
+            },
+            "effects": 96,
+            "files": 8,
+            "index": 6,
+            "media_io": [
+              2926,
+              1463,
+              1715,
+              1710
+            ],
+            "ordered_pairs": 524,
+            "overlap": {
+              "apply/active_at_start": 148,
+              "apply/any_during": 339,
+              "apply/overlapping_full": 42,
+              "apply/unlike_phase": 251,
+              "reserve/active_at_start": 455,
+              "reserve/any_during": 485,
+              "reserve/overlapping_full": 96,
+              "reserve/unlike_phase": 287
+            },
+            "profile": "witness",
+            "source": "parent",
+            "times_ns": {
+              "apply/cross_phase_caller_ns": 1425423322,
+              "apply/full_caller_ns": 2239658703,
+              "apply/other_full_caller_ns": 150016497,
+              "apply/other_same_phase_caller_ns": 1722537883,
+              "apply/phase_caller_ns": 4088857248,
+              "reserve/cross_phase_caller_ns": 1457227108,
+              "reserve/full_caller_ns": 2397449371,
+              "reserve/other_full_caller_ns": 456148575,
+              "reserve/other_same_phase_caller_ns": 4174993351,
+              "reserve/phase_caller_ns": 6140008356
+            },
+            "wall_ns": 7821070083
+          },
+          {
+            "counts": {
+              "apply": 524,
+              "apply/full": 524,
+              "apply/native-full": 548,
+              "apply/order": 524,
+              "apply/other-full": 24,
+              "reserve": 524,
+              "reserve/full": 560,
+              "reserve/native-full": 590,
+              "reserve/order": 524,
+              "reserve/other-full": 36
+            },
+            "device_wall_ns": {
+              "different_journals": 2931423998,
+              "full_union": 7294649093,
+              "multiple_full": 2770695087,
+              "reserve_and_apply": 1287029451
+            },
+            "effects": 96,
+            "files": 8,
+            "index": 7,
+            "media_io": [
+              1463,
+              1463,
+              1751,
+              1739
+            ],
+            "ordered_pairs": 524,
+            "overlap": {
+              "apply/active_at_start": 162,
+              "apply/any_during": 349,
+              "apply/overlapping_full": 251,
+              "apply/unlike_phase": 269,
+              "reserve/active_at_start": 459,
+              "reserve/any_during": 504,
+              "reserve/overlapping_full": 349,
+              "reserve/unlike_phase": 296
+            },
+            "profile": "witness",
+            "source": "candidate",
+            "times_ns": {
+              "apply/cross_phase_caller_ns": 1694141536,
+              "apply/full_caller_ns": 2956290829,
+              "apply/other_full_caller_ns": 1275943960,
+              "apply/other_same_phase_caller_ns": 1584088548,
+              "apply/phase_caller_ns": 4203393174,
+              "reserve/cross_phase_caller_ns": 1771737660,
+              "reserve/full_caller_ns": 3623419960,
+              "reserve/other_full_caller_ns": 1781727489,
+              "reserve/other_same_phase_caller_ns": 3970813377,
+              "reserve/phase_caller_ns": 6282182176
+            },
+            "wall_ns": 8385714542
+          }
+        ]
+      },
+      "public": {
+        "binary_inputs_sha256": "76a9b7cad792a8478884335ac22c0c81ca9f2425005eb115062d456cb5a4a830",
+        "cohorts": 64,
+        "completed_at": "2026-12-05T23:51:05.511898+00:00",
+        "design_sha256": "1cffc011f99481b816dac6104da948cb0b9a87a2f305334eaa2618c505050bb2",
+        "effects": 3840,
+        "results": [
+          {
+            "blocks": [
+              0.8125602635648028,
+              1.0968873520807403,
+              1.1886093516520655,
+              1.1691036375229622,
+              1.1935493121637912,
+              1.0151374231436416,
+              1.427947485277177,
+              1.2084222982170272
+            ],
+            "candidate": 89.516333,
+            "control": 76.0827915,
+            "metric": "offered_1k_epoch1_median_ms",
+            "passed": false,
+            "profile": "local-C1",
+            "qualifying": 0,
+            "ratio": 1.1765647820637601
+          },
+          {
+            "blocks": [
+              1.3954727800781277,
+              0.9755940510350136,
+              0.97525139472318,
+              1.196245717549109,
+              0.9888116200000081,
+              0.9917394168197189,
+              1.2715689297513237,
+              1.00420828475565
+            ],
+            "candidate": 156.007229,
+            "control": 141.825354,
+            "metric": "offered_1k_epoch1_median_ms",
+            "passed": false,
+            "profile": "witness-C1",
+            "qualifying": 0,
+            "ratio": 1.0999953435688232
+          },
+          {
+            "blocks": [
+              1.0660741679732972,
+              1.1016499884539999,
+              1.0381880805379746,
+              1.14587444933275,
+              1.1071020957345323,
+              1.1654824414612068,
+              1.2082491364457213,
+              1.079996449182108
+            ],
+            "candidate": 17.30936416225036,
+            "control": 15.542493927615116,
+            "metric": "confirmed_per_second",
+            "passed": false,
+            "profile": "local-C4",
+            "qualifying": 0,
+            "ratio": 1.1136799694350183
+          },
+          {
+            "blocks": [
+              1.025841064809023,
+              0.9190363090228943,
+              1.08018423732625,
+              1.1966267001932083,
+              1.2897765907369634,
+              1.3278600076464824,
+              0.967444118449502,
+              1.3508104766403204
+            ],
+            "candidate": 11.94688558535388,
+            "control": 10.51089695610416,
+            "metric": "confirmed_per_second",
+            "passed": false,
+            "profile": "witness-C4",
+            "qualifying": 0,
+            "ratio": 1.1366190378658192
+          }
+        ],
+        "source": {
+          "candidate": {
+            "revision": "ffdcfbfba094be04cafab253d5cff934da96d639",
+            "tree": "1bee75ee21192396d56bc69a8220699849a6d540"
+          },
+          "control": {
+            "revision": "189463d2eb15cb536f8760231a7c60b075f5da29",
+            "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+          }
+        }
+      },
+      "receipt": {
+        "archive": "Q-Periapt_0.3.0_Journal_Parallel_ffdcfbfb.zip",
+        "bytes": 3012905,
+        "sha256": "60a16691b5169f46c8a5e101d1a90ebefdd5f3eaa453ee2efaf5f9f82f452294",
+        "source": "ffdcfbfba094be04cafab253d5cff934da96d639",
+        "verified_with": [
+          "3.13",
+          "3.14"
+        ]
+      }
+    },
+    {
+      "archive": "PEER_COMPLETION.zip",
+      "decision": {
+        "at": "2026-12-06T00:45:13.284436+00:00",
+        "candidate": "224f4600ef6e0a7e53265da9718563389d2c9150",
+        "development": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7",
+        "release_gates": 0,
+        "summary": "开发线保留 b2eac39d。候选 224f4600 在本地四对吞吐的八个直接配对区组中仅五组更快，合并样本提高 1.64%。Witness 四对吞吐降低 0.76%，单对确认延迟升高 5.36%。本轮未取得可重复的整体收益，候选及其全部测试保存在本地 performance/journal-peer-full-030。"
+      },
+      "linux": {
+        "witness-cli-rekey": 1.098927274,
+        "witness-native-delivery": 0.48840144,
+        "witness-native-rekey": 0.897487764
+      },
+      "mac": {
+        "binary_sha256": "55cac2a6566be8803ba8de00d785d0c5f009bd6365fe3f2fb3105e85551c6fe7",
+        "completed_at": "2026-12-06T00:22:31.111277+00:00",
+        "epoch": 2,
+        "independent_provider": "51.0.1",
+        "original_keys": true,
+        "phases": {
+          "witness-cli-rekey": {
+            "coverage": 0.9983227188603508,
+            "diskutil_children": 0,
+            "exit": 0,
+            "s": 5.897701667,
+            "samples": 760,
+            "witness_seen": 1.0
+          },
+          "witness-native-delivery": {
+            "coverage": 0.997174472634953,
+            "diskutil_children": 0,
+            "exit": 0,
+            "s": 3.395966459,
+            "samples": 424,
+            "witness_seen": 1.0
+          },
+          "witness-native-rekey": {
+            "coverage": 0.9931850783789954,
+            "diskutil_children": 0,
+            "exit": 0,
+            "s": 6.081812333,
+            "samples": 771,
+            "witness_seen": 1.0
+          }
+        },
+        "readbacks": {
+          "witness-first.bin": "e33963380304a903ab4439eb9fe8ce7d05c3d07c4eaed40fc79b78869e9c7552",
+          "witness-lost.bin": "e33963380304a903ab4439eb9fe8ce7d05c3d07c4eaed40fc79b78869e9c7552",
+          "witness-reverse.bin": "13e6a9760dba37e07d98a0eaaaea1df80efc0cb40be7f7c367889dc2c070c8c1"
+        },
+        "restarted": true,
+        "source": "224f4600ef6e0a7e53265da9718563389d2c9150",
+        "stats": {
+          "accepted": 449,
+          "completed_responses": 449,
+          "evicted_incomplete": 0,
+          "expired_queued": 0,
+          "last_operation_error": null,
+          "operation_errors": 0,
+          "queued_requests": 0,
+          "read_errors": 0,
+          "rejected_busy": 0
+        },
+        "tree": "ac55e5cab42b0167b496e6c00b7fb3c5608f6246"
+      },
+      "other_file_opportunities": [
+        {
+          "counts": {
+            "apply": {
+              "in_flight_peer_began_too_soon": 40,
+              "later_peer_starts_during_own_full": 81,
+              "no_qualifying_peer_at_entry": 404,
+              "peer_already_begun_and_eligible": 77,
+              "peer_already_complete": 3,
+              "transactions": 524,
+              "two_order_final_full": 524
+            },
+            "reserve": {
+              "in_flight_peer_began_too_soon": 15,
+              "intervening_sync_or_resize": 36,
+              "later_peer_starts_during_own_full": 104,
+              "no_qualifying_peer_at_entry": 415,
+              "peer_already_begun_and_eligible": 55,
+              "peer_already_complete": 3,
+              "transactions": 524,
+              "two_order_final_full": 488
+            }
+          },
+          "index": 0,
+          "profile": "local",
+          "raw": "70c93f91901ce2e65d29eca38779cfc45cda6debc6230406b163916f1c36bc50",
+          "source": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7"
+        },
+        {
+          "counts": {
+            "apply": {
+              "in_flight_peer_began_too_soon": 4,
+              "later_peer_starts_during_own_full": 23,
+              "no_qualifying_peer_at_entry": 500,
+              "peer_already_begun_and_eligible": 15,
+              "peer_already_complete": 5,
+              "transactions": 524,
+              "two_order_final_full": 524
+            },
+            "reserve": {
+              "in_flight_peer_began_too_soon": 5,
+              "intervening_sync_or_resize": 36,
+              "later_peer_starts_during_own_full": 34,
+              "no_qualifying_peer_at_entry": 453,
+              "peer_already_begun_and_eligible": 29,
+              "peer_already_complete": 1,
+              "transactions": 524,
+              "two_order_final_full": 488
+            }
+          },
+          "index": 3,
+          "profile": "witness",
+          "raw": "c2f9a9558a30255bbc4ee881b201806b95dcb29a7f86263360834f6956a74113",
+          "source": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7"
+        },
+        {
+          "counts": {
+            "apply": {
+              "in_flight_peer_began_too_soon": 33,
+              "later_peer_starts_during_own_full": 74,
+              "no_qualifying_peer_at_entry": 442,
+              "peer_already_begun_and_eligible": 46,
+              "peer_already_complete": 3,
+              "transactions": 524,
+              "two_order_final_full": 524
+            },
+            "reserve": {
+              "in_flight_peer_began_too_soon": 15,
+              "intervening_sync_or_resize": 36,
+              "later_peer_starts_during_own_full": 73,
+              "no_qualifying_peer_at_entry": 433,
+              "peer_already_begun_and_eligible": 38,
+              "peer_already_complete": 2,
+              "transactions": 524,
+              "two_order_final_full": 488
+            }
+          },
+          "index": 5,
+          "profile": "local",
+          "raw": "7a31729a2e721f3b90b48cbafc017d572662162f2a0871e05e567455ba71dc44",
+          "source": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7"
+        },
+        {
+          "counts": {
+            "apply": {
+              "later_peer_starts_during_own_full": 34,
+              "no_qualifying_peer_at_entry": 491,
+              "peer_already_begun_and_eligible": 32,
+              "peer_already_complete": 1,
+              "transactions": 524,
+              "two_order_final_full": 524
+            },
+            "reserve": {
+              "in_flight_peer_began_too_soon": 2,
+              "intervening_sync_or_resize": 36,
+              "later_peer_starts_during_own_full": 39,
+              "no_qualifying_peer_at_entry": 459,
+              "peer_already_begun_and_eligible": 26,
+              "peer_already_complete": 1,
+              "transactions": 524,
+              "two_order_final_full": 488
+            }
+          },
+          "index": 6,
+          "profile": "witness",
+          "raw": "b2a54bcdc1269e43a2140f5b7129c57e9e6c2e5c3c7a9b07071c482a421b654b",
+          "source": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7"
+        }
+      ],
+      "parent": {
+        "binary_inputs_sha256": "365d9162ca7964c91d27eb29192112aadd657c852d5d800c841b80308e5edfa6",
+        "cohorts": 64,
+        "completed_at": "2026-12-06T00:44:29.121833+00:00",
+        "design_sha256": "29a2b13895087414a7e3da529ad70f376f119902833079fb9a19d608f6b6cf56",
+        "effects": 3840,
+        "results": [
+          {
+            "blocks": [
+              0.8689393687352679,
+              0.8960968916688465,
+              1.1882967320301137,
+              1.0291438289930954,
+              0.9177156946092541,
+              1.0358921648700077,
+              1.0522552285523519,
+              0.8355861944384436
+            ],
+            "candidate": 79.213166,
+            "control": 80.1232085,
+            "metric": "offered_1k_epoch1_median_ms",
+            "passed": false,
+            "profile": "local-C1",
+            "qualifying": 0,
+            "ratio": 0.9886419613363336
+          },
+          {
+            "blocks": [
+              1.2062644280360646,
+              0.9415817818314859,
+              0.9870165230266195,
+              1.123673630533447,
+              1.0248224718914452,
+              1.044182429137629,
+              0.9298268938870081,
+              1.0449247426795218
+            ],
+            "candidate": 154.212083,
+            "control": 146.371854,
+            "metric": "offered_1k_epoch1_median_ms",
+            "passed": false,
+            "profile": "witness-C1",
+            "qualifying": 0,
+            "ratio": 1.0535637746311528
+          },
+          {
+            "blocks": [
+              0.9885646512685436,
+              0.9906953881341489,
+              1.0072547898300757,
+              1.0436306507532722,
+              0.9959079533188956,
+              1.0184180249299235,
+              1.00099834481552,
+              1.0849295949119697
+            ],
+            "candidate": 17.23271034093661,
+            "control": 16.954519739706846,
+            "metric": "confirmed_per_second",
+            "passed": false,
+            "profile": "local-C4",
+            "qualifying": 0,
+            "ratio": 1.0164080496233845
+          },
+          {
+            "blocks": [
+              1.0278617929959344,
+              1.0273633697058995,
+              0.9660042048761233,
+              1.0306546000678143,
+              1.0460507783752657,
+              0.8631498418300131,
+              0.9851588449499515,
+              1.0208543548230202
+            ],
+            "candidate": 12.82743955028947,
+            "control": 12.925085359236975,
+            "metric": "confirmed_per_second",
+            "passed": false,
+            "profile": "witness-C4",
+            "qualifying": 0,
+            "ratio": 0.9924452484271044
+          }
+        ],
+        "source": {
+          "candidate": {
+            "revision": "224f4600ef6e0a7e53265da9718563389d2c9150",
+            "tree": "ac55e5cab42b0167b496e6c00b7fb3c5608f6246"
+          },
+          "control": {
+            "revision": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7",
+            "tree": "ac29cc2fcf13d0e963079a5904aab5a64109c03e"
+          }
+        }
+      },
+      "phases": {
+        "effects": 768,
+        "sources": {
+          "candidate": "224f4600ef6e0a7e53265da9718563389d2c9150",
+          "parent": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7"
+        },
+        "windows": [
+          {
+            "counts": {
+              "apply": 524,
+              "apply/full": 524,
+              "apply/native-full": 544,
+              "apply/order": 1048,
+              "apply/other-full": 24,
+              "reserve": 524,
+              "reserve/full": 524,
+              "reserve/native-full": 557,
+              "reserve/order": 1048,
+              "reserve/other-full": 36
+            },
+            "device_wall_ns": {
+              "different_journals": 4226490205,
+              "full_union": 5118128118,
+              "multiple_full": 1047250325,
+              "reserve_and_apply": 3159531447
+            },
+            "effects": 96,
+            "files": 8,
+            "index": 0,
+            "media_io": [
+              2096,
+              1048,
+              1300,
+              1275
+            ],
+            "ordered_pairs": 524,
+            "overlap": {
+              "apply/active_at_start": 513,
+              "apply/any_during": 519,
+              "apply/overlapping_full": 195,
+              "apply/unlike_phase": 494,
+              "reserve/active_at_start": 494,
+              "reserve/any_during": 518,
+              "reserve/overlapping_full": 199,
+              "reserve/unlike_phase": 494
+            },
+            "profile": "local",
+            "source": "parent",
+            "times_ns": {
+              "apply/cross_phase_caller_ns": 6277051186,
+              "apply/full_caller_ns": 2564532501,
+              "apply/other_full_caller_ns": 927985419,
+              "apply/other_same_phase_caller_ns": 6724752626,
+              "apply/phase_caller_ns": 8402148790,
+              "reserve/cross_phase_caller_ns": 6655247026,
+              "reserve/full_caller_ns": 2583224746,
+              "reserve/other_full_caller_ns": 934956126,
+              "reserve/other_same_phase_caller_ns": 7357008718,
+              "reserve/phase_caller_ns": 8734769750
+            },
+            "wall_ns": 6086037584
+          },
+          {
+            "counts": {
+              "apply": 524,
+              "apply/full": 524,
+              "apply/native-full": 458,
+              "apply/order": 1048,
+              "apply/other-full": 24,
+              "apply/peer-covered": 88,
+              "reserve": 524,
+              "reserve/full": 524,
+              "reserve/native-full": 487,
+              "reserve/order": 1048,
+              "reserve/other-full": 36,
+              "reserve/peer-covered": 67
+            },
+            "device_wall_ns": {
+              "different_journals": 4195021280,
+              "full_union": 5085425078,
+              "multiple_full": 405677205,
+              "reserve_and_apply": 3127942617
+            },
+            "effects": 96,
+            "files": 8,
+            "index": 1,
+            "media_io": [
+              2096,
+              1048,
+              1300,
+              1112
+            ],
+            "ordered_pairs": 524,
+            "overlap": {
+              "apply/active_at_start": 516,
+              "apply/any_during": 519,
+              "apply/overlapping_full": 187,
+              "apply/unlike_phase": 491,
+              "reserve/active_at_start": 493,
+              "reserve/any_during": 517,
+              "reserve/overlapping_full": 202,
+              "reserve/unlike_phase": 492
+            },
+            "profile": "local",
+            "source": "candidate",
+            "times_ns": {
+              "apply/cross_phase_caller_ns": 6215514722,
+              "apply/full_caller_ns": 2500074954,
+              "apply/other_full_caller_ns": 872111334,
+              "apply/other_same_phase_caller_ns": 6682297964,
+              "apply/phase_caller_ns": 8253837420,
+              "reserve/cross_phase_caller_ns": 6640286581,
+              "reserve/full_caller_ns": 2662896944,
+              "reserve/other_full_caller_ns": 961306972,
+              "reserve/other_same_phase_caller_ns": 7563975907,
+              "reserve/phase_caller_ns": 8871290581
+            },
+            "wall_ns": 5997822167
+          },
+          {
+            "counts": {
+              "apply": 524,
+              "apply/full": 524,
+              "apply/native-full": 509,
+              "apply/order": 1048,
+              "apply/other-full": 24,
+              "apply/peer-covered": 39,
+              "reserve": 524,
+              "reserve/full": 524,
+              "reserve/native-full": 531,
+              "reserve/order": 1048,
+              "reserve/other-full": 36,
+              "reserve/peer-covered": 28
+            },
+            "device_wall_ns": {
+              "different_journals": 2525720914,
+              "full_union": 6556671557,
+              "multiple_full": 348126872,
+              "reserve_and_apply": 1078204422
+            },
+            "effects": 96,
+            "files": 8,
+            "index": 2,
+            "media_io": [
+              2938,
+              1469,
+              1721,
+              1635
+            ],
+            "ordered_pairs": 524,
+            "overlap": {
+              "apply/active_at_start": 138,
+              "apply/any_during": 315,
+              "apply/overlapping_full": 63,
+              "apply/unlike_phase": 255,
+              "reserve/active_at_start": 454,
+              "reserve/any_during": 498,
+              "reserve/overlapping_full": 79,
+              "reserve/unlike_phase": 287
+            },
+            "profile": "witness",
+            "source": "candidate",
+            "times_ns": {
+              "apply/cross_phase_caller_ns": 1584887881,
+              "apply/full_caller_ns": 2369163872,
+              "apply/other_full_caller_ns": 313860122,
+              "apply/other_same_phase_caller_ns": 1602581973,
+              "apply/phase_caller_ns": 4193348839,
+              "reserve/cross_phase_caller_ns": 1695349133,
+              "reserve/full_caller_ns": 2292118990,
+              "reserve/other_full_caller_ns": 316778540,
+              "reserve/other_same_phase_caller_ns": 3980202744,
+              "reserve/phase_caller_ns": 6135757502
+            },
+            "wall_ns": 8396644833
+          },
+          {
+            "counts": {
+              "apply": 524,
+              "apply/full": 524,
+              "apply/native-full": 548,
+              "apply/order": 1048,
+              "apply/other-full": 24,
+              "reserve": 524,
+              "reserve/full": 524,
+              "reserve/native-full": 560,
+              "reserve/order": 1048,
+              "reserve/other-full": 36
+            },
+            "device_wall_ns": {
+              "different_journals": 2270819295,
+              "full_union": 5844573146,
+              "multiple_full": 623635627,
+              "reserve_and_apply": 986033959
+            },
+            "effects": 96,
+            "files": 8,
+            "index": 3,
+            "media_io": [
+              2968,
+              1484,
+              1736,
+              1735
+            ],
+            "ordered_pairs": 524,
+            "overlap": {
+              "apply/active_at_start": 134,
+              "apply/any_during": 334,
+              "apply/overlapping_full": 43,
+              "apply/unlike_phase": 251,
+              "reserve/active_at_start": 457,
+              "reserve/any_during": 495,
+              "reserve/overlapping_full": 80,
+              "reserve/unlike_phase": 310
+            },
+            "profile": "witness",
+            "source": "parent",
+            "times_ns": {
+              "apply/cross_phase_caller_ns": 1332397883,
+              "apply/full_caller_ns": 1936980923,
+              "apply/other_full_caller_ns": 145448292,
+              "apply/other_same_phase_caller_ns": 1187602877,
+              "apply/phase_caller_ns": 3649821140,
+              "reserve/cross_phase_caller_ns": 1553214059,
+              "reserve/full_caller_ns": 2112890335,
+              "reserve/other_full_caller_ns": 306400220,
+              "reserve/other_same_phase_caller_ns": 3513584449,
+              "reserve/phase_caller_ns": 5589293484
+            },
+            "wall_ns": 7514528666
+          },
+          {
+            "counts": {
+              "apply": 524,
+              "apply/full": 524,
+              "apply/native-full": 459,
+              "apply/order": 1048,
+              "apply/other-full": 24,
+              "apply/peer-covered": 87,
+              "reserve": 524,
+              "reserve/full": 524,
+              "reserve/native-full": 496,
+              "reserve/order": 1048,
+              "reserve/other-full": 36,
+              "reserve/peer-covered": 60
+            },
+            "device_wall_ns": {
+              "different_journals": 3650116433,
+              "full_union": 4527255049,
+              "multiple_full": 388473122,
+              "reserve_and_apply": 2805501267
+            },
+            "effects": 96,
+            "files": 8,
+            "index": 4,
+            "media_io": [
+              2096,
+              1048,
+              1300,
+              1130
+            ],
+            "ordered_pairs": 524,
+            "overlap": {
+              "apply/active_at_start": 513,
+              "apply/any_during": 517,
+              "apply/overlapping_full": 202,
+              "apply/unlike_phase": 494,
+              "reserve/active_at_start": 494,
+              "reserve/any_during": 519,
+              "reserve/overlapping_full": 209,
+              "reserve/unlike_phase": 494
+            },
+            "profile": "local",
+            "source": "candidate",
+            "times_ns": {
+              "apply/cross_phase_caller_ns": 5841755051,
+              "apply/full_caller_ns": 2215508174,
+              "apply/other_full_caller_ns": 823144896,
+              "apply/other_same_phase_caller_ns": 6126936668,
+              "apply/phase_caller_ns": 7521253500,
+              "reserve/cross_phase_caller_ns": 5745269179,
+              "reserve/full_caller_ns": 2339988637,
+              "reserve/other_full_caller_ns": 883357594,
+              "reserve/other_same_phase_caller_ns": 6215083717,
+              "reserve/phase_caller_ns": 7575704049
+            },
+            "wall_ns": 5439395083
+          },
+          {
+            "counts": {
+              "apply": 524,
+              "apply/full": 524,
+              "apply/native-full": 546,
+              "apply/order": 1048,
+              "apply/other-full": 24,
+              "reserve": 524,
+              "reserve/full": 524,
+              "reserve/native-full": 559,
+              "reserve/order": 1048,
+              "reserve/other-full": 36
+            },
+            "device_wall_ns": {
+              "different_journals": 3294382260,
+              "full_union": 4457474312,
+              "multiple_full": 731415915,
+              "reserve_and_apply": 2454269584
+            },
+            "effects": 96,
+            "files": 8,
+            "index": 5,
+            "media_io": [
+              2096,
+              1048,
+              1300,
+              1290
+            ],
+            "ordered_pairs": 524,
+            "overlap": {
+              "apply/active_at_start": 453,
+              "apply/any_during": 463,
+              "apply/overlapping_full": 148,
+              "apply/unlike_phase": 436,
+              "reserve/active_at_start": 438,
+              "reserve/any_during": 462,
+              "reserve/overlapping_full": 153,
+              "reserve/unlike_phase": 436
+            },
+            "profile": "local",
+            "source": "parent",
+            "times_ns": {
+              "apply/cross_phase_caller_ns": 4623092565,
+              "apply/full_caller_ns": 2058841946,
+              "apply/other_full_caller_ns": 554336033,
+              "apply/other_same_phase_caller_ns": 4634589390,
+              "apply/phase_caller_ns": 6319947159,
+              "reserve/cross_phase_caller_ns": 4602301537,
+              "reserve/full_caller_ns": 2175953913,
+              "reserve/other_full_caller_ns": 596458027,
+              "reserve/other_same_phase_caller_ns": 4857751194,
+              "reserve/phase_caller_ns": 6536599026
+            },
+            "wall_ns": 5623206459
+          },
+          {
+            "counts": {
+              "apply": 524,
+              "apply/full": 524,
+              "apply/native-full": 546,
+              "apply/order": 1048,
+              "apply/other-full": 24,
+              "reserve": 524,
+              "reserve/full": 524,
+              "reserve/native-full": 560,
+              "reserve/order": 1048,
+              "reserve/other-full": 36
+            },
+            "device_wall_ns": {
+              "different_journals": 2333947576,
+              "full_union": 5632919269,
+              "multiple_full": 563283996,
+              "reserve_and_apply": 897191863
+            },
+            "effects": 96,
+            "files": 8,
+            "index": 6,
+            "media_io": [
+              2914,
+              1457,
+              1709,
+              1702
+            ],
+            "ordered_pairs": 524,
+            "overlap": {
+              "apply/active_at_start": 150,
+              "apply/any_during": 337,
+              "apply/overlapping_full": 65,
+              "apply/unlike_phase": 238,
+              "reserve/active_at_start": 443,
+              "reserve/any_during": 489,
+              "reserve/overlapping_full": 85,
+              "reserve/unlike_phase": 250
+            },
+            "profile": "witness",
+            "source": "parent",
+            "times_ns": {
+              "apply/cross_phase_caller_ns": 1347872755,
+              "apply/full_caller_ns": 1910495285,
+              "apply/other_full_caller_ns": 212222209,
+              "apply/other_same_phase_caller_ns": 1555370295,
+              "apply/phase_caller_ns": 3678928205,
+              "reserve/cross_phase_caller_ns": 1260596538,
+              "reserve/full_caller_ns": 2107985699,
+              "reserve/other_full_caller_ns": 323102413,
+              "reserve/other_same_phase_caller_ns": 3578663633,
+              "reserve/phase_caller_ns": 5527251960
+            },
+            "wall_ns": 7424467167
+          },
+          {
+            "counts": {
+              "apply": 524,
+              "apply/full": 524,
+              "apply/native-full": 511,
+              "apply/order": 1048,
+              "apply/other-full": 24,
+              "apply/peer-covered": 36,
+              "reserve": 524,
+              "reserve/full": 524,
+              "reserve/native-full": 518,
+              "reserve/order": 1048,
+              "reserve/other-full": 36,
+              "reserve/peer-covered": 42
+            },
+            "device_wall_ns": {
+              "different_journals": 2104917591,
+              "full_union": 5521376365,
+              "multiple_full": 320128501,
+              "reserve_and_apply": 913880508
+            },
+            "effects": 96,
+            "files": 8,
+            "index": 7,
+            "media_io": [
+              2956,
+              1478,
+              1730,
+              1636
+            ],
+            "ordered_pairs": 524,
+            "overlap": {
+              "apply/active_at_start": 126,
+              "apply/any_during": 320,
+              "apply/overlapping_full": 44,
+              "apply/unlike_phase": 248,
+              "reserve/active_at_start": 452,
+              "reserve/any_during": 499,
+              "reserve/overlapping_full": 110,
+              "reserve/unlike_phase": 284
+            },
+            "profile": "witness",
+            "source": "candidate",
+            "times_ns": {
+              "apply/cross_phase_caller_ns": 1272672419,
+              "apply/full_caller_ns": 1849076242,
+              "apply/other_full_caller_ns": 144875425,
+              "apply/other_same_phase_caller_ns": 1161437614,
+              "apply/phase_caller_ns": 3374067754,
+              "reserve/cross_phase_caller_ns": 1336971592,
+              "reserve/full_caller_ns": 1946463656,
+              "reserve/other_full_caller_ns": 394681472,
+              "reserve/other_same_phase_caller_ns": 3092516793,
+              "reserve/phase_caller_ns": 5022007295
+            },
+            "wall_ns": 7100508750
+          }
+        ]
+      },
+      "public": {
+        "binary_inputs_sha256": "cd7132646e6b55f9d05b798fd2bc81f28c615e90619af00cf8f29216e30ad290",
+        "cohorts": 64,
+        "completed_at": "2026-12-06T00:33:43.197506+00:00",
+        "design_sha256": "bec2e1d9136c05c883a7936558ecb4e199006e71221f74df0097769e1ff26a59",
+        "effects": 3840,
+        "results": [
+          {
+            "blocks": [
+              0.7672841126290237,
+              0.7916317273853597,
+              0.930786055707214,
+              1.1693648351583956,
+              1.080721959114577,
+              0.8478367457092907,
+              0.8098832640590121,
+              1.110128443617149
+            ],
+            "candidate": 76.668521,
+            "control": 82.4600415,
+            "metric": "offered_1k_epoch1_median_ms",
+            "passed": false,
+            "profile": "local-C1",
+            "qualifying": 0,
+            "ratio": 0.9297657338675969
+          },
+          {
+            "blocks": [
+              0.9137685220803614,
+              0.9069755954868842,
+              0.983739839666218,
+              1.0555154801138829,
+              0.8913235804808859,
+              0.7951818670342911,
+              0.8019034141608292,
+              0.7966701810765537
+            ],
+            "candidate": 133.4235835,
+            "control": 150.7499165,
+            "metric": "offered_1k_epoch1_median_ms",
+            "passed": false,
+            "profile": "witness-C1",
+            "qualifying": 0,
+            "ratio": 0.8850657207495036
+          },
+          {
+            "blocks": [
+              1.0866629461239172,
+              1.2249165702648137,
+              1.085946000785363,
+              0.9769680538785094,
+              1.1301615958333218,
+              1.0678323253648567,
+              1.259879061843658,
+              1.2870746052323112
+            ],
+            "candidate": 17.427958773493543,
+            "control": 15.35564626490237,
+            "metric": "confirmed_per_second",
+            "passed": false,
+            "profile": "local-C4",
+            "qualifying": 0,
+            "ratio": 1.134954431278334
+          },
+          {
+            "blocks": [
+              1.0215543520953232,
+              1.3612214649882681,
+              1.169398652772515,
+              1.037507881352829,
+              1.1297157689204744,
+              1.1801440464766113,
+              1.5029161414697705,
+              1.0910960003801558
+            ],
+            "candidate": 12.393290654217708,
+            "control": 10.528479423886658,
+            "metric": "confirmed_per_second",
+            "passed": false,
+            "profile": "witness-C4",
+            "qualifying": 0,
+            "ratio": 1.1771206605675868
+          }
+        ],
+        "source": {
+          "candidate": {
+            "revision": "224f4600ef6e0a7e53265da9718563389d2c9150",
+            "tree": "ac55e5cab42b0167b496e6c00b7fb3c5608f6246"
+          },
+          "control": {
+            "revision": "189463d2eb15cb536f8760231a7c60b075f5da29",
+            "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+          }
+        }
+      },
+      "receipt": {
+        "archive": "Q-Periapt_0.3.0_Journal_Peer_Full_224f4600.zip",
+        "bytes": 3052169,
+        "sha256": "623f00f8f7052eba2dfb2c3d77e7a433fbcbe57f07d1645f202e1527b08f6a8d",
+        "source": "224f4600ef6e0a7e53265da9718563389d2c9150",
+        "verified_with": [
+          "3.13",
+          "3.14"
+        ]
+      }
+    }
+  ]
+}
