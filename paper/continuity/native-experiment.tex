@@ -1,0 +1,269 @@
+\subsection{The native selected-message experiment}
+\label{app:native-experiment}
+
+Run the transitions above with the observer controlling the delivery,
+replacement, duplication and order of public wires, the timing of
+crashes and recovery, and the declared observations. The application
+supplies send inputs and receives plaintext privately. This gives the
+native instance of Definition~\ref{def:recovery-game}, with the online
+controller of Section~\ref{sec:native-online-chain}. The cut, reservation
+events, eligibility predicate and score are those already defined in
+\eqref{eq:eligibility} and~\eqref{eq:recovery-score}.
+
+\paragraph{Setup and common ledger.}
+Fix all whole-execution budgets before interaction, including the
+generation and encapsulation bounds $G,C$, record and query bounds,
+traffic-entry bound and $1\le L\le2^{64}-1$. Run the admitted preparation
+and keep the transcript $\tau$ together with the following ghost tables:
+original reservation slots and their complete bindings; immutable
+session versions and their first-save times; physical objects and their
+recoverable record paths; actual wrapping/signing-key identities;
+root-schedule and traffic-material handles; and first private
+computation histories. These tables describe executions of the native
+program; the program need not store them as additional fields.
+
+Reserve a slot at the actual entropy draw, including a draw followed by
+a failed first write. Record its private execution separately. An
+executed-slot register is filled just before the first private generation
+or encapsulation computation, using the saved plan's slot. Exact retries
+keep that register. A root-schedule handle records its preceding root,
+complete root information and contribution source. A traffic-material
+handle $\mathcal M$ records that schedule and the complete traffic
+information $I_T$ of~\eqref{eq:joint-traffic-info}. Equal-info aliases
+of one schedule share $\mathcal M$ across endpoints and recovery.
+Independent allocations retain different handles even if their numerical
+keys, epochs or indices coincide.
+
+The computation table is indexed by $(\mathcal M,d,i)$ and is populated
+at the first private chain call. It persists across a discarded receive
+candidate or process loss. The honest encryption ledger is populated
+when encryption is first computed, before its later persistence or
+release. It records the original send and its complete
+$(\mathit{AAD},\mathit{ciphertext})$ pair. The honest signing and
+confirmation-tag ledgers likewise record the actual key identity,
+purpose and complete body/core at first private construction. Matching
+aliases reuse the corresponding entries. These timestamps determine
+both online selection and the historical integrity event.
+
+\paragraph{Public calls and private application actions.}
+The observer can invoke all public control, Receive, ACK, Resume,
+status and metadata operations in
+Appendix~\ref{app:native-supported-calls}. It obtains their actual
+public wires, statuses and errors. A successful Receive supplies its
+payload to the private application; its public success indication and
+subsequent prescribed ACK behavior remain observable. The application
+may send ordinary inputs and record consumption through the stated
+transitions. Its plaintext-bearing results and retained send-plan
+contents are not public outputs of these calls.
+
+There is one left-or-right application operation. The observer supplies
+equal-length $(m_0,m_1)$ with common $ad$, and the challenger supplies
+$m_b$ to its designated original \textsf{Send}, for one uniform bit
+$b\leftarrow\{0,1\}$. The pair is submitted at that send's normal input-reservation
+point. If the sender reaches the step first, its mark is decided after
+the plan is saved and immediately before the first step computation;
+if the receiver reaches it first, the mark can precede this send.
+In either order, this operation is tied to the marked
+$(\mathcal M,d,\ell)$ below.
+A rejection, crash or uncertain outcome leaves it attached to that
+same send; resumption uses its identifier and saved input. Once its
+outbox is committed, an exact retry returns its original wire. A public
+\textsf{Send} on the challenge identifier with a guessed plaintext is
+not part of this application interface: the native equality checks
+would themselves provide an additional observation. Its public retry
+interface is \textsf{Resume}$(\mathit{id})$.
+
+\paragraph{Capture, cut and typed reveals.}
+\textsf{Capture}$(h)$ requests an available complete declared object,
+e.g., a journal image, its complete pending target or an intact saved
+session object. Success returns its actual bytes and inserts an immutable
+copy in the observer's archive. It records every version in
+$\mathsf{paths}(h)$ in $\mathcal C_t$, independently of whether any
+decryption key is available. Unavailable objects return their actual
+failure. Public head and intent-digest queries return their commitments
+without creating an acquisition path.
+
+A wrapping-key reveal returns the material belonging to its actual
+identity $\kappa$ and updates $\mathcal K_t$. All aliases of that
+material share the disclosure. Readability then follows
+\eqref{eq:readable-records}, including the declared extraction rules
+when such rules are present. A declared cut records its position and
+releases the selected wrapping keys at that point in the execution.
+The terminal selector may look back and choose an existing cut event
+from this history; it does not move a disclosure to an earlier time or
+alter the information already returned. Preceding roots that were supplied
+by the admitted compromise or become readable in captured records
+remain available. Capture followed by later key release retains the
+capture's original acquisition event and the version's original
+$\mathsf{save}$ time.
+
+A signing-key reveal or signer-file capture records exposure of the
+actual signing-key identity, as in Section~\ref{sec:security-model}.
+The ordinary-signature bridge uses its provisioned signer-owner
+interface: its public identity/lifecycle data, reservations and signatures
+remain available, and target key/file disclosure has the already declared
+stopping boundary of
+Theorem~\ref{thm:native-mldsa-reservation-bridge}.
+A reservation-entropy reveal returns the specified origin's tape and
+records precisely that slot's entropy exposure. An unavailable slot
+has no successful reveal. The scopes of these operations are their
+declared objects and key identities; they do not depend on the endpoint's
+confirmed counter.
+
+\paragraph{Three online choices.}
+\label{app:native-online-oracles}
+Table~\ref{tab:native-online-oracles} spells out the controller's three
+selection points. A controller decision is recorded immediately before
+the indicated private allocation. It is not a native protocol message
+or an additional state change at an endpoint.
+
+\begingroup\small
+\begin{longtable}{@{}L{0.20\linewidth}L{0.37\linewidth}L{0.36\linewidth}@{}}
+\caption{Selection and projection contract for the native online controller.}
+\label{tab:native-online-oracles}\\
+\toprule
+Operation & When and what is fixed & Reply or later permitted use\\
+\midrule
+\endfirsthead
+\toprule
+Operation & When and what is fixed & Reply or later permitted use\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Designate contribution
+& For candidate $j=(g,a)$, identify $a$'s complete effective
+ContextBound tuple $m^*$ just before its first private hash computation
+at any protected alias. The tuple includes the other component secret,
+both public keys and ciphertexts, suite, policy and effective context.
+& Subsequent equal-tuple calls use the same entry. Other tuples retain
+their own entries. A later accepted response cannot replace this choice.\\
+Designate traffic
+& At a fresh complete traffic entry under that schedule, fix
+$(\mathcal M,I^*,d)$ before its first output block is allocated.
+& Repeated complete information inherits this material and direction;
+an already-allocated entry cannot later be designated as fresh.\\
+\textsf{Continue}
+& Just before the first call at an uncomputed selected-direction step
+$(\mathcal M,d,i)$, before any mark, pass that step using the available
+history and public descriptor.
+& After derivation the observer may query its message key $K_i$.
+Its prefix seed and Extract value remain private handles.\\
+\textsf{Mark}
+& At such a first call with $i<L$, mark it once and permanently, setting
+$\ell=i$. The first call can occur at the receiver, including an
+advance in a receive attempt that later fails.
+& $K_\ell$ serves its one original encryption and classical verification
+interface. The left-or-right operation remains attached to this step.\\
+Earlier-key projection
+& Name a computed $(\mathcal M,d,i)$ passed with \textsf{Continue}
+before the mark.
+& Return that $K_i$, consistently on repeats. This operation supplies
+neither its seed nor its Extract value.\\
+Successor-seed projection
+& Name the marked $(\mathcal M,d,\ell)$ after its pair has been derived.
+& Return its paired $s_{\ell+1}$. Its identity is fixed at derivation,
+even if the endpoint later rolls back its private candidate or advances
+farther. Later steps are real computation from this seed.\\
+Successor-root projection
+& Name an admitted successor-root allocation from the selected root,
+using an available contribution and complete successor information as
+in~\eqref{eq:joint-root-uses}.
+& Return that computed successor, with its schedule/phase ownership
+checked. It neither returns the selected current root nor selects a
+different field merely because a local epoch has advanced.\\
+\end{longtable}
+\endgroup
+
+An already-computed step retrieves its previous entry and creates no
+new marking opportunity. This applies to a sender retry, to a receiver
+recomputing after authentication or write failure, and to the use of a
+stored skipped key. The controller may use earlier disclosed keys and
+all available public-oracle computation to choose \textsf{Continue} or
+\textsf{Mark}. Once it has marked, the suffix starts from the paired
+successor and uses the actual chain computation.
+
+The joint continuation also retains its declared observations of
+opposite-direction and other traffic-entry material, real confirmation
+and ACK operations, and later contributions and successor computations
+from available inputs. Their identities are those of their actual
+allocations. For confidentiality, the primitive joint interface can
+additionally supply the confirmation and ACK keys as stated in
+Section~\ref{sec:joint-continuation}. The confirmation-authentication
+result instead uses its stated tag/verification interface for the
+confirmation keys. These are the respective interfaces of the existing
+theorems; the message-integrity event below does not assert confirmation
+integrity under a disclosed confirmation key.
+
+Each projection above returns its named individual value. Capturing an
+image that contains an available successor seed still acquires all
+intact session versions in that image. Conversely, projecting that one
+seed does not acquire the rest of the containing record. The current
+selected root, protected prefix seeds, Extract values and marked
+message key have their stated primitive and persistence uses; an
+additional raw-field or private-wire projection belongs to the separate
+projection interface and its original-game accounting. The listed
+live-core replies are already supplied by the record, primitive and
+private-application interfaces, giving the empty charged projection
+event used in Lemma~\ref{lem:native-online-chain-correspondence}.
+
+\paragraph{Terminal selection and eligible score.}
+At the end, the selector outputs its guess and the session, epoch,
+direction, logical send, cut and original generation/encapsulation
+handles. Its send coordinates must identify the one challenged send
+accepted under the marked step. A missing mark, missing reservation or
+unaccepted logical send fails the corresponding existing valid-target
+or reservation test. The executed-slot selector reads the registered
+handles described above; the general metadata selector retains the
+attribution residual of Section~\ref{sec:live-core-instantiation}.
+
+Evaluate $E=\mathsf{Eligible}_{s,e,c}(\tau)$ by
+\eqref{eq:eligibility} on the complete history: the named reservations
+occur with their session/epoch/role metadata and both follow the cut;
+the two actual signing identities and designated target entropy remain
+unexposed; and no acquired version of that session has first-save time
+after the cut. The acquisition test ranges over all roles and epochs
+of the session. It uses $\mathcal C_T$, while readability is described
+separately by $\mathcal L_T$. The event $A=\mathsf{Attr}$ additionally
+associates the accepted send's schedule with its unique usable pair,
+and $I$ is that pair on $A$.
+
+Apply the centered score in~\eqref{eq:recovery-score}; equivalently the
+guess advantage $\operatorname{Adv}_{\rm msg}$ used by the computational
+theorems is half its absolute expectation. An ineligible run contributes
+zero, without conditioning, rejection sampling or choosing another
+message. Candidate-local stops are proofs of an already-zero contribution.
+For example, acquiring an intact selected-session version saved at or
+after a candidate reservation permanently excludes every cut preceding
+both reservations. The native game still returns its actual capture;
+the stopped comparison can end before serializing unavailable bytes.
+The same terminal selection, eligibility and attribution code is run
+on each comparison world's own history.
+
+\paragraph{Message-integrity event and decryption order.}
+At a fresh authenticated receive and inbox installation, consult the
+earlier honest encryption ledger for its exact
+$(\mathcal M,d,i)$. Record whether the accepted complete
+$(\mathit{AAD},\mathit{ciphertext})$ pair is absent. This flag is
+historical: a later honest encryption cannot erase it. A duplicate
+inbox return or \texttt{PreviouslyConsumed} result refers to its earlier
+installation. An actual durable installation followed by an uncertain
+reply likewise retains that installation's history. At termination,
+accepted-send provenance selects the marked step's flag, giving exactly
+$\mathsf{Bad}_{\rm msg}^{\rm chain}$ from
+Section~\ref{sec:native-online-chain}. If there is no accepted challenged
+send, its valid-target condition is false. The quantity bounded by
+\eqref{eq:native-online-integrity} is the unconditional joint probability
+$\Pr[E\wedge\mathsf{Bad}_{\rm msg}^{\rm chain}]$.
+
+The receiver can compute the marked key and attempt authentication before
+the challenged sender encrypts. Therefore the one-key AEAD endpoint
+allows classical decryption queries before its at-most-one encryption
+query and preserves their actual replies. After challenge encryption,
+an exact challenge pair returns the authenticated marker used to update
+the private application state; altered pairs receive their actual
+verification result. The native implementation still delivers plaintext
+only to its application. This marker is the reduction's representation
+of that delivery. The confidentiality and integrity terms in
+Theorem~\ref{thm:native-online-message} refer to these ordered experiments,
+including the complete preparation, failed attempts and continuation.

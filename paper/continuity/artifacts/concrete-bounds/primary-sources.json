@@ -1,0 +1,46 @@
+{
+  "sources": [
+    {
+      "citation_key": "dfh2022",
+      "authors": "Jelle Don, Serge Fehr, Yu-Hsuan Huang",
+      "title": "Adaptive Versus Static Multi-oracle Algorithms, and Quantum Security of a Split-Key PRF",
+      "url": "https://arxiv.org/abs/2206.08132",
+      "doi": "10.1007/978-3-031-22318-1_2",
+      "location": "Theorem 2",
+      "role": "Existing explicit Phi_n input; used for the new F1 and prefix-free NMAC reductions."
+    },
+    {
+      "citation_key": "hmacqrom2021",
+      "authors": "Akinori Hosoyamada, Tetsu Iwata",
+      "title": "On Tight Quantum Security of HMAC and NMAC in the Quantum Random Oracle Model",
+      "url": "https://eprint.iacr.org/2021/774",
+      "retrieved_author_manuscript_mirror": "https://opencryptology.org/2021/774.pdf",
+      "doi": "10.1007/978-3-030-84242-0_21",
+      "location": "Propositions 4 and 6; full version Sections C--F",
+      "role": "Checked that the published statements and final proof bounds remain asymptotic. No implicit constant was assigned a numerical value. The new proof uses the narrower classical private-call native language."
+    },
+    {
+      "citation_key": "cfhl2021",
+      "authors": "Kai-Min Chung, Serge Fehr, Yu-Hsuan Huang, Tai-Ning Liao",
+      "title": "On the Compressed-Oracle Technique, and Post-Quantum Security of Proofs of Sequential Work",
+      "url": "https://ir.cwi.nl/pub/31044/31044.pdf",
+      "metadata_url": "https://ir.cwi.nl/pub/31044/",
+      "doi": "10.1007/978-3-030-77886-6_21",
+      "location": "Full author version, Theorem 5.29, page 21, parallel width k=1",
+      "formula": "p <= [2 e (q+1) sqrt(10(q+1)/M) + sqrt(2/M)]^2",
+      "role": "Explicit collision bound; for M=2^256, an elementary estimate gives 512(q+1)^3 2^-256."
+    }
+  ],
+  "ordinary_primitive_inputs": {
+    "status": "Explicit nonzero assumptions at the declared complete resources",
+    "caps": {
+      "ML_KEM_IND_CCA_each_test": "2^-64",
+      "ML_DSA_single_user_EUF": "2^-64",
+      "ordered_AEAD_guessing_advantage": "2^-64",
+      "ordered_AEAD_integrity_probability": "2^-64",
+      "shared_key_failure": "2^-128",
+      "message_recovery_failure": "2^-128"
+    },
+    "not_inferred_from": "NIST categories, parameter-set names, asymptotic big-O formulas, or zero-valued idealized primitive examples"
+  }
+}

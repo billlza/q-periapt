@@ -1,0 +1,1781 @@
+--- original/Docs/TDSC-2026-01-0318_IEEE_Paper_SkyBridge_Compass_patched.tex
++++ prepared/skybridge-main.tex
+@@ -12,7 +12,7 @@
+ \else
+   \usepackage{cite}
+ \fi
+-% Override Palatino with Times (required for IEEE TDSC)
++% Preserve the source manuscript's Times typography.
+ \usepackage{mathptmx}
+ \usepackage{fix-cm}
+ \usepackage{amsmath,amssymb}
+@@ -23,33 +23,24 @@
+ \usepackage{xurl}
+ \urlstyle{same}
+ \Urlmuskip=0mu
+-% Reset xurl's default lowercase breaks and use controlled break points only
+-\makeatletter
+-% Clear any lowercase letter break points that xurl may have added
+-% Note: Removed hyphen from UrlBreaks to prevent soft-hyphen artifacts (U+00AD) in extracted text
+-\def\UrlBreaks{\do\.\do\@\do\/\do\\\do\!\do\_\do\|\do\;\do\>\do\]\do\)\do\,\do\?\do\'\do\+\do\=\do\#}
+-% Prefer breaking at path separators and colons
+-\def\UrlBigBreaks{\do\/\do\:}
+-% Do NOT add \UrlOrds or lowercase letters
+-\makeatother
++% Retain xurl's normal break opportunities for long identifiers and paths.
++
+ \usepackage[T1]{fontenc}  % Better font encoding for text extraction
+ \usepackage[tracking=false,letterspace=0]{microtype}  % Disable letterspace to prevent char spreading
+-\microtypesetup{expansion=false}  % Disable font expansion for tt fonts
++\microtypesetup{expansion=true}  % Improve justified paragraph fitting
+ \usepackage[hidelinks]{hyperref}
+ % PDF Metadata for indexing and compliance
+ \hypersetup{
+-    pdftitle={},
+-    pdfauthor={},
+-    pdfkeywords={},
+-    pdfsubject={}
++    pdftitle={SkyBridge Compass: A Crypto-Agile P2P Handshake Framework for Remote Desktop and File Transfer with Auditable Downgrade Policy and Post-Quantum Readiness},
++    pdfauthor={Zi'ang Li, Peng Liu},
++    pdfsubject={Unpublished preprint draft, 2 December 2026; preserved historical experiments},
++    pdfkeywords={SkyBridge Compass, post-quantum migration, handshake, symbolic security, preprint}
+ }
+-\hbadness=10000
+-\vbadness=10000
+ \usepackage{xr}
+ % Allow main paper to reference Supplementary Table/Figure numbers via \ref{}.
+-% Build TDSC supplementary once so TDSC supplementary .aux exists.
++% Build both documents repeatedly to resolve their cross-references.
+ \makeatletter
+-\IfFileExists{TDSC-2026-01-0318_supplementary.aux}{\externaldocument{TDSC-2026-01-0318_supplementary}}{}
++\IfFileExists{skybridge-supplement.aux}{\externaldocument{skybridge-supplement}}{}
+ \makeatother
+ \usepackage{xcolor}
+ \usepackage{fvextra}
+@@ -97,21 +88,15 @@
+ \usepackage{tikz}
+ \usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit}
+ 
+-% Submission format: suppress running headers and page numbers.
+-% IEEEtran (journal) defaults to headers with page numbers; some venues prefer a clean manuscript PDF.
++% Unpublished preprint draft: stable page numbers and an explicit status header.
+ \makeatletter
+ \def\ps@headings{%
+-  \let\@oddhead\@empty
+-  \let\@evenhead\@empty
+-  \let\@oddfoot\@empty
+-  \let\@evenfoot\@empty
++  \def\@oddhead{\hfil\small SkyBridge Compass --- Unpublished preprint draft, 2 December 2026\hfil}%
++  \let\@evenhead\@oddhead
++  \def\@oddfoot{\hfil\thepage\hfil}%
++  \let\@evenfoot\@oddfoot
+ }
+-\def\ps@IEEEtitlepagestyle{%
+-  \let\@oddhead\@empty
+-  \let\@evenhead\@empty
+-  \let\@oddfoot\@empty
+-  \let\@evenfoot\@empty
+-}
++\let\ps@IEEEtitlepagestyle\ps@headings
+ \makeatother
+ \pagestyle{headings}
+ 
+@@ -122,8 +107,6 @@
+ \setlength{\parindent}{1em}
+ \raggedbottom
+ 
+-% Prevent hyphenation of technical terms (no hyphens = no break points)
+-\hyphenation{keyShares supportedSuites enforceable downgrade guaranteeing implementation handshake CryptoProvider TranscriptIntegrityPropertyTests device auditable acceptance mature post-quantum pre-authentication authentication crypto-agile Legacy reference property oriented including demonstrates available consolidated benchmarks coverage CryptoKit}
+ 
+ % Paragraph breaking tuning: avoid extreme inter-word spacing in narrow columns.
+ \tolerance=1000
+@@ -141,6 +124,8 @@
+ \newcommand{\artifactzipsha}{8b568316\allowbreak{}81518171\allowbreak{}af846691\allowbreak{}0bd8893a\allowbreak{}88312936\allowbreak{}26241f7a\allowbreak{}416b2522\allowbreak{}afe4ef42}
+ \newcommand{\artifacttarurl}{\artifacturl/archive/\artifactshafull.tar.gz}
+ \newcommand{\artifacttarsha}{fe6088e4\allowbreak{}6a9da610\allowbreak{}3ad6d1d5\allowbreak{}8aebb654\allowbreak{}3cbb1a0c\allowbreak{}5370232b\allowbreak{}53a6e246\allowbreak{}87fa3b33}
++\newcommand{\preprintrevision}{d49d2a9ed4e1fb00905adeb06c02989562e375af}
++\newcommand{\preprintsourceurl}{https://github.com/billlza/Skybridge-Compass/tree/d49d2a9ed4e1fb00905adeb06c02989562e375af}
+ \newcommand{\artifactdate}{2026-01-23}
+ \newcommand{\artifactdateXWing}{2026-01-23}
+ \newcommand{\artifactdateSystemImpact}{2026-01-23}
+@@ -161,36 +146,29 @@
+ 
+ \IEEEtitleabstractindextext{%
+ \begin{abstract}
+-Peer-to-peer remote desktop and file-transfer systems run across
+-heterogeneous devices, untrusted networks, and multi-year lifecycles in
+-which cryptographic assumptions can expire faster than products. Yet
+-``post-quantum readiness'' is usually treated as a one-off algorithm
+-swap rather than a migration problem with downgrade resistance,
+-auditability, and reproducibility requirements. We present an
+-\emph{auditable crypto-agile migration contract} for authenticated P2P
+-key exchange. The contract separates negotiated suites, provider
+-backends, and a policy layer; restricts any classic fallback to a
+-local-only, pre-send, rate-limited path so that timeout and
+-network-derived failures can never trigger a downgrade; and emits a
+-minimal, replayable evidence tuple for every downgrade decision. We
+-formalize the contract and \emph{machine-check} it: a Dolev-Yao Tamarin
+-model with an active attacker and long-term and KEM key compromise
+-proves session-key secrecy, injective entity authentication, negotiation
+-integrity, downgrade resistance, weak forward secrecy for v1, and
+-genuine forward secrecy for the v2 hybrid suite (surviving long-term-key
+-compromise). All 13 lemmas verify with no falsifications. The contract
+-is realized as a portable, provider-agnostic core (a Rust
+-implementation with C-ABI and UniFFI bindings) deployed on macOS and
+-iOS, directly answering the ``generalize beyond Apple'' concern at the
+-mechanism level. On macOS, end-to-end handshake latency is
+-\claimClassicMeanMs~ms (classic), \claimLiboqsMeanMs~ms (ML-KEM-768
+-+ ML-DSA-65), and \claimLiboqsVTwoMeanMs~ms (v2 hybrid forward secrecy),
+-with payloads of \claimClassicPayloadBytes--\claimLiboqsVTwoPayloadBytes~B
+-($N=1000$ each). Because the handshake runs once per long remote-desktop
+-session or large transfer, this cost amortizes to a negligible fraction
+-of session time. Reported latencies are deployment-instance
+-measurements; we claim mechanism-level portability, not cross-platform
+-performance parity.
++P2P remote desktop and file-transfer systems must negotiate cryptography
++across heterogeneous devices while keeping compatibility decisions auditable.
++SkyBridge Compass defines a migration contract that separates suites, provider
++backends, and policy. Classic fallback is confined to an explicit local,
++pre-send gate; network failures and timeouts are excluded from that gate.
++Structured events record the resulting decision. A retained Tamarin analysis
++reports 13 verified lemmas covering executable sessions, offered-suite
++integrity, initiator-to-responder agreement, honest-case key secrecy, and
++policy-gated classic acceptance. Its v2 hybrid suite adds ephemeral
++Diffie--Hellman to a static KEM and provides symbolic forward secrecy for
++matching sessions whose signing keys remain honest until the initiator
++commits and whose ephemerals are unrevealed. Implementation tests separately
++exercise cooldowns, bootstrap traffic gates, event fields, and concurrent-open
++arbitration. A portable Rust core exposes C-ABI and UniFFI bindings, with macOS
++and iOS as the measured deployment instances. The historical macOS data report
++mean handshake latencies of \claimClassicMeanMs~ms for classic,
++\claimLiboqsMeanMs~ms for ML-KEM-768 with ML-DSA-65, and
++\claimLiboqsVTwoMeanMs~ms for the v2 hybrid suite, with
++\claimClassicPayloadBytes--\claimLiboqsVTwoPayloadBytes~B payloads
++($N=1000$ per configuration). These measurements characterize the retained
++workload and platform. This preprint preserves their data and states the
++separate scopes of the symbolic analysis, implementation checks, and
++performance observations.
+ \end{abstract}
+ 
+ \begin{IEEEkeywords}
+@@ -198,9 +176,22 @@
+ \end{IEEEkeywords}}
+ 
+ \maketitle
++\thispagestyle{headings}
+ \IEEEdisplaynontitleabstractindextext
+ 
+-\IEEEraisesectionheading{\section{Introduction}\label{sec:introduction}}
++\noindent\textbf{Preprint status and provenance.}
++Unpublished preprint draft prepared on 2 December 2026 from
++\href{\preprintsourceurl}{the frozen manuscript source}
++(\nolinkurl{d49d2a9ed4e1fb00905adeb06c02989562e375af}).
++The authors and historical affiliations are retained from that source.
++The measurements and generated tables retain their original dates, including
++\artifactdate{} and the separately dated 2026 extensions. This preparation
++updates exposition and evidence attribution; it records no new experiment
++or Tamarin execution. The retained formal source and result summary are
++included with the supplementary source package.
++
++
++\section{Introduction}\label{sec:introduction}
+ 
+ \noindent Peer-to-peer (P2P) remote desktop and file transfer systems must
+ establish secure sessions under adversarial network conditions, device
+@@ -242,7 +233,7 @@
+ peers (pinned trust record); timeout and unauthenticated network-derived
+ failures are never fallback-eligible.
+ 
+-To make the migration gap explicit in reviewer-visible form,
++To make the migration requirements explicit,
+ Table~\ref{tab:intro-migration-gap} maps the four requirements above to
+ what widely deployed handshakes provide by default versus what this work
+ adds as a system-level contract.
+@@ -254,7 +245,7 @@
+ \label{tab:intro-migration-gap}
+ \begingroup
+ \setlength{\tabcolsep}{2pt}
+-\begin{tabular}{@{}p{0.16\linewidth}p{0.39\linewidth}p{0.39\linewidth}@{}}
++\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}>{\raggedright\arraybackslash}p{0.39\linewidth}@{}}
+ \toprule
+ Req. & Widely deployed defaults (TLS/QUIC/DTLS/Noise) & SkyBridge contract in this paper \\
+ \midrule
+@@ -317,11 +308,12 @@
+ claims (absolute latency/throughput), and evaluate each layer with
+ corresponding evidence.
+ 
+-The contract's guarantees---negotiation integrity, transcript binding,
+-mutual authentication, session-key secrecy, replay resistance, and
+-policy-defined downgrade resistance with auditability---are stated as
+-theorems and \emph{machine-checked} against an active Dolev-Yao attacker
+-in Section~\ref{sec:security-model}. Here ``deterministic outcomes''
++The retained symbolic model checks offered-suite integrity,
++initiator-to-responder agreement, honest-case secrecy and policy-gated
++classic acceptance under the formulas stated in
++Section~\ref{sec:security-model}. Concrete transcript encodings,
++deterministic failures and audit-field completeness have the separate
++implementation evidence identified there. Here ``deterministic outcomes''
+ means that for a fixed input transcript, policy mode, and fault class
+ the terminal outcome and required event template are unique. Explicit
+ key confirmation uses two Finished frames so that both peers confirm
+@@ -337,7 +329,7 @@
+ \begin{enumerate}
+ \item
+   \textbf{C1: An auditable crypto-agile migration contract, backed by a
+-  machine-checked security proof.} The contract (a) separates negotiated
++  symbolic security analysis and implementation evidence.} The contract (a) separates negotiated
+   suites from provider backends with capability-ordered selection; (b)
+   enforces policy non-bypass at the handshake entry points, so callers
+   cannot reintroduce ad hoc fallback; (c) admits only a narrow,
+@@ -346,16 +338,16 @@
+   (Definition~D2); and (d) emits a minimal, replayable downgrade-evidence
+   tuple for every accepted fallback (Definition~D3). We give formal
+   definitions and prove the resulting guarantees---session-key secrecy,
+-  injective authentication, negotiation integrity, and downgrade
++  initiator-to-responder injective agreement, offered-suite integrity, and downgrade
+   resistance---in a Dolev-Yao Tamarin model with an active attacker and
+-  long-term/KEM key compromise; all 13 lemmas verify
++  long-term/KEM key compromise under each formula's stated reveal
++  conditions; the retained report records all 13 lemmas as verified
+   (Section~\ref{sec:security-model};
+-  \texttt{formal/skybridge\_v2.spthy}). As a sub-point, an opt-in v2
++  \nolinkurl{formal/skybridge_v2.spthy}). As a sub-point, an opt-in v2
+   hybrid suite composes the static KEM secret with a fresh ephemeral
+-  contribution; unlike v1 (which the model shows has only weak forward
+-  secrecy), v2 achieves \emph{genuine} forward secrecy that survives
+-  long-term-key compromise, also proven in the model
+-  (\texttt{ForwardSecrecy\_v2}). \textit{Evidence:}
++  contribution; v2 protects matching sessions after long-term-key compromise under
++  the honest-at-commit and unrevealed-ephemeral conditions of the model
++  (\nolinkurl{ForwardSecrecy_v2}). \textit{Evidence:}
+   Section~\ref{sec:security-model};
+   Table~\ref{tab:security-contract};
+   Supplementary Table~\ref{tab:supp-v2-v1-compare}.
+@@ -364,9 +356,8 @@
+   The contract is implemented as an OS-independent Rust core with a
+   C-ABI binding (for C/C++/C\# P/Invoke) and a UniFFI binding (for
+   Kotlin and Swift), so non-Apple clients can drive the same negotiation
+-  and downgrade-policy logic from one shared core. This is our concrete
+-  answer to ``generalize beyond Apple'': the mechanism, not just the
+-  paper's description, is language- and OS-agnostic. We deploy it on
++  and downgrade-policy logic from one shared core. The same negotiation and policy mechanisms are available to these
++  language bindings. We deploy it on
+   macOS and iOS and are consolidating reference Windows, Android, and
+   Linux clients onto the same core. \textit{Evidence:}
+   Section~\ref{sec:implementation};
+@@ -378,7 +369,7 @@
+   and table, including handshake latency, downgrade-policy behavior under
+   fault injection, and session-level amortization. \textit{Evidence:}
+   Fig.~\ref{fig:policy-downgrade}; Table~\ref{tab:perf-summary};
+-  \texttt{AuditTrailTests};
++  \nolinkurl{AuditTrailTests};
+   \texttt{Handshake\allowbreak Benchmark\allowbreak Tests}.
+ \end{enumerate}
+ 
+@@ -579,8 +570,8 @@
+ negotiation; and force negotiation failures by corrupting suites, key
+ shares, or signatures. Extending the baseline model, the attacker may
+ also compromise a peer after pairing and reveal its long-term signing
+-and KEM private keys; the proofs in Section~\ref{sec:security-model} are
+-established against this stronger reveal-capable attacker. Each
++and KEM private keys. The symbolic results in Section~\ref{sec:security-model}
++state the relevant reveal conditions separately for each property. Each
+ capability is met by a specific protocol or policy mechanism, summarized
+ in Table~\ref{tab:threat-defense-mapping}: transcript binding via
+ \texttt{sigB}, responder-side negotiation-integrity checks,
+@@ -597,12 +588,12 @@
+ \label{tab:threat-defense-mapping}
+ \begingroup
+ \setlength{\tabcolsep}{3pt}
+-\begin{tabular}{@{}p{0.42\linewidth}p{0.50\linewidth}@{}}
++\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.42\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}@{}}
+ \toprule
+ Attacker capability & Mechanism (protocol + policy) \\
+ \midrule
+ Modify/inject handshake bytes & Transcript binding: \texttt{sigB} covers MessageA and the chosen suite; edits to \nbcode{supportedSuites[]}, \nbcode{keyShares[]}, or \texttt{policy} fail verification \\
+-Spoof/select unoffered suite & Negotiation integrity: Responder must pick an offered suite with a matching key share, else \texttt{missingKeyShare} \\
++Spoof/select unoffered suite & Negotiation integrity: Responder must pick an offered suite with a matching key share, else \nolinkurl{missingKeyShare} \\
+ Replay prior handshakes & \texttt{handshakeId} from fresh nonces; duplicates rejected within a window \\
+ Force timeouts to induce fallback & Downgrade resistance: timeout/network-derived fallback disallowed (D2); strict policy is fail-closed or control-only bootstrap \\
+ Rapid downgrade cycling & Per-peer fallback cooldown (default 5\,min) \\
+@@ -656,7 +647,7 @@
+ and Validation Rules).
+ 
+ \textbf{Failure semantics.} All failures call
+-\texttt{HandshakeContext.zeroize()} before propagating the error, emit a
++\nolinkurl{HandshakeContext.zeroize()} before propagating the error, emit a
+ typed security event for audit logging, and retain no partial state.
+ 
+ \begin{figure*}[!t]
+@@ -675,20 +666,20 @@
+   \node[box, right=10mm of ft] (dm) {Device\\Mgmt};
+ 
+   % Session manager
+-  \node[layer, below=10mm of ft] (sm) {Session Manager};
++  \node[layer, below=8mm of ft] (sm) {Session Manager};
+ 
+   % Core services
+-  \node[guard, below=6mm of sm, xshift=-30mm] (pg) {Policy\\Guard};
+-  \node[box, below=6mm of pg] (hd) {Handshake\\Driver};
+-  \node[box, below=10mm of sm] (cpf) {CryptoProvider\\Factory};
+-  \node[box, below=10mm of sm, xshift=30mm] (ts) {Transport\\Service};
++  \node[guard, below=5mm of sm, xshift=-30mm] (pg) {Policy\\Guard};
++  \node[box, below=5mm of pg] (hd) {Handshake\\Driver};
++  \node[box, below=8mm of sm] (cpf) {CryptoProvider\\Factory};
++  \node[box, below=8mm of sm, xshift=30mm] (ts) {Transport\\Service};
+   \node[box, right=18mm of ts] (rp) {Remote\\Peer};
+ 
+   % Provider implementations
+-  \node[layer, below=20mm of cpf] (pi) {Provider Implementations: Native PQC $|$ OQS PQC $|$ Classic};
++  \node[layer, below=14mm of cpf] (pi) {Provider Implementations: Native PQC $|$ OQS PQC $|$ Classic};
+ 
+   % Core module
+-  \node[layer, below=12mm of pi] (core) {P2P Core Layer (SkyBridgeCore)};
++  \node[layer, below=8mm of pi] (core) {P2P Core Layer (SkyBridgeCore)};
+ 
+   % Trust boundaries
+   \node[boundary, fit=(rd)(ft)(dm)(sm)(pg)(hd)(cpf)(ts)(pi)(core),
+@@ -736,7 +727,7 @@
+ implementations without modifying caller code.
+ 
+ 
+-The \texttt{SigningKeyHandle} abstraction resolves the apparent conflict
++The \nolinkurl{SigningKeyHandle} abstraction resolves the apparent conflict
+ between ``private key as Data'' and ``Secure Enclave keys never leave
+ hardware.'' Software keys are one variant; hardware-backed keys use a
+ reference or callback, ensuring the protocol interface does not assume
+@@ -759,16 +750,15 @@
+ experimental suites to enable forward compatibility. The full range
+ table, encoding rules, and X-Wing notes appear in the Supplementary
+ Materials (Suite Identifiers and Wire Format). Unknown suite identifiers
+-are parsed as \texttt{unknown(wireId)} for audit visibility and forward
++are parsed as \nolinkurl{unknown(wireId)} for audit visibility and forward
+ compatibility; negotiation rejects unknown values if they appear in
+ \texttt{keyShares} or as \texttt{selectedSuite}.
+ 
+ \subsection{Provider Factory and
+ Selection}\label{d.-provider-factory-and-selection}
+ 
+-The \texttt{CryptoProviderFactory} implements deterministic provider
+-selection based on runtime capability detection and policy
+-configuration:
++Provider selection is deterministic: \nolinkurl{CryptoProviderFactory}
++uses the detected runtime capabilities and the configured policy.
+ 
+ 
+ The selection algorithm first queries the environment for native PQC
+@@ -778,9 +768,9 @@
+ 
+ {\raggedright
+ For \texttt{preferPQC} policy, the precedence order is
+-\texttt{ApplePQCProvider} $\rightarrow$ \texttt{OQSPQCProvider} $\rightarrow$
+-\texttt{ClassicProvider}. This order is deterministic. The
+-\texttt{requirePQC} policy returns an \texttt{UnavailablePQCProvider}. It
++\nolinkurl{ApplePQCProvider} $\rightarrow$ \texttt{OQSPQCProvider} $\rightarrow$
++\nolinkurl{ClassicProvider}. This order is deterministic. The
++\texttt{requirePQC} policy returns an \nolinkurl{UnavailablePQCProvider}. It
+ throws on all operations if no PQC implementation is available.\par}
+ 
+ \textbf{Terminology alignment.}
+@@ -838,19 +828,19 @@
+ \subsection{Actor-Isolated
+ Architecture}\label{b.-actor-isolated-architecture}
+ 
+-The \texttt{HandshakeDriver} actor manages handshake state with
++The \nolinkurl{HandshakeDriver} actor manages handshake state with
+ compile-time data race prevention:
+ 
+ 
+-The \texttt{HandshakeContext} actor isolates sensitive cryptographic
++The \nolinkurl{HandshakeContext} actor isolates sensitive cryptographic
+ material:
+ 
+ 
+ \textbf{Reentrancy Considerations.} Swift actors permit method re-entry
+ at suspension points (\texttt{await}). While actor isolation prevents
+ data races, it does not prevent interleaving of method executions. Our
+-\texttt{HandshakeDriver} mitigates reentrancy risks by routing completion
+-through \texttt{finishOnce(with:)}, buffering early results, canceling
++\nolinkurl{HandshakeDriver} mitigates reentrancy risks by routing completion
++through \nolinkurl{finishOnce(with:)}, buffering early results, canceling
+ timeouts on completion, and advancing state before \texttt{await}
+ points.
+ 
+@@ -858,7 +848,7 @@
+ \texttt{handle\allowbreak MessageB} method awaits \texttt{cryptoProvider} operations
+ inside the actor. If a new message arrives during this await, the actor
+ could theoretically process it before the current operation completes.
+-We mitigate this by advancing state to \texttt{.processingMessageB}
++We mitigate this by advancing state to \nolinkurl{.processingMessageB}
+ before the await, copying immutable inputs, validating a monotonic epoch
+ counter after resumption, and emitting security events on unexpected
+ transitions.
+@@ -948,12 +938,12 @@
+ 
+ \subsection{Simultaneous-Open Arbitration (SOA)}\label{soa-arbitration}
+ 
+-To remove nondeterminism when both peers initiate concurrently, we use
+-an optional MessageA extension (SOA TLV) without adding handshake
+-round-trips. The extension carries
+-\texttt{soaVersion(1B),\allowbreak initiatorPeerId(32B),\allowbreak targetPeerId(32B),\allowbreak attemptId(16B)}.
++An optional MessageA extension (SOA TLV) makes simultaneous initiation
++deterministic without adding handshake round-trips. Its fields are
++\nolinkurl{soaVersion} (1B), \nolinkurl{initiatorPeerId} (32B),
++\nolinkurl{targetPeerId} (32B), and \nolinkurl{attemptId} (16B).
+ Arbitration compares the tuple
+-\((\texttt{initiatorPeerId},\allowbreak \texttt{attemptId})\) with
++(\nolinkurl{initiatorPeerId},\allowbreak \texttt{attemptId}) with
+ lexicographic \emph{byte} ordering (not string ordering); the smaller
+ tuple wins.
+ 
+@@ -963,12 +953,12 @@
+ binding is computed over the original encoded bytes, so decode/re-encode
+ normalization cannot desynchronize signatures. A local outgoing attempt
+ is superseded only after: (i) MessageA signature verification succeeds,
+-(ii) \texttt{targetPeerId==localPeerId}, (iii)
+-\texttt{initiatorPeerId==expectedRemotePeerId}, and (iv) the same
++(ii) \nolinkurl{targetPeerId==localPeerId}, (iii)
++\nolinkurl{initiatorPeerId==expectedRemotePeerId}, and (iv) the same
+ canonical \texttt{pairKey} is selected. Runtime controls combine
+ \texttt{single-flight} (one pending winner per \texttt{pairKey}),
+ \texttt{established guard} (new attempts return
+-\texttt{already\_connected}), and bounded supersede rate
++\nolinkurl{already_connected}), and bounded supersede rate
+ (3 attempts / 60 s). The pending arbitration window is 10 s; established
+ guard is released immediately on disconnect.
+ 
+@@ -979,7 +969,7 @@
+ 
+ \subsection{Secure Zeroization}\label{e.-secure-zeroization}
+ 
+-Swift's standard \texttt{Data} and \texttt{Array} types use copy-on-write (COW) semantics, which can leave uncontrolled copies of sensitive material in memory. The \texttt{SecureBytes} class addresses this by using manual \texttt{UnsafeMutableRawPointer} allocation to maintain exclusive ownership, preventing COW-induced secret proliferation. All failure paths explicitly call \texttt{context.zeroize()} before error propagation, with \texttt{deinit} zeroization as defense-in-depth. On Darwin platforms, zeroization uses platform-supported secure wipe primitives (e.g., \texttt{explicit\_bzero} or \texttt{memset\_s}) where available. We avoid exporting secrets as \texttt{Data} when possible, but acknowledge that OS-level snapshots, API boundary copies, or privileged inspection can still retain residues; zeroization is a defense-in-depth measure rather than a sole security boundary.
++Swift's standard \texttt{Data} and \texttt{Array} types use copy-on-write (COW) semantics, which can leave uncontrolled copies of sensitive material in memory. The \texttt{SecureBytes} class addresses this by using manual \nolinkurl{UnsafeMutableRawPointer} allocation to maintain exclusive ownership, preventing COW-induced secret proliferation. All failure paths explicitly call \texttt{context.zeroize()} before error propagation, with \texttt{deinit} zeroization as defense-in-depth. On Darwin platforms, zeroization uses platform-supported secure wipe primitives (e.g., \texttt{explicit\_bzero} or \texttt{memset\_s}) where available. We avoid exporting secrets as \texttt{Data} when possible, but acknowledge that OS-level snapshots, API boundary copies, or privileged inspection can still retain residues; zeroization is a defense-in-depth measure rather than a sole security boundary.
+ 
+ \subsection{Transcript Binding and Signature
+ Separation}\label{f.-transcript-binding-and-signature-separation}
+@@ -1002,10 +992,10 @@
+ \textbf{Signature B (MessageB):} The Responder signs a transcript that
+ commits to MessageA:
+ 
+-For Signature B, the responder signs \texttt{SkyBridge-B},
++The signed fields are the domain separator \texttt{SkyBridge-B},
+ \texttt{transcriptA}, selected suite wire ID, responder key share,
+-server nonce, payload hash, and responder identity key. Optional Secure
+-Enclave binding uses \texttt{SkyBridge-SE-B}.
++server nonce, payload hash, and responder identity key. The optional
++Secure Enclave binding uses \nolinkurl{SkyBridge-SE-B}.
+ 
+ \textbf{Key Derivation:} Nonces, transcripts, suite binding, and
+ \emph{directional separation} are included in the KDF, and the salt is
+@@ -1013,8 +1003,8 @@
+ 
+ KDF input concatenates the \texttt{SkyBridge-KDF} label, suite wire ID,
+ transcript hashes, and nonces. The salt uses the domain string
+-\texttt{SkyBridge-KDF-Salt-v1|}, and direction labels
+-(\texttt{initiator\_to\_responder}, \texttt{responder\_to\_initiator})
++\nolinkurl{SkyBridge-KDF-Salt-v1|}, and direction labels
++(\nolinkurl{initiator_to_responder}, \nolinkurl{responder_to_initiator})
+ separate traffic classes.
+ 
+ 
+@@ -1083,198 +1073,149 @@
+ abuse), their in/out-of-model status, expected event signals, and
+ required operator actions.
+ 
+-\subsection{Security Goals and Machine-Checked
+-Proofs}\label{b.-security-goals-and-proof-sketches}
+-
+-\textbf{Mechanized symbolic proof.} The properties below are
+-\emph{machine-checked} in a Dolev-Yao symbolic model of the handshake,
+-discharged by the Tamarin prover (v1.10.0)~\cite{ref43}; the model is
+-released as \texttt{formal/skybridge\_v2.spthy}. Every protocol message
+-is sent and received through the network so that Tamarin's built-in
+-active adversary fully mediates the channel (drop, inject, reorder,
+-replay, and synthesize), and the model additionally grants the adversary
+-long-term and KEM private-key compromise via explicit \texttt{Reveal}
+-rules. The KEM is modeled symbolically and the v2 ephemeral contribution
+-is included. All 13 lemmas \emph{verify} with no falsifications and no
+-wellformedness warnings; each named property below cites the lemma that
+-discharges it.
+-
+-The symbolic proof establishes the structural guarantees (authentication,
+-agreement, negotiation integrity, secrecy, forward secrecy, and
+-downgrade resistance) under the standard symbolic abstraction of the
+-primitives. We retain the computational assumptions---KEM IND-CCA,
+-signature EUF-CMA, and HKDF-as-PRF---as the soundness conditions under
+-which the symbolic abstraction is faithful to the implementation; we do
+-\emph{not} claim a computational reduction. Implementation conformance is
+-supported by property-oriented tests that map each proof obligation to
+-concrete code paths and artifacts (Supplementary
+-Table~\ref{tab:supp-formal-code-traceability}); full code-level
+-verification of the Swift implementation is out of scope.
++\subsection{Security Goals and Evidence}\label{b.-security-goals-and-proof-sketches}
++
++\textbf{Symbolic analysis.} The frozen source
++\nolinkurl{formal/skybridge_v2.spthy} models an active Dolev--Yao network
++adversary, explicit signing-key, static-KEM-key and ephemeral reveals,
++and paired public-key pins. Protocol flights use \texttt{Out} and
++\texttt{In}; signatures, hashing, the KEM and ephemeral Diffie--Hellman
++have the source's idealized symbolic semantics. The retained report from
++Tamarin~\cite{ref43} lists all 13 declared lemmas as verified. These comprise
++four existence statements and nine universal statements. Supplementary
++Table~\ref{tab:supp-formal-lemma-inventory} gives their exact names,
++conditions and recorded proof lengths.
++
++The formal results establish the properties expressed by those formulas.
++The implementation adds field validation, cooldowns, bootstrap traffic
++gates, event schemas and concurrent-open arbitration. Their evidence is
++the source and historical test records identified in Supplementary
++Table~\ref{tab:supp-formal-code-traceability}. This correspondence map
++separates a symbolic trace property from the additional checks needed at
++its implementation boundary. Concrete cryptographic components use the
++stated KEM IND-CCA, signature EUF-CMA and HKDF-as-PRF assumptions; the
++reported Tamarin results concern the idealized model and do not establish
++a computational soundness or code-refinement theorem.
+ 
+ \textbf{Definitions.}
+ \begin{itemize}\tightlist
+-\item \textbf{D1 (Forced downgrade / forced fallback).} A downgrade occurs if a business-capable session is established with a classic suite when strict policy requires PQC, or if classic fallback is accepted under the default policy without satisfying the local-only fallback gate (Definition D2) and without emitting the corresponding audit event (Property G8).
+-\item \textbf{D2 (Local-only fallback gate, default policy).} Fallback is permitted only as an \emph{initiator-side attempt switch} when (i) the session targets an already paired peer (pinned trust record) and (ii) the triggering failure is a locally generated capability/instantiation unavailability detected \emph{pre-send} at the on-wire send boundary (i.e., before emitting the first handshake flight / MessageA in the current attempt); timeout and any network-derived parse/verification failure are fallback-ineligible by definition.
+-\item \textbf{D3 (Audit evidence).} The minimal sufficient evidence set is the tuple \{event type, timestamp, deviceId, suiteId, failure reason code, policy mode, fallback flag, cooldown remaining\} (Property G8).
+-\item \textbf{D4 (Bootstrap-Assisted strict recovery gate).} In strict policy, a temporary classic control channel is allowed only for paired KEM-key recovery triggers (\texttt{missingKEM}, \texttt{staleKEMRecovery}); non-control business messages are blocked until PQC rekey succeeds.
++\item \textbf{D1 (Forced downgrade).} Classic business-session acceptance
++violates the contract when strict policy requires PQC, or when default
++policy accepts classic without the local gate and its downgrade event.
++\item \textbf{D2 (Local-only fallback gate).} The implementation permits
++an initiator-side switch for an already paired peer only after a
++whitelisted local capability or provider-instantiation failure detected
++before MessageA is emitted. Timeout and network-derived parse or
++verification failures are excluded.
++\item \textbf{D3 (Audit evidence).} The implementation's evidence tuple
++contains event type, timestamp, deviceId, suiteId, failure reason code,
++policy mode, fallback flag and cooldown remaining.
++\item \textbf{D4 (Bootstrap-Assisted recovery).} For the implementation's
++paired KEM-key recovery triggers, a temporary classic control channel
++blocks business messages until a PQC rekey succeeds.
+ \end{itemize}
+ 
+-\textbf{Lemma L1 (Timeout-triggered fallback impossibility).}
+-Any migration policy that permits classic fallback on timeout or other
+-unauthenticated network-derived failures is exploitable: under the active
+-attacker of Section~\ref{sec:security-model}, the adversary suppresses or
+-delays PQC-path messages past the timeout boundary, so each attempt
+-exposes a reachable classic edge under attacker control and classic
+-establishment is forced.
+-
+-\textbf{Corollary (Necessary fallback gate condition).}
+-To retain compatibility fallback without attacker-forced downgrade,
+-fallback eligibility must exclude timeout/network-derived failures and be
+-restricted to attacker-non-inducible local causes (Definition~D2), or
+-classic fallback must be disabled entirely. This is exactly the contract
+-the model verifies: under strict PQC policy no classic session is ever
+-reachable (\texttt{NoClassicUnderStrictPQC}), under the default policy no
+-classic session arises without an explicit, audited downgrade
+-(\texttt{NoSilentClassicFallback\_Default}), and any classic session
+-implies either a downgrade event or an explicit classic policy
+-(\texttt{ClassicRequiresDowngradeOrClassicPolicy}). To rule out vacuity,
+-the model also carries existence lemmas witnessing live PQCv1, PQCv2, and
+-audited-downgrade traces (\texttt{Exists\_PQCv1\_Session},
+-\texttt{Exists\_PQCv2\_Session},
+-\texttt{Exists\_Default\_Classic\_Downgrade}). Implementation-level
+-traceability anchors are summarized in Supplementary
++\textbf{Policy observation L1.} Suppose withholding a PQC flight makes a
++classic attempt eligible, and the peer accepts that attempt. An active
++network adversary can trigger the eligibility condition by suppressing
++the PQC flight until the timeout. D2 removes this network-controlled
++transition from the fallback gate. This operational argument explains the
++design choice; the named symbolic policy lemmas below analyze the gate
++encoded in the model.
++
++\textbf{Theorem T1 (Initiator-to-responder agreement).} For an
++initiator event \texttt{Commit\_I} with parameters $(s,A,B,\mathit{suite},h)$,
++\nolinkurl{Injective_Agreement_I_with_R} gives an earlier matching
++\texttt{Running\_R} event and injectivity of the commit correspondence,
++unless $B$'s signing key is revealed in the trace.
++\nolinkurl{SigB_Authentic_or_Compromised} similarly attributes an accepted
++responder signature to \texttt{SigBIssued}, with the same compromise
++alternative. These are the precise authentication directions and
++exceptions of the retained formulas.
++
++\textbf{Theorem T2 (Offered-suite integrity and honest-case secrecy).}
++\nolinkurl{NegotiationIntegrity_AcceptedWasOffered} states that the suite in
++an initiator commit has an \texttt{Offer} event in the same session.
++\nolinkurl{Secrecy_SessionKey_HonestCase} states that a recorded root remains
++unknown when the trace contains no signing-key, KEM-key or ephemeral
++reveal. Matching-share parsing and concrete transcript encodings are
++implementation checks mapped separately below.
++
++\textbf{Proposition P1 (Policy-gated classic acceptance).}
++\nolinkurl{NoClassicUnderStrictPQC} excludes a classic initiator commit in a
++session carrying strict policy. Under default policy,
++\nolinkurl{NoSilentClassicFallback_Default} requires an earlier
++\nolinkurl{FallbackGatePassed} event with the local-capability-error tag.
++\nolinkurl{ClassicRequiresDowngradeOrClassicPolicy} requires a downgrade
++event or an explicit classic-only policy for every classic initiator
++commit. The three session-existence lemmas show that PQCv1, PQCv2 and
++explicit default-policy classic-downgrade executions are reachable.
++
++\textbf{Proposition P2 (v2 symbolic forward secrecy).}
++\nolinkurl{ForwardSecrecy_v2} protects an initiator root for a PQCv2 commit
++with a matching responder run, provided neither signing key is revealed
++before that commit and the trace has no ephemeral reveal. Later
++signing-key revelation and static-KEM-key revelation are allowed.
++For v1, \nolinkurl{WeakFS_v1} retains the no-responder-KEM-reveal and
++no-initiator-signing-key-reveal premises. The existence statement
++\nolinkurl{V1_LacksForwardSecrecy_Witness} admits KEM revelation and knowledge
++of a v1 root; its formula does not impose a post-completion order on the
++reveal. The complete formulas are included in the source package.
++
++The implementation-facing properties G1--G8 connect these results to
++specific runtime behavior. Each property identifies its evidence scope.
++
++\emph{G1 (Negotiation and encoding checks).} The formal offered-suite
++result is T2. The implementation also verifies transcript signatures,
++matching key shares and canonical field encoding through the parsing and
++property-test paths identified in the supplementary material.
++
++\emph{G2 (Paired-peer authentication).} Pinned identity keys and both
++protocol signatures implement paired-peer checks. T1 supplies the
++initiator-to-responder injective correspondence and its signing-key
++compromise alternative; it is the direction checked by the retained
++agreement lemma.
++
++\emph{G3 (Session-key secrecy).} T2 establishes the no-reveal symbolic
++case. The per-suite v1 and v2 conditions are those stated in P2.
++
++\emph{G3$'$ (v2 forward secrecy).} P2 permits later long-term-key
++compromise for matching v2 sessions with unrevealed ephemerals. The
++historical v1/v2 benchmark comparison measures the cost of the additional
++ephemeral contribution.
++
++\emph{G4 (Replay handling).} The formal agreement relation is injective
++under T1's conditions. Nonce-derived handshake identifiers and bounded
++duplicate-rejection windows are additional implementation mechanisms,
++exercised by the retained protocol tests.
++
++\emph{G5 (Strict-policy behavior).} P1 excludes classic acceptance in
++the model's strict session. The implementation's Bootstrap-Assisted mode
++adds a distinct control-channel state and a business-traffic gate; its
++source and scenario checks are listed in Supplementary
+ Table~\ref{tab:supp-formal-code-traceability}.
+ 
+-\textbf{Threat model and security goals (as verified).} The adversary
+-$\mathcal{A}$ is the active Dolev-Yao network attacker of
+-Section~\ref{sec:security-model}, additionally able to reveal long-term
+-signing and KEM private keys. We require four goals, each discharged by a
+-named Tamarin lemma: \emph{authentication}---$\mathcal{A}$ cannot make a
+-paired endpoint accept an unauthenticated peer
+-(\texttt{Injective\_Agreement\_I\_with\_R},
+-\texttt{SigB\_Authentic\_or\_Compromised});
+-\emph{negotiation integrity}---an accepted \texttt{selectedSuite} was
+-offered and matches a key share
+-(\texttt{NegotiationIntegrity\_AcceptedWasOffered});
+-\emph{downgrade resistance}---classic establishment respects policy as
+-above; and \emph{forward secrecy}---v2 session keys survive long-term-key
+-compromise (\texttt{ForwardSecrecy\_v2}) whereas v1 does not
+-(\texttt{WeakFS\_v1}, \texttt{V1\_LacksForwardSecrecy\_Witness}).
+-
+-\textbf{Soundness assumptions.} The symbolic proof is faithful to the
+-implementation under KEM IND-CCA security for the negotiated KEM
+-(ML-KEM/X-Wing profile), signature EUF-CMA security for the protocol
+-signatures (ML-DSA-65 / Ed25519), and HKDF-SHA256 behaving as a PRF in
+-the extraction/expansion domain used.
+-
+-\textbf{Theorem T1 (Authentication).} Under the threat model above, no
+-trace lets a paired endpoint complete with a peer that did not run the
+-matching role with agreeing transcript parameters; the agreement is
+-injective (no replay). \emph{Verified:}
+-\texttt{Injective\_Agreement\_I\_with\_R}, supported by
+-\texttt{SigB\_Authentic\_or\_Compromised} (an accepted \texttt{sigB} is
+-genuine unless the responder's signing key was revealed).
+-
+-\textbf{Theorem T2 (Negotiation integrity and key secrecy).} In every
+-trace, the accepted suite was offered by the initiator and bound to a
+-matching key share (\texttt{NegotiationIntegrity\_AcceptedWasOffered}),
+-and the derived session key is secret against $\mathcal{A}$ in the honest
+-case (\texttt{Secrecy\_SessionKey\_HonestCase}).
+-
+-\textbf{Proposition P1 (Policy-gated downgrade).} $\mathcal{A}$ cannot
+-force classic establishment under strict PQC policy
+-(\texttt{NoClassicUnderStrictPQC}), cannot produce a silent classic
+-session under the default policy
+-(\texttt{NoSilentClassicFallback\_Default}), and any classic session
+-implies an audited downgrade or an explicit classic policy
+-(\texttt{ClassicRequiresDowngradeOrClassicPolicy}).
+-
+-\textbf{Proposition P2 (v2 forward secrecy).} For v2 sessions, the
+-derived key remains secret even after $\mathcal{A}$ reveals every
+-long-term signing and KEM private key, provided the per-session
+-ephemerals are not revealed---genuine forward secrecy, now \emph{proven}
+-(\texttt{ForwardSecrecy\_v2}). The model also exhibits a v1 trace where
+-the same long-term compromise breaks v1 secrecy
+-(\texttt{V1\_LacksForwardSecrecy\_Witness}), confirming that the v2
+-guarantee is strictly stronger than v1's weak forward secrecy
+-(\texttt{WeakFS\_v1}).
+-
+-We restate the same guarantees as eight named implementation-facing
+-properties G1--G8, each anchored to the verified lemma that discharges
+-it and to the protocol mechanism that realizes it.
+-
+-\emph{G1 (Negotiation integrity).} The selected suite is always one the
+-initiator offered and for which a matching key share exists: \texttt{sigB}
+-covers MessageA, so any edit to the offered suite or key-share list
+-breaks verification, and the responder rejects a \texttt{selectedSuite}
+-that was not offered. \emph{Verified:}
+-\texttt{NegotiationIntegrity\_AcceptedWasOffered}.
+-
+-\emph{G2 (Mutual authentication for paired peers).} The peer identity is
+-authenticated and bound to the transcript: \texttt{identityPubKey} is
+-pinned at OOB pairing, and the MessageA/MessageB signatures over
+-transcript data must verify under the pinned key or the handshake aborts
+-with \texttt{identityMismatch}. The agreement is injective.
+-\emph{Verified:} \texttt{Injective\_Agreement\_I\_with\_R},
+-\texttt{SigB\_Authentic\_or\_Compromised}.
+-
+-\emph{G3 (Session-key secrecy).} The shared secret comes from KEM
+-decapsulation (or DH) and is expanded with HKDF over a transcript-bound
+-salt, so an attacker lacking the key material cannot derive the session
+-keys. \emph{Verified:} \texttt{Secrecy\_SessionKey\_HonestCase}. For v1
+-KEM suites this is conditional on the long-term KEM key
+-(\texttt{WeakFS\_v1}); v2 adds an ephemeral contribution that removes
+-this dependence (see G3$'$).
+-
+-\emph{G3$'$ (v2 forward secrecy).} v2 keys survive compromise of all
+-long-term signing and KEM keys as long as the session ephemerals are not
+-revealed; v1 does not. \emph{Verified:} \texttt{ForwardSecrecy\_v2},
+-witnessed against v1 by \texttt{V1\_LacksForwardSecrecy\_Witness}.
+-
+-\emph{G4 (Replay resistance).} \texttt{handshakeId} is derived from fresh
+-nonces and suite identifiers, and duplicates are rejected within a
+-window; replay is precluded by the injectivity of the agreement above.
+-\emph{Verified:} injective \texttt{Injective\_Agreement\_I\_with\_R}.
+-
+-\emph{G5 (Strict-policy consistency).} Strict policy never yields a
+-business-capable classic session: Compliance Mode has no classic edge,
+-and Bootstrap-Assisted Mode allows only a transient control channel with
+-business traffic blocked until PQC rekey. \emph{Verified:}
+-\texttt{NoClassicUnderStrictPQC}; validated empirically by the policy
+-downgrade benchmarks (Fig.~\ref{fig:policy-downgrade}).
+-
+-\emph{G6 (Safe fallback under default policy).} Fallback occurs only for
+-an already paired peer and only for a whitelisted, locally generated
+-\emph{pre-send} capability/instantiation error evaluated before MessageA
+-is emitted (Supplementary
+-Table~\ref{tab:supp-default-fallback-eligibility}); \texttt{timeout} and
+-every network-derived failure are excluded by Definition~D2, and per-peer
+-cooldown bounds repeated downgrades. Consequently an attacker who can
+-drop, delay, or reorder messages cannot induce a classic session by
+-causing timeouts. \emph{Verified:}
+-\texttt{NoSilentClassicFallback\_Default},
+-\texttt{ClassicRequiresDowngradeOrClassicPolicy}.
+-
+-\emph{G7 (Legacy acceptance preconditions).} Legacy P-256 signatures are
+-accepted only under authenticated pairing or an existing trust record
+-(\texttt{LegacyTrustPrecondition}); stranger connections fail, as
+-validated by the precondition test matrix
+-(Table~\ref{tab:legacy-fallback-preconditions}).
+-
+-\emph{G8 (Auditability).} Every downgrade emits a \texttt{cryptoDowngrade}
+-event carrying the minimal sufficient set \{event type, timestamp,
+-deviceId, suiteId, failure reason code, policy mode, fallback flag,
+-cooldown remaining\} and records it into a per-session, transcript-anchored
+-hash-chain (\texttt{AuditTrail}) for in-session tamper-evidence; session
+-keys, nonces, raw signatures, payloads, and user identifiers beyond
+-deviceId are never logged. Long-term retention and remote attestation
+-depend on the operating environment and are out of scope, since a
+-privileged adversary can truncate host logs.
++\emph{G6 (Default fallback).} The symbolic gate-event requirement is
++P1. The implementation realizes D2 with a pre-send error whitelist and
++adds a per-peer cooldown. The historical fault-injection and fleet
++experiments exercise the timeout exclusion and the cooldown separately.
++
++\emph{G7 (Legacy acceptance).} Legacy P-256 signatures require an
++authenticated pairing channel or an existing trust record, according to
++the implementation's \nolinkurl{LegacyTrustPrecondition} and the retained
++precondition matrix (Table~\ref{tab:legacy-fallback-preconditions}).
++
++\emph{G8 (Auditability).} P1 gives the model's downgrade-event presence
++property. The implementation fills the D3 fields and uses a per-session,
++transcript-anchored \texttt{AuditTrail} hash chain. Historical event-schema
++and replay checks support those concrete fields and in-session
++integrity. Host retention and remote attestation are deployment
++properties outside this event-presence formula.
+ 
+ \subsection{Complexity and Overhead Bounds}\label{sec:complexity-bounds}
+ 
+ Let $S$ and $K$ denote implementation bounds for offered suites and key
+-shares (\texttt{maxSupportedSuites}, \texttt{maxKeyShareCount});
++shares (\nolinkurl{maxSupportedSuites}, \nolinkurl{maxKeyShareCount});
+ currently $S \le 8$ and $K \le 2$. Encoding/decoding work for
+ MessageA/MessageB is:
+ \[
+@@ -1320,8 +1261,8 @@
+ \end{minipage} \\
+ \midrule
+ G1 Negotiation integrity & Suite/keyshare validation + transcript-bound \texttt{sigB} & Fig.~\ref{fig:handshake-sequence}, \mbox{HandshakeDriverTests} \\
+-G2 Mutual authentication & Identity pinning + signature verification & Supplementary Table~\ref{tab:failure-mode-robustness} (wrong signature), Table~\ref{tab:legacy-fallback-preconditions} \\
+-G3 Session key secrecy & KEM/DH + HKDF with transcript-bound salt & Property 1, Supplementary Materials (ML-DSA Key Sizes) \\
++G2 Paired-peer authentication & Identity pinning + signature verification; T1 checks the initiator-to-responder direction & Supplementary Table~\ref{tab:failure-mode-robustness} (wrong signature), Table~\ref{tab:legacy-fallback-preconditions} \\
++G3 Session key secrecy & KEM/DH + HKDF with transcript-bound salt & T2 and P2 (Section~\ref{sec:security-model}) \\
+ G4 Replay resistance & \texttt{handshakeId} cache + nonce binding & Property-Oriented Testing (Section~\ref{sec:evaluation}) \\
+ G5 Strict-policy consistency & TwoAttempt policy gate + bootstrap control-only gate + mandatory rekey to PQC & Fig.~\ref{fig:policy-downgrade}, \mbox{PolicyDowngradeBenchTests}, \mbox{BootstrapAssuranceTests} \\
+ G6 Default safe fallback & Whitelist/blacklist + local capability gate + cooldown & Fig.~\ref{fig:downgrade-matrix}, Supplementary Table~\ref{tab:failure-mode-robustness} \\
+@@ -1395,7 +1336,7 @@
+ \subsection{Secure Enclave
+ Integration}\label{e.-secure-enclave-integration}
+ 
+-For hardware-backed signing, a \texttt{SigningCallback} protocol allows
++For hardware-backed signing, a \nolinkurl{SigningCallback} protocol allows
+ Secure Enclave keys without exposing private material. Availability,
+ fallback behavior, and key-type details are provided in the
+ Supplementary Materials (Secure Enclave Integration).
+@@ -1465,7 +1406,7 @@
+ \toprule
+ Reason class & Default-policy outcome \\
+ \midrule
+-Local capability/instantiation unavailability (paired trust record, pre-send; e.g., local \texttt{suiteNegotiationFailed} due to missing paired KEM keyshare) & ALLOW classic fallback + mandatory \texttt{cryptoDowngrade} event \\
++Local capability/instantiation unavailability (paired trust record, pre-send; e.g., local \nolinkurl{suiteNegotiationFailed} due to missing paired KEM keyshare) & ALLOW classic fallback + mandatory \nolinkurl{cryptoDowngrade} event \\
+ Network-derived / after-send failures (\texttt{timeout}, remote negotiation mismatch, signature/identity/replay failures) & DENY fallback; emit failure event only \\
+ \bottomrule
+ \end{tabular}
+@@ -1503,23 +1444,23 @@
+ \textbf{cost-centric evidence} (handshake latency, wire overhead,
+ provider selection overhead, and data-plane throughput).
+ 
+-\textbf{Environment:} All experiments are run on Apple Silicon (M1/M3 class) with macOS 26.x, where CryptoKit PQC is available when the SDK exposes ML-KEM/ML-DSA types \cite{ref1,ref34}. Build configuration uses Release (\texttt{-O}) with non-essential logging disabled. Timing uses a monotonic clock (\texttt{ContinuousClock}) with 10 warmup runs. The \emph{core gate} (Classic/liboqs/liboqs-v2-FS) uses N=1000 per configuration. Apple PQC/X-Wing are collected in a separate \emph{contrast} pass (N=5000) and are reported as non-gating diagnostics. Reported percentiles (p50/p95/p99) are computed directly from samples; binary outcomes are reported with Wilson 95\% confidence intervals.
++\textbf{Environment:} All experiments are run on Apple Silicon (M1/M3 class) with macOS 26.x, where CryptoKit PQC is available when the SDK exposes ML-KEM/ML-DSA types \cite{ref1,ref34}. Build configuration uses Release (\texttt{-O}) with non-essential logging disabled. Timing uses a monotonic clock (\nolinkurl{ContinuousClock}) with 10 warmup runs. The \emph{core gate} (Classic/liboqs/liboqs-v2-FS) uses N=1000 per configuration. Apple PQC/X-Wing are collected in a separate \emph{contrast} pass (N=5000) and are reported as non-gating diagnostics. Reported percentiles (p50/p95/p99) are computed directly from samples; binary outcomes are reported with Wilson 95\% confidence intervals.
+ 
+ \textbf{Repeatability:} We support multi-batch repeatability by
+ restarting the benchmark test process for each batch. Supplementary
+ Tables~\ref{tab:supp-repeatability-latency}--\ref{tab:supp-repeatability-rtt}
+ report the number of observed batches ($B$) and (when $B \ge 2$) mean and
+ 95\% confidence intervals across batches. To reproduce multi-batch CIs,
+-re-run the harness with \texttt{SKYBRIDGE\_BENCH\_BATCHES=3}--\texttt{5}.
+-
+-\textbf{Reproducibility:} We ship an opt-in benchmark suite under \texttt{Tests/\allowbreak SkyBridgeCoreTests/} that emits date-stamped CSV artifacts under \texttt{Artifacts/} (pinned by \texttt{ARTIFACT\_DATE=\artifactdate}) and regenerates all evaluation tables/figures from scripts. For a one-shot run, use \texttt{Scripts/\allowbreak run\_\allowbreak paper\_\allowbreak eval.sh}. The runner supports profile-scoped collection via \texttt{SKYBRIDGE\_BENCH\_PROFILE} and \texttt{SKYBRIDGE\_BENCH\_OUTPUT\_SET}; contrast outputs are written to dedicated contrast CSV/JSON artifacts. The complete command reference and CSV artifact specifications are provided in the Supplementary Materials (Reproducibility).
++re-run the harness with \nolinkurl{SKYBRIDGE_BENCH_BATCHES=3}--\texttt{5}.
++
++\textbf{Reproducibility:} We ship an opt-in benchmark suite under \nolinkurl{Tests/SkyBridgeCoreTests/} that emits date-stamped CSV artifacts under \texttt{Artifacts/} (pinned by \texttt{ARTIFACT\_DATE=\artifactdate}) and regenerates all evaluation tables/figures from scripts. For a one-shot run, use \nolinkurl{Scripts/run_paper_eval.sh}. The runner supports profile-scoped collection via \nolinkurl{SKYBRIDGE_BENCH_PROFILE} and \nolinkurl{SKYBRIDGE_BENCH_OUTPUT_SET}; contrast outputs are written to dedicated contrast CSV/JSON artifacts. The complete command reference and CSV artifact specifications are provided in the Supplementary Materials (Reproducibility).
+ 
+ \textbf{iOS Reproducibility:} We ship an on-device micro-benchmark in
+-the iOS app (\texttt{Settings} $\rightarrow$ \texttt{PQC} $\rightarrow$
+-\texttt{Self-test/Bench}) that exports schema-v3 JSON artifacts.
++the iOS app, accessible from Settings under PQC / Self-test / Bench,
++that exports schema-v3 JSON artifacts.
+ For the pinned run (\texttt{ARTIFACT\_DATE=\artifactdate}), each suite uses
+ warmup=10, N=1000, and three batches (B=3). We aggregate exported JSON
+-with \texttt{aggregate\_ios\_microbench.py} into the date-stamped iOS
++with \nolinkurl{aggregate_ios_microbench.py} into the date-stamped iOS
+ micro-benchmark CSV, then auto-generate the main table and Supplementary
+ device metadata. In this frozen run
+ (iOS/iPadOS 26.2.1), the iOS compatibility-matrix gate passed on both
+@@ -1556,10 +1497,11 @@
+ (\texttt{n=50} per payload), and is used to validate directional
+ robustness and failure semantics under deployment constraints.
+ 
+-\textbf{Evidence overview (main claims).} Negotiation integrity and
+-transcript binding rest on the machine-checked model plus protocol and
+-property tests (Section~\ref{sec:security-model};
+-\texttt{formal/skybridge\_v2.spthy}); policy-gated downgrade correctness
++\textbf{Evidence overview (main claims).} Offered-suite integrity and
++the correspondence properties have the symbolic evidence specified in
++Section~\ref{sec:security-model} and \nolinkurl{formal/skybridge_v2.spthy}.
++Protocol and property tests exercise concrete transcript encoding and
++key-share validation. Policy-gated downgrade correctness rests
+ on decision-matrix validation, the forced-error policy bench, and the
+ migration-threat harness (Figs.~\ref{fig:policy-downgrade},
+ \ref{fig:downgrade-matrix}; Tables~\ref{tab:ablation-by-property},
+@@ -1606,7 +1548,7 @@
+ \begin{table*}[!t]
+ \centering
+ \scriptsize
+-\caption{Migration-threat harness under active timeout suppression (N=1000 per row). Data source: \texttt{Artifacts/\allowbreak migration\_threat\_harness\_\artifactdate.csv} produced by \texttt{MigrationThreatHarnessBenchTests}.}
++\caption{Migration-threat harness under active timeout suppression (N=1000 per row). Data source: \texttt{Artifacts/\allowbreak migration\_threat\_harness\_\artifactdate.csv} produced by \nolinkurl{MigrationThreatHarnessBenchTests}.}
+ \label{tab:migration-threat-harness}
+ \begin{tabular}{@{}
+   >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.19}}
+@@ -1639,13 +1581,12 @@
+ 
+ \textbf{Fleet-level migration dynamics (heterogeneous capability mix).}
+ To quantify migration behavior beyond per-handshake microbenchmarks, we
+-run a controlled fleet simulation with heterogeneous peer capability
+-ratios, per-peer cooldown on/off ablation, and active timeout
+-suppression (N=10{,}000 sessions per row; peer pool=2{,}000; timeout
++report a controlled fleet simulation varying peer capability ratios
++and per-peer cooldown, with active timeout suppression (N=10{,}000 sessions per row; peer pool=2{,}000; timeout
+ attack rate=5\%). Supplementary Table~\ref{tab:migration-fleet-behavior}
+ reports availability, downgrade exposure, and policy-decision
+ distribution from
+-\texttt{Artifacts/\allowbreak migration\_fleet\_behavior\_\artifactdate.csv}.
++\nolinkurl{Artifacts/migration_fleet_behavior_}\texttt{\artifactdate.csv}.
+ 
+ The fleet-level \texttt{mean connect} metric is an in-process
+ policy/attempt completion cost (not external network RTT) and is reported
+@@ -1655,7 +1596,7 @@
+ The actor-isolated handshake driver targets deterministic failure semantics; in our fault-injection tests we observed no unhandled errors, double-resume, or sensitive-material leaks. We inject faults including timeout, malformed framing, invalid signatures, out-of-order delivery, and concurrent cancellation (n=1000 per scenario per policy).
+ 
+ \textbf{Unknown-suite handling:} We parse unknown suite identifiers as an
+-explicit \texttt{unknown(wireId)} value and reject them if they appear in
++explicit \nolinkurl{unknown(wireId)} value and reject them if they appear in
+ \texttt{keyShares} or as \texttt{selectedSuite}. This prevents silent
+ ``unknown $\rightarrow$ classic'' coercions that would otherwise weaken
+ downgrade guarantees.
+@@ -1675,25 +1616,25 @@
+ scenarios.
+ 
+ \textbf{SOA Arbitration and Compatibility Stress.}
+-We add a focused SOA regression bench (\texttt{SOAInteroperability\allowbreak BenchTests},
+-\texttt{N=100} per scenario) covering simultaneous-open convergence,
++The historical SOA regression bench (\nolinkurl{SOAInteroperabilityBenchTests},
++\texttt{N=100} per scenario) covers simultaneous-open convergence,
+ forged-target rejection, established-guard release, supersede rate
+ limiting, and legacy/new MessageA interoperability.
+ Table~\ref{tab:soa-interop} summarizes the results; raw rows are stored
+-in \path{Artifacts/soa_interop_2026-02-22.csv}.
++in \nolinkurl{Artifacts/soa_interop_2026-02-22.csv}.
+ 
+ \begin{table*}[!t]
+ \centering
+ \caption{SOA arbitration and compatibility stress results
+-(\texttt{ARTIFACT\_DATE=2026-02-22}, \texttt{N=100} per row).}
++(\nolinkurl{ARTIFACT_DATE=2026-02-22}, \texttt{N=100} per row).}
+ \label{tab:soa-interop}
+-\begin{tabular}{@{}p{0.24\linewidth}p{0.52\linewidth}ccc@{}}
++\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.52\linewidth}ccc@{}}
+ \toprule
+ Scenario & Check focus & N & Pass & Pass rate \\
+ \midrule
+-Simultaneous open single-flight & Deterministic winner via byte-ordered \((\texttt{initiatorPeerId},\texttt{attemptId})\) & 100 & 100 & 1.00 \\
++Simultaneous open single-flight & Deterministic winner via byte-ordered (\nolinkurl{initiatorPeerId},\texttt{attemptId}) & 100 & 100 & 1.00 \\
+ Forged target binding guard & Reject unauthenticated cancellation trigger (\texttt{targetPeerId} mismatch) & 100 & 100 & 1.00 \\
+-Established guard release & \texttt{already\_connected} while established; immediate reconnect after release & 100 & 100 & 1.00 \\
++Established guard release & \nolinkurl{already_connected} while established; immediate reconnect after release & 100 & 100 & 1.00 \\
+ Supersede rate limit & Bound supersede to 3/60s; 4th attempt rejected & 100 & 100 & 1.00 \\
+ Legacy MessageA compatibility & Missing SOA extension remains valid legacy path & 100 & 100 & 1.00 \\
+ Extension passthrough + transcript binding & Unknown TLVs preserved in \texttt{extensionsRaw}; SOA-only wire delta \(=91\) B, no extra RTT & 100 & 100 & 1.00 \\
+@@ -1762,7 +1703,7 @@
+ (\texttt{kSecAttrSynchronizable=\allowbreak false}).
+ 
+ \textbf{Legacy Fallback Security.}
+-Legacy P-256 signatures are only accepted when a security precondition is satisfied: (1) authenticated out-of-band channel (QR code, PAKE/PIN), or (2) existing TrustRecord with \texttt{legacyP256PublicKey}. Pure network stranger connections are rejected to prevent downgrade attacks.
++Legacy P-256 signatures are only accepted when a security precondition is satisfied: (1) authenticated out-of-band channel (QR code, PAKE/PIN), or (2) existing TrustRecord with \nolinkurl{legacyP256PublicKey}. Pure network stranger connections are rejected to prevent downgrade attacks.
+ 
+ \begin{table*}[!t]
+ \centering
+@@ -1937,13 +1878,13 @@
+ below measurement noise, which is precisely why the deployment can afford
+ the contract's deterministic, auditable negotiation.
+ 
+-\textbf{Method.} We reuse the production \texttt{HandshakeDriver} and
++\textbf{Method.} We reuse the production \nolinkurl{HandshakeDriver} and
+ negotiated \texttt{SessionKeys}. The workload is one encrypted ``first
+ frame'' plus bulk transfers (1--100~MiB) over a reliable stream with a
+ deterministic RTT+jitter channel model; bulk payloads are rate-limited
+ (MiB/s) to avoid per-chunk RTT artifacts, and the date-stamped
+ system-impact CSV artifact is generated by
+-\texttt{SystemImpactBenchTests}.
++\nolinkurl{SystemImpactBenchTests}.
+ \textit{Results:} Supplementary Table~\ref{tab:system-impact} reports p50/p95 \texttt{T\_connect} and \texttt{T\_total} results under the controlled RTT+jitter profiles.
+ 
+ \begin{figure}
+@@ -2031,7 +1972,7 @@
+ \texttt{Artifacts/realnet\_*}), reported in Supplementary
+ Table~\ref{tab:supp-realnet-microstudy}. The snapshot has one direct
+ label (\texttt{wifi\_direct}, remote EC2 over TCP~443) and two overlay
+-labels (\texttt{ec2\_ssh\_tunnel}, \texttt{hotspot\_ssh\_tunnel});
++labels (\texttt{ec2\_ssh\_tunnel}, \nolinkurl{hotspot_ssh_tunnel});
+ direct and overlay paths are reported separately to distinguish external
+ direct-path evidence from tunnel-mediated behavior under restrictive
+ inbound NAT/firewall conditions. The harness sends a \texttt{4B
+@@ -2064,26 +2005,20 @@
+ 
+ 
+ \section{Conclusion}\label{sec:conclusion}
+-We presented an auditable crypto-agile migration contract for P2P
+-authenticated key exchange: it separates suites from providers, confines
+-classic fallback to a local-only pre-send path so timeouts cannot force a
+-downgrade, and emits replayable downgrade evidence. The contract's
+-guarantees---authentication, negotiation integrity, key secrecy,
+-downgrade resistance, and genuine v2 forward secrecy---are
+-machine-checked in a Dolev-Yao Tamarin model with an active,
+-key-compromising attacker (13/13 lemmas verified). The contract is
+-realized in a portable Rust core with C-ABI and UniFFI bindings,
+-answering the ``generalize beyond Apple'' concern at the mechanism level,
+-and its one-time handshake cost amortizes over long remote-desktop
+-sessions and large transfers. Reported latencies are
+-deployment-instance measurements and should be re-established on non-Apple
+-targets.
+-
+-
+-
+-
+-
+-
++SkyBridge Compass specifies an auditable crypto-agile migration contract
++for P2P authenticated key exchange. It separates suites from providers,
++uses a local pre-send fallback gate, and records downgrade decisions.
++The retained symbolic analysis establishes offered-suite integrity,
++initiator-to-responder agreement, honest-case secrecy, policy-gated
++classic acceptance and the v2 forward-secrecy property under its stated
++session and reveal conditions. The 13-lemma inventory also includes
++explicit execution witnesses. Separate implementation and historical
++experiment records address cooldowns, bootstrap traffic gates,
++concurrent-open handling and event-schema completeness. A Rust core with
++C-ABI and UniFFI bindings makes the negotiation mechanisms accessible
++across language interfaces. The retained macOS and iOS measurements
++characterize the reported deployment workloads and the one-time
++handshake cost for long sessions and large transfers.
+ 
+ \noindent\textbf{Acknowledgment:} This work received no external funding.
+ 
+@@ -2094,7 +2029,7 @@
+ (commit \texttt{\artifactsha}); frozen source archives and checksums are
+ documented in the Supplementary Materials.
+ 
+-\noindent\textbf{Conflict of Interest:} The author declares no competing interests.
++\noindent\textbf{Conflict of Interest:} The authors declare no competing interests.
+ 
+ % === References column balancing (optional) ===
+ % IEEEtran supports manual tuning via \IEEEtriggeratref / \IEEEtriggercmd.
+--- original/Docs/TDSC-2026-01-0318_supplementary.tex
++++ prepared/skybridge-supplement.tex
+@@ -6,59 +6,47 @@
+ \input{glyphtounicode}
+ \pdfgentounicode=1
+ 
+-% Override Palatino with Times (required for IEEE TDSC)
++% Preserve the source manuscript's Times typography.
+ \usepackage{mathptmx}
+ \usepackage{fix-cm}
+ \usepackage[T1]{fontenc}  % Better font encoding for text extraction
+ \usepackage[tracking=false,letterspace=0]{microtype}  % Disable letterspace to prevent char spreading
+-\microtypesetup{expansion=false}  % Disable font expansion for tt fonts
++\microtypesetup{expansion=true}  % Improve justified paragraph fitting
+ 
+ \usepackage{booktabs}
+ \usepackage{url}
+ \usepackage{xurl}
+ \urlstyle{same}
+ \Urlmuskip=0mu
+-% Reset xurl's default lowercase breaks and use controlled break points only
+-\makeatletter
+-% Note: Removed hyphen from UrlBreaks to prevent soft-hyphen artifacts (U+00AD) in extracted text
+-\def\UrlBreaks{\do\.\do\@\do\/\do\\\do\!\do\_\do\|\do\;\do\>\do\]\do\)\do\,\do\?\do\'\do\+\do\=\do\#}
+-% Prefer breaking at path separators and colons
+-\def\UrlBigBreaks{\do\/\do\:}
+-\makeatother
++% Retain xurl's normal break opportunities for long identifiers and paths.
++
+ \usepackage{array}
+ \usepackage{calc}
+ \usepackage{graphicx}
+ \usepackage{amsmath,amssymb}
+ \usepackage[hidelinks]{hyperref}
+ \hypersetup{
+-    pdftitle={},
+-    pdfauthor={},
+-    pdfsubject={},
+-    pdfkeywords={}
++    pdftitle={SkyBridge Compass: Supplementary Materials},
++    pdfauthor={Zi'ang Li, Peng Liu},
++    pdfsubject={Unpublished preprint draft, 2 December 2026; preserved historical experiments},
++    pdfkeywords={SkyBridge Compass, post-quantum migration, handshake, symbolic security, preprint}
+ }
+-\hbadness=10000
+-\vbadness=10000
+ \usepackage{xr}
+-\usepackage{placeins}
++\usepackage{placeins}\usepackage{float}
+ % Allow supplementary to reference main-paper labels when the .aux exists.
+ \makeatletter
+-\IfFileExists{TDSC-2026-01-0318_IEEE_Paper_SkyBridge_Compass_patched.aux}{\externaldocument{TDSC-2026-01-0318_IEEE_Paper_SkyBridge_Compass_patched}}{}
++\IfFileExists{skybridge-main.aux}{\externaldocument{skybridge-main}}{}
+ \makeatother
+ 
+-% Submission format: suppress running headers and page numbers.
++% Unpublished preprint draft: stable page numbers and an explicit status header.
+ \makeatletter
+ \def\ps@headings{%
+-  \let\@oddhead\@empty
+-  \let\@evenhead\@empty
+-  \let\@oddfoot\@empty
+-  \let\@evenfoot\@empty
++  \def\@oddhead{\hfil\small SkyBridge Compass --- Unpublished preprint draft, 2 December 2026\hfil}%
++  \let\@evenhead\@oddhead
++  \def\@oddfoot{\hfil\thepage\hfil}%
++  \let\@evenfoot\@oddfoot
+ }
+-\def\ps@IEEEtitlepagestyle{%
+-  \let\@oddhead\@empty
+-  \let\@evenhead\@empty
+-  \let\@oddfoot\@empty
+-  \let\@evenfoot\@empty
+-}
++\let\ps@IEEEtitlepagestyle\ps@headings
+ \makeatother
+ \pagestyle{headings}
+ \raggedbottom
+@@ -96,20 +84,7 @@
+ \setcounter{dbltopnumber}{10}
+ \setcounter{totalnumber}{20}
+ 
+-% Our compile gate treats any LaTeX warning as fatal. For table-dense
+-% supplementary materials, LaTeX may warn "Text page N contains only floats"
+-% even when the output is acceptable (table-only pages). Silence that one
+-% warning to keep the gate focused on real issues (undefined refs, overfull
+-% boxes, etc.).
+-\makeatletter
+-\let\SB@orig@latex@warning@no@line\@latex@warning@no@line
+-\def\@latex@warning@no@line#1{%
+-  \in@{contains only floats}{#1}%
+-  \ifin@\else
+-    \SB@orig@latex@warning@no@line{#1}%
+-  \fi
+-}
+-\makeatother
++
+ 
+ \newcommand{\real}[1]{#1}
+ \newcommand{\artifacturl}{https://github.com/billlza/Skybridge-Compass}
+@@ -121,6 +96,8 @@
+ \newcommand{\artifactzipsha}{8b568316\allowbreak{}81518171\allowbreak{}af846691\allowbreak{}0bd8893a\allowbreak{}88312936\allowbreak{}26241f7a\allowbreak{}416b2522\allowbreak{}afe4ef42}
+ \newcommand{\artifacttarurl}{\artifacturl/archive/\artifactshafull.tar.gz}
+ \newcommand{\artifacttarsha}{fe6088e4\allowbreak{}6a9da610\allowbreak{}3ad6d1d5\allowbreak{}8aebb654\allowbreak{}3cbb1a0c\allowbreak{}5370232b\allowbreak{}53a6e246\allowbreak{}87fa3b33}
++\newcommand{\preprintrevision}{d49d2a9ed4e1fb00905adeb06c02989562e375af}
++\newcommand{\preprintsourceurl}{https://github.com/billlza/Skybridge-Compass/tree/d49d2a9ed4e1fb00905adeb06c02989562e375af}
+ \newcommand{\artifactdate}{2026-01-23}
+ \newcommand{\artifactdateXWing}{2026-01-23}
+ \input{generated/claims_macros}
+@@ -136,6 +113,19 @@
+ \title{SkyBridge Compass: Supplementary Materials}
+ \author{Zi'ang Li, Peng Liu\\Independent Researcher, Tianjin, China\\E-mail: 2403871950@qq.com\\Independent Researcher, Qiqihar, China}
+ \maketitle
++\thispagestyle{headings}
++
++\noindent\textbf{Preprint status and provenance.}
++Unpublished preprint draft prepared on 2 December 2026 from
++\href{\preprintsourceurl}{the frozen manuscript source}
++(\nolinkurl{d49d2a9ed4e1fb00905adeb06c02989562e375af}).
++The authors and historical affiliations are retained from that source.
++The measurements and generated tables retain their original dates, including
++\artifactdate{} and the separately dated 2026 extensions. This preparation
++updates exposition and evidence attribution; it records no new experiment
++or Tamarin execution. The retained formal source and result summary are
++included with the supplementary source package.
++
+ 
+ \section*{Supplementary Tables}
+ 
+@@ -148,7 +138,7 @@
+ \item Table~\ref{tab:supp-rtt} (RTT): Referenced in main paper Section~\ref{sec:evaluation}, supports Table~\ref{tab:perf-summary}
+ \item Table~\ref{tab:supp-message-sizes} (Message Sizes): Referenced in main paper Section~\ref{sec:evaluation}, supports Table~\ref{tab:perf-summary} and Fig.~\ref{fig:message-size-breakdown}
+ \item Table~\ref{tab:supp-loopback-wire} (Loopback Wire Sizes): Supports Table~\ref{tab:baseline-comparison} (baseline comparison)
+-\item Tables~\ref{tab:supp-repeatability-latency}--\ref{tab:supp-repeatability-rtt} (Repeatability): Supports Section~\ref{sec:evaluation}. Tables report observed batch count $B$ and (when $B \ge 2$) 95\% confidence intervals across batches; set \texttt{SKYBRIDGE\_BENCH\_BATCHES=3}--\texttt{5} to reproduce multi-batch CIs.
++\item Tables~\ref{tab:supp-repeatability-latency}--\ref{tab:supp-repeatability-rtt} (Repeatability): Supports Section~\ref{sec:evaluation}. Tables report observed batch count $B$ and (when $B \ge 2$) 95\% confidence intervals across batches; set \nolinkurl{SKYBRIDGE_BENCH_BATCHES=3}--\texttt{5} to reproduce multi-batch CIs.
+ \item Table~\ref{tab:supp-traffic-padding} (Traffic Padding): Supports Section~\ref{sec:evaluation} (traffic analysis mitigation quantization/overhead)
+ \item Table~\ref{tab:supp-realnet-microstudy} (Real-network micro-study): STUN path + 12~kB-class payload measurements across Wi-Fi / hotspot labels (generated from \texttt{Artifacts/realnet\_*}). (Cross-NAT inbound-reachability depends on ISP/upstream equipment and may be infeasible without administrative control; see note below.)
+ \item Table~\ref{tab:supp-ec2-direct} (Dedicated EC2 direct-path validation): external Linux direct TCP run (no tunnel) with \texttt{n=50} per payload for the pinned artifact date.
+@@ -160,7 +150,7 @@
+ \item Table~\ref{tab:supp-interop-matrix} (Cross-platform interop matrix): measured external Linux direct/tunnel rows plus static Android/Ubuntu contract-consistency pair rows under a shared artifact date.
+ \item Table~\ref{tab:supp-boundary-stress} (Boundary-stress cases and operator runbook): explicit in-model vs out-of-model classification for pairing social engineering, endpoint compromise classes, and audit-log abuse, with expected event signals and required operator actions.
+ \item Table~\ref{tab:supp-boundary-stress-empirical} (Boundary-stress empirical invariants): machine-checkable rates for input perturbation, concurrency/race, adversarial-network timeout suppression, and evidence-schema integrity from \texttt{boundary\_stress\_<date>.csv}.
+-\item Table~\ref{tab:supp-formal-code-traceability} (Formal-to-code traceability): mapping of theorem-facing lemmas/events to implementation-level enforcement points and artifacts.
++\item Table~\ref{tab:supp-formal-code-traceability} (Implementation traceability): runtime claims mapped to exact symbolic projections and historical source/test evidence; Table~\ref{tab:supp-formal-lemma-inventory} gives the actual lemma inventory.
+ \item Tables~\ref{tab:supp-message-field-validation}--\ref{tab:artifact-map} (Protocol/Audit Appendices): wire-format validation rules, suite identifiers, PQC coverage and platform support matrices, key-size references, security event taxonomy, and an implementation-to-file mapping. These materials support auditability and reproducibility claims in main paper Sections~\ref{sec:handshake-state-machine}, \ref{sec:security-model}, and \ref{sec:implementation}.
+ \item Tables moved from the main paper to satisfy page budget: Table~\ref{tab:novelty-delta}, Table~\ref{tab:migration-design-space}, Table~\ref{tab:claim-evidence-strength}, Table~\ref{tab:migration-provider-matrix}, Table~\ref{tab:migration-fleet-behavior}, Table~\ref{tab:failure-mode-robustness}, Table~\ref{tab:ablation-by-property}, Table~\ref{tab:suite-negotiation-scenarios}, Table~\ref{tab:system-impact}, Table~\ref{tab:ios-microbench}, Table~\ref{tab:aead-mapping}, Table~\ref{tab:network-conditions}.
+ \end{itemize}
+@@ -192,12 +182,12 @@
+ \input{supp_tables/s7_traffic_padding}
+ 
+ \input{supp_tables/s8_traffic_padding_sensitivity}
+-\IfFileExists{supp_tables/s9_realnet_microstudy.tex}{\input{supp_tables/s9_realnet_microstudy}}{\noindent\textit{(Real-network micro-study table not present: run \texttt{Scripts/run\_real\_network\_probe.swift} and \texttt{Scripts/run\_real\_network\_e2e.swift}, then \texttt{python3 Scripts/aggregate\_realnet.py}.)}\par}
++\IfFileExists{supp_tables/s9_realnet_microstudy.tex}{\input{supp_tables/s9_realnet_microstudy}}{\noindent\textit{(Real-network micro-study table not present: run \nolinkurl{Scripts/run_real_network_probe.swift} and \nolinkurl{Scripts/run_real_network_e2e.swift}, then \texttt{python3 Scripts/aggregate\_realnet.py}.)}\par}
+ 
+ \begin{table}[!tp]
+ \centering
+ \scriptsize
+-\caption{Dedicated EC2 direct-path validation (external Linux, no tunnel, \texttt{ARTIFACT\_DATE=2026-01-23}). Endpoint: \texttt{54.92.79.99:44444}; harness: \texttt{Scripts/run\_real\_network\_e2e\_linux.py}; \texttt{n=50} per payload (PQC payload label 12{,}002~B is the liboqs payload-only handshake; CryptoKit is 12{,}009~B in this snapshot).}
++\caption{Dedicated EC2 direct-path validation (external Linux, no tunnel, \nolinkurl{ARTIFACT_DATE=2026-01-23}). Endpoint: \texttt{54.92.79.99:44444}; harness: \nolinkurl{Scripts/run_real_network_e2e_linux.py}; \texttt{n=50} per payload (PQC payload label 12{,}002~B is the liboqs payload-only handshake; CryptoKit is 12{,}009~B in this snapshot).}
+ \label{tab:supp-ec2-direct}
+ \begin{tabular}{@{}lrrrr@{}}
+ \toprule
+@@ -209,15 +199,15 @@
+ \end{tabular}
+ \end{table}
+ 
+-\IfFileExists{supp_tables/s10_kernel_emulation.tex}{\input{supp_tables/s10_kernel_emulation}}{\noindent\textit{(Kernel-emulation table not present: run \texttt{Scripts/run\_network\_emulation\_kernel.sh}, then \texttt{python3 Scripts/aggregate\_kernel\_emulation.py}.)}\par}
+-
+-\IfFileExists{supp_tables/s11_ios_microbench_devices.tex}{\input{supp_tables/s11_ios_microbench_devices}}{\noindent\textit{(iOS microbench metadata table not present: export schema-v3 JSON files such as \texttt{ios\_microbench\_2026-01-23\_ipad16\_3.json} and \texttt{ios\_microbench\_2026-01-23\_iphone17\_1.json}, then run \texttt{python3 Scripts/aggregate\_ios\_microbench.py}.)}\par}
++\IfFileExists{supp_tables/s10_kernel_emulation.tex}{\input{supp_tables/s10_kernel_emulation}}{\noindent\textit{(Kernel-emulation table not present: run \nolinkurl{Scripts/run_network_emulation_kernel.sh}, then \texttt{python3 Scripts/aggregate\_kernel\_emulation.py}.)}\par}
++
++\IfFileExists{supp_tables/s11_ios_microbench_devices.tex}{\input{supp_tables/s11_ios_microbench_devices}}{\noindent\textit{(iOS microbench metadata table not present: export schema-v3 JSON files such as \nolinkurl{ios_microbench_2026-01-23_ipad16_3.json} and \nolinkurl{ios_microbench_2026-01-23_iphone17_1.json}, then run \texttt{python3 Scripts/aggregate\_ios\_microbench.py}.)}\par}
+ 
+ \input{tables/ios_microbench}
+ 
+-\IfFileExists{supp_tables/s12_v2_v1_compare.tex}{\input{supp_tables/s12_v2_v1_compare}}{\noindent\textit{(v1/v2 bridge comparison table not present: run \texttt{Scripts/run\_paper\_eval.sh} to regenerate \texttt{handshake\_bench}, \texttt{handshake\_rtt}, and \texttt{message\_sizes} artifacts.)}\par}
+-
+-\IfFileExists{supp_tables/s13_interop_matrix.tex}{\input{supp_tables/s13_interop_matrix}}{\noindent\textit{(cross-platform interop matrix table not present: run \texttt{python3 Scripts/aggregate\_interop\_matrix.py --artifact-date 2026-01-23} after generating \texttt{interop\_consistency} and \texttt{realnet\_e2e\_summary} artifacts.)}\par}
++\IfFileExists{supp_tables/s12_v2_v1_compare.tex}{\input{supp_tables/s12_v2_v1_compare}}{\noindent\textit{(v1/v2 bridge comparison table not present: run \nolinkurl{Scripts/run_paper_eval.sh} to regenerate \nolinkurl{handshake_bench}, \texttt{handshake\_rtt}, and \texttt{message\_sizes} artifacts.)}\par}
++
++\IfFileExists{supp_tables/s13_interop_matrix.tex}{\input{supp_tables/s13_interop_matrix}}{\noindent\textit{(cross-platform interop matrix table not present: run \texttt{python3 Scripts/aggregate\_interop\_matrix.py --artifact-date 2026-01-23} after generating \nolinkurl{interop_consistency} and \nolinkurl{realnet_e2e_summary} artifacts.)}\par}
+ 
+ \noindent\textit{Note: Cross-NAT direct inbound tests (no overlay/relay) are not universally feasible. In particular, double-NAT topologies (ISP router/modem upstream) and IPv6 inbound filtering can prevent any inbound reachability even when devices have global IPv6 addresses. In such environments, all client samples time out with empty connect-time fields, and we omit those rows from the main table to avoid conflating ``connectivity unavailable'' with protocol performance.}
+ 
+@@ -258,7 +248,7 @@
+ resumption is not explicitly enabled and results reflect
+ \texttt{Network.framework} defaults. QUIC uses ALPN \texttt{sbq} with a
+ single bidirectional stream and no application data
+-(\texttt{BASELINE\_KICKOFF\_BYTES=0}). Loopback wire-size values are
++(\nolinkurl{BASELINE_KICKOFF_BYTES=0}). Loopback wire-size values are
+ reproducible from pcap capture via
+ \texttt{Scripts/\allowbreak run\_\allowbreak baseline\_\allowbreak bench.sh}.
+ 
+@@ -273,7 +263,7 @@
+ 
+ \subsection*{Table~\ref{tab:supp-repeatability-rtt}: Repeatability Across Batches (RTT)}
+ 
+-\noindent\textit{Interpretation note:} CryptoKit PQC RTT exhibits higher \emph{between-batch} variance than Classic/liboqs in our environment (Apple Silicon, macOS 26.x), so its across-batch 95\% CI can be substantially wider. Per-batch iteration counts are configuration-dependent in this artifact snapshot (Classic/liboqs N=1000, CryptoKit N=5000). This reflects run-to-run scheduler/load sensitivity rather than an arithmetic error; raw batch values are directly recorded in \texttt{Artifacts/handshake\_rtt\_2026-01-23.csv}.
++\noindent\textit{Interpretation note:} CryptoKit PQC RTT exhibits higher \emph{between-batch} variance than Classic/liboqs in our environment (Apple Silicon, macOS 26.x), so its across-batch 95\% CI can be substantially wider. Per-batch iteration counts are configuration-dependent in this artifact snapshot (Classic/liboqs N=1000, CryptoKit N=5000). This reflects run-to-run scheduler/load sensitivity rather than an arithmetic error; raw batch values are directly recorded in \nolinkurl{Artifacts/handshake_rtt_2026-01-23.csv}.
+ 
+ \input{supp_tables/s6_repeatability_rtt}
+ 
+@@ -342,9 +332,10 @@
+   without writing back tracked PDF outputs.
+ \item \textbf{release-readiness gate:} aggregation-only layer over the two
+   domain gates; no additional cross-domain checks are injected.
+-\item \textbf{failure attribution contract:} reports always expose
+-  \texttt{failed\_domain}, \texttt{failed\_check\_id}, and
+-  \texttt{owner\_hint} (code/paper/script/environment) for auditability.
++\item \textbf{Failure attribution.} Each report names the failed domain
++  (\nolinkurl{failed_domain}), the failed check
++  (\nolinkurl{failed_check_id}), and the owner (\nolinkurl{owner_hint}):
++  code, paper, script, or environment.
+ \end{itemize}
+ 
+ Artifact release:
+@@ -412,7 +403,7 @@
+   Each entry is a \texttt{(suiteId,\ shareBytes)} tuple.
+ \item
+   The Responder MUST select a suite for which the Initiator provided a
+-  key share; otherwise reject with \texttt{missingKeyShare}.
++  key share; otherwise reject with \nolinkurl{missingKeyShare}.
+ \item
+   This binds negotiation to actual cryptographic material, preventing
+   the ``TLS key\_share mismatch'' class of bugs.
+@@ -446,7 +437,7 @@
+ \begin{itemize}\tightlist
+ \item
+   The Initiator MUST verify that \texttt{selectedSuite} is a member of
+-  \texttt{supportedSuites[]} it originally sent.
++  \nolinkurl{supportedSuites[]} it originally sent.
+ \item
+   It MUST also confirm that \texttt{keyShares[]} contains an entry
+   for \texttt{selectedSuite}.
+@@ -488,7 +479,7 @@
+ \textbf{Canonical Encoding Rules (V1 Wire Format):}
+ \begin{itemize}\tightlist
+ \item
+-  \texttt{supportedSuites[]}:
++  \nolinkurl{supportedSuites[]}:
+   preference order, signed as-is (first = most preferred)
+ \item
+   \texttt{keyShares[]}:
+@@ -605,10 +596,10 @@
+ \noindent\textit{*Post-rekey guarantee:} in Bootstrap-Assisted mode,
+ business traffic remains blocked until PQC rekey succeeds. Runtime
+ assurance labels reported by the implementation are
+-\texttt{pqc\_strict}, \texttt{bootstrap\_assisted},
++\texttt{pqc\_strict}, \nolinkurl{bootstrap_assisted},
+ \texttt{legacy\_classic}, and \texttt{unknown}.
+ 
+-Unknown suite identifiers are parsed as \texttt{unknown(wireId)} rather
++Unknown suite identifiers are parsed as \nolinkurl{unknown(wireId)} rather
+ than causing parse failures. This allows older clients to gracefully
+ reject unsupported suites during negotiation.
+ 
+@@ -822,7 +813,7 @@
+ \begin{table}[!tp]
+ \centering
+ \scriptsize
+-\caption{Cross-platform contract-consistency snapshot (\texttt{ARTIFACT\_DATE=2026-01-23}). Generated by \texttt{Scripts/check\_cross\_platform\_interop.py}.}
++\caption{Cross-platform contract-consistency snapshot (\nolinkurl{ARTIFACT_DATE=2026-01-23}). Generated by \nolinkurl{Scripts/check_cross_platform_interop.py}.}
+ \label{tab:supp-cross-platform-contract}
+ \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.44\linewidth}>{\centering\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.32\linewidth}@{}}
+ \toprule
+@@ -859,7 +850,7 @@
+ 
+ \subsection*{Native PQC Integration}
+ 
+-The \texttt{ApplePQCCryptoProvider} wraps CryptoKit ML-KEM and ML-DSA
++The \nolinkurl{ApplePQCCryptoProvider} wraps CryptoKit ML-KEM and ML-DSA
+ APIs, enabling platform-backed PQC suites and HPKE-based encapsulation.
+ This construction (KEM $\rightarrow$ HKDF $\rightarrow$ AEAD) is
+ inspired by HPKE but does not implement the full RFC 9180
+@@ -874,13 +865,13 @@
+ 
+ \subsection*{Conditional Compilation Strategy}
+ 
+-The \texttt{HAS\_APPLE\_PQC\_SDK} flag gates \textbf{all} PQC type
++The \nolinkurl{HAS_APPLE_PQC_SDK} flag gates \textbf{all} PQC type
+ references. Importantly, \texttt{@available} only controls
+ \emph{runtime} availability; it does not prevent \emph{compile-time}
+ failures when the SDK lacks the PQC symbols.
+ 
+ For reproducible builds across toolchains, we intentionally \textbf{do
+-not} enable \texttt{HAS\_APPLE\_PQC\_SDK} by default in SwiftPM (because
++not} enable \nolinkurl{HAS_APPLE_PQC_SDK} by default in SwiftPM (because
+ \texttt{.when(platforms:\ {[}.macOS{]})} does not reflect SDK
+ availability and will break older Xcode builds). Instead, projects
+ inject the flag from build settings \textbf{only} when compiling with
+@@ -894,14 +885,14 @@
+ \subsection*{Security Event Emission}
+ 
+ All cryptographic decisions emit structured events. The
+-\texttt{SecurityEventEmitter} actor implements backpressure with
++\nolinkurl{SecurityEventEmitter} actor implements backpressure with
+ per-subscriber queues and meta-event rate limiting to prevent recursive
+ overflow.
+ 
+ \subsection*{Secure Enclave Integration}
+ 
+-For hardware-backed signing, the \texttt{SigningCallback} protocol
+-enables Secure Enclave integration. The \texttt{HandshakeDriver}
++For hardware-backed signing, the \nolinkurl{SigningCallback} protocol
++enables Secure Enclave integration. The \nolinkurl{HandshakeDriver}
+ prioritizes callback-based signing over raw key material, ensuring
+ private keys never leave the Secure Enclave.
+ 
+@@ -1001,7 +992,7 @@
+ be homogeneous with respect to \texttt{sigAAlgorithm}: ML-DSA-65
+ requires all PQC suites; Ed25519 requires all classic suites. This
+ invariant is enforced at compile-time through the type system and at
+-runtime through \texttt{HandshakeDriver} initialization validation.
++runtime through \nolinkurl{HandshakeDriver} initialization validation.
+ 
+ \textbf{Two-Attempt Strategy:}
+ To support interoperability between PQC-capable and classic-only
+@@ -1011,7 +1002,7 @@
+ suite-negotiation failure. In
+ particular, for a classic-only peer without a pinned PQC KEM public key
+ from pairing, the PQC attempt fails locally during \texttt{MessageA}
+-construction (no key shares $\rightarrow$ \texttt{suiteNegotiationFailed}),
++construction (no key shares $\rightarrow$ \nolinkurl{suiteNegotiationFailed}),
+ so fallback is immediate and is not driven by network timeout.
+ 
+ \textbf{Strict Policy Modes:}
+@@ -1020,7 +1011,7 @@
+   establishment.
+ \item \textbf{Bootstrap-Assisted Mode:} for paired peers with missing or
+   stale KEM identity keys, allow one temporary classic control channel
+-  (\texttt{pairingIdentityExchange} only), then require successful PQC
++  (\nolinkurl{pairingIdentityExchange} only), then require successful PQC
+   rekey before business traffic.
+ \end{itemize}
+ 
+@@ -1034,7 +1025,7 @@
+ \label{tab:supp-default-fallback-eligibility}
+ \begingroup
+ \setlength{\tabcolsep}{2pt}
+-\begin{tabular}{@{}p{0.33\linewidth}p{0.12\linewidth}p{0.51\linewidth}@{}}
++\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.33\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.51\linewidth}@{}}
+ \toprule
+ Reason code / class & Eligible? & Gate semantics and notes \\
+ \midrule
+@@ -1071,12 +1062,12 @@
+ 
+ \textbf{Strict Bootstrap-Assisted triggers:}
+ \begin{itemize}\tightlist
+-\item \texttt{suiteNegotiationFailed} with paired trust and missing KEM identity key.
++\item \nolinkurl{suiteNegotiationFailed} with paired trust and missing KEM identity key.
+ \item \texttt{timeout} with paired trust and existing KEM key record (stale-key recovery).
+ \end{itemize}
+ During this strict recovery path, non-control business messages are
+ blocked until PQC rekey succeeds; recovery completion/failure is emitted
+-as \texttt{handshake\_fallback} security events.
++as \nolinkurl{handshake_fallback} security events.
+ 
+ \subsection*{ML-DSA Key Sizes}
+ 
+@@ -1134,7 +1125,7 @@
+ private key serialization
+ (\texttt{integrityChecked\allowbreak Representation}). This is more
+ storage-efficient than the FIPS 203/204 expanded format. Public keys use
+-\texttt{rawRepresentation} which matches FIPS standard sizes.
++\nolinkurl{rawRepresentation} which matches FIPS standard sizes.
+ Measurements performed on macOS 26.0 (Tahoe) SDK.
+ 
+ \textsuperscript{2} Not measured directly; projected from the seed-based
+@@ -1161,15 +1152,15 @@
+ Trigger
+ \end{minipage} \\
+ \midrule
+-\texttt{cryptoProviderSelected} & info/warning & Provider factory selection \\
+-\texttt{cryptoDowngrade} & warning & PQC to classic fallback \\
+-\texttt{handshakeFailed} & warning & Any handshake failure \\
+-\texttt{signatureVerificationFailed} & high & Invalid peer protoSignature \\
+-\texttt{secureEnclaveVerificationFailed} & warning & Invalid secureEnclaveSignature \\
+-\texttt{identityMismatch} & high & identityPubKey does not match pinned key \\
+-\texttt{contextZeroized} & info & Sensitive material cleared \\
+-\texttt{suiteNegotiationFailed} & warning & No common suite found \\
+-\texttt{unexpectedStateTransition} & high & Actor reentrancy detected \\
++\nolinkurl{cryptoProviderSelected} & info/warning & Provider factory selection \\
++\nolinkurl{cryptoDowngrade} & warning & PQC to classic fallback \\
++\nolinkurl{handshakeFailed} & warning & Any handshake failure \\
++\nolinkurl{signatureVerificationFailed} & high & Invalid peer protoSignature \\
++\nolinkurl{secureEnclaveVerificationFailed} & warning & Invalid secureEnclaveSignature \\
++\nolinkurl{identityMismatch} & high & identityPubKey does not match pinned key \\
++\nolinkurl{contextZeroized} & info & Sensitive material cleared \\
++\nolinkurl{suiteNegotiationFailed} & warning & No common suite found \\
++\nolinkurl{unexpectedStateTransition} & high & Actor reentrancy detected \\
+ \bottomrule
+ \end{tabular}
+ \end{table*}
+@@ -1189,17 +1180,17 @@
+ \toprule
+ Boundary-stress case & Model status & Expected signal surface & Required operator action & Claim impact \\
+ \midrule
+-Pairing social engineering (user pins attacker key) & Out-of-model (pairing assumption failure) & No cryptographic alert at pairing time; later key-change conflicts may appear as \texttt{identityMismatch} & Revoke trust record, require authenticated re-pairing (QR/PIN or equivalent), quarantine previously trusted channel & Authentication claims do not apply until re-pair completes \\
+-Endpoint compromise (read-only key/material exposure) & Partially out-of-model (endpoint integrity degraded) & Potential abnormal \texttt{cryptoDowngrade}\allowbreak/\allowbreak\texttt{handshakeFailed} bursts; possible forensics-only detection & Enter strict mode where feasible, rotate affected long-term keys, investigate endpoint posture before restoring trust & Secrecy claims degrade to compromise window assumptions \\
+-Endpoint compromise (signing-capable attacker) & Out-of-model for protocol-level peer trust & Handshake-level signatures may still verify; compromise usually inferred from external telemetry & Immediate endpoint quarantine, key revocation/rotation, forced re-pairing for all peers & Mutual-authentication guarantees no longer hold for compromised endpoint \\
+-Audit-log injection/truncation attempt on local store & In-model for integrity checking of emitted records; out-of-model for fully privileged host tamper & Hash-chain discontinuity or missing mandatory fields for downgrade events & Treat chain break as incident, preserve evidence snapshot, fail closed for automated compliance checks & Audit replayability claims hold only while logging substrate integrity assumptions hold \\
++Pairing social engineering (user pins attacker key) & Out-of-model (pairing assumption failure) & No cryptographic alert at pairing time; later key-change conflicts may appear as \nolinkurl{identityMismatch} & Revoke trust record, require authenticated re-pairing (QR/PIN or equivalent), quarantine previously trusted channel & Authentication claims do not apply until re-pair completes \\
++Endpoint compromise (read-only key/material exposure) & Explicit key/material reveals are modeled; other endpoint behavior is outside the model & Potential abnormal \nolinkurl{cryptoDowngrade}\allowbreak/\allowbreak\nolinkurl{handshakeFailed} bursts; possible forensics-only detection & Enter strict mode where feasible, rotate affected long-term keys, investigate endpoint posture before restoring trust & Secrecy follows the stated reveal conditions; v2 permits later long-term-key reveals \\
++Endpoint compromise (signing-capable attacker) & Signing-key revelation is modeled; full endpoint behavior is outside the model & Handshake-level signatures may still verify; compromise usually inferred from external telemetry & Immediate endpoint quarantine, key revocation/rotation, forced re-pairing for all peers & Authentication follows T1, including its responder signing-key compromise alternative \\
++Audit-log injection/truncation attempt on local store & Implementation evidence covers emitted-record integrity; privileged host tampering is outside the symbolic model & Hash-chain discontinuity or missing mandatory fields for downgrade events & Treat chain break as incident, preserve evidence snapshot, fail closed for automated compliance checks & Audit replayability claims hold only while logging substrate integrity assumptions hold \\
+ \bottomrule
+ \end{tabular}
+ \end{table*}
+ 
+-Rows marked out-of-model are not covered by theorem-level security
+-claims in main-paper Section~\ref{sec:security-model}; they are included
+-to make deployment response obligations explicit.
++The formal results cover their explicit events and reveal conditions
++(Section~\ref{sec:security-model}). The operational responses in this
++table address additional endpoint and logging behavior.
+ 
+ \IfFileExists{supp_tables/s25_boundary_stress_empirical.tex}{\input{supp_tables/s25_boundary_stress_empirical}}{\noindent\textit{(Boundary-stress empirical table not present: run \texttt{SKYBRIDGE\_RUN\_BOUNDARY\_STRESS=1 swift test --filter SkyBridgeCoreTests.BoundaryStressBenchTests}, then \texttt{python3 Scripts/aggregate\_boundary\_stress.py --artifact-date <date>}.)}\par}
+ 
+@@ -1237,19 +1228,19 @@
+ \texttt{swift test} with \texttt{--filter TestName}
+ \item Representative suite names:
+ \begin{itemize}\tightlist
+-\item \texttt{HandshakeBenchmarkTests}
+-\item \texttt{HandshakeFaultInjectionBenchTests}
+-\item \texttt{PolicyDowngradeBenchTests}
+-\item \texttt{MessageSizeSnapshotTests}
++\item \nolinkurl{HandshakeBenchmarkTests}
++\item \nolinkurl{HandshakeFaultInjectionBenchTests}
++\item \nolinkurl{PolicyDowngradeBenchTests}
++\item \nolinkurl{MessageSizeSnapshotTests}
+ \end{itemize}
+ \item CSV outputs are date-stamped under \texttt{Artifacts/}. To pin one
+ dataset, set
+-\texttt{ARTIFACT\_DATE=2026-01-23} or
+-\texttt{SKYBRIDGE\_ARTIFACT\_DATE=2026-01-23}.
++\nolinkurl{ARTIFACT_DATE=2026-01-23} or
++\nolinkurl{SKYBRIDGE_ARTIFACT_DATE=2026-01-23}.
+ \end{itemize}
+ 
+ \textbf{System-impact artifact hygiene (snapshot 2026-01-23).}
+-For \texttt{Artifacts/system\_impact\_2026-01-23.csv}, we removed one duplicated
++For \nolinkurl{Artifacts/system_impact_2026-01-23.csv}, we removed one duplicated
+ embedded header row (a legacy append artifact) before table generation; no
+ other data rows were modified. Final file summary:
+ \begin{itemize}\tightlist
+@@ -1264,8 +1255,8 @@
+ Repeatability tables report observed batch count $B$ and
+ (when $B \ge 2$) mean $\pm$ 95\% confidence intervals across independent
+ batches. To reproduce multi-batch CIs, rerun with process restarts:
+-\texttt{ARTIFACT\_DATE=2026-01-23}
+-\texttt{SKYBRIDGE\_BENCH\_BATCHES=3--5}
++\nolinkurl{ARTIFACT_DATE=2026-01-23}
++\nolinkurl{SKYBRIDGE_BENCH_BATCHES=3--5}
+ \texttt{bash Scripts/\allowbreak run\_\allowbreak paper\_\allowbreak eval.sh}.
+ 
+ \textbf{Real-network micro-study (External validity).}
+@@ -1277,14 +1268,14 @@
+ TCP connect + first-byte + completion timing for payload-only handshake
+ baselines (classic 687~B; PQC 12{,}002~B liboqs / 12{,}009~B CryptoKit; transport uses a fixed 4-byte length prefix)
+ \end{itemize}
+-Pin filenames with \texttt{ARTIFACT\_DATE=2026-01-23}, run across labels
++Pin filenames with \nolinkurl{ARTIFACT_DATE=2026-01-23}, run across labels
+ (same Wi-Fi / cross-NAT / hotspot), then aggregate with
+ \texttt{python3 Scripts/\allowbreak aggregate\_\allowbreak realnet.py}.
+ 
+ \textbf{iOS on-device microbench import.}
+ Run the iOS app path
+ \texttt{Settings} $\rightarrow$ \texttt{PQC} $\rightarrow$
+-\texttt{Self-test/Bench} (warmup=10, N=1000, B=3). Export:
++\nolinkurl{Self-test/Bench} (warmup=10, N=1000, B=3). Export:
+ \begin{itemize}\tightlist
+ \item \texttt{ios\_microbench\_<date>\_ipad16\_3.json}
+ \item \texttt{ios\_microbench\_<date>\_iphone17\_1.json}
+@@ -1302,7 +1293,7 @@
+ netem-only and dummynet entries are marked \textit{n/a}.
+ 
+ \textbf{Note on inbound reachability.}
+-Some home networks do not provide an inbound-reachable IPv4 address (e.g., double NAT behind an ISP router, CGNAT, DS-Lite, or WAN IPv4 shown as \texttt{0.0.0.0}). In these cases, IPv4 port-forwarding experiments will fail (client samples report \texttt{timeout} with empty \texttt{connect\_ms}). For a true cross-NAT condition without modifying upstream equipment, prefer IPv6 direct connectivity (when available) with an explicit IPv6 firewall allow-rule for TCP \texttt{44444}. If only an overlay/relay path is feasible, label the condition accordingly (e.g., \texttt{cross\_nat\_via\_relay}) and interpret results as overlay-mediated connectivity rather than raw Internet inbound reachability.
++Some home networks do not provide an inbound-reachable IPv4 address (e.g., double NAT behind an ISP router, CGNAT, DS-Lite, or WAN IPv4 shown as \texttt{0.0.0.0}). In these cases, IPv4 port-forwarding experiments will fail (client samples report \texttt{timeout} with empty \texttt{connect\_ms}). For a true cross-NAT condition without modifying upstream equipment, prefer IPv6 direct connectivity (when available) with an explicit IPv6 firewall allow-rule for TCP \texttt{44444}. If only an overlay/relay path is feasible, label the condition accordingly (e.g., \nolinkurl{cross_nat_via_relay}) and interpret results as overlay-mediated connectivity rather than raw Internet inbound reachability.
+ 
+ \subsection*{Regression Testing}
+ 
+@@ -1320,42 +1311,89 @@
+ (4) Legacy P-256 requires authenticated channel or existing TrustRecord;
+ (5) All fallback and legacy acceptance events include full audit context.
+ 
+-\textbf{SOA-specific regression extension (this revision):}
+-we additionally run \texttt{SOAInteroperabilityBenchTests}
++\textbf{Historical SOA-specific regression extension:}
++the retained manuscript reports \nolinkurl{SOAInteroperabilityBenchTests}
+ (\texttt{N=100} per row) to verify deterministic concurrent-open
+ arbitration, authenticated supersede binding checks, established-guard
+ release semantics, supersede rate limiting, and legacy/new MessageA
+ compatibility with raw TLV passthrough
+-(\path{Artifacts/soa_interop_2026-02-22.csv}).
+-
+-\subsection*{Formal-to-Code Traceability}
+-
+-\begin{table*}[!tp]
++(\nolinkurl{Artifacts/soa_interop_2026-02-22.csv}).
++
++\FloatBarrier
++
++\subsection*{Formal Results and Implementation Traceability}
++
++Table~\ref{tab:supp-formal-lemma-inventory} enumerates the 13 declarations
++in the frozen \nolinkurl{formal/skybridge_v2.spthy}. Their modes and proof lengths
++are transcribed from the retained
++\nolinkurl{formal/tamarin-report/skybridge_v2_summary.txt}. The model and report
++are included unchanged in this preprint's source package. The descriptions
++below summarize the formulas; the formulas determine their exact scope.
++
++\begin{table}[H]
++\centering
++\small
++\caption{Exact retained Tamarin inventory. All 13 rows are reported verified by the historical summary.}
++\label{tab:supp-formal-lemma-inventory}
++\begin{tabular}{@{}
++ >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.40}}
++ >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.48}}
++ >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.12}}@{}}
++\toprule
++Exact declaration & Formula scope & Mode; steps \\
++\midrule
++\nolinkurl{Exists_PQCv1_Session} & Reachable fully established PQCv1 session. & Exists; 13 \\
++\nolinkurl{Exists_PQCv2_Session} & Reachable fully established PQCv2 session. & Exists; 15 \\
++\nolinkurl{Exists_Default_Classic_Downgrade} & Reachable downgrade event and fully established classic session. & Exists; 14 \\
++\nolinkurl{NegotiationIntegrity_AcceptedWasOffered} & Every initiator commit's selected suite has an offer in that session. & All; 11 \\
++\nolinkurl{SigB_Authentic_or_Compromised} & An initiator commit has an issued responder signature or a responder signing-key reveal. & All; 29 \\
++\nolinkurl{Injective_Agreement_I_with_R} & Initiator-to-responder injective agreement, with a responder signing-key-reveal alternative. & All; 75 \\
++\nolinkurl{Secrecy_SessionKey_HonestCase} & Recorded root secrecy when the trace has no signing, KEM or ephemeral reveal. & All; 203 \\
++\nolinkurl{WeakFS_v1} & v1 root secrecy when the responder KEM key and initiator signing key remain unrevealed. & All; 38 \\
++\nolinkurl{V1_LacksForwardSecrecy_Witness} & A v1 session with KEM revelation and attacker root knowledge; the formula does not order the reveal after completion. & Exists; 15 \\
++\nolinkurl{ForwardSecrecy_v2} & v2 initiator root secrecy with a matching responder run, no pre-commit signing-key reveal and no ephemeral reveal. & All; 47 \\
++\nolinkurl{NoClassicUnderStrictPQC} & A classic initiator commit has no strict-policy event in its session. & All; 5 \\
++\nolinkurl{NoSilentClassicFallback_Default} & Default-policy classic acceptance has an earlier local-capability fallback-gate event. & All; 5 \\
++\nolinkurl{ClassicRequiresDowngradeOrClassicPolicy} & Classic acceptance has a downgrade event or explicit classic-only policy. & All; 5 \\
++\bottomrule
++\end{tabular}
++\end{table}
++
++The six implementation claims in Table~\ref{tab:supp-formal-code-traceability}
++are separate from those declarations. Their names describe runtime behavior,
++and the columns identify the formal projection, where one exists, and the
++historical source or test evidence. Implementation paths are inherited
++from the frozen manuscript; this preprint preparation does not re-run
++those checks. The model contains no real-time cooldown,
++bootstrap control/business gate, concurrent-open arbitration, or full audit
++schema. Those properties retain their implementation and test evidence.
++
++\begin{table}[H]
+ \centering
+ \scriptsize
+-\caption{Formal-to-code traceability for theorem-facing migration guarantees.}
++\caption{Implementation claims and their evidence; only names in Table~\ref{tab:supp-formal-lemma-inventory} are retained Tamarin lemmas.}
+ \label{tab:supp-formal-code-traceability}
+ \begin{tabular}{@{}
+-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.24}}
+-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.24}}
+-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.30}}
+-  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.22}}@{}}
++ >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.18}}
++ >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.28}}
++ >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.28}}
++ >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.26}}@{}}
+ \toprule
+-Formal claim / lemma & Model events & Implementation anchor & Artifact/check anchor \\
+-\midrule
+-`TimeoutCannotTriggerClassicFallback` & \texttt{TimeoutObserved} + \texttt{FallbackDenied(timeout)} & \path{Sources/SkyBridgeCore/P2P/TwoAttemptHandshakeManager.swift} (timeout deny path and fallback blacklist) & \path{Artifacts/migration_threat_harness_2026-01-23.csv} (timeout attack rows); Fig.~\ref{fig:downgrade-matrix} \\
+-`FallbackRateLimitEnforced` & \texttt{CooldownChecked} + \texttt{CooldownPermit} & \path{Sources/SkyBridgeCore/P2P/TwoAttemptHandshakeManager.swift} (per-peer cooldown gate) & \path{Artifacts/migration_fleet_behavior_2026-01-23.csv}; Table~\ref{tab:migration-fleet-behavior} \\
+-`DowngradeEventRequiredWithContext` & \texttt{DowngradeEventCtx} & \path{Sources/SkyBridgeCore/Security/SecurityEventEmitter.swift} + \path{Sources/SkyBridgeCore/P2P/TwoAttemptHandshakeManager.swift} (downgrade event fields) & \path{Artifacts/migration_threat_harness_2026-01-23.csv} (ECR/PCR); Table~\ref{tab:ablation-by-property} \\
+-`BootstrapControlOnlyUntilPQCRekey` & \texttt{BootstrapControlChannel}, \texttt{BusinessTrafficBlocked}, \texttt{PQCRekeyCompleted}, \texttt{BusinessTrafficEnabled} & \path{Sources/SkyBridgeCore/P2P/TwoAttemptHandshakeManager.swift} + \path{Sources/SkyBridgeCore/P2P/HandshakeDriver.swift} (strict bootstrap/rekey gating) & \path{formal/skybridge_v2.spthy}; \path{Artifacts/tamarin_skybridge_v2_summary_2026-01-23.txt} \\
+-`ConcurrentOpenSingleFlight` & \texttt{SupersedeAccepted} + \texttt{LocalWinnerRetained} & \path{Sources/SkyBridgeCore/P2P/PeerSessionArbiter.swift} + \path{Sources/SkyBridgeCore/P2P/HandshakeDriver.swift} (byte-ordered tuple arbitration) & \path{Artifacts/soa_interop_2026-02-22.csv}; Table~\ref{tab:soa-interop} \\
+-`AuthenticatedSupersedeBinding` & \texttt{BindingCheckPassed} & \path{Sources/SkyBridgeCore/P2P/HandshakeDriver.swift} + \path{Sources/SkyBridgeCore/P2P/P2PDiscoveryService.swift} (signature-first + canonical pair binding) & \path{Artifacts/soa_interop_2026-02-22.csv} (forged-target row); Table~\ref{tab:soa-interop} \\
+-\bottomrule
+-\end{tabular}
+-\end{table*}
++Implementation claim & Formal projection & Historical implementation anchor & Historical evidence anchor \\
++\midrule
++Timeouts cannot enable classic fallback & \nolinkurl{NoSilentClassicFallback_Default} requires the local gate; the concrete error whitelist is a runtime check. & \nolinkurl{Sources/SkyBridgeCore/P2P/TwoAttemptHandshakeManager.swift}: pre-send gate and timeout blacklist. & \nolinkurl{Artifacts/migration_threat_harness_2026-01-23.csv}; Table~\ref{tab:migration-threat-harness}. \\
++Per-peer fallback cooldown & Runtime timing and rate-limit property. & \nolinkurl{Sources/SkyBridgeCore/P2P/TwoAttemptHandshakeManager.swift}: cooldown gate. & \nolinkurl{Artifacts/migration_fleet_behavior_2026-01-23.csv}; Table~\ref{tab:migration-fleet-behavior}. \\
++Downgrade event fields and context & \nolinkurl{ClassicRequiresDowngradeOrClassicPolicy} covers event presence; D3 fields and hash chaining are implementation properties. & \nolinkurl{Sources/SkyBridgeCore/Security/SecurityEventEmitter.swift}; \nolinkurl{Sources/SkyBridgeCore/P2P/TwoAttemptHandshakeManager.swift}. & Migration-threat ECR/PCR rows and Table~\ref{tab:ablation-by-property}; retained event-schema tests. \\
++Control-only bootstrap until PQC rekey & Runtime control/business-state property. \nolinkurl{NoClassicUnderStrictPQC} describes the model's strict acceptance rule. & \nolinkurl{Sources/SkyBridgeCore/P2P/TwoAttemptHandshakeManager.swift}; \nolinkurl{Sources/SkyBridgeCore/P2P/HandshakeDriver.swift}. & D4; the bootstrap-assisted scenario in Table~\ref{tab:suite-negotiation-scenarios}; retained Regression Testing description. \\
++Single-flight concurrent-open handling & Runtime arbitration property. & \nolinkurl{Sources/SkyBridgeCore/P2P/PeerSessionArbiter.swift}; \nolinkurl{Sources/SkyBridgeCore/P2P/HandshakeDriver.swift}. & \nolinkurl{Artifacts/soa_interop_2026-02-22.csv}; Table~\ref{tab:soa-interop}. \\
++Authenticated supersede binding & Runtime signature and pair-binding check. & \nolinkurl{Sources/SkyBridgeCore/P2P/HandshakeDriver.swift}; \nolinkurl{Sources/SkyBridgeCore/P2P/P2PDiscoveryService.swift}. & Forged-target row in \nolinkurl{Artifacts/soa_interop_2026-02-22.csv}; Table~\ref{tab:soa-interop}. \\
++\bottomrule
++\end{tabular}
++\end{table}
+ 
+ \subsection*{Extended Future Directions}
+ 
+-Moved from main paper Sec. 8.2 due to page limit.
++Additional research directions retained from the source manuscript.
+ 
+ \begin{enumerate}
+ \setcounter{enumi}{3}
+@@ -1383,13 +1421,14 @@
+   certificates for enterprise deployment scenarios.
+ \end{enumerate}
+ 
++\clearpage
+ \subsection*{Artifact Map}
+ 
+ Table~\ref{tab:artifact-map} maps implementation components to source
+ files in the artifact repository (\href{\artifacturl}{\artifacturlshort},
+ ref=\texttt{\artifacttag}, commit=\texttt{\artifactsha}).
+ 
+-\begin{table}[!ht]
++\begin{table}[H]
+ \centering
+ \scriptsize
+ \setlength{\tabcolsep}{3pt}
+@@ -1400,20 +1439,20 @@
+ \toprule
+ Component & File (Lines) \\
+ \midrule
+-Provider Protocol & \path{Sources/SkyBridgeCore/P2P/CryptoProviderProtocol.swift} (L24--113) \\
+-Handshake Types & \path{Sources/SkyBridgeCore/P2P/HandshakeTypes.swift} (L297--320) \\
+-Provider Factory & \path{Sources/SkyBridgeCore/P2P/CryptoProviderFactory.swift} (L18--179) \\
+-Handshake Driver & \path{Sources/SkyBridgeCore/P2P/HandshakeDriver.swift} (L258--338, L1042--1145) \\
+-Handshake Context & \path{Sources/SkyBridgeCore/P2P/HandshakeContext.swift} (L27--100, L862--933) \\
+-Secure Bytes & \path{Sources/SkyBridgeCore/P2P/SecureBytes.swift} (L25--99) \\
+-Message Signatures & \path{Sources/SkyBridgeCore/P2P/HandshakeMessages.swift} (L557--569, L801--821) \\
+-Apple PQC Provider & \path{Sources/SkyBridgeCore/P2P/Providers/ApplePQCProvider.swift} (L27--152) \\
+-Security Events & \path{Sources/SkyBridgeCore/Security/SecurityEventEmitter.swift} (L22--136) \\
+-SE Signing & \path{Sources/SkyBridgeCore/P2P/SecureEnclaveSigningCallback.swift} (L40--94) \\
+-Signature Selector & \path{Sources/SkyBridgeCore/P2P/PreNegotiationSignatureSelector.swift} (L69--96) \\
+-Route-Aware Discovery & \path{Sources/SkyBridgeCore/P2P/P2PDiscoveryService.swift} (L278--457) \\
+-Connection State Guarding & \path{Sources/SkyBridgeCore/DeviceDiscovery/UnifiedOnlineDeviceManager.swift} (L940--989) \\
+-Active Transfer Route Selection & \path{Sources/SkyBridgeCore/FileTransfer/FileTransferManager.swift} (L104--213) \\
++Provider Protocol & \nolinkurl{Sources/SkyBridgeCore/P2P/CryptoProviderProtocol.swift} (L24--113) \\
++Handshake Types & \nolinkurl{Sources/SkyBridgeCore/P2P/HandshakeTypes.swift} (L297--320) \\
++Provider Factory & \nolinkurl{Sources/SkyBridgeCore/P2P/CryptoProviderFactory.swift} (L18--179) \\
++Handshake Driver & \nolinkurl{Sources/SkyBridgeCore/P2P/HandshakeDriver.swift} (L258--338, L1042--1145) \\
++Handshake Context & \nolinkurl{Sources/SkyBridgeCore/P2P/HandshakeContext.swift} (L27--100, L862--933) \\
++Secure Bytes & \nolinkurl{Sources/SkyBridgeCore/P2P/SecureBytes.swift} (L25--99) \\
++Message Signatures & \nolinkurl{Sources/SkyBridgeCore/P2P/HandshakeMessages.swift} (L557--569, L801--821) \\
++Apple PQC Provider & \nolinkurl{Sources/SkyBridgeCore/P2P/Providers/ApplePQCProvider.swift} (L27--152) \\
++Security Events & \nolinkurl{Sources/SkyBridgeCore/Security/SecurityEventEmitter.swift} (L22--136) \\
++SE Signing & \nolinkurl{Sources/SkyBridgeCore/P2P/SecureEnclaveSigningCallback.swift} (L40--94) \\
++Signature Selector & \nolinkurl{Sources/SkyBridgeCore/P2P/PreNegotiationSignatureSelector.swift} (L69--96) \\
++Route-Aware Discovery & \nolinkurl{Sources/SkyBridgeCore/P2P/P2PDiscoveryService.swift} (L278--457) \\
++Connection State Guarding & \nolinkurl{Sources/SkyBridgeCore/DeviceDiscovery/UnifiedOnlineDeviceManager.swift} (L940--989) \\
++Active Transfer Route Selection & \nolinkurl{Sources/SkyBridgeCore/FileTransfer/FileTransferManager.swift} (L104--213) \\
+ \bottomrule
+ \end{tabular}
+ \end{table}
+--- original/Docs/supp_tables/s10_kernel_emulation.tex
++++ prepared/supp_tables/s10_kernel_emulation.tex
+@@ -2,7 +2,7 @@
+ \begin{table*}[!tp]
+ \centering
+ \scriptsize
+-\caption{Supplementary Table \thetable: Kernel-level network emulation cross-check (shared profiles from \texttt{Scripts/netem\_profiles.json}). Common profiles (mild/moderate/severe) are reported for both dummynet and netem when available; reorder is netem-only and marked \textit{n/a} for dummynet by design. On some macOS setups, dummynet with localhost endpoint can under-shape absolute delay, so cross-tool interpretation emphasizes completion robustness over millisecond parity unless a non-localhost endpoint is used. Data from \texttt{Artifacts/network\_emulation\_kernel\_2026-01-23.csv}.}
++\caption{Supplementary Table \thetable: Kernel-level network emulation cross-check (shared profiles from \nolinkurl{Scripts/netem_profiles.json}). Common profiles (mild/moderate/severe) are reported for both dummynet and netem when available; reorder is netem-only and marked \textit{n/a} for dummynet by design. On some macOS setups, dummynet with localhost endpoint can under-shape absolute delay, so cross-tool interpretation emphasizes completion robustness over millisecond parity unless a non-localhost endpoint is used. Data from \nolinkurl{Artifacts/network_emulation_kernel_2026-01-23.csv}.}
+ \label{tab:supp-kernel-emulation}
+ \setlength{\tabcolsep}{3pt}
+ \begin{tabular}{@{}llcccccc@{}}
+--- original/Docs/supp_tables/s11_ios_microbench_devices.tex
++++ prepared/supp_tables/s11_ios_microbench_devices.tex
+@@ -1,6 +1,6 @@
+ \begin{table*}[!tp]
+ \centering
+-\caption{Supplementary Table \thetable: iOS micro-benchmark device metadata (\texttt{Artifacts/ios\_microbench\_2026-01-23.csv}).}
++\caption{Supplementary Table \thetable: iOS micro-benchmark device metadata (\nolinkurl{Artifacts/ios_microbench_2026-01-23.csv}).}
+ \label{tab:supp-ios-microbench-devices}
+ \begin{tabular}{@{}lllllll@{}}
+ \toprule
+--- original/Docs/supp_tables/s13_interop_matrix.tex
++++ prepared/supp_tables/s13_interop_matrix.tex
+@@ -17,5 +17,5 @@
+ Android & Ubuntu & static\_contract & catalog+policy-contract & \texttt{static-contract} & 1 & 1.0000 & - & - \\
+ \bottomrule
+ \end{tabular}
+-\vspace{2pt}\par\raggedright\footnotesize\textit{Notes:} Measured rows use \texttt{Artifacts/realnet\_e2e\_summary\_2026-01-23\_*.csv}; static-contract rows derive from \texttt{Scripts/check\_cross\_platform\_interop.py} output.
++\vspace{2pt}\par\raggedright\footnotesize\textit{Notes:} Measured rows use \texttt{Artifacts/realnet\_e2e\_summary\_2026-01-23\_*.csv}; static-contract rows derive from \nolinkurl{Scripts/check_cross_platform_interop.py} output.
+ \end{table*}
+--- original/Docs/supp_tables/s14_novelty_delta.tex
++++ prepared/supp_tables/s14_novelty_delta.tex
+@@ -14,7 +14,7 @@
+ Negotiation and transcript binding & Mature protocol support exists (e.g., TLS/QUIC/Noise transcript integrity) & Reused foundation; not claimed as novel by itself & Table~\ref{tab:baseline-comparison} \\
+ Policy non-bypass at entry points & Usually enforced in caller/application glue & Policy-bound session API + compile/runtime guards to block bypass paths & Section~\ref{sec:implementation}; Supplementary Regression Testing \\
+ Fallback eligibility semantics & Downgrade prevention exists, but fallback causes and scope are often implementation-defined & Local-only, pre-send eligibility boundary; timeout/network-derived causes are fallback-ineligible & Table~\ref{tab:fallback-locality}; Fig.~\ref{fig:downgrade-matrix} \\
+-Audit semantics for downgrade vs failure & Alert/event schemas are commonly externalized & Downgrade-labeled events only on accepted fallback; non-fallback failures remain typed but not downgrade-labeled & Table~\ref{tab:intro-event-typing}; Fig.~\ref{fig:event-traces} \\
++Audit semantics for downgrade vs failure & Alert/event schemas are commonly externalized & Downgrade-labeled events only on accepted fallback; non-fallback failures remain typed but not downgrade-labeled & Table~\ref{tab:audit-signal-fidelity}; Fig.~\ref{fig:event-traces} \\
+ Operator strictness realizations & Single strictness mode or ad hoc compatibility behavior & Two explicit strict modes (Compliance / Bootstrap-Assisted) with mandatory PQC rekey gate before business traffic & Fig.~\ref{fig:policy-downgrade}; Section~\ref{sec:implementation} \\
+ \bottomrule
+ \end{tabular}
+--- original/Docs/supp_tables/s16_claim_evidence_strength.tex
++++ prepared/supp_tables/s16_claim_evidence_strength.tex
+@@ -11,7 +11,7 @@
+ \toprule
+ Claim axis & Evidence method & Scale / sample scope & Artifact / section anchor \\
+ \midrule
+-Negotiation integrity and transcript binding & Formal proof obligations + protocol/property tests & Theorem/Proposition set + reproducible seeded tests & Section~\ref{sec:security-model}; \texttt{formal/skybridge\_v2.spthy}; Section~\ref{sec:evaluation} \\
++Negotiation integrity and transcript binding & Formal proof obligations + protocol/property tests & Theorem/Proposition set + reproducible seeded tests & Section~\ref{sec:security-model}; \nolinkurl{formal/skybridge_v2.spthy}; Section~\ref{sec:evaluation} \\
+ Policy-gated downgrade correctness & Decision-matrix validation + forced-error policy bench + migration-threat harness contrast & N=1000 per policy/scenario family; Wilson CI reported & Fig.~\ref{fig:policy-downgrade}; Fig.~\ref{fig:downgrade-matrix}; Table~\ref{tab:ablation-by-property}; Table~\ref{tab:migration-threat-harness}; Table~\ref{tab:migration-provider-matrix}; policy-downgrade + migration-threat CSV artifacts \\
+ Deterministic failure semantics and event typing & Fault injection + spec-to-event trace mapping & Fault injection n=1000 per scenario; MR=1.00/SR=0.00 in reported classes & Table~\ref{tab:failure-mode-robustness}; Table~\ref{tab:audit-signal-fidelity}; fault-injection CSV artifact \\
+ Performance and overhead characterization & Distributional microbench + system-level amortization & Classic/liboqs N=1000, CryptoKit N=5000; multi-batch CI support & Table~\ref{tab:perf-summary}; Fig.~\ref{fig:system-impact-amortization}; Section~\ref{sec:system-impact} \\
+--- original/Docs/supp_tables/s17_migration_provider_matrix.tex
++++ prepared/supp_tables/s17_migration_provider_matrix.tex
+@@ -1,7 +1,7 @@
+ \begin{table*}[!t]
+ \centering
+ \scriptsize
+-\caption{Provider/back-end migration-threat matrix (N=1000 per row). Data source: \texttt{Artifacts/\allowbreak migration\_threat\_provider\_matrix\_\artifactdate.csv} produced by \texttt{MigrationThreatProviderMatrixBenchTests}.}
++\caption{Provider/back-end migration-threat matrix (N=1000 per row). Data source: \texttt{Artifacts/\allowbreak migration\_threat\_provider\_matrix\_\artifactdate.csv} produced by \nolinkurl{MigrationThreatProviderMatrixBenchTests}.}
+ \label{tab:migration-provider-matrix}
+ \begin{tabular}{@{}
+   >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.11}}
+--- original/Docs/supp_tables/s21_network_conditions.tex
++++ prepared/supp_tables/s21_network_conditions.tex
+@@ -5,7 +5,7 @@
+ \caption{Controlled in-process network simulation results (N=10{,}000 per condition, max retries=2). Completion and latency ranges span classic/liboqs/CryptoKit suites.}
+ \label{tab:network-conditions}
+ \begin{tabular}{@{}
+-  p{0.42\linewidth}
++  >{\raggedright\arraybackslash}p{0.42\linewidth}
+   >{\centering\arraybackslash}p{0.16\linewidth}
+   >{\centering\arraybackslash}p{0.18\linewidth}
+   >{\centering\arraybackslash}p{0.16\linewidth}@{}}
+--- original/Docs/tables/ios_microbench.tex
++++ prepared/tables/ios_microbench.tex
+@@ -1,6 +1,6 @@
+ \begin{table*}[!t]
+ \centering
+-\caption{On-device micro-benchmark on iOS 26+ (two devices, schema v3 artifacts). Each device runs warmup=10, N=1000, batches=3. Cells report mean/p99 in ms from pooled measured iterations. Data from \texttt{Artifacts/ios\_microbench\_2026-01-23.csv} (generated via \texttt{Scripts/aggregate\_ios\_microbench.py}).}
++\caption{On-device micro-benchmark on iOS 26+ (two devices, schema v3 artifacts). Each device runs warmup=10, N=1000, batches=3. Cells report mean/p99 in ms from pooled measured iterations. Data from \nolinkurl{Artifacts/ios_microbench_2026-01-23.csv} (generated via \nolinkurl{Scripts/aggregate_ios_microbench.py}).}
+ \label{tab:ios-microbench}
+ {\setlength{\tabcolsep}{3pt}\scriptsize
+ \begin{tabular}{@{}lcccccccc@{}}
+--- original/Docs/tables/system_impact.tex
++++ prepared/tables/system_impact.tex
+@@ -4,7 +4,7 @@
+ 
+ \begin{table*}[!t]
+ \centering
+-\caption{System-level impact and amortization (p50/p95, ms). $T_{connect}$ is measured from connect start to handshake established (including Finished key confirmation and event emission). $T_{total}$ is measured from connect start to completion of an encrypted bulk transfer. Network conditions emulate deterministic RTT+jitter on a reliable stream; large data-plane payloads are bandwidth-limited (MiB/s) to avoid per-chunk RTT artifacts. Runs: $N_{connect}$=1000; $N_{total}$ (RTT 50$\pm$20 ms) = 1MiB:N=1000, 10MiB:N=500, 100MiB:N=100. Data from \texttt{Artifacts/system\_impact\_2026-01-23.csv}.}
++\caption{System-level impact and amortization (p50/p95, ms). $T_{connect}$ is measured from connect start to handshake established (including Finished key confirmation and event emission). $T_{total}$ is measured from connect start to completion of an encrypted bulk transfer. Network conditions emulate deterministic RTT+jitter on a reliable stream; large data-plane payloads are bandwidth-limited (MiB/s) to avoid per-chunk RTT artifacts. Runs: $N_{connect}$=1000; $N_{total}$ (RTT 50$\pm$20 ms) = 1MiB:N=1000, 10MiB:N=500, 100MiB:N=100. Data from \nolinkurl{Artifacts/system_impact_2026-01-23.csv}.}
+ \label{tab:system-impact}
+ \small
+ \begin{tabular}{@{}lcccccc@{}}

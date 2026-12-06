@@ -1,0 +1,203 @@
+∃ phase_a_marker phase_b_marker s sa sb root1 parent1 root2 parent2
+     revision key payload #setup #b1 #snap #c #learn #g2 #e2 #a2 #b2 #m
+     wire_offer1 wire_response1 wire_final1 wire_receipt1 wire_offer2
+     wire_response2 wire_final2 wire_receipt2 #os1 #or1 #rs1 #rr1 #fs1 #fr1
+     #ra1 #os2 #rs2 #rr2 #fs2 #fr2 #ka1 #sa1 #cb1 #sb2 #ca2.
+    ((((((((((((((((((((((((((((((((((SessionKeys( s, sa, sb ) @ #setup) ∧
+                                     (¬(sa = sb))) ∧
+                                    (Confirmed( s, 'B', (%1%+%1), root1, parent1 ) @ #b1)) ∧
+                                   (Snapshot( s, 'B', (%1%+%1), revision ) @ #snap)) ∧
+                                  (CapturedPhase( s, 'B', (%1%+%1), '0' ) @ #snap)) ∧
+                                 (Cut( s ) @ #c)) ∧
+                                (K( root1 ) @ #learn)) ∧
+                               (#b1 < #snap)) ∧
+                              (#snap < #c)) ∧
+                             (#c < #learn)) ∧
+                            (#learn < #m)) ∧
+                           (KeyReserved( s, (%1%+%1%+%1), 'B' ) @ #g2)) ∧
+                          (RootBefore( s, 'B', (%1%+%1%+%1), root1, parent1 ) @ #g2)) ∧
+                         (EncapReserved( s, (%1%+%1%+%1), 'A' ) @ #e2)) ∧
+                        (RootBefore( s, 'A', (%1%+%1%+%1), root1, parent1 ) @ #e2)) ∧
+                       (#c < #g2)) ∧
+                      (#c < #e2)) ∧
+                     (Confirmed( s, 'A', (%1%+%1%+%1), root2, parent2 ) @ #a2)) ∧
+                    (Confirmed( s, 'B', (%1%+%1%+%1), root2, parent2 ) @ #b2)) ∧
+                   (Message( s, (%1%+%1%+%1), 'A', key, payload ) @ #m)) ∧
+                  (#a2 < #m)) ∧
+                 (#b2 < #m)) ∧
+                (∀ any_session role %epoch any_revision #x.
+                  (Snapshot( any_session, role, %epoch, any_revision ) @ #x) ⇒
+                  (((((any_session = s) ∧ (role = 'B')) ∧ (%epoch = (%1%+%1))) ∧
+                    (any_revision = revision)) ∧
+                   (#x = #snap)))) ∧
+               (¬(∃ any_session role #x. IdentityLeak( any_session, role ) @ #x))) ∧
+              (¬(∃ any_session %epoch kind #x.
+                  EntropyLeak( any_session, %epoch, kind ) @ #x))) ∧
+             (Saved( s, 'B', (%1%+%1), revision, '0' ) @ #b1)) ∧
+            (CounterState( s, 'A', (%1%+%1%+%1), (%1%+%1) ) @ #m)) ∧
+           (CounterState( s, 'B', (%1%+%1), %1 ) @ #b1)) ∧
+          (CounterState( s, 'A', (%1%+%1%+%1), %1 ) @ #a2)) ∧
+         ((((((((((((((((((((((((((((((((WireSent( s, (%1%+%1), 'A', 'offer',
+                                                   wire_offer1
+                                         ) @ #os1) ∧
+                                        (WireReceived( s, (%1%+%1), 'B', 'offer', wire_offer1 ) @ #or1)) ∧
+                                       (WireSent( s, (%1%+%1), 'B', 'response', wire_response1 ) @ #rs1)) ∧
+                                      (WireReceived( s, (%1%+%1), 'A', 'response', wire_response1 ) @ #rr1)) ∧
+                                     (WireSent( s, (%1%+%1), 'A', 'final', wire_final1 ) @ #fs1)) ∧
+                                    (WireReceived( s, (%1%+%1), 'B', 'final', wire_final1 ) @ #fr1)) ∧
+                                   (WireSent( s, (%1%+%1), 'B', 'receipt', wire_receipt1 ) @ #b1)) ∧
+                                  (WireReceived( s, (%1%+%1), 'A', 'receipt', wire_receipt1 ) @ #ra1)) ∧
+                                 (WireSent( s, (%1%+%1%+%1), 'B', 'offer', wire_offer2 ) @ #os2)) ∧
+                                (WireReceived( s, (%1%+%1%+%1), 'A', 'offer', wire_offer2 ) @ #e2)) ∧
+                               (WireSent( s, (%1%+%1%+%1), 'A', 'response', wire_response2 ) @ #rs2)) ∧
+                              (WireReceived( s, (%1%+%1%+%1), 'B', 'response', wire_response2
+                               ) @ #rr2)) ∧
+                             (WireSent( s, (%1%+%1%+%1), 'B', 'final', wire_final2 ) @ #fs2)) ∧
+                            (WireReceived( s, (%1%+%1%+%1), 'A', 'final', wire_final2 ) @ #fr2)) ∧
+                           (WireSent( s, (%1%+%1%+%1), 'A', 'receipt', wire_receipt2 ) @ #a2)) ∧
+                          (WireReceived( s, (%1%+%1%+%1), 'B', 'receipt', wire_receipt2 ) @ #b2)) ∧
+                         (#os1 < #or1)) ∧
+                        (#or1 < #rs1)) ∧
+                       (#rs1 < #rr1)) ∧
+                      (#rr1 < #fs1)) ∧
+                     (#fs1 < #fr1)) ∧
+                    (#fr1 < #b1)) ∧
+                   (#b1 < #ra1)) ∧
+                  (#os2 < #e2)) ∧
+                 (#e2 < #rs2)) ∧
+                (#rs2 < #rr2)) ∧
+               (#rr2 < #fs2)) ∧
+              (#fs2 < #fr2)) ∧
+             (#fr2 < #a2)) ∧
+            (#a2 < #b2)) ∧
+           (#ra1 < #snap)) ∧
+          (#g2 < #os2))) ∧
+        (((((((((((((((((((PhaseMarker( phase_a_marker, s, 'A', %1, 'Ready'
+                           ) @ #setup) ∧
+                          (PhaseMarker( phase_b_marker, s, 'B', %1, 'Ready' ) @ #setup)) ∧
+                         (PhaseMarker( phase_a_marker, s, 'A', %1, 'Offer3' ) @ #os1)) ∧
+                        (PhaseMarker( phase_b_marker, s, 'B', %1, 'Response4' ) @ #or1)) ∧
+                       (PhaseMarker( phase_b_marker, s, 'B', %1, 'Response6' ) @ #rs1)) ∧
+                      (PhaseMarker( phase_a_marker, s, 'A', %1, 'Final7' ) @ #rr1)) ∧
+                     (PhaseMarker( phase_a_marker, s, 'A', %1, 'Final8' ) @ #fs1)) ∧
+                    (PhaseMarker( phase_b_marker, s, 'B', %1, 'Receipt9' ) @ #fr1)) ∧
+                   (PhaseMarker( phase_b_marker, s, 'B', (%1%+%1), 'Ready' ) @ #b1)) ∧
+                  (PhaseMarker( phase_a_marker, s, 'A', (%1%+%1), 'Ready' ) @ #ra1)) ∧
+                 (PhaseMarker( phase_b_marker, s, 'B', (%1%+%1), 'Offer1' ) @ #g2)) ∧
+                (PhaseMarker( phase_b_marker, s, 'B', (%1%+%1), 'Offer3' ) @ #os2)) ∧
+               (PhaseMarker( phase_a_marker, s, 'A', (%1%+%1), 'Response4' ) @ #e2)) ∧
+              (PhaseMarker( phase_a_marker, s, 'A', (%1%+%1), 'Response6' ) @ #rs2)) ∧
+             (PhaseMarker( phase_b_marker, s, 'B', (%1%+%1), 'Final7' ) @ #rr2)) ∧
+            (PhaseMarker( phase_b_marker, s, 'B', (%1%+%1), 'Final8' ) @ #fs2)) ∧
+           (PhaseMarker( phase_a_marker, s, 'A', (%1%+%1), 'Receipt9' ) @ #fr2)) ∧
+          (PhaseMarker( phase_a_marker, s, 'A', (%1%+%1%+%1), 'Ready' ) @ #a2)) ∧
+         (PhaseMarker( phase_b_marker, s, 'B', (%1%+%1%+%1), 'Ready' ) @ #b2))) ∧
+       (((((((((((((((((((PhaseStepMarker( phase_a_marker, s, 'A', %1, 'Ready',
+                                           %1
+                          ) @ #setup) ∧
+                         (PhaseStepMarker( phase_b_marker, s, 'B', %1, 'Ready', %1 ) @ #setup)) ∧
+                        (PhaseStepMarker( phase_a_marker, s, 'A', %1, 'Offer3', (%1%+%1%+%1%+%1)
+                         ) @ #os1)) ∧
+                       (PhaseStepMarker( phase_b_marker, s, 'B', %1, 'Response4', (%1%+%1)
+                        ) @ #or1)) ∧
+                      (PhaseStepMarker( phase_b_marker, s, 'B', %1, 'Response6',
+                                        (%1%+%1%+%1%+%1)
+                       ) @ #rs1)) ∧
+                     (PhaseStepMarker( phase_a_marker, s, 'A', %1, 'Final7',
+                                       (%1%+%1%+%1%+%1%+%1)
+                      ) @ #rr1)) ∧
+                    (PhaseStepMarker( phase_a_marker, s, 'A', %1, 'Final8',
+                                      (%1%+%1%+%1%+%1%+%1%+%1)
+                     ) @ #fs1)) ∧
+                   (PhaseStepMarker( phase_b_marker, s, 'B', %1, 'Receipt9',
+                                     (%1%+%1%+%1%+%1%+%1)
+                    ) @ #fr1)) ∧
+                  (PhaseStepMarker( phase_b_marker, s, 'B', (%1%+%1), 'Ready',
+                                    (%1%+%1%+%1%+%1%+%1%+%1)
+                   ) @ #b1)) ∧
+                 (PhaseStepMarker( phase_a_marker, s, 'A', (%1%+%1), 'Ready',
+                                   (%1%+%1%+%1%+%1%+%1%+%1%+%1)
+                  ) @ #ra1)) ∧
+                (PhaseStepMarker( phase_b_marker, s, 'B', (%1%+%1), 'Offer1',
+                                  (%1%+%1%+%1%+%1%+%1%+%1%+%1)
+                 ) @ #g2)) ∧
+               (PhaseStepMarker( phase_b_marker, s, 'B', (%1%+%1), 'Offer3',
+                                 (%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1)
+                ) @ #os2)) ∧
+              (PhaseStepMarker( phase_a_marker, s, 'A', (%1%+%1), 'Response4',
+                                (%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1)
+               ) @ #e2)) ∧
+             (PhaseStepMarker( phase_a_marker, s, 'A', (%1%+%1), 'Response6',
+                               (%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1)
+              ) @ #rs2)) ∧
+            (PhaseStepMarker( phase_b_marker, s, 'B', (%1%+%1), 'Final7',
+                              (%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1)
+             ) @ #rr2)) ∧
+           (PhaseStepMarker( phase_b_marker, s, 'B', (%1%+%1), 'Final8',
+                             (%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1)
+            ) @ #fs2)) ∧
+          (PhaseStepMarker( phase_a_marker, s, 'A', (%1%+%1), 'Receipt9',
+                            (%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1)
+           ) @ #fr2)) ∧
+         (PhaseStepMarker( phase_a_marker, s, 'A', (%1%+%1%+%1), 'Ready',
+                           (%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1)
+          ) @ #a2)) ∧
+        (PhaseStepMarker( phase_b_marker, s, 'B', (%1%+%1%+%1), 'Ready',
+                          (%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1)
+         ) @ #b2))) ∧
+      (((((((((((((((((((((#setup < #os1) ∧ (#os1 < #or1)) ∧ (#or1 < #rs1)) ∧
+                        (#rs1 < #rr1)) ∧
+                       (#rr1 < #fs1)) ∧
+                      (#fs1 < #fr1)) ∧
+                     (#fr1 < #b1)) ∧
+                    (#b1 < #ra1)) ∧
+                   (#ra1 < #snap)) ∧
+                  (#snap < #c)) ∧
+                 (#c < #learn)) ∧
+                (#learn < #g2)) ∧
+               (#g2 < #os2)) ∧
+              (#os2 < #e2)) ∧
+             (#e2 < #rs2)) ∧
+            (#rs2 < #rr2)) ∧
+           (#rr2 < #fs2)) ∧
+          (#fs2 < #fr2)) ∧
+         (#fr2 < #a2)) ∧
+        (#a2 < #b2)) ∧
+       (#b2 < #m))) ∧
+     (((((PhaseStepMarker( phase_a_marker, s, 'A', %1, 'Offer1', (%1%+%1)
+          ) @ #ka1) ∧
+         (PhaseStepMarker( phase_a_marker, s, 'A', %1, 'Offer2', (%1%+%1%+%1)
+          ) @ #sa1)) ∧
+        (PhaseStepMarker( phase_b_marker, s, 'B', %1, 'Response5', (%1%+%1%+%1)
+         ) @ #cb1)) ∧
+       (PhaseStepMarker( phase_b_marker, s, 'B', (%1%+%1), 'Offer2',
+                         (%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1)
+        ) @ #sb2)) ∧
+      (PhaseStepMarker( phase_a_marker, s, 'A', (%1%+%1), 'Response5',
+                        (%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1%+%1)
+       ) @ #ca2))) ∧
+    ((((((((((((((((((((((((((#setup < #ka1) ∧ (#ka1 < #sa1)) ∧
+                            (#sa1 < #os1)) ∧
+                           (#os1 < #or1)) ∧
+                          (#or1 < #cb1)) ∧
+                         (#cb1 < #rs1)) ∧
+                        (#rs1 < #rr1)) ∧
+                       (#rr1 < #fs1)) ∧
+                      (#fs1 < #fr1)) ∧
+                     (#fr1 < #b1)) ∧
+                    (#b1 < #ra1)) ∧
+                   (#ra1 < #snap)) ∧
+                  (#snap < #c)) ∧
+                 (#c < #learn)) ∧
+                (#learn < #g2)) ∧
+               (#g2 < #sb2)) ∧
+              (#sb2 < #os2)) ∧
+             (#os2 < #e2)) ∧
+            (#e2 < #ca2)) ∧
+           (#ca2 < #rs2)) ∧
+          (#rs2 < #rr2)) ∧
+         (#rr2 < #fs2)) ∧
+        (#fs2 < #fr2)) ∧
+       (#fr2 < #a2)) ∧
+      (#a2 < #b2)) ∧
+     (#b2 < #m))

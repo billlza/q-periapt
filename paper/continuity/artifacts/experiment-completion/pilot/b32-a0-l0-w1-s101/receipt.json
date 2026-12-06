@@ -1,0 +1,27 @@
+{
+  "schema": "qperiapt-native-sweep-execution-v1",
+  "case": "b32-a0-l0-w1-s101",
+  "parameters": [
+    32,
+    0,
+    0,
+    1,
+    101
+  ],
+  "command": [
+    "/workspace/scratch/8346de29aa48/experiment-work/native/target/release/deps/q_periapt_continuity_identity_candidate-2ef9bec9e861cf35",
+    "--exact",
+    "durable::messages::tests::experiment_completion::run_parameter_sweep_case",
+    "--nocapture",
+    "--test-threads=1"
+  ],
+  "binary_sha256": "8ac5e38cbc20636cca257b40df583b6fa8385688a3b725fe85124ebb2c4c69fa",
+  "start_utc": "2026-12-02T10:39:42.627369+00:00",
+  "end_utc": "2026-12-02T10:40:09.357450+00:00",
+  "elapsed_seconds": 26.730146690000083,
+  "exit_code": 0,
+  "status": "passed",
+  "journal_filesystem": "ext2/ext3",
+  "trace_sha256": "338344c7dcadce032e8bfe0e8216206525d1994a7a0fff21d00cde1c3a91da4a",
+  "trace_bytes": 1853520
+}

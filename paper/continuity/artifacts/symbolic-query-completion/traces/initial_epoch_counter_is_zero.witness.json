@@ -1,0 +1,24 @@
+{
+  "source_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f",
+  "target": "initial_epoch_counter_is_zero",
+  "claim": "counterexample-to-all-traces",
+  "trace": "traces/initial-counterexample.json",
+  "witness": {
+    "s": [
+      "term",
+      7
+    ],
+    "role": [
+      "term",
+      11
+    ],
+    "%counter": [
+      "term",
+      44
+    ],
+    "#produced": [
+      "time",
+      7
+    ]
+  }
+}

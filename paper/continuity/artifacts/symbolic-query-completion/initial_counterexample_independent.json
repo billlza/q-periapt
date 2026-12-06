@@ -1,0 +1,29 @@
+{
+  "target": "initial_epoch_counter_is_zero",
+  "source_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f",
+  "formula_sha256": "807626764712eada59f59a0218f49637ac1effa688a882eeb27ad59fa824935b",
+  "independent_source_parse": {
+    "functions": 20,
+    "equations": 11,
+    "rules": 20,
+    "restrictions": 1
+  },
+  "ground_steps": 7,
+  "fresh_births": 9,
+  "events": 23,
+  "outputs": 4,
+  "eq_actions": 0,
+  "quantified_variables": 4,
+  "formula_checks": {
+    "implies": 1,
+    "event": 1,
+    "=": 1
+  },
+  "all_rules_checked": true,
+  "all_freshness_checked": true,
+  "all_network_recipes_checked": true,
+  "all_global_quantifiers_checked": true,
+  "complete_formula_true": false,
+  "counterexample_to_all_traces": true,
+  "tamarin_proof": false
+}

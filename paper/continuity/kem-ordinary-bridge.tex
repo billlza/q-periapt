@@ -1,11 +1,14 @@
 \subsection{Ordinary KEM security with a deferred challenge}
 \label{sec:kem-ordinary-bridge}
 
-The original-operation adapters request their component challenge at a
-specified private computation, after a possible decapsulation prefix.
-We connect this interface to the ordinary single-challenge ML-KEM game.
-The conversion retains that prefix's real answers and accounts for its
-possible intersection with the subsequently released challenge ciphertext.
+By the time the native adapter reaches its chosen encapsulation, it
+may already have answered decapsulation requests. In the ordinary
+single-challenge ML-KEM game the challenge ciphertext is fixed from
+the outset, so an earlier request can name a ciphertext that is already
+excluded there. The comparison must account for this timing difference.
+We keep the real answers to the earlier requests and charge the event
+that one of them names the ciphertext the adapter will later receive
+as its challenge.
 
 In the ordinary game, an honest key pair and a fresh encapsulation
 $(c^*,K^*)$ are generated, and the adversary receives
@@ -26,8 +29,9 @@ failure probability on this honest challenge distribution by
  \delta_{\rm mr}
  =\Pr[\mathsf{K\mbox{-}PKE.Dec}(sk_{\rm PKE},c^*)\ne m^*].
 \]
-This is a message-recovery event. The component adapters' shared-key
-correctness terms retain their separate definitions.
+Here failure means that K-PKE decryption does not recover $m^*$.
+The component adapters also have a shared-key correctness term for
+agreement on the KEM key. The bound accounts for both events separately.
 
 \begin{proposition}[Deferred-challenge bridge]
 \label{prop:kem-deferred-challenge}
@@ -90,8 +94,8 @@ Adversarial timing and repeated queries do not enlarge this set bound.
 
 Until the first hit, $B$ and the two-stage game give identical responses
 and apply identical transformations to the adversary's state. On
-$\neg V$ their complete terminal bits agree. Before challenge release
-the two values of $\beta$ have the same experiment, so $\Pr[V]=p$ in
+$\neg V$ their complete terminal bits agree. Before challenge release,
+the experiment is identical for both values of $\beta$, so $\Pr[V]=p$ in
 both branches. Put
 $\gamma_\beta=\Pr[D_\beta=1\land V]$. Since $B$ returns zero on $V$,
 \[
@@ -111,7 +115,7 @@ For each already defined component test $D_j^\sigma$, the term
 $a_j^\sigma$ is bounded by
 $\operatorname{Adv}^{\rm cca}(B_j^\sigma)
  +\zeta_{{\rm pre},j}^{\sigma}$ with that complete test's budget.
-The two signed-event tests consequently retain one such cost each.
+Each of the two signed-event tests consequently incurs one such cost.
 A Boolean authentication test $a_j^{\rm auth}$ or $a_j^{\rm msg}$
 receives one cost, as does each fixed $(r,j,b)$ bootstrap component test
 in either source profile. Equivalently, converting a bounded score
@@ -121,9 +125,9 @@ are unchanged; there is no additional source or message-index guess.
 
 The adapters continue to bind the challenge to the original generation
 and encapsulation slots, cache exact retries, and stop before a selected
-unknown tape or private owner would be returned. These source and record
+unknown tape or private key-owner object would be returned. These source and record
 conditions are supplied by their preceding correspondence arguments.
 The bridge compares their primitive interfaces without changing the
 original reservation events, raw-acquisition rules, or later selected
-message. Bootstrap's fresh honest-encapsulation and restored-owner
-validation monitor remains a separate part of that correspondence.
+message. Bootstrap's monitor for fresh honest encapsulation and
+restored-owner validation remains a separate part of that correspondence.

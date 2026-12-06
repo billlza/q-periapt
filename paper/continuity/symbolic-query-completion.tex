@@ -1,0 +1,191 @@
+\section{Completion of the retained symbolic queries}
+\label{app:symbolic-query-completion}
+
+The original replay archive remains unchanged: its terminal inventory is
+27 verified queries and 13 incomplete searches.  We now determine the
+logical status of each of those thirteen declarations in the exact
+\texttt{ContinuityMultiEpochRecoveryProjection} theory specified in
+Appendix~\ref{app:symbolic-model}.  Eleven existential formulas have
+complete concrete witnesses; one historical universal formula is
+identical to a formula already proved by the archived certificate; and
+the remaining historical universal formula is false, with a concrete
+counterexample.  The evidence and exact formulas are retained under
+\path{artifacts/symbolic-query-completion/}.  These results close the
+retained propositions without relabelling the old search transcript.
+
+\subsection{Complete existential witnesses}
+\label{app:symbolic-complete-witnesses}
+
+The ten recovery declarations form a sequence of increasingly explicit
+execution queries.  Their common execution completes the first rekey,
+captures the responder's confirmed record before the cut, derives its
+root after the wrapping-key disclosure, and completes a second rekey
+whose generation and encapsulation reservations both follow the cut.
+An application message is then sent after both second-round
+confirmations.  The last declaration additionally fixes every
+intermediate control phase, both phase owners, their exact positions,
+the matching public flights, and the order of all these events.
+
+The supplied recovery skeleton has 40 transitions: 30 instances of the
+original protocol rules and ten explicit intruder sends.  Its 213
+action events satisfy all ten original formulas.  In particular, the
+strongest formula has 47 quantified witnesses, 76 positive event
+occurrences and 71 strict-order occurrences, in addition to the signer
+inequality, global unique-snapshot condition and global absence of
+identity and entropy disclosure.  The checker evaluates these complete
+formulas; it does not substitute a shorter reachability condition.
+
+The separate delayed-receipt trace also has 40 transitions and 213
+events.  The first responder commits its receipt at step 19, reserves
+its next generation secret at step 20, and publishes that offer at
+step 22.  Its phase-3 record is captured at step 23 and the cut occurs
+at step 24.  The peer accepts the delayed receipt at step 26 and
+reserves the next encapsulation at step 28.  After the two confirmations,
+step 39 sends the application message and step 40 derives its actual
+plaintext using an explicit network recipe.  This satisfies the
+unchanged formula
+\path{delayed_receipt_exposes_pre_cut_epoch_two_reservation}.
+It demonstrates precisely why post-cut encapsulation alone does not
+replace the post-cut generation requirement of the secrecy theorem.
+
+Both witnesses are replayed by two separately implemented semantic
+checkers.  Each reads the frozen source's 20 rules, eleven equations
+and equality restriction, checks every linear consumption and
+persistent premise, checks all fresh-name births and sorts, and
+evaluates every network recipe from prior public outputs.  Both then
+check the exact quantified source formula, including negative and
+universally guarded conditions.  Thirteen validation controls include
+two accepted controls and eleven rejected changes.  The rejected
+changes include operationally valid extra snapshots, identity leaks
+and entropy leaks: these fail the corresponding formula conditions
+instead of being rejected merely for malformed execution data.
+
+For each existential proposition, one such complete finite trace is a
+witness to the proposition in the unbounded theory.  This conclusion
+does not extrapolate a bounded secrecy test to all traces.  The files
+\path{ground_results.json}, \path{independent_results.json} and
+\path{logical_transfer_results.json} record the per-query result,
+formula digest and witness assignment.  The latter also checks that
+each of the other nine recovery formulas is a conjunction projection
+of the strongest formula, with a subset of its existential variables.
+The finite certificates are distinguished from Tamarin proof-search
+certificates throughout the artifact.
+Fresh-name generation and the intermediate public deduction steps are
+expanded implicitly from the checked births and recipes.  Inserting
+these steps gives a trace of the standard Tamarin transition semantics;
+it adds none of the protocol events constrained by these formulas.
+The strictly increasing embedding of the skeleton's event positions
+preserves every stated event equality and temporal order.
+
+\subsection{The historical generation-origin formula}
+
+The declaration
+\path{epoch_generation_secret_derivation_origin} has exactly the same
+formula, including its quantifiers and leak alternatives, as
+\path{epoch_generation_secret_derivation_origin_with_phase_roots}.
+The latter already has a 591-step verified proof in the original
+joint replay.  The difference is its position after additional proved
+phase-root invariants, rather than a change to the claimed property.
+Token equality of the two complete formulas is checked directly from
+the frozen certificate.  Consequently the verified certificate also
+establishes the older proposition.  Its earlier unfinished search does
+not leave a second, logically different origin obligation.
+
+\subsection{The obsolete constant-counter query and its replacement}
+\label{app:symbolic-counter-correction}
+
+The historical declaration \path{initial_epoch_counter_is_zero} states
+\[
+ \forall s,q,k,t.\quad
+ \mathsf{CounterState}(s,q,1,k)@t\ \Longrightarrow\ k=1.
+\]
+Its name refers to the native initial position; the checked symbolic
+encoding uses the positive-natural label $1$.
+This formula is false once initial traffic is enabled.  Two identity
+key creations, two storage-key creations, a public context input,
+\texttt{Setup}, and one \path{Application_Message} form a seven-step
+counterexample.  The last step emits
+$\mathsf{CounterState}(s,A,1,2)$.
+The original formula, its full assignment and both semantic checks of
+this counterexample are retained; the obsolete declaration is neither
+deleted nor reported as proved.
+Tamarin also falsifies this exact historical formula in the original
+unrestricted theory.  Its 18-step certificate passes a separate
+no-search replay, with the original operational prefix and target
+formula checked for equality.
+
+The counter-history invariant records the exact effect of application
+traffic on each epoch's sending counter.  For a finite trace prefix
+through $t$, let
+\[
+ N_{s,q,e}(t)=
+ \bigl|\{u\le t:\exists K,m.\,
+       \mathsf{Message}(s,e,q,K,m)@u\}\bigr|.
+\]
+Then every counter event satisfies
+\begin{equation}
+ \mathsf{CounterState}(s,q,e,k)@t
+ \quad\Longrightarrow\quad k=1+N_{s,q,e}(t).
+ \label{eq:symbolic-counter-history}
+\end{equation}
+This holds for arbitrary sessions, message counts and epochs.
+
+To prove it, strengthen the induction to the unique live sending state
+of each session and role.  Setup creates one such linear state for
+each of $A,B$, at epoch and counter $1$, using a fresh session name.
+No preceding message can belong to this session.  An application rule
+consumes and reproduces the same session, role and epoch, increases
+the counter by one, and emits exactly one matching message event.
+Final and receipt reservation reproduce the sending state and its
+counter unchanged; their repeated counter observations therefore
+preserve the invariant.  Final and receipt commit consume the unique
+old sending state, advance its epoch by one and initialize its new
+counter to one.  Epochs never decrease, so no message at that new
+local epoch precedes its installation.  The other fourteen rule
+classes neither change a sending state nor emit a counter or message
+event.  Every counter event records its rule's produced sending
+state.  These cases establish the induction and
+\eqref{eq:symbolic-counter-history}.
+The source-derived checker \path{check_counter_induction.py} verifies
+each of these premises against all twenty rule schemas; this is an
+audit of an unbounded induction, not a finite enumeration.
+
+A complementary first-order source property,
+\path{initial_epoch_counter_origin}, is also proved by a new seven-step
+Tamarin certificate and a separate no-search replay in the original
+unrestricted model.  It states that an initial-epoch counter event
+comes from setup at counter one, an initial application message, or
+one of the two reservations that reproduce the old sending state.
+The replay retains the complete original operational prefix and uses
+Tamarin 1.12.0 with Maude 3.5.1; its receipt records the input and output
+digests and verified terminal result.
+
+\subsection{Trace selection and proof provenance}
+
+The artifact additionally prepares restricted search copies by copying
+the entire original operational prefix and adding only explicit trace
+restrictions.  For the two-round witnesses these permit at most one setup,
+at most one application message, and at most one send or receive for each
+session, epoch, role and flight kind.  For the initial-counter
+counterexample they permit at most one application message and no control
+receive.  Each supplied ground witness satisfies its corresponding
+restrictions.  No original rule, equation, action or equality
+restriction is changed, and every target formula is retained exactly.
+
+If $\mathcal T$ is the original theory and $\mathcal R$ denotes the
+additional restrictions, then
+\[
+ \operatorname{Traces}(\mathcal T\cup\mathcal R)
+ \subseteq \operatorname{Traces}(\mathcal T).
+\]
+Thus an existential witness or a counterexample found in the restricted
+copy transfers to the original theory by the identity map on its
+trace.  A positive universal theorem does not transfer in this
+direction.  The artifact checks this construction separately from
+prover execution and records incomplete or resource-limited searches
+as such.  All 24 reusable premises in the original certificate are
+verified; the obsolete counter declaration has no reuse attribute.
+Its refutation leaves the original 508-step secrecy theorem and its
+dependency certificate unchanged.  Two fresh no-search replays reproduce
+both the 18-step counterexample and the seven-step counter-origin proof
+with byte-identical output certificates.

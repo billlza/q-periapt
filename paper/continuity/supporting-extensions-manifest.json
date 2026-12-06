@@ -1,0 +1,51 @@
+{
+  "schema": "qperiapt-joc-single-source/1",
+  "input_entry": "supporting-extensions.tex",
+  "output": "supporting-extensions-submission.tex",
+  "output_sha256": "f54ec94352db5f2e6d4d7918602c8b430114d1367e0ebbd8ce4ce4461da21697",
+  "inputs": {
+    "bootstrap-authentication.tex": {
+      "sha256": "f5720279ef2f63b850771230d5db18019845f3c3e6f85fb2cfbeeb6dc439765f",
+      "bytes": 26597
+    },
+    "bootstrap-entry.tex": {
+      "sha256": "631045d1eb97f60b08b9d6d1754e74e5fabe755c59580aa972f01b90c26d3d51",
+      "bytes": 6571
+    },
+    "bootstrap-initial-source.tex": {
+      "sha256": "37bfaee12c5dca6b18ce1a705de4c061c5347260f264c2137972cc52f8fae634",
+      "bytes": 16961
+    },
+    "common-virtual-accounting.tex": {
+      "sha256": "330f927eb10fc1e36c048d9e7b8094748599ce3823a5d9a16d3d27f5bf6004a7",
+      "bytes": 4486
+    },
+    "extended-interfaces.tex": {
+      "sha256": "39fd1ed4d0339a1c60afe97e2767291d1f481c654b3f23f59e52c9ee8880e1f7",
+      "bytes": 686
+    },
+    "multiple-root-entry.tex": {
+      "sha256": "8c0e0cf3118d68e16eb1e821a8b09d5cb6054c5d0a77e7d7ce5a7daefb695ada",
+      "bytes": 8700
+    },
+    "preamble.tex": {
+      "sha256": "ba0ce28963e739108e4855e44015e1469e90993ea42c72f5c2109b5cafc42291",
+      "bytes": 2444
+    },
+    "sdk-purpose-connection.tex": {
+      "sha256": "4a647d11100db201113c21496e75971afece388d14f7fd678456441be6939ff4",
+      "bytes": 9376
+    },
+    "supporting-extensions.tex": {
+      "sha256": "bbb46e27a1af7df277b83390c8b08f79d9dfb94c109d8b2e3a06ca8f0e4aabb4",
+      "bytes": 1101
+    }
+  },
+  "figure": "figures/confirmation-cut.pdf",
+  "bibliography": "references.bib",
+  "class": "sn-jnl.cls",
+  "bibliography_style": "joc-basic.bst",
+  "external_label_sources": {
+    "joc-submission.tex": "78a1644f180a8df466dadd69281db2f1296011264013278889343fd4dbca7865"
+  }
+}

@@ -1,0 +1,14 @@
+maude tool: '/workspace/scratch/a51c350abf91/formal-tools/maude-3.5.1/maude'
+ checking version: 3.5.1. OK.
+ checking installation: OK.
+[Theory ContinuityMultiEpochRecoveryProjection] Theory loaded
+[Theory ContinuityMultiEpochRecoveryProjection] Theory translated
+[Theory ContinuityMultiEpochRecoveryProjection] Derivation checks started
+[Theory ContinuityMultiEpochRecoveryProjection] Derivation checks ended
+[Theory ContinuityMultiEpochRecoveryProjection] Theory closed
+[Saturating Sources] Step 1 (Max 5)
+[Saturating Sources] Step 2 (Max 5)
+[Saturating Sources] Done
+tamarin-prover: Heap exhausted;
+tamarin-prover: Current maximum heap size is 1572864000 bytes (1500 MB).
+tamarin-prover: Use `+RTS -M<size>' to increase it.

@@ -1,0 +1,166 @@
+{
+  "schema": "qperiapt-historical-preprint-identity-v1",
+  "historical_source_commit": "228c944fc476e3e57d6c08063cacb19bca5b360e",
+  "historical_source_commit_date": "2026-11-07T01:13:33Z",
+  "compared_head": "47d74f7f557d3302bc24eea75d3cd50d1624dc9a",
+  "prepared_date": "2026-12-02",
+  "prepared_status": "Unpublished preprint draft",
+  "selection_reason": "Use the historical commit referenced by the Continuity manuscript; original TeX and figure blobs are compared with the recovered head.",
+  "original_files": [
+    {
+      "repository_path": "paper/figures/fig_arch.pdf",
+      "original_path": "original/paper/figures/fig_arch.pdf",
+      "git_blob": "d3a9b3f3f3dc85291eff7412f159a8eef6fb12d4",
+      "sha256": "fb561f4493acd53229578251692969863948ac5283b7a03b57bd7d8cdb456d9a",
+      "bytes": 87691,
+      "current_head_git_blob": "d3a9b3f3f3dc85291eff7412f159a8eef6fb12d4",
+      "same_at_current_head": true
+    },
+    {
+      "repository_path": "paper/figures/fig_binding.pdf",
+      "original_path": "original/paper/figures/fig_binding.pdf",
+      "git_blob": "dbf577ba0b645b4accdd412963deab85b04135d8",
+      "sha256": "c43de97fb23d1cb1fc616715fc8c1cab60fab81540489c9f10c6c5a04db2a8f7",
+      "bytes": 88742,
+      "current_head_git_blob": "dbf577ba0b645b4accdd412963deab85b04135d8",
+      "same_at_current_head": true
+    },
+    {
+      "repository_path": "paper/figures/fig_ct.pdf",
+      "original_path": "original/paper/figures/fig_ct.pdf",
+      "git_blob": "1cc5cdff404ec2d8162ba0478ede6231a4211928",
+      "sha256": "9b3d12c137d529909ff6ef3f361be0110c2a6f04ecf24b56b632a29d3857ff08",
+      "bytes": 32970,
+      "current_head_git_blob": "1cc5cdff404ec2d8162ba0478ede6231a4211928",
+      "same_at_current_head": true
+    },
+    {
+      "repository_path": "paper/figures/fig_handshake.pdf",
+      "original_path": "original/paper/figures/fig_handshake.pdf",
+      "git_blob": "3e2ef24806b09e0c7ad2b8fd330f5b960442a568",
+      "sha256": "a2a0d9d926557a20d3ebba9653b43972e349a183d5af7954c8b772162485de61",
+      "bytes": 78872,
+      "current_head_git_blob": "3e2ef24806b09e0c7ad2b8fd330f5b960442a568",
+      "same_at_current_head": true
+    },
+    {
+      "repository_path": "paper/figures/fig_kernel.pdf",
+      "original_path": "original/paper/figures/fig_kernel.pdf",
+      "git_blob": "79218a9f88376c82bae0c32b5718c6a7aba46583",
+      "sha256": "b1692a5ee48dbf6b2710b3cc7853ab49e2edcfdba732f79dca3810d68fca22cf",
+      "bytes": 139113,
+      "current_head_git_blob": "79218a9f88376c82bae0c32b5718c6a7aba46583",
+      "same_at_current_head": true
+    },
+    {
+      "repository_path": "paper/figures/fig_netem.pdf",
+      "original_path": "original/paper/figures/fig_netem.pdf",
+      "git_blob": "6a8b96a5c9d86748be87fd773a0916676dd5b27a",
+      "sha256": "09084e6f0485910cb805322f5678e3b2a93a5e162dd913f7fabd1fff422977f7",
+      "bytes": 35865,
+      "current_head_git_blob": "6a8b96a5c9d86748be87fd773a0916676dd5b27a",
+      "same_at_current_head": true
+    },
+    {
+      "repository_path": "paper/figures/fig_wire.pdf",
+      "original_path": "original/paper/figures/fig_wire.pdf",
+      "git_blob": "a3385fdaa25ff798f999f6db175d82f7c4a2b96e",
+      "sha256": "9933fab017a4a3bf3107fc007fec6ac0bf044e9c56805561841a73f1f56d71dd",
+      "bytes": 45283,
+      "current_head_git_blob": "a3385fdaa25ff798f999f6db175d82f7c4a2b96e",
+      "same_at_current_head": true
+    },
+    {
+      "repository_path": "paper/figures/tbl_substrate.pdf",
+      "original_path": "original/paper/figures/tbl_substrate.pdf",
+      "git_blob": "f09b0f343e2ab38ac71f57ad368bce8d551c6786",
+      "sha256": "0a7b482c7b28778c0e983e69f0cf8fb8d65da33fed99785c619ba1fefe5aae2c",
+      "bytes": 56030,
+      "current_head_git_blob": "f09b0f343e2ab38ac71f57ad368bce8d551c6786",
+      "same_at_current_head": true
+    },
+    {
+      "repository_path": "paper/figures/tbl_verif.pdf",
+      "original_path": "original/paper/figures/tbl_verif.pdf",
+      "git_blob": "d09b03f8fa9aa7b9374bedb67df71928743b0dbb",
+      "sha256": "6bd6e4b2ffa856619dce080f9d35fc274047bef2abcc0d8db6437a64728e46da",
+      "bytes": 63862,
+      "current_head_git_blob": "d09b03f8fa9aa7b9374bedb67df71928743b0dbb",
+      "same_at_current_head": true
+    },
+    {
+      "repository_path": "paper/q-periapt.tex",
+      "original_path": "original/paper/q-periapt.tex",
+      "git_blob": "292c3c6d63c8de76a9a04f63fea040de414e8499",
+      "sha256": "fc0c0bf788eb24f0453d820baeabf8077a4c79f01ec5c0978938d6d90b84b70f",
+      "bytes": 114622,
+      "current_head_git_blob": "292c3c6d63c8de76a9a04f63fea040de414e8499",
+      "same_at_current_head": true
+    }
+  ],
+  "author": {
+    "name": "Ziang Li",
+    "affiliation": "Department of Engineering, Durham University, Durham, United Kingdom",
+    "email": "2403871950@qq.com",
+    "basis": "paper/continuity/author-metadata.json",
+    "basis_sha256": "a58913dc6c40e866bbe091c889d6d92abcdcf4699dd000cf9d755c33ee0a2720"
+  },
+  "prepared_sources": [
+    {
+      "path": "prepared/q-periapt.tex",
+      "sha256": "4031ad380e52f648da843ab16111de65db893184d97d45ccdc72950ed7629164",
+      "bytes": 112262
+    },
+    {
+      "path": "prepared/figures/fig_arch.pdf",
+      "sha256": "fb561f4493acd53229578251692969863948ac5283b7a03b57bd7d8cdb456d9a",
+      "bytes": 87691
+    },
+    {
+      "path": "prepared/figures/fig_binding.pdf",
+      "sha256": "c43de97fb23d1cb1fc616715fc8c1cab60fab81540489c9f10c6c5a04db2a8f7",
+      "bytes": 88742
+    },
+    {
+      "path": "prepared/figures/fig_ct.pdf",
+      "sha256": "9b3d12c137d529909ff6ef3f361be0110c2a6f04ecf24b56b632a29d3857ff08",
+      "bytes": 32970
+    },
+    {
+      "path": "prepared/figures/fig_handshake.pdf",
+      "sha256": "a2a0d9d926557a20d3ebba9653b43972e349a183d5af7954c8b772162485de61",
+      "bytes": 78872
+    },
+    {
+      "path": "prepared/figures/fig_kernel.pdf",
+      "sha256": "b1692a5ee48dbf6b2710b3cc7853ab49e2edcfdba732f79dca3810d68fca22cf",
+      "bytes": 139113
+    },
+    {
+      "path": "prepared/figures/fig_netem.pdf",
+      "sha256": "09084e6f0485910cb805322f5678e3b2a93a5e162dd913f7fabd1fff422977f7",
+      "bytes": 35865
+    },
+    {
+      "path": "prepared/figures/fig_wire.pdf",
+      "sha256": "9933fab017a4a3bf3107fc007fec6ac0bf044e9c56805561841a73f1f56d71dd",
+      "bytes": 45283
+    },
+    {
+      "path": "prepared/figures/tbl_substrate.pdf",
+      "sha256": "0a7b482c7b28778c0e983e69f0cf8fb8d65da33fed99785c619ba1fefe5aae2c",
+      "bytes": 56030
+    },
+    {
+      "path": "prepared/figures/tbl_verif.pdf",
+      "sha256": "6bd6e4b2ffa856619dce080f9d35fc274047bef2abcc0d8db6437a64728e46da",
+      "bytes": 63862
+    }
+  ],
+  "companion_reference": {
+    "title": "Exposure and Recovery with Persistent Randomness Reservations",
+    "status": "unpublished research manuscript",
+    "source_commit": "47d74f7f557d3302bc24eea75d3cd50d1624dc9a",
+    "relationship": "separate persistent-state and recovery proofs; this historical study provides earlier combiner-binding evidence"
+  }
+}
