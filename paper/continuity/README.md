@@ -41,7 +41,7 @@ The original shared-completion analysis pins implementation `649154ad` and refer
 
 In the preceding revision, the complete main manuscript fell from **169 to 121 pages**; the main reading copy fell from **56 to 37 pages**. Repeated explanation was removed from the introduction, computational roadmap and discussion, and the evaluation now gives the questions, principal results and comparison boundaries directly. Detailed experimental inputs remain in Supporting evidence. The additional interface results have their own Supporting extensions document.
 
-These page reductions describe the main manuscript and its review route. The two companions retain material needed for their separate proofs and reproduction; the three full PDFs together have 177 pages, including their separate front matter and references. The revision does not claim that the total research record has become shorter. [Revision details](notes/REVISION_20261204.md) distinguish exposition edits, moved material and retained formal content.
+These page reductions describe the main manuscript and its review route. In that revision the three full PDFs totalled 177 pages, including their separate front matter and references. The revision does not claim that the total research record has become shorter. [Revision details](notes/REVISION_20261204.md) distinguish exposition edits, moved material and retained formal content.
 
 ## Evidence in the preprint revision
 
