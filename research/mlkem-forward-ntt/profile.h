@@ -1,0 +1,96 @@
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
+#ifndef QPN_RESEARCH_NTT_PROFILE_H
+#define QPN_RESEARCH_NTT_PROFILE_H
+#if !defined(__x86_64__) || !defined(__SSE2__)
+#error This research kernel requires x86-64 SSE2
+#endif
+
+#define MLK_USE_NATIVE_NTT
+#include "native/api.h"
+#include <emmintrin.h>
+#include "twiddles.h"
+
+/* z is centered; scaled is the nearest integer to 65536*z/3329.
+ * With signed high product h=floor(x*scaled/65536), r=x*z-h*3329
+ * lies strictly between -833 and 4162 for any signed 16-bit x.
+ * Its low 16 bits therefore recover r in signed representation. */
+static inline __m128i qpn_ntt_twiddle(__m128i x, __m128i z, __m128i scaled)
+{
+    const __m128i q = _mm_set1_epi16(3329);
+    __m128i h = _mm_mulhi_epi16(x, scaled);
+    __m128i r = _mm_sub_epi16(_mm_mullo_epi16(x, z), _mm_mullo_epi16(h, q));
+    __m128i above_half = _mm_cmpgt_epi16(r, _mm_set1_epi16(1664));
+    return _mm_sub_epi16(r, _mm_and_si128(above_half, q));
+}
+
+static inline __m128i qpn_ntt_pair(const int16_t *v)
+{
+    return _mm_setr_epi16(v[0], v[0], v[0], v[0], v[1], v[1], v[1], v[1]);
+}
+
+static inline __m128i qpn_ntt_quad(const int16_t *v)
+{
+    return _mm_setr_epi16(v[0], v[0], v[1], v[1], v[2], v[2], v[3], v[3]);
+}
+
+/* Layer width >= 8 has one public twiddle per contiguous group. */
+static inline void qpn_ntt_wide(int16_t p[256], unsigned width)
+{
+    unsigned k = 128u / width;
+    for (unsigned start = 0; start < 256; start += width * 2u, ++k) {
+        __m128i z = _mm_set1_epi16(qpn_ntt_roots[k]);
+        __m128i scale = _mm_set1_epi16(qpn_ntt_scales[k]);
+        for (unsigned j = start; j < start + width; j += 8) {
+            int16_t *lo = p + j;
+            int16_t *hi = lo + width;
+            __m128i x = _mm_loadu_si128((const __m128i_u *)lo);
+            __m128i y = _mm_loadu_si128((const __m128i_u *)hi);
+            __m128i t = qpn_ntt_twiddle(y, z, scale);
+            _mm_storeu_si128((__m128i_u *)lo, _mm_add_epi16(x, t));
+            _mm_storeu_si128((__m128i_u *)hi, _mm_sub_epi16(x, t));
+        }
+    }
+}
+
+#ifdef QPN_TEST_COUNT_NTT
+static unsigned long qpn_test_ntt_calls;
+#endif
+
+MLK_MUST_CHECK_RETURN_VALUE
+static MLK_INLINE int mlk_ntt_native(int16_t p[MLKEM_N])
+{
+#ifdef QPN_TEST_COUNT_NTT
+    ++qpn_test_ntt_calls;
+#endif
+    for (unsigned width = 128; width >= 8; width >>= 1) {
+        qpn_ntt_wide(p, width);
+    }
+    /* Fuse the last two layers in registers on each 16-coefficient tile.
+     * Each 32-bit lane in the final layer holds one even/odd coefficient pair. */
+    for (unsigned j = 0; j < 256; j += 16) {
+        unsigned k4 = 32u + j / 8u;
+        unsigned k2 = 64u + j / 4u;
+        __m128i a = _mm_loadu_si128((const __m128i_u *)(p + j));
+        __m128i b = _mm_loadu_si128((const __m128i_u *)(p + j + 8u));
+        __m128i lhs = _mm_unpacklo_epi64(a, b);
+        __m128i rhs = _mm_unpackhi_epi64(a, b);
+        __m128i t = qpn_ntt_twiddle(rhs, qpn_ntt_pair(qpn_ntt_roots + k4),
+                                   qpn_ntt_pair(qpn_ntt_scales + k4));
+        __m128i sum = _mm_add_epi16(lhs, t);
+        __m128i diff = _mm_sub_epi16(lhs, t);
+        a = _mm_unpacklo_epi64(sum, diff);
+        b = _mm_unpackhi_epi64(sum, diff);
+        a = _mm_shuffle_epi32(a, _MM_SHUFFLE(3, 1, 2, 0));
+        b = _mm_shuffle_epi32(b, _MM_SHUFFLE(3, 1, 2, 0));
+        lhs = _mm_unpacklo_epi64(a, b);
+        rhs = _mm_unpackhi_epi64(a, b);
+        t = qpn_ntt_twiddle(rhs, qpn_ntt_quad(qpn_ntt_roots + k2),
+                            qpn_ntt_quad(qpn_ntt_scales + k2));
+        sum = _mm_add_epi16(lhs, t);
+        diff = _mm_sub_epi16(lhs, t);
+        _mm_storeu_si128((__m128i_u *)(p + j), _mm_unpacklo_epi32(sum, diff));
+        _mm_storeu_si128((__m128i_u *)(p + j + 8u), _mm_unpackhi_epi32(sum, diff));
+    }
+    return MLK_NATIVE_FUNC_SUCCESS;
+}
+#endif
