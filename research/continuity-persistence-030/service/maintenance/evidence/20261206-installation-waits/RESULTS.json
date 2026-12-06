@@ -1,0 +1,2152 @@
+{
+  "android": "SM-S948U1",
+  "c1_mechanism": [
+    {
+      "effects": "cf16f946c28ab8621f14ce08342270c875518b9b0b6f137d17d83e573e948c7f",
+      "mode": "enabled",
+      "raw": "85c9ae5e799ac0f330dee59e9d97636cd2c5b5fe7b5c456ebcf90f6508f3a11a",
+      "result": {
+        "confirmed": 24,
+        "expired": 0,
+        "installations": 131,
+        "matched": 0,
+        "offered_1k_ms": 149.807104,
+        "shared": 0,
+        "solo": 131
+      },
+      "window": "0"
+    },
+    {
+      "effects": "4b6b5a899c8dfa75839152ca37b5144e9ddbec0c1fd12d386974b55db54604f4",
+      "mode": "ordinary",
+      "raw": "c07aba4d992e071fa52d34e99a4d4d5ddb44687d5c3207a57d2e684a8755c6fc",
+      "result": {
+        "confirmed": 24,
+        "expired": 0,
+        "installations": 131,
+        "matched": 0,
+        "offered_1k_ms": 179.907313,
+        "shared": 0,
+        "solo": 0
+      },
+      "window": "1"
+    },
+    {
+      "effects": "0068d50e1a1f21f54acf84fb20af4bdacacc26b651036a512add8d4251a2782e",
+      "mode": "ordinary",
+      "raw": "7fb16bce404bf2b42050474f3334877439baa2899f0fa5fbc91ad4710a7d00e8",
+      "result": {
+        "confirmed": 24,
+        "expired": 0,
+        "installations": 131,
+        "matched": 0,
+        "offered_1k_ms": 123.7943335,
+        "shared": 0,
+        "solo": 0
+      },
+      "window": "2"
+    },
+    {
+      "effects": "c763c2d3b9ae322c09e1cbd0576b2970da99067d38f9aa1e1d2000f3ce2da9aa",
+      "mode": "enabled",
+      "raw": "3e3c1cb9c369e4e5ccefbb3531726de43dbd069a96f012c10041c6565a91fbf9",
+      "result": {
+        "confirmed": 24,
+        "expired": 0,
+        "installations": 131,
+        "matched": 0,
+        "offered_1k_ms": 191.07997949999998,
+        "shared": 0,
+        "solo": 131
+      },
+      "window": "3"
+    }
+  ],
+  "candidate": {
+    "revision": "bc08b11ea848e9531daf1e773f1ec3b2c74d180a",
+    "tree": "4f0fe8b22d0eb025d2707dfdbf5543c64f89d175"
+  },
+  "capacity": {
+    "final_bytes": 17731584,
+    "peak_bytes": 19402752,
+    "pinned_pages": 4323,
+    "released_pages": 73,
+    "revisions": 303,
+    "sealed_bytes": 67273272
+  },
+  "clocks": {
+    "linux-current": {
+      "witness-cli-rekey": 1.023326116,
+      "witness-native-delivery": 0.447588671,
+      "witness-native-rekey": 0.83233113
+    },
+    "linux-public": {
+      "witness-cli-rekey": 1.02674388,
+      "witness-native-delivery": 0.456432279,
+      "witness-native-rekey": 0.881816343
+    },
+    "mac-current": {
+      "witness-cli-rekey": 7.225690208,
+      "witness-native-delivery": 3.706049042,
+      "witness-native-rekey": 6.453336708
+    },
+    "mac-public": {
+      "witness-cli-rekey": 5.373865334,
+      "witness-native-delivery": 3.671388042,
+      "witness-native-rekey": 4.941058583
+    }
+  },
+  "development_performance_pass": false,
+  "direct": {
+    "local-C1": {
+      "blocks": [
+        1.9442586585173685,
+        1.3507616636575275,
+        0.9142175140007474,
+        1.3365707822354282,
+        1.1302079287380669,
+        0.8765982049623007,
+        0.9909910807577118,
+        1.6083159736919639
+      ],
+      "candidate": 110.951708,
+      "control": 90.5074165,
+      "passed": false,
+      "ratio": 1.2258852621210328,
+      "target_blocks": 0,
+      "wins": 3
+    },
+    "local-C4": {
+      "blocks": [
+        0.9186205209092514,
+        0.6995981314787874,
+        0.9821985612166813,
+        1.122329941024487,
+        1.00697152542161,
+        1.7826485624218031,
+        1.0391511969932024,
+        1.3859410128564642
+      ],
+      "candidate": 14.184631897243731,
+      "control": 13.374743295404164,
+      "passed": false,
+      "ratio": 1.0605535810259523,
+      "target_blocks": 0,
+      "wins": 5
+    },
+    "witness-C1": {
+      "blocks": [
+        1.1231171064153507,
+        0.757735840544243,
+        0.9047002840957457,
+        0.9743487887425694,
+        1.0036013157165273,
+        0.9533247016507519,
+        0.8177732732643809,
+        0.9949691980660933
+      ],
+      "candidate": 140.5895835,
+      "control": 153.073916,
+      "passed": false,
+      "ratio": 0.9184424569108169,
+      "target_blocks": 0,
+      "wins": 6
+    },
+    "witness-C4": {
+      "blocks": [
+        0.9039536381356904,
+        1.5290661543245796,
+        0.8272260361542983,
+        0.7626699094588659,
+        0.9986762690111518,
+        0.8137726080423037,
+        1.289866027593596,
+        0.980976526292132
+      ],
+      "candidate": 8.49317794594517,
+      "control": 8.496879157013975,
+      "passed": false,
+      "ratio": 0.9995644034709203,
+      "target_blocks": 0,
+      "wins": 2
+    }
+  },
+  "historical_site_matches": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "ios_arm64": true,
+  "ios_physical": false,
+  "ios_pla_pending": true,
+  "last_terminal_parts": {
+    "local": {
+      "enabled": {
+        "additional-file-fsync": 8.76055e-05,
+        "existing-file-fsync": 7.687e-06,
+        "native": 1.1558548085,
+        "peer-ready": 0.0503917105,
+        "remaining": 0.039466085
+      },
+      "ordinary": {
+        "existing-file-fsync": 4.562e-06,
+        "native": 0.6768912885,
+        "remaining": 0.0227425485
+      }
+    },
+    "witness": {
+      "enabled": {
+        "additional-file-fsync": 3.9979e-05,
+        "existing-file-fsync": 0.0,
+        "native": 1.2356826265,
+        "peer-ready": 0.0164196285,
+        "remaining": 0.001056409
+      },
+      "ordinary": {
+        "native": 0.975693565,
+        "remaining": 0.0005399305
+      }
+    }
+  },
+  "linux_host_tests": 86,
+  "linux_intent_tests": 80,
+  "mac_host_tests": 105,
+  "mac_intent_tests": 80,
+  "parent": {
+    "revision": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7",
+    "tree": "ac29cc2fcf13d0e963079a5904aab5a64109c03e"
+  },
+  "physical_pair": {
+    "candidate": {
+      "joint": 1,
+      "log": "90b6679ce486340d8aaf13302259e490b6858b12fac50ef4b16d002a604ad94b",
+      "patch": "e8fcaf5587895ac928c879a9cee4c1696a00dffafe516a71b5546f5e5bb6733b",
+      "previous_fulls": 2,
+      "source": "bc08b11ea848e9531daf1e773f1ec3b2c74d180a",
+      "terminal_fulls": 1
+    },
+    "control": {
+      "joint": 0,
+      "log": "1bb573988c68a01fee18dc9c569d62fc90f4525bbc27b586a775ddf8103b20fb",
+      "patch": "f186a09cbeec62fe544086e49f24af3e86cc929692b5d4f02555963d3d956446",
+      "previous_fulls": 2,
+      "source": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7",
+      "terminal_fulls": 2
+    }
+  },
+  "prior_critical": {
+    "local": {
+      "all-four-install-waits": 0.1183317905,
+      "any-install-wait": 2.08895187,
+      "last-apply-order": 0.6245557125,
+      "last-apply-terminal": 0.5139257705,
+      "last-install-wait": 1.138481483,
+      "last-resize-after": 0.067491125,
+      "last-resize-before": 0.0378634785,
+      "last-resize-wait": 0.1053546035,
+      "whole-bucket": 2.8289956635
+    },
+    "witness": {
+      "all-four-install-waits": 0.0,
+      "any-install-wait": 2.1814042625,
+      "last-apply-order": 0.194760122,
+      "last-apply-terminal": 0.4508024525,
+      "last-install-wait": 0.6455625745,
+      "last-resize-after": 0.044363041,
+      "last-resize-before": 0.036709542,
+      "last-resize-wait": 0.081072583,
+      "whole-bucket": 3.98607649
+    }
+  },
+  "prior_critical_by_origin": {
+    "local": {
+      "both": {
+        "all": 0.0694178945,
+        "effect": 0.0,
+        "install": 0.027960728,
+        "none-of-three": 0.0152585,
+        "resize": 0.0261986665,
+        "simultaneous-waits": 0.0
+      },
+      "installation": {
+        "all": 1.79381406,
+        "effect": 0.0401898335,
+        "install": 1.0497587745,
+        "none-of-three": 0.70386114,
+        "resize": 4.312e-06,
+        "simultaneous-waits": 0.0
+      },
+      "neither": {
+        "all": 0.741820294,
+        "effect": 0.341278771,
+        "install": 0.0150953945,
+        "none-of-three": 0.3854461285,
+        "resize": 0.0,
+        "simultaneous-waits": 0.0
+      },
+      "reservation-resize": {
+        "all": 0.223943415,
+        "effect": 0.0,
+        "install": 0.045666586,
+        "none-of-three": 0.099125204,
+        "resize": 0.079151625,
+        "simultaneous-waits": 0.0
+      }
+    },
+    "witness": {
+      "both": {
+        "all": 0.006415708,
+        "effect": 0.0,
+        "install": 0.0,
+        "none-of-three": 0.004359229,
+        "resize": 0.002056479,
+        "simultaneous-waits": 0.0
+      },
+      "installation": {
+        "all": 1.8934453045,
+        "effect": 0.0176920625,
+        "install": 0.567219139,
+        "none-of-three": 1.308534103,
+        "resize": 0.0,
+        "simultaneous-waits": 0.0
+      },
+      "neither": {
+        "all": 1.8123321625,
+        "effect": 0.263009856,
+        "install": 0.065242248,
+        "none-of-three": 1.482175142,
+        "resize": 0.0019049165,
+        "simultaneous-waits": 0.0
+      },
+      "reservation-resize": {
+        "all": 0.273883315,
+        "effect": 0.0042954585,
+        "install": 0.0131011875,
+        "none-of-three": 0.1793754815,
+        "resize": 0.0771111875,
+        "simultaneous-waits": 0.0
+      }
+    }
+  },
+  "prior_dispatch": {
+    "local": {
+      "association_s": {
+        "definite": {
+          "both": 0.069982686,
+          "install": 1.7944948715,
+          "resize": 0.2957456635,
+          "total": 2.8289956635
+        },
+        "possible": {
+          "both": 0.069982686,
+          "install": 1.7944948715,
+          "resize": 0.2957456635,
+          "total": 2.8289956635
+        }
+      },
+      "bucket": 2.8289956635,
+      "dispatch_partition_s": {
+        "both": 0.0694178945,
+        "installation": 1.79381406,
+        "neither": 0.741820294,
+        "reservation-resize": 0.223943415
+      },
+      "windows": [
+        "capture/window-07",
+        "capture/window-08"
+      ]
+    },
+    "witness": {
+      "association_s": {
+        "definite": {
+          "both": 0.006415708,
+          "install": 1.795408678,
+          "resize": 0.280299023,
+          "total": 3.98607649
+        },
+        "possible": {
+          "both": 0.006415708,
+          "install": 1.795408678,
+          "resize": 0.280299023,
+          "total": 3.98607649
+        }
+      },
+      "bucket": 3.98607649,
+      "dispatch_partition_s": {
+        "both": 0.006415708,
+        "installation": 1.8934453045,
+        "neither": 1.8123321625,
+        "reservation-resize": 0.273883315
+      },
+      "windows": [
+        "capture/window-04",
+        "capture/window-03"
+      ]
+    }
+  },
+  "prior_origins": {
+    "local": {
+      "install_origins_ns": {
+        "ack-floor": 0.308652476,
+        "consumed": 0.3412072935,
+        "inbox": 0.415175523,
+        "multiple-install-origins": 0.042855042,
+        "outbox": 0.2980769755,
+        "rekey": 0.1588842695,
+        "send-plan": 0.298380375
+      },
+      "resize_origins_ns": {
+        "after-truncate": 0.145309416,
+        "before-and-after-on-different-files": 0.0477357505,
+        "before-truncate": 0.100316143
+      }
+    },
+    "witness": {
+      "install_origins_ns": {
+        "ack-floor": 0.3161379555,
+        "consumed": 0.340689562,
+        "inbox": 0.4003582705,
+        "multiple-install-origins": 0.024503062,
+        "outbox": 0.323225187,
+        "rekey": 0.1597473515,
+        "send-plan": 0.335199624
+      },
+      "resize_origins_ns": {
+        "after-truncate": 0.161508811,
+        "before-and-after-on-different-files": 0.0072771675,
+        "before-truncate": 0.1115130445
+      }
+    }
+  },
+  "prior_source": "1af653d30ce496597c2a55208a3473036ab8b375",
+  "profiles": {
+    "local": {
+      "enabled": {
+        "elapsed_s": {
+          "median": 8.672157,
+          "windows": [
+            9.290561167,
+            9.481412375,
+            8.053752833,
+            6.231898208
+          ]
+        },
+        "expired_over_2ms": {
+          "median": 31.5,
+          "windows": [
+            34,
+            29,
+            27,
+            38
+          ]
+        },
+        "extent_counts/apply-grow": {
+          "median": 24.0,
+          "windows": [
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "extent_counts/reserve-shrink": {
+          "median": 36.0,
+          "windows": [
+            36,
+            36,
+            36,
+            36
+          ]
+        },
+        "extent_relations/following_install_does_not_grow": {
+          "median": 36.0,
+          "windows": [
+            36,
+            36,
+            36,
+            36
+          ]
+        },
+        "extent_sources/apply/durable/messages.rs:1008/grow": {
+          "median": 16.0,
+          "windows": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "extent_sources/apply/durable/messages.rs:833/grow": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "extent_sources/apply/durable/messages/rekey/response.rs:330/grow": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "extent_sources/reserve/durable/messages.rs:1008/shrink": {
+          "median": 24.0,
+          "windows": [
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "extent_sources/reserve/durable/messages/acknowledgement.rs:194/shrink": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "extent_sources/reserve/durable/messages/rekey/completion.rs:1024/shrink": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "extent_sources/reserve/durable/messages/rekey/response.rs:271/shrink": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "intervening_installs/1": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "intervening_installs/2": {
+          "median": 12.0,
+          "windows": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "joint": {
+          "median": 137.5,
+          "windows": [
+            136,
+            139,
+            151,
+            129
+          ]
+        },
+        "last_lane_combined_install_s": {
+          "median": 3.0188442735,
+          "windows": [
+            3.34162055,
+            3.456627028,
+            2.696067997,
+            2.13503461
+          ]
+        },
+        "last_lane_install_order_s": {
+          "median": 1.7541491850000002,
+          "windows": [
+            1.953313923,
+            1.915539539,
+            1.592758831,
+            1.412505151
+          ]
+        },
+        "last_lane_install_terminal_s": {
+          "median": 1.2458078965000001,
+          "windows": [
+            1.388306627,
+            1.541087489,
+            1.103309166,
+            0.722529459
+          ]
+        },
+        "last_lane_pair_wait_s/expired": {
+          "median": 0.0344517925,
+          "windows": [
+            0.032570709,
+            0.036071667,
+            0.033064793,
+            0.035838792
+          ]
+        },
+        "last_lane_pair_wait_s/shared": {
+          "median": 0.017901374,
+          "windows": [
+            0.01703921,
+            0.031059964,
+            0.018108709,
+            0.017694039
+          ]
+        },
+        "max_expiry_ns": {
+          "median": 3018749.5,
+          "windows": [
+            2515542,
+            3017041,
+            3020875,
+            3020458
+          ]
+        },
+        "median_expired_join_ms": {
+          "median": 3.005021,
+          "windows": [
+            2.5039795,
+            3.00475,
+            3.005292,
+            3.006021
+          ]
+        },
+        "median_successful_join_ms": {
+          "median": 0.481438,
+          "windows": [
+            0.500667,
+            0.646208,
+            0.441958,
+            0.462209
+          ]
+        },
+        "native": {
+          "median": 1144.0,
+          "windows": [
+            1145,
+            1143,
+            1131,
+            1157
+          ]
+        },
+        "native_union_s": {
+          "median": 7.7791917795,
+          "windows": [
+            8.468569711,
+            8.41731929,
+            7.141064269,
+            5.355897433
+          ]
+        },
+        "next_resize/another-shrink": {
+          "median": 12.0,
+          "windows": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "next_resize/grow": {
+          "median": 16.0,
+          "windows": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "next_resize/no-later-resize": {
+          "median": 8.0,
+          "windows": [
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        "pair_counts/admitted": {
+          "median": 355.0,
+          "windows": [
+            354,
+            356,
+            346,
+            357
+          ]
+        },
+        "pair_counts/expired": {
+          "median": 31.5,
+          "windows": [
+            34,
+            29,
+            27,
+            38
+          ]
+        },
+        "pair_counts/joined": {
+          "median": 137.5,
+          "windows": [
+            136,
+            139,
+            151,
+            129
+          ]
+        },
+        "pair_counts/joint-snapshot": {
+          "median": 137.5,
+          "windows": [
+            136,
+            139,
+            151,
+            129
+          ]
+        },
+        "pair_counts/matched": {
+          "median": 169.0,
+          "windows": [
+            170,
+            168,
+            178,
+            167
+          ]
+        },
+        "pair_counts/pushed": {
+          "median": 306.5,
+          "windows": [
+            306,
+            307,
+            329,
+            296
+          ]
+        },
+        "pair_counts/separate": {
+          "median": 63.0,
+          "windows": [
+            68,
+            58,
+            54,
+            76
+          ]
+        },
+        "pair_counts/solo": {
+          "median": 186.0,
+          "windows": [
+            184,
+            188,
+            168,
+            190
+          ]
+        },
+        "shared_member_origins/durable/messages.rs:1008": {
+          "median": 46.5,
+          "windows": [
+            43,
+            50,
+            50,
+            41
+          ]
+        },
+        "shared_member_origins/durable/messages.rs:833": {
+          "median": 57.5,
+          "windows": [
+            58,
+            52,
+            68,
+            57
+          ]
+        },
+        "shared_member_origins/durable/messages.rs:842": {
+          "median": 59.5,
+          "windows": [
+            63,
+            57,
+            62,
+            47
+          ]
+        },
+        "shared_member_origins/durable/messages/acknowledgement.rs:135": {
+          "median": 39.0,
+          "windows": [
+            37,
+            38,
+            43,
+            40
+          ]
+        },
+        "shared_member_origins/durable/messages/acknowledgement.rs:194": {
+          "median": 53.0,
+          "windows": [
+            41,
+            52,
+            55,
+            54
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey.rs:368": {
+          "median": 2.0,
+          "windows": [
+            4,
+            2,
+            2,
+            1
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey.rs:412": {
+          "median": 3.0,
+          "windows": [
+            4,
+            2,
+            4,
+            1
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey.rs:447": {
+          "median": 1.0,
+          "windows": [
+            3,
+            2,
+            0,
+            0
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey/completion.rs:1024": {
+          "median": 2.5,
+          "windows": [
+            3,
+            3,
+            1,
+            2
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey/completion.rs:1087": {
+          "median": 3.0,
+          "windows": [
+            4,
+            2,
+            4,
+            2
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey/completion.rs:1151": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            3,
+            4
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey/completion.rs:886": {
+          "median": 2.0,
+          "windows": [
+            0,
+            3,
+            3,
+            1
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey/completion.rs:932": {
+          "median": 2.5,
+          "windows": [
+            0,
+            3,
+            3,
+            2
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey/response.rs:271": {
+          "median": 2.0,
+          "windows": [
+            3,
+            2,
+            2,
+            1
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey/response.rs:330": {
+          "median": 2.0,
+          "windows": [
+            4,
+            2,
+            2,
+            2
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey/response.rs:366": {
+          "median": 2.0,
+          "windows": [
+            1,
+            4,
+            0,
+            3
+          ]
+        },
+        "shrink_native_union_s": {
+          "median": 0.5512283115000001,
+          "windows": [
+            0.544055457,
+            0.558401166,
+            0.622587916,
+            0.357646381
+          ]
+        }
+      },
+      "ordinary": {
+        "elapsed_s": {
+          "median": 7.0672202085,
+          "windows": [
+            8.316246542,
+            5.818193875,
+            12.696852958,
+            5.514141959
+          ]
+        },
+        "expired_over_2ms": {
+          "median": 0.0,
+          "windows": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "extent_counts/apply-grow": {
+          "median": 24.0,
+          "windows": [
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "extent_counts/reserve-shrink": {
+          "median": 36.0,
+          "windows": [
+            36,
+            36,
+            36,
+            36
+          ]
+        },
+        "extent_relations/following_install_does_not_grow": {
+          "median": 36.0,
+          "windows": [
+            36,
+            36,
+            36,
+            36
+          ]
+        },
+        "extent_sources/apply/durable/messages.rs:1008/grow": {
+          "median": 16.0,
+          "windows": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "extent_sources/apply/durable/messages.rs:833/grow": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "extent_sources/apply/durable/messages/rekey/response.rs:330/grow": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "extent_sources/reserve/durable/messages.rs:1008/shrink": {
+          "median": 24.0,
+          "windows": [
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "extent_sources/reserve/durable/messages/acknowledgement.rs:194/shrink": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "extent_sources/reserve/durable/messages/rekey/completion.rs:1024/shrink": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "extent_sources/reserve/durable/messages/rekey/response.rs:271/shrink": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "intervening_installs/1": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "intervening_installs/2": {
+          "median": 12.0,
+          "windows": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "joint": {
+          "median": 0.0,
+          "windows": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "last_lane_combined_install_s": {
+          "median": 2.86684149,
+          "windows": [
+            3.913805745,
+            1.946137593,
+            3.787545387,
+            1.8186663
+          ]
+        },
+        "last_lane_install_order_s": {
+          "median": 1.9573626725,
+          "windows": [
+            3.15881349,
+            1.30185305,
+            2.612872295,
+            1.229107754
+          ]
+        },
+        "last_lane_install_terminal_s": {
+          "median": 0.699638399,
+          "windows": [
+            0.754992255,
+            0.644284543,
+            1.174673092,
+            0.589558546
+          ]
+        },
+        "last_lane_pair_wait_s/expired": {
+          "median": 0.0,
+          "windows": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "last_lane_pair_wait_s/shared": {
+          "median": 0.0,
+          "windows": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "max_expiry_ns": {
+          "median": 0.0,
+          "windows": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "native": {
+          "median": 1283.5,
+          "windows": [
+            1281,
+            1288,
+            1284,
+            1283
+          ]
+        },
+        "native_union_s": {
+          "median": 6.3422480409999995,
+          "windows": [
+            7.487922423,
+            5.196573659,
+            11.661630704,
+            4.773664383
+          ]
+        },
+        "next_resize/another-shrink": {
+          "median": 12.0,
+          "windows": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "next_resize/grow": {
+          "median": 16.0,
+          "windows": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "next_resize/no-later-resize": {
+          "median": 8.0,
+          "windows": [
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        "shrink_native_union_s": {
+          "median": 0.3591676045,
+          "windows": [
+            0.360044705,
+            0.358290504,
+            0.841197875,
+            0.287817458
+          ]
+        }
+      },
+      "paired": {
+        "elapsed_s": {
+          "median": 1.1236622105975398,
+          "ratios": [
+            1.1171579774696871,
+            1.6296143749592735,
+            0.6343109477317774,
+            1.1301664437253927
+          ],
+          "wins": 1
+        },
+        "last_lane_combined_install_s": {
+          "median": 1.0138797955948662,
+          "ratios": [
+            0.8538033739331639,
+            1.7761472983375026,
+            0.7118246044664494,
+            1.1739562172565687
+          ],
+          "wins": 2
+        },
+        "last_lane_install_order_s": {
+          "median": 0.8837906574931632,
+          "ratios": [
+            0.618369501454801,
+            1.4713945932684185,
+            0.6095815834734473,
+            1.1492118135315255
+          ],
+          "wins": 2
+        },
+        "last_lane_install_terminal_s": {
+          "median": 1.5321893870661203,
+          "ratios": [
+            1.838835587790235,
+            2.3919361495531017,
+            0.9392478413900709,
+            1.2255431863420057
+          ],
+          "wins": 1
+        },
+        "native": {
+          "median": 0.8906276516308591,
+          "ratios": [
+            0.8938329430132709,
+            0.8874223602484472,
+            0.8808411214953271,
+            0.9017926734216679
+          ],
+          "wins": 4
+        },
+        "native_union_s": {
+          "median": 1.1264658036192183,
+          "ratios": [
+            1.1309638685609018,
+            1.619782541795007,
+            0.6123555487441887,
+            1.1219677386775349
+          ],
+          "wins": 1
+        }
+      }
+    },
+    "witness": {
+      "enabled": {
+        "elapsed_s": {
+          "median": 12.177624562,
+          "windows": [
+            12.872499916,
+            9.92270225,
+            11.482749208,
+            13.845881333
+          ]
+        },
+        "expired_over_2ms": {
+          "median": 6.0,
+          "windows": [
+            9,
+            7,
+            2,
+            5
+          ]
+        },
+        "extent_counts/apply-grow": {
+          "median": 24.0,
+          "windows": [
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "extent_counts/reserve-shrink": {
+          "median": 36.0,
+          "windows": [
+            36,
+            36,
+            36,
+            36
+          ]
+        },
+        "extent_relations/following_install_does_not_grow": {
+          "median": 36.0,
+          "windows": [
+            36,
+            36,
+            36,
+            36
+          ]
+        },
+        "extent_sources/apply/durable/messages.rs:1008/grow": {
+          "median": 16.0,
+          "windows": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "extent_sources/apply/durable/messages.rs:833/grow": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "extent_sources/apply/durable/messages/rekey/response.rs:330/grow": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "extent_sources/reserve/durable/messages.rs:1008/shrink": {
+          "median": 24.0,
+          "windows": [
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "extent_sources/reserve/durable/messages/acknowledgement.rs:194/shrink": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "extent_sources/reserve/durable/messages/rekey/completion.rs:1024/shrink": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "extent_sources/reserve/durable/messages/rekey/response.rs:271/shrink": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "intervening_installs/1": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "intervening_installs/2": {
+          "median": 12.0,
+          "windows": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "joint": {
+          "median": 92.0,
+          "windows": [
+            89,
+            91,
+            94,
+            93
+          ]
+        },
+        "last_lane_combined_install_s": {
+          "median": 1.8516751,
+          "windows": [
+            1.952675076,
+            1.486343098,
+            1.750675124,
+            2.264676507
+          ]
+        },
+        "last_lane_install_order_s": {
+          "median": 0.5984764570000001,
+          "windows": [
+            0.63809571,
+            0.54349051,
+            0.558857204,
+            0.894382505
+          ]
+        },
+        "last_lane_install_terminal_s": {
+          "median": 1.2531986430000002,
+          "windows": [
+            1.314579366,
+            0.942852588,
+            1.19181792,
+            1.370294002
+          ]
+        },
+        "last_lane_pair_wait_s/expired": {
+          "median": 0.003765521,
+          "windows": [
+            0.005028458,
+            0.002502584,
+            0.0,
+            0.0060235
+          ]
+        },
+        "last_lane_pair_wait_s/shared": {
+          "median": 0.011045418,
+          "windows": [
+            0.008808878,
+            0.008432501,
+            0.019001921,
+            0.013281958
+          ]
+        },
+        "max_expiry_ns": {
+          "median": 2768146.0,
+          "windows": [
+            2523500,
+            2512834,
+            3015791,
+            3012792
+          ]
+        },
+        "median_expired_join_ms": {
+          "median": 2.754021,
+          "windows": [
+            2.503542,
+            2.503167,
+            3.008979,
+            3.0045
+          ]
+        },
+        "median_successful_join_ms": {
+          "median": 0.5383335,
+          "windows": [
+            0.541125,
+            0.406458,
+            0.535542,
+            0.560959
+          ]
+        },
+        "native": {
+          "median": 1592.5,
+          "windows": [
+            1598,
+            1602,
+            1585,
+            1587
+          ]
+        },
+        "native_union_s": {
+          "median": 10.281496721,
+          "windows": [
+            10.963978601,
+            8.15495368,
+            9.599014841,
+            11.4908365
+          ]
+        },
+        "next_resize/another-shrink": {
+          "median": 12.0,
+          "windows": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "next_resize/grow": {
+          "median": 16.0,
+          "windows": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "next_resize/no-later-resize": {
+          "median": 8.0,
+          "windows": [
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        "pair_counts/admitted": {
+          "median": 426.0,
+          "windows": [
+            426,
+            426,
+            428,
+            426
+          ]
+        },
+        "pair_counts/expired": {
+          "median": 6.0,
+          "windows": [
+            9,
+            7,
+            2,
+            5
+          ]
+        },
+        "pair_counts/joined": {
+          "median": 92.0,
+          "windows": [
+            89,
+            91,
+            94,
+            93
+          ]
+        },
+        "pair_counts/joint-snapshot": {
+          "median": 92.0,
+          "windows": [
+            89,
+            91,
+            94,
+            93
+          ]
+        },
+        "pair_counts/matched": {
+          "median": 98.0,
+          "windows": [
+            98,
+            98,
+            96,
+            98
+          ]
+        },
+        "pair_counts/pushed": {
+          "median": 189.5,
+          "windows": [
+            187,
+            189,
+            190,
+            191
+          ]
+        },
+        "pair_counts/separate": {
+          "median": 12.0,
+          "windows": [
+            18,
+            14,
+            4,
+            10
+          ]
+        },
+        "pair_counts/solo": {
+          "median": 328.0,
+          "windows": [
+            328,
+            328,
+            332,
+            328
+          ]
+        },
+        "shared_member_origins/durable/messages.rs:1008": {
+          "median": 34.5,
+          "windows": [
+            39,
+            34,
+            35,
+            28
+          ]
+        },
+        "shared_member_origins/durable/messages.rs:833": {
+          "median": 32.5,
+          "windows": [
+            28,
+            35,
+            30,
+            41
+          ]
+        },
+        "shared_member_origins/durable/messages.rs:842": {
+          "median": 37.5,
+          "windows": [
+            41,
+            34,
+            46,
+            33
+          ]
+        },
+        "shared_member_origins/durable/messages/acknowledgement.rs:135": {
+          "median": 30.0,
+          "windows": [
+            25,
+            34,
+            30,
+            30
+          ]
+        },
+        "shared_member_origins/durable/messages/acknowledgement.rs:194": {
+          "median": 31.0,
+          "windows": [
+            30,
+            31,
+            31,
+            37
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey.rs:368": {
+          "median": 1.5,
+          "windows": [
+            0,
+            1,
+            3,
+            2
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey.rs:412": {
+          "median": 2.0,
+          "windows": [
+            0,
+            2,
+            2,
+            2
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey.rs:447": {
+          "median": 1.5,
+          "windows": [
+            0,
+            2,
+            2,
+            1
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey/completion.rs:1024": {
+          "median": 1.0,
+          "windows": [
+            1,
+            1,
+            1,
+            2
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey/completion.rs:1087": {
+          "median": 2.5,
+          "windows": [
+            3,
+            2,
+            1,
+            3
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey/completion.rs:1151": {
+          "median": 2.5,
+          "windows": [
+            3,
+            2,
+            2,
+            3
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey/completion.rs:886": {
+          "median": 1.5,
+          "windows": [
+            3,
+            0,
+            1,
+            2
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey/completion.rs:932": {
+          "median": 1.5,
+          "windows": [
+            0,
+            2,
+            2,
+            1
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey/response.rs:271": {
+          "median": 1.0,
+          "windows": [
+            1,
+            1,
+            0,
+            1
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey/response.rs:330": {
+          "median": 0.0,
+          "windows": [
+            2,
+            0,
+            0,
+            0
+          ]
+        },
+        "shared_member_origins/durable/messages/rekey/response.rs:366": {
+          "median": 1.5,
+          "windows": [
+            2,
+            1,
+            2,
+            0
+          ]
+        },
+        "shrink_native_union_s": {
+          "median": 0.564239854,
+          "windows": [
+            0.594042544,
+            0.414629334,
+            0.534437164,
+            0.706395125
+          ]
+        }
+      },
+      "ordinary": {
+        "elapsed_s": {
+          "median": 11.076244020499999,
+          "windows": [
+            13.132725625,
+            12.20260075,
+            9.846997375,
+            9.949887291
+          ]
+        },
+        "expired_over_2ms": {
+          "median": 0.0,
+          "windows": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "extent_counts/apply-grow": {
+          "median": 24.0,
+          "windows": [
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "extent_counts/reserve-shrink": {
+          "median": 36.0,
+          "windows": [
+            36,
+            36,
+            36,
+            36
+          ]
+        },
+        "extent_relations/following_install_does_not_grow": {
+          "median": 36.0,
+          "windows": [
+            36,
+            36,
+            36,
+            36
+          ]
+        },
+        "extent_sources/apply/durable/messages.rs:1008/grow": {
+          "median": 16.0,
+          "windows": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "extent_sources/apply/durable/messages.rs:833/grow": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "extent_sources/apply/durable/messages/rekey/response.rs:330/grow": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "extent_sources/reserve/durable/messages.rs:1008/shrink": {
+          "median": 24.0,
+          "windows": [
+            24,
+            24,
+            24,
+            24
+          ]
+        },
+        "extent_sources/reserve/durable/messages/acknowledgement.rs:194/shrink": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "extent_sources/reserve/durable/messages/rekey/completion.rs:1024/shrink": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "extent_sources/reserve/durable/messages/rekey/response.rs:271/shrink": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "intervening_installs/1": {
+          "median": 4.0,
+          "windows": [
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "intervening_installs/2": {
+          "median": 12.0,
+          "windows": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "joint": {
+          "median": 0.0,
+          "windows": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "last_lane_combined_install_s": {
+          "median": 1.6665871785,
+          "windows": [
+            2.000921706,
+            1.842670887,
+            1.480380454,
+            1.49050347
+          ]
+        },
+        "last_lane_install_order_s": {
+          "median": 0.697170886,
+          "windows": [
+            0.863423421,
+            0.72466468,
+            0.64591967,
+            0.669677092
+          ]
+        },
+        "last_lane_install_terminal_s": {
+          "median": 0.9762334955,
+          "windows": [
+            1.137498285,
+            1.118006207,
+            0.834460784,
+            0.820826378
+          ]
+        },
+        "last_lane_pair_wait_s/expired": {
+          "median": 0.0,
+          "windows": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "last_lane_pair_wait_s/shared": {
+          "median": 0.0,
+          "windows": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "max_expiry_ns": {
+          "median": 0.0,
+          "windows": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "native": {
+          "median": 1681.0,
+          "windows": [
+            1685,
+            1663,
+            1677,
+            1689
+          ]
+        },
+        "native_union_s": {
+          "median": 9.409667087999999,
+          "windows": [
+            11.411098157,
+            10.529787837,
+            8.205038401,
+            8.289546339
+          ]
+        },
+        "next_resize/another-shrink": {
+          "median": 12.0,
+          "windows": [
+            12,
+            12,
+            12,
+            12
+          ]
+        },
+        "next_resize/grow": {
+          "median": 16.0,
+          "windows": [
+            16,
+            16,
+            16,
+            16
+          ]
+        },
+        "next_resize/no-later-resize": {
+          "median": 8.0,
+          "windows": [
+            8,
+            8,
+            8,
+            8
+          ]
+        },
+        "shrink_native_union_s": {
+          "median": 0.4508092695,
+          "windows": [
+            0.560208245,
+            0.455982207,
+            0.431568206,
+            0.445636332
+          ]
+        }
+      },
+      "paired": {
+        "elapsed_s": {
+          "median": 1.0731508784983552,
+          "ratios": [
+            0.9801849428343631,
+            0.8131629029983629,
+            1.1661168141623475,
+            1.3915616255798249
+          ],
+          "wins": 2
+        },
+        "last_lane_combined_install_s": {
+          "median": 1.079236197563264,
+          "ratios": [
+            0.9758877971810056,
+            0.8066242911233449,
+            1.1825845979455225,
+            1.5194037132969573
+          ],
+          "wins": 2
+        },
+        "last_lane_install_order_s": {
+          "median": 0.8076002901510348,
+          "ratios": [
+            0.7390298832303739,
+            0.7499889604113175,
+            0.8652116198907522,
+            1.3355429290987304
+          ],
+          "wins": 3
+        },
+        "last_lane_install_terminal_s": {
+          "median": 1.2919625388722937,
+          "ratios": [
+            1.155675910315768,
+            0.8433339476083964,
+            1.4282491674288196,
+            1.6694078537519905
+          ],
+          "wins": 1
+        },
+        "native": {
+          "median": 0.946754041854449,
+          "ratios": [
+            0.9483679525222551,
+            0.963319302465424,
+            0.9451401311866429,
+            0.9396092362344582
+          ],
+          "wins": 4
+        },
+        "native_union_s": {
+          "median": 1.0653549349008524,
+          "ratios": [
+            0.9608171317213919,
+            0.7744651465193619,
+            1.1698927380803128,
+            1.3861839997128462
+          ],
+          "wins": 2
+        }
+      }
+    }
+  },
+  "public": {
+    "local-C1": {
+      "blocks": [
+        0.852797474113686,
+        0.9330323157883618,
+        0.94156615618685,
+        0.656438127303984,
+        1.0437743554632872,
+        0.9945627039127625,
+        1.644076782874838,
+        1.2757450120853446
+      ],
+      "candidate": 78.516896,
+      "control": 82.2579165,
+      "passed": false,
+      "ratio": 0.9545208454191763,
+      "target_blocks": 1,
+      "wins": 5
+    },
+    "local-C4": {
+      "blocks": [
+        0.9017261656050755,
+        1.0500361291626266,
+        1.2419334215264561,
+        1.1384262768714686,
+        1.1913854793977197,
+        1.1246839748646629,
+        1.4561203059587775,
+        1.1991460488899204
+      ],
+      "candidate": 11.714672568929046,
+      "control": 10.165619540012655,
+      "passed": false,
+      "ratio": 1.1523815663983097,
+      "target_blocks": 0,
+      "wins": 7
+    },
+    "witness-C1": {
+      "blocks": [
+        0.9470978894854538,
+        0.7326397589037039,
+        0.9730789462172933,
+        0.9031850187771994,
+        0.9124522997085978,
+        0.7484786011802664,
+        0.7204172226337712,
+        1.0076801467407979
+      ],
+      "candidate": 125.131458,
+      "control": 142.552583,
+      "passed": false,
+      "ratio": 0.8777915865614304,
+      "target_blocks": 0,
+      "wins": 7
+    },
+    "witness-C4": {
+      "blocks": [
+        1.055510564863364,
+        1.2725557346144991,
+        1.1750194410567063,
+        1.2735533591091257,
+        1.344154037571229,
+        1.3632924957683257,
+        1.1878447693157956,
+        1.3733025591754726
+      ],
+      "candidate": 7.4093567078931875,
+      "control": 5.940542977123524,
+      "passed": false,
+      "ratio": 1.2472524374330642,
+      "target_blocks": 0,
+      "wins": 8
+    }
+  },
+  "public_gates": 0,
+  "public_source": {
+    "revision": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  },
+  "receivers": {
+    "direct": 3840,
+    "paired": 1536,
+    "prior": 1536,
+    "published": 3840,
+    "repeat_public": 3072,
+    "single_lane": 96
+  },
+  "reference_witness_tests": 13,
+  "repeat_throughput": {
+    "local-C4": {
+      "blocks": [
+        1.2258741314276425,
+        1.2208824459754404,
+        1.0013290114348814,
+        1.1923575834790214,
+        1.221617461059305,
+        1.2331602969731212,
+        1.2614283978516159,
+        1.1647430507014418
+      ],
+      "candidate": 18.237565160534093,
+      "control": 15.38783843395737,
+      "passed": false,
+      "qualifying": 0,
+      "ratio": 1.185193439533914
+    },
+    "witness-C4": {
+      "blocks": [
+        1.149575326045811,
+        1.1356532955194532,
+        1.1745408981065806,
+        1.186753158294152,
+        1.2206599557555877,
+        1.082014085245533,
+        1.1648856749905598,
+        1.210072373297099
+      ],
+      "candidate": 12.842053023889902,
+      "control": 11.041182986931725,
+      "passed": false,
+      "qualifying": 0,
+      "ratio": 1.1631048085236586
+    }
+  },
+  "selected_code": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7",
+  "throughput_space_gib": {
+    "direct": {
+      "after": 273.5195007324219,
+      "before": 254.63459014892578
+    },
+    "performance": {
+      "after": 244.77924728393555,
+      "before": 84.62445831298828
+    },
+    "public-throughput-repeat": {
+      "after": 323.06217193603516,
+      "before": 323.56271743774414
+    }
+  }
+}
