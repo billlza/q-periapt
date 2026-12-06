@@ -1,0 +1,1485 @@
+{
+  "android": "SM-S948U1",
+  "baseline": {
+    "revision": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7",
+    "tree": "ac29cc2fcf13d0e963079a5904aab5a64109c03e"
+  },
+  "capacity": {
+    "final_bytes": 17731584,
+    "peak_bytes": 19402752,
+    "pinned_pages": 4323,
+    "released_pages": 73,
+    "revisions": 303,
+    "sealed_bytes": 67273272
+  },
+  "clocks": {
+    "linux-current": {
+      "witness-cli-rekey": 2.297760928,
+      "witness-native-delivery": 0.774329942,
+      "witness-native-rekey": 1.436068997
+    },
+    "linux-public": {
+      "witness-cli-rekey": 1.906837639,
+      "witness-native-delivery": 0.969163343,
+      "witness-native-rekey": 1.343298429
+    },
+    "mac-current": {
+      "witness-cli-rekey": 6.116583459,
+      "witness-native-delivery": 3.364333084,
+      "witness-native-rekey": 6.035190875
+    },
+    "mac-public": {
+      "witness-cli-rekey": 5.99753525,
+      "witness-native-delivery": 3.507831334,
+      "witness-native-rekey": 5.904038166
+    }
+  },
+  "development_performance_rule": false,
+  "diagnostic": {
+    "local": {
+      "enabled": {
+        "actual_native": {
+          "median": 1225.5,
+          "windows": [
+            1230,
+            1228,
+            1223,
+            1223
+          ]
+        },
+        "concurrent_native_when_active": {
+          "median": 1.137433608080431,
+          "windows": [
+            1.1379798545139725,
+            1.12833976131497,
+            1.138666196672862,
+            1.1368873616468897
+          ]
+        },
+        "covered_state_at_terminal/already-completed": {
+          "median": 2.5,
+          "windows": [
+            2,
+            3,
+            2,
+            6
+          ]
+        },
+        "covered_state_at_terminal/native-in-flight": {
+          "median": 51.0,
+          "windows": [
+            56,
+            47,
+            55,
+            41
+          ]
+        },
+        "covered_state_at_terminal/registered-before-native": {
+          "median": 3.5,
+          "windows": [
+            3,
+            3,
+            4,
+            9
+          ]
+        },
+        "cross_file": {
+          "median": 58.5,
+          "windows": [
+            61,
+            53,
+            61,
+            56
+          ]
+        },
+        "cross_file_native_journal": {
+          "median": 54.5,
+          "windows": [
+            60,
+            51,
+            57,
+            52
+          ]
+        },
+        "elapsed_s": {
+          "median": 5.5689797495,
+          "windows": [
+            5.832557333,
+            5.428680458,
+            5.709279041,
+            5.391268708
+          ]
+        },
+        "eligible_final": {
+          "median": 488.0,
+          "windows": [
+            488,
+            488,
+            488,
+            488
+          ]
+        },
+        "kernel_bracket_by_driver_s/apply": {
+          "median": 1.8392969005,
+          "windows": [
+            1.855908377,
+            1.809366242,
+            1.880986671,
+            1.822685424
+          ]
+        },
+        "kernel_bracket_by_driver_s/apply+other": {
+          "median": 0.0460747715,
+          "windows": [
+            0.058923876,
+            0.049265125,
+            0.030755126,
+            0.042884418
+          ]
+        },
+        "kernel_bracket_by_driver_s/apply+reserve": {
+          "median": 0.2748953335,
+          "windows": [
+            0.265733962,
+            0.284056705,
+            0.299087664,
+            0.221131374
+          ]
+        },
+        "kernel_bracket_by_driver_s/other": {
+          "median": 0.7541548360000001,
+          "windows": [
+            0.801229122,
+            0.718786549,
+            0.789523123,
+            0.689885497
+          ]
+        },
+        "kernel_bracket_by_driver_s/other+reserve": {
+          "median": 0.0206281255,
+          "windows": [
+            0,
+            0.020819583,
+            0.020436668,
+            0.042167418
+          ]
+        },
+        "kernel_bracket_by_driver_s/reserve": {
+          "median": 1.810520355,
+          "windows": [
+            1.965836326,
+            1.779620461,
+            1.841420249,
+            1.724205071
+          ]
+        },
+        "kernel_bracket_union_by_class_s/mixed-concurrent": {
+          "median": 0.2439658525,
+          "windows": [
+            0.217279336,
+            0.251861538,
+            0.289617958,
+            0.236070167
+          ]
+        },
+        "kernel_bracket_union_by_class_s/multiple-reservations": {
+          "median": 0.115465979,
+          "windows": [
+            0.13869829,
+            0.085609288,
+            0.137619085,
+            0.093312873
+          ]
+        },
+        "kernel_bracket_union_by_class_s/no-final-reservation-ticket": {
+          "median": 2.8289956634999998,
+          "windows": [
+            2.894713463,
+            2.775857201,
+            2.882134126,
+            2.760099798
+          ]
+        },
+        "kernel_bracket_union_by_class_s/single-own": {
+          "median": 1.4557653794999998,
+          "windows": [
+            1.618817828,
+            1.449741553,
+            1.461789206,
+            1.37470682
+          ]
+        },
+        "kernel_bracket_union_by_class_s/single-peer": {
+          "median": 0.084909335,
+          "windows": [
+            0.078122746,
+            0.098845085,
+            0.091049126,
+            0.078769544
+          ]
+        },
+        "mean_native_ms": {
+          "median": 4.404071664223116,
+          "windows": [
+            4.576188385365854,
+            4.282340662052118,
+            4.525802666394113,
+            4.2218428029435815
+          ]
+        },
+        "median_reservation_terminal_ms": {
+          "median": 4.09457325,
+          "windows": [
+            4.1439795,
+            4.045167,
+            4.2102710000000005,
+            4.0422295
+          ]
+        },
+        "native_by_class/multiple-reservations": {
+          "median": 32.0,
+          "windows": [
+            34,
+            25,
+            36,
+            30
+          ]
+        },
+        "native_by_class/no-final-reservation-ticket": {
+          "median": 770.0,
+          "windows": [
+            778,
+            767,
+            772,
+            768
+          ]
+        },
+        "native_by_class/single-own": {
+          "median": 398.5,
+          "windows": [
+            394,
+            410,
+            391,
+            403
+          ]
+        },
+        "native_by_class/single-peer": {
+          "median": 24.0,
+          "windows": [
+            24,
+            26,
+            24,
+            22
+          ]
+        },
+        "native_drivers/apply": {
+          "median": 546.0,
+          "windows": [
+            546,
+            545,
+            546,
+            546
+          ]
+        },
+        "native_drivers/other": {
+          "median": 178.5,
+          "windows": [
+            187,
+            177,
+            180,
+            175
+          ]
+        },
+        "native_drivers/reserve": {
+          "median": 499.5,
+          "windows": [
+            497,
+            506,
+            497,
+            502
+          ]
+        },
+        "native_fraction": {
+          "median": 0.8497296152874105,
+          "windows": [
+            0.848038199987292,
+            0.8585100983668913,
+            0.851421030587529,
+            0.842403376455856
+          ]
+        },
+        "native_full_union_s": {
+          "median": 4.7607886194999995,
+          "windows": [
+            4.946231422,
+            4.660576994,
+            4.861000245,
+            4.541622963
+          ]
+        },
+        "reservation_outcomes/own-only": {
+          "median": 398.5,
+          "windows": [
+            394,
+            410,
+            391,
+            403
+          ]
+        },
+        "reservation_outcomes/own-shared": {
+          "median": 31.0,
+          "windows": [
+            33,
+            25,
+            36,
+            29
+          ]
+        },
+        "reservation_outcomes/peer-apply": {
+          "median": 21.5,
+          "windows": [
+            24,
+            24,
+            19,
+            19
+          ]
+        },
+        "reservation_outcomes/peer-other": {
+          "median": 3.0,
+          "windows": [
+            1,
+            2,
+            4,
+            4
+          ]
+        },
+        "reservation_outcomes/peer-reserve": {
+          "median": 34.5,
+          "windows": [
+            36,
+            27,
+            38,
+            33
+          ]
+        },
+        "reservations_in_multi_groups": {
+          "median": 66.5,
+          "windows": [
+            70,
+            52,
+            73,
+            63
+          ]
+        },
+        "shared_by_multiple_reservations": {
+          "median": 32.0,
+          "windows": [
+            34,
+            25,
+            36,
+            30
+          ]
+        },
+        "terminal_without_ticket": {
+          "median": 36.0,
+          "windows": [
+            36,
+            36,
+            36,
+            36
+          ]
+        },
+        "wall_without_native_s": {
+          "median": 0.8489622705000004,
+          "windows": [
+            0.8863259109999992,
+            0.7681034639999993,
+            0.8482787960000007,
+            0.8496457450000001
+          ]
+        },
+        "without_ticket_reason/resize-after-last-order": {
+          "median": 36.0,
+          "windows": [
+            36,
+            36,
+            36,
+            36
+          ]
+        }
+      },
+      "ordinary": {
+        "actual_native": {
+          "median": 1279.0,
+          "windows": [
+            1280,
+            1278,
+            1282,
+            1273
+          ]
+        },
+        "concurrent_native_when_active": {
+          "median": 1.189648136663432,
+          "windows": [
+            1.2147075018877536,
+            1.193789603132623,
+            1.185506670194241,
+            1.170462336766277
+          ]
+        },
+        "cross_file": {
+          "median": 0.0,
+          "windows": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "cross_file_native_journal": {
+          "median": 0.0,
+          "windows": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "elapsed_s": {
+          "median": 5.7579310415,
+          "windows": [
+            6.011049041,
+            5.461680208,
+            6.103455125,
+            5.504813042
+          ]
+        },
+        "eligible_final": {
+          "median": 0.0,
+          "windows": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "kernel_bracket_by_driver_s/apply": {
+          "median": 1.721817831,
+          "windows": [
+            1.746334124,
+            1.663617296,
+            1.950472059,
+            1.697301538
+          ]
+        },
+        "kernel_bracket_by_driver_s/apply+other": {
+          "median": 0.0408884375,
+          "windows": [
+            0.037078959,
+            0.050013041,
+            0.044697916,
+            0.027470417
+          ]
+        },
+        "kernel_bracket_by_driver_s/apply+reserve": {
+          "median": 0.4084802915,
+          "windows": [
+            0.441502542,
+            0.380208168,
+            0.373447411,
+            0.436752415
+          ]
+        },
+        "kernel_bracket_by_driver_s/other": {
+          "median": 0.772180146,
+          "windows": [
+            0.802792742,
+            0.744072166,
+            0.800288126,
+            0.739970207
+          ]
+        },
+        "kernel_bracket_by_driver_s/other+reserve": {
+          "median": 0.010443583499999999,
+          "windows": [
+            0.028893083,
+            0.016321251,
+            0.004565916,
+            0
+          ]
+        },
+        "kernel_bracket_by_driver_s/reserve": {
+          "median": 1.874326608,
+          "windows": [
+            1.94376842,
+            1.78890337,
+            2.042521975,
+            1.804884796
+          ]
+        },
+        "kernel_bracket_union_by_class_s/no-final-reservation-ticket": {
+          "median": 4.8533746215,
+          "windows": [
+            5.00036987,
+            4.643135292,
+            5.215993403,
+            4.706379373
+          ]
+        },
+        "mean_native_ms": {
+          "median": 4.53929518209238,
+          "windows": [
+            4.7426862859375,
+            4.33590407824726,
+            4.822081677847114,
+            4.326024512961508
+          ]
+        },
+        "median_reservation_terminal_ms": {
+          "median": 4.24871875,
+          "windows": [
+            4.3626249999999995,
+            4.134812500000001,
+            4.5140625,
+            4.1006665
+          ]
+        },
+        "native_by_class/no-final-reservation-ticket": {
+          "median": 1279.0,
+          "windows": [
+            1280,
+            1278,
+            1282,
+            1273
+          ]
+        },
+        "native_drivers/apply": {
+          "median": 545.0,
+          "windows": [
+            545,
+            545,
+            548,
+            544
+          ]
+        },
+        "native_drivers/other": {
+          "median": 177.5,
+          "windows": [
+            178,
+            179,
+            177,
+            173
+          ]
+        },
+        "native_drivers/reserve": {
+          "median": 556.5,
+          "windows": [
+            557,
+            554,
+            557,
+            556
+          ]
+        },
+        "native_fraction": {
+          "median": 0.8521207664955632,
+          "windows": [
+            0.8314045237216358,
+            0.8498777504770378,
+            0.8543637825140887,
+            0.854707199881685
+          ]
+        },
+        "native_full_union_s": {
+          "median": 4.851308353,
+          "windows": [
+            4.997613365,
+            4.641760489,
+            5.214571007,
+            4.705003341
+          ]
+        },
+        "reservations_in_multi_groups": {
+          "median": 0.0,
+          "windows": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "shared_by_multiple_reservations": {
+          "median": 0.0,
+          "windows": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "terminal_without_ticket": {
+          "median": 524.0,
+          "windows": [
+            524,
+            524,
+            524,
+            524
+          ]
+        },
+        "wall_without_native_s": {
+          "median": 0.8544019184999998,
+          "windows": [
+            1.0134356759999994,
+            0.8199197189999996,
+            0.888884118,
+            0.799809701
+          ]
+        },
+        "without_ticket_reason/no-enrollment": {
+          "median": 524.0,
+          "windows": [
+            524,
+            524,
+            524,
+            524
+          ]
+        }
+      },
+      "paired": {
+        "actual_native": {
+          "median_ratio": 0.9607995358025785,
+          "ratios": [
+            0.9609375,
+            0.9608763693270735,
+            0.9539781591263651,
+            0.9607227022780833
+          ],
+          "wins": 4
+        },
+        "elapsed_s": {
+          "median_ratio": 0.9748398446666422,
+          "ratios": [
+            0.9703060635868134,
+            0.993957949066358,
+            0.9354175502355316,
+            0.9793736257464709
+          ],
+          "wins": 4
+        },
+        "native_full_union_s": {
+          "median_ratio": 0.9774969436424835,
+          "ratios": [
+            0.9897187038597572,
+            1.004053743196055,
+            0.9321956184841725,
+            0.9652751834252098
+          ],
+          "wins": 3
+        }
+      }
+    },
+    "witness": {
+      "enabled": {
+        "actual_native": {
+          "median": 1672.0,
+          "windows": [
+            1697,
+            1672,
+            1663,
+            1672
+          ]
+        },
+        "concurrent_native_when_active": {
+          "median": 1.0703835266738215,
+          "windows": [
+            1.0647221965973537,
+            1.072700958872266,
+            1.0801361808792485,
+            1.0680660944753773
+          ]
+        },
+        "covered_state_at_terminal/already-completed": {
+          "median": 2.0,
+          "windows": [
+            1,
+            2,
+            3,
+            2
+          ]
+        },
+        "covered_state_at_terminal/native-in-flight": {
+          "median": 40.5,
+          "windows": [
+            45,
+            39,
+            42,
+            31
+          ]
+        },
+        "covered_state_at_terminal/registered-before-native": {
+          "median": 2.0,
+          "windows": [
+            1,
+            2,
+            3,
+            2
+          ]
+        },
+        "cross_file": {
+          "median": 45.0,
+          "windows": [
+            47,
+            43,
+            48,
+            35
+          ]
+        },
+        "cross_file_native_journal": {
+          "median": 32.5,
+          "windows": [
+            30,
+            35,
+            36,
+            27
+          ]
+        },
+        "elapsed_s": {
+          "median": 7.406578979,
+          "windows": [
+            7.4451735,
+            7.367984458,
+            8.26804075,
+            7.3154085
+          ]
+        },
+        "eligible_final": {
+          "median": 488.0,
+          "windows": [
+            488,
+            488,
+            488,
+            488
+          ]
+        },
+        "kernel_bracket_by_driver_s/apply": {
+          "median": 1.8276013660000001,
+          "windows": [
+            1.843100692,
+            1.810057459,
+            2.407445887,
+            1.81210204
+          ]
+        },
+        "kernel_bracket_by_driver_s/apply+other": {
+          "median": 0.09334087299999999,
+          "windows": [
+            0.06406771,
+            0.090567499,
+            0.112424543,
+            0.096114247
+          ]
+        },
+        "kernel_bracket_by_driver_s/apply+reserve": {
+          "median": 0.0221954585,
+          "windows": [
+            0.047535043,
+            0.022031084,
+            0.014113667,
+            0.022359833
+          ]
+        },
+        "kernel_bracket_by_driver_s/other": {
+          "median": 1.8621888709999999,
+          "windows": [
+            1.908218617,
+            1.816159125,
+            1.95222106,
+            1.761863737
+          ]
+        },
+        "kernel_bracket_by_driver_s/other+reserve": {
+          "median": 0.09255287400000001,
+          "windows": [
+            0.09790775,
+            0.092378416,
+            0.090559917,
+            0.092727332
+          ]
+        },
+        "kernel_bracket_by_driver_s/reserve": {
+          "median": 1.865566559,
+          "windows": [
+            1.825542556,
+            1.80900484,
+            2.168284036,
+            1.905590562
+          ]
+        },
+        "kernel_bracket_union_by_class_s/mixed-concurrent": {
+          "median": 0.0932730815,
+          "windows": [
+            0.108746503,
+            0.091603792,
+            0.093476,
+            0.093070163
+          ]
+        },
+        "kernel_bracket_union_by_class_s/multiple-reservations": {
+          "median": 0.10484125,
+          "windows": [
+            0.090304003,
+            0.119378497,
+            0.140424915,
+            0.081603536
+          ]
+        },
+        "kernel_bracket_union_by_class_s/no-final-reservation-ticket": {
+          "median": 3.98607649,
+          "windows": [
+            4.008827146,
+            3.963325834,
+            4.664754613,
+            3.889756608
+          ]
+        },
+        "kernel_bracket_union_by_class_s/single-own": {
+          "median": 1.5312165384999998,
+          "windows": [
+            1.485521589,
+            1.440966925,
+            1.786173582,
+            1.576911488
+          ]
+        },
+        "kernel_bracket_union_by_class_s/single-peer": {
+          "median": 0.054817978,
+          "windows": [
+            0.092973127,
+            0.024923375,
+            0.06022,
+            0.049415956
+          ]
+        },
+        "mean_native_ms": {
+          "median": 3.632317241051793,
+          "windows": [
+            3.6298879169121983,
+            3.6178032069377988,
+            4.380261309079976,
+            3.6347465651913877
+          ]
+        },
+        "median_reservation_terminal_ms": {
+          "median": 3.9985522500000004,
+          "windows": [
+            3.9162920000000003,
+            3.9987295,
+            4.1168130000000005,
+            3.9983750000000002
+          ]
+        },
+        "native_by_class/multiple-reservations": {
+          "median": 27.5,
+          "windows": [
+            26,
+            32,
+            29,
+            22
+          ]
+        },
+        "native_by_class/no-final-reservation-ticket": {
+          "median": 1211.0,
+          "windows": [
+            1235,
+            1216,
+            1205,
+            1206
+          ]
+        },
+        "native_by_class/single-own": {
+          "median": 415.0,
+          "windows": [
+            416,
+            414,
+            411,
+            431
+          ]
+        },
+        "native_by_class/single-peer": {
+          "median": 15.5,
+          "windows": [
+            20,
+            10,
+            18,
+            13
+          ]
+        },
+        "native_drivers/apply": {
+          "median": 548.0,
+          "windows": [
+            548,
+            548,
+            548,
+            548
+          ]
+        },
+        "native_drivers/other": {
+          "median": 605.5,
+          "windows": [
+            636,
+            608,
+            603,
+            600
+          ]
+        },
+        "native_drivers/reserve": {
+          "median": 514.5,
+          "windows": [
+            513,
+            516,
+            512,
+            524
+          ]
+        },
+        "native_fraction": {
+          "median": 0.7774435412512792,
+          "windows": [
+            0.777076770474187,
+            0.765338996457476,
+            0.8156637217831806,
+            0.7778103120283714
+          ]
+        },
+        "native_full_union_s": {
+          "median": 5.7377357735,
+          "windows": [
+            5.785471379,
+            5.639005831,
+            6.74394089,
+            5.690000168
+          ]
+        },
+        "reservation_outcomes/own-only": {
+          "median": 415.0,
+          "windows": [
+            416,
+            414,
+            411,
+            431
+          ]
+        },
+        "reservation_outcomes/own-shared": {
+          "median": 27.0,
+          "windows": [
+            25,
+            31,
+            29,
+            22
+          ]
+        },
+        "reservation_outcomes/peer-apply": {
+          "median": 2.5,
+          "windows": [
+            4,
+            2,
+            3,
+            2
+          ]
+        },
+        "reservation_outcomes/peer-other": {
+          "median": 10.0,
+          "windows": [
+            17,
+            8,
+            12,
+            8
+          ]
+        },
+        "reservation_outcomes/peer-reserve": {
+          "median": 29.5,
+          "windows": [
+            26,
+            33,
+            33,
+            25
+          ]
+        },
+        "reservations_in_multi_groups": {
+          "median": 55.5,
+          "windows": [
+            52,
+            64,
+            59,
+            44
+          ]
+        },
+        "shared_by_multiple_reservations": {
+          "median": 27.5,
+          "windows": [
+            26,
+            32,
+            29,
+            22
+          ]
+        },
+        "terminal_without_ticket": {
+          "median": 36.0,
+          "windows": [
+            36,
+            36,
+            36,
+            36
+          ]
+        },
+        "wall_without_native_s": {
+          "median": 1.6425552265000003,
+          "windows": [
+            1.6597021210000005,
+            1.7289786269999992,
+            1.5240998600000006,
+            1.6254083320000001
+          ]
+        },
+        "without_ticket_reason/resize-after-last-order": {
+          "median": 36.0,
+          "windows": [
+            36,
+            36,
+            36,
+            36
+          ]
+        }
+      },
+      "ordinary": {
+        "actual_native": {
+          "median": 1713.0,
+          "windows": [
+            1711,
+            1711,
+            1717,
+            1715
+          ]
+        },
+        "concurrent_native_when_active": {
+          "median": 1.0961873036136864,
+          "windows": [
+            1.1110679244067072,
+            1.105430110785116,
+            1.0869444964422568,
+            1.073021915152618
+          ]
+        },
+        "cross_file": {
+          "median": 0.0,
+          "windows": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "cross_file_native_journal": {
+          "median": 0.0,
+          "windows": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "elapsed_s": {
+          "median": 7.7363370840000005,
+          "windows": [
+            7.603695167,
+            8.452010833,
+            7.824334459,
+            7.648339709
+          ]
+        },
+        "eligible_final": {
+          "median": 0.0,
+          "windows": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "kernel_bracket_by_driver_s/apply": {
+          "median": 1.9587352999999998,
+          "windows": [
+            1.850539665,
+            2.307925621,
+            1.971158674,
+            1.946311926
+          ]
+        },
+        "kernel_bracket_by_driver_s/apply+other": {
+          "median": 0.094611686,
+          "windows": [
+            0.108654252,
+            0.105378706,
+            0.066645832,
+            0.083844666
+          ]
+        },
+        "kernel_bracket_by_driver_s/apply+reserve": {
+          "median": 0.0255613125,
+          "windows": [
+            0.017942709,
+            0.037355124,
+            0.031114251,
+            0.020008374
+          ]
+        },
+        "kernel_bracket_by_driver_s/other": {
+          "median": 1.8420481579999999,
+          "windows": [
+            1.840434038,
+            1.981432021,
+            1.773128452,
+            1.843662278
+          ]
+        },
+        "kernel_bracket_by_driver_s/other+reserve": {
+          "median": 0.1416520855,
+          "windows": [
+            0.131881753,
+            0.157639709,
+            0.151422418,
+            0.088732331
+          ]
+        },
+        "kernel_bracket_by_driver_s/reserve": {
+          "median": 2.0178772295,
+          "windows": [
+            1.963429672,
+            2.146317824,
+            2.044170964,
+            1.991583495
+          ]
+        },
+        "kernel_bracket_union_by_class_s/no-final-reservation-ticket": {
+          "median": 6.0058918304999995,
+          "windows": [
+            5.912882089,
+            6.736049005,
+            6.037640591,
+            5.97414307
+          ]
+        },
+        "mean_native_ms": {
+          "median": 3.830136952165865,
+          "windows": [
+            3.838903789596727,
+            4.351284968439509,
+            3.821370114735003,
+            3.737205249562682
+          ]
+        },
+        "median_reservation_terminal_ms": {
+          "median": 4.051197999999999,
+          "windows": [
+            3.994979,
+            4.257417,
+            4.071521,
+            4.030875
+          ]
+        },
+        "native_by_class/no-final-reservation-ticket": {
+          "median": 1713.0,
+          "windows": [
+            1711,
+            1711,
+            1717,
+            1715
+          ]
+        },
+        "native_drivers/apply": {
+          "median": 548.0,
+          "windows": [
+            548,
+            548,
+            548,
+            548
+          ]
+        },
+        "native_drivers/other": {
+          "median": 606.5,
+          "windows": [
+            603,
+            604,
+            609,
+            609
+          ]
+        },
+        "native_drivers/reserve": {
+          "median": 559.5,
+          "windows": [
+            560,
+            559,
+            560,
+            558
+          ]
+        },
+        "native_fraction": {
+          "median": 0.7792282851655516,
+          "windows": [
+            0.7774848404834797,
+            0.7968493098357108,
+            0.7714976785094508,
+            0.7809717298476236
+          ]
+        },
+        "native_full_union_s": {
+          "median": 6.004796482,
+          "windows": [
+            5.911757724,
+            6.734978999,
+            6.036455871,
+            5.973137093
+          ]
+        },
+        "reservations_in_multi_groups": {
+          "median": 0.0,
+          "windows": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "shared_by_multiple_reservations": {
+          "median": 0.0,
+          "windows": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "terminal_without_ticket": {
+          "median": 524.0,
+          "windows": [
+            524,
+            524,
+            524,
+            524
+          ]
+        },
+        "wall_without_native_s": {
+          "median": 1.7044846384999994,
+          "windows": [
+            1.6919374429999996,
+            1.7170318339999993,
+            1.7878785879999999,
+            1.675202616
+          ]
+        },
+        "without_ticket_reason/no-enrollment": {
+          "median": 524.0,
+          "windows": [
+            524,
+            524,
+            524,
+            524
+          ]
+        }
+      },
+      "paired": {
+        "actual_native": {
+          "median_ratio": 0.976066712900406,
+          "ratios": [
+            0.9918176504967855,
+            0.9772063120981882,
+            0.9685497961560862,
+            0.9749271137026239
+          ],
+          "wins": 4
+        },
+        "elapsed_s": {
+          "median_ratio": 0.9678110777535808,
+          "ratios": [
+            0.9791520223367208,
+            0.8717433760534794,
+            1.056708502598534,
+            0.9564701331704407
+          ],
+          "wins": 3
+        },
+        "native_full_union_s": {
+          "median_ratio": 0.9656181966685164,
+          "ratios": [
+            0.9786381054678011,
+            0.8372714795157152,
+            1.117202052681087,
+            0.9525982878692317
+          ],
+          "wins": 3
+        }
+      }
+    }
+  },
+  "diagnostic_receiver_files": 1536,
+  "direct": {
+    "local-C1": {
+      "blocks": [
+        0.9166751626166832,
+        0.9438088220520345,
+        0.7617874235918421,
+        1.0876251371384347,
+        1.0891987137209223,
+        0.9765286977508475,
+        0.9834495007044886,
+        1.1620968080209213
+      ],
+      "candidate": 85.253271,
+      "control": 85.3465415,
+      "pass": false,
+      "ratio": 0.9989071554821,
+      "target_blocks": 0,
+      "wins": 5
+    },
+    "local-C4": {
+      "blocks": [
+        0.9669790199308849,
+        1.0328486887379968,
+        0.9521673157137689,
+        0.9611340792572896,
+        0.9670296164463287,
+        0.9885531150289695,
+        1.0314998361961452,
+        1.005864444560773
+      ],
+      "candidate": 16.863373190777263,
+      "control": 17.075757088250572,
+      "pass": false,
+      "ratio": 0.9875622558709596,
+      "target_blocks": 0,
+      "wins": 3
+    },
+    "witness-C1": {
+      "blocks": [
+        0.8732121984430962,
+        0.9506320829614532,
+        0.9939518330735667,
+        1.0052266613061898,
+        0.8604797970416409,
+        1.1449223322520274,
+        0.883146636251526,
+        0.8987383813087678
+      ],
+      "candidate": 145.0631045,
+      "control": 152.101021,
+      "pass": false,
+      "ratio": 0.9537286702368685,
+      "target_blocks": 0,
+      "wins": 6
+    },
+    "witness-C4": {
+      "blocks": [
+        0.9795670605566613,
+        0.9448285475845639,
+        1.0628395464153317,
+        1.0107770960807916,
+        0.8240095618773197,
+        1.0066486998272293,
+        0.9661205476456366,
+        0.9965773413740586
+      ],
+      "candidate": 12.449929686772839,
+      "control": 12.82917838054009,
+      "pass": false,
+      "ratio": 0.9704385828524674,
+      "target_blocks": 0,
+      "wins": 3
+    }
+  },
+  "direct_receiver_files": 3840,
+  "ios_physical": "development signing",
+  "ios_simulator": "com.apple.CoreSimulator.SimRuntime.iOS-27-1",
+  "ios_simulator_model": "iPhone Duo",
+  "public": {
+    "local-C1": {
+      "blocks": [
+        0.8092670023508459,
+        1.139960755809533,
+        0.8831941381683652,
+        0.8940925620922479,
+        0.9664020564121094,
+        1.0247496163971515,
+        0.8358601410616201,
+        1.0314604990672855
+      ],
+      "candidate": 77.6996665,
+      "control": 82.118083,
+      "pass": false,
+      "ratio": 0.946194354049887,
+      "target_blocks": 0,
+      "wins": 5
+    },
+    "local-C4": {
+      "blocks": [
+        1.1184047817826592,
+        1.238458971857341,
+        1.215194240241476,
+        1.1388096439781696,
+        1.0986938244637101,
+        1.1467992273636434,
+        1.1660743842384123,
+        1.1950667287509906
+      ],
+      "candidate": 17.28622447772939,
+      "control": 14.853590917902451,
+      "pass": false,
+      "ratio": 1.1637741050815518,
+      "target_blocks": 0,
+      "wins": 8
+    },
+    "witness-C1": {
+      "blocks": [
+        0.7700903876483685,
+        0.8445341624643257,
+        0.7748861816122768,
+        1.0061935967481368,
+        1.0218234745660626,
+        0.8934621912448215,
+        0.8667386796456541,
+        0.8727112506874296
+      ],
+      "candidate": 136.3897705,
+      "control": 151.793396,
+      "pass": false,
+      "ratio": 0.8985224264960776,
+      "target_blocks": 0,
+      "wins": 6
+    },
+    "witness-C4": {
+      "blocks": [
+        1.304352766308385,
+        1.2565574677860327,
+        1.0132209510450112,
+        1.1717453761561423,
+        1.3355031530565546,
+        1.2715434924857616,
+        1.1130585111295368,
+        1.1852962254420565
+      ],
+      "candidate": 12.724120563775378,
+      "control": 10.58799419955344,
+      "pass": false,
+      "ratio": 1.201749861584929,
+      "target_blocks": 0,
+      "wins": 8
+    }
+  },
+  "public_gates": 0,
+  "public_receiver_files": 3840,
+  "published": {
+    "revision": "189463d2eb15cb536f8760231a7c60b075f5da29",
+    "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+  },
+  "source": {
+    "revision": "1af653d30ce496597c2a55208a3473036ab8b375",
+    "tree": "2776d2a41ed417dbc02b425533c09989a19a25bf"
+  }
+}
