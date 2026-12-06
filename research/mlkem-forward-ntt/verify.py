@@ -38,7 +38,7 @@ def system_compiler(name):
         return "/usr/bin/gcc"
     if name in ("clang", "/usr/bin/clang"):
         return "/usr/bin/clang"
-    raise argparse.ArgumentTypeError("choose a system compiler: cc, gcc or clang")
+    return None
 
 
 def build(directory, compiler, name, flags):
@@ -163,20 +163,23 @@ def main():
     run_mode.add_argument("--benchmark", action="store_true")
     run_mode.add_argument("--ubsan", action="store_true", help="compile with undefined-behavior checks")
     parser.add_argument("--avx2", action="store_true", help="also exercise the upstream Linux AVX2 profile")
-    parser.add_argument("--compiler", type=system_compiler, default=os.environ.get("CC", "cc"),
+    parser.add_argument("--compiler", default=os.environ.get("CC", "cc"),
                         metavar="{cc,gcc,clang}")
     args = parser.parse_args()
+    compiler = system_compiler(args.compiler)
+    if compiler is None:
+        parser.error("argument --compiler: choose a system compiler: cc, gcc or clang")
     require(platform.system() == "Linux" and platform.machine() == "x86_64", "Linux x86-64 required")
     with tempfile.TemporaryDirectory() as temporary:
         directory = Path(temporary)
         names = ["portable", "candidate"] + (["upstream-avx2"] if args.avx2 else [])
         flags = FLAGS + (["-fsanitize=undefined", "-fno-sanitize-recover=all"] if args.ubsan else [])
-        implementations = [(name, build(directory, args.compiler, name, flags)) for name in names]
+        implementations = [(name, build(directory, compiler, name, flags)) for name in names]
         cpu = next((line.split(":", 1)[1].strip() for line in Path("/proc/cpuinfo").read_text().splitlines()
                     if line.startswith("model name")), "unknown")
         report = {"polynomial_cases": check_ntt(implementations[1][1]), "acvp_cases_per_backend": 0,
                   "backend_order": names, "reported_cpu": cpu,
-                  "compiler": subprocess.check_output([args.compiler, "--version"], text=True).splitlines()[0],
+                  "compiler": subprocess.check_output([compiler, "--version"], text=True).splitlines()[0],
                   "exhaustive_twiddle_products": 127 * 65536, "flags": flags, "machine": platform.machine(), "vector_sha256": {}}
         if args.benchmark:
             report["benchmark"] = {"pairs": 31, "calls_per_batch": 64, "operations": {}}
