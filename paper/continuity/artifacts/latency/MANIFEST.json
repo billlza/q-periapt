@@ -19,8 +19,8 @@
     },
     {
       "path": "analyze_latency.py",
-      "bytes": 7952,
-      "sha256": "3f273308eb565e9767a92ac13bc3243e1e13e074649ec67e2a3d77d294b95603"
+      "bytes": 8239,
+      "sha256": "74438f1900e0d18e44dd6be372f8653a831e841870fc71a12827ce4a9363979e"
     },
     {
       "path": "build/build-protocol-delivery.log",
@@ -31,6 +31,11 @@
       "path": "build/build-protocol-micro.log",
       "bytes": 2035,
       "sha256": "c340b5de13e3539b35b227ea8d2e8b33d9a40e47a984396760192ea6972b0ef9"
+    },
+    {
+      "path": "collection/artifact_paths.py",
+      "bytes": 411,
+      "sha256": "743f139350fa416c3e71e362235ea379501efae87c0e2c1596b158c2497343b2"
     },
     {
       "path": "collection/run-delivery.log",
@@ -44,8 +49,8 @@
     },
     {
       "path": "collection/run-microbench.py",
-      "bytes": 4065,
-      "sha256": "9eedbcac867eab9eb6434d7221829f2e0228b7aed29266650200abde889fe8db"
+      "bytes": 4502,
+      "sha256": "46a3ae49e8b90522cb8315e29b9e3844595ff7d7d1b351de3c903dd348ea0cde"
     },
     {
       "path": "harness/delivery/Cargo.toml",
@@ -124,8 +129,8 @@
     },
     {
       "path": "prepare_sources.py",
-      "bytes": 2604,
-      "sha256": "e4347b5d063930232a3155abd252dab472c7ab5d0d4f87f40283d2a8ca61221a"
+      "bytes": 2624,
+      "sha256": "bd800817c703baac8ac494f3f8efbd812694cb7dc93cd8cabe0ddfef3e74a0b0"
     },
     {
       "path": "results/358b/delivery-environment.json",
@@ -199,8 +204,8 @@
     },
     {
       "path": "run_latency.py",
-      "bytes": 2665,
-      "sha256": "5518ee5e94257b9138ea6caf0b808ac033fd68802edca94144256c993254cec3"
+      "bytes": 2779,
+      "sha256": "356f35db3b43b0b34c57b6a754062d3691300e9c4ad06d5187cfa98a36591b8b"
     },
     {
       "path": "sources/capture-source-inventory-606.json",

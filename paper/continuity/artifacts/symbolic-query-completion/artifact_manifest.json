@@ -130,8 +130,8 @@
       "sha256": "9de3830251d32619e10d8309682e55804d881b7cedbb2b7db2265c584b1daf89"
     },
     "independent_check.py": {
-      "bytes": 15540,
-      "sha256": "813014a0afd64c8d87ec56bd0564714e793c8f56c79092781f38ed4b46dd1787"
+      "bytes": 16629,
+      "sha256": "44c51025afd5ef1c481ee462618dd9c9ce2ff928711e6155e0e0dd2031067799"
     },
     "independent_results.json": {
       "bytes": 10980,
@@ -154,8 +154,8 @@
       "sha256": "a55f0e3d3f5991824d5676df8aeba7bde03b0ca616c24fe287856b41e6acf25a"
     },
     "run_tamarin.py": {
-      "bytes": 4345,
-      "sha256": "7f889767c8980996fc47de9b397e0e9d226ebc25fd1035beeeb59ff51664700a"
+      "bytes": 8745,
+      "sha256": "362730c32c87e3ae146cb84e35d5c053cf9e084df0921792d69a5ad961145657"
     },
     "search_attempts.json": {
       "bytes": 2713,

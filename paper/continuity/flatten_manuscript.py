@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
@@ -11,10 +12,14 @@ ROOT = Path(__file__).resolve().parent
 INPUT = re.compile(r'(?m)^[ \t]*\\(?:input|include)\{([^{}]+)\}[ \t]*(?:%[^\n]*)?$')
 records: dict[str, dict[str, str | int]] = {}
 
+def manuscript_path(name: str | Path) -> Path:
+    resolved = os.path.realpath(ROOT / name)
+    if not resolved.startswith(str(ROOT) + os.sep):
+        raise ValueError(f'Path escapes manuscript root: {name}')
+    return Path(resolved)
+
 def expand(path: Path, stack: tuple[Path, ...] = ()) -> str:
-    path = path.resolve()
-    if not path.is_relative_to(ROOT):
-        raise ValueError(f'Input escapes manuscript root: {path}')
+    path = manuscript_path(path)
     if path in stack:
         raise ValueError('Cyclic manuscript input: ' + str(path.relative_to(ROOT)))
     data = path.read_bytes()
@@ -42,9 +47,7 @@ def external_references(source: str, specifications: list[str]) -> tuple[str, di
         prefix, separator, name = specification.partition('=')
         if not separator or not re.fullmatch(r'[a-z]+', prefix):
             raise ValueError('Expected external label source PREFIX=FILE')
-        path = (ROOT / name).resolve()
-        if not path.is_relative_to(ROOT):
-            raise ValueError('External label source escapes manuscript root')
+        path = manuscript_path(name)
         data = path.read_bytes()
         identities[name] = hashlib.sha256(data).hexdigest()
         for label in re.findall(r'\\label\{([^{}]+)\}', data.decode('utf-8')):
@@ -58,7 +61,7 @@ def external_references(source: str, specifications: list[str]) -> tuple[str, di
         return '\\' + match.group(1) + '{' + names + '}'
 
     source = re.sub(r'\\(ref|eqref|cref|Cref|pageref|autoref|nameref)\{([^{}]+)\}', replace, source)
-    source = re.sub(r'\\hyperref\[([^\]]+)\]',
+    source = re.sub(r'\\hyperref\[([^\[\]]+)\]',
                     lambda match: '\\hyperref[' + label_name(match.group(1)) + ']', source)
     return source, identities
 
@@ -70,9 +73,7 @@ def main() -> None:
     parser.add_argument('--manifest', default='flatten_manifest.json')
     parser.add_argument('--label-source', action='append', default=[])
     args = parser.parse_args()
-    paths = [(ROOT / name).resolve() for name in (args.entry, args.output, args.manifest)]
-    if any(not path.is_relative_to(ROOT) for path in paths):
-        raise ValueError('Entry, output and manifest must stay within the manuscript root')
+    paths = [manuscript_path(name) for name in (args.entry, args.output, args.manifest)]
     source = '% Generated from the modular working source by flatten_manuscript.py.\n' + expand(paths[0])
     source, external = external_references(source, args.label_source)
     out = paths[1]

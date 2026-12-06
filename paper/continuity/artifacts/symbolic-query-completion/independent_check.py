@@ -7,16 +7,43 @@ our trace constructor nor its parser/normalizer/formula checker. The formula
 checker below is new and reads the exact proposition from reference.spthy.
 """
 import sys,re,json,hashlib
+import os
+import stat
 from pathlib import Path
 from collections import Counter
+
+MAX_INPUT_BYTES = 16 * 1024 * 1024
+
+
+def read_json_input(filename):
+    directory = os.path.realpath(os.path.dirname(filename) or '.')
+    path = os.path.realpath(filename)
+    if not path.startswith(os.path.join(directory, '')) or path == directory:
+        raise ValueError('input must be a file within its selected directory')
+
+    before = os.stat(path, follow_symlinks=False)
+    if not stat.S_ISREG(before.st_mode) or before.st_size > MAX_INPUT_BYTES:
+        raise ValueError('expected a regular JSON file of at most 16 MiB')
+    flags = os.O_RDONLY | getattr(os, 'O_BINARY', 0) | getattr(os, 'O_NONBLOCK', 0)
+    flags |= getattr(os, 'O_NOFOLLOW', 0)
+    with os.fdopen(os.open(path, flags), 'rb') as stream:
+        opened = os.fstat(stream.fileno())
+        if not stat.S_ISREG(opened.st_mode) or not os.path.samestat(before, opened):
+            raise ValueError('input changed while opening it')
+        data = stream.read(MAX_INPUT_BYTES + 1)
+    if len(data) > MAX_INPUT_BYTES:
+        raise ValueError('JSON input exceeds 16 MiB')
+    return json.loads(data.decode('utf-8'))
+
+
 root=Path(__file__).resolve().parent
 base=root/'traces'
 data=(root/'frozen/reference.spthy').read_bytes()
 assert hashlib.sha256(data).hexdigest()=='dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f'
 source=data.decode()
 assert len(sys.argv)==3, 'Usage: independent_check.py TRACE WITNESS'
-trace=json.loads(Path(sys.argv[1]).read_text())
-record=json.loads(Path(sys.argv[2]).read_text())
+trace=read_json_input(sys.argv[1])
+record=read_json_input(sys.argv[2])
 witness=record['witness']
 assert record['source_sha256']==trace['source_sha256']==hashlib.sha256(data).hexdigest()
 prefix=source[:source.index('\nlemma ')]
