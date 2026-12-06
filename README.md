@@ -2,34 +2,35 @@
 
 [![CI](https://github.com/billlza/q-periapt/actions/workflows/ci.yml/badge.svg)](https://github.com/billlza/q-periapt/actions/workflows/ci.yml)
 
-**Q-Periapt 0.2.0 was released on 17 November 2026.** Install the
-[Rust SDK](https://crates.io/crates/q-periapt-sdk/0.2.0) in an existing Cargo project, or install the
-[CLI](https://crates.io/crates/q-periapt-cli/0.2.0) to get the `qperiapt` executable.
+**Q-Periapt 0.2.1 was released on 5 December 2026.** Install the
+[Rust SDK](https://crates.io/crates/q-periapt-sdk/0.2.1) in an existing Cargo project, or install the
+[CLI](https://crates.io/crates/q-periapt-cli/0.2.1) to get the `qperiapt` executable.
 
 ```sh
-cargo add 'q-periapt-sdk@=0.2.0'
-cargo install --locked --version 0.2.0 q-periapt-cli
+cargo add 'q-periapt-sdk@=0.2.1'
+cargo install --locked --version 0.2.1 --features sdk-cbom q-periapt-cli
+qperiapt --version
 ```
 
-Choose a [language and installation command](https://github.com/billlza/q-periapt/blob/main/docs/SDK_GETTING_STARTED.md). The twelve Rust SDK
-crates are on crates.io. Download the [Apple SDK](https://github.com/billlza/q-periapt/releases/download/v0.2.0/QPeriapt-Swift-SDK-0.2.0.zip) and [Apple Continuity 0.2.0 r1](https://github.com/billlza/q-periapt/releases/download/continuity-apple-v0.2.0-r1/QPeriaptContinuity-Apple-0.2.0-r1.zip) for Swift, or the
-[platform SDKs and Continuity distributions](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.0) for Android, JVM,
-JavaScript/WASM, native libraries and persistent sessions. The
-[verified release record](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0) identifies the published bytes and evidence.
+For Swift, download the [signed Apple SDK](https://github.com/billlza/q-periapt/releases/download/v0.2.1/QPeriapt-Swift-SDK-0.2.1.zip).
+Persistent sessions use the separate [Apple Continuity 0.2.1 r1 package](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/QPeriaptContinuity-Apple-0.2.1-r1.zip).
+The [0.2.1 platform release](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.1) provides Android, JVM, JavaScript/WASM and native downloads.
+Choose your platform in the [0.2.1 installation guide](https://github.com/billlza/q-periapt/blob/v0.2.1/docs/SDK_GETTING_STARTED.md#maintenance-package-selection).
+The [verified release record](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1) identifies the published bytes and evidence.
 SDK ABI 2 exposes 51 C functions. Continuity has its own `qpc-owner/1` interface.
 
 ## Release status and public evidence
 
-Start with the [public evidence index](https://github.com/billlza/q-periapt/blob/main/docs/EVIDENCE_INDEX.md)
-for direct links to released packages, installed execution, proofs, performance
-results and reproduction instructions. The [changelog](https://github.com/billlza/q-periapt/blob/main/CHANGELOG.md)
+The table below links the 0.2.1 packages to their publication and qualification records.
+The [public evidence index](https://github.com/billlza/q-periapt/blob/main/docs/EVIDENCE_INDEX.md)
+collects proofs, performance results and reproduction instructions. The [changelog](https://github.com/billlza/q-periapt/blob/main/CHANGELOG.md)
 records product releases and distribution revisions separately.
 
 | Question | Public entry point |
 | --- | --- |
-| Which packages were published? | [Verified 0.2.0 publication](https://github.com/billlza/q-periapt/blob/v0.2.0-verified-cohort/release/0.2.0/publication/VERIFIED_COHORT.json) and [installation guide](https://github.com/billlza/q-periapt/blob/main/docs/SDK_GETTING_STARTED.md) |
-| Where are the API docs? | [SDK](https://docs.rs/q-periapt-sdk/0.2.0/q_periapt_sdk/), [core](https://docs.rs/q-periapt-core/0.2.0/q_periapt_core/), [host store](https://docs.rs/q-periapt-host-store/0.2.0/q_periapt_host_store/) and [rustls integration](https://docs.rs/q-periapt-rustls/0.2.0/q_periapt_rustls/) |
-| Which native and installed paths ran? | [Selected CI](https://github.com/billlza/q-periapt/blob/v0.2.0-verified-cohort/release/0.2.0/qualification/ci.json), [installed-language coverage](https://github.com/billlza/q-periapt/blob/v0.2.0-verified-cohort/release/0.2.0/qualification/installed_coverage.json) and [host-store guide](https://github.com/billlza/q-periapt/blob/main/docs/SDK_HOST_STORE.md) |
+| Which packages were published? | [Verified 0.2.1 publication](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/release/0.2.1/publication/VERIFIED_COHORT.json) and [installation guide](https://github.com/billlza/q-periapt/blob/v0.2.1/docs/SDK_GETTING_STARTED.md#maintenance-package-selection) |
+| Where are the API docs? | [SDK](https://docs.rs/q-periapt-sdk/0.2.1/q_periapt_sdk/), [core](https://docs.rs/q-periapt-core/0.2.1/q_periapt_core/), [host store](https://docs.rs/q-periapt-host-store/0.2.1/q_periapt_host_store/) and [rustls integration](https://docs.rs/q-periapt-rustls/0.2.1/q_periapt_rustls/) |
+| Which native and installed paths ran? | [Selected CI](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/release/0.2.1/qualification/ci.json), [installed-language coverage](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/release/0.2.1/qualification/installed_coverage.json) and [host-store guide](https://github.com/billlza/q-periapt/blob/main/docs/SDK_HOST_STORE.md) |
 | Which security statements have evidence? | [Combiner binding](https://github.com/billlza/q-periapt/blob/main/docs/BINDING_SECURITY.md), [Continuity adoption](https://github.com/billlza/q-periapt/blob/main/docs/continuity/ADOPTION_0_2.md) and [recovery manuscript/artifacts](https://github.com/billlza/q-periapt/blob/main/paper/continuity/README.md) |
 | Where are the measurements? | [SDK archive comparison](https://github.com/billlza/q-periapt/blob/main/docs/SDK_X25519_TABLES.md) and [Continuity workload observations and budgets](https://github.com/billlza/q-periapt/blob/main/docs/continuity/SUPPORTED_WORKLOAD_BUDGETS_0_2.md) |
 
@@ -41,7 +42,7 @@ in the source tree do not rewrite those archives or their verification receipts.
 
 ## SDK and protocol scope
 
-The **current 0.2.0 source** selects `mlkem-native` **2.0.0**, `sha3` **0.12.0**,
+The **0.2.1 source** selects `mlkem-native` **2.1.0**, `sha3` **0.12.0**,
 `shake` **0.1.0**, and `x25519-dalek` **3.0.0** with fixed-base precomputed tables.
 The tables reduce observed key-generation and encapsulation latency in the
 [installed-archive Rust SDK comparison](docs/SDK_X25519_TABLES.md), with a measured
@@ -50,10 +51,10 @@ or constant-time guarantee. The [dependency policy](docs/SDK_DEPENDENCY_POLICY.m
 records the current pins; historical 0.1.5 timing and binary-CT receipts do not
 qualify this dependency graph.
 
-For JavaScript and TypeScript, install the [product npm tarball](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-sdk-wasm-0.2.0.tgz)
+For JavaScript and TypeScript, install the [product npm tarball](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-sdk-wasm-0.2.1.tgz)
 from GitHub Releases. The [WASM quickstart](https://github.com/billlza/q-periapt/blob/main/crates/q-periapt-sdk-wasm/PackageREADME.md)
-covers Node CJS/ESM and browser ESM. The [Rust package guide](https://github.com/billlza/q-periapt/blob/main/docs/SDK_RUST_PACKAGE.md)
-lists the registry packages and the command for each.
+covers Node CJS/ESM and browser ESM. The [Rust and CLI installation commands](https://github.com/billlza/q-periapt/blob/v0.2.1/docs/SDK_GETTING_STARTED.md#maintenance-package-selection)
+select the published 0.2.1 packages.
 
 The opt-in [standard TLS entry point](docs/SDK_STANDARD_TLS.md) uses the maintained
 RFC 10024 group with mutual certificate authentication. It has local independent
@@ -108,7 +109,7 @@ ongoing PQ ratchet. Signal's current public baseline is likewise no longer PQXDH
 alone: its 2025 Double Ratchet revision adds SPQR/ML-KEM Braid and a Triple Ratchet
 for ongoing hybrid FS/PCS. Sesame is the separate generic multi-device manager model;
 composition with the newer components is an integration claim, not one published stack spec.
-Q-Periapt Continuity 0.2.0 implements its separately specified accountable
+Q-Periapt Continuity 0.2.1 implements its separately specified accountable
 bootstrap, full-hybrid epoch rekey and persistent lifecycle. Its
 [adopted contract](docs/continuity/ADOPTION_0_2.md) and
 [recovery analysis](paper/continuity/README.md) identify the implemented protocol
@@ -133,7 +134,7 @@ selected by policy, and is explicit about the trade between them:
 
 The library core keeps both profiles for comparison and KAT research. The retained
 0.1.5 ABI 2 contract has nine C functions and exposes `ContextBound` operations
-under a signed-policy decision, with operating-system randomness. The 0.2.0 SDK
+under a signed-policy decision, with operating-system randomness. The 0.2.1 SDK
 extends that compatible contract to **51 C exports**, including owned runtime,
 connection and persistent-policy operations. Its public header and retained
 compatibility contract are described in the [C SDK guide](bindings/c/README.md).
@@ -303,7 +304,7 @@ production-X-Wing parity. We never claim a combiner speed win.
   workflow paths, and workflow-source digests are stored in an attested private receipt
   that is structurally
   retained by pending and verified publication receipts, but is not a public product
-  asset. The completed [0.2.0 CI qualification](https://github.com/billlza/q-periapt/blob/v0.2.0-verified-cohort/release/0.2.0/qualification/ci.json)
+  asset. The completed [0.2.1 CI qualification](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/release/0.2.1/qualification/ci.json)
   records the selected source and job identities; the release contract above does
   not replace those execution records. Earlier `libcrux` logs
   are historical too. Other
@@ -324,7 +325,7 @@ production-X-Wing parity. We never claim a combiner speed win.
 - **Combiner CPU speed** — more binding is strictly more hashing. `CompatXWing`
   targets byte compatibility; historical combiner-only measurements are not a
   current production parity claim. `ContextBound` is intentionally slower.
-- **Primitive performance** — it wires target-selected `mlkem-native` v1.2.0 (ML-KEM), `fips204` (ML-DSA),
+- **Primitive performance** — it wires target-selected `mlkem-native` v2.1.0 (ML-KEM), `fips204` (ML-DSA),
   RustCrypto `sha3`,
   x25519-dalek, and fips205 (SLH-DSA). The isolated RustCrypto HQC candidate is a
   shadow comparison, not a product-graph primitive. There is
@@ -355,14 +356,14 @@ production-X-Wing parity. We never claim a combiner speed win.
 
 ### Released Continuity protocol and retained research models
 
-[Q-Periapt Continuity 0.2.0](docs/continuity/README.md#start-an-integration)
+[Q-Periapt Continuity 0.2.1](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.1)
 ships a persistent session engine with its own Cargo source archive, native and
 language bindings, browser distribution and reference services. The
 [adopted 0.2.0 contract](docs/continuity/ADOPTION_0_2.md) selects accountable hybrid
 identity signatures, the confirmed three-flight bootstrap, four-flight full-hybrid
 rekeys, signed application-send allowances, exact-operation crash recovery,
 required-Witness protection and complete-roster fanout under one sender store.
-The [selected release qualification](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0/qualification)
+The [selected release qualification](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1/qualification)
 binds installed executions and packages to their actual sources.
 
 The [recovery manuscript and reproduction entry](paper/continuity/README.md)
@@ -404,17 +405,17 @@ The exact status and non-claims are in
 frozen phase-1 bytes remain in
 [`docs/migration/MIGRATION_CONTEXT_V1.md`](docs/migration/MIGRATION_CONTEXT_V1.md).
 
-## Released 0.2.0 capability and evidence map
+## Released 0.2.1 capability and evidence map
 
 | Surface | Released capability | Evidence and scope |
 | --- | --- | --- |
-| Rust SDK | Twelve registry crates, including owned SDK and host policy store | [Package guide](docs/SDK_RUST_PACKAGE.md) and [frozen registry verification](https://github.com/billlza/q-periapt/blob/v0.2.0-verified-cohort/release/0.2.0/publication/registry/REGISTRY_ARCHIVE_DOWNLOADS.json) |
-| Native and language SDKs | SDK C ABI 2 with 51 exports; Apple, Android/JVM, JavaScript/WASM and native distributions | [Installation guide](docs/SDK_GETTING_STARTED.md); target and consumer coverage are recorded per package |
+| Rust SDK | Twelve registry crates, including owned SDK and host policy store | [Installation guide](https://github.com/billlza/q-periapt/blob/v0.2.1/docs/SDK_GETTING_STARTED.md#maintenance-package-selection) and [frozen registry verification](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/release/0.2.1/publication/registry/REGISTRY_ARCHIVE_DOWNLOADS.json) |
+| Native and language SDKs | SDK C ABI 2 with 51 exports; Apple, Android/JVM, JavaScript/WASM and native distributions | [0.2.1 installation guide](https://github.com/billlza/q-periapt/blob/v0.2.1/docs/SDK_GETTING_STARTED.md#maintenance-package-selection); target and consumer coverage are recorded per package |
 | Host policy persistence | Persist-before-activate, exclusive ownership, configured-policy reconciliation and independent online-root recovery | [Storage contract and qualification](docs/SDK_HOST_STORE.md); supported API/platform combinations are explicit |
 | TLS | Standard mutual-TLS entry and separate private ContextBound research groups | [Standard TLS](docs/SDK_STANDARD_TLS.md), [SDK connection](docs/SDK_CONNECTION.md) and [installed connection evidence](docs/SDK_INSTALLED_CONNECTION.md) |
-| Continuity | Confirmed bootstrap, accountable epoch rekeys, persistent recovery, Witness and account/device lifecycle | [Adoption](docs/continuity/ADOPTION_0_2.md), [packages](docs/continuity/README.md) and [installed qualification](https://github.com/billlza/q-periapt/blob/v0.2.0-verified-cohort/release/0.2.0/qualification/installed_coverage.json) |
+| Continuity | Confirmed bootstrap, accountable epoch rekeys, persistent recovery, Witness and account/device lifecycle | [Adoption](docs/continuity/ADOPTION_0_2.md), [0.2.1 packages](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.1) and [installed qualification](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/release/0.2.1/qualification/installed_coverage.json) |
 | Formal and computational security | Combiner binding reductions; separately scoped symbolic handshake and Continuity recovery results | [Evidence index](docs/EVIDENCE_INDEX.md) maps each statement to its proof, model and reproduction entry |
-| Native conformance and side channels | KAT/differential checks and selected binary-CT CI jobs | [Selected 0.2.0 CI record](https://github.com/billlza/q-periapt/blob/v0.2.0-verified-cohort/release/0.2.0/evidence/ci/FINAL_HOSTED_RUN.json); covered probes and targets do not imply whole-program CT |
+| Native conformance and side channels | KAT/differential checks and selected binary-CT CI jobs | [Selected 0.2.1 CI record](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/release/0.2.1/evidence/ci/MAIN_WORKFLOWS.json); covered probes and targets do not imply whole-program CT |
 | Performance and resources | Source-bound SDK measurements and completed Continuity reference workloads | [SDK comparison](docs/SDK_X25519_TABLES.md) and [workload budgets](docs/continuity/SUPPORTED_WORKLOAD_BUDGETS_0_2.md); hardware, denominator and sample scope are retained |
 
 The [retained 0.1.5 overview](https://github.com/billlza/q-periapt/blob/v0.1.5-verified-cohort/README.md)
@@ -424,7 +425,7 @@ stages. It is historical evidence rather than the current feature matrix.
 ## Stable release targets and published history (ABI 2)
 
 The current SDK and Continuity downloads are listed in the
-[0.2.0 release record](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0). Both official GitHub release pages carry
+[0.2.1 release record](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1). Both official GitHub release pages carry
 checksums, and the Rust packages have independent crates.io checksums.
 
 The 0.1.0 through 0.1.2 stable tags were never published.
@@ -456,6 +457,8 @@ about whether 0.1.4 shipped.
 
 | Tag | Scope | Toolchain | Status |
 |---|---|---|---|
+| [`v0.2.1`](https://github.com/billlza/q-periapt/releases/tag/v0.2.1) | Signed XCFramework and complete Swift SDK | Rust 1.98.1 | Published 2026-12-05 |
+| [`abi2-platforms-v0.2.1`](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.1) | Platform SDKs and Continuity distributions, including Apple Continuity r1 | Rust 1.98.1 | Published 2026-12-05 alongside the twelve crates.io packages |
 | [`v0.2.0`](https://github.com/billlza/q-periapt/releases/tag/v0.2.0) | Signed XCFramework and complete Swift SDK | Rust 1.98.1 | Published 2026-11-17 |
 | [`abi2-platforms-v0.2.0`](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.0) | SDKs and Continuity distributions | Rust 1.98.1 | Published 2026-11-17 alongside the twelve crates.io packages |
 | [`abi2-platforms-v0.1.5-r4`](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.1.5-r4) | Maintained Android AAR, canonical runtime and full/minimal AGP consumer evidence, GNU/Linux x86_64+aarch64 SDK tars; library SemVer 0.1.5 | Rust 1.96.1 | Published immutable on 2026-09-08; independent record at `abi2-platforms-v0.1.5-r4-verified`; preferred 0.1.5 Android/Linux distribution |
@@ -477,17 +480,17 @@ about whether 0.1.4 shipped.
 | [`v0.1.0-alpha.1`](https://github.com/billlza/q-periapt/releases/tag/v0.1.0-alpha.1) | Apple XCFramework research alpha | — | Historical |
 
 For the original 0.1.5 transaction, see the
-[historical release notes](artifact/stable-release-notes.md). For 0.2.0 use
-the [verified tag and package manifests](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0) and the checksums on the
+[historical release notes](artifact/stable-release-notes.md). For 0.2.1 use
+the [verified tag and package manifests](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1) and the checksums on the
 two release pages above.
 
 ## Quickstart
 
-For an installed package, follow the [0.2.0 installation guide](https://github.com/billlza/q-periapt/blob/main/docs/SDK_GETTING_STARTED.md).
+For an installed package, follow the [0.2.1 installation guide](https://github.com/billlza/q-periapt/blob/v0.2.1/docs/SDK_GETTING_STARTED.md#maintenance-package-selection).
 To build the matching source, use the toolchain selected by the checkout.
 
 ```sh
-git clone --branch v0.2.0 https://github.com/billlza/q-periapt.git q-periapt
+git clone --branch v0.2.1 https://github.com/billlza/q-periapt.git q-periapt
 cd q-periapt
 
 cargo build --workspace          # build the implemented crates
@@ -525,13 +528,13 @@ extraction through dynamic/static pkg-config and CMake consumers, archive licens
 CycloneDX CBOM/SBOM, Android AAR/JNI packaging through four ABI slices and an isolated Java
 consumer compile, Kotlin/Panama, WASM Node, and the proof-to-byte manifest. The
 [Rust SDK package gate](docs/SDK_RUST_PACKAGE.md) exercises the twelve published
-Rust packages with an external consumer. The [verified 0.2.0 release record](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0)
+Rust packages with an external consumer. The [verified 0.2.1 release record](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1)
 identifies the independent registry and platform checks for the distributed bytes.
 
 The `artifact/rust-publish-contract.sh` job produces a pre-publication package-ready
 report by rebuilding archives without uploading them. Uploading involves separate
 checks for upload-API acceptance, crate-name ownership, publishing credentials and
-server-side policy acceptance. The [verified 0.2.0 cohort](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0) contains
+server-side policy acceptance. The [verified 0.2.1 cohort](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1) contains
 the registry receipt for all twelve public packages.
 
 ### Crate tree
