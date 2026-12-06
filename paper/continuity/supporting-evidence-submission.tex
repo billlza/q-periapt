@@ -875,6 +875,24 @@ ML-DSA-65 verification & 0.232 & 0.232\\
 \end{table}
 % END SECTION SOURCE: latency-table.tex
 
+\paragraph{Alternative implementation of the forward NTT.}
+A separate \href{https://github.com/billlza/q-periapt/tree/5b511b763fbb5fe1075c709db5a6cc59e888e20a/research/mlkem-forward-ntt}{x86-64 research build}
+replaces the forward number-theoretic transform (NTT) in the
+mlkem-native 2.1.0 portable bridge with an SSE2 kernel that fuses the
+last two layers. The kernel agreed with independent evaluations of
+324 polynomials. The portable, candidate and upstream AVX2 builds
+each reproduced all 180 pinned FIPS~203 test vectors across the three
+ML-KEM parameter sets. On a virtualized Xeon Platinum 8573C, each
+operation ran in 31 randomized backend-order blocks of 64 calls per
+backend. For ML-KEM-768 key generation, encapsulation and decapsulation,
+the median paired portable-to-candidate time ratios were 1.073, 1.017
+and 1.049. The corresponding AVX2-to-candidate ratios were 0.476,
+0.422 and 0.490. The AVX2 profile, which also accelerates other
+arithmetic and Keccak, was faster in all nine paired comparisons.
+The \href{https://github.com/billlza/q-periapt/tree/5b511b763fbb5fe1075c709db5a6cc59e888e20a/research/mlkem-forward-ntt/evidence}{conformance and timing records}
+characterize complete KEM calls on this host. The PCS reduction uses
+the original primitive assumptions.
+
 We also measure the complete local send-to-delivery path for 256
 applications across 16 independently established session pairs. Each pair
 uses two separate native \texttt{FileBackend} journals, performs two warm-up

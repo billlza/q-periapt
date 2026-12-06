@@ -2,7 +2,7 @@
   "schema": "qperiapt-joc-single-source/1",
   "input_entry": "supporting-evidence.tex",
   "output": "supporting-evidence-submission.tex",
-  "output_sha256": "8833edfffb72bed6f37b820a7b4f39da2add59125e6a2ddee12457b1ef6d87d2",
+  "output_sha256": "a79a08c717d5bd39f01d28282c2e56cf79d532976bca8090ce775acf812a4037",
   "inputs": {
     "artifact-map.tex": {
       "sha256": "6f1b734a1185226b8284820728861694053690c35edc1ab45c6dd85e1da28033",
@@ -29,8 +29,8 @@
       "bytes": 657
     },
     "latency.tex": {
-      "sha256": "60f32fc00dc706825f9e56ef4f5b91edd413bcee08f458bb0fe3a563cc8dec72",
-      "bytes": 3655
+      "sha256": "64e40f873ffb46aeb330c916727acb7f22ee83639c8a143e9dea68059e73ef8c",
+      "bytes": 4940
     },
     "matched-opportunities.tex": {
       "sha256": "a19a1b380378be712ff76468ad8e9ba244f56fce75f4100c8270992a17a731ea",

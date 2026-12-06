@@ -1,7 +1,7 @@
 {
   "status": "passed",
   "complete_pdf_sha256": "465245a30922943d7eb0061dc3d91bf05e8d969072d5ac7de3969e665fd01292",
-  "reading_pdf_sha256": "0969a84d2be8e69bd72ada97248568b5bd6eb27db7f2f1ce92c262f89088c286",
+  "reading_pdf_sha256": "b9bf4420573ad447a4b99bfee0e45834d6601ee3feaad29289629f426ca554d3",
   "complete_pages": 122,
   "main_pages": 37,
   "text_identical_to_complete_prefix": true,

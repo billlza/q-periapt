@@ -45,7 +45,7 @@ These page reductions describe the main manuscript and its review route. In that
 
 ## Evidence in the preprint revision
 
-The [matched-budget figure generator](artifacts/matched-comparison/budget_figure.py) reads the original fourteen native budget/schedule cases. A [new release-tool comparison](artifacts/maintenance-021/published_sbom.json) exercises four Cargo-accepted lockfile layouts against both published Linux maintenance binaries. The [SPQR selector replay](artifacts/spqr-selector-replay/README.md) compares seven published public traces on native x86-64 and emulated AArch64, with and without the upstream instruction change. The evidence supplement reports what each experiment measured.
+The [matched-budget figure generator](artifacts/matched-comparison/budget_figure.py) reads the original fourteen native budget/schedule cases. A [new release-tool comparison](artifacts/maintenance-021/published_sbom.json) exercises four Cargo-accepted lockfile layouts against both published Linux maintenance binaries. The [SPQR selector replay](artifacts/spqr-selector-replay/README.md) compares seven published public traces on native x86-64 and emulated AArch64, with and without the upstream instruction change. The evidence supplement also records a [separate x86-64 ML-KEM backend experiment](https://github.com/billlza/q-periapt/tree/5b511b763fbb5fe1075c709db5a6cc59e888e20a/research/mlkem-forward-ntt) with three complete bridge configurations.
 
 ## Evidence and validation for the 4 December revision
 

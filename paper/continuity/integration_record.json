@@ -17,8 +17,8 @@
     },
     "main-reading.pdf": {
       "pages": 37,
-      "sha256": "0969a84d2be8e69bd72ada97248568b5bd6eb27db7f2f1ce92c262f89088c286",
-      "bytes": 881246
+      "sha256": "b9bf4420573ad447a4b99bfee0e45834d6601ee3feaad29289629f426ca554d3",
+      "bytes": 881245
     },
     "supporting-extensions.pdf": {
       "pages": 23,
@@ -27,8 +27,8 @@
     },
     "supporting-evidence.pdf": {
       "pages": 34,
-      "sha256": "dc1a35d051a4bf1eb1b9537d98ac6e900e278ac608fee3102679b261e161d1e7",
-      "bytes": 622298
+      "sha256": "caba39fa401c47e32a612f6af25ef995e1f39f58cb46cc85d5ef5146c64f414a",
+      "bytes": 623159
     }
   },
   "main_theorem": [
@@ -97,5 +97,12 @@
     ],
     "public_traces_compared": 28,
     "public_traces_matching_historical_sha256": 28
+  },
+  "optional_ntt_experiment": {
+    "source": "5b511b763fbb5fe1075c709db5a6cc59e888e20a",
+    "scope": "research x86-64 ML-KEM C bridge",
+    "source_directory": "research/mlkem-forward-ntt",
+    "timings": "evidence/xeon-8573c.json",
+    "conformance": "evidence/ubsan.json"
   }
 }
