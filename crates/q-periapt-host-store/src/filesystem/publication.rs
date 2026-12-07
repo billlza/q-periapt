@@ -214,7 +214,7 @@ impl StagedFile {
                 file,
             )?;
             #[cfg(target_os = "macos")]
-            super::FileSync::for_file(file)?.sync(file)?;
+            super::FileSync::for_file(file)?.sync_ready_file(file)?;
             #[cfg(not(target_os = "macos"))]
             file.sync_all()?;
             hook(

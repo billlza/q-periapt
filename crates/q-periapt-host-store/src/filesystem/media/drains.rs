@@ -10,7 +10,7 @@ type Completion = Arc<OnceLock<rustix::io::Result<()>>>;
 #[derive(Clone, Copy)]
 pub(super) enum FullSync {
     Shared,
-    OrderedCommit,
+    ReadyFile,
 }
 
 // One enrolled caller drives the next flush. If it unwinds or the owner
@@ -31,7 +31,7 @@ struct Waiting {
 #[derive(Default)]
 pub(super) struct Drains {
     owner: Mutex<()>,
-    independent_commit: Mutex<()>,
+    independent_file: Mutex<()>,
     waiting: Mutex<Waiting>,
     requests: AtomicU64,
     pushes: AtomicU64,
@@ -72,10 +72,10 @@ impl Drains {
             Err(TryLockError::WouldBlock) => {}
             Err(TryLockError::Poisoned(_)) => return Err(Errno::IO),
         }
-        if matches!(kind, FullSync::OrderedCommit) {
-            // The shared owner is busy. One committed database can issue its
-            // own F_FULLFSYNC on its pinned file. It owns no queued callers.
-            match self.independent_commit.try_lock() {
+        if matches!(kind, FullSync::ReadyFile) {
+            // A committed database or completed publication payload can issue
+            // its own full sync on the pinned file. It owns no queued callers.
+            match self.independent_file.try_lock() {
                 Ok(_slot) => return self.full(full),
                 Err(TryLockError::WouldBlock) => {}
                 Err(TryLockError::Poisoned(_)) => return Err(Errno::IO),
@@ -190,7 +190,7 @@ mod tests {
             let g = &group;
             let independent = scope.spawn(move || {
                 g.sync(
-                    FullSync::OrderedCommit,
+                    FullSync::ReadyFile,
                     || Err(Errno::INVAL),
                     || {
                         started.send(()).expect("full in flight");
@@ -205,7 +205,7 @@ mod tests {
                 .recv_timeout(Duration::from_secs(5))
                 .expect("independent slot");
             let queued =
-                scope.spawn(|| group.sync(FullSync::OrderedCommit, || Ok(()), || Err(Errno::IO)));
+                scope.spawn(|| group.sync(FullSync::ReadyFile, || Ok(()), || Err(Errno::IO)));
             wait_for(&group, 1);
             release.send(()).expect("release independent operation");
             assert_eq!(

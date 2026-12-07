@@ -381,3 +381,74 @@ fn actual_process_cuts_never_publish_partials_or_choose_orphans_on_retry() {
         eprintln!("PRIVATE_PUBLICATION_PROCESS_CUT step={target:?} published={published} original_success_returned=false");
     }
 }
+
+#[cfg(target_os = "macos")]
+#[test]
+fn complete_payload_can_persist_while_an_unrelated_device_flush_is_paused() -> io::Result<()> {
+    use crate::filesystem::media::FileSync;
+    use std::sync::mpsc;
+    const CHILD: &str = "QPERIAPT_PUBLICATION_BUSY_DEVICE_TEST";
+    const NAME: &str = "filesystem::publication::tests::complete_payload_can_persist_while_an_unrelated_device_flush_is_paused";
+    const BYTES: &[u8] = b"completed private payload";
+    let Some(path) = std::env::var_os(CHILD) else {
+        let tmp = directory();
+        let root = tmp.path().canonicalize()?;
+        let other = File::create(root.join("other"))?;
+        if !FileSync::for_file(&other)?.is_shared() {
+            assert!(std::env::var_os("QPERIAPT_REQUIRE_PHYSICAL_MEDIA_PROOF").is_none());
+            return Ok(());
+        }
+        let status = Command::new(std::env::current_exe()?)
+            .args(["--exact", NAME, "--nocapture"])
+            .env(CHILD, &root)
+            .status()?;
+        assert!(status.success());
+        assert_eq!(fs::read(root.join("effect"))?, BYTES);
+        return Ok(());
+    };
+    let root = Path::new(&path);
+    let other = File::open(root.join("other"))?;
+    let media = FileSync::for_file(&other)?;
+    let (start, prepare) = mpsc::channel();
+    let (held, occupied) = mpsc::channel();
+    let (release, resume) = mpsc::channel();
+    let (completed, observed) = mpsc::channel();
+    let timeout = Duration::from_secs(10);
+    std::thread::scope(|scope| {
+        let owner = scope.spawn(move || {
+            prepare.recv_timeout(timeout).expect("publisher ready");
+            media.pause_shared_full(&other, || {
+                held.send(()).expect("signal occupied volume");
+                resume
+                    .recv_timeout(timeout)
+                    .expect("release original flush");
+            })
+        });
+        let publisher = scope.spawn(move || {
+            publish_with(&root.join("effect"), BYTES, |step, _, _, _| {
+                if step == Step::BeforeFileSync {
+                    start.send(()).expect("start unrelated flush");
+                    occupied.recv_timeout(timeout).expect("occupied volume");
+                } else if step == Step::FileSynced {
+                    completed.send(()).expect("report completed payload");
+                }
+                Ok(())
+            })
+        });
+        let persisted = observed.recv_timeout(Duration::from_secs(3));
+        release.send(()).expect("release unrelated flush");
+        owner
+            .join()
+            .expect("owner thread")
+            .expect("real device flush");
+        publisher
+            .join()
+            .expect("publisher thread")
+            .expect("published effect");
+        assert!(
+            persisted.is_ok(),
+            "ready payload waited for an unrelated shared flush"
+        );
+    });
+    Ok(())
+}

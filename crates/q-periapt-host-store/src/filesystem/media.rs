@@ -95,6 +95,10 @@ impl FileSync {
     pub(super) fn sync(&self, file: &File) -> io::Result<()> {
         self.finish(file, FullSync::Shared)
     }
+    /// A completed file can use the bounded independent slot while the shared flush is busy.
+    pub(super) fn sync_ready_file(&self, file: &File) -> io::Result<()> {
+        self.finish(file, FullSync::ReadyFile)
+    }
     fn finish(&self, file: &File, kind: FullSync) -> io::Result<()> {
         if let Some(g) = self.group() {
             if file.metadata()?.dev() == g.mount.device {
@@ -114,6 +118,26 @@ impl FileSync {
         } else {
             file.sync_all()
         }
+    }
+    #[cfg(test)]
+    pub(in crate::filesystem) fn pause_shared_full(
+        &self,
+        file: &File,
+        pause: impl FnOnce(),
+    ) -> io::Result<()> {
+        let group = self
+            .group()
+            .ok_or_else(|| io::Error::other("verified test volume required"))?;
+        assert_eq!(file.metadata()?.dev(), group.mount.device);
+        group.drains.sync(
+            FullSync::Shared,
+            || rustix::fs::fsync(file),
+            || {
+                pause();
+                rustix::fs::fcntl_fullfsync(file)
+            },
+        )?;
+        Ok(())
     }
     pub(super) fn sync_record(&self, lease: &File, record: &File) -> io::Result<()> {
         if self.matches(lease)? && !self.matches(record)? {
