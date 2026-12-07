@@ -1376,17 +1376,18 @@ class RustPublishContractTests(unittest.TestCase):
             ("workspace", RUST_WORKSPACE_LOCAL_CRATES),
             ("fuzz", RUST_FUZZ_LOCAL_CRATES),
         ):
-            with self.subTest(scope=scope):
-                with self.assertRaisesRegex(
-                    RustPublishContractError,
-                    "local package set differs",
-                ):
-                    rust_publish_contract._parse_cargo_lock_scope(
-                        normalized_cargo_lock(
-                            local_names=set(local_crates) - {next(iter(local_crates))}
-                        ),
-                        scope=scope,
-                    )
+            for missing in sorted(local_crates):
+                # Continuity binds its version to the local Core record before
+                # the parser compares the complete set of local package names.
+                message = "local package set differs"
+                if missing == "q-periapt-core" and "q-periapt-continuity" in local_crates:
+                    message = "private browser candidate version differs"
+                with self.subTest(scope=scope, missing=missing):
+                    with self.assertRaisesRegex(RustPublishContractError, message):
+                        rust_publish_contract._parse_cargo_lock_scope(
+                            normalized_cargo_lock(local_names=local_crates - {missing}),
+                            scope=scope,
+                        )
         with self.assertRaisesRegex(RustPublishContractError, "unsupported"):
             rust_publish_contract._parse_cargo_lock_scope(
                 workspace,

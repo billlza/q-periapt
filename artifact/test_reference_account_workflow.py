@@ -72,8 +72,12 @@ def validate(text):
     windows = job(text, 'windows-library')
     run = ('        run: cargo test --release --locked --manifest-path '
            'research/continuity-reference-app/Cargo.toml --lib --bins -- --test-threads=4\n')
-    if ('    runs-on: windows-2025\n' not in windows or windows.count(run) != 1
-            or re.search(r'^\s*(?:if|continue-on-error):', windows, re.M)):
+    test_steps = [s for s in windows.split('\n      - ')
+                  if s.startswith('name: Run all reference library and binary tests\n')]
+    if ('    runs-on: windows-2025\n' not in windows or len(test_steps) != 1
+            or test_steps[0].splitlines().count(run.rstrip('\n')) != 1
+            or re.search(r'^    (?:if|continue-on-error):', windows, re.M)
+            or re.search(r'^        (?:if|continue-on-error):', test_steps[0], re.M)):
         raise ValueError('Windows must execute the full reference library and native hosts')
     steps=account.split('\n      - ');owners=[step for step in steps if step.startswith(CONSUMER)]
     validate_lanes(account,steps)
@@ -107,6 +111,10 @@ class ReferenceAccountWorkflowTests(unittest.TestCase):
                 validate(self.text.replace(command, replacement))
         with self.assertRaisesRegex(ValueError, 'original time budget'):
             validate(self.text.replace('    timeout-minutes: 60\n', '    timeout-minutes: 90\n', 1))
+        step = 'name: Run all reference library and binary tests\n'
+        with self.assertRaisesRegex(ValueError, 'execute the full reference library'):
+            validate(self.text.replace(step, step + '        if: false\n'))
+        validate(self.text + '      - name: Report failed test logs\n        if: failure()\n        run: echo diagnostic\n')
 
     def test_both_hosts_require_both_lanes_and_distinct_evidence(self):
         for before,after in (('            lane: exchange\n','            lane: validation\n'),
