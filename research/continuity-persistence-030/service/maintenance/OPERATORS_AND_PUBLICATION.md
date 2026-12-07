@@ -126,3 +126,5 @@
 完整工作流记录与作业状态见 [GitHub Actions](https://github.com/billlza/q-periapt/actions/runs/47748649118)。
 
 解压验证包并运行 `python3 -B verify.py` 即可重新打开接收文件，重算性能倍率和判定，并核对原时钟、测试日志和两种 SSE2 算子的逐区组数据。提供 `--git-checkout /path/to/Q-periapt` 会另外核对三个 Git 树和实际产品补丁。
+
+合并后出现的 Linux 32 设备容量超时和 Android API 23 Maven 限流另有原样复验、请求计时和独立 APK 读回。 [CI 复验记录](evidence/20261207-operators-publication/CI_READBACK.md)
