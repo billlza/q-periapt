@@ -15,7 +15,7 @@ $caseResults = @()
 if ($source.kind -eq 'witness') {
     $binary = Join-Path $PSScriptRoot 'witness-test.exe'
     $cases = @('witness::windows_observation_qualification::standalone_queries_authenticate_each_attempt_without_writing_the_clean_anchor')
-    $env:QPERIAPT_WITNESS_PRIVATE_ROOT = & (Join-Path $PSScriptRoot 'windows-private-test-root.ps1') -Label 'witness030'
+    $env:QPERIAPT_WITNESS_PRIVATE_ROOT = & (Join-Path $PSScriptRoot 'windows-private-test-root.ps1') -Label 'continuity-first-use'
 } elseif ($source.kind -eq 'host') {
     $binary = Join-Path $PSScriptRoot 'host.exe'
     $cases = @('filesystem::ordered_close::tests::original_file_remains_exclusive_after_shutdown_reaches_unlock', 'filesystem::ordered_close::tests::operation_and_worker_errors_withhold_the_reply', 'filesystem::ordered_close::tests::a_resource_refusal_closes_both_real_owners_in_original_order', 'filesystem::ordered_close::tests::missing_close_signal_returns_an_error_and_releases_the_file', 'filesystem::ordered_close::tests::a_deferred_database_shutdown_withholds_the_reply', 'filesystem::ordered_close::tests::a_failed_unlock_preserves_its_error_for_the_handler', 'filesystem::windows::tests::published_database_retains_original_lock_and_committed_state', 'filesystem::windows::tests::explicit_private_creation_and_no_replace_preserve_bytes')
