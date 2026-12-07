@@ -248,6 +248,88 @@ fn device(path: &Path, pin: Pin) -> Result<Device> {
 mod account_root;
 #[path = "replacement_tests.rs"]
 mod device_replacement;
+
+#[test]
+fn standalone_queries_authenticate_each_attempt_without_writing_the_clean_anchor() -> Result<()> {
+    let path = directory()?;
+    let mut owner = provision(&path)?;
+    let pin = owner.prepare()?;
+    let device = device(&path, pin)?;
+    owner.enroll(
+        &device.trust,
+        &device.request,
+        crate::native_device::clock()?,
+    )?;
+    drop(owner);
+
+    let mut anchors = Vec::new();
+    for file in fs::read_dir(&path)? {
+        let file = file?;
+        let name = file.file_name();
+        if name.to_string_lossy().starts_with("witness-")
+            && file.path().extension().is_some_and(|ext| ext == "redb")
+        {
+            anchors.push(file.path());
+        }
+    }
+    let [anchor] = anchors.as_slice() else {
+        return Err("expected one original Witness anchor".into());
+    };
+    let clean = fs::read(anchor)?;
+    let marker = std::time::UNIX_EPOCH + Duration::from_secs(1_000_000);
+    fs::OpenOptions::new()
+        .write(true)
+        .open(anchor)?
+        .set_modified(marker)?;
+    let modified = fs::metadata(anchor)?.modified()?;
+    let cancel = sdk::Cancellation::default();
+    let run = sdk::session_exchange::Run::new(&cancel, Duration::from_secs(30))?;
+    let host = path.join("host.redb");
+    let request = |op| sdk::AnchorRequest::new(&device.pin, device.subject, op, &device.signer);
+    let handle = |wire: &[u8]| Witness::handle_existing_request(&host, [91; 32], wire, &run);
+    let first = request(sdk::AnchorOperation::query())?;
+    let first_reply = handle(first.as_bytes())?;
+    let head = device
+        .pin
+        .verify_reply(&first, &first_reply)?
+        .observed_head();
+    let second = request(sdk::AnchorOperation::query())?;
+    assert!(device.pin.verify_reply(&second, &first_reply).is_err());
+    let mut forged = second.as_bytes().to_vec();
+    *forged.last_mut().ok_or("signature")? ^= 1;
+    assert!(handle(&forged).is_err());
+    assert!(Witness::handle_existing_request(&host, [92; 32], second.as_bytes(), &run).is_err());
+    assert_eq!(
+        device
+            .pin
+            .verify_reply(&second, &handle(second.as_bytes())?)?
+            .observed_head(),
+        head
+    );
+    assert_eq!(fs::read(anchor)?, clean);
+    assert_eq!(
+        fs::metadata(anchor)?.modified()?,
+        modified,
+        "clean queries wrote the anchor"
+    );
+
+    let advance = request(sdk::AnchorOperation::advance(head, [96; 32])?)?;
+    let advanced = device
+        .pin
+        .verify_reply(&advance, &handle(advance.as_bytes())?)?
+        .observed_head();
+    assert_eq!(advanced.revision(), head.revision() + 1);
+    let after = request(sdk::AnchorOperation::query())?;
+    assert_eq!(
+        device
+            .pin
+            .verify_reply(&after, &handle(after.as_bytes())?)?
+            .observed_head(),
+        advanced
+    );
+    Ok(())
+}
+
 #[test]
 fn trusted_enrollment_signed_advance_reopen_and_exact_retry_preserve_head() -> Result<()> {
     let path = directory()?;

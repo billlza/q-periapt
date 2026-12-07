@@ -65,6 +65,52 @@ struct Observation<'a> {
     last: Option<[u8; 32]>,
 }
 
+fn original_observation<'a>(pin: &AnchorPin, frame: &'a [u8]) -> Option<Incoming<'a>> {
+    if crate::anchor::transferred::is_request(frame) {
+        return None;
+    }
+    let request = incoming(pin, frame).ok()?;
+    matches!(
+        request.operation.0,
+        Command::Query | Command::AdmitAuthority(_)
+    )
+    .then_some(request)
+}
+
+impl<'a> Observation<'a> {
+    fn execute(request: Incoming<'a>, entry: &mut Entry, now: u64) -> Result<Self, AnchorError> {
+        let (outcome, changed) = entry.execute(&request, now)?;
+        if changed
+            || !matches!(
+                outcome,
+                AnchorOutcome::Current
+                    | AnchorOutcome::AuthorityCurrent
+                    | AnchorOutcome::AuthorityDenied
+            )
+        {
+            return Err(Error::State.into());
+        }
+        Ok(Self {
+            request,
+            outcome,
+            head: entry.head,
+            last: entry.last,
+        })
+    }
+
+    fn sign(&self, pin: &AnchorPin, signer: &AnchorSigningKey) -> Result<Vec<u8>, AnchorError> {
+        reply(
+            pin,
+            signer,
+            &self.request,
+            self.outcome,
+            self.head,
+            self.last,
+        )
+        .map_err(AnchorError::ReplyUnavailable)
+    }
+}
+
 fn sign_observations(
     observations: &[Observation<'_>],
     pin: &AnchorPin,
@@ -72,17 +118,7 @@ fn sign_observations(
 ) -> Result<Vec<Vec<u8>>, AnchorError> {
     observations
         .iter()
-        .map(|item| {
-            reply(
-                pin,
-                signer,
-                &item.request,
-                item.outcome,
-                item.head,
-                item.last,
-            )
-            .map_err(AnchorError::ReplyUnavailable)
-        })
+        .map(|item| item.sign(pin, signer))
         .collect()
 }
 
@@ -105,6 +141,42 @@ fn try_sign_group(
 mod ready_commands;
 
 impl AnchorStore {
+    /// Answer an original Query or AdmitAuthority on a freshly locked, authenticated anchor.
+    /// A clean anchor is opened read-only. Recovery uses the originally admitted file.
+    /// The caller must pass every `None` to the ordinary handler, which resolves commands,
+    /// transferred anchors and handoffs against their own current state.
+    pub fn try_observe_original<E>(
+        path: &Path,
+        wrapping: &JournalKey,
+        signer: &AnchorSigningKey,
+        identity: AnchorIdentity,
+        wire: &[u8],
+        now: u64,
+        admit: impl FnOnce() -> Result<(), E>,
+    ) -> Result<Option<Vec<u8>>, E>
+    where
+        E: From<AnchorError> + From<q_periapt_host_store::filesystem::PrivateDatabaseError>,
+    {
+        let pin = AnchorPin::new(identity, signer.public_key().map_err(AnchorError::from)?);
+        let Some(request) = original_observation(&pin, wire) else {
+            return Ok(None);
+        };
+        q_periapt_host_store::filesystem::with_ordered_private_database(path, |db| {
+            let tx = db
+                .begin_read()
+                .map_err(storage)
+                .map_err(AnchorError::from)?;
+            let mut image = load_snapshot(tx, wrapping, &pin).map_err(AnchorError::from)?;
+            if image.handoff.is_some() {
+                return Ok((None, ()));
+            }
+            admit()?;
+            let entry = image.authenticated_entry(&request)?;
+            let observation = Observation::execute(request, entry, now)?;
+            Ok((Some(observation.sign(&pin, signer)?), ()))
+        })
+    }
+
     /// Observe two to four pending original Query or AdmitAuthority operations on one live image.
     /// Every request is independently authenticated and each signed reply binds its own attempt.
     /// The exclusive store remains borrowed until both signing tasks finish. No state is written.
@@ -125,18 +197,9 @@ impl AnchorStore {
         let pin = self.pin()?;
         let mut requests = Vec::with_capacity(frames.len());
         for frame in frames {
-            if crate::anchor::transferred::is_request(frame) {
-                return Ok(None);
-            }
-            let Ok(request) = incoming(&pin, frame) else {
+            let Some(request) = original_observation(&pin, frame) else {
                 return Ok(None);
             };
-            if !matches!(
-                request.operation.0,
-                Command::Query | Command::AdmitAuthority(_)
-            ) {
-                return Ok(None);
-            }
             requests.push(request);
         }
         let mut image = self.image()?;
@@ -150,23 +213,7 @@ impl AnchorStore {
                 Err(AnchorError::Rejected(_)) => return Ok(None),
                 Err(error) => return Err(error),
             };
-            let (outcome, changed) = entry.execute(&request, now)?;
-            if changed
-                || !matches!(
-                    outcome,
-                    AnchorOutcome::Current
-                        | AnchorOutcome::AuthorityCurrent
-                        | AnchorOutcome::AuthorityDenied
-                )
-            {
-                return Err(Error::State.into());
-            }
-            observations.push(Observation {
-                request,
-                outcome,
-                head: entry.head,
-                last: entry.last,
-            });
+            observations.push(Observation::execute(request, entry, now)?);
         }
         admit()?;
         let signer = &self.active.as_ref().ok_or(DurableError::Closed)?.signer;

@@ -135,25 +135,25 @@ impl Witness {
         Ok((wrapping, signer))
     }
     fn original_store(&self, config: &Config) -> Result<sdk::AnchorStore> {
-        Self::open_original_store(&self.path, self.identity, config)
+        let (path, wrapping, signer) = Self::original_material(&self.path, config)?;
+        Ok(sdk::AnchorStore::open(
+            &path,
+            wrapping,
+            signer,
+            sdk::AnchorIdentity::from_trusted_state(self.identity)?,
+        )?)
     }
 
-    fn open_original_store(
+    fn original_material(
         path: &Path,
-        identity: [u8; 32],
         config: &Config,
-    ) -> Result<sdk::AnchorStore> {
+    ) -> Result<(PathBuf, sdk::JournalKey, sdk::AnchorSigningKey)> {
         if !matches!(config.phase, Phase::Ready { .. }) {
             return Err("Witness host preparation is incomplete".into());
         }
         let paths = Self::paths(path, config)?;
         let (wrapping, signer) = Self::signer(config, &paths)?;
-        Ok(sdk::AnchorStore::open(
-            &paths.store,
-            wrapping,
-            signer,
-            sdk::AnchorIdentity::from_trusted_state(identity)?,
-        )?)
+        Ok((paths.store, wrapping, signer))
     }
 
     /// Reconcile the original preparation only. Once Ready, missing files fail;
@@ -391,16 +391,30 @@ impl Witness {
         run: &sdk::session_exchange::Run<'_>,
         now: u64,
         config: impl FnOnce() -> Result<Config>,
-    ) -> Result<(Vec<u8>, sdk::AnchorStore)> {
+    ) -> Result<(Vec<u8>, Option<sdk::AnchorStore>)> {
         run.check()?;
         if request.len() != 3674 {
             return Err("Witness request frame size differs".into());
         }
-        let mut store = Self::open_original_store(path, identity, &config()?)?;
+        let (store_path, wrapping, signer) = Self::original_material(path, &config()?)?;
+        let identity = sdk::AnchorIdentity::from_trusted_state(identity)?;
+        if let Some(response) = sdk::AnchorStore::try_observe_original(
+            &store_path,
+            &wrapping,
+            &signer,
+            identity,
+            request,
+            now,
+            || -> Result<()> { Ok(run.check()?) },
+        )? {
+            run.check()?;
+            return Ok((response, None));
+        }
+        let mut store = sdk::AnchorStore::open(&store_path, wrapping, signer, identity)?;
         run.check()?;
         let response = store.handle(request, now)?;
         run.check()?;
-        Ok((response, store))
+        Ok((response, Some(store)))
     }
 }
 fn save(database: &Database, config: &Config) -> Result<()> {

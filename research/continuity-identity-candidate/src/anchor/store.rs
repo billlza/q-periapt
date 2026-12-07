@@ -628,6 +628,13 @@ fn image_digest(bytes: &[u8]) -> [u8; 32] {
 }
 fn load(db: &Database, key: &JournalKey, pin: &AnchorPin) -> Result<Image, DurableError> {
     let tx = db.begin_read().map_err(storage)?;
+    load_snapshot(tx, key, pin)
+}
+fn load_snapshot(
+    tx: redb::ReadTransaction,
+    key: &JournalKey,
+    pin: &AnchorPin,
+) -> Result<Image, DurableError> {
     let tables: Vec<_> = tx
         .list_tables()
         .map_err(storage)?
