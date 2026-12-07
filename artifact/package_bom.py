@@ -9,6 +9,7 @@ import re
 import stat
 import tomllib
 from typing import Any
+from urllib.parse import quote
 
 from evidence_io import EvidenceIOError, load_json_object_snapshot, read_regular_snapshot, parse_strict_json_bytes
 
@@ -92,7 +93,7 @@ def _require(condition: bool, message: str) -> None:
         raise PackageBomError(message)
 
 
-def _load_json(path: pathlib.Path, label: str) -> dict[str, Any]:
+def _load_json(path: pathlib.Path, label: str) -> tuple[dict[str, Any], str]:
     try:
         snapshot = load_json_object_snapshot(
             path, maximum=MAX_BOM_BYTES, label=label
@@ -103,7 +104,7 @@ def _load_json(path: pathlib.Path, label: str) -> dict[str, Any]:
         snapshot.file.data == snapshot.file.data.rstrip() + b"\n",
         f"{label} must end with exactly one terminal LF",
     )
-    return snapshot.value
+    return snapshot.value, snapshot.file.sha256
 
 
 def _walk(value: Any, path: str) -> None:
@@ -117,6 +118,14 @@ def _walk(value: Any, path: str) -> None:
     if isinstance(value, dict):
         for key, child in value.items():
             _require(key not in forbidden_keys, f"non-reproducible BOM key at {path}/{key}")
+            if isinstance(child, str) and path.startswith("SBOM/components/"):
+                # The Cargo version separator and Git's conventional SSH user
+                # can resemble email addresses. Scan all remaining text.
+                if key in {"bom-ref", "purl"}:
+                    child = re.sub(r"^(pkg:cargo/[^@]+|cargo-(?:source|local):[^@]+)@(?=[0-9]+\.)",
+                                   r"\1/", child, count=1)
+                if key == "bom-ref" or (key == "value" and value.get("name") == "cargo:source"):
+                    child = re.sub(r"(^|#)git\+ssh://git@", r"\1git+ssh://git/", child, count=1)
             _walk(child, f"{path}/{key}")
     elif isinstance(value, list):
         for index, child in enumerate(value):
@@ -140,19 +149,46 @@ def _components(document: dict[str, Any], label: str) -> list[dict[str, Any]]:
     component = metadata.get("component")
     _require(
         isinstance(component, dict)
-        and component.get("name") == "q-periapt-hybrid-suite",
+        and component.get("name") == "q-periapt-hybrid-suite"
+        and (label != "SBOM" or component.get("type") == "application"),
         f"{label} component metadata differs",
     )
     components = document.get("components")
     _require(isinstance(components, list) and components, f"{label} components are missing")
     _require(all(isinstance(item, dict) for item in components), f"{label} component is malformed")
     references = [item.get("bom-ref") for item in components if "bom-ref" in item]
+    _require(all(isinstance(ref, str) and ref for ref in references), f"{label} has an invalid bom-ref")
     _require(len(references) == len(set(references)), f"{label} has duplicate bom-ref values")
     _walk(document, label)
     return components
 
 
-def _cargo_lock_components(cargo_lock: pathlib.Path) -> set[tuple[str, str, str]]:
+CRATES_IO = "registry+https://github.com/rust-lang/crates.io-index"
+
+# Published SBOM digests and the source lockfiles used to build them. Those
+# releases predate cargo:source. A modern build must bind each dependency
+# to its actual locked source, even when name and version are unchanged.
+HISTORICAL_CARGO_LOCKS = {
+    # ABI 2 platform releases 0.1.5, 0.2.0, 0.2.1 respectively.
+    "b10699dbfa595ded193a97e04c7eff5d384a28a1d7e1107962c1a02393b9ae56":
+        "18fcdbc66d1090f12f23439fee4370e24a2f0d3b0de5274fa7346c91767dad5c",
+    "8f46fca0b7c21b3be372bd99df03b39a5b085225e2efab9de0b90460b821545f":
+        "360bfbb01fb373080c29450c6e3a7f623253d0d7dda9e698bd1162ccdd0a3528",
+    "7d80012e01b2a839f8e8fa4786d2548f39403fe223e620a3676e76c170d0ee00":
+        "76dea5730857d4d499e13e57e3dd630bb3380c38e48e1b97d1c62beb247ec8e5",
+}
+
+
+def _cargo_identifiers(name: str, version: str, source: str | None) -> tuple[str, str | None]:
+    if source == CRATES_IO:
+        purl = f"pkg:cargo/{quote(name, safe='')}@{quote(version, safe='')}"
+        return purl, purl
+    if source is None:
+        return f"cargo-local:{name}@{version}", None
+    return f"cargo-source:{name}@{version}#{source}", None
+
+
+def _cargo_lock_components(cargo_lock: pathlib.Path) -> tuple[set[tuple[str, str, str | None]], str]:
     try:
         snapshot = read_regular_snapshot(
             cargo_lock, maximum=MAX_BOM_BYTES, label="Cargo.lock for release SBOM"
@@ -160,19 +196,72 @@ def _cargo_lock_components(cargo_lock: pathlib.Path) -> set[tuple[str, str, str]
         document = tomllib.loads(snapshot.data.decode("utf-8"))
     except (EvidenceIOError, UnicodeDecodeError, tomllib.TOMLDecodeError) as exc:
         raise PackageBomError(f"cannot parse Cargo.lock for release SBOM: {exc}") from exc
-    packages = document.get("package")
-    _require(isinstance(packages, list) and packages, "Cargo.lock package list is missing")
-    expected: set[tuple[str, str, str]] = set()
+    format_version = document.get("version")
+    _require(format_version is None or type(format_version) is int and 1 <= format_version <= 4,
+             "unsupported Cargo.lock format version")
+    packages = document.get("package", [])
+    _require(isinstance(packages, list), "Cargo.lock package list is malformed")
+    if "root" in document:
+        packages = [document["root"], *packages]
+    _require(bool(packages), "Cargo.lock package list is missing")
+    expected: set[tuple[str, str, str | None]] = set()
     for package in packages:
         _require(isinstance(package, dict), "Cargo.lock package entry is malformed")
-        name = package.get("name")
-        version = package.get("version")
-        _require(isinstance(name, str) and name, "Cargo.lock package name is missing")
+        name, version, source = package.get("name"), package.get("version"), package.get("source")
+        _require(isinstance(name, str) and name.strip(), "Cargo.lock package name is missing")
         _require(isinstance(version, str) and version, f"Cargo.lock version is missing for {name}")
-        identity = (name, version, f"pkg:cargo/{name}@{version}")
+        _require(source is None or isinstance(source, str) and source.strip(), f"Cargo.lock source is invalid for {name}")
+        identity = (name, version, source)
         _require(identity not in expected, f"Cargo.lock contains duplicate SBOM identity: {name} {version}")
         expected.add(identity)
-    return expected
+    return expected, snapshot.sha256
+
+
+def _verify_sbom(components: list[dict], digest: str, cargo_lock: pathlib.Path | None) -> None:
+    expected = None
+    historical_lock = HISTORICAL_CARGO_LOCKS.get(digest)
+    if cargo_lock is not None:
+        expected, lock_digest = _cargo_lock_components(cargo_lock)
+        if historical_lock is not None:
+            _require(lock_digest == historical_lock, "historical SBOM source Cargo.lock differs")
+
+    actual: set[tuple[str, str, str | None]] = set()
+    legacy_rows = 0
+    for component in components:
+        _require(component.get("type") == "library", "SBOM component is not a library")
+        name, version = component.get("name"), component.get("version")
+        _require(isinstance(name, str) and name.strip(), "SBOM component name is missing")
+        _require(isinstance(version, str) and version, f"SBOM version is missing for {name}")
+        properties = component.get("properties", [])
+        _require(isinstance(properties, list), f"SBOM properties are invalid for {name}")
+        sources = []
+        for prop in properties:
+            _require(isinstance(prop, dict) and isinstance(prop.get("name"), str)
+                     and isinstance(prop.get("value"), str), f"SBOM property is invalid for {name}")
+            if prop["name"] == "cargo:source":
+                sources.append(prop["value"])
+        _require(len(sources) <= 1 and all(value.strip() for value in sources), f"SBOM source is invalid for {name}")
+        source = sources[0] if sources else None
+        ref, purl = _cargo_identifiers(name, version, source)
+        # Without a source lock the archive manifest pins the original file.
+        # A legacy archive may come from a private build. No archive may mix
+        # those bare references with the modern source-qualified rows.
+        if source is None and (cargo_lock is None or historical_lock is not None):
+            bare = f"pkg:cargo/{name}@{version}"
+            if component.get("bom-ref") == bare:
+                ref = purl = bare
+                legacy_rows += 1
+        _require(component.get("bom-ref") == ref, f"SBOM identity differs for {name}")
+        _require(component.get("purl") == purl and (purl is not None or "purl" not in component),
+                 f"SBOM purl differs for {name}")
+        key = (name, version, source)
+        _require(key not in actual, f"SBOM contains duplicate package identity: {name} {version}")
+        actual.add(key)
+    _require(legacy_rows in (0, len(components)), "SBOM mixes historical and current identities")
+    if expected is not None:
+        if legacy_rows:
+            expected = {(name, version, None) for name, version, _ in expected}
+        _require(actual == expected, "SBOM components do not match Cargo.lock package set")
 
 
 def _verify_native_sdk_cbom(document: dict, components: list[dict], profile: BomProfile) -> None:
@@ -234,8 +323,8 @@ def verify(package_root: pathlib.Path, *, cargo_lock: pathlib.Path | None,
         stat.S_ISDIR(metadata.st_mode) and not original.is_symlink(),
         "release package root must be a non-symlink directory",
     )
-    cbom = _load_json(root / "share/q-periapt/bom/cbom.cdx.json", "release CBOM")
-    sbom = _load_json(root / "share/q-periapt/bom/sbom.cdx.json", "release SBOM")
+    cbom, _ = _load_json(root / "share/q-periapt/bom/cbom.cdx.json", "release CBOM")
+    sbom, digest = _load_json(root / "share/q-periapt/bom/sbom.cdx.json", "release SBOM")
     cbom_components = _components(cbom, "CBOM")
     sbom_components = _components(sbom, "SBOM")
 
@@ -260,22 +349,5 @@ def verify(package_root: pathlib.Path, *, cargo_lock: pathlib.Path | None,
     else:
         _require(seen_crypto == EXPECTED_CRYPTO_ASSETS, "CBOM cryptographic asset inventory differs")
 
-    actual_sbom: set[tuple[str, str, str]] = set()
-    for component in sbom_components:
-        _require(component.get("type") == "library", "SBOM component is not a library")
-        name = component.get("name")
-        version = component.get("version")
-        purl = component.get("purl")
-        _require(isinstance(name, str) and name, "SBOM component name is missing")
-        _require(isinstance(version, str) and version, f"SBOM version is missing for {name}")
-        expected_purl = f"pkg:cargo/{name}@{version}"
-        _require(purl == expected_purl and component.get("bom-ref") == expected_purl, f"SBOM identity differs for {name}")
-        identity = (name, version, expected_purl)
-        _require(identity not in actual_sbom, f"SBOM contains duplicate package identity: {name} {version}")
-        actual_sbom.add(identity)
-    if cargo_lock is not None:
-        _require(
-            actual_sbom == _cargo_lock_components(cargo_lock.resolve(strict=True)),
-            "SBOM components do not match Cargo.lock package set",
-        )
-    return {"cbom_components": len(seen_crypto), "sbom_components": len(actual_sbom)}
+    _verify_sbom(sbom_components, digest, cargo_lock)
+    return {"cbom_components": len(seen_crypto), "sbom_components": len(sbom_components)}
