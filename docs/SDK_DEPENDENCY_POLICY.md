@@ -20,6 +20,12 @@ downgrade. Its Linux distribution selects `kbkdf` 0.1.0-rc.1 and
 lack the standalone license texts required by the existing service package
 verifier. [Service package evidence requirements](continuity/SERVICE_DISTRIBUTION_0_2.md)
 
+The 0.3.0 development workspace and its native reference services select
+`serde_json` 1.0.157 for the fixes to JSON validation and nesting limits.
+[RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649.html)
+and [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650.html)
+describe the affected inputs.
+
 Use the newest stable compiler and dependencies that pass the SDK's actual
 contracts. Pin the selected versions and checksums for reproducible qualification.
 A new upstream version is a candidate for validation, not evidence that all
