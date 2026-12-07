@@ -1,0 +1,165 @@
+{
+  "coverage": "All registered library cases and all native binary cases. The private-parent and forced-termination cases use platform-native resources. The cutover case crosses actual signed policy expiry. The original Witness recovery deadline is 30 seconds.",
+  "development": {
+    "base": "c1ae1aa946229210437b2bebc1dd153a4d534318",
+    "branch": "development/0.3.0",
+    "head": "cba2b4fc90a9f58e365104f57f0d9034091a6d6a",
+    "merge": "9708dab50abc86657f44e474d4f2c4e18a4b1101",
+    "merged_at": "2026-12-07T14:20:47Z",
+    "tree": "e62cfe848d0c12090fc9a8a707fb0c32035b0bfe",
+    "url": "https://github.com/billlza/q-periapt/pull/226"
+  },
+  "linux_pr_artifact_suite": {
+    "artifact": 16067477543,
+    "checkout": "c7c829740a046ebde71c10e099b28eb02fe22b12",
+    "job": 146685253433,
+    "pull_request_head": "cba2b4fc90a9f58e365104f57f0d9034091a6d6a",
+    "run": 47835442264,
+    "seconds": 332.921,
+    "sha256": "6a3a8b8b77e797b73a83847a96c0dad708007af3d0eb1148dbb93b66c999b503",
+    "skipped": 8,
+    "tests": 4045,
+    "url": "https://github.com/billlza/q-periapt/actions/runs/47835442264/job/146685253433"
+  },
+  "macOS": {
+    "development": {
+      "case_inventory_exact": true,
+      "clippy": "all-targets, warnings denied",
+      "filtered": 0,
+      "focused_artifact_tests": 142,
+      "ignored": 0,
+      "library": 134,
+      "native_binary_cases": 21,
+      "platform": "macOS arm64",
+      "source": "cba2b4fc90a9f58e365104f57f0d9034091a6d6a",
+      "stdout_sha256": "4e16f65a7c488b802e09e1752bb4feacc577fa32f26ac86a3847b6cb87e71320"
+    },
+    "observation": {
+      "case_inventory_exact": true,
+      "clippy": "all-targets, warnings denied",
+      "filtered": 0,
+      "ignored": 0,
+      "library": 135,
+      "native_binary_cases": 21,
+      "platform": "macOS arm64",
+      "source": "b31c42b0bf99db517a0cdc91a067bd8d9eb27ae2",
+      "stdout_sha256": "eec27c37215fa6ed9e573ac7c0b2fef51e7590801523effedc21892bcb53c153"
+    }
+  },
+  "observation": {
+    "branch": "performance/witness-original-observations-030",
+    "head": "b31c42b0bf99db517a0cdc91a067bd8d9eb27ae2",
+    "previous": "bd2b5500b3ced282c975399d0f18257b69042aec"
+  },
+  "original_compile_failure": {
+    "affected_test_files": [
+      "src/auth/enrollment_tests.rs",
+      "src/auth/enrollment_tests/authority/cutover.rs",
+      "src/auth/enrollment_tests/authority/cutover/fixtures.rs",
+      "src/auth/enrollment_tests/crash.rs",
+      "src/auth/enrollment_tests/grant.rs",
+      "src/auth/enrollment_tests/grant/../../../test_support/witness.rs",
+      "src/auth/enrollment_tests/root_preparation/successor.rs",
+      "src/auth/tests.rs",
+      "src/policy_publisher/renewal_tests.rs",
+      "src/policy_publisher/tests.rs",
+      "src/sdk_authority/tests.rs"
+    ],
+    "commit": "c03bf576e89a347cc7202ea18ba000934d97be5c",
+    "diagnostics": {
+      "error[E0433]": 9,
+      "error[E0599]": 18
+    },
+    "job": "https://github.com/billlza/q-periapt/actions/runs/47821960855/job/146638450033"
+  },
+  "original_expiry_failure_and_controlled_delay": "https://github.com/billlza/q-periapt/blob/770d250f7e4bc77f796336d6cfebc95e5f708723/research/continuity-persistence-030/service/maintenance/evidence/20261207-windows-reference-library/EXPIRY-PROBE.json",
+  "physical_library_suites": {
+    "elevated": false,
+    "filesystem": "NTFS",
+    "independent_receipt_replays": {
+      "Python 3.13.18": {
+        "archive_sha256": "4bfe500ed43ce1a7595d9802c2119b113d04a814a066d778bcef981b9ab2b008",
+        "development": 134,
+        "observation": 135
+      },
+      "Python 3.14.10": {
+        "archive_sha256": "4bfe500ed43ce1a7595d9802c2119b113d04a814a066d778bcef981b9ab2b008",
+        "development": 134,
+        "observation": 135
+      }
+    },
+    "pwsh": "7.7.0",
+    "returned_archive_sha256": "4bfe500ed43ce1a7595d9802c2119b113d04a814a066d778bcef981b9ab2b008",
+    "url": "https://github.com/billlza/q-periapt/blob/770d250f7e4bc77f796336d6cfebc95e5f708723/research/continuity-persistence-030/service/maintenance/evidence/20261207-windows-reference-library/BILL-FINAL-RESULTS.json",
+    "windows_powershell": "5.1.26100.9818"
+  },
+  "scope": "Windows x64 MSVC reference library and native binary tests for 0.3.0 development and the original Witness observation source",
+  "suite_command": "cargo test --release --locked --manifest-path research/continuity-reference-app/Cargo.toml --lib --bins -- --test-threads=4",
+  "windows_ci": {
+    "development_after_merge": {
+      "exe_sha256": "4333dd43eafae437913f7cc5946722ce05fff0701c298fb6d83adf33cebbb100",
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "inventory_sha256": "92e7dcb550f9c967b26f0f3f2de857ac0bcfd554c8379e2062799f6e83addf91",
+      "library": 134,
+      "library_seconds": 307.76,
+      "log_sha256": "2b49d36602f1ce174a322974538bc3c0fc161c0ea5b32cb28c4626724556b8b7",
+      "native_binary_cases": 21,
+      "source": "9708dab50abc86657f44e474d4f2c4e18a4b1101",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/47840786219/job/146703585866"
+    },
+    "development_candidate": {
+      "exe_sha256": "a44748adcdfb355f7bd93525e010ce09860be6b7ad550d2e802004b527261c39",
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "inventory_sha256": "92e7dcb550f9c967b26f0f3f2de857ac0bcfd554c8379e2062799f6e83addf91",
+      "library": 134,
+      "library_seconds": 349.78,
+      "log_sha256": "4fa369a766d9352ab00a84d69ecaaf21e09e0915c1c894d50342cb610ba4998e",
+      "native_binary_cases": 21,
+      "source": "cba2b4fc90a9f58e365104f57f0d9034091a6d6a",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/47835430069/job/146684977577"
+    },
+    "observation_after_fast_forward": {
+      "exe_sha256": "26aced9a2a12ec7c4034c39002ced8d53e1b8dc40a08a90ac4ca4f714345d077",
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "inventory_sha256": "2acc8b10569b779d45fe14c453070a3d90b42ed9337af52be324b59237b2e2ca",
+      "library": 135,
+      "library_seconds": 377.25,
+      "log_sha256": "9d94491c576b28353bdd4d28da2dcd3f1d2e3346b815a4ce781ca0de3385d2ee",
+      "native_binary_cases": 21,
+      "source": "b31c42b0bf99db517a0cdc91a067bd8d9eb27ae2",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/47840267448/job/146701770718"
+    },
+    "observation_candidate": {
+      "exe_sha256": "cbb1127030243dcdc38f03d275487995c8aa6c5b951ecd359a6e5e2f92f1c1e1",
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "inventory_sha256": "2acc8b10569b779d45fe14c453070a3d90b42ed9337af52be324b59237b2e2ca",
+      "library": 135,
+      "library_seconds": 255.22,
+      "log_sha256": "dc2f4113f4def81f7fbfa6db875a04c44c31e1fd6c47a5382c82d5377ff387b7",
+      "native_binary_cases": 21,
+      "source": "b31c42b0bf99db517a0cdc91a067bd8d9eb27ae2",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/47835555642/job/146685425245"
+    },
+    "pull_request_tree": {
+      "exe_sha256": "a6560a766b998c8efcef846813037c3051cf615510c7acb291eaf373b997b57d",
+      "failed": 0,
+      "filtered": 0,
+      "ignored": 0,
+      "inventory_sha256": "92e7dcb550f9c967b26f0f3f2de857ac0bcfd554c8379e2062799f6e83addf91",
+      "library": 134,
+      "library_seconds": 329.63,
+      "log_sha256": "fc9b3584478e946832e62ac4cc41a56ced4dda195f5b7cf36ba827e2853589d7",
+      "native_binary_cases": 21,
+      "source": "c7c829740a046ebde71c10e099b28eb02fe22b12",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/47835442260/job/146685018055"
+    }
+  }
+}
