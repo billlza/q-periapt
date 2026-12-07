@@ -1,0 +1,55 @@
+name: Linux NTT service comparison
+
+on:
+  push:
+    branches: ['research/ntt-service-030']
+  pull_request:
+    paths:
+      - '.github/workflows/ntt-delivery.yml'
+      - 'research/mlkem-forward-ntt/application/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  service:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Obtain the original recipient readers at their measured revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: d31b53340bfc28d30c50bf819ff38ee2c29059dd
+          path: target/ntt-prior
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /research/continuity-persistence-030/service/maintenance/evidence/20261206-installation-waits/STUDY.zip
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        id: study_python
+        with:
+          python-version: "3.14.7"
+          check-latest: false
+          update-environment: false
+      - name: Measure both SDK builds and verify the original receivers
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+          QPERIAPT_PYTHON: ${{ steps.study_python.outputs.python-path }}
+          CARGO_NET_RETRY: "5"
+        run: |
+          set -euo pipefail
+          packet=target/ntt-prior/research/continuity-persistence-030/service/maintenance/evidence/20261206-installation-waits/STUDY.zip
+          sh artifact/python-run.sh research/mlkem-forward-ntt/application/compare.py --prior "$packet" --output target/ntt-service-results
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: forward-ntt-service-linux
+          path: target/ntt-service-results
+          if-no-files-found: error
