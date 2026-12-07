@@ -28,13 +28,15 @@ pub(crate) fn grant_public_read(path: &Path) -> io::Result<()> {
     {
         let system =
             std::env::var_os("SystemRoot").ok_or_else(|| io::Error::other("missing SystemRoot"))?;
-        let status = std::process::Command::new(Path::new(&system).join(r"System32\icacls.exe"))
+        let output = std::process::Command::new(Path::new(&system).join(r"System32\icacls.exe"))
             .arg(path)
             .args(["/grant", "*S-1-1-0:(RX)"])
-            .status()?;
-        if !status.success() {
+            .output()?;
+        if !output.status.success() {
             return Err(io::Error::other(format!(
-                "grant Everyone read on empty test directory: {status}"
+                "grant Everyone read on empty test directory ({}): {}",
+                output.status,
+                String::from_utf8_lossy(&output.stderr)
             )));
         }
         Ok(())
