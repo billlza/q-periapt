@@ -1,0 +1,266 @@
+name: Registered Linux roster capacity replay
+on:
+  push:
+    branches: [qualification/roster-capacity-030]
+  workflow_dispatch:
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+  # Retry transient crates.io download failures; the default is 3.
+  CARGO_NET_RETRY: "10"
+  # Force HTTP/1.1 for registry downloads: cargo's curl hits intermittent "[16] Error in the HTTP2
+  # framing layer" on the runners, which CARGO_NET_RETRY does NOT cover. Disabling multiplexing is
+  # the documented workaround and makes crate fetches deterministic.
+  CARGO_HTTP_MULTIPLEXING: "false"
+
+jobs:
+  continuity-identity-candidate:
+    runs-on: ${{ matrix.os }}
+    # Linux Debug account-root enrollment, other enrollment and the remaining
+    # suite have complementary filters. The 561-case enrollment partition still
+    # made progress when its 90-minute Linux job budget expired; split its 153
+    # account-root cases without dropping tests or increasing the time bound.
+    # Each complete 32-device scenario retains its own budget. The full Debug
+    # suite grew to 1392 library cases and exhausted both Linux job budgets while
+    # still making progress. Keep every case and the original 90-minute bound.
+    # Full Release has a separate unfiltered job on each platform. macOS also
+    # exhausted the combined Debug/Release budget after Debug completed.
+    timeout-minutes: 90
+    env:
+      CARGO_TARGET_DIR: ${{ github.workspace }}/target/continuity-identity-build
+      CAPACITY_TEST: enrollment::tests::witness_renewal::policy_transaction::sessions::fanout::account_roster::native_common_account_roster_capacity_fanout_and_removal
+      ROSTER_CAPACITY_TEST: enrollment::tests::witness_renewal::account_renewal::roster::native_common_account_roster_capacity_original_owners_after_complete_g
+      TIMEFORMAT: 'QPERIAPT_CI_TIME wall_seconds=%R user_seconds=%U system_seconds=%S cpu_percent=%P'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            toolchain: 1.90.0
+            partition: capacity
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: main
+        with:
+          persist-credentials: false
+          ref: c6030b8afaa4b0d5601a3f29fa8bcfc478e922a4
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        if: matrix.toolchain == '1.98.1'
+        with:
+          toolchain: 1.98.1
+          components: clippy,rustfmt
+      - uses: dtolnay/rust-toolchain@fa04a1451ff1842e2626ccb99004d0195b455a88
+        if: matrix.toolchain == '1.90.0'
+        with:
+          toolchain: 1.90.0
+          components: clippy,rustfmt
+      - name: Require Apple Silicon for macOS Continuity
+        if: matrix.os == 'macos-15'
+        run: test "$(uname -m)" = arm64
+      - name: Record native runner capacity
+        shell: bash
+        run: |
+          mkdir -p target/continuity-native-checks
+          {
+            uname -sm
+            if [ "$(uname -s)" = Linux ]; then
+              printf 'online_cpus='; getconf _NPROCESSORS_ONLN
+              grep '^MemTotal:' /proc/meminfo
+              sed -n '/^model name/{p;q;}' /proc/cpuinfo
+            else
+              sysctl hw.ncpu hw.memsize machdep.cpu.brand_string
+            fi
+          } > target/continuity-native-checks/runner-capacity.txt
+      - name: Check and exercise candidate with the selected compiler
+        if: matrix.partition == 'suite'
+        shell: bash
+        env:
+          CANDIDATE_TOOLCHAIN: ${{ matrix.toolchain }}
+        run: |
+          candidate_log=target/continuity-native-checks
+          mkdir -p "$candidate_log"
+          git rev-parse HEAD > "$candidate_log/source-commit.txt"
+          rustc +"$CANDIDATE_TOOLCHAIN" -vV > "$candidate_log/rustc.txt"
+          candidate_manifest=research/continuity-identity-candidate/Cargo.toml
+          cargo +"$CANDIDATE_TOOLCHAIN" check --manifest-path "$candidate_manifest" --all-targets --locked --no-default-features 2>&1 | tee "$candidate_log/check.log"
+          cargo +"$CANDIDATE_TOOLCHAIN" clippy --manifest-path "$candidate_manifest" --all-targets --all-features --locked -- -D warnings 2>&1 | tee "$candidate_log/clippy-all.log"
+          for candidate_feature in control-tls connection-tls; do
+            cargo +"$CANDIDATE_TOOLCHAIN" clippy --manifest-path "$candidate_manifest" --all-targets --no-default-features --features "$candidate_feature" --locked -- -D warnings 2>&1 | tee "$candidate_log/clippy-$candidate_feature.log"
+          done
+          cargo +"$CANDIDATE_TOOLCHAIN" test --manifest-path "$candidate_manifest" --all-features --locked --lib -- --list > "$candidate_log/debug-catalog.txt"
+          test "$(grep -c -F "$CAPACITY_TEST" "$candidate_log/debug-catalog.txt")" = 1
+          test "$(grep -c -F "$ROSTER_CAPACITY_TEST" "$candidate_log/debug-catalog.txt")" = 1
+          candidate_skips=(--skip "$CAPACITY_TEST")
+          if [ "$RUNNER_OS" = Linux ]; then
+            candidate_skips+=(--skip "$ROSTER_CAPACITY_TEST")
+            candidate_skips+=(--skip 'enrollment::')
+          fi
+          # Explicit failure exit lets Bash print timing before preserving the test status.
+          { time cargo +"$CANDIDATE_TOOLCHAIN" test --manifest-path "$candidate_manifest" --all-features --locked -- "${candidate_skips[@]}" --nocapture || exit "$?"; } 2>&1 | tee "$candidate_log/debug.log"
+      - name: Exercise the complete Debug enrollment partition
+        if: startsWith(matrix.partition, 'enrollment-')
+        shell: bash
+        env:
+          CANDIDATE_TOOLCHAIN: ${{ matrix.toolchain }}
+          CANDIDATE_PARTITION: ${{ matrix.partition }}
+        run: |
+          candidate_log=target/continuity-native-checks
+          mkdir -p "$candidate_log"
+          git rev-parse HEAD > "$candidate_log/source-commit.txt"
+          rustc +"$CANDIDATE_TOOLCHAIN" -vV > "$candidate_log/rustc.txt"
+          candidate_manifest=research/continuity-identity-candidate/Cargo.toml
+          cargo +"$CANDIDATE_TOOLCHAIN" test --manifest-path "$candidate_manifest" --all-features --locked --lib -- --list > "$candidate_log/debug-catalog.txt"
+          test "$(grep -c -F "$CAPACITY_TEST" "$candidate_log/debug-catalog.txt")" = 1
+          test "$(grep -c -F "$ROSTER_CAPACITY_TEST" "$candidate_log/debug-catalog.txt")" = 1
+          test "$(grep -c -F 'enrollment::' "$candidate_log/debug-catalog.txt")" -gt 2
+          candidate_skips=(--skip "$CAPACITY_TEST" --skip "$ROSTER_CAPACITY_TEST")
+          case "$CANDIDATE_PARTITION" in
+            enrollment-account-root)
+              candidate_filter='enrollment::account_root::'
+              candidate_skips+=(--skip 'enrollment::account_root::tests::transferred::')
+              ;;
+            enrollment-root-transferred)
+              candidate_filter='enrollment::account_root::tests::transferred::'
+              candidate_skips+=(--skip 'enrollment::account_root::tests::transferred::next_attempt::')
+              ;;
+            enrollment-root-next-attempt)
+              candidate_filter='enrollment::account_root::tests::transferred::next_attempt::'
+              ;;
+            enrollment-other)
+              candidate_filter='enrollment::'
+              candidate_skips+=(--skip 'enrollment::account_root::')
+              ;;
+            *) printf 'Unknown enrollment partition: %s\n' "$CANDIDATE_PARTITION" >&2; exit 1 ;;
+          esac
+          # Record the actual selection across library and non-library targets.
+          cargo +"$CANDIDATE_TOOLCHAIN" test --manifest-path "$candidate_manifest" --all-features --locked "$candidate_filter" -- --list "${candidate_skips[@]}" > "$candidate_log/debug-enrollment-selected-catalog.txt"
+          test "$(grep -c ': test$' "$candidate_log/debug-enrollment-selected-catalog.txt")" -gt 0
+          { time cargo +"$CANDIDATE_TOOLCHAIN" test --manifest-path "$candidate_manifest" --all-features --locked "$candidate_filter" -- "${candidate_skips[@]}" --nocapture || exit "$?"; } 2>&1 | tee "$candidate_log/debug-$CANDIDATE_PARTITION.log"
+          # Positional target filters omit doctests. Run both enrollment
+          # type-isolation doctests explicitly, once across all partitions.
+          if [ "$CANDIDATE_PARTITION" = enrollment-other ]; then
+            { time cargo +"$CANDIDATE_TOOLCHAIN" test --manifest-path "$candidate_manifest" --all-features --locked --doc 'enrollment::' -- --nocapture || exit "$?"; } 2>&1 | tee "$candidate_log/debug-enrollment-doc.log"
+            grep '^test result: ok\. 2 passed; 0 failed; 0 ignored;' "$candidate_log/debug-enrollment-doc.log"
+          fi
+      - name: Exercise the complete Release candidate
+        if: matrix.partition == 'release'
+        shell: bash
+        env:
+          CANDIDATE_TOOLCHAIN: ${{ matrix.toolchain }}
+        run: |
+          candidate_log=target/continuity-native-checks
+          mkdir -p "$candidate_log"
+          git rev-parse HEAD > "$candidate_log/source-commit.txt"
+          rustc +"$CANDIDATE_TOOLCHAIN" -vV > "$candidate_log/rustc.txt"
+          candidate_manifest=research/continuity-identity-candidate/Cargo.toml
+          { time cargo +"$CANDIDATE_TOOLCHAIN" test --manifest-path "$candidate_manifest" --all-features --locked --release -- --nocapture || exit "$?"; } 2>&1 | tee "$candidate_log/release.log"
+      - name: Exercise the complete Debug capacity scenario
+        if: matrix.partition == 'capacity'
+        shell: bash
+        env:
+          CANDIDATE_TOOLCHAIN: ${{ matrix.toolchain }}
+        run: |
+          candidate_log=target/continuity-native-checks
+          mkdir -p "$candidate_log"
+          git rev-parse HEAD > "$candidate_log/source-commit.txt"
+          rustc +"$CANDIDATE_TOOLCHAIN" -vV > "$candidate_log/rustc.txt"
+          candidate_manifest=research/continuity-identity-candidate/Cargo.toml
+          cargo +"$CANDIDATE_TOOLCHAIN" test --manifest-path "$candidate_manifest" --all-features --locked --lib -- --list > "$candidate_log/debug-catalog.txt"
+          test "$(grep -c -F "$CAPACITY_TEST" "$candidate_log/debug-catalog.txt")" = 1
+          { time cargo +"$CANDIDATE_TOOLCHAIN" test --manifest-path "$candidate_manifest" --all-features --locked --lib "$CAPACITY_TEST" -- --exact --nocapture || exit "$?"; } 2>&1 | tee "$candidate_log/debug-capacity.log"
+          grep '^test result: ok\. 1 passed; 0 failed; 0 ignored;' "$candidate_log/debug-capacity.log"
+      - name: Exercise the complete Debug roster capacity scenario
+        if: matrix.partition == 'roster-capacity'
+        shell: bash
+        env:
+          CANDIDATE_TOOLCHAIN: ${{ matrix.toolchain }}
+        run: |
+          candidate_log=target/continuity-native-checks
+          mkdir -p "$candidate_log"
+          git rev-parse HEAD > "$candidate_log/source-commit.txt"
+          rustc +"$CANDIDATE_TOOLCHAIN" -vV > "$candidate_log/rustc.txt"
+          candidate_manifest=research/continuity-identity-candidate/Cargo.toml
+          cargo +"$CANDIDATE_TOOLCHAIN" test --manifest-path "$candidate_manifest" --all-features --locked --lib -- --list > "$candidate_log/debug-catalog.txt"
+          test "$(grep -c -F "$ROSTER_CAPACITY_TEST" "$candidate_log/debug-catalog.txt")" = 1
+          { time cargo +"$CANDIDATE_TOOLCHAIN" test --manifest-path "$candidate_manifest" --all-features --locked --lib "$ROSTER_CAPACITY_TEST" -- --exact --nocapture || exit "$?"; } 2>&1 | tee "$candidate_log/debug-roster-capacity.log"
+          grep '^test result: ok\. 1 passed; 0 failed; 0 ignored;' "$candidate_log/debug-roster-capacity.log"
+      - name: Verify sealed SDK operations with the selected compiler
+        if: matrix.partition == 'suite'
+        shell: bash
+        env:
+          CANDIDATE_TOOLCHAIN: ${{ matrix.toolchain }}
+        run: |
+          cargo +"$CANDIDATE_TOOLCHAIN" clippy --locked -p q-periapt-sdk --features sealed-operations --all-targets -- -D warnings 2>&1 | tee target/continuity-native-checks/sdk-clippy.log
+          { time cargo +"$CANDIDATE_TOOLCHAIN" test --locked -p q-periapt-sdk --features sealed-operations || exit "$?"; } 2>&1 | tee target/continuity-native-checks/sdk-debug.log
+      - name: Verify sealed SDK operations in Release
+        if: matrix.partition == 'release'
+        shell: bash
+        env:
+          CANDIDATE_TOOLCHAIN: ${{ matrix.toolchain }}
+        run: |
+          { time cargo +"$CANDIDATE_TOOLCHAIN" test --locked --release -p q-periapt-sdk --features sealed-operations || exit "$?"; } 2>&1 | tee target/continuity-native-checks/sdk-release.log
+      - name: Check canonical formatting and documentation
+        if: matrix.toolchain == '1.98.1' && matrix.partition == 'suite'
+        shell: bash
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: |
+          cargo +1.98.1 fmt --manifest-path research/continuity-identity-candidate/Cargo.toml --package q-periapt-continuity -- --check 2>&1 | tee target/continuity-native-checks/format.log
+          cargo +1.98.1 doc --manifest-path research/continuity-identity-candidate/Cargo.toml --all-features --locked --no-deps 2>&1 | tee target/continuity-native-checks/doc.log
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        if: matrix.os == 'macos-15' && matrix.partition == 'suite'
+        id: candidate_python
+        with:
+          python-version: "3.14.7"
+          check-latest: false
+          update-environment: false
+      - name: Verify public bytes and both signatures independently
+        if: matrix.os == 'macos-15' && matrix.partition == 'suite'
+        env:
+          QPERIAPT_PYTHON: ${{ steps.candidate_python.outputs.python-path }}
+        run: |
+          mkdir -p target
+          candidate_openssl="$(brew --prefix openssl@3)/bin/openssl"
+          test -x "$candidate_openssl"
+          cargo +1.98.1 build --manifest-path research/continuity-identity-candidate/Cargo.toml --locked --all-features --example contract_report
+          sh artifact/python-run.sh artifact/continuity_contract.py \
+            --consumer "$CARGO_TARGET_DIR/debug/examples/contract_report" \
+            --output target/continuity-wire-contract --stage release
+          cargo +1.98.1 run --manifest-path research/continuity-identity-candidate/Cargo.toml --locked --example public_vectors -- target/continuity-public-vectors --with-anchor --with-rekey
+          sh artifact/python-run.sh research/continuity-identity-candidate/scripts/verify_public_vectors.py \
+            --fixtures target/continuity-public-vectors --output target/continuity-public-verification \
+            --openssl "$candidate_openssl" --with-rekey
+          sh artifact/python-run.sh research/continuity-identity-candidate/scripts/verify_anchor_vectors.py \
+            --fixtures target/continuity-public-vectors --output target/continuity-anchor-verification \
+            --openssl "$candidate_openssl"
+          cargo +1.98.1 build --manifest-path research/continuity-identity-candidate/Cargo.toml --locked --release --all-features --example import_bootstrap_bundle
+          sh artifact/python-run.sh research/continuity-identity-candidate/scripts/exercise_bootstrap_bundle.py \
+            --fixtures target/continuity-public-vectors --consumer "$CARGO_TARGET_DIR/release/examples/import_bootstrap_bundle" \
+            --output target/continuity-bootstrap-bundle-verification
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always() && matrix.os == 'macos-15' && matrix.partition == 'suite'
+        with:
+          name: continuity-public-vectors-${{ github.sha }}
+          path: |
+            target/continuity-public-vectors
+            target/continuity-public-verification
+            target/continuity-anchor-verification
+            target/continuity-bootstrap-bundle-verification
+            target/continuity-wire-contract
+          if-no-files-found: error
+          retention-days: 14
+      - name: Preserve native compiler and test results including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: continuity-native-checks-${{ matrix.os }}-${{ matrix.toolchain }}-${{ matrix.partition }}
+          path: target/continuity-native-checks/
+          if-no-files-found: error
+
+  # Cross-target feature fence for the shipping WASM face and dependency-free core.
