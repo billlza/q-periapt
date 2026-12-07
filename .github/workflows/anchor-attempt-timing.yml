@@ -1,0 +1,46 @@
+name: Anchor attempt phase timing
+on:
+  push:
+    branches: [research/anchor-attempt-timing-030]
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      RUSTFLAGS: -D warnings
+      CARGO_TERM_COLOR: never
+      CARGO_HTTP_MULTIPLEXING: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@fa04a1451ff1842e2626ccb99004d0195b455a88
+        with:
+          toolchain: 1.90.0
+          components: clippy,rustfmt
+      - name: Measure the original 32-member session setup with its existing request deadlines
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -m 700 observed
+          git rev-parse HEAD HEAD^ > observed/sources.txt
+          rustc +1.90.0 -vV > observed/rustc.txt
+          { uname -sm; getconf _NPROCESSORS_ONLN; sed -n '/^model name/{p;q;}' /proc/cpuinfo; } > observed/host.txt
+          manifest=research/continuity-identity-candidate/Cargo.toml
+          test_name=enrollment::tests::witness_renewal::policy_transaction::sessions::fanout::account_roster::registered_capacity_session_setup_timing
+          cargo +1.90.0 test --manifest-path "$manifest" --all-features --locked --lib -- --list > observed/catalog.txt
+          test "$(grep -Fc "$test_name" observed/catalog.txt)" = 1
+          cat /sys/fs/cgroup/cpu.stat > observed/cpu-before.txt
+          cargo +1.90.0 test --manifest-path "$manifest" --all-features --locked --lib "$test_name" -- --exact --nocapture 2>&1 | tee observed/results.log
+          cat /sys/fs/cgroup/cpu.stat > observed/cpu-after.txt
+          grep -Fx 'QPN_SETUP sessions=32' observed/results.log
+          grep '^test result: ok. 1 passed; 0 failed; 0 ignored;' observed/results.log
+      - name: Retain measured phase times and failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: anchor-attempts-linux-190
+          path: observed
+          if-no-files-found: error

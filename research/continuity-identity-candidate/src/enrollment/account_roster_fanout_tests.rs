@@ -535,3 +535,16 @@ fn native_common_account_roster_three_member_fanout_and_removal() {
 fn native_common_account_roster_capacity_fanout_and_removal() {
     cohort(crate::identity::MAX_DEVICES);
 }
+
+#[test]
+fn registered_capacity_session_setup_timing() {
+    let count = crate::identity::MAX_DEVICES;
+    let mut a = endpoint(fixture());
+    let mut peers = recipients_count(&a.f, count);
+    let links = peers
+        .iter_mut()
+        .map(|p| connect(&mut a, p))
+        .collect::<Vec<_>>();
+    assert_eq!(links.len(), count);
+    eprintln!("QPN_SETUP sessions={}", links.len());
+}

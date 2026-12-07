@@ -184,7 +184,9 @@ impl AnchorClient {
         // The in-flight future owns it; only a fully verified, timely reply
         // returns it to this client. Error or future drop erases that owner.
         let signer = self.signer.take().ok_or(Error::Closed)?;
-        let deadline = Instant::now()
+        let observed_start = Instant::now();
+        let mut observed_us = [0u128; 4];
+        let deadline = observed_start
             .checked_add(self.timeout)
             .ok_or_else(|| AnchorClientError::Transport(io::ErrorKind::InvalidInput.into()))?;
         let deadline = self
@@ -192,27 +194,48 @@ impl AnchorClient {
             .constrain_deadline(deadline)
             .map_err(AnchorClientError::Transport)?
             .min(deadline);
-        remaining(deadline).map_err(AnchorClientError::Transport)?;
+        let admitted_time = remaining(deadline);
+        observed_us[0] = observed_start.elapsed().as_micros();
+        if admitted_time.is_err() {
+            eprintln!("QPN_PHASE failed={} budget_us={} ticks={:?}", 0, self.timeout.as_micros(), observed_us);
+        }
+        admitted_time.map_err(AnchorClientError::Transport)?;
         let request = match &self.handoff {
             None => Attempt::Original(AnchorRequest::new(&self.pin, subject, operation, &signer)?),
             Some(authority) => {
                 Attempt::Transferred(authority.request(subject, operation, &signer)?)
             }
         };
-        remaining(deadline).map_err(AnchorClientError::Transport)?;
+        let admitted_time = remaining(deadline);
+        observed_us[1] = observed_start.elapsed().as_micros();
+        if admitted_time.is_err() {
+            eprintln!("QPN_PHASE failed={} budget_us={} ticks={:?}", 1, self.timeout.as_micros(), observed_us);
+        }
+        admitted_time.map_err(AnchorClientError::Transport)?;
         let wire = self
             .transport
             .exchange(request.as_bytes(), deadline)
             .await
             .map_err(AnchorClientError::Transport)?;
-        remaining(deadline).map_err(AnchorClientError::Transport)?;
+        let admitted_time = remaining(deadline);
+        observed_us[2] = observed_start.elapsed().as_micros();
+        if admitted_time.is_err() {
+            eprintln!("QPN_PHASE failed={} budget_us={} ticks={:?}", 2, self.timeout.as_micros(), observed_us);
+        }
+        admitted_time.map_err(AnchorClientError::Transport)?;
         let reply = match (&request, &self.handoff) {
             (Attempt::Original(request), None) => self.pin.verify_reply(request, &wire)?,
             (Attempt::Transferred(request), Some(authority)) => authority.verify(request, &wire)?,
             _ => return Err(Error::State.into()),
         };
-        remaining(deadline).map_err(AnchorClientError::Transport)?;
+        let admitted_time = remaining(deadline);
+        observed_us[3] = observed_start.elapsed().as_micros();
+        if admitted_time.is_err() {
+            eprintln!("QPN_PHASE failed={} budget_us={} ticks={:?}", 3, self.timeout.as_micros(), observed_us);
+        }
+        admitted_time.map_err(AnchorClientError::Transport)?;
         self.signer = Some(signer);
+        eprintln!("QPN_PHASE passed budget_us={} ticks={:?}", self.timeout.as_micros(), observed_us);
         Ok(reply)
     }
 }
