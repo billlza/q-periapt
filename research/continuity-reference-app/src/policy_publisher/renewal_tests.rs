@@ -42,8 +42,7 @@ impl Fixture {
             predecessor: None,
         };
         let device = directory.path().join("device");
-        fs::create_dir(&device)?;
-        fs::set_permissions(&device, fs::Permissions::from_mode(0o700))?;
+        crate::test_support::directories::private_subdir(&device)?;
         let wrap = directory.path().join("device.wrap");
         drop(sdk::JournalKey::provision(&wrap)?);
         let mut owner = NativeDevice::begin(&device, &wrap, invitation.clone(), at)?;

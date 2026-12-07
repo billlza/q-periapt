@@ -16,6 +16,9 @@ use std::{
 mod operator_io;
 #[path = "../outgoing_files.rs"]
 mod outgoing_files;
+#[cfg(test)]
+#[path = "../test_support/directories.rs"]
+mod test_directories;
 use operator_io::{identifier, print, read};
 use outgoing_files::FileTransport;
 use q_periapt_continuity_reference_app::network::TcpTransport;

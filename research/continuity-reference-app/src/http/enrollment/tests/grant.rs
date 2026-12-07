@@ -7,7 +7,6 @@ use q_periapt_continuity_reference_app::{
     policy_publisher::{Anchor, BootstrapMode, Publisher, Request},
     store::Store,
 };
-use std::{fs, os::unix::fs::DirBuilderExt};
 
 #[tokio::test]
 async fn http_retained_grant_lost_response_reopens_exact_original_decision() -> Result {
@@ -41,9 +40,7 @@ async fn http_retained_grant_lost_response_reopens_exact_original_decision() -> 
         .await?
         .checked(200)?;
     let original = invitation(&mut alice, &server, 1).await?;
-    fs::DirBuilder::new()
-        .mode(0o700)
-        .create(path.join("device"))?;
+    crate::test_support::directories::private_subdir(&path.join("device"))?;
     drop(sdk::JournalKey::provision(&path.join("wrap.key"))?);
     let mut device = NativeDevice::begin(
         &path.join("device"),

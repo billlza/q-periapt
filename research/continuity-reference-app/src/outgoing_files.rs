@@ -81,24 +81,19 @@ impl sdk::session_exchange::Transport for FileTransport {
     }
 }
 
-#[cfg(all(test, unix))]
+#[cfg(test)]
 mod tests {
     use super::*;
+    use crate::test_directories::{private_subdir, private_tempdir};
     use sdk::session_exchange::Transport;
-    use std::os::unix::fs::PermissionsExt;
 
     fn fixture() -> Result<FileTransport, Box<dyn std::error::Error>> {
-        let root = tempfile::Builder::new()
-            .prefix("qperiapt-outgoing-files-")
-            .tempdir()?
-            .keep()
-            .canonicalize()?;
-        let requests = root.join("requests");
-        let responses = root.join("responses");
-        for path in [&requests, &responses] {
-            std::fs::create_dir(path)?;
-            std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o700))?;
-        }
+        let directory = private_tempdir()?;
+        let requests = directory.path().join("requests");
+        let responses = directory.path().join("responses");
+        private_subdir(&requests)?;
+        private_subdir(&responses)?;
+        let _retained = directory.keep();
         FileTransport::new(&requests, &responses)
     }
 

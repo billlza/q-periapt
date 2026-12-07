@@ -81,9 +81,7 @@ impl Case {
         host.store.enable_enrollment_extensions()?;
         host.prepare_enrollment_root(&token)?;
         let invitation = host.invite_enrollment(&token, crate::enrollment::random()?)?;
-        fs::DirBuilder::new()
-            .mode(0o700)
-            .create(path.join("device"))?;
+        crate::test_support::directories::private_subdir(&path.join("device"))?;
         drop(sdk::JournalKey::provision(&path.join("wrap.key"))?);
         let mut device = NativeDevice::begin(
             &path.join("device"),
