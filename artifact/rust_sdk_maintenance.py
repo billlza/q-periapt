@@ -34,7 +34,8 @@ def external(lock):
 def exercise_cli(cli, work):
     lock = work / "sample.lock"
     report = work / "sample.json"
-    lock.write_text('version=4\n[[package]]\nname="sample"\nversion="1.0.0"\n')
+    lock.write_text('version=4\n[[package]]\nname="sample"\nversion="1.0.0"\n'
+                    'source="registry+https://github.com/rust-lang/crates.io-index"\n')
     subprocess.run([cli, "sbom", "--lock", lock, "--out", report], check=True, capture_output=True, timeout=30)
     saved = report.read_bytes()
     sdk.require([c["purl"] for c in parse_strict_json_bytes(saved, label="installed SBOM")["components"]] == ["pkg:cargo/sample@1.0.0"],

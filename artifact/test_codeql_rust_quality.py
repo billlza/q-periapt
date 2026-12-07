@@ -1463,6 +1463,14 @@ class CodeQLRustQualityTests(unittest.TestCase):
             tracked,
         )
         for sdk_source in (
+            "crates/q-periapt-host-store/src/filesystem/ordered_close.rs",
+            "crates/q-periapt-host-store/src/filesystem/ordered_close/snapshot.rs",
+            "crates/q-periapt-host-store/src/filesystem/ordered_close/tests.rs",
+            "crates/q-periapt-host-store/src/filesystem/ordered_close/tests/host_snapshot.rs",
+            "research/continuity-identity-candidate/src/anchor/store/mixed_commands_tests.rs",
+            "research/continuity-identity-candidate/src/anchor/store/ready_commands.rs",
+            "research/continuity-identity-candidate/src/anchor/store/ready_reads.rs",
+            "research/continuity-identity-candidate/src/durable/tests/commit_syncs.rs",
             "research/continuity-openssl-peer/native/src/fixture.rs",
             "research/continuity-openssl-peer/native/src/enrolled_peer.rs",
             "research/continuity-openssl-peer/native/src/journal.rs",
@@ -1758,8 +1766,8 @@ class CodeQLRustQualityTests(unittest.TestCase):
         tracked = codeql_rust_quality.tracked_rust_paths()
         pinned = codeql_rust_quality.pinned_archive_sources()
         self.assertEqual(len(pinned), 68)
-        self.assertEqual(len(tracked - pinned.keys()), 1188)
-        self.assertEqual(len(tracked), 1256)
+        self.assertEqual(len(tracked - pinned.keys()), 1196)
+        self.assertEqual(len(tracked), 1264)
         umask_test = "services/q-periapt-policy-agent/tests/private_file_umask.rs"
         self.assertIn(umask_test, tracked)
         self.assertEqual(codeql_rust_quality.validate_archive_inventory(codeql_rust_quality.REPOSITORY_ROOT, tracked), frozenset(pinned))

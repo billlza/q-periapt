@@ -75,8 +75,12 @@ def validate_resolution(metadata: dict, consumer: Path, lock: bytes, original: b
     resolved, expected = sdk.external_lock(lock), sdk.external_lock(original)
     sdk.require(all(expected.get(k) == v for k, v in resolved.items()),
                 "maintenance consumer changed external dependency identities")
-    sdk.require({("redb", "2.6.4"), ("redb", "4.3.0"), ("twox-hash", "2.1.5")} <= resolved.keys(),
-                "maintenance dependency closure is incomplete")
+    cli_manifest = tomllib.loads(sdk.snapshot(ROOT / "crates" / NAME / "Cargo.toml").data.decode())
+    for alias, name in (("redb", "redb"), ("redb-legacy", "redb"), ("twox-hash", "twox-hash")):
+        dependency = cli_manifest["dependencies"][alias]
+        pin = dependency["version"]
+        sdk.require(dependency.get("package", alias) == name and pin.startswith("=")
+                    and (name, pin[1:]) in resolved, f"maintenance dependency closure is incomplete: {alias} {pin}")
     return {"local_packages": sorted(local), "external_packages": len(resolved),
             "lockfile_sha256": hashlib.sha256(lock).hexdigest()}
 

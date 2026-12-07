@@ -761,10 +761,10 @@ PY
 validate_license_and_boms() {
 	package_root=$1
 	python3 - "$ROOT" "$package_root" "$VERIFY_ONLY" "$C_PACKAGE_PROFILE" <<'PY'
-import json
 import pathlib
-import re
 import sys
+
+from package_bom import BomProfile, verify
 
 root = pathlib.Path(sys.argv[1]).resolve()
 package_root = pathlib.Path(sys.argv[2]).resolve()
@@ -779,11 +779,6 @@ def read_text(rel: str) -> str:
     path = package_root / rel
     require(path.is_file(), f"missing package file: {rel}")
     return path.read_text(encoding="utf-8")
-
-def load_json(rel: str):
-    path = package_root / rel
-    require(path.is_file(), f"missing package file: {rel}")
-    return json.loads(path.read_text(encoding="utf-8"))
 
 license_text = read_text("LICENSE")
 apache_text = read_text("LICENSES/Apache-2.0.txt")
@@ -825,122 +820,11 @@ require(vendor_commit in vendor_provenance, "mlkem-native provenance commit is m
 require(vendor_archive in vendor_provenance, "mlkem-native provenance archive hash is missing")
 
 if profile == "sdk-021":
-    from package_bom import BomProfile, verify
-    verify(package_root, cargo_lock=None if verify_only else root / "Cargo.lock", profile=BomProfile.NATIVE_SDK_021)
     require((package_root / "LICENSES/Rust-1.98.1-library.html").read_bytes() ==
             (root / "LICENSES/Rust-1.98.1-library.html").read_bytes(), "Rust standard-library notice differs")
-    raise SystemExit(0)
 
-bad_value = re.compile(
-    r"(/Users/|/home/|/private/|[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}|BEGIN .*PRIVATE KEY|AKIA[0-9A-Z]{16}|(?:api|auth|access|secret)[_-]?token\s*[:=]|password\s*[:=])",
-    re.IGNORECASE,
-)
-bad_keys = {"timestamp", "generated_at", "serialNumber"}
-
-def walk(value, path: str) -> None:
-    if isinstance(value, dict):
-        for key, child in value.items():
-            require(key not in bad_keys, f"non-reproducible BOM key at {path}/{key}")
-            walk(child, f"{path}/{key}")
-    elif isinstance(value, list):
-        for idx, child in enumerate(value):
-            walk(child, f"{path}/{idx}")
-    elif isinstance(value, str):
-        require(not bad_value.search(value), f"sensitive or nonportable BOM value at {path}: {value[:120]}")
-
-def validate_cyclonedx(data, rel: str):
-    require(data.get("bomFormat") == "CycloneDX", f"{rel} is not CycloneDX")
-    require(data.get("specVersion") == "1.6", f"{rel} is not CycloneDX 1.6")
-    require(isinstance(data.get("version"), int) and data["version"] > 0, f"{rel} version must be a positive integer")
-    metadata = data.get("metadata")
-    require(isinstance(metadata, dict), f"{rel} metadata missing")
-    component = metadata.get("component")
-    require(isinstance(component, dict) and component.get("name") == "q-periapt-hybrid-suite", f"{rel} component metadata mismatch")
-    components = data.get("components")
-    require(isinstance(components, list) and components, f"{rel} components missing")
-    refs = [component.get("bom-ref") for component in components if isinstance(component, dict) and "bom-ref" in component]
-    require(len(refs) == len(set(refs)), f"{rel} duplicate bom-ref")
-    walk(data, rel)
-    return components
-
-cbom = load_json("share/q-periapt/bom/cbom.cdx.json")
-sbom = load_json("share/q-periapt/bom/sbom.cdx.json")
-cbom_components = validate_cyclonedx(cbom, "share/q-periapt/bom/cbom.cdx.json")
-sbom_components = validate_cyclonedx(sbom, "share/q-periapt/bom/sbom.cdx.json")
-
-# The package is built with default features, so this is the default backend
-# set: the SLH-DSA parameter sets live behind q-periapt-backends' off-by-default
-# `slh-dsa` feature and are not in this package. What ties this list to the
-# implementation rather than to itself is that the CLI derives each row from the
-# backend crates it links rather than transcribing them, checked by its own
-# `the_cbom_lists_exactly_the_algorithms_the_shipped_backends_report`; this
-# assertion then pins that the packaged file is the CBOM that build emits.
-expected_crypto = {
-    "ML-KEM-512",
-    "ML-KEM-768",
-    "ML-KEM-1024",
-    "X25519",
-    "ML-DSA-44",
-    "ML-DSA-65",
-    "ML-DSA-87",
-    "SHA3-256",
-    "SHAKE-256",
-}
-seen_crypto = set()
-for component in cbom_components:
-    require(component.get("type") == "cryptographic-asset", "CBOM component is not a cryptographic asset")
-    name = component.get("name")
-    seen_crypto.add(name)
-    crypto = component.get("cryptoProperties")
-    require(isinstance(crypto, dict) and crypto.get("assetType") == "algorithm", f"CBOM cryptoProperties missing for {name}")
-    algo = crypto.get("algorithmProperties")
-    require(isinstance(algo, dict), f"CBOM algorithmProperties missing for {name}")
-    require(isinstance(algo.get("primitive"), str) and algo["primitive"], f"CBOM primitive missing for {name}")
-    require(algo.get("parameterSetIdentifier") == name, f"CBOM parameterSetIdentifier mismatch for {name}")
-    require(isinstance(algo.get("cryptoFunctions"), list) and algo["cryptoFunctions"], f"CBOM cryptoFunctions missing for {name}")
-    require(isinstance(algo.get("nistQuantumSecurityLevel"), int), f"CBOM NIST level missing for {name}")
-require(
-    seen_crypto == expected_crypto,
-    "CBOM asset inventory mismatch: "
-    f"missing={sorted(expected_crypto - seen_crypto)} "
-    f"unexpected={sorted(seen_crypto - expected_crypto)}",
-)
-
-actual_sbom = set()
-for component in sbom_components:
-    require(component.get("type") == "library", "SBOM component is not a library")
-    name = component.get("name")
-    version = component.get("version")
-    purl = component.get("purl")
-    bom_ref = component.get("bom-ref")
-    require(isinstance(name, str) and name, "SBOM component name missing")
-    require(isinstance(version, str) and version, f"SBOM component version missing for {name}")
-    require(purl == f"pkg:cargo/{name}@{version}", f"SBOM purl mismatch for {name}")
-    require(bom_ref == purl, f"SBOM bom-ref mismatch for {name}")
-    actual_sbom.add((name, version, purl))
-require(len(actual_sbom) == len(sbom_components), "SBOM contains duplicate package identities")
-if not verify_only:
-    lock_components = []
-    name = version = None
-    in_package = False
-    for raw in (root / "Cargo.lock").read_text(encoding="utf-8").splitlines():
-        line = raw.strip()
-        if line == "[[package]]":
-            if name and version:
-                lock_components.append((name, version))
-            name = version = None
-            in_package = True
-        elif in_package and line.startswith("name = "):
-            name = line.removeprefix("name = ").strip('"')
-        elif in_package and line.startswith("version = "):
-            version = line.removeprefix("version = ").strip('"')
-    if name and version:
-        lock_components.append((name, version))
-    expected_sbom = {
-        (name, version, f"pkg:cargo/{name}@{version}")
-        for name, version in lock_components
-    }
-    require(actual_sbom == expected_sbom, "SBOM components do not match Cargo.lock package set")
+verify(package_root, cargo_lock=None if verify_only else root / "Cargo.lock",
+       profile=BomProfile.NATIVE_SDK_021 if profile == "sdk-021" else BomProfile.BACKENDS_V0_1_5)
 PY
 }
 
@@ -1182,10 +1066,10 @@ fi
 
 if [ "$C_PACKAGE_PROFILE" = "sdk-021" ]; then
 	cargo_for_package run --release --locked --quiet -p q-periapt-cli --features sdk-cbom --bin qperiapt -- cbom --native-sdk >"$tmp_cbom"
-	cargo_for_package run --release --locked --quiet -p q-periapt-cli --features sdk-cbom --bin qperiapt -- sbom --lock Cargo.lock >"$tmp_sbom"
+	cargo_for_package run --release --locked --quiet -p q-periapt-cli --features sdk-cbom --bin qperiapt -- sbom --subject q-periapt-hybrid-suite --lock Cargo.lock >"$tmp_sbom"
 else
 	cargo run --locked --quiet -p q-periapt-cli --bin qperiapt -- cbom >"$tmp_cbom"
-	cargo run --locked --quiet -p q-periapt-cli --bin qperiapt -- sbom --lock Cargo.lock >"$tmp_sbom"
+	cargo run --locked --quiet -p q-periapt-cli --bin qperiapt -- sbom --subject q-periapt-hybrid-suite --lock Cargo.lock >"$tmp_sbom"
 fi
 cp "$tmp_cbom" "$PACKAGE_DIR/share/q-periapt/bom/cbom.cdx.json"
 cp "$tmp_sbom" "$PACKAGE_DIR/share/q-periapt/bom/sbom.cdx.json"

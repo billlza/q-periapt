@@ -2,7 +2,9 @@
 
 mod report_file;
 use clap::{Parser, Subcommand};
-use q_periapt_cli::{cbom, scan, scan_report_to_json, try_sbom, ScanError, ScanReport};
+use q_periapt_cli::{
+    cbom, scan, scan_report_to_json, try_sbom_with_subject, ScanError, ScanReport,
+};
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -65,6 +67,9 @@ enum Cmd {
     },
     /// Emit a CycloneDX SBOM derived from a Cargo.lock.
     Sbom {
+        /// Application described by this inventory. Omit for a lockfile-only inventory.
+        #[arg(long, value_parser = clap::builder::NonEmptyStringValueParser::new())]
+        subject: Option<String>,
         /// Path to Cargo.lock.
         #[arg(long, default_value = "Cargo.lock")]
         lock: PathBuf,
@@ -269,8 +274,8 @@ fn main() -> ExitCode {
                 ExitCode::FAILURE
             }
         }
-        Cmd::Sbom { lock, out } => match std::fs::read_to_string(&lock) {
-            Ok(text) => match try_sbom(&text) {
+        Cmd::Sbom { lock, subject, out } => match std::fs::read_to_string(&lock) {
+            Ok(text) => match try_sbom_with_subject(&text, subject.as_deref()) {
                 Ok(bom) => emit(&bom, out.as_deref()),
                 Err(error) => {
                     eprintln!("error: invalid lockfile {}: {error}", lock.display());
