@@ -525,6 +525,12 @@ jobs:
           Copy-Item -LiteralPath $tests[0].executable -Destination $exe
           $list = & $exe --list --format terse
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($required in @(
+            'auth::tests::public_parent_is_rejected_before_any_account_database_is_published',
+            'witness::tests::original_preparation_survives_every_published_phase_and_process_kill'
+          )) {
+            if ($list -cnotcontains ($required + ': test')) { throw "Missing Windows regression: $required" }
+          }
           $list | Set-Content -LiteralPath (Join-Path $out.FullName 'inventory.txt') -Encoding utf8NoBOM
           $source = git rev-parse HEAD
           if ($LASTEXITCODE -ne 0 -or $source -cne $env:GITHUB_SHA) { throw 'Wrong source revision' }

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 use super::*;
 use std::{
-    os::unix::process::ExitStatusExt,
     process::{Child, Command, Stdio},
     time::Duration,
 };
@@ -221,9 +220,7 @@ pub(super) fn kill_at(path: &Path, boundary: &str, work: Work) -> Result<Vec<u8>
         }
         std::thread::sleep(Duration::from_millis(20));
     }
-    child.0.kill()?;
-    let status = child.0.wait()?;
-    assert_eq!(status.signal(), Some(9), "actual SIGKILL is required");
+    crate::library_test_support::kill_at_boundary(&mut child.0)?;
     Ok(fs::read(marker)?)
 }
 

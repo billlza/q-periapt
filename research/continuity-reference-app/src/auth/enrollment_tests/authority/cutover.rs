@@ -127,7 +127,7 @@ impl Target {
             "native-{}",
             URL_SAFE_NO_PAD.encode(invitation.operation)
         ));
-        fs::DirBuilder::new().mode(0o700).create(&device_path)?;
+        crate::test_support::directories::private_subdir(&device_path)?;
         let wrapping = device_path.join("wrap.key");
         drop(sdk::JournalKey::provision(&wrapping)?);
         let mut owner = NativeDevice::begin(&device_path, &wrapping, invitation.clone(), now()?)?;

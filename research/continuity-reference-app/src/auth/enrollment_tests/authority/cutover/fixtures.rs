@@ -2,20 +2,15 @@
 //! Public original inputs from an authenticated host with one retained policy family.
 use super::*;
 use std::io::Write;
-use std::os::unix::fs::OpenOptionsExt;
 
 fn save(root: &Path, name: &str, value: &impl serde::Serialize) -> Result<()> {
     let file = root.join(name);
     if let Some(parent) = file.parent() {
         if parent != root && !parent.exists() {
-            fs::DirBuilder::new().mode(0o700).create(parent)?;
+            crate::test_support::directories::private_subdir(parent)?;
         }
     }
-    let mut output = fs::OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .mode(0o600)
-        .open(file)?;
+    let mut output = crate::library_test_support::create_file(&file)?;
     output.write_all(&serde_json::to_vec(value)?)?;
     output.sync_all()?;
     Ok(())
@@ -75,9 +70,9 @@ fn original_root_registry_fixture_child() -> Result {
         },
     )?;
     assert_eq!(c.host.enrollment_root(&c.token)?, next.root);
-    fs::DirBuilder::new().mode(0o700).create(&output)?;
+    crate::test_support::directories::private_subdir(&output)?;
     let root = output.join("replan");
-    fs::DirBuilder::new().mode(0o700).create(&root)?;
+    crate::test_support::directories::private_subdir(&root)?;
     for (name, value) in [
         ("old-trust.json", serde_json::to_value(&old)?),
         ("old-request.json", serde_json::to_value(&old_request)?),
@@ -161,7 +156,7 @@ fn exact_closure(output: &Path) -> Result<()> {
     assert!(matches!(closed, AccountRootOutcome::Closed { .. }));
     assert_eq!(old.account.family, target.root.family);
     let root = output.join("close");
-    fs::DirBuilder::new().mode(0o700).create(&root)?;
+    crate::test_support::directories::private_subdir(&root)?;
     for (name, value) in [
         ("old-trust.json", serde_json::to_value(&old)?),
         ("old-request.json", serde_json::to_value(&old_request)?),

@@ -6,16 +6,13 @@ use crate::{
 };
 use std::{
     fs,
-    os::unix::fs::{OpenOptionsExt, PermissionsExt},
     path::PathBuf,
     process::{Command, Stdio},
     time::{Duration, Instant},
 };
 
 fn directory() -> Result<PathBuf> {
-    let path = tempfile::Builder::new()
-        .permissions(fs::Permissions::from_mode(0o700))
-        .tempdir()?
+    let path = crate::test_support::directories::private_tempdir()?
         .keep()
         .canonicalize()?;
     eprintln!("Retained witness host fixture: {}", path.display());
@@ -49,11 +46,7 @@ fn original_preparation_survives_every_published_phase_and_process_kill() -> Res
         let path = directory()?;
         drop(provision(&path)?);
         let marker = path.join("boundary");
-        let log = fs::OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .mode(0o600)
-            .open(path.join("child.log"))?;
+        let log = crate::library_test_support::create_file(&path.join("child.log"))?;
         let mut child = Command::new(std::env::current_exe()?)
             .args([
                 "--exact",
@@ -78,8 +71,7 @@ fn original_preparation_survives_every_published_phase_and_process_kill() -> Res
             }
             std::thread::sleep(Duration::from_millis(10));
         }
-        child.kill()?;
-        assert!(!child.wait()?.success());
+        crate::library_test_support::kill_at_boundary(&mut child)?;
         // Files published before the kill must not change on preparation retry.
         let retained: Vec<_> = fs::read_dir(&path)?
             .map(|entry| entry.map(|e| e.path()))
@@ -134,12 +126,7 @@ fn ready_preparation_never_regenerates_missing_or_corrupt_state() -> Result<()> 
         // Keep both the original and deliberately corrupt file in this fixture.
         let mut bytes = fs::read(&retained)?;
         *bytes.first_mut().ok_or("original bytes")? ^= 1;
-        fs::OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .mode(0o600)
-            .open(&file)?
-            .write_all(&bytes)?;
+        crate::library_test_support::create_file(&file)?.write_all(&bytes)?;
         let mut owner = open(&path)?;
         assert!(owner.prepare().is_err(), "accepted corrupt {extension}");
         assert_eq!(fs::read(&file)?, bytes);

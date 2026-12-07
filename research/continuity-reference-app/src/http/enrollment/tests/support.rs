@@ -6,7 +6,6 @@ use q_periapt_continuity_identity_candidate as sdk;
 use q_periapt_continuity_reference_app::{auth::Service, enrollment::Invitation, store::Store};
 use std::{
     net::SocketAddr,
-    os::unix::fs::{DirBuilderExt, PermissionsExt},
     path::Path,
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
@@ -84,17 +83,15 @@ impl Server {
         Ok(())
     }
 }
-pub fn directory() -> Result<tempfile::TempDir> {
-    Ok(tempfile::Builder::new()
-        .permissions(std::fs::Permissions::from_mode(0o700))
-        .tempdir()?)
+pub fn directory() -> Result<crate::test_support::directories::TestDirectory> {
+    Ok(crate::test_support::directories::private_tempdir()?)
 }
 pub fn device_request(
     path: &Path,
     invitation: &Invitation,
 ) -> Result<(sdk::EnrollmentPaths, Vec<u8>)> {
     let directory = path.join(URL_SAFE_NO_PAD.encode(invitation.operation));
-    std::fs::DirBuilder::new().mode(0o700).create(&directory)?;
+    crate::test_support::directories::private_subdir(&directory)?;
     drop(sdk::JournalKey::provision(&directory.join("wrap.key"))?);
     let paths = sdk::EnrollmentPaths::new(
         &directory.join("wrap.key"),

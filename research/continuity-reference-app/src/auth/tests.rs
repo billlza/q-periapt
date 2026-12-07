@@ -2,15 +2,13 @@
 //! Real WebAuthn signature exercises with a software test authenticator. Its UV
 //! flag is simulated by the upstream test backend; these are not hardware proofs.
 use super::*;
-use std::{error::Error as StdError, os::unix::fs::PermissionsExt};
-use tempfile::TempDir;
+use crate::test_support::directories::{private_tempdir, TestDirectory};
+use std::error::Error as StdError;
 use webauthn_authenticator_rs::{softpasskey::SoftPasskey, WebauthnAuthenticator};
 pub(super) type Result<T = ()> = std::result::Result<T, Box<dyn StdError>>;
 pub(super) const ORIGIN: &str = "http://localhost:8087";
-pub(super) fn service() -> Result<(TempDir, Service)> {
-    let directory = tempfile::Builder::new()
-        .permissions(std::fs::Permissions::from_mode(0o700))
-        .tempdir()?;
+pub(super) fn service() -> Result<(TestDirectory, Service)> {
+    let directory = private_tempdir()?;
     let path = directory.path().canonicalize()?.join("accounts.redb");
     let store = Store::provision(&path, ORIGIN)?;
     let webauthn = WebauthnBuilder::new("localhost", &Url::parse(ORIGIN)?)?.build()?;
@@ -155,9 +153,8 @@ fn registration_race_cannot_replace_original_account() -> Result {
 
 #[test]
 fn public_parent_is_rejected_before_any_account_database_is_published() -> Result {
-    let directory = tempfile::Builder::new()
-        .permissions(std::fs::Permissions::from_mode(0o755))
-        .tempdir()?;
+    let directory = private_tempdir()?;
+    crate::library_test_support::grant_public_read(directory.path())?;
     let path = directory.path().canonicalize()?.join("accounts.redb");
     assert!(Store::provision(&path, ORIGIN).is_err());
     assert!(!path.exists());

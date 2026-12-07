@@ -2,10 +2,8 @@
 //! Shared test-only framed TCP witness, with explicit independent approval.
 use super::{clock, sdk};
 use std::{
-    fs,
     io::{Read, Write},
     net::{SocketAddr, TcpListener, TcpStream},
-    os::unix::fs::PermissionsExt,
     sync::{
         atomic::{AtomicBool, Ordering},
         Arc, Mutex,
@@ -39,12 +37,9 @@ pub(crate) struct Server {
 }
 impl Server {
     pub(crate) fn start() -> Result<Self> {
-        let dir = tempfile::Builder::new()
-            .permissions(fs::Permissions::from_mode(0o700))
-            .tempdir()?
-            .keep()
-            .canonicalize()?;
-        eprintln!("Retained grant witness fixture: {}", dir.display());
+        let dir = crate::test_support::directories::private_tempdir()?;
+        eprintln!("Retained grant witness fixture: {}", dir.path().display());
+        let dir = dir.keep();
         let store = sdk::AnchorStore::provision(
             &dir.join("witness.redb"),
             sdk::JournalKey::provision(&dir.join("wrap.key"))?,
