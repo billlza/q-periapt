@@ -1,0 +1,66 @@
+{
+  "development": {
+    "architecture": "AMD64",
+    "completed": "2026-12-07T13:17:47.5301237Z",
+    "elevated": false,
+    "host": "BILL",
+    "input_url": "https://raw.githubusercontent.com/billlza/q-periapt/2ac3e3c98a459a686f8da6ade89b729117203f22/research/continuity-persistence-030/service/maintenance/evidence/20261207-windows-reference-library/REFERENCE-TESTS-5b73fb3b.zip",
+    "ntfs": "NTFS",
+    "package_sha256": "c63ce7d056924da22ece76abf68e21eae9d9c4cc0de53df96ed147cc79c8182e",
+    "pwsh": "7.7.0",
+    "receipt": "BILL-development.zip",
+    "receipt_sha256": "29e7d77b3c09a08e72ae8e91c0156a12b146ba460ad7b0b242efb3ff8260c471",
+    "started": "2026-12-07T13:16:50.8756573Z",
+    "subjects": {
+      "development": {
+        "exe_sha256": "a636bc78054b7a80030ff9b18ca20d48b2d9b1fbdfedcf97b147e4602459a29b",
+        "failed": 0,
+        "filtered": 0,
+        "github_job": 146650864270,
+        "github_run": 47825319405,
+        "ignored": 0,
+        "library_seconds": 54.59,
+        "parent": "c1ae1aa946229210437b2bebc1dd153a4d534318",
+        "passed": 134,
+        "seconds": 54.6240828,
+        "source": "5b73fb3bdbfde902b03711dd5fe535930a245f75",
+        "stdout_sha256": "0723201e935857475069a8106d3ff2cb7739eccdcd3d48500bbe27abaea391f6",
+        "tests": 134
+      }
+    },
+    "windows": "Microsoft Windows NT 10.0.26300.0",
+    "windows_powershell": "5.1.26100.9818"
+  },
+  "observation": {
+    "architecture": "AMD64",
+    "completed": "2026-12-07T13:36:36.5332056Z",
+    "elevated": false,
+    "host": "BILL",
+    "input_url": "https://raw.githubusercontent.com/billlza/q-periapt/c039748524c194e0102e253bf93d3a04f209f4b7/research/continuity-persistence-030/service/maintenance/evidence/20261207-windows-reference-library/REFERENCE-TESTS-4c915f61.zip",
+    "ntfs": "NTFS",
+    "package_sha256": "f11e30ac2eb976ebca8cbb7dc9beecaefb80229d4698e8c5a757b94fd539e6be",
+    "pwsh": "7.7.0",
+    "receipt": "BILL-observation.zip",
+    "receipt_sha256": "046fd2fcc7b0774951d81548a909a64869e5fd4e9cf478fbcd664fd2b4f0deb3",
+    "started": "2026-12-07T13:35:39.8778230Z",
+    "subjects": {
+      "observation": {
+        "exe_sha256": "f965635e8f0353a3a60aa2327b75a8ee61cadd01750a95937b0d886f71fbdc99",
+        "failed": 0,
+        "filtered": 0,
+        "github_job": 146656828881,
+        "github_run": 47827300996,
+        "ignored": 0,
+        "library_seconds": 54.61,
+        "parent": "60c9cc999f6070e77cebd6011e89d1eee3174607",
+        "passed": 135,
+        "seconds": 54.640442,
+        "source": "4c915f61fb0a93edc9b228961a08ec04678de952",
+        "stdout_sha256": "1070c2e59870805c4b075ff72e287a4613e8c887e5257f7ad07b3dfdfcc491a8",
+        "tests": 135
+      }
+    },
+    "windows": "Microsoft Windows NT 10.0.26300.0",
+    "windows_powershell": "5.1.26100.9818"
+  }
+}
