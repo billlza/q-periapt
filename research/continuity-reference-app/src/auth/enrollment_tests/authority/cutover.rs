@@ -371,7 +371,9 @@ fn cutover_selects_one_root_preserves_history_and_reopens_original_installation(
 
 #[test]
 fn cutover_historical_retirement_survives_real_policy_expiry_and_old_signer_loss() -> Result {
-    let mut c = Case::with_duration(20)?;
+    // Live approval and Witness retirement require multiple native durable commits.
+    // Give that ceremony the same signed lifetime as the native credential-closure fixture.
+    let mut c = Case::with_duration(120)?;
     associate(&mut c)?;
     let keys = super::super::root_preparation::keys(&c.path)?;
     let mut retained = Vec::new();
@@ -390,24 +392,32 @@ fn cutover_historical_retirement_survives_real_policy_expiry_and_old_signer_loss
     let t = Target::new(&mut c)?;
     c.host.approve_account_root(&c.token, &t.input)?;
     let proof = t.retirement(&c)?;
-    let (historical, _) = c
-        .request
-        .policy
+    let policy = &c.request.policy;
+    let live_at = now()?;
+    let (live, _) = policy
         .pins
-        .verify_historical(&c.request.policy.materials, c.root.family)?;
-    let deadline = Instant::now() + std::time::Duration::from_secs(25);
-    while now()? < historical.validity().until() {
+        .verify(&policy.materials, c.root.family, live_at)?;
+    let until = live.validity().until();
+    let deadline = Instant::now() + std::time::Duration::from_secs(until - live_at + 5);
+    while now()? < until {
         assert!(
             Instant::now() < deadline,
-            "actual policy expiry exceeded fixture bound"
+            "wall clock did not reach the signed expiry {until}"
         );
         std::thread::sleep(std::time::Duration::from_millis(20));
     }
-    // Historical verification still succeeds, proving expiry rather than a corrupted policy.
-    c.request
-        .policy
+    let expired_at = now()?;
+    assert!(expired_at >= until);
+    assert!(matches!(
+        policy
+            .pins
+            .verify(&policy.materials, c.root.family, expired_at),
+        Err(Error::Invalid("Current protocol policy"))
+    ));
+    let (historical, _) = policy
         .pins
-        .verify_historical(&c.request.policy.materials, c.root.family)?;
+        .verify_historical(&policy.materials, c.root.family)?;
+    assert_eq!(historical.checkpoint(), live.checkpoint());
     let result = c
         .host
         .commit_account_root(&c.token, t.trust.operation, &proof)?;
@@ -422,12 +432,6 @@ fn cutover_historical_retirement_survives_real_policy_expiry_and_old_signer_loss
         c.host.resume_account_root(&c.token, t.trust.operation)?,
         result
     );
-    assert!(c
-        .request
-        .policy
-        .pins
-        .verify(&c.request.policy.materials, c.root.family, now()?)
-        .is_err());
     for (file, moved) in retained {
         assert!(!file.exists());
         assert!(fs::read(moved)? == *keys.get(&file).ok_or("original key")?);
