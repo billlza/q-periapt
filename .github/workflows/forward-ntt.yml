@@ -27,8 +27,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        id: ntt_python
+        with:
+          python-version: "3.14.7"
+          check-latest: false
+          update-environment: false
       - name: Verify four native builds and retain paired measurements
         env:
+          QPERIAPT_PYTHON: ${{ steps.ntt_python.outputs.python-path }}
           EXPECTED_COMMIT: ${{ github.sha }}
         run: |
           set -euo pipefail
@@ -36,8 +43,8 @@ jobs:
           test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
           mkdir -p target/forward-ntt
           git rev-parse HEAD HEAD^{tree} > target/forward-ntt/revisions.txt
-          python3 research/mlkem-forward-ntt/verify.py --three-layer --avx2 --ubsan > target/forward-ntt/ubsan.json
-          python3 research/mlkem-forward-ntt/verify.py --three-layer --avx2 --benchmark > target/forward-ntt/timings.json
+          sh artifact/python-run.sh research/mlkem-forward-ntt/verify.py --three-layer --avx2 --ubsan > target/forward-ntt/ubsan.json
+          sh artifact/python-run.sh research/mlkem-forward-ntt/verify.py --three-layer --avx2 --benchmark > target/forward-ntt/timings.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: forward-ntt-linux-x86-64
