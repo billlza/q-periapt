@@ -1,0 +1,1188 @@
+{
+  "application": {
+    "local": {
+      "all_consumers_cpu_and_wait_s": {
+        "blocks": [
+          1.0117367890870999,
+          1.0220280481357515,
+          1.0568570857036304,
+          1.14922974222962,
+          1.1132367834169876,
+          1.0589872814632972,
+          1.1345577594779608,
+          1.0597239009265187
+        ],
+        "candidate": 6.031486688499999,
+        "control": 5.6747928089999995,
+        "lower": 0,
+        "median_paired": 1.059355591194908
+      },
+      "journal_finishes": {
+        "blocks": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "candidate": 1048.0,
+        "control": 1048.0,
+        "lower": 0,
+        "median_paired": 1.0
+      },
+      "longest_lane_consumer_s": {
+        "blocks": [
+          1.045049060600933,
+          1.025859224070438,
+          1.0997451663956825,
+          1.1581926134389433,
+          1.0924206255603808,
+          1.0490955095108647,
+          1.1240630438393178,
+          1.056799227577426
+        ],
+        "candidate": 1.4979819605000002,
+        "control": 1.4214136675,
+        "lower": 0,
+        "median_paired": 1.0746099265689035
+      },
+      "native_fulls": {
+        "blocks": [
+          1.0101641907740422,
+          1.0078186082877247,
+          0.999219968798752,
+          1.0070588235294118,
+          1.0062353858144972,
+          1.001560062402496,
+          1.0086004691164974,
+          1.0078186082877247
+        ],
+        "candidate": 1289.0,
+        "control": 1279.0,
+        "lower": 1,
+        "median_paired": 1.0074387159085683
+      },
+      "orders": {
+        "blocks": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "candidate": 2096.0,
+        "control": 2096.0,
+        "lower": 0,
+        "median_paired": 1.0
+      },
+      "requested_fulls": {
+        "blocks": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "candidate": 1300.0,
+        "control": 1300.0,
+        "lower": 0,
+        "median_paired": 1.0
+      },
+      "window_s": {
+        "blocks": [
+          0.9970213827236517,
+          0.9529499834306765,
+          1.029865681800415,
+          1.0951445792338088,
+          1.0735284086252457,
+          1.0445197530224777,
+          1.0415582377095316,
+          1.0146815583078233
+        ],
+        "candidate": 5.930706229,
+        "control": 5.7872004995,
+        "lower": 2,
+        "median_paired": 1.0357119597549733
+      }
+    },
+    "witness": {
+      "all_consumers_cpu_and_wait_s": {
+        "blocks": [
+          0.9110186808127851,
+          0.95050686390641,
+          0.9675375053619871,
+          0.9915329878850621,
+          0.9525617076106627,
+          0.9461288574933039,
+          1.0237113617627718,
+          1.0855722023026981
+        ],
+        "candidate": 4.2981321665,
+        "control": 4.4278754955,
+        "lower": 6,
+        "median_paired": 0.9600496064863249
+      },
+      "journal_finishes": {
+        "blocks": [
+          1.0061307901907357,
+          1.010252904989747,
+          1.0020519835841313,
+          1.0040983606557377,
+          1.002021563342318,
+          0.9898921832884097,
+          0.9959266802443992,
+          1.0006788866259335
+        ],
+        "candidate": 1472.0,
+        "control": 1470.5,
+        "lower": 2,
+        "median_paired": 1.0020367734632245
+      },
+      "longest_lane_consumer_s": {
+        "blocks": [
+          0.9564277364363286,
+          1.0341913573588228,
+          0.9001902201474115,
+          0.9315645586776377,
+          0.9190589238084949,
+          0.9738955657443392,
+          1.0950980301312687,
+          0.9620468658753778
+        ],
+        "candidate": 1.0376767705,
+        "control": 1.0859732064999998,
+        "lower": 6,
+        "median_paired": 0.9592373011558533
+      },
+      "native_fulls": {
+        "blocks": [
+          1.005232558139535,
+          1.0105140186915889,
+          1.000583430571762,
+          1.0035026269702276,
+          1.001729106628242,
+          0.9878892733564014,
+          0.997093023255814,
+          1.0011607661056297
+        ],
+        "candidate": 1722.0,
+        "control": 1720.0,
+        "lower": 2,
+        "median_paired": 1.0014449363669358
+      },
+      "orders": {
+        "blocks": [
+          1.0061307901907357,
+          1.010252904989747,
+          1.0020519835841313,
+          1.0040983606557377,
+          1.002021563342318,
+          0.9898921832884097,
+          0.9959266802443992,
+          1.0006788866259335
+        ],
+        "candidate": 2944.0,
+        "control": 2941.0,
+        "lower": 2,
+        "median_paired": 1.0020367734632245
+      },
+      "requested_fulls": {
+        "blocks": [
+          1.005232558139535,
+          1.0087463556851313,
+          1.0017502917152858,
+          1.0034965034965035,
+          1.0017281105990783,
+          0.9913594470046083,
+          0.9965217391304347,
+          1.0005797101449276
+        ],
+        "candidate": 1724.0,
+        "control": 1722.5,
+        "lower": 2,
+        "median_paired": 1.0017392011571822
+      },
+      "window_s": {
+        "blocks": [
+          0.9613649780077899,
+          0.9686717267824229,
+          0.9498061425104518,
+          1.0099406717061779,
+          0.982171805980228,
+          0.9340772368712746,
+          0.994592792443285,
+          1.034433291622987
+        ],
+        "candidate": 7.525455,
+        "control": 7.694767457999999,
+        "lower": 6,
+        "median_paired": 0.9754217663813254
+      }
+    }
+  },
+  "candidate": "5302730fddc28fc2b2b71b9baa2b4eda00af659c",
+  "capacity_pages": [
+    4323,
+    73
+  ],
+  "clocks": {
+    "linux-current": {
+      "witness-cli-rekey": 1.021953243,
+      "witness-native-delivery": 0.450409715,
+      "witness-native-rekey": 0.847552267
+    },
+    "linux-stable": {
+      "witness-cli-rekey": 1.076918683,
+      "witness-native-delivery": 0.481231714,
+      "witness-native-rekey": 0.884791807
+    },
+    "mac-current": {
+      "witness-cli-rekey": 6.025219333,
+      "witness-native-delivery": 4.880966458,
+      "witness-native-rekey": 6.342555416
+    },
+    "mac-stable": {
+      "witness-cli-rekey": 5.370003958,
+      "witness-native-delivery": 3.09958025,
+      "witness-native-rekey": 5.085777333
+    }
+  },
+  "critical_payload": {
+    "median": {
+      "local": {
+        "all_payload_ns": 228087918.5,
+        "native_max_ns": 99963645.0,
+        "native_min_ns": 95751417.0,
+        "push_ns": 67848039.5,
+        "queued": 20.5,
+        "start_gap_max_ns": 45642167.0,
+        "start_gap_min_ns": 35568292.0,
+        "unique_native": 18.0,
+        "window_ns": 7067220208.5
+      },
+      "witness": {
+        "all_payload_ns": 229053291.5,
+        "native_max_ns": 99249438.5,
+        "native_min_ns": 98162043.5,
+        "push_ns": 61075665.5,
+        "queued": 18.0,
+        "start_gap_max_ns": 17690230.0,
+        "start_gap_min_ns": 17263688.5,
+        "unique_native": 15.0,
+        "window_ns": 11076244020.5
+      }
+    },
+    "windows": {
+      "window-01": {
+        "all_payload_ns": 230026002,
+        "lane": 1,
+        "native_max_ns": 102276499,
+        "native_min_ns": 100438583,
+        "payloads": 24,
+        "profile": "local",
+        "push_ns": 67371579,
+        "queued": 21,
+        "start_gap_max_ns": 46663959,
+        "start_gap_min_ns": 39698959,
+        "unique_native": 19,
+        "window_ns": 8316246542
+      },
+      "window-02": {
+        "all_payload_ns": 225470545,
+        "lane": 1,
+        "native_max_ns": 78906542,
+        "native_min_ns": 78360501,
+        "payloads": 24,
+        "profile": "witness",
+        "push_ns": 64273248,
+        "queued": 16,
+        "start_gap_max_ns": 19280917,
+        "start_gap_min_ns": 18754792,
+        "unique_native": 10,
+        "window_ns": 13132725625
+      },
+      "window-05": {
+        "all_payload_ns": 245799668,
+        "lane": 3,
+        "native_max_ns": 150787291,
+        "native_min_ns": 150709707,
+        "payloads": 24,
+        "profile": "witness",
+        "push_ns": 77844294,
+        "queued": 22,
+        "start_gap_max_ns": 4737334,
+        "start_gap_min_ns": 4657251,
+        "unique_native": 18,
+        "window_ns": 12202600750
+      },
+      "window-06": {
+        "all_payload_ns": 216890167,
+        "lane": 0,
+        "native_max_ns": 91357001,
+        "native_min_ns": 91064251,
+        "payloads": 24,
+        "profile": "local",
+        "push_ns": 68324500,
+        "queued": 20,
+        "start_gap_max_ns": 35524208,
+        "start_gap_min_ns": 31437625,
+        "unique_native": 17,
+        "window_ns": 5818193875
+      },
+      "window-09": {
+        "all_payload_ns": 338153748,
+        "lane": 0,
+        "native_max_ns": 158754628,
+        "native_min_ns": 157947543,
+        "payloads": 24,
+        "profile": "local",
+        "push_ns": 107739415,
+        "queued": 22,
+        "start_gap_max_ns": 61149793,
+        "start_gap_min_ns": 56321418,
+        "unique_native": 20,
+        "window_ns": 12696852958
+      },
+      "window-10": {
+        "all_payload_ns": 214981498,
+        "lane": 1,
+        "native_max_ns": 88304207,
+        "native_min_ns": 87974916,
+        "payloads": 24,
+        "profile": "witness",
+        "push_ns": 51826540,
+        "queued": 17,
+        "start_gap_max_ns": 16099543,
+        "start_gap_min_ns": 15772585,
+        "unique_native": 14,
+        "window_ns": 9846997375
+      },
+      "window-13": {
+        "all_payload_ns": 232636038,
+        "lane": 1,
+        "native_max_ns": 110194670,
+        "native_min_ns": 108349171,
+        "payloads": 24,
+        "profile": "witness",
+        "push_ns": 57878083,
+        "queued": 19,
+        "start_gap_max_ns": 27265082,
+        "start_gap_min_ns": 18886415,
+        "unique_native": 16,
+        "window_ns": 9949887291
+      },
+      "window-14": {
+        "all_payload_ns": 226149835,
+        "lane": 1,
+        "native_max_ns": 97650791,
+        "native_min_ns": 90782460,
+        "payloads": 24,
+        "profile": "local",
+        "push_ns": 55729083,
+        "queued": 18,
+        "start_gap_max_ns": 44620375,
+        "start_gap_min_ns": 25902459,
+        "unique_native": 11,
+        "window_ns": 5514141959
+      }
+    }
+  },
+  "development": {
+    "pass_performance": false,
+    "wins": {
+      "local-C1": 3,
+      "local-C4": 2,
+      "witness-C1": 4,
+      "witness-C4": 6
+    }
+  },
+  "endpoints": {
+    "direct": {
+      "local-C1": {
+        "blocks": [
+          1.0497593137210004,
+          1.5791343254686014,
+          1.044631740406344,
+          0.9116052076216208,
+          1.415202083131131,
+          0.8270457973747135,
+          1.0086052298294725,
+          0.8914760640846063
+        ],
+        "candidate": 95.153084,
+        "control": 91.815083,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 1.0363556933232856
+      },
+      "local-C4": {
+        "blocks": [
+          1.0029875159429493,
+          1.0493730178785885,
+          0.9710004107057887,
+          0.9131214443846541,
+          0.9315077197450174,
+          0.9573777777838542,
+          0.960099938529677,
+          0.9855308710524832
+        ],
+        "candidate": 16.065013996463968,
+        "control": 16.544890129860814,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 0.9709955080009417
+      },
+      "witness-C1": {
+        "blocks": [
+          0.9986356684050381,
+          1.1462827519691798,
+          0.9418954153147853,
+          1.064279809423089,
+          0.9024342094961906,
+          0.929714448708315,
+          1.0167885564595665,
+          1.3219503785789348
+        ],
+        "candidate": 160.5320005,
+        "control": 157.684271,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 1.018059692840258
+      },
+      "witness-C4": {
+        "blocks": [
+          1.040187673647393,
+          1.0323414758079483,
+          1.0528464233310597,
+          0.9901571726095711,
+          1.0181518079741447,
+          1.0705752806368947,
+          1.0054366044051373,
+          0.9667128930383104
+        ],
+        "candidate": 12.788005712127342,
+        "control": 12.515392381037795,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 1.021782244039155
+      }
+    },
+    "performance": {
+      "local-C1": {
+        "blocks": [
+          0.9743423266312372,
+          0.7677022413503836,
+          0.6371404099093446,
+          1.0201855201451089,
+          0.9612223534479619,
+          0.8789466271801866,
+          0.7647996351645073,
+          0.9726092663214432
+        ],
+        "candidate": 76.3408545,
+        "control": 92.877021,
+        "passed": false,
+        "qualified": 1,
+        "ratio": 0.8219563211442796
+      },
+      "local-C4": {
+        "blocks": [
+          1.0185009206358004,
+          1.0806580441683706,
+          1.0128401634822661,
+          1.0627570349548434,
+          1.044818994108637,
+          1.1494981879593518,
+          1.1010072091640704,
+          1.0769880283958073
+        ],
+        "candidate": 16.05017219728496,
+        "control": 15.047796567818711,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 1.066612784466394
+      },
+      "witness-C1": {
+        "blocks": [
+          0.8902414544826913,
+          0.8930589043058523,
+          0.9335205903362653,
+          1.1161781479509154,
+          0.9391596704306705,
+          0.8336532752146805,
+          0.8908291859116699,
+          0.9146330525137022
+        ],
+        "candidate": 133.3051045,
+        "control": 149.973333,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 0.8888587179695473
+      },
+      "witness-C4": {
+        "blocks": [
+          1.2026856609846388,
+          1.1295545536989129,
+          1.1434633861597199,
+          1.1522687243090353,
+          1.1956686869440873,
+          1.0979917841091331,
+          1.113809369217947,
+          1.1584703634989801
+        ],
+        "candidate": 12.5746414159065,
+        "control": 10.943214677483478,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 1.149081123463639
+      }
+    }
+  },
+  "merged": {
+    "clocks": {
+      "formal": {
+        "witness-cli-rekey": 6.161878292,
+        "witness-native-delivery": 3.514706208,
+        "witness-native-rekey": 5.889645291
+      },
+      "formal-current": {
+        "witness-cli-rekey": 6.1606815,
+        "witness-native-delivery": 3.496006375,
+        "witness-native-rekey": 6.353555208
+      },
+      "linux-formal-current": {
+        "witness-cli-rekey": 1.053773425,
+        "witness-native-delivery": 0.484164882,
+        "witness-native-rekey": 0.857777853
+      },
+      "linux-formal-linux": {
+        "witness-cli-rekey": 1.021398175,
+        "witness-native-delivery": 0.462689216,
+        "witness-native-rekey": 0.82255507
+      }
+    },
+    "endpoints": {
+      "local-C1": {
+        "candidate": 93.7842085,
+        "control": 90.857854,
+        "passed": false,
+        "qualifying": 0,
+        "ratio": 1.032208052151441
+      },
+      "local-C4": {
+        "candidate": 15.931583433659409,
+        "control": 15.02821851378773,
+        "passed": false,
+        "qualifying": 0,
+        "ratio": 1.0601112446590313
+      },
+      "witness-C1": {
+        "candidate": 139.4001875,
+        "control": 160.462,
+        "passed": false,
+        "qualifying": 0,
+        "ratio": 0.8687426773940248
+      },
+      "witness-C4": {
+        "candidate": 12.602083370377729,
+        "control": 10.70900594890801,
+        "passed": false,
+        "qualifying": 0,
+        "ratio": 1.1767743365258616
+      }
+    },
+    "passed": 0,
+    "readbacks": 3840,
+    "source": "c6030b8afaa4b0d5601a3f29fa8bcfc478e922a4",
+    "tree": "04919c59a2ad3c1702f23a16c3791479da20be11"
+  },
+  "ntt": {
+    "combined": {
+      "acvp_per_backend": 180,
+      "backend_order": [
+        "portable",
+        "candidate",
+        "upstream-avx2",
+        "three-layer"
+      ],
+      "checkout": "c8ebfecddf5a3e27bba748f486c21bc8efca864c",
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "hashes": {
+        "revisions.txt": "c4f85597e995b78abfbca187cf29934982f004c2bfc9e143053ba37880dde3fc",
+        "timings.json": "b83c66ccb4d579a1d2a41f340750b2f332af80ee6b393a59f83befa2c50ae7c3",
+        "ubsan.json": "573e178db4261499c969fc90089fc2bf65765c42c30031bac0391bafed78a1d4"
+      },
+      "integrated": {
+        "1024-decap": 80,
+        "1024-encap": 100,
+        "1024-keyGen": 200,
+        "512-decap": 40,
+        "512-encap": 50,
+        "512-keyGen": 100,
+        "768-decap": 60,
+        "768-encap": 75,
+        "768-keyGen": 150
+      },
+      "operations": {
+        "1024-decap": {
+          "avx2_over_three": 0.40053761853297665,
+          "portable_over_three": 1.095265247008897,
+          "portable_over_two": 1.07697322049301,
+          "three_wins": 26,
+          "two_over_three": 1.0178278847256936
+        },
+        "1024-encap": {
+          "avx2_over_three": 0.3437794433004634,
+          "portable_over_three": 1.0449323469892806,
+          "portable_over_two": 1.0333066015471557,
+          "three_wins": 26,
+          "two_over_three": 1.0102920196712808
+        },
+        "1024-keyGen": {
+          "avx2_over_three": 0.37603126156317057,
+          "portable_over_three": 1.0820184805273425,
+          "portable_over_two": 1.095406731077438,
+          "three_wins": 5,
+          "two_over_three": 0.9935404665612975
+        },
+        "512-decap": {
+          "avx2_over_three": 0.44680836953277847,
+          "portable_over_three": 1.074578162475521,
+          "portable_over_two": 1.0760973166891101,
+          "three_wins": 14,
+          "two_over_three": 0.9989490809661022
+        },
+        "512-encap": {
+          "avx2_over_three": 0.3946465099452681,
+          "portable_over_three": 1.0492878983007916,
+          "portable_over_two": 1.0417678500590946,
+          "three_wins": 15,
+          "two_over_three": 0.9988168424015864
+        },
+        "512-keyGen": {
+          "avx2_over_three": 0.45301187326229747,
+          "portable_over_three": 1.0858107259714456,
+          "portable_over_two": 1.1125828814813696,
+          "three_wins": 11,
+          "two_over_three": 0.9906488545518218
+        },
+        "768-decap": {
+          "avx2_over_three": 0.42476047251978705,
+          "portable_over_three": 1.0721055648648377,
+          "portable_over_two": 1.0672756215344381,
+          "three_wins": 17,
+          "two_over_three": 1.0035791969416161
+        },
+        "768-encap": {
+          "avx2_over_three": 0.3778242796142861,
+          "portable_over_three": 1.0404965099828642,
+          "portable_over_two": 1.0448149578525672,
+          "three_wins": 10,
+          "two_over_three": 0.993979145361309
+        },
+        "768-keyGen": {
+          "avx2_over_three": 0.4247352259604983,
+          "portable_over_three": 1.1099027299629602,
+          "portable_over_two": 1.1035676771268095,
+          "three_wins": 22,
+          "two_over_three": 1.0078410910808822
+        }
+      },
+      "polynomials": 324,
+      "reported_cpu": "Intel(R) Xeon(R) 6975P-C",
+      "tree": "6eeee3e2815afdfa2479f5f6109fadc015720ecf",
+      "twiddle_products": 8323072,
+      "vectors": {
+        "1024": "d0286b8e7d1b3a9fa80820c37644ccb23b0b6cc9f113bbd6abb87257a0f76aad",
+        "512": "20634cf6052956dd5a60dcbd3e624a5b85ce53c70de73d14716165d14afc96d7",
+        "768": "5a2e60c889762c0c9bc549217469e470ec451767c126d04c2300159aa7cc1b8d"
+      }
+    },
+    "first": {
+      "acvp_per_backend": 180,
+      "backend_order": [
+        "portable",
+        "candidate",
+        "upstream-avx2",
+        "three-layer"
+      ],
+      "checkout": "c9a21d45a582747897801329901e051fa51f5dcd",
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "hashes": {
+        "revisions.txt": "9167e2d6470b9dc1bf14c40cb109a5a77cbfebf02a6070b04ad11282302a25f2",
+        "timings.json": "7cfb99d06eb5efe00c7aa408db012208e19b32ca1d949d593aecfeba38c3af2a",
+        "ubsan.json": "573e178db4261499c969fc90089fc2bf65765c42c30031bac0391bafed78a1d4"
+      },
+      "integrated": {
+        "1024-decap": 80,
+        "1024-encap": 100,
+        "1024-keyGen": 200,
+        "512-decap": 40,
+        "512-encap": 50,
+        "512-keyGen": 100,
+        "768-decap": 60,
+        "768-encap": 75,
+        "768-keyGen": 150
+      },
+      "operations": {
+        "1024-decap": {
+          "avx2_over_three": 0.3976579460892246,
+          "portable_over_three": 1.0934328730660456,
+          "portable_over_two": 1.0794097406448735,
+          "three_wins": 22,
+          "two_over_three": 1.0109297119133795
+        },
+        "1024-encap": {
+          "avx2_over_three": 0.34279324670856415,
+          "portable_over_three": 1.0463673822556165,
+          "portable_over_two": 1.0395366718237746,
+          "three_wins": 25,
+          "two_over_three": 1.0086502694678676
+        },
+        "1024-keyGen": {
+          "avx2_over_three": 0.37440461123326335,
+          "portable_over_three": 1.085402386286667,
+          "portable_over_two": 1.0949136816203622,
+          "three_wins": 9,
+          "two_over_three": 0.9920204507724713
+        },
+        "512-decap": {
+          "avx2_over_three": 0.4369496371921148,
+          "portable_over_three": 1.075254848651686,
+          "portable_over_two": 1.089764713731656,
+          "three_wins": 12,
+          "two_over_three": 0.9854890161019926
+        },
+        "512-encap": {
+          "avx2_over_three": 0.3938091601415512,
+          "portable_over_three": 1.0464540393450597,
+          "portable_over_two": 1.052883113124077,
+          "three_wins": 10,
+          "two_over_three": 0.9932025757791964
+        },
+        "512-keyGen": {
+          "avx2_over_three": 0.45306904296968425,
+          "portable_over_three": 1.1181596689569824,
+          "portable_over_two": 1.1294667015135627,
+          "three_wins": 12,
+          "two_over_three": 0.9937942999495833
+        },
+        "768-decap": {
+          "avx2_over_three": 0.4286724719687395,
+          "portable_over_three": 1.0795960047166269,
+          "portable_over_two": 1.0765884334493685,
+          "three_wins": 16,
+          "two_over_three": 1.0000547497575882
+        },
+        "768-encap": {
+          "avx2_over_three": 0.37162008766363014,
+          "portable_over_three": 1.0427218183928066,
+          "portable_over_two": 1.0473846746704762,
+          "three_wins": 12,
+          "two_over_three": 0.9908925910989984
+        },
+        "768-keyGen": {
+          "avx2_over_three": 0.4188499968207827,
+          "portable_over_three": 1.129425753645433,
+          "portable_over_two": 1.0906882787046024,
+          "three_wins": 22,
+          "two_over_three": 1.0544180833295889
+        }
+      },
+      "polynomials": 324,
+      "reported_cpu": "Intel(R) Xeon(R) 6975P-C",
+      "tree": "1be7af6f1e1cfcb304c0bdb29aa01a7f60cf589e",
+      "twiddle_products": 8323072,
+      "vectors": {
+        "1024": "d0286b8e7d1b3a9fa80820c37644ccb23b0b6cc9f113bbd6abb87257a0f76aad",
+        "512": "20634cf6052956dd5a60dcbd3e624a5b85ce53c70de73d14716165d14afc96d7",
+        "768": "5a2e60c889762c0c9bc549217469e470ec451767c126d04c2300159aa7cc1b8d"
+      }
+    },
+    "fixed": {
+      "acvp_per_backend": 180,
+      "backend_order": [
+        "portable",
+        "candidate",
+        "upstream-avx2",
+        "three-layer"
+      ],
+      "checkout": "465b6b0ac0911b565b6f5dce0aee65ad53191eba",
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "hashes": {
+        "revisions.txt": "44b3504185a22d82630f8a32897b0fefbb1341efafc3a6408296ddce4d547ea5",
+        "timings.json": "6585fb09a80f281ac27cc3f39ecab2d7eb8f28bf478dc536b485d94095c9fb91",
+        "ubsan.json": "573e178db4261499c969fc90089fc2bf65765c42c30031bac0391bafed78a1d4"
+      },
+      "integrated": {
+        "1024-decap": 80,
+        "1024-encap": 100,
+        "1024-keyGen": 200,
+        "512-decap": 40,
+        "512-encap": 50,
+        "512-keyGen": 100,
+        "768-decap": 60,
+        "768-encap": 75,
+        "768-keyGen": 150
+      },
+      "operations": {
+        "1024-decap": {
+          "avx2_over_three": 0.3974709526627662,
+          "portable_over_three": 1.0861039045594192,
+          "portable_over_two": 1.0600475294378755,
+          "three_wins": 29,
+          "two_over_three": 1.0259564151602398
+        },
+        "1024-encap": {
+          "avx2_over_three": 0.34306461580718256,
+          "portable_over_three": 1.0513396423915982,
+          "portable_over_two": 1.0440948397204335,
+          "three_wins": 21,
+          "two_over_three": 1.0068462170557622
+        },
+        "1024-keyGen": {
+          "avx2_over_three": 0.37358711867809097,
+          "portable_over_three": 1.0783415672725223,
+          "portable_over_two": 1.0824204256579435,
+          "three_wins": 9,
+          "two_over_three": 0.9924049970096158
+        },
+        "512-decap": {
+          "avx2_over_three": 0.44890452206647025,
+          "portable_over_three": 1.077400531115169,
+          "portable_over_two": 1.0765803685907813,
+          "three_wins": 17,
+          "two_over_three": 1.001045382275303
+        },
+        "512-encap": {
+          "avx2_over_three": 0.39519903292621844,
+          "portable_over_three": 1.0350184536202662,
+          "portable_over_two": 1.0619710604058947,
+          "three_wins": 9,
+          "two_over_three": 0.9793692386879416
+        },
+        "512-keyGen": {
+          "avx2_over_three": 0.46045920424813935,
+          "portable_over_three": 1.1111831244773431,
+          "portable_over_two": 1.116304578239908,
+          "three_wins": 13,
+          "two_over_three": 0.9940705467335363
+        },
+        "768-decap": {
+          "avx2_over_three": 0.43101782512191517,
+          "portable_over_three": 1.0824646117211272,
+          "portable_over_two": 1.0889405698755616,
+          "three_wins": 12,
+          "two_over_three": 0.9886052395878925
+        },
+        "768-encap": {
+          "avx2_over_three": 0.3735999564821834,
+          "portable_over_three": 1.0220195615046794,
+          "portable_over_two": 1.0409848639147787,
+          "three_wins": 3,
+          "two_over_three": 0.9828571341411331
+        },
+        "768-keyGen": {
+          "avx2_over_three": 0.42443435796950585,
+          "portable_over_three": 1.098777416988835,
+          "portable_over_two": 1.0898872631995054,
+          "three_wins": 16,
+          "two_over_three": 1.000844289598289
+        }
+      },
+      "polynomials": 324,
+      "reported_cpu": "Intel(R) Xeon(R) 6975P-C",
+      "tree": "7f6e144a0c503bfd05cdf59b97b245254484de18",
+      "twiddle_products": 8323072,
+      "vectors": {
+        "1024": "d0286b8e7d1b3a9fa80820c37644ccb23b0b6cc9f113bbd6abb87257a0f76aad",
+        "512": "20634cf6052956dd5a60dcbd3e624a5b85ce53c70de73d14716165d14afc96d7",
+        "768": "5a2e60c889762c0c9bc549217469e470ec451767c126d04c2300159aa7cc1b8d"
+      }
+    },
+    "merged": {
+      "acvp_per_backend": 180,
+      "backend_order": [
+        "portable",
+        "candidate",
+        "upstream-avx2",
+        "three-layer"
+      ],
+      "checkout": "c6030b8afaa4b0d5601a3f29fa8bcfc478e922a4",
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "hashes": {
+        "revisions.txt": "51acf693c6dd6040c7e3652f4b865d2e55b50aebfb1fe06784c233f2e72d12cd",
+        "timings.json": "37b88dac605a122754c48f448c93a521af90cf6b2d8c6de39e4abdd2d78e759a",
+        "ubsan.json": "c178db75615bfcb394e4b2cecda5f760bf68a78ded300552026aff96d3643166"
+      },
+      "integrated": {
+        "1024-decap": 80,
+        "1024-encap": 100,
+        "1024-keyGen": 200,
+        "512-decap": 40,
+        "512-encap": 50,
+        "512-keyGen": 100,
+        "768-decap": 60,
+        "768-encap": 75,
+        "768-keyGen": 150
+      },
+      "operations": {
+        "1024-decap": {
+          "avx2_over_three": 0.38894344895702976,
+          "portable_over_three": 1.0914505701112085,
+          "portable_over_two": 1.0871336768004107,
+          "three_wins": 20,
+          "two_over_three": 1.0020082333772184
+        },
+        "1024-encap": {
+          "avx2_over_three": 0.33964722464557584,
+          "portable_over_three": 1.0545505223447718,
+          "portable_over_two": 1.0473786611834086,
+          "three_wins": 23,
+          "two_over_three": 1.0056273835378142
+        },
+        "1024-keyGen": {
+          "avx2_over_three": 0.36043830708559943,
+          "portable_over_three": 1.1112166543592568,
+          "portable_over_two": 1.1098978096934549,
+          "three_wins": 16,
+          "two_over_three": 1.0007505657818203
+        },
+        "512-decap": {
+          "avx2_over_three": 0.44995228955557764,
+          "portable_over_three": 1.0963175790684534,
+          "portable_over_two": 1.0959783644398375,
+          "three_wins": 16,
+          "two_over_three": 1.0008320501360313
+        },
+        "512-encap": {
+          "avx2_over_three": 0.400038469156844,
+          "portable_over_three": 1.051728172215537,
+          "portable_over_two": 1.055125286203082,
+          "three_wins": 17,
+          "two_over_three": 1.00268897190906
+        },
+        "512-keyGen": {
+          "avx2_over_three": 0.45361500188837256,
+          "portable_over_three": 1.1438662101312704,
+          "portable_over_two": 1.1384455828329991,
+          "three_wins": 15,
+          "two_over_three": 0.9996155268384307
+        },
+        "768-decap": {
+          "avx2_over_three": 0.4249134310367058,
+          "portable_over_three": 1.0829247592912399,
+          "portable_over_two": 1.093450955208186,
+          "three_wins": 15,
+          "two_over_three": 0.9978765674212079
+        },
+        "768-encap": {
+          "avx2_over_three": 0.373490221164275,
+          "portable_over_three": 1.0539536676528538,
+          "portable_over_two": 1.0526768671911437,
+          "three_wins": 21,
+          "two_over_three": 1.002331392626463
+        },
+        "768-keyGen": {
+          "avx2_over_three": 0.41615929443515426,
+          "portable_over_three": 1.1385017040333765,
+          "portable_over_two": 1.1406660307932985,
+          "three_wins": 8,
+          "two_over_three": 0.9939088983050848
+        }
+      },
+      "polynomials": 324,
+      "reported_cpu": "AMD EPYC 7763 64-Core Processor",
+      "tree": "04919c59a2ad3c1702f23a16c3791479da20be11",
+      "twiddle_products": 8323072,
+      "vectors": {
+        "1024": "d0286b8e7d1b3a9fa80820c37644ccb23b0b6cc9f113bbd6abb87257a0f76aad",
+        "512": "20634cf6052956dd5a60dcbd3e624a5b85ce53c70de73d14716165d14afc96d7",
+        "768": "5a2e60c889762c0c9bc549217469e470ec451767c126d04c2300159aa7cc1b8d"
+      }
+    }
+  },
+  "ntt_application": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "metrics": {
+      "local-C1": {
+        "blocks": [
+          0.9875421080186839,
+          0.9915770523961075,
+          1.0101425913945634,
+          1.0104961934555767,
+          1.0048863737406402,
+          1.0026653567893886,
+          1.0042152909970719,
+          0.9711575358953237
+        ],
+        "candidate": 13.7465305,
+        "control": 13.8101315,
+        "qualifying": 0,
+        "ratio": 0.9953946130056763,
+        "wins": 3
+      },
+      "local-C4": {
+        "blocks": [
+          0.9640052551907349,
+          1.0236343861263069,
+          1.0202422415776358,
+          0.9976141191623634,
+          1.053858720811351,
+          0.9282968014797881,
+          0.9862854166526477,
+          1.0071851196707704
+        ],
+        "candidate": 185.71284965582186,
+        "control": 186.28280531948383,
+        "qualifying": 0,
+        "ratio": 0.996940374272953,
+        "wins": 4
+      },
+      "witness-C1": {
+        "blocks": [
+          0.9861648999717593,
+          0.9527014853155961,
+          0.9924822661039906,
+          0.9758143112188267,
+          1.0753359282415171,
+          0.9842455307669887,
+          1.0126066187671336,
+          1.040408856718116
+        ],
+        "candidate": 59.2944035,
+        "control": 58.3224075,
+        "qualifying": 0,
+        "ratio": 1.0166659100963897,
+        "wins": 5
+      },
+      "witness-C4": {
+        "blocks": [
+          0.9567414902784571,
+          0.9970006206473567,
+          0.9939349596729103,
+          1.0171484173576502,
+          1.0188725105179361,
+          1.0084827444763722,
+          0.9983265735048246,
+          1.0174062617025852
+        ],
+        "candidate": 30.905270993963473,
+        "control": 30.88467395724642,
+        "qualifying": 0,
+        "ratio": 1.0006669015429972,
+        "wins": 4
+      }
+    },
+    "mount": [
+      "/dev/mapper/cow-root",
+      "ext4"
+    ],
+    "product": "cbede94d93bf9338d3dca9728ce5a891abc47c45",
+    "proof": {
+      "local": {
+        "during_rekey": 21,
+        "epoch1_messages": 0,
+        "messages": 0,
+        "outside_messages_and_rekey": 0,
+        "per_message": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "setup": 69
+      },
+      "witness": {
+        "during_rekey": 21,
+        "epoch1_messages": 0,
+        "messages": 0,
+        "outside_messages_and_rekey": 0,
+        "per_message": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "setup": 69
+      }
+    },
+    "proof_files": 48,
+    "receiver_files": 3840,
+    "source": "090df7fbf340898b464a5c3eea67ab2de7266fda"
+  },
+  "parent": "b2eac39db1fc7d0a56970af4a0ac0fd1d009ccc7",
+  "public_gates": 0,
+  "published": "189463d2eb15cb536f8760231a7c60b075f5da29",
+  "receiver_readbacks": {
+    "direct": 3840,
+    "performance": 3840
+  },
+  "single_lane_prior": [
+    {
+      "enqueued": 0,
+      "payloads": 24
+    },
+    {
+      "enqueued": 0,
+      "payloads": 24
+    },
+    {
+      "enqueued": 0,
+      "payloads": 24
+    },
+    {
+      "enqueued": 0,
+      "payloads": 24
+    }
+  ]
+}
