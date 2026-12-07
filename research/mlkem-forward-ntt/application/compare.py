@@ -90,8 +90,12 @@ def prepare(where, role, archive):
     # Keep its complete original build script on the Apple platform.
     edit(observer / "build.rs", "fn main() {", 'fn main() {\n    if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("linux") { return; }')
     native = product / "crates/q-periapt-mlkem-native-sys/src"
+    builder = native.parent / "build.rs"
+    # Use the same vendor include roots as the standalone NTT fixture on every arm.
+    edit(builder, 'build.include("src").include(VENDORED_ROOT);',
+         'build.include("src").include(VENDORED_ROOT).include("vendor/mlkem-native/src");')
     wrapper = native / "mlkem_bridge_portable.c"
-    touched = {"original_wrapper": digest(wrapper), "build_script": digest(observer / "build.rs")}
+    touched = {"native_builder": digest(builder), "original_wrapper": digest(wrapper), "build_script": digest(observer / "build.rs")}
     if role != "portable":
         for name in ("config.h", "profile.h", "twiddles.h"):
             require(not (native / name).exists(), "pre-existing experiment header")
