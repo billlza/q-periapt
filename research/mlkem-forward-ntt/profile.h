@@ -62,7 +62,12 @@ static MLK_INLINE int mlk_ntt_native(int16_t p[MLKEM_N])
 #ifdef QPN_TEST_COUNT_NTT
     ++qpn_test_ntt_calls;
 #endif
-    for (unsigned width = 128; width >= 8; width >>= 1) {
+#ifdef QPN_TEST_THREE_LAYER_NTT
+    const unsigned last_wide = 16;
+#else
+    const unsigned last_wide = 8;
+#endif
+    for (unsigned width = 128; width >= last_wide; width >>= 1) {
         qpn_ntt_wide(p, width);
     }
     /* Fuse the last two layers in registers on each 16-coefficient tile.
@@ -72,6 +77,15 @@ static MLK_INLINE int mlk_ntt_native(int16_t p[MLKEM_N])
         unsigned k2 = 64u + j / 4u;
         __m128i a = _mm_loadu_si128((const __m128i_u *)(p + j));
         __m128i b = _mm_loadu_si128((const __m128i_u *)(p + j + 8u));
+#ifdef QPN_TEST_THREE_LAYER_NTT
+        /* The width-eight butterfly uses exactly these two loaded vectors.
+         * Its public twiddle advances once per 16-coefficient tile. */
+        const unsigned k8 = 16u + j / 16u;
+        const __m128i product = qpn_ntt_twiddle(b, _mm_set1_epi16(qpn_ntt_roots[k8]),
+                                                _mm_set1_epi16(qpn_ntt_scales[k8]));
+        b = _mm_sub_epi16(a, product);
+        a = _mm_add_epi16(a, product);
+#endif
         __m128i lhs = _mm_unpacklo_epi64(a, b);
         __m128i rhs = _mm_unpackhi_epi64(a, b);
         __m128i t = qpn_ntt_twiddle(rhs, qpn_ntt_pair(qpn_ntt_roots + k4),

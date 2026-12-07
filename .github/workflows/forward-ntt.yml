@@ -1,0 +1,45 @@
+name: Forward NTT qualification
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/forward-ntt.yml'
+      - 'research/mlkem-forward-ntt/**'
+      - 'crates/q-periapt-mlkem-native-sys/**'
+      - 'crates/q-periapt-backends/vectors/**'
+  push:
+    branches: ['development/0.3.0']
+    paths:
+      - '.github/workflows/forward-ntt.yml'
+      - 'research/mlkem-forward-ntt/**'
+      - 'crates/q-periapt-mlkem-native-sys/**'
+      - 'crates/q-periapt-backends/vectors/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Verify four native builds and retain paired measurements
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = "Linux x86_64"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
+          mkdir -p target/forward-ntt
+          git rev-parse HEAD HEAD^{tree} > target/forward-ntt/revisions.txt
+          python3 research/mlkem-forward-ntt/verify.py --three-layer --avx2 --ubsan > target/forward-ntt/ubsan.json
+          python3 research/mlkem-forward-ntt/verify.py --three-layer --avx2 --benchmark > target/forward-ntt/timings.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: forward-ntt-linux-x86-64
+          path: target/forward-ntt/
+          if-no-files-found: error

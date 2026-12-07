@@ -47,8 +47,10 @@ def build(directory, compiler, name, flags):
     for include in [HERE, SYS / "src", SYS / "vendor/mlkem-native",
                     SYS / "vendor/mlkem-native/src"]:
         cmd.extend(["-I", str(include)])
-    if name == "candidate":
+    if name in ("candidate", "three-layer"):
         cmd.append("-DQPN_TEST_FORWARD_NTT")
+        if name == "three-layer":
+            cmd.append("-DQPN_TEST_THREE_LAYER_NTT")
         if "-fsanitize=undefined" in flags:
             cmd.append("-DQPN_TEST_COUNT_NTT")
     elif name == "upstream-avx2":
@@ -135,7 +137,7 @@ def functions_and_inputs(implementations, level, operation, vectors):
     return calls
 
 
-def measure(calls, pairs, repeat, seed):
+def measure(names, calls, pairs, repeat, seed):
     rng = random.Random(seed)
     samples = []
     for _ in range(pairs):
@@ -152,8 +154,13 @@ def measure(calls, pairs, repeat, seed):
         samples.append(pair)
     summary = {"unit": "ns/call", "batches_in_backend_order": samples,
                "median_portable_over_candidate": statistics.median(x[0]/x[1] for x in samples)}
-    if len(calls) == 3:
-        summary["median_avx2_over_candidate"] = statistics.median(x[2]/x[1] for x in samples)
+    if "upstream-avx2" in names:
+        avx2 = names.index("upstream-avx2")
+        summary["median_avx2_over_candidate"] = statistics.median(x[avx2]/x[1] for x in samples)
+    if "three-layer" in names:
+        fused = names.index("three-layer")
+        summary["median_two_over_three_layer"] = statistics.median(x[1]/x[fused] for x in samples)
+        summary["three_layer_wins_over_two"] = sum(x[fused] < x[1] for x in samples)
     return summary
 
 
@@ -163,6 +170,7 @@ def main():
     run_mode.add_argument("--benchmark", action="store_true")
     run_mode.add_argument("--ubsan", action="store_true", help="compile with undefined-behavior checks")
     parser.add_argument("--avx2", action="store_true", help="also exercise the upstream Linux AVX2 profile")
+    parser.add_argument("--three-layer", action="store_true", help="also fuse the width-eight butterfly into each tile")
     parser.add_argument("--compiler", default=os.environ.get("CC", "cc"),
                         metavar="{cc,gcc,clang}")
     args = parser.parse_args()
@@ -173,6 +181,8 @@ def main():
     with tempfile.TemporaryDirectory() as temporary:
         directory = Path(temporary)
         names = ["portable", "candidate"] + (["upstream-avx2"] if args.avx2 else [])
+        if args.three_layer:
+            names.append("three-layer")
         flags = FLAGS + (["-fsanitize=undefined", "-fno-sanitize-recover=all"] if args.ubsan else [])
         implementations = [(name, build(directory, compiler, name, flags)) for name in names]
         cpu = next((line.split(":", 1)[1].strip() for line in Path("/proc/cpuinfo").read_text().splitlines()
@@ -181,6 +191,15 @@ def main():
                   "backend_order": names, "reported_cpu": cpu,
                   "compiler": subprocess.check_output([compiler, "--version"], text=True).splitlines()[0],
                   "exhaustive_twiddle_products": 127 * 65536, "flags": flags, "machine": platform.machine(), "vector_sha256": {}}
+        kernels = {name: lib for name, lib in implementations if name in ("candidate", "three-layer")}
+        if args.three_layer:
+            report["three_layer_polynomial_cases"] = check_ntt(kernels["three-layer"])
+        counters = {}
+        if args.ubsan:
+            for name, library in kernels.items():
+                counter = library.observed_ntt_calls
+                counter.restype = ctypes.c_ulong
+                counters[name] = counter
         if args.benchmark:
             report["benchmark"] = {"pairs": 31, "calls_per_batch": 64, "operations": {}}
         for level in [512, 768, 1024]:
@@ -191,21 +210,17 @@ def main():
             for n, operation in enumerate(["keyGen", "encap", "decap"]):
                 cases = vectors[operation]
                 require(len(cases) == (10 if operation == "decap" else 25), "unexpected vector count")
-                counted = args.ubsan
-                if counted:
-                    counter = implementations[1][1].observed_ntt_calls
-                    counter.restype = ctypes.c_ulong
-                    before = counter()
-                calls = functions_and_inputs(implementations,
-                                            level, operation, cases)
-                if counted:
-                    count = counter() - before
-                    require(count >= len(cases), f"missing integrated NTT calls in {level}-{operation}")
-                    report.setdefault("integrated_ntt_calls", {})[f"{level}-{operation}"] = count
+                before = {name: counter() for name, counter in counters.items()}
+                calls = functions_and_inputs(implementations, level, operation, cases)
+                for name, counter in counters.items():
+                    count = counter() - before[name]
+                    require(count >= len(cases), f"missing integrated NTT calls in {name} {level}-{operation}")
+                    key = "integrated_ntt_calls" if name == "candidate" else "three_layer_integrated_ntt_calls"
+                    report.setdefault(key, {})[f"{level}-{operation}"] = count
                 report["acvp_cases_per_backend"] += len(cases)
                 if args.benchmark:
                     report["benchmark"]["operations"][f"{level}-{operation}"] = measure(
-                        calls, 31, 64, level + n)
+                        names, calls, 31, 64, level + n)
         print(json.dumps(report, indent=2))
 
 

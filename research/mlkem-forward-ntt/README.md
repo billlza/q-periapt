@@ -80,3 +80,12 @@ A ratio above one favors the candidate.
 
 The upstream AVX2 build was faster in all nine parameter-set/operation pairs.
 Keep the measured kernel as a baseline-x86 research option.
+
+## Three-layer comparison on the 0.3 development line
+
+Add `--three-layer` to either verification command to include a fourth build.
+It keeps the width-eight butterfly in the same 16-coefficient tile as the last
+two layers. Both SSE2 builds run the exhaustive signed products, polynomial
+evaluations, complete KEM vectors and instrumented call counts. The benchmark
+retains the original two-layer build in every randomized block. The ratio
+`median_two_over_three_layer` divides its time by the three-layer time.
