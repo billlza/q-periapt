@@ -1,0 +1,20 @@
+{
+  "run": 47811696817,
+  "artifact": 16055928364,
+  "sha256": "d9ae690a97bc2c1d223b035c719fee913c532dd2d838e123395823581c185af9",
+  "source": {
+    "product_source": "60c9cc999f6070e77cebd6011e89d1eee3174607",
+    "product_tree": "d29ca40ef3f80566ca2b52677afcdcd4e4b6e774",
+    "operator": "750f9f933fbdb83b65d0acaac27291b1b164450e",
+    "target": "x86_64-pc-windows-msvc",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: x86_64-pc-windows-msvc\nrelease: 1.98.1\nLLVM version: 22.1.8\n",
+    "kind": "witness",
+    "files": {
+      "windows_observation_qualification.rs": "20a00818c9e420ca0239119284a72e8103a3c19f4a2dbe06e4de71f6603821a7",
+      "witness-test.exe": "0927d6c371997da2e1135083f33a405e4698f36d4d3e47b8d7880aaff9092020",
+      "run.ps1": "76c349b662434fc82f9b4270ab25a2ba2a11f8d2d7ad50ec36c869654bf6a97c",
+      "windows-private-test-root.ps1": "6d088c1d4e46f353be23ac4167e283e85fe38cc5a47331360d4800b202c61f60"
+    },
+    "original_test_file_sha256": "6984297a1ab3b697e99ced66209c3363c38f4e97b3c1b7d5e6342d9aafb17f16"
+  }
+}
