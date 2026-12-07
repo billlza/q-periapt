@@ -1,0 +1,576 @@
+{
+  "canonical": {
+    "clocks": {
+      "linux-current": {
+        "witness-cli-rekey": 1.186236287,
+        "witness-native-delivery": 0.511275466,
+        "witness-native-rekey": 0.957150962
+      },
+      "linux-stable": {
+        "witness-cli-rekey": 1.144486307,
+        "witness-native-delivery": 0.536390091,
+        "witness-native-rekey": 0.909355992
+      },
+      "mac-current": {
+        "witness-cli-rekey": 5.670201417,
+        "witness-native-delivery": 3.208117125,
+        "witness-native-rekey": 5.897774
+      },
+      "mac-stable": {
+        "witness-cli-rekey": 5.616450167,
+        "witness-native-delivery": 3.302565875,
+        "witness-native-rekey": 5.50421675
+      }
+    },
+    "confirmed": 3840,
+    "contains_observation_candidate": false,
+    "development": "c1ae1aa946229210437b2bebc1dd153a4d534318",
+    "endpoints": {
+      "local-C1": {
+        "candidate": 68.983375,
+        "control": 69.560146,
+        "passed": false,
+        "qualifying": 0,
+        "ratio": 0.9917083124006093
+      },
+      "local-C4": {
+        "candidate": 16.276998671021357,
+        "control": 15.280747561663329,
+        "passed": false,
+        "qualifying": 0,
+        "ratio": 1.0651964902461608
+      },
+      "witness-C1": {
+        "candidate": 120.0002295,
+        "control": 129.4789165,
+        "passed": false,
+        "qualifying": 0,
+        "ratio": 0.9267935872787444
+      },
+      "witness-C4": {
+        "candidate": 12.08372122115166,
+        "control": 10.16387271196589,
+        "passed": false,
+        "qualifying": 0,
+        "ratio": 1.1888894679805995
+      }
+    },
+    "github": {
+      "development": "c1ae1aa946229210437b2bebc1dd153a4d534318",
+      "preserved_runs": [
+        47748649118
+      ],
+      "ref": "qualification/development-030-c1ae1aa9",
+      "registered": "2026-12-07T11:42:45.237196+00:00",
+      "runs": {
+        "ci.yml": {
+          "conclusion": "",
+          "databaseId": 47812728635,
+          "headBranch": "qualification/development-030-c1ae1aa9",
+          "headSha": "c1ae1aa946229210437b2bebc1dd153a4d534318",
+          "status": "queued",
+          "url": "https://github.com/billlza/q-periapt/actions/runs/47812728635"
+        },
+        "reference-account.yml": {
+          "conclusion": "",
+          "databaseId": 47812761540,
+          "headBranch": "qualification/development-030-c1ae1aa9",
+          "headSha": "c1ae1aa946229210437b2bebc1dd153a4d534318",
+          "status": "queued",
+          "url": "https://github.com/billlza/q-periapt/actions/runs/47812761540"
+        }
+      },
+      "tree": "311468c7e4e83ff460820578bcba774ccb7dcdc1"
+    },
+    "maintenance": {
+      "advisories": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650"
+      ],
+      "at_merge": {
+        "pass": 73,
+        "pending": 26
+      },
+      "consumer_cli": 32,
+      "consumer_reference": 134,
+      "serde_json": "1.0.157",
+      "snapshot_utc": "2026-12-07T12:25:10.686969+00:00"
+    },
+    "merged_pr": 225,
+    "qualified": 0,
+    "tree": "311468c7e4e83ff460820578bcba774ccb7dcdc1"
+  },
+  "capacity_pages": [
+    4323,
+    73
+  ],
+  "clocks": {
+    "linux-current": {
+      "witness-cli-rekey": 1.120408249,
+      "witness-native-delivery": 0.503249541,
+      "witness-native-rekey": 0.912636336
+    },
+    "linux-stable": {
+      "witness-cli-rekey": 1.126563792,
+      "witness-native-delivery": 0.501073256,
+      "witness-native-rekey": 0.927090557
+    },
+    "mac-current": {
+      "witness-cli-rekey": 2.608143042,
+      "witness-native-delivery": 1.565367708,
+      "witness-native-rekey": 2.928500416
+    },
+    "mac-stable": {
+      "witness-cli-rekey": 2.778582541,
+      "witness-native-delivery": 1.633984875,
+      "witness-native-rekey": 2.776396709
+    }
+  },
+  "confirmed": {
+    "direct": 3840,
+    "performance": 3840
+  },
+  "development": {
+    "pass_performance": false,
+    "wins": {
+      "local-C1": 2,
+      "local-C4": 4,
+      "witness-C1": 3,
+      "witness-C4": 3
+    }
+  },
+  "endpoints": {
+    "direct": {
+      "local-C1": {
+        "blocks": [
+          1.1938310525216818,
+          1.191186895393363,
+          0.9241349719414308,
+          1.0290300027747077,
+          1.0211975921652512,
+          1.045028920007458,
+          0.7862734017659453,
+          1.2413829562300187
+        ],
+        "candidate": 76.2182085,
+        "control": 75.416958,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 1.0106242749807015
+      },
+      "local-C4": {
+        "blocks": [
+          1.0983920619296526,
+          1.0020930527503658,
+          1.0452586576899792,
+          0.9437300656259822,
+          0.8675423099078619,
+          0.9030435929226742,
+          1.283688972410047,
+          0.8472181782428834
+        ],
+        "candidate": 16.10914139051704,
+        "control": 16.212321188592288,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 0.9936357171268078
+      },
+      "witness-C1": {
+        "blocks": [
+          1.086569510595084,
+          0.7236860177993926,
+          0.9430994028945208,
+          1.1199893765229405,
+          0.9864818028931723,
+          1.097549159648549,
+          1.1182143549595005,
+          1.0210102909767096
+        ],
+        "candidate": 134.4020005,
+        "control": 134.417396,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 0.9998854649735962
+      },
+      "witness-C4": {
+        "blocks": [
+          1.0055030220957135,
+          0.9965880470078133,
+          0.87182644824645,
+          0.7193991797050394,
+          1.1257064740882032,
+          0.850652988348204,
+          0.8327581393499743,
+          1.1653464282494057
+        ],
+        "candidate": 11.57661835344751,
+        "control": 12.331226259146785,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 0.9388051204445673
+      }
+    },
+    "performance": {
+      "local-C1": {
+        "blocks": [
+          0.9772082303123126,
+          0.9224498358351468,
+          1.0359872744760459,
+          0.8749952601853741,
+          0.9130383009571846,
+          0.8479683020431172,
+          0.9078550095117308,
+          0.8128442124755313
+        ],
+        "candidate": 67.04525,
+        "control": 73.5074585,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 0.9120877169219501
+      },
+      "local-C4": {
+        "blocks": [
+          1.0854644278695629,
+          1.0433446375409519,
+          1.0321557048127472,
+          1.1112923962023558,
+          1.004045779505236,
+          1.0609908554722145,
+          1.73191861879519,
+          1.071503020598218
+        ],
+        "candidate": 17.11839744958938,
+        "control": 15.187829499645817,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 1.1271128274114866
+      },
+      "witness-C1": {
+        "blocks": [
+          0.9014848980463254,
+          0.8775402841658607,
+          0.9428188422235521,
+          0.8720372838718317,
+          0.8559816376974608,
+          0.8979054653304072,
+          0.7970811908072972,
+          0.9515803494949973
+        ],
+        "candidate": 124.0823545,
+        "control": 140.568104,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 0.8827205530210466
+      },
+      "witness-C4": {
+        "blocks": [
+          1.1409171409733756,
+          1.0004471980810734,
+          1.1602114758851756,
+          1.132162811971942,
+          1.0438446114470863,
+          1.398732313822926,
+          1.0391519905453144,
+          1.0040945009653715
+        ],
+        "candidate": 12.69105680429991,
+        "control": 11.383147841011485,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 1.1148987065402294
+      }
+    }
+  },
+  "formal_gate": true,
+  "native_tests": {
+    "anchor": [
+      289
+    ],
+    "host": [
+      1,
+      99,
+      1
+    ],
+    "intents": [
+      80
+    ],
+    "reference": [
+      135
+    ]
+  },
+  "paired_formal": {
+    "development": {
+      "witness-cli-rekey": {
+        "blocks_ratio": [
+          0.502117794407408,
+          0.4954954112822922,
+          0.48458230946674036,
+          0.4852338301015831,
+          0.4906171583194826,
+          0.4725412248119139,
+          0.4818698885752924,
+          0.4975922541052422
+        ],
+        "candidate_s": 2.728741062,
+        "control_s": 5.5438281875,
+        "ratio": 0.49221241526796505,
+        "wins": 8
+      },
+      "witness-native-delivery": {
+        "blocks_ratio": [
+          0.3529156310671449,
+          0.5439097911108601,
+          0.5028348866436132,
+          0.5114192660821378,
+          0.5369898086747228,
+          0.4758032927645613,
+          0.5208453580351212,
+          0.5347530284071393
+        ],
+        "candidate_s": 1.636434771,
+        "control_s": 3.124109646,
+        "ratio": 0.5238083666798422,
+        "wins": 8
+      },
+      "witness-native-rekey": {
+        "blocks_ratio": [
+          0.5210635690315494,
+          0.520231787990909,
+          0.5040180563696158,
+          0.548919881556001,
+          0.5278741152477613,
+          0.5053029505201343,
+          0.5315507148314044,
+          0.5280497615929329
+        ],
+        "candidate_s": 2.709081292,
+        "control_s": 5.181963333500001,
+        "ratio": 0.5227905173482255,
+        "wins": 8
+      }
+    },
+    "published": {
+      "witness-cli-rekey": {
+        "blocks_ratio": [
+          0.5727146594829234,
+          0.49075193592912636,
+          0.4808041395848458,
+          0.5166213966348037,
+          0.4825954566966202,
+          0.4933870287927749,
+          0.48999226962873277,
+          0.4999759312219093
+        ],
+        "candidate_s": 2.728798104,
+        "control_s": 5.5038178124999995,
+        "ratio": 0.49580095071506336,
+        "wins": 8
+      },
+      "witness-native-delivery": {
+        "blocks_ratio": [
+          0.4495433642980887,
+          0.41575798540793146,
+          0.5346047449717866,
+          0.5553255390130791,
+          0.5255626724458129,
+          0.5375631868479624,
+          0.5530060653259151,
+          0.5501032731555221
+        ],
+        "candidate_s": 1.6627348125,
+        "control_s": 3.1028914170000004,
+        "ratio": 0.5358662579651591,
+        "wins": 8
+      },
+      "witness-native-rekey": {
+        "blocks_ratio": [
+          0.43821456341982296,
+          0.5135043543348887,
+          0.5204780814228893,
+          0.5696446740300676,
+          0.4903202648787992,
+          0.549317268136529,
+          0.5105529926191811,
+          0.5352334951102327
+        ],
+        "candidate_s": 2.7854722709999997,
+        "control_s": 5.1966389584999995,
+        "ratio": 0.5360141994170827,
+        "wins": 8
+      }
+    }
+  },
+  "paired_phase_clocks": 96,
+  "public_passed": 0,
+  "source": {
+    "candidate": {
+      "revision": "60c9cc999f6070e77cebd6011e89d1eee3174607",
+      "tree": "d29ca40ef3f80566ca2b52677afcdcd4e4b6e774"
+    },
+    "parent": {
+      "revision": "c6030b8afaa4b0d5601a3f29fa8bcfc478e922a4",
+      "tree": "04919c59a2ad3c1702f23a16c3791479da20be11"
+    },
+    "published": {
+      "revision": "189463d2eb15cb536f8760231a7c60b075f5da29",
+      "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+    }
+  },
+  "stock_observer_links_reference_app": false,
+  "storage_cases": 8,
+  "windows": {
+    "elevated": false,
+    "groups": {
+      "host": {
+        "architecture": "AMD64",
+        "case_count": 8,
+        "cases": [
+          {
+            "name": "filesystem::ordered_close::tests::original_file_remains_exclusive_after_shutdown_reaches_unlock",
+            "passed": true,
+            "s": 0.1209694
+          },
+          {
+            "name": "filesystem::ordered_close::tests::operation_and_worker_errors_withhold_the_reply",
+            "passed": true,
+            "s": 0.1091476
+          },
+          {
+            "name": "filesystem::ordered_close::tests::a_resource_refusal_closes_both_real_owners_in_original_order",
+            "passed": true,
+            "s": 0.1506437
+          },
+          {
+            "name": "filesystem::ordered_close::tests::missing_close_signal_returns_an_error_and_releases_the_file",
+            "passed": true,
+            "s": 0.0966733
+          },
+          {
+            "name": "filesystem::ordered_close::tests::a_deferred_database_shutdown_withholds_the_reply",
+            "passed": true,
+            "s": 0.1045425
+          },
+          {
+            "name": "filesystem::ordered_close::tests::a_failed_unlock_preserves_its_error_for_the_handler",
+            "passed": true,
+            "s": 0.020848
+          },
+          {
+            "name": "filesystem::windows::tests::published_database_retains_original_lock_and_committed_state",
+            "passed": true,
+            "s": 0.1362216
+          },
+          {
+            "name": "filesystem::windows::tests::explicit_private_creation_and_no_replace_preserve_bytes",
+            "passed": true,
+            "s": 0.1028878
+          }
+        ],
+        "filesystem": "NTFS",
+        "host": "BILL",
+        "input_artifact": 16054004883,
+        "input_run": 47807955704,
+        "input_zip_sha256": "c68564686bd44c593a6928021d93f3cf58c11d4c15c73f5d9ee8a2984e6bcc9f",
+        "maximum_s": 0.1506437,
+        "operator": "cb39d0f73e1c8b8e36c99b26b8fdea04e67437c2",
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "passed": 8,
+        "receipt_sha256": "796fc15b9388d3ad53d3c448e076fb98618c5584852c8d7f1fdfefc4701dda76",
+        "source": "60c9cc999f6070e77cebd6011e89d1eee3174607",
+        "suite_sha256": "7b31988f265b285917f91d2af73bc049eaf8810c94f5cab671e5e6b4a4e0e43c"
+      },
+      "recovery": {
+        "architecture": "AMD64",
+        "case_count": 8,
+        "cases": [
+          {
+            "name": "filesystem::directory_publication::windows_tests::process::windows_directory_process_cuts_preserve_publication_state",
+            "passed": true,
+            "s": 0.258573
+          },
+          {
+            "name": "filesystem::maintenance::attempt::tests::actual_cleanup_process_cuts_recover_original_receipts",
+            "passed": true,
+            "s": 0.2571228
+          },
+          {
+            "name": "filesystem::ordered_close::tests::host_snapshot::a_failed_recovery_host_shutdown_withholds_the_reply_after_unlock",
+            "passed": true,
+            "s": 0.1063912
+          },
+          {
+            "name": "filesystem::ordered_close::tests::host_snapshot::an_interrupted_local_writer_recovers_the_original_committed_marker",
+            "passed": true,
+            "s": 0.1202231
+          },
+          {
+            "name": "filesystem::ordered_close::tests::host_snapshot::an_outstanding_read_snapshot_releases_the_host_lock_before_reply",
+            "passed": true,
+            "s": 0.1004374
+          },
+          {
+            "name": "filesystem::ordered_close::tests::host_snapshot::clean_host_reads_preserve_the_original_file_bytes",
+            "passed": true,
+            "s": 0.1112431
+          },
+          {
+            "name": "filesystem::ordered_close::tests::host_snapshot::recovered_request_returns_its_final_sync_error_and_preserves_committed_state",
+            "passed": true,
+            "s": 0.1568164
+          },
+          {
+            "name": "filesystem::publication::database_tests::database_process_cuts_preserve_exclusion_and_original_published_genesis",
+            "passed": true,
+            "s": 0.3809616
+          }
+        ],
+        "filesystem": "NTFS",
+        "host": "BILL",
+        "input_artifact": 16054004883,
+        "input_run": 47807955704,
+        "input_zip_sha256": "c68564686bd44c593a6928021d93f3cf58c11d4c15c73f5d9ee8a2984e6bcc9f",
+        "maximum_s": 0.3809616,
+        "operator": "cb39d0f73e1c8b8e36c99b26b8fdea04e67437c2",
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "passed": 8,
+        "receipt_sha256": "8c01fcce4a035ba1bc1b3dbf76a3c6ceb7ac3acc8d99baf830ea96969f7216a8",
+        "source": "60c9cc999f6070e77cebd6011e89d1eee3174607",
+        "suite_sha256": "7b31988f265b285917f91d2af73bc049eaf8810c94f5cab671e5e6b4a4e0e43c"
+      },
+      "witness": {
+        "architecture": "AMD64",
+        "case_count": 1,
+        "cases": [
+          {
+            "name": "witness::windows_observation_qualification::standalone_queries_authenticate_each_attempt_without_writing_the_clean_anchor",
+            "passed": true,
+            "s": 0.1906973
+          }
+        ],
+        "filesystem": "NTFS",
+        "host": "BILL",
+        "input_artifact": 16055928364,
+        "input_run": 47811696817,
+        "input_zip_sha256": "d9ae690a97bc2c1d223b035c719fee913c532dd2d838e123395823581c185af9",
+        "maximum_s": 0.1906973,
+        "operator": "750f9f933fbdb83b65d0acaac27291b1b164450e",
+        "os": "Microsoft Windows NT 10.0.26300.0",
+        "passed": 1,
+        "receipt_sha256": "2f29c22a836dbf6e96a292fb697c6b116ba5227736fe0d7845fd58a150dae0c0",
+        "source": "60c9cc999f6070e77cebd6011e89d1eee3174607",
+        "suite_sha256": "0927d6c371997da2e1135083f33a405e4698f36d4d3e47b8d7880aaff9092020"
+      }
+    },
+    "physical_receipts": {
+      "host": "796fc15b9388d3ad53d3c448e076fb98618c5584852c8d7f1fdfefc4701dda76",
+      "recovery": "8c01fcce4a035ba1bc1b3dbf76a3c6ceb7ac3acc8d99baf830ea96969f7216a8",
+      "witness": "2f29c22a836dbf6e96a292fb697c6b116ba5227736fe0d7845fd58a150dae0c0"
+    },
+    "stock_library_windows": {
+      "errors": 27,
+      "job": "https://github.com/billlza/q-periapt/actions/runs/47811696817/job/146603466258",
+      "unchanged_test_files": 11
+    },
+    "transfer_sha256": "a64011d017ce7966484dad8a67de55af595cc25345da85b79d1f73c30a3660b5"
+  }
+}
