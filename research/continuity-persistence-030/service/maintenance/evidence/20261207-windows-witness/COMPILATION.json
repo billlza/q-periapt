@@ -1,0 +1,235 @@
+{
+  "command": "cargo +1.98.1 test --locked --release --manifest-path research/continuity-reference-app/Cargo.toml --lib --no-run",
+  "diagnostic_counts": {
+    "cannot find `unix` in `os`": 9,
+    "no associated function or constant named `from_mode` found for struct `std::fs::Permissions` in the current scope": 6,
+    "no method named `mode` found for mutable reference `&mut OpenOptions` in the current scope": 1,
+    "no method named `mode` found for struct `DirBuilder` in the current scope": 8,
+    "no method named `signal` found for struct `ExitStatus` in the current scope": 3
+  },
+  "diagnostics": [
+    {
+      "code": "E0433",
+      "column": 19,
+      "file": "research/continuity-reference-app/src/auth/enrollment_tests.rs",
+      "line": 6,
+      "message": "cannot find `unix` in `os`"
+    },
+    {
+      "code": "E0433",
+      "column": 14,
+      "file": "research/continuity-reference-app/src/auth/enrollment_tests/authority/cutover/fixtures.rs",
+      "line": 5,
+      "message": "cannot find `unix` in `os`"
+    },
+    {
+      "code": "E0433",
+      "column": 9,
+      "file": "research/continuity-reference-app/src/auth/enrollment_tests/crash.rs",
+      "line": 4,
+      "message": "cannot find `unix` in `os`"
+    },
+    {
+      "code": "E0433",
+      "column": 9,
+      "file": "research/continuity-reference-app/src/test_support/witness.rs",
+      "line": 8,
+      "message": "cannot find `unix` in `os`"
+    },
+    {
+      "code": "E0433",
+      "column": 41,
+      "file": "research/continuity-reference-app/src/auth/tests.rs",
+      "line": 5,
+      "message": "cannot find `unix` in `os`"
+    },
+    {
+      "code": "E0433",
+      "column": 14,
+      "file": "research/continuity-reference-app/src/policy_publisher/tests.rs",
+      "line": 4,
+      "message": "cannot find `unix` in `os`"
+    },
+    {
+      "code": "E0433",
+      "column": 13,
+      "file": "research/continuity-reference-app/src/policy_publisher/tests.rs",
+      "line": 255,
+      "message": "cannot find `unix` in `os`"
+    },
+    {
+      "code": "E0433",
+      "column": 9,
+      "file": "research/continuity-reference-app/src/sdk_authority/tests.rs",
+      "line": 5,
+      "message": "cannot find `unix` in `os`"
+    },
+    {
+      "code": "E0433",
+      "column": 13,
+      "file": "research/continuity-reference-app/src/sdk_authority/tests.rs",
+      "line": 134,
+      "message": "cannot find `unix` in `os`"
+    },
+    {
+      "code": "E0599",
+      "column": 27,
+      "file": "research/continuity-reference-app/src/auth/enrollment_tests.rs",
+      "line": 23,
+      "message": "no method named `mode` found for struct `DirBuilder` in the current scope"
+    },
+    {
+      "code": "E0599",
+      "column": 35,
+      "file": "research/continuity-reference-app/src/auth/enrollment_tests/authority/cutover/fixtures.rs",
+      "line": 11,
+      "message": "no method named `mode` found for struct `DirBuilder` in the current scope"
+    },
+    {
+      "code": "E0599",
+      "column": 10,
+      "file": "research/continuity-reference-app/src/auth/enrollment_tests/authority/cutover/fixtures.rs",
+      "line": 17,
+      "message": "no method named `mode` found for mutable reference `&mut OpenOptions` in the current scope"
+    },
+    {
+      "code": "E0599",
+      "column": 27,
+      "file": "research/continuity-reference-app/src/auth/enrollment_tests/authority/cutover/fixtures.rs",
+      "line": 78,
+      "message": "no method named `mode` found for struct `DirBuilder` in the current scope"
+    },
+    {
+      "code": "E0599",
+      "column": 27,
+      "file": "research/continuity-reference-app/src/auth/enrollment_tests/authority/cutover/fixtures.rs",
+      "line": 80,
+      "message": "no method named `mode` found for struct `DirBuilder` in the current scope"
+    },
+    {
+      "code": "E0599",
+      "column": 27,
+      "file": "research/continuity-reference-app/src/auth/enrollment_tests/authority/cutover/fixtures.rs",
+      "line": 164,
+      "message": "no method named `mode` found for struct `DirBuilder` in the current scope"
+    },
+    {
+      "code": "E0599",
+      "column": 31,
+      "file": "research/continuity-reference-app/src/auth/enrollment_tests/authority/cutover.rs",
+      "line": 130,
+      "message": "no method named `mode` found for struct `DirBuilder` in the current scope"
+    },
+    {
+      "code": "E0599",
+      "column": 23,
+      "file": "research/continuity-reference-app/src/auth/enrollment_tests/crash.rs",
+      "line": 226,
+      "message": "no method named `signal` found for struct `ExitStatus` in the current scope"
+    },
+    {
+      "code": "E0599",
+      "column": 43,
+      "file": "research/continuity-reference-app/src/test_support/witness.rs",
+      "line": 43,
+      "message": "no associated function or constant named `from_mode` found for struct `std::fs::Permissions` in the current scope"
+    },
+    {
+      "code": "E0599",
+      "column": 14,
+      "file": "research/continuity-reference-app/src/auth/enrollment_tests/grant.rs",
+      "line": 85,
+      "message": "no method named `mode` found for struct `DirBuilder` in the current scope"
+    },
+    {
+      "code": "E0599",
+      "column": 27,
+      "file": "research/continuity-reference-app/src/auth/enrollment_tests/root_preparation/successor.rs",
+      "line": 297,
+      "message": "no method named `mode` found for struct `DirBuilder` in the current scope"
+    },
+    {
+      "code": "E0599",
+      "column": 44,
+      "file": "research/continuity-reference-app/src/auth/tests.rs",
+      "line": 12,
+      "message": "no associated function or constant named `from_mode` found for struct `std::fs::Permissions` in the current scope"
+    },
+    {
+      "code": "E0599",
+      "column": 44,
+      "file": "research/continuity-reference-app/src/auth/tests.rs",
+      "line": 159,
+      "message": "no associated function or constant named `from_mode` found for struct `std::fs::Permissions` in the current scope"
+    },
+    {
+      "code": "E0599",
+      "column": 55,
+      "file": "research/continuity-reference-app/src/policy_publisher/renewal_tests.rs",
+      "line": 46,
+      "message": "no associated function or constant named `from_mode` found for struct `std::fs::Permissions` in the current scope"
+    },
+    {
+      "code": "E0599",
+      "column": 65,
+      "file": "research/continuity-reference-app/src/policy_publisher/tests.rs",
+      "line": 16,
+      "message": "no associated function or constant named `from_mode` found for struct `std::fs::Permissions` in the current scope"
+    },
+    {
+      "code": "E0599",
+      "column": 23,
+      "file": "research/continuity-reference-app/src/policy_publisher/tests.rs",
+      "line": 291,
+      "message": "no method named `signal` found for struct `ExitStatus` in the current scope"
+    },
+    {
+      "code": "E0599",
+      "column": 55,
+      "file": "research/continuity-reference-app/src/sdk_authority/tests.rs",
+      "line": 11,
+      "message": "no associated function or constant named `from_mode` found for struct `std::fs::Permissions` in the current scope"
+    },
+    {
+      "code": "E0599",
+      "column": 23,
+      "file": "research/continuity-reference-app/src/sdk_authority/tests.rs",
+      "line": 171,
+      "message": "no method named `signal` found for struct `ExitStatus` in the current scope"
+    }
+  ],
+  "identical_file_sha256": {
+    "research/continuity-reference-app/src/auth/enrollment_tests.rs": "02fb859a171e2389db9469757e06b0dc96af0757f1b6bb4eb77a3ebd8d97e9f2",
+    "research/continuity-reference-app/src/auth/enrollment_tests/authority/cutover.rs": "b45a475579eaac88c0bdf2a94ccafa56dd26a871b872af9554e1cc70ecc198ac",
+    "research/continuity-reference-app/src/auth/enrollment_tests/authority/cutover/fixtures.rs": "46383ab15925b7c65033f16c8c2a3a451a2bce5c717315881fe8be65635ad2df",
+    "research/continuity-reference-app/src/auth/enrollment_tests/crash.rs": "8647373be0086549c782c5115d56de673f5d761bb003a92bdbc0db0bd8b9656f",
+    "research/continuity-reference-app/src/auth/enrollment_tests/grant.rs": "5b6ceeb22d7e790ad2b5b7d58b97a586c3251a81acd35d93efc4f94d53f0d199",
+    "research/continuity-reference-app/src/auth/enrollment_tests/root_preparation/successor.rs": "412cde928137dd5b0ecc1a83ab0da8ec32c84191e75d47bc068c09db8944e48d",
+    "research/continuity-reference-app/src/auth/tests.rs": "6d8ed23c1b3c51724a69d0ef706c5b4a41713039cf859e49b3b9640424c150ec",
+    "research/continuity-reference-app/src/policy_publisher/renewal_tests.rs": "484e6c3798b471721a5a46b8ebda13aa150ed02e360eac4bb92abb13e2bf3cf7",
+    "research/continuity-reference-app/src/policy_publisher/tests.rs": "87da2a3c059f6cc641ef440b1b1a7b65103e73e3f1c8556f53a247b2b33588a3",
+    "research/continuity-reference-app/src/sdk_authority/tests.rs": "e52a1070723870f2ec6c0cfb87a63d075bdc76b6714ba0ad693beb66520b21c9",
+    "research/continuity-reference-app/src/test_support/witness.rs": "35b56e1ae5ae2b4842025577bb4de1002e8be5e88ddf86719faa68503f71239c"
+  },
+  "job_id": 146603466258,
+  "job_log_sha256": "de9fb1fb7296a84417303db14424568b65601abe695e3d1806f606b54adad697",
+  "job_url": "https://github.com/billlza/q-periapt/actions/runs/47811696817/job/146603466258",
+  "run": 47811696817,
+  "source": {
+    "base": "c6030b8afaa4b0d5601a3f29fa8bcfc478e922a4",
+    "candidate": "60c9cc999f6070e77cebd6011e89d1eee3174607"
+  },
+  "steps": {
+    "Complete job": "success",
+    "Link the original production source and fixed test": "success",
+    "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": "success",
+    "Prepare native OpenSSL for the reference application": "success",
+    "Report the unmodified Windows library test compilation": "failure",
+    "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1": "success",
+    "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9": "success",
+    "Run dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c": "success",
+    "Run the same receipt producer on hosted NTFS": "success",
+    "Set up job": "success"
+  },
+  "stock_test_build": "failed"
+}

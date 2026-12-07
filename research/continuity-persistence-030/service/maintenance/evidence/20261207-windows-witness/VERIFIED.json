@@ -1,0 +1,155 @@
+{
+  "elevated": false,
+  "groups": {
+    "host": {
+      "architecture": "AMD64",
+      "case_count": 8,
+      "cases": [
+        {
+          "name": "filesystem::ordered_close::tests::original_file_remains_exclusive_after_shutdown_reaches_unlock",
+          "passed": true,
+          "s": 0.1209694
+        },
+        {
+          "name": "filesystem::ordered_close::tests::operation_and_worker_errors_withhold_the_reply",
+          "passed": true,
+          "s": 0.1091476
+        },
+        {
+          "name": "filesystem::ordered_close::tests::a_resource_refusal_closes_both_real_owners_in_original_order",
+          "passed": true,
+          "s": 0.1506437
+        },
+        {
+          "name": "filesystem::ordered_close::tests::missing_close_signal_returns_an_error_and_releases_the_file",
+          "passed": true,
+          "s": 0.0966733
+        },
+        {
+          "name": "filesystem::ordered_close::tests::a_deferred_database_shutdown_withholds_the_reply",
+          "passed": true,
+          "s": 0.1045425
+        },
+        {
+          "name": "filesystem::ordered_close::tests::a_failed_unlock_preserves_its_error_for_the_handler",
+          "passed": true,
+          "s": 0.020848
+        },
+        {
+          "name": "filesystem::windows::tests::published_database_retains_original_lock_and_committed_state",
+          "passed": true,
+          "s": 0.1362216
+        },
+        {
+          "name": "filesystem::windows::tests::explicit_private_creation_and_no_replace_preserve_bytes",
+          "passed": true,
+          "s": 0.1028878
+        }
+      ],
+      "filesystem": "NTFS",
+      "host": "BILL",
+      "input_artifact": 16054004883,
+      "input_run": 47807955704,
+      "input_zip_sha256": "c68564686bd44c593a6928021d93f3cf58c11d4c15c73f5d9ee8a2984e6bcc9f",
+      "maximum_s": 0.1506437,
+      "operator": "cb39d0f73e1c8b8e36c99b26b8fdea04e67437c2",
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "passed": 8,
+      "receipt_sha256": "796fc15b9388d3ad53d3c448e076fb98618c5584852c8d7f1fdfefc4701dda76",
+      "source": "60c9cc999f6070e77cebd6011e89d1eee3174607",
+      "suite_sha256": "7b31988f265b285917f91d2af73bc049eaf8810c94f5cab671e5e6b4a4e0e43c"
+    },
+    "recovery": {
+      "architecture": "AMD64",
+      "case_count": 8,
+      "cases": [
+        {
+          "name": "filesystem::directory_publication::windows_tests::process::windows_directory_process_cuts_preserve_publication_state",
+          "passed": true,
+          "s": 0.258573
+        },
+        {
+          "name": "filesystem::maintenance::attempt::tests::actual_cleanup_process_cuts_recover_original_receipts",
+          "passed": true,
+          "s": 0.2571228
+        },
+        {
+          "name": "filesystem::ordered_close::tests::host_snapshot::a_failed_recovery_host_shutdown_withholds_the_reply_after_unlock",
+          "passed": true,
+          "s": 0.1063912
+        },
+        {
+          "name": "filesystem::ordered_close::tests::host_snapshot::an_interrupted_local_writer_recovers_the_original_committed_marker",
+          "passed": true,
+          "s": 0.1202231
+        },
+        {
+          "name": "filesystem::ordered_close::tests::host_snapshot::an_outstanding_read_snapshot_releases_the_host_lock_before_reply",
+          "passed": true,
+          "s": 0.1004374
+        },
+        {
+          "name": "filesystem::ordered_close::tests::host_snapshot::clean_host_reads_preserve_the_original_file_bytes",
+          "passed": true,
+          "s": 0.1112431
+        },
+        {
+          "name": "filesystem::ordered_close::tests::host_snapshot::recovered_request_returns_its_final_sync_error_and_preserves_committed_state",
+          "passed": true,
+          "s": 0.1568164
+        },
+        {
+          "name": "filesystem::publication::database_tests::database_process_cuts_preserve_exclusion_and_original_published_genesis",
+          "passed": true,
+          "s": 0.3809616
+        }
+      ],
+      "filesystem": "NTFS",
+      "host": "BILL",
+      "input_artifact": 16054004883,
+      "input_run": 47807955704,
+      "input_zip_sha256": "c68564686bd44c593a6928021d93f3cf58c11d4c15c73f5d9ee8a2984e6bcc9f",
+      "maximum_s": 0.3809616,
+      "operator": "cb39d0f73e1c8b8e36c99b26b8fdea04e67437c2",
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "passed": 8,
+      "receipt_sha256": "8c01fcce4a035ba1bc1b3dbf76a3c6ceb7ac3acc8d99baf830ea96969f7216a8",
+      "source": "60c9cc999f6070e77cebd6011e89d1eee3174607",
+      "suite_sha256": "7b31988f265b285917f91d2af73bc049eaf8810c94f5cab671e5e6b4a4e0e43c"
+    },
+    "witness": {
+      "architecture": "AMD64",
+      "case_count": 1,
+      "cases": [
+        {
+          "name": "witness::windows_observation_qualification::standalone_queries_authenticate_each_attempt_without_writing_the_clean_anchor",
+          "passed": true,
+          "s": 0.1906973
+        }
+      ],
+      "filesystem": "NTFS",
+      "host": "BILL",
+      "input_artifact": 16055928364,
+      "input_run": 47811696817,
+      "input_zip_sha256": "d9ae690a97bc2c1d223b035c719fee913c532dd2d838e123395823581c185af9",
+      "maximum_s": 0.1906973,
+      "operator": "750f9f933fbdb83b65d0acaac27291b1b164450e",
+      "os": "Microsoft Windows NT 10.0.26300.0",
+      "passed": 1,
+      "receipt_sha256": "2f29c22a836dbf6e96a292fb697c6b116ba5227736fe0d7845fd58a150dae0c0",
+      "source": "60c9cc999f6070e77cebd6011e89d1eee3174607",
+      "suite_sha256": "0927d6c371997da2e1135083f33a405e4698f36d4d3e47b8d7880aaff9092020"
+    }
+  },
+  "physical_receipts": {
+    "host": "796fc15b9388d3ad53d3c448e076fb98618c5584852c8d7f1fdfefc4701dda76",
+    "recovery": "8c01fcce4a035ba1bc1b3dbf76a3c6ceb7ac3acc8d99baf830ea96969f7216a8",
+    "witness": "2f29c22a836dbf6e96a292fb697c6b116ba5227736fe0d7845fd58a150dae0c0"
+  },
+  "stock_library_windows": {
+    "errors": 27,
+    "job": "https://github.com/billlza/q-periapt/actions/runs/47811696817/job/146603466258",
+    "unchanged_test_files": 11
+  },
+  "transfer_sha256": "a64011d017ce7966484dad8a67de55af595cc25345da85b79d1f73c30a3660b5"
+}
