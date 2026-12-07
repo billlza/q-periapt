@@ -1,0 +1,48 @@
+{
+  "architecture": "AMD64",
+  "completed": "2026-12-07T14:15:43.4291421Z",
+  "elevated": false,
+  "host": "BILL",
+  "input_url": "https://raw.githubusercontent.com/billlza/q-periapt/4909f07262ae94dfe683207067828cfb44eb4344/research/continuity-persistence-030/service/maintenance/evidence/20261207-windows-reference-library/REFERENCE-TESTS-cba2b4fc-b31c42b0.zip",
+  "ntfs": "NTFS",
+  "package_sha256": "1a4c0b855adab5a4a18d0f2534a6bcd78dd6e11fad46a4ab55ab1613234c8ae6",
+  "physical_return": "SHA-256 reported by the Windows host verified after UU file transfer",
+  "pwsh": "7.7.0",
+  "receipt": "BILL-final-libraries.zip",
+  "receipt_sha256": "4bfe500ed43ce1a7595d9802c2119b113d04a814a066d778bcef981b9ab2b008",
+  "started": "2026-12-07T14:11:38.1263615Z",
+  "subjects": {
+    "development": {
+      "exe_sha256": "a44748adcdfb355f7bd93525e010ce09860be6b7ad550d2e802004b527261c39",
+      "failed": 0,
+      "filtered": 0,
+      "github_job": 146684977577,
+      "github_run": 47835430069,
+      "ignored": 0,
+      "library_seconds": 120.4,
+      "parent": "c1ae1aa946229210437b2bebc1dd153a4d534318",
+      "passed": 134,
+      "seconds": 120.4279057,
+      "source": "cba2b4fc90a9f58e365104f57f0d9034091a6d6a",
+      "stdout_sha256": "00c327347c25a361cebf7f28b1498f62a4a218ef6afe42fbda4605ef61c6529c",
+      "tests": 134
+    },
+    "observation": {
+      "exe_sha256": "cbb1127030243dcdc38f03d275487995c8aa6c5b951ecd359a6e5e2f92f1c1e1",
+      "failed": 0,
+      "filtered": 0,
+      "github_job": 146685425245,
+      "github_run": 47835555642,
+      "ignored": 0,
+      "library_seconds": 120.92,
+      "parent": "60c9cc999f6070e77cebd6011e89d1eee3174607",
+      "passed": 135,
+      "seconds": 120.9367778,
+      "source": "b31c42b0bf99db517a0cdc91a067bd8d9eb27ae2",
+      "stdout_sha256": "1c7df9dbf01aeda03c30fc0d1f94c1812661389399c2e548b141058baf24a644",
+      "tests": 135
+    }
+  },
+  "windows": "Microsoft Windows NT 10.0.26300.0",
+  "windows_powershell": "5.1.26100.9818"
+}

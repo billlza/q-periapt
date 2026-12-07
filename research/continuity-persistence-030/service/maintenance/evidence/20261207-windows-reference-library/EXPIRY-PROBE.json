@@ -1,0 +1,35 @@
+{
+  "clock": "Real host wall clock",
+  "delay_point": "Immediately before authenticated host candidate approval",
+  "delay_seconds": 21,
+  "environment": "macOS arm64 Release, isolated test-only probe",
+  "fixed": {
+    "after": 1796651702,
+    "before": 1796651681,
+    "current_after": true,
+    "failed": 0,
+    "historical_after": true,
+    "passed": 1,
+    "seconds": 120.34,
+    "signed_exclusive_until": 1796651800,
+    "source": "cba2b4fc90a9f58e365104f57f0d9034091a6d6a"
+  },
+  "fixed_assertions": [
+    "The exact signed policy is current after the Witness retirement proof is ready",
+    "After real expiry, the current-policy verifier rejects the exact same bytes, and historical verification returns the identical signed checkpoint",
+    "The host commits and resumes the original retirement after the old signer has been removed"
+  ],
+  "hosted_failure": "https://github.com/billlza/q-periapt/actions/runs/47829984828/job/146666180261",
+  "old": {
+    "after": 1796651595,
+    "before": 1796651574,
+    "current_after": false,
+    "failed": 1,
+    "historical_after": true,
+    "passed": 0,
+    "seconds": 24.45,
+    "signed_exclusive_until": 1796651592,
+    "source": "860e2aec761eff63f19a8f7c3e29cc504c137f4e"
+  },
+  "test": "auth::enrollment_tests::authority::cutover::cutover_historical_retirement_survives_real_policy_expiry_and_old_signer_loss"
+}
