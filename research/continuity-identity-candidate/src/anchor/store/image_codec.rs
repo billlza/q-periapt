@@ -306,11 +306,19 @@ pub(super) fn encode_content(
     }
     Ok(bytes)
 }
+std::thread_local! {
+    static DECODE_OBSERVATION: std::cell::Cell<[u128; 3]> = const { std::cell::Cell::new([0; 3]) };
+}
+pub(super) fn take_decode_observation() -> [u128; 3] {
+    DECODE_OBSERVATION.with(std::cell::Cell::take)
+}
+
 pub(super) fn decode(
     key: &JournalKey,
     pin: &AnchorPin,
     bytes: &[u8],
 ) -> Result<Image, DurableError> {
+    let clock = crate::MonotonicInstant::now();
     let result = (|| {
         if !(82..=MAX_IMAGE).contains(&bytes.len()) {
             return Err(DurableError::Corrupt);
@@ -320,14 +328,17 @@ pub(super) fn decode(
         auth.update(body);
         auth.verify_slice(tag)
             .map_err(|_| DurableError::Authentication)?;
+        let verified = clock.elapsed().as_micros();
         let (body, handoff) = handoff::unwrap(pin, body)?;
         let mut image = decode_content(pin, body)?;
+        let parsed = clock.elapsed().as_micros();
         image.digest = image_digest(bytes);
         image.handoff = handoff.map(Box::new);
         if image.handoff.is_some() {
             let content = encode_content(pin, &image)?;
             handoff::validate(pin, image.revision, &content, image.handoff.as_deref())?;
         }
+        DECODE_OBSERVATION.with(|m| m.set([verified, parsed, clock.elapsed().as_micros()]));
         Ok(image)
     })();
     match result {

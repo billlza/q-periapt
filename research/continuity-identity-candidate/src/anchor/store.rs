@@ -451,18 +451,32 @@ impl AnchorStore {
         if crate::anchor::transferred::is_request(wire) {
             return self.handle_transferred(wire, now);
         }
+        let clock = crate::MonotonicInstant::now();
+        let mut ticks = [0u128; 6];
         let pin = self.pin()?;
         let request = incoming(&pin, wire)?;
+        ticks[0] = clock.elapsed().as_micros();
+        let _ = image_codec::take_decode_observation();
         let mut image = self.image()?;
+        let decode = image_codec::take_decode_observation();
+        ticks[1] = clock.elapsed().as_micros();
+        let size = image.entries.len();
         let entry = image.authenticated_entry(&request)?;
+        ticks[2] = clock.elapsed().as_micros();
         let (outcome, changed) = entry.execute(&request, now)?;
         let (head, last) = (entry.head, entry.last);
+        ticks[3] = clock.elapsed().as_micros();
         if changed {
             self.persist(&mut image)?;
         }
+        ticks[4] = clock.elapsed().as_micros();
         let active = self.active.as_ref().ok_or(DurableError::Closed)?;
         match reply(&pin, &active.signer, &request, outcome, head, last) {
-            Ok(wire) => Ok(wire),
+            Ok(wire) => {
+                ticks[5] = clock.elapsed().as_micros();
+                eprintln!("QPN_STORE changed={} entries={} ticks={:?} decode={:?}", changed, size, ticks, decode);
+                Ok(wire)
+            },
             Err(error) => {
                 self.close();
                 Err(AnchorError::ReplyUnavailable(error))
