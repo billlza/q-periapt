@@ -507,10 +507,7 @@ jobs:
           $prefix = Join-Path (Split-Path $vcpkg) 'installed/x64-windows-static-md'
           if (-not (Test-Path (Join-Path $prefix 'include/openssl/ssl.h'))) { throw 'Missing OpenSSL headers' }
           "OPENSSL_DIR=$prefix" >> $env:GITHUB_ENV
-      - name: Run all reference library and binary tests
-        shell: pwsh
-        run: cargo test --release --locked --manifest-path research/continuity-reference-app/Cargo.toml --lib --bins -- --test-threads=4
-      - name: Collect the tested Windows library executable
+      - name: Collect the native Windows library executable
         shell: pwsh
         run: |
           $events = & cargo test --release --locked --manifest-path research/continuity-reference-app/Cargo.toml --lib --no-run --message-format=json
@@ -520,7 +517,8 @@ jobs:
             $_.target.name -ceq 'q_periapt_continuity_reference_app' -and $_.target.kind -contains 'lib' -and $_.executable
           })
           if ($tests.Count -ne 1) { throw 'Expected one compiled library test executable' }
-          $out = New-Item -ItemType Directory -Path target/windows-reference-library
+          $target = [IO.Directory]::CreateDirectory((Join-Path $PWD 'target'))
+          $out = New-Item -ItemType Directory -Path (Join-Path $target.FullName 'windows-reference-library')
           $exe = Join-Path $out.FullName 'reference-library-tests.exe'
           Copy-Item -LiteralPath $tests[0].executable -Destination $exe
           $list = & $exe --list --format terse
@@ -541,3 +539,6 @@ jobs:
           name: reference-library-windows-x64
           path: target/windows-reference-library
           if-no-files-found: error
+      - name: Run all reference library and binary tests
+        shell: pwsh
+        run: cargo test --release --locked --manifest-path research/continuity-reference-app/Cargo.toml --lib --bins -- --test-threads=4
