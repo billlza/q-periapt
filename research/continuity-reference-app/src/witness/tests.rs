@@ -306,7 +306,15 @@ fn standalone_queries_authenticate_each_attempt_without_writing_the_clean_anchor
             .observed_head(),
         head
     );
-    assert_eq!(fs::read(anchor)?, clean);
+    let authority = request(sdk::AnchorOperation::admit_authority([0x77; 32])?)?;
+    let denied = device
+        .pin
+        .verify_reply(&authority, &handle(authority.as_bytes())?)?;
+    assert_eq!(denied.outcome(), sdk::AnchorOutcome::AuthorityDenied);
+    assert!(
+        fs::read(anchor)? == clean,
+        "clean observations changed the original anchor bytes"
+    );
     assert_eq!(
         fs::metadata(anchor)?.modified()?,
         modified,
