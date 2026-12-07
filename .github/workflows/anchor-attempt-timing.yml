@@ -16,6 +16,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          fetch-depth: 3
       - uses: dtolnay/rust-toolchain@fa04a1451ff1842e2626ccb99004d0195b455a88
         with:
           toolchain: 1.90.0
@@ -25,7 +26,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -m 700 observed
-          git rev-parse HEAD HEAD^ > observed/sources.txt
+          git merge-base --is-ancestor c6030b8afaa4b0d5601a3f29fa8bcfc478e922a4 HEAD
+          git rev-parse HEAD c6030b8afaa4b0d5601a3f29fa8bcfc478e922a4 > observed/sources.txt
           rustc +1.90.0 -vV > observed/rustc.txt
           { uname -sm; getconf _NPROCESSORS_ONLN; sed -n '/^model name/{p;q;}' /proc/cpuinfo; } > observed/host.txt
           manifest=research/continuity-identity-candidate/Cargo.toml
