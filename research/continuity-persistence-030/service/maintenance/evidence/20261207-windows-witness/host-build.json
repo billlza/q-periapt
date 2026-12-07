@@ -1,0 +1,18 @@
+{
+  "run": 47807955704,
+  "artifact": 16054004883,
+  "sha256": "c68564686bd44c593a6928021d93f3cf58c11d4c15c73f5d9ee8a2984e6bcc9f",
+  "source": {
+    "product_source": "60c9cc999f6070e77cebd6011e89d1eee3174607",
+    "product_tree": "d29ca40ef3f80566ca2b52677afcdcd4e4b6e774",
+    "operator": "cb39d0f73e1c8b8e36c99b26b8fdea04e67437c2",
+    "target": "x86_64-pc-windows-msvc",
+    "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: x86_64-pc-windows-msvc\nrelease: 1.98.1\nLLVM version: 22.1.8\n",
+    "kind": "host",
+    "files": {
+      "host.exe": "7b31988f265b285917f91d2af73bc049eaf8810c94f5cab671e5e6b4a4e0e43c",
+      "run.ps1": "bf36a3de03bdd5a28dccc59f281c330f9bd2095a2834160dff24de24d273bdc8",
+      "windows-private-test-root.ps1": "6d088c1d4e46f353be23ac4167e283e85fe38cc5a47331360d4800b202c61f60"
+    }
+  }
+}
