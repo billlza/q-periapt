@@ -1,0 +1,1316 @@
+{
+  "advisories": {
+    "checks": {
+      "fuzz": {
+        "advisories": [],
+        "exit": 0,
+        "file": "fuzz/Cargo.lock",
+        "sha256": "cdf92aeb146b76f54447be89b0976d00330b09ee4dede14f349e6a84369fc1a9",
+        "source": "fa0b932e20e279916871d47a3f5b30448b4fa2f7"
+      },
+      "parent": {
+        "advisories": [
+          [
+            "RUSTSEC-2026-0650",
+            "serde_json",
+            "1.0.154",
+            [
+              ">=1.0.157"
+            ]
+          ],
+          [
+            "RUSTSEC-2026-0649",
+            "serde_json",
+            "1.0.154",
+            [
+              ">=1.0.157"
+            ]
+          ]
+        ],
+        "exit": 1,
+        "file": "Cargo.lock",
+        "sha256": "b35dfb341e566813126b434255b4d0ea52e6cb9d88f57f8379554d18b54ee44e",
+        "source": "c6030b8afaa4b0d5601a3f29fa8bcfc478e922a4"
+      },
+      "patched": {
+        "advisories": [],
+        "exit": 0,
+        "file": "Cargo.lock",
+        "sha256": "0041458a2283a5fffa18a299f0c20070139cf1469cf6cbc311f8ffad12be5b55",
+        "source": "fa0b932e20e279916871d47a3f5b30448b4fa2f7"
+      },
+      "reference": {
+        "advisories": [],
+        "exit": 0,
+        "file": "research/continuity-reference-app/Cargo.lock",
+        "sha256": "95106f0cbcf367f7e1cd1bf6cc2254a72700453eaa0c4d344c3eaed9384bbe6c",
+        "source": "fa0b932e20e279916871d47a3f5b30448b4fa2f7"
+      },
+      "release": {
+        "advisories": [
+          [
+            "RUSTSEC-2026-0650",
+            "serde_json",
+            "1.0.154",
+            [
+              ">=1.0.157"
+            ]
+          ],
+          [
+            "RUSTSEC-2026-0649",
+            "serde_json",
+            "1.0.154",
+            [
+              ">=1.0.157"
+            ]
+          ]
+        ],
+        "exit": 1,
+        "file": "Cargo.lock",
+        "sha256": "76dea5730857d4d499e13e57e3dd630bb3380c38e48e1b97d1c62beb247ec8e5",
+        "source": "189463d2eb15cb536f8760231a7c60b075f5da29"
+      }
+    },
+    "database": "c3bc49d6e15567a54597cb9be2abb292001b7f6e"
+  },
+  "capacity_pages": [
+    4323,
+    73
+  ],
+  "clocks": {
+    "linux-current": {
+      "witness-cli-rekey": 1.156734649,
+      "witness-native-delivery": 0.483312604,
+      "witness-native-rekey": 0.876297371
+    },
+    "linux-stable": {
+      "witness-cli-rekey": 1.092189122,
+      "witness-native-delivery": 0.479109159,
+      "witness-native-rekey": 0.918485356
+    },
+    "mac-current": {
+      "witness-cli-rekey": 6.249260375,
+      "witness-native-delivery": 3.569558458,
+      "witness-native-rekey": 6.077071042
+    },
+    "mac-stable": {
+      "witness-cli-rekey": 6.498911666,
+      "witness-native-delivery": 3.620886625,
+      "witness-native-rekey": 5.983036209
+    }
+  },
+  "confirmed": {
+    "direct": 3840,
+    "performance": 3840
+  },
+  "development": {
+    "pass_performance": false,
+    "wins": {
+      "local-C1": 3,
+      "local-C4": 4,
+      "witness-C1": 5,
+      "witness-C4": 4
+    }
+  },
+  "endpoints": {
+    "direct": {
+      "local-C1": {
+        "blocks": [
+          1.3161634016342223,
+          1.0161124687926144,
+          1.3666915414916845,
+          1.089497695224137,
+          0.8860979001846107,
+          1.0736791920730306,
+          0.9281300369972615,
+          0.9510659477173894
+        ],
+        "candidate": 92.262896,
+        "control": 86.0801665,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 1.0718252502450722
+      },
+      "local-C4": {
+        "blocks": [
+          0.9335721184530286,
+          1.0365912819375418,
+          0.9979212754167268,
+          0.9825859956586642,
+          1.022726364220205,
+          1.063431316301224,
+          0.9803849467883448,
+          1.000920187315949
+        ],
+        "candidate": 16.894162268266992,
+        "control": 16.852512675385192,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 1.0024714173894456
+      },
+      "witness-C1": {
+        "blocks": [
+          0.9604023104653402,
+          1.026419985464379,
+          0.9627313738137121,
+          0.9895413736270096,
+          0.7740721482312714,
+          1.1884794029145604,
+          0.920813027623501,
+          1.0783043703257842
+        ],
+        "candidate": 144.194437,
+        "control": 145.6338125,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 0.9901164744966077
+      },
+      "witness-C4": {
+        "blocks": [
+          0.9805428936656347,
+          0.7539307742802892,
+          0.874453782053506,
+          1.0699575646660477,
+          0.8151329397017605,
+          1.0006938783676285,
+          1.208818881809942,
+          1.1403491532714793
+        ],
+        "candidate": 11.394062995515519,
+        "control": 11.72144367561025,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 0.9720699353121546
+      }
+    },
+    "performance": {
+      "local-C1": {
+        "blocks": [
+          0.9659852149013793,
+          1.1993041385821568,
+          1.6252551811376335,
+          0.7854782542998132,
+          1.0772901176703404,
+          0.761783606275197,
+          1.0323996264285582,
+          0.7806726318513373
+        ],
+        "candidate": 78.922479,
+        "control": 84.780458,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 0.9309041359507636
+      },
+      "local-C4": {
+        "blocks": [
+          1.0076507732523594,
+          1.0863268282653884,
+          1.1027760000738613,
+          1.1627137134190624,
+          0.8916977042439281,
+          1.0010074676230487,
+          0.9374349631549717,
+          1.2606799609451633
+        ],
+        "candidate": 15.727882283155175,
+        "control": 14.898454941745506,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 1.0556720374463537
+      },
+      "witness-C1": {
+        "blocks": [
+          1.174362560279307,
+          0.9282949196437913,
+          1.2354927444261348,
+          0.9775959378885805,
+          1.013932998046867,
+          0.9245001657347991,
+          1.0340469953442315,
+          1.0505768728137552
+        ],
+        "candidate": 142.0663745,
+        "control": 144.3133335,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 0.984429997246235
+      },
+      "witness-C4": {
+        "blocks": [
+          1.2018856277518415,
+          1.1779931213099901,
+          0.9545437092931852,
+          1.2061504309388185,
+          1.3083444356105498,
+          1.3135121529462401,
+          0.8789197642725751,
+          1.4830966495461013
+        ],
+        "candidate": 11.485621224137457,
+        "control": 9.738300045209739,
+        "passed": false,
+        "qualified": 0,
+        "ratio": 1.1794277410652616
+      }
+    }
+  },
+  "profile32": {
+    "debug32": {
+      "cpu": "model name\t: Intel(R) Xeon(R) 6975P-C",
+      "median_us": {
+        "changed": {
+          "load_image": 29897.0,
+          "persist": 44649.5,
+          "total": 76738.5
+        },
+        "unchanged": {
+          "load_image": 29921.0,
+          "persist": 0.0,
+          "total": 31575.0
+        }
+      },
+      "members": 2640,
+      "original": "c6030b8afaa4b0d5601a3f29fa8bcfc478e922a4",
+      "run": 47753161058
+    },
+    "release32": {
+      "cpu": "model name\t: Intel(R) Xeon(R) 6975P-C",
+      "median_us": {
+        "changed": {
+          "load_image": 733.0,
+          "persist": 810.0,
+          "total": 2457.5
+        },
+        "unchanged": {
+          "load_image": 725.0,
+          "persist": 0.0,
+          "total": 1593.0
+        }
+      },
+      "members": 2640,
+      "original": "c6030b8afaa4b0d5601a3f29fa8bcfc478e922a4",
+      "run": 47789071981
+    }
+  },
+  "public_passed": 0,
+  "source": {
+    "candidate": {
+      "revision": "8fc766e6eacda5401d0d419de57c27cf4917b27b",
+      "tree": "c250c96ce1cffb965994292053082131f36313af"
+    },
+    "parent": {
+      "revision": "c6030b8afaa4b0d5601a3f29fa8bcfc478e922a4",
+      "tree": "04919c59a2ad3c1702f23a16c3791479da20be11"
+    },
+    "published": {
+      "revision": "189463d2eb15cb536f8760231a7c60b075f5da29",
+      "tree": "1475adfcefae826b91b6f2584fb93a6e615b6e2f"
+    }
+  },
+  "storage_cases": 8,
+  "traces": {
+    "trace-base": {
+      "confirmed": 720,
+      "formal": {
+        "elapsed_ns": 3655966833,
+        "requests": 79,
+        "stage_ns": {
+          "durable_commit": 37167334,
+          "image": 3052130,
+          "open_keys": 362851040,
+          "open_store": 887564215,
+          "persist": 49828458
+        },
+        "state_changes": 5
+      },
+      "last_ack": {
+        "local-C1": {
+          "confirmed_per_window": 24,
+          "elapsed_ns": 2171636542,
+          "last_wait_ns": 0,
+          "stages_ns": {
+            "durable_commit": 0,
+            "image": 0,
+            "persist": 0
+          }
+        },
+        "local-C4": {
+          "confirmed_per_window": 96,
+          "elapsed_ns": 5522684875,
+          "last_wait_ns": 0,
+          "stages_ns": {
+            "durable_commit": 0,
+            "image": 0,
+            "persist": 0
+          }
+        },
+        "witness-C1": {
+          "confirmed_per_window": 24,
+          "elapsed_ns": 3753905375,
+          "last_wait_ns": 1431589872,
+          "stages_ns": {
+            "durable_commit": 488793842,
+            "image": 20250945,
+            "persist": 493516664
+          }
+        },
+        "witness-C4": {
+          "confirmed_per_window": 96,
+          "elapsed_ns": 7737128083,
+          "last_wait_ns": 3703129711,
+          "stages_ns": {
+            "durable_commit": 2513980013,
+            "image": 113572280,
+            "persist": 2541899792
+          }
+        }
+      }
+    },
+    "trace-media": {
+      "confirmed": 720,
+      "disk": {
+        "formal": {
+          "with_state_update": {
+            "after_handler": {
+              "max_ns": 28126334,
+              "n": 48,
+              "p50_ns": 16564229.0,
+              "p95_ns": 18710083,
+              "sum_ns": 809156709
+            },
+            "before_store": {
+              "max_ns": 732916,
+              "n": 48,
+              "p50_ns": 276458.5,
+              "p95_ns": 644583,
+              "sum_ns": 17218336
+            },
+            "callback": {
+              "max_ns": 46249500,
+              "n": 48,
+              "p50_ns": 35104541.5,
+              "p95_ns": 43068834,
+              "sum_ns": 1712143792
+            },
+            "config": {
+              "max_ns": 93916,
+              "n": 48,
+              "p50_ns": 40729.0,
+              "p95_ns": 87834,
+              "sum_ns": 2441543
+            },
+            "durable_commit": {
+              "max_ns": 14690084,
+              "n": 48,
+              "p50_ns": 11595354.0,
+              "p95_ns": 13852167,
+              "sum_ns": 401456045
+            },
+            "fulls": {
+              "max_ns": 4,
+              "n": 48,
+              "p50_ns": 4.0,
+              "p95_ns": 4,
+              "sum_ns": 170
+            },
+            "image": {
+              "max_ns": 105042,
+              "n": 48,
+              "p50_ns": 30083.0,
+              "p95_ns": 87208,
+              "sum_ns": 1943957
+            },
+            "open_keys": {
+              "max_ns": 9519166,
+              "n": 48,
+              "p50_ns": 543000.0,
+              "p95_ns": 7883875,
+              "sum_ns": 74557955
+            },
+            "open_store": {
+              "max_ns": 16256625,
+              "n": 48,
+              "p50_ns": 6157833.0,
+              "p95_ns": 13618417,
+              "sum_ns": 336007537
+            },
+            "order": {
+              "max_ns": 1560084,
+              "n": 48,
+              "p50_ns": 0.0,
+              "p95_ns": 1457833,
+              "sum_ns": 23284708
+            },
+            "persist": {
+              "max_ns": 14719542,
+              "n": 48,
+              "p50_ns": 11626417.0,
+              "p95_ns": 13878625,
+              "sum_ns": 495852916
+            },
+            "physical_after_handler": {
+              "max_ns": 0,
+              "n": 48,
+              "p50_ns": 0.0,
+              "p95_ns": 0,
+              "sum_ns": 0
+            },
+            "physical_full": {
+              "max_ns": 20870999,
+              "n": 48,
+              "p50_ns": 15295063.0,
+              "p95_ns": 18366208,
+              "sum_ns": 661460334
+            },
+            "raw_image": {
+              "max_ns": 212292,
+              "n": 48,
+              "p50_ns": 75562.0,
+              "p95_ns": 195791,
+              "sum_ns": 4739906
+            },
+            "single": {
+              "max_ns": 15496833,
+              "n": 48,
+              "p50_ns": 12415312.5,
+              "p95_ns": 15223125,
+              "sum_ns": 549646375
+            }
+          },
+          "without_state_update": {
+            "after_handler": {
+              "max_ns": 88514542,
+              "n": 690,
+              "p50_ns": 12455541.5,
+              "p95_ns": 17946625,
+              "sum_ns": 9375850835
+            },
+            "before_store": {
+              "max_ns": 2526208,
+              "n": 690,
+              "p50_ns": 253333.5,
+              "p95_ns": 633834,
+              "sum_ns": 209701215
+            },
+            "callback": {
+              "max_ns": 98863708,
+              "n": 690,
+              "p50_ns": 22772187.5,
+              "p95_ns": 31870125,
+              "sum_ns": 16838812203
+            },
+            "config": {
+              "max_ns": 231208,
+              "n": 690,
+              "p50_ns": 39145.5,
+              "p95_ns": 79709,
+              "sum_ns": 29964631
+            },
+            "durable_commit": {
+              "max_ns": 0,
+              "n": 690,
+              "p50_ns": 0.0,
+              "p95_ns": 0,
+              "sum_ns": 0
+            },
+            "fulls": {
+              "max_ns": 5,
+              "n": 690,
+              "p50_ns": 1.0,
+              "p95_ns": 1,
+              "sum_ns": 694
+            },
+            "image": {
+              "max_ns": 401042,
+              "n": 690,
+              "p50_ns": 29833.0,
+              "p95_ns": 65209,
+              "sum_ns": 22827146
+            },
+            "open_keys": {
+              "max_ns": 14604542,
+              "n": 690,
+              "p50_ns": 4547875.5,
+              "p95_ns": 9234375,
+              "sum_ns": 3300708843
+            },
+            "open_store": {
+              "max_ns": 19701084,
+              "n": 690,
+              "p50_ns": 9259375.0,
+              "p95_ns": 14260167,
+              "sum_ns": 6642042400
+            },
+            "order": {
+              "max_ns": 0,
+              "n": 690,
+              "p50_ns": 0.0,
+              "p95_ns": 0,
+              "sum_ns": 0
+            },
+            "persist": {
+              "max_ns": 0,
+              "n": 690,
+              "p50_ns": 0.0,
+              "p95_ns": 0,
+              "sum_ns": 0
+            },
+            "physical_after_handler": {
+              "max_ns": 11912042,
+              "n": 690,
+              "p50_ns": 0.0,
+              "p95_ns": 0,
+              "sum_ns": 11912042
+            },
+            "physical_full": {
+              "max_ns": 15929042,
+              "n": 690,
+              "p50_ns": 4248166.5,
+              "p95_ns": 4614542,
+              "sum_ns": 2909800497
+            },
+            "raw_image": {
+              "max_ns": 535042,
+              "n": 690,
+              "p50_ns": 74792.0,
+              "p95_ns": 161084,
+              "sum_ns": 57269379
+            },
+            "single": {
+              "max_ns": 5753083,
+              "n": 690,
+              "p50_ns": 702500.5,
+              "p95_ns": 1991125,
+              "sum_ns": 609685673
+            }
+          }
+        },
+        "groups": {
+          "local-C1": {
+            "elapsed_ns": 2571548208,
+            "n": 3,
+            "native_count": [
+              0,
+              0,
+              0
+            ],
+            "native_ns": {
+              "file_push": 0,
+              "full_wait": 0,
+              "independent_driver": 0,
+              "order_1": 0,
+              "order_2": 0,
+              "physical_full": 0,
+              "shared_driver": 0
+            },
+            "own_and_competing": {
+              "durable_commit": {
+                "other_wait_ns": 0,
+                "own_wait_ns": 0
+              },
+              "image": {
+                "other_wait_ns": 0,
+                "own_wait_ns": 0
+              },
+              "persist": {
+                "other_wait_ns": 0,
+                "own_wait_ns": 0
+              }
+            },
+            "receipts": 72,
+            "shapes": [
+              {},
+              {},
+              {}
+            ],
+            "stages_ns": {
+              "durable_commit": 0,
+              "encode": 0,
+              "image": 0,
+              "persist": 0,
+              "transaction": 0
+            },
+            "wait_ns": 0
+          },
+          "local-C4": {
+            "elapsed_ns": 5926198667,
+            "n": 3,
+            "native_count": [
+              0,
+              0,
+              0
+            ],
+            "native_ns": {
+              "file_push": 0,
+              "full_wait": 0,
+              "independent_driver": 0,
+              "order_1": 0,
+              "order_2": 0,
+              "physical_full": 0,
+              "shared_driver": 0
+            },
+            "own_and_competing": {
+              "durable_commit": {
+                "other_wait_ns": 0,
+                "own_wait_ns": 0
+              },
+              "image": {
+                "other_wait_ns": 0,
+                "own_wait_ns": 0
+              },
+              "persist": {
+                "other_wait_ns": 0,
+                "own_wait_ns": 0
+              }
+            },
+            "receipts": 288,
+            "shapes": [
+              {},
+              {},
+              {}
+            ],
+            "stages_ns": {
+              "durable_commit": 0,
+              "encode": 0,
+              "image": 0,
+              "persist": 0,
+              "transaction": 0
+            },
+            "wait_ns": 0
+          },
+          "witness-C1": {
+            "elapsed_ns": 4305905292,
+            "n": 3,
+            "native_count": [
+              131,
+              131,
+              131
+            ],
+            "native_ns": {
+              "file_push": 0,
+              "full_wait": 451612830,
+              "independent_driver": 0,
+              "order_1": 79878664,
+              "order_2": 70676535,
+              "physical_full": 451432174,
+              "shared_driver": 451449504
+            },
+            "own_and_competing": {
+              "durable_commit": {
+                "other_wait_ns": 0,
+                "own_wait_ns": 610266707
+              },
+              "image": {
+                "other_wait_ns": 0,
+                "own_wait_ns": 23011445
+              },
+              "persist": {
+                "other_wait_ns": 0,
+                "own_wait_ns": 615596578
+              }
+            },
+            "receipts": 72,
+            "shapes": [
+              {
+                "2/1/0": 131
+              },
+              {
+                "2/1/0": 131
+              },
+              {
+                "2/1/0": 131
+              }
+            ],
+            "stages_ns": {
+              "durable_commit": 610266707,
+              "encode": 2014374,
+              "image": 23011445,
+              "persist": 615596578,
+              "transaction": 612023621
+            },
+            "wait_ns": 1643220666
+          },
+          "witness-C4": {
+            "elapsed_ns": 7549190000,
+            "n": 3,
+            "native_count": [
+              416,
+              427,
+              433
+            ],
+            "native_ns": {
+              "file_push": 0,
+              "full_wait": 957059573,
+              "independent_driver": 119964955,
+              "order_1": 731210881,
+              "order_2": 688411372,
+              "physical_full": 956641205,
+              "shared_driver": 836716244
+            },
+            "own_and_competing": {
+              "durable_commit": {
+                "other_wait_ns": 883874703,
+                "own_wait_ns": 1556263669
+              },
+              "image": {
+                "other_wait_ns": 47192134,
+                "own_wait_ns": 67449627
+              },
+              "persist": {
+                "other_wait_ns": 891880737,
+                "own_wait_ns": 1575526253
+              }
+            },
+            "receipts": 288,
+            "shapes": [
+              {
+                "2/1/0": 416
+              },
+              {
+                "2/1/0": 427
+              },
+              {
+                "2/1/0": 433
+              }
+            ],
+            "stages_ns": {
+              "durable_commit": 2501723415,
+              "encode": 9290712,
+              "image": 115389051,
+              "persist": 2528668314,
+              "transaction": 2507732997
+            },
+            "wait_ns": 3743421775
+          }
+        }
+      },
+      "formal": {
+        "elapsed_ns": 3135479166,
+        "requests": 79,
+        "stage_ns": {
+          "durable_commit": 36708002,
+          "image": 2533164,
+          "open_keys": 345055456,
+          "open_store": 726185167,
+          "persist": 50766083
+        },
+        "state_changes": 5
+      },
+      "last_ack": {
+        "local-C1": {
+          "confirmed_per_window": 24,
+          "elapsed_ns": 2571548208,
+          "last_wait_ns": 0,
+          "stages_ns": {
+            "durable_commit": 0,
+            "image": 0,
+            "persist": 0
+          }
+        },
+        "local-C4": {
+          "confirmed_per_window": 96,
+          "elapsed_ns": 5926198667,
+          "last_wait_ns": 0,
+          "stages_ns": {
+            "durable_commit": 0,
+            "image": 0,
+            "persist": 0
+          }
+        },
+        "witness-C1": {
+          "confirmed_per_window": 24,
+          "elapsed_ns": 4305905292,
+          "last_wait_ns": 1643220666,
+          "stages_ns": {
+            "durable_commit": 610266707,
+            "image": 23011445,
+            "persist": 615596578
+          }
+        },
+        "witness-C4": {
+          "confirmed_per_window": 96,
+          "elapsed_ns": 7549190000,
+          "last_wait_ns": 3743421775,
+          "stages_ns": {
+            "durable_commit": 2501723415,
+            "image": 115389051,
+            "persist": 2528668314
+          }
+        }
+      }
+    },
+    "trace-treatment": {
+      "confirmed": 720,
+      "disk": {
+        "formal": {
+          "with_state_update": {
+            "after_handler": {
+              "max_ns": 20419416,
+              "n": 48,
+              "p50_ns": 16938145.5,
+              "p95_ns": 19689708,
+              "sum_ns": 825974544
+            },
+            "before_store": {
+              "max_ns": 2130709,
+              "n": 48,
+              "p50_ns": 436187.5,
+              "p95_ns": 1073250,
+              "sum_ns": 26935210
+            },
+            "callback": {
+              "max_ns": 63797958,
+              "n": 48,
+              "p50_ns": 43136542.0,
+              "p95_ns": 55778166,
+              "sum_ns": 2079341126
+            },
+            "config": {
+              "max_ns": 159791,
+              "n": 48,
+              "p50_ns": 60479.0,
+              "p95_ns": 126458,
+              "sum_ns": 3396840
+            },
+            "durable_commit": {
+              "max_ns": 15501625,
+              "n": 48,
+              "p50_ns": 12391042.0,
+              "p95_ns": 14745792,
+              "sum_ns": 468225747
+            },
+            "fulls": {
+              "max_ns": 4,
+              "n": 48,
+              "p50_ns": 4.0,
+              "p95_ns": 4,
+              "sum_ns": 170
+            },
+            "image": {
+              "max_ns": 131917,
+              "n": 48,
+              "p50_ns": 54562.5,
+              "p95_ns": 79500,
+              "sum_ns": 2711877
+            },
+            "open_keys": {
+              "max_ns": 12413083,
+              "n": 48,
+              "p50_ns": 1113562.5,
+              "p95_ns": 10278125,
+              "sum_ns": 120571375
+            },
+            "open_store": {
+              "max_ns": 27395083,
+              "n": 48,
+              "p50_ns": 13279187.5,
+              "p95_ns": 19232208,
+              "sum_ns": 567816037
+            },
+            "order": {
+              "max_ns": 1650917,
+              "n": 48,
+              "p50_ns": 0.0,
+              "p95_ns": 1188125,
+              "sum_ns": 19098708
+            },
+            "persist": {
+              "max_ns": 15540917,
+              "n": 48,
+              "p50_ns": 12439792.0,
+              "p95_ns": 14813583,
+              "sum_ns": 563836420
+            },
+            "physical_after_handler": {
+              "max_ns": 0,
+              "n": 48,
+              "p50_ns": 0.0,
+              "p95_ns": 0,
+              "sum_ns": 0
+            },
+            "physical_full": {
+              "max_ns": 20578917,
+              "n": 48,
+              "p50_ns": 16250104.5,
+              "p95_ns": 18818125,
+              "sum_ns": 740932337
+            },
+            "raw_image": {
+              "max_ns": 242542,
+              "n": 48,
+              "p50_ns": 131249.5,
+              "p95_ns": 220334,
+              "sum_ns": 6898333
+            },
+            "single": {
+              "max_ns": 17641709,
+              "n": 48,
+              "p50_ns": 13661208.0,
+              "p95_ns": 16781291,
+              "sum_ns": 658448039
+            }
+          },
+          "without_state_update": {
+            "after_handler": {
+              "max_ns": 24105708,
+              "n": 690,
+              "p50_ns": 12664291.0,
+              "p95_ns": 18942375,
+              "sum_ns": 9549913166
+            },
+            "before_store": {
+              "max_ns": 2236833,
+              "n": 690,
+              "p50_ns": 315291.5,
+              "p95_ns": 879709,
+              "sum_ns": 266130694
+            },
+            "callback": {
+              "max_ns": 50995709,
+              "n": 690,
+              "p50_ns": 25670854.5,
+              "p95_ns": 38416083,
+              "sum_ns": 19090625664
+            },
+            "config": {
+              "max_ns": 697000,
+              "n": 690,
+              "p50_ns": 44291.5,
+              "p95_ns": 108749,
+              "sum_ns": 36296651
+            },
+            "durable_commit": {
+              "max_ns": 0,
+              "n": 690,
+              "p50_ns": 0.0,
+              "p95_ns": 0,
+              "sum_ns": 0
+            },
+            "fulls": {
+              "max_ns": 5,
+              "n": 690,
+              "p50_ns": 1.0,
+              "p95_ns": 1,
+              "sum_ns": 694
+            },
+            "image": {
+              "max_ns": 171250,
+              "n": 690,
+              "p50_ns": 40500.0,
+              "p95_ns": 79417,
+              "sum_ns": 31302330
+            },
+            "open_keys": {
+              "max_ns": 19004708,
+              "n": 690,
+              "p50_ns": 5030875.0,
+              "p95_ns": 10176208,
+              "sum_ns": 3753787427
+            },
+            "open_store": {
+              "max_ns": 33889584,
+              "n": 690,
+              "p50_ns": 10688729.0,
+              "p95_ns": 20261958,
+              "sum_ns": 8412927722
+            },
+            "order": {
+              "max_ns": 0,
+              "n": 690,
+              "p50_ns": 0.0,
+              "p95_ns": 0,
+              "sum_ns": 0
+            },
+            "persist": {
+              "max_ns": 0,
+              "n": 690,
+              "p50_ns": 0.0,
+              "p95_ns": 0,
+              "sum_ns": 0
+            },
+            "physical_after_handler": {
+              "max_ns": 12034626,
+              "n": 690,
+              "p50_ns": 0.0,
+              "p95_ns": 0,
+              "sum_ns": 12034626
+            },
+            "physical_full": {
+              "max_ns": 21943751,
+              "n": 690,
+              "p50_ns": 4202729.0,
+              "p95_ns": 5162417,
+              "sum_ns": 2988950575
+            },
+            "raw_image": {
+              "max_ns": 507584,
+              "n": 690,
+              "p50_ns": 101104.5,
+              "p95_ns": 223209,
+              "sum_ns": 79234591
+            },
+            "single": {
+              "max_ns": 6520000,
+              "n": 690,
+              "p50_ns": 1038124.5,
+              "p95_ns": 2661250,
+              "sum_ns": 859763214
+            }
+          }
+        },
+        "groups": {
+          "local-C1": {
+            "elapsed_ns": 2222064625,
+            "n": 3,
+            "native_count": [
+              0,
+              0,
+              0
+            ],
+            "native_ns": {
+              "file_push": 0,
+              "full_wait": 0,
+              "independent_driver": 0,
+              "order_1": 0,
+              "order_2": 0,
+              "physical_full": 0,
+              "shared_driver": 0
+            },
+            "own_and_competing": {
+              "durable_commit": {
+                "other_wait_ns": 0,
+                "own_wait_ns": 0
+              },
+              "image": {
+                "other_wait_ns": 0,
+                "own_wait_ns": 0
+              },
+              "persist": {
+                "other_wait_ns": 0,
+                "own_wait_ns": 0
+              }
+            },
+            "receipts": 72,
+            "shapes": [
+              {},
+              {},
+              {}
+            ],
+            "stages_ns": {
+              "durable_commit": 0,
+              "encode": 0,
+              "image": 0,
+              "persist": 0,
+              "transaction": 0
+            },
+            "wait_ns": 0
+          },
+          "local-C4": {
+            "elapsed_ns": 5795577250,
+            "n": 3,
+            "native_count": [
+              0,
+              0,
+              0
+            ],
+            "native_ns": {
+              "file_push": 0,
+              "full_wait": 0,
+              "independent_driver": 0,
+              "order_1": 0,
+              "order_2": 0,
+              "physical_full": 0,
+              "shared_driver": 0
+            },
+            "own_and_competing": {
+              "durable_commit": {
+                "other_wait_ns": 0,
+                "own_wait_ns": 0
+              },
+              "image": {
+                "other_wait_ns": 0,
+                "own_wait_ns": 0
+              },
+              "persist": {
+                "other_wait_ns": 0,
+                "own_wait_ns": 0
+              }
+            },
+            "receipts": 288,
+            "shapes": [
+              {},
+              {},
+              {}
+            ],
+            "stages_ns": {
+              "durable_commit": 0,
+              "encode": 0,
+              "image": 0,
+              "persist": 0,
+              "transaction": 0
+            },
+            "wait_ns": 0
+          },
+          "witness-C1": {
+            "elapsed_ns": 4688346500,
+            "n": 3,
+            "native_count": [
+              131,
+              131,
+              131
+            ],
+            "native_ns": {
+              "file_push": 0,
+              "full_wait": 551128410,
+              "independent_driver": 0,
+              "order_1": 83337793,
+              "order_2": 0,
+              "physical_full": 550865917,
+              "shared_driver": 551011292
+            },
+            "own_and_competing": {
+              "durable_commit": {
+                "other_wait_ns": 0,
+                "own_wait_ns": 643341965
+              },
+              "image": {
+                "other_wait_ns": 0,
+                "own_wait_ns": 24769159
+              },
+              "persist": {
+                "other_wait_ns": 0,
+                "own_wait_ns": 648256590
+              }
+            },
+            "receipts": 72,
+            "shapes": [
+              {
+                "1/1/0": 131
+              },
+              {
+                "1/1/0": 131
+              },
+              {
+                "1/1/0": 131
+              }
+            ],
+            "stages_ns": {
+              "durable_commit": 643341965,
+              "encode": 2141248,
+              "image": 24769159,
+              "persist": 648256590,
+              "transaction": 644993663
+            },
+            "wait_ns": 1797215140
+          },
+          "witness-C4": {
+            "elapsed_ns": 8031746458,
+            "n": 3,
+            "native_count": [
+              412,
+              418,
+              408
+            ],
+            "native_ns": {
+              "file_push": 2818583,
+              "full_wait": 2040011177,
+              "independent_driver": 1206498038,
+              "order_1": 804193968,
+              "order_2": 0,
+              "physical_full": 1976309837,
+              "shared_driver": 659576635
+            },
+            "own_and_competing": {
+              "durable_commit": {
+                "other_wait_ns": 1141429918,
+                "own_wait_ns": 1752592461
+              },
+              "image": {
+                "other_wait_ns": 46622637,
+                "own_wait_ns": 67801496
+              },
+              "persist": {
+                "other_wait_ns": 1148947579,
+                "own_wait_ns": 1770108716
+              }
+            },
+            "receipts": 288,
+            "shapes": [
+              {
+                "1/1/0": 412
+              },
+              {
+                "1/1/0": 418
+              },
+              {
+                "1/1/0": 408
+              }
+            ],
+            "stages_ns": {
+              "durable_commit": 2878368412,
+              "encode": 8862544,
+              "image": 114424133,
+              "persist": 2898628449,
+              "transaction": 2883615905
+            },
+            "wait_ns": 4036881418
+          }
+        }
+      },
+      "formal": {
+        "elapsed_ns": 4032218166,
+        "requests": 79,
+        "stage_ns": {
+          "durable_commit": 42274707,
+          "image": 3851624,
+          "open_keys": 439631130,
+          "open_store": 1017396578,
+          "persist": 55328126
+        },
+        "state_changes": 5
+      },
+      "last_ack": {
+        "local-C1": {
+          "confirmed_per_window": 24,
+          "elapsed_ns": 2222064625,
+          "last_wait_ns": 0,
+          "stages_ns": {
+            "durable_commit": 0,
+            "image": 0,
+            "persist": 0
+          }
+        },
+        "local-C4": {
+          "confirmed_per_window": 96,
+          "elapsed_ns": 5795577250,
+          "last_wait_ns": 0,
+          "stages_ns": {
+            "durable_commit": 0,
+            "image": 0,
+            "persist": 0
+          }
+        },
+        "witness-C1": {
+          "confirmed_per_window": 24,
+          "elapsed_ns": 4688346500,
+          "last_wait_ns": 1797215140,
+          "stages_ns": {
+            "durable_commit": 643341965,
+            "image": 24769159,
+            "persist": 648256590
+          }
+        },
+        "witness-C4": {
+          "confirmed_per_window": 96,
+          "elapsed_ns": 8031746458,
+          "last_wait_ns": 4036881418,
+          "stages_ns": {
+            "durable_commit": 2878368412,
+            "image": 114424133,
+            "persist": 2898628449
+          }
+        }
+      }
+    }
+  }
+}
