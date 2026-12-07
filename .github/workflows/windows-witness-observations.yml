@@ -1,0 +1,51 @@
+name: Windows Witness Release qualification
+on:
+  push:
+    branches: [research/windows-witness-observations-030]
+    paths: ['.github/workflows/windows-witness-observations.yml', 'research/windows-witness-observations/**']
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [host, witness]
+    env:
+      RUSTFLAGS: -Dwarnings
+      CARGO_INCREMENTAL: '0'
+      CARGO_TERM_COLOR: never
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Prepare native OpenSSL for the reference application
+        if: matrix.group == 'witness'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $bin = (Get-Command vcpkg.exe).Source
+          $root = Split-Path $bin
+          & $bin install 'openssl:x64-windows-static-md' --classic
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $openssl = Join-Path $root 'installed/x64-windows-static-md'
+          if (-not (Test-Path (Join-Path $openssl 'include/openssl/ssl.h'))) { throw 'Native OpenSSL headers absent' }
+          "OPENSSL_DIR=$openssl" >> $env:GITHUB_ENV
+          "OPENSSL_STATIC=1" >> $env:GITHUB_ENV
+      - name: Link the original production source and fixed test
+        shell: pwsh
+        run: python research/windows-witness-observations/build.py ${{ matrix.group }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: windows-witness-030-${{ matrix.group }}
+          path: target/windows-witness-receipt
+          if-no-files-found: error
+      - name: Run the same receipt producer on hosted NTFS
+        shell: pwsh
+        run: ./target/windows-witness-receipt/run.ps1
