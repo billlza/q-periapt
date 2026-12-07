@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          fetch-depth: 2
+          fetch-depth: 4
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
@@ -49,3 +49,8 @@ jobs:
       - name: Run the same receipt producer on hosted NTFS
         shell: pwsh
         run: ./target/windows-witness-receipt/run.ps1
+
+      - name: Report the unmodified Windows library test compilation
+        if: matrix.group == 'witness' && !cancelled()
+        shell: pwsh
+        run: cargo +1.98.1 test --locked --release --manifest-path research/continuity-reference-app/Cargo.toml --lib --no-run
