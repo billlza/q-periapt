@@ -40,6 +40,18 @@ impl Case {
             crate::test_support::sdk_input()?,
         )?;
         let family = publisher.prepare()?.family;
+        host.store.enable_enrollment(family)?;
+        host.store.enable_enrollment_reapproval()?;
+        host.store.enable_enrollment_extensions()?;
+        host.store.enable_credential_grants()?;
+        host.store.enable_policy_approvals()?;
+        host.store.enable_device_replacements()?;
+        host.store.enable_root_preparations()?;
+        host.store.enable_root_successors()?;
+        host.prepare_enrollment_root(&token)?;
+        let (invitation, _, _) = super::extension::issued(&mut host, &path, &token)?;
+        let root = host.enrollment_root(&token)?;
+        // Start the signed lifetime once the independent account and native enrollment exist.
         let at = crate::enrollment::now()?;
         publisher.issue(
             [102; 32],
@@ -56,17 +68,6 @@ impl Case {
             at,
         )?;
         let (pins, materials) = publisher.export([102; 32])?;
-        host.store.enable_enrollment(family)?;
-        host.store.enable_enrollment_reapproval()?;
-        host.store.enable_enrollment_extensions()?;
-        host.store.enable_credential_grants()?;
-        host.store.enable_policy_approvals()?;
-        host.store.enable_device_replacements()?;
-        host.store.enable_root_preparations()?;
-        host.store.enable_root_successors()?;
-        host.prepare_enrollment_root(&token)?;
-        let (invitation, _, _) = super::extension::issued(&mut host, &path, &token)?;
-        let root = host.enrollment_root(&token)?;
         let request = AssociationRequest {
             request_id: crate::enrollment::random()?,
             enrollment: invitation.operation,

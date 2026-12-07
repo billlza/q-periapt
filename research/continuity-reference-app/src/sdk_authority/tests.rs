@@ -2,13 +2,11 @@
 use super::*;
 use std::{
     fs,
-    os::unix::fs::PermissionsExt,
     path::{Path, PathBuf},
 };
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 fn directory() -> Result<PathBuf> {
-    let temp = tempfile::tempdir()?;
-    fs::set_permissions(temp.path(), fs::Permissions::from_mode(0o700))?;
+    let temp = crate::test_support::directories::private_tempdir()?;
     let path = temp.keep().canonicalize()?;
     eprintln!("SDK authority private fixture retained: {}", path.display());
     Ok(path)
@@ -131,7 +129,6 @@ fn private_sdk_states_reject_unknown_fields_and_missing_cursor() -> Result<()> {
 }
 fn kill(path: &Path, action: &str, stage: &str) -> Result<Vec<u8>> {
     use std::{
-        os::unix::process::ExitStatusExt,
         process::{Command, Stdio},
         time::{Duration, Instant},
     };
@@ -166,9 +163,7 @@ fn kill(path: &Path, action: &str, stage: &str) -> Result<Vec<u8>> {
         }
         std::thread::sleep(Duration::from_millis(10));
     }
-    child.kill()?;
-    let status = child.wait()?;
-    assert_eq!(status.signal(), Some(9));
+    crate::library_test_support::kill_at_boundary(&mut child)?;
     Ok(fs::read(marker)?)
 }
 #[test]

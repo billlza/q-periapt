@@ -18,8 +18,7 @@ impl Fixture {
         let pin = owner.prepare()?;
         let old = device(&path, pin.clone())?;
         let next_path = path.join("successor");
-        fs::create_dir(&next_path)?;
-        fs::set_permissions(&next_path, fs::Permissions::from_mode(0o700))?;
+        crate::test_support::directories::private_subdir(&next_path)?;
         let next = device(&next_path, pin)?;
         let now = crate::native_device::clock()?;
         owner.enroll(&old.trust, &old.request, now)?;
@@ -280,8 +279,7 @@ fn new_target_requires_permanent_original_closure_and_authenticated_same_freeze(
     let plan = f.plan(&mut owner)?;
     let frozen = owner.freeze_account_root(&plan)?;
     let path = f.path.join("second-target");
-    fs::create_dir(&path)?;
-    fs::set_permissions(&path, fs::Permissions::from_mode(0o700))?;
+    crate::test_support::directories::private_subdir(&path)?;
     let next = device(&path, owner.prepare()?)?;
     let mut trust = f.trust.clone();
     trust.operation = [121; 32];

@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
+#[path = "test_support/directories.rs"]
+pub(crate) mod directories;
+
 use crate::sdk_inputs::SdkInput;
 use q_periapt_sdk::{Limits, Runtime};
 use q_periapt_sig::Signer;

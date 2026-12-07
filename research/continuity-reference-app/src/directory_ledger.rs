@@ -440,30 +440,7 @@ mod tests {
 
     type TestResult<T = ()> = Result<T, Box<dyn std::error::Error>>;
 
-    struct PrivateDirectory {
-        _temporary: tempfile::TempDir,
-        path: std::path::PathBuf,
-    }
-    impl PrivateDirectory {
-        fn path(&self) -> &Path {
-            &self.path
-        }
-    }
-    fn private_directory() -> TestResult<PrivateDirectory> {
-        let temporary = tempfile::tempdir()?;
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::PermissionsExt;
-            std::fs::set_permissions(temporary.path(), std::fs::Permissions::from_mode(0o700))?;
-        }
-        // macOS temporary paths may include a symlink; production storage
-        // requires a canonical absolute parent as well as private permissions.
-        let path = temporary.path().canonicalize()?;
-        Ok(PrivateDirectory {
-            _temporary: temporary,
-            path,
-        })
-    }
+    use crate::test_support::directories::private_tempdir as private_directory;
 
     struct Permit;
     impl DirectoryAuthorization for Permit {

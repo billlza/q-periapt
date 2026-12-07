@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 use super::*;
 use crate::test_support::sdk_input as input;
-use std::os::unix::fs::PermissionsExt;
 #[path = "renewal_tests.rs"]
 mod renewal;
 
@@ -12,8 +11,7 @@ impl Directory {
     }
 }
 fn directory() -> Result<Directory, std::io::Error> {
-    let path = tempfile::tempdir()?;
-    std::fs::set_permissions(path.path(), std::fs::Permissions::from_mode(0o700))?;
+    let path = crate::test_support::directories::private_tempdir()?;
     let path = path.keep().canonicalize()?;
     eprintln!(
         "Policy publisher private fixture retained: {}",
@@ -252,7 +250,6 @@ fn kill(
     stage: &str,
 ) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
     use std::{
-        os::unix::process::ExitStatusExt,
         process::{Command, Stdio},
         time::{Duration, Instant},
     };
@@ -286,9 +283,7 @@ fn kill(
         std::thread::sleep(Duration::from_millis(10));
     }
     let bytes = std::fs::read(marker)?;
-    child.kill()?;
-    let status = child.wait()?;
-    assert_eq!(status.signal(), Some(9));
+    crate::library_test_support::kill_at_boundary(&mut child)?;
     Ok(bytes)
 }
 
