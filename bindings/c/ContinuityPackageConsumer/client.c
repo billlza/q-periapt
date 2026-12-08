@@ -189,6 +189,9 @@ static int32_t commit_application(void *opaque, const uint8_t session[32],
     if (!strcmp(app->mode, "crash-after")) exit(77);
     return 0;
 }
+static void announce_listener(uint16_t port) {
+    if (printf("listening:%u\n", (unsigned)port) < 0 || fflush(stdout)) fail("readiness output failed");
+}
 static void serve(uint64_t handle, const char *path, const char *mode, const char *session_text) {
     if (strcmp(mode, "bootstrap") && strcmp(mode, "message") && strcmp(mode, "fresh-message") && strcmp(mode, "fail-before") &&
         strcmp(mode, "uncertain") && strcmp(mode, "crash-after") && strcmp(mode, "rekey") &&
@@ -199,7 +202,8 @@ static void serve(uint64_t handle, const char *path, const char *mode, const cha
     const uint8_t bind_address[] = "127.0.0.1:0";
     require(qpc_owner_v1_listen(handle, bind_address, sizeof(bind_address)-1, &port, &error), &error);
     if (!port) fail("listener returned zero port");
-    if (printf("listening:%u\n", (unsigned)port) < 0 || fflush(stdout)) fail("readiness output failed");
+    const int deadline_mode = !strcmp(mode, "deadline");
+    if (!deadline_mode) announce_listener(port);
     uint16_t second = 0;
     int32_t code = qpc_owner_v1_listen(handle, bind_address, sizeof(bind_address)-1, &second, &error);
     record(code, &error);
@@ -218,7 +222,13 @@ static void serve(uint64_t handle, const char *path, const char *mode, const cha
     record(code, &error);
     if (code != QPC_ARGUMENT) fail("missing callback accepted");
     if (!strcmp(mode, "pre-cancel")) require(qpc_owner_v1_cancel(handle, &error), &error);
+    struct timespec before, after;
+    if (deadline_mode) {
+        announce_listener(port);
+        if (qpc_monotonic_time(&before)) fail("clock unavailable");
+    }
     code = qpc_owner_v1_serve(handle, commit_application, &app, &result, &error);
+    if (deadline_mode && qpc_monotonic_time(&after)) fail("clock unavailable");
     record(code, &error);
     if (!strcmp(mode, "fail-before") || !strcmp(mode, "uncertain")) {
         if (code != QPC_APPLICATION || app.calls != 1 || result.kind != 0)
@@ -228,10 +238,14 @@ static void serve(uint64_t handle, const char *path, const char *mode, const cha
         if (!strstr(diagnostic, !strcmp(mode, "fail-before") ? "callback returned 17;" : "callback returned 29;"))
             fail("callback status was replaced");
         printf("application-failed:%u:%u\n", app.calls, app.created);
-    } else if (!strcmp(mode, "deadline")) {
+    } else if (deadline_mode) {
         if (code != QPC_DEADLINE || app.calls || result.kind != 0)
             fail("listener and TLS did not preserve the invocation deadline");
-        puts("server-deadline");
+        int64_t elapsed_ns = ((int64_t)after.tv_sec - (int64_t)before.tv_sec) * INT64_C(1000000000)
+            + after.tv_nsec - before.tv_nsec;
+        if (elapsed_ns < 0) fail("monotonic clock reversed");
+        if (printf("server-deadline:%lld\n", (long long)(elapsed_ns / 1000000)) < 0 || fflush(stdout))
+            fail("deadline output failed");
     } else if (!strcmp(mode, "pre-cancel")) {
         if (code != QPC_CANCELLED || app.calls || result.kind != 0) fail("cancelled listener consumed input");
         puts("server-cancelled");

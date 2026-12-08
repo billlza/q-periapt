@@ -176,7 +176,7 @@ class ContinuityCConsumerTests(unittest.TestCase):
     def server_evidence(self, root):
         messages = [(0).to_bytes(8, "big").hex() + n.to_bytes(8, "big").hex() + f"{n+2:02x}" * 16 for n in range(4)]
         messages.append("0000000000000001" + "00" * 8 + "55" * 16)
-        report = {"schema_version": 1, "scope": consumer.SERVER_SCOPE, "session": "11" * 32,
+        report = {"schema_version": 2, "scope": consumer.SERVER_SCOPE, "session": "11" * 32,
                   "messages": messages, "network_rekeys": 1, "application_records": 5,
                   "release_claim_eligible": False, "listener_tls_deadline_ms": 20_010}
         for name in ("completed", "callback_failure_preserved", "unknown_commit_reconciled",
@@ -191,7 +191,7 @@ class ContinuityCConsumerTests(unittest.TestCase):
                 bytes.fromhex(report["session"] + message) + b"persisted before process exit")
         def event(message, duplicate, calls, created):
             return f"served:{1 if message == '0' * 64 else 2}:{duplicate}:{calls}:{created}\n{report['session']}\n{message}\n"
-        outputs = {"deadline": "server-deadline\n", "bootstrap": event("0" * 64, 0, 0, 0), "cancel": "server-cancelled\n",
+        outputs = {"deadline": "server-deadline:20010\n", "bootstrap": event("0" * 64, 0, 0, 0), "cancel": "server-cancelled\n",
                    "fail-before": "application-failed:1:0\n", "retry-0": event(messages[0], 0, 1, 1),
                    "duplicate-prepare": "application-failed:1:1\n",
                    "duplicate": event(messages[3], 1, 0, 0), "uncertain": "application-failed:1:1\n",
@@ -199,7 +199,7 @@ class ContinuityCConsumerTests(unittest.TestCase):
                    "retry-2": event(messages[2], 0, 1, 0), "rekey": "server-rekey-1\n",
                    "after-rekey": event(messages[4], 0, 1, 1)}
         for name, output in outputs.items():
-            (root / "responder" / f"c-server-{name}.stdout").write_text("listening:43210\n" + output)
+            (root / "responder" / f"c-server-{name}.stdout").write_bytes(("listening:43210\n" + output).encode())
             (root / "responder" / f"c-server-{name}.stderr").write_bytes(b"")
         (root / "c-server-public-result.json").write_text(json.dumps(report))
         return report
@@ -243,6 +243,30 @@ class ContinuityCConsumerTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "command outcome"):
                     consumer.verify_server_execution(stdout, root, language=language)
 
+    def test_server_deadline_marker_matches_the_declared_schema_and_duration(self):
+        stdout = STDOUT.replace(consumer.TEST.encode(), consumer.SERVER_TEST.encode())
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            report = self.server_evidence(root)
+            log = root / "responder/c-server-deadline.stdout"
+            legacy, measured = b"server-deadline\n", b"server-deadline:20010\n"
+            for version, valid, invalid in (
+                (1, legacy, (measured,)),
+                (2, measured, (legacy, b"server-deadline:20011\n", b"server-deadline:020010\n")),
+            ):
+                (root / "c-server-public-result.json").write_text(json.dumps(dict(report, schema_version=version)))
+                log.write_bytes(b"listening:43210\n" + valid)
+                self.assertEqual(consumer.verify_server_execution(stdout, root)["schema_version"], version)
+                for sample in invalid:
+                    with self.subTest(version=version, marker=sample):
+                        log.write_bytes(b"listening:43210\n" + sample)
+                        with self.assertRaisesRegex(ValueError, "command outcome"):
+                            consumer.verify_server_execution(stdout, root)
+            log.write_bytes(b"listening:43210\n" + measured)
+            (root / "responder/c-server-deadline.stderr").write_bytes(b"diagnostic")
+            with self.assertRaisesRegex(ValueError, "diagnostic"):
+                consumer.verify_server_execution(stdout, root)
+
     def test_server_rejects_omitted_tests_claims_and_epoch_substitution(self):
         stdout = STDOUT.replace(consumer.TEST.encode(), consumer.SERVER_TEST.encode())
         with tempfile.TemporaryDirectory() as folder:
@@ -252,6 +276,7 @@ class ContinuityCConsumerTests(unittest.TestCase):
                 with self.subTest(output=output), self.assertRaises(ValueError):
                     consumer.verify_server_execution(output, root)
             for name, value in (("application_records", True), ("completed", 1),
+                                ("schema_version", True), ("schema_version", 3),
                                 ("listener_tls_deadline_ms", True), ("listener_tls_deadline_ms", 17_999),
                                 ("listener_tls_deadline_ms", 23_000),
                                 ("unknown_commit_reconciled", False), ("duplicate_skips_callback", False),
