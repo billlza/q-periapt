@@ -13,7 +13,7 @@ Its deployed host-store types and recovery reader use redb 4.3.0. The optional
 migration command retains redb 2.6.4 to read the older disk format.
 
 Reference services use `tokio` 1.54.1, `base64` 0.23.1, `getrandom` 0.4.3
-and `serde_json` 1.0.154. The selected WebAuthn provider is 0.5.5. The 0.6.2
+and `serde_json` 1.0.157. The selected WebAuthn provider is 0.5.5. The 0.6.2
 trial authenticated the original stored Passkey after an upgrade and a
 downgrade. Its Linux distribution selects `kbkdf` 0.1.0-rc.1 and
 `crypto-glue` 0.2.3. The crate archives and recorded upstream crate directories
