@@ -14,7 +14,7 @@ BASE = Path(__file__).resolve().parent
 
 
 def load_source(name, filename):
-    """Load the exact retained source without changing import-path precedence."""
+    """Load a local module without changing import-path precedence."""
     spec = importlib.util.spec_from_file_location(name, BASE / filename)
     if spec is None or spec.loader is None:
         raise ImportError('cannot load retained symbolic source: ' + filename)
@@ -24,8 +24,8 @@ def load_source(name, filename):
     return module
 
 
-load_source('evidence_io', 'frozen/evidence_io.py')
-contract = load_source('continuity_multi_epoch_search', 'frozen/continuity_multi_epoch_search.py')
+# The retained trace helpers import their parser under its historical module name.
+contract = load_source('continuity_multi_epoch_search', 'theory_parser.py')
 gt = load_source('ground_trace', 'frozen/ground_trace.py')
 
 SOURCE = (BASE / 'frozen/reference.spthy').read_bytes()

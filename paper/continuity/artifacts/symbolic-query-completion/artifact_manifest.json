@@ -18,8 +18,8 @@
       "sha256": "369ede99ce577912f5c56a13e7ea5a06cadcdbe23f438f1315247d9be2947cf6"
     },
     "complete_ground_queries.py": {
-      "bytes": 8625,
-      "sha256": "14f1d75e071ed050f13910a8555e2db6c45788fb284419f65387aaff24f3249c"
+      "bytes": 8622,
+      "sha256": "7a8300cd1a3600bf4c2f1b4a3963d6bab45cf5c4dee59f7da8fc0afd9d437cdb"
     },
     "completion_manifest.json": {
       "bytes": 8663,
@@ -344,6 +344,10 @@
     "tamarin/two_rounds_with_complete_phase_anchors_is_executable.stdout": {
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "theory_parser.py": {
+      "bytes": 4108,
+      "sha256": "b5a41f798c34a4308f252bb1a198f05e1d7ca5c7e0cdd0c9f07c56bda64d4419"
     },
     "toolchain.json": {
       "bytes": 982,
