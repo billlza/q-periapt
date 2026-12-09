@@ -893,6 +893,86 @@ The \href{https://github.com/billlza/q-periapt/tree/5b511b763fbb5fe1075c709db5a6
 characterize complete KEM calls on this host. The PCS reduction uses
 the original primitive assumptions.
 
+\paragraph{Arithmetic and Keccak kernels in the 0.3.0 candidate.}
+The later arithmetic candidate fuses the last three NTT layers and uses
+signed Montgomery products~\cite{montgomery1985}. Let $q=3329$ and
+$R=2^{16}$. For a twiddle $\zeta$, let $z$ be the centred representative
+of $\zeta R\bmod q$, and let $m$ be the signed 16-bit representative
+of $xzq^{-1}\bmod R$. Then
+\[
+  r=\frac{xz-mq}{R}\equiv x\zeta\pmod q.
+\]
+The two products have equal low halves, so subtracting their signed
+high halves gives this exact quotient. For signed 16-bit $x$,
+$|r|\leq2496$. Starting from coefficients of magnitude at most 3328,
+the seven layers remain within $3328+7\cdot2496=20800<8q$.
+The kernel can therefore retain these representatives between
+butterflies without a centring step after each product.
+
+The hashing candidate changes how four independent Keccak states are
+evaluated. An SSE2 version packs corresponding lanes from two states
+and runs two pairs. An AVX-512F/VL version packs the corresponding
+64-bit lanes from all four states into one 256-bit vector, using vector
+rotations and ternary Boolean operations. Both keep the four-state
+input and output layout. Combining
+the four-state kernel with the upstream AVX2 arithmetic isolates the
+effect of this hashing change in a complete KEM call.
+
+Ten bridge profiles each reproduced the 180 pinned ML-KEM vectors and
+passed 154 SHAKE boundary cases under undefined-behaviour sanitization.
+The arithmetic checks cover all 8,323,072 signed-input/twiddle products
+and 324 independently evaluated polynomials per NTT profile. Each
+Keccak candidate also agreed with a separate permutation evaluator
+on 1,634 four-state cases. Instrumented complete KEM calls confirmed
+that the selected kernels executed.
+
+Two timing repetitions on an AMD EPYC 9V74 used GCC~14.2.0, one
+fixed logical CPU, and identical source and library hashes. Each
+operation used 31 randomized backend-order blocks of 512 calls per
+profile. The separate three-layer Shoup-to-Montgomery NTT ratios
+were 1.259 and 1.339; those intervals contain the 512-byte input copy
+and use 4,096 transforms per block. Combining our NTT and four-state
+Keccak with the portable bridge gives key-generation, encapsulation
+and decapsulation ratios of 1.639, 1.421 and 1.385 against that bridge
+in the first repetition, and 1.613, 1.419 and 1.406 in the second.
+These ratios divide reference time by candidate time. The
+\href{https://github.com/billlza/q-periapt/tree/be996e8277f242434438099980c18c01fe12c3f2/research/mlkem-forward-ntt/evidence/20261209-operators}{two repetition records}
+retain all batches and their source identities.
+
+An additional four-profile comparison includes the upstream AVX-512
+permutations on the same host. It keeps the AVX2 arithmetic fixed and
+compares the four-state replacement with the original AVX2 permutation,
+the upstream AVX-512 four-state permutation alone, and the upstream
+AVX-512 one- and four-state permutations together. Both repetitions
+use identical source and binary hashes, with the same 31-block,
+512-call design. All four profiles reproduce the pinned vectors and
+SHAKE boundary cases. The reference-to-candidate ratios in
+Table~\ref{tab:keccak-backend-030} retain the gain over AVX2 and show
+that both upstream AVX-512 configurations are faster for ML-KEM-768.
+Our kernel requires AVX-512F/VL; the upstream permutations also
+require AVX-512DQ. The
+\href{https://github.com/billlza/q-periapt/tree/be996e8277f242434438099980c18c01fe12c3f2/research/mlkem-backend-comparison}{comparison package}
+retains its source identities and every timed batch.
+
+\begin{table}[t]
+\centering
+\small
+\caption{ML-KEM-768 median paired time ratios, reference divided by
+the candidate with upstream AVX2 arithmetic and our four-state Keccak.
+Each cell gives the first and second repetitions. A value above one
+means the candidate was faster.}
+\label{tab:keccak-backend-030}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Reference & Key generation & Encapsulation & Decapsulation\\
+\midrule
+Upstream AVX2 & 1.086 / 1.090 & 1.088 / 1.084 & 1.065 / 1.064\\
+Upstream AVX-512 x4 & 0.963 / 0.967 & 0.969 / 0.978 & 0.977 / 0.979\\
+Upstream AVX-512 x1+x4 & 0.904 / 0.904 & 0.913 / 0.913 & 0.900 / 0.901\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 We also measure the complete local send-to-delivery path for 256
 applications across 16 independently established session pairs. Each pair
 uses two separate native \texttt{FileBackend} journals, performs two warm-up
@@ -1767,6 +1847,37 @@ binds that archive's inputs. The manuscript CI artifact's
 \path{source-commit.txt} identifies the checked manuscript revision.
 These document identities are separate from the historical execution
 identities in the packages.
+
+\paragraph{Static-analysis execution.}
+The Rust workflow checks Linux, Windows, WebAssembly and macOS targets
+against one fixed inventory of 39 queries. Each profile binds its source
+and active macro coverage to the checked commit. For publication, we
+hash the checked-out Rust sources once and compare all four profiles
+with that inventory. The publisher writes the same SARIF bytes it
+validates and checks the checkout before and after acceptance.
+Successful pull-request jobs retain the profiles, SARIF and query logs
+without compressing and uploading the whole database. Failed jobs,
+main-branch pushes, scheduled scans, manual runs and debug reruns retain
+the available database as well. The native macOS extraction still
+transfers its database to the Linux query worker in every scan.
+The \href{https://github.com/billlza/q-periapt/blob/e9abe39d4c7db30f49e8df2d07086aeebccc2d1e/artifact/codeql_workflows.md}{workflow source}
+and its \href{https://github.com/billlza/q-periapt/actions/runs/48201285096}{completed run}
+identify this execution policy and its checked revision.
+The complete artifact inventory of that run totals 247.7\,MB, compared
+with 2,524.9\,MB in the earlier successful
+\href{https://github.com/billlza/q-periapt/actions/runs/47995874775}{run at \texttt{0b05cc1c}}.
+These are retained compressed bytes for the two source revisions;
+both totals include the required macOS database transfer.
+
+The checkout verifier also hashes tracked files in fixed-size chunks.
+On a 45,157,454-byte source archive, two fresh Python processes used
+102.4 and 18.2\,MiB peak resident memory with the earlier whole-file
+reader and the chunked reader, respectively, a reduction of 82.3\%.
+Both returned the same Git blob identity as \texttt{git hash-object}.
+These readings cover the provenance subprocess. The
+\href{https://github.com/billlza/q-periapt/tree/de46631a4c05abaf7eafd9185406f6f2b4f81a3f/research/codeql-performance/20261209}{source and measurement record}
+retains the input identity, module hashes, artifact inventories and
+reproduction command.
 
 Historical filenames containing \texttt{independent\_review} or
 \texttt{author\_check} refer to internal automated records. They do not

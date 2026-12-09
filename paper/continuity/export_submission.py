@@ -34,7 +34,7 @@ Compile joc-submission.tex with pdfLaTeX and BibTeX, or run:
 The class is the official Springer Nature sn-jnl.cls. joc-basic.bst is a named
 local derivative of sn-basic.bst that retains all bibliography authors while
 preserving its alphabetical sort. The unmodified upstream style is included.
-The retained research evidence is fixed at:
+The retained historical research evidence is fixed at:
 https://github.com/billlza/q-periapt/tree/947297e59be9d7fc8febb5d81a4e2b945e328208/paper/continuity
 
 SHA256SUMS.json binds the manuscript inputs in this archive. The accompanying

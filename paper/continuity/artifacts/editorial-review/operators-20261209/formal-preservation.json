@@ -1,0 +1,49 @@
+{
+  "schema": "qperiapt-operator-paper-formal-preservation/1",
+  "baseline_commit": "0d11c885d471fbcb5cf91b99dcf7f4f8b8faa2b8",
+  "status": "passed",
+  "documents": {
+    "joc-submission.tex": {
+      "baseline_sha256": "41d730823a546fb18a8a437269a82931e6e4cd54a00a9ce1eac0452887a55fe5",
+      "current_sha256": "b61ad0da66b7c87f542d49dafc120ac447b73a2743038ff62a223c444633931b",
+      "formal_statements": 46,
+      "unchanged_formal_statements": 46,
+      "proofs": 41,
+      "unchanged_proofs": 41,
+      "added_statements": [],
+      "removed_statements": [],
+      "changed_statements": [],
+      "missing_proof_bodies": [],
+      "additional_proof_bodies": []
+    },
+    "supporting-extensions-submission.tex": {
+      "baseline_sha256": "f54ec94352db5f2e6d4d7918602c8b430114d1367e0ebbd8ce4ce4461da21697",
+      "current_sha256": "f54ec94352db5f2e6d4d7918602c8b430114d1367e0ebbd8ce4ce4461da21697",
+      "formal_statements": 17,
+      "unchanged_formal_statements": 17,
+      "proofs": 16,
+      "unchanged_proofs": 16,
+      "added_statements": [],
+      "removed_statements": [],
+      "changed_statements": [],
+      "missing_proof_bodies": [],
+      "additional_proof_bodies": []
+    },
+    "supporting-evidence-submission.tex": {
+      "baseline_sha256": "d6c37e0c6b0ecf5ca4e89f0f2280e0d5979a605316fb785259bb7fd9317aff60",
+      "current_sha256": "eb84eacbf7065465d7ae19f5c40655bbbae97c6a3e7749db9a5edd87014cabc4",
+      "formal_statements": 0,
+      "unchanged_formal_statements": 0,
+      "proofs": 0,
+      "unchanged_proofs": 0,
+      "added_statements": [],
+      "removed_statements": [],
+      "changed_statements": [],
+      "missing_proof_bodies": [],
+      "additional_proof_bodies": []
+    }
+  },
+  "scope": "Exact labelled formal statements and proof bodies modulo whitespace across all three generated documents; this compares source preservation, not mathematical validity.",
+  "formal_statements": 63,
+  "proofs": 57
+}

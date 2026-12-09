@@ -1,34 +1,34 @@
 {
-  "schema": "qperiapt-joc-integration/42",
+  "schema": "qperiapt-joc-integration/43",
   "title": "Exposure and Recovery with Persistent Randomness Reservations",
   "target_venue": "Journal of Cryptology",
-  "recorded_on": "2026-12-06",
-  "paper_parent": "b1881d3d19ebde860df1b5f65c2dd8efedf3a899",
+  "recorded_on": "2026-12-09",
+  "paper_parent": "0d11c885d471fbcb5cf91b99dcf7f4f8b8faa2b8",
   "implementation_commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
   "shared_completion_source": "649154ad6d1b3410b476794aa7720a8c36819fc9",
   "release_tag_commit": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
-  "previous_integration_record": "artifacts/prior-integration/20261206-before-preprint.json",
-  "previous_integration_record_sha256": "44de5a56d46fba3e020303da3fa8cf85cc29c3b769370f12cc4fcebf84459c1f",
+  "previous_integration_record": "artifacts/prior-integration/20261209-before-operator-evidence.json",
+  "previous_integration_record_sha256": "177aab97bedaaad50fe07a57be3b11e1ae602b4a642fa7fea559aabd4364963b",
   "documents": {
     "continuity.pdf": {
       "pages": 122,
-      "sha256": "4cb0f99b29ec5191cefe18f959d6141600656517a60d5917d708c377471171f6",
-      "bytes": 1217553
+      "sha256": "bc6d39d7cbc277fd35a41039469eb09fb2348277357e272ca335895c72de0546",
+      "bytes": 1217534
     },
     "main-reading.pdf": {
       "pages": 37,
-      "sha256": "89f37d68907bc21a56d5fc06ed7794aec3da34d27011cb750a15f62ce890d9c6",
-      "bytes": 881246
+      "sha256": "a6aec48dd30c02494472dcdee015c257cb83db898a673fec4571999a4f9f9c0c",
+      "bytes": 822996
     },
     "supporting-extensions.pdf": {
       "pages": 23,
-      "sha256": "778fc662a746cae7eeef00b470bea9675d9b8e52c2d5bc2a7f9d6cc7aae312ca",
-      "bytes": 582442
+      "sha256": "2d181222a94da5c316ddef2b1a0bc7ebd3f6b656cfcc838caeee3d3f03fcf466",
+      "bytes": 582428
     },
     "supporting-evidence.pdf": {
-      "pages": 34,
-      "sha256": "3a42b7596df790d08432be736f1d2aaf40efa4f029955eeb350b8c52eb0b6026",
-      "bytes": 623892
+      "pages": 36,
+      "sha256": "a42c4ae88521fb2f2ae6ee4e23988eefd1910cb23d6878f8b310eb9853c11611",
+      "bytes": 633820
     }
   },
   "main_theorem": [
@@ -42,7 +42,7 @@
   "main_reading_pages": 37,
   "pdf_path": "continuity.pdf",
   "pdf_pages": 122,
-  "pdf_sha256": "4cb0f99b29ec5191cefe18f959d6141600656517a60d5917d708c377471171f6",
+  "pdf_sha256": "bc6d39d7cbc277fd35a41039469eb09fb2348277357e272ca335895c72de0546",
   "main_reading_copy": "main-reading.pdf",
   "charts": {
     "record_acquisition": [
@@ -54,9 +54,9 @@
       29
     ]
   },
-  "formal_comparison": "artifacts/editorial-review/preprint-20261206/formal-comparison.json",
-  "reading_copy_check": "artifacts/editorial-review/preprint-20261206/main-reading-check.json",
-  "document_build": "artifacts/editorial-review/preprint-20261206/build-check.json",
+  "formal_comparison": "artifacts/editorial-review/operators-20261209/formal-preservation.json",
+  "reading_copy_check": "artifacts/editorial-review/operators-20261209/main-reading-check.json",
+  "document_build": "artifacts/editorial-review/operators-20261209/build-check.json",
   "validated_historical_workload": {
     "source": "b1881d3d19ebde860df1b5f65c2dd8efedf3a899",
     "figures_checked_against_matched_data": true
@@ -75,13 +75,14 @@
     "pull_request": "https://github.com/billlza/q-periapt/pull/200",
     "results": "https://github.com/billlza/q-periapt/pull/200/checks"
   },
-  "companion_snapshot_commit": "812bdd592f05acf6dbcb23f7c99efe002f9804d2",
   "standalone_export": {
-    "record": "artifacts/editorial-review/preprint-20261206/source-export-check.json",
-    "archive": "artifacts/editorial-review/preprint-20261206/joc-source.zip",
-    "archive_sha256": "1851d583d4f22e9f08a8537a252ae7f6b943c96c3f9f126075aeef3978d250df",
+    "record": "artifacts/editorial-review/operators-20261209/source-export-check.json",
+    "archive": "artifacts/editorial-review/operators-20261209/joc-source.zip",
+    "archive_sha256": "54b1fae7f976e2ac6243c3ac45290a8e888457a1b1c08c385ccae370b5137792",
     "plain_text_identical": true,
-    "layout_text_identical": true
+    "layout_text_identical": true,
+    "all_fonts_embedded": true,
+    "font_count": 53
   },
   "release_tooling_check": {
     "receipt": "artifacts/maintenance-021/published_sbom.json",
@@ -115,5 +116,35 @@
     "abi": "arm64-v8a",
     "full_tests_passed": 3,
     "minimal_tests_passed": 1
+  },
+  "validation": "artifacts/editorial-review/operators-20261209/validation.json",
+  "historical_companion_snapshot_commit": "812bdd592f05acf6dbcb23f7c99efe002f9804d2",
+  "operator_candidate_030": {
+    "source": "be996e8277f242434438099980c18c01fe12c3f2",
+    "scope": "Separately identified research x86-64 ML-KEM C bridge cohorts; historical protocol and latency source pins are retained.",
+    "cohorts": {
+      "operators": {
+        "directory": "research/mlkem-forward-ntt/evidence/20261209-operators",
+        "profiles": 10,
+        "repetitions": 2
+      },
+      "upstream_comparison": {
+        "directory": "research/mlkem-backend-comparison/evidence/20261209",
+        "profiles": 4,
+        "repetitions": 2
+      }
+    },
+    "measurement_packet_check": "artifacts/editorial-review/operators-20261209/evidence-check.json",
+    "supporting_evidence_pages": [
+      14,
+      15
+    ],
+    "comparison_table": "13"
+  },
+  "static_analysis_030": {
+    "source": "de46631a4c05abaf7eafd9185406f6f2b4f81a3f",
+    "evidence_directory": "research/codeql-performance/20261209",
+    "scope": "Provenance subprocess peak memory and compressed artifact retention from two separately identified successful hosted runs.",
+    "supporting_evidence_page": 29
   }
 }

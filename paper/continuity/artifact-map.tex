@@ -25,6 +25,37 @@ binds that archive's inputs. The manuscript CI artifact's
 These document identities are separate from the historical execution
 identities in the packages.
 
+\paragraph{Static-analysis execution.}
+The Rust workflow checks Linux, Windows, WebAssembly and macOS targets
+against one fixed inventory of 39 queries. Each profile binds its source
+and active macro coverage to the checked commit. For publication, we
+hash the checked-out Rust sources once and compare all four profiles
+with that inventory. The publisher writes the same SARIF bytes it
+validates and checks the checkout before and after acceptance.
+Successful pull-request jobs retain the profiles, SARIF and query logs
+without compressing and uploading the whole database. Failed jobs,
+main-branch pushes, scheduled scans, manual runs and debug reruns retain
+the available database as well. The native macOS extraction still
+transfers its database to the Linux query worker in every scan.
+The \href{https://github.com/billlza/q-periapt/blob/e9abe39d4c7db30f49e8df2d07086aeebccc2d1e/artifact/codeql_workflows.md}{workflow source}
+and its \href{https://github.com/billlza/q-periapt/actions/runs/48201285096}{completed run}
+identify this execution policy and its checked revision.
+The complete artifact inventory of that run totals 247.7\,MB, compared
+with 2,524.9\,MB in the earlier successful
+\href{https://github.com/billlza/q-periapt/actions/runs/47995874775}{run at \texttt{0b05cc1c}}.
+These are retained compressed bytes for the two source revisions;
+both totals include the required macOS database transfer.
+
+The checkout verifier also hashes tracked files in fixed-size chunks.
+On a 45,157,454-byte source archive, two fresh Python processes used
+102.4 and 18.2\,MiB peak resident memory with the earlier whole-file
+reader and the chunked reader, respectively, a reduction of 82.3\%.
+Both returned the same Git blob identity as \texttt{git hash-object}.
+These readings cover the provenance subprocess. The
+\href{https://github.com/billlza/q-periapt/tree/de46631a4c05abaf7eafd9185406f6f2b4f81a3f/research/codeql-performance/20261209}{source and measurement record}
+retains the input identity, module hashes, artifact inventories and
+reproduction command.
+
 Historical filenames containing \texttt{independent\_review} or
 \texttt{author\_check} refer to internal automated records. They do not
 establish independent human peer review or author approval. For each

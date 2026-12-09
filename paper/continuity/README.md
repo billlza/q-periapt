@@ -4,7 +4,7 @@ Research manuscript for Journal of Cryptology.
 
 **Author:** Ziang Li (李子昂), Department of Engineering, Durham University. **Correspondence:** 2403871950@qq.com. The alternative contact, bhmq03@durham.ac.uk, is retained in `author-metadata.json`.
 
-The manuscript is maintained on [PR #200](https://github.com/billlza/q-periapt/pull/200). This preprint revision relates the shared-completion proof to the qualified 0.2.1 source. Two color figures show when an acquired version becomes readable and how the send budget changes exposure and delivery across seven schedules. The [integration record](integration_record.json) identifies the checked documents and source revisions.
+The manuscript is maintained on [PR #200](https://github.com/billlza/q-periapt/pull/200). The shared-completion proof relates to the qualified 0.2.1 source. The 9 December revision adds separately pinned 0.3.0 operator comparisons and static-analysis measurements. Two color figures show when an acquired version becomes readable and how the send budget changes exposure and delivery across seven schedules. The [integration record](integration_record.json) identifies the checked documents and source revisions.
 
 ## Current document set
 
@@ -12,7 +12,7 @@ The manuscript is maintained on [PR #200](https://github.com/billlza/q-periapt/p
 |---|---:|---|
 | [Main manuscript](continuity.pdf) | 122 | The established-session model, original main theorem, complete core proofs, concise evaluation, finite bounds and new PCS preservation proof. |
 | [Supporting extensions](supporting-extensions.pdf) | 23 | Complete multiple-root, SDK-purpose, bootstrap and alternative-accounting statements and proofs. |
-| [Supporting evidence](supporting-evidence.pdf) | 34 | Full experimental methods and tables, symbolic model and query outcomes, source maps and the retained finite persistence-model packet. |
+| [Supporting evidence](supporting-evidence.pdf) | 36 | Full experimental methods and tables, symbolic model and query outcomes, source maps and the retained finite persistence-model packet. |
 | [Main reading copy](main-reading.pdf) | 37 | The main text, declarations and bibliography, extracted from the start of the main manuscript. It omits the proof appendices. |
 
 The first three PDFs form the complete document set. The 37-page reading copy is a navigation and discussion copy, **not the complete proof submission**. Keep the three full PDFs together when following cross-document links; each companion has its own appendix numbering.
@@ -46,6 +46,14 @@ These page reductions describe the main manuscript and its review route. In that
 ## Evidence in the preprint revision
 
 The [matched-budget figure generator](artifacts/matched-comparison/budget_figure.py) reads the original fourteen native budget/schedule cases. A [new release-tool comparison](artifacts/maintenance-021/published_sbom.json) exercises four Cargo-accepted lockfile layouts against both published Linux maintenance binaries. The [SPQR selector replay](artifacts/spqr-selector-replay/README.md) compares seven published public traces on native x86-64 and emulated AArch64, with and without the upstream instruction change. The evidence supplement also records a [separate x86-64 ML-KEM backend experiment](https://github.com/billlza/q-periapt/tree/5b511b763fbb5fe1075c709db5a6cc59e888e20a/research/mlkem-forward-ntt) with three complete bridge configurations. [Samsung device logs](artifacts/android-16k-device/README.md) record the full and minimal released SDK consumers on two 16 KiB Galaxy A56 devices.
+
+## Operator and analysis evidence: 9 December 2026
+
+Supporting evidence, pages 14–15, gives the signed Montgomery NTT mechanism, two- and four-state Keccak kernels, conformance checks and complete-KEM measurements at [fixed source `be996e82`](https://github.com/billlza/q-periapt/tree/be996e8277f242434438099980c18c01fe12c3f2/research/mlkem-forward-ntt). The ten-profile packet and the separate four-profile upstream comparison each retain two repetitions with identical source and library hashes. Table 13 keeps AVX2 arithmetic fixed: the four-state replacement improves on the upstream AVX2 profile, while both upstream AVX-512 configurations are faster. The original three-profile experiment and delivery-latency cohorts retain their own identities.
+
+Page 29 records the CodeQL execution and [provenance measurements at `de46631a`](https://github.com/billlza/q-periapt/tree/de46631a4c05abaf7eafd9185406f6f2b4f81a3f/research/codeql-performance/20261209). Chunked hashing reduces the measured provenance subprocess peak RSS from 102.4 to 18.2 MiB. The two successful hosted runs retained 2,524.9 and 247.7 MB of compressed artifacts, including the required macOS transfer; these runs have different source revisions. These measurements concern provenance memory and retained artifact bytes.
+
+The [validation record](artifacts/editorial-review/operators-20261209/validation.json) records the full `make source` gate, strict document logs and visual review. The [nine-file source archive](artifacts/editorial-review/operators-20261209/joc-source.zip) independently rebuilds to the same complete plain and layout text. All 63 formal statements and 57 proof bodies are unchanged from paper parent `0d11c885` modulo whitespace. The 37-page reading copy matches the complete manuscript prefix. The original integration record is [preserved byte for byte](artifacts/prior-integration/20261209-before-operator-evidence.json).
 
 ## Evidence and validation for the 4 December revision
 

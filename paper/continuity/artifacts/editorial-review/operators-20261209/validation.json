@@ -1,0 +1,116 @@
+{
+  "schema": "qperiapt-operator-paper-validation/1",
+  "recorded_on": "2026-12-09",
+  "status": "passed",
+  "paper_parent": "0d11c885d471fbcb5cf91b99dcf7f4f8b8faa2b8",
+  "operator_commit": "be996e8277f242434438099980c18c01fe12c3f2",
+  "codeql_commit": "de46631a4c05abaf7eafd9185406f6f2b4f81a3f",
+  "documents": {
+    "continuity.pdf": {
+      "pages": 122,
+      "sha256": "bc6d39d7cbc277fd35a41039469eb09fb2348277357e272ca335895c72de0546",
+      "bytes": 1217534
+    },
+    "main-reading.pdf": {
+      "pages": 37,
+      "sha256": "a6aec48dd30c02494472dcdee015c257cb83db898a673fec4571999a4f9f9c0c",
+      "bytes": 822996
+    },
+    "supporting-extensions.pdf": {
+      "pages": 23,
+      "sha256": "2d181222a94da5c316ddef2b1a0bc7ebd3f6b656cfcc838caeee3d3f03fcf466",
+      "bytes": 582428
+    },
+    "supporting-evidence.pdf": {
+      "pages": 36,
+      "sha256": "a42c4ae88521fb2f2ae6ee4e23988eefd1910cb23d6878f8b310eb9853c11611",
+      "bytes": 633820
+    }
+  },
+  "full_gate": {
+    "command": "make -C paper/continuity source PYTHON=\"sh $PWD/artifact/python-run.sh\"",
+    "exit_code": 0,
+    "log": "make-source.log",
+    "log_sha256": "650ee53af94ad0f3b513e58d6ec061540c18acfd529f055d0fba328c29488506",
+    "scope": "Runs the existing finite/source/bootstrap/symbolic/workload checks, verifies retained execution archives, and builds and checks all three documents before source export."
+  },
+  "strict_final_logs": [
+    {
+      "file": "build/joc-submission.log",
+      "sha256": "7a9a9ee5cc99f18d33cb92010e2d91911b1c661ed6d78416a310287799423f9b",
+      "status": "passed"
+    },
+    {
+      "file": "build/joc-submission.blg",
+      "sha256": "f115de6b9076c6a09e146e2b37159710c48ad74f45d3f646897db5992e1b4809",
+      "status": "passed"
+    },
+    {
+      "file": "build/supporting-extensions-submission.log",
+      "sha256": "30fd042974c8937744b8de594038f4ee38cc4e5b2a67edecda4c82d98fbb7807",
+      "status": "passed"
+    },
+    {
+      "file": "build/supporting-extensions-submission.blg",
+      "sha256": "65e36b948a2cba6a917b975dd8b17c79ad120e5d4bbd92cb00a22436ad93628c",
+      "status": "passed"
+    },
+    {
+      "file": "build/supporting-evidence-submission.log",
+      "sha256": "7a472de820097dddcbaa7c87ec8283d6f3c8b031a3e05d94433667dc04446dc0",
+      "status": "passed"
+    },
+    {
+      "file": "build/supporting-evidence-submission.blg",
+      "sha256": "8d904785ccf86fcc0b8d70cd6d84e391abd30665943f3c644ec71e83da0ad3af",
+      "status": "passed"
+    },
+    {
+      "file": "build/source-export-20261209-final/joc-submission.log",
+      "sha256": "a926cac565c6ef2e30932c50cdc43078c513a71444a03fb63213b349e142a8f4",
+      "status": "passed"
+    },
+    {
+      "file": "build/source-export-20261209-final/joc-submission.blg",
+      "sha256": "f115de6b9076c6a09e146e2b37159710c48ad74f45d3f646897db5992e1b4809",
+      "status": "passed"
+    }
+  ],
+  "strict_checker_sha256": "68753763d67749051121e961f1707bde118ac696d33c2e55da94dd5d64fa37f5",
+  "formal_preservation": "formal-preservation.json",
+  "reading_copy": "main-reading-check.json",
+  "standalone_export": "source-export-check.json",
+  "measurement_packet_check": "evidence-check.json",
+  "historical_artifacts": {
+    "baseline_commit": "0d11c885d471fbcb5cf91b99dcf7f4f8b8faa2b8",
+    "tracked_files": 1212,
+    "modified_tracked_files": [],
+    "original_figure_bytes_preserved": true
+  },
+  "visual_review": {
+    "status": "passed",
+    "continuity.pdf": [
+      31,
+      32,
+      37,
+      38
+    ],
+    "supporting-evidence.pdf": [
+      14,
+      15,
+      29,
+      30
+    ],
+    "observations": "The formula, table, units, headings, references and reading-prefix boundary are legible and unclipped; no overlapping text or table overflow was observed."
+  },
+  "source_export_script_change": {
+    "path": "export_submission.py",
+    "change": "The exported README now calls its old pinned package the retained historical research evidence, because the new operator and CodeQL packets have separate source pins. Archive inventory and verification behavior are unchanged.",
+    "checks": [
+      "Full source gate exported the nine-file archive.",
+      "Independent extraction verified the exact inventory and input hashes.",
+      "Fresh compilation reproduced all 122 pages of plain and layout text with 53 embedded fonts."
+    ]
+  },
+  "limitations": "Document checks and measurement-packet audits retain their own scopes. No hosted result is asserted for the unpublished paper revision."
+}
