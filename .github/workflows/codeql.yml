@@ -304,8 +304,21 @@ jobs:
             ${{ runner.temp }}/qperiapt-codeql-${{ matrix.profile }}/analysis-plan/evaluator/**
           if-no-files-found: error
           retention-days: 14
+      - name: Retain consumer diagnostics for a successful pull request
+        if: success() && github.event_name == 'pull_request' && runner.debug != '1'
+        timeout-minutes: 5
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: codeql-rust-consumers-${{ matrix.profile }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/qperiapt-codeql-${{ matrix.profile }}/consumers/*.json
+            ${{ runner.temp }}/qperiapt-codeql-${{ matrix.profile }}/consumers/*.stdout
+            ${{ runner.temp }}/qperiapt-codeql-${{ matrix.profile }}/consumers/*.stderr
+          if-no-files-found: error
+          retention-days: 14
       - name: Bundle the completed or partial database
-        if: always()
+        id: rust_database_bundle
+        if: failure() || cancelled() || github.event_name != 'pull_request' || runner.debug == '1'
         timeout-minutes: 10
         env:
           CODEQL_BINARY: ${{ steps.rust_codeql.outputs.codeql-path }}
@@ -319,7 +332,7 @@ jobs:
             printf '%s\n' 'No database metadata was produced; inspect the profile evidence.' > "$diagnostic_dir/no-database.txt"
           fi
       - name: Retain Rust database and consumer diagnostics
-        if: always()
+        if: always() && steps.rust_database_bundle.outcome != 'skipped'
         timeout-minutes: 10
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -523,7 +536,8 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Bundle the completed or partial macOS-origin database
-        if: always()
+        id: rust_database_bundle
+        if: failure() || cancelled() || github.event_name != 'pull_request' || runner.debug == '1'
         timeout-minutes: 10
         env:
           CODEQL_BINARY: ${{ steps.rust_codeql.outputs.codeql-path }}
@@ -537,7 +551,7 @@ jobs:
             printf '%s\n' 'No database was imported; inspect the transfer evidence.' > "$diagnostic_dir/no-database.txt"
           fi
       - name: Retain macOS-origin analysis diagnostics
-        if: always()
+        if: always() && steps.rust_database_bundle.outcome != 'skipped'
         timeout-minutes: 10
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
