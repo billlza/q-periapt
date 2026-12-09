@@ -1,0 +1,115 @@
+{
+  "status": "local full run failed; real GitHub Actions validation is required",
+  "source_commit_before_fix": "be996e8277f242434438099980c18c01fe12c3f2",
+  "command": "sh artifact/python-run.sh -m unittest discover -s artifact -p 'test_*.py' -v 2>&1 | tee target/artifact-tooling-checks/tests.log",
+  "python": "3.14.7 (main, Sep 29 2026, 15:01:40) [Clang 22.1.3 ]",
+  "full_run": {
+    "tests_run": 4040,
+    "seconds": 306.958,
+    "failures": 26,
+    "errors": 44,
+    "skipped": 8,
+    "exit_code": 1,
+    "log": "tests.log",
+    "log_sha256": "a049e72ea8edc656e85ade0dbcdda6e596c1bcff91e1d808bcdaa350c8af032b",
+    "log_bytes": 885723
+  },
+  "complete_discovery_after_fixture_restore": 4054,
+  "initial_discovery_count_note": "Two class setup failures prevented 14 recovery test methods from running; those methods passed in the supplemental runs.",
+  "failure_record_categories": {
+    "socket_syscall_denied_android": {
+      "failures": 10,
+      "errors": 11
+    },
+    "socket_syscall_denied_gpg_agent": {
+      "failures": 0,
+      "errors": 5
+    },
+    "fixed_tmp_root_not_root_owned": {
+      "failures": 14,
+      "errors": 24
+    },
+    "retained_fixture_missing_from_initial_sparse_checkout": {
+      "failures": 0,
+      "errors": 4
+    },
+    "generated_repository_python_cache": {
+      "failures": 1,
+      "errors": 0
+    },
+    "shellcheck_not_installed": {
+      "failures": 1,
+      "errors": 0
+    }
+  },
+  "remaining_environment_restrictions": [
+    "socket(AF_UNIX, SOCK_STREAM) returns EPERM; gpg-agent independently reports cannot create socket: Operation not permitted",
+    "fixed /tmp is owned by uid 1000 with mode 0755; the unchanged integrity gate requires uid 0"
+  ],
+  "resolved_local_preconditions": [
+    "Restored two historical zip fixtures and verified their original Git blobs; no fixture content changed",
+    "Removed 22 confirmed generated, untracked cpython-314 cache files from the separate extractor diagnostic",
+    "Installed and used official ShellCheck 0.12.0"
+  ],
+  "targeted_fix_verification": {
+    "before": {
+      "methods": 2,
+      "failure_records": 5,
+      "log": "permission-before.log"
+    },
+    "after_permission_and_category_contracts": {
+      "methods": 3,
+      "status": "passed",
+      "log": "permission-after.log"
+    },
+    "after_pr_diagnostics_contracts": {
+      "methods": 2,
+      "status": "passed",
+      "log": "diagnostics.log"
+    },
+    "full_run_codeql_test_module_methods": 471,
+    "full_run_codeql_failures_or_errors": 0
+  },
+  "supplemental_runs": {
+    "android-recovery": {
+      "tests": 6,
+      "seconds": 0.26,
+      "status": "passed",
+      "log": "android-recovery-rerun.log"
+    },
+    "key-scoped-recovery": {
+      "tests": 8,
+      "seconds": 0.087,
+      "status": "passed",
+      "log": "key-scoped-recovery-rerun.log"
+    },
+    "shared-storage-recovery": {
+      "tests": 7,
+      "seconds": 0.068,
+      "status": "passed",
+      "log": "shared-storage-recovery-rerun.log"
+    },
+    "bounded-signal": {
+      "tests": 1,
+      "seconds": 0.225,
+      "status": "passed",
+      "log": "bounded-signal-rerun.log"
+    },
+    "tag-runbook": {
+      "tests": 1,
+      "seconds": 0.109,
+      "status": "passed",
+      "log": "tag-runbook-rerun.log"
+    }
+  },
+  "source_files_unchanged_since_full_run_start": true,
+  "source_file_sha256": {
+    "artifact/test_proof_to_byte_release.py": "b4f7efb3b89b6d238a3112efff8b87e98a5f27fe4a1ec182da9d0fed81bb4f7a",
+    "artifact/test_codeql_pr_diagnostics.py": "fea4dd97d45a28416a9a998fb35d9e609b624a81ff3d7e5ef94d69668b178eba",
+    "artifact/codeql_rust_profile.py": "c9e40906d87e21f5d8e52f8cb87aece51c8e9c02274a1fe5be0459ea372d7ede",
+    "artifact/test_codeql_rust_profile.py": "bf72bad8971c3317a31f1383bf61d3f7f04803a7ccf56c14dccfd00c808123f1",
+    "research/continuity-reference-app/src/test_support/library.rs": "758e20fe558e2c407a1627e0dcd035ab3c84ed8bf4800a79508392790b3360c4"
+  },
+  "ledger": "environment-failure-ledger.json",
+  "gate_changes": "none; no tests skipped or mocked to bypass host restrictions"
+}

@@ -1,0 +1,6 @@
+{"#select":{"columns":[
+   {"kind":"String"}]
+ ,"tuples":[
+   ["src/lib.rs"]
+  ,["src/test_support/library.rs"]]
+ }}

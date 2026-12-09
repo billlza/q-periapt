@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "purpose": "CodeQL CI repair: inactive Windows assertion macro and colored diagnostic detection",
+  "source_commit_before": "be996e8277f242434438099980c18c01fe12c3f2",
+  "hosted_run_id": 48288983395,
+  "hosted_run_url": "https://github.com/billlza/q-periapt/actions/runs/48288983395",
+  "hosted_checkout_commit": "337ac737f610f501b27af1d38eb9c5ff436a8313",
+  "hosted_checkout_parents": [
+    "9708dab50abc86657f44e474d4f2c4e18a4b1101",
+    "be996e8277f242434438099980c18c01fe12c3f2"
+  ],
+  "hosted_checkout_identity_url": "https://github.com/billlza/q-periapt/commit/337ac737f610f501b27af1d38eb9c5ff436a8313",
+  "source_path": "research/continuity-reference-app/src/test_support/library.rs",
+  "recorded_at_utc": "2026-12-09T16:40:39.392611+00:00",
+  "hosted_profiles_before": {
+    "native": {
+      "source_commit": "337ac737f610f501b27af1d38eb9c5ff436a8313",
+      "artifact_id": 16279706074,
+      "artifact_name": "codeql-rust-profile-native-1",
+      "artifact_bytes": 463928,
+      "artifact_sha256": "8db4bef94164f259875d5c0d0d039ecd7a2f54685046368fa424f47a34d2f4c6",
+      "tracked_source_count": 1266,
+      "successfully_extracted_path_count": 1265,
+      "compiled_source_count": 1110,
+      "helper_in_compiled_sources": true,
+      "missing_successful_paths": [
+        "research/continuity-reference-app/src/test_support/library.rs"
+      ],
+      "unexpected_successful_paths": [],
+      "metric_extraction_errors": 0,
+      "metric_extraction_warnings": 1,
+      "helper_sha256": "ea422ed14f29551f936cc58450d040a1b22cb017094627f125e9df9956293d32",
+      "extract_stdout_sha256": "98a21a9570f0682bb46c14c2b8e5e0e8b61e008ab82315d5cd9b58e2bb01ff57",
+      "extract_stderr_sha256": "7ffd98fbfd6098afc938227564aabf723ab5d3f76831565536b1b9290e23eaef",
+      "extraction_inputs_sha256": "6e7c83d9fd65b7169325434c71cbad41d1c2b3d29155ed57a657344bb7bc9290",
+      "extracted_paths_sha256": "041322845be5f0f578c65c7e560f49585cda52ab5d5d073ddd6d19915458e1d9",
+      "metrics_sha256": "c4f71466e4bfbfdb1b1e95f965baa44c106ec7c291d16109b6b8607f34cf085b",
+      "macro_failure_lines_utf8": [
+        "[2026-12-09 11:20:07] [build-stdout] [2026-12-09 11:20:07] [build-stdout] \u001b[33m WARN\u001b[0m /home/runner/work/q-periapt/q-periapt/research/continuity-reference-app/src/test_support/library.rs:64:9: macro expansion failed for '$crate::format_args'"
+      ],
+      "job_id": 148251129394,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/48288983395/job/148251129394",
+      "job_log_sha256": "a7391b4d05260ba9ee046e2229855a85857249f80e4636a1db0e33c1ad9748de",
+      "job_failure_lines_utf8": [
+        "2026-12-09T11:31:07.0314209Z error: Rust analysis profile: CodeQL successfully extracted path set differs from tracked Rust sources; missing=['research/continuity-reference-app/src/test_support/library.rs'], unexpected=[]"
+      ]
+    },
+    "wasm": {
+      "source_commit": "337ac737f610f501b27af1d38eb9c5ff436a8313",
+      "artifact_id": 16277976760,
+      "artifact_name": "codeql-rust-profile-wasm-1",
+      "artifact_bytes": 316015,
+      "artifact_sha256": "facf08b3354aae55623e803c02e31234f7289d23bdfa227c4d74c4f36b49f19c",
+      "tracked_source_count": 1266,
+      "successfully_extracted_path_count": 1265,
+      "compiled_source_count": 333,
+      "helper_in_compiled_sources": false,
+      "missing_successful_paths": [
+        "research/continuity-reference-app/src/test_support/library.rs"
+      ],
+      "unexpected_successful_paths": [],
+      "metric_extraction_errors": 0,
+      "metric_extraction_warnings": 1,
+      "helper_sha256": "ea422ed14f29551f936cc58450d040a1b22cb017094627f125e9df9956293d32",
+      "extract_stdout_sha256": "4df08eeae8f8c897740f308b9d1f02994d15ec86f1b66a11b7d38f14199e5bc2",
+      "extract_stderr_sha256": "999708f43cf3eea995d51c8f7923add3f1a731f4c67189ac8b7c3565744addaa",
+      "extraction_inputs_sha256": "ccc9d436c2b2352cfd9e37ae2023d6910ef817e9d4551351f7b0a63f13fd284c",
+      "extracted_paths_sha256": "93a61dfaf91dee578f8498d9a39009831372cf4f6df2d9d08664ada09462b407",
+      "metrics_sha256": "5c3df1f883edeef36d98b84c9dc06b85438e06fb6fa97677fe817765d1a95640",
+      "macro_failure_lines_utf8": [
+        "[2026-12-09 11:20:03] [build-stdout] [2026-12-09 11:20:03] [build-stdout] \u001b[33m WARN\u001b[0m /home/runner/work/q-periapt/q-periapt/research/continuity-reference-app/src/test_support/library.rs:64:9: macro expansion failed for '$crate::format_args'"
+      ],
+      "job_id": 148251129115,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/48288983395/job/148251129115",
+      "job_log_sha256": "6cf7c9eb487084a26f2f23863733afb866e1adfd9e9716e1b5bede8c30c26323",
+      "job_failure_lines_utf8": [
+        "2026-12-09T11:33:05.1666652Z error: Rust analysis profile: CodeQL successfully extracted path set differs from tracked Rust sources; missing=['research/continuity-reference-app/src/test_support/library.rs'], unexpected=[]"
+      ]
+    },
+    "macos": {
+      "source_commit": "337ac737f610f501b27af1d38eb9c5ff436a8313",
+      "artifact_id": 16283283414,
+      "artifact_name": "codeql-rust-profile-macos-1",
+      "artifact_bytes": 473349,
+      "artifact_sha256": "0aebdf782f1b930d552d0fc744a5591a7db3600f285e9583a47c4a7a73f81df4",
+      "tracked_source_count": 1266,
+      "successfully_extracted_path_count": 1265,
+      "compiled_source_count": 1119,
+      "helper_in_compiled_sources": true,
+      "missing_successful_paths": [
+        "research/continuity-reference-app/src/test_support/library.rs"
+      ],
+      "unexpected_successful_paths": [],
+      "metric_extraction_errors": 0,
+      "metric_extraction_warnings": 1,
+      "helper_sha256": "ea422ed14f29551f936cc58450d040a1b22cb017094627f125e9df9956293d32",
+      "extract_stdout_sha256": "0b41a2ac5427a98113689251dd11f289bed91185f5b769a32d88b5e253b6c538",
+      "extract_stderr_sha256": "d070927ba6034a3d99ee8ad87207798d3434fbbc9579d59c20a53db4d1dbb5c2",
+      "extraction_inputs_sha256": "6b5b3d51a6a06bf4e0cf23da747e6e9f8f2fa37082ccc027e2efe8320b461af4",
+      "extracted_paths_sha256": "276ce4d113893a2c82e4bf5cc6879242d090da8d07cc185c8a369717e87710d8",
+      "metrics_sha256": "3209a1a32fd8bc63e5b0fa81e8643c60555c408f22a74aea93ec476a9f14fb7a",
+      "macro_failure_lines_utf8": [
+        "[2026-12-09 12:21:04] [build-stdout] [2026-12-09 12:21:04] [build-stdout] \u001b[33m WARN\u001b[0m /Users/runner/work/q-periapt/q-periapt/research/continuity-reference-app/src/test_support/library.rs:64:9: macro expansion failed for '$crate::format_args'"
+      ],
+      "job_id": 148295333371,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/48288983395/job/148295333371",
+      "job_log_sha256": "99f6dce744122a996b62e2850db137feec3d557ad5a61fdf3b8a859c25a80649",
+      "job_failure_lines_utf8": [
+        "2026-12-09T12:37:00.1326845Z error: Rust analysis profile: CodeQL successfully extracted path set differs from tracked Rust sources; missing=['research/continuity-reference-app/src/test_support/library.rs'], unexpected=[]"
+      ]
+    },
+    "windows": {
+      "source_commit": "337ac737f610f501b27af1d38eb9c5ff436a8313",
+      "artifact_id": 16277704492,
+      "artifact_name": "codeql-rust-profile-windows-1",
+      "artifact_bytes": 937318,
+      "artifact_sha256": "dec89f1ba6b6362fdd35b983eef71490d18c65b6b9f2ca660d45510a721413c9",
+      "tracked_source_count": 1266,
+      "successfully_extracted_path_count": 1266,
+      "compiled_source_count": 386,
+      "helper_in_compiled_sources": false,
+      "missing_successful_paths": [],
+      "unexpected_successful_paths": [],
+      "metric_extraction_errors": 0,
+      "metric_extraction_warnings": 0,
+      "helper_sha256": "ea422ed14f29551f936cc58450d040a1b22cb017094627f125e9df9956293d32",
+      "extract_stdout_sha256": "8f456db531380f40686ca96b8e365ed20e6e58a173c2f59b2fe0d6ad5b950fc0",
+      "extract_stderr_sha256": "f2fde3808bb1bb2580f1edd2e3ff42c0883c1c89af383481ea8354ce4b5649c2",
+      "extraction_inputs_sha256": "e2df7c1bb97d9670e4032a4dac18430a6f22c1b58759cc2efc446d1984da2694",
+      "extracted_paths_sha256": "a9a8781c5ac83793e6218b2ef08625584f7271913617c49b41805d34161c6039",
+      "metrics_sha256": "3ebe72b67a07746963a85c5575eba52fa49d8ddde9e68fe4c8d93016db952ec9",
+      "macro_failure_lines_utf8": []
+    }
+  },
+  "local_reproduction": {
+    "platform": "Linux x86_64",
+    "codeql_version": {
+      "productName": "CodeQL",
+      "vendor": "GitHub",
+      "version": "2.27.4",
+      "sha": "7eb0047c90fffaeb822564a0ac56d585dc871f30",
+      "branches": [
+        "codeql-cli-2.27.4"
+      ],
+      "copyright": "Copyright (C) 2019-2026 GitHub, Inc.",
+      "unpackedLocation": "/workspace/scratch/bf9b7973c493/codeql-fix-228/codeql-runtime/codeql",
+      "configFileLocation": "/home/agent/.config/codeql/config",
+      "configFileFound": false,
+      "overlayVersion": 4,
+      "features": {
+        "analysisSummaryV2Default": true,
+        "buildModeOption": true,
+        "bundleSupportsIncludeDiagnostics": true,
+        "bundleSupportsIncludeLogs": true,
+        "bundleSupportsOverlay": true,
+        "databaseInterpretResultsSupportsSarifRunProperty": true,
+        "featuresInVersionResult": true,
+        "indirectTracingSupportsStaticBinaries": false,
+        "informsAboutUnsupportedPathFilters": true,
+        "supportsPython312": true,
+        "mrvaPackCreate": true,
+        "threatModelOption": true,
+        "traceCommandUseBuildMode": true,
+        "v2ramSizing": true,
+        "mrvaPackCreateMultipleQueries": true,
+        "setsCodeqlRunnerEnvVar": true,
+        "sarifMergeRunsFromEqualCategory": true,
+        "forceOverwrite": true,
+        "generateSummarySymbolMap": true,
+        "pythonDefaultIsToNotExtractStdlib": true,
+        "queryServerRunQueries": true,
+        "queryServerTrimCacheWithMode": true,
+        "builtinExtractorsSpecifyDefaultQueries": true,
+        "bqrsDiffResultSets": true,
+        "bundleSupportsIncludeOption": true,
+        "suppressesMissingFileBaselineWarning": true,
+        "jsonDataExtensions": true
+      }
+    },
+    "bundle_url": "https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.4/codeql-bundle-rust-linux64.tar.zst",
+    "bundle_bytes": 98269325,
+    "bundle_sha256": "1c2f867094b80e43c9a0e511090e57e0ea3bf107600b4b3763c52b9020b4ec4b",
+    "rustc_version": "rustc 1.99.0 (b940084d7 2026-09-28)",
+    "rust_component": "rust-src",
+    "cpu_affinity": [
+      0,
+      1
+    ],
+    "threads": 2,
+    "ram_mb": 4096,
+    "environment": {
+      "CARGO_HOME": "/workspace/scratch/bf9b7973c493/toolchain/cargo",
+      "RUSTUP_HOME": "/workspace/scratch/bf9b7973c493/toolchain/rustup",
+      "RUSTUP_TOOLCHAIN": "1.99.0",
+      "RUSTUP_AUTO_INSTALL": "0",
+      "CARGO_NET_OFFLINE": "true",
+      "RUSTFLAGS": "-D warnings",
+      "CODEQL_EXTRACTOR_RUST_OPTION_SYSROOT": "/workspace/scratch/bf9b7973c493/toolchain/rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu",
+      "CODEQL_EXTRACTOR_RUST_OPTION_SYSROOT_SRC": "/workspace/scratch/bf9b7973c493/toolchain/rustup/toolchains/1.99.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library",
+      "CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET": "x86_64-unknown-linux-gnu"
+    },
+    "working_directory": "/workspace/scratch/bf9b7973c493/codeql-fix-228",
+    "quality_query_sha256": "c3e7bc8285c0ce03b1100626d1fd31f6e3721819f564d9d9e0e7d5d10f7c026f",
+    "quality_query_utf8": "/**\n * @name Successfully extracted Rust source paths\n * @description Emits every source-relative Rust file that has no extraction diagnostic.\n * @kind table\n * @id qperiapt/rust-quality/extracted-paths\n */\n\nimport codeql.files.FileSystem\n\nfrom SuccessfullyExtractedFile file\nwhere exists(file.getRelativePath())\nselect file.getRelativePath()\n",
+    "quality_pack_sha256": "5064a8263248362714d15f5974cc3740f7407e1a46cf8144374e70c93171364a",
+    "quality_pack_utf8": "name: qperiapt/codeql-rust-quality\nversion: 0.0.1\nlibrary: false\ndependencies:\n  codeql/rust-all: \"0.2.25\"\n",
+    "quality_lock_sha256": "6b70ba9fc6d4ebc72906a7feaa0e98890d03b72d5d46354ed9a7c4ffbaac2303",
+    "quality_lock_utf8": "---\nlockVersion: 1.0.0\ndependencies:\n  codeql/concepts:\n    version: 0.0.35\n  codeql/controlflow:\n    version: 2.0.45\n  codeql/dataflow:\n    version: 2.1.17\n  codeql/mad:\n    version: 1.0.61\n  codeql/namebinding:\n    version: 0.0.10\n  codeql/regex:\n    version: 1.0.61\n  codeql/rust-all:\n    version: 0.2.25\n  codeql/ssa:\n    version: 2.0.37\n  codeql/threat-models:\n    version: 1.1.1\n  codeql/tutorial:\n    version: 1.0.61\n  codeql/typeinference:\n    version: 0.0.42\n  codeql/typetracking:\n    version: 2.0.45\n  codeql/util:\n    version: 2.0.48\ncompiled: false\n",
+    "inputs": {
+      "before": {
+        "Cargo.toml": {
+          "bytes": 99,
+          "sha256": "be4c6c2ffe025199461ce68d45fbf3e5becdd597054d64902cca16408419180d",
+          "utf8": "[package]\nname = \"qperiapt-codeql-cfg-macro-repro\"\nversion = \"0.0.0\"\nedition = \"2021\"\n\n[workspace]\n"
+        },
+        "Cargo.lock": {
+          "bytes": 175,
+          "sha256": "a6b03a3459966eadd13c1c792c76e0b31865bf117cd8cb2793af1ea731e090dd",
+          "utf8": "# This file is automatically @generated by Cargo.\n# It is not intended for manual editing.\nversion = 4\n\n[[package]]\nname = \"qperiapt-codeql-cfg-macro-repro\"\nversion = \"0.0.0\"\n"
+        },
+        "src/lib.rs": {
+          "bytes": 96,
+          "sha256": "2e7579c97cacc8b78316cd58f8a1d868cd40502cb9c555b022bef16ef7bc7bd3",
+          "utf8": "#![allow(dead_code)]\n#[cfg(test)]\n#[path = \"test_support/library.rs\"]\nmod library_test_support;\n"
+        },
+        "src/test_support/library.rs": {
+          "bytes": 2133,
+          "sha256": "ea422ed14f29551f936cc58450d040a1b22cb017094627f125e9df9956293d32",
+          "utf8": "// SPDX-License-Identifier: Apache-2.0 OR MIT\n//! Cross-platform assertions used by the library's process and permission tests.\nuse std::{fs::File, io, path::Path, process::Child};\n\npub(crate) fn create_file(path: &Path) -> io::Result<File> {\n    #[cfg(unix)]\n    {\n        use std::{fs::OpenOptions, os::unix::fs::OpenOptionsExt};\n        OpenOptions::new()\n            .write(true)\n            .create_new(true)\n            .mode(0o600)\n            .open(path)\n    }\n    #[cfg(windows)]\n    {\n        q_periapt_host_store::filesystem::open_private_file(path, true).map_err(io::Error::other)\n    }\n}\n\npub(crate) fn grant_public_read(path: &Path) -> io::Result<()> {\n    #[cfg(unix)]\n    {\n        use std::{fs, os::unix::fs::PermissionsExt};\n        fs::set_permissions(path, fs::Permissions::from_mode(0o755))\n    }\n    #[cfg(windows)]\n    {\n        let system =\n            std::env::var_os(\"SystemRoot\").ok_or_else(|| io::Error::other(\"missing SystemRoot\"))?;\n        let output = std::process::Command::new(Path::new(&system).join(r\"System32\\icacls.exe\"))\n            .arg(path)\n            .args([\"/grant\", \"*S-1-1-0:(RX)\"])\n            .output()?;\n        if !output.status.success() {\n            return Err(io::Error::other(format!(\n                \"grant Everyone read on empty test directory ({}): {}\",\n                output.status,\n                String::from_utf8_lossy(&output.stderr)\n            )));\n        }\n        Ok(())\n    }\n}\n\npub(crate) fn kill_at_boundary(child: &mut Child) -> io::Result<()> {\n    if let Some(status) = child.try_wait()? {\n        return Err(io::Error::other(format!(\n            \"child exited before forced termination: {status}\"\n        )));\n    }\n    child.kill()?;\n    let status = child.wait()?;\n    #[cfg(unix)]\n    {\n        use std::os::unix::process::ExitStatusExt;\n        assert_eq!(status.signal(), Some(9), \"actual SIGKILL required\");\n    }\n    // std::process::Child::kill calls TerminateProcess with exit code 1 on Windows.\n    #[cfg(windows)]\n    assert_eq!(\n        status.code(),\n        Some(1),\n        \"actual forced process termination required\"\n    );\n    Ok(())\n}\n"
+        }
+      },
+      "after": {
+        "Cargo.toml": {
+          "bytes": 99,
+          "sha256": "be4c6c2ffe025199461ce68d45fbf3e5becdd597054d64902cca16408419180d",
+          "utf8": "[package]\nname = \"qperiapt-codeql-cfg-macro-repro\"\nversion = \"0.0.0\"\nedition = \"2021\"\n\n[workspace]\n"
+        },
+        "Cargo.lock": {
+          "bytes": 175,
+          "sha256": "a6b03a3459966eadd13c1c792c76e0b31865bf117cd8cb2793af1ea731e090dd",
+          "utf8": "# This file is automatically @generated by Cargo.\n# It is not intended for manual editing.\nversion = 4\n\n[[package]]\nname = \"qperiapt-codeql-cfg-macro-repro\"\nversion = \"0.0.0\"\n"
+        },
+        "src/lib.rs": {
+          "bytes": 96,
+          "sha256": "2e7579c97cacc8b78316cd58f8a1d868cd40502cb9c555b022bef16ef7bc7bd3",
+          "utf8": "#![allow(dead_code)]\n#[cfg(test)]\n#[path = \"test_support/library.rs\"]\nmod library_test_support;\n"
+        },
+        "src/test_support/library.rs": {
+          "bytes": 2165,
+          "sha256": "758e20fe558e2c407a1627e0dcd035ab3c84ed8bf4800a79508392790b3360c4",
+          "utf8": "// SPDX-License-Identifier: Apache-2.0 OR MIT\n//! Cross-platform assertions used by the library's process and permission tests.\nuse std::{fs::File, io, path::Path, process::Child};\n\npub(crate) fn create_file(path: &Path) -> io::Result<File> {\n    #[cfg(unix)]\n    {\n        use std::{fs::OpenOptions, os::unix::fs::OpenOptionsExt};\n        OpenOptions::new()\n            .write(true)\n            .create_new(true)\n            .mode(0o600)\n            .open(path)\n    }\n    #[cfg(windows)]\n    {\n        q_periapt_host_store::filesystem::open_private_file(path, true).map_err(io::Error::other)\n    }\n}\n\npub(crate) fn grant_public_read(path: &Path) -> io::Result<()> {\n    #[cfg(unix)]\n    {\n        use std::{fs, os::unix::fs::PermissionsExt};\n        fs::set_permissions(path, fs::Permissions::from_mode(0o755))\n    }\n    #[cfg(windows)]\n    {\n        let system =\n            std::env::var_os(\"SystemRoot\").ok_or_else(|| io::Error::other(\"missing SystemRoot\"))?;\n        let output = std::process::Command::new(Path::new(&system).join(r\"System32\\icacls.exe\"))\n            .arg(path)\n            .args([\"/grant\", \"*S-1-1-0:(RX)\"])\n            .output()?;\n        if !output.status.success() {\n            return Err(io::Error::other(format!(\n                \"grant Everyone read on empty test directory ({}): {}\",\n                output.status,\n                String::from_utf8_lossy(&output.stderr)\n            )));\n        }\n        Ok(())\n    }\n}\n\npub(crate) fn kill_at_boundary(child: &mut Child) -> io::Result<()> {\n    if let Some(status) = child.try_wait()? {\n        return Err(io::Error::other(format!(\n            \"child exited before forced termination: {status}\"\n        )));\n    }\n    child.kill()?;\n    let status = child.wait()?;\n    #[cfg(unix)]\n    {\n        use std::os::unix::process::ExitStatusExt;\n        assert_eq!(status.signal(), Some(9), \"actual SIGKILL required\");\n    }\n    // std::process::Child::kill calls TerminateProcess with exit code 1 on Windows.\n    #[cfg(windows)]\n    {\n        assert_eq!(\n            status.code(),\n            Some(1),\n            \"actual forced process termination required\"\n        );\n    }\n    Ok(())\n}\n"
+        }
+      }
+    },
+    "results": {
+      "before": {
+        "cargo_check": {
+          "argv": [
+            "/workspace/scratch/bf9b7973c493/toolchain/cargo/bin/cargo",
+            "+1.99.0",
+            "check",
+            "--manifest-path",
+            "/workspace/scratch/bf9b7973c493/codeql-fix-228/repro-before/Cargo.toml",
+            "--tests",
+            "--locked",
+            "--offline"
+          ],
+          "returncode": 0,
+          "stdout_utf8": "",
+          "stderr_utf8": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.00s\n"
+        },
+        "source_root": "/workspace/scratch/bf9b7973c493/codeql-fix-228/repro-before",
+        "cargo_target_dir": "/workspace/scratch/bf9b7973c493/codeql-fix-228/cargo-before",
+        "create_argv": [
+          "taskset",
+          "-c",
+          "0,1",
+          "/workspace/scratch/bf9b7973c493/codeql-fix-228/codeql-runtime/codeql/codeql",
+          "database",
+          "create",
+          "/workspace/scratch/bf9b7973c493/codeql-fix-228/db-before",
+          "--language=rust",
+          "--build-mode=none",
+          "--source-root=/workspace/scratch/bf9b7973c493/codeql-fix-228/repro-before",
+          "--threads=2",
+          "--ram=4096",
+          "--common-caches=/workspace/scratch/bf9b7973c493/codeql-fix-228/cache"
+        ],
+        "query_argv": [
+          "taskset",
+          "-c",
+          "0,1",
+          "/workspace/scratch/bf9b7973c493/codeql-fix-228/codeql-runtime/codeql/codeql",
+          "query",
+          "run",
+          "--database=db-before",
+          "--threads=2",
+          "--ram=4096",
+          "--output=before-paths.bqrs",
+          "quality/ExtractedPaths.ql"
+        ],
+        "decode_argv": [
+          "/workspace/scratch/bf9b7973c493/codeql-fix-228/codeql-runtime/codeql/codeql",
+          "bqrs",
+          "decode",
+          "--format=json",
+          "--output=before-paths.json",
+          "before-paths.bqrs"
+        ],
+        "create_returncode": 0,
+        "query_returncode": 0,
+        "decode_returncode": 0,
+        "successfully_extracted_paths": [
+          "src/lib.rs"
+        ],
+        "successfully_extracted_path_count": 1,
+        "tracked_fixture_rust_source_count": 2,
+        "macro_failure_lines_utf8": [
+          "[2026-12-10 01:32:07] [build-stdout] [2026-12-10 01:32:07] [build-stdout]  WARN /workspace/scratch/bf9b7973c493/codeql-fix-228/repro-before/src/test_support/library.rs:64:9: macro expansion failed for '$crate::format_args'"
+        ],
+        "extract_warning_lines_utf8": [
+          "[2026-12-10 01:32:07] [build-stdout] [2026-12-10 01:32:07] [build-stdout]  WARN /workspace/scratch/bf9b7973c493/codeql-fix-228/repro-before/src/test_support/library.rs:64:9: macro expansion failed for '$crate::format_args'"
+        ]
+      },
+      "after": {
+        "cargo_check": {
+          "argv": [
+            "/workspace/scratch/bf9b7973c493/toolchain/cargo/bin/cargo",
+            "+1.99.0",
+            "check",
+            "--manifest-path",
+            "/workspace/scratch/bf9b7973c493/codeql-fix-228/repro-after/Cargo.toml",
+            "--tests",
+            "--locked",
+            "--offline"
+          ],
+          "returncode": 0,
+          "stdout_utf8": "",
+          "stderr_utf8": "    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.00s\n"
+        },
+        "source_root": "/workspace/scratch/bf9b7973c493/codeql-fix-228/repro-after",
+        "cargo_target_dir": "/workspace/scratch/bf9b7973c493/codeql-fix-228/cargo-after",
+        "create_argv": [
+          "taskset",
+          "-c",
+          "0,1",
+          "/workspace/scratch/bf9b7973c493/codeql-fix-228/codeql-runtime/codeql/codeql",
+          "database",
+          "create",
+          "/workspace/scratch/bf9b7973c493/codeql-fix-228/db-after",
+          "--language=rust",
+          "--build-mode=none",
+          "--source-root=/workspace/scratch/bf9b7973c493/codeql-fix-228/repro-after",
+          "--threads=2",
+          "--ram=4096",
+          "--common-caches=/workspace/scratch/bf9b7973c493/codeql-fix-228/cache"
+        ],
+        "query_argv": [
+          "taskset",
+          "-c",
+          "0,1",
+          "/workspace/scratch/bf9b7973c493/codeql-fix-228/codeql-runtime/codeql/codeql",
+          "query",
+          "run",
+          "--database=db-after",
+          "--threads=2",
+          "--ram=4096",
+          "--output=after-paths.bqrs",
+          "quality/ExtractedPaths.ql"
+        ],
+        "decode_argv": [
+          "/workspace/scratch/bf9b7973c493/codeql-fix-228/codeql-runtime/codeql/codeql",
+          "bqrs",
+          "decode",
+          "--format=json",
+          "--output=after-paths.json",
+          "after-paths.bqrs"
+        ],
+        "create_returncode": 0,
+        "query_returncode": 0,
+        "decode_returncode": 0,
+        "successfully_extracted_paths": [
+          "src/lib.rs",
+          "src/test_support/library.rs"
+        ],
+        "successfully_extracted_path_count": 2,
+        "tracked_fixture_rust_source_count": 2,
+        "macro_failure_lines_utf8": [],
+        "extract_warning_lines_utf8": []
+      }
+    }
+  },
+  "diagnostic_regression": {
+    "python_version": "3.14.7",
+    "new_test_methods": [
+      "test_colored_child_diagnostics_fail_without_rewriting_retained_streams",
+      "test_colored_information_keeps_raw_stdout_and_stderr"
+    ],
+    "negative_cases": [
+      "observed nested colored build-stdout WARN",
+      "colored build-stderr ERROR",
+      "plain build-stdout WARN",
+      "colored stderr warning",
+      "colored stderr error",
+      "colored stderr fatal"
+    ],
+    "positive_case": "colored INFO stdout/stderr retain byte identity",
+    "predecessor_new_tests_returncode": 1,
+    "predecessor_new_tests_method_count": 2,
+    "predecessor_failed_subcases": 5,
+    "patched_profile_module_returncode": 0,
+    "patched_profile_module_test_count": 41,
+    "patched_command": [
+      "sh",
+      "artifact/python-run.sh",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "artifact",
+      "-p",
+      "test_codeql_rust_profile.py",
+      "-v"
+    ],
+    "raw_evidence_bytes_preserved": true,
+    "predecessor_command": [
+      "python3",
+      "-m",
+      "unittest",
+      "test_codeql_rust_profile.RustProfileTests.test_colored_child_diagnostics_fail_without_rewriting_retained_streams",
+      "test_codeql_rust_profile.RustProfileTests.test_colored_information_keeps_raw_stdout_and_stderr"
+    ],
+    "predecessor_import_path_order": [
+      "/workspace/scratch/bf9b7973c493/codeql-fix-228/predecessor",
+      "/workspace/scratch/bf9b7973c493/q-periapt/artifact"
+    ],
+    "predecessor_cache_note": "The original direct Python invocation omitted -B and created bytecode caches in the repository. Its process ended; remove those generated caches before independent cache-cleanliness tests. Use -B for reproduction."
+  },
+  "modified_files_sha256": {
+    "artifact/codeql_rust_profile.py": "c9e40906d87e21f5d8e52f8cb87aece51c8e9c02274a1fe5be0459ea372d7ede",
+    "artifact/test_codeql_rust_profile.py": "bf72bad8971c3317a31f1383bf61d3f7f04803a7ccf56c14dccfd00c808123f1",
+    "research/continuity-reference-app/src/test_support/library.rs": "758e20fe558e2c407a1627e0dcd035ab3c84ed8bf4800a79508392790b3360c4"
+  },
+  "unchanged_quality_and_publication_files_sha256": {
+    "artifact/codeql_rust_quality.py": "8fba491a941edaf47445711eb42de6889855444de84424dd875ada9f112cd8bd",
+    "artifact/codeql_target_coverage.py": "d01144e3a94d5aedca4b24be1890be03c4b8b248b1ebfd920e8c47f54a6c4424",
+    "artifact/codeql_rust_publication.py": "ad8e416eac2fead13049585d191c0f9365332e6e666c0627d086046a94039203",
+    ".github/workflows/codeql.yml": "5a8a25b0500e63522eaa8ca83d95a36d99818ab5b9394e35b331e3f9e89440c8"
+  },
+  "scope": "Local minimal extraction and diagnostic regressions. A new hosted four-target run is separate validation; this receipt does not report it as passed.",
+  "retained_files_sha256": {
+    "README.md": "31b16f033afa8c72a51236e0c3d0603ee1eb625836cbae3c7533d393452d159d",
+    "after-extract.stderr": "57b75b43974bc6fa2e6b8fce42865ca442223ecddada7c4b1e6601126e9fb8c3",
+    "after-extract.stdout": "3e2b4c188d87381f541688f33100a72e9a36d9d97dc5d058bebe66d35051577d",
+    "after-paths.json": "0e4f7679fcd275caafe287e87ee4a39b0374f3f440f2001fcc6df70a5d2df149",
+    "before-extract.stderr": "31b1734c12efd49d6ad4539f44ca3ca924ac389de0fac9ffc42bd54c44fbe5be",
+    "before-extract.stdout": "4af3237a1032a962ca3d95ed1fb0c65d01fedfcb323efa6fe69af46a2b885026",
+    "before-paths.json": "385a6cb2837dea4f845c9e3c941740580b76a042a13fb6c2ddedb5de98267c21",
+    "predecessor-diagnostic-tests.log": "958e912cd96b6835b4a0638208d72649bb701e1fdcb3124d620dfc221b9cf8ee",
+    "profile-tests.log": "50e3f507c6ef6575a08db57c6211cf124aee8719284729b6b672cca0778aef60"
+  }
+}

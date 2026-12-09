@@ -29,6 +29,47 @@ def sarif(profile="native"):
 
 
 class RustProfileTests(unittest.TestCase):
+
+    def test_colored_child_diagnostics_fail_without_rewriting_retained_streams(self) -> None:
+        observed_warning = (
+            b"[2026-12-09 11:20:07] [build-stdout] "
+            b"[2026-12-09 11:20:07] [build-stdout] "
+            b"\x1b[33m WARN\x1b[0m src/test_support/library.rs:64:9: "
+            b"macro expansion failed for '$crate::format_args'\n"
+        )
+        cases = [
+            (observed_warning, b"", "extractor diagnostics"),
+            (b"", b"[build-stderr] \x1b[1;31mERROR\x1b[0m extraction failed\n",
+             "extractor diagnostics"),
+            (b"[build-stdout] WARN uncolored warning\n", b"", "extractor diagnostics"),
+            *[(b"", b"\x1b[31m" + severity + b"\x1b[0m: child diagnostic\n",
+               "command emitted diagnostics") for severity in (b"warning", b"error", b"fatal")],
+        ]
+        for stdout, stderr, message in cases:
+            with self.subTest(stdout=stdout, stderr=stderr), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                run = ProfileRun(root, root / "run", Path(sys.executable), dict(os.environ))
+                script = ("import sys; sys.stdout.buffer.write(" + repr(stdout)
+                          + "); sys.stderr.buffer.write(" + repr(stderr) + ")")
+                with self.assertRaisesRegex(ValueError, message):
+                    run.command("extract", [sys.executable, "-c", script])
+                self.assertEqual((run.evidence / "extract.stdout").read_bytes(), stdout)
+                self.assertEqual((run.evidence / "extract.stderr").read_bytes(), stderr)
+                self.assertEqual(json.loads((run.evidence / "extract.json").read_text())["returncode"], 0)
+                self.assertFalse((run.evidence / "PROFILE.json").exists())
+
+    def test_colored_information_keeps_raw_stdout_and_stderr(self) -> None:
+        stdout = b"[build-stdout] \x1b[32m INFO\x1b[0m diagnostics gate enabled\n"
+        stderr = b"\x1b[32mINFO\x1b[0m completed\n"
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            run = ProfileRun(root, root / "run", Path(sys.executable), dict(os.environ))
+            script = ("import sys; sys.stdout.buffer.write(" + repr(stdout)
+                      + "); sys.stderr.buffer.write(" + repr(stderr) + ")")
+            self.assertEqual(run.command("extract", [sys.executable, "-c", script]), stdout)
+            self.assertEqual((run.evidence / "extract.stdout").read_bytes(), stdout)
+            self.assertEqual((run.evidence / "extract.stderr").read_bytes(), stderr)
+
     def test_native_category_preserves_main_identity_without_accepting_other_targets(self) -> None:
         expected = {"native": "/language:rust", "wasm": "/language:rust/target:wasm",
                     "macos": "/language:rust/target:macos", "windows": "/language:rust/target:windows"}
