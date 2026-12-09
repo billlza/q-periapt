@@ -31,7 +31,7 @@ q-periapt-continuity-identity-candidate = { package = "q-periapt-continuity", ve
 q-periapt-sdk = { version = "=0.2.1", path = "../../crates/q-periapt-sdk" }
 q-periapt-policy = { version = "=0.2.1", path = "../../crates/q-periapt-policy" }
 redb = "=4.6.0"
-serde = { version = "=1.0.229", features = ["derive"] }
+serde = { version = "=1.0.230", features = ["derive"] }
 serde_json = "=1.0.157"
 tokio = { version = "=1.54.1", features = ["macros", "net", "io-util", "rt-multi-thread", "signal", "sync", "time"] }
 uuid = { version = "1", features = ["v4", "serde"] }
