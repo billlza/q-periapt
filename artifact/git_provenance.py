@@ -12,7 +12,7 @@ import subprocess
 from dataclasses import dataclass
 from typing import Sequence
 
-from evidence_io import EvidenceIOError, read_regular_snapshot
+from evidence_io import EvidenceIOError, consume_regular_snapshot
 
 
 GIT = "/usr/bin/git"
@@ -530,12 +530,22 @@ def _special_index_flags(root: pathlib.Path) -> list[str]:
     return flagged
 
 
-def _blob_id(data: bytes, algorithm: str) -> str:
+def _tracked_blob_id(path: pathlib.Path, relative: str, algorithm: str) -> str:
+    """Hash a bounded file as a Git blob using the size of the opened file."""
     if algorithm not in {"sha1", "sha256"}:
         raise GitProvenanceError(f"unsupported Git object format: {algorithm}")
     digest = hashlib.new(algorithm)
-    digest.update(f"blob {len(data)}\0".encode("ascii"))
-    digest.update(data)
+
+    def begin(metadata: os.stat_result) -> None:
+        digest.update(f"blob {metadata.st_size}\0".encode("ascii"))
+
+    consume_regular_snapshot(
+        path,
+        maximum=MAX_TRACKED_FILE_BYTES,
+        label=f"tracked file {relative}",
+        validate_metadata=begin,
+        consume=digest.update,
+    )
     return digest.hexdigest()
 
 
@@ -578,15 +588,10 @@ def inspect_worktree(root: pathlib.Path) -> WorktreeInspection:
             continue
         path = resolved.joinpath(*pure.parts)
         try:
-            snapshot = read_regular_snapshot(
-                path,
-                maximum=MAX_TRACKED_FILE_BYTES,
-                label=f"tracked file {relative}",
-            )
+            actual_id = _tracked_blob_id(path, relative, object_format)
         except EvidenceIOError as exc:
             reasons.append(str(exc))
             continue
-        actual_id = _blob_id(snapshot.data, object_format)
         if actual_id != expected_id:
             reasons.append(f"tracked bytes differ from HEAD: {relative}")
         executable = bool(path.stat().st_mode & (stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH))
