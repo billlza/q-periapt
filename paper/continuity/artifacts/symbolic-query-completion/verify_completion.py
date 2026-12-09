@@ -7,12 +7,23 @@ receipt/file identities; actual no-search Tamarin replay is available through
 run_tamarin.py and is not silently claimed by this offline checker.
 """
 from pathlib import Path
+from io import BytesIO
+from zipfile import ZipFile
 import hashlib
 import json
 import re
 import subprocess
 
 BASE = Path(__file__).resolve().parent
+SOURCE_IDENTITY_SHA256 = 'a05d978b3ae46bffe2aebfe132d079fae6506d19d0b8d5e9b7c9f8a30fa585f8'
+SUPPORT_CAPTURE = Path('research/sdk-alpha1/evidence/20261105-delayed-receipt-ground-trace/CAPTURE.zip')
+SUPPORT_CAPTURE_BYTES = 329625
+SUPPORT_CAPTURE_SHA256 = '44710faf7125d5b1a8bf2c9ce4d9672c25c9e0fa1815ec822dc0d58a406b813e'
+ARCHIVED_SUPPORT = {
+    'continuity_multi_epoch_search.py': 'artifact/continuity_multi_epoch_search.py',
+    'evidence_io.py': 'artifact/evidence_io.py',
+    'independent_delayed_check.py': 'target/continuity-delayed-receipt/independent_check.py',
+}
 
 
 def invoke(*args):
@@ -29,19 +40,35 @@ def sha(path):
 
 
 def frozen_identity():
-    """Validate fixed inputs before executing them; never rebaseline evidence."""
-    identity_path = BASE / 'source_identity.json'
-    identity = json.loads(identity_path.read_text())
+    """Check the original eight inputs, including the three retired source files."""
+    identity_bytes = (BASE / 'source_identity.json').read_bytes()
+    manifest_sha256 = hashlib.sha256(identity_bytes).hexdigest()
+    if manifest_sha256 != SOURCE_IDENTITY_SHA256:
+        raise ValueError('Frozen source_identity.json digest differs')
+    identity = json.loads(identity_bytes)
     expected = identity['frozen_support']
-    actual = {path.name: sha(path) for path in (BASE / 'frozen').iterdir() if path.is_file()}
-    if set(actual) != set(expected):
+    loose = {path.name: path for path in (BASE / 'frozen').iterdir() if path.is_file()}
+    if set(loose) != expected.keys() - ARCHIVED_SUPPORT.keys():
         raise ValueError('Frozen support-file inventory differs from source_identity.json')
+    actual = {name: sha(path) for name, path in loose.items()}
+
+    with (BASE.parents[3] / SUPPORT_CAPTURE).open('rb') as stream:
+        capture = stream.read(SUPPORT_CAPTURE_BYTES + 1)
+    if len(capture) != SUPPORT_CAPTURE_BYTES or hashlib.sha256(capture).hexdigest() != SUPPORT_CAPTURE_SHA256:
+        raise ValueError('Historical support CAPTURE.zip size or digest differs')
+    with ZipFile(BytesIO(capture)) as archive:
+        members = archive.namelist()
+        for name, member in ARCHIVED_SUPPORT.items():
+            if members.count(member) != 1:
+                raise ValueError('Historical support archive member missing or duplicated: ' + member)
+            actual[name] = hashlib.sha256(archive.read(member)).hexdigest()
+
     for name, digest in expected.items():
         if actual[name] != digest:
             raise ValueError('Frozen support-file digest differs: ' + name)
     if actual['reference.spthy'] != identity['member_sha256']:
         raise ValueError('Frozen reference differs from the recorded archive member')
-    return {'manifest_sha256': sha(identity_path), 'frozen_files': len(actual),
+    return {'manifest_sha256': manifest_sha256, 'frozen_files': len(actual),
             'reference_sha256': actual['reference.spthy']}
 
 

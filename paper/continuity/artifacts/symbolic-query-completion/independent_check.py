@@ -2,9 +2,10 @@
 """Independent operational replay and exact quantified-formula checker.
 
 Operational replay is derived from the independently written November checker,
-retained verbatim in frozen/independent_delayed_check.py. It imports neither
-our trace constructor nor its parser/normalizer/formula checker. The formula
-checker below is new and reads the exact proposition from reference.spthy.
+retained verbatim as target/continuity-delayed-receipt/independent_check.py
+in the archive identified by support_origin in source_identity.json. It imports
+neither our trace constructor nor its parser/normalizer/formula checker. The
+formula checker below is new and reads the exact proposition from reference.spthy.
 """
 import sys,re,json,hashlib
 import os

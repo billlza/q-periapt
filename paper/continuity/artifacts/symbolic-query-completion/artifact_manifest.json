@@ -2,8 +2,8 @@
   "schema": "qperiapt-symbolic-query-completion-artifacts/1",
   "files": {
     "README.md": {
-      "bytes": 16621,
-      "sha256": "cf272c00622cf2ce550e9fdb47e612d0466fea46a1c5f28b460d405e1a8f1330"
+      "bytes": 17550,
+      "sha256": "95f00f325ab4860860dd6debdf0807e5278df97fbcdd3f83bc4e456efdd31426"
     },
     "check_controls.py": {
       "bytes": 4983,
@@ -89,25 +89,13 @@
       "bytes": 2036,
       "sha256": "6383f62a902036fceca2de42dc547b62d6cbbd875e497f5666a61c87a517a4cd"
     },
-    "frozen/continuity_multi_epoch_search.py": {
-      "bytes": 16480,
-      "sha256": "730a4afe08624168347f5aafe03bb00a7ab82b1fe2a3f3b2f27a18c05127bbf5"
-    },
     "frozen/delayed_trace.py": {
       "bytes": 8866,
       "sha256": "b917bc6048ea03a9cf4cd90b447d1e88729a2368ae9762451c17de111a2dfb6f"
     },
-    "frozen/evidence_io.py": {
-      "bytes": 44308,
-      "sha256": "d4cace290be0ce98cd32f929eef35d77fef5b6d85646e76a3bc26bd6c68a0f5d"
-    },
     "frozen/ground_trace.py": {
       "bytes": 32973,
       "sha256": "60f0bfeaaadc5c6582d56a5ad0e6df60349827d8e76e081fa32e3763807543ef"
-    },
-    "frozen/independent_delayed_check.py": {
-      "bytes": 11732,
-      "sha256": "8c0a948830cb2d622f401ed5b2df63798337a6e2491852a0bcf1ea0263389be2"
     },
     "frozen/reference.spthy": {
       "bytes": 1069617,
@@ -130,8 +118,8 @@
       "sha256": "9de3830251d32619e10d8309682e55804d881b7cedbb2b7db2265c584b1daf89"
     },
     "independent_check.py": {
-      "bytes": 16629,
-      "sha256": "44c51025afd5ef1c481ee462618dd9c9ce2ff928711e6155e0e0dd2031067799"
+      "bytes": 16716,
+      "sha256": "830c15afd27b7aefef80e469bba8ccfd82364a7861411dd905556a167122e626"
     },
     "independent_results.json": {
       "bytes": 10980,
@@ -418,8 +406,8 @@
       "sha256": "6387b3ee240d030230995eba88d376d6e3873448123de2170755cd32a625f154"
     },
     "verify_completion.py": {
-      "bytes": 8434,
-      "sha256": "68ef56f12dd32b2f68ea3fedadc8dab6498d4f8f6a789e832b7c81e71eeadd68"
+      "bytes": 10010,
+      "sha256": "badc50b976f4194f1b932a2ee247e58272d0799f62e4caa074e44186081f5b1d"
     }
   }
 }

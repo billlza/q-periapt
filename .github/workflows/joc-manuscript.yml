@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'paper/continuity/**'
+      - 'research/sdk-alpha1/evidence/20261105-delayed-receipt-ground-trace/CAPTURE.zip'
       - '.github/workflows/joc-manuscript.yml'
       - 'artifact/python-run.sh'
       - 'artifact/python-env.sh'

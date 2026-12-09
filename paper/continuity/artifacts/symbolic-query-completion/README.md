@@ -261,7 +261,8 @@ do not depend on these optional searches finding a second proof representation.
 
 ## Reproduce
 
-Run the full offline verification from this directory:
+Run the full offline verification from this directory in a repository checkout
+that includes the original evidence archive listed below.
 
 ```sh
 python3 verify_completion.py
@@ -272,11 +273,26 @@ replays every original existential formula in both implementations, runs the
 thirteen controls, verifies the counter induction's twenty rule cases, checks
 the exact logical transfers, and validates the retained Tamarin receipt/file
 identities. It does not silently rerun Tamarin.
-Before executing a frozen support file, it checks every frozen filename and
-digest against the fixed `source_identity.json`. That manifest is preserved
-byte-for-byte; verification never replaces the expected digests with the
-files it happens to find. A changed frozen helper is rejected before any
-generated evidence is rewritten.
+
+The verifier checks all eight inputs against the SHA-256 values in
+`source_identity.json` before replay. Five remain in `frozen/`, including
+the two trace helpers. Three historical tools are read as data from
+`research/sdk-alpha1/evidence/20261105-delayed-receipt-ground-trace/CAPTURE.zip`,
+relative to the repository root. The SHA-256 of that archive is
+`44710faf7125d5b1a8bf2c9ce4d9672c25c9e0fa1815ec822dc0d58a406b813e`.
+Each member's original bytes must match the digest recorded under its
+`frozen_support` name.
+
+| Name in `frozen_support` | Member in `CAPTURE.zip` | Historical CodeQL annotations |
+| --- | --- | ---: |
+| `continuity_multi_epoch_search.py` | `artifact/continuity_multi_epoch_search.py` | 7 |
+| `evidence_io.py` | `artifact/evidence_io.py` | 6 |
+| `independent_delayed_check.py` | `target/continuity-delayed-receipt/independent_check.py` | 2 |
+
+The current trace helpers parse the theory through `theory_parser.py`.
+The independent verifier uses its own parser in `independent_check.py`.
+The path-handling annotations on the three historical sources can be inspected
+in the [original CodeQL result](https://github.com/billlza/q-periapt/runs/147156151201).
 
 For an actual new no-search formal replay, use the pinned tools and a fresh
 execution label, for example:
