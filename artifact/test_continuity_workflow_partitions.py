@@ -234,7 +234,8 @@ class ContinuityWorkflowPartitionsTests(unittest.TestCase):
         upload = marker + self.native.split(marker, 1)[1].split('\n\n  # Cross-target', 1)[0]
         self.assertIn('path: target/continuity-native-checks/', upload)
         removed = self.native.replace(upload, '', 1)
-        setup = '      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1\n        if: matrix.os == \'macos-15\' && matrix.partition == \'suite\''
+        setup = '      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0\n        if: matrix.os == \'macos-15\' && matrix.partition == \'suite\''
+        self.assertEqual(removed.count(setup), 1, 'mutation must have one insertion point')
         changed = removed.replace(setup, upload + '\n' + setup, 1)
         self.assertNotEqual(changed, self.native)
         with self.assertRaisesRegex(ValueError, 'preempt'):

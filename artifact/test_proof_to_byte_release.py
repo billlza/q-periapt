@@ -6526,7 +6526,7 @@ with _temporary_release_test_directories(parents):
 
     def test_release_package_jobs_pin_and_bind_hardened_python(self) -> None:
         setup_action = (
-            "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0"
+            "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0"
         )
         binding = (
             "          QPERIAPT_PYTHON: ${{ steps.proof_python.outputs.python-path }}\n"
