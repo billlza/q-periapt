@@ -131,10 +131,15 @@ class ProfileRun:
             "finished_at_utc": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
         })
         sdk.require(result.returncode == 0, "command failed: " + label)
-        sdk.require(re.search(rb"(?im)^\s*(?:warning|error|fatal)\b", result.stderr) is None,
+        # Rust's extractor can color its severity labels even in captured output.
+        # Normalize only the diagnostic view; retained streams and returned bytes
+        # remain exactly as emitted by the child.
+        diagnostic_stderr = re.sub(rb"\x1b\[[0-9;:]*m", b"", result.stderr)
+        diagnostic_output = re.sub(rb"\x1b\[[0-9;:]*m", b"", result.stdout) + diagnostic_stderr
+        sdk.require(re.search(rb"(?im)^\s*(?:warning|error|fatal)\b", diagnostic_stderr) is None,
                     "command emitted diagnostics: " + label)
         sdk.require(re.search(rb"(?m)^.*\[build-(?:stdout|stderr)\]\s+(?:WARN|ERROR)\b",
-                              result.stdout + result.stderr) is None, "extractor diagnostics: " + label)
+                              diagnostic_output) is None, "extractor diagnostics: " + label)
         print(label + " complete", flush=True)
         return result.stdout
 

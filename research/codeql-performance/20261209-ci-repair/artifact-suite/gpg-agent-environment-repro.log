@@ -1,0 +1,6 @@
+exit_code=2
+stdout:
+
+stderr:
+gpg-agent[6]: directory '/tmp/qperiapt-gpg-agent-diagnostic-9ketxrcj/gnupg/private-keys-v1.d' created
+gpg-agent[6]: can't create socket: Operation not permitted

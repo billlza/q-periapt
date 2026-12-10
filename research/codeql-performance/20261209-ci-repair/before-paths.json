@@ -1,0 +1,5 @@
+{"#select":{"columns":[
+   {"kind":"String"}]
+ ,"tuples":[
+   ["src/lib.rs"]]
+ }}

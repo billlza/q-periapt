@@ -58,10 +58,12 @@ pub(crate) fn kill_at_boundary(child: &mut Child) -> io::Result<()> {
     }
     // std::process::Child::kill calls TerminateProcess with exit code 1 on Windows.
     #[cfg(windows)]
-    assert_eq!(
-        status.code(),
-        Some(1),
-        "actual forced process termination required"
-    );
+    {
+        assert_eq!(
+            status.code(),
+            Some(1),
+            "actual forced process termination required"
+        );
+    }
     Ok(())
 }

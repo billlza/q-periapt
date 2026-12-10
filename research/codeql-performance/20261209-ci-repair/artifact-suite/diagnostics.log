@@ -1,0 +1,7 @@
+test_consumer_outputs_survive_the_lightweight_path (test_codeql_pr_diagnostics.RustDiagnosticsTests.test_consumer_outputs_survive_the_lightweight_path) ... ok
+test_full_database_is_available_for_debug_reruns_and_failing_evidence_steps (test_codeql_pr_diagnostics.RustDiagnosticsTests.test_full_database_is_available_for_debug_reruns_and_failing_evidence_steps) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+OK

@@ -1,0 +1,6 @@
+test_stable_tag_transaction_faults_cannot_reach_mutation (test_platform_candidate_verifier.PlatformCandidateVerifierTests.test_stable_tag_transaction_faults_cannot_reach_mutation) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.109s
+
+OK

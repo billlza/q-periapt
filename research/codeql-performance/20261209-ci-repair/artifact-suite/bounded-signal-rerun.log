@@ -1,0 +1,6 @@
+test_sigterm_and_sighup_library_cleanup_owned_process_group (test_bounded_process.BoundedProcessTests.test_sigterm_and_sighup_library_cleanup_owned_process_group) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.225s
+
+OK
