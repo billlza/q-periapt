@@ -92,6 +92,23 @@ class RootFailureTests(unittest.TestCase):
                                                      "public/process-transition-retry"})
         self.assertNotIn("PRIVATE_STATE_CANARY", json.dumps(result))
 
+    def test_parent_symlink_cannot_export_outside_runtime(self):
+        outside = self.root / "outside"
+        outside.mkdir()
+        (outside / "process-transition-retry").write_bytes(b"PRIVATE!")
+        (self.runtime / "public").symlink_to(outside, target_is_directory=True)
+        result = self.retain()
+        self.assertEqual(result["files"], {})
+        self.assertEqual(result["unavailable"]["public/process-transition-retry"],
+                         "outside_runtime")
+        self.assertFalse((self.destination / "public").exists())
+
+    def test_invalid_generated_path_is_rejected_at_access_boundary(self):
+        with mock.patch.object(failure, "selected_files", return_value={"../private": 8}):
+            with self.assertRaisesRegex(ValueError, "invalid root diagnostic path"):
+                self.retain()
+        self.assertFalse((self.destination.parent / "private").exists())
+
     def test_total_bound_preserves_small_observations_first(self):
         self.write("public/process-transition-retry", (123).to_bytes(8, "big"))
         self.write("transition-retry.stdout", b"long log")
