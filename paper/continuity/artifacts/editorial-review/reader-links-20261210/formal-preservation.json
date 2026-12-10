@@ -1,6 +1,6 @@
 {
   "schema": "qperiapt-paper-source-preservation/1",
-  "baseline": "344a42a87d52af688c7ac991e08853a4cfac25b8",
+  "baseline": "cd0a174ead8c57f34a0208ccd7b7a3aeb58f8511",
   "status": "passed",
   "counts": {
     "statements": 63,
@@ -10,7 +10,7 @@
     "labels": 261
   },
   "module_count": 62,
-  "unchanged_modules": 59,
+  "unchanged_modules": 61,
   "failures": [],
   "modules": [
     {
@@ -21,8 +21,8 @@
     },
     {
       "path": "paper/continuity/artifact-map.tex",
-      "baseline_sha256": "bbb230caf339e4c1ad13fb57cbcf60bfc23bf0e0b1767b6d7cfdb6fe74cd7245",
-      "current_sha256": "14719627c9c6eb70bae51697e5faff955a4bef655c00c97a262ebe8054493e99",
+      "baseline_sha256": "14719627c9c6eb70bae51697e5faff955a4bef655c00c97a262ebe8054493e99",
+      "current_sha256": "107500c4420d8233920d326a6324280786d5fd2e539c909fb274d7a367aeb622",
       "identical": false
     },
     {
@@ -99,9 +99,9 @@
     },
     {
       "path": "paper/continuity/declarations.tex",
-      "baseline_sha256": "218b4324f4af570c5336262863272402bc514e0caa57d93759d67b6d8301b255",
+      "baseline_sha256": "321518abca4dca667529cb7fc7bb79598f140fb2e67a94354068866085d01a5b",
       "current_sha256": "321518abca4dca667529cb7fc7bb79598f140fb2e67a94354068866085d01a5b",
-      "identical": false
+      "identical": true
     },
     {
       "path": "paper/continuity/delivery-latency-table.tex",
@@ -381,10 +381,13 @@
     },
     {
       "path": "paper/continuity/symbolic-query-completion.tex",
-      "baseline_sha256": "f3f46ed756f020c21d0e6a5197c6cf42d367479100fcb96f7a277d5d8355bc6b",
+      "baseline_sha256": "1ad322ea5d816523db043048e9c3f90994660ed23dbf3c8a6b88c60390f87efd",
       "current_sha256": "1ad322ea5d816523db043048e9c3f90994660ed23dbf3c8a6b88c60390f87efd",
-      "identical": false
+      "identical": true
     }
   ],
-  "scope": "Exact formal-statement, proof, display-math and table bodies and label order, modulo whitespace; source comparison only."
+  "scope": "Exact formal-statement, proof, display-math and table bodies and label order, modulo whitespace; source comparison only.",
+  "baseline_local_commit": "f37d683f5e18ee37927ac62cc636ad749b2850f9",
+  "baseline_tree": "cf98487a4128d5b989474ee346ba645bcaf537c3",
+  "baseline_tree_matches_local": true
 }

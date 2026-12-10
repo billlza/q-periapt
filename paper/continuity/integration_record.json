@@ -1,14 +1,14 @@
 {
-  "schema": "qperiapt-joc-integration/45",
+  "schema": "qperiapt-joc-integration/46",
   "title": "Exposure and Recovery with Persistent Randomness Reservations",
   "target_venue": "Journal of Cryptology",
   "recorded_on": "2026-12-10",
-  "paper_parent": "344a42a87d52af688c7ac991e08853a4cfac25b8",
+  "paper_parent": "cd0a174ead8c57f34a0208ccd7b7a3aeb58f8511",
   "implementation_commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
   "shared_completion_source": "649154ad6d1b3410b476794aa7720a8c36819fc9",
   "release_tag_commit": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
-  "previous_integration_record": "artifacts/prior-integration/20261210-before-reader-links.json",
-  "previous_integration_record_sha256": "01d9761936aa0d6903fea740562c04c1ce3ee774b56ea5de757c5a42ab62db2c",
+  "previous_integration_record": "artifacts/editorial-review/reader-links-20261210/before-ci-prose-removal.json",
+  "previous_integration_record_sha256": "c8f461cc8283066d6aecd4659f45f7358242ead1dc9e665fde39cf053133f364",
   "documents": {
     "continuity.pdf": {
       "pages": 121,
@@ -27,8 +27,8 @@
     },
     "supporting-evidence.pdf": {
       "pages": 34,
-      "sha256": "d7baf9ae840ea188081772345fcfdae31b4a0d94479446faa4c5ef1d28208194",
-      "bytes": 626905
+      "sha256": "90f85290abe472525917bdc859ada233e8dcd20d6abfe4e07b6d325332dfd2c7",
+      "bytes": 625539
     }
   },
   "main_theorem": [
@@ -77,7 +77,7 @@
   "standalone_export": {
     "record": "artifacts/editorial-review/reader-links-20261210/source-export-check.json",
     "archive": "artifacts/editorial-review/reader-links-20261210/joc-source.zip",
-    "archive_sha256": "77ab33e51f845fb8c199f1b4f46f0b1eb9f06788bd68c67f3a0d13b16cdec294",
+    "archive_sha256": "1bfc0bdd85b0592e3c7bc7d7adcee902a56cea7b71d65a1e0c246f6ac222a12b",
     "plain_text_identical": true,
     "layout_text_identical": true,
     "all_fonts_embedded": true,
@@ -134,12 +134,6 @@
     ],
     "comparison_table": "13"
   },
-  "static_analysis_030": {
-    "source": "de46631a4c05abaf7eafd9185406f6f2b4f81a3f",
-    "evidence_directory": "research/codeql-performance/20261209",
-    "scope": "Provenance subprocess peak memory and compressed artifact retention from two separately identified successful hosted runs.",
-    "supporting_evidence_page": 28
-  },
   "reader_document_links": {
     "targets": [
       "supporting-evidence.pdf",
@@ -147,5 +141,6 @@
       "main-reading.pdf"
     ],
     "validation": "artifacts/editorial-review/reader-links-20261210/reader-link-check.json"
-  }
+  },
+  "rendered_language_review": "artifacts/editorial-review/reader-links-20261210/rendered-language-audit.json"
 }

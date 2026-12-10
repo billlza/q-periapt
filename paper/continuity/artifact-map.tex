@@ -16,34 +16,6 @@ rebuilds the documents, checks their inputs and exports the single-file
 manuscript source. The exported \path{SHA256SUMS.json} identifies the
 archive's inputs.
 
-\paragraph{Static analysis and provenance.}
-Rust analysis uses the same 39 queries for Linux, Windows, WebAssembly
-and macOS. Each profile binds its source and active macro coverage to
-the checked commit. The publisher hashes the Rust sources once for all
-four profiles, publishes the SARIF bytes it validates, and checks the
-checkout before and after acceptance.
-
-Successful pull-request analysis retains the profiles, SARIF and query
-logs without archiving the full databases. Native macOS extraction
-still transfers its database to the Linux query worker. The
-\href{https://github.com/billlza/q-periapt/blob/e9abe39d4c7db30f49e8df2d07086aeebccc2d1e/artifact/codeql_workflows.md}{analysis configuration}
-identifies this policy. The retained compressed artifacts total
-247.7\,MB at \href{https://github.com/billlza/q-periapt/actions/runs/48201285096}{\texttt{e9abe39d}}
-and 2,524.9\,MB at
-\href{https://github.com/billlza/q-periapt/actions/runs/47995874775}{\texttt{0b05cc1c}}.
-These totals come from different source revisions and both include the
-required macOS database transfer.
-
-The checkout verifier hashes tracked files in fixed-size chunks.
-On a 45,157,454-byte source archive, two fresh Python processes used
-102.4 and 18.2\,MiB peak resident memory with whole-file and chunked
-reading, respectively, a reduction of 82.3\%.
-Both returned the same Git blob identity as \texttt{git hash-object}.
-These readings cover the provenance subprocess. The
-\href{https://github.com/billlza/q-periapt/tree/de46631a4c05abaf7eafd9185406f6f2b4f81a3f/research/codeql-performance/20261209}{measurement record}
-contains the input identity, module hashes, artifact inventories and
-reproduction command.
-
 The \texttt{independent\_review} and \texttt{author\_check} files contain
 automated check records. Each claim below identifies its mathematical
 argument, source correspondence, executed check or verifier certificate.

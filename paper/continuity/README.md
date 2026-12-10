@@ -4,7 +4,7 @@ Research manuscript for Journal of Cryptology.
 
 **Author:** Ziang Li (李子昂), Department of Engineering, Durham University. **Correspondence:** 2403871950@qq.com. The alternative contact is recorded in `author-metadata.json`.
 
-The paper studies how saved randomness affects recovery after compromise. It follows each original draw through pending writes, installed records and acquired copies, then gives confidentiality and integrity bounds for a selected message. The shared-media correspondence applies the argument to the qualified 0.2.1 storage implementation. The evidence supplement also gives separately identified 0.3.0 NTT, Keccak and static-analysis measurements.
+The paper studies how saved randomness affects recovery after compromise. It follows each original draw through pending writes, installed records and acquired copies, then gives confidentiality and integrity bounds for a selected message. The shared-media correspondence applies the argument to the qualified 0.2.1 storage implementation. The evidence supplement also gives separately identified 0.3.0 NTT and Keccak measurements.
 
 ## Documents
 
@@ -40,8 +40,6 @@ The exposure and communication studies record reconstructed keys together with c
 The shared-completion model explores 2,061 states and 7,578 transitions under its ordering, completion-coverage and owner-return assumptions. Its seven assertions hold; four negative controls give counterexamples when the corresponding condition is removed. The source census changes the delivery verifier's Query count from 24 to 19 while retaining five Advances. That count describes verifier work; the delivery timings use a separately identified production source.
 
 The [operator package](https://github.com/billlza/q-periapt/tree/be996e8277f242434438099980c18c01fe12c3f2/research/mlkem-forward-ntt) gives the signed Montgomery NTT and two- and four-state Keccak kernels. Its ten-profile comparison and the [four-profile upstream comparison](https://github.com/billlza/q-periapt/tree/be996e8277f242434438099980c18c01fe12c3f2/research/mlkem-backend-comparison) each contain two timing repetitions. Keeping AVX2 arithmetic fixed isolates the four-state Keccak change: it improves complete ML-KEM-768 calls over the upstream AVX2 profile, while both upstream AVX-512 configurations are faster.
-
-The [provenance measurements](https://github.com/billlza/q-periapt/tree/de46631a4c05abaf7eafd9185406f6f2b4f81a3f/research/codeql-performance/20261209) compare whole-file and chunked hashing of the same source archive. Peak RSS is 102.4 and 18.2 MiB, respectively. The retained compressed analysis artifacts total 2,524.9 and 247.7 MB at two separately identified source revisions; both totals include the macOS database transfer.
 
 The [source and evidence map](artifact-map.tex) identifies the original records for each result. Numerical inputs, public traces, counterexamples and certificates remain in their archived packages. The [fixed evidence distribution](https://github.com/billlza/q-periapt/tree/947297e59be9d7fc8febb5d81a4e2b945e328208/paper/continuity) and [numerical and symbolic packages](https://github.com/billlza/q-periapt/tree/9d7402d6c17b07afaf75c09d77641642d32047f4/paper/continuity/artifacts) provide immutable source snapshots.
 

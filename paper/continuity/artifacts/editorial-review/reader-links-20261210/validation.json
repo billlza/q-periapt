@@ -1,7 +1,7 @@
 {
   "schema": "qperiapt-paper-document-validation/1",
   "status": "passed",
-  "baseline_commit": "344a42a87d52af688c7ac991e08853a4cfac25b8",
+  "baseline_commit": "cd0a174ead8c57f34a0208ccd7b7a3aeb58f8511",
   "documents": {
     "continuity.pdf": {
       "pages": 121,
@@ -20,8 +20,8 @@
     },
     "supporting-evidence.pdf": {
       "pages": 34,
-      "sha256": "d7baf9ae840ea188081772345fcfdae31b4a0d94479446faa4c5ef1d28208194",
-      "bytes": 626905
+      "sha256": "90f85290abe472525917bdc859ada233e8dcd20d6abfe4e07b6d325332dfd2c7",
+      "bytes": 625539
     }
   },
   "original_manuscript_source_gate": {
@@ -50,12 +50,16 @@
       32
     ],
     "evidence_pages": [
-      25,
-      26,
-      27,
-      28
+      28,
+      29,
+      31,
+      32,
+      33,
+      34
     ],
     "no_clipping_or_overlap": true
   },
-  "scope": "Document links and wording, source preservation, original manuscript checks and rendered-page review."
+  "scope": "Document links and results-focused wording, source preservation, original manuscript checks, standalone source rebuild and rendered-page review.",
+  "baseline_tree": "cf98487a4128d5b989474ee346ba645bcaf537c3",
+  "rendered_language_review": "rendered-language-audit.json"
 }
