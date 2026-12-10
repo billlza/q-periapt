@@ -1,0 +1,195 @@
+{
+  "target": "two_rounds_with_complete_phase_anchors_is_executable",
+  "source_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f",
+  "trace": "traces/recovery.json",
+  "witness": {
+    "phase_a_marker": [
+      "term",
+      9
+    ],
+    "phase_b_marker": [
+      "term",
+      10
+    ],
+    "s": [
+      "term",
+      7
+    ],
+    "sa": [
+      "term",
+      0
+    ],
+    "sb": [
+      "term",
+      2
+    ],
+    "root1": [
+      "term",
+      84
+    ],
+    "parent1": [
+      "term",
+      194
+    ],
+    "root2": [
+      "term",
+      266
+    ],
+    "parent2": [
+      "term",
+      360
+    ],
+    "revision": [
+      "term",
+      186
+    ],
+    "key": [
+      "term",
+      385
+    ],
+    "payload": [
+      "term",
+      369
+    ],
+    "#setup": [
+      "time",
+      6
+    ],
+    "#b1": [
+      "time",
+      19
+    ],
+    "#snap": [
+      "time",
+      22
+    ],
+    "#c": [
+      "time",
+      23
+    ],
+    "#learn": [
+      "time",
+      24
+    ],
+    "#g2": [
+      "time",
+      25
+    ],
+    "#e2": [
+      "time",
+      29
+    ],
+    "#a2": [
+      "time",
+      37
+    ],
+    "#b2": [
+      "time",
+      39
+    ],
+    "#m": [
+      "time",
+      40
+    ],
+    "wire_offer1": [
+      "term",
+      47
+    ],
+    "wire_response1": [
+      "term",
+      100
+    ],
+    "wire_final1": [
+      "term",
+      141
+    ],
+    "wire_receipt1": [
+      "term",
+      188
+    ],
+    "wire_offer2": [
+      "term",
+      237
+    ],
+    "wire_response2": [
+      "term",
+      279
+    ],
+    "wire_final2": [
+      "term",
+      314
+    ],
+    "wire_receipt2": [
+      "term",
+      355
+    ],
+    "#os1": [
+      "time",
+      9
+    ],
+    "#or1": [
+      "time",
+      11
+    ],
+    "#rs1": [
+      "time",
+      13
+    ],
+    "#rr1": [
+      "time",
+      15
+    ],
+    "#fs1": [
+      "time",
+      16
+    ],
+    "#fr1": [
+      "time",
+      18
+    ],
+    "#ra1": [
+      "time",
+      21
+    ],
+    "#os2": [
+      "time",
+      27
+    ],
+    "#rs2": [
+      "time",
+      31
+    ],
+    "#rr2": [
+      "time",
+      33
+    ],
+    "#fs2": [
+      "time",
+      34
+    ],
+    "#fr2": [
+      "time",
+      36
+    ],
+    "#ka1": [
+      "time",
+      7
+    ],
+    "#sa1": [
+      "time",
+      8
+    ],
+    "#cb1": [
+      "time",
+      12
+    ],
+    "#sb2": [
+      "time",
+      26
+    ],
+    "#ca2": [
+      "time",
+      30
+    ]
+  }
+}

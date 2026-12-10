@@ -1,0 +1,1361 @@
+{
+  "commit": "358b921ab3469ce49f166633fc9a762ff6ed7e3d",
+  "files": [
+    {
+      "path": "research/continuity-identity-candidate/src/account_authority/tests.rs",
+      "sha": "2f6052c4199840481d70fd5ffa9e2f2648ce80c7",
+      "sha256": "60ae2db52b5e55f81bb64bcbd670d5b7ddc3758aa7e21d8f4103329abca2761b",
+      "bytes": 10412
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/account_authority/tests/transferred.rs",
+      "sha": "3bfff0416d199f9c62da1ff48b7b78c836e42715",
+      "sha256": "1e263b7f4c91237b5e1e16bbaeb148e759913098b221f916a067845b320106d3",
+      "bytes": 6068
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/account_closure_tests.rs",
+      "sha": "4d5c4e67bf7b54150a0048426c004947851bf18c",
+      "sha256": "426b610977a7eb14bbbd54145c9fd44365fbd3d5d0ffef9355f95d8b7458ad66",
+      "bytes": 7127
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/account_freeze_tests.rs",
+      "sha": "2bb95f5e8be99f610919a5f475e4c3341fcf641e",
+      "sha256": "d5b1f8945a9bf76a0880a7e09af6293223fd19bd786437d189a51bc4875583c1",
+      "bytes": 12730
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/account_replacement_tests.rs",
+      "sha": "890b59883e083b95b88aab1a5dbc67f035133236",
+      "sha256": "2349b1cb5d638436e0468885a7e095742cfa6cc11f801ad9236c6c52e112ac1e",
+      "bytes": 31445
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff/history/tests.rs",
+      "sha": "423f2962d7b5d53bd0ccc5742ab77b0dda86f41d",
+      "sha256": "630f8c4f2764ee67206074f4199ed61ce405869b0ccac730a4acd5f630e4c8fc",
+      "bytes": 8098
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_account_decision_tests.rs",
+      "sha": "ab60f55d85fe065007bbb31e1481fc04e7126c56",
+      "sha256": "3033ed9b1fafe5bbbcb6d1b63f9222f15ea033da501f4889d201983177517ff4",
+      "bytes": 13210
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_account_freeze_tests.rs",
+      "sha": "31cc052bef8fbcb041ce056f9d9be0744ac457c6",
+      "sha256": "67bcd669aee52d78340222809a0dbd88b8c415a30507ae6fd4d44985f6f9a115",
+      "bytes": 6731
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_activation_recovery_tests.rs",
+      "sha": "760bba43ff8c2eee652481b8c5e8a6aabeab8526",
+      "sha256": "b2010da7119fd0bb899e51c2f68a0110210cfc3d0b4b22bfd2907f1d2af4ea6c",
+      "bytes": 9197
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_activation_tests.rs",
+      "sha": "4755cf2e5cd71f2781cb2745f148d35ec9ec920f",
+      "sha256": "63ed637c2f264858ab5de4b0293316c73c400fe80e53b65f74491b45e6496c95",
+      "bytes": 14927
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_adoption_tests.rs",
+      "sha": "688956b4c476cbfecba5943b5ae3fde7518fc759",
+      "sha256": "35922e00dd4697ad8994400efc410a2accd43e601e7967d27b01aeb494661d71",
+      "bytes": 15186
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_client_authorization_recovery_tests.rs",
+      "sha": "f1b7544a7a81a69b969d2487c6f09a5dbd41b699",
+      "sha256": "6c0cf0043732e52fa5dc1d1a5203951c7552ea2edab87d23cce0f3141a955177",
+      "bytes": 5151
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_client_authorization_tests.rs",
+      "sha": "4aa652b866483124df797e02afd12b8857600ab9",
+      "sha256": "1abb06afdfd14647786780b6200a17ce8e394b7b444b8838944974231a255f20",
+      "bytes": 8604
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_client_authorization_validation_tests.rs",
+      "sha": "ea7338c45abd475a5413b52f40508f2951e03094",
+      "sha256": "408cf9f1f660149265dd016320d0e680f45af53972ea5e107c8508b8b499cc58",
+      "bytes": 7110
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_history_integration_tests.rs",
+      "sha": "4c1fd0fab6100b5c7a3773144841993adda41e89",
+      "sha256": "fb14eb98409e8f6f976ba9bedca66ccc57de81fbbac33672381805849c7f3e45",
+      "bytes": 5202
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_import_recovery_tests.rs",
+      "sha": "735545b71124dad5c4c7cfaaf7e9634f907377b0",
+      "sha256": "09918e2f01046b871cef3043b6110d977fda0f8cb5bc6ea5ec68d7b822d26794",
+      "bytes": 9415
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_import_tests.rs",
+      "sha": "d599d2ad69bd5c94ad3403e001d6768a8fcc8cea",
+      "sha256": "1358e1da876b654f23ba2cbfb5c44deeb6eca2d345b95582146b13841520cd19",
+      "bytes": 15342
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_import_validation_tests.rs",
+      "sha": "15526af574c4dff36656c2be345672837afd889c",
+      "sha256": "44729617345b09448bd4522290d9b1769e07fe3aa52d116469483c6b8f06c556",
+      "bytes": 5046
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_lifecycle_tests.rs",
+      "sha": "ea7e6712e1023e85ba62f1e27f83e3b551ece40c",
+      "sha256": "cdcdd977ece8a455eb4266caabee84e19d7976b43b7a7244840434dd08466e19",
+      "bytes": 7079
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_retirement_recovery_tests.rs",
+      "sha": "452e63651721c49dddfb5688a38f6b5591ed4f84",
+      "sha256": "f9882530755c4fad8a36afa54b2dcd08dc4d287cb2e55e05502e635ee1a85750",
+      "bytes": 7868
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_retirement_tests.rs",
+      "sha": "060778a7175fa389e180f6095d82877d2315d904",
+      "sha256": "15a7b7f55955f096824af8237dee5ef37bf800ed84295ee5cd699955f00150bf",
+      "bytes": 12635
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_source_tests.rs",
+      "sha": "fc70f793966890e2aefeeb15835104b64b48245f",
+      "sha256": "afdb423a6e61a3cd6e2c71a2c65c766db79c36bd794b1648787e5fc8d0a4b030",
+      "bytes": 7838
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_successive_activation_tests.rs",
+      "sha": "61391e06a03fb1b4a7b93cc02ad555e6fb52d6df",
+      "sha256": "792fc82ee7b1e29bd5b428e047ba3c30ee38a45d442e5bb030d0a005a25f80f0",
+      "bytes": 18822
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_successive_freeze_tests.rs",
+      "sha": "8fb94d4c2ecb69059194812f4c16ce709f18020c",
+      "sha256": "6dd7c02a6f3e8015653fdb87edeb78526726dd089fcf3d96ce9948b5a5143087",
+      "bytes": 16338
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_successive_import_tests.rs",
+      "sha": "82ce6f4d4ce30792ae3eb47186b8804a4a44750d",
+      "sha256": "c3e9879142cc53e96ee0c5c84bd2de7a81d943751ebb02af4fdef11d6ee51ce8",
+      "bytes": 6968
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_successive_source_tests.rs",
+      "sha": "c89b4229d796ef2a7d26ee94818e81f1f931cd0f",
+      "sha256": "da6ddfc127753b04fe18ce050293fac6fc434c3e104240d985250b7aa893bdda",
+      "bytes": 12898
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_tests.rs",
+      "sha": "6b0a30262685407fdf4edc4fa85c7f8458b12f07",
+      "sha256": "ae2256be0df3b8507fc9a231e1026e5896d5be5883c0cfc4199ceeba8e32cf87",
+      "bytes": 19972
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/handoff_transferred_control_tests.rs",
+      "sha": "1d037e6a50d07bee29f5673ffbe44bf614f332a3",
+      "sha256": "bc702072384f05b37bc7ab5c734cd46cc1b2edeacebab9eeec42b26441203019",
+      "bytes": 6340
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/image_authority_tests.rs",
+      "sha": "933a01d2d6d7f699debaaa5c7da8f70385aad1cd",
+      "sha256": "ca1e1d3c5ad9385ff3ad1d3a13bf348a82e6e50086126d5cd179c87806543247",
+      "bytes": 15159
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/pending_recovery_tests.rs",
+      "sha": "37c81410af101ec314d148437dc70040d9791abb",
+      "sha256": "84b3d044b300983d4a4029c3ef9ce69c42a41bcb3f4de858ad4df1459dfe7838",
+      "bytes": 9903
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/policy_renewal/credential_cycle_crash_tests.rs",
+      "sha": "8a30b8fb385f51e0c04deb76af3d2af0bce1ca52",
+      "sha256": "2bc6b2d64d96bc7a17ba0d79bcbeb172a6cdb94c96d76eced2f650ae418757ed",
+      "bytes": 3588
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/policy_renewal/credential_cycle_tests.rs",
+      "sha": "402615d8266893aeaa80294e89c2fc3ea6231b5e",
+      "sha256": "ec797313f0b072a3e34853e4715f6e4c81cfff32724cfd84af65959fad1b641a",
+      "bytes": 21844
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/policy_renewal/tests.rs",
+      "sha": "62d686d21bb3d987e52cd9e4d0a7c2cd4eba0465",
+      "sha256": "a003a667228cba150f8f79e76696104745225006febef889f715bc0408e19283",
+      "bytes": 39147
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/renewal_tests.rs",
+      "sha": "47426dfd894edc31c45b5ef55a33765ba3ed261c",
+      "sha256": "0dbdad8e65ee7eb165a5cf1ed66714d7831ec7addacf82ae9001258c582ee79e",
+      "bytes": 58679
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/replacement_tests.rs",
+      "sha": "d06150ac85f7a6c4a9b4c4ad59e79aa8b980abf8",
+      "sha256": "64101dfd2409e6e7aebdb7ffabf8432522eb05ee42df709447d8b097b910b700",
+      "bytes": 54846
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/retired_cleanup_tests.rs",
+      "sha": "7d88af03c8e01609420c6fa85ff76e0947214906",
+      "sha256": "e8140b2506b35a3fb76ae25fa395f03397b162221256e445c14917282d4d7cb0",
+      "bytes": 71988
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/roster_refresh/credential_composition_tests.rs",
+      "sha": "952f7e69b342790a53c0908a8644c6699a636817",
+      "sha256": "e793d973086f8891dceaa53887605a5c23045194506370caf014917b60345aed",
+      "bytes": 9284
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/roster_refresh/tests.rs",
+      "sha": "5b3f4a984ce59bcf3b6ba643bb38921f096c318a",
+      "sha256": "4a4f63772dbd79ec838186675eecedd32277585b541d70d37b75f58c4d753deb",
+      "bytes": 23391
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/store/tests.rs",
+      "sha": "7f003252c5002ed66c84c00639774b85570d132c",
+      "sha256": "ed8a94aec27db52686ea4be0332b14da3b33dd250355602ba9f457b3cf1c5e94",
+      "bytes": 86622
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/anchor/tls/tests.rs",
+      "sha": "a0bb6ec6891d8ae360a087d3758b6daa44e050d7",
+      "sha256": "4b87e01aa2b4823789c9a6dbda2742d24bbac948bf807398f004445196515048",
+      "bytes": 40927
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/bootstrap/classical_alias_tests.rs",
+      "sha": "38f769558ed5554e4702fd88f81e4948d8487a9e",
+      "sha256": "f467926fa30356e512ce0fffdd76ec7e50eb9d3ed1d55af191a33d768349c6c7",
+      "bytes": 5266
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/bootstrap_bundle/tests.rs",
+      "sha": "e128cdd05cf33d281eac61fb3f91fc2ffce83417",
+      "sha256": "3c889a99bb29b3901f8c824548ac45ae3f0536e7fc7abf4a72b794f701940f4c",
+      "bytes": 17029
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/bootstrap_bundle/tests/historical.rs",
+      "sha": "391e98673d37583a0cfa3022214e90c6223dc712",
+      "sha256": "3cd5dd33b7b2cc1e7c4a722d33beb319d6249a8f3530a3a7e49f6234e442d30e",
+      "bytes": 9017
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/connection_transport/confirmation_tests.rs",
+      "sha": "196693bee2c5f80d9607836ba8bfb15480cc84e1",
+      "sha256": "9be97fae4440aa7f73b4f34b501c725c358d3dc2050cf5497e0247699eae11ff",
+      "bytes": 10266
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/crypto/classical_compromise_tests.rs",
+      "sha": "e5c9e5caadc999592ae23fcde226eed212282520",
+      "sha256": "f67240721bcb626d990f50b27b35d60c67a7e5691da94dfc8103555e63fc4ad2",
+      "bytes": 1579
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/crypto/persistence/retirement/tests.rs",
+      "sha": "62bbde4e9a9a08141e95990c734c5126a49a2c7b",
+      "sha256": "c2c3e324b071a6bfa6ef66ddb778810d373e9beffae3712f4936c652302e550c",
+      "bytes": 7257
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/crypto/persistence/tests.rs",
+      "sha": "f2b8165d04991240d8456dcc218e1c14186bd38c",
+      "sha256": "f778263190682ddd5b8bb34e202d6600285e9968437165c3bfbb4511a79fd06b",
+      "bytes": 19874
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/crypto/sdk_policy/tests.rs",
+      "sha": "d60281d6792f4989aecd2ac9bbcf47da570c7c7e",
+      "sha256": "56af88dad769c4b9ed2420f03e2c034f4dbfb8a6890e4c7bff71dbe295a17573",
+      "bytes": 5649
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/anchoring/credential_recovery_tests.rs",
+      "sha": "ad4d663daae4cd2d7a32a681bf7bf42baf6cecf1",
+      "sha256": "e06a73d8c038cdb04d16cbccde8ddfdafd9ff93e6b12910a8ad734cb3fa0712c",
+      "bytes": 17938
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/anchoring/independent_policy_tests.rs",
+      "sha": "58476a6b1ca55f331b3166308652baa0854497b5",
+      "sha256": "e8108e4ae46f392e1cc7d9d249397e99e1b4156ffe67bc69af052eb7e64f3ff3",
+      "bytes": 20735
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/anchoring/tests.rs",
+      "sha": "97aac2a1376217f8395d55537b03a3219e175ef2",
+      "sha256": "b471e9ee308398066f2731e24066e84a41b05ce815fd81e318c5c08a1b5c9097",
+      "bytes": 90292
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/cancellation/tests.rs",
+      "sha": "58dd315cb0c1165ef48ae025ff5a6bb28c51b3f0",
+      "sha256": "2c161e8b290dc5150b7b9fe3a1a5b8184ef2507b02ace6843e1d1d49d802e1c1",
+      "bytes": 27991
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/initiator/tests.rs",
+      "sha": "c051116e06f3a5285ee2d1f6e4bfd94ffc43ad66",
+      "sha256": "78a79800e707b10bdb29a1b6860288e75909407f90a095e1d4aabae772651af6",
+      "bytes": 37088
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests.rs",
+      "sha": "80692dd22bc1131fc8f920bb57ead6ac5ca4447d",
+      "sha256": "3f1ef2cf7cdbb65262c3f7406aa8238d41a327b2789b2a96c95d3e8f4466ada5",
+      "bytes": 123398
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/classical_alias.rs",
+      "sha": "9055b4a1ddfbce443023312f1472e1b790367158",
+      "sha256": "2bdedc294d4907d5ae418722c428ade9c2b2f67da252cf76154a2eac6d881cb1",
+      "bytes": 7637
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/closure.rs",
+      "sha": "9f958e8af8f9d419a69cbd8635e903d8940583bc",
+      "sha256": "77e2785ecb430d7ff2b56aa7bf8267e6ba8c534e00c9e1c2064c60a852f6d168",
+      "bytes": 27489
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/closure/archive.rs",
+      "sha": "bccedd9f3282d8bb2600f56ec9cc1624587d40e9",
+      "sha256": "4c2d0ddc06ad4430dd43c0ffc0d8dc991ca548694b406e095d175e725a95fe8e",
+      "bytes": 32217
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/connection_tls.rs",
+      "sha": "f448cba3a37cfe388dfa6ac87aa37c7b05c8552e",
+      "sha256": "f19f99a515797c2eacd3814edc8d03927a59bc54ed2588accb5587922a9ddd22",
+      "bytes": 27049
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/connection_tls/archives.rs",
+      "sha": "575f1da41d78373aa394646ecdf5db1ba9740de6",
+      "sha256": "d8f444c83e18d414289d94ed922b4384ce5524fceab26555a8e497b2152c5d3b",
+      "bytes": 19221
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/connection_tls/failures.rs",
+      "sha": "1bbef6b7f5340da53aba4338185c8eb8a81cac8e",
+      "sha256": "9c4d7c073a64d8af00acfb07131626a5ae6f6873308a82968ea314b3adfc52a4",
+      "bytes": 9333
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/connection_tls/lifecycle.rs",
+      "sha": "58bbe4b8a5874f1270310b24e13a3a41b627aa37",
+      "sha256": "61a18d93405392eb363b66f7b04e88ca24d993dda3ed7f535efa9b4d6d14f749",
+      "bytes": 8248
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/control_progress.rs",
+      "sha": "604ee810dd0f5f1cc3b32d309d5b8ace890afaf5",
+      "sha256": "46887ac31792a5dafeaa18409ef5c1a93a08b495aad169587222d570cc59bad5",
+      "bytes": 20449
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/control_tls.rs",
+      "sha": "a9b03d3b637e1fb90d39fd8b61a2e9b43c0ab2de",
+      "sha256": "07a75448c37e7f7f76c8e17d10d135833c2c01c41afb53fe0b96f3ce4b0341d5",
+      "bytes": 27375
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/encoding_compat.rs",
+      "sha": "fef2d070740b11ada0bfd3055648e3ef9381a227",
+      "sha256": "fdaac0e6047205748d145a2a2f09f618434a875f641ddc377f8e7c27be70cff5",
+      "bytes": 6901
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/epoch_resolution.rs",
+      "sha": "3dfd74971070186ecddf739bbc0a9c8f159360bf",
+      "sha256": "fbf5e29dd117586c5467d293334df2e3bae874d1b5fa3b8602a995c88c13e212",
+      "bytes": 19984
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/fanout.rs",
+      "sha": "ee95122a39362796dddefd5ae88919dd59b09ee9",
+      "sha256": "ae861dbb3a2653d7d7be62a9ae34b915126e09d731ab622127f934d85c3bf9ec",
+      "bytes": 43053
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/fanout/abandonment.rs",
+      "sha": "08015ccde5f41edf30cafa8fe5b32e09a4cb7b45",
+      "sha256": "e3e292b441b16653392c5e131410243cbf94cd0d291a0535b2760899a8289e58",
+      "bytes": 22483
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/fanout/archive.rs",
+      "sha": "b1fe0a6aabbce24f4ca659db74fa949d822da6fd",
+      "sha256": "7605a11e2ca01bd0ec674555e1ef02a52373d80f272beeae8bfe43e8f1bb1fdd",
+      "bytes": 33184
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/fanout/archive/committed.rs",
+      "sha": "9da31926aabd98ba95d6134c2bb439b4b4646417",
+      "sha256": "77fc5d00e331735d5d35dc0373bc962958475fd7a8c5796e0ad8b4bafd840d83",
+      "bytes": 6728
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/fanout/connection.rs",
+      "sha": "deb4f842ab86f5d823dbd85dce6f723e98073edb",
+      "sha256": "9ec901d564f1fe65a5ca2318f185bcc177bb98dc542b93f92e4534425e82fdf4",
+      "bytes": 28773
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/fanout/installation.rs",
+      "sha": "d24a7a46c74a0fb11f52caf3e4eabbc26f6c71eb",
+      "sha256": "ce79fdba9a8de2b2fe02e65a80cd282493e2fc66827f4272581d35b0e8f0bce9",
+      "bytes": 19623
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/fanout/lifecycle.rs",
+      "sha": "d2d078cc9c812890d9d7c63a7c9d2fd2332733fd",
+      "sha256": "3a9b1adac006c09cd0e2426127583450f1c92e5631c0c680219ad388363fcad4",
+      "bytes": 12777
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/fanout/policy_continuation.rs",
+      "sha": "f5934f840ea9a75473a049f606b90bb2228124e8",
+      "sha256": "b7dba31a494ef60d2fe4fe9d633f5cbca08e125f0e8c81dc07b8dc474567722d",
+      "bytes": 9632
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/fanout/process.rs",
+      "sha": "c47f173f75dba306ff77579adb9df2a99331d59c",
+      "sha256": "f237f28e0287961cda3fae16ea7396b5e118c39d109560214ef93692de588b5b",
+      "bytes": 13467
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/fanout/roles.rs",
+      "sha": "588c6a45f3693f3793590ac7fd51dc190ea33799",
+      "sha256": "fa6fc64df1867bf68dbee87f0f8e2c178cc3c6c397f87083d8633f2642cc56e2",
+      "bytes": 4815
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/fanout/witness.rs",
+      "sha": "e0fbb850dc9b00dda45a38de1f826bab71478496",
+      "sha256": "cca6d19f2e4f669a889ff33ab62c44e09f4511a2f9276114a6624d2a640b0fca",
+      "bytes": 52937
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/renewal.rs",
+      "sha": "90296d094ee78c394d7f4dffeb3df410d79e4f2e",
+      "sha256": "8afdd106ba572d73b9c5d22d4121ca87a8d00a234a18c208a79b157e1cc8b880",
+      "bytes": 7844
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/reservation_disclosure.rs",
+      "sha": "2b9bede91ffb577f15aaf942b01c5d13f58e006f",
+      "sha256": "43923f30930e2b5ff2b97992c0dc8a3e0d033df55b77c174fe8ad566be65c68b",
+      "bytes": 19707
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/reservation_disclosure/aggregate_copy.rs",
+      "sha": "8f5f337cf4f66cdd7c73a3b3e8071aab33b8965f",
+      "sha256": "d57d9c1fb561d1a37e5c9fc91a0881bf6eda7c961842cbb82b49072e526a4751",
+      "bytes": 5548
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/send_budget.rs",
+      "sha": "da25736bbe0702835f383463a114136be8a4a949",
+      "sha256": "674c29a353856512cd2728e4cdfaf25fafa63115b98bc48263bd2f9f4c149dac",
+      "bytes": 21743
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/messages/tests/tls_identity.rs",
+      "sha": "cce3bc256f72935afdd4dfdf226fc860c928e77d",
+      "sha256": "fd649485f05b59cea14545cfed378bb63676b38c8376fcbb43189dff75c199ff",
+      "bytes": 981
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/pending_recovery/inspection_tests.rs",
+      "sha": "2393feec72abc5e587c34b1025a8e9841f1073c4",
+      "sha256": "90c706a905a2a3fa5ed07ac4e602b1de50c79414f859db6754239b27c2b92945",
+      "bytes": 15861
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/prekeys/tests.rs",
+      "sha": "bba1e333d065c379349b078442aaba9fcc9ae47f",
+      "sha256": "627726e16c3a8837f351fe8a9b6ac168acf7e3bd5532e0610d070c25ca47ab0d",
+      "bytes": 48549
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/publication/tests.rs",
+      "sha": "9d1fae9ae67c7f6ae61d10b67c4b37925a15ee9e",
+      "sha256": "3bf4596a9d9e0bfa244d309311764b66968d7e20f6d93c6c9f91aa0ea8a0dbd5",
+      "bytes": 34503
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/rosters/decode_cache/tests.rs",
+      "sha": "d213a7e8f024c49f6ed4c455d2ae66d02d8c9b19",
+      "sha256": "f841c2fe9b7598daab7c29e766ef9c9ee7eabf4fa73256d080ae6a93447dea52",
+      "bytes": 7749
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/rosters/local_renewal_tests.rs",
+      "sha": "00208acda31d482ef0bb99eb9e03e74c76b245e4",
+      "sha256": "61368d0d8671a925592746faefc4a9c22dae31cd14a6802d2a6c84b608e9f570",
+      "bytes": 12385
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/rosters/policy_continuation_tests.rs",
+      "sha": "3adf2bf31f53626ac40844f31537f05d7947528b",
+      "sha256": "0d37fd641ebd3b46914fc52c5f6affe753ac4c9be98788756e47341de355c16a",
+      "bytes": 23096
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/rosters/policy_renewal_tests.rs",
+      "sha": "634daa334de0dfbc0666c45a0896b0dd9349f4a7",
+      "sha256": "bc334acfd46faf8745a344421d4cc7e2fa242af4aceaea2e572bb4b54f7c6d3d",
+      "bytes": 22664
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/rosters/renewal_tests.rs",
+      "sha": "30e2b2fff4c67f8e0383df86d1fd474d91de4937",
+      "sha256": "0a2c4dfa269b9d89cb281da5e8cacc6d2e80098b7f581e9872ff71bd213cfb53",
+      "bytes": 18020
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/rosters/tests.rs",
+      "sha": "42bdc68618efac93c9eea8d7c76268b4d8530ac8",
+      "sha256": "5af4f2178a8276fda5438cf0f70ebd95eefac7f7c7e4216f1f5b55db28083543",
+      "bytes": 14713
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/rosters/tests/shared_account.rs",
+      "sha": "2cd47d954a930f626a9669041ba9ca40659d670f",
+      "sha256": "86b0aa4180caae3cf6122c1a791cfe38827db7064ef894a216b5bdbb8710ccbb",
+      "bytes": 8452
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/tests.rs",
+      "sha": "7a5fe099a84f1fdd584ba218ff888e85ab34373b",
+      "sha256": "a36cf1201cf2f15d639fbc5d0d67f114bbed4fd8a5c4f1d1f450b0af118bc398",
+      "bytes": 48897
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/tests/encoding_compat.rs",
+      "sha": "e4bbc8107fd1b55eadb10e1a0cff7602d243f631",
+      "sha256": "5b7ef503ef5d429c204c8c2bfa136e617ab4bc7f2a111070be058b989303ae23",
+      "bytes": 2688
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/tests/key_files.rs",
+      "sha": "9efa77b1fea0a4a0570cde637a077b9fee42e2e9",
+      "sha256": "77f1b82a1a1f1c05a9f5a6e24f6058fd2c3722acff4eab16ebc4be5d9c934103",
+      "bytes": 18525
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/tests/provisioning.rs",
+      "sha": "abbf9e76a22e80061901b7e3f6519ccbe8ca4ad5",
+      "sha256": "9771141c16efea54ac341bddf91deda2b7cf31e0978010bf22bbf86eaeeda91b",
+      "bytes": 21935
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests.rs",
+      "sha": "8f2bf0aba826b1a7ea666e355f9ad030c8361946",
+      "sha256": "b645c0cdd8368062b1c4de35c4c7733b77ec9bfcd6e02d05618b1d61c028f7e1",
+      "bytes": 21147
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/account_authority.rs",
+      "sha": "7fbd5494ddac7395f36f9c3f455586d392a76a1c",
+      "sha256": "dd96e3bca58c578de952238209f7817ebba46ea2b0058ce47670b1da9e87ff6a",
+      "bytes": 14524
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/account_preparation.rs",
+      "sha": "9a80e2f49d1c4bc51d922eafdd6114d729478c78",
+      "sha256": "a70696dc35a7181ec8413ebdf65f8b57ffa1df78a8afe8c2fdf3fe4df3e7017e",
+      "bytes": 13697
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/account_preparation/closure.rs",
+      "sha": "75721e3b8a7c8e5f2eb861203994365ab6ca93af",
+      "sha256": "6c6907f8f6b530175ae42d3807db17b9f4804757e98aa1b5f5359edcd8ab9ba7",
+      "bytes": 11826
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/account_preparation/closure/recovery.rs",
+      "sha": "5010dcc30c6c217fa0efd948d4a8a7a4cd4a7a42",
+      "sha256": "bea023a1ea7230de5ac8095e5ca28d6f5b0866937a6290ac2389dadb4df7e20f",
+      "bytes": 2619
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/account_preparation/process.rs",
+      "sha": "00a06faf1d5e802665df39c42855301f879c0691",
+      "sha256": "8540cc06d356e05f46cfd5c5b3a170b72ea6cd15ef946ba9b542488d167108ea",
+      "bytes": 9274
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/account_preparation/recovery.rs",
+      "sha": "74769911aa0188f21dc713d3284d08cd23d204e9",
+      "sha256": "29f06c86bf95ff5cf8b830da35be757ff2174a6f577e692f4e3727ea3ad1d1cc",
+      "bytes": 6805
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/account_preparation/transition.rs",
+      "sha": "dcfbfd924010e80d456a39785bf043f1a909b9e5",
+      "sha256": "18c13e23a475ecf282c213a80a6af22fe06891d23c9585a2a0c76a179d132d63",
+      "bytes": 10393
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/account_preparation/transition/support.rs",
+      "sha": "bf2ce49fdbfe5e15c3211429defb6dc1a352b52c",
+      "sha256": "145e3288db3cbbc8fe49a2cd0303d8624849eb8efe8c22b942c843653fde8a59",
+      "bytes": 11468
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/cleanup.rs",
+      "sha": "0343ec18a298890133440ac7a20784b946b885d7",
+      "sha256": "038178a6b17fbf67efdc9d6279fa79daf7005e3fc39f977bf4f5a669c467b8e2",
+      "bytes": 6616
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/journal_authority.rs",
+      "sha": "66eae95695107ee0a564f7da972f6bf9bc3925fb",
+      "sha256": "9ead539b42bf516881646216f9167954ab88bad4df42cd5327517e6f213152ba",
+      "bytes": 13066
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/journal_authority/recovery.rs",
+      "sha": "424a98b93d1e672afaf1ba239cfa4f3966bbf779",
+      "sha256": "d5ec2eb0cda9c85be176d295f0d889f01035e70741c5e4169ddbf3715877f62b",
+      "bytes": 9593
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/peer_retirement.rs",
+      "sha": "cbcc8f06e44d0e25c3955592e127a783d6a0cac3",
+      "sha256": "7b6b29d95857779a50c745fb84c791b842cdb79380b1f01bc0b47482bb0b4a55",
+      "bytes": 16615
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/peer_retirement_process.rs",
+      "sha": "bff76bbe730d1803d98d25ced433e89023d50c98",
+      "sha256": "f5f2cd1fd7d00fb1d54c793223925d9f84f3200683df129b87f111bbfbc96702",
+      "bytes": 11502
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/support.rs",
+      "sha": "e4ecb030061eaac2a2acf839f07c8ac9f647b765",
+      "sha256": "764370f07126629c2282343fcf75c4270e35519899b101ac4a3a04b9ecf14366",
+      "bytes": 12874
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/witness.rs",
+      "sha": "92c90a459f0fa068d0101146b47bb5fc0ea67ff0",
+      "sha256": "b57ba3a18d28e7b5ab73b36f643a095ead8f7e194bbf4caf2ba5f6ed51d54e1b",
+      "bytes": 14157
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/witness/process.rs",
+      "sha": "8ba77f8de993eeaf2a4047a28391fdbc74dec056",
+      "sha256": "b4ec5c3338859941adeb6ae9bfc588155e46cab28f5d27ab0195dd665d32ca36",
+      "bytes": 12242
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/witness/recovery.rs",
+      "sha": "5f7e5235eb89145f3a1ffb0d0236891e67dab181",
+      "sha256": "377ee137e00c64408d562df385c85f1e95a5d1c6632acdf7562dcda7e58daed6",
+      "bytes": 4264
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/witness/validation.rs",
+      "sha": "c152fcde2c2c0a9a141e11489cff07b9cfe0fd05",
+      "sha256": "3fb6ecaffbb9a54f41e21e2154605e36858904fedccef62a18b86583513661a7",
+      "bytes": 3859
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/tests.rs",
+      "sha": "421b77945fba0f33540568ff2b0ae0beab869059",
+      "sha256": "6f25b507dcf65bde8fb34aef2b6edab869447137484e91326c02039fb15577c7",
+      "bytes": 25945
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests.rs",
+      "sha": "628cc81b279240628f6c61849549b84eaa1fa59a",
+      "sha256": "59bf645b82c64ae49e22f5dda1d58170f82ac2bf595b8bf69a3ec063df606a4a",
+      "bytes": 4710
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/operating.rs",
+      "sha": "6af67095642def5df58199082aa9e5c435541586",
+      "sha256": "c4b8c9090252603a59b836e2cbdb8284fd714803b51742d8390d8099dd1918c9",
+      "bytes": 10617
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/operating/process.rs",
+      "sha": "e7e485b64578b8fa8da253bc9e030b4742308720",
+      "sha256": "e2e4ed8b9799d71817aa257c806821cd288e35ba0892295410a6911e7d8ba4f6",
+      "bytes": 5017
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/operating/scope.rs",
+      "sha": "0096042783e85ef179ffbc6f2f57bbd23c55fc46",
+      "sha256": "978b35ead2035e990705c59891269c01323eff243f04d5804782fbc7a7c5775d",
+      "bytes": 4100
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/operating/storage.rs",
+      "sha": "8ec05caec20d9a696f6831c6b4936447f57b6b07",
+      "sha256": "6477a5316649c616ed5b66c464609f04e3fccff6802c5999bcb1b490bd2811fc",
+      "bytes": 3143
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/recovery.rs",
+      "sha": "b80ab2d5dcb53c73de627c0f0bae2b1773e2cbc6",
+      "sha256": "372eec157f5b26e0ad06a10b9082145a5262e7298677191d7a6e55cb5791c889",
+      "bytes": 9185
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/support.rs",
+      "sha": "95e0e75c3630e276892f162a42e5c248dfcc1c6f",
+      "sha256": "5638d6ee6993f6b3fec8c6d15390235e16d6a47496fbdaeebad5e83314530bfe",
+      "bytes": 20123
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/transferred.rs",
+      "sha": "49a58b5e74e19d786f46b9409a189da3bd8418b5",
+      "sha256": "9bfe324de452f281f16327ccb4fd9ac81e69f7a4889ae4582e12c2e53cc8e09a",
+      "bytes": 6787
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/transferred/network.rs",
+      "sha": "6b86da23dce935599342cba9d9d4c4fbaded0292",
+      "sha256": "7b25fef0fad4830b36e46bc9fa06414788afd93f082bbeb7486545660164e6eb",
+      "bytes": 8197
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/transferred/recovery.rs",
+      "sha": "acc34e21667a94f000919adff705212a58fdb0e0",
+      "sha256": "4a3085684c1867ac2be08b3f5f820a8e4fc566dcc287b56bce9aa19b0061c3ac",
+      "bytes": 6581
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/validation.rs",
+      "sha": "e2b10b0323ae924a2538750cbf856e65557bd55a",
+      "sha256": "474f79369687ee18ccaed9622b157088581d0f8e541d83f15d73f3c71296c223",
+      "bytes": 2515
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/account_peer_renewal_boundary_tests.rs",
+      "sha": "611da442c7e3289636befba5f51af2f61fc6cc51",
+      "sha256": "e451b4f50fcbeaaea15ada19793e26cc26573e77cad92faab818ff31278a2f50",
+      "bytes": 13498
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/account_renewal_recovery_tests.rs",
+      "sha": "9958672bcd26417293c3849a12e455a5505511ce",
+      "sha256": "2c3af3c69c5c4dcbb200f1486be0ab949a95e14de727b8efcfe78edb809da3fa",
+      "bytes": 29951
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/account_renewal_session_tests.rs",
+      "sha": "8a2da0f439f40d3c75ebc3d6b1e507283a2fa9e2",
+      "sha256": "b061b50f846ad637162a6c0809c7f4139209a35005b944b8cd41c33c89ac42a4",
+      "bytes": 16763
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/account_renewal_tests.rs",
+      "sha": "012c7691fe4a03d8c00f42566ad4de792b937010",
+      "sha256": "a2cccf58dd72a7f7f1edf58e2082fc6c6f97915a02381e98c0ee6c2c03d2ef00",
+      "bytes": 17417
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/account_root/cleanup_tests.rs",
+      "sha": "a20716ba7d4550e8ab10c7ced471dca1ed4b8b79",
+      "sha256": "713ab470b8f753e158af3439419eb54908e09865da8814201a9eeeeda2acac49",
+      "bytes": 9112
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/account_root/managed_tests.rs",
+      "sha": "605406396dc52ceac4c5f10da82fb344537ea20c",
+      "sha256": "0253cbd412a2a6e245bb7f8db5adda66ede75dbe005a794231e1af2942ad7df8",
+      "bytes": 19060
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/account_root/registry_activation_tests.rs",
+      "sha": "7f0714c100839cb9ffbb3e29a14a73d4bcd0a05e",
+      "sha256": "a4dbda3ca503bfa19b49174703cf366a6028b3abeb7325d546981f420678f4dc",
+      "bytes": 12246
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/account_root/tests.rs",
+      "sha": "3f61355d9dafd2eabeb166e32a4d8304ad72a2b2",
+      "sha256": "24668a10a3745c656513c5b869af3278759bc30cee318faead7bd0917b3f7f84",
+      "bytes": 20998
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/account_root/transferred_tests.rs",
+      "sha": "98783b276a840c62d16ea09cbba492960f545ded",
+      "sha256": "77d5727befc56251be640b59a0ad266cfd8edf093d3671c43b8493d9c5b425fd",
+      "bytes": 7669
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/account_root/transition_tests.rs",
+      "sha": "54c8636dfacaad9a5f34d98eeb5436995835cb0e",
+      "sha256": "136acd2d2e27380961b7bc4f84792d1beee39819f5a57d911780b09509b65633",
+      "bytes": 8163
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/account_roster_fanout_tests.rs",
+      "sha": "34ce71dc1b53620a12d9de290ab1d349291aa3b8",
+      "sha256": "1260ea7a72eb6ca9fadf211dbd12539efdee9496d2267a36718e1c786afc8bba",
+      "bytes": 18329
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/account_roster_tests.rs",
+      "sha": "231b3aba0f0aa90129eb1df47de15d8a81d6f3d5",
+      "sha256": "f4f8af2a46085a0d4dc89884bd9a700bff9fb4e99d66c5903d17e1f2b86eef21",
+      "bytes": 8824
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/credential_request_tests.rs",
+      "sha": "8d8d238c693643d4ec1d393fe82d4abc0ba6ac0c",
+      "sha256": "cf18d43de81c428cc880fd5c4a067903019861b6c37d3d2dd84d640d7913ce34",
+      "bytes": 19889
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/expired_renewal_tests.rs",
+      "sha": "9d16435b578ec6da28ed5cc7ea8b7f74522d01d5",
+      "sha256": "0c539521bf3cde9f12f525fc394cf59b9b6c5885804760af4cdb76702d48a11c",
+      "bytes": 26292
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/historical_policy_recovery_tests.rs",
+      "sha": "5e7dfc38648cdd06fe92f61d5fece95aecf924e4",
+      "sha256": "ebd9500033e7859c94de590228aa7e244efa890ad548e5408760db5c91554a51",
+      "bytes": 4672
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/managed_policy_tests.rs",
+      "sha": "0fa8620e8e981599e26b22695b29d88b0b0d41bd",
+      "sha256": "35465df0e583473d2b42b3d3c52238eac78563a350993226ecae8c7415b90734",
+      "bytes": 2700
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/managed_renewal_tests.rs",
+      "sha": "7db6eaa03543b64fdc80ef8c8861dc0133bf1f82",
+      "sha256": "55fa105ffaa8822faf138e7f9558f29fa19d0c52aa86dcb7a19b96f6d519252c",
+      "bytes": 7388
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/managed_roster_tests.rs",
+      "sha": "0107e4e5d40b6896a626c2ec78d0e3a5e3e9d748",
+      "sha256": "b09f9181a17d43c12b52a58dfd5ae29a14ea22cfe39b8509bc5880815652adf7",
+      "bytes": 2465
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/policy_continuation_owner_tests.rs",
+      "sha": "2f3316557989ee7826671730da367ca825baa680",
+      "sha256": "5a3495910ee29d078b480398e84d186336f5f24f1ca821824e61f4e1e14b0148",
+      "bytes": 34860
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/policy_continuation_tests.rs",
+      "sha": "4750416ce84c18b0db3dcb2d34bd7a2adce951eb",
+      "sha256": "ebde657c89cbe2de4ef4893c1d488497dbf3df45a581fa6c83c71ef2ec1c29f6",
+      "bytes": 35709
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/policy_renewal_connection_tests.rs",
+      "sha": "b5c41a80b1d13d49b76ed7d3888d546b87ac38af",
+      "sha256": "e11271b3535e37a28e474140eadb0ead686785e485c1a2b18356598de3cef11d",
+      "bytes": 22768
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/policy_renewal_credential_expiry_tests.rs",
+      "sha": "f0a1176a97728c5da4a9edc600f0b91680090c99",
+      "sha256": "5aa23c22d1cf37694ac8bfa2d79fe6139c61abe424ae3f3b1b510e067d49f9c6",
+      "bytes": 24700
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/policy_renewal_credential_tests.rs",
+      "sha": "07a70c57a24748213058213be445ba4b2aec6310",
+      "sha256": "917edd5675339c9290544300587c3538a5f4a7f3da6703adf117da300e013ba3",
+      "bytes": 35271
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/policy_renewal_owner_tests.rs",
+      "sha": "eaf3c3bb6287da5ec00c67f4181bfbef90adad2e",
+      "sha256": "e74da20518dee35ddd906f8758696ab7eb32bd6c13d1cc4ce748fc83b28db8d9",
+      "bytes": 12287
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/policy_renewal_recovery_tests.rs",
+      "sha": "df48cfb81248e3840c81bed3ee77d7c9063dc3de",
+      "sha256": "ed6e3cee4f4893ac6866ba9b0862157607838f27b34d919c933bbb889f8cb73e",
+      "bytes": 22225
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/policy_renewal_request_tests.rs",
+      "sha": "33a77b7730c743518d52420549af56df4121aefd",
+      "sha256": "44bb04edb1ad5f6f02569d3d077d9be6e92d48ccf007053c827f1427d0b83e92",
+      "bytes": 21649
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/policy_renewal_resolution_recovery_tests.rs",
+      "sha": "22fbe7a5b3dbc15d3037235aad0ef320524fa493",
+      "sha256": "d3bafbfd891da2dfa42a1f486ef0d5d21965a4447de866ea3aeba99146d2bf7b",
+      "bytes": 10998
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/policy_renewal_resolution_tests.rs",
+      "sha": "0bba59070ba9ab54110dba69910f58ff8fb98833",
+      "sha256": "c3ca72e00027e0837269f1f52dd0ad23f7d21fe4ad180a31bbac635d77dac525",
+      "bytes": 19853
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/policy_renewal_roster_tests.rs",
+      "sha": "4ea56c5eda0ae2d65c7f0f0004bf35b9bf7d2a2a",
+      "sha256": "be849cdd30a5f4c9f06128ebdffd055203dba227cb9c04a6528e57c46ae9e0cc",
+      "bytes": 24716
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/policy_renewal_tests.rs",
+      "sha": "ee542febe5dd80455d00eb70496059dc539b9a7c",
+      "sha256": "f5dcd1dc9aada33d2aae871d80a69330b7d5943ca99c43164058bcbd688ec27d",
+      "bytes": 29795
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/preinstallation_codec_tests.rs",
+      "sha": "3a4ec87ea3cf163389e6ea8eb02d459b1b26394f",
+      "sha256": "75de29555bfde5cc8772517875789e0c5b097d12496c7a143cbd2b72bdad1320",
+      "bytes": 3224
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/preinstallation_process_tests.rs",
+      "sha": "8dbb3f87132c2ffb054665ecc6bafa3b9f90cd0b",
+      "sha256": "5166471040cc841f0ea8d2bd3e7fabe3e5ff09271b463bfbf7db12ce948b18bb",
+      "bytes": 9523
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/preinstallation_roster_tests.rs",
+      "sha": "513150f80d2e4cc034c780ec34b97b1a95c99bb8",
+      "sha256": "1fc98006985994ce370bf9d11dff30307c6c0eb42b482032997d41aa71436a96",
+      "bytes": 6517
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/preinstallation_tests.rs",
+      "sha": "dfc45f9e1a3bef6313d67883c24efc8f4a6727a3",
+      "sha256": "036fda29663ff42505f914cc1b1997f01e6a5f86c1f404cac6cd082d47b5df41",
+      "bytes": 17926
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/preinstallation_witness_tests.rs",
+      "sha": "51178c2a3973142e6e16713e1eb064b3afa8d788",
+      "sha256": "581e4b94eb05032c998b8777b560e18cf037a4139a63de74d593e4c203a1f93f",
+      "bytes": 3463
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/renewal_connection_tests.rs",
+      "sha": "5dc37c100d4914338a53c9ef33730ad823375e5c",
+      "sha256": "ba29c69a04a8823121838479788b0cd65bc35c65ccf94585c864f14ba1188f74",
+      "bytes": 12745
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/renewal_tests.rs",
+      "sha": "70b127f7632055b5bf6d0eb04c0d9ed72eb892a9",
+      "sha256": "368665f2496d39e53942a088f07a06d4b761108a695661181041d3eba8c4ae8f",
+      "bytes": 27983
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/renewed_operations_tests.rs",
+      "sha": "ce9ce9131716bd191fba79e7b5348eed28def338",
+      "sha256": "9c4a18838e65537fb1c34a3e4ebef4321ad768cd9d3be338cd9b1ab454ab5e18",
+      "bytes": 23958
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/replacement_request_tests.rs",
+      "sha": "fd0b3e0e2faa314eb1500f0226ec0cbc3bec3909",
+      "sha256": "94c9c2b749af743c13cb58f91ba6e57ce5bcd0af343deeff82245728683b6958",
+      "bytes": 3948
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/retired_enrollment_tests.rs",
+      "sha": "927f1b50b7180a446cb45fc5167bd8b9317aa495",
+      "sha256": "91e437ffb34697c60ec40349e979f9d9192d199d4219b29614d13d94f22eda3b",
+      "bytes": 44367
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/roster_resolution_recovery_tests.rs",
+      "sha": "61896810d8cea3f235f3a2d053841ac5742fa5ca",
+      "sha256": "deffef8c3103764b5d9dd9c097162b84a6d053ccc8be1da9cecdf912087ce318",
+      "bytes": 11304
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/roster_resolution_tests.rs",
+      "sha": "71f18cbb618f144a948ae0f73ccf886d7198a739",
+      "sha256": "b55369f9a4a48cf3456d3a5243860ba8c33233ee32d9aa45701850755f4cc112",
+      "bytes": 22521
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/roster_tests.rs",
+      "sha": "735e0104ecec18e92f5db8474a0370908c3d8135",
+      "sha256": "aa5dfe681cad6b7dc172eea00cfc3997786c34294ece08aa14da8b7a0c92a011",
+      "bytes": 36112
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/tests.rs",
+      "sha": "0ee7e6733f52c335eb628c6ae5a80e970642bef6",
+      "sha256": "c93cfe79c2163426bf440f4b2ff8df00a472d9dd5c22fb844d007c4ee265a08e",
+      "bytes": 49301
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_cancellation_tests.rs",
+      "sha": "28615182320d732e4daa4478157958774d35308c",
+      "sha256": "5697b9247aea0c89e0f1929152485008fb797b81972c1277b1eb0b96e649ecbf",
+      "bytes": 25490
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_credential_request_tests.rs",
+      "sha": "2d4fc8ba7d1eff320f1090d877d97ed26073e995",
+      "sha256": "e037204d18fe8424c065d323c56ec06a3e966dfcda8272b291757e1897fddb44",
+      "bytes": 10241
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_credential_roster_recovery_tests.rs",
+      "sha": "10a088e804dab1ce45124986c12864d0c25c8e5b",
+      "sha256": "2d0e42662e1e839a11f4771228ed505381a331d179b7f9ae50e79c19dc48b177",
+      "bytes": 14956
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_credential_roster_tests.rs",
+      "sha": "159ed20aae049c671520a5cf0866611850a2e394",
+      "sha256": "bf7c4119fc326d7fd7ff8fd1fd34c2543d812c3a63a434e7e9f60d557a702640",
+      "bytes": 7967
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_handoff_tests.rs",
+      "sha": "7b12cf0761637c871c0390ce727a4da1989076c9",
+      "sha256": "bf3481bfc64921d72fd545699d09b6dae4f542ad67a4a80d37d79f4615134de8",
+      "bytes": 5847
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_independent_policy_operational_tests.rs",
+      "sha": "eddb4487151eea70f19fb5778902e450f7201ddd",
+      "sha256": "bdcba74891a53f10b2dad11a81b6f42a511803cb758834c7f673d64772c032b9",
+      "bytes": 28720
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_independent_policy_process_tests.rs",
+      "sha": "9cfe234e382b21cbd6252c87a635473f37c98c68",
+      "sha256": "9d7b041c8d50672ba473353be2e274ebf65dc00a1b01cec998aae89f987a2314",
+      "bytes": 10302
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_independent_policy_tests.rs",
+      "sha": "0fdf8c5a551324cbde34c0f79d2c327fa44c369f",
+      "sha256": "a3dab72830409d8bfbfe1fe73ab32af8b43bdc5ee94e0fb8caaeadbd8c5463e9",
+      "bytes": 27159
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_independent_policy_unprepared_process_tests.rs",
+      "sha": "efda99784a44252e4d2955ac4c6fc39b7786e8c2",
+      "sha256": "1b8e0fb5120d77a57cef7beaa3083ffcf31ec22dab7d6a7aaee5e3ed15737eac",
+      "bytes": 7223
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_independent_policy_unprepared_tests.rs",
+      "sha": "91d1d00f359fd0e4a06b0314fda9b8286f4784fe",
+      "sha256": "3a35a566a93f98869ef8d8b356f91c32d0f0ae4a117c9a93f2e03d25e910d14b",
+      "bytes": 13247
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_joint_roster_recovery_tests.rs",
+      "sha": "039cf436f32132ba5224f9092eb40d8972df9d76",
+      "sha256": "42179697960c15b015a0bcc1817123a264914eea636d1be6cb5f39386e98380b",
+      "bytes": 14904
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_joint_roster_tests.rs",
+      "sha": "26bea85ebb262a29ad7682771c7fffbce1b17a71",
+      "sha256": "52f81a618c151db08b4d466dd826ea0a7a9d6be842f4a8bb69e142a1e3c94fb8",
+      "bytes": 10434
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_peer_roster_tests.rs",
+      "sha": "f201f8de3794e65430b41520abbc68e2ce3370ad",
+      "sha256": "727b610030c7b63d5d4174d177a1ea824815c7672f113c14d5eba42288b681a1",
+      "bytes": 12741
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_pending_write_policy_tests.rs",
+      "sha": "312503c7bac5c5a2aa6a9b5d73cb1bde1bb3254e",
+      "sha256": "ec022092ffd353c3915d79e07f5d6c42df034a3929df118eb027ea1a4b64b253",
+      "bytes": 7992
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_pending_write_recovery_tests.rs",
+      "sha": "094616eb3f0b5c37e51a5bf7d02d4d71b9d38db8",
+      "sha256": "be0b51c27a2df17fdc3ef202656bccebb32a3408c66cab6f574773101312caa2",
+      "bytes": 21624
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_policy_cancellation_tests.rs",
+      "sha": "4ef5e1547f538e8ed8046d892948909bdfcbd1bd",
+      "sha256": "61dd72cbaec7ffa86ac644a24cd484f4809be5d1a28512575b3b6d6b26cc1e15",
+      "bytes": 25692
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_policy_credential_composition_tests.rs",
+      "sha": "f0ad3797378b19edb93e59d53b02ad19231647a3",
+      "sha256": "9d25539607ad748154d55c4ae1822418a54fda16086a9a157e54bf1787e6b8a4",
+      "bytes": 12138
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_policy_credential_cycle_process_tests.rs",
+      "sha": "faa71e413f56f2c6f206be5c52f93bc7c034cb85",
+      "sha256": "bc8b28c5573ec6120e7c7f0ede636cddad0d3976237abddc87e0ec08a92b4060",
+      "bytes": 11803
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_policy_credential_cycle_retirement_tests.rs",
+      "sha": "8d4ff4bee75508070a8c09d18495c390e5f39119",
+      "sha256": "434d7f562d240cc8f389d582724d893149ead1bba95980ef051f45ba6c3e82c8",
+      "bytes": 7056
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_policy_credential_cycle_tests.rs",
+      "sha": "207c13df55ef90331a5cc0412ddefd2a9d0d791f",
+      "sha256": "9fd08c5515967cd4b5b3cec219d4d877ed75f8203a8c34d1a7d3d1ba8c5c82f5",
+      "bytes": 14119
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_policy_fanout_tests.rs",
+      "sha": "d3396408d2961123b5090993d076d44f2213ce8f",
+      "sha256": "003c583f6ef42beffa774acc7194806197ca506adba32c29ee7447615e56b452",
+      "bytes": 14622
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_policy_session_managed_tests.rs",
+      "sha": "f74b570ad86af5214c16a8aabc3a849a8bf48b8f",
+      "sha256": "c32a8436da6476a841b236d47b106c0d22406d1a4a5c72fa5314d440830d7a18",
+      "bytes": 4338
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_policy_session_tests.rs",
+      "sha": "92bfac09d0676f75e9757acf871b72108208c54a",
+      "sha256": "ca52d6a2004ca7f3775a0cbb426a6d6f9913700746b340eb60733b2f35987428",
+      "bytes": 21370
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_policy_transaction_tests.rs",
+      "sha": "8555aef007238e203af67b1c74a328155090cfa3",
+      "sha256": "85c335c4de6bb4a64e0f3a8ddbb0728b3e48ae179b54643d73215b78b0ace6b7",
+      "bytes": 25419
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_recovery_renewal_tests.rs",
+      "sha": "100e233c0be526371388db2df9bacda7a5fb5b65",
+      "sha256": "f75505f9dab93aedeeb083ec8959a5f9173672634a88d7bd6a1720e92d5a221a",
+      "bytes": 18317
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_renewal_tests.rs",
+      "sha": "388acff1ea6d263872d152a35198212874ea40ca",
+      "sha256": "fc35431e4eaccf5485159493cb11846a4828dcecd8f854c56d9d1252102ecfed",
+      "bytes": 70684
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_roster_atomicity_tests.rs",
+      "sha": "0e17e20ccd4222c7470185b23bd9544ab208b4d8",
+      "sha256": "af61f89c6bd591ce126adf669c1581c3fb032bb6113fe40eb626d7e7026e7a41",
+      "bytes": 5223
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_roster_enrollment_process_tests.rs",
+      "sha": "7b4a69e5deb252c15924d49c22a89281473a43db",
+      "sha256": "309caf311f494c3ff6f2a2113fdc638f79400a3e9c24806ca2b863c5fd164a72",
+      "bytes": 15400
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_roster_enrollment_tests.rs",
+      "sha": "82247878f4014bcfdc2124e92a50add74c43634d",
+      "sha256": "021bbc9df5af3d69211ba8b95ec7b5d7b94b91ea359d1c0ceddd8a018098b015",
+      "bytes": 31328
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_roster_journal_tests.rs",
+      "sha": "2a7cb7f8aeddd78dc21bb0003d28fd604d3fb304",
+      "sha256": "084de9a11be032037362cf3e7754fb49e4660f35db756c662c1d9c8271f3e4fd",
+      "bytes": 23086
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_roster_operational_tests.rs",
+      "sha": "13d7ff34d8bec18a294ce07ce05beb72b67e7acc",
+      "sha256": "53070a7be5281a21c9f829bc28d9b93cfe6c5c712ba778b083cedb16ff9e0d01",
+      "bytes": 39599
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_transfer_cancellation_tests.rs",
+      "sha": "3cc88390a68335dc3a1d8f78462ebc0f6c7f89b2",
+      "sha256": "29e8c9f5df48d70a678958542aa1eb7cf8a2daca176b9e1f4cbab68e2642ed1e",
+      "bytes": 7801
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_transfer_credential_tests.rs",
+      "sha": "5d37dc3a08c50cf4001055f65d0e16d114a608ba",
+      "sha256": "c6569a05f8a62826ce3c0cdf94f369fd1ba5f71e2bdc8dbb18187ba0b5c88bf7",
+      "bytes": 7690
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_transfer_joint_cancellation_tests.rs",
+      "sha": "52fcd53a4e48a5cf003ec44586169adaa3138aff",
+      "sha256": "721ed9bb9411e16825fb253c0f544da709ec5eca8a0fdece84fe4b167dd59c3f",
+      "bytes": 5510
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_transfer_policy_tests.rs",
+      "sha": "a5c0f60a08e3248b49927ada0c5fd3a541e366ca",
+      "sha256": "c40a8644dad5ff73da67f42f74de74dc316cf36e9c79b5ef42b82c4185d59537",
+      "bytes": 10527
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/enrollment/witness_transfer_roster_tests.rs",
+      "sha": "2301077feeb48363dad9415421a3c7fe7d678f42",
+      "sha256": "ff2bdadab648a432b56b300d7e3e31c5afcf33c20aeb0a997af5e92ed12b6c3c",
+      "bytes": 6754
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/identity/renewal/tests.rs",
+      "sha": "62b62ebeb27659164fc61db36ab40f9863df6683",
+      "sha256": "0cac34d71160045aa8b2377be156218b71b2fc26b400201660dd30590277f9e5",
+      "bytes": 25697
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/installation/retired/tests.rs",
+      "sha": "73be815c7170fc21e711d087a7c914a7a6818b9f",
+      "sha256": "729be40c7fd3b3aea5a04a9251623b5a148a0f587cecf99be7fa2accc396a648",
+      "bytes": 61708
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/installation/retired/tests/erasure.rs",
+      "sha": "e779027463f05292e8cffeed3086c6e527fdaf73",
+      "sha256": "09e064438ff565150c31eb5d702dabd16aeab25dbb424037fbb1b13109557bce",
+      "bytes": 16105
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/installation/tests.rs",
+      "sha": "cf30b7f48e9396c39b871b72607617b759065d09",
+      "sha256": "866b89f772f96dfeb4137c583e46bbe53056d64c7c7d1ab3a04b7d05627b888b",
+      "bytes": 35266
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/installation/tests/recovery.rs",
+      "sha": "b82c496e9e16fd467d4331a1a69dbe969d75f854",
+      "sha256": "2f1db2f4aa219263a455953877198eb8ae2eb511a3a0a8a242d34af2f176ec45",
+      "bytes": 14443
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/installation/tests/reopen.rs",
+      "sha": "06699536610bb09f3ff96f9af60b1320836120dd",
+      "sha256": "cd49710566b638e9d97def04bfad018152334245767faaa6d3296f427a6eb5bc",
+      "bytes": 33353
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/installation/tests/reopen/account_authority.rs",
+      "sha": "012c150cda622139fc0cad48c07553005848e339",
+      "sha256": "006cd82f0195ca3e4743e697ce553108ed3894e903b027b4339787f6dba83168",
+      "bytes": 9134
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/installation/tests/reopen/peer_roster_service.rs",
+      "sha": "150888306575c78086bc45418b17d2fdd84b3a53",
+      "sha256": "de9bff2cf67281524a049cdfec8dc3438ccc21925d5d830378aa062dad6f402f",
+      "bytes": 2119
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/installation/tests/reopen/policy_continuation.rs",
+      "sha": "bf7962e2b33e96494ad10423b26d8a0f19638138",
+      "sha256": "1f13e11a8bc777f51fc84a3828c16e9b7e6b69468a0cf3f3cf304928dd6313db",
+      "bytes": 28983
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/installation/tests/reopen/renewal.rs",
+      "sha": "9a7dbd8dd5507a1a1bfb119d5b770aefb40416ca",
+      "sha256": "260e255a659f3e26d5b5895856a039f5ed7bdc569f13f60c5b8d8980e2771ae3",
+      "bytes": 9313
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/native_transport/socket/tests.rs",
+      "sha": "3e9f08935c72a55734a57fe88163b8a60727a00a",
+      "sha256": "b330c1e4b9fdf76356dab4af6982fe225044255162ae1e148c7e679e00124d33",
+      "bytes": 3613
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/session_archives/tests.rs",
+      "sha": "8a3ba92881e98156fd7b6aaf2fdf574e071a8561",
+      "sha256": "6ca857ec9d5af502f4fa7198579377e0cf4f4fc854111d5c6b652901056fc60c",
+      "bytes": 10762
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/session_exchange/tests.rs",
+      "sha": "22b4f3ca16d3319941cf9f35f790e33bfd6074d9",
+      "sha256": "30b72ea31d1632fd5e264c58894144e31cfcc5b65c368dcb3645486b54c8b4f4",
+      "bytes": 25720
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/session_exchange/tests/account.rs",
+      "sha": "58bcb80cbfa7835b7a0f4fdde0e4e764a658f926",
+      "sha256": "db76b558cc46d5731f183c25dc98699a3b70939df1c1f1d31e6554f4b242b895",
+      "bytes": 12461
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/session_exchange/tests/account/recovery.rs",
+      "sha": "1f1f35c8680066a6e5e5ae5b560570ca3ab36a9f",
+      "sha256": "2837b7ba33fedcac74ad3d0e2ea9a260334a44453637fb29c1f411ac9a64e41c",
+      "bytes": 5723
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/session_exchange/tests/control.rs",
+      "sha": "dfd37c14b6220a71725263be99b56a49d7ef5cc1",
+      "sha256": "a296a6336a3d132a01502fc22b6ff764fd229d91247da86c3bba3f10a8db0859",
+      "bytes": 15441
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/session_exchange/tests/delivery.rs",
+      "sha": "43d6b33e573f6aa0890961927a754220080dfa29",
+      "sha256": "59a2a08d2e10b69e19072945c25b6367af3be7a15c2199e36b866e97cb189c87",
+      "bytes": 5073
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/session_policy/continuation/tests.rs",
+      "sha": "971a0e489aaacb6b7c4642f334f9cdc32d33446b",
+      "sha256": "0688867a62fb44ca264c92bf3f669fc4c5595c9f39a7f88f8f49c5b7e68f1b00",
+      "bytes": 20536
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/session_policy/renewal/tests.rs",
+      "sha": "5fc341a595027ace5899619f8612a712743ec027",
+      "sha256": "5194f54f8e4e97d8a8d8c6a90bce04e882446dfb04b9114df1904fd7e1676f03",
+      "bytes": 20499
+    },
+    {
+      "path": "research/continuity-identity-candidate/src/tests.rs",
+      "sha": "2ff06965ae559271da7964a69907201e317c298d",
+      "sha256": "3001bac603b2066399b45d9617238139fa29be40ac33d674498cc3587ad5f64b",
+      "bytes": 73720
+    }
+  ]
+}

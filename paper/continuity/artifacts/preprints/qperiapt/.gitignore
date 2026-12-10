@@ -1,0 +1,11 @@
+renders/
+standalone-check/
+archive-check/
+prepared/*.aux
+prepared/*.fdb_latexmk
+prepared/*.fls
+prepared/*.log
+prepared/*.out
+prepared/build-console.txt
+!build-records/*.log
+!build-records/*.fls

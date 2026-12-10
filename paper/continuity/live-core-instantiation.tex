@@ -1,21 +1,23 @@
 \subsection{A native live-core instantiation}
 \label{sec:live-core-instantiation}
 
-The next-rekey comparison has a concrete record cost on the authoritative
-live-session profile. Its application owns plaintext-bearing Send and
-delivery; the network interface includes exact Resume, active control and
-message processing, ACKs, status and public commitments. Storage follows
-the native immutable-image and pending-intent history through failed writes,
-process loss and reopening. Captures of old or unrelated records remain
-available. A complete post-cut target-session acquisition invokes the
-original eligibility stop. The selected successor-root and next-chain-seed
-projections use the ownership and phase checks of the joint continuation.
-The partial secret-field interface consists exactly of these two named,
-phase-checked projections; other record acquisitions return the declared
-complete objects. These observations and the private-application/Resume
-boundary define the core's complete call surface. The retained live-profile
-artifact records their source correspondence in
-Appendix~\ref{app:joint-artifacts}.
+The next-rekey theorem expresses its bound in terms of the native
+record-comparison cost. We now bound that cost for an authoritative live
+session. The application supplies the plaintext to Send and receives the
+delivered payload. The network can request an
+exact Resume, process control and message traffic, obtain ACKs and
+inspect statuses and public commitments. We follow the journal's
+image and pending intent through write failure, process loss
+and reopening.
+
+An adversary can still acquire old or unrelated records. An intact
+target-session version first saved after the cut triggers the original
+eligibility stop on acquisition. The only partial secret-field replies
+are the selected successor root and next chain seed, subject to the
+ownership and phase checks of the joint continuation. Other acquisitions
+return their declared complete objects. These operations define the
+observation interface used here. The component, root and traffic source
+map in \emph{Supporting evidence} maps each to the native source.
 
 This core obtains all its replies through the record, primitive and
 application interfaces already constructed. Its ordinary calls expose
@@ -42,7 +44,7 @@ cover every corresponding comparison world. Define
 \end{split}
 \label{eq:live-core-record-cost}
 \end{equation}
-The second term is the private-wire structural-equality comparison of
+The second term bounds the private-wire structural-equality comparison of
 Corollary~\ref{cor:real-to-opaque}; it is zero when that equality interface
 is absent. Copies and exact pending-target application retain their
 original sealing handles. Atom-free rows have $d_{j,i}=0$.
@@ -71,7 +73,9 @@ Attribution is evaluated in the original native experiment.
 The live-profile representation invariant follows the original reservation,
 saved-version and sealing handles through each native transition. On its
 stopped interface, the materialized record machine has exactly the native
-outputs and storage outcomes. Corollary~\ref{cor:real-to-opaque} and
+outputs and storage outcomes. Appendices~\ref{app:native-induction-relation}
+and~\ref{app:native-output-coverage} give the invariant and the complete
+return-value correspondence. Corollary~\ref{cor:real-to-opaque} and
 Appendix~\ref{app:primitive-inputs} therefore give
 $\rho_j\le2\varepsilon_{{\rm rec},j}$. The core's complete captures use
 the existing acquisition stop, and its remaining replies use the declared
@@ -80,8 +84,8 @@ facts into~\eqref{eq:cb-native-bound}.
 \end{proof}
 
 \paragraph{Source selection and attribution.}
-The attribution term distinguishes two actual interfaces. In the general
-experiment, the selector may name any original reservation handles with
+The attribution term depends on how the selector identifies its sources.
+In the general experiment, the selector may name any original reservation handles with
 the required session, epoch and role metadata. For example, a generation
 reservation $g_1$ may be installed in a transaction-private
 \texttt{Plan::Key} whose first persistence fails before a complete pending
@@ -97,11 +101,12 @@ attribution. Every control signature and transcript hash in this trace is
 honest. This execution is already charged by
 $\eta_{\rm attr}^{\rm nat}$ in the general theorem.
 
+To bind selection to the source that actually produced the traffic material,
 Section~\ref{sec:executed-source-attribution} defines an executed-slot
 selector that registers $g,a$ before their first private KEM computations
 return. A retained-plan induction preserves those original slots, and the
 complete signed-body and wire bindings associate an accepted allocation
-with them. Its signature experiment retains original signing randomizers
-and exact resumptions. That selector receives the explicit signature/hash
+with them. The accompanying signature experiment preserves original signing
+randomizers and exact resumptions. The executed-slot selector receives the explicit signature/hash
 bound in~\eqref{eq:executed-attribution-cost}; the general metadata selector
 in~\eqref{eq:live-core-next-rekey} retains its original attribution term.

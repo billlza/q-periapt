@@ -1,0 +1,29 @@
+% Complete experimental methods, symbolic inventory and source maps.
+\RequirePackage{xr-hyper}
+\input{preamble}
+\externaldocument[main-]{build/joc-submission}[continuity.pdf]
+\externaldocument[extensions-]{build/supporting-extensions-submission}[supporting-extensions.pdf]
+\hypersetup{pdftitle={Persistent Randomness Reservations: Supporting Evidence}}
+
+\begin{document}
+\title{Persistent Randomness Reservations: Supporting Evidence}
+\author*[1]{\fnm{Ziang} \sur{Li}}\email{2403871950@qq.com}
+\affil[1]{\orgdiv{Department of Engineering}, \orgname{Durham University},
+  \orgaddress{\city{Durham}, \country{United Kingdom}}}
+\abstract{This companion retains the complete experimental methods and
+tables, the checked symbolic transition system and historical query
+disposition, and the source and evidence maps used by the main manuscript.
+Each measurement keeps its original execution identity. The main
+manuscript presents the research questions and principal observations;
+the material here supplies their detailed reproduction record.}
+\maketitle
+\appendix
+
+\input{supporting-experiments}
+\input{symbolic-model-specification}
+\input{symbolic-query-completion}
+\input{artifact-map}
+\input{pcs-evidence}
+
+\bibliography{references}
+\end{document}

@@ -1,0 +1,49 @@
+{
+  "reference_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f",
+  "original_prefix_sha256": "3b5cda38b0a883c1aa0ef52257630ff9f68bd147ea52f20defce5b125e0f906a",
+  "original_rules": 20,
+  "original_equations": 11,
+  "original_restrictions": [
+    "Equality"
+  ],
+  "records": [
+    {
+      "file": "initial_epoch_counter_is_zero.restricted.input.spthy",
+      "target": "initial_epoch_counter_is_zero",
+      "original_prefix_identical": true,
+      "original_formula_identical": true,
+      "added_restrictions": [
+        "Completion_No_Control_Receives",
+        "Completion_One_Application"
+      ],
+      "sound_transfer": "restricted trace set is a subset of original trace set"
+    },
+    {
+      "file": "two_rounds_with_complete_phase_anchors_is_executable.restricted.input.spthy",
+      "target": "two_rounds_with_complete_phase_anchors_is_executable",
+      "original_prefix_identical": true,
+      "original_formula_identical": true,
+      "added_restrictions": [
+        "Completion_One_Application",
+        "Completion_Unique_Receive",
+        "Completion_Unique_Send",
+        "Completion_One_Setup"
+      ],
+      "sound_transfer": "restricted trace set is a subset of original trace set"
+    },
+    {
+      "file": "delayed_receipt_exposes_pre_cut_epoch_two_reservation.restricted.input.spthy",
+      "target": "delayed_receipt_exposes_pre_cut_epoch_two_reservation",
+      "original_prefix_identical": true,
+      "original_formula_identical": true,
+      "added_restrictions": [
+        "Completion_One_Application",
+        "Completion_Unique_Receive",
+        "Completion_Unique_Send",
+        "Completion_One_Setup"
+      ],
+      "sound_transfer": "restricted trace set is a subset of original trace set"
+    }
+  ],
+  "corrected_counter_theorem_uses_original_unrestricted_model": true
+}

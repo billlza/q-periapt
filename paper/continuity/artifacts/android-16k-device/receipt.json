@@ -1,0 +1,52 @@
+{
+  "provenance_sha256": "78ca54222f61de70903cabd8678fcedf4ad247d91133da7a815f014314221b77",
+  "provider": "Samsung Remote Test Lab",
+  "slot_source": "Operator-observed Samsung reservation labels",
+  "collection_date_utc": "2026-12-06",
+  "clock": "Samsung device logger local timestamps, timezone unspecified in the TSV",
+  "observed": "Native Android page size and installed APK digest from the independent launcher. The unmodified release APK emits the completed test count using the same UUIDv4 run identifier.",
+  "profiles": [
+    {
+      "profile": "full",
+      "reservation_slot": "KR3",
+      "signed_release_apk_sha256": "2e0f3dbcbb4faf1c91887ed60053a0e107f68fa36aa6b2b9fb62b7d36a00ed3b",
+      "run_id": "3b1eda8824684252868e5f1ed13a040c",
+      "device": {
+        "model": "SM-A566B",
+        "api": 36,
+        "abi": "arm64-v8a",
+        "page_size": 16384
+      },
+      "observed_pass_count": 3,
+      "expected_test_names_from_release": [
+        "sdkOwnersAndPurposeKeys",
+        "sdkExpertCancellationAndInputSnapshot",
+        "sdkSignedPolicyRevocationAndRecovery"
+      ],
+      "samsung_tsv": "full.samsung.tsv",
+      "samsung_export_sha256": "af13a0b8bfdd7192ec7c853a07f0d87d9c271e6fcc75678bdbd326aefdfcdcfa"
+    },
+    {
+      "profile": "minimal",
+      "reservation_slot": "KR4",
+      "signed_release_apk_sha256": "35d83afac5ebd9e8ee72ed15f65d32f0da63cb46f6dcf294078954738318b90a",
+      "run_id": "dc018bdc37f64d31886d521870b96e09",
+      "device": {
+        "model": "SM-A566B",
+        "api": 36,
+        "abi": "arm64-v8a",
+        "page_size": 16384
+      },
+      "observed_pass_count": 1,
+      "expected_test_names_from_release": [
+        "runtimeVersionOnly"
+      ],
+      "samsung_tsv": "minimal.samsung.tsv",
+      "samsung_export_sha256": "a570b36bc66090d0be49253c43b46ff9b3eefc2c3eed5e465614c41614d96fc4"
+    }
+  ],
+  "launcher_uncompressed_entry_sha256": {
+    "AndroidManifest.xml": "cf003f174fb87f3bdcc138c9bbaf07c4be206d68404a9cbe0d0c1d9bbd02d036",
+    "classes.dex": "2ba53a06d881a5e0a82bf1d71c3cbea9fe3225a1e780e15887cfd487ab732fb6"
+  }
+}
