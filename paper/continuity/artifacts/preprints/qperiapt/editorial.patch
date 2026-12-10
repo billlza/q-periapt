@@ -1,0 +1,372 @@
+--- a/paper/q-periapt.tex
++++ b/paper/q-periapt.tex
+@@ -25,87 +25,32 @@
+ \DeclareFontShape{OT1}{ptm}{bx}{it}{<->ssub * ptm/b/it}{}
+ \DeclareFontShape{OT1}{ptm}{bx}{sl}{<->ssub * ptm/b/sl}{}
+ \DeclareFontShape{OT1}{ptm}{m}{scit}{<->ssub * ptm/m/sc}{}
+-% Camera-ready bad-box thresholds: tolerate sub-4pt overfull (imperceptible, < the 0.06in margin)
+-% and the loose lines intrinsic to ragged narrow table cells, so the compile log is clean.
++% Preserve the historical 1pt overfull threshold and badness-reporting settings.
++% These inherited settings are disclosed in the accompanying verification report.
+ \hfuzz=1pt
+ \hbadness=10000
+ \vbadness=10000
+ 
+ \begin{document}
+ \title{Proof-to-Byte: Assumption-Minimal, Cross-Substrate Binding Assurance for PQ/T Hybrid KEMs}
+-\author{Anonymous Author(s)%
+-\thanks{Submitted to IEEE TDSC; author and affiliation omitted for double-blind review.
+-An anonymized, history-free review artifact must be supplied through the editor; its public URL is
+-withheld to preserve anonymity.}}
+-\markboth{Submitted to IEEE Transactions on Dependable and Secure Computing --- under double-blind review}{}
++\author{Ziang~Li%
++\thanks{Department of Engineering, Durham University, Durham, United Kingdom.
++Correspondence: \href{mailto:2403871950@qq.com}{2403871950@qq.com}.}
++\thanks{Unpublished preprint draft, prepared 2 December 2026 from the
++historical source snapshot identified in Section~\ref{sec:intro}.}}
++\markboth{Unpublished preprint draft --- 2 December 2026}{Li: Proof-to-Byte}
++\hypersetup{pdftitle={Proof-to-Byte: Assumption-Minimal, Cross-Substrate Binding Assurance for PQ/T Hybrid KEMs},
++ pdfauthor={Ziang Li}, pdfsubject={Unpublished preprint draft; prepared 2 December 2026}}
+ \maketitle
+ 
+ \begin{abstract}
+-Post-quantum hybrid key-encapsulation (PQ/T KEMs---a lattice KEM combined with an elliptic-curve
+-KEM) is being deployed across TLS, Signal, and MLS faster than its \emph{deployment safety} can be
+-assured: the same period has seen side-channel breaks (KyberSlash), binding / re-encapsulation
+-breaks (PQXDH; Schmieg's ML-KEM malicious-key binding failures), and a widening gap between what a
+-hybrid's \emph{specification} guarantees and what its compiled, multi-platform \emph{implementation}
+-actually does. We present Q-Periapt, an assurance suite for PQ/T hybrid KEMs built on one principle:
+-\emph{a security property is only as trustworthy as its weakest realization}.
+-
+-Its combiner, ContextBound, achieves \emph{combiner binding} (\mbox{MAL-BIND-K-CT} and
+-\mbox{MAL-BIND-K-PK}) reducing to collision-resistance of SHA3 \emph{alone}---with no binding
+-assumption on the component KEMs---machine-checked in EasyCrypt as a containerized,
+-pinned-source hard CI gate. The
+-\emph{modeled} combiner is implemented once in a Rust \code{no\_std} core. Its pinned output
+-was checked on predecessor source in the deterministic OS/ISA conformance cells reported in this
+-paper (four ISA targets executed---one under qemu-user---and one cross-compiled); the migrated source
+-requires fresh execution. Native ABI~2 product adapters instead exercise signed-policy/context
+-semantics, round trip, rollback, and failure atomicity without exposing caller-controlled seeds or
+-raw combine operations. The artifact supplies a six-method conformance matrix and a self-validating
+-source$\to$binary constant-time probe configured to discriminate a zero ML-KEM secret path from a
+-synthetic planted secret-indexed leak; its migrated-backend result is pending. A
+-machine-checked \emph{separation map} then pins down which combiner inputs are load-bearing, and
+-where the lean X-Wing shape, instantiated over ML-KEM's expanded-\code{dk} serialization, is exposed
+-while ContextBound is not---deployed seed-\code{dk} X-Wing is unaffected.
+-
+-We are explicit about novelty: the binding \emph{fact} follows from recent results; our
+-contributions are this separation theorem and the \emph{conjunction}---an assumption-minimal
+-(for the combiner-binding property), machine-checked result tied by conformance (not mechanized
+-refinement) to one implementation across a heterogeneous deployment surface, with reproducible gates
+-that catch the failure classes that have broken deployed hybrids. A signed, monotonic policy is
+-resolved into one authenticated suite/profile/key-format decision whose digest is absorbed into the
+-application context. A machine-verifiable claim ledger keeps mechanized, conformance, device, and
+-performance evidence separate. A source-bound, matched-backend single-host gate accepts only
+-controlled runs whose proof digest matches the live canonical source tree. Authoritative JSON is
+-strict-parsed from bounded regular-file snapshots, and selected-proof hashing and semantic
+-validation consume the same bytes; release matrix and performance-budget policy are verifier-fixed,
+-not proof-selected. Repository provenance ignores local Git excludes, rejects ignored Python
+-bytecode, and dispatches verifier source under isolated/no-site CPython with a fresh private cache
+-prefix; this is canonical source-input consistency after fixed generated-prefix exclusions, not a
+-hermetic build-input, interpreter, or host attestation. Specification-to-
+-implementation refinement and cross-device/end-to-end performance parity remain
+-explicitly pending; the historical device observations below retain their original scope. The current research-alpha release graph uses
+-target-selected \code{mlkem-native}~v2.0.0 through a dedicated Rust/C boundary,
+-plus pinned \code{fips204}~0.4.6, \code{sha3}~0.12.0 and \code{shake}~0.1.0. Exactly five
+-little-endian AArch64 Apple/Linux/Android targets use upstream native arithmetic.
+-The arm64 macOS and arm64 iOS-simulator slices select an Armv8.4-A SHA3 FIPS~202
+-assembly profile; the iOS-device, Linux and Android slices retain Armv8-A scalar
+-FIPS~202 assembly. Under the default feature set, every other target, including
+-Wasm, uses portable C; this default mapping has no runtime CPU dispatch.
+-A separately enabled GNU/Linux x86-64 native candidate dispatches after CPU/OS
+-capability checks and has independent qualification records. ABI~2, key and wire
+-contracts are unchanged. That migration changed the canonical source
+-digest, so all portable-derived package, device, performance, and binary-CT results
+-are historical evidence; no clean source-bound replacement timing, device, or
+-binary-CT measurement is claimed here. The historical working-tree footprint capture reported below
+-is a platform/toolchain-specific diagnostic for its recorded cohort, not current release provenance.
+-The current Rust workspace declares \code{0.2.0}; Continuity remains an unpublished
+-candidate. The historical \code{v0.1.5} Apple XCFramework GitHub release was published
+-on 2026-09-05. A pre-publication package-ready contract
+-alone does not prove crates.io upload-API acceptance,
+-crate-name ownership, publishing credentials or authorization, server-side policy acceptance,
+-or a registry receipt. Receipt-gated, attestation-bound stable GitHub targets cover
+-an Apple XCFramework revision and an Android/Linux platform distribution; the
+-unsigned Windows output remains an unsupported CI diagnostic outside that asset set.
+-No unverified registry publication, code-signing beyond the Apple lane, physical-device
+-coverage, or production release is claimed.
++Hybrid key encapsulation combines post-quantum and traditional components, while transcript binding also depends on the combiner's fields, secret-key representation, and implementation. Q-Periapt connects these choices through a machine-checked binding kernel, one Rust core, and reproducible conformance and assurance instruments. Its ContextBound combiner absorbs both component secrets, public keys, ciphertexts, and an explicit application context. An EasyCrypt proof reduces its malicious-key ciphertext and public-key binding properties to SHA3 collision resistance under injective encoding, without a component-KEM binding assumption.
++
++A mechanized separation map identifies which fields are necessary in the modeled settings. In particular, omitting the post-quantum public key admits a probability-one binding counterexample for expanded ML-KEM decapsulation keys; the seed-key case remains separate. Context omission fails the defined context-wrapper game, and ciphertext omission is safe only under the stated injectivity condition.
++
++The same core supports deterministic and semantic conformance tests across language and platform interfaces, an authenticated monotonic policy path, and a binary constant-time discriminator with a planted-leak control. Historical predecessor-source measurements provide four executed ISA targets, one additional cross-compiled target, and a private-use TLS integration study. Those measurements retain their recorded source and host scope after a backend migration.
++
++The contribution is an auditable connection between the binding model, encoding-level separations, and implementation evidence. The source-to-model connection is established by conformance tests, and the artifact records the proof, test, and measurement provenance for each result.
+ \end{abstract}
+ 
+ \begin{IEEEkeywords}
+@@ -117,18 +62,32 @@
+ \IEEEPARstart{T}{he} migration to post-quantum (PQ) key establishment is being done
+ conservatively, through \emph{hybrids}: a PQ KEM (ML-KEM~\cite{fips203}) run alongside a
+ classical KEM (X25519), with the two shared secrets combined so that the session key is
+-secure if \emph{either} component holds. Hybrid KEMs are now shipping in TLS~1.3
+-(\code{X25519MLKEM768}), in Signal's PQXDH and subsequent Triple Ratchet,
+-and in MLS; the MLKEM768-X25519 construction historically known as X-Wing is now
+-specified, unchanged, in a CFRG Internet-Draft~\cite{concretehybrid,xwing}.
++secure if \emph{either} component holds. Deployment examples include TLS~1.3
++(\code{X25519MLKEM768}) and Signal's PQXDH and subsequent Triple Ratchet
++\cite{rfc10024,pqxdh,signalspqr}. The MLKEM768-X25519 construction historically
++known as X-Wing is specified in the cited CFRG Internet-Draft~\cite{concretehybrid,xwing}.
++
++\paragraph*{Version and evidence scope}
++This unpublished preprint was prepared on 2 December 2026 from repository
++snapshot \href{https://github.com/billlza/q-periapt/tree/228c944fc476e3e57d6c08063cacb19bca5b360e}{\code{228c944f}},
++dated 7 November 2026. Its binding results, separation cases and reported
++measurements retain that source identity and the original experiment cohorts.
++Statements below about backend versions, release state and outstanding
++qualification describe that snapshot. The companion Continuity manuscript
++\cite{continuity} separately develops persistent-record exposure, crash recovery
++and online selected-message security through its own definitions, simulations
++and proofs. The combiner-level results here provide prior binding evidence for
++that development.
+ 
+ \paragraph*{The gap this paper addresses}
+-Hybrids are being deployed faster than their \emph{deployment safety} can be assured, and the
+-failures of the last two years were realization-level, not failures of the underlying hard
+-problems. \emph{(i) Side channels.} KyberSlash~\cite{kyberslash} showed that secret-dependent
++Implementation and specification analyses show why deployment assurance must
++track the realized code and protocol assumptions alongside the component hardness
++assumptions. \emph{(i) Side channels.} KyberSlash~\cite{kyberslash} showed that secret-dependent
+ timings in widely-used Kyber/ML-KEM implementations leaked the secret key---a property of compiled
+ code that a source-level constant-time argument does not by itself settle. \emph{(ii) Binding.} The
+-PQXDH protocol admitted a re-encapsulation issue, and Schmieg~\cite{schmieg} proved that ML-KEM, in
++PQXDH specification analysis identified a re-encapsulation issue; the affected
++specification cases were not exploitable in the Signal application because of its
++implementation choices~\cite{pqxdh}. Schmieg~\cite{schmieg} proved that ML-KEM, in
+ the FIPS-203 \emph{expanded} decapsulation-key form many libraries store, is neither
+ \mbox{MAL-BIND-K-CT} nor \mbox{MAL-BIND-K-PK}---so whether a hybrid binds its transcript can depend
+ on a serialization choice made three layers down. \emph{(iii) Spec-to-binary drift.} A hybrid's
+@@ -227,8 +186,9 @@
+ \paragraph*{What is and is not novel}
+ We state the boundary plainly. \emph{Not novel, and attributed:} that a ``hash-everything''
+ combiner is binding from collision-resistance alone while a lean combiner inherits the omitted
+-component's binding is the Chempat result~\cite{chempat}; ContextBound \emph{is} that
+-construction, not a new primitive. That ML-KEM's expanded-dk form breaks binding (and the seed
++component's binding is established in the combiner analysis of
++Kr\"amer et al.~\cite{chempat}. ContextBound instantiates this full-input
++construction principle. That ML-KEM's expanded-dk form breaks binding (and the seed
+ form fixes it) is Schmieg's~\cite{schmieg}. The binding-notion lattice is
+ CDM's~\cite{cdm}. That a constant-time harness must mark only secret sub-fields is standard
+ practice~\cite{kyberslash}. \emph{Artifact-specific contribution:} first, a \emph{machine-checked
+@@ -258,7 +218,7 @@
+ contribution is the \emph{conjunction} (last column), not any single row.}\label{tab:position}
+ \begin{tabular}{@{}p{3.55cm} c c c c c@{}}
+ \toprule
+- & \rotatebox{90}{X-Wing} & \rotatebox{90}{formosa} & \rotatebox{90}{SandboxAQ} & \rotatebox{90}{Chempat} & \rotatebox{90}{\textbf{this work}} \\
++ & \rotatebox{90}{X-Wing} & \rotatebox{90}{formosa} & \rotatebox{90}{SandboxAQ} & \rotatebox{90}{KSW~\cite{chempat}} & \rotatebox{90}{\textbf{this work}} \\
+ \midrule
+ Mechanized binding (combiner)        &       &        & $\sim$ &        & \checkmark \\
+ Both rejection styles, $\K\neq\bot$  &       &        &        & $\sim$ & \checkmark \\
+@@ -292,8 +252,8 @@
+ 
+ \subsection{KEM binding}
+ We use the Cremers--Dax--Medinger (CDM) \mbox{X-BIND-$P$-$Q$} framework~\cite{cdm}. A
+-\emph{transcript} is a tuple $(pk, ct, \K)$ produced by a (possibly malicious) execution; the two
+-``observable'' quantities a binding notion may constrain are the public key $\textsf{PK}$, the
++\emph{transcript} is a tuple $(pk, ct, \K)$ produced by a (possibly malicious) execution; the three
++quantities a binding notion may constrain are the public key $\textsf{PK}$, the
+ ciphertext $\textsf{CT}$, and the derived key $K$. For $P,Q\in\{K,\textsf{PK},\textsf{CT}\}$, a KEM
+ is \mbox{X-BIND-$P$-$Q$} if no adversary in the game below wins:
+ 
+@@ -368,7 +328,7 @@
+ distinct byte strings and the binding question reduces cleanly to collision-resistance of the hash.
+ \emph{(ii) Absorb everything.} ContextBound feeds \emph{all} component ciphertexts and public keys
+ (and an application context, and a domain-separating label, suite identifier, and policy version)
+-into the hash. By the combiner-binding theorem of Chempat~\cite{chempat}, the binding advantage is
++into the hash. By the combiner-binding result of Kr\"amer et al.~\cite{chempat}, the binding advantage is
+ then bounded by $\mathrm{Adv}^{\mathrm{CR}}$ alone, with no residual term requiring any component
+ KEM to be binding---trading a KEM-self-binding assumption for a single, well-studied
+ collision-resistance assumption. The dual profile \code{CompatXWing} reproduces X-Wing's lean
+@@ -380,7 +340,9 @@
+ by \code{CompatXWing}. \code{ContextBound}
+ is the hash-everything profile and is policy-selected when an application needs context binding or
+ wishes to avoid the serialization-format dependence of \cref{sec:assurance}. The suite is open
+-source.\footnote{Anonymized artifact repository provided to reviewers via the editor.}
++source.\footnote{The historical source is available at
++\href{https://github.com/billlza/q-periapt/tree/228c944fc476e3e57d6c08063cacb19bca5b360e}{GitHub snapshot \code{228c944f}};
++Appendix~A describes the archived manuscript and reproduction inputs.}
+ 
+ \begin{algorithm}[t]\small
+ \DontPrintSemicolon
+@@ -549,14 +511,14 @@
+ \code{thumbv7em} target was only cross-compiled. The backend migration invalidated those
+ source-bound cells for release promotion; current-source execution must be reported separately.
+ 
+-\emph{Current-source local footprint} (platform/toolchain-dependent; regenerate per
++\emph{Recorded local footprint} (platform/toolchain-dependent; regenerate per
+ host with \code{paper/footprint.sh}; exact rows in \code{paper/footprint.csv}). On
+ Darwin~27.0.0 arm64 with Rust~1.96.1, \code{wasm-pack}~0.15.0, and Homebrew LLVM
+ Clang~22.1.8, the stripped native ABI~2 shared library---including
+ ML-KEM-768, X25519, the combiner, signed-policy ML-DSA-65 verification, and OS-random
+ product entry points---is $667.8$\,KiB (683{,}800 bytes); the lean WebAssembly module is
+ $97.7$\,KiB (100{,}034 bytes), and the optional \code{signed-policy} module is
+-$332.3$\,KiB (340{,}298 bytes). These are local current-working-source diagnostics,
++$332.3$\,KiB (340{,}298 bytes). These were local working-tree diagnostics for the recorded source cohort,
+ not clean signed provenance, architecture-independent package sizes, or a cross-platform
+ binary claim. Separately,
+ the dependency-free core cross-compiles to the bare-metal \code{thumbv7em} target. This establishes
+@@ -626,7 +588,7 @@
+ 
+ \section{CI-Gated Assurance}\label{sec:assurance}
+ \subsection{A source\texorpdfstring{$\to$}{-to-}binary constant-time \emph{discriminator}}
+-The release-graph ML-KEM backend is now target-selected \code{mlkem-native}~v2.0.0 behind a
++At the pinned snapshot, the release-graph ML-KEM backend uses target-selected \code{mlkem-native}~v2.0.0 behind a
+ dedicated safe Rust/C boundary. No source-level secret-independence result from a replaced
+ provider transfers to this backend.
+ The binary-level question---does the compiled path branch or index on the genuine secret?---is
+@@ -803,7 +765,7 @@
+ 
+ \paragraph*{Evidence currentness}
+ Every committed timing value in this section was collected on predecessor
+-\code{libcrux}-era source. The research-alpha release graph now uses target-selected
++\code{libcrux}-era source. The release graph at the pinned snapshot uses target-selected
+ \code{mlkem-native}/\code{fips204}/\code{sha3}; the source digest changed, so these
+ values remain historical study data and are not current ABI~2 performance evidence.
+ A separate same-host native/portable diagnostic is reported below, but it was not a
+@@ -1078,15 +1040,15 @@
+ showed where standard KEMs sit; Schmieg~\cite{schmieg} then proved that ML-KEM in its FIPS-203
+ \emph{expanded} decapsulation-key form is neither \mbox{MAL-BIND-K-CT} nor \mbox{MAL-BIND-K-PK},
+ with seed-form keys as the fix, and~\cite{cdmrej} analyzes implicitly-rejecting KEMs more broadly.
+-For \emph{combined} KEMs, Chempat~\cite{chempat} establishes the dichotomy we rely on---a
++For \emph{combined} KEMs, Kr\"amer et al.~\cite{chempat} establish the distinction used here: a
+ hash-everything combiner is binding from collision-resistance alone, while a lean combiner inherits
+ the binding of whatever component it omits; ContextBound is an instance of the former, which is
+ exactly why we attribute the binding \emph{fact} rather than claim it. At the symmetric layer, the
+ same idea appears as context-committing AEAD (CMT)~\cite{cmt}; our self-defined context-wrapper
+ projection is a syntactic KEM-output-layer analogue, not a CDM axis. Our separation map
+ (\cref{thm:sep}) sits one level finer than each of these:
+-where Chempat states a \emph{binary} dichotomy (the lean shape inherits the omitted component's
+-binding) and Schmieg fixes a \emph{single} KEM's format-dependence, the map is a \emph{field-resolved}
++the cited combiner analysis characterizes the binding assumptions of several
++combiner shapes, while Schmieg analyzes a single KEM's format-dependence. Here, the map is a \emph{field-resolved}
+ statement---per binding notion and per \code{dk}-format, exactly which combiner input is
+ load-bearing and which is made redundant by the shared secret. It shows that the public key is
+ load-bearing over expanded-\code{dk}, while context is load-bearing only for the explicit wrapper
+@@ -1191,16 +1153,12 @@
+ ABI or product identity. Finally, policy signatures authenticate configuration bytes; decision descriptors,
+ WASM raw inputs, and
+ same-process opaque handles do not turn a hostile in-process caller into an authorization boundary.
+-The artifact is not an asynchronous session protocol: it has no account/device directory, one-time
+-prekeys, persistent ratchet, multi-device convergence, recovery, or key transparency. Signal and
+-PQ3 remain ahead on those lifecycle and deployment axes. A separate, non-normative Q-Periapt
+-Continuity research model now explores canonical typed lifecycle-context admission, a strict
+-model-only two-leg prekey-selection record, exact version-and-digest repository advances, and
+-no-op-anchor rejection, but deliberately has no context-advance API, credential/manifest/prekey
+-service, production wire, ratchet,
+-provider-policy authorization, real persistence adapter, or
+-implementation-refinement claim. It is future work
+-and is not evidence for any claim in this paper.
++The artifact studied here provides hybrid-combiner binding, policy admission and
++implementation assurance. Stateful session management and recovery have separate
++protocol obligations. The companion Continuity manuscript~\cite{continuity}
++addresses persistent randomness reservations and native recovery with its own
++formal experiment and proof chain; the binding and conformance results of this
++historical study supply the component-level evidence cited there.
+ 
+ \section{Conclusion}\label{sec:concl}
+ A PQ/T hybrid is only as safe as its weakest realization. We narrowed that gap with an
+@@ -1213,27 +1171,27 @@
+ measurements remain historical, and the migrated backend requires fresh CT, conformance, package,
+ device, and performance execution. A machine-readable ledger keeps proved, tested, device-bound,
+ and pending claims separate.
+-Future pairwise-protocol work will first build component-conformant PQXDH and Triple-Ratchet
+-references plus a separately specified Sesame-compatible manager integration. It will then evaluate
+-authenticated policy/context continuity, prekey accountability, crash/rollback invariants,
+-schedule-relative PQ-healing debt, native Apple PQ providers, metadata privacy, and
+-proof-to-state-to-byte evidence under physical-device wire/latency/energy budgets; it remains
+-deliberately outside the present contribution and is not messaging-product parity.
++Subsequent protocol research is reported separately in the Continuity
++manuscript~\cite{continuity}. That work's persistent-state model and recovery
++results are established by its own protocol specification, security experiments
++and proofs. The present preprint preserves the earlier binding and implementation
++study, together with the source identities needed to audit its evidence.
+ 
+ \appendices
+ \section{Artifact Availability}
+-The complete suite---Rust core and backends, the deterministic conformance surfaces, the native
+-ABI~2 product adapters, the EasyCrypt/Tamarin/ProVerif
+-developments, the constant-time and netem harnesses, and the figure-generation scripts---is prepared
+-for a history-free anonymized export through the editor (public URL withheld for double-blind
+-review). The development repository and raw local device directories are not themselves suitable
+-review artifacts: the export must remove identity and publicly linkable history, then regenerate all
+-source-bound proofs from the anonymous root snapshot. The resulting snapshot contains the committed
+-historical measurements, inputs, and regeneration protocols; no committed predecessor result is
+-current ABI~2 evidence, and exact timing reproduction remains host- and
+-toolchain-dependent.
+-
+-Independently of the review export, the stable-version binaries use receipt-gated immutable
++The historical source is publicly available at
++\href{https://github.com/billlza/q-periapt/tree/228c944fc476e3e57d6c08063cacb19bca5b360e}{GitHub snapshot \code{228c944f}}.
++It includes the Rust core and backends, conformance surfaces, native ABI~2
++adapters, EasyCrypt/Tamarin/ProVerif developments, constant-time and network
++harnesses, and figure-generation scripts. Repository-relative paths in this
++preprint refer to that immutable commit. The accompanying archive preserves the
++original manuscript and PDF figures, records their Git blob identifiers and
++SHA-256 digests, and supplies the prepared source and its editorial patch.
++The standalone source archive builds this reading copy; reproducing an experiment
++uses the full historical repository and its documented toolchain. Committed
++predecessor measurements retain their original source, host and toolchain scope.
++
++The historical release mechanism documented in that snapshot uses receipt-gated immutable
+ GitHub releases with \code{prerelease=false}, bound to annotated tags, per-asset SHA-256 manifests, and GitHub
+ immutable-release and build-provenance attestations: an Apple Developer~ID-signed static
+ XCFramework revision, and one platform distribution containing the four-ABI Android AAR with an
+@@ -1244,8 +1202,8 @@
+ stating precisely: the 0.1.4 verified cohort lives at the annotated tag
+ \code{v0.1.4-verified-cohort}, not on the default branch, because reopening the source line for
+ the successor version returns the evidence manifest to its initial baseline and the finalizer's
+-release proof requires a results-only descendant of the 0.1.4 release commit. The default
+-branch's manifest therefore records the 0.1.3 cohort as its active selection and carries no 0.1.4
++release proof requires a results-only descendant of the 0.1.4 release commit. At that snapshot, the default
++branch's manifest records the 0.1.3 cohort as its active selection and carries no 0.1.4
+ receipt. This concerns only where the evidence is committed: the published GitHub releases and
+ the ten published 0.1.4 crates are immutable and unaffected.
+ Stable publication is not a production-readiness claim: no unverified registry
+@@ -1354,7 +1312,7 @@
+ \cref{sec:eval}: the median is loss-insensitive, while the tail is governed by a per-loss TCP
+ retransmission timeout and is, at $150$ samples, statistically indistinguishable across the three
+ groups---hence we report it as ``RTO-dominated, transport-bound'' rather than as a per-group claim.
+-Current-source local footprint (platform/toolchain-dependent,
++Recorded local footprint (platform/toolchain-dependent,
+ \code{paper/footprint.csv}): on Darwin~27.0.0 arm64 with Rust~1.96.1,
+ \code{wasm-pack}~0.15.0, and Homebrew LLVM Clang~22.1.8, the stripped native ABI~2
+ library is $667.8$\,KiB, lean WebAssembly is $97.7$\,KiB, and signed-policy
+@@ -1471,8 +1429,11 @@
+ \bibitem{rfc10024} K.~Kwiatkowski, P.~Kampanakis, B.~Westerbaan, and D.~Stebila,
+ ``Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3,'' RFC 10024,
+ IETF, August 2026.
+-\bibitem{pqxdh} K.~Bhargavan, C.~Jacomme, F.~Kiefer, and R.~Schmidt, ``Formal Verification of the
+-PQXDH Post-Quantum Key Agreement Protocol,'' \emph{IEEE S\&P}, 2024.
++\bibitem{pqxdh} K.~Bhargavan, C.~Jacomme, F.~Kiefer, and R.~Schmidt,
++``Formal verification of the PQXDH Post-Quantum key agreement protocol for
++end-to-end secure messaging,'' \emph{33rd USENIX Security Symposium},
++pp.~469--486, 2024. [Online]. Available:
++\url{https://www.usenix.org/conference/usenixsecurity24/presentation/bhargavan}
+ \bibitem{pq3} Apple Security Engineering, ``iMessage with PQ3: The New State of the Art in
+ Quantum-Secure Messaging,'' Apple Security Research, 2024.
+ \bibitem{signaldr4} T.~Perrin, M.~Marlinspike, and R.~Schmidt, ``The Double Ratchet
+@@ -1515,9 +1476,12 @@
+ Protocol (ACVP),'' \url{https://github.com/usnistgov/ACVP}, 2024.
+ \bibitem{rustls} J.~Birr-Pixton \emph{et al.}, ``rustls: A Modern TLS Library in Rust,''
+ \url{https://github.com/rustls/rustls}, 2024.
++\bibitem{continuity} Z.~Li, ``Exposure and Recovery with Persistent Randomness
++Reservations,'' unpublished research manuscript, 2026. Source snapshot
++\href{https://github.com/billlza/q-periapt/tree/47d74f7f557d3302bc24eea75d3cd50d1624dc9a/paper/continuity}{\code{47d74f7f}}.
+ \end{thebibliography}
+ 
+-% Acknowledgments omitted for double-blind review. CAMERA-READY: restore tool + funding/advisor
+-% acknowledgments here.
++% This prepared copy identifies the sole author from the manuscript author metadata.
++% It makes no journal-acceptance or external-review claim.
+ 
+ \end{document}

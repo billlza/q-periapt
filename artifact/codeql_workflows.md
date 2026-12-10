@@ -58,7 +58,7 @@ from an ordinary SDK or PR branch name.
 | `codeql_evaluator_logs.py` | Read bounded evaluator logs for production and diagnostic callers, and display distinct admitted query completions while preserving the original stderr bytes. |
 | `codeql_rust_transfer.py` | Seal the pending native macOS extraction for its Linux query worker, verify the archive and source identities, and exclude previous query results and quality receipts from that transfer. |
 
-| `codeql_rust_publication.py` | Validate all three profile receipts, paired target coverage, complete query inventories, and SARIF identities before publishing the established Rust categories. |
+| `codeql_rust_publication.py` | Validate all four profile receipts, paired target coverage, complete query inventories, and SARIF identities before publishing the established Rust categories. |
 | `codeql_summary_control.py` | Restore the exact retained database and verified cache, run fresh results in both allocation arms, and compare complete semantic results under an explicitly selected plan mode. |
 | `codeql_summary_plan.py` / `codeql_summary_projection.py` | Admit the fixed capsules and verify the effective plan and source/dependency identities. Production and diagnostic callers retain their own execution and result contracts. |
 
@@ -72,13 +72,25 @@ the Linux quality host, budget, attempt, and exact extraction-input digest.
 Security analysis and publication both require that binding. A failed quality
 query leaves the extraction pending and cannot produce an admitted profile.
 
-Production publication depends on successful native, WASM, macOS extraction,
-and macOS analysis jobs. GitHub's [`needs` semantics](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds)
+Production publication depends on successful Linux, WASM, Windows and macOS
+analyses, including the native macOS extraction. GitHub's [`needs` semantics](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds)
 prevent it from running after a failed producer. Publication then validates
 the artifacts before any SARIF upload. A full SummaryStats result is part of
 the 39-query completion requirement; 38 completed queries leave the analysis
 incomplete. Diagnostic uploads run on failure so that query progress remains
 available without changing that outcome.
+
+Each successful PR analysis keeps its profile receipt, SARIF, query logs and
+consumer diagnostics. The four Rust targets share one digest inventory of the
+checked-out Rust sources during publication. The publisher checks each
+target against that inventory and writes the same SARIF bytes it validated.
+It verifies the full checkout before and after validating the four targets.
+
+Failed jobs retain the full available database for diagnosis. Pushes to
+`main`, scheduled scans and manual runs also retain the database on success.
+To capture it for a successful PR job at the same revision, re-run that job
+with **Enable debug logging**. The native database transfer from macOS to
+the Linux query worker runs for every scan.
 
 The retained experiment uses the fixed `56f191f04a57806869b8a03078ee4d27ffe900ab`
 database. Its cache is admitted by the existing exact inventory and hashes;
@@ -105,11 +117,12 @@ bound to the current profile and publication receipts. Details of the
 transformation and production admission are in
 [the projection record](codeql_summary_projection.md).
 
-The normal extractor also loads the 68 authenticated partial Rust snapshots
-into its file view while retaining their non-module status. This repairs the
-recorded manifest-loading warnings without changing the complete source or
-diagnostic checks; [the archive record](CODEQL_RUST_ARCHIVES.md) explains the
-input identity and fixed-version extractor behavior.
+The normal extractor also loads the 74 authenticated Rust snapshots (68
+bootstrap sources, three latency sources and three expanded-experiment harness
+sources) into its file view while retaining their non-module status. The complete 1,262-path source census
+and diagnostic checks remain required; [the archive record](CODEQL_RUST_ARCHIVES.md)
+explains the pinned source identities, the two temporary reproduction-recipe
+entries and their verified restoration, and the fixed-version extractor behavior.
 
 ## Reading long-running command evidence
 

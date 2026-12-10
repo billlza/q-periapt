@@ -1,0 +1,3 @@
+   Compiling q-periapt-continuity-identity-candidate v0.0.0 (/workspace/scratch/8346de29aa48/experiment-work/native/protocol-source/research/continuity-identity-candidate)
+    Finished `release` profile [optimized] target(s) in 4m 26s
+  Executable unittests src/lib.rs (experiment-work/native/target/release/deps/q_periapt_continuity_identity_candidate-2ef9bec9e861cf35)

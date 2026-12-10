@@ -1,0 +1,455 @@
+{
+  "archive_sha256": "082aa9ab02e8eae4eb52296e329eeb22bb8ae2cf4a25114df5dc7177019528db",
+  "baseline_replayed": true,
+  "executions": [
+    {
+      "accepted_execution": true,
+      "argv": [
+        "tamarin-prover",
+        "/Users/bhmq03@durham.ac.uk/Desktop/Q-periapt/target/multi-epoch-replay/replay-01/01-baseline-replay.input.spthy",
+        "--derivcheck-timeout=60",
+        "--quit-on-warning",
+        "--output=/Users/bhmq03@durham.ac.uk/Desktop/Q-periapt/target/multi-epoch-replay/replay-01/01-baseline-replay.proof.spthy",
+        "+RTS",
+        "-N1",
+        "-M12G",
+        "-c30",
+        "-s",
+        "-RTS"
+      ],
+      "elapsed_seconds": 816.9033357079607,
+      "input_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f",
+      "label": "baseline-replay",
+      "output_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f",
+      "results": {
+        "application_counter_has_public_constructor": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 17
+        },
+        "delayed_receipt_exposes_pre_cut_epoch_two_reservation": {
+          "mode": "exists-trace",
+          "status": "analysis incomplete",
+          "steps": 1
+        },
+        "epoch_generation_secret_derivation_origin": {
+          "mode": "all-traces",
+          "status": "analysis incomplete",
+          "steps": 382
+        },
+        "epoch_generation_secret_derivation_origin_with_phase_roots": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 591
+        },
+        "first_responder_ready_event_is_unique": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 6
+        },
+        "generation_and_encapsulation_secrets_are_distinct": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 1
+        },
+        "generation_and_initial_phase_roots_are_distinct": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 1
+        },
+        "generation_and_session_identifiers_are_distinct": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 1
+        },
+        "generation_and_signing_secrets_are_distinct": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 1
+        },
+        "identity_key_derivation_requires_reveal": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 78
+        },
+        "initial_epoch_counter_is_zero": {
+          "mode": "all-traces",
+          "status": "analysis incomplete",
+          "steps": 1
+        },
+        "initial_epoch_traffic_advances_counter_is_executable": {
+          "mode": "exists-trace",
+          "status": "verified",
+          "steps": 414
+        },
+        "local_phase_event_is_unique_per_role_epoch_and_phase": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 4
+        },
+        "multi_epoch_fresh_reservations_recover_symbolic_message_secrecy": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 508
+        },
+        "no_strictly_ordered_duplicate_local_phase": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 177
+        },
+        "phase_position_event_is_unique": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 29
+        },
+        "phase_roots_are_initial_or_hashed": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 75
+        },
+        "produced_counter_has_public_constructor": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 35
+        },
+        "produced_send_root_has_rekey_origin": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 78
+        },
+        "produced_send_root_is_initial_or_hashed": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 55
+        },
+        "produced_state_role_and_epoch_have_public_constructors": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 191
+        },
+        "ready_epoch_and_parent_have_public_constructors": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 12
+        },
+        "ready_parent_has_tagged_epoch_origin": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 12
+        },
+        "ready_root_is_initial_or_hashed": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 11
+        },
+        "reservations_inherit_locally_confirmed_root": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 14
+        },
+        "reserved_parent_has_hash_constructor": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 11
+        },
+        "signed_final_payload_has_public_constructors": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 4
+        },
+        "signed_offer_payload_has_key_constructor": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 3
+        },
+        "signed_response_payload_has_public_constructors": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 4
+        },
+        "signed_wire_scope_has_session_and_parent_origin": {
+          "mode": "all-traces",
+          "status": "verified",
+          "steps": 47
+        },
+        "two_rounds_recover_with_exposed_ancestor_is_executable": {
+          "mode": "exists-trace",
+          "status": "analysis incomplete",
+          "steps": 1
+        },
+        "two_rounds_with_aligned_phase_owners_is_executable": {
+          "mode": "exists-trace",
+          "status": "analysis incomplete",
+          "steps": 1
+        },
+        "two_rounds_with_both_responder_confirmations_is_executable": {
+          "mode": "exists-trace",
+          "status": "analysis incomplete",
+          "steps": 1
+        },
+        "two_rounds_with_complete_phase_anchors_is_executable": {
+          "mode": "exists-trace",
+          "status": "analysis incomplete",
+          "steps": 1
+        },
+        "two_rounds_with_confirmed_record_is_executable": {
+          "mode": "exists-trace",
+          "status": "analysis incomplete",
+          "steps": 1
+        },
+        "two_rounds_with_exact_phase_positions_is_executable": {
+          "mode": "exists-trace",
+          "status": "analysis incomplete",
+          "steps": 1
+        },
+        "two_rounds_with_first_message_is_executable": {
+          "mode": "exists-trace",
+          "status": "analysis incomplete",
+          "steps": 1
+        },
+        "two_rounds_with_matching_wire_events_is_executable": {
+          "mode": "exists-trace",
+          "status": "analysis incomplete",
+          "steps": 1
+        },
+        "two_rounds_with_ordered_phase_positions_is_executable": {
+          "mode": "exists-trace",
+          "status": "analysis incomplete",
+          "steps": 1
+        },
+        "two_rounds_with_responder_confirmation_is_executable": {
+          "mode": "exists-trace",
+          "status": "analysis incomplete",
+          "steps": 1
+        }
+      },
+      "returncode": 0,
+      "search": false,
+      "selected": null,
+      "stderr_bytes": 1483,
+      "stderr_sha256": "0a71966ee21c236828e36e3dae5fcef85683ce484ad263d1487dbbb0d5445d45",
+      "stdout_bytes": 3902,
+      "stdout_sha256": "7dfc1078ae3bb1fb6716d4c6e06810237ccc38dc43acb912dd5e313d10ed3c4c",
+      "streams_complete": true
+    }
+  ],
+  "final_certificate_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f",
+  "final_results": {
+    "application_counter_has_public_constructor": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 17
+    },
+    "delayed_receipt_exposes_pre_cut_epoch_two_reservation": {
+      "mode": "exists-trace",
+      "status": "analysis incomplete",
+      "steps": 1
+    },
+    "epoch_generation_secret_derivation_origin": {
+      "mode": "all-traces",
+      "status": "analysis incomplete",
+      "steps": 382
+    },
+    "epoch_generation_secret_derivation_origin_with_phase_roots": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 591
+    },
+    "first_responder_ready_event_is_unique": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 6
+    },
+    "generation_and_encapsulation_secrets_are_distinct": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 1
+    },
+    "generation_and_initial_phase_roots_are_distinct": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 1
+    },
+    "generation_and_session_identifiers_are_distinct": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 1
+    },
+    "generation_and_signing_secrets_are_distinct": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 1
+    },
+    "identity_key_derivation_requires_reveal": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 78
+    },
+    "initial_epoch_counter_is_zero": {
+      "mode": "all-traces",
+      "status": "analysis incomplete",
+      "steps": 1
+    },
+    "initial_epoch_traffic_advances_counter_is_executable": {
+      "mode": "exists-trace",
+      "status": "verified",
+      "steps": 414
+    },
+    "local_phase_event_is_unique_per_role_epoch_and_phase": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 4
+    },
+    "multi_epoch_fresh_reservations_recover_symbolic_message_secrecy": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 508
+    },
+    "no_strictly_ordered_duplicate_local_phase": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 177
+    },
+    "phase_position_event_is_unique": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 29
+    },
+    "phase_roots_are_initial_or_hashed": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 75
+    },
+    "produced_counter_has_public_constructor": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 35
+    },
+    "produced_send_root_has_rekey_origin": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 78
+    },
+    "produced_send_root_is_initial_or_hashed": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 55
+    },
+    "produced_state_role_and_epoch_have_public_constructors": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 191
+    },
+    "ready_epoch_and_parent_have_public_constructors": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 12
+    },
+    "ready_parent_has_tagged_epoch_origin": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 12
+    },
+    "ready_root_is_initial_or_hashed": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 11
+    },
+    "reservations_inherit_locally_confirmed_root": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 14
+    },
+    "reserved_parent_has_hash_constructor": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 11
+    },
+    "signed_final_payload_has_public_constructors": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 4
+    },
+    "signed_offer_payload_has_key_constructor": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 3
+    },
+    "signed_response_payload_has_public_constructors": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 4
+    },
+    "signed_wire_scope_has_session_and_parent_origin": {
+      "mode": "all-traces",
+      "status": "verified",
+      "steps": 47
+    },
+    "two_rounds_recover_with_exposed_ancestor_is_executable": {
+      "mode": "exists-trace",
+      "status": "analysis incomplete",
+      "steps": 1
+    },
+    "two_rounds_with_aligned_phase_owners_is_executable": {
+      "mode": "exists-trace",
+      "status": "analysis incomplete",
+      "steps": 1
+    },
+    "two_rounds_with_both_responder_confirmations_is_executable": {
+      "mode": "exists-trace",
+      "status": "analysis incomplete",
+      "steps": 1
+    },
+    "two_rounds_with_complete_phase_anchors_is_executable": {
+      "mode": "exists-trace",
+      "status": "analysis incomplete",
+      "steps": 1
+    },
+    "two_rounds_with_confirmed_record_is_executable": {
+      "mode": "exists-trace",
+      "status": "analysis incomplete",
+      "steps": 1
+    },
+    "two_rounds_with_exact_phase_positions_is_executable": {
+      "mode": "exists-trace",
+      "status": "analysis incomplete",
+      "steps": 1
+    },
+    "two_rounds_with_first_message_is_executable": {
+      "mode": "exists-trace",
+      "status": "analysis incomplete",
+      "steps": 1
+    },
+    "two_rounds_with_matching_wire_events_is_executable": {
+      "mode": "exists-trace",
+      "status": "analysis incomplete",
+      "steps": 1
+    },
+    "two_rounds_with_ordered_phase_positions_is_executable": {
+      "mode": "exists-trace",
+      "status": "analysis incomplete",
+      "steps": 1
+    },
+    "two_rounds_with_responder_confirmation_is_executable": {
+      "mode": "exists-trace",
+      "status": "analysis incomplete",
+      "steps": 1
+    }
+  },
+  "frontier_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f",
+  "main_multi_epoch_secrecy_verified": true,
+  "release_claim_eligible": false,
+  "resource_limits": {
+    "derivation_seconds": 60,
+    "heap_gib": 12,
+    "process_seconds": 900,
+    "search_depth": 16,
+    "workers": 1
+  },
+  "schema_version": 1,
+  "scope": "unchanged symbolic research model only",
+  "selected_theorem": "multi_epoch_fresh_reservations_recover_symbolic_message_secrecy",
+  "selected_theorem_verified": true,
+  "source_member": "proof/current.spthy",
+  "source_query_count": 40
+}

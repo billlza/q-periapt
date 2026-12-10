@@ -1,0 +1,19 @@
+{
+  "source_commit": "228c944fc476e3e57d6c08063cacb19bca5b360e",
+  "source_archive": "research/sdk-alpha1/evidence/20261104-multi-epoch-replay/CAPTURE.zip",
+  "archive_sha256": "2b15acff37413c433fd075547a8ed805eb4ccdf9c9c4d6dbca83d51c0441951f",
+  "archive_member": "replay-01/01-baseline-replay.proof.spthy",
+  "member_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f",
+  "frozen_support": {
+    "reference.spthy": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f",
+    "reference_stdout.txt": "7dfc1078ae3bb1fb6716d4c6e06810237ccc38dc43acb912dd5e313d10ed3c4c",
+    "ground_trace.py": "60f0bfeaaadc5c6582d56a5ad0e6df60349827d8e76e081fa32e3763807543ef",
+    "reference_result.json": "ab94752c73a4f7ea4d2b151555d6bd9c77156534e03dd350f16da9d793c996cb",
+    "independent_delayed_check.py": "8c0a948830cb2d622f401ed5b2df63798337a6e2491852a0bcf1ea0263389be2",
+    "continuity_multi_epoch_search.py": "730a4afe08624168347f5aafe03bb00a7ab82b1fe2a3f3b2f27a18c05127bbf5",
+    "delayed_trace.py": "b917bc6048ea03a9cf4cd90b447d1e88729a2368ae9762451c17de111a2dfb6f",
+    "evidence_io.py": "d4cace290be0ce98cd32f929eef35d77fef5b6d85646e76a3bc26bd6c68a0f5d"
+  },
+  "support_origin": "research/sdk-alpha1/evidence/20261105-delayed-receipt-ground-trace/CAPTURE.zip",
+  "source_model_unchanged": true
+}

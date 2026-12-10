@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "files": 61,
+  "native_sweep_cases": 360,
+  "paired_comparisons": 288,
+  "delivery_samples": 4096,
+  "bytes": 95132250,
+  "final_build_warnings": 0
+}

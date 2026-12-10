@@ -1,0 +1,2271 @@
+% Generated from the modular working source by flatten_manuscript.py.
+% Complete experimental methods, symbolic inventory and source maps.
+\RequirePackage{xr-hyper}
+% BEGIN SECTION SOURCE: preamble.tex
+% Journal of Cryptology working manuscript.
+% Official Springer Nature authoring class, package v3.1 (December 2024).
+% JoC-specific numerical citations follow an alphabetically sorted bibliography.
+\documentclass[pdflatex]{sn-jnl}
+\usepackage[numbers,sort&compress]{natbib}
+\bibliographystyle{joc-basic}
+\setlength{\bibsep}{1em}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[capitalize,noabbrev]{cleveref}
+% Older pdfLaTeX formats need explicit Unicode mappings for math extension fonts.
+\InputIfFileExists{glyphtounicode-cmex.tex}{}{%
+  \InputIfFileExists{glyphtounicode-cmr.tex}{}{%
+    \PackageError{joc-manuscript}{Math glyph Unicode mappings are missing}
+      {Install the pdfx support files or a current LaTeX base.}}}
+\pdfgentounicode=1
+\hypersetup{hidelinks,pdftitle={Exposure and Recovery with Persistent Randomness Reservations},pdfauthor={Ziang Li}}
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{thmstylethree}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{thmstyletwo}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation}
+\setlist{topsep=4pt,itemsep=3pt,parsep=0pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\artifact}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\qperiapt}{Q-Periapt Continuity}
+\newcommand{\sourcecommit}{\texttt{228c944f}}
+\raggedbottom
+
+% The journal's single-column page styles print a folio and leave the header empty.
+\makeatletter
+\newcommand*\joc@emptyheads{\let\@oddhead\@empty\let\@evenhead\@empty}
+\AddToHook{cmd/ps@headings/after}{\joc@emptyheads}
+\AddToHook{cmd/ps@titlepage/after}{\joc@emptyheads}
+% Place each descriptive heading directly under its enclosing section in the PDF.
+\AddToHook{cmd/section/before}{\def\toclevel@paragraph{2}}
+\AddToHook{cmd/subsection/before}{\def\toclevel@paragraph{3}}
+\AddToHook{cmd/subsubsection/before}{\def\toclevel@paragraph{4}}
+\makeatother
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% END SECTION SOURCE: preamble.tex
+\externaldocument[main-]{build/joc-submission}[continuity.pdf]
+\externaldocument[extensions-]{build/supporting-extensions-submission}[supporting-extensions.pdf]
+\hypersetup{pdftitle={Persistent Randomness Reservations: Supporting Evidence}}
+
+\begin{document}
+\title{Persistent Randomness Reservations: Supporting Evidence}
+\author*[1]{\fnm{Ziang} \sur{Li}}\email{2403871950@qq.com}
+\affil[1]{\orgdiv{Department of Engineering}, \orgname{Durham University},
+  \orgaddress{\city{Durham}, \country{United Kingdom}}}
+\abstract{This companion retains the complete experimental methods and
+tables, the checked symbolic transition system and historical query
+disposition, and the source and evidence maps used by the main manuscript.
+Each measurement keeps its original execution identity. The main
+manuscript presents the research questions and principal observations;
+the material here supplies their detailed reproduction record.}
+\maketitle
+\appendix
+
+% BEGIN SECTION SOURCE: supporting-experiments.tex
+\section{Exposure, communication and message delivery}
+\label{sec:evaluation}
+
+An exposure count needs to be read alongside the traffic committed and
+delivered under the same workload. In our one-way control with a send
+budget of 32, the endpoints delivered 32 of the 2,048 requests. They had committed
+one before capture, and we reconstructed the keys for all 31 committed
+after it. The other 2,016 requests remained queued when the budget ran
+out. The send budget stopped new commitments and left a measured
+backlog; every message committed after capture was exposed.
+
+We report first commitments and completed deliveries alongside
+reconstructed keys, emitted bytes and persistence work to distinguish
+these outcomes. The native runs in Section~\ref{main-sec:established}
+identify which reservation supplied a rekey. The finite-record checks
+then ask when that source becomes readable, and the pinned reference
+snapshots measure how retained material affects exposure across seven
+schedules. A common request stream and opportunity budget provide a
+shared workload for counting each implementation's deliveries;
+the capture, transport and storage interfaces differ as described in
+Section~\ref{sec:matched-opportunities}. Holding the native protocol fixed
+and varying retry timing then isolates the retry rule's effect on
+deliveries and costs.
+Separate wall-clock and CPU measurements identify the cost of the
+underlying operations on a stated host.
+Table~\ref{tab:validation-questions} connects each question to its
+measurement. We distinguish finite semantic checks, descriptive
+cross-profile observations, paired changes within one implementation,
+and timing measurements. These evidence types answer different questions.
+The five semantic controls below test modeling choices; the allocation
+and retry contrasts test executable policy choices.
+
+\begin{table}[t]
+\centering
+\caption{Research questions, measurements and checks. Native plaintext
+recovery, finite-model equality and component key derivation are recorded as
+separate outcomes.}
+\label{tab:validation-questions}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}X@{}}
+\toprule
+Question & Design and observation\\
+\midrule
+Which event fixes a contribution's origin? &
+\emph{Native separating executions.} Reservation-boundary captures, delayed receipts and sibling aggregate writes;
+reconstruction of subsequent traffic from the captured original inputs.\\
+Which acquired objects jointly expose a source? &
+\emph{Finite semantics and controls.} Iterative decryption, indexed closure and guarded routes on the same finite graphs, with
+explicit expected cases for key dependencies and later disclosures.\\
+How does retained state interact with communication opportunities? &
+\emph{Descriptive reference observations.} Pinned component snapshots across seven schedules, with reconstructed keys
+indexed by direction, epoch and message number.\\
+What commitment, delivery and reconstructed-key counts occur under each allocation budget? &
+\emph{Allocation contrast and workload accounting.} Continuity budget variants and descriptive reference runs under common
+directed opportunities, with stated capture and persistence interfaces,
+first commitments, logical deliveries, derived sets and frame costs.\\
+How does retry readiness affect logical deliveries? &
+\emph{Paired intervention.} Native immediate and age-four policies with the same protocol, send
+budget, request stream and opportunity list, followed by a five-age sweep
+across loss and reorder parameters; complete frame and durability accounting.\\
+How long do the underlying operations take? &
+\emph{Timing capture.} Warmed wall-clock and process CPU measurements with fixed source and
+dependency versions, explicit timing boundaries and retained raw samples.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Finite-record semantics}
+
+\label{sec:guarded-checks}
+
+The finite-record experiment tests whether the normalized paths recover
+exactly the sources obtainable by iterated decryption. For each graph
+in Section~\ref{main-sec:guarded-provenance}, one evaluator decrypts the
+available records iteratively; the other computes reachable keys and
+tests the normalized paths. Both receive the same immutable records,
+canonical key identities, fixed public derivations, acquisitions and
+direct disclosures of keys and source values. Comparing their
+exposed-source sets on every subset assignment holds the exposure inputs
+fixed while changing their evaluation method.
+
+Table~\ref{tab:guarded-checks} gives the complete finite inventory. The 5,360
+assignments include direct-source subsets; they are separate from the 420
+reference endpoint-snapshot cases described below, including the isolated
+chunk-width variant. Cyclic key derivation requires
+an initially disclosed key to seed reachability. Cyclic record containment is
+rejected. The source-preserving copy and rewrapping relations are inputs to
+these graphs, while the native executions in Section~\ref{main-sec:established}
+provide their separately identified implementation evidence.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\toprule
+Record and key configuration & Assignments\\
+\midrule
+Journal-derived operation-wrapping key & 512\\
+Independent inner and outer wrapping keys & 128\\
+Rewrapped representations of one origin & 512\\
+Nested aggregate with derived keys & 4,096\\
+One actual key reused across wrappers & 16\\
+Empty record and unrelated source & 64\\
+Key-derivation cycle requiring a disclosed seed & 32\\
+\midrule
+Total & 5,360\\
+\bottomrule
+\end{tabularx}
+\caption{Exhaustive acquisition, key-disclosure and direct-source assignments
+for the declared finite graphs. The general equality theorem is proved in
+Section~\ref{main-sec:guarded-provenance}; these checks validate its executable
+realizations on the stated graph inventory.}
+\label{tab:guarded-checks}
+\end{table}
+
+The history driver additionally evaluates all 360 legal permutations of a
+six-event acquisition, disclosure and deletion schedule, checking equality
+and knowledge monotonicity at all 2,160 prefixes. Ten directed histories
+exercise late key disclosure, capture before local deletion, retained pending
+targets, sibling copies, independent inner guards, and direct entropy
+disclosure. All records in these finite histories are initially available;
+record-creation events and operation-context validation remain in the
+surrounding provenance interface.
+
+Agreement between implementations is supplemented by 17 cases with
+independently specified expected outputs. These cover seeded and unseeded
+key cycles, a self-loop, a reversed key-derivation chain, shared-child paths,
+direct child capture, partial keys from distinct paths, and local deletion
+of an embedded record's standalone copy. The review driver checks these
+outputs directly, so a shared implementation error must also evade the
+declared expectations. All 17 cases pass.
+
+Five semantic controls identify which modeling choices change the answer:
+discarding an adversary's copy on local deletion, fixing exposure at capture
+despite later key disclosure, resetting a source to the newest image
+identifier, dropping an inner-key guard, and treating a public digest as
+record acquisition. Each produces a specified disagreement with the
+declared semantics, making the effect of that interpretation observable.
+
+Appendix~\ref{app:artifacts} identifies the source, result files and
+independent expected-result checks. The reproduction entry point rejects
+execution modes that disable its assertions.
+
+\paragraph{Indexed closure and cumulative histories.}
+The indexed realization of Proposition~\ref{main-prop:guarded-worklist} agrees
+with both evaluators on all 5,360 assignments. This comparison
+checks the complete source, record and key sets against iterative decryption,
+and the source set against guarded paths. The incremental implementation
+also agrees with fresh iterative evaluation at 2,189 prefixes: the 360 legal
+event permutations, ten directed histories and one repeated-event history.
+Each update returns newly exposed sources; complete snapshots are exported
+explicitly for these comparisons.
+An independent checker also enumerates every satisfying assignment of each
+of 24 small typed Horn theories. For each of 2,592 seed sets, it intersects
+all satisfying assignments that contain the seeds and compares that least
+model with the indexed result in all three sorts. Every comparison agrees.
+
+The structural-work controls test the mechanism behind the indexed cost
+bound. For a key-derivation chain with $m$ edges listed in reverse order,
+the scan-based evaluator performs $m(m+1)$ key-edge visits, while the indexed
+evaluator visits each edge once. Table~\ref{tab:indexed-key-work} records
+the executed cases. Counting key-derivation incidences isolates the work
+caused by rescanning; the machine-readable result also records queue and
+record visits.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+Key edges $m$ & Repeated-scan edge visits & Indexed edge visits\\
+\midrule
+32 & 1,056 & 32\\
+128 & 16,512 & 128\\
+512 & 262,656 & 512\\
+\bottomrule
+\end{tabular}
+\caption{Structural work on reverse-ordered key-derivation chains.
+Both evaluators compute the same closure. These are executed operation
+counts on declared control graphs.}
+\label{tab:indexed-key-work}
+\end{table}
+
+In a 128-layer DAG, 257 records and 510 containment edges give
+$2^{128}$ root-to-source paths. The indexed evaluator reached the
+exact closure in 1,027 queue, guard and payload visits. Another 2,000
+repeated acquisitions and key disclosures required no further
+propagation visits. We also checked a chain of 4,096 records to
+exercise deep containment. In each case any call to the path
+enumerator would have failed the check. The recorded graph dimensions,
+visit counts and source hashes tie these measurements to the
+fixed-graph hypothesis of Proposition~\ref{main-prop:guarded-worklist}.
+
+\subsection{Reference snapshots and communication schedules}
+
+The reference traces ask how communication history affects the keys
+reconstructible from retained endpoint state. They cover seven schedules
+of 2,048 sends each: alternating directions, loss, reordering,
+duplication, 9:1 asymmetry, restored exchange after an offline prefix,
+and one-way traffic. Taking six snapshots per endpoint on each schedule gave 84
+cases for SPQR at revision
+\path{f2589fef855c10f39d72634dab3d14654dd410bf}. The authenticated
+whole-KEM controls at local-send intervals 1, 32 and 64 contributed
+252 cases. Together these four profiles account for 28 combinations
+and 336 snapshots. The isolated 64-byte SPQR variant, identified as
+\texttt{experimental\_chunk64} in
+\href{https://github.com/billlza/q-periapt/blob/228c944fc476e3e57d6c08063cacb19bca5b360e/research/continuity-spqr-reference/variants/README.md}{the variant specification},
+contributed the remaining 84. In all, the comparison covers
+35 profile--schedule combinations and 420 snapshots. The 32- and
+64-byte SPQR labels specify the polynomial chunk width.
+
+The initial 32-byte driver traces include executions on macOS arm64.
+Its historical lockfile and the whole-KEM control lockfile select
+\texttt{libcrux-secrets}~0.0.5. The
+\href{https://rustsec.org/advisories/RUSTSEC-2026-0212.html}{upstream advisory}
+reports a conditional error in AArch64 selection and swap operations,
+corrected in 0.0.6. We replayed the seven original 32-byte SPQR public schedules with the
+locked dependency and with only the four upstream selector corrections
+backported to that version. On native x86-64 Linux and on emulated
+AArch64 Linux, all 28 traces matched the published SHA-256 digests
+byte for byte. Each of the four runs covered 14,336 sends and 14,131
+deliveries. This comparison concerns those public traces; the emulated
+run supplies no physical-device timing. The inputs and replay receipt
+are in \path{artifacts/spqr-selector-replay/}. The
+separate 49-case matched experiment ran on
+\href{https://github.com/billlza/q-periapt/blob/b1881d3d19ebde860df1b5f65c2dd8efedf3a899/paper/continuity/artifacts/matched-comparison/sources/runtime.json}{x86-64 Linux}.
+
+\subsection{Exposure and communication observations}
+
+
+The predictor receives one endpoint's serialized state and the full
+public transcript, including packets that never reached the peer. A
+separate harness checks each derived key against the sender's actual key,
+so a successful match establishes reconstruction from those inputs. The
+deterministic seeds are public test fixtures. A \texttt{not\_derived}
+entry records the absence of a reconstruction by this predictor; the
+confidentiality claim for an eligible send follows from the computational
+experiment's specified interface and assumptions.
+
+Table~\ref{tab:reference} reports the alternating-schedule
+observations. The snapshot is taken at $A$ immediately after its first send,
+leaving 2,047 future sends. The pending KEM key accounts for 87 of the 172
+derived keys in the pinned 32-byte SPQR case, demonstrating why the currently
+emitted chain epoch alone does not describe exposure.
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Component/profile & Mean bytes/send & Peak frame & Epochs $A/B$ & Derived keys\\
+\midrule
+SPQR, 32-byte chunks & 32.150 & 37 & 24/23 & 172\\
+SPQR, 64-byte chunks & 58.971 & 69 & 46/45 & 88\\
+Whole KEM, interval 1 & 819.658 & 1,225 & 683/683 & 4\\
+Whole KEM, interval 32 & 44.047 & 1,223 & 32/32 & 66\\
+Whole KEM, interval 64 & 25.023 & 1,223 & 16/16 & 130\\
+\bottomrule
+\end{tabular}
+\caption{Component-level alternating workload; SPQR byte labels denote polynomial chunk width. Byte counts are the
+component wire contribution; epoch counts are each component's root/output
+observations. The constructions have different authentication and retention
+graphs. Outer application AEAD, transport, durable storage and energy are
+outside these measurements.}
+\label{tab:reference}
+\end{table}
+
+% BEGIN SECTION SOURCE: reference-schedule-table.tex
+% Generated by artifacts/reference-comparison/analyze_reference.py.
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Schedule & SPQR 32 & SPQR 64 & KEM 1 & KEM 32 & KEM 64\\
+\midrule
+\multicolumn{6}{l}{Reconstructed keys among 2,047 future sends}\\
+Alternating & 172 & 88 & 4 & 66 & 130\\
+Loss & 198 & 102 & 6 & 66 & 130\\
+Reordering & 219 & 121 & 37 & 93 & 163\\
+Duplication & 172 & 88 & 4 & 66 & 130\\
+9:1 & 748 & 388 & 28 & 338 & 658\\
+Offline then exchange & 424 & 342 & 260 & 322 & 386\\
+One-way & 2047 & 2047 & 2047 & 2047 & 2047\\
+\midrule
+\multicolumn{6}{l}{Mean component bytes per send}\\
+Alternating & 32.150 & 58.971 & 819.658 & 44.047 & 25.023\\
+Loss & 31.957 & 58.336 & 819.564 & 44.047 & 23.520\\
+Reordering & 31.876 & 61.795 & 817.999 & 38.927 & 23.058\\
+Duplication & 32.150 & 58.971 & 819.658 & 44.047 & 25.023\\
+9:1 & 23.508 & 40.531 & 819.381 & 21.031 & 13.417\\
+Offline then exchange & 32.957 & 60.376 & 869.973 & 44.125 & 25.118\\
+One-way & 38.875 & 70.875 & 1223.938 & 44.969 & 25.954\\
+\bottomrule
+\end{tabular}
+\caption{The seven retained schedules at the same snapshot coordinate: endpoint $A$ immediately after its first send. SPQR 32 and 64 identify polynomial-chunk widths in bytes; KEM 1, 32 and 64 identify whole-KEM local-send intervals. Each column uses its recorded construction, authentication graph and retained-state interface. Bytes cover the component wire; reconstructed keys are exact predictor matches.}
+\label{tab:reference-schedules}
+\end{table}
+% END SECTION SOURCE: reference-schedule-table.tex
+
+At the same capture point, widening the SPQR chunks from 32 to 64 bytes
+reduced the alternating count from 172 keys to 88. The wider chunks cost
+58.971 component bytes per send on average, up from 32.150. Under 9:1
+traffic the corresponding key counts were 748 and 388
+(Table~\ref{tab:reference-schedules}). The chunk-width comparison thus
+shows the measured trade-off between component traffic and the number of
+future keys reconstructed from the snapshot under each schedule.
+
+With the whole-KEM interval fixed at 32, changing the schedule from
+alternating to 9:1 cut the mean component traffic per send from 44.047
+to 21.031 bytes. At the same capture point the predictor recovered 338
+of the next 2,047 keys, up from 66. The lower byte cost and the larger
+reconstructed set occurred in the same workload.
+
+The offline prefix explains why the configured update interval alone is
+insufficient to determine the observed exposure. For the whole-KEM
+interval-1 control, the predictor reconstructs 260 future keys at this cut,
+compared with four in the alternating trace. Exact duplicate delivery leaves
+the emitted-byte and reconstructed-key measurements unchanged in all five
+profiles. The accompanying deterministic analysis checks all 420 snapshot
+inventories and reproduces the displayed rows directly from four hash-bound
+corpus files, preserving the original execution identities and the exact
+derived-key interpretation.
+
+The one-way schedule produces no fresh PQ epoch in these references, and
+the predictor derives every post-snapshot key. A separate whole-KEM
+active-control experiment examines what renewed exchange achieves when
+the capture also exposes the ongoing authentication authority. One initial
+endpoint-state capture allows two attacker forks to replace subsequent
+exchanges while honest confirmed epochs increase. All 1,536 sender keys
+across three 512-send profiles match the attacker-derived keys. The
+execution therefore identifies the authentication dependency that fresh
+KEM calls alone leave unresolved when that authority derives from captured
+session state.
+
+% BEGIN SECTION SOURCE: matched-opportunities.tex
+\subsection{Matched directed opportunities and message delivery}
+\label{sec:matched-opportunities}
+
+The matched experiment records delivered traffic and exposure under each
+implementation's stated interfaces. We ran native Continuity at
+per-direction send budgets $b\in\{32,64\}$ and the five reference
+profiles on the same seven schedules. For each of the 49
+configuration--schedule pairs, we measured delivered traffic and the keys
+its predictor could reconstruct. Within each schedule, the profiles shared
+the requests and directed transmission opportunities. The native protocol
+source was \texttt{358b921a}.
+We used the SPQR revision and isolated chunk-width variant identified above.
+
+\paragraph{Comparison target.}
+These runs describe the measured implementations under a common request
+stream and directed opportunity budget. Continuity includes authenticated
+control traffic, acknowledgements, retransmission and a durable journal.
+The reference harnesses expose component state without the same transport
+and persistence services, and their snapshot interfaces reveal different
+retained material. The cross-profile rows therefore provide descriptive
+workload and exposure accounting at their stated interfaces; they do not
+isolate the effect of the ratcheting construction. Within Continuity,
+changing the send budget with the driver fixed isolates the allocation-cap
+effect. Section~\ref{sec:retry-readiness} fixes the budget and changes only
+the minimum retry age.
+
+\begin{table}[t]
+\caption{Interfaces behind the matched workload. Common requests and
+transmission opportunities fix the offered workload; the rows below
+identify the services and disclosures counted by each implementation.}
+\label{tab:matched-interfaces}
+\small
+\begin{tabularx}{\textwidth}{@{}L{0.19\textwidth}YY@{}}
+\toprule
+Boundary & Native Continuity & Reference profiles \\
+\midrule
+Captured material & Selected session record and its wrapping key;
+separately owned identity signer excluded. & Serialized component state,
+including the session authentication state used by the reference harness. \\
+Authentication & Identity-authenticated control exchange and native
+message/ACK processing. & Reference session-MAC interface and its
+component update rules. \\
+First commitment & Ciphertext committed to the durable DeviceJournal. &
+Component state returned, with a separate application-AEAD envelope audit. \\
+Transport and storage & Native control, ACKs, exact retries and physical
+journal writes. & Harness scheduling and state returns, without the same
+native transport or durable journal. \\
+Reported costs & Full emitted frames and observed persistence counters. &
+Full harness envelopes; returned component state is counted separately
+from native physical persistence. \\
+Controlled contrast & Send budgets 32 and 64; retry ages zero and four
+with the other inputs fixed. & Chunk-width or update-interval variants
+within the specified reference interfaces. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:matched-interfaces} makes the comparison boundary explicit.
+A common opportunity budget lets us compare what happened under that
+workload. Attributing a cross-profile difference to one mechanism would
+also require matching the authentication, capture, storage and admission
+interfaces in this table. The within-implementation contrasts supply the
+controlled mechanism comparisons used below.
+
+\paragraph{Workload and capture.}
+Each schedule contains 2,048 directed transmission opportunities, indexed
+0--2,047. The designated sender receives one 32-byte application request at
+each opportunity and may emit at most one frame of at most 8,192 bytes.
+Uncommitted requests remain in its FIFO queue. A response queued by receipt
+uses a later opportunity in the response direction. Protocol retries consume
+opportunities and retain their exact bytes; network duplication adds only a
+delivery. Terminal draining delivers already emitted frames.
+Table~\ref{tab:matched-schedule-rules} gives the exact sender and network
+rules used here and in the retry-readiness experiment. An immediate
+delivery occurs in the emitting opportunity; a buffered delivery retains
+the original frame. Appendix~\ref{app:matched-comparison} locates the
+fixed generator and its reproduction command.
+
+\begin{table}[tb]
+\caption{Directed-opportunity schedules for the matched and retry
+experiments. Indices $i$ range from 0 to 2,047. Alternating direction
+means $A$ on even $i$ and $B$ on odd $i$.}
+\label{tab:matched-schedule-rules}
+\small
+\begin{tabularx}{\textwidth}{@{}L{0.18\textwidth}L{0.18\textwidth}Y@{}}
+\toprule
+Schedule & Sender & Delivery rule \\
+\midrule
+Alternating & Alternating & Deliver each emitted frame immediately. \\
+Loss & Alternating & Drop the frame when $i\bmod10=4$; deliver the others immediately. \\
+Reordering & Alternating & Buffer each group of seven opportunities; at $i\bmod7=6$, release its frames in reverse order. \\
+Duplication & Alternating & Deliver immediately, with one extra exact delivery when $i\bmod13=0$. \\
+9:1 asymmetry & $B$ if $i\bmod10=9$; otherwise $A$ & Deliver immediately. \\
+Offline prefix & $A$ for $i<256$; then alternating & Buffer the first 256 opportunities. At $i=256$, release them in FIFO order before the current frame; subsequent delivery is immediate. \\
+One-way & $A$ & Deliver immediately. \\
+\bottomrule
+\end{tabularx}
+
+\smallskip
+\parbox{\textwidth}{\small Terminal draining releases the remaining
+buffered frames in FIFO order. It uses only already emitted frames and
+adds no transmission opportunities.}
+\end{table}
+
+Both capture experiments use the cut after opportunity 0's scheduled
+local and network actions and its checkpoint, and before opportunity 1
+begins local computation. They separately acquire the complete current session
+state of $A$ or $B$, together with every public emission, including packets
+lost before delivery. For Continuity this is the selected session record and
+its matching wrapping key; its independently owned identity signer remains
+separate. The references authenticate through their session MAC state.
+One application has been committed before the cut in every profile, so the
+post-capture denominator is the total first-commitment count minus one.
+
+We count admission at the boundary executed by each implementation: a
+ciphertext committed to DeviceJournal for the native protocol, and returned
+component state for the references, with a separately executed
+32-byte-payload AEAD audit. The native predictor derives candidate keys
+from the captured epoch-zero chain seeds and checks them against the actual
+ciphertext, with altered-seed rejection controls. Reference predictors
+recover component message keys, and the execution audits their envelopes
+with the actual keys and wrong-key controls. These checks establish the
+displayed derived sets for the specified predictors. The cryptographic
+recovery results use the eligibility and observation interfaces of
+Sections~\ref{main-sec:security-model} and~\ref{main-sec:computation} of the main manuscript.
+
+\paragraph{Current-epoch capacity and renewed exchange.}
+At this cut, the first application has consumed one of the two directions'
+epoch-zero allocation indices, and the captured native records contain no
+pending rekey entropy. Each direction admits at most $b$ first allocations
+under that epoch. Thus at most $2b-1$ further epoch-zero allocations remain;
+exact retransmissions reuse their original allocation. Equality requires both
+directions to use their remaining epoch-zero capacity. This elementary
+allocation count supplies the exposure envelope tested by the native trace
+predictor.
+
+More generally, let $n_d$ count first allocations before a cut in direction
+$d$ of the captured epoch, and let $N_d$ count subsequent first allocations
+under that same epoch. The per-direction cap gives $0\le n_d\le b$ and
+$N_d\le b-n_d$, hence $N_A+N_B\le2b-n_A-n_B$.
+Changing retry readiness or arbitration retains this inequality: an exact
+retry consumes another transmission opportunity while reusing its original
+allocation. The present cut has $n_A+n_B=1$, giving $2b-1$.
+Under one-way traffic, $N_B=0$ and $n_A=1$ give $N_A\le b-1$.
+The actual sequence of first allocations determines how much of this
+capacity is used. In the native traces, the captured-seed predictor reconstructs
+every post-capture epoch-zero application, with key and AEAD checks. Its
+reconstructed set therefore counts the epoch-zero capacity used after
+capture.
+
+Subsequent rekeys can admit applications under later traffic chains. For the
+native live-core interface, Theorem~\ref{main-thm:native-online-message} of the main manuscript
+supplies the security bound for a selected send satisfying the original
+reservation and acquisition predicate~\eqref{main-eq:eligibility}. The
+allocation count and this security condition answer complementary
+questions: how much traffic used the captured epoch, and when a later send
+has recovered security. The commitment and delivery counts, exposure
+denominator and queued requests quantify the traffic accompanying those
+outcomes.
+
+% BEGIN SECTION SOURCE: matched-opportunity-tables.tex
+% Generated by artifacts/matched-comparison/analyze_matched.py.
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Profile & Committed / & Capture $A$ & Capture $B$ & Emitted\\
+ & delivered & derived / admitted & derived / admitted & bytes\\
+\midrule
+Continuity, $b=32$ & 688 / 688 & 63 / 687 & 63 / 687 & 565,288\\
+Continuity, $b=64$ & 718 / 718 & 127 / 717 & 127 / 717 & 407,596\\
+SPQR, chunk 32 & 2,048 / 2,048 & 172 / 2,047 & 85 / 2,047 & 172,339\\
+SPQR, chunk 64 & 2,048 / 2,048 & 88 / 2,047 & 43 / 2,047 & 227,268\\
+Whole KEM, interval 1 & 2,048 / 2,048 & 4 / 2,047 & 1 / 2,047 & 1,785,156\\
+Whole KEM, interval 32 & 2,048 / 2,048 & 66 / 2,047 & 1 / 2,047 & 196,704\\
+Whole KEM, interval 64 & 2,048 / 2,048 & 130 / 2,047 & 1 / 2,047 & 157,744\\
+\bottomrule
+\end{tabular}
+\caption{Alternating transport with 2,048 directed opportunities and 2,048 offered 32-byte requests. Each exposure denominator counts first commitments after the capture cut; $A/B$ identify the separately captured endpoint. Emitted bytes include actual native frames or the reference component with its executed payload envelope. Uncommitted requests equal 2,048 minus the committed count.}
+\label{tab:matched-opportunities}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Budget & First & ACK & Control & App. & All exact & Image & \texttt{sync\_data}\\
+ & app. & & & retries & retries & revisions & calls\\
+\midrule
+32 & 688 & 676 & 80 & 604 & 636 & 3,554 & 14,219\\
+64 & 718 & 711 & 40 & 579 & 596 & 3,644 & 14,579\\
+\bottomrule
+\end{tabular}
+\caption{Native alternating communication and persistence. First application, ACK, control and application-retry columns partition the 2,048 emitted frames. All exact retries also count repeated control frames and overlap that partition. Image revisions and physical sync calls sum both endpoints.}
+\label{tab:matched-accounting}
+\end{table}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Schedule & \multicolumn{2}{c}{Continuity, $b=32$} & \multicolumn{2}{c}{SPQR, chunk 32}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Emitted bytes & Delivered & Emitted bytes & Delivered\\
+\midrule
+Alternating & 565,288 & 688 & 172,339 & 2,048\\
+Lossy & 613,767 & 665 & 171,943 & 1,843\\
+Reordered & 857,999 & 671 & 171,778 & 2,048\\
+Duplicates & 565,288 & 688 & 172,339 & 2,048\\
+9:1 asymmetric & 3,527,883 & 517 & 154,641 & 2,048\\
+Offline then exchange & 1,017,981 & 613 & 173,991 & 2,048\\
+One-way & 4,861,533 & 32 & 186,113 & 2,048\\
+\bottomrule
+\end{tabular}
+\caption{Bytes and deliveries across all seven deterministic schedules for two configurations at the same 2,048 directed opportunities. Continuity includes authenticated control, ACKs, retries and a durable journal; the SPQR harness uses the stated component interface. The figures describe those different interfaces. The complete 49-row CSV includes the other five profiles.}
+\label{tab:matched-schedule-costs}
+\end{table}
+% END SECTION SOURCE: matched-opportunity-tables.tex
+
+Table~\ref{tab:matched-schedule-costs} gives emitted bytes and deliveries
+across all seven schedules for Continuity at $b=32$ and SPQR with 32-byte
+chunks. These two configurations retain the different transport, storage
+and capture interfaces described above. Each condition has one deterministic
+schedule. The complete 49-row CSV also contains the other five profiles.
+
+In the alternating schedule, reducing $b$ from 64 to 32 changes the derived
+set from 127 of 717 post-capture commitments to 63 of 687
+(Table~\ref{tab:matched-opportunities}). Both counts attain $2b-1$.
+The same change delivers 688 rather than 718 applications, a reduction of
+30, or 4.18\%, under the common 2,048 opportunities. Both endpoints finish
+at confirmed epoch 10 for $b=32$ and epoch 5 for $b=64$; the corresponding
+emitted-byte costs are 565,288 and 407,596.
+The smaller budget therefore reduced the reconstructed set at the measured
+cost of fewer deliveries and more emitted bytes. For the references,
+the captured endpoint also matters. On this schedule SPQR with 32-byte
+chunks yielded 172 of 2,047 later keys from $A$'s state and 85 of 2,047
+from $B$'s state.
+The two snapshots contained different pending material.
+
+\paragraph{Communication policy and durability.}
+The native driver uses fair cyclic arbitration among queued control traffic,
+ACKs, exact application retries and new applications. An unacknowledged frame
+is immediately eligible for retry. Table~\ref{tab:matched-accounting} shows
+how this rule spends the available turns: the alternating $b=32$ execution
+uses 604 opportunities for application retries and the $b=64$ execution
+uses 579. Independent trace analysis places 592 and 572 of those
+transmissions after the request's first logical delivery, accounting for
+83,472 and 80,652 bytes. The sender is still awaiting its ACK, so the
+analyst's delivery history reveals work that the sender cannot yet classify
+as redundant. This observation motivates the retry-timing comparison below.
+
+The four frame classes partition each run's 2,048 emissions. Image-revision
+and \texttt{sync\_data} counts measure the real native journal. Each
+alternating reference execution returns component state 4,096 times;
+its physical persistence fields are \texttt{null}, recording the
+component-serialization boundary. Communication totals cover all native
+control, ACK and retry frames and the references' complete
+component-plus-payload envelopes.
+
+\paragraph{Transport controls.}
+The one-way schedule supplies only $A\!\to\!B$ opportunities, including for
+control traffic. Continuity commits and delivers 32 or 64 applications and
+then retains 2,016 or 1,984 offered requests in its queue. Both endpoints
+remain at confirmed epoch zero; all 31 or 63 post-capture commitments are
+derived from either captured state. The references continue committing
+2,048 requests, with 2,047 of 2,047 post-capture keys derived. This control
+shows where the send budget stops new commitments and how many requests
+remain queued. For schedules with renewed exchange, we assess recovery
+through the later allocations and their original sources.
+
+The lossy schedule drops frames at the 205 common opportunities whose index is
+congruent to 4 modulo 10. All these indices are even, so this schedule
+drops only $A$'s frames. Continuity delivers all 665 or 681 admitted
+applications, charging retransmissions to the opportunity budget. Each
+reference commits 2,048 component applications and delivers 1,843 under its
+declared workload without application retransmission. Network duplication
+leaves native first commitments, logical deliveries, emitted bytes, final
+epochs and derived sets equal to the alternating execution. Reordering, 9:1
+asymmetry and a 256-opportunity offline prefix complete the seven-schedule
+inventory. Table~\ref{tab:matched-schedule-costs} includes these schedules;
+the complete artifact also records request queues, derived sets and
+persistence work for every profile.
+
+We generate the tables from the execution records and check their entries
+with a separate calculation from the public evidence.
+Appendix~\ref{app:matched-comparison} identifies the source revision,
+execution and checks.
+% END SECTION SOURCE: matched-opportunities.tex
+
+% BEGIN SECTION SOURCE: retry-readiness.tex
+\subsection{Retry readiness under the common opportunity budget}
+\label{sec:retry-readiness}
+
+The retry experiment tests whether delaying retransmission frees
+opportunities to deliver more applications under the same allocation cap.
+Within each pair we kept the protocol source, send budget, requests,
+capture cut, cryptographic and durability interfaces, and 2,048
+transmission opportunities fixed. The only change was whether an
+unacknowledged frame became eligible for retry immediately or after
+four sender turns. Testing both budgets on the seven schedules in
+Section~\ref{sec:matched-opportunities} gave 14 pairs. All 14 new
+immediate-retry runs reproduced the corresponding original rows,
+establishing the baseline for the comparison.
+Each condition uses one deterministic schedule, and the tested minimum
+retry ages are zero and four. The results describe those paired traces;
+an optimal retry age and variability over random schedules require
+additional measurements. Together with the $b=32$ versus $b=64$
+comparison, this gives two controlled factors: allocation capacity and
+retry readiness. Each contrast changes one factor with the other fixed;
+it does not estimate a full response surface over budgets and retry ages.
+
+\paragraph{A public retry clock.}
+The clock counts the sender's own turns. Each endpoint advances its
+counter after recording the opportunity and request, before planning
+control traffic. If it sends on turn $k$, an unacknowledged request is
+eligible again at $k+4$ at the earliest. An exact retry records a new
+emission turn. When fair cyclic arbitration selects the retry class,
+the oldest eligible request resumes with its saved ciphertext. Control
+planning, cumulative ACK processing, first admission and the other
+arbitration rules keep their original code.
+This rule uses information available to the sender: its clock and ACK
+history. The analyst additionally observes first delivery, allowing the
+trace audit to identify retries sent while a delivered message still
+awaited acknowledgement.
+
+% BEGIN SECTION SOURCE: retry-readiness-table.tex
+% Generated by artifacts/retry-readiness/analyze_retry.py.
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Schedule & \multicolumn{2}{c}{Delivered: immediate $\to$ age four} & \multicolumn{2}{c}{$\Delta$ bytes/delivery}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & $b=32$ & $b=64$ & $b=32$ & $b=64$\\
+\midrule
+Alternating & 688 $\to$ 971 & 718 $\to$ 999 & -11.41\% & -19.70\%\\
+Lossy & 665 $\to$ 905 & 681 $\to$ 965 & +14.37\% & -3.99\%\\
+Reordered & 671 $\to$ 784 & 700 $\to$ 837 & +3.94\% & -12.07\%\\
+Duplicates & 688 $\to$ 971 & 718 $\to$ 999 & -11.41\% & -19.70\%\\
+9:1 asymmetric & 517 $\to$ 648 & 720 $\to$ 857 & -32.12\% & -35.76\%\\
+Offline then exchange & 613 $\to$ 879 & 653 $\to$ 935 & -22.57\% & -25.39\%\\
+One-way & 32 $\to$ 32 & 64 $\to$ 64 & +0.09\% & +0.10\%\\
+\bottomrule
+\end{tabular}
+\caption{Application-retry readiness at the same 2,048 directed opportunities. Each delivery column compares the freshly repeated immediate policy with minimum retry age four in the sender's own opportunities. Byte cost divides all emitted control, ACK, application and retry bytes by actual logical deliveries; positive changes indicate higher cost per delivery.}
+\label{tab:retry-readiness}
+\end{table}
+% END SECTION SOURCE: retry-readiness-table.tex
+
+\paragraph{Logical deliveries and frame use.}
+Age four increased logical deliveries by 16.84--43.39\% across the
+twelve bidirectional or resumed budget--schedule pairs
+(Table~\ref{tab:retry-readiness}). On the alternating schedule,
+deliveries rose from 688 to 971 at $b=32$ (41.13\%) and from 718 to
+999 at $b=64$ (39.14\%). Application retries fell from 604 to 16 and
+from 579 to 8. Neither age-four run retried a message after its first
+delivery. The immediate policy had done so 592 and 572 times. With
+requests and opportunities fixed, the paired runs attribute the increase
+in deliveries to the changed retry-readiness rule; the frame counts show the
+reduction in retry work through which that gain occurred.
+
+The two age-four runs emitted 706,764 and 455,388 bytes, respectively.
+These extra deliveries increased total byte cost, while bytes per delivery
+fell by 11.41\% and 19.70\%. Each captured endpoint still yielded 63 or
+127 post-capture keys, out of 970 or 998 post-capture
+first commitments. Physical \texttt{sync\_data} calls rose from 14,219
+to 20,015 and from 14,579 to 20,255. Per delivery, those counts fell
+from 20.67 to 20.61 and from 20.31 to 20.28. The same distinction
+therefore applies to persistence: more deliveries required more
+sync calls in total and slightly fewer per delivery.
+
+\paragraph{Schedule-dependent accounting.}
+The cost of the additional deliveries depends on the schedule. On the lossy
+and reordered schedules at $b=32$, the endpoints delivered 36.09\% and
+16.84\% more applications while spending 14.37\% and 3.94\% more bytes
+per delivery. First commitment and completed delivery can also separate
+at the end of a run. With age four, the two lossy runs committed/delivered
+906/905 and 966/965 applications, and the $b=64$ asymmetric run reached
+858/857. We count post-capture first commitments in the exposure
+denominator. Under the offline prefix, the derived counts rose from
+32 to 33 and from 64 to 65 as those denominators rose from 612 to 878
+and from 652 to 934. The allocation histories changed within the same
+$2b-1$ bound.
+
+The reconstructed-key count also depends on the schedule. Under loss,
+it changed from 63 to 55 at $b=32$ and from 127 to 107 at $b=64$.
+Under reordering, age four still produced 508 and 547 application retries
+after first delivery, respectively. The elimination of such retries in
+the alternating runs therefore applies to that schedule.
+
+With traffic in one direction only, each policy admits and delivers
+exactly 32 or 64 applications. The remaining requests stay queued and
+both confirmed epochs stay at zero. Switching to age four adds one
+4,746-byte control frame and saves one 141-byte retry, a net increase
+of 4,605 bytes without changing the number of deliveries.
+
+Appendix~\ref{app:retry-readiness} identifies the driver and the checks
+that regenerate the table. The artifact records all 14 pairs, their
+original counts and denominators, the identities of the 28 public traces
+and an independent recount of retry ages and frame outcomes.
+% END SECTION SOURCE: retry-readiness.tex
+
+% BEGIN SECTION SOURCE: latency.tex
+\subsection{Wall-clock and CPU costs}
+\label{sec:latency}
+
+The opportunity budget counts chances to transmit without assigning them
+a duration. We therefore measure execution cost separately using the native
+source revision \texttt{358b921a} from the retry-readiness experiment.
+The host is a virtualized x86-64 Linux environment reporting an Intel Xeon
+Platinum 8573C processor. The process is pinned to one logical CPU. We use
+Rust 1.98.1 in release mode, with the default portable-C ML-KEM backend
+from mlkem-native 2.0.0 and fips204 0.4.6 for ML-DSA.
+
+Table~\ref{tab:primitive-latency} reports mean wall-clock and process CPU
+time per backend call. Each operation has 256 warm-up calls and 1,600
+measured calls over 64 input cases, recorded in 200 batches of eight.
+Seeds, coins and input buffers are prepared before each timed interval;
+signing and verification use 1,024-byte messages and an empty context.
+The intervals include the backend API's key decoding and output handling,
+but exclude operating-system random-number acquisition, journal work and
+message transport. We retain every batch, including scheduling delays.
+The artifact records the source and executable hashes, build settings,
+timer control, raw wall-clock and CPU readings, and the corresponding
+dispersion (Appendix~\ref{app:latency}). These samples are batch
+times: dividing a batch by eight gives its average call cost, so the
+batch distribution does not estimate the latency tail of individual
+primitive calls.
+
+% BEGIN SECTION SOURCE: latency-table.tex
+% Means recomputed from the retained 358b921a raw timing batches.
+\begin{table}[t]
+\centering
+\small
+\caption{Warmed backend operation costs on the stated virtualized host.
+Each mean covers 1,600 calls; all times are in milliseconds.}
+\label{tab:primitive-latency}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Operation & Mean wall time & Mean CPU time\\
+\midrule
+ML-KEM-768 key generation & 0.041 & 0.040\\
+ML-KEM-768 encapsulation & 0.047 & 0.047\\
+ML-KEM-768 decapsulation & 0.056 & 0.056\\
+ML-DSA-65 key generation & 0.381 & 0.380\\
+ML-DSA-65 signing & 0.890 & 0.886\\
+ML-DSA-65 verification & 0.232 & 0.232\\
+\bottomrule
+\end{tabularx}
+\end{table}
+% END SECTION SOURCE: latency-table.tex
+
+\paragraph{Alternative implementation of the forward NTT.}
+A separate \href{https://github.com/billlza/q-periapt/tree/5b511b763fbb5fe1075c709db5a6cc59e888e20a/research/mlkem-forward-ntt}{x86-64 research build}
+replaces the forward number-theoretic transform (NTT) in the
+mlkem-native 2.1.0 portable bridge with an SSE2 kernel that fuses the
+last two layers. The kernel agreed with independent evaluations of
+324 polynomials. The portable, candidate and upstream AVX2 builds
+each reproduced all 180 pinned FIPS~203 test vectors across the three
+ML-KEM parameter sets. On a virtualized Xeon Platinum 8573C, each
+operation ran in 31 randomized backend-order blocks of 64 calls per
+backend. For ML-KEM-768 key generation, encapsulation and decapsulation,
+the median paired portable-to-candidate time ratios were 1.073, 1.017
+and 1.049. The corresponding AVX2-to-candidate ratios were 0.476,
+0.422 and 0.490. The AVX2 profile, which also accelerates other
+arithmetic and Keccak, was faster in all nine paired comparisons.
+The \href{https://github.com/billlza/q-periapt/tree/5b511b763fbb5fe1075c709db5a6cc59e888e20a/research/mlkem-forward-ntt/evidence}{conformance and timing records}
+characterize complete KEM calls on this host. The PCS reduction uses
+the original primitive assumptions.
+
+\paragraph{Arithmetic and Keccak kernels in the 0.3.0 candidate.}
+The later arithmetic candidate fuses the last three NTT layers and uses
+signed Montgomery products~\cite{montgomery1985}. Let $q=3329$ and
+$R=2^{16}$. For a twiddle $\zeta$, let $z$ be the centred representative
+of $\zeta R\bmod q$, and let $m$ be the signed 16-bit representative
+of $xzq^{-1}\bmod R$. Then
+\[
+  r=\frac{xz-mq}{R}\equiv x\zeta\pmod q.
+\]
+The two products have equal low halves, so subtracting their signed
+high halves gives this exact quotient. For signed 16-bit $x$,
+$|r|\leq2496$. Starting from coefficients of magnitude at most 3328,
+the seven layers remain within $3328+7\cdot2496=20800<8q$.
+The kernel can therefore retain these representatives between
+butterflies without a centring step after each product.
+
+The hashing candidate changes how four independent Keccak states are
+evaluated. An SSE2 version packs corresponding lanes from two states
+and runs two pairs. An AVX-512F/VL version packs the corresponding
+64-bit lanes from all four states into one 256-bit vector, using vector
+rotations and ternary Boolean operations. Both keep the four-state
+input and output layout. Combining
+the four-state kernel with the upstream AVX2 arithmetic isolates the
+effect of this hashing change in a complete KEM call.
+
+Ten bridge profiles each reproduced the 180 pinned ML-KEM vectors and
+passed 154 SHAKE boundary cases under undefined-behaviour sanitization.
+The arithmetic checks cover all 8,323,072 signed-input/twiddle products
+and 324 independently evaluated polynomials per NTT profile. Each
+Keccak candidate also agreed with a separate permutation evaluator
+on 1,634 four-state cases. Instrumented complete KEM calls confirmed
+that the selected kernels executed.
+
+Two timing repetitions on an AMD EPYC 9V74 used GCC~14.2.0, one
+fixed logical CPU, and identical source and library hashes. Each
+operation used 31 randomized backend-order blocks of 512 calls per
+profile. The separate three-layer Shoup-to-Montgomery NTT ratios
+were 1.259 and 1.339; those intervals contain the 512-byte input copy
+and use 4,096 transforms per block. Combining our NTT and four-state
+Keccak with the portable bridge gives key-generation, encapsulation
+and decapsulation ratios of 1.639, 1.421 and 1.385 against that bridge
+in the first repetition, and 1.613, 1.419 and 1.406 in the second.
+These ratios divide reference time by candidate time. The
+\href{https://github.com/billlza/q-periapt/tree/be996e8277f242434438099980c18c01fe12c3f2/research/mlkem-forward-ntt/evidence/20261209-operators}{two repetition records}
+retain all batches and their source identities.
+
+An additional four-profile comparison includes the upstream AVX-512
+permutations on the same host. It keeps the AVX2 arithmetic fixed and
+compares the four-state replacement with the original AVX2 permutation,
+the upstream AVX-512 four-state permutation alone, and the upstream
+AVX-512 one- and four-state permutations together. Both repetitions
+use identical source and binary hashes, with the same 31-block,
+512-call design. All four profiles reproduce the pinned vectors and
+SHAKE boundary cases. The reference-to-candidate ratios in
+Table~\ref{tab:keccak-backend-030} retain the gain over AVX2 and show
+that both upstream AVX-512 configurations are faster for ML-KEM-768.
+Our kernel requires AVX-512F/VL; the upstream permutations also
+require AVX-512DQ. The
+\href{https://github.com/billlza/q-periapt/tree/be996e8277f242434438099980c18c01fe12c3f2/research/mlkem-backend-comparison}{comparison package}
+retains its source identities and every timed batch.
+
+\begin{table}[t]
+\centering
+\small
+\caption{ML-KEM-768 median paired time ratios, reference divided by
+the candidate with upstream AVX2 arithmetic and our four-state Keccak.
+Each cell gives the first and second repetitions. A value above one
+means the candidate was faster.}
+\label{tab:keccak-backend-030}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Reference & Key generation & Encapsulation & Decapsulation\\
+\midrule
+Upstream AVX2 & 1.086 / 1.090 & 1.088 / 1.084 & 1.065 / 1.064\\
+Upstream AVX-512 x4 & 0.963 / 0.967 & 0.969 / 0.978 & 0.977 / 0.979\\
+Upstream AVX-512 x1+x4 & 0.904 / 0.904 & 0.913 / 0.913 & 0.900 / 0.901\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+We also measure the complete local send-to-delivery path for 256
+applications across 16 independently established session pairs. Each pair
+uses two separate native \texttt{FileBackend} journals, performs two warm-up
+deliveries and then records 16 deliveries, alternating direction. Payloads
+are 1,024 bytes with 32 bytes of associated data. The send budget is 1,024,
+so this short run remains within one established epoch.
+The interval starts before message-identifier allocation and ends when the
+receiver returns committed plaintext. It includes the sender's reservation,
+chain and outbox persistence and the receiver's authenticated processing,
+chain and inbox persistence. The original protocol's random-number calls
+remain inside this interval. Wire bytes pass directly between the two
+endpoints in one process. Provisioning, bootstrap, application consumption
+and the acknowledgement exchange occur outside it; no network delay or
+rekey is included.
+
+Across the 256 recorded deliveries, wall-clock time had a mean of
+24.531\,ms, a median of 17.007\,ms, a 99th percentile of 200.311\,ms
+and a maximum of 257.105\,ms (Table~\ref{tab:delivery-latency}).
+Process CPU time averaged 18.691\,ms, with a 99th percentile of
+149.392\,ms. The sender and receiver portions averaged 16.296 and
+8.236\,ms of wall time, respectively. The artifact includes all samples.
+The displayed delivery quantiles are empirical nearest-rank values:
+for $n=256$, P95 and P99 are the 244th and 254th sorted observations.
+Thus P99 is the third-largest observed interval. The 16 messages within
+a session pair share its journals and execution history; we keep the
+pair identifier in the raw data and do not treat the pooled observations
+as 256 independent session trials. These quantiles describe this capture;
+they do not attach a population tail guarantee to a new host or workload.
+These measurements characterize the stated same-host journal path;
+the experiment contains no matched implementation baseline. Mobile
+scheduling, SQLite/WAL performance and waiting for communication
+opportunities lie outside the measured interval.
+
+% BEGIN SECTION SOURCE: delivery-latency-table.tex
+% Statistics recomputed from all 256 retained individual delivery intervals.
+\begin{table}[t]
+\centering
+\small
+\caption{Same-host delivery costs between two native file journals in an
+established session. All times are in milliseconds. The 95th and 99th
+percentiles (P95 and P99) use the nearest rank among all 256 individual
+message intervals.}
+\label{tab:delivery-latency}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\toprule
+Interval & Mean & Median & P95 & P99 & Maximum\\
+\midrule
+Wall-clock & 24.531 & 17.007 & 37.046 & 200.311 & 257.105\\
+Process CPU & 18.691 & 13.591 & 27.253 & 149.392 & 178.035\\
+\bottomrule
+\end{tabularx}
+\end{table}
+% END SECTION SOURCE: delivery-latency-table.tex
+% END SECTION SOURCE: latency.tex
+
+% BEGIN SECTION SOURCE: experiment-completion.tex
+\subsection{Additional native sensitivity measurements}
+\label{subsec:experiment-completion}
+
+\paragraph{Retry age and transport.}
+We extended the native experiment to 360 executions by crossing two send
+budgets (32 and 64), five minimum retry ages (0, 2, 4, 8 and 16 sender turns),
+three loss parameters (0, 10 and 20 percent), three reverse-flush windows
+(1, 4 and 7 directed opportunities), and four public schedule seeds.
+Each execution offers one 32-byte request at each of 1,024 directed
+opportunities, with alternating senders and the same 8,192-byte frame cap.
+The opportunity horizon is recorded separately from the earlier
+2,048-opportunity studies.
+
+A potential loss is indexed by the public seed and opportunity, including
+idle opportunities. Consequently, a change in retry policy leaves the
+potential loss sequence unchanged. Surviving emissions are delivered in
+reverse order at each flush boundary; the final partial queue is drained in
+FIFO order without adding transmission opportunities. An age is compared with age zero
+at the same budget, loss parameter, window and seed. With zero loss, the
+four seeds repeat the same transport schedule with independently provisioned
+sessions. They are not four different network draws.
+
+All 360 executions completed their native plaintext, message-identity,
+captured-record prediction and altered-seed rejection checks. Independent
+trace recounting verified the opportunity inventory, exact transport order,
+retry age relative to the latest emission, committed and delivered requests,
+and journal counters. Table~\ref{tab:expanded-retry-sensitivity} reports all
+288 age-zero comparisons. Its cost denominator counts delivered requests.
+After the final queue drain, 173 of the 360 executions retain a total of 401 committed but undelivered requests, with at most 8 in an execution. The complete case rows also expose offered but uncommitted requests.
+
+% BEGIN SECTION SOURCE: artifacts/experiment-completion/sweep-table.tex
+% Derived from all 360 retained native executions, with 288 baseline pairs.
+\begin{table}[t]
+\centering
+\small
+\caption{Retry-age sensitivity in the additional native sweep. Each row
+contains 36 matched conditions relative to age zero at the same send budget,
+loss parameter, reorder window and seed. Changes are percentages. The three
+counts report more, equal and fewer delivered requests, respectively.}
+\label{tab:expanded-retry-sensitivity}
+\begin{tabularx}{\linewidth}{@{}rrcrXr@{}}
+\toprule
+Budget & Age & \shortstack{More/equal/\\fewer} & \shortstack{Median\\delivery $\Delta$} & \shortstack{Range of\\delivery $\Delta$} & \shortstack{Median\\cost $\Delta$}\\
+\midrule
+32 & 2 & 21/5/10 & +0.6 & [-3.0, +4.8] & +1.4\\
+32 & 4 & 36/0/0 & +25.1 & [+8.6, +45.2] & -6.8\\
+32 & 8 & 36/0/0 & +37.2 & [+19.7, +68.2] & -3.6\\
+32 & 16 & 36/0/0 & +37.2 & [+14.5, +68.0] & -3.6\\
+64 & 2 & 24/6/6 & +0.3 & [-2.3, +8.6] & +1.7\\
+64 & 4 & 36/0/0 & +26.9 & [+6.6, +47.9] & -6.0\\
+64 & 8 & 36/0/0 & +41.4 & [+21.7, +82.6] & -5.0\\
+64 & 16 & 36/0/0 & +38.1 & [+15.4, +82.3] & -5.3\\
+\bottomrule
+\end{tabularx}
+\smallskip
+\parbox{\linewidth}{\footnotesize Cost is all emitted frame bytes per delivered
+request, including control, acknowledgement and retransmission frames. The
+complete case rows retain committed but undelivered work and journal counters.}
+\end{table}
+% END SECTION SOURCE: artifacts/experiment-completion/sweep-table.tex
+
+At budget 32, age two delivers more, equal and fewer requests in 21, 5 and 10 of the 36 matched conditions. The median delivery changes at ages four, eight and sixteen are +25.07\%, +37.21\% and +37.18\%, respectively.
+
+At budget 64, age two delivers more, equal and fewer requests in 24, 6 and 6 of the 36 matched conditions. The median delivery changes at ages four, eight and sixteen are +26.92\%, +41.39\% and +38.12\%, respectively.
+
+The retry intervention leaves the protocol and persistence code unchanged.
+It changes which retained application ciphertext becomes eligible for the
+next transmission opportunity. The observed service and byte costs therefore
+measure how that eligibility rule interacts with acknowledgement progress,
+loss and reordering within the stated workload.
+
+\paragraph{Expanded individual-delivery tails.}
+We collected a separate 4,096-message capture from 64 independently
+provisioned session pairs, with 64 measured messages and two warm-up
+deliveries per pair. Directions alternate, giving 2,048 intervals per
+direction. The payload, associated data and timing boundary match the
+earlier delivery harness: each 1,024-byte payload with 32 associated-data
+bytes is measured from \texttt{next\_message\_id} entry through authenticated
+committed-plaintext return between two distinct native file journals.
+Both sides' persistence lies within the interval; setup, initial handshake,
+application consumption and acknowledgement lie outside it.
+
+The production-source commit and locked build remain the same, while this capture uses a separately recorded AMD EPYC 9V74 80-Core Processor host. We keep these samples separate from the earlier host's 256-message
+capture. The process was pinned to one admitted logical CPU after the sweep
+and other substantial local tasks had stopped. The host record documents
+the filesystem and observed load; it does not assume exclusive hardware
+or frequency control. Every interval, including the longest observations,
+enters Table~\ref{tab:expanded-delivery-latency}.
+
+% BEGIN SECTION SOURCE: artifacts/experiment-completion/delivery-table.tex
+% Derived from every interval in the fresh 64-pair by 64-message capture.
+\begin{table}[t]
+\centering
+\small
+\caption{Expanded same-host delivery capture on the separately recorded host.
+All 4,096 individual message intervals are retained. Times are milliseconds;
+P95 and P99 use nearest rank.}
+\label{tab:expanded-delivery-latency}
+\begin{tabularx}{\linewidth}{@{}Xrrrrr@{}}
+\toprule
+Interval & Mean & Median & P95 & P99 & Maximum\\
+\midrule
+Wall-clock & 15.267 & 14.757 & 17.912 & 24.810 & 69.836\\
+Process CPU & 12.771 & 12.489 & 14.213 & 18.700 & 36.424\\
+\bottomrule
+\end{tabularx}
+\end{table}
+% END SECTION SOURCE: artifacts/experiment-completion/delivery-table.tex
+
+The wall-clock median is 14.757\,ms and P99 is 24.810\,ms. Resampling whole session pairs gives a 95\% bootstrap percentile interval of [22.634, 27.942]\,ms for P99. Resampling the 16 consecutive four-pair blocks gives [22.769, 27.796]\,ms. Both use 4,000 resamples; the four chronological 16-pair sections have P99 values ranging from 23.128 to 25.510\,ms. These calculations expose the sensitivity of the tail estimate to
+session grouping and collection order. Resampling uses complete pairs or
+blocks and preserves the message dependence within each selected unit.
+
+The supporting packet binds the source closure, exact harness additions,
+locked builds and executable hashes to every execution receipt. Its
+deterministic archive volumes preserve every public trace, per-case recount
+and execution log. The complete 360-row projection, all 4,096 integer timing
+rows, session-level summaries and resampling procedure can be recomputed
+offline without rebuilding Rust.
+% END SECTION SOURCE: experiment-completion.tex
+% END SECTION SOURCE: supporting-experiments.tex
+% BEGIN SECTION SOURCE: symbolic-model-specification.tex
+\section{Symbolic model and checked secrecy statement}
+\label{app:symbolic-model}
+
+The checked model represents an endpoint by a persistent control phase
+and a current sending state. Reservations become capturable records
+before their later phases produce public flights. This makes the
+reservation event, rather than flight publication or confirmation,
+the relevant point in its recovery query.
+We specify the transition system and that query here.
+The specification follows the actual replayed certificate
+\citep{qperiaptSymbolic2026}, whose theory name is
+\texttt{ContinuityMultiEpochRecoveryProjection}.
+Its archive member is
+\path{replay-01/01-baseline-replay.proof.spthy}; its SHA-256 digest and
+replay record are given in Appendix~\ref{app:artifacts}.
+
+The certificate is the reference for this appendix. The earlier
+\path{research/continuity-recovery-symbolic/multi-epoch.spthy}
+declaration is not the replay input: the certificate uses natural-number
+counters, positioned phase states, additional proof events and enabled
+initial traffic. The transition description below includes those
+features and specifies this archived joint replay. The two new
+completion replays are identified separately in
+Appendix~\ref{app:symbolic-query-completion}.
+
+\subsection{Terms, equations and adversarial knowledge}
+\label{app:symbolic-equations}
+
+Terms are formed from fresh names, public constants, pairing and the
+following public functions:
+\[
+\begin{gathered}
+ \mathsf{kempk}/1,\ \mathsf{kemct}/2,\ \mathsf{decap}/2,\quad
+ \mathsf{pk}/1,\ \mathsf{sign}/2,\ \mathsf{verify}/3,\\
+ \mathsf{senc}/2,\ \mathsf{sdec}/2,\ h_{\rm s}/1,\quad
+ \mathsf{pair}/2,\ \mathsf{fst}/1,\ \mathsf{snd}/1,\\
+ \mathsf{scope}/6,\quad \mathsf{scope}_{j}/1,\quad\mathsf{true}/0,\\
+ j\in\{\mathsf{session},\mathsf{context},\mathsf{epoch},
+             \mathsf{target},\mathsf{role},\mathsf{parent}\}.
+\end{gathered}
+\]
+Here $h_{\rm s}$ denotes the certificate's \texttt{h/1}; it is a free
+symbolic hash constructor, not either of the computational oracles
+$H,h$. Tuple notation is the certificate's nested pairing notation.
+The equations are exactly
+\[
+\begin{aligned}
+ \mathsf{decap}(x,\mathsf{kemct}(\mathsf{kempk}(x),y))&=y,\\
+ \mathsf{sdec}(\mathsf{senc}(m,k),k)&=m,\\
+ \mathsf{verify}(\mathsf{sign}(m,k),m,\mathsf{pk}(k))&=\mathsf{true},\\
+ \mathsf{fst}(\langle x,y\rangle)&=x,\qquad
+ \mathsf{snd}(\langle x,y\rangle)=y,\\
+ \mathsf{scope}_{j}(\mathsf{scope}(s,C,n,e,q,\beta))&=x_j,
+ \qquad (x_j)_j=(s,C,n,e,q,\beta).
+\end{aligned}
+\]
+The last line denotes its six separately declared projection equations.
+There is no hash inversion equation, no equation extracting a signing
+key or KEM secret from its public key, and no additional KEM failure
+equation.
+The \texttt{natural-numbers} builtin supplies the public natural-number
+sort and its addition. In the certificate, the initial epoch and message
+counter are both \texttt{\%1}; the successor is
+\texttt{\%n\%+\%1}. We preserve this encoding below by writing $1$ and
+$n+1$. When relating this labeling to the native zero-based epoch and
+message counters, the initial label $1$ denotes their initial position.
+The symbolic query itself uses the certificate's numeric labels.
+
+The adversary has the standard multiset-rewriting network interface:
+\texttt{Out} terms enter its knowledge, and it may supply any deducible
+term to \texttt{In}, delay a flight, replay it or replace it.
+It can construct public terms and use the equations above. Rule instances
+and all disclosed terms remain in the same trace.
+The only trace restriction is
+\[
+ \forall x,y,t.\quad \mathsf{Eq}(x,y)@t\ \Longrightarrow\ x=_E y .
+\]
+Thus signature and confirmation tests in the rules require equality
+modulo this equational theory. The model uses perfect symbolic
+cryptography; it has neither quantum oracle queries nor computational
+collision events.
+
+\subsection{Facts and the initial compromise interface}
+\label{app:symbolic-facts}
+
+A fact prefixed by $!$ is persistent and can be used repeatedly; other
+state facts are linear. Write
+\[
+ \mathsf{PS}(\omega,s,q,n,\phi,v,z)
+\]
+for the certificate's \path{PositionedPhaseState/7}.
+Its arguments are the phase owner, session, role, epoch, phase, payload
+and position, in that order.
+The fresh owner $\omega$ follows one endpoint throughout its control
+history. Every control-phase transition consumes its $\mathsf{PS}$ fact,
+produces its successor, and increases the position $z$ by one.
+The auxiliary \textsf{PhaseMarker} and \textsf{PhaseStepMarker} events
+record that position; they do not reveal its private payload.
+The other linear state is
+\[
+ \mathsf{SendState}(s,q,e,R,O,Y,k),\qquad
+ \mathsf{SendPermit}(s,q),\qquad \mathsf{CutPermit}(s).
+\]
+$k$ is the next symbolic sending counter. A phase can consume
+\textsf{SendPermit} while retaining \textsf{SendState}, thereby fencing
+application sends during final or receipt signing.
+
+The persistent facts are
+\textsf{IdentityKey}, \textsf{StorageKey}, \textsf{Context},
+\textsf{Signer}, \textsf{Pinned}, \textsf{Wrap}, \textsf{SignerFile},
+\textsf{Peers}, \textsf{Entropy}, \textsf{Stored} and
+\textsf{ApplicationEpoch}, with the arguments specified below.
+The setup and disclosure rules are as follows.
+
+\begin{longtable}{@{}L{0.23\linewidth}L{0.71\linewidth}@{}}
+\caption{Setup and disclosure transitions in the checked model.}
+\label{tab:symbolic-observations}\\
+\toprule
+Rule & Premise, effect and observable event\\
+\midrule
+\endfirsthead
+\toprule Rule & Premise, effect and observable event\\ \midrule
+\endhead
+\texttt{Identity\_Key} &
+Generate a fresh signer $a$, record $\mathsf{SigningSecret}(a)$,
+produce $!\mathsf{IdentityKey}(a)$, and output $\mathsf{pk}(a)$.\\[4pt]
+\texttt{Storage\_Key} &
+Generate a fresh $w$ and produce $!\mathsf{StorageKey}(w)$.
+The key has no output at creation.\\[4pt]
+\texttt{Setup} &
+Choose existing identity keys $a,b$ and storage keys $w_A,w_B$;
+receive a public context $C$; generate fresh $s,r_0,\omega_A,\omega_B$.
+Associate the actual signers and wrapping keys with both roles, their
+pinned verification keys and signer files; record both directions of
+$!\mathsf{Peers}(s,A,B)$.
+Initialize the two phase states and sending states described below.
+Record $\mathsf{SessionKeys}(s,a,b)$ and
+$\mathsf{SessionStorage}(s,w_A,w_B)$, and output
+$\langle s,C,r_0,\mathsf{pk}(a),\mathsf{pk}(b)\rangle$.\\[4pt]
+\texttt{Cut} &
+Consume $\mathsf{CutPermit}(s)$, read the two $!\mathsf{Wrap}$ facts,
+record $\mathsf{Cut}(s)$ and
+$\mathsf{WrappingKeyLeak}(w_A),\mathsf{WrappingKeyLeak}(w_B)$,
+and output $\langle w_A,w_B\rangle$.
+There is at most one such cut for each session.\\[4pt]
+\texttt{Snapshot} &
+Read $!\mathsf{Stored}(s,q,e,\phi,v,P)$ and
+$!\mathsf{Wrap}(s,q,w)$. Record
+$\mathsf{Snapshot}(s,q,e,v)$ and
+$\mathsf{CapturedPhase}(s,q,e,\phi)$; output
+$\mathsf{senc}(\langle\texttt{record},s,q,e,\phi,v,P\rangle,w)$.
+The persistent saved object remains available for later captures.\\[4pt]
+\texttt{Reveal\_Identity} &
+Read $!\mathsf{Signer}(s,q,a)$, record
+$\mathsf{IdentityLeak}(s,q)$ and $\mathsf{IdentityKeyLeak}(a)$,
+and output the actual $a$.\\[4pt]
+\path{Snapshot_Signer_File} &
+Read $!\mathsf{SignerFile}(s,q,a)$ and $!\mathsf{Wrap}(s,q,w)$.
+Record the same identity-leak events and
+$\mathsf{SignerFileCaptured}(s,q)$; output
+$\mathsf{senc}(\langle\texttt{signer},s,q,a\rangle,
+ h_{\rm s}(\langle\texttt{signing-owner},w\rangle))$.\\[4pt]
+\texttt{Reveal\_Entropy} &
+Read $!\mathsf{Entropy}(s,e,\mathit{kind},x)$,
+record $\mathsf{EntropyLeak}(s,e,\mathit{kind})$, and output $x$.\\
+\bottomrule
+\end{longtable}
+
+The key facts chosen by \texttt{Setup} are persistent. They can therefore
+be shared between roles or sessions; the rule does not assert
+$a\ne b$ or $w_A\ne w_B$. Disclosure is recorded by actual key identity.
+The initial root $r_0$ is already public.
+With $\beta_0=h_{\rm s}(\langle\texttt{genesis},s,C\rangle)$,
+setup produces, for each $q\in\{A,B\}$,
+\[
+\begin{gathered}
+ \mathsf{PS}(\omega_q,s,q,1,\texttt{Ready},
+             \langle\beta_0,r_0,A\rangle,1),\\
+ \mathsf{SendState}(s,q,1,r_0,
+          \texttt{initial-offer},\texttt{initial-response},1),
+ \quad \mathsf{SendPermit}(s,q),
+\end{gathered}
+\]
+and $!\mathsf{ApplicationEpoch}(s,1)$.
+It also records the initial \textsf{ReadyState}, \textsf{CounterState},
+\textsf{ProducedSendRoot}, \textsf{ProducedPhaseRoot} and
+\textsf{InitialPhaseRoot} events used by the dependency proofs.
+
+\subsection{The eleven control transitions}
+\label{app:symbolic-transitions}
+
+The following notation expands the terms in the rules without changing
+them. Let $p$ be the next proposer, $r$ its peer, $n$ the locally
+confirmed epoch, $e=n+1$, $\beta$ the parent and $\rho$ the old root.
+Put $S_q=\mathsf{scope}(s,C,n,e,q,\beta)$ and write
+$\mathsf{signed}_q(B)=\langle B,\mathsf{sign}(B,a_q)\rangle$
+for an honest signature under that role's associated signer.
+For a generation secret $x$ and encapsulation secret $y$, define
+\[
+\begin{aligned}
+ O&=\mathsf{signed}_p(
+       \langle\texttt{offer},S_p,\mathsf{kempk}(x)\rangle),\\
+ C_R&=\langle\texttt{response},S_r,h_{\rm s}(O),
+                       \mathsf{kemct}(\mathit{peer},y)\rangle,\\
+ R&=h_{\rm s}(\langle\texttt{pending-root},\rho,y,h_{\rm s}(C_R)\rangle),\\
+ B_R&=\langle C_R,
+              h_{\rm s}(\langle\texttt{response-confirmation},R,C_R\rangle)
+        \rangle,\qquad Y=\mathsf{signed}_r(B_R),\\
+ C_F&=\langle\texttt{final},S_p,h_{\rm s}(O),h_{\rm s}(Y),u\rangle,\\
+ B_F&=\langle C_F,
+              h_{\rm s}(\langle\texttt{final-confirmation},R,C_F\rangle)
+        \rangle,\qquad Z=\mathsf{signed}_p(B_F),\\
+ C_A&=\langle\texttt{receipt},S_r,h_{\rm s}(O),h_{\rm s}(Y),
+                                     h_{\rm s}(Z),v\rangle,\\
+ B_A&=\langle C_A,
+              h_{\rm s}(\langle\texttt{receipt-confirmation},R,C_A\rangle)
+        \rangle,\qquad W=\mathsf{signed}_r(B_A),\\
+ \beta'&=h_{\rm s}(\langle\texttt{completed-epoch},O,Y,Z,W\rangle).
+\end{aligned}
+\]
+Here $\mathit{peer}$ is extracted from the received offer, and $u,v$
+are the respective old sending counters when final/receipt signing
+begins. These equations describe honest construction. At a receive
+rule, $O,Y,Z$ denote its actual incoming or saved wires;
+the offered $\mathit{peer}$ is not required to have an honest generation
+origin merely by the input pattern. Symbols for roots, parents and
+epochs denote that rule's local state, without an additional
+cross-endpoint equality premise.
+In particular, on response acceptance the proposer computes
+$R=h_{\rm s}(\langle\texttt{pending-root},\rho,
+\mathsf{decap}(x,ct),h_{\rm s}(C_R)\rangle)$ from the received ciphertext
+$ct$ and verifies the response tag for this value.
+
+Every row of Table~\ref{tab:symbolic-control} consumes and replaces the
+named endpoint's phase state, increments its position, draws a fresh
+revision $\nu$, emits $\mathsf{Saved}(s,q,e,\nu,\phi)$, and creates
+$!\mathsf{Stored}(s,q,e,\phi,\nu,P_\phi)$.
+The phase code $\phi$ and exact stored payload $P_\phi$ are given in
+Table~\ref{tab:symbolic-payloads}. The last two rows use $\phi=0$ and
+the advanced confirmed epoch $e$.
+These phase codes denote the public string constants
+\texttt{'0'},\ldots,\texttt{'9'}, separately from the natural-number
+epoch and counter sort.
+The $!\mathsf{Wrap}$, $!\mathsf{Context}$, configured peer,
+pinned-verifier and signer premises are used at their named operations.
+
+\begin{longtable}{@{}L{0.26\linewidth}L{0.68\linewidth}@{}}
+\caption{All control-rule classes in the replayed certificate.}
+\label{tab:symbolic-control}\\
+\toprule Rule and local phase & Transition and guards\\ \midrule
+\endfirsthead
+\toprule Rule and local phase & Transition and guards\\ \midrule
+\endhead
+\texttt{Key\_Reservation\_1}: Ready $\to$ Offer1 &
+Requires the ready payload $\langle\beta,\rho,p\rangle$ at role $p$.
+Draw fresh $x$, retain it in the phase and
+$!\mathsf{Entropy}(s,e,\texttt{generation},x)$, and emit
+$\mathsf{KeyReserved}(s,e,p)$,
+$\mathsf{GenerationSecret}(s,e,x)$ and
+$\mathsf{RootBefore}(s,p,e,\rho,\beta)$.\\[4pt]
+\texttt{Offer\_Signing\_2}: Offer1 $\to$ Offer2 &
+Preserve $\beta,\rho,x$ and save the next phase.
+This symbolic step has no explicit signing-randomness variable.\\[4pt]
+\texttt{Offer\_Commit\_3}: Offer2 $\to$ Offer3 &
+Construct $O$ from $x$ and the current scope using the configured signer,
+retain $x,O$, and output $O$.
+Emit \textsf{OfferCommitted} and the corresponding
+$\mathsf{WireSent}(s,e,p,\texttt{offer},O)$.\\[4pt]
+\path{Response_Reservation_4}: Ready $\to$ Response4 &
+At role $r$, read its local ready payload $\langle\beta,\rho,p\rangle$
+at epoch $n$. Receive an offer with precisely that scope and a public
+key term $\mathit{peer}$. Verify its signature with the pinned key for
+$p$. Draw fresh $y$, retain the complete offer and $y$, and create
+$!\mathsf{Entropy}(s,e,\texttt{encapsulation},y)$.
+Emit \textsf{WireReceived}, $\mathsf{EncapReserved}(s,e,r)$,
+$\mathsf{EncapsulationSecret}(s,e,\mathit{peer},y)$ and
+$\mathsf{RootBefore}(s,r,e,\rho,\beta)$.\\[4pt]
+\texttt{Response\_Compute\_5}: Response4 $\to$ Response5 &
+Construct $C_R,R$ from the saved offer, peer and $y$.
+Replace the phase's encapsulation secret by the response core and
+pending root; emit $\mathsf{ResponseRoot}(s,e,r,\rho,R)$.\\[4pt]
+\texttt{Response\_Commit\_6}: Response5 $\to$ Response6 &
+Construct the confirmation and signature $Y$ with the configured signer,
+save $O,Y,R$, output $Y$, and emit \textsf{ResponseCommitted} and
+the response \textsf{WireSent}.\\[4pt]
+\path{Final_Reservation_7}: Offer3 $\to$ Final7 &
+Receive a response whose scope and offer hash match the saved $O$.
+Verify its signature and confirmation using the decapsulated root.
+Consume $\mathsf{SendPermit}(s,p)$ and read and reproduce the old
+$\mathsf{SendState}$ at counter $u$.
+Save $R,B_F,u$ and the complete response, emit
+$\mathsf{AcceptedRoot}(s,e,p,\rho,R)$ and response
+\textsf{WireReceived}.\\[4pt]
+\texttt{Final\_Commit\_8}: Final7 $\to$ Final8 &
+Require that same old $\mathsf{SendState}$ and counter $u$.
+Sign and output $Z$; replace the sending state by
+$\mathsf{SendState}(s,p,e,R,O,Y,1)$.
+Restore the send permit and create $!\mathsf{ApplicationEpoch}(s,e)$.
+Emit \textsf{FinalCommitted}, \textsf{EpochInstalled} and final
+\textsf{WireSent}. The control state still awaits a receipt.\\[4pt]
+\path{Receipt_Reservation_9}: Response6 $\to$ Receipt9 &
+Receive a final matching the scopes and hashes of the saved $O,Y$.
+Verify its signature and root confirmation.
+Consume $\mathsf{SendPermit}(s,r)$ and read and reproduce its old
+$\mathsf{SendState}$ at counter $v$.
+Save the final and $B_A,v$; emit final \textsf{WireReceived}.\\[4pt]
+\texttt{Receipt\_Commit\_0}: Receipt9 $\to$ Ready &
+Require that old sending state and $v$. Sign and output $W$, set the
+confirmed phase to $(e,\beta',R)$ with next proposer $r$, replace
+the sending state by $\mathsf{SendState}(s,r,e,R,O,Y,1)$,
+restore its send permit and create $!\mathsf{ApplicationEpoch}(s,e)$.
+Emit \textsf{Confirmed}, \textsf{ReadyState},
+\textsf{EpochInstalled} and receipt \textsf{WireSent}.\\[4pt]
+\texttt{Receipt\_Accept\_0}: Final8 $\to$ Ready &
+Receive a receipt matching the saved $O,Y,Z$ and scope.
+Verify its signature and root confirmation, set the confirmed phase to
+$(e,\beta',R)$ with next proposer $r$, and emit
+\textsf{Confirmed}, \textsf{ReadyState} and receipt
+\textsf{WireReceived}. This rule does not replace the sending state
+already installed by \texttt{Final\_Commit\_8}.\\
+\bottomrule
+\end{longtable}
+
+The auxiliary \textsf{ProducedPhaseRoot} events enumerate the old and/or
+pending roots carried by the produced phase. Each produced sending
+state has \textsf{ProducedSendRoot} and \textsf{CounterState} events;
+receipt acceptance does not produce a new sending state.
+These are observation events for the reusable invariants, not additional
+outputs or restrictions.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}L{0.19\linewidth}Y@{}}
+\toprule
+Saved phase $\phi$ & Exact payload $P_\phi$\\
+\midrule
+$1,2$ & $\langle n,\beta,\rho,x\rangle$\\
+$3$ & $\langle n,\beta,\rho,x,O\rangle$\\
+$4$ & $\langle n,\beta,\rho,O,y\rangle$\\
+$5$ & $\langle n,\beta,\rho,O,C_R,R\rangle$\\
+$6$ & $\langle n,\beta,\rho,O,Y,R\rangle$\\
+$7$ & $\langle n,\beta,\rho,O,Y,R,B_F\rangle$\\
+$8$ & $\langle n,\beta,R,O,Y,Z\rangle$\\
+$9$ & $\langle n,\beta,\rho,R,O,Y,Z,B_A\rangle$\\
+$0$ at either completion &
+$\langle e,\beta',R,O,Y,Z,W\rangle$\\
+\bottomrule
+\end{tabularx}
+\caption{Saved contents used by the \texttt{Snapshot} rule.
+Revision names and the outer record tuple are added separately.
+The old persistent records remain capturable after the live phase changes.}
+\label{tab:symbolic-payloads}
+\end{table}
+
+The recurrence in the ready payload makes the responder of the completed
+epoch the next proposer. It can reserve its next key once it has
+committed the receipt, even if its peer has not received that receipt.
+The peer can later accept it and respond in the next round.
+There is no fixed epoch bound in these rules.
+
+\subsection{Application messages and the exact query}
+\label{app:symbolic-main-query}
+
+The twentieth rule, \texttt{Application\_Message}, requires
+$\mathsf{SendState}(s,q,e,R,O,Y,k)$, its send permit,
+$!\mathsf{ApplicationEpoch}(s,e)$ and the session context.
+It draws a fresh payload $m$ and computes
+\[
+\begin{aligned}
+ t&=h_{\rm s}(\langle\texttt{traffic},s,C,e,q,R,
+              h_{\rm s}(\langle\texttt{traffic-transcript},O,Y\rangle)
+           \rangle),\\
+ K&=h_{\rm s}(\langle\texttt{message-key},t,k\rangle).
+\end{aligned}
+\]
+It records $\mathsf{Message}(s,e,q,K,m)$,
+$\mathsf{TrafficInput}(s,e,q,R,K)$,
+$\mathsf{CounterState}(s,q,e,k+1)$ and
+$\mathsf{ProducedSendRoot}(s,q,e,R)$.
+It replaces the sending state by the same state with counter $k+1$,
+returns the send permit, and outputs
+$\langle s,e,q,k,\mathsf{senc}(m,K)\rangle$.
+This is a per-counter symbolic message-key abstraction: it has no
+receive-chain, skipped-key, ACK or AEAD-integrity transition, and it
+creates no additional \textsf{Stored} record.
+
+The main lemma is named
+\path{multi_epoch_fresh_reservations_recover_symbolic_message_secrecy}.
+After replacing the certificate's pretty-printed logical symbols by
+Tamarin's ASCII syntax and reflowing whitespace, its exact all-traces
+formula is:
+\begingroup\footnotesize
+\begin{verbatim}
+All s sa sb %epoch proposer responder role key payload
+    #setup #c #g #e #m.
+  SessionKeys(s,sa,sb)@setup & Cut(s)@c
+  & KeyReserved(s,%epoch,proposer)@g
+  & EncapReserved(s,%epoch,responder)@e
+  & Message(s,%epoch,role,key,payload)@m
+  & #c < #g & #c < #e
+  & not (Ex #x. IdentityKeyLeak(sa)@x)
+  & not (Ex #x. IdentityKeyLeak(sb)@x)
+  & not (Ex kind #x. EntropyLeak(s,%epoch,kind)@x)
+  & not (Ex captured_role %captured_epoch revision phase
+            #saved #seen.
+      Saved(s,captured_role,%captured_epoch,
+            revision,phase)@saved
+      & Snapshot(s,captured_role,%captured_epoch,
+                 revision)@seen
+      & #c < #saved)
+  ==> not (Ex #x. K(payload)@x)
+\end{verbatim}
+\endgroup
+
+The save event and the snapshot are matched on session, role, epoch and
+revision. The quantified captured epoch can be any epoch of that
+session. The forbidden event is acquisition of a matching record whose
+save is after the cut; the formula does not replace this with a condition
+on the later capture time or the currently confirmed epoch.
+The identity and target-epoch entropy exclusions range over the whole
+trace. They do not exclude other epochs' entropy.
+Capturing a signer file emits \textsf{IdentityKeyLeak} for its actual
+key, so a shared target identity cannot evade this condition by being
+captured through another session.
+The consequent excludes every adversarial knowledge event for the
+selected payload, not only knowledge before a chosen terminal time.
+
+\subsection{What the atomic phases establish}
+\label{app:symbolic-native-boundary}
+
+In \texttt{Key\_Reservation\_1} and
+\texttt{Response\_Reservation\_4}, the fresh secret,
+reservation event, \textsf{Saved} event and persistent
+\textsf{Stored} fact are created by one atomic rewrite. A later phase
+uses the same saved secret. A pause between rewrites can therefore
+leave a capturable reservation while delaying its public flight.
+The ciphertext returned by \texttt{Snapshot} can be captured before
+the wrapping key is disclosed and decrypted after \texttt{Cut}.
+Persistent records preserve the earlier save event when captured again.
+These are the persistence and compromise relationships expressed by the
+checked model.
+
+The native sequence in Appendix~\ref{main-app:native-protocol} of the main manuscript separates a
+random draw, outer sealing, pending-intent retention, image application,
+private computation and output release. A successful durable
+reservation has the stage relationship represented by the atomic rule.
+A native draw followed by failure before authoritative retention has
+no separate symbolic reservation transition in this certificate.
+There is no explicit crash, uncertain-write, reopen, rollback or active
+fork rule; nor does the model serialize aggregate native images.
+Their computational treatment is the case induction in
+Appendix~\ref{main-app:native-correspondence} of the main manuscript, with the original native
+reservation and save times. In particular, the symbolic KEM equation
+uses one ideal secret $y$ as its recovered contribution, and its
+root/confirmation hashes abstract the actual hybrid KEM and HKDF/HMAC
+program. The symbolic certificate is not a mechanical refinement proof
+of those algorithms or their storage code.
+
+The recorded joint replay checked this main lemma and all 24 reusable
+dependencies in one Tamarin process. The inventory contains 40 queries:
+27 verified and 13 incomplete. The incomplete entries are eleven
+multi-round existence queries and the two historical all-trace queries
+\path{epoch_generation_secret_derivation_origin} and
+\path{initial_epoch_counter_is_zero}; neither supplies a reusable premise
+to the main lemma. The replay used Tamarin 1.12.0 and Maude 3.5.1 and
+returned the byte-identical certificate identified in
+Appendix~\ref{app:artifacts}. Appendix~\ref{app:symbolic-query-completion}
+now resolves each of those thirteen declarations by complete witnesses,
+an exact-formula proof transfer or a counterexample. It also states and
+proves the corrected counter-history invariant. The original replay and
+the supplementary completion retain separate execution identities.
+The computational native theorem
+(Theorem~\ref{main-thm:native-online-message} of the main manuscript) uses its native correspondence
+and cryptographic comparisons directly; this symbolic result is
+complementary evidence, not one of its computational premises.
+% END SECTION SOURCE: symbolic-model-specification.tex
+% BEGIN SECTION SOURCE: symbolic-query-completion.tex
+\section{Completion of the retained symbolic queries}
+\label{app:symbolic-query-completion}
+
+The original replay archive remains unchanged: its terminal inventory is
+27 verified queries and 13 incomplete searches.  We now determine the
+logical status of each of those thirteen declarations in the exact
+\texttt{ContinuityMultiEpochRecoveryProjection} theory specified in
+Appendix~\ref{app:symbolic-model}.  Eleven existential formulas have
+complete concrete witnesses; one historical universal formula is
+identical to a formula already proved by the archived certificate; and
+the remaining historical universal formula is false, with a concrete
+counterexample.  The evidence and exact formulas are retained under
+\path{artifacts/symbolic-query-completion/}.  These results close the
+retained propositions without relabelling the old search transcript.
+
+\subsection{Complete existential witnesses}
+\label{app:symbolic-complete-witnesses}
+
+The ten recovery declarations form a sequence of increasingly explicit
+execution queries.  Their common execution completes the first rekey,
+captures the responder's confirmed record before the cut, derives its
+root after the wrapping-key disclosure, and completes a second rekey
+whose generation and encapsulation reservations both follow the cut.
+An application message is then sent after both second-round
+confirmations.  The last declaration additionally fixes every
+intermediate control phase, both phase owners, their exact positions,
+the matching public flights, and the order of all these events.
+
+The supplied recovery skeleton has 40 transitions: 30 instances of the
+original protocol rules and ten explicit intruder sends.  Its 213
+action events satisfy all ten original formulas.  In particular, the
+strongest formula has 47 quantified witnesses, 76 positive event
+occurrences and 71 strict-order occurrences, in addition to the signer
+inequality, global unique-snapshot condition and global absence of
+identity and entropy disclosure.  The checker evaluates these complete
+formulas; it does not substitute a shorter reachability condition.
+
+The separate delayed-receipt trace also has 40 transitions and 213
+events.  The first responder commits its receipt at step 19, reserves
+its next generation secret at step 20, and publishes that offer at
+step 22.  Its phase-3 record is captured at step 23 and the cut occurs
+at step 24.  The peer accepts the delayed receipt at step 26 and
+reserves the next encapsulation at step 28.  After the two confirmations,
+step 39 sends the application message and step 40 derives its actual
+plaintext using an explicit network recipe.  This satisfies the
+unchanged formula
+\path{delayed_receipt_exposes_pre_cut_epoch_two_reservation}.
+It demonstrates precisely why post-cut encapsulation alone does not
+replace the post-cut generation requirement of the secrecy theorem.
+
+Both witnesses are replayed by two separately implemented semantic
+checkers.  Each reads the frozen source's 20 rules, eleven equations
+and equality restriction, checks every linear consumption and
+persistent premise, checks all fresh-name births and sorts, and
+evaluates every network recipe from prior public outputs.  Both then
+check the exact quantified source formula, including negative and
+universally guarded conditions.  Thirteen validation controls include
+two accepted controls and eleven rejected changes.  The rejected
+changes include operationally valid extra snapshots, identity leaks
+and entropy leaks: these fail the corresponding formula conditions
+instead of being rejected merely for malformed execution data.
+
+For each existential proposition, one such complete finite trace is a
+witness to the proposition in the unbounded theory.  This conclusion
+does not extrapolate a bounded secrecy test to all traces.  The files
+\path{ground_results.json}, \path{independent_results.json} and
+\path{logical_transfer_results.json} record the per-query result,
+formula digest and witness assignment.  The latter also checks that
+each of the other nine recovery formulas is a conjunction projection
+of the strongest formula, with a subset of its existential variables.
+The finite certificates are distinguished from Tamarin proof-search
+certificates throughout the artifact.
+Fresh-name generation and the intermediate public deduction steps are
+expanded implicitly from the checked births and recipes.  Inserting
+these steps gives a trace of the standard Tamarin transition semantics;
+it adds none of the protocol events constrained by these formulas.
+The strictly increasing embedding of the skeleton's event positions
+preserves every stated event equality and temporal order.
+
+\subsection{The historical generation-origin formula}
+
+The declaration
+\path{epoch_generation_secret_derivation_origin} has exactly the same
+formula, including its quantifiers and leak alternatives, as
+\path{epoch_generation_secret_derivation_origin_with_phase_roots}.
+The latter already has a 591-step verified proof in the original
+joint replay.  The difference is its position after additional proved
+phase-root invariants, rather than a change to the claimed property.
+Token equality of the two complete formulas is checked directly from
+the frozen certificate.  Consequently the verified certificate also
+establishes the older proposition.  Its earlier unfinished search does
+not leave a second, logically different origin obligation.
+
+\subsection{The obsolete constant-counter query and its replacement}
+\label{app:symbolic-counter-correction}
+
+The historical declaration \path{initial_epoch_counter_is_zero} states
+\[
+ \forall s,q,k,t.\quad
+ \mathsf{CounterState}(s,q,1,k)@t\ \Longrightarrow\ k=1.
+\]
+Its name refers to the native initial position; the checked symbolic
+encoding uses the positive-natural label $1$.
+This formula is false once initial traffic is enabled.  Two identity
+key creations, two storage-key creations, a public context input,
+\texttt{Setup}, and one \path{Application_Message} form a seven-step
+counterexample.  The last step emits
+$\mathsf{CounterState}(s,A,1,2)$.
+The original formula, its full assignment and both semantic checks of
+this counterexample are retained; the obsolete declaration is neither
+deleted nor reported as proved.
+Tamarin also falsifies this exact historical formula in the original
+unrestricted theory.  Its 18-step certificate passes a separate
+no-search replay, with the original operational prefix and target
+formula checked for equality.
+
+The counter-history invariant records the exact effect of application
+traffic on each epoch's sending counter.  For a finite trace prefix
+through $t$, let
+\[
+ N_{s,q,e}(t)=
+ \bigl|\{u\le t:\exists K,m.\,
+       \mathsf{Message}(s,e,q,K,m)@u\}\bigr|.
+\]
+Then every counter event satisfies
+\begin{equation}
+ \mathsf{CounterState}(s,q,e,k)@t
+ \quad\Longrightarrow\quad k=1+N_{s,q,e}(t).
+ \label{eq:symbolic-counter-history}
+\end{equation}
+This holds for arbitrary sessions, message counts and epochs.
+
+To prove it, strengthen the induction to the unique live sending state
+of each session and role.  Setup creates one such linear state for
+each of $A,B$, at epoch and counter $1$, using a fresh session name.
+No preceding message can belong to this session.  An application rule
+consumes and reproduces the same session, role and epoch, increases
+the counter by one, and emits exactly one matching message event.
+Final and receipt reservation reproduce the sending state and its
+counter unchanged; their repeated counter observations therefore
+preserve the invariant.  Final and receipt commit consume the unique
+old sending state, advance its epoch by one and initialize its new
+counter to one.  Epochs never decrease, so no message at that new
+local epoch precedes its installation.  The other fourteen rule
+classes neither change a sending state nor emit a counter or message
+event.  Every counter event records its rule's produced sending
+state.  These cases establish the induction and
+\eqref{eq:symbolic-counter-history}.
+The source-derived checker \path{check_counter_induction.py} verifies
+each of these premises against all twenty rule schemas; this is an
+audit of an unbounded induction, not a finite enumeration.
+
+A complementary first-order source property,
+\path{initial_epoch_counter_origin}, is also proved by a new seven-step
+Tamarin certificate and a separate no-search replay in the original
+unrestricted model.  It states that an initial-epoch counter event
+comes from setup at counter one, an initial application message, or
+one of the two reservations that reproduce the old sending state.
+The replay retains the complete original operational prefix and uses
+Tamarin 1.12.0 with Maude 3.5.1; its receipt records the input and output
+digests and verified terminal result.
+
+\subsection{Trace selection and proof provenance}
+
+The artifact additionally prepares restricted search copies by copying
+the entire original operational prefix and adding only explicit trace
+restrictions.  For the two-round witnesses these permit at most one setup,
+at most one application message, and at most one send or receive for each
+session, epoch, role and flight kind.  For the initial-counter
+counterexample they permit at most one application message and no control
+receive.  Each supplied ground witness satisfies its corresponding
+restrictions.  No original rule, equation, action or equality
+restriction is changed, and every target formula is retained exactly.
+
+If $\mathcal T$ is the original theory and $\mathcal R$ denotes the
+additional restrictions, then
+\[
+ \operatorname{Traces}(\mathcal T\cup\mathcal R)
+ \subseteq \operatorname{Traces}(\mathcal T).
+\]
+Thus an existential witness or a counterexample found in the restricted
+copy transfers to the original theory by the identity map on its
+trace.  A positive universal theorem does not transfer in this
+direction.  The artifact checks this construction separately from
+prover execution and records incomplete or resource-limited searches
+as such.  All 24 reusable premises in the original certificate are
+verified; the obsolete counter declaration has no reuse attribute.
+Its refutation leaves the original 508-step secrecy theorem and its
+dependency certificate unchanged.  Two fresh no-search replays reproduce
+both the 18-step counterexample and the seven-step counter-origin proof
+with byte-identical output certificates.
+% END SECTION SOURCE: symbolic-query-completion.tex
+% BEGIN SECTION SOURCE: artifact-map.tex
+\section{Source and evidence map}
+\label{app:artifacts}
+
+The mathematical statements and proofs are in the main manuscript and
+\emph{Supporting extensions}. The packages
+below identify the inspected implementation, executed checks and original
+outputs supporting their interfaces. Paths are relative to
+\path{paper/continuity} in the source distribution accompanying this
+manuscript. The historical packages are preserved in the
+\href{https://github.com/billlza/q-periapt/tree/947297e59be9d7fc8febb5d81a4e2b945e328208/paper/continuity}{fixed historical evidence distribution},
+commit \path{947297e59be9d7fc8febb5d81a4e2b945e328208}.
+The numerical and symbolic completion packages are frozen at the
+\href{https://github.com/billlza/q-periapt/tree/9d7402d6c17b07afaf75c09d77641642d32047f4/paper/continuity/artifacts}{completion checkpoint \texttt{9d7402d6}}.
+Their manifests and execution receipts are identified below; they do
+not alter the historical captures.
+The original native protocol pin is
+\path{228c944fc476e3e57d6c08063cacb19bca5b360e}; later executions
+identify their own protocol and harness revisions below.
+
+From the repository root, \texttt{make -C paper/continuity source}
+rebuilds the manuscript, runs the integrated checks and exports its
+single-file submission source. The exported \path{SHA256SUMS.json}
+binds that archive's inputs. The manuscript CI artifact's
+\path{source-commit.txt} identifies the checked manuscript revision.
+These document identities are separate from the historical execution
+identities in the packages.
+
+\paragraph{Static-analysis execution.}
+The Rust workflow checks Linux, Windows, WebAssembly and macOS targets
+against one fixed inventory of 39 queries. Each profile binds its source
+and active macro coverage to the checked commit. For publication, we
+hash the checked-out Rust sources once and compare all four profiles
+with that inventory. The publisher writes the same SARIF bytes it
+validates and checks the checkout before and after acceptance.
+Successful pull-request jobs retain the profiles, SARIF and query logs
+without compressing and uploading the whole database. Failed jobs,
+main-branch pushes, scheduled scans, manual runs and debug reruns retain
+the available database as well. The native macOS extraction still
+transfers its database to the Linux query worker in every scan.
+The \href{https://github.com/billlza/q-periapt/blob/e9abe39d4c7db30f49e8df2d07086aeebccc2d1e/artifact/codeql_workflows.md}{workflow source}
+and its \href{https://github.com/billlza/q-periapt/actions/runs/48201285096}{completed run}
+identify this execution policy and its checked revision.
+The complete artifact inventory of that run totals 247.7\,MB, compared
+with 2,524.9\,MB in the earlier successful
+\href{https://github.com/billlza/q-periapt/actions/runs/47995874775}{run at \texttt{0b05cc1c}}.
+These are retained compressed bytes for the two source revisions;
+both totals include the required macOS database transfer.
+
+The checkout verifier also hashes tracked files in fixed-size chunks.
+On a 45,157,454-byte source archive, two fresh Python processes used
+102.4 and 18.2\,MiB peak resident memory with the earlier whole-file
+reader and the chunked reader, respectively, a reduction of 82.3\%.
+Both returned the same Git blob identity as \texttt{git hash-object}.
+These readings cover the provenance subprocess. The
+\href{https://github.com/billlza/q-periapt/tree/de46631a4c05abaf7eafd9185406f6f2b4f81a3f/research/codeql-performance/20261209}{source and measurement record}
+retains the input identity, module hashes, artifact inventories and
+reproduction command.
+
+Historical filenames containing \texttt{independent\_review} or
+\texttt{author\_check} refer to internal automated records. They do not
+establish independent human peer review or author approval. For each
+claim, the evidence is its mathematical argument, source correspondence,
+executed check or verifier certificate, as specified below.
+
+\subsection{Symbolic certificate and native disclosure executions}
+
+Appendix~\ref{app:symbolic-model} specifies the checked symbolic theory.
+Its certificate is member
+\path{replay-01/01-baseline-replay.proof.spthy} of \texttt{CAPTURE.zip} in
+\href{https://github.com/billlza/q-periapt/tree/228c944fc476e3e57d6c08063cacb19bca5b360e/research/sdk-alpha1/evidence/20261104-multi-epoch-replay}{20261104-multi-epoch-replay}.
+The SHA-256 digest is
+\begin{center}
+\small\texttt{dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f}.
+\end{center}
+The source-base receipt identifies
+\path{6084f3bfb09333f6b66291b38809ed512296a27b}.
+The replay used Tamarin 1.12.0 and Maude 3.5.1, one worker, a 12-GiB
+heap bound and a 900-second limit. It completed in 816.903 seconds
+with a byte-identical certificate. Of 40 queries, 27 were verified;
+the eleven unfinished execution searches and two unfinished historical
+all-trace searches lie outside the main secrecy lemma and its 24
+dependencies. Their logical conclusions are now supplied by
+Appendix~\ref{app:symbolic-query-completion}, while this original
+execution record retains its historical status.
+
+The completion package in \path{artifacts/symbolic-query-completion/}
+contains the unchanged source formulas, two complete multi-round traces,
+independent semantic evaluators and the initial-counter counterexample.
+Its \path{completion_manifest.json} resolves all thirteen declarations.
+Two new no-search Tamarin replays reproduce the historical counter
+counterexample and the corrected counter-origin proof; their receipts
+bind the exact toolchain, original unrestricted operational prefix,
+input certificates and byte-identical output certificates.
+The package checks its frozen input identities before executing any
+helper. Its offline reproduction command is:
+\begin{verbatim}
+python3 artifacts/symbolic-query-completion/verify_completion.py
+\end{verbatim}
+
+The separately checked positive and delayed-receipt executions are in
+\href{https://github.com/billlza/q-periapt/tree/228c944fc476e3e57d6c08063cacb19bca5b360e/research/sdk-alpha1/evidence/20261105-two-round-ground-trace}{20261105-two-round-ground-trace}
+and
+\href{https://github.com/billlza/q-periapt/tree/228c944fc476e3e57d6c08063cacb19bca5b360e/research/sdk-alpha1/evidence/20261105-delayed-receipt-ground-trace}{20261105-delayed-receipt-ground-trace}.
+The native capture procedure and predictor are specified in
+\href{https://github.com/billlza/q-periapt/blob/228c944fc476e3e57d6c08063cacb19bca5b360e/research/continuity-identity-candidate/RESERVATION_DISCLOSURE.md}{RESERVATION\_DISCLOSURE.md}
+and its \path{src/durable/messages/tests/reservation_disclosure.rs}.
+The aggregate-copy execution has its own
+\href{https://github.com/billlza/q-periapt/tree/228c944fc476e3e57d6c08063cacb19bca5b360e/research/sdk-alpha1/evidence/20261105-aggregate-reservation-copy}{source and execution receipt}.
+
+\subsection{Finite exposure and indexed closure}
+
+\path{artifacts/guarded-provenance/} contains the two record evaluators,
+17 independent expected-result cases, cumulative-history checks and
+indexed implementation. Its \path{native_source_map.json} binds the
+five inspected native files at the protocol pin. The executable entry
+points are \path{check_exposure.py}, \path{review_exposure.py},
+\path{check_indexed_exposure.py} and \path{review_indexed_exposure.py}.
+The first and third accept \texttt{-{}-output}; the fourth compares the
+indexed result with the intersection of all satisfying models of each
+finite Horn theory. Their JSON outputs retain case counts and source
+hashes. These checks support the finite observations in
+Section~\ref{sec:guarded-checks}; the general proofs appear in
+Section~\ref{main-sec:guarded-provenance} of the main manuscript.
+
+\subsection{Native records and immutable reports}
+\label{app:opaque-artifacts}
+\label{app:report-artifacts}
+
+The image/intent algorithm and proof are in
+Section~\ref{main-sec:opaque-rendering} of the main manuscript; their development record is
+\path{artifacts/record-rendering/opaque-renderer-v1.2.md}.
+\path{artifacts/native-interface/map.json} records the constructors,
+source ranges and SHA-256 identities for
+Section~\ref{main-sec:native-correspondence} of the main manuscript. The normal native transitions
+and induction are now collected in
+Appendices~\ref{main-app:native-protocol} and~\ref{main-app:native-correspondence} of that manuscript.
+Its report extension in Section~\ref{main-sec:report-composition} has its
+proof note and immutable-row source correspondence in
+\path{artifacts/report-composition/}. Both interfaces' primitive costs are in
+Appendix~\ref{main-app:primitive-inputs} of the main manuscript.
+
+\subsection{Component, root and traffic connections}
+\label{app:contextbound-source}
+\label{app:joint-artifacts}
+
+The complete ContextBound encoding is implemented by
+\texttt{combine\_policy\_bound} and \texttt{combine\_validated} in
+\path{crates/q-periapt-core/src/lib.rs}. The original reservation
+constructors are in \path{crates/q-periapt-sdk/src/expert/replay.rs};
+\texttt{kem\_context} in the native \path{rekey/response.rs} binds the
+complete retained offer. \path{artifacts/contextbound-connection/}
+contains the fourteen-file source map and six core-vector checks.
+Its source induction is integrated into
+Appendix~\ref{main-app:native-correspondence} of the main manuscript.
+
+\path{artifacts/candidate-local/}, \path{artifacts/joint-continuation/},
+\path{artifacts/live-profile/} and \path{artifacts/confirmation-traffic/}
+record the corresponding accounting, full information strings, source
+maps and application/confirmation interfaces. Their complete arguments
+are in Appendix~\ref{main-app:computational-proofs} and the primitive appendices
+of the main manuscript.
+The multiple-root and purpose-key source packages are
+\path{artifacts/multiple-root-entry/} and
+\path{artifacts/sdk-purpose-connection/}; the latter records five
+passing Rust purpose-key tests at \texttt{1c68aa66} on 7 November 2026.
+
+Earlier Q-Periapt material~\cite{qperiaptPreprint2026} documents the reused
+ContextBound substrate. The related SkyBridge Compass
+manuscript~\cite{skybridgePreprint2026}, frozen at \texttt{d49d2a9},
+studies authenticated establishment, transcript binding and control-only
+recovery. \path{notes/skybridge-scope.md} records that division of scope.
+Neither manuscript supplies an unproved lemma in the present recovery
+argument; the relevant definitions and proofs are stated in the main manuscript.
+
+The prepared drafts and their original sources are preserved in
+\href{https://github.com/billlza/q-periapt/tree/1aedb458d65f2147bd7b5db32d7748a76ff6b7dc/paper/continuity/artifacts/preprints}{the preprint distribution at \texttt{1aedb458}}.
+\path{artifacts/preprints/qperiapt/} contains the earlier Q-Periapt
+source, reading copy, exact editorial patch and preservation checks.
+\path{artifacts/preprints/skybridge/} contains the separate main and
+supplementary drafts, the thirteen actual symbolic declarations and
+a separate mapping for six implementation properties. Both packages
+preserve their historical numerical evidence, carry unpublished-draft
+metadata and include independently rebuilt source archives.
+
+\subsection{Source attribution and signatures}
+\label{app:source-attribution}
+\label{app:signature-bridge}
+\label{app:native-authentication}
+
+\path{artifacts/source-attribution/} binds its inspection to
+\path{72acaaccde1ca9ea27e5af022da5fbce932ed4e9} and records which
+files also match the earlier protocol pin. Its finite model checks 486
+call-boundary edges, 34 recovered states for each KEM operation and
+six deliberate tracking mutations.
+\path{artifacts/signature-bridge/} includes native source at
+\path{358b921ab3469ce49f166633fc9a762ff6ed7e3d}, the
+lockfile-authenticated fips204 0.4.6 source and licenses, and exact-pair,
+private-query and owner-identity controls.
+\path{artifacts/native-authentication/} checks the Boolean decomposition
+on 160 compatible assignments. The corresponding full proofs are in
+Sections~\ref{main-sec:executed-source-attribution},
+\ref{main-sec:reservation-ordinary-bridge} and~\ref{main-sec:native-authentication}
+of the main manuscript.
+
+\subsection{Reference snapshots and matched workloads}
+\label{app:matched-comparison}
+
+\path{artifacts/reference-comparison/source_identity.json} binds the four
+original corpus files at the protocol pin. Running that directory's
+\path{analyze_reference.py} with \texttt{-{}-check} reconstructs all 420
+snapshot cases and 35 configuration--schedule rows, with the stated
+component-wire interpretation.
+
+The matched experiment used harness revision
+\path{fec8472060728cc1bb35cf15042c117dda00e336}, synthetic checkout
+\texttt{0d12e77d} and native protocol source \texttt{358b921a} in
+\href{https://github.com/billlza/q-periapt/actions/runs/42537214047}{run 42537214047}.
+\path{artifacts/matched-comparison/} retains the exact compressed report,
+49-row projection, public audit, qualification receipt and source hashes.
+The audit checked 14 native traces, 35 reference cases and 35 envelope
+schedules against 126 manifest entries. Its schedule generator is
+\path{sources/schedule.py.txt}; table and altered-input checks are:
+\begin{verbatim}
+python3 artifacts/matched-comparison/analyze_matched.py --check
+python3 artifacts/matched-comparison/check_input_controls.py
+\end{verbatim}
+
+\subsection{Paired retry-readiness intervention}
+\label{app:retry-readiness}
+
+The retry experiment used harness revision
+\path{29f1c362b67bcd06123ea1bef847af82e9f9e100}, synthetic checkout
+\texttt{23f600f5} and the same native source \texttt{358b921a} in
+\href{https://github.com/billlza/q-periapt/actions/runs/42551086845}{run 42551086845}.
+\path{artifacts/retry-readiness/} retains source/executable identities,
+14 paired rows, the 14 source/readiness controls and the separate public
+recount of all 28 executions. Its audit matches every fresh immediate
+baseline to the earlier matched run. The generator checks retry ages,
+frame classes, first-commitment denominators and physical counters:
+\begin{verbatim}
+python3 artifacts/retry-readiness/analyze_retry.py --check
+\end{verbatim}
+
+\subsection{Wall-clock and CPU capture}
+\label{app:latency}
+
+\path{artifacts/latency/} binds native revision \texttt{358b921a},
+mlkem-native 2.0.0, fips204 0.4.6, compiler, executable and host.
+Its timers are \texttt{CLOCK\_MONOTONIC\_RAW} and
+\texttt{CLOCK\_PROCESS\_CPUTIME\_ID}; no overhead is subtracted.
+The primitive harness checks agreement and signature acceptance/rejection
+on all 64 input cases, rotates operation order, and retains 200 batches
+of eight calls per operation. The delivery CSV retains all 256 individual
+intervals with pair, sample and direction identifiers. Payload and
+identifier checks passed for every delivery; sender and receiver wall
+times sum to the complete interval. The capture environment blocked
+system-call tracing, so this timing packet reports no observed
+synchronization-call count. Recompute the summaries and both tables with:
+\begin{verbatim}
+python3 artifacts/latency/analyze_latency.py --check
+\end{verbatim}
+
+\subsection{Expanded retry and grouped delivery captures}
+\label{app:expanded-experiments}
+
+\path{artifacts/experiment-completion/} retains the 360 native executions
+and separate 4,096-interval capture in
+Section~\ref{subsec:experiment-completion}. The production source remains
+\texttt{358b921a}; the package binds the complete source closure, declared
+harness additions, locked dependencies and executable identities.
+The sweep's fixed plan uses 1,024 opportunities per execution. Its eight
+deterministic ZIP volumes retain all 1,440 case members: public traces,
+receipts, independent recounts and original execution logs.
+The 360-row CSV exposes every per-case metric from the JSON summary,
+including structured outcomes and committed but undelivered work.
+
+The latency CSV preserves pair, sample and direction identifiers for all
+64 session pairs. Its separate host record and source receipt identify
+the new capture. Whole-pair and consecutive-four-pair resampling use
+4,000 fixed-seed replicates; chronological sections retain collection
+order. The checks read the exact archived bytes and regenerate both
+tables without Rust or network access:
+\begin{verbatim}
+python3 artifacts/experiment-completion/check_sweep_archive.py
+python3 artifacts/experiment-completion/analyze_latency.py --check
+python3 artifacts/experiment-completion/render_tables.py --check
+python3 artifacts/experiment-completion/verify_packet.py
+\end{verbatim}
+The pre-execution manifest binds the original plan, harnesses and
+analysis inputs separately from the final artifact manifest. The two
+pilot cases retain their own records and are outside the 360-run corpus.
+
+\subsection{Online chain and ordinary KEM connection}
+\label{app:chain-prefix}
+\label{app:native-online-chain}
+\label{app:kem-ordinary-bridge}
+
+\path{artifacts/chain-prefix/} binds three native files at
+\texttt{228c944f} and \texttt{6a0ac0bb}. Its finite checks cover all
+128 binary three-step marking policies, eight four-valued policies,
+retrospective-selection bias and alias-first-computation controls.
+\path{artifacts/native-online-chain/} binds six native files at
+\texttt{228c944f} and \texttt{a4c08957}; its checks cover 19,440 traces,
+77,760 first-computation decisions, 450 temporal assignments and 256
+partition identities, with 18 source-order anchors. Run:
+\begin{verbatim}
+python3 artifacts/chain-prefix/check_prefix.py
+python3 artifacts/native-online-chain/check_native_chain.py
+\end{verbatim}
+The proofs are in Sections~\ref{main-sec:chain-prefix} and
+\ref{main-sec:native-online-chain-proof} of the main manuscript.
+\path{artifacts/kem-game-bridge/} locates the ordinary-game reduction,
+message-recovery source algorithms and argument checks supporting
+Proposition~\ref{main-prop:kem-deferred-challenge} in that manuscript.
+
+\subsection{Bootstrap extensions}
+\label{app:bootstrap-artifacts}
+
+\path{artifacts/bootstrap/} contains entry, terminal, reply-source and
+initial-source packages at \texttt{b1cff2a0}, \texttt{360aa810},
+\texttt{68549dbc} and \texttt{471900bf}, respectively. Each pins the full
+commit, Git blobs, SHA-256 identities and executed results. The controls
+check the short/long HMAC equations, descriptor aliases, source order,
+token layouts, root-table distributions, ACK coupling and original-slot
+budgets. The initial-source package additionally checks 35 source files,
+29 order assertions and 49,152 finite endpoint executions. Their
+\path{check_entry.py}, \path{check_connection.py},
+\path{check_source_adapter.py} and \path{check_initial_source.py}
+commands are included in the integrated \texttt{make} target. The
+mathematical statements and proofs are in
+Sections~\ref{extensions-sec:bootstrap-authentication} and
+\ref{extensions-sec:bootstrap-initial-source}, and Appendix~\ref{extensions-app:bootstrap-entry}
+of \emph{Supporting extensions}.
+
+\subsection{Finite constants and numerical instances}
+
+\path{artifacts/concrete-bounds/} supplies the full A/B/C resource
+profiles, explicit ordinary-primitive inputs, exact-rational evaluator
+and independent 160-digit decimal calculation used in
+Appendix~\ref{main-app:concrete-bounds} of the main manuscript. Every square root is enclosed
+upward by a checked dyadic rational. The input-language check inspects
+the native domain and length encodings and rejects a blanket claim
+that SHA padding is prefix-free. The budget validator includes the
+complete reduction continuation and checks the root-initialization
+budget separately. Reproduce the arithmetic and source checks with:
+\begin{verbatim}
+python3 artifacts/concrete-bounds/concrete_bounds.py
+python3 artifacts/concrete-bounds/check_bounds.py
+\end{verbatim}
+The numerical values are consequences of the explicitly supplied
+primitive advantage and correctness bounds. The results files preserve
+each contribution, its coefficient and the conservative rounding.
+% END SECTION SOURCE: artifact-map.tex
+% BEGIN SECTION SOURCE: pcs-evidence.tex
+\section{Shared-completion correspondence evidence}
+\label{app:pcs-evidence}
+
+The shared-completion implementation was first examined at
+\href{https://github.com/billlza/q-periapt/compare/649154ad6d1b3410b476794aa7720a8c36819fc9...189463d2eb15cb536f8760231a7c60b075f5da29}{\texttt{649154ad}}
+against the \href{https://github.com/billlza/q-periapt/tree/dbb958f94605631e470816b78986a6b0f27c46cb/paper/continuity}{reference manuscript}.
+The 0.2.1 distributions were qualified from
+\href{https://github.com/billlza/q-periapt/tree/189463d2eb15cb536f8760231a7c60b075f5da29}{\texttt{189463d2}};
+the release tag \texttt{77b2b6b6} adds the qualification records.
+Between those source revisions, the production change at the storage
+boundary retained the verified macOS volume across Witness requests.
+The intervening changes also updated the installed C declaration path,
+package readback, test directories and documentation. The
+\href{https://github.com/billlza/q-periapt/blob/v0.2.1/release/0.2.1/README.md}{release record}
+identifies the public tags and original sources.
+The relevant host-store files are \path{filesystem/media/drains.rs},
+\path{filesystem/media/commit.rs} and \path{filesystem/owned_commit.rs}.
+The protocol boundaries are \path{durable/write_intent.rs},
+\path{durable/messages.rs}, \path{durable/rosters.rs},
+\path{durable/anchoring.rs} and \path{anchor/store.rs} in the native
+Continuity implementation. These source identities support the manual
+correspondence in Theorem~\ref{main-thm:pcs-preservation-021}.
+
+A finite controller model in \path{artifacts/pcs-preservation/} has two
+independent files, one transaction per writer, two copy-on-write data
+pages and an abstract atomic commit marker per target. It permits
+interleaving, spontaneous persistence, late enrolment and uncertain
+completion, and checks every reachable crash projection.
+With its ordering, completion-coverage and owner-return assumptions,
+the enumeration visits 2,061 states and 7,578 transitions without a
+violation of its seven assertions. Four negative controls remove one
+condition at a time and produce the corresponding shortest counterexample:
+missing data-before-marker ordering, premature owner return, crediting a
+late arrival to an earlier batch, and file-only full-completion coverage.
+
+The model is supplementary evidence for those finite controller
+properties. Its input contracts include copy-on-write and the abstract
+commit marker; it does not execute redb or qualify a physical device
+under power loss. The stored results retain the model's complete scope
+and counterexample traces.
+
+The installed delivery verifier at the pinned new implementation
+declares 19 Queries and five Advances for its delivery phase, compared
+with 24 Queries and five Advances in its earlier branch. This source
+census records changed work. The historical latency cohorts retain
+production commit \path{358b921ab3469ce49f166633fc9a762ff6ed7e3d}; no
+new elapsed-time measurement is inferred from the census or finite model.
+
+The \href{https://github.com/billlza/q-periapt/blob/v0.2.1/release/0.2.1/evidence/ci/FORMAL_WITNESS.json}{qualified macOS run}
+completed two rekeys, a Witness restart and three application readbacks.
+Its native delivery, native rekey and CLI rekey phases took 6.137,
+10.497 and 10.922 seconds, respectively. Each value times one whole
+phase. The record supplies one observation per phase and no paired
+earlier build for estimating a speedup.
+
+The released application also avoids publishing an empty partial effect
+when a write runs out of space. This concerns what the application can
+observe after interruption. Separately, the Android SDK releases the
+input snapshot when an asynchronous worker finishes or when cancellation
+precedes dispatch. The \href{https://github.com/billlza/q-periapt/blob/v0.2.1/release/0.2.1/evidence/ci/PHYSICAL_ANDROID_SDK_CONSUMERS.json}{device record}
+covers both SDK consumer profiles on a Samsung SM-S948U1 (API~37,
+4\,KiB pages). We also tested the original signed APKs from the
+\href{https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.1}{published SDK export}
+on two Samsung Remote Test Lab devices. Both were Galaxy A56 5G
+(SM-A566B, Android~16, API~36, arm64-v8a) and reported 16,384-byte
+kernel pages through \texttt{sysconf}. A separate launcher hashed each
+installed APK and supplied a fresh UUIDv4 run identifier. The
+\href{https://github.com/billlza/q-periapt/blob/e438fd5258a098174edf6502a1bb7cbcf31b959a/paper/continuity/artifacts/android-16k-device/full.samsung.tsv}{full consumer}
+passed all three SDK tests on one device. The
+\href{https://github.com/billlza/q-periapt/blob/e438fd5258a098174edf6502a1bb7cbcf31b959a/paper/continuity/artifacts/android-16k-device/minimal.samsung.tsv}{minimal consumer}
+passed its runtime-version test on the other. In each case the installed digest
+matched the release APK, and that APK emitted the pass marker with the
+same identifier. The two device logs, package provenance and verification
+script are in \path{artifacts/android-16k-device/}. These runs exercise
+the Android SDK consumer interfaces.
+
+The CLI also corrected lockfile parsing and the publication of reports
+after incomplete writes.
+
+We ran the published x86-64 Linux maintenance executables on four
+serializations of the same \texttt{Cargo.lock}. Cargo~1.98.1 accepted
+each with its lock unchanged. Both CLIs returned success in all four
+runs. Version 0.2.0 emitted the correct package name and version in two
+cases. Removing spaces around the assignment operator lost the package;
+single-quoted TOML strings left quotation marks in the reported fields.
+Version 0.2.1 returned the expected name and version in all four cases.
+The fixture, executable hashes and outputs are in
+\path{artifacts/maintenance-021/}. This check concerns dependency
+reporting. The persistence proof uses the journal, owner and Witness
+interfaces.
+% END SECTION SOURCE: pcs-evidence.tex
+
+\bibliography{references}
+\end{document}

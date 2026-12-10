@@ -1,0 +1,19 @@
+{
+  "schema": "qperiapt-completion-source-preservation/1",
+  "baseline_commit": "47d74f7f557d3302bc24eea75d3cd50d1624dc9a",
+  "baseline_flat_source_sha256": "1b749e2c0dc7b267ff5921ba0f37735ac5264572f6328ab250dc778b99540ea4",
+  "current_flat_source_sha256": "5aaf7826928ee0ae4caac609696c7c26e866582d2de7ec09643df75b404347cb",
+  "preexisting_statements": 60,
+  "unchanged_preexisting_statements": 60,
+  "missing_statement_labels": [],
+  "changed_statement_labels": [],
+  "added_statement_labels": [
+    "lem:finite-private-compression"
+  ],
+  "preexisting_proofs": 54,
+  "unchanged_preexisting_proofs": 54,
+  "additional_proof_bodies": 1,
+  "missing_proof_hashes": {},
+  "status": "passed",
+  "scope": "Exact labelled formal statements and proof bodies modulo whitespace, not mathematical validity."
+}

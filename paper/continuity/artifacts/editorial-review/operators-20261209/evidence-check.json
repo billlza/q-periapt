@@ -1,0 +1,132 @@
+{
+  "schema": "qperiapt-paper-030-evidence-check/1",
+  "status": "passed",
+  "operator_commit": "be996e8277f242434438099980c18c01fe12c3f2",
+  "codeql_commit": "de46631a4c05abaf7eafd9185406f6f2b4f81a3f",
+  "input_sha256": {
+    "research/mlkem-forward-ntt/evidence/20261209-operators/benchmark-1.json": "08e2830a00e245e4d16a7e9b2b525db8d5455c464e21394d99268251f049851d",
+    "research/mlkem-forward-ntt/evidence/20261209-operators/benchmark-2.json": "a4d0c4f60fe748c043783664eddc104289ff65f0a06f96fdc3c46476c2f42187",
+    "research/mlkem-forward-ntt/evidence/20261209-operators/ubsan.json": "081ecb7cd54e134199e0ed77281389bb91ee200cdd55484f64700d29869adf8b",
+    "research/mlkem-backend-comparison/evidence/20261209/benchmark-1.json": "26a653ff7744f5350b37c4b1c79aa17b9d6425946da05832e7112a5d8586437e",
+    "research/mlkem-backend-comparison/evidence/20261209/benchmark-2.json": "71bdcc2d85ba070dc8a06272eea0e256e454827dfeb86e666005ef3e73a419f9",
+    "research/mlkem-backend-comparison/evidence/20261209/ubsan.json": "be1569144768a2016164e93e5d22c117238da61108dcff6bc4bfb5115b55c0bf",
+    "research/codeql-performance/20261209/provenance-memory.json": "c9cfd3ad78eed032f27db850ec1827f0d5241090ed274c746efd375a472e9f01",
+    "research/codeql-performance/20261209/artifact-retention.json": "027707b15dd719d0de72fe5ba4780819f8916382e31e6c849340ecb9616826c6"
+  },
+  "cohorts": {
+    "operators": {
+      "directory": "research/mlkem-forward-ntt/evidence/20261209-operators",
+      "repetitions": 2,
+      "profiles": 10,
+      "matched_identity_fields": [
+        "library_sha256",
+        "backend_order",
+        "compiler",
+        "cpu_affinity",
+        "vector_sha256",
+        "input_sha256",
+        "input_manifest_sha256",
+        "flags"
+      ],
+      "identities_match": true,
+      "pairs": 31,
+      "calls_per_batch": 512,
+      "acvp_cases_per_profile": 180,
+      "shake_boundary_cases_per_profile": 154,
+      "input_manifest_sha256": "76726633e86fcf1d0eedf3dd4803286cde767ab59f32b577959e3d23648ffe6d",
+      "exhaustive_twiddle_products": 8323072,
+      "polynomial_cases_per_ntt_profile": 324,
+      "four_state_cases_per_keccak_candidate": {
+        "keccak-sse2": 1634,
+        "combined-sse2": 1634,
+        "keccak-avx512": 1634,
+        "combined-avx512": 1634,
+        "upstream-arith-keccak-avx512": 1634
+      },
+      "mlkem768_portable_over_combined_avx512": [
+        {
+          "keyGen": 1.6394866167003128,
+          "encap": 1.4206570045651292,
+          "decap": 1.385005066468455
+        },
+        {
+          "keyGen": 1.6132169895405766,
+          "encap": 1.4192571609612947,
+          "decap": 1.4059594240112492
+        }
+      ],
+      "ntt_three_layer_shoup_over_montgomery": [
+        1.2590768115304596,
+        1.338625849953057
+      ]
+    },
+    "upstream_comparison": {
+      "directory": "research/mlkem-backend-comparison/evidence/20261209",
+      "repetitions": 2,
+      "profiles": 4,
+      "matched_identity_fields": [
+        "library_sha256",
+        "backend_order",
+        "compiler",
+        "cpu_affinity",
+        "vector_sha256",
+        "source_identity",
+        "comparison_input_sha256",
+        "generated_fixture_sha256",
+        "unchanged_upstream_x4_assembly_sha256",
+        "unchanged_upstream_x1_assembly_sha256"
+      ],
+      "identities_match": true,
+      "pairs": 31,
+      "calls_per_batch": 512,
+      "acvp_cases_per_profile": 180,
+      "shake_boundary_cases_per_profile": 154,
+      "mlkem768_reference_over_candidate": {
+        "upstream-avx2": [
+          {
+            "keyGen": 1.0855276112600918,
+            "encap": 1.0881376184458762,
+            "decap": 1.0649384456434923
+          },
+          {
+            "keyGen": 1.0903655664605818,
+            "encap": 1.0844078669753008,
+            "decap": 1.0641005890195756
+          }
+        ],
+        "upstream-avx512-x4": [
+          {
+            "keyGen": 0.962587020066291,
+            "encap": 0.9689290352585707,
+            "decap": 0.9771775886361675
+          },
+          {
+            "keyGen": 0.9670676164214972,
+            "encap": 0.9778376883282706,
+            "decap": 0.9789109314506818
+          }
+        ],
+        "upstream-avx512-x1-x4": [
+          {
+            "keyGen": 0.9035913009762346,
+            "encap": 0.9127644688193063,
+            "decap": 0.9003296026846126
+          },
+          {
+            "keyGen": 0.9035784604269068,
+            "encap": 0.9131758140842517,
+            "decap": 0.9011005672166992
+          }
+        ]
+      },
+      "table_13_matches_rounded_paired_raw_sample_medians": true
+    }
+  },
+  "provenance_peak_rss_kib": [
+    104888,
+    18616
+  ],
+  "provenance_input_bytes": 45157454,
+  "provenance_git_blob_match": true,
+  "scope": "Reads the committed measurement packets and recomputes paired sample medians and identity checks for the manuscript; it does not rerun the kernel or memory measurements."
+}

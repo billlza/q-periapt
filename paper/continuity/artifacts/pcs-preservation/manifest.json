@@ -1,0 +1,10 @@
+{
+  "implementation_commit": "649154ad6d1b3410b476794aa7720a8c36819fc9",
+  "reference_manuscript_commit": "dbb958f94605631e470816b78986a6b0f27c46cb",
+  "scope": "Previously executed finite abstract model; no native execution or physical power loss; original result bytes retained",
+  "files": {
+    "finite_model_notes.md": "147c369aaea154255414ff3eba346db3fcf6536a299c8e674b1a7fc601b667fc",
+    "finite_model_results.json": "97eb34038698e9cd506d64bd53264d4f3a2219969c72903ad81be40b6da5a32e",
+    "finite_persistence_model.py": "48778b203bcce54cbc5edccda09b5ada9f0b0fbae8089233049b24833137398c"
+  }
+}

@@ -700,21 +700,35 @@ fn c_server_preserves_callback_failures_unknown_commits_replay_and_rekey() -> Re
     // The original implementation refreshed a 20-second budget after accept:
     // 15 seconds listening plus the TLS engine's 10 seconds took about 25 seconds.
     let (deadline_server, address) = start_server(path, "server-deadline", "deadline", None)?;
-    let started = std::time::Instant::now();
+    let ready = std::time::Instant::now();
     std::thread::sleep(Duration::from_secs(15));
     let mut stalled = std::net::TcpStream::connect_timeout(&address, Duration::from_secs(2))?;
-    assert_eq!(finish_server(deadline_server, 0)?, "server-deadline\n");
-    let listener_tls_deadline_ms = u64::try_from(started.elapsed().as_millis())?;
+    let connected = ready.elapsed();
+    // Observe socket closure before reaping the server. A fresh 10-second TLS
+    // budget after the 15-second listener wait must still fail this check.
+    stalled.set_read_timeout(Some(Duration::from_secs(8)))?;
+    let eof = stalled.read(&mut [0]);
+    let read_finished = ready.elapsed();
+    let output = finish_server(deadline_server, 0)?;
+    let reaped = ready.elapsed();
+    let listener_tls_deadline_ms: u64 = output
+        .strip_prefix("server-deadline:")
+        .and_then(|value| value.strip_suffix('\n'))
+        .ok_or("missing server deadline measurement")?
+        .parse()?;
+    assert_eq!(
+        output,
+        format!("server-deadline:{listener_tls_deadline_ms}\n")
+    );
+    eprintln!(
+        "listener/TLS probe: serve={listener_tls_deadline_ms} ms, connected={connected:?}, \
+         socket read={read_finished:?} ({eof:?}), reaped={reaped:?} since readiness"
+    );
     assert!(
         (18_000..23_000).contains(&listener_tls_deadline_ms),
         "listener plus TLS deadline: {listener_tls_deadline_ms} ms"
     );
-    stalled.set_read_timeout(Some(Duration::from_secs(2)))?;
-    assert_eq!(
-        stalled.read(&mut [0])?,
-        0,
-        "expired server retained its socket"
-    );
+    assert_eq!(eof?, 0, "expired server retained its socket");
     drop(stalled);
     let mut peer = fixture::Peer::open(&setup.initiator)?;
     let endpoint =
@@ -920,7 +934,7 @@ fn c_server_preserves_callback_failures_unknown_commits_replay_and_rekey() -> Re
         .map(|id| format!("\"{}\"", fixture::hex(id)))
         .collect::<Vec<_>>()
         .join(",");
-    let report = format!(concat!("{{\"schema_version\":1,\"completed\":true,",
+    let report = format!(concat!("{{\"schema_version\":2,\"completed\":true,",
         "\"scope\":\"{}\",",
         "\"session\":\"{}\",\"messages\":[{}],\"network_rekeys\":1,",
         "\"callback_failure_preserved\":true,\"unknown_commit_reconciled\":true,",

@@ -1,0 +1,11 @@
+{
+  "planned": 2,
+  "executed": 2,
+  "passed": 2,
+  "failed": [],
+  "binary_sha256": "8ac5e38cbc20636cca257b40df583b6fa8385688a3b725fe85124ebb2c4c69fa",
+  "workers": 2,
+  "elapsed_seconds": 26.853775583000015,
+  "plan_sha256": "33b639eb51be7a82ba7f4437b93fb445d97b7bd1446d0f2c6219d3db1f8608de",
+  "driver_sha256": "650d04bddb91b5127967bb7e9c8efe46e039c934329192924c400de307437e79"
+}

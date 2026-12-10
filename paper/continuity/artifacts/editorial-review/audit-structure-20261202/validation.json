@@ -1,0 +1,97 @@
+{
+  "schema": "qperiapt-audit-structure-validation/1",
+  "recorded_at_utc": "2026-12-02T01:13:50.680972+00:00",
+  "kind": "internal assisted manuscript revision and cross-check; not independent human peer review",
+  "base_commit": "2d360085c7265ef549992c9b856c53bdfc37ea23",
+  "pdf": {
+    "path": "continuity.pdf",
+    "sha256": "6f20c85e926faec7df80044bcaf783104315c0c24226916e282ef4fd14eb0916",
+    "pages": 156,
+    "main_text_ends": 47,
+    "main_and_bibliography_pages": 53,
+    "main_theorem_page": 28
+  },
+  "reading_copy": {
+    "status": "passed",
+    "complete_pdf_sha256": "6f20c85e926faec7df80044bcaf783104315c0c24226916e282ef4fd14eb0916",
+    "reading_pdf_sha256": "a84d517f5b6a73d593fd989f011a13b20afc41a355ad3ba5f486e8230c19fdad",
+    "complete_pages": 156,
+    "main_pages": 53,
+    "text_identical_to_complete_prefix": true,
+    "scope": "Reading aid; appendix references refer to the complete manuscript."
+  },
+  "source_preservation": {
+    "record": "source-preservation.json",
+    "sha256": "1a1d774d0444fe2f7b3854346afa172dec99c3a5627b441e58782aa61ed1c971",
+    "preexisting_statement_count": 58,
+    "unchanged_statement_count": 58,
+    "new_statements": [
+      "prop:native-control-preservation",
+      "prop:native-message-preservation"
+    ],
+    "identical_old_proof_bodies": 48,
+    "old_proof_bodies": 52,
+    "proof_reference_updates": 4,
+    "main_theorem_body_identical": true
+  },
+  "build": {
+    "command": "make -C paper/continuity source",
+    "status": "passed",
+    "abstract_words": 239,
+    "keywords": 7,
+    "undefined_source_refs": [],
+    "duplicate_labels": [],
+    "strict_tex_bibtex_diagnostics": 0,
+    "all_fonts_embedded": true,
+    "font_count": 52
+  },
+  "standalone_source": {
+    "status": "passed",
+    "plain_text_identical": true,
+    "layout_text_identical": true,
+    "zip_sha256": "ad1e1e43a34c63547b99fc8b521993d61783efbcde7f3c2406f6b8c3167ea05d",
+    "files": 9,
+    "receipt": "source-export-check.json"
+  },
+  "source_correspondence_checks": {
+    "contextbound_source_files_with_matching_sha256": 14,
+    "online_chain_current_files_with_matching_sha256": 6,
+    "online_chain_stored_snapshots_with_matching_sha256": 6,
+    "native_interface_mapped_files_with_matching_sha256": 21,
+    "symbolic_certificate_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f",
+    "native_transition_argument": "hand correspondence of the admitted call profile",
+    "new_native_execution": false,
+    "new_tamarin_run": false,
+    "mechanical_rust_refinement": false
+  },
+  "evidence_inputs": {
+    "changed": false,
+    "regenerated_matched_rows": 49,
+    "retry_pairs": 14,
+    "retry_executions": 28,
+    "individual_delivery_samples": 256,
+    "primitive_calls_per_operation": 1600
+  },
+  "visual_review": {
+    "whole_document_overview": true,
+    "detail_checks": [
+      "related-work comparison",
+      "main theorem and substitutions",
+      "workload interface comparison",
+      "timing tables",
+      "native control and persistence tables",
+      "online observation table",
+      "correspondence storage/output tables",
+      "symbolic equations, rules and exact query",
+      "source map"
+    ],
+    "finding": "no clipping, overlapping content or unreadable table cells identified",
+    "render_files": "temporary review renders; final PDF is the deliverable"
+  },
+  "remaining": [
+    "Complete end-to-end numerical security instantiation with explicit constants and complete budgets.",
+    "The recorded 11 multi-round existence and two historical all-trace queries remain incomplete.",
+    "No new matched-service cross-design benchmark, wider randomized-network sweep or preprint publication in this revision."
+  ],
+  "scope": "Build and source consistency plus declared manual correspondence checks; not an acceptance decision or author approval."
+}

@@ -1,0 +1,96 @@
+{
+  "all_passed": true,
+  "controls": [
+    {
+      "name": "unchanged",
+      "expected_accept": true,
+      "accepted": true,
+      "control_passed": true,
+      "failure": null
+    },
+    {
+      "name": "alpha-renamed-fresh-atoms",
+      "expected_accept": true,
+      "accepted": true,
+      "control_passed": true,
+      "failure": null
+    },
+    {
+      "name": "extra-valid-snapshot",
+      "expected_accept": false,
+      "accepted": false,
+      "control_passed": true,
+      "failure": "AssertionError: The complete exact formula has the wrong truth value"
+    },
+    {
+      "name": "valid-identity-leak",
+      "expected_accept": false,
+      "accepted": false,
+      "control_passed": true,
+      "failure": "AssertionError: The complete exact formula has the wrong truth value"
+    },
+    {
+      "name": "valid-entropy-leak",
+      "expected_accept": false,
+      "accepted": false,
+      "control_passed": true,
+      "failure": "AssertionError: The complete exact formula has the wrong truth value"
+    },
+    {
+      "name": "missing-linear-phase-transition",
+      "expected_accept": false,
+      "accepted": false,
+      "control_passed": true,
+      "failure": "AssertionError"
+    },
+    {
+      "name": "reused-fresh-signer",
+      "expected_accept": false,
+      "accepted": false,
+      "control_passed": true,
+      "failure": "AssertionError"
+    },
+    {
+      "name": "future-network-output",
+      "expected_accept": false,
+      "accepted": false,
+      "control_passed": true,
+      "failure": "AssertionError"
+    },
+    {
+      "name": "private-literal-attacker-recipe",
+      "expected_accept": false,
+      "accepted": false,
+      "control_passed": true,
+      "failure": "KeyError: 'call'"
+    },
+    {
+      "name": "zero-natural",
+      "expected_accept": false,
+      "accepted": false,
+      "control_passed": true,
+      "failure": "AssertionError"
+    },
+    {
+      "name": "wrong-reservation-time",
+      "expected_accept": false,
+      "accepted": false,
+      "control_passed": true,
+      "failure": "AssertionError: The complete exact formula has the wrong truth value"
+    },
+    {
+      "name": "wrong-phase-owner",
+      "expected_accept": false,
+      "accepted": false,
+      "control_passed": true,
+      "failure": "AssertionError: The complete exact formula has the wrong truth value"
+    },
+    {
+      "name": "omitted-existential-variable",
+      "expected_accept": false,
+      "accepted": false,
+      "control_passed": true,
+      "failure": "AssertionError: Missing or extra existential variable"
+    }
+  ]
+}

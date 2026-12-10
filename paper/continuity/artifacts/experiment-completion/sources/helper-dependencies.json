@@ -1,0 +1,20 @@
+{
+  "files": [
+    {
+      "path": "../matched-comparison/audit_matched_traces.py",
+      "sha256": "6157726a6aa22f2bf8727da0680fc8f73293e8b129403e9ded53d2297cae658f"
+    },
+    {
+      "path": "../latency/prepare_sources.py",
+      "sha256": "e4347b5d063930232a3155abd252dab472c7ab5d0d4f87f40283d2a8ca61221a"
+    },
+    {
+      "path": "../latency/sources/upstream-358b.tar.gz",
+      "sha256": "20f4f5d6b83a41029a662d0fa71e6683fde7a3fc4997e3c28327c55afa42c807"
+    },
+    {
+      "path": "../latency/sources/inventory-358b.json",
+      "sha256": "4e1cb36e1ba1eb4bb7b9c03da0636e767650ff223a4654b5c97b388db7c78e98"
+    }
+  ]
+}
