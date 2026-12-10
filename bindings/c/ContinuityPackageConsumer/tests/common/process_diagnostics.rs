@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 //! Public process identity survives a failed test's temporary-directory cleanup.
 #[path = "process_observation.rs"]
-mod observation;
+pub(crate) mod observation;
 use std::{
     ffi::OsString,
     io,

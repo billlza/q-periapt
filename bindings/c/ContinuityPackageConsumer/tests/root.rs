@@ -45,6 +45,8 @@ fn stage(client: &Path, case: &setup::Case, mode: &str, kill: bool) -> Result<u3
     let output = |name: &str| fixture::create_private_file(&log.join(name));
     #[cfg(unix)]
     let observation = process_observation::Observation::start(client, mode).ok();
+    let stdout = output(&format!("{mode}.stdout"))?;
+    let stderr = output(&format!("{mode}.stderr"))?;
     let mut child = fixture::OwnedChild(
         Command::new(client)
             .arg(case.command_mode(mode))
@@ -53,8 +55,8 @@ fn stage(client: &Path, case: &setup::Case, mode: &str, kill: bool) -> Result<u3
             .arg(&case.target.path)
             .arg(&case.registry_path)
             .arg(case.witness.configured.address.to_string())
-            .stdout(Stdio::from(output(&format!("{mode}.stdout"))?))
-            .stderr(Stdio::from(output(&format!("{mode}.stderr"))?))
+            .stdout(Stdio::from(stdout.try_clone()?))
+            .stderr(Stdio::from(stderr.try_clone()?))
             .spawn()?,
     );
     let pid = child.0.id();
@@ -62,9 +64,9 @@ fn stage(client: &Path, case: &setup::Case, mode: &str, kill: bool) -> Result<u3
         #[cfg(unix)]
         {
             let ended = std::time::SystemTime::now();
-            let sizes = fs::metadata(log.join(format!("{mode}.stdout"))).and_then(|out| {
-                fs::metadata(log.join(format!("{mode}.stderr"))).map(|err| (out.len(), err.len()))
-            });
+            let sizes = stdout
+                .metadata()
+                .and_then(|out| stderr.metadata().map(|err| (out.len(), err.len())));
             if let (Some(observation), Ok((out, err))) = (&observation, sizes) {
                 if let Some(line) = observation.failure_line(pid, ended, status, out, err) {
                     eprintln!("{line}");

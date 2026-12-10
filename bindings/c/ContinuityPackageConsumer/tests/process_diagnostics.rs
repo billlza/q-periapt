@@ -2,8 +2,7 @@
 #![cfg(unix)]
 #[path = "common/process_diagnostics.rs"]
 mod process_diagnostics;
-#[path = "common/process_observation.rs"]
-mod process_observation;
+use process_diagnostics::observation as process_observation;
 use std::{ffi::OsString, os::unix::process::ExitStatusExt, path::Path};
 
 fn run(script: &str) -> std::io::Result<process_diagnostics::Captured> {
@@ -35,7 +34,7 @@ fn nonzero_exit_retains_status_identity_and_stream_sizes() {
     assert_eq!(result.output.stderr, b"err");
 }
 #[test]
-fn abort_remains_signal_with_empty_stderr_and_no_exit_code() {
+fn abort_remains_signal_with_empty_stderr_and_no_exit_code() -> std::io::Result<()> {
     // Limit only this owned child's core-file output, without changing host policy.
     let result = run("ulimit -c 0; kill -ABRT $$").expect("owned signal child");
     assert_eq!(result.output.status.signal(), Some(6));
@@ -45,47 +44,47 @@ fn abort_remains_signal_with_empty_stderr_and_no_exit_code() {
     assert!(event.contains(" signal=6 exit=none program_hex=7368 label=diagnostic-contract stdout_bytes=0 stderr_bytes=0"));
     // The root driver redirects to files so observations must not require pipes
     // or replace its wait/kill ownership. Exercise that same adapter separately.
-    use std::{fs, process::Stdio, time::SystemTime};
-    let directory = std::env::temp_dir().join(format!(
-        "qperiapt-redirected-diagnostic-{}-{}",
-        std::process::id(),
-        SystemTime::now()
-            .duration_since(std::time::UNIX_EPOCH)
-            .unwrap()
-            .as_nanos()
-    ));
-    fs::create_dir(&directory).unwrap();
-    let stdout = directory.join("child.stdout");
-    let stderr = directory.join("child.stderr");
+    use std::{
+        io::{Read, Seek},
+        process::Stdio,
+        time::SystemTime,
+    };
+    let mut stdout = tempfile::tempfile()?;
+    let mut stderr = tempfile::tempfile()?;
     let observation =
-        process_observation::Observation::start(Path::new("/bin/sh"), "root-redirected").unwrap();
+        process_observation::Observation::start(Path::new("/bin/sh"), "root-redirected")?;
     let mut child = std::process::Command::new("/bin/sh")
         .args(["-c", "ulimit -c 0; kill -ABRT $$"])
-        .stdout(Stdio::from(fs::File::create(&stdout).unwrap()))
-        .stderr(Stdio::from(fs::File::create(&stderr).unwrap()))
-        .spawn()
-        .unwrap();
+        .stdout(Stdio::from(stdout.try_clone()?))
+        .stderr(Stdio::from(stderr.try_clone()?))
+        .spawn()?;
     let pid = child.id();
-    let status = child.wait().unwrap();
+    let status = child.wait()?;
     let ended = SystemTime::now();
     let event = observation
         .failure_line(
             pid,
             ended,
             status,
-            fs::metadata(&stdout).unwrap().len(),
-            fs::metadata(&stderr).unwrap().len(),
+            stdout.metadata()?.len(),
+            stderr.metadata()?.len(),
         )
-        .unwrap();
+        .expect("redirected signal metadata");
     assert_eq!(status.signal(), Some(6));
     assert_eq!(status.code(), None);
     assert!(event.contains(&format!(" pid={pid} ")));
     assert!(event.contains(
         " signal=6 exit=none program_hex=7368 label=root-redirected stdout_bytes=0 stderr_bytes=0"
     ));
-    assert!(fs::read(&stdout).unwrap().is_empty());
-    assert!(fs::read(&stderr).unwrap().is_empty());
-    fs::remove_dir_all(directory).unwrap();
+    stdout.rewind()?;
+    stderr.rewind()?;
+    let mut stdout_bytes = Vec::new();
+    let mut stderr_bytes = Vec::new();
+    stdout.read_to_end(&mut stdout_bytes)?;
+    stderr.read_to_end(&mut stderr_bytes)?;
+    assert!(stdout_bytes.is_empty());
+    assert!(stderr_bytes.is_empty());
+    Ok(())
 }
 #[test]
 fn invalid_label_is_rejected_before_process_spawn() {
