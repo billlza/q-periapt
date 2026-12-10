@@ -100,13 +100,117 @@ class RootFailureTests(unittest.TestCase):
         result = self.retain()
         self.assertEqual(result["files"], {})
         self.assertEqual(result["unavailable"]["public/process-transition-retry"],
-                         "outside_runtime")
+                         "unsafe_runtime_directory")
         self.assertFalse((self.destination / "public").exists())
 
-    def test_invalid_generated_path_is_rejected_at_access_boundary(self):
-        with mock.patch.object(failure, "selected_files", return_value={"../private": 8}):
-            with self.assertRaisesRegex(ValueError, "invalid root diagnostic path"):
+    def test_source_root_symlink_is_never_followed(self):
+        outside = self.root / "outside"
+        outside.mkdir()
+        (outside / "transition-retry.stderr").write_bytes(b"PRIVATE_STATE_CANARY")
+        self.runtime.rmdir()
+        self.runtime.symlink_to(outside, target_is_directory=True)
+        result = self.retain()
+        self.assertEqual(result["files"], {})
+        self.assertEqual(result["unavailable"]["transition-retry.stderr"],
+                         "unsafe_runtime_directory")
+        self.assertNotIn("PRIVATE_STATE_CANARY", json.dumps(result))
+
+    def test_destination_parent_symlink_cannot_create_an_outside_directory(self):
+        outside = self.root / "outside"
+        outside.mkdir()
+        self.destination.parent.symlink_to(outside, target_is_directory=True)
+        self.write("transition-retry.stderr", b"public failure")
+        with self.assertRaises(OSError):
+            self.retain()
+        self.assertEqual(list(outside.iterdir()), [])
+
+    def test_existing_destination_is_not_reused_or_overwritten(self):
+        self.destination.mkdir(parents=True)
+        marker = self.destination / "FAILURE_DIAGNOSTICS.json"
+        marker.write_bytes(b"existing evidence")
+        with self.assertRaises(FileExistsError):
+            self.retain()
+        self.assertEqual(marker.read_bytes(), b"existing evidence")
+        self.assertEqual(list(self.destination.iterdir()), [marker])
+
+    def test_source_parent_replacement_cannot_redirect_a_pinned_read(self):
+        self.write("public/process-transition-retry", b"PUBLIC!!")
+        outside = self.root / "outside"
+        outside.mkdir()
+        (outside / "process-transition-retry").write_bytes(b"PRIVATE!")
+        real_read = failure.consume_regular_snapshot_at
+        changed = False
+
+        def replace_after_open(parent, name, **arguments):
+            nonlocal changed
+            if not changed and arguments["label"] == "root failure diagnostic":
+                changed = True
+                (self.runtime / "public").rename(self.runtime / "original-public")
+                (self.runtime / "public").symlink_to(outside, target_is_directory=True)
+            return real_read(parent, name, **arguments)
+
+        with mock.patch.object(failure, "consume_regular_snapshot_at", side_effect=replace_after_open):
+            with self.assertRaisesRegex(ValueError, "directory changed"):
                 self.retain()
+        self.assertTrue(changed)
+        self.assertEqual((self.destination / "public/process-transition-retry").read_bytes(), b"PUBLIC!!")
+        self.assertFalse((self.destination / "FAILURE_DIAGNOSTICS.json").exists())
+
+    def test_destination_parent_replacement_cannot_redirect_a_pinned_write(self):
+        self.write("public/process-transition-retry", b"PUBLIC!!")
+        outside = self.root / "outside"
+        outside.mkdir()
+        moved = self.root / "original-output"
+        real_write = failure._write_at
+        changed = False
+
+        def replace_after_open(parent, name, payload):
+            nonlocal changed
+            if not changed:
+                changed = True
+                (self.destination / "public").rename(moved)
+                (self.destination / "public").symlink_to(outside, target_is_directory=True)
+            return real_write(parent, name, payload)
+
+        with mock.patch.object(failure, "_write_at", side_effect=replace_after_open):
+            with self.assertRaisesRegex(ValueError, "directory changed"):
+                self.retain()
+        self.assertTrue(changed)
+        self.assertEqual(list(outside.iterdir()), [])
+        self.assertEqual((moved / "process-transition-retry").read_bytes(), b"PUBLIC!!")
+        self.assertFalse((self.destination / "FAILURE_DIAGNOSTICS.json").exists())
+
+    def test_manifest_symlink_inserted_before_creation_is_not_followed(self):
+        outside = self.root / "outside.json"
+        outside.write_bytes(b"must not change")
+        real_write = failure._write_at
+
+        def replace_manifest(parent, name, payload):
+            if name == "FAILURE_DIAGNOSTICS.json":
+                (self.destination / name).symlink_to(outside)
+            return real_write(parent, name, payload)
+
+        with mock.patch.object(failure, "_write_at", side_effect=replace_manifest):
+            with self.assertRaises(FileExistsError):
+                self.retain()
+        self.assertEqual(outside.read_bytes(), b"must not change")
+
+    def test_root_traversal_relative_overlap_and_undeclared_destination_are_rejected(self):
+        cases = ((Path("runtime"), self.destination),
+                 (self.runtime / ".." / "runtime", self.destination),
+                 (self.runtime, self.destination.parent / ".." / "failure-diagnostics"),
+                 (self.runtime, self.runtime / "failure-diagnostics"),
+                 (self.runtime, self.destination.parent / "arbitrary-output"))
+        for source, destination in cases:
+            with self.subTest(source=source, destination=destination), self.assertRaises(ValueError):
+                failure.retain(source, destination, stages=("transition-retry",), scope="invalid root")
+        self.assertFalse(self.destination.parent.exists())
+
+    def test_invalid_generated_path_is_rejected_at_access_boundary(self):
+        for name in ("../private", "/private", "public/../private", "public//private", "public\\private"):
+            with self.subTest(name=name), mock.patch.object(failure, "selected_files", return_value={name: 8}):
+                with self.assertRaisesRegex(ValueError, "invalid root diagnostic path"):
+                    self.retain()
         self.assertFalse((self.destination.parent / "private").exists())
 
     def test_total_bound_preserves_small_observations_first(self):
