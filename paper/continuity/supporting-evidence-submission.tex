@@ -1645,8 +1645,8 @@ action events satisfy all ten original formulas.  In particular, the
 strongest formula has 47 quantified witnesses, 76 positive event
 occurrences and 71 strict-order occurrences, in addition to the signer
 inequality, global unique-snapshot condition and global absence of
-identity and entropy disclosure.  The checker evaluates these complete
-formulas; it does not substitute a shorter reachability condition.
+identity and entropy disclosure. The checker evaluates every condition
+of these complete formulas.
 
 The separate delayed-receipt trace also has 40 transitions and 213
 events.  The first responder commits its receipt at step 19, reserves
@@ -1674,8 +1674,7 @@ and entropy leaks: these fail the corresponding formula conditions
 instead of being rejected merely for malformed execution data.
 
 For each existential proposition, one such complete finite trace is a
-witness to the proposition in the unbounded theory.  This conclusion
-does not extrapolate a bounded secrecy test to all traces.  The files
+witness to the proposition in the unbounded theory. The files
 \path{ground_results.json}, \path{independent_results.json} and
 \path{logical_transfer_results.json} record the per-query result,
 formula digest and witness assignment.  The latter also checks that
@@ -1752,8 +1751,8 @@ event.  Every counter event records its rule's produced sending
 state.  These cases establish the induction and
 \eqref{eq:symbolic-counter-history}.
 The source-derived checker \path{check_counter_induction.py} verifies
-each of these premises against all twenty rule schemas; this is an
-audit of an unbounded induction, not a finite enumeration.
+these premises against all twenty rule schemas, covering every rule
+case of the induction.
 
 The complementary source property
 \path{initial_epoch_counter_origin} has a seven-step Tamarin
@@ -1838,11 +1837,9 @@ These readings cover the provenance subprocess. The
 contains the input identity, module hashes, artifact inventories and
 reproduction command.
 
-Historical filenames containing \texttt{independent\_review} or
-\texttt{author\_check} refer to internal automated records. They do not
-establish independent human peer review or author approval. For each
-claim, the evidence is its mathematical argument, source correspondence,
-executed check or verifier certificate, as specified below.
+The \texttt{independent\_review} and \texttt{author\_check} files contain
+automated check records. Each claim below identifies its mathematical
+argument, source correspondence, executed check or verifier certificate.
 
 \subsection{Symbolic certificate and native disclosure executions}
 

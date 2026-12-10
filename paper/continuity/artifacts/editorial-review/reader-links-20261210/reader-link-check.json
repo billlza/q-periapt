@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "links": {
+    "supporting-evidence.pdf": {
+      "page": 32,
+      "target_exists": true,
+      "target_page": 1
+    },
+    "supporting-extensions.pdf": {
+      "page": 32,
+      "target_exists": true,
+      "target_page": 1
+    },
+    "main-reading.pdf": {
+      "page": 32,
+      "target_exists": true,
+      "target_page": 1
+    }
+  },
+  "old_reader_commit_links_in_source": false
+}

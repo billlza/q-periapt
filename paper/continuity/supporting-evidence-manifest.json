@@ -2,11 +2,11 @@
   "schema": "qperiapt-joc-single-source/1",
   "input_entry": "supporting-evidence.tex",
   "output": "supporting-evidence-submission.tex",
-  "output_sha256": "fa8d5fb61f25916201c6ef08b5121da1178dca0cfc552c14d078cc92ec378d17",
+  "output_sha256": "8bd9d92610bb7b27abe9d4dc0920f74df92ba604a2294f7677d16d6be3e21cde",
   "inputs": {
     "artifact-map.tex": {
-      "sha256": "bbb230caf339e4c1ad13fb57cbcf60bfc23bf0e0b1767b6d7cfdb6fe74cd7245",
-      "bytes": 17693
+      "sha256": "14719627c9c6eb70bae51697e5faff955a4bef655c00c97a262ebe8054493e99",
+      "bytes": 17572
     },
     "artifacts/experiment-completion/delivery-table.tex": {
       "sha256": "5f4deeb214d02dea2250474df000809b131a152035b1d2722f476a7f85607f93",
@@ -73,8 +73,8 @@
       "bytes": 21949
     },
     "symbolic-query-completion.tex": {
-      "sha256": "f3f46ed756f020c21d0e6a5197c6cf42d367479100fcb96f7a277d5d8355bc6b",
-      "bytes": 9126
+      "sha256": "1ad322ea5d816523db043048e9c3f90994660ed23dbf3c8a6b88c60390f87efd",
+      "bytes": 8975
     }
   },
   "figure": "figures/confirmation-cut.pdf",
@@ -82,7 +82,7 @@
   "class": "sn-jnl.cls",
   "bibliography_style": "joc-basic.bst",
   "external_label_sources": {
-    "joc-submission.tex": "84e33f169dc4c418e316093823e88428397e7390c6a061a9b9bd6ed3fa019249",
+    "joc-submission.tex": "56ded79ccfc142eae35423676731619424b9df74b765c6a6eecbf1a13a409255",
     "supporting-extensions-submission.tex": "77d2cb914cfc5b4f49d32d5f1ce57022aeb839e7cd16164a8b5cf1268ccac83f"
   }
 }

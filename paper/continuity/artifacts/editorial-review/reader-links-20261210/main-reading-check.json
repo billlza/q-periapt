@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "complete_pdf_sha256": "71678c7e7ef482ea2f95d721a7c756f296a30de70bed9ade5d7319abc771d8ba",
+  "reading_pdf_sha256": "5705eb9167c7418fe35dcf5554b4f5cd05351468685672f842bef49414f9a213",
+  "complete_pages": 121,
+  "main_pages": 37,
+  "text_identical_to_complete_prefix": true,
+  "preserved_link_count": 287,
+  "named_internal_links_resolved": 100,
+  "appendix_links_redirected_to_complete_pdf": 67,
+  "scope": "Reading copy of the complete manuscript prefix; appendix links target continuity.pdf."
+}

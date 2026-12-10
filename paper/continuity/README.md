@@ -15,7 +15,7 @@ The paper studies how saved randomness affects recovery after compromise. It fol
 | [Supporting evidence](supporting-evidence.pdf) | 34 | Experimental methods and tables, symbolic witnesses and counter invariants, source maps and finite controller evidence. |
 | [Main reading copy](main-reading.pdf) | 37 | Main text, declarations and bibliography. The proof appendices are in the complete manuscript. |
 
-The first three PDFs form the complete submission. Keep them together for cross-document links; each companion has its own appendix numbering. The [integration record](integration_record.json) identifies their source and document hashes.
+The first three PDFs form the complete submission. Keep all four PDFs together for cross-document links; the reading copy links to proof appendices in the complete manuscript, and each companion has its own appendix numbering. The [integration record](integration_record.json) identifies their source and document hashes.
 
 ## Reading route
 
