@@ -7,6 +7,7 @@ import re
 import continuity_c_consumer as c
 import continuity_c_root as c_root
 import continuity_swift_root as swift_root
+import continuity_process_failure as process_failure
 from continuity_package_archive import archive, unpack, MAX_PACKAGE
 import rust_sdk_profile as sdk
 from rust_sdk_msrv import RUSTC, tool_identity
@@ -69,8 +70,8 @@ def qualify(outside: Path, output: Path, source: Path, swift_files: dict[str, by
     result = {"completed": False, "scope": SCOPE, "release_claim_eligible": False,
               "tool_binaries": tools, "source_files": inputs}
     def run(argv, label, *, runtime=None, cwd=source):
-        return sdk.command(argv, output / ("swift-minimum-" + label), cwd,
-                           environment=env if runtime is None else runtime)
+        return process_failure.command(argv, output / ("swift-minimum-" + label), cwd,
+                                       environment=env if runtime is None else runtime)
     try:
         result["rustc"] = run([str(toolchain / "bin/rustc"), "--version", "--verbose"], "rustc").decode()
         result["cargo"] = run([str(toolchain / "bin/cargo"), "--version"], "cargo").decode()
