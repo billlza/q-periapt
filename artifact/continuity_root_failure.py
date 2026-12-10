@@ -55,9 +55,19 @@ def retain(directory: Path, destination: Path, *, stages, scope: str) -> dict:
               "files": {}, "missing": [], "unavailable": {}}
     total = 0
     for name, maximum in selected.items():
+        # Validate at the filesystem boundary, independently of the generator.
+        if not re.fullmatch(r"(?:public/(?:traffic/)?|traffic/)?[a-z][a-z0-9-]*(?:\.(?:stdout|stderr))?", name):
+            raise ValueError("invalid root diagnostic path")
+        source = directory / name
+        target = destination / name
+        if not source.resolve().is_relative_to(directory.resolve()):
+            result["unavailable"][name] = "outside_runtime"
+            continue
+        if not target.resolve().is_relative_to(destination.resolve()):
+            raise ValueError("root diagnostic output escapes destination")
         try:
-            (directory / name).lstat()
-            original = read_regular_snapshot(directory / name, maximum=maximum,
+            source.lstat()
+            original = read_regular_snapshot(source, maximum=maximum,
                 label="root failure diagnostic", validate_metadata=single_link)
         except FileNotFoundError:
             result["missing"].append(name)
@@ -68,7 +78,6 @@ def retain(directory: Path, destination: Path, *, stages, scope: str) -> dict:
         if total + original.size > MAX_TOTAL_BYTES:
             result["unavailable"][name] = "total_byte_bound"
             continue
-        target = destination / name
         target.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
         with target.open("xb") as stream:
             stream.write(original.data)
