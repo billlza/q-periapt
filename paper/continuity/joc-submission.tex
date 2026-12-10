@@ -1708,18 +1708,15 @@ $\mathsf{AcquiredAfterSave}_c(s)$ is false, then $\tau$ contains no adversarial
 knowledge event $\mathsf K(m)$.
 \end{theorem}
 
-Tamarin verified the main secrecy lemma and all 24 reusable dependencies
-in one process. A second replay produced a byte-identical proof certificate.
-That archived search records 27 verified and 13 incomplete queries.
-The historical-query disposition in \emph{Supporting evidence} settles
-the remaining declarations: eleven have complete existential witnesses, one historical
-universal formula is identical to an already proved formula, and the
-other has a concrete counterexample. The false historical formula keeps
-the initial-epoch counter at its initial value; one application message
-increments it. This formula is not a reusable dependency of the secrecy
-theorem. The completed inventory records each conclusion together with
-its proof, witness or counterexample. Its source map identifies the
-exact source, toolchain and archived replay.
+The Tamarin certificate verifies 27 queries, including the main secrecy
+lemma and all 24 reusable dependencies. A separate replay reproduces
+the same certificate. \emph{Supporting evidence} gives complete
+witnesses for eleven existential formulas and shows that the two
+generation-origin declarations have the same proved formula.
+The constant-counter formula is false: one application message
+increments the initial-epoch counter. That formula supplies no reusable
+premise to the secrecy theorem. Each conclusion is identified with its
+proof, witness or counterexample and exact source.
 
 The theorem's key condition uses actual identity ownership within the modeled
 cryptographic constructors and record interface. Exposing a shared signer
@@ -1730,13 +1727,12 @@ a later aggregate image preserves its first-save history.
 
 \subsection{Executability and the freshness boundary}
 
-The two-round execution provides a concrete witness after an
-ancestor root has been exposed. The source-derived evaluator checks each
-rule instance and the complete positive existential formula, including its
-global quantifiers. The complete witnesses now satisfy all eleven
-retained multi-round existential formulas. Two separately implemented
-checkers replay their rule instances and evaluate the original quantified
-formulas. The complete witnesses are retained in \emph{Supporting evidence}.
+The two-round execution provides a concrete witness after an ancestor
+root has been exposed. Two separately implemented checkers replay the
+rule instances and evaluate the complete quantified formulas.
+Together with the delayed-receipt trace, this gives witnesses for all
+eleven multi-round existential formulas. \emph{Supporting evidence} gives
+the traces and their witness assignments.
 
 The delayed-receipt construction isolates the reservation-time condition.
 It contains a pre-Cut epoch-two generation reservation and a post-Cut
@@ -1979,7 +1975,7 @@ Age & Budget 32 & Budget 64\\
 \end{tabularx}
 \end{table}
 
-\subsection{Historical individual-delivery costs}
+\subsection{Individual-delivery costs}
 \label{sec:latency}
 
 Both latency cohorts use production source \texttt{358b921a}, Rust
@@ -2002,7 +1998,7 @@ with no network delay or rekey in the interval.
 \begin{table}[t]
 \centering
 \small
-\caption{Historical local delivery intervals, in milliseconds.
+\caption{Local delivery intervals, in milliseconds.
 Every sample is retained; P95 and P99 use nearest rank.}
 \label{tab:historical-delivery-main}
 \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
@@ -2073,7 +2069,7 @@ target, and its first-save time still depends on when the target first
 became durable. To measure what sharing saves in elapsed time, one must
 also specify where timing ends. A local commit and a message delivered
 to its peer have different endpoints. Section~\ref{sec:evaluation}
-identifies the endpoint and build for each historical timing cohort and
+identifies the endpoint and build for each timing cohort and
 reports which messages the peers actually committed and delivered in the
 paired experiments.
 
@@ -7635,8 +7631,5 @@ experiment. Pre-durable caches and arbitrary raw-page disclosure
 require their own projection semantics. The finite controller model
 supplies supplementary evidence for ordering and acknowledgement;
 the storage contract remains the premise for physical power loss.
-Historical timing cohorts retain their original source identity,
-and new measurements require their own samples and measurement
-endpoints.
 % END SECTION SOURCE: pcs-preservation-021.tex
 \end{document}

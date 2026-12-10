@@ -1,0 +1,75 @@
+{
+  "schema": "qperiapt-paper-document-validation/1",
+  "status": "passed",
+  "baseline_commit": "f338b5e304ffce89cfd4ce2535dc8df26863b724",
+  "documents": {
+    "continuity.pdf": {
+      "pages": 121,
+      "sha256": "a6800be26ca40cc3f62593cd78a3045c14d2da4d11827ec7e28f3a145d4c9bb9",
+      "bytes": 1216446
+    },
+    "main-reading.pdf": {
+      "pages": 37,
+      "sha256": "c3ba61ec3d28593e606564919f89d7c847aeaf86c8f741b55ed09e007b14cd3e",
+      "bytes": 879508
+    },
+    "supporting-extensions.pdf": {
+      "pages": 23,
+      "sha256": "cd752c1ec3bbf8100045b2ca89d3476eeda078053f2483238210e2c31434de50",
+      "bytes": 582328
+    },
+    "supporting-evidence.pdf": {
+      "pages": 34,
+      "sha256": "76193f7fc6ea6f65debd9cb35084b30a0c47c4fabed6dfb4710d1434aedcdabc",
+      "bytes": 627009
+    }
+  },
+  "original_manuscript_source_gate": {
+    "target": "make -C paper/continuity source",
+    "exit_code": 0,
+    "strict_tex_and_bibtex_logs": "passed",
+    "reviewed_main_pdf_math_symbols_identical": true,
+    "recorded_workload_checks": "passed",
+    "symbolic_certificate_checks": "passed",
+    "numerical_and_source_checks": "passed"
+  },
+  "formal_preservation": {
+    "record": "formal-preservation.json",
+    "statements": 63,
+    "proofs": 57,
+    "display_math": 198,
+    "tables": 32
+  },
+  "reading_copy": "main-reading-check.json",
+  "standalone_export": "source-export-check.json",
+  "visual_review": {
+    "renderer": "Poppler pdftoppm",
+    "main_pages": [
+      26,
+      30,
+      31,
+      120,
+      121
+    ],
+    "evidence_pages": [
+      1,
+      4,
+      14,
+      15,
+      17,
+      25,
+      26,
+      27,
+      28,
+      29,
+      33,
+      34
+    ],
+    "extensions_pages": [
+      1
+    ],
+    "no_clipping_or_overlap": true
+  },
+  "original_figure_sha256": "665352450f11279a967cba61d4eb985c8c5a6115b8b74f24cdcc51aa4b4ef162",
+  "scope": "Document build, source preservation, archived evidence checks and rendering. No new experiment or security claim."
+}
