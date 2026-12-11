@@ -1484,7 +1484,7 @@ class BoundVerifierWiringTests(unittest.TestCase):
         self,
     ) -> None:
         build = (ROOT / "bindings/kotlin/build.gradle.kts").read_text(encoding="utf-8")
-        self.assertIn('kotlin("jvm") version "2.4.21"', build)
+        self.assertIn('kotlin("jvm") version "2.5.0"', build)
         self.assertEqual(
             re.findall(r"jvmTarget\.set\(JvmTarget\.JVM_([0-9]+)\)", build), ["25"]
         )
