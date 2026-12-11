@@ -11,13 +11,15 @@ use std::{
     net::TcpListener,
     path::{Path, PathBuf},
     process::{Command, Stdio},
-    time::Duration,
+    time::{Duration, Instant},
 };
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
 const PAYLOAD: &[u8] = b"persisted before process exit";
 
 struct CProcess {
     child: fixture::OwnedChild,
+    label: String,
+    started: Instant,
     stdout: PathBuf,
     stderr: PathBuf,
 }
@@ -31,6 +33,7 @@ fn start(path: &Path, label: &str, arguments: &[OsString]) -> Result<CProcess> {
     let stderr = path.join(format!("c-{label}.stderr"));
     let out = fixture::create_private_file(&stdout)?;
     let err = fixture::create_private_file(&stderr)?;
+    let started = Instant::now();
     let child = fixture::OwnedChild(
         Command::new(client)
             .args(arguments)
@@ -40,6 +43,8 @@ fn start(path: &Path, label: &str, arguments: &[OsString]) -> Result<CProcess> {
     );
     Ok(CProcess {
         child,
+        label: label.to_owned(),
+        started,
         stdout,
         stderr,
     })
@@ -57,7 +62,12 @@ fn finish(mut process: CProcess) -> Result<String> {
     let stdout = log(&process.stdout)?;
     let stderr = log(&process.stderr)?;
     if !status.success() || !stderr.is_empty() {
-        return Err(format!("C client failed: {status}; stdout={stdout}; stderr={stderr}").into());
+        return Err(format!(
+            "C client failed: command={}; elapsed_ms={}; {status}; stdout={stdout}; stderr={stderr}",
+            process.label,
+            process.started.elapsed().as_millis(),
+        )
+        .into());
     }
     Ok(stdout)
 }

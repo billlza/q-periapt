@@ -3,14 +3,95 @@
 from __future__ import annotations
 
 import hashlib
+from collections import OrderedDict
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
+import threading
 
+import cryptography
+from cryptography.hazmat.backends.openssl.backend import backend
+from cryptography.hazmat.bindings import _rust
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import ec, mldsa, utils
 
 IDENTITY = b"Q-PERIAPT-CONTINUITY-IDENTITY-CANDIDATE/v1"
 ORDER = int("ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551", 16)
 MAX_U64 = (1 << 64) - 1
+_MAX_VERIFIED_ENTRIES = 64
+_MAX_VERIFIED_BYTES = 256 * 1024
+_VERIFICATIONS = ContextVar('qperiapt_verified_envelopes', default=None)
+
+
+class _VerificationCache:
+    """Successful signature arithmetic for exact immutable public inputs only."""
+    def __init__(self):
+        self.entries = OrderedDict()
+        self.bytes = 0
+        self.closed = False
+        self.lock = threading.RLock()
+
+    def contains(self, key):
+        with self.lock:
+            if self.closed or key not in self.entries:
+                return False
+            self.entries.move_to_end(key)
+            return True
+
+    def remember(self, key, size):
+        with self.lock:
+            if self.closed or size > _MAX_VERIFIED_BYTES:
+                return
+            if key in self.entries:
+                self.entries.move_to_end(key)
+                return
+            while self.entries and (len(self.entries) >= _MAX_VERIFIED_ENTRIES
+                                    or self.bytes + size > _MAX_VERIFIED_BYTES):
+                _, previous = self.entries.popitem(last=False)
+                self.bytes -= previous
+            self.entries[key] = size
+            self.bytes += size
+
+    def close(self):
+        with self.lock:
+            # Copied contexts may retain this object after the invocation exits.
+            # They must neither reuse a success nor repopulate its public bytes.
+            self.closed = True
+            self.entries.clear()
+            self.bytes = 0
+
+
+@contextmanager
+def verification_scope():
+    """Isolate one CLI invocation after its explicit provider has been admitted.
+
+    Every caller still parses the envelope and checks current time, authority,
+    transcript and Witness responses. No state or permission result is retained.
+    The byte bound counts full public keys, envelopes and their domain bytes;
+    the separate entry bound also limits container overhead.
+    """
+    cache = _VerificationCache()
+    token = _VERIFICATIONS.set(cache)
+    try:
+        yield cache
+    finally:
+        try:
+            cache.close()
+        finally:
+            _VERIFICATIONS.reset(token)
+
+
+def _verify_signatures(raw, bound, pq, r, s):
+    classic = ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), raw[1952:])
+    classic.verify(utils.encode_dss_signature(r, s), bound, ec.ECDSA(hashes.SHA256()))
+    mldsa.MLDSA65PublicKey.from_public_bytes(raw[:1952]).verify(pq, bound, IDENTITY)
+
+
+def _verification_context():
+    # Retain actual provider/algorithm objects, not reusable numeric object IDs.
+    return (cryptography, cryptography.__version__, backend, _rust, IDENTITY, ORDER,
+            ec.EllipticCurvePublicKey.from_encoded_point, mldsa.MLDSA65PublicKey.from_public_bytes,
+            ec.SECP256R1, ec.ECDSA, hashes.SHA256, utils.encode_dss_signature, _verify_signatures)
 
 
 def require(condition: bool, reason: str) -> None:
@@ -102,9 +183,16 @@ class VerificationKey:
         reader.finish()
         require(0 < r < ORDER and 0 < s <= ORDER // 2, "noncanonical ECDSA signature")
         bound = IDENTITY + bytes([purpose]) + size.to_bytes(4, "big") + body
-        classic = ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), self.raw[1952:])
-        classic.verify(utils.encode_dss_signature(r, s), bound, ec.ECDSA(hashes.SHA256()))
-        mldsa.MLDSA65PublicKey.from_public_bytes(self.raw[:1952]).verify(pq, bound, IDENTITY)
+        cache = _VERIFICATIONS.get()
+        key = None
+        if (cache is not None and type(self.raw) is bytes and type(wire) is bytes
+                and type(purpose) is int and (body_size is None or type(body_size) is int)):
+            key = (_verification_context(), self.raw, wire, purpose, body_size)
+            if cache.contains(key):
+                return body
+        _verify_signatures(self.raw, bound, pq, r, s)
+        if key is not None:
+            cache.remember(key, len(self.raw) + len(wire) + len(IDENTITY))
         return body
 
 
