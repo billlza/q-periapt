@@ -290,16 +290,13 @@ mod tests {
     use super::*;
     use crate::store::Store;
     use axum::{body::Body, http::StatusCode};
-    use std::os::unix::fs::PermissionsExt;
     use tower::ServiceExt;
     use webauthn_rs::prelude::{Url, WebauthnBuilder};
 
     #[tokio::test]
     async fn rejects_cross_origin_and_host_before_authentication(
     ) -> Result<(), Box<dyn std::error::Error>> {
-        let temp = tempfile::Builder::new()
-            .permissions(std::fs::Permissions::from_mode(0o700))
-            .tempdir()?;
+        let temp = crate::test_support::directories::private_tempdir()?;
         let origin = "http://localhost:8087";
         let store = Store::provision(&temp.path().canonicalize()?.join("accounts.redb"), origin)?;
         let webauthn = WebauthnBuilder::new("localhost", &Url::parse(origin)?)?.build()?;
@@ -363,9 +360,7 @@ mod tests {
         let address = listener.local_addr()?;
         let host = format!("localhost:{}", address.port());
         let origin = format!("http://{host}");
-        let temp = tempfile::Builder::new()
-            .permissions(std::fs::Permissions::from_mode(0o700))
-            .tempdir()?;
+        let temp = crate::test_support::directories::private_tempdir()?;
         let store = Store::provision(&temp.path().canonicalize()?.join("accounts.redb"), &origin)?;
         let webauthn = WebauthnBuilder::new("localhost", &Url::parse(&origin)?)?.build()?;
         let state = Shared::new(Service::new(webauthn, store), origin, host.clone());

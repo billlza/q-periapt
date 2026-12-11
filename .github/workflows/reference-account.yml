@@ -484,3 +484,61 @@ jobs:
     uses: ./.github/workflows/reference-root.yml
     with:
       lane: unactivated
+
+  windows-library:
+    name: Reference library and native hosts (Windows x64)
+    runs-on: windows-2025
+    timeout-minutes: 60
+    env:
+      OPENSSL_STATIC: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Prepare native OpenSSL
+        shell: pwsh
+        run: |
+          $vcpkg = (Get-Command vcpkg.exe).Source
+          & $vcpkg install openssl:x64-windows-static-md --classic
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $prefix = Join-Path (Split-Path $vcpkg) 'installed/x64-windows-static-md'
+          if (-not (Test-Path (Join-Path $prefix 'include/openssl/ssl.h'))) { throw 'Missing OpenSSL headers' }
+          "OPENSSL_DIR=$prefix" >> $env:GITHUB_ENV
+      - name: Collect the native Windows library executable
+        shell: pwsh
+        run: |
+          $events = & cargo test --release --locked --manifest-path research/continuity-reference-app/Cargo.toml --lib --no-run --message-format=json
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $tests = @($events | ForEach-Object { $_ | ConvertFrom-Json } | Where-Object {
+            $_.reason -ceq 'compiler-artifact' -and $_.profile.test -and
+            $_.target.name -ceq 'q_periapt_continuity_reference_app' -and $_.target.kind -contains 'lib' -and $_.executable
+          })
+          if ($tests.Count -ne 1) { throw 'Expected one compiled library test executable' }
+          $target = [IO.Directory]::CreateDirectory((Join-Path $PWD 'target'))
+          $out = New-Item -ItemType Directory -Path (Join-Path $target.FullName 'windows-reference-library')
+          $exe = Join-Path $out.FullName 'reference-library-tests.exe'
+          Copy-Item -LiteralPath $tests[0].executable -Destination $exe
+          $list = & $exe --list --format terse
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          foreach ($required in @(
+            'auth::tests::public_parent_is_rejected_before_any_account_database_is_published',
+            'witness::tests::original_preparation_survives_every_published_phase_and_process_kill'
+          )) {
+            if ($list -cnotcontains ($required + ': test')) { throw "Missing Windows regression: $required" }
+          }
+          $list | Set-Content -LiteralPath (Join-Path $out.FullName 'inventory.txt') -Encoding utf8NoBOM
+          $source = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $source -cne $env:GITHUB_SHA) { throw 'Wrong source revision' }
+          [ordered]@{source=$source; target='x86_64-pc-windows-msvc'; sha256=(Get-FileHash $exe).Hash.ToLowerInvariant()} |
+            ConvertTo-Json | Set-Content -LiteralPath (Join-Path $out.FullName 'source.json') -Encoding utf8NoBOM
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: reference-library-windows-x64
+          path: target/windows-reference-library
+          if-no-files-found: error
+      - name: Run all reference library and binary tests
+        shell: pwsh
+        run: cargo test --release --locked --manifest-path research/continuity-reference-app/Cargo.toml --lib --bins -- --test-threads=4

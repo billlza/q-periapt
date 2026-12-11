@@ -346,11 +346,7 @@ fn committed_process_cut_reopens_exact_result_without_reset() -> Result<()> {
     let fresh = fs::read(path.join("replacement.redb"))?;
     drop(owner);
     let marker = path.join("replacement-boundary");
-    let log = fs::OpenOptions::new()
-        .write(true)
-        .create_new(true)
-        .mode(0o600)
-        .open(path.join("replacement-child.log"))?;
+    let log = crate::library_test_support::create_file(&path.join("replacement-child.log"))?;
     let mut child = Command::new(std::env::current_exe()?)
         .args([
             "--exact",
@@ -378,8 +374,7 @@ fn committed_process_cut_reopens_exact_result_without_reset() -> Result<()> {
         }
         std::thread::sleep(Duration::from_millis(10));
     }
-    child.kill()?;
-    assert!(!child.wait()?.success());
+    crate::library_test_support::kill_at_boundary(&mut child)?;
     let mut owner = open(&path)?;
     assert_eq!(
         owner.device_replacement_status(&decision)?.status,

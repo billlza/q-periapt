@@ -55,5 +55,5 @@ fn boundary(name: &str) -> Result<()> {
     crate::enrollment::test_boundary(name, b"original witness boundary")?;
     Ok(())
 }
-#[cfg(all(test, unix))]
+#[cfg(test)]
 mod tests;

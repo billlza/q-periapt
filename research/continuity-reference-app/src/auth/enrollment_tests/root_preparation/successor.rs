@@ -294,7 +294,7 @@ fn candidate_same_key_extension_and_history_survive_old_root_key_loss_and_closur
     let prepared = host.prepare_account_root(&token, &input(&root)?)?;
     let invitation = host.invite_root_successor(&token, &successor(&prepared)?)?;
     let device_path = path.join("native-device");
-    fs::DirBuilder::new().mode(0o700).create(&device_path)?;
+    crate::test_support::directories::private_subdir(&device_path)?;
     let wrapping = path.join("native.wrap");
     drop(sdk::JournalKey::provision(&wrapping)?);
     let mut native = NativeDevice::begin(

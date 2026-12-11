@@ -1,14 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 use super::*;
 use std::io::Write;
-use std::os::unix::process::ExitStatusExt;
 
 fn save(path: &Path, value: &impl Serialize) -> Result<()> {
-    let mut file = fs::OpenOptions::new()
-        .create_new(true)
-        .write(true)
-        .mode(0o600)
-        .open(path)?;
+    let mut file = crate::library_test_support::create_file(path)?;
     file.write_all(&serde_json::to_vec(value)?)?;
     file.sync_all()?;
     Ok(())
@@ -61,8 +56,7 @@ fn cli_fixture(output: &Path) -> Result<()> {
     let plan = f.plan(&mut owner)?;
     let (unseen, unseen_request) = f.unseen()?;
     let fresh_path = f.path.join("new-target");
-    fs::create_dir(&fresh_path)?;
-    fs::set_permissions(&fresh_path, fs::Permissions::from_mode(0o700))?;
+    crate::test_support::directories::private_subdir(&fresh_path)?;
     let fresh = device(&fresh_path, owner.prepare()?)?;
     let mut new_trust = f.trust.clone();
     new_trust.operation = [123; 32];
@@ -129,11 +123,7 @@ fn all_original_root_mutations_recover_after_process_loss() -> Result<()> {
         }
         drop(owner);
         let marker = f.path.join("root-boundary");
-        let log = fs::OpenOptions::new()
-            .create_new(true)
-            .write(true)
-            .mode(0o600)
-            .open(f.path.join("root-child.log"))?;
+        let log = crate::library_test_support::create_file(&f.path.join("root-child.log"))?;
         let mut child = Command::new(std::env::current_exe()?)
             .args([
                 "--exact",
@@ -158,9 +148,7 @@ fn all_original_root_mutations_recover_after_process_loss() -> Result<()> {
             }
             std::thread::sleep(Duration::from_millis(10));
         }
-        child.kill()?;
-        let status = child.wait()?;
-        assert_eq!(status.signal(), Some(9));
+        crate::library_test_support::kill_at_boundary(&mut child)?;
         let mut owner = open(&f.path)?;
         match stage {
             "witness-account-root-frozen" => {

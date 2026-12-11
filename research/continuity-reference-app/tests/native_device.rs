@@ -47,8 +47,7 @@ fn write<T: serde::Serialize>(path: &Path, value: &T) -> Result<()> {
     Ok(())
 }
 fn private_dir(path: &Path) -> Result<()> {
-    fs::create_dir(path)?;
-    fs::set_permissions(path, fs::Permissions::from_mode(0o700))?;
+    test_support::directories::private_subdir(path)?;
     Ok(())
 }
 fn invoke(args: &[OsString], success: bool) -> Result<Vec<u8>> {

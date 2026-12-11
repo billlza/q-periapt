@@ -49,6 +49,13 @@ def validate_lanes(text, steps):
             raise ValueError('exchange inputs must share the same native build')
 
 
+def job(text, name):
+    matches = re.findall(r'^  ' + re.escape(name) + r':\n(?:    [^\n]*\n|\n)*', text, re.M)
+    if len(matches) != 1:
+        raise ValueError(f'expected exactly one {name} job')
+    return matches[0]
+
+
 def validate(text):
     for path in ('.github/workflows/reference-root.yml','artifact/continuity_independent_install.py',
                  'artifact/continuity_root_scenarios.sh','artifact/test_reference_root_workflow.py',
@@ -59,9 +66,21 @@ def validate(text):
     for lane in ('continuation','winner','unactivated'):
         call='  root-'+lane+':\n    uses: ./.github/workflows/reference-root.yml\n    with:\n      lane: '+lane+'\n'
         if text.count(call)!=1:raise ValueError('each complete root cohort needs its own reusable job')
-    if text.count('    timeout-minutes: 60\n')!=1:raise ValueError('baseline account job keeps its original time budget')
-    steps=text.split('\n      - ');owners=[step for step in steps if step.startswith(CONSUMER)]
-    validate_lanes(text,steps)
+    account = job(text, 'account')
+    if account.count('    timeout-minutes: 60\n') != 1:
+        raise ValueError('baseline account job keeps its original time budget')
+    windows = job(text, 'windows-library')
+    run = ('        run: cargo test --release --locked --manifest-path '
+           'research/continuity-reference-app/Cargo.toml --lib --bins -- --test-threads=4\n')
+    test_steps = [s for s in windows.split('\n      - ')
+                  if s.startswith('name: Run all reference library and binary tests\n')]
+    if ('    runs-on: windows-2025\n' not in windows or len(test_steps) != 1
+            or test_steps[0].splitlines().count(run.rstrip('\n')) != 1
+            or re.search(r'^    (?:if|continue-on-error):', windows, re.M)
+            or re.search(r'^        (?:if|continue-on-error):', test_steps[0], re.M)):
+        raise ValueError('Windows must execute the full reference library and native hosts')
+    steps=account.split('\n      - ');owners=[step for step in steps if step.startswith(CONSUMER)]
+    validate_lanes(account,steps)
     if len(owners)!=1:raise ValueError('one installed account producer required')
     owner=owners[0]
     if 'QPERIAPT_PYTHON: ${{ steps.python.outputs.python-path }}' not in owner:
@@ -85,6 +104,18 @@ def validate(text):
 class ReferenceAccountWorkflowTests(unittest.TestCase):
     def setUp(self):self.text=(ROOT/'.github/workflows/reference-account.yml').read_text()
     def test_complete_account_and_two_root_cohorts(self):validate(self.text)
+    def test_windows_executes_unfiltered_tests_and_cannot_supply_the_account_budget(self):
+        command = '--lib --bins -- --test-threads=4'
+        for replacement in ('--lib --bins --no-run', '--lib --bins -- witness::'):
+            with self.assertRaisesRegex(ValueError, 'execute the full reference library'):
+                validate(self.text.replace(command, replacement))
+        with self.assertRaisesRegex(ValueError, 'original time budget'):
+            validate(self.text.replace('    timeout-minutes: 60\n', '    timeout-minutes: 90\n', 1))
+        step = 'name: Run all reference library and binary tests\n'
+        with self.assertRaisesRegex(ValueError, 'execute the full reference library'):
+            validate(self.text.replace(step, step + '        if: false\n'))
+        validate(self.text + '      - name: Report failed test logs\n        if: failure()\n        run: echo diagnostic\n')
+
     def test_both_hosts_require_both_lanes_and_distinct_evidence(self):
         for before,after in (('            lane: exchange\n','            lane: validation\n'),
                              ('            arch: arm64\n','            arch: x86_64\n'),

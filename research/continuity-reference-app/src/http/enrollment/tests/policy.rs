@@ -10,7 +10,7 @@ use q_periapt_continuity_reference_app::{
     policy_publisher::{Anchor, BootstrapMode, Publisher, RenewalRequest, Request},
     store::Store,
 };
-use std::{fs, os::unix::fs::DirBuilderExt};
+use std::fs;
 
 #[tokio::test]
 async fn http_account_and_policy_issuers_recover_original_approval_and_adopt_without_reenrollment(
@@ -57,9 +57,7 @@ async fn http_account_and_policy_issuers_recover_original_approval_and_adopt_wit
         .await?
         .checked(200)?;
     let invitation = invitation(&mut alice, &server, 1).await?;
-    fs::DirBuilder::new()
-        .mode(0o700)
-        .create(path.join("device"))?;
+    crate::test_support::directories::private_subdir(&path.join("device"))?;
     drop(sdk::JournalKey::provision(&path.join("wrap.key"))?);
     let mut native = NativeDevice::begin(
         &path.join("device"),

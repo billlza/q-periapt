@@ -19,4 +19,7 @@ pub mod store;
 pub mod witness;
 
 #[cfg(test)]
+#[path = "test_support/library.rs"]
+mod library_test_support;
+#[cfg(test)]
 mod test_support;

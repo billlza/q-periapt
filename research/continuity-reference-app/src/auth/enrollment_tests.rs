@@ -3,7 +3,7 @@
 use super::{tests::*, *};
 use crate::enrollment::{EnrollmentStatus, Invitation, IssuedEnrollment, RootInfo};
 use q_periapt_continuity_identity_candidate as sdk;
-use std::{fs, os::unix::fs::DirBuilderExt, path::Path};
+use std::{fs, path::Path};
 
 fn reopen(path: &Path) -> Result<Service> {
     Ok(Service::new(
@@ -20,7 +20,7 @@ fn request_at(
     trusted_time: u64,
 ) -> Result<(sdk::EnrollmentPaths, Vec<u8>)> {
     let dir = path.join(URL_SAFE_NO_PAD.encode(invitation.operation));
-    fs::DirBuilder::new().mode(0o700).create(&dir)?;
+    crate::test_support::directories::private_subdir(&dir)?;
     drop(sdk::JournalKey::provision(&dir.join("wrap.key"))?);
     let paths = sdk::EnrollmentPaths::new(
         &dir.join("wrap.key"),
