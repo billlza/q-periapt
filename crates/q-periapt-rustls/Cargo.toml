@@ -18,6 +18,11 @@ workspace = true
 # explicit feature using rustls's maintained AWS-LC hybrid implementation.
 # RUSTSEC-2026-0285: reject handshake records that cross a TLS 1.3 key change.
 rustls = { version = "0.23.46", default-features = false, features = ["ring", "std", "logging"] }
+# Explicit ring components for the private PQ provider. These are also rustls's
+# locked dependencies; its classical default-provider constructor is deprecated.
+ring = "0.17.14"
+webpki = { package = "rustls-webpki", version = "0.103.17", default-features = false, features = ["ring", "std"] }
+zeroize = "1.9.2"
 q-periapt-core = { version = "=0.2.1", path = "../q-periapt-core" }
 q-periapt-kem = { version = "=0.2.1", path = "../q-periapt-kem" }
 q-periapt-backends = { version = "=0.2.1", path = "../q-periapt-backends" }

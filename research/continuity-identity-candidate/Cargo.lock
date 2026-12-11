@@ -985,8 +985,11 @@ dependencies = [
  "q-periapt-kem",
  "q-periapt-policy",
  "q-periapt-sdk",
+ "ring",
  "rustls",
+ "rustls-webpki",
  "sha2",
+ "zeroize",
 ]
 
 [[package]]

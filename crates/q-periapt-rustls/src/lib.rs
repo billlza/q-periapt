@@ -27,6 +27,8 @@
 
 use std::fmt;
 
+mod ring_base;
+
 #[cfg(feature = "standard-tls")]
 pub mod standard;
 
@@ -395,7 +397,7 @@ fn kx_groups(rng: &'static dyn SecureRandom) -> Vec<&'static dyn SupportedKxGrou
 /// by filtering ring's suite list — rather than left to the feature set the
 /// final binary happens to unify (`tls12` is additive across a workspace).
 fn tls13_only_base() -> CryptoProvider {
-    let mut base = rustls::crypto::ring::default_provider();
+    let mut base = ring_base::provider();
     base.cipher_suites.retain(|suite| suite.tls13().is_some());
     base
 }
