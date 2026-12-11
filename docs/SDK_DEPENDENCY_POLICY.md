@@ -7,7 +7,7 @@ defect and explicitly excludes the x-only multiplication used by X25519.
 Published 0.2.0 measurements retain their original lockfiles.
 [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620.html)
 
-The 0.2.1 candidate uses mlkem-native 2.1.0, fips204 0.5.0, `cc` 1.12.0,
+The 0.2.1 candidate uses mlkem-native 2.1.0, fips204 0.5.0, `cc` 1.13.0,
 `toml` 1.2.3, `clap` 4.6.10, `zeroize` 1.9.2 and `wasm-bindgen` 0.2.130.
 Its deployed host-store types and recovery reader use redb 4.3.0. The optional
 migration command retains redb 2.6.4 to read the older disk format.

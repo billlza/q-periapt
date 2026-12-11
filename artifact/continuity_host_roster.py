@@ -151,7 +151,7 @@ def qualify(args, reference, application, provider, outside, output, snapshot, r
     def hashes(): return {str(p):read_regular_snapshot(p,maximum=128*1024**2,label='roster executable').sha256 for p in paths}
     binaries=hashes()
     for name in ('host_roster','host_roster_policy','host_roster_credential','host_peer_policy','host_peer_credential','host_peer_reapproval','host_replacement_device','host_replacement_process','native_exchange_fixture',
-                 'native_network_driver','independent_inbound_cli','witness_cli_exchange'):
+                 'native_network_driver','independent_inbound_cli','witness_cli_exchange','witness_cli_diagnostics'):
         (outside/(name+'.py')).write_bytes(snapshot(reference/'tests'/(name+'.py')).data)
     private=outside/'private-authenticated-roster'
     command=[sys.executable,'-I','-S','-B',str(outside/'host_roster.py')]

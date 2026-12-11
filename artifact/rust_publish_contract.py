@@ -2934,7 +2934,7 @@ class MlKemArchiveContract:
 # The maintained wrapper is the qualified mlkem-native 2.1.0 source with its Darwin assembler spelling.
 _SDK_021_LOCAL_SOURCE_SHA256 = {
     **_SDK_020_LOCAL_SOURCE_SHA256,
-    "build.rs": "1e89c501e60b698e8fa0f590a03af59d9fafe930da687c9da043cdec0977bd8f",
+    "build.rs": "0424b552509034619ddf12d8f6202c3f38fff71755857771964717d10464b2bd",
     "src/mlkem_config.h": "fdb7d118a0a9e679fa240dc5549d4078c385a240bb228f7f51ff17713e76345b",
     "src/build_support.rs": "0cf0cbce143fc4d5c065de1c4c9afc8038d413b6871ec341be36b1afa486a85d",
     "src/lib.rs": "940cc339899d0262c66d5b7066fd740515d79842b797828435c50f77f0daf275",
