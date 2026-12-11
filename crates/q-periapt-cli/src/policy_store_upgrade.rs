@@ -107,19 +107,19 @@ struct MigrationBackend {
     legacy_lock: File,
 }
 impl StorageBackend for MigrationBackend {
-    fn len(&self) -> io::Result<u64> {
+    fn len(&self) -> std::result::Result<u64, redb::BackendError> {
         self.current.len()
     }
-    fn read(&self, offset: u64, bytes: &mut [u8]) -> io::Result<()> {
+    fn read(&self, offset: u64, bytes: &mut [u8]) -> std::result::Result<(), redb::BackendError> {
         self.current.read(offset, bytes)
     }
-    fn write(&self, offset: u64, bytes: &[u8]) -> io::Result<()> {
+    fn write(&self, offset: u64, bytes: &[u8]) -> std::result::Result<(), redb::BackendError> {
         self.current.write(offset, bytes)
     }
-    fn set_len(&self, len: u64) -> io::Result<()> {
+    fn set_len(&self, len: u64) -> std::result::Result<(), redb::BackendError> {
         self.current.set_len(len)
     }
-    fn sync_data(&self) -> io::Result<()> {
+    fn sync_data(&self) -> std::result::Result<(), redb::BackendError> {
         self.current.sync_data()
     }
     fn try_lock_range(
@@ -129,14 +129,14 @@ impl StorageBackend for MigrationBackend {
     ) -> std::result::Result<bool, redb::BackendError> {
         self.current.try_lock_range(start, end)
     }
-    fn close(&self) -> io::Result<()> {
+    fn close(&self) -> std::result::Result<(), redb::BackendError> {
         let current = self.current.close();
         #[cfg(target_os = "linux")]
         {
             // Attempt both unlocks, and do not turn one successful unlock into
             // success when the other failed. Final descriptor drop is still owned.
             let legacy = self.legacy_lock.unlock();
-            current.and(legacy)
+            current.and(legacy.map_err(Into::into))
         }
         #[cfg(not(target_os = "linux"))]
         current
@@ -185,15 +185,15 @@ impl Attempt {
     }
     fn read(&self, offset: u64, out: &mut [u8]) -> io::Result<()> {
         self.extent(offset, out.len())?;
-        self.record(self.backend.read(offset, out))
+        self.record(self.backend.read(offset, out).map_err(Into::into))
     }
     fn write(&self, offset: u64, bytes: &[u8]) -> io::Result<()> {
         self.extent(offset, bytes.len())?;
-        self.record(self.backend.write(offset, bytes))
+        self.record(self.backend.write(offset, bytes).map_err(Into::into))
     }
     fn len(&self) -> io::Result<u64> {
         self.check()?;
-        self.record(self.backend.len())
+        self.record(self.backend.len().map_err(Into::into))
     }
     fn set_len(&self, len: u64) -> io::Result<()> {
         self.check()?;
@@ -202,11 +202,11 @@ impl Attempt {
                 "migration database extent exceeds its bound",
             )));
         }
-        self.record(self.backend.set_len(len))
+        self.record(self.backend.set_len(len).map_err(Into::into))
     }
     fn sync(&self) -> io::Result<()> {
         self.check()?;
-        self.record(self.backend.sync_data())
+        self.record(self.backend.sync_data().map_err(Into::into))
     }
 }
 #[derive(Debug)]
@@ -234,20 +234,20 @@ impl redb_legacy::StorageBackend for Legacy {
 #[derive(Debug)]
 struct Current(Arc<Attempt>);
 impl StorageBackend for Current {
-    fn len(&self) -> io::Result<u64> {
-        self.0.len()
+    fn len(&self) -> std::result::Result<u64, redb::BackendError> {
+        self.0.len().map_err(Into::into)
     }
-    fn read(&self, offset: u64, out: &mut [u8]) -> io::Result<()> {
-        self.0.read(offset, out)
+    fn read(&self, offset: u64, out: &mut [u8]) -> std::result::Result<(), redb::BackendError> {
+        self.0.read(offset, out).map_err(Into::into)
     }
-    fn write(&self, offset: u64, bytes: &[u8]) -> io::Result<()> {
-        self.0.write(offset, bytes)
+    fn write(&self, offset: u64, bytes: &[u8]) -> std::result::Result<(), redb::BackendError> {
+        self.0.write(offset, bytes).map_err(Into::into)
     }
-    fn set_len(&self, len: u64) -> io::Result<()> {
-        self.0.set_len(len)
+    fn set_len(&self, len: u64) -> std::result::Result<(), redb::BackendError> {
+        self.0.set_len(len).map_err(Into::into)
     }
-    fn sync_data(&self) -> io::Result<()> {
-        self.0.sync()
+    fn sync_data(&self) -> std::result::Result<(), redb::BackendError> {
+        self.0.sync().map_err(Into::into)
     }
     fn try_lock_range(
         &self,
@@ -257,11 +257,11 @@ impl StorageBackend for Current {
         self.0.check()?;
         self.0.backend.try_lock_range(start, end)
     }
-    fn close(&self) -> io::Result<()> {
+    fn close(&self) -> std::result::Result<(), redb::BackendError> {
         // Finish this provider's I/O while the original migration owner retains
         // the lease. convert() releases it exactly once after all providers have
         // dropped, including when no current provider was constructed.
-        self.0.sync()
+        self.0.sync().map_err(Into::into)
     }
 }
 
@@ -446,7 +446,7 @@ fn convert(
     // it. A retained provider must never be unlocked underneath ongoing work.
     let result = if Arc::strong_count(&attempt) == 1 {
         let closed = attempt
-            .record(attempt.backend.close())
+            .record(attempt.backend.close().map_err(Into::into))
             .map_err(|e| at("original file lease close", e));
         result.and_then(|report| closed.map(|()| report))
     } else {

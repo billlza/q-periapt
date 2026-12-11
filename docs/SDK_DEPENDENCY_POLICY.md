@@ -9,7 +9,7 @@ Published 0.2.0 measurements retain their original lockfiles.
 
 The 0.2.1 candidate uses mlkem-native 2.1.0, fips204 0.5.0, `cc` 1.12.0,
 `toml` 1.2.3, `clap` 4.6.10, `zeroize` 1.9.2 and `wasm-bindgen` 0.2.130.
-Its deployed host-store types and recovery reader use redb 4.3.0. The optional
+Its current host-store types and recovery reader use redb 5.0.1. The optional
 migration command retains redb 2.6.4 to read the older disk format.
 
 Reference services use `tokio` 1.54.1, `base64` 0.23.1, `getrandom` 0.4.3
@@ -86,10 +86,17 @@ its exact dependency identity and does not qualify the updated build.
 
 ## Storage contract
 
-redb 4.3 changes both storage APIs and locking behavior. The shared protected
+The storage APIs introduced in redb 4.3 include explicit locking. The shared protected
 file owner acquires its exclusive whole-file lock before inode/header checks.
 Bounded and fault-injection backends propagate that lock and close operation.
 Immediate durability setup failures propagate; two-phase commit remains enabled.
+
+redb 5.0.1 uses `BackendError` for backend I/O and constructs `FileBackend`
+without a fallible initialization step. The protected owner still acquires the
+exclusive lock before checking the file. Adapters preserve the original I/O
+error and its source through the new error type. The persisted tables use
+strings, byte slices, fixed byte arrays and integer keys; none uses the changed
+`Option<T>` encoding.
 The store never resets an existing file on an open or format error.
 
 New databases use file format v3. Existing format-v2 files require a separate
@@ -103,7 +110,7 @@ explicit offline conversion of the original host policy image. That legacy
 provider is absent from the default CLI and native SDK dependency graphs.
 twox-hash 2.1.5 checks commit-slot corruption before dispatch; it does not supply
 cryptographic authentication. This deliberate compatibility dependency does not
-change the selected 4.3.0 runtime provider or authorize an old-reader fallback
+change the selected 5.0.1 runtime provider or authorize an old-reader fallback
 inside a host process. See the [maintenance command](../crates/q-periapt-cli/README.md#offline-host-policy-store-upgrade).
 
 ## Deliberate version boundaries

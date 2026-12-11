@@ -331,7 +331,7 @@ fn child_rows(f: &Fixture) -> (Vec<u8>, Option<Vec<u8>>) {
             "continuity_device_candidate_v21",
         ))
         .expect("actual journal schema");
-    (
+    let rows = (
         table
             .get("image")
             .expect("image")
@@ -342,5 +342,6 @@ fn child_rows(f: &Fixture) -> (Vec<u8>, Option<Vec<u8>>) {
             .get("pending")
             .expect("pending")
             .map(|p| p.value().to_vec()),
-    )
+    );
+    rows
 }

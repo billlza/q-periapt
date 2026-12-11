@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 use super::*;
-use redb::{ReadableDatabase, TableDefinition};
+use redb::{ReadableDatabase, ReadableTable, TableDefinition};
 
 #[test]
 fn replacement_accepts_expired_identity_with_disjoint_current_roster_without_clock_override(
@@ -71,12 +71,8 @@ fn replacement_missing_intent_is_corruption_not_ordinary_enrollment() -> Result 
     let mut record: serde_json::Value = {
         let tx = db.begin_read()?;
         let table = tx.open_table(operations)?;
-        serde_json::from_slice(
-            table
-                .get(next.operation.as_slice())?
-                .ok_or("operation")?
-                .value(),
-        )?
+        let row = table.get(next.operation.as_slice())?.ok_or("operation")?;
+        serde_json::from_slice(row.value())?
     };
     record
         .as_object_mut()

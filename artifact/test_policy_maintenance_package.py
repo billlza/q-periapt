@@ -28,7 +28,7 @@ class MaintenancePackageTests(unittest.TestCase):
             f'[[package]]\nname="{name}"\nversion="{version}"\n'
             'source="registry+https://github.com/rust-lang/crates.io-index"\n'
             f'checksum="{letter * 64}"\n'
-            for name, version, letter in [('redb', '2.6.4', 'a'), ('redb', '4.3.0', 'b'),
+            for name, version, letter in [('redb', '2.6.4', 'a'), ('redb', '5.0.1', 'b'),
                                          ('twox-hash', '2.1.5', 'c')])).encode()
 
     def test_current_workspace_lock_supplies_the_maintenance_closure(self):

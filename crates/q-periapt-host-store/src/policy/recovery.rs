@@ -832,6 +832,8 @@ impl PolicyStore {
                     Some(&successor),
                 )?;
             }
+            #[cfg(all(test, unix))]
+            tests::before_recovery_commit();
             transaction.commit().map_err(StoreError::CommitUncertain)?;
             #[cfg(all(test, unix))]
             tests::after_recovery_commit();

@@ -31,7 +31,7 @@ exclude = ["research/hqc-fips207-candidate", "research/continuity-identity-candi
 [workspace.package]
 version = "0.2.1"
 edition = "2021"
-# The durable storage backend redb 4.3 requires Rust 1.90.
+# The durable storage backend redb 5.0 requires Rust 1.90.
 rust-version = "1.90"
 license = "Apache-2.0 OR MIT"
 authors = ["李子昂 <lza020719@gmail.com>"]

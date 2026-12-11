@@ -12,10 +12,11 @@ fn selected_binding(enrollment: &DeviceEnrollment) -> Result<Option<[u8; 32]>, D
     let active = enrollment.active.as_ref().ok_or(DurableError::Closed)?;
     let tx = active.database.begin_read().map_err(storage)?;
     let table = tx.open_table(TABLE).map_err(storage)?;
-    Ok(table
+    let selected = table
         .get(witness_handoff::ROW)
         .map_err(storage)?
-        .map(|row| selection_binding(row.value())))
+        .map(|row| selection_binding(row.value()));
+    Ok(selected)
 }
 fn check_selection(
     plan: &TransferredAccountRootJournalPlan,

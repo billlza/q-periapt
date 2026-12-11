@@ -435,7 +435,8 @@ fn active_missing_key_is_corrupt_but_historical_bindings_survive_restart() -> Te
     let mut active = provision_test_store(&active_path, &clock, limits(16, 4, 4)?)?;
     let (_, _, active_key_id) = register_one_key(&mut active, &clock, 11, 21, 31)?;
     drop(active);
-    let database = Database::builder().create_file(open_file(&active_path)?)?;
+    let database = Database::builder()
+        .create_with_backend(redb::backends::FileBackend::new(open_file(&active_path)?))?;
     let transaction = database.begin_write()?;
     {
         let mut keys = transaction.open_table(KEY_TABLE)?;
@@ -778,7 +779,9 @@ fn every_non_receipt_error_persists_its_observed_clock_floor() -> TestResult {
     let exhausted_clock = FakeClock::new(100);
     let exhausted = provision_test_store(&exhausted_path, &exhausted_clock, limits(2, 2, 2)?)?;
     drop(exhausted);
-    let database = Database::builder().create_file(open_file(&exhausted_path)?)?;
+    let database = Database::builder().create_with_backend(redb::backends::FileBackend::new(
+        open_file(&exhausted_path)?,
+    ))?;
     let transaction = database.begin_write()?;
     {
         let mut meta = transaction.open_table(META_TABLE)?;
@@ -1289,7 +1292,8 @@ fn v1_missing_and_corrupt_normalized_state_never_open_as_v2() -> TestResult {
     ));
 
     let v1_path = directory.path().join("v1.redb");
-    let database = Database::builder().create_file(create_file(&v1_path)?)?;
+    let database = Database::builder()
+        .create_with_backend(redb::backends::FileBackend::new(create_file(&v1_path)?))?;
     let transaction = database.begin_write()?;
     let v1_meta: TableDefinition<&str, &[u8]> = TableDefinition::new("authority_meta_v1");
     {
@@ -1325,7 +1329,8 @@ fn v1_missing_and_corrupt_normalized_state_never_open_as_v2() -> TestResult {
     let clock = FakeClock::new(100);
     let store = provision_test_store(&corrupt_path, &clock, limits(8, 4, 4)?)?;
     drop(store);
-    let database = Database::builder().create_file(open_file(&corrupt_path)?)?;
+    let database = Database::builder()
+        .create_with_backend(redb::backends::FileBackend::new(open_file(&corrupt_path)?))?;
     let transaction = database.begin_write()?;
     {
         let mut meta = transaction.open_table(META_TABLE)?;
@@ -1342,7 +1347,8 @@ fn v1_missing_and_corrupt_normalized_state_never_open_as_v2() -> TestResult {
     let extra_path = directory.path().join("extra.redb");
     let store = provision_test_store(&extra_path, &clock, limits(8, 4, 4)?)?;
     drop(store);
-    let database = Database::builder().create_file(open_file(&extra_path)?)?;
+    let database = Database::builder()
+        .create_with_backend(redb::backends::FileBackend::new(open_file(&extra_path)?))?;
     let transaction = database.begin_write()?;
     let extra: TableDefinition<&[u8], &[u8]> = TableDefinition::new("unexpected_table");
     transaction.open_table(extra)?;
@@ -1356,7 +1362,8 @@ fn v1_missing_and_corrupt_normalized_state_never_open_as_v2() -> TestResult {
     let multimap_path = directory.path().join("multimap.redb");
     let store = provision_test_store(&multimap_path, &clock, limits(8, 4, 4)?)?;
     drop(store);
-    let database = Database::builder().create_file(open_file(&multimap_path)?)?;
+    let database = Database::builder()
+        .create_with_backend(redb::backends::FileBackend::new(open_file(&multimap_path)?))?;
     let transaction = database.begin_write()?;
     let multimap: redb::MultimapTableDefinition<&[u8], &[u8]> =
         redb::MultimapTableDefinition::new("unexpected_multimap");
@@ -1371,7 +1378,8 @@ fn v1_missing_and_corrupt_normalized_state_never_open_as_v2() -> TestResult {
     let missing_path = directory.path().join("missing-table.redb");
     let store = provision_test_store(&missing_path, &clock, limits(8, 4, 4)?)?;
     drop(store);
-    let database = Database::builder().create_file(open_file(&missing_path)?)?;
+    let database = Database::builder()
+        .create_with_backend(redb::backends::FileBackend::new(open_file(&missing_path)?))?;
     let transaction = database.begin_write()?;
     assert!(transaction.delete_table(RECEIPT_TABLE)?);
     transaction.commit()?;

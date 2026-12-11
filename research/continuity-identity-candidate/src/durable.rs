@@ -188,7 +188,11 @@ impl std::error::Error for DurableError {
         match self {
             Self::Database(e) => Some(e),
             Self::Io(e) => Some(e),
-            Self::Storage(e) => Some(e),
+            Self::Storage(e) => match e.as_ref() {
+                // redb::Error does not forward its backend cause through source().
+                redb::Error::Backend(source) => Some(source.as_ref()),
+                _ => Some(e),
+            },
             Self::CommitUncertain(e) => Some(e),
             Self::Anchor(e) => Some(e.as_ref()),
             Self::Protocol(e) | Self::InvalidCheckpoint(e) => Some(e),
@@ -218,6 +222,14 @@ impl From<crate::AnchorClientError> for DurableError {
 impl From<io::Error> for DurableError {
     fn from(e: io::Error) -> Self {
         Self::Io(e)
+    }
+}
+impl From<redb::BackendError> for DurableError {
+    fn from(error: redb::BackendError) -> Self {
+        match redb::Error::from(error) {
+            redb::Error::Io(error) => Self::Io(error),
+            error => Self::Storage(Box::new(error)),
+        }
     }
 }
 impl From<PrivateDatabaseError> for DurableError {

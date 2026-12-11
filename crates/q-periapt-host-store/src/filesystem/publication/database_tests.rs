@@ -1,6 +1,7 @@
 use super::*;
 use crate::filesystem::test_directory::{self, PrivateTestDirectory};
 use crate::filesystem::{open_private_database, provision_private_database};
+use redb::ReadableTable;
 use redb::{Database, Durability, ReadableDatabase, TableDefinition};
 use std::{
     fs,
@@ -25,7 +26,8 @@ fn seed(db: &Database, value: u64) -> Result<(), PrivateDatabaseError> {
 fn value(db: &Database) -> u64 {
     let tx = db.begin_read().expect("read");
     let table = tx.open_table(TABLE).expect("schema");
-    table.get("genesis").expect("lookup").expect("row").value()
+    let value = table.get("genesis").expect("lookup").expect("row").value();
+    value
 }
 fn directory() -> PrivateTestDirectory {
     test_directory::directory().expect("private directory")
