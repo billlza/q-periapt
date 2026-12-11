@@ -32,12 +32,14 @@ from native_exchange_fixture import b64, save
 from native_network_driver import NativeService, DropResponse
 from independent_inbound_cli import Receiver
 from witness_cli_exchange import WitnessHost
+from witness_cli_diagnostics import FailureDiagnostics, primary_failure, note
 from host_replacement_process import Commands, AccountHost, AccountProbe, RecordingRelay, policy, fingerprints
 from host_replacement_device import Native, Independent, authority, invite, approve, issued
 
 root = args.output
 require(root.is_absolute() and not root.exists(), 'fresh absolute private test output required')
 root.mkdir(mode=0o700)
+diagnostics = FailureDiagnostics.pin(root, 'replacement')
 run = Commands(root)
 paths = {name: getattr(args, name).resolve(strict=True) for name in
          ('account_host', 'account_client', 'sdk_authority', 'publisher', 'witness', 'native_device', 'native_session', 'native_outgoing')}
@@ -238,6 +240,8 @@ except BaseException as error:
     result['failure'] = str(error)
     raise
 finally:
+    primary = primary_failure()
+    observed = diagnostics.before_cleanup(primary, [*services, receiver, *([] if witness is None else witness.services)])
     errors = []
     for close in ([recording.close] if recording else []) + ([probe.close] if probe else []) + ([host.close] if host else []) + ([witness.close] if witness else []) + \
                  ([receiver.stop] if receiver is not None and receiver.result is None else []) + \
@@ -246,6 +250,14 @@ finally:
         except BaseException as error: errors.append(str(error))
     result.update(commands=run.rows, refusals=refusals, account_requests=[] if probe is None else probe.rows, cleanup_errors=errors)
     if errors: result['completed'] = False
-    save(root / 'RESULT.json', result)
-    if errors: raise RuntimeError('replacement fixture cleanup failed: ' + '; '.join(errors))
+    try:
+        save(root / 'RESULT.json', result)
+    except BaseException as error:
+        if primary is None: raise
+        note(primary, dict(event='result-retention-failed', error_type=type(error).__name__))
+    finally:
+        diagnostics.after_cleanup(primary, observed)
+    if errors:
+        if primary is None: raise RuntimeError('replacement fixture cleanup failed: ' + '; '.join(errors))
+        note(primary, dict(event='fixture-cleanup-failed', failed_closers=len(errors)))
 print(json.dumps(result))
