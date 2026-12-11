@@ -11,7 +11,7 @@ use std::{
     net::TcpListener,
     path::{Path, PathBuf},
     process::{Command, Stdio},
-    time::Duration,
+    time::{Duration, Instant},
 };
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
 const PAYLOAD: &[u8] = b"persisted before process exit";
@@ -969,6 +969,76 @@ fn recovery_call(
     }
     Ok(stdout)
 }
+
+fn report_recovery_rekey_failure(
+    server: &mut fixture::OwnedChild,
+    path: &Path,
+    attempt: u8,
+    target: u64,
+    started: Instant,
+    error: &p::control_transport::Error,
+) {
+    use std::io::Write;
+
+    let mut stderr = std::io::stderr().lock();
+    let pid = server.0.id();
+    let before = server.0.try_wait();
+    let _ = writeln!(
+        stderr,
+        "QPC_RECOVERY_REKEY_FAILURE_V1 stage=control_run target={target} attempt={attempt} \
+         parent_pid={} peer_pid={pid} elapsed_ms={} error={error:?} peer_before={before:?}",
+        std::process::id(),
+        started.elapsed().as_millis(),
+    );
+    // Match OwnedChild's failure cleanup, then read a stable log before the
+    // fixture directory disappears. A cleanup exit is not a spontaneous crash.
+    if !matches!(before, Ok(Some(_))) {
+        let killed = server.0.kill();
+        let _ = writeln!(
+            stderr,
+            "QPC_RECOVERY_PEER_CLEANUP_V1 peer_pid={pid} attempt={attempt} kill={killed:?}"
+        );
+        let reaped = server.0.wait();
+        let _ = writeln!(
+            stderr,
+            "QPC_RECOVERY_PEER_CLEANUP_V1 peer_pid={pid} attempt={attempt} reap={reaped:?}"
+        );
+    }
+    let log = (|| -> Result<Vec<u8>> {
+        let directory = q_periapt_host_store::filesystem::OwnedPrivateDirectory::open(path)?;
+        let file = directory.open_config_file(&format!("peer-{attempt}.log"), usize::MAX)?;
+        let mut bytes = Vec::new();
+        file.take(65_537).read_to_end(&mut bytes)?;
+        Ok(bytes)
+    })();
+    match log {
+        Ok(mut bytes) => {
+            let truncated = bytes.len() > 65_536;
+            bytes.truncate(65_536);
+            let _ = writeln!(
+                stderr,
+                "QPC_RECOVERY_PEER_LOG_V1 peer_pid={pid} attempt={attempt} \
+                 captured_bytes={} truncated={truncated}",
+                bytes.len(),
+            );
+            for (line, text) in String::from_utf8_lossy(&bytes).lines().enumerate() {
+                let _ = writeln!(
+                    stderr,
+                    "QPC_RECOVERY_PEER_LOG_V1 peer_pid={pid} attempt={attempt} \
+                     line={line} text={text:?}"
+                );
+            }
+        }
+        Err(error) => {
+            let _ = writeln!(
+                stderr,
+                "QPC_RECOVERY_PEER_LOG_V1 peer_pid={pid} attempt={attempt} unavailable={error:?}"
+            );
+        }
+    }
+    // Diagnostic failures never replace the original control.run error.
+}
+
 #[test]
 fn c_recovery_preserves_complete_loss_accounting_after_revocation_and_process_exit() -> Result<()> {
     let setup = fixture::setup(fixture::enrollment::SetupKind::Installed)?;
@@ -1014,7 +1084,9 @@ fn c_recovery_preserves_complete_loss_accounting_after_revocation_and_process_ex
     assert_eq!(received.as_bytes(), PAYLOAD);
     drop(received);
     right.close();
-    let (mut server, address) = fixture::spawn(&setup.responder, 61, "rekey")?;
+    let rekey_attempt = 61;
+    let rekey_target = 1;
+    let (mut server, address) = fixture::spawn(&setup.responder, rekey_attempt, "rekey")?;
     let control = p::control_transport::ControlEndpoint::client(
         &left.context,
         session,
@@ -1024,6 +1096,7 @@ fn c_recovery_preserves_complete_loss_accounting_after_revocation_and_process_ex
     let name = left.peer_name.clone();
     let (service, signer) = left.service.parts()?;
     let (journal, _) = service.stores()?;
+    let rekey_started = Instant::now();
     assert_eq!(
         control
             .run(
@@ -1033,14 +1106,24 @@ fn c_recovery_preserves_complete_loss_accounting_after_revocation_and_process_ex
                     signer
                 },
                 p::control_transport::Run {
-                    target: 1,
+                    target: rekey_target,
                     address,
                     server_name: &name,
                     limits: fixture::limits(),
                     cancel: &p::connection_transport::Cancellation::default()
                 },
                 fixture::now
-            )?
+            )
+            .inspect_err(|error| {
+                report_recovery_rekey_failure(
+                    &mut server,
+                    &setup.responder,
+                    rekey_attempt,
+                    rekey_target,
+                    rekey_started,
+                    error,
+                );
+            })?
             .epoch,
         1
     );
