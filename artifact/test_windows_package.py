@@ -17,6 +17,7 @@ import unittest
 from unittest import mock
 
 import third_party_licenses
+import package_bom
 import windows_package
 from windows_package import WindowsPackageError
 
@@ -1903,21 +1904,19 @@ class WindowsPackageManifestTests(unittest.TestCase):
         )
         sbom_components = []
         for entry in lock["package"]:
-            purl = f"pkg:cargo/{entry['name']}@{entry['version']}"
-            sbom_components.append(
-                {
-                    "type": "library",
-                    "bom-ref": purl,
-                    "name": entry["name"],
-                    "version": entry["version"],
-                    "purl": purl,
-                }
-            )
+            name, version, source = entry["name"], entry["version"], entry.get("source")
+            ref, purl = package_bom._cargo_identifiers(name, version, source)
+            component = {"type": "library", "name": name, "version": version, "bom-ref": ref}
+            if purl is not None:
+                component["purl"] = purl
+            if source is not None:
+                component["properties"] = [{"name": "cargo:source", "value": source}]
+            sbom_components.append(component)
         common = {
             "bomFormat": "CycloneDX",
             "specVersion": "1.6",
             "version": 1,
-            "metadata": {"component": {"name": "q-periapt-hybrid-suite"}},
+            "metadata": {"component": {"type": "application", "name": "q-periapt-hybrid-suite"}},
         }
         (package / "share/q-periapt/bom/cbom.cdx.json").write_bytes(
             windows_package._canonical_json(

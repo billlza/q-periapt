@@ -2132,7 +2132,7 @@ try {
     Invoke-Checked -FilePath "cargo.exe" -Arguments $cbomArguments
     Invoke-Checked -FilePath "cargo.exe" -Arguments @(
         "+1.98.1", "run", "--locked", "--quiet", "-p", "q-periapt-cli", "--bin", "qperiapt", "--",
-        "sbom", "--lock", "Cargo.lock", "--out", (Join-Path $PackageRoot "share/q-periapt/bom/sbom.cdx.json")
+        "sbom", "--subject", "q-periapt-hybrid-suite", "--lock", "Cargo.lock", "--out", (Join-Path $PackageRoot "share/q-periapt/bom/sbom.cdx.json")
     )
     Invoke-PythonChecked -Arguments @(
         "artifact/third_party_licenses.py", "create",

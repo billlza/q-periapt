@@ -1992,8 +1992,8 @@ jobs:
           cargo run --locked -p q-periapt-cli --bin qperiapt -- cbom > "$cbom_stdout"
           cargo run --locked -p q-periapt-cli --bin qperiapt -- cbom --out cbom.cdx.json
           cmp "$cbom_stdout" cbom.cdx.json
-          cargo run --locked -p q-periapt-cli --bin qperiapt -- sbom --lock Cargo.lock > "$sbom_stdout"
-          cargo run --locked -p q-periapt-cli --bin qperiapt -- sbom --lock Cargo.lock --out sbom.cdx.json
+          cargo run --locked -p q-periapt-cli --bin qperiapt -- sbom --subject q-periapt-hybrid-suite --lock Cargo.lock > "$sbom_stdout"
+          cargo run --locked -p q-periapt-cli --bin qperiapt -- sbom --subject q-periapt-hybrid-suite --lock Cargo.lock --out sbom.cdx.json
           cmp "$sbom_stdout" sbom.cdx.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
