@@ -7,11 +7,11 @@ use q_periapt_continuity_identity_candidate as p;
 use std::{
     ffi::OsString,
     fs,
-    io::{self, Read},
+    io::{self, Read, Write},
     net::TcpListener,
     path::{Path, PathBuf},
     process::{Command, Stdio},
-    time::Duration,
+    time::{Duration, Instant},
 };
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
 const PAYLOAD: &[u8] = b"persisted before process exit";
@@ -1304,6 +1304,7 @@ fn c_recovery_preserves_complete_loss_accounting_after_revocation_and_process_ex
 /// instant, then let foreign owners operate with their real current wall clock.
 /// No product clock override, sleep race or expired fresh constructor is used.
 fn setup_established_expired_advertisement() -> Result<fixture::Setup> {
+    let setup_started = Instant::now();
     let at = fixture::now()?
         .checked_sub(120)
         .ok_or("historical fixture time")?;
@@ -1318,7 +1319,9 @@ fn setup_established_expired_advertisement() -> Result<fixture::Setup> {
         responder.credentials(),
         fixture::tls_limits(),
     )?;
-    let server = std::thread::spawn(move || -> Result<[u8; 32]> {
+    let server = std::thread::spawn(move || {
+        let started = Instant::now();
+        let mut accepted_ms = None;
         struct NoApplication;
         impl p::connection_transport::Consumer for NoApplication {
             fn commit(&mut self, _: [u8; 32], _: &p::CommittedPlaintext) -> std::io::Result<()> {
@@ -1328,17 +1331,22 @@ fn setup_established_expired_advertisement() -> Result<fixture::Setup> {
             }
         }
         let mut app = NoApplication;
-        match server_endpoint.serve(
-            fixture::accept(&listener)?,
-            responder.actor()?,
-            &mut app,
-            fixture::limits(),
-            &p::connection_transport::Cancellation::default(),
-            || Ok(at),
-        )? {
-            p::connection_transport::Served::Established(session) => Ok(session),
-            _ => Err("fixture bootstrap returned application result".into()),
-        }
+        let result = (|| -> Result<[u8; 32]> {
+            let stream = fixture::accept(&listener)?;
+            accepted_ms = Some(started.elapsed().as_millis());
+            match server_endpoint.serve(
+                stream,
+                responder.actor()?,
+                &mut app,
+                fixture::limits(),
+                &p::connection_transport::Cancellation::default(),
+                || Ok(at),
+            )? {
+                p::connection_transport::Served::Established(session) => Ok(session),
+                _ => Err("fixture bootstrap returned application result".into()),
+            }
+        })();
+        (result, started.elapsed(), accepted_ms)
     });
     let endpoint = p::connection_transport::ConnectionEndpoint::client(
         &initiator.context,
@@ -1346,6 +1354,7 @@ fn setup_established_expired_advertisement() -> Result<fixture::Setup> {
         fixture::tls_limits(),
     )?;
     let name = initiator.peer_name.clone();
+    let client_started = Instant::now();
     let result = endpoint.establish(
         initiator.actor()?,
         p::InitiationId::generate()?,
@@ -1357,9 +1366,29 @@ fn setup_established_expired_advertisement() -> Result<fixture::Setup> {
         },
         || Ok(at),
     );
-    let peer_result = server
+    let client_elapsed = client_started.elapsed();
+    let (peer_result, server_elapsed, accepted_ms) = server
         .join()
         .map_err(|_| "historical fixture server panicked")?;
+    if result.is_err() || peer_result.is_err() {
+        // Preserve both endpoint failures before returning the original error.
+        // The aggregate Windows run otherwise loses the bootstrap side when
+        // the temporary fixture is removed; a later C process has not run yet.
+        let tls = fixture::tls_limits();
+        let _ = writeln!(
+            io::stderr().lock(),
+            "HISTORICAL_BOOTSTRAP_FAILURE phase=expired-advertisement-setup setup_elapsed_ms={} client_elapsed_ms={} server_elapsed_ms={} server_accepted_ms={accepted_ms:?} run_timeout_ms={} handshake_ms={} request_ms={} idle_ms={} client_error={:?} server_error={:?}",
+            setup_started.elapsed().as_millis(),
+            client_elapsed.as_millis(),
+            server_elapsed.as_millis(),
+            fixture::limits().timeout.as_millis(),
+            tls.handshake_ms,
+            tls.request_ms,
+            tls.idle_ms,
+            result.as_ref().err(),
+            peer_result.as_ref().err(),
+        );
+    }
     let result = result?;
     assert_eq!(result.session, peer_result?);
     initiator.close();
