@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 import sys
 import time
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 from .cli_files import read_file,public
 
 
@@ -104,10 +104,12 @@ def rekey(args,client_id,session,transport,run,witness):
 
 
 def main(argv=None):
-    args=arguments(argv);owner=None
+    args=arguments(argv);owner=None;invocation=ExitStack()
     try:
         from .provider import load_provider
         load_provider(args.provider_root)
+        from .wire import verification_scope
+        invocation.enter_context(verification_scope())
         from .enrollment_client import EnrollmentClient
         from .connection_run import Run
         from .network import TcpTransport
@@ -176,7 +178,9 @@ def main(argv=None):
             except Exception:pass
         return 1
     finally:
-        if owner is not None:owner.close()
+        try:
+            if owner is not None:owner.close()
+        finally:invocation.close()
 
 
 if __name__=='__main__':raise SystemExit(main())

@@ -1,4 +1,4 @@
-"""Failure-only observations of this fixture's four owned service processes.
+"""Failure-only observations of fixed, owned fixture service processes.
 
 The enclosing qualification already retains stderr. Keep a bounded projection
 there, never export private state or turn an unsuccessful command into a result.
@@ -12,6 +12,15 @@ import sys
 LOG_BYTES=8192
 LOGS={label:(label+'.stdout',label+'.stderr') for label in (
     'witness-first','witness-reopened','witness-native-service','witness-independent-service')}
+PROFILES={
+    'witness':LOGS,
+    'roster':{label:(label+'.stdout',label+'.stderr') for label in (
+        'witness-first','witness-reopened','survivor-first','survivor-after-add',
+        'survivor-after-replacement','peer-receiver')},
+    'replacement':{label:(label+'.stdout',label+'.stderr') for label in (
+        'witness-first','witness-reopened','old-native-service','new-native-service',
+        'new-native-service-reopened','new-independent-service')},
+}
 
 
 def primary_failure():
@@ -25,14 +34,16 @@ def note(primary,value):
 
 
 class FailureDiagnostics:
-    def __init__(self,directory_fd):
+    def __init__(self,directory_fd,profile='witness'):
         self.directory_fd=directory_fd
+        self.logs=PROFILES[profile]
 
     @classmethod
-    def pin(cls,root):
+    def pin(cls,root,profile='witness'):
         from qperiapt_continuity_reference.private_files import open_directory
-        try:return cls(open_directory(root))
-        except Exception:return cls(None)
+        if profile not in PROFILES:raise ValueError('unknown fixture diagnostic profile')
+        try:return cls(open_directory(root),profile)
+        except Exception:return cls(None,profile)
 
     def close(self):
         descriptor,self.directory_fd=self.directory_fd,None
@@ -44,7 +55,7 @@ class FailureDiagnostics:
         descriptor=None
         try:
             if self.directory_fd is None:raise ValueError('original fixture directory unavailable')
-            if leaf not in tuple(name for names in LOGS.values() for name in names):
+            if leaf not in tuple(name for names in self.logs.values() for name in names):
                 raise ValueError('not a service diagnostic leaf')
             descriptor=os.open(leaf,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK|os.O_CLOEXEC,
                                dir_fd=self.directory_fd)
@@ -68,6 +79,34 @@ class FailureDiagnostics:
                 try:os.close(descriptor)
                 except OSError:pass
 
+    def before_cleanup(self,primary,services):
+        """Observe only; the caller retains its original cleanup order and policy."""
+        observed=[]
+        if primary is None:return observed
+        try:
+            for service in services:
+                if service is not None and service.label in self.logs:
+                    observed.append((service.label,service.process,service.process.poll()))
+        except Exception as error:
+            note(primary,dict(event='diagnostics-unavailable',error_type=type(error).__name__))
+        return observed
+
+    def after_cleanup(self,primary,observed):
+        try:
+            if primary is not None:
+                processes=[]
+                for label,process,before in observed:
+                    stdout,stderr=self.logs[label]
+                    processes.append(dict(label=label,pid=process.pid,
+                        exit_before_cleanup=before,exit_after_cleanup=process.poll(),
+                        stdout=self.read(stdout),stderr=self.read(stderr)))
+                note(primary,dict(event='owned-services',primary_error_type=type(primary).__name__,
+                                  processes=processes))
+        except Exception as error:
+            if primary is not None:
+                note(primary,dict(event='diagnostics-unavailable',error_type=type(error).__name__))
+        finally:self.close()
+
     def finish(self,primary,services):
         """Retain pre-cleanup status, use existing stop policy, preserve primary."""
         observations=[]
@@ -81,8 +120,8 @@ class FailureDiagnostics:
                     if primary is None:raise
                     note(primary,dict(event='cleanup-failed',label=service.label,
                                       error_type=type(cleanup).__name__))
-                if primary is not None and service.label in LOGS:
-                    stdout,stderr=LOGS[service.label]
+                if primary is not None and service.label in self.logs:
+                    stdout,stderr=self.logs[service.label]
                     observations.append(dict(label=service.label,pid=service.process.pid,
                         exit_before_cleanup=before,exit_after_cleanup=service.process.poll(),
                         stdout=self.read(stdout),stderr=self.read(stderr)))
