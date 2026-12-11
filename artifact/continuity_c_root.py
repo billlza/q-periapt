@@ -7,6 +7,7 @@ from continuity_c_witness import RECORD_BYTES, commit, export_selected, transcri
 import continuity_c_root_traffic as traffic
 import continuity_c_root_alternatives as alternatives
 from continuity_c_root_reverse import MARKER as REVERSE_MARKER
+from continuity_root_failure import preserve
 
 TEST = "installed_c_root_controller_recovers_original_state_and_erasure_after_process_loss"
 STAGES = ("begin", "preparing", "freeze", "freeze-retry", "retain", "retain-retry",
@@ -156,10 +157,13 @@ def qualify(outside: Path, output: Path, consumer: Path, installed: Path, build:
                         QPERIAPT_C_CLIENT=str(peer_executable), QPC_ROOT_VARIANT=variant, QPC_ROOT_CLIENT_LANGUAGE="C")
         # Each route owns fresh state; no recovery input comes from another run.
         selected.pop("QPERIAPT_PUBLIC_SERVICE_EVIDENCE", None)
-        stdout = run([str(helper), "--exact", TEST, "--nocapture"], "root-" + profile + suffix, runtime=selected)
-        result = verify_execution(stdout, evidence, darwin=darwin, variant=variant)
-        result["exported_public_files"] = export_selected(result, evidence, output / "c-root-public" / (profile + suffix),
-            scope(variant), replay=lambda path: verify_execution(stdout, path, darwin=darwin, variant=variant))
+        destination = output / "c-root-public" / (profile + suffix)
+        stages = STAGES if variant == "original" else alternatives.layout(variant)[0]
+        with preserve(evidence, destination / "failure-diagnostics", stages=stages, scope=scope(variant)):
+            stdout = run([str(helper), "--exact", TEST, "--nocapture"], "root-" + profile + suffix, runtime=selected)
+            result = verify_execution(stdout, evidence, darwin=darwin, variant=variant)
+            result["exported_public_files"] = export_selected(result, evidence, destination,
+                scope(variant), replay=lambda path: verify_execution(stdout, path, darwin=darwin, variant=variant))
         return result
     result = execute("original")
     result["alternatives"] = {variant: execute(variant) for variant in alternatives.VARIANTS}
