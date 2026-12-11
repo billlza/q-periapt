@@ -1706,10 +1706,13 @@ dependencies = [
  "q-periapt-sdk",
  "q-periapt-sig",
  "rcgen",
+ "ring",
  "rustix",
  "rustls",
+ "rustls-webpki",
  "sha2 0.11.3",
  "socket2",
+ "zeroize",
 ]
 
 [[package]]
