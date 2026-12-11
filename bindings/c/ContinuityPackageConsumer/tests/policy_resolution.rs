@@ -146,8 +146,8 @@ fn journal_rows(path: &Path) -> Result<Vec<(String, Vec<u8>)>> {
     let table = tx.open_table(redb::TableDefinition::<&str, &[u8]>::new(
         "continuity_device_candidate_v21",
     ))?;
-    table
-        .iter()?
+    let entries = table.iter()?;
+    entries
         .map(|entry| {
             let (k, v) = entry?;
             Ok((k.value().to_owned(), v.value().to_vec()))

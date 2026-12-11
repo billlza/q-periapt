@@ -2,7 +2,7 @@
 //! Real foreign processes recover original signed native history using public APIs.
 use q_periapt_continuity_identity_candidate as p;
 use q_periapt_sig::Signer;
-use redb::ReadableDatabase;
+use redb::{ReadableDatabase, ReadableTable};
 use std::{
     fs,
     io::Write,
