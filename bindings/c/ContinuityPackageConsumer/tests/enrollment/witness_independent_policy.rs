@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 //! Actual C owner, independently approved P and signed TCP/mutual-TLS witness.
 use super::*;
-use redb::{ReadableDatabase, TableDefinition};
+use redb::{ReadableDatabase, ReadableTable, TableDefinition};
 use std::sync::atomic::Ordering;
 
 fn snapshot(c: &Registered) -> Result<(Vec<u8>, Option<Vec<u8>>)> {

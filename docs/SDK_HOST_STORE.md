@@ -336,7 +336,7 @@ listing. Final directory descriptors remain readable and fully validated.
 Other host platform permission models are not implemented; they fail closed. File hard links are refused by
 the policy store.
 
-The pinned redb 4.3.0 backend is wrapped by `LockedFileBackend`, which takes a nonblocking exclusive whole-file lock for the
+The pinned redb 5.0.1 backend is wrapped by `LockedFileBackend`, which takes a nonblocking exclusive whole-file lock for the
 entire store lifetime. A second owner, including another process, receives
 `Busy`. File size and unclean-header checks run **after** that lock is acquired.
 The retained guard rejects unclean files not written with the reviewed two-phase
@@ -466,4 +466,4 @@ Every contending member completes its own file push before enrolling. A later su
 
 The native Continuity journal and Witness own a single exclusive redb database. The application prepares one immediate two-phase transaction before entering the synchronous commit. The owner stays unavailable across all internal ordering barriers and the final full sync. A previously opened read transaction sees its old snapshot. If a commit or the final device completion fails, the caller loses the database owner and must reopen using the original identity. Freshly converting a one-phase primary, growing or shrinking the file, injected custom backends, and raw redb consumers use full completions at the corresponding boundaries. Each journal intent completes before a signed Witness transition and the installation of its target is another complete transaction.
 
-The SDK keeps its public redb 4.3 types. The final media completion is part of the installed owner API, independent of a Cargo workspace patch. [Darwin storage contract](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/man/man2/fcntl.2)
+The SDK exposes the pinned redb 5.0.1 types. The final media completion is part of the installed owner API, independent of a Cargo workspace patch. [Darwin storage contract](https://github.com/apple-oss-distributions/xnu/blob/main/bsd/man/man2/fcntl.2)

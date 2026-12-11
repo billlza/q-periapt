@@ -5,12 +5,13 @@ fn row(c: &WitnessCase, name: &str) -> Vec<u8> {
     let db = open_private_database(&c.path()).expect("original database");
     let tx = db.begin_read().expect("read");
     let table = image_table(&tx).expect("table");
-    table
+    let wire = table
         .get(name)
         .expect("row")
         .expect("present original row")
         .value()
-        .to_vec()
+        .to_vec();
+    wire
 }
 fn change(c: &WitnessCase, name: &str, wire: Option<&[u8]>) {
     let db = open_private_database(&c.path()).expect("owned test database");

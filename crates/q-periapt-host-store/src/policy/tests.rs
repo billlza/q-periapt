@@ -474,16 +474,16 @@ impl fmt::Debug for SyncFailure {
     }
 }
 impl StorageBackend for SyncFailure {
-    fn len(&self) -> io::Result<u64> {
+    fn len(&self) -> std::result::Result<u64, redb::BackendError> {
         self.inner.len()
     }
-    fn read(&self, offset: u64, out: &mut [u8]) -> io::Result<()> {
+    fn read(&self, offset: u64, out: &mut [u8]) -> std::result::Result<(), redb::BackendError> {
         self.inner.read(offset, out)
     }
-    fn write(&self, offset: u64, data: &[u8]) -> io::Result<()> {
+    fn write(&self, offset: u64, data: &[u8]) -> std::result::Result<(), redb::BackendError> {
         self.inner.write(offset, data)
     }
-    fn set_len(&self, len: u64) -> io::Result<()> {
+    fn set_len(&self, len: u64) -> std::result::Result<(), redb::BackendError> {
         self.inner.set_len(len)
     }
     fn try_lock_range(
@@ -493,17 +493,17 @@ impl StorageBackend for SyncFailure {
     ) -> std::result::Result<bool, redb::BackendError> {
         self.inner.try_lock_range(start, end)
     }
-    fn close(&self) -> io::Result<()> {
+    fn close(&self) -> std::result::Result<(), redb::BackendError> {
         self.inner.close()
     }
-    fn sync_data(&self) -> io::Result<()> {
+    fn sync_data(&self) -> std::result::Result<(), redb::BackendError> {
         if self.armed.swap(false, Ordering::SeqCst) {
             if let Some(runtime) = &self.close_on_sync {
                 self.inner.sync_data()?;
                 runtime.close();
                 Ok(())
             } else {
-                Err(io::Error::other("injected disk sync failure"))
+                Err(io::Error::other("injected disk sync failure").into())
             }
         } else {
             self.inner.sync_data()
@@ -979,7 +979,9 @@ fn recovery_requires_independent_roles_exact_predecessor_and_first_use_enrollmen
 
 #[test]
 fn authority_recovery_commit_failures_reconcile_original_authorization() -> Result<()> {
-    for close_after_sync in [false, true] {
+    // The smaller redb 5 initial file grows while writing recovery fields.
+    // Exercise that pre-commit sync separately from the commit itself.
+    for (during_commit, close_after_sync) in [(false, false), (true, false), (true, true)] {
         let folder = directory()?;
         let path = folder.path().canonicalize()?.join("recoverable.redb");
         let initial = signed(u32::MAX, true);
@@ -1031,7 +1033,12 @@ fn authority_recovery_commit_failures_reconcile_original_authorization() -> Resu
                 recovery,
             }),
         };
-        armed.store(true, Ordering::SeqCst);
+        let _commit_fault = if during_commit {
+            Some(RecoveryCommitFaultGuard::new(Arc::clone(&armed)))
+        } else {
+            armed.store(true, Ordering::SeqCst);
+            None
+        };
         let error = store.recover_authority(&auth, &next.policy, &next.signature);
         if close_after_sync {
             assert!(matches!(
@@ -1040,9 +1047,22 @@ fn authority_recovery_commit_failures_reconcile_original_authorization() -> Resu
                     q_periapt_sdk::Error::Closed
                 ))
             ));
+        } else if during_commit {
+            assert!(
+                matches!(error, Err(StoreError::CommitUncertain(_))),
+                "recovery sync failure returned {error:?}"
+            );
         } else {
-            assert!(matches!(error, Err(StoreError::CommitUncertain(_))));
+            assert!(
+                matches!(&error, Err(StoreError::Storage(inner))
+                    if matches!(inner.as_ref(), redb::Error::Io(_))),
+                "recovery growth failure returned {error:?}"
+            );
         }
+        assert!(
+            !armed.load(Ordering::SeqCst),
+            "sync injection was not reached"
+        );
         assert!(matches!(
             runtime.is_enabled(),
             Err(q_periapt_sdk::Error::Closed)
@@ -1058,16 +1078,45 @@ fn authority_recovery_commit_failures_reconcile_original_authorization() -> Resu
         )?;
         if close_after_sync {
             assert_eq!(outcome, PolicyRecoveryOutcome::AlreadyApplied);
-        } else {
+        } else if during_commit {
             assert!(matches!(
                 outcome,
                 PolicyRecoveryOutcome::Applied | PolicyRecoveryOutcome::AlreadyApplied
             ));
+        } else {
+            assert_eq!(outcome, PolicyRecoveryOutcome::Applied);
         }
         assert_eq!(recovered.runtime()?.trusted_state().version(), 1);
         assert!(!recovered.runtime()?.is_enabled()?);
     }
     Ok(())
+}
+
+thread_local! {
+    static ARM_RECOVERY_COMMIT: std::cell::RefCell<Option<Arc<AtomicBool>>> = const {
+        std::cell::RefCell::new(None)
+    };
+}
+
+struct RecoveryCommitFaultGuard;
+impl RecoveryCommitFaultGuard {
+    fn new(armed: Arc<AtomicBool>) -> Self {
+        ARM_RECOVERY_COMMIT.with(|slot| assert!(slot.replace(Some(armed)).is_none()));
+        Self
+    }
+}
+impl Drop for RecoveryCommitFaultGuard {
+    fn drop(&mut self) {
+        ARM_RECOVERY_COMMIT.with(|slot| slot.take());
+    }
+}
+
+pub(super) fn before_recovery_commit() {
+    ARM_RECOVERY_COMMIT.with(|slot| {
+        if let Some(armed) = slot.take() {
+            armed.store(true, Ordering::SeqCst);
+        }
+    });
 }
 
 #[test]

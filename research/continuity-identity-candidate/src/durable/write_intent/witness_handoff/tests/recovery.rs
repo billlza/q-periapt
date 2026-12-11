@@ -26,6 +26,9 @@ fn fault_owner(c: &Case, after: bool) -> (Owners, Arc<AtomicUsize>, Arc<AtomicUs
 fn witness_journal_adoption_sync_faults_reconcile_each_phase_without_changing_pending_bytes() {
     for adopting in [false, true] {
         let c = Case::new(Some(2));
+        // Match the fault cases' observation before preparing the owner. This
+        // opens and closes redb, whose housekeeping changes later allocations.
+        let before = c.original_rows();
         if adopting {
             WitnessJournalAdoption::prepare_original(&c.path(), c.key(), c.plan.clone(), || {
                 Ok(180)
@@ -48,9 +51,13 @@ fn witness_journal_adoption_sync_faults_reconcile_each_phase_without_changing_pe
         };
         let barriers = count.load(Ordering::SeqCst);
         assert!((2..=8).contains(&barriers));
+        assert_eq!(
+            rows(&calibration.active.as_ref().expect("owner").db),
+            before
+        );
         calibration.close();
         eprintln!(
-            "WITNESS_JOURNAL_CALIBRATION phase={} commit_syncs={barriers} owner_close_syncs={}",
+            "WITNESS_JOURNAL_CALIBRATION phase={} operation_syncs={barriers} owner_close_syncs={}",
             if adopting { "adopt" } else { "prepare" },
             count.load(Ordering::SeqCst) - barriers
         );
@@ -75,6 +82,11 @@ fn witness_journal_adoption_sync_faults_reconcile_each_phase_without_changing_pe
                         active: Some(owner),
                     };
                     let result = recovery.adopt_authorization(&c.receipt).map(|_| ());
+                    assert_eq!(
+                        remaining.load(Ordering::SeqCst),
+                        0,
+                        "adopt sync cut {cut}/{barriers} must fire (after={after})"
+                    );
                     assert!(matches!(recovery.status(), Err(DurableError::Closed)));
                     result
                 } else {

@@ -320,21 +320,48 @@ fn signature_and_confirmation_failures_preserve_pending_initiation() {
 fn each_initial_sync_failure_is_reconciled_without_new_initial_randomness() {
     let f = fixture(PrekeyQuality::OneTimeBoth);
     let mut states = BTreeSet::new();
+    let measured_dir = directory();
+    let measured_path = measured_dir.path().canonicalize().expect("path");
+    drop(new_store(&measured_path, f.initiator_device()));
+    let (mut measured, _, count, _) = fault_store(&measured_path, f.initiator_device(), false);
+    measured
+        .initiate(
+            Arc::clone(&f.initiator),
+            InitiationId::generate().expect("request"),
+            &f.signer_i,
+            150,
+        )
+        .expect("count every initial reservation and publication barrier");
+    let syncs = count.load(Ordering::SeqCst);
+    assert_eq!(
+        syncs, 22,
+        "twenty-one syncs inside commit plus one insert-allocation sync"
+    );
+    measured.close();
+    let mut commit_faults = 0;
+    let mut allocation_faults = 0;
+    let mut allocation_cuts = BTreeSet::new();
     for after_sync in [false, true] {
-        for cut in 1..=20 {
+        for cut in 1..=syncs {
             let dir = directory();
             let path = dir.path().canonicalize().expect("path");
             drop(new_store(&path, f.initiator_device()));
             let (mut journal, fault, _, _) = fault_store(&path, f.initiator_device(), after_sync);
             let request = InitiationId::generate().expect("request");
             fault.store(cut, Ordering::SeqCst);
-            assert!(
-                matches!(
-                    journal.initiate(Arc::clone(&f.initiator), request, &f.signer_i, 150),
-                    Err(DurableError::CommitUncertain(_))
-                ),
-                "cut={cut} after={after_sync}"
+            let site = crate::durable::tests::assert_sync_failure(
+                journal.initiate(Arc::clone(&f.initiator), request, &f.signer_i, 150),
+                after_sync,
             );
+            assert_eq!(fault.load(Ordering::SeqCst), 0, "unreached sync cut");
+            assert!(journal.active.is_none(), "uncertain writer stayed active");
+            match site {
+                crate::durable::tests::SyncFailureSite::Commit => commit_faults += 1,
+                crate::durable::tests::SyncFailureSite::BeforeCommit => {
+                    allocation_faults += 1;
+                    allocation_cuts.insert(cut);
+                }
+            }
             let mut recovered = reopen(&path, f.initiator_device());
             let phase = recovered
                 .initiation_status(&f.initiator, request)
@@ -386,7 +413,10 @@ fn each_initial_sync_failure_is_reconciled_without_new_initial_randomness() {
             && states.contains(&(DurableStatus::Prepared as u8))
             && states.contains(&(DurableStatus::AwaitingReply as u8))
     );
-    eprintln!("initiator initial faults: cases=20 recovered={states:?}");
+    assert_eq!(commit_faults, 42);
+    assert_eq!(allocation_faults, 2);
+    assert_eq!(allocation_cuts, BTreeSet::from([16]));
+    eprintln!("initiator initial faults: barriers={syncs} cases={} commit={commit_faults} allocation={allocation_faults} recovered={states:?}", syncs * 2);
 }
 
 #[test]
@@ -417,9 +447,9 @@ fn each_reply_sync_failure_recovers_the_exact_reply_final_and_session() {
         )
         .expect("count all reply barriers");
     let syncs = count.load(Ordering::SeqCst);
-    assert!(
-        (12..=64).contains(&syncs),
-        "bounded fixture sync count: {syncs}"
+    assert_eq!(
+        syncs, 12,
+        "three intent/state pairs need twelve commit syncs"
     );
     let mut failure_sites = std::collections::BTreeSet::new();
     for after_sync in [false, true] {
@@ -443,6 +473,7 @@ fn each_reply_sync_failure_recovers_the_exact_reply_final_and_session() {
                 journal.accept_reply(Arc::clone(&f.initiator), request, &reply, 150),
                 after_sync,
             ));
+            assert_eq!(fault.load(Ordering::SeqCst), 0, "unreached reply sync cut");
             assert!(journal.active.is_none());
             let mut recovered = reopen(&path, f.initiator_device());
             let phase = recovered
@@ -489,8 +520,11 @@ fn each_reply_sync_failure_recovers_the_exact_reply_final_and_session() {
             && states.contains(&(DurableStatus::FinalCommitted as u8))
     );
     eprintln!("initiator reply faults: cuts_per_mode={syncs} recovered={states:?}");
-    assert!(failure_sites.contains(&crate::durable::tests::SyncFailureSite::Commit));
-    assert!(failure_sites.contains(&crate::durable::tests::SyncFailureSite::BeforeCommit));
+    assert_eq!(
+        failure_sites,
+        BTreeSet::from([crate::durable::tests::SyncFailureSite::Commit]),
+        "this existing-file reply fixture does not grow the database"
+    );
     eprintln!(
         "reply sync faults: barriers={syncs} cases={} sites={failure_sites:?}",
         syncs * 2

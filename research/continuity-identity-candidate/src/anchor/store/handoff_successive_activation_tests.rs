@@ -49,12 +49,13 @@ fn archived_bytes(current: &AnchorStore) -> Vec<u8> {
             "continuity_anchor_handoff_source_archive_v1",
         ))
         .expect("source archive");
-    table
+    let source = table
         .get("source")
         .expect("read")
         .expect("original source")
         .value()
-        .to_vec()
+        .to_vec();
+    source
 }
 
 #[test]

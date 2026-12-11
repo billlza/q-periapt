@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - .github/workflows/independent-continuity.yml
+      - artifact/ci_apt.sh
+      - artifact/test_ci_apt.py
       - research/continuity-openssl-peer/**
       - research/continuity-reference-app/**
       - research/continuity-identity-candidate/src/**
@@ -178,7 +180,7 @@ jobs:
           git diff --exit-code
       - name: Prepare native OpenSSL for the directory CLI on Linux
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libssl-dev pkg-config
+        run: bash artifact/ci_apt.sh -p libssl-dev pkg-config
       - name: Produce public receipts through the real directory CLI
         id: directory_cli_producer
         env:

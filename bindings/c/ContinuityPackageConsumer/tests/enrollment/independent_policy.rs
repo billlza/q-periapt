@@ -44,7 +44,7 @@ fn invoke(c: &Registered, label: &str, mode: &str) -> Result<String> {
     }
 }
 fn enrollment_row(c: &Registered) -> Result<Vec<u8>> {
-    use redb::{ReadableDatabase, TableDefinition};
+    use redb::{ReadableDatabase, ReadableTable, TableDefinition};
     let db = open_private_database(&c.path.join("enrollment.redb"))?;
     let tx = db.begin_read()?;
     let table = tx.open_table(TableDefinition::<&str, &[u8]>::new(

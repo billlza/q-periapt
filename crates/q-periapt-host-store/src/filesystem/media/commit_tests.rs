@@ -2,7 +2,7 @@
 use super::*;
 use crate::filesystem::test_directory::directory;
 use crate::filesystem::{OwnedDatabase, OwnedWriteError, PrivateDatabaseError};
-use redb::{ReadableDatabase, TableDefinition};
+use redb::{ReadableDatabase, ReadableTable, TableDefinition};
 use std::cell::Cell;
 use std::path::Path;
 use std::process::Command;
@@ -71,10 +71,11 @@ fn write(owner: OwnedDatabase, mark: u8) -> Result<OwnedDatabase, CaseError> {
 fn values(owner: &OwnedDatabase) -> (Vec<u8>, Vec<u8>) {
     let tx = owner.begin_read().expect("read");
     let t = tx.open_table(TABLE).expect("table");
-    (
+    let values = (
         t.get(0).expect("row").expect("zero").value().to_vec(),
         t.get(1).expect("row").expect("one").value().to_vec(),
-    )
+    );
+    values
 }
 #[test]
 fn owned_commit_child() -> Result<(), String> {
