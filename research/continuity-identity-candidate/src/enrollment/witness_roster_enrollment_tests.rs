@@ -547,17 +547,22 @@ fn staged_but_unprepared_roster_can_be_abandoned_without_inventing_a_witness_res
     let operation = RosterRefreshId::generate().expect("original ID");
     let (mut owner, remaining, _) = faulty(&c.f.c, true);
     let client = policy_client(&c.f, &mut owner);
-    remaining.store(2, Ordering::SeqCst);
-    assert_sync_failure(
-        owner.prepare_witnessed_roster_refresh(
-            operation,
-            c.f.c.policy.historical(),
-            &c.policy,
-            &c.target,
-            150,
-            client,
+    // redb grows this configuration before the two commit syncs. Lose the
+    // acknowledgement of the final commit sync, after Staged is durable.
+    remaining.store(3, Ordering::SeqCst);
+    assert_eq!(
+        assert_sync_failure(
+            owner.prepare_witnessed_roster_refresh(
+                operation,
+                c.f.c.policy.historical(),
+                &c.policy,
+                &c.target,
+                150,
+                client,
+            ),
+            true,
         ),
-        true,
+        crate::durable::tests::SyncFailureSite::Commit
     );
     assert_eq!(remaining.load(Ordering::SeqCst), 0);
     assert!(owner.active.is_none());
