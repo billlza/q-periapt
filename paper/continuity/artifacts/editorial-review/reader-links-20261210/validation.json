@@ -1,0 +1,65 @@
+{
+  "schema": "qperiapt-paper-document-validation/1",
+  "status": "passed",
+  "baseline_commit": "cd0a174ead8c57f34a0208ccd7b7a3aeb58f8511",
+  "documents": {
+    "continuity.pdf": {
+      "pages": 121,
+      "sha256": "71678c7e7ef482ea2f95d721a7c756f296a30de70bed9ade5d7319abc771d8ba",
+      "bytes": 1216293
+    },
+    "main-reading.pdf": {
+      "pages": 37,
+      "sha256": "5705eb9167c7418fe35dcf5554b4f5cd05351468685672f842bef49414f9a213",
+      "bytes": 911148
+    },
+    "supporting-extensions.pdf": {
+      "pages": 23,
+      "sha256": "2a8789f74057b358d1f357695634a6514002473d3bffd6fc871f285b31bed5e5",
+      "bytes": 582328
+    },
+    "supporting-evidence.pdf": {
+      "pages": 34,
+      "sha256": "90f85290abe472525917bdc859ada233e8dcd20d6abfe4e07b6d325332dfd2c7",
+      "bytes": 625539
+    }
+  },
+  "original_manuscript_source_gate": {
+    "target": "make -C paper/continuity source",
+    "exit_code": 0,
+    "strict_tex_and_bibtex_logs": "passed",
+    "reviewed_main_pdf_math_symbols_identical": true,
+    "recorded_workload_checks": "passed",
+    "symbolic_certificate_checks": "passed",
+    "numerical_and_source_checks": "passed"
+  },
+  "formal_preservation": {
+    "record": "formal-preservation.json",
+    "statements": 63,
+    "proofs": 57,
+    "display_math": 198,
+    "tables": 32,
+    "labels": 261
+  },
+  "reading_copy": "main-reading-check.json",
+  "reader_links": "reader-link-check.json",
+  "standalone_export": "source-export-check.json",
+  "visual_review": {
+    "renderer": "Poppler pdftoppm",
+    "main_pages": [
+      32
+    ],
+    "evidence_pages": [
+      28,
+      29,
+      31,
+      32,
+      33,
+      34
+    ],
+    "no_clipping_or_overlap": true
+  },
+  "scope": "Document links and results-focused wording, source preservation, original manuscript checks, standalone source rebuild and rendered-page review.",
+  "baseline_tree": "cf98487a4128d5b989474ee346ba645bcaf537c3",
+  "rendered_language_review": "rendered-language-audit.json"
+}

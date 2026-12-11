@@ -1,66 +1,24 @@
 \section{Source and evidence map}
 \label{app:artifacts}
 
-The mathematical statements and proofs are in the main manuscript and
-\emph{Supporting extensions}. The packages
-below identify the inspected implementation, executed checks and original
-outputs supporting their interfaces. Paths are relative to
-\path{paper/continuity} in the source distribution accompanying this
-manuscript. The historical packages are preserved in the
-\href{https://github.com/billlza/q-periapt/tree/947297e59be9d7fc8febb5d81a4e2b945e328208/paper/continuity}{fixed historical evidence distribution},
-commit \path{947297e59be9d7fc8febb5d81a4e2b945e328208}.
-The numerical and symbolic completion packages are frozen at the
-\href{https://github.com/billlza/q-periapt/tree/9d7402d6c17b07afaf75c09d77641642d32047f4/paper/continuity/artifacts}{completion checkpoint \texttt{9d7402d6}}.
-Their manifests and execution receipts are identified below; they do
-not alter the historical captures.
-The original native protocol pin is
-\path{228c944fc476e3e57d6c08063cacb19bca5b360e}; later executions
-identify their own protocol and harness revisions below.
+The packages below identify the source, executable checks and outputs used
+by the main manuscript and \emph{Supporting extensions}. Paths are
+relative to \path{paper/continuity} in the source distribution. The
+\href{https://github.com/billlza/q-periapt/tree/947297e59be9d7fc8febb5d81a4e2b945e328208/paper/continuity}{evidence archive}
+and the \href{https://github.com/billlza/q-periapt/tree/9d7402d6c17b07afaf75c09d77641642d32047f4/paper/continuity/artifacts}{numerical and symbolic packages}
+record the source and execution identities for each result.
+The native protocol source is
+\path{228c944fc476e3e57d6c08063cacb19bca5b360e}; other implementation
+and harness revisions are identified with their measurements below.
 
 From the repository root, \texttt{make -C paper/continuity source}
-rebuilds the manuscript, runs the integrated checks and exports its
-single-file submission source. The exported \path{SHA256SUMS.json}
-binds that archive's inputs. The manuscript CI artifact's
-\path{source-commit.txt} identifies the checked manuscript revision.
-These document identities are separate from the historical execution
-identities in the packages.
+rebuilds the documents, checks their inputs and exports the single-file
+manuscript source. The exported \path{SHA256SUMS.json} identifies the
+archive's inputs.
 
-\paragraph{Static-analysis execution.}
-The Rust workflow checks Linux, Windows, WebAssembly and macOS targets
-against one fixed inventory of 39 queries. Each profile binds its source
-and active macro coverage to the checked commit. For publication, we
-hash the checked-out Rust sources once and compare all four profiles
-with that inventory. The publisher writes the same SARIF bytes it
-validates and checks the checkout before and after acceptance.
-Successful pull-request jobs retain the profiles, SARIF and query logs
-without compressing and uploading the whole database. Failed jobs,
-main-branch pushes, scheduled scans, manual runs and debug reruns retain
-the available database as well. The native macOS extraction still
-transfers its database to the Linux query worker in every scan.
-The \href{https://github.com/billlza/q-periapt/blob/e9abe39d4c7db30f49e8df2d07086aeebccc2d1e/artifact/codeql_workflows.md}{workflow source}
-and its \href{https://github.com/billlza/q-periapt/actions/runs/48201285096}{completed run}
-identify this execution policy and its checked revision.
-The complete artifact inventory of that run totals 247.7\,MB, compared
-with 2,524.9\,MB in the earlier successful
-\href{https://github.com/billlza/q-periapt/actions/runs/47995874775}{run at \texttt{0b05cc1c}}.
-These are retained compressed bytes for the two source revisions;
-both totals include the required macOS database transfer.
-
-The checkout verifier also hashes tracked files in fixed-size chunks.
-On a 45,157,454-byte source archive, two fresh Python processes used
-102.4 and 18.2\,MiB peak resident memory with the earlier whole-file
-reader and the chunked reader, respectively, a reduction of 82.3\%.
-Both returned the same Git blob identity as \texttt{git hash-object}.
-These readings cover the provenance subprocess. The
-\href{https://github.com/billlza/q-periapt/tree/de46631a4c05abaf7eafd9185406f6f2b4f81a3f/research/codeql-performance/20261209}{source and measurement record}
-retains the input identity, module hashes, artifact inventories and
-reproduction command.
-
-Historical filenames containing \texttt{independent\_review} or
-\texttt{author\_check} refer to internal automated records. They do not
-establish independent human peer review or author approval. For each
-claim, the evidence is its mathematical argument, source correspondence,
-executed check or verifier certificate, as specified below.
+The \texttt{independent\_review} and \texttt{author\_check} files contain
+automated check records. Each claim below identifies its mathematical
+argument, source correspondence, executed check or verifier certificate.
 
 \subsection{Symbolic certificate and native disclosure executions}
 
@@ -76,23 +34,20 @@ The source-base receipt identifies
 \path{6084f3bfb09333f6b66291b38809ed512296a27b}.
 The replay used Tamarin 1.12.0 and Maude 3.5.1, one worker, a 12-GiB
 heap bound and a 900-second limit. It completed in 816.903 seconds
-with a byte-identical certificate. Of 40 queries, 27 were verified;
-the eleven unfinished execution searches and two unfinished historical
-all-trace searches lie outside the main secrecy lemma and its 24
-dependencies. Their logical conclusions are now supplied by
-Appendix~\ref{app:symbolic-query-completion}, while this original
-execution record retains its historical status.
+with a byte-identical certificate. The certificate verifies 27 of the
+40 declared queries, including the main secrecy lemma and its 24
+dependencies. Appendix~\ref{app:symbolic-query-completion} gives eleven
+existential witnesses, an exact-formula proof transfer and a
+counterexample for the other declarations.
 
-The completion package in \path{artifacts/symbolic-query-completion/}
-contains the unchanged source formulas, two complete multi-round traces,
-independent semantic evaluators and the initial-counter counterexample.
-Its \path{completion_manifest.json} resolves all thirteen declarations.
-Two new no-search Tamarin replays reproduce the historical counter
-counterexample and the corrected counter-origin proof; their receipts
-bind the exact toolchain, original unrestricted operational prefix,
-input certificates and byte-identical output certificates.
-The package checks its frozen input identities before executing any
-helper. Its offline reproduction command is:
+The package in \path{artifacts/symbolic-query-completion/} contains
+the source formulas, two complete multi-round traces, semantic
+evaluators and the initial-counter counterexample.
+Its \path{completion_manifest.json} identifies each conclusion.
+Two no-search Tamarin replays reproduce the counterexample and the
+counter-origin proof. Their receipts identify the toolchain,
+unrestricted operational prefix and input and output certificates.
+The offline reproduction command is:
 \begin{verbatim}
 python3 artifacts/symbolic-query-completion/verify_completion.py
 \end{verbatim}
@@ -126,17 +81,17 @@ Section~\ref{sec:guarded-provenance} of the main manuscript.
 \label{app:opaque-artifacts}
 \label{app:report-artifacts}
 
-The image/intent algorithm and proof are in
-Section~\ref{sec:opaque-rendering} of the main manuscript; their development record is
-\path{artifacts/record-rendering/opaque-renderer-v1.2.md}.
+The image/intent algorithm and proof appear in
+Section~\ref{sec:opaque-rendering} of the main manuscript, with the
+specification in \path{artifacts/record-rendering/opaque-renderer-v1.2.md}.
 \path{artifacts/native-interface/map.json} records the constructors,
 source ranges and SHA-256 identities for
-Section~\ref{sec:native-correspondence} of the main manuscript. The normal native transitions
-and induction are now collected in
-Appendices~\ref{app:native-protocol} and~\ref{app:native-correspondence} of that manuscript.
-Its report extension in Section~\ref{sec:report-composition} has its
-proof note and immutable-row source correspondence in
-\path{artifacts/report-composition/}. Both interfaces' primitive costs are in
+Section~\ref{sec:native-correspondence}.
+Appendices~\ref{app:native-protocol} and~\ref{app:native-correspondence}
+give the native transitions and induction. The report extension in
+Section~\ref{sec:report-composition} has its proof and immutable-row
+source correspondence in \path{artifacts/report-composition/}.
+Both interfaces' primitive costs are in
 Appendix~\ref{app:primitive-inputs} of the main manuscript.
 
 \subsection{Component, root and traffic connections}
@@ -162,25 +117,15 @@ of the main manuscript.
 The multiple-root and purpose-key source packages are
 \path{artifacts/multiple-root-entry/} and
 \path{artifacts/sdk-purpose-connection/}; the latter records five
-passing Rust purpose-key tests at \texttt{1c68aa66} on 7 November 2026.
+Rust purpose-key tests at \texttt{1c68aa66}.
 
-Earlier Q-Periapt material~\cite{qperiaptPreprint2026} documents the reused
-ContextBound substrate. The related SkyBridge Compass
-manuscript~\cite{skybridgePreprint2026}, frozen at \texttt{d49d2a9},
+The Q-Periapt preprint~\cite{qperiaptPreprint2026} describes the
+ContextBound substrate. SkyBridge Compass~\cite{skybridgePreprint2026}
 studies authenticated establishment, transcript binding and control-only
-recovery. \path{notes/skybridge-scope.md} records that division of scope.
-Neither manuscript supplies an unproved lemma in the present recovery
-argument; the relevant definitions and proofs are stated in the main manuscript.
-
-The prepared drafts and their original sources are preserved in
-\href{https://github.com/billlza/q-periapt/tree/1aedb458d65f2147bd7b5db32d7748a76ff6b7dc/paper/continuity/artifacts/preprints}{the preprint distribution at \texttt{1aedb458}}.
-\path{artifacts/preprints/qperiapt/} contains the earlier Q-Periapt
-source, reading copy, exact editorial patch and preservation checks.
-\path{artifacts/preprints/skybridge/} contains the separate main and
-supplementary drafts, the thirteen actual symbolic declarations and
-a separate mapping for six implementation properties. Both packages
-preserve their historical numerical evidence, carry unpublished-draft
-metadata and include independently rebuilt source archives.
+recovery. The definitions and proofs needed for the present recovery
+argument are stated in the main manuscript.
+Their sources are available in the
+\href{https://github.com/billlza/q-periapt/tree/1aedb458d65f2147bd7b5db32d7748a76ff6b7dc/paper/continuity/artifacts/preprints}{preprint source archive}.
 
 \subsection{Source attribution and signatures}
 \label{app:source-attribution}
@@ -253,9 +198,8 @@ on all 64 input cases, rotates operation order, and retains 200 batches
 of eight calls per operation. The delivery CSV retains all 256 individual
 intervals with pair, sample and direction identifiers. Payload and
 identifier checks passed for every delivery; sender and receiver wall
-times sum to the complete interval. The capture environment blocked
-system-call tracing, so this timing packet reports no observed
-synchronization-call count. Recompute the summaries and both tables with:
+times sum to the complete interval. Synchronization-call counts were
+not measured. Recompute the summaries and both tables with:
 \begin{verbatim}
 python3 artifacts/latency/analyze_latency.py --check
 \end{verbatim}
@@ -286,9 +230,8 @@ python3 artifacts/experiment-completion/analyze_latency.py --check
 python3 artifacts/experiment-completion/render_tables.py --check
 python3 artifacts/experiment-completion/verify_packet.py
 \end{verbatim}
-The pre-execution manifest binds the original plan, harnesses and
-analysis inputs separately from the final artifact manifest. The two
-pilot cases retain their own records and are outside the 360-run corpus.
+The pre-execution manifest fixes the workload, harnesses and analysis
+inputs; the artifact manifest identifies the recorded outputs.
 
 \subsection{Online chain and ordinary KEM connection}
 \label{app:chain-prefix}

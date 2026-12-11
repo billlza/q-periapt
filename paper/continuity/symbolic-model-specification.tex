@@ -14,14 +14,11 @@ Its archive member is
 \path{replay-01/01-baseline-replay.proof.spthy}; its SHA-256 digest and
 replay record are given in Appendix~\ref{app:artifacts}.
 
-The certificate is the reference for this appendix. The earlier
-\path{research/continuity-recovery-symbolic/multi-epoch.spthy}
-declaration is not the replay input: the certificate uses natural-number
-counters, positioned phase states, additional proof events and enabled
-initial traffic. The transition description below includes those
-features and specifies this archived joint replay. The two new
-completion replays are identified separately in
-Appendix~\ref{app:symbolic-query-completion}.
+The certificate's transition system uses natural-number counters,
+positioned phase states, additional proof events and initial traffic.
+The description below includes these features.
+Appendix~\ref{app:symbolic-query-completion} identifies the separate
+counterexample and counter-origin certificates.
 
 \subsection{Terms, equations and adversarial knowledge}
 \label{app:symbolic-equations}
@@ -456,20 +453,13 @@ root/confirmation hashes abstract the actual hybrid KEM and HKDF/HMAC
 program. The symbolic certificate is not a mechanical refinement proof
 of those algorithms or their storage code.
 
-The recorded joint replay checked this main lemma and all 24 reusable
-dependencies in one Tamarin process. The inventory contains 40 queries:
-27 verified and 13 incomplete. The incomplete entries are eleven
-multi-round existence queries and the two historical all-trace queries
-\path{epoch_generation_secret_derivation_origin} and
-\path{initial_epoch_counter_is_zero}; neither supplies a reusable premise
-to the main lemma. The replay used Tamarin 1.12.0 and Maude 3.5.1 and
-returned the byte-identical certificate identified in
-Appendix~\ref{app:artifacts}. Appendix~\ref{app:symbolic-query-completion}
-now resolves each of those thirteen declarations by complete witnesses,
-an exact-formula proof transfer or a counterexample. It also states and
-proves the corrected counter-history invariant. The original replay and
-the supplementary completion retain separate execution identities.
+The certificate verifies the main lemma and all 24 reusable
+dependencies with Tamarin 1.12.0 and Maude 3.5.1. Its source and
+byte-identical replay are identified in Appendix~\ref{app:artifacts}.
+Appendix~\ref{app:symbolic-query-completion} gives the existential
+witnesses, equality of the generation-origin formulas,
+initial-counter counterexample and counter-history invariant.
 The computational native theorem
-(Theorem~\ref{thm:native-online-message} of the main manuscript) uses its native correspondence
-and cryptographic comparisons directly; this symbolic result is
-complementary evidence, not one of its computational premises.
+(Theorem~\ref{thm:native-online-message} of the main manuscript) uses its
+native correspondence and cryptographic comparisons directly.
+The symbolic result supplies complementary evidence.

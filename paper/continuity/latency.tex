@@ -26,7 +26,7 @@ primitive calls.
 
 \input{latency-table}
 
-\paragraph{Alternative implementation of the forward NTT.}
+\paragraph{Two-layer forward NTT.}
 A separate \href{https://github.com/billlza/q-periapt/tree/5b511b763fbb5fe1075c709db5a6cc59e888e20a/research/mlkem-forward-ntt}{x86-64 research build}
 replaces the forward number-theoretic transform (NTT) in the
 mlkem-native 2.1.0 portable bridge with an SSE2 kernel that fuses the
@@ -44,9 +44,9 @@ The \href{https://github.com/billlza/q-periapt/tree/5b511b763fbb5fe1075c709db5a6
 characterize complete KEM calls on this host. The PCS reduction uses
 the original primitive assumptions.
 
-\paragraph{Arithmetic and Keccak kernels in the 0.3.0 candidate.}
-The later arithmetic candidate fuses the last three NTT layers and uses
-signed Montgomery products~\cite{montgomery1985}. Let $q=3329$ and
+\paragraph{Three-layer NTT and four-state Keccak.}
+The arithmetic kernel fuses the last three NTT layers and uses signed
+Montgomery products~\cite{montgomery1985}. Let $q=3329$ and
 $R=2^{16}$. For a twiddle $\zeta$, let $z$ be the centred representative
 of $\zeta R\bmod q$, and let $m$ be the signed 16-bit representative
 of $xzq^{-1}\bmod R$. Then
@@ -90,20 +90,20 @@ These ratios divide reference time by candidate time. The
 \href{https://github.com/billlza/q-periapt/tree/be996e8277f242434438099980c18c01fe12c3f2/research/mlkem-forward-ntt/evidence/20261209-operators}{two repetition records}
 retain all batches and their source identities.
 
-An additional four-profile comparison includes the upstream AVX-512
-permutations on the same host. It keeps the AVX2 arithmetic fixed and
-compares the four-state replacement with the original AVX2 permutation,
+The four-profile comparison includes the upstream AVX-512
+permutations on the same host. It keeps AVX2 arithmetic fixed and
+compares our four-state kernel with the original AVX2 permutation,
 the upstream AVX-512 four-state permutation alone, and the upstream
 AVX-512 one- and four-state permutations together. Both repetitions
 use identical source and binary hashes, with the same 31-block,
 512-call design. All four profiles reproduce the pinned vectors and
-SHAKE boundary cases. The reference-to-candidate ratios in
-Table~\ref{tab:keccak-backend-030} retain the gain over AVX2 and show
-that both upstream AVX-512 configurations are faster for ML-KEM-768.
-Our kernel requires AVX-512F/VL; the upstream permutations also
-require AVX-512DQ. The
+SHAKE boundary cases. Table~\ref{tab:keccak-backend-030} gives the
+reference-to-candidate ratios. Our kernel improves complete
+ML-KEM-768 calls over AVX2; both upstream AVX-512 configurations
+are faster. Our kernel requires AVX-512F/VL, while the upstream
+permutations also require AVX-512DQ. The
 \href{https://github.com/billlza/q-periapt/tree/be996e8277f242434438099980c18c01fe12c3f2/research/mlkem-backend-comparison}{comparison package}
-retains its source identities and every timed batch.
+identifies the sources and every timed batch.
 
 \begin{table}[t]
 \centering

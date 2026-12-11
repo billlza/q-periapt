@@ -1,0 +1,18 @@
+{
+  "schema": "qperiapt-standalone-source-check/1",
+  "status": "passed",
+  "checks": {
+    "plain_text_identical": true,
+    "layout_text_identical": true,
+    "strict_logs_clean": true,
+    "all_fonts_embedded": true
+  },
+  "font_count": 53,
+  "generated_source_sha256": "84e33f169dc4c418e316093823e88428397e7390c6a061a9b9bd6ed3fa019249",
+  "reading_pdf_sha256": "a6800be26ca40cc3f62593cd78a3045c14d2da4d11827ec7e28f3a145d4c9bb9",
+  "rebuilt_pdf_sha256": "6eeeeaea39dfa50e3696c2ea4c84d6ccb7991bed78894acc1bc682a6b5cce7ae",
+  "diagnostics": [],
+  "archive_sha256": "6639618b7a0400212f48334866fe6f4f736bc4981510e612c7b04494026ec783",
+  "archive_members": 9,
+  "archived_members_identical_to_rebuilt_inputs": true
+}
