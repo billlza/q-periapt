@@ -53,8 +53,8 @@ from an ordinary SDK or PR branch name.
 
 | Component | Responsibility |
 | --- | --- |
-| `codeql_rust_profile.py` | Compile and extract each current Rust target, validate active source and macro coverage, resolve the pinned suite, execute all 39 queries, and bind the complete results to source, target, tool, memory policy, and workflow identity. |
-| `codeql_rust_plan.py` | Restore the authenticated private runtime, install the fixed projection, assemble the full analysis command and bind before/after plan, runtime, database and evaluator identities into production receipts. |
+| `codeql_rust_profile.py` | Compile and extract each current Rust target, validate active source and macro coverage, resolve the pinned suite, execute all 40 queries, and bind the complete results to source, target, tool, memory policy, and workflow identity. |
+| `codeql_rust_plan.py` | Restore the authenticated private runtime and complete official query pack, assemble the full analysis command and bind before/after plan, runtime, database and evaluator identities into production receipts. |
 | `codeql_evaluator_logs.py` | Read bounded evaluator logs for production and diagnostic callers, and display distinct admitted query completions while preserving the original stderr bytes. |
 | `codeql_rust_transfer.py` | Seal the pending native macOS extraction for its Linux query worker, verify the archive and source identities, and exclude previous query results and quality receipts from that transfer. |
 
@@ -76,7 +76,7 @@ Production publication depends on successful Linux, WASM, Windows and macOS
 analyses, including the native macOS extraction. GitHub's [`needs` semantics](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#jobsjob_idneeds)
 prevent it from running after a failed producer. Publication then validates
 the artifacts before any SARIF upload. A full SummaryStats result is part of
-the 39-query completion requirement; 38 completed queries leave the analysis
+the 40-query completion requirement; 39 completed queries leave the analysis
 incomplete. Diagnostic uploads run on failure so that query progress remains
 available without changing that outcome.
 

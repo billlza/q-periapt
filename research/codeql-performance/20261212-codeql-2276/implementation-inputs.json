@@ -1,0 +1,116 @@
+{
+  "files": {
+    ".github/workflows/codeql.yml": {
+      "bytes": 28824,
+      "sha256": "bd6298e7102efea6190b05d70d77c090200c2c4f5a8eca045ec642b62c342501"
+    },
+    "ARTIFACT.md": {
+      "bytes": 103466,
+      "sha256": "4ba346b64e2663fadfc75178792ad6af3223b13bf70c97e29fb2f8a8bf0bd214"
+    },
+    "artifact/CODEQL_RUST_ARCHIVES.md": {
+      "bytes": 18254,
+      "sha256": "00bdfe272bef6ae48802ed540ead4f5fbad2751bb4d54f2493e7033538e116ca"
+    },
+    "artifact/codeql-fixtures/rust-analyze-2.27.6-smoke.stderr": {
+      "bytes": 21846,
+      "sha256": "e3c3f21d75feb0ec0d40e9af7cb1a20f0c26fa6a13be420bbfb3f783a88de66f"
+    },
+    "artifact/codeql-fixtures/rust-queries-2.27.4.json": {
+      "bytes": 4737,
+      "sha256": "4485ed02debd8c312b7105ef0456237c21f9de57bd55f0c80e00ae77857a2437"
+    },
+    "artifact/codeql-rust-quality/codeql-pack.lock.yml": {
+      "bytes": 562,
+      "sha256": "2ea6437d05683c40c344023403bde88c736cd322c9fb453827627c904ae0ca42"
+    },
+    "artifact/codeql-rust-quality/qlpack.yml": {
+      "bytes": 107,
+      "sha256": "55101082de693499420b41e59d4fb35a386fcb276a7d5c6bcb7faeb0b741b633"
+    },
+    "artifact/codeql_consumer_context.py": {
+      "bytes": 11270,
+      "sha256": "30163ec1d11baba38f1dffdbf7f96d3cd5f07884d860908e23af21c69dee5688"
+    },
+    "artifact/codeql_evaluator_logs.py": {
+      "bytes": 16269,
+      "sha256": "c2195cb354d76c1f4e2d4e6ea4d2be21051e3e9550cbf45689be5a214f932a7c"
+    },
+    "artifact/codeql_rust_official.json": {
+      "bytes": 710,
+      "sha256": "22792904439460f9ccfe230d09d1c720a65381ff846213ab79a8a56c262e8a30"
+    },
+    "artifact/codeql_rust_official.py": {
+      "bytes": 4789,
+      "sha256": "9ea02a14926ac7c477a1b0ce1a89178dace8156866d1c62ddcafe7d40a2a70b7"
+    },
+    "artifact/codeql_rust_plan.py": {
+      "bytes": 27502,
+      "sha256": "774db5266b5b7923e50d99adfc04b0c253284b5801cf20416878726492895ee4"
+    },
+    "artifact/codeql_rust_profile.py": {
+      "bytes": 41242,
+      "sha256": "81b5a6900d4138d992a089f2f131b75f09baf4b9561a8f66d675a18a6697da95"
+    },
+    "artifact/codeql_rust_quality.py": {
+      "bytes": 42020,
+      "sha256": "bde392ddcabaaf26d49b9a6f1aa9f5d31a153157c0e586c24e3c655389230143"
+    },
+    "artifact/codeql_rust_queries.json": {
+      "bytes": 4862,
+      "sha256": "73253248fa3c08f612c811acf256b2846ee98dd4f9f0494e21c5cd9ab981a161"
+    },
+    "artifact/codeql_rust_transfer.py": {
+      "bytes": 19367,
+      "sha256": "951263f4e33f71b13b879e950ab3526b44b01ea1316323564ede2ef1e878139c"
+    },
+    "artifact/codeql_summary_projection.md": {
+      "bytes": 17798,
+      "sha256": "026cfc354d5d5c8bbd50e2af1e2b94ca6bb42484e186d09088d6fd42afc74c4e"
+    },
+    "artifact/codeql_workflows.md": {
+      "bytes": 10371,
+      "sha256": "2b24c4d9a562c04e45196baa90408a90caea0318fa7af93194bf7732eb54753a"
+    },
+    "artifact/test_codeql_progress.py": {
+      "bytes": 23784,
+      "sha256": "076fffd520e527241ac95af0b1804fe401794929ba6d6bb574e63bcf64459a9c"
+    },
+    "artifact/test_codeql_rust_official.py": {
+      "bytes": 5812,
+      "sha256": "cdd88a6ce5264eec35eccca6add475945049b5b531b1d604e2f3a0184142f959"
+    },
+    "artifact/test_codeql_rust_plan.py": {
+      "bytes": 31014,
+      "sha256": "27ad235f96cf4fd7f99b30949e17b4c17eea6b48884052eb0917e31e3cc2f198"
+    },
+    "artifact/test_codeql_rust_profile.py": {
+      "bytes": 61568,
+      "sha256": "85ba54c654ff13e21178134318f505fdbc2da2bd2aef6af85869f682ac79628c"
+    },
+    "artifact/test_codeql_rust_quality.py": {
+      "bytes": 161580,
+      "sha256": "faf918d0d7ea15bba6f82acc198754fa478c5ef26e2b58a4893274adcacea40d"
+    },
+    "artifact/test_codeql_rust_transfer.py": {
+      "bytes": 22051,
+      "sha256": "ebb9fb49d0ae5572178f1eabaecfd34960db5513bccd8c74f5cd46a295024b3e"
+    },
+    "artifact/test_proof_to_byte_release.py": {
+      "bytes": 329063,
+      "sha256": "64594837628b3101e7fb33ea6dd2b68b9c27cf095907aa196c5548806df9e5a5"
+    },
+    "docs/SDK_INTERNAL_REVIEW.md": {
+      "bytes": 73064,
+      "sha256": "f37fb6cb27dcffce5a6741450c32b65382a7bd328a411bcd7e1ba217a32055a4"
+    },
+    "research/codeql-performance/20261212-codeql-2276/derive.py": {
+      "bytes": 7268,
+      "sha256": "85d11b421e6c7db752820560de4ea1ca094ae8b7c4b78d03731e78372de61470"
+    }
+  },
+  "implementation_tree": "4966e6972bda41110dd41a7fae5fd10e8839baf6",
+  "local_implementation_commit": "cfd8936ae2db0dacb1365b22c56706a5732a462d",
+  "schema": 1,
+  "source_base_commit": "a0f4d3bccd960288c9c43040a3e429fe04bb6415"
+}

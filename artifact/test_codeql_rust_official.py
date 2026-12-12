@@ -36,7 +36,7 @@ class OfficialPackTests(unittest.TestCase):
             self.compiled[name] = hashlib.sha256(compiled).hexdigest()
         self.dependency = ".codeql/libraries/codeql/rust-all/model.yml"
         self.write(self.dependency, b"fixed model\n")
-        self.value = {"codeql_version": "2.27.4", "query_pack": "0.1.46", "queries": self.queries}
+        self.value = {"codeql_version": "2.27.6", "query_pack": "0.1.48", "queries": self.queries}
         self.manifest.write_text(json.dumps(self.value))
         self.identity = official.expected_identity()
         files = self.inventory()

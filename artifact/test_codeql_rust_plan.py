@@ -66,7 +66,7 @@ class ProductionOfficialTests(unittest.TestCase):
         self.queries = {name: digest(data) for name, data in self.sources.items()}
         self.query_manifest = self.source / "artifact/codeql_rust_queries.json"
         write(self.query_manifest, json.dumps({
-            "codeql_version": "2.27.4", "query_pack": "0.1.46", "queries": self.queries,
+            "codeql_version": "2.27.6", "query_pack": "0.1.48", "queries": self.queries,
         }).encode())
         self.archive = self.root / "fixed.tar.zst"
         self.archive_bytes = b"admitted archive fixture"
@@ -131,12 +131,12 @@ class ProductionOfficialTests(unittest.TestCase):
                 write((self.pack / name).with_suffix(".qlx"), b"fixed compiled fixture")
             return b""
         if label == "plan-version":
-            # CodeQL 2.27.4 version/RAM commands do not accept pack-manager
+            # CodeQL 2.27.6 version/RAM commands do not accept pack-manager
             # options. The private configuration belongs to query resolution
             # and analysis, whose checks below must keep it attached.
             self.assertEqual(argv, [str(self.private_root / "tool/codeql/codeql"),
                                     "version", "--format=terse"])
-            return b"2.27.4\n"
+            return b"2.27.6\n"
         if label == "resolve-suite":
             self.assertIn("--qlconfig-file=" + str(self.private_root / "qlconfig.yml"), argv)
             return json.dumps([str(self.pack / name) for name in self.queries]).encode()
@@ -177,14 +177,13 @@ class ProductionOfficialTests(unittest.TestCase):
         data = ("\n".join(lines) + "\n").encode()
         write(self.private_root / "evaluator/execute-queries-fixture.log", data)
         write(self.private_root / "evaluator/database-analyze-fixture.log", data)
-        # Original successful command stderr from run 43032937156; its internal
-        # log omitted two completion messages while stderr retained all 39.
+        # Original 2.27.6 completion stream from the benign native smoke.
+        # Historical 39-query streams remain covered in test_codeql_progress.
         stderr = Path(__file__).with_name("codeql-fixtures").joinpath(
-            "rust-analyze-2.27.4-windows.stderr" if self.inject == "missing_internal_start"
-            else "rust-analyze-2.27.2.stderr").read_bytes()
+            "rust-analyze-2.27.6-smoke.stderr").read_bytes()
         if self.inject == "missing_stderr_completion":
             stderr = b"\n".join(line for line in stderr.split(b"\n")
-                                  if b"[39/39 eval " not in line)
+                                  if b"[40/40 eval " not in line)
         if self.inject == "missing_stderr_start":
             stderr = b"\n".join(line for line in stderr.split(b"\n")
                                   if line != b"Starting evaluation of codeql/rust-queries/"
@@ -222,7 +221,7 @@ class ProductionOfficialTests(unittest.TestCase):
         plan.validate_publication(self.run.evidence, analysis, expected_mode="official")
         record = json.loads((self.run.evidence / plan.PLAN_RECEIPT).read_text())
         self.assertEqual(record["schema"], 2)
-        self.assertEqual(record["observations"]["query_completions"], 39)
+        self.assertEqual(record["observations"]["query_completions"], 40)
         self.assertEqual(record["completion_stderr"]["schema"], 2)
         self.assertEqual(record["completion_stderr"]["queries"], sorted(self.queries))
         self.assertEqual(record["completion_stderr"]["started_queries"], sorted(self.queries))
@@ -238,24 +237,24 @@ class ProductionOfficialTests(unittest.TestCase):
         self.inject = "missing_internal_completions"
         analysis = self.analyze()
         record = json.loads((self.run.evidence / plan.PLAN_RECEIPT).read_text())
-        self.assertEqual(record["observations"]["query_completions"], 37)
-        self.assertEqual(record["observations"]["query_starts"], 39)
+        self.assertEqual(record["observations"]["query_completions"], 38)
+        self.assertEqual(record["observations"]["query_starts"], 40)
         self.assertEqual(record["completion_stderr"]["queries"], sorted(self.queries))
         plan.validate_publication(self.run.evidence, analysis, expected_mode="official")
 
     def test_missing_stderr_completion_blocks_success_despite_all_internal_messages(self) -> None:
         self.inject = "missing_stderr_completion"
-        with self.assertRaisesRegex(ValueError, "exactly the 39 admitted queries"):
+        with self.assertRaisesRegex(ValueError, "exactly the admitted queries"):
             self.analyze()
         self.assertFalse((self.run.evidence / plan.PLAN_RECEIPT).exists())
         self.assertFalse((self.run.evidence / "ANALYSIS.json").exists())
 
-    def test_original_windows_stderr_keeps_missing_internal_start_visible(self) -> None:
+    def test_current_stderr_keeps_missing_internal_start_visible(self) -> None:
         self.inject = "missing_internal_start"
         analysis = self.analyze()
         record = json.loads((self.run.evidence / plan.PLAN_RECEIPT).read_text())
-        self.assertEqual(record["observations"]["query_starts"], 38)
-        self.assertEqual(record["observations"]["query_completions"], 39)
+        self.assertEqual(record["observations"]["query_starts"], 39)
+        self.assertEqual(record["observations"]["query_completions"], 40)
         self.assertEqual(record["completion_stderr"]["started_queries"], sorted(self.queries))
         self.assertEqual(record["completion_stderr"]["queries"], sorted(self.queries))
         plan.validate_publication(self.run.evidence, analysis, expected_mode="official")
@@ -290,14 +289,14 @@ class ProductionOfficialTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "completion stderr differs"):
             plan.validate_publication(self.run.evidence, analysis, expected_mode="official")
         stderr.write_bytes(b"\n".join(line for line in original.split(b"\n")
-                                     if b"[39/39 eval " not in line))
+                                     if b"[40/40 eval " not in line))
         record_path = self.run.evidence / plan.PLAN_RECEIPT
         record = json.loads(record_path.read_text())
         record["completion_stderr"].update(bytes=stderr.stat().st_size,
                                             sha256=digest(stderr.read_bytes()))
         replace_fixture(record_path, json.dumps(record).encode())
         analysis["analysis_plan_sha256"] = digest(record_path.read_bytes())
-        with self.assertRaisesRegex(ValueError, "exactly the 39 admitted queries"):
+        with self.assertRaisesRegex(ValueError, "exactly the admitted queries"):
             plan.validate_publication(self.run.evidence, analysis, expected_mode="official")
         stderr.unlink()
         with self.assertRaises(ValueError):
@@ -339,8 +338,8 @@ class ProductionOfficialTests(unittest.TestCase):
                                                     sorted(self.queries)[:-1])),
             ("start", lambda value: set_path(value, ("completion_stderr", "started_queries"),
                                                sorted(self.queries)[:-1])),
-            ("internal_start", lambda value: set_path(value, ("observations", "query_starts"), 40)),
-            ("internal_completion", lambda value: set_path(value, ("observations", "query_completions"), 40)),
+            ("internal_start", lambda value: set_path(value, ("observations", "query_starts"), 41)),
+            ("internal_completion", lambda value: set_path(value, ("observations", "query_completions"), 41)),
             ("completion_source", lambda value: set_path(value, ("completion_stderr", "source"), "other.stderr")),
             ("heap", lambda value: set_path(value, ("observations", "jvm_heap_mb_arguments"), [3355])),
             ("overlay", lambda value: set_path(value, ("database_after", "overlay"), True)),
@@ -503,13 +502,13 @@ class FixedProductionIdentityTests(unittest.TestCase):
         identity = plan.expected_identity()
         self.assertEqual(identity["manifest_sha256"], plan.PRODUCTION_MANIFEST_SHA256)
         self.assertEqual(identity["kind"], "qperiapt.codeql_official_query_plan")
-        self.assertEqual((identity["codeql_version"], identity["query_pack"]), ("2.27.4", "0.1.46"))
-        self.assertEqual(identity["query_count"], 39)
+        self.assertEqual((identity["codeql_version"], identity["query_pack"]), ("2.27.6", "0.1.48"))
+        self.assertEqual(identity["query_count"], 40)
         self.assertNotIn("compiler_inputs_digest", identity)
         with tempfile.TemporaryDirectory() as temporary:
             manifest = Path(temporary) / "manifest.json"
             source = plan.official.MANIFEST.read_bytes()
-            manifest.write_bytes(source.replace(b'"2.27.4"', b'"2.27.2"'))
+            manifest.write_bytes(source.replace(b'"2.27.6"', b'"2.27.2"'))
             with patch.object(plan.official, "MANIFEST", manifest):
                 with self.assertRaisesRegex(ValueError, "official query plan manifest differs"):
                     plan.expected_identity()

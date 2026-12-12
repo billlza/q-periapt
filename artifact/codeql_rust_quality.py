@@ -27,7 +27,7 @@ EXTRACTED_PATHS_QUERY = QUERY_DIR / "ExtractedPaths.ql"
 METRICS_QUERY = QUERY_DIR / "Metrics.ql"
 UNRESOLVED_MACROS_QUERY = QUERY_DIR / "UnresolvedMacros.ql"
 FIXED_CODEQL_BINARY = pathlib.Path(
-    "/opt/hostedtoolcache/CodeQL/2.27.4/x64/codeql/codeql"
+    "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/codeql"
 )
 FIXED_CODEQL_DATABASE = pathlib.Path(
     "/home/runner/work/_temp/qperiapt-codeql-database/rust"
@@ -72,6 +72,7 @@ EXPECTED_METRICS = frozenset(
         "type_noninjective_parameter_id",
         "type_ill_formed_mention",
         "type_nonunique_certain_information",
+        "type_escaping_parameter",
         "cfg_inconsistencies",
         "ssa_inconsistencies",
         "dataflow_inconsistencies",
@@ -91,6 +92,7 @@ TELEMETRY_METRICS = frozenset(
         "type_noninjective_parameter_id",
         "type_ill_formed_mention",
         "type_nonunique_certain_information",
+        "type_escaping_parameter",
     }
 )
 ZERO_METRICS = EXPECTED_METRICS - TELEMETRY_METRICS - {
@@ -238,7 +240,7 @@ def hosted_configuration(host: str) -> HostedConfiguration:
         temporary = pathlib.Path("/Users/runner/work/_temp")
         return HostedConfiguration(
             host, "aarch64-apple-darwin",
-            pathlib.Path("/Users/runner/hostedtoolcache/CodeQL/2.27.4/arm64/codeql/codeql"),
+            pathlib.Path("/Users/runner/hostedtoolcache/CodeQL/2.27.6/arm64/codeql/codeql"),
             temporary / "qperiapt-codeql-database/rust", temporary, 2, 5500,
         )
     raise CodeQLRustQualityError("unsupported hosted Rust analysis platform")

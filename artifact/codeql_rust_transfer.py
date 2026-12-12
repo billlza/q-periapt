@@ -15,7 +15,7 @@ import codeql_rust_quality as quality
 from evidence_io import consume_regular_snapshot, parse_strict_json_bytes
 import rust_sdk_profile as sdk
 
-VERSION = "2.27.4"
+VERSION = "2.27.6"
 COMPILER = "1.99.0"
 TARGET = "aarch64-apple-darwin"
 MAX_BUNDLE = 2 * 1024**3

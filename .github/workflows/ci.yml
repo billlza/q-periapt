@@ -252,7 +252,11 @@ jobs:
           python-version: "3.14.7"
           check-latest: false
           update-environment: false
-      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
+      - name: Verify the pinned Rust setup action
+        shell: bash
+        run: test "$(shasum -a 256 .github/actions/rust-toolchain-retry/action.yml | cut -d ' ' -f1)" = c036fbd446f19ee83c62489ed704f11d3c4cb57d564caeb8aaf0ff58a255a672
+      - uses: ./.github/actions/rust-toolchain-retry
+        timeout-minutes: 10
         with:
           toolchain: 1.98.1
           components: ${{ runner.os == 'macOS' && 'llvm-tools' || '' }}

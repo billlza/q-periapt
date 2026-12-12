@@ -28,13 +28,13 @@ from evidence_io import (consume_regular_snapshot, fresh_output_directory,
 
 MODES = ("none", "official")
 PRODUCTION_MANIFEST_SHA256 = official.MANIFEST_SHA256
-LAUNCHER_SHA256 = "bb3a754e126ed061b5f3356531cd5501872ab3864bd665b2d1afdbf8a67a146d"
-PACK_RELATIVE = "qlpacks/codeql/rust-queries/0.1.46"
+LAUNCHER_SHA256 = "63a1703830e5c322eac4df1f911cbb6e2bf43bebadb94193a40f71a01a4a2b98"
+PACK_RELATIVE = "qlpacks/codeql/rust-queries/0.1.48"
 # Derived by streaming the exact authenticated archive, excluding only the
 # target pack whose complete identity is admitted separately.
-RUNTIME_INVENTORY_SHA256 = "27639f8f9f76ebaba9ec68c2535490ca9634ad6fe023eed4567c0d4afabbb440"
-RUNTIME_FILE_COUNT = 2297
-RUNTIME_TOTAL_BYTES = 231701978
+RUNTIME_INVENTORY_SHA256 = "55a63746828c5c18bdb06a48273d3170203bf14b69596db4149612ddff8213df"
+RUNTIME_FILE_COUNT = 2298
+RUNTIME_TOTAL_BYTES = 231832538
 MAX_RUNTIME_FILES = 5000
 MAX_RUNTIME_BYTES = 512 * 1024**2
 MAX_RUNTIME_FILE_BYTES = 64 * 1024**2
@@ -311,7 +311,8 @@ def validate_observations(value: object, pack: Path, queries: dict, heap_mb: int
                                          for relative in queries])
     require(all(type(value[key]) is int for key in
                 ("query_starts", "query_completions", "query_compilations", "evaluator_start_lines"))
-            and 0 <= value["query_starts"] <= 39 and 0 <= value["query_completions"] <= 39
+            and 0 <= value["query_starts"] <= official.QUERY_COUNT
+            and 0 <= value["query_completions"] <= official.QUERY_COUNT
             and value["query_compilations"] == 0 and value["evaluator_start_lines"] == 1,
             "production evaluator execution census differs")
     # Internal logs can omit start or completion progress messages while the
@@ -325,7 +326,7 @@ def validate_observations(value: object, pack: Path, queries: dict, heap_mb: int
             and isinstance(completion["sha256"], str)
             and re.fullmatch(r"[0-9a-f]{64}", completion["sha256"]) is not None
             and completion["queries"] == completion["started_queries"] == sorted(queries)
-            and len(queries) == 39,
+            and len(queries) == official.QUERY_COUNT,
             "production stderr execution census or identity differs")
     require(type(heap_mb) is int and 0 < heap_mb <= 14000 - 9329
             and value["jvm_heap_mb_arguments"] == [heap_mb]
@@ -361,7 +362,7 @@ def complete(run, context: AnalysisContext, analysis: dict, command: list[str], 
                                       stdio_prefix=None, capture_invocation=True)
     observations = {key: observed[key] for key in OBSERVATION_FIELDS}
     completion = evaluator_logs.read_completion_receipt(
-        run.evidence / "analyze.stderr", queries, require_starts=True)
+        run.evidence / "analyze.stderr", queries, expected_count=official.QUERY_COUNT, require_starts=True)
     memory = parse_strict_json_bytes(read_regular_snapshot(
         run.evidence / "QUERY_MEMORY.json", maximum=64 * 1024,
         label="analysis memory receipt").data, label="analysis memory receipt")
@@ -459,7 +460,7 @@ def validate_publication(directory: Path, analysis: dict, *, expected_mode: str 
         directory / "QUERY_MEMORY.json", maximum=64 * 1024,
         label="published analysis memory receipt").data, label="published analysis memory receipt")
     completion = evaluator_logs.read_completion_receipt(
-        directory / "analyze.stderr", queries, require_starts=True)
+        directory / "analyze.stderr", queries, expected_count=official.QUERY_COUNT, require_starts=True)
     require(record["completion_stderr"] == completion,
             "published completion stderr differs from its bound receipt")
     validate_observations(record["observations"], context.pack, queries, memory["heap_mb"],

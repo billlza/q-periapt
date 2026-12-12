@@ -1,0 +1,79 @@
+name: Install the pinned Rust toolchain
+description: Retry the same authenticated toolchain setup at most three times.
+inputs:
+  toolchain:
+    description: Exact admitted compiler version.
+    required: true
+  components:
+    description: Exact additional compiler components.
+    required: false
+    default: ''
+  targets:
+    description: Exact additional compiler target.
+    required: false
+    default: ''
+runs:
+  using: composite
+  steps:
+      - name: Admit the toolchain request and original distribution
+        id: admit
+        shell: bash
+        env:
+          REQUESTED_TOOLCHAIN: ${{ inputs.toolchain }}
+          REQUESTED_COMPONENTS: ${{ inputs.components }}
+          REQUESTED_TARGETS: ${{ inputs.targets }}
+        run: |
+          set -euo pipefail
+          case "$REQUESTED_TOOLCHAIN/$REQUESTED_COMPONENTS/$REQUESTED_TARGETS" in
+            1.98.1//|1.98.1/llvm-tools/|1.99.0/rust-src/|1.99.0/rust-src/x86_64-unknown-linux-gnu|1.99.0/rust-src/wasm32-unknown-unknown|1.99.0/rust-src/x86_64-pc-windows-gnu) ;;
+            *) printf '%s\n' 'Unsupported Rust toolchain request' >&2; exit 1 ;;
+          esac
+          test -z "${RUSTUP_DIST_ROOT:-}"
+          test "${RUSTUP_DIST_SERVER-https://static.rust-lang.org}" = https://static.rust-lang.org
+          test "${RUSTUP_UPDATE_ROOT-https://static.rust-lang.org/rustup}" = https://static.rust-lang.org/rustup
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        id: first
+        continue-on-error: true
+        with:
+          toolchain: ${{ inputs.toolchain }}
+          components: ${{ inputs.components }}
+          targets: ${{ inputs.targets }}
+      - name: Wait before the second setup attempt
+        if: steps.first.outcome == 'failure'
+        shell: bash
+        run: sleep 10
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        id: second
+        if: steps.first.outcome == 'failure'
+        continue-on-error: true
+        with:
+          toolchain: ${{ inputs.toolchain }}
+          components: ${{ inputs.components }}
+          targets: ${{ inputs.targets }}
+      - name: Wait before the final setup attempt
+        if: steps.second.outcome == 'failure'
+        shell: bash
+        run: sleep 20
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        id: third
+        if: steps.second.outcome == 'failure'
+        continue-on-error: true
+        with:
+          toolchain: ${{ inputs.toolchain }}
+          components: ${{ inputs.components }}
+          targets: ${{ inputs.targets }}
+      - name: Require one completed setup before any build
+        if: always()
+        shell: bash
+        env:
+          ADMITTED: ${{ steps.admit.outcome }}
+          FIRST: ${{ steps.first.outcome }}
+          SECOND: ${{ steps.second.outcome }}
+          THIRD: ${{ steps.third.outcome }}
+        run: |
+          set -euo pipefail
+          test "$ADMITTED" = success
+          case "$FIRST/$SECOND/$THIRD" in
+            success/skipped/skipped|failure/success/skipped|failure/failure/success) ;;
+            *) printf '%s\n' 'Pinned Rust setup did not complete within three attempts' >&2; exit 1 ;;
+          esac

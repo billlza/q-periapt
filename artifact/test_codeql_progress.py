@@ -20,7 +20,7 @@ class QueryCompletionReceiptTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         artifact = Path(__file__).parent
-        cls.queries = sorted(json.loads((artifact / "codeql_rust_queries.json").read_text())["queries"])
+        cls.queries = sorted(json.loads((artifact / "codeql-fixtures/rust-queries-2.27.2.json").read_text())["queries"])
         # Unmodified stderr from the pinned 2.27.2 command in the failed wrapper:
         # https://github.com/billlza/q-periapt/actions/runs/43032937156/job/130564344658
         cls.original = (artifact / "codeql-fixtures/rust-analyze-2.27.2.stderr").read_bytes()
@@ -152,10 +152,11 @@ class QueryCompletionReceiptTests(unittest.TestCase):
 
 
 class QueryExecutionReceiptTests(unittest.TestCase):
+    query_count = 39
     @classmethod
     def setUpClass(cls):
         artifact = Path(__file__).parent
-        cls.queries = sorted(json.loads((artifact / "codeql_rust_queries.json").read_text())["queries"])
+        cls.queries = sorted(json.loads((artifact / "codeql-fixtures/rust-queries-2.27.4.json").read_text())["queries"])
         # Original stderr from run 43619670863, job 132522256841. Its internal
         # evaluator log has 38 starts, omitting CleartextLogging, and 39 completions.
         cls.original = (artifact / "codeql-fixtures/rust-analyze-2.27.4-windows.stderr").read_bytes()
@@ -172,7 +173,7 @@ class QueryExecutionReceiptTests(unittest.TestCase):
         self.path.write_bytes(self.original)
 
     def test_original_windows_stderr_binds_every_start_and_completion_in_one_snapshot(self):
-        receipt = logs.read_completion_receipt(self.path, self.queries, require_starts=True)
+        receipt = logs.read_completion_receipt(self.path, self.queries, expected_count=self.query_count, require_starts=True)
         self.assertEqual(receipt, {
             "schema": 2, "source": "analyze.stderr", "bytes": len(self.original),
             "sha256": hashlib.sha256(self.original).hexdigest(), "queries": self.queries,
@@ -195,7 +196,7 @@ class QueryExecutionReceiptTests(unittest.TestCase):
         for name, content in cases.items():
             self.path.write_bytes(content)
             with self.subTest(name=name), self.assertRaises(logs.ObservationError):
-                logs.read_completion_receipt(self.path, self.queries, require_starts=True)
+                logs.read_completion_receipt(self.path, self.queries, expected_count=self.query_count, require_starts=True)
 
     def test_oversized_start_marker_is_rejected_at_every_chunk_boundary(self):
         marker = b"Starting evaluation of "
@@ -203,7 +204,7 @@ class QueryExecutionReceiptTests(unittest.TestCase):
         limit = logs.QueryCompletionSink.MAX_LINE_BYTES
         for prefix_size in (limit - len(marker) // 2, limit + 1):
             for split in range(1, len(marker)):
-                parser = logs._QueryCompletions(self.queries, strict=True, require_starts=True)
+                parser = logs._QueryCompletions(self.queries, expected_count=self.query_count, strict=True, require_starts=True)
                 parser(self.original)
                 with self.subTest(prefix_size=prefix_size, split=split), self.assertRaises(logs.ObservationError):
                     parser(b"x" * prefix_size)
@@ -213,38 +214,40 @@ class QueryExecutionReceiptTests(unittest.TestCase):
 
     def test_chunked_crlf_execution_and_unrelated_long_diagnostics_keep_exact_receipt(self):
         original = self.original.replace(b"\n", b"\r\n")
-        parser = logs._QueryCompletions(self.queries, strict=True, require_starts=True)
+        parser = logs._QueryCompletions(self.queries, expected_count=self.query_count, strict=True, require_starts=True)
         for offset in range(0, len(original), 7):
             parser(original[offset:offset + 7])
         parser(b"x" * (2 * 1024**2))
         self.assertEqual(parser.finish(), self.queries)
         self.path.write_bytes(original + b"x" * (2 * 1024**2))
-        receipt = logs.read_completion_receipt(self.path, self.queries, require_starts=True)
+        receipt = logs.read_completion_receipt(self.path, self.queries, expected_count=self.query_count, require_starts=True)
         self.assertEqual(receipt["started_queries"], self.queries)
         self.assertEqual(receipt["sha256"], hashlib.sha256(self.path.read_bytes()).hexdigest())
 
 
 class QueryCompletionProgressTests(unittest.TestCase):
+    query_count = 39
+    query_manifest = "codeql-fixtures/rust-queries-2.27.4.json"
     @classmethod
     def setUpClass(cls):
-        manifest = Path(__file__).with_name("codeql_rust_queries.json")
+        manifest = Path(__file__).parent / cls.query_manifest
         cls.queries = sorted(json.loads(manifest.read_text())["queries"])
-        if len(cls.queries) != 39:
+        if len(cls.queries) != cls.query_count:
             raise AssertionError("the fixture must use the complete pinned query census")
 
-    def completion(self, index=0, *, count=1, total=39, elapsed="11m9s", ending=b"\n"):
+    def completion(self, index=0, *, count=1, total=None, elapsed="11m9s", ending=b"\n"):
+        total = self.query_count if total is None else total
         name = self.queries[index][:-3] + ".bqrs"
         return (f"[{count}/{total} eval {elapsed}] Evaluation done; writing results to "
                 f"codeql/rust-queries/{name}.").encode() + ending
 
-    @staticmethod
-    def displayed(count):
-        return f"CodeQL query completions observed: {count}/39\n"
+    def displayed(self, count):
+        return f"CodeQL query completions observed: {count}/{self.query_count}\n"
 
     def test_chunk_boundaries_crlf_and_reordered_counters_preserve_unique_progress(self):
         retained, console = io.BytesIO(), io.StringIO()
-        sink = logs.QueryCompletionSink(retained.write, self.queries)
-        first = self.completion(0, count=39, ending=b"\r\n")
+        sink = logs.QueryCompletionSink(retained.write, self.queries, expected_count=self.query_count)
+        first = self.completion(0, count=self.query_count, ending=b"\r\n")
         second = self.completion(1, count=2, elapsed="20ms")
         third = self.completion(2, count=1, elapsed="1h2m3s")
         chunks = [first[:3], first[3:-1], first[-1:], second[:19], second[19:], first, third]
@@ -266,14 +269,14 @@ class QueryCompletionProgressTests(unittest.TestCase):
             unknown,
             absolute,
             self.completion(count=0),
-            self.completion(count=40),
-            self.completion(total=38),
+            self.completion(count=self.query_count + 1),
+            self.completion(total=self.query_count - 1),
             self.completion(elapsed="not-a-duration"),
             valid.replace(b"Evaluation done;", b"Evaluation failed;"),
             valid.replace(b"Evaluation done;", b"Starting evaluation;"),
         ]
         retained, console = io.BytesIO(), io.StringIO()
-        sink = logs.QueryCompletionSink(retained.write, self.queries)
+        sink = logs.QueryCompletionSink(retained.write, self.queries, expected_count=self.query_count)
         with redirect_stdout(console):
             for line in invalid:
                 sink(line)
@@ -284,7 +287,7 @@ class QueryCompletionProgressTests(unittest.TestCase):
 
     def test_oversized_partial_line_has_bounded_memory_and_keeps_every_raw_byte(self):
         retained, console = hashlib.sha256(), io.StringIO()
-        sink = logs.QueryCompletionSink(retained.update, self.queries)
+        sink = logs.QueryCompletionSink(retained.update, self.queries, expected_count=self.query_count)
         # Allocate the input before measuring the observer. The retained sink
         # hashes chunks, so the measurement concerns parsing rather than storage.
         blocks = [b"x" * sink.MAX_LINE_BYTES, b"y" * (2 * 1024**2),
@@ -314,15 +317,15 @@ class QueryCompletionProgressTests(unittest.TestCase):
         ]
         for paths in invalid:
             with self.subTest(paths=paths[:1]), self.assertRaises(logs.ObservationError):
-                logs.QueryCompletionSink(calls.append, paths)
+                logs.QueryCompletionSink(calls.append, paths, expected_count=self.query_count)
         yielded = []
         def too_many():
             for number in range(1000000):
                 yielded.append(number)
                 yield f"queries/example/Query{number}.ql"
         with self.assertRaises(logs.ObservationError):
-            logs.QueryCompletionSink(calls.append, too_many())
-        self.assertEqual(len(yielded), 40)
+            logs.QueryCompletionSink(calls.append, too_many(), expected_count=self.query_count)
+        self.assertEqual(len(yielded), self.query_count + 1)
         self.assertEqual(calls, [])
 
     def test_original_sink_failure_propagates_before_any_console_progress(self):
@@ -331,7 +334,7 @@ class QueryCompletionProgressTests(unittest.TestCase):
         def broken(block):
             received.append(block)
             raise failure
-        sink = logs.QueryCompletionSink(broken, self.queries)
+        sink = logs.QueryCompletionSink(broken, self.queries, expected_count=self.query_count)
         line = self.completion()
         with redirect_stdout(console), self.assertRaises(OSError) as caught:
             sink(line)
@@ -341,7 +344,7 @@ class QueryCompletionProgressTests(unittest.TestCase):
 
     def test_console_output_is_flushed_only_after_the_raw_chunk_is_retained(self):
         retained = io.BytesIO()
-        sink = logs.QueryCompletionSink(retained.write, self.queries)
+        sink = logs.QueryCompletionSink(retained.write, self.queries, expected_count=self.query_count)
         line = self.completion()
         def emitted(*args, **kwargs):
             self.assertEqual(retained.getvalue(), line)
@@ -351,15 +354,15 @@ class QueryCompletionProgressTests(unittest.TestCase):
             sink(line)
         output.assert_called_once()
 
-    def test_output_is_capped_at_39_fixed_template_lines(self):
+    def test_output_is_capped_at_the_exact_selected_query_count(self):
         retained, console = io.BytesIO(), io.StringIO()
-        sink = logs.QueryCompletionSink(retained.write, self.queries)
-        lines = [self.completion(index, count=index + 1) for index in range(39)]
+        sink = logs.QueryCompletionSink(retained.write, self.queries, expected_count=self.query_count)
+        lines = [self.completion(index, count=index + 1) for index in range(self.query_count)]
         with redirect_stdout(console):
             for line in lines + list(reversed(lines)):
                 sink(line)
         self.assertEqual(retained.getvalue(), b"".join(lines + list(reversed(lines))))
-        self.assertEqual(console.getvalue(), "".join(self.displayed(n) for n in range(1, 40)))
+        self.assertEqual(console.getvalue(), "".join(self.displayed(n) for n in range(1, self.query_count + 1)))
 
     @unittest.skipUnless(os.name == "posix" and all(hasattr(os, name) for name in
                          ("waitid", "P_PID", "WEXITED", "WNOHANG", "WNOWAIT")),
@@ -370,7 +373,7 @@ class QueryCompletionProgressTests(unittest.TestCase):
             "import sys, time\n"
             "console, retained, finished = map(Path, sys.argv[1:4])\n"
             "line = sys.argv[4].encode()\n"
-            "expected = b'CodeQL query completions observed: 1/39\\n'\n"
+            f"expected = b'CodeQL query completions observed: 1/{self.query_count}\\n'\n"
             "sys.stderr.buffer.write(line)\n"
             "sys.stderr.buffer.flush()\n"
             "deadline = time.monotonic() + 3\n"
@@ -389,7 +392,7 @@ class QueryCompletionProgressTests(unittest.TestCase):
             console, retained, finished = (root / name for name in ("console.txt", "stderr.bin", "finished"))
             line = self.completion()
             with retained.open("xb", buffering=0) as raw, console.open("x", encoding="utf-8", newline="\n") as display:
-                sink = logs.QueryCompletionSink(raw.write, self.queries)
+                sink = logs.QueryCompletionSink(raw.write, self.queries, expected_count=self.query_count)
                 with redirect_stdout(display):
                     result = capture_output(
                         [sys.executable, "-c", child, str(console), str(retained), str(finished), line.decode()],
@@ -401,6 +404,40 @@ class QueryCompletionProgressTests(unittest.TestCase):
             finished.write_text("parent completed\n")
             self.assertEqual(retained.read_bytes(), line)
             self.assertEqual(console.read_text(), self.displayed(1))
+
+
+class CurrentQueryCompletionProgressTests(QueryCompletionProgressTests):
+    query_count = 40
+    query_manifest = "codeql_rust_queries.json"
+
+    def test_current_contract_does_not_accept_the_historical_subset(self):
+        historical = json.loads((Path(__file__).parent /
+                                 "codeql-fixtures/rust-queries-2.27.4.json").read_text())["queries"]
+        with self.assertRaises(logs.ObservationError):
+            logs.QueryCompletionSink(lambda _: None, historical, expected_count=40)
+        with self.assertRaises(logs.ObservationError):
+            logs.QueryCompletionSink(lambda _: None, self.queries, expected_count=39)
+
+
+class CurrentQueryExecutionReceiptTests(QueryExecutionReceiptTests):
+    query_count = 40
+
+    @classmethod
+    def setUpClass(cls):
+        artifact = Path(__file__).parent
+        cls.queries = sorted(json.loads((artifact / "codeql_rust_queries.json").read_text())["queries"])
+        cls.original = (artifact / "codeql-fixtures/rust-analyze-2.27.6-smoke.stderr").read_bytes()
+        if (len(cls.original) != 21846 or hashlib.sha256(cls.original).hexdigest()
+                != "e3c3f21d75feb0ec0d40e9af7cb1a20f0c26fa6a13be420bbfb3f783a88de66f"):
+            raise AssertionError("the original 2.27.6 smoke stderr fixture changed")
+        cls.starts = [line for line in cls.original.splitlines(keepends=True)
+                      if line.startswith(b"Starting evaluation of ")]
+
+    def test_historical_completion_denominator_cannot_satisfy_current_receipt(self):
+        self.path.write_bytes(self.original.replace(b"/40 eval ", b"/39 eval "))
+        with self.assertRaises(logs.ObservationError):
+            logs.read_completion_receipt(self.path, self.queries,
+                                         expected_count=40, require_starts=True)
 
 
 if __name__ == "__main__":

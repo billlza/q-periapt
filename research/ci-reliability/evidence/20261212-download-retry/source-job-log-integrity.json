@@ -1,0 +1,16 @@
+[
+  {
+    "file": "rust-policy-job-150741259023.log.gz",
+    "raw_bytes": 34178,
+    "raw_sha256": "c023fd5534f21d1bb7ba69b5bea9700d540477f47b9a04f0f2766aebed9bff0b",
+    "gzip_bytes": 7728,
+    "gzip_sha256": "c1a68ca8fcbce46392635705ff39ad6adb5ce1889ec6de682bebd084ad7f589b"
+  },
+  {
+    "file": "android-16k-job-150752276396.log.gz",
+    "raw_bytes": 292889,
+    "raw_sha256": "0241d7172dcd02674f8e272f37d090d40220cab5e9e8a54f898ccef69362e6cd",
+    "gzip_bytes": 49885,
+    "gzip_sha256": "d2e4b9646edfbdfac4066a2100a7cca1bcd85237b811cab3d6b55491105f0cca"
+  }
+]

@@ -1853,6 +1853,13 @@ class AndroidBoundedCommandTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         output = self.proof / "adb-instrumentation.txt"
         self.assertEqual(output.read_bytes(), b"stdout\nstderr\n")
+        failed = commands._write_operation(
+            self.layout, capability, spec,
+            (shell, "-c", "printf 'failure stdout\\n'; printf 'failure stderr\\n' >&2; exit 7"), 5,
+        )
+        self.assertEqual(failed.returncode, 7)
+        failure_output = b"failure stdout\nfailure stderr\n"
+        self.assertEqual(output.read_bytes(), failure_output)
         # The same fixed budget must cover stderr. A limit failure must leave
         # the previous committed output untouched rather than publish a prefix.
         limited = replace(
@@ -1864,7 +1871,7 @@ class AndroidBoundedCommandTests(unittest.TestCase):
                 (shell, "-c", "printf '%064d' 0 >&2"), 5,
             )
         self.assertEqual(raised.exception.kind, "output_limit")
-        self.assertEqual(output.read_bytes(), b"stdout\nstderr\n")
+        self.assertEqual(output.read_bytes(), failure_output)
 
     def test_package_state_maps_only_bounded_timeout_to_retryable(self) -> None:
         with mock.patch.object(

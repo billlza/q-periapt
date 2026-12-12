@@ -21,7 +21,7 @@ from codeql_rust_profile import ProfileRun, compiler_commands, extract_database,
 
 
 def sarif(profile="native"):
-    return {"version": "2.1.0", "runs": [{"tool": {"driver": {"name": "CodeQL", "semanticVersion": "2.27.4"}},
+    return {"version": "2.1.0", "runs": [{"tool": {"driver": {"name": "CodeQL", "semanticVersion": "2.27.6"}},
              "automationDetails": {"id": {"native": "/language:rust/", "wasm": "/language:rust/target:wasm/",
                                            "macos": "/language:rust/target:macos/",
                                            "windows": "/language:rust/target:windows/"}[profile]},
@@ -261,7 +261,7 @@ class RustProfileTests(unittest.TestCase):
                 pack = root / "query-pack"
                 pack.mkdir()
                 queries = []
-                for index in range(38):
+                for index in range(profile_module.analysis_plan.official.QUERY_COUNT - 1):
                     query = pack / f"query-{index}.ql"
                     query.write_text("// contained fixture query")
                     queries.append(str(query))
@@ -408,7 +408,7 @@ class RustProfileTests(unittest.TestCase):
 
             def command(label, argv, **kwargs):
                 if label == "codeql-version":
-                    return b"2.27.4\n"
+                    return b"2.27.6\n"
                 if label == "rust-version":
                     return b"rustc 1.99.0 (b940084d7 2026-09-28)\nhost: x86_64-unknown-linux-gnu\n"
                 if label == "rust-sysroot":
@@ -462,7 +462,7 @@ class RustProfileTests(unittest.TestCase):
                 run = ProfileRun(root, root / "run", Path(sys.executable), {}, host=profile_module.profile_host(name))
                 def command(label, *_args, **_kwargs):
                     return {
-                        "codeql-version": b"2.27.4\n",
+                        "codeql-version": b"2.27.6\n",
                         "rust-version": ("rustc 1.99.0 (b940084d7 2026-09-28)\nhost: " + run.configuration.compiler_host + "\n").encode(),
                         "rust-sysroot": os.fsencode(sysroot),
                     }.get(label, b"compiler output")
@@ -492,7 +492,7 @@ class RustProfileTests(unittest.TestCase):
                         (run, "command", {"side_effect": command}),
                         (profile_module, "install_metadata_adapter", {}),
                         (profile_module, "run_git_bytes", {"return_value": "\n".join(locks).encode()}),
-                        (profile_module, "prepared_consumers", {"side_effect": lambda _: contextlib.nullcontext()}),
+                        (profile_module, "prepared_consumers", {"side_effect": lambda _run, _profile: contextlib.nullcontext()}),
                         (profile_module, "collect_compiled_sources", {"return_value": source}),
                         (profile_module, "extract_database", {}),
                         (profile_module, "collect_quality", {"side_effect": check_quality}),
@@ -645,7 +645,7 @@ class RustProfileTests(unittest.TestCase):
             with mock.patch.object(profile_module.quality, "require_repository_target_absent"), \
                     mock.patch.object(profile_module.quality, "require_clean_checkout"), \
                     mock.patch.object(profile_module.quality, "tracked_rust_paths", return_value=[]), \
-                    mock.patch.object(run, "command", side_effect=[b"2.27.4\n", compiler]) as command:
+                    mock.patch.object(run, "command", side_effect=[b"2.27.6\n", compiler]) as command:
                 with self.assertRaisesRegex(ValueError, "compiler or host"):
                     profile_module.prepare(run, "macos", "a" * 40)
             self.assertEqual([call.args[0] for call in command.call_args_list], ["codeql-version", "rust-version"])
@@ -753,7 +753,7 @@ else:
     def test_full_and_reduced_summary_queries_are_both_required_by_the_pinned_suite(self) -> None:
         pinned = json.loads((profile_module.ROOT / "artifact/codeql_rust_queries.json").read_text())
         inventory = pinned["queries"]
-        self.assertEqual(len(inventory), 39)
+        self.assertEqual(len(inventory), 40)
         self.assertIn("queries/summary/SummaryStatsReduced.ql", inventory)
         validate_query_inventory(inventory, pinned)
         missing_full = dict(inventory)
@@ -769,6 +769,20 @@ else:
         del missing_reduced["queries/summary/SummaryStatsReduced.ql"]
         with self.assertRaisesRegex(ValueError, "query bytes differ"):
             validate_query_inventory(missing_reduced, pinned)
+
+    def test_upgrade_keeps_all_old_queries_and_requires_unsafe_deserialization(self) -> None:
+        artifact = profile_module.ROOT / "artifact"
+        current = json.loads((artifact / "codeql_rust_queries.json").read_text())
+        historical = json.loads((artifact / "codeql-fixtures/rust-queries-2.27.4.json").read_text())
+        new_query = "queries/security/CWE-502/UnsafeDeserialization.ql"
+        self.assertEqual((current["codeql_version"], current["query_pack"]), ("2.27.6", "0.1.48"))
+        self.assertEqual((historical["codeql_version"], historical["query_pack"]), ("2.27.4", "0.1.46"))
+        self.assertEqual(set(current["queries"]) - set(historical["queries"]), {new_query})
+        self.assertLessEqual(historical["queries"].keys(), current["queries"].keys())
+        missing_new = dict(current["queries"])
+        del missing_new[new_query]
+        with self.assertRaisesRegex(ValueError, "query bytes differ"):
+            validate_query_inventory(missing_new, current)
 
     def test_resumption_requires_existing_evidence(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -834,11 +848,29 @@ else:
             with mock.patch.object(profile_module.consumers, "prepare", side_effect=lambda *_a, **_kw: state.append("prepared")), \
                     mock.patch.object(run, "command", side_effect=lambda *_a, **_kw: state.append("removed")) as remove:
                 with self.assertRaisesRegex(RuntimeError, "extraction failed"):
-                    with prepared_consumers(run):
+                    with prepared_consumers(run, "native"):
                         self.assertEqual(state, ["prepared"])
                         remove.assert_not_called()
                         raise RuntimeError("extraction failed")
             self.assertEqual(state, ["prepared", "removed"])
+
+    def test_consumer_build_reuse_is_limited_to_matching_native_profiles(self) -> None:
+        for profile in profile_module.TARGETS:
+            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                run = ProfileRun(root, root / "run", Path(sys.executable), {})
+                with mock.patch.object(profile_module.consumers, "prepare") as prepare, \
+                     mock.patch.object(run, "command") as remove:
+                    with prepared_consumers(run, profile):
+                        remove.assert_not_called()
+                    remove.assert_called_once()
+                options = prepare.call_args.kwargs
+                self.assertIs(options["environment"], run.environment)
+                if profile in {"native", "macos"}:
+                    self.assertEqual(options["build_target"], profile_module.TARGETS[profile])
+                    self.assertEqual(options["build_directory"], run.output / "compile")
+                else:
+                    self.assertEqual(set(options), {"environment"})
 
     def test_failed_consumer_preparation_is_not_removed_twice(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -847,7 +879,7 @@ else:
             with mock.patch.object(profile_module.consumers, "prepare", side_effect=ValueError("preparation failed")), \
                     mock.patch.object(run, "command") as remove:
                 with self.assertRaisesRegex(ValueError, "preparation failed"):
-                    with prepared_consumers(run):
+                    with prepared_consumers(run, "native"):
                         self.fail("failed preparation entered extraction")
                 remove.assert_not_called()
 

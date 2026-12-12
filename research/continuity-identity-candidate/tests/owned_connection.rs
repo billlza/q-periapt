@@ -1081,6 +1081,48 @@ impl Drop for OwnedChild {
         }
     }
 }
+pub(crate) fn peer_result<T, E: std::fmt::Debug>(
+    result: std::result::Result<T, E>,
+    child: &mut OwnedChild,
+    stage: &str,
+    started: Instant,
+    logs: &[PathBuf],
+) -> std::result::Result<T, E> {
+    if let Err(error) = &result {
+        eprintln!(
+            "PUBLIC_SERVICE_PEER_FAILURE stage={stage} elapsed_ms={} parent_error={error:?} peer_status={:?}",
+            started.elapsed().as_millis(),
+            child.0.try_wait()
+        );
+        for path in logs {
+            let captured = (|| -> io::Result<(Vec<u8>, bool)> {
+                let file = fs::File::open(path)?;
+                if !file.metadata()?.is_file() {
+                    return Err(io::Error::other("peer diagnostic is not a regular file"));
+                }
+                let mut bytes = Vec::new();
+                file.take(65537).read_to_end(&mut bytes)?;
+                let truncated = bytes.len() > 65536;
+                bytes.truncate(65536);
+                Ok((bytes, truncated))
+            })();
+            match captured {
+                Ok((bytes, truncated)) => eprintln!(
+                    "PUBLIC_SERVICE_PEER_LOG stage={stage} path={} truncated={truncated}: {}",
+                    path.display(),
+                    String::from_utf8_lossy(&bytes)
+                ),
+                Err(error) => eprintln!(
+                    "PUBLIC_SERVICE_PEER_LOG stage={stage} path={} read_error={error}",
+                    path.display()
+                ),
+            }
+        }
+    }
+    // Diagnostics must retain the original transport error and its retry count.
+    // Child ownership and the existing process deadline remain unchanged.
+    result
+}
 pub(crate) fn wait(child: &mut OwnedChild) -> Result<ExitStatus> {
     let deadline = Instant::now() + Duration::from_secs(25);
     loop {
