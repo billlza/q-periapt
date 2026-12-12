@@ -1,0 +1,157 @@
+{
+  "source_commit": "6dfaad4cb748cba84347fb21b25f761a15bd3196",
+  "source_tree": "2de31a957e47d0d21a610ad139176ab581257ec7",
+  "baseline_commit": "c558e7e3466716343b345cf7cbf71b4d0a1caba1",
+  "baseline_tree": "b49789547636823cf7de60c6f8b0a5be33cfa2a4",
+  "selected_qualification_commit": "bfd43d15f2a8b1983661aa3f3616a713ad7166c2",
+  "selected_qualification_tree": "7f25f4b43bcaa858f1a25260a1100adacb0e5143",
+  "schema": 1,
+  "review_scope": "Static merge/backport review plus direct admission regression; the independent 0.3 test suite and hosted CI are separate qualification records.",
+  "review_conclusion": "No unresolved gate regression identified after the precise macOS component admission fix.",
+  "rust_setup": {
+    "upstream_action": "dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c",
+    "wrapper_sha256": "c036fbd446f19ee83c62489ed704f11d3c4cb57d564caeb8aaf0ff58a255a672",
+    "caller_hash_guard_count": 3,
+    "outer_setup_attempts": 3,
+    "waits_seconds": [
+      10,
+      20
+    ],
+    "outer_timeout_minutes": 10,
+    "admitted_compilers": [
+      "1.98.1",
+      "1.99.0"
+    ],
+    "new_branch_specific_request": "1.98.1/llvm-tools/",
+    "origin_restriction": "Official static.rust-lang.org distribution and rustup update roots; custom/empty roots rejected.",
+    "final_gate": "Admission must succeed and raw outcomes must be success/skipped/skipped, failure/success/skipped or failure/failure/success. Terminal failure remains blocking.",
+    "unchanged_other_wrapper_bytes": true,
+    "macos_regression": [
+      {
+        "source_commit": "ba3a2a8564de7407fcae543ab09d7b35cbb097c1",
+        "action_sha256": "955e1cf233eeaee489693f51064e6b6a0ed9a42c6747a80ed4d3f9982ef85b43",
+        "request": "1.98.1/llvm-tools/",
+        "exit_code": 1,
+        "stdout": "",
+        "stderr": "Unsupported Rust toolchain request\n"
+      },
+      {
+        "source_commit": "6dfaad4cb748cba84347fb21b25f761a15bd3196",
+        "action_sha256": "c036fbd446f19ee83c62489ed704f11d3c4cb57d564caeb8aaf0ff58a255a672",
+        "request": "1.98.1/llvm-tools/",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      }
+    ],
+    "direct_test_observation": {
+      "command": "PYTHONPATH=artifact python3 -m unittest test_rust_toolchain_retry",
+      "exit_code": 0,
+      "tests": 6,
+      "reported_seconds": 0.605,
+      "outcome_combinations": 250,
+      "evidence_kind": "Observed tool execution; independent suite captures are retained separately."
+    }
+  },
+  "codeql": {
+    "baseline_cli": "2.27.4",
+    "selected_cli": "2.27.6",
+    "selected_action_sha": "819595899d1cfe1cc8699600736abce75d59edb3",
+    "compiler": "1.99.0",
+    "query_pack": "0.1.48",
+    "full_current_query_count": 40,
+    "historical_39_query_receipts_retained": true,
+    "official_manifest": {
+      "codeql_version": "2.27.6",
+      "compiled_inventory_sha256": "2b8bacb034989242d7b54bedc1e750d8b04018813f80b3a7386c2eef74a3db97",
+      "kind": "qperiapt.codeql_official_query_plan",
+      "pack_file_count": 1354,
+      "pack_inventory_sha256": "390f2ca0e63d01b80fe4d307acbef33f4eee322b23d423a7a806e85e6892a01c",
+      "pack_total_bytes": 14027201,
+      "query_count": 40,
+      "query_manifest_sha256": "73253248fa3c08f612c811acf256b2846ee98dd4f9f0494e21c5cd9ab981a161",
+      "query_pack": "0.1.48",
+      "query_source_sha256": "7278d53373afb4f8069122e287c9c036a959ba0d167c152d67cd0de885881d67",
+      "schema": 1,
+      "tool_bundle_bytes": 98453434,
+      "tool_bundle_sha256": "f414638c092843f32185745676a9f737aa7bfbb47606f7756668e94cdad30896"
+    },
+    "zero_required_metrics_unchanged": [
+      "ast_inconsistencies",
+      "cfg_inconsistencies",
+      "dataflow_inconsistencies",
+      "extraction_errors",
+      "extraction_warnings",
+      "source_format_args_without_dataflow_node",
+      "source_format_args_without_expr",
+      "ssa_inconsistencies",
+      "unextracted_elements",
+      "unresolved_source_macro_calls"
+    ],
+    "same_ast_guard_functions_sha256": {
+      "_parse_metrics": "533c8a6eeba0c69680dcf853f5b38707bbc32e6e4da108a188bd5aaad2522775",
+      "validate_extraction_quality": "34118784510fafa1c885459ad24f529a7a93ffd0efe2ea6d640833caa767fa26",
+      "validate_quality": "b3aada2da7566a3e2db1818d70d2ec58af78b5a06209184997e4c238f12f4b22",
+      "validate_archive_inventory": "49dd332ea36c5ea2ce02db362e71465348078f81bc2475c5e42244dd2eb7cda4",
+      "tracked_rust_paths": "5945109fa6bd1d3d8ca8a77b412ca54b20699472de31d4b4b3cfd01159b81474"
+    },
+    "type_census_new_category": "type_escaping_parameter",
+    "type_census_contract": "All six exact category keys are required and their values must sum to the total. Existing zero-metric, path-set, archive and diagnostic guards remain.",
+    "source_census": {
+      "tracked": 1267,
+      "current": 1199,
+      "pinned_archive": 68,
+      "tracked_rs_paths_sha256": "096a5fadd4ad2b0b8939f058a47468f9aaf65bb0a9f03c750d56144e4dbda463",
+      "archive_rs_paths_sha256": "08da518f6427dc5ddedeb31fbafb9e0e59d0186f02b284e9d85b16f54cd87708"
+    },
+    "same_run_reuse_contract": "Only a fresh, canonical directory outside the checkout, one fixed native target/compiler and matching environment are admitted. Both all-target/all-feature locked offline checks still execute; later source/depfile checks precede extraction. Cross-target profiles retain separate context checks."
+  },
+  "maven_retry": {
+    "maximum_attempts": 3,
+    "total_seconds": 900,
+    "aggregate_stdout_bytes": 16777216,
+    "aggregate_stderr_bytes": 8388608,
+    "admission": "Only the exact pre-task classpath Maven Central 429 shape, with original online SDK command, --warning-mode fail and original task pair.",
+    "origins_or_versions_changed": false,
+    "nonzero_final_exit_remains_failure": true,
+    "raw_attempt_output_retained": true
+  },
+  "instrumentation_diagnostics": {
+    "nonzero_exit_remains_failure": true,
+    "change": "Retain completed bounded instrumentation output for diagnosis. Partial/interrupted output remains atomic."
+  },
+  "native_peer_diagnostics": {
+    "production_code_changed": false,
+    "original_result_returned_unchanged": true,
+    "original_timeouts_and_retry_counts_retained": true,
+    "retained_log_byte_limit": 65536
+  },
+  "package_api_dependency_versions_changed": false,
+  "analysis_tooling_versions_changed": true,
+  "full_baseline_to_source_diff_check": {
+    "exit_code": 0
+  },
+  "unperformed_claims": [
+    "This static review does not substitute for independent 0.3 regression results.",
+    "Existing imported main qualification evidence remains bound to its recorded source; it is not a successful run of this 0.3 source.",
+    "No new performance measurement or benchmark is claimed."
+  ],
+  "publication_mapping": {
+    "local_source_commit": "6dfaad4cb748cba84347fb21b25f761a15bd3196",
+    "canonical_source_commit": "bcd20b965525cfe4c2cd7c010b740c7fa290a7b2",
+    "source_tree": "2de31a957e47d0d21a610ad139176ab581257ec7",
+    "origin": "Canonical commit and tree equivalence supplied by the release coordinator; local tree and source preservation verified in these records."
+  },
+  "independent_regression_record": {
+    "file": "validation-summary.json",
+    "sha256": "94e68f14b904330ce8011430b367f550d488aa1ed8255b064da46ad406e67124",
+    "source_commit": "6dfaad4cb748cba84347fb21b25f761a15bd3196",
+    "source_tree": "2de31a957e47d0d21a610ad139176ab581257ec7",
+    "tests_run": 589,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "success": true,
+    "performed_by": "toolchain_reliability in a separate Git repository"
+  }
+}
