@@ -12,6 +12,23 @@ enum TransitionState {
     maybe_async::must_be_sync
 )]
 impl Owners {
+    // Drop the construction frame before recovering the retained child. The
+    // same owner stays on the heap through validation, errors and publication.
+    #[inline(never)]
+    fn retained_transition_owners(
+        enrollment: DeviceEnrollment,
+        pin: AnchorPin,
+        state: Box<State>,
+    ) -> Box<Self> {
+        Box::new(Self {
+            enrollment,
+            pin,
+            state: *state,
+            journal: None,
+            transferred: None,
+        })
+    }
+
     async fn prepared_transition(
         &mut self,
         transition: &AccountRootJournalTransition,
@@ -188,16 +205,10 @@ impl AccountRootEnrollmentRecovery {
         transition: &AccountRootJournalTransition,
         allow_initial: bool,
     ) -> Result<Self, DurableError> {
-        let mut owners = Owners {
-            enrollment,
-            pin,
-            state: *state,
-            journal: None,
-            transferred: None,
-        };
+        let mut owners = Owners::retained_transition_owners(enrollment, pin, state);
         owners.transition(transition, allow_initial).await?;
         Ok(Self {
-            active: Some(Box::new(owners)),
+            active: Some(owners),
         })
     }
 
