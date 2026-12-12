@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "local_implementation_commit": "c4eee8231d7e83bae500e8af845de15a2eb22822",
+  "implementation_tree": "503593d35fe4ccc0459167468f414649bef4e214",
+  "tests": [
+    "test_rust_toolchain_retry",
+    "test_policy_maintenance_package",
+    "test_proof_to_byte_release.ProofToByteReleaseMarkerTests.test_canonical_rust_toolchain_is_source_pinned_and_provisioned",
+    "test_proof_to_byte_release.BoundVerifierWiringTests.test_every_workflow_action_is_full_sha_pinned",
+    "test_proof_to_byte_release.BoundVerifierWiringTests.test_remote_workflow_references_still_require_full_commit_hashes",
+    "test_proof_to_byte_release.BoundVerifierWiringTests.test_local_workflow_reference_requires_canonical_tracked_file",
+    "test_proof_to_byte_release.BoundVerifierWiringTests.test_codeql_covers_all_detected_languages_with_real_builds",
+    "test_proof_to_byte_release.BoundVerifierWiringTests.test_rust_codeql_analysis_has_a_fail_closed_database_quality_gate",
+    "test_proof_to_byte_release.BoundVerifierWiringTests.test_windows_codeql_target_cannot_be_omitted_or_mapped_to_wasm",
+    "test_proof_to_byte_release.BoundVerifierWiringTests.test_rust_codeql_analysis_rejects_publication_authority",
+    "test_proof_to_byte_release.BoundVerifierWiringTests.test_rust_codeql_publication_rejects_wrong_target_categories",
+    "test_proof_to_byte_release.BoundVerifierWiringTests.test_rust_codeql_targets_and_upload_boundary_are_documented"
+  ],
+  "tests_run": 20,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_seconds": 0.8360404930000414,
+  "warnings_options": [
+    "error"
+  ],
+  "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+  "success": true,
+  "output_sha256": "e7b433c10d9b93db362a0f3f989ffc1ebff85b1b026454ea46aa9da38fa94876"
+}
