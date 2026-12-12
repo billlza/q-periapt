@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import shutil
 import tempfile
+import time
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -67,10 +68,76 @@ def entries(root: Path) -> dict:
     return result
 
 
-def run(args: list[str], log: Path, cwd: Path, env: dict) -> bytes:
-    with contextlib.chdir(cwd):
-        result = capture_output(args, timeout_seconds=900, maximum_stdout_bytes=16 * 1024 * 1024,
-                                maximum_stderr_bytes=8 * 1024 * 1024, environment=env)
+def retryable_maven_classpath_failure(stdout: bytes, stderr: bytes) -> bool:
+    """Admit only the observed Maven Central 429 during root configuration."""
+    if re.search(rb"(?im)^> Task\b|warning|deprecated|error|exception|failed", stdout):
+        return False
+    prefix, marker, rest = stderr.partition(b"* What went wrong:\n")
+    body, separator, tail = rest.partition(b"\n* Try:\n")
+    if (not marker or not separator
+            or prefix.strip() != b"FAILURE: Build failed with an exception."):
+        return False
+    lines = [line.strip() for line in body.splitlines() if line.strip()]
+    if lines[:2] != [b"A problem occurred configuring root project 'qperiapt-agp-consumer'.",
+                     b"> Could not resolve all artifacts for configuration 'classpath'."]:
+        return False
+    coordinate = rb"[A-Za-z0-9_.+-]+:[A-Za-z0-9_.+-]+:[A-Za-z0-9_.+-]+"
+    url = rb"https://repo\.maven\.apache\.org/maven2/[A-Za-z0-9_./+-]+\.pom"
+    terminal = rb"> Could not GET '" + url + rb"'\. Received status code 429 from server: Too Many Requests"
+    permitted = (
+        rb"> Could not resolve " + coordinate + rb"\.", rb"Required by:",
+        rb"buildscript of root project 'qperiapt-agp-consumer'(?: > " + coordinate + rb")*",
+        rb"> Repository MavenRepo is disabled due to earlier error below:",
+        rb"> Could not get resource '" + url + rb"'\.", terminal,
+        rb"> There are [1-9][0-9]* more failures with identical causes\.",
+    )
+    if not any(re.fullmatch(terminal, line) for line in lines[2:]):
+        return False
+    if any(not any(re.fullmatch(pattern, line) for pattern in permitted) for line in lines[2:]):
+        return False
+    hints = {
+        b"> Run with --stacktrace option to get the stack trace.",
+        b"> Run with --info or --debug option to get more log output.",
+        b"> Run with --scan to get full insights from a Build Scan (powered by Develocity).",
+        b"> Get more help at https://help.gradle.org.",
+    }
+    ending = [line.strip() for line in tail.splitlines() if line.strip()]
+    return (bool(ending) and re.fullmatch(rb"BUILD FAILED in [0-9]+[hms](?: [0-9]+[hms])*", ending[-1]) is not None
+            and all(line in hints for line in ending[:-1]))
+
+
+def run(args: list[str], log: Path, cwd: Path, env: dict, *, retry_classpath_download: bool = False) -> bytes:
+    if retry_classpath_download:
+        tasks = [arg for arg in args if arg.startswith(":")]
+        require(args[1:4] == ["--no-daemon", "--warning-mode", "fail"]
+                and "--offline" not in args and len(tasks) == 2
+                and tasks[0] == ":app:captureSdkResolution"
+                and tasks[1] in (":app:assembleFullRelease", ":app:assembleMinimalRelease"),
+                "dependency retry requires the unchanged online SDK build command")
+    deadline = time.monotonic() + 900
+    stdout_remaining, stderr_remaining = 16 * 1024 * 1024, 8 * 1024 * 1024
+    for attempt in range(1, 4 if retry_classpath_download else 2):
+        remaining = int(deadline - time.monotonic()) if retry_classpath_download else 900
+        require(remaining > 0, "command exhausted its original 900-second bound")
+        with contextlib.chdir(cwd):
+            result = capture_output(args, timeout_seconds=remaining, maximum_stdout_bytes=stdout_remaining,
+                                    maximum_stderr_bytes=stderr_remaining, environment=env)
+        stdout_remaining -= len(result.stdout)
+        stderr_remaining -= len(result.stderr)
+        if retry_classpath_download:
+            retained = log.with_name(f"{log.name}-attempt-{attempt}")
+            retained.with_suffix(".stdout").write_bytes(result.stdout)
+            retained.with_suffix(".stderr").write_bytes(result.stderr)
+            write_json(retained.with_suffix(".json"),
+                       {"argv": args, "cwd": str(cwd), "returncode": result.returncode,
+                        "timeout_seconds": remaining, "attempt": attempt})
+        pause = 10 if attempt == 1 else 20
+        if (not retry_classpath_download or result.returncode != 1 or attempt == 3
+                or stdout_remaining <= 0 or stderr_remaining <= 0
+                or not retryable_maven_classpath_failure(result.stdout, result.stderr)
+                or deadline - time.monotonic() <= pause + 1):
+            break
+        time.sleep(pause)
     log.with_suffix(".stdout").write_bytes(result.stdout)
     log.with_suffix(".stderr").write_bytes(result.stderr)
     write_json(log.with_suffix(".json"), {"argv": args, "cwd": str(cwd), "returncode": result.returncode})
@@ -249,7 +316,8 @@ def build(args: argparse.Namespace) -> dict:
              "-PqperiaptSdkMaven=true", f"-PqperiaptVariant={variant}", f"-PqperiaptMavenRepository={installed / 'maven'}",
              f"-PqperiaptSmokeRoot={consumer / 'smoke'}", f"-PqperiaptFixtureAssets={consumer / 'fixtures'}",
              f"-PqperiaptInputCapture={output / (variant + '-inputs.txt')}", f"-PqperiaptJvmCapture={output / (variant + '-jvm.json')}",
-             f"-PqperiaptResolutionCapture={output / (variant + '-resolution.json')}"], output / variant, consumer, env)
+             f"-PqperiaptResolutionCapture={output / (variant + '-resolution.json')}"], output / variant, consumer, env,
+             retry_classpath_download=True)
         require(f"> Task :app:minify{variant.title()}ReleaseWithR8".encode() in build_output,
                 "AGP did not report the required R8 task")
         resolution = load_json_object_snapshot(output / f"{variant}-resolution.json", maximum=65536, label="resolved AAR").value
