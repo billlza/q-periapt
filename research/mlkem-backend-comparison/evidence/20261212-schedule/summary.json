@@ -1,0 +1,1435 @@
+{
+  "ratio_definition": "reference time / research-transpose-inplace time in the same randomized block",
+  "bootstrap": {
+    "replicates": 20000,
+    "seed": 20261212,
+    "interval": "percentile 95%, paired blocks"
+  },
+  "source_identity": {
+    "base_commit": "ba09aa8ab4e2bc70263ba76b43dab71725be5fba",
+    "input_sha256": {
+      "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge.c": "8984b98849b7a11212ce41c93ea1ff83103bc5eece07195e4b1da7ce401f2120",
+      "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge.h": "57a8e7bf360c39facc355ab072d8d301ef6c41a5f328a54bfded46785e8d7745",
+      "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_asm.S": "c658b40e52fa3aebeef74c1c5dd4f56fa3d71d6f52721df9d47d6c1e13d50b7a",
+      "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_native.c": "88c9210692994677e8ab077c1a56c9bd8354897085eeec56e25743f46d8781b5",
+      "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_portable.c": "6d51c2083fc58fededd279edab804ef9300da0ffe3a4be14178c68aa85e7e623",
+      "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_x86_64.c": "fad6b11a5ec7714de5d5080516cdd148aaf51fd5b0ea4af2d30a8ccc70becca5",
+      "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_x86_64_asm.S": "9883dd7537158f994edd05a53f5dc8f826f0b5694015d7ee6672d5ae40e7cebc",
+      "crates/q-periapt-mlkem-native-sys/src/mlkem_config.h": "fdb7d118a0a9e679fa240dc5549d4078c385a240bb228f7f51ff17713e76345b",
+      "crates/q-periapt-mlkem-native-sys/src/mlkem_fips202_aarch64.h": "6057160bbae3ba7ce63794ac3708e6b6ce16cd018e9d3852f1e7b4f5f50dfad8",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/mlkem_native.c": "82b19210ff7f9cf6695657df4522f7fc572e45ac170e2069b344aebf70186d8e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/mlkem_native.h": "ca7e346422c9d85449363dcbfdd1adceedc1c40c02a2e6f73f7905ab72f1e5b9",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/mlkem_native_asm.S": "e7710c8d5d49845ada51f008c6661cc01f5124dbae0fdd92649881b2dbcd51a0",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/mlkem_native_config.h": "c58ca21f293201aec00b0ebf8efe71a3e7298d3da5ac2348cc1434129d1b1a64",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/capability.h": "cabc222ff52aa933ccca3b5ade3c55c411ce322007a24ac4b8f91ec15eda5439",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/cbmc.h": "180bf239c5d7b84fa451727546d4fbc9595008382cfc86d4ae5791e0e5a6b910",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/common.h": "2c3fe77c826d4f9d6f418fa8b8f87cdd9986d6add52d804e1933959f9c48a2ea",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/compress.c": "d75f3216a6396dde694bf82027aed608720970946313b76161246dfcfb5ce013",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/compress.h": "fada0be5cda45ff3f973a6681dc57a626a85684f37956d857a60228cfab3b9ca",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/context.h": "e6788b29f4883f57752fd8327a80dfc978eb21ad72a0055cbbaaa7b433637edf",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/debug.c": "79425c117947834e60eb6d561a0959d71331e2ac4bdfa9dbd7604c06b0e3c629",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/debug.h": "d1fab329b439fc6dd9c4234f3fe053e74b000d416e0f4e4464542813667f3750",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/fips202.c": "4a968575629b5963533ab8652ca4b3e1eba4cdfe109db23c2d7750a21df7ad6f",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/fips202.h": "ef3581bffe8af71ead2f330e02a33be67a09856134ca05033e5cdccdabb0e109",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/fips202x4.c": "34603da83f1bf49cdcae1539c56b9961c43f80d2d13c46e1b08e4425f370ee51",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/fips202x4.h": "c2ea19ba9b5826fc1169e89f323fc7893fa03bbdec6abb12158f15f986cb88eb",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/keccakf1600.c": "28c5fc96f692635fae5a93689051695ceb37ef98fb9a90eea744fd9c04335dab",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/keccakf1600.h": "387c56c7b4f3a3be5fcc86d1db886c5b6de9b76b44a86b82391e179bb706a2c2",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/auto.h": "4a2ba8783f784da22a5bfb3d177b4db885061d3661de93613f0f2eb32853c429",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/fips202_native_aarch64.h": "76f1cd9df93bd940b50f1e8863a72ee58c261be7dd37ae3d696134cde0af6035",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/keccak_f1600_x1_scalar_aarch64_asm.S": "08b8a3d3641b0fddf13d311bb5499047525f79637249699ecc0385c59c689bcb",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/keccak_f1600_x1_v84a_aarch64_asm.S": "c60e00d2fc636d53fa02e1ab049cba522d0bab64f80a9f909ab23232d75f6614",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/keccak_f1600_x2_v84a_aarch64_asm.S": "c01c32bde3cbe1dfc8e426e22abe433038e8bd836d9c802195d99fff5dcff17a",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/keccak_f1600_x4_v8a_scalar_hybrid_aarch64_asm.S": "510cdc8773d280ec0b8339b15aad288656e85b57747fbb833fcddce47b211f8f",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/keccak_f1600_x4_v8a_v84a_scalar_hybrid_aarch64_asm.S": "faa96c4a2a3ea93ee3e34a4899136ddb8ef0c1dc01743e73e8cd77e6e0217877",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/keccakf1600_round_constants.c": "e5ddd2b144d4006bc515a7259dc85be96f2029bcff1ab8802e8aa683767adeb9",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/x1_scalar.h": "ee8a6d7b4cc2a4a2f1689046b62c93544eb47ff38c778d241758d3cc93ff7fb1",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/x1_v84a.h": "c76cf7696c9a4d71ad2644698c6c765ccaa00a61796ce31d52259709b39309e8",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/x2_v84a.h": "8929527bca6c792e597c728d8c64e5d32c83296a7cdc3c2e38a6eba9117b8f2a",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/x4_v8a_scalar.h": "f0312e005f0d5cd86d20ac3d2aa32c01821ca393a259e6e8237a30c794a9a54e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/x4_v8a_v84a_scalar.h": "b92b43ff80e8ad8cea89c4cfbf0a2aa823719dbbad86498a002da54fd618add5",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/api.h": "aae13759c11d342a2431f8b03f4d3026fb3e4b07357dc9589be60ddc222e5fac",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/mve.h": "2526d12b163b907e25ae0f043a6bfd0077dfe37191bb82612dbc8339726bceb3",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/src/fips202_native_armv81m.h": "ca26af0242b3909d82a41581384bf8bd660f5fe84b09a80e4b94addb735f054c",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/src/keccak_f1600_x4_mve.S": "8f4d36e09d9b3b7c125b61ae47f65025c44701a7f1ba9389f3582275241d84d6",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/src/keccak_f1600_x4_mve.c": "cc2f5a32ae2c5256088e17e04f89529ca3985baa6813ef4d2f0a971d8698a666",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/src/keccak_f1600_x4_state_extract_bytes_mve.S": "097d1d30e6e34fd660557bf5de3663243530efdf13e53b02ac36f87f7ccec973",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/src/keccak_f1600_x4_state_xor_bytes_mve.S": "53082d76147b94fc7fd61e25c1e61301a8067b44f89de1733bf0a513fe75059c",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/src/keccakf1600_round_constants.c": "a01c0948612bf393e6ba1e1db603474d929245be4a273a7b874b491f0e23e22b",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/auto.h": "61635e316529b3a0d3d2fdb146925eb37f57a09d241daf234fca73e529355d3e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/auto.h": "92e7849a71de906252146b43df8eefd2cd5be0d717df47d11acc090107686a55",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/keccak_f1600_x1_avx512.h": "ac8f85101c5c2d56f6e91e9cb6e4b88f5a3d5a968dbcfb64005d4c91b0efdcae",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/keccak_f1600_x4_avx2.h": "d574048906d70e3cb0c8921dd48bbe18cd384fd8ca476174e1eccf0fd18ba4a7",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/keccak_f1600_x4_avx512.h": "dde86f1a158e1b33571bd268b5a5440c4fd48560cde1e92e9663450ea0dabc87",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/src/fips202_native_x86_64.h": "16ba57687e57f2e2ee80566bf1c285b1bb0cb664153db4ecba1a44c34e202abf",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/src/keccak_f1600_x1_avx512_asm.S": "f16ab76dd74f3dad0a3b458818d72285305fbc3a47b72fe827666e9380170882",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/src/keccak_f1600_x4_avx2_asm.S": "042e6ad7d3e23fd16a94512d632cda18534c629208592346e23f1be7a3cd5b64",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/src/keccak_f1600_x4_avx512_asm.S": "d5183066f18a602578eaab327ff24999d16353c3db7106b01852ffac55ca74ed",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/src/keccakf1600_constants.c": "4e66cd6d7a0ced81f9f43699232f8e1f16a2a3104fea9bd660e3381a879f5b94",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/indcpa.c": "070dfc3b25d168229e0071bb7f3a0487cf5c54ed4841c3bf6bf38ededdc3eefa",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/indcpa.h": "ac6f47c959fdc97aa1882bca5f78ecfcee595ff21769f937866f2c1d1bf29109",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/kem.c": "3c803005468e55f4892b2238155b07646c5c43c5f49fb1c264255eb0f438d238",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/kem.h": "2a5e62dfa5832bf8bea323e23e83ed5f64bb94b7a250d6795d7ceb1c1bf8c322",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/meta.h": "0450be99712b6addb005007099c43317efb2e50c86af9e68c5f40b8524f953c8",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/aarch64_zetas.c": "539342d2158c33cb852b80a2dca9323c76b78e1bfce4512461d07eb41dce83a8",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/arith_native_aarch64.h": "673f27e6f9b9a94dc8383230287356d699e7ccff0b1e532159286bdc4427f7d2",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/compress_d5_table.c": "c05b362ba925283f3737343497bdea63af0282b13064acdee2c2a418d5a97794",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/decompress_d10_table.c": "8cf11ec9e501f837d5bd2c5c84638ce5917cc196f40f08ef2e6f1f130b107ace",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/decompress_d11_table.c": "6815f6f497a558ceaee7a76b0e6e6dbc7e69cebecaf07bf2b2f625ae69eb778e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/decompress_d4_table.c": "97ec45642dd186c1de35d95c5b32014110c65019c3f1de230faf69c173002e94",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/decompress_d5_table.c": "3e9b85f0cdc94da61b8759008c0652ebbb3539b736a54b43c0ef015e62d27dcb",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_intt_aarch64_asm.S": "937ea72407b2d577f9894a206bdf77539e002fab8c75bf463e9fb4143205710a",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_ntt_aarch64_asm.S": "ed9e59c0183ec9719606b4964ebe27b0cbdbccc43bfbc61a7496b935e25b0a7e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_compress_d10_aarch64_asm.S": "e78840070888c990d1e684bbb0906be0914e56a0873bc694e79cd8641c152e5c",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_compress_d11_aarch64_asm.S": "bb1ffc6a3eb5814407565a74f46aa59d34ae5c452a916e90d01d130c203a394d",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_compress_d4_aarch64_asm.S": "f738024119b33e1734948f44dc57d5a0a6e728d1e01d69ba5cbbf749351f86b3",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_compress_d5_aarch64_asm.S": "e4a510827150f95a90c89c3c80cccd8d9a3090e1a91e22f23620da8ecd788e1e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_decompress_d10_aarch64_asm.S": "370773d958bf040541d5f02be367e4e6bddc28ec9d011743e14f5759d28ee2a5",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_decompress_d11_aarch64_asm.S": "697b58a5667d77f2abe0ccc2ff729f69913b02755550c219c10e7b20243da19a",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_decompress_d4_aarch64_asm.S": "5d2edf714156c408bc731ffea1d32597f1108fa10db3cbe39d5637480b5a1cf6",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_decompress_d5_aarch64_asm.S": "9e7f5a11b56e301bb762df09617be601555e46acba6fcd76c345dbddc6cba319",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_frombytes_aarch64_asm.S": "1f169ba9b3fa765a5c289001baea0590c924bbb5d154b2d091d2b90b812f11e5",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_mulcache_compute_aarch64_asm.S": "5d601667cdf30e50644ea2e4fbfd4e12a2d8f861b472a3159e364053aa887d7e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_reduce_aarch64_asm.S": "966ce727073052bdad8f2756df93d6b5086e32622b8f6c87d8e57ba6f44b7d5c",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_tobytes_aarch64_asm.S": "32917f1860ced44084a9ccc32900ef15cd77b5d6536f2c76751487b2a345f1d3",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_tomont_aarch64_asm.S": "3d57fd69ec15859c4395e4142db07706bdc050f1b82f30ac644628df45c0527d",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k2_aarch64_asm.S": "359fb504426df1a10cd8db72eb798736842b09cedb0a9dc4c9b68728587e5747",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k3_aarch64_asm.S": "63809039452ec843d4d06f8b785f7148a8ee5c13b54ebe7a379d2833f44d8b80",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k4_aarch64_asm.S": "2b76d11a416a8043c414905d4aa470d42cf606cc37edbef8731fb652072d781a",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_rej_uniform_aarch64_asm.S": "6a05d2cbc0790c0824f7fd4cb4b7c25a30f799a64553925a29c6b4d0d885fded",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/rej_uniform_table.c": "0f4e7024475acf7cc84adc8c013356fd650e312b9ea8855da32fa1531f4af7f7",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/api.h": "9df7a96b91dd3bae826e0c14e003b82e6317e8b389916e003214bef3b454f4c7",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/meta.h": "7b744b5383d9a44d097f6129b7512bf9d6c90c0fb8bcd04d17cc892de4828c4a",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/meta.h": "8234bf791b3753228ae4164f1870a92c3efd58e9558d20d05bb6ba2e5c0fd052",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/arith_native_ppc64le.h": "b94d43b490221dacf65e96a132350e3f6edfcd759411dbad78967c0344e8f8e3",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/consts.c": "596f705bd3f3389e8d56a370b26d1fd40450b16864a711fa3ea0c033728ad50d",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/consts.h": "6da9424313bb9fbb1c0f366df9c058e6464023732c09185be5f829791b6cf12e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/mlkem_intt_ppc_asm.S": "8112f99ab7d91e23fcc06e219c2e688f12025e5cdf480a28222911a494e73a28",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/mlkem_ntt_ppc_asm.S": "43636938304c4fc782ecc615782324326d32b5faa0299215a2ff48f79697b6f2",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/mlkem_poly_tomont_ppc_asm.S": "2fe98b3eef95883cc9e248d213f5b9bc3182368cc62faed786549718d4f6c08b",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/mlkem_reduce_ppc_asm.S": "43f22fdb5587bea7db703489a1afd4985f227c2fdcde878ad9f748455cc6c37f",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/meta.h": "d644fbf0dc4361005be16f1cfeb41fb97e2cbf24dd9b449e45569897901fe54e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/arith_native_riscv64.h": "4ca2e31574725008a9753ebc35ed1ba2702eb55c6028923a6a33a0beb84a738d",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/rv64v_debug.c": "f217662fae7bc0b6639ab79237469d078dde794ed1c97c1eb1601bff7a191e7c",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/rv64v_debug.h": "a29c72e56ab022a44003ee3f3b618cbd223ad4ade40815cc2f897eefbbd3f593",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/rv64v_izetas.inc": "d29ca53fe5a70fcc2dcb3227bff3d92c37e0c35f14f995635026effc7f612422",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/rv64v_poly.c": "1773281af5e6f0b033be17a4dbc298ce1a2e643339718c61e03780b9cc6e0622",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/rv64v_zetas.inc": "34ceb2ecb5cdc4f03b830029a31b06ba44efa6bc0e8e615d45277765c57388e4",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/rv64v_zetas_basemul.inc": "093d13133e258b9c362e2db0fea19b1d201877a9e1e7e014174a693d9862f5df",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/meta.h": "6372d96c52745fe35ce3dddb9803c13c7d0930a41b4de1beebde9eae4b6334c7",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/arith_native_x86_64.h": "ef1d20d619a9a5a5c38c96dbb53016d42d2d53c906b1184b2a21999c63bf07a7",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/compress_consts.c": "d6cf85fb275e35f5bb84f1d17ea3fcd216741160f84a0963deaf2b82ffbba641",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/compress_consts.h": "b801a347a9eaa4f3e75ee162374d83ef8fac5e405361cf8379625ab718c811e4",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/consts.c": "92b37dd2361425c2816f624a982b64bbb4b4a7563f02604470c7541a83acf435",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/consts.h": "f0046a67ebd4195f6180b179c0fe329c1bbfddc37203825a5ebf0dffa7991e15",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_intt_avx2_asm.S": "26e0115805c0ec5d7fb0ac3fa54a57723956f0fe7b4eb28fb842f08f7df038c9",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_ntt_avx2_asm.S": "15792b0f45b52880e8a7d9f2c3d7e9e20dd1df46b8c6977d7db0657ddfafb05b",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_nttfrombytes_avx2_asm.S": "8b23017d4e6fc8d84407ea2d54c10018311daf7e8899686cb74d12a3b74b3836",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_ntttobytes_avx2_asm.S": "9aef928578926850197dcfb990993eadf54d5ed971a1d15a482da5fc05f97bcb",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_nttunpack_avx2_asm.S": "3b74029cb49e32e9d58e6265868f2545712facfd4a06cddac9f3ed0459d6d803",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_compress_d10_avx2_asm.S": "37b505c16048520c5b3459eabcabbbeb2a9a3ad883a7fec148309033650503e2",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_compress_d11_avx2_asm.S": "4b9bd7cfd332df4f43e5ce52849f9ed982c2fe541d4cef779c09a2dff1e2a1bb",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_compress_d4_avx2_asm.S": "fde29d1950d916e485f398fa3a4682505f013bc60274e05991e7a90175386d81",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_compress_d5_avx2_asm.S": "ad44141b6aee6d8d9aba66f97e53bfeb271e0da03e2692e1aed0a7b37ff0888d",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_decompress_d10_avx2_asm.S": "9ada3438e3eb515d2e2916bb962e4ebec0d5712f1e07ad8cda0f106b522fa3bc",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_decompress_d11_avx2_asm.S": "1994006e3588f8e31b04583d15d139e9b6584751a46e4416eef7e38e0791455b",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_decompress_d4_avx2_asm.S": "77799d88abce8bbc0aa1555b228524ba845fe69d527d9b1b995ddfc27e145e40",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_decompress_d5_avx2_asm.S": "0b10e30f42f7ae441b956d7a59f57daf0a876e844fb4af4067561a468bf64a37",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_mulcache_compute_avx2_asm.S": "95176eebeec7abf60302758c9e3d112245b12f8bf8e163215b5afdb1f7a2d7d1",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k2_avx2_asm.S": "7ea353706705e5bc6ee3ab0f99a1d7eebcc175617fd87da4959b79c8a7f01b13",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k3_avx2_asm.S": "ff8fb86b23c2e4e653b975d371be87abedf70d8a9cee36219d4f5b4ff0273071",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k4_avx2_asm.S": "e8208ceca3e049cdd2e2c02e0112871c31033cab382474124f7b8576193523c3",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_reduce_avx2_asm.S": "ac1dc2a1738213475d270df1a602b2899aa153fcda8fdd0ba43f9c97713e1e76",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_rej_uniform_avx2_asm.S": "cb4ce3b030b48323232d06b301b1464074a235aa2a7be1037c56592e0a175ac3",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_tomont_avx2_asm.S": "22281632c15d65bbef6cb5aef4f378c13bf2833ed43b5a52374b6ff999f27efc",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/rej_uniform_table.c": "be662d58c00fdfc8dfa14bdaf580f7af0c21ffb3211eba5e6a89654ab34afa22",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/params.h": "450fe3e0e50496921920473ae4321660f178c23d51f1453f3c537ee63c4158cb",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/poly.c": "f0e0643a2c3743181b7927a9d47af0930ce7870a9d79671f64e6089fe028982e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/poly.h": "86224c6d1e7ec5a4c0dcd829ae90c0cb43b4855d84dd719973d47e71b8e962d4",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/poly_k.c": "5658b2be341bc2755cb81fc984587092156c864241e2d7c26448b635ac0e1ca5",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/poly_k.h": "9f083dd7d3c0e34d3b3389749b2a5339809021b799f7c5c98071024de0f1a68e",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/randombytes.h": "137eb6e5854b8e58c2caec6eea86530c8e7495706f6f5b3e007e25a9875e164f",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/sampling.c": "9263037c401d0cc4130a6f0dba76299d170b498c330f5d5c32b5ae5921bacd5f",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/sampling.h": "d25df90afc96a02a794dcb737236b2cb42cbd2db411ccaf274cf5ea3bf5e3c87",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/symmetric.h": "168d0ec3bf50bd45cb0a103d7984e9ccf52f78697718b7e85efdf1beda7abc95",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/sys.h": "1e5fcbfc8e7b778ae7247f0e954ef68f8a04a3a5a93f21e2ed431d423f3b22db",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/verify.c": "f8f89f1b8c8e5811ce134c0d90fb7828027336afeed231dc3ccb7ee6b73b9335",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/verify.h": "b11810adac3ded928115f9f78b6784bdacc3827e29809631262b9a8c4d4f9d1a",
+      "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/zetas.inc": "303d1abccc4757d49a5c8df5f88080fefef617b7360056db5311bd94354096d4",
+      "research/mlkem-forward-ntt/config.h": "5eb67b8f65b9c2ac3af64f7c3e3c90fd4bb59ad949236e908585340f2c070285",
+      "research/mlkem-forward-ntt/fixture.c": "0f446224efe93b701cf19ba7c5c76125e259d973e710e360e359edd00ddf6b51",
+      "research/mlkem-forward-ntt/keccak_avx512.h": "fb8eb80d13817bb5d41aeee11f40f37deca517b036bf6850705024752163b450",
+      "research/mlkem-forward-ntt/keccak_sse2.h": "a486f66fd2816881a5ad2955a459e304924d26846eb00e57adafe925e79dec64",
+      "research/mlkem-forward-ntt/montgomery_twiddles.h": "598e7efd823eaae3a20abe7fb60b8642cd6c8df038ff31fb820283477c3cb1a1",
+      "research/mlkem-forward-ntt/profile.h": "52ab2ae47ee9eb796f63c9173f05af2551025a3623e9d41bd77be01bf2b9fc84",
+      "research/mlkem-forward-ntt/twiddles.h": "8e0d3ffeac4edc053a49089b83685c27bbab66f856e7734af483e2dee2383cb9",
+      "research/mlkem-forward-ntt/verify.py": "3c21e5196c5dbe24f4b8be62f9cab72e54e23d849be6703300844715258309a6"
+    },
+    "input_manifest_sha256": "8049e785f015ed229a2aaf4c899041c8b74828cdffcb36570d9a489ef45100c0"
+  },
+  "comparison_input_sha256": {
+    "research/mlkem-backend-comparison/compare.py": "c992c08cd36457563aaae1dd852f56455b9be96695b1d697f63d6721ffe23894",
+    "research/mlkem-backend-comparison/upstream_config.h": "df5cf2a7c0c86cbabbe50f7b0a65dcc7ca743695969baa4e01cbb6d111c372e6",
+    "research/mlkem-backend-comparison/upstream_fips512.h": "fdd46fc7f8a6e2004513dc5149659e5554ddcceea96f38041cb19c75123afd1b"
+  },
+  "library_sha256": {
+    "upstream-avx2": "48a8ecd39c6196eb98072ba489309c4f08e010e6b9aba578bb44b9f35103dcb4",
+    "upstream-arith-keccak-avx512": "80f3335b872cf148f29e0492704537db2805bd559e5819adac1dae73d69a21fb",
+    "upstream-avx512-x4": "a1debd5f454e49a619c6ebc3467504518f2c2b6e71f6387b84e1001f912ddde5",
+    "upstream-avx512-x1-x4": "f782b756dfe39c37f5cd30a8cbd2c5a2820bfce565cc2ecad902977dc482fe7a",
+    "research-transpose": "1f29adfd771df5b6e93216202316dab1e1743552620c651ec1c95e9ee6a1171d",
+    "research-inplace": "889243d7b9acd1b5cc50b9da683140d0c414031fe54601a333b1bec42b9d2d68",
+    "research-transpose-inplace": "56e08f9d3f1a460926ebc7608cd2090b73918fac75ba3417d4f15dd42c97281d"
+  },
+  "raw_report_sha256": {
+    "benchmark-1.json": "3d44748b1d1209049f7735de80c831effbf32edd64c7dca3d384f39139577475",
+    "benchmark-2.json": "4b097e166f56ee206112560d71c296d2090b6c2b5f31fa7b127ea851811f50e8",
+    "ubsan.json": "07aaced925c5d6f7ede1f6c484e22dbc294c1e5d40b61c45b8ca4afcbda1a7ff"
+  },
+  "repetitions": {
+    "1": {
+      "512-keyGen": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.1081566867045642,
+          "paired_median_bootstrap_95_percent": [
+            1.0819284471603854,
+            1.1646286727939426
+          ],
+          "candidate_wins": 25,
+          "reference_median_ns": 7204.03515625,
+          "candidate_median_ns": 6561.423828125
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.0288196328858505,
+          "paired_median_bootstrap_95_percent": [
+            1.0088511538648153,
+            1.1026130753438665
+          ],
+          "candidate_wins": 21,
+          "reference_median_ns": 6694.28125,
+          "candidate_median_ns": 6561.423828125
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 1.0285943417347005,
+          "paired_median_bootstrap_95_percent": [
+            0.952028397969353,
+            1.051077746337397
+          ],
+          "candidate_wins": 16,
+          "reference_median_ns": 6546.16796875,
+          "candidate_median_ns": 6561.423828125
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.9691232017065827,
+          "paired_median_bootstrap_95_percent": [
+            0.9251632981933412,
+            0.9924758001590471
+          ],
+          "candidate_wins": 10,
+          "reference_median_ns": 6342.068359375,
+          "candidate_median_ns": 6561.423828125
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.032089413171071,
+          "paired_median_bootstrap_95_percent": [
+            1.005559346210622,
+            1.0426585343191344
+          ],
+          "candidate_wins": 21,
+          "reference_median_ns": 6747.798828125,
+          "candidate_median_ns": 6561.423828125
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.0203341958560097,
+          "paired_median_bootstrap_95_percent": [
+            0.9890951880579577,
+            1.0482432159501383
+          ],
+          "candidate_wins": 20,
+          "reference_median_ns": 6669.517578125,
+          "candidate_median_ns": 6561.423828125
+        }
+      },
+      "512-encap": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.1132800187439087,
+          "paired_median_bootstrap_95_percent": [
+            1.103308441647976,
+            1.1217954590955517
+          ],
+          "candidate_wins": 28,
+          "reference_median_ns": 7748.25,
+          "candidate_median_ns": 6907.0078125
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.0385406598914684,
+          "paired_median_bootstrap_95_percent": [
+            1.016483214204722,
+            1.0561021055476272
+          ],
+          "candidate_wins": 23,
+          "reference_median_ns": 7210.119140625,
+          "candidate_median_ns": 6907.0078125
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 1.0010083628748885,
+          "paired_median_bootstrap_95_percent": [
+            0.9672465864729977,
+            1.0053672557358955
+          ],
+          "candidate_wins": 16,
+          "reference_median_ns": 6910.83984375,
+          "candidate_median_ns": 6907.0078125
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.9528966766734772,
+          "paired_median_bootstrap_95_percent": [
+            0.9455443373784546,
+            0.9595136250090909
+          ],
+          "candidate_wins": 5,
+          "reference_median_ns": 6606.513671875,
+          "candidate_median_ns": 6907.0078125
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.0210508160893275,
+          "paired_median_bootstrap_95_percent": [
+            0.9993625916857964,
+            1.031115890691721
+          ],
+          "candidate_wins": 20,
+          "reference_median_ns": 7069.244140625,
+          "candidate_median_ns": 6907.0078125
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.0324079287237562,
+          "paired_median_bootstrap_95_percent": [
+            1.010405166590752,
+            1.0549096988226405
+          ],
+          "candidate_wins": 23,
+          "reference_median_ns": 7214.44140625,
+          "candidate_median_ns": 6907.0078125
+        }
+      },
+      "512-decap": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.1124278538801202,
+          "paired_median_bootstrap_95_percent": [
+            1.056707818157633,
+            1.1415155811587698
+          ],
+          "candidate_wins": 26,
+          "reference_median_ns": 10818.162109375,
+          "candidate_median_ns": 9700.00390625
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.015768624462167,
+          "paired_median_bootstrap_95_percent": [
+            0.977664715824454,
+            1.0569552631691264
+          ],
+          "candidate_wins": 19,
+          "reference_median_ns": 9920.1953125,
+          "candidate_median_ns": 9700.00390625
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 1.008937307851484,
+          "paired_median_bootstrap_95_percent": [
+            0.9829065279782702,
+            1.0263264439057307
+          ],
+          "candidate_wins": 19,
+          "reference_median_ns": 9586.4921875,
+          "candidate_median_ns": 9700.00390625
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.9205124083599385,
+          "paired_median_bootstrap_95_percent": [
+            0.8957703396087985,
+            0.969458466175477
+          ],
+          "candidate_wins": 7,
+          "reference_median_ns": 9149.763671875,
+          "candidate_median_ns": 9700.00390625
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.022540865600489,
+          "paired_median_bootstrap_95_percent": [
+            0.9753238238482137,
+            1.0565156459143692
+          ],
+          "candidate_wins": 19,
+          "reference_median_ns": 9882.580078125,
+          "candidate_median_ns": 9700.00390625
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 0.9970384241704072,
+          "paired_median_bootstrap_95_percent": [
+            0.9774938914901093,
+            1.0263451808368138
+          ],
+          "candidate_wins": 15,
+          "reference_median_ns": 9815.87890625,
+          "candidate_median_ns": 9700.00390625
+        }
+      },
+      "768-keyGen": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.1304740848521364,
+          "paired_median_bootstrap_95_percent": [
+            1.0674639884308743,
+            1.1366758410185902
+          ],
+          "candidate_wins": 28,
+          "reference_median_ns": 10959.56640625,
+          "candidate_median_ns": 9900.986328125
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.0032796639043051,
+          "paired_median_bootstrap_95_percent": [
+            0.982308008435486,
+            1.1018861947219896
+          ],
+          "candidate_wins": 16,
+          "reference_median_ns": 10260.958984375,
+          "candidate_median_ns": 9900.986328125
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 0.9933119519961223,
+          "paired_median_bootstrap_95_percent": [
+            0.952077803502643,
+            1.0186473794478565
+          ],
+          "candidate_wins": 15,
+          "reference_median_ns": 9827.126953125,
+          "candidate_median_ns": 9900.986328125
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.9289612733937265,
+          "paired_median_bootstrap_95_percent": [
+            0.8830650366705368,
+            0.948569002578289
+          ],
+          "candidate_wins": 5,
+          "reference_median_ns": 8969.2421875,
+          "candidate_median_ns": 9900.986328125
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.0175074366461523,
+          "paired_median_bootstrap_95_percent": [
+            0.9750179694986816,
+            1.0352975530593564
+          ],
+          "candidate_wins": 19,
+          "reference_median_ns": 9987.384765625,
+          "candidate_median_ns": 9900.986328125
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.018074011142442,
+          "paired_median_bootstrap_95_percent": [
+            0.9789536797352308,
+            1.0398138191883717
+          ],
+          "candidate_wins": 18,
+          "reference_median_ns": 10149.974609375,
+          "candidate_median_ns": 9900.986328125
+        }
+      },
+      "768-encap": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.1262833081639114,
+          "paired_median_bootstrap_95_percent": [
+            1.1049165267299033,
+            1.1501517540416897
+          ],
+          "candidate_wins": 29,
+          "reference_median_ns": 11998.58203125,
+          "candidate_median_ns": 10548.5390625
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.040099856156708,
+          "paired_median_bootstrap_95_percent": [
+            1.0253843321279894,
+            1.0555025089859194
+          ],
+          "candidate_wins": 25,
+          "reference_median_ns": 10942.4296875,
+          "candidate_median_ns": 10548.5390625
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 1.0282342947889354,
+          "paired_median_bootstrap_95_percent": [
+            1.0010833896249618,
+            1.050785977652059
+          ],
+          "candidate_wins": 21,
+          "reference_median_ns": 10766.830078125,
+          "candidate_median_ns": 10548.5390625
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.9413532662912206,
+          "paired_median_bootstrap_95_percent": [
+            0.9163610104545484,
+            0.95531270912667
+          ],
+          "candidate_wins": 5,
+          "reference_median_ns": 9873.48046875,
+          "candidate_median_ns": 10548.5390625
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.0173311858556437,
+          "paired_median_bootstrap_95_percent": [
+            0.9925399101257191,
+            1.0470138457189164
+          ],
+          "candidate_wins": 19,
+          "reference_median_ns": 10739.599609375,
+          "candidate_median_ns": 10548.5390625
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.0507742427377904,
+          "paired_median_bootstrap_95_percent": [
+            1.0276923848458663,
+            1.0887678131174485
+          ],
+          "candidate_wins": 25,
+          "reference_median_ns": 11152.51171875,
+          "candidate_median_ns": 10548.5390625
+        }
+      },
+      "768-decap": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.084478280361181,
+          "paired_median_bootstrap_95_percent": [
+            1.0769166955739595,
+            1.0918966550775049
+          ],
+          "candidate_wins": 30,
+          "reference_median_ns": 14885.15625,
+          "candidate_median_ns": 13614.572265625
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.0243542704135469,
+          "paired_median_bootstrap_95_percent": [
+            1.0071248998594013,
+            1.0372211019491966
+          ],
+          "candidate_wins": 23,
+          "reference_median_ns": 14277.103515625,
+          "candidate_median_ns": 13614.572265625
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 1.011863006932692,
+          "paired_median_bootstrap_95_percent": [
+            1.001542664408723,
+            1.0248051146806494
+          ],
+          "candidate_wins": 21,
+          "reference_median_ns": 13852.533203125,
+          "candidate_median_ns": 13614.572265625
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.9355769450584621,
+          "paired_median_bootstrap_95_percent": [
+            0.9199057507975524,
+            0.9485092800779482
+          ],
+          "candidate_wins": 4,
+          "reference_median_ns": 12813.4140625,
+          "candidate_median_ns": 13614.572265625
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.0131817965874996,
+          "paired_median_bootstrap_95_percent": [
+            0.9972189815353862,
+            1.0257679903620456
+          ],
+          "candidate_wins": 20,
+          "reference_median_ns": 13739.15625,
+          "candidate_median_ns": 13614.572265625
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.020065824919599,
+          "paired_median_bootstrap_95_percent": [
+            1.0012094454621225,
+            1.0320408791006876
+          ],
+          "candidate_wins": 21,
+          "reference_median_ns": 14040.298828125,
+          "candidate_median_ns": 13614.572265625
+        }
+      },
+      "1024-keyGen": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.182131404722846,
+          "paired_median_bootstrap_95_percent": [
+            1.168226553469497,
+            1.2098990995984609
+          ],
+          "candidate_wins": 30,
+          "reference_median_ns": 14453.23046875,
+          "candidate_median_ns": 12121.328125
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.057088002869087,
+          "paired_median_bootstrap_95_percent": [
+            1.0494663943953355,
+            1.0763030264948668
+          ],
+          "candidate_wins": 29,
+          "reference_median_ns": 12927.650390625,
+          "candidate_median_ns": 12121.328125
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 1.0028270876292973,
+          "paired_median_bootstrap_95_percent": [
+            0.9965452982857379,
+            1.0228539898740272
+          ],
+          "candidate_wins": 16,
+          "reference_median_ns": 12340.548828125,
+          "candidate_median_ns": 12121.328125
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.9529696141435083,
+          "paired_median_bootstrap_95_percent": [
+            0.9485651599875737,
+            0.9649380244235448
+          ],
+          "candidate_wins": 2,
+          "reference_median_ns": 11634.70703125,
+          "candidate_median_ns": 12121.328125
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.0329864726941989,
+          "paired_median_bootstrap_95_percent": [
+            1.0209366772153596,
+            1.040480024164298
+          ],
+          "candidate_wins": 23,
+          "reference_median_ns": 12610.451171875,
+          "candidate_median_ns": 12121.328125
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.040344684638056,
+          "paired_median_bootstrap_95_percent": [
+            1.0366678375538985,
+            1.0604582758264391
+          ],
+          "candidate_wins": 26,
+          "reference_median_ns": 12712.146484375,
+          "candidate_median_ns": 12121.328125
+        }
+      },
+      "1024-encap": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.1648171220549015,
+          "paired_median_bootstrap_95_percent": [
+            1.1568905094822441,
+            1.183703140280668
+          ],
+          "candidate_wins": 27,
+          "reference_median_ns": 15736.3359375,
+          "candidate_median_ns": 13219.609375
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.0501006924587577,
+          "paired_median_bootstrap_95_percent": [
+            1.0375675318372426,
+            1.0635445407778994
+          ],
+          "candidate_wins": 24,
+          "reference_median_ns": 13969.2109375,
+          "candidate_median_ns": 13219.609375
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 0.999812338232878,
+          "paired_median_bootstrap_95_percent": [
+            0.9780608091667381,
+            1.0124286755431309
+          ],
+          "candidate_wins": 15,
+          "reference_median_ns": 13523.09375,
+          "candidate_median_ns": 13219.609375
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.952551548067206,
+          "paired_median_bootstrap_95_percent": [
+            0.9485184228047787,
+            0.9567084543663728
+          ],
+          "candidate_wins": 4,
+          "reference_median_ns": 12622.853515625,
+          "candidate_median_ns": 13219.609375
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.0305046014290473,
+          "paired_median_bootstrap_95_percent": [
+            1.0159685475143336,
+            1.0347480846511206
+          ],
+          "candidate_wins": 23,
+          "reference_median_ns": 13643.427734375,
+          "candidate_median_ns": 13219.609375
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.0367884032468908,
+          "paired_median_bootstrap_95_percent": [
+            1.0326672259102012,
+            1.0426475308584104
+          ],
+          "candidate_wins": 24,
+          "reference_median_ns": 13932.59375,
+          "candidate_median_ns": 13219.609375
+        }
+      },
+      "1024-decap": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.1241880253574124,
+          "paired_median_bootstrap_95_percent": [
+            1.1177795089232372,
+            1.1332651539224632
+          ],
+          "candidate_wins": 30,
+          "reference_median_ns": 19836.5546875,
+          "candidate_median_ns": 17766.3359375
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.0364590735612653,
+          "paired_median_bootstrap_95_percent": [
+            1.0316627011577593,
+            1.0607190774891428
+          ],
+          "candidate_wins": 28,
+          "reference_median_ns": 18498.8828125,
+          "candidate_median_ns": 17766.3359375
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 0.9996305280736418,
+          "paired_median_bootstrap_95_percent": [
+            0.9925425711599803,
+            1.010977851736457
+          ],
+          "candidate_wins": 15,
+          "reference_median_ns": 17843.7578125,
+          "candidate_median_ns": 17766.3359375
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.9312487350434006,
+          "paired_median_bootstrap_95_percent": [
+            0.9282436623233273,
+            0.9378684595994886
+          ],
+          "candidate_wins": 4,
+          "reference_median_ns": 16522.76953125,
+          "candidate_median_ns": 17766.3359375
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.015002924978331,
+          "paired_median_bootstrap_95_percent": [
+            1.0053643228153348,
+            1.0247657816516478
+          ],
+          "candidate_wins": 23,
+          "reference_median_ns": 18182.5078125,
+          "candidate_median_ns": 17766.3359375
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.0301037833058473,
+          "paired_median_bootstrap_95_percent": [
+            1.0184658606337944,
+            1.0386866664526617
+          ],
+          "candidate_wins": 26,
+          "reference_median_ns": 18418.037109375,
+          "candidate_median_ns": 17766.3359375
+        }
+      },
+      "four-state-permutation": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.6383345729186434,
+          "paired_median_bootstrap_95_percent": [
+            1.5279468803891185,
+            1.6789194686442508
+          ],
+          "candidate_wins": 31,
+          "reference_median_ns": 471.435546875,
+          "candidate_median_ns": 293.46142578125
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.1158395443307043,
+          "paired_median_bootstrap_95_percent": [
+            1.049406332153633,
+            1.1772404013725468
+          ],
+          "candidate_wins": 26,
+          "reference_median_ns": 329.09375,
+          "candidate_median_ns": 293.46142578125
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 0.9482176154599217,
+          "paired_median_bootstrap_95_percent": [
+            0.8905572276154837,
+            1.0127134327593503
+          ],
+          "candidate_wins": 13,
+          "reference_median_ns": 280.868896484375,
+          "candidate_median_ns": 293.46142578125
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.9700213029136888,
+          "paired_median_bootstrap_95_percent": [
+            0.9339752115226804,
+            1.0060560469493003
+          ],
+          "candidate_wins": 12,
+          "reference_median_ns": 280.191650390625,
+          "candidate_median_ns": 293.46142578125
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.1011162645397679,
+          "paired_median_bootstrap_95_percent": [
+            0.9973148960386856,
+            1.1192271796111275
+          ],
+          "candidate_wins": 20,
+          "reference_median_ns": 313.92431640625,
+          "candidate_median_ns": 293.46142578125
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.1269679111986042,
+          "paired_median_bootstrap_95_percent": [
+            1.081056786419425,
+            1.2116866739551648
+          ],
+          "candidate_wins": 25,
+          "reference_median_ns": 337.438720703125,
+          "candidate_median_ns": 293.46142578125
+        }
+      }
+    },
+    "2": {
+      "512-keyGen": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.1417941707138004,
+          "paired_median_bootstrap_95_percent": [
+            1.102014916942721,
+            1.1689773807278243
+          ],
+          "candidate_wins": 26,
+          "reference_median_ns": 7381.224609375,
+          "candidate_median_ns": 6518.017578125
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.0567347841093624,
+          "paired_median_bootstrap_95_percent": [
+            1.0426033605765268,
+            1.074592399243915
+          ],
+          "candidate_wins": 23,
+          "reference_median_ns": 6901.04296875,
+          "candidate_median_ns": 6518.017578125
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 1.0124175600929066,
+          "paired_median_bootstrap_95_percent": [
+            0.9557872095489109,
+            1.0532932965728699
+          ],
+          "candidate_wins": 17,
+          "reference_median_ns": 6551.87890625,
+          "candidate_median_ns": 6518.017578125
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.9616774550711495,
+          "paired_median_bootstrap_95_percent": [
+            0.9240113187369102,
+            0.9855904212270608
+          ],
+          "candidate_wins": 8,
+          "reference_median_ns": 6274.62109375,
+          "candidate_median_ns": 6518.017578125
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.0338646771633588,
+          "paired_median_bootstrap_95_percent": [
+            0.9986539799729075,
+            1.0455010077167053
+          ],
+          "candidate_wins": 20,
+          "reference_median_ns": 6640.373046875,
+          "candidate_median_ns": 6518.017578125
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.0311603236891598,
+          "paired_median_bootstrap_95_percent": [
+            0.9983072293127827,
+            1.0654937531867001
+          ],
+          "candidate_wins": 20,
+          "reference_median_ns": 6758.052734375,
+          "candidate_median_ns": 6518.017578125
+        }
+      },
+      "512-encap": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.1178161750575766,
+          "paired_median_bootstrap_95_percent": [
+            1.0996911793915176,
+            1.1502164470255563
+          ],
+          "candidate_wins": 31,
+          "reference_median_ns": 7909.509765625,
+          "candidate_median_ns": 7062.810546875
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.032507202761335,
+          "paired_median_bootstrap_95_percent": [
+            1.0099820750403992,
+            1.092010908076836
+          ],
+          "candidate_wins": 22,
+          "reference_median_ns": 7373.595703125,
+          "candidate_median_ns": 7062.810546875
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 1.026330510341818,
+          "paired_median_bootstrap_95_percent": [
+            0.9716992084543105,
+            1.043381447992772
+          ],
+          "candidate_wins": 16,
+          "reference_median_ns": 7112.984375,
+          "candidate_median_ns": 7062.810546875
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.93702433930139,
+          "paired_median_bootstrap_95_percent": [
+            0.9136365574336497,
+            0.9581122331627717
+          ],
+          "candidate_wins": 4,
+          "reference_median_ns": 6657.83984375,
+          "candidate_median_ns": 7062.810546875
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.03012086762896,
+          "paired_median_bootstrap_95_percent": [
+            0.9976884994174133,
+            1.0551747306406425
+          ],
+          "candidate_wins": 20,
+          "reference_median_ns": 7200.326171875,
+          "candidate_median_ns": 7062.810546875
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.0178566086132375,
+          "paired_median_bootstrap_95_percent": [
+            0.9965025675316641,
+            1.0300620870049777
+          ],
+          "candidate_wins": 19,
+          "reference_median_ns": 7201.009765625,
+          "candidate_median_ns": 7062.810546875
+        }
+      },
+      "512-decap": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.093974525220293,
+          "paired_median_bootstrap_95_percent": [
+            1.0568892981369642,
+            1.1168704035210113
+          ],
+          "candidate_wins": 27,
+          "reference_median_ns": 10639.423828125,
+          "candidate_median_ns": 9610.318359375
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.0170249044331374,
+          "paired_median_bootstrap_95_percent": [
+            0.9917486758330814,
+            1.0401658857978602
+          ],
+          "candidate_wins": 20,
+          "reference_median_ns": 9773.37890625,
+          "candidate_median_ns": 9610.318359375
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 1.0091838545118437,
+          "paired_median_bootstrap_95_percent": [
+            1.0004540116198173,
+            1.041154696201844
+          ],
+          "candidate_wins": 21,
+          "reference_median_ns": 9733.474609375,
+          "candidate_median_ns": 9610.318359375
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.9321620583265792,
+          "paired_median_bootstrap_95_percent": [
+            0.8999441346394997,
+            0.9485632830072508
+          ],
+          "candidate_wins": 2,
+          "reference_median_ns": 8884.95703125,
+          "candidate_median_ns": 9610.318359375
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.0186218890470613,
+          "paired_median_bootstrap_95_percent": [
+            0.9707271378724159,
+            1.0440946152181898
+          ],
+          "candidate_wins": 19,
+          "reference_median_ns": 9737.15234375,
+          "candidate_median_ns": 9610.318359375
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.0264662960749567,
+          "paired_median_bootstrap_95_percent": [
+            1.0008238330565313,
+            1.0506828379867226
+          ],
+          "candidate_wins": 21,
+          "reference_median_ns": 10085.416015625,
+          "candidate_median_ns": 9610.318359375
+        }
+      },
+      "768-keyGen": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.137956447104712,
+          "paired_median_bootstrap_95_percent": [
+            1.0916636594697022,
+            1.1658218282611952
+          ],
+          "candidate_wins": 31,
+          "reference_median_ns": 11128.447265625,
+          "candidate_median_ns": 9970.2421875
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.0374416192526066,
+          "paired_median_bootstrap_95_percent": [
+            1.010558804753657,
+            1.0779439221936031
+          ],
+          "candidate_wins": 22,
+          "reference_median_ns": 10196.328125,
+          "candidate_median_ns": 9970.2421875
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 1.0042663496138018,
+          "paired_median_bootstrap_95_percent": [
+            0.9762002641881133,
+            1.0430844461795008
+          ],
+          "candidate_wins": 17,
+          "reference_median_ns": 10000.306640625,
+          "candidate_median_ns": 9970.2421875
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.9472994243514086,
+          "paired_median_bootstrap_95_percent": [
+            0.9203505551801688,
+            0.9813234641929816
+          ],
+          "candidate_wins": 7,
+          "reference_median_ns": 9321.404296875,
+          "candidate_median_ns": 9970.2421875
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.0298275519446216,
+          "paired_median_bootstrap_95_percent": [
+            1.0015410347595746,
+            1.0538639692638927
+          ],
+          "candidate_wins": 21,
+          "reference_median_ns": 10130.521484375,
+          "candidate_median_ns": 9970.2421875
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.0400630909500541,
+          "paired_median_bootstrap_95_percent": [
+            1.0156687071399877,
+            1.0676776974471551
+          ],
+          "candidate_wins": 23,
+          "reference_median_ns": 10395.2421875,
+          "candidate_median_ns": 9970.2421875
+        }
+      },
+      "768-encap": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.1440666421787473,
+          "paired_median_bootstrap_95_percent": [
+            1.1268640740154379,
+            1.1821390205992879
+          ],
+          "candidate_wins": 30,
+          "reference_median_ns": 12040.67578125,
+          "candidate_median_ns": 10486.59375
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.0643783985541264,
+          "paired_median_bootstrap_95_percent": [
+            1.0299958814987054,
+            1.0911449440288277
+          ],
+          "candidate_wins": 23,
+          "reference_median_ns": 11084.943359375,
+          "candidate_median_ns": 10486.59375
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 1.043002086563098,
+          "paired_median_bootstrap_95_percent": [
+            1.0149600703099626,
+            1.0634016964659094
+          ],
+          "candidate_wins": 24,
+          "reference_median_ns": 10943.537109375,
+          "candidate_median_ns": 10486.59375
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.9547220838163102,
+          "paired_median_bootstrap_95_percent": [
+            0.9411556470123299,
+            0.9882258757259164
+          ],
+          "candidate_wins": 10,
+          "reference_median_ns": 10044.59375,
+          "candidate_median_ns": 10486.59375
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.05118704174266,
+          "paired_median_bootstrap_95_percent": [
+            1.0243820246470303,
+            1.080958110772681
+          ],
+          "candidate_wins": 24,
+          "reference_median_ns": 11175.94140625,
+          "candidate_median_ns": 10486.59375
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.0562717052525907,
+          "paired_median_bootstrap_95_percent": [
+            1.0205948615969758,
+            1.0756099758378792
+          ],
+          "candidate_wins": 27,
+          "reference_median_ns": 10986.416015625,
+          "candidate_median_ns": 10486.59375
+        }
+      },
+      "768-decap": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.0844894589505902,
+          "paired_median_bootstrap_95_percent": [
+            1.0766291776837689,
+            1.1019885346110965
+          ],
+          "candidate_wins": 27,
+          "reference_median_ns": 15131.25390625,
+          "candidate_median_ns": 13868.220703125
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.0242908606500558,
+          "paired_median_bootstrap_95_percent": [
+            1.011751281443971,
+            1.0312366775979773
+          ],
+          "candidate_wins": 23,
+          "reference_median_ns": 14145.10546875,
+          "candidate_median_ns": 13868.220703125
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 1.0068556250143634,
+          "paired_median_bootstrap_95_percent": [
+            0.9959654011543995,
+            1.02009475791603
+          ],
+          "candidate_wins": 19,
+          "reference_median_ns": 14061.5,
+          "candidate_median_ns": 13868.220703125
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.911094857416361,
+          "paired_median_bootstrap_95_percent": [
+            0.894221558408045,
+            0.9253114462122141
+          ],
+          "candidate_wins": 0,
+          "reference_median_ns": 12696.736328125,
+          "candidate_median_ns": 13868.220703125
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.0130412811354705,
+          "paired_median_bootstrap_95_percent": [
+            0.9936178593286996,
+            1.039904483453374
+          ],
+          "candidate_wins": 20,
+          "reference_median_ns": 14375.685546875,
+          "candidate_median_ns": 13868.220703125
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.0183818891709098,
+          "paired_median_bootstrap_95_percent": [
+            1.0002113808781647,
+            1.0388872763508086
+          ],
+          "candidate_wins": 21,
+          "reference_median_ns": 14226.59765625,
+          "candidate_median_ns": 13868.220703125
+        }
+      },
+      "1024-keyGen": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.187324971487178,
+          "paired_median_bootstrap_95_percent": [
+            1.1699535036754916,
+            1.2089170370115496
+          ],
+          "candidate_wins": 30,
+          "reference_median_ns": 14712.875,
+          "candidate_median_ns": 12232.21484375
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.0584304171040737,
+          "paired_median_bootstrap_95_percent": [
+            1.0534133550286764,
+            1.0792432510590244
+          ],
+          "candidate_wins": 28,
+          "reference_median_ns": 13258.595703125,
+          "candidate_median_ns": 12232.21484375
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 0.9985622525803897,
+          "paired_median_bootstrap_95_percent": [
+            0.9941114160766434,
+            1.0082274983765651
+          ],
+          "candidate_wins": 14,
+          "reference_median_ns": 12364.27734375,
+          "candidate_median_ns": 12232.21484375
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.9586774327337568,
+          "paired_median_bootstrap_95_percent": [
+            0.948974192779258,
+            0.9778082031189943
+          ],
+          "candidate_wins": 7,
+          "reference_median_ns": 11820.923828125,
+          "candidate_median_ns": 12232.21484375
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.0466944305388393,
+          "paired_median_bootstrap_95_percent": [
+            1.0317402217447402,
+            1.0679862965630718
+          ],
+          "candidate_wins": 29,
+          "reference_median_ns": 13202.58984375,
+          "candidate_median_ns": 12232.21484375
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.049389438415345,
+          "paired_median_bootstrap_95_percent": [
+            1.0369324767428147,
+            1.0640602162713702
+          ],
+          "candidate_wins": 28,
+          "reference_median_ns": 12982.615234375,
+          "candidate_median_ns": 12232.21484375
+        }
+      },
+      "1024-encap": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.1495555453280148,
+          "paired_median_bootstrap_95_percent": [
+            1.117918938069685,
+            1.176945400728786
+          ],
+          "candidate_wins": 28,
+          "reference_median_ns": 15952.326171875,
+          "candidate_median_ns": 13935.373046875
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.0336511291336536,
+          "paired_median_bootstrap_95_percent": [
+            1.0122339471266761,
+            1.057431531291761
+          ],
+          "candidate_wins": 22,
+          "reference_median_ns": 14385.328125,
+          "candidate_median_ns": 13935.373046875
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 0.9914962865995908,
+          "paired_median_bootstrap_95_percent": [
+            0.9629919221609184,
+            1.0008707820710554
+          ],
+          "candidate_wins": 11,
+          "reference_median_ns": 13615.916015625,
+          "candidate_median_ns": 13935.373046875
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.9513745190490939,
+          "paired_median_bootstrap_95_percent": [
+            0.9236471285614571,
+            0.9720963583147708
+          ],
+          "candidate_wins": 4,
+          "reference_median_ns": 13066.7890625,
+          "candidate_median_ns": 13935.373046875
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.01957316653904,
+          "paired_median_bootstrap_95_percent": [
+            1.0048594859837776,
+            1.0314983662938229
+          ],
+          "candidate_wins": 21,
+          "reference_median_ns": 14054.298828125,
+          "candidate_median_ns": 13935.373046875
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.021510465090978,
+          "paired_median_bootstrap_95_percent": [
+            0.9888369801214665,
+            1.0376750228958511
+          ],
+          "candidate_wins": 18,
+          "reference_median_ns": 14081.2578125,
+          "candidate_median_ns": 13935.373046875
+        }
+      },
+      "1024-decap": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.1376271236612763,
+          "paired_median_bootstrap_95_percent": [
+            1.1049153507818585,
+            1.1564408762551421
+          ],
+          "candidate_wins": 29,
+          "reference_median_ns": 20401.748046875,
+          "candidate_median_ns": 17936.466796875
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.0485201622188034,
+          "paired_median_bootstrap_95_percent": [
+            1.0259642592259444,
+            1.0587857025442622
+          ],
+          "candidate_wins": 24,
+          "reference_median_ns": 18695.28515625,
+          "candidate_median_ns": 17936.466796875
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 0.9946155949515443,
+          "paired_median_bootstrap_95_percent": [
+            0.9857800105700244,
+            1.004646354893245
+          ],
+          "candidate_wins": 13,
+          "reference_median_ns": 17896.876953125,
+          "candidate_median_ns": 17936.466796875
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 0.9371980376482922,
+          "paired_median_bootstrap_95_percent": [
+            0.9170850961933247,
+            0.9575950327986973
+          ],
+          "candidate_wins": 5,
+          "reference_median_ns": 16787.99609375,
+          "candidate_median_ns": 17936.466796875
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.0177230755352147,
+          "paired_median_bootstrap_95_percent": [
+            1.0023638887805741,
+            1.0363352789818232
+          ],
+          "candidate_wins": 25,
+          "reference_median_ns": 18449.896484375,
+          "candidate_median_ns": 17936.466796875
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.0237317988061878,
+          "paired_median_bootstrap_95_percent": [
+            1.01418369496616,
+            1.0490285813401194
+          ],
+          "candidate_wins": 23,
+          "reference_median_ns": 18489.822265625,
+          "candidate_median_ns": 17936.466796875
+        }
+      },
+      "four-state-permutation": {
+        "upstream-avx2": {
+          "median_reference_over_candidate": 1.6367120554841474,
+          "paired_median_bootstrap_95_percent": [
+            1.4971558297364203,
+            1.6456339983287596
+          ],
+          "candidate_wins": 30,
+          "reference_median_ns": 455.28466796875,
+          "candidate_median_ns": 291.75
+        },
+        "upstream-arith-keccak-avx512": {
+          "median_reference_over_candidate": 1.157232024912502,
+          "paired_median_bootstrap_95_percent": [
+            1.1013330018280072,
+            1.2387285500989174
+          ],
+          "candidate_wins": 28,
+          "reference_median_ns": 325.208740234375,
+          "candidate_median_ns": 291.75
+        },
+        "upstream-avx512-x4": {
+          "median_reference_over_candidate": 0.9915598891388174,
+          "paired_median_bootstrap_95_percent": [
+            0.9794064401440438,
+            1.0318965734130443
+          ],
+          "candidate_wins": 14,
+          "reference_median_ns": 286.314208984375,
+          "candidate_median_ns": 291.75
+        },
+        "upstream-avx512-x1-x4": {
+          "median_reference_over_candidate": 1.015436603930651,
+          "paired_median_bootstrap_95_percent": [
+            0.9842304298828018,
+            1.0712604879850343
+          ],
+          "candidate_wins": 19,
+          "reference_median_ns": 291.710693359375,
+          "candidate_median_ns": 291.75
+        },
+        "research-transpose": {
+          "median_reference_over_candidate": 1.0880898447962013,
+          "paired_median_bootstrap_95_percent": [
+            1.0626822064290016,
+            1.1784820935255411
+          ],
+          "candidate_wins": 28,
+          "reference_median_ns": 318.602294921875,
+          "candidate_median_ns": 291.75
+        },
+        "research-inplace": {
+          "median_reference_over_candidate": 1.1458996331804725,
+          "paired_median_bootstrap_95_percent": [
+            1.070065977902966,
+            1.161117089708631
+          ],
+          "candidate_wins": 28,
+          "reference_median_ns": 321.133056640625,
+          "candidate_median_ns": 291.75
+        }
+      }
+    }
+  }
+}

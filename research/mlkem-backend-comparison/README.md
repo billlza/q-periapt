@@ -81,3 +81,33 @@ taskset -c 8 python3 research/mlkem-backend-comparison/compare.py --benchmark
 Select an allowed CPU number on another machine. The reports record that
 choice. An unsupported feature set is rejected. SDK backend selection is
 unchanged by this research comparison.
+
+## Fixed-index transfers and in-place round schedule
+
+`--schedule` retains the four profiles above and adds three explicit research
+profiles: a 4-by-4 state-I/O transpose, an in-place round schedule, and their
+combination. Each theta delta is consumed before the next; rho/pi follows the
+fixed 24-position cycle; chi retains only the first two original row values.
+The round constants, 24-round count, SHAKE boundaries and arithmetic remain
+unchanged. The original x4 implementation remains a control.
+
+The [matched schedule cohort](evidence/20261212-schedule/README.md) binds the
+compiler and harness inputs to commit
+`14c3508bf84fe0b893a3daf2d91a14ba0c8824a7` (tree `30c90adb44b0938ad95c20d18df8d8357af7e381`). Two repetitions use identical
+binaries, CPU affinity, compiler flags and 31 randomized blocks. The native
+four-state permutation gives original/scheduled ratios of 1.1158 and 1.1572.
+For complete ML-KEM-768 encapsulation, the original-research/scheduled ratios
+are 1.0401 and 1.0644; the same-single-state upstream-x4/scheduled ratios are
+1.0282 and 1.0430. Both comparisons have paired 95% intervals above one in both
+repetitions. The upstream x1+x4 profile keeps lower complete-KEM times.
+
+All seven profiles pass 180 ACVP cases and 154 SHAKE boundary combinations under
+UBSan. The original research profile, all three ablations and both upstream x4
+profiles each pass 1634 independent scalar permutation checks. Raw blocks,
+paired intervals, all nine complete-KEM operations, exact binary hashes and
+compiled instructions are retained in the cohort.
+
+```sh
+taskset -c 8 python3 research/mlkem-backend-comparison/compare.py --schedule --ubsan
+taskset -c 8 python3 research/mlkem-backend-comparison/compare.py --schedule --benchmark
+```
