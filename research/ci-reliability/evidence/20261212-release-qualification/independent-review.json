@@ -1,0 +1,148 @@
+{
+  "blocking_findings": [],
+  "checks": {
+    "android_retry_and_output_retention": {
+      "byte_identical_to_qualified_commit": "e65d3d736765e4c8aabb25887dc04380a7750236",
+      "compared_paths": [
+        "artifact/android_sdk_package.py",
+        "artifact/android_bounded_command.py",
+        "artifact/android-maven-fixtures",
+        "artifact/test_android_sdk_package.py"
+      ],
+      "download_retry_does_not_retry_instrumentation": true,
+      "instrumentation_retention_scope": "Only the exact fixed RUN_INSTRUMENTATION spec additionally retains completed nonzero merged output; return status, transaction limits and identity checks remain intact.",
+      "maven_retry_scope": "Only the admitted original-origin pre-task root-classpath HTTP 429 and exit code 1; at most three attempts within one original aggregate time/output budget.",
+      "method": "Compared the qualified implementation paths byte-for-byte and inspected fixed-operation dispatch and command-failure propagation.",
+      "nonzero_retention_does_not_convert_failure_to_success": true
+    },
+    "build_and_dependency_identity": {
+      "canonical_rust_toolchain_unchanged": true,
+      "cargo_manifests_and_lockfiles_unchanged": true,
+      "kotlin_android_build_and_dependency_pins_unchanged": true,
+      "scope": "Compared Cargo manifests/locks, canonical toolchain and relevant Kotlin/Android build/dependency files against the base. Planned action and CodeQL bundle/library upgrades remain explicit full pins."
+    },
+    "codeql_manifest_and_source_pins": {
+      "actual_query_count": 40,
+      "actual_total_tracked_rust_source_count": 1263,
+      "archived_rust_source_count": 74,
+      "current_rust_source_count": 1189,
+      "method": "Computed hashes directly from the reviewed Git blobs, inspected fixed manifest constants, and counted tracked .rs paths in the reviewed tree.",
+      "official_manifest_pin_matches_actual_blob": true,
+      "official_manifest_sha256": "22792904439460f9ccfe230d09d1c720a65381ff846213ab79a8a56c262e8a30",
+      "query_manifest_pin_matches_actual_blob": true,
+      "query_manifest_sha256": "73253248fa3c08f612c811acf256b2846ee98dd4f9f0494e21c5cd9ab981a161",
+      "source_count_increase_has_added_tracked_file": true
+    },
+    "codeql_type_census": {
+      "core_gate_functions_ast_identical_to_base": {
+        "_parse_metrics": true,
+        "validate_extraction_quality": true,
+        "validate_quality": true,
+        "validate_unresolved_detail_count": true
+      },
+      "explicit_query_labels_match_all_six_official_categories": true,
+      "historical_record_scope": "The sixth-category values above are derived expectations from the pinned complete partition, not rewritten original hosted query rows or new hosted extraction results.",
+      "historical_target_records": {
+        "native": {
+          "derived_sixth_category_expectation": 3150,
+          "original_total": 3194,
+          "sum_of_original_five_categories": 44
+        },
+        "wasm": {
+          "derived_sixth_category_expectation": 2751,
+          "original_total": 2943,
+          "sum_of_original_five_categories": 192
+        },
+        "windows": {
+          "derived_sixth_category_expectation": 2807,
+          "original_total": 2851,
+          "sum_of_original_five_categories": 44
+        }
+      },
+      "method": "Compared Python ASTs and expected/telemetry sets with the base, read all three preserved Metrics fixtures, and compared Metrics.ql labels to the official local rust-all/0.2.27 source.",
+      "official_category_labels": [
+        "Missing type parameter ID",
+        "Non-functional type parameter ID",
+        "Non-injective type parameter ID",
+        "Ill-formed type mention",
+        "Non-unique certain type information",
+        "Escaping type parameter"
+      ],
+      "only_added_expected_metric": "type_escaping_parameter",
+      "only_added_telemetry_metric": "type_escaping_parameter",
+      "upstream_source": "/workspace/scratch/1b265faa3518/codeql-2276-runtime/codeql/qlpacks/codeql/rust-all/0.2.27/codeql/rust/internal/typeinference/TypeInferenceConsistency.qll",
+      "zero_gate_members_unchanged": true
+    },
+    "git_identity_and_whitespace": {
+      "commit_and_tree_matched": true,
+      "diff_check_diagnostics": [],
+      "diff_check_exit_code": 0,
+      "method": [
+        "git show -s --format=%H%n%T%n%P%n%s bfd43d15f2a8b1983661aa3f3616a713ad7166c2",
+        "git diff --check a0f4d3bccd960288c9c43040a3e429fe04bb6415 bfd43d15f2a8b1983661aa3f3616a713ad7166c2"
+      ]
+    },
+    "rust_composite_provenance": {
+      "actual_callers": [
+        {
+          "job": "policy-maintenance-package",
+          "preceding_exact_sha256_check": true,
+          "workflow": ".github/workflows/ci.yml"
+        },
+        {
+          "job": "rust",
+          "preceding_exact_sha256_check": true,
+          "workflow": ".github/workflows/codeql.yml"
+        },
+        {
+          "job": "rust-macos-prepare",
+          "preceding_exact_sha256_check": true,
+          "workflow": ".github/workflows/codeql.yml"
+        }
+      ],
+      "byte_identical_to_commit": "c4eee8231d7e83bae500e8af845de15a2eb22822",
+      "fixed_caller_timeout_minutes": 10,
+      "maximum_attempts": 3,
+      "method": "Read the fixed action blob, computed SHA-256, compared exact bytes to the qualified implementation, and enumerated every workflow/action uses reference from the reviewed Git tree.",
+      "original_distribution_admission_preserved": true,
+      "path": ".github/actions/rust-toolchain-retry/action.yml",
+      "retry_delays_seconds": [
+        10,
+        20
+      ],
+      "sha256": "955e1cf233eeaee489693f51064e6b6a0ed9a42c6747a80ed4d3f9982ef85b43",
+      "terminal_failure_gate_preserved": true,
+      "upstream_action": "dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c"
+    },
+    "windows_failure_diagnostics": {
+      "error_not_replaced": true,
+      "existing_deadlines_and_retry_count_unchanged": true,
+      "function": "peer_result",
+      "method": "Read the helper and all replacement/retirement call-site diffs; logging observes the borrowed Err and returns the original Result.",
+      "original_result_returned": true,
+      "path": "research/continuity-identity-candidate/tests/owned_connection.rs"
+    },
+    "workflow_action_references": {
+      "all_remote_references_are_full_40_hex_commit_pins": true,
+      "older_codeql_reference": {
+        "action": "github/codeql-action/setup-codeql@33d7b85da1a04171e211befe2c739303b9a4c066",
+        "bundle": "2.27.1",
+        "interpretation": "Intentionally frozen historical memory-control experiment; current production CodeQL workflow uses the updated pinned action and bundle.",
+        "workflow": ".github/workflows/codeql-memory-control.yml"
+      },
+      "unpinned_remote_references": []
+    }
+  },
+  "comparison_base": "a0f4d3bccd960288c9c43040a3e429fe04bb6415",
+  "conclusion": "No blocking issue found within the reviewed integration boundaries.",
+  "kind": "qperiapt.release_combined_independent_review",
+  "qualification_boundary": "This independent review is source/provenance and integration inspection. The combined test-suite result is recorded separately by the release coordinator. Guest Android system-service failure remains an independent runtime qualification issue.",
+  "remote_mutations": false,
+  "review_date": "2026-12-12",
+  "review_mode": "Read-only inspection of fixed Git objects and the already verified local official CodeQL bundle; no test suite was run during this review.",
+  "reviewed_commit": "bfd43d15f2a8b1983661aa3f3616a713ad7166c2",
+  "reviewed_tree": "7f25f4b43bcaa858f1a25260a1100adacb0e5143",
+  "reviewer": "toolchain_reliability",
+  "schema_version": 1,
+  "tests_run_during_review": 0
+}
