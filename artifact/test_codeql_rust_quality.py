@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import ast
 import dataclasses
+import json
 import os
 import pathlib
 import shutil
@@ -148,6 +149,41 @@ class CodeQLRustQualityTests(unittest.TestCase):
                     "categories do not sum to total",
                 ):
                     codeql_rust_quality.validate_quality(tracked, tracked, metrics)
+
+    def test_2276_hosted_type_census_requires_the_complete_partition(self) -> None:
+        fixtures = pathlib.Path(__file__).with_name("codeql-fixtures")
+        # Original hosted Metrics rows are retained byte-for-byte. These
+        # differences follow from the pinned upstream six-category partition;
+        # they are derived expectations, not rewritten hosted query output.
+        for target, escaping in (("native", 3150), ("wasm", 2751), ("windows", 2807)):
+            with self.subTest(target=target):
+                rows = json.loads(
+                    (fixtures / f"rust-metrics-2.27.6-{target}.json").read_bytes()
+                )
+                with self.assertRaisesRegex(
+                    codeql_rust_quality.CodeQLRustQualityError,
+                    "key mismatch.*type_escaping_parameter",
+                ):
+                    codeql_rust_quality._parse_metrics(rows)
+                completed = [*rows, ["type_escaping_parameter", escaping]]
+                metrics = codeql_rust_quality._parse_metrics(completed)
+                tracked = frozenset(
+                    f"crates/census/{index}.rs"
+                    for index in range(metrics["extracted_files"])
+                )
+                codeql_rust_quality.validate_extraction_quality(tracked, tracked, metrics)
+                for changed in ("type_escaping_parameter", "type_inference_inconsistencies"):
+                    altered = dict(metrics)
+                    altered[changed] += 1
+                    with self.assertRaisesRegex(
+                        codeql_rust_quality.CodeQLRustQualityError,
+                        "type inconsistency categories do not sum to total",
+                    ):
+                        codeql_rust_quality.validate_extraction_quality(tracked, tracked, altered)
+                with self.assertRaisesRegex(
+                    codeql_rust_quality.CodeQLRustQualityError, "key mismatch.*type_unknown"
+                ):
+                    codeql_rust_quality._parse_metrics([*completed, ["type_unknown", 1]])
 
     def test_metric_keys_types_and_duplicates_are_exact(self) -> None:
         rows = [[name, value] for name, value in clean_metrics().items()]

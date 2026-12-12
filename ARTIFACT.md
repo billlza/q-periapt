@@ -171,6 +171,9 @@ extraction warnings, extraction errors, unextracted elements, AST/CFG/SSA/data-f
 inconsistencies, and source format arguments without an expression or data-flow
 node, together with non-vacuous macro and format-argument sentinels. Path and type
 inference consistency categories remain complete, self-reconciling telemetry.
+The pinned 2.27.6 type census includes all six upstream categories, including
+escaping type parameters; their individual counts must still sum exactly to
+the upstream aggregate. A missing or unknown category fails the gate.
 
 Native Linux and Apple Silicon profiles also compile the optional reference
 account application and independent peer's native counterpart, including their

@@ -75,6 +75,7 @@ EXPECTED_METRICS = frozenset(
         "type_noninjective_parameter_id",
         "type_ill_formed_mention",
         "type_nonunique_certain_information",
+        "type_escaping_parameter",
         "cfg_inconsistencies",
         "ssa_inconsistencies",
         "dataflow_inconsistencies",
@@ -94,6 +95,7 @@ TELEMETRY_METRICS = frozenset(
         "type_noninjective_parameter_id",
         "type_ill_formed_mention",
         "type_nonunique_certain_information",
+        "type_escaping_parameter",
     }
 )
 ZERO_METRICS = EXPECTED_METRICS - TELEMETRY_METRICS - {
