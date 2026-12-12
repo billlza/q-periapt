@@ -1,7 +1,7 @@
 # Stage3 and Stage4 projected forward closure
 
 The projection described below is retained as a fixed 2.27.2 experiment.
-Current CI uses the unmodified official 2.27.4 pack with the same complete
+Current CI uses the unmodified official 2.27.6 pack with the same complete
 query and publication gates; see [current production analysis](#current-production-analysis).
 
 The `projection` mode gives the full Rust SummaryStats query an explicit,
@@ -103,8 +103,8 @@ compiled bytes; it performs no compilation or download of its own.
 
 ## Current production analysis
 
-The SDK workflow selects the unmodified official CodeQL 2.27.4 / Rust query
-pack 0.1.46 for native, WASM, macOS-origin and Windows GNU Rust databases. The projection
+The SDK workflow selects the unmodified official CodeQL 2.27.6 / Rust query
+pack 0.1.48 for native, WASM, macOS-origin and Windows GNU Rust databases. The projection
 experiments above remain pinned to their separate 2.27.2 query manifest. Compilation and extraction retain their
 existing platform tools and source-coverage checks. Linux native preparation
 authenticates the fixed protoc 3.21.12 release by size and SHA-256, verifies its
@@ -116,27 +116,29 @@ The Windows cross-target worker installs MinGW and records its target and versio
 It compiles the Windows storage, engine and C-consumer test contexts before
 extraction; the unchanged macro coverage validator requires these expansions
 alongside the other profiles. Each Linux analysis worker
-downloads the fixed 98,269,325-byte official Rust archive, verifies its digest,
+downloads the fixed 98,453,434-byte official Rust archive, verifies its digest,
 and passes it to `codeql_rust_profile.py analyze --summary-plan-mode official`.
 The production command uses the existing 14,000-MB budget, 9,329 MB outside the
 Java heap, four threads and the single five-hour supervisor.
 
 `codeql_rust_plan.py` restores a private runtime from the authenticated archive
-without modifying query or library bytes. It binds all 2,297 runtime files
-outside the separately admitted 1,353-file official query pack, an empty private QL configuration,
+without modifying query or library bytes. It binds all 2,298 runtime files
+outside the separately admitted 1,354-file official query pack, an empty private QL configuration,
 the complete frozen suite and the database source root. Before publication, the
-producer rechecks those identities and requires exactly 39 precompiled loads,
-39 completed queries, zero implicit compilations and all 39 fresh result files.
+producer rechecks those identities and requires exactly 40 precompiled loads,
+40 completed queries, zero implicit compilations and all 40 fresh result files.
 The publisher independently validates the resulting plan and runtime receipts
 alongside the existing source, compiler, target-coverage and SARIF checks.
 
 The version-two plan receipt binds the complete per-query completion set to
 the original `analyze.stderr`, including its byte count and digest. Publication
-rereads that file and requires the exact 39 admitted query identities. Internal
+rereads that file and requires the exact 40 admitted query identities. Internal
 evaluator logs retain their observed completion count and continue to supply
 the independent start, precompiled-load, compilation and allocation evidence.
-This accounts for the pinned CLI retaining all 39 completion messages on
-stderr while its internal log can omit individual progress messages.
+The retained 2.27.2 and 2.27.4 fixtures establish why this separate stream
+is required: their stderr contains all 39 historical completion messages while
+internal logs omit individual progress messages. These immutable fixtures keep
+their own 39-query contract; production requires all 40 selected 2.27.6 queries.
 
 Production and diagnostic execution share the bounded evaluator-log reader.
 The production command selects progress verbosity. A display-only sink prints

@@ -27,8 +27,8 @@ import rust_sdk_profile as sdk
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = {"native": "x86_64-unknown-linux-gnu", "wasm": "wasm32-unknown-unknown",
            "macos": "aarch64-apple-darwin", "windows": "x86_64-pc-windows-gnu"}
-VERSION = "2.27.4"
-QUERY_VERSION = "0.1.46"
+VERSION = "2.27.6"
+QUERY_VERSION = "0.1.48"
 # The extractor overrides RUSTUP_TOOLCHAIN with 1.99.0. Match it for both
 # compilation and the explicit sysroot so its procedural-macro ABI agrees.
 COMPILER = "1.99.0"
@@ -129,7 +129,8 @@ class ProfileRun:
                 result = capture_output(argv, timeout_seconds=seconds, maximum_stdout_bytes=32 * 1024**2,
                                         maximum_stderr_bytes=16 * 1024**2, environment=self.environment,
                                         stdout_sink=stdout.write,
-                                        stderr_sink=(evaluator_logs.QueryCompletionSink(stderr.write, progress_queries)
+                                        stderr_sink=(evaluator_logs.QueryCompletionSink(
+                                            stderr.write, progress_queries, expected_count=analysis_plan.official.QUERY_COUNT)
                                                      if progress_queries is not None else stderr.write),
                                         timeout_policy=timeout_policy,
                                         **({"stdin_fd": stdin_fd} if stdin_fd is not None else {}))
@@ -556,7 +557,9 @@ def analyze(run: ProfileRun, query_pack: Path, *, summary_plan_mode: str = "none
     suite = query_pack / "codeql-suites/rust-security-extended.qls"
     resolved = parse_strict_json_bytes(run.command("resolve-suite", [str(run.codeql), "resolve", "queries", str(suite), "--format=json",
         *(["--qlconfig-file=" + str(context.root / "qlconfig.yml")] if context is not None else [])]), label="CodeQL query inventory")
-    sdk.require(isinstance(resolved, list) and len(resolved) == len(set(resolved)) == 39, "full query suite inventory differs")
+    sdk.require(isinstance(resolved, list)
+                and len(resolved) == len(set(resolved)) == analysis_plan.official.QUERY_COUNT,
+                "full query suite inventory differs")
     inventory = {}
     for value in resolved:
         path = Path(value).resolve(strict=True)

@@ -131,7 +131,7 @@ def validate_loads(record: dict, expected: list[str]) -> None:
     observed = record.get("precompiled_query_loads")
     require(isinstance(observed, list) and all(isinstance(item, str) for item in observed)
             and sorted(observed) == sorted(expected) and record.get("query_compilations") == 0,
-            "candidate evaluation did not load exactly the 39 admitted precompiled queries")
+            "candidate evaluation did not load exactly the admitted precompiled queries")
 
 
 class _QueryCompletions:
@@ -142,15 +142,22 @@ class _QueryCompletions:
     _START_MARKER = b"Starting evaluation of "
     _START = re.compile(rb"Starting evaluation of ([^\r\n]+\.ql)\.")
     _COMPLETION = re.compile(
-        rb"\[([1-9][0-9]?)/39 eval "
+        rb"\[([1-9][0-9]?)/([1-9][0-9]?) eval "
         rb"(?:[0-9]{1,6}(?:\.[0-9]{1,3})?(?:ms|h|m|s)){1,3}"
         rb"\] Evaluation done; writing results to ([^\r\n]+\.bqrs)\."
     )
 
-    def __init__(self, query_paths, *, strict=False, on_progress=None, require_starts=False):
+    def __init__(self, query_paths, *, expected_count=39, strict=False, on_progress=None, require_starts=False):
+        # Historical 2.27.2/2.27.4 callers retain their fixed 39-query contract.
+        # Current production selects 40 only after admitting the pinned 2.27.6
+        # manifest and exact source inventory. Never infer a contract from the
+        # number of supplied paths or the untrusted stderr denominator.
+        require(type(expected_count) is int and expected_count in (39, 40),
+                "query progress requires an explicit supported query census")
+        self._expected_count = expected_count
         expected = {}
         for relative in query_paths:
-            require(len(expected) < 39, "query progress requires exactly 39 query paths")
+            require(len(expected) < expected_count, "query progress exceeds its selected query census")
             require(isinstance(relative, str) and relative.startswith("queries/")
                     and relative.endswith(".ql") and "\\" not in relative
                     and all(part not in ("", ".", "..") for part in relative.split("/"))
@@ -161,7 +168,7 @@ class _QueryCompletions:
             result = b"codeql/rust-queries/" + encoded[:-3] + b".bqrs"
             require(result not in expected, "query progress query paths must be unique")
             expected[result] = relative
-        require(len(expected) == 39, "query progress requires exactly 39 query paths")
+        require(len(expected) == expected_count, "query progress differs from its selected query census")
         self._expected = expected
         self._strict = strict
         self._on_progress = on_progress
@@ -224,11 +231,12 @@ class _QueryCompletions:
             self._started.add(query)
             return
         match = self._COMPLETION.fullmatch(line)
-        if match is None or int(match[1]) > 39:
+        if (match is None or int(match[1]) > self._expected_count
+                or int(match[2]) != self._expected_count):
             require(not self._strict or self._COMPLETION_MARKER not in line,
                     "malformed query completion message")
             return
-        result = match[2]
+        result = match[3]
         if result not in self._expected or result in self._seen:
             require(not self._strict, "unknown or duplicate query completion")
             return
@@ -244,13 +252,13 @@ class _QueryCompletions:
         if self._pending and not self._discarding:
             self._observe_line(bytes(self._pending))
         require(self._seen == self._expected.keys(),
-                "retained stderr does not complete exactly the 39 admitted queries")
+                "retained stderr does not complete exactly the admitted queries")
         require(not self._require_starts or self._started == set(self._expected.values()),
-                "retained stderr does not start exactly the 39 admitted queries")
+                "retained stderr does not start exactly the admitted queries")
         return sorted(self._expected[result] for result in self._seen)
 
 
-def read_completion_receipt(path: Path, query_paths, *, maximum_bytes=16 * 1024**2,
+def read_completion_receipt(path: Path, query_paths, *, expected_count=39, maximum_bytes=16 * 1024**2,
                             seconds=30, require_starts=False) -> dict:
     """Bind every distinct completion to one bounded snapshot of original stderr.
 
@@ -261,7 +269,8 @@ def read_completion_receipt(path: Path, query_paths, *, maximum_bytes=16 * 1024*
     completion in this same snapshot. Publication rereads the original bytes.
     """
     deadline = time.monotonic() + seconds
-    completions = _QueryCompletions(query_paths, strict=True, require_starts=require_starts)
+    completions = _QueryCompletions(query_paths, expected_count=expected_count,
+                                    strict=True, require_starts=require_starts)
 
     def capture(block: bytes) -> None:
         require(time.monotonic() <= deadline, "query completion read exceeded its bound")
@@ -288,14 +297,15 @@ class QueryCompletionSink:
     MAX_LINE_BYTES = _QueryCompletions.MAX_LINE_BYTES
     _COMPLETION = _QueryCompletions._COMPLETION
 
-    def __init__(self, write, query_paths):
+    def __init__(self, write, query_paths, *, expected_count=39):
         require(callable(write), "query progress requires the original stderr sink")
         self._write = write
-        self._completions = _QueryCompletions(query_paths, on_progress=self._display)
+        self._expected_count = expected_count
+        self._completions = _QueryCompletions(query_paths, expected_count=expected_count,
+                                             on_progress=self._display)
 
-    @staticmethod
-    def _display(count: int) -> None:
-        print(f"CodeQL query completions observed: {count}/39", flush=True)
+    def _display(self, count: int) -> None:
+        print(f"CodeQL query completions observed: {count}/{self._expected_count}", flush=True)
 
     def __call__(self, block: bytes) -> None:
         # The supervisor applies its existing total-byte limit before this
