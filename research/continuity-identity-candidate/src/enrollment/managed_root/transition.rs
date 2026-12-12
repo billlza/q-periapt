@@ -43,6 +43,30 @@ impl ManagedAccountRootTransition {
     maybe_async::must_be_sync
 )]
 impl Owners {
+    // Finish constructing the existing heap owner before nested recovery. Its
+    // by-value public-key copies must not occupy the foreign caller's stack
+    // while the original parent and child verify their retained state.
+    #[inline(never)]
+    fn transition_owners(
+        registry: AccountAuthorityStore,
+        expected: AccountAuthorityCheckpoint,
+        paths: EnrollmentPaths,
+        intent: EnrollmentIntent,
+        pin: AnchorPin,
+        transition: &ManagedAccountRootTransition,
+    ) -> Box<Self> {
+        Box::new(Self {
+            original: None,
+            registry,
+            expected,
+            operation: Operation::Prepared(Box::new(transition.closed.plan().clone())),
+            paths,
+            intent,
+            pin,
+            cleanup_history: None,
+        })
+    }
+
     fn check_transition(
         &self,
         transition: &ManagedAccountRootTransition,
@@ -147,21 +171,13 @@ impl ManagedAccountRootReplacement {
         pin: AnchorPin,
         transition: &ManagedAccountRootTransition,
     ) -> Result<Self, DurableError> {
-        let mut owners = Owners {
-            original: None,
-            registry,
-            expected,
-            operation: Operation::Prepared(Box::new(transition.closed.plan().clone())),
-            paths,
-            intent,
-            pin,
-            cleanup_history: None,
-        };
+        let mut owners =
+            Owners::transition_owners(registry, expected, paths, intent, pin, transition);
         Self::check_inputs(&owners)?;
         owners.check_transition(transition)?;
         owners.apply_transition(transition).await?;
         Ok(Self {
-            active: Some(Box::new(owners)),
+            active: Some(owners),
         })
     }
 }

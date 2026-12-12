@@ -1,0 +1,48 @@
+{
+  "collection_status": "observed",
+  "crash_reports": [
+    {
+      "event_index": 0,
+      "reports": [],
+      "status": "unavailable"
+    }
+  ],
+  "events": [
+    {
+      "end_ms": 1797080857269,
+      "exit_code": null,
+      "label": "transition-retry",
+      "parent_pid": 93798,
+      "pid": 93815,
+      "program": "ContinuityClient",
+      "signal": 10,
+      "start_ms": 1797080857148,
+      "stderr_bytes": 0,
+      "stdout_bytes": 0
+    }
+  ],
+  "kind": "qperiapt.child_process_failure",
+  "observations": [
+    {
+      "errors": {},
+      "recent_files_read": 0,
+      "status": "scanned"
+    },
+    {
+      "errors": {},
+      "recent_files_read": 0,
+      "status": "scanned"
+    },
+    {
+      "errors": {},
+      "recent_files_read": 0,
+      "status": "scanned"
+    }
+  ],
+  "primary_command_failed": true,
+  "raw_reports_exported": false,
+  "registers_and_application_messages_exported": false,
+  "root_cause_confirmed": false,
+  "scan_complete": true,
+  "schema_version": 1
+}

@@ -1,0 +1,13 @@
+   Compiling q-periapt-continuity v0.2.1 (/workspace/scratch/1b265faa3518/q-periapt-swift-diagnosis/research/continuity-identity-candidate)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.80s
+     Running unittests src/lib.rs (/workspace/scratch/1b265faa3518/pr228-diagnostics/native-target/debug/deps/q_periapt_continuity_identity_candidate-8a2c35941ef96179)
+
+running 6 tests
+test enrollment::account_root::tests::managed::transition::managed_root_cleanup_alternate_target_resumes_after_original_journal_and_signer_erasure ... ok
+test enrollment::account_root::tests::managed::transition::managed_root_closed_next_target_requires_another_independent_approval ... ok
+test enrollment::account_root::tests::managed::transition::managed_root_terminal_observation_and_next_target_preserve_original_identity ... ok
+test enrollment::account_root::tests::managed::transition::managed_root_transition_never_recreates_missing_original_enrollment ... ok
+test enrollment::account_root::tests::managed::transition::managed_root_transition_receipts_cannot_choose_or_change_the_next_approval ... ok
+test enrollment::account_root::tests::managed::transition::process::managed_root_transition_process_loss_reconciles_each_original_commit ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 1465 filtered out; finished in 43.02s
