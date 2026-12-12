@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "local_implementation_commit": "b87d2278e65f4a61b4a5975ff796ff0f90c6cf28",
+  "implementation_tree": "85b23c090689d01d912680373835a2658510b369",
+  "tests": [
+    "test_android_sdk_package",
+    "test_android_agp_collector",
+    "test_android_agp_export",
+    "test_android_agp_consumer",
+    "test_android_sdk_profile",
+    "test_android_sdk_runtime_replay"
+  ],
+  "tests_run": 72,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "elapsed_seconds": 11.479389819000062,
+  "warnings_options": [
+    "error"
+  ],
+  "python_version": "3.12.16",
+  "success": true,
+  "output_sha256": "4de8678a1214199600a983f7d6c2dc994dbf470308de13bfd67f5de09810177a",
+  "java_home": "/workspace/scratch/1b265faa3518/codeql-2276-runtime/codeql/tools/linux64/java",
+  "java_version": "javac 25.0.5.1",
+  "cargo_home": "/workspace/scratch/1b265faa3518/cargo-home",
+  "rustup_home": "/workspace/scratch/1b265faa3518/rustup-home"
+}

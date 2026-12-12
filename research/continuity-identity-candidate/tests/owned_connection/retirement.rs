@@ -405,8 +405,9 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
     let endpoint = ConnectionEndpoint::client(&old_context, initiator.credentials(), tls_limits())?;
     let (mut server, address) = spawn(&s.responder, 0, "retirement-traffic-bootstrap")?;
     let peer_name = initiator.peer_name.clone();
-    let session = endpoint
-        .establish(
+    let started = Instant::now();
+    let session = peer_result(
+        endpoint.establish(
             initiator.actor()?,
             p::InitiationId::generate()?,
             Run {
@@ -416,8 +417,13 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
                 cancel: &Cancellation::default(),
             },
             now,
-        )?
-        .session;
+        ),
+        &mut server,
+        "retirement-original-bootstrap",
+        started,
+        &[s.responder.join("peer-0.log"), s.responder.join("ready-0")],
+    )?
+    .session;
     assert!(wait(&mut server)?.success());
     store(&s.initiator, "session", &session)?;
     let message = initiator
@@ -576,8 +582,17 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
     let (mut server, address) =
         traffic(&next.path, "bootstrap", None, client, &witness.configured)?;
     let peer_name = initiator.peer_name.clone();
-    let fresh = endpoint
-        .establish(
+    let logs = if client.is_some() {
+        [
+            next.path.join("successor-traffic-bootstrap.stdout"),
+            next.path.join("successor-traffic-bootstrap.stderr"),
+        ]
+    } else {
+        [next.path.join("peer-0.log"), next.path.join("ready-0")]
+    };
+    let started = Instant::now();
+    let fresh = peer_result(
+        endpoint.establish(
             initiator.actor()?,
             p::InitiationId::generate()?,
             Run {
@@ -587,8 +602,13 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
                 cancel: &Cancellation::default(),
             },
             now,
-        )?
-        .session;
+        ),
+        &mut server,
+        "retirement-successor-bootstrap",
+        started,
+        &logs,
+    )?
+    .session;
     finish_traffic(
         &mut server,
         &next.path,
@@ -611,13 +631,28 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
         client,
         &witness.configured,
     )?;
-    send(
-        &mut initiator,
-        &endpoint,
-        address,
-        fresh,
-        fresh_message,
-        NEW_PAYLOAD,
+    let logs = if client.is_some() {
+        [
+            next.path.join("successor-traffic-message.stdout"),
+            next.path.join("successor-traffic-message.stderr"),
+        ]
+    } else {
+        [next.path.join("peer-1.log"), next.path.join("ready-1")]
+    };
+    let started = Instant::now();
+    peer_result(
+        send(
+            &mut initiator,
+            &endpoint,
+            address,
+            fresh,
+            fresh_message,
+            NEW_PAYLOAD,
+        ),
+        &mut server,
+        "retirement-successor-application",
+        started,
+        &logs,
     )?;
     finish_traffic(
         &mut server,

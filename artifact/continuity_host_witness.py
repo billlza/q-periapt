@@ -118,7 +118,7 @@ def qualify(args,reference,application,provider,outside,output,snapshot,run):
     paths=[getattr(args,key).resolve(strict=True) for key in keys]
     def hashes():return {str(p):read_regular_snapshot(p,maximum=128*1024**2,label='witness native executable').sha256 for p in paths}
     binaries=hashes()
-    for name in ('witness_cli_exchange.py','witness_account_credential_cli.py','account_credential_cli.py','host_replacement_process.py'):
+    for name in ('witness_cli_exchange.py','witness_cli_diagnostics.py','witness_account_credential_cli.py','account_credential_cli.py','host_replacement_process.py'):
         (outside/name).write_bytes(snapshot(reference/'tests'/name).data)
     private=outside/'private-witness-cli'
     command=[sys.executable,'-I','-S','-B',str(outside/'native_exchange.py'),'--client-cli','--account-credential-cli']

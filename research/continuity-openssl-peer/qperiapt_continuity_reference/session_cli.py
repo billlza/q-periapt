@@ -8,7 +8,8 @@ import argparse
 import json
 from pathlib import Path
 import sys
-from contextlib import contextmanager
+import time
+from contextlib import ExitStack, contextmanager
 from .cli_files import read_file,public
 
 
@@ -79,25 +80,36 @@ def delivery(args,client_id,session,message,plaintext,ad,transport,run,witness):
 def rekey(args,client_id,session,transport,run,witness):
     from .connection import RekeyConfirmed
     from .connection_run import ExchangeLimit
-    with opened_connection(args,client_id,session,run,witness) as connection:
-        step=connection.prepare_rekey(args.target,run)
-    attempted=0
-    while True:
-        run.check()
-        if isinstance(step,RekeyConfirmed):
-            return {'session':session,'epoch':step.epoch,'exchanges':attempted}
-        if attempted==args.exchanges:raise ExchangeLimit('connection rekey request allowance')
-        attempted+=1
-        reply=transport(step.request,run.deadline,run.cancellation);run.check()
+    started=time.monotonic();attempted=0;phase='open-before-prepare'
+    try:
         with opened_connection(args,client_id,session,run,witness) as connection:
-            step=connection.complete_rekey(step,reply,run)
+            phase='prepare';step=connection.prepare_rekey(args.target,run)
+        while True:
+            phase='result-admission';run.check()
+            if isinstance(step,RekeyConfirmed):
+                return {'session':session,'epoch':step.epoch,'exchanges':attempted}
+            if attempted==args.exchanges:raise ExchangeLimit('connection rekey request allowance')
+            attempted+=1;phase='transport'
+            reply=transport(step.request,run.deadline,run.cancellation);run.check()
+            phase='open-before-complete'
+            with opened_connection(args,client_id,session,run,witness) as connection:
+                phase='complete';step=connection.complete_rekey(step,reply,run)
+    except TimeoutError as error:
+        try:
+            error.add_note(f'rekey target={args.target} phase={phase} exchange={attempted} '
+                           f'elapsed_ms={int((time.monotonic()-started)*1000)} '
+                           f'invocation_timeout_ms={int(args.timeout*1000)}')
+        except Exception:pass
+        raise
 
 
 def main(argv=None):
-    args=arguments(argv);owner=None
+    args=arguments(argv);owner=None;invocation=ExitStack()
     try:
         from .provider import load_provider
         load_provider(args.provider_root)
+        from .wire import verification_scope
+        invocation.enter_context(verification_scope())
         from .enrollment_client import EnrollmentClient
         from .connection_run import Run
         from .network import TcpTransport
@@ -160,9 +172,15 @@ def main(argv=None):
     except KeyboardInterrupt:
         print('Interrupted: original operation may have committed; retain and reconcile its original identity',file=sys.stderr);return 130
     except Exception as error:
-        print(type(error).__name__+': '+str(error),file=sys.stderr);return 1
+        print(type(error).__name__+': '+str(error),file=sys.stderr)
+        for note in getattr(error,'__notes__',()):
+            try:print(note,file=sys.stderr)
+            except Exception:pass
+        return 1
     finally:
-        if owner is not None:owner.close()
+        try:
+            if owner is not None:owner.close()
+        finally:invocation.close()
 
 
 if __name__=='__main__':raise SystemExit(main())

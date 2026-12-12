@@ -1142,15 +1142,18 @@ def _immutable_workflow_reference(
         r"\./(\.github/workflows/[A-Za-z0-9_-][A-Za-z0-9_.-]*\.ya?ml)",
         reference,
     )
-    if local is None or local.group(1) not in tracked:
+    relative = (".github/actions/rust-toolchain-retry/action.yml"
+                if reference == "./.github/actions/rust-toolchain-retry"
+                else local.group(1) if local is not None else None)
+    if relative is None or relative not in tracked:
         return False
     # A local reusable workflow resolves to the caller's exact commit. Its
     # syntax/inputs are checked by actionlint; this gate checks source identity.
-    target = root / local.group(1)
+    target = root / relative
     return (
         target.is_file()
         and not target.is_symlink()
-        and target.resolve() == root.resolve() / local.group(1)
+        and target.resolve() == root.resolve() / relative
     )
 
 
@@ -1176,9 +1179,10 @@ class BoundVerifierWiringTests(unittest.TestCase):
 
     def test_every_workflow_action_is_full_sha_pinned(self) -> None:
         tracked = set(subprocess.check_output(
-            ["git", "ls-files", "-z", "--", ".github/workflows"], cwd=ROOT,
+            ["git", "ls-files", "-z", "--", ".github/workflows", ".github/actions"], cwd=ROOT,
         ).decode("utf-8").split("\0"))
         workflows = sorted((ROOT / ".github" / "workflows").glob("*.y*ml"))
+        workflows += sorted((ROOT / ".github" / "actions").rglob("action.yml"))
         self.assertTrue(workflows)
         action_count = 0
         for workflow in workflows:
@@ -1596,7 +1600,10 @@ class BoundVerifierWiringTests(unittest.TestCase):
             self.assertIn("CODEQL_EXPECTED_COMMIT: ${{ github.sha }}", job)
             self.assertIn(action.format(action="setup-codeql"), job)
         for job in (rust, macos_prepare):
-            self.assertIn(PINNED_CANONICAL_RUST_ACTION, job)
+            self.assertIn("uses: ./.github/actions/rust-toolchain-retry", job)
+            setup_identity = extract_named_workflow_step(job, "Verify the pinned Rust setup action")
+            self.assertIn(hashlib.sha256((ROOT / ".github/actions/rust-toolchain-retry/action.yml").read_bytes()).hexdigest(),
+                          setup_identity)
             self.assertIn("toolchain: 1.99.0", job)
             self.assertIn("components: rust-src", job)
         self.assertIn("targets: ${{ matrix.rust_target }}", rust)
@@ -5889,6 +5896,8 @@ with _temporary_release_test_directories(parents):
             with self.subTest(workflow=path.name):
                 source = path.read_text(encoding="utf-8")
                 steps = extract_action_steps(source, PINNED_CANONICAL_RUST_ACTION)
+                # The retry wrapper is separately bound to the same action SHA.
+                steps += extract_action_steps(source, "./.github/actions/rust-toolchain-retry")
                 minimum = []
                 if path == CI_WORKFLOW:
                     swift = extract_workflow_job(source, "continuity-installed-swift")
@@ -6526,7 +6535,7 @@ with _temporary_release_test_directories(parents):
 
     def test_release_package_jobs_pin_and_bind_hardened_python(self) -> None:
         setup_action = (
-            "actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0"
+            "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0"
         )
         binding = (
             "          QPERIAPT_PYTHON: ${{ steps.proof_python.outputs.python-path }}\n"

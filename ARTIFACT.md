@@ -157,8 +157,8 @@ The measured overrun motivates a separate 900-second Metrics allowance and the l
 job bound for quality checks and diagnostic retention. Current-source CI remains required.
 
 Before any Rust result is uploaded, a fail-closed database gate requires the exact path set of all
-1262 tracked `.rs` files to be successfully extracted. The checkout contains
-1188 current sources and 74 archived sources. The archive includes 68 bootstrap
+1263 tracked `.rs` files to be successfully extracted. The checkout contains
+1189 current sources and 74 archived sources. The archive includes 68 bootstrap
 proof snapshots, three latency measurement sources and three expanded-experiment
 harness sources. Five `SOURCE_PINS.json` manifests identify the bootstrap
 snapshots. The two experiment packets carry their own source identities. The

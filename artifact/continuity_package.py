@@ -49,6 +49,7 @@ def source_inputs() -> dict:
         "artifact/continuity_c_abi.py", "artifact/test_continuity_c_abi.py",
         "artifact/continuity_process_failure.py", "artifact/continuity_process_crash.py",
         "artifact/test_continuity_process_failure.py", "artifact/test_continuity_process_crash.py",
+        "artifact/continuity_root_failure.py", "artifact/test_continuity_root_failure.py",
         "artifact/continuity_connection_public.py", "artifact/continuity_first_configuration.py", "artifact/continuity_configuration_policy.py",
         "artifact/continuity_configuration_credential.py",
         "artifact/continuity_configuration_policy_credential.py",
