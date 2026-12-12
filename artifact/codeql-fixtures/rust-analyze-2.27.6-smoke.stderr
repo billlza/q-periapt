@@ -1,0 +1,172 @@
+Running queries.
+Resolving data extensions.
+Finished resolving data extensions.
+Merging data extensions.
+Finished merging data extensions.
+WARNING: Not caching stages during query-loading, since max heap size is only 1800 MB.
+[1/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-020/RegexInjection.qlx.
+[2/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-327/WeakSensitiveDataHashing.qlx.
+[3/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-327/BrokenCryptoAlgorithm.qlx.
+[4/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-311/CleartextTransmission.qlx.
+[5/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-319/UseOfHttp.qlx.
+[6/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-798/HardcodedCryptographicValue.qlx.
+[7/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-078/CommandInjection.qlx.
+[8/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-825/AccessInvalidPointer.qlx.
+[9/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-312/CleartextStorageDatabase.qlx.
+[10/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-312/CleartextLogging.qlx.
+[11/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-089/SqlInjection.qlx.
+[12/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-079/XSS.qlx.
+[13/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-295/DisabledCertificateCheck.qlx.
+[14/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-770/UncontrolledAllocationSize.qlx.
+[15/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-502/UnsafeDeserialization.qlx.
+[16/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-918/RequestForgery.qlx.
+[17/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-614/InsecureCookie.qlx.
+[18/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-825/AccessAfterLifetime.qlx.
+[19/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-022/TaintedPath.qlx.
+[20/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-117/LogInjection.qlx.
+[21/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/DataFlowConsistencyCounts.qlx.
+[22/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/TypeInferenceConsistencyCounts.qlx.
+[23/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/SsaConsistencyCounts.qlx.
+[24/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/ExtractionErrors.qlx.
+[25/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/UnextractedElements.qlx.
+[26/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/ExtractedFiles.qlx.
+[27/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/UnresolvedMacroCalls.qlx.
+[28/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/AstConsistencyCounts.qlx.
+[29/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/CfgConsistencyCounts.qlx.
+[30/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/ExtractionWarnings.qlx.
+[31/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/LinesOfUserCode.qlx.
+[32/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/telemetry/DatabaseQualityDiagnostics.qlx.
+[33/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/NumberOfFilesExtractedWithErrors.qlx.
+[34/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/LinesOfCode.qlx.
+[35/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/SummaryStatsReduced.qlx.
+[36/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/NodesWithTypeAtLengthLimit.qlx.
+[37/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/NumberOfSuccessfullyExtractedFiles.qlx.
+[38/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/SummaryStats.qlx.
+[39/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/QuerySinkCounts.qlx.
+[40/40] Loaded /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/telemetry/ExtractorInformation.qlx.
+Starting evaluation of codeql/rust-queries/queries/diagnostics/CfgConsistencyCounts.ql.
+Starting evaluation of codeql/rust-queries/queries/diagnostics/AstConsistencyCounts.ql.
+Starting evaluation of codeql/rust-queries/queries/diagnostics/DataFlowConsistencyCounts.ql.
+Starting evaluation of codeql/rust-queries/queries/diagnostics/ExtractedFiles.ql.
+Starting evaluation of codeql/rust-queries/queries/diagnostics/ExtractionErrors.ql.
+Starting evaluation of codeql/rust-queries/queries/diagnostics/ExtractionWarnings.ql.
+Starting evaluation of codeql/rust-queries/queries/diagnostics/SsaConsistencyCounts.ql.
+Starting evaluation of codeql/rust-queries/queries/diagnostics/TypeInferenceConsistencyCounts.ql.
+Starting evaluation of codeql/rust-queries/queries/diagnostics/UnextractedElements.ql.
+Starting evaluation of codeql/rust-queries/queries/diagnostics/UnresolvedMacroCalls.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-020/RegexInjection.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-022/TaintedPath.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-078/CommandInjection.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-079/XSS.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-089/SqlInjection.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-117/LogInjection.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-295/DisabledCertificateCheck.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-311/CleartextTransmission.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-312/CleartextLogging.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-312/CleartextStorageDatabase.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-319/UseOfHttp.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-327/BrokenCryptoAlgorithm.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-327/WeakSensitiveDataHashing.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-502/UnsafeDeserialization.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-614/InsecureCookie.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-770/UncontrolledAllocationSize.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-798/HardcodedCryptographicValue.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-825/AccessAfterLifetime.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-825/AccessInvalidPointer.ql.
+Starting evaluation of codeql/rust-queries/queries/security/CWE-918/RequestForgery.ql.
+Starting evaluation of codeql/rust-queries/queries/summary/LinesOfCode.ql.
+Starting evaluation of codeql/rust-queries/queries/summary/LinesOfUserCode.ql.
+Starting evaluation of codeql/rust-queries/queries/summary/NodesWithTypeAtLengthLimit.ql.
+Starting evaluation of codeql/rust-queries/queries/summary/NumberOfFilesExtractedWithErrors.ql.
+Starting evaluation of codeql/rust-queries/queries/summary/NumberOfSuccessfullyExtractedFiles.ql.
+Starting evaluation of codeql/rust-queries/queries/summary/QuerySinkCounts.ql.
+Starting evaluation of codeql/rust-queries/queries/summary/SummaryStats.ql.
+Starting evaluation of codeql/rust-queries/queries/summary/SummaryStatsReduced.ql.
+Starting evaluation of codeql/rust-queries/queries/telemetry/DatabaseQualityDiagnostics.ql.
+Starting evaluation of codeql/rust-queries/queries/telemetry/ExtractorInformation.ql.
+[1/40 eval 15s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/ExtractedFiles.bqrs.
+[2/40 eval 15s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/ExtractionWarnings.bqrs.
+[3/40 eval 15s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/ExtractionErrors.bqrs.
+[4/40 eval 15.6s] Evaluation done; writing results to codeql/rust-queries/queries/summary/NumberOfFilesExtractedWithErrors.bqrs.
+[5/40 eval 15.6s] Evaluation done; writing results to codeql/rust-queries/queries/summary/NumberOfSuccessfullyExtractedFiles.bqrs.
+[6/40 eval 16.2s] Evaluation done; writing results to codeql/rust-queries/queries/summary/LinesOfCode.bqrs.
+[7/40 eval 16.2s] Evaluation done; writing results to codeql/rust-queries/queries/summary/LinesOfUserCode.bqrs.
+[8/40 eval 21.5s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/UnextractedElements.bqrs.
+[9/40 eval 23.3s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/UnresolvedMacroCalls.bqrs.
+[10/40 eval 33.5s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/AstConsistencyCounts.bqrs.
+[11/40 eval 35.6s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/CfgConsistencyCounts.bqrs.
+[12/40 eval 33.6s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/SsaConsistencyCounts.bqrs.
+[13/40 eval 40.5s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/TypeInferenceConsistencyCounts.bqrs.
+[14/40 eval 40.2s] Evaluation done; writing results to codeql/rust-queries/queries/summary/NodesWithTypeAtLengthLimit.bqrs.
+[15/40 eval 45.6s] Evaluation done; writing results to codeql/rust-queries/queries/diagnostics/DataFlowConsistencyCounts.bqrs.
+[16/40 eval 41.3s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-311/CleartextTransmission.bqrs.
+[17/40 eval 41.3s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-312/CleartextLogging.bqrs.
+[18/40 eval 41.3s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-312/CleartextStorageDatabase.bqrs.
+[19/40 eval 41s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-825/AccessAfterLifetime.bqrs.
+[20/40 eval 41s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-770/UncontrolledAllocationSize.bqrs.
+[21/40 eval 41s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-825/AccessInvalidPointer.bqrs.
+[22/40 eval 41.5s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-022/TaintedPath.bqrs.
+[23/40 eval 41.6s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-020/RegexInjection.bqrs.
+[24/40 eval 41.6s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-078/CommandInjection.bqrs.
+[25/40 eval 41.6s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-089/SqlInjection.bqrs.
+[26/40 eval 41.6s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-117/LogInjection.bqrs.
+[27/40 eval 41.4s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-502/UnsafeDeserialization.bqrs.
+[28/40 eval 41.6s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-079/XSS.bqrs.
+[29/40 eval 41.7s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-295/DisabledCertificateCheck.bqrs.
+[30/40 eval 41.7s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-319/UseOfHttp.bqrs.
+[31/40 eval 41.8s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-327/BrokenCryptoAlgorithm.bqrs.
+[32/40 eval 41.8s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-614/InsecureCookie.bqrs.
+[33/40 eval 41.7s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-798/HardcodedCryptographicValue.bqrs.
+[34/40 eval 41.6s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-918/RequestForgery.bqrs.
+[35/40 eval 42.1s] Evaluation done; writing results to codeql/rust-queries/queries/security/CWE-327/WeakSensitiveDataHashing.bqrs.
+[36/40 eval 42s] Evaluation done; writing results to codeql/rust-queries/queries/summary/QuerySinkCounts.bqrs.
+[37/40 eval 41.8s] Evaluation done; writing results to codeql/rust-queries/queries/summary/SummaryStatsReduced.bqrs.
+[38/40 eval 41.9s] Evaluation done; writing results to codeql/rust-queries/queries/telemetry/DatabaseQualityDiagnostics.bqrs.
+[39/40 eval 41.9s] Evaluation done; writing results to codeql/rust-queries/queries/telemetry/ExtractorInformation.bqrs.
+[40/40 eval 45.9s] Evaluation done; writing results to codeql/rust-queries/queries/summary/SummaryStats.bqrs.
+Shutting down query evaluator.
+Interpreting results.
+Resolving extensions
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-020/RegexInjection.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-327/WeakSensitiveDataHashing.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-327/BrokenCryptoAlgorithm.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-311/CleartextTransmission.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-319/UseOfHttp.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-798/HardcodedCryptographicValue.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-078/CommandInjection.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-825/AccessInvalidPointer.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-312/CleartextStorageDatabase.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-312/CleartextLogging.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-089/SqlInjection.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-079/XSS.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-295/DisabledCertificateCheck.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-770/UncontrolledAllocationSize.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-502/UnsafeDeserialization.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-614/InsecureCookie.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-918/RequestForgery.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-022/TaintedPath.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-825/AccessAfterLifetime.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-117/LogInjection.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/DataFlowConsistencyCounts.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/TypeInferenceConsistencyCounts.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/SsaConsistencyCounts.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/UnextractedElements.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/ExtractionErrors.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/UnresolvedMacroCalls.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/ExtractedFiles.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/CfgConsistencyCounts.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/AstConsistencyCounts.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/diagnostics/ExtractionWarnings.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/telemetry/DatabaseQualityDiagnostics.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/LinesOfUserCode.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/SummaryStatsReduced.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/NumberOfFilesExtractedWithErrors.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/LinesOfCode.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/SummaryStats.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/NodesWithTypeAtLengthLimit.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/NumberOfSuccessfullyExtractedFiles.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/summary/QuerySinkCounts.ql...
+Interpreting /workspace/scratch/1b265faa3518/codeql-2276-inputs/runtime/codeql/qlpacks/codeql/rust-queries/0.1.48/queries/telemetry/ExtractorInformation.ql...
+Reading source archive /workspace/scratch/1b265faa3518/codeql-2276-inputs/smoke/database/src.zip
+Exporting results to SARIF...
+Exported results to SARIF (133ms).

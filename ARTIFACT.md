@@ -38,7 +38,7 @@ uses fixed platform paths or an explicit absolute `QPERIAPT_PYTHON`, never a PAT
 ## Rust CodeQL analysis boundary
 
 Rust analysis has separate native Linux, Apple Silicon macOS,
-`wasm32-unknown-unknown` and `x86_64-pc-windows-gnu` jobs. All select the explicit CodeQL 2.27.4 bundle and Rust 1.99.0 sysroot, compile the
+`wasm32-unknown-unknown` and `x86_64-pc-windows-gnu` jobs. All select the explicit CodeQL 2.27.6 bundle and Rust 1.99.0 sysroot, compile the
 actual target with warnings denied, and extract the complete tracked Rust source
 inventory. Per-job Cargo homes and build directories stay outside the checkout.
 The analysis compiler and sysroot match the toolchain selected internally by
@@ -59,7 +59,7 @@ The macOS extraction runs first in a separate, 120-minute preparation job. Its
 source-bound database then moves to a standard Ubuntu 24.04 query worker. This
 preserves the Apple Silicon compiler, target-specific code and macro expansions
 while giving the full query suite the reviewed Linux memory budget.
-Extraction and active-source quality are checked before running all 39 pinned
+Extraction and active-source quality are checked before running all 40 pinned
 security-extended queries, including full `SummaryStats`. Query text hashes are
 fixed by `artifact/codeql_rust_queries.json`; every expected fresh BQRS result is
 required. Official analysis admits the complete unmodified query pack and private
@@ -205,7 +205,7 @@ each database within the 14,000-MB total request. The resolved arguments and the
 typed allocation record are bound into the completed analysis.
 Both extraction platforms retain the 1800-second Metrics limit and 300-second limits for other queries and decoding.
 Resource failures block publication. The fixed-path adapter selects the platform's
-CodeQL 2.27.4 toolcache path and workflow database layout, checks file types, requires current-user-owned database
+CodeQL 2.27.6 toolcache path and workflow database layout, checks file types, requires current-user-owned database
 paths without cross-account write permission, and revalidates open path identities
 around queries and decoding. The compiler host is pinned to Linux x86_64 or macOS arm64;
 the macOS analysis does not add Intel Mac support. Each target must complete its own

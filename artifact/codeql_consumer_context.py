@@ -119,7 +119,7 @@ def check_tree(root: Path, state: dict) -> None:
 
 def prepare(root: Path, output: Path, toolchains: list[str], *, environment=None,
             build_target: str | None = None, build_directory: Path | None = None) -> None:
-    # CodeQL 2.27.4 selects 1.99.0 internally. Its compiler, sysroot and
+    # CodeQL 2.27.6 selects 1.99.0 internally. Its compiler, sysroot and
     # procedural-macro server must use that same toolchain.
     sdk.require(toolchains and len(toolchains) == len(set(toolchains))
                 and set(toolchains) <= {"1.97.0", "1.98.1", "1.99.0"}, "unexpected analysis toolchain")
