@@ -84,6 +84,17 @@ int fixture_cpu_supports_avx2(void)
 }
 #endif
 
+/* A native batch keeps timer and language-boundary overhead outside each
+ * permutation. All profiles start from the same 100 public test words. */
+int keccak_x4_batch(uint64_t *state, unsigned count);
+int keccak_x4_batch(uint64_t *state, unsigned count)
+{
+    for (unsigned i = 0; i < count; ++i) {
+        QPN_MLKEM_INTERNAL(_keccakf1600x4_permute)(state);
+    }
+    return 0;
+}
+
 #ifdef QPN_TEST_FORWARD_NTT
 int forward_ntt(int16_t *p);
 __attribute__((noinline)) int forward_ntt(int16_t *p) { return mlk_ntt_native(p); }

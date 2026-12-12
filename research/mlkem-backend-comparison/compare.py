@@ -20,6 +20,12 @@ spec = importlib.util.spec_from_file_location("ntt_verify", NTT / "verify.py")
 base = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(base)
 
+SCHEDULE_VARIANTS = {
+    "research-transpose": ["-DQPN_TEST_KECCAK_TRANSPOSE"],
+    "research-inplace": ["-DQPN_TEST_KECCAK_INPLACE"],
+    "research-transpose-inplace": ["-DQPN_TEST_KECCAK_TRANSPOSE", "-DQPN_TEST_KECCAK_INPLACE"],
+}
+
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -88,7 +94,7 @@ unsigned long observed_upstream_keccak_x1_calls(void) { return qpn_upstream_kecc
     return library, sha(source), sha(permutation)
 
 
-def measure(calls, seed):
+def measure(calls, seed, names=None):
     rng = random.Random(seed)
     samples = []
     for _ in range(31):
@@ -102,12 +108,61 @@ def measure(calls, seed):
                 base.require(function(*cases[n % len(cases)]) == 0, "complete KEM timing call")
             sample[index] = (time.perf_counter_ns() - start) / 512
         samples.append(sample)
-    return {"unit": "ns/call", "batches_in_backend_order": samples,
+    result = {"unit": "ns/call", "batches_in_backend_order": samples,
             "median_upstream_avx2_over_candidate": statistics.median(x[0]/x[1] for x in samples),
             "median_upstream_avx512_over_candidate": statistics.median(x[2]/x[1] for x in samples),
             "candidate_wins_over_upstream_avx512": sum(x[1] < x[2] for x in samples),
             "median_upstream_avx512_x1_x4_over_candidate": statistics.median(x[3]/x[1] for x in samples),
             "candidate_wins_over_upstream_avx512_x1_x4": sum(x[1] < x[3] for x in samples)}
+    if names and "research-transpose-inplace" in names:
+        target = names.index("research-transpose-inplace")
+        result["scheduled_comparisons"] = {
+            name: {"median_baseline_over_scheduled": statistics.median(row[index] / row[target] for row in samples),
+                   "scheduled_wins": sum(row[target] < row[index] for row in samples)}
+            for index, name in enumerate(names) if index != target
+        }
+    return result
+
+
+def measure_permutations(implementations):
+    """Measure native batches and require an identical final state for every profile."""
+    names = [name for name, _ in implementations]
+    count = 4096
+    initial = [(i * 0x9e3779b97f4a7c15) & ((1 << 64) - 1) for i in range(100)]
+    calls = []
+    for _, library in implementations:
+        function = library.keccak_x4_batch
+        function.argtypes = [ctypes.POINTER(ctypes.c_uint64), ctypes.c_uint]
+        function.restype = ctypes.c_int
+        state = (ctypes.c_uint64 * 100)(*initial)
+        base.require(function(state, count) == 0, "permutation warmup")
+        calls.append((function, state))
+    samples, orders = [], []
+    rng = random.Random(20261212)
+    for _ in range(31):
+        order = list(range(len(calls)))
+        rng.shuffle(order)
+        sample = [0.] * len(calls)
+        for index in order:
+            function, state = calls[index]
+            start = time.perf_counter_ns()
+            base.require(function(state, count) == 0, "permutation native batch")
+            sample[index] = (time.perf_counter_ns() - start) / count
+        orders.append(order)
+        samples.append(sample)
+    final_states = [bytes(state) for _, state in calls]
+    base.require(all(value == final_states[0] for value in final_states), "permutation batch final states differ")
+    result = {"backend_order": names, "unit": "ns/four-state permutation", "pairs": 31,
+              "calls_per_batch": count, "batches_in_backend_order": samples,
+              "randomized_orders": orders, "final_state_sha256": hashlib.sha256(final_states[0]).hexdigest()}
+    if "research-transpose-inplace" in names:
+        target = names.index("research-transpose-inplace")
+        result["scheduled_comparisons"] = {
+            name: {"median_baseline_over_scheduled": statistics.median(row[index] / row[target] for row in samples),
+                   "scheduled_wins": sum(row[target] < row[index] for row in samples)}
+            for index, name in enumerate(names) if index != target
+        }
+    return result
 
 
 def main():
@@ -115,6 +170,7 @@ def main():
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--ubsan", action="store_true")
     mode.add_argument("--benchmark", action="store_true")
+    parser.add_argument("--schedule", action="store_true", help="include fixed-index transpose and in-place round ablations")
     args = parser.parse_args()
     identity = base.source_identity()
     comparison_hashes = {str(path.relative_to(ROOT)): sha(path) for path in sorted(HERE.iterdir())
@@ -128,6 +184,15 @@ def main():
         implementations.append((names[2], upstream))
         full_upstream, full_fixture_hash, _ = build_upstream(directory, flags, full=True)
         implementations.append((names[3], full_upstream))
+        library_paths = {name: directory / (name + ".so") for name in names}
+        if args.schedule:
+            for name, definitions in SCHEDULE_VARIANTS.items():
+                variant_dir = directory / name
+                variant_dir.mkdir()
+                library = base.build(variant_dir, "/usr/bin/cc", "upstream-arith-keccak-avx512", flags + definitions)
+                implementations.append((name, library))
+                names.append(name)
+                library_paths[name] = variant_dir / "upstream-arith-keccak-avx512.so"
         report = {"source_identity": identity, "comparison_input_sha256": comparison_hashes,
                   "generated_fixture_sha256": {names[2]: fixture_hash, names[3]: full_fixture_hash},
                   "unchanged_upstream_x4_assembly_sha256": assembly_hash,
@@ -138,21 +203,32 @@ def main():
                   "cpu_affinity": sorted(os.sched_getaffinity(0)),
                   "reported_cpu": next(x.split(":", 1)[1].strip() for x in Path("/proc/cpuinfo").read_text().splitlines()
                                        if x.startswith("model name")),
-                  "library_sha256": {name: sha(directory / (name + ".so")) for name in names},
+                  "library_sha256": {name: sha(library_paths[name]) for name in names},
+                  "schedule_build_defines": SCHEDULE_VARIANTS if args.schedule else {},
                   "shake_boundary_cases_per_backend": {name: base.check_shake(lib) for name, lib in implementations},
                   "upstream_keccak_four_state_cases": {names[2]: base.check_keccak(upstream, avx512=True),
                                                        names[3]: base.check_keccak(full_upstream, avx512=True)},
                   "acvp_cases_per_backend": 0, "vector_sha256": {}}
+        if args.schedule:
+            report["research_keccak_four_state_cases"] = {
+                name: base.check_keccak(library, avx512=True)
+                for name, library in implementations if name == names[1] or name in SCHEDULE_VARIANTS
+            }
         counters = {}
         if args.ubsan:
             counters = {names[1]: implementations[1][1].observed_keccak_calls,
                         names[2]: upstream.observed_upstream_keccak_calls,
                         names[3]: full_upstream.observed_upstream_keccak_calls,
                         "upstream-avx512-x1": full_upstream.observed_upstream_keccak_x1_calls}
+            if args.schedule:
+                counters.update({name: library.observed_keccak_calls
+                                 for name, library in implementations if name in SCHEDULE_VARIANTS})
             for counter in counters.values():
                 counter.restype = ctypes.c_ulong
         if args.benchmark:
             report["benchmark"] = {"pairs": 31, "calls_per_batch": 512, "operations": {}}
+            if args.schedule:
+                report["permutation_benchmark"] = measure_permutations(implementations)
         for level in (512, 768, 1024):
             path = base.VECTORS / f"acvp-ml-kem-{level}.json"
             raw = path.read_bytes()
@@ -168,7 +244,7 @@ def main():
                     kind = "integrated_keccak_x1_calls" if name == "upstream-avx512-x1" else "integrated_keccak_x4_calls"
                     report.setdefault(kind, {}).setdefault(name, {})[f"{level}-{operation}"] = count
                 if args.benchmark:
-                    report["benchmark"]["operations"][f"{level}-{operation}"] = measure(calls, level + n)
+                    report["benchmark"]["operations"][f"{level}-{operation}"] = measure(calls, level + n, names)
         base.require(base.source_identity()["input_manifest_sha256"] == identity["input_manifest_sha256"],
                      "frozen compiler inputs changed during comparison")
         base.require(comparison_hashes == {path: sha(ROOT / path) for path in comparison_hashes},

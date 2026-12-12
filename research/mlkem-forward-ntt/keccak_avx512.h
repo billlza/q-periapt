@@ -20,8 +20,59 @@ static const uint64_t qpn_keccak_round_constants[24] = {
     UINT64_C(0x8000000080008081), UINT64_C(0x8000000000008080), UINT64_C(0x0000000080000001), UINT64_C(0x8000000080008008),
 };
 
+#ifdef QPN_TEST_KECCAK_TRANSPOSE
+/* Transpose four fixed public-index state slices using unaligned vector I/O.
+ * Each tile is its own inverse; the last word of each state stays scalar. */
+static __attribute__((always_inline, target("avx512f,avx512vl"))) inline
+void qpn_keccak_load_tile(const uint64_t *state, __m256i *a, __m256i *b,
+                          __m256i *c, __m256i *d)
+{
+    const __m256i r0 = _mm256_loadu_si256((const __m256i_u *)(state));
+    const __m256i r1 = _mm256_loadu_si256((const __m256i_u *)(state + 25));
+    const __m256i r2 = _mm256_loadu_si256((const __m256i_u *)(state + 50));
+    const __m256i r3 = _mm256_loadu_si256((const __m256i_u *)(state + 75));
+    const __m256i t0 = _mm256_unpacklo_epi64(r0, r1);
+    const __m256i t1 = _mm256_unpackhi_epi64(r0, r1);
+    const __m256i t2 = _mm256_unpacklo_epi64(r2, r3);
+    const __m256i t3 = _mm256_unpackhi_epi64(r2, r3);
+    *a = _mm256_permute2x128_si256(t0, t2, 0x20);
+    *b = _mm256_permute2x128_si256(t1, t3, 0x20);
+    *c = _mm256_permute2x128_si256(t0, t2, 0x31);
+    *d = _mm256_permute2x128_si256(t1, t3, 0x31);
+}
+
+static __attribute__((always_inline, target("avx512f,avx512vl"))) inline
+void qpn_keccak_store_tile(uint64_t *state, __m256i a, __m256i b,
+                           __m256i c, __m256i d)
+{
+    const __m256i t0 = _mm256_unpacklo_epi64(a, b);
+    const __m256i t1 = _mm256_unpackhi_epi64(a, b);
+    const __m256i t2 = _mm256_unpacklo_epi64(c, d);
+    const __m256i t3 = _mm256_unpackhi_epi64(c, d);
+    _mm256_storeu_si256((__m256i_u *)(state),
+                       _mm256_permute2x128_si256(t0, t2, 0x20));
+    _mm256_storeu_si256((__m256i_u *)(state + 25),
+                       _mm256_permute2x128_si256(t1, t3, 0x20));
+    _mm256_storeu_si256((__m256i_u *)(state + 50),
+                       _mm256_permute2x128_si256(t0, t2, 0x31));
+    _mm256_storeu_si256((__m256i_u *)(state + 75),
+                       _mm256_permute2x128_si256(t1, t3, 0x31));
+}
+#endif
+
 static __attribute__((noinline, target("avx512f,avx512vl"))) void qpn_keccak_avx512_four(uint64_t *state)
 {
+#ifdef QPN_TEST_KECCAK_TRANSPOSE
+    __m256i a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10, a11, a12, a13, a14, a15, a16, a17, a18, a19, a20, a21, a22, a23, a24;
+    qpn_keccak_load_tile(state + 0, &a0, &a1, &a2, &a3);
+    qpn_keccak_load_tile(state + 4, &a4, &a5, &a6, &a7);
+    qpn_keccak_load_tile(state + 8, &a8, &a9, &a10, &a11);
+    qpn_keccak_load_tile(state + 12, &a12, &a13, &a14, &a15);
+    qpn_keccak_load_tile(state + 16, &a16, &a17, &a18, &a19);
+    qpn_keccak_load_tile(state + 20, &a20, &a21, &a22, &a23);
+    a24 = _mm256_set_epi64x((long long)state[99], (long long)state[74],
+                            (long long)state[49], (long long)state[24]);
+#else
     __m256i a0 = _mm256_set_epi64x((long long)state[75], (long long)state[50],
                                        (long long)state[25], (long long)state[0]);
     __m256i a1 = _mm256_set_epi64x((long long)state[76], (long long)state[51],
@@ -72,6 +123,7 @@ static __attribute__((noinline, target("avx512f,avx512vl"))) void qpn_keccak_avx
                                        (long long)state[48], (long long)state[23]);
     __m256i a24 = _mm256_set_epi64x((long long)state[99], (long long)state[74],
                                        (long long)state[49], (long long)state[24]);
+#endif
     for (unsigned round = 0; round < 24; ++round) {
         const __m256i c0 = _mm256_ternarylogic_epi64(
             _mm256_ternarylogic_epi64(a0, a5, a10, 0x96), a15, a20, 0x96);
@@ -83,6 +135,167 @@ static __attribute__((noinline, target("avx512f,avx512vl"))) void qpn_keccak_avx
             _mm256_ternarylogic_epi64(a3, a8, a13, 0x96), a18, a23, 0x96);
         const __m256i c4 = _mm256_ternarylogic_epi64(
             _mm256_ternarylogic_epi64(a4, a9, a14, 0x96), a19, a24, 0x96);
+#ifdef QPN_TEST_KECCAK_INPLACE
+        {
+            const __m256i d = _mm256_xor_si256(c4, _mm256_rol_epi64(c1, 1));
+            a0 = _mm256_xor_si256(a0, d);
+            a5 = _mm256_xor_si256(a5, d);
+            a10 = _mm256_xor_si256(a10, d);
+            a15 = _mm256_xor_si256(a15, d);
+            a20 = _mm256_xor_si256(a20, d);
+        }
+        {
+            const __m256i d = _mm256_xor_si256(c0, _mm256_rol_epi64(c2, 1));
+            a1 = _mm256_xor_si256(a1, d);
+            a6 = _mm256_xor_si256(a6, d);
+            a11 = _mm256_xor_si256(a11, d);
+            a16 = _mm256_xor_si256(a16, d);
+            a21 = _mm256_xor_si256(a21, d);
+        }
+        {
+            const __m256i d = _mm256_xor_si256(c1, _mm256_rol_epi64(c3, 1));
+            a2 = _mm256_xor_si256(a2, d);
+            a7 = _mm256_xor_si256(a7, d);
+            a12 = _mm256_xor_si256(a12, d);
+            a17 = _mm256_xor_si256(a17, d);
+            a22 = _mm256_xor_si256(a22, d);
+        }
+        {
+            const __m256i d = _mm256_xor_si256(c2, _mm256_rol_epi64(c4, 1));
+            a3 = _mm256_xor_si256(a3, d);
+            a8 = _mm256_xor_si256(a8, d);
+            a13 = _mm256_xor_si256(a13, d);
+            a18 = _mm256_xor_si256(a18, d);
+            a23 = _mm256_xor_si256(a23, d);
+        }
+        {
+            const __m256i d = _mm256_xor_si256(c3, _mm256_rol_epi64(c0, 1));
+            a4 = _mm256_xor_si256(a4, d);
+            a9 = _mm256_xor_si256(a9, d);
+            a14 = _mm256_xor_si256(a14, d);
+            a19 = _mm256_xor_si256(a19, d);
+            a24 = _mm256_xor_si256(a24, d);
+        }
+        {
+            __m256i carry = a1;
+            __m256i next;
+            next = a10;
+            a10 = _mm256_rol_epi64(carry, 1);
+            carry = next;
+            next = a7;
+            a7 = _mm256_rol_epi64(carry, 3);
+            carry = next;
+            next = a11;
+            a11 = _mm256_rol_epi64(carry, 6);
+            carry = next;
+            next = a17;
+            a17 = _mm256_rol_epi64(carry, 10);
+            carry = next;
+            next = a18;
+            a18 = _mm256_rol_epi64(carry, 15);
+            carry = next;
+            next = a3;
+            a3 = _mm256_rol_epi64(carry, 21);
+            carry = next;
+            next = a5;
+            a5 = _mm256_rol_epi64(carry, 28);
+            carry = next;
+            next = a16;
+            a16 = _mm256_rol_epi64(carry, 36);
+            carry = next;
+            next = a8;
+            a8 = _mm256_rol_epi64(carry, 45);
+            carry = next;
+            next = a21;
+            a21 = _mm256_rol_epi64(carry, 55);
+            carry = next;
+            next = a24;
+            a24 = _mm256_rol_epi64(carry, 2);
+            carry = next;
+            next = a4;
+            a4 = _mm256_rol_epi64(carry, 14);
+            carry = next;
+            next = a15;
+            a15 = _mm256_rol_epi64(carry, 27);
+            carry = next;
+            next = a23;
+            a23 = _mm256_rol_epi64(carry, 41);
+            carry = next;
+            next = a19;
+            a19 = _mm256_rol_epi64(carry, 56);
+            carry = next;
+            next = a13;
+            a13 = _mm256_rol_epi64(carry, 8);
+            carry = next;
+            next = a12;
+            a12 = _mm256_rol_epi64(carry, 25);
+            carry = next;
+            next = a2;
+            a2 = _mm256_rol_epi64(carry, 43);
+            carry = next;
+            next = a20;
+            a20 = _mm256_rol_epi64(carry, 62);
+            carry = next;
+            next = a14;
+            a14 = _mm256_rol_epi64(carry, 18);
+            carry = next;
+            next = a22;
+            a22 = _mm256_rol_epi64(carry, 39);
+            carry = next;
+            next = a9;
+            a9 = _mm256_rol_epi64(carry, 61);
+            carry = next;
+            next = a6;
+            a6 = _mm256_rol_epi64(carry, 20);
+            carry = next;
+            a1 = _mm256_rol_epi64(carry, 44);
+        }
+        {
+            const __m256i first = a0;
+            const __m256i second = a1;
+            a0 = _mm256_ternarylogic_epi64(a0, a1, a2, 0xd2);
+            a1 = _mm256_ternarylogic_epi64(a1, a2, a3, 0xd2);
+            a2 = _mm256_ternarylogic_epi64(a2, a3, a4, 0xd2);
+            a3 = _mm256_ternarylogic_epi64(a3, a4, first, 0xd2);
+            a4 = _mm256_ternarylogic_epi64(a4, first, second, 0xd2);
+        }
+        {
+            const __m256i first = a5;
+            const __m256i second = a6;
+            a5 = _mm256_ternarylogic_epi64(a5, a6, a7, 0xd2);
+            a6 = _mm256_ternarylogic_epi64(a6, a7, a8, 0xd2);
+            a7 = _mm256_ternarylogic_epi64(a7, a8, a9, 0xd2);
+            a8 = _mm256_ternarylogic_epi64(a8, a9, first, 0xd2);
+            a9 = _mm256_ternarylogic_epi64(a9, first, second, 0xd2);
+        }
+        {
+            const __m256i first = a10;
+            const __m256i second = a11;
+            a10 = _mm256_ternarylogic_epi64(a10, a11, a12, 0xd2);
+            a11 = _mm256_ternarylogic_epi64(a11, a12, a13, 0xd2);
+            a12 = _mm256_ternarylogic_epi64(a12, a13, a14, 0xd2);
+            a13 = _mm256_ternarylogic_epi64(a13, a14, first, 0xd2);
+            a14 = _mm256_ternarylogic_epi64(a14, first, second, 0xd2);
+        }
+        {
+            const __m256i first = a15;
+            const __m256i second = a16;
+            a15 = _mm256_ternarylogic_epi64(a15, a16, a17, 0xd2);
+            a16 = _mm256_ternarylogic_epi64(a16, a17, a18, 0xd2);
+            a17 = _mm256_ternarylogic_epi64(a17, a18, a19, 0xd2);
+            a18 = _mm256_ternarylogic_epi64(a18, a19, first, 0xd2);
+            a19 = _mm256_ternarylogic_epi64(a19, first, second, 0xd2);
+        }
+        {
+            const __m256i first = a20;
+            const __m256i second = a21;
+            a20 = _mm256_ternarylogic_epi64(a20, a21, a22, 0xd2);
+            a21 = _mm256_ternarylogic_epi64(a21, a22, a23, 0xd2);
+            a22 = _mm256_ternarylogic_epi64(a22, a23, a24, 0xd2);
+            a23 = _mm256_ternarylogic_epi64(a23, a24, first, 0xd2);
+            a24 = _mm256_ternarylogic_epi64(a24, first, second, 0xd2);
+        }
+#else
         const __m256i d0 = _mm256_xor_si256(c4, _mm256_rol_epi64(c1, 1));
         const __m256i d1 = _mm256_xor_si256(c0, _mm256_rol_epi64(c2, 1));
         const __m256i d2 = _mm256_xor_si256(c1, _mm256_rol_epi64(c3, 1));
@@ -138,8 +351,21 @@ static __attribute__((noinline, target("avx512f,avx512vl"))) void qpn_keccak_avx
         a22 = _mm256_ternarylogic_epi64(b22, b23, b24, 0xd2);
         a23 = _mm256_ternarylogic_epi64(b23, b24, b20, 0xd2);
         a24 = _mm256_ternarylogic_epi64(b24, b20, b21, 0xd2);
+#endif
         a0 = _mm256_xor_si256(a0, _mm256_set1_epi64x((long long)qpn_keccak_round_constants[round]));
     }
+#ifdef QPN_TEST_KECCAK_TRANSPOSE
+    qpn_keccak_store_tile(state + 0, a0, a1, a2, a3);
+    qpn_keccak_store_tile(state + 4, a4, a5, a6, a7);
+    qpn_keccak_store_tile(state + 8, a8, a9, a10, a11);
+    qpn_keccak_store_tile(state + 12, a12, a13, a14, a15);
+    qpn_keccak_store_tile(state + 16, a16, a17, a18, a19);
+    qpn_keccak_store_tile(state + 20, a20, a21, a22, a23);
+    state[24] = (uint64_t)_mm256_extract_epi64(a24, 0);
+    state[49] = (uint64_t)_mm256_extract_epi64(a24, 1);
+    state[74] = (uint64_t)_mm256_extract_epi64(a24, 2);
+    state[99] = (uint64_t)_mm256_extract_epi64(a24, 3);
+#else
     state[0] = (uint64_t)_mm256_extract_epi64(a0, 0);
     state[25] = (uint64_t)_mm256_extract_epi64(a0, 1);
     state[50] = (uint64_t)_mm256_extract_epi64(a0, 2);
@@ -240,6 +466,7 @@ static __attribute__((noinline, target("avx512f,avx512vl"))) void qpn_keccak_avx
     state[49] = (uint64_t)_mm256_extract_epi64(a24, 1);
     state[74] = (uint64_t)_mm256_extract_epi64(a24, 2);
     state[99] = (uint64_t)_mm256_extract_epi64(a24, 3);
+#endif
 }
 
 #ifdef QPN_TEST_COUNT_NTT

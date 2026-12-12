@@ -59,8 +59,8 @@ jobs:
           sh artifact/python-run.sh research/mlkem-forward-ntt/verify.py --keccak --avx2 "${extra[@]}" --ubsan > target/forward-ntt/ubsan.json
           sh artifact/python-run.sh research/mlkem-forward-ntt/verify.py --keccak --avx2 "${extra[@]}" --benchmark --calls-per-batch 512 > target/forward-ntt/timings.json
           if [ "$REQUIRE_AVX512" = "true" ]; then
-            sh artifact/python-run.sh research/mlkem-backend-comparison/compare.py --ubsan > target/forward-ntt/avx512-comparison-ubsan.json
-            sh artifact/python-run.sh research/mlkem-backend-comparison/compare.py --benchmark > target/forward-ntt/avx512-comparison-timings.json
+            sh artifact/python-run.sh research/mlkem-backend-comparison/compare.py --schedule --ubsan > target/forward-ntt/avx512-comparison-ubsan.json
+            sh artifact/python-run.sh research/mlkem-backend-comparison/compare.py --schedule --benchmark > target/forward-ntt/avx512-comparison-timings.json
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
