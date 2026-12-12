@@ -458,7 +458,7 @@ class RustProfileTests(unittest.TestCase):
                         (run, "command", {"side_effect": command}),
                         (profile_module, "install_metadata_adapter", {}),
                         (profile_module, "run_git_bytes", {"return_value": "\n".join(locks).encode()}),
-                        (profile_module, "prepared_consumers", {"side_effect": lambda _: contextlib.nullcontext()}),
+                        (profile_module, "prepared_consumers", {"side_effect": lambda _run, _profile: contextlib.nullcontext()}),
                         (profile_module, "collect_compiled_sources", {"return_value": source}),
                         (profile_module, "extract_database", {}),
                         (profile_module, "collect_quality", {"side_effect": check_quality}),
@@ -925,11 +925,29 @@ else:
             with mock.patch.object(profile_module.consumers, "prepare", side_effect=lambda *_a, **_kw: state.append("prepared")), \
                     mock.patch.object(run, "command", side_effect=lambda *_a, **_kw: state.append("removed")) as remove:
                 with self.assertRaisesRegex(RuntimeError, "extraction failed"):
-                    with prepared_consumers(run):
+                    with prepared_consumers(run, "native"):
                         self.assertEqual(state, ["prepared"])
                         remove.assert_not_called()
                         raise RuntimeError("extraction failed")
             self.assertEqual(state, ["prepared", "removed"])
+
+    def test_consumer_build_reuse_is_limited_to_matching_native_profiles(self) -> None:
+        for profile in profile_module.TARGETS:
+            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary)
+                run = ProfileRun(root, root / "run", Path(sys.executable), {})
+                with mock.patch.object(profile_module.consumers, "prepare") as prepare, \
+                     mock.patch.object(run, "command") as remove:
+                    with prepared_consumers(run, profile):
+                        remove.assert_not_called()
+                    remove.assert_called_once()
+                options = prepare.call_args.kwargs
+                self.assertIs(options["environment"], run.environment)
+                if profile in {"native", "macos"}:
+                    self.assertEqual(options["build_target"], profile_module.TARGETS[profile])
+                    self.assertEqual(options["build_directory"], run.output / "compile")
+                else:
+                    self.assertEqual(set(options), {"environment"})
 
     def test_failed_consumer_preparation_is_not_removed_twice(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
@@ -938,7 +956,7 @@ else:
             with mock.patch.object(profile_module.consumers, "prepare", side_effect=ValueError("preparation failed")), \
                     mock.patch.object(run, "command") as remove:
                 with self.assertRaisesRegex(ValueError, "preparation failed"):
-                    with prepared_consumers(run):
+                    with prepared_consumers(run, "native"):
                         self.fail("failed preparation entered extraction")
                 remove.assert_not_called()
 

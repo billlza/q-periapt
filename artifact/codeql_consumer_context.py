@@ -117,16 +117,36 @@ def check_tree(root: Path, state: dict) -> None:
     verify_owned(root, state["owned"])
 
 
-def prepare(root: Path, output: Path, toolchains: list[str], *, environment=None) -> None:
+def prepare(root: Path, output: Path, toolchains: list[str], *, environment=None,
+            build_target: str | None = None, build_directory: Path | None = None) -> None:
     # CodeQL 2.27.4 selects 1.99.0 internally. Its compiler, sysroot and
     # procedural-macro server must use that same toolchain.
     sdk.require(toolchains and len(toolchains) == len(set(toolchains))
                 and set(toolchains) <= {"1.97.0", "1.98.1", "1.99.0"}, "unexpected analysis toolchain")
+    sdk.require((build_target is None) == (build_directory is None),
+                "shared consumer build requires both target and directory")
+    supplied_environment = dict(os.environ if environment is None else environment)
+    if build_directory is not None:
+        # Share only a fresh directory belonging to this profile invocation.
+        # Cross-target profiles retain their independent host-context check.
+        sdk.require(len(toolchains) == 1
+                    and build_target in {"x86_64-unknown-linux-gnu", "aarch64-apple-darwin"},
+                    "shared consumer build requires one native target and toolchain")
+        sdk.require(build_directory.is_absolute() and build_directory == output.parent / "compile"
+                    and build_directory == build_directory.resolve()
+                    and not build_directory.is_relative_to(root.resolve())
+                    and not os.path.lexists(build_directory),
+                    "shared consumer build directory must be fresh and outside the checkout")
+        sdk.require(supplied_environment.get("CARGO_TARGET_DIR") == str(build_directory)
+                    and supplied_environment.get("RUSTUP_TOOLCHAIN") == toolchains[0]
+                    and "CARGO_BUILD_TARGET" not in supplied_environment
+                    and "CARGO_BUILD_BUILD_DIR" not in supplied_environment,
+                    "shared consumer build environment differs from the profile")
     output.mkdir(mode=0o700)
     state = {"commit": git_commit(root), "owned": {}, "consumers": {}, "prepared": False}
-    environment = dict(os.environ if environment is None else environment,
+    environment = dict(supplied_environment,
                        RUSTUP_AUTO_INSTALL="0", RUSTFLAGS="-D warnings",
-                       CARGO_TARGET_DIR=str(output / "build"))
+                       CARGO_TARGET_DIR=str(build_directory or output / "build"))
 
     def remember(path):
         state["owned"][str(path.relative_to(root))] = identity(path)
@@ -148,6 +168,18 @@ def prepare(root: Path, output: Path, toolchains: list[str], *, environment=None
                     "analysis preparation requires a clean checkout")
         sdk.require(not any(os.path.lexists(root / path) for path in allowed_paths(root)),
                     "analysis input already exists")
+        if build_directory is not None:
+            compiler = command(["rustc", "+" + toolchains[0], "-vV"],
+                               "shared-build-compiler", root).decode("utf-8")
+            sdk.require(compiler.startswith("rustc " + toolchains[0] + " ")
+                        and compiler.splitlines().count("host: " + build_target) == 1,
+                        "shared consumer build target or compiler differs from its host")
+            build_directory.mkdir(mode=0o700)
+            state["build_context"] = {
+                "target": build_target, "toolchain": toolchains[0],
+                "directory": str(build_directory), "source_commit": state["commit"],
+                "compiler": compiler,
+            }
         admitted = set().union(*(external_packages(sdk.snapshot(root / path).data)
                                 for path in ("Cargo.lock", CANDIDATE + "/Cargo.lock")))
         for label, relative in CONSUMERS.items():
@@ -185,7 +217,8 @@ def prepare(root: Path, output: Path, toolchains: list[str], *, environment=None
                     [*argv, "metadata", "--format-version", "1", "--all-features", "--locked", "--offline"],
                     prefix + "-metadata", consumer), label=prefix + " locked metadata")
                 check_metadata(replay, original, selected)
-                command([*argv, "check", "--all-targets", "--all-features", "--locked", "--offline"],
+                command([*argv, "check", "--all-targets", "--all-features", "--locked", "--offline",
+                         *(["--target", build_target] if build_target is not None else [])],
                         prefix + "-check", consumer)
                 verify_owned(root, state["owned"])
             state["consumers"][label] = {"target_count": len(original["targets"]), "toolchains": toolchains}

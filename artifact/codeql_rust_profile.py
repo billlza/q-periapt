@@ -240,10 +240,16 @@ def install_metadata_adapter(run: ProfileRun, sysroot: Path, host: str) -> None:
 
 
 @contextlib.contextmanager
-def prepared_consumers(run: ProfileRun):
+def prepared_consumers(run: ProfileRun, profile: str):
     """Keep temporary inputs through extraction and remove them even on failure."""
+    sdk.require(profile in TARGETS, "unknown Rust analysis profile")
     context = run.output / "consumers"
-    consumers.prepare(run.root, context, [COMPILER], environment=run.environment)
+    # Both checks still execute. Matching native contexts share only this fresh
+    # invocation's Cargo intermediates; the later JSON build binds depfiles to
+    # the same tracked source inventory before the extractor can run.
+    build = ({"build_target": TARGETS[profile], "build_directory": run.output / "compile"}
+             if profile in {"native", "macos"} else {})
+    consumers.prepare(run.root, context, [COMPILER], environment=run.environment, **build)
     try:
         yield
     finally:
@@ -384,7 +390,7 @@ def prepare(run: ProfileRun, profile: str, expected_commit: str) -> None:
         run.command("fetch-" + str(index), ["cargo", "+" + COMPILER, "fetch", "--manifest-path", str(manifest), "--locked"])
     run.environment["CARGO_NET_OFFLINE"] = "true"
     compiled = {}
-    with prepared_consumers(run):
+    with prepared_consumers(run, profile):
         for label, cwd, options in compiler_commands(run.root, profile):
             argv = ["cargo", "+" + COMPILER, *options, "--target", TARGETS[profile],
                     "--locked", "--offline", "--message-format=json-render-diagnostics"]
