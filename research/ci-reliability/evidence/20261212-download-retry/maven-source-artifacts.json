@@ -14,9 +14,15 @@
       "streams": {
         "stdout": {
           "member": "sdk-android-package/full.stdout",
-          "file": "maven-failures/16634451022.stdout",
+          "file": "maven-failures/16634451022.stdout.gz",
           "bytes": 281,
-          "sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9"
+          "sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+          "storage": {
+            "compression": "gzip",
+            "mtime": 0,
+            "bytes": 209,
+            "sha256": "f5346a419682d6a3de981e0df645d087665fcbaab4583cadff3770755444c96f"
+          }
         },
         "stderr": {
           "member": "sdk-android-package/full.stderr",
@@ -38,9 +44,15 @@
       "streams": {
         "stdout": {
           "member": "sdk-android-package/full.stdout",
-          "file": "maven-failures/16637098958.stdout",
+          "file": "maven-failures/16637098958.stdout.gz",
           "bytes": 281,
-          "sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9"
+          "sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+          "storage": {
+            "compression": "gzip",
+            "mtime": 0,
+            "bytes": 209,
+            "sha256": "f5346a419682d6a3de981e0df645d087665fcbaab4583cadff3770755444c96f"
+          }
         },
         "stderr": {
           "member": "sdk-android-package/full.stderr",
@@ -62,9 +74,15 @@
       "streams": {
         "stdout": {
           "member": "sdk-android-package/full.stdout",
-          "file": "maven-failures/16638320335.stdout",
+          "file": "maven-failures/16638320335.stdout.gz",
           "bytes": 281,
-          "sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9"
+          "sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+          "storage": {
+            "compression": "gzip",
+            "mtime": 0,
+            "bytes": 209,
+            "sha256": "f5346a419682d6a3de981e0df645d087665fcbaab4583cadff3770755444c96f"
+          }
         },
         "stderr": {
           "member": "sdk-android-package/full.stderr",
@@ -86,9 +104,15 @@
       "streams": {
         "stdout": {
           "member": "sdk-android-package/full.stdout",
-          "file": "maven-failures/16637294985.stdout",
+          "file": "maven-failures/16637294985.stdout.gz",
           "bytes": 281,
-          "sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9"
+          "sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+          "storage": {
+            "compression": "gzip",
+            "mtime": 0,
+            "bytes": 209,
+            "sha256": "f5346a419682d6a3de981e0df645d087665fcbaab4583cadff3770755444c96f"
+          }
         },
         "stderr": {
           "member": "sdk-android-package/full.stderr",

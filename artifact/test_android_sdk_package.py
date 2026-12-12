@@ -1,4 +1,5 @@
 """Maven metadata and bundle mutations; synthetic AAR bytes are never runtime evidence."""
+import gzip
 import hashlib
 import json
 from argparse import Namespace
@@ -21,7 +22,8 @@ class AndroidClasspathDownloadRetryTests(unittest.TestCase):
         self.log = self.root / 'full'
         fixtures = Path(__file__).parent / 'android-maven-fixtures'
         self.stderr = (fixtures / 'classpath-429.stderr').read_bytes()
-        self.stdout = (fixtures / 'classpath-429.stdout').read_bytes()
+        self.stdout_gzip = (fixtures / 'classpath-429.stdout.gz').read_bytes()
+        self.stdout = gzip.decompress(self.stdout_gzip)
         self.command = ['gradle', '--no-daemon', '--warning-mode', 'fail', '--project-dir', str(self.root),
                         ':app:captureSdkResolution', ':app:assembleFullRelease']
 
@@ -35,6 +37,9 @@ class AndroidClasspathDownloadRetryTests(unittest.TestCase):
                          '67b4fc6652009af83b250c9c59e553b291c4bfdaec6d7f0730b92e1a1cf77501')
         self.assertEqual(hashlib.sha256(self.stdout).hexdigest(),
                          '16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9')
+        self.assertEqual(hashlib.sha256(self.stdout_gzip).hexdigest(),
+                         'f5346a419682d6a3de981e0df645d087665fcbaab4583cadff3770755444c96f')
+        self.assertEqual(self.stdout_gzip[4:8], b'\0' * 4)
         self.assertTrue(sdk.retryable_maven_classpath_failure(self.stdout, self.stderr))
 
     def test_other_failures_tasks_warnings_origins_and_statuses_are_not_admitted(self):

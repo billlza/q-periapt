@@ -35,6 +35,9 @@ uses the unchanged command and at most three attempts, with one shared
 Different origins, statuses, warnings, verification errors, compilation
 errors, executed tasks, signals and other exit codes are not admitted.
 Attempt logs are retained, and exhausted recovery remains a command failure.
+The retained stdout members use deterministic gzip (`mtime=0`, empty filename)
+so their original trailing spaces remain byte-exact without a whitespace-rule
+exception. The manifest records both compressed and decompressed SHA-256.
 
 ## Independent Android 16K runtime interruption
 
