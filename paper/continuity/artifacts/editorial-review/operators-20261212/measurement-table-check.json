@@ -1,0 +1,106 @@
+{
+  "status": "passed",
+  "implementation_commit": "14c3508bf84fe0b893a3daf2d91a14ba0c8824a7",
+  "evidence_commit": "323ddd6ddd92b2fd3afb93266a6434c9526d2e59",
+  "evidence_directory": "research/mlkem-backend-comparison/evidence/20261212-schedule",
+  "independently_recomputed_complete_kem_paired_medians": 108,
+  "paper_table_rows": {
+    "Upstream AVX2": {
+      "768-keyGen": [
+        1.1304740848521364,
+        1.137956447104712
+      ],
+      "768-encap": [
+        1.1262833081639114,
+        1.1440666421787473
+      ],
+      "768-decap": [
+        1.084478280361181,
+        1.0844894589505902
+      ]
+    },
+    "Original schedule": {
+      "768-keyGen": [
+        1.0032796639043051,
+        1.0374416192526066
+      ],
+      "768-encap": [
+        1.040099856156708,
+        1.0643783985541264
+      ],
+      "768-decap": [
+        1.0243542704135469,
+        1.0242908606500558
+      ]
+    },
+    "Upstream AVX-512 x4": {
+      "768-keyGen": [
+        0.9933119519961223,
+        1.0042663496138018
+      ],
+      "768-encap": [
+        1.0282342947889354,
+        1.043002086563098
+      ],
+      "768-decap": [
+        1.011863006932692,
+        1.0068556250143634
+      ]
+    },
+    "Upstream AVX-512 x1+x4": {
+      "768-keyGen": [
+        0.9289612733937265,
+        0.9472994243514086
+      ],
+      "768-encap": [
+        0.9413532662912206,
+        0.9547220838163102
+      ],
+      "768-decap": [
+        0.9355769450584621,
+        0.911094857416361
+      ]
+    },
+    "Transpose only": {
+      "768-keyGen": [
+        1.0175074366461523,
+        1.0298275519446216
+      ],
+      "768-encap": [
+        1.0173311858556437,
+        1.05118704174266
+      ],
+      "768-decap": [
+        1.0131817965874996,
+        1.0130412811354705
+      ]
+    },
+    "In-place rounds only": {
+      "768-keyGen": [
+        1.018074011142442,
+        1.0400630909500541
+      ],
+      "768-encap": [
+        1.0507742427377904,
+        1.0562717052525907
+      ],
+      "768-decap": [
+        1.020065824919599,
+        1.0183818891709098
+      ]
+    }
+  },
+  "source_packet_sha256": {
+    "ubsan.json": "07aaced925c5d6f7ede1f6c484e22dbc294c1e5d40b61c45b8ca4afcbda1a7ff",
+    "summarize.py": "14f63f27619d73bf3235d0db5aa50dd99fc801deb93ea5b6a9feed662b01dfd3",
+    "source-validation.json": "b7f8f567245ad56dbfeaa434d8bc0f91c50dd99e66e65ddac82475bca8334155",
+    "scheduled-disassembly.txt": "5dc47b9115ffbc04710b63a94944dfc7c4d9d614eecf173a0e905315eb79dbab",
+    "original-disassembly.txt": "59b86b8c385a4a7e1d5d103415f1a40a9b7f02e5c295e9316c0b30d0ca5ab72b",
+    "benchmark-1.json": "3d44748b1d1209049f7735de80c831effbf32edd64c7dca3d384f39139577475",
+    "benchmark-2.json": "4b097e166f56ee206112560d71c296d2090b6c2b5f31fa7b127ea851811f50e8",
+    "compiled-instructions.json": "a4fc0b6a100a4a5d8e2cdb07ed6d54d51f43f7116f5f4ba154e1dbada89fbd53",
+    "summary.json": "5e07c3ed21a57e6f49464be56fddfa26a65c2183eb59c4b99124116f3fab1e6e",
+    "README.md": "649588af8ba0e9abfce214c7b07dd54c56d8bdd72bee026a6d0d92394f4c088e"
+  },
+  "table_rounding_verified": true
+}

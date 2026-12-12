@@ -938,26 +938,50 @@ These ratios divide reference time by candidate time. The
 \href{https://github.com/billlza/q-periapt/tree/be996e8277f242434438099980c18c01fe12c3f2/research/mlkem-forward-ntt/evidence/20261209-operators}{two repetition records}
 retain all batches and their source identities.
 
-The four-profile comparison includes the upstream AVX-512
-permutations on the same host. It keeps AVX2 arithmetic fixed and
-compares our four-state kernel with the original AVX2 permutation,
-the upstream AVX-512 four-state permutation alone, and the upstream
-AVX-512 one- and four-state permutations together. Both repetitions
-use identical source and binary hashes, with the same 31-block,
-512-call design. All four profiles reproduce the pinned vectors and
-SHAKE boundary cases. Table~\ref{tab:keccak-backend-030} gives the
-reference-to-candidate ratios. Our kernel improves complete
-ML-KEM-768 calls over AVX2; both upstream AVX-512 configurations
-are faster. Our kernel requires AVX-512F/VL, while the upstream
-permutations also require AVX-512DQ. The
-\href{https://github.com/billlza/q-periapt/tree/be996e8277f242434438099980c18c01fe12c3f2/research/mlkem-backend-comparison}{comparison package}
-identifies the sources and every timed batch.
+\paragraph{In-place four-state scheduling.}
+Six fixed $4\times4$ transposes transfer the first 24 words of each
+state between memory and the four-state vectors; the last word uses
+a scalar transfer. Within a round, all five column parities are
+computed before any state word changes. Each theta delta is then
+consumed across its five words. Rho and pi follow the fixed
+24-position cycle with one displaced vector, and chi retains the
+first two vectors of each row while replacing that row in place.
+Thus the schedule reduces simultaneous intermediate values while
+preserving the 24 rounds and the external state layout. GCC~14.2.0
+emits 329 instructions for this function, compared with 418 for the
+original schedule, and 17 stack-memory operands per round, compared
+with 30. These counts describe the recorded binaries.
+
+The comparison keeps upstream AVX2 arithmetic fixed. Its seven
+profiles include both individual changes, their combination, the
+original schedule, and three upstream controls. All profiles
+reproduce 180 ML-KEM vectors and 154 SHAKE boundary cases under
+undefined-behaviour sanitization; the six AVX-512 profiles also
+agree with 1,634 independent scalar permutation evaluations.
+Two repetitions on the same EPYC host use identical source and
+binary hashes and the 31-block, 512-call design above. The native
+permutation comparison uses 4,096 calls per block and gives
+original-to-scheduled ratios of 1.116 and 1.157, with paired
+95\% bootstrap intervals $[1.049,1.177]$ and $[1.101,1.239]$.
+
+Table~\ref{tab:keccak-backend-030} gives the complete ML-KEM-768
+ratios. The scheduled kernel improves encapsulation and
+decapsulation over the original schedule in both repetitions.
+Against upstream AVX-512 x4 with the same single-state permutation,
+its encapsulation ratios are 1.028 and 1.043; the paired 95\%
+intervals are $[1.001,1.051]$ and $[1.015,1.063]$.
+The upstream x1+x4 profile retains lower complete-KEM times and
+also accelerates the single-state permutation. Our kernel requires
+AVX-512F/VL; these upstream AVX-512 controls additionally require DQ.
+The \href{https://github.com/billlza/q-periapt/tree/323ddd6ddd92b2fd3afb93266a6434c9526d2e59/research/mlkem-backend-comparison/evidence/20261212-schedule}{comparison records}
+retain every block, input and binary hashes, and the 20,000-resample
+paired intervals for all nine parameter-set/operation pairs.
 
 \begin{table}[t]
 \centering
 \small
 \caption{ML-KEM-768 median paired time ratios, reference divided by
-the candidate with upstream AVX2 arithmetic and our four-state Keccak.
+the candidate with upstream AVX2 arithmetic and our scheduled four-state Keccak.
 Each cell gives the first and second repetitions. A value above one
 means the candidate was faster.}
 \label{tab:keccak-backend-030}
@@ -965,9 +989,12 @@ means the candidate was faster.}
 \toprule
 Reference & Key generation & Encapsulation & Decapsulation\\
 \midrule
-Upstream AVX2 & 1.086 / 1.090 & 1.088 / 1.084 & 1.065 / 1.064\\
-Upstream AVX-512 x4 & 0.963 / 0.967 & 0.969 / 0.978 & 0.977 / 0.979\\
-Upstream AVX-512 x1+x4 & 0.904 / 0.904 & 0.913 / 0.913 & 0.900 / 0.901\\
+Upstream AVX2 & 1.130 / 1.138 & 1.126 / 1.144 & 1.084 / 1.084\\
+Original schedule & 1.003 / 1.037 & 1.040 / 1.064 & 1.024 / 1.024\\
+Upstream AVX-512 x4 & 0.993 / 1.004 & 1.028 / 1.043 & 1.012 / 1.007\\
+Upstream AVX-512 x1+x4 & 0.929 / 0.947 & 0.941 / 0.955 & 0.936 / 0.911\\
+Transpose only & 1.018 / 1.030 & 1.017 / 1.051 & 1.013 / 1.013\\
+In-place rounds only & 1.018 / 1.040 & 1.051 / 1.056 & 1.020 / 1.018\\
 \bottomrule
 \end{tabularx}
 \end{table}
