@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "repository": "billlza/q-periapt",
+  "original_local_source_commit": "18a10e194a2dd1f7b63b6a4c6bbca93e2eb802c8",
+  "published_source_commit": "e7497bedd9ee2ca3d6bf1617fba34a0e96870dd1",
+  "exact_source_tree": "0c2d6c23f20201730c902e16b5072928e709ddd2",
+  "publication_date": "2026-12-12",
+  "identity_check": "The published Git tree matches the complete original source tree. Commit headers differ; raw records retain their original local source identifiers."
+}

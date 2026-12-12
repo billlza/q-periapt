@@ -113,3 +113,7 @@ Windows GNU and macOS-origin analyses, followed by the unchanged paired source,
 macro-coverage and publication checks. The local smoke does not replace that
 cohort or establish a CI speedup. Historical archives, diagnostic workflows,
 memory limits and quality thresholds retain their original contracts.
+
+## Published source
+
+The public source is [19037fdffc9d131a9461141b65e1fd644865b5f0](https://github.com/billlza/q-periapt/commit/19037fdffc9d131a9461141b65e1fd644865b5f0). Its complete Git tree is `4966e6972bda41110dd41a7fae5fd10e8839baf6`, identical to the original local source recorded above. Use this public commit when checking out the source for reproduction. `published-source.json` records the mapping; original measurement and validation records retain their original local source identifiers.

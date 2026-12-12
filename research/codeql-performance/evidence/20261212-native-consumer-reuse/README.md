@@ -38,3 +38,7 @@ prerequisite attempt records the missing-protoc failure and is excluded from
 the completed comparison.
 
 Measured source: `47fcafc66897078207694a7399d77bc400304d7c`. Base source: `a0f4d3bccd960288c9c43040a3e429fe04bb6415`.
+
+## Published source
+
+The public source is [2d2b54decf9d5068f9c0e9054fceaa9249b5d074](https://github.com/billlza/q-periapt/commit/2d2b54decf9d5068f9c0e9054fceaa9249b5d074). Its complete Git tree is `330916175a77133c46bf0d129fdcf2606ec85195`, identical to the original local source recorded above. Use this public commit when checking out the source for reproduction. `published-source.json` records the mapping; original measurement and validation records retain their original local source identifiers.
