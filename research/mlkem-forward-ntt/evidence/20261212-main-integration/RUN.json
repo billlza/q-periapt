@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "command": [
+    "python3",
+    "research/mlkem-forward-ntt/verify.py",
+    "--avx2",
+    "--ubsan"
+  ],
+  "working_directory": "/workspace/scratch/1b265faa3518/q-periapt-ntt-integration",
+  "source_commit": "4b9eac96b74d5fb1b2d7697e80c5c70d03aed5fd",
+  "source_tree": "dc1a1dd87b372d49295ea6da61a97f76674adcdc",
+  "returncode": 0,
+  "elapsed_seconds": 5.139803326999981,
+  "stdout_sha256": "80030f0e66e277198d753d9624adbc8f33e88a395f24c6515fe0f72a99d8f045",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_bytes": 0,
+  "worktree_status_after": ""
+}
