@@ -1,0 +1,2 @@
+∀ s role %counter #produced.
+    (CounterState( s, role, %1, %counter ) @ #produced) ⇒ (%counter = %1)

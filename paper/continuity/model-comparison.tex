@@ -1,0 +1,57 @@
+\begin{table}[t]
+\centering
+\caption{Selected exposure interfaces. Each row names its own security
+object; the persistence column identifies the state representation used
+in the comparison.}
+\label{tab:model-comparison}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.16\linewidth}
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+Work & Exposure & Randomness & Persistence & Security object\\
+\midrule
+Double Ratchet~\cite{alwen2019double}
+  & Party-state corruption
+  & Fresh or adversarial send coins
+  & Abstract party state
+  & Secure messages and immediate decryption\\
+Ratcheted key exchange~\cite{poettering2018bidirectional,balli2020ratcheting}
+  & State exposure and tracing
+  & Coin attacks explicit in~\cite{balli2020ratcheting}
+  & State at ratchet calls
+  & Ratcheted-key indistinguishability\\
+PQ3~\cite{stebila2024pq3}
+  & Long-term, ratchet, stage-state and key reveals
+  & Encapsulation-coin reveal \texttt{pqrnd}
+  & Multi-stage state; recursive freshness
+  & Tested message-key indistinguishability\\
+SCKA / Triple Ratchet~\cite{scka2025,tripleratchet2025}
+  & Vulnerable epochs and message indices
+  & Sampling during distribution
+  & Ratchet state and future-epoch keys
+  & Secure messaging\\
+VM resets~\cite{ristenpart2010reset}
+  & Snapshot replay
+  & Cached coins reused after reset
+  & Repeated execution from a snapshot
+  & TLS attacks; hedged primitives\\
+Updatable encryption~\cite{lehmann2018updatable}
+  & Keys and update tokens
+  & Encryption and update algorithms
+  & Ciphertext epochs; derivable exposure
+  & Updated-ciphertext security\\
+This work
+  & Images, keys and tapes disclosed separately
+  & Reserved tape; exact retries
+  & Reservation, version and image identities
+  & Source readability; one eligible native send\\
+\bottomrule
+\end{tabularx}
+\endgroup
+\end{table}

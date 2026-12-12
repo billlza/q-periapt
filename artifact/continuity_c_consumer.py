@@ -270,7 +270,9 @@ def verify_server_execution(stdout: bytes, directory: Path, *, language: str = "
                 "C listener and TLS did not share the invocation deadline")
     sdk.require(all(report[name] is True for name in flags) and report["release_claim_eligible"] is False
                 and report["scope"] == expected_scope, "C server required outcome or scope differs")
-    for name, value in (("schema_version", 1), ("network_rekeys", 1), ("application_records", 5)):
+    schema = report["schema_version"]
+    sdk.require(type(schema) is int and schema in (1, 2), "unknown C server execution schema")
+    for name, value in (("network_rekeys", 1), ("application_records", 5)):
         sdk.require(type(report[name]) is int and report[name] == value, "C server execution count differs")
     messages = report["messages"]
     sdk.require(type(messages) is list and len(messages) == 5
@@ -292,7 +294,8 @@ def verify_server_execution(stdout: bytes, directory: Path, *, language: str = "
                 and not list((directory / "initiator").glob("application-*")), "C server application effects differ")
     def event(message: str, duplicate: int, calls: int, created: int) -> str:
         return f"served:{1 if message == '0' * 64 else 2}:{duplicate}:{calls}:{created}\n{report['session']}\n{message}\n"
-    expected = {"server-deadline": "server-deadline\n", "server-bootstrap": event("0" * 64, 0, 0, 0), "server-cancel": "server-cancelled\n",
+    deadline = "server-deadline\n" if schema == 1 else f"server-deadline:{report['listener_tls_deadline_ms']}\n"
+    expected = {"server-deadline": deadline, "server-bootstrap": event("0" * 64, 0, 0, 0), "server-cancel": "server-cancelled\n",
                 "server-fail-before": "application-failed:1:0\n", "server-retry-0": event(messages[0], 0, 1, 1),
                 "server-duplicate-prepare": "application-failed:1:1\n",
                 "server-duplicate": event(messages[3], 1, 0, 0), "server-uncertain": "application-failed:1:1\n",

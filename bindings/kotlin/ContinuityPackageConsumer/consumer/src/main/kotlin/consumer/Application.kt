@@ -32,13 +32,15 @@ internal fun serve(owner: ServingOwner, path: String, mode: String, session: Str
     var calls = 0
     var created = 0
     var originalRefusal: ApplicationCommitRefusal? = null
-    output("listening:${owner.listen("127.0.0.1:0")}")
+    val port = owner.listen("127.0.0.1:0")
     refused(setOf(108)) { owner.listen("127.0.0.1:0") }
+    output("listening:$port")
     if (mode == "rekey") {
         check(owner.serveRekey(SessionID(decode(requireNotNull(session)))) == Counter64.of(1))
         return "server-rekey-1"
     }
     if (mode == "pre-cancel") owner.cancel()
+    val serveStarted = System.nanoTime()
     try {
         val event = owner.serve { delivery ->
             calls += 1
@@ -72,9 +74,10 @@ internal fun serve(owner: ServingOwner, path: String, mode: String, session: Str
         }
         return "application-failed:$calls:$created"
     } catch (failure: ContinuityFailure) {
+        val elapsedMs = (System.nanoTime() - serveStarted) / 1_000_000
         check(calls == 0) { "cancelled/deadline server invoked application" }
         if (mode == "pre-cancel" && failure.code == 302) return "server-cancelled"
-        if (mode == "deadline" && failure.code == 303) return "server-deadline"
+        if (mode == "deadline" && failure.code == 303) return "server-deadline:$elapsedMs"
         throw failure
     }
 }

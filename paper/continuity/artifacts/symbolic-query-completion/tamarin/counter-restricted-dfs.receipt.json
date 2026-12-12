@@ -1,0 +1,42 @@
+{
+  "started_utc": "2026-12-02T01:46:42.990998+00:00",
+  "elapsed_seconds": 35.323437127000034,
+  "command": [
+    "/workspace/scratch/a51c350abf91/formal-tools/tamarin-prover",
+    "/workspace/scratch/a51c350abf91/q-periapt/paper/continuity/artifacts/symbolic-query-completion/tamarin/initial_epoch_counter_is_zero.restricted.input.spthy",
+    "--with-maude=/workspace/scratch/a51c350abf91/formal-tools/maude-3.5.1/maude",
+    "--derivcheck-timeout=60",
+    "--quit-on-warning",
+    "--output=/workspace/scratch/a51c350abf91/q-periapt/paper/continuity/artifacts/symbolic-query-completion/tamarin/counter-restricted-dfs.proof.spthy",
+    "--prove",
+    "--stop-on-trace=DFS",
+    "--bound=12",
+    "--heuristic=C",
+    "+RTS",
+    "-N1",
+    "-M1500M",
+    "-RTS"
+  ],
+  "input": "tamarin/initial_epoch_counter_is_zero.restricted.input.spthy",
+  "input_sha256": "ca93002372feaf21470bbd3adba2d29b2606493c717eba7e21e6f0d769ad56ca",
+  "input_unchanged": true,
+  "output": "tamarin/counter-restricted-dfs.proof.spthy",
+  "output_sha256": "7bc8153ad433264976a8d4a3c70036015c38b541023c92d51b3aceca803d251e",
+  "stdout_sha256": "6ed533cd6b5a42cb748afe5cf42447c0134ce5fdcd4aeb4e84880d25c49b10d3",
+  "stderr_sha256": "5b586c58286e2d27d2ff3c1766f8792bd64da43a0d512922de20b8029c85dc2f",
+  "returncode": 0,
+  "resource_stop": null,
+  "peak_process_tree_rss_bytes": 236642304,
+  "rss_limit_mib": 2300,
+  "heap_limit_mib": 1500,
+  "workers": 1,
+  "search": true,
+  "results": {
+    "initial_epoch_counter_is_zero": {
+      "mode": "all-traces",
+      "status": "falsified - found trace",
+      "steps": 7
+    }
+  },
+  "complete_terminal_summary": true
+}

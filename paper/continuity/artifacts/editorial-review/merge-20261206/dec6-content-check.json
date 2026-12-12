@@ -1,0 +1,41 @@
+{
+  "baseline": "016c354da8e91d849c00ae4175659fc7ae5dc540",
+  "source_modules": 66,
+  "modules_edited": [
+    "discussion.tex",
+    "introduction.tex",
+    "persistence-optimization.tex"
+  ],
+  "formal_blocks": 120,
+  "counts": {
+    "proposition": 14,
+    "proof": 57,
+    "definition": 4,
+    "lemma": 19,
+    "theorem": 16,
+    "corollary": 9,
+    "observation": 1
+  },
+  "all_formal_blocks_byte_identical": true,
+  "main_result_and_proof_files_byte_identical": true,
+  "pcs_lemma_theorem_and_proofs_file_byte_identical": true,
+  "visual_review_pages": [
+    2,
+    3,
+    4,
+    9,
+    10,
+    30,
+    31
+  ],
+  "visual_review": "Rendered pages containing edited prose and adjacent figure/table areas were inspected. No overlap, clipping or unresolved references were observed.",
+  "cross_document_links": {
+    "supporting-extensions.pdf": {
+      "continuity.pdf": 19
+    },
+    "supporting-evidence.pdf": {
+      "continuity.pdf": 30,
+      "supporting-extensions.pdf": 3
+    }
+  }
+}

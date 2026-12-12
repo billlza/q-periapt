@@ -1,0 +1,160 @@
+\subsection{Wall-clock and CPU costs}
+\label{sec:latency}
+
+The opportunity budget counts chances to transmit without assigning them
+a duration. We therefore measure execution cost separately using the native
+source revision \texttt{358b921a} from the retry-readiness experiment.
+The host is a virtualized x86-64 Linux environment reporting an Intel Xeon
+Platinum 8573C processor. The process is pinned to one logical CPU. We use
+Rust 1.98.1 in release mode, with the default portable-C ML-KEM backend
+from mlkem-native 2.0.0 and fips204 0.4.6 for ML-DSA.
+
+Table~\ref{tab:primitive-latency} reports mean wall-clock and process CPU
+time per backend call. Each operation has 256 warm-up calls and 1,600
+measured calls over 64 input cases, recorded in 200 batches of eight.
+Seeds, coins and input buffers are prepared before each timed interval;
+signing and verification use 1,024-byte messages and an empty context.
+The intervals include the backend API's key decoding and output handling,
+but exclude operating-system random-number acquisition, journal work and
+message transport. We retain every batch, including scheduling delays.
+The artifact records the source and executable hashes, build settings,
+timer control, raw wall-clock and CPU readings, and the corresponding
+dispersion (Appendix~\ref{app:latency}). These samples are batch
+times: dividing a batch by eight gives its average call cost, so the
+batch distribution does not estimate the latency tail of individual
+primitive calls.
+
+\input{latency-table}
+
+\paragraph{Alternative implementation of the forward NTT.}
+A separate \href{https://github.com/billlza/q-periapt/tree/5b511b763fbb5fe1075c709db5a6cc59e888e20a/research/mlkem-forward-ntt}{x86-64 research build}
+replaces the forward number-theoretic transform (NTT) in the
+mlkem-native 2.1.0 portable bridge with an SSE2 kernel that fuses the
+last two layers. The kernel agreed with independent evaluations of
+324 polynomials. The portable, candidate and upstream AVX2 builds
+each reproduced all 180 pinned FIPS~203 test vectors across the three
+ML-KEM parameter sets. On a virtualized Xeon Platinum 8573C, each
+operation ran in 31 randomized backend-order blocks of 64 calls per
+backend. For ML-KEM-768 key generation, encapsulation and decapsulation,
+the median paired portable-to-candidate time ratios were 1.073, 1.017
+and 1.049. The corresponding AVX2-to-candidate ratios were 0.476,
+0.422 and 0.490. The AVX2 profile, which also accelerates other
+arithmetic and Keccak, was faster in all nine paired comparisons.
+The \href{https://github.com/billlza/q-periapt/tree/5b511b763fbb5fe1075c709db5a6cc59e888e20a/research/mlkem-forward-ntt/evidence}{conformance and timing records}
+characterize complete KEM calls on this host. The PCS reduction uses
+the original primitive assumptions.
+
+\paragraph{Arithmetic and Keccak kernels in the 0.3.0 candidate.}
+The later arithmetic candidate fuses the last three NTT layers and uses
+signed Montgomery products~\cite{montgomery1985}. Let $q=3329$ and
+$R=2^{16}$. For a twiddle $\zeta$, let $z$ be the centred representative
+of $\zeta R\bmod q$, and let $m$ be the signed 16-bit representative
+of $xzq^{-1}\bmod R$. Then
+\[
+  r=\frac{xz-mq}{R}\equiv x\zeta\pmod q.
+\]
+The two products have equal low halves, so subtracting their signed
+high halves gives this exact quotient. For signed 16-bit $x$,
+$|r|\leq2496$. Starting from coefficients of magnitude at most 3328,
+the seven layers remain within $3328+7\cdot2496=20800<8q$.
+The kernel can therefore retain these representatives between
+butterflies without a centring step after each product.
+
+The hashing candidate changes how four independent Keccak states are
+evaluated. An SSE2 version packs corresponding lanes from two states
+and runs two pairs. An AVX-512F/VL version packs the corresponding
+64-bit lanes from all four states into one 256-bit vector, using vector
+rotations and ternary Boolean operations. Both keep the four-state
+input and output layout. Combining
+the four-state kernel with the upstream AVX2 arithmetic isolates the
+effect of this hashing change in a complete KEM call.
+
+Ten bridge profiles each reproduced the 180 pinned ML-KEM vectors and
+passed 154 SHAKE boundary cases under undefined-behaviour sanitization.
+The arithmetic checks cover all 8,323,072 signed-input/twiddle products
+and 324 independently evaluated polynomials per NTT profile. Each
+Keccak candidate also agreed with a separate permutation evaluator
+on 1,634 four-state cases. Instrumented complete KEM calls confirmed
+that the selected kernels executed.
+
+Two timing repetitions on an AMD EPYC 9V74 used GCC~14.2.0, one
+fixed logical CPU, and identical source and library hashes. Each
+operation used 31 randomized backend-order blocks of 512 calls per
+profile. The separate three-layer Shoup-to-Montgomery NTT ratios
+were 1.259 and 1.339; those intervals contain the 512-byte input copy
+and use 4,096 transforms per block. Combining our NTT and four-state
+Keccak with the portable bridge gives key-generation, encapsulation
+and decapsulation ratios of 1.639, 1.421 and 1.385 against that bridge
+in the first repetition, and 1.613, 1.419 and 1.406 in the second.
+These ratios divide reference time by candidate time. The
+\href{https://github.com/billlza/q-periapt/tree/be996e8277f242434438099980c18c01fe12c3f2/research/mlkem-forward-ntt/evidence/20261209-operators}{two repetition records}
+retain all batches and their source identities.
+
+An additional four-profile comparison includes the upstream AVX-512
+permutations on the same host. It keeps the AVX2 arithmetic fixed and
+compares the four-state replacement with the original AVX2 permutation,
+the upstream AVX-512 four-state permutation alone, and the upstream
+AVX-512 one- and four-state permutations together. Both repetitions
+use identical source and binary hashes, with the same 31-block,
+512-call design. All four profiles reproduce the pinned vectors and
+SHAKE boundary cases. The reference-to-candidate ratios in
+Table~\ref{tab:keccak-backend-030} retain the gain over AVX2 and show
+that both upstream AVX-512 configurations are faster for ML-KEM-768.
+Our kernel requires AVX-512F/VL; the upstream permutations also
+require AVX-512DQ. The
+\href{https://github.com/billlza/q-periapt/tree/be996e8277f242434438099980c18c01fe12c3f2/research/mlkem-backend-comparison}{comparison package}
+retains its source identities and every timed batch.
+
+\begin{table}[t]
+\centering
+\small
+\caption{ML-KEM-768 median paired time ratios, reference divided by
+the candidate with upstream AVX2 arithmetic and our four-state Keccak.
+Each cell gives the first and second repetitions. A value above one
+means the candidate was faster.}
+\label{tab:keccak-backend-030}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+Reference & Key generation & Encapsulation & Decapsulation\\
+\midrule
+Upstream AVX2 & 1.086 / 1.090 & 1.088 / 1.084 & 1.065 / 1.064\\
+Upstream AVX-512 x4 & 0.963 / 0.967 & 0.969 / 0.978 & 0.977 / 0.979\\
+Upstream AVX-512 x1+x4 & 0.904 / 0.904 & 0.913 / 0.913 & 0.900 / 0.901\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+We also measure the complete local send-to-delivery path for 256
+applications across 16 independently established session pairs. Each pair
+uses two separate native \texttt{FileBackend} journals, performs two warm-up
+deliveries and then records 16 deliveries, alternating direction. Payloads
+are 1,024 bytes with 32 bytes of associated data. The send budget is 1,024,
+so this short run remains within one established epoch.
+The interval starts before message-identifier allocation and ends when the
+receiver returns committed plaintext. It includes the sender's reservation,
+chain and outbox persistence and the receiver's authenticated processing,
+chain and inbox persistence. The original protocol's random-number calls
+remain inside this interval. Wire bytes pass directly between the two
+endpoints in one process. Provisioning, bootstrap, application consumption
+and the acknowledgement exchange occur outside it; no network delay or
+rekey is included.
+
+Across the 256 recorded deliveries, wall-clock time had a mean of
+24.531\,ms, a median of 17.007\,ms, a 99th percentile of 200.311\,ms
+and a maximum of 257.105\,ms (Table~\ref{tab:delivery-latency}).
+Process CPU time averaged 18.691\,ms, with a 99th percentile of
+149.392\,ms. The sender and receiver portions averaged 16.296 and
+8.236\,ms of wall time, respectively. The artifact includes all samples.
+The displayed delivery quantiles are empirical nearest-rank values:
+for $n=256$, P95 and P99 are the 244th and 254th sorted observations.
+Thus P99 is the third-largest observed interval. The 16 messages within
+a session pair share its journals and execution history; we keep the
+pair identifier in the raw data and do not treat the pooled observations
+as 256 independent session trials. These quantiles describe this capture;
+they do not attach a population tail guarantee to a new host or workload.
+These measurements characterize the stated same-host journal path;
+the experiment contains no matched implementation baseline. Mobile
+scheduling, SQLite/WAL performance and waiting for communication
+opportunities lie outside the measured interval.
+
+\input{delivery-latency-table}

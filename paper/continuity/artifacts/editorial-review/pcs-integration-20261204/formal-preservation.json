@@ -1,0 +1,20 @@
+{
+  "baseline_commit": "dbb958f94605631e470816b78986a6b0f27c46cb",
+  "old_input_count": 58,
+  "new_union_input_count": 66,
+  "original_formal_blocks": 116,
+  "original_counts": {
+    "definition": 4,
+    "lemma": 18,
+    "proof": 55,
+    "corollary": 9,
+    "theorem": 15,
+    "proposition": 14,
+    "observation": 1
+  },
+  "missing_original_blocks": 0,
+  "original_main_result_file_identical": true,
+  "original_main_proof_file_identical": true,
+  "original_experimental_section_retained_exactly": true,
+  "scope": "Formal statement and proof bodies modulo whitespace, including multiplicities, over the transitive input closure of the main manuscript and both companions; excludes navigation prose."
+}

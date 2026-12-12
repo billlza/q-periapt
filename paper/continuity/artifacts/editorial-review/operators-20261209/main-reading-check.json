@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "complete_pdf_sha256": "bc6d39d7cbc277fd35a41039469eb09fb2348277357e272ca335895c72de0546",
+  "reading_pdf_sha256": "a6aec48dd30c02494472dcdee015c257cb83db898a673fec4571999a4f9f9c0c",
+  "complete_pages": 122,
+  "main_pages": 37,
+  "scope": "Reading aid; appendix references refer to the complete manuscript.",
+  "plain_text_identical": true,
+  "plain_prefix_sha256": "bb63cad3ec5b5bbf915187cba5720e9276b0d6cdb316b870c85cbd7ac79178cf",
+  "layout_text_identical": true,
+  "layout_prefix_sha256": "83d6e43df1936b6fe922d15c3556dc46cda4e3b0f2be39f9c37a33e9db929e74"
+}

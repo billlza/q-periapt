@@ -1,0 +1,196 @@
+{
+  "schema": "qperiapt-codeql-experiment-archive-validation/1",
+  "recorded_at_utc": "2026-12-02T11:50:53.371110+00:00",
+  "source_checkpoint": "2fa8bedfed3a5548c9b330d518994356f84215e9",
+  "working_head_at_recording": "b05ebc26b5ddcf15260b27dfad02cf2956193d60",
+  "status": "required_codeql_tests_and_current_inventory_passed",
+  "change": "Admit three byte-pinned expanded-experiment harnesses to the complete extracted-source and raw macro inventories, and authenticate two retained experiment Cargo locks without changing current compilation/fetch roots.",
+  "source_identities": [
+    {
+      "path": "paper/continuity/artifacts/experiment-completion/harness/delivery_fixture.rs",
+      "command": [
+        "git",
+        "show",
+        "2fa8bedfed3a5548c9b330d518994356f84215e9:paper/continuity/artifacts/experiment-completion/harness/delivery_fixture.rs"
+      ],
+      "returncode": 0,
+      "bytes": 11403,
+      "sha256": "f7b889421a2b2ab2e8f23968988395b41007c13091ae5a6b0e7cd097cd699d6f",
+      "git_blob": "d50b91a099d5400a3de7f11d2bc9133c5c1b576e",
+      "working_tree_equals_public_checkpoint": true
+    },
+    {
+      "path": "paper/continuity/artifacts/experiment-completion/harness/delivery_main.rs",
+      "command": [
+        "git",
+        "show",
+        "2fa8bedfed3a5548c9b330d518994356f84215e9:paper/continuity/artifacts/experiment-completion/harness/delivery_main.rs"
+      ],
+      "returncode": 0,
+      "bytes": 5695,
+      "sha256": "81758850c1f2eb8572db5f759737552bc2673bed63b25d844ac5feb1aa5bfe87",
+      "git_blob": "d8b96b0a0b8ea5cd9fed425627b3d0a8726eab67",
+      "working_tree_equals_public_checkpoint": true
+    },
+    {
+      "path": "paper/continuity/artifacts/experiment-completion/harness/parameter_sweep.rs",
+      "command": [
+        "git",
+        "show",
+        "2fa8bedfed3a5548c9b330d518994356f84215e9:paper/continuity/artifacts/experiment-completion/harness/parameter_sweep.rs"
+      ],
+      "returncode": 0,
+      "bytes": 25625,
+      "sha256": "650d04bddb91b5127967bb7e9c8efe46e039c934329192924c400de307437e79",
+      "git_blob": "79a66a21b9c279216984d67d1dc6adc114aae253",
+      "working_tree_equals_public_checkpoint": true
+    },
+    {
+      "path": "paper/continuity/artifacts/experiment-completion/sources/delivery-Cargo.lock",
+      "command": [
+        "git",
+        "show",
+        "2fa8bedfed3a5548c9b330d518994356f84215e9:paper/continuity/artifacts/experiment-completion/sources/delivery-Cargo.lock"
+      ],
+      "returncode": 0,
+      "bytes": 29959,
+      "sha256": "31e3a20d5826f5f5e8503101197ce674d6eadae5f305bba65175fc7a3e4be573",
+      "git_blob": "f7bbbc9e0d3ae1a21a1cca7268434bdaf2c9be16",
+      "working_tree_equals_public_checkpoint": true
+    },
+    {
+      "path": "paper/continuity/artifacts/experiment-completion/sources/native-Cargo.lock",
+      "command": [
+        "git",
+        "show",
+        "2fa8bedfed3a5548c9b330d518994356f84215e9:paper/continuity/artifacts/experiment-completion/sources/native-Cargo.lock"
+      ],
+      "returncode": 0,
+      "bytes": 42815,
+      "sha256": "fda2e0592f7e013816b343d461da1e32346b4256603eda317d12b4ebd200c26b",
+      "git_blob": "de89be7a065632820d74f9dc0689c2204a6af8a1",
+      "working_tree_equals_public_checkpoint": true
+    }
+  ],
+  "unit_test_runs": [
+    {
+      "command": [
+        "sh",
+        "artifact/python-run.sh",
+        "-m",
+        "unittest",
+        "artifact.test_codeql_rust_quality",
+        "artifact.test_codeql_target_coverage",
+        "artifact.test_codeql_compiler_sources",
+        "artifact.test_codeql_workflow_contract"
+      ],
+      "returncode": 0,
+      "tests_run": 99,
+      "failures": 0,
+      "errors": 0,
+      "unittest_reported_seconds": 4.619,
+      "terminal_summary": "Ran 99 tests in 4.619s\n\nOK"
+    },
+    {
+      "command": [
+        "sh",
+        "artifact/python-run.sh",
+        "-m",
+        "unittest",
+        "artifact.test_codeql_rust_profile"
+      ],
+      "returncode": 0,
+      "tests_run": 45,
+      "failures": 0,
+      "errors": 0,
+      "unittest_reported_seconds": 1.38,
+      "terminal_summary": "Ran 45 tests in 1.380s\n\nOK"
+    }
+  ],
+  "required_unit_test_totals": {
+    "tests_run": 144,
+    "failures": 0,
+    "errors": 0
+  },
+  "current_inventory": {
+    "command": [
+      "sh",
+      "artifact/python-run.sh",
+      "-"
+    ],
+    "stdin_python": "import json,pathlib\nimport codeql_rust_quality as quality\nimport codeql_rust_profile as profile\nroot=pathlib.Path.cwd()\ntracked=quality.tracked_rust_paths(root)\narchives=quality.validate_archive_inventory(root,tracked)\nassert len(tracked)==1248 and len(archives)==74 and len(tracked-archives)==1174\nassert quality.archived_macro_paths({p:v.sha256 for p,v in quality.pinned_archive_sources(root).items()})==archives\nlocks=profile.tracked_lockfiles(root)\nassert tuple(locks)==tuple(sorted(profile.WORKSPACE_LOCKFILES))\nassert len(locks)==8 and len(profile.ARCHIVE_LOCKFILES)==8\nprint(json.dumps({'status':'passed','tracked_rust_sources':len(tracked),'archived_rust_sources':len(archives),'current_rust_sources':len(tracked-archives),'archive_macro_paths':len(archives),'fetch_roots':len(locks),'archive_locks':len(profile.ARCHIVE_LOCKFILES),'experiment_source_commit':quality.EXPERIMENT_ARCHIVE_COMMIT,'extractor_archive_roots':quality.ARCHIVE_ROOTS},indent=2))\n",
+    "returncode": 0,
+    "stdout": {
+      "status": "passed",
+      "tracked_rust_sources": 1248,
+      "archived_rust_sources": 74,
+      "current_rust_sources": 1174,
+      "archive_macro_paths": 74,
+      "fetch_roots": 8,
+      "archive_locks": 8,
+      "experiment_source_commit": "2fa8bedfed3a5548c9b330d518994356f84215e9",
+      "extractor_archive_roots": [
+        "paper/continuity/artifacts/bootstrap",
+        "paper/continuity/artifacts/latency",
+        "paper/continuity/artifacts/experiment-completion"
+      ]
+    },
+    "stderr": ""
+  },
+  "whitespace_check": {
+    "command": [
+      "git",
+      "diff",
+      "--check",
+      "--",
+      "ARTIFACT.md",
+      "artifact/CODEQL_RUST_ARCHIVES.md",
+      "artifact/codeql_rust_profile.py",
+      "artifact/codeql_rust_quality.py",
+      "artifact/codeql_workflows.md",
+      "artifact/test_codeql_rust_profile.py",
+      "artifact/test_codeql_rust_quality.py",
+      "artifact/test_codeql_target_coverage.py"
+    ],
+    "returncode": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "extra_documentation_test": {
+    "command": [
+      "sh",
+      "artifact/python-run.sh",
+      "-m",
+      "unittest",
+      "artifact.test_proof_to_byte_release.BoundVerifierWiringTests.test_rust_codeql_targets_and_upload_boundary_are_documented"
+    ],
+    "returncode": 5,
+    "tests_run": 0,
+    "setup_errors": 1,
+    "status": "not_started_due_to_sparse_checkout_prerequisites",
+    "failure_location": "BoundVerifierWiringTests.setUpClass -> capture_proof_input_digests",
+    "first_missing_input": "bindings/contextbound-vectors.txt",
+    "proof_input_inventory": 256,
+    "inputs_absent_in_sparse_worktree": 108,
+    "cause": "The unrelated suite-level proof-input capture requires files excluded by the current sparse checkout; the selected documentation test body did not run.",
+    "action": "No assertion was weakened, no broad checkout expansion or extra acceptance requirement was introduced."
+  },
+  "workspace_preparation": {
+    "path": "research/sdk-alpha1/evidence/20261110-native-distribution/consumer-Cargo.lock",
+    "action": "materialized unchanged Git index blob for the existing archive-lock inventory",
+    "bytes": 42834,
+    "sha256": "9a10dfaca8599e74ca4a4783639c1bc9d34752cd73be3176e3d3499a28d0209e",
+    "index_content_unchanged": true
+  },
+  "changed_file_sha256": {
+    "ARTIFACT.md": "f174b2ac67584284e801534a1ca297ae6fa3fd853cac24b13cce08002c924519",
+    "artifact/CODEQL_RUST_ARCHIVES.md": "466b47e3899abcf74cffe3321b18f1f0185fdeffdfc4efc6da2ab1d89f1536ba",
+    "artifact/codeql_rust_profile.py": "f07f78349181004675d175b85e9970031ec04568127d985ea6fdf004728608c2",
+    "artifact/codeql_rust_quality.py": "0c074651c37e8074306c58034512b74b80ea9bc1a90529eae097fb3f00ce8f28",
+    "artifact/codeql_workflows.md": "2d621c53d2b42bc31b107c195bd00c92cf653830b0905cacc749c76655446455",
+    "artifact/test_codeql_rust_profile.py": "ca0dc45a7832cb20d1a0b5fea72d9b9cd37354c30c051060ad3888df8fd4d19c",
+    "artifact/test_codeql_rust_quality.py": "066339076ed6aca917743870efb7c97b30803046681bddee6fa4acb2e87febf8",
+    "artifact/test_codeql_target_coverage.py": "30606927351b20fcbc8f1601435c18866838b5ecd766ae2f5d6d53da1f203fc7"
+  },
+  "scope": "Actual unit tests and local inventory/source-identity verification. CodeQL extraction/security queries and Rust compilation were not executed by this validation."
+}

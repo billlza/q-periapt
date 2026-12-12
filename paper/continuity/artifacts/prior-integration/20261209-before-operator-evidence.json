@@ -1,0 +1,119 @@
+{
+  "schema": "qperiapt-joc-integration/42",
+  "title": "Exposure and Recovery with Persistent Randomness Reservations",
+  "target_venue": "Journal of Cryptology",
+  "recorded_on": "2026-12-06",
+  "paper_parent": "b1881d3d19ebde860df1b5f65c2dd8efedf3a899",
+  "implementation_commit": "189463d2eb15cb536f8760231a7c60b075f5da29",
+  "shared_completion_source": "649154ad6d1b3410b476794aa7720a8c36819fc9",
+  "release_tag_commit": "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93",
+  "previous_integration_record": "artifacts/prior-integration/20261206-before-preprint.json",
+  "previous_integration_record_sha256": "44de5a56d46fba3e020303da3fa8cf85cc29c3b769370f12cc4fcebf84459c1f",
+  "documents": {
+    "continuity.pdf": {
+      "pages": 122,
+      "sha256": "4cb0f99b29ec5191cefe18f959d6141600656517a60d5917d708c377471171f6",
+      "bytes": 1217553
+    },
+    "main-reading.pdf": {
+      "pages": 37,
+      "sha256": "89f37d68907bc21a56d5fc06ed7794aec3da34d27011cb750a15f62ce890d9c6",
+      "bytes": 881246
+    },
+    "supporting-extensions.pdf": {
+      "pages": 23,
+      "sha256": "778fc662a746cae7eeef00b470bea9675d9b8e52c2d5bc2a7f9d6cc7aae312ca",
+      "bytes": 582442
+    },
+    "supporting-evidence.pdf": {
+      "pages": 34,
+      "sha256": "3a42b7596df790d08432be736f1d2aaf40efa4f029955eeb350b8c52eb0b6026",
+      "bytes": 623892
+    }
+  },
+  "main_theorem": [
+    "5.1",
+    23
+  ],
+  "pcs_theorem": [
+    "H.2",
+    120
+  ],
+  "main_reading_pages": 37,
+  "pdf_path": "continuity.pdf",
+  "pdf_pages": 122,
+  "pdf_sha256": "4cb0f99b29ec5191cefe18f959d6141600656517a60d5917d708c377471171f6",
+  "main_reading_copy": "main-reading.pdf",
+  "charts": {
+    "record_acquisition": [
+      "3",
+      10
+    ],
+    "matched_budgets": [
+      "4",
+      29
+    ]
+  },
+  "formal_comparison": "artifacts/editorial-review/preprint-20261206/formal-comparison.json",
+  "reading_copy_check": "artifacts/editorial-review/preprint-20261206/main-reading-check.json",
+  "document_build": "artifacts/editorial-review/preprint-20261206/build-check.json",
+  "validated_historical_workload": {
+    "source": "b1881d3d19ebde860df1b5f65c2dd8efedf3a899",
+    "figures_checked_against_matched_data": true
+  },
+  "historical_evidence": {
+    "scope": "Original source pins and execution identities retained as historical inputs; no new execution or current hosted result is inferred.",
+    "retained_distribution_commit": "947297e59be9d7fc8febb5d81a4e2b945e328208",
+    "native_source_checkpoint": "228c944fc476e3e57d6c08063cacb19bca5b360e",
+    "bootstrap_ack_source_checkpoint": "471900bfe8070d1021a1feb67481437d599d80ba",
+    "baseline_pdf_sha256": "02de5073b22c89af6d5d6b296d240f186003744fb3178e708af08a2f8dbfd5ed",
+    "baseline_pdf_pages": 131,
+    "prior_ci_repair_record": "artifacts/editorial-review/review-revision/codeql-archive-validation.json"
+  },
+  "paper_workflow": {
+    "workflow": ".github/workflows/joc-manuscript.yml",
+    "pull_request": "https://github.com/billlza/q-periapt/pull/200",
+    "results": "https://github.com/billlza/q-periapt/pull/200/checks"
+  },
+  "companion_snapshot_commit": "812bdd592f05acf6dbcb23f7c99efe002f9804d2",
+  "standalone_export": {
+    "record": "artifacts/editorial-review/preprint-20261206/source-export-check.json",
+    "archive": "artifacts/editorial-review/preprint-20261206/joc-source.zip",
+    "archive_sha256": "1851d583d4f22e9f08a8537a252ae7f6b943c96c3f9f126075aeef3978d250df",
+    "plain_text_identical": true,
+    "layout_text_identical": true
+  },
+  "release_tooling_check": {
+    "receipt": "artifacts/maintenance-021/published_sbom.json",
+    "cargo_accepted_layouts": 4,
+    "release_020_correct": 2,
+    "release_021_correct": 4
+  },
+  "spqr_selector_replay": {
+    "receipt": "artifacts/spqr-selector-replay/Receipt.json",
+    "architectures": [
+      "native x86_64 Linux",
+      "emulated AArch64 Linux-musl"
+    ],
+    "public_traces_compared": 28,
+    "public_traces_matching_historical_sha256": 28
+  },
+  "optional_ntt_experiment": {
+    "source": "5b511b763fbb5fe1075c709db5a6cc59e888e20a",
+    "scope": "research x86-64 ML-KEM C bridge",
+    "source_directory": "research/mlkem-forward-ntt",
+    "timings": "evidence/xeon-8573c.json",
+    "conformance": "evidence/ubsan.json"
+  },
+  "physical_android_sdk": {
+    "directory": "artifacts/android-16k-device",
+    "receipt": "receipt.json",
+    "model": "SM-A566B",
+    "kernel_page_size_bytes": 16384,
+    "devices": 2,
+    "api": 36,
+    "abi": "arm64-v8a",
+    "full_tests_passed": 3,
+    "minimal_tests_passed": 1
+  }
+}

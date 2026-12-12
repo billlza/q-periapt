@@ -1,0 +1,183 @@
+{
+  "status": "pass",
+  "date": "2026-12-02",
+  "upstream_revision": "d49d2a9ed4e1fb00905adeb06c02989562e375af",
+  "original_files_hash_verified": 44,
+  "byte_identical_assets": [
+    "generated/claims_macros.tex",
+    "figures/fig_downgrade_matrix.pdf",
+    "figures/fig_event_traces.pdf",
+    "figures/fig_failure_histogram.pdf",
+    "figures/fig_handshake_latency.pdf",
+    "figures/fig_handshake_sequence.pdf",
+    "figures/fig_message_size_breakdown.pdf",
+    "figures/fig_policy_downgrade.pdf",
+    "figures/fig_system_impact_amortization.pdf",
+    "figures/fig_traffic_padding_overhead.pdf",
+    "figures/fig_traffic_padding_sensitivity.pdf",
+    "formal/skybridge_v2.spthy",
+    "formal/tamarin-report/skybridge_v2_summary.txt"
+  ],
+  "generated_tables_numeric_tokens_unchanged": [
+    "supp_tables/s10_kernel_emulation.tex",
+    "supp_tables/s11_ios_microbench_devices.tex",
+    "supp_tables/s12_v2_v1_compare.tex",
+    "supp_tables/s13_apple_contrast.tex",
+    "supp_tables/s13_interop_matrix.tex",
+    "supp_tables/s14_novelty_delta.tex",
+    "supp_tables/s15_migration_design_space.tex",
+    "supp_tables/s16_claim_evidence_strength.tex",
+    "supp_tables/s17_migration_provider_matrix.tex",
+    "supp_tables/s18_migration_fleet_behavior.tex",
+    "supp_tables/s19_failure_mode_robustness.tex",
+    "supp_tables/s1_latency.tex",
+    "supp_tables/s20_aead_mapping.tex",
+    "supp_tables/s21_network_conditions.tex",
+    "supp_tables/s22_ablation_by_property.tex",
+    "supp_tables/s23_suite_negotiation_scenarios.tex",
+    "supp_tables/s24_system_impact.tex",
+    "supp_tables/s25_boundary_stress_empirical.tex",
+    "supp_tables/s2_rtt.tex",
+    "supp_tables/s3_message_sizes.tex",
+    "supp_tables/s5_repeatability_latency.tex",
+    "supp_tables/s6_repeatability_rtt.tex",
+    "supp_tables/s7_traffic_padding.tex",
+    "supp_tables/s8_traffic_padding_sensitivity.tex",
+    "supp_tables/s9_realnet_microstudy.tex",
+    "tables/ios_microbench.tex",
+    "tables/perf_summary.tex",
+    "tables/system_impact.tex"
+  ],
+  "inline_tables_numeric_tokens_unchanged": [
+    "tab:intro-migration-gap",
+    "tab:baseline-comparison",
+    "tab:threat-defense-mapping",
+    "tab:fallback-locality",
+    "tab:migration-threat-harness",
+    "tab:soa-interop",
+    "tab:legacy-fallback-preconditions",
+    "tab:audit-signal-fidelity",
+    "tab:supp-ec2-direct",
+    "tab:supp-loopback-wire",
+    "tab:supp-message-field-validation",
+    "tab:supp-encoding-scope",
+    "tab:supp-suite-identifiers",
+    "tab:supp-pqc-coverage",
+    "tab:supp-platform-support",
+    "tab:supp-cross-platform-contract",
+    "tab:supp-cross-platform-policy",
+    "tab:supp-default-fallback-eligibility",
+    "tab:supp-ml-dsa-key-sizes",
+    "tab:supp-key-size-reference",
+    "tab:supp-security-event-types",
+    "tab:artifact-map"
+  ],
+  "scope_tables_explicitly_revised": [
+    "tab:security-contract",
+    "tab:supp-boundary-stress",
+    "tab:supp-formal-code-traceability"
+  ],
+  "historical_lemmas": [
+    {
+      "name": "Exists_PQCv1_Session",
+      "mode": "exists-trace",
+      "recorded_steps": 13
+    },
+    {
+      "name": "Exists_PQCv2_Session",
+      "mode": "exists-trace",
+      "recorded_steps": 15
+    },
+    {
+      "name": "Exists_Default_Classic_Downgrade",
+      "mode": "exists-trace",
+      "recorded_steps": 14
+    },
+    {
+      "name": "NegotiationIntegrity_AcceptedWasOffered",
+      "mode": "all-traces",
+      "recorded_steps": 11
+    },
+    {
+      "name": "SigB_Authentic_or_Compromised",
+      "mode": "all-traces",
+      "recorded_steps": 29
+    },
+    {
+      "name": "Injective_Agreement_I_with_R",
+      "mode": "all-traces",
+      "recorded_steps": 75
+    },
+    {
+      "name": "Secrecy_SessionKey_HonestCase",
+      "mode": "all-traces",
+      "recorded_steps": 203
+    },
+    {
+      "name": "WeakFS_v1",
+      "mode": "all-traces",
+      "recorded_steps": 38
+    },
+    {
+      "name": "V1_LacksForwardSecrecy_Witness",
+      "mode": "exists-trace",
+      "recorded_steps": 15
+    },
+    {
+      "name": "ForwardSecrecy_v2",
+      "mode": "all-traces",
+      "recorded_steps": 47
+    },
+    {
+      "name": "NoClassicUnderStrictPQC",
+      "mode": "all-traces",
+      "recorded_steps": 5
+    },
+    {
+      "name": "NoSilentClassicFallback_Default",
+      "mode": "all-traces",
+      "recorded_steps": 5
+    },
+    {
+      "name": "ClassicRequiresDowngradeOrClassicPolicy",
+      "mode": "all-traces",
+      "recorded_steps": 5
+    }
+  ],
+  "fictional_lemma_labels_removed": [
+    "TimeoutCannotTriggerClassicFallback",
+    "FallbackRateLimitEnforced",
+    "DowngradeEventRequiredWithContext",
+    "BootstrapControlOnlyUntilPQCRekey",
+    "ConcurrentOpenSingleFlight",
+    "AuthenticatedSupersedeBinding"
+  ],
+  "source_package_files_hash_verified": 47,
+  "documents": [
+    {
+      "file": "skybridge-main-preprint-20261202.pdf",
+      "pages": 17,
+      "sha256": "38d6e4b97cdde4b1b9077a3e0f46339d74dc01ac332addb84f9b1ea07955cd73",
+      "author": "Zi'ang Li, Peng Liu",
+      "title": "SkyBridge Compass: A Crypto-Agile P2P Handshake Framework for Remote Desktop and File Transfer with Auditable Downgrade Policy and Post-Quantum Readiness",
+      "all_pages_status_header_and_page_number": true,
+      "warnings": 0,
+      "overfull_boxes": 0,
+      "underfull_boxes": 0
+    },
+    {
+      "file": "skybridge-supplement-preprint-20261202.pdf",
+      "pages": 18,
+      "sha256": "efc7145868f757a0ccaf399ec6448e2cf5f2d427ab47bbfbf5ce66f8c0de570c",
+      "author": "Zi'ang Li, Peng Liu",
+      "title": "SkyBridge Compass: Supplementary Materials",
+      "all_pages_status_header_and_page_number": true,
+      "warnings": 0,
+      "overfull_boxes": 0,
+      "underfull_boxes": 0
+    }
+  ],
+  "new_skybridge_experiments": false,
+  "new_tamarin_execution": false,
+  "implementation_anchor_status": "Inherited historical manuscript anchors; not re-executed"
+}

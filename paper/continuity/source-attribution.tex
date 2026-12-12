@@ -1,25 +1,29 @@
 \subsection{Executed sources and signing reservations}
 \label{sec:executed-source-attribution}
 
-The attribution question can be resolved for an independently specified
-source selector. Use the established-session controller with one
-authoritative history per endpoint for the selected session. Its key is
-the actual signer, session and epoch, including the admitted context and
-control parent. Passive copies, exact pending-target reconciliation and
-reopening preserve that history. This premise is substantive: the journal
-identity enters an operation scope but is absent from the signed control
-prefix, so two independently active journals with identical session
-coordinates would require an additional ownership rule.
+An honestly signed offer identifies a session and epoch, yet those
+coordinates can describe two draws if the first save failed before a
+token became durable. Dating the contribution therefore requires one
+more step: follow the retained plan to the draw whose token reached
+the private KEM call. The same plan identifies that draw after a restart.
+
+We assume one authoritative history per endpoint for the selected session,
+keyed by the actual signer, session and epoch, with the admitted context
+and control parent. Passive copies, exact pending-target reconciliation
+and reopening preserve this history. The journal identity is part of the
+operation scope, but the signed control prefix omits it. Thus two independently
+active journals at the same coordinates would require an additional
+ownership rule.
 
 For each local epoch, register its original generation or encapsulation
 slot immediately before the first actual private KEM computation. The
 registers $\mathsf{ExecG}$ and $\mathsf{ExecA}$ contain the existing
 reservation indices in $[G]$ and $[C]$; the sampling events and their cut
-tests are unchanged. Exact computation retries retrieve the register.
+tests are unchanged. Exact computation retries use the registered slot.
 The \emph{executed-slot selector} chooses the logical challenge send and
 cut as before, then uses these two registered handles. A missing register
-fails the existing reservation-event test. Registration reads retained
-plan identity and public bindings, independently of future acceptance.
+fails the existing reservation-event test. Registration uses the saved
+plan's identity and public bindings, independently of future acceptance.
 
 \begin{lemma}[Stability of executed source slots]
 \label{lem:executed-slot-stability}
@@ -28,23 +32,25 @@ and one executed encapsulation origin. Failed later writes, process loss
 and exact resumptions preserve these origins and their complete bindings.
 \end{lemma}
 \begin{proof}
-Generation follows successful retention of \texttt{Plan::Key};
-encapsulation follows successful retention of the exact offer and
-\texttt{Stage::Encapsulation}. A first-retention error exits before the
-KEM call. If its target became durable, recovery obtains that token; if
-no target became durable, the unused reservation can be followed by a
-new draw. Once a KEM call is reached, its original token is already
-authoritative. Subsequent phases retain that token or its result and
-root. A failed phase update recovers an earlier phase with the same
-source. The responder also rejects a different complete offer while its
-plan exists. Completion clears the plan while advancing the epoch;
-terminal retirement ends the session. Induction over these transitions
+Generation runs only after \texttt{Plan::Key} has been saved successfully;
+encapsulation likewise requires a successful save of the exact offer and
+\texttt{Stage::Encapsulation}. An error on this first save
+exits before the KEM call. If the target became durable, recovery obtains
+that token; otherwise, the unused reservation can be followed by a new
+draw. Note that the reservation token is already authoritative when the
+KEM call begins. Subsequent phases store that token or its result and
+root. After a failed phase update, recovery reopens an earlier phase
+with the same source. The responder also rejects a different complete
+offer while its saved plan for that local epoch exists. Completion clears
+the plan while advancing the epoch; terminal retirement ends the session.
+Induction over these transitions
 establishes both invariants without requiring distinct public-key or
-ciphertext bytes.
+ciphertext bytes. Proposition~\ref{prop:native-control-preservation}
+gives the full control-phase and persistence induction.
 \end{proof}
 
 An honest signing ledger records the actual key, purpose, complete body
-and originating retained plan at the first private signing invocation,
+and the plan that originated the call at the first private signing invocation,
 before any subsequent write or release. The signed string is
 \[
  M=\mathit{signatureContext}\Vert\mathit{purpose}_{1}
@@ -84,11 +90,11 @@ capture, then
 Eligibility excludes both target-identity disclosures throughout the
 execution. A comparison stopped immediately before the first such
 return has the same prefix, including the adversary's quantum-state
-transformation. Retaining whether a fresh-body verification has already
+transformation. Recording whether a fresh-body verification has already
 succeeded gives exactly the event $\mathsf{Bad}_{\rm sig}^{0}$.
 
 Consider a first proposer traffic installation before either bad event.
-Its retained offer $O$ and regenerated private owner carry the unique
+Its saved offer $O$ and regenerated private owner carry the unique
 registered generation $g$. A verified response body has an honest
 signing invocation. Its complete context, session, epoch, role and parent
 locate the responder's same local epoch, hence its unique encapsulation
@@ -99,19 +105,19 @@ ciphertext on $g$'s public key with the exact KEM context used by the
 proposer. Native regeneration checks the public key against the saved
 offer before decapsulation and root confirmation. Source attribution
 identifies these original calls and bindings; their component-output
-correctness keeps its separate $\delta_j$ term.
+correctness is charged separately through $\delta_j$.
 
 A different valid outer response signature can preserve the same body.
 It keeps the source pair and root inputs, while the presented complete
 response supplies its actual traffic information and final-flight
-binding. The joint schedule already retains these information aliases.
+binding. The joint schedule already accounts for these information aliases.
 
 A responder installs traffic after checking a final against both its
 saved offer and ready response. The final's honest signing invocation
 comes from a proposer transition of the preceding kind. Its two checked
 wire digests give the same complete offer and response in the absence
 of $\mathsf{Bad}_H$, and hence the same $g,a$. Receipt acceptance makes
-no additional root allocation. Cached returns and reopened plans retain
+no additional root allocation. Cached returns and reopened plans preserve
 their earlier source association by
 Lemma~\ref{lem:executed-slot-stability}. All association tests use available
 ledger identities and public strings, so the component adapter can
@@ -119,32 +125,34 @@ evaluate them with an unknown selected tape. This proves the implication;
 the probability bound follows by a union bound.
 \end{proof}
 
-The failed-first-retention trace in
-Section~\ref{sec:live-core-instantiation} keeps its original two draws.
-Its executed generation register contains $g_2$ because $g_1$ never
-reaches computation. Thus the new selector removes that mismatch while
-preserving the general metadata-selector experiment and its residual.
+In the failed-save trace of Section~\ref{sec:live-core-instantiation},
+both draws stay in the history. The executed generation register resolves
+their roles: it names $g_2$ because only $g_2$ reached computation.
+A selector using the metadata alone still carries the mismatch into its
+attribution accounting.
 
 \paragraph{The signing-coin interface.}
 Fix a signature scheme whose internal signing procedure is deterministic
 given key, message and randomizer. A reservation-aware fresh-message
 experiment provides classical Reserve, Open, Execute and Verify calls.
-Reserve samples the original randomizer and binds key, operation, purpose
+Reserve samples the randomizer and binds key, operation, purpose
 and complete body. Open returns that binding and randomizer at any time.
 Execute uses the original tuple, records the message at its first private
 computation and caches the exact signature; retries reuse it. Verify wins
 on a valid message absent from the corresponding signing-query ledger.
-The controlled native calls use their retained original tuples, including
-the proposer's recomputed-body equality check; they expose no arbitrary
-tuple-retarget operation through the hashed reservation binding.
+The controlled native calls use exactly the tuples bound by their
+reservations; the proposer also checks that its recomputed body matches
+the saved body. The hashed reservation binding exposes no arbitrary
+tuple-retarget operation.
 
-The owner interface begins with provisioned keys and supplies public keys,
+The owner interface starts with provisioned keys and supplies public keys,
 public identity and lifecycle metadata, signing reservations and signatures.
-It stops before a target-key or signer-file return and supplies no earlier
-byte-dependent observation of that secret owner file. This keeps the
-owner's serialized key seed outside the simulation, while every permitted
-signing-reservation record is represented exactly. Additional owner-file
-observations require their own correspondence cost.
+It stops before returning a target key or signer file and provides no earlier
+byte-dependent observation of that secret owner file. Note that opening
+a signing reservation is a different operation: its record is represented
+exactly, without requiring the simulator to know the owner's serialized
+key seed. Additional owner-file observations require their own
+correspondence cost.
 
 For $U$ independently generated honest signing owners, use the usual
 per-owner-index message ledgers. Reopening or reusing an owner preserves
@@ -202,7 +210,8 @@ key seed, the external randomizer and the message representative
 external-randomizer interface. Section~\ref{sec:reservation-ordinary-bridge}
 connects it to ordinary native unforgeability in the shared random-XOF
 model. The ordinary P-256 inequality gives the classical instantiation.
-The following separation explains the role of the reserved-coin interface.
+The following separation shows what the extra observation of reserved
+coins can change in a generic signature scheme.
 
 \begin{proposition}[A separation induced by signing-coin disclosure]
 \label{prop:signature-coin-separation}
@@ -228,12 +237,15 @@ $s$, enabling a fresh signature with the base scheme's correctness
 probability.
 \end{proof}
 
-This generic witness distinguishes the experiments; its signing
-construction is separate from the native ML-DSA algorithm. For the
-executed-slot controller with the declared owner interface,
+The constructed scheme preserves ordinary unforgeability. Its signature
+and opened reservation together reveal the signing secret, establishing
+a separation between the two experiments. The native ML-DSA result uses
+the declared randomizer interface and the bridge to ordinary unforgeability.
+For the executed-slot controller with the declared owner interface,
 \eqref{eq:executed-attribution-cost} replaces the attribution residual
 in Corollary~\ref{cor:live-core-next-rekey}, using the appropriate component
 advantage from Proposition~\ref{prop:reservation-signature-components}.
-The record, KEM-correctness and joint-continuation terms retain their
+The record, KEM-correctness and joint-continuation terms remain in their
 existing positions. The source map, full proof and finite fault/alias
-checks are recorded in Appendix~\ref{app:source-attribution}.
+checks are indexed under source attribution and signatures in
+\emph{Supporting evidence}.

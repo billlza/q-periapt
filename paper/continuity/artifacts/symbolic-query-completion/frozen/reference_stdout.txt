@@ -1,0 +1,51 @@
+
+==============================================================================
+summary of summaries:
+
+analyzed: /Users/bhmq03@durham.ac.uk/Desktop/Q-periapt/target/multi-epoch-replay/replay-01/01-baseline-replay.input.spthy
+
+  output:          /Users/bhmq03@durham.ac.uk/Desktop/Q-periapt/target/multi-epoch-replay/replay-01/01-baseline-replay.proof.spthy
+  processing time: 815.27s
+  
+  no_strictly_ordered_duplicate_local_phase (all-traces): verified (177 steps)
+  local_phase_event_is_unique_per_role_epoch_and_phase (all-traces): verified (4 steps)
+  phase_position_event_is_unique (all-traces): verified (29 steps)
+  first_responder_ready_event_is_unique (all-traces): verified (6 steps)
+  initial_epoch_counter_is_zero (all-traces): analysis incomplete (1 steps)
+  ready_root_is_initial_or_hashed (all-traces): verified (11 steps)
+  produced_state_role_and_epoch_have_public_constructors (all-traces): verified (191 steps)
+  produced_counter_has_public_constructor (all-traces): verified (35 steps)
+  application_counter_has_public_constructor (all-traces): verified (17 steps)
+  produced_send_root_is_initial_or_hashed (all-traces): verified (55 steps)
+  ready_epoch_and_parent_have_public_constructors (all-traces): verified (12 steps)
+  generation_and_signing_secrets_are_distinct (all-traces): verified (1 steps)
+  generation_and_encapsulation_secrets_are_distinct (all-traces): verified (1 steps)
+  ready_parent_has_tagged_epoch_origin (all-traces): verified (12 steps)
+  generation_and_session_identifiers_are_distinct (all-traces): verified (1 steps)
+  signed_wire_scope_has_session_and_parent_origin (all-traces): verified (47 steps)
+  epoch_generation_secret_derivation_origin (all-traces): analysis incomplete (382 steps)
+  two_rounds_recover_with_exposed_ancestor_is_executable (exists-trace): analysis incomplete (1 steps)
+  delayed_receipt_exposes_pre_cut_epoch_two_reservation (exists-trace): analysis incomplete (1 steps)
+  reservations_inherit_locally_confirmed_root (all-traces): verified (14 steps)
+  produced_send_root_has_rekey_origin (all-traces): verified (78 steps)
+  two_rounds_with_confirmed_record_is_executable (exists-trace): analysis incomplete (1 steps)
+  two_rounds_with_first_message_is_executable (exists-trace): analysis incomplete (1 steps)
+  two_rounds_with_responder_confirmation_is_executable (exists-trace): analysis incomplete (1 steps)
+  two_rounds_with_both_responder_confirmations_is_executable (exists-trace): analysis incomplete (1 steps)
+  two_rounds_with_matching_wire_events_is_executable (exists-trace): analysis incomplete (1 steps)
+  two_rounds_with_aligned_phase_owners_is_executable (exists-trace): analysis incomplete (1 steps)
+  two_rounds_with_exact_phase_positions_is_executable (exists-trace): analysis incomplete (1 steps)
+  two_rounds_with_ordered_phase_positions_is_executable (exists-trace): analysis incomplete (1 steps)
+  two_rounds_with_complete_phase_anchors_is_executable (exists-trace): analysis incomplete (1 steps)
+  initial_epoch_traffic_advances_counter_is_executable (exists-trace): verified (414 steps)
+  phase_roots_are_initial_or_hashed (all-traces): verified (75 steps)
+  generation_and_initial_phase_roots_are_distinct (all-traces): verified (1 steps)
+  signed_offer_payload_has_key_constructor (all-traces): verified (3 steps)
+  signed_response_payload_has_public_constructors (all-traces): verified (4 steps)
+  signed_final_payload_has_public_constructors (all-traces): verified (4 steps)
+  reserved_parent_has_hash_constructor (all-traces): verified (11 steps)
+  epoch_generation_secret_derivation_origin_with_phase_roots (all-traces): verified (591 steps)
+  identity_key_derivation_requires_reveal (all-traces): verified (78 steps)
+  multi_epoch_fresh_reservations_recover_symbolic_message_secrecy (all-traces): verified (508 steps)
+
+==============================================================================

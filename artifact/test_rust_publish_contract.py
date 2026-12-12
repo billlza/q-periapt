@@ -1376,15 +1376,16 @@ class RustPublishContractTests(unittest.TestCase):
             ("workspace", RUST_WORKSPACE_LOCAL_CRATES),
             ("fuzz", RUST_FUZZ_LOCAL_CRATES),
         ):
-            with self.subTest(scope=scope):
-                with self.assertRaisesRegex(
-                    RustPublishContractError,
-                    "local package set differs",
+            for missing in sorted(local_crates):
+                expected = "local package set differs"
+                if scope == "workspace" and missing == "q-periapt-core":
+                    # The browser candidate requires a matching local core.
+                    expected = "private browser candidate version differs"
+                with self.subTest(scope=scope, missing=missing), self.assertRaisesRegex(
+                    RustPublishContractError, expected
                 ):
                     rust_publish_contract._parse_cargo_lock_scope(
-                        normalized_cargo_lock(
-                            local_names=set(local_crates) - {next(iter(local_crates))}
-                        ),
+                        normalized_cargo_lock(local_names=local_crates - {missing}),
                         scope=scope,
                     )
         with self.assertRaisesRegex(RustPublishContractError, "unsupported"):

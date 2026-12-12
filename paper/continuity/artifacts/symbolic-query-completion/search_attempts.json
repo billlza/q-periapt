@@ -1,0 +1,54 @@
+{
+  "scope": "Retained execution outcomes; unsuccessful searches are not proof certificates",
+  "attempts": [
+    {
+      "label": "initial_epoch_counter_is_zero",
+      "input": "tamarin/initial_epoch_counter_is_zero.input.spthy",
+      "stdout": "tamarin/initial_epoch_counter_is_zero.stdout",
+      "stderr": "tamarin/initial_epoch_counter_is_zero.stderr",
+      "returncode": 137,
+      "outcome": "process killed; no terminal proof result",
+      "limits": {"workers": 1, "heap_gib": 8, "wall_seconds": 600},
+      "search": {"stop_on_trace": "DFS", "heuristic": "s"},
+      "superseded_by": "tamarin/counter-unrestricted-replay.receipt.json"
+    },
+    {
+      "label": "two_rounds_with_complete_phase_anchors_is_executable",
+      "input": "tamarin/two_rounds_with_complete_phase_anchors_is_executable.input.spthy",
+      "stdout": "tamarin/two_rounds_with_complete_phase_anchors_is_executable.stdout",
+      "stderr": "tamarin/two_rounds_with_complete_phase_anchors_is_executable.stderr",
+      "returncode": 137,
+      "outcome": "process killed; no terminal proof result",
+      "limits": {"workers": 1, "heap_gib": 12, "wall_seconds": 900},
+      "search": {"stop_on_trace": "SEQDFS", "heuristic": "s", "depth": 100}
+    },
+    {
+      "label": "origin-alias",
+      "input": "tamarin/origin-alias.input.spthy",
+      "stdout": "tamarin/origin-alias.stdout",
+      "stderr": "tamarin/origin-alias.stderr",
+      "returncode": 137,
+      "outcome": "process killed; no terminal proof result",
+      "limits": {"workers": 1, "heap_gib": 12, "wall_seconds": 1500},
+      "logical_resolution": "The exact old formula is already certified under its verified alias; see logical_transfer_results.json"
+    },
+    {
+      "label": "initial_epoch_counter_is_zero.restricted",
+      "input": "tamarin/initial_epoch_counter_is_zero.restricted.input.spthy",
+      "stdout": "tamarin/initial_epoch_counter_is_zero.restricted.stdout",
+      "stderr": "tamarin/initial_epoch_counter_is_zero.restricted.stderr",
+      "returncode": 251,
+      "outcome": "explicit Haskell heap exhaustion; no terminal proof result",
+      "limits": {"workers": 1, "heap_mib": 1500, "wall_seconds": 240},
+      "search": {"stop_on_trace": "SEQDFS", "heuristic": "s", "depth": 30},
+      "superseded_by": "tamarin/counter-restricted-dfs.receipt.json"
+    },
+    {
+      "label": "recovery-restricted-c",
+      "receipt": "tamarin/recovery-restricted-c.receipt.json",
+      "returncode": 251,
+      "outcome": "explicit Haskell heap exhaustion; no terminal proof result",
+      "logical_resolution": "The exact original existential formula has a complete concrete witness checked by both independent semantic implementations"
+    }
+  ]
+}

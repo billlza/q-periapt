@@ -1,0 +1,140 @@
+{
+  "machine": "x86_64",
+  "system": "Linux",
+  "cargo": "cargo 1.98.1 (797e8a9bc 2026-08-05)",
+  "binaries": {
+    "0.2.0": {
+      "reported_version": "qperiapt 0.2.0",
+      "sha256": "15b93f20068d2e9d213387e702bdd219eb5430c757232cd60d1407ec8992e471"
+    },
+    "0.2.1": {
+      "reported_version": "qperiapt 0.2.1",
+      "sha256": "84eb7cec3620c297a4adc6b941e22062f969e9a04c0a567bcab2055e1088bb14"
+    }
+  },
+  "cases": [
+    {
+      "layout": "standard",
+      "lock_sha256": "72356da8c67774dae84151184a7d5cb367ccf21f9f2dfea3d83543f65a3e0099",
+      "cargo_inventory": [
+        [
+          "layout-fixture",
+          "1.0.0"
+        ]
+      ],
+      "cli": {
+        "0.2.0": {
+          "exit": 0,
+          "inventory": [
+            [
+              "layout-fixture",
+              "1.0.0"
+            ]
+          ],
+          "agrees_with_cargo": true
+        },
+        "0.2.1": {
+          "exit": 0,
+          "inventory": [
+            [
+              "layout-fixture",
+              "1.0.0"
+            ]
+          ],
+          "agrees_with_cargo": true
+        }
+      }
+    },
+    {
+      "layout": "compact",
+      "lock_sha256": "f873027c4f071fb165b18745aa61f02638d62e2774c81a1467da2547456ced84",
+      "cargo_inventory": [
+        [
+          "layout-fixture",
+          "1.0.0"
+        ]
+      ],
+      "cli": {
+        "0.2.0": {
+          "exit": 0,
+          "inventory": [],
+          "agrees_with_cargo": false
+        },
+        "0.2.1": {
+          "exit": 0,
+          "inventory": [
+            [
+              "layout-fixture",
+              "1.0.0"
+            ]
+          ],
+          "agrees_with_cargo": true
+        }
+      }
+    },
+    {
+      "layout": "literal_strings",
+      "lock_sha256": "0bc63d181ea2e16761a93dd59a3c929c272b47a543327ca82fedaf996fdcd2f7",
+      "cargo_inventory": [
+        [
+          "layout-fixture",
+          "1.0.0"
+        ]
+      ],
+      "cli": {
+        "0.2.0": {
+          "exit": 0,
+          "inventory": [
+            [
+              "'layout-fixture'",
+              "'1.0.0'"
+            ]
+          ],
+          "agrees_with_cargo": false
+        },
+        "0.2.1": {
+          "exit": 0,
+          "inventory": [
+            [
+              "layout-fixture",
+              "1.0.0"
+            ]
+          ],
+          "agrees_with_cargo": true
+        }
+      }
+    },
+    {
+      "layout": "version_before_name",
+      "lock_sha256": "7f884f1cfd1b2febea17bf7e6fbabf55fd9a56f076758b498e46cd9525848054",
+      "cargo_inventory": [
+        [
+          "layout-fixture",
+          "1.0.0"
+        ]
+      ],
+      "cli": {
+        "0.2.0": {
+          "exit": 0,
+          "inventory": [
+            [
+              "layout-fixture",
+              "1.0.0"
+            ]
+          ],
+          "agrees_with_cargo": true
+        },
+        "0.2.1": {
+          "exit": 0,
+          "inventory": [
+            [
+              "layout-fixture",
+              "1.0.0"
+            ]
+          ],
+          "agrees_with_cargo": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+\section{Shared-completion correspondence evidence}
+\label{app:pcs-evidence}
+
+The shared-completion implementation was first examined at
+\href{https://github.com/billlza/q-periapt/compare/649154ad6d1b3410b476794aa7720a8c36819fc9...189463d2eb15cb536f8760231a7c60b075f5da29}{\texttt{649154ad}}
+against the \href{https://github.com/billlza/q-periapt/tree/dbb958f94605631e470816b78986a6b0f27c46cb/paper/continuity}{reference manuscript}.
+The 0.2.1 distributions were qualified from
+\href{https://github.com/billlza/q-periapt/tree/189463d2eb15cb536f8760231a7c60b075f5da29}{\texttt{189463d2}};
+the release tag \texttt{77b2b6b6} adds the qualification records.
+Between those source revisions, the production change at the storage
+boundary retained the verified macOS volume across Witness requests.
+The intervening changes also updated the installed C declaration path,
+package readback, test directories and documentation. The
+\href{https://github.com/billlza/q-periapt/blob/v0.2.1/release/0.2.1/README.md}{release record}
+identifies the public tags and original sources.
+The relevant host-store files are \path{filesystem/media/drains.rs},
+\path{filesystem/media/commit.rs} and \path{filesystem/owned_commit.rs}.
+The protocol boundaries are \path{durable/write_intent.rs},
+\path{durable/messages.rs}, \path{durable/rosters.rs},
+\path{durable/anchoring.rs} and \path{anchor/store.rs} in the native
+Continuity implementation. These source identities support the manual
+correspondence in Theorem~\ref{thm:pcs-preservation-021}.
+
+A finite controller model in \path{artifacts/pcs-preservation/} has two
+independent files, one transaction per writer, two copy-on-write data
+pages and an abstract atomic commit marker per target. It permits
+interleaving, spontaneous persistence, late enrolment and uncertain
+completion, and checks every reachable crash projection.
+With its ordering, completion-coverage and owner-return assumptions,
+the enumeration visits 2,061 states and 7,578 transitions without a
+violation of its seven assertions. Four negative controls remove one
+condition at a time and produce the corresponding shortest counterexample:
+missing data-before-marker ordering, premature owner return, crediting a
+late arrival to an earlier batch, and file-only full-completion coverage.
+
+The model is supplementary evidence for those finite controller
+properties. Its input contracts include copy-on-write and the abstract
+commit marker; it does not execute redb or qualify a physical device
+under power loss. The stored results retain the model's complete scope
+and counterexample traces.
+
+The installed delivery verifier at the pinned new implementation
+declares 19 Queries and five Advances for its delivery phase, compared
+with 24 Queries and five Advances in its earlier branch. This source
+census records changed work. The historical latency cohorts retain
+production commit \path{358b921ab3469ce49f166633fc9a762ff6ed7e3d}; no
+new elapsed-time measurement is inferred from the census or finite model.
+
+The \href{https://github.com/billlza/q-periapt/blob/v0.2.1/release/0.2.1/evidence/ci/FORMAL_WITNESS.json}{qualified macOS run}
+completed two rekeys, a Witness restart and three application readbacks.
+Its native delivery, native rekey and CLI rekey phases took 6.137,
+10.497 and 10.922 seconds, respectively. Each value times one whole
+phase. The record supplies one observation per phase and no paired
+earlier build for estimating a speedup.
+
+The released application also avoids publishing an empty partial effect
+when a write runs out of space. This concerns what the application can
+observe after interruption. Separately, the Android SDK releases the
+input snapshot when an asynchronous worker finishes or when cancellation
+precedes dispatch. The \href{https://github.com/billlza/q-periapt/blob/v0.2.1/release/0.2.1/evidence/ci/PHYSICAL_ANDROID_SDK_CONSUMERS.json}{device record}
+covers both SDK consumer profiles on a Samsung SM-S948U1 (API~37,
+4\,KiB pages). We also tested the original signed APKs from the
+\href{https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.1}{published SDK export}
+on two Samsung Remote Test Lab devices. Both were Galaxy A56 5G
+(SM-A566B, Android~16, API~36, arm64-v8a) and reported 16,384-byte
+kernel pages through \texttt{sysconf}. A separate launcher hashed each
+installed APK and supplied a fresh UUIDv4 run identifier. The
+\href{https://github.com/billlza/q-periapt/blob/e438fd5258a098174edf6502a1bb7cbcf31b959a/paper/continuity/artifacts/android-16k-device/full.samsung.tsv}{full consumer}
+passed all three SDK tests on one device. The
+\href{https://github.com/billlza/q-periapt/blob/e438fd5258a098174edf6502a1bb7cbcf31b959a/paper/continuity/artifacts/android-16k-device/minimal.samsung.tsv}{minimal consumer}
+passed its runtime-version test on the other. In each case the installed digest
+matched the release APK, and that APK emitted the pass marker with the
+same identifier. The two device logs, package provenance and verification
+script are in \path{artifacts/android-16k-device/}. These runs exercise
+the Android SDK consumer interfaces.
+
+The CLI also corrected lockfile parsing and the publication of reports
+after incomplete writes.
+
+We ran the published x86-64 Linux maintenance executables on four
+serializations of the same \texttt{Cargo.lock}. Cargo~1.98.1 accepted
+each with its lock unchanged. Both CLIs returned success in all four
+runs. Version 0.2.0 emitted the correct package name and version in two
+cases. Removing spaces around the assignment operator lost the package;
+single-quoted TOML strings left quotation marks in the reported fields.
+Version 0.2.1 returned the expected name and version in all four cases.
+The fixture, executable hashes and outputs are in
+\path{artifacts/maintenance-021/}. This check concerns dependency
+reporting. The persistence proof uses the journal, owner and Witness
+interfaces.

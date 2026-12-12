@@ -1,0 +1,56 @@
+{
+  "schema": "qperiapt-experiment-completion-plan-v1",
+  "source_commit": "358b921ab3469ce49f166633fc9a762ff6ed7e3d",
+  "manuscript_input_commit": "47d74f7f557d3302bc24eea75d3cd50d1624dc9a",
+  "origin": "fresh measurement after previous transient workspace was unavailable; not recovered former samples",
+  "budgets": [
+    32,
+    64
+  ],
+  "minimum_retry_sender_turns": [
+    0,
+    2,
+    4,
+    8,
+    16
+  ],
+  "loss_percent": [
+    0,
+    10,
+    20
+  ],
+  "reverse_flush_window": [
+    1,
+    4,
+    7
+  ],
+  "schedule_seeds": [
+    101,
+    202,
+    303,
+    404
+  ],
+  "opportunities_per_execution": 1024,
+  "total_executions": 360,
+  "payload_bytes": 32,
+  "frame_cap": 8192,
+  "directions": "strictly alternating",
+  "capture_before_opportunity": 1,
+  "network_randomness": "SplitMix64 of public schedule_seed and opportunity index; one potential-loss value per opportunity regardless of emission",
+  "paired_comparison": "same budget, loss parameter, reverse flush window and schedule seed; vary retry age",
+  "end_of_observation": "remaining accepted transport queue flushed in FIFO order after last opportunity; no new transmissions",
+  "retransmission": "exact retained ciphertext",
+  "claims": "within-implementation finite-workload service/work sensitivity; not time performance or cross-design ranking",
+  "latency": {
+    "pairs": 64,
+    "samples_per_pair": 64,
+    "warmup_per_pair": 2,
+    "payload_bytes": 1024,
+    "ad_bytes": 32,
+    "directions": "alternating",
+    "source": "unchanged pinned protocol through existing public-API latency harness",
+    "interval": "next_message_id to CommittedPlaintext return with distinct real FileBackend journals; setup, consume and ACK outside",
+    "resampling": "whole-session-pair cluster bootstrap; contiguous four-pair block sensitivity; four chronological sections",
+    "all_samples_retained": true
+  }
+}

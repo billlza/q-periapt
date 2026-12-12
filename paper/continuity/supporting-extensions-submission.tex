@@ -1,0 +1,1482 @@
+% Generated from the modular working source by flatten_manuscript.py.
+% Independent interfaces outside the established-session main result.
+\RequirePackage{xr-hyper}
+% BEGIN SECTION SOURCE: preamble.tex
+% Journal of Cryptology working manuscript.
+% Official Springer Nature authoring class, package v3.1 (December 2024).
+% JoC-specific numerical citations follow an alphabetically sorted bibliography.
+\documentclass[pdflatex]{sn-jnl}
+\usepackage[numbers,sort&compress]{natbib}
+\bibliographystyle{joc-basic}
+\setlength{\bibsep}{1em}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[capitalize,noabbrev]{cleveref}
+% Older pdfLaTeX formats need explicit Unicode mappings for math extension fonts.
+\InputIfFileExists{glyphtounicode-cmex.tex}{}{%
+  \InputIfFileExists{glyphtounicode-cmr.tex}{}{%
+    \PackageError{joc-manuscript}{Math glyph Unicode mappings are missing}
+      {Install the pdfx support files or a current LaTeX base.}}}
+\pdfgentounicode=1
+\hypersetup{hidelinks,pdftitle={Exposure and Recovery with Persistent Randomness Reservations},pdfauthor={Ziang Li}}
+\theoremstyle{thmstyleone}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{thmstylethree}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{thmstyletwo}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{observation}[theorem]{Observation}
+\setlist{topsep=4pt,itemsep=3pt,parsep=0pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\artifact}[1]{\texttt{\small\detokenize{#1}}}
+\newcommand{\qperiapt}{Q-Periapt Continuity}
+\newcommand{\sourcecommit}{\texttt{228c944f}}
+\raggedbottom
+
+% The journal's single-column page styles print a folio and leave the header empty.
+\makeatletter
+\newcommand*\joc@emptyheads{\let\@oddhead\@empty\let\@evenhead\@empty}
+\AddToHook{cmd/ps@headings/after}{\joc@emptyheads}
+\AddToHook{cmd/ps@titlepage/after}{\joc@emptyheads}
+% Place each descriptive heading directly under its enclosing section in the PDF.
+\AddToHook{cmd/section/before}{\def\toclevel@paragraph{2}}
+\AddToHook{cmd/subsection/before}{\def\toclevel@paragraph{3}}
+\AddToHook{cmd/subsubsection/before}{\def\toclevel@paragraph{4}}
+\makeatother
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% END SECTION SOURCE: preamble.tex
+\externaldocument[main-]{build/joc-submission}[continuity.pdf]
+\hypersetup{pdftitle={Persistent Randomness Reservations: Supporting Extensions}}
+
+\begin{document}
+\title{Persistent Randomness Reservations: Supporting Extensions}
+\author*[1]{\fnm{Ziang} \sur{Li}}\email{2403871950@qq.com}
+\affil[1]{\orgdiv{Department of Engineering}, \orgname{Durham University},
+  \orgaddress{\city{Durham}, \country{United Kingdom}}}
+\abstract{This companion develops multiple-root, SDK-purpose and bootstrap
+interfaces, together with an alternative accounting framework. These
+results extend the established-session recovery analysis. Their statements
+and proofs are retained in full, while the main manuscript contains the
+complete proof of its online selected-message result. References to that
+manuscript retain their theorem and equation numbers.}
+\maketitle
+\appendix
+
+% BEGIN SECTION SOURCE: extended-interfaces.tex
+\section{Multiple-root, SDK-purpose and bootstrap extensions}
+\label{app:extensions}
+
+The established-session theorem fixes one next-rekey root and selects a
+message within its traffic material. We now apply the same source and
+record reasoning to multiple roots and SDK purpose keys. Bootstrap also
+requires identifying which earlier responder activation a delayed
+confirmation authenticates. Each extension states its additional interface
+before its bound. Appendix~\ref{app:common-virtual} gives an alternative
+common-virtual-game accounting construction.
+
+% BEGIN SECTION SOURCE: multiple-root-entry.tex
+% Finite multiple-root entry. Uses the existing joint-primitive bounds.
+\subsection{Several root entries from one recovered contribution}
+\label{sec:multiple-root-entry}
+
+The same recovered contribution may be used with different old roots
+or different root-information strings. An observer who learns one
+result may use it to select the inputs for another. We therefore compare
+the whole family as one interactive service, returning the same root
+for every repeated request.
+Let $S$ be uniform on 256 bits, initially independent of the public compression
+oracle $h$ and auxiliary state, and use $F$ and $\Gamma$ as in
+Section~\ref{main-sec:joint-continuation}. Each root request supplies a 32-byte
+salt $r$ and a complete native 97-byte information string $I$. Its real value is
+\[
+ P_r=F(r,S),\qquad R_{r,I}=F(P_r,I\Vert\mathtt{01}).
+\]
+The parent contribution is used through these Extract calls; each resulting
+PRK is used through its root-Expand interface. The controller uses the
+same source ledger and established local stops.
+
+\paragraph{Descriptors and available data.}
+The root-use descriptor is
+$e(r,I)=(\Gamma(r),I)$, with exact byte equality. Equal descriptors retrieve
+the same root entry across callers and resumptions. Indeed,
+\eqref{main-eq:appendix-column-compression} shows that equal $\Gamma$ values give
+equal Extract values for every $S$, and equal complete information strings
+then give equal Expand values. Assign each newly encountered $\Gamma$ class
+its next lifetime index $i$, preserving this index after a restart.
+Numerical output coincidences between distinct classes keep their ordinary
+shared-oracle distribution.
+
+The controller computes salts, information strings and its selection from
+its available state: executed preparation, independent coins, public-oracle
+responses, unmarked roots, and the declared outputs of the marked schedule.
+At most one fresh descriptor is marked before its first root evaluation.
+Its root is installed in one schedule handle; every descriptor alias
+retrieves that handle. All its uses belong to the same interface of
+Section~\ref{main-sec:joint-continuation}, including its session salt, confirmation
+and successor calls, complete traffic-information table and budgets. Other
+root entries may be disclosed and used in later available computations,
+including as salts. The handle supplies exactly that schedule's
+operations. Locally known salts use their actual bytes, including any
+numerical coincidence with a protected value.
+
+Fix finite bounds $D,C,N_1,\ldots,N_C$ before execution: at most $D$ distinct
+salt strings, at most $C\le D$ classes, and at most $N_i$ distinct complete
+information strings in the $i$th class. These bounds hold in every comparison
+experiment. All oracle-dependent preparation is executed and counted. Exact
+repeats are cached. Write $q_S$ for the complete ordinary compression-query
+budget in the column reduction, and $q_i$ for that in the $i$th row reduction.
+These budgets include the whole controller, all other real primitives,
+continuation and terminal test. An additional independent whole-hash oracle
+may remain available throughout.
+
+\begin{theorem}[Finite multiple-root entry]
+\label{thm:multiple-root-entry}
+Replace the real root interface by a private table
+$\mathcal W(\Gamma(r),I)$ of independent uniform 32-byte entries, preserving
+all descriptor aliases and the controller above. Every efficient available
+output-bit test changes by at most
+\begin{equation}
+ \Delta_{\rm mr}=\min\!\left\{1,
+ \varepsilon_{\rm Hjoint}(C,0,q_S,32)
+ +\sum_{i=1}^{C}\varepsilon_{\rm Hrow}(N_i,q_i,98)\right\}.
+ \label{eq:multiple-root-error}
+\end{equation}
+In the table experiment, an online marked fresh descriptor supplies the
+independent uniform root required by
+Theorem~\ref{main-thm:joint-message-leaf}, together with the complete interactive
+controller. The marked descriptor may belong to a previously used salt class.
+\end{theorem}
+\begin{proof}
+Compute $\Gamma(r)$ from available salt bytes and record its class index.
+Use one column call for the first salt in each new class; reuse its reply for
+later equal classes. The descriptor identity makes this an exact rendering
+of the real Extract interface. Lemma~\ref{main-lem:appendix-joint-hmac} replaces
+these calls by $P_i=V(\Gamma(r))$ at the first cost in
+\eqref{eq:multiple-root-error}. The remaining root computation consists of
+HMAC rows under the independent private keys $P_i$.
+
+Replace these rows in first-class-allocation order. At step $i$, presample
+the hidden uniform row-challenge key and assign it to the $i$th new class
+when that class is first encountered. Before that event the key has no use.
+Classes already replaced use their private tables; later classes have locally
+sampled independent keys and are evaluated with the same $h$. The controller
+accesses the selected PRK through its row alone. Thus the real row branch
+matches the preceding hybrid and the ideal row branch matches the next one.
+Lemma~\ref{main-lem:appendix-hmac-instances} bounds this step by
+$\varepsilon_{\rm Hrow}(N_i,q_i,98)$. If the class is never allocated, the
+hybrids agree. Summing over the fixed class budget establishes the bound.
+
+Note that distinct classes remain distinct reduction slots even when their sampled
+PRK bytes coincide. In a real row branch, local evaluation under another
+class's key uses the same $h$ and automatically preserves any resulting
+coincidence; these ordinary queries are included in $q_i$. Thus the argument
+uses the full independent-key distribution.
+
+For each ideal row, $I\mapsto I\Vert\mathtt{01}$ is injective. Its root
+interface is therefore exactly the table $\mathcal W(\Gamma(r),I)$.
+At a fresh descriptor, its value is independent of all previously used table
+entries and the oracle. Presample the designated uniform root, withhold it
+during the executed prefix, and assign it when the controller marks that
+fresh descriptor. All other entries are sampled independently, and
+all aliases retrieve the same handle. The selection uses the available
+prefix, so this deferred assignment has exactly the table distribution.
+It embeds the whole controller in the existing root experiment. The row
+hybrids already covered every class, so target selection adds no class guess.
+\end{proof}
+
+\paragraph{Explicit query accounting.}
+Let $B$ bound all ordinary compression work outside this entry service,
+including its entire downstream schedule and test. Cache the two public
+$\Gamma$ computations per distinct salt. With
+$N=\sum_{k=1}^{C}N_k$, valid conservative choices are
+\begin{equation}
+ q_S=B+2D+5N,\qquad
+ q_i=B+2D+5\sum_{k=i+1}^{C}N_k.
+ \label{eq:multiple-root-budgets}
+\end{equation}
+A 98-byte HMAC evaluation uses five compression calls, including its two key
+pads. In the column comparison every root row is real; at row step $i$, the
+later rows are real and the earlier rows are tables. External class scheduling
+accounts for $2D$, including new salts that share an existing class. The
+column primitive's own public pad work remains included in its established
+bound. $B$ is a uniform bound over these complete derived experiments.
+
+\begin{corollary}[First message after a marked root entry]
+\label{cor:multiple-root-message}
+For the available controller above and its marked schedule, use the
+first-message interface and available qualification predicate of Corollary~\ref{main-cor:joint-first-message}. If $Z$
+is its qualified signed message score, with zero on runs having no marked
+challenge, then
+\begin{equation}
+ |\mathbb E Z|\le
+ \min\{1,\,2\Delta_{\rm mr}+2\Delta_{\rm sched}
+                      +2\varepsilon_{\rm AEAD}\}.
+ \label{eq:multiple-root-message}
+\end{equation}
+The schedule and AEAD reductions include the complete entry controller and
+its shared-oracle work. If the contribution itself comes from the protected
+ContextBound table of Lemma~\ref{main-lem:cb-hidden-component}, its additional
+signed-score cost is $2\Phi_{256}(d,Q_H)$. For a candidate whose stopped execution realizes this entry controller,
+it replaces the single-entry $2\Delta_{\rm init}$ term by
+$2\Delta_{\rm mr}$ in the corresponding continuation bound; the original accounting terms keep their
+established definitions.
+\end{corollary}
+\begin{proof}
+Fix each application challenge bit for the entry comparison and average
+afterwards, as in the existing continuation. The randomized output test
+with success probability $(Z+1)/2$ converts
+Theorem~\ref{thm:multiple-root-entry}'s bit gap into a score gap of at most
+$2\Delta_{\rm mr}$. Its ideal marked root initializes the entire controller
+of Corollary~\ref{main-cor:joint-first-message}, which supplies the remaining two
+terms. Apply the same conversion to the ContextBound comparison when present.
+\end{proof}
+% END SECTION SOURCE: multiple-root-entry.tex
+% BEGIN SECTION SOURCE: sdk-purpose-connection.tex
+% Source-backed owned SDK purpose-key table; prior root modules are retained.
+\subsection{An owned SDK purpose-key table}
+\label{sec:sdk-purpose-connection}
+
+Repeated SDK derivation raises two questions: which calls share key
+bytes, and how each owner's lifetime is managed. Calls with the
+same source and complete derivation inputs share the key bytes. Each
+successful call creates its own \texttt{DerivedKey} owner, which can be
+closed separately. The native
+\texttt{SharedSecret::derive\_key} operation takes a purpose, protocol
+label and context and allows repeated calls on the source owner. The
+source checks cover all five purposes at both peers, including output
+agreement and owner lifetimes. We apply the finite entry-table
+argument to the SDK's actual information encoding.
+
+\begin{lemma}[Information-length form of the entry comparison]
+\label{lem:entry-information-length}
+For the finite service $R_{r,I}=F(F(r,S),I\Vert\mathtt{01})$, let the
+complete available information strings in class $i$ have length at most
+$A_i$ bytes. Put $L_i=A_i+1$ and $\lambda_i=\ell(L_i)$, within the stated
+SHA-256 padding domain. Use the descriptor classes and finite budgets of
+Theorem~\ref{thm:multiple-root-entry}. With the parent contribution used
+through the Extract interface and each PRK through its Expand row, the
+whole interactive service is within output-bit gap
+\begin{equation}
+ \Delta_{\rm ent}=\min\!\left\{1,
+ \varepsilon_{\rm Hjoint}(C,0,q_S,32)
+ +\sum_{i=1}^{C}\varepsilon_{\rm Hrow}(N_i,q_i,L_i)\right\}
+ \label{eq:entry-information-length}
+\end{equation}
+of the consistent independent table indexed by $(\Gamma(r),I)$.
+The continuation may process each returned value through its declared
+interface. Conservative complete ordinary-query budgets are
+\[
+ q_S=B+2D+\sum_i(2+\lambda_i)N_i,\qquad
+ q_i=B+2D+\sum_{k>i}(2+\lambda_k)N_k.
+\]
+\end{lemma}
+\begin{proof}
+Use the column replacement and first-class-allocation row hybrids of
+Theorem~\ref{thm:multiple-root-entry}. At row $i$, every queried message
+has length at most $L_i$. The map $I\mapsto I\Vert\mathtt{01}$ is injective
+also for variable-length strings. Hence the final private row gives exactly
+the full-information table. Each actual Expand costs at most
+$2+\ell(L_i)$ compression calls, yielding the displayed budgets.
+The reductions receive the root-row replies and run the entire declared
+continuation from them. This proves the table comparison for that
+continuation. The native 97-byte case has $L_i=98$ and $\lambda_i=3$.
+\end{proof}
+
+\paragraph{The actual SDK descriptor.}
+Let $\sigma=\texttt{QPeriapt-SDK-HKDF-SHA256-v1}$, a 27-byte string, and
+$r_0=\sigma\Vert\mathtt{00}^5$, its 32-byte zero extension. HMAC pads both $\sigma$ and $r_0$ to the same
+64-byte key block~\cite{rfc2104}, so $F(\sigma,S)=F(r_0,S)$ for every $S$ and every $h$.
+The complete SDK information string is
+\begin{equation}
+\begin{split}
+ I={}&D_{\rm sdk}\Vert\operatorname{BE32}(1)
+ \Vert\operatorname{BE32}(2)\Vert\mathit{policyState}_{36}
+ \Vert\mathit{rootDigest}_{32}\\
+ &\Vert\operatorname{BE32}(p)
+ \Vert\operatorname{BE16}(|a|)\Vert a
+ \Vert\operatorname{BE32}(|c|)\Vert c
+ \Vert\operatorname{BE16}(32),
+\end{split}
+ \label{eq:sdk-purpose-info}
+\end{equation}
+where $D_{\rm sdk}=\texttt{QPeriapt-SDK-Key-v1}$ has 19 bytes. The fixed
+suite code $1$ denotes ML-KEM-768+X25519 and profile code $2$ denotes
+ContextBound. Here $p$ is one
+of the five purpose codes, $a$ is the protocol label, and $c$ is the context.
+The policy state is its 4-byte version followed by its exact-document
+32-byte digest; the root digest is SHA-256 of the runtime's pinned trust
+root. Labels contain $1$--$255$ printable non-space ASCII bytes and contexts
+have at most $65536$ bytes. Thus
+\[
+ |I|=107+|a|+|c|\in[108,65898],\qquad |I\Vert\mathtt{01}|\le65899.
+\]
+Length parsing recovers every effective field. The descriptor is
+$(\Gamma(r_0),I)$ across all owners of the same protected contribution.
+Runtime identities and owner identifiers serve their separate lifecycle
+roles. The effective digest bytes determine their respective info fields.
+
+\paragraph{Owner correspondence.}
+Fix a protected contribution family with common value $S$ and preserve the
+actual metadata of each source and derived owner. Represent a derived owner
+by $(\mathit{runtime},\mathit{live},I)$ and a reference to the common key
+entry $K_I$. Every accepted derivation creates an owner, and equal $I$ values refer
+to the same key entry. Closing a derived owner changes its own live
+flag. Closing a source owner prevents subsequent derivation through
+that owner; however, previously returned owners keep their keys. Once a
+runtime closes, later open checks fail. A derivation or export that
+already passed admission follows its actual completion path. Recipients
+keep any copies they have exported.
+
+These transitions follow directly from the source's separate
+\texttt{Option} fields, shared runtime state and admission checks. The inspected
+FFI derivation path also records reservation, publication and parent-revocation
+metadata. A first private KDF computation allocates the descriptor
+entry even if its later handle publication fails; a retry reuses that key
+entry while obtaining its new owner. The Rust in-flight bound and the
+FFI live-handle bound are preserved as metadata. The proof's lifetime bound
+$N$ counts distinct complete infos.
+
+\begin{proposition}[Native SDK key-table correspondence]
+\label{prop:sdk-purpose-table}
+For one initially independent uniform protected contribution, let the
+family's source owners use the Rust derivation interface above, together with
+derived-owner export, close and runtime lifecycle operations. The parent
+contribution and internal Extract value remain within their stated KDF
+interfaces. Let $N$ bound distinct infos before execution and $L$ bound their
+Expand-message length. Then the entire owned-API experiment differs from
+one using independent uniform keys $K_I$, with all aliases and owner states
+preserved, by output-bit gap at most
+\begin{equation}
+\begin{split}
+ \Delta_{\rm sdk}=\min\{1,\;&
+ \varepsilon_{\rm Hjoint}(1,0,B+2+(2+\ell(L))N,32)\\
+ &+\varepsilon_{\rm Hrow}(N,B+2,L)\}.
+\end{split}
+ \label{eq:sdk-purpose-error}
+\end{equation}
+The budgets cover complete preparation, other real computations and the
+terminal test. At full SDK input limits, $L=65899$ and $\ell(L)=1031$.
+\end{proposition}
+\begin{proof}
+Normalize the fixed salt as above. The first-block HKDF definition~\cite{rfc5869}
+gives $P=F(r_0,S)$ followed by $F(P,I\Vert\mathtt{01})$; the source keeps
+its PRK internal.
+An induction over admitted calls preserves each owner state and every
+public status: validation and admission use available metadata; derivation
+creates a fresh owner referring to its descriptor's deterministic value;
+exports apply that owner's current guards; close and publication operate
+on their existing owner identities. Repeated key values can therefore be
+memoized while all native owner transitions continue to execute.
+Apply Lemma~\ref{lem:entry-information-length} with $D=C=1$.
+The class/row comparison changes only these internal key values. All
+field-dependent choices, exports and lifecycle responses are recomputed
+in their own experiment by the same controller.
+\end{proof}
+
+For the existing five-purpose source workload, the label has 13 bytes and
+its context 24, giving $|I|=144$, $L=145$ and $\ell(L)=4$. Its two peer
+owners use five complete descriptors when their effective policy bindings
+agree. Thus $N=5$ gives column ordinary budget $B+32$ and row budget $B+2$.
+The table comparison permits disclosure of all derived entries and
+establishes their joint pseudorandom separation. In particular, the
+probability of a key collision among exports from distinct allocated infos,
+with at most $N$ total infos, is at most $\min\{1,\binom N2 2^{-256}+\Delta_{\rm sdk}\}$.
+
+\paragraph{A selected key for one application encryption.}
+An application may mark a new complete descriptor before its first private
+KDF evaluation, keep its key private, and use it in the one-key,
+one-encryption AEAD experiment defined in
+Section~\ref{main-sec:joint-continuation}, with that experiment's nonce,
+equal-length messages, associated data and decryption restriction. Every source owner and derived alias of that descriptor routes
+to the same key-use interface, with its own native liveness checks. Other
+derived entries may be exported. Let $Z$ be the qualified signed score,
+with qualification computed from the available classical view and ledger
+and value zero when the marked challenge is absent. Fresh table allocation
+then supplies the uniform AEAD key, giving
+\[
+ |\mathbb E Z|\le\min\{1,\,2\Delta_{\rm sdk}
+                                  +2\varepsilon_{\rm AEAD}\}.
+\]
+Fix each application challenge bit for the KDF comparison and average the
+two score bounds. In the final AEAD game, use the adversary's guess on
+qualified runs and an independent fair guess otherwise. A preceding
+complete-tuple ContextBound comparison contributes its established
+$2\Phi_{256}(d,Q_H)$ term when the stopped execution realizes that source
+family and available controller.
+
+The SDK table thus instantiates the finite entry proof for owned purpose
+keys and their declared application use. The durable rekey driver is the
+corresponding instance with its own 97-byte pending-root information and
+established source invariant.
+% END SECTION SOURCE: sdk-purpose-connection.tex
+
+% BEGIN SECTION SOURCE: bootstrap-authentication.tex
+\subsection{Bootstrap authentication from an original surviving source}
+\label{sec:bootstrap-authentication}
+
+When the initiator accepts a bootstrap connection, what can it infer
+about the responder? The order in which the peers use the two secrets
+matters. The initiator first encapsulates to the responder's prekeys
+and uses the resulting $S_0$ for Initial confirmation. Only then does
+the responder encapsulate to the initiator's newly reserved reply key
+to obtain $S_1$. The joint schedule holds a pending root and activates
+message state after Final. We follow that order back from connection
+acceptance to the expected responder's earlier activation of the same
+signed transcript.
+
+\paragraph{Transcript and schedule.}
+Let $c=(\mathit{ctx},x,y)$ contain the admitted context and the complete
+canonical signed Initial and Reply wires, including their signature
+bytes. With the source's framed SHA3 oracle $H$, define
+\[
+ \begin{split}
+ f_c&=\mathtt{QPBSF001}\Vert\mathit{ctx}
+       \Vert H_{\rm initial}(x)\Vert H_{\rm reply}(y),\\
+ s_c&=H_{\rm session}(f_c).
+ \end{split}
+\]
+The two complete-wire hashes include their distinct source domains.
+Write $F$ for HMAC under the shared SHA-256 compression oracle $h$.
+The bootstrap KDF and message domains $D_B,D_M$ have 48 and 43 bytes.
+Let $y_{\rm core}$ contain the Reply prefix and ciphertext, ending before
+its confirmation tag and outer signature, and put
+$t_1=H_{\rm reply\text{-}core}(y_{\rm core})\in\{0,1\}^{256}$ using the
+source's distinct framed SHA3 domain. Set
+$I_s=D_B\Vert\texttt{handshake-seed}$,
+$I_R=D_B\Vert\texttt{confirmation-responder}$ and
+$I_I=D_B\Vert\texttt{confirmation-initiator}$.
+The schedule is
+\begin{equation}
+ \begin{aligned}
+ P_B&=F(t_1,S_0\Vert S_1),\\
+ (\mathit{seed},K_R,K_I)&=
+    (F(P_B,I_s\Vert\mathtt{01}),F(P_B,I_R\Vert\mathtt{01}),
+       F(P_B,I_I\Vert\mathtt{01})),\\
+ I_B&=D_B\Vert\texttt{session-root/}\Vert\mathit{ctx},\\
+ K_B&=F(F(s_c,\mathit{seed}),I_B\Vert\mathtt{01}),\\
+ I_A&=D_M\Vert\texttt{initial/HKDF-SHA256/ChaCha20Poly1305}
+       \Vert\mathit{ctx},\\
+ (R_0,C_I,C_R,A_I,A_R)&=
+       \operatorname{Expand}(F(s_c,K_B),I_A,160).
+ \end{aligned}
+ \label{eq:bootstrap-schedule}
+\end{equation}
+The three bootstrap row inputs have lengths 63, 71 and 71 bytes.
+Here $|I_B|=93$, $|I_A|=111$, and the activation row inputs have
+lengths $112,144,144,144,144$. The responder confirms its activation
+with the direction-1 epoch-zero ACK under $A_I$; the initiator's ordinary
+ACK uses $A_R$ and direction 2. The authenticated epoch-zero string is
+\[
+ D_M\Vert\texttt{acknowledgement}\Vert\mathtt{QPCMACK1}
+       \Vert s_c\Vert\mathtt{01}\Vert\operatorname{BE64}(f),
+\]
+where $f$ is the admitted consumption floor. This string has 107 bytes;
+the transmitted prefix and 32-byte tag have 81 bytes in total.
+
+The responder compares the complete 104-byte Final prefix to its own
+$f_c$ before MAC verification and durable completion. Hence an accepted
+honest Final equates $\mathit{ctx},x,y$ in the absence of collisions
+on these framed hash inputs. A valid alternative signature on an issued
+Reply body preserves its upstream $t_1,P_B$, while its actual complete
+wire remains part of $s_c$ and the root descriptor.
+
+\begin{definition}[Online bootstrap experiment]
+\label{def:bootstrap-online}
+The admitted operations are context admission, original bootstrap
+reservation and resumption, Final, both message activations, epoch-zero
+ACK generation and verification, checkpoint restoration, and the
+specified source/key and record disclosures. The subsequent application
+interface consists of these ACK operations and the specified observations
+of the four sibling values. The controller admits concurrency, active
+delivery, exact retries and passive copies along one authoritative
+durable history for each original operation. Immediately before a class's
+first private ACK computation or use at either endpoint, a fixed online rule
+may register that complete class, provided its Reply has passed the
+initiator's signature, context and confirmation checks or has been formed
+by the authoritative responder. It rejects registration when the
+cumulative source/guard closure already reconstructs $A_I$. Repeated
+classes retain their rank; an unprotected used class stays unprotected.
+A later request that would return an ACK recipe for any registered class,
+or replace its trusted private state, stops before that return. An already
+observed terminal event remains latched. Other observations and classes
+follow their actual algorithms.
+\end{definition}
+
+The closure includes direct ACK material, $K_B$, the seed, both
+contributions, and records and wrapping keys that together recover them.
+Acquired versions survive local deletion in this history. Define
+$\mathsf{Coll}$ on the relevant context, signed-wire and session-ID
+hash inputs. The schedule comparison stops at this event and replaces
+only the exported $A_I$ of each registered class by an independent cached
+32-byte key. Both endpoints and exact retries retrieve that key.
+The actual internal block 4 still feeds Expand's block 5 before this
+export replacement; all sibling outputs, confirmations and subsequent
+verification remain those of the current experiment.
+
+\paragraph{A concrete surviving-source profile.}
+We trace the ACK key back to the original KEM pair that supplies the
+surviving entropy. In this profile, every protected class has an
+honest authoritative Initial. The first contribution $S_0$ is publicly available
+at creation, and the traditional KEM scalars are available at their
+original sampling events. The initiator's signing identity may also be
+disclosed. The expected responder's signing owner is protected, with its
+BootstrapResponder purpose used through the authoritative response
+history. The surviving source is the reply PQ generation and response
+encapsulation pair. Its private owner provides the actual bootstrap and
+checkpoint-restoration interfaces. Fix lifetime bounds $G,A,R$ for
+reply-key reservations, response-encapsulation reservations and protected
+registrations, counting draws whose subsequent save fails.
+
+\begin{lemma}[Original reply pair and effective family]
+\label{lem:bootstrap-reply-origin}
+On the source-correctness event and before a fresh-body responder-signature
+event, a relevant framed-hash collision, an honest Initial-nonce collision
+or the encapsulation event
+of Lemma~\ref{lem:bootstrap-validation}, a protected class identifies a
+fixed original pair $j=(g,a)\in[G]\times[A]$. At $a$'s first actual
+computation that pair fixes its complete ContextBound tuple, $S_1$,
+Reply core and bootstrap PRK family. Same-body signature aliases retain
+that family and their actual downstream full-wire descriptors.
+\end{lemma}
+\begin{proof}
+The initiator persists its reply-key reservation before its first
+generation call. Its 96-byte entropy consists of the 64-byte ML-KEM
+$d\Vert z$ and a 32-byte traditional scalar. The responder persists
+its response-encapsulation reservation before the first encapsulation;
+its 64-byte entropy contains the 32-byte ML-KEM input $m$ and its
+traditional scalar. The authenticated token binds the kind, policy,
+operation and, for encapsulation, complete peer/context input.
+Restoration consumes that same tape. Failed later writes, pending-target
+reconciliation and exact retries reuse the original executed slot.
+
+Monitor a fresh accepted purpose-6 body immediately after its signature
+verification and before private decapsulation. Otherwise its honest
+signing ledger and checked complete-Initial digest identify the response
+history. Distinct honest owners publishing an equal complete Initial
+require equal independently sampled 32-byte Initial nonces. Charging
+that event identifies $g$, and the authoritative saved response
+identifies $a$. Its fixed tape, peer key, context and complete Initial
+determine both ciphertexts and component results and all ten fields of
+the ContextBound tuple. Source correctness supplies the same $S_0$ at
+the two endpoints. Thus $P_B=F(t_1,S_0\Vert S_1)$ is fixed before
+response signing. The framed initial/reply context separation and
+Lemma~\ref{lem:bootstrap-validation}'s monitor preserve that selected
+challenge association at every admitted alias.
+\end{proof}
+
+For each of the adjacent hybrids below, write $\alpha_{r,b}$ for this
+association cost. A valid choice is the sum, clipped at one, of the
+protected responder's purpose/body signature bound, one complete-query
+framed-hash collision bound, and $\binom G2 2^{-256}$. The ordinary
+signing-reservation bridge of
+Theorem~\ref{main-thm:native-mldsa-reservation-bridge} instantiates the
+appropriate surviving signer. Its budget includes the complete
+verification and continuation. The source pair requires $GA$ slots;
+the original response already identifies the relevant PRK request.
+
+\paragraph{Opening and original component embedding.}
+Let $H_k$ replace the first $k$ registered ACKs and set
+$H_{r,0}=H_{r-1}$, $H_{r,1}=H_r$. In either hybrid let $J_r$ be
+the pair of the $r$th registration, or $\bot$ if it is absent. For
+an available terminal bit $D$, the $\bot$ terms cancel: the adjacent
+machines are identical until that registration. After the association
+stop, their remaining difference is the sum of the expectations of
+$D\mathbf1[J_r=j]$ over fixed pairs $j$.
+
+Opening the selected source, $S_1$, PRK or seed before registration
+permanently excludes every future protected class of that family: the
+known $S_0$ and traditional material complete its eventual ACK recipe.
+The fixed-candidate reduction can stop with zero on this branch.
+After $J_r=j$, the global pre-return stop preserves the available prefix
+and latched bit. These certificates use public bindings and immutable
+provenance, so they are executable before any unknown bytes are needed.
+
+For fixed $(r,j,b)$, use the two-stage operational ML-KEM game of
+Section~\ref{main-sec:contextbound-connection}. Associate its public key with
+the original generation slot $g$; represent its PQ tape by an opaque handle
+and generate the traditional leg locally. At $a$'s first private
+encapsulation, check its fixed peer binding, request the challenge once,
+and cache the ciphertext and challenge key before later persistence.
+Selected-owner decapsulations use the prechallenge oracle before that
+call. Afterwards its exact challenge ciphertext uses the cached key,
+and other ciphertexts use the permitted decapsulation oracle. Other
+owners keep their local keys. Native policy, token, body and traditional
+rejection checks remain in their actual order.
+
+\begin{lemma}[Fresh encapsulation and restored-owner validation]
+\label{lem:bootstrap-validation}
+Let $v_j$ bound all other original fresh encapsulation-input slots under
+the selected PQ public-key bytes, including unused and failed-retention
+draws and restored-owner validation draws. Let
+$\delta_{{\rm PKE},j}(v_j+1)$ bound a K-PKE correctness failure among
+these encapsulations and the selected one. The probability that another
+honest fresh encapsulation has the selected challenge ciphertext is at most
+\begin{equation}
+ \nu_{{\rm enc},j}=\min\{1,v_j2^{-256}
+                   +\delta_{{\rm PKE},j}(v_j+1)\}.
+ \label{eq:bootstrap-validation}
+\end{equation}
+\end{lemma}
+\begin{proof}
+ML-KEM encrypts the original 32-byte input $m$ using its specified
+K-PKE coins~\cite[Algorithms~14, 15, 17 and 18]{fips203}. Before a
+correctness failure, equal ciphertexts decrypt to equal values of $m$.
+For each other fixed sampling slot, the later of its draw and the
+selected draw is independent uniform, giving equality probability
+$2^{-256}$. A union bound over the fixed lifetime slots proves the
+claim. A sampled but selectively unexecuted reservation remains counted.
+\end{proof}
+
+The adapter caches earlier honest fresh ciphertexts and checks them at
+challenge creation; it checks later ones before their results are used.
+This covers other response contexts and expanded-owner restoration.
+The latter performs fresh encapsulation and an expected/recovered-secret
+comparison. On a nonmatching ciphertext the ordinary decapsulation oracle
+therefore preserves the actual validation; a matching ciphertext incurs
+\eqref{eq:bootstrap-validation}. Exact replay of $a$ reuses its cached
+challenge. Write $a_{rj,b}$ for this complete component bit-comparison
+advantage, and $\delta_j$ for the source correctness cost, including the
+original Initial contribution, selected reply pair and imported/generated
+owner checks. The random component enters the complete ContextBound
+comparison, costing $\Phi_{256}(d_j,Q_{{\rm CB},rj,b})$ with $d_j=1$
+for this source-consistent interface. Its distinguished table output
+then realizes the hidden-second service of
+Theorem~\ref{thm:bootstrap-joint-entry}.
+
+\paragraph{Immutable records in the comparison.}
+Mark the conservative union of private record versions containing a
+value represented by an opaque handle at any stage of this reduction:
+the original tapes, expanded owner, component/contribution, PRK, seed,
+and stored root or activation values. Containing images, pending
+intents and later source-preserving copies inherit the mark. Public
+confirmation tags and fingerprints remain ordinary available outputs.
+A marked version stays marked after deletion or later opening.
+Let $C_j$ be successful raw-byte acquisition of any such object and put
+\begin{equation}
+ \eta_{{\rm cap},r}=\sum_{b=0}^{1}
+      \Pr_{H_{r,b}}[J_r\ne\bot\ \land\ C_{J_r}].
+ \label{eq:bootstrap-capture}
+\end{equation}
+Each hybrid uses its own history. Zeroing the candidate bit before a
+marked return changes its expectation by at most
+$\Pr_{H_{r,b}}[J_r=j\land C_j]$; summing pairs gives
+\eqref{eq:bootstrap-capture}.
+
+On the remaining branch, apply Corollary~\ref{main-cor:real-to-opaque}
+while real tapes are still known: first structural private-wire equality,
+then image/intent commitment replacement, and then the opaque renderer.
+Only afterwards embed the unknown component tape. A valid record cost is
+\[
+ \rho_{rj,b}=\min\left\{1,
+   \sum_{i=1}^{M_j}\Phi_{192}(d_i,Q_{i,rj,b})
+                  +\binom{M_j}{2}2^{-192}\right\},
+ \qquad d_i\le1+5K_i^{\rm hdr}.
+\]
+All fresh seals, including failed writes, enter $M_j$; exact retries
+reuse their original invocation. The nonce term is omitted when the
+interface has no private-wire equality query. The per-seal nonce remains
+private before the declared raw acquisition stop. This is the actual
+acquisition interface of the constructive record theorem.
+
+Thus the branch with no marked raw acquisition has
+$\eta_{{\rm cap},r}=0$. The general acquisition interface includes the
+explicit residual~\eqref{eq:bootstrap-capture}. Replacing it by a
+cryptographic record cost requires a joint comparison for the native
+journal key, its directly encrypted images and its derived operation
+and signer wrapping keys, preserving ciphertext-dependent commitments,
+exact copies and later openings. Guarded readability determines which
+observations reconstruct a source; the record comparison supplies the
+corresponding hidden-byte simulation.
+
+\paragraph{From effective descriptors to protected classes.}
+For an incoming independent opaque PRK family $p$, the root descriptor
+is $e=(p,\Gamma(s_c),I_B)$. Its seed's only raw uses are the root-entry
+Extracts; each PRK's raw uses are its
+three labelled Expand calls. We therefore replace the parent row
+interfaces by private tables before embedding their child keys. The
+source stores $K_B$ in its pending state before activation, leaving
+the interval in which online registration can take place.
+
+\begin{lemma}[Deferred roots and full-wire classes]
+\label{lem:bootstrap-deferred}
+An independent private root-table entry accessed only through its
+identity before first raw return or activation can be sampled at that
+first exposure. At a protected first activation it supplies a fresh
+hidden challenge root. Before $\mathsf{Coll}$, two distinct complete
+classes in one PRK family sharing a root descriptor give a collision
+in the public compression oracle. With a complete query bound $Q_h$,
+that event has probability at most
+$\chi_h(Q_h)=\min\{1,C_{\rm col}(Q_h+2)^3 2^{-256}\}$.
+\end{lemma}
+\begin{proof}
+Before exposure the entry is an unused independent random register;
+all available classical and quantum computation is independent of its
+value. Its sampling commutes with that prefix. At the first exposure,
+draw a local value for a raw return or unprotected activation, or assign
+the next hidden challenge for a protected activation. Exact descriptor
+aliases retrieve the same value; independent entries may coincide.
+This argument applies after the record and full-root-table comparisons,
+which supply the value-independent handle interface.
+
+Equal $I_B$ implies equal contexts. If the distinct classes also had
+equal $s_c$, the collision-free complete-wire hashing would equate
+$x,y$. Their salts therefore differ. The injective pad map $I$ gives
+two different inputs $(I(s_c),\mathrm{IV})$ with equal $\alpha$.
+The random-function collision bound~\cite[Theorem~7]{zhandryCollision2015}
+applies to this witness with all honest work, monitoring and extraction
+in $Q_h$. One global finder suffices, without a pairwise transcript factor.
+\end{proof}
+
+Use $\Delta_{{\rm ent},p,b}$ from
+Lemma~\ref{lem:entry-information-length} with information length 93.
+For a bound $N_p$ on family $p$'s distinct root descriptors, define
+\begin{equation}
+ \begin{split}
+ D_b=\min\left\{1,\sum_p\left[
+   \varepsilon_{\rm Hrow}(3,q_{B,p,b},71)
+     +\Delta_{{\rm ent},p,b}\right.\right.\\
+ \left.\left.\hspace{12mm}
+  +\sum_{i=1}^{N_p}\bigl(
+      \varepsilon_{\rm Hjoint}(1,0,q_{A,pi,b},32)
+      +\varepsilon_{\rm Hrow}(5,q_{T,pi,b},144)\bigr)
+       \right]\right\}.
+ \end{split}
+ \label{eq:bootstrap-tail}
+\end{equation}
+Every query budget covers the complete derived experiment, including
+unprotected activations, other families, confirmations, allowed sibling
+observations and final testing, uniformly across its hybrids.
+
+\begin{proposition}[ACK-only comparison from opaque PRKs]
+\label{prop:bootstrap-ack-table}
+For the incoming opaque services and online experiment above, the
+ACK-only output-bit gap is at most
+$\min\{1,D_0+D_1+\chi_h(Q_{h,0})+\chi_h(Q_{h,1})\}$.
+\end{proposition}
+\begin{proof}
+In each hybrid, stop at the descriptor-collision monitor. Replace its
+three bootstrap outputs by a private row and its root entries by their
+complete-descriptor table. By Lemma~\ref{lem:bootstrap-deferred}, a
+protected first activation now receives the next independent hidden
+root. Apply one Extract-column and one five-message-row comparison,
+then the exact prefix-consistent Expand-table identity. This yields
+five independent cached blocks per protected class at cost $D_b$;
+unprotected activations still use real computation under their current roots.
+
+After both hybrids have been converted to full tables, couple the fourth
+block to the independent replacement ACK. The other four blocks have the
+same joint distribution.
+The overwritten table value has no remaining internal use, because the
+Expand-table identity already removed the raw block-5 row input.
+Class aliases, registration, stops and continuation agree. The triangle
+inequality through these common-table experiments gives the stated bound.
+\end{proof}
+
+\begin{theorem}[Original reply-source schedule connection]
+\label{thm:bootstrap-source-schedule}
+For the surviving-source profile above, set
+\[
+ \begin{split}
+ L_{rj,b}={}&\rho_{rj,b}+a_{rj,b}+\delta_j
+       +\Phi_{256}(d_j,Q_{{\rm CB},rj,b})\\
+       &+\Delta_{{\rm bs\text{-}entry},rj,b}
+        +D_{{\rm tail},rj,b}+\chi_h(Q_{h,rj,b}).
+ \end{split}
+\]
+Here $D_{{\rm tail},rj,b}$ is the appropriate cost for one hybrid
+of~\eqref{eq:bootstrap-tail}. The complete online ACK schedule satisfies
+\begin{equation}
+ \begin{split}
+ \varepsilon_{\rm bs\text{-}schedule}\le\min\left\{1,
+ \sum_{r=1}^{R}\left[
+       \alpha_{r,0}+\alpha_{r,1}+\eta_{{\rm cap},r}\right.\right.\\
+ \left.\left.\hspace{16mm}
+       +\sum_{j\in[G]\times[A]}\sum_{b=0}^{1}
+              (\nu_{{\rm enc},j}+L_{rj,b})\right]\right\}.
+ \end{split}
+ \label{eq:bootstrap-source-schedule}
+\end{equation}
+Uniform valid bounds give the resource factor $2RGA$ on
+$\nu_{\rm enc}+\rho+a+\delta+\Phi_{256}
+ +\Delta_{\rm bs\text{-}entry}+D_{\rm tail}+\chi_h$,
+plus $2R\alpha+\sum_r\eta_{{\rm cap},r}$, clipped at one.
+\end{theorem}
+\begin{proof}
+Telescope the adjacent ACK hybrids and charge their two association
+events. Cancel absent registrations and decompose each remaining
+terminal bit by its original pair. The pre-opening certificates add
+zero; marked acquisition contributes~\eqref{eq:bootstrap-capture},
+and fresh encapsulation collisions contribute
+\eqref{eq:bootstrap-validation}. In each fixed-candidate hybrid,
+replace constructible records, install the original component adapter,
+apply the complete-tuple comparison and the hidden-second entry, and
+then use the comparison for the corresponding hybrid in
+Proposition~\ref{prop:bootstrap-ack-table}.
+Both resulting full-table experiments couple with the same terminal
+code $D\mathbf1[J_r=j]$, their own source ledgers and registration
+history, and the same used ACK entry. Their candidate expectations
+are equal. Summing their two costs and then the fixed pairs and ranks
+proves~\eqref{eq:bootstrap-source-schedule}.
+\end{proof}
+
+\begin{theorem}[Historical responder activation]
+\label{thm:bootstrap-terminal}
+Let $\mathsf{Bad}$ be the latched event that a registered initiator
+connection succeeds without an earlier durable activation of the same
+$c$ under its expected responder identity. Let $q_v<2^{256}$ be a
+deterministic bound, valid in every comparison below, on the number of
+distinct triples $(c,m,t)$ whose verification reaches the keyed ACK
+comparison before the first matching responder activation of $c$.
+Here $c$ is the registered complete class, $m$ is the complete 107-byte
+authenticated ACK string, and $t$ is the proposed 256-bit tag. Exact
+class aliases share $c$, and a repeated identical triple is counted once.
+Using the same tag with a different class or authenticated string counts
+as a different triple. A keyed comparison followed by a floor rejection
+also enters this count. Then
+\begin{equation}
+ \Pr[\mathsf{Bad}]\le\min\left\{1,
+  \Pr[\mathsf{Coll}]+\varepsilon_{\rm bs\text{-}schedule}
+  +E_{\rm bs\text{-}mac}
+  +\frac{q_v}{2^{256}-q_v+1}\right\}.
+ \label{eq:bootstrap-terminal}
+\end{equation}
+In the ACK-only ideal experiment $H_R$, mark immutable versions containing
+any registered replacement ACK key, including containing images, pending
+intents and exact copies. Marks retain their original typed provenance
+through deletion; public ACK tags are ordinary row outputs. Let
+$C_{\rm ACK}$ be raw acquisition of any marked object and
+$\eta_{\rm mac}=\Pr_{H_R}[C_{\rm ACK}]$. If $\rho_{\rm mac}$ is the
+real-to-opaque image/intent cost for this union of marked versions, then
+an explicit one-sided terminal comparison cost is
+\begin{equation}
+ E_{\rm bs\text{-}mac}=\min\left\{1,
+   \eta_{\rm mac}+\rho_{\rm mac}
+   +\sum_{r=1}^{R}\varepsilon_{\rm Hrow}(T_r,q_r,107)\right\}.
+ \label{eq:bootstrap-mac-records}
+\end{equation}
+The record cost has the displayed $\Phi_{192}$ and nonce-collision
+form, with all fresh seals counted. Each $T_r$ counts honest keyed
+and verification evaluations, including a valid tag later rejected by
+the floor check; each $q_r$ covers its complete derived experiment.
+For an interface admitting no marked raw acquisition,
+$\eta_{\rm mac}=0$.
+\end{theorem}
+\begin{proof}
+Charge the framed-hash collision, then apply
+Theorem~\ref{thm:bootstrap-source-schedule}. In $H_R$, zero the local
+terminal bit before a marked raw return; its expectation changes by at
+most $\eta_{\rm mac}$. Start with known sampled replacement keys and
+construct real records. Corollary~\ref{main-cor:real-to-opaque} replaces
+private-wire equality and then commitments before installing its opaque
+renderer, at cost $\rho_{\rm mac}$. The experiment's global recipe
+stop continues to preserve the latched event; the local acquisition
+comparison is charged separately.
+
+In this opaque-record experiment, replace registered uniform-key MAC rows
+in registration order using Lemma~\ref{main-lem:appendix-hmac-instances}.
+Each selected key is unused until its registration, and its only raw
+computation in the defined operation surface is the 107-byte ACK row.
+Other keys and their real operations remain in the complete continuation.
+Exact retries cache the same message; numerical key coincidences are
+handled through the shared oracle as before. The last experiment has opaque
+records, independent functions on the authenticated strings and its local
+capture-zero rule. This establishes the one-sided cost in
+\eqref{eq:bootstrap-mac-records}.
+
+Before the first matching responder activation, that responder has no
+admitted role-2 message state that can release the direction-1 tag.
+The initiator's ordinary direction-2 ACK has a separately designated key and
+direction string. The client checks the exact session, direction, epoch-zero
+encoding and tag before connection success. Write $W_c$ for the independent
+MAC function of registered class $c$, and consider the first pre-activation
+keyed equality $t=W_c(m)$, including one followed by a floor rejection.
+Before this equality, an exact repeated triple has the same negative
+outcome. For each new triple, prior negative comparisons at $(c,m)$ exclude
+only the tags already proposed at that pair; other class/message pairs
+have independent table entries. The unreleased value $W_c(m)$ is therefore
+uniform among at least $2^{256}-q_v+1$ values conditional on those misses.
+Summing the conditional first-hit probabilities over at most $q_v$
+distinct triples gives the last term. Connection success before matching
+activation entails such a hit, and the local capture-zero rule only removes
+executions from this event. Replaying a previously authentic READY proof
+already supplies the matching historical activation. Later global recipe
+stops preserve the event observed on the earlier prefix.
+\end{proof}
+
+A READY proof remains evidence of the expected responder's earlier
+durable activation of the same signed transcript under the theorem's
+conditions. It may arrive after the initiator restarts; the initiator
+checks its current local authority when returning the connection.
+An exact replay of READY refers to the same activation event. The supplement
+records the schedule and durable-order pins, independent HMAC equations,
+short/long alias controls, late registration countermodels and
+acquisition accounting in both comparison hybrids.
+% END SECTION SOURCE: bootstrap-authentication.tex
+% BEGIN SECTION SOURCE: bootstrap-initial-source.tex
+\subsection{Initial-source authentication with adaptive reply families}
+\label{sec:bootstrap-initial-source}
+
+Now suppose the Initial supplies the surviving secret. Before a Reply
+arrives, the initiator has already used that contribution for
+confirmation. Different replies can supply different second
+contributions and thus different inputs to the long Extract. We first
+compare the original source's complete service, including both uses,
+and only then restrict the private table to the parent family of the
+selected registration. In this order the source and entry comparisons
+are charged once per original pair, however many reply families arise.
+
+\paragraph{Initial-surviving profile.}
+Use Definition~\ref{def:bootstrap-online}, adding the authoritative
+inventory's publication and recovery operations. Each protected class
+starts from an honest durable Initial whose admitted context selects a
+PQ leaf from the expected responder's authoritative inventory. Context
+admission and that selected leaf remain fixed under later signing-key
+disclosure. The initiator's BootstrapInitiator signing owner is protected
+and supplies purpose-5 signatures through this initiation history. The
+responder's signing owner, all traditional scalars, and the initiator's
+reply-private owners are available from their creation; each actual
+second contribution is available at its computation. Thus the comparison
+uses an adversarial Reply's actual signature and preserves its decoding,
+decapsulation, confirmation and rejection behavior.
+
+The selected PQ owner's private-use interface consists of inventory
+generation/restoration and Initial decapsulation. The observation surface
+comprises the bootstrap/ACK outputs, public image heads and the five
+pending-intent digest domains, specified source/key and raw-record
+disclosures, and the activation siblings $R_0,C_I,C_R,A_R$ with the uses
+of Section~\ref{sec:bootstrap-authentication}. Further authenticated
+reports over private state enter through
+Section~\ref{main-sec:report-composition}'s additional report interface.
+The original recipe rule governs the selected PQ generation and
+encapsulation sources, their component key and $S_0$. It records
+acquired versions and prior openings, and preserves an already latched
+event at a subsequent global recipe stop. Initial-confirmation material
+follows its actual joint-entry interface and may remain available while
+$S_0$ is protected.
+
+Fix complete-execution bounds $G,A,N,R$ on inventory PQ-generation
+reservations, Initial-encapsulation reservations, Initial-nonce sampling
+slots and protected registrations. Count failed-retention and unused
+draws. For each original pair $j=(g,a)\in[G]\times[A]$, fix a bound
+$L_j$ on its distinct long descriptors, including computations followed
+by failed verification or persistence. These bounds hold in every derived
+experiment. Exact retries reuse their original slots.
+
+\begin{lemma}[Inventory origin and the complete initial service]
+\label{lem:bootstrap-initial-origin}
+Before the initiator fresh-body signature, relevant framed-hash,
+Initial-nonce and fresh-encapsulation collision events, and on source
+correctness, a protected class identifies an original pair $j=(g,a)$.
+That pair fixes one complete ContextBound tuple and $S_{0,j}$. Its
+initial confirmation and all later bootstrap Extracts realize
+\begin{equation}
+ \begin{aligned}
+ P_{0,j}&=F(\sigma_{32},S_{0,j}),\\
+ P_{B,j}(t_1,v)&=F(t_1,S_{0,j}\Vert v),
+       \qquad v=\text{the actual available }S_1.
+ \end{aligned}
+ \label{eq:bootstrap-initial-service}
+\end{equation}
+The complete long descriptor is
+$e=(v,\alpha(t_1),\beta(t_1))$. Distinct descriptors are ranked at their
+first actual long request, with that rank retained across failed checks,
+disclosure, deletion and exact retry.
+\end{lemma}
+\begin{proof}
+Inventory generation commits the reservation before invoking the saved
+generation tape and commits the public leaf before publication. Restoration
+regenerates that owner from its original sealed seed, checking its embedded
+public key and its equality to the selected published component. The
+authoritative inventory rejects duplicate published component fingerprints.
+It stores the selected PQ and traditional references separately; they may
+belong to different hybrid owners. One-time consumption changes a later
+record to an operation tombstone and preserves the executed origin.
+
+Durable initiation commits its Initial-encapsulation reservation before
+private computation. Its saved nonce, reply key, peer, context and tape
+determine the ciphertext and all ten ContextBound fields. Restored
+completion requires equality with the saved signing body. The responder
+verifies purpose 5 before Initial decapsulation. Outside the stated
+association events, its issued-body ledger and checked bindings therefore
+identify the same original pair. Source correctness and the
+fresh-encapsulation monitor give the same complete tuple at admitted
+selected-challenge uses.
+
+The Initial computes its SDK short Extract, initial Expand and MAC before
+signing. The later schedule concatenates this same $S_{0,j}$ with the
+actual $S_1$ and uses the 32-byte Reply-core digest $t_1$ as its salt, giving
+\eqref{eq:bootstrap-initial-service}. A same-body Initial signature alias
+preserves the short service while its complete wire affects later Replies.
+A Reply signature alias keeps its long descriptor and its actual
+complete-wire root binding. The joint service therefore preserves both
+the first-confirmation history and all later adaptive requests.
+\end{proof}
+
+For hybrid $(r,b)$, a valid association cost is
+\[
+ \alpha^{I}_{r,b}=\min\left\{1,
+   \varepsilon_{{\rm sig}I,r,b}+\chi_H(Q_{H,r,b})
+       +\binom N2 2^{-256}\right\}.
+\]
+Here the purpose/body term uses
+Theorem~\ref{main-thm:native-mldsa-reservation-bridge} for the protected
+initiator. One complete framed-hash finder covers prekey fingerprints,
+contexts and the Initial/Reply domain bindings. The source-correctness
+and fresh-encapsulation terms are charged below, separately from this
+association cost.
+
+\paragraph{First comparison: the entire original-source service.}
+Use the adjacent ACK experiments $H_{r,0},H_{r,1}$ of
+Section~\ref{sec:bootstrap-authentication}. After the association stop,
+let $J_r$ be the Initial pair of the $r$th registration, or $\bot$.
+For an available terminal bit $D$, the absent-registration terms cancel,
+and the remaining difference partitions into
+$D\mathbf1[J_r=j]$. Opening the selected original source or $S_{0,j}$
+before registration excludes every descendant of that source: its
+already available traditional material and eventual known $S_1$ complete
+the ACK recipe. A fixed-pair reduction then returns zero before those
+bytes are needed. Opening one long parent excludes only that parent's
+descendants; other long families use their ordinary interfaces.
+After registration the global pre-return rule preserves the latched bit.
+
+Mark the immutable union of private versions containing the selected
+tapes and every value represented by an opaque handle during any later
+parent comparison, including inventory, plan, checkpoint, image, intent
+and containing copies. The marks of this fixed typed-dependency closure
+stay in place through every comparison. Let $C_j^I$ be raw acquisition of this union.
+The pair partition gives the exact acquisition term from the two hybrids
+\begin{equation}
+ \eta^I_{{\rm cap},r}
+   =\sum_{b=0}^{1}\Pr_{H_{r,b}}
+          [J_r\ne\bot\ \land\ C^I_{J_r}].
+ \label{eq:bootstrap-initial-capture}
+\end{equation}
+The union covers every later family, so this term is charged before
+partitioning long-table allocations. Each hybrid uses its own history.
+On the remaining branch, apply the real-to-opaque record comparison
+while tapes are known, at the cost $\rho^I_{rj,b}$ of
+Section~\ref{sec:bootstrap-authentication} for these marked versions.
+
+At reservation $g$, register an opaque 64-byte PQ generation tape; its
+first generation uses the operational ML-KEM game's public key. Install
+the challenge at $a$'s first encapsulation, using an opaque handle for
+its 32-byte PQ input. Their independent traditional scalars are sampled
+and available at the original reservations.
+Before first private use, an unopened opaque tape has no value-dependent
+observation, so its independent register may be supplied at that first use.
+This deferral preserves reservation times and failed-draw counts. Cache
+the challenge ciphertext/key before later persistence, and use the
+prechallenge and permitted postchallenge decapsulation interfaces. Other
+owners use their locally generated keys and actual algorithms.
+The purpose-5 origin check restricts selected-challenge returns to the
+one complete tuple and its retries.
+
+Inventory restoration uses seed regeneration with the checks in
+Lemma~\ref{lem:bootstrap-initial-origin}. The distinct reply owner is
+locally known and uses its actual expanded-import validation. Any
+admitted auxiliary expanded import of the selected owner uses the
+fresh encapsulation comparison of
+Lemma~\ref{lem:bootstrap-validation}. The same lemma supplies
+$\nu^I_{{\rm enc},j}$ for all other original fresh encapsulation-input
+slots under the selected public-key bytes. Count abandoned as well as
+executed slots. Let $a^I_{rj,b}$ be the complete operational component
+advantage and $\delta^I_j$ include Initial-pair correctness,
+generated/imported-owner consistency and correctness of honest Reply
+pairs needed for a shared endpoint class. Decapsulation of arbitrary
+submitted Reply ciphertexts still returns the actual result.
+
+The random component branch supplies the complete-tuple comparison at
+cost $\Phi_{256}(d_j,Q^I_{{\rm CB},rj,b})$, with $d_j=1$ for this
+source-consistent interface. Its distinguished output realizes
+$S_{0,j}$ in~\eqref{eq:bootstrap-initial-service}. Apply the entire
+hidden-first comparison of
+Theorem~\ref{thm:bootstrap-joint-entry}. This replaces the short PRK
+and every long PRK by an independent short entry $V_0$ and a private
+table $V_B(v,\alpha,\beta)$, at cost
+$\Delta^I_{{\rm bs\text{-}entry},rj,b}$. The comparison preserves the shared raw
+point of the short call and a long call with known half $P$, all actual
+initial confirmation operations, later family openings and the complete
+continuation. Denote this transformed experiment by $T_{rj,b}$ and put
+\begin{equation}
+ \begin{split}
+ E^I_{rj,b}={}&\nu^I_{{\rm enc},j}+\rho^I_{rj,b}+a^I_{rj,b}
+                     +\delta^I_j\\
+             &+\Phi_{256}(d_j,Q^I_{{\rm CB},rj,b})
+                     +\Delta^I_{{\rm bs\text{-}entry},rj,b}.
+ \end{split}
+ \label{eq:bootstrap-initial-upstream}
+\end{equation}
+Each query bound covers the entire experiment in its replacement,
+including all later long requests. The source comparison therefore pays
+for that complete continuation once, before allocation ranks separate
+the possible parent families.
+
+\begin{lemma}[Allocation-local parent comparison]
+\label{lem:bootstrap-initial-allocation}
+In $T_{rj,b}$, let $K_r$ be the first-allocation rank of the long
+descriptor used by registration $r$ when $J_r=j$. The candidate bit
+has the pointwise decomposition
+\[
+ D\mathbf1[J_r=j]=\sum_{\ell=1}^{L_j}
+       D\mathbf1[J_r=j\ \land\ K_r=\ell].
+\]
+For fixed $\ell$, its unused table cell can receive a presampled
+independent opaque parent at its first request. Its terminal-tail
+comparison costs
+$T^I_{rj\ell,b}=D^I_{{\rm tail},rj\ell,b}
+                    +\chi_h(Q^I_{h,rj\ell,b})$.
+Here $D^I_{{\rm tail},rj\ell,b}$ is the specialization of the cost for one
+hybrid in~\eqref{eq:bootstrap-tail} to one parent, including that parent's
+complete family of downstream root descriptors.
+\end{lemma}
+\begin{proof}
+The complete descriptors partition the long requests, and immutable
+first-allocation ranks partition their possible selected parent. The
+private table supplies an unused independent value at each first request,
+even when that request depends on all earlier confirmations, the short
+entry and other long entries. A fixed rank can therefore receive its
+presampled challenge then; a never-allocated rank contributes zero.
+The table allows numerical coincidences between independent values.
+
+Opening that parent, its seed or a complete descendant recipe before
+registration makes this fixed rank's candidate bit zero under cumulative
+eligibility. Another family from the same source may still register at
+its different rank. After registration, the global recipe stop preserves
+the available prefix and latched bit. These certificates allow the
+one-sided comparison in Proposition~\ref{prop:bootstrap-ack-table},
+restricted to this family, with every other family and the short entry in the auxiliary
+controller. It admits confirmations and storage of the pending root before
+registration, defers unopened root entries, and preserves all five
+activation blocks before the separate ACK export replacement. Its
+complete-descriptor collision monitor contributes the stated
+$\chi_h$ term.
+\end{proof}
+
+\begin{theorem}[Two-level initial-source schedule connection]
+\label{thm:bootstrap-initial-schedule}
+For the initial-surviving profile, the online ACK schedule satisfies
+\begin{equation}
+ \begin{split}
+ \varepsilon^I_{\rm bs\text{-}schedule}\le\min\Bigl\{1,
+  \sum_{r=1}^{R}\Bigl[\alpha^I_{r,0}+\alpha^I_{r,1}
+       +\eta^I_{{\rm cap},r}\\
+ \hspace{10mm}+\sum_{j\in[G]\times[A]}\sum_{b=0}^{1}
+        \Bigl(E^I_{rj,b}+\sum_{\ell=1}^{L_j}T^I_{rj\ell,b}\Bigr)
+       \Bigr]\Bigr\}.
+ \end{split}
+ \label{eq:bootstrap-initial-schedule}
+\end{equation}
+The budgets and $L_j$ may differ across original pairs. With common
+upper bounds and $L_j\le L$, the expression is at most
+\begin{equation}
+ \begin{split}
+ \min\Bigl\{1,\;2R\alpha^I+\sum_r\eta^I_{{\rm cap},r}
+   +2RGA\bigl[E^I+L T^I\bigr]\Bigr\}.
+ \end{split}
+ \label{eq:bootstrap-initial-uniform}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Telescope ACK registrations and charge the association events in both hybrids.
+Cancel absent registrations, then localize to each original pair.
+The immutable acquisition modification gives
+\eqref{eq:bootstrap-initial-capture}; the record, component,
+complete-tuple and whole-service entry comparisons cost
+\eqref{eq:bootstrap-initial-upstream} once for each hybrid and pair.
+
+Partition the resulting candidate bit in $T_{rj,b}$ by its online
+allocation rank. Lemma~\ref{lem:bootstrap-initial-allocation} applies
+the terminal-tail comparison at each fixed rank. The two full-table
+experiments now have the same law: the selected ACK is its independent
+class entry, other classes use their ordinary computations or earlier
+replacements, and the common terminal code recomputes source/rank flags,
+registration and stops from that experiment's history. Their candidate
+expectations agree. The triangle inequality and sums over $\ell,j,r$
+give~\eqref{eq:bootstrap-initial-schedule}. The second partition occurs
+after the entire source and joint-entry comparison, so only the subsequent
+tail costs carry the additional sum over $\ell$. Common upper bounds give
+\eqref{eq:bootstrap-initial-uniform}.
+\end{proof}
+
+\begin{corollary}[Historical activation from the initial source]
+\label{cor:bootstrap-initial-terminal}
+For the initial-surviving profile and the latched event of
+Theorem~\ref{thm:bootstrap-terminal}, let $q_v<2^{256}$ bound the distinct
+pre-activation verification attempts defined in that theorem, with their
+registered class, complete authenticated ACK string and proposed tag. Then
+\[
+ \Pr[\mathsf{Bad}]\le\min\left\{1,
+  \Pr[\mathsf{Coll}]+\varepsilon^I_{\rm bs\text{-}schedule}
+   +E^I_{\rm bs\text{-}mac}
+   +\frac{q_v}{2^{256}-q_v+1}\right\}.
+\]
+Here $E^I_{\rm bs\text{-}mac}$ is
+\eqref{eq:bootstrap-mac-records}, evaluated in this profile's ACK-only
+experiment with its own immutable marks, acquisition probability and
+whole-execution budgets.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:bootstrap-initial-schedule} to reach the same
+ACK-only interface. The opaque-record and 107-byte-row comparisons in
+Theorem~\ref{thm:bootstrap-terminal} then apply with the stated
+profile's observations. Before matching durable responder activation,
+no admitted responder ACK operation releases that registered direction-1
+tag. Its fresh-guess calculation and exact-replay history give the bound.
+\end{proof}
+
+The construction is pinned to the inventory, staged initiation and
+complete-tuple source at commit \texttt{471900bf}. Its complete source
+map, analytical reduction and finite controls appear in the
+\href{https://github.com/billlza/q-periapt/blob/81483b52a24a4cc81c2276c5a0d0b667c42761cd/docs/continuity/BOOTSTRAP_INITIAL_SOURCE_ADAPTER_V1.md}{initial-source supplement}.
+Both source profiles therefore authenticate historical responder
+activation under their respective original-operation eligibility
+conditions. For the initial source, comparing its complete service first
+also preserves adaptive reply families while charging the source and
+joint-entry costs once per original pair.
+% END SECTION SOURCE: bootstrap-initial-source.tex
+% END SECTION SOURCE: extended-interfaces.tex
+% BEGIN SECTION SOURCE: bootstrap-entry.tex
+\section{Joint entry from either bootstrap contribution}
+\label{app:bootstrap-entry}
+
+Bootstrap first uses $S_0$ to confirm the Initial. When $S_1$
+becomes available, the same $S_0$ enters the joint schedule alongside
+it. Both contributions have 32 bytes. A comparison based on surviving
+$S_0$ must therefore preserve its short Initial-confirmation use together
+with its later concatenated use. With surviving $S_1$, the earlier
+confirmation is computed from the available first contribution. We use the public
+compression oracle $h$, HMAC notation $F$ and pad maps $I,O,B,P,\Gamma$
+of Appendix~\ref{main-app:joint-primitives} for both cases. Put
+\[
+ Q=\mathtt{80}\Vert0^{55}\Vert\operatorname{BE64}(1024).
+\]
+The exact short and long compression equations are
+\begin{align}
+ F(a,S)&=h\bigl(B(h(S\Vert P,\alpha(a))),\beta(a)\bigr),\nonumber\\
+ F(a,S\Vert v)&=h\bigl(B(h(Q,h(S\Vert v,\alpha(a)))),\beta(a)\bigr),
+ \label{eq:bootstrap-compression}\\
+ F(a,u\Vert S)&=h\bigl(B(h(Q,h(u\Vert S,\alpha(a)))),\beta(a)\bigr).
+ \nonumber
+\end{align}
+The encoded lengths include HMAC's consumed 64-byte key pad. As in
+Section~\ref{sec:sdk-purpose-connection}, $\sigma_{32}$ is the 32-byte
+zero extension of the SDK salt and has the same key pads as $\sigma$.
+
+Sample $S$ uniformly and independently of $h$ and the initial auxiliary
+state. The controller chooses available salts and known halves adaptively,
+uses the hidden contribution through the following classical services,
+and runs the complete downstream computation. The hidden-first service
+provides $P_0=F(\sigma_{32},S)$ and $P_B(a,v)=F(a,S\Vert v)$.
+The hidden-second service provides $P_B(a,u)=F(a,u\Vert S)$;
+initial confirmation from its known first contribution is ordinary local
+computation. Stored secret values have the declared opaque interface.
+All oracle-dependent preparation and the final test are counted.
+
+For hidden first, a raw class is $(v,\alpha(a))$. The short call belongs
+to $(P,\alpha(\sigma_{32}))$, so a long call with $v=P$ can have the
+same first private compression input. For hidden second the raw class is
+$(u,\alpha(a))$. In either orientation the complete long descriptor is
+$(\textit{known half},\alpha(a),\beta(a))$.
+Number raw classes by first allocation. Fix a lifetime bound $C$ on
+their number and per-slot bounds $A_i,B_i$ on distinct short and long
+outer-state calls. For hidden first, $A_i\le1$ and at most one distinct
+short entry occurs in an execution; exact retries reuse that entry.
+For hidden second, $A_i=0$. The maxima
+hold uniformly in every derived experiment, even when a raw class
+occupies different slots in different executions.
+
+\begin{theorem}[Joint short and long bootstrap entry]
+\label{thm:bootstrap-joint-entry}
+The hidden-first service is within output-bit gap
+\begin{equation}
+ \begin{split}
+ \Delta_{\rm bs\text{-}entry}=\min\{1,\;&\Phi_{256}(C,q_{\rm raw})
+  +\sum_{i=1}^{C}\Phi_{256}(A_i+1,q_{{\rm mid},i})\\
+  &+\sum_{i=1}^{C}\Phi_{256}(B_i,q_{{\rm out},i})\}
+ \end{split}
+ \label{eq:bootstrap-joint-entry}
+\end{equation}
+of an independent uniform short PRK and a private random table of long
+PRKs indexed by the complete descriptors. The same bound applies to
+hidden second with its known-first continuation unchanged. Each $q$
+bounds the complete ordinary work in its reduction under the same $h$.
+The extra middle slot can be omitted for a class admitting no long call.
+\end{theorem}
+\begin{proof}
+For hidden first, the private encoding is
+$(v,s)\mapsto(S\Vert v,s)$, including the short class; for hidden
+second it is $(u,s)\mapsto(u\Vert S,s)$. Each fixed input has at most
+one preimage $S$, and distinct effective queries encode distinct points
+for every $S$. The hidden-input theorem of Don, Fehr and
+Huang~\cite[Theorem~2]{dfh2022} replaces these inputs by a private
+raw-class table at cost $\Phi_{256}(C,q_{\rm raw})$.
+
+At the $i$th allocated class, its table value $z_i$ is independent uniform.
+Its descendants are the tagged calls
+\[
+ (\mathrm{short},b)\longmapsto h(B(z_i),b),\qquad
+ \mathrm{pad}\longmapsto h(Q,z_i).
+\]
+Both encodings are injective in $z_i$. Distinct short calls preserve
+their chaining state. The short and padding ranges are disjoint: their
+message blocks end in $\operatorname{BE64}(768)$ and
+$\operatorname{BE64}(1024)$, respectively, for every $z_i$ and $b$.
+Replace classes in first-allocation order, assigning a presampled hidden
+challenge to the still unused parent-table value. The hidden-input
+bound with $A_i+1$ calls gives an independent short table and a fresh
+padding value $w_i$. A never-allocated slot changes no execution.
+
+After those comparisons, the only uses of $w_i$ are
+$b\mapsto h(B(w_i),b)$. Replace them in the same allocation order
+at cost $\Phi_{256}(B_i,q_{{\rm out},i})$. The resulting independent
+entry is indexed by the raw class and $b$, precisely the complete long
+descriptor. The sole short entry is independent of the long table.
+This proves~\eqref{eq:bootstrap-joint-entry} by the triangle inequality.
+
+All downstream confirmations and derivations are recomputed from the
+current replies. Locally known entries may numerically equal a hidden
+challenge; their real calls still use the common oracle and count toward
+the corresponding $q$. The proof therefore preserves such coincidences
+and the short/long raw-input alias without conditioning on their absence.
+\end{proof}
+
+An explicit conservative budget is available. Let $D$ bound distinct
+salt strings, including the SDK salt when present, and let $A,B$ bound
+the total distinct short and long outer calls in one execution. Here
+$A=1$ or $0$ according to the service. If $W$ bounds ordinary work
+outside the displayed entry equations, every $q$ can use
+\[
+ \bar q=W+2D+A+C+B.
+\]
+Cache classical subcalls by their available complete descriptors.
+The additional terms count salt-pad evaluations, short outer calls,
+one long padding call per raw class and long outer calls. This exact
+memoization preserves deterministic repeats; numerical coincidences
+between differently named inputs still use the shared oracle.
+
+Each fresh long-table entry can supply an opaque three-label bootstrap PRK
+before its first use. The resulting table is the interface needed by
+the downstream comparisons, applied in descriptor-allocation order in
+Sections~\ref{sec:bootstrap-authentication}
+and~\ref{sec:bootstrap-initial-source}. The reply-source adapter realizes
+the hidden-second service from its original KEM pair. The initial-source
+adapter realizes the complete hidden-first service before localizing its
+private long table to a later parent allocation.
+% END SECTION SOURCE: bootstrap-entry.tex
+% BEGIN SECTION SOURCE: common-virtual-accounting.tex
+\section{Accounting through one common virtual experiment}
+\label{app:common-virtual}
+
+Section~\ref{main-sec:candidate-local-accounting} compares each candidate
+under its own record and report rules. When a single real-component
+virtual experiment and a global comparison with the native game are
+available, we can charge their shared cost once. The accounting below
+shows how that common comparison combines with the costs of each
+candidate's component override.
+
+\subsection{A selected-target experiment}
+
+Let $V$ be the virtual original-record experiment with the real KEM component.
+The adversary chooses its target after observing the interaction.
+Eligibility $E$ requires both original reservations to follow the cut,
+the target signing keys and target-epoch entropy to remain undisclosed,
+and each acquired target-session version to have been first saved by
+the cut. The experiment admits asynchronous control and application
+transitions, including a send after local FinalReady.
+
+Let $\mathsf{Attr}$ mean that the selected target has a unique usable pair of
+original slots, and let $I\in J$ denote that pair. The mapping and every event
+used by the reduction must be computable from the adapter's known semantic
+state and observations. Let
+\[
+ \eta\ \geq\ \Pr_V[E\wedge\neg\mathsf{Attr}].
+\]
+For $j\in J$, define $V_j$ as the full experiment with the adapter's random
+component override at pair $j$. Its transcript, eligibility and target choice
+are recomputed in that world. The remaining protocol and oracle calls use
+the common interfaces.
+
+The application test bit is sampled by the surrounding simulator. Write
+$S=+1$ for a correct guess and $S=-1$ otherwise; invalid tests contribute zero
+through $E$. Every $E=0$ execution is completed by an independent fair guess.
+Thus the usual message-guessing advantage is
+$\tfrac12|\mathbb E[E S]|$.
+The simulator can evaluate this score without observing the hidden bit of its
+component KEM challenger.
+
+\subsection{Centered-score composition}
+
+For each $j$, put $E_j=E\wedge\mathsf{Attr}\wedge(I=j)$.
+Suppose the fixed-pair component adapter gives, for $\sigma\in\{+1,-1\}$,
+\begin{equation}
+\left|\Pr_V[E_j\wedge S=\sigma]
+      -\Pr_{V_j}[E_j\wedge S=\sigma]\right|
+ \leq a_j^\sigma+\delta_j,                         \label{eq:component-hop}
+\end{equation}
+where $a_j^\sigma$ is the advantage of the actual derived component
+distinguisher and $\delta_j$ is the corresponding correctness term.
+The distinguisher includes target selection and all relevant oracle queries.
+Define
+\[
+ b_j=\mathbb E_{V_j}[E_jS].
+\]
+Finally, let $\epsilon_{\rm rec}$ bound the binary distinguishing gap between
+the native and virtual experiments for their efficiently evaluable
+positive-score and negative-score events. This is the concrete record-interface
+connection, including public outputs and accepted operation histories.
+
+\begin{proposition}[Adaptive origin-pair accounting]
+\label{prop:adaptive-accounting}
+Under these stated interface and fixed-pair bounds, the native application's
+guessing advantage satisfies
+\begin{equation}
+\operatorname{Adv}_{\rm msg}
+ \leq \min\left\{\frac12,\
+ \epsilon_{\rm rec}+\frac12
+ \left(\eta+\sum_{j\in J}|b_j|
+       +\sum_{j\in J}(a_j^{+}+a_j^{-}+2\delta_j)\right)\right\}.
+\label{eq:accounting}
+\end{equation}
+\end{proposition}
+\begin{proof}
+In the single experiment $V$, the attributed events $E_j$ are disjoint.
+Decomposing its score yields
+\[
+ \mathbb E_V[ES]
+ =\mathbb E_V[ES\,\mathbf1_{\neg\mathsf{Attr}}]
+   +\sum_{j\in J}\mathbb E_V[E_jS].
+\]
+The first term has magnitude at most $\eta$. Each attributed expectation is the
+positive-event probability minus the negative-event probability. Applying
+\eqref{eq:component-hop} to those two events and then the triangle inequality
+bounds its distance from $b_j$ by
+$a_j^++a_j^-+2\delta_j$. Summing gives the virtual score bound.
+The two binary-event comparisons between the native and virtual games contribute at most
+$2\epsilon_{\rm rec}$ to the score difference. Dividing by two and using the
+maximum bit-guessing advantage proves \eqref{eq:accounting}.
+\end{proof}
+
+Adaptive selection is handled by evaluating the target on the transcript
+of each experiment. Each override world therefore contributes its own
+score to $\sum_j|b_j|$; the partition used in the proof belongs to the
+single real-component experiment. Failed and ineligible executions remain
+in these unconditional scores, so the bound requires no division by the
+probability of eligibility.
+% END SECTION SOURCE: common-virtual-accounting.tex
+
+\bibliography{references}
+\end{document}

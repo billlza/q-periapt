@@ -1,0 +1,575 @@
+\section{Native correspondence invariants}
+\label{app:native-correspondence}
+
+The native call surface in Appendix~\ref{app:native-experiment} can fail
+after a private computation but before its result becomes a dispatchable
+output. The correspondence must therefore follow computations as well as
+committed states. We give that induction here. It supplies the source
+claims used by Lemmas~\ref{lem:executed-slot-stability},
+\ref{lem:cb-native-root-use} and
+\ref{lem:native-online-chain-correspondence}, and the representation
+claim used by Corollary~\ref{cor:live-core-next-rekey}.
+The protocol fields and phase numbers are defined in
+Appendix~\ref{app:native-protocol}.
+
+The argument uses one authoritative history per endpoint, native-generated
+images and pending targets, exact reconciliation, and passive captured
+copies. Its initial state is the established session of
+Section~\ref{sec:contextbound-connection}. The two endpoints have the same
+root $r$, confirmed epoch and control parent before the selected next
+rekey. The admitted application is private. This is a hand correspondence
+argument for that interface. The source maps at the end of this appendix
+identify the Rust constructors and branches. The symbolic specification
+in \emph{Supporting evidence} states the theorem proved by the Tamarin
+certificate.
+
+\subsection{The induction relation}
+\label{app:native-induction-relation}
+
+At each private-computation, persistence or public-call boundary, relate
+the authoritative native state, any transaction-private candidate, and
+the materialized record machine by the following data. Ghost entries
+record causal identities; they are not additional Rust fields.
+
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Each actual randomness reservation has its original slot, sampling
+time and complete admitted binding. A new draw creates a new slot,
+including a draw whose subsequent write fails. Reopening a token,
+copying it or executing it again preserves its slot. For each local
+history, session and target epoch, the registers $\mathsf{ExecG}$ and
+$\mathsf{ExecA}$ are filled immediately before the first private generation
+or encapsulation computation. A guard that returns before the primitive
+is reached creates no executed entry. The registers store the
+reservation slot, not a new index.
+
+\item Each immutable session version has its semantic payload and first-save
+time. Each fresh outer sealing invocation has its own handle and nonce.
+An unchanged session version inside a new aggregate keeps its first-save
+time and source handles. A pending intent identifies its complete original
+target image; applying it uses that image, rather than sealing a
+replacement. A transaction-private candidate does not become the active
+state merely because its cryptography has run.
+
+\item In the selected component comparison, the original pair $j=(g,a)$
+and the effective ContextBound cache have separate identities.
+The cache key contains all effective fields other than the fixed hidden
+component $U$, including the traditional shared secret. Let $m^*$ denote
+the tuple determined by $a$ on the complete offer from $g$.
+Every use of this protected tuple has the same old-root/information
+pair $(r,I_R)$. Other complete tuples have their own entries, even when
+they use the same selected PQ ciphertext.
+
+\item A traffic material handle $\mathcal M$ identifies one root schedule
+and complete traffic information string. Equal-input aliases of that
+schedule share the handle. Its two global directions are assigned to
+matching send and receive owners. The computation ledger
+$\mathsf{Chain}[\mathcal M,d,i]$ records the first actual private call at
+index $i$, including calls in a receive candidate that is later discarded.
+It records the mark decision before that call and its resulting successor
+seed and message key. Neither process loss nor transaction rollback erases
+this ledger.
+
+\item The original encryption ledger records the send handle, complete
+message identifier, private input handle, associated data, header, nonce
+and returned ciphertext at the first encryption computation. A durable
+pending send and its outbox retain this identity. The record machine
+stores unavailable values as typed private handles; its protocol
+interface $F$ performs the concrete operations listed below. Public
+outputs and private application deliveries have their declared recipients.
+\end{enumerate}
+
+Here the materialized record machine means the machine before the
+cryptographic record replacements: assigning each private handle its real
+native value gives the native payload and wire bytes. Thus the induction
+does not assume that actual ciphertexts or hashes are ideal.
+The later record, KEM, ContextBound, root and chain comparisons replace
+their own interfaces and pay their already stated costs.
+
+\subsection{Reservations, control phases and root use}
+\label{app:native-control-induction}
+
+\begin{proposition}[Control and source preservation]
+\label{prop:native-control-preservation}
+For every admitted finite prefix, each executed-source register contains at
+most one reservation slot for its local history, session and target epoch.
+Fix a pair $j=(g,a)$ whose immutable binding makes $a$ use the complete
+offer produced from $g$. If its protected original tuple is computed, all
+of its protected uses supply the same $(r,I_R)$, including computations
+followed by failed confirmation, failed persistence or process loss.
+The claim does not require a later accepted send or an eligible terminal
+selection.
+\end{proposition}
+
+\begin{proof}
+Initially no selected plan or register exists and the old roots and
+control parents agree. The following cases cover the admitted control
+calls and their internal phase transitions. Every persistence mentioned
+in a case has the separate outcomes analysed in
+Appendix~\ref{app:native-storage-induction}.
+
+\paragraph{Offer preparation: phases 0, 1, 2 and 3.}
+Before a fresh reservation, the call checks the local role, admitted
+context, signer and capacity. A failed check returns its actual error and
+has created no KEM slot. At phase 0, \texttt{prepare\_rekey\_offer} draws
+the generation token, places it in \texttt{Plan::Key}, and persists phase 1
+before calling \texttt{generate\_key}. If this first persistence fails,
+the call exits before generation. Recovery either finds the same pending
+target/token or finds that no such target became authoritative.
+Only the latter case permits a new draw, and the abandoned draw has not
+filled $\mathsf{ExecG}$.
+
+The replay adapter authenticates the token's complete binding, opens its
+fixed tape and retains the runtime's admission checks.
+When the private generation computation is reached, register $g$
+immediately before the primitive. It consumes that fixed tape without
+replacement randomness.
+The phase-2 signing plan retains the same key token and the generated
+offer body. A retry regenerates the body and compares it byte for byte
+with the saved body before signing. Phase 3 retains the same token and
+the complete signed offer $O$. Its cached-return branch verifies the
+saved wire and returns it only after the normal release checks.
+Generation, signing or release errors leave either this same token's
+phase or a persisted successor of it; none installs a second generation
+source. The \texttt{Completing} branch suspends offer preparation.
+
+\paragraph{Response preparation: phases 0, 4, 5 and 6.}
+\texttt{respond\_rekey\_offer} verifies the offered wire and its complete
+scope before reserving entropy. If a response plan exists, it compares
+the supplied offer with the saved raw offer; unequal bytes return
+\texttt{Conflict}. A completing plan returns its saved response after
+the same offer comparison, and the ready or completed paths return
+their saved flights.
+
+At phase 0 the call reserves encapsulation for the public key in $O$
+and $\mathsf{kem\_context}(O)$, saves $O$ with the token in phase 4,
+and persists before encapsulating. The first private encapsulation
+computation registers $a$ immediately before the primitive; repeated
+phase-4 calls use that token and its original binding.
+The runtime, lease and token-authentication checks retain their actual
+outcomes. The resulting ciphertext is inserted into the response core,
+and the combined contribution is used to derive the pending root.
+Before signing or releasing the response, phase 5 replaces the active
+encapsulation token by that root, the response body and a signing
+reservation. Phase 6 retains the root and signed response.
+The storage outcomes below recover either the same phase-4 token or
+its phase-5 successor, whose pending target may have become durable
+before installation. The successor retries signing or returns its
+later saved result.
+There is no path from phases 5 or 6 to a fresh phase-4 reservation in
+this local epoch.
+
+\paragraph{Response acceptance: phase 3 to phase 7.}
+The proposer verifies its saved offer, the received response signature,
+and the full response prefix before reconstructing its key owner.
+Reconstruction uses the same $g$ token and checks that the complete
+regenerated public key equals the public key in $O$.
+Decapsulation uses the received full hybrid ciphertext and
+$\mathsf{kem\_context}(O)$.
+The component adapter routes an occurrence of the challenge PQ
+ciphertext to its cached component answer, irrespective of the other
+hybrid fields. All other PQ ciphertexts use the declared decapsulation
+interface. The actual traditional leg is still evaluated; if it fails,
+there is no ContextBound call, although preceding primitive work remains
+counted. If it succeeds, the complete effective tuple determines the
+ContextBound entry.
+
+The native code derives a root before checking the response
+confirmation. A failing confirmation therefore can have computed the
+selected tuple and its root. Record those computations at their actual
+sites; failure does not turn them into unexecuted work.
+On success, the proposer creates \texttt{FinalSigning}, phase 7,
+holding $O$, the exact presented response, the root, final body and
+signing reservation. It no longer holds the generation token.
+Once this plan is saved, a different response conflicts before the
+completion path can be resumed. A failure before it is saved can repeat
+phase 3, with the same generation owner and old root.
+
+\paragraph{Final commit: phase 7 to phase 8.}
+The call signs the saved final body, derives traffic from its saved
+offer and complete response, closes the old sending direction, and
+sets \texttt{state.rekey} to the saved root. These changes and
+\texttt{FinalReady} are persisted together. Phase 7 fences a new send;
+phase 8 permits the new sending epoch while its receiving and confirmed
+epochs remain old. The generation token is absent on both sides of
+this root-installation boundary. Repeating a phase-7 computation after
+a failed write uses the saved root and transcript; recovering phase 8
+returns the final outbox. Neither case recomputes $g$ under the newly
+installed root.
+
+\paragraph{Final processing: phase 6 to phase 9 and then phase 0.}
+\texttt{finish\_rekey} requires the saved ready response and pending
+root. It verifies the final signature and all bindings to its saved
+offer and response, then reserves the receipt signature in phase 9.
+That phase stores the final wire and root, and fences new sends.
+A repeated final must equal the saved final. Receipt computation uses
+the saved root, derives traffic from the saved pair of wires, closes
+the old send and receive directions, installs the root, and completes
+the control history in one persisted target. The new parent is the
+completed transcript digest. A failed phase-9 commit resumes its
+saved receipt computation; a committed result resumes the completed
+receipt. The encapsulation token was already removed at phase 5,
+so neither branch can use it with the installed root.
+
+\paragraph{Receipt acceptance and control retransmission.}
+At phase 8, \texttt{accept\_rekey\_receipt} verifies the signature,
+confirmation and complete transcript against the saved final.
+It closes the old receiving direction and completes the history.
+It makes no new root or traffic allocation.
+An exact completed response, final or receipt is handled by its
+completed-wire branch; a different wire undergoes the current epoch
+and phase guards. \texttt{rekey\_outbox} selects only an actually saved
+flight for the requested current or pending epoch, checks its public
+authentication and release authority, and returns that flight.
+Unsigned phases suspend. These cases preserve source and derivation
+identities while retaining real verification errors.
+
+\paragraph{Why the root inputs agree.}
+While either selected token can still execute, the preceding cases
+leave its endpoint's old root and control prefix unchanged.
+Message sends, receives, consumption and ACKs change traffic state;
+their cases below do not assign \texttt{state.rekey} or advance the
+control parent. Hence the old root is still the initial $r$ at both
+selected computation sites.
+The response prefix fixes the profile, context, session, current and
+target epochs, responder role, parent and digest of the exact $O$.
+Equality to $m^*$ fixes both ciphertext fields. These facts fix the
+complete response core $C^*$ and therefore
+\[
+ I_R=D_R\mathbin\Vert\texttt{pending-root/HKDF-SHA256/}
+       \mathbin\Vert
+ H\bigl(\mathsf{LP}(D_R\mathbin\Vert\texttt{response-core})
+          \mathbin\Vert\mathsf{LP}(C^*)\bigr).
+\]
+Here $\mathsf{LP}$ is the eight-byte length framing used in
+Section~\ref{sec:contextbound-connection}; $I_R$ has 97 bytes.
+Using the HMAC notation of the root-entry comparison, the root program
+is thus the one
+$P=F(r,S^*)$, $R=F(P,I_R\Vert\texttt{01})$ and its exact repetitions.
+The response signature and confirmation bytes lie outside $C^*$.
+They can affect acceptance and the later traffic information, but
+cannot change $I_R$ for this tuple.
+
+\paragraph{Later epochs and remaining control observations.}
+The two live assignments to \texttt{state.rekey} are the final and
+receipt commits just analysed. Each has already removed the selected
+token; completing the epoch empties its plan. A subsequent rekey
+therefore allocates new slots in a new epoch, using the current root
+as its predecessor. Saved old flights remain public replay objects,
+not executable KEM owners. Status and progress calls decode and check
+the same phase and epoch metadata and return that metadata; they
+create no reservation or root use. Driver calls admitted only as
+expansions of these operations inherit their cases.
+
+These cases establish register uniqueness and preserve the one-root
+property at every selected protected computation. They do not identify
+independently generated owners merely because their key bytes match.
+Nor do they infer a raw-offer identity from equality of a ContextBound
+hash: the original owner and saved-offer binding supply that identity.
+An immutable nonmatching binding can use only the separately proved
+permanent-zero attribution stop. A future failure to accept supplies
+no additional early stopping rule.
+\end{proof}
+
+The complete signed-body argument of
+Proposition~\ref{prop:executed-source-attribution} now applies to the
+registers just constructed. In its absence-of-bad-events argument,
+an accepted response body comes from the unique responder computation,
+and the checked complete-offer digest binds it to the proposer's $O$.
+The responder's final check binds both saved wires. A valid alternative
+signature on an already issued response body preserves the pair $(g,a)$;
+its actual full response still supplies the traffic information.
+The signature and framed-collision terms remain those of that proposition,
+and KEM output disagreement remains in the component-correctness term.
+
+\subsection{Every durable outcome and passive copy}
+\label{app:native-storage-induction}
+
+The storage cases apply to each phase write above and to each application
+write below. A fresh seal registers its invocation even if its later write
+fails. The native constructor puts the nonce at its fixed position, and
+the ordinary message intent contains its complete sealed target.
+Its clear prefix contains journal/owner, revisions, image commitments and
+length; it contains no clear plaintext send-intent digest.
+
+\begin{longtable}{@{}L{0.23\linewidth}L{0.71\linewidth}@{}}
+\caption{Preservation at the actual persistence boundary.}
+\label{tab:native-correspondence-storage}\\
+\toprule
+Outcome & State and ledger consequence\\
+\midrule
+\endfirsthead
+\toprule Outcome & State and ledger consequence\\ \midrule
+\endhead
+Failure before authoritative retention &
+The active authoritative version is unchanged. Any fresh reservation
+and seal still have their actual invocation entries. If this was the
+first reservation write, the subsequent primitive was not reached.
+If computation preceded this particular write, its private result stays
+in the computation ledger; the recovered preceding plan fixes its
+retry inputs.\\[4pt]
+Pending target retained; old image still installed &
+Recovery reads the authenticated original intent and target.
+Reconciliation checks the expected head and the exact retained wire,
+then installs those target bytes. It creates neither another token nor
+another seal, and gives the session version its original save identity.\\[4pt]
+Target installed; caller receives an error or loses the process &
+The caller's error does not undo the installed image.
+Reopen recovers its successor phase or outbox. An already installed exact
+target is recognized as the same operation. The simulator's cached
+cryptographic result alone never authorizes a dispatch.\\[4pt]
+Successful apply and release &
+The target image is installed and its pending entry removed.
+The active phase, counters and private handles are those of the target.
+The normal postcommit authority and release checks still run; a failed
+release preserves the durable result for later exact resumption.\\[4pt]
+Crash, explicit close or reopen &
+Closing drops the active owner, not the original reservation or
+authoritative disk outcome. Reopening validates the registered image and
+any exact pending target and resumes the phase found there.
+The source, chain and encryption ledgers keep already executed calls.
+No passive historical copy becomes a second live owner.\\[4pt]
+Copy or aggregate reseal &
+An exact physical copy keeps its sealing handle.
+A fresh aggregate seal has a new sealing handle, while each unchanged
+session projection keeps its semantic version, first save and source
+handles. A changed sibling is not a new target-session reservation.
+Read-only capture itself executes no protocol transition.\\
+\bottomrule
+\end{longtable}
+
+The native materialized bytes, equality tests, pending-target choices and
+errors agree in each row. Registered-image decoding checks lengths,
+phases, counters, context bindings, saved signatures and the specified
+confirmation computations. A live root or active seed is not rejected
+for being zero; zero checks on closed or exhausted fields check values
+that the corresponding erasure transition has explicitly zeroed.
+Consequently this decoding does not introduce an additional test of
+an otherwise unavailable live secret. Authentication involving that
+secret is supplied by the same declared $F$ operation. These facts close
+the storage part of the relation before applying the record-rendering
+comparison.
+
+\subsection{First private chain calls and one original encryption}
+\label{app:native-message-induction}
+
+\begin{proposition}[Message computation preservation]
+\label{prop:native-message-preservation}
+For the online controller of Section~\ref{sec:native-online-chain},
+the computation ledger records one deterministic step result per
+$(\mathcal M,d,i)$ across both endpoints. Its mark is chosen before
+that tuple's first private computation. The marked step has at most
+one original encryption tuple; repeated native executions of that tuple
+can use one cached encryption answer.
+\end{proposition}
+
+\begin{proof}
+At a traffic allocation, the complete information string is registered
+before generating its blocks. The native role assignment swaps the
+local send/receive ownership of the two global directions.
+Thus matching endpoints use the same seed handle for a given
+$(\mathcal M,d)$; a different original material is not merged on
+epoch or index equality. At index zero that seed is the appropriate
+traffic block. At index $i+1$ it is the successor from index $i$.
+The native domain, full big-endian index and deterministic
+Extract/Expand computation then fix the step's result.
+
+\paragraph{Identifier allocation and a fresh send.}
+\texttt{next\_message\_id} checks the active sending epoch, fence,
+budget and current counter and returns the corresponding identifier.
+It performs no chain computation. A fresh \texttt{send\_message}
+checks identifier scope, floors, capacity and the active epoch.
+If a pending plan exists, it requires exact equality of identifier,
+plaintext and associated data. Otherwise it persists those values
+as the pending plan before calling the traffic sender.
+Failure at this first persistence has no encryption computation.
+Once the sender is reached, the authoritative plan fixes the input.
+Immediately before \texttt{step}, the controller consults
+$\mathsf{Chain}[\mathcal M,d,i]$: a missing entry receives its
+Continue/Mark decision now, and an existing entry is reused.
+
+The sender checks the same pending input before deriving the key.
+It forms the exact native header and AAD, encrypts with the fixed
+zero nonce, clears the pending plan in its candidate, advances the
+seed and index, and inserts the ciphertext outbox.
+Register this original encryption tuple and answer at that computation,
+before its final persistence or release.
+
+\paragraph{Send retries and plaintext-free Resume.}
+A failed final write recovers either the pending plan or its committed
+outbox according to Table~\ref{tab:native-correspondence-storage}.
+In the former case the same plan, key, header, nonce, plaintext and AAD
+are recomputed; in the latter case the saved wire is returned.
+An occupied outbox in \texttt{send\_input} compares the supplied
+send-intent digest and either returns the existing wire or reports
+\texttt{Conflict}; neither branch performs a new encryption.
+This remains true even for equal digest bytes from different inputs.
+\texttt{resume\_message} accepts only an identifier: it retrieves the
+outbox or resubmits its own saved private input. It does not expose
+the challenge input or a public plaintext-guessing test.
+Successful advancement prevents a different fresh send from using the
+old index, and retirement never resets that counter.
+
+\paragraph{Receive before or after send.}
+An invalid header, wrong session/direction/epoch, unavailable receive
+epoch, exhausted floor or capacity violation returns before a chain
+step. An existing inbox entry checks its receive-intent digest and
+returns its original private delivery, \texttt{Retired}, or the
+authentication error; it does not step again.
+For an older unreceived index, a retained skipped key is reused without
+another step. For an index at or ahead of the receive counter, the
+candidate computes every intervening step and then the requested one.
+Each missing ledger entry is registered immediately before that private
+call, in order, including any mark decision.
+
+Authentication occurs after these computations. On failure, the native
+candidate, advanced counter and removed skipped key are discarded;
+the proof ledger still records that the computations happened.
+On successful authentication, inbox installation and skipped-key changes
+are persisted before delivery to the private application.
+A later failed write has the storage outcomes in
+Table~\ref{tab:native-correspondence-storage}. Retrying a discarded
+candidate repeats its previous inputs and retrieves those ledger
+entries. In particular, a failed receive cannot make an already
+computed index eligible for a later first-use mark.
+
+The same argument permits a selected-key decryption before its one
+encryption. The operational AEAD interface retains its actual
+pre-encryption replies. After challenge encryption, exact challenge
+delivery uses the authenticated marker and original private input
+handle. A fresh accepted inbox event is recorded against the
+encryption ledger as it existed at that event; a later send cannot
+erase a previously recorded integrity event.
+
+\paragraph{Consumption, ACKs and old epochs.}
+\texttt{consume\_message} erases the specified retained plaintext and
+advances only the contiguous consumed receive floor.
+It performs no chain derivation and does not change a sending index.
+ACK generation authenticates the actual epoch and committed floor
+using that direction's ACK key; it uses no message key.
+ACK acceptance checks the wire scope, MAC and bound
+$\mathsf{floor}\le\mathsf{sent}$ before retiring outboxes.
+An old or duplicate floor leaves the counter unchanged; a higher
+accepted floor advances only the retirement floor. A failed
+authentication changes no durable state.
+Each mutation has the storage outcomes already listed.
+
+The same cases apply to admitted old-epoch or later-epoch traffic with
+their own material handles. Rekey send fencing, receive cutoffs and
+history-capacity checks retain their real outcomes; they cannot restore
+a consumed index or replace the selected source plan.
+Public message status and progress inspect those counters and phase
+enums, not the selected plaintext or its private send-intent digest.
+These cases cover each admitted message operation and complete the
+induction.
+\end{proof}
+
+\subsection{Coverage of observations and stopped captures}
+\label{app:native-output-coverage}
+
+To finish the correspondence, every admitted return must have an
+implementation in the related machine. Here $F$ is the specified
+operation list: bound token replay and public-key extraction;
+encapsulation and decapsulation; root, confirmation and traffic
+derivation; chain derivation; application AEAD; and ACK authentication.
+Public transcript hashing, signature construction on the actual returned
+bodies, admission checks and nonprivate state computations use their
+available inputs. This names the work performed by $F$ rather than
+granting an unspecified protocol oracle.
+
+\begin{longtable}{@{}L{0.27\linewidth}L{0.67\linewidth}@{}}
+\caption{Complete return classes of the admitted live core.}
+\label{tab:native-correspondence-outputs}\\
+\toprule
+Return class & Corresponding operation and reason\\
+\midrule
+\endfirsthead
+\toprule Return class & Corresponding operation and reason\\ \midrule
+\endhead
+Offer, response, final and receipt wires &
+The source cases use $F$'s actual public KEM and confirmation results,
+then sign the resulting body in that comparison world.
+Public hashes use those actual wires. Replay returns the saved wire;
+it creates no new KEM, root or signing origin.\\[4pt]
+Message ciphertexts and ACKs &
+The message cases use $F$'s encryption or ACK result. Resume returns
+the original outbox; ACK validation returns the actual success/error
+and resulting public floor. The challenge has one private application
+input and one original encryption tuple.\\[4pt]
+Application input and received payload &
+Send obtains its opaque input handle from the private application.
+Receive and consumption retain private delivery ownership.
+For an exact challenge delivery the handle denotes the original
+selected payload. Public status exposes the specified enum, identifier,
+length or progress, rather than that payload or its send-intent digest.\\[4pt]
+Image heads, intent digests and storage metadata &
+Designated private image/intent inputs use the commitment table and
+renderer of Section~\ref{sec:opaque-rendering}.
+Atom-free inputs use their real computation. Revisions, lengths,
+statuses, equality results on registered handles and native storage
+errors follow the actual constructors and persistence cases.\\[4pt]
+Complete record captures &
+Old or unrelated materialized objects return their declared contents.
+For candidate $j$, a full acquired version of its session with
+$\mathsf{res}(g)\le\mathsf{save}(v)$ or
+$\mathsf{res}(a)\le\mathsf{save}(v)$ supplies the existing free-stop
+certificate, before unavailable bytes are returned.
+An exact copy keeps $\mathsf{save}(v)$.\\[4pt]
+Key and entropy disclosures &
+Old-root and wrapping-key disclosures return their actual values.
+A disclosure of a target signing owner/file or designated reservation
+uses the original predicate's identity-specific stop.
+Disclosures for other owners or slots keep their real results.
+No public-key equality test changes which original owner was disclosed.\\[4pt]
+Named partial projections &
+A successor-root projection checks the actual root field's phase and
+epoch owner. The first-message next-seed projection uses the committed
+post-send owner. In the online-chain extension, earlier message keys
+and the marked pair's successor are returned by their original
+$(\mathcal M,d,i)$ handles at the times specified there.
+The corresponding joint/prefix interface supplies each value, together
+with its declared opposite-direction and other-entry material.
+Any confirmation/ACK-key disclosure granted by the confidentiality
+interface is supplied by that same schedule.\\
+\bottomrule
+\end{longtable}
+
+For the complete-capture row, any eventually eligible candidate cut
+satisfies $c<\mathsf{res}(g),\mathsf{res}(a)$. The displayed save condition
+therefore implies $c<\mathsf{save}(v)$ in every such continuation.
+An acquired post-cut version makes that candidate's original eligibility
+false regardless of later marking, acceptance or physical resealing.
+This is the online certificate of Lemma~\ref{lem:adaptive-origin-stop},
+not a condition imposed on the final selector after seeing its answer.
+If no certificate applies, the declared old/other capture is simulated
+with its actual contents. A named field projection keeps its own
+interface; it is not relabelled a whole-version acquisition.
+
+The table exhausts the admitted observation surface. In particular,
+public plaintext-bearing Send retries, arbitrary private wire slices,
+and cleanup-report key fragments are not additional live-core returns.
+Their separately stated extensions retain their original charged
+events. On the present surface every remaining reply is available
+through the renderer, $F$, an ordinary known-input computation or the
+private application. Thus $B_j=\varnothing$, and the stopped
+materialized record machine has the native outputs and durable
+outcomes. Applying Corollary~\ref{cor:real-to-opaque} gives the record
+cost in~\eqref{eq:live-core-record-cost}; it does not replace any later
+cryptographic comparison.
+
+\paragraph{Audit path.}
+The phase and root cases correspond to entries C03 and C09--C11 of
+\path{artifacts/contextbound-connection/source_map.json} and Section 6 of
+its \path{source_audit.md}. The private-field representation, output
+classification, actual KDF inputs and phase ownership appear in
+\path{artifacts/live-profile/source_profile.md}, Sections 2--6, with the
+associated \path{source_map.json}. The executed-source and signed-body
+cases are also recorded in
+\path{artifacts/source-attribution/source_attribution_proof.md},
+Sections 1--2. The message cases map to the six source snapshots and
+\path{source-map.md} in \path{artifacts/native-online-chain/}.
+The native-record, component, source-attribution and online-chain maps in
+\emph{Supporting evidence} give their revision and hash identities.
+Those identities make the source assertions
+auditable. The finite checks exercise named cases; the case induction
+above, together with the stated cryptographic reductions, supplies the
+correspondence argument.

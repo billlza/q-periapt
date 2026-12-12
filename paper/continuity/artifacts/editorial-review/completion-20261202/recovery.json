@@ -1,0 +1,16 @@
+{
+  "source_branch": "paper/joc-persistent-recovery",
+  "recovered_commit": "47d74f7f557d3302bc24eea75d3cd50d1624dc9a",
+  "prior_workspace_available": false,
+  "preserved_material": [
+    "full protocol/experiment/correspondence revision",
+    "finite concrete bounds",
+    "symbolic query completion"
+  ],
+  "unrecovered_prior_material": [
+    "360-run supplementary experiment raw data",
+    "4096 latency samples",
+    "two prepared historical preprint packages"
+  ],
+  "action": "recompute and rebuild missing packages from pinned original sources; retain new execution identities"
+}

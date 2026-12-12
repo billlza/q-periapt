@@ -1,266 +1,223 @@
-\section{Exposure, communication and admitted service}
+\section{Exposure, communication and message delivery}
 \label{sec:evaluation}
 
-The preceding results identify recovery through original reservation events
-and the acquisition history of saved versions. The experiments follow those
-objects into executable state: the separating runs in
-Section~\ref{sec:established} reconstruct traffic from the captured original
-inputs, and finite-record checks test the closure of acquired objects and
-disclosed keys. Reference snapshots measure reconstructed component keys;
-the common-opportunity executions then measure admitted applications and
-completed service under the same offered workload.
-
-We report reconstructed sets together with first commitments, logical
-deliveries, emitted bytes and persistence work. This joint accounting exposes
-the effect of the native send budget on current-epoch capacity and the effect
-of retry readiness on the use of transmission opportunities. Pinned reference
-snapshots supply the complete seven-schedule component comparison; the common
-opportunity experiment and its paired retry ablation retain the actual
-protocol services and their admission boundaries. Table~\ref{tab:validation-questions}
-locates the corresponding validation objects and interventions.
-
-\begin{table}[t]
-\centering
-\caption{Research questions and their validation objects. Native plaintext
-recovery, finite-model equality and component key derivation are recorded as
-separate outcomes.}
-\label{tab:validation-questions}
-\small
-\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.30\linewidth}X@{}}
-\toprule
-Question & Design and observation\\
-\midrule
-Which event fixes a contribution's origin? &
-Reservation-boundary captures, delayed receipts and sibling aggregate writes;
-reconstruction of subsequent traffic from the captured original inputs.\\
-Which acquired objects jointly expose a source? &
-Iterative decryption, indexed closure and guarded routes on the same finite graphs, with
-explicit expected cases for key dependencies and later disclosures.\\
-How does retained state interact with communication opportunities? &
-Pinned component snapshots across seven schedules, with reconstructed keys
-indexed by direction, epoch and message number.\\
-How does a recovery budget trade exposure for service? &
-Native and reference runs under common directed opportunities, with separate
-first commitments, logical deliveries, derived sets and full-frame costs.\\
-How does retry readiness affect completed service? &
-Paired native immediate and age-four policies with the same protocol, send
-budget, request stream and opportunity list; complete frame and durability
-accounting.\\
-\bottomrule
-\end{tabularx}
-\end{table}
+We measure exposure together with the traffic committed and delivered
+under the same workload. A send budget can reduce the captured epoch's
+remaining allocations while leaving requests queued, and retries can
+consume opportunities that would otherwise carry new traffic.
+The experiments therefore retain first commitments, deliveries,
+reconstructed keys, emitted bytes and persistence work. Supporting
+evidence contains the complete interfaces, schedules, traces and
+reproduction records.
 
 \subsection{Finite-record semantics}
-
 \label{sec:guarded-checks}
 
-The retained finite checker for Section~\ref{sec:guarded-provenance} compares
-two executable realizations: iterative decryption of available record objects, and evaluation
-of normalized paths after computing key reachability. Their common inputs
-are a finite immutable record graph, canonical key identities, fixed public
-key-derivation edges, acquired records, directly disclosed keys, and directly
-disclosed source values. The evaluator checks equality of their exposed-source
-sets for every subset assignment in each declared graph.
+The finite checks compare iterated decryption with guarded-path evaluation
+on the same immutable records, actual key identities, acquisitions and
+direct disclosures. Their exposed-source sets agree on all 5,360
+assignments across seven declared graph families, including nested
+records, rewrapping, shared keys and seeded key cycles. Seventeen cases
+with independently specified outputs also pass. Five semantic controls
+produce the expected disagreements when local deletion revokes a copy,
+late key disclosure is ignored, a source is reassigned to a newer image,
+an inner guard is dropped, or a digest is treated as acquisition.
 
-Table~\ref{tab:guarded-checks} gives the complete finite inventory. The 5,360
-assignments include direct-source subsets; they are separate from the 420
-reference endpoint-snapshot cases described below, including the isolated
-chunk-width variant. Cyclic key derivation requires
-an initially disclosed key to seed reachability. Cyclic record containment is
-rejected. The source-preserving copy and rewrapping relations are inputs to
-these graphs, while the native executions in Section~\ref{sec:established}
-provide their separately identified implementation evidence.
+The indexed realization of Proposition~\ref{prop:guarded-worklist}
+agrees with both evaluators on those assignments and with fresh
+iterative evaluation at 2,189 history prefixes. A separate least-model
+checker confirms all 2,592 seed sets of 24 small typed Horn theories.
+The work counts expose the benefit of indexing: on a reverse-ordered
+512-edge key chain, repeated scanning visits 262,656 edges while the
+indexed evaluator visits 512. A 128-layer DAG has $2^{128}$ paths but
+requires 1,027 queue, guard and payload visits; 2,000 repeated inputs
+cause no further propagation. These finite executions exercise the
+fixed-graph semantics and the mechanism behind the proved work bound.
+
+\subsection{Reference observations and matched workload}
+\label{sec:matched-opportunities}
+
+The component study retains 420 endpoint snapshots across seven
+communication schedules. It uses SPQR revision \texttt{f2589fef}, its
+isolated 64-byte chunk variant, and three whole-KEM update intervals.
+At the alternating cut, the 32-byte SPQR snapshot reconstructs 172 of
+2,047 future keys, including 87 associated with pending KEM material.
+Widening its chunks to 64 bytes changes the count to 88 and mean
+component traffic from 32.150 to 58.971 bytes per send. The same capture
+therefore exposes a trade-off between retained future material and
+component traffic under the stated schedule.
+
+A separate matched study runs native Continuity at send budgets 32 and
+64 and the five reference profiles on 2,048 directed opportunities
+per schedule, giving 49 configuration--schedule cases. Each opportunity
+offers one 32-byte request. Continuity includes identity-authenticated
+control, ACKs, exact retries and native journal writes; the references
+use their component authentication, capture and state-return interfaces.
+Their rows describe those interfaces under a common workload. Controlled
+contrasts within Continuity keep the protocol and driver fixed.
+
+On alternating traffic, reducing the native budget from 64 to 32 changes
+the reconstructed set from 127 of 717 post-capture commitments to 63
+of 687, while deliveries change from 718 to 688 and emitted bytes from
+407,596 to 565,288. Both derived counts attain the allocation bound
+$2b-1$: one of the two directions' $2b$ epoch allocations preceded the
+cut, and exact retries reuse an allocation. Under one-way traffic,
+budgets 32 and 64 deliver that many applications and leave 2,016 and
+1,984 requests queued. Recording this backlog keeps the exposure count
+attached to the service delivered.
+
+At the same cut, halving the budget reduces the number of reconstructed
+keys by 50.0--50.8\% across the seven schedules
+(Figure~\ref{fig:budget-delivery-exposure}). The cost in delivered
+requests depends on the schedule. It ranges from 2.3\% under loss to
+28.2\% under asymmetric traffic among the six two-way or resumed
+schedules, and reaches 50\% under one-way traffic.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x={0.081\linewidth},y=4.2mm,
+    every node/.style={font=\scriptsize,inner sep=1pt}]
+  \definecolor{budgetTeal}{RGB}{0,109,119}
+  \definecolor{budgetOchre}{RGB}{158,75,0}
+  \node[anchor=west,font=\scriptsize\bfseries] at (0,8.7) {Send budget};
+  \fill[budgetTeal] (2.8,8.7) circle[radius=1.75pt];
+  \node[anchor=west] at (3.03,8.7) {32};
+  \node[draw=budgetOchre,thick,fill=white,minimum size=3.5pt,inner sep=0pt]
+       at (4.22,8.7) {};
+  \node[anchor=west] at (4.45,8.7) {64};
+  \node[anchor=west,font=\scriptsize\bfseries] at (0,7.5) {Schedule};
+  \node[font=\scriptsize\bfseries] at (4.78,7.5) {Messages delivered};
+  \node[font=\scriptsize\bfseries] at (10.02,7.5) {Keys reconstructed};
+  \foreach \x/\tick in {2.9/0,4.8/400,6.7/800,8.1/0,10.0/64,11.9/128}{
+    \draw[black!17] (\x,0.45) -- (\x,6.7);
+    \node[anchor=north] at (\x,0.35) {\tick};
+  }
+  \foreach \labeltext/\row/\dsmall/\dlarge/\ksmall/\klarge in {
+    Alternating/6.5/688/718/63/127,
+    Lossy/5.5/665/681/63/127,
+    Reordered/4.5/671/700/63/127,
+    Duplicates/3.5/688/718/63/127,
+    Asymmetric/2.5/517/720/35/71,
+    Offline then exchange/1.5/613/653/32/64,
+    One way/0.5/32/64/31/63
+  }{
+    \node[anchor=west] at (0,\row) {\labeltext};
+    \foreach \offset/\scale/\smallvalue/\largevalue in
+        {2.9/800/\dsmall/\dlarge,8.1/128/\ksmall/\klarge}{
+      \coordinate (small) at ({\offset+3.8*\smallvalue/\scale},{\row+0.12});
+      \coordinate (large) at ({\offset+3.8*\largevalue/\scale},{\row-0.12});
+      \draw[black!45,line width=.5pt] (small) -- (large);
+      \fill[budgetTeal] (small) circle[radius=1.75pt];
+      \node[draw=budgetOchre,thick,fill=white,minimum size=3.5pt,inner sep=0pt]
+           at (large) {};
+    }
+  }
+\end{tikzpicture}
+\caption{Delivery and exposure in seven matched schedules. Each run offers
+2,048 requests. The left panel counts completed deliveries. The right panel
+counts distinct post-capture message keys reconstructed from the owner-A
+snapshot. Under one-way traffic all 31 or 63 post-capture commitments are
+exposed, although only 32 or 64 requests are delivered.}
+\label{fig:budget-delivery-exposure}
+\end{figure}
+
+\subsection{Retry readiness and transport sensitivity}
+\label{sec:retry-readiness}
+\label{subsec:experiment-completion}
+
+The first retry contrast keeps source \texttt{358b921a}, the allocation
+budget, request stream and 2,048 opportunities fixed, and changes the
+minimum retry age from zero to four sender turns. Across the twelve
+bidirectional or resumed pairs, deliveries increase by
+16.84--43.39\%; the two one-way pairs remain at their allocation caps.
+On alternating traffic, deliveries rise from 688 to 971 at budget 32
+and from 718 to 999 at budget 64. Application retries fall from 604 to
+16 and from 579 to 8. The frame counts connect the gain to opportunities
+freed by delaying exact retransmission.
+
+The expanded sweep retains 360 executions: two budgets, five retry
+ages, three loss parameters, three reorder windows and four public
+seeds. Each uses 1,024 opportunities. Comparing with age zero at the
+same budget, transport parameters and seed gives 288 pairs.
+Ages four, eight and sixteen increase deliveries in all 216
+corresponding pairs; age two has mixed outcomes
+(Table~\ref{tab:retry-summary-main}). All executions passed the recorded
+plaintext, identity, captured-record prediction and altered-seed checks.
+The full rows retain committed but undelivered requests and byte and
+journal costs, whose changes depend on transport conditions.
 
 \begin{table}[t]
 \centering
 \small
-\begin{tabularx}{\linewidth}{@{}Xr@{}}
+\caption{Native retry sensitivity relative to age zero. Each budget
+column gives the median delivery change and counts of more/equal/fewer
+deliveries over 36 matched conditions.}
+\label{tab:retry-summary-main}
+\begin{tabularx}{\linewidth}{@{}rYY@{}}
 \toprule
-Record and key configuration & Assignments\\
+Age & Budget 32 & Budget 64\\
 \midrule
-Journal-derived operation-wrapping key & 512\\
-Independent inner and outer wrapping keys & 128\\
-Rewrapped representations of one origin & 512\\
-Nested aggregate with derived keys & 4,096\\
-One actual key reused across wrappers & 16\\
-Empty record and unrelated source & 64\\
-Key-derivation cycle requiring a disclosed seed & 32\\
-\midrule
-Total & 5,360\\
+2  & $+0.6\%$; 21/5/10 & $+0.3\%$; 24/6/6\\
+4  & $+25.07\%$; 36/0/0 & $+26.92\%$; 36/0/0\\
+8  & $+37.21\%$; 36/0/0 & $+41.39\%$; 36/0/0\\
+16 & $+37.18\%$; 36/0/0 & $+38.12\%$; 36/0/0\\
 \bottomrule
 \end{tabularx}
-\caption{Exhaustive acquisition, key-disclosure and direct-source assignments
-for the declared finite graphs. The general equality theorem is proved in
-Section~\ref{sec:guarded-provenance}; these checks validate its executable
-realizations on the stated graph inventory.}
-\label{tab:guarded-checks}
 \end{table}
 
-The history driver additionally evaluates all 360 legal permutations of a
-six-event acquisition, disclosure and deletion schedule, checking equality
-and knowledge monotonicity at all 2,160 prefixes. Ten directed histories
-exercise late key disclosure, capture before local deletion, retained pending
-targets, sibling copies, independent inner guards, and direct entropy
-disclosure. All records in these finite histories are initially available;
-record-creation events and operation-context validation remain in the
-surrounding provenance interface.
+\subsection{Historical individual-delivery costs}
+\label{sec:latency}
 
-An independent review driver adds 17 cases with explicitly specified expected
-outputs. These cover seeded and unseeded key cycles, a self-loop, a reversed
-key-derivation chain, shared-child paths, direct child capture, partial keys
-from distinct paths, and local deletion of an embedded record's standalone
-copy. Expected outputs are checked independently of the agreement between
-the two algorithms. All 17 cases pass.
+Both latency cohorts use production source \texttt{358b921a}, Rust
+1.98.1 release builds and the retained dependency lock. The first
+contains 256 messages from 16 session pairs on a virtualized Intel
+Xeon Platinum 8573C host; the second contains 4,096 messages from
+64 pairs on a separately recorded AMD EPYC 9V74 host. Each process
+was pinned to one admitted logical CPU. The cohorts retain their
+separate machine and execution identities.
 
-Five semantic controls exhibit the effect of discarding an adversary's copy
-on local deletion, fixing exposure at capture despite later key disclosure,
-resetting a source to the newest image identifier, dropping an inner-key
-guard, and treating a public digest as record acquisition. Each produces a
-specified disagreement with the declared semantics. They are controls on
-interpretations of the record model.
-
-Appendix~\ref{app:artifacts} identifies the source, result files and
-independent expected-result checks. The reproduction entry point rejects
-execution modes that disable its assertions.
-
-\paragraph{Indexed closure and cumulative histories.}
-The indexed realization of Proposition~\ref{prop:guarded-worklist} agrees
-with both retained evaluators on all 5,360 assignments. This comparison
-checks the complete source, record and key sets against iterative decryption,
-and the source set against guarded paths. The incremental implementation
-also agrees with fresh iterative evaluation at 2,189 prefixes: the 360 legal
-event permutations, ten directed histories and one repeated-event history.
-Each update returns newly exposed sources; complete snapshots are exported
-explicitly for these comparisons.
-An independent checker also enumerates every satisfying assignment of each
-of 24 small typed Horn theories. For each of 2,592 seed sets, it intersects
-all satisfying assignments that contain the seeds and compares that least
-model with the indexed result in all three sorts. Every comparison agrees.
-
-Structural-work controls separate rule propagation from path enumeration.
-For a key-derivation chain with $m$ edges listed in reverse order, the retained
-scan performs $m(m+1)$ key-edge visits, while the indexed evaluator visits
-each edge once. Table~\ref{tab:indexed-key-work} records the executed cases.
-The count concerns key-derivation incidences; queue and record visits are
-also retained in the machine-readable result.
+Each pair uses distinct native file journals and two warm-up deliveries.
+Measured directions alternate, with 1,024-byte payloads and 32-byte
+associated data. The interval starts at \texttt{next\_message\_id} entry
+and ends when the receiver returns authenticated committed plaintext.
+It includes both endpoints' persistence and the protocol's randomness
+calls. Provisioning, initial handshake, application consumption and
+ACK exchange occur outside it; bytes pass locally between endpoints,
+with no network delay or rekey in the interval.
 
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{@{}rrr@{}}
+\caption{Historical local delivery intervals, in milliseconds.
+Every sample is retained; P95 and P99 use nearest rank.}
+\label{tab:historical-delivery-main}
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
 \toprule
-Key edges $m$ & Repeated-scan edge visits & Indexed edge visits\\
+Cohort & Median & P95 & P99 & Maximum\\
 \midrule
-32 & 1,056 & 32\\
-128 & 16,512 & 128\\
-512 & 262,656 & 512\\
+256 messages & 17.007 & 37.046 & 200.311 & 257.105\\
+4,096 messages & 14.757 & 17.912 & 24.810 & 69.836\\
 \bottomrule
-\end{tabular}
-\caption{Structural work on reverse-ordered key-derivation chains.
-Both evaluators compute the same closure. These are executed operation
-counts on declared control graphs.}
-\label{tab:indexed-key-work}
+\end{tabularx}
 \end{table}
 
-A separate 128-layer containment DAG has 257 records, 510 containment edges
-and $2^{128}$ root-to-source paths, counted from its construction.
-The indexed evaluator processes 1,027 queue, guard and payload visits to
-reach the exact closure. A further 2,000 repeated acquisitions and key
-disclosures perform no additional propagation visits. A 4,096-record chain
-checks iterative handling of deep containment. Throughout these controls,
-the indexed evaluator's path-oracle constructor is replaced by a failing
-sentinel; any indexed request for route enumeration would fail the check.
-The result records the graph
-dimensions, individual visit counters and source hashes. These controls
-exercise the indexed implementation and its output accounting under the
-fixed-graph semantics of Proposition~\ref{prop:guarded-worklist}.
+For the expanded cohort, resampling complete session pairs gives the
+95\% bootstrap percentile interval $[22.634,27.942]$\,ms for P99.
+Resampling consecutive four-pair blocks gives
+$[22.769,27.796]$\,ms. Both use 4,000 resamples and preserve dependence
+within the selected units. The raw intervals and grouped summaries
+support these empirical tails on their recorded hosts. Supporting
+evidence also retains the separately measured primitive-call batches.
 
-\subsection{Reference snapshots and communication schedules}
+Theorem~\ref{thm:pcs-preservation-021} covers the shared-media
+implementation. Its
+\href{https://github.com/billlza/q-periapt/blob/649154ad6d1b3410b476794aa7720a8c36819fc9/artifact/continuity_c_witness_tls.py}{fixed delivery verifier}
+changes the declared Query count from 24 to 19 while retaining five
+Advances. This is a source-level workload count. The timing cohorts
+above retain their original production identity and do not measure
+this change.
 
-The pinned SPQR source is
-\texttt{f2589fef855c10f39d72634dab3d14654dd410bf}.
-Seven schedules each contain 2,048 sends: alternating, loss, reordering,
-duplication, 9:1 asymmetry, offline-then-exchange, and one-way traffic.
-Six capture points for each endpoint produce 84 passive snapshot cases.
-An authenticated whole-KEM control runs those schedules at local-send
-intervals 1, 32 and 64, producing 252 corresponding cases. Together these
-are 28 configuration--schedule combinations and 336 snapshots. An isolated
-64-byte polynomial-chunk SPQR variant supplies another seven schedules and
-84 snapshots with its own source identity. The combined comparison therefore
-has 35 configuration--schedule combinations and 420 snapshots. The 32-byte
-and 64-byte labels describe the polynomial chunk width.
-
-\subsection{Exposure and communication observations}
-
-
-The snapshot predictor receives one endpoint's serialized state and the full
-public transcript, including packets lost before peer delivery. A separate
-harness compares every derived key with the actual sender's key. Public
-deterministic seeds are test fixtures; the measurement establishes causal key
-derivation through the declared predictor interface. The output label
-\texttt{not\_derived} denotes that predictor's result. It is separate from the
-security predicate of a computational experiment.
-
-Table~\ref{tab:reference} reports the alternating-schedule
-observations. The snapshot is taken at $A$ immediately after its first send,
-leaving 2,047 future sends. The pending KEM key accounts for 87 of the 172
-derived keys in the pinned 32-byte SPQR case, demonstrating why the currently
-emitted chain epoch alone does not describe exposure.
-
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-Component/profile & Mean bytes/send & Peak frame & Epochs $A/B$ & Derived keys\\
-\midrule
-SPQR, 32-byte chunks & 32.150 & 37 & 24/23 & 172\\
-SPQR, 64-byte chunks & 58.971 & 69 & 46/45 & 88\\
-Whole KEM, interval 1 & 819.658 & 1,225 & 683/683 & 4\\
-Whole KEM, interval 32 & 44.047 & 1,223 & 32/32 & 66\\
-Whole KEM, interval 64 & 25.023 & 1,223 & 16/16 & 130\\
-\bottomrule
-\end{tabular}
-\caption{Component-level alternating workload; SPQR byte labels denote polynomial chunk width. Byte counts are the
-component wire contribution; epoch counts are each component's root/output
-observations. The constructions have different authentication and retention
-graphs. Outer application AEAD, transport, durable storage and energy are
-outside these measurements.}
-\label{tab:reference}
-\end{table}
-
-\input{reference-schedule-table}
-
-Table~\ref{tab:reference-schedules} extends the comparison to every retained
-schedule at the same capture coordinate. Increasing the SPQR chunk width
-from 32 to 64 bytes changes the alternating trace from 172 to 88
-reconstructed keys, while mean component traffic rises from 32.150 to
-58.971 bytes per send. Under 9:1 traffic, those reconstructed sets contain
-748 and 388 keys. The whole-KEM interval-32 trace similarly changes from
-66 keys under alternating traffic to 338 under 9:1 traffic, while its mean
-bytes per send fall from 44.047 to 21.031. These paired observations show
-how communication direction and control progress shape exposure alongside
-the amount of transmitted material. The retained construction and disclosure
-interface identify the comparison in each column.
-
-The offline prefix leaves substantial exposure even for the whole-KEM
-interval-1 control: its predictor reconstructs 260 future keys at this cut,
-compared with four in the alternating trace. Exact duplicate delivery leaves
-the emitted-byte and reconstructed-key measurements unchanged in all five
-profiles. The accompanying deterministic analysis checks all 420 snapshot
-inventories and reproduces the displayed rows directly from four hash-bound
-corpus files. It preserves the original execution identities and the exact
-derived-key interpretation.
-
-The one-way schedule produces no fresh PQ epoch in these references and the
-predictor derives every post-snapshot key. The whole-KEM active-control
-experiment addresses a different property: one initial endpoint-state capture
-allows two attacker forks to replace subsequent exchanges while honest
-confirmed epochs increase. All 1,536 sender keys across three 512-send profiles
-match the attacker-derived keys. This supplies a concrete distinction between
-fresh KEM execution and authenticated recovery when the ongoing authentication
-authority is itself derived from captured session state.
-
-\input{matched-opportunities}
-
-\input{retry-readiness}
+With AVX2 arithmetic fixed, our four-state Keccak improves complete
+ML-KEM-768 calls over the upstream AVX2 profile; the upstream AVX-512
+profiles remain faster. Supporting evidence gives these 0.3.0
+comparisons and the NTT mechanisms.

@@ -1,0 +1,50 @@
+{
+  "ack_frames": 276,
+  "admission_blocked": {
+    "RekeyRequired": 34
+  },
+  "application_frames": 379,
+  "application_receive_outcomes": {
+    "delivered": 378,
+    "duplicate_consumed": 194,
+    "suspended": 3
+  },
+  "budget": 64,
+  "bytes_per_delivery": 802.8042328042328,
+  "case": "b64-a4-l20-w7-s202",
+  "committed": 379,
+  "committed_not_delivered": 1,
+  "confirmed_epochs": [
+    2,
+    2
+  ],
+  "control_frames": 44,
+  "control_receive_outcomes": {
+    "accepted": 34
+  },
+  "delivered": 378,
+  "derived_owner_A": 127,
+  "derived_owner_B": 127,
+  "durable_image_revision_increments": 1705,
+  "emitted_bytes": 303460,
+  "first_post_capture_new_epoch_commit_opportunity": 351,
+  "first_post_capture_new_epoch_delivery_opportunity": 356,
+  "loss_percent": 20,
+  "observed_minimum_retry_age": 4,
+  "offered": 1024,
+  "opportunities": 1024,
+  "physical_sync_data": 6823,
+  "post_capture_committed": 378,
+  "reorder_window": 7,
+  "retry_age": 4,
+  "retry_application_frames": 325,
+  "retry_emissions_after_prior_logical_delivery": 240,
+  "schedule_seed": 202,
+  "sending_epochs": [
+    2,
+    2
+  ],
+  "status": "passed",
+  "trace_sha256": "e73b4f23071ce9d4a7244e818104431279311dee0aad07a36888bda094924873",
+  "uncommitted": 645
+}

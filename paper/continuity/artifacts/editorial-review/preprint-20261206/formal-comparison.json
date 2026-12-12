@@ -1,0 +1,107 @@
+{
+  "joc-submission.tex": {
+    "theorem": {
+      "count": 11,
+      "changed_positions": []
+    },
+    "lemma": {
+      "count": 13,
+      "changed_positions": []
+    },
+    "proposition": {
+      "count": 11,
+      "changed_positions": []
+    },
+    "corollary": {
+      "count": 7,
+      "changed_positions": []
+    },
+    "definition": {
+      "count": 3,
+      "changed_positions": []
+    },
+    "remark": {
+      "count": 0,
+      "changed_positions": []
+    },
+    "observation": {
+      "count": 1,
+      "changed_positions": []
+    },
+    "proof": {
+      "count": 41,
+      "changed_positions": [
+        41
+      ]
+    }
+  },
+  "supporting-extensions-submission.tex": {
+    "theorem": {
+      "count": 5,
+      "changed_positions": []
+    },
+    "lemma": {
+      "count": 6,
+      "changed_positions": []
+    },
+    "proposition": {
+      "count": 3,
+      "changed_positions": []
+    },
+    "corollary": {
+      "count": 2,
+      "changed_positions": []
+    },
+    "definition": {
+      "count": 1,
+      "changed_positions": []
+    },
+    "remark": {
+      "count": 0,
+      "changed_positions": []
+    },
+    "observation": {
+      "count": 0,
+      "changed_positions": []
+    },
+    "proof": {
+      "count": 16,
+      "changed_positions": []
+    }
+  },
+  "supporting-evidence-submission.tex": {
+    "theorem": {
+      "count": 0,
+      "changed_positions": []
+    },
+    "lemma": {
+      "count": 0,
+      "changed_positions": []
+    },
+    "proposition": {
+      "count": 0,
+      "changed_positions": []
+    },
+    "corollary": {
+      "count": 0,
+      "changed_positions": []
+    },
+    "definition": {
+      "count": 0,
+      "changed_positions": []
+    },
+    "remark": {
+      "count": 0,
+      "changed_positions": []
+    },
+    "observation": {
+      "count": 0,
+      "changed_positions": []
+    },
+    "proof": {
+      "count": 0,
+      "changed_positions": []
+    }
+  },
+  "changed_argument": "The PCS preservation proof adds the release Witness service startup and retained-volume cases under the extended mount-domain lifetime assumption."
+}

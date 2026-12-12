@@ -1,0 +1,123 @@
+--- retained_retry_age_driver
++++ parameter_sweep.rs
+@@ -2,13 +2,10 @@
+ // Included only in an isolated native test-source copy by the matched runner.
+ use super::*;
+ use std::collections::VecDeque;
+-use std::io::Write as _;
+ use std::sync::atomic::AtomicUsize;
+ 
+-const N: usize = 2048;
+-const MIN_RETRY_SENDER_TURNS: usize = 4;
++const N: usize = 1024;
+ const AD: &[u8] = b"matched-application-v1";
+-const SCENARIOS: [&str; 7] = ["alternating", "lossy", "reordered", "duplicates", "asymmetric", "offline_then_exchange", "one_way"];
+ 
+ fn hx(bytes: &[u8]) -> String { bytes.iter().map(|v| format!("{v:02x}")).collect() }
+ fn sender(name: &str, i: usize) -> usize {
+@@ -170,6 +167,7 @@
+     last_data_turn: BTreeMap<usize, usize>,
+ }
+ struct Experiment {
++    retry_min: usize,
+     p: Pair,
+     queues: [Queues; 2],
+     snapshots: Option<[Snapshot; 2]>,
+@@ -270,7 +268,7 @@
+                 2 => self.queues.get(owner).expect("owner").unacked.iter().find(|(request, _)| {
+                     let last = self.queues.get(owner).expect("owner").last_data_turn
+                         .get(*request).expect("unacknowledged frame has emission turn");
+-                    turn.checked_sub(*last).expect("monotone sender turns") >= MIN_RETRY_SENDER_TURNS
++                    turn.checked_sub(*last).expect("monotone sender turns") >= self.retry_min
+                 }).map(|(_, f)| f.clone()).map(|mut f| {
+                     if let Kind::Data { id, request, .. } = f.kind {
+                         assert_eq!(resume(&mut self.p, owner, id), f.wire, "exact retry uses retained ciphertext");
+@@ -362,7 +360,8 @@
+     }
+ }
+ 
+-fn run(name: &str, budget: u16, output: &std::path::Path) {
++fn run(budget: u16, age: usize, loss: u64, window: usize, seed: u64, output: &std::path::Path) {
++    let name = "parameter_sweep";
+     let mut p = Pair::with_fixture(crate::bootstrap::tests::fixture_with_send_budget(
+         PrekeyQuality::OneTimeBoth, crate::ApplicationSendBudget::new(budget).expect("policy budget")));
+     p.activate();
+@@ -371,11 +370,12 @@
+     let (jr, _, right, _) = fault_store(&p.pr, p.f.local_device(), false);
+     p.ji = ji; p.jr = jr;
+     let start_revision = [p.ji.image().expect("A initial").revision, p.jr.image().expect("B initial").revision];
+-    let mut x = Experiment { p, queues: [Queues { cursor: 3, ..Queues::default() }, Queues { cursor: 3, ..Queues::default() }], snapshots: None,
++    let mut x = Experiment { retry_min: age, p, queues: [Queues { cursor: 3, ..Queues::default() }, Queues { cursor: 3, ..Queues::default() }], snapshots: None,
+         issued_controls: BTreeMap::new(), unique_keys: BTreeSet::new(),
+         log: fs::File::create_new(output.join(format!("continuity-{budget}-{name}.jsonl"))).expect("new trace"),
+         sync: [left, right], start_revision };
+     writeln!(x.log, "{{\"event\":\"configuration\",\"schema\":1,\"scenario\":\"{name}\",\"profile\":\"continuity-{budget}\",\"opportunities\":{N},\"frame_cap\":8192,\"capture_before_opportunity\":1,\"payload_bytes\":32,\"initial_revisions\":[{},{}]}}", x.start_revision.first().expect("A"), x.start_revision.get(1).expect("B")).expect("configuration");
++    writeln!(x.log, "{{\"event\":\"intervention\",\"retry_min_sender_turns\":{age},\"loss_percent\":{loss},\"reverse_flush_window\":{window},\"schedule_seed\":{seed}}}").expect("intervention");
+     let mut transport = VecDeque::<(usize, Frame)>::new();
+     for i in 0..N {
+         if i == 1 { x.capture(); }
+@@ -388,23 +388,16 @@
+             assert!(!frame.wire.is_empty() && frame.wire.len() <= 8192);
+             writeln!(x.log, "{{\"event\":\"emit\",\"opportunity\":{i},\"owner\":{owner},\"kind\":\"{}\",\"logical\":\"{}\",\"wire\":\"{}\"}}", frame.kind_name(), frame.logical, hx(&frame.wire)).expect("charged emission");
+         }
+-        if name == "lossy" && i % 10 == 4 {
+-            // The public observer already saw the emission. Peer delivery is lost.
+-        } else if name == "reordered" {
++        // Exogenous loss uses the opportunity index, including idle opportunities.
++        // Policies with different emission counts therefore receive the same mask.
++        let value = schedule_value(seed, i);
++        let dropped = value % 100 < loss;
++        writeln!(x.log, "{{\"event\":\"transport_choice\",\"opportunity\":{i},\"value\":{value},\"dropped\":{dropped}}}").expect("transport choice");
++        if !dropped {
+             if let Some(frame) = current { transport.push_back((i, frame)); }
+-            if i % 7 == 6 {
+-                while let Some((source, frame)) = transport.pop_back() { x.deliver(i, source, &frame); }
+-            }
+-        } else if name == "offline_then_exchange" && i < 256 {
+-            if let Some(frame) = current { transport.push_back((i, frame)); }
+-        } else {
+-            if name == "offline_then_exchange" && i == 256 {
+-                while let Some((source, frame)) = transport.pop_front() { x.deliver(i, source, &frame); }
+-            }
+-            if let Some(frame) = current {
+-                x.deliver(i, i, &frame);
+-                if name == "duplicates" && i % 13 == 0 { x.deliver(i, i, &frame); }
+-            }
++        }
++        if (i + 1) % window == 0 {
++            while let Some((source, frame)) = transport.pop_back() { x.deliver(i, source, &frame); }
+         }
+         x.checkpoint(i);
+     }
+@@ -422,9 +415,28 @@
+     x.log.sync_all().expect("retain complete observer report");
+ }
+ 
++fn schedule_value(seed: u64, opportunity: usize) -> u64 {
++    let mut value = seed.wrapping_add((opportunity as u64 + 1).wrapping_mul(0x9e3779b97f4a7c15));
++    value = (value ^ (value >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
++    value = (value ^ (value >> 27)).wrapping_mul(0x94d049bb133111eb);
++    value ^ (value >> 31)
++}
++fn parameter(name: &str) -> u64 {
++    std::env::var(name).expect("explicit experiment parameter").parse().expect("integer experiment parameter")
++}
+ #[test]
+-fn matched_directed_opportunities_native() {
++fn run_parameter_sweep_case() {
+     let output = std::path::PathBuf::from(std::env::var_os("QPERIAPT_MATCHED_OUTPUT").expect("explicit experiment output"));
+     assert!(output.is_dir());
+-    for budget in [32u16, 64u16] { for name in SCENARIOS { run(name, budget, &output); } }
+-}
++    let budget = u16::try_from(parameter("QPERIAPT_SWEEP_BUDGET")).expect("budget range");
++    let age = usize::try_from(parameter("QPERIAPT_SWEEP_AGE")).expect("age range");
++    let loss = parameter("QPERIAPT_SWEEP_LOSS");
++    let window = usize::try_from(parameter("QPERIAPT_SWEEP_WINDOW")).expect("window range");
++    let seed = parameter("QPERIAPT_SWEEP_SEED");
++    assert!([32, 64].contains(&budget));
++    assert!([0, 2, 4, 8, 16].contains(&age));
++    assert!([0, 10, 20].contains(&loss));
++    assert!([1, 4, 7].contains(&window));
++    assert!([101, 202, 303, 404].contains(&seed));
++    run(budget, age, loss, window, seed, &output);
++}

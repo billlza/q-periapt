@@ -1,0 +1,55 @@
+{
+  "schema": "qperiapt-retained-check-executions/1",
+  "status": "passed",
+  "jobs": [
+    {
+      "name": "finite-record",
+      "command": "python3 - <<'PY'\nfrom pathlib import Path\nimport shutil,subprocess\nroot=Path('/workspace/scratch/8346de29aa48/q-periapt');dst=root/'paper/continuity/build/finite-model';dst.mkdir(parents=True,exist_ok=True)\nfor name in ['check_exposure.py','review_exposure.py']:shutil.copyfile(root/'paper/continuity/artifacts/guarded-provenance'/name,dst/name)\ncmd=['sh',str(root/'artifact/python-run.sh')]\nwith (dst/'python-version.txt').open('w') as out:subprocess.run(cmd+['-c','import sys; print(sys.version)'],stdout=out,check=True,cwd=root)\nsubprocess.run(cmd+[str(dst/'check_exposure.py'),'--output',str(dst/'results.json')],check=True,cwd=root)\nsubprocess.run(cmd+[str(dst/'review_exposure.py')],check=True,cwd=root)\nPY",
+      "exit_code": 0,
+      "output": "{\"status\": \"passed\", \"instances\": {\"native_shared_journal_key\": 512, \"independent_wrapping_keys\": 128, \"rewrapped_origin\": 512, \"nested_aggregate\": 4096, \"same_actual_key_alias\": 16, \"empty_record_and_unrelated_source\": 64, \"key_derivation_cycle_requires_a_seed\": 32}, \"total_acquisition_key_assignments\": 5360, \"legal_event_permutations\": 360, \"mutation_witnesses\": 5, \"rejected_invalid_inputs\": 6}\n{\"status\": \"passed\", \"count\": 17, \"reviewed_checker_sha256\": \"f1d099836194f17a165527d5a2296c06a7d2bd44bf187c1ab9c7456e4beeb92c\"}\n"
+    },
+    {
+      "name": "contextbound",
+      "command": "sh artifact/python-run.sh paper/continuity/artifacts/contextbound-connection/check_contextbound_adapter.py --output /workspace/scratch/8346de29aa48/q-periapt/paper/continuity/build/contextbound-check.json",
+      "exit_code": 0,
+      "output": "{\"status\": \"passed\", \"check_count\": 36, \"output\": \"/workspace/scratch/8346de29aa48/q-periapt/paper/continuity/build/contextbound-check.json\"}\n"
+    },
+    {
+      "name": "confirmation",
+      "command": "sh artifact/python-run.sh paper/continuity/artifacts/confirmation-traffic/check_interfaces.py --finite-only --output /workspace/scratch/8346de29aa48/q-periapt/paper/continuity/build/confirmation-traffic-check.json",
+      "exit_code": 0,
+      "output": "{\n  \"kind\": \"finite_algebra_and_counterexample_checks\",\n  \"passed\": 19,\n  \"total\": 19,\n  \"source_files\": 0,\n  \"finite_verifier\": {\n    \"tag_space\": 4,\n    \"messages\": 2,\n    \"maximum_attempts\": 3,\n    \"strategies\": 585,\n    \"table_evaluations\": 9360,\n    \"maximum_success_probabilities\": {\n      \"0\": \"0\",\n      \"1\": \"1/4\",\n      \"2\": \"1/2\",\n      \"3\": \"3/4\"\n    }\n  },\n  \"native_rust_execution\": false,\n  \"formal_proof_tool_execution\": false\n}\n"
+    },
+    {
+      "name": "source-attribution",
+      "command": "sh artifact/python-run.sh paper/continuity/artifacts/source-attribution/check_source_attribution.py --repository /workspace/scratch/8346de29aa48/q-periapt --output /workspace/scratch/8346de29aa48/q-periapt/paper/continuity/build/source-attribution-check.json",
+      "exit_code": 0,
+      "output": "{\"status\": \"passed\", \"mode\": \"finite-and-source\", \"checks\": 44, \"output\": \"/workspace/scratch/8346de29aa48/q-periapt/paper/continuity/build/source-attribution-check.json\", \"generation_states\": 34, \"encapsulation_states\": 34}\n"
+    },
+    {
+      "name": "signature-bridge",
+      "command": "sh artifact/python-run.sh paper/continuity/artifacts/signature-bridge/check_bridge.py --crate-archive paper/continuity/artifacts/signature-bridge/sources/fips204-0.4.6.crate > /workspace/scratch/8346de29aa48/q-periapt/paper/continuity/build/signature-bridge-check.json",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "name": "signature-controls",
+      "command": "sh artifact/python-run.sh paper/continuity/artifacts/signature-bridge/review_generic_controls.py > /workspace/scratch/8346de29aa48/q-periapt/paper/continuity/build/signature-bridge-review.json",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "name": "reference-comparison",
+      "command": "sh artifact/python-run.sh paper/continuity/artifacts/reference-comparison/analyze_reference.py --check > /workspace/scratch/8346de29aa48/q-periapt/paper/continuity/build/reference-comparison-check.json",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "name": "authentication",
+      "command": "sh artifact/python-run.sh paper/continuity/artifacts/native-authentication/review_auth_bit_accounting.py > /workspace/scratch/8346de29aa48/q-periapt/paper/continuity/build/native-authentication-check.json",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "source_note": "The seven attribution source files were read from the current sparse checkout and matched the exact SHA-256 identities at historical source pin 72acaaccde1ca9ea27e5af022da5fbce932ed4e9. These commands are independent of the later measured sweep and delivery capture."
+}

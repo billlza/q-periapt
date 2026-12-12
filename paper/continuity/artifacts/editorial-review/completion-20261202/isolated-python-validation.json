@@ -1,0 +1,200 @@
+{
+  "schema": "qperiapt-isolated-python-import-validation/1",
+  "recorded_at_utc": "2026-12-02T11:35:56.868893+00:00",
+  "revision_base_commit": "17aad9f0fb35b840bc2fed777ca2cbe346da7701",
+  "status": "passed",
+  "cause": "The hardened launcher omits adjacent script directories from implicit module search, so new checker sibling imports failed.",
+  "change": "Load the exact sibling sources with importlib; keep isolated symbolic subprocess verification on artifact/python-run.sh with absolute inputs.",
+  "preserved_policy": "The hardened launcher is unchanged; no fallback import or exception suppression was added. The historical delayed helper remains byte-identical and its temporary sys.path edits are restored after its explicit load.",
+  "changed_sources": {
+    "paper/continuity/artifacts/concrete-bounds/check_bounds.py": {
+      "before_sha256": "a69f4abaa557eef81f9aa2193b18d27e2c42c84f09df38989fdd8e73c6a7eb31",
+      "after_sha256": "a39eb1cd90fc3b1e4ac7fc0463147b5fac9e726d7148f504a8f23e662bd7275c"
+    },
+    "paper/continuity/artifacts/symbolic-query-completion/check_controls.py": {
+      "before_sha256": "e4a8bf2af0f02a054fbc9199dd4dc74733e1639999ce5ed13978b14e69501e81",
+      "after_sha256": "c7fe9ae60032e534e986a09976000191260e5e4297532e542766a9cf5eb01639"
+    },
+    "paper/continuity/artifacts/symbolic-query-completion/check_counter_induction.py": {
+      "before_sha256": "492e33cbcda934ef4d834d12b3701d75007ba81ddd51202838017afff3b8d477",
+      "after_sha256": "871d720c6bedee32fea8fca68d03ad6e5dc1e08736ccb0974f428c05058c397c"
+    },
+    "paper/continuity/artifacts/symbolic-query-completion/check_logical_transfers.py": {
+      "before_sha256": "ff5529f3226a6ef677172f5e77f651130b9f45c9ce7323d8ab18484274a79e15",
+      "after_sha256": "369ede99ce577912f5c56a13e7ea5a06cadcdbe23f438f1315247d9be2947cf6"
+    },
+    "paper/continuity/artifacts/symbolic-query-completion/complete_ground_queries.py": {
+      "before_sha256": "77a438a5d8605c60ad9efc47da624adbcde52972f39c44fb86541ef5acfa564b",
+      "after_sha256": "14f1d75e071ed050f13910a8555e2db6c45788fb284419f65387aaff24f3249c"
+    },
+    "paper/continuity/artifacts/symbolic-query-completion/verify_completion.py": {
+      "before_sha256": "c7b875b7d8a5d63f8852dd61f5ac8d83ecf849c4c8018a03cb68800c1e38bbe2",
+      "after_sha256": "68ef56f12dd32b2f68ea3fedadc8dab6498d4f8f6a789e832b7c81e71eeadd68"
+    },
+    "paper/continuity/artifacts/experiment-completion/check_sweep_archive.py": {
+      "before_sha256": "a64c3975ef71a3539f536229879ee9717450c9ebc70991944fcf630fc8ff30cd",
+      "after_sha256": "2265b08f1ec2cafa2c94f9d0cc0d877d6608230e41da5f54f697902c7db4a3ed"
+    }
+  },
+  "current_manifest_updates": {
+    "paper/continuity/artifacts/symbolic-query-completion/artifact_manifest.json": {
+      "changed_entries": [
+        "check_controls.py",
+        "check_counter_induction.py",
+        "check_logical_transfers.py",
+        "complete_ground_queries.py",
+        "verify_completion.py"
+      ],
+      "unchanged_file_inventory": true,
+      "sha256": "d210ca170ecb1b87d3bee9124ad88710dafa15ee93dba29b0cfe8fa0ff9b3fca"
+    },
+    "paper/continuity/artifacts/experiment-completion/artifact-manifest.json": {
+      "changed_entries": [
+        "check_sweep_archive.py"
+      ],
+      "unchanged_file_inventory": true,
+      "sha256": "5248e253bf7bf7110857f8f08e0b0abb0a0f0648d539c09f12ce6db65d57db3c"
+    }
+  },
+  "retained_evidence": {
+    "concrete-bounds": {
+      "non_python_evidence_files": 18,
+      "all_byte_identical": true
+    },
+    "symbolic-query-completion": {
+      "non_python_evidence_files": 91,
+      "all_byte_identical": true
+    },
+    "experiment-completion": {
+      "non_python_evidence_files": 51,
+      "all_byte_identical": true
+    }
+  },
+  "executions": [
+    {
+      "name": "bounds",
+      "identical_ordinary_and_isolated_stdout": true,
+      "executions": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "python3",
+            "paper/continuity/artifacts/concrete-bounds/check_bounds.py"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.05331039900011092,
+          "stdout": "{\n  \"status\": \"passed\",\n  \"checks\": [\n    \"exact Phi values, zero query cases and probability cap\",\n    \"integer certificate of upward and minimal dyadic square-root rounding\",\n    \"finite primitive boundary cases and exact collision/birthday factors\",\n    \"independent 160-digit Decimal evaluation of full theorem for A/B/C\",\n    \"confidentiality half-factor and single attribution charge via exact envelope identity\",\n    \"explicit nonzero primitive caps and complete-computation headroom validation\",\n    \"independent initialization budget B+8: exact boundary admitted, one-query excess rejected\",\n    \"15 symbolic prefix exclusions over all traffic metadata and predecessor outputs\",\n    \"negative control rejecting a blanket prefix-free SHA-padding claim\"\n  ],\n  \"symbolic_cross_length_pairs\": 15,\n  \"scope\": \"arithmetic and native input-language verification; not a machine-checked cryptographic proof\"\n}\n",
+          "stderr": ""
+        },
+        {
+          "mode": "isolated",
+          "command": [
+            "sh",
+            "artifact/python-run.sh",
+            "paper/continuity/artifacts/concrete-bounds/check_bounds.py"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.23101911499998096,
+          "stdout": "{\n  \"status\": \"passed\",\n  \"checks\": [\n    \"exact Phi values, zero query cases and probability cap\",\n    \"integer certificate of upward and minimal dyadic square-root rounding\",\n    \"finite primitive boundary cases and exact collision/birthday factors\",\n    \"independent 160-digit Decimal evaluation of full theorem for A/B/C\",\n    \"confidentiality half-factor and single attribution charge via exact envelope identity\",\n    \"explicit nonzero primitive caps and complete-computation headroom validation\",\n    \"independent initialization budget B+8: exact boundary admitted, one-query excess rejected\",\n    \"15 symbolic prefix exclusions over all traffic metadata and predecessor outputs\",\n    \"negative control rejecting a blanket prefix-free SHA-padding claim\"\n  ],\n  \"symbolic_cross_length_pairs\": 15,\n  \"scope\": \"arithmetic and native input-language verification; not a machine-checked cryptographic proof\"\n}\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "symbolic",
+      "identical_ordinary_and_isolated_stdout": true,
+      "executions": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "python3",
+            "paper/continuity/artifacts/symbolic-query-completion/verify_completion.py"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 22.056182657000136,
+          "stdout": "{\n  \"originally_incomplete\": 13,\n  \"logically_resolved\": 13,\n  \"complete_existential_witnesses\": 11,\n  \"verified_formula_identity\": 1,\n  \"refuted_historical_invariants\": 1,\n  \"unresolved_logical_propositions\": 0\n}\n",
+          "stderr": ""
+        },
+        {
+          "mode": "isolated",
+          "command": [
+            "sh",
+            "artifact/python-run.sh",
+            "paper/continuity/artifacts/symbolic-query-completion/verify_completion.py"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 21.997394641000028,
+          "stdout": "{\n  \"originally_incomplete\": 13,\n  \"logically_resolved\": 13,\n  \"complete_existential_witnesses\": 11,\n  \"verified_formula_identity\": 1,\n  \"refuted_historical_invariants\": 1,\n  \"unresolved_logical_propositions\": 0\n}\n",
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "name": "sweep",
+      "identical_ordinary_and_isolated_stdout": true,
+      "executions": [
+        {
+          "mode": "ordinary",
+          "command": [
+            "python3",
+            "paper/continuity/artifacts/experiment-completion/check_sweep_archive.py"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 24.13262232099987,
+          "stdout": "{\n  \"status\": \"passed\",\n  \"cases\": 360,\n  \"paired_comparisons\": 288,\n  \"archive_volumes\": 8,\n  \"verified_members\": 1440,\n  \"same_frozen_recount\": true\n}\n",
+          "stderr": ""
+        },
+        {
+          "mode": "isolated",
+          "command": [
+            "sh",
+            "artifact/python-run.sh",
+            "paper/continuity/artifacts/experiment-completion/check_sweep_archive.py"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 24.421321473000717,
+          "stdout": "{\n  \"status\": \"passed\",\n  \"cases\": 360,\n  \"paired_comparisons\": 288,\n  \"archive_volumes\": 8,\n  \"verified_members\": 1440,\n  \"same_frozen_recount\": true\n}\n",
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "packet_verification": [
+    {
+      "mode": "ordinary",
+      "command": [
+        "python3",
+        "paper/continuity/artifacts/experiment-completion/verify_packet.py"
+      ],
+      "returncode": 0,
+      "output": {
+        "status": "passed",
+        "files": 61,
+        "native_sweep_cases": 360,
+        "paired_comparisons": 288,
+        "delivery_samples": 4096,
+        "bytes": 95132250,
+        "final_build_warnings": 0
+      }
+    },
+    {
+      "mode": "isolated",
+      "command": [
+        "sh",
+        "artifact/python-run.sh",
+        "paper/continuity/artifacts/experiment-completion/verify_packet.py"
+      ],
+      "returncode": 0,
+      "output": {
+        "status": "passed",
+        "files": 61,
+        "native_sweep_cases": 360,
+        "paired_comparisons": 288,
+        "delivery_samples": 4096,
+        "bytes": 95132250,
+        "final_build_warnings": 0
+      }
+    }
+  ],
+  "scope": "Checker startup and offline replay compatibility. No native measurement or Tamarin search rerun; source collection plans, frozen helpers, native harnesses, raw data and historical verification receipts remain unchanged."
+}

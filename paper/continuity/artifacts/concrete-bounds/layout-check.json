@@ -1,0 +1,16 @@
+{
+  "scope": "standalone manuscript appendix and short main-text summary",
+  "engine": "pdfLaTeX with the repository preamble and joc-basic bibliography style",
+  "compilation": "passed",
+  "rendering": "all seven preview pages rendered and visually inspected",
+  "appendix_pages": 5,
+  "main_summary_pages": 1,
+  "overfull_boxes": 0,
+  "layout_findings": "Formulas, both appendix tables, the main summary table and bibliography fit the text area without clipping or overlap.",
+  "expected_standalone_warnings": [
+    "External cross-reference thm:native-online-message is defined by the full manuscript.",
+    "External cross-reference app:primitive-inputs is defined by the full manuscript."
+  ],
+  "full_manuscript_build": "handled by the integrating author; this record covers the independent section preview",
+  "preview_pdf_committed": false
+}

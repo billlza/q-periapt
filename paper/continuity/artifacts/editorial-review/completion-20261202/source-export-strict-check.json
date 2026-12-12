@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "logs": [
+    {
+      "log": "joc-submission.log",
+      "sha256": "66dd005e0433f451981a5c94b4f6b3a0006e2e580e29a333b972483047db1a80",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "log": "joc-submission.blg",
+      "sha256": "540b1b72eb1eb43c169a727f5ee51d89ed752a85ca01847bbbb20d9d78584b1a",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

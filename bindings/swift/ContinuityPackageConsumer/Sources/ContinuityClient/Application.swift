@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
+import Dispatch
 import Foundation
 import QPeriaptContinuity
 #if canImport(Darwin)
@@ -27,8 +28,8 @@ func serve(_ owner: ContinuityOwner, path: String, mode: String, sessionText: St
     try require(["bootstrap", "message", "fail-before", "uncertain", "crash-after", "rekey", "pre-cancel", "deadline"].contains(mode), "unknown server mode")
     let application = Application(path: path)
     let port = try owner.listen(address: "127.0.0.1:0")
-    try output("listening:\(port)")
     try failure([108]) { try owner.listen(address: "127.0.0.1:0") }
+    try output("listening:\(port)")
     if mode == "rekey" {
         guard let sessionText else { throw ProbeFailure.contract("missing rekey session") }
         try require(owner.serveRekey(session: decode(sessionText)) == 1, "server rekey target")
@@ -36,6 +37,7 @@ func serve(_ owner: ContinuityOwner, path: String, mode: String, sessionText: St
         return
     }
     if mode == "pre-cancel" { try owner.cancel() }
+    let serveStarted = DispatchTime.now().uptimeNanoseconds
     do {
         let event = try owner.serve { delivery in
             application.calls += 1
@@ -63,9 +65,10 @@ func serve(_ owner: ContinuityOwner, path: String, mode: String, sessionText: St
                     native.message.contains("callback returned \(expected);"), "callback failure cause replaced")
         try output("application-failed:\(application.calls):\(application.created)")
     } catch let error as ContinuityFailure {
+        let elapsedMs = (DispatchTime.now().uptimeNanoseconds - serveStarted) / 1_000_000
         try require(application.calls == 0, "cancelled/deadline server invoked application")
         if mode == "pre-cancel" && error.code == 302 { try output("server-cancelled") }
-        else if mode == "deadline" && error.code == 303 { try output("server-deadline") }
+        else if mode == "deadline" && error.code == 303 { try output("server-deadline:\(elapsedMs)") }
         else { throw error }
     }
 }

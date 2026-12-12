@@ -1,0 +1,47 @@
+{
+  "schema": "qperiapt-symbolic-query-verification/1",
+  "verified_utc": "2026-12-02T10:30:04.889336+00:00",
+  "recovered_base_commit": "47d74f7f557d3302bc24eea75d3cd50d1624dc9a",
+  "source_certificate_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f",
+  "source_identity_manifest_sha256": "a05d978b3ae46bffe2aebfe132d079fae6506d19d0b8d5e9b7c9f8a30fa585f8",
+  "frozen_manifest_unchanged_against_base": true,
+  "offline_command": "python3 verify_completion.py",
+  "offline_returncode": 0,
+  "completion": {
+    "originally_incomplete": 13,
+    "logically_resolved": 13,
+    "complete_existential_witnesses": 11,
+    "verified_formula_identity": 1,
+    "refuted_historical_invariants": 1,
+    "unresolved_logical_propositions": 0
+  },
+  "semantic_controls_passed": 13,
+  "frozen_input_integrity_control": "frozen-identity-control.json",
+  "original_terminal_inventory_rows_checked": 40,
+  "original_terminal_inventory_matches_fixed_result": true,
+  "reusable_premises_all_verified": true,
+  "reusable_premise_count": 24,
+  "obsolete_counter_is_not_a_reusable_premise": true,
+  "new_no_search_tamarin_replays": [
+    {
+      "receipt": "tamarin/counter-verification-20261202.receipt.json",
+      "target": "initial_epoch_counter_is_zero",
+      "status": "falsified - found trace",
+      "steps": 18,
+      "proof_bytes_unchanged": true
+    },
+    {
+      "receipt": "tamarin/origin-verification-20261202.receipt.json",
+      "target": "initial_epoch_counter_origin",
+      "status": "verified",
+      "steps": 7,
+      "proof_bytes_unchanged": true
+    }
+  ],
+  "full_original_secrecy_certificate_replayed_in_this_verification": false,
+  "notes": [
+    "The archived 508-step secrecy certificate and its 24 reusable premises retain their existing verified status.",
+    "Eleven existential propositions are established by complete finite witnesses in the unchanged unbounded theory.",
+    "The counter-history equation is proved by rule induction; the seven-step formal certificate proves the complementary first-order counter-origin property."
+  ]
+}

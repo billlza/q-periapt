@@ -1,0 +1,196 @@
+{
+  "reference_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f",
+  "all_20_rule_schemas_checked": true,
+  "induction_statement": "CounterState(s,q,e,k)@t implies k = 1 + number of Message(s,e,q,_,_) events at times <= t",
+  "live_state_statement": "For each created session and role there is exactly one live SendState, with the same counter-history invariant",
+  "induction_dependencies": [
+    "global freshness of Fr",
+    "linear multiset rewriting",
+    "positive natural-number arithmetic"
+  ],
+  "scope": "All finite traces, arbitrary sessions, messages and epochs; structural induction with audited rule premises",
+  "finite_enumeration": false,
+  "tamarin_proof": false,
+  "rule_classes": [
+    {
+      "rule": "Identity_Key",
+      "class": "irrelevant",
+      "linear_send_inputs": 0,
+      "linear_send_outputs": 0,
+      "counter_events": 0,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Storage_Key",
+      "class": "irrelevant",
+      "linear_send_inputs": 0,
+      "linear_send_outputs": 0,
+      "counter_events": 0,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Setup",
+      "class": "initial",
+      "linear_send_inputs": 0,
+      "linear_send_outputs": 2,
+      "counter_events": 2,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Cut",
+      "class": "irrelevant",
+      "linear_send_inputs": 0,
+      "linear_send_outputs": 0,
+      "counter_events": 0,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Snapshot",
+      "class": "irrelevant",
+      "linear_send_inputs": 0,
+      "linear_send_outputs": 0,
+      "counter_events": 0,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Reveal_Identity",
+      "class": "irrelevant",
+      "linear_send_inputs": 0,
+      "linear_send_outputs": 0,
+      "counter_events": 0,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Snapshot_Signer_File",
+      "class": "irrelevant",
+      "linear_send_inputs": 0,
+      "linear_send_outputs": 0,
+      "counter_events": 0,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Reveal_Entropy",
+      "class": "irrelevant",
+      "linear_send_inputs": 0,
+      "linear_send_outputs": 0,
+      "counter_events": 0,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Key_Reservation_1",
+      "class": "irrelevant",
+      "linear_send_inputs": 0,
+      "linear_send_outputs": 0,
+      "counter_events": 0,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Offer_Signing_2",
+      "class": "irrelevant",
+      "linear_send_inputs": 0,
+      "linear_send_outputs": 0,
+      "counter_events": 0,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Offer_Commit_3",
+      "class": "irrelevant",
+      "linear_send_inputs": 0,
+      "linear_send_outputs": 0,
+      "counter_events": 0,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Response_Reservation_4",
+      "class": "irrelevant",
+      "linear_send_inputs": 0,
+      "linear_send_outputs": 0,
+      "counter_events": 0,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Response_Compute_5",
+      "class": "irrelevant",
+      "linear_send_inputs": 0,
+      "linear_send_outputs": 0,
+      "counter_events": 0,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Response_Commit_6",
+      "class": "irrelevant",
+      "linear_send_inputs": 0,
+      "linear_send_outputs": 0,
+      "counter_events": 0,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Final_Reservation_7",
+      "class": "preserve",
+      "linear_send_inputs": 1,
+      "linear_send_outputs": 1,
+      "counter_events": 1,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Final_Commit_8",
+      "class": "advance-epoch",
+      "linear_send_inputs": 1,
+      "linear_send_outputs": 1,
+      "counter_events": 1,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Receipt_Reservation_9",
+      "class": "preserve",
+      "linear_send_inputs": 1,
+      "linear_send_outputs": 1,
+      "counter_events": 1,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Receipt_Commit_0",
+      "class": "advance-epoch",
+      "linear_send_inputs": 1,
+      "linear_send_outputs": 1,
+      "counter_events": 1,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Receipt_Accept_0",
+      "class": "irrelevant",
+      "linear_send_inputs": 0,
+      "linear_send_outputs": 0,
+      "counter_events": 0,
+      "message_events": 0,
+      "obligations_checked": true
+    },
+    {
+      "rule": "Application_Message",
+      "class": "increment",
+      "linear_send_inputs": 1,
+      "linear_send_outputs": 1,
+      "counter_events": 1,
+      "message_events": 1,
+      "obligations_checked": true
+    }
+  ]
+}

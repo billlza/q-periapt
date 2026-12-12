@@ -17,22 +17,26 @@ import continuity_release_manifest as manifest
 class AdoptedSpecificationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        root=Path(__file__).resolve().parent.parent
-        cls.archive_dir = tempfile.TemporaryDirectory()
-        legacy=Path(cls.archive_dir.name).resolve()
-        fixture=root / "artifact/fixtures/continuity-0.2.0-contract-inputs.zip"
-        if hashlib.sha256(fixture.read_bytes()).hexdigest() != "2411bac1d03eb5472517836ff512745c56c6dbd456d122f237d6ffc2f15771fa":
-            raise ValueError("frozen 0.2.0 inputs differ from the verified release")
-        with zipfile.ZipFile(fixture) as archive:
-            for name in archive.namelist():
-                target=legacy / manifest.relative_path(name)
-                target.parent.mkdir(parents=True,exist_ok=True)
-                target.write_bytes(archive.read(name))
-        cls.cases=((legacy,"0_2","0.2.0"),(root,"0_2_1","0.2.1"))
-
-    @classmethod
-    def tearDownClass(cls):
-        cls.archive_dir.cleanup()
+        cls.repo_root = Path(__file__).resolve().parent.parent
+        archives = tempfile.TemporaryDirectory()
+        cls.addClassCleanup(archives.cleanup)
+        cls.cases = []
+        fixtures = (
+            ("0.2.0", "0_2", "2411bac1d03eb5472517836ff512745c56c6dbd456d122f237d6ffc2f15771fa"),
+            # Exact lock, graph and inputs from v0.2.1 (77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93).
+            ("0.2.1", "0_2_1", "d64f16ff6e0f4cd6b31029dab73bb5728858fee99ba2aba7809a833a9ff23e32"),
+        )
+        for version, suffix, digest in fixtures:
+            root = Path(archives.name).resolve() / version
+            fixture = cls.repo_root / f"artifact/fixtures/continuity-{version}-contract-inputs.zip"
+            if hashlib.sha256(fixture.read_bytes()).hexdigest() != digest:
+                raise ValueError(f"frozen {version} inputs differ from the verified release")
+            with zipfile.ZipFile(fixture) as archive:
+                for name in archive.namelist():
+                    target = root / manifest.relative_path(name)
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    target.write_bytes(archive.read(name))
+            cls.cases.append((root, suffix, version))
 
     def test_actual_frozen_graph_accepts_complete_release_identity_inputs(self):
         for root, suffix, version in self.cases:
@@ -90,9 +94,12 @@ class AdoptedSpecificationTests(unittest.TestCase):
             self.assertEqual(result["exports"], {"sdk_c": 51, "continuity_c": 158})
             self.assertFalse(result["release_claim_eligible"])
 
-    def test_locked_current_sources_interfaces_and_compiled_values_agree(self):
+    def test_locked_release_sources_interfaces_and_compiled_values_agree(self):
         for root, suffix, version in self.cases:
             with self.subTest(version=version):
+                for document in ("SPEC_LOCK", "PACKAGE_GRAPH"):
+                    path = f"docs/continuity/{document}_{suffix}.json"
+                    self.assertEqual((self.repo_root / path).read_bytes(), (root / path).read_bytes(), path)
                 self.check_interfaces(root,suffix,version)
 
     def check_interfaces(self,root,suffix,version):

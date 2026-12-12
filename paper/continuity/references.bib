@@ -94,6 +94,24 @@
   url = {https://signal.org/docs/specifications/doubleratchet/}
 }
 
+% Publisher metadata and Sections 3.2--3.4 of the updated author full version
+% checked on 2026-11-26; the ePrint history records the revision date below.
+@inproceedings{lehmann2018updatable,
+  author = {Anja Lehmann and Bj{\"o}rn Tackmann},
+  title = {Updatable Encryption with Post-Compromise Security},
+  editor = {Jesper Buus Nielsen and Vincent Rijmen},
+  booktitle = {Advances in Cryptology---EUROCRYPT 2018},
+  series = {Lecture Notes in Computer Science},
+  volume = {10822},
+  pages = {685--716},
+  year = {2018},
+  publisher = {Springer},
+  doi = {10.1007/978-3-319-78372-7_22},
+  url = {https://eprint.iacr.org/2018/118},
+  note = {Updated full version, Cryptology ePrint Archive, Paper 2018/118,
+          revised December 19, 2019}
+}
+
 @inproceedings{doubleratchet2026,
   author = {Vincent Cheval and Charlie Jacomme and Jessica Richards},
   title = {Automated Formal Analysis of {Signal}'s Double Ratchet: Attacks, Fixes and Security Proofs},
@@ -175,9 +193,108 @@
   title = {Independent Joint Replay of Multi-Epoch Symbolic Message Secrecy},
   year = {2026},
   month = nov,
-  howpublished = {Q-Periapt research artifact},
-  note = {November 4 replay; fixed repository checkpoint 228c944fc476e3e57d6c08063cacb19bca5b360e},
+  howpublished = {Q-Periapt project, internal automated replay record},
+  note = {November 4 replay of the project model; fixed repository checkpoint 228c944fc476e3e57d6c08063cacb19bca5b360e},
   url = {https://github.com/billlza/q-periapt/tree/228c944fc476e3e57d6c08063cacb19bca5b360e/research/sdk-alpha1/evidence/20261104-multi-epoch-replay}
+}
+
+% Added 2026-12-02. Publication metadata checked against the publisher or
+% conference; comparison claims checked in the author/conference versions.
+@inproceedings{alwen2019double,
+  author = {Jo{\"e}l Alwen and Sandro Coretti and Yevgeniy Dodis},
+  title = {The Double Ratchet: Security Notions, Proofs, and Modularization
+           for the {Signal} Protocol},
+  booktitle = {Advances in Cryptology---EUROCRYPT 2019},
+  series = {Lecture Notes in Computer Science},
+  volume = {11476},
+  pages = {129--158},
+  year = {2019},
+  publisher = {Springer},
+  doi = {10.1007/978-3-030-17653-2_5},
+  url = {https://cims.nyu.edu/~dodis/ps/signal.pdf}
+}
+
+@inproceedings{poettering2018bidirectional,
+  author = {Bertram Poettering and Paul R{\"o}sler},
+  title = {Towards Bidirectional Ratcheted Key Exchange},
+  booktitle = {Advances in Cryptology---CRYPTO 2018},
+  series = {Lecture Notes in Computer Science},
+  volume = {10991},
+  pages = {3--32},
+  year = {2018},
+  publisher = {Springer},
+  doi = {10.1007/978-3-319-96884-1_1},
+  url = {https://link.springer.com/chapter/10.1007/978-3-319-96884-1_1}
+}
+
+@inproceedings{ristenpart2010reset,
+  author = {Thomas Ristenpart and Scott Yilek},
+  title = {When Good Randomness Goes Bad: Virtual Machine Reset
+           Vulnerabilities and Hedging Deployed Cryptography},
+  booktitle = {Network and Distributed System Security Symposium (NDSS 2010)},
+  year = {2010},
+  publisher = {Internet Society},
+  url = {https://www.ndss-symposium.org/ndss2010/when-good-randomness-goes-bad-virtual-machine-reset-vulnerabilities-and-hedging-deployed/}
+}
+
+@misc{stebila2024pq3,
+  author = {Douglas Stebila},
+  title = {Security Analysis of the {iMessage} {PQ3} Protocol},
+  year = {2024},
+  month = feb,
+  howpublished = {Author-hosted security analysis},
+  note = {February 27, 2024},
+  url = {https://www.douglas.stebila.ca/files/research/papers/Apple-Stebila24.pdf}
+}
+
+@inproceedings{linker2025pq3,
+  author = {Felix Linker and Ralf Sasse and David Basin},
+  title = {A Formal Analysis of Apple's {iMessage} {PQ3} Protocol},
+  booktitle = {34th USENIX Security Symposium (USENIX Security 25)},
+  year = {2025},
+  month = aug,
+  pages = {5015--5034},
+  publisher = {USENIX Association},
+  url = {https://www.usenix.org/conference/usenixsecurity25/presentation/linker}
+}
+
+@inproceedings{pqxdh2024,
+  author = {Karthikeyan Bhargavan and Charlie Jacomme and Franziskus Kiefer
+            and Rolfe Schmidt},
+  title = {Formal Verification of the {PQXDH} Post-Quantum Key Agreement
+           Protocol for End-to-End Secure Messaging},
+  booktitle = {33rd USENIX Security Symposium (USENIX Security 24)},
+  year = {2024},
+  month = aug,
+  pages = {469--486},
+  publisher = {USENIX Association},
+  url = {https://www.usenix.org/conference/usenixsecurity24/presentation/bhargavan}
+}
+
+@inproceedings{cremers2020clone,
+  author = {Cas Cremers and Jaiden Fairoze and Benjamin Kiesl and Aurora Naska},
+  title = {Clone Detection in Secure Messaging: Improving
+           Post-Compromise Security in Practice},
+  booktitle = {Proceedings of the 2020 ACM SIGSAC Conference on Computer
+               and Communications Security},
+  year = {2020},
+  publisher = {ACM},
+  doi = {10.1145/3372297.3423354},
+  url = {https://people.cispa.io/cas.cremers/downloads/papers/CFKN2020-messaging_cloning.pdf}
+}
+
+@inproceedings{choi2021self,
+  author = {Gwangbae Choi and F. Bet{\"u}l Durak and Serge Vaudenay},
+  title = {Post-Compromise Security in Self-Encryption},
+  booktitle = {2nd Conference on Information-Theoretic Cryptography (ITC 2021)},
+  series = {Leibniz International Proceedings in Informatics (LIPIcs)},
+  volume = {199},
+  pages = {25:1--25:23},
+  year = {2021},
+  editor = {Stefano Tessaro},
+  publisher = {Schloss Dagstuhl---Leibniz-Zentrum f{\"u}r Informatik},
+  doi = {10.4230/LIPIcs.ITC.2021.25},
+  url = {https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITC.2021.25}
 }
 
 
@@ -416,4 +533,135 @@
   doi = {10.1007/978-3-031-30620-4_4},
   url = {https://eprint.iacr.org/2024/727},
   note = {Revised author version, Cryptology ePrint Archive, Paper 2024/727}
+}
+@misc{sesame2017,
+  author = {Moxie Marlinspike and Trevor Perrin},
+  title = {The {Sesame} Algorithm: Session Management for Asynchronous Message Encryption},
+  year = {2017},
+  month = apr,
+  howpublished = {Signal specification},
+  note = {Revision 2, April 14, 2017. Trevor Perrin (editor)},
+  url = {https://signal.org/docs/specifications/sesame/}
+}
+
+@misc{whatsapp2021multidevice,
+  key = {Meta},
+  title = {How {WhatsApp} Enables Multi-Device Capability},
+  year = {2021},
+  month = jul,
+  howpublished = {Engineering at Meta},
+  note = {July 14, 2021},
+  url = {https://engineering.fb.com/2021/07/14/security/whatsapp-multi-device/}
+}
+
+@misc{sqliteWal,
+  author = {{SQLite developers}},
+  year = {n.d.},
+  title = {Write-Ahead Logging},
+  howpublished = {SQLite documentation},
+  url = {https://www.sqlite.org/wal.html},
+  note = {Accessed 25 November 2026}
+}
+
+@misc{sqliteSynchronous,
+  author = {{SQLite developers}},
+  year = {n.d.},
+  title = {{PRAGMA} Statements: synchronous},
+  howpublished = {SQLite documentation},
+  url = {https://www.sqlite.org/pragma.html#pragma_synchronous},
+  note = {Accessed 25 November 2026}
+}
+
+@misc{sqliteTransactions,
+  author = {{SQLite developers}},
+  year = {n.d.},
+  title = {Transaction},
+  howpublished = {SQLite documentation},
+  url = {https://www.sqlite.org/lang_transaction.html},
+  note = {Accessed 25 November 2026}
+}
+
+@misc{sqliteWalInterface,
+  author = {{SQLite developers}},
+  year = {n.d.},
+  title = {{SQLite} Write-Ahead-Log Interface: src/wal.h},
+  howpublished = {SQLite source code, official GitHub mirror},
+  url = {https://github.com/sqlite/sqlite/blob/b5fb535663df6593c749cb48d1f5d5672988d959/src/wal.h},
+  note = {Accessed 25 November 2026}
+}
+
+@misc{sqlcipherDesign,
+  author = {{Zetetic}},
+  year = {n.d.},
+  title = {{SQLCipher} Design},
+  howpublished = {SQLCipher documentation},
+  url = {https://www.zetetic.net/sqlcipher/design/},
+  note = {Accessed 25 November 2026}
+}
+
+@misc{wcdb,
+  author = {{Tencent}},
+  year = {n.d.},
+  title = {{WCDB}: A Cross-Platform Database Framework Developed by {WeChat}},
+  howpublished = {Official source repository and documentation},
+  url = {https://github.com/Tencent/wcdb},
+  note = {Accessed 25 November 2026}
+}
+
+@inproceedings{cfhl2021,
+  author = {Kai-Min Chung and Serge Fehr and Yu-Hsuan Huang and Tai-Ning Liao},
+  title = {On the Compressed-Oracle Technique, and Post-Quantum Security of Proofs of Sequential Work},
+  editor = {Anne Canteaut and Fran{\c{c}}ois-Xavier Standaert},
+  booktitle = {Advances in Cryptology---EUROCRYPT 2021, Proceedings, Part II},
+  series = {Lecture Notes in Computer Science},
+  volume = {12697},
+  pages = {598--629},
+  year = {2021},
+  publisher = {Springer},
+  doi = {10.1007/978-3-030-77886-6_21},
+  url = {https://ir.cwi.nl/pub/31044/31044.pdf},
+  note = {Full author version, Theorem 5.29}
+}
+
+@misc{qperiaptPreprint2026,
+  author = {Ziang Li},
+  title = {Proof-to-Byte: Assumption-Minimal, Cross-Substrate Binding Assurance for {PQ/T} Hybrid {KEMs}},
+  year = {2026},
+  howpublished = {Unpublished preprint draft},
+  url = {https://github.com/billlza/q-periapt/blob/1aedb458d65f2147bd7b5db32d7748a76ff6b7dc/paper/continuity/artifacts/preprints/qperiapt/prepared/q-periapt.tex},
+  note = {Prepared 2 December 2026 from the historical source snapshot at 228c944f; original sources and preservation records accompany the draft}
+}
+
+@misc{skybridgePreprint2026,
+  author = {Zi'ang Li and Peng Liu},
+  title = {{SkyBridge Compass}: A Crypto-Agile {P2P} Handshake Framework for Remote Desktop and File Transfer with Auditable Downgrade Policy and Post-Quantum Readiness},
+  year = {2026},
+  howpublished = {Unpublished preprint draft},
+  url = {https://github.com/billlza/q-periapt/blob/1aedb458d65f2147bd7b5db32d7748a76ff6b7dc/paper/continuity/artifacts/preprints/skybridge/prepared/skybridge-main.tex},
+  note = {Prepared 2 December 2026 from the historical source snapshot at d49d2a9e; the revised supplement and original sources accompany the draft}
+}
+
+@article{abdikenov2026custody,
+  author = {Abdikenov, Beibit and Jussupova, Gul and Rzayeva, Leila and Nyssanov, Nursultan and Zhankulov, Daniyar},
+  title = {Revocable Threshold Custody of Encrypted Messaging State: Placement, Representation and Recovery on Measured Relays},
+  journal = {Information},
+  volume = {17},
+  number = {12},
+  pages = {1219},
+  year = {2026},
+  doi = {10.3390/info17121219}
+}
+
+% Original paper and publisher bibliography checked 9 December 2026.
+@article{montgomery1985,
+  author = {Peter L. Montgomery},
+  title = {Modular Multiplication Without Trial Division},
+  journal = {Mathematics of Computation},
+  volume = {44},
+  number = {170},
+  pages = {519--521},
+  year = {1985},
+  month = apr,
+  doi = {10.1090/S0025-5718-1985-0777282-X},
+  url = {https://www.ams.org/mcom/1985-44-170/S0025-5718-1985-0777282-X/S0025-5718-1985-0777282-X.pdf}
 }

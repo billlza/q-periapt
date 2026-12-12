@@ -1,0 +1,8 @@
+
+restriction Completion_No_Control_Receives:
+  "All s e role kind wire #i. WireReceived(s,e,role,kind,wire)@i ==> F"
+
+restriction Completion_One_Application:
+  "All s e role key payload s2 e2 role2 key2 payload2 #i #j.
+    Message(s,e,role,key,payload)@i
+    & Message(s2,e2,role2,key2,payload2)@j ==> #i = #j"

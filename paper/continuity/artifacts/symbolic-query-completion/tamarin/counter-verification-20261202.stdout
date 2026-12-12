@@ -1,0 +1,12 @@
+
+==============================================================================
+summary of summaries:
+
+analyzed: /workspace/scratch/8346de29aa48/q-periapt/paper/continuity/artifacts/symbolic-query-completion/tamarin/counter-unrestricted-replay.proof.spthy
+
+  output:          /workspace/scratch/8346de29aa48/q-periapt/paper/continuity/artifacts/symbolic-query-completion/tamarin/counter-verification-20261202.proof.spthy
+  processing time: 55.87s
+  
+  initial_epoch_counter_is_zero (all-traces): falsified - found trace (18 steps)
+
+==============================================================================

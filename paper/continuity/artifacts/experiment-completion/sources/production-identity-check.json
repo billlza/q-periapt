@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "source_commit": "358b921ab3469ce49f166633fc9a762ff6ed7e3d",
+  "unchanged_original_source_files": 623,
+  "manifest_only_changes": [
+    {
+      "path": "Cargo.lock",
+      "before_sha256": "b3f7403faca9c95c0f77d5abb6ce732bb9b89c1a4c72ad6ba6e58f533e0af3d9",
+      "after_sha256": "80ee2f22b3dfd7ec76a5824a7b6aa1edd7f27f489a0a9abc3e8b8abd8c95eb5f",
+      "reason": "retained primitive harness lock"
+    },
+    {
+      "path": "Cargo.toml",
+      "before_sha256": "6fa5cfc4a07a74f78c1f85ad8e41bbd9f1e0577843eea26f880034c2f9af4a67",
+      "after_sha256": "852e6d6c125e92ad1542fba700241196346ee57396fb077416a1d32b97865d16",
+      "reason": "workspace source-closure membership only"
+    }
+  ],
+  "binaries": {
+    "sweep": {
+      "sha256": "8ac5e38cbc20636cca257b40df583b6fa8385688a3b725fe85124ebb2c4c69fa",
+      "bytes": 24795288
+    },
+    "delivery": {
+      "sha256": "5646ca7ddd7812872c362cb5fe44378d65b67384c9ffcd2e7abc1ae6de44ed5f",
+      "bytes": 3315720
+    }
+  }
+}

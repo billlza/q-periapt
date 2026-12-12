@@ -1,0 +1,12 @@
+
+==============================================================================
+summary of summaries:
+
+analyzed: /workspace/scratch/8346de29aa48/q-periapt/paper/continuity/artifacts/symbolic-query-completion/tamarin/initial-counter-origin-replay.proof.spthy
+
+  output:          /workspace/scratch/8346de29aa48/q-periapt/paper/continuity/artifacts/symbolic-query-completion/tamarin/origin-verification-20261202.proof.spthy
+  processing time: 54.42s
+  
+  initial_epoch_counter_origin (all-traces): verified (7 steps)
+
+==============================================================================

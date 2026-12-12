@@ -1,0 +1,17 @@
+{
+  "command": [
+    "/workspace/scratch/8346de29aa48/experiment-work/toolchain/cargo/bin/cargo",
+    "+1.98.1",
+    "test",
+    "--no-run",
+    "--lib",
+    "--locked",
+    "--release",
+    "--manifest-path",
+    "/workspace/scratch/8346de29aa48/experiment-work/native/protocol-source/research/continuity-identity-candidate/Cargo.toml"
+  ],
+  "exit_code": 0,
+  "start_utc": "2026-12-02T10:35:04.010135+00:00",
+  "end_utc": "2026-12-02T10:39:30.919545+00:00",
+  "diagnostics": []
+}

@@ -1,0 +1,1430 @@
+theory ContinuityMultiEpochRecoveryProjection
+
+begin
+
+// Function signature and definition of the equational theory E
+
+builtins: natural-numbers
+functions: decap/2, fst/1, h/1, kemct/2, kempk/1, pair/2, pk/1, scope/6,
+           scope_context/1, scope_epoch/1, scope_parent/1, scope_role/1,
+           scope_session/1, scope_target/1, sdec/2, senc/2, sign/2, snd/1, true/0,
+           verify/3
+equations:
+    decap(x, kemct(kempk(x), y)) = y,
+    fst(<x.1, x.2>) = x.1,
+    scope_context(scope(s, context, epoch, target, role, parent)) = context,
+    scope_epoch(scope(s, context, epoch, target, role, parent)) = epoch,
+    scope_parent(scope(s, context, epoch, target, role, parent)) = parent,
+    scope_role(scope(s, context, epoch, target, role, parent)) = role,
+    scope_session(scope(s, context, epoch, target, role, parent)) = s,
+    scope_target(scope(s, context, epoch, target, role, parent)) = target,
+    sdec(senc(x.1, x.2), x.2) = x.1,
+    snd(<x.1, x.2>) = x.2,
+    verify(sign(x.1, x.2), x.1, pk(x.2)) = true
+
+/* looping facts with injective instances: PositionedPhaseState/7 */
+
+rule (modulo E) Identity_Key:
+   [ Fr( ~signer ) ]
+  --[ SigningSecret( ~signer ) ]->
+   [ !IdentityKey( ~signer ), Out( pk(~signer) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Storage_Key:
+   [ Fr( ~wrapping ) ] --> [ !StorageKey( ~wrapping ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Setup:
+   [
+   !IdentityKey( sa )[no_precomp], !IdentityKey( sb )[no_precomp],
+   !StorageKey( wa )[no_precomp], !StorageKey( wb )[no_precomp],
+   In( context ), Fr( ~sid ), Fr( ~old ), Fr( ~phase_owner_a ),
+   Fr( ~phase_owner_b )
+   ]
+  --[
+  Setup( ~sid ), SessionKeys( ~sid, sa, sb ),
+  SessionStorage( ~sid, wa, wb ),
+  ReadyState( ~sid, 'A', %1, ~old, h(<'genesis', ~sid, context>) ),
+  ReadyState( ~sid, 'B', %1, ~old, h(<'genesis', ~sid, context>) ),
+  CounterState( ~sid, 'A', %1, %1 ), CounterState( ~sid, 'B', %1, %1 ),
+  PhaseMarker( ~phase_owner_a, ~sid, 'A', %1, 'Ready' ),
+  PhaseMarker( ~phase_owner_b, ~sid, 'B', %1, 'Ready' ),
+  PhaseStepMarker( ~phase_owner_a, ~sid, 'A', %1, 'Ready', %1 ),
+  PhaseStepMarker( ~phase_owner_b, ~sid, 'B', %1, 'Ready', %1 ),
+  ProducedSendRoot( ~sid, 'A', %1, ~old ),
+  ProducedSendRoot( ~sid, 'B', %1, ~old ),
+  ProducedPhaseRoot( ~sid, 'A', %1, 'Ready', ~old ),
+  ProducedPhaseRoot( ~sid, 'B', %1, 'Ready', ~old ),
+  InitialPhaseRoot( ~sid, ~old )
+  ]->
+   [
+   !Context( ~sid, context ), !Signer( ~sid, 'A', sa ),
+   !Signer( ~sid, 'B', sb ), !Pinned( ~sid, 'A', pk(sa) ),
+   !Pinned( ~sid, 'B', pk(sb) ), !Wrap( ~sid, 'A', wa ),
+   !Wrap( ~sid, 'B', wb ), !SignerFile( ~sid, 'A', sa ),
+   !SignerFile( ~sid, 'B', sb ), !Peers( ~sid, 'A', 'B' ),
+   !Peers( ~sid, 'B', 'A' ),
+   PositionedPhaseState( ~phase_owner_a, ~sid, 'A', %1, 'Ready',
+                         <h(<'genesis', ~sid, context>), ~old, 'A'>, %1
+   ),
+   PositionedPhaseState( ~phase_owner_b, ~sid, 'B', %1, 'Ready',
+                         <h(<'genesis', ~sid, context>), ~old, 'A'>, %1
+   ),
+   SendState( ~sid, 'A', %1, ~old, 'initial-offer', 'initial-response', %1
+   ),
+   SendState( ~sid, 'B', %1, ~old, 'initial-offer', 'initial-response', %1
+   ),
+   SendPermit( ~sid, 'A' ), SendPermit( ~sid, 'B' ), CutPermit( ~sid ),
+   !ApplicationEpoch( ~sid, %1 ),
+   Out( <~sid, context, ~old, pk(sa), pk(sb)> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Cut:
+   [
+   CutPermit( s )[no_precomp], !Wrap( s, 'A', wa )[no_precomp],
+   !Wrap( s, 'B', wb )[no_precomp]
+   ]
+  --[ Cut( s ), WrappingKeyLeak( wa ), WrappingKeyLeak( wb ) ]->
+   [ Out( <wa, wb> ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Snapshot:
+   [
+   !Stored( s, role, %epoch, phase, revision, plaintext )[no_precomp],
+   !Wrap( s, role, wrapping )[no_precomp]
+   ]
+  --[
+  Snapshot( s, role, %epoch, revision ),
+  CapturedPhase( s, role, %epoch, phase )
+  ]->
+   [
+   Out( senc(<'record', s, role, %epoch, phase, revision, plaintext>,
+             wrapping)
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Identity:
+   [ !Signer( s, role, key )[no_precomp] ]
+  --[ IdentityLeak( s, role ), IdentityKeyLeak( key ) ]->
+   [ Out( key ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Snapshot_Signer_File:
+   [
+   !SignerFile( s, role, key )[no_precomp],
+   !Wrap( s, role, wrapping )[no_precomp]
+   ]
+  --[
+  IdentityLeak( s, role ), IdentityKeyLeak( key ),
+  SignerFileCaptured( s, role )
+  ]->
+   [ Out( senc(<'signer', s, role, key>, h(<'signing-owner', wrapping>)) ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Reveal_Entropy:
+   [ !Entropy( s, %epoch, kind, coins )[no_precomp] ]
+  --[ EntropyLeak( s, %epoch, kind ) ]->
+   [ Out( coins ) ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Key_Reservation_1:
+   [
+   PositionedPhaseState( phase_owner, s, p, %n, 'Ready', <parent, old, p>,
+                         %phase_step_count
+   )[no_precomp],
+   !Wrap( s, p, wrapping )[no_precomp], Fr( ~key ), Fr( ~rev )
+   ]
+  --[
+  KeyReserved( s, (%n%+%1), p ), GenerationSecret( s, (%n%+%1), ~key ),
+  RootBefore( s, p, (%n%+%1), old, parent ),
+  Saved( s, p, (%n%+%1), ~rev, '1' ),
+  PhaseMarker( phase_owner, s, p, %n, 'Offer1' ),
+  PhaseStepMarker( phase_owner, s, p, %n, 'Offer1', (%phase_step_count%+%1)
+  ),
+  ProducedPhaseRoot( s, p, %n, 'Offer1', old )
+  ]->
+   [
+   PositionedPhaseState( phase_owner, s, p, %n, 'Offer1',
+                         <parent, old, ~key>, (%phase_step_count%+%1)
+   ),
+   !Entropy( s, (%n%+%1), 'generation', ~key ),
+   !Stored( s, p, (%n%+%1), '1', ~rev, <%n, parent, old, ~key> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Offer_Signing_2:
+   [
+   PositionedPhaseState( phase_owner, s, p, %n, 'Offer1',
+                         <parent, old, key>, %phase_step_count
+   )[no_precomp],
+   !Wrap( s, p, wrapping )[no_precomp], Fr( ~rev )
+   ]
+  --[
+  Saved( s, p, (%n%+%1), ~rev, '2' ),
+  PhaseMarker( phase_owner, s, p, %n, 'Offer2' ),
+  PhaseStepMarker( phase_owner, s, p, %n, 'Offer2', (%phase_step_count%+%1)
+  ),
+  ProducedPhaseRoot( s, p, %n, 'Offer2', old )
+  ]->
+   [
+   PositionedPhaseState( phase_owner, s, p, %n, 'Offer2',
+                         <parent, old, key>, (%phase_step_count%+%1)
+   ),
+   !Stored( s, p, (%n%+%1), '2', ~rev, <%n, parent, old, key> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Offer_Commit_3:
+   [
+   PositionedPhaseState( phase_owner, s, p, %n, 'Offer2',
+                         <parent, old, key>, %phase_step_count
+   )[no_precomp],
+   !Context( s, context )[no_precomp], !Signer( s, p, signer )[no_precomp],
+   !Wrap( s, p, wrapping )[no_precomp], Fr( ~rev )
+   ]
+  --[
+  WireSent( s, (%n%+%1), p, 'offer',
+            <<'offer', scope(s, context, %n, (%n%+%1), p, parent), kempk(key)>, 
+             sign(<'offer', scope(s, context, %n, (%n%+%1), p, parent), kempk(key)>,
+                  signer)
+            >
+  ),
+  OfferCommitted( s, (%n%+%1), p ), Saved( s, p, (%n%+%1), ~rev, '3' ),
+  PhaseMarker( phase_owner, s, p, %n, 'Offer3' ),
+  PhaseStepMarker( phase_owner, s, p, %n, 'Offer3', (%phase_step_count%+%1)
+  ),
+  ProducedPhaseRoot( s, p, %n, 'Offer3', old )
+  ]->
+   [
+   PositionedPhaseState( phase_owner, s, p, %n, 'Offer3',
+                         <parent, old, key, 
+                          <'offer', scope(s, context, %n, (%n%+%1), p, parent), kempk(key)>, 
+                          sign(<'offer', scope(s, context, %n, (%n%+%1), p, parent), kempk(key)>,
+                               signer)
+                         >,
+                         (%phase_step_count%+%1)
+   ),
+   !Stored( s, p, (%n%+%1), '3', ~rev,
+            <%n, parent, old, key, 
+             <'offer', scope(s, context, %n, (%n%+%1), p, parent), kempk(key)>, 
+             sign(<'offer', scope(s, context, %n, (%n%+%1), p, parent), kempk(key)>,
+                  signer)
+            >
+   ),
+   Out( <<'offer', scope(s, context, %n, (%n%+%1), p, parent), kempk(key)>, 
+         sign(<'offer', scope(s, context, %n, (%n%+%1), p, parent), kempk(key)>,
+              signer)
+        >
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Response_Reservation_4:
+   [
+   PositionedPhaseState( phase_owner, s, r, %n, 'Ready', <parent, old, p>,
+                         %phase_step_count
+   )[no_precomp],
+   !Peers( s, p, r )[no_precomp], !Context( s, context )[no_precomp],
+   !Pinned( s, p, vk )[no_precomp], !Wrap( s, r, wrapping )[no_precomp],
+   In( <<'offer', scope(s, context, %n, (%n%+%1), p, parent), peer>, sig> ),
+   Fr( ~coins ), Fr( ~rev )
+   ]
+  --[
+  WireReceived( s, (%n%+%1), r, 'offer',
+                <<'offer', scope(s, context, %n, (%n%+%1), p, parent), peer>, sig>
+  ),
+  Eq( verify(sig,
+             <'offer', scope(s, context, %n, (%n%+%1), p, parent), peer>, vk),
+      true
+  ),
+  EncapReserved( s, (%n%+%1), r ),
+  EncapsulationSecret( s, (%n%+%1), peer, ~coins ),
+  RootBefore( s, r, (%n%+%1), old, parent ),
+  Saved( s, r, (%n%+%1), ~rev, '4' ),
+  PhaseMarker( phase_owner, s, r, %n, 'Response4' ),
+  PhaseStepMarker( phase_owner, s, r, %n, 'Response4',
+                   (%phase_step_count%+%1)
+  ),
+  ProducedPhaseRoot( s, r, %n, 'Response4', old )
+  ]->
+   [
+   PositionedPhaseState( phase_owner, s, r, %n, 'Response4',
+                         <p, parent, old, 
+                          <<'offer', scope(s, context, %n, (%n%+%1), p, parent), peer>, sig>, 
+                          peer, ~coins>,
+                         (%phase_step_count%+%1)
+   ),
+   !Entropy( s, (%n%+%1), 'encapsulation', ~coins ),
+   !Stored( s, r, (%n%+%1), '4', ~rev,
+            <%n, parent, old, 
+             <<'offer', scope(s, context, %n, (%n%+%1), p, parent), peer>, sig>, 
+             ~coins>
+   )
+   ]
+
+  /*
+  rule (modulo AC) Response_Reservation_4:
+     [
+     PositionedPhaseState( phase_owner, s, r, %n, 'Ready', <parent, old, p>,
+                           %phase_step_count
+     )[no_precomp],
+     !Peers( s, p, r )[no_precomp], !Context( s, context )[no_precomp],
+     !Pinned( s, p, vk )[no_precomp], !Wrap( s, r, wrapping )[no_precomp],
+     In( <<'offer', scope(s, context, %n, (%n%+%1), p, parent), peer>, sig> ),
+     Fr( ~coins ), Fr( ~rev )
+     ]
+    --[
+    WireReceived( s, (%n%+%1), r, 'offer',
+                  <<'offer', scope(s, context, %n, (%n%+%1), p, parent), peer>, sig>
+    ),
+    Eq( z, true ), EncapReserved( s, (%n%+%1), r ),
+    EncapsulationSecret( s, (%n%+%1), peer, ~coins ),
+    RootBefore( s, r, (%n%+%1), old, parent ),
+    Saved( s, r, (%n%+%1), ~rev, '4' ),
+    PhaseMarker( phase_owner, s, r, %n, 'Response4' ),
+    PhaseStepMarker( phase_owner, s, r, %n, 'Response4',
+                     (%phase_step_count%+%1)
+    ),
+    ProducedPhaseRoot( s, r, %n, 'Response4', old )
+    ]->
+     [
+     PositionedPhaseState( phase_owner, s, r, %n, 'Response4',
+                           <p, parent, old, 
+                            <<'offer', scope(s, context, %n, (%n%+%1), p, parent), peer>, sig>, 
+                            peer, ~coins>,
+                           (%phase_step_count%+%1)
+     ),
+     !Entropy( s, (%n%+%1), 'encapsulation', ~coins ),
+     !Stored( s, r, (%n%+%1), '4', ~rev,
+              <%n, parent, old, 
+               <<'offer', scope(s, context, %n, (%n%+%1), p, parent), peer>, sig>, 
+               ~coins>
+     )
+     ]
+    variants (modulo AC)
+    1. context
+             = context.34
+       p     = p.36
+       parent
+             = parent.37
+       peer  = peer.38
+       s     = s.41
+       sig   = sig.42
+       vk    = vk.43
+       z     = verify(sig.42,
+                      <'offer', scope(s.41, context.34, %n.45, (%n.45%+%1), p.36, parent.37), 
+                       peer.38>,
+                      vk.43)
+       %n    = %n.45
+    
+    2. context
+             = context.108
+       p     = p.110
+       parent
+             = parent.111
+       peer  = peer.112
+       s     = s.115
+       sig   = sign(<'offer', 
+                     scope(s.115, context.108, %n.119, (%n.119%+%1), p.110, parent.111), 
+                     peer.112>,
+                    x.212)
+       vk    = pk(x.212)
+       z     = true
+       %n    = %n.119
+  */
+
+rule (modulo E) Response_Compute_5:
+   [
+   PositionedPhaseState( phase_owner, s, r, %n, 'Response4',
+                         <p, parent, old, offer, peer, coins>, %phase_step_count
+   )[no_precomp],
+   !Context( s, context )[no_precomp], !Wrap( s, r, wrapping )[no_precomp],
+   Fr( ~rev )
+   ]
+  --[
+  ResponseRoot( s, (%n%+%1), r, old,
+                h(<'pending-root', old, coins, 
+                   h(<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                      kemct(peer, coins)>)
+                  >)
+  ),
+  Saved( s, r, (%n%+%1), ~rev, '5' ),
+  PhaseMarker( phase_owner, s, r, %n, 'Response5' ),
+  PhaseStepMarker( phase_owner, s, r, %n, 'Response5',
+                   (%phase_step_count%+%1)
+  ),
+  ProducedPhaseRoot( s, r, %n, 'Response5', old ),
+  ProducedPhaseRoot( s, r, %n, 'Response5',
+                     h(<'pending-root', old, coins, 
+                        h(<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                           kemct(peer, coins)>)
+                       >)
+  )
+  ]->
+   [
+   PositionedPhaseState( phase_owner, s, r, %n, 'Response5',
+                         <p, parent, old, offer, 
+                          <'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                           kemct(peer, coins)>, 
+                          h(<'pending-root', old, coins, 
+                             h(<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                                kemct(peer, coins)>)
+                            >)
+                         >,
+                         (%phase_step_count%+%1)
+   ),
+   !Stored( s, r, (%n%+%1), '5', ~rev,
+            <%n, parent, old, offer, 
+             <'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+              kemct(peer, coins)>, 
+             h(<'pending-root', old, coins, 
+                h(<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                   kemct(peer, coins)>)
+               >)
+            >
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Response_Commit_6:
+   [
+   PositionedPhaseState( phase_owner, s, r, %n, 'Response5',
+                         <p, parent, old, offer, core, root>, %phase_step_count
+   )[no_precomp],
+   !Signer( s, r, signer )[no_precomp], !Wrap( s, r, wrapping )[no_precomp],
+   Fr( ~rev )
+   ]
+  --[
+  WireSent( s, (%n%+%1), r, 'response',
+            <<core, h(<'response-confirmation', root, core>)>, 
+             sign(<core, h(<'response-confirmation', root, core>)>, signer)>
+  ),
+  ResponseCommitted( s, (%n%+%1), r ), Saved( s, r, (%n%+%1), ~rev, '6' ),
+  PhaseMarker( phase_owner, s, r, %n, 'Response6' ),
+  PhaseStepMarker( phase_owner, s, r, %n, 'Response6',
+                   (%phase_step_count%+%1)
+  ),
+  ProducedPhaseRoot( s, r, %n, 'Response6', old ),
+  ProducedPhaseRoot( s, r, %n, 'Response6', root )
+  ]->
+   [
+   PositionedPhaseState( phase_owner, s, r, %n, 'Response6',
+                         <p, parent, old, offer, 
+                          <<core, h(<'response-confirmation', root, core>)>, 
+                           sign(<core, h(<'response-confirmation', root, core>)>, signer)>, 
+                          root>,
+                         (%phase_step_count%+%1)
+   ),
+   !Stored( s, r, (%n%+%1), '6', ~rev,
+            <%n, parent, old, offer, 
+             <<core, h(<'response-confirmation', root, core>)>, 
+              sign(<core, h(<'response-confirmation', root, core>)>, signer)>, 
+             root>
+   ),
+   Out( <<core, h(<'response-confirmation', root, core>)>, 
+         sign(<core, h(<'response-confirmation', root, core>)>, signer)>
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Final_Reservation_7:
+   [
+   PositionedPhaseState( phase_owner, s, p, %n, 'Offer3',
+                         <parent, old, key, offer>, %phase_step_count
+   )[no_precomp],
+   !Peers( s, p, r )[no_precomp], !Context( s, context )[no_precomp],
+   !Pinned( s, r, vk )[no_precomp], !Wrap( s, p, wrapping )[no_precomp],
+   In( <
+        <<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>, 
+         tag>, 
+        sig>
+   ),
+   SendState( s, p, %n, old, old_offer, old_response, %closing )[+,
+                                                                 no_precomp],
+   SendPermit( s, p )[no_precomp], Fr( ~rev )
+   ]
+  --[
+  WireReceived( s, (%n%+%1), p, 'response',
+                <
+                 <<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>, 
+                  tag>, 
+                 sig>
+  ),
+  Eq( verify(sig,
+             <<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>, 
+              tag>,
+             vk),
+      true
+  ),
+  Eq( tag,
+      h(<'response-confirmation', 
+         h(<'pending-root', old, decap(key, ct), 
+            h(<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>)
+           >), 
+         'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>)
+  ),
+  AcceptedRoot( s, (%n%+%1), p, old,
+                h(<'pending-root', old, decap(key, ct), 
+                   h(<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>)
+                  >)
+  ),
+  Saved( s, p, (%n%+%1), ~rev, '7' ), CounterState( s, p, %n, %closing ),
+  PhaseMarker( phase_owner, s, p, %n, 'Final7' ),
+  PhaseStepMarker( phase_owner, s, p, %n, 'Final7', (%phase_step_count%+%1)
+  ),
+  ProducedSendRoot( s, p, %n, old ),
+  ProducedPhaseRoot( s, p, %n, 'Final7', old ),
+  ProducedPhaseRoot( s, p, %n, 'Final7',
+                     h(<'pending-root', old, decap(key, ct), 
+                        h(<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>)
+                       >)
+  )
+  ]->
+   [
+   PositionedPhaseState( phase_owner, s, p, %n, 'Final7',
+                         <r, parent, old, offer, 
+                          <
+                           <<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>, 
+                            tag>, 
+                           sig>, 
+                          h(<'pending-root', old, decap(key, ct), 
+                             h(<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>)
+                            >), 
+                          <
+                           <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                            h(<
+                               <<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>, 
+                                tag>, 
+                               sig>), 
+                            %closing>, 
+                           h(<'final-confirmation', 
+                              h(<'pending-root', old, decap(key, ct), 
+                                 h(<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>)
+                                >), 
+                              'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                              h(<
+                                 <<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>, 
+                                  tag>, 
+                                 sig>), 
+                              %closing>)
+                          >, 
+                          %closing>,
+                         (%phase_step_count%+%1)
+   ),
+   SendState( s, p, %n, old, old_offer, old_response, %closing ),
+   !Stored( s, p, (%n%+%1), '7', ~rev,
+            <%n, parent, old, offer, 
+             <
+              <<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>, 
+               tag>, 
+              sig>, 
+             h(<'pending-root', old, decap(key, ct), 
+                h(<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>)
+               >), 
+             <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+              h(<
+                 <<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>, 
+                  tag>, 
+                 sig>), 
+              %closing>, 
+             h(<'final-confirmation', 
+                h(<'pending-root', old, decap(key, ct), 
+                   h(<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>)
+                  >), 
+                'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                h(<
+                   <<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>, 
+                    tag>, 
+                   sig>), 
+                %closing>)
+            >
+   )
+   ]
+
+  /*
+  rule (modulo AC) Final_Reservation_7:
+     [
+     PositionedPhaseState( phase_owner, s, p, %n, 'Offer3',
+                           <parent, old, key, offer>, %phase_step_count
+     )[no_precomp],
+     !Peers( s, p, r )[no_precomp], !Context( s, context )[no_precomp],
+     !Pinned( s, r, vk )[no_precomp], !Wrap( s, p, wrapping )[no_precomp],
+     In( <
+          <<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>, 
+           tag>, 
+          sig>
+     ),
+     SendState( s, p, %n, old, old_offer, old_response, %closing )[+,
+                                                                   no_precomp],
+     SendPermit( s, p )[no_precomp], Fr( ~rev )
+     ]
+    --[
+    WireReceived( s, (%n%+%1), p, 'response',
+                  <
+                   <<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>, 
+                    tag>, 
+                   sig>
+    ),
+    Eq( z.1, true ),
+    Eq( tag,
+        h(<'response-confirmation', 
+           h(<'pending-root', old, z, 
+              h(<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>)
+             >), 
+           'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>)
+    ),
+    AcceptedRoot( s, (%n%+%1), p, old,
+                  h(<'pending-root', old, z, 
+                     h(<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>)
+                    >)
+    ),
+    Saved( s, p, (%n%+%1), ~rev, '7' ), CounterState( s, p, %n, %closing ),
+    PhaseMarker( phase_owner, s, p, %n, 'Final7' ),
+    PhaseStepMarker( phase_owner, s, p, %n, 'Final7', (%phase_step_count%+%1)
+    ),
+    ProducedSendRoot( s, p, %n, old ),
+    ProducedPhaseRoot( s, p, %n, 'Final7', old ),
+    ProducedPhaseRoot( s, p, %n, 'Final7',
+                       h(<'pending-root', old, z, 
+                          h(<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>)
+                         >)
+    )
+    ]->
+     [
+     PositionedPhaseState( phase_owner, s, p, %n, 'Final7',
+                           <r, parent, old, offer, 
+                            <
+                             <<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>, 
+                              tag>, 
+                             sig>, 
+                            h(<'pending-root', old, z, 
+                               h(<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>)
+                              >), 
+                            <
+                             <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                              h(<
+                                 <<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>, 
+                                  tag>, 
+                                 sig>), 
+                              %closing>, 
+                             h(<'final-confirmation', 
+                                h(<'pending-root', old, z, 
+                                   h(<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>)
+                                  >), 
+                                'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                                h(<
+                                   <<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>, 
+                                    tag>, 
+                                   sig>), 
+                                %closing>)
+                            >, 
+                            %closing>,
+                           (%phase_step_count%+%1)
+     ),
+     SendState( s, p, %n, old, old_offer, old_response, %closing ),
+     !Stored( s, p, (%n%+%1), '7', ~rev,
+              <%n, parent, old, offer, 
+               <
+                <<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>, 
+                 tag>, 
+                sig>, 
+               h(<'pending-root', old, z, 
+                  h(<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>)
+                 >), 
+               <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                h(<
+                   <<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>, 
+                    tag>, 
+                   sig>), 
+                %closing>, 
+               h(<'final-confirmation', 
+                  h(<'pending-root', old, z, 
+                     h(<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>)
+                    >), 
+                  'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                  h(<
+                     <<'response', scope(s, context, %n, (%n%+%1), r, parent), h(offer), ct>, 
+                      tag>, 
+                     sig>), 
+                  %closing>)
+              >
+     )
+     ]
+    variants (modulo AC)
+    1. context
+             = context.48
+       ct    = ct.49
+       key   = key.50
+       offer = offer.51
+       parent
+             = parent.56
+       r     = r.58
+       s     = s.59
+       sig   = sig.60
+       tag   = tag.61
+       vk    = vk.62
+       z     = decap(key.50, ct.49)
+       %n    = %n.65
+       z.1   = verify(sig.60,
+                      <
+                       <'response', 
+                        scope(s.59, context.48, %n.65, (%n.65%+%1), r.58, parent.56), 
+                        h(offer.51), ct.49>, 
+                       tag.61>,
+                      vk.62)
+    
+    2. context
+             = context.54
+       ct    = kemct(kempk(key.56), z.77)
+       key   = key.56
+       offer = offer.57
+       parent
+             = parent.62
+       r     = r.64
+       s     = s.65
+       sig   = sig.66
+       tag   = tag.67
+       vk    = vk.68
+       z     = z.77
+       %n    = %n.71
+       z.1   = verify(sig.66,
+                      <
+                       <'response', 
+                        scope(s.65, context.54, %n.71, (%n.71%+%1), r.64, parent.62), 
+                        h(offer.57), kemct(kempk(key.56), z.77)>, 
+                       tag.67>,
+                      vk.68)
+    
+    3. context
+             = context.248
+       ct    = ct.249
+       key   = key.250
+       offer = offer.251
+       parent
+             = parent.256
+       r     = r.258
+       s     = s.259
+       sig   = sign(<
+                     <'response', 
+                      scope(s.259, context.248, %n.265, (%n.265%+%1), r.258, parent.256), 
+                      h(offer.251), ct.249>, 
+                     tag.261>,
+                    x.493)
+       tag   = tag.261
+       vk    = pk(x.493)
+       z     = decap(key.250, ct.249)
+       %n    = %n.265
+       z.1   = true
+    
+    4. context
+             = context.248
+       ct    = kemct(kempk(key.250), z.271)
+       key   = key.250
+       offer = offer.251
+       parent
+             = parent.256
+       r     = r.258
+       s     = s.259
+       sig   = sign(<
+                     <'response', 
+                      scope(s.259, context.248, %n.265, (%n.265%+%1), r.258, parent.256), 
+                      h(offer.251), kemct(kempk(key.250), z.271)>, 
+                     tag.261>,
+                    x.493)
+       tag   = tag.261
+       vk    = pk(x.493)
+       z     = z.271
+       %n    = %n.265
+       z.1   = true
+  */
+
+rule (modulo E) Final_Commit_8:
+   [
+   PositionedPhaseState( phase_owner, s, p, %n, 'Final7',
+                         <r, parent, old, offer, response, root, body, %closing>,
+                         %phase_step_count
+   )[no_precomp],
+   SendState( s, p, %n, old, old_offer, old_response, %closing )[+,
+                                                                 no_precomp],
+   !Signer( s, p, signer )[no_precomp], !Wrap( s, p, wrapping )[no_precomp],
+   Fr( ~rev )
+   ]
+  --[
+  WireSent( s, (%n%+%1), p, 'final', <body, sign(body, signer)> ),
+  FinalCommitted( s, (%n%+%1), p ), EpochInstalled( s, p, (%n%+%1), root ),
+  Saved( s, p, (%n%+%1), ~rev, '8' ), CounterState( s, p, (%n%+%1), %1 ),
+  PhaseMarker( phase_owner, s, p, %n, 'Final8' ),
+  PhaseStepMarker( phase_owner, s, p, %n, 'Final8', (%phase_step_count%+%1)
+  ),
+  ProducedSendRoot( s, p, (%n%+%1), root ),
+  ProducedPhaseRoot( s, p, %n, 'Final8', root )
+  ]->
+   [
+   PositionedPhaseState( phase_owner, s, p, %n, 'Final8',
+                         <r, parent, offer, response, root, body, sign(body, signer)>,
+                         (%phase_step_count%+%1)
+   ),
+   SendState( s, p, (%n%+%1), root, offer, response, %1 ),
+   SendPermit( s, p ), !ApplicationEpoch( s, (%n%+%1) ),
+   !Stored( s, p, (%n%+%1), '8', ~rev,
+            <%n, parent, root, offer, response, body, sign(body, signer)>
+   ),
+   Out( <body, sign(body, signer)> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Receipt_Reservation_9:
+   [
+   PositionedPhaseState( phase_owner, s, r, %n, 'Response6',
+                         <p, parent, old, offer, response, root>, %phase_step_count
+   )[no_precomp],
+   !Context( s, context )[no_precomp], !Pinned( s, p, vk )[no_precomp],
+   !Wrap( s, r, wrapping )[no_precomp],
+   In( <
+        <
+         <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+          h(response), %peer_closing>, 
+         tag>, 
+        sig>
+   ),
+   SendState( s, r, %n, old, old_offer, old_response, %closing )[+,
+                                                                 no_precomp],
+   SendPermit( s, r )[no_precomp], Fr( ~rev )
+   ]
+  --[
+  WireReceived( s, (%n%+%1), r, 'final',
+                <
+                 <
+                  <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                   h(response), %peer_closing>, 
+                  tag>, 
+                 sig>
+  ),
+  Eq( verify(sig,
+             <
+              <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+               h(response), %peer_closing>, 
+              tag>,
+             vk),
+      true
+  ),
+  Eq( tag,
+      h(<'final-confirmation', root, 'final', 
+         scope(s, context, %n, (%n%+%1), p, parent), h(offer), h(response), 
+         %peer_closing>)
+  ),
+  Saved( s, r, (%n%+%1), ~rev, '9' ), CounterState( s, r, %n, %closing ),
+  PhaseMarker( phase_owner, s, r, %n, 'Receipt9' ),
+  PhaseStepMarker( phase_owner, s, r, %n, 'Receipt9',
+                   (%phase_step_count%+%1)
+  ),
+  ProducedSendRoot( s, r, %n, old ),
+  ProducedPhaseRoot( s, r, %n, 'Receipt9', old ),
+  ProducedPhaseRoot( s, r, %n, 'Receipt9', root )
+  ]->
+   [
+   PositionedPhaseState( phase_owner, s, r, %n, 'Receipt9',
+                         <p, parent, old, offer, response, root, 
+                          <
+                           <
+                            <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                             h(response), %peer_closing>, 
+                            tag>, 
+                           sig>, 
+                          <
+                           <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                            h(response), 
+                            h(<
+                               <
+                                <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                                 h(response), %peer_closing>, 
+                                tag>, 
+                               sig>), 
+                            %closing>, 
+                           h(<'receipt-confirmation', root, 'receipt', 
+                              scope(s, context, %n, (%n%+%1), r, parent), h(offer), h(response), 
+                              h(<
+                                 <
+                                  <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                                   h(response), %peer_closing>, 
+                                  tag>, 
+                                 sig>), 
+                              %closing>)
+                          >, 
+                          %closing>,
+                         (%phase_step_count%+%1)
+   ),
+   SendState( s, r, %n, old, old_offer, old_response, %closing ),
+   !Stored( s, r, (%n%+%1), '9', ~rev,
+            <%n, parent, old, root, offer, response, 
+             <
+              <
+               <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                h(response), %peer_closing>, 
+               tag>, 
+              sig>, 
+             <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+              h(response), 
+              h(<
+                 <
+                  <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                   h(response), %peer_closing>, 
+                  tag>, 
+                 sig>), 
+              %closing>, 
+             h(<'receipt-confirmation', root, 'receipt', 
+                scope(s, context, %n, (%n%+%1), r, parent), h(offer), h(response), 
+                h(<
+                   <
+                    <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                     h(response), %peer_closing>, 
+                    tag>, 
+                   sig>), 
+                %closing>)
+            >
+   )
+   ]
+
+  /*
+  rule (modulo AC) Receipt_Reservation_9:
+     [
+     PositionedPhaseState( phase_owner, s, r, %n, 'Response6',
+                           <p, parent, old, offer, response, root>, %phase_step_count
+     )[no_precomp],
+     !Context( s, context )[no_precomp], !Pinned( s, p, vk )[no_precomp],
+     !Wrap( s, r, wrapping )[no_precomp],
+     In( <
+          <
+           <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+            h(response), %peer_closing>, 
+           tag>, 
+          sig>
+     ),
+     SendState( s, r, %n, old, old_offer, old_response, %closing )[+,
+                                                                   no_precomp],
+     SendPermit( s, r )[no_precomp], Fr( ~rev )
+     ]
+    --[
+    WireReceived( s, (%n%+%1), r, 'final',
+                  <
+                   <
+                    <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                     h(response), %peer_closing>, 
+                    tag>, 
+                   sig>
+    ),
+    Eq( z, true ),
+    Eq( tag,
+        h(<'final-confirmation', root, 'final', 
+           scope(s, context, %n, (%n%+%1), p, parent), h(offer), h(response), 
+           %peer_closing>)
+    ),
+    Saved( s, r, (%n%+%1), ~rev, '9' ), CounterState( s, r, %n, %closing ),
+    PhaseMarker( phase_owner, s, r, %n, 'Receipt9' ),
+    PhaseStepMarker( phase_owner, s, r, %n, 'Receipt9',
+                     (%phase_step_count%+%1)
+    ),
+    ProducedSendRoot( s, r, %n, old ),
+    ProducedPhaseRoot( s, r, %n, 'Receipt9', old ),
+    ProducedPhaseRoot( s, r, %n, 'Receipt9', root )
+    ]->
+     [
+     PositionedPhaseState( phase_owner, s, r, %n, 'Receipt9',
+                           <p, parent, old, offer, response, root, 
+                            <
+                             <
+                              <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                               h(response), %peer_closing>, 
+                              tag>, 
+                             sig>, 
+                            <
+                             <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                              h(response), 
+                              h(<
+                                 <
+                                  <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                                   h(response), %peer_closing>, 
+                                  tag>, 
+                                 sig>), 
+                              %closing>, 
+                             h(<'receipt-confirmation', root, 'receipt', 
+                                scope(s, context, %n, (%n%+%1), r, parent), h(offer), h(response), 
+                                h(<
+                                   <
+                                    <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                                     h(response), %peer_closing>, 
+                                    tag>, 
+                                   sig>), 
+                                %closing>)
+                            >, 
+                            %closing>,
+                           (%phase_step_count%+%1)
+     ),
+     SendState( s, r, %n, old, old_offer, old_response, %closing ),
+     !Stored( s, r, (%n%+%1), '9', ~rev,
+              <%n, parent, old, root, offer, response, 
+               <
+                <
+                 <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                  h(response), %peer_closing>, 
+                 tag>, 
+                sig>, 
+               <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                h(response), 
+                h(<
+                   <
+                    <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                     h(response), %peer_closing>, 
+                    tag>, 
+                   sig>), 
+                %closing>, 
+               h(<'receipt-confirmation', root, 'receipt', 
+                  scope(s, context, %n, (%n%+%1), r, parent), h(offer), h(response), 
+                  h(<
+                     <
+                      <'final', scope(s, context, %n, (%n%+%1), p, parent), h(offer), 
+                       h(response), %peer_closing>, 
+                      tag>, 
+                     sig>), 
+                  %closing>)
+              >
+     )
+     ]
+    variants (modulo AC)
+    1. context
+             = context.48
+       offer = offer.49
+       p     = p.53
+       parent
+             = parent.54
+       response
+             = response.57
+       s     = s.59
+       sig   = sig.60
+       tag   = tag.61
+       vk    = vk.62
+       z     = verify(sig.60,
+                      <
+                       <'final', scope(s.59, context.48, %n.65, (%n.65%+%1), p.53, parent.54), 
+                        h(offer.49), h(response.57), %peer_closing.66>, 
+                       tag.61>,
+                      vk.62)
+       %n    = %n.65
+       %peer_closing
+             = %peer_closing.66
+    
+    2. context
+             = context.213
+       offer = offer.214
+       p     = p.218
+       parent
+             = parent.219
+       response
+             = response.222
+       s     = s.224
+       sig   = sign(<
+                     <'final', 
+                      scope(s.224, context.213, %n.230, (%n.230%+%1), p.218, parent.219), 
+                      h(offer.214), h(response.222), %peer_closing.231>, 
+                     tag.226>,
+                    x.423)
+       tag   = tag.226
+       vk    = pk(x.423)
+       z     = true
+       %n    = %n.230
+       %peer_closing
+             = %peer_closing.231
+  */
+
+rule (modulo E) Receipt_Commit_0:
+   [
+   PositionedPhaseState( phase_owner, s, r, %n, 'Receipt9',
+                         <p, parent, old, offer, response, root, final, body, %closing>,
+                         %phase_step_count
+   )[no_precomp],
+   SendState( s, r, %n, old, old_offer, old_response, %closing )[+,
+                                                                 no_precomp],
+   !Signer( s, r, signer )[no_precomp], !Wrap( s, r, wrapping )[no_precomp],
+   Fr( ~rev )
+   ]
+  --[
+  WireSent( s, (%n%+%1), r, 'receipt', <body, sign(body, signer)> ),
+  Confirmed( s, r, (%n%+%1), root,
+             h(<'completed-epoch', offer, response, final, body, sign(body, signer)>)
+  ),
+  EpochInstalled( s, r, (%n%+%1), root ),
+  ReadyState( s, r, (%n%+%1), root,
+              h(<'completed-epoch', offer, response, final, body, sign(body, signer)>)
+  ),
+  Saved( s, r, (%n%+%1), ~rev, '0' ), CounterState( s, r, (%n%+%1), %1 ),
+  PhaseMarker( phase_owner, s, r, (%n%+%1), 'Ready' ),
+  PhaseStepMarker( phase_owner, s, r, (%n%+%1), 'Ready',
+                   (%phase_step_count%+%1)
+  ),
+  ProducedSendRoot( s, r, (%n%+%1), root ),
+  ProducedPhaseRoot( s, r, (%n%+%1), 'Ready', root )
+  ]->
+   [
+   PositionedPhaseState( phase_owner, s, r, (%n%+%1), 'Ready',
+                         <
+                          h(<'completed-epoch', offer, response, final, body, sign(body, signer)
+                            >), 
+                          root, r>,
+                         (%phase_step_count%+%1)
+   ),
+   SendState( s, r, (%n%+%1), root, offer, response, %1 ),
+   SendPermit( s, r ), !ApplicationEpoch( s, (%n%+%1) ),
+   !Stored( s, r, (%n%+%1), '0', ~rev,
+            <(%n%+%1), 
+             h(<'completed-epoch', offer, response, final, body, sign(body, signer)
+               >), 
+             root, offer, response, final, body, sign(body, signer)>
+   ),
+   Out( <body, sign(body, signer)> )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+rule (modulo E) Receipt_Accept_0:
+   [
+   PositionedPhaseState( phase_owner, s, p, %n, 'Final8',
+                         <r, parent, offer, response, root, final>, %phase_step_count
+   )[no_precomp],
+   !Context( s, context )[no_precomp], !Pinned( s, r, vk )[no_precomp],
+   !Wrap( s, p, wrapping )[no_precomp],
+   In( <
+        <
+         <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+          h(response), h(final), %peer_closing>, 
+         tag>, 
+        sig>
+   ),
+   Fr( ~rev )
+   ]
+  --[
+  WireReceived( s, (%n%+%1), p, 'receipt',
+                <
+                 <
+                  <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                   h(response), h(final), %peer_closing>, 
+                  tag>, 
+                 sig>
+  ),
+  Eq( verify(sig,
+             <
+              <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+               h(response), h(final), %peer_closing>, 
+              tag>,
+             vk),
+      true
+  ),
+  Eq( tag,
+      h(<'receipt-confirmation', root, 'receipt', 
+         scope(s, context, %n, (%n%+%1), r, parent), h(offer), h(response), 
+         h(final), %peer_closing>)
+  ),
+  Confirmed( s, p, (%n%+%1), root,
+             h(<'completed-epoch', offer, response, final, 
+                <
+                 <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                  h(response), h(final), %peer_closing>, 
+                 tag>, 
+                sig>)
+  ),
+  ReadyState( s, p, (%n%+%1), root,
+              h(<'completed-epoch', offer, response, final, 
+                 <
+                  <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                   h(response), h(final), %peer_closing>, 
+                  tag>, 
+                 sig>)
+  ),
+  Saved( s, p, (%n%+%1), ~rev, '0' ),
+  PhaseMarker( phase_owner, s, p, (%n%+%1), 'Ready' ),
+  PhaseStepMarker( phase_owner, s, p, (%n%+%1), 'Ready',
+                   (%phase_step_count%+%1)
+  ),
+  ProducedPhaseRoot( s, p, (%n%+%1), 'Ready', root )
+  ]->
+   [
+   PositionedPhaseState( phase_owner, s, p, (%n%+%1), 'Ready',
+                         <
+                          h(<'completed-epoch', offer, response, final, 
+                             <
+                              <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                               h(response), h(final), %peer_closing>, 
+                              tag>, 
+                             sig>), 
+                          root, r>,
+                         (%phase_step_count%+%1)
+   ),
+   !Stored( s, p, (%n%+%1), '0', ~rev,
+            <(%n%+%1), 
+             h(<'completed-epoch', offer, response, final, 
+                <
+                 <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                  h(response), h(final), %peer_closing>, 
+                 tag>, 
+                sig>), 
+             root, offer, response, final, 
+             <
+              <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+               h(response), h(final), %peer_closing>, 
+              tag>, 
+             sig>
+   )
+   ]
+
+  /*
+  rule (modulo AC) Receipt_Accept_0:
+     [
+     PositionedPhaseState( phase_owner, s, p, %n, 'Final8',
+                           <r, parent, offer, response, root, final>, %phase_step_count
+     )[no_precomp],
+     !Context( s, context )[no_precomp], !Pinned( s, r, vk )[no_precomp],
+     !Wrap( s, p, wrapping )[no_precomp],
+     In( <
+          <
+           <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+            h(response), h(final), %peer_closing>, 
+           tag>, 
+          sig>
+     ),
+     Fr( ~rev )
+     ]
+    --[
+    WireReceived( s, (%n%+%1), p, 'receipt',
+                  <
+                   <
+                    <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                     h(response), h(final), %peer_closing>, 
+                    tag>, 
+                   sig>
+    ),
+    Eq( z, true ),
+    Eq( tag,
+        h(<'receipt-confirmation', root, 'receipt', 
+           scope(s, context, %n, (%n%+%1), r, parent), h(offer), h(response), 
+           h(final), %peer_closing>)
+    ),
+    Confirmed( s, p, (%n%+%1), root,
+               h(<'completed-epoch', offer, response, final, 
+                  <
+                   <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                    h(response), h(final), %peer_closing>, 
+                   tag>, 
+                  sig>)
+    ),
+    ReadyState( s, p, (%n%+%1), root,
+                h(<'completed-epoch', offer, response, final, 
+                   <
+                    <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                     h(response), h(final), %peer_closing>, 
+                    tag>, 
+                   sig>)
+    ),
+    Saved( s, p, (%n%+%1), ~rev, '0' ),
+    PhaseMarker( phase_owner, s, p, (%n%+%1), 'Ready' ),
+    PhaseStepMarker( phase_owner, s, p, (%n%+%1), 'Ready',
+                     (%phase_step_count%+%1)
+    ),
+    ProducedPhaseRoot( s, p, (%n%+%1), 'Ready', root )
+    ]->
+     [
+     PositionedPhaseState( phase_owner, s, p, (%n%+%1), 'Ready',
+                           <
+                            h(<'completed-epoch', offer, response, final, 
+                               <
+                                <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                                 h(response), h(final), %peer_closing>, 
+                                tag>, 
+                               sig>), 
+                            root, r>,
+                           (%phase_step_count%+%1)
+     ),
+     !Stored( s, p, (%n%+%1), '0', ~rev,
+              <(%n%+%1), 
+               h(<'completed-epoch', offer, response, final, 
+                  <
+                   <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                    h(response), h(final), %peer_closing>, 
+                   tag>, 
+                  sig>), 
+               root, offer, response, final, 
+               <
+                <'receipt', scope(s, context, %n, (%n%+%1), r, parent), h(offer), 
+                 h(response), h(final), %peer_closing>, 
+                tag>, 
+               sig>
+     )
+     ]
+    variants (modulo AC)
+    1. context
+             = context.41
+       final = final.42
+       offer = offer.43
+       parent
+             = parent.45
+       r     = r.47
+       response
+             = response.48
+       s     = s.50
+       sig   = sig.51
+       tag   = tag.52
+       vk    = vk.53
+       z     = verify(sig.51,
+                      <
+                       <'receipt', 
+                        scope(s.50, context.41, %n.55, (%n.55%+%1), r.47, parent.45), 
+                        h(offer.43), h(response.48), h(final.42), %peer_closing.56>, 
+                       tag.52>,
+                      vk.53)
+       %n    = %n.55
+       %peer_closing
+             = %peer_closing.56
+    
+    2. context
+             = context.159
+       final = final.160
+       offer = offer.161
+       parent
+             = parent.163
+       r     = r.165
+       response
+             = response.166
+       s     = s.168
+       sig   = sign(<
+                     <'receipt', 
+                      scope(s.168, context.159, %n.173, (%n.173%+%1), r.165, parent.163), 
+                      h(offer.161), h(response.166), h(final.160), %peer_closing.174>, 
+                     tag.170>,
+                    x.315)
+       tag   = tag.170
+       vk    = pk(x.315)
+       z     = true
+       %n    = %n.173
+       %peer_closing
+             = %peer_closing.174
+  */
+
+rule (modulo E) Application_Message:
+   [
+   SendState( s, role, %epoch, root, offer, response, %counter )[+,
+                                                                 no_precomp],
+   SendPermit( s, role )[no_precomp],
+   !ApplicationEpoch( s, %epoch )[no_precomp],
+   !Context( s, context )[no_precomp], Fr( ~payload )
+   ]
+  --[
+  Message( s, %epoch, role,
+           h(<'message-key', 
+              h(<'traffic', s, context, %epoch, role, root, 
+                 h(<'traffic-transcript', offer, response>)>), 
+              %counter>),
+           ~payload
+  ),
+  TrafficInput( s, %epoch, role, root,
+                h(<'message-key', 
+                   h(<'traffic', s, context, %epoch, role, root, 
+                      h(<'traffic-transcript', offer, response>)>), 
+                   %counter>)
+  ),
+  CounterState( s, role, %epoch, (%counter%+%1) ),
+  ProducedSendRoot( s, role, %epoch, root )
+  ]->
+   [
+   SendState( s, role, %epoch, root, offer, response, (%counter%+%1) ),
+   SendPermit( s, role ),
+   Out( <s, %epoch, role, %counter, 
+         senc(~payload,
+              h(<'message-key', 
+                 h(<'traffic', s, context, %epoch, role, root, 
+                    h(<'traffic-transcript', offer, response>)>), 
+                 %counter>))
+        >
+   )
+   ]
+
+  /* has exactly the trivial AC variant */
+
+restriction Equality:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  // safety formula
+
+  /*
+  expanded formula:
+  "∀ x y #i. (Eq( x, y ) @ #i) ⇒ (x = y)"
+  */
+
+restriction Completion_One_Application:
+  "All s e role key payload s2 e2 role2 key2 payload2 #i #j.
+    Message(s,e,role,key,payload)@i
+    & Message(s2,e2,role2,key2,payload2)@j ==> #i = #j"
+
+restriction Completion_Unique_Receive:
+  "All s e role kind wire wire2 #i #j.
+    WireReceived(s,e,role,kind,wire)@i
+    & WireReceived(s,e,role,kind,wire2)@j ==> #i = #j"
+
+restriction Completion_Unique_Send:
+  "All s e role kind wire wire2 #i #j.
+    WireSent(s,e,role,kind,wire)@i
+    & WireSent(s,e,role,kind,wire2)@j ==> #i = #j"
+
+restriction Completion_One_Setup:
+  "All s s2 #i #j. Setup(s)@i & Setup(s2)@j ==> #i = #j"
+
+lemma delayed_receipt_exposes_pre_cut_epoch_two_reservation:
+  exists-trace
+  "∃ s sa sb root1 parent1 root2 parent2 revision key payload #setup #b1
+     #g2 #snap #c #a1 #e2 #a2 #b2 #m #known.
+    (((((((((((((((((((((((((SessionKeys( s, sa, sb ) @ #setup) ∧
+                            (¬(sa = sb))) ∧
+                           (Confirmed( s, 'B', (%1%+%1), root1, parent1 ) @ #b1)) ∧
+                          (KeyReserved( s, (%1%+%1%+%1), 'B' ) @ #g2)) ∧
+                         (RootBefore( s, 'B', (%1%+%1%+%1), root1, parent1 ) @ #g2)) ∧
+                        (Snapshot( s, 'B', (%1%+%1%+%1), revision ) @ #snap)) ∧
+                       (CapturedPhase( s, 'B', (%1%+%1%+%1), '3' ) @ #snap)) ∧
+                      (Cut( s ) @ #c)) ∧
+                     (#b1 < #g2)) ∧
+                    (#g2 < #snap)) ∧
+                   (#snap < #c)) ∧
+                  (Confirmed( s, 'A', (%1%+%1), root1, parent1 ) @ #a1)) ∧
+                 (#c < #a1)) ∧
+                (EncapReserved( s, (%1%+%1%+%1), 'A' ) @ #e2)) ∧
+               (RootBefore( s, 'A', (%1%+%1%+%1), root1, parent1 ) @ #e2)) ∧
+              (#c < #e2)) ∧
+             (Confirmed( s, 'A', (%1%+%1%+%1), root2, parent2 ) @ #a2)) ∧
+            (Confirmed( s, 'B', (%1%+%1%+%1), root2, parent2 ) @ #b2)) ∧
+           (Message( s, (%1%+%1%+%1), 'A', key, payload ) @ #m)) ∧
+          (#a2 < #m)) ∧
+         (#b2 < #m)) ∧
+        (K( payload ) @ #known)) ∧
+       (#m < #known)) ∧
+      (∀ any_session role %epoch any_revision #x.
+        (Snapshot( any_session, role, %epoch, any_revision ) @ #x) ⇒
+        (((((any_session = s) ∧ (role = 'B')) ∧ (%epoch = (%1%+%1%+%1))) ∧
+          (any_revision = revision)) ∧
+         (#x = #snap)))) ∧
+     (¬(∃ any_session role #x. IdentityLeak( any_session, role ) @ #x))) ∧
+    (¬(∃ any_session %epoch kind #x.
+        EntropyLeak( any_session, %epoch, kind ) @ #x))"
+by sorry
+
+end

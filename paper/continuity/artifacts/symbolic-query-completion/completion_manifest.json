@@ -1,0 +1,220 @@
+{
+  "reference_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f",
+  "original_inventory": {
+    "total": 40,
+    "verified": 27,
+    "analysis_incomplete": 13,
+    "unchanged": true
+  },
+  "completion": {
+    "originally_incomplete": 13,
+    "logically_resolved": 13,
+    "complete_existential_witnesses": 11,
+    "verified_formula_identity": 1,
+    "refuted_historical_invariants": 1,
+    "unresolved_logical_propositions": 0
+  },
+  "dispositions": [
+    {
+      "name": "two_rounds_recover_with_exposed_ancestor_is_executable",
+      "original_search_status": "analysis incomplete",
+      "logical_status": "true",
+      "disposition": "complete exact existential witness",
+      "evidence": {
+        "trace": "traces/recovery.json",
+        "witness": "traces/two_rounds_recover_with_exposed_ancestor_is_executable.witness.json",
+        "independent_complete_formula_check": true
+      },
+      "direct_original_tamarin_certificate": false
+    },
+    {
+      "name": "delayed_receipt_exposes_pre_cut_epoch_two_reservation",
+      "original_search_status": "analysis incomplete",
+      "logical_status": "true",
+      "disposition": "complete exact existential witness",
+      "evidence": {
+        "trace": "traces/delayed-receipt.json",
+        "witness": "traces/delayed_receipt_exposes_pre_cut_epoch_two_reservation.witness.json",
+        "independent_complete_formula_check": true
+      },
+      "direct_original_tamarin_certificate": false
+    },
+    {
+      "name": "two_rounds_with_confirmed_record_is_executable",
+      "original_search_status": "analysis incomplete",
+      "logical_status": "true",
+      "disposition": "complete exact existential witness",
+      "evidence": {
+        "trace": "traces/recovery.json",
+        "witness": "traces/two_rounds_with_confirmed_record_is_executable.witness.json",
+        "independent_complete_formula_check": true
+      },
+      "direct_original_tamarin_certificate": false
+    },
+    {
+      "name": "two_rounds_with_first_message_is_executable",
+      "original_search_status": "analysis incomplete",
+      "logical_status": "true",
+      "disposition": "complete exact existential witness",
+      "evidence": {
+        "trace": "traces/recovery.json",
+        "witness": "traces/two_rounds_with_first_message_is_executable.witness.json",
+        "independent_complete_formula_check": true
+      },
+      "direct_original_tamarin_certificate": false
+    },
+    {
+      "name": "two_rounds_with_responder_confirmation_is_executable",
+      "original_search_status": "analysis incomplete",
+      "logical_status": "true",
+      "disposition": "complete exact existential witness",
+      "evidence": {
+        "trace": "traces/recovery.json",
+        "witness": "traces/two_rounds_with_responder_confirmation_is_executable.witness.json",
+        "independent_complete_formula_check": true
+      },
+      "direct_original_tamarin_certificate": false
+    },
+    {
+      "name": "two_rounds_with_both_responder_confirmations_is_executable",
+      "original_search_status": "analysis incomplete",
+      "logical_status": "true",
+      "disposition": "complete exact existential witness",
+      "evidence": {
+        "trace": "traces/recovery.json",
+        "witness": "traces/two_rounds_with_both_responder_confirmations_is_executable.witness.json",
+        "independent_complete_formula_check": true
+      },
+      "direct_original_tamarin_certificate": false
+    },
+    {
+      "name": "two_rounds_with_matching_wire_events_is_executable",
+      "original_search_status": "analysis incomplete",
+      "logical_status": "true",
+      "disposition": "complete exact existential witness",
+      "evidence": {
+        "trace": "traces/recovery.json",
+        "witness": "traces/two_rounds_with_matching_wire_events_is_executable.witness.json",
+        "independent_complete_formula_check": true
+      },
+      "direct_original_tamarin_certificate": false
+    },
+    {
+      "name": "two_rounds_with_aligned_phase_owners_is_executable",
+      "original_search_status": "analysis incomplete",
+      "logical_status": "true",
+      "disposition": "complete exact existential witness",
+      "evidence": {
+        "trace": "traces/recovery.json",
+        "witness": "traces/two_rounds_with_aligned_phase_owners_is_executable.witness.json",
+        "independent_complete_formula_check": true
+      },
+      "direct_original_tamarin_certificate": false
+    },
+    {
+      "name": "two_rounds_with_exact_phase_positions_is_executable",
+      "original_search_status": "analysis incomplete",
+      "logical_status": "true",
+      "disposition": "complete exact existential witness",
+      "evidence": {
+        "trace": "traces/recovery.json",
+        "witness": "traces/two_rounds_with_exact_phase_positions_is_executable.witness.json",
+        "independent_complete_formula_check": true
+      },
+      "direct_original_tamarin_certificate": false
+    },
+    {
+      "name": "two_rounds_with_ordered_phase_positions_is_executable",
+      "original_search_status": "analysis incomplete",
+      "logical_status": "true",
+      "disposition": "complete exact existential witness",
+      "evidence": {
+        "trace": "traces/recovery.json",
+        "witness": "traces/two_rounds_with_ordered_phase_positions_is_executable.witness.json",
+        "independent_complete_formula_check": true
+      },
+      "direct_original_tamarin_certificate": false
+    },
+    {
+      "name": "two_rounds_with_complete_phase_anchors_is_executable",
+      "original_search_status": "analysis incomplete",
+      "logical_status": "true",
+      "disposition": "complete exact existential witness",
+      "evidence": {
+        "trace": "traces/recovery.json",
+        "witness": "traces/two_rounds_with_complete_phase_anchors_is_executable.witness.json",
+        "independent_complete_formula_check": true
+      },
+      "direct_original_tamarin_certificate": false
+    },
+    {
+      "name": "epoch_generation_secret_derivation_origin",
+      "original_search_status": "analysis incomplete",
+      "logical_status": "true",
+      "disposition": "same proposition as an already verified theorem",
+      "evidence": {
+        "proved_alias": "epoch_generation_secret_derivation_origin_with_phase_roots",
+        "exact_formula_token_identity": true,
+        "verified_steps": 591,
+        "certificate": "frozen/reference.spthy"
+      },
+      "new_tamarin_search_claimed": false
+    },
+    {
+      "name": "initial_epoch_counter_is_zero",
+      "original_search_status": "analysis incomplete",
+      "logical_status": "false",
+      "disposition": "retained and explicitly refuted obsolete invariant",
+      "evidence": {
+        "ground_trace": "traces/initial-counterexample.json",
+        "independent_full_formula_falsification": true,
+        "tamarin": {
+          "receipt": "tamarin/counter-unrestricted-replay.receipt.json",
+          "proof": "tamarin/counter-unrestricted-replay.proof.spthy",
+          "status": "falsified - found trace",
+          "steps": 18,
+          "no_search_replay": true
+        }
+      },
+      "replacement": "counter = 1 + per-session/role/epoch application-message count"
+    }
+  ],
+  "replacement_counter_invariant": {
+    "unbounded_induction": "counter_induction.json",
+    "supporting_first_order_tamarin_property": {
+      "receipt": "tamarin/initial-counter-origin-replay.receipt.json",
+      "proof": "tamarin/initial-counter-origin-replay.proof.spthy",
+      "status": "verified",
+      "steps": 7,
+      "no_search_replay": true
+    }
+  },
+  "evidence_types": {
+    "finite_witness_certificates_are_not_tamarin_certificates": true,
+    "existential_truth_does_not_require_unbounded_search_exhaustion": true,
+    "skeleton_expands_by_fresh_and_public_deduction_rules_preserving_query_events": true,
+    "original_unbounded_secrecy_certificate_is_unchanged": true
+  },
+  "tamarin_invoked_by_this_verifier": false,
+  "additional_no_search_replays": [
+    {
+      "receipt": "tamarin/counter-verification-20261202.receipt.json",
+      "proof": "tamarin/counter-verification-20261202.proof.spthy",
+      "status": "falsified - found trace",
+      "steps": 18,
+      "no_search_replay": true
+    },
+    {
+      "receipt": "tamarin/origin-verification-20261202.receipt.json",
+      "proof": "tamarin/origin-verification-20261202.proof.spthy",
+      "status": "verified",
+      "steps": 7,
+      "no_search_replay": true
+    }
+  ],
+  "frozen_input_identity": {
+    "manifest_sha256": "a05d978b3ae46bffe2aebfe132d079fae6506d19d0b8d5e9b7c9f8a30fa585f8",
+    "frozen_files": 8,
+    "reference_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f"
+  }
+}

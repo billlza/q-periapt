@@ -1,0 +1,135 @@
+{
+  "release": "abi2-platforms-v0.2.1",
+  "export": {
+    "url": "https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/abi2-android-sdk-021-export-api35-16k-x86_64.zip",
+    "sha256": "cbe89d5f8ff1f6490c2886635931077a1d3392f52ae4a19d472b4b6387d1aefa"
+  },
+  "aar": {
+    "url": "https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-android-0.2.1.aar",
+    "sha256": "14bdc1a4b85573b09a17a6193e86d9825bf57866f29a1010085d3141e0136b72"
+  },
+  "profiles": {
+    "full": {
+      "zip_entry": "agp_sdk_full_release--runtime--artifacts--qperiapt-android-smoke.apk",
+      "apk_sha256": "2e0f3dbcbb4faf1c91887ed60053a0e107f68fa36aa6b2b9fb62b7d36a00ed3b",
+      "signer_cert_sha256": "0b43faa690eabf465252d3bd1ce1ba52c519ac364a3cac2228138fd31aa6effd",
+      "archived_source_commit": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+      "archived_result": {
+        "json_sha256": "7e606dd270b663829abbd991f1c70f04c4de1ce2140589796d72b56847a00462",
+        "marker_sha256": "6447667a20421bd947183e40f6694954cc4501bf910adc5a36bf6f751c9b81ef",
+        "passed_tests": [
+          "sdkOwnersAndPurposeKeys",
+          "sdkExpertCancellationAndInputSnapshot",
+          "sdkSignedPolicyRevocationAndRecovery"
+        ],
+        "status": "pass",
+        "test_count": 3
+      },
+      "native_libraries": [
+        {
+          "zip_entry": "lib/arm64-v8a/libq_periapt_ffi_abi2.so",
+          "native_sha256": "40004f360c7bef8f45c1721dbea6771ea368c6a4bec5b3a743cece5cddd61fd7",
+          "data_offset": 16384
+        },
+        {
+          "zip_entry": "lib/arm64-v8a/libqperiapt_jni_abi2.so",
+          "native_sha256": "8e3e4e6ede4a4b8ceb7aac9ce666776259158cfe51a7ba60964688f1bbac82bf",
+          "data_offset": 3604480
+        },
+        {
+          "zip_entry": "lib/armeabi-v7a/libq_periapt_ffi_abi2.so",
+          "native_sha256": "b246ffa03a042f763b7a45cb19ba79f6b4f126078a126a1dea39da523b22736e",
+          "data_offset": 3637248
+        },
+        {
+          "zip_entry": "lib/armeabi-v7a/libqperiapt_jni_abi2.so",
+          "native_sha256": "7e9d33c9cf9ef09effe440bb8303b5e9925df5faf4f60069f14d0fe3a5a37925",
+          "data_offset": 5832704
+        },
+        {
+          "zip_entry": "lib/x86/libq_periapt_ffi_abi2.so",
+          "native_sha256": "5d343868369496be50df283414dbd7d6a592f4ded18ce82e69826c3306ad9aeb",
+          "data_offset": 5865472
+        },
+        {
+          "zip_entry": "lib/x86/libqperiapt_jni_abi2.so",
+          "native_sha256": "e2cb12e5cd5ea1749045d614122b1b136c30a425cc9c85ea62bfbef4861cc8eb",
+          "data_offset": 9109504
+        },
+        {
+          "zip_entry": "lib/x86_64/libq_periapt_ffi_abi2.so",
+          "native_sha256": "ad28e7fdaf6235237d46843f7f7c19de456cdb3de40a815bc50cfed87c670d6b",
+          "data_offset": 9142272
+        },
+        {
+          "zip_entry": "lib/x86_64/libqperiapt_jni_abi2.so",
+          "native_sha256": "9cca4480c3bdad590dbf408ba89f2bc8cc2e14f688156273733063e079826333",
+          "data_offset": 13828096
+        }
+      ]
+    },
+    "minimal": {
+      "zip_entry": "agp_sdk_minimal_release--runtime--artifacts--qperiapt-android-smoke.apk",
+      "apk_sha256": "35d83afac5ebd9e8ee72ed15f65d32f0da63cb46f6dcf294078954738318b90a",
+      "signer_cert_sha256": "3bb7612b2623f82ee28fa4b8d58f71219ca0a0b8282d0cbfafae664bcffdd0b4",
+      "archived_source_commit": "dd4c34718c3be3e6cd7a9c45cc767567498abb1d",
+      "archived_result": {
+        "json_sha256": "50e47598971a0eaa9a702570b8c6a62c2b9eacb2ead2107547ff321b6a7ed501",
+        "marker_sha256": "6e64397bafd771bf60878c73b85a086da71c7a55f0da1ca24158662109481475",
+        "passed_tests": [
+          "runtimeVersionOnly"
+        ],
+        "status": "pass",
+        "test_count": 1
+      },
+      "native_libraries": [
+        {
+          "zip_entry": "lib/arm64-v8a/libq_periapt_ffi_abi2.so",
+          "native_sha256": "40004f360c7bef8f45c1721dbea6771ea368c6a4bec5b3a743cece5cddd61fd7",
+          "data_offset": 16384
+        },
+        {
+          "zip_entry": "lib/arm64-v8a/libqperiapt_jni_abi2.so",
+          "native_sha256": "8e3e4e6ede4a4b8ceb7aac9ce666776259158cfe51a7ba60964688f1bbac82bf",
+          "data_offset": 3604480
+        },
+        {
+          "zip_entry": "lib/armeabi-v7a/libq_periapt_ffi_abi2.so",
+          "native_sha256": "b246ffa03a042f763b7a45cb19ba79f6b4f126078a126a1dea39da523b22736e",
+          "data_offset": 3637248
+        },
+        {
+          "zip_entry": "lib/armeabi-v7a/libqperiapt_jni_abi2.so",
+          "native_sha256": "7e9d33c9cf9ef09effe440bb8303b5e9925df5faf4f60069f14d0fe3a5a37925",
+          "data_offset": 5832704
+        },
+        {
+          "zip_entry": "lib/x86/libq_periapt_ffi_abi2.so",
+          "native_sha256": "5d343868369496be50df283414dbd7d6a592f4ded18ce82e69826c3306ad9aeb",
+          "data_offset": 5865472
+        },
+        {
+          "zip_entry": "lib/x86/libqperiapt_jni_abi2.so",
+          "native_sha256": "e2cb12e5cd5ea1749045d614122b1b136c30a425cc9c85ea62bfbef4861cc8eb",
+          "data_offset": 9109504
+        },
+        {
+          "zip_entry": "lib/x86_64/libq_periapt_ffi_abi2.so",
+          "native_sha256": "ad28e7fdaf6235237d46843f7f7c19de456cdb3de40a815bc50cfed87c670d6b",
+          "data_offset": 9142272
+        },
+        {
+          "zip_entry": "lib/x86_64/libqperiapt_jni_abi2.so",
+          "native_sha256": "9cca4480c3bdad590dbf408ba89f2bc8cc2e14f688156273733063e079826333",
+          "data_offset": 13828096
+        }
+      ]
+    }
+  },
+  "companion": {
+    "package": "dev.qperiapt.rtl.companion",
+    "apk_sha256": "c1a40afed8af068a6e4429b7ebd9760e79bb395fe0dce844259b6e1e74976f66",
+    "activity_source_sha256": "fd22238ed0e95ef35d54e638fbfd195852357628a7487a921d091303bcb15ffc",
+    "manifest_source_sha256": "529585cd349258e534dcaf63adc5d9ec75dee871376c071f70ba53a404087a70"
+  }
+}

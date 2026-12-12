@@ -1,0 +1,241 @@
+{
+  "preprint_date": "2026-12-02",
+  "upstream_revision": "d49d2a9ed4e1fb00905adeb06c02989562e375af",
+  "files": [
+    {
+      "path": "IEEEtran.cls",
+      "sha256": "da751920a317ed318b7b5cd7fa585a6cc7d28502d457856382e9be24b10a3bd7",
+      "bytes": 281957
+    },
+    {
+      "path": "README.md",
+      "sha256": "0ef885ab05c99daa1c163a8441c65fdad99fe7fb062bec17277e19ded5c1a4c3",
+      "bytes": 4482
+    },
+    {
+      "path": "build.py",
+      "sha256": "fdc6a2dba2037ca6c2cfbad50193299e0d1eba0e5a8a0d580c1b202e8db979e7",
+      "bytes": 3705
+    },
+    {
+      "path": "figures/fig_downgrade_matrix.pdf",
+      "sha256": "686d1c4d39d8f78a881cffde5653c0ee7f68ff66abce049a01c4103a382666e6",
+      "bytes": 40031
+    },
+    {
+      "path": "figures/fig_event_traces.pdf",
+      "sha256": "851c485834d2f82ed94bce271a5fe46081b16634fa2b70d4a3c671929d5bd238",
+      "bytes": 22102
+    },
+    {
+      "path": "figures/fig_failure_histogram.pdf",
+      "sha256": "c36093d12ee24ece832d74f63fb1b153de29f4cd9ae003cf1324049c6117cd02",
+      "bytes": 31592
+    },
+    {
+      "path": "figures/fig_handshake_latency.pdf",
+      "sha256": "c003cc2698ea43670772f7305aeb26d49aaf41e77569c95916f1fac65bb80180",
+      "bytes": 28708
+    },
+    {
+      "path": "figures/fig_handshake_sequence.pdf",
+      "sha256": "433c45438376a2f476bb9e48b5e42560bbeb33c4208ad7669c44f4ab854b87e6",
+      "bytes": 55817
+    },
+    {
+      "path": "figures/fig_message_size_breakdown.pdf",
+      "sha256": "956728e5b16d4c42b176bc99ab5436d4d01e48eeefaaa4e14de601bfcb5653e5",
+      "bytes": 29746
+    },
+    {
+      "path": "figures/fig_policy_downgrade.pdf",
+      "sha256": "3c75a04080bb67f48d5377e9ef9f4e3e016ce1a98a0fac8fc2a8f58ba9809905",
+      "bytes": 27272
+    },
+    {
+      "path": "figures/fig_system_impact_amortization.pdf",
+      "sha256": "6625e54e04949518f1060dffb807f0041cca481098691f8b1aed8cb42914a206",
+      "bytes": 33046
+    },
+    {
+      "path": "figures/fig_traffic_padding_overhead.pdf",
+      "sha256": "365919552ba7e0a87ca52dcc11ebfbcf3982ad150a5b5eaaa2358e433953d2a9",
+      "bytes": 32956
+    },
+    {
+      "path": "figures/fig_traffic_padding_sensitivity.pdf",
+      "sha256": "2769740baf083ca784f68949f3eb3825ce1a185f587b02f8f9ecafc66a6ae390",
+      "bytes": 33534
+    },
+    {
+      "path": "formal/skybridge_v2.spthy",
+      "sha256": "14e584dc86126af26d7018ba2a9df8959eb7a2e6b3e3f4668e9a25f26a5236c1",
+      "bytes": 25844
+    },
+    {
+      "path": "formal/tamarin-report/skybridge_v2_summary.txt",
+      "sha256": "fc63d83dbafe76cf3a7967098b0f9fbb5c821d4e21c4d2e1ce2d415c9c32dddc",
+      "bytes": 995
+    },
+    {
+      "path": "generated/claims_macros.tex",
+      "sha256": "f0a7a25612a25309ff8f71de005ad1042fec2a8bd1ec9d714973cab454528e7d",
+      "bytes": 1611
+    },
+    {
+      "path": "provenance/upstream-source-manifest.json",
+      "sha256": "d94002e1bffc175d86d05b5aaa4c9caf57bc93e92a6990c514eb56dbe9f57fb7",
+      "bytes": 17674
+    },
+    {
+      "path": "skybridge-main.tex",
+      "sha256": "0d296c9c44354713c05529a17af6433e55fe73e959bc63475a6128e0cf1d17a5",
+      "bytes": 119205
+    },
+    {
+      "path": "skybridge-supplement.tex",
+      "sha256": "a56a5b9e2b4fba4f71bafe13a184582734a3254af318f0bc8a5c390a96868db2",
+      "bytes": 76786
+    },
+    {
+      "path": "supp_tables/s10_kernel_emulation.tex",
+      "sha256": "8d7f9321506261c9628e513d18c4333217a0500e1d1316f33095ded1f241fb99",
+      "bytes": 1903
+    },
+    {
+      "path": "supp_tables/s11_ios_microbench_devices.tex",
+      "sha256": "5221f60adb800455f10de7b451645b1356d26dd9313bf195f3b03dc0985a8558",
+      "bytes": 578
+    },
+    {
+      "path": "supp_tables/s12_v2_v1_compare.tex",
+      "sha256": "6dfcfc708cf15749265372d7ba6beb97d20bbb1b8a33bca6dc94d871b75ab36a",
+      "bytes": 702
+    },
+    {
+      "path": "supp_tables/s13_apple_contrast.tex",
+      "sha256": "30c1ada4f76e0ad377e79f8b624650ebd8c6e1deddc693f8667d3528ef3f74c3",
+      "bytes": 611
+    },
+    {
+      "path": "supp_tables/s13_interop_matrix.tex",
+      "sha256": "dd81c5a5c18edf54f319f6fb1ca5a2b687d75ea4820457d132fcf9c4b6658535",
+      "bytes": 2046
+    },
+    {
+      "path": "supp_tables/s14_novelty_delta.tex",
+      "sha256": "607f9abd49ec18d4e73cf8ee920623b78990fdb6d1481b0a48346dfaab399fb5",
+      "bytes": 1945
+    },
+    {
+      "path": "supp_tables/s15_migration_design_space.tex",
+      "sha256": "a2009e215b7da6505e91be7ba38573c46f54d4ae9b31e5c2e8204603d63d35c5",
+      "bytes": 1745
+    },
+    {
+      "path": "supp_tables/s16_claim_evidence_strength.tex",
+      "sha256": "f5a7547fda3a28a701c5fadbcd4a1f39aea7a0ea7600df59dac3047469ed091b",
+      "bytes": 2379
+    },
+    {
+      "path": "supp_tables/s17_migration_provider_matrix.tex",
+      "sha256": "7c62bfe73e1ba383b71ddeeac33b51b401ef5d477ae3ee07d9c71c13182812ec",
+      "bytes": 1308
+    },
+    {
+      "path": "supp_tables/s18_migration_fleet_behavior.tex",
+      "sha256": "129ec57716d7bfa435df07b51a7ac1c164ae8ea2f6580c707f7f97e16905a6a7",
+      "bytes": 1349
+    },
+    {
+      "path": "supp_tables/s19_failure_mode_robustness.tex",
+      "sha256": "a64e789b8bd484adefc1c30f06cbf2493b045b3ec65bc4318e33d93e91162bd5",
+      "bytes": 2228
+    },
+    {
+      "path": "supp_tables/s1_latency.tex",
+      "sha256": "323f4e4ac71f1c3cfb417741147a2cf978fd8529b4e4f6b66f85c27ed3be145d",
+      "bytes": 514
+    },
+    {
+      "path": "supp_tables/s20_aead_mapping.tex",
+      "sha256": "fc05d28b8642ed61858b68c0aedfb77645b59dc6997a2094fa1de8c49a1207c4",
+      "bytes": 343
+    },
+    {
+      "path": "supp_tables/s21_network_conditions.tex",
+      "sha256": "ae0e8b5e9aead222882633a0aeedbaa9bf81c2668d84c928b89b176661306520",
+      "bytes": 970
+    },
+    {
+      "path": "supp_tables/s22_ablation_by_property.tex",
+      "sha256": "c3cafeffc3f3b5b681a9e22f47c7e9878c8976a2b0db230aa525b608b0af2fc4",
+      "bytes": 1385
+    },
+    {
+      "path": "supp_tables/s23_suite_negotiation_scenarios.tex",
+      "sha256": "fbba4b402e34afd66144e42be15d8a13a262f3012c3204f927c1ecf870aaefe3",
+      "bytes": 1430
+    },
+    {
+      "path": "supp_tables/s24_system_impact.tex",
+      "sha256": "9cb41ac0904405fc7b1051a2c163a44afcd800148f192c1c3507c1a84a28a656",
+      "bytes": 176
+    },
+    {
+      "path": "supp_tables/s25_boundary_stress_empirical.tex",
+      "sha256": "491a112268c1c2d46b7008fb7b6a4bc583b039790fc30398b01222dbe9d01733",
+      "bytes": 946
+    },
+    {
+      "path": "supp_tables/s2_rtt.tex",
+      "sha256": "49f263a336d93c9fe507e4f6db5c3eaabda0cfceab2463eb88828b54f49d6c7c",
+      "bytes": 460
+    },
+    {
+      "path": "supp_tables/s3_message_sizes.tex",
+      "sha256": "130a0943c4b8f1beae6f0dbd78f0fcf130e8d08e9c2d03b5f62d5c3e50fb89ce",
+      "bytes": 1018
+    },
+    {
+      "path": "supp_tables/s5_repeatability_latency.tex",
+      "sha256": "fb93d665990c7933ae590edb530f90826dd04fdc0eec3c54349f55d84214b380",
+      "bytes": 763
+    },
+    {
+      "path": "supp_tables/s6_repeatability_rtt.tex",
+      "sha256": "50f240502bd547c74cf39c4102ed7692712990413a3706f5b47092e05e66dd32",
+      "bytes": 755
+    },
+    {
+      "path": "supp_tables/s7_traffic_padding.tex",
+      "sha256": "91f9124ef4a90865b17bcaae2a7356c7311617329bc2e7baa958d707d3341514",
+      "bytes": 1245
+    },
+    {
+      "path": "supp_tables/s8_traffic_padding_sensitivity.tex",
+      "sha256": "4ee88ed20dab44ad8dec8ff0a4519e471379f74bf085a7bc76016960fc67cd18",
+      "bytes": 3263
+    },
+    {
+      "path": "supp_tables/s9_realnet_microstudy.tex",
+      "sha256": "711eef814c39cfc1b7b231fe7597165fcc03de1bcf684d1c10cfaaaddc62fd8a",
+      "bytes": 1344
+    },
+    {
+      "path": "tables/ios_microbench.tex",
+      "sha256": "f5cf6c0bed743cef50850b871b1525bedc0df424c2b8180e7b24f031e0d146da",
+      "bytes": 1222
+    },
+    {
+      "path": "tables/perf_summary.tex",
+      "sha256": "8747ab3c1989b2f55226c1c1a8db2e86f2e090c6e3a0c8035760c85f7238fcfa",
+      "bytes": 1188
+    },
+    {
+      "path": "tables/system_impact.tex",
+      "sha256": "7f37c9e1b6f228f44fe84eda9425d636b713ed7f0ef3bbe5b2c95cf38f7730fe",
+      "bytes": 1473
+    }
+  ]
+}

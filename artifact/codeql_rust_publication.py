@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from dataclasses import dataclass
 import os
 from pathlib import Path
 import re
@@ -42,11 +43,33 @@ def latest_profile_directories(parent: Path, attempt: int) -> dict[str, Path]:
     return {name: item[1] for name, item in selected.items()}
 
 
+@dataclass(frozen=True)
+class ValidatedProfile:
+    macros: MacroProfile
+    sarif: bytes
+    profile_sha256: str
+    analysis_sha256: str
+
+
+def rust_source_digests(root: Path) -> dict[str, str]:
+    return {path: sdk.snapshot(root / path, maximum=5 * 1024**2).sha256
+            for path in sorted(quality.tracked_rust_paths(root))}
+
+
 def validate_profile_artifact(directory: Path, name: str, root: Path,
                               expected_commit: str, run_id: str, attempt: int, *,
                               summary_plan_mode: str = "none") -> MacroProfile:
-    profile = read_json(directory / "PROFILE.json")
-    analysis = read_json(directory / "ANALYSIS.json")
+    return _read_validated_profile(directory, name, root, expected_commit, run_id, attempt,
+                                   rust_source_digests(root), summary_plan_mode).macros
+
+
+def _read_validated_profile(directory: Path, name: str, root: Path,
+                            expected_commit: str, run_id: str, attempt: int,
+                            source: dict[str, str], summary_plan_mode: str) -> ValidatedProfile:
+    profile_snapshot = sdk.snapshot(directory / "PROFILE.json", maximum=16 * 1024**2)
+    analysis_snapshot = sdk.snapshot(directory / "ANALYSIS.json", maximum=16 * 1024**2)
+    profile = parse_strict_json_bytes(profile_snapshot.data, label="PROFILE.json")
+    analysis = parse_strict_json_bytes(analysis_snapshot.data, label="ANALYSIS.json")
     sdk.require(isinstance(profile, dict) and isinstance(analysis, dict), "invalid profile result")
     sdk.require(profile.get("schema") == 1 and profile.get("profile") == name
                 and profile.get("target") == TARGETS[name]
@@ -81,8 +104,7 @@ def validate_profile_artifact(directory: Path, name: str, root: Path,
                 and profile.get("paired_target_quality_passed") is False
                 and analysis.get("completed") is True and analysis.get("upload_performed") is False,
                 "analysis did not complete before publication")
-    profile_digest = sdk.snapshot(directory / "PROFILE.json").sha256
-    sdk.require(analysis.get("profile_sha256") == profile_digest,
+    sdk.require(analysis.get("profile_sha256") == profile_snapshot.sha256,
                 "analysis is not bound to this profile")
     transfer = directory / "TRANSFER.json"
     if name == "macos":
@@ -106,8 +128,6 @@ def validate_profile_artifact(directory: Path, name: str, root: Path,
     sdk.require(analysis.get("query_memory_sha256") == sdk.snapshot(memory).sha256,
                 "Linux analysis is not bound to its evaluator memory record")
     validate_linux_query_memory(read_json(memory), name)
-    source = {path: sdk.snapshot(root / path, maximum=5 * 1024**2).sha256
-              for path in sorted(quality.tracked_rust_paths(root))}
     sdk.require(profile.get("source_sha256") == source, "profile Rust source bytes differ")
     compiled = profile.get("compiled_sources")
     sdk.require(isinstance(compiled, dict) and compiled and set(compiled) <= source.keys()
@@ -136,14 +156,15 @@ def validate_profile_artifact(directory: Path, name: str, root: Path,
     sdk.require(isinstance(results, dict) and set(results) == set(inventory)
                 and all(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest)
                         for digest in results.values()), "full query result census is incomplete")
-    sdk.require(analysis.get("sarif_sha256") == sdk.snapshot(directory / "results.sarif", maximum=64 * 1024**2).sha256,
+    sarif = sdk.snapshot(directory / "results.sarif", maximum=64 * 1024**2)
+    sdk.require(analysis.get("sarif_sha256") == sarif.sha256,
                 "SARIF differs from the completed analysis")
-    validate_sarif(read_json(directory / "results.sarif", maximum=64 * 1024**2), name)
+    validate_sarif(parse_strict_json_bytes(sarif.data, label="results.sarif"), name)
     result = MacroProfile(TARGETS[name], source, frozenset(compiled),
                           parse_macro_calls(read_rows(directory / "MacroCalls.json")),
                           metrics["source_macro_calls"], metrics["unresolved_source_macro_calls"])
     validate_active_macro_coverage(result)
-    return result
+    return ValidatedProfile(result, sarif.data, profile_snapshot.sha256, analysis_snapshot.sha256)
 
 
 def main() -> None:
@@ -160,20 +181,22 @@ def main() -> None:
     quality.require_clean_checkout(expected)
     quality.require_repository_target_absent()
     directories = latest_profile_directories(args.inputs.resolve(strict=True), int(attempt))
-    profiles = [validate_profile_artifact(directories[name], name, ROOT, expected, run_id, int(attempt),
-                                         summary_plan_mode=args.summary_plan_mode)
-                for name in TARGETS]
-    result = validate_macro_profiles(profiles)
+    # The four receipts must match the same checkout, verified again before the job uploads.
+    source = rust_source_digests(ROOT)
+    profiles = {name: _read_validated_profile(directories[name], name, ROOT, expected, run_id,
+                                              int(attempt), source, args.summary_plan_mode)
+                for name in TARGETS}
+    result = validate_macro_profiles([profile.macros for profile in profiles.values()])
     args.output.mkdir()
-    for name, directory in directories.items():
+    for name, profile in profiles.items():
         with (args.output / (name + ".sarif")).open("xb") as output:
-            output.write(sdk.snapshot(directory / "results.sarif", maximum=64 * 1024**2).data)
+            output.write(profile.sarif)
     paired = {
         "completed": True, "source_commit": expected, "run_id": run_id,
-        "profile_inputs": {name: {"directory": directory.name,
-                                  "profile_sha256": sdk.snapshot(directory / "PROFILE.json").sha256,
-                                  "analysis_sha256": sdk.snapshot(directory / "ANALYSIS.json").sha256}
-                           for name, directory in directories.items()}, "macro_coverage": result,
+        "profile_inputs": {name: {"directory": directories[name].name,
+                                  "profile_sha256": profile.profile_sha256,
+                                  "analysis_sha256": profile.analysis_sha256}
+                           for name, profile in profiles.items()}, "macro_coverage": result,
     }
     if args.summary_plan_mode == "official":
         paired.update(summary_plan_mode="official",

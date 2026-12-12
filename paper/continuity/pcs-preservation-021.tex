@@ -1,0 +1,217 @@
+% Qualified release source: 189463d2eb15cb536f8760231a7c60b075f5da29.
+% Shared-completion implementation: 649154ad6d1b3410b476794aa7720a8c36819fc9.
+% Reference manuscript: dbb958f94605631e470816b78986a6b0f27c46cb.
+\section{PCS preservation under shared media completion}
+\label{app:pcs-preservation-021}
+
+A complete target may be retained in a pending write before it is
+installed as the active log. Thus, $\mathsf{save}(v)$ is the time when
+$v$ is first durably retained. The event $\mathsf{Saved}(v)$ records
+that time, even if the call later returns an error. A shared device
+completion may cause this event before the target's own write returns.
+
+Let $N_{021}$ denote the
+\href{https://github.com/billlza/q-periapt/commit/189463d2eb15cb536f8760231a7c60b075f5da29}{qualified source}
+of Q-Periapt~0.2.1. The standalone macOS Witness in this release retains
+the verified volume across requests. Let $M_{021}$ use the protocol
+states of Appendix~\ref{app:native-protocol} and the record acquisitions,
+online choices and terminal tests of Section~\ref{app:native-experiment}.
+It follows the release checks of~0.2.1.
+The changed Query schedule is part of $M_{021}$. Every actual Witness
+Query, Advance, reply and public error remains visible. Before serving
+requests, a start attempt either enters the running state or reports its
+admission error and leaves the service stopped.
+
+\paragraph{Storage contract.}
+An ordering barrier places previously pushed data before subsequent
+writes. A successful full completion makes the earlier pushes on the
+same device durable. These are the adopted
+\href{https://github.com/apple-oss-distributions/xnu/blob/f6217f891ac0bb64f3d375211650a4c1ff8ca1ea/bsd/man/man2/fcntl.2}{XNU contracts}
+for \texttt{F\_BARRIERFSYNC} and \texttt{F\_FULLFSYNC}.
+The verified mount and physical flush domain remain stable throughout
+the lifetime of each retained volume handle, including intervals between
+requests to a running standalone Witness. The optimized path
+is admitted for the verified local APFS and single internal Apple SSD
+configuration. Other configurations retain ordinary full synchronization.
+Redb satisfies its atomic recovery contract under the retained
+two-phase ordering. A successful completion establishes durability;
+an error leaves the outcome unknown. Acknowledged durable data remains
+available within this storage contract.
+
+\begin{lemma}[Completion and release]
+\label{lem:owned-release-021}
+Under the storage contract, unique authoritative ownership and the
+original authenticated Witness interface, a successful owned write
+returns only after its target is durable. An ordinary message update
+retains its complete target before Witness advance, installs that exact
+target, and checks its current head and session authority before
+successfully releasing output. An ordinary Witness Advance is
+persisted before its successful reply is signed.
+\end{lemma}
+\begin{proof}
+Each waiter completes \texttt{fsync} on its own file before enrolment.
+The drainer takes the waiting set before starting full completion.
+Hence every acknowledged waiting member $i$ satisfies
+\[
+ \mathsf{push}_i\prec\mathsf{enrol}_i
+ \preceq\mathsf{snapshot}\prec\mathsf{fullStart}
+ \prec\mathsf{fullSuccess}\preceq\mathsf{ack}_i.
+\]
+The same-device contract covers these pushes. The leader's full call
+covers its own file. Late arrivals join a later set, and overflow uses
+an independent full call. Failed pushes do not enrol. The actual
+completion result is passed to the set; errors, poison and unwind give no
+successful acknowledgement.
+
+An owned write consumes the owner and uses immediate durability with
+two-phase commit. Preparation finishes before the admitted window,
+which preserves
+\[
+ P;\ B_1;\ H;\ B_2;\ D,
+\]
+where $P$ contains the new pages and secondary slot, $H$ selects the
+primary generation, $B_1,B_2$ order writes, and $D$ completes them.
+Thus persistence of $H$ implies persistence of $P$, and successful $D$
+implies persistence of both. The owner is returned only after $D$
+succeeds. The window is bound to its thread and file identity; initial
+conversion, nested and raw-database paths retain full synchronization.
+Resize completes pending synchronization before disabling further
+barrier substitution.
+
+The journal first retains the complete pending write $W$, then calls
+\texttt{advance\_pending}, and finally applies $W$ through a second
+owned write. The application checks the current head and entire saved
+$W$, installs its original target bytes and removes $W$ atomically.
+The owner is restored after both writes succeed. The ordinary Witness
+store also completes its write before signing a successful reply.
+The client verifies the complete request binding and exact successor
+head, so a lost reply is reconciled against the same request.
+
+After installation, \texttt{release\_message\_state} checks local
+identity, the original policy, the complete session context and its
+authority. The ordinary path checks
+account authority and the exact current head. The continuation path
+checks a fresh \texttt{AuthorityCurrent} reply for that head, current
+device and policy authority, and account authority again. Failure
+produces no successful release. A local-policy denial that retains
+the owner first confirms the committed image. Reusing an admitted
+receive candidate preserves the same image and state. Existing read
+transactions retain their old snapshots and acquire no new writer
+owner. Here, current retains the
+original query-response and supplied-time semantics.
+\end{proof}
+
+\begin{theorem}[PCS preservation]
+\label{thm:pcs-preservation-021}
+Assume the storage contract and the original experiment's
+one-authoritative-history, private-application, passive-copy and
+cryptographic premises. Use the supported ownership interface and
+the original complete persistent-record acquisition surface, with
+its actual key identities and disclosures. Predetermined budgets
+cover every actual draw, failed attempt, fresh seal and cryptographic
+call.
+
+Then $N_{021}$ admits an online weak simulation into $M_{021}$ that
+preserves public observations, original reservations, first-save
+events, acquisition and readability, first private computations and
+online choices, challenge identity and the historical integrity event.
+Eligibility and terminal score agree pathwise.
+The proof of Theorem~\ref{thm:native-online-message} therefore gives
+\eqref{eq:native-online-confidentiality} and
+\eqref{eq:native-online-integrity} for $N_{021}$ with its complete
+execution budgets. The persistence refinement adds zero
+cryptographic comparison loss.
+\end{theorem}
+\begin{proof}
+Couple both machines with the same random tapes, sealing coins,
+cryptographic oracles and public scheduling choices. Relate the
+authoritative image, complete pending target and private candidate
+separately. Preserve reservation, version, sealing and actual-key
+identities, together with the acquisition archive and computation
+and encryption ledgers. Cache and completion state are additional
+implementation state.
+
+At service startup the macOS Witness opens its existing private file and
+asks the media layer to retain the verified volume. A reported error
+ends startup before the server accepts a request. We match this public
+outcome with a failed start and no protocol output. An ineligible
+volume uses per-file completion. An eligible one keeps the mount handle,
+its eligibility decision and its drain group until the service exits.
+Each later request reopens and authenticates its own Witness store.
+Under the stated stability assumption the cached decision still names
+the physical flush domain of the open file. A shared success therefore
+covers the same set of earlier pushes as in
+Lemma~\ref{lem:owned-release-021}. A service restart repeats admission.
+Retaining the handle adds no reservation or private protocol computation;
+any additional sharing it permits is matched at the actual first save.
+
+Every actual draw and fresh seal enters the ledger when it occurs.
+When physical writeback first retains a complete acquirable version
+durably, both machines record the same $\mathsf{Saved}(v)$ event.
+Installation, copying and resealing preserve that first save.
+Independent simultaneous effects may be ordered consistently with
+causality, without inserting an adversary interaction between them.
+Queue operations are internal steps only while they produce no new
+durable object, private computation or public result.
+
+Lemma~\ref{lem:owned-release-021} and atomic recovery match each
+interrupted retention to the preceding image or complete original
+$W$. An interrupted application retains $W$ or installs its exact
+target. An error preserves whichever outcome occurred. Reopening
+authenticates the owner identity, head, intent and target bytes, then
+recovers those bytes or returns an error. Witness advance follows
+retention, and successful release follows installation and the
+required checks. A common completion therefore preserves each
+transaction's order while permitting different crash outcomes across
+files.
+These are the cases of the storage induction in
+Appendix~\ref{app:native-storage-induction}.
+
+The control phases save the generation or encapsulation plan before
+the first private KEM call. The message path saves the complete
+SendPlan before encryption. Exact retries use the original tape and
+input; resume returns the original outbox or continues its saved plan.
+For the same unexecuted attempt, replacement sampling after an
+uncertain retention is allowed only after recovery establishes that
+no original plan became authoritative. The abandoned draw remains
+counted. New epochs allocate their own origins.
+
+Record every KEM, ContextBound, traffic-material, chain-step and
+encryption computation at its actual first invocation. In particular,
+a receive candidate may compute and then fail authentication.
+Discarding that candidate leaves the computation ledger intact, so
+the online mark still precedes the first private step. The unchanged
+control phases also preserve the original root and information inputs
+while a selected token can execute. Thus the inductions in
+Propositions~\ref{prop:native-control-preservation}
+and~\ref{prop:native-message-preservation} hold for the new check schedule.
+
+A capture returns the same complete object and records its versions
+immediately. Later wrapping-key disclosure enables the same readable
+paths, and direct tape disclosure exposes the same original slot.
+Deletion and recovery preserve the archive and earlier computations.
+The adversary therefore receives the same replies and makes the same
+adaptive choices in the coupled executions, as required by the output
+correspondence in Appendix~\ref{app:native-output-coverage}.
+
+Terminal selection names the same original send, cut and reservation
+pair. Each eligibility conjunct agrees. A fresh authenticated inbox
+event is compared with the honest encryption ledger at that event;
+a later send cannot erase it. The terminal score thus agrees pathwise.
+These inductions supply the source association, record comparisons,
+stopping certificates, protected root inputs and online chain
+correspondence of Lemma~\ref{lem:native-online-chain-correspondence}.
+The original main proof's comparisons apply
+in the same order and with the same coefficients. Actual calls use
+the new execution's budgets; media scheduling adds no cryptographic
+comparison.
+\end{proof}
+
+The acquisition surface remains the one declared in the original
+experiment. Pre-durable caches and arbitrary raw-page disclosure
+require their own projection semantics. The finite controller model
+supplies supplementary evidence for ordering and acknowledgement;
+the storage contract remains the premise for physical power loss.
+Historical timing cohorts retain their original source identity,
+and new measurements require their own samples and measurement
+endpoints.

@@ -1,0 +1,50 @@
+{
+  "purpose": "freeze before the first native pilot or measurement",
+  "files": [
+    {
+      "path": "plan.json",
+      "sha256": "33b639eb51be7a82ba7f4437b93fb445d97b7bd1446d0f2c6219d3db1f8608de",
+      "bytes": 1878
+    },
+    {
+      "path": "harness/parameter_sweep.rs",
+      "sha256": "650d04bddb91b5127967bb7e9c8efe46e039c934329192924c400de307437e79",
+      "bytes": 25625
+    },
+    {
+      "path": "harness/delivery_main.rs",
+      "sha256": "81758850c1f2eb8572db5f759737552bc2673bed63b25d844ac5feb1aa5bfe87",
+      "bytes": 5695
+    },
+    {
+      "path": "harness/delivery_fixture.rs",
+      "sha256": "f7b889421a2b2ab2e8f23968988395b41007c13091ae5a6b0e7cd097cd699d6f",
+      "bytes": 11403
+    },
+    {
+      "path": "analyze_sweep.py",
+      "sha256": "5e4b1addcef08d3051bf2f83257566ee424f2ce0671c6c776a3a40310d792552",
+      "bytes": 10842
+    },
+    {
+      "path": "run_sweep.py",
+      "sha256": "01e2498d497fe329d4037584d8adfb24304a6b41d57ebc5078cc8afd5e6a0972",
+      "bytes": 4272
+    },
+    {
+      "path": "analyze_latency.py",
+      "sha256": "706539aded0081ad6330e109df531504804f78dc79673096a6a834d26c52dbbd",
+      "bytes": 3949
+    },
+    {
+      "path": "collect_latency.py",
+      "sha256": "59f92f7affebb82df063a28cad8c1f61efb2ddadf979d11310d4008a114df96d",
+      "bytes": 4065
+    },
+    {
+      "path": "prepare.py",
+      "sha256": "2e1d09d5b96406acc93102eaa43c364dec66585a3e3132f740fa76ef20584e62",
+      "bytes": 3744
+    }
+  ]
+}

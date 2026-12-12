@@ -1,0 +1,10 @@
+{
+  "fixed_inputs": {
+    "manifest_sha256": "a05d978b3ae46bffe2aebfe132d079fae6506d19d0b8d5e9b7c9f8a30fa585f8",
+    "frozen_files": 8,
+    "reference_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f"
+  },
+  "changed_frozen_helper_rejected": true,
+  "rejection": "Frozen support-file digest differs: ground_trace.py",
+  "expected_identity_file_unchanged": true
+}

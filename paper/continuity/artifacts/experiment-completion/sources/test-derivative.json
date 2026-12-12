@@ -1,0 +1,7 @@
+{
+  "path": "research/continuity-identity-candidate/src/durable/messages/tests.rs",
+  "before_sha256": "3f1ef2cf7cdbb65262c3f7406aa8238d41a327b2789b2a96c95d3e8f4466ada5",
+  "added_driver_sha256": "650d04bddb91b5127967bb7e9c8efe46e039c934329192924c400de307437e79",
+  "after_sha256": "071ef53fed4dddd6e7fe4e1428ffb3bee4d5571e586391aeb9ef0893296e53b2",
+  "transformation": "append test-only experiment_completion module; production code unchanged"
+}

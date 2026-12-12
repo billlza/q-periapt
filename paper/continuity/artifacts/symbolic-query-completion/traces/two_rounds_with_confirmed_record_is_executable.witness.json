@@ -1,0 +1,87 @@
+{
+  "target": "two_rounds_with_confirmed_record_is_executable",
+  "source_sha256": "dde5d06a071b1560da0d4c28c3f1fd81a3c39708f9fd8564ee391ddc362bcf7f",
+  "trace": "traces/recovery.json",
+  "witness": {
+    "s": [
+      "term",
+      7
+    ],
+    "sa": [
+      "term",
+      0
+    ],
+    "sb": [
+      "term",
+      2
+    ],
+    "root1": [
+      "term",
+      84
+    ],
+    "parent1": [
+      "term",
+      194
+    ],
+    "root2": [
+      "term",
+      266
+    ],
+    "parent2": [
+      "term",
+      360
+    ],
+    "revision": [
+      "term",
+      186
+    ],
+    "key": [
+      "term",
+      385
+    ],
+    "payload": [
+      "term",
+      369
+    ],
+    "#setup": [
+      "time",
+      6
+    ],
+    "#b1": [
+      "time",
+      19
+    ],
+    "#snap": [
+      "time",
+      22
+    ],
+    "#c": [
+      "time",
+      23
+    ],
+    "#learn": [
+      "time",
+      24
+    ],
+    "#g2": [
+      "time",
+      25
+    ],
+    "#e2": [
+      "time",
+      29
+    ],
+    "#a2": [
+      "time",
+      37
+    ],
+    "#b2": [
+      "time",
+      39
+    ],
+    "#m": [
+      "time",
+      40
+    ]
+  }
+}

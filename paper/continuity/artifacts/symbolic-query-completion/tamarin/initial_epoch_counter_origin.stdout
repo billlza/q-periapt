@@ -1,0 +1,12 @@
+
+==============================================================================
+summary of summaries:
+
+analyzed: tamarin/initial_epoch_counter_origin.input.spthy
+
+  output:          tamarin/initial_epoch_counter_origin.proof.spthy
+  processing time: 34.73s
+  
+  initial_epoch_counter_origin (all-traces): verified (7 steps)
+
+==============================================================================

@@ -1,0 +1,36 @@
+{
+  "rustc": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.1\nLLVM version: 22.1.8\n",
+  "cargo": "cargo 1.98.1 (797e8a9bc 2026-08-05)\nrelease: 1.98.1\ncommit-hash: 797e8a9bca276c1c9f9f738d2a20f484fa4eea9d\ncommit-date: 2026-08-05\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.4 (sys:0.21.0 vendored)\nlibcurl: 8.21.0-DEV (sys:0.4.90+curl-8.21.0 vendored ssl:OpenSSL/3.6.3)\nssl: OpenSSL 3.6.3 9 Jun 2026\nos: Debian 13.0.0 (trixie) [64-bit]\n",
+  "cc": "cc (Debian 14.2.0-19) 14.2.0\nCopyright (C) 2024 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_count": 9,
+  "cpu_affinity": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "build_profile": {
+    "opt_level": 3,
+    "lto": "thin",
+    "codegen_units": 1,
+    "overflow_checks": true
+  },
+  "backend": "default mlkem-native portable-c; optional linux-x86_64-avx2 not enabled",
+  "protocol_source": "358b921ab3469ce49f166633fc9a762ff6ed7e3d",
+  "production_source_unchanged": true,
+  "adaptations": [
+    "test-only parameter sweep module appended",
+    "delivery pair/sample counts expanded from 16x16 to 64x64",
+    "retained unused fixture fields receive underscore names; their ownership lifetimes are preserved"
+  ],
+  "lockfiles": {
+    "native": "fda2e0592f7e013816b343d461da1e32346b4256603eda317d12b4ebd200c26b",
+    "delivery": "31e3a20d5826f5f5e8503101197ce674d6eadae5f305bba65175fc7a3e4be573"
+  }
+}
