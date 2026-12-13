@@ -24,6 +24,8 @@ from bounded_process import capture_output
 from claim_ledger import canonical_tree_digest, repository_paths
 from deterministic_archive import create_tar_gz, extract_tar_gz
 from evidence_io import fresh_output_directory, load_json_object_snapshot, read_regular_snapshot
+from publication_receipt_io import (normalize_safe_root, open_private_directory, require_absent_leaf_at,
+                                    write_private_bytes_noreplace_at)
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME = "q-periapt-android"
@@ -106,6 +108,42 @@ def retryable_maven_classpath_failure(stdout: bytes, stderr: bytes) -> bool:
             and all(line in hints for line in ending[:-1]))
 
 
+@contextlib.contextmanager
+def command_log_directory(log: Path, *, retry_classpath_download: bool):
+    parent = normalize_safe_root(log.parent, label="Android SDK command log directory")
+    require(parent == log.parent,
+            "command log directory must be canonical and absolute")
+    require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}", log.name) is not None,
+            "command log name must be one canonical ASCII stem")
+    descriptor = open_private_directory(parent, label="Android SDK command log directory")
+    try:
+        stems = [log.name]
+        if retry_classpath_download:
+            stems.extend(f"{log.name}-attempt-{attempt}" for attempt in range(1, 4))
+        for stem in stems:
+            for suffix in (".stdout", ".stderr", ".json"):
+                require_absent_leaf_at(descriptor, stem + suffix, label="Android SDK command log")
+        yield descriptor
+    except BaseException as primary:
+        try:
+            os.close(descriptor)
+        except BaseException as cleanup:
+            primary.add_note(f"closing the Android SDK command log directory also failed: {cleanup}")
+        raise
+    else:
+        os.close(descriptor)
+
+
+def write_command_log(descriptor: int, stem: str, stdout: bytes, stderr: bytes, record: dict) -> None:
+    write_private_bytes_noreplace_at(descriptor, stem + ".stdout", stdout,
+                                    maximum=16 * 1024 * 1024, label="Android SDK command stdout")
+    write_private_bytes_noreplace_at(descriptor, stem + ".stderr", stderr,
+                                    maximum=8 * 1024 * 1024, label="Android SDK command stderr")
+    payload = (json.dumps(record, sort_keys=True, indent=2) + "\n").encode("utf-8")
+    write_private_bytes_noreplace_at(descriptor, stem + ".json", payload,
+                                    label="Android SDK command receipt")
+
+
 def run(args: list[str], log: Path, cwd: Path, env: dict, *, retry_classpath_download: bool = False) -> bytes:
     if retry_classpath_download:
         tasks = [arg for arg in args if arg.startswith(":")]
@@ -116,33 +154,30 @@ def run(args: list[str], log: Path, cwd: Path, env: dict, *, retry_classpath_dow
                 "dependency retry requires the unchanged online SDK build command")
     deadline = time.monotonic() + 900
     stdout_remaining, stderr_remaining = 16 * 1024 * 1024, 8 * 1024 * 1024
-    for attempt in range(1, 4 if retry_classpath_download else 2):
-        remaining = int(deadline - time.monotonic()) if retry_classpath_download else 900
-        require(remaining > 0, "command exhausted its original 900-second bound")
-        with contextlib.chdir(cwd):
-            result = capture_output(args, timeout_seconds=remaining, maximum_stdout_bytes=stdout_remaining,
-                                    maximum_stderr_bytes=stderr_remaining, environment=env)
-        stdout_remaining -= len(result.stdout)
-        stderr_remaining -= len(result.stderr)
-        if retry_classpath_download:
-            retained = log.with_name(f"{log.name}-attempt-{attempt}")
-            retained.with_suffix(".stdout").write_bytes(result.stdout)
-            retained.with_suffix(".stderr").write_bytes(result.stderr)
-            write_json(retained.with_suffix(".json"),
-                       {"argv": args, "cwd": str(cwd), "returncode": result.returncode,
-                        "timeout_seconds": remaining, "attempt": attempt})
-        pause = 10 if attempt == 1 else 20
-        if (not retry_classpath_download or result.returncode != 1 or attempt == 3
-                or stdout_remaining <= 0 or stderr_remaining <= 0
-                or not retryable_maven_classpath_failure(result.stdout, result.stderr)
-                or deadline - time.monotonic() <= pause + 1):
-            break
-        time.sleep(pause)
-    log.with_suffix(".stdout").write_bytes(result.stdout)
-    log.with_suffix(".stderr").write_bytes(result.stderr)
-    write_json(log.with_suffix(".json"), {"argv": args, "cwd": str(cwd), "returncode": result.returncode})
-    require(result.returncode == 0, f"command failed ({result.returncode}); see {log}.stderr")
-    return result.stdout
+    with command_log_directory(log, retry_classpath_download=retry_classpath_download) as descriptor:
+        for attempt in range(1, 4 if retry_classpath_download else 2):
+            remaining = int(deadline - time.monotonic()) if retry_classpath_download else 900
+            require(remaining > 0, "command exhausted its original 900-second bound")
+            with contextlib.chdir(cwd):
+                result = capture_output(args, timeout_seconds=remaining, maximum_stdout_bytes=stdout_remaining,
+                                        maximum_stderr_bytes=stderr_remaining, environment=env)
+            stdout_remaining -= len(result.stdout)
+            stderr_remaining -= len(result.stderr)
+            if retry_classpath_download:
+                write_command_log(descriptor, f"{log.name}-attempt-{attempt}", result.stdout, result.stderr,
+                                  {"argv": args, "cwd": str(cwd), "returncode": result.returncode,
+                                   "timeout_seconds": remaining, "attempt": attempt})
+            pause = 10 if attempt == 1 else 20
+            if (not retry_classpath_download or result.returncode != 1 or attempt == 3
+                    or stdout_remaining <= 0 or stderr_remaining <= 0
+                    or not retryable_maven_classpath_failure(result.stdout, result.stderr)
+                    or deadline - time.monotonic() <= pause + 1):
+                break
+            time.sleep(pause)
+        write_command_log(descriptor, log.name, result.stdout, result.stderr,
+                          {"argv": args, "cwd": str(cwd), "returncode": result.returncode})
+        require(result.returncode == 0, f"command failed ({result.returncode}); see {log}.stderr")
+        return result.stdout
 
 
 def verify_maven(repository: Path, aar_sha256: str) -> None:
@@ -242,7 +277,15 @@ def inspect_apk(apk: Path, aar_entries: dict, output: Path, sdk: Path, env: dict
 
 
 def build(args: argparse.Namespace) -> dict:
-    output = fresh_output_directory(args.output, within=ROOT / "target", label="Android SDK output")
+    target = ROOT / "target"
+    selected = fresh_output_directory(args.output, within=target, label="Android SDK output")
+    output_text = os.path.normpath(os.fspath(selected))
+    if output_text == os.fspath(target):
+        output = target
+    elif output_text.startswith(os.fspath(target) + os.sep):
+        output = Path(output_text)
+    else:
+        raise ValueError("Android SDK output must remain under the repository target directory")
     require(all(re.fullmatch(r"[0-9a-f]{64}", digest) for digest in (args.aar_sha256, args.manifest_sha256)),
             "Android SDK requires pinned AAR and manifest SHA-256")
     require(shutil.disk_usage(ROOT).free >= 1024 ** 3, "Android SDK packaging needs at least 1 GiB free")
@@ -256,7 +299,7 @@ def build(args: argparse.Namespace) -> dict:
         source_root=ROOT, profile=PROFILE, forbidden_text=(str(ROOT),))
     before = canonical_tree_digest(ROOT, repository_paths(ROOT))
     require(verified["source_tree_sha256"] == before, "Android AAR source tree differs before packaging")
-    output.mkdir(parents=True)
+    output.mkdir(parents=True, mode=0o700)
     env = dict(os.environ)
     for name in ("JAVA_TOOL_OPTIONS", "JDK_JAVA_OPTIONS", "_JAVA_OPTIONS", "GRADLE_OPTS", "CLASSPATH"):
         env.pop(name, None)
