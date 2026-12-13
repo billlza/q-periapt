@@ -11,13 +11,15 @@ use std::{
     net::TcpListener,
     path::{Path, PathBuf},
     process::{Command, Stdio},
-    time::Duration,
+    time::{Duration, Instant},
 };
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
 const PAYLOAD: &[u8] = b"persisted before process exit";
 
 struct CProcess {
     child: fixture::OwnedChild,
+    label: String,
+    started: Instant,
     stdout: PathBuf,
     stderr: PathBuf,
 }
@@ -31,6 +33,7 @@ fn start(path: &Path, label: &str, arguments: &[OsString]) -> Result<CProcess> {
     let stderr = path.join(format!("c-{label}.stderr"));
     let out = fixture::create_private_file(&stdout)?;
     let err = fixture::create_private_file(&stderr)?;
+    let started = Instant::now();
     let child = fixture::OwnedChild(
         Command::new(client)
             .args(arguments)
@@ -40,6 +43,8 @@ fn start(path: &Path, label: &str, arguments: &[OsString]) -> Result<CProcess> {
     );
     Ok(CProcess {
         child,
+        label: label.to_owned(),
+        started,
         stdout,
         stderr,
     })
@@ -53,7 +58,12 @@ fn log(path: &Path) -> Result<String> {
     Ok(String::from_utf8(bytes)?)
 }
 fn finish(mut process: CProcess) -> Result<String> {
-    let status = fixture::wait(&mut process.child)?;
+    let status = fixture::process_wait::wait_observed(
+        &mut process.child,
+        &process.label,
+        process.started,
+        &[("stdout", &process.stdout), ("stderr", &process.stderr)],
+    )?;
     let stdout = log(&process.stdout)?;
     let stderr = log(&process.stderr)?;
     if !status.success() || !stderr.is_empty() {
@@ -1480,6 +1490,20 @@ fn installed_owner_restores_expired_advertisement_and_reconciles_original_messag
     Ok(())
 }
 
+fn wait_account_peer(
+    child: &mut fixture::OwnedChild,
+    path: &Path,
+    attempt: u8,
+    label: &str,
+) -> Result<std::process::ExitStatus> {
+    fixture::process_wait::wait_observed(
+        child,
+        &format!("{label}.peer-{attempt}"),
+        Instant::now(),
+        &[("peer", &path.join(format!("peer-{attempt}.log")))],
+    )
+}
+
 #[test]
 fn c_account_owner_requires_all_devices_and_reconciles_original_members() -> Result<()> {
     let language = installed_language()?;
@@ -1521,8 +1545,10 @@ fn c_account_owner_requires_all_devices_and_reconciles_original_members() -> Res
             ],
         ),
     )?;
-    assert!(fixture::wait(&mut server0)?.success());
-    assert!(fixture::wait(&mut server1)?.success());
+    assert!(
+        wait_account_peer(&mut server0, &setup.responder, 80, "account-bootstrap-0")?.success()
+    );
+    assert!(wait_account_peer(&mut server1, &right2, 81, "account-bootstrap-1")?.success());
     let sessions = connected
         .split_inclusive('\n')
         .map(id)
@@ -1613,7 +1639,10 @@ fn c_account_owner_requires_all_devices_and_reconciles_original_members() -> Res
         )?,
         "account-refused:311\n"
     );
-    assert_eq!(fixture::wait(&mut crashing)?.code(), Some(77));
+    assert_eq!(
+        wait_account_peer(&mut crashing, &setup.responder, 82, "account-unknown")?.code(),
+        Some(77)
+    );
     state("account-committed-unknown", &request, 2)?;
     let mut records = fs::read_dir(&setup.responder)?
         .map(|entry| entry.map(|entry| entry.file_name()))
@@ -1657,7 +1686,13 @@ fn c_account_owner_requires_all_devices_and_reconciles_original_members() -> Res
             &format!("account-deliver-{index}"),
             &send_args(&request, index, address.to_string(), "deliver", None)?,
         )?;
-        assert!(fixture::wait(&mut server)?.success());
+        assert!(wait_account_peer(
+            &mut server,
+            path,
+            u8::try_from(83 + index)?,
+            &format!("account-deliver-{index}")
+        )?
+        .success());
         let lines = output.lines().collect::<Vec<_>>();
         assert_eq!(lines.first(), Some(&"account-delivered:1:1"));
         let session = line_id(lines.get(1).ok_or("session output")?)?;
@@ -1742,7 +1777,13 @@ fn c_account_owner_requires_all_devices_and_reconciles_original_members() -> Res
             &format!("account-after-cancel-{index}"),
             &send_args(&cancelled, index, address.to_string(), "deliver", None)?,
         )?;
-        assert!(fixture::wait(&mut server)?.success());
+        assert!(wait_account_peer(
+            &mut server,
+            path,
+            u8::try_from(85 + index)?,
+            &format!("account-after-cancel-{index}")
+        )?
+        .success());
         let lines = output.lines().collect::<Vec<_>>();
         assert_eq!(lines.first(), Some(&"account-delivered:1:1"));
         let message = line_id(lines.get(2).ok_or("message")?)?;

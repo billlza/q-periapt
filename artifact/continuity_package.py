@@ -111,7 +111,7 @@ def validate_candidate(data: bytes, expected_files: set[str]) -> dict[str, bytes
             if name.startswith("q-periapt"):
                 sdk.require(name in sdk.CONSUMER_CRATES and dep["version"] == "=" + sdk.VERSION
                             and "path" not in dep, "candidate normalized SDK dependency differs")
-    sdk.require({"LICENSE", "LICENSE-APACHE", "LICENSE-MIT", "tests/owned_connection.rs", "tests/owned_connection/roster_renewal.rs", "tests/owned_connection/enrollment.rs", "tests/owned_connection/replacement.rs"} <= files.keys(),
+    sdk.require({"LICENSE", "LICENSE-APACHE", "LICENSE-MIT", "tests/owned_connection.rs", "tests/owned_connection/roster_renewal.rs", "tests/owned_connection/enrollment.rs", "tests/owned_connection/replacement.rs", "tests/process_wait.rs", "tests/owned_connection/process_wait.rs"} <= files.keys(),
                 "candidate archive is missing license or public consumer inputs")
     sdk.require(files["Cargo.toml.orig"] == sdk.snapshot(CANDIDATE / "Cargo.toml").data,
                 "candidate original manifest differs")

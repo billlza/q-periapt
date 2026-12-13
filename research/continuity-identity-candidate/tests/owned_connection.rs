@@ -21,7 +21,7 @@ use std::{
     io::{self, Read, Write},
     net::{SocketAddr, TcpListener, TcpStream},
     path::{Path, PathBuf},
-    process::{Child, Command, ExitStatus, Stdio},
+    process::{Command, Stdio},
     sync::Arc,
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
@@ -34,6 +34,10 @@ use platform::sync_directory;
 pub(crate) use platform::{create_private_directory, create_private_file, temporary_directory};
 // The foreign witness fixture needs the same native private-directory lifetime.
 pub(crate) type FixtureDirectory = platform::FixtureDirectory;
+
+#[path = "owned_connection/process_wait.rs"]
+pub(crate) mod process_wait;
+pub(crate) use process_wait::{wait, OwnedChild};
 
 #[path = "owned_connection/enrollment.rs"]
 pub(crate) mod enrollment;
@@ -1067,20 +1071,6 @@ impl Consumer for Application {
         Ok(())
     }
 }
-pub(crate) struct OwnedChild(pub(crate) Child);
-impl Drop for OwnedChild {
-    fn drop(&mut self) {
-        if matches!(self.0.try_wait(), Ok(Some(_))) {
-            return;
-        }
-        if let Err(e) = self.0.kill() {
-            eprintln!("owned peer termination failed: {e}");
-        }
-        if let Err(e) = self.0.wait() {
-            eprintln!("owned peer reap failed: {e}");
-        }
-    }
-}
 pub(crate) fn peer_result<T, E: std::fmt::Debug>(
     result: std::result::Result<T, E>,
     child: &mut OwnedChild,
@@ -1122,18 +1112,6 @@ pub(crate) fn peer_result<T, E: std::fmt::Debug>(
     // Diagnostics must retain the original transport error and its retry count.
     // Child ownership and the existing process deadline remain unchanged.
     result
-}
-pub(crate) fn wait(child: &mut OwnedChild) -> Result<ExitStatus> {
-    let deadline = Instant::now() + Duration::from_secs(25);
-    loop {
-        if let Some(status) = child.0.try_wait()? {
-            return Ok(status);
-        }
-        if Instant::now() >= deadline {
-            return Err("peer process did not finish within deadline".into());
-        }
-        std::thread::sleep(Duration::from_millis(5));
-    }
 }
 fn child(path: &Path, attempt: u8, mode: &str) -> Result<OwnedChild> {
     let log = create_private_file(&path.join(format!("peer-{attempt}.log")))?;
