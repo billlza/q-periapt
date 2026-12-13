@@ -589,16 +589,23 @@ pub(super) fn exercise() -> Result<()> {
     let endpoint = ConnectionEndpoint::client(&old_context, client.credentials(), tls_limits())?;
     let (mut server, address) = spawn(&s.responder, 0, "bootstrap")?;
     let name = client.peer_name.clone();
-    let established = endpoint.establish(
-        client.actor()?,
-        p::InitiationId::generate()?,
-        Run {
-            address,
-            server_name: &name,
-            limits: limits(),
-            cancel: &Cancellation::default(),
-        },
-        now,
+    let started = Instant::now();
+    let established = peer_result(
+        endpoint.establish(
+            client.actor()?,
+            p::InitiationId::generate()?,
+            Run {
+                address,
+                server_name: &name,
+                limits: limits(),
+                cancel: &Cancellation::default(),
+            },
+            now,
+        ),
+        &mut server,
+        "replacement-original-bootstrap",
+        started,
+        &[s.responder.join("peer-0.log"), s.responder.join("ready-0")],
     )?;
     assert!(wait(&mut server)?.success());
     store(&s.initiator, "session", &established.session)?;
@@ -710,16 +717,26 @@ pub(super) fn exercise() -> Result<()> {
     let endpoint = ConnectionEndpoint::client(&new_context, client.credentials(), tls_limits())?;
     let (mut server, address) = spawn(&replacement.path, 0, "bootstrap")?;
     let name = client.peer_name.clone();
-    let current = endpoint.establish(
-        client.actor()?,
-        p::InitiationId::generate()?,
-        Run {
-            address,
-            server_name: &name,
-            limits: limits(),
-            cancel: &Cancellation::default(),
-        },
-        now,
+    let started = Instant::now();
+    let current = peer_result(
+        endpoint.establish(
+            client.actor()?,
+            p::InitiationId::generate()?,
+            Run {
+                address,
+                server_name: &name,
+                limits: limits(),
+                cancel: &Cancellation::default(),
+            },
+            now,
+        ),
+        &mut server,
+        "replacement-successor-bootstrap",
+        started,
+        &[
+            replacement.path.join("peer-0.log"),
+            replacement.path.join("ready-0"),
+        ],
     )?;
     assert!(wait(&mut server)?.success());
     assert_ne!(current.session, established.session);
@@ -733,13 +750,23 @@ pub(super) fn exercise() -> Result<()> {
         .0
         .next_message_id(&new_context, current.session, now()?)?;
     let (mut server, address) = spawn(&replacement.path, 1, "application")?;
-    let delivered = send(
-        &mut client,
-        &endpoint,
-        address,
-        current.session,
-        next,
-        b"fresh replacement session",
+    let started = Instant::now();
+    let delivered = peer_result(
+        send(
+            &mut client,
+            &endpoint,
+            address,
+            current.session,
+            next,
+            b"fresh replacement session",
+        ),
+        &mut server,
+        "replacement-successor-application",
+        started,
+        &[
+            replacement.path.join("peer-1.log"),
+            replacement.path.join("ready-1"),
+        ],
     )?;
     assert_eq!(delivered.consumption, Consumption::Confirmed);
     assert!(wait(&mut server)?.success());
