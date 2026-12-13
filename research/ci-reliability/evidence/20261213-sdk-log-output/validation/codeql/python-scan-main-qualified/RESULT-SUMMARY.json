@@ -1,0 +1,13 @@
+{
+  "source_commit": "5e94a6dad1c54a77d5c330cda75e95db3b91d046",
+  "source_tree": "2e1512150b39c793b2ca7e89836bc0eaa8fa5317",
+  "python_source_count": 1045,
+  "worktree_clean_after": true,
+  "source_bytes_unchanged_after": true,
+  "sarif_sha256": "78d0bef84e6f40a9d7393011d86caf929c7a7333e0337530e79cce7db4ad36cf",
+  "result_count": 1409,
+  "high_or_critical_count": 1409,
+  "full_results_retained": "RESULT.json.gz",
+  "full_sarif_retained": "results.sarif.gz",
+  "scope": "Full security-extended analysis with the local threat model. This result is not a GitHub diff-informed check verdict."
+}

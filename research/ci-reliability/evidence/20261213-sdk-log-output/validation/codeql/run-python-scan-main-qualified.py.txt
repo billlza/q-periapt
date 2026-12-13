@@ -1,0 +1,89 @@
+from pathlib import Path
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+
+ROOT = Path('/workspace/scratch/1b265faa3518/q-periapt-codeql-admission')
+OUT = Path('/workspace/scratch/1b265faa3518/codeql-current-audit/python-scan-main-qualified')
+CODEQL = Path('/workspace/scratch/1b265faa3518/codeql-python-2276/codeql/codeql')
+CONFIG = Path('/workspace/scratch/1b265faa3518/codeql-current-audit/python-scan-config.yml')
+COMMIT = '5e94a6dad1c54a77d5c330cda75e95db3b91d046'
+TREE = '2e1512150b39c793b2ca7e89836bc0eaa8fa5317'
+SUITE = 'codeql/python-queries@1.9.2:codeql-suites/python-security-extended.qls'
+THREADS = 4
+RAM_MB = 8000
+
+
+def git(*args):
+    return subprocess.check_output(['git', '-C', str(ROOT), *args]).decode().strip()
+
+
+def phase(label, command):
+    print(json.dumps({'phase': label, 'state': 'started'}), flush=True)
+    started = time.monotonic()
+    with (OUT / (label + '.stdout')).open('wb') as stdout, (OUT / (label + '.stderr')).open('wb') as stderr:
+        result = subprocess.run(command, cwd=ROOT, stdout=stdout, stderr=stderr)
+    record = {
+        'source_commit': COMMIT, 'source_tree': TREE, 'command': command,
+        'returncode': result.returncode, 'elapsed_seconds': time.monotonic() - started,
+        'stdout_sha256': hashlib.sha256((OUT / (label + '.stdout')).read_bytes()).hexdigest(),
+        'stderr_sha256': hashlib.sha256((OUT / (label + '.stderr')).read_bytes()).hexdigest(),
+    }
+    (OUT / (label + '.json')).write_text(json.dumps(record, indent=2) + '\n')
+    print(json.dumps({'phase': label, 'returncode': result.returncode, 'elapsed_seconds': record['elapsed_seconds']}), flush=True)
+    if result.returncode:
+        print((OUT / (label + '.stderr')).read_text(errors='replace')[-2000:], flush=True)
+        raise SystemExit(result.returncode)
+
+
+assert git('rev-parse', 'HEAD') == COMMIT
+assert git('rev-parse', 'HEAD^{tree}') == TREE
+assert not git('status', '--porcelain=v1')
+OUT.mkdir(exist_ok=False)
+tracked = [name for name in subprocess.check_output(['git', '-C', str(ROOT), 'ls-files', '-z']).decode().split('\0')
+           if name.endswith(('.py', '.pyi', '.pyw'))]
+assert len(tracked) == 1045
+sources = {name: {'bytes': (ROOT / name).stat().st_size,
+                  'sha256': hashlib.sha256((ROOT / name).read_bytes()).hexdigest()} for name in tracked}
+version = json.loads(subprocess.check_output([str(CODEQL), 'version', '--format=json']))
+assert version['version'] == '2.27.6'
+preflight = {
+    'source_commit': COMMIT, 'source_tree': TREE, 'source_root': str(ROOT),
+    'python_source_count': len(tracked), 'sources': sources, 'codeql': version,
+    'suite': SUITE, 'threat_models': ['local'], 'threads': THREADS, 'ram_mb': RAM_MB,
+    'codescanning_config': CONFIG.read_text(), 'config_sha256': hashlib.sha256(CONFIG.read_bytes()).hexdigest(),
+    'ci_python_paths_excluded': [],
+    'ci_checkout_note': 'The CI checkout excludes only lowercase historical SDK ZIP files; it excludes no tracked Python source.',
+}
+(OUT / 'SOURCE.json').write_text(json.dumps(preflight, indent=2) + '\n')
+database = OUT / 'database'
+phase('create', [str(CODEQL), 'database', 'create', str(database), '--language=python', '--build-mode=none',
+                 '--source-root=' + str(ROOT), '--codescanning-config=' + str(CONFIG),
+                 '--threads=' + str(THREADS), '--ram=' + str(RAM_MB)])
+phase('analyze', [str(CODEQL), 'database', 'analyze', str(database), SUITE,
+                  '--format=sarifv2.1.0', '--output=' + str(OUT / 'results.sarif'),
+                  '--threads=' + str(THREADS), '--ram=' + str(RAM_MB), '--threat-model=local',
+                  '--warnings=error', '--sarif-category=/language:python', '--sarif-group-rules-by-pack'])
+assert git('rev-parse', 'HEAD') == COMMIT and git('rev-parse', 'HEAD^{tree}') == TREE
+assert not git('status', '--porcelain=v1')
+assert all(hashlib.sha256((ROOT / name).read_bytes()).hexdigest() == row['sha256'] for name, row in sources.items())
+sarif = json.loads((OUT / 'results.sarif').read_text())
+results = []
+for run in sarif['runs']:
+    rules = {rule['id']: rule for component in [run['tool']['driver'], *run['tool'].get('extensions', [])]
+             for rule in component.get('rules', [])}
+    for result in run.get('results', []):
+        rule = rules[result['ruleId']]
+        locations = [loc['physicalLocation'] for loc in result.get('locations', []) if 'physicalLocation' in loc]
+        results.append({'rule': result['ruleId'], 'severity': rule.get('properties', {}).get('security-severity'),
+                        'locations': locations, 'message': result['message']})
+high = [r for r in results if r['severity'] is not None and float(r['severity']) >= 7.0]
+summary = {'source_commit': COMMIT, 'source_tree': TREE, 'python_source_count': len(tracked),
+           'worktree_clean_after': True, 'source_bytes_unchanged_after': True,
+           'sarif_sha256': hashlib.sha256((OUT / 'results.sarif').read_bytes()).hexdigest(),
+           'result_count': len(results), 'high_or_critical_count': len(high), 'results': results}
+(OUT / 'RESULT.json').write_text(json.dumps(summary, indent=2) + '\n')
+print(json.dumps({k: v for k, v in summary.items() if k != 'results'}), flush=True)

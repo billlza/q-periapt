@@ -1,0 +1,20 @@
+{
+  "source_commit": "5e94a6dad1c54a77d5c330cda75e95db3b91d046",
+  "source_tree": "2e1512150b39c793b2ca7e89836bc0eaa8fa5317",
+  "command": [
+    "/workspace/scratch/1b265faa3518/codeql-python-2276/codeql/codeql",
+    "database",
+    "create",
+    "/workspace/scratch/1b265faa3518/codeql-current-audit/python-scan-main-qualified/database",
+    "--language=python",
+    "--build-mode=none",
+    "--source-root=/workspace/scratch/1b265faa3518/q-periapt-codeql-admission",
+    "--codescanning-config=/workspace/scratch/1b265faa3518/codeql-current-audit/python-scan-config.yml",
+    "--threads=4",
+    "--ram=8000"
+  ],
+  "returncode": 0,
+  "elapsed_seconds": 51.949079841000184,
+  "stdout_sha256": "d60edbcd6f34125f16ebba086e3fe336a66e84fa004c3c34066a55745504fce0",
+  "stderr_sha256": "f826995607f807f070a445b023bbfbeca40c34e3404402af443fe93450c4524c"
+}

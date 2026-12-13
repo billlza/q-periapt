@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "date_utc": "2026-12-13",
+  "repository": "billlza/q-periapt",
+  "qualification_status": "Local final SDK log-output tests and Python scans retained; hosted checks are required on the eventual branch heads.",
+  "source_nodes": {
+    "main": {
+      "branch": "maintenance/release-ci-recovery",
+      "local_source_commit": "51005eeb618395b7e2e136beb56fa48654b48028",
+      "published_source_commit": "674e448093c558f9ebbb8e0a38b4558bedffc12e",
+      "tree": "b2741420558a38adfa9710e89bce3dcc52557962",
+      "first_parent": "c3ee37bfed36190e171bcf9d57a420e120d626ce",
+      "additional_parents": [
+        "64512185129f566ad81101b4a3ece18686e76fec"
+      ]
+    },
+    "030": {
+      "branch": "performance/codeql-ntt-030",
+      "local_source_commit": "d9e1e709c0917c88045ceaf4f382d1a0388f3d6e",
+      "published_source_commit": "f2e35c90e31745bcab7b684401a1c6af77ee2067",
+      "tree": "4a6eb283c2fc867dccaf4a45d191861791e2abe8",
+      "first_parent": "86b0282f0a6cdd93d2b4f01152d4ba8fe4524a3b",
+      "additional_parents": []
+    },
+    "pr232": {
+      "branch": "dependabot/cargo/redb-5.0.1",
+      "local_source_commit": "633599e0e007114170b59ec9d1adca306f228528",
+      "published_source_commit": "afcabe85a0bafe0bb6adeef85e4a264723a890f7",
+      "tree": "1f6d87f72b4433cd9a3b060f5bedacb6e3165522",
+      "first_parent": "c91a2c5fc502ec6b50579dc663eb76f14010cb7f",
+      "additional_parents": [
+        "64512185129f566ad81101b4a3ece18686e76fec"
+      ]
+    },
+    "pr231": {
+      "branch": "dependabot/cargo/cc-1.13.0",
+      "local_source_commit": "9a696a08962d68372a68aa790fc2aa308d941cac",
+      "published_source_commit": "fe518f8a4a613f3792e91b3b9564b3ad207d1133",
+      "tree": "b50418e04248e0bf7ede9de39a47a1a98c31f450",
+      "first_parent": "5e0e19ffa6e3a46127a82659ae01681db35267de",
+      "additional_parents": [
+        "64512185129f566ad81101b4a3ece18686e76fec"
+      ]
+    },
+    "pr235": {
+      "branch": "dependabot/cargo/rustls-0.23.48",
+      "local_source_commit": "bfb97dc3c5cc8939f0d20c6f35b96c476031b146",
+      "published_source_commit": "401b2d4b607b8d6b344cf190418d95cebfc54481",
+      "tree": "5bbd39a5bfb9bc8ad65c7169e6c68ec6a57a6611",
+      "first_parent": "c69d676c946d6a5ed73cb9f65b3d0bee10866b9d",
+      "additional_parents": [
+        "64512185129f566ad81101b4a3ece18686e76fec"
+      ]
+    }
+  },
+  "merged_pr233": {
+    "head": "02a21ef7a5e04bd4f2eacfb0cdb29c1bbe5e1b0e",
+    "merge_commit": "64512185129f566ad81101b4a3ece18686e76fec"
+  },
+  "dependency_branch_updates": {
+    "pr232": {
+      "branch": "dependabot/cargo/redb-5.0.1",
+      "previous": "c91a2c5fc502ec6b50579dc663eb76f14010cb7f",
+      "head": "afcabe85a0bafe0bb6adeef85e4a264723a890f7",
+      "tree": "1f6d87f72b4433cd9a3b060f5bedacb6e3165522"
+    },
+    "pr231": {
+      "branch": "dependabot/cargo/cc-1.13.0",
+      "previous": "5e0e19ffa6e3a46127a82659ae01681db35267de",
+      "head": "fe518f8a4a613f3792e91b3b9564b3ad207d1133",
+      "tree": "b50418e04248e0bf7ede9de39a47a1a98c31f450"
+    },
+    "pr235": {
+      "branch": "dependabot/cargo/rustls-0.23.48",
+      "previous": "c69d676c946d6a5ed73cb9f65b3d0bee10866b9d",
+      "head": "401b2d4b607b8d6b344cf190418d95cebfc54481",
+      "tree": "5bbd39a5bfb9bc8ad65c7169e6c68ec6a57a6611"
+    }
+  }
+}

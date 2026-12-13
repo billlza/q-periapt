@@ -1,0 +1,1514 @@
+{
+  "schema": 1,
+  "source_commit": "d9e1e709c0917c88045ceaf4f382d1a0388f3d6e",
+  "source_tree": "4a6eb283c2fc867dccaf4a45d191861791e2abe8",
+  "base": "86b0282f0a6cdd93d2b4f01152d4ba8fe4524a3b",
+  "reference_record": "86b0282f0a6cdd93d2b4f01152d4ba8fe4524a3b:research/ci-reliability/evidence/20261212-030-qualification/030-source-preservation.json",
+  "operator_inputs": 159,
+  "all_inputs_byte_identical": true,
+  "runtime_and_dependency_files_unchanged": true,
+  "changed_code_paths": [
+    "artifact/android_sdk_package.py",
+    "artifact/test_android_sdk_package.py"
+  ],
+  "added_evidence_count": 63,
+  "evidence_paths": [
+    "research/ci-reliability/evidence/20261213-hosted-platforms/README.md",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/SHA256SUMS",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/SOURCE.json",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/android-030-api35-16k/MEMBERS.json",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/android-030-api35-16k/android-sdk-runtime-stage-api35-16k__REPORT.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/android-030-api35-16k/android-system-image-runtime__REPORT.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/android-030-api35-16k/qperiapt-android-device-smoke-runs__6097f77a7b08496fa37d2976f0d76c57__proof__agp-evidence__instrumentation.txt.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/android-030-api35-16k/qperiapt-android-device-smoke-runs__6097f77a7b08496fa37d2976f0d76c57__proof__agp-evidence__proof.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/android-030-api35-16k/qperiapt-android-device-smoke-runs__6097f77a7b08496fa37d2976f0d76c57__proof__agp-evidence__runtime__evidence__qperiapt-android-device-result.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/android-030-api35-16k/qperiapt-android-device-smoke-runs__6097f77a7b08496fa37d2976f0d76c57__proof__qperiapt-android-device-proof.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/android-030-api35-16k/qperiapt-android-device-smoke-runs__90e3390e583de3ef05ed7ec8259fa7a8__proof__agp-evidence__instrumentation.txt.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/android-030-api35-16k/qperiapt-android-device-smoke-runs__90e3390e583de3ef05ed7ec8259fa7a8__proof__agp-evidence__proof.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/android-030-api35-16k/qperiapt-android-device-smoke-runs__90e3390e583de3ef05ed7ec8259fa7a8__proof__agp-evidence__runtime__evidence__qperiapt-android-device-result.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/android-030-api35-16k/qperiapt-android-device-smoke-runs__90e3390e583de3ef05ed7ec8259fa7a8__proof__qperiapt-android-device-proof.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/android-artifacts.json",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/checkout-identities.json",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/latest-platform-jobs.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-artifacts.json",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2022-debug/MEMBERS.json",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2022-debug/RESULT.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2022-debug/debug-owned-runtime.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2022-debug/debug-owned-runtime.stderr.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2022-debug/debug-owned-runtime.stdout.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2022-debug/debug-owner-runtime.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2022-debug/debug-owner-runtime.stderr.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2022-debug/debug-owner-runtime.stdout.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2022-debug/source-head.stdout.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2022-release/MEMBERS.json",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2022-release/RESULT.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2022-release/release-owned-runtime.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2022-release/release-owned-runtime.stderr.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2022-release/release-owned-runtime.stdout.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2022-release/release-owner-runtime.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2022-release/release-owner-runtime.stderr.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2022-release/release-owner-runtime.stdout.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2022-release/source-head.stdout.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2025-debug/MEMBERS.json",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2025-debug/RESULT.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2025-debug/debug-owned-runtime.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2025-debug/debug-owned-runtime.stderr.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2025-debug/debug-owned-runtime.stdout.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2025-debug/debug-owner-runtime.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2025-debug/debug-owner-runtime.stderr.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2025-debug/debug-owner-runtime.stdout.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2025-debug/source-head.stdout.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2025-release/MEMBERS.json",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2025-release/RESULT.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2025-release/release-owned-runtime.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2025-release/release-owned-runtime.stderr.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2025-release/release-owned-runtime.stdout.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2025-release/release-owner-runtime.json.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2025-release/release-owner-runtime.stderr.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2025-release/release-owner-runtime.stdout.gz",
+    "research/ci-reliability/evidence/20261213-hosted-platforms/windows-installed-c-windows-2025-release/source-head.stdout.gz",
+    "research/mlkem-backend-comparison/evidence/20261213-hosted-native/ARTIFACTS.json",
+    "research/mlkem-backend-comparison/evidence/20261213-hosted-native/README.md",
+    "research/mlkem-backend-comparison/evidence/20261213-hosted-native/SHA256SUMS",
+    "research/mlkem-backend-comparison/evidence/20261213-hosted-native/SOURCE.json",
+    "research/mlkem-backend-comparison/evidence/20261213-hosted-native/analyze-hosted.py",
+    "research/mlkem-backend-comparison/evidence/20261213-hosted-native/native-independent-recomputation.json",
+    "research/mlkem-backend-comparison/evidence/20261213-hosted-native/ntt-native-16644205770.zip",
+    "research/mlkem-backend-comparison/evidence/20261213-hosted-native/ntt-portable-16643822204.zip",
+    "research/mlkem-backend-comparison/evidence/20261213-hosted-native/paired-method.py"
+  ],
+  "inputs": [
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge.c",
+      "bytes": 4704,
+      "sha256": "8984b98849b7a11212ce41c93ea1ff83103bc5eece07195e4b1da7ce401f2120",
+      "reported_sha256": "8984b98849b7a11212ce41c93ea1ff83103bc5eece07195e4b1da7ce401f2120",
+      "base_blob": "1c2d994264e21b64f8fb872f0f67f7564663b9bb",
+      "source_blob": "1c2d994264e21b64f8fb872f0f67f7564663b9bb",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge.h",
+      "bytes": 5280,
+      "sha256": "57a8e7bf360c39facc355ab072d8d301ef6c41a5f328a54bfded46785e8d7745",
+      "reported_sha256": "57a8e7bf360c39facc355ab072d8d301ef6c41a5f328a54bfded46785e8d7745",
+      "base_blob": "a8c11ab6a72088ec535b94dc32fa69380c05ea80",
+      "source_blob": "a8c11ab6a72088ec535b94dc32fa69380c05ea80",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_asm.S",
+      "bytes": 304,
+      "sha256": "c658b40e52fa3aebeef74c1c5dd4f56fa3d71d6f52721df9d47d6c1e13d50b7a",
+      "reported_sha256": "c658b40e52fa3aebeef74c1c5dd4f56fa3d71d6f52721df9d47d6c1e13d50b7a",
+      "base_blob": "aa9e5869674e309a86b27fc5128d70f25ac869bd",
+      "source_blob": "aa9e5869674e309a86b27fc5128d70f25ac869bd",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_native.c",
+      "bytes": 237,
+      "sha256": "88c9210692994677e8ab077c1a56c9bd8354897085eeec56e25743f46d8781b5",
+      "reported_sha256": "88c9210692994677e8ab077c1a56c9bd8354897085eeec56e25743f46d8781b5",
+      "base_blob": "6397f0ef1cf7d3b97f11526ca330c20796477661",
+      "source_blob": "6397f0ef1cf7d3b97f11526ca330c20796477661",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_portable.c",
+      "bytes": 231,
+      "sha256": "6d51c2083fc58fededd279edab804ef9300da0ffe3a4be14178c68aa85e7e623",
+      "reported_sha256": "6d51c2083fc58fededd279edab804ef9300da0ffe3a4be14178c68aa85e7e623",
+      "base_blob": "6cf0cd0d80a7b6710664cb63c1d7a75edb0369c1",
+      "source_blob": "6cf0cd0d80a7b6710664cb63c1d7a75edb0369c1",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_x86_64.c",
+      "bytes": 304,
+      "sha256": "fad6b11a5ec7714de5d5080516cdd148aaf51fd5b0ea4af2d30a8ccc70becca5",
+      "reported_sha256": "fad6b11a5ec7714de5d5080516cdd148aaf51fd5b0ea4af2d30a8ccc70becca5",
+      "base_blob": "d22432da91e89e50ece774bc473ade16fec24239",
+      "source_blob": "d22432da91e89e50ece774bc473ade16fec24239",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_x86_64_asm.S",
+      "bytes": 317,
+      "sha256": "9883dd7537158f994edd05a53f5dc8f826f0b5694015d7ee6672d5ae40e7cebc",
+      "reported_sha256": "9883dd7537158f994edd05a53f5dc8f826f0b5694015d7ee6672d5ae40e7cebc",
+      "base_blob": "1859dfa6703db58c57188d509036cfe1f22b48d6",
+      "source_blob": "1859dfa6703db58c57188d509036cfe1f22b48d6",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/src/mlkem_config.h",
+      "bytes": 6555,
+      "sha256": "fdb7d118a0a9e679fa240dc5549d4078c385a240bb228f7f51ff17713e76345b",
+      "reported_sha256": "fdb7d118a0a9e679fa240dc5549d4078c385a240bb228f7f51ff17713e76345b",
+      "base_blob": "3c7bf915e01677b33353f0694d0bb81c0ab0c3b2",
+      "source_blob": "3c7bf915e01677b33353f0694d0bb81c0ab0c3b2",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/src/mlkem_fips202_aarch64.h",
+      "bytes": 975,
+      "sha256": "6057160bbae3ba7ce63794ac3708e6b6ce16cd018e9d3852f1e7b4f5f50dfad8",
+      "reported_sha256": "6057160bbae3ba7ce63794ac3708e6b6ce16cd018e9d3852f1e7b4f5f50dfad8",
+      "base_blob": "811aa15613e64f8567c1cadbe34ce1c150a752cf",
+      "source_blob": "811aa15613e64f8567c1cadbe34ce1c150a752cf",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/mlkem_native.c",
+      "bytes": 23497,
+      "sha256": "82b19210ff7f9cf6695657df4522f7fc572e45ac170e2069b344aebf70186d8e",
+      "reported_sha256": "82b19210ff7f9cf6695657df4522f7fc572e45ac170e2069b344aebf70186d8e",
+      "base_blob": "2fe722d8403b82d80f910e95152ec1ad58c1c9af",
+      "source_blob": "2fe722d8403b82d80f910e95152ec1ad58c1c9af",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/mlkem_native.h",
+      "bytes": 19774,
+      "sha256": "ca7e346422c9d85449363dcbfdd1adceedc1c40c02a2e6f73f7905ab72f1e5b9",
+      "reported_sha256": "ca7e346422c9d85449363dcbfdd1adceedc1c40c02a2e6f73f7905ab72f1e5b9",
+      "base_blob": "7b4c31e6932974e44c687fa1f99041e290c2d1f4",
+      "source_blob": "7b4c31e6932974e44c687fa1f99041e290c2d1f4",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/mlkem_native_asm.S",
+      "bytes": 26626,
+      "sha256": "e7710c8d5d49845ada51f008c6661cc01f5124dbae0fdd92649881b2dbcd51a0",
+      "reported_sha256": "e7710c8d5d49845ada51f008c6661cc01f5124dbae0fdd92649881b2dbcd51a0",
+      "base_blob": "ec588327885ba961b0ebfffd2d0a33f729c3af8a",
+      "source_blob": "ec588327885ba961b0ebfffd2d0a33f729c3af8a",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/mlkem_native_config.h",
+      "bytes": 23419,
+      "sha256": "c58ca21f293201aec00b0ebf8efe71a3e7298d3da5ac2348cc1434129d1b1a64",
+      "reported_sha256": "c58ca21f293201aec00b0ebf8efe71a3e7298d3da5ac2348cc1434129d1b1a64",
+      "base_blob": "40f71e2d92b3dc8709ac45ecefa857a9024111fe",
+      "source_blob": "40f71e2d92b3dc8709ac45ecefa857a9024111fe",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/capability.h",
+      "bytes": 963,
+      "sha256": "cabc222ff52aa933ccca3b5ade3c55c411ce322007a24ac4b8f91ec15eda5439",
+      "reported_sha256": "cabc222ff52aa933ccca3b5ade3c55c411ce322007a24ac4b8f91ec15eda5439",
+      "base_blob": "86dd9e745d1b5a7c48f1427bf328aa14267d76ad",
+      "source_blob": "86dd9e745d1b5a7c48f1427bf328aa14267d76ad",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/cbmc.h",
+      "bytes": 9102,
+      "sha256": "180bf239c5d7b84fa451727546d4fbc9595008382cfc86d4ae5791e0e5a6b910",
+      "reported_sha256": "180bf239c5d7b84fa451727546d4fbc9595008382cfc86d4ae5791e0e5a6b910",
+      "base_blob": "cb24bb52a6a8369b6a6e8f119d5f0ec77de5faed",
+      "source_blob": "cb24bb52a6a8369b6a6e8f119d5f0ec77de5faed",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/common.h",
+      "bytes": 12489,
+      "sha256": "2c3fe77c826d4f9d6f418fa8b8f87cdd9986d6add52d804e1933959f9c48a2ea",
+      "reported_sha256": "2c3fe77c826d4f9d6f418fa8b8f87cdd9986d6add52d804e1933959f9c48a2ea",
+      "base_blob": "ed012715ec5e5cd5424986444dc0c851c23dbe7b",
+      "source_blob": "ed012715ec5e5cd5424986444dc0c851c23dbe7b",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/compress.c",
+      "bytes": 25560,
+      "sha256": "d75f3216a6396dde694bf82027aed608720970946313b76161246dfcfb5ce013",
+      "reported_sha256": "d75f3216a6396dde694bf82027aed608720970946313b76161246dfcfb5ce013",
+      "base_blob": "b7f7fb7ef9872f38aa16ada37bc514b5bc9e248b",
+      "source_blob": "b7f7fb7ef9872f38aa16ada37bc514b5bc9e248b",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/compress.h",
+      "bytes": 20948,
+      "sha256": "fada0be5cda45ff3f973a6681dc57a626a85684f37956d857a60228cfab3b9ca",
+      "reported_sha256": "fada0be5cda45ff3f973a6681dc57a626a85684f37956d857a60228cfab3b9ca",
+      "base_blob": "d82aa2c54535f82ef3d7c5630129ea98c46ee810",
+      "source_blob": "d82aa2c54535f82ef3d7c5630129ea98c46ee810",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/context.h",
+      "bytes": 2153,
+      "sha256": "e6788b29f4883f57752fd8327a80dfc978eb21ad72a0055cbbaaa7b433637edf",
+      "reported_sha256": "e6788b29f4883f57752fd8327a80dfc978eb21ad72a0055cbbaaa7b433637edf",
+      "base_blob": "9a07ef2846a3b6a0d203545d9895b475700bcb47",
+      "source_blob": "9a07ef2846a3b6a0d203545d9895b475700bcb47",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/debug.c",
+      "bytes": 1606,
+      "sha256": "79425c117947834e60eb6d561a0959d71331e2ac4bdfa9dbd7604c06b0e3c629",
+      "reported_sha256": "79425c117947834e60eb6d561a0959d71331e2ac4bdfa9dbd7604c06b0e3c629",
+      "base_blob": "d7ba8ad597df1946d7c2b982d5ac94fbab251eb5",
+      "source_blob": "d7ba8ad597df1946d7c2b982d5ac94fbab251eb5",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/debug.h",
+      "bytes": 4740,
+      "sha256": "d1fab329b439fc6dd9c4234f3fe053e74b000d416e0f4e4464542813667f3750",
+      "reported_sha256": "d1fab329b439fc6dd9c4234f3fe053e74b000d416e0f4e4464542813667f3750",
+      "base_blob": "ce4a33a373919b1007ef448e4938cda746e1ed96",
+      "source_blob": "ce4a33a373919b1007ef448e4938cda746e1ed96",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/fips202.c",
+      "bytes": 8258,
+      "sha256": "4a968575629b5963533ab8652ca4b3e1eba4cdfe109db23c2d7750a21df7ad6f",
+      "reported_sha256": "4a968575629b5963533ab8652ca4b3e1eba4cdfe109db23c2d7750a21df7ad6f",
+      "base_blob": "c99b82a1b95b7affd9379b06256f24ac403bcbb3",
+      "source_blob": "c99b82a1b95b7affd9379b06256f24ac403bcbb3",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/fips202.h",
+      "bytes": 5633,
+      "sha256": "ef3581bffe8af71ead2f330e02a33be67a09856134ca05033e5cdccdabb0e109",
+      "reported_sha256": "ef3581bffe8af71ead2f330e02a33be67a09856134ca05033e5cdccdabb0e109",
+      "base_blob": "de10d52b0798e03a2c02f4b653cf77d560de7d47",
+      "source_blob": "de10d52b0798e03a2c02f4b653cf77d560de7d47",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/fips202x4.c",
+      "bytes": 7583,
+      "sha256": "34603da83f1bf49cdcae1539c56b9961c43f80d2d13c46e1b08e4425f370ee51",
+      "reported_sha256": "34603da83f1bf49cdcae1539c56b9961c43f80d2d13c46e1b08e4425f370ee51",
+      "base_blob": "4ba2d23bede3e79cd87e08ee69baf85844b73cc1",
+      "source_blob": "4ba2d23bede3e79cd87e08ee69baf85844b73cc1",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/fips202x4.h",
+      "bytes": 3330,
+      "sha256": "c2ea19ba9b5826fc1169e89f323fc7893fa03bbdec6abb12158f15f986cb88eb",
+      "reported_sha256": "c2ea19ba9b5826fc1169e89f323fc7893fa03bbdec6abb12158f15f986cb88eb",
+      "base_blob": "4d5e1a332e696fa0723369f18441f2bfa303cb36",
+      "source_blob": "4d5e1a332e696fa0723369f18441f2bfa303cb36",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/keccakf1600.c",
+      "bytes": 15980,
+      "sha256": "28c5fc96f692635fae5a93689051695ceb37ef98fb9a90eea744fd9c04335dab",
+      "reported_sha256": "28c5fc96f692635fae5a93689051695ceb37ef98fb9a90eea744fd9c04335dab",
+      "base_blob": "faed6520df9ce75d9a98e357a2358776ec2c0740",
+      "source_blob": "faed6520df9ce75d9a98e357a2358776ec2c0740",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/keccakf1600.h",
+      "bytes": 4577,
+      "sha256": "387c56c7b4f3a3be5fcc86d1db886c5b6de9b76b44a86b82391e179bb706a2c2",
+      "reported_sha256": "387c56c7b4f3a3be5fcc86d1db886c5b6de9b76b44a86b82391e179bb706a2c2",
+      "base_blob": "607302f08da716c1ecb067a6a52f111d56fcc0e0",
+      "source_blob": "607302f08da716c1ecb067a6a52f111d56fcc0e0",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/auto.h",
+      "bytes": 2311,
+      "sha256": "4a2ba8783f784da22a5bfb3d177b4db885061d3661de93613f0f2eb32853c429",
+      "reported_sha256": "4a2ba8783f784da22a5bfb3d177b4db885061d3661de93613f0f2eb32853c429",
+      "base_blob": "b22bfe41cba26078bbf0cbc4906052290cca19c4",
+      "source_blob": "b22bfe41cba26078bbf0cbc4906052290cca19c4",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/fips202_native_aarch64.h",
+      "bytes": 3421,
+      "sha256": "76f1cd9df93bd940b50f1e8863a72ee58c261be7dd37ae3d696134cde0af6035",
+      "reported_sha256": "76f1cd9df93bd940b50f1e8863a72ee58c261be7dd37ae3d696134cde0af6035",
+      "base_blob": "08b105b2125dcfb5174804a03dddedb2a59eaca0",
+      "source_blob": "08b105b2125dcfb5174804a03dddedb2a59eaca0",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/keccak_f1600_x1_scalar_aarch64_asm.S",
+      "bytes": 11712,
+      "sha256": "08b8a3d3641b0fddf13d311bb5499047525f79637249699ecc0385c59c689bcb",
+      "reported_sha256": "08b8a3d3641b0fddf13d311bb5499047525f79637249699ecc0385c59c689bcb",
+      "base_blob": "801ec3d3b266e6cdb455e193aeac60cb486bb1f4",
+      "source_blob": "801ec3d3b266e6cdb455e193aeac60cb486bb1f4",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/keccak_f1600_x1_v84a_aarch64_asm.S",
+      "bytes": 7022,
+      "sha256": "c60e00d2fc636d53fa02e1ab049cba522d0bab64f80a9f909ab23232d75f6614",
+      "reported_sha256": "c60e00d2fc636d53fa02e1ab049cba522d0bab64f80a9f909ab23232d75f6614",
+      "base_blob": "4a375fc5166fe93d8480c7a2912da919980636e0",
+      "source_blob": "4a375fc5166fe93d8480c7a2912da919980636e0",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/keccak_f1600_x2_v84a_aarch64_asm.S",
+      "bytes": 9064,
+      "sha256": "c01c32bde3cbe1dfc8e426e22abe433038e8bd836d9c802195d99fff5dcff17a",
+      "reported_sha256": "c01c32bde3cbe1dfc8e426e22abe433038e8bd836d9c802195d99fff5dcff17a",
+      "base_blob": "b6a218e3530c9203167036fb3d11f16b7c14b357",
+      "source_blob": "b6a218e3530c9203167036fb3d11f16b7c14b357",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/keccak_f1600_x4_v8a_scalar_hybrid_aarch64_asm.S",
+      "bytes": 36184,
+      "sha256": "510cdc8773d280ec0b8339b15aad288656e85b57747fbb833fcddce47b211f8f",
+      "reported_sha256": "510cdc8773d280ec0b8339b15aad288656e85b57747fbb833fcddce47b211f8f",
+      "base_blob": "7c6efd60995b342a5654a17dac2f3d38f4fe30cc",
+      "source_blob": "7c6efd60995b342a5654a17dac2f3d38f4fe30cc",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/keccak_f1600_x4_v8a_v84a_scalar_hybrid_aarch64_asm.S",
+      "bytes": 33459,
+      "sha256": "faa96c4a2a3ea93ee3e34a4899136ddb8ef0c1dc01743e73e8cd77e6e0217877",
+      "reported_sha256": "faa96c4a2a3ea93ee3e34a4899136ddb8ef0c1dc01743e73e8cd77e6e0217877",
+      "base_blob": "223b8426be7603bbbd0d4bab91d77bb625347748",
+      "source_blob": "223b8426be7603bbbd0d4bab91d77bb625347748",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/src/keccakf1600_round_constants.c",
+      "bytes": 2165,
+      "sha256": "e5ddd2b144d4006bc515a7259dc85be96f2029bcff1ab8802e8aa683767adeb9",
+      "reported_sha256": "e5ddd2b144d4006bc515a7259dc85be96f2029bcff1ab8802e8aa683767adeb9",
+      "base_blob": "12a897f04bf7d5c0d4b5641e1502a9b7d8f11a6c",
+      "source_blob": "12a897f04bf7d5c0d4b5641e1502a9b7d8f11a6c",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/x1_scalar.h",
+      "bytes": 765,
+      "sha256": "ee8a6d7b4cc2a4a2f1689046b62c93544eb47ff38c778d241758d3cc93ff7fb1",
+      "reported_sha256": "ee8a6d7b4cc2a4a2f1689046b62c93544eb47ff38c778d241758d3cc93ff7fb1",
+      "base_blob": "ccf805b002ef9877e2068a903c892354505ebb37",
+      "source_blob": "ccf805b002ef9877e2068a903c892354505ebb37",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/x1_v84a.h",
+      "bytes": 992,
+      "sha256": "c76cf7696c9a4d71ad2644698c6c765ccaa00a61796ce31d52259709b39309e8",
+      "reported_sha256": "c76cf7696c9a4d71ad2644698c6c765ccaa00a61796ce31d52259709b39309e8",
+      "base_blob": "72d538a66ba09089fffe91706417a65cb08622e8",
+      "source_blob": "72d538a66ba09089fffe91706417a65cb08622e8",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/x2_v84a.h",
+      "bytes": 1168,
+      "sha256": "8929527bca6c792e597c728d8c64e5d32c83296a7cdc3c2e38a6eba9117b8f2a",
+      "reported_sha256": "8929527bca6c792e597c728d8c64e5d32c83296a7cdc3c2e38a6eba9117b8f2a",
+      "base_blob": "58484548283bac1ce7dc1bee82b34f72a86b1540",
+      "source_blob": "58484548283bac1ce7dc1bee82b34f72a86b1540",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/x4_v8a_scalar.h",
+      "bytes": 870,
+      "sha256": "f0312e005f0d5cd86d20ac3d2aa32c01821ca393a259e6e8237a30c794a9a54e",
+      "reported_sha256": "f0312e005f0d5cd86d20ac3d2aa32c01821ca393a259e6e8237a30c794a9a54e",
+      "base_blob": "e3f84ad52d3022c65aef7d3ff63f21d2a1036d00",
+      "source_blob": "e3f84ad52d3022c65aef7d3ff63f21d2a1036d00",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/aarch64/x4_v8a_v84a_scalar.h",
+      "bytes": 1068,
+      "sha256": "b92b43ff80e8ad8cea89c4cfbf0a2aa823719dbbad86498a002da54fd618add5",
+      "reported_sha256": "b92b43ff80e8ad8cea89c4cfbf0a2aa823719dbbad86498a002da54fd618add5",
+      "base_blob": "bd112cc5d9708a1b036cf3b6512729d7f4352e4d",
+      "source_blob": "bd112cc5d9708a1b036cf3b6512729d7f4352e4d",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/api.h",
+      "bytes": 5069,
+      "sha256": "aae13759c11d342a2431f8b03f4d3026fb3e4b07357dc9589be60ddc222e5fac",
+      "reported_sha256": "aae13759c11d342a2431f8b03f4d3026fb3e4b07357dc9589be60ddc222e5fac",
+      "base_blob": "8ef7383e2549f67a6c8574dc1045a7d0496cd78a",
+      "source_blob": "8ef7383e2549f67a6c8574dc1045a7d0496cd78a",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/mve.h",
+      "bytes": 1927,
+      "sha256": "2526d12b163b907e25ae0f043a6bfd0077dfe37191bb82612dbc8339726bceb3",
+      "reported_sha256": "2526d12b163b907e25ae0f043a6bfd0077dfe37191bb82612dbc8339726bceb3",
+      "base_blob": "0f87fad5e33d827db7db1eb963ce3778093e0a1a",
+      "source_blob": "0f87fad5e33d827db7db1eb963ce3778093e0a1a",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/src/fips202_native_armv81m.h",
+      "bytes": 1702,
+      "sha256": "ca26af0242b3909d82a41581384bf8bd660f5fe84b09a80e4b94addb735f054c",
+      "reported_sha256": "ca26af0242b3909d82a41581384bf8bd660f5fe84b09a80e4b94addb735f054c",
+      "base_blob": "7888f337f2d797923e9a71efe762b95ce1b53063",
+      "source_blob": "7888f337f2d797923e9a71efe762b95ce1b53063",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/src/keccak_f1600_x4_mve.S",
+      "bytes": 21510,
+      "sha256": "8f4d36e09d9b3b7c125b61ae47f65025c44701a7f1ba9389f3582275241d84d6",
+      "reported_sha256": "8f4d36e09d9b3b7c125b61ae47f65025c44701a7f1ba9389f3582275241d84d6",
+      "base_blob": "2ed34e9ce128cd31110cf8252bf42fa104ff6583",
+      "source_blob": "2ed34e9ce128cd31110cf8252bf42fa104ff6583",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/src/keccak_f1600_x4_mve.c",
+      "bytes": 1281,
+      "sha256": "cc2f5a32ae2c5256088e17e04f89529ca3985baa6813ef4d2f0a971d8698a666",
+      "reported_sha256": "cc2f5a32ae2c5256088e17e04f89529ca3985baa6813ef4d2f0a971d8698a666",
+      "base_blob": "d0c06b5324f73d93dcc1b9708a0f3e0a7172ef4c",
+      "source_blob": "d0c06b5324f73d93dcc1b9708a0f3e0a7172ef4c",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/src/keccak_f1600_x4_state_extract_bytes_mve.S",
+      "bytes": 11596,
+      "sha256": "097d1d30e6e34fd660557bf5de3663243530efdf13e53b02ac36f87f7ccec973",
+      "reported_sha256": "097d1d30e6e34fd660557bf5de3663243530efdf13e53b02ac36f87f7ccec973",
+      "base_blob": "d495f8293d3f0fd26bb6533688a8bab12d10c2c4",
+      "source_blob": "d495f8293d3f0fd26bb6533688a8bab12d10c2c4",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/src/keccak_f1600_x4_state_xor_bytes_mve.S",
+      "bytes": 12118,
+      "sha256": "53082d76147b94fc7fd61e25c1e61301a8067b44f89de1733bf0a513fe75059c",
+      "reported_sha256": "53082d76147b94fc7fd61e25c1e61301a8067b44f89de1733bf0a513fe75059c",
+      "base_blob": "dbdabf53ff72f89e845edef039ad4a963f026a2c",
+      "source_blob": "dbdabf53ff72f89e845edef039ad4a963f026a2c",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/armv81m/src/keccakf1600_round_constants.c",
+      "bytes": 1808,
+      "sha256": "a01c0948612bf393e6ba1e1db603474d929245be4a273a7b874b491f0e23e22b",
+      "reported_sha256": "a01c0948612bf393e6ba1e1db603474d929245be4a273a7b874b491f0e23e22b",
+      "base_blob": "b19bf3327102e9a149defcff3b822444ceae6a5c",
+      "source_blob": "b19bf3327102e9a149defcff3b822444ceae6a5c",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/auto.h",
+      "bytes": 721,
+      "sha256": "61635e316529b3a0d3d2fdb146925eb37f57a09d241daf234fca73e529355d3e",
+      "reported_sha256": "61635e316529b3a0d3d2fdb146925eb37f57a09d241daf234fca73e529355d3e",
+      "base_blob": "98b0d5f510920793aded2433f89030ee85e09b11",
+      "source_blob": "98b0d5f510920793aded2433f89030ee85e09b11",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/auto.h",
+      "bytes": 1459,
+      "sha256": "92e7849a71de906252146b43df8eefd2cd5be0d717df47d11acc090107686a55",
+      "reported_sha256": "92e7849a71de906252146b43df8eefd2cd5be0d717df47d11acc090107686a55",
+      "base_blob": "28df9b7fb3148645c02b4595c215f956f5857422",
+      "source_blob": "28df9b7fb3148645c02b4595c215f956f5857422",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/keccak_f1600_x1_avx512.h",
+      "bytes": 1006,
+      "sha256": "ac8f85101c5c2d56f6e91e9cb6e4b88f5a3d5a968dbcfb64005d4c91b0efdcae",
+      "reported_sha256": "ac8f85101c5c2d56f6e91e9cb6e4b88f5a3d5a968dbcfb64005d4c91b0efdcae",
+      "base_blob": "5094839317807b28b4b46d40e69bfe6975c55770",
+      "source_blob": "5094839317807b28b4b46d40e69bfe6975c55770",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/keccak_f1600_x4_avx2.h",
+      "bytes": 911,
+      "sha256": "d574048906d70e3cb0c8921dd48bbe18cd384fd8ca476174e1eccf0fd18ba4a7",
+      "reported_sha256": "d574048906d70e3cb0c8921dd48bbe18cd384fd8ca476174e1eccf0fd18ba4a7",
+      "base_blob": "0a16b3782d2ee15d445dfbe341749377e492cdb3",
+      "source_blob": "0a16b3782d2ee15d445dfbe341749377e492cdb3",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/keccak_f1600_x4_avx512.h",
+      "bytes": 1006,
+      "sha256": "dde86f1a158e1b33571bd268b5a5440c4fd48560cde1e92e9663450ea0dabc87",
+      "reported_sha256": "dde86f1a158e1b33571bd268b5a5440c4fd48560cde1e92e9663450ea0dabc87",
+      "base_blob": "1a550adf79b12daabf20bc023e77efa2158af0e2",
+      "source_blob": "1a550adf79b12daabf20bc023e77efa2158af0e2",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/src/fips202_native_x86_64.h",
+      "bytes": 2665,
+      "sha256": "16ba57687e57f2e2ee80566bf1c285b1bb0cb664153db4ecba1a44c34e202abf",
+      "reported_sha256": "16ba57687e57f2e2ee80566bf1c285b1bb0cb664153db4ecba1a44c34e202abf",
+      "base_blob": "c685c2a72d4f1c62016bde8a6f0ef1c5a1b8ee14",
+      "source_blob": "c685c2a72d4f1c62016bde8a6f0ef1c5a1b8ee14",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/src/keccak_f1600_x1_avx512_asm.S",
+      "bytes": 31356,
+      "sha256": "f16ab76dd74f3dad0a3b458818d72285305fbc3a47b72fe827666e9380170882",
+      "reported_sha256": "f16ab76dd74f3dad0a3b458818d72285305fbc3a47b72fe827666e9380170882",
+      "base_blob": "a36bbcce4b9df09a55f1fc6ac9fb0d8ce3a7f9a1",
+      "source_blob": "a36bbcce4b9df09a55f1fc6ac9fb0d8ce3a7f9a1",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/src/keccak_f1600_x4_avx2_asm.S",
+      "bytes": 21817,
+      "sha256": "042e6ad7d3e23fd16a94512d632cda18534c629208592346e23f1be7a3cd5b64",
+      "reported_sha256": "042e6ad7d3e23fd16a94512d632cda18534c629208592346e23f1be7a3cd5b64",
+      "base_blob": "07d9374b93363de14785553e41d7fae3360d538c",
+      "source_blob": "07d9374b93363de14785553e41d7fae3360d538c",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/src/keccak_f1600_x4_avx512_asm.S",
+      "bytes": 39333,
+      "sha256": "d5183066f18a602578eaab327ff24999d16353c3db7106b01852ffac55ca74ed",
+      "reported_sha256": "d5183066f18a602578eaab327ff24999d16353c3db7106b01852ffac55ca74ed",
+      "base_blob": "5fb18dd686e5661e49222910b065dea0eb225100",
+      "source_blob": "5fb18dd686e5661e49222910b065dea0eb225100",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/fips202/native/x86_64/src/keccakf1600_constants.c",
+      "bytes": 2099,
+      "sha256": "4e66cd6d7a0ced81f9f43699232f8e1f16a2a3104fea9bd660e3381a879f5b94",
+      "reported_sha256": "4e66cd6d7a0ced81f9f43699232f8e1f16a2a3104fea9bd660e3381a879f5b94",
+      "base_blob": "90c10190be38fcb7eaa191d2bef2e11ef6a81581",
+      "source_blob": "90c10190be38fcb7eaa191d2bef2e11ef6a81581",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/indcpa.c",
+      "bytes": 24798,
+      "sha256": "070dfc3b25d168229e0071bb7f3a0487cf5c54ed4841c3bf6bf38ededdc3eefa",
+      "reported_sha256": "070dfc3b25d168229e0071bb7f3a0487cf5c54ed4841c3bf6bf38ededdc3eefa",
+      "base_blob": "16e89d2de831704f12200092c330cb39a5b80863",
+      "source_blob": "16e89d2de831704f12200092c330cb39a5b80863",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/indcpa.h",
+      "bytes": 7299,
+      "sha256": "ac6f47c959fdc97aa1882bca5f78ecfcee595ff21769f937866f2c1d1bf29109",
+      "reported_sha256": "ac6f47c959fdc97aa1882bca5f78ecfcee595ff21769f937866f2c1d1bf29109",
+      "base_blob": "82315c2ef2c6ec23f2099d656a02bd75cae083af",
+      "source_blob": "82315c2ef2c6ec23f2099d656a02bd75cae083af",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/kem.c",
+      "bytes": 15091,
+      "sha256": "3c803005468e55f4892b2238155b07646c5c43c5f49fb1c264255eb0f438d238",
+      "reported_sha256": "3c803005468e55f4892b2238155b07646c5c43c5f49fb1c264255eb0f438d238",
+      "base_blob": "44141a27af7a1a458b951b78988cf5990c3c04c2",
+      "source_blob": "44141a27af7a1a458b951b78988cf5990c3c04c2",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/kem.h",
+      "bytes": 16971,
+      "sha256": "2a5e62dfa5832bf8bea323e23e83ed5f64bb94b7a250d6795d7ceb1c1bf8c322",
+      "reported_sha256": "2a5e62dfa5832bf8bea323e23e83ed5f64bb94b7a250d6795d7ceb1c1bf8c322",
+      "base_blob": "ba775c9bfcfac94d448915a81c7505706317c3ac",
+      "source_blob": "ba775c9bfcfac94d448915a81c7505706317c3ac",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/meta.h",
+      "bytes": 11330,
+      "sha256": "0450be99712b6addb005007099c43317efb2e50c86af9e68c5f40b8524f953c8",
+      "reported_sha256": "0450be99712b6addb005007099c43317efb2e50c86af9e68c5f40b8524f953c8",
+      "base_blob": "6020a681ff7b3bd0347847b947262714a8c857b1",
+      "source_blob": "6020a681ff7b3bd0347847b947262714a8c857b1",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/aarch64_zetas.c",
+      "bytes": 11518,
+      "sha256": "539342d2158c33cb852b80a2dca9323c76b78e1bfce4512461d07eb41dce83a8",
+      "reported_sha256": "539342d2158c33cb852b80a2dca9323c76b78e1bfce4512461d07eb41dce83a8",
+      "base_blob": "c743d92f181124af4e63f0ff8d789a87e300e484",
+      "source_blob": "c743d92f181124af4e63f0ff8d789a87e300e484",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/arith_native_aarch64.h",
+      "bytes": 15058,
+      "sha256": "673f27e6f9b9a94dc8383230287356d699e7ccff0b1e532159286bdc4427f7d2",
+      "reported_sha256": "673f27e6f9b9a94dc8383230287356d699e7ccff0b1e532159286bdc4427f7d2",
+      "base_blob": "7cc6196cc441d4d74a70a936d424163ad380f775",
+      "source_blob": "7cc6196cc441d4d74a70a936d424163ad380f775",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/compress_d5_table.c",
+      "bytes": 1588,
+      "sha256": "c05b362ba925283f3737343497bdea63af0282b13064acdee2c2a418d5a97794",
+      "reported_sha256": "c05b362ba925283f3737343497bdea63af0282b13064acdee2c2a418d5a97794",
+      "base_blob": "5295549afccd94fe9057db93fd1a980cffb0e53c",
+      "source_blob": "5295549afccd94fe9057db93fd1a980cffb0e53c",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/decompress_d10_table.c",
+      "bytes": 2075,
+      "sha256": "8cf11ec9e501f837d5bd2c5c84638ce5917cc196f40f08ef2e6f1f130b107ace",
+      "reported_sha256": "8cf11ec9e501f837d5bd2c5c84638ce5917cc196f40f08ef2e6f1f130b107ace",
+      "base_blob": "1a30174efa9a0a4054ae78a4d8f0decb30fef7ad",
+      "source_blob": "1a30174efa9a0a4054ae78a4d8f0decb30fef7ad",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/decompress_d11_table.c",
+      "bytes": 2228,
+      "sha256": "6815f6f497a558ceaee7a76b0e6e6dbc7e69cebecaf07bf2b2f625ae69eb778e",
+      "reported_sha256": "6815f6f497a558ceaee7a76b0e6e6dbc7e69cebecaf07bf2b2f625ae69eb778e",
+      "base_blob": "cc5286e3702fa903e4bba203e89f063d2f124370",
+      "source_blob": "cc5286e3702fa903e4bba203e89f063d2f124370",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/decompress_d4_table.c",
+      "bytes": 1632,
+      "sha256": "97ec45642dd186c1de35d95c5b32014110c65019c3f1de230faf69c173002e94",
+      "reported_sha256": "97ec45642dd186c1de35d95c5b32014110c65019c3f1de230faf69c173002e94",
+      "base_blob": "32380d710a205b18af2cdf25f10e21e67b118025",
+      "source_blob": "32380d710a205b18af2cdf25f10e21e67b118025",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/decompress_d5_table.c",
+      "bytes": 2220,
+      "sha256": "3e9b85f0cdc94da61b8759008c0652ebbb3539b736a54b43c0ef015e62d27dcb",
+      "reported_sha256": "3e9b85f0cdc94da61b8759008c0652ebbb3539b736a54b43c0ef015e62d27dcb",
+      "base_blob": "886b625265d4762310f978abe34445c62e171621",
+      "source_blob": "886b625265d4762310f978abe34445c62e171621",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_intt_aarch64_asm.S",
+      "bytes": 21368,
+      "sha256": "937ea72407b2d577f9894a206bdf77539e002fab8c75bf463e9fb4143205710a",
+      "reported_sha256": "937ea72407b2d577f9894a206bdf77539e002fab8c75bf463e9fb4143205710a",
+      "base_blob": "8edd07f134e580cd893b53e0da07f9966afe2732",
+      "source_blob": "8edd07f134e580cd893b53e0da07f9966afe2732",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_ntt_aarch64_asm.S",
+      "bytes": 18796,
+      "sha256": "ed9e59c0183ec9719606b4964ebe27b0cbdbccc43bfbc61a7496b935e25b0a7e",
+      "reported_sha256": "ed9e59c0183ec9719606b4964ebe27b0cbdbccc43bfbc61a7496b935e25b0a7e",
+      "base_blob": "0b63ad0da2385967c13f26386915a0587e195e37",
+      "source_blob": "0b63ad0da2385967c13f26386915a0587e195e37",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_compress_d10_aarch64_asm.S",
+      "bytes": 14626,
+      "sha256": "e78840070888c990d1e684bbb0906be0914e56a0873bc694e79cd8641c152e5c",
+      "reported_sha256": "e78840070888c990d1e684bbb0906be0914e56a0873bc694e79cd8641c152e5c",
+      "base_blob": "4ecc27a35c07e64bd115f3feccd38440e8a51619",
+      "source_blob": "4ecc27a35c07e64bd115f3feccd38440e8a51619",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_compress_d11_aarch64_asm.S",
+      "bytes": 15068,
+      "sha256": "bb1ffc6a3eb5814407565a74f46aa59d34ae5c452a916e90d01d130c203a394d",
+      "reported_sha256": "bb1ffc6a3eb5814407565a74f46aa59d34ae5c452a916e90d01d130c203a394d",
+      "base_blob": "abe6f1041d04f77a0e32a790ceae307d714b9422",
+      "source_blob": "abe6f1041d04f77a0e32a790ceae307d714b9422",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_compress_d4_aarch64_asm.S",
+      "bytes": 3301,
+      "sha256": "f738024119b33e1734948f44dc57d5a0a6e728d1e01d69ba5cbbf749351f86b3",
+      "reported_sha256": "f738024119b33e1734948f44dc57d5a0a6e728d1e01d69ba5cbbf749351f86b3",
+      "base_blob": "5c8becb8b1bb56e32a25281b9edcad116c942dfe",
+      "source_blob": "5c8becb8b1bb56e32a25281b9edcad116c942dfe",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_compress_d5_aarch64_asm.S",
+      "bytes": 3904,
+      "sha256": "e4a510827150f95a90c89c3c80cccd8d9a3090e1a91e22f23620da8ecd788e1e",
+      "reported_sha256": "e4a510827150f95a90c89c3c80cccd8d9a3090e1a91e22f23620da8ecd788e1e",
+      "base_blob": "c941e6ac6844ded17b526655617c2de9fdabaa38",
+      "source_blob": "c941e6ac6844ded17b526655617c2de9fdabaa38",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_decompress_d10_aarch64_asm.S",
+      "bytes": 3335,
+      "sha256": "370773d958bf040541d5f02be367e4e6bddc28ec9d011743e14f5759d28ee2a5",
+      "reported_sha256": "370773d958bf040541d5f02be367e4e6bddc28ec9d011743e14f5759d28ee2a5",
+      "base_blob": "74977bbbe722648b1b43f2bd32989ed9f6c12959",
+      "source_blob": "74977bbbe722648b1b43f2bd32989ed9f6c12959",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_decompress_d11_aarch64_asm.S",
+      "bytes": 3632,
+      "sha256": "697b58a5667d77f2abe0ccc2ff729f69913b02755550c219c10e7b20243da19a",
+      "reported_sha256": "697b58a5667d77f2abe0ccc2ff729f69913b02755550c219c10e7b20243da19a",
+      "base_blob": "0f6170749bcab5c766d79fab2d0cf2c517fab8b5",
+      "source_blob": "0f6170749bcab5c766d79fab2d0cf2c517fab8b5",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_decompress_d4_aarch64_asm.S",
+      "bytes": 2823,
+      "sha256": "5d2edf714156c408bc731ffea1d32597f1108fa10db3cbe39d5637480b5a1cf6",
+      "reported_sha256": "5d2edf714156c408bc731ffea1d32597f1108fa10db3cbe39d5637480b5a1cf6",
+      "base_blob": "3f669315ba2512e400906fd42138e8f9bf047274",
+      "source_blob": "3f669315ba2512e400906fd42138e8f9bf047274",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_decompress_d5_aarch64_asm.S",
+      "bytes": 3221,
+      "sha256": "9e7f5a11b56e301bb762df09617be601555e46acba6fcd76c345dbddc6cba319",
+      "reported_sha256": "9e7f5a11b56e301bb762df09617be601555e46acba6fcd76c345dbddc6cba319",
+      "base_blob": "b23316bda9be7913eebf22bf806d99783348f7e4",
+      "source_blob": "b23316bda9be7913eebf22bf806d99783348f7e4",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_frombytes_aarch64_asm.S",
+      "bytes": 2393,
+      "sha256": "1f169ba9b3fa765a5c289001baea0590c924bbb5d154b2d091d2b90b812f11e5",
+      "reported_sha256": "1f169ba9b3fa765a5c289001baea0590c924bbb5d154b2d091d2b90b812f11e5",
+      "base_blob": "d1152c0814057e089b78a69329cafb2b1f359009",
+      "source_blob": "d1152c0814057e089b78a69329cafb2b1f359009",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_mulcache_compute_aarch64_asm.S",
+      "bytes": 3976,
+      "sha256": "5d601667cdf30e50644ea2e4fbfd4e12a2d8f861b472a3159e364053aa887d7e",
+      "reported_sha256": "5d601667cdf30e50644ea2e4fbfd4e12a2d8f861b472a3159e364053aa887d7e",
+      "base_blob": "91953e7c5900deae128e6001a1e68d4d74d08dc0",
+      "source_blob": "91953e7c5900deae128e6001a1e68d4d74d08dc0",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_reduce_aarch64_asm.S",
+      "bytes": 4862,
+      "sha256": "966ce727073052bdad8f2756df93d6b5086e32622b8f6c87d8e57ba6f44b7d5c",
+      "reported_sha256": "966ce727073052bdad8f2756df93d6b5086e32622b8f6c87d8e57ba6f44b7d5c",
+      "base_blob": "a348ff9907849d2f3684709da4d57b00df50aadf",
+      "source_blob": "a348ff9907849d2f3684709da4d57b00df50aadf",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_tobytes_aarch64_asm.S",
+      "bytes": 3769,
+      "sha256": "32917f1860ced44084a9ccc32900ef15cd77b5d6536f2c76751487b2a345f1d3",
+      "reported_sha256": "32917f1860ced44084a9ccc32900ef15cd77b5d6536f2c76751487b2a345f1d3",
+      "base_blob": "8c30cc75068eca3de85ed825cca943f7188aede9",
+      "source_blob": "8c30cc75068eca3de85ed825cca943f7188aede9",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_poly_tomont_aarch64_asm.S",
+      "bytes": 3052,
+      "sha256": "3d57fd69ec15859c4395e4142db07706bdc050f1b82f30ac644628df45c0527d",
+      "reported_sha256": "3d57fd69ec15859c4395e4142db07706bdc050f1b82f30ac644628df45c0527d",
+      "base_blob": "5279ce74cc84953e852c836f043aaaafa2de82c3",
+      "source_blob": "5279ce74cc84953e852c836f043aaaafa2de82c3",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k2_aarch64_asm.S",
+      "bytes": 8766,
+      "sha256": "359fb504426df1a10cd8db72eb798736842b09cedb0a9dc4c9b68728587e5747",
+      "reported_sha256": "359fb504426df1a10cd8db72eb798736842b09cedb0a9dc4c9b68728587e5747",
+      "base_blob": "2003f18aaf10dd6208f3fad85c463c53e02dd847",
+      "source_blob": "2003f18aaf10dd6208f3fad85c463c53e02dd847",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k3_aarch64_asm.S",
+      "bytes": 10610,
+      "sha256": "63809039452ec843d4d06f8b785f7148a8ee5c13b54ebe7a379d2833f44d8b80",
+      "reported_sha256": "63809039452ec843d4d06f8b785f7148a8ee5c13b54ebe7a379d2833f44d8b80",
+      "base_blob": "2ccb14e77c33213677044167dd8bd3dda11724cb",
+      "source_blob": "2ccb14e77c33213677044167dd8bd3dda11724cb",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k4_aarch64_asm.S",
+      "bytes": 12461,
+      "sha256": "2b76d11a416a8043c414905d4aa470d42cf606cc37edbef8731fb652072d781a",
+      "reported_sha256": "2b76d11a416a8043c414905d4aa470d42cf606cc37edbef8731fb652072d781a",
+      "base_blob": "921749ec145ac28d6d3808ff13e705eaa7717df6",
+      "source_blob": "921749ec145ac28d6d3808ff13e705eaa7717df6",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/mlkem_rej_uniform_aarch64_asm.S",
+      "bytes": 7148,
+      "sha256": "6a05d2cbc0790c0824f7fd4cb4b7c25a30f799a64553925a29c6b4d0d885fded",
+      "reported_sha256": "6a05d2cbc0790c0824f7fd4cb4b7c25a30f799a64553925a29c6b4d0d885fded",
+      "base_blob": "39ad9fb553f420b1346b0b337cc5b2255f1837be",
+      "source_blob": "39ad9fb553f420b1346b0b337cc5b2255f1837be",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/aarch64/src/rej_uniform_table.c",
+      "bytes": 27620,
+      "sha256": "0f4e7024475acf7cc84adc8c013356fd650e312b9ea8855da32fa1531f4af7f7",
+      "reported_sha256": "0f4e7024475acf7cc84adc8c013356fd650e312b9ea8855da32fa1531f4af7f7",
+      "base_blob": "e1f48dc77d89748fb282348c5a1df834c2d31f69",
+      "source_blob": "e1f48dc77d89748fb282348c5a1df834c2d31f69",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/api.h",
+      "bytes": 29087,
+      "sha256": "9df7a96b91dd3bae826e0c14e003b82e6317e8b389916e003214bef3b454f4c7",
+      "reported_sha256": "9df7a96b91dd3bae826e0c14e003b82e6317e8b389916e003214bef3b454f4c7",
+      "base_blob": "8949e389c46d0a28809ea05b5eb880b5fb1a0cd9",
+      "source_blob": "8949e389c46d0a28809ea05b5eb880b5fb1a0cd9",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/meta.h",
+      "bytes": 635,
+      "sha256": "7b744b5383d9a44d097f6129b7512bf9d6c90c0fb8bcd04d17cc892de4828c4a",
+      "reported_sha256": "7b744b5383d9a44d097f6129b7512bf9d6c90c0fb8bcd04d17cc892de4828c4a",
+      "base_blob": "d12726db2aee9ec634c68be13c3f0d7341fc4715",
+      "source_blob": "d12726db2aee9ec634c68be13c3f0d7341fc4715",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/meta.h",
+      "bytes": 2143,
+      "sha256": "8234bf791b3753228ae4164f1870a92c3efd58e9558d20d05bb6ba2e5c0fd052",
+      "reported_sha256": "8234bf791b3753228ae4164f1870a92c3efd58e9558d20d05bb6ba2e5c0fd052",
+      "base_blob": "c58a4f49facb0e368af0d46585703253c5bf28c1",
+      "source_blob": "c58a4f49facb0e368af0d46585703253c5bf28c1",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/arith_native_ppc64le.h",
+      "bytes": 795,
+      "sha256": "b94d43b490221dacf65e96a132350e3f6edfcd759411dbad78967c0344e8f8e3",
+      "reported_sha256": "b94d43b490221dacf65e96a132350e3f6edfcd759411dbad78967c0344e8f8e3",
+      "base_blob": "7a3e0264f46d7c97cf623c2e7250cc19f3a7e884",
+      "source_blob": "7a3e0264f46d7c97cf623c2e7250cc19f3a7e884",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/consts.c",
+      "bytes": 15435,
+      "sha256": "596f705bd3f3389e8d56a370b26d1fd40450b16864a711fa3ea0c033728ad50d",
+      "reported_sha256": "596f705bd3f3389e8d56a370b26d1fd40450b16864a711fa3ea0c033728ad50d",
+      "base_blob": "ec700ac6f0c97e578fe23e8976638e6703d7ed23",
+      "source_blob": "ec700ac6f0c97e578fe23e8976638e6703d7ed23",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/consts.h",
+      "bytes": 985,
+      "sha256": "6da9424313bb9fbb1c0f366df9c058e6464023732c09185be5f829791b6cf12e",
+      "reported_sha256": "6da9424313bb9fbb1c0f366df9c058e6464023732c09185be5f829791b6cf12e",
+      "base_blob": "acac168b60b9179052dbbaeef6f57fbf80aa8049",
+      "source_blob": "acac168b60b9179052dbbaeef6f57fbf80aa8049",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/mlkem_intt_ppc_asm.S",
+      "bytes": 83834,
+      "sha256": "8112f99ab7d91e23fcc06e219c2e688f12025e5cdf480a28222911a494e73a28",
+      "reported_sha256": "8112f99ab7d91e23fcc06e219c2e688f12025e5cdf480a28222911a494e73a28",
+      "base_blob": "a40b0e91a4dd1c127a8161c4c0c6184b2fe34c61",
+      "source_blob": "a40b0e91a4dd1c127a8161c4c0c6184b2fe34c61",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/mlkem_ntt_ppc_asm.S",
+      "bytes": 43718,
+      "sha256": "43636938304c4fc782ecc615782324326d32b5faa0299215a2ff48f79697b6f2",
+      "reported_sha256": "43636938304c4fc782ecc615782324326d32b5faa0299215a2ff48f79697b6f2",
+      "base_blob": "8ac59efce4a9d4f835e7df078c65017cccd3e730",
+      "source_blob": "8ac59efce4a9d4f835e7df078c65017cccd3e730",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/mlkem_poly_tomont_ppc_asm.S",
+      "bytes": 8362,
+      "sha256": "2fe98b3eef95883cc9e248d213f5b9bc3182368cc62faed786549718d4f6c08b",
+      "reported_sha256": "2fe98b3eef95883cc9e248d213f5b9bc3182368cc62faed786549718d4f6c08b",
+      "base_blob": "e80f99aa05340cf95beff416f6226f310a32149c",
+      "source_blob": "e80f99aa05340cf95beff416f6226f310a32149c",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/ppc64le/src/mlkem_reduce_ppc_asm.S",
+      "bytes": 18552,
+      "sha256": "43f22fdb5587bea7db703489a1afd4985f227c2fdcde878ad9f748455cc6c37f",
+      "reported_sha256": "43f22fdb5587bea7db703489a1afd4985f227c2fdcde878ad9f748455cc6c37f",
+      "base_blob": "e690f6526842a6d9e1d0f3fa6b16b5aa309de735",
+      "source_blob": "e690f6526842a6d9e1d0f3fa6b16b5aa309de735",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/meta.h",
+      "bytes": 4233,
+      "sha256": "d644fbf0dc4361005be16f1cfeb41fb97e2cbf24dd9b449e45569897901fe54e",
+      "reported_sha256": "d644fbf0dc4361005be16f1cfeb41fb97e2cbf24dd9b449e45569897901fe54e",
+      "base_blob": "1dc637615b71792fefd2b806f2019bdd65a34532",
+      "source_blob": "1dc637615b71792fefd2b806f2019bdd65a34532",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/arith_native_riscv64.h",
+      "bytes": 1980,
+      "sha256": "4ca2e31574725008a9753ebc35ed1ba2702eb55c6028923a6a33a0beb84a738d",
+      "reported_sha256": "4ca2e31574725008a9753ebc35ed1ba2702eb55c6028923a6a33a0beb84a738d",
+      "base_blob": "ab97ca9eb2d07291c130cd4d397d2d5b6f3e7a86",
+      "source_blob": "ab97ca9eb2d07291c130cd4d397d2d5b6f3e7a86",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/rv64v_debug.c",
+      "bytes": 3188,
+      "sha256": "f217662fae7bc0b6639ab79237469d078dde794ed1c97c1eb1601bff7a191e7c",
+      "reported_sha256": "f217662fae7bc0b6639ab79237469d078dde794ed1c97c1eb1601bff7a191e7c",
+      "base_blob": "22e60f9a6c990a17505b31922c309a87173699cf",
+      "source_blob": "22e60f9a6c990a17505b31922c309a87173699cf",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/rv64v_debug.h",
+      "bytes": 5860,
+      "sha256": "a29c72e56ab022a44003ee3f3b618cbd223ad4ade40815cc2f897eefbbd3f593",
+      "reported_sha256": "a29c72e56ab022a44003ee3f3b618cbd223ad4ade40815cc2f897eefbbd3f593",
+      "base_blob": "99d56b2edb8b1f03ec61ed11b858dde7b077783a",
+      "source_blob": "99d56b2edb8b1f03ec61ed11b858dde7b077783a",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/rv64v_izetas.inc",
+      "bytes": 1256,
+      "sha256": "d29ca53fe5a70fcc2dcb3227bff3d92c37e0c35f14f995635026effc7f612422",
+      "reported_sha256": "d29ca53fe5a70fcc2dcb3227bff3d92c37e0c35f14f995635026effc7f612422",
+      "base_blob": "e24a9abe08e3d5da962219d37d281cec157257ae",
+      "source_blob": "e24a9abe08e3d5da962219d37d281cec157257ae",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/rv64v_poly.c",
+      "bytes": 29033,
+      "sha256": "1773281af5e6f0b033be17a4dbc298ce1a2e643339718c61e03780b9cc6e0622",
+      "reported_sha256": "1773281af5e6f0b033be17a4dbc298ce1a2e643339718c61e03780b9cc6e0622",
+      "base_blob": "7a60b01da9cd6d6e1148f8e2d2e0f47923dea34a",
+      "source_blob": "7a60b01da9cd6d6e1148f8e2d2e0f47923dea34a",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/rv64v_zetas.inc",
+      "bytes": 1256,
+      "sha256": "34ceb2ecb5cdc4f03b830029a31b06ba44efa6bc0e8e615d45277765c57388e4",
+      "reported_sha256": "34ceb2ecb5cdc4f03b830029a31b06ba44efa6bc0e8e615d45277765c57388e4",
+      "base_blob": "9deb95900b2a1f0f82639c5b7d1ef113be684e95",
+      "source_blob": "9deb95900b2a1f0f82639c5b7d1ef113be684e95",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/riscv64/src/rv64v_zetas_basemul.inc",
+      "bytes": 2203,
+      "sha256": "093d13133e258b9c362e2db0fea19b1d201877a9e1e7e014174a693d9862f5df",
+      "reported_sha256": "093d13133e258b9c362e2db0fea19b1d201877a9e1e7e014174a693d9862f5df",
+      "base_blob": "ee4033c6ee90badab72283744cb3467d4a4e4346",
+      "source_blob": "ee4033c6ee90badab72283744cb3467d4a4e4346",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/meta.h",
+      "bytes": 9993,
+      "sha256": "6372d96c52745fe35ce3dddb9803c13c7d0930a41b4de1beebde9eae4b6334c7",
+      "reported_sha256": "6372d96c52745fe35ce3dddb9803c13c7d0930a41b4de1beebde9eae4b6334c7",
+      "base_blob": "073b233df0e911e1128aa4f60714c58220bded55",
+      "source_blob": "073b233df0e911e1128aa4f60714c58220bded55",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/arith_native_x86_64.h",
+      "bytes": 13675,
+      "sha256": "ef1d20d619a9a5a5c38c96dbb53016d42d2d53c906b1184b2a21999c63bf07a7",
+      "reported_sha256": "ef1d20d619a9a5a5c38c96dbb53016d42d2d53c906b1184b2a21999c63bf07a7",
+      "base_blob": "7502546acae6157a2b78ac160c324155456dde06",
+      "source_blob": "7502546acae6157a2b78ac160c324155456dde06",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/compress_consts.c",
+      "bytes": 4646,
+      "sha256": "d6cf85fb275e35f5bb84f1d17ea3fcd216741160f84a0963deaf2b82ffbba641",
+      "reported_sha256": "d6cf85fb275e35f5bb84f1d17ea3fcd216741160f84a0963deaf2b82ffbba641",
+      "base_blob": "1645fca5739bfedabe7e5a362889fe8f7f057eb9",
+      "source_blob": "1645fca5739bfedabe7e5a362889fe8f7f057eb9",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/compress_consts.h",
+      "bytes": 1773,
+      "sha256": "b801a347a9eaa4f3e75ee162374d83ef8fac5e405361cf8379625ab718c811e4",
+      "reported_sha256": "b801a347a9eaa4f3e75ee162374d83ef8fac5e405361cf8379625ab718c811e4",
+      "base_blob": "79182b00525d4ba6a26f787a13c6822711e0ce96",
+      "source_blob": "79182b00525d4ba6a26f787a13c6822711e0ce96",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/consts.c",
+      "bytes": 5940,
+      "sha256": "92b37dd2361425c2816f624a982b64bbb4b4a7563f02604470c7541a83acf435",
+      "reported_sha256": "92b37dd2361425c2816f624a982b64bbb4b4a7563f02604470c7541a83acf435",
+      "base_blob": "d0acfe0f9cef983f32752c049f004222220a5e3d",
+      "source_blob": "d0acfe0f9cef983f32752c049f004222220a5e3d",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/consts.h",
+      "bytes": 749,
+      "sha256": "f0046a67ebd4195f6180b179c0fe329c1bbfddc37203825a5ebf0dffa7991e15",
+      "reported_sha256": "f0046a67ebd4195f6180b179c0fe329c1bbfddc37203825a5ebf0dffa7991e15",
+      "base_blob": "591529d471fc91e6cdb018b88d6014796d202e29",
+      "source_blob": "591529d471fc91e6cdb018b88d6014796d202e29",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_intt_avx2_asm.S",
+      "bytes": 32440,
+      "sha256": "26e0115805c0ec5d7fb0ac3fa54a57723956f0fe7b4eb28fb842f08f7df038c9",
+      "reported_sha256": "26e0115805c0ec5d7fb0ac3fa54a57723956f0fe7b4eb28fb842f08f7df038c9",
+      "base_blob": "540cc64b85ae29e1a5be9e4f4fc519670e012243",
+      "source_blob": "540cc64b85ae29e1a5be9e4f4fc519670e012243",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_ntt_avx2_asm.S",
+      "bytes": 28722,
+      "sha256": "15792b0f45b52880e8a7d9f2c3d7e9e20dd1df46b8c6977d7db0657ddfafb05b",
+      "reported_sha256": "15792b0f45b52880e8a7d9f2c3d7e9e20dd1df46b8c6977d7db0657ddfafb05b",
+      "base_blob": "56a19cd4fa626f1afbed9a062d39aa17b458b7ca",
+      "source_blob": "56a19cd4fa626f1afbed9a062d39aa17b458b7ca",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_nttfrombytes_avx2_asm.S",
+      "bytes": 11166,
+      "sha256": "8b23017d4e6fc8d84407ea2d54c10018311daf7e8899686cb74d12a3b74b3836",
+      "reported_sha256": "8b23017d4e6fc8d84407ea2d54c10018311daf7e8899686cb74d12a3b74b3836",
+      "base_blob": "ec26b7be7c997b08aaf89551c5cadba1009b5e49",
+      "source_blob": "ec26b7be7c997b08aaf89551c5cadba1009b5e49",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_ntttobytes_avx2_asm.S",
+      "bytes": 10662,
+      "sha256": "9aef928578926850197dcfb990993eadf54d5ed971a1d15a482da5fc05f97bcb",
+      "reported_sha256": "9aef928578926850197dcfb990993eadf54d5ed971a1d15a482da5fc05f97bcb",
+      "base_blob": "c6a49f4e0723265fbcbbc391b6d589a4e5497d60",
+      "source_blob": "c6a49f4e0723265fbcbbc391b6d589a4e5497d60",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_nttunpack_avx2_asm.S",
+      "bytes": 11570,
+      "sha256": "3b74029cb49e32e9d58e6265868f2545712facfd4a06cddac9f3ed0459d6d803",
+      "reported_sha256": "3b74029cb49e32e9d58e6265868f2545712facfd4a06cddac9f3ed0459d6d803",
+      "base_blob": "c96d98fef987e13a55a954dfcd28aa8520f403d2",
+      "source_blob": "c96d98fef987e13a55a954dfcd28aa8520f403d2",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_compress_d10_avx2_asm.S",
+      "bytes": 15099,
+      "sha256": "37b505c16048520c5b3459eabcabbbeb2a9a3ad883a7fec148309033650503e2",
+      "reported_sha256": "37b505c16048520c5b3459eabcabbbeb2a9a3ad883a7fec148309033650503e2",
+      "base_blob": "d7334627994bf07d162c9de62898e63a43158472",
+      "source_blob": "d7334627994bf07d162c9de62898e63a43158472",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_compress_d11_avx2_asm.S",
+      "bytes": 19620,
+      "sha256": "4b9bd7cfd332df4f43e5ce52849f9ed982c2fe541d4cef779c09a2dff1e2a1bb",
+      "reported_sha256": "4b9bd7cfd332df4f43e5ce52849f9ed982c2fe541d4cef779c09a2dff1e2a1bb",
+      "base_blob": "4ad822291ea19ac4ba693c7f1c5c771d0b583a1e",
+      "source_blob": "4ad822291ea19ac4ba693c7f1c5c771d0b583a1e",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_compress_d4_avx2_asm.S",
+      "bytes": 6633,
+      "sha256": "fde29d1950d916e485f398fa3a4682505f013bc60274e05991e7a90175386d81",
+      "reported_sha256": "fde29d1950d916e485f398fa3a4682505f013bc60274e05991e7a90175386d81",
+      "base_blob": "000947ae697e20edc4239160a1c3446bfc93e344",
+      "source_blob": "000947ae697e20edc4239160a1c3446bfc93e344",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_compress_d5_avx2_asm.S",
+      "bytes": 8741,
+      "sha256": "ad44141b6aee6d8d9aba66f97e53bfeb271e0da03e2692e1aed0a7b37ff0888d",
+      "reported_sha256": "ad44141b6aee6d8d9aba66f97e53bfeb271e0da03e2692e1aed0a7b37ff0888d",
+      "base_blob": "5fc50b9a557209db4cdcfb624569274f3b60d892",
+      "source_blob": "5fc50b9a557209db4cdcfb624569274f3b60d892",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_decompress_d10_avx2_asm.S",
+      "bytes": 9307,
+      "sha256": "9ada3438e3eb515d2e2916bb962e4ebec0d5712f1e07ad8cda0f106b522fa3bc",
+      "reported_sha256": "9ada3438e3eb515d2e2916bb962e4ebec0d5712f1e07ad8cda0f106b522fa3bc",
+      "base_blob": "5b5a4b5ac6e75ddcedf688911cbf199deb7dfe77",
+      "source_blob": "5b5a4b5ac6e75ddcedf688911cbf199deb7dfe77",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_decompress_d11_avx2_asm.S",
+      "bytes": 11326,
+      "sha256": "1994006e3588f8e31b04583d15d139e9b6584751a46e4416eef7e38e0791455b",
+      "reported_sha256": "1994006e3588f8e31b04583d15d139e9b6584751a46e4416eef7e38e0791455b",
+      "base_blob": "128696d5a511b4f2f97911e2d01043d07e15bb1a",
+      "source_blob": "128696d5a511b4f2f97911e2d01043d07e15bb1a",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_decompress_d4_avx2_asm.S",
+      "bytes": 7236,
+      "sha256": "77799d88abce8bbc0aa1555b228524ba845fe69d527d9b1b995ddfc27e145e40",
+      "reported_sha256": "77799d88abce8bbc0aa1555b228524ba845fe69d527d9b1b995ddfc27e145e40",
+      "base_blob": "0fbdf1b844f07c19f2ba07a65c1a5a178bb8b860",
+      "source_blob": "0fbdf1b844f07c19f2ba07a65c1a5a178bb8b860",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_decompress_d5_avx2_asm.S",
+      "bytes": 7858,
+      "sha256": "0b10e30f42f7ae441b956d7a59f57daf0a876e844fb4af4067561a468bf64a37",
+      "reported_sha256": "0b10e30f42f7ae441b956d7a59f57daf0a876e844fb4af4067561a468bf64a37",
+      "base_blob": "4680c6401a8e2ae02a32127eab6c440146b3238f",
+      "source_blob": "4680c6401a8e2ae02a32127eab6c440146b3238f",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_poly_mulcache_compute_avx2_asm.S",
+      "bytes": 3786,
+      "sha256": "95176eebeec7abf60302758c9e3d112245b12f8bf8e163215b5afdb1f7a2d7d1",
+      "reported_sha256": "95176eebeec7abf60302758c9e3d112245b12f8bf8e163215b5afdb1f7a2d7d1",
+      "base_blob": "a78e495158bdba709996839b578e7186a1a23619",
+      "source_blob": "a78e495158bdba709996839b578e7186a1a23619",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k2_avx2_asm.S",
+      "bytes": 19117,
+      "sha256": "7ea353706705e5bc6ee3ab0f99a1d7eebcc175617fd87da4959b79c8a7f01b13",
+      "reported_sha256": "7ea353706705e5bc6ee3ab0f99a1d7eebcc175617fd87da4959b79c8a7f01b13",
+      "base_blob": "9c5d361bc2b6708a57fde924f5f706ef27cbb3a1",
+      "source_blob": "9c5d361bc2b6708a57fde924f5f706ef27cbb3a1",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k3_avx2_asm.S",
+      "bytes": 28061,
+      "sha256": "ff8fb86b23c2e4e653b975d371be87abedf70d8a9cee36219d4f5b4ff0273071",
+      "reported_sha256": "ff8fb86b23c2e4e653b975d371be87abedf70d8a9cee36219d4f5b4ff0273071",
+      "base_blob": "26ce37c14f09a8137ac7ba9ca2902cfed5241564",
+      "source_blob": "26ce37c14f09a8137ac7ba9ca2902cfed5241564",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_polyvec_basemul_acc_montgomery_cached_k4_avx2_asm.S",
+      "bytes": 37006,
+      "sha256": "e8208ceca3e049cdd2e2c02e0112871c31033cab382474124f7b8576193523c3",
+      "reported_sha256": "e8208ceca3e049cdd2e2c02e0112871c31033cab382474124f7b8576193523c3",
+      "base_blob": "9b3b4d0a8d6f219a746fd8ef24134e0bf34fd2fc",
+      "source_blob": "9b3b4d0a8d6f219a746fd8ef24134e0bf34fd2fc",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_reduce_avx2_asm.S",
+      "bytes": 7730,
+      "sha256": "ac1dc2a1738213475d270df1a602b2899aa153fcda8fdd0ba43f9c97713e1e76",
+      "reported_sha256": "ac1dc2a1738213475d270df1a602b2899aa153fcda8fdd0ba43f9c97713e1e76",
+      "base_blob": "12a28de3b2bfd06308e734c00edd66b7cfcbcef7",
+      "source_blob": "12a28de3b2bfd06308e734c00edd66b7cfcbcef7",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_rej_uniform_avx2_asm.S",
+      "bytes": 4453,
+      "sha256": "cb4ce3b030b48323232d06b301b1464074a235aa2a7be1037c56592e0a175ac3",
+      "reported_sha256": "cb4ce3b030b48323232d06b301b1464074a235aa2a7be1037c56592e0a175ac3",
+      "base_blob": "a6ccf4aead15b578ff555ca14fc937b383e6cc56",
+      "source_blob": "a6ccf4aead15b578ff555ca14fc937b383e6cc56",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/mlkem_tomont_avx2_asm.S",
+      "bytes": 5638,
+      "sha256": "22281632c15d65bbef6cb5aef4f378c13bf2833ed43b5a52374b6ff999f27efc",
+      "reported_sha256": "22281632c15d65bbef6cb5aef4f378c13bf2833ed43b5a52374b6ff999f27efc",
+      "base_blob": "710b6351da74e9460a11e94946a992c95f85f1c1",
+      "source_blob": "710b6351da74e9460a11e94946a992c95f85f1c1",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/native/x86_64/src/rej_uniform_table.c",
+      "bytes": 27658,
+      "sha256": "be662d58c00fdfc8dfa14bdaf580f7af0c21ffb3211eba5e6a89654ab34afa22",
+      "reported_sha256": "be662d58c00fdfc8dfa14bdaf580f7af0c21ffb3211eba5e6a89654ab34afa22",
+      "base_blob": "d62256af5a788ac7300b59d27ce814b9dfab3fc2",
+      "source_blob": "d62256af5a788ac7300b59d27ce814b9dfab3fc2",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/params.h",
+      "bytes": 2566,
+      "sha256": "450fe3e0e50496921920473ae4321660f178c23d51f1453f3c537ee63c4158cb",
+      "reported_sha256": "450fe3e0e50496921920473ae4321660f178c23d51f1453f3c537ee63c4158cb",
+      "base_blob": "04598539c440a1875e4edd727c310f430e956aad",
+      "source_blob": "04598539c440a1875e4edd727c310f430e956aad",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/poly.c",
+      "bytes": 18872,
+      "sha256": "f0e0643a2c3743181b7927a9d47af0930ce7870a9d79671f64e6089fe028982e",
+      "reported_sha256": "f0e0643a2c3743181b7927a9d47af0930ce7870a9d79671f64e6089fe028982e",
+      "base_blob": "edc17a2b18c1ec3812a6438bb4b01737f0291838",
+      "source_blob": "edc17a2b18c1ec3812a6438bb4b01737f0291838",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/poly.h",
+      "bytes": 10420,
+      "sha256": "86224c6d1e7ec5a4c0dcd829ae90c0cb43b4855d84dd719973d47e71b8e962d4",
+      "reported_sha256": "86224c6d1e7ec5a4c0dcd829ae90c0cb43b4855d84dd719973d47e71b8e962d4",
+      "base_blob": "3def4394f18c8921a52ac4fb7bae609aded7120f",
+      "source_blob": "3def4394f18c8921a52ac4fb7bae609aded7120f",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/poly_k.c",
+      "bytes": 18864,
+      "sha256": "5658b2be341bc2755cb81fc984587092156c864241e2d7c26448b635ac0e1ca5",
+      "reported_sha256": "5658b2be341bc2755cb81fc984587092156c864241e2d7c26448b635ac0e1ca5",
+      "base_blob": "33a220909956552a6ba582498c60f5aaf17d7891",
+      "source_blob": "33a220909956552a6ba582498c60f5aaf17d7891",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/poly_k.h",
+      "bytes": 24455,
+      "sha256": "9f083dd7d3c0e34d3b3389749b2a5339809021b799f7c5c98071024de0f1a68e",
+      "reported_sha256": "9f083dd7d3c0e34d3b3389749b2a5339809021b799f7c5c98071024de0f1a68e",
+      "base_blob": "c36a8faefed51ddcf94d8ca17cf866e41e8b139d",
+      "source_blob": "c36a8faefed51ddcf94d8ca17cf866e41e8b139d",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/randombytes.h",
+      "bytes": 1649,
+      "sha256": "137eb6e5854b8e58c2caec6eea86530c8e7495706f6f5b3e007e25a9875e164f",
+      "reported_sha256": "137eb6e5854b8e58c2caec6eea86530c8e7495706f6f5b3e007e25a9875e164f",
+      "base_blob": "46274422b08df00d711b50e4b8671d658baebe88",
+      "source_blob": "46274422b08df00d711b50e4b8671d658baebe88",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/sampling.c",
+      "bytes": 13197,
+      "sha256": "9263037c401d0cc4130a6f0dba76299d170b498c330f5d5c32b5ae5921bacd5f",
+      "reported_sha256": "9263037c401d0cc4130a6f0dba76299d170b498c330f5d5c32b5ae5921bacd5f",
+      "base_blob": "b01ac5619e387bcc33da16e13a137954f4606f84",
+      "source_blob": "b01ac5619e387bcc33da16e13a137954f4606f84",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/sampling.h",
+      "bytes": 4137,
+      "sha256": "d25df90afc96a02a794dcb737236b2cb42cbd2db411ccaf274cf5ea3bf5e3c87",
+      "reported_sha256": "d25df90afc96a02a794dcb737236b2cb42cbd2db411ccaf274cf5ea3bf5e3c87",
+      "base_blob": "24462aeb03155a5c77a8bfcdfbac9558d18fa44d",
+      "source_blob": "24462aeb03155a5c77a8bfcdfbac9558d18fa44d",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/symmetric.h",
+      "bytes": 2596,
+      "sha256": "168d0ec3bf50bd45cb0a103d7984e9ccf52f78697718b7e85efdf1beda7abc95",
+      "reported_sha256": "168d0ec3bf50bd45cb0a103d7984e9ccf52f78697718b7e85efdf1beda7abc95",
+      "base_blob": "68d7e1a0cda28e3ba329b3625dcc05021688a440",
+      "source_blob": "68d7e1a0cda28e3ba329b3625dcc05021688a440",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/sys.h",
+      "bytes": 10043,
+      "sha256": "1e5fcbfc8e7b778ae7247f0e954ef68f8a04a3a5a93f21e2ed431d423f3b22db",
+      "reported_sha256": "1e5fcbfc8e7b778ae7247f0e954ef68f8a04a3a5a93f21e2ed431d423f3b22db",
+      "base_blob": "ce237e4eff32bcf23cc807d84bbc19bfb4d83b0b",
+      "source_blob": "ce237e4eff32bcf23cc807d84bbc19bfb4d83b0b",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/verify.c",
+      "bytes": 622,
+      "sha256": "f8f89f1b8c8e5811ce134c0d90fb7828027336afeed231dc3ccb7ee6b73b9335",
+      "reported_sha256": "f8f89f1b8c8e5811ce134c0d90fb7828027336afeed231dc3ccb7ee6b73b9335",
+      "base_blob": "db760f727173a98397d783fcf910296d559e851e",
+      "source_blob": "db760f727173a98397d783fcf910296d559e851e",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/verify.h",
+      "bytes": 14893,
+      "sha256": "b11810adac3ded928115f9f78b6784bdacc3827e29809631262b9a8c4d4f9d1a",
+      "reported_sha256": "b11810adac3ded928115f9f78b6784bdacc3827e29809631262b9a8c4d4f9d1a",
+      "base_blob": "060cb54b7e92de6343ec5a4b4215c92324d9503f",
+      "source_blob": "060cb54b7e92de6343ec5a4b4215c92324d9503f",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/q-periapt-mlkem-native-sys/vendor/mlkem-native/src/zetas.inc",
+      "bytes": 1337,
+      "sha256": "303d1abccc4757d49a5c8df5f88080fefef617b7360056db5311bd94354096d4",
+      "reported_sha256": "303d1abccc4757d49a5c8df5f88080fefef617b7360056db5311bd94354096d4",
+      "base_blob": "00316daf6708fae87985e822fe7935c1b7bb9b22",
+      "source_blob": "00316daf6708fae87985e822fe7935c1b7bb9b22",
+      "byte_identical": true
+    },
+    {
+      "path": "research/mlkem-backend-comparison/compare.py",
+      "bytes": 14109,
+      "sha256": "c992c08cd36457563aaae1dd852f56455b9be96695b1d697f63d6721ffe23894",
+      "reported_sha256": "c992c08cd36457563aaae1dd852f56455b9be96695b1d697f63d6721ffe23894",
+      "base_blob": "07cdf67e1b9e85037ce94ea81c6daca9f47ac506",
+      "source_blob": "07cdf67e1b9e85037ce94ea81c6daca9f47ac506",
+      "byte_identical": true
+    },
+    {
+      "path": "research/mlkem-backend-comparison/upstream_config.h",
+      "bytes": 413,
+      "sha256": "df5cf2a7c0c86cbabbe50f7b0a65dcc7ca743695969baa4e01cbb6d111c372e6",
+      "reported_sha256": "df5cf2a7c0c86cbabbe50f7b0a65dcc7ca743695969baa4e01cbb6d111c372e6",
+      "base_blob": "919e406de5c94cfd0effa94fb1826d0c8a0a49ba",
+      "source_blob": "919e406de5c94cfd0effa94fb1826d0c8a0a49ba",
+      "byte_identical": true
+    },
+    {
+      "path": "research/mlkem-backend-comparison/upstream_fips512.h",
+      "bytes": 1369,
+      "sha256": "fdd46fc7f8a6e2004513dc5149659e5554ddcceea96f38041cb19c75123afd1b",
+      "reported_sha256": "fdd46fc7f8a6e2004513dc5149659e5554ddcceea96f38041cb19c75123afd1b",
+      "base_blob": "47436ab03a47bc2102da9b1e888044ec169229ef",
+      "source_blob": "47436ab03a47bc2102da9b1e888044ec169229ef",
+      "byte_identical": true
+    },
+    {
+      "path": "research/mlkem-forward-ntt/config.h",
+      "bytes": 775,
+      "sha256": "5eb67b8f65b9c2ac3af64f7c3e3c90fd4bb59ad949236e908585340f2c070285",
+      "reported_sha256": "5eb67b8f65b9c2ac3af64f7c3e3c90fd4bb59ad949236e908585340f2c070285",
+      "base_blob": "81a53a36e801f505edd6addca2ab00a773041bb6",
+      "source_blob": "81a53a36e801f505edd6addca2ab00a773041bb6",
+      "byte_identical": true
+    },
+    {
+      "path": "research/mlkem-forward-ntt/fixture.c",
+      "bytes": 5637,
+      "sha256": "0f446224efe93b701cf19ba7c5c76125e259d973e710e360e359edd00ddf6b51",
+      "reported_sha256": "0f446224efe93b701cf19ba7c5c76125e259d973e710e360e359edd00ddf6b51",
+      "base_blob": "01df67f1307974a0e804463419f0b58755db3d04",
+      "source_blob": "01df67f1307974a0e804463419f0b58755db3d04",
+      "byte_identical": true
+    },
+    {
+      "path": "research/mlkem-forward-ntt/keccak_avx512.h",
+      "bytes": 25379,
+      "sha256": "fb8eb80d13817bb5d41aeee11f40f37deca517b036bf6850705024752163b450",
+      "reported_sha256": "fb8eb80d13817bb5d41aeee11f40f37deca517b036bf6850705024752163b450",
+      "base_blob": "68677a49ac1c76ab2606a0facf94810cb133a060",
+      "source_blob": "68677a49ac1c76ab2606a0facf94810cb133a060",
+      "byte_identical": true
+    },
+    {
+      "path": "research/mlkem-forward-ntt/keccak_sse2.h",
+      "bytes": 13879,
+      "sha256": "a486f66fd2816881a5ad2955a459e304924d26846eb00e57adafe925e79dec64",
+      "reported_sha256": "a486f66fd2816881a5ad2955a459e304924d26846eb00e57adafe925e79dec64",
+      "base_blob": "a9397e4355843f4cdfbb90953a2d7d5a1b69e824",
+      "source_blob": "a9397e4355843f4cdfbb90953a2d7d5a1b69e824",
+      "byte_identical": true
+    },
+    {
+      "path": "research/mlkem-forward-ntt/montgomery_twiddles.h",
+      "bytes": 2106,
+      "sha256": "598e7efd823eaae3a20abe7fb60b8642cd6c8df038ff31fb820283477c3cb1a1",
+      "reported_sha256": "598e7efd823eaae3a20abe7fb60b8642cd6c8df038ff31fb820283477c3cb1a1",
+      "base_blob": "06d7c2c4866c3a49e4e6dec4873ac9217a5df160",
+      "source_blob": "06d7c2c4866c3a49e4e6dec4873ac9217a5df160",
+      "byte_identical": true
+    },
+    {
+      "path": "research/mlkem-forward-ntt/profile.h",
+      "bytes": 5169,
+      "sha256": "52ab2ae47ee9eb796f63c9173f05af2551025a3623e9d41bd77be01bf2b9fc84",
+      "reported_sha256": "52ab2ae47ee9eb796f63c9173f05af2551025a3623e9d41bd77be01bf2b9fc84",
+      "base_blob": "c1c2f4a16da0a6873c23437e1a655257aba306ba",
+      "source_blob": "c1c2f4a16da0a6873c23437e1a655257aba306ba",
+      "byte_identical": true
+    },
+    {
+      "path": "research/mlkem-forward-ntt/twiddles.h",
+      "bytes": 2100,
+      "sha256": "8e0d3ffeac4edc053a49089b83685c27bbab66f856e7734af483e2dee2383cb9",
+      "reported_sha256": "8e0d3ffeac4edc053a49089b83685c27bbab66f856e7734af483e2dee2383cb9",
+      "base_blob": "e4edd06a35fbce400efe4a148a66b6026cba055e",
+      "source_blob": "e4edd06a35fbce400efe4a148a66b6026cba055e",
+      "byte_identical": true
+    },
+    {
+      "path": "research/mlkem-forward-ntt/verify.py",
+      "bytes": 23497,
+      "sha256": "3c21e5196c5dbe24f4b8be62f9cab72e54e23d849be6703300844715258309a6",
+      "reported_sha256": "3c21e5196c5dbe24f4b8be62f9cab72e54e23d849be6703300844715258309a6",
+      "base_blob": "aed6b92ed559cbf7f545d7c2bd15b7d2a70e9a13",
+      "source_blob": "aed6b92ed559cbf7f545d7c2bd15b7d2a70e9a13",
+      "byte_identical": true
+    }
+  ],
+  "diff_check_passed": true
+}

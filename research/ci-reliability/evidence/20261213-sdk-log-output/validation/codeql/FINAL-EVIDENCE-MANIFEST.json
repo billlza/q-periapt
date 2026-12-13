@@ -1,0 +1,101 @@
+{
+  "schema": 1,
+  "files": {
+    "python-scan-main-qualified/SOURCE.json": {
+      "bytes": 188149,
+      "sha256": "c7b50b2d5e310a084f18aa3b7d5cd17ad52eca9dbf4d4f04dd5ca91dde4237b1"
+    },
+    "python-scan-main-qualified/RESULT.json": {
+      "bytes": 789292,
+      "sha256": "cf5f719115fb5723ee19bb538c8cf020c59364add8c1073ac68a60b694e0d73c"
+    },
+    "python-scan-main-qualified/COVERAGE.json": {
+      "bytes": 575,
+      "sha256": "b8472bd245ab76e81c53250a3ae10e06f74b6ce5a6310e534e43d11ba8e8c940"
+    },
+    "python-scan-main-qualified/QUERY-OUTPUTS.json": {
+      "bytes": 19568,
+      "sha256": "544ba1e21622dc2f4b6330f03c122fddbe8945a4b12a3efa6fe13320e265e8b1"
+    },
+    "python-scan-main-qualified/FOCUS.json": {
+      "bytes": 3521,
+      "sha256": "8f7036c26da6305cf0cae42c51563bb3ec4ad4b5c5e65cab502bb3a21ba3507e"
+    },
+    "python-scan-main-qualified/create.json": {
+      "bytes": 850,
+      "sha256": "fb70bda6dc0388045a9f8ee2f9b762fad90eb93e708e91b95d81283f1b5a23f1"
+    },
+    "python-scan-main-qualified/create.stdout": {
+      "bytes": 241841,
+      "sha256": "d60edbcd6f34125f16ebba086e3fe336a66e84fa004c3c34066a55745504fce0"
+    },
+    "python-scan-main-qualified/create.stderr": {
+      "bytes": 1338,
+      "sha256": "f826995607f807f070a445b023bbfbeca40c34e3404402af443fe93450c4524c"
+    },
+    "python-scan-main-qualified/analyze.json": {
+      "bytes": 959,
+      "sha256": "67122bea31f8f671bbd0aad59083cb815b75368704eb3910df89667764859497"
+    },
+    "python-scan-main-qualified/analyze.stdout": {
+      "bytes": 218,
+      "sha256": "d3edf47eabae385b887bc9a9f30e0251f43e3f58a322361131b88e3d105b3377"
+    },
+    "python-scan-main-qualified/analyze.stderr": {
+      "bytes": 26209,
+      "sha256": "875a3b685d53ee12690a08534130fd1705c7276eeced8f1fd7d4099acc1d8b7c"
+    },
+    "python-scan-main-qualified/results.sarif": {
+      "bytes": 13870060,
+      "sha256": "78d0bef84e6f40a9d7393011d86caf929c7a7333e0337530e79cce7db4ad36cf"
+    },
+    "python-scan-030-qualified/SOURCE.json": {
+      "bytes": 181072,
+      "sha256": "24d91a23d611bbacfc66c81c7f7adc450f685fd45f16ad392e670fcfb9903254"
+    },
+    "python-scan-030-qualified/RESULT.json": {
+      "bytes": 788698,
+      "sha256": "5124af25716bb12b1b7c94fee2c8fd4e15bcda1b06f98c39171f8cce3e9fc529"
+    },
+    "python-scan-030-qualified/COVERAGE.json": {
+      "bytes": 575,
+      "sha256": "afb353d2dbbcfaa7e584189cae66c11ea6190f5f5e7d7c47c41307058104e3c7"
+    },
+    "python-scan-030-qualified/QUERY-OUTPUTS.json": {
+      "bytes": 19568,
+      "sha256": "6ea72c343ca679da0e4cc80377cbb2d145d75d873253ca7ee32a562182c7c703"
+    },
+    "python-scan-030-qualified/FOCUS.json": {
+      "bytes": 5411,
+      "sha256": "3b96253cf12f4c1349379c72ea5e779f244f099e0f7658dd5f91550f89c7f521"
+    },
+    "python-scan-030-qualified/create.json": {
+      "bytes": 850,
+      "sha256": "c1c2ae224d5355b948e1795c2eff2a5f6a9f1590a1c76d69de235d87b222df06"
+    },
+    "python-scan-030-qualified/create.stdout": {
+      "bytes": 233911,
+      "sha256": "df59a3d1067be90e0bf94faa3562f4c2cac4c60949125611501d134636e0af69"
+    },
+    "python-scan-030-qualified/create.stderr": {
+      "bytes": 1337,
+      "sha256": "624df57783d2f103b3fc9b2d264a625548526c19c166815817a0265d257727f8"
+    },
+    "python-scan-030-qualified/analyze.json": {
+      "bytes": 957,
+      "sha256": "37793e53678b641fb8ba87deb8fc1a16bf8118251e0d33f247f6f71729d17d93"
+    },
+    "python-scan-030-qualified/analyze.stdout": {
+      "bytes": 218,
+      "sha256": "6791c8b4fc5515e4ba010cf0ba282bd174cb042b57854254b09dbb1ca8e16449"
+    },
+    "python-scan-030-qualified/analyze.stderr": {
+      "bytes": 26203,
+      "sha256": "72202aba95578830b58b2cf3fef2342d3897a7a8caff81e34e37480bd30b0a87"
+    },
+    "python-scan-030-qualified/results.sarif": {
+      "bytes": 13818317,
+      "sha256": "3220124477c28cb7553f19d6ed6f78fe2b802be7568e9af0b1bee39195eb3ba4"
+    }
+  }
+}

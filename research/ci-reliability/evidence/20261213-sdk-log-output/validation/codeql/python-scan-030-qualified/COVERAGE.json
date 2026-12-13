@@ -1,0 +1,15 @@
+{
+  "source_commit": "d9e1e709c0917c88045ceaf4f382d1a0388f3d6e",
+  "source_tree": "4a6eb283c2fc867dccaf4a45d191861791e2abe8",
+  "tracked_python_count": 1007,
+  "successfully_extracted_tracked_python_count": 1007,
+  "successfully_extracted_files_count": 1036,
+  "expected_python_count": 1007,
+  "source_archive_entries": 1036,
+  "missing_tracked_python": [],
+  "missing_archive": [],
+  "mismatched_archive": [],
+  "query_outputs": 52,
+  "tool_warning_or_error_notifications": [],
+  "source_archive_sha256": "f02dc923447932c73c0814b14ab18c3534149509b58e57d11c5ccd59bf4c6049"
+}
