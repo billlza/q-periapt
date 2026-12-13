@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-13T01:52:41.155324+00:00",
+  "source_commit": "846f915399df78ad7a2772a8542a70ae064911fa",
+  "workflow": ".github/workflows/reference-root.yml",
+  "upload_path": "target/reference-root-ci/",
+  "ordinary_cargo_target": "${{ runner.temp }}/reference-root-build",
+  "instrumented_cargo_target": "$RUNNER_TEMP/approval-fault-build",
+  "instrumented_output": "target/reference-root-ci/approval-driver",
+  "retained_instrumented_inputs": "Tracked Cargo.toml, Cargo.lock and src files only; original and instrumented final executables plus BUILD.json and build stderr.",
+  "unnecessary_cargo_cache_in_upload_supported": false,
+  "conclusion": "The workflow places both Cargo build caches outside the uploaded directory. The source-copy helper does not copy either build cache. The available evidence does not establish the upload payload size for the cancelled continuation job or the cause of its incomplete upload.",
+  "changes_made": false,
+  "source_reviewed": [
+    ".github/workflows/reference-root.yml",
+    "artifact/continuity_native_approval_instrument.py"
+  ]
+}
