@@ -1,0 +1,15 @@
+{
+  "artifact_id": 16679226540,
+  "bytes": 33929,
+  "sha256": "8dc9dc7a3d67efbf9fe74d961db7f144746311d635785d168f40fbb111d41405",
+  "crc_passed": true,
+  "entries": [
+    "compiler.txt",
+    "cpuinfo.txt",
+    "isa-probe.c",
+    "native-features.json",
+    "revisions.txt",
+    "timings.json",
+    "ubsan.json"
+  ]
+}

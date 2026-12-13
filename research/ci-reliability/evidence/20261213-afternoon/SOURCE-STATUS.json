@@ -1,0 +1,1208 @@
+{
+  "schema": 1,
+  "date_utc": "2026-12-13",
+  "hosted_source_bindings": {
+    "240": {
+      "head": "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16",
+      "checkout": "7c8a89d6db62dcd60f3cf4412e2f2e9cc5a78d6f",
+      "head_tree": "38943f003353ca81138bf90464b23bee01089824",
+      "checkout_tree": "38943f003353ca81138bf90464b23bee01089824",
+      "full_tree_identical": true
+    },
+    "228": {
+      "head": "a6f03e8ca10eb19a0abb9d99905366c4e117872c",
+      "checkout": "9cc92e3ef2917a4658260654da91a08bc0dc5cb3",
+      "head_tree": "085c262c3bbb96341f5fe50db28b0025b2e2b8e9",
+      "checkout_tree": "085c262c3bbb96341f5fe50db28b0025b2e2b8e9",
+      "full_tree_identical": true
+    }
+  },
+  "native_retry": {
+    "run": 49054362368,
+    "attempt": 2,
+    "job": 151101984239,
+    "conclusion": "success",
+    "artifact": 16679226540,
+    "archive_sha256": "8dc9dc7a3d67efbf9fe74d961db7f144746311d635785d168f40fbb111d41405",
+    "result": "native-retry/native-independent-recomputation.json"
+  },
+  "root_continuation": {
+    "schema": 1,
+    "observed_at_utc": "2026-12-13 14:37:56 UTC",
+    "head": "846f915399df78ad7a2772a8542a70ae064911fa",
+    "run": 49026197162,
+    "run_attempt": 2,
+    "run_status": "completed",
+    "run_conclusion": "success",
+    "job": 151100924684,
+    "all_10_cohort_jobs_passed": true,
+    "artifact_metadata": {
+      "id": 16679542114,
+      "node_id": "MDg6QXJ0aWZhY3QxNjY3OTU0MjExNA==",
+      "name": "reference-root-continuation-ubuntu-24.04",
+      "size_in_bytes": 697373631,
+      "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16679542114",
+      "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16679542114/zip",
+      "expired": false,
+      "digest": "sha256:da2564ad5f07a6d3595c52869ae0470b6302afb32ffd35025ae3e856fa0ce524",
+      "created_at": "2026-12-13T14:34:47Z",
+      "updated_at": "2026-12-13T14:34:47Z",
+      "expires_at": "2027-03-13T14:19:07Z",
+      "workflow_run": {
+        "id": 49026197162,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "research/forward-ntt-sse2",
+        "head_sha": "846f915399df78ad7a2772a8542a70ae064911fa"
+      }
+    },
+    "artifact_downloaded": false,
+    "artifact_bytes_verified": false,
+    "retention_scope": "Decoded original job log and original API metadata; 697 MB artifact not downloaded, no member census or artifact CRC claim.",
+    "merge_state": "Original head qualification complete. Main is integrated at public head 027bed5f29bcd8eb74a9f54d67a33b45d34eac84; existing required checks on that head remain pending in the retained initial CI snapshot.",
+    "actual_checkout_commit": "846f915399df78ad7a2772a8542a70ae064911fa",
+    "actual_checkout_tree": "9161e32fd4ee2624146f69a84bf39fb57928b01b"
+  },
+  "superseded_prs": {
+    "closed_at": "2026-12-13 14:26:35 UTC",
+    "reason": "Superseded by #240; branches and existing artifacts retained; not merged.",
+    "prs": [
+      {
+        "pr": 229,
+        "head": "afff2e65029001ebef0e976660c038f4379ceac5",
+        "state": "closed",
+        "merged": false,
+        "url": "https://github.com/billlza/q-periapt/pull/229"
+      },
+      {
+        "pr": 237,
+        "head": "44ef5318ea034d1465a86dc4a0bf4d86050c9ed1",
+        "state": "closed",
+        "merged": false,
+        "url": "https://github.com/billlza/q-periapt/pull/237"
+      },
+      {
+        "pr": 238,
+        "head": "fec468e2b6c7cecfe78ac7949abd556f0229d8c4",
+        "state": "closed",
+        "merged": false,
+        "url": "https://github.com/billlza/q-periapt/pull/238"
+      },
+      {
+        "pr": 239,
+        "head": "c3e87feea1259578be37e404bcf81af32d86a341",
+        "state": "closed",
+        "merged": false,
+        "url": "https://github.com/billlza/q-periapt/pull/239"
+      },
+      {
+        "pr": 206,
+        "head": "1e61a5dac486ee2057dc23cf5f8a47790a9ec380",
+        "state": "closed",
+        "merged": false,
+        "url": "https://github.com/billlza/q-periapt/pull/206"
+      },
+      {
+        "pr": 207,
+        "head": "31b6c3086147361cc5d754d3eb185be9f367ce08",
+        "state": "closed",
+        "merged": false,
+        "url": "https://github.com/billlza/q-periapt/pull/207"
+      },
+      {
+        "pr": 208,
+        "head": "879a0df968900c5b4d53d225d94d3b280db923ee",
+        "state": "closed",
+        "merged": false,
+        "url": "https://github.com/billlza/q-periapt/pull/208"
+      }
+    ]
+  },
+  "sdk_offline_local_qualification": {
+    "schema": 1,
+    "patches_identical": true,
+    "candidates": [
+      {
+        "pr": 240,
+        "base": "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16",
+        "branch": "fix/sdk-offline-retry-240",
+        "commit": "60a3072b97d6dd1bc34a772db379940a9a661bc5",
+        "tree": "2ab785ed846f1dc43436cbe89fe6165c72d56683",
+        "worktree": "/workspace/scratch/1b265faa3518/q-periapt-sdk-offline-240",
+        "patch_sha256": "fb59b88733e4ad9923036f1e76f1a190ed4830c47727e3f250cbfc15208f9377",
+        "tests": {
+          "run": 154,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "warnings": "error"
+        }
+      },
+      {
+        "pr": 228,
+        "base": "a6f03e8ca10eb19a0abb9d99905366c4e117872c",
+        "branch": "fix/sdk-offline-retry-228",
+        "commit": "fc266a5d64a86b6b5e1f24a94eb7b81b1d987573",
+        "tree": "0577de773e489ec33c9c96edd78d4385416a6c84",
+        "worktree": "/workspace/scratch/1b265faa3518/q-periapt-sdk-offline-228",
+        "patch_sha256": "fb59b88733e4ad9923036f1e76f1a190ed4830c47727e3f250cbfc15208f9377",
+        "tests": {
+          "run": 154,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "warnings": "error"
+        }
+      }
+    ],
+    "remote_changes": false
+  },
+  "codeql_status_member": "codeql-hosted.tar.zst:codeql/STATUS.json",
+  "platform_status_member": "platform-hosted.tar.zst:platforms/SUMMARY.json",
+  "current_source_publication_status": "Source publication mappings and new-head CI IDs are appended separately by the publishing agent.",
+  "windows_diagnostic_sources": {
+    "240": {
+      "worktree": "/workspace/scratch/1b265faa3518/q-periapt-windows-wait",
+      "commit": "27fb9687cd15e78139ddb11e1bfb09c8c8530a97",
+      "parent": "9f0970eb58c5befaf5d2f254c01a63b50eb848c7",
+      "base": "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16",
+      "tree": "8273af628d15607af662269588ce4201704aaf35",
+      "status": "",
+      "files": {
+        "artifact/continuity_package.py": "52576b505ff16fea0ff7922274cb1edbb776c60bf07d5750814d59a57d941331",
+        "artifact/continuity_windows_consume.py": "2abf18e81c141efa1bb4c8b83f79a54c1cfc6f5242f0059262b5b7e24e4ae780",
+        "artifact/test_continuity_package_identity.py": "779cbfd507f72a6110f6e384f9e0ed57ff767b68801c11c876161dcec04881b2",
+        "bindings/c/ContinuityPackageConsumer/tests/c_owner.rs": "b42e6f1be1f32316d5a72a1cc8593edf6240e78593b695db0e8965336deafab0",
+        "research/continuity-identity-candidate/tests/owned_connection.rs": "e526b6959057d5a96deebfb3b93cb196e6592d08060e6063bba402b829b84e3e",
+        "research/continuity-identity-candidate/tests/owned_connection/process_wait.rs": "5f437bd73d037c13c2558e357680b0db3a59ecb764875eeb17d3a7b45f1dce95",
+        "research/continuity-identity-candidate/tests/process_wait.rs": "79ae7b702e92009b9aa38e7260f2a0665f1e90748f01c303cf984afdb3656d7a"
+      },
+      "changed": "artifact/continuity_package.py                     |   2 +-\n artifact/continuity_windows_consume.py             |   9 ++\n artifact/test_continuity_package_identity.py       |   7 +-\n .../c/ContinuityPackageConsumer/tests/c_owner.rs   |  48 +++++++-\n .../tests/owned_connection.rs                      |  32 +----\n .../tests/owned_connection/process_wait.rs         | 111 +++++++++++++++++\n .../tests/process_wait.rs                          | 137 +++++++++++++++++++++\n 7 files changed, 311 insertions(+), 35 deletions(-)"
+    },
+    "235": {
+      "worktree": "/workspace/scratch/1b265faa3518/q-periapt-windows-wait-235",
+      "commit": "b3cc04b74f92abaa203c2cce84be0fb65b831516",
+      "parent": "109a96f3b5ce473fb3359fdb022eb3acb8a18d4a",
+      "base": "401b2d4b607b8d6b344cf190418d95cebfc54481",
+      "tree": "15e621278f36de0b3a15996aecb06609273d74b8",
+      "status": "",
+      "files": {
+        "artifact/continuity_package.py": "2f6ace8c758e9fee831f6ba083103a44ee7be0caaf1156c41af0799317835fbc",
+        "artifact/continuity_windows_consume.py": "2abf18e81c141efa1bb4c8b83f79a54c1cfc6f5242f0059262b5b7e24e4ae780",
+        "artifact/test_continuity_package_identity.py": "779cbfd507f72a6110f6e384f9e0ed57ff767b68801c11c876161dcec04881b2",
+        "bindings/c/ContinuityPackageConsumer/tests/c_owner.rs": "b54c99750ebbd362e93b7b515b26fc4f9503a35c1d24fa93596e4e7a2cadb868",
+        "research/continuity-identity-candidate/tests/owned_connection.rs": "2b1e733210598c73fed3e316edf6d33854a5bb59948b053fb8143c0486ceb603",
+        "research/continuity-identity-candidate/tests/owned_connection/process_wait.rs": "5f437bd73d037c13c2558e357680b0db3a59ecb764875eeb17d3a7b45f1dce95",
+        "research/continuity-identity-candidate/tests/process_wait.rs": "79ae7b702e92009b9aa38e7260f2a0665f1e90748f01c303cf984afdb3656d7a"
+      },
+      "changed": "artifact/continuity_package.py                     |   2 +-\n artifact/continuity_windows_consume.py             |   9 ++\n artifact/test_continuity_package_identity.py       |   7 +-\n .../c/ContinuityPackageConsumer/tests/c_owner.rs   |  55 +++++++--\n .../tests/owned_connection.rs                      |  32 +----\n .../tests/owned_connection/process_wait.rs         | 111 +++++++++++++++++\n .../tests/process_wait.rs                          | 137 +++++++++++++++++++++\n 7 files changed, 317 insertions(+), 36 deletions(-)"
+    },
+    "228": {
+      "worktree": "/workspace/scratch/1b265faa3518/q-periapt-windows-wait-228",
+      "commit": "9b7122e0a0d6af711cafc8d4ecb1201e49ae91cf",
+      "parent": "9b80375e505046045083a3e8e6148768bad890e6",
+      "base": "a6f03e8ca10eb19a0abb9d99905366c4e117872c",
+      "tree": "adeb8e5919005f21bc2e8e12aaeef694b23889d4",
+      "status": "",
+      "files": {
+        "artifact/continuity_package.py": "52576b505ff16fea0ff7922274cb1edbb776c60bf07d5750814d59a57d941331",
+        "artifact/continuity_windows_consume.py": "2abf18e81c141efa1bb4c8b83f79a54c1cfc6f5242f0059262b5b7e24e4ae780",
+        "artifact/test_continuity_package_identity.py": "779cbfd507f72a6110f6e384f9e0ed57ff767b68801c11c876161dcec04881b2",
+        "bindings/c/ContinuityPackageConsumer/tests/c_owner.rs": "dba0a48a8bd7fae7856af8205abf4568e7450cf3205e3c0675cf9de5b43473ed",
+        "research/continuity-identity-candidate/tests/owned_connection.rs": "e526b6959057d5a96deebfb3b93cb196e6592d08060e6063bba402b829b84e3e",
+        "research/continuity-identity-candidate/tests/owned_connection/process_wait.rs": "5f437bd73d037c13c2558e357680b0db3a59ecb764875eeb17d3a7b45f1dce95",
+        "research/continuity-identity-candidate/tests/process_wait.rs": "79ae7b702e92009b9aa38e7260f2a0665f1e90748f01c303cf984afdb3656d7a"
+      },
+      "changed": "artifact/continuity_package.py                     |   2 +-\n artifact/continuity_windows_consume.py             |   9 ++\n artifact/test_continuity_package_identity.py       |   7 +-\n .../c/ContinuityPackageConsumer/tests/c_owner.rs   |  55 +++++++--\n .../tests/owned_connection.rs                      |  32 +----\n .../tests/owned_connection/process_wait.rs         | 111 +++++++++++++++++\n .../tests/process_wait.rs                          | 137 +++++++++++++++++++++\n 7 files changed, 317 insertions(+), 36 deletions(-)"
+    }
+  },
+  "combined_source_qualification": {
+    "schema": 1,
+    "candidates": [
+      {
+        "pr": 240,
+        "source_commit": "bcca128d88983c9ff2863fa696bb2c380bdfa5ae",
+        "source_tree": "82a3c764db9c51c3b3fa98a5ffd2704f1ad31755",
+        "source_unchanged": true,
+        "group_counts": {
+          "windows_package": 70,
+          "android_command": 3
+        },
+        "tests_run": 73,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "prior_sdk_tested_commit": "60a3072b97d6dd1bc34a772db379940a9a661bc5",
+        "prior_windows_tested_commit": "27fb9687cd15e78139ddb11e1bfb09c8c8530a97",
+        "prior_rust_contract_tested_commit": "27fb9687cd15e78139ddb11e1bfb09c8c8530a97"
+      },
+      {
+        "pr": 228,
+        "source_commit": "7a3ba80f4fbe374ef1ba4b4143fb47c097136a67",
+        "source_tree": "70dcf7249a42eb61f6b783ea4656a7184f98a439",
+        "source_unchanged": true,
+        "group_counts": {
+          "windows_package": 70,
+          "android_command": 3
+        },
+        "tests_run": 73,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "prior_sdk_tested_commit": "fc266a5d64a86b6b5e1f24a94eb7b81b1d987573",
+        "prior_windows_tested_commit": "9b7122e0a0d6af711cafc8d4ecb1201e49ae91cf",
+        "prior_rust_contract_tested_commit": "27fb9687cd15e78139ddb11e1bfb09c8c8530a97"
+      }
+    ],
+    "warnings": "error",
+    "runner_original_path": "/workspace/scratch/1b265faa3518/current-audit-20261213-afternoon/run-integration-validation.py",
+    "runner_sha256": "c8a5f7992f8ea2aac23c4186ab5c2a68035c07ba7b99b8789048072eab4100de",
+    "scope": "The final combined sources execute 70 Windows/package tests and three SDK build-command regressions. Previous 154-test SDK and 25-second Rust contract receipts remain bound to their original tested commits; all corresponding changed implementation and test bytes match in the combined sources."
+  },
+  "ntt_main_integration": {
+    "base": "846f915399df78ad7a2772a8542a70ae064911fa",
+    "main": "64512185129f566ad81101b4a3ece18686e76fec",
+    "local_head": "4fe7cc90a2c0637a6447b0368c8a7a7dbc59f07e",
+    "base_tree": "9161e32fd4ee2624146f69a84bf39fb57928b01b",
+    "tree": "4bd2e0e97487a17ebe31f4e5d4a38512b555e140",
+    "entries": [
+      {
+        "path": "Cargo.lock",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "e6e22904d51a2ec9add88544d56a69a4519b0d1a"
+      }
+    ],
+    "remote_commit": "027bed5f29bcd8eb74a9f54d67a33b45d34eac84",
+    "update": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "success": true
+      },
+      "isError": false
+    },
+    "protected_merge_attempt": {
+      "content": [
+        {
+          "type": "text",
+          "text": "GitHub API error 405: {\"message\":\"33 of 33 required status checks are expected.\",\"documentation_url\":\"https://docs.github.com/articles/about-protected-branches\",\"status\":\"405\"}"
+        }
+      ],
+      "structuredContent": {
+        "error": "GitHub API error 405: {\"message\":\"33 of 33 required status checks are expected.\",\"documentation_url\":\"https://docs.github.com/articles/about-protected-branches\",\"status\":\"405\"}",
+        "error_code": "UNKNOWN",
+        "error_data": {
+          "message": "33 of 33 required status checks are expected.",
+          "documentation_url": "https://docs.github.com/articles/about-protected-branches",
+          "status": "405"
+        }
+      },
+      "isError": true
+    }
+  },
+  "sdk_source_publication_objects": [
+    {
+      "pr": "240",
+      "branch": "maintenance/release-ci-recovery",
+      "parent": "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16",
+      "local_head": "3acd5c5a039811c2bec19236723a3f23894c2ad7",
+      "base_tree": "38943f003353ca81138bf90464b23bee01089824",
+      "tree": "2ab785ed846f1dc43436cbe89fe6165c72d56683",
+      "entries": [
+        {
+          "path": "artifact/android_sdk_package.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "07b512b51e91dfab8a9c3dcbc32e362a5387b5f3",
+          "size": 26629
+        },
+        {
+          "path": "artifact/test_android_sdk_package.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2e40ed551aac6b58f31302892b8cba3cf7f618e5",
+          "size": 24555
+        }
+      ],
+      "remote_commit": "a7c4571cb6da88eb9df01238a0d0b12c109615e6"
+    },
+    {
+      "pr": "228",
+      "branch": "performance/codeql-ntt-030",
+      "parent": "a6f03e8ca10eb19a0abb9d99905366c4e117872c",
+      "local_head": "6c7457d296c0944b112b737447bf98606f52dd99",
+      "base_tree": "085c262c3bbb96341f5fe50db28b0025b2e2b8e9",
+      "tree": "0577de773e489ec33c9c96edd78d4385416a6c84",
+      "entries": [
+        {
+          "path": "artifact/android_sdk_package.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "07b512b51e91dfab8a9c3dcbc32e362a5387b5f3",
+          "size": 26629
+        },
+        {
+          "path": "artifact/test_android_sdk_package.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2e40ed551aac6b58f31302892b8cba3cf7f618e5",
+          "size": 24555
+        }
+      ],
+      "remote_commit": "c0a02aa73a1d1303dc4889f40e81c610e16f82be"
+    }
+  ],
+  "windows_source_publication_objects": [
+    {
+      "pr": "240",
+      "branch": "maintenance/release-ci-recovery",
+      "lease": "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16",
+      "parent": "a7c4571cb6da88eb9df01238a0d0b12c109615e6",
+      "base_tree": "2ab785ed846f1dc43436cbe89fe6165c72d56683",
+      "local_head": "bcca128d88983c9ff2863fa696bb2c380bdfa5ae",
+      "tree": "82a3c764db9c51c3b3fa98a5ffd2704f1ad31755",
+      "entries": [
+        {
+          "path": "artifact/continuity_package.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "68eb216d0b950006103f421411118e1928be88b9",
+          "size": 47910
+        },
+        {
+          "path": "artifact/continuity_windows_consume.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1d3a9edf77b0cad23d470abd0cb0e20afbe0c97c",
+          "size": 28058
+        },
+        {
+          "path": "artifact/test_continuity_package_identity.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "67703951a5bf21cab3523bef949cad526a8c8f9c",
+          "size": 8817
+        },
+        {
+          "path": "bindings/c/ContinuityPackageConsumer/tests/c_owner.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6751f9bc126d81ec9d7d7f135d42cd2c48dec5f2",
+          "size": 65574
+        },
+        {
+          "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "326d54e41ce8d270ef7fe7516d552eb3222d718a",
+          "size": 60307
+        },
+        {
+          "path": "research/continuity-identity-candidate/tests/owned_connection/process_wait.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f99f3c2b253b242b1f7e735aa44703a388c0b068",
+          "size": 3764
+        },
+        {
+          "path": "research/continuity-identity-candidate/tests/process_wait.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b244563ec5412becda74740434e771ffec0634b4",
+          "size": 4889
+        }
+      ],
+      "remote_commit": "cd4539128174ea9bd372891880ed6bb0104e11c5"
+    },
+    {
+      "pr": "228",
+      "branch": "performance/codeql-ntt-030",
+      "lease": "a6f03e8ca10eb19a0abb9d99905366c4e117872c",
+      "parent": "c0a02aa73a1d1303dc4889f40e81c610e16f82be",
+      "base_tree": "0577de773e489ec33c9c96edd78d4385416a6c84",
+      "local_head": "7a3ba80f4fbe374ef1ba4b4143fb47c097136a67",
+      "tree": "70dcf7249a42eb61f6b783ea4656a7184f98a439",
+      "entries": [
+        {
+          "path": "artifact/continuity_package.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "68eb216d0b950006103f421411118e1928be88b9",
+          "size": 47910
+        },
+        {
+          "path": "artifact/continuity_windows_consume.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1d3a9edf77b0cad23d470abd0cb0e20afbe0c97c",
+          "size": 28058
+        },
+        {
+          "path": "artifact/test_continuity_package_identity.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "67703951a5bf21cab3523bef949cad526a8c8f9c",
+          "size": 8817
+        },
+        {
+          "path": "bindings/c/ContinuityPackageConsumer/tests/c_owner.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "95dca588f3a09afe5535ab5787da20efba4beea1",
+          "size": 61821
+        },
+        {
+          "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "326d54e41ce8d270ef7fe7516d552eb3222d718a",
+          "size": 60307
+        },
+        {
+          "path": "research/continuity-identity-candidate/tests/owned_connection/process_wait.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f99f3c2b253b242b1f7e735aa44703a388c0b068",
+          "size": 3764
+        },
+        {
+          "path": "research/continuity-identity-candidate/tests/process_wait.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b244563ec5412becda74740434e771ffec0634b4",
+          "size": 4889
+        }
+      ],
+      "remote_commit": "dd28449a48000f06914c5caa2b7a22741b7cf1ae"
+    },
+    {
+      "pr": "235",
+      "branch": "dependabot/cargo/rustls-0.23.48",
+      "lease": "401b2d4b607b8d6b344cf190418d95cebfc54481",
+      "parent": "401b2d4b607b8d6b344cf190418d95cebfc54481",
+      "base_tree": "5bbd39a5bfb9bc8ad65c7169e6c68ec6a57a6611",
+      "local_head": "b3cc04b74f92abaa203c2cce84be0fb65b831516",
+      "tree": "15e621278f36de0b3a15996aecb06609273d74b8",
+      "entries": [
+        {
+          "path": "artifact/continuity_package.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "31b5daceddbf92b32ac20f233ee7295a52ba6939",
+          "size": 47819
+        },
+        {
+          "path": "artifact/continuity_windows_consume.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1d3a9edf77b0cad23d470abd0cb0e20afbe0c97c",
+          "size": 28058
+        },
+        {
+          "path": "artifact/test_continuity_package_identity.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "67703951a5bf21cab3523bef949cad526a8c8f9c",
+          "size": 8817
+        },
+        {
+          "path": "bindings/c/ContinuityPackageConsumer/tests/c_owner.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "41e5b10df17191b46dedd597e8f3e76e80e78b2f",
+          "size": 62491
+        },
+        {
+          "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "02f5e3f20799aa3025888c6c918ac74c2eccacc4",
+          "size": 58630
+        },
+        {
+          "path": "research/continuity-identity-candidate/tests/owned_connection/process_wait.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f99f3c2b253b242b1f7e735aa44703a388c0b068",
+          "size": 3764
+        },
+        {
+          "path": "research/continuity-identity-candidate/tests/process_wait.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b244563ec5412becda74740434e771ffec0634b4",
+          "size": 4889
+        }
+      ],
+      "remote_commit": "f2f599bdda0cd091516ef7a7995be6638b7c4290"
+    }
+  ],
+  "upstream_codeql_support": {
+    "checked_at": "2026-12-13T14:35:00Z",
+    "latest_cli": {
+      "tag": "v2.27.6",
+      "published_at": "2026-11-24T11:06:05Z",
+      "url": "https://github.com/github/codeql-cli-binaries/releases/tag/v2.27.6"
+    },
+    "latest_bundle": {
+      "tag": "codeql-bundle-v2.27.6",
+      "published_at": "2026-11-24T09:57:45Z",
+      "url": "https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.6"
+    },
+    "support_table_url": "https://codeql.github.com/docs/codeql-overview/supported-languages-and-frameworks/",
+    "kotlin_supported": "1.8.0 to 2.4.2x",
+    "kotlin_2_5_closure": false
+  },
+  "source_ref_readback": {
+    "checked_at": "2026-12-13 14:42:06 UTC",
+    "entries": [
+      {
+        "pr": "240",
+        "head": "cd4539128174ea9bd372891880ed6bb0104e11c5",
+        "tree": "82a3c764db9c51c3b3fa98a5ffd2704f1ad31755",
+        "verified": true,
+        "branch_update": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "success": true
+          },
+          "isError": false
+        }
+      },
+      {
+        "pr": "228",
+        "head": "dd28449a48000f06914c5caa2b7a22741b7cf1ae",
+        "tree": "70dcf7249a42eb61f6b783ea4656a7184f98a439",
+        "verified": true,
+        "branch_update": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "success": true
+          },
+          "isError": false
+        }
+      },
+      {
+        "pr": "235",
+        "head": "f2f599bdda0cd091516ef7a7995be6638b7c4290",
+        "tree": "15e621278f36de0b3a15996aecb06609273d74b8",
+        "verified": true,
+        "branch_update": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "success": true
+          },
+          "isError": false
+        }
+      },
+      {
+        "pr": "221",
+        "head": "027bed5f29bcd8eb74a9f54d67a33b45d34eac84",
+        "tree": "4bd2e0e97487a17ebe31f4e5d4a38512b555e140",
+        "verified": true,
+        "branch_update": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "success": true
+          },
+          "isError": false
+        }
+      }
+    ],
+    "sdk_offline_review": {
+      "id": "PRRT_kwDOTD-aVc7DYUkO",
+      "is_resolved": true,
+      "is_outdated": true,
+      "head_sha": null,
+      "path": "artifact/android_sdk_package.py",
+      "line": null,
+      "diff_side": "RIGHT",
+      "start_line": null,
+      "start_diff_side": null,
+      "original_line": 363,
+      "original_start_line": null,
+      "resolved_by": {
+        "login": "billlza",
+        "name": "billlza",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/149552943?v=4",
+        "id": null
+      },
+      "comments": [
+        {
+          "id": "PRRC_kwDOTD-aVc8AAAABJCuDcw",
+          "database_id": 4901798771,
+          "body": "**<sub><sub>![P2 Badge](https://img.shields.io/badge/P2-yellow?style=flat)</sub></sub>  Disable download retries for offline SDK builds**\n\nWhen the SDK packager is invoked with its existing `--offline` option, `build()` adds `--offline` to `common` but unconditionally enables `retry_classpath_download` here. The admission check in `run()` explicitly rejects commands containing `--offline`, so even a fully cached offline build now fails before starting the first consumer build. Enable this retry only when `args.offline` is false, preserving the ordinary single-attempt path for offline builds.\n\nUseful? React with \ud83d\udc4d\u00a0/ \ud83d\udc4e.\n\n<!-- codex-code-review-finding:v1 -->",
+          "created_at": "2026-12-13T02:10:46Z",
+          "updated_at": "2026-12-13T02:10:46Z",
+          "author": {
+            "login": "chatgpt-codex-connector",
+            "name": "chatgpt-codex-connector",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/in/1144995?v=4",
+            "id": null
+          },
+          "viewer_did_author": null
+        }
+      ]
+    }
+  },
+  "new_source_ci_initial": {
+    "observed_utc": "2026-12-13T14:42:20Z",
+    "heads": {
+      "221": "027bed5f29bcd8eb74a9f54d67a33b45d34eac84",
+      "228": "dd28449a48000f06914c5caa2b7a22741b7cf1ae",
+      "235": "f2f599bdda0cd091516ef7a7995be6638b7c4290",
+      "240": "cd4539128174ea9bd372891880ed6bb0104e11c5"
+    },
+    "prs": {
+      "221": {
+        "head": "027bed5f29bcd8eb74a9f54d67a33b45d34eac84",
+        "total_checks": 66,
+        "counts": {
+          "neutral": 1,
+          "queued": 62,
+          "in_progress": 3
+        },
+        "active": [
+          {
+            "id": 151107195350,
+            "name": "Analyze (python)",
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122637422/job/151107195350"
+          },
+          {
+            "id": 151107195239,
+            "name": "Analyze (java-kotlin)",
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122637422/job/151107195239"
+          },
+          {
+            "id": 151107195233,
+            "name": "Analyze (actions)",
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122637422/job/151107195233"
+          }
+        ],
+        "failed": [],
+        "runs": [
+          {
+            "id": 49122637425,
+            "name": "ci",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122637425"
+          },
+          {
+            "id": 49122637422,
+            "name": "CodeQL",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122637422"
+          }
+        ]
+      },
+      "228": {
+        "head": "dd28449a48000f06914c5caa2b7a22741b7cf1ae",
+        "total_checks": 82,
+        "counts": {
+          "queued": 82
+        },
+        "active": [],
+        "failed": [],
+        "runs": [
+          {
+            "id": 49123022423,
+            "name": "Directory lease contract",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123022423"
+          },
+          {
+            "id": 49123022437,
+            "name": "Forward NTT qualification",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123022437"
+          },
+          {
+            "id": 49123022450,
+            "name": "Continuity focused regressions",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123022450"
+          },
+          {
+            "id": 49123022456,
+            "name": "Continuity reference account",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123022456"
+          },
+          {
+            "id": 49123022461,
+            "name": "ci",
+            "status": "pending",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123022461"
+          },
+          {
+            "id": 49123022449,
+            "name": "CodeQL",
+            "status": "pending",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123022449"
+          }
+        ]
+      },
+      "235": {
+        "head": "f2f599bdda0cd091516ef7a7995be6638b7c4290",
+        "total_checks": 80,
+        "counts": {
+          "queued": 80
+        },
+        "active": [],
+        "failed": [],
+        "runs": [
+          {
+            "id": 49122897122,
+            "name": "Continuity focused regressions",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122897122"
+          },
+          {
+            "id": 49122897159,
+            "name": "Installed Windows Continuity lifecycle",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122897159"
+          },
+          {
+            "id": 49122897148,
+            "name": "Directory lease contract",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122897148"
+          },
+          {
+            "id": 49122897185,
+            "name": "Continuity reference account",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122897185"
+          },
+          {
+            "id": 49122897119,
+            "name": "CodeQL",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122897119"
+          },
+          {
+            "id": 49122897150,
+            "name": "ci",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122897150"
+          }
+        ]
+      },
+      "240": {
+        "head": "cd4539128174ea9bd372891880ed6bb0104e11c5",
+        "total_checks": 82,
+        "counts": {
+          "queued": 82
+        },
+        "active": [],
+        "failed": [],
+        "runs": [
+          {
+            "id": 49123021662,
+            "name": "Continuity native retry readiness",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123021662"
+          },
+          {
+            "id": 49123021695,
+            "name": "Continuity focused regressions",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123021695"
+          },
+          {
+            "id": 49123021654,
+            "name": "Continuity matched directed opportunities",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123021654"
+          },
+          {
+            "id": 49123021661,
+            "name": "Directory lease contract",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123021661"
+          },
+          {
+            "id": 49123021701,
+            "name": "Installed Windows Continuity lifecycle",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123021701"
+          },
+          {
+            "id": 49123021729,
+            "name": "CodeQL",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123021729"
+          },
+          {
+            "id": 49123021659,
+            "name": "Continuity reference account",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123021659"
+          },
+          {
+            "id": 49123021738,
+            "name": "ci",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123021738"
+          }
+        ]
+      }
+    }
+  },
+  "new_source_ci_followup": {
+    "readback_started_utc": "2026-12-13 14:45:13 UTC",
+    "readback_completed_utc": "2026-12-13 14:46:12 UTC",
+    "heads": {
+      "221": "027bed5f29bcd8eb74a9f54d67a33b45d34eac84",
+      "228": "dd28449a48000f06914c5caa2b7a22741b7cf1ae",
+      "235": "f2f599bdda0cd091516ef7a7995be6638b7c4290",
+      "240": "cd4539128174ea9bd372891880ed6bb0104e11c5"
+    },
+    "prs": {
+      "221": {
+        "head": "027bed5f29bcd8eb74a9f54d67a33b45d34eac84",
+        "total_checks": 66,
+        "counts": {
+          "neutral": 1,
+          "queued": 62,
+          "success": 3
+        },
+        "completed": [
+          {
+            "id": 151108536293,
+            "name": "CodeQL",
+            "conclusion": "neutral",
+            "url": "https://github.com/billlza/q-periapt/runs/151108536293"
+          },
+          {
+            "id": 151107195350,
+            "name": "Analyze (python)",
+            "conclusion": "success",
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122637422/job/151107195350"
+          },
+          {
+            "id": 151107195239,
+            "name": "Analyze (java-kotlin)",
+            "conclusion": "success",
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122637422/job/151107195239"
+          },
+          {
+            "id": 151107195233,
+            "name": "Analyze (actions)",
+            "conclusion": "success",
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122637422/job/151107195233"
+          }
+        ],
+        "failed": [],
+        "runs": [
+          {
+            "id": 49122637425,
+            "name": "ci",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122637425"
+          },
+          {
+            "id": 49122637422,
+            "name": "CodeQL",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122637422"
+          }
+        ]
+      },
+      "228": {
+        "head": "dd28449a48000f06914c5caa2b7a22741b7cf1ae",
+        "total_checks": 82,
+        "counts": {
+          "queued": 82
+        },
+        "completed": [],
+        "failed": [],
+        "runs": [
+          {
+            "id": 49123022423,
+            "name": "Directory lease contract",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123022423"
+          },
+          {
+            "id": 49123022437,
+            "name": "Forward NTT qualification",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123022437"
+          },
+          {
+            "id": 49123022450,
+            "name": "Continuity focused regressions",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123022450"
+          },
+          {
+            "id": 49123022456,
+            "name": "Continuity reference account",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123022456"
+          },
+          {
+            "id": 49123022461,
+            "name": "ci",
+            "status": "pending",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123022461"
+          },
+          {
+            "id": 49123022449,
+            "name": "CodeQL",
+            "status": "pending",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123022449"
+          }
+        ]
+      },
+      "235": {
+        "head": "f2f599bdda0cd091516ef7a7995be6638b7c4290",
+        "total_checks": 80,
+        "counts": {
+          "queued": 80
+        },
+        "completed": [],
+        "failed": [],
+        "runs": [
+          {
+            "id": 49122897122,
+            "name": "Continuity focused regressions",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122897122"
+          },
+          {
+            "id": 49122897159,
+            "name": "Installed Windows Continuity lifecycle",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122897159"
+          },
+          {
+            "id": 49122897148,
+            "name": "Directory lease contract",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122897148"
+          },
+          {
+            "id": 49122897185,
+            "name": "Continuity reference account",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122897185"
+          },
+          {
+            "id": 49122897119,
+            "name": "CodeQL",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122897119"
+          },
+          {
+            "id": 49122897150,
+            "name": "ci",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49122897150"
+          }
+        ]
+      },
+      "240": {
+        "head": "cd4539128174ea9bd372891880ed6bb0104e11c5",
+        "total_checks": 82,
+        "counts": {
+          "queued": 82
+        },
+        "completed": [],
+        "failed": [],
+        "runs": [
+          {
+            "id": 49123021662,
+            "name": "Continuity native retry readiness",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123021662"
+          },
+          {
+            "id": 49123021695,
+            "name": "Continuity focused regressions",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123021695"
+          },
+          {
+            "id": 49123021654,
+            "name": "Continuity matched directed opportunities",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123021654"
+          },
+          {
+            "id": 49123021661,
+            "name": "Directory lease contract",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123021661"
+          },
+          {
+            "id": 49123021701,
+            "name": "Installed Windows Continuity lifecycle",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123021701"
+          },
+          {
+            "id": 49123021729,
+            "name": "CodeQL",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123021729"
+          },
+          {
+            "id": 49123021659,
+            "name": "Continuity reference account",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123021659"
+          },
+          {
+            "id": 49123021738,
+            "name": "ci",
+            "status": "queued",
+            "conclusion": null,
+            "url": "https://github.com/billlza/q-periapt/actions/runs/49123021738"
+          }
+        ]
+      }
+    },
+    "job_inventory": [
+      {
+        "pr": "221",
+        "kind": "ci",
+        "run_id": 49122637425,
+        "total": 56,
+        "queued": 56,
+        "zero_runners": 56,
+        "no_steps": 56,
+        "failed": [],
+        "assigned": []
+      },
+      {
+        "pr": "228",
+        "kind": "ci",
+        "run_id": 49123022461,
+        "total": 56,
+        "queued": 56,
+        "zero_runners": 56,
+        "no_steps": 56,
+        "failed": [],
+        "assigned": []
+      },
+      {
+        "pr": "235",
+        "kind": "ci",
+        "run_id": 49122897150,
+        "total": 56,
+        "queued": 56,
+        "zero_runners": 56,
+        "no_steps": 56,
+        "failed": [],
+        "assigned": []
+      },
+      {
+        "pr": "240",
+        "kind": "ci",
+        "run_id": 49123021738,
+        "total": 56,
+        "queued": 56,
+        "zero_runners": 56,
+        "no_steps": 56,
+        "failed": [],
+        "assigned": []
+      },
+      {
+        "pr": "235",
+        "kind": "windows",
+        "run_id": 49122897159,
+        "total": 1,
+        "queued": 1,
+        "zero_runners": 1,
+        "no_steps": 1,
+        "failed": [],
+        "assigned": []
+      },
+      {
+        "pr": "240",
+        "kind": "windows",
+        "run_id": 49123021701,
+        "total": 1,
+        "queued": 1,
+        "zero_runners": 1,
+        "no_steps": 1,
+        "failed": [],
+        "assigned": []
+      }
+    ],
+    "interpretation": "No failed, timed-out, cancelled or action-required checks on these exact published heads. The inspected main CI and Windows producer jobs have not received runners or executed steps. No remote syntax/package/lint or Windows runtime success is inferred from queues."
+  }
+}

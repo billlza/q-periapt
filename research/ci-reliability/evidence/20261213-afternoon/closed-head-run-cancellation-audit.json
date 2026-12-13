@@ -1,0 +1,605 @@
+{
+  "observed_at": "2026-12-13 14:31:01 UTC",
+  "scope": "Only exact current heads of seven closed, source-covered superseded PRs; all events queried without event filter; first page size 100 and each total_count <=100.",
+  "closed_prs": [
+    {
+      "number": 229,
+      "state": "closed",
+      "closed_at": "2026-12-13T14:25:01Z",
+      "merged": false,
+      "head": "afff2e65029001ebef0e976660c038f4379ceac5",
+      "ref": "maintenance/ci-action-contracts",
+      "url": "https://github.com/billlza/q-periapt/pull/229"
+    },
+    {
+      "number": 237,
+      "state": "closed",
+      "closed_at": "2026-12-13T14:25:02Z",
+      "merged": false,
+      "head": "44ef5318ea034d1465a86dc4a0bf4d86050c9ed1",
+      "ref": "maintenance/recovery-rekey-diagnostics",
+      "url": "https://github.com/billlza/q-periapt/pull/237"
+    },
+    {
+      "number": 238,
+      "state": "closed",
+      "closed_at": "2026-12-13T14:25:04Z",
+      "merged": false,
+      "head": "fec468e2b6c7cecfe78ac7949abd556f0229d8c4",
+      "ref": "maintenance/witness-cli-timeout-diagnostics",
+      "url": "https://github.com/billlza/q-periapt/pull/238"
+    },
+    {
+      "number": 239,
+      "state": "closed",
+      "closed_at": "2026-12-13T14:25:05Z",
+      "merged": false,
+      "head": "c3e87feea1259578be37e404bcf81af32d86a341",
+      "ref": "maintenance/codeql-2276-native-reuse",
+      "url": "https://github.com/billlza/q-periapt/pull/239"
+    },
+    {
+      "number": 206,
+      "state": "closed",
+      "closed_at": "2026-12-13T14:26:31Z",
+      "merged": false,
+      "head": "1e61a5dac486ee2057dc23cf5f8a47790a9ec380",
+      "ref": "dependabot/github_actions/docker/setup-buildx-action-4.4.1",
+      "url": "https://github.com/billlza/q-periapt/pull/206"
+    },
+    {
+      "number": 207,
+      "state": "closed",
+      "closed_at": "2026-12-13T14:26:32Z",
+      "merged": false,
+      "head": "31b6c3086147361cc5d754d3eb185be9f367ce08",
+      "ref": "dependabot/github_actions/android-actions/setup-android-4.0.4",
+      "url": "https://github.com/billlza/q-periapt/pull/207"
+    },
+    {
+      "number": 208,
+      "state": "closed",
+      "closed_at": "2026-12-13T14:26:34Z",
+      "merged": false,
+      "head": "879a0df968900c5b4d53d225d94d3b280db923ee",
+      "ref": "dependabot/github_actions/actions/setup-python-7.1.0",
+      "url": "https://github.com/billlza/q-periapt/pull/208"
+    }
+  ],
+  "head_run_summaries": [
+    {
+      "pr": 229,
+      "head": "afff2e65029001ebef0e976660c038f4379ceac5",
+      "total": 7,
+      "runs": [
+        {
+          "id": 49009028080,
+          "name": "Continuity focused regressions",
+          "head_sha": "afff2e65029001ebef0e976660c038f4379ceac5",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49009028080",
+          "updated_at": "2026-12-12T18:35:32Z",
+          "pull_requests": []
+        },
+        {
+          "id": 49009028133,
+          "name": "Continuity native retry readiness",
+          "head_sha": "afff2e65029001ebef0e976660c038f4379ceac5",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49009028133",
+          "updated_at": "2026-12-12T18:51:44Z",
+          "pull_requests": []
+        },
+        {
+          "id": 49009028385,
+          "name": "Continuity matched directed opportunities",
+          "head_sha": "afff2e65029001ebef0e976660c038f4379ceac5",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49009028385",
+          "updated_at": "2026-12-12T18:46:30Z",
+          "pull_requests": []
+        },
+        {
+          "id": 49009028076,
+          "name": "Installed Windows Continuity lifecycle",
+          "head_sha": "afff2e65029001ebef0e976660c038f4379ceac5",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49009028076",
+          "updated_at": "2026-12-12T20:46:20Z",
+          "pull_requests": []
+        },
+        {
+          "id": 49009028035,
+          "name": "CodeQL",
+          "head_sha": "afff2e65029001ebef0e976660c038f4379ceac5",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "failure",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49009028035",
+          "updated_at": "2026-12-12T23:20:46Z",
+          "pull_requests": []
+        },
+        {
+          "id": 49009028129,
+          "name": "Continuity reference account",
+          "head_sha": "afff2e65029001ebef0e976660c038f4379ceac5",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49009028129",
+          "updated_at": "2026-12-13T01:29:38Z",
+          "pull_requests": []
+        },
+        {
+          "id": 49009028101,
+          "name": "ci",
+          "head_sha": "afff2e65029001ebef0e976660c038f4379ceac5",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49009028101",
+          "updated_at": "2026-12-13T01:29:44Z",
+          "pull_requests": []
+        }
+      ]
+    },
+    {
+      "pr": 237,
+      "head": "44ef5318ea034d1465a86dc4a0bf4d86050c9ed1",
+      "total": 3,
+      "runs": [
+        {
+          "id": 48696254239,
+          "name": "CodeQL",
+          "head_sha": "44ef5318ea034d1465a86dc4a0bf4d86050c9ed1",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48696254239",
+          "updated_at": "2026-12-11T07:25:59Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48696254216,
+          "name": "Installed Windows Continuity lifecycle",
+          "head_sha": "44ef5318ea034d1465a86dc4a0bf4d86050c9ed1",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48696254216",
+          "updated_at": "2026-12-11T05:10:12Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48696254238,
+          "name": "ci",
+          "head_sha": "44ef5318ea034d1465a86dc4a0bf4d86050c9ed1",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 2,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48696254238",
+          "updated_at": "2026-12-13T01:30:18Z",
+          "pull_requests": []
+        }
+      ]
+    },
+    {
+      "pr": 238,
+      "head": "fec468e2b6c7cecfe78ac7949abd556f0229d8c4",
+      "total": 6,
+      "runs": [
+        {
+          "id": 48882457576,
+          "name": "Continuity focused regressions",
+          "head_sha": "fec468e2b6c7cecfe78ac7949abd556f0229d8c4",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48882457576",
+          "updated_at": "2026-12-11T21:54:12Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48882457682,
+          "name": "Directory lease contract",
+          "head_sha": "fec468e2b6c7cecfe78ac7949abd556f0229d8c4",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48882457682",
+          "updated_at": "2026-12-11T21:59:07Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48882457630,
+          "name": "Continuity reference account",
+          "head_sha": "fec468e2b6c7cecfe78ac7949abd556f0229d8c4",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48882457630",
+          "updated_at": "2026-12-12T08:16:45Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48882457715,
+          "name": "Installed Windows Continuity lifecycle",
+          "head_sha": "fec468e2b6c7cecfe78ac7949abd556f0229d8c4",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48882457715",
+          "updated_at": "2026-12-11T23:45:05Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48882457575,
+          "name": "CodeQL",
+          "head_sha": "fec468e2b6c7cecfe78ac7949abd556f0229d8c4",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48882457575",
+          "updated_at": "2026-12-12T04:01:03Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48882457725,
+          "name": "ci",
+          "head_sha": "fec468e2b6c7cecfe78ac7949abd556f0229d8c4",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48882457725",
+          "updated_at": "2026-12-12T23:37:45Z",
+          "pull_requests": []
+        }
+      ]
+    },
+    {
+      "pr": 239,
+      "head": "c3e87feea1259578be37e404bcf81af32d86a341",
+      "total": 4,
+      "runs": [
+        {
+          "id": 49014263221,
+          "name": "Continuity focused regressions",
+          "head_sha": "c3e87feea1259578be37e404bcf81af32d86a341",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49014263221",
+          "updated_at": "2026-12-12T20:06:12Z",
+          "pull_requests": []
+        },
+        {
+          "id": 49014263203,
+          "name": "Installed Windows Continuity lifecycle",
+          "head_sha": "c3e87feea1259578be37e404bcf81af32d86a341",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49014263203",
+          "updated_at": "2026-12-12T22:18:35Z",
+          "pull_requests": []
+        },
+        {
+          "id": 49014263122,
+          "name": "CodeQL",
+          "head_sha": "c3e87feea1259578be37e404bcf81af32d86a341",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49014263122",
+          "updated_at": "2026-12-13T01:24:46Z",
+          "pull_requests": []
+        },
+        {
+          "id": 49014263140,
+          "name": "ci",
+          "head_sha": "c3e87feea1259578be37e404bcf81af32d86a341",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49014263140",
+          "updated_at": "2026-12-13T01:26:23Z",
+          "pull_requests": []
+        }
+      ]
+    },
+    {
+      "pr": 206,
+      "head": "1e61a5dac486ee2057dc23cf5f8a47790a9ec380",
+      "total": 4,
+      "runs": [
+        {
+          "id": 48563278434,
+          "name": "ci",
+          "head_sha": "1e61a5dac486ee2057dc23cf5f8a47790a9ec380",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48563278434",
+          "updated_at": "2026-12-10T14:27:08Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48563278425,
+          "name": "CodeQL",
+          "head_sha": "1e61a5dac486ee2057dc23cf5f8a47790a9ec380",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48563278425",
+          "updated_at": "2026-12-10T14:28:03Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48563257368,
+          "name": "Independent Continuity interoperability",
+          "head_sha": "1e61a5dac486ee2057dc23cf5f8a47790a9ec380",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48563257368",
+          "updated_at": "2026-12-10T14:27:50Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48563257431,
+          "name": "Continuity reference account",
+          "head_sha": "1e61a5dac486ee2057dc23cf5f8a47790a9ec380",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48563257431",
+          "updated_at": "2026-12-10T14:28:25Z",
+          "pull_requests": []
+        }
+      ]
+    },
+    {
+      "pr": 207,
+      "head": "31b6c3086147361cc5d754d3eb185be9f367ce08",
+      "total": 5,
+      "runs": [
+        {
+          "id": 48563479863,
+          "name": "CodeQL",
+          "head_sha": "31b6c3086147361cc5d754d3eb185be9f367ce08",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48563479863",
+          "updated_at": "2026-12-10T14:28:50Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48563479800,
+          "name": "ci",
+          "head_sha": "31b6c3086147361cc5d754d3eb185be9f367ce08",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48563479800",
+          "updated_at": "2026-12-10T14:28:29Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48563462281,
+          "name": "Continuity reference account",
+          "head_sha": "31b6c3086147361cc5d754d3eb185be9f367ce08",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48563462281",
+          "updated_at": "2026-12-10T14:28:14Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48563462647,
+          "name": "Android platform reproduction",
+          "head_sha": "31b6c3086147361cc5d754d3eb185be9f367ce08",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48563462647",
+          "updated_at": "2026-12-10T14:28:03Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48563462859,
+          "name": "Independent Continuity interoperability",
+          "head_sha": "31b6c3086147361cc5d754d3eb185be9f367ce08",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48563462859",
+          "updated_at": "2026-12-10T14:28:23Z",
+          "pull_requests": []
+        }
+      ]
+    },
+    {
+      "pr": 208,
+      "head": "879a0df968900c5b4d53d225d94d3b280db923ee",
+      "total": 11,
+      "runs": [
+        {
+          "id": 48564119233,
+          "name": "CodeQL",
+          "head_sha": "879a0df968900c5b4d53d225d94d3b280db923ee",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48564119233",
+          "updated_at": "2026-12-10T14:29:10Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48564119231,
+          "name": "Continuity focused regressions",
+          "head_sha": "879a0df968900c5b4d53d225d94d3b280db923ee",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48564119231",
+          "updated_at": "2026-12-10T14:29:05Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48564119194,
+          "name": "Continuity native retry readiness",
+          "head_sha": "879a0df968900c5b4d53d225d94d3b280db923ee",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48564119194",
+          "updated_at": "2026-12-10T14:29:01Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48564119347,
+          "name": "Continuity reference account",
+          "head_sha": "879a0df968900c5b4d53d225d94d3b280db923ee",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48564119347",
+          "updated_at": "2026-12-10T14:29:31Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48564119275,
+          "name": "Continuity matched directed opportunities",
+          "head_sha": "879a0df968900c5b4d53d225d94d3b280db923ee",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48564119275",
+          "updated_at": "2026-12-10T14:29:30Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48564119362,
+          "name": "Installed Windows Continuity lifecycle",
+          "head_sha": "879a0df968900c5b4d53d225d94d3b280db923ee",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48564119362",
+          "updated_at": "2026-12-10T14:29:36Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48564119315,
+          "name": "ci",
+          "head_sha": "879a0df968900c5b4d53d225d94d3b280db923ee",
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48564119315",
+          "updated_at": "2026-12-10T14:29:42Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48564107579,
+          "name": "Android platform reproduction",
+          "head_sha": "879a0df968900c5b4d53d225d94d3b280db923ee",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48564107579",
+          "updated_at": "2026-12-10T14:28:57Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48564107555,
+          "name": "Independent Continuity interoperability",
+          "head_sha": "879a0df968900c5b4d53d225d94d3b280db923ee",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48564107555",
+          "updated_at": "2026-12-10T14:28:34Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48564107551,
+          "name": "Continuity reference account",
+          "head_sha": "879a0df968900c5b4d53d225d94d3b280db923ee",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48564107551",
+          "updated_at": "2026-12-10T14:28:30Z",
+          "pull_requests": []
+        },
+        {
+          "id": 48564107560,
+          "name": "Continuity service distribution",
+          "head_sha": "879a0df968900c5b4d53d225d94d3b280db923ee",
+          "event": "push",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "run_attempt": 1,
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48564107560",
+          "updated_at": "2026-12-10T14:28:39Z",
+          "pull_requests": []
+        }
+      ]
+    }
+  ],
+  "total_runs": 40,
+  "active_runs": [],
+  "cancel_candidates": [],
+  "current_240_and_228_touched": false,
+  "remote_mutations": false
+}

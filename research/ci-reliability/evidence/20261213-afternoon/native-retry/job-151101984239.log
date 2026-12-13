@@ -1,0 +1,331 @@
+﻿2026-12-13T14:26:03.6603614Z Current runner version: '2.338.2'
+2026-12-13T14:26:03.6621879Z ##[group]Runner Image Provisioner
+2026-12-13T14:26:03.6622476Z Hosted Compute Agent
+2026-12-13T14:26:03.6622821Z Version: 20261111.635
+2026-12-13T14:26:03.6623181Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-13T14:26:03.6623646Z Build Date: 2026-11-11T01:49:01Z
+2026-12-13T14:26:03.6624142Z Worker ID: {0f7db9ce-8a56-4537-9963-8326fe5dd289}
+2026-12-13T14:26:03.6624580Z Region: eastus2
+2026-12-13T14:26:03.6624910Z Cloud: Azure
+2026-12-13T14:26:03.6625220Z ##[endgroup]
+2026-12-13T14:26:03.6626213Z ##[group]Operating System
+2026-12-13T14:26:03.6626569Z Ubuntu
+2026-12-13T14:26:03.6626917Z 24.04.5
+2026-12-13T14:26:03.6627221Z LTS
+2026-12-13T14:26:03.6627521Z ##[endgroup]
+2026-12-13T14:26:03.6627884Z ##[group]Runner Image
+2026-12-13T14:26:03.6628471Z Image: ubuntu-24.04
+2026-12-13T14:26:03.6628886Z Version: 20261129.29.1
+2026-12-13T14:26:03.6629636Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-13T14:26:03.6630514Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-13T14:26:03.6631050Z ##[endgroup]
+2026-12-13T14:26:03.6631741Z ##[group]GITHUB_TOKEN Permissions
+2026-12-13T14:26:03.6633137Z Contents: read
+2026-12-13T14:26:03.6633523Z Metadata: read
+2026-12-13T14:26:03.6633888Z ##[endgroup]
+2026-12-13T14:26:03.6635245Z Secret source: Actions
+2026-12-13T14:26:03.6635780Z Cache mode: write
+2026-12-13T14:26:03.6636388Z Prepare workflow directory
+2026-12-13T14:26:03.6843592Z Prepare all required actions
+2026-12-13T14:26:03.6886170Z Getting action download info
+2026-12-13T14:26:03.9566498Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+2026-12-13T14:26:04.0335085Z Download action repository 'actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-12-13T14:26:04.1150029Z Download action repository 'actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+2026-12-13T14:26:04.3360992Z Complete job name: Qualify native AVX-512 schedule
+2026-12-13T14:26:04.3859891Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-13T14:26:04.3860370Z with:
+2026-12-13T14:26:04.3860647Z   persist-credentials: false
+2026-12-13T14:26:04.3860930Z   repository: billlza/q-periapt
+2026-12-13T14:26:04.3862767Z   token: ***
+2026-12-13T14:26:04.3862991Z   ssh-strict: true
+2026-12-13T14:26:04.3863220Z   ssh-user: git
+2026-12-13T14:26:04.3863441Z   clean: true
+2026-12-13T14:26:04.3863677Z   sparse-checkout-cone-mode: true
+2026-12-13T14:26:04.3863950Z   fetch-depth: 1
+2026-12-13T14:26:04.3864181Z   fetch-tags: false
+2026-12-13T14:26:04.3864416Z   show-progress: true
+2026-12-13T14:26:04.3864650Z   lfs: false
+2026-12-13T14:26:04.3864867Z   submodules: false
+2026-12-13T14:26:04.3865104Z   set-safe-directory: true
+2026-12-13T14:26:04.3865382Z   allow-unsafe-pr-checkout: false
+2026-12-13T14:26:04.3865719Z ##[endgroup]
+2026-12-13T14:26:04.5596307Z Syncing repository: billlza/q-periapt
+2026-12-13T14:26:04.5597746Z ##[group]Getting Git version info
+2026-12-13T14:26:04.5598591Z Working directory is '/home/runner/work/q-periapt/q-periapt'
+2026-12-13T14:26:04.5599447Z [command]/usr/bin/git version
+2026-12-13T14:26:04.5635027Z git version 2.56.1
+2026-12-13T14:26:04.5647705Z ##[endgroup]
+2026-12-13T14:26:04.5654826Z Temporarily overriding HOME='/home/runner/work/_temp/fa334917-e2d0-4a73-a475-de213ad7b8e8' before making global git config changes
+2026-12-13T14:26:04.5656062Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T14:26:04.5659070Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/q-periapt/q-periapt
+2026-12-13T14:26:04.5698228Z Deleting the contents of '/home/runner/work/q-periapt/q-periapt'
+2026-12-13T14:26:04.5700356Z ##[group]Determining repository object format
+2026-12-13T14:26:04.5701339Z ##[endgroup]
+2026-12-13T14:26:04.5701876Z ##[group]Initializing the repository
+2026-12-13T14:26:04.5703817Z [command]/usr/bin/git init /home/runner/work/q-periapt/q-periapt
+2026-12-13T14:26:04.5786231Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-13T14:26:04.5787093Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-13T14:26:04.5787720Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-13T14:26:04.5788251Z hint: call:
+2026-12-13T14:26:04.5788560Z hint:
+2026-12-13T14:26:04.5788965Z hint: 	git config --global init.defaultBranch <name>
+2026-12-13T14:26:04.5789449Z hint:
+2026-12-13T14:26:04.5789899Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-13T14:26:04.5790634Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-13T14:26:04.5791211Z hint:
+2026-12-13T14:26:04.5791435Z hint: 	git branch -m <name>
+2026-12-13T14:26:04.5791824Z hint:
+2026-12-13T14:26:04.5792310Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-13T14:26:04.5793156Z Initialized empty Git repository in /home/runner/work/q-periapt/q-periapt/.git/
+2026-12-13T14:26:04.5815238Z [command]/usr/bin/git remote add origin https://github.com/billlza/q-periapt
+2026-12-13T14:26:04.5881183Z ##[endgroup]
+2026-12-13T14:26:04.5881892Z ##[group]Disabling automatic garbage collection
+2026-12-13T14:26:04.5884320Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-13T14:26:04.5912625Z ##[endgroup]
+2026-12-13T14:26:04.5913532Z ##[group]Setting up auth
+2026-12-13T14:26:04.5914117Z Removing SSH command configuration
+2026-12-13T14:26:04.5916340Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T14:26:04.5946917Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T14:26:04.6225923Z Removing HTTP extra header
+2026-12-13T14:26:04.6230959Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T14:26:04.6269332Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T14:26:04.6453966Z Removing includeIf entries pointing to credentials config files
+2026-12-13T14:26:04.6458473Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T14:26:04.6495846Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T14:26:04.6681762Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-3410a64d-b229-48d6-a91e-12d4cbea0a2a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-13T14:26:04.6725398Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/q-periapt/q-periapt/.git.path /home/runner/work/_temp/git-credentials-3410a64d-b229-48d6-a91e-12d4cbea0a2a.config
+2026-12-13T14:26:04.6762684Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/q-periapt/q-periapt/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-3410a64d-b229-48d6-a91e-12d4cbea0a2a.config
+2026-12-13T14:26:04.6800990Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-3410a64d-b229-48d6-a91e-12d4cbea0a2a.config
+2026-12-13T14:26:04.6840162Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-3410a64d-b229-48d6-a91e-12d4cbea0a2a.config
+2026-12-13T14:26:04.6876235Z ##[endgroup]
+2026-12-13T14:26:04.6876827Z ##[group]Fetching the repository
+2026-12-13T14:26:04.6881393Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +9cc92e3ef2917a4658260654da91a08bc0dc5cb3:refs/remotes/pull/228/merge
+2026-12-13T14:26:39.9234928Z From https://github.com/billlza/q-periapt
+2026-12-13T14:26:39.9235462Z  * [new ref]         9cc92e3ef2917a4658260654da91a08bc0dc5cb3 -> pull/228/merge
+2026-12-13T14:26:39.9238522Z ##[endgroup]
+2026-12-13T14:26:39.9241639Z ##[group]Determining the checkout info
+2026-12-13T14:26:39.9242108Z ##[endgroup]
+2026-12-13T14:26:39.9243693Z [command]/usr/bin/git sparse-checkout disable
+2026-12-13T14:26:39.9298663Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-13T14:26:39.9343960Z ##[group]Checking out the ref
+2026-12-13T14:26:39.9346563Z [command]/usr/bin/git checkout --progress --force refs/remotes/pull/228/merge
+2026-12-13T14:26:41.2132088Z Updating files:  72% (6130/8459)
+2026-12-13T14:26:41.5207985Z Updating files:  73% (6176/8459)
+2026-12-13T14:26:41.7936531Z Updating files:  74% (6260/8459)
+2026-12-13T14:26:41.9907500Z Updating files:  75% (6345/8459)
+2026-12-13T14:26:42.0763533Z Updating files:  75% (6396/8459)
+2026-12-13T14:26:42.1549462Z Updating files:  76% (6429/8459)
+2026-12-13T14:26:42.6864020Z Updating files:  77% (6514/8459)
+2026-12-13T14:26:42.8598982Z Updating files:  78% (6599/8459)
+2026-12-13T14:26:42.9502591Z Updating files:  79% (6683/8459)
+2026-12-13T14:26:42.9523027Z Updating files:  79% (6761/8459)
+2026-12-13T14:26:43.5259503Z Updating files:  80% (6768/8459)
+2026-12-13T14:26:44.0225401Z Updating files:  81% (6852/8459)
+2026-12-13T14:26:44.9687995Z Updating files:  81% (6862/8459)
+2026-12-13T14:26:45.0142875Z Updating files:  81% (6934/8459)
+2026-12-13T14:26:46.0073186Z Updating files:  82% (6937/8459)
+2026-12-13T14:26:46.6215545Z Updating files:  82% (6961/8459)
+2026-12-13T14:26:46.6758672Z Updating files:  83% (7021/8459)
+2026-12-13T14:26:46.7449886Z Updating files:  84% (7106/8459)
+2026-12-13T14:26:47.1594194Z Updating files:  85% (7191/8459)
+2026-12-13T14:26:47.4415997Z Updating files:  85% (7206/8459)
+2026-12-13T14:26:47.9335107Z Updating files:  86% (7275/8459)
+2026-12-13T14:26:48.0782407Z Updating files:  87% (7360/8459)
+2026-12-13T14:26:49.1169784Z Updating files:  87% (7383/8459)
+2026-12-13T14:26:49.8480420Z Updating files:  87% (7404/8459)
+2026-12-13T14:26:50.1957135Z Updating files:  88% (7444/8459)
+2026-12-13T14:26:51.1936108Z Updating files:  88% (7446/8459)
+2026-12-13T14:26:52.2166396Z Updating files:  88% (7463/8459)
+2026-12-13T14:26:52.6334116Z Updating files:  88% (7489/8459)
+2026-12-13T14:26:53.0912432Z Updating files:  89% (7529/8459)
+2026-12-13T14:26:54.0153436Z Updating files:  89% (7555/8459)
+2026-12-13T14:26:54.0159611Z Updating files:  89% (7607/8459)
+2026-12-13T14:26:54.8652512Z Updating files:  90% (7614/8459)
+2026-12-13T14:26:54.9510884Z Updating files:  91% (7698/8459)
+2026-12-13T14:26:54.9549052Z Updating files:  91% (7705/8459)
+2026-12-13T14:26:54.9605890Z Updating files:  92% (7783/8459)
+2026-12-13T14:26:54.9643758Z Updating files:  93% (7867/8459)
+2026-12-13T14:26:54.9760510Z Updating files:  94% (7952/8459)
+2026-12-13T14:26:54.9787372Z Updating files:  95% (8037/8459)
+2026-12-13T14:26:55.0199443Z Updating files:  96% (8121/8459)
+2026-12-13T14:26:55.0365274Z Updating files:  97% (8206/8459)
+2026-12-13T14:26:55.0482647Z Updating files:  98% (8290/8459)
+2026-12-13T14:26:55.0841188Z Updating files:  99% (8375/8459)
+2026-12-13T14:26:55.0841565Z Updating files: 100% (8459/8459)
+2026-12-13T14:26:55.0841792Z Updating files: 100% (8459/8459), done.
+2026-12-13T14:26:55.1952196Z Note: switching to 'refs/remotes/pull/228/merge'.
+2026-12-13T14:26:55.1952453Z 
+2026-12-13T14:26:55.1952623Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-13T14:26:55.1953013Z changes and commit them, and you can discard any commits you make in this
+2026-12-13T14:26:55.1953390Z state without impacting any branches by switching back to a branch.
+2026-12-13T14:26:55.1953608Z 
+2026-12-13T14:26:55.1953797Z If you want to create a new branch to retain commits you create, you may
+2026-12-13T14:26:55.1954478Z do so (now or later) by using -c with the switch command. Example:
+2026-12-13T14:26:55.1954655Z 
+2026-12-13T14:26:55.1954721Z   git switch -c <new-branch-name>
+2026-12-13T14:26:55.1954898Z 
+2026-12-13T14:26:55.1954964Z Or undo this operation with:
+2026-12-13T14:26:55.1955055Z 
+2026-12-13T14:26:55.1955105Z   git switch -
+2026-12-13T14:26:55.1955176Z 
+2026-12-13T14:26:55.1955292Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-13T14:26:55.1955449Z 
+2026-12-13T14:26:55.1955631Z HEAD is now at 9cc92e3 Merge a6f03e8ca10eb19a0abb9d99905366c4e117872c into 9708dab50abc86657f44e474d4f2c4e18a4b1101
+2026-12-13T14:26:55.2699961Z ##[endgroup]
+2026-12-13T14:26:55.2749193Z [command]/usr/bin/git log -1 --format=%H
+2026-12-13T14:26:55.2783364Z 9cc92e3ef2917a4658260654da91a08bc0dc5cb3
+2026-12-13T14:26:55.2791316Z ##[group]Removing auth
+2026-12-13T14:26:55.2791559Z Removing SSH command configuration
+2026-12-13T14:26:55.2794305Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T14:26:55.2829247Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T14:26:55.3024289Z Removing HTTP extra header
+2026-12-13T14:26:55.3026945Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T14:26:55.3066512Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T14:26:55.3259398Z Removing includeIf entries pointing to credentials config files
+2026-12-13T14:26:55.3261423Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T14:26:55.3291663Z includeif.gitdir:/home/runner/work/q-periapt/q-periapt/.git.path
+2026-12-13T14:26:55.3292089Z includeif.gitdir:/home/runner/work/q-periapt/q-periapt/.git/worktrees/*.path
+2026-12-13T14:26:55.3292472Z includeif.gitdir:/github/workspace/.git.path
+2026-12-13T14:26:55.3293044Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-13T14:26:55.3298713Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/q-periapt/q-periapt/.git.path
+2026-12-13T14:26:55.3327799Z /home/runner/work/_temp/git-credentials-3410a64d-b229-48d6-a91e-12d4cbea0a2a.config
+2026-12-13T14:26:55.3334676Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/q-periapt/q-periapt/.git.path \/home\/runner\/work\/_temp\/git\-credentials\-3410a64d\-b229\-48d6\-a91e\-12d4cbea0a2a\.config
+2026-12-13T14:26:55.4059751Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/q-periapt/q-periapt/.git/worktrees/*.path
+2026-12-13T14:26:55.4083677Z /home/runner/work/_temp/git-credentials-3410a64d-b229-48d6-a91e-12d4cbea0a2a.config
+2026-12-13T14:26:55.4089723Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/q-periapt/q-periapt/.git/worktrees/*.path \/home\/runner\/work\/_temp\/git\-credentials\-3410a64d\-b229\-48d6\-a91e\-12d4cbea0a2a\.config
+2026-12-13T14:26:55.5565150Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-13T14:26:55.5603650Z /github/runner_temp/git-credentials-3410a64d-b229-48d6-a91e-12d4cbea0a2a.config
+2026-12-13T14:26:55.5609307Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path \/github\/runner_temp\/git\-credentials\-3410a64d\-b229\-48d6\-a91e\-12d4cbea0a2a\.config
+2026-12-13T14:26:55.7557981Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-13T14:26:55.7585046Z /github/runner_temp/git-credentials-3410a64d-b229-48d6-a91e-12d4cbea0a2a.config
+2026-12-13T14:26:55.7590490Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path \/github\/runner_temp\/git\-credentials\-3410a64d\-b229\-48d6\-a91e\-12d4cbea0a2a\.config
+2026-12-13T14:26:55.9153188Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T14:26:55.9352552Z Removing credentials config '/home/runner/work/_temp/git-credentials-3410a64d-b229-48d6-a91e-12d4cbea0a2a.config'
+2026-12-13T14:26:55.9361496Z ##[endgroup]
+2026-12-13T14:26:56.0271117Z ##[group]Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+2026-12-13T14:26:56.0271345Z with:
+2026-12-13T14:26:56.0271460Z   python-version: 3.14.7
+2026-12-13T14:26:56.0271583Z   check-latest: false
+2026-12-13T14:26:56.0271705Z   update-environment: false
+2026-12-13T14:26:56.0272978Z   token: ***
+2026-12-13T14:26:56.0273091Z   allow-prereleases: false
+2026-12-13T14:26:56.0273226Z   freethreaded: false
+2026-12-13T14:26:56.0273347Z ##[endgroup]
+2026-12-13T14:26:56.1123028Z ##[group]Installed versions
+2026-12-13T14:26:56.1134852Z Version 3.14.7 was not found in the local cache
+2026-12-13T14:26:56.6892057Z Version 3.14.7 is available for downloading
+2026-12-13T14:26:56.6892999Z Download from "https://github.com/actions/python-versions/releases/download/3.14.7-31064857500/python-3.14.7-linux-24.04-x64.tar.gz"
+2026-12-13T14:26:57.4150972Z Extract downloaded archive
+2026-12-13T14:26:57.4262007Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/ed76cc71-2f2f-42f5-af0a-28b3516a5b37 -f /home/runner/work/_temp/1787bb64-cd48-482f-9eba-15a87ab1b194
+2026-12-13T14:26:59.0137441Z Execute installation script
+2026-12-13T14:26:59.0240045Z Check if Python hostedtoolcache folder exist...
+2026-12-13T14:26:59.0240485Z Create Python 3.14.7 folder
+2026-12-13T14:26:59.0266561Z Copy Python binaries to hostedtoolcache folder
+2026-12-13T14:26:59.8946547Z Create additional symlinks (Required for the UsePythonVersion Azure Pipelines task and the setup-python GitHub Action)
+2026-12-13T14:26:59.8978414Z Upgrading pip...
+2026-12-13T14:27:06.0861264Z Collecting pip
+2026-12-13T14:27:06.1386811Z Downloading pip-26.3.1-py3-none-any.whl.metadata (4.6 kB)
+2026-12-13T14:27:06.1503865Z Downloading pip-26.3.1-py3-none-any.whl (2.0 MB)
+2026-12-13T14:27:06.2571095Z ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 21.4 MB/s  0:00:00
+2026-12-13T14:27:06.2571446Z 
+2026-12-13T14:27:06.3238560Z Installing collected packages: pip
+2026-12-13T14:27:06.3239014Z Attempting uninstall: pip
+2026-12-13T14:27:06.3251901Z Found existing installation: pip 26.2.1
+2026-12-13T14:27:06.3429958Z Uninstalling pip-26.2.1:
+2026-12-13T14:27:06.3464763Z Successfully uninstalled pip-26.2.1
+2026-12-13T14:27:07.1439611Z Successfully installed pip-26.3.1
+2026-12-13T14:27:07.1944932Z Create complete file
+2026-12-13T14:27:07.1970914Z Successfully set up CPython (3.14.7)
+2026-12-13T14:27:07.1971811Z ##[endgroup]
+2026-12-13T14:27:07.2161056Z ##[group]Run set -euo pipefail
+2026-12-13T14:27:07.2161289Z [36;1mset -euo pipefail[0m
+2026-12-13T14:27:07.2161444Z [36;1mtest "$(uname -sm)" = "Linux x86_64"[0m
+2026-12-13T14:27:07.2161659Z [36;1mtest "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"[0m
+2026-12-13T14:27:07.2161851Z [36;1mmkdir -p target/forward-ntt-avx512[0m
+2026-12-13T14:27:07.2162073Z [36;1mgit rev-parse HEAD HEAD^{tree} > target/forward-ntt-avx512/revisions.txt[0m
+2026-12-13T14:27:07.2162321Z [36;1mcat /proc/cpuinfo > target/forward-ntt-avx512/cpuinfo.txt[0m
+2026-12-13T14:27:07.2162556Z [36;1m/usr/bin/cc --version > target/forward-ntt-avx512/compiler.txt[0m
+2026-12-13T14:27:07.2162778Z [36;1mcat > target/forward-ntt-avx512/isa-probe.c <<'PROBE'[0m
+2026-12-13T14:27:07.2162957Z [36;1m#include <stdio.h>[0m
+2026-12-13T14:27:07.2163083Z [36;1mint main(void)[0m
+2026-12-13T14:27:07.2163197Z [36;1m{[0m
+2026-12-13T14:27:07.2163335Z [36;1m    const int avx2 = __builtin_cpu_supports("avx2") != 0;[0m
+2026-12-13T14:27:07.2163569Z [36;1m    const int bmi2 = __builtin_cpu_supports("bmi2") != 0;[0m
+2026-12-13T14:27:07.2163778Z [36;1m    const int popcnt = __builtin_cpu_supports("popcnt") != 0;[0m
+2026-12-13T14:27:07.2164135Z [36;1m    const int ssse3 = __builtin_cpu_supports("ssse3") != 0;[0m
+2026-12-13T14:27:07.2164346Z [36;1m    const int sse41 = __builtin_cpu_supports("sse4.1") != 0;[0m
+2026-12-13T14:27:07.2164557Z [36;1m    const int avx512f = __builtin_cpu_supports("avx512f") != 0;[0m
+2026-12-13T14:27:07.2164779Z [36;1m    const int avx512vl = __builtin_cpu_supports("avx512vl") != 0;[0m
+2026-12-13T14:27:07.2165002Z [36;1m    const int avx512dq = __builtin_cpu_supports("avx512dq") != 0;[0m
+2026-12-13T14:27:07.2165230Z [36;1m    const int admitted = avx2 && bmi2 && popcnt && ssse3 && sse41 &&[0m
+2026-12-13T14:27:07.2165435Z [36;1m                         avx512f && avx512vl && avx512dq;[0m
+2026-12-13T14:27:07.2165632Z [36;1m    printf("{\"avx2\":%d,\"bmi2\":%d,\"popcnt\":%d,\"ssse3\":%d,"[0m
+2026-12-13T14:27:07.2165853Z [36;1m           "\"sse4.1\":%d,\"avx512f\":%d,\"avx512vl\":%d,\"avx512dq\":%d,"[0m
+2026-12-13T14:27:07.2166074Z [36;1m           "\"native_admitted\":%d}\n", avx2, bmi2, popcnt, ssse3,[0m
+2026-12-13T14:27:07.2166281Z [36;1m           sse41, avx512f, avx512vl, avx512dq, admitted);[0m
+2026-12-13T14:27:07.2166447Z [36;1m    if (!admitted) {[0m
+2026-12-13T14:27:07.2166662Z [36;1m        fputs("Native AVX2 and AVX-512F/VL/DQ CPU/OS support is required.\n", stderr);[0m
+2026-12-13T14:27:07.2166877Z [36;1m    }[0m
+2026-12-13T14:27:07.2166991Z [36;1m    return admitted ? 0 : 1;[0m
+2026-12-13T14:27:07.2167125Z [36;1m}[0m
+2026-12-13T14:27:07.2167222Z [36;1mPROBE[0m
+2026-12-13T14:27:07.2167390Z [36;1m/usr/bin/cc -std=c99 -O2 -march=x86-64 -msse2 -Wall -Wextra -Werror \[0m
+2026-12-13T14:27:07.2167629Z [36;1m  -Wconversion -Wsign-conversion -pedantic-errors \[0m
+2026-12-13T14:27:07.2167899Z [36;1m  target/forward-ntt-avx512/isa-probe.c -o "$RUNNER_TEMP/qperiapt-avx512-isa-probe"[0m
+2026-12-13T14:27:07.2168416Z [36;1m"$RUNNER_TEMP/qperiapt-avx512-isa-probe" > target/forward-ntt-avx512/native-features.json[0m
+2026-12-13T14:27:07.2204987Z shell: /usr/bin/bash -e {0}
+2026-12-13T14:27:07.2205140Z env:
+2026-12-13T14:27:07.2205286Z   EXPECTED_COMMIT: 9cc92e3ef2917a4658260654da91a08bc0dc5cb3
+2026-12-13T14:27:07.2205462Z ##[endgroup]
+2026-12-13T14:27:07.3312029Z ##[group]Run set -euo pipefail
+2026-12-13T14:27:07.3312218Z [36;1mset -euo pipefail[0m
+2026-12-13T14:27:07.3312445Z [36;1mntt_cpu="$(sh artifact/python-run.sh -c 'import os; print(min(os.sched_getaffinity(0)))')"[0m
+2026-12-13T14:27:07.3312717Z [36;1mtaskset -c "$ntt_cpu" sh artifact/python-run.sh \[0m
+2026-12-13T14:27:07.3312955Z [36;1m  research/mlkem-backend-comparison/compare.py --schedule --ubsan \[0m
+2026-12-13T14:27:07.3313176Z [36;1m  > target/forward-ntt-avx512/ubsan.json[0m
+2026-12-13T14:27:07.3313362Z [36;1mtaskset -c "$ntt_cpu" sh artifact/python-run.sh \[0m
+2026-12-13T14:27:07.3313595Z [36;1m  research/mlkem-backend-comparison/compare.py --schedule --benchmark \[0m
+2026-12-13T14:27:07.3313821Z [36;1m  > target/forward-ntt-avx512/timings.json[0m
+2026-12-13T14:27:07.3347307Z shell: /usr/bin/bash -e {0}
+2026-12-13T14:27:07.3347451Z env:
+2026-12-13T14:27:07.3347612Z   QPERIAPT_PYTHON: /opt/hostedtoolcache/Python/3.14.7/x64/bin/python
+2026-12-13T14:27:07.3347834Z ##[endgroup]
+2026-12-13T14:27:50.7177420Z ##[group]Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+2026-12-13T14:27:50.7177640Z with:
+2026-12-13T14:27:50.7177762Z   name: forward-ntt-native-avx512-2
+2026-12-13T14:27:50.7177918Z   path: target/forward-ntt-avx512/
+2026-12-13T14:27:50.7178062Z   if-no-files-found: error
+2026-12-13T14:27:50.7178323Z   compression-level: 6
+2026-12-13T14:27:50.7178441Z   overwrite: false
+2026-12-13T14:27:50.7178557Z   include-hidden-files: false
+2026-12-13T14:27:50.7178686Z   archive: true
+2026-12-13T14:27:50.7178799Z ##[endgroup]
+2026-12-13T14:27:50.8260231Z With the provided path, there will be 7 files uploaded
+2026-12-13T14:27:50.8260684Z Artifact name is valid!
+2026-12-13T14:27:50.8260898Z Root directory input is valid!
+2026-12-13T14:27:51.0305958Z Uploading artifact: forward-ntt-native-avx512-2.zip
+2026-12-13T14:27:51.0339323Z Beginning upload of artifact content to blob storage
+2026-12-13T14:27:51.1039850Z Uploaded bytes 33929
+2026-12-13T14:27:51.1117383Z Finished uploading artifact content to blob storage!
+2026-12-13T14:27:51.1117893Z SHA256 digest of uploaded artifact is 8dc9dc7a3d67efbf9fe74d961db7f144746311d635785d168f40fbb111d41405
+2026-12-13T14:27:51.1118387Z Finalizing artifact upload
+2026-12-13T14:27:51.4391201Z Artifact forward-ntt-native-avx512-2 successfully finalized. Artifact ID 16679226540
+2026-12-13T14:27:51.4391805Z Artifact forward-ntt-native-avx512-2 has been successfully uploaded! Final size is 33929 bytes. Artifact ID is 16679226540
+2026-12-13T14:27:51.4395182Z Artifact download URL: https://github.com/billlza/q-periapt/actions/runs/49054362368/artifacts/16679226540
+2026-12-13T14:27:51.4550909Z Post job cleanup.
+2026-12-13T14:27:51.5488741Z Post job cleanup.
+2026-12-13T14:27:51.6125290Z [command]/usr/bin/git version
+2026-12-13T14:27:51.6163531Z git version 2.56.1
+2026-12-13T14:27:51.6188609Z Temporarily overriding HOME='/home/runner/work/_temp/32155f3b-95e7-4bc8-a064-e4544b0e19e2' before making global git config changes
+2026-12-13T14:27:51.6189293Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-13T14:27:51.6192932Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/q-periapt/q-periapt
+2026-12-13T14:27:51.6226791Z Removing SSH command configuration
+2026-12-13T14:27:51.6231678Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-13T14:27:51.6291666Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-13T14:27:51.6538577Z Removing HTTP extra header
+2026-12-13T14:27:51.6544258Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-13T14:27:51.6600541Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-13T14:27:51.6920528Z Removing includeIf entries pointing to credentials config files
+2026-12-13T14:27:51.6927748Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-13T14:27:51.6973970Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-13T14:27:51.7353465Z Cleaning up orphan processes

@@ -1,0 +1,194 @@
+{
+  "source_inputs": 159,
+  "comparisons_recomputed": 60,
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "pairs": 31,
+  "mlkem768": {
+    "768-keyGen": {
+      "upstream-avx2": {
+        "median_reference_over_candidate": 1.1360417240587388,
+        "paired_median_bootstrap_95_percent": [
+          1.1315325537437004,
+          1.1378350893779825
+        ],
+        "candidate_wins": 31,
+        "reference_median_ns": 8354.5390625,
+        "candidate_median_ns": 7351.361328125
+      },
+      "upstream-arith-keccak-avx512": {
+        "median_reference_over_candidate": 1.0724069027672571,
+        "paired_median_bootstrap_95_percent": [
+          1.0706343050521525,
+          1.073607358289589
+        ],
+        "candidate_wins": 31,
+        "reference_median_ns": 7887.466796875,
+        "candidate_median_ns": 7351.361328125
+      },
+      "upstream-avx512-x4": {
+        "median_reference_over_candidate": 1.013543279413507,
+        "paired_median_bootstrap_95_percent": [
+          1.0099690090449267,
+          1.015211967622985
+        ],
+        "candidate_wins": 29,
+        "reference_median_ns": 7449.24609375,
+        "candidate_median_ns": 7351.361328125
+      },
+      "upstream-avx512-x1-x4": {
+        "median_reference_over_candidate": 1.0192970574585005,
+        "paired_median_bootstrap_95_percent": [
+          1.016150544940549,
+          1.0207504108840875
+        ],
+        "candidate_wins": 31,
+        "reference_median_ns": 7499.046875,
+        "candidate_median_ns": 7351.361328125
+      },
+      "research-transpose": {
+        "median_reference_over_candidate": 1.0086957981276818,
+        "paired_median_bootstrap_95_percent": [
+          1.0080278498588033,
+          1.0105161013818231
+        ],
+        "candidate_wins": 29,
+        "reference_median_ns": 7428.607421875,
+        "candidate_median_ns": 7351.361328125
+      },
+      "research-inplace": {
+        "median_reference_over_candidate": 1.0765903598706885,
+        "paired_median_bootstrap_95_percent": [
+          1.073767185242378,
+          1.0787748880759156
+        ],
+        "candidate_wins": 31,
+        "reference_median_ns": 7911.232421875,
+        "candidate_median_ns": 7351.361328125
+      }
+    },
+    "768-encap": {
+      "upstream-avx2": {
+        "median_reference_over_candidate": 1.1221293494472848,
+        "paired_median_bootstrap_95_percent": [
+          1.118206777395354,
+          1.124525404616119
+        ],
+        "candidate_wins": 31,
+        "reference_median_ns": 8926.595703125,
+        "candidate_median_ns": 7958.216796875
+      },
+      "upstream-arith-keccak-avx512": {
+        "median_reference_over_candidate": 1.062842379645448,
+        "paired_median_bootstrap_95_percent": [
+          1.062245583128519,
+          1.0635445560127696
+        ],
+        "candidate_wins": 29,
+        "reference_median_ns": 8458.330078125,
+        "candidate_median_ns": 7958.216796875
+      },
+      "upstream-avx512-x4": {
+        "median_reference_over_candidate": 1.0089305463801679,
+        "paired_median_bootstrap_95_percent": [
+          1.0058064930694877,
+          1.01000231442627
+        ],
+        "candidate_wins": 27,
+        "reference_median_ns": 8009.779296875,
+        "candidate_median_ns": 7958.216796875
+      },
+      "upstream-avx512-x1-x4": {
+        "median_reference_over_candidate": 1.0197558842638386,
+        "paired_median_bootstrap_95_percent": [
+          1.0167474873736568,
+          1.0227722442028266
+        ],
+        "candidate_wins": 29,
+        "reference_median_ns": 8111.59375,
+        "candidate_median_ns": 7958.216796875
+      },
+      "research-transpose": {
+        "median_reference_over_candidate": 1.0037976346879562,
+        "paired_median_bootstrap_95_percent": [
+          1.0027020153543795,
+          1.0067140987190384
+        ],
+        "candidate_wins": 26,
+        "reference_median_ns": 7993.271484375,
+        "candidate_median_ns": 7958.216796875
+      },
+      "research-inplace": {
+        "median_reference_over_candidate": 1.0640137132973178,
+        "paired_median_bootstrap_95_percent": [
+          1.0623873393618124,
+          1.0662914880931023
+        ],
+        "candidate_wins": 29,
+        "reference_median_ns": 8474.681640625,
+        "candidate_median_ns": 7958.216796875
+      }
+    },
+    "768-decap": {
+      "upstream-avx2": {
+        "median_reference_over_candidate": 1.101359887567012,
+        "paired_median_bootstrap_95_percent": [
+          1.0999628011121505,
+          1.1031813566304243
+        ],
+        "candidate_wins": 31,
+        "reference_median_ns": 11392.2734375,
+        "candidate_median_ns": 10339.765625
+      },
+      "upstream-arith-keccak-avx512": {
+        "median_reference_over_candidate": 1.0543121713526094,
+        "paired_median_bootstrap_95_percent": [
+          1.052160254787658,
+          1.0559127412564782
+        ],
+        "candidate_wins": 30,
+        "reference_median_ns": 10901.279296875,
+        "candidate_median_ns": 10339.765625
+      },
+      "upstream-avx512-x4": {
+        "median_reference_over_candidate": 1.0089180907058226,
+        "paired_median_bootstrap_95_percent": [
+          1.0074442343545464,
+          1.0099790785675016
+        ],
+        "candidate_wins": 30,
+        "reference_median_ns": 10429.451171875,
+        "candidate_median_ns": 10339.765625
+      },
+      "upstream-avx512-x1-x4": {
+        "median_reference_over_candidate": 1.0178852480308418,
+        "paired_median_bootstrap_95_percent": [
+          1.0155390128125454,
+          1.0191392784518707
+        ],
+        "candidate_wins": 30,
+        "reference_median_ns": 10525.1640625,
+        "candidate_median_ns": 10339.765625
+      },
+      "research-transpose": {
+        "median_reference_over_candidate": 1.005278684020224,
+        "paired_median_bootstrap_95_percent": [
+          1.0027798862674708,
+          1.0077430615240186
+        ],
+        "candidate_wins": 25,
+        "reference_median_ns": 10404.3359375,
+        "candidate_median_ns": 10339.765625
+      },
+      "research-inplace": {
+        "median_reference_over_candidate": 1.0548921194902736,
+        "paired_median_bootstrap_95_percent": [
+          1.0537930473816695,
+          1.0560569960959871
+        ],
+        "candidate_wins": 30,
+        "reference_median_ns": 10907.048828125,
+        "candidate_median_ns": 10339.765625
+      }
+    }
+  }
+}

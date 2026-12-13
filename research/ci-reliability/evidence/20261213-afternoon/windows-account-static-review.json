@@ -1,0 +1,38 @@
+{
+  "scope": "Read-only ordinary code audit of the #235 Windows account-owner timeout; no fault injection, exploitation or source modifications.",
+  "failed_source": "401b2d4b607b8d6b344cf190418d95cebfc54481",
+  "passed_source": "c3ee37bfed36190e171bcf9d57a420e120d626ce",
+  "current_source": "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16",
+  "source_proof": "windows-account-source-equivalence.json",
+  "findings": [
+    {
+      "status": "excluded_for_inspected_path",
+      "hypothesis": "stdout/stderr pipe fills while parent polls child",
+      "evidence": "C start redirects to private regular files; Rust child redirects both streams to peer-{attempt}.log via Stdio::from(File). No piped stdout/stderr in this path. Logs are read only after wait, but pipe draining is not needed."
+    },
+    {
+      "status": "concrete_harness_budget_mismatch_candidate_not_observed_RCA",
+      "hypothesis": "account-connect exceeds outer25s while its sequential calls satisfy own deadlines",
+      "evidence": "account_client.c calls device_open, two device_peer_open operations and two serial qpc_owner_v1_establish calls. Each exported ordinary operation admits a fresh20s deadline in lib.rs boundary; fixture::wait applies one25s deadline to the entire process. A possible13s+13s establish schedule obeys both operation deadlines and peer1 accept20s, but outer process wait expires at25s.",
+      "consequence": "Cannot identify account-connect as failed command from old artifact. Must preserve deadline and collect actual command/peer logs before attributing or altering runtime."
+    },
+    {
+      "status": "concrete_harness_scheduling_candidate_not_observed_RCA",
+      "hypothesis": "first peer accept budget starts while parent prepares second peer",
+      "evidence": "Test spawn(responder,80,bootstrap) completes readiness then spawn(right2,81,bootstrap) independently allows up to25s. Each peer starts a20s accept deadline after publishing readiness. Server80 can exhaust accept during legal second-server readiness delay before C client begins."
+    },
+    {
+      "status": "no_cycle_found_in_inspected_account_path",
+      "hypothesis": "account peer-lock ordering or cancellation blocks cyclically",
+      "evidence": "with_peers sorts handles and uses owner.try_lock; parent device lock uses try_lock; invocation mutex protects short token/deadline snapshots, no network work; cancel only stores Arc<AtomicBool>. Worker sole ordinary active call during account-cancel-active; drain close/cancel operations do not consume CallPermit. Windows join is unbounded but has an active20s cooperative transport deadline/cancellation; no concrete lost signal path found."
+    },
+    {
+      "status": "evidence_limitation",
+      "hypothesis": "identify which child and operation reached25s",
+      "evidence": "Original artifact records generic fixture wait error only. Current finish exits through fixture::wait? before reading logs; temp fixture directory later removed. Error can come from C child or explicit Rust peer wait. suite215.42s is whole10-test run, not this command duration. CodeQL/platform agent owns diagnostic correction."
+    }
+  ],
+  "diagnostic_interpretation": "account-connect encode(session) explicitly fflush(stdout) after each session: captured one complete session line would prove first establish completed and locate subsequent timeout to second establish/cleanup; zero lines alone cannot distinguish opening from first establish.",
+  "no_cpu_cause_claimed": true,
+  "network_or_crypto_regression_attribution": "Not established; source equivalence does not equate all dependency versions or runtime conditions."
+}

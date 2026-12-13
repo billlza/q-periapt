@@ -1,0 +1,326 @@
+{
+  "target": "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16",
+  "target_tree": "38943f003353ca81138bf90464b23bee01089824",
+  "main": "64512185129f566ad81101b4a3ece18686e76fec",
+  "rows": [
+    {
+      "pr": 206,
+      "head": "1e61a5dac486ee2057dc23cf5f8a47790a9ec380",
+      "target": "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16",
+      "merge_base": "f338b5e304ffce89cfd4ce2535dc8df26863b724",
+      "is_ancestor_exit_code": 1,
+      "review_requests": [],
+      "team_review_requests": [],
+      "proof": "entire_original_patch_reverse_check",
+      "reverse_check_returncode": 0,
+      "reverse_check_stdout": "",
+      "reverse_check_stderr": "Checking patch .github/workflows/ci.yml...\nHunk #1 succeeded at 3018 (offset -4 lines).\n",
+      "patch_sha256": "87a39a17e464a3b651fc9fe2fb5300559a2c6654d603daaa7cccab19e034f2cf",
+      "changed_files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "target_blob": "2ea3cb5acfd0140d1e9058ac4b5de2f6d7f1b720",
+          "target_sha256": "74b587542064ce3cab41b9cca26af7c6699a85fc911c4c074750e96296467e00"
+        }
+      ],
+      "changed_lines": [
+        "-      - uses: docker/setup-buildx-action@bb05f3f5519dd87d3ba754cc423b652a5edd6d2c # v4.2.0",
+        "+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1"
+      ],
+      "old_lines_count": 1,
+      "new_lines_count": 1
+    },
+    {
+      "pr": 207,
+      "head": "31b6c3086147361cc5d754d3eb185be9f367ce08",
+      "target": "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16",
+      "merge_base": "f338b5e304ffce89cfd4ce2535dc8df26863b724",
+      "is_ancestor_exit_code": 1,
+      "review_requests": [],
+      "team_review_requests": [],
+      "proof": "entire_original_patch_reverse_check",
+      "reverse_check_returncode": 0,
+      "reverse_check_stdout": "",
+      "reverse_check_stderr": "Checking patch .github/workflows/continuity-android-installed.yml...\nChecking patch .github/workflows/ci.yml...\nHunk #1 succeeded at 1475 (offset -4 lines).\nHunk #2 succeeded at 1593 (offset -4 lines).\nHunk #3 succeeded at 1940 (offset -4 lines).\nHunk #4 succeeded at 2620 (offset -4 lines).\nChecking patch .github/workflows/android-runtime-control.yml...\nChecking patch .github/workflows/android-platform-probe.yml...\nChecking patch .github/workflows/abi2-platform-candidate.yml...\n",
+      "patch_sha256": "2740315432d4c284f7a890321aa9c08665eecb3a27abf80c026961a476a1d49d",
+      "changed_files": [
+        {
+          "path": ".github/workflows/abi2-platform-candidate.yml",
+          "target_blob": "2afffffde2bba598bd4f24cd090e8610a6186b1b",
+          "target_sha256": "4fcace059b3beae54aaf1637f6b206edb1ddab20080d08ac32b9f7564ea70752"
+        },
+        {
+          "path": ".github/workflows/android-platform-probe.yml",
+          "target_blob": "cf6e975063da3631b3568e14b3c913567b95ca54",
+          "target_sha256": "8e403861ea5af6e2d767490b087d3c5f5a361bb3352d77f869640e43ee687f2e"
+        },
+        {
+          "path": ".github/workflows/android-runtime-control.yml",
+          "target_blob": "a32c7ac97c8c41d43431f801b24710bfaa95cd81",
+          "target_sha256": "a0c2c6ec8c38c3137111f47595d8929e4f786ff9fe1025dbe6201d2cb52825ba"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "target_blob": "2ea3cb5acfd0140d1e9058ac4b5de2f6d7f1b720",
+          "target_sha256": "74b587542064ce3cab41b9cca26af7c6699a85fc911c4c074750e96296467e00"
+        },
+        {
+          "path": ".github/workflows/continuity-android-installed.yml",
+          "target_blob": "4b293c1baa8253802b629c9d5854fb22866702ee",
+          "target_sha256": "47eb40cbb239d05ead2f13475baab90acd357f5bdd28f427a1f8eead77becca2"
+        }
+      ],
+      "changed_lines": [
+        "-      - uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699 # v4.0.1",
+        "+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4",
+        "-      - uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699",
+        "+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd",
+        "-      - uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699 # v4.0.1",
+        "+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4",
+        "-      - uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699 # v4.0.1",
+        "+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4",
+        "-      - uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699 # v4.0.1",
+        "+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4",
+        "-      - uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699 # v4.0.1",
+        "+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4",
+        "-      - uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699",
+        "+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd",
+        "-      - uses: android-actions/setup-android@40fd30fb8d7440372e1316f5d1809ec01dcd3699",
+        "+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd"
+      ],
+      "old_lines_count": 8,
+      "new_lines_count": 8
+    },
+    {
+      "pr": 208,
+      "head": "879a0df968900c5b4d53d225d94d3b280db923ee",
+      "target": "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16",
+      "merge_base": "f338b5e304ffce89cfd4ce2535dc8df26863b724",
+      "is_ancestor_exit_code": 1,
+      "review_requests": [],
+      "team_review_requests": [],
+      "proof": "entire_original_patch_reverse_check",
+      "reverse_check_returncode": 0,
+      "reverse_check_stdout": "",
+      "reverse_check_stderr": "Checking patch .github/workflows/reference-root.yml...\nChecking patch .github/workflows/reference-account.yml...\nChecking patch .github/workflows/independent-continuity.yml...\nChecking patch .github/workflows/fanout-latency.yml...\nChecking patch .github/workflows/continuity-windows-package.yml...\nChecking patch .github/workflows/continuity-services.yml...\nChecking patch .github/workflows/continuity-retry-age-comparison.yml...\nChecking patch .github/workflows/continuity-regression.yml...\nChecking patch .github/workflows/continuity-proof-environment.yml...\nChecking patch .github/workflows/continuity-matched-comparison.yml...\nChecking patch .github/workflows/continuity-android-installed.yml...\nChecking patch .github/workflows/ci.yml...\nHunk #3 succeeded at 498 (offset -4 lines).\nHunk #4 succeeded at 985 (offset -4 lines).\nHunk #5 succeeded at 1145 (offset -4 lines).\nHunk #6 succeeded at 1354 (offset -4 lines).\nHunk #7 succeeded at 1449 (offset -4 lines).\nHunk #8 succeeded at 1563 (offset -4 lines).\nHunk #9 succeeded at 1924 (offset -4 lines).\nHunk #10 succeeded at 2101 (offset -4 lines).\nHunk #11 succeeded at 2213 (offset -4 lines).\nHunk #12 succeeded at 2339 (offset -4 lines).\nHunk #13 succeeded at 2528 (offset -4 lines).\nHunk #14 succeeded at 2576 (offset -4 lines).\nHunk #15 succeeded at 2906 (offset -4 lines).\nChecking patch .github/workflows/android-platform-probe.yml...\nChecking patch .github/workflows/abi2-platform-candidate.yml...\n",
+      "patch_sha256": "7a18e4aab49ed25dec3962368df20265541ab8d4077940bd0a55e4ac155179c4",
+      "changed_files": [
+        {
+          "path": ".github/workflows/abi2-platform-candidate.yml",
+          "target_blob": "2afffffde2bba598bd4f24cd090e8610a6186b1b",
+          "target_sha256": "4fcace059b3beae54aaf1637f6b206edb1ddab20080d08ac32b9f7564ea70752"
+        },
+        {
+          "path": ".github/workflows/android-platform-probe.yml",
+          "target_blob": "cf6e975063da3631b3568e14b3c913567b95ca54",
+          "target_sha256": "8e403861ea5af6e2d767490b087d3c5f5a361bb3352d77f869640e43ee687f2e"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "target_blob": "2ea3cb5acfd0140d1e9058ac4b5de2f6d7f1b720",
+          "target_sha256": "74b587542064ce3cab41b9cca26af7c6699a85fc911c4c074750e96296467e00"
+        },
+        {
+          "path": ".github/workflows/continuity-android-installed.yml",
+          "target_blob": "4b293c1baa8253802b629c9d5854fb22866702ee",
+          "target_sha256": "47eb40cbb239d05ead2f13475baab90acd357f5bdd28f427a1f8eead77becca2"
+        },
+        {
+          "path": ".github/workflows/continuity-matched-comparison.yml",
+          "target_blob": "c7c03c7bed998ed798fea098e7d0c1518de3441f",
+          "target_sha256": "e8d8aa14ee49cfe803de7856b6f27bee512dcdcf651085afada14f8106e8cebc"
+        },
+        {
+          "path": ".github/workflows/continuity-proof-environment.yml",
+          "target_blob": "d98f497678172fa2be6b36598944e17afff9d837",
+          "target_sha256": "e4b85a60072b63a589d7ed239edbb36e3519f23dcd3e6b412a74b3b38a3685f1"
+        },
+        {
+          "path": ".github/workflows/continuity-regression.yml",
+          "target_blob": "a71ad1615477f1b4641ead54a75be27b4f821158",
+          "target_sha256": "e624988cb40b1f1b77cb01aac838e33db73f5b2e03c68e77d5638469bb52bb45"
+        },
+        {
+          "path": ".github/workflows/continuity-retry-age-comparison.yml",
+          "target_blob": "a38267e495c356ea3f23a88e343962e348d9bf6d",
+          "target_sha256": "df3260c83b53e1316807fe0ee17291fb18a332b27ac064b07d56585058c1cf02"
+        },
+        {
+          "path": ".github/workflows/continuity-services.yml",
+          "target_blob": "19c51f27a81409e8b14afd61c9830b6586f50bf9",
+          "target_sha256": "16e19d6ea4cae404f0986f3a41203af1e58162a34a58ac60d7aae707ed2ffa8f"
+        },
+        {
+          "path": ".github/workflows/continuity-windows-package.yml",
+          "target_blob": "adea0dd9f49ba4af982fc092e7f19c7c600510ff",
+          "target_sha256": "ed870d46c4bd4c9ebb0a3aad04afea923115665d1aa0b37d41dac71b4a96fde7"
+        },
+        {
+          "path": ".github/workflows/fanout-latency.yml",
+          "target_blob": "f151defd8fc1ea43dbf63e44127c58f0ccb8b0cc",
+          "target_sha256": "5da78c3fe8ce28c6cc37f180c8aa5ad5b939388f503db8ad642b701eda6028cc"
+        },
+        {
+          "path": ".github/workflows/independent-continuity.yml",
+          "target_blob": "7131651168e57a9389e60f06e74a147329e8b7c8",
+          "target_sha256": "ac053548d8e175bd2508865a8c8dc1cc5f1aa77f71ed4c38323fbe202b022627"
+        },
+        {
+          "path": ".github/workflows/reference-account.yml",
+          "target_blob": "56cc6f1f5307c97ab450f2e96a6faa3adcce73ec",
+          "target_sha256": "dbe586002e18041857a96fc5fef56eb837901ee8211992ec76f8da2122a92ca9"
+        },
+        {
+          "path": ".github/workflows/reference-root.yml",
+          "target_blob": "20aed727bfb5099de15adff536d24a74d1242c72",
+          "target_sha256": "145de68f5cd292b64e456815f0102132169c6cc537a4e51e643642691a2659d2"
+        }
+      ],
+      "changed_lines": [
+        "-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0",
+        "+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0",
+        "-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0",
+        "+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0",
+        "-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0",
+        "+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0",
+        "-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0",
+        "+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0",
+        "+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0",
+        "-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0",
+        "+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0",
+        "+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0",
+        "-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0",
+        "+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0",
+        "-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0",
+        "+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0",
+        "-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0",
+        "+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0",
+        "-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0",
+        "+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+        "+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0"
+      ],
+      "old_lines_count": 36,
+      "new_lines_count": 36
+    },
+    {
+      "pr": 229,
+      "head": "afff2e65029001ebef0e976660c038f4379ceac5",
+      "target": "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16",
+      "merge_base": "afff2e65029001ebef0e976660c038f4379ceac5",
+      "is_ancestor_exit_code": 0,
+      "review_requests": [],
+      "team_review_requests": [],
+      "proof": "exact_head_ancestor",
+      "ancestry_path": [
+        "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16 674e448093c558f9ebbb8e0a38b4558bedffc12e test(ci): retain SDK log-output and CodeQL qualification records",
+        "674e448093c558f9ebbb8e0a38b4558bedffc12e c3ee37bfed36190e171bcf9d57a420e120d626ce 64512185129f566ad81101b4a3ece18686e76fec fix(android): contain SDK command log writes and integrate current main",
+        "c3ee37bfed36190e171bcf9d57a420e120d626ce 550bbc8e2c0c2fe8ea6f4e09a60e7cce6fef2c65 test: preserve combined release recovery qualification",
+        "550bbc8e2c0c2fe8ea6f4e09a60e7cce6fef2c65 ffe625f84c854b961503a2a32c8409aa9d1befc6 afff2e65029001ebef0e976660c038f4379ceac5 44ef5318ea034d1465a86dc4a0bf4d86050c9ed1 fec468e2b6c7cecfe78ac7949abd556f0229d8c4 d4477122b06d67cb193053725ba9953b47b5a3e2 9af3544854417a54cfd66ce98edf4e86fc02af66 ci: qualify release recovery fixes together"
+      ],
+      "unique_uncovered_commits": 0
+    },
+    {
+      "pr": 237,
+      "head": "44ef5318ea034d1465a86dc4a0bf4d86050c9ed1",
+      "target": "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16",
+      "merge_base": "44ef5318ea034d1465a86dc4a0bf4d86050c9ed1",
+      "is_ancestor_exit_code": 0,
+      "review_requests": [],
+      "team_review_requests": [],
+      "proof": "exact_head_ancestor",
+      "ancestry_path": [
+        "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16 674e448093c558f9ebbb8e0a38b4558bedffc12e test(ci): retain SDK log-output and CodeQL qualification records",
+        "674e448093c558f9ebbb8e0a38b4558bedffc12e c3ee37bfed36190e171bcf9d57a420e120d626ce 64512185129f566ad81101b4a3ece18686e76fec fix(android): contain SDK command log writes and integrate current main",
+        "c3ee37bfed36190e171bcf9d57a420e120d626ce 550bbc8e2c0c2fe8ea6f4e09a60e7cce6fef2c65 test: preserve combined release recovery qualification",
+        "550bbc8e2c0c2fe8ea6f4e09a60e7cce6fef2c65 ffe625f84c854b961503a2a32c8409aa9d1befc6 afff2e65029001ebef0e976660c038f4379ceac5 44ef5318ea034d1465a86dc4a0bf4d86050c9ed1 fec468e2b6c7cecfe78ac7949abd556f0229d8c4 d4477122b06d67cb193053725ba9953b47b5a3e2 9af3544854417a54cfd66ce98edf4e86fc02af66 ci: qualify release recovery fixes together"
+      ],
+      "unique_uncovered_commits": 0
+    },
+    {
+      "pr": 238,
+      "head": "fec468e2b6c7cecfe78ac7949abd556f0229d8c4",
+      "target": "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16",
+      "merge_base": "fec468e2b6c7cecfe78ac7949abd556f0229d8c4",
+      "is_ancestor_exit_code": 0,
+      "review_requests": [],
+      "team_review_requests": [],
+      "proof": "exact_head_ancestor",
+      "ancestry_path": [
+        "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16 674e448093c558f9ebbb8e0a38b4558bedffc12e test(ci): retain SDK log-output and CodeQL qualification records",
+        "674e448093c558f9ebbb8e0a38b4558bedffc12e c3ee37bfed36190e171bcf9d57a420e120d626ce 64512185129f566ad81101b4a3ece18686e76fec fix(android): contain SDK command log writes and integrate current main",
+        "c3ee37bfed36190e171bcf9d57a420e120d626ce 550bbc8e2c0c2fe8ea6f4e09a60e7cce6fef2c65 test: preserve combined release recovery qualification",
+        "550bbc8e2c0c2fe8ea6f4e09a60e7cce6fef2c65 ffe625f84c854b961503a2a32c8409aa9d1befc6 afff2e65029001ebef0e976660c038f4379ceac5 44ef5318ea034d1465a86dc4a0bf4d86050c9ed1 fec468e2b6c7cecfe78ac7949abd556f0229d8c4 d4477122b06d67cb193053725ba9953b47b5a3e2 9af3544854417a54cfd66ce98edf4e86fc02af66 ci: qualify release recovery fixes together"
+      ],
+      "unique_uncovered_commits": 0
+    },
+    {
+      "pr": 239,
+      "head": "c3e87feea1259578be37e404bcf81af32d86a341",
+      "target": "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16",
+      "merge_base": "c3e87feea1259578be37e404bcf81af32d86a341",
+      "is_ancestor_exit_code": 0,
+      "review_requests": [],
+      "team_review_requests": [],
+      "proof": "exact_head_ancestor",
+      "ancestry_path": [
+        "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16 674e448093c558f9ebbb8e0a38b4558bedffc12e test(ci): retain SDK log-output and CodeQL qualification records",
+        "674e448093c558f9ebbb8e0a38b4558bedffc12e c3ee37bfed36190e171bcf9d57a420e120d626ce 64512185129f566ad81101b4a3ece18686e76fec fix(android): contain SDK command log writes and integrate current main",
+        "c3ee37bfed36190e171bcf9d57a420e120d626ce 550bbc8e2c0c2fe8ea6f4e09a60e7cce6fef2c65 test: preserve combined release recovery qualification",
+        "550bbc8e2c0c2fe8ea6f4e09a60e7cce6fef2c65 ffe625f84c854b961503a2a32c8409aa9d1befc6 afff2e65029001ebef0e976660c038f4379ceac5 44ef5318ea034d1465a86dc4a0bf4d86050c9ed1 fec468e2b6c7cecfe78ac7949abd556f0229d8c4 d4477122b06d67cb193053725ba9953b47b5a3e2 9af3544854417a54cfd66ce98edf4e86fc02af66 ci: qualify release recovery fixes together",
+        "ffe625f84c854b961503a2a32c8409aa9d1befc6 c3e87feea1259578be37e404bcf81af32d86a341 fix(codeql): include the complete 2.27.6 type consistency census"
+      ],
+      "unique_uncovered_commits": 0
+    }
+  ]
+}

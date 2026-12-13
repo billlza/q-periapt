@@ -1,0 +1,55 @@
+{
+  "closed_at": "2026-12-13 14:26:35 UTC",
+  "reason": "Superseded by #240; branches and existing artifacts retained; not merged.",
+  "prs": [
+    {
+      "pr": 229,
+      "head": "afff2e65029001ebef0e976660c038f4379ceac5",
+      "state": "closed",
+      "merged": false,
+      "url": "https://github.com/billlza/q-periapt/pull/229"
+    },
+    {
+      "pr": 237,
+      "head": "44ef5318ea034d1465a86dc4a0bf4d86050c9ed1",
+      "state": "closed",
+      "merged": false,
+      "url": "https://github.com/billlza/q-periapt/pull/237"
+    },
+    {
+      "pr": 238,
+      "head": "fec468e2b6c7cecfe78ac7949abd556f0229d8c4",
+      "state": "closed",
+      "merged": false,
+      "url": "https://github.com/billlza/q-periapt/pull/238"
+    },
+    {
+      "pr": 239,
+      "head": "c3e87feea1259578be37e404bcf81af32d86a341",
+      "state": "closed",
+      "merged": false,
+      "url": "https://github.com/billlza/q-periapt/pull/239"
+    },
+    {
+      "pr": 206,
+      "head": "1e61a5dac486ee2057dc23cf5f8a47790a9ec380",
+      "state": "closed",
+      "merged": false,
+      "url": "https://github.com/billlza/q-periapt/pull/206"
+    },
+    {
+      "pr": 207,
+      "head": "31b6c3086147361cc5d754d3eb185be9f367ce08",
+      "state": "closed",
+      "merged": false,
+      "url": "https://github.com/billlza/q-periapt/pull/207"
+    },
+    {
+      "pr": 208,
+      "head": "879a0df968900c5b4d53d225d94d3b280db923ee",
+      "state": "closed",
+      "merged": false,
+      "url": "https://github.com/billlza/q-periapt/pull/208"
+    }
+  ]
+}

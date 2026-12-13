@@ -1,0 +1,114 @@
+{
+  "checked_at": "2026-12-13 14:42:06 UTC",
+  "entries": [
+    {
+      "pr": "240",
+      "head": "cd4539128174ea9bd372891880ed6bb0104e11c5",
+      "tree": "82a3c764db9c51c3b3fa98a5ffd2704f1ad31755",
+      "verified": true,
+      "branch_update": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "success": true
+        },
+        "isError": false
+      }
+    },
+    {
+      "pr": "228",
+      "head": "dd28449a48000f06914c5caa2b7a22741b7cf1ae",
+      "tree": "70dcf7249a42eb61f6b783ea4656a7184f98a439",
+      "verified": true,
+      "branch_update": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "success": true
+        },
+        "isError": false
+      }
+    },
+    {
+      "pr": "235",
+      "head": "f2f599bdda0cd091516ef7a7995be6638b7c4290",
+      "tree": "15e621278f36de0b3a15996aecb06609273d74b8",
+      "verified": true,
+      "branch_update": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "success": true
+        },
+        "isError": false
+      }
+    },
+    {
+      "pr": "221",
+      "head": "027bed5f29bcd8eb74a9f54d67a33b45d34eac84",
+      "tree": "4bd2e0e97487a17ebe31f4e5d4a38512b555e140",
+      "verified": true,
+      "branch_update": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "success": true
+        },
+        "isError": false
+      }
+    }
+  ],
+  "sdk_offline_review": {
+    "id": "PRRT_kwDOTD-aVc7DYUkO",
+    "is_resolved": true,
+    "is_outdated": true,
+    "head_sha": null,
+    "path": "artifact/android_sdk_package.py",
+    "line": null,
+    "diff_side": "RIGHT",
+    "start_line": null,
+    "start_diff_side": null,
+    "original_line": 363,
+    "original_start_line": null,
+    "resolved_by": {
+      "login": "billlza",
+      "name": "billlza",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/149552943?v=4",
+      "id": null
+    },
+    "comments": [
+      {
+        "id": "PRRC_kwDOTD-aVc8AAAABJCuDcw",
+        "database_id": 4901798771,
+        "body": "**<sub><sub>![P2 Badge](https://img.shields.io/badge/P2-yellow?style=flat)</sub></sub>  Disable download retries for offline SDK builds**\n\nWhen the SDK packager is invoked with its existing `--offline` option, `build()` adds `--offline` to `common` but unconditionally enables `retry_classpath_download` here. The admission check in `run()` explicitly rejects commands containing `--offline`, so even a fully cached offline build now fails before starting the first consumer build. Enable this retry only when `args.offline` is false, preserving the ordinary single-attempt path for offline builds.\n\nUseful? React with \ud83d\udc4d\u00a0/ \ud83d\udc4e.\n\n<!-- codex-code-review-finding:v1 -->",
+        "created_at": "2026-12-13T02:10:46Z",
+        "updated_at": "2026-12-13T02:10:46Z",
+        "author": {
+          "login": "chatgpt-codex-connector",
+          "name": "chatgpt-codex-connector",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/in/1144995?v=4",
+          "id": null
+        },
+        "viewer_did_author": null
+      }
+    ]
+  }
+}
