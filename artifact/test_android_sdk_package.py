@@ -2,6 +2,7 @@
 import gzip
 import hashlib
 import json
+import os
 from argparse import Namespace
 from pathlib import Path
 import tempfile
@@ -76,6 +77,8 @@ class AndroidClasspathDownloadRetryTests(unittest.TestCase):
         self.assertEqual((self.root / 'full.stdout').read_bytes(), success.stdout)
         self.assertEqual(json.loads((self.root / 'full.json').read_text())['returncode'], 0)
         self.assertEqual(json.loads((self.root / 'full-attempt-1.json').read_text())['returncode'], 1)
+        self.assertTrue(all(path.stat().st_mode & 0o777 == 0o600 for path in self.root.iterdir()))
+        self.assertFalse(any('.pending-' in path.name for path in self.root.iterdir()))
 
     def test_three_download_failures_still_fail_with_all_original_logs(self):
         with patch.object(sdk, 'capture_output', side_effect=[self.failure()] * 3) as run, \
@@ -122,6 +125,73 @@ class AndroidClasspathDownloadRetryTests(unittest.TestCase):
                     sdk.run(changed, self.log, self.root, {}, retry_classpath_download=True)
                 run.assert_not_called()
 
+    def test_existing_log_leaves_are_rejected_before_starting_the_command(self):
+        for index, suffix in enumerate(('.stdout', '-attempt-1.stderr', '-attempt-3.json')):
+            folder = self.root / f'case-{index}'
+            folder.mkdir(mode=0o700)
+            retained = folder / ('full' + suffix)
+            retained.write_bytes(b'existing evidence')
+            with self.subTest(suffix=suffix), patch.object(sdk, 'capture_output') as run:
+                with self.assertRaises(ValueError):
+                    sdk.run(self.command, folder / 'full', self.root, {}, retry_classpath_download=True)
+                run.assert_not_called()
+                self.assertEqual(retained.read_bytes(), b'existing evidence')
+                self.assertEqual(list(folder.iterdir()), [retained])
+
+    def test_log_target_must_be_a_private_directory_and_canonical_stem(self):
+        shared = self.root / 'shared'
+        shared.mkdir(mode=0o755)
+        alias = self.root / 'alias'
+        alias.symlink_to(self.root, target_is_directory=True)
+        for log in (shared / 'full', alias / 'full', self.root / 'full.log', Path('relative')):
+            with self.subTest(log=log), patch.object(sdk, 'capture_output') as run:
+                with self.assertRaises(ValueError):
+                    sdk.run(self.command, log, self.root, {}, retry_classpath_download=True)
+                run.assert_not_called()
+        self.assertEqual(list(shared.iterdir()), [])
+
+    def test_named_output_collisions_never_replace_files_or_links(self):
+        saved = self.root / 'saved'
+        saved.write_bytes(b'existing evidence')
+        (self.root / 'full-attempt-2.stdout').symlink_to(saved)
+        with patch.object(sdk, 'capture_output') as run:
+            with self.assertRaises(ValueError):
+                sdk.run(self.command, self.log, self.root, {}, retry_classpath_download=True)
+            run.assert_not_called()
+        self.assertEqual(saved.read_bytes(), b'existing evidence')
+        self.assertTrue((self.root / 'full-attempt-2.stdout').is_symlink())
+        self.assertFalse((self.root / 'full.stdout').exists())
+
+    def test_held_log_directory_preserves_output_when_its_name_changes(self):
+        output, retained = self.root / 'output', self.root / 'retained'
+        output.mkdir(mode=0o700)
+        success = SimpleNamespace(returncode=0, stdout=b'complete output\n', stderr=b'')
+
+        def complete(_args, **_kwargs):
+            output.rename(retained)
+            output.mkdir(mode=0o700)
+            return success
+
+        opened = []
+        original_open = sdk.open_private_directory
+
+        def open_directory(*args, **kwargs):
+            descriptor = original_open(*args, **kwargs)
+            opened.append(descriptor)
+            return descriptor
+
+        with patch.object(sdk, 'capture_output', side_effect=complete), \
+                patch.object(sdk, 'open_private_directory', side_effect=open_directory):
+            self.assertEqual(sdk.run(self.command, output / 'full', self.root, {},
+                                     retry_classpath_download=True), success.stdout)
+        self.assertEqual(list(output.iterdir()), [])
+        self.assertEqual((retained / 'full.stdout').read_bytes(), success.stdout)
+        self.assertEqual((retained / 'full-attempt-1.stdout').read_bytes(), success.stdout)
+        self.assertEqual(json.loads((retained / 'full.json').read_text())['returncode'], 0)
+        self.assertEqual(len(opened), 1)
+        with self.assertRaises(OSError):
+            os.fstat(opened[0])
+
 
 class AndroidSDKOutputAdmissionTests(unittest.TestCase):
     def test_build_rejects_output_escapes_before_reading_packages_or_starting_tools(self):
@@ -136,7 +206,7 @@ class AndroidSDKOutputAdmissionTests(unittest.TestCase):
             retained.mkdir()
             (retained / "marker").write_bytes(b"retained evidence")
             for output in (target / "../escaped", target / "redirect/escaped",
-                           target / "dangling", retained, outside / "new"):
+                           target / "dangling", retained, outside / "new", root / "target-sibling/new"):
                 with self.subTest(output=output), patch.object(sdk, "ROOT", root):
                     # Deliberately invalid pins distinguish output admission from
                     # a later rejection. No package, toolchain or subprocess mock.
@@ -148,14 +218,14 @@ class AndroidSDKOutputAdmissionTests(unittest.TestCase):
             self.assertFalse((target / "missing").exists())
             self.assertEqual((retained / "marker").read_bytes(), b"retained evidence")
 
-    def test_valid_nested_output_reaches_the_existing_pin_check_without_creation(self):
+    def test_fresh_boundary_and_nested_outputs_reach_the_existing_pin_check_without_creation(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()
-            output = root / "target/nested/new"
-            with patch.object(sdk, "ROOT", root):
-                args = Namespace(output=output, aar_sha256="invalid", manifest_sha256="invalid")
-                with self.assertRaisesRegex(ValueError, "pinned AAR and manifest"):
-                    sdk.build(args)
+            for output in (root / "target", root / "target/nested/new"):
+                with self.subTest(output=output), patch.object(sdk, "ROOT", root):
+                    args = Namespace(output=output, aar_sha256="invalid", manifest_sha256="invalid")
+                    with self.assertRaisesRegex(ValueError, "pinned AAR and manifest"):
+                        sdk.build(args)
             self.assertFalse((root / "target").exists())
 
 
