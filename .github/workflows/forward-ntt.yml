@@ -59,10 +59,11 @@ jobs:
           sh artifact/python-run.sh research/mlkem-forward-ntt/verify.py --keccak --avx2 "${extra[@]}" --ubsan > target/forward-ntt/ubsan.json
           sh artifact/python-run.sh research/mlkem-forward-ntt/verify.py --keccak --avx2 "${extra[@]}" --benchmark --calls-per-batch 512 > target/forward-ntt/timings.json
           if [ "$REQUIRE_AVX512" = "true" ]; then
-            sh artifact/python-run.sh research/mlkem-backend-comparison/compare.py --schedule --ubsan > target/forward-ntt/avx512-comparison-ubsan.json
-            sh artifact/python-run.sh research/mlkem-backend-comparison/compare.py --schedule --benchmark > target/forward-ntt/avx512-comparison-timings.json
+            sh artifact/python-run.sh research/mlkem-backend-comparison/compare.py --schedule --x1-schedule --ubsan > target/forward-ntt/avx512-comparison-ubsan.json
+            sh artifact/python-run.sh research/mlkem-backend-comparison/compare.py --schedule --x1-schedule --benchmark > target/forward-ntt/avx512-comparison-timings.json
           fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
         with:
           name: forward-ntt-linux-x86-64
           path: target/forward-ntt/
@@ -124,17 +125,17 @@ jobs:
             -Wconversion -Wsign-conversion -pedantic-errors \
             target/forward-ntt-avx512/isa-probe.c -o "$RUNNER_TEMP/qperiapt-avx512-isa-probe"
           "$RUNNER_TEMP/qperiapt-avx512-isa-probe" > target/forward-ntt-avx512/native-features.json
-      - name: Verify scheduled Keccak and retain complete KEM measurements
+      - name: Verify scheduled and mixed Keccak with complete KEM measurements
         env:
           QPERIAPT_PYTHON: ${{ steps.avx512_python.outputs.python-path }}
         run: |
           set -euo pipefail
           ntt_cpu="$(sh artifact/python-run.sh -c 'import os; print(min(os.sched_getaffinity(0)))')"
           taskset -c "$ntt_cpu" sh artifact/python-run.sh \
-            research/mlkem-backend-comparison/compare.py --schedule --ubsan \
+            research/mlkem-backend-comparison/compare.py --schedule --x1-schedule --ubsan \
             > target/forward-ntt-avx512/ubsan.json
           taskset -c "$ntt_cpu" sh artifact/python-run.sh \
-            research/mlkem-backend-comparison/compare.py --schedule --benchmark \
+            research/mlkem-backend-comparison/compare.py --schedule --x1-schedule --benchmark \
             > target/forward-ntt-avx512/timings.json
       - name: Retain native AVX-512 qualification evidence
         if: always()

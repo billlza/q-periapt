@@ -111,3 +111,26 @@ compiled instructions are retained in the cohort.
 taskset -c 8 python3 research/mlkem-backend-comparison/compare.py --schedule --ubsan
 taskset -c 8 python3 research/mlkem-backend-comparison/compare.py --schedule --benchmark
 ```
+
+## Completing the single-state profile
+
+`--schedule --x1-schedule` adds `research-scheduled-upstream-x1`: unchanged
+AVX2 arithmetic and upstream AVX-512 single-state Keccak combined with the
+research transpose/in-place four-state permutation. The seven original
+comparison profiles remain present. This profile uses the same CPU/OS
+admission as the upstream x1+x4 control.
+
+The [matched single-state cohort](evidence/20261213-x1-schedule/README.md)
+contains two repetitions with identical binaries on AMD EPYC 9V74 / GCC
+14.2.0. For complete ML-KEM-768, scheduled/mixed time ratios are
+1.0429–1.0701 for key generation, 1.0722–1.0826 for encapsulation and
+1.0931–1.1111 for decapsulation. All six paired 95% intervals exceed one.
+The upstream complete x1+x4 control has point ratios near one against the
+mixed profile, and their paired intervals overlap one. All eight profiles
+pass the existing ACVP, SHAKE and sanitizer qualification; complete KEM
+instrumentation confirms the selected single-state and four-state calls.
+
+```sh
+python3 research/mlkem-backend-comparison/compare.py --schedule --x1-schedule --ubsan
+python3 research/mlkem-backend-comparison/compare.py --schedule --x1-schedule --benchmark
+```
