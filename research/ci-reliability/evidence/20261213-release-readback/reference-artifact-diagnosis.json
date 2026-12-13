@@ -1,0 +1,198 @@
+{
+  "schema": 1,
+  "successful_job": {
+    "id": 150805709166,
+    "run_id": 49028214001,
+    "workflow_name": "Continuity reference account",
+    "head_branch": "maintenance/release-ci-recovery",
+    "run_url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/49028214001",
+    "run_attempt": 1,
+    "node_id": "CR_kwDOTD-aVc8AAAAjHLiBbg",
+    "head_sha": "c3ee37bfed36190e171bcf9d57a420e120d626ce",
+    "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/150805709166",
+    "html_url": "https://github.com/billlza/q-periapt/actions/runs/49028214001/job/150805709166",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-12T21:25:33Z",
+    "started_at": "2026-12-12T22:48:48Z",
+    "completed_at": "2026-12-12T23:07:16Z",
+    "name": "root-continuation / root (ubuntu-24.04, x86_64)",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1,
+        "started_at": "2026-12-12T22:48:49Z",
+        "completed_at": "2026-12-12T22:48:50Z"
+      },
+      {
+        "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2,
+        "started_at": "2026-12-12T22:48:50Z",
+        "completed_at": "2026-12-12T22:49:50Z"
+      },
+      {
+        "name": "Run dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3,
+        "started_at": "2026-12-12T22:49:50Z",
+        "completed_at": "2026-12-12T22:50:00Z"
+      },
+      {
+        "name": "Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4,
+        "started_at": "2026-12-12T22:50:00Z",
+        "completed_at": "2026-12-12T22:50:08Z"
+      },
+      {
+        "name": "Prepare native OpenSSL on Linux",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5,
+        "started_at": "2026-12-12T22:50:08Z",
+        "completed_at": "2026-12-12T22:50:20Z"
+      },
+      {
+        "name": "Select native OpenSSL on Apple Silicon",
+        "status": "completed",
+        "conclusion": "skipped",
+        "number": 6,
+        "started_at": "2026-12-12T22:50:20Z",
+        "completed_at": "2026-12-12T22:50:20Z"
+      },
+      {
+        "name": "Verify the source and supported host",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7,
+        "started_at": "2026-12-12T22:50:20Z",
+        "completed_at": "2026-12-12T22:50:20Z"
+      },
+      {
+        "name": "Build and consume verified root lifecycle inputs",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8,
+        "started_at": "2026-12-12T22:50:20Z",
+        "completed_at": "2026-12-12T23:04:17Z"
+      },
+      {
+        "name": "Retain root lifecycle build and regression results",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-12T23:04:17Z",
+        "completed_at": "2026-12-12T23:07:13Z"
+      },
+      {
+        "name": "Post Run actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 17,
+        "started_at": "2026-12-12T23:07:13Z",
+        "completed_at": "2026-12-12T23:07:13Z"
+      },
+      {
+        "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 18,
+        "started_at": "2026-12-12T23:07:13Z",
+        "completed_at": "2026-12-12T23:07:14Z"
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 19,
+        "started_at": "2026-12-12T23:07:14Z",
+        "completed_at": "2026-12-12T23:07:14Z"
+      }
+    ],
+    "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/150805709166",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "runner_id": 1000115010,
+    "runner_name": "GitHub Actions 1000115010",
+    "runner_group_id": 0,
+    "runner_group_name": "GitHub Actions"
+  },
+  "successful_artifact": {
+    "id": 16643413016,
+    "name": "reference-root-continuation-ubuntu-24.04",
+    "size_in_bytes": 697376538,
+    "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16643413016",
+    "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16643413016/zip",
+    "expired": false,
+    "created_at": "2026-12-12T23:07:13Z",
+    "expires_at": "2027-03-12T21:25:32Z",
+    "updated_at": "2026-12-12T23:07:13Z",
+    "digest": "sha256:e76f1e92dfb8076dd5143d3fac8e9b42179dc70ec8286201ba5c2e440ad32958",
+    "workflow_run": {
+      "id": 49028214001,
+      "repository_id": 1279236693,
+      "head_repository_id": 1279236693,
+      "head_branch": "maintenance/release-ci-recovery",
+      "head_sha": "c3ee37bfed36190e171bcf9d57a420e120d626ce"
+    }
+  },
+  "original_failure_job": 150799159762,
+  "original_failure_run": 49026197162,
+  "failed_source": "846f915399df78ad7a2772a8542a70ae064911fa",
+  "successful_source": "c3ee37bfed36190e171bcf9d57a420e120d626ce",
+  "parent_observed_failure": {
+    "annotation": "The job has exceeded the maximum execution time of 1h0m0s",
+    "upload_file_count": 146917,
+    "uploaded_bytes_before_kill": 134217728,
+    "source": "Authenticated GitHub UI observation reported by parent; preserved separately by parent"
+  },
+  "successful_upload_file_count": 176668,
+  "successful_heavy_step_seconds": 837,
+  "successful_upload_step_seconds": 176,
+  "successful_job_seconds": 1108,
+  "cohort_static_expansion": {
+    "ordinary_and_restart": 12,
+    "later_cuts": 28,
+    "transition_cuts": 60,
+    "transition_cancellation": 20,
+    "approval_publication": 80,
+    "total_exercise_profiles": 200
+  },
+  "source_findings": [
+    "Both ordinary and instrumented Cargo targets are outside target/reference-root-ci.",
+    "continuity_root_scenarios.sh, enrollment_session_checks.py, independent installer, native instrumenter and native source are identical between failed and successful sources.",
+    "reference-root workflow differs in setup-python action pin; Python version remains 3.14.7.",
+    "Reference wire.py and session_cli.py gained invocation-local verification caching; root lifecycle driver does not call session_cli.main or enter verification_scope, so this does not establish the cause of the observed duration difference.",
+    "Every Counterpart command retains input/output; Witness bridge additionally retains request/reply and forwards through Counterpart, yielding four files for each completed ordinary Witness RPC.",
+    "The successful run uploads 176668 files in 176 seconds; the failed run had 146917 partial files. File-count overhead is real, but the failed compute step had already exhausted its job deadline."
+  ],
+  "download_attempts": [
+    {
+      "tool": "github_download_workflow_artifact",
+      "artifact_id": 16643413016,
+      "attempt": 1,
+      "error": "Action failed",
+      "error_code": "UNKNOWN",
+      "isError": true
+    },
+    {
+      "tool": "github_download_workflow_artifact",
+      "artifact_id": 16643413016,
+      "attempt": 2,
+      "error": "Action failed",
+      "error_code": "UNKNOWN",
+      "isError": true
+    }
+  ],
+  "actual_zip_file_census": "pending; no exact subtree attribution without archive",
+  "source_changes": false,
+  "timeout_changes": false,
+  "observed_at": "2026-12-13T02:12:22.189814+00:00"
+}

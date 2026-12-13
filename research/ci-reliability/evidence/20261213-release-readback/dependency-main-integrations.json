@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "repository": "billlza/q-periapt",
+  "main": "64512185129f566ad81101b4a3ece18686e76fec",
+  "integrations": [
+    {
+      "pr": 232,
+      "branch": "dependabot/cargo/redb-5.0.1",
+      "original_remote_head": "c91a2c5fc502ec6b50579dc663eb76f14010cb7f",
+      "original_tree": "20cfce5556844dfebf3a074c3fd07c209e0b1334",
+      "main_second_parent": "64512185129f566ad81101b4a3ece18686e76fec",
+      "main_tree": "bdc95bd40795ebea519848d22a3acad7e33badfc",
+      "local_branch": "integration/pr-232-main-20261213",
+      "worktree": "/workspace/scratch/1b265faa3518/q-periapt-pr-232-main",
+      "local_commit": "633599e0e007114170b59ec9d1adca306f228528",
+      "tree": "1f6d87f72b4433cd9a3b060f5bedacb6e3165522",
+      "parents": [
+        "c91a2c5fc502ec6b50579dc663eb76f14010cb7f",
+        "64512185129f566ad81101b4a3ece18686e76fec"
+      ],
+      "diff_check": true,
+      "working_tree_clean": true,
+      "changed_files": [
+        "Cargo.lock"
+      ],
+      "retained_dependency": [
+        "redb",
+        "5.0.1"
+      ],
+      "added_lock_packages": [
+        [
+          "getrandom",
+          "0.4.4"
+        ],
+        [
+          "r-efi",
+          "7.2.0"
+        ]
+      ],
+      "removed_lock_packages": [
+        [
+          "getrandom",
+          "0.4.3"
+        ],
+        [
+          "r-efi",
+          "6.0.0"
+        ]
+      ],
+      "metadata": {
+        "command": [
+          "cargo",
+          "metadata",
+          "--format-version",
+          "1",
+          "--locked",
+          "--offline"
+        ],
+        "returncode": 101,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "02a3e94a103ab8fa06ba1c6142b4d49ea6bbd74bc9b5ffbd7b1137d573ec48e5",
+        "stderr": "error: no matching package named `serde` found\nlocation searched: crates.io index\nrequired by package `q-periapt-policy v0.2.1 (/workspace/scratch/1b265faa3518/q-periapt-pr-232-main/crates/q-periapt-policy)`\nnote: offline mode (via `--offline`) can sometimes cause surprising resolution failures\nhelp: if this error is too confusing you may wish to retry without `--offline`\n",
+        "assessment": "Unavailable in this offline workspace because the crates.io index does not contain serde; no resolution or lockfile acceptance was claimed."
+      },
+      "files": [
+        {
+          "path": "Cargo.lock",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d9a01be1c73945e80032c6086b0a4a3d2065d6cb",
+          "size": 70009
+        }
+      ]
+    },
+    {
+      "pr": 231,
+      "branch": "dependabot/cargo/cc-1.13.0",
+      "original_remote_head": "5e0e19ffa6e3a46127a82659ae01681db35267de",
+      "original_tree": "aafefde940b4de81c19c390df5341a464801ed92",
+      "main_second_parent": "64512185129f566ad81101b4a3ece18686e76fec",
+      "main_tree": "bdc95bd40795ebea519848d22a3acad7e33badfc",
+      "local_branch": "integration/pr-231-main-20261213",
+      "worktree": "/workspace/scratch/1b265faa3518/q-periapt-pr-231-main",
+      "local_commit": "9a696a08962d68372a68aa790fc2aa308d941cac",
+      "tree": "b50418e04248e0bf7ede9de39a47a1a98c31f450",
+      "parents": [
+        "5e0e19ffa6e3a46127a82659ae01681db35267de",
+        "64512185129f566ad81101b4a3ece18686e76fec"
+      ],
+      "diff_check": true,
+      "working_tree_clean": true,
+      "changed_files": [
+        "Cargo.lock"
+      ],
+      "retained_dependency": [
+        "cc",
+        "1.13.0"
+      ],
+      "added_lock_packages": [
+        [
+          "getrandom",
+          "0.4.4"
+        ],
+        [
+          "r-efi",
+          "7.2.0"
+        ],
+        [
+          "rcgen",
+          "0.14.12"
+        ]
+      ],
+      "removed_lock_packages": [
+        [
+          "getrandom",
+          "0.4.3"
+        ],
+        [
+          "r-efi",
+          "6.0.0"
+        ],
+        [
+          "rcgen",
+          "0.14.10"
+        ]
+      ],
+      "metadata": {
+        "command": [
+          "cargo",
+          "metadata",
+          "--format-version",
+          "1",
+          "--locked",
+          "--offline"
+        ],
+        "returncode": 101,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "c1948d7d2b7e59a3c26f26af344992d9b9839707dd964a52041df9c096b592e8",
+        "stderr": "error: no matching package named `serde` found\nlocation searched: crates.io index\nrequired by package `q-periapt-policy v0.2.1 (/workspace/scratch/1b265faa3518/q-periapt-pr-231-main/crates/q-periapt-policy)`\nnote: offline mode (via `--offline`) can sometimes cause surprising resolution failures\nhelp: if this error is too confusing you may wish to retry without `--offline`\n",
+        "assessment": "Unavailable in this offline workspace because the crates.io index does not contain serde; no resolution or lockfile acceptance was claimed."
+      },
+      "files": [
+        {
+          "path": "Cargo.lock",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5f4cff62c7f7452182ee2c6c6933a723099de677",
+          "size": 70009
+        }
+      ]
+    },
+    {
+      "pr": 235,
+      "branch": "dependabot/cargo/rustls-0.23.48",
+      "original_remote_head": "c69d676c946d6a5ed73cb9f65b3d0bee10866b9d",
+      "original_tree": "6ae1506a10fb18f949ba66258296da6f1c9411e0",
+      "main_second_parent": "64512185129f566ad81101b4a3ece18686e76fec",
+      "main_tree": "bdc95bd40795ebea519848d22a3acad7e33badfc",
+      "local_branch": "integration/pr-235-main-20261213",
+      "worktree": "/workspace/scratch/1b265faa3518/q-periapt-pr-235-main",
+      "local_commit": "bfb97dc3c5cc8939f0d20c6f35b96c476031b146",
+      "tree": "5bbd39a5bfb9bc8ad65c7169e6c68ec6a57a6611",
+      "parents": [
+        "c69d676c946d6a5ed73cb9f65b3d0bee10866b9d",
+        "64512185129f566ad81101b4a3ece18686e76fec"
+      ],
+      "diff_check": true,
+      "working_tree_clean": true,
+      "changed_files": [
+        "Cargo.lock"
+      ],
+      "retained_dependency": [
+        "rustls",
+        "0.23.48"
+      ],
+      "added_lock_packages": [
+        [
+          "getrandom",
+          "0.4.4"
+        ],
+        [
+          "r-efi",
+          "7.2.0"
+        ],
+        [
+          "rcgen",
+          "0.14.12"
+        ]
+      ],
+      "removed_lock_packages": [
+        [
+          "getrandom",
+          "0.4.3"
+        ],
+        [
+          "r-efi",
+          "6.0.0"
+        ],
+        [
+          "rcgen",
+          "0.14.10"
+        ]
+      ],
+      "metadata": {
+        "command": [
+          "cargo",
+          "metadata",
+          "--format-version",
+          "1",
+          "--locked",
+          "--offline"
+        ],
+        "returncode": 101,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "0af4604f914b36f02da8d2f6f61dead2ef23b4efbc8407dd514feb7f55df020f",
+        "stderr": "error: no matching package named `serde` found\nlocation searched: crates.io index\nrequired by package `q-periapt-policy v0.2.1 (/workspace/scratch/1b265faa3518/q-periapt-pr-235-main/crates/q-periapt-policy)`\nnote: offline mode (via `--offline`) can sometimes cause surprising resolution failures\nhelp: if this error is too confusing you may wish to retry without `--offline`\n",
+        "assessment": "Unavailable in this offline workspace because the crates.io index does not contain serde; no resolution or lockfile acceptance was claimed."
+      },
+      "files": [
+        {
+          "path": "Cargo.lock",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a00678f66326c9b92daa39b9e4013c44bed5ec8f",
+          "size": 70048
+        }
+      ]
+    }
+  ],
+  "remote_mutations": false,
+  "prepared_at": "2026-12-13T01:56:13.826060+00:00"
+}

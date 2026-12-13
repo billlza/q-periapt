@@ -1,0 +1,23 @@
+[
+  {
+    "pr": 232,
+    "merge_returncode": 0,
+    "stdout": "Auto-merging Cargo.lock\nMerge made by the 'ort' strategy.\n Cargo.lock | 32 ++++++++++++++++----------------\n 1 file changed, 16 insertions(+), 16 deletions(-)\n",
+    "stderr": "",
+    "status": ""
+  },
+  {
+    "pr": 231,
+    "merge_returncode": 0,
+    "stdout": "Auto-merging Cargo.lock\nMerge made by the 'ort' strategy.\n Cargo.lock | 36 ++++++++++++++++++------------------\n 1 file changed, 18 insertions(+), 18 deletions(-)\n",
+    "stderr": "",
+    "status": ""
+  },
+  {
+    "pr": 235,
+    "merge_returncode": 0,
+    "stdout": "Auto-merging Cargo.lock\nMerge made by the 'ort' strategy.\n Cargo.lock | 36 ++++++++++++++++++------------------\n 1 file changed, 18 insertions(+), 18 deletions(-)\n",
+    "stderr": "",
+    "status": ""
+  }
+]

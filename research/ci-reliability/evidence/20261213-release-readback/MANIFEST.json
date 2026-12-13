@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "repository": "billlza/q-periapt",
+  "assembled_at_utc": "2026-12-13T02:17:45.147453+00:00",
+  "evidence_only_base": {
+    "local_commit": "9b8ddfcc65983befd019b985392ea25492fead75",
+    "tree": "085c262c3bbb96341f5fe50db28b0025b2e2b8e9",
+    "published_commit": "a6f03e8ca10eb19a0abb9d99905366c4e117872c"
+  },
+  "active_branch_heads_unchanged_by_this_packet": {
+    "pr240": "a0a5c2edd2880be4b41ba4457cda24ebe02a0f16",
+    "pr228": "a6f03e8ca10eb19a0abb9d99905366c4e117872c"
+  },
+  "original_windows_files": 8,
+  "windows_zip_crc_checks": 2,
+  "windows_original_native_receipt_comparisons": 4,
+  "windows_source_commit": "9f2b3db04106f9795f7d8fd5911065e962c3f83d",
+  "windows_source_tree": "8eadda4cd2157f95c4cf08f43e6402a4231387c3",
+  "tar_uncompressed_bytes": 1034240,
+  "tar_uncompressed_sha256": "c4879e2fcd26bd2b908d5700a337e1df59882c408e617b5d6706dc025201f0e0",
+  "windows_archive": {
+    "path": "windows-public-readback.tar.gz",
+    "bytes": 331733,
+    "sha256": "0c7a515f5047530cf95996c4783c1a5e4447283c506667c37fd1ba40a11d01a3"
+  },
+  "retention": [
+    {
+      "original": "platform-ci-refresh/windows-public-readback/PROVENANCE.json",
+      "archive": "windows-public-readback.tar.gz",
+      "member": "windows-public-readback/PROVENANCE.json",
+      "original_bytes": 4878,
+      "original_sha256": "5e876c0a1fd7a8d460fc9696d4efbb474e76ed62b061a0690f8dc9381be1f5aa",
+      "encoding": "tar member inside gzip"
+    },
+    {
+      "original": "platform-ci-refresh/windows-public-readback/README.md",
+      "archive": "windows-public-readback.tar.gz",
+      "member": "windows-public-readback/README.md",
+      "original_bytes": 1064,
+      "original_sha256": "f7e6b787581cdd3fbcd448e499fe8a74d05375be4714045b3bf648bf6fd49dc6",
+      "encoding": "tar member inside gzip"
+    },
+    {
+      "original": "platform-ci-refresh/windows-public-readback/SHA256SUMS",
+      "archive": "windows-public-readback.tar.gz",
+      "member": "windows-public-readback/SHA256SUMS",
+      "original_bytes": 640,
+      "original_sha256": "3ad65aa82754a41a3bbc50927b61540c94e571f1a1324a17c282212a3485715a",
+      "encoding": "tar member inside gzip"
+    },
+    {
+      "original": "platform-ci-refresh/windows-public-readback/VERIFICATION.json",
+      "archive": "windows-public-readback.tar.gz",
+      "member": "windows-public-readback/VERIFICATION.json",
+      "original_bytes": 3159,
+      "original_sha256": "14efaf8852d356746855502b3eff30a9d2f3ae0e0e24f8e9e414902199c2677c",
+      "encoding": "tar member inside gzip"
+    },
+    {
+      "original": "platform-ci-refresh/windows-public-readback/windows-readback-16650148360.json",
+      "archive": "windows-public-readback.tar.gz",
+      "member": "windows-public-readback/windows-readback-16650148360.json",
+      "original_bytes": 424601,
+      "original_sha256": "ea876364fb731bae1fdaec948786ed5351981160285e321d2c8c5e92aee438bf",
+      "encoding": "tar member inside gzip"
+    },
+    {
+      "original": "platform-ci-refresh/windows-public-readback/windows-readback-16650148360.zip",
+      "archive": "windows-public-readback.tar.gz",
+      "member": "windows-public-readback/windows-readback-16650148360.zip",
+      "original_bytes": 80645,
+      "original_sha256": "004f93054d46f026119cf93700e9dd8a1005ff4d77dafd554a46687b1d27cdf4",
+      "encoding": "tar member inside gzip"
+    },
+    {
+      "original": "platform-ci-refresh/windows-public-readback/windows-readback-16650471865.json",
+      "archive": "windows-public-readback.tar.gz",
+      "member": "windows-public-readback/windows-readback-16650471865.json",
+      "original_bytes": 424601,
+      "original_sha256": "3dbde5a8b9ad4f2e6569f3bb1fb6c60870b2eaf5053be1855143c757e01fcf54",
+      "encoding": "tar member inside gzip"
+    },
+    {
+      "original": "platform-ci-refresh/windows-public-readback/windows-readback-16650471865.zip",
+      "archive": "windows-public-readback.tar.gz",
+      "member": "windows-public-readback/windows-readback-16650471865.zip",
+      "original_bytes": 80506,
+      "original_sha256": "359d717c19f90c6b43a54f89d8f971dfd72ce38a570a362e79208b7a4d1c65b5",
+      "encoding": "tar member inside gzip"
+    },
+    {
+      "original": "platform-ci-refresh/reference-root-success-150805709166.log",
+      "retained": "reference-root-success-150805709166.log.gz",
+      "original_bytes": 64106,
+      "original_sha256": "4ea8168f1786aec2565dd2fd357291f0c3295649d352e5ab84a37c792a47815f",
+      "retained_bytes": 14479,
+      "retained_sha256": "4e18ff8ef0832f716144ab1d3c507d29b1cbca602a64ac9de3d675c1b3ca92be",
+      "encoding": "gzip"
+    },
+    {
+      "original": "platform-ci-refresh/reference-artifact-diagnosis.json",
+      "retained": "reference-artifact-diagnosis.json",
+      "original_bytes": 7673,
+      "original_sha256": "8f33461a1edd9ab0735e097f4488b79f26978f3d5e52f96fe2e5c95063d8401d",
+      "retained_bytes": 7673,
+      "retained_sha256": "8f33461a1edd9ab0735e097f4488b79f26978f3d5e52f96fe2e5c95063d8401d",
+      "encoding": "identity"
+    },
+    {
+      "original": "pr-readiness-20261213/dependency-main-integrations.json",
+      "retained": "dependency-main-integrations.json",
+      "original_bytes": 7763,
+      "original_sha256": "ef6ba6acaa322d208135a1c30f7105c9f5884171e53f49a66358fa4929f0b831",
+      "retained_bytes": 7763,
+      "retained_sha256": "ef6ba6acaa322d208135a1c30f7105c9f5884171e53f49a66358fa4929f0b831",
+      "encoding": "identity"
+    },
+    {
+      "original": "pr-readiness-20261213/dependency-publication-readback.json",
+      "retained": "dependency-publication-readback.json",
+      "original_bytes": 10576,
+      "original_sha256": "712f483b400b86d16ed5210f7e28a61ea5f4d03397244ba11753dd04d96cbcd5",
+      "retained_bytes": 10576,
+      "retained_sha256": "712f483b400b86d16ed5210f7e28a61ea5f4d03397244ba11753dd04d96cbcd5",
+      "encoding": "identity"
+    },
+    {
+      "original": "pr-readiness-20261213/after-pr233-merge.json",
+      "retained": "after-pr233-merge.json",
+      "original_bytes": 951,
+      "original_sha256": "124e63c5e4bab1294e8752ad746f6c67f9bce472c99570f55254c33b180e153a",
+      "retained_bytes": 951,
+      "retained_sha256": "124e63c5e4bab1294e8752ad746f6c67f9bce472c99570f55254c33b180e153a",
+      "encoding": "identity"
+    },
+    {
+      "original": "pr-readiness-20261213/dependency-merge-output.json",
+      "retained": "dependency-merge-output.json",
+      "original_bytes": 812,
+      "original_sha256": "ce25801218f76903ebcc6e89b86b79fd08401077c7ddf9f3d2e1f3ac2a947a6f",
+      "retained_bytes": 812,
+      "retained_sha256": "ce25801218f76903ebcc6e89b86b79fd08401077c7ddf9f3d2e1f3ac2a947a6f",
+      "encoding": "identity"
+    },
+    {
+      "original": "pr-readiness-20261213/cancellation-readback-and-fresh-heads.json",
+      "retained": "cancellation-readback-and-fresh-heads.json.gz",
+      "original_bytes": 1222233,
+      "original_sha256": "b13922f6249d2afb3c19a2ec25ac390bba459057f82628cda0f2595adc8096d8",
+      "retained_bytes": 29168,
+      "retained_sha256": "3d3cf98b76621ffa837a43fddc69b45751269f6b962c59a28792233b5e0e75d4",
+      "encoding": "gzip"
+    }
+  ],
+  "scope": "Read-only source-specific readback and CI state observations; no runtime qualification is transferred to a later head or to the 0.3 runtime.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6071,
+      "sha256": "c43e441454dca2432d2098f65a15ba45bb0c8bd1642397e5c61d5ecf8223f7ba"
+    },
+    {
+      "path": "after-pr233-merge.json",
+      "bytes": 951,
+      "sha256": "124e63c5e4bab1294e8752ad746f6c67f9bce472c99570f55254c33b180e153a"
+    },
+    {
+      "path": "cancellation-readback-and-fresh-heads.json.gz",
+      "bytes": 29168,
+      "sha256": "3d3cf98b76621ffa837a43fddc69b45751269f6b962c59a28792233b5e0e75d4"
+    },
+    {
+      "path": "dependency-main-integrations.json",
+      "bytes": 7763,
+      "sha256": "ef6ba6acaa322d208135a1c30f7105c9f5884171e53f49a66358fa4929f0b831"
+    },
+    {
+      "path": "dependency-merge-output.json",
+      "bytes": 812,
+      "sha256": "ce25801218f76903ebcc6e89b86b79fd08401077c7ddf9f3d2e1f3ac2a947a6f"
+    },
+    {
+      "path": "dependency-publication-readback.json",
+      "bytes": 10576,
+      "sha256": "712f483b400b86d16ed5210f7e28a61ea5f4d03397244ba11753dd04d96cbcd5"
+    },
+    {
+      "path": "reference-artifact-diagnosis.json",
+      "bytes": 7673,
+      "sha256": "8f33461a1edd9ab0735e097f4488b79f26978f3d5e52f96fe2e5c95063d8401d"
+    },
+    {
+      "path": "reference-root-success-150805709166.log.gz",
+      "bytes": 14479,
+      "sha256": "4e18ff8ef0832f716144ab1d3c507d29b1cbca602a64ac9de3d675c1b3ca92be"
+    },
+    {
+      "path": "windows-public-readback.tar.gz",
+      "bytes": 331733,
+      "sha256": "0c7a515f5047530cf95996c4783c1a5e4447283c506667c37fd1ba40a11d01a3"
+    }
+  ]
+}

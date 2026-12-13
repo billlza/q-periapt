@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-13 02:01:11 UTC",
+  "repository": "billlza/q-periapt",
+  "read_only": true,
+  "main": "64512185129f566ad81101b4a3ece18686e76fec",
+  "pull_requests": [
+    {
+      "number": 232,
+      "url": "https://github.com/billlza/q-periapt/pull/232",
+      "head": "afcabe85a0bafe0bb6adeef85e4a264723a890f7",
+      "head_ref": "dependabot/cargo/redb-5.0.1",
+      "base": "64512185129f566ad81101b4a3ece18686e76fec",
+      "tree": "1f6d87f72b4433cd9a3b060f5bedacb6e3165522",
+      "parents": [
+        "c91a2c5fc502ec6b50579dc663eb76f14010cb7f",
+        "64512185129f566ad81101b4a3ece18686e76fec"
+      ],
+      "tree_matches_local": true,
+      "mergeable": true,
+      "mergeable_state": "blocked",
+      "workflow_count": 6,
+      "workflows": [
+        {
+          "id": 49053856803,
+          "name": "CodeQL",
+          "event": "pull_request",
+          "path": ".github/workflows/codeql.yml",
+          "head_sha": "afcabe85a0bafe0bb6adeef85e4a264723a890f7",
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/billlza/q-periapt/actions/runs/49053856803",
+          "created_at": "2026-12-13T01:58:09Z",
+          "run_attempt": 1
+        },
+        {
+          "id": 49053856798,
+          "name": "Continuity reference account",
+          "event": "pull_request",
+          "path": ".github/workflows/reference-account.yml",
+          "head_sha": "afcabe85a0bafe0bb6adeef85e4a264723a890f7",
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/billlza/q-periapt/actions/runs/49053856798",
+          "created_at": "2026-12-13T01:58:09Z",
+          "run_attempt": 1
+        },
+        {
+          "id": 49053856905,
+          "name": "Installed Windows Continuity lifecycle",
+          "event": "pull_request",
+          "path": ".github/workflows/continuity-windows-package.yml",
+          "head_sha": "afcabe85a0bafe0bb6adeef85e4a264723a890f7",
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/billlza/q-periapt/actions/runs/49053856905",
+          "created_at": "2026-12-13T01:58:09Z",
+          "run_attempt": 1
+        },
+        {
+          "id": 49053856788,
+          "name": "Continuity focused regressions",
+          "event": "pull_request",
+          "path": ".github/workflows/continuity-regression.yml",
+          "head_sha": "afcabe85a0bafe0bb6adeef85e4a264723a890f7",
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/billlza/q-periapt/actions/runs/49053856788",
+          "created_at": "2026-12-13T01:58:09Z",
+          "run_attempt": 1
+        },
+        {
+          "id": 49053856792,
+          "name": "Directory lease contract",
+          "event": "pull_request",
+          "path": ".github/workflows/directory-lease-contract.yml",
+          "head_sha": "afcabe85a0bafe0bb6adeef85e4a264723a890f7",
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/billlza/q-periapt/actions/runs/49053856792",
+          "created_at": "2026-12-13T01:58:09Z",
+          "run_attempt": 1
+        },
+        {
+          "id": 49053856825,
+          "name": "ci",
+          "event": "pull_request",
+          "path": ".github/workflows/ci.yml",
+          "head_sha": "afcabe85a0bafe0bb6adeef85e4a264723a890f7",
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/billlza/q-periapt/actions/runs/49053856825",
+          "created_at": "2026-12-13T01:58:09Z",
+          "run_attempt": 1
+        }
+      ]
+    },
+    {
+      "number": 231,
+      "url": "https://github.com/billlza/q-periapt/pull/231",
+      "head": "fe518f8a4a613f3792e91b3b9564b3ad207d1133",
+      "head_ref": "dependabot/cargo/cc-1.13.0",
+      "base": "64512185129f566ad81101b4a3ece18686e76fec",
+      "tree": "b50418e04248e0bf7ede9de39a47a1a98c31f450",
+      "parents": [
+        "5e0e19ffa6e3a46127a82659ae01681db35267de",
+        "64512185129f566ad81101b4a3ece18686e76fec"
+      ],
+      "tree_matches_local": true,
+      "mergeable": true,
+      "mergeable_state": "blocked",
+      "workflow_count": 6,
+      "workflows": [
+        {
+          "id": 49053859321,
+          "name": "CodeQL",
+          "event": "pull_request",
+          "path": ".github/workflows/codeql.yml",
+          "head_sha": "fe518f8a4a613f3792e91b3b9564b3ad207d1133",
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/billlza/q-periapt/actions/runs/49053859321",
+          "created_at": "2026-12-13T01:58:11Z",
+          "run_attempt": 1
+        },
+        {
+          "id": 49053859372,
+          "name": "Directory lease contract",
+          "event": "pull_request",
+          "path": ".github/workflows/directory-lease-contract.yml",
+          "head_sha": "fe518f8a4a613f3792e91b3b9564b3ad207d1133",
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/billlza/q-periapt/actions/runs/49053859372",
+          "created_at": "2026-12-13T01:58:11Z",
+          "run_attempt": 1
+        },
+        {
+          "id": 49053859296,
+          "name": "Continuity focused regressions",
+          "event": "pull_request",
+          "path": ".github/workflows/continuity-regression.yml",
+          "head_sha": "fe518f8a4a613f3792e91b3b9564b3ad207d1133",
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/billlza/q-periapt/actions/runs/49053859296",
+          "created_at": "2026-12-13T01:58:11Z",
+          "run_attempt": 1
+        },
+        {
+          "id": 49053859322,
+          "name": "Installed Windows Continuity lifecycle",
+          "event": "pull_request",
+          "path": ".github/workflows/continuity-windows-package.yml",
+          "head_sha": "fe518f8a4a613f3792e91b3b9564b3ad207d1133",
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/billlza/q-periapt/actions/runs/49053859322",
+          "created_at": "2026-12-13T01:58:11Z",
+          "run_attempt": 1
+        },
+        {
+          "id": 49053859458,
+          "name": "Continuity reference account",
+          "event": "pull_request",
+          "path": ".github/workflows/reference-account.yml",
+          "head_sha": "fe518f8a4a613f3792e91b3b9564b3ad207d1133",
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/billlza/q-periapt/actions/runs/49053859458",
+          "created_at": "2026-12-13T01:58:11Z",
+          "run_attempt": 1
+        },
+        {
+          "id": 49053859333,
+          "name": "ci",
+          "event": "pull_request",
+          "path": ".github/workflows/ci.yml",
+          "head_sha": "fe518f8a4a613f3792e91b3b9564b3ad207d1133",
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/billlza/q-periapt/actions/runs/49053859333",
+          "created_at": "2026-12-13T01:58:11Z",
+          "run_attempt": 1
+        }
+      ]
+    },
+    {
+      "number": 235,
+      "url": "https://github.com/billlza/q-periapt/pull/235",
+      "head": "401b2d4b607b8d6b344cf190418d95cebfc54481",
+      "head_ref": "dependabot/cargo/rustls-0.23.48",
+      "base": "64512185129f566ad81101b4a3ece18686e76fec",
+      "tree": "5bbd39a5bfb9bc8ad65c7169e6c68ec6a57a6611",
+      "parents": [
+        "c69d676c946d6a5ed73cb9f65b3d0bee10866b9d",
+        "64512185129f566ad81101b4a3ece18686e76fec"
+      ],
+      "tree_matches_local": true,
+      "mergeable": true,
+      "mergeable_state": "blocked",
+      "workflow_count": 6,
+      "workflows": [
+        {
+          "id": 49053860817,
+          "name": "Continuity reference account",
+          "event": "pull_request",
+          "path": ".github/workflows/reference-account.yml",
+          "head_sha": "401b2d4b607b8d6b344cf190418d95cebfc54481",
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/billlza/q-periapt/actions/runs/49053860817",
+          "created_at": "2026-12-13T01:58:12Z",
+          "run_attempt": 1
+        },
+        {
+          "id": 49053860790,
+          "name": "Continuity focused regressions",
+          "event": "pull_request",
+          "path": ".github/workflows/continuity-regression.yml",
+          "head_sha": "401b2d4b607b8d6b344cf190418d95cebfc54481",
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/billlza/q-periapt/actions/runs/49053860790",
+          "created_at": "2026-12-13T01:58:12Z",
+          "run_attempt": 1
+        },
+        {
+          "id": 49053860727,
+          "name": "CodeQL",
+          "event": "pull_request",
+          "path": ".github/workflows/codeql.yml",
+          "head_sha": "401b2d4b607b8d6b344cf190418d95cebfc54481",
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/billlza/q-periapt/actions/runs/49053860727",
+          "created_at": "2026-12-13T01:58:12Z",
+          "run_attempt": 1
+        },
+        {
+          "id": 49053860721,
+          "name": "Installed Windows Continuity lifecycle",
+          "event": "pull_request",
+          "path": ".github/workflows/continuity-windows-package.yml",
+          "head_sha": "401b2d4b607b8d6b344cf190418d95cebfc54481",
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/billlza/q-periapt/actions/runs/49053860721",
+          "created_at": "2026-12-13T01:58:12Z",
+          "run_attempt": 1
+        },
+        {
+          "id": 49053860722,
+          "name": "Directory lease contract",
+          "event": "pull_request",
+          "path": ".github/workflows/directory-lease-contract.yml",
+          "head_sha": "401b2d4b607b8d6b344cf190418d95cebfc54481",
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/billlza/q-periapt/actions/runs/49053860722",
+          "created_at": "2026-12-13T01:58:12Z",
+          "run_attempt": 1
+        },
+        {
+          "id": 49053860842,
+          "name": "ci",
+          "event": "pull_request",
+          "path": ".github/workflows/ci.yml",
+          "head_sha": "401b2d4b607b8d6b344cf190418d95cebfc54481",
+          "status": "queued",
+          "conclusion": null,
+          "html_url": "https://github.com/billlza/q-periapt/actions/runs/49053860842",
+          "created_at": "2026-12-13T01:58:12Z",
+          "run_attempt": 1
+        }
+      ]
+    }
+  ]
+}

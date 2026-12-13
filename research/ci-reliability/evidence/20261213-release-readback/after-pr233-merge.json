@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "observed_at": "2026-12-13 01:53:33 UTC",
+  "repository": "billlza/q-periapt",
+  "read_only": true,
+  "main": "64512185129f566ad81101b4a3ece18686e76fec",
+  "merged_pr": {
+    "number": 233,
+    "head": "02a21ef7a5e04bd4f2eacfb0cdb29c1bbe5e1b0e",
+    "merged": true,
+    "merge_commit_sha": "64512185129f566ad81101b4a3ece18686e76fec",
+    "state": "closed"
+  },
+  "pr232": {
+    "head": "c91a2c5fc502ec6b50579dc663eb76f14010cb7f",
+    "base_snapshot": "a0f4d3bccd960288c9c43040a3e429fe04bb6415",
+    "mergeable": true,
+    "mergeable_state": "behind",
+    "ahead_by": 7,
+    "behind_by": 2,
+    "prior_head_checks": "readiness-refresh-0153.json",
+    "recommendation": "Normal protected merge with expected head SHA is legitimate based on 33 required successes, complete CodeQL and relevant platform/durable tests. GitHub reports behind current main; the normal merge API must enforce any current-main branch rule. No bypass."
+  }
+}
