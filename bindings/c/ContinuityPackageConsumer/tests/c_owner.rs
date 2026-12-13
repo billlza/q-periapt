@@ -23,6 +23,22 @@ struct CProcess {
     stdout: PathBuf,
     stderr: PathBuf,
 }
+impl CProcess {
+    fn observe<T, E: std::fmt::Debug>(
+        &mut self,
+        result: std::result::Result<T, E>,
+    ) -> std::result::Result<T, E> {
+        // The protocol can fail before finish_server is reached. Retain only
+        // the peer's bounded command streams before its owned fixture drops.
+        fixture::peer_result(
+            result,
+            &mut self.child,
+            &self.label,
+            self.started,
+            &[self.stdout.clone(), self.stderr.clone()],
+        )
+    }
+}
 fn start(path: &Path, label: &str, arguments: &[OsString]) -> Result<CProcess> {
     let client =
         PathBuf::from(std::env::var_os("QPERIAPT_C_OWNER_CLIENT").ok_or("C client missing")?);
@@ -78,6 +94,22 @@ fn finish(mut process: CProcess) -> Result<String> {
 }
 fn run(path: &Path, label: &str, arguments: &[OsString]) -> Result<String> {
     finish(start(path, label, arguments)?)
+}
+fn run_peer(
+    path: &Path,
+    label: &str,
+    arguments: &[OsString],
+    peer: &mut fixture::OwnedChild,
+    peer_log: &Path,
+) -> Result<String> {
+    let started = Instant::now();
+    fixture::peer_result(
+        run(path, label, arguments),
+        peer,
+        label,
+        started,
+        &[peer_log.to_owned()],
+    )
 }
 fn id(text: &str) -> Result<[u8; 32]> {
     if text.len() != 65 || !text.ends_with('\n') {
@@ -141,7 +173,7 @@ fn c_client_owns_installed_connection_rekeys_and_reconciles_exact_delivery() -> 
     let request = p::InitiationId::generate()?;
     fixture::store(path, "initiation", request.as_bytes())?;
     let (mut server, address) = fixture::spawn(&setup.responder, 20, "bootstrap")?;
-    let session = id(&run(
+    let session = id(&run_peer(
         path,
         "connect",
         &args(
@@ -149,6 +181,8 @@ fn c_client_owns_installed_connection_rekeys_and_reconciles_exact_delivery() -> 
             path,
             &[address.to_string(), fixture::hex(request.as_bytes())],
         ),
+        &mut server,
+        &setup.responder.join("peer-20.log"),
     )?)?;
     assert!(fixture::wait(&mut server)?.success());
     assert_eq!(fixture::array::<32>(&setup.responder, "session")?, session);
@@ -163,7 +197,7 @@ fn c_client_owns_installed_connection_rekeys_and_reconciles_exact_delivery() -> 
     let message_hex = fixture::hex(&message);
     let (mut server, address) = fixture::spawn(&setup.responder, 21, "crash-after-application")?;
     assert_eq!(
-        run(
+        run_peer(
             path,
             "uncertain-send",
             &args(
@@ -174,7 +208,9 @@ fn c_client_owns_installed_connection_rekeys_and_reconciles_exact_delivery() -> 
                     session_hex.clone(),
                     message_hex.clone()
                 ]
-            )
+            ),
+            &mut server,
+            &setup.responder.join("peer-21.log"),
         )?,
         "delivery-unknown-committed\n"
     );
@@ -196,7 +232,7 @@ fn c_client_owns_installed_connection_rekeys_and_reconciles_exact_delivery() -> 
 
     let (mut server, address) = fixture::spawn(&setup.responder, 22, "application")?;
     assert_eq!(
-        run(
+        run_peer(
             path,
             "exact-resend",
             &args(
@@ -207,7 +243,9 @@ fn c_client_owns_installed_connection_rekeys_and_reconciles_exact_delivery() -> 
                     session_hex.clone(),
                     message_hex.clone()
                 ]
-            )
+            ),
+            &mut server,
+            &setup.responder.join("peer-22.log"),
         )?,
         "consumed\n"
     );
@@ -220,10 +258,12 @@ fn c_client_owns_installed_connection_rekeys_and_reconciles_exact_delivery() -> 
     )?;
     let (mut server, address) = fixture::spawn(&setup.responder, 23, "rekey")?;
     assert_eq!(
-        run(
+        run_peer(
             path,
             "rekey",
-            &args("rekey", path, &[address.to_string(), session_hex.clone()])
+            &args("rekey", path, &[address.to_string(), session_hex.clone()]),
+            &mut server,
+            &setup.responder.join("peer-23.log"),
         )?,
         "rekey-1-confirmed\n"
     );
@@ -283,14 +323,16 @@ fn c_client_owns_installed_connection_rekeys_and_reconciles_exact_delivery() -> 
     drop(listener);
     let (mut server, address) = fixture::spawn(&setup.responder, 24, "application")?;
     assert_eq!(
-        run(
+        run_peer(
             path,
             "resume-cancelled",
             &args(
                 "send",
                 path,
                 &[address.to_string(), session_hex.clone(), next_hex.clone()]
-            )
+            ),
+            &mut server,
+            &setup.responder.join("peer-24.log"),
         )?,
         "consumed\n"
     );
@@ -675,11 +717,21 @@ fn device_parent_workload(configured: bool) -> Result<()> {
     Ok(())
 }
 fn finish_server(mut process: CProcess, exit: i32) -> Result<String> {
-    let status = fixture::wait(&mut process.child)?;
+    let status = fixture::process_wait::wait_observed(
+        &mut process.child,
+        &process.label,
+        process.started,
+        &[("stdout", &process.stdout), ("stderr", &process.stderr)],
+    )?;
     let stdout = log(&process.stdout)?;
     let stderr = log(&process.stderr)?;
     if status.code() != Some(exit) || !stderr.is_empty() {
-        return Err(format!("C server exit {status}, expected {exit}: {stdout}; {stderr}").into());
+        return Err(format!(
+            "C server failed: command={}; elapsed_ms={}; exit {status}, expected {exit}: {stdout}; {stderr}",
+            process.label,
+            process.started.elapsed().as_millis(),
+        )
+        .into());
     }
     Ok(stdout
         .split_once('\n')
@@ -749,10 +801,10 @@ fn c_server_preserves_callback_failures_unknown_commits_replay_and_rekey() -> Re
     let endpoint =
         ConnectionEndpoint::client(&peer.context, peer.credentials(), fixture::tls_limits())?;
     let name = peer.peer_name.clone();
-    let (server, address) = start_server(path, "server-bootstrap", "bootstrap", None)?;
+    let (mut server, address) = start_server(path, "server-bootstrap", "bootstrap", None)?;
     let initial = p::InitiationId::generate()?;
-    let session = endpoint
-        .establish(
+    let session = server
+        .observe(endpoint.establish(
             peer.actor()?,
             initial,
             Run {
@@ -762,7 +814,7 @@ fn c_server_preserves_callback_failures_unknown_commits_replay_and_rekey() -> Re
                 limits: fixture::limits(),
             },
             fixture::now,
-        )?
+        ))?
         .session;
     assert_eq!(
         finish_server(server, 0)?,
@@ -822,10 +874,14 @@ fn c_server_preserves_callback_failures_unknown_commits_replay_and_rekey() -> Re
         } else {
             fixture::effect(path, session, message, PAYLOAD)?;
         }
-        let (server, address) =
+        let (mut server, address) =
             start_server(path, &format!("server-retry-{ordinal}"), "message", None)?;
         assert_eq!(
-            fixture::send(&mut peer, &endpoint, address, session, message, PAYLOAD)?.consumption,
+            server
+                .observe(fixture::send(
+                    &mut peer, &endpoint, address, session, message, PAYLOAD,
+                ))?
+                .consumption,
             Consumption::Confirmed
         );
         assert_eq!(
@@ -891,9 +947,13 @@ fn c_server_preserves_callback_failures_unknown_commits_replay_and_rekey() -> Re
         4
     );
     recovered.close();
-    let (server, address) = start_server(path, "server-duplicate", "message", None)?;
+    let (mut server, address) = start_server(path, "server-duplicate", "message", None)?;
     assert_eq!(
-        fixture::send(&mut peer, &endpoint, address, session, duplicate, PAYLOAD)?.consumption,
+        server
+            .observe(fixture::send(
+                &mut peer, &endpoint, address, session, duplicate, PAYLOAD,
+            ))?
+            .consumption,
         Consumption::Confirmed
     );
     assert_eq!(
@@ -901,7 +961,7 @@ fn c_server_preserves_callback_failures_unknown_commits_replay_and_rekey() -> Re
         server_event(session, *duplicate.as_bytes(), true, 0, 0)
     );
     fixture::effect(path, session, duplicate, PAYLOAD)?;
-    let (server, address) = start_server(path, "server-rekey", "rekey", Some(session))?;
+    let (mut server, address) = start_server(path, "server-rekey", "rekey", Some(session))?;
     let control = p::control_transport::ControlEndpoint::client(
         &peer.context,
         session,
@@ -910,7 +970,7 @@ fn c_server_preserves_callback_failures_unknown_commits_replay_and_rekey() -> Re
     )?;
     let (service, signer) = peer.service.parts()?;
     let (journal, _) = service.stores()?;
-    let completed = control.run(
+    let completed = server.observe(control.run(
         p::control_transport::Session {
             journal,
             context: &peer.context,
@@ -924,7 +984,7 @@ fn c_server_preserves_callback_failures_unknown_commits_replay_and_rekey() -> Re
             limits: fixture::limits(),
         },
         fixture::now,
-    )?;
+    ))?;
     assert_eq!(completed.epoch, 1);
     assert_eq!(finish_server(server, 0)?, "server-rekey-1\n");
     let last = peer
@@ -933,9 +993,13 @@ fn c_server_preserves_callback_failures_unknown_commits_replay_and_rekey() -> Re
         .0
         .next_message_id(&peer.context, session, fixture::now()?)?;
     messages.push(*last.as_bytes());
-    let (server, address) = start_server(path, "server-after-rekey", "message", None)?;
+    let (mut server, address) = start_server(path, "server-after-rekey", "message", None)?;
     assert_eq!(
-        fixture::send(&mut peer, &endpoint, address, session, last, PAYLOAD)?.consumption,
+        server
+            .observe(fixture::send(
+                &mut peer, &endpoint, address, session, last, PAYLOAD,
+            ))?
+            .consumption,
         Consumption::Confirmed
     );
     assert_eq!(

@@ -1079,38 +1079,49 @@ pub(crate) fn peer_result<T, E: std::fmt::Debug>(
     logs: &[PathBuf],
 ) -> std::result::Result<T, E> {
     if let Err(error) = &result {
-        eprintln!(
+        let mut output = io::stderr();
+        let _ = writeln!(
+            output,
             "PUBLIC_SERVICE_PEER_FAILURE stage={stage} elapsed_ms={} parent_error={error:?} peer_status={:?}",
             started.elapsed().as_millis(),
             child.0.try_wait()
         );
         for path in logs {
             let captured = (|| -> io::Result<(Vec<u8>, bool)> {
+                if !fs::symlink_metadata(path)?.is_file() {
+                    return Err(io::Error::other("peer diagnostic is not a regular file"));
+                }
                 let file = fs::File::open(path)?;
                 if !file.metadata()?.is_file() {
                     return Err(io::Error::other("peer diagnostic is not a regular file"));
                 }
                 let mut bytes = Vec::new();
-                file.take(65537).read_to_end(&mut bytes)?;
-                let truncated = bytes.len() > 65536;
-                bytes.truncate(65536);
+                file.take(65_537).read_to_end(&mut bytes)?;
+                let truncated = bytes.len() > 65_536;
+                bytes.truncate(65_536);
                 Ok((bytes, truncated))
             })();
             match captured {
-                Ok((bytes, truncated)) => eprintln!(
-                    "PUBLIC_SERVICE_PEER_LOG stage={stage} path={} truncated={truncated}: {}",
-                    path.display(),
-                    String::from_utf8_lossy(&bytes)
-                ),
-                Err(error) => eprintln!(
-                    "PUBLIC_SERVICE_PEER_LOG stage={stage} path={} read_error={error}",
-                    path.display()
-                ),
+                Ok((bytes, truncated)) => {
+                    let _ = writeln!(
+                        output,
+                        "PUBLIC_SERVICE_PEER_LOG stage={stage} path={} truncated={truncated}: {}",
+                        path.display(),
+                        String::from_utf8_lossy(&bytes)
+                    );
+                }
+                Err(error) => {
+                    let _ = writeln!(
+                        output,
+                        "PUBLIC_SERVICE_PEER_LOG stage={stage} path={} read_error={error}",
+                        path.display()
+                    );
+                }
             }
         }
     }
-    // Diagnostics must retain the original transport error and its retry count.
-    // Child ownership and the existing process deadline remain unchanged.
+    // Keep the exact result, original deadlines and kill/reap owner. Reporting
+    // failures cannot replace the protocol error or grant a successful outcome.
     result
 }
 fn child(path: &Path, attempt: u8, mode: &str) -> Result<OwnedChild> {

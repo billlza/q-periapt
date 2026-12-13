@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "repository": "billlza/q-periapt",
+  "scope": "Original Windows lifecycle failure streams and diagnostic coverage; no successful rerun or root-cause claim.",
+  "observations": [
+    {
+      "pr": 240,
+      "head": "95617bd9a4213dbf412b39b3a66d68074c0091ad",
+      "run": 49128513240,
+      "job": 151162796086,
+      "artifact": 16689571261,
+      "profile": "debug",
+      "prefix": "debug-owner-runtime",
+      "sha256": "9c1935c35cd9ed3be4a5ff896d37ee10d9aba188147d6c878a30855b490e8dab",
+      "c_owner_blob": "6751f9bc126d81ec9d7d7f135d42cd2c48dec5f2",
+      "artifact_zip_bytes": 5032661,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/49128513240/job/151162796086",
+      "retained": {
+        "pr240-debug-owner-runtime.stdout.gz": {
+          "archive_member": "debug-owner-runtime.stdout",
+          "raw_sha256": "525d7b6c23058e70492b1cb530a49dc47b245939192d0d95563f64bfe5e9596e",
+          "raw_bytes": 1267,
+          "file_sha256": "c3c3528410b34fe880d3a575f086205faf08c96d935a43dcaa6fd30b6e7f3c95"
+        },
+        "pr240-debug-owner-runtime.stderr.gz": {
+          "archive_member": "debug-owner-runtime.stderr",
+          "raw_sha256": "29d63c12acd27cc4540de1bbb1c534b9f9ec210025d7e18026bc54acf18fcc94",
+          "raw_bytes": 4807,
+          "file_sha256": "71141c35f8fee8ea6d197371c6d911e96c0a639ec7d152c82b51e9bad2bed544"
+        },
+        "pr240-debug-owner-runtime.json": {
+          "archive_member": "debug-owner-runtime.json",
+          "raw_sha256": "72be027c7b742ca6a387e8ad43105985072c4ce8752ee72a19cebfa5b7710ae1",
+          "raw_bytes": 197,
+          "file_sha256": "72be027c7b742ca6a387e8ad43105985072c4ce8752ee72a19cebfa5b7710ae1"
+        }
+      },
+      "checkout_commit": "e85521ec10a8be33d143627d715c680acd1e26e4",
+      "command": {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--test",
+          "c_owner",
+          "--",
+          "--nocapture"
+        ],
+        "cwd": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\qpc-installed-windows-9svth3tf\\consumer",
+        "returncode": 101
+      },
+      "test_result": "test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 168.97s",
+      "failed_tests": [
+        "c_server_preserves_callback_failures_unknown_commits_replay_and_rekey"
+      ],
+      "errors": [
+        "Error: Connection(Timeout)"
+      ],
+      "deadline_probe": [
+        "listener/TLS probe: serve=20033 ms, connected=15.0007259s, socket read=20.0323983s (Ok(0)), reaped=20.3544159s since readiness"
+      ]
+    },
+    {
+      "pr": 235,
+      "head": "5f59eef927d28b88adab1adcaefa3e0ad770bf03",
+      "run": 49128902136,
+      "job": 151174409432,
+      "artifact": 16690472679,
+      "profile": "debug",
+      "prefix": "debug-owner-runtime",
+      "sha256": "6aefc9a5aae90b4d22b668467921aaf083d0ff0f4fdcb9826e01f4f955a4ccc6",
+      "c_owner_blob": "41e5b10df17191b46dedd597e8f3e76e80e78b2f",
+      "artifact_zip_bytes": 5033182,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/49128902136/job/151174409432",
+      "retained": {
+        "pr235-debug-owner-runtime.stdout.gz": {
+          "archive_member": "debug-owner-runtime.stdout",
+          "raw_sha256": "da88a92b87365acde0690289214017eb0fdbb12237a9229ab9d96bca1174df77",
+          "raw_bytes": 1591,
+          "file_sha256": "33c702f5da75e8d1cd4267d1fac99b4cbd89488d727191cd8f11cbadf0d99ca9"
+        },
+        "pr235-debug-owner-runtime.stderr.gz": {
+          "archive_member": "debug-owner-runtime.stderr",
+          "raw_sha256": "16c6dd251b27bf3b31ca56cf9193d2d4708d81b450f1047f331b0619e86c213f",
+          "raw_bytes": 5254,
+          "file_sha256": "cda4c249dc559b7f4629026062e44b936e839685e3c0653b46a9d7327e4a17ee"
+        },
+        "pr235-debug-owner-runtime.json": {
+          "archive_member": "debug-owner-runtime.json",
+          "raw_sha256": "772820c2826735e35351e225aa0912a86e6ef780d5e43d7217bdee412cfaa7ab",
+          "raw_bytes": 197,
+          "file_sha256": "772820c2826735e35351e225aa0912a86e6ef780d5e43d7217bdee412cfaa7ab"
+        }
+      },
+      "checkout_commit": "0f423bcd4c10dfe8c3c860ec02d1c870e3592f11",
+      "command": {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--test",
+          "c_owner",
+          "--",
+          "--nocapture"
+        ],
+        "cwd": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\qpc-installed-windows-x5clelvj\\consumer",
+        "returncode": 101
+      },
+      "test_result": "test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 209.83s",
+      "failed_tests": [
+        "c_client_owns_installed_connection_rekeys_and_reconciles_exact_delivery"
+      ],
+      "errors": [
+        "Error: \"C client failed: exit code: 1; stdout=; stderr=C owner status 303: Continuity deadline expired; reconcile local target\\n\""
+      ],
+      "deadline_probe": [
+        "listener/TLS probe: serve=20019 ms, connected=15.0007433s, socket read=20.0142394s (Ok(0)), reaped=20.3500557s since readiness"
+      ]
+    },
+    {
+      "pr": 220,
+      "head": "c7a8e03a7013e96a2e1f3cc61dcfe37cfa73b886",
+      "run": 49007549948,
+      "job": 150742615250,
+      "artifact": 16633195910,
+      "profile": "release",
+      "prefix": "release-owned-runtime",
+      "sha256": "ae42d0a14980b04275f36dfae93b3856b8a6a08739f367a342b4ac885c9201d4",
+      "artifact_zip_bytes": 19440493,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/49007549948/job/150742615250",
+      "retained": {
+        "pr220-release-owned-runtime.stdout.gz": {
+          "archive_member": "release-owned-runtime.stdout",
+          "raw_sha256": "efc30bf386c7b4502e868a8a97182829249cfbe47e5f91d74c92630bec7ad2d9",
+          "raw_bytes": 424,
+          "file_sha256": "e1f1fe05a47f55300d86a30e12e6c53f6d378b4e79cc6d89d50fabf4d07be1df"
+        },
+        "pr220-release-owned-runtime.stderr.gz": {
+          "archive_member": "release-owned-runtime.stderr",
+          "raw_sha256": "c16702c1a120cc42737db2f7403473bc14e4fa8f527d011bb5d3bb27a4d69c69",
+          "raw_bytes": 775,
+          "file_sha256": "5f498f69ef94b753e903ef2c6bc645f3bdeea0be4c38dffd1dfb14e08d58fd73"
+        },
+        "pr220-release-owned-runtime.json": {
+          "archive_member": "release-owned-runtime.json",
+          "raw_sha256": "d82d00000458bedf35804efa869bfe62f4723242a48e3a51385e6a215aa71d4e",
+          "raw_bytes": 219,
+          "file_sha256": "d82d00000458bedf35804efa869bfe62f4723242a48e3a51385e6a215aa71d4e"
+        }
+      },
+      "checkout_commit": "bf96695c7cb9f3d2e9d45e72c781cba66c980750",
+      "command": {
+        "argv": [
+          "cargo",
+          "test",
+          "--locked",
+          "--test",
+          "owned_connection",
+          "--release",
+          "--",
+          "--nocapture"
+        ],
+        "cwd": "C:\\Users\\runneradmin\\AppData\\Local\\Temp\\qpc-installed-windows-9h1h732i\\consumer",
+        "returncode": 101
+      },
+      "test_result": "test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 31.84s",
+      "failed_tests": [
+        "owned_services_connect_restart_rekey_and_reconcile_unknown_delivery"
+      ],
+      "errors": [
+        "Error: RetryExhausted { attempts: 8, last: Io(Custom { kind: TimedOut, error: \"TCP connection deadline expired\" }) }"
+      ],
+      "deadline_probe": [],
+      "preceding_c_owner_result": "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 138.49s"
+    }
+  ],
+  "findings": [
+    "PR 240 failed in a Rust client to the installed C server with Connection(Timeout); nine of ten tests passed. The listener-plus-TLS deadline control itself passed at 20033 ms.",
+    "PR 235 failed in the installed C client with ABI status 303 / Continuity deadline expired; nine of ten tests passed. The listener-plus-TLS deadline control passed at 20019 ms.",
+    "Both new jobs used default libtest scheduling. Their original artifacts do not identify the precise failing protocol phase or retain the opposite peer command logs after its fixture was dropped.",
+    "The PR heads and tested merge checkouts have identical c_owner.rs blobs. The failure data is associated with the merge checkout, not presented as a direct-head qualification.",
+    "PR 220 is a separate observed failure: the standalone Rust owned_connection release suite exhausted eight TCP connects; its earlier ten-case C owner suite succeeded.",
+    "The three timeout layers and failing tests differ. A common product defect or scheduler contention has not been established by these streams."
+  ],
+  "diagnostic_patch": {
+    "base_head": "95617bd9a4213dbf412b39b3a66d68074c0091ad",
+    "path": "bindings/c/ContinuityPackageConsumer/tests/c_owner.rs",
+    "change": "Retain bounded opposite-peer command logs, label, status and elapsed time on each success-required client/server operation failure before fixture cleanup. Keep the original typed result and child owner.",
+    "unchanged": [
+      "product code",
+      "protocol and process deadlines",
+      "retry counts",
+      "libtest scheduling",
+      "all ten original tests",
+      "all original success assertions"
+    ],
+    "local_validation": {
+      "git_diff_check": "passed",
+      "windows_python_contracts": {
+        "command": "python -m unittest discover -s artifact -p 'test_continuity_windows_*.py'",
+        "passed": 34,
+        "failed": 0
+      }
+    },
+    "native_validation": "Not run locally: this container has no rustc, cargo or native Windows execution. Existing Windows CI remains necessary."
+  }
+}

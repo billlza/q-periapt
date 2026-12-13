@@ -1,0 +1,74 @@
+[
+  {
+    "case": "witness-attempt-0",
+    "kind": 1,
+    "fault": null,
+    "command_id": "5325ce6379d8467208bb41958d19b69fea3988438e142e8f4ea3047ffdcd8d86",
+    "challenge": "28230623b500fcebf4696a5185f25d93c4b36d0bb8cb7b81bcae6c7902bb0315",
+    "request_sha256": "5ba8817e04110e72b109746f2ff240ea2dc8ec58093d529e5216180a9b2d7585",
+    "native_status": 1,
+    "signed_reply_sha256": "ece6403418be03c8a7aec595a83f4eb2a4349db84cc7c3cf6ddf9a0c085626ad",
+    "delivery": "sent",
+    "transport_reply_sha256": "ece6403418be03c8a7aec595a83f4eb2a4349db84cc7c3cf6ddf9a0c085626ad"
+  },
+  {
+    "case": "witness-attempt-1",
+    "kind": 1,
+    "fault": null,
+    "command_id": "5325ce6379d8467208bb41958d19b69fea3988438e142e8f4ea3047ffdcd8d86",
+    "challenge": "7e23ee2fb7610375756c180bbb80030f0b5c78e67e57459b1b9d611586e30be1",
+    "request_sha256": "4180c58fddab52242a661a6db9b7dcab650f1e6db6ec2f805a5c6c9b64095c2d",
+    "native_status": 1,
+    "signed_reply_sha256": "25ed2843b7740c5ea3715f7c5e0fe6480239ba1a4046fc672bcfbd157b222e5d",
+    "delivery": "sent",
+    "transport_reply_sha256": "25ed2843b7740c5ea3715f7c5e0fe6480239ba1a4046fc672bcfbd157b222e5d"
+  },
+  {
+    "case": "witness-attempt-2",
+    "kind": 4,
+    "fault": null,
+    "command_id": "bd1da5c416443f7bf0db4f03415b15fa2de30aba94bb577a3a5e1b340f73a7d9",
+    "challenge": "b910df6acd87c5328befb43a618cf0470b0506c964254c183a3f65c381b459ff",
+    "request_sha256": "16de48df4538a434a54c4cb38b7e0a7e6a9249af21fc6802f3418634fbb8d340",
+    "native_status": 1,
+    "signed_reply_sha256": "aca4ba4edbaa05f8fd2285c496edc43207cf10092aff2dbb401b50f66d3ba42b",
+    "delivery": "sent",
+    "transport_reply_sha256": "aca4ba4edbaa05f8fd2285c496edc43207cf10092aff2dbb401b50f66d3ba42b"
+  },
+  {
+    "case": "witness-attempt-3",
+    "kind": 1,
+    "fault": null,
+    "command_id": "5325ce6379d8467208bb41958d19b69fea3988438e142e8f4ea3047ffdcd8d86",
+    "challenge": "8b690a94040ae92dd00aaf483a53e61c03d7350fc56c9a7681c8841768049a45",
+    "request_sha256": "179259ac578d6831a5ae9328690148fdb69607e624760a0756ca16bfc7b7de0a",
+    "native_status": 1,
+    "signed_reply_sha256": "a9ef73c3a6d7ed569f4f4be3b164f828d9f0f28e5f0074006c576edea192a687",
+    "delivery": "sent",
+    "transport_reply_sha256": "a9ef73c3a6d7ed569f4f4be3b164f828d9f0f28e5f0074006c576edea192a687"
+  },
+  {
+    "case": "witness-attempt-4",
+    "kind": 4,
+    "fault": null,
+    "command_id": "bd1da5c416443f7bf0db4f03415b15fa2de30aba94bb577a3a5e1b340f73a7d9",
+    "challenge": "89e64b21d4bec8ce7182dbe2af85f080a9986638bd68be619ddbffff06f20648",
+    "request_sha256": "c5f35fdec432f6a559d5f7b3f120c57ab8dbdda41dd32687ee3f6e307aff2f96",
+    "native_status": 1,
+    "signed_reply_sha256": "2f8eb78a70bed696900e303229ceb318957aeaecde2aae9645dee92babb5ec7a",
+    "delivery": "sent",
+    "transport_reply_sha256": "2f8eb78a70bed696900e303229ceb318957aeaecde2aae9645dee92babb5ec7a"
+  },
+  {
+    "case": "witness-attempt-5",
+    "kind": 1,
+    "fault": null,
+    "command_id": "5325ce6379d8467208bb41958d19b69fea3988438e142e8f4ea3047ffdcd8d86",
+    "challenge": "0ff41ac53cb402ab57ee85201dfa5f89c96c66b066fbff51c41b208d1a50c880",
+    "request_sha256": "b28e9d4f497af5b9b6f3caec3eba82330262a05052a8767b3405f28faeb38af6",
+    "native_status": 1,
+    "signed_reply_sha256": "945778cb31b9ec232a9a556bd232657b70d7859040b2a1cba9c71b76ec59853d",
+    "delivery": "sent",
+    "transport_reply_sha256": "945778cb31b9ec232a9a556bd232657b70d7859040b2a1cba9c71b76ec59853d"
+  }
+]

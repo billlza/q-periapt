@@ -1,0 +1,211 @@
+{
+  "android_attempts": [
+    {
+      "attempt": 1,
+      "download_hosts": [
+        "repo.maven.apache.org"
+      ],
+      "explicit_429_count": 15,
+      "gradle_failed_after_seconds": 11,
+      "profile": "api23-4k",
+      "remaining_timeout_seconds": 899,
+      "returncode": 1,
+      "stdout_bytes": 281,
+      "stdout_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+      "stdout_source_member": "sdk-android-package/full-attempt-1.stdout",
+      "stdout_task_lines": []
+    },
+    {
+      "attempt": 2,
+      "download_hosts": [
+        "repo.maven.apache.org"
+      ],
+      "explicit_429_count": 15,
+      "gradle_failed_after_seconds": 6,
+      "profile": "api23-4k",
+      "remaining_timeout_seconds": 878,
+      "returncode": 1,
+      "stdout_bytes": 281,
+      "stdout_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+      "stdout_source_member": "sdk-android-package/full-attempt-2.stdout",
+      "stdout_task_lines": []
+    },
+    {
+      "attempt": 3,
+      "download_hosts": [
+        "repo.maven.apache.org"
+      ],
+      "explicit_429_count": 15,
+      "gradle_failed_after_seconds": 6,
+      "profile": "api23-4k",
+      "remaining_timeout_seconds": 851,
+      "returncode": 1,
+      "stdout_bytes": 281,
+      "stdout_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+      "stdout_source_member": "sdk-android-package/full-attempt-3.stdout",
+      "stdout_task_lines": []
+    },
+    {
+      "attempt": 1,
+      "download_hosts": [
+        "repo.maven.apache.org"
+      ],
+      "explicit_429_count": 15,
+      "gradle_failed_after_seconds": 11,
+      "profile": "api35-16k",
+      "remaining_timeout_seconds": 899,
+      "returncode": 1,
+      "stdout_bytes": 281,
+      "stdout_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+      "stdout_source_member": "sdk-android-package/full-attempt-1.stdout",
+      "stdout_task_lines": []
+    },
+    {
+      "attempt": 2,
+      "download_hosts": [
+        "repo.maven.apache.org"
+      ],
+      "explicit_429_count": 15,
+      "gradle_failed_after_seconds": 6,
+      "profile": "api35-16k",
+      "remaining_timeout_seconds": 878,
+      "returncode": 1,
+      "stdout_bytes": 281,
+      "stdout_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+      "stdout_source_member": "sdk-android-package/full-attempt-2.stdout",
+      "stdout_task_lines": []
+    },
+    {
+      "attempt": 3,
+      "download_hosts": [
+        "repo.maven.apache.org"
+      ],
+      "explicit_429_count": 15,
+      "gradle_failed_after_seconds": 6,
+      "profile": "api35-16k",
+      "remaining_timeout_seconds": 850,
+      "returncode": 1,
+      "stdout_bytes": 281,
+      "stdout_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+      "stdout_source_member": "sdk-android-package/full-attempt-3.stdout",
+      "stdout_task_lines": []
+    }
+  ],
+  "android_interpretation": "All six attempts failed before Gradle product tasks; both final stderr files equal attempt 3. The bounded retry classifier ran all three attempts and did not exhaust the shared 900-second budget.",
+  "classification": "Maven Central HTTP 429 during Gradle classpath configuration",
+  "kotlin": {
+    "codeql_version": "2.27.6",
+    "dependency": "org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.21",
+    "diagnostic_lines": [
+      {
+        "line_1based": 1816,
+        "text": "2026-12-13T15:59:28.9435573Z    > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21."
+      },
+      {
+        "line_1based": 1820,
+        "text": "2026-12-13T15:59:28.9438986Z          > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.21."
+      },
+      {
+        "line_1based": 1822,
+        "text": "2026-12-13T15:59:28.9441753Z                > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.4.21/kotlin-gradle-plugins-bom-2.4.21.pom'."
+      },
+      {
+        "line_1based": 1823,
+        "text": "2026-12-13T15:59:28.9442755Z                   > Received status code 429 from server: Too Many Requests"
+      },
+      {
+        "line_1based": 1831,
+        "text": "2026-12-13T15:59:28.9446586Z BUILD FAILED in 11s"
+      }
+    ],
+    "job_id": 151125842940,
+    "kotlin_plugin_version": "2.4.21",
+    "phase": "Gradle root-project classpath configuration before Kotlin compilation or CodeQL extraction",
+    "rust_release_build_completed": true,
+    "unsupported_kotlin_compiler_failure_observed": false
+  },
+  "retry_count_changed": false,
+  "same_head_rerun_status_at_diagnosis": "Requested once for each of the three jobs; GitHub returned HTTP 403 because the containing workflows were still running. No rerun began.",
+  "schema": 1,
+  "source_code_changed": false,
+  "source_comparison": {
+    "android_job_diff": "Only setup-python and setup-android action pins differ inside the compared Android runtime job. SDK qualification commands, budgets and product gates are identical.",
+    "gradle_dependency_cache_restored": false,
+    "gradle_wrapper_download_observed_in_all_three_jobs": true,
+    "heads": {
+      "228": "5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f",
+      "230": "4c79a6eb3dceb6e2f7e4a680ad14721ee33efe6d",
+      "240": "95617bd9a4213dbf412b39b3a66d68074c0091ad"
+    },
+    "identical_git_blobs": {
+      "artifact/android-agp-consumer/gradle.properties": "02675225a9360e1546f4cf170b9eeb442e0b77d8",
+      "artifact/android_sdk_package.py": "07b512b51e91dfab8a9c3dcbc32e362a5387b5f3",
+      "bindings/kotlin/build.gradle.kts": "6a7125c3e846bec231ba08a696959e677e832e55"
+    },
+    "same_agp_version": "9.4.1",
+    "same_gradle_version": "9.7.1",
+    "same_java_version": "21.0.13.1",
+    "same_runner_image": "ubuntu24/20261129.29"
+  },
+  "successful_android_references": [
+    {
+      "completed_at": "2026-12-13T18:08:31Z",
+      "conclusion": "success",
+      "job_id": 151141844332,
+      "pr": 230,
+      "profile": "api23-4k",
+      "run_id": 49128703515,
+      "sdk_qualification_completed_at": "2026-12-13T17:55:53Z",
+      "started_at": "2026-12-13T17:50:14Z"
+    },
+    {
+      "completed_at": "2026-12-13T18:41:01Z",
+      "conclusion": "success",
+      "job_id": 151169776213,
+      "pr": 228,
+      "profile": "api23-4k",
+      "run_id": 49129469535,
+      "sdk_qualification_completed_at": "2026-12-13T18:26:24Z",
+      "started_at": "2026-12-13T18:21:44Z"
+    },
+    {
+      "completed_at": "2026-12-13T18:08:28Z",
+      "conclusion": "success",
+      "job_id": 151141844273,
+      "pr": 230,
+      "profile": "api35-16k",
+      "run_id": 49128703515
+    },
+    {
+      "completed_at": "2026-12-13T18:43:24Z",
+      "conclusion": "success",
+      "job_id": 151169776248,
+      "pr": 228,
+      "profile": "api35-16k",
+      "run_id": 49129469535
+    }
+  ],
+  "successful_kotlin_references": [
+    {
+      "build_successful": true,
+      "codeql_version": "2.27.6",
+      "completed_at": "2026-12-13T17:02:48Z",
+      "job_id": 151128915058,
+      "kotlin_plugin_version": "2.4.21",
+      "pr": 228,
+      "results_uploaded": true,
+      "run_id": 49129469534
+    },
+    {
+      "build_successful": true,
+      "codeql_version": "2.27.4",
+      "completed_at": "2026-12-13T16:12:00Z",
+      "job_id": 151126448773,
+      "kotlin_plugin_version": "2.4.21",
+      "pr": 230,
+      "results_uploaded": true,
+      "run_id": 49128702395
+    }
+  ],
+  "time_or_output_budget_changed": false
+}

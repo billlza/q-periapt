@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/home/runner/work/q-periapt/q-periapt/artifact/android-agp-consumer/gradlew",
+    "--no-daemon",
+    "--warning-mode",
+    "fail",
+    "--project-dir",
+    "/tmp/qperiapt-android-sdk-install-9hcmhrsh/project",
+    ":app:captureSdkResolution",
+    ":app:assembleFullRelease",
+    "-PqperiaptSdkMaven=true",
+    "-PqperiaptVariant=full",
+    "-PqperiaptMavenRepository=/tmp/qperiapt-android-sdk-install-9hcmhrsh/sdk/q-periapt-android-sdk-0.2.1/maven",
+    "-PqperiaptSmokeRoot=/tmp/qperiapt-android-sdk-install-9hcmhrsh/smoke",
+    "-PqperiaptFixtureAssets=/tmp/qperiapt-android-sdk-install-9hcmhrsh/fixtures",
+    "-PqperiaptInputCapture=/home/runner/work/q-periapt/q-periapt/target/sdk-android-package/full-inputs.txt",
+    "-PqperiaptJvmCapture=/home/runner/work/q-periapt/q-periapt/target/sdk-android-package/full-jvm.json",
+    "-PqperiaptResolutionCapture=/home/runner/work/q-periapt/q-periapt/target/sdk-android-package/full-resolution.json"
+  ],
+  "attempt": 2,
+  "cwd": "/tmp/qperiapt-android-sdk-install-9hcmhrsh",
+  "returncode": 1,
+  "timeout_seconds": 878
+}
