@@ -108,10 +108,15 @@ class ContinuityPackageIdentityTests(unittest.TestCase):
         normalized = re.sub(rb', path = "[^"]+"', b"", original)
         names = ("Cargo.lock", "README.md", "LICENSE", "LICENSE-APACHE", "LICENSE-MIT", "tests/owned_connection.rs",
                  "tests/owned_connection/roster_renewal.rs", "tests/owned_connection/enrollment.rs",
-                 "tests/owned_connection/replacement.rs")
+                 "tests/owned_connection/replacement.rs", "tests/process_wait.rs",
+                 "tests/owned_connection/process_wait.rs")
         files = {name: (package.CANDIDATE / name).read_bytes() for name in names}
         files.update({"Cargo.toml": normalized, "Cargo.toml.orig": original})
         self.assertEqual(package.validate_candidate(crate(files), set(files)), files)
+        for missing in ("tests/process_wait.rs", "tests/owned_connection/process_wait.rs"):
+            incomplete = {name: data for name, data in files.items() if name != missing}
+            with self.subTest(missing=missing), self.assertRaisesRegex(ValueError, "public consumer inputs"):
+                package.validate_candidate(crate(incomplete), set(incomplete))
         changes = (
             normalized.replace(package.LIBRARY.encode(), b"q_periapt_continuity"),
             normalized.replace(b'publish = false', b'publish = true'),
