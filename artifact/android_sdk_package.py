@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import shutil
 import tempfile
+import time
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -23,6 +24,8 @@ from bounded_process import capture_output
 from claim_ledger import canonical_tree_digest, repository_paths
 from deterministic_archive import create_tar_gz, extract_tar_gz
 from evidence_io import fresh_output_directory, load_json_object_snapshot, read_regular_snapshot
+from publication_receipt_io import (normalize_safe_root, open_private_directory, require_absent_leaf_at,
+                                    write_private_bytes_noreplace_at)
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME = "q-periapt-android"
@@ -67,15 +70,114 @@ def entries(root: Path) -> dict:
     return result
 
 
-def run(args: list[str], log: Path, cwd: Path, env: dict) -> bytes:
-    with contextlib.chdir(cwd):
-        result = capture_output(args, timeout_seconds=900, maximum_stdout_bytes=16 * 1024 * 1024,
-                                maximum_stderr_bytes=8 * 1024 * 1024, environment=env)
-    log.with_suffix(".stdout").write_bytes(result.stdout)
-    log.with_suffix(".stderr").write_bytes(result.stderr)
-    write_json(log.with_suffix(".json"), {"argv": args, "cwd": str(cwd), "returncode": result.returncode})
-    require(result.returncode == 0, f"command failed ({result.returncode}); see {log}.stderr")
-    return result.stdout
+def retryable_maven_classpath_failure(stdout: bytes, stderr: bytes) -> bool:
+    """Admit only the observed Maven Central 429 during root configuration."""
+    if re.search(rb"(?im)^> Task\b|warning|deprecated|error|exception|failed", stdout):
+        return False
+    prefix, marker, rest = stderr.partition(b"* What went wrong:\n")
+    body, separator, tail = rest.partition(b"\n* Try:\n")
+    if (not marker or not separator
+            or prefix.strip() != b"FAILURE: Build failed with an exception."):
+        return False
+    lines = [line.strip() for line in body.splitlines() if line.strip()]
+    if lines[:2] != [b"A problem occurred configuring root project 'qperiapt-agp-consumer'.",
+                     b"> Could not resolve all artifacts for configuration 'classpath'."]:
+        return False
+    coordinate = rb"[A-Za-z0-9_.+-]+:[A-Za-z0-9_.+-]+:[A-Za-z0-9_.+-]+"
+    url = rb"https://repo\.maven\.apache\.org/maven2/[A-Za-z0-9_./+-]+\.pom"
+    terminal = rb"> Could not GET '" + url + rb"'\. Received status code 429 from server: Too Many Requests"
+    permitted = (
+        rb"> Could not resolve " + coordinate + rb"\.", rb"Required by:",
+        rb"buildscript of root project 'qperiapt-agp-consumer'(?: > " + coordinate + rb")*",
+        rb"> Repository MavenRepo is disabled due to earlier error below:",
+        rb"> Could not get resource '" + url + rb"'\.", terminal,
+        rb"> There are [1-9][0-9]* more failures with identical causes\.",
+    )
+    if not any(re.fullmatch(terminal, line) for line in lines[2:]):
+        return False
+    if any(not any(re.fullmatch(pattern, line) for pattern in permitted) for line in lines[2:]):
+        return False
+    hints = {
+        b"> Run with --stacktrace option to get the stack trace.",
+        b"> Run with --info or --debug option to get more log output.",
+        b"> Run with --scan to get full insights from a Build Scan (powered by Develocity).",
+        b"> Get more help at https://help.gradle.org.",
+    }
+    ending = [line.strip() for line in tail.splitlines() if line.strip()]
+    return (bool(ending) and re.fullmatch(rb"BUILD FAILED in [0-9]+[hms](?: [0-9]+[hms])*", ending[-1]) is not None
+            and all(line in hints for line in ending[:-1]))
+
+
+@contextlib.contextmanager
+def command_log_directory(log: Path, *, retry_classpath_download: bool):
+    parent = normalize_safe_root(log.parent, label="Android SDK command log directory")
+    require(parent == log.parent,
+            "command log directory must be canonical and absolute")
+    require(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}", log.name) is not None,
+            "command log name must be one canonical ASCII stem")
+    descriptor = open_private_directory(parent, label="Android SDK command log directory")
+    try:
+        stems = [log.name]
+        if retry_classpath_download:
+            stems.extend(f"{log.name}-attempt-{attempt}" for attempt in range(1, 4))
+        for stem in stems:
+            for suffix in (".stdout", ".stderr", ".json"):
+                require_absent_leaf_at(descriptor, stem + suffix, label="Android SDK command log")
+        yield descriptor
+    except BaseException as primary:
+        try:
+            os.close(descriptor)
+        except BaseException as cleanup:
+            primary.add_note(f"closing the Android SDK command log directory also failed: {cleanup}")
+        raise
+    else:
+        os.close(descriptor)
+
+
+def write_command_log(descriptor: int, stem: str, stdout: bytes, stderr: bytes, record: dict) -> None:
+    write_private_bytes_noreplace_at(descriptor, stem + ".stdout", stdout,
+                                    maximum=16 * 1024 * 1024, label="Android SDK command stdout")
+    write_private_bytes_noreplace_at(descriptor, stem + ".stderr", stderr,
+                                    maximum=8 * 1024 * 1024, label="Android SDK command stderr")
+    payload = (json.dumps(record, sort_keys=True, indent=2) + "\n").encode("utf-8")
+    write_private_bytes_noreplace_at(descriptor, stem + ".json", payload,
+                                    label="Android SDK command receipt")
+
+
+def run(args: list[str], log: Path, cwd: Path, env: dict, *, retry_classpath_download: bool = False) -> bytes:
+    if retry_classpath_download:
+        tasks = [arg for arg in args if arg.startswith(":")]
+        require(args[1:4] == ["--no-daemon", "--warning-mode", "fail"]
+                and "--offline" not in args and len(tasks) == 2
+                and tasks[0] == ":app:captureSdkResolution"
+                and tasks[1] in (":app:assembleFullRelease", ":app:assembleMinimalRelease"),
+                "dependency retry requires the unchanged online SDK build command")
+    deadline = time.monotonic() + 900
+    stdout_remaining, stderr_remaining = 16 * 1024 * 1024, 8 * 1024 * 1024
+    with command_log_directory(log, retry_classpath_download=retry_classpath_download) as descriptor:
+        for attempt in range(1, 4 if retry_classpath_download else 2):
+            remaining = int(deadline - time.monotonic()) if retry_classpath_download else 900
+            require(remaining > 0, "command exhausted its original 900-second bound")
+            with contextlib.chdir(cwd):
+                result = capture_output(args, timeout_seconds=remaining, maximum_stdout_bytes=stdout_remaining,
+                                        maximum_stderr_bytes=stderr_remaining, environment=env)
+            stdout_remaining -= len(result.stdout)
+            stderr_remaining -= len(result.stderr)
+            if retry_classpath_download:
+                write_command_log(descriptor, f"{log.name}-attempt-{attempt}", result.stdout, result.stderr,
+                                  {"argv": args, "cwd": str(cwd), "returncode": result.returncode,
+                                   "timeout_seconds": remaining, "attempt": attempt})
+            pause = 10 if attempt == 1 else 20
+            if (not retry_classpath_download or result.returncode != 1 or attempt == 3
+                    or stdout_remaining <= 0 or stderr_remaining <= 0
+                    or not retryable_maven_classpath_failure(result.stdout, result.stderr)
+                    or deadline - time.monotonic() <= pause + 1):
+                break
+            time.sleep(pause)
+        write_command_log(descriptor, log.name, result.stdout, result.stderr,
+                          {"argv": args, "cwd": str(cwd), "returncode": result.returncode})
+        require(result.returncode == 0, f"command failed ({result.returncode}); see {log}.stderr")
+        return result.stdout
 
 
 def verify_maven(repository: Path, aar_sha256: str) -> None:
@@ -175,7 +277,15 @@ def inspect_apk(apk: Path, aar_entries: dict, output: Path, sdk: Path, env: dict
 
 
 def build(args: argparse.Namespace) -> dict:
-    output = fresh_output_directory(args.output, within=ROOT / "target", label="Android SDK output")
+    target = ROOT / "target"
+    selected = fresh_output_directory(args.output, within=target, label="Android SDK output")
+    output_text = os.path.normpath(os.fspath(selected))
+    if output_text == os.fspath(target):
+        output = target
+    elif output_text.startswith(os.fspath(target) + os.sep):
+        output = Path(output_text)
+    else:
+        raise ValueError("Android SDK output must remain under the repository target directory")
     require(all(re.fullmatch(r"[0-9a-f]{64}", digest) for digest in (args.aar_sha256, args.manifest_sha256)),
             "Android SDK requires pinned AAR and manifest SHA-256")
     require(shutil.disk_usage(ROOT).free >= 1024 ** 3, "Android SDK packaging needs at least 1 GiB free")
@@ -189,7 +299,7 @@ def build(args: argparse.Namespace) -> dict:
         source_root=ROOT, profile=PROFILE, forbidden_text=(str(ROOT),))
     before = canonical_tree_digest(ROOT, repository_paths(ROOT))
     require(verified["source_tree_sha256"] == before, "Android AAR source tree differs before packaging")
-    output.mkdir(parents=True)
+    output.mkdir(parents=True, mode=0o700)
     env = dict(os.environ)
     for name in ("JAVA_TOOL_OPTIONS", "JDK_JAVA_OPTIONS", "_JAVA_OPTIONS", "GRADLE_OPTS", "CLASSPATH"):
         env.pop(name, None)
@@ -249,7 +359,8 @@ def build(args: argparse.Namespace) -> dict:
              "-PqperiaptSdkMaven=true", f"-PqperiaptVariant={variant}", f"-PqperiaptMavenRepository={installed / 'maven'}",
              f"-PqperiaptSmokeRoot={consumer / 'smoke'}", f"-PqperiaptFixtureAssets={consumer / 'fixtures'}",
              f"-PqperiaptInputCapture={output / (variant + '-inputs.txt')}", f"-PqperiaptJvmCapture={output / (variant + '-jvm.json')}",
-             f"-PqperiaptResolutionCapture={output / (variant + '-resolution.json')}"], output / variant, consumer, env)
+             f"-PqperiaptResolutionCapture={output / (variant + '-resolution.json')}"], output / variant, consumer, env,
+             retry_classpath_download=not args.offline)
         require(f"> Task :app:minify{variant.title()}ReleaseWithR8".encode() in build_output,
                 "AGP did not report the required R8 task")
         resolution = load_json_object_snapshot(output / f"{variant}-resolution.json", maximum=65536, label="resolved AAR").value
