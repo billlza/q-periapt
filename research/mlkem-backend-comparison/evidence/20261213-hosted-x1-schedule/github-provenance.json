@@ -1,0 +1,249 @@
+{
+  "repository": "billlza/q-periapt",
+  "pull_request": 228,
+  "run": {
+    "id": 49129469539,
+    "url": "https://github.com/billlza/q-periapt/actions/runs/49129469539",
+    "head_sha": "5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f",
+    "status": "completed",
+    "conclusion": "success",
+    "event": "pull_request",
+    "run_attempt": 1,
+    "created_at": "2026-12-13T15:43:28Z",
+    "updated_at": "2026-12-13T16:55:08Z"
+  },
+  "jobs": [
+    {
+      "id": 151128909234,
+      "url": "https://github.com/billlza/q-periapt/actions/runs/49129469539/job/151128909234",
+      "name": "Qualify native AVX-512 schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T16:52:39Z",
+      "completed_at": "2026-12-13T16:55:08Z",
+      "runner_name": "GitHub Actions 1000118132",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-13T16:52:39Z",
+          "completed_at": "2026-12-13T16:52:40Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-13T16:52:40Z",
+          "completed_at": "2026-12-13T16:53:43Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-13T16:53:43Z",
+          "completed_at": "2026-12-13T16:53:56Z"
+        },
+        {
+          "name": "Admit native CPU and OS features",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-13T16:53:56Z",
+          "completed_at": "2026-12-13T16:53:57Z"
+        },
+        {
+          "name": "Verify scheduled and mixed Keccak with complete KEM measurements",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-13T16:53:57Z",
+          "completed_at": "2026-12-13T16:55:05Z"
+        },
+        {
+          "name": "Retain native AVX-512 qualification evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-13T16:55:05Z",
+          "completed_at": "2026-12-13T16:55:05Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-13T16:55:05Z",
+          "completed_at": "2026-12-13T16:55:06Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-13T16:55:06Z",
+          "completed_at": "2026-12-13T16:55:06Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-13T16:55:06Z",
+          "completed_at": "2026-12-13T16:55:06Z"
+        }
+      ]
+    },
+    {
+      "id": 151128909281,
+      "url": "https://github.com/billlza/q-periapt/actions/runs/49129469539/job/151128909281",
+      "name": "compare",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-13T16:49:42Z",
+      "completed_at": "2026-12-13T16:52:08Z",
+      "runner_name": "GitHub Actions 1000118127",
+      "labels": [
+        "ubuntu-24.04"
+      ],
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-13T16:49:43Z",
+          "completed_at": "2026-12-13T16:49:44Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-13T16:49:44Z",
+          "completed_at": "2026-12-13T16:50:47Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-13T16:50:47Z",
+          "completed_at": "2026-12-13T16:50:59Z"
+        },
+        {
+          "name": "Verify native operators and retain paired measurements",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-13T16:50:59Z",
+          "completed_at": "2026-12-13T16:52:04Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-13T16:52:04Z",
+          "completed_at": "2026-12-13T16:52:05Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-13T16:52:05Z",
+          "completed_at": "2026-12-13T16:52:05Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-13T16:52:05Z",
+          "completed_at": "2026-12-13T16:52:05Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-13T16:52:05Z",
+          "completed_at": "2026-12-13T16:52:05Z"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16685802142,
+      "name": "forward-ntt-native-avx512-1",
+      "digest": "sha256:8ab87aa43179e42fdca58b80e10e66b752e136cbdc525d67b39519a14111f488",
+      "size_in_bytes": 36809,
+      "created_at": "2026-12-13T16:55:05Z",
+      "expires_at": "2027-03-13T15:43:28Z",
+      "expired": false,
+      "file": "forward-ntt-native-avx512-1.zip",
+      "sha256": "8ab87aa43179e42fdca58b80e10e66b752e136cbdc525d67b39519a14111f488",
+      "cohort": "native-avx512"
+    },
+    {
+      "id": 16685492995,
+      "name": "forward-ntt-linux-x86-64",
+      "digest": "sha256:ee94852cdf22251e2e0f27c4e177f0d5054c6694f8900421fe828d6a468a7a9f",
+      "size_in_bytes": 31236,
+      "created_at": "2026-12-13T16:52:05Z",
+      "expires_at": "2027-03-13T15:43:28Z",
+      "expired": false,
+      "file": "forward-ntt-linux-x86-64.zip",
+      "sha256": "ee94852cdf22251e2e0f27c4e177f0d5054c6694f8900421fe828d6a468a7a9f",
+      "cohort": "portable"
+    }
+  ],
+  "head_tree": "d1583e9449d64e75e6ba724d90d2e73492fb5b35",
+  "analysis": "Read-only artifact analysis; no new benchmark or workflow rerun. Paired ratios and bootstrap intervals are calculated separately for each cohort. SHA-256 input-map digests bind the previously compared complete path-to-hash maps without duplicating the prior evidence packet.",
+  "checkout": {
+    "merge_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+    "merge_parents": [
+      "9708dab50abc86657f44e474d4f2c4e18a4b1101",
+      "5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f"
+    ],
+    "tree": "d1583e9449d64e75e6ba724d90d2e73492fb5b35",
+    "tree_equals_published_head": true,
+    "published_head": "5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f"
+  },
+  "cohorts": {
+    "native-avx512": {
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "cpu_affinity": [
+        0
+      ],
+      "target": "research-scheduled-upstream-x1",
+      "profiles": 8
+    },
+    "portable": {
+      "cpu": "Intel(R) Xeon(R) 6973P-C",
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "cpu_affinity": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "target": "combined-sse2",
+      "profiles": 7
+    }
+  },
+  "prior_published_evidence": {
+    "directory": "research/mlkem-backend-comparison/evidence/20261213-x1-schedule",
+    "at_commit": "5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f",
+    "source_url": "https://github.com/billlza/q-periapt/blob/5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f/research/mlkem-backend-comparison/evidence/20261213-x1-schedule/SOURCE.json",
+    "summary_url": "https://github.com/billlza/q-periapt/blob/5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f/research/mlkem-backend-comparison/evidence/20261213-x1-schedule/summary.json",
+    "source_file_sha256": "bcda3f365f52cd58f8f2a9afd73289b81a1d9aeba8694a281ee6638d850c652e",
+    "summary_file_sha256": "f6a4dd6d4c8fbce41aee14428607ec2f6cc584bb0ad2cb5b29bf97b45ec9d1e1",
+    "source_git_blob": "f551654068b7ee66adc61a042f31d4d90fe1c022",
+    "summary_git_blob": "8f523722c48bb02a4816a2258e0085ef7afd581a",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "compiler": "GCC 14.2.0",
+    "cpu_affinity": [
+      8
+    ],
+    "timing_repetitions": 2,
+    "original_input_count": 156,
+    "original_input_manifest_sha256": "8049e785f015ed229a2aaf4c899041c8b74828cdffcb36570d9a489ef45100c0",
+    "original_input_map_sha256": "a3f3a16f93e921435f4e33f265cbd73171c8b951d49c922b9e4926cee3d54341",
+    "comparison_input_count": 3,
+    "comparison_input_map_sha256": "6afcd94af94659f71df83156980ee5345ff41b3d4e670c86567b1386644f39ad",
+    "map_digest_serialization": "UTF-8 JSON with sort_keys=True and separators=(comma, colon), no whitespace or final newline"
+  }
+}
