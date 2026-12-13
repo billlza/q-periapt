@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 from argparse import Namespace
+from contextlib import ExitStack
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -191,6 +192,103 @@ class AndroidClasspathDownloadRetryTests(unittest.TestCase):
         self.assertEqual(len(opened), 1)
         with self.assertRaises(OSError):
             os.fstat(opened[0])
+
+
+class AndroidSDKBuildCommandTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name).resolve()
+        self.checkout, self.consumer = self.root / "checkout", self.root / "consumer"
+        self.android, self.java_home = self.root / "android", self.root / "jdk"
+        for path in (self.checkout, self.consumer, self.android, self.java_home):
+            path.mkdir()
+        self.output = self.checkout / "target/sdk"
+        fixtures = Path(__file__).parent / "android-maven-fixtures"
+        self.failure = SimpleNamespace(returncode=1,
+            stdout=gzip.decompress((fixtures / "classpath-429.stdout.gz").read_bytes()),
+            stderr=(fixtures / "classpath-429.stderr").read_bytes())
+        self.success = SimpleNamespace(returncode=0, stdout=b"> Task :app:assembleFullRelease\n", stderr=b"")
+
+    def run_consumer(self, *, offline, results, succeeds=True):
+        """Exercise build's actual argv and run admission; package inputs are fixtures."""
+        class ConsumerBuildComplete(Exception):
+            pass
+
+        args = Namespace(output=self.output, sdk=self.android, aar=self.root / "input.aar",
+                         manifest=self.root / "MANIFEST.json", aar_sha256="a" * 64,
+                         manifest_sha256="b" * 64, gradle="gradle", offline=offline)
+        original_run = sdk.run
+
+        def run_build_command(command, log, cwd, env, **kwargs):
+            if log.name == "java-version":
+                return b"openjdk 21.0.9\n"
+            if log.name == "gradle-version":
+                return b"\nGradle 9.7.1\n"
+            if log.name == "maven-publication":
+                (self.output / "staged-maven" / sdk.MAVEN_PATH).mkdir(parents=True)
+                return b""
+            self.assertEqual(log, self.output / "full")
+            original_run(command, log, cwd, env, **kwargs)
+            # Downstream APK inspection is outside this command-admission test.
+            raise ConsumerBuildComplete
+
+        with ExitStack() as stack:
+            stack.enter_context(patch.object(sdk, "ROOT", self.checkout))
+            stack.enter_context(patch.dict(os.environ, {"JAVA_HOME": str(self.java_home)}))
+            replacements = [
+                (sdk.android, "verify_ndk_r29", "29.0.14206865"),
+                (sdk.android, "find_ndk_toolchain", self.android / "toolchain"),
+                (sdk.android, "verify_aar", {"source_tree_sha256": "c" * 64}),
+                (sdk.android, "audit_aar", ({}, None)),
+                (sdk.shutil, "disk_usage", SimpleNamespace(free=1024 ** 3)),
+                (sdk, "repository_paths", []),
+                (sdk, "canonical_tree_digest", "c" * 64),
+                (sdk, "collector_gradle_home", self.root / "gradle-home"),
+                (sdk, "entries", {}), (sdk, "copy", None),
+                (sdk, "verify_maven", None), (sdk, "verify_bundle", None),
+                (sdk, "snapshot", SimpleNamespace(sha256="d" * 64)),
+                (sdk, "create_tar_gz", None), (sdk, "extract_tar_gz", None),
+                (sdk.tempfile, "mkdtemp", str(self.consumer)),
+            ]
+            for module, name, value in replacements:
+                stack.enter_context(patch.object(module, name, return_value=value))
+            stack.enter_context(patch.object(sdk, "run", side_effect=run_build_command))
+            execute = stack.enter_context(patch.object(sdk, "capture_output", side_effect=results))
+            wait = stack.enter_context(patch.object(sdk.time, "sleep"))
+            expectation = (self.assertRaises(ConsumerBuildComplete) if succeeds else
+                           self.assertRaisesRegex(ValueError, "command failed"))
+            with expectation:
+                sdk.build(args)
+        return execute, wait
+
+    def test_offline_build_reaches_runner_without_download_retry(self):
+        execute, wait = self.run_consumer(offline=True, results=[self.success])
+        execute.assert_called_once()
+        command = execute.call_args.args[0]
+        self.assertIn("--offline", command)
+        self.assertEqual([arg for arg in command if arg.startswith(":")],
+                         [":app:captureSdkResolution", ":app:assembleFullRelease"])
+        wait.assert_not_called()
+        self.assertFalse(list(self.output.glob("full-attempt-*.json")))
+        self.assertEqual(json.loads((self.output / "full.json").read_text())["returncode"], 0)
+
+    def test_online_build_retains_classpath_download_retry(self):
+        execute, wait = self.run_consumer(offline=False, results=[self.failure, self.success])
+        self.assertEqual(execute.call_count, 2)
+        self.assertNotIn("--offline", execute.call_args.args[0])
+        self.assertEqual(execute.call_args_list[0].args, execute.call_args_list[1].args)
+        wait.assert_called_once_with(10)
+        self.assertEqual(json.loads((self.output / "full-attempt-1.json").read_text())["returncode"], 1)
+        self.assertEqual(json.loads((self.output / "full-attempt-2.json").read_text())["returncode"], 0)
+
+    def test_offline_build_failure_is_preserved_without_retry(self):
+        execute, wait = self.run_consumer(offline=True, results=[self.failure], succeeds=False)
+        execute.assert_called_once()
+        self.assertIn("--offline", execute.call_args.args[0])
+        wait.assert_not_called()
+        self.assertFalse(list(self.output.glob("full-attempt-*.json")))
+        self.assertEqual(json.loads((self.output / "full.json").read_text())["returncode"], 1)
 
 
 class AndroidSDKOutputAdmissionTests(unittest.TestCase):

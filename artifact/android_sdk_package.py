@@ -360,7 +360,7 @@ def build(args: argparse.Namespace) -> dict:
              f"-PqperiaptSmokeRoot={consumer / 'smoke'}", f"-PqperiaptFixtureAssets={consumer / 'fixtures'}",
              f"-PqperiaptInputCapture={output / (variant + '-inputs.txt')}", f"-PqperiaptJvmCapture={output / (variant + '-jvm.json')}",
              f"-PqperiaptResolutionCapture={output / (variant + '-resolution.json')}"], output / variant, consumer, env,
-             retry_classpath_download=True)
+             retry_classpath_download=not args.offline)
         require(f"> Task :app:minify{variant.title()}ReleaseWithR8".encode() in build_output,
                 "AGP did not report the required R8 task")
         resolution = load_json_object_snapshot(output / f"{variant}-resolution.json", maximum=65536, label="resolved AAR").value
