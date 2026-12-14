@@ -1,0 +1,1449 @@
+{
+  "coverage": 0.9705506265163422,
+  "2-benchmark": {
+    "x1": {
+      "median_ns": {
+        "upstream-avx512-x1-x4": 241.25146484375,
+        "research-fused-theta-upstream-x1": 238.747802734375,
+        "research-xmm-x1-fused-x4": 197.878662109375
+      },
+      "versus": {
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 17.649981804910333,
+          "lower": 16.99530593436919,
+          "upper": 19.308877007357573,
+          "wins": 31
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 17.18819724982553,
+          "lower": 16.504237700526268,
+          "upper": 19.43050443830394,
+          "wins": 31
+        }
+      }
+    },
+    "x4": {
+      "median_ns": {
+        "upstream-avx2": 347.856201171875,
+        "upstream-arith-keccak-avx512": 231.969970703125,
+        "upstream-avx512-x4": 236.69384765625,
+        "upstream-avx512-x1-x4": 235.93359375,
+        "research-transpose": 229.911376953125,
+        "research-inplace": 229.319580078125,
+        "research-transpose-inplace": 215.514892578125,
+        "research-scheduled-upstream-x1": 214.483154296875,
+        "research-fused-theta-upstream-x1": 199.888427734375,
+        "research-xmm-x1-fused-x4": 198.834716796875
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 42.93491285135891,
+          "lower": 42.18190156388697,
+          "upper": 43.6042418810837,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 14.346431351101197,
+          "lower": 13.437210082392326,
+          "upper": 15.373798946829986,
+          "wins": 31
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 16.13376251052191,
+          "lower": 14.81591057490379,
+          "upper": 17.596116753206303,
+          "wins": 31
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 15.729461580489746,
+          "lower": 15.186610745658747,
+          "upper": 16.418450583575385,
+          "wins": 31
+        },
+        "research-transpose": {
+          "reduction_pct": 13.991361616344255,
+          "lower": 12.908269055764022,
+          "upper": 15.958318575353726,
+          "wins": 31
+        },
+        "research-inplace": {
+          "reduction_pct": 13.269579150522015,
+          "lower": 12.74415898834148,
+          "upper": 14.026543953931014,
+          "wins": 31
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 8.082552415843637,
+          "lower": 6.716805814301152,
+          "upper": 9.132113747179972,
+          "wins": 31
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 7.191812953822008,
+          "lower": 6.835834986235067,
+          "upper": 9.071623591752465,
+          "wins": 30
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 0.14846287810481584,
+          "lower": -0.5584407091678845,
+          "upper": 1.5950959388857378,
+          "wins": 18
+        }
+      }
+    },
+    "512-keyGen": {
+      "median_ns": {
+        "upstream-avx2": 5755.650390625,
+        "upstream-arith-keccak-avx512": 5141.783203125,
+        "upstream-avx512-x4": 5121.521484375,
+        "upstream-avx512-x1-x4": 5189.08203125,
+        "research-transpose": 5039.697265625,
+        "research-inplace": 5045.5078125,
+        "research-transpose-inplace": 5018.416015625,
+        "research-scheduled-upstream-x1": 5019.12109375,
+        "research-fused-theta-upstream-x1": 4855.3984375,
+        "research-xmm-x1-fused-x4": 4612.80859375
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 20.037603368130398,
+          "lower": 18.781151131620565,
+          "upper": 21.690919584563094,
+          "wins": 30
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 11.71425722667071,
+          "lower": 8.578832980146622,
+          "upper": 13.347709451896916,
+          "wins": 28
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 9.448730466974686,
+          "lower": 7.95283308309056,
+          "upper": 12.454294997818515,
+          "wins": 29
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 10.129268989931816,
+          "lower": 7.98200173195297,
+          "upper": 12.457215520337073,
+          "wins": 29
+        },
+        "research-transpose": {
+          "reduction_pct": 9.079026614156726,
+          "lower": 8.029957466598203,
+          "upper": 10.546823903876223,
+          "wins": 28
+        },
+        "research-inplace": {
+          "reduction_pct": 8.954295991606076,
+          "lower": 6.966393653901404,
+          "upper": 10.652511385289987,
+          "wins": 27
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 8.18084985557428,
+          "lower": 6.329379716033667,
+          "upper": 10.198024541639406,
+          "wins": 29
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 7.460154081035886,
+          "lower": 4.919375540365034,
+          "upper": 9.154515838249011,
+          "wins": 28
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 4.726220912244139,
+          "lower": 3.8280577257324033,
+          "upper": 5.8805617324759085,
+          "wins": 28
+        }
+      }
+    },
+    "512-encap": {
+      "median_ns": {
+        "upstream-avx2": 6053.517578125,
+        "upstream-arith-keccak-avx512": 5609.025390625,
+        "upstream-avx512-x4": 5363.9921875,
+        "upstream-avx512-x1-x4": 5447.92578125,
+        "research-transpose": 5344.546875,
+        "research-inplace": 5373.9296875,
+        "research-transpose-inplace": 5279.041015625,
+        "research-scheduled-upstream-x1": 5324.595703125,
+        "research-fused-theta-upstream-x1": 5268.10546875,
+        "research-xmm-x1-fused-x4": 4916.78125
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 18.424944908475293,
+          "lower": 17.83281914825453,
+          "upper": 20.440682905181717,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 12.70804260266505,
+          "lower": 12.037623765158468,
+          "upper": 14.059309979673607,
+          "wins": 31
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 8.689472055505941,
+          "lower": 7.892938010775763,
+          "upper": 10.855906015831751,
+          "wins": 31
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 9.674636569458016,
+          "lower": 8.890696204269267,
+          "upper": 10.676670784193155,
+          "wins": 31
+        },
+        "research-transpose": {
+          "reduction_pct": 8.558957461609385,
+          "lower": 7.319250112819775,
+          "upper": 10.071594816252071,
+          "wins": 30
+        },
+        "research-inplace": {
+          "reduction_pct": 9.47177393975137,
+          "lower": 8.19901323272748,
+          "upper": 9.70420653115326,
+          "wins": 31
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 6.626265429378774,
+          "lower": 6.125537727258457,
+          "upper": 8.132310447987612,
+          "wins": 29
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 7.423612341459318,
+          "lower": 6.267072993847678,
+          "upper": 9.118976824628655,
+          "wins": 30
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 6.535936764926498,
+          "lower": 5.788823583363778,
+          "upper": 7.712532610225664,
+          "wins": 29
+        }
+      }
+    },
+    "512-decap": {
+      "median_ns": {
+        "upstream-avx2": 7836.48828125,
+        "upstream-arith-keccak-avx512": 7657.548828125,
+        "upstream-avx512-x4": 7334.9765625,
+        "upstream-avx512-x1-x4": 7654.671875,
+        "research-transpose": 7170.4921875,
+        "research-inplace": 7236.0390625,
+        "research-transpose-inplace": 7182.5625,
+        "research-scheduled-upstream-x1": 7184.361328125,
+        "research-fused-theta-upstream-x1": 7007.064453125,
+        "research-xmm-x1-fused-x4": 6494.73828125
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 17.011842502906838,
+          "lower": 14.945730045045336,
+          "upper": 18.13988402266379,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 14.587575133398435,
+          "lower": 13.243944748475588,
+          "upper": 15.97936420146352,
+          "wins": 30
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 10.463098874960474,
+          "lower": 9.145894316738111,
+          "upper": 11.638199913259228,
+          "wins": 29
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 14.514192165221406,
+          "lower": 13.46003510577367,
+          "upper": 16.684180333450417,
+          "wins": 31
+        },
+        "research-transpose": {
+          "reduction_pct": 9.472706773386497,
+          "lower": 7.960203275523725,
+          "upper": 10.96804928260412,
+          "wins": 28
+        },
+        "research-inplace": {
+          "reduction_pct": 10.37364825621595,
+          "lower": 8.915940117298627,
+          "upper": 12.112477930960319,
+          "wins": 29
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 8.958471879685693,
+          "lower": 7.74258740141388,
+          "upper": 11.32709596530308,
+          "wins": 31
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 9.18639977621506,
+          "lower": 8.069686893180862,
+          "upper": 10.611658496121256,
+          "wins": 31
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 7.264896100504414,
+          "lower": 6.162880486932432,
+          "upper": 9.473056906576149,
+          "wins": 27
+        }
+      }
+    },
+    "768-keyGen": {
+      "median_ns": {
+        "upstream-avx2": 8258.2890625,
+        "upstream-arith-keccak-avx512": 7330.498046875,
+        "upstream-avx512-x4": 7280.59765625,
+        "upstream-avx512-x1-x4": 7376.150390625,
+        "research-transpose": 7260.431640625,
+        "research-inplace": 7242.376953125,
+        "research-transpose-inplace": 7172.33203125,
+        "research-scheduled-upstream-x1": 7139.1171875,
+        "research-fused-theta-upstream-x1": 7055.046875,
+        "research-xmm-x1-fused-x4": 6512.49609375
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 20.52249294338796,
+          "lower": 19.92996722415763,
+          "upper": 21.349070685869563,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 10.665166139618698,
+          "lower": 10.23405579867701,
+          "upper": 13.916370563560854,
+          "wins": 30
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 10.31472921280342,
+          "lower": 9.414550552544142,
+          "upper": 10.993157572924172,
+          "wins": 30
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 11.519651921371409,
+          "lower": 11.083531862027707,
+          "upper": 12.825306826408855,
+          "wins": 31
+        },
+        "research-transpose": {
+          "reduction_pct": 9.678538349416543,
+          "lower": 9.221791802048118,
+          "upper": 10.301530045266228,
+          "wins": 31
+        },
+        "research-inplace": {
+          "reduction_pct": 10.330255010961864,
+          "lower": 9.948050406837773,
+          "upper": 12.762974893177493,
+          "wins": 31
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 8.568964099972575,
+          "lower": 8.066514132391378,
+          "upper": 12.03007309015941,
+          "wins": 30
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 8.340689476758701,
+          "lower": 7.870771189548487,
+          "upper": 8.973728670617087,
+          "wins": 30
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 6.862400224218456,
+          "lower": 6.380686101414579,
+          "upper": 8.033704932202356,
+          "wins": 29
+        }
+      }
+    },
+    "768-encap": {
+      "median_ns": {
+        "upstream-avx2": 8667.31640625,
+        "upstream-arith-keccak-avx512": 7764.15234375,
+        "upstream-avx512-x4": 7768.046875,
+        "upstream-avx512-x1-x4": 7826.82421875,
+        "research-transpose": 7698.46875,
+        "research-inplace": 7754.197265625,
+        "research-transpose-inplace": 7580.98828125,
+        "research-scheduled-upstream-x1": 7649.216796875,
+        "research-fused-theta-upstream-x1": 7500.2421875,
+        "research-xmm-x1-fused-x4": 7021.8125
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 18.852685621777056,
+          "lower": 18.624672232219396,
+          "upper": 19.215227962709225,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 9.742258492565659,
+          "lower": 9.458768949376495,
+          "upper": 10.024036632476518,
+          "wins": 31
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 9.548210484496867,
+          "lower": 9.32330115873803,
+          "upper": 9.792562043432106,
+          "wins": 31
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 10.292253929676908,
+          "lower": 9.958657403339522,
+          "upper": 10.535488015050953,
+          "wins": 31
+        },
+        "research-transpose": {
+          "reduction_pct": 8.981305112119331,
+          "lower": 8.483919480398717,
+          "upper": 9.238784922423914,
+          "wins": 31
+        },
+        "research-inplace": {
+          "reduction_pct": 9.183094657510605,
+          "lower": 8.922019876897313,
+          "upper": 9.562023496045157,
+          "wins": 31
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 7.6230928353851475,
+          "lower": 7.328397020605482,
+          "upper": 7.916423899991953,
+          "wins": 31
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 8.159166336098044,
+          "lower": 7.810808973316242,
+          "upper": 8.610818254217712,
+          "wins": 31
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 6.2004831229896755,
+          "lower": 5.914980823934146,
+          "upper": 6.996317879039671,
+          "wins": 31
+        }
+      }
+    },
+    "768-decap": {
+      "median_ns": {
+        "upstream-avx2": 11308.4296875,
+        "upstream-arith-keccak-avx512": 10389.146484375,
+        "upstream-avx512-x4": 10310.140625,
+        "upstream-avx512-x1-x4": 10391.279296875,
+        "research-transpose": 10319.099609375,
+        "research-inplace": 10270.318359375,
+        "research-transpose-inplace": 10128.875,
+        "research-scheduled-upstream-x1": 10193.953125,
+        "research-fused-theta-upstream-x1": 10035.27734375,
+        "research-xmm-x1-fused-x4": 9280.951171875
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 18.080643644583716,
+          "lower": 17.550148451362414,
+          "upper": 18.75915357352046,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 10.579735106082877,
+          "lower": 8.942079868702335,
+          "upper": 11.153325316259243,
+          "wins": 30
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 9.835183048253759,
+          "lower": 8.787635607871957,
+          "upper": 10.532243381698214,
+          "wins": 29
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 10.370568148337034,
+          "lower": 9.475230413122482,
+          "upper": 10.915062680991072,
+          "wins": 30
+        },
+        "research-transpose": {
+          "reduction_pct": 10.091930028937924,
+          "lower": 8.63671648020996,
+          "upper": 10.805357493716771,
+          "wins": 29
+        },
+        "research-inplace": {
+          "reduction_pct": 9.562724834069481,
+          "lower": 8.25606753185898,
+          "upper": 10.828881593354767,
+          "wins": 30
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 7.995900376473674,
+          "lower": 6.54272729860248,
+          "upper": 9.444594613792013,
+          "wins": 28
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 9.32984565184557,
+          "lower": 8.110206592566493,
+          "upper": 10.374421979906078,
+          "wins": 30
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 7.949535532029706,
+          "lower": 7.425495388289461,
+          "upper": 9.371434447255622,
+          "wins": 30
+        }
+      }
+    },
+    "1024-keyGen": {
+      "median_ns": {
+        "upstream-avx2": 11141.169921875,
+        "upstream-arith-keccak-avx512": 9566.70703125,
+        "upstream-avx512-x4": 9580.48046875,
+        "upstream-avx512-x1-x4": 9635.89453125,
+        "research-transpose": 9518.513671875,
+        "research-inplace": 9530.521484375,
+        "research-transpose-inplace": 9279.58203125,
+        "research-scheduled-upstream-x1": 9307.70703125,
+        "research-fused-theta-upstream-x1": 9162.6875,
+        "research-xmm-x1-fused-x4": 8672.560546875
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 23.611761420689813,
+          "lower": 22.599553776409188,
+          "upper": 25.186580633076627,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 9.736427026016647,
+          "lower": 8.779969246654051,
+          "upper": 10.886906821804986,
+          "wins": 27
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 10.450312086463676,
+          "lower": 8.744607260123228,
+          "upper": 10.877927310348824,
+          "wins": 29
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 10.811045301815403,
+          "lower": 7.253031904360185,
+          "upper": 11.371436659404244,
+          "wins": 29
+        },
+        "research-transpose": {
+          "reduction_pct": 9.52497779952991,
+          "lower": 8.623907364768025,
+          "upper": 10.25786505354237,
+          "wins": 27
+        },
+        "research-inplace": {
+          "reduction_pct": 9.815784038124765,
+          "lower": 9.292585617115313,
+          "upper": 10.204570026260186,
+          "wins": 29
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 7.417198219930555,
+          "lower": 6.443418416090319,
+          "upper": 8.294493283317594,
+          "wins": 28
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 7.839630878257376,
+          "lower": 6.848452719472553,
+          "upper": 8.32682618388959,
+          "wins": 27
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 5.515262046708913,
+          "lower": 4.919442592256418,
+          "upper": 6.518873116848212,
+          "wins": 27
+        }
+      }
+    },
+    "1024-encap": {
+      "median_ns": {
+        "upstream-avx2": 11981.64453125,
+        "upstream-arith-keccak-avx512": 10405.619140625,
+        "upstream-avx512-x4": 10381.96875,
+        "upstream-avx512-x1-x4": 10487.67578125,
+        "research-transpose": 10269.654296875,
+        "research-inplace": 10345.080078125,
+        "research-transpose-inplace": 10056.26953125,
+        "research-scheduled-upstream-x1": 10107.029296875,
+        "research-fused-theta-upstream-x1": 9973.958984375,
+        "research-xmm-x1-fused-x4": 9428.5546875
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 21.591912758636077,
+          "lower": 20.74747319510114,
+          "upper": 22.13015411828687,
+          "wins": 30
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 9.976521196295685,
+          "lower": 9.022343183674685,
+          "upper": 10.489858013111764,
+          "wins": 30
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 9.552578579999304,
+          "lower": 8.71631469901809,
+          "upper": 10.035774707987633,
+          "wins": 31
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 10.583087664278567,
+          "lower": 8.960649463350379,
+          "upper": 11.259095748748503,
+          "wins": 30
+        },
+        "research-transpose": {
+          "reduction_pct": 8.337537398295314,
+          "lower": 7.6064232777467105,
+          "upper": 9.254348814205848,
+          "wins": 31
+        },
+        "research-inplace": {
+          "reduction_pct": 9.161708990908457,
+          "lower": 8.24724957703138,
+          "upper": 9.602342719940172,
+          "wins": 30
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 7.051282175927776,
+          "lower": 6.126598882330148,
+          "upper": 7.389354839147733,
+          "wins": 30
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 7.2090317350749,
+          "lower": 6.170255277160441,
+          "upper": 7.624545641515801,
+          "wins": 30
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 5.314219778080975,
+          "lower": 4.158263299209342,
+          "upper": 6.373221114213945,
+          "wins": 30
+        }
+      }
+    },
+    "1024-decap": {
+      "median_ns": {
+        "upstream-avx2": 15345.10546875,
+        "upstream-arith-keccak-avx512": 13750.927734375,
+        "upstream-avx512-x4": 13737.529296875,
+        "upstream-avx512-x1-x4": 13791.9453125,
+        "research-transpose": 13520.681640625,
+        "research-inplace": 13651.052734375,
+        "research-transpose-inplace": 13429.216796875,
+        "research-scheduled-upstream-x1": 13422.83984375,
+        "research-fused-theta-upstream-x1": 13213.40625,
+        "research-xmm-x1-fused-x4": 12247.587890625
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 19.70341317769163,
+          "lower": 18.867584891756508,
+          "upper": 20.767614012183788,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 10.795491646749744,
+          "lower": 10.37667453562997,
+          "upper": 11.235491923485274,
+          "wins": 31
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 10.31989085164441,
+          "lower": 9.991732558577626,
+          "upper": 10.98959006033462,
+          "wins": 30
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 11.21140278051188,
+          "lower": 10.110732077685824,
+          "upper": 12.05358758815681,
+          "wins": 30
+        },
+        "research-transpose": {
+          "reduction_pct": 9.561845187874251,
+          "lower": 8.865495959659553,
+          "upper": 10.215580406659852,
+          "wins": 31
+        },
+        "research-inplace": {
+          "reduction_pct": 10.301253414086386,
+          "lower": 9.951060710280268,
+          "upper": 11.368142252078483,
+          "wins": 30
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 8.81270633066482,
+          "lower": 7.946756322379023,
+          "upper": 9.071950721625665,
+          "wins": 31
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 8.61205200228865,
+          "lower": 8.021207279519004,
+          "upper": 9.233477569479565,
+          "wins": 30
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 7.741916408062444,
+          "lower": 6.744100556184806,
+          "upper": 8.342164065484624,
+          "wins": 31
+        }
+      }
+    }
+  },
+  "3-benchmark": {
+    "x1": {
+      "median_ns": {
+        "upstream-avx512-x1-x4": 228.85498046875,
+        "research-fused-theta-upstream-x1": 229.197265625,
+        "research-xmm-x1-fused-x4": 188.868408203125
+      },
+      "versus": {
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 16.942503397806185,
+          "lower": 15.253660050697526,
+          "upper": 17.839616779311875,
+          "wins": 31
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 17.755317271484373,
+          "lower": 16.611592872092995,
+          "upper": 18.281100949075444,
+          "wins": 31
+        }
+      }
+    },
+    "x4": {
+      "median_ns": {
+        "upstream-avx2": 351.010009765625,
+        "upstream-arith-keccak-avx512": 230.15087890625,
+        "upstream-avx512-x4": 235.365966796875,
+        "upstream-avx512-x1-x4": 235.69873046875,
+        "research-transpose": 230.693603515625,
+        "research-inplace": 230.08984375,
+        "research-transpose-inplace": 213.90576171875,
+        "research-scheduled-upstream-x1": 212.3359375,
+        "research-fused-theta-upstream-x1": 201.604736328125,
+        "research-xmm-x1-fused-x4": 199.763671875
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 42.90633039469844,
+          "lower": 42.44549739115935,
+          "upper": 43.765175490167465,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 13.886163375276062,
+          "lower": 13.574713760114587,
+          "upper": 14.505710670984573,
+          "wins": 30
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 14.968394064551738,
+          "lower": 13.49257636183384,
+          "upper": 16.183864265568804,
+          "wins": 28
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 15.689723342837258,
+          "lower": 13.809651214476293,
+          "upper": 16.26584022323916,
+          "wins": 30
+        },
+        "research-transpose": {
+          "reduction_pct": 11.698195923788878,
+          "lower": 10.110872354704092,
+          "upper": 13.60856318135525,
+          "wins": 30
+        },
+        "research-inplace": {
+          "reduction_pct": 12.806726417319148,
+          "lower": 11.667870363473254,
+          "upper": 13.99803364068769,
+          "wins": 28
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 6.678795140591609,
+          "lower": 5.500985721759677,
+          "upper": 8.923931224410486,
+          "wins": 27
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 6.322821136076251,
+          "lower": 4.755292537175149,
+          "upper": 6.716113895579179,
+          "wins": 27
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 0.4062795456419632,
+          "lower": -1.575231978556313,
+          "upper": 1.6948967086834688,
+          "wins": 16
+        }
+      }
+    },
+    "512-keyGen": {
+      "median_ns": {
+        "upstream-avx2": 5414.099609375,
+        "upstream-arith-keccak-avx512": 4817.583984375,
+        "upstream-avx512-x4": 4800.705078125,
+        "upstream-avx512-x1-x4": 4813.984375,
+        "research-transpose": 4780.244140625,
+        "research-inplace": 4773.984375,
+        "research-transpose-inplace": 4664.328125,
+        "research-scheduled-upstream-x1": 4694.392578125,
+        "research-fused-theta-upstream-x1": 4612.296875,
+        "research-xmm-x1-fused-x4": 4298.587890625
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 20.062320503239718,
+          "lower": 19.574221235750567,
+          "upper": 21.16738080752323,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 9.904896491738157,
+          "lower": 9.500251889999511,
+          "upper": 10.513557282859242,
+          "wins": 30
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 9.933708978363654,
+          "lower": 9.534667832325393,
+          "upper": 11.279471073788393,
+          "wins": 30
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 10.780883053717428,
+          "lower": 10.208422693846398,
+          "upper": 11.75310409972118,
+          "wins": 30
+        },
+        "research-transpose": {
+          "reduction_pct": 9.954224586934735,
+          "lower": 8.995533591618354,
+          "upper": 10.383299188912565,
+          "wins": 30
+        },
+        "research-inplace": {
+          "reduction_pct": 9.926931448115607,
+          "lower": 8.76106097868805,
+          "upper": 11.118903291533687,
+          "wins": 30
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 7.796583846393745,
+          "lower": 7.1901932322363855,
+          "upper": 8.202565850842669,
+          "wins": 29
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 8.345264352693826,
+          "lower": 7.567118890819491,
+          "upper": 9.14864220172118,
+          "wins": 29
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 6.953404314420075,
+          "lower": 6.538116988310005,
+          "upper": 8.376409764569637,
+          "wins": 28
+        }
+      }
+    },
+    "512-encap": {
+      "median_ns": {
+        "upstream-avx2": 5940.041015625,
+        "upstream-arith-keccak-avx512": 5366.236328125,
+        "upstream-avx512-x4": 5406.765625,
+        "upstream-avx512-x1-x4": 5420.14453125,
+        "research-transpose": 5359.095703125,
+        "research-inplace": 5342.314453125,
+        "research-transpose-inplace": 5221.78125,
+        "research-scheduled-upstream-x1": 5321.32421875,
+        "research-fused-theta-upstream-x1": 5189.625,
+        "research-xmm-x1-fused-x4": 4901.654296875
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 18.042750572110855,
+          "lower": 17.329327153083497,
+          "upper": 18.807892770959178,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 9.582422680997071,
+          "lower": 8.348569407340388,
+          "upper": 10.105877292747689,
+          "wins": 30
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 9.773925527142213,
+          "lower": 9.278909641417687,
+          "upper": 10.480587432540279,
+          "wins": 30
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 9.879632844434461,
+          "lower": 8.85992903812477,
+          "upper": 11.782936062232208,
+          "wins": 31
+        },
+        "research-transpose": {
+          "reduction_pct": 9.436878646890712,
+          "lower": 8.361155443778523,
+          "upper": 9.932285537626907,
+          "wins": 30
+        },
+        "research-inplace": {
+          "reduction_pct": 8.590308687842219,
+          "lower": 8.183713051263485,
+          "upper": 10.27838253331944,
+          "wins": 30
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 6.825260363641849,
+          "lower": 5.903440622366118,
+          "upper": 8.21700751769564,
+          "wins": 30
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 8.831643852627714,
+          "lower": 7.554446004310799,
+          "upper": 9.951969349789868,
+          "wins": 30
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 6.343827798348956,
+          "lower": 5.513209233779881,
+          "upper": 6.7848201867673374,
+          "wins": 30
+        }
+      }
+    },
+    "512-decap": {
+      "median_ns": {
+        "upstream-avx2": 7645.869140625,
+        "upstream-arith-keccak-avx512": 7073.6875,
+        "upstream-avx512-x4": 7056.728515625,
+        "upstream-avx512-x1-x4": 7098.509765625,
+        "research-transpose": 7048.904296875,
+        "research-inplace": 7057.90234375,
+        "research-transpose-inplace": 6949.595703125,
+        "research-scheduled-upstream-x1": 7105.357421875,
+        "research-fused-theta-upstream-x1": 6952.6875,
+        "research-xmm-x1-fused-x4": 6345.98046875
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 17.056890736748976,
+          "lower": 16.743061200015987,
+          "upper": 18.195814632520037,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 10.414898485576195,
+          "lower": 10.183783428645565,
+          "upper": 14.83037633408265,
+          "wins": 31
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 10.285900143486625,
+          "lower": 9.837708209243722,
+          "upper": 10.67534341871358,
+          "wins": 31
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 10.585842823556991,
+          "lower": 10.383625818703546,
+          "upper": 10.932565539901319,
+          "wins": 31
+        },
+        "research-transpose": {
+          "reduction_pct": 9.717657678741576,
+          "lower": 9.37322462565362,
+          "upper": 10.392697250740424,
+          "wins": 31
+        },
+        "research-inplace": {
+          "reduction_pct": 10.280159578576997,
+          "lower": 9.898630253837027,
+          "upper": 11.230950239606596,
+          "wins": 31
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 8.83676068161564,
+          "lower": 8.500392971109305,
+          "upper": 10.184183752017361,
+          "wins": 31
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 10.736527739695989,
+          "lower": 10.637668220881713,
+          "upper": 11.080519953171342,
+          "wins": 31
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 8.688915372081807,
+          "lower": 8.429024458957324,
+          "upper": 9.268786969132758,
+          "wins": 31
+        }
+      }
+    },
+    "768-keyGen": {
+      "median_ns": {
+        "upstream-avx2": 8246.455078125,
+        "upstream-arith-keccak-avx512": 7374.8984375,
+        "upstream-avx512-x4": 7398.880859375,
+        "upstream-avx512-x1-x4": 7443.5390625,
+        "research-transpose": 7350.8203125,
+        "research-inplace": 7404.943359375,
+        "research-transpose-inplace": 7383.64453125,
+        "research-scheduled-upstream-x1": 7343.30859375,
+        "research-fused-theta-upstream-x1": 7093.072265625,
+        "research-xmm-x1-fused-x4": 6572.724609375
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 20.39301262262615,
+          "lower": 19.418009784896462,
+          "upper": 21.343897566119995,
+          "wins": 30
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 10.102983999707039,
+          "lower": 9.37603089347917,
+          "upper": 12.108730477693308,
+          "wins": 31
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 10.596158737995886,
+          "lower": 10.386816165313384,
+          "upper": 12.000751786931662,
+          "wins": 30
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 11.745525125540468,
+          "lower": 10.218612273257932,
+          "upper": 12.729927476109648,
+          "wins": 29
+        },
+        "research-transpose": {
+          "reduction_pct": 9.871098684989676,
+          "lower": 8.59484845944487,
+          "upper": 11.021831278815608,
+          "wins": 28
+        },
+        "research-inplace": {
+          "reduction_pct": 10.634139942209686,
+          "lower": 9.326700519763808,
+          "upper": 13.439262830594778,
+          "wins": 30
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 9.346025036597094,
+          "lower": 7.551105016423765,
+          "upper": 13.02852669759944,
+          "wins": 31
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 8.744936506524748,
+          "lower": 7.564236308190653,
+          "upper": 10.602037953836208,
+          "wins": 29
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 7.34724927273358,
+          "lower": 6.504127971317619,
+          "upper": 7.883002580571996,
+          "wins": 30
+        }
+      }
+    },
+    "768-encap": {
+      "median_ns": {
+        "upstream-avx2": 8750.685546875,
+        "upstream-arith-keccak-avx512": 7888.046875,
+        "upstream-avx512-x4": 7857.494140625,
+        "upstream-avx512-x1-x4": 7925.740234375,
+        "research-transpose": 7824.96484375,
+        "research-inplace": 7825.943359375,
+        "research-transpose-inplace": 7666.76171875,
+        "research-scheduled-upstream-x1": 7698.8203125,
+        "research-fused-theta-upstream-x1": 7668.345703125,
+        "research-xmm-x1-fused-x4": 7095.673828125
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 19.283771294895725,
+          "lower": 17.82529211928896,
+          "upper": 20.133294761920183,
+          "wins": 30
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 9.953429346379716,
+          "lower": 9.116818774709756,
+          "upper": 11.488976596313648,
+          "wins": 29
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 8.920885056179673,
+          "lower": 8.047624249708708,
+          "upper": 10.207801603578204,
+          "wins": 30
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 10.290068505439208,
+          "lower": 7.764855951543604,
+          "upper": 10.959332757666251,
+          "wins": 30
+        },
+        "research-transpose": {
+          "reduction_pct": 9.779269926221424,
+          "lower": 8.906913136353689,
+          "upper": 11.068769989881588,
+          "wins": 29
+        },
+        "research-inplace": {
+          "reduction_pct": 9.387000000254087,
+          "lower": 8.212453520756357,
+          "upper": 10.978508731100955,
+          "wins": 31
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 7.530818120519466,
+          "lower": 6.01988965712017,
+          "upper": 8.116772765036295,
+          "wins": 27
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 8.106876985396061,
+          "lower": 6.597278615548518,
+          "upper": 8.7464990626413,
+          "wins": 29
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 6.813977494024648,
+          "lower": 5.514289359433022,
+          "upper": 7.984597567212792,
+          "wins": 29
+        }
+      }
+    },
+    "768-decap": {
+      "median_ns": {
+        "upstream-avx2": 11323.919921875,
+        "upstream-arith-keccak-avx512": 10403.6015625,
+        "upstream-avx512-x4": 10428.248046875,
+        "upstream-avx512-x1-x4": 10442.056640625,
+        "research-transpose": 10304.861328125,
+        "research-inplace": 10366.103515625,
+        "research-transpose-inplace": 10183.037109375,
+        "research-scheduled-upstream-x1": 10209.111328125,
+        "research-fused-theta-upstream-x1": 10174.626953125,
+        "research-xmm-x1-fused-x4": 9206.1875
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 18.51531786285987,
+          "lower": 17.845388376478468,
+          "upper": 18.908724524119368,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 11.36599240773759,
+          "lower": 10.747879394652248,
+          "upper": 11.744474171052898,
+          "wins": 31
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 11.171059254771688,
+          "lower": 10.535613114314724,
+          "upper": 11.859490484221569,
+          "wins": 31
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 11.707290042639517,
+          "lower": 11.313695500385046,
+          "upper": 12.657658010464722,
+          "wins": 31
+        },
+        "research-transpose": {
+          "reduction_pct": 10.839202869575038,
+          "lower": 10.385181768721841,
+          "upper": 11.479564117585827,
+          "wins": 31
+        },
+        "research-inplace": {
+          "reduction_pct": 11.110915923616204,
+          "lower": 10.71230433545205,
+          "upper": 12.151267989506954,
+          "wins": 31
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 9.369378807966411,
+          "lower": 8.98670754481442,
+          "upper": 9.883834779526147,
+          "wins": 31
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 9.575508986845527,
+          "lower": 9.358477148157963,
+          "upper": 10.208432345135632,
+          "wins": 31
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 9.022473452259561,
+          "lower": 8.696405554728559,
+          "upper": 9.564030185564842,
+          "wins": 31
+        }
+      }
+    },
+    "1024-keyGen": {
+      "median_ns": {
+        "upstream-avx2": 11087.806640625,
+        "upstream-arith-keccak-avx512": 9505.365234375,
+        "upstream-avx512-x4": 9551.1171875,
+        "upstream-avx512-x1-x4": 9560.68359375,
+        "research-transpose": 9413.724609375,
+        "research-inplace": 9441.734375,
+        "research-transpose-inplace": 9283.62890625,
+        "research-scheduled-upstream-x1": 9207.98828125,
+        "research-fused-theta-upstream-x1": 9036.892578125,
+        "research-xmm-x1-fused-x4": 8504.26171875
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 23.212254108373298,
+          "lower": 22.87850228166809,
+          "upper": 23.360090444579697,
+          "wins": 28
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 10.11845122516175,
+          "lower": 9.600744886987744,
+          "upper": 10.824730589243348,
+          "wins": 27
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 10.678902939732804,
+          "lower": 9.940000542120153,
+          "upper": 12.008971699057803,
+          "wins": 28
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 11.195976653799889,
+          "lower": 10.816022188855179,
+          "upper": 12.999198226552544,
+          "wins": 30
+        },
+        "research-transpose": {
+          "reduction_pct": 9.523330866006606,
+          "lower": 9.032159249592464,
+          "upper": 10.250247618771624,
+          "wins": 28
+        },
+        "research-inplace": {
+          "reduction_pct": 10.093267203782752,
+          "lower": 9.706808302362624,
+          "upper": 10.963923128986607,
+          "wins": 30
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 7.486251831775991,
+          "lower": 6.884267951002975,
+          "upper": 8.157714665170035,
+          "wins": 28
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 7.6074563283712315,
+          "lower": 7.118561149849601,
+          "upper": 8.816278320447124,
+          "wins": 29
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 5.728188666521139,
+          "lower": 5.2706192091539705,
+          "upper": 6.730076609121516,
+          "wins": 28
+        }
+      }
+    },
+    "1024-encap": {
+      "median_ns": {
+        "upstream-avx2": 12025.224609375,
+        "upstream-arith-keccak-avx512": 10357.18359375,
+        "upstream-avx512-x4": 10368.587890625,
+        "upstream-avx512-x1-x4": 10452.953125,
+        "research-transpose": 10241.19140625,
+        "research-inplace": 10320.724609375,
+        "research-transpose-inplace": 10016.033203125,
+        "research-scheduled-upstream-x1": 10065.966796875,
+        "research-fused-theta-upstream-x1": 9925.484375,
+        "research-xmm-x1-fused-x4": 9361.087890625
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 22.02709562320426,
+          "lower": 20.593284929133194,
+          "upper": 22.837125065286546,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 9.840109530148899,
+          "lower": 9.328011136017466,
+          "upper": 10.146583962626377,
+          "wins": 30
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 9.8352819524131,
+          "lower": 8.316782207979657,
+          "upper": 10.747849548887878,
+          "wins": 30
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 10.517175917690725,
+          "lower": 9.727481627658385,
+          "upper": 11.092100236605296,
+          "wins": 30
+        },
+        "research-transpose": {
+          "reduction_pct": 8.94795901480514,
+          "lower": 8.412788126013659,
+          "upper": 9.187447360976142,
+          "wins": 30
+        },
+        "research-inplace": {
+          "reduction_pct": 9.579257273855845,
+          "lower": 8.342559254435866,
+          "upper": 10.648273734339242,
+          "wins": 30
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 6.658584650012822,
+          "lower": 5.9696569386104015,
+          "upper": 7.313350734306212,
+          "wins": 30
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 6.906698752572671,
+          "lower": 6.123549749459278,
+          "upper": 7.442804157918248,
+          "wins": 30
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 5.6475731458851985,
+          "lower": 4.865443627831767,
+          "upper": 6.9065095884576095,
+          "wins": 31
+        }
+      }
+    },
+    "1024-decap": {
+      "median_ns": {
+        "upstream-avx2": 15287.064453125,
+        "upstream-arith-keccak-avx512": 13612.2421875,
+        "upstream-avx512-x4": 13591.662109375,
+        "upstream-avx512-x1-x4": 13649.5234375,
+        "research-transpose": 13538.65234375,
+        "research-inplace": 13641.3671875,
+        "research-transpose-inplace": 13251.994140625,
+        "research-scheduled-upstream-x1": 13410.005859375,
+        "research-fused-theta-upstream-x1": 13130.1328125,
+        "research-xmm-x1-fused-x4": 12154.537109375
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 20.30121296035875,
+          "lower": 19.900265138576156,
+          "upper": 21.25927952622059,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 10.802650179069651,
+          "lower": 10.4907564079182,
+          "upper": 10.963754968031791,
+          "wins": 31
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 10.732357782339818,
+          "lower": 10.417473826322032,
+          "upper": 11.1882211191205,
+          "wins": 31
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 11.21557211169274,
+          "lower": 10.848529588520305,
+          "upper": 11.696785229640106,
+          "wins": 31
+        },
+        "research-transpose": {
+          "reduction_pct": 10.338381683061792,
+          "lower": 9.654469656232113,
+          "upper": 12.276638546058226,
+          "wins": 31
+        },
+        "research-inplace": {
+          "reduction_pct": 10.728494942953715,
+          "lower": 10.227892737668775,
+          "upper": 12.92105594068611,
+          "wins": 31
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 8.347364653913736,
+          "lower": 8.082848167180446,
+          "upper": 10.299690070120803,
+          "wins": 31
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 9.191433568351414,
+          "lower": 8.844270512285291,
+          "upper": 10.264306172992232,
+          "wins": 31
+        },
+        "research-fused-theta-upstream-x1": {
+          "reduction_pct": 7.536339773141753,
+          "lower": 7.139367196755197,
+          "upper": 8.11577646756585,
+          "wins": 31
+        }
+      }
+    }
+  }
+}
