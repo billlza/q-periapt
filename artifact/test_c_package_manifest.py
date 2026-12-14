@@ -27,7 +27,7 @@ class CPackageManifestTests(unittest.TestCase):
             "bomFormat": "CycloneDX",
             "specVersion": "1.6",
             "version": 1,
-            "metadata": {"component": {"name": "q-periapt-hybrid-suite"}},
+            "metadata": {"component": {"type": "application", "name": "q-periapt-hybrid-suite"}},
         }
         crypto = []
         for name in sorted(package_bom.EXPECTED_CRYPTO_ASSETS):
@@ -50,16 +50,14 @@ class CPackageManifestTests(unittest.TestCase):
         lock = tomllib.loads((self.repository / "Cargo.lock").read_text(encoding="utf-8"))
         sbom = []
         for entry in lock["package"]:
-            purl = f"pkg:cargo/{entry['name']}@{entry['version']}"
-            sbom.append(
-                {
-                    "type": "library",
-                    "bom-ref": purl,
-                    "name": entry["name"],
-                    "version": entry["version"],
-                    "purl": purl,
-                }
-            )
+            name, version, source = entry["name"], entry["version"], entry.get("source")
+            ref, purl = package_bom._cargo_identifiers(name, version, source)
+            component = {"type": "library", "name": name, "version": version, "bom-ref": ref}
+            if purl is not None:
+                component["purl"] = purl
+            if source is not None:
+                component["properties"] = [{"name": "cargo:source", "value": source}]
+            sbom.append(component)
         for relative, components in (
             ("share/q-periapt/bom/cbom.cdx.json", crypto),
             ("share/q-periapt/bom/sbom.cdx.json", sbom),
@@ -493,7 +491,7 @@ class CPackageManifestTests(unittest.TestCase):
         )
         self.assertIn('qperiapt -- cbom >"$tmp_cbom"', c_package)
         self.assertIn(
-            'qperiapt -- sbom --lock Cargo.lock >"$tmp_sbom"', c_package
+            'qperiapt -- sbom --subject q-periapt-hybrid-suite --lock Cargo.lock >"$tmp_sbom"', c_package
         )
 
         windows_package = (
@@ -504,7 +502,7 @@ class CPackageManifestTests(unittest.TestCase):
             windows_package,
         )
         self.assertIn(
-            '"sbom", "--lock", "Cargo.lock", "--out", (Join-Path $PackageRoot "share/q-periapt/bom/sbom.cdx.json")',
+            '"sbom", "--subject", "q-periapt-hybrid-suite", "--lock", "Cargo.lock", "--out", (Join-Path $PackageRoot "share/q-periapt/bom/sbom.cdx.json")',
             windows_package,
         )
 
@@ -514,8 +512,8 @@ class CPackageManifestTests(unittest.TestCase):
         self.assertIn('cbom > "$cbom_stdout"', workflow)
         self.assertIn("cbom --out cbom.cdx.json", workflow)
         self.assertIn('cmp "$cbom_stdout" cbom.cdx.json', workflow)
-        self.assertIn('sbom --lock Cargo.lock > "$sbom_stdout"', workflow)
-        self.assertIn("sbom --lock Cargo.lock --out sbom.cdx.json", workflow)
+        self.assertIn('sbom --subject q-periapt-hybrid-suite --lock Cargo.lock > "$sbom_stdout"', workflow)
+        self.assertIn("sbom --subject q-periapt-hybrid-suite --lock Cargo.lock --out sbom.cdx.json", workflow)
         self.assertIn('cmp "$sbom_stdout" sbom.cdx.json', workflow)
 
     def test_forged_minimal_package_and_unsafe_needed_library_fail_closed(self) -> None:

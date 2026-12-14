@@ -56,7 +56,15 @@ fn connections(
     client_provider: CryptoProvider,
 ) -> (ClientConnection, ServerConnection) {
     let (cert, key) = self_signed();
+    connections_with_identity(server_provider, client_provider, cert, key)
+}
 
+fn connections_with_identity(
+    server_provider: CryptoProvider,
+    client_provider: CryptoProvider,
+    cert: CertificateDer<'static>,
+    key: PrivateKeyDer<'static>,
+) -> (ClientConnection, ServerConnection) {
     let server_config = rustls::ServerConfig::builder_with_provider(Arc::new(server_provider))
         .with_protocol_versions(&[&rustls::version::TLS13])
         .unwrap()
@@ -79,6 +87,36 @@ fn connections(
     .unwrap();
     let server = ServerConnection::new(Arc::new(server_config)).unwrap();
     (client, server)
+}
+
+#[test]
+fn private_hybrid_handshakes_preserve_ring_certificate_algorithms() {
+    for algorithm in [
+        &rcgen::PKCS_ECDSA_P256_SHA256,
+        &rcgen::PKCS_ECDSA_P384_SHA384,
+        &rcgen::PKCS_ED25519,
+    ] {
+        let key = rcgen::KeyPair::generate_for(algorithm).unwrap();
+        let certificate = rcgen::CertificateParams::new(vec!["localhost".into()])
+            .unwrap()
+            .self_signed(&key)
+            .unwrap();
+        let (mut client, mut server) = connections_with_identity(
+            q_periapt_rustls::provider(),
+            q_periapt_rustls::provider(),
+            certificate.der().clone(),
+            PrivateKeyDer::Pkcs8(key.serialize_der().into()),
+        );
+        drive(&mut client, &mut server);
+        assert_eq!(
+            client.protocol_version(),
+            Some(rustls::ProtocolVersion::TLSv1_3)
+        );
+        assert_eq!(
+            client.negotiated_key_exchange_group().unwrap().name(),
+            q_periapt_rustls::Q_PERIAPT_CONTEXTBOUND
+        );
+    }
 }
 
 fn tls13_round_trip(

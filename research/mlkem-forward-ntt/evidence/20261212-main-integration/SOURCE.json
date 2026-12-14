@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "source_commit": "4b9eac96b74d5fb1b2d7697e80c5c70d03aed5fd",
+  "source_tree": "dc1a1dd87b372d49295ea6da61a97f76674adcdc",
+  "base_main_commit": "a0f4d3bccd960288c9c43040a3e429fe04bb6415",
+  "original_pr_head": "61dd629959eb961c08663065408ab61ac82aad5c",
+  "tracked_worktree_clean": true,
+  "relative_to_main_files": [
+    {
+      "path": "research/mlkem-forward-ntt/README.md",
+      "blob": "ea79cabf1f5b2ae9dca679b58bac3ac5c6ad19a2"
+    },
+    {
+      "path": "research/mlkem-forward-ntt/config.h",
+      "blob": "913a91b5e873504818a502e066b5df719dabd154"
+    },
+    {
+      "path": "research/mlkem-forward-ntt/evidence/ubsan.json",
+      "blob": "ba6550475ee468d4e12be62c4645e848cbc34b1e"
+    },
+    {
+      "path": "research/mlkem-forward-ntt/evidence/xeon-8573c.json",
+      "blob": "f0dd829b7f7e0ee3b6d1ce72b226c55a7ba65e44"
+    },
+    {
+      "path": "research/mlkem-forward-ntt/fixture.c",
+      "blob": "e0d7829605b9b24feb6c3bf6ba35ea360179d500"
+    },
+    {
+      "path": "research/mlkem-forward-ntt/profile.h",
+      "blob": "66d47e24b006a6920ca2819f1cd599a24695cbf1"
+    },
+    {
+      "path": "research/mlkem-forward-ntt/twiddles.h",
+      "blob": "e4edd06a35fbce400efe4a148a66b6026cba055e"
+    },
+    {
+      "path": "research/mlkem-forward-ntt/verify.py",
+      "blob": "5bad689788e55e13c7f7efdd02565a204e725f37"
+    }
+  ],
+  "all_eight_research_files_byte_identical_to_original": true,
+  "parents": [
+    "61dd629959eb961c08663065408ab61ac82aad5c",
+    "a0f4d3bccd960288c9c43040a3e429fe04bb6415"
+  ]
+}

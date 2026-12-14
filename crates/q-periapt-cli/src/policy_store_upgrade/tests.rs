@@ -316,32 +316,42 @@ fn existing_legacy_flock_refuses_migration_before_content_reads() -> TestResult 
     fixture.verify(&path, true)
 }
 impl StorageBackend for Instrumented {
-    fn len(&self) -> io::Result<u64> {
-        self.control.event("len", || self.inner.len())
+    fn len(&self) -> std::result::Result<u64, redb::BackendError> {
+        self.control
+            .event("len", || self.inner.len().map_err(Into::into))
+            .map_err(Into::into)
     }
-    fn read(&self, o: u64, b: &mut [u8]) -> io::Result<()> {
-        self.control.event("read", || self.inner.read(o, b))
+    fn read(&self, o: u64, b: &mut [u8]) -> std::result::Result<(), redb::BackendError> {
+        self.control
+            .event("read", || self.inner.read(o, b).map_err(Into::into))
+            .map_err(Into::into)
     }
-    fn write(&self, o: u64, b: &[u8]) -> io::Result<()> {
+    fn write(&self, o: u64, b: &[u8]) -> std::result::Result<(), redb::BackendError> {
         let partial = self.control.partial
             && self.control.target == self.control.next.load(Ordering::SeqCst) + 1;
-        self.control.event("write", || {
-            if partial {
-                let prefix = b
-                    .get(..b.len() / 2)
-                    .ok_or_else(|| io::Error::other("partial-write fixture"))?;
-                self.inner.write(o, prefix)?;
-                self.control.hit.store(true, Ordering::SeqCst);
-                return Err(io::Error::other(InjectedIo));
-            }
-            self.inner.write(o, b)
-        })
+        self.control
+            .event("write", || {
+                if partial {
+                    let prefix = b
+                        .get(..b.len() / 2)
+                        .ok_or_else(|| io::Error::other("partial-write fixture"))?;
+                    self.inner.write(o, prefix)?;
+                    self.control.hit.store(true, Ordering::SeqCst);
+                    return Err(io::Error::other(InjectedIo));
+                }
+                self.inner.write(o, b).map_err(Into::into)
+            })
+            .map_err(Into::into)
     }
-    fn set_len(&self, n: u64) -> io::Result<()> {
-        self.control.event("resize", || self.inner.set_len(n))
+    fn set_len(&self, n: u64) -> std::result::Result<(), redb::BackendError> {
+        self.control
+            .event("resize", || self.inner.set_len(n).map_err(Into::into))
+            .map_err(Into::into)
     }
-    fn sync_data(&self) -> io::Result<()> {
-        self.control.event("sync", || self.inner.sync_data())
+    fn sync_data(&self) -> std::result::Result<(), redb::BackendError> {
+        self.control
+            .event("sync", || self.inner.sync_data().map_err(Into::into))
+            .map_err(Into::into)
     }
     fn try_lock_range(
         &self,
@@ -350,8 +360,10 @@ impl StorageBackend for Instrumented {
     ) -> std::result::Result<bool, redb::BackendError> {
         self.inner.try_lock_range(s, e)
     }
-    fn close(&self) -> io::Result<()> {
-        self.control.event("close", || self.inner.close())
+    fn close(&self) -> std::result::Result<(), redb::BackendError> {
+        self.control
+            .event("close", || self.inner.close().map_err(Into::into))
+            .map_err(Into::into)
     }
 }
 fn attempt(

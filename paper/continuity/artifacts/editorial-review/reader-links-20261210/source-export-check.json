@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "files": 9,
+  "pages": 121,
+  "plain_text_identical": true,
+  "plain_text_sha256": "390506226b142f32aa31325e654d0d189bf04588288d5eb371ea31892b8d0791",
+  "layout_text_identical": true,
+  "layout_text_sha256": "8b38cf265a57b884fe17036b0516b15b08fb99f30f1dba4a7a7138a242acbda8",
+  "all_fonts_embedded": true,
+  "font_count": 53,
+  "undefined_references_or_citations": 0,
+  "overfull_boxes": 0,
+  "zip_sha256": "1bfc0bdd85b0592e3c7bc7d7adcee902a56cea7b71d65a1e0c246f6ac222a12b",
+  "pdf_sha256": "71678c7e7ef482ea2f95d721a7c756f296a30de70bed9ade5d7319abc771d8ba",
+  "export_pdf_sha256": "46d773d0fdfe1080ab0fd825925990af7f1453f888618cc571a1876dd6829a4b",
+  "exported_files": [
+    "README.md",
+    "SHA256SUMS.json",
+    "author-metadata.json",
+    "figures/confirmation-cut.pdf",
+    "joc-basic.bst",
+    "joc-submission.tex",
+    "references.bib",
+    "sn-basic.bst",
+    "sn-jnl.cls"
+  ],
+  "verification_script_sha256": "31c7ba9ae83f1d610ec60e56f1c445c63aa43766b408510f576d908b98bee3b2",
+  "method": "Exact nine-file inventory and digest verification, fresh pdfLaTeX/BibTeX build, complete plain/layout text comparison and font/log checks."
+}

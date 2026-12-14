@@ -1,13 +1,14 @@
 # Public releases, proofs and measurements
 
-Q-Periapt **0.2.0 was published on 17 November 2026**. This index connects
-the public packages to their frozen source, qualification records, research
-proofs and measured results. For installation, use the maintained
-[getting-started guide on main](https://github.com/billlza/q-periapt/blob/main/docs/SDK_GETTING_STARTED.md).
-For version history, see the maintained
-[changelog on main](https://github.com/billlza/q-periapt/blob/main/CHANGELOG.md).
+Q-Periapt 0.2.1 was released on 5 December 2026. Its
+[verified publication](https://github.com/billlza/q-periapt/blob/v0.2.1-verified-cohort/release/0.2.1/publication/VERIFIED_COHORT.json)
+binds both GitHub releases and the twelve registry packages to their qualification records.
+The [installation guide](https://github.com/billlza/q-periapt/blob/v0.2.1/docs/SDK_GETTING_STARTED.md#maintenance-package-selection)
+lists the matching downloads. The tables below retain the 0.2.0 evidence published on
+17 November 2026. See the [changelog](https://github.com/billlza/q-periapt/blob/main/CHANGELOG.md)
+for the changes between these releases.
 
-## Release identity and public downloads
+## 0.2.0 release identity and public downloads
 
 | Question | Direct evidence | Scope |
 | --- | --- | --- |

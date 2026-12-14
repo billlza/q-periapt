@@ -436,6 +436,51 @@ impl fmt::Display for InjectedSyncFault {
 }
 impl std::error::Error for InjectedSyncFault {}
 
+#[test]
+fn backend_error_conversion_preserves_typed_io_and_non_io_sources() {
+    use std::error::Error as _;
+
+    for boxed_io in [false, true] {
+        let original = io::Error::new(
+            io::ErrorKind::PermissionDenied,
+            InjectedSyncFault { after_sync: false },
+        );
+        let backend = if boxed_io {
+            redb::BackendError::Other(Box::new(original))
+        } else {
+            redb::BackendError::Io(original)
+        };
+        let error = DurableError::from(backend);
+        let io = error
+            .source()
+            .and_then(|source| source.downcast_ref::<io::Error>())
+            .expect("backend I/O retains its original error type");
+        assert_eq!(io.kind(), io::ErrorKind::PermissionDenied);
+        let cause = io
+            .get_ref()
+            .and_then(|source| source.downcast_ref::<InjectedSyncFault>())
+            .expect("backend I/O retains its typed cause");
+        assert!(!cause.after_sync);
+    }
+
+    let error = DurableError::from(redb::BackendError::Other(Box::new(InjectedSyncFault {
+        after_sync: true,
+    })));
+    assert!(matches!(
+        &error,
+        DurableError::Storage(inner) if matches!(inner.as_ref(), redb::Error::Backend(_))
+    ));
+    let cause = error
+        .source()
+        .and_then(|source| source.downcast_ref::<InjectedSyncFault>())
+        .expect("non-I/O backend failure retains its typed cause");
+    assert!(cause.after_sync);
+    assert!(matches!(
+        DurableError::from(redb::BackendError::Unsupported),
+        DurableError::Storage(inner) if matches!(inner.as_ref(), redb::Error::Unsupported)
+    ));
+}
+
 #[derive(Clone, Copy, Debug, Eq, Ord, PartialEq, PartialOrd)]
 pub(crate) enum SyncFailureSite {
     Commit,
@@ -479,19 +524,19 @@ struct FaultBackend {
     fail_write: Arc<std::sync::atomic::AtomicBool>,
 }
 impl StorageBackend for FaultBackend {
-    fn len(&self) -> io::Result<u64> {
+    fn len(&self) -> std::result::Result<u64, redb::BackendError> {
         self.inner.len()
     }
-    fn read(&self, offset: u64, out: &mut [u8]) -> io::Result<()> {
+    fn read(&self, offset: u64, out: &mut [u8]) -> std::result::Result<(), redb::BackendError> {
         self.inner.read(offset, out)
     }
-    fn write(&self, offset: u64, bytes: &[u8]) -> io::Result<()> {
+    fn write(&self, offset: u64, bytes: &[u8]) -> std::result::Result<(), redb::BackendError> {
         if self.fail_write.swap(false, Ordering::SeqCst) {
-            return Err(io::Error::other("injected pre-write error"));
+            return Err(io::Error::other("injected pre-write error").into());
         }
         self.inner.write(offset, bytes)
     }
-    fn set_len(&self, len: u64) -> io::Result<()> {
+    fn set_len(&self, len: u64) -> std::result::Result<(), redb::BackendError> {
         self.inner.set_len(len)
     }
     fn try_lock_range(
@@ -501,10 +546,10 @@ impl StorageBackend for FaultBackend {
     ) -> Result<bool, redb::BackendError> {
         self.inner.try_lock_range(start, end)
     }
-    fn close(&self) -> io::Result<()> {
+    fn close(&self) -> std::result::Result<(), redb::BackendError> {
         self.inner.close()
     }
-    fn sync_data(&self) -> io::Result<()> {
+    fn sync_data(&self) -> std::result::Result<(), redb::BackendError> {
         self.count.fetch_add(1, Ordering::SeqCst);
         let mut remaining = self.remaining.load(Ordering::SeqCst);
         while remaining != 0 {
@@ -526,11 +571,11 @@ impl StorageBackend for FaultBackend {
             );
         }
         if last && !self.after_sync {
-            return Err(io::Error::other(InjectedSyncFault { after_sync: false }));
+            return Err(io::Error::other(InjectedSyncFault { after_sync: false }).into());
         }
         self.inner.sync_data()?;
         if last {
-            Err(io::Error::other(InjectedSyncFault { after_sync: true }))
+            Err(io::Error::other(InjectedSyncFault { after_sync: true }).into())
         } else {
             Ok(())
         }
@@ -628,11 +673,14 @@ fn every_sync_cut_reconciles_exact_reserved_responder_computations() {
         .expect("normal durable response");
     let syncs = count.load(Ordering::SeqCst);
     assert_eq!(
-        syncs, 20,
-        "five intent/state pairs each use two two-phase commits"
+        syncs, 22,
+        "five intent/state pairs use twenty commit syncs plus two allocation syncs"
     );
     drop(normal);
     let mut statuses = BTreeSet::new();
+    let mut commit_faults = 0;
+    let mut allocation_faults = 0;
+    let mut allocation_cuts = BTreeSet::new();
     for after_sync in [false, true] {
         for cut in 1..=syncs {
             let folder = directory();
@@ -640,20 +688,25 @@ fn every_sync_cut_reconciles_exact_reserved_responder_computations() {
             drop(new_store(&dir, f.local_device()));
             let (mut store, remaining, _, _) = fault_store(&dir, f.local_device(), after_sync);
             remaining.store(cut, Ordering::SeqCst);
-            assert!(
-                matches!(
-                    store.respond(
-                        Arc::clone(&f.responder),
-                        initial,
-                        &f.signer_r,
-                        pq,
-                        classic,
-                        150
-                    ),
-                    Err(DurableError::CommitUncertain(_))
+            let site = assert_sync_failure(
+                store.respond(
+                    Arc::clone(&f.responder),
+                    initial,
+                    &f.signer_r,
+                    pq,
+                    classic,
+                    150,
                 ),
-                "cut={cut} after_sync={after_sync}"
+                after_sync,
             );
+            assert_eq!(remaining.load(Ordering::SeqCst), 0, "unreached sync cut");
+            match site {
+                SyncFailureSite::Commit => commit_faults += 1,
+                SyncFailureSite::BeforeCommit => {
+                    allocation_faults += 1;
+                    allocation_cuts.insert(cut);
+                }
+            }
             assert!(store.active.is_none(), "uncertain writer stayed active");
             let mut recovered = reopen(&dir, f.local_device());
             let status = recovered
@@ -710,8 +763,14 @@ fn every_sync_cut_reconciles_exact_reserved_responder_computations() {
     assert!(statuses.contains(&(DurableStatus::ResponseSignatureReserved as u8)));
     assert!(statuses.contains(&(DurableStatus::Prepared as u8)));
     assert!(statuses.contains(&(DurableStatus::AwaitingFinal as u8)));
+    assert_eq!(
+        commit_faults, 40,
+        "before/after each of twenty commit syncs"
+    );
+    assert_eq!(allocation_faults, 4, "before/after both allocation syncs");
+    assert_eq!(allocation_cuts, BTreeSet::from([1, 8]));
     eprintln!(
-        "durable sync fault matrix: sync_points={syncs}, cases={}, recovered={statuses:?}",
+        "durable sync fault matrix: sync_points={syncs}, cases={}, commit_faults={commit_faults}, allocation_faults={allocation_faults}, allocation_cuts={allocation_cuts:?}, recovered={statuses:?}",
         syncs * 2
     );
 }
@@ -948,19 +1007,29 @@ fn reserved_response_keeps_claims_and_rejects_corruption_without_original_prekey
         let path = dir.path().canonicalize().expect("path");
         drop(new_store(&path, f.local_device()));
         let (mut store, fault, _, _) = fault_store(&path, f.local_device(), true);
-        fault.store(8, Ordering::SeqCst); // Fail after the contribution state's second sync.
+        // Two allocation syncs precede the contribution state's second commit sync.
+        fault.store(10, Ordering::SeqCst);
         let (pq, classic) = f.sources();
-        assert!(matches!(
-            store.respond(
-                Arc::clone(&f.responder),
-                &initial,
-                &f.signer_r,
-                pq,
-                classic,
-                150
+        assert_eq!(
+            assert_sync_failure(
+                store.respond(
+                    Arc::clone(&f.responder),
+                    &initial,
+                    &f.signer_r,
+                    pq,
+                    classic,
+                    150,
+                ),
+                true,
             ),
-            Err(DurableError::CommitUncertain(_))
-        ));
+            SyncFailureSite::Commit,
+            "the contribution-state fault must remain inside commit",
+        );
+        assert_eq!(
+            fault.load(Ordering::SeqCst),
+            0,
+            "unreached contribution sync"
+        );
         let mut store = reopen(&path, f.local_device());
         assert_eq!(
             store.status(&f.responder, &initial).expect("phase"),

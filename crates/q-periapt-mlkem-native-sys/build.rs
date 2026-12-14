@@ -186,7 +186,7 @@ fn configured_build(
             build.flag(flag);
         }
         if build.get_compiler().is_like_gnu() {
-            // Pinned cc 1.12.0 supplies this exact GNU/Linux x86-64 baseline.
+            // Pinned cc 1.13.0 supplies this exact GNU/Linux x86-64 baseline.
             // Remove only our builder flag; defaults and environment flags
             // remain subject to the full uniqueness and ISA checks below.
             build.remove_flag("-march=x86-64");

@@ -248,7 +248,7 @@ impl Fixture {
 fn parent_rows(db: &Database) -> (Vec<u8>, Option<Vec<u8>>) {
     let tx = db.begin_read().expect("parent snapshot");
     let table = tx.open_table(TABLE).expect("table");
-    (
+    let rows = (
         table
             .get("enrollment")
             .expect("read")
@@ -256,7 +256,8 @@ fn parent_rows(db: &Database) -> (Vec<u8>, Option<Vec<u8>>) {
             .value()
             .to_vec(),
         table.get(ROW).expect("read").map(|r| r.value().to_vec()),
-    )
+    );
+    rows
 }
 
 #[test]

@@ -1794,8 +1794,8 @@ class CodeQLRustQualityTests(unittest.TestCase):
         tracked = codeql_rust_quality.tracked_rust_paths()
         pinned = codeql_rust_quality.pinned_archive_sources()
         self.assertEqual(len(pinned), 74)
-        self.assertEqual(len(tracked - pinned.keys()), 1191)
-        self.assertEqual(len(tracked), 1265)
+        self.assertEqual(len(tracked - pinned.keys()), 1192)
+        self.assertEqual(len(tracked), 1266)
         self.assertEqual(set(codeql_rust_quality.LATENCY_ARCHIVE_SOURCES), {
             "paper/continuity/artifacts/latency/harness/delivery/src/fixture.rs",
             "paper/continuity/artifacts/latency/harness/delivery/src/main.rs",
@@ -1816,12 +1816,14 @@ class CodeQLRustQualityTests(unittest.TestCase):
         report_sources = ("crates/q-periapt-cli/src/report_file/private_stage.rs",
                           "crates/q-periapt-cli/src/report_file/access_tests.rs")
         self.assertTrue(set(report_sources) <= tracked)
+        provider_source = "crates/q-periapt-rustls/src/ring_base.rs"
+        self.assertIn(provider_source, tracked)
         owner_wait_sources = (
             "research/continuity-identity-candidate/tests/owned_connection/process_wait.rs",
             "research/continuity-identity-candidate/tests/process_wait.rs",
         )
         self.assertTrue(set(owner_wait_sources) <= tracked - pinned.keys())
-        for relative in (*pinned, umask_test, *report_sources, *owner_wait_sources):
+        for relative in (*pinned, umask_test, *report_sources, provider_source, *owner_wait_sources):
             with self.subTest(snapshot=relative), self.assertRaisesRegex(
                 codeql_rust_quality.CodeQLRustQualityError, "successfully extracted path set differs"
             ):

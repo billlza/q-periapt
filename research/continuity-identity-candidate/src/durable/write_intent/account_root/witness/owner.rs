@@ -53,7 +53,7 @@ impl Owners {
         let read = self.db.begin_read().map_err(storage)?;
         let table = image_table(&read)?;
         let wire = table.get(witness_handoff::ROW).map_err(storage)?;
-        match (&plan.selection, wire) {
+        let selection = match (&plan.selection, wire) {
             (None, None) => Ok(None),
             (Some(selected), Some(wire)) => {
                 witness_handoff::check_account_root_selection(
@@ -66,7 +66,8 @@ impl Owners {
                 Ok(Some(selection_digest(wire.value())))
             }
             _ => Err(DurableError::Suspended),
-        }
+        };
+        selection
     }
     pub(in crate::durable::write_intent::account_root) fn new_fence(
         &self,

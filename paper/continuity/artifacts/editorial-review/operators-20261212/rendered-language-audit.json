@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "reviewed_pages": {
+    "continuity.pdf": [
+      31
+    ],
+    "supporting-evidence.pdf": [
+      15,
+      16
+    ]
+  },
+  "document_sha256": {
+    "continuity.pdf": "66612b40411dacdc649f5b9ea6d08381defe6709770c97be2debc00399227314",
+    "main-reading.pdf": "ea525ee69a2c2b085788f7830135fe9d05437a5f8bd8f7c02f5beed93e6e5c7b",
+    "supporting-extensions.pdf": "d538af4cc55c7ce11bba6ca5989da69bcec8c62d84a95f6067a31de1b50db044",
+    "supporting-evidence.pdf": "d42baa8ac235205f60315253f6c9d6cac040e4cc5b67fa9f42dcd918e87c6800"
+  },
+  "visual_findings": "Mechanism text, confidence intervals and the six-reference table are legible without clipping or overlapping content.",
+  "language_findings": "The revised prose states the fixed state transfers, in-place schedule, experimental controls and measured results. No development chronology or CI failure narrative was added."
+}

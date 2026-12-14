@@ -251,7 +251,7 @@ def prepare(xcframework_zip: Path, parent: Path, host_target: str, *, require_si
         copy_regular(ROOT / relative, package / destination)
     boms = package / "share/q-periapt/bom"
     boms.mkdir(parents=True)
-    for name, arguments in (("cbom", ["cbom", "--native-sdk"]), ("sbom", ["sbom", "--lock", str(ROOT / "Cargo.lock")])):
+    for name, arguments in (("cbom", ["cbom", "--native-sdk"]), ("sbom", ["sbom", "--subject", "q-periapt-hybrid-suite", "--lock", str(ROOT / "Cargo.lock")])):
         command = ["cargo", "run", "--locked", "--release", "--quiet", "--target", host_target, "--manifest-path",
                    str(ROOT / "Cargo.toml"), "-p", "q-periapt-cli", "--features", "sdk-cbom", "--", *arguments]
         with (boms / f"{name}.cdx.json").open("xb") as output, (parent / f"{name}-build.log").open("xb") as log:

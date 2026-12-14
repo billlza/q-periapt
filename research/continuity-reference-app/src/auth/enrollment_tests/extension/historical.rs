@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 //! Signed historical fixtures, never a clock override in the real host path.
 use super::*;
-use redb::{ReadableDatabase, TableDefinition};
+use redb::{ReadableDatabase, ReadableTable, TableDefinition};
 use serde_json::json;
 
 #[test]
@@ -79,12 +79,10 @@ fn credential_extension_does_not_restore_a_member_removed_from_the_current_root(
     let mut root: serde_json::Value = {
         let tx = db.begin_read()?;
         let table = tx.open_table(roots)?;
-        serde_json::from_slice(
-            table
-                .get(account.application_id.as_slice())?
-                .ok_or("root")?
-                .value(),
-        )?
+        let row = table
+            .get(account.application_id.as_slice())?
+            .ok_or("root")?;
+        serde_json::from_slice(row.value())?
     };
     let identity: [u8; 32] = serde_json::from_value(root["signing_id"].clone())?;
     let stem = URL_SAFE_NO_PAD.encode(identity);

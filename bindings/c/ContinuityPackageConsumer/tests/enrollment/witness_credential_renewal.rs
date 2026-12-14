@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 //! Foreign owner operations use the original controlled signer and real witness.
 use super::*;
-use redb::{ReadableDatabase, TableDefinition};
+use redb::{ReadableDatabase, ReadableTable, TableDefinition};
 use sha3::{Digest, Sha3_256};
 use std::{io::Read, os::unix::fs::MetadataExt};
 

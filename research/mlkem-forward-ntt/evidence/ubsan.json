@@ -1,0 +1,48 @@
+{
+  "polynomial_cases": 324,
+  "acvp_cases_per_backend": 180,
+  "backend_order": [
+    "portable",
+    "candidate",
+    "upstream-avx2"
+  ],
+  "reported_cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "exhaustive_twiddle_products": 8323072,
+  "flags": [
+    "-std=c99",
+    "-O3",
+    "-march=x86-64",
+    "-msse2",
+    "-fPIC",
+    "-shared",
+    "-pedantic-errors",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wconversion",
+    "-Wsign-conversion",
+    "-Wshadow",
+    "-Wmissing-prototypes",
+    "-Wstrict-prototypes",
+    "-fsanitize=undefined",
+    "-fno-sanitize-recover=all"
+  ],
+  "machine": "x86_64",
+  "vector_sha256": {
+    "512": "20634cf6052956dd5a60dcbd3e624a5b85ce53c70de73d14716165d14afc96d7",
+    "768": "5a2e60c889762c0c9bc549217469e470ec451767c126d04c2300159aa7cc1b8d",
+    "1024": "d0286b8e7d1b3a9fa80820c37644ccb23b0b6cc9f113bbd6abb87257a0f76aad"
+  },
+  "integrated_ntt_calls": {
+    "512-keyGen": 100,
+    "512-encap": 50,
+    "512-decap": 40,
+    "768-keyGen": 150,
+    "768-encap": 75,
+    "768-decap": 60,
+    "1024-keyGen": 200,
+    "1024-encap": 100,
+    "1024-decap": 80
+  }
+}

@@ -53,7 +53,9 @@ fn one_group(mut p: CryptoProvider, want: NamedGroup) -> CryptoProvider {
 fn provider_for(kind: &str) -> (CryptoProvider, &'static str) {
     match kind {
         "classical" => {
-            let mut p = rustls::crypto::ring::default_provider();
+            // Keep the same ring suites, signatures and RNG as the private
+            // providers; this comparison changes only the key-exchange group.
+            let mut p = q_periapt_rustls::provider();
             p.kx_groups = vec![rustls::crypto::ring::kx_group::X25519];
             (p, "X25519 (classical baseline)")
         }
