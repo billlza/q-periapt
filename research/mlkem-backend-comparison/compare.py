@@ -225,6 +225,14 @@ def main():
             implementations.append((name, mixed))
             names.append(name)
             library_paths[name] = mixed_dir / (name + ".so")
+            fused_dir = directory / "research-fused-theta-upstream-x1"
+            fused_dir.mkdir()
+            fused, fused_fixture_hash, _ = build_upstream(
+                fused_dir, flags + ["-DQPN_TEST_KECCAK_FUSED_THETA"], full=True, scheduled=True)
+            fused_name = "research-fused-theta-upstream-x1"
+            implementations.append((fused_name, fused))
+            names.append(fused_name)
+            library_paths[fused_name] = fused_dir / (name + ".so")
         report = {"source_identity": identity, "comparison_input_sha256": comparison_hashes,
                   "generated_fixture_sha256": {names[2]: fixture_hash, names[3]: full_fixture_hash},
                   "unchanged_upstream_x4_assembly_sha256": assembly_hash,
@@ -245,11 +253,13 @@ def main():
             report["generated_fixture_sha256"]["research-scheduled-upstream-x1"] = mixed_fixture_hash
             report["mixed_build_defines"] = ["QPN_TEST_UPSTREAM_AVX2", "QPN_COMPARE_UPSTREAM_X1", "QPN_COMPARE_RESEARCH_X4",
                                              "QPN_TEST_KECCAK_TRANSPOSE", "QPN_TEST_KECCAK_INPLACE"]
+            report["generated_fixture_sha256"][fused_name] = fused_fixture_hash
+            report["fused_build_defines"] = report["mixed_build_defines"] + ["QPN_TEST_KECCAK_FUSED_THETA"]
         if args.schedule:
             report["research_keccak_four_state_cases"] = {
                 name: base.check_keccak(library, avx512=True)
                 for name, library in implementations
-                if name == names[1] or name in SCHEDULE_VARIANTS or name == "research-scheduled-upstream-x1"
+                if name == names[1] or name in SCHEDULE_VARIANTS or (args.x1_schedule and name in ("research-scheduled-upstream-x1", fused_name))
             }
         counters = {}
         if args.ubsan:
@@ -263,6 +273,8 @@ def main():
             if args.x1_schedule:
                 counters["research-scheduled-upstream-x1"] = mixed.observed_upstream_keccak_calls
                 counters["mixed-upstream-avx512-x1"] = mixed.observed_upstream_keccak_x1_calls
+                counters[fused_name] = fused.observed_upstream_keccak_calls
+                counters["fused-upstream-avx512-x1"] = fused.observed_upstream_keccak_x1_calls
             for counter in counters.values():
                 counter.restype = ctypes.c_ulong
         if args.benchmark:
@@ -281,7 +293,7 @@ def main():
                 for name, counter in counters.items():
                     count = counter() - before[name]
                     base.require(count >= len(vectors[operation]), f"missing {name} calls")
-                    kind = "integrated_keccak_x1_calls" if name in ("upstream-avx512-x1", "mixed-upstream-avx512-x1") else "integrated_keccak_x4_calls"
+                    kind = "integrated_keccak_x1_calls" if name in ("upstream-avx512-x1", "mixed-upstream-avx512-x1", "fused-upstream-avx512-x1") else "integrated_keccak_x4_calls"
                     report.setdefault(kind, {}).setdefault(name, {})[f"{level}-{operation}"] = count
                 if args.benchmark:
                     report["benchmark"]["operations"][f"{level}-{operation}"] = measure(calls, level + n, names)
