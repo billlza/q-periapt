@@ -1,0 +1,641 @@
+{
+  "reported_cpu": "Intel(R) Xeon(R) 6975P-C",
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cpu_affinity": [
+    0
+  ],
+  "acvp_cases_per_backend": 180,
+  "coverage": 0.9705506265163422,
+  "operations": {
+    "x4": {
+      "median_ns": {
+        "upstream-avx2": 422.62353515625,
+        "upstream-arith-keccak-avx512": 333.79345703125,
+        "upstream-avx512-x4": 231.787353515625,
+        "upstream-avx512-x1-x4": 228.700927734375,
+        "research-transpose": 260.800537109375,
+        "research-inplace": 341.275146484375,
+        "research-transpose-inplace": 237.355712890625,
+        "research-scheduled-upstream-x1": 243.77734375,
+        "research-fused-theta-upstream-x1": 217.438720703125
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 48.48820014390138,
+          "lower": 48.25508084961779,
+          "upper": 48.64657512120976,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 34.88624702717312,
+          "lower": 34.61639424784389,
+          "upper": 35.21933561711328,
+          "wins": 31
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 6.230876099772386,
+          "lower": 5.783034975247814,
+          "upper": 6.465126787907193,
+          "wins": 31
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 4.619864149420616,
+          "lower": 4.402679194102522,
+          "upper": 5.126632178303914,
+          "wins": 31
+        },
+        "research-transpose": {
+          "reduction_pct": 16.502828452323126,
+          "lower": 15.955502044721648,
+          "upper": 16.881951164780297,
+          "wins": 31
+        },
+        "research-inplace": {
+          "reduction_pct": 36.30974609246943,
+          "lower": 35.893854548322565,
+          "upper": 36.47019967444152,
+          "wins": 31
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 8.448553918933444,
+          "lower": 7.891715757942796,
+          "upper": 8.692446859412318,
+          "wins": 31
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 10.629975088116483,
+          "lower": 10.19177878390659,
+          "upper": 10.881474301422978,
+          "wins": 31
+        }
+      }
+    },
+    "512-keyGen": {
+      "median_ns": {
+        "upstream-avx2": 6752.736328125,
+        "upstream-arith-keccak-avx512": 6300.771484375,
+        "upstream-avx512-x4": 5727.41015625,
+        "upstream-avx512-x1-x4": 5258.974609375,
+        "research-transpose": 5909.537109375,
+        "research-inplace": 6364.0,
+        "research-transpose-inplace": 5841.201171875,
+        "research-scheduled-upstream-x1": 5365.45703125,
+        "research-fused-theta-upstream-x1": 5230.87109375
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 22.48526608018939,
+          "lower": 22.164722578216068,
+          "upper": 22.82623463277158,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 16.86701441663724,
+          "lower": 16.66665109248231,
+          "upper": 17.282543835312826,
+          "wins": 31
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 8.493930438673857,
+          "lower": 8.33520326275563,
+          "upper": 8.986210434452047,
+          "wins": 31
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 0.6144139577395125,
+          "lower": 0.12100791866008764,
+          "upper": 1.2163237969844087,
+          "wins": 23
+        },
+        "research-transpose": {
+          "reduction_pct": 11.332135837540768,
+          "lower": 11.080212626964359,
+          "upper": 11.773666506012347,
+          "wins": 31
+        },
+        "research-inplace": {
+          "reduction_pct": 17.857619596379436,
+          "lower": 17.589034080303822,
+          "upper": 17.97066983264508,
+          "wins": 31
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 10.313780320166167,
+          "lower": 9.968227991976153,
+          "upper": 10.70163261732372,
+          "wins": 31
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 2.4279973330056492,
+          "lower": 2.248948068007073,
+          "upper": 2.647477773957463,
+          "wins": 31
+        }
+      }
+    },
+    "512-encap": {
+      "median_ns": {
+        "upstream-avx2": 7740.326171875,
+        "upstream-arith-keccak-avx512": 7343.90625,
+        "upstream-avx512-x4": 6635.955078125,
+        "upstream-avx512-x1-x4": 6107.9921875,
+        "research-transpose": 6814.533203125,
+        "research-inplace": 7283.0703125,
+        "research-transpose-inplace": 6858.669921875,
+        "research-scheduled-upstream-x1": 6170.298828125,
+        "research-fused-theta-upstream-x1": 6016.404296875
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 22.314344051724856,
+          "lower": 22.164749558868536,
+          "upper": 22.642638089136724,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 18.046041447815874,
+          "lower": 17.8442553417104,
+          "upper": 18.48016164516593,
+          "wins": 31
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 9.425136753291774,
+          "lower": 9.221416955478146,
+          "upper": 9.584629550694368,
+          "wins": 31
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 1.5844467502197923,
+          "lower": 1.2063562707601783,
+          "upper": 1.7658738500157756,
+          "wins": 31
+        },
+        "research-transpose": {
+          "reduction_pct": 11.781645112388794,
+          "lower": 11.529107461553178,
+          "upper": 11.939080647612165,
+          "wins": 31
+        },
+        "research-inplace": {
+          "reduction_pct": 17.367426204387716,
+          "lower": 17.251143290330397,
+          "upper": 17.60079138824918,
+          "wins": 31
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 12.432858811631863,
+          "lower": 12.086598774050062,
+          "upper": 12.595530431676494,
+          "wins": 31
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 2.3876438763943963,
+          "lower": 1.9885218177822628,
+          "upper": 2.649898958731156,
+          "wins": 31
+        }
+      }
+    },
+    "512-decap": {
+      "median_ns": {
+        "upstream-avx2": 9648.220703125,
+        "upstream-arith-keccak-avx512": 9221.1015625,
+        "upstream-avx512-x4": 8537.849609375,
+        "upstream-avx512-x1-x4": 7725.296875,
+        "research-transpose": 8717.0390625,
+        "research-inplace": 9138.375,
+        "research-transpose-inplace": 8732.279296875,
+        "research-scheduled-upstream-x1": 7754.5546875,
+        "research-fused-theta-upstream-x1": 7642.966796875
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 20.812635422942893,
+          "lower": 20.271341154114587,
+          "upper": 21.16039745778904,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 16.995418622029078,
+          "lower": 16.80313136557894,
+          "upper": 17.467083914438742,
+          "wins": 31
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 10.459907604397877,
+          "lower": 10.250907808169119,
+          "upper": 10.755588002698879,
+          "wins": 31
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 1.0915791918430395,
+          "lower": 0.6834161408642458,
+          "upper": 1.4886919346826177,
+          "wins": 25
+        },
+        "research-transpose": {
+          "reduction_pct": 12.272356786994576,
+          "lower": 12.062883309482842,
+          "upper": 12.561677322800001,
+          "wins": 31
+        },
+        "research-inplace": {
+          "reduction_pct": 16.39768136698955,
+          "lower": 16.067099313665057,
+          "upper": 16.696916133034513,
+          "wins": 31
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 12.561821311949217,
+          "lower": 12.184943719961627,
+          "upper": 13.019660410294254,
+          "wins": 31
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 1.4258253465956994,
+          "lower": 1.0029111074878583,
+          "upper": 1.7341299447144465,
+          "wins": 31
+        }
+      }
+    },
+    "768-keyGen": {
+      "median_ns": {
+        "upstream-avx2": 10387.0078125,
+        "upstream-arith-keccak-avx512": 9737.37109375,
+        "upstream-avx512-x4": 8762.130859375,
+        "upstream-avx512-x1-x4": 7952.80859375,
+        "research-transpose": 9048.19140625,
+        "research-inplace": 9799.279296875,
+        "research-transpose-inplace": 8927.7578125,
+        "research-scheduled-upstream-x1": 8028.7109375,
+        "research-fused-theta-upstream-x1": 7874.935546875
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 23.811831824579844,
+          "lower": 23.401695445752146,
+          "upper": 24.55152081052453,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 19.019407784403477,
+          "lower": 18.543863630349588,
+          "upper": 19.41609201421536,
+          "wins": 31
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 9.804189303106147,
+          "lower": 9.36262038573833,
+          "upper": 10.253641981380957,
+          "wins": 31
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 0.6293659241828009,
+          "lower": 0.20282489778249424,
+          "upper": 1.4201723410938172,
+          "wins": 24
+        },
+        "research-transpose": {
+          "reduction_pct": 12.942994738547153,
+          "lower": 12.630371843264765,
+          "upper": 13.558408313810222,
+          "wins": 31
+        },
+        "research-inplace": {
+          "reduction_pct": 19.451132487989486,
+          "lower": 19.040206992708487,
+          "upper": 19.880421686806905,
+          "wins": 31
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 11.928536418729497,
+          "lower": 11.443930262710023,
+          "upper": 12.227898641127965,
+          "wins": 31
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 1.7888230537253968,
+          "lower": 1.285880458889055,
+          "upper": 2.109941774188284,
+          "wins": 31
+        }
+      }
+    },
+    "768-encap": {
+      "median_ns": {
+        "upstream-avx2": 11415.294921875,
+        "upstream-arith-keccak-avx512": 10680.203125,
+        "upstream-avx512-x4": 9743.955078125,
+        "upstream-avx512-x1-x4": 8817.611328125,
+        "research-transpose": 10125.3203125,
+        "research-inplace": 10813.5703125,
+        "research-transpose-inplace": 9992.36328125,
+        "research-scheduled-upstream-x1": 9018.587890625,
+        "research-fused-theta-upstream-x1": 8739.443359375
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 23.514948924727964,
+          "lower": 23.08140471792838,
+          "upper": 23.846273593362433,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 18.10080466878341,
+          "lower": 17.67418993751336,
+          "upper": 18.36746628551814,
+          "wins": 31
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 10.088354700661629,
+          "lower": 9.738747932277668,
+          "upper": 10.24618769555612,
+          "wins": 30
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 0.7941089361571896,
+          "lower": 0.42762745110623834,
+          "upper": 1.1343366265121446,
+          "wins": 26
+        },
+        "research-transpose": {
+          "reduction_pct": 13.772797394517266,
+          "lower": 13.215010169402508,
+          "upper": 14.09399781806221,
+          "wins": 30
+        },
+        "research-inplace": {
+          "reduction_pct": 19.21098899711058,
+          "lower": 18.680505323158037,
+          "upper": 19.615146477552436,
+          "wins": 31
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 12.596593050057015,
+          "lower": 11.89591304811486,
+          "upper": 12.79361878261489,
+          "wins": 30
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 2.880293102540188,
+          "lower": 2.562842660597908,
+          "upper": 3.3270182338505316,
+          "wins": 30
+        }
+      }
+    },
+    "768-decap": {
+      "median_ns": {
+        "upstream-avx2": 14217.412109375,
+        "upstream-arith-keccak-avx512": 13428.51171875,
+        "upstream-avx512-x4": 12531.267578125,
+        "upstream-avx512-x1-x4": 11273.09765625,
+        "research-transpose": 12871.3671875,
+        "research-inplace": 13577.255859375,
+        "research-transpose-inplace": 12707.982421875,
+        "research-scheduled-upstream-x1": 11389.58984375,
+        "research-fused-theta-upstream-x1": 11154.76953125
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 21.30512109142668,
+          "lower": 20.79694182775772,
+          "upper": 21.67987448837834,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 16.85821288136139,
+          "lower": 16.453291461591746,
+          "upper": 17.318189237345273,
+          "wins": 31
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 10.64432175318536,
+          "lower": 10.414121925327724,
+          "upper": 11.046983842574164,
+          "wins": 31
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 0.6885243336153146,
+          "lower": 0.19718271791626663,
+          "upper": 1.400453801178514,
+          "wins": 22
+        },
+        "research-transpose": {
+          "reduction_pct": 13.033191740230487,
+          "lower": 12.557392962615522,
+          "upper": 13.478074820868757,
+          "wins": 31
+        },
+        "research-inplace": {
+          "reduction_pct": 17.44693573709395,
+          "lower": 17.107530936659042,
+          "upper": 17.78278674248348,
+          "wins": 31
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 11.898280421313867,
+          "lower": 11.649728501565626,
+          "upper": 12.230006342092214,
+          "wins": 31
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 2.0461756250500285,
+          "lower": 1.7316069977722948,
+          "upper": 2.3241406847080204,
+          "wins": 31
+        }
+      }
+    },
+    "1024-keyGen": {
+      "median_ns": {
+        "upstream-avx2": 14180.74609375,
+        "upstream-arith-keccak-avx512": 12928.228515625,
+        "upstream-avx512-x4": 11343.091796875,
+        "upstream-avx512-x1-x4": 10542.939453125,
+        "research-transpose": 11788.390625,
+        "research-inplace": 13042.599609375,
+        "research-transpose-inplace": 11589.5390625,
+        "research-scheduled-upstream-x1": 10651.025390625,
+        "research-fused-theta-upstream-x1": 10350.9296875
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 26.98469345925616,
+          "lower": 26.66968275698789,
+          "upper": 27.28536581604609,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 19.918273928857964,
+          "lower": 19.46256294528297,
+          "upper": 20.303663988906607,
+          "wins": 31
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 8.77951137760078,
+          "lower": 8.550979838590578,
+          "upper": 9.140699099108973,
+          "wins": 31
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 1.804571739851435,
+          "lower": 1.2764104713344437,
+          "upper": 2.0185377409439487,
+          "wins": 31
+        },
+        "research-transpose": {
+          "reduction_pct": 12.2297105807737,
+          "lower": 12.05370246703491,
+          "upper": 12.47344122604459,
+          "wins": 31
+        },
+        "research-inplace": {
+          "reduction_pct": 20.627863463669406,
+          "lower": 20.374172837742133,
+          "upper": 20.85379769520117,
+          "wins": 31
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 10.784692988472866,
+          "lower": 10.43794768980253,
+          "upper": 11.271191911714018,
+          "wins": 31
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 2.863212447756247,
+          "lower": 2.3331390678871133,
+          "upper": 3.42345508828511,
+          "wins": 31
+        }
+      }
+    },
+    "1024-encap": {
+      "median_ns": {
+        "upstream-avx2": 15458.46484375,
+        "upstream-arith-keccak-avx512": 14313.30078125,
+        "upstream-avx512-x4": 12725.748046875,
+        "upstream-avx512-x1-x4": 11692.3359375,
+        "research-transpose": 13239.30859375,
+        "research-inplace": 14498.392578125,
+        "research-transpose-inplace": 12979.435546875,
+        "research-scheduled-upstream-x1": 11834.013671875,
+        "research-fused-theta-upstream-x1": 11628.216796875
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 24.81209548245221,
+          "lower": 24.46006403656692,
+          "upper": 25.055182872293834,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 18.652145193164316,
+          "lower": 18.461284116372944,
+          "upper": 19.092227283598962,
+          "wins": 31
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 8.633583406621547,
+          "lower": 8.38495182000294,
+          "upper": 8.995987005307127,
+          "wins": 31
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 0.6646132645842462,
+          "lower": 0.30047727577960925,
+          "upper": 1.275769026777862,
+          "wins": 24
+        },
+        "research-transpose": {
+          "reduction_pct": 12.141554120947639,
+          "lower": 11.931962160060717,
+          "upper": 12.386152368243696,
+          "wins": 31
+        },
+        "research-inplace": {
+          "reduction_pct": 19.793168715848008,
+          "lower": 19.511493617711796,
+          "upper": 20.003694944125037,
+          "wins": 31
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 10.468257158516082,
+          "lower": 10.316852610542849,
+          "upper": 10.793512498661983,
+          "wins": 31
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 1.711065934235756,
+          "lower": 1.461523445720736,
+          "upper": 1.9831182461118146,
+          "wins": 31
+        }
+      }
+    },
+    "1024-decap": {
+      "median_ns": {
+        "upstream-avx2": 19143.46875,
+        "upstream-arith-keccak-avx512": 17903.05859375,
+        "upstream-avx512-x4": 16457.716796875,
+        "upstream-avx512-x1-x4": 14910.01953125,
+        "research-transpose": 16807.4296875,
+        "research-inplace": 18053.765625,
+        "research-transpose-inplace": 16612.00390625,
+        "research-scheduled-upstream-x1": 15058.203125,
+        "research-fused-theta-upstream-x1": 14814.0703125
+      },
+      "versus": {
+        "upstream-avx2": {
+          "reduction_pct": 22.66437058855916,
+          "lower": 22.406732221117377,
+          "upper": 22.773592483645533,
+          "wins": 31
+        },
+        "upstream-arith-keccak-avx512": {
+          "reduction_pct": 17.261875804843974,
+          "lower": 17.055877280526666,
+          "upper": 17.399583562814502,
+          "wins": 31
+        },
+        "upstream-avx512-x4": {
+          "reduction_pct": 10.160302028092316,
+          "lower": 9.791514373778165,
+          "upper": 10.263046412937438,
+          "wins": 31
+        },
+        "upstream-avx512-x1-x4": {
+          "reduction_pct": 0.6768723024479728,
+          "lower": 0.3668621535696581,
+          "upper": 0.9283824851822442,
+          "wins": 28
+        },
+        "research-transpose": {
+          "reduction_pct": 12.00921219323272,
+          "lower": 11.610774347731635,
+          "upper": 12.338921967235027,
+          "wins": 31
+        },
+        "research-inplace": {
+          "reduction_pct": 17.864676677148537,
+          "lower": 17.474808749649064,
+          "upper": 18.120747777187376,
+          "wins": 31
+        },
+        "research-transpose-inplace": {
+          "reduction_pct": 10.804041186685442,
+          "lower": 10.544118106923772,
+          "upper": 11.055474556810873,
+          "wins": 31
+        },
+        "research-scheduled-upstream-x1": {
+          "reduction_pct": 1.6367290479601615,
+          "lower": 1.2800773597063442,
+          "upper": 1.9048491825651825,
+          "wins": 31
+        }
+      }
+    }
+  }
+}
