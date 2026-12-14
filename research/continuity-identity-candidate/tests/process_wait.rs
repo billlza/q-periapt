@@ -8,11 +8,60 @@ use process_wait::OwnedChild;
 use std::{
     fs,
     io::{self, Write},
-    path::PathBuf,
+    path::{Path, PathBuf},
     process::{Command, Stdio},
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
+
+fn fixture_program() -> Result<PathBuf> {
+    let observed = std::env::current_exe()?.canonicalize()?;
+    let approved = if let Some(output) = option_env!("QPC_WAIT_CONTRACT_EXE") {
+        // The standalone collector binds this exact output when compiling us.
+        let output = Path::new(output);
+        if !output.is_absolute() || !fs::symlink_metadata(output)?.file_type().is_file() {
+            return Err("process wait executable is not an absolute regular file".into());
+        }
+        output.canonicalize()?
+    } else {
+        // Cargo supplies this compile-time path for integration tests. Admit
+        // only this test's hashed executable within that compiler-owned tree;
+        // a runtime environment override or a moved copy cannot select a peer.
+        let temporary = option_env!("CARGO_TARGET_TMPDIR")
+            .ok_or("process wait executable was not bound by its compiler")?;
+        if !Path::new(temporary).is_absolute() {
+            return Err("process wait Cargo build root is not absolute".into());
+        }
+        let build = Path::new(temporary)
+            .parent()
+            .ok_or("process wait Cargo build root is missing")?
+            .canonicalize()?;
+        let relative = observed
+            .strip_prefix(&build)
+            .map_err(|_| "process wait executable is outside its Cargo build root")?;
+        let directory = relative
+            .parent()
+            .ok_or("process wait Cargo output directory is missing")?;
+        if directory.file_name() != Some(std::ffi::OsStr::new("deps")) {
+            return Err("process wait executable is outside Cargo's test outputs".into());
+        }
+        let fingerprint = relative
+            .file_name()
+            .and_then(std::ffi::OsStr::to_str)
+            .and_then(|name| name.strip_prefix("process_wait-"))
+            .and_then(|name| name.strip_suffix(std::env::consts::EXE_SUFFIX))
+            .ok_or("process wait executable has an unexpected name")?;
+        let fingerprint = u64::from_str_radix(fingerprint, 16)?;
+        build.join(directory).join(format!(
+            "process_wait-{fingerprint:016x}{}",
+            std::env::consts::EXE_SUFFIX
+        ))
+    };
+    if observed != approved {
+        return Err("process wait executable differs from its compiler binding".into());
+    }
+    Ok(approved)
+}
 
 struct Logs(PathBuf);
 impl Logs {
@@ -30,7 +79,7 @@ impl Logs {
 
     fn spawn(&self, mode: &str) -> Result<OwnedChild> {
         Ok(OwnedChild(
-            Command::new(std::env::current_exe()?)
+            Command::new(fixture_program()?)
                 .args(["--exact", "owned_wait_fixture_process", "--nocapture"])
                 .env("QPERIAPT_OWNED_WAIT_FIXTURE", mode)
                 .stdout(Stdio::from(fs::File::create(self.0.join("stdout"))?))

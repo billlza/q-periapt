@@ -38,11 +38,26 @@ uses fixed platform paths or an explicit absolute `QPERIAPT_PYTHON`, never a PAT
 ## Rust CodeQL analysis boundary
 
 Rust analysis has separate native Linux, Apple Silicon macOS,
-`wasm32-unknown-unknown` and `x86_64-pc-windows-gnu` jobs. All select the explicit CodeQL 2.27.6 bundle and Rust 1.99.0 sysroot, compile the
+`wasm32-unknown-unknown` and `x86_64-pc-windows-gnu` jobs. All select the explicit CodeQL 2.27.7 bundle and Rust 1.99.0 sysroot, compile the
 actual target with warnings denied, and extract the complete tracked Rust source
 inventory. Per-job Cargo homes and build directories stay outside the checkout.
 The analysis compiler and sysroot match the toolchain selected internally by
 the extractor; a procedural-macro version mismatch fails the quality gate.
+The [CLI 2.27.7 security release](https://github.com/github/codeql-cli-binaries/releases/tag/v2.27.7)
+and [Action v4.39.7](https://github.com/github/codeql-action/releases/tag/v4.39.7),
+published on 14 December 2026, prevent registry and external-repository credentials
+from entering tracing files, logs and affected Action artifacts or caches.
+The new Rust archive, launcher, complete runtime and rebuilt query-pack identities
+are pinned together. Its 40 query sources, Rust 1.99.0 extractor toolchain and
+query pack 0.1.48 remain unchanged; historical experiment fixtures retain their
+original version identities.
+
+The optional memory and summary controls replay fixed 2.27.1 and 2.27.2 databases
+with their original query plans and evaluators. Their CodeQL children receive
+only explicit environment allowlists, excluding artifact-download, registry and
+external-repository credentials. These controls cannot publish current-source
+qualification results. Log recovery reads retained logs without launching CodeQL.
+
 The cross-target metadata adapter adds the host platform only to Cargo's filtered metadata
 request, preserving host build dependencies; compilation arguments, cfg values,
 standard streams and exit codes remain unchanged.
@@ -167,7 +182,7 @@ extraction warnings, extraction errors, unextracted elements, AST/CFG/SSA/data-f
 inconsistencies, and source format arguments without an expression or data-flow
 node, together with non-vacuous macro and format-argument sentinels. Path and type
 inference consistency categories remain complete, self-reconciling telemetry.
-The pinned 2.27.6 type census includes all six upstream categories, including
+The pinned 2.27.7 type census includes all six upstream categories, including
 escaping type parameters; their individual counts must still sum exactly to
 the upstream aggregate. A missing or unknown category fails the gate.
 
@@ -204,7 +219,7 @@ each database within the 14,000-MB total request. The resolved arguments and the
 typed allocation record are bound into the completed analysis.
 Both extraction platforms retain the 1800-second Metrics limit and 300-second limits for other queries and decoding.
 Resource failures block publication. The fixed-path adapter selects the platform's
-CodeQL 2.27.6 toolcache path and workflow database layout, checks file types, requires current-user-owned database
+CodeQL 2.27.7 toolcache path and workflow database layout, checks file types, requires current-user-owned database
 paths without cross-account write permission, and revalidates open path identities
 around queries and decoding. The compiler host is pinned to Linux x86_64 or macOS arm64;
 the macOS analysis does not add Intel Mac support. Each target must complete its own

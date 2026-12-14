@@ -66,7 +66,7 @@ class ProductionOfficialTests(unittest.TestCase):
         self.queries = {name: digest(data) for name, data in self.sources.items()}
         self.query_manifest = self.source / "artifact/codeql_rust_queries.json"
         write(self.query_manifest, json.dumps({
-            "codeql_version": "2.27.6", "query_pack": "0.1.48", "queries": self.queries,
+            "codeql_version": "2.27.7", "query_pack": "0.1.48", "queries": self.queries,
         }).encode())
         self.archive = self.root / "fixed.tar.zst"
         self.archive_bytes = b"admitted archive fixture"
@@ -131,12 +131,12 @@ class ProductionOfficialTests(unittest.TestCase):
                 write((self.pack / name).with_suffix(".qlx"), b"fixed compiled fixture")
             return b""
         if label == "plan-version":
-            # CodeQL 2.27.6 version/RAM commands do not accept pack-manager
+            # CodeQL 2.27.7 version/RAM commands do not accept pack-manager
             # options. The private configuration belongs to query resolution
             # and analysis, whose checks below must keep it attached.
             self.assertEqual(argv, [str(self.private_root / "tool/codeql/codeql"),
                                     "version", "--format=terse"])
-            return b"2.27.6\n"
+            return b"2.27.7\n"
         if label == "resolve-suite":
             self.assertIn("--qlconfig-file=" + str(self.private_root / "qlconfig.yml"), argv)
             return json.dumps([str(self.pack / name) for name in self.queries]).encode()
@@ -486,6 +486,9 @@ class FixedProductionIdentityTests(unittest.TestCase):
         inherited = {"HOME": "/inherited/home", "PATH": "/unadmitted/bin",
                      "CODEQL_DIST": "/wrong", "CODEQL_JAVA_HOME": "/wrong/java",
                      "JAVA_TOOL_OPTIONS": "unadmitted", "LD_PRELOAD": "/wrong.so",
+                     "GITHUB_TOKEN": "github-token", "GH_TOKEN": "download-token",
+                     "CODEQL_REGISTRIES_AUTH": "registry-token",
+                     "CODEQL_EXTERNAL_REPOSITORY_TOKEN": "repository-token",
                      "RUNNER_TRACKING_ID": "fixture", "GITHUB_RUN_ID": "123",
                      "GITHUB_RUN_ATTEMPT": "2", "CODEQL_EXPECTED_COMMIT": "a" * 40}
         temporary = Path("private-temporary")
@@ -502,13 +505,13 @@ class FixedProductionIdentityTests(unittest.TestCase):
         identity = plan.expected_identity()
         self.assertEqual(identity["manifest_sha256"], plan.PRODUCTION_MANIFEST_SHA256)
         self.assertEqual(identity["kind"], "qperiapt.codeql_official_query_plan")
-        self.assertEqual((identity["codeql_version"], identity["query_pack"]), ("2.27.6", "0.1.48"))
+        self.assertEqual((identity["codeql_version"], identity["query_pack"]), ("2.27.7", "0.1.48"))
         self.assertEqual(identity["query_count"], 40)
         self.assertNotIn("compiler_inputs_digest", identity)
         with tempfile.TemporaryDirectory() as temporary:
             manifest = Path(temporary) / "manifest.json"
             source = plan.official.MANIFEST.read_bytes()
-            manifest.write_bytes(source.replace(b'"2.27.6"', b'"2.27.2"'))
+            manifest.write_bytes(source.replace(b'"2.27.7"', b'"2.27.6"'))
             with patch.object(plan.official, "MANIFEST", manifest):
                 with self.assertRaisesRegex(ValueError, "official query plan manifest differs"):
                     plan.expected_identity()

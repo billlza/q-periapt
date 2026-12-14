@@ -79,8 +79,8 @@ PINNED_UPLOAD_ARTIFACT_ACTION = (
     "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2"
 )
 PINNED_CODEQL_ACTION = (
-    "github/codeql-action/{action}@819595899d1cfe1cc8699600736abce75d59edb3 "
-    "# v4.39.6"
+    "github/codeql-action/{action}@536ab0cf61cdc964bbc218ac93b5274e7c297b2c "
+    "# v4.39.7"
 )
 PINNED_SETUP_JAVA_ACTION = (
     "actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0"
@@ -1580,7 +1580,7 @@ class BoundVerifierWiringTests(unittest.TestCase):
         self.assertEqual(other_languages.count(action.format(action="init")), 1)
         self.assertEqual(other_languages.count(action.format(action="analyze")), 1)
         self.assertIn("tools: linked", other_languages)
-        self.assertIn('version --format=terse)" = "2.27.6"', other_languages)
+        self.assertIn('version --format=terse)" = "2.27.7"', other_languages)
 
         self.assertIn("runs-on: ${{ matrix.runner }}", rust)
         for entry in (
@@ -1612,9 +1612,9 @@ class BoundVerifierWiringTests(unittest.TestCase):
         self.assertIn("gcc-mingw-w64-x86-64-posix binutils-mingw-w64-x86-64", windows_tools)
         self.assertIn(
             "tools: https://github.com/github/codeql-action/releases/download/"
-            "codeql-bundle-v2.27.6/codeql-bundle-${{ matrix.bundle }}.tar.gz", rust)
+            "codeql-bundle-v2.27.7/codeql-bundle-${{ matrix.bundle }}.tar.gz", rust)
         for job, bundle in ((macos_prepare, "osx64"), (macos_analysis, "linux64")):
-            self.assertIn("codeql-bundle-v2.27.6/codeql-bundle-" + bundle + ".tar.gz", job)
+            self.assertIn("codeql-bundle-v2.27.7/codeql-bundle-" + bundle + ".tar.gz", job)
         dependencies = extract_named_workflow_step(macos_prepare, "Install macOS analysis build dependencies")
         self.assertIn('test "$(uname -m)" = arm64', dependencies)
         # Every independently successful target and the coverage validator
@@ -1692,7 +1692,7 @@ class BoundVerifierWiringTests(unittest.TestCase):
         for name in ("CODEQL_BINARY", "CODEQL_DATABASE_LOCATIONS", "CODEQL_RUNNER_TEMP"):
             self.assertNotIn('os.environ.get("' + name + '"', quality_source)
         self.assertEqual(str(codeql_rust_quality.FIXED_CODEQL_BINARY),
-                         "/opt/hostedtoolcache/CodeQL/2.27.6/x64/codeql/codeql")
+                         "/opt/hostedtoolcache/CodeQL/2.27.7/x64/codeql/codeql")
         self.assertEqual(str(codeql_rust_quality.FIXED_CODEQL_DATABASE),
                          "/home/runner/work/_temp/qperiapt-codeql-database/rust")
         self.assertEqual(str(codeql_rust_quality.FIXED_RUNNER_TEMP), "/home/runner/work/_temp")
@@ -1785,7 +1785,7 @@ class BoundVerifierWiringTests(unittest.TestCase):
         normalized = " ".join(guide.split())
         self.assertIn("## Rust CodeQL analysis boundary", guide)
         self.assertIn("separate native Linux, Apple Silicon macOS, `wasm32-unknown-unknown` and `x86_64-pc-windows-gnu` jobs", normalized)
-        self.assertIn("CodeQL 2.27.6 bundle and Rust 1.99.0 sysroot", normalized)
+        self.assertIn("CodeQL 2.27.7 bundle and Rust 1.99.0 sysroot", normalized)
         self.assertIn("actual target with warnings denied", normalized)
         self.assertIn(
             f"{codeql_rust_quality.EXPECTED_TRACKED_RUST_SOURCE_COUNT} tracked `.rs` files",

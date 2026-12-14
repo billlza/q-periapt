@@ -12,7 +12,7 @@ from codeql_summary_plan import require, write_exclusive
 
 
 MANIFEST = Path(__file__).with_suffix(".json")
-MANIFEST_SHA256 = "22792904439460f9ccfe230d09d1c720a65381ff846213ab79a8a56c262e8a30"
+MANIFEST_SHA256 = "7d9375675149e0aeeaace061877eb4a73608b5404fc949996b4e2d2036e1bfd2"
 QUERY_MANIFEST = Path(__file__).with_name("codeql_rust_queries.json")
 QUERY_COUNT = 40
 MAX_PACK_FILES = 2500

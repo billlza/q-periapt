@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "base_head": "9587efd330f57f9c85158bd7a03e5f2560850d40",
+  "source_sha256": "7acaa192c7eb39dec99036c7e81ed71cb3ba4eda26848e68d2e8aa7ff40d2177",
+  "collector_sha256": "c869ec370133c228130c5a874a6058232dfe0cf4f110476c5ca6f5a1943d833e",
+  "platform": "Linux x86_64",
+  "toolchain": "rustc 1.98.1 (48a229cea 2026-09-01)",
+  "scope": "Actual source compiled by rustc and Cargo; original 3 process-wait contracts once; compile-time command admission positive and negative behavior. Not Windows runtime or a CodeQL scan. Windows GNU std cross-target metadata-only typecheck; no Windows runtime.",
+  "checks": [
+    {
+      "name": "standalone-build",
+      "argv": [
+        "/workspace/scratch/b667f0d3d636/toolchains/rust-1.98.1/bin/rustc",
+        "--edition=2021",
+        "--test",
+        "/workspace/scratch/b667f0d3d636/q-periapt-process-wait/research/continuity-identity-candidate/tests/process_wait.rs",
+        "-D",
+        "warnings",
+        "-o",
+        "/workspace/scratch/b667f0d3d636/process-wait-admission-validation/standalone-wait-contract"
+      ],
+      "returncode": 0,
+      "elapsed_ms": 335,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "standalone-original-contracts",
+      "argv": [
+        "/workspace/scratch/b667f0d3d636/process-wait-admission-validation/standalone-wait-contract"
+      ],
+      "returncode": 0,
+      "elapsed_ms": 25022,
+      "stdout_sha256": "4e78430d607ac04f5ff9baf001fe1e6bf0d692af6867c408032b23df3ed513f7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "runtime-override-is-not-authority",
+      "argv": [
+        "/workspace/scratch/b667f0d3d636/process-wait-admission-validation/standalone-wait-contract",
+        "--exact",
+        "completed_children_keep_exit_status_and_skip_diagnostic_reads"
+      ],
+      "returncode": 0,
+      "elapsed_ms": 15,
+      "stdout_sha256": "005384871bb442d0184b51c134541691c69eb34e934f74830680c29ec2feac0b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "moved-copy-rejected",
+      "argv": [
+        "/workspace/scratch/b667f0d3d636/process-wait-admission-validation/moved-copy",
+        "--exact",
+        "completed_children_keep_exit_status_and_skip_diagnostic_reads"
+      ],
+      "returncode": 101,
+      "elapsed_ms": 3,
+      "stdout_sha256": "67ae99304a5c877a74a46e6e6f0ea9032b333a8b323f98d9796bdf2a6a0ac8d1",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "unbound-build",
+      "argv": [
+        "/workspace/scratch/b667f0d3d636/toolchains/rust-1.98.1/bin/rustc",
+        "--edition=2021",
+        "--test",
+        "/workspace/scratch/b667f0d3d636/q-periapt-process-wait/research/continuity-identity-candidate/tests/process_wait.rs",
+        "-D",
+        "warnings",
+        "-o",
+        "/workspace/scratch/b667f0d3d636/process-wait-admission-validation/unbound-copy"
+      ],
+      "returncode": 0,
+      "elapsed_ms": 328,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "unbound-copy-rejected",
+      "argv": [
+        "/workspace/scratch/b667f0d3d636/process-wait-admission-validation/unbound-copy",
+        "--exact",
+        "completed_children_keep_exit_status_and_skip_diagnostic_reads"
+      ],
+      "returncode": 101,
+      "elapsed_ms": 2,
+      "stdout_sha256": "4d4b18b862b5c6abbf7010a36535536a492cdd42239438f307ceb330b05d7b91",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "cargo-original-completed-contract",
+      "argv": [
+        "/workspace/scratch/b667f0d3d636/toolchains/rust-1.98.1/bin/cargo",
+        "test",
+        "--offline",
+        "--manifest-path",
+        "/workspace/scratch/b667f0d3d636/process-wait-admission-validation/Cargo.toml",
+        "--test",
+        "process_wait",
+        "--",
+        "--exact",
+        "completed_children_keep_exit_status_and_skip_diagnostic_reads"
+      ],
+      "returncode": 0,
+      "elapsed_ms": 256,
+      "stdout_sha256": "005384871bb442d0184b51c134541691c69eb34e934f74830680c29ec2feac0b",
+      "stderr_sha256": "2642cd2fb7a8650a31acb757038007e55ea88923d6ae6e478ebe0bc3256685a3"
+    },
+    {
+      "name": "cargo-custom-profile-completed-contract",
+      "argv": [
+        "/workspace/scratch/b667f0d3d636/toolchains/rust-1.98.1/bin/cargo",
+        "test",
+        "--offline",
+        "--profile",
+        "review",
+        "--manifest-path",
+        "/workspace/scratch/b667f0d3d636/process-wait-admission-validation/Cargo.toml",
+        "--test",
+        "process_wait",
+        "--",
+        "--exact",
+        "completed_children_keep_exit_status_and_skip_diagnostic_reads"
+      ],
+      "returncode": 0,
+      "elapsed_ms": 292,
+      "stdout_sha256": "005384871bb442d0184b51c134541691c69eb34e934f74830680c29ec2feac0b",
+      "stderr_sha256": "fd9ec4910d602529d3ab48a42ef3767484faf5c63540aff23b462ae45be7bd27"
+    },
+    {
+      "name": "cargo-copy-outside-build-rejected",
+      "argv": [
+        "/workspace/scratch/b667f0d3d636/process-wait-admission-validation/process_wait-1bf2a5cccaed9a64",
+        "--exact",
+        "completed_children_keep_exit_status_and_skip_diagnostic_reads"
+      ],
+      "returncode": 101,
+      "elapsed_ms": 2,
+      "stdout_sha256": "d17749d69eddd902c913fc8e69ab9387cbacaa8abde2b4764f1a73939258a25d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "format-check",
+      "argv": [
+        "/workspace/scratch/b667f0d3d636/toolchains/rust-1.98.1/bin/rustfmt",
+        "--edition",
+        "2021",
+        "--check",
+        "/workspace/scratch/b667f0d3d636/q-periapt-process-wait/research/continuity-identity-candidate/tests/process_wait.rs"
+      ],
+      "returncode": 0,
+      "elapsed_ms": 14,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "windows-gnu-typecheck",
+      "argv": [
+        "/workspace/scratch/b667f0d3d636/toolchains/rust-1.98.1/bin/rustc",
+        "--edition=2021",
+        "--test",
+        "/workspace/scratch/b667f0d3d636/q-periapt-process-wait/research/continuity-identity-candidate/tests/process_wait.rs",
+        "--target",
+        "x86_64-pc-windows-gnu",
+        "--emit=metadata",
+        "-D",
+        "warnings",
+        "-o",
+        "/workspace/scratch/b667f0d3d636/process-wait-admission-validation/windows-contract.rmeta"
+      ],
+      "returncode": 0,
+      "elapsed_ms": 102,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "windows-python-contracts",
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "artifact",
+        "-p",
+        "test_continuity_windows_*.py",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/b667f0d3d636/q-periapt-process-wait",
+      "returncode": 0,
+      "elapsed_ms": 1364,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "20a7a169f518303041effe8a5fdcbda662f05da637f49748be547b2ca0b83c0a",
+      "tests": 34
+    },
+    {
+      "name": "unicode-space-path-build",
+      "argv": [
+        "/workspace/scratch/b667f0d3d636/toolchains/rust-1.98.1/bin/rustc",
+        "--edition=2021",
+        "--test",
+        "/workspace/scratch/b667f0d3d636/q-periapt-process-wait/research/continuity-identity-candidate/tests/process_wait.rs",
+        "-D",
+        "warnings",
+        "-o",
+        "/workspace/scratch/b667f0d3d636/process-wait-admission-validation/\u8def\u5f84 with spaces/wait-contract"
+      ],
+      "returncode": 0,
+      "elapsed_ms": 352,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "unicode-space-path-completed-contract",
+      "argv": [
+        "/workspace/scratch/b667f0d3d636/process-wait-admission-validation/\u8def\u5f84 with spaces/wait-contract",
+        "--exact",
+        "completed_children_keep_exit_status_and_skip_diagnostic_reads"
+      ],
+      "returncode": 0,
+      "elapsed_ms": 14,
+      "stdout_sha256": "005384871bb442d0184b51c134541691c69eb34e934f74830680c29ec2feac0b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "windows-unicode-space-path-typecheck",
+      "argv": [
+        "/workspace/scratch/b667f0d3d636/toolchains/rust-1.98.1/bin/rustc",
+        "--edition=2021",
+        "--test",
+        "/workspace/scratch/b667f0d3d636/q-periapt-process-wait/research/continuity-identity-candidate/tests/process_wait.rs",
+        "--target",
+        "x86_64-pc-windows-gnu",
+        "--emit=metadata",
+        "-D",
+        "warnings",
+        "-o",
+        "/workspace/scratch/b667f0d3d636/process-wait-admission-validation/\u8def\u5f84 with spaces/windows-contract.rmeta"
+      ],
+      "returncode": 0,
+      "elapsed_ms": 91,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "patch_commit": "d665e523fa4affd123b644b616ac52ad42dd64b7",
+  "patch_tree": "e488edc86c7dbee0ea07e655ece1732212f77395",
+  "identical_pre_repair_blobs": {
+    "heads": [
+      "9587efd330f57f9c85158bd7a03e5f2560850d40",
+      "4a6794d2e65b87d3b94b58fb2e4ddbd31e95ecba",
+      "5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f"
+    ],
+    "research/continuity-identity-candidate/tests/process_wait.rs": "b244563ec5412becda74740434e771ffec0634b4",
+    "artifact/continuity_windows_consume.py": "1d3a9edf77b0cad23d470abd0cb0e20afbe0c97c"
+  }
+}

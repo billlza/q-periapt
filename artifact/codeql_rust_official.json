@@ -1,15 +1,15 @@
 {
-  "codeql_version": "2.27.6",
-  "compiled_inventory_sha256": "2b8bacb034989242d7b54bedc1e750d8b04018813f80b3a7386c2eef74a3db97",
+  "codeql_version": "2.27.7",
+  "compiled_inventory_sha256": "7add204cd789143e32b5485cdc0f53eb4fa2b77acc3776845f3dbb0802e67a03",
   "kind": "qperiapt.codeql_official_query_plan",
   "pack_file_count": 1354,
-  "pack_inventory_sha256": "390f2ca0e63d01b80fe4d307acbef33f4eee322b23d423a7a806e85e6892a01c",
+  "pack_inventory_sha256": "5fcb5f3a61956c62be005bd82e02c7b43fb2ece10c0e4cb43b5ae1a179670e08",
   "pack_total_bytes": 14027201,
   "query_count": 40,
-  "query_manifest_sha256": "73253248fa3c08f612c811acf256b2846ee98dd4f9f0494e21c5cd9ab981a161",
+  "query_manifest_sha256": "6a3b1a48b7a82ce51d7f8dacffc115441e11e654cf6b5937cd933ad4d6751670",
   "query_pack": "0.1.48",
   "query_source_sha256": "7278d53373afb4f8069122e287c9c036a959ba0d167c152d67cd0de885881d67",
   "schema": 1,
-  "tool_bundle_bytes": 98453434,
-  "tool_bundle_sha256": "f414638c092843f32185745676a9f737aa7bfbb47606f7756668e94cdad30896"
+  "tool_bundle_bytes": 98470280,
+  "tool_bundle_sha256": "dd26c2b3ac35582b6001b67a55165fc335f9678ca01634bf050688d3f4ed5ed9"
 }

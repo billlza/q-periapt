@@ -21,7 +21,7 @@ from codeql_rust_profile import ProfileRun, compiler_commands, extract_database,
 
 
 def sarif(profile="native"):
-    return {"version": "2.1.0", "runs": [{"tool": {"driver": {"name": "CodeQL", "semanticVersion": "2.27.6"}},
+    return {"version": "2.1.0", "runs": [{"tool": {"driver": {"name": "CodeQL", "semanticVersion": "2.27.7"}},
              "automationDetails": {"id": {"native": "/language:rust/", "wasm": "/language:rust/target:wasm/",
                                            "macos": "/language:rust/target:macos/",
                                            "windows": "/language:rust/target:windows/"}[profile]},
@@ -153,7 +153,7 @@ class RustProfileTests(unittest.TestCase):
             for key, value in (("schema", True), ("heap_mb", 3072.0), ("requested_ram_mb", 15000),
                                ("off_heap_ram_mb", 6733), ("remaining_budget_mb", 1600),
                                ("profile", "native" if profile == "wasm" else "wasm"),
-                               ("codeql_version", "2.27.3")):
+                               ("codeql_version", "2.27.6")):
                 with self.subTest(profile=profile, key=key), self.assertRaises(ValueError):
                     profile_module.validate_linux_query_memory(dict(receipt, **{key: value}), profile)
         for profile in ("unreviewed",):
@@ -408,7 +408,7 @@ class RustProfileTests(unittest.TestCase):
 
             def command(label, argv, **kwargs):
                 if label == "codeql-version":
-                    return b"2.27.6\n"
+                    return b"2.27.7\n"
                 if label == "rust-version":
                     return b"rustc 1.99.0 (b940084d7 2026-09-28)\nhost: x86_64-unknown-linux-gnu\n"
                 if label == "rust-sysroot":
@@ -462,7 +462,7 @@ class RustProfileTests(unittest.TestCase):
                 run = ProfileRun(root, root / "run", Path(sys.executable), {}, host=profile_module.profile_host(name))
                 def command(label, *_args, **_kwargs):
                     return {
-                        "codeql-version": b"2.27.6\n",
+                        "codeql-version": b"2.27.7\n",
                         "rust-version": ("rustc 1.99.0 (b940084d7 2026-09-28)\nhost: " + run.configuration.compiler_host + "\n").encode(),
                         "rust-sysroot": os.fsencode(sysroot),
                     }.get(label, b"compiler output")
@@ -645,7 +645,7 @@ class RustProfileTests(unittest.TestCase):
             with mock.patch.object(profile_module.quality, "require_repository_target_absent"), \
                     mock.patch.object(profile_module.quality, "require_clean_checkout"), \
                     mock.patch.object(profile_module.quality, "tracked_rust_paths", return_value=[]), \
-                    mock.patch.object(run, "command", side_effect=[b"2.27.6\n", compiler]) as command:
+                    mock.patch.object(run, "command", side_effect=[b"2.27.7\n", compiler]) as command:
                 with self.assertRaisesRegex(ValueError, "compiler or host"):
                     profile_module.prepare(run, "macos", "a" * 40)
             self.assertEqual([call.args[0] for call in command.call_args_list], ["codeql-version", "rust-version"])
@@ -775,7 +775,7 @@ else:
         current = json.loads((artifact / "codeql_rust_queries.json").read_text())
         historical = json.loads((artifact / "codeql-fixtures/rust-queries-2.27.4.json").read_text())
         new_query = "queries/security/CWE-502/UnsafeDeserialization.ql"
-        self.assertEqual((current["codeql_version"], current["query_pack"]), ("2.27.6", "0.1.48"))
+        self.assertEqual((current["codeql_version"], current["query_pack"]), ("2.27.7", "0.1.48"))
         self.assertEqual((historical["codeql_version"], historical["query_pack"]), ("2.27.4", "0.1.46"))
         self.assertEqual(set(current["queries"]) - set(historical["queries"]), {new_query})
         self.assertLessEqual(historical["queries"].keys(), current["queries"].keys())

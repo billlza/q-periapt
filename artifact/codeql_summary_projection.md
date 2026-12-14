@@ -1,7 +1,7 @@
 # Stage3 and Stage4 projected forward closure
 
 The projection described below is retained as a fixed 2.27.2 experiment.
-Current CI uses the unmodified official 2.27.6 pack with the same complete
+Current CI uses the unmodified official 2.27.7 pack with the same complete
 query and publication gates; see [current production analysis](#current-production-analysis).
 
 The `projection` mode gives the full Rust SummaryStats query an explicit,
@@ -103,7 +103,7 @@ compiled bytes; it performs no compilation or download of its own.
 
 ## Current production analysis
 
-The SDK workflow selects the unmodified official CodeQL 2.27.6 / Rust query
+The SDK workflow selects the unmodified official CodeQL 2.27.7 / Rust query
 pack 0.1.48 for native, WASM, macOS-origin and Windows GNU Rust databases. The projection
 experiments above remain pinned to their separate 2.27.2 query manifest. Compilation and extraction retain their
 existing platform tools and source-coverage checks. Linux native preparation
@@ -116,7 +116,7 @@ The Windows cross-target worker installs MinGW and records its target and versio
 It compiles the Windows storage, engine and C-consumer test contexts before
 extraction; the unchanged macro coverage validator requires these expansions
 alongside the other profiles. Each Linux analysis worker
-downloads the fixed 98,453,434-byte official Rust archive, verifies its digest,
+downloads the fixed 98,470,280-byte official Rust archive, verifies its digest,
 and passes it to `codeql_rust_profile.py analyze --summary-plan-mode official`.
 The production command uses the existing 14,000-MB budget, 9,329 MB outside the
 Java heap, four threads and the single five-hour supervisor.
@@ -138,7 +138,7 @@ the independent start, precompiled-load, compilation and allocation evidence.
 The retained 2.27.2 and 2.27.4 fixtures establish why this separate stream
 is required: their stderr contains all 39 historical completion messages while
 internal logs omit individual progress messages. These immutable fixtures keep
-their own 39-query contract; production requires all 40 selected 2.27.6 queries.
+their own 39-query contract; production requires all 40 selected 2.27.7 queries.
 
 Production and diagnostic execution share the bounded evaluator-log reader.
 The production command selects progress verbosity. A display-only sink prints

@@ -1,0 +1,3 @@
+   Compiling process-wait-contract-validation v0.0.0 (/workspace/scratch/b667f0d3d636/process-wait-admission-validation)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running /workspace/scratch/b667f0d3d636/q-periapt-process-wait/research/continuity-identity-candidate/tests/process_wait.rs (cargo build/debug/deps/process_wait-1bf2a5cccaed9a64)

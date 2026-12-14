@@ -26,9 +26,8 @@ pub(crate) fn grant_public_read(path: &Path) -> io::Result<()> {
     }
     #[cfg(windows)]
     {
-        let system =
-            std::env::var_os("SystemRoot").ok_or_else(|| io::Error::other("missing SystemRoot"))?;
-        let output = std::process::Command::new(Path::new(&system).join(r"System32\icacls.exe"))
+        let executable = crate::test_support::directories::system_directory()?.join("icacls.exe");
+        let output = std::process::Command::new(executable)
             .arg(path)
             .args(["/grant", "*S-1-1-0:(RX)"])
             .output()?;

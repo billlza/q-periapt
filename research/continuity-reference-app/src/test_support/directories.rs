@@ -67,9 +67,7 @@ pub(crate) fn private_subdir(path: &Path) -> io::Result<()> {
 #[cfg(windows)]
 fn create_windows_root(path: &Path) -> io::Result<()> {
     use std::process::Command;
-    let system =
-        std::env::var_os("SystemRoot").ok_or_else(|| io::Error::other("missing SystemRoot"))?;
-    let shell = Path::new(&system).join(r"System32\WindowsPowerShell\v1.0\powershell.exe");
+    let shell = system_directory()?.join(r"WindowsPowerShell\v1.0\powershell.exe");
     let output = Command::new(shell)
         .args([
             "-NoLogo",
@@ -88,4 +86,18 @@ fn create_windows_root(path: &Path) -> io::Result<()> {
         )));
     }
     Ok(())
+}
+
+/// Bind test-only Windows tools to the native compiler's operating-system root.
+#[cfg(windows)]
+pub(crate) fn system_directory() -> io::Result<PathBuf> {
+    // These source-shipped fixtures are compiled on the host that executes them.
+    // A later process environment must not choose the executable to run.
+    let root = option_env!("SystemRoot")
+        .ok_or_else(|| io::Error::other("native Windows build did not record SystemRoot"))?;
+    let root = Path::new(root);
+    if !root.is_absolute() {
+        return Err(io::Error::other("build-time SystemRoot is not absolute"));
+    }
+    Ok(root.join("System32"))
 }

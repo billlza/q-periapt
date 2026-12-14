@@ -12,6 +12,11 @@ For each table, the retained path is `paper/continuity/artifacts/bootstrap/<pack
 
 ## File loading for the pinned Rust extractor
 
+Current production uses the [CodeQL 2.27.7 security release](https://github.com/github/codeql-cli-binaries/releases/tag/v2.27.7)
+with the same Rust 1.99.0 extractor toolchain and query pack 0.1.48. This branch
+retains 1,201 current sources and the 68 bootstrap snapshots. The account below
+preserves the original file-loading qualification and its recorded tool versions.
+
 The Rust 2.27.2 extractor uses rust-analyzer 0.0.352 to load Cargo package file
 roots. The producer explicitly includes this reviewed bootstrap archive directory
 through `CODEQL_EXTRACTOR_RUST_OPTION_EXTRA_INCLUDES`. The value is a JSON array
