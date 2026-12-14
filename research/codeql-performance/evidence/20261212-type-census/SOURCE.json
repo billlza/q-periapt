@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "source_commit": "9c3bac769ce0cc514f62e0b66168988e18cb8d91",
+  "source_tree": "6895b33c0225e05119f8733cb1caaf03438079dc",
+  "published_source": "ffe625f84c854b961503a2a32c8409aa9d1befc6",
+  "hosted_run_id": 49014263122,
+  "hosted_head": "c3e87feea1259578be37e404bcf81af32d86a341",
+  "official_bundle_sha256": "f414638c092843f32185745676a9f737aa7bfbb47606f7756668e94cdad30896",
+  "official_partition_file": "codeql/qlpacks/codeql/rust-all/0.2.27/codeql/rust/internal/typeinference/TypeInferenceConsistency.qll",
+  "official_partition_sha256": "77f7bdbaa6a38fbd0d5276eda8f79cae0fe0bb65435b922e7b5e5895efebddc6",
+  "official_categories": [
+    "Missing type parameter ID",
+    "Non-functional type parameter ID",
+    "Non-injective type parameter ID",
+    "Ill-formed type mention",
+    "Non-unique certain type information",
+    "Escaping type parameter"
+  ],
+  "derived_escaping_parameter_expectations": {
+    "native": 3150,
+    "wasm": 2751,
+    "windows": 2807
+  },
+  "artifacts": [
+    {
+      "target": "native",
+      "artifact_id": 16637715708,
+      "file": "16637715708.zip",
+      "bytes": 462215,
+      "sha256": "fd418f9ddb9c1fa43542f75f1bb8c0f6a50cd3a3d8bd28dcfff6977f3ee5922b"
+    },
+    {
+      "target": "wasm",
+      "artifact_id": 16637316397,
+      "file": "16637316397.zip",
+      "bytes": 315906,
+      "sha256": "640e64895b3466393eb7ae396647021c96070775659b5768a4f2b7813936ed62"
+    },
+    {
+      "target": "windows",
+      "artifact_id": 16636992214,
+      "file": "16636992214.zip",
+      "bytes": 351609,
+      "sha256": "7acb595ebc47c1e9ba31262f1e8332f547f1dc191d3d49d36b90b89988ec6703"
+    }
+  ],
+  "complete_regressions": 504,
+  "complete_regression_errors": 0,
+  "compiled_quality_queries": 4,
+  "compile_messages": 0,
+  "hosted_fix_qualification": "required on the new combined source; retained hosted records are the original failures"
+}

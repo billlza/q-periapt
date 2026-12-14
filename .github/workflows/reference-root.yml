@@ -39,7 +39,7 @@ jobs:
         with:
           toolchain: 1.98.1
           components: rustfmt, clippy
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         id: python
         with:
           python-version: "3.14.7"
@@ -47,7 +47,7 @@ jobs:
           update-environment: false
       - name: Prepare native OpenSSL on Linux
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libssl-dev pkg-config
+        run: bash artifact/ci_apt.sh -p libssl-dev pkg-config
       - name: Select native OpenSSL on Apple Silicon
         if: runner.os == 'macOS'
         run: |

@@ -1,0 +1,488 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": 16688570183,
+      "artifact_url": "https://github.com/billlza/q-periapt/actions/runs/49128513288/artifacts/16688570183",
+      "digest_verified": true,
+      "job_id": 151140006678,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/49128513288/job/151140006678",
+      "name": "abi2-android-sdk-021-runtime-api23-4k-x86_64",
+      "run_id": 49128513288,
+      "zip_bytes": 6462972,
+      "zip_sha256": "dd1fc17fe97bad4d0c3007b3445e87e1ae682a34f86d91850340bc7258a408f0"
+    },
+    {
+      "artifact_id": 16687996402,
+      "artifact_url": "https://github.com/billlza/q-periapt/actions/runs/49128513288/artifacts/16687996402",
+      "digest_verified": true,
+      "job_id": 151140006683,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/49128513288/job/151140006683",
+      "name": "abi2-android-sdk-021-runtime-api35-16k-x86_64",
+      "run_id": 49128513288,
+      "zip_bytes": 6462942,
+      "zip_sha256": "d903d22422d3e26ba3526eb12974d3a08f909dd7a17e0c487855478038835594"
+    },
+    {
+      "artifact_id": 16683953343,
+      "artifact_url": "https://github.com/billlza/q-periapt/actions/runs/49128513176/artifacts/16683953343",
+      "digest_verified": true,
+      "job_id": 151126764537,
+      "job_url": "https://github.com/billlza/q-periapt/actions/runs/49128513176/job/151126764537",
+      "name": "reference-root-continuation-ubuntu-24.04",
+      "run_id": 49128513176,
+      "zip_bytes": 417698227,
+      "zip_sha256": "2f7fac04d66e0b1f213cd30535c08ae2d67ae8e576a6ac73a8182be35fa5aa45"
+    }
+  ],
+  "checksum_scope": "SHA256SUMS covers all retained files including this PROVENANCE.json, except SHA256SUMS itself.",
+  "compression": {
+    "format": "gzip",
+    "level": 9,
+    "mtime": 0,
+    "original_sha256_scope": "For ZIP entries, hashes are over original decompressed member bytes. For job logs, hashes are over the connector decoded UTF-8 content without trimming. Local stream hashes are over captured bytes."
+  },
+  "content_scope": {
+    "excluded": [
+      "private keys",
+      "seeds",
+      "database files",
+      "installation archives",
+      "native executables",
+      "full source artifact ZIPs",
+      "raw witness request/reply/output payloads"
+    ],
+    "included": [
+      "Original classpath error streams and command receipts",
+      "One decoded Kotlin Actions job log",
+      "Two original witness timeout exception traces",
+      "Four public witness/native transcript JSON files",
+      "Six request/reply/native-output metadata records without content",
+      "Three local diagnostic stdout summaries, full-source hashes and compressed faulthandler stderr"
+    ]
+  },
+  "files": [
+    {
+      "encoding": "gzip",
+      "original_bytes": 14894,
+      "original_sha256": "0c61040253a3cc05ad4e49fc1c81944333acea06b2d16d888b05086edf9e07cd",
+      "path": "android-api23-4k/full-attempt-1.stderr.gz",
+      "source": {
+        "artifact_id": 16688570183,
+        "job_id": 151140006678,
+        "kind": "github_actions_artifact_member",
+        "member": "sdk-android-package/full-attempt-1.stderr",
+        "run_id": 49128513288
+      },
+      "stored_bytes": 1441,
+      "stored_sha256": "3046aeff9b4169dd07aa7c65ff935d738506b2b0c7cf6fd159b5b3439300a05f"
+    },
+    {
+      "encoding": "identity",
+      "original_bytes": 1088,
+      "original_sha256": "4e2ed013be599fb4955a06c1dbfbede1b9bf1c4b43f39acd9941877def39912e",
+      "path": "android-api23-4k/full-attempt-1.json",
+      "source": {
+        "artifact_id": 16688570183,
+        "job_id": 151140006678,
+        "kind": "github_actions_artifact_member",
+        "member": "sdk-android-package/full-attempt-1.json",
+        "run_id": 49128513288
+      },
+      "stored_bytes": 1088,
+      "stored_sha256": "4e2ed013be599fb4955a06c1dbfbede1b9bf1c4b43f39acd9941877def39912e"
+    },
+    {
+      "encoding": "gzip",
+      "original_bytes": 14037,
+      "original_sha256": "e831974f39f12f840dbdaaf12fc291b8d836b7b026f0b58b4612418587d7d1b5",
+      "path": "android-api23-4k/full-attempt-2.stderr.gz",
+      "source": {
+        "artifact_id": 16688570183,
+        "job_id": 151140006678,
+        "kind": "github_actions_artifact_member",
+        "member": "sdk-android-package/full-attempt-2.stderr",
+        "run_id": 49128513288
+      },
+      "stored_bytes": 1424,
+      "stored_sha256": "4c8ef64315b2bf5a74330d381a4913617806b854c81ac4d6fc0e9c8b0e2d4af1"
+    },
+    {
+      "encoding": "identity",
+      "original_bytes": 1088,
+      "original_sha256": "ef27af0ea1e8fe7e052ddba20c2cf7df7ace6ee6c420297b52e435f585f231ce",
+      "path": "android-api23-4k/full-attempt-2.json",
+      "source": {
+        "artifact_id": 16688570183,
+        "job_id": 151140006678,
+        "kind": "github_actions_artifact_member",
+        "member": "sdk-android-package/full-attempt-2.json",
+        "run_id": 49128513288
+      },
+      "stored_bytes": 1088,
+      "stored_sha256": "ef27af0ea1e8fe7e052ddba20c2cf7df7ace6ee6c420297b52e435f585f231ce"
+    },
+    {
+      "encoding": "gzip",
+      "original_bytes": 14666,
+      "original_sha256": "6e646d30c0fb2b160544c0f55cbaf562ba253e48a227d13f6d8f01498fdf72d5",
+      "path": "android-api23-4k/full-attempt-3.stderr.gz",
+      "source": {
+        "artifact_id": 16688570183,
+        "job_id": 151140006678,
+        "kind": "github_actions_artifact_member",
+        "member": "sdk-android-package/full-attempt-3.stderr",
+        "run_id": 49128513288
+      },
+      "stored_bytes": 1434,
+      "stored_sha256": "90be8ca96ee33bac3dd8eadd4d98ee8447ac58da3f949b82dbfe0d805f074e4f"
+    },
+    {
+      "encoding": "identity",
+      "original_bytes": 1088,
+      "original_sha256": "0368ecee298d82d32147bf51536ed781000a611ddc4a28b3c594e735bb40b7d1",
+      "path": "android-api23-4k/full-attempt-3.json",
+      "source": {
+        "artifact_id": 16688570183,
+        "job_id": 151140006678,
+        "kind": "github_actions_artifact_member",
+        "member": "sdk-android-package/full-attempt-3.json",
+        "run_id": 49128513288
+      },
+      "stored_bytes": 1088,
+      "stored_sha256": "0368ecee298d82d32147bf51536ed781000a611ddc4a28b3c594e735bb40b7d1"
+    },
+    {
+      "encoding": "gzip",
+      "original_bytes": 14894,
+      "original_sha256": "0c61040253a3cc05ad4e49fc1c81944333acea06b2d16d888b05086edf9e07cd",
+      "path": "android-api35-16k/full-attempt-1.stderr.gz",
+      "source": {
+        "artifact_id": 16687996402,
+        "job_id": 151140006683,
+        "kind": "github_actions_artifact_member",
+        "member": "sdk-android-package/full-attempt-1.stderr",
+        "run_id": 49128513288
+      },
+      "stored_bytes": 1441,
+      "stored_sha256": "3046aeff9b4169dd07aa7c65ff935d738506b2b0c7cf6fd159b5b3439300a05f"
+    },
+    {
+      "encoding": "identity",
+      "original_bytes": 1088,
+      "original_sha256": "8b8189ccef20865d1211af00bffddd09f9dc18ee648db6f25ef6486e4522f003",
+      "path": "android-api35-16k/full-attempt-1.json",
+      "source": {
+        "artifact_id": 16687996402,
+        "job_id": 151140006683,
+        "kind": "github_actions_artifact_member",
+        "member": "sdk-android-package/full-attempt-1.json",
+        "run_id": 49128513288
+      },
+      "stored_bytes": 1088,
+      "stored_sha256": "8b8189ccef20865d1211af00bffddd09f9dc18ee648db6f25ef6486e4522f003"
+    },
+    {
+      "encoding": "gzip",
+      "original_bytes": 14456,
+      "original_sha256": "57ab730d03e62742902b14645d4da30ac9e3ba9de70606f656b8c38cde518008",
+      "path": "android-api35-16k/full-attempt-2.stderr.gz",
+      "source": {
+        "artifact_id": 16687996402,
+        "job_id": 151140006683,
+        "kind": "github_actions_artifact_member",
+        "member": "sdk-android-package/full-attempt-2.stderr",
+        "run_id": 49128513288
+      },
+      "stored_bytes": 1429,
+      "stored_sha256": "be5f7c052df6518686b20742f06749bcb2a0f5006824b674080bc3fee18ccbe5"
+    },
+    {
+      "encoding": "identity",
+      "original_bytes": 1088,
+      "original_sha256": "a8386e253a23bbfa87b639bdcd5d16dc5bc361b9b20955e2c38e5680a1d330b5",
+      "path": "android-api35-16k/full-attempt-2.json",
+      "source": {
+        "artifact_id": 16687996402,
+        "job_id": 151140006683,
+        "kind": "github_actions_artifact_member",
+        "member": "sdk-android-package/full-attempt-2.json",
+        "run_id": 49128513288
+      },
+      "stored_bytes": 1088,
+      "stored_sha256": "a8386e253a23bbfa87b639bdcd5d16dc5bc361b9b20955e2c38e5680a1d330b5"
+    },
+    {
+      "encoding": "gzip",
+      "original_bytes": 13559,
+      "original_sha256": "6527647ce89a785b7f0321c67c439833c049d9635184578f6aab9500f927f1f0",
+      "path": "android-api35-16k/full-attempt-3.stderr.gz",
+      "source": {
+        "artifact_id": 16687996402,
+        "job_id": 151140006683,
+        "kind": "github_actions_artifact_member",
+        "member": "sdk-android-package/full-attempt-3.stderr",
+        "run_id": 49128513288
+      },
+      "stored_bytes": 1420,
+      "stored_sha256": "767448d4f36a37e78b839d26d632d86e06b6560d4d31331340a19c23b7266506"
+    },
+    {
+      "encoding": "identity",
+      "original_bytes": 1088,
+      "original_sha256": "9e4996638f003cb65c41e9f755c4d8ff99d6525019ecb06fbf25233a6a9b25b5",
+      "path": "android-api35-16k/full-attempt-3.json",
+      "source": {
+        "artifact_id": 16687996402,
+        "job_id": 151140006683,
+        "kind": "github_actions_artifact_member",
+        "member": "sdk-android-package/full-attempt-3.json",
+        "run_id": 49128513288
+      },
+      "stored_bytes": 1088,
+      "stored_sha256": "9e4996638f003cb65c41e9f755c4d8ff99d6525019ecb06fbf25233a6a9b25b5"
+    },
+    {
+      "encoding": "gzip",
+      "original_bytes": 167561,
+      "original_sha256": "f0ab6cc65072b061c5d6993be7fcf8fbb259c868e19417636f59cffcac344c58",
+      "path": "kotlin/job-151125842940.log.gz",
+      "source": {
+        "job_id": 151125842940,
+        "kind": "github_actions_decoded_job_log",
+        "retrieval": "GitHub connector decoded job-log content saved as UTF-8 without trimming; this is a combined job log, not a standalone process stderr.",
+        "run_id": 49128513177,
+        "url": "https://github.com/billlza/q-periapt/actions/runs/49128513177/job/151125842940"
+      },
+      "stored_bytes": 32884,
+      "stored_sha256": "05f5c84a233b9b43efb4e0109ad027db91c8d7768d28cb381061521a1c286641"
+    },
+    {
+      "encoding": "identity",
+      "original_bytes": 7491,
+      "original_sha256": "718f1aa49bcde97ee3097f587e37957fe39e39c5b101bbe663f377d1e14d5242",
+      "path": "MAVEN_429.json",
+      "source": {
+        "inputs": "Retained raw Android attempts, receipts, decoded Kotlin job log and cited successful check/job records.",
+        "kind": "derived_observations"
+      },
+      "stored_bytes": 7491,
+      "stored_sha256": "718f1aa49bcde97ee3097f587e37957fe39e39c5b101bbe663f377d1e14d5242"
+    },
+    {
+      "encoding": "gzip",
+      "original_bytes": 3589,
+      "original_sha256": "fb506dd407a2957ff63356a1b026bd325d3ce1869d64ea92a1bcedc1c73f57df",
+      "path": "witness/root-transition-cancel-plan.stderr.gz",
+      "source": {
+        "artifact_id": 16683953343,
+        "job_id": 151126764537,
+        "kind": "github_actions_artifact_member",
+        "member": "root-transition-cancel-plan.stderr",
+        "run_id": 49128513176
+      },
+      "stored_bytes": 1000,
+      "stored_sha256": "c4d906428dedfe20cead151654943ddb5adb73ac631f80cb247a3d08a77e6efb"
+    },
+    {
+      "encoding": "identity",
+      "original_bytes": 3465,
+      "original_sha256": "9bbf7521d7a278c985d572c7442f154bacf7bab9d0589c6064aa4af99cf891df",
+      "path": "witness/plan-owner-parent-WITNESS.json",
+      "source": {
+        "artifact_id": 16683953343,
+        "content_scope": "Public transcript containing case/status identifiers and public transcript hashes.",
+        "job_id": 151126764537,
+        "kind": "github_actions_artifact_member",
+        "member": "root-transition-cancel-plan/owner-parent/witness/WITNESS.json",
+        "run_id": 49128513176
+      },
+      "stored_bytes": 3465,
+      "stored_sha256": "9bbf7521d7a278c985d572c7442f154bacf7bab9d0589c6064aa4af99cf891df"
+    },
+    {
+      "encoding": "identity",
+      "original_bytes": 2314,
+      "original_sha256": "e703cf19dcf06628dc0fbbb7ca26e40343fb2c6476e2fc4d47dbbb6a51f4fddb",
+      "path": "witness/plan-owner-parent-NATIVE.json",
+      "source": {
+        "artifact_id": 16683953343,
+        "content_scope": "Public transcript containing case/status identifiers and public transcript hashes.",
+        "job_id": 151126764537,
+        "kind": "github_actions_artifact_member",
+        "member": "root-transition-cancel-plan/owner-parent/witness/NATIVE.json",
+        "run_id": 49128513176
+      },
+      "stored_bytes": 2314,
+      "stored_sha256": "e703cf19dcf06628dc0fbbb7ca26e40343fb2c6476e2fc4d47dbbb6a51f4fddb"
+    },
+    {
+      "encoding": "gzip",
+      "original_bytes": 3589,
+      "original_sha256": "fb506dd407a2957ff63356a1b026bd325d3ce1869d64ea92a1bcedc1c73f57df",
+      "path": "witness/root-transition-cancel-decision.stderr.gz",
+      "source": {
+        "artifact_id": 16683953343,
+        "job_id": 151126764537,
+        "kind": "github_actions_artifact_member",
+        "member": "root-transition-cancel-decision.stderr",
+        "run_id": 49128513176
+      },
+      "stored_bytes": 1000,
+      "stored_sha256": "c4d906428dedfe20cead151654943ddb5adb73ac631f80cb247a3d08a77e6efb"
+    },
+    {
+      "encoding": "identity",
+      "original_bytes": 3465,
+      "original_sha256": "84ef72682ddca137102b30f7269f8bc0faa97e5646175039ae012e83a812ca47",
+      "path": "witness/decision-owner-parent-WITNESS.json",
+      "source": {
+        "artifact_id": 16683953343,
+        "content_scope": "Public transcript containing case/status identifiers and public transcript hashes.",
+        "job_id": 151126764537,
+        "kind": "github_actions_artifact_member",
+        "member": "root-transition-cancel-decision/owner-parent/witness/WITNESS.json",
+        "run_id": 49128513176
+      },
+      "stored_bytes": 3465,
+      "stored_sha256": "84ef72682ddca137102b30f7269f8bc0faa97e5646175039ae012e83a812ca47"
+    },
+    {
+      "encoding": "identity",
+      "original_bytes": 2314,
+      "original_sha256": "2ee23170c17ec19c83719aa78097f5519160a62f17b11bb2eec7c70815d70c0e",
+      "path": "witness/decision-owner-parent-NATIVE.json",
+      "source": {
+        "artifact_id": 16683953343,
+        "content_scope": "Public transcript containing case/status identifiers and public transcript hashes.",
+        "job_id": 151126764537,
+        "kind": "github_actions_artifact_member",
+        "member": "root-transition-cancel-decision/owner-parent/witness/NATIVE.json",
+        "run_id": 49128513176
+      },
+      "stored_bytes": 2314,
+      "stored_sha256": "2ee23170c17ec19c83719aa78097f5519160a62f17b11bb2eec7c70815d70c0e"
+    },
+    {
+      "encoding": "identity",
+      "original_bytes": 5769,
+      "original_sha256": "5a0dbdc69bf6a314f1c34796d688cbb179930ff00ea27c43b6d1b8353396b379",
+      "path": "WITNESS_TIMEOUT.json",
+      "source": {
+        "artifact_id": 16683953343,
+        "inputs": "Two original exception traces, four original public transcripts and six original ZIP member metadata records.",
+        "kind": "derived_observations"
+      },
+      "stored_bytes": 5769,
+      "stored_sha256": "5a0dbdc69bf6a314f1c34796d688cbb179930ff00ea27c43b6d1b8353396b379"
+    },
+    {
+      "encoding": "identity",
+      "original_bytes": 3527,
+      "original_sha256": "f0fa4f6afdf2d3e1d0dbf63287a3122dbadc7ad591630b2d7daa151b68f33c69",
+      "path": "local/local-plan-02.stdout-summary.json",
+      "source": {
+        "full_sources_retained": false,
+        "kind": "derived_local_diagnostic_summary",
+        "result_source": "/workspace/scratch/b667f0d3d636/root-continuation-diagnostics/local-plan-02/RESULT.json",
+        "stdout_source": "/workspace/scratch/b667f0d3d636/root-continuation-diagnostics/local-plan-02.stdout"
+      },
+      "stored_bytes": 3527,
+      "stored_sha256": "f0fa4f6afdf2d3e1d0dbf63287a3122dbadc7ad591630b2d7daa151b68f33c69"
+    },
+    {
+      "encoding": "gzip",
+      "original_bytes": 40223,
+      "original_sha256": "fbb87636fb633dc5c0aca9396c8f8e13f4f640ea60f4447fed01cd69c18956f4",
+      "path": "local/local-plan-02.stderr.gz",
+      "source": {
+        "content_scope": "Periodic faulthandler stack samples from a successful local diagnostic run.",
+        "kind": "local_diagnostic_stderr",
+        "path": "/workspace/scratch/b667f0d3d636/root-continuation-diagnostics/local-plan-02.stderr"
+      },
+      "stored_bytes": 1751,
+      "stored_sha256": "3034463de464f5756e9fafd7929f93463868b2a81504e244123273e0cacf7c95"
+    },
+    {
+      "encoding": "identity",
+      "original_bytes": 3527,
+      "original_sha256": "3a002a4624a59b6f67f1e8366cdf9839afd1d454f146c3c108a41ecf46c5d91e",
+      "path": "local/parallel-plan.stdout-summary.json",
+      "source": {
+        "full_sources_retained": false,
+        "kind": "derived_local_diagnostic_summary",
+        "result_source": "/workspace/scratch/b667f0d3d636/root-continuation-diagnostics/parallel-plan/RESULT.json",
+        "stdout_source": "/workspace/scratch/b667f0d3d636/root-continuation-diagnostics/parallel-plan.stdout"
+      },
+      "stored_bytes": 3527,
+      "stored_sha256": "3a002a4624a59b6f67f1e8366cdf9839afd1d454f146c3c108a41ecf46c5d91e"
+    },
+    {
+      "encoding": "gzip",
+      "original_bytes": 44050,
+      "original_sha256": "94765d18ba5222a259eff0abb7af56a62c00ad59398ae6b6e49ab73d6534a02b",
+      "path": "local/parallel-plan.stderr.gz",
+      "source": {
+        "content_scope": "Periodic faulthandler stack samples from a successful local diagnostic run.",
+        "kind": "local_diagnostic_stderr",
+        "path": "/workspace/scratch/b667f0d3d636/root-continuation-diagnostics/parallel-plan.stderr"
+      },
+      "stored_bytes": 1975,
+      "stored_sha256": "e0b835c62705305ecd8b5254d6334c5599bf2308defe1d6824bcb8619faf4be1"
+    },
+    {
+      "encoding": "identity",
+      "original_bytes": 3575,
+      "original_sha256": "150ea5c04c7b5de57b9cd7892be849d1c92aa0f38959441de87e8426128285e0",
+      "path": "local/parallel-decision.stdout-summary.json",
+      "source": {
+        "full_sources_retained": false,
+        "kind": "derived_local_diagnostic_summary",
+        "result_source": "/workspace/scratch/b667f0d3d636/root-continuation-diagnostics/parallel-decision/RESULT.json",
+        "stdout_source": "/workspace/scratch/b667f0d3d636/root-continuation-diagnostics/parallel-decision.stdout"
+      },
+      "stored_bytes": 3575,
+      "stored_sha256": "150ea5c04c7b5de57b9cd7892be849d1c92aa0f38959441de87e8426128285e0"
+    },
+    {
+      "encoding": "gzip",
+      "original_bytes": 28759,
+      "original_sha256": "a0550129f45577ed21f36763866920b0e2c4a32bb37af4d3d4e2d47bd3c535c7",
+      "path": "local/parallel-decision.stderr.gz",
+      "source": {
+        "content_scope": "Periodic faulthandler stack samples from a successful local diagnostic run.",
+        "kind": "local_diagnostic_stderr",
+        "path": "/workspace/scratch/b667f0d3d636/root-continuation-diagnostics/parallel-decision.stderr"
+      },
+      "stored_bytes": 1489,
+      "stored_sha256": "51b9a58b96cc59a5960a24d1d85cd1fcefdd98b122f11a7243c6994a05afa2ef"
+    },
+    {
+      "encoding": "identity",
+      "original_bytes": 22826,
+      "original_sha256": "5a0c171b8bec645ea6fcb50ff2d48392b4ebae7e1313e936cdd859db4d715685",
+      "path": "LOCAL_DIAGNOSIS.json",
+      "source": {
+        "basis": "Original native/wheel bytes matched to the artifact; 101 direct helper hashes matched against installation/RESULT.json.source_inputs and against every successful local run RESULT.json.source_files; completed=true and 10 completed profiles verified per run; commands and exit codes supplied by the executing agent.",
+        "kind": "local_diagnosis_provenance"
+      },
+      "stored_bytes": 22826,
+      "stored_sha256": "5a0c171b8bec645ea6fcb50ff2d48392b4ebae7e1313e936cdd859db4d715685"
+    }
+  ],
+  "head_sha": "95617bd9a4213dbf412b39b3a66d68074c0091ad",
+  "kind": "qperiapt.release_ci_transients",
+  "local_fixture_identity_scope": {
+    "details": "LOCAL_DIAGNOSIS.json/helper_identity",
+    "helper_count": 101,
+    "original_ci_installation_report_sha256": "5bd3bd200caf2766bbc68237d1d8e835448f44fa504d1085dfeb8d666da29ebf",
+    "original_ci_source_commit": "e85521ec10a8be33d143627d715c680acd1e26e4",
+    "whole_worktree_identity_claimed": false
+  },
+  "pull_request": 240,
+  "recorded_date": "2026-12-13",
+  "repository": "billlza/q-periapt",
+  "repository_relative_path": "research/continuity-identity-candidate/evidence/20261213-release-ci-transients",
+  "schema": 1,
+  "status_scope": "Retains observed failures and successful local diagnostic controls. Does not assert a witness timeout root cause or fix. Does not assert the blocked same-head GitHub reruns started.",
+  "tested_merge_sha": "e85521ec10a8be33d143627d715c680acd1e26e4"
+}

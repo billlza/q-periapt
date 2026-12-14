@@ -1,0 +1,720 @@
+{
+  "artifact_members": [
+    {
+      "artifact_id": 16697839646,
+      "compression": "none",
+      "path": "pr-240/full-attempt-1.json",
+      "raw_bytes": 1088,
+      "raw_sha256": "938c1467032655cd29cab5a2eb60506e03cbd0f1fcb76ba481da45bab33ccc24",
+      "stored_bytes": 1088,
+      "stored_sha256": "938c1467032655cd29cab5a2eb60506e03cbd0f1fcb76ba481da45bab33ccc24",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        48,
+        40
+      ],
+      "zip_member": "sdk-android-package/full-attempt-1.json"
+    },
+    {
+      "artifact_id": 16697839646,
+      "compression": "gzip, mtime=0",
+      "path": "pr-240/full-attempt-1.stderr.gz",
+      "raw_bytes": 14038,
+      "raw_sha256": "4dc4689b72eed4bcbba3f7b823b4871b81b8e1ca7ee954759d507bd9ea26ce40",
+      "stored_bytes": 1425,
+      "stored_sha256": "60fc468fb52fc94a30290c239ea0726ff15eec81cdd6150e5b2e12a0a1a102e8",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        48,
+        40
+      ],
+      "zip_member": "sdk-android-package/full-attempt-1.stderr"
+    },
+    {
+      "artifact_id": 16697839646,
+      "compression": "gzip, mtime=0",
+      "path": "pr-240/full-attempt-1.stdout.gz",
+      "raw_bytes": 281,
+      "raw_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+      "stored_bytes": 209,
+      "stored_sha256": "fa39de795498e711d856405a9178364ddac8c9b713b1efb9e9993c61c38176c6",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        48,
+        40
+      ],
+      "zip_member": "sdk-android-package/full-attempt-1.stdout"
+    },
+    {
+      "artifact_id": 16697839646,
+      "compression": "none",
+      "path": "pr-240/full-attempt-2.json",
+      "raw_bytes": 1088,
+      "raw_sha256": "dd55a82ae5f1ec94021c632f9eaa271e27a0e36bd5268618cba8c1e886a57912",
+      "stored_bytes": 1088,
+      "stored_sha256": "dd55a82ae5f1ec94021c632f9eaa271e27a0e36bd5268618cba8c1e886a57912",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        48,
+        58
+      ],
+      "zip_member": "sdk-android-package/full-attempt-2.json"
+    },
+    {
+      "artifact_id": 16697839646,
+      "compression": "gzip, mtime=0",
+      "path": "pr-240/full-attempt-2.stderr.gz",
+      "raw_bytes": 14456,
+      "raw_sha256": "57ab730d03e62742902b14645d4da30ac9e3ba9de70606f656b8c38cde518008",
+      "stored_bytes": 1429,
+      "stored_sha256": "be5f7c052df6518686b20742f06749bcb2a0f5006824b674080bc3fee18ccbe5",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        48,
+        58
+      ],
+      "zip_member": "sdk-android-package/full-attempt-2.stderr"
+    },
+    {
+      "artifact_id": 16697839646,
+      "compression": "gzip, mtime=0",
+      "path": "pr-240/full-attempt-2.stdout.gz",
+      "raw_bytes": 281,
+      "raw_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+      "stored_bytes": 209,
+      "stored_sha256": "fa39de795498e711d856405a9178364ddac8c9b713b1efb9e9993c61c38176c6",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        48,
+        58
+      ],
+      "zip_member": "sdk-android-package/full-attempt-2.stdout"
+    },
+    {
+      "artifact_id": 16697839646,
+      "compression": "none",
+      "path": "pr-240/full-attempt-3.json",
+      "raw_bytes": 1088,
+      "raw_sha256": "9e44fb5b86987bf69766fd7e999fe76c5eddbf5dc386ed124b7f0a6a3ce67db3",
+      "stored_bytes": 1088,
+      "stored_sha256": "9e44fb5b86987bf69766fd7e999fe76c5eddbf5dc386ed124b7f0a6a3ce67db3",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        49,
+        24
+      ],
+      "zip_member": "sdk-android-package/full-attempt-3.json"
+    },
+    {
+      "artifact_id": 16697839646,
+      "compression": "gzip, mtime=0",
+      "path": "pr-240/full-attempt-3.stderr.gz",
+      "raw_bytes": 14666,
+      "raw_sha256": "70b64a48df24ea0c1a05ffa70e209da1a675f672b03a2ba4474ac2586c70c6bf",
+      "stored_bytes": 1440,
+      "stored_sha256": "bc2b9926c2a9b04bcab03c08e2bb024a68bcfeff13dd14bd34bed592d02c8d57",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        49,
+        24
+      ],
+      "zip_member": "sdk-android-package/full-attempt-3.stderr"
+    },
+    {
+      "artifact_id": 16697839646,
+      "compression": "gzip, mtime=0",
+      "path": "pr-240/full-attempt-3.stdout.gz",
+      "raw_bytes": 281,
+      "raw_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+      "stored_bytes": 209,
+      "stored_sha256": "fa39de795498e711d856405a9178364ddac8c9b713b1efb9e9993c61c38176c6",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        49,
+        24
+      ],
+      "zip_member": "sdk-android-package/full-attempt-3.stdout"
+    },
+    {
+      "artifact_id": 16698065384,
+      "compression": "none",
+      "path": "pr-230/full-attempt-1.json",
+      "raw_bytes": 1088,
+      "raw_sha256": "6d79f2ae09407325351d7eef087c6834942465471dc19ed2f04ab3ce66ced642",
+      "stored_bytes": 1088,
+      "stored_sha256": "6d79f2ae09407325351d7eef087c6834942465471dc19ed2f04ab3ce66ced642",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        19,
+        4
+      ],
+      "zip_member": "sdk-android-package/full-attempt-1.json"
+    },
+    {
+      "artifact_id": 16698065384,
+      "compression": "gzip, mtime=0",
+      "path": "pr-230/full-attempt-1.stderr.gz",
+      "raw_bytes": 14457,
+      "raw_sha256": "379e40c6fa44acd8ca4e5eb113cfb9ce7915c8878eb34884d2fe4eabc2961c6b",
+      "stored_bytes": 1429,
+      "stored_sha256": "ca8bb9d4cd6bdf3a656945ce286dc46cd6de134a400de5be8e905cb92a6e4e44",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        19,
+        4
+      ],
+      "zip_member": "sdk-android-package/full-attempt-1.stderr"
+    },
+    {
+      "artifact_id": 16698065384,
+      "compression": "gzip, mtime=0",
+      "path": "pr-230/full-attempt-1.stdout.gz",
+      "raw_bytes": 281,
+      "raw_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+      "stored_bytes": 209,
+      "stored_sha256": "fa39de795498e711d856405a9178364ddac8c9b713b1efb9e9993c61c38176c6",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        19,
+        4
+      ],
+      "zip_member": "sdk-android-package/full-attempt-1.stdout"
+    },
+    {
+      "artifact_id": 16698065384,
+      "compression": "none",
+      "path": "pr-230/full-attempt-2.json",
+      "raw_bytes": 1088,
+      "raw_sha256": "2f0abf34532008f65461115ec51a27b09cd7f3f975e142ced4a7be9a10ffe802",
+      "stored_bytes": 1088,
+      "stored_sha256": "2f0abf34532008f65461115ec51a27b09cd7f3f975e142ced4a7be9a10ffe802",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        19,
+        20
+      ],
+      "zip_member": "sdk-android-package/full-attempt-2.json"
+    },
+    {
+      "artifact_id": 16698065384,
+      "compression": "gzip, mtime=0",
+      "path": "pr-230/full-attempt-2.stderr.gz",
+      "raw_bytes": 14873,
+      "raw_sha256": "6c658f8d2e38992b3a55b0c4da9ecaa4b895f4b9527e0af1390f8be1f2517121",
+      "stored_bytes": 1432,
+      "stored_sha256": "f368a08b30b8a2de56a10224ab31a281147ffc4135e7749edf4fd39436044bb9",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        19,
+        20
+      ],
+      "zip_member": "sdk-android-package/full-attempt-2.stderr"
+    },
+    {
+      "artifact_id": 16698065384,
+      "compression": "gzip, mtime=0",
+      "path": "pr-230/full-attempt-2.stdout.gz",
+      "raw_bytes": 281,
+      "raw_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+      "stored_bytes": 209,
+      "stored_sha256": "fa39de795498e711d856405a9178364ddac8c9b713b1efb9e9993c61c38176c6",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        19,
+        20
+      ],
+      "zip_member": "sdk-android-package/full-attempt-2.stdout"
+    },
+    {
+      "artifact_id": 16698065384,
+      "compression": "none",
+      "path": "pr-230/full-attempt-3.json",
+      "raw_bytes": 1088,
+      "raw_sha256": "1c4238b275fe0eb4321d1aa7db7c9599cecdc4abba616963fdb7051a19ac8663",
+      "stored_bytes": 1088,
+      "stored_sha256": "1c4238b275fe0eb4321d1aa7db7c9599cecdc4abba616963fdb7051a19ac8663",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        19,
+        48
+      ],
+      "zip_member": "sdk-android-package/full-attempt-3.json"
+    },
+    {
+      "artifact_id": 16698065384,
+      "compression": "gzip, mtime=0",
+      "path": "pr-230/full-attempt-3.stderr.gz",
+      "raw_bytes": 14876,
+      "raw_sha256": "0b6c693b16d50f86b327e9a4790c1bbea547609a94580b5ef03bbd768fc0e673",
+      "stored_bytes": 1440,
+      "stored_sha256": "417b5ac6a29a2ae417643428ff2f1d722f7fa3a2d63c214cf33c439bb9b50615",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        19,
+        48
+      ],
+      "zip_member": "sdk-android-package/full-attempt-3.stderr"
+    },
+    {
+      "artifact_id": 16698065384,
+      "compression": "gzip, mtime=0",
+      "path": "pr-230/full-attempt-3.stdout.gz",
+      "raw_bytes": 281,
+      "raw_sha256": "16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9",
+      "stored_bytes": 209,
+      "stored_sha256": "fa39de795498e711d856405a9178364ddac8c9b713b1efb9e9993c61c38176c6",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        19,
+        48
+      ],
+      "zip_member": "sdk-android-package/full-attempt-3.stdout"
+    },
+    {
+      "artifact_id": 16698844058,
+      "compression": "gzip, mtime=0",
+      "path": "pr-220/adb-cleanup-timing.log.gz",
+      "raw_bytes": 140,
+      "raw_sha256": "63b04971db9cd2feee05f2b168103e3444332eb58a7c7dfbf936691713bac1a3",
+      "stored_bytes": 97,
+      "stored_sha256": "e829c31104813f815e17c8c33c1f2c4e37476e1234aa89ddc24434ffc098ca47",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        56,
+        28
+      ],
+      "zip_member": "a65bab07d9275aa50d7a6e92302aae2a/proof/adb-cleanup-timing.log"
+    },
+    {
+      "artifact_id": 16698844058,
+      "compression": "gzip, mtime=0",
+      "path": "pr-220/adb-framework-readiness.log.gz",
+      "raw_bytes": 6530,
+      "raw_sha256": "d719675136ee367c5db473290e5f74155c458130a30e51af415b0a8cb3410949",
+      "stored_bytes": 832,
+      "stored_sha256": "a3bb4152c28d432df5586e41514b917b0161f4b3f06b00bc72c53673ee676856",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        56,
+        4
+      ],
+      "zip_member": "a65bab07d9275aa50d7a6e92302aae2a/proof/adb-framework-readiness.log"
+    },
+    {
+      "artifact_id": 16698844058,
+      "compression": "gzip, mtime=0",
+      "path": "pr-220/adb-install.log.gz",
+      "raw_bytes": 736,
+      "raw_sha256": "6c04d162f2386c92e1f30b4ea85b0dae20d354b7edb45933028353ffaa097683",
+      "stored_bytes": 469,
+      "stored_sha256": "c1b5141282557d345a8ea4f844e82ba32046bc4f3d74c3b978cfa590efed1a1a",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        56,
+        8
+      ],
+      "zip_member": "a65bab07d9275aa50d7a6e92302aae2a/proof/adb-install.log"
+    },
+    {
+      "artifact_id": 16698844058,
+      "compression": "gzip, mtime=0",
+      "path": "pr-220/adb-package-state-observation.log.gz",
+      "raw_bytes": 872,
+      "raw_sha256": "266d5e44211a1b0f323b4dbfefd2aa4af2b1c98ebdd9d901efc1312d9022a3f7",
+      "stored_bytes": 229,
+      "stored_sha256": "37f5271c56116c6ecbd0dc7be844a0e95c9577417c6655318458bf9ed2ae1ef9",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        56,
+        34
+      ],
+      "zip_member": "a65bab07d9275aa50d7a6e92302aae2a/proof/adb-package-state-observation.log"
+    },
+    {
+      "artifact_id": 16698844058,
+      "compression": "gzip, mtime=0",
+      "path": "pr-220/emulator-app-exit-info.err.gz",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stored_bytes": 20,
+      "stored_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        56,
+        10
+      ],
+      "zip_member": "a65bab07d9275aa50d7a6e92302aae2a/proof/emulator-app-exit-info.err"
+    },
+    {
+      "artifact_id": 16698844058,
+      "compression": "gzip, mtime=0",
+      "path": "pr-220/emulator-app-exit-info.txt.gz",
+      "raw_bytes": 93,
+      "raw_sha256": "7804cbc4513f64c8ddf35227daa0264e995a2c7d5000e3fe7a2fed5fb0b605eb",
+      "stored_bytes": 109,
+      "stored_sha256": "67924859a6f5f7bb609275e2ebdafd0ab688b9a2690cbc414bd502cd35bc5792",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        56,
+        10
+      ],
+      "zip_member": "a65bab07d9275aa50d7a6e92302aae2a/proof/emulator-app-exit-info.txt"
+    },
+    {
+      "artifact_id": 16698844058,
+      "compression": "gzip, mtime=0",
+      "path": "pr-220/emulator-crash-logcat.txt.gz",
+      "raw_bytes": 69647,
+      "raw_sha256": "0b9ba603b5f210ecfafb0e7642be233cadf2ea07002d257297a003d1b9ca8ccb",
+      "stored_bytes": 11609,
+      "stored_sha256": "8677b6b7e62b3d3b49eea5b318709b16d6348c454540505a59d76704e55ffb4a",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        56,
+        12
+      ],
+      "zip_member": "a65bab07d9275aa50d7a6e92302aae2a/proof/emulator-crash-logcat.txt"
+    },
+    {
+      "artifact_id": 16698844058,
+      "compression": "gzip, mtime=0",
+      "path": "pr-220/emulator-memory-runtime.txt.gz",
+      "raw_bytes": 679,
+      "raw_sha256": "3bbf514d1a52b508fd2f768d4d4a0f5162a0a1d40b6bc43a2c5bff580a56a8bc",
+      "stored_bytes": 303,
+      "stored_sha256": "f132d1c965f03e149bdc6d1c54bea5067ad553427b504c0d5ad1f0e4f4b3e5c6",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        55,
+        54
+      ],
+      "zip_member": "a65bab07d9275aa50d7a6e92302aae2a/proof/emulator-memory-runtime.txt"
+    },
+    {
+      "artifact_id": 16698844058,
+      "compression": "gzip, mtime=0",
+      "path": "pr-220/emulator-state-before.txt.gz",
+      "raw_bytes": 48269,
+      "raw_sha256": "1c3485f65e034e306d9f72444f90463ea85e62da7a74e6234fe40c1e51275c08",
+      "stored_bytes": 8129,
+      "stored_sha256": "641942ff9a9b99f735ee196406185bc26b8adeb498313c8f6b58440b52d9f87e",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        55,
+        56
+      ],
+      "zip_member": "a65bab07d9275aa50d7a6e92302aae2a/proof/emulator-state-before.txt"
+    },
+    {
+      "artifact_id": 16698844058,
+      "compression": "gzip, mtime=0",
+      "path": "pr-220/emulator-state-failure.txt.gz",
+      "raw_bytes": 45308,
+      "raw_sha256": "55da2a6f221d638fd94f90e7c1770be6e4a20558d9ef3f200a6fedb2d12a0977",
+      "stored_bytes": 7305,
+      "stored_sha256": "deb989fe3cdaddcb4b8295895d1e509e984ae174b0d7c9696a7715cff185223a",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        56,
+        12
+      ],
+      "zip_member": "a65bab07d9275aa50d7a6e92302aae2a/proof/emulator-state-failure.txt"
+    },
+    {
+      "artifact_id": 16698844058,
+      "compression": "gzip, mtime=0",
+      "path": "pr-220/emulator.log.gz",
+      "raw_bytes": 348459,
+      "raw_sha256": "9af0a579d20abde095077460b565e1357f26bb8a190499aa017197a5822a8bad",
+      "stored_bytes": 62015,
+      "stored_sha256": "8197fe32e2a8f6e12e3a7e1442c22728cfded345a7af556593ebd0d1399e891e",
+      "zip_dos_timestamp": [
+        2026,
+        12,
+        13,
+        21,
+        56,
+        36
+      ],
+      "zip_member": "a65bab07d9275aa50d7a6e92302aae2a/proof/emulator.log"
+    }
+  ],
+  "common_base": "64512185129f566ad81101b4a3ece18686e76fec",
+  "event_date_utc": "2026-12-13",
+  "evidence_kind": "first-failure Android CI diagnostics; no product change or passing rerun claim",
+  "failure_jobs": [
+    {
+      "artifact_id": 16697839646,
+      "artifact_name": "abi2-android-sdk-021-runtime-api23-4k-x86_64",
+      "artifact_url": "https://github.com/billlza/q-periapt/actions/runs/49152664041/artifacts/16697839646",
+      "attempts": [
+        {
+          "attempt": 1,
+          "build_failed_seconds": 11,
+          "gradle_task_output_present": false,
+          "http_status_codes": [
+            429
+          ],
+          "printed_http_failure_count": 15,
+          "returncode": 1,
+          "timeout_seconds": 899
+        },
+        {
+          "attempt": 2,
+          "build_failed_seconds": 6,
+          "gradle_task_output_present": false,
+          "http_status_codes": [
+            429
+          ],
+          "printed_http_failure_count": 15,
+          "returncode": 1,
+          "timeout_seconds": 878
+        },
+        {
+          "attempt": 3,
+          "build_failed_seconds": 6,
+          "gradle_task_output_present": false,
+          "http_status_codes": [
+            429
+          ],
+          "printed_http_failure_count": 15,
+          "returncode": 1,
+          "timeout_seconds": 851
+        }
+      ],
+      "classification": "Maven Central HTTP 429 during Gradle classpath configuration",
+      "head": "9587efd330f57f9c85158bd7a03e5f2560850d40",
+      "job_id": 151243678831,
+      "job_name": "bindings-android-runtime-minimum",
+      "pr": 240,
+      "run_attempt": 1,
+      "run_id": 49152664041,
+      "tested_merge": "896337e0693fe7b8e1eed9b28ae5961a370258a1",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/49152664041/job/151243678831",
+      "zip_bytes": 6462964,
+      "zip_sha256": "48e15ed3cea28463705015f545c0758db59a03f7f766eac05c3997b066e662e1"
+    },
+    {
+      "artifact_id": 16698065384,
+      "artifact_name": "abi2-android-sdk-021-runtime-api35-16k-x86_64",
+      "artifact_url": "https://github.com/billlza/q-periapt/actions/runs/49152276792/artifacts/16698065384",
+      "attempts": [
+        {
+          "attempt": 1,
+          "build_failed_seconds": 11,
+          "gradle_task_output_present": false,
+          "http_status_codes": [
+            429
+          ],
+          "printed_http_failure_count": 15,
+          "returncode": 1,
+          "timeout_seconds": 899
+        },
+        {
+          "attempt": 2,
+          "build_failed_seconds": 6,
+          "gradle_task_output_present": false,
+          "http_status_codes": [
+            429
+          ],
+          "printed_http_failure_count": 15,
+          "returncode": 1,
+          "timeout_seconds": 878
+        },
+        {
+          "attempt": 3,
+          "build_failed_seconds": 6,
+          "gradle_task_output_present": false,
+          "http_status_codes": [
+            429
+          ],
+          "printed_http_failure_count": 15,
+          "returncode": 1,
+          "timeout_seconds": 851
+        }
+      ],
+      "classification": "Maven Central HTTP 429 during Gradle classpath configuration",
+      "head": "014a62589641604411ecb019777e2ede13e0e114",
+      "job_id": 151215741394,
+      "job_name": "bindings-android-runtime-16k",
+      "pr": 230,
+      "run_attempt": 1,
+      "run_id": 49152276792,
+      "tested_merge": "a95326e60ea7884b6085f2713a2b7a6a6209b368",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/49152276792/job/151215741394",
+      "zip_bytes": 6463094,
+      "zip_sha256": "e2550027b4a2e24186292da957eddb0249cbe31c28528896f0116b08e3f97792"
+    },
+    {
+      "artifact_id": 16698844058,
+      "artifact_name": "abi2-android-sdk-021-runtime-api35-16k-x86_64-failure-diagnostics",
+      "artifact_url": "https://github.com/billlza/q-periapt/actions/runs/49153160835/artifacts/16698844058",
+      "classification": "Owned Android system_server native crash during APK installation",
+      "head": "28ebec18e8d3f7a1faaf27f3ad58671548381095",
+      "job_id": 151245370945,
+      "job_name": "bindings-android-runtime-16k",
+      "pr": 220,
+      "run_attempt": 1,
+      "run_id": 49153160835,
+      "tested_merge": "cd01f964d5f8cb1a96bafa9f844d81dddd6cbfb5",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/49153160835/job/151245370945",
+      "zip_bytes": 158602,
+      "zip_sha256": "93360cdfb2ecbd3fe5556e34bbc49089d9b962f31069bd7df57588d401728feb"
+    }
+  ],
+  "job_logs": [
+    {
+      "compression": "gzip, mtime=0",
+      "job_id": 151243678831,
+      "path": "job-logs/job-151243678831.log.gz",
+      "raw_bytes": 263519,
+      "raw_sha256": "ee46439f65597bbf09dc591a95f7ee3be3e7397d2393e6fee0a8b8dc015ce351",
+      "representation": "Exact UTF-8 encoding of the GitHub connector decoded log string; not a claim about pre-decoding HTTP bytes",
+      "source": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/151243678831/logs",
+      "stored_bytes": 44162,
+      "stored_sha256": "d8e60ae6be461e3fcf2e4b5a832fb729ea7251711132f38a4832489dee7f19b7"
+    },
+    {
+      "compression": "gzip, mtime=0",
+      "job_id": 151215741394,
+      "path": "job-logs/job-151215741394.log.gz",
+      "raw_bytes": 261232,
+      "raw_sha256": "0c3f453eb6df51d9ce26c86d7d323b0ca0cce9dd5eb6df2890bdf8b43b4dd9fe",
+      "representation": "Exact UTF-8 encoding of the GitHub connector decoded log string; not a claim about pre-decoding HTTP bytes",
+      "source": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/151215741394/logs",
+      "stored_bytes": 43653,
+      "stored_sha256": "d4904b1c5a7e4d70477ec142de63aca5c89db1d82652fa231f81c901a0f348f3"
+    },
+    {
+      "compression": "gzip, mtime=0",
+      "job_id": 151245370945,
+      "path": "job-logs/job-151245370945.log.gz",
+      "raw_bytes": 290788,
+      "raw_sha256": "24449e5eee43a068135684ed993c8db5356b991cdf776b39070efb5c6c5b4b26",
+      "representation": "Exact UTF-8 encoding of the GitHub connector decoded log string; not a claim about pre-decoding HTTP bytes",
+      "source": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/151245370945/logs",
+      "stored_bytes": 49579,
+      "stored_sha256": "f13e018ee0d77ddc09f59b3e7116187e0c63da8befae3a116db657d5e80176f1"
+    },
+    {
+      "compression": "gzip, mtime=0",
+      "job_id": 151243678828,
+      "path": "job-logs/job-151243678828.log.gz",
+      "raw_bytes": 311928,
+      "raw_sha256": "58c63e6bf4b4ef30e7bd5a88a31e0bfa41c6f30e27c21034995a9216a93d49cb",
+      "representation": "Exact UTF-8 encoding of the GitHub connector decoded log string; not a claim about pre-decoding HTTP bytes",
+      "source": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/151243678828/logs",
+      "stored_bytes": 54748,
+      "stored_sha256": "7433b94f5efa7cb5c75a6be7a67a20dcf4d5f4b47a7e304bc374f285c8e65288"
+    }
+  ],
+  "original_archive_hash_verification": "Each downloaded ZIP SHA-256 matched the original upload-artifact SHA-256 in its job log.",
+  "repository": "billlza/q-periapt",
+  "retention": "Only selected public diagnostic text, receipts, and decoded CI logs. No APK/AAR/SDK distribution, private key, database, or complete source ZIP retained in this packet.",
+  "schema": 1,
+  "success_comparator": {
+    "conclusion": "success",
+    "full_consumer_runtime_pass_utc": "2026-12-13T21:58:18.8046686Z",
+    "head": "9587efd330f57f9c85158bd7a03e5f2560850d40",
+    "job_id": 151243678828,
+    "job_name": "bindings-android-runtime-16k",
+    "minimal_consumer_runtime_pass_utc": "2026-12-13T22:05:53.1489176Z",
+    "pr": 240,
+    "run_id": 49152664041,
+    "scope": "Same API35/x86_64/16384-byte runtime profile; full and minimal workloads passed. Successful binary artifact was not downloaded and identical image bytes are not asserted.",
+    "stage_completed_utc": "2026-12-13T22:07:28.697142+00:00",
+    "tested_merge": "896337e0693fe7b8e1eed9b28ae5961a370258a1",
+    "url": "https://github.com/billlza/q-periapt/actions/runs/49152664041/job/151243678828"
+  },
+  "verified_source_identity": {
+    "head_220_blob": "884cb95b0413df1228196941ed08538255006e72",
+    "head_240_blob": "884cb95b0413df1228196941ed08538255006e72",
+    "path": "artifact/android-device-smoke.sh",
+    "scope": "This file only. Other helper/workflow blobs differ between PR heads; no whole-worktree identity claim."
+  },
+  "zip_timestamp_limit": "ZIP DOS timestamps have two-second precision and no timezone. They are metadata, not exact latency evidence."
+}

@@ -1,0 +1,20 @@
+{
+  "command": [
+    "/workspace/scratch/b667f0d3d636/toolchains/rust-1.98.1/bin/cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--manifest-path",
+    "research/continuity-identity-candidate/Cargo.toml",
+    "--all-features",
+    "--test",
+    "owned_connection",
+    "--test",
+    "process_wait",
+    "--no-run"
+  ],
+  "cwd": "/workspace/scratch/b667f0d3d636/q-periapt-integration",
+  "exit": 101,
+  "elapsed_seconds": 0.34,
+  "source_commit": "4ae999b19674415ac5dd92eaf686bcc55803b1b4"
+}

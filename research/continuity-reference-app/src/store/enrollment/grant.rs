@@ -30,11 +30,12 @@ impl Store {
     fn grant(&self, account: &Account, operation: [u8; 32]) -> Result<Option<Record>, Error> {
         let tx = self.db.begin_read().map_err(db_error)?;
         let table = tx.open_table(GRANTS).map_err(db_error)?;
-        table
+        let grant = table
             .get(key(account, operation).as_slice())
             .map_err(db_error)?
             .map(|v| decode(v.value(), MAX_GRANT_RECORD))
-            .transpose()
+            .transpose();
+        grant
     }
     fn save_grant(
         &self,

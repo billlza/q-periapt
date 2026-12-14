@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 use super::*;
 use q_periapt_host_store::filesystem::{open_private_database, provision_private_database};
-use redb::{Database, ReadableDatabase, ReadableTableMetadata, TableDefinition, TableHandle};
+use redb::{
+    Database, ReadableDatabase, ReadableTable, ReadableTableMetadata, TableDefinition, TableHandle,
+};
 use serde::de::DeserializeOwned;
 use std::path::{Path, PathBuf};
 

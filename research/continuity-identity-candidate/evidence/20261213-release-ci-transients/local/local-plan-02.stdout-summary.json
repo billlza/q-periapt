@@ -1,0 +1,128 @@
+{
+  "all_cases_completed": true,
+  "case_summaries": [
+    {
+      "closed_target_unchanged": true,
+      "closure": "plan",
+      "completed": true,
+      "index": 0,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    },
+    {
+      "closed_target_unchanged": true,
+      "closure": "plan",
+      "completed": true,
+      "index": 1,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    },
+    {
+      "closed_target_unchanged": true,
+      "closure": "plan",
+      "completed": true,
+      "index": 2,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    },
+    {
+      "closed_target_unchanged": true,
+      "closure": "plan",
+      "completed": true,
+      "index": 3,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    },
+    {
+      "closed_target_unchanged": true,
+      "closure": "plan",
+      "completed": true,
+      "index": 4,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    },
+    {
+      "closed_target_unchanged": true,
+      "closure": "plan",
+      "completed": true,
+      "index": 5,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    },
+    {
+      "closed_target_unchanged": true,
+      "closure": "plan",
+      "completed": true,
+      "index": 6,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    },
+    {
+      "closed_target_unchanged": true,
+      "closure": "plan",
+      "completed": true,
+      "index": 7,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    },
+    {
+      "closed_target_unchanged": true,
+      "closure": "plan",
+      "completed": true,
+      "index": 8,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    },
+    {
+      "closed_target_unchanged": true,
+      "closure": "plan",
+      "completed": true,
+      "index": 9,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    }
+  ],
+  "closure": "plan",
+  "completed": true,
+  "completed_case_count": 10,
+  "exit_code_reported_by_executing_agent": 0,
+  "native_sha256": "fc083179beb977d0b3e8137f199dfc81efbb659142f826545e4c823025df0856",
+  "profile": "witness",
+  "provider": "50.0.0",
+  "result_json_bytes": 159606,
+  "result_json_sha256": "2d50c03594b7b4904fe40006b12334b7fe77320862af10897de8afa27da5a298",
+  "run": "local-plan-02",
+  "stdout_and_result_json_equivalent_after_json_parse": true,
+  "stdout_bytes": 144326,
+  "stdout_sha256": "8950f304d4ccc2a8902d6b5e1cc4e8f7f67a0924aa0877071fae385564224e10"
+}

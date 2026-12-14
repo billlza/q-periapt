@@ -7,19 +7,37 @@ use q_periapt_continuity_identity_candidate as p;
 use std::{
     ffi::OsString,
     fs,
-    io::{self, Read},
+    io::{self, Read, Write},
     net::TcpListener,
     path::{Path, PathBuf},
     process::{Command, Stdio},
-    time::Duration,
+    time::{Duration, Instant},
 };
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
 const PAYLOAD: &[u8] = b"persisted before process exit";
 
 struct CProcess {
     child: fixture::OwnedChild,
+    label: String,
+    started: Instant,
     stdout: PathBuf,
     stderr: PathBuf,
+}
+impl CProcess {
+    fn observe<T, E: std::fmt::Debug>(
+        &mut self,
+        result: std::result::Result<T, E>,
+    ) -> std::result::Result<T, E> {
+        // The protocol can fail before finish_server is reached. Retain only
+        // the peer's bounded command streams before its owned fixture drops.
+        fixture::peer_result(
+            result,
+            &mut self.child,
+            &self.label,
+            self.started,
+            &[self.stdout.clone(), self.stderr.clone()],
+        )
+    }
 }
 fn start(path: &Path, label: &str, arguments: &[OsString]) -> Result<CProcess> {
     let client =
@@ -31,6 +49,7 @@ fn start(path: &Path, label: &str, arguments: &[OsString]) -> Result<CProcess> {
     let stderr = path.join(format!("c-{label}.stderr"));
     let out = fixture::create_private_file(&stdout)?;
     let err = fixture::create_private_file(&stderr)?;
+    let started = Instant::now();
     let child = fixture::OwnedChild(
         Command::new(client)
             .args(arguments)
@@ -40,6 +59,8 @@ fn start(path: &Path, label: &str, arguments: &[OsString]) -> Result<CProcess> {
     );
     Ok(CProcess {
         child,
+        label: label.to_owned(),
+        started,
         stdout,
         stderr,
     })
@@ -53,16 +74,42 @@ fn log(path: &Path) -> Result<String> {
     Ok(String::from_utf8(bytes)?)
 }
 fn finish(mut process: CProcess) -> Result<String> {
-    let status = fixture::wait(&mut process.child)?;
+    let status = fixture::process_wait::wait_observed(
+        &mut process.child,
+        &process.label,
+        process.started,
+        &[("stdout", &process.stdout), ("stderr", &process.stderr)],
+    )?;
     let stdout = log(&process.stdout)?;
     let stderr = log(&process.stderr)?;
     if !status.success() || !stderr.is_empty() {
-        return Err(format!("C client failed: {status}; stdout={stdout}; stderr={stderr}").into());
+        return Err(format!(
+            "C client failed: command={}; elapsed_ms={}; {status}; stdout={stdout}; stderr={stderr}",
+            process.label,
+            process.started.elapsed().as_millis(),
+        )
+        .into());
     }
     Ok(stdout)
 }
 fn run(path: &Path, label: &str, arguments: &[OsString]) -> Result<String> {
     finish(start(path, label, arguments)?)
+}
+fn run_peer(
+    path: &Path,
+    label: &str,
+    arguments: &[OsString],
+    peer: &mut fixture::OwnedChild,
+    peer_log: &Path,
+) -> Result<String> {
+    let started = Instant::now();
+    fixture::peer_result(
+        run(path, label, arguments),
+        peer,
+        label,
+        started,
+        &[peer_log.to_owned()],
+    )
 }
 fn id(text: &str) -> Result<[u8; 32]> {
     if text.len() != 65 || !text.ends_with('\n') {
@@ -126,7 +173,7 @@ fn c_client_owns_installed_connection_rekeys_and_reconciles_exact_delivery() -> 
     let request = p::InitiationId::generate()?;
     fixture::store(path, "initiation", request.as_bytes())?;
     let (mut server, address) = fixture::spawn(&setup.responder, 20, "bootstrap")?;
-    let session = id(&run(
+    let session = id(&run_peer(
         path,
         "connect",
         &args(
@@ -134,6 +181,8 @@ fn c_client_owns_installed_connection_rekeys_and_reconciles_exact_delivery() -> 
             path,
             &[address.to_string(), fixture::hex(request.as_bytes())],
         ),
+        &mut server,
+        &setup.responder.join("peer-20.log"),
     )?)?;
     assert!(fixture::wait(&mut server)?.success());
     assert_eq!(fixture::array::<32>(&setup.responder, "session")?, session);
@@ -148,7 +197,7 @@ fn c_client_owns_installed_connection_rekeys_and_reconciles_exact_delivery() -> 
     let message_hex = fixture::hex(&message);
     let (mut server, address) = fixture::spawn(&setup.responder, 21, "crash-after-application")?;
     assert_eq!(
-        run(
+        run_peer(
             path,
             "uncertain-send",
             &args(
@@ -159,7 +208,9 @@ fn c_client_owns_installed_connection_rekeys_and_reconciles_exact_delivery() -> 
                     session_hex.clone(),
                     message_hex.clone()
                 ]
-            )
+            ),
+            &mut server,
+            &setup.responder.join("peer-21.log"),
         )?,
         "delivery-unknown-committed\n"
     );
@@ -181,7 +232,7 @@ fn c_client_owns_installed_connection_rekeys_and_reconciles_exact_delivery() -> 
 
     let (mut server, address) = fixture::spawn(&setup.responder, 22, "application")?;
     assert_eq!(
-        run(
+        run_peer(
             path,
             "exact-resend",
             &args(
@@ -192,7 +243,9 @@ fn c_client_owns_installed_connection_rekeys_and_reconciles_exact_delivery() -> 
                     session_hex.clone(),
                     message_hex.clone()
                 ]
-            )
+            ),
+            &mut server,
+            &setup.responder.join("peer-22.log"),
         )?,
         "consumed\n"
     );
@@ -205,10 +258,12 @@ fn c_client_owns_installed_connection_rekeys_and_reconciles_exact_delivery() -> 
     )?;
     let (mut server, address) = fixture::spawn(&setup.responder, 23, "rekey")?;
     assert_eq!(
-        run(
+        run_peer(
             path,
             "rekey",
-            &args("rekey", path, &[address.to_string(), session_hex.clone()])
+            &args("rekey", path, &[address.to_string(), session_hex.clone()]),
+            &mut server,
+            &setup.responder.join("peer-23.log"),
         )?,
         "rekey-1-confirmed\n"
     );
@@ -268,14 +323,16 @@ fn c_client_owns_installed_connection_rekeys_and_reconciles_exact_delivery() -> 
     drop(listener);
     let (mut server, address) = fixture::spawn(&setup.responder, 24, "application")?;
     assert_eq!(
-        run(
+        run_peer(
             path,
             "resume-cancelled",
             &args(
                 "send",
                 path,
                 &[address.to_string(), session_hex.clone(), next_hex.clone()]
-            )
+            ),
+            &mut server,
+            &setup.responder.join("peer-24.log"),
         )?,
         "consumed\n"
     );
@@ -660,11 +717,21 @@ fn device_parent_workload(configured: bool) -> Result<()> {
     Ok(())
 }
 fn finish_server(mut process: CProcess, exit: i32) -> Result<String> {
-    let status = fixture::wait(&mut process.child)?;
+    let status = fixture::process_wait::wait_observed(
+        &mut process.child,
+        &process.label,
+        process.started,
+        &[("stdout", &process.stdout), ("stderr", &process.stderr)],
+    )?;
     let stdout = log(&process.stdout)?;
     let stderr = log(&process.stderr)?;
     if status.code() != Some(exit) || !stderr.is_empty() {
-        return Err(format!("C server exit {status}, expected {exit}: {stdout}; {stderr}").into());
+        return Err(format!(
+            "C server failed: command={}; elapsed_ms={}; exit {status}, expected {exit}: {stdout}; {stderr}",
+            process.label,
+            process.started.elapsed().as_millis(),
+        )
+        .into());
     }
     Ok(stdout
         .split_once('\n')
@@ -734,10 +801,10 @@ fn c_server_preserves_callback_failures_unknown_commits_replay_and_rekey() -> Re
     let endpoint =
         ConnectionEndpoint::client(&peer.context, peer.credentials(), fixture::tls_limits())?;
     let name = peer.peer_name.clone();
-    let (server, address) = start_server(path, "server-bootstrap", "bootstrap", None)?;
+    let (mut server, address) = start_server(path, "server-bootstrap", "bootstrap", None)?;
     let initial = p::InitiationId::generate()?;
-    let session = endpoint
-        .establish(
+    let session = server
+        .observe(endpoint.establish(
             peer.actor()?,
             initial,
             Run {
@@ -747,7 +814,7 @@ fn c_server_preserves_callback_failures_unknown_commits_replay_and_rekey() -> Re
                 limits: fixture::limits(),
             },
             fixture::now,
-        )?
+        ))?
         .session;
     assert_eq!(
         finish_server(server, 0)?,
@@ -807,10 +874,14 @@ fn c_server_preserves_callback_failures_unknown_commits_replay_and_rekey() -> Re
         } else {
             fixture::effect(path, session, message, PAYLOAD)?;
         }
-        let (server, address) =
+        let (mut server, address) =
             start_server(path, &format!("server-retry-{ordinal}"), "message", None)?;
         assert_eq!(
-            fixture::send(&mut peer, &endpoint, address, session, message, PAYLOAD)?.consumption,
+            server
+                .observe(fixture::send(
+                    &mut peer, &endpoint, address, session, message, PAYLOAD,
+                ))?
+                .consumption,
             Consumption::Confirmed
         );
         assert_eq!(
@@ -876,9 +947,13 @@ fn c_server_preserves_callback_failures_unknown_commits_replay_and_rekey() -> Re
         4
     );
     recovered.close();
-    let (server, address) = start_server(path, "server-duplicate", "message", None)?;
+    let (mut server, address) = start_server(path, "server-duplicate", "message", None)?;
     assert_eq!(
-        fixture::send(&mut peer, &endpoint, address, session, duplicate, PAYLOAD)?.consumption,
+        server
+            .observe(fixture::send(
+                &mut peer, &endpoint, address, session, duplicate, PAYLOAD,
+            ))?
+            .consumption,
         Consumption::Confirmed
     );
     assert_eq!(
@@ -886,7 +961,7 @@ fn c_server_preserves_callback_failures_unknown_commits_replay_and_rekey() -> Re
         server_event(session, *duplicate.as_bytes(), true, 0, 0)
     );
     fixture::effect(path, session, duplicate, PAYLOAD)?;
-    let (server, address) = start_server(path, "server-rekey", "rekey", Some(session))?;
+    let (mut server, address) = start_server(path, "server-rekey", "rekey", Some(session))?;
     let control = p::control_transport::ControlEndpoint::client(
         &peer.context,
         session,
@@ -895,7 +970,7 @@ fn c_server_preserves_callback_failures_unknown_commits_replay_and_rekey() -> Re
     )?;
     let (service, signer) = peer.service.parts()?;
     let (journal, _) = service.stores()?;
-    let completed = control.run(
+    let completed = server.observe(control.run(
         p::control_transport::Session {
             journal,
             context: &peer.context,
@@ -909,7 +984,7 @@ fn c_server_preserves_callback_failures_unknown_commits_replay_and_rekey() -> Re
             limits: fixture::limits(),
         },
         fixture::now,
-    )?;
+    ))?;
     assert_eq!(completed.epoch, 1);
     assert_eq!(finish_server(server, 0)?, "server-rekey-1\n");
     let last = peer
@@ -918,9 +993,13 @@ fn c_server_preserves_callback_failures_unknown_commits_replay_and_rekey() -> Re
         .0
         .next_message_id(&peer.context, session, fixture::now()?)?;
     messages.push(*last.as_bytes());
-    let (server, address) = start_server(path, "server-after-rekey", "message", None)?;
+    let (mut server, address) = start_server(path, "server-after-rekey", "message", None)?;
     assert_eq!(
-        fixture::send(&mut peer, &endpoint, address, session, last, PAYLOAD)?.consumption,
+        server
+            .observe(fixture::send(
+                &mut peer, &endpoint, address, session, last, PAYLOAD,
+            ))?
+            .consumption,
         Consumption::Confirmed
     );
     assert_eq!(
@@ -969,6 +1048,76 @@ fn recovery_call(
     }
     Ok(stdout)
 }
+
+fn report_recovery_rekey_failure(
+    server: &mut fixture::OwnedChild,
+    path: &Path,
+    attempt: u8,
+    target: u64,
+    started: Instant,
+    error: &p::control_transport::Error,
+) {
+    use std::io::Write;
+
+    let mut stderr = std::io::stderr().lock();
+    let pid = server.0.id();
+    let before = server.0.try_wait();
+    let _ = writeln!(
+        stderr,
+        "QPC_RECOVERY_REKEY_FAILURE_V1 stage=control_run target={target} attempt={attempt} \
+         parent_pid={} peer_pid={pid} elapsed_ms={} error={error:?} peer_before={before:?}",
+        std::process::id(),
+        started.elapsed().as_millis(),
+    );
+    // Match OwnedChild's failure cleanup, then read a stable log before the
+    // fixture directory disappears. A cleanup exit is not a spontaneous crash.
+    if !matches!(before, Ok(Some(_))) {
+        let killed = server.0.kill();
+        let _ = writeln!(
+            stderr,
+            "QPC_RECOVERY_PEER_CLEANUP_V1 peer_pid={pid} attempt={attempt} kill={killed:?}"
+        );
+        let reaped = server.0.wait();
+        let _ = writeln!(
+            stderr,
+            "QPC_RECOVERY_PEER_CLEANUP_V1 peer_pid={pid} attempt={attempt} reap={reaped:?}"
+        );
+    }
+    let log = (|| -> Result<Vec<u8>> {
+        let directory = q_periapt_host_store::filesystem::OwnedPrivateDirectory::open(path)?;
+        let file = directory.open_config_file(&format!("peer-{attempt}.log"), usize::MAX)?;
+        let mut bytes = Vec::new();
+        file.take(65_537).read_to_end(&mut bytes)?;
+        Ok(bytes)
+    })();
+    match log {
+        Ok(mut bytes) => {
+            let truncated = bytes.len() > 65_536;
+            bytes.truncate(65_536);
+            let _ = writeln!(
+                stderr,
+                "QPC_RECOVERY_PEER_LOG_V1 peer_pid={pid} attempt={attempt} \
+                 captured_bytes={} truncated={truncated}",
+                bytes.len(),
+            );
+            for (line, text) in String::from_utf8_lossy(&bytes).lines().enumerate() {
+                let _ = writeln!(
+                    stderr,
+                    "QPC_RECOVERY_PEER_LOG_V1 peer_pid={pid} attempt={attempt} \
+                     line={line} text={text:?}"
+                );
+            }
+        }
+        Err(error) => {
+            let _ = writeln!(
+                stderr,
+                "QPC_RECOVERY_PEER_LOG_V1 peer_pid={pid} attempt={attempt} unavailable={error:?}"
+            );
+        }
+    }
+    // Diagnostic failures never replace the original control.run error.
+}
+
 #[test]
 fn c_recovery_preserves_complete_loss_accounting_after_revocation_and_process_exit() -> Result<()> {
     let setup = fixture::setup(fixture::enrollment::SetupKind::Installed)?;
@@ -1014,7 +1163,9 @@ fn c_recovery_preserves_complete_loss_accounting_after_revocation_and_process_ex
     assert_eq!(received.as_bytes(), PAYLOAD);
     drop(received);
     right.close();
-    let (mut server, address) = fixture::spawn(&setup.responder, 61, "rekey")?;
+    let rekey_attempt = 61;
+    let rekey_target = 1;
+    let (mut server, address) = fixture::spawn(&setup.responder, rekey_attempt, "rekey")?;
     let control = p::control_transport::ControlEndpoint::client(
         &left.context,
         session,
@@ -1024,6 +1175,7 @@ fn c_recovery_preserves_complete_loss_accounting_after_revocation_and_process_ex
     let name = left.peer_name.clone();
     let (service, signer) = left.service.parts()?;
     let (journal, _) = service.stores()?;
+    let rekey_started = Instant::now();
     assert_eq!(
         control
             .run(
@@ -1033,14 +1185,24 @@ fn c_recovery_preserves_complete_loss_accounting_after_revocation_and_process_ex
                     signer
                 },
                 p::control_transport::Run {
-                    target: 1,
+                    target: rekey_target,
                     address,
                     server_name: &name,
                     limits: fixture::limits(),
                     cancel: &p::connection_transport::Cancellation::default()
                 },
                 fixture::now
-            )?
+            )
+            .inspect_err(|error| {
+                report_recovery_rekey_failure(
+                    &mut server,
+                    &setup.responder,
+                    rekey_attempt,
+                    rekey_target,
+                    rekey_started,
+                    error,
+                );
+            })?
             .epoch,
         1
     );
@@ -1304,6 +1466,7 @@ fn c_recovery_preserves_complete_loss_accounting_after_revocation_and_process_ex
 /// instant, then let foreign owners operate with their real current wall clock.
 /// No product clock override, sleep race or expired fresh constructor is used.
 fn setup_established_expired_advertisement() -> Result<fixture::Setup> {
+    let setup_started = Instant::now();
     let at = fixture::now()?
         .checked_sub(120)
         .ok_or("historical fixture time")?;
@@ -1318,7 +1481,9 @@ fn setup_established_expired_advertisement() -> Result<fixture::Setup> {
         responder.credentials(),
         fixture::tls_limits(),
     )?;
-    let server = std::thread::spawn(move || -> Result<[u8; 32]> {
+    let server = std::thread::spawn(move || {
+        let started = Instant::now();
+        let mut accepted_ms = None;
         struct NoApplication;
         impl p::connection_transport::Consumer for NoApplication {
             fn commit(&mut self, _: [u8; 32], _: &p::CommittedPlaintext) -> std::io::Result<()> {
@@ -1328,17 +1493,22 @@ fn setup_established_expired_advertisement() -> Result<fixture::Setup> {
             }
         }
         let mut app = NoApplication;
-        match server_endpoint.serve(
-            fixture::accept(&listener)?,
-            responder.actor()?,
-            &mut app,
-            fixture::limits(),
-            &p::connection_transport::Cancellation::default(),
-            || Ok(at),
-        )? {
-            p::connection_transport::Served::Established(session) => Ok(session),
-            _ => Err("fixture bootstrap returned application result".into()),
-        }
+        let result = (|| -> Result<[u8; 32]> {
+            let stream = fixture::accept(&listener)?;
+            accepted_ms = Some(started.elapsed().as_millis());
+            match server_endpoint.serve(
+                stream,
+                responder.actor()?,
+                &mut app,
+                fixture::limits(),
+                &p::connection_transport::Cancellation::default(),
+                || Ok(at),
+            )? {
+                p::connection_transport::Served::Established(session) => Ok(session),
+                _ => Err("fixture bootstrap returned application result".into()),
+            }
+        })();
+        (result, started.elapsed(), accepted_ms)
     });
     let endpoint = p::connection_transport::ConnectionEndpoint::client(
         &initiator.context,
@@ -1346,6 +1516,7 @@ fn setup_established_expired_advertisement() -> Result<fixture::Setup> {
         fixture::tls_limits(),
     )?;
     let name = initiator.peer_name.clone();
+    let client_started = Instant::now();
     let result = endpoint.establish(
         initiator.actor()?,
         p::InitiationId::generate()?,
@@ -1357,9 +1528,29 @@ fn setup_established_expired_advertisement() -> Result<fixture::Setup> {
         },
         || Ok(at),
     );
-    let peer_result = server
+    let client_elapsed = client_started.elapsed();
+    let (peer_result, server_elapsed, accepted_ms) = server
         .join()
         .map_err(|_| "historical fixture server panicked")?;
+    if result.is_err() || peer_result.is_err() {
+        // Preserve both endpoint failures before returning the original error.
+        // The aggregate Windows run otherwise loses the bootstrap side when
+        // the temporary fixture is removed; a later C process has not run yet.
+        let tls = fixture::tls_limits();
+        let _ = writeln!(
+            io::stderr().lock(),
+            "HISTORICAL_BOOTSTRAP_FAILURE phase=expired-advertisement-setup setup_elapsed_ms={} client_elapsed_ms={} server_elapsed_ms={} server_accepted_ms={accepted_ms:?} run_timeout_ms={} handshake_ms={} request_ms={} idle_ms={} client_error={:?} server_error={:?}",
+            setup_started.elapsed().as_millis(),
+            client_elapsed.as_millis(),
+            server_elapsed.as_millis(),
+            fixture::limits().timeout.as_millis(),
+            tls.handshake_ms,
+            tls.request_ms,
+            tls.idle_ms,
+            result.as_ref().err(),
+            peer_result.as_ref().err(),
+        );
+    }
     let result = result?;
     assert_eq!(result.session, peer_result?);
     initiator.close();
@@ -1494,6 +1685,20 @@ fn installed_owner_restores_expired_advertisement_and_reconciles_original_messag
     Ok(())
 }
 
+fn wait_account_peer(
+    child: &mut fixture::OwnedChild,
+    path: &Path,
+    attempt: u8,
+    label: &str,
+) -> Result<std::process::ExitStatus> {
+    fixture::process_wait::wait_observed(
+        child,
+        &format!("{label}.peer-{attempt}"),
+        Instant::now(),
+        &[("peer", &path.join(format!("peer-{attempt}.log")))],
+    )
+}
+
 #[test]
 fn c_account_owner_requires_all_devices_and_reconciles_original_members() -> Result<()> {
     let language = installed_language()?;
@@ -1535,8 +1740,10 @@ fn c_account_owner_requires_all_devices_and_reconciles_original_members() -> Res
             ],
         ),
     )?;
-    assert!(fixture::wait(&mut server0)?.success());
-    assert!(fixture::wait(&mut server1)?.success());
+    assert!(
+        wait_account_peer(&mut server0, &setup.responder, 80, "account-bootstrap-0")?.success()
+    );
+    assert!(wait_account_peer(&mut server1, &right2, 81, "account-bootstrap-1")?.success());
     let sessions = connected
         .split_inclusive('\n')
         .map(id)
@@ -1627,7 +1834,10 @@ fn c_account_owner_requires_all_devices_and_reconciles_original_members() -> Res
         )?,
         "account-refused:311\n"
     );
-    assert_eq!(fixture::wait(&mut crashing)?.code(), Some(77));
+    assert_eq!(
+        wait_account_peer(&mut crashing, &setup.responder, 82, "account-unknown")?.code(),
+        Some(77)
+    );
     state("account-committed-unknown", &request, 2)?;
     let mut records = fs::read_dir(&setup.responder)?
         .map(|entry| entry.map(|entry| entry.file_name()))
@@ -1671,7 +1881,13 @@ fn c_account_owner_requires_all_devices_and_reconciles_original_members() -> Res
             &format!("account-deliver-{index}"),
             &send_args(&request, index, address.to_string(), "deliver", None)?,
         )?;
-        assert!(fixture::wait(&mut server)?.success());
+        assert!(wait_account_peer(
+            &mut server,
+            path,
+            u8::try_from(83 + index)?,
+            &format!("account-deliver-{index}")
+        )?
+        .success());
         let lines = output.lines().collect::<Vec<_>>();
         assert_eq!(lines.first(), Some(&"account-delivered:1:1"));
         let session = line_id(lines.get(1).ok_or("session output")?)?;
@@ -1756,7 +1972,13 @@ fn c_account_owner_requires_all_devices_and_reconciles_original_members() -> Res
             &format!("account-after-cancel-{index}"),
             &send_args(&cancelled, index, address.to_string(), "deliver", None)?,
         )?;
-        assert!(fixture::wait(&mut server)?.success());
+        assert!(wait_account_peer(
+            &mut server,
+            path,
+            u8::try_from(85 + index)?,
+            &format!("account-after-cancel-{index}")
+        )?
+        .success());
         let lines = output.lines().collect::<Vec<_>>();
         assert_eq!(lines.first(), Some(&"account-delivered:1:1"));
         let message = line_id(lines.get(2).ok_or("message")?)?;

@@ -1,0 +1,28 @@
+{
+  "sha": "fe518f8a4a613f3792e91b3b9564b3ad207d1133",
+  "common_base_with_240": "64512185129f566ad81101b4a3ece18686e76fec",
+  "paths": [
+    "Cargo.lock",
+    "artifact/continuity_browser_session.py",
+    "artifact/continuity_host_exchange.py",
+    "artifact/continuity_host_replacement.py",
+    "artifact/continuity_host_roster.py",
+    "artifact/continuity_host_witness.py",
+    "artifact/rust_publish_contract.py",
+    "artifact/test_continuity_host_witness_diagnostics.py",
+    "crates/q-periapt-mlkem-native-sys/Cargo.toml",
+    "crates/q-periapt-mlkem-native-sys/build.rs",
+    "docs/SDK_DEPENDENCY_POLICY.md",
+    "fuzz/Cargo.lock",
+    "research/continuity-identity-candidate/Cargo.lock",
+    "research/continuity-openssl-peer/native/Cargo.lock",
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/session_cli.py",
+    "research/continuity-openssl-peer/qperiapt_continuity_reference/wire.py",
+    "research/continuity-openssl-peer/tests/verification_cache.py",
+    "research/continuity-reference-app/Cargo.lock",
+    "research/continuity-reference-app/tests/host_replacement.py",
+    "research/continuity-reference-app/tests/host_roster.py",
+    "research/continuity-reference-app/tests/witness_cli_diagnostics.py",
+    "research/continuity-reference-app/tests/witness_cli_exchange.py"
+  ]
+}

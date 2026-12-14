@@ -1,0 +1,35 @@
+{
+  "scope": "Test-host diagnosis only; no repository changes, no test skips, no changes to admission criteria.",
+  "original_validation": {
+    "log": "../validation/python-focused.log",
+    "summary": "../validation/python-focused-summary.json",
+    "attempted": 146,
+    "passed": 134,
+    "apt_fixture_errors": 12,
+    "interpretation": "Twelve APT acquisition/signature tests remain unverified because the GPG signing-key fixture could not be initialized; these are not successful tests and not observed signature/acquisition assertion failures."
+  },
+  "direct_evidence": {
+    "agent_log": "gpg-agent can't create socket: Operation not permitted",
+    "isolated_unix_socket": "PermissionError(1, 'Operation not permitted')",
+    "temporary_directory": "short /tmp/qg-* path, owned uid 1000, mode 0700",
+    "gpg_version": "2.4.7",
+    "shared_libraries": "ldd resolved all listed shared dependencies",
+    "records": [
+      "agent-direct-diagnostic.json",
+      "host-inventory.json"
+    ]
+  },
+  "conclusion": "The current executor rejects the AF_UNIX socket needed by gpg-agent with EPERM. Short paths, private directory permissions, binaries and dynamic libraries are not the blocker. The evidence identifies the host restriction; it does not establish which kernel or platform policy implements it.",
+  "action": "No host restriction was bypassed. Per parent instruction, no repeat of the same twelve tests was performed. Full unchanged APT tests will run in GitHub CI.",
+  "repository_source": {
+    "artifact/test_ci_apt.py": {
+      "sha256": "f0343affbbfd795aba703b89ef21ce60cedeb5736bd03ec42c871bdc4379bb5d",
+      "unchanged_from_cohort": true
+    },
+    "artifact/ci_apt.sh": {
+      "sha256": "26c6839481746204255c505ea137144730a1403c08281c709189e5449ec0eb6b",
+      "unchanged_from_cohort": true
+    }
+  },
+  "python314": "Interpreter was located at /home/agent/.local/bin/python3.14; tests were not rerun after diagnosis because the same host socket restriction remains."
+}

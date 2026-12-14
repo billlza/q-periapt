@@ -113,7 +113,7 @@ jobs:
 
       - name: Initialize CodeQL
         id: codeql_init
-        uses: github/codeql-action/init@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           build-mode: ${{ matrix.build_mode }}
           config: |
@@ -128,7 +128,7 @@ jobs:
       - name: Verify linked CodeQL bundle
         env:
           CODEQL_BINARY: ${{ steps.codeql_init.outputs.codeql-path }}
-        run: test "$("$CODEQL_BINARY" version --format=terse)" = "2.27.4"
+        run: test "$("$CODEQL_BINARY" version --format=terse)" = "2.27.7"
 
       - name: Build Kotlin binding
         if: matrix.language == 'java-kotlin'
@@ -159,7 +159,7 @@ jobs:
       - name: Analyze
         id: codeql_analyze
         timeout-minutes: 60
-        uses: github/codeql-action/analyze@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           category: /language:${{ matrix.language }}
           output: ${{ runner.temp }}/qperiapt-codeql-results-${{ matrix.language }}
@@ -220,7 +220,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+      - name: Verify the pinned Rust setup action
+        shell: bash
+        run: test "$(shasum -a 256 .github/actions/rust-toolchain-retry/action.yml | cut -d ' ' -f1)" = 955e1cf233eeaee489693f51064e6b6a0ed9a42c6747a80ed4d3f9982ef85b43
+      - uses: ./.github/actions/rust-toolchain-retry
+        timeout-minutes: 10
         with:
           toolchain: 1.99.0
           components: rust-src
@@ -249,10 +253,10 @@ jobs:
             test_codeql_target_coverage test_codeql_compiler_sources \
             test_codeql_cargo_metadata test_codeql_rust_profile test_codeql_rust_publication test_codeql_rust_transfer \
             test_codeql_rust_plan test_codeql_progress
-      - uses: github/codeql-action/setup-codeql@33d7b85da1a04171e211befe2c739303b9a4c066
+      - uses: github/codeql-action/setup-codeql@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
         id: rust_codeql
         with:
-          tools: https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.4/codeql-bundle-${{ matrix.bundle }}.tar.gz
+          tools: https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.7/codeql-bundle-${{ matrix.bundle }}.tar.gz
           languages: rust
       - name: Compile and extract the actual target
         id: rust_prepare
@@ -268,12 +272,12 @@ jobs:
           set -eu
           CODEQL_ARCHIVE="$RUNNER_TEMP/codeql-bundle-rust-linux64.tar.zst"
           curl --fail --location --proto '=https' --proto-redir '=https' \
-            --connect-timeout 30 --max-time 600 --max-filesize 98269325 \
+            --connect-timeout 30 --max-time 600 --max-filesize 98470280 \
             --output "$CODEQL_ARCHIVE" \
-            'https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.4/codeql-bundle-rust-linux64.tar.zst'
-          test "$(stat --format='%s' "$CODEQL_ARCHIVE")" = 98269325
+            'https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.7/codeql-bundle-rust-linux64.tar.zst'
+          test "$(stat --format='%s' "$CODEQL_ARCHIVE")" = 98470280
           printf '%s  %s\n' \
-            '1c2f867094b80e43c9a0e511090e57e0ea3bf107600b4b3763c52b9020b4ec4b' \
+            'dd26c2b3ac35582b6001b67a55165fc335f9678ca01634bf050688d3f4ed5ed9' \
             "$CODEQL_ARCHIVE" | sha256sum --check --strict
       - name: Run every security-extended query
         timeout-minutes: 305
@@ -367,7 +371,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+      - name: Verify the pinned Rust setup action
+        shell: bash
+        run: test "$(shasum -a 256 .github/actions/rust-toolchain-retry/action.yml | cut -d ' ' -f1)" = 955e1cf233eeaee489693f51064e6b6a0ed9a42c6747a80ed4d3f9982ef85b43
+      - uses: ./.github/actions/rust-toolchain-retry
+        timeout-minutes: 10
         with:
           toolchain: 1.99.0
           components: rust-src
@@ -385,10 +393,10 @@ jobs:
             test_codeql_target_coverage test_codeql_compiler_sources \
             test_codeql_cargo_metadata test_codeql_rust_profile test_codeql_rust_publication test_codeql_rust_transfer \
             test_codeql_rust_plan test_codeql_progress
-      - uses: github/codeql-action/setup-codeql@33d7b85da1a04171e211befe2c739303b9a4c066
+      - uses: github/codeql-action/setup-codeql@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
         id: rust_codeql
         with:
-          tools: https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.4/codeql-bundle-osx64.tar.gz
+          tools: https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.7/codeql-bundle-osx64.tar.gz
           languages: rust
       - name: Compile and extract the actual macOS target
         id: rust_prepare
@@ -473,10 +481,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: github/codeql-action/setup-codeql@33d7b85da1a04171e211befe2c739303b9a4c066
+      - uses: github/codeql-action/setup-codeql@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
         id: rust_codeql
         with:
-          tools: https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.4/codeql-bundle-linux64.tar.gz
+          tools: https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.7/codeql-bundle-linux64.tar.gz
           languages: rust
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
@@ -499,12 +507,12 @@ jobs:
           set -eu
           CODEQL_ARCHIVE="$RUNNER_TEMP/codeql-bundle-rust-linux64.tar.zst"
           curl --fail --location --proto '=https' --proto-redir '=https' \
-            --connect-timeout 30 --max-time 600 --max-filesize 98269325 \
+            --connect-timeout 30 --max-time 600 --max-filesize 98470280 \
             --output "$CODEQL_ARCHIVE" \
-            'https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.4/codeql-bundle-rust-linux64.tar.zst'
-          test "$(stat --format='%s' "$CODEQL_ARCHIVE")" = 98269325
+            'https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.7/codeql-bundle-rust-linux64.tar.zst'
+          test "$(stat --format='%s' "$CODEQL_ARCHIVE")" = 98470280
           printf '%s  %s\n' \
-            '1c2f867094b80e43c9a0e511090e57e0ea3bf107600b4b3763c52b9020b4ec4b' \
+            'dd26c2b3ac35582b6001b67a55165fc335f9678ca01634bf050688d3f4ed5ed9' \
             "$CODEQL_ARCHIVE" | sha256sum --check --strict
       - name: Run every security-extended query on the macOS database
         timeout-minutes: 305
@@ -592,23 +600,23 @@ jobs:
             --inputs "$RUNNER_TEMP/qperiapt-rust-profiles" \
             --output "$RUNNER_TEMP/qperiapt-rust-publication" \
             --summary-plan-mode official
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
         with:
           # Preserve main's Rust analysis identity for the native continuation.
           category: /language:rust
           sarif_file: ${{ runner.temp }}/qperiapt-rust-publication/native.sarif
           wait-for-processing: true
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
         with:
           category: /language:rust/target:wasm
           sarif_file: ${{ runner.temp }}/qperiapt-rust-publication/wasm.sarif
           wait-for-processing: true
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
         with:
           category: /language:rust/target:macos
           sarif_file: ${{ runner.temp }}/qperiapt-rust-publication/macos.sarif
           wait-for-processing: true
-      - uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066
+      - uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
         with:
           category: /language:rust/target:windows
           sarif_file: ${{ runner.temp }}/qperiapt-rust-publication/windows.sarif

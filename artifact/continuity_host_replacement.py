@@ -112,7 +112,7 @@ def qualify(args, reference, application, provider, outside, output, snapshot, r
         return {str(p): read_regular_snapshot(p, maximum=128*1024**2, label='replacement executable').sha256 for p in paths}
     binaries = hashes()
     for name in ('host_replacement', 'host_replacement_device', 'host_replacement_process',
-                 'native_exchange_fixture', 'native_network_driver', 'independent_inbound_cli', 'witness_cli_exchange'):
+                 'native_exchange_fixture', 'native_network_driver', 'independent_inbound_cli', 'witness_cli_exchange', 'witness_cli_diagnostics'):
         (outside / (name + '.py')).write_bytes(snapshot(reference / 'tests' / (name + '.py')).data)
     private = outside / 'private-authenticated-replacement'
     command = [sys.executable, '-I', '-S', '-B', str(outside / 'host_replacement.py')]

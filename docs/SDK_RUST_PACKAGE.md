@@ -198,7 +198,7 @@ Cargo's multi-package behavior is documented in the primary
 The product declares Rust 1.90. The repository's full development tests,
 benchmarks, certificate generation, Clippy and package producer use the pinned
 Rust 1.98.1 toolchain. These are separate support contracts: the current locked
-storage dependency redb 4.3 requires 1.90. The producer and minimum-compiler
+storage dependency redb 5.0.1 requires 1.90. The producer and minimum-compiler
 checks are separate: release qualification runs both without ignoring dependency
 Rust-version requirements or disabling warnings.
 

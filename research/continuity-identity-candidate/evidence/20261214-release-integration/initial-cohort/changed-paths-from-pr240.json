@@ -1,0 +1,2020 @@
+[
+  {
+    "path": ".github/workflows/ci.yml",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2ea3cb5acfd0140d1e9058ac4b5de2f6d7f1b720"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6bca530a10792f65e8b2921a5b4a0db718940216"
+    }
+  },
+  {
+    "path": ".github/workflows/directory-lease-contract.yml",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c347644efae02d9336364381d31631ba4c8b3ecf"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ec5a3f93e79d45501a23d0494a833a65609d5b6e"
+    }
+  },
+  {
+    "path": ".github/workflows/independent-continuity.yml",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7131651168e57a9389e60f06e74a147329e8b7c8"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8bc62919d363c09ed1086cfef830428fe1818c02"
+    }
+  },
+  {
+    "path": ".github/workflows/reference-account.yml",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56cc6f1f5307c97ab450f2e96a6faa3adcce73ec"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4520b71bab7e98ea56f8f1ade0fd7bbcb4b40fec"
+    }
+  },
+  {
+    "path": ".github/workflows/reference-root.yml",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20aed727bfb5099de15adff536d24a74d1242c72"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b296ebf3ed2c264417b65088ee27c03a751f306"
+    }
+  },
+  {
+    "path": "ARTIFACT.md",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39da94f6b58467db3c9876604bb1d7a315be3be4"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23bc77a1a2a852de421cbbf1c9f343b29871e9a6"
+    }
+  },
+  {
+    "path": "CHANGELOG.md",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "858f42a41ca086179ec2de40805e46f258d2b816"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5425d2b986d7e42df7b9fd21a774ef3290820501"
+    }
+  },
+  {
+    "path": "Cargo.lock",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6e22904d51a2ec9add88544d56a69a4519b0d1a"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61a29d8d077d158738dd5234d81d739aba4389e7"
+    }
+  },
+  {
+    "path": "Cargo.toml",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96a96f7294ec7335f377433b10180284da4518d1"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3bc05f6270ecb559111b0f42c16a5e0a50f5458"
+    }
+  },
+  {
+    "path": "SECURITY.md",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8a09f5bbfa01414f7e32cab337457796050e6bb8"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6895e1ae454bd15718fec6e33e6ccf17fbee9e25"
+    }
+  },
+  {
+    "path": "artifact/CODEQL_RUST_ARCHIVES.md",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fa9afb117a63c05f49487ee7ed61c287ce3f2726"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4b13b828531e7656925c0c508b31d5b21608c9fd"
+    }
+  },
+  {
+    "path": "artifact/apple_sdk_profile.py",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5722dfd1c6f5a2e7f2b58db632203c02839edaa5"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "455e90dc736df326061bbbdffc6bdaac22a8f53a"
+    }
+  },
+  {
+    "path": "artifact/c-package.sh",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60b8e903c362a5e9cdb93713d123edc8477a30a4"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2534d70caed0cb4f810db66a38ee4383a0e16d2"
+    }
+  },
+  {
+    "path": "artifact/ci_apt.sh",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "59a57130c46a15438dfa26a7e0f5c9a11aeadbd1"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1c603e0ac81f0b09265d7b17b805233784a258e7"
+    }
+  },
+  {
+    "path": "artifact/codeql_rust_quality.py",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e38a1dc5d3e25760e62d67f1effce20faee3792"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f8658a37bb2059ba34ed943dace42eb8a17f97c"
+    }
+  },
+  {
+    "path": "artifact/package_bom.py",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0269c023fe3fd62fa9ab8cd207057e8ddade64d"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b94d7c238499af4262c26d776d6cca3dc1613102"
+    }
+  },
+  {
+    "path": "artifact/policy_maintenance_package.py",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "97883a6ebb5596d7ff815e7acbf2fdacf91e2df3"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "549cf6fc74595452630186b33191784aa06a387e"
+    }
+  },
+  {
+    "path": "artifact/rust_publish_contract.py",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "400a017accd8cada590a027befa0702b412128c5"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b4a20162936d24c44b7b416c241022af54c4ccb"
+    }
+  },
+  {
+    "path": "artifact/rust_sdk_maintenance.py",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8c879b5b18b4999ff79c777914cfdf054c928df3"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79f64c7d1b64fe3cf83a47e4f8f488e278d29eea"
+    }
+  },
+  {
+    "path": "artifact/test_c_package_manifest.py",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "24df4ed4c2b64d4daabc8e6d190a1f0b63c69fb6"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f5309b1dad9ffdaa96434b809190603362cedcc0"
+    }
+  },
+  {
+    "path": "artifact/test_ci_apt.py",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b4b9c729b38db159c10c49afa83058d4beccb38"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93e9401f625d0e70df31c23424e591a3e5bbcf47"
+    }
+  },
+  {
+    "path": "artifact/test_codeql_rust_quality.py",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cbb47ed9b531d3101faafddff94800c6ad9f056"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3cf3ec40f3ccfed6ecc01034fbfe5cf3c2e1e11"
+    }
+  },
+  {
+    "path": "artifact/test_policy_maintenance_package.py",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "62483b797c2465ac726f5488a274d63fc8e404fa"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e35019480e7ff2c7c6a841d2514d8989e1497f7"
+    }
+  },
+  {
+    "path": "artifact/test_sdk_cbom_contract.py",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c527504b61c969cf1b694a087147a54b54f922bc"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "abcd72eac976633e9cc3b05bc64b5178296dcd0a"
+    }
+  },
+  {
+    "path": "artifact/test_windows_package.py",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33a3f3a0cfa6ddf7aea09a7828b131453108cbd9"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "341705a226dc6b31b88410c5cae86f0ccb31197a"
+    }
+  },
+  {
+    "path": "artifact/windows-package.ps1",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7811d704f1f24041b937b8d93d2ffa2cf15ec28"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "447d2950cbfdc3ee7491c426b85dfa21c3db7ec3"
+    }
+  },
+  {
+    "path": "bindings/c/ContinuityPackageConsumer/Cargo.toml",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a2a83b451636b5699698ba03042e34f8b03ccb4"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ed7cd53e1b777af5929103129ebccce1036c669"
+    }
+  },
+  {
+    "path": "bindings/c/ContinuityPackageConsumer/tests/c_owner.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c8ebcdc2d5149360f5992ea97b2c23bb434307c5"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "71e3eaf29f3b12213481d1f5322011d731dc00aa"
+    }
+  },
+  {
+    "path": "bindings/c/ContinuityPackageConsumer/tests/enrollment/independent_policy.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d473ccb891fc515fdaf57d42ec6c1617921488fd"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "025970b79a29c36d7e70d2ad044d73002d007af7"
+    }
+  },
+  {
+    "path": "bindings/c/ContinuityPackageConsumer/tests/enrollment/witness_credential_renewal.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8573f8c755e6f2601b2900bed753201b971af596"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc3374334f0dacf0b1e6e197b9baf81cda54005e"
+    }
+  },
+  {
+    "path": "bindings/c/ContinuityPackageConsumer/tests/enrollment/witness_independent_policy.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e3c2ee7d1cc6b556c3d72a40e1193a11f0688481"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0974c8b2b0e523cb1b490c1b181a0e1bfc9999f6"
+    }
+  },
+  {
+    "path": "bindings/c/ContinuityPackageConsumer/tests/policy_resolution.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8f8bd0f9549e6d6663938ee19aa004e0918f87d9"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8ebd8ec43831ade95d5116d901f52791f3a7ab5d"
+    }
+  },
+  {
+    "path": "bindings/c/ContinuityPackageConsumer/tests/roster_resolution.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "430448c7ffeb35b193d5ce2f559441c65fd6789d"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bde93a4ba8a1dac8e2c9bfdd58d3d6e5412f5fc6"
+    }
+  },
+  {
+    "path": "bindings/rust/SDKConnectionConsumer/Cargo.toml",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7b4a7a9854dde7988d4d29c108425acaa7970a42"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1773240950758c11c9041a847196b678719a1e0"
+    }
+  },
+  {
+    "path": "crates/q-periapt-cli/Cargo.toml",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3caf03f77b55d68b2dff8b5b63d35aebfd785a68"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33375cadb3b76519aa103c51e16c8cb3b8b9f4a3"
+    }
+  },
+  {
+    "path": "crates/q-periapt-cli/README.md",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5d131c6401a7556346fd666094d669fa8c184b0"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99da33356204281f4f6f0ec03f0d4c7116eb53e7"
+    }
+  },
+  {
+    "path": "crates/q-periapt-cli/src/lib.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7495fe136cf0af63b146620662aed3fd97f88bc3"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "aa50a56dc9ac6e0048909b0d635f02f6cf70a517"
+    }
+  },
+  {
+    "path": "crates/q-periapt-cli/src/lock_inventory.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0c766b6f215d7287e50b009101f5d790f62602d"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e03a247ea67f79e57d5a8a39ba864de1d440cb9a"
+    }
+  },
+  {
+    "path": "crates/q-periapt-cli/src/main.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "98e52da89be615c956c2ddccb2f289e3458d84f8"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c0cdb4e7f4657be4b8c10d4bd361f62b675c239"
+    }
+  },
+  {
+    "path": "crates/q-periapt-cli/src/policy_store_upgrade.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34a37ea559f895fbc21da219cc333f1952e484af"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cb0b33152789bf2fcc9142420629dc23d0a92a0"
+    }
+  },
+  {
+    "path": "crates/q-periapt-cli/src/policy_store_upgrade/tests.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b171f509fb8256b93e878793c4b4edd17384ae43"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38db1217018143752c07ce2f50c0d4619050c28f"
+    }
+  },
+  {
+    "path": "crates/q-periapt-cli/tests/reports.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a04b82ce0aff8a9744d8d3c235805ff2cca25a23"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "51eb977a6a392934a22809658a0f3dd7c5ac3026"
+    }
+  },
+  {
+    "path": "crates/q-periapt-host-store/Cargo.toml",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d3e519ed83c85d0633e3f5d8187609378016981"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "86648577927594c0a985cd9ad4ba6b2fae238a7f"
+    }
+  },
+  {
+    "path": "crates/q-periapt-host-store/src/filesystem.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7167c3db4299e96f1d87fd09a5aec5838c22172e"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fd564ea741271577f1625b7d621499b3ba37354"
+    }
+  },
+  {
+    "path": "crates/q-periapt-host-store/src/filesystem/directory_publication/tests.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eda3586690d5b937c99ba5d21748fcd8721233d9"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "85085c6f10b5f2a2f1d14f3e9ecc976eecc4c568"
+    }
+  },
+  {
+    "path": "crates/q-periapt-host-store/src/filesystem/directory_publication/windows_tests.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0da24626f3746a7fef3f6385ac72661e37dc568b"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d186bad252e3f14dd55240698301890c3a6a1c4"
+    }
+  },
+  {
+    "path": "crates/q-periapt-host-store/src/filesystem/media/commit_tests.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "94de27b85f291ac025f5d8ab74c447f69c13e723"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9665a62381a4a1c383aa47ca7f87fa3da128d1c"
+    }
+  },
+  {
+    "path": "crates/q-periapt-host-store/src/filesystem/publication/database_tests.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e23b5a56f1e5a458b705eb54ae3efe14c333ad7"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "84df46e24cd29c37bb4635802cb410f4ad799a11"
+    }
+  },
+  {
+    "path": "crates/q-periapt-host-store/src/filesystem/windows/tests.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7c2bc156b9f136af7811c749e999a4d4261a98c8"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1be18e0a2f7b83fa2b388efb0e7f62e5daf5a8b"
+    }
+  },
+  {
+    "path": "crates/q-periapt-host-store/src/policy/recovery.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc56285fa2a86d6ccdae813040edf893de1c775a"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9418a24730c4593edec8407de6cba662b44b031"
+    }
+  },
+  {
+    "path": "crates/q-periapt-host-store/src/policy/tests.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a716e4ec92d4da8eb643774889296d302194765"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f38502aee40c44de760918225fc5786a52955a8"
+    }
+  },
+  {
+    "path": "crates/q-periapt-mlkem-native-sys/Cargo.toml",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "11f494f4a3387ddd24c96204286e846cc708f4de"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38777f9b4989e2fcd5e7d096d592f9713a29f9e5"
+    }
+  },
+  {
+    "path": "crates/q-periapt-mlkem-native-sys/build.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be93d0f4dba35595d5a3e8dfa10e50ffb1f4d206"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7f4e6a7fa974f86acc65d84a1ed198bd8cae707"
+    }
+  },
+  {
+    "path": "crates/q-periapt-rustls/Cargo.toml",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5056aac0de10519dfbfff7816433201a67ac989b"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b671eef645ae7c58038032c10d765c2594eb89ae"
+    }
+  },
+  {
+    "path": "crates/q-periapt-rustls/examples/netem_bench.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0f036426ad016a114035768a8cd52fd04d9235e1"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6c9cad5413ec2fe1dd3ec09af2ee4979cd0293b5"
+    }
+  },
+  {
+    "path": "crates/q-periapt-rustls/src/lib.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e312c08849351e8ed82ead9a53db2dc307334131"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2c0315254fdad8312a08b7308585d232de09f818"
+    }
+  },
+  {
+    "path": "crates/q-periapt-rustls/src/ring_base.rs",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a08232af6c1d8c40535679f311c9496e1b538e72"
+    }
+  },
+  {
+    "path": "crates/q-periapt-rustls/tests/handshake.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9cad44814646a695b72ea8c12e67313533394c4"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5094144cbf493e4916893c78e43b04020f6969cd"
+    }
+  },
+  {
+    "path": "docs/COMBINER_SPEC.md",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2286eb2e65567eaf337bbddd8229c7e75d37f04c"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1841e0de5063fec42b2293d532787f993190c96f"
+    }
+  },
+  {
+    "path": "docs/EVIDENCE_INDEX.md",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22d31087b743823eff6b8c4d05dd6fd88a90c626"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "421b8ccc0933791c90823e4e8a02899229e116c6"
+    }
+  },
+  {
+    "path": "docs/SDK_DEPENDENCY_POLICY.md",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e60fd39b96c8bace55e042369dd6e0b4a10aa94"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "264f164bdbb537e5688a032b69c16e27c8107e72"
+    }
+  },
+  {
+    "path": "docs/SDK_HOST_STORE.md",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3cbdf0346a682061128c4559883c178591d977db"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "858d992c881081a58dfff396196a9236b84034b6"
+    }
+  },
+  {
+    "path": "docs/SDK_RUST_PACKAGE.md",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1b2911958b0ca470ab659fd1f2102128cd72d136"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4dbf5fbc123e19efbb3df9f043e87c8beb5fe49b"
+    }
+  },
+  {
+    "path": "fuzz/Cargo.lock",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "398839022d5fb98433e3398bc1b31d732bad4f43"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c3163b99f1cce6e5d814b8e89a3fb5cb0eaa1bca"
+    }
+  },
+  {
+    "path": "paper/continuity/README.md",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "73e7aa0655deea56ea1480ebf58f292f89378733"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4ec8ba572d85023470895549b122d8a571ce8e4"
+    }
+  },
+  {
+    "path": "paper/continuity/artifact-map.tex",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "63f23dec31ac339a3a3d157bfe5d24fc870c1b5c"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9a35aba9b353f4735d0836405f5da690b0c0a47a"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/operators-20261212/build-check.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "83f016a83fbb58472efe774e47c9d87c0497db73"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/operators-20261212/expanded-latency-check.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dd601b304921566ba1bb35851bdfccc87e093d31"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/operators-20261212/expanded-packet-check.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ce1cb78a0c1751031d344962430ffa9a63ec2876"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/operators-20261212/expanded-sweep-check.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fad0571d7491227079f8cd3dc17a0cd26a5fc33f"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/operators-20261212/expanded-table-check.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f6b2eaf13f2761e1ddb01e97e1a604b2beee0e4"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/operators-20261212/formal-preservation.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "34af40bc1e4a66af42730eea2012b9bf4479c230"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/operators-20261212/joc-source.zip",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d12b4e6976ff9b3fe5bf564a92522f4106a1a1c"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/operators-20261212/main-reading-check.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f224bf566fd1f3ec9c0a592b04db25dfb8b3651f"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/operators-20261212/make-source.log.gz",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0e5e38e367de54ac85a1042f60d3dd7a4382a7d5"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/operators-20261212/measurement-table-check.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67ef976e4f5053f9370782e170bb5ca0a48e6f80"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/operators-20261212/previous-integration.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d75ebfc49f494cca437a7d0d75b063b375cc1dd"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/operators-20261212/reader-link-check.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d2c58c7fe3d1bc874787287aea27bda8538e151"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/operators-20261212/rendered-language-audit.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a31aa70acaa0fd84e6daeec4fb5163d22b62003f"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/operators-20261212/source-export-check.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b42b870908d2227048eb8de2147d44be246d42fd"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/operators-20261212/validation.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8430dbad533706c7e62fc7b03c8b0eb2621d241a"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/reader-links-20261210/before-ci-prose-removal.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0250ff939f8e34dd1389db42072247b5c14224bc"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/reader-links-20261210/build-check.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5d9d86dc274bb75bbdaeb2d3a48e97cb2621bd36"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/reader-links-20261210/formal-preservation.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "389813f648648159a4c6bc243c21964de52c5a0c"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/reader-links-20261210/joc-source.zip",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d33cf7eb13957b240b5f2616849cd01aeb4e1e1b"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/reader-links-20261210/main-reading-check.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "da842c076b40818ab3645232845490fb27d242a8"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/reader-links-20261210/reader-link-check.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "694fd308dd5979602f32b18e6cf209b08d3a2ad6"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/reader-links-20261210/rendered-language-audit.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "201efcdc929615fae4c3fc62b5bdb04676409f31"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/reader-links-20261210/source-export-check.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d5bef9c200686d2a4a2f67e5815471d3b51beb86"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/reader-links-20261210/validation.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b7ac37f2b18151de40f9d0cf45043bf89372400"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/results-only-20261210/build-check.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bad7550ffcdbf64a8a9fa68bc44863a64b377868"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/results-only-20261210/formal-preservation.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ed9a2771740e0ec4d7166e2517064038825f5aed"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/results-only-20261210/joc-source.zip",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67ba9dee2a1d2d8fb15ea7399417b31c080e1584"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/results-only-20261210/main-reading-check.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7e8b743d79a0b9be05c25bcbf7a2896eb53bf49b"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/results-only-20261210/source-export-check.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "686490b8b0dca8312bd69a4344f9f571cb17c3d8"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/editorial-review/results-only-20261210/validation.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc83077a05f51f0abfdd116865c49c55ba716adb"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/prior-integration/20261210-before-reader-links.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "38f1dca23e1454e26a735b4b6a517cf6b994957a"
+    }
+  },
+  {
+    "path": "paper/continuity/artifacts/prior-integration/20261210-before-results-only.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f763edabafb5aecdc499e60f0486dad1e37e5651"
+    }
+  },
+  {
+    "path": "paper/continuity/continuity.pdf",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0db59e8d0acea65f29d5c4e8d5a797e99c87ece9"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "faf049410f6d358762b96603a94ed1d85fd225c4"
+    }
+  },
+  {
+    "path": "paper/continuity/declarations.tex",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb97d4808504a1a22e8641c814e61f4e06c9c62c"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "276123a5ec4b861acf091d5086a61da992f3ebfe"
+    }
+  },
+  {
+    "path": "paper/continuity/discussion.tex",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "864fc4fa0001484b6c3d880354b7698c54e6a55c"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "775495428fc826f27d13585e1221d8809ed97c90"
+    }
+  },
+  {
+    "path": "paper/continuity/established-results.tex",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88feee9a3a65f56c0988450a923a16bf02269a2e"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9b6cf062fdbb5be926c7ba7bd654bdf739c4795f"
+    }
+  },
+  {
+    "path": "paper/continuity/evaluation.tex",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c90a749675ef241078f2bad18791a9613542622a"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f9e3486bafc1c328b8ece3d50df95e0cdf0c77c"
+    }
+  },
+  {
+    "path": "paper/continuity/experiment-completion.tex",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "030896caa1ad49d994f5ac3895754b0ea28c7a3b"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ac89f88b06b981eea2eacd919fc36b4765f05def"
+    }
+  },
+  {
+    "path": "paper/continuity/flatten_manifest.json",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba3808854a76673c6a454f4feec1192278d750c2"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "57e6ed11dbe928f986f1f3012ba698bd263fe032"
+    }
+  },
+  {
+    "path": "paper/continuity/integration_record.json",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f763edabafb5aecdc499e60f0486dad1e37e5651"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ee23d82ad5146a4ed89598f69c1f5d38ddb5e9f"
+    }
+  },
+  {
+    "path": "paper/continuity/joc-submission.tex",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0fc4b3836d3ba7ba480a756074eb695fbb769b99"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "801331f146a2b564ea55dc4175ffe5f38fd24470"
+    }
+  },
+  {
+    "path": "paper/continuity/latency.tex",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "511da728160358e107b9700965e197b090fb6033"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fc996d303c20998f6c0648d02c2565ce6506f802"
+    }
+  },
+  {
+    "path": "paper/continuity/main-reading.pdf",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fd0b42f81093987569d99f6cf062f14f0d1f3d96"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bbcb584fc79f56761b9b3330cc05dd5ac853857f"
+    }
+  },
+  {
+    "path": "paper/continuity/pcs-evidence.tex",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6988204420e712707ff8c7ce29a4d23b9bc5486c"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eddd9ec7bc1e0766ccd898b6fa254942e1058cb8"
+    }
+  },
+  {
+    "path": "paper/continuity/pcs-preservation-021.tex",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4b12228187e242db4d5fd2730d4c5f2aeab645a"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a3d12c330c3ebbddbb3601ae59b9230d8b9ff45"
+    }
+  },
+  {
+    "path": "paper/continuity/supporting-evidence-manifest.json",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "39805c52d16757c38794b09d4e71997ad493e7b4"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bc8e8d7923537f99db83701f3b2e8fb3e08a6b1a"
+    }
+  },
+  {
+    "path": "paper/continuity/supporting-evidence-submission.tex",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9ff688368f19fb40be6ad2ff48b4fba19b96dded"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "07475a8b7a593689c788156fc61bfbb1ce0744e9"
+    }
+  },
+  {
+    "path": "paper/continuity/supporting-evidence.pdf",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e3fa7758b2933b45d1efc178bc9bd8895500ddd"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c51c468bddf58f0b551b0c5bae3d5d26e9a491d3"
+    }
+  },
+  {
+    "path": "paper/continuity/supporting-evidence.tex",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2875a66abec39e0191138fb028aea2b5299a62df"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b47dde8fd2327cec4ead460af8355278a684102"
+    }
+  },
+  {
+    "path": "paper/continuity/supporting-experiments.tex",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6a8fdb8089177fd183e4ed1f48a204a8f9458ff0"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6886b2343e7ef8273ad7c4b855160256ac0b1eb"
+    }
+  },
+  {
+    "path": "paper/continuity/supporting-extensions-manifest.json",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "759601a2c57584eec6dbb6b6819e0d42999f9ed2"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3929d6c437c481508401c5c27037071d10fb71bf"
+    }
+  },
+  {
+    "path": "paper/continuity/supporting-extensions-submission.tex",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb979c2d9929f6832076a7531522b126bc873966"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "356c0b01548e09edfa429f0e5cc5fea99733a297"
+    }
+  },
+  {
+    "path": "paper/continuity/supporting-extensions.pdf",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10926979497a0e6c45cadd8196d9c881fc45a9af"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe8d51c47b41631d0974e0131cdd91618eed4fe4"
+    }
+  },
+  {
+    "path": "paper/continuity/supporting-extensions.tex",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b2456a4b12226091e0c68bcaa50c49b5c0c88e71"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "879e5b63511e69ba0900c49cc8afda6d6c488e16"
+    }
+  },
+  {
+    "path": "paper/continuity/symbolic-model-specification.tex",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "44176f106ee8797d14f2d09f06d4c0732b8963ec"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a327e9a79d648947dd2284b1d0abc0a44068382"
+    }
+  },
+  {
+    "path": "paper/continuity/symbolic-query-completion.tex",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7671a1e67e54af090255e0b60d05116429157e65"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7a4eed1bb8d78188e4a6f9195a447b28ecb11204"
+    }
+  },
+  {
+    "path": "research/continuity-identity-candidate/Cargo.lock",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d4203d47d030fcec4f1a060c546b5abcc0ccd22b"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fb134526a31fdc9dc6a8d5eefeb7a65272ac21a"
+    }
+  },
+  {
+    "path": "research/continuity-identity-candidate/Cargo.toml",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "904f2fdf49bf27877422e4e6509c9714553c15dd"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22abb398859050a689e7ee35be9e730ff4b423db"
+    }
+  },
+  {
+    "path": "research/continuity-identity-candidate/src/account_authority/codec.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cf3ef47a7f0b06124f5a4f3c29505c76ed457b58"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d6b7f3f90a04f4820644f40631784b49c03050b"
+    }
+  },
+  {
+    "path": "research/continuity-identity-candidate/src/anchor/store/handoff_successive_activation_tests.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61391e06a03fb1b4a7b93cc02ad555e6fb52d6df"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2db0661f15a5a0669106c0e0e7099254d832a79d"
+    }
+  },
+  {
+    "path": "research/continuity-identity-candidate/src/durable.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b4267114447aed23067378a0254246eccac531f2"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cdde8cd77ddfa14b39796f6de18684bc6e2c4049"
+    }
+  },
+  {
+    "path": "research/continuity-identity-candidate/src/durable/initiator/tests.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c051116e06f3a5285ee2d1f6e4bfd94ffc43ad66"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e9a2bd317824aa0347b988ae5748fd6db37cfcf"
+    }
+  },
+  {
+    "path": "research/continuity-identity-candidate/src/durable/tests.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4d77c7a4973061d8f7cada3302c88181a56bc74"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cc5fa2cfc38601f6870010f5a964615b6ae2ef57"
+    }
+  },
+  {
+    "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/witness/recovery.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5f7e5235eb89145f3a1ffb0d0236891e67dab181"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "21e9ca2af975f6b291529fffb5c4dec5921c1cff"
+    }
+  },
+  {
+    "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/tests/witness/validation.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c152fcde2c2c0a9a141e11489cff07b9cfe0fd05"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9a10d9ccad124053ad8b373883d488c9b7f80f5"
+    }
+  },
+  {
+    "path": "research/continuity-identity-candidate/src/durable/write_intent/account_root/witness/owner.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9cfed27956a262423ffc41ef97ec0d8eff68927c"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c81703b1ea5d86eab3058336a501c619799c31f6"
+    }
+  },
+  {
+    "path": "research/continuity-identity-candidate/src/durable/write_intent/witness_handoff/tests/recovery.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b80ab2d5dcb53c73de627c0f0bae2b1773e2cbc6"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a22fc51030f0f4654833bdc652ccbf69876fb4f1"
+    }
+  },
+  {
+    "path": "research/continuity-identity-candidate/src/enrollment/account_root/tests.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f61355d9dafd2eabeb166e32a4d8304ad72a2b2"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fee8675c5a79c23287a3c3d29a237a8edfaabba9"
+    }
+  },
+  {
+    "path": "research/continuity-identity-candidate/src/enrollment/account_root/transferred.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fcbd33fa105091b6ac06ffd7ec3342bec80bca03"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7dfb31491ed5bdfcea68f86d57a69da4ef350668"
+    }
+  },
+  {
+    "path": "research/continuity-identity-candidate/src/enrollment/account_root/transition_tests/support.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "db6b65e0763849b7734230368c379dbf12e43b1e"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fbccd52bbf67c9a3fce2e98213c5843c89adc57e"
+    }
+  },
+  {
+    "path": "research/continuity-identity-candidate/src/enrollment/witness_roster_enrollment_tests.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "82247878f4014bcfdc2124e92a50add74c43634d"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dedae82ffae2ce657c3a925394d280aa6d48e952"
+    }
+  },
+  {
+    "path": "research/continuity-identity-candidate/src/installation.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "29a46022f1ffebc8344df32f7fa78e7a5f9ed05f"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "276137cdcdc7d70796a180603f3c5956e8ed9d94"
+    }
+  },
+  {
+    "path": "research/continuity-identity-candidate/src/storage/browser.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "430b20e712ce1229ec0ef79afd3e5d7d12dd0bbe"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0690bc2ede4e205820b163e9e4cd8c70d3bdc144"
+    }
+  },
+  {
+    "path": "research/continuity-openssl-peer/native/Cargo.lock",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67f9e0534c057c0940c5bab26fa8b5f3f463e0c2"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d84fa4ac916851116faf421b06b4e22db37f40b8"
+    }
+  },
+  {
+    "path": "research/continuity-reference-app/Cargo.lock",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c09c406870129ec3c174551ac64f9e8ac1a63772"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "33dc7de73dc18cbc41a1a52fcd2274d5bd52ba36"
+    }
+  },
+  {
+    "path": "research/continuity-reference-app/Cargo.toml",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5cd2bb4047ff42a00164fed95a91c204874f67e1"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e728bebf9f6a6ed1646551e5abdf15e703039887"
+    }
+  },
+  {
+    "path": "research/continuity-reference-app/src/auth/enrollment_tests/extension/historical.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "350534b4180487d1738bfe9c322a28584f6bd2b1"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10350cb83d64f48408efd3f78323e45751821d85"
+    }
+  },
+  {
+    "path": "research/continuity-reference-app/src/auth/enrollment_tests/historical.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d530d851771e55c80a27d3f7d49e2b3432d4c32d"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b7de428c8aab909a7d2cf5a13b535f3880ce76ef"
+    }
+  },
+  {
+    "path": "research/continuity-reference-app/src/auth/enrollment_tests/replacement/historical.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f42edeb73b3690d931e1c72f6aa0cdba896787b1"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "712d2a9359b3b820baf938f2073f82e9773fa37d"
+    }
+  },
+  {
+    "path": "research/continuity-reference-app/src/policy_publisher/store.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "acea4ce7a488ef7c6710cb7fb2aaad958c48ef14"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7046233e9fdccdd60dfed899e63bb6988bc3c0f8"
+    }
+  },
+  {
+    "path": "research/continuity-reference-app/src/sdk_authority/store.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5089d92b4e329a315ffaa7a0f08405faeaf502c0"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "20cd7991ba94f2ff348f75920acef2c106131c84"
+    }
+  },
+  {
+    "path": "research/continuity-reference-app/src/store/enrollment/grant.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ee8bb0272abeb56d7ba4b48e00cf79a18dac5837"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "818ff16ec42a9ccccd83e14e00e50aa06e76678d"
+    }
+  },
+  {
+    "path": "research/continuity-reference-app/src/witness/store.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6586db1c1a085b5dc00eb380cb852ea1835f48f3"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c80b840b13024fbd5fdedf11f2bc966349b4ee4"
+    }
+  },
+  {
+    "path": "research/mlkem-forward-ntt/README.md",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea79cabf1f5b2ae9dca679b58bac3ac5c6ad19a2"
+    }
+  },
+  {
+    "path": "research/mlkem-forward-ntt/config.h",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "913a91b5e873504818a502e066b5df719dabd154"
+    }
+  },
+  {
+    "path": "research/mlkem-forward-ntt/evidence/20261212-main-integration/README.md",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b68fa8236a3852a2e30d58bc4127a99216fa1d0"
+    }
+  },
+  {
+    "path": "research/mlkem-forward-ntt/evidence/20261212-main-integration/RUN.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "299c33d80f162ba239bb5514441dd314110a4a60"
+    }
+  },
+  {
+    "path": "research/mlkem-forward-ntt/evidence/20261212-main-integration/SHA256SUMS",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e6979a3d41577e0a97f3f79a01347d04f1a0f471"
+    }
+  },
+  {
+    "path": "research/mlkem-forward-ntt/evidence/20261212-main-integration/SOURCE.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "bb65d74c24b4ce4da0d64032ad8c1502966318e7"
+    }
+  },
+  {
+    "path": "research/mlkem-forward-ntt/evidence/20261212-main-integration/published-source.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6a1d4324ccbf91c15433a48a438ef1cbe162534"
+    }
+  },
+  {
+    "path": "research/mlkem-forward-ntt/evidence/20261212-main-integration/ubsan.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0dd55e5ef1b260dc419c5952d622cf4069021c3a"
+    }
+  },
+  {
+    "path": "research/mlkem-forward-ntt/evidence/20261212-main-integration/ubsan.stderr",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  },
+  {
+    "path": "research/mlkem-forward-ntt/evidence/ubsan.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ba6550475ee468d4e12be62c4645e848cbc34b1e"
+    }
+  },
+  {
+    "path": "research/mlkem-forward-ntt/evidence/xeon-8573c.json",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0dd829b7f7e0ee3b6d1ce72b226c55a7ba65e44"
+    }
+  },
+  {
+    "path": "research/mlkem-forward-ntt/fixture.c",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e0d7829605b9b24feb6c3bf6ba35ea360179d500"
+    }
+  },
+  {
+    "path": "research/mlkem-forward-ntt/profile.h",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "66d47e24b006a6920ca2819f1cd599a24695cbf1"
+    }
+  },
+  {
+    "path": "research/mlkem-forward-ntt/twiddles.h",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e4edd06a35fbce400efe4a148a66b6026cba055e"
+    }
+  },
+  {
+    "path": "research/mlkem-forward-ntt/verify.py",
+    "old": null,
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5bad689788e55e13c7f7efdd02565a204e725f37"
+    }
+  },
+  {
+    "path": "services/q-periapt-policy-agent/Cargo.toml",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "30e022762deebfd69d898784041310c01acda76a"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b081228bb395b6e4403852d423001e53d5d9dc94"
+    }
+  },
+  {
+    "path": "services/q-periapt-policy-agent/src/authority_store.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "302efa599d5db85882e9303d1f9b60c91b1a6c71"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2d71b13ea9e3facf38bdf582bb75a8c052d1cabb"
+    }
+  },
+  {
+    "path": "services/q-periapt-policy-agent/src/authority_store/tests.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ad008c70b99d54e6b727fe7947478bab59bcc2a3"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae502695fae2713f6e4041fa1d7d347b692cce33"
+    }
+  },
+  {
+    "path": "services/q-periapt-policy-agent/src/repository.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ea41a6a54e4442fdb1afb08d5b43b98ca9ebcf51"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5ea3aeadb40da8483323da0d10906be2dd1c9574"
+    }
+  },
+  {
+    "path": "services/q-periapt-policy-agent/src/tests/durable_store.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "64184a832c76c385452b7898fa2974e712c635af"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "49007bc0572fee88b94d77614c514e163c984548"
+    }
+  },
+  {
+    "path": "services/q-periapt-policy-agent/src/witness.rs",
+    "old": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "22164d50567c8eb5a79e9f8e8fd46f9998ee3d4f"
+    },
+    "new": {
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e983a2dffdee0684c221a7fab680b996ddcb6cc"
+    }
+  }
+]

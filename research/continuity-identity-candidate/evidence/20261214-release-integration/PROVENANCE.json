@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-14",
+  "repository": "billlza/q-periapt",
+  "target_pull_request": 240,
+  "initial_head": "9587efd330f57f9c85158bd7a03e5f2560850d40",
+  "reviewed_parent_heads": [
+    "9587efd330f57f9c85158bd7a03e5f2560850d40",
+    "76519b35dcc960c4266d757939a327fed090562f",
+    "28ebec18e8d3f7a1faaf27f3ad58671548381095",
+    "014a62589641604411ecb019777e2ede13e0e114",
+    "fe518f8a4a613f3792e91b3b9564b3ad207d1133",
+    "afcabe85a0bafe0bb6adeef85e4a264723a890f7",
+    "4a6794d2e65b87d3b94b58fb2e4ddbd31e95ecba"
+  ],
+  "integrated_tree": "10a9373d4a37788cf3f47438501ade5fc149dde5",
+  "local_integration_commit": "4ae999b19674415ac5dd92eaf686bcc55803b1b4",
+  "remote_integration_commit": "0c1ea5c1a1726481b9c33744c98315e1a278e1a8",
+  "local_verification": {
+    "combined_python": {
+      "tests": 539,
+      "failures": 0,
+      "warnings": "error",
+      "python": "3.14.7"
+    },
+    "combined_process_wait": {
+      "tests": 3,
+      "failures": 0,
+      "ignored": 0,
+      "compiler": "1.98.1",
+      "dependency_lock": "unchanged"
+    },
+    "initial_cohort_python": {
+      "executed": 146,
+      "passed": 134,
+      "fixture_environment_errors": 12,
+      "cause": "Host denies AF_UNIX socket creation with EPERM; gpg-agent cannot initialize signature keys"
+    },
+    "initial_cohort_rust": {
+      "owned_connection": "compiled and linked",
+      "process_wait": "compiled and linked before additional fix; final source also executed",
+      "c_owner": "compiled and linked from exact staged sources; installed package execution remains CI"
+    }
+  },
+  "qualification_scope": "Source-bound local checks. New combined-source Windows, Android, protected-branch and full CodeQL execution results remain GitHub CI outcomes. SystemRoot repair is scoped to the separate 0.3 branch; those split files are absent from this main integration."
+}

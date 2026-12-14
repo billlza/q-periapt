@@ -1,0 +1,13 @@
+{
+  "text_conflicts": [
+    "artifact/CODEQL_RUST_ARCHIVES.md",
+    "artifact/test_codeql_rust_quality.py",
+    "bindings/c/ContinuityPackageConsumer/tests/c_owner.rs",
+    "research/continuity-identity-candidate/tests/owned_connection.rs"
+  ],
+  "resolution": {
+    "helpers": "Keep pre-merge files unchanged: PR240 unified fixture::peer_result plus PR232 historical bootstrap diagnostics. All PR235 process_wait extraction already present. No deadlines changed.",
+    "quality_tests": "Union PR235 ring_base existence/path omission regression with all PR240 strengthened tests.",
+    "census": "1266 total = 1192 current + 74 archived; PR240 adds process_observation.rs absent on PR235, PR235 adds ring_base.rs absent on PR240. Keep full path-set gate; refresh only current count, not archived evidence."
+  }
+}

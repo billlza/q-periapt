@@ -165,7 +165,7 @@ Age & Budget 32 & Budget 64\\
 \end{tabularx}
 \end{table}
 
-\subsection{Historical individual-delivery costs}
+\subsection{Individual-delivery costs}
 \label{sec:latency}
 
 Both latency cohorts use production source \texttt{358b921a}, Rust
@@ -188,7 +188,7 @@ with no network delay or rekey in the interval.
 \begin{table}[t]
 \centering
 \small
-\caption{Historical local delivery intervals, in milliseconds.
+\caption{Local delivery intervals, in milliseconds.
 Every sample is retained; P95 and P99 use nearest rank.}
 \label{tab:historical-delivery-main}
 \begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
@@ -217,7 +217,9 @@ Advances. This is a source-level workload count. The timing cohorts
 above retain their original production identity and do not measure
 this change.
 
-With AVX2 arithmetic fixed, our four-state Keccak improves complete
-ML-KEM-768 calls over the upstream AVX2 profile; the upstream AVX-512
-profiles remain faster. Supporting evidence gives these 0.3.0
-comparisons and the NTT mechanisms.
+With AVX2 arithmetic fixed, our scheduled four-state Keccak improves
+complete ML-KEM-768 calls over upstream AVX2. Its encapsulation also
+improves over upstream AVX-512 x4 in both repetitions, with the
+single-state permutation held fixed. The upstream x1+x4 profile
+retains lower complete-KEM times. Supporting evidence gives the
+mechanism, individual-change controls and paired intervals.

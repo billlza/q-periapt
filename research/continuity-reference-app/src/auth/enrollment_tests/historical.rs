@@ -2,7 +2,7 @@
 //! A signed expired credential plus a disjoint, newer roster retaining it.
 //! Isolated test state only; production APIs always use the actual OS clock.
 use super::*;
-use redb::{ReadableDatabase, TableDefinition};
+use redb::{ReadableDatabase, ReadableTable, TableDefinition};
 use serde_json::json;
 
 pub(super) struct Snapshot {
@@ -31,12 +31,10 @@ pub(super) fn expired_snapshot(
     let mut root: serde_json::Value = {
         let tx = db.begin_read()?;
         let table = tx.open_table(roots)?;
-        serde_json::from_slice(
-            table
-                .get(account.application_id.as_slice())?
-                .ok_or("root")?
-                .value(),
-        )?
+        let row = table
+            .get(account.application_id.as_slice())?
+            .ok_or("root")?;
+        serde_json::from_slice(row.value())?
     };
     let identity: [u8; 32] = serde_json::from_value(root["signing_id"].clone())?;
     let stem = URL_SAFE_NO_PAD.encode(identity);

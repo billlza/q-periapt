@@ -1,0 +1,53 @@
+{
+  "logs": [
+    {
+      "name": "qualification-2277-codeql-warnings-error.log",
+      "sha256": "dffc9a30cc3e6913ca6a014e68a5ddbd3160f11abc4f2433622af459647c533a",
+      "bytes": 1481,
+      "tests": 499,
+      "result": "passed",
+      "reviewer_action": "Read original implementer log; did not rerun full suite."
+    },
+    {
+      "name": "qualification-2277-release-workflow-warnings-error.log",
+      "sha256": "f4b0840a989d51dfbac5772654c20107c900de90d6d3e656d9e4b9c026b47eae",
+      "bytes": 1245,
+      "tests": 6,
+      "result": "passed",
+      "reviewer_action": "Read original implementer log; did not rerun full suite."
+    }
+  ],
+  "real_admission_receipt": {
+    "name": "qualification-2277-real-admission.json",
+    "sha256": "932070a70b0be8ce45b0f6aeda8b9ec05f8885fe3745f06d8c3b85c5f6f13cbd",
+    "content": {
+      "archive_sha256": "dd26c2b3ac35582b6001b67a55165fc335f9678ca01634bf050688d3f4ed5ed9",
+      "base": "9587efd330f57f9c85158bd7a03e5f2560850d40",
+      "extraction": "GNU tar --zstd --no-same-owner --same-permissions",
+      "identity": {
+        "codeql_version": "2.27.7",
+        "compiled_inventory_sha256": "7add204cd789143e32b5485cdc0f53eb4fa2b77acc3776845f3dbb0802e67a03",
+        "kind": "qperiapt.codeql_official_query_plan",
+        "manifest_sha256": "7d9375675149e0aeeaace061877eb4a73608b5404fc949996b4e2d2036e1bfd2",
+        "pack_file_count": 1354,
+        "pack_inventory_sha256": "5fcb5f3a61956c62be005bd82e02c7b43fb2ece10c0e4cb43b5ae1a179670e08",
+        "pack_total_bytes": 14027201,
+        "query_count": 40,
+        "query_manifest_sha256": "6a3b1a48b7a82ce51d7f8dacffc115441e11e654cf6b5937cd933ad4d6751670",
+        "query_pack": "0.1.48",
+        "query_source_sha256": "7278d53373afb4f8069122e287c9c036a959ba0d167c152d67cd0de885881d67",
+        "schema": 1,
+        "tool_bundle_bytes": 98470280,
+        "tool_bundle_sha256": "dd26c2b3ac35582b6001b67a55165fc335f9678ca01634bf050688d3f4ed5ed9"
+      },
+      "official_pack_admission_passed": true,
+      "python_version": "3.14.7 (main, Sep 29 2026, 15:01:40) [Clang 22.1.3 ]",
+      "runtime_admission_passed": true,
+      "runtime_file_count": 2298,
+      "runtime_inventory_sha256": "ad04ea90708ffb6b884a2940260e2a72bd78fc14e82b591b82522dfa8cf748fa",
+      "runtime_total_bytes": 231846922,
+      "version_stderr": "",
+      "version_stdout": "2.27.7\n"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "complete_pdf_sha256": "66612b40411dacdc649f5b9ea6d08381defe6709770c97be2debc00399227314",
+  "reading_pdf_sha256": "ea525ee69a2c2b085788f7830135fe9d05437a5f8bd8f7c02f5beed93e6e5c7b",
+  "complete_pages": 121,
+  "main_pages": 37,
+  "text_identical_to_complete_prefix": true,
+  "links_retained": 293,
+  "appendix_links_to_complete_pdf": 67,
+  "named_internal_links_retargeted": 100,
+  "scope": "Reading aid; remote appendix links retain complete-manuscript destinations."
+}

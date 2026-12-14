@@ -1,0 +1,29 @@
+{
+  "status": "passed",
+  "documents": {
+    "continuity.pdf": {
+      "sha256": "66612b40411dacdc649f5b9ea6d08381defe6709770c97be2debc00399227314",
+      "internal_destinations_checked": 396,
+      "companion_destinations_checked": 3,
+      "pages": 121
+    },
+    "main-reading.pdf": {
+      "sha256": "ea525ee69a2c2b085788f7830135fe9d05437a5f8bd8f7c02f5beed93e6e5c7b",
+      "internal_destinations_checked": 100,
+      "companion_destinations_checked": 70,
+      "pages": 37
+    },
+    "supporting-extensions.pdf": {
+      "sha256": "d538af4cc55c7ce11bba6ca5989da69bcec8c62d84a95f6067a31de1b50db044",
+      "internal_destinations_checked": 52,
+      "companion_destinations_checked": 0,
+      "pages": 23
+    },
+    "supporting-evidence.pdf": {
+      "sha256": "d42baa8ac235205f60315253f6c9d6cac040e4cc5b67fa9f42dcd918e87c6800",
+      "internal_destinations_checked": 41,
+      "companion_destinations_checked": 0,
+      "pages": 34
+    }
+  }
+}

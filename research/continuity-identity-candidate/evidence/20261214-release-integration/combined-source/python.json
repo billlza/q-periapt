@@ -1,0 +1,40 @@
+{
+  "mode": "python",
+  "command": [
+    "/home/agent/.local/share/uv/python/cpython-3.14.7-linux-x86_64-gnu/bin/python3.14",
+    "-W",
+    "error",
+    "-c",
+    "import unittest\nloader=unittest.TestLoader()\nsuite=unittest.TestSuite()\nfor pattern in ['test_codeql*.py','test_continuity_windows*.py']:\n suite.addTests(loader.discover('.',pattern=pattern))\nimport test_proof_to_byte_release as release\nalltests=loader.loadTestsFromModule(release)\ndef walk(s):\n for t in s:\n  if isinstance(t,unittest.TestSuite): yield from walk(t)\n  else: yield t\nsuite.addTests(t for t in walk(alltests) if 'codeql' in t.id())\nr=unittest.TextTestRunner(verbosity=2).run(suite)\nraise SystemExit(not r.wasSuccessful())\n"
+  ],
+  "cwd": "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact",
+  "exit": 0,
+  "seconds": 19.579,
+  "integration_base": "4ae999b19674415ac5dd92eaf686bcc55803b1b4",
+  "modified_source_sha256": {
+    ".github/workflows/codeql-memory-control.yml": "a394b0d9954a1a8c99fc3d7ad792e69fab438be4192164a2d690d6156a8539cc",
+    ".github/workflows/codeql.yml": "f0290a4c3376b8e2f3358c650a3e0aca10cb245335b8a43d45652db342c29bd6",
+    "ARTIFACT.md": "4f591bfae96ab1c9fdb8186fcbfa54c7aa6084569c786b98f3d77f57229b3a86",
+    "artifact/CODEQL_RUST_ARCHIVES.md": "9319fd3258160ac8bd0aecf60de92638af7f3cb5716494523e512d1d9a7700e2",
+    "artifact/codeql_consumer_context.py": "1194b145a438033bca8c01d1e8c400c55f295e4fad53d04c86e5163cba960aec",
+    "artifact/codeql_evaluator_logs.py": "a029fd96a78b408cb5a1c8de0ece31c0d2a2470cd5a856875f6c48ab8ae19d46",
+    "artifact/codeql_rust_official.json": "7d9375675149e0aeeaace061877eb4a73608b5404fc949996b4e2d2036e1bfd2",
+    "artifact/codeql_rust_official.py": "9c816d6aefe5d53fd910d61064f9986c92a3b93b56b54e5d5de975ca3ca14666",
+    "artifact/codeql_rust_plan.py": "65dce3d03dd84f78ee83c4a33a4a4deb8d363c9329359c969bd777dfe70e4b78",
+    "artifact/codeql_rust_profile.py": "0f979cf07feb3b534d196417a2ee1a30a3be74b40c8c71f4ffa4bf8439db029f",
+    "artifact/codeql_rust_quality.py": "d863b2e8a6f1de345cfa0086691721ec2295167711be16266cde594afdd5a771",
+    "artifact/codeql_rust_queries.json": "6a3b1a48b7a82ce51d7f8dacffc115441e11e654cf6b5937cd933ad4d6751670",
+    "artifact/codeql_rust_transfer.py": "2141889e07cd9cee0523430e2c9c6ccb40dbdd4519506c36d65a198153c47f9e",
+    "artifact/codeql_summary_projection.md": "85a2f986e966933dfd5812322053935116ee37b52504f2a4e3f809b442d943af",
+    "artifact/continuity_windows_consume.py": "c869ec370133c228130c5a874a6058232dfe0cf4f110476c5ca6f5a1943d833e",
+    "artifact/test_codeql_memory_control.py": "e3f6bd4678f6b314474621aee9eb0d20f031bcde2d52eff8bdc19a565db3bda6",
+    "artifact/test_codeql_rust_official.py": "2195c706f64d2d0e7e314f6e9731c733fd4b0949f10b87ea40cc3749e54a76ef",
+    "artifact/test_codeql_rust_plan.py": "fbd6edfbb2e3ca80c57411123aee541e464856b428790472e6ddac7c9cb3d727",
+    "artifact/test_codeql_rust_profile.py": "180458b4d1c3d81be099ea1d8225eb6e80c5dbb78465d9ce1f71975506d496d8",
+    "artifact/test_codeql_rust_quality.py": "7ac544e061288a7c92dda3d19141c71a8a552ab69516f1bb2d81eaff3c8532e2",
+    "artifact/test_codeql_rust_transfer.py": "24b81e03e244b4dfff986a60198358ec291c9e6956e88b00c42ba57e62059875",
+    "artifact/test_codeql_summary_control.py": "8bbd6f916077d34e250006c0ab5b8a7a443b6701a34ae453d6277157c783b7f0",
+    "artifact/test_proof_to_byte_release.py": "8023b8260612c2e38de44044d2d070ecfdbe13b44d1b4937be3384fced9428a8",
+    "research/continuity-identity-candidate/tests/process_wait.rs": "7acaa192c7eb39dec99036c7e81ed71cb3ba4eda26848e68d2e8aa7ff40d2177"
+  }
+}

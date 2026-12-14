@@ -27,6 +27,10 @@ fn transferred_root_journal_sync_failures_preserve_exact_secrets_selection_and_d
     for receipt in [false, true] {
         for closed in [false, true] {
             let mut f = Ready::new();
+            // Match both read-only reopen/close observations in every fault
+            // case before counting the operation's allocation and commit syncs.
+            let old = f.c.original_rows();
+            let selected = control(&f.c);
             let outcome = f.decide(closed);
             let barriers = if receipt {
                 let mut owner = f.open().expect("calibration fence");
@@ -46,6 +50,8 @@ fn transferred_root_journal_sync_failures_preserve_exact_secrets_selection_and_d
                 n
             };
             assert!((2..=8).contains(&barriers));
+            assert_eq!(f.c.original_rows(), old);
+            assert_eq!(control(&f.c), selected);
             for after in [false, true] {
                 for cut in 1..=barriers {
                     let mut f = Ready::new();
@@ -56,10 +62,13 @@ fn transferred_root_journal_sync_failures_preserve_exact_secrets_selection_and_d
                         let mut owner = f.open().expect("original fence");
                         let (remaining, _) = fault_recovery(&mut owner, &f.c.path(), after);
                         remaining.store(cut, Ordering::SeqCst);
-                        crate::durable::tests::assert_sync_failure(
-                            owner.retain_account_decision(outcome.as_bytes()),
-                            after,
+                        let result = owner.retain_account_decision(outcome.as_bytes());
+                        assert_eq!(
+                            remaining.load(Ordering::SeqCst),
+                            0,
+                            "receipt sync cut {cut}/{barriers} must fire (closed={closed}, after={after})"
                         );
+                        crate::durable::tests::assert_sync_failure(result, after);
                         assert!(matches!(owner.status(), Err(DurableError::Closed)));
                     } else {
                         let (result, _) = prepare_fault(&f, after, cut);

@@ -1,0 +1,74 @@
+[
+  {
+    "case": "enroll-original-child",
+    "command": 30,
+    "status": 1,
+    "pid": 8085,
+    "input_sha256": "2c3486eba8748d35410cbb3ac40575539cfeb4b889eefbc6958c45b1bfe0f644",
+    "output_sha256": "b01b74b746a17d300da7b5fce94ad51e22213254d7d449f8fffb695711cd98ff",
+    "error": null
+  },
+  {
+    "case": "witness-attempt-0",
+    "command": 31,
+    "status": 1,
+    "pid": 8085,
+    "input_sha256": "5ba8817e04110e72b109746f2ff240ea2dc8ec58093d529e5216180a9b2d7585",
+    "output_sha256": "ece6403418be03c8a7aec595a83f4eb2a4349db84cc7c3cf6ddf9a0c085626ad",
+    "error": null
+  },
+  {
+    "case": "witness-attempt-1",
+    "command": 31,
+    "status": 1,
+    "pid": 8085,
+    "input_sha256": "4180c58fddab52242a661a6db9b7dcab650f1e6db6ec2f805a5c6c9b64095c2d",
+    "output_sha256": "25ed2843b7740c5ea3715f7c5e0fe6480239ba1a4046fc672bcfbd157b222e5d",
+    "error": null
+  },
+  {
+    "case": "witness-attempt-2",
+    "command": 31,
+    "status": 1,
+    "pid": 8085,
+    "input_sha256": "16de48df4538a434a54c4cb38b7e0a7e6a9249af21fc6802f3418634fbb8d340",
+    "output_sha256": "aca4ba4edbaa05f8fd2285c496edc43207cf10092aff2dbb401b50f66d3ba42b",
+    "error": null
+  },
+  {
+    "case": "witness-attempt-3",
+    "command": 31,
+    "status": 1,
+    "pid": 8085,
+    "input_sha256": "179259ac578d6831a5ae9328690148fdb69607e624760a0756ca16bfc7b7de0a",
+    "output_sha256": "a9ef73c3a6d7ed569f4f4be3b164f828d9f0f28e5f0074006c576edea192a687",
+    "error": null
+  },
+  {
+    "case": "witness-attempt-4",
+    "command": 31,
+    "status": 1,
+    "pid": 8085,
+    "input_sha256": "c5f35fdec432f6a559d5f7b3f120c57ab8dbdda41dd32687ee3f6e307aff2f96",
+    "output_sha256": "2f8eb78a70bed696900e303229ceb318957aeaecde2aae9645dee92babb5ec7a",
+    "error": null
+  },
+  {
+    "case": "reply",
+    "command": 4,
+    "status": 1,
+    "pid": 8085,
+    "input_sha256": "94681abfeab1bd2dba1c5d1eb0541f242c5d1964d55abf6bd92e15adf39561ab",
+    "output_sha256": "9d3d1228fe088c6bb74b1610717ed143c1bc130c7b674245de4951e95c6d7935",
+    "error": null
+  },
+  {
+    "case": "witness-attempt-5",
+    "command": 31,
+    "status": 1,
+    "pid": 8085,
+    "input_sha256": "b28e9d4f497af5b9b6f3caec3eba82330262a05052a8767b3405f28faeb38af6",
+    "output_sha256": "945778cb31b9ec232a9a556bd232657b70d7859040b2a1cba9c71b76ec59853d",
+    "error": null
+  }
+]

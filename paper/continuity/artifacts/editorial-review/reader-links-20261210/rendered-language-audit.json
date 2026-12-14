@@ -1,0 +1,453 @@
+{
+  "continuity.pdf": {
+    "pages": 121,
+    "development_terms": [
+      {
+        "page": 7,
+        "text": "as the execution below shows. Appendix A gives every phase, guard, state update and persistence boundary, including the signing stages and failure paths. The accompanying experiment in Appendix A.5 specifies which calls and observations the adversary"
+      },
+      {
+        "page": 11,
+        "text": "or exact replay of o consumes the same \u03c1o and the same binding. A new draw receives a new origin even if a failed attempt\u2019s external operation identifier is reused. The ideal source in this model draws independent tapes of the prescribed lengths."
+      },
+      {
+        "page": 17,
+        "text": "the encapsulation input, the authenticated response, and the target\u2019s subsequent key schedule. Establishing this match is a source/authentication obligation. A failure of Attr can occur while Eligibles,e,c holds; the computational accounting charges that"
+      },
+      {
+        "page": 19,
+        "text": "computation at either endpoint. Earlier keys may influence this choice; receive-side skips and failed attempts count (Section 5.1). Accepted send, source"
+      },
+      {
+        "page": 19,
+        "text": "across both endpoints and all relevant aliases. The three online choices remain fixed through failed attempts and exact resumption. Each comparison keeps the candidate label j = (g, a) and evaluates its terminal test"
+      },
+      {
+        "page": 20,
+        "text": "+ \u03b4j for online message integrity. Each adapter counts its complete execution; source-attribution failure is charged once in the original game."
+      },
+      {
+        "page": 21,
+        "text": "history so far and the step\u2019s public descriptor to choose Continue or Mark. It can mark at most once, at an index i < L. An exact retry after a failed write retrieves the entry for the same step. This table belongs to the reduction. The endpoints follow"
+      },
+      {
+        "page": 21,
+        "text": "remains an observation of the complete record, with its full scope and the version\u2019s original first-save time. Public commitments and failed captures keep their ordinary behavior."
+      },
+      {
+        "page": 22,
+        "text": "(8) Every budget is fixed before interaction and covers preparation, failed attempts, all endpoint aliases, the adaptive mark, real suffix computation and the terminal test"
+      },
+      {
+        "page": 24,
+        "text": "2\u2212192}. Equation (25) counts fresh sealing attempts, including failed commits; copies retain their original handles. Component cost"
+      },
+      {
+        "page": 24,
+        "text": "zero charged projection residual. Online marking incurs the displayed L-term prefix sum; its complete-query budgets include preparation, failed attempts, endpoint aliases, real suffix computation and terminal testing. These are the same interfaces and budgets"
+      },
+      {
+        "page": 25,
+        "text": "one-key AEAD confidentiality and integrity terms are at most 2\u221264. Suppose sepa- rately that shared-key and message-recovery failure probabilities are at most 2\u2212128. These are nonzero computational and correctness inputs. Table 7 gives their end-"
+      },
+      {
+        "page": 25,
+        "text": "to-end consequences for three finite horizons. The common Q covers each complete comparison, including its preparation, failed attempts, real suffix and terminal test; each record family permits di \u226481. The appendix gives the remaining signing, traffic"
+      },
+      {
+        "page": 26,
+        "text": "The model represents reservation and save at phase boundaries. It has no crash, reopen or failed-write transitions. Its unbounded-epoch result therefore concerns this symbolic transition system; the native failure and persistence ordering is handled by"
+      },
+      {
+        "page": 26,
+        "text": "reopen or failed-write transitions. Its unbounded-epoch result therefore concerns this symbolic transition system; the native failure and persistence ordering is handled by the separate computational correspondence. The symbolic specification in Supporting"
+      },
+      {
+        "page": 28,
+        "text": "both debug and release builds, with all features enabled. The write changes the global revision and outer encryption nonce while retaining the original target reservation,"
+      },
+      {
+        "page": 32,
+        "text": "AI-assisted preparation OpenAI ChatGPT was used for language editing, exploratory proof development, source-code inspection and LATEX preparation. The explicit proofs, mechanized certifi-"
+      },
+      {
+        "page": 42,
+        "text": "tures, confirmation tags or capacities return their native errors at the corresponding guard. In particular, a failed decapsulation or confirmation can perform private crypto- graphic work without installing a new phase. Rejection does not allocate a replacement"
+      },
+      {
+        "page": 42,
+        "text": "q and inserts the wire and send-intent digest in the outbox. It persists these changes together before returning the wire. A first-plan persistence failure therefore precedes encryption. A later failure can leave that plan or the completed"
+      },
+      {
+        "page": 42,
+        "text": "persists these changes together before returning the wire. A first-plan persistence failure therefore precedes encryption. A later failure can leave that plan or the completed outbox durable, as determined by the storage outcome."
+      },
+      {
+        "page": 42,
+        "text": "returns Absent. A retry consequently retains its original logical send, even when the first ciphertext computation preceded a failed write. An ACK removes an outbox but does not reset ns"
+      },
+      {
+        "page": 43,
+        "text": "It then verifies the AEAD on the complete header and associated data. All of this work is on a transaction-private candidate. An AEAD failure discards that candidate, including tentative removals from the skipped-key map; the previous durable seeds and"
+      },
+      {
+        "page": 43,
+        "text": "flights separately authenticate the old sending-chain lengths. A.4 Persistence, failure and reopening For any state update above, first encode and validate the complete candidate image."
+      },
+      {
+        "page": 44,
+        "text": "treats the actual public commitments as described in Section C.4. Table 11: Persistence order and the outcomes retained after failure. Let I be the previous image, I\u2032 the complete target and W its exact intent."
+      },
+      {
+        "page": 44,
+        "text": "Guard and effect State after an interrupted or failed step"
+      },
+      {
+        "page": 44,
+        "text": "The complete (I, W) survives failure. The native authority checks govern whether later"
+      },
+      {
+        "page": 45,
+        "text": "Guard and effect State after an interrupted or failed step"
+      },
+      {
+        "page": 45,
+        "text": "was. An admission, validation or storage failure returns its error without an active usable owner."
+      },
+      {
+        "page": 45,
+        "text": "atomic commit, including when the caller receives CommitUncertain; it does not select a rollback merely because the call failed. When I\u2032 first contains a new session version v, its first retention fixes save(v)."
+      },
+      {
+        "page": 46,
+        "text": "the native program; the program need not store them as additional fields. Reserve a slot at the actual entropy draw, including a draw followed by a failed first write. Record its private execution separately. An executed-slot register is filled just"
+      },
+      {
+        "page": 47,
+        "text": "in paths(h) in Ct, independently of whether any decryption key is available. Unavailable objects return their actual failure. Public head and intent-digest queries return their commitments without creating an acquisition path."
+      },
+      {
+        "page": 48,
+        "text": "opportunity. This applies to a sender retry, to a receiver recomputing after authentica- tion or write failure, and to the use of a stored skipped key. The controller may use 48"
+      },
+      {
+        "page": 50,
+        "text": "and integrity terms in Theorem 5.1 refer to these ordered experiments, including the complete preparation, failed attempts and continuation. B Native correspondence invariants"
+      },
+      {
+        "page": 51,
+        "text": "produced from g. If its protected original tuple is computed, all of its protected uses supply the same (r, IR), including computations followed by failed confirmation, failed persistence or process loss. The claim does not require a later accepted send or an eligible terminal selection."
+      },
+      {
+        "page": 52,
+        "text": "Before a fresh reservation, the call checks the local role, admitted context, signer and capacity. A failed check returns its actual error and has created no KEM slot. At phase 0, prepare_rekey_offer draws the generation token, places it in Plan::Key, and persists phase"
+      },
+      {
+        "page": 53,
+        "text": "confirmation therefore can have computed the selected tuple and its root. Record those computations at their actual sites; failure does not turn them into unexecuted work. On success, the proposer creates FinalSigning, phase 7, holding O, the exact presented response,"
+      },
+      {
+        "page": 53,
+        "text": "this plan is saved, a different response conflicts before the completion path can be resumed. A failure before it is saved can repeat phase 3, with the same generation owner and old root. Final commit: phase 7 to phase 8."
+      },
+      {
+        "page": 53,
+        "text": "absent on both sides of this root-installation boundary. Repeating a phase-7 computation after a failed write uses the saved root and transcript; recovering phase 8 returns the final outbox. Neither case recomputes g under the newly installed root."
+      },
+      {
+        "page": 53,
+        "text": "control history in one persisted target. The new parent is the completed transcript digest. A failed phase-9 commit resumes its saved receipt computation; a committed result resumes the completed receipt. The encapsulation token was already removed at phase 5, so neither"
+      },
+      {
+        "page": 54,
+        "text": "immutable nonmatching binding can use only the separately proved permanent-zero attribution stop. A future failure to accept supplies no additional early stopping rule. \u25a1"
+      },
+      {
+        "page": 54,
+        "text": "State and ledger consequence Failure before authoritative"
+      },
+      {
+        "page": 55,
+        "text": "the target. The normal postcommit authority and release checks still run; a failed release preserves the durable result for later exact resumption."
+      },
+      {
+        "page": 56,
+        "text": "requires exact equality of identifier, plaintext and associated data. Otherwise it persists those values as the pending plan before calling the traffic sender. Failure at this first persistence has no encryption computation. Once the sender is reached, the authoritative plan fixes the input."
+      },
+      {
+        "page": 56,
+        "text": "Send retries and plaintext-free Resume. A failed final write recovers either the pending plan or its committed outbox according to Table 13. In the former case the same plan, key, header, nonce, plaintext and AAD are"
+      },
+      {
+        "page": 56,
+        "text": "immediately before that private call, in order, including any mark decision. Authentication occurs after these computations. On failure, the native candidate, advanced counter and removed skipped key are discarded; the proof ledger still records that the"
+      },
+      {
+        "page": 56,
+        "text": "computations happened. On successful authentication, inbox installation and skipped-key changes are persisted before delivery to the private application. A later failed write has the storage outcomes in Table 13. Retrying a discarded candidate repeats its previous inputs and"
+      },
+      {
+        "page": 56,
+        "text": "storage outcomes in Table 13. Retrying a discarded candidate repeats its previous inputs and retrieves those ledger entries. In particular, a failed receive cannot make an already computed index eligible for a later first-use mark."
+      },
+      {
+        "page": 57,
+        "text": "floor \u2264sent before retiring outboxes. An old or duplicate floor leaves the counter unchanged; a higher accepted floor advances only the retirement floor. A failed authentication changes no durable state. Each mutation has the storage outcomes already listed."
+      },
+      {
+        "page": 60,
+        "text": "available to the simulator. Fix a public budget M for all fresh image-sealing invocations, including failed attempts and atom-free images. Exact copies and exact retries retain their invocation. The following operations specify the interface."
+      },
+      {
+        "page": 60,
+        "text": "state directory. Storage choices, errors and branch decisions depend on available metadata, lengths, commitments and F outputs. A failure after commit preserves that commit."
+      },
+      {
+        "page": 62,
+        "text": "inputs. Lemma C.1 gives agreement of equality replies. The common public computation consequently makes the same transitions and oracle calls. Copying, committed or failed writes, deletion, crash and resume preserve the directory invariant. An opaque acquisition emits the"
+      },
+      {
+        "page": 63,
+        "text": "Fix a public budget N for fresh report-key draws and index the actual draws chronolog- ically. Failed attempts retain their indices; a new draw after definite absence receives a new index. Exact replay of a retained original report keeps its index, key, and transcript."
+      },
+      {
+        "page": 64,
+        "text": "game; a report-key fragment is not thereby declared to be a selected-session acquisition or a new freshness failure. One-row bound and hybrids."
+      },
+      {
+        "page": 65,
+        "text": "counted recomputation and compare supplied identifiers with its retained reply. Copying, failure after a durable commit, and crash/resume use the same immutable handles and the storage state actually reached. Each report retains its original key and immutable transcript."
+      },
+      {
+        "page": 69,
+        "text": "To apply the record argument to Continuity, we trace what the implementation retains after a failed write, what it reuses on a retry and which bytes it shows its caller. The source audit follows these operations through 37 entries in 27 files. It gives the source"
+      },
+      {
+        "page": 70,
+        "text": "attempt draws a new key. The nonzero check applies to the returned identifier, with a real zero-ID failure branch. Pending keys use the full 256-bit space. On the normal path, reopening a registered image revalidates its original semantic"
+      },
+      {
+        "page": 72,
+        "text": "with equal \u0393 share their column reply. The ideal here is the independent-table ideal, without a separately imposed cross-pair repair. Write \u03b5Hrow(T, q, L) for the corresponding real-HMAC-row versus private-random-"
+      },
+      {
+        "page": 75,
+        "text": "length messages, common associated data and the same additional public oracle h. Its classical decryption interface returns real plaintext or failure, except that an exact challenge query returns an authenticated marker. Let \u03b5AEAD be its absolute guessing"
+      },
+      {
+        "page": 77,
+        "text": "Complete material identity, direction and index identify one original step. Matching endpoint copies, failed computations and resumptions retrieve that step\u2019s original result. Distinct traffic materials keep their own histories, including when their epoch"
+      },
+      {
+        "page": 79,
+        "text": "Otherwise that successor is the private handle for comparison i + 1. This construction includes skipped-key computation and failed private attempts: their first step results are recorded before later publication or commitment. All aliases reuse the"
+      },
+      {
+        "page": 79,
+        "text": "advancement can compute skipped keys before commitment, so the proof ledger retains their first-computation identity through failed-transaction resumption. Section 5.1 uses this comparison to carry the same choice of message into the native next-rekey"
+      },
+      {
+        "page": 82,
+        "text": "selected rekey. The old root and wrapping keys may be known. The supported native call surface includes failed reservations and writes, process loss and exact resumption, adversarial public packets, old-epoch traffic, asynchronous final/receipt processing,"
+      },
+      {
+        "page": 83,
+        "text": "write outcome and recovery step. Appendix B.2 gives the complete transition induction, including failed writes and receipt completion; Appendix B.3 covers each durable outcome. The source map identifies the corresponding pinned call sites. The statement concerns uses in"
+      },
+      {
+        "page": 84,
+        "text": "the prescribed derived coins; K-PKE decryption is deterministic and returns a 32-byte message [37, Algorithms 14\u201317 and 20]. Define the message-recovery failure probability on this honest challenge distribution by"
+      },
+      {
+        "page": 85,
+        "text": "Here failure means that K-PKE decryption does not recover m\u2217. The component adapters also have a shared-key correctness term for agreement on the KEM key. The"
+      },
+      {
+        "page": 85,
+        "text": "unused sample has no public effect. Let V be the event c\u2217\u2208C\u2212. Outside message-recovery failure, this event implies m\u2217\u2208{K-PKE.Dec(skPKE, c) : c \u2208C\u2212}."
+      },
+      {
+        "page": 86,
+        "text": "and public commitments. We follow the journal\u2019s image and pending intent through write failure, process loss and reopening. An adversary can still acquire old or unrelated records. An intact target-session"
+      },
+      {
+        "page": 88,
+        "text": "before the relevant MAC verification. The public result follows the actual success, failure, persistence and status transitions. For the MAC comparison, the reduction may obtain the expected tag internally; the verification caller still obtains the native"
+      },
+      {
+        "page": 90,
+        "text": "compression oracle, and the row comparisons account for those coincidences. Consider a second execution that returns failure on every verification whose digest has no earlier honest tag-construction entry under that role. The coupling stops at the first internal"
+      },
+      {
+        "page": 90,
+        "text": "transformation of the adversary\u2019s quantum private state. In the second execution, the unissued value Wd(m) is independent of the available prefix: its verification result is fixed to failure and its table value remains private. Each of at most V attempted tags equals this value with"
+      },
+      {
+        "page": 91,
+        "text": "An honestly signed offer identifies a session and epoch, yet those coordinates can describe two draws if the first save failed before a token became durable. Dating the contribution therefore requires one more step: follow the retained plan to the draw"
+      },
+      {
+        "page": 91,
+        "text": "Lemma C.20 (Stability of executed source slots) Each authoritative local epoch has at most one executed generation origin and one executed encapsulation origin. Failed later writes, process loss and exact resumptions preserve these origins and their complete bindings."
+      },
+      {
+        "page": 91,
+        "text": "token is already authoritative when the KEM call begins. Subsequent phases store that token or its result and root. After a failed phase update, recovery reopens an earlier phase with the same source. The responder also rejects a different complete offer while its saved plan for that"
+      },
+      {
+        "page": 92,
+        "text": "\u25a1 In the failed-save trace of Section C.9, both draws stay in the history. The executed generation register resolves their roles: it names g2 because only g2 reached computation."
+      },
+      {
+        "page": 95,
+        "text": "generated owners remain separate when their public keys coincide. The family ledger records each original message at its first private invocation, including failed publication. It is contained in the native actual-key ledger. Stopping before a target-family key or"
+      },
+      {
+        "page": 98,
+        "text": "private hash computation at any protected alias, including a computation followed by a failed write, as specified in Section C.7. Other protected tuples have their own 98"
+      },
+      {
+        "page": 101,
+        "text": "selected root controller of Proposition C.19. All other tuple entries, numerical coincidences, asynchronous confirmations, failed writes, recoveries, and permitted successor computations are simulated as in that controller. The event Wj = 1 implies an instance of its selected-root"
+      },
+      {
+        "page": 102,
+        "text": "The sender stores its pending message plan before reaching the chain step and encryption. A first-retention failure exits before encryption; once encryption is reached, the authoritative plan binds the message identifier, plaintext and associated data. A failed later write or"
+      },
+      {
+        "page": 102,
+        "text": "A first-retention failure exits before encryption; once encryption is reached, the authoritative plan binds the message identifier, plaintext and associated data. A failed later write or process loss recovers that same plan or its committed outbox. Exact resumption uses its"
+      },
+      {
+        "page": 112,
+        "text": "qR, q0, q1, qs,i, qM,i, initialization budget B, and the two remaining shared-XOF bud- gets. These are whole-experiment caps, including preparation, failed attempts, other real rows, the real suffix and the terminal test. They are fixed before interaction. The"
+      },
+      {
+        "page": 120,
+        "text": "The same-device contract covers these pushes. The leader\u2019s full call covers its own file. Late arrivals join a later set, and overflow uses an independent full call. Failed pushes do not enrol. The actual completion result is passed to the set; errors, poison and unwind give no successful"
+      },
+      {
+        "page": 120,
+        "text": "the exact current head. The continuation path checks a fresh AuthorityCurrent reply for that head, current device and policy authority, and account authority again. Failure produces no successful release. A local-policy denial that retains the owner first confirms the committed"
+      },
+      {
+        "page": 120,
+        "text": "with its actual key identities and disclosures. Predetermined budgets cover every actual draw, failed attempt, fresh seal and cryptographic call. Then N021 admits an online weak simulation into M021 that preserves public observations,"
+      },
+      {
+        "page": 121,
+        "text": "request. We match this public outcome with a failed start and no protocol output. An ineligible volume uses per-file completion. An eligible one keeps the mount handle, its eligibility decision"
+      }
+    ],
+    "ci_like_formula_matches": [
+      {
+        "page": 60,
+        "text": "constructs Bi = Hdri\u2225Ni\u2225Ci, where Ci is the specified deterministic local authenticated encryption under that"
+      },
+      {
+        "page": 60,
+        "text": "Bi = Hdri\u2225Ni\u2225Ci, where Ci is the specified deterministic local authenticated encryption under that nonce. Local encryption and intent authentication use their prescribed fixed"
+      },
+      {
+        "page": 60,
+        "text": "place the nonce at the same offset. The reply consists of the image handle, length and declared non-nonce metadata; Ni, Ci and the recipe\u2019s private blocks remain private."
+      }
+    ],
+    "ci_engineering_terms": [],
+    "classification": {
+      "ci_like_formula_matches": "Mathematical ciphertext/initialization variables, not CI pipeline prose.",
+      "failure_terms": "Protocol failures, decryption correctness, proof accounting or negative semantic controls."
+    }
+  },
+  "supporting-evidence.pdf": {
+    "pages": 34,
+    "development_terms": [
+      {
+        "page": 4,
+        "text": "further propagation visits. We also checked a chain of 4,096 records to exercise deep containment. In each case any call to the path enumerator would have failed the check. The recorded graph dimensions, visit counts and source hashes tie these measurements"
+      },
+      {
+        "page": 19,
+        "text": "inversion equation, no equation extracting a signing key or KEM secret from its public key, and no additional KEM failure equation. The natural-numbers builtin supplies the public natural-number sort and its addition. In the certificate, the initial epoch"
+      },
+      {
+        "page": 24,
+        "text": "and output release. A successful durable reservation has the stage relationship rep- resented by the atomic rule. A native draw followed by failure before authoritative retention has no separate symbolic reservation transition in this certificate. There is"
+      }
+    ],
+    "ci_like_formula_matches": [],
+    "ci_engineering_terms": [],
+    "classification": {
+      "ci_like_formula_matches": "Mathematical ciphertext/initialization variables, not CI pipeline prose.",
+      "failure_terms": "Protocol failures, decryption correctness, proof accounting or negative semantic controls."
+    }
+  },
+  "supporting-extensions.pdf": {
+    "pages": 23,
+    "development_terms": [
+      {
+        "page": 9,
+        "text": "token binds the kind, policy, operation and, for encapsulation, complete peer/context input. Restoration consumes that same tape. Failed later writes, pending-target reconciliation and exact retries reuse the original executed slot."
+      },
+      {
+        "page": 10,
+        "text": "original fresh encapsulation-input slots under the selected PQ public-key bytes, including unused and failed-retention draws and restored-owner validation draws. Let \u03b4PKE,j(vj + 1) bound a K-PKE correctness failure among these encapsulations and the selected one. The probability"
+      },
+      {
+        "page": 10,
+        "text": "and failed-retention draws and restored-owner validation draws. Let \u03b4PKE,j(vj + 1) bound a K-PKE correctness failure among these encapsulations and the selected one. The probability that another honest fresh encapsulation has the selected challenge ciphertext is at most"
+      },
+      {
+        "page": 10,
+        "text": "Proof ML-KEM encrypts the original 32-byte input m using its specified K-PKE coins [4, Algorithms 14, 15, 17 and 18]. Before a correctness failure, equal ciphertexts decrypt to equal values of m. For each other fixed sampling slot, the later of its draw and the selected draw is"
+      },
+      {
+        "page": 11,
+        "text": ". All fresh seals, including failed writes, enter Mj; exact retries reuse their original invocation. The nonce term is omitted when the interface has no private-wire equality"
+      },
+      {
+        "page": 15,
+        "text": "tions, Initial-encapsulation reservations, Initial-nonce sampling slots and protected registrations. Count failed-retention and unused draws. For each original pair j = (g, a) \u2208[G] \u00d7 [A], fix a bound Lj on its distinct long descriptors, including computa-"
+      },
+      {
+        "page": 15,
+        "text": "(g, a) \u2208[G] \u00d7 [A], fix a bound Lj on its distinct long descriptors, including computa- tions followed by failed verification or persistence. These bounds hold in every derived experiment. Exact retries reuse their original slots."
+      },
+      {
+        "page": 15,
+        "text": "The complete long descriptor is e = (v, \u03b1(t1), \u03b2(t1)). Distinct descriptors are ranked at their first actual long request, with that rank retained across failed checks, disclosure, deletion and exact retry."
+      },
+      {
+        "page": 16,
+        "text": "its independent register may be supplied at that first use. This deferral preserves reservation times and failed-draw counts. Cache the challenge ciphertext/key before later persistence, and use the prechallenge and permitted postchallenge decapsulation"
+      },
+      {
+        "page": 22,
+        "text": "j |bj|; the partition used in the proof belongs to the single real-component experiment. Failed and ineligible executions remain in these unconditional scores, so the bound requires"
+      }
+    ],
+    "ci_like_formula_matches": [
+      {
+        "page": 7,
+        "text": "IA = DM\u2225initial/HKDF-SHA256/ChaCha20Poly1305\u2225ctx, (R0, CI, CR, AI, AR) = Expand(F(sc, KB), IA, 160). (7)"
+      },
+      {
+        "page": 15,
+        "text": "domains, specified source/key and raw-record disclosures, and the activation siblings R0, CI, CR, AR with the uses of Section A.3. Further authenticated reports over pri- vate state enter through Section C.2\u2019s additional report interface. The original recipe"
+      },
+      {
+        "page": 16,
+        "text": "including inventory, plan, checkpoint, image, intent and containing copies. The marks of this fixed typed-dependency closure stay in place through every comparison. Let CI j"
+      },
+      {
+        "page": 16,
+        "text": "Pr Hr,b[Jr \u0338= \u22a5\u2227CI Jr]."
+      }
+    ],
+    "ci_engineering_terms": [],
+    "classification": {
+      "ci_like_formula_matches": "Mathematical ciphertext/initialization variables, not CI pipeline prose.",
+      "failure_terms": "Protocol failures, decryption correctness, proof accounting or negative semantic controls."
+    }
+  }
+}

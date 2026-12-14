@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "-W",
+    "error",
+    "-m",
+    "unittest",
+    "-v",
+    "test_codeql_rust_quality",
+    "test_sdk_cbom_contract",
+    "test_c_package_manifest",
+    "test_windows_package",
+    "test_ci_apt",
+    "test_policy_maintenance_package",
+    "test_continuity_package_identity"
+  ],
+  "cwd": "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact",
+  "exit": 1,
+  "elapsed_seconds": 12.381,
+  "source_commit": "4ae999b19674415ac5dd92eaf686bcc55803b1b4"
+}

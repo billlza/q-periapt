@@ -1,0 +1,307 @@
+test_2276_hosted_type_census_requires_the_complete_partition (test_codeql_rust_quality.CodeQLRustQualityTests.test_2276_hosted_type_census_requires_the_complete_partition) ... ok
+test_archive_pins_cannot_be_rewritten_to_admit_other_snapshots (test_codeql_rust_quality.CodeQLRustQualityTests.test_archive_pins_cannot_be_rewritten_to_admit_other_snapshots) ... ok
+test_archive_roots_reject_cargo_manifests_and_source_symlinks (test_codeql_rust_quality.CodeQLRustQualityTests.test_archive_roots_reject_cargo_manifests_and_source_symlinks) ... ok
+test_artifact_guide_states_the_enforced_tracked_source_count (test_codeql_rust_quality.CodeQLRustQualityTests.test_artifact_guide_states_the_enforced_tracked_source_count) ... ok
+test_binding_open_calls_use_fixed_flags_and_relative_metadata (test_codeql_rust_quality.CodeQLRustQualityTests.test_binding_open_calls_use_fixed_flags_and_relative_metadata) ... ok
+test_binding_open_flags_are_fail_closed (test_codeql_rust_quality.CodeQLRustQualityTests.test_binding_open_flags_are_fail_closed) ... ok
+test_bqrs_decode_requires_strict_json_and_empty_stderr (test_codeql_rust_quality.CodeQLRustQualityTests.test_bqrs_decode_requires_strict_json_and_empty_stderr) ... ok
+test_checkout_provenance_binds_commit_and_worktree_bytes (test_codeql_rust_quality.CodeQLRustQualityTests.test_checkout_provenance_binds_commit_and_worktree_bytes) ... ok
+test_clean_quality_evidence_passes (test_codeql_rust_quality.CodeQLRustQualityTests.test_clean_quality_evidence_passes) ... ok
+test_cleanup_merge_preserves_control_exception (test_codeql_rust_quality.CodeQLRustQualityTests.test_cleanup_merge_preserves_control_exception) ... ok
+test_close_bindings_attempts_every_descriptor_and_aggregates (test_codeql_rust_quality.CodeQLRustQualityTests.test_close_bindings_attempts_every_descriptor_and_aggregates) ... ok
+test_close_bindings_preserves_control_exception_and_continues (test_codeql_rust_quality.CodeQLRustQualityTests.test_close_bindings_preserves_control_exception_and_continues) ... ok
+test_codeql_process_boundaries_fail_closed (test_codeql_rust_quality.CodeQLRustQualityTests.test_codeql_process_boundaries_fail_closed) ... ok
+test_codeql_process_limits_are_fixed (test_codeql_rust_quality.CodeQLRustQualityTests.test_codeql_process_limits_are_fixed) ... ok
+test_database_identity_replacement_is_rejected (test_codeql_rust_quality.CodeQLRustQualityTests.test_database_identity_replacement_is_rejected) ... ok
+test_decode_revalidates_fixed_bindings_before_and_after (test_codeql_rust_quality.CodeQLRustQualityTests.test_decode_revalidates_fixed_bindings_before_and_after) ... ok
+test_each_paper_snapshot_rejects_changed_bytes (test_codeql_rust_quality.CodeQLRustQualityTests.test_each_paper_snapshot_rejects_changed_bytes) ... ok
+test_every_zero_metric_fails_closed (test_codeql_rust_quality.CodeQLRustQualityTests.test_every_zero_metric_fails_closed) ... ok
+test_extracted_paths_reject_non_rust_noncanonical_and_duplicates (test_codeql_rust_quality.CodeQLRustQualityTests.test_extracted_paths_reject_non_rust_noncanonical_and_duplicates) ... ok
+test_fixed_binary_symlink_ancestor_is_rejected (test_codeql_rust_quality.CodeQLRustQualityTests.test_fixed_binary_symlink_ancestor_is_rejected) ... ok
+test_fixed_binding_owner_policy_is_exact (test_codeql_rust_quality.CodeQLRustQualityTests.test_fixed_binding_owner_policy_is_exact) ... ok
+test_fixed_bindings_accept_hosted_toolcache_binary_shape (test_codeql_rust_quality.CodeQLRustQualityTests.test_fixed_bindings_accept_hosted_toolcache_binary_shape) ... ok
+test_fixed_bindings_bind_exact_paths_and_metadata (test_codeql_rust_quality.CodeQLRustQualityTests.test_fixed_bindings_bind_exact_paths_and_metadata) ... ok
+test_fixed_bindings_reject_cross_account_write_and_unsafe_types (test_codeql_rust_quality.CodeQLRustQualityTests.test_fixed_bindings_reject_cross_account_write_and_unsafe_types) ... ok
+test_fixed_bindings_reject_non_linux_and_database_outside_parent (test_codeql_rust_quality.CodeQLRustQualityTests.test_fixed_bindings_reject_non_linux_and_database_outside_parent) ... ok
+test_host_configuration_is_fixed_and_unknown_hosts_are_rejected (test_codeql_rust_quality.CodeQLRustQualityTests.test_host_configuration_is_fixed_and_unknown_hosts_are_rejected) ... ok
+test_internal_consistency_category_totals_must_reconcile (test_codeql_rust_quality.CodeQLRustQualityTests.test_internal_consistency_category_totals_must_reconcile) ... ok
+test_internal_consistency_telemetry_is_observed_without_false_failure (test_codeql_rust_quality.CodeQLRustQualityTests.test_internal_consistency_telemetry_is_observed_without_false_failure) ... ok
+test_macos_bindings_enforce_the_same_metadata_and_open_identity_checks (test_codeql_rust_quality.CodeQLRustQualityTests.test_macos_bindings_enforce_the_same_metadata_and_open_identity_checks) ... ok
+test_measurement_archives_require_exact_recipes_and_refuse_new_roots (test_codeql_rust_quality.CodeQLRustQualityTests.test_measurement_archives_require_exact_recipes_and_refuse_new_roots) ... ok
+test_metadata_open_rejects_path_fd_identity_drift (test_codeql_rust_quality.CodeQLRustQualityTests.test_metadata_open_rejects_path_fd_identity_drift) ... ok
+test_metadata_revalidation_uses_fd_policy_and_initial_identity (test_codeql_rust_quality.CodeQLRustQualityTests.test_metadata_revalidation_uses_fd_policy_and_initial_identity) ... ok
+test_metric_keys_types_and_duplicates_are_exact (test_codeql_rust_quality.CodeQLRustQualityTests.test_metric_keys_types_and_duplicates_are_exact) ... ok
+test_open_cleanup_preserves_control_exception (test_codeql_rust_quality.CodeQLRustQualityTests.test_open_cleanup_preserves_control_exception) ... ok
+test_open_domain_failure_reports_secondary_close_failure (test_codeql_rust_quality.CodeQLRustQualityTests.test_open_domain_failure_reports_secondary_close_failure) ... ok
+test_open_failure_after_metadata_closes_every_open_descriptor (test_codeql_rust_quality.CodeQLRustQualityTests.test_open_failure_after_metadata_closes_every_open_descriptor) ... ok
+test_open_failure_closes_earlier_fixed_binding_descriptor (test_codeql_rust_quality.CodeQLRustQualityTests.test_open_failure_closes_earlier_fixed_binding_descriptor) ... ok
+test_open_failure_reports_secondary_close_failure (test_codeql_rust_quality.CodeQLRustQualityTests.test_open_failure_reports_secondary_close_failure) ... ok
+test_open_primary_control_exception_survives_cleanup_failure (test_codeql_rust_quality.CodeQLRustQualityTests.test_open_primary_control_exception_survives_cleanup_failure) ... ok
+test_paper_snapshots_preserve_the_full_extraction_and_current_source_inventory (test_codeql_rust_quality.CodeQLRustQualityTests.test_paper_snapshots_preserve_the_full_extraction_and_current_source_inventory) ... ok
+test_path_set_must_match_exactly (test_codeql_rust_quality.CodeQLRustQualityTests.test_path_set_must_match_exactly) ... ok
+test_positive_sentinels_cannot_be_vacuous (test_codeql_rust_quality.CodeQLRustQualityTests.test_positive_sentinels_cannot_be_vacuous) ... ok
+test_query_resources_are_literal_and_not_environment_selected (test_codeql_rust_quality.CodeQLRustQualityTests.test_query_resources_are_literal_and_not_environment_selected) ... ok
+test_query_revalidates_fixed_bindings_before_and_after (test_codeql_rust_quality.CodeQLRustQualityTests.test_query_revalidates_fixed_bindings_before_and_after) ... ok
+test_query_revalidation_detects_binary_executable_mode_drift (test_codeql_rust_quality.CodeQLRustQualityTests.test_query_revalidation_detects_binary_executable_mode_drift) ... ok
+test_query_revalidation_detects_binary_replacement (test_codeql_rust_quality.CodeQLRustQualityTests.test_query_revalidation_detects_binary_replacement) ... ok
+test_query_revalidation_detects_database_metadata_and_parent_drift (test_codeql_rust_quality.CodeQLRustQualityTests.test_query_revalidation_detects_database_metadata_and_parent_drift) ... ok
+test_reference_recovery_inventory_requires_each_new_source (test_codeql_rust_quality.CodeQLRustQualityTests.test_reference_recovery_inventory_requires_each_new_source) ... ok
+test_repository_target_entry_is_always_rejected (test_codeql_rust_quality.CodeQLRustQualityTests.test_repository_target_entry_is_always_rejected) ... ok
+test_same_count_archive_substitution_is_rejected (test_codeql_rust_quality.CodeQLRustQualityTests.test_same_count_archive_substitution_is_rejected) ... ok
+test_tracked_inventory_is_nonempty_and_nul_terminated (test_codeql_rust_quality.CodeQLRustQualityTests.test_tracked_inventory_is_nonempty_and_nul_terminated) ... ok
+test_tracked_inventory_still_rejects_missing_or_added_lifecycle_sources (test_codeql_rust_quality.CodeQLRustQualityTests.test_tracked_inventory_still_rejects_missing_or_added_lifecycle_sources) ... ok
+test_unresolved_macro_detail_count_must_match_metric_exactly (test_codeql_rust_quality.CodeQLRustQualityTests.test_unresolved_macro_detail_count_must_match_metric_exactly) ... ok
+test_unresolved_macro_details_are_strictly_typed_and_canonical (test_codeql_rust_quality.CodeQLRustQualityTests.test_unresolved_macro_details_are_strictly_typed_and_canonical) ... ok
+test_witness_handoff_inventory_requires_each_new_source (test_codeql_rust_quality.CodeQLRustQualityTests.test_witness_handoff_inventory_requires_each_new_source) ... ok
+test_changed_tls_groups_certificate_parameters_or_scope_fail (test_sdk_cbom_contract.SDKCBOMContractTests.test_changed_tls_groups_certificate_parameters_or_scope_fail) ... ok
+test_closed_native_profile_and_legacy_profile_are_distinct (test_sdk_cbom_contract.SDKCBOMContractTests.test_closed_native_profile_and_legacy_profile_are_distinct) ... ok
+test_lock_formats_preserve_legacy_root_and_reject_blank_sources (test_sdk_cbom_contract.SDKCBOMContractTests.test_lock_formats_preserve_legacy_root_and_reject_blank_sources) ... ok
+test_maintenance_profile_requires_matching_component_and_inventory (test_sdk_cbom_contract.SDKCBOMContractTests.test_maintenance_profile_requires_matching_component_and_inventory) ... ok
+test_missing_algorithms_and_invented_strength_or_operations_fail (test_sdk_cbom_contract.SDKCBOMContractTests.test_missing_algorithms_and_invented_strength_or_operations_fail) ... ok
+test_release_sbom_subject_is_the_suite_application (test_sdk_cbom_contract.SDKCBOMContractTests.test_release_sbom_subject_is_the_suite_application) ... ok
+test_source_bound_cargo_inventory_and_archive_readback (test_sdk_cbom_contract.SDKCBOMContractTests.test_source_bound_cargo_inventory_and_archive_readback) ... ok
+test_bom_artifacts_require_exactly_one_terminal_lf (test_c_package_manifest.CPackageManifestTests.test_bom_artifacts_require_exactly_one_terminal_lf) ... ok
+test_bom_fixtures_are_canonical_lf_bytes (test_c_package_manifest.CPackageManifestTests.test_bom_fixtures_are_canonical_lf_bytes) ... ok
+test_bom_output_modes_and_ci_byte_identity_are_bound (test_c_package_manifest.CPackageManifestTests.test_bom_output_modes_and_ci_byte_identity_are_bound) ... ok
+test_c_package_script_binds_and_invokes_ldd_verifier (test_c_package_manifest.CPackageManifestTests.test_c_package_script_binds_and_invokes_ldd_verifier) ... ok
+test_complete_package_verifies (test_c_package_manifest.CPackageManifestTests.test_complete_package_verifies) ... ok
+test_forged_minimal_package_and_unsafe_needed_library_fail_closed (test_c_package_manifest.CPackageManifestTests.test_forged_minimal_package_and_unsafe_needed_library_fail_closed) ... ok
+test_ldd_linkage_accepts_direct_parent_normalization_and_spaces (test_c_package_manifest.CPackageManifestTests.test_ldd_linkage_accepts_direct_parent_normalization_and_spaces) ... ok
+test_ldd_linkage_fails_closed_for_every_ambiguous_mapping (test_c_package_manifest.CPackageManifestTests.test_ldd_linkage_fails_closed_for_every_ambiguous_mapping) ... ok
+test_rust_workspace_source_digest_uses_global_path_order (test_c_package_manifest.CPackageManifestTests.test_rust_workspace_source_digest_uses_global_path_order) ... ok
+test_inspector_binds_exact_absolute_tool_dll_and_process_contract (test_windows_package.DumpbinDependencyTests.test_inspector_binds_exact_absolute_tool_dll_and_process_contract) ... ok
+test_inspector_rejects_process_failures_and_malformed_evidence (test_windows_package.DumpbinDependencyTests.test_inspector_rejects_process_failures_and_malformed_evidence) ... ok
+test_inspector_rejects_untrusted_tool_and_library_paths (test_windows_package.DumpbinDependencyTests.test_inspector_rejects_untrusted_tool_and_library_paths) ... ok
+test_manifest_dependency_normalization_rejects_unicode_casefold_spoofs (test_windows_package.DumpbinDependencyTests.test_manifest_dependency_normalization_rejects_unicode_casefold_spoofs) ... ok
+test_parser_accepts_only_the_canonical_nonempty_dependency_block (test_windows_package.DumpbinDependencyTests.test_parser_accepts_only_the_canonical_nonempty_dependency_block) ... ok
+test_parser_rejects_every_malformed_or_unapproved_import (test_windows_package.DumpbinDependencyTests.test_parser_rejects_every_malformed_or_unapproved_import) ... ok
+test_parser_rejects_missing_duplicate_or_ambiguous_sections (test_windows_package.DumpbinDependencyTests.test_parser_rejects_missing_duplicate_or_ambiguous_sections) ... ok
+test_process_capture_is_memory_bounded_while_draining_both_pipes (test_windows_package.DumpbinDependencyTests.test_process_capture_is_memory_bounded_while_draining_both_pipes) ... ok
+test_process_capture_reaps_a_timed_out_process_after_draining_pipes (test_windows_package.DumpbinDependencyTests.test_process_capture_reaps_a_timed_out_process_after_draining_pipes) ... ok
+test_process_capture_terminates_descendants_that_inherit_pipes (test_windows_package.DumpbinDependencyTests.test_process_capture_terminates_descendants_that_inherit_pipes) ... ok
+test_process_capture_times_out_and_reaps_an_inheriting_descendant (test_windows_package.DumpbinDependencyTests.test_process_capture_times_out_and_reaps_an_inheriting_descendant) ... ok
+test_ucrt_allowlist_is_the_exact_fifteen_contract_set (test_windows_package.DumpbinDependencyTests.test_ucrt_allowlist_is_the_exact_fifteen_contract_set) ... ok
+test_bounded_runner_honors_the_smaller_probe_output_limit (test_windows_package.MsvcVersionProbeTests.test_bounded_runner_honors_the_smaller_probe_output_limit) ... ok
+test_inspector_binds_exact_tool_probe_command_and_process_contract (test_windows_package.MsvcVersionProbeTests.test_inspector_binds_exact_tool_probe_command_and_process_contract) ... ok
+test_inspector_rejects_process_failures_and_malformed_evidence (test_windows_package.MsvcVersionProbeTests.test_inspector_rejects_process_failures_and_malformed_evidence) ... ok
+test_inspector_rejects_untrusted_tool_or_probe_identity (test_windows_package.MsvcVersionProbeTests.test_inspector_rejects_untrusted_tool_or_probe_identity) ... ok
+test_parser_accepts_current_version_families_and_is_canonical (test_windows_package.MsvcVersionProbeTests.test_parser_accepts_current_version_families_and_is_canonical) ... ok
+test_parser_rejects_noncanonical_ambiguous_or_inconsistent_output (test_windows_package.MsvcVersionProbeTests.test_parser_rejects_noncanonical_ambiguous_or_inconsistent_output) ... ok
+test_accepts_the_exact_default_msvc_linker_and_hardening_contract (test_windows_package.RustcLinkerInvocationTests.test_accepts_the_exact_default_msvc_linker_and_hardening_contract) ... ok
+test_cli_verifies_one_regular_link_argument_snapshot (test_windows_package.RustcLinkerInvocationTests.test_cli_verifies_one_regular_link_argument_snapshot) ... ok
+test_rejects_changed_program_command_shape_or_hardening (test_windows_package.RustcLinkerInvocationTests.test_rejects_changed_program_command_shape_or_hardening) ... ok
+test_parser_accepts_only_the_exact_ordered_windows_contract (test_windows_package.RustcNativeStaticLibraryTests.test_parser_accepts_only_the_exact_ordered_windows_contract) ... ok
+test_parser_cli_emits_only_the_canonical_json_array (test_windows_package.RustcNativeStaticLibraryTests.test_parser_cli_emits_only_the_canonical_json_array) ... ok
+test_parser_rejects_unsafe_ambiguous_or_changed_contracts (test_windows_package.RustcNativeStaticLibraryTests.test_parser_rejects_unsafe_ambiguous_or_changed_contracts) ... ok
+test_bom_fixtures_are_canonical_lf_bytes (test_windows_package.WindowsPackageManifestTests.test_bom_fixtures_are_canonical_lf_bytes) ... ok
+test_create_and_verify_are_deterministic_and_strict (test_windows_package.WindowsPackageManifestTests.test_create_and_verify_are_deterministic_and_strict) ... ok
+test_create_and_verify_scan_payload_with_windows_path_semantics (test_windows_package.WindowsPackageManifestTests.test_create_and_verify_scan_payload_with_windows_path_semantics) ... ok
+test_create_rejects_dll_replacement_between_inspection_and_hashing (test_windows_package.WindowsPackageManifestTests.test_create_rejects_dll_replacement_between_inspection_and_hashing) ... ok
+test_create_rejects_noncanonical_msvc_versions (test_windows_package.WindowsPackageManifestTests.test_create_rejects_noncanonical_msvc_versions) ... ok
+test_create_rejects_payload_replacement_after_scanned_snapshot (test_windows_package.WindowsPackageManifestTests.test_create_rejects_payload_replacement_after_scanned_snapshot) ... ok
+test_hash_repro_payload_is_bound_through_create_and_verify (test_windows_package.WindowsPackageManifestTests.test_hash_repro_payload_is_bound_through_create_and_verify) ... ok
+test_invalid_dependencies_and_source_metadata_fail_closed (test_windows_package.WindowsPackageManifestTests.test_invalid_dependencies_and_source_metadata_fail_closed) ... ok
+test_manifest_identity_source_toolchain_and_schema_tampering_fail_closed (test_windows_package.WindowsPackageManifestTests.test_manifest_identity_source_toolchain_and_schema_tampering_fail_closed) ... ok
+test_native_dependency_evidence_and_complete_sbom_are_bound (test_windows_package.WindowsPackageManifestTests.test_native_dependency_evidence_and_complete_sbom_are_bound) ... ok
+test_powershell_diagnostic_wiring_preserves_source_and_external_trust_roots (test_windows_package.WindowsPackageManifestTests.test_powershell_diagnostic_wiring_preserves_source_and_external_trust_roots) ... ok
+test_tampering_extra_files_and_symlinks_fail_closed (test_windows_package.WindowsPackageManifestTests.test_tampering_extra_files_and_symlinks_fail_closed) ... ok
+test_verify_rejects_dll_replacement_after_pe_snapshot (test_windows_package.WindowsPackageManifestTests.test_verify_rejects_dll_replacement_after_pe_snapshot) ... ok
+test_verify_rejects_noncanonical_msvc_versions_after_rehash (test_windows_package.WindowsPackageManifestTests.test_verify_rejects_noncanonical_msvc_versions_after_rehash) ... ok
+test_windows_consumers_freeze_the_dynamic_msvc_runtime_contract (test_windows_package.WindowsPackageManifestTests.test_windows_consumers_freeze_the_dynamic_msvc_runtime_contract) ... ok
+test_accepts_only_the_two_explicit_repro_payload_shapes (test_windows_package.WindowsPeEvidenceTests.test_accepts_only_the_two_explicit_repro_payload_shapes) ... ok
+test_rejects_each_missing_hardening_bit_and_certificate_table (test_windows_package.WindowsPeEvidenceTests.test_rejects_each_missing_hardening_bit_and_certificate_table) ... ok
+test_rejects_invalid_pe_identity_and_header_contracts (test_windows_package.WindowsPeEvidenceTests.test_rejects_invalid_pe_identity_and_header_contracts) ... ok
+test_rejects_malformed_or_inconsistent_repro_payloads (test_windows_package.WindowsPeEvidenceTests.test_rejects_malformed_or_inconsistent_repro_payloads) ... ok
+test_rejects_missing_malformed_or_ineffective_base_relocations (test_windows_package.WindowsPeEvidenceTests.test_rejects_missing_malformed_or_ineffective_base_relocations) ... ok
+test_rejects_non_repro_reserved_and_multiple_debug_entries (test_windows_package.WindowsPeEvidenceTests.test_rejects_non_repro_reserved_and_multiple_debug_entries) ... ok
+test_rejects_truncated_headers_directories_sections_and_payloads (test_windows_package.WindowsPeEvidenceTests.test_rejects_truncated_headers_directories_sections_and_payloads) ... ok
+test_rejects_unmapped_ambiguous_or_non_file_backed_rvas (test_windows_package.WindowsPeEvidenceTests.test_rejects_unmapped_ambiguous_or_non_file_backed_rvas) ... ok
+test_all_mirrors_unavailable_is_failure (test_ci_apt.AptMirrorAcquisitionTests.test_all_mirrors_unavailable_is_failure) ... ERROR
+test_expired_signed_release_is_failure (test_ci_apt.AptMirrorAcquisitionTests.test_expired_signed_release_is_failure) ... ERROR
+test_invalid_signature_is_failure (test_ci_apt.AptMirrorAcquisitionTests.test_invalid_signature_is_failure) ... ERROR
+test_package_hash_mismatch_is_failure (test_ci_apt.AptMirrorAcquisitionTests.test_package_hash_mismatch_is_failure) ... ERROR
+test_unavailable_primary_fetches_verified_package_from_secondary (test_ci_apt.AptMirrorAcquisitionTests.test_unavailable_primary_fetches_verified_package_from_secondary) ... ERROR
+test_expired_release_stops_before_install (test_ci_apt.AptPrimaryAcquisitionTests.test_expired_release_stops_before_install) ... ERROR
+test_future_release_stops_before_install (test_ci_apt.AptPrimaryAcquisitionTests.test_future_release_stops_before_install) ... ERROR
+test_invalid_signature_stops_before_install (test_ci_apt.AptPrimaryAcquisitionTests.test_invalid_signature_stops_before_install) ... ERROR
+test_package_hash_mismatch_remains_failure (test_ci_apt.AptPrimaryAcquisitionTests.test_package_hash_mismatch_remains_failure) ... ERROR
+test_partial_update_failure_is_not_retried_and_never_installs (test_ci_apt.AptPrimaryAcquisitionTests.test_partial_update_failure_is_not_retried_and_never_installs) ... ERROR
+test_unsigned_release_stops_before_install (test_ci_apt.AptPrimaryAcquisitionTests.test_unsigned_release_stops_before_install) ... ERROR
+test_verified_primary_package_ignores_unrelated_external_sources (test_ci_apt.AptPrimaryAcquisitionTests.test_verified_primary_package_ignores_unrelated_external_sources) ... ERROR
+test_all_supported_targets_keep_archive_trust_and_architecture_selection (test_ci_apt.AptSourceConfigurationTests.test_all_supported_targets_keep_archive_trust_and_architecture_selection) ... ok
+test_invalid_acquisition_options_fail_before_using_apt (test_ci_apt.AptSourceConfigurationTests.test_invalid_acquisition_options_fail_before_using_apt) ... ok
+test_openssl_workflows_select_primary_mode_and_checkout_its_input (test_ci_apt.AptSourceConfigurationTests.test_openssl_workflows_select_primary_mode_and_checkout_its_input) ... ok
+test_option_dispatch_keeps_default_and_primary_acquisition_bounds (test_ci_apt.AptSourceConfigurationTests.test_option_dispatch_keeps_default_and_primary_acquisition_bounds) ... ok
+test_primary_mode_writes_only_direct_official_ubuntu_sources (test_ci_apt.AptSourceConfigurationTests.test_primary_mode_writes_only_direct_official_ubuntu_sources) ... ok
+test_unsupported_target_fails_before_emitting_sources (test_ci_apt.AptSourceConfigurationTests.test_unsupported_target_fails_before_emitting_sources) ... ok
+test_current_workspace_lock_supplies_the_maintenance_closure (test_policy_maintenance_package.MaintenancePackageTests.test_current_workspace_lock_supplies_the_maintenance_closure) ... ok
+test_pinned_payload_rejects_missing_extra_tampered_mode_and_symlink (test_policy_maintenance_package.MaintenancePackageTests.test_pinned_payload_rejects_missing_extra_tampered_mode_and_symlink) ... ok
+test_resolution_rejects_wrong_paths_features_and_external_identity (test_policy_maintenance_package.MaintenancePackageTests.test_resolution_rejects_wrong_paths_features_and_external_identity) ... ok
+test_stale_hash_dependency_is_rejected_even_with_a_matching_lock (test_policy_maintenance_package.MaintenancePackageTests.test_stale_hash_dependency_is_rejected_even_with_a_matching_lock) ... ok
+test_adapter_versions_keep_the_separate_owner_abi_and_existing_exports (test_continuity_package_identity.ContinuityPackageIdentityTests.test_adapter_versions_keep_the_separate_owner_abi_and_existing_exports) ... ok
+test_all_committed_engine_locks_use_one_formal_package_identity (test_continuity_package_identity.ContinuityPackageIdentityTests.test_all_committed_engine_locks_use_one_formal_package_identity) ... ok
+test_documented_public_alias_and_archive_sdk_closure_match_actual_packages (test_continuity_package_identity.ContinuityPackageIdentityTests.test_documented_public_alias_and_archive_sdk_closure_match_actual_packages) ... ok
+test_every_direct_consumer_resolves_the_formal_name_with_an_exact_version (test_continuity_package_identity.ContinuityPackageIdentityTests.test_every_direct_consumer_resolves_the_formal_name_with_an_exact_version) ... ok
+test_formal_source_archive_keeps_the_existing_library_and_registry_boundary (test_continuity_package_identity.ContinuityPackageIdentityTests.test_formal_source_archive_keeps_the_existing_library_and_registry_boundary) ... ok
+test_normalized_archive_binds_library_metadata_and_rejects_checkout_edges (test_continuity_package_identity.ContinuityPackageIdentityTests.test_normalized_archive_binds_library_metadata_and_rejects_checkout_edges) ... ok
+
+======================================================================
+ERROR: test_all_mirrors_unavailable_is_failure (test_ci_apt.AptMirrorAcquisitionTests.test_all_mirrors_unavailable_is_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 148, in setUp
+    self.gpg("--quick-generate-key", "APT fixture <fixture@example.invalid>", "ed25519", "sign", "0")
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 222, in gpg
+    return subprocess.run(
+           ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['gpg', '--batch', '--yes', '--no-options', '--homedir', '/tmp/tmplgl1bkdr/gnupg', '--pinentry-mode', 'loopback', '--passphrase', '', '--quick-generate-key', 'APT fixture <fixture@example.invalid>', 'ed25519', 'sign', '0']' returned non-zero exit status 2.
+
+======================================================================
+ERROR: test_expired_signed_release_is_failure (test_ci_apt.AptMirrorAcquisitionTests.test_expired_signed_release_is_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 148, in setUp
+    self.gpg("--quick-generate-key", "APT fixture <fixture@example.invalid>", "ed25519", "sign", "0")
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 222, in gpg
+    return subprocess.run(
+           ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['gpg', '--batch', '--yes', '--no-options', '--homedir', '/tmp/tmph32b6opa/gnupg', '--pinentry-mode', 'loopback', '--passphrase', '', '--quick-generate-key', 'APT fixture <fixture@example.invalid>', 'ed25519', 'sign', '0']' returned non-zero exit status 2.
+
+======================================================================
+ERROR: test_invalid_signature_is_failure (test_ci_apt.AptMirrorAcquisitionTests.test_invalid_signature_is_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 148, in setUp
+    self.gpg("--quick-generate-key", "APT fixture <fixture@example.invalid>", "ed25519", "sign", "0")
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 222, in gpg
+    return subprocess.run(
+           ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['gpg', '--batch', '--yes', '--no-options', '--homedir', '/tmp/tmprca2r2ni/gnupg', '--pinentry-mode', 'loopback', '--passphrase', '', '--quick-generate-key', 'APT fixture <fixture@example.invalid>', 'ed25519', 'sign', '0']' returned non-zero exit status 2.
+
+======================================================================
+ERROR: test_package_hash_mismatch_is_failure (test_ci_apt.AptMirrorAcquisitionTests.test_package_hash_mismatch_is_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 148, in setUp
+    self.gpg("--quick-generate-key", "APT fixture <fixture@example.invalid>", "ed25519", "sign", "0")
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 222, in gpg
+    return subprocess.run(
+           ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['gpg', '--batch', '--yes', '--no-options', '--homedir', '/tmp/tmp0fv8bs59/gnupg', '--pinentry-mode', 'loopback', '--passphrase', '', '--quick-generate-key', 'APT fixture <fixture@example.invalid>', 'ed25519', 'sign', '0']' returned non-zero exit status 2.
+
+======================================================================
+ERROR: test_unavailable_primary_fetches_verified_package_from_secondary (test_ci_apt.AptMirrorAcquisitionTests.test_unavailable_primary_fetches_verified_package_from_secondary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 148, in setUp
+    self.gpg("--quick-generate-key", "APT fixture <fixture@example.invalid>", "ed25519", "sign", "0")
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 222, in gpg
+    return subprocess.run(
+           ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['gpg', '--batch', '--yes', '--no-options', '--homedir', '/tmp/tmp4tj1y1ju/gnupg', '--pinentry-mode', 'loopback', '--passphrase', '', '--quick-generate-key', 'APT fixture <fixture@example.invalid>', 'ed25519', 'sign', '0']' returned non-zero exit status 2.
+
+======================================================================
+ERROR: test_expired_release_stops_before_install (test_ci_apt.AptPrimaryAcquisitionTests.test_expired_release_stops_before_install)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 148, in setUp
+    self.gpg("--quick-generate-key", "APT fixture <fixture@example.invalid>", "ed25519", "sign", "0")
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 222, in gpg
+    return subprocess.run(
+           ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['gpg', '--batch', '--yes', '--no-options', '--homedir', '/tmp/tmpemdqpvjf/gnupg', '--pinentry-mode', 'loopback', '--passphrase', '', '--quick-generate-key', 'APT fixture <fixture@example.invalid>', 'ed25519', 'sign', '0']' returned non-zero exit status 2.
+
+======================================================================
+ERROR: test_future_release_stops_before_install (test_ci_apt.AptPrimaryAcquisitionTests.test_future_release_stops_before_install)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 148, in setUp
+    self.gpg("--quick-generate-key", "APT fixture <fixture@example.invalid>", "ed25519", "sign", "0")
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 222, in gpg
+    return subprocess.run(
+           ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['gpg', '--batch', '--yes', '--no-options', '--homedir', '/tmp/tmpmymigrte/gnupg', '--pinentry-mode', 'loopback', '--passphrase', '', '--quick-generate-key', 'APT fixture <fixture@example.invalid>', 'ed25519', 'sign', '0']' returned non-zero exit status 2.
+
+======================================================================
+ERROR: test_invalid_signature_stops_before_install (test_ci_apt.AptPrimaryAcquisitionTests.test_invalid_signature_stops_before_install)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 148, in setUp
+    self.gpg("--quick-generate-key", "APT fixture <fixture@example.invalid>", "ed25519", "sign", "0")
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 222, in gpg
+    return subprocess.run(
+           ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['gpg', '--batch', '--yes', '--no-options', '--homedir', '/tmp/tmpcps2_e93/gnupg', '--pinentry-mode', 'loopback', '--passphrase', '', '--quick-generate-key', 'APT fixture <fixture@example.invalid>', 'ed25519', 'sign', '0']' returned non-zero exit status 2.
+
+======================================================================
+ERROR: test_package_hash_mismatch_remains_failure (test_ci_apt.AptPrimaryAcquisitionTests.test_package_hash_mismatch_remains_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 148, in setUp
+    self.gpg("--quick-generate-key", "APT fixture <fixture@example.invalid>", "ed25519", "sign", "0")
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 222, in gpg
+    return subprocess.run(
+           ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['gpg', '--batch', '--yes', '--no-options', '--homedir', '/tmp/tmpytk0zd8i/gnupg', '--pinentry-mode', 'loopback', '--passphrase', '', '--quick-generate-key', 'APT fixture <fixture@example.invalid>', 'ed25519', 'sign', '0']' returned non-zero exit status 2.
+
+======================================================================
+ERROR: test_partial_update_failure_is_not_retried_and_never_installs (test_ci_apt.AptPrimaryAcquisitionTests.test_partial_update_failure_is_not_retried_and_never_installs)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 148, in setUp
+    self.gpg("--quick-generate-key", "APT fixture <fixture@example.invalid>", "ed25519", "sign", "0")
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 222, in gpg
+    return subprocess.run(
+           ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['gpg', '--batch', '--yes', '--no-options', '--homedir', '/tmp/tmpmbq_r3b3/gnupg', '--pinentry-mode', 'loopback', '--passphrase', '', '--quick-generate-key', 'APT fixture <fixture@example.invalid>', 'ed25519', 'sign', '0']' returned non-zero exit status 2.
+
+======================================================================
+ERROR: test_unsigned_release_stops_before_install (test_ci_apt.AptPrimaryAcquisitionTests.test_unsigned_release_stops_before_install)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 148, in setUp
+    self.gpg("--quick-generate-key", "APT fixture <fixture@example.invalid>", "ed25519", "sign", "0")
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 222, in gpg
+    return subprocess.run(
+           ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['gpg', '--batch', '--yes', '--no-options', '--homedir', '/tmp/tmpzy7edj8j/gnupg', '--pinentry-mode', 'loopback', '--passphrase', '', '--quick-generate-key', 'APT fixture <fixture@example.invalid>', 'ed25519', 'sign', '0']' returned non-zero exit status 2.
+
+======================================================================
+ERROR: test_verified_primary_package_ignores_unrelated_external_sources (test_ci_apt.AptPrimaryAcquisitionTests.test_verified_primary_package_ignores_unrelated_external_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 148, in setUp
+    self.gpg("--quick-generate-key", "APT fixture <fixture@example.invalid>", "ed25519", "sign", "0")
+  File "/workspace/scratch/b667f0d3d636/q-periapt-integration/artifact/test_ci_apt.py", line 222, in gpg
+    return subprocess.run(
+           ^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['gpg', '--batch', '--yes', '--no-options', '--homedir', '/tmp/tmpygbanicv/gnupg', '--pinentry-mode', 'loopback', '--passphrase', '', '--quick-generate-key', 'APT fixture <fixture@example.invalid>', 'ed25519', 'sign', '0']' returned non-zero exit status 2.
+
+----------------------------------------------------------------------
+Ran 146 tests in 11.923s
+
+FAILED (errors=12)

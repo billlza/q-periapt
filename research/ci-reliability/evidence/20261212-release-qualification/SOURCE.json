@@ -1,0 +1,10 @@
+{
+  "source_commit": "bfd43d15f2a8b1983661aa3f3616a713ad7166c2",
+  "source_tree": "7f25f4b43bcaa858f1a25260a1100adacb0e5143",
+  "real_git_directory": true,
+  "shared_alternates": false,
+  "working_tree_clean": true,
+  "materialized_required_inputs": 1510,
+  "tracked_rs_count": 1263,
+  "proof_input_count": 256
+}

@@ -1,0 +1,128 @@
+{
+  "all_cases_completed": true,
+  "case_summaries": [
+    {
+      "closed_target_unchanged": true,
+      "closure": "decision",
+      "completed": true,
+      "index": 0,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    },
+    {
+      "closed_target_unchanged": true,
+      "closure": "decision",
+      "completed": true,
+      "index": 1,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    },
+    {
+      "closed_target_unchanged": true,
+      "closure": "decision",
+      "completed": true,
+      "index": 2,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    },
+    {
+      "closed_target_unchanged": true,
+      "closure": "decision",
+      "completed": true,
+      "index": 3,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    },
+    {
+      "closed_target_unchanged": true,
+      "closure": "decision",
+      "completed": true,
+      "index": 4,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    },
+    {
+      "closed_target_unchanged": true,
+      "closure": "decision",
+      "completed": true,
+      "index": 5,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    },
+    {
+      "closed_target_unchanged": true,
+      "closure": "decision",
+      "completed": true,
+      "index": 6,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    },
+    {
+      "closed_target_unchanged": true,
+      "closure": "decision",
+      "completed": true,
+      "index": 7,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    },
+    {
+      "closed_target_unchanged": true,
+      "closure": "decision",
+      "completed": true,
+      "index": 8,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    },
+    {
+      "closed_target_unchanged": true,
+      "closure": "decision",
+      "completed": true,
+      "index": 9,
+      "native_commands": 258,
+      "original_formal_bytes_unchanged": true,
+      "profile": "witness",
+      "snapshot_preserved": true,
+      "witness_requests": 211
+    }
+  ],
+  "closure": "decision",
+  "completed": true,
+  "completed_case_count": 10,
+  "exit_code_reported_by_executing_agent": 0,
+  "native_sha256": "fc083179beb977d0b3e8137f199dfc81efbb659142f826545e4c823025df0856",
+  "profile": "witness",
+  "provider": "50.0.0",
+  "result_json_bytes": 159686,
+  "result_json_sha256": "6d8f377226e66622b3fbcbe03dcc01e2a7e068f597d73b6ba1e6732bb861ebbf",
+  "run": "parallel-decision",
+  "stdout_and_result_json_equivalent_after_json_parse": true,
+  "stdout_bytes": 144406,
+  "stdout_sha256": "ed2d0afc3e9eb0581903002d609a02b42596041696482e67623f1901724598c8"
+}

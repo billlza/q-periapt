@@ -8,12 +8,14 @@ import hashlib
 import json
 import os
 import sys
+import time
 from native_exchange_fixture import save,b64
 from native_network_driver import NativeService,DropResponse
 from independent_inbound_cli import Receiver
 from qperiapt_continuity_reference.enrollment_exchange import encoded
 from qperiapt_continuity_reference.wire import VerificationKey,require
 from qperiapt_continuity_reference.witness import Pin
+from witness_cli_diagnostics import FailureDiagnostics,note,primary_failure
 
 
 class WitnessHost:
@@ -54,8 +56,14 @@ class WitnessHost:
                 if p.name.startswith('witness-') and p.suffix in ('.wrap','.signer')}
 
     def close(self):
+        primary=primary_failure()
         for service in self.services:
-            if service.result is None:service.stop()
+            try:
+                if service.result is None:service.stop()
+            except BaseException as cleanup:
+                if primary is None:raise
+                note(primary,dict(event='witness-cleanup-failed',label=service.label,
+                                  error_type=type(cleanup).__name__))
 
 
 def exercise(implementation,provider,client_dir,session_dir,client_id,root,native,outgoing,inputs,
@@ -70,7 +78,12 @@ def exercise(implementation,provider,client_dir,session_dir,client_id,root,nativ
     save(root/'witness-publication.json',plan)
     def call(label,args,*,success=True,selected=True):
         extra=['--witness-address',*witness.address] if selected and args[0] not in ('prepare','provision-inbox','recover-inbox','read-inbox') else []
-        result=run(command+args+extra,'witness-cli-'+label,success=success)
+        started=time.monotonic()
+        try:result=run(command+args+extra,'witness-cli-'+label,success=success)
+        except BaseException as error:
+            note(error,dict(event='command-failed',label='witness-cli-'+label,
+                            elapsed_ms=int((time.monotonic()-started)*1000)))
+            raise
         if not success:require(not (root/('witness-cli-'+label+'.stdout')).read_bytes(),'refusal emitted a result')
         return result
     def files():
@@ -84,6 +97,7 @@ def exercise(implementation,provider,client_dir,session_dir,client_id,root,nativ
     require(call('prepare-retry',['prepare','--inputs',root/'witness-publication.json'])==prepared
             and before==files(),'original witness preparation changed')
     service=NativeService(root,'witness-native-service',native,inputs);receiver=None
+    diagnostics=FailureDiagnostics.pin(root)
     try:
         address=['--address',*service.address]
         call('unenrolled',['connect',*address],success=False)
@@ -153,5 +167,5 @@ def exercise(implementation,provider,client_dir,session_dir,client_id,root,nativ
             'effects':3,'original_lost_message':lost,
             'scope':'Explicit test authority; actual OS clock and separate native witness/session and independent CLI processes over local TCP. Required first use, missing/unenrolled/offline refusal, loss of actual ACK, witness SIGKILL/reopen with original keys, exact original enrollment retry after advance, same session resume, two rekeys and bidirectional durable effects. Optional complete-account G section records separate native operator approval and output-loss recovery. No cross-host, elapsed expiry, physical power-loss or continuous PQ security-recovery claim.'}
     finally:
-        if receiver is not None and receiver.result is None:receiver.stop()
-        if service.result is None:service.stop()
+        primary=primary_failure()
+        diagnostics.finish(primary,[receiver,service,*witness.services] if primary is not None else [receiver,service])

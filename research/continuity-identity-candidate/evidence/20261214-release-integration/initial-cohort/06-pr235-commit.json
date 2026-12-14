@@ -1,0 +1,9 @@
+{
+  "commit": "4ae999b19674415ac5dd92eaf686bcc55803b1b4",
+  "tree": "10a9373d4a37788cf3f47438501ade5fc149dde5",
+  "parents": [
+    "f75a0aef048efff00c5ff8ae4463365d49aecd3f",
+    "4a6794d2e65b87d3b94b58fb2e4ddbd31e95ecba"
+  ],
+  "resolution_record": "06-pr235-resolution.json"
+}

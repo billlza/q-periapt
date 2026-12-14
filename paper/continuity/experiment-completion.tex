@@ -1,15 +1,14 @@
-\subsection{Additional native sensitivity measurements}
+\subsection{Retry sensitivity and delivery tails}
 \label{subsec:experiment-completion}
 
 \paragraph{Retry age and transport.}
-We extended the native experiment to 360 executions by crossing two send
+The native sensitivity study contains 360 executions crossing two send
 budgets (32 and 64), five minimum retry ages (0, 2, 4, 8 and 16 sender turns),
 three loss parameters (0, 10 and 20 percent), three reverse-flush windows
 (1, 4 and 7 directed opportunities), and four public schedule seeds.
 Each execution offers one 32-byte request at each of 1,024 directed
 opportunities, with alternating senders and the same 8,192-byte frame cap.
-The opportunity horizon is recorded separately from the earlier
-2,048-opportunity studies.
+The matched workload and paired retry study use 2,048 opportunities.
 
 A potential loss is indexed by the public seed and opportunity, including
 idle opportunities. Consequently, a change in retry policy leaves the
@@ -40,23 +39,24 @@ next transmission opportunity. The observed service and byte costs therefore
 measure how that eligibility rule interacts with acknowledgement progress,
 loss and reordering within the stated workload.
 
-\paragraph{Expanded individual-delivery tails.}
-We collected a separate 4,096-message capture from 64 independently
+\paragraph{Individual-delivery tails.}
+The second delivery cohort contains 4,096 messages from 64 independently
 provisioned session pairs, with 64 measured messages and two warm-up
 deliveries per pair. Directions alternate, giving 2,048 intervals per
-direction. The payload, associated data and timing boundary match the
-earlier delivery harness: each 1,024-byte payload with 32 associated-data
-bytes is measured from \texttt{next\_message\_id} entry through authenticated
+direction. Each 1,024-byte payload has 32 associated-data bytes.
+As in the 256-message cohort, the interval starts at
+\texttt{next\_message\_id} entry and ends at authenticated
 committed-plaintext return between two distinct native file journals.
 Both sides' persistence lies within the interval; setup, initial handshake,
 application consumption and acknowledgement lie outside it.
 
-The production-source commit and locked build remain the same, while this capture uses a separately recorded AMD EPYC 9V74 80-Core Processor host. We keep these samples separate from the earlier host's 256-message
-capture. The process was pinned to one admitted logical CPU after the sweep
-and other substantial local tasks had stopped. The host record documents
-the filesystem and observed load; it does not assume exclusive hardware
-or frequency control. Every interval, including the longest observations,
-enters Table~\ref{tab:expanded-delivery-latency}.
+This cohort uses the same production source and locked dependencies
+on an AMD EPYC 9V74 80-Core Processor host. Its samples remain separate
+from the Xeon host's 256-message cohort. The process was pinned to
+one logical CPU. The host record identifies the filesystem and
+observed load; it assumes neither exclusive hardware nor frequency
+control. Every interval, including the
+longest observations, enters Table~\ref{tab:expanded-delivery-latency}.
 
 \input{artifacts/experiment-completion/delivery-table}
 
@@ -64,9 +64,7 @@ The wall-clock median is 14.757\,ms and P99 is 24.810\,ms. Resampling whole sess
 session grouping and collection order. Resampling uses complete pairs or
 blocks and preserves the message dependence within each selected unit.
 
-The supporting packet binds the source closure, exact harness additions,
-locked builds and executable hashes to every execution receipt. Its
-deterministic archive volumes preserve every public trace, per-case recount
-and execution log. The complete 360-row projection, all 4,096 integer timing
-rows, session-level summaries and resampling procedure can be recomputed
-offline without rebuilding Rust.
+The source manifests, per-case results, 360-row projection, all 4,096
+integer timing rows and grouped summaries are in
+\path{artifacts/experiment-completion/}. The resampling procedure and
+displayed tables can be recomputed offline from these records.

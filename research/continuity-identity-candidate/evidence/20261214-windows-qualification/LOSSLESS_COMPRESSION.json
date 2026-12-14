@@ -1,0 +1,149 @@
+{
+  "scope": "Exact original JSON and command-output bytes retained in deterministic gzip; original qualification identities unchanged",
+  "files": [
+    {
+      "original_path": "16695205931/RESULT.json",
+      "retained_path": "16695205931/RESULT.json.gz",
+      "original_size": 742588,
+      "original_sha256": "893a55ff11049b6b4b08e9280ef9b147a2c67ba2573e2ea61a78942c422904d8",
+      "retained_size": 125068,
+      "retained_sha256": "775b717908f6d21662c2181ff1dd3604468c31855af0d50d763eb47b8060e04b"
+    },
+    {
+      "original_path": "16698164443/NETWORK_REVIEW.json",
+      "retained_path": "16698164443/NETWORK_REVIEW.json.gz",
+      "original_size": 424601,
+      "original_sha256": "acf2acf2105c65419c384c2adfa5976241d5a0cec6996d4f728b16fe8fa2e1d0",
+      "retained_size": 82594,
+      "retained_sha256": "ae5e7d6bb1734ccb1ac44fe4873f33e9d2ecb1ed375379093045989710470bb1"
+    },
+    {
+      "original_path": "16698418547/NETWORK_REVIEW.json",
+      "retained_path": "16698418547/NETWORK_REVIEW.json.gz",
+      "original_size": 424599,
+      "original_sha256": "e4acb9113b1ad2735c6395188ee30ab87c3bdfca8411914f448e998790adce6f",
+      "retained_size": 82819,
+      "retained_sha256": "d6e05b663b22822511390f964acb1cb87c5131be0ab1414d0c1ac4f93a6a3943"
+    },
+    {
+      "original_path": "16699148214/RESULT.json",
+      "retained_path": "16699148214/RESULT.json.gz",
+      "original_size": 753333,
+      "original_sha256": "a5b38b0659a26b5e6ddac079db9458dae02d6fa7acf48bf2188f016ec7947fe3",
+      "retained_size": 127629,
+      "retained_sha256": "8f58b108197f081c124ddc7eea1f3ad3dc94b37411024b23f80b3988cac73dfd"
+    },
+    {
+      "original_path": "16700267748/RESULT.json",
+      "retained_path": "16700267748/RESULT.json.gz",
+      "original_size": 741914,
+      "original_sha256": "a33e168ff95c70638fd0eec446672e2424f8af8ea6b71866231dfce8bc34b136",
+      "retained_size": 124890,
+      "retained_sha256": "808c4cbf1cff8ee9a82647330a8672dfa264be1ee21e71869131a978a7669440"
+    },
+    {
+      "original_path": "16700525697/NETWORK_REVIEW.json",
+      "retained_path": "16700525697/NETWORK_REVIEW.json.gz",
+      "original_size": 424601,
+      "original_sha256": "b80ff8d4ffa25341e4a76f69e488f9691952f2db9cb63243cbc231d2d8ddb7d3",
+      "retained_size": 82764,
+      "retained_sha256": "2891b2ad7bcd989ee8830fea7073e3ad9336a8789a9db94e4fad80cb5dad0e3f"
+    },
+    {
+      "original_path": "16700551147/NETWORK_REVIEW.json",
+      "retained_path": "16700551147/NETWORK_REVIEW.json.gz",
+      "original_size": 424602,
+      "original_sha256": "832d9979a47f3229e75bac48f99ca68d6c977172a96e7924631f613084b5cd24",
+      "retained_size": 82680,
+      "retained_sha256": "83d3226971360b18a871924a7f8cf89a8b5a02b1d6998e7057f33ad188f5baa5"
+    },
+    {
+      "original_path": "16700577459/NETWORK_REVIEW.json",
+      "retained_path": "16700577459/NETWORK_REVIEW.json.gz",
+      "original_size": 424601,
+      "original_sha256": "1e9f6724662ba57c091386e16e321192c17dbc5007fcaa64c288a519802bdd62",
+      "retained_size": 82690,
+      "retained_sha256": "fd473bb2d35993b2b27095d8fcfa73d3d3aed5bee038dd4474a474d8d350bc1e"
+    },
+    {
+      "original_path": "16700905208/NETWORK_REVIEW.json",
+      "retained_path": "16700905208/NETWORK_REVIEW.json.gz",
+      "original_size": 424602,
+      "original_sha256": "d2ba587d1ce6757b66c0f729e829c5a7a394bdb98dbcae94bcc90d68913990b5",
+      "retained_size": 82696,
+      "retained_sha256": "1ef0b1e6a8d49a69481c29564f9a7663805c1d307aada7bb7d09cefc1cf7dd12"
+    },
+    {
+      "original_path": "WORKFLOWS.json",
+      "retained_path": "WORKFLOWS.json.gz",
+      "original_size": 66893,
+      "original_sha256": "dd736d562c328120067870f0a308db241536ff5df160310f9af7bb8da5aadfc3",
+      "retained_size": 2413,
+      "retained_sha256": "0ba64c13a81f9230faf3a001b3a2173ef0898f59e3dc96e3ac40579da65d70d8"
+    },
+    {
+      "original_path": "16695205931/debug-owned-runtime.stdout",
+      "original_size": 432,
+      "original_sha256": "18fd9992cc09aa622dfd44a2e5afefd5b963a58d20de21c59c5f1cbf37a8b4fb",
+      "retained_path": "16695205931/debug-owned-runtime.stdout.gz",
+      "retained_size": 239,
+      "retained_sha256": "baeb7c95dc9ba0f1e9ac1281941ddfcb43cc3a730a852f69bf9034316d9be749"
+    },
+    {
+      "original_path": "16695205931/debug-owner-runtime.stdout",
+      "original_size": 1164,
+      "original_sha256": "3069df3b381109ad2d733c4847cb0b19c3d253d559869f5d605de3f238138145",
+      "retained_path": "16695205931/debug-owner-runtime.stdout.gz",
+      "retained_size": 448,
+      "retained_sha256": "6fb29e3ec272b63462b6c2b9259edeb77b04b4bab0f53e1523033faab1b43656"
+    },
+    {
+      "original_path": "16695205931/wait-diagnostics-contract.stdout",
+      "original_size": 299,
+      "original_sha256": "be327899378b47460ad38eb161c273773041f0679c870126aaa41eedb82661e3",
+      "retained_path": "16695205931/wait-diagnostics-contract.stdout.gz",
+      "retained_size": 209,
+      "retained_sha256": "1412268e3818558fd70bdcf66706b0e0bad031b5ae7c6f9a3d960f752f122d2c"
+    },
+    {
+      "original_path": "16699148214/debug-owned-runtime.stdout",
+      "original_size": 432,
+      "original_sha256": "556ca8a75eecdc4d9332f9e58137fa223d7d9cd9f1d1943b7663e7849864b3f6",
+      "retained_path": "16699148214/debug-owned-runtime.stdout.gz",
+      "retained_size": 238,
+      "retained_sha256": "0008150f61f80e6efc904ae23acf74c73a711dd8a8e0dd3b68d9b0d80650a215"
+    },
+    {
+      "original_path": "16699148214/debug-owner-runtime.stdout",
+      "original_size": 1164,
+      "original_sha256": "21901a7fc0b9af384114412d8271618ba5b918f36d6c084d6c1ae7d7ae10df79",
+      "retained_path": "16699148214/debug-owner-runtime.stdout.gz",
+      "retained_size": 449,
+      "retained_sha256": "e6ebfc5b9a45f7b69461a38ee70c073a882d21d85eb1a3c0a443a7205a173737"
+    },
+    {
+      "original_path": "16699148214/wait-diagnostics-contract.stdout",
+      "original_size": 299,
+      "original_sha256": "0e2641aa64f140836589c9d1d3353e184c4d39df891b616b9b7a71705440b7f9",
+      "retained_path": "16699148214/wait-diagnostics-contract.stdout.gz",
+      "retained_size": 208,
+      "retained_sha256": "333b99a8a8f5365b48d566851b1f0d6ec1b8ef4aa3b698cbd89ddbb5211225c2"
+    },
+    {
+      "original_path": "16700267748/release-owned-runtime.stdout",
+      "original_size": 432,
+      "original_sha256": "fda4e16125b449de9cb6e2b5e48a3ac9671c7ca551d01de501871a0886fffb94",
+      "retained_path": "16700267748/release-owned-runtime.stdout.gz",
+      "retained_size": 238,
+      "retained_sha256": "13e7e08b327396a77123b1f774954140772edbef086b46eaaf2134b0b32eafec"
+    },
+    {
+      "original_path": "16700267748/release-owner-runtime.stdout",
+      "original_size": 1164,
+      "original_sha256": "096befd251d328ae53d0e0090c0741aae77ac8443db5ed8f3e25ae17dae29a6c",
+      "retained_path": "16700267748/release-owner-runtime.stdout.gz",
+      "retained_size": 449,
+      "retained_sha256": "15a85f90de86087d09f0ebcad546c280c33f76c90556bc23c961b581bc668e05"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "commit": "0633f95a53d45bcf12c23d759236ab50a2d27e56",
+  "tree": "648a833d16b0fec7406ddada194e82bc128bea8c",
+  "parents": [
+    "85f6be8f71f5907e30ba9de57155814cc5f21e1a",
+    "28ebec18e8d3f7a1faaf27f3ad58671548381095"
+  ],
+  "text_conflicts": [],
+  "semantic_resolution": {
+    "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+    "issue": "automatic merge duplicated peer_result function already present in PR240",
+    "resolution": "proved both 53-line bodies byte-identical; kept one copy, resulting file identical to pre-merge HEAD"
+  }
+}

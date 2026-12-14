@@ -42,7 +42,7 @@ def source_identity():
     paths.extend(FIXTURES/name for name in FIXTURE_FILES)
     paths.extend(ROOT/'research/continuity-reference-app'/name for name in ('Cargo.toml','Cargo.lock',
         'tests/native_exchange_fixture.py','tests/native_network_driver.py',
-        'tests/witness_cli_exchange.py','tests/independent_inbound_cli.py'))
+        'tests/witness_cli_exchange.py','tests/witness_cli_diagnostics.py','tests/independent_inbound_cli.py'))
     paths.extend(ROOT/'artifact'/name for name in ('continuity_browser_session.py','continuity_browser_session_records.py','continuity_browser_exchange_records.py','continuity_browser_reverse.py',
         'continuity_browser_reverse_records.py',
         'continuity_browser_witness.py','continuity_browser_witness_records.py',

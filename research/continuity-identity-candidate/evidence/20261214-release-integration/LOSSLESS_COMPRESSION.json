@@ -1,0 +1,34 @@
+[
+  {
+    "original_path": "combined-source/python.log",
+    "original_size": 98130,
+    "original_sha256": "a0860d616777076a41e39b9603c53a517b2d185ae66648873b0280426dbde104",
+    "retained_path": "combined-source/python.log.gz",
+    "retained_size": 14293,
+    "retained_sha256": "ed93cb50b07b6b21478e1c5bb3a0ee14e1f63901c92b11f557e233d92bad8cbd"
+  },
+  {
+    "original_path": "initial-cohort/validation/c-consumer-metadata.json",
+    "original_size": 644089,
+    "original_sha256": "d8ea4e6f8b7c0f23911fc23c40bb279db712bf49ec35285164e21ab5feca5aeb",
+    "retained_path": "initial-cohort/validation/c-consumer-metadata.json.gz",
+    "retained_size": 56521,
+    "retained_sha256": "3a17dd23973b6d386e3b544cac5d1b8a28f6d2a2746f53bea72dd4915bc1edb1"
+  },
+  {
+    "original_path": "initial-cohort/validation/c-consumer-source.json",
+    "original_size": 79726,
+    "original_sha256": "d952d964ffc3bd605eca0145f19bfcb05e2455e9ab5239bd8ad00db51521e883",
+    "retained_path": "initial-cohort/validation/c-consumer-source.json.gz",
+    "retained_size": 15029,
+    "retained_sha256": "1068d109557962963f3a293587572e17f85da45b720c13199ab91c0e59ad8f85"
+  },
+  {
+    "original_path": "combined-source/rust.log",
+    "original_size": 659,
+    "original_sha256": "15a42ad5b31980eea05c5f56ab8804e3ac5b9f4c8449ad5a1390fa5d47033a82",
+    "retained_path": "combined-source/rust.log.gz",
+    "retained_size": 408,
+    "retained_sha256": "c09f2c0bdb86ea712d7218bd08a6097fbf88aafeba19634116d94e56f3e9b49a"
+  }
+]

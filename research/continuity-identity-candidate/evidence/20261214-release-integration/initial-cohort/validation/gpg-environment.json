@@ -1,0 +1,5 @@
+{
+  "command": "isolated non-production APT fixture key generation",
+  "exit": 2,
+  "stderr": "gpg: keybox '/tmp/qperiapt-gnupg-diagnosis-rop7tbse/pubring.kbx' created\ngpg: error running '/usr/bin/gpg-agent': exit status 2\ngpg: failed to start gpg-agent '/usr/bin/gpg-agent': General error\ngpg: can't connect to the gpg-agent: General error\ngpg: agent_genkey failed: No agent running\ngpg: key generation failed: No agent running\n"
+}

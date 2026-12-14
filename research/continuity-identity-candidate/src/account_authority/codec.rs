@@ -2,7 +2,7 @@
 use super::*;
 use crate::{codec::Decoder, PUBLIC_KEY_BYTES};
 use hmac::{Hmac, Mac};
-use redb::{ReadableDatabase, ReadableTableMetadata, TableHandle};
+use redb::{ReadableDatabase, ReadableTable, ReadableTableMetadata, TableHandle};
 use sha2::Sha256;
 
 const TAG: &[u8; 8] = b"QPAAST01";

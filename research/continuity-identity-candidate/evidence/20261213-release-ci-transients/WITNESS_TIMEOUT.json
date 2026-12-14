@@ -1,0 +1,176 @@
+{
+  "classification": "Witness reply receive timeout; underlying cause remains undetermined",
+  "client_deadline_seconds": 10,
+  "client_source_member": "installation/qperiapt_continuity_reference-0.0.0-py3-none-any.whl::qperiapt_continuity_reference/witness.py",
+  "local_diagnosis_is_not_a_fix": true,
+  "native_output_scope": "The retained public NATIVE transcript hashes the payload; the original .output file has a leading status byte. Metadata verifies status byte 1 and byte-for-byte equality between its remaining payload and the recorded bridge reply. Request/reply/output content is not included.",
+  "no_root_cause_claim": true,
+  "observations": [
+    {
+      "bridge_reply_zip_time": "2026-12-13 16:14:12",
+      "bridge_reported_delivery": "sent",
+      "case": "witness-attempt-5",
+      "client_observation": "TimeoutError while recv awaited the 4-byte witness reply frame length; original total client deadline was 10 seconds.",
+      "fault": null,
+      "native_error": null,
+      "native_output_zip_time": "2026-12-13 16:14:02",
+      "native_status": 1,
+      "root_cause_established": false,
+      "scenario": "plan"
+    },
+    {
+      "bridge_reply_zip_time": "2026-12-13 16:14:12",
+      "bridge_reported_delivery": "sent",
+      "case": "witness-attempt-5",
+      "client_observation": "TimeoutError while recv awaited the 4-byte witness reply frame length; original total client deadline was 10 seconds.",
+      "fault": null,
+      "native_error": null,
+      "native_output_zip_time": "2026-12-13 16:14:02",
+      "native_status": 1,
+      "root_cause_established": false,
+      "scenario": "decision"
+    }
+  ],
+  "schema": 1,
+  "timestamp_interpretation": {
+    "encoding": "ZIP DOS date_time with empty extra fields",
+    "exact_latency_measurement": false,
+    "resolution_seconds": 2,
+    "scope": "These are ZIP member modification-time observations, not monotonic event timestamps. Their 10-second displayed difference does not establish exact bridge, scheduler, cryptographic or transport latency.",
+    "timezone_encoded": false
+  },
+  "timestamp_metadata": [
+    {
+      "artifact_id": 16683953343,
+      "case": "plan",
+      "compressed_size": 3617,
+      "content_retained": false,
+      "crc32": "c76fef15",
+      "file_size": 3674,
+      "member": "root-transition-cancel-plan/owner-parent/witness/witness-attempt-5.request",
+      "sha256": "b28e9d4f497af5b9b6f3caec3eba82330262a05052a8767b3405f28faeb38af6",
+      "zip_create_system": 3,
+      "zip_dos_date_time": [
+        2026,
+        12,
+        13,
+        16,
+        14,
+        2
+      ],
+      "zip_extra_hex": "",
+      "zip_flag_bits": 8
+    },
+    {
+      "artifact_id": 16683953343,
+      "case": "plan",
+      "compressed_size": 3664,
+      "content_retained": false,
+      "crc32": "ceba3682",
+      "file_size": 3659,
+      "member": "root-transition-cancel-plan/owner-parent/witness/witness-attempt-5.reply",
+      "sha256": "945778cb31b9ec232a9a556bd232657b70d7859040b2a1cba9c71b76ec59853d",
+      "zip_create_system": 3,
+      "zip_dos_date_time": [
+        2026,
+        12,
+        13,
+        16,
+        14,
+        12
+      ],
+      "zip_extra_hex": "",
+      "zip_flag_bits": 8
+    },
+    {
+      "artifact_id": 16683953343,
+      "case": "plan",
+      "compressed_size": 3665,
+      "content_retained": false,
+      "crc32": "950f5a46",
+      "file_size": 3660,
+      "member": "root-transition-cancel-plan/owner-parent/witness/native/cases/witness-attempt-5.output",
+      "payload_bytes": 3659,
+      "payload_sha256": "945778cb31b9ec232a9a556bd232657b70d7859040b2a1cba9c71b76ec59853d",
+      "sha256": "acb87754b953d4411e0803b4057b2dc8f2c811131e6fb8f3cc9525310521bb1a",
+      "status_byte": 1,
+      "zip_create_system": 3,
+      "zip_dos_date_time": [
+        2026,
+        12,
+        13,
+        16,
+        14,
+        2
+      ],
+      "zip_extra_hex": "",
+      "zip_flag_bits": 8
+    },
+    {
+      "artifact_id": 16683953343,
+      "case": "decision",
+      "compressed_size": 3620,
+      "content_retained": false,
+      "crc32": "b3b0b07f",
+      "file_size": 3674,
+      "member": "root-transition-cancel-decision/owner-parent/witness/witness-attempt-5.request",
+      "sha256": "cde51fff50b211690ec003847539ca102d81d19a53a2425e07b9cecdaa11c74e",
+      "zip_create_system": 3,
+      "zip_dos_date_time": [
+        2026,
+        12,
+        13,
+        16,
+        14,
+        2
+      ],
+      "zip_extra_hex": "",
+      "zip_flag_bits": 8
+    },
+    {
+      "artifact_id": 16683953343,
+      "case": "decision",
+      "compressed_size": 3660,
+      "content_retained": false,
+      "crc32": "ce50d372",
+      "file_size": 3659,
+      "member": "root-transition-cancel-decision/owner-parent/witness/witness-attempt-5.reply",
+      "sha256": "d84fedd4ca93b718b5cedda1397d5fae4d97c42a6a431f749b359a0a2c0cf3f1",
+      "zip_create_system": 3,
+      "zip_dos_date_time": [
+        2026,
+        12,
+        13,
+        16,
+        14,
+        12
+      ],
+      "zip_extra_hex": "",
+      "zip_flag_bits": 8
+    },
+    {
+      "artifact_id": 16683953343,
+      "case": "decision",
+      "compressed_size": 3661,
+      "content_retained": false,
+      "crc32": "95e5bfb6",
+      "file_size": 3660,
+      "member": "root-transition-cancel-decision/owner-parent/witness/native/cases/witness-attempt-5.output",
+      "payload_bytes": 3659,
+      "payload_sha256": "d84fedd4ca93b718b5cedda1397d5fae4d97c42a6a431f749b359a0a2c0cf3f1",
+      "sha256": "b506a568783650897887f72a15f71a42df59aed19fa456e0014def29148438e5",
+      "status_byte": 1,
+      "zip_create_system": 3,
+      "zip_dos_date_time": [
+        2026,
+        12,
+        13,
+        16,
+        14,
+        2
+      ],
+      "zip_extra_hex": "",
+      "zip_flag_bits": 8
+    }
+  ]
+}

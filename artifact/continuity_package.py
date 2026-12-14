@@ -49,6 +49,7 @@ def source_inputs() -> dict:
         "artifact/continuity_c_abi.py", "artifact/test_continuity_c_abi.py",
         "artifact/continuity_process_failure.py", "artifact/continuity_process_crash.py",
         "artifact/test_continuity_process_failure.py", "artifact/test_continuity_process_crash.py",
+        "artifact/continuity_root_failure.py", "artifact/test_continuity_root_failure.py",
         "artifact/continuity_connection_public.py", "artifact/continuity_first_configuration.py", "artifact/continuity_configuration_policy.py",
         "artifact/continuity_configuration_credential.py",
         "artifact/continuity_configuration_policy_credential.py",
@@ -110,7 +111,7 @@ def validate_candidate(data: bytes, expected_files: set[str]) -> dict[str, bytes
             if name.startswith("q-periapt"):
                 sdk.require(name in sdk.CONSUMER_CRATES and dep["version"] == "=" + sdk.VERSION
                             and "path" not in dep, "candidate normalized SDK dependency differs")
-    sdk.require({"LICENSE", "LICENSE-APACHE", "LICENSE-MIT", "tests/owned_connection.rs", "tests/owned_connection/roster_renewal.rs", "tests/owned_connection/enrollment.rs", "tests/owned_connection/replacement.rs"} <= files.keys(),
+    sdk.require({"LICENSE", "LICENSE-APACHE", "LICENSE-MIT", "tests/owned_connection.rs", "tests/owned_connection/roster_renewal.rs", "tests/owned_connection/enrollment.rs", "tests/owned_connection/replacement.rs", "tests/process_wait.rs", "tests/owned_connection/process_wait.rs"} <= files.keys(),
                 "candidate archive is missing license or public consumer inputs")
     sdk.require(files["Cargo.toml.orig"] == sdk.snapshot(CANDIDATE / "Cargo.toml").data,
                 "candidate original manifest differs")

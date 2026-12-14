@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "base_commit": "95617bd9a4213dbf412b39b3a66d68074c0091ad",
+  "tested_code_sha256": {
+    "bindings/c/ContinuityPackageConsumer/tests/c_owner.rs": "2049a33028d68561f50444d57f87b866083f78cad50956955d47efe9472bfc00",
+    "research/continuity-identity-candidate/tests/owned_connection.rs": "f04201d9bbd5bc2fe78946212751467265525b36b6b8cb72404d5431d9ac7dc0",
+    "research/continuity-openssl-peer/witness_fixture.py": "64506cab0ad219d6ef1ff0bbe2c13396f68790b553dbecae82bfa8e4de2cf00d",
+    "artifact/test_continuity_witness_bridge.py": "c8e2b59f9c25b4b3fbab778515957bde80a579fb2718381e0247ccc578cd2f85"
+  },
+  "unit_contracts": {
+    "python": "3.14.7",
+    "warnings": "error",
+    "bootstrap": "artifact/python_bootstrap.py",
+    "suites": [
+      {
+        "pattern": "test_continuity_windows_*.py",
+        "passed": 34
+      },
+      {
+        "pattern": "test_continuity_witness_bridge.py",
+        "passed": 5
+      },
+      {
+        "pattern": "test_enrollment_fixture_cleanup.py",
+        "passed": 8
+      }
+    ]
+  },
+  "rust_format": {
+    "toolchain": "1.98.1",
+    "rustfmt": "1.9.0-stable (48a229ceae)",
+    "edition": "2021",
+    "skip_children": true,
+    "changed_rust_files_passed": 2,
+    "native_windows_compilation_or_runtime_performed_locally": false
+  },
+  "installed_runtime_validation": {
+    "python": "3.14.7",
+    "mode": "root-transition-cancellation plan",
+    "implementation": "original CI wheel from artifact 16683953343",
+    "native": "original CI counterpart from artifact 16683953343",
+    "helper": "updated witness_fixture.py plus the other unchanged source helpers",
+    "wheel_sha256": "68848b6d3a4ab673654d158ae8c22ba4c59ee3bed7f0a70e58b1e637774e2100",
+    "native_sha256": "fc083179beb977d0b3e8137f199dfc81efbb659142f826545e4c823025df0856",
+    "complete_profiles": 10,
+    "public_witness_records_with_monotonic_stages": 2110,
+    "send_complete_records": 2110,
+    "original_client_deadline_seconds": 10,
+    "stderr_bytes": 0,
+    "result_file": "root-plan.RESULT.json.gz",
+    "uncompressed_result_sha256": "0fcda2ceae8a9e996368085bf45d233533e17102d7ff6703781d71f9e1f7bd18"
+  },
+  "scope": "Validates the diagnostic changes and retained installed-runtime behavior in this local environment. No established cause or resolution of the original intermittent Windows or hosted witness timeout."
+}

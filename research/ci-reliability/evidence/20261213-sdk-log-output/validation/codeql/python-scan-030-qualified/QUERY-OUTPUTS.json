@@ -1,0 +1,372 @@
+{
+  "query_count": 52,
+  "produced_count": 52,
+  "missing_query_outputs": [],
+  "query_inventory_sha256": "3a0466522155c2c1461eaa698a339f69857c2968207f53b4e3c9dedde40ba353",
+  "results": [
+    {
+      "query": "Security/CWE-113/HeaderInjection.ql",
+      "query_sha256": "df985199672cd89bc3f35f1e63296e7e007592ac0021f7e0ae139086fc617a35",
+      "result": "database/results/codeql/python-queries/Security/CWE-113/HeaderInjection.bqrs",
+      "result_bytes": 674,
+      "result_sha256": "cc98ee70241de42f42ce3033fc4c7f4d7de078f56e9f59f437c5536f6d0f5c65"
+    },
+    {
+      "query": "Security/CWE-1275/SameSiteNoneCookie.ql",
+      "query_sha256": "b6151d42e6ade87aa1930bc714952dbdf6ec824584a92e55499037963e2bd0df",
+      "result": "database/results/codeql/python-queries/Security/CWE-1275/SameSiteNoneCookie.bqrs",
+      "result_bytes": 525,
+      "result_sha256": "72cee53b2b3f1a3920883f03012629e618a706855f9e2c44a9db31ff3bfd9720"
+    },
+    {
+      "query": "Security/CWE-090/LdapInjection.ql",
+      "query_sha256": "b89601e211640f334e874bc69f049904777af3156ad8d64ed6ac398395cc18df",
+      "result": "database/results/codeql/python-queries/Security/CWE-090/LdapInjection.bqrs",
+      "result_bytes": 669,
+      "result_sha256": "82ff6e6aa2be7ab7a6a81e6eaca658bde47dd7dd3410d479d0b1642b76d1ee4d"
+    },
+    {
+      "query": "Security/CWE-022/PathInjection.ql",
+      "query_sha256": "c17ed4b748e8439666371723d7400aa6ae255219e20aedee73cd51f765505a74",
+      "result": "database/results/codeql/python-queries/Security/CWE-022/PathInjection.bqrs",
+      "result_bytes": 500073,
+      "result_sha256": "6286b37cd5e8eed44faf7d8c72adb31631ca6fbe82ba623031add35aee4882e3"
+    },
+    {
+      "query": "Security/CWE-078/CommandInjection.ql",
+      "query_sha256": "aaa9684ea22778f9bd8e032dc825adb7cf48f01203174c6e0b014b9d9ba1922c",
+      "result": "database/results/codeql/python-queries/Security/CWE-078/CommandInjection.bqrs",
+      "result_bytes": 167984,
+      "result_sha256": "f9f775c76716196c1b8c1cbab1e8503d6824cecc7d8bbf3757daf44ffffbe67c"
+    },
+    {
+      "query": "Security/CWE-502/UnsafeDeserialization.ql",
+      "query_sha256": "a9cfa1e6383c3ef48e0591a9d045747ead0ab3015fc689f7f1f3a19a79dda78f",
+      "result": "database/results/codeql/python-queries/Security/CWE-502/UnsafeDeserialization.bqrs",
+      "result_bytes": 671,
+      "result_sha256": "987411f3311afacb721425d0c60d5c8290049fe1bfcfda7d4a7a385646224d36"
+    },
+    {
+      "query": "Security/CWE-285/PamAuthorization.ql",
+      "query_sha256": "7a236dcd5e259612eb8c0b4d0572a9cfa5c9a6f930394ab3255ff0875a98183f",
+      "result": "database/results/codeql/python-queries/Security/CWE-285/PamAuthorization.bqrs",
+      "result_bytes": 659,
+      "result_sha256": "c0be8b2102943c1163bb2efd7dcabb350cc41bf6aa4fa09a1f926835beb94b65"
+    },
+    {
+      "query": "Security/CWE-312/CleartextStorage.ql",
+      "query_sha256": "b077ff7a3ed230a42671ae070a8bbb7d5ef45ebb8bbec4f138fc3e6b3cfefd0b",
+      "result": "database/results/codeql/python-queries/Security/CWE-312/CleartextStorage.bqrs",
+      "result_bytes": 1140,
+      "result_sha256": "1f2b587f91badeb5b5a8a8be05baa9e30ea77434d7c5611673a80644921297d1"
+    },
+    {
+      "query": "Security/CWE-312/CleartextLogging.ql",
+      "query_sha256": "4ccb5881bd1c8878323c9991abf11ac15ab77aeab057c64d3ba4ffcfe6eab067",
+      "result": "database/results/codeql/python-queries/Security/CWE-312/CleartextLogging.bqrs",
+      "result_bytes": 728,
+      "result_sha256": "e086892d676070a8d906c2d7651a0c7f26f8f9d78b6a656df4c91a6a9bf5cdcd"
+    },
+    {
+      "query": "Security/CWE-327/WeakSensitiveDataHashing.ql",
+      "query_sha256": "5b041fa825de718da4812eb371bc405e56626e6ae946e2a0ddc5cdf939cdd3a5",
+      "result": "database/results/codeql/python-queries/Security/CWE-327/WeakSensitiveDataHashing.bqrs",
+      "result_bytes": 1137,
+      "result_sha256": "8dc9ea60f720c3c28db6c0a031db515c83e33f64084feeca1023970d08a570dc"
+    },
+    {
+      "query": "Security/CWE-327/InsecureDefaultProtocol.ql",
+      "query_sha256": "bb51fe2c035a33e028a7bdf2d908436f2ac04e36e509d6f4f866b31ebb094635",
+      "result": "database/results/codeql/python-queries/Security/CWE-327/InsecureDefaultProtocol.bqrs",
+      "result_bytes": 538,
+      "result_sha256": "449c42634ecc73045c5be945113ab6ecb995a19e9716151c80113a543006ea82"
+    },
+    {
+      "query": "Security/CWE-327/InsecureProtocol.ql",
+      "query_sha256": "9c4b328ead3a353914eb709ea681189e2ad9ee3b3a497e11c8efd35a3476eff8",
+      "result": "database/results/codeql/python-queries/Security/CWE-327/InsecureProtocol.bqrs",
+      "result_bytes": 520,
+      "result_sha256": "bcee92e00251be3664f0319d3ab85e94802e989c63160c54273b4dd8fc7a2815"
+    },
+    {
+      "query": "Security/CWE-327/BrokenCryptoAlgorithm.ql",
+      "query_sha256": "e92f7d0d66eb5fc65cd71eb8de4b6ac01ad4fa28b89681ac0629a010bfb94a90",
+      "result": "database/results/codeql/python-queries/Security/CWE-327/BrokenCryptoAlgorithm.bqrs",
+      "result_bytes": 516,
+      "result_sha256": "742fcd039eef0a14bbcb6a2f8bea7589a8bcaf4d854c211bb5e096016bcbc515"
+    },
+    {
+      "query": "Security/CWE-116/BadTagFilter.ql",
+      "query_sha256": "92cd7184a4bbbf945b3b20084511410709e903f5dd042e71024df805f1ee0411",
+      "result": "database/results/codeql/python-queries/Security/CWE-116/BadTagFilter.bqrs",
+      "result_bytes": 618,
+      "result_sha256": "61467b67e924ae7598195bd353218d2afb2f78f5c4381e0ae973ebe67e40e66f"
+    },
+    {
+      "query": "Security/CWE-377/InsecureTemporaryFile.ql",
+      "query_sha256": "a88a290aad1257834c443530c02eb5d5d71eeea68054eeba56bfa74489765fd8",
+      "result": "database/results/codeql/python-queries/Security/CWE-377/InsecureTemporaryFile.bqrs",
+      "result_bytes": 472,
+      "result_sha256": "61c1ba77b5ea221bd274671a82813bd64907286870c9bfb8ea4576f669275df8"
+    },
+    {
+      "query": "Security/CWE-943/NoSqlInjection.ql",
+      "query_sha256": "96aa18cb2780dd320514371ff87d34053c09ec334ecd0363b2c44a2aa416af93",
+      "result": "database/results/codeql/python-queries/Security/CWE-943/NoSqlInjection.bqrs",
+      "result_bytes": 648,
+      "result_sha256": "2e9fce6b25834128fb2232decc248534411af57fcedd45b9270d945ce0802d19"
+    },
+    {
+      "query": "Security/CWE-094/CodeInjection.ql",
+      "query_sha256": "454599756d9c545c41ed8bf209694b1789ed3dd6529fb33bb48188c8c9c599f7",
+      "result": "database/results/codeql/python-queries/Security/CWE-094/CodeInjection.bqrs",
+      "result_bytes": 1266,
+      "result_sha256": "7da3507cc8a39e3328193192a6d891057721ca0d0d1a9166a09431cac4e6edcc"
+    },
+    {
+      "query": "Security/CWE-079/ReflectedXss.ql",
+      "query_sha256": "e4adc636c7f6293cdff16a58361acb6fba8a75089c777b01e95f4a34d7af76b4",
+      "result": "database/results/codeql/python-queries/Security/CWE-079/ReflectedXss.bqrs",
+      "result_bytes": 694,
+      "result_sha256": "9f7a4b6ba2f37b433e84a28acb05c06e063e0fc0882feafa64a79dd06ea1987c"
+    },
+    {
+      "query": "Security/CWE-074/TemplateInjection.ql",
+      "query_sha256": "256cb0700d0810562a9e6a79718c40a8861a60b80f1c5966c0ff70506ea6a714",
+      "result": "database/results/codeql/python-queries/Security/CWE-074/TemplateInjection.bqrs",
+      "result_bytes": 633,
+      "result_sha256": "61ef5694ef46c93c0307a80ea717d5d9bf2f2436262725e38c0e18db57af36ea"
+    },
+    {
+      "query": "Security/CWE-326/WeakCryptoKey.ql",
+      "query_sha256": "1b63e6bc162ddb230efdecc00bd707acfe168e03bdc59b84baf8810b9f0a55ce",
+      "result": "database/results/codeql/python-queries/Security/CWE-326/WeakCryptoKey.bqrs",
+      "result_bytes": 486,
+      "result_sha256": "21db956f306a94e1f27ce9ce77f16bb8c28d1129482013c79023aa93b452522b"
+    },
+    {
+      "query": "Security/CWE-730/RegexInjection.ql",
+      "query_sha256": "754404242499961e5c0991674cff8570dc929fab07281451db55ffd6ae067401",
+      "result": "database/results/codeql/python-queries/Security/CWE-730/RegexInjection.bqrs",
+      "result_bytes": 778,
+      "result_sha256": "55f84b09607367f3928c2ce24296a8ef615cdfcb503459525a67c95717b67456"
+    },
+    {
+      "query": "Security/CWE-730/ReDoS.ql",
+      "query_sha256": "2afabbf4abd63de7e2abf7915ad044f59c0a31c54caa89fa21a403d899a83ddc",
+      "result": "database/results/codeql/python-queries/Security/CWE-730/ReDoS.bqrs",
+      "result_bytes": 600,
+      "result_sha256": "94fda5846f80827f67f63663ad3beba5cb6b48243672729d248323d2dbfc23dd"
+    },
+    {
+      "query": "Security/CWE-730/PolynomialReDoS.ql",
+      "query_sha256": "24c03cf8cf70ff495c376df05be87e6e32117b4348c8bed7a0e1dc65ac8413f5",
+      "result": "database/results/codeql/python-queries/Security/CWE-730/PolynomialReDoS.bqrs",
+      "result_bytes": 381049,
+      "result_sha256": "a52155db866c98c7c4c203d9dc9416e5443140d00170413f63d74d1bfd2e9768"
+    },
+    {
+      "query": "Security/CWE-918/FullServerSideRequestForgery.ql",
+      "query_sha256": "f48ee50c0ccbce0df4f11d65b8db32851fc5baa9dc83150da02f190d67263cef",
+      "result": "database/results/codeql/python-queries/Security/CWE-918/FullServerSideRequestForgery.bqrs",
+      "result_bytes": 637,
+      "result_sha256": "51a76c6330be4b7b7e7469be099e0757d2585fd7ea609c3a2c1770f00850e52a"
+    },
+    {
+      "query": "Security/CWE-295/MissingHostKeyValidation.ql",
+      "query_sha256": "163a1e9f531d77b813e274f3e9f13a2a2acbd2ae2242fea0f3718ab6292757a5",
+      "result": "database/results/codeql/python-queries/Security/CWE-295/MissingHostKeyValidation.bqrs",
+      "result_bytes": 502,
+      "result_sha256": "bb3cf759648fcc108a2dbf1413e779a7dd98322bd21f7b2fddc8dce0bdd4697e"
+    },
+    {
+      "query": "Security/CVE-2018-1281/BindToAllInterfaces.ql",
+      "query_sha256": "a4650c1f958ed2d313d4df304d7b24cf798f0b7feb82d34b088297aed1070276",
+      "result": "database/results/codeql/python-queries/Security/CVE-2018-1281/BindToAllInterfaces.bqrs",
+      "result_bytes": 719,
+      "result_sha256": "bc5adfbb15d1569c5cb250a0a8c55d25b84bd6273356366a0495f289c048437f"
+    },
+    {
+      "query": "Security/CWE-643/XpathInjection.ql",
+      "query_sha256": "e706599804a3ed27229316b4f567f9bd0bdff70ea70713a3da302bc3dce131f7",
+      "result": "database/results/codeql/python-queries/Security/CWE-643/XpathInjection.bqrs",
+      "result_bytes": 673,
+      "result_sha256": "71b2039a0e9baa4ad7364927024f2103af50363cc9e67720b704e69d8e7b46f9"
+    },
+    {
+      "query": "Security/CWE-601/UrlRedirect.ql",
+      "query_sha256": "8fdc0bbe2c9ef375ef2d4c91cd96e2f43023b6718623696f245ca454f8de9d65",
+      "result": "database/results/codeql/python-queries/Security/CWE-601/UrlRedirect.bqrs",
+      "result_bytes": 656,
+      "result_sha256": "6d2ecbdaeedca560fa33cc81965273bae29f152f123e63b9685f358cb736331a"
+    },
+    {
+      "query": "Security/CWE-020/IncompleteUrlSubstringSanitization.ql",
+      "query_sha256": "c380b6869d4d260d28c7bf83b7e8154df57eb7b1e16c0462b73ea9acdade0fa5",
+      "result": "database/results/codeql/python-queries/Security/CWE-020/IncompleteUrlSubstringSanitization.bqrs",
+      "result_bytes": 566,
+      "result_sha256": "5116972bdf4c37f62349f2aa2a0e6aba32d3a1d0546b1f36c129df9fe90e7f2c"
+    },
+    {
+      "query": "Security/CWE-020/CookieInjection.ql",
+      "query_sha256": "a70232fea749c9f35b1e820446b56f032b12bb9b40cb8e46e4b2f7ffc0e43b51",
+      "result": "database/results/codeql/python-queries/Security/CWE-020/CookieInjection.bqrs",
+      "result_bytes": 641,
+      "result_sha256": "14db1ec615a12b67bf8e87ecc0cff2c7bdc020826c43e3ede7968f256676ba49"
+    },
+    {
+      "query": "Security/CWE-020/OverlyLargeRange.ql",
+      "query_sha256": "c5bb510cff407b218b4475199962a62d8b743bf3ebaa0773c346b1a68facaeb1",
+      "result": "database/results/codeql/python-queries/Security/CWE-020/OverlyLargeRange.bqrs",
+      "result_bytes": 606,
+      "result_sha256": "84543535cd787e52d77ec4e1992dc0e644f1c3648a847b02195edf83dd8077d8"
+    },
+    {
+      "query": "Security/CWE-020/IncompleteHostnameRegExp.ql",
+      "query_sha256": "dc3dce05ed196db572af0aa60c83e68d8300a48c133398d9fbe4d2abad004875",
+      "result": "database/results/codeql/python-queries/Security/CWE-020/IncompleteHostnameRegExp.bqrs",
+      "result_bytes": 632,
+      "result_sha256": "a0bee2a1b1b5c9761f95fd879b4ffdcff91cf5f750bffba01096665c8f0ea89d"
+    },
+    {
+      "query": "Security/CWE-215/FlaskDebug.ql",
+      "query_sha256": "d0daf1ec2a07b659f7c379707af95d1b08d0ceb5d6a64f0ac8539657daf5aefb",
+      "result": "database/results/codeql/python-queries/Security/CWE-215/FlaskDebug.bqrs",
+      "result_bytes": 522,
+      "result_sha256": "7c1adb8e5b1c4cca7e2ac9f8565e05e25aae983ef6a10863a7328c3dcf86b71b"
+    },
+    {
+      "query": "Security/CWE-209/StackTraceExposure.ql",
+      "query_sha256": "5ce3dd14b5d17d734433cf82fd70959dfae30bd708516b0289865490afaef087",
+      "result": "database/results/codeql/python-queries/Security/CWE-209/StackTraceExposure.bqrs",
+      "result_bytes": 808,
+      "result_sha256": "40d9e4574835071d365e8d1dbdffd136ed81cd74f0231a0037575837af3f935c"
+    },
+    {
+      "query": "Security/CWE-776/XmlBomb.ql",
+      "query_sha256": "f77996fa505e0ad2ebab9dcc774017ccc69fe22092042a45d54c10196d10d2ff",
+      "result": "database/results/codeql/python-queries/Security/CWE-776/XmlBomb.bqrs",
+      "result_bytes": 683,
+      "result_sha256": "8a67f638994ec3f19d1b04d9afd0b34b9bb138e646df360a042909351d901613"
+    },
+    {
+      "query": "Security/CWE-611/Xxe.ql",
+      "query_sha256": "f2a208b7f5f677a0799a01ed83615a53686c08091d699293a83ad314a17f22c9",
+      "result": "database/results/codeql/python-queries/Security/CWE-611/Xxe.bqrs",
+      "result_bytes": 648,
+      "result_sha256": "a2cb41704f574ddfa145c6f413f5d98c31234d512d59e2e7dbc6e422e83aaf5d"
+    },
+    {
+      "query": "Security/CWE-089/SqlInjection.ql",
+      "query_sha256": "e8324e568041a22d5d3a4ea21ef52ef791d67a699352273edda350caeca84964",
+      "result": "database/results/codeql/python-queries/Security/CWE-089/SqlInjection.bqrs",
+      "result_bytes": 663,
+      "result_sha256": "beb18c46e091e77aafeca74df6a365e5684417da6d983e2963708e9ede9e1ce8"
+    },
+    {
+      "query": "Security/CWE-614/InsecureCookie.ql",
+      "query_sha256": "14717b856128f0f5351cf55cb24f6d80286a0cbc3f8f1e68914bfd1222b71175",
+      "result": "database/results/codeql/python-queries/Security/CWE-614/InsecureCookie.bqrs",
+      "result_bytes": 501,
+      "result_sha256": "eaf77030056079e714a84f6fc98efb4b8d04378c75fd4f5dcc30c4658062c5ad"
+    },
+    {
+      "query": "Security/CWE-352/CSRFProtectionDisabled.ql",
+      "query_sha256": "c57fe039fa5b496722e9421e6a85fa8fd7e748c13cee781927d59c77f10ac5ea",
+      "result": "database/results/codeql/python-queries/Security/CWE-352/CSRFProtectionDisabled.bqrs",
+      "result_bytes": 560,
+      "result_sha256": "02a4a7fd372e7e205141c6ffd7faa201cfb70f04350080bf6fd6186509dde07f"
+    },
+    {
+      "query": "Security/CWE-1004/NonHttpOnlyCookie.ql",
+      "query_sha256": "53fddb0ef00dbcfb56f870cc59bbc0f49331d541eaf5f5f0c1602921fa9afed3",
+      "result": "database/results/codeql/python-queries/Security/CWE-1004/NonHttpOnlyCookie.bqrs",
+      "result_bytes": 544,
+      "result_sha256": "2c617a3c050a66b78f4759da20e02aaca658f12189c6b321f80fa0d352ccef25"
+    },
+    {
+      "query": "Expressions/UseofInput.ql",
+      "query_sha256": "f43c56680d01921b0d5daa96e9f4cf924a746cff3bf5482f69f0f72c17c3a0a8",
+      "result": "database/results/codeql/python-queries/Expressions/UseofInput.bqrs",
+      "result_bytes": 559,
+      "result_sha256": "2cc911a4904ba16ac36f21165af10ace57ec10c6250cdfae63b5a24f9fba2e79"
+    },
+    {
+      "query": "Security/CWE-022/TarSlip.ql",
+      "query_sha256": "7746314431d0c5f3b97cd6dfedfba6a2bf79bcc884ba6d7e7836c9f0aa1540ec",
+      "result": "database/results/codeql/python-queries/Security/CWE-022/TarSlip.bqrs",
+      "result_bytes": 763,
+      "result_sha256": "ef29e17b64eab40629925d35f5af4e2abca4a4a7f3e26ae8d7401630f603b72b"
+    },
+    {
+      "query": "Security/CWE-078/UnsafeShellCommandConstruction.ql",
+      "query_sha256": "d3e2a5c45764fe819fcf051d111f9cc1e6f02e2080b7e3ea98d06afcd0ead7fb",
+      "result": "database/results/codeql/python-queries/Security/CWE-078/UnsafeShellCommandConstruction.bqrs",
+      "result_bytes": 814,
+      "result_sha256": "ee2ffffe82562c1cc134fb10c4c6101c269a1ab16a6f6eed03b9f53494bec83e"
+    },
+    {
+      "query": "Security/CWE-732/WeakFilePermissions.ql",
+      "query_sha256": "2a4d7fbe409f3ef9f78de0e4f28a6902a7059886ba4cfe42938cce289a98080c",
+      "result": "database/results/codeql/python-queries/Security/CWE-732/WeakFilePermissions.bqrs",
+      "result_bytes": 2841,
+      "result_sha256": "329ded8dd81d58383f53f91138d17f1cf552dc9c686bc84bcdea35869150717b"
+    },
+    {
+      "query": "Security/CWE-117/LogInjection.ql",
+      "query_sha256": "6f2e3b0b563480a7d2d37d5be9771a913c6be47d1a6692bccbd7d4828fcd74c6",
+      "result": "database/results/codeql/python-queries/Security/CWE-117/LogInjection.bqrs",
+      "result_bytes": 639,
+      "result_sha256": "3560ad28811985f5c89bb948aabbdd0ed23047e99120bddb385c5c79705619b1"
+    },
+    {
+      "query": "Security/CWE-079/Jinja2WithoutEscaping.ql",
+      "query_sha256": "7491b58d2c777e20344205f5ba3c0d1dce5dfbfa2d78e926a50a54c48a3c5d6a",
+      "result": "database/results/codeql/python-queries/Security/CWE-079/Jinja2WithoutEscaping.bqrs",
+      "result_bytes": 531,
+      "result_sha256": "5eb1caec6507637e3a06f099f2c0716cedfd2141c7cab5d054601bed1b63dcaa"
+    },
+    {
+      "query": "Security/CWE-918/PartialServerSideRequestForgery.ql",
+      "query_sha256": "799f1218d22381ff7257e7cb3bc8f0cc4480208de3169ecb0cde2618031f69f6",
+      "result": "database/results/codeql/python-queries/Security/CWE-918/PartialServerSideRequestForgery.bqrs",
+      "result_bytes": 652,
+      "result_sha256": "96a00e0fe8eba55181b76b63e907aa3850adc487ba8c8fab9d8c652f524821be"
+    },
+    {
+      "query": "Security/CWE-295/RequestWithoutValidation.ql",
+      "query_sha256": "c5e08d2e6ed840065374248bab02215d2b6e0f3528b179ce390a7b594c6fe0c9",
+      "result": "database/results/codeql/python-queries/Security/CWE-295/RequestWithoutValidation.bqrs",
+      "result_bytes": 546,
+      "result_sha256": "bce7baee674f45abf5a81bf397b3944c260064dfc25e5b028df33a5681ed3dca"
+    },
+    {
+      "query": "Diagnostics/ExtractionWarnings.ql",
+      "query_sha256": "1eecf900bc0455bd085adac2d17fb8c9534f2367679d79606ad6b998a3914c92",
+      "result": "database/results/codeql/python-queries/Diagnostics/ExtractionWarnings.bqrs",
+      "result_bytes": 353,
+      "result_sha256": "86b102bbac1a3fd7c4fca3ed73978b79b05533fec2c628882a8ca0b831d78e16"
+    },
+    {
+      "query": "Diagnostics/ExtractedFiles.ql",
+      "query_sha256": "dce6ae0e023b57fbe4727e21387aac398808389f984c90f44506780bb2331515",
+      "result": "database/results/codeql/python-queries/Diagnostics/ExtractedFiles.bqrs",
+      "result_bytes": 268402,
+      "result_sha256": "6da7e3d3c18a7251bf932eb01b78c1965621262ae858f49247db1de744b128ef"
+    },
+    {
+      "query": "Summary/LinesOfCode.ql",
+      "query_sha256": "9806959e709d88210ba78e4eb8b804dc0a325ee71febd62067135a1614bb62db",
+      "result": "database/results/codeql/python-queries/Summary/LinesOfCode.bqrs",
+      "result_bytes": 560,
+      "result_sha256": "ada3def1c0cb823d964f8a2abbb5698aa317e8b6035d4c093b3a8f9bbd6a8576"
+    },
+    {
+      "query": "Summary/LinesOfUserCode.ql",
+      "query_sha256": "1a863fffefa1704a2b4cd02ceef8fe2394d855e9e02522567f28012706027a79",
+      "result": "database/results/codeql/python-queries/Summary/LinesOfUserCode.bqrs",
+      "result_bytes": 731,
+      "result_sha256": "e8e2c5613f097fd2fec66ad35afc8999cc59d42bebc1b6cb119faa6d3c1bf048"
+    }
+  ]
+}

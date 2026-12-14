@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import ast
 import dataclasses
+import json
 import os
 import pathlib
 import shutil
@@ -32,7 +33,7 @@ class CodeQLRustQualityTests(unittest.TestCase):
     def test_host_configuration_is_fixed_and_unknown_hosts_are_rejected(self) -> None:
         mac = codeql_rust_quality.hosted_configuration("darwin")
         self.assertEqual(mac.compiler_host, "aarch64-apple-darwin")
-        self.assertEqual(str(mac.codeql), "/Users/runner/hostedtoolcache/CodeQL/2.27.4/arm64/codeql/codeql")
+        self.assertEqual(str(mac.codeql), "/Users/runner/hostedtoolcache/CodeQL/2.27.7/arm64/codeql/codeql")
         self.assertEqual(str(mac.database), "/Users/runner/work/_temp/qperiapt-codeql-database/rust")
         self.assertEqual((mac.threads, mac.ram_mb), (2, 5500))
         with mock.patch.dict(os.environ, {"CODEQL_BINARY": "/untrusted/codeql", "RUNNER_TEMP": "/untrusted"}):
@@ -148,6 +149,41 @@ class CodeQLRustQualityTests(unittest.TestCase):
                     "categories do not sum to total",
                 ):
                     codeql_rust_quality.validate_quality(tracked, tracked, metrics)
+
+    def test_2276_hosted_type_census_requires_the_complete_partition(self) -> None:
+        fixtures = pathlib.Path(__file__).with_name("codeql-fixtures")
+        # Original hosted Metrics rows are retained byte-for-byte. These
+        # differences follow from the pinned upstream six-category partition;
+        # they are derived expectations, not rewritten hosted query output.
+        for target, escaping in (("native", 3150), ("wasm", 2751), ("windows", 2807)):
+            with self.subTest(target=target):
+                rows = json.loads(
+                    (fixtures / f"rust-metrics-2.27.6-{target}.json").read_bytes()
+                )
+                with self.assertRaisesRegex(
+                    codeql_rust_quality.CodeQLRustQualityError,
+                    "key mismatch.*type_escaping_parameter",
+                ):
+                    codeql_rust_quality._parse_metrics(rows)
+                completed = [*rows, ["type_escaping_parameter", escaping]]
+                metrics = codeql_rust_quality._parse_metrics(completed)
+                tracked = frozenset(
+                    f"crates/census/{index}.rs"
+                    for index in range(metrics["extracted_files"])
+                )
+                codeql_rust_quality.validate_extraction_quality(tracked, tracked, metrics)
+                for changed in ("type_escaping_parameter", "type_inference_inconsistencies"):
+                    altered = dict(metrics)
+                    altered[changed] += 1
+                    with self.assertRaisesRegex(
+                        codeql_rust_quality.CodeQLRustQualityError,
+                        "type inconsistency categories do not sum to total",
+                    ):
+                        codeql_rust_quality.validate_extraction_quality(tracked, tracked, altered)
+                with self.assertRaisesRegex(
+                    codeql_rust_quality.CodeQLRustQualityError, "key mismatch.*type_unknown"
+                ):
+                    codeql_rust_quality._parse_metrics([*completed, ["type_unknown", 1]])
 
     def test_metric_keys_types_and_duplicates_are_exact(self) -> None:
         rows = [[name, value] for name, value in clean_metrics().items()]
@@ -1758,8 +1794,8 @@ class CodeQLRustQualityTests(unittest.TestCase):
         tracked = codeql_rust_quality.tracked_rust_paths()
         pinned = codeql_rust_quality.pinned_archive_sources()
         self.assertEqual(len(pinned), 74)
-        self.assertEqual(len(tracked - pinned.keys()), 1188)
-        self.assertEqual(len(tracked), 1262)
+        self.assertEqual(len(tracked - pinned.keys()), 1192)
+        self.assertEqual(len(tracked), 1266)
         self.assertEqual(set(codeql_rust_quality.LATENCY_ARCHIVE_SOURCES), {
             "paper/continuity/artifacts/latency/harness/delivery/src/fixture.rs",
             "paper/continuity/artifacts/latency/harness/delivery/src/main.rs",
@@ -1780,7 +1816,14 @@ class CodeQLRustQualityTests(unittest.TestCase):
         report_sources = ("crates/q-periapt-cli/src/report_file/private_stage.rs",
                           "crates/q-periapt-cli/src/report_file/access_tests.rs")
         self.assertTrue(set(report_sources) <= tracked)
-        for relative in (*pinned, umask_test, *report_sources):
+        provider_source = "crates/q-periapt-rustls/src/ring_base.rs"
+        self.assertIn(provider_source, tracked)
+        owner_wait_sources = (
+            "research/continuity-identity-candidate/tests/owned_connection/process_wait.rs",
+            "research/continuity-identity-candidate/tests/process_wait.rs",
+        )
+        self.assertTrue(set(owner_wait_sources) <= tracked - pinned.keys())
+        for relative in (*pinned, umask_test, *report_sources, provider_source, *owner_wait_sources):
             with self.subTest(snapshot=relative), self.assertRaisesRegex(
                 codeql_rust_quality.CodeQLRustQualityError, "successfully extracted path set differs"
             ):

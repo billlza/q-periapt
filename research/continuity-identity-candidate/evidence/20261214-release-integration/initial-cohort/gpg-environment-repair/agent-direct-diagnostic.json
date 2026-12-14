@@ -1,0 +1,36 @@
+[
+  {
+    "label": "tmp",
+    "path": "/tmp/qg-43bqnpkh",
+    "uid": 1000,
+    "mode": "0o700",
+    "resolved": "/tmp/qg-43bqnpkh"
+  },
+  {
+    "label": "runtime",
+    "path": "/home/agent/.local/run",
+    "uid": 1000,
+    "mode": "0o755",
+    "resolved": "/home/agent/.local/run"
+  },
+  {
+    "local_unix_socket_error": "PermissionError(1, 'Operation not permitted')"
+  },
+  {
+    "command": [
+      "/usr/bin/gpg-agent",
+      "--homedir",
+      "/tmp/qg-43bqnpkh",
+      "--no-options",
+      "--verbose",
+      "--log-file",
+      "/tmp/qg-43bqnpkh/agent.log",
+      "--daemon",
+      "--no-detach"
+    ],
+    "exit": 2,
+    "stdout": "",
+    "stderr": "gpg-agent[6]: directory '/tmp/qg-43bqnpkh/private-keys-v1.d' created\n",
+    "agent_log": "2026-12-15 05:08:15 gpg-agent[6] can't create socket: Operation not permitted\n"
+  }
+]

@@ -1,0 +1,107 @@
+{
+  "android_system_server": {
+    "build_fingerprint": "google/sdk_gphone16k_x86_64/emu64xa16k:15/AE3A.240806.043/12960925:userdebug/dev-keys",
+    "disposition": "Preserve failure and retry this cold emulator job once when the workflow completes; no product-code root cause or fixed crash claim.",
+    "emulator_build_id": "16970787",
+    "emulator_version": "37.3.10.0",
+    "image_package": "system-images;android-35;google_apis_ps16k;x86_64",
+    "install_timeout_seconds": 120,
+    "kernel_build_date": "2024-10-18",
+    "kernel_release": "6.6.50-android15-8-g8adecb593e9b-ab12525588",
+    "memory_observation": {
+      "MemAvailable_before_kB": 2505120,
+      "MemTotal_kB": 4014392,
+      "SwapFree_before_kB": 3010768,
+      "SwapTotal_kB": 3010768,
+      "causation": "Memory-pressure messages are concurrent observations, not proof that memory pressure caused the ART null dereference.",
+      "lowmemorykiller_min_watermark_messages_present": true
+    },
+    "native_crash": {
+      "code": "SEGV_MAPERR",
+      "fault_address": "0x10",
+      "first_fatal_log_time": "12-13 21:56:05.908",
+      "libart_build_id": "e4a3c6c284a8b17d09fd84d661cf181b",
+      "path": [
+        "InstallPackageHelper.restoreAndPostInstall",
+        "performBackupManagerRestore",
+        "UserBackupManagerService.restoreAtInstall",
+        "TransportManager.getCurrentTransportClient",
+        "TransportManager.getRegisteredTransportEntryLocked",
+        "ART method resolution"
+      ],
+      "pid": 558,
+      "process": "system_server",
+      "signal": "SIGSEGV",
+      "thread": "PackageManager",
+      "tid": 623,
+      "top_frame": "art::mirror::Class::FindClassMethod"
+    },
+    "observed_failure": "adb streamed install returned package service Broken pipe (32); not an install deadline expiry",
+    "package_cleanup": "Package observed present after failed install; cleanup returned zero and confirmed three absent samples. This does not convert install failure to success.",
+    "page_size_bytes": 16384,
+    "pr": 220,
+    "prior_checks_passed": [
+      "SDK qualification",
+      "AAR ELF check",
+      "full AGP release build",
+      "APK signing",
+      "KVM check",
+      "runtime identity",
+      "four stable framework readiness samples"
+    ],
+    "run_id": "a65bab07d9275aa50d7a6e92302aae2a",
+    "smoke_application_or_instrumentation_launched": false,
+    "unchanged": [
+      "SDK consumers",
+      "GC selection",
+      "guest privileges",
+      "memory allocation",
+      "network deadline",
+      "framework/install deadlines",
+      "strict install success requirement",
+      "cleanup checks"
+    ]
+  },
+  "manifest_change_not_applied": {
+    "aosp_tag": "android-15.0.0_r1",
+    "limit": "This source inspection explains why a blind manifest change lacks support; it is not an exact-build disassembly or root-cause proof for the Google image.",
+    "reason": "allowBackup=false is not a demonstrated fix for this stack. Android 15 InstallPackageHelper still invokes restoreAtInstall; the backup service resolves the transport before later restore-policy checks.",
+    "sources": [
+      {
+        "git_blob": "b079fed65d5dbf3eac21216dd14291da6ca97832",
+        "url": "https://github.com/aosp-mirror/platform_frameworks_base/blob/android-15.0.0_r1/services/core/java/com/android/server/pm/InstallPackageHelper.java"
+      },
+      {
+        "git_blob": "ddccb3731cc1d457c9c402b5290a0d5cf2e0d0c0",
+        "url": "https://github.com/aosp-mirror/platform_frameworks_base/blob/android-15.0.0_r1/services/backup/java/com/android/server/backup/UserBackupManagerService.java"
+      }
+    ]
+  },
+  "maven": {
+    "cause": "Maven Central classpath POM HTTP 429 on all three configured attempts",
+    "changes_to_attempt_count_budget_classifier": false,
+    "disposition": "One exact-job rerun is justified after the parent workflow permits it; #240 also receives fresh CI with the separate supported code change. No rerun is claimed by this packet.",
+    "existing_total_budget_seconds": 900,
+    "product_gradle_tasks_started": false,
+    "prs": [
+      240,
+      230
+    ]
+  },
+  "parent_workflow_state_when_reviewed": {
+    "49152276792": {
+      "attempt": 1,
+      "conclusion": null,
+      "status": "queued",
+      "unfinished_jobs": 6
+    },
+    "49153160835": {
+      "attempt": 1,
+      "conclusion": null,
+      "status": "queued",
+      "unfinished_jobs": 6
+    },
+    "scope": "Read-only snapshot, not final workflow status. Exact-job reruns were not requested by this agent."
+  },
+  "schema": 1
+}
