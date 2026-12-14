@@ -1,0 +1,10 @@
+{
+  "original_packet": "/workspace/scratch/b667f0d3d636/codeql-review/20261214-eight-path-independent-review",
+  "archive": "INDEPENDENT_EIGHT_REVIEW.tar.gz",
+  "original_sha256sums_sha256": "481163ef8ccd1600039aaa50ebbc64c745f674075b3a355efe33a25a141d8981",
+  "annotation_count": 8,
+  "sarif_result_count": 15,
+  "thread_flow_count": 60,
+  "all_operation_lines_identical": true,
+  "note": "Archive preserves the independent reviewer packet bytes. Its original relative cross-references assume these two named packet directories are siblings."
+}

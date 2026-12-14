@@ -1,0 +1,10 @@
+{
+  "repository": "billlza/q-periapt",
+  "url": "https://github.com/billlza/q-periapt/settings/actions/runners",
+  "observation": "No self-hosted runners are configured.",
+  "visible_evidence": "  - heading \"跑步者\" [level=2]:\n    - link \"了解更多关于自托管运行器的信息\":\n      - generic: 了解更多关于自托管运行器的信息\n  - link \"新的自托管运行器\":\n    - generic: 新的自托管运行器\n  - heading \"未配置任何运行器。\" [level=3]:\n    - generic: 未配置任何运行器。",
+  "settings_changed": false,
+  "new_runners_registered": false,
+  "recorded_on": "2026-12-14",
+  "scope": "Repository self-hosted runner settings, read-only UI inspection; this does not enumerate every possible paid GitHub-hosted product."
+}

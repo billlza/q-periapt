@@ -1,0 +1,49 @@
+{
+  "head": "95b6b870017c982462bb3e949cae7274c4adf258",
+  "checkout_commit": "19fee5a243004055846806bdd08664c0d67df61e",
+  "tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+  "job": 152001454830,
+  "run": 49387228687,
+  "artifact": 16808665734,
+  "zip_sha256": "b270f4649ab1666b08e1e298f0451a3ba9fba7d378234a0e6dbf80d12c6724e9",
+  "cpu_models": [
+    "AMD EPYC 7763 64-Core Processor"
+  ],
+  "features": {
+    "avx2": 1,
+    "bmi2": 1,
+    "popcnt": 1,
+    "ssse3": 1,
+    "sse4.1": 1,
+    "avx512f": 0,
+    "avx512vl": 0,
+    "avx512dq": 0,
+    "native_admitted": 0
+  },
+  "failed_step": "Admit native CPU and OS features",
+  "qualification_benchmarks_executed": false,
+  "failure_class": "Runner lacks required native AVX-512 capabilities; hard admission stopped before qualification.",
+  "retained": [
+    "cpuinfo.txt",
+    "native-features.json",
+    "revisions.txt",
+    "compiler.txt",
+    "isa-probe.c"
+  ],
+  "runner_id": 1000119890,
+  "runner_name": "GitHub Actions 1000119890",
+  "runner_label": "ubuntu-24.04",
+  "logical_processor_count": 4,
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cpuinfo_avx512_flags": [],
+  "probe_compiled_successfully": true,
+  "workflow_status": "completed",
+  "workflow_conclusion": "failure",
+  "run_attempt": 1,
+  "artifact_name": "forward-ntt-native-avx512-1",
+  "artifact_name_template": "forward-ntt-native-avx512-${{ github.run_attempt }}",
+  "upload_condition": "always()",
+  "overwrite": false,
+  "strict_admission_unchanged": true,
+  "decision": "Target capability absent on this allocated shared host. A parent-initiated single-job retry may allocate another same-label host while retaining the full admission gate and a separate attempt-numbered artifact. This agent performed no retry."
+}

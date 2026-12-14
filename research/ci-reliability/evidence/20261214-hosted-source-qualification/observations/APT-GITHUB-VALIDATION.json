@@ -1,0 +1,64 @@
+{
+  "head": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+  "ci_checkout_commit": "698d5e3e8724f0d489ea17042a77296d3c2c01bc",
+  "source_tree": "f844fad22f7c597701b8fcd7393578d32d074171",
+  "source_binding": "GitHub-generated merge commit has main76519b35 and head6aec95d parents; its tree is exactly identical to the PR head tree.",
+  "artifact_id": 16804509987,
+  "zip_sha256": "8955ce0f2b966d1890ce17faa0522a9db058f37d9db1d7396cf86c323d122093",
+  "python": "3.14.7 (main, Aug  6 2026, 02:20:04) [GCC 11.4.0]",
+  "apt_cases": [
+    {
+      "test": "test_ci_apt.AptMirrorAcquisitionTests.test_all_mirrors_unavailable_is_failure",
+      "result": "ok"
+    },
+    {
+      "test": "test_ci_apt.AptMirrorAcquisitionTests.test_expired_signed_release_is_failure",
+      "result": "ok"
+    },
+    {
+      "test": "test_ci_apt.AptMirrorAcquisitionTests.test_invalid_signature_is_failure",
+      "result": "ok"
+    },
+    {
+      "test": "test_ci_apt.AptMirrorAcquisitionTests.test_package_hash_mismatch_is_failure",
+      "result": "ok"
+    },
+    {
+      "test": "test_ci_apt.AptMirrorAcquisitionTests.test_unavailable_primary_fetches_verified_package_from_secondary",
+      "result": "ok"
+    },
+    {
+      "test": "test_ci_apt.AptPrimaryAcquisitionTests.test_expired_release_stops_before_install",
+      "result": "ok"
+    },
+    {
+      "test": "test_ci_apt.AptPrimaryAcquisitionTests.test_future_release_stops_before_install",
+      "result": "ok"
+    },
+    {
+      "test": "test_ci_apt.AptPrimaryAcquisitionTests.test_invalid_signature_stops_before_install",
+      "result": "ok"
+    },
+    {
+      "test": "test_ci_apt.AptPrimaryAcquisitionTests.test_package_hash_mismatch_remains_failure",
+      "result": "ok"
+    },
+    {
+      "test": "test_ci_apt.AptPrimaryAcquisitionTests.test_partial_update_failure_is_not_retried_and_never_installs",
+      "result": "ok"
+    },
+    {
+      "test": "test_ci_apt.AptPrimaryAcquisitionTests.test_unsigned_release_stops_before_install",
+      "result": "ok"
+    },
+    {
+      "test": "test_ci_apt.AptPrimaryAcquisitionTests.test_verified_primary_package_ignores_unrelated_external_sources",
+      "result": "ok"
+    }
+  ],
+  "all_previous_apt_cases_passed": true,
+  "suite_summary": [
+    "Ran 4152 tests in 556.540s",
+    "OK (skipped=8)"
+  ]
+}

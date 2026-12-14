@@ -1,0 +1,912 @@
+{
+  "status": "Completed read-only classification of the 95b6 source snapshot; no source patch, new scan, test execution, query change or remote disposition occurred in this review phase. A separately authorized prospective patch may follow.",
+  "original_annotation_head": "5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f",
+  "original_scan_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+  "reviewed_published_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+  "reviewed_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+  "local_equivalent_commit": "e55dd651e990aef19d4fd8ebe382e80dc65555c5",
+  "annotation_count": 20,
+  "profile_result_counts": {
+    "16687955092": 20,
+    "16687476738": 19
+  },
+  "thread_flow_count": 150,
+  "classification_counts": {
+    "classified_false_positive_pending_disposition": 13,
+    "lifecycle_boundary_review_pending": 3,
+    "narrow_hardening_recommended": 4
+  },
+  "all_reported_operation_lines_identical": true,
+  "findings": [
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+        "start_line": 104,
+        "start_column": 25,
+        "end_line": 104,
+        "end_column": 42
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+        "line": 105,
+        "column": 25
+      },
+      "group": "marker-publication-controls",
+      "classification": "classified_false_positive_pending_disposition",
+      "operation_source_line": "assert_eq!(fs::read(path.join(stored))?, b\"original\");",
+      "operation_line_identical": true,
+      "independently_reviewed": false,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+        "start_line": 110,
+        "start_column": 22,
+        "end_line": 110,
+        "end_column": 37
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+        "line": 111,
+        "column": 22
+      },
+      "group": "marker-publication-controls",
+      "classification": "classified_false_positive_pending_disposition",
+      "operation_source_line": "fs::read(path.join(name))",
+      "operation_line_identical": true,
+      "independently_reviewed": false,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+        "start_line": 117,
+        "start_column": 22,
+        "end_line": 117,
+        "end_column": 37
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+        "line": 118,
+        "column": 22
+      },
+      "group": "marker-publication-controls",
+      "classification": "classified_false_positive_pending_disposition",
+      "operation_source_line": "fs::read(path.join(name))",
+      "operation_line_identical": true,
+      "independently_reviewed": false,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+        "start_line": 124,
+        "start_column": 25,
+        "end_line": 124,
+        "end_column": 40
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+        "line": 125,
+        "column": 25
+      },
+      "group": "marker-publication-controls",
+      "classification": "classified_false_positive_pending_disposition",
+      "operation_source_line": "assert_eq!(fs::read(path.join(name))?, b\"1\");",
+      "operation_line_identical": true,
+      "independently_reviewed": false,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+        "start_line": 131,
+        "start_column": 25,
+        "end_line": 131,
+        "end_column": 40
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+        "line": 132,
+        "column": 25
+      },
+      "group": "marker-publication-controls",
+      "classification": "classified_false_positive_pending_disposition",
+      "operation_source_line": "assert_eq!(fs::read(path.join(name))?, b\"1\");",
+      "operation_line_identical": true,
+      "independently_reviewed": false,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+        "start_line": 1144,
+        "start_column": 34,
+        "end_line": 1144,
+        "end_column": 41
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+        "line": 1161,
+        "column": 34
+      },
+      "group": "native-readiness-marker",
+      "classification": "lifecycle_boundary_review_pending",
+      "operation_source_line": "match fs::read_to_string(&marker) {",
+      "operation_line_identical": true,
+      "independently_reviewed": false,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+        "start_line": 1152,
+        "start_column": 36,
+        "end_line": 1152,
+        "end_column": 76
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+        "line": 1169,
+        "column": 36
+      },
+      "group": "native-failure-log",
+      "classification": "lifecycle_boundary_review_pending",
+      "operation_source_line": "fs::read_to_string(path.join(format!(\"peer-{attempt}.log\")))?",
+      "operation_line_identical": true,
+      "independently_reviewed": false,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+        "start_line": 1383,
+        "start_column": 15,
+        "end_line": 1383,
+        "end_column": 39
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+        "line": 1400,
+        "column": 15
+      },
+      "group": "role-conflict-controls",
+      "classification": "classified_false_positive_pending_disposition",
+      "operation_source_line": "fs::write(s.initiator.join(\"role\"), [2])?;",
+      "operation_line_identical": true,
+      "independently_reviewed": true,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+        "start_line": 1392,
+        "start_column": 15,
+        "end_line": 1392,
+        "end_column": 39
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+        "line": 1409,
+        "column": 15
+      },
+      "group": "role-conflict-controls",
+      "classification": "classified_false_positive_pending_disposition",
+      "operation_source_line": "fs::write(s.initiator.join(\"role\"), [1])?;",
+      "operation_line_identical": true,
+      "independently_reviewed": true,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/enrollment.rs",
+        "start_line": 96,
+        "start_column": 16,
+        "end_line": 96,
+        "end_column": 25
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/enrollment.rs",
+        "line": 96,
+        "column": 16
+      },
+      "group": "missing-enrollment-control",
+      "classification": "classified_false_positive_pending_disposition",
+      "operation_source_line": "fs::rename(&original, &retained)?;",
+      "operation_line_identical": true,
+      "independently_reviewed": true,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/enrollment.rs",
+        "start_line": 96,
+        "start_column": 27,
+        "end_line": 96,
+        "end_column": 36
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/enrollment.rs",
+        "line": 96,
+        "column": 27
+      },
+      "group": "missing-enrollment-control",
+      "classification": "classified_false_positive_pending_disposition",
+      "operation_source_line": "fs::rename(&original, &retained)?;",
+      "operation_line_identical": true,
+      "independently_reviewed": true,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/enrollment.rs",
+        "start_line": 98,
+        "start_column": 48,
+        "end_line": 98,
+        "end_column": 57
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/enrollment.rs",
+        "line": 98,
+        "column": 48
+      },
+      "group": "missing-enrollment-control",
+      "classification": "classified_false_positive_pending_disposition",
+      "operation_source_line": "let absent = matches!(fs::symlink_metadata(&original), Err(error) if error.kind() == io::ErrorKind::NotFound);",
+      "operation_line_identical": true,
+      "independently_reviewed": true,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/enrollment.rs",
+        "start_line": 99,
+        "start_column": 16,
+        "end_line": 99,
+        "end_column": 25
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/enrollment.rs",
+        "line": 99,
+        "column": 16
+      },
+      "group": "missing-enrollment-control",
+      "classification": "classified_false_positive_pending_disposition",
+      "operation_source_line": "fs::rename(&retained, &original)?;",
+      "operation_line_identical": true,
+      "independently_reviewed": true,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/enrollment.rs",
+        "start_line": 99,
+        "start_column": 27,
+        "end_line": 99,
+        "end_column": 36
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/enrollment.rs",
+        "line": 99,
+        "column": 27
+      },
+      "group": "missing-enrollment-control",
+      "classification": "classified_false_positive_pending_disposition",
+      "operation_source_line": "fs::rename(&retained, &original)?;",
+      "operation_line_identical": true,
+      "independently_reviewed": true,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+        "start_line": 268,
+        "start_column": 26,
+        "end_line": 268,
+        "end_column": 72
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+        "line": 271,
+        "column": 26
+      },
+      "group": "historical-enrollment-stdout",
+      "classification": "narrow_hardening_recommended",
+      "operation_source_line": "fs::read(path.join(format!(\"successor-{label}.stdout\")))?,",
+      "operation_line_identical": true,
+      "independently_reviewed": false,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 3,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+        "start_line": 343,
+        "start_column": 26,
+        "end_line": 343,
+        "end_column": 72
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+        "line": 346,
+        "column": 26
+      },
+      "group": "historical-enrollment-stdout",
+      "classification": "narrow_hardening_recommended",
+      "operation_source_line": "fs::read(path.join(format!(\"successor-{label}.stdout\")))?,",
+      "operation_line_identical": true,
+      "independently_reviewed": false,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 3,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+        "start_line": 14,
+        "start_column": 31,
+        "end_line": 14,
+        "end_column": 86
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+        "line": 14,
+        "column": 31
+      },
+      "group": "live-foreign-traffic-log",
+      "classification": "lifecycle_boundary_review_pending",
+      "operation_source_line": "let file = fs::File::open(path.join(format!(\"successor-traffic-{mode}.{stream}\")))?;",
+      "operation_line_identical": true,
+      "independently_reviewed": false,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+        "start_line": 570,
+        "start_column": 25,
+        "end_line": 570,
+        "end_column": 55
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+        "line": 570,
+        "column": 25
+      },
+      "group": "retired-signer-terminal",
+      "classification": "narrow_hardening_recommended",
+      "operation_source_line": "assert_eq!(fs::read(s.responder.join(\"signer.key\"))?, b\"QPSRET01\");",
+      "operation_line_identical": true,
+      "independently_reviewed": false,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 2,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+        "start_line": 774,
+        "start_column": 19,
+        "end_line": 774,
+        "end_column": 49
+      },
+      "current_location": {
+        "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+        "line": 774,
+        "column": 19
+      },
+      "group": "retired-signer-terminal",
+      "classification": "narrow_hardening_recommended",
+      "operation_source_line": "&fs::read(s.responder.join(\"signer.key\"))?,",
+      "operation_line_identical": true,
+      "independently_reviewed": false,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 2,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ]
+          ]
+        },
+        {
+          "artifact_id": "16687476738",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-identity-candidate/tests/owned_connection.rs",
+              572
+            ],
+            [
+              "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+              81
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "original_location": {
+        "path": "research/continuity-reference-app/src/test_support/library.rs",
+        "start_line": 13,
+        "start_column": 19,
+        "end_line": 13,
+        "end_column": 23
+      },
+      "current_location": {
+        "path": "research/continuity-reference-app/src/test_support/library.rs",
+        "line": 13,
+        "column": 19
+      },
+      "group": "explicit-public-fixture-output",
+      "classification": "classified_false_positive_pending_disposition",
+      "operation_source_line": ".open(path)",
+      "operation_line_identical": true,
+      "independently_reviewed": true,
+      "profiles": [
+        {
+          "artifact_id": "16687955092",
+          "thread_flow_count": 4,
+          "sources": [
+            [
+              "research/continuity-reference-app/src/auth/enrollment_tests/authority/cutover/fixtures.rs",
+              21
+            ],
+            [
+              "research/continuity-reference-app/src/witness/account_root_tests/process.rs",
+              17
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

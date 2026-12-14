@@ -1,0 +1,29 @@
+{
+  "head": "95b6b870017c982462bb3e949cae7274c4adf258",
+  "checkout_commit": "19fee5a243004055846806bdd08664c0d67df61e",
+  "tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+  "run": 49387228687,
+  "job": 152012596119,
+  "run_attempt": 2,
+  "runner_id": 1000119933,
+  "artifact": 16808948277,
+  "zip_sha256": "2f7d1e8a86cb3db628a40890f2e14e277e8888d9b2145a935140372da74ab926",
+  "cpu_models": [
+    "AMD EPYC 7763 64-Core Processor"
+  ],
+  "features": {
+    "avx2": 1,
+    "bmi2": 1,
+    "popcnt": 1,
+    "ssse3": 1,
+    "sse4.1": 1,
+    "avx512f": 0,
+    "avx512vl": 0,
+    "avx512dq": 0,
+    "native_admitted": 0
+  },
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "artifact_name": "forward-ntt-native-avx512-2",
+  "failure_class": "Native CPU/OS feature admission rejected; benchmark qualification steps not executed.",
+  "further_retries": false
+}

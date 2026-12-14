@@ -1,0 +1,77 @@
+{
+  "698d5e3e8724f0d489ea17042a77296d3c2c01bc": {
+    "sha": "698d5e3e8724f0d489ea17042a77296d3c2c01bc",
+    "node_id": "C_kwDOTD-aVdoAKDY5OGQ1ZTNlODcyNGYwZDQ4OWVhMTcwNDJhNzcyOTZkM2MyYzAxYmM",
+    "url": "https://api.github.com/repos/billlza/q-periapt/git/commits/698d5e3e8724f0d489ea17042a77296d3c2c01bc",
+    "html_url": "https://github.com/billlza/q-periapt/commit/698d5e3e8724f0d489ea17042a77296d3c2c01bc",
+    "author": {
+      "name": "月溅星河",
+      "email": "149552943+billlza@users.noreply.github.com",
+      "date": "2026-12-14T20:17:42Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-12-14T20:17:42Z"
+    },
+    "tree": {
+      "sha": "f844fad22f7c597701b8fcd7393578d32d074171",
+      "url": "https://api.github.com/repos/billlza/q-periapt/git/trees/f844fad22f7c597701b8fcd7393578d32d074171"
+    },
+    "message": "Merge 6aec95da7cd60236b869e738ec2137d0471cbeb5 into 76519b35dcc960c4266d757939a327fed090562f",
+    "parents": [
+      {
+        "sha": "76519b35dcc960c4266d757939a327fed090562f",
+        "url": "https://api.github.com/repos/billlza/q-periapt/git/commits/76519b35dcc960c4266d757939a327fed090562f",
+        "html_url": "https://github.com/billlza/q-periapt/commit/76519b35dcc960c4266d757939a327fed090562f"
+      },
+      {
+        "sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+        "url": "https://api.github.com/repos/billlza/q-periapt/git/commits/6aec95da7cd60236b869e738ec2137d0471cbeb5",
+        "html_url": "https://github.com/billlza/q-periapt/commit/6aec95da7cd60236b869e738ec2137d0471cbeb5"
+      }
+    ],
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJrIE7mCRC1aQ7uu5UhlAAAJT0QAFBOv3UedhG22uQdGkItAXE7\noOO8lCo4ORQbXPMJmjPkNym+u828oCPSTK5tc1b7TIzEhnc16s2szRJPf6DHtFc2\n50XiSj/d7vMpLkwTsSR8CwAE4emuHiP91WtJw0bLai8uTo03dkdMwfYMaiB9azE7\nuZWVC/GNT31brP2eNBq2mOF5cq2Erf+HgMqh5KKTnyPGsW46LvEb4Jnd2q35YZzp\nvlU0MwFyyBvTW6+SFVEB3H5lRDNBsXjjDglt2+qimQTHROBlQiefjMrJpQKWCJ4+\nmFylS1f2KNyec7ccUsySASoWc0N5IpEcjcC61ASt8Uo3cgaEISsC5Vhsob919FO9\nLsRPU2rQzAVPr4ZmUwnejTQ6PIlA9rMZVfrQgaJ/HHjjEzcnaNHlPHSlx6I+ZZmc\nvfdnISilEbepI/BG5t1mty9IVreq+iig7c7JtXSVb967zt5NWE/g10GKJp1y78XQ\nEEQ32jmRAdP6VZwPKxQWB3+lhYNZY5MX4bVhQeHf8MecCLezwPHURwe6KwgSLf5r\nPG3BBi/x02MSohCE+uXiqj+bL5ulfir5BEeVCjdpz+c4wE0hJSZceK8iMQi7gK7s\ni+q4iYHQwquSR6uJmRfzgmWO42GBlM6ZlgWE4yVdWcQmxYODDlUezDlQuxfc0Map\nPEaUqVi+ZtXad98idm75\n=tQJa\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree f844fad22f7c597701b8fcd7393578d32d074171\nparent 76519b35dcc960c4266d757939a327fed090562f\nparent 6aec95da7cd60236b869e738ec2137d0471cbeb5\nauthor 月溅星河 <149552943+billlza@users.noreply.github.com> 1797279462 +0000\ncommitter GitHub <noreply@github.com> 1797279462 +0000\n\nMerge 6aec95da7cd60236b869e738ec2137d0471cbeb5 into 76519b35dcc960c4266d757939a327fed090562f\n",
+      "verified_at": "2026-12-14T20:17:43Z"
+    }
+  },
+  "6aec95da7cd60236b869e738ec2137d0471cbeb5": {
+    "sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+    "node_id": "C_kwDOTD-aVdoAKDZhZWM5NWRhN2NkNjAyMzZiODY5ZTczOGVjMjEzN2QwNDcxY2JlYjU",
+    "url": "https://api.github.com/repos/billlza/q-periapt/git/commits/6aec95da7cd60236b869e738ec2137d0471cbeb5",
+    "html_url": "https://github.com/billlza/q-periapt/commit/6aec95da7cd60236b869e738ec2137d0471cbeb5",
+    "author": {
+      "name": "月溅星河",
+      "email": "149552943+billlza@users.noreply.github.com",
+      "date": "2026-12-14T20:17:29Z"
+    },
+    "committer": {
+      "name": "月溅星河",
+      "email": "149552943+billlza@users.noreply.github.com",
+      "date": "2026-12-14T20:17:29Z"
+    },
+    "tree": {
+      "sha": "f844fad22f7c597701b8fcd7393578d32d074171",
+      "url": "https://api.github.com/repos/billlza/q-periapt/git/trees/f844fad22f7c597701b8fcd7393578d32d074171"
+    },
+    "message": "Bind fixture executables and qualify the CodeQL security update\n\nBind the process-wait helper to its compiler-selected executable, keep the original timeout/cleanup contract, and update production CodeQL to CLI 2.27.7 and Action v4.39.7 with independently recomputed runtime and query identities. Keep all query and complete source-coverage gates.\n\nRetain original Windows qualification, Android failure diagnostics, independent security review, and combined-source validation evidence. The 539 combined Python contracts and three process-wait runtime tests pass; host-denied AF_UNIX sockets block 12 local APT fixtures, which remain enabled unchanged for GitHub CI.",
+    "parents": [
+      {
+        "sha": "0c1ea5c1a1726481b9c33744c98315e1a278e1a8",
+        "url": "https://api.github.com/repos/billlza/q-periapt/git/commits/0c1ea5c1a1726481b9c33744c98315e1a278e1a8",
+        "html_url": "https://github.com/billlza/q-periapt/commit/0c1ea5c1a1726481b9c33744c98315e1a278e1a8"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  }
+}

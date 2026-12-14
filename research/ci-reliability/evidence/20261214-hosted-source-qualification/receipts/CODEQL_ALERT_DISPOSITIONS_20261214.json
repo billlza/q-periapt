@@ -1,0 +1,57 @@
+{
+  "repository": "billlza/q-periapt",
+  "evidence_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+  "evidence_url": "https://github.com/billlza/q-periapt/tree/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/evidence/20261214-command-argument-triage",
+  "dispositions": [
+    {
+      "id": 2239,
+      "path": "publication.rs",
+      "line": 108,
+      "reason": "publication.rs:108：--enrollment-parent 的独立路径参数；已核对 C/Kotlin/Swift 接收端，不作命令解释，Kotlin 保留 \"$@\"。数据流与接收端证据：https://github.com/billlza/q-periapt/tree/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/evidence/20261214-command-argument-triage",
+      "status": "dismissed_false_positive",
+      "confirmation": "  - 'heading \"不受控制的命令行 # 2239\" [level=1]':\n  - button \"重新打开提醒\":\n  - generic: 已关闭\n  - generic: 误报\n  - generic: Publication.rs:108：--enrollment-parent 的独立路径参数；已核对 C/Kotlin/Swift 接收端，不作命令解释，Kotlin 保留\"$@\"。数据流与接收端证据：https://github.com/billlza/q-periapt/tree/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/evidence/20261214-command-argument-triage"
+    },
+    {
+      "id": 2238,
+      "path": "publication.rs",
+      "line": 111,
+      "reason": "publication.rs:111：固定操作后的单个目录 argv；C/Kotlin/Swift 接收端按路径读取，未交给命令解析器，Kotlin 保留 \"$@\"。原始流与接收端证据：https://github.com/billlza/q-periapt/tree/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/evidence/20261214-command-argument-triage",
+      "status": "dismissed_false_positive",
+      "confirmation": "  - 'heading \"不受控制的命令行 # 2238\" [level=1]':\n  - button \"重新打开提醒\":\n  - generic: 已关闭\n  - generic: 误报\n  - generic: Publication.rs:111：固定操作后的单个目录argv；C/Kotlin/Swift接收端按路径读取，未迁移命令解析器，Kotlin 保留“$@”。原始流与接收端证据：https://github.com/billlza/q-periapt/tree/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/evidence/20261214-command-argument-triage"
+    },
+    {
+      "id": 2223,
+      "path": "replacement.rs",
+      "line": 26,
+      "reason": "replacement.rs:26：enrollment 操作后的独立目录参数；操作来自固定测试调用，C/Kotlin/Swift 接收端只按路径读取，不解释为命令。逐项数据流与接收端证据：https://github.com/billlza/q-periapt/tree/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/evidence/20261214-command-argument-triage",
+      "status": "dismissed_false_positive",
+      "confirmation": "  - 'heading \"不受控制的命令行 # 2223\" [level=1]':\n  - button \"重新打开提醒\":\n  - generic: 已关闭\n  - generic: 误报\n  - generic: replacement.rs:26：enrollment 操作后的独立目录参数；操作来自固定测试调用，C/Kotlin/Swift 接收端仅按路径读取，不解释为命令。逐项数据流与接收端证据：https://github.com/billlza/q-periapt/tree/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/evidence/20261214-command-argument-triage"
+    },
+    {
+      "id": 2233,
+      "path": "retirement.rs",
+      "line": 49,
+      "reason": "retirement.rs:49：--enrollment-parent 后的独立目录 argv；固定 C/Kotlin/Swift 接收端按路径消费，未传给命令解析器。原始 SARIF、接收端及模型证据：https://github.com/billlza/q-periapt/tree/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/evidence/20261214-command-argument-triage",
+      "status": "dismissed_false_positive",
+      "confirmation": "  - 'heading \"不受控制的命令行 # 2233\" [level=1]':\n  - button \"重新打开提醒\":\n  - generic: 已关闭\n  - generic: 误报\n  - generic: 退休.rs:49：--enrollment-parent后的独立目录argv；固定C/Kotlin/Swift接收端按消费路径，未传给命令解析器。 SARIF、接收端及模型证据：https://github.com/billlza/q-periapt/tree/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/evidence/20261214-command-argument-triage"
+    },
+    {
+      "id": 2234,
+      "path": "retirement.rs",
+      "line": 57,
+      "reason": "retirement.rs:57：固定 serve 操作后的单个目录参数；C/Kotlin/Swift 接收端按数据路径消费，不形成命令文本或额外选项。数据流与三种接收端证据：https://github.com/billlza/q-periapt/tree/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/evidence/20261214-command-argument-triage",
+      "status": "dismissed_false_positive",
+      "confirmation": "  - 'heading \"不受控制的命令行 # 2234\" [level=1]':\n  - button \"重新打开提醒\":\n  - generic: 已关闭\n  - generic: 误报\n  - generic: 退休.rs:57：固定服务操作后的单个目录参数；C/Kotlin/Swift接收端按数据路径消费，不形成命令文本或其他选项。数据流与接收端明显：https://github.com/billlza/q-periapt/tree/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/evidence/20261214-command-argument-triage"
+    },
+    {
+      "id": 2215,
+      "path": "retirement.rs",
+      "line": 360,
+      "reason": "retirement.rs:360：固定 retired 操作后的独立目录 argv；已核对 C/Kotlin/Swift 接收端及启动器，路径不被命令解释，参数边界保持。数据流与接收端证据：https://github.com/billlza/q-periapt/tree/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/evidence/20261214-command-argument-triage",
+      "status": "dismissed_false_positive",
+      "confirmation": "  - 'heading \"不受控制的命令行 # 2215\" [level=1]':\n  - button \"重新打开提醒\":\n  - generic: 已关闭\n  - generic: 误报\n  - generic: 退休.rs:360：固定退休操作后的独立目录argv；已对C/Kotlin/Swift核对接收端及启动器，路径不被命令解释，参数边界保持。数据流与接收端证据：https://github.com/billlza/q-periapt/tree/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/evidence/20261214-command-argument-triage"
+    }
+  ],
+  "recorded_at_utc": "2026-12-14T21:08:34Z",
+  "note": "Live GitHub UI confirmations. Confirmation text is rendered by the browser's automatic Chinese translation; reason is the exact submitted text. No scan queries, SARIF results, policies or source heads were changed by these dispositions."
+}

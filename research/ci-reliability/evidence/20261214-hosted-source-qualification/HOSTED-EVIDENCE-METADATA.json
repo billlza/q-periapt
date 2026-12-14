@@ -1,0 +1,649 @@
+{
+  "schema": 1,
+  "observed_at_utc": "2026-12-14 21:16:51 UTC",
+  "repository": "billlza/q-periapt",
+  "scope": "Small immutable hosted qualification packet. Public GitHub metadata only; no temporary or signed download URLs. PR240 is a release integration candidate, not the current main commit.",
+  "artifacts": [
+    {
+      "label": "artifact_tooling",
+      "local_original_zip": "/workspace/scratch/b667f0d3d636/pr-triage/ci-6aec95d/artifact-tooling-checks-16804509987.zip",
+      "execution_attempt": 1,
+      "source": {
+        "pull_request": 240,
+        "head": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+        "checkout_commit": "698d5e3e8724f0d489ea17042a77296d3c2c01bc",
+        "tree": "f844fad22f7c597701b8fcd7393578d32d074171",
+        "target_branch": "main",
+        "base": "76519b35dcc960c4266d757939a327fed090562f",
+        "binding": "GitHub synthetic merge checkout has exactly the same tree as the PR head; head is not yet merged into main."
+      },
+      "artifact": {
+        "id": 16804509987,
+        "name": "artifact-tooling-checks",
+        "size_in_bytes": 107354,
+        "digest": "sha256:8955ce0f2b966d1890ce17faa0522a9db058f37d9db1d7396cf86c323d122093",
+        "created_at": "2026-12-14T20:37:47Z",
+        "updated_at": "2026-12-14T20:37:47Z",
+        "expires_at": "2027-03-14T20:17:45Z",
+        "expired": false,
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16804509987",
+        "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16804509987/zip",
+        "workflow_run": {
+          "id": 49383006591,
+          "repository_id": 1279236693,
+          "head_repository_id": 1279236693,
+          "head_branch": "maintenance/release-ci-recovery",
+          "head_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5"
+        }
+      },
+      "job": {
+        "id": 151986452665,
+        "run_id": 49383006591,
+        "run_attempt": 1,
+        "name": "check",
+        "head_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-14T20:17:46Z",
+        "started_at": "2026-12-14T20:21:34Z",
+        "completed_at": "2026-12-14T20:43:30Z",
+        "runner_id": 1000119824,
+        "runner_name": "GitHub Actions 1000119824",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "labels": [
+          "ubuntu-22.04"
+        ],
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/49383006591/job/151986452665",
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/151986452665"
+      },
+      "run_observed": {
+        "id": 49383006591,
+        "name": "ci",
+        "event": "pull_request",
+        "head_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+        "head_branch": "maintenance/release-ci-recovery",
+        "run_attempt": 1,
+        "created_at": "2026-12-14T20:17:45Z",
+        "updated_at": "2026-12-14T20:17:46Z",
+        "run_started_at": "2026-12-14T20:17:45Z",
+        "status": "queued",
+        "conclusion": null,
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/49383006591",
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/49383006591",
+        "path": ".github/workflows/ci.yml"
+      },
+      "claim": "4152 tests; 8 pre-existing skips; all 12 previously host-blocked APT cases passed."
+    },
+    {
+      "label": "codeql_native",
+      "local_original_zip": "/workspace/scratch/b667f0d3d636/pr-triage/ci-6aec95d/codeql-native-16807327150.zip",
+      "execution_attempt": 1,
+      "source": {
+        "pull_request": 240,
+        "head": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+        "checkout_commit": "698d5e3e8724f0d489ea17042a77296d3c2c01bc",
+        "tree": "f844fad22f7c597701b8fcd7393578d32d074171",
+        "target_branch": "main",
+        "base": "76519b35dcc960c4266d757939a327fed090562f",
+        "binding": "GitHub synthetic merge checkout has exactly the same tree as the PR head; head is not yet merged into main."
+      },
+      "artifact": {
+        "id": 16807327150,
+        "name": "codeql-rust-profile-native-1",
+        "size_in_bytes": 1069063,
+        "digest": "sha256:021453c798a7157c9a6c273ad518edc29698b6612238ebf8d9311a66ba252a8e",
+        "created_at": "2026-12-14T20:46:05Z",
+        "updated_at": "2026-12-14T20:46:05Z",
+        "expires_at": "2026-12-28T20:46:05Z",
+        "expired": false,
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16807327150",
+        "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16807327150/zip",
+        "workflow_run": {
+          "id": 49383006527,
+          "repository_id": 1279236693,
+          "head_repository_id": 1279236693,
+          "head_branch": "maintenance/release-ci-recovery",
+          "head_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5"
+        }
+      },
+      "job": {
+        "id": 151986441675,
+        "run_id": 49383006527,
+        "run_attempt": 1,
+        "name": "Analyze Rust (native)",
+        "head_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-14T20:17:45Z",
+        "started_at": "2026-12-14T20:17:49Z",
+        "completed_at": "2026-12-14T20:46:12Z",
+        "runner_id": 1000119810,
+        "runner_name": "GitHub Actions 1000119810",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/49383006527/job/151986441675",
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/151986441675"
+      },
+      "run_observed": {
+        "id": 49383006527,
+        "name": "CodeQL",
+        "event": "pull_request",
+        "head_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+        "head_branch": "maintenance/release-ci-recovery",
+        "run_attempt": 1,
+        "created_at": "2026-12-14T20:17:44Z",
+        "updated_at": "2026-12-14T20:17:44Z",
+        "run_started_at": "2026-12-14T20:17:44Z",
+        "status": "queued",
+        "conclusion": null,
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/49383006527",
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/49383006527",
+        "path": ".github/workflows/codeql.yml"
+      },
+      "claim": "CodeQL 2.27.7; 1266 successfully extracted files; zero extraction errors/warnings; all 40 official selected Rust queries complete."
+    },
+    {
+      "label": "codeql_wasm",
+      "local_original_zip": "/workspace/scratch/b667f0d3d636/pr-triage/ci-6aec95d/codeql-wasm-16807313636.zip",
+      "execution_attempt": 1,
+      "source": {
+        "pull_request": 240,
+        "head": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+        "checkout_commit": "698d5e3e8724f0d489ea17042a77296d3c2c01bc",
+        "tree": "f844fad22f7c597701b8fcd7393578d32d074171",
+        "target_branch": "main",
+        "base": "76519b35dcc960c4266d757939a327fed090562f",
+        "binding": "GitHub synthetic merge checkout has exactly the same tree as the PR head; head is not yet merged into main."
+      },
+      "artifact": {
+        "id": 16807313636,
+        "name": "codeql-rust-profile-wasm-1",
+        "size_in_bytes": 896401,
+        "digest": "sha256:dec8eed6d4ae4b02cf79e6499fa21ebbb12cfeb864df125735bb300fb2c3caf9",
+        "created_at": "2026-12-14T20:46:21Z",
+        "updated_at": "2026-12-14T20:46:21Z",
+        "expires_at": "2026-12-28T20:46:19Z",
+        "expired": false,
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16807313636",
+        "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16807313636/zip",
+        "workflow_run": {
+          "id": 49383006527,
+          "repository_id": 1279236693,
+          "head_repository_id": 1279236693,
+          "head_branch": "maintenance/release-ci-recovery",
+          "head_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5"
+        }
+      },
+      "job": {
+        "id": 151986441742,
+        "run_id": 49383006527,
+        "run_attempt": 1,
+        "name": "Analyze Rust (wasm)",
+        "head_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-14T20:17:45Z",
+        "started_at": "2026-12-14T20:17:49Z",
+        "completed_at": "2026-12-14T20:46:31Z",
+        "runner_id": 1000119811,
+        "runner_name": "GitHub Actions 1000119811",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/49383006527/job/151986441742",
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/151986441742"
+      },
+      "run_observed": {
+        "id": 49383006527,
+        "name": "CodeQL",
+        "event": "pull_request",
+        "head_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+        "head_branch": "maintenance/release-ci-recovery",
+        "run_attempt": 1,
+        "created_at": "2026-12-14T20:17:44Z",
+        "updated_at": "2026-12-14T20:17:44Z",
+        "run_started_at": "2026-12-14T20:17:44Z",
+        "status": "queued",
+        "conclusion": null,
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/49383006527",
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/49383006527",
+        "path": ".github/workflows/codeql.yml"
+      },
+      "claim": "CodeQL 2.27.7; 1266 successfully extracted files; zero extraction errors/warnings; all 40 official selected Rust queries complete."
+    },
+    {
+      "label": "codeql_windows",
+      "local_original_zip": "/workspace/scratch/b667f0d3d636/pr-triage/ci-6aec95d/codeql-windows-16806879556.zip",
+      "execution_attempt": 1,
+      "source": {
+        "pull_request": 240,
+        "head": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+        "checkout_commit": "698d5e3e8724f0d489ea17042a77296d3c2c01bc",
+        "tree": "f844fad22f7c597701b8fcd7393578d32d074171",
+        "target_branch": "main",
+        "base": "76519b35dcc960c4266d757939a327fed090562f",
+        "binding": "GitHub synthetic merge checkout has exactly the same tree as the PR head; head is not yet merged into main."
+      },
+      "artifact": {
+        "id": 16806879556,
+        "name": "codeql-rust-profile-windows-1",
+        "size_in_bytes": 998184,
+        "digest": "sha256:3ab721a72375e91095f0e7fd19440fc28ac0e9da9bbdeed307634673cbd04476",
+        "created_at": "2026-12-14T20:44:00Z",
+        "updated_at": "2026-12-14T20:44:00Z",
+        "expires_at": "2026-12-28T20:43:59Z",
+        "expired": false,
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16806879556",
+        "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16806879556/zip",
+        "workflow_run": {
+          "id": 49383006527,
+          "repository_id": 1279236693,
+          "head_repository_id": 1279236693,
+          "head_branch": "maintenance/release-ci-recovery",
+          "head_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5"
+        }
+      },
+      "job": {
+        "id": 151986442193,
+        "run_id": 49383006527,
+        "run_attempt": 1,
+        "name": "Analyze Rust (windows)",
+        "head_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-14T20:17:45Z",
+        "started_at": "2026-12-14T20:17:49Z",
+        "completed_at": "2026-12-14T20:44:06Z",
+        "runner_id": 1000119812,
+        "runner_name": "GitHub Actions 1000119812",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/49383006527/job/151986442193",
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/151986442193"
+      },
+      "run_observed": {
+        "id": 49383006527,
+        "name": "CodeQL",
+        "event": "pull_request",
+        "head_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+        "head_branch": "maintenance/release-ci-recovery",
+        "run_attempt": 1,
+        "created_at": "2026-12-14T20:17:44Z",
+        "updated_at": "2026-12-14T20:17:44Z",
+        "run_started_at": "2026-12-14T20:17:44Z",
+        "status": "queued",
+        "conclusion": null,
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/49383006527",
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/49383006527",
+        "path": ".github/workflows/codeql.yml"
+      },
+      "claim": "CodeQL 2.27.7; 1266 successfully extracted files; zero extraction errors/warnings; all 40 official selected Rust queries complete. Raw SARIF retains existing findings."
+    },
+    {
+      "label": "codeql_java_kotlin",
+      "local_original_zip": "/workspace/scratch/b667f0d3d636/pr-triage/ci-6aec95d/codeql-java-kotlin-16806185334.zip",
+      "execution_attempt": 1,
+      "source": {
+        "pull_request": 240,
+        "head": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+        "checkout_commit": "698d5e3e8724f0d489ea17042a77296d3c2c01bc",
+        "tree": "f844fad22f7c597701b8fcd7393578d32d074171",
+        "target_branch": "main",
+        "base": "76519b35dcc960c4266d757939a327fed090562f",
+        "binding": "GitHub synthetic merge checkout has exactly the same tree as the PR head; head is not yet merged into main."
+      },
+      "artifact": {
+        "id": 16806185334,
+        "name": "codeql-results-java-kotlin-49383006527-1",
+        "size_in_bytes": 110075,
+        "digest": "sha256:2623bd396626415d876f2bb44aa59cc632361853892b440726d42fc33931b4b6",
+        "created_at": "2026-12-14T20:21:22Z",
+        "updated_at": "2026-12-14T20:21:22Z",
+        "expires_at": "2026-12-28T20:21:21Z",
+        "expired": false,
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16806185334",
+        "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16806185334/zip",
+        "workflow_run": {
+          "id": 49383006527,
+          "repository_id": 1279236693,
+          "head_repository_id": 1279236693,
+          "head_branch": "maintenance/release-ci-recovery",
+          "head_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5"
+        }
+      },
+      "job": {
+        "id": 151986441844,
+        "run_id": 49383006527,
+        "run_attempt": 1,
+        "name": "Analyze (java-kotlin)",
+        "head_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-14T20:17:45Z",
+        "started_at": "2026-12-14T20:18:21Z",
+        "completed_at": "2026-12-14T20:21:29Z",
+        "runner_id": 1000119817,
+        "runner_name": "GitHub Actions 1000119817",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "labels": [
+          "ubuntu-latest"
+        ],
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/49383006527/job/151986441844",
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/151986441844"
+      },
+      "run_observed": {
+        "id": 49383006527,
+        "name": "CodeQL",
+        "event": "pull_request",
+        "head_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+        "head_branch": "maintenance/release-ci-recovery",
+        "run_attempt": 1,
+        "created_at": "2026-12-14T20:17:44Z",
+        "updated_at": "2026-12-14T20:17:44Z",
+        "run_started_at": "2026-12-14T20:17:44Z",
+        "status": "queued",
+        "conclusion": null,
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/49383006527",
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/49383006527",
+        "path": ".github/workflows/codeql.yml"
+      },
+      "claim": "CodeQL 2.27.7 with actual Kotlin JVM plugin 2.4.21 from bound source; gradle test and analysis succeeded. Gradle embedded Kotlin 2.4.10 is not the project's plugin. No 2.5.0 claim."
+    },
+    {
+      "label": "ntt_compare",
+      "local_original_zip": "/workspace/scratch/b667f0d3d636/pr-triage/ci-6aec95d/pr228-ntt-compare-16805949467.zip",
+      "execution_attempt": 1,
+      "source": {
+        "pull_request": 228,
+        "head": "95b6b870017c982462bb3e949cae7274c4adf258",
+        "checkout_commit": "19fee5a243004055846806bdd08664c0d67df61e",
+        "tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+        "target_branch": "development/0.3.0",
+        "base": "9708dab50abc86657f44e474d4f2c4e18a4b1101",
+        "binding": "GitHub synthetic merge checkout has exactly the same tree as the draft PR head."
+      },
+      "artifact": {
+        "id": 16805949467,
+        "name": "forward-ntt-linux-x86-64",
+        "size_in_bytes": 31136,
+        "digest": "sha256:4e84fbdced3d2de55259a61b27a5d9d823f1b11b276082246ead87a49f08ad0c",
+        "created_at": "2026-12-14T20:46:13Z",
+        "updated_at": "2026-12-14T20:46:13Z",
+        "expires_at": "2027-03-14T20:38:34Z",
+        "expired": false,
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16805949467",
+        "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16805949467/zip",
+        "workflow_run": {
+          "id": 49387228687,
+          "repository_id": 1279236693,
+          "head_repository_id": 1279236693,
+          "head_branch": "performance/codeql-ntt-030",
+          "head_sha": "95b6b870017c982462bb3e949cae7274c4adf258"
+        }
+      },
+      "job": {
+        "id": 152001454394,
+        "run_id": 49387228687,
+        "run_attempt": 1,
+        "name": "compare",
+        "head_sha": "95b6b870017c982462bb3e949cae7274c4adf258",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-14T20:38:34Z",
+        "started_at": "2026-12-14T20:43:46Z",
+        "completed_at": "2026-12-14T20:46:16Z",
+        "runner_id": 1000119880,
+        "runner_name": "GitHub Actions 1000119880",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/49387228687/job/152001454394",
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/152001454394"
+      },
+      "run_observed": {
+        "id": 49387228687,
+        "name": "Forward NTT qualification",
+        "event": "pull_request",
+        "head_sha": "95b6b870017c982462bb3e949cae7274c4adf258",
+        "head_branch": "performance/codeql-ntt-030",
+        "run_attempt": 2,
+        "created_at": "2026-12-14T20:38:33Z",
+        "updated_at": "2026-12-14T21:08:33Z",
+        "run_started_at": "2026-12-14T20:54:11Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/49387228687",
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/49387228687",
+        "path": ".github/workflows/forward-ntt.yml"
+      },
+      "claim": "Original attempt1 compare success: paired timings, UBSan and revisions. Not an AVX-512 native qualification result."
+    },
+    {
+      "label": "ntt_native_attempt1",
+      "local_original_zip": "/workspace/scratch/b667f0d3d636/pr-triage/ci-6aec95d/pr228-ntt-admission-16808665734.zip",
+      "execution_attempt": 1,
+      "source": {
+        "pull_request": 228,
+        "head": "95b6b870017c982462bb3e949cae7274c4adf258",
+        "checkout_commit": "19fee5a243004055846806bdd08664c0d67df61e",
+        "tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+        "target_branch": "development/0.3.0",
+        "base": "9708dab50abc86657f44e474d4f2c4e18a4b1101",
+        "binding": "GitHub synthetic merge checkout has exactly the same tree as the draft PR head."
+      },
+      "artifact": {
+        "id": 16808665734,
+        "name": "forward-ntt-native-avx512-1",
+        "size_in_bytes": 2191,
+        "digest": "sha256:b270f4649ab1666b08e1e298f0451a3ba9fba7d378234a0e6dbf80d12c6724e9",
+        "created_at": "2026-12-14T20:48:11Z",
+        "updated_at": "2026-12-14T20:48:11Z",
+        "expires_at": "2027-03-14T20:38:34Z",
+        "expired": false,
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16808665734",
+        "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16808665734/zip",
+        "workflow_run": {
+          "id": 49387228687,
+          "repository_id": 1279236693,
+          "head_repository_id": 1279236693,
+          "head_branch": "performance/codeql-ntt-030",
+          "head_sha": "95b6b870017c982462bb3e949cae7274c4adf258"
+        }
+      },
+      "job": {
+        "id": 152001454830,
+        "run_id": 49387228687,
+        "run_attempt": 1,
+        "name": "Qualify native AVX-512 schedule",
+        "head_sha": "95b6b870017c982462bb3e949cae7274c4adf258",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-12-14T20:38:34Z",
+        "started_at": "2026-12-14T20:47:00Z",
+        "completed_at": "2026-12-14T20:48:13Z",
+        "runner_id": 1000119890,
+        "runner_name": "GitHub Actions 1000119890",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/49387228687/job/152001454830",
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/152001454830"
+      },
+      "run_observed": {
+        "id": 49387228687,
+        "name": "Forward NTT qualification",
+        "event": "pull_request",
+        "head_sha": "95b6b870017c982462bb3e949cae7274c4adf258",
+        "head_branch": "performance/codeql-ntt-030",
+        "run_attempt": 2,
+        "created_at": "2026-12-14T20:38:33Z",
+        "updated_at": "2026-12-14T21:08:33Z",
+        "run_started_at": "2026-12-14T20:54:11Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/49387228687",
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/49387228687",
+        "path": ".github/workflows/forward-ntt.yml"
+      },
+      "claim": "Native admission rejected AMD EPYC 7763 without AVX512F/VL/DQ. Qualification measurements not executed; original failure retained."
+    },
+    {
+      "label": "ntt_native_attempt2",
+      "local_original_zip": "/workspace/scratch/b667f0d3d636/pr-triage/ci-6aec95d/pr228-ntt-admission-16808948277.zip",
+      "execution_attempt": 2,
+      "source": {
+        "pull_request": 228,
+        "head": "95b6b870017c982462bb3e949cae7274c4adf258",
+        "checkout_commit": "19fee5a243004055846806bdd08664c0d67df61e",
+        "tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+        "target_branch": "development/0.3.0",
+        "base": "9708dab50abc86657f44e474d4f2c4e18a4b1101",
+        "binding": "GitHub synthetic merge checkout has exactly the same tree as the draft PR head."
+      },
+      "artifact": {
+        "id": 16808948277,
+        "name": "forward-ntt-native-avx512-2",
+        "size_in_bytes": 2188,
+        "digest": "sha256:2f7d1e8a86cb3db628a40890f2e14e277e8888d9b2145a935140372da74ab926",
+        "created_at": "2026-12-14T21:08:31Z",
+        "updated_at": "2026-12-14T21:08:31Z",
+        "expires_at": "2027-03-14T20:54:14Z",
+        "expired": false,
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16808948277",
+        "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16808948277/zip",
+        "workflow_run": {
+          "id": 49387228687,
+          "repository_id": 1279236693,
+          "head_repository_id": 1279236693,
+          "head_branch": "performance/codeql-ntt-030",
+          "head_sha": "95b6b870017c982462bb3e949cae7274c4adf258"
+        }
+      },
+      "job": {
+        "id": 152012596119,
+        "run_id": 49387228687,
+        "run_attempt": 2,
+        "name": "Qualify native AVX-512 schedule",
+        "head_sha": "95b6b870017c982462bb3e949cae7274c4adf258",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-12-14T20:54:14Z",
+        "started_at": "2026-12-14T21:07:20Z",
+        "completed_at": "2026-12-14T21:08:32Z",
+        "runner_id": 1000119933,
+        "runner_name": "GitHub Actions 1000119933",
+        "runner_group_id": 0,
+        "runner_group_name": "GitHub Actions",
+        "labels": [
+          "ubuntu-24.04"
+        ],
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/49387228687/job/152012596119",
+        "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/152012596119"
+      },
+      "run_observed": {
+        "id": 49387228687,
+        "name": "Forward NTT qualification",
+        "event": "pull_request",
+        "head_sha": "95b6b870017c982462bb3e949cae7274c4adf258",
+        "head_branch": "performance/codeql-ntt-030",
+        "run_attempt": 2,
+        "created_at": "2026-12-14T20:38:33Z",
+        "updated_at": "2026-12-14T21:08:33Z",
+        "run_started_at": "2026-12-14T20:54:11Z",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/billlza/q-periapt/actions/runs/49387228687",
+        "url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/49387228687",
+        "path": ".github/workflows/forward-ntt.yml"
+      },
+      "claim": "Single parent-requested rerun allocated another AMD EPYC 7763 without AVX512F/VL/DQ. Admission rejected again; qualification measurements not executed; no further retries."
+    }
+  ],
+  "source_commits": [
+    {
+      "sha": "698d5e3e8724f0d489ea17042a77296d3c2c01bc",
+      "tree": "f844fad22f7c597701b8fcd7393578d32d074171",
+      "parents": [
+        "76519b35dcc960c4266d757939a327fed090562f",
+        "6aec95da7cd60236b869e738ec2137d0471cbeb5"
+      ],
+      "public_api_url": "https://api.github.com/repos/billlza/q-periapt/git/commits/698d5e3e8724f0d489ea17042a77296d3c2c01bc"
+    },
+    {
+      "sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+      "tree": "f844fad22f7c597701b8fcd7393578d32d074171",
+      "parents": [
+        "0c1ea5c1a1726481b9c33744c98315e1a278e1a8"
+      ],
+      "public_api_url": "https://api.github.com/repos/billlza/q-periapt/git/commits/6aec95da7cd60236b869e738ec2137d0471cbeb5"
+    },
+    {
+      "sha": "19fee5a243004055846806bdd08664c0d67df61e",
+      "tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+      "parents": [
+        "9708dab50abc86657f44e474d4f2c4e18a4b1101",
+        "95b6b870017c982462bb3e949cae7274c4adf258"
+      ],
+      "public_api_url": "https://api.github.com/repos/billlza/q-periapt/git/commits/19fee5a243004055846806bdd08664c0d67df61e"
+    },
+    {
+      "sha": "95b6b870017c982462bb3e949cae7274c4adf258",
+      "tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+      "parents": [
+        "21fdd81b29e111f619182cd98aa6ba76c11a5938"
+      ],
+      "public_api_url": "https://api.github.com/repos/billlza/q-periapt/git/commits/95b6b870017c982462bb3e949cae7274c4adf258"
+    }
+  ],
+  "ntt_compare_carry_forward": {
+    "id": 152012601347,
+    "run_id": 49387228687,
+    "run_attempt": 2,
+    "name": "compare",
+    "head_sha": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "status": "completed",
+    "conclusion": "success",
+    "created_at": "2026-12-14T20:54:15Z",
+    "started_at": "2026-12-14T20:43:46Z",
+    "completed_at": "2026-12-14T20:46:16Z",
+    "runner_id": 1000119880,
+    "runner_name": "GitHub Actions 1000119880",
+    "runner_group_id": null,
+    "runner_group_name": "GitHub Actions",
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "html_url": "https://github.com/billlza/q-periapt/actions/runs/49387228687/job/152012601347",
+    "check_run_url": "https://api.github.com/repos/billlza/q-periapt/check-runs/152012601347"
+  },
+  "ntt_compare_carry_forward_note": "The original compare completed before the native rerun request. The latest-attempt API includes a new carried-forward job ID; the compare's original execution and artifact are attempt1, not a new timing run.",
+  "derived_local_files": [
+    "/workspace/scratch/b667f0d3d636/pr-triage/ci-6aec95d/APT-GITHUB-VALIDATION.json",
+    "/workspace/scratch/b667f0d3d636/pr-triage/ci-6aec95d/CODEQL-WINDOWS-VALIDATION.json",
+    "/workspace/scratch/b667f0d3d636/pr-triage/ci-6aec95d/PR228-NTT-ADMISSION.json",
+    "/workspace/scratch/b667f0d3d636/pr-triage/ci-6aec95d/PR228-NTT-ADMISSION-ATTEMPT2.json",
+    "/workspace/scratch/b667f0d3d636/pr-triage/ci-6aec95d/java-kotlin-151986441844.log",
+    "/workspace/scratch/b667f0d3d636/pr-triage/ci-6aec95d/pr228-ntt-cpu-admission-152001454830.log",
+    "/workspace/scratch/b667f0d3d636/pr-triage/ci-6aec95d/pr228-ntt-cpu-admission-152012596119.log",
+    "/workspace/scratch/b667f0d3d636/pr-triage/ci-6aec95d/pr228-forward-ntt-workflow.yml"
+  ],
+  "pending_scope": [
+    "CodeQL macOS prepare and Swift analysis for PR240 remain pending at packet creation; these are not qualified by this packet.",
+    "PR228 remains draft; native AVX-512 qualification on the current head did not run on either allocated host.",
+    "No claim of zero pre-existing raw SARIF findings or Kotlin2.5 compatibility."
+  ]
+}

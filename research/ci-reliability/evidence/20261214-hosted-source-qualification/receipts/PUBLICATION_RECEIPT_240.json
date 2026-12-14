@@ -1,0 +1,12 @@
+{
+  "pr": 240,
+  "branch": "maintenance/release-ci-recovery",
+  "old_head": "9587efd330f57f9c85158bd7a03e5f2560850d40",
+  "integrated_commit": "0c1ea5c1a1726481b9c33744c98315e1a278e1a8",
+  "published_head": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+  "published_tree": "f844fad22f7c597701b8fcd7393578d32d074171",
+  "local_equivalent_commit": "9d334c0014c77f11349222273f5db4e16b0369b6",
+  "ref_update": "success; expected SHA enforced; force false",
+  "ci_run": 49383006591,
+  "codeql_run": 49383006527
+}

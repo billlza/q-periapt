@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "source_metadata_observed_at_utc": "2026-12-14 21:16:51 UTC",
+  "assembly_checks": {
+    "original_artifact_count": 8,
+    "all_original_zip_sha256_match_public_api": true,
+    "all_original_zip_sizes_match_public_api": true,
+    "all_artifact_jobs_completed": true,
+    "job_execution_attempts_match_metadata": true,
+    "source_head_matches_job_and_artifact_workflow": true,
+    "original_zip_crc_checks_passed": true,
+    "compressed_java_job_log_reproduces_original_bytes": true,
+    "loose_rust_source_file_count": 0,
+    "known_github_credential_or_signed_download_url_shapes_found": 0,
+    "text_whitespace_check_passed": true
+  },
+  "actions_performed": {
+    "clone_changes": false,
+    "remote_changes": false,
+    "ci_dispatches": false,
+    "ci_retries": false,
+    "alert_dispositions_by_packet_assembly": false
+  },
+  "claim_boundary": "Eight named completed hosted evidence sets; not all-green workflow, merged PR, zero raw Rust findings, Kotlin2.5 compatibility or native AVX512 performance qualification."
+}

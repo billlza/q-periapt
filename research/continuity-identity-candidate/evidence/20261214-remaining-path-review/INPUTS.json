@@ -1,0 +1,136 @@
+{
+  "original_annotation_head": "5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f",
+  "original_scan_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+  "original_scan_workflow": {
+    "codeql_action_shas": [
+      "819595899d1cfe1cc8699600736abce75d59edb3"
+    ],
+    "sha256": "0b45a8864c748b8d9502aba99db5e63c269147ad0657f23cde76b188b8021344",
+    "source_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+    "url": "https://github.com/billlza/q-periapt/blob/562b5de6a113d5482180f58c71a139cb8ff76b1e/.github/workflows/codeql.yml"
+  },
+  "original_profile_receipts": [
+    {
+      "artifact_id": 16687955092,
+      "artifact_url": "https://github.com/billlza/q-periapt/actions/runs/49129469534/artifacts/16687955092",
+      "artifact_zip_bytes": 1066414,
+      "artifact_zip_sha256": "a0d34d50f4f699ad747a3b923e0d87dd7afd05d0400f12673411fb90fb3a6bac",
+      "download_api_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16687955092/zip",
+      "original_members": {
+        "ANALYSIS_PLAN.json": {
+          "bytes": 16209,
+          "sha256": "4ee171d740f10e20b381355c64d05340bb3953f76b16dcea4e2d0bd50f766bc8"
+        },
+        "ANALYSIS_RUNTIME.json": {
+          "bytes": 492414,
+          "sha256": "787144cce6798d0b3a3a18e36060b3e00063ca4a43992d140694aba7432e73f0"
+        },
+        "PROFILE.json": {
+          "bytes": 359446,
+          "sha256": "59f03cee371cf2d9cf0c8db8d47f7a1f7b1422f580b408c2d0d1ef8b770b5b16"
+        },
+        "results.sarif": {
+          "bytes": 13549711,
+          "sha256": "0879f749ef6d050a4077b59e3e1255dae1b24265f83c5b063213a5b71f7d2f5d"
+        }
+      },
+      "original_tool": {
+        "codeql_sha256": "63a1703830e5c322eac4df1f911cbb6e2bf43bebadb94193a40f71a01a4a2b98",
+        "codeql_version": "2.27.6",
+        "query_pack": "0.1.48",
+        "runtime_inventory_sha256": "55a63746828c5c18bdb06a48273d3170203bf14b69596db4149612ddff8213df",
+        "tool_bundle_bytes": 98453434,
+        "tool_bundle_sha256": "f414638c092843f32185745676a9f737aa7bfbb47606f7756668e94cdad30896"
+      },
+      "profile": "native",
+      "retention": "Selected original SARIF results preserve every codeFlow, rule index, and artifact index. Other results and invocations are omitted only from this review projection. No workflow or scan output was modified.",
+      "run_attempt": "1",
+      "run_id": "49129469534",
+      "source_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    {
+      "artifact_id": 16687476738,
+      "artifact_url": "https://github.com/billlza/q-periapt/actions/runs/49129469534/artifacts/16687476738",
+      "artifact_zip_bytes": 997395,
+      "artifact_zip_sha256": "15e2709fb46f9c43f036648d85b44be7f59ed8a251794d92b265754243c9a5cb",
+      "download_api_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16687476738/zip",
+      "original_members": {
+        "ANALYSIS_PLAN.json": {
+          "bytes": 16268,
+          "sha256": "0dfa068b7f715fc57d478084e52f70d6a3144f8a3aa54e8c4dde9f2ac449c1d3"
+        },
+        "ANALYSIS_RUNTIME.json": {
+          "bytes": 492414,
+          "sha256": "787144cce6798d0b3a3a18e36060b3e00063ca4a43992d140694aba7432e73f0"
+        },
+        "PROFILE.json": {
+          "bytes": 249911,
+          "sha256": "e63efa15f10340e13d153761b4df8274d778932b04a38462a1286078111b79c4"
+        },
+        "results.sarif": {
+          "bytes": 17491487,
+          "sha256": "df1c9f5f47b95d4b4501cc5b808c638093689aae540db8a67bbcbe70229b9262"
+        }
+      },
+      "original_tool": {
+        "codeql_sha256": "63a1703830e5c322eac4df1f911cbb6e2bf43bebadb94193a40f71a01a4a2b98",
+        "codeql_version": "2.27.6",
+        "query_pack": "0.1.48",
+        "runtime_inventory_sha256": "55a63746828c5c18bdb06a48273d3170203bf14b69596db4149612ddff8213df",
+        "tool_bundle_bytes": 98453434,
+        "tool_bundle_sha256": "f414638c092843f32185745676a9f737aa7bfbb47606f7756668e94cdad30896"
+      },
+      "profile": "windows",
+      "retention": "Selected original SARIF results preserve every codeFlow, rule index, and artifact index. Other results and invocations are omitted only from this review projection. No workflow or scan output was modified.",
+      "run_attempt": "1",
+      "run_id": "49129469534",
+      "source_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+      "target": "x86_64-pc-windows-gnu"
+    }
+  ],
+  "reviewed_published_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+  "reviewed_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+  "local_tree_equivalent_commit": "e55dd651e990aef19d4fd8ebe382e80dc65555c5",
+  "annotation_subset_count": 20,
+  "selected_profiles": [
+    {
+      "artifact_id": "16687955092",
+      "original_sarif_bytes": 13549711,
+      "original_sarif_sha256": "0879f749ef6d050a4077b59e3e1255dae1b24265f83c5b063213a5b71f7d2f5d",
+      "selected_results": 20,
+      "selected_archive": "SELECTED_RESULTS_16687955092.sarif.gz",
+      "selected_uncompressed_sha256": "695e7776b4c5f16e0f67c3d0c1476d526494587ae1c09275fa3cc73d3da34ef3",
+      "scope": "Full original result objects and run metadata; only the result list is filtered to the 20 annotation locations."
+    },
+    {
+      "artifact_id": "16687476738",
+      "original_sarif_bytes": 17491487,
+      "original_sarif_sha256": "df1c9f5f47b95d4b4501cc5b808c638093689aae540db8a67bbcbe70229b9262",
+      "selected_results": 19,
+      "selected_archive": "SELECTED_RESULTS_16687476738.sarif.gz",
+      "selected_uncompressed_sha256": "9fe1a031b1322ceb12259a7da5203f5be59c679c04c10a7c26a87c57f4a78eaa",
+      "scope": "Full original result objects and run metadata; only the result list is filtered to the 20 annotation locations."
+    }
+  ],
+  "verified_2277_official_model_files": {
+    "rust-all/0.2.27/codeql/rust/frameworks/stdlib/fs.model.json": {
+      "file": "OFFICIAL_fs.model.json",
+      "sha256": "926e3f6f66e8c222492cde58ce05b4fa902088ad7005bbacb702f4ee9d9aa4c6",
+      "bytes": 8710
+    },
+    "rust-all/0.2.27/codeql/rust/security/TaintedPathExtensions.qll": {
+      "file": "OFFICIAL_TaintedPathExtensions.qll",
+      "sha256": "0ef8e50a3e803950c0b5ee485be044a90f2ac73f5bd57d0eda73828e30758e75",
+      "bytes": 2567
+    },
+    "rust-queries/0.1.48/queries/security/CWE-022/TaintedPath.ql": {
+      "file": "OFFICIAL_TaintedPath.ql",
+      "sha256": "54a163a0ed35235ef74a8900374fe19fcac6e7e8618f034b38988c5f172b5829",
+      "bytes": 3168
+    }
+  },
+  "bundle_sha256": "dd26c2b3ac35582b6001b67a55165fc335f9678ca01634bf050688d3f4ed5ed9",
+  "official_source_commit": "ddc0325ff08acb437bfaf503904ab96360fb169a",
+  "status": "read-only source review; not a fresh CodeQL run or alert disposition"
+}

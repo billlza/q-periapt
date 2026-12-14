@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-14",
+  "reason": "Original reviewed heads are ancestors of new #240 source 6aec95da; one current-source CI cohort replaces superseded older runs. All six native UI cancel requests accepted. No artifacts or logs deleted.",
+  "runs": [
+    {
+      "id": 49153160835,
+      "name": "ci",
+      "head": "28ebec18e8d3f7a1faaf27f3ad58671548381095",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_attempt": 1,
+      "updated_at": "2026-12-14T20:43:17Z"
+    },
+    {
+      "id": 49152276792,
+      "name": "ci",
+      "head": "014a62589641604411ecb019777e2ede13e0e114",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_attempt": 1,
+      "updated_at": "2026-12-14T20:43:33Z"
+    },
+    {
+      "id": 49053859333,
+      "name": "ci",
+      "head": "fe518f8a4a613f3792e91b3b9564b3ad207d1133",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_attempt": 2,
+      "updated_at": "2026-12-14T20:43:46Z"
+    },
+    {
+      "id": 49053856825,
+      "name": "ci",
+      "head": "afcabe85a0bafe0bb6adeef85e4a264723a890f7",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_attempt": 2,
+      "updated_at": "2026-12-14T20:44:01Z"
+    },
+    {
+      "id": 49053856798,
+      "name": "Continuity reference account",
+      "head": "afcabe85a0bafe0bb6adeef85e4a264723a890f7",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_attempt": 2,
+      "updated_at": "2026-12-14T20:44:15Z"
+    },
+    {
+      "id": 49122637425,
+      "name": "ci",
+      "head": "027bed5f29bcd8eb74a9f54d67a33b45d34eac84",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "run_attempt": 2,
+      "updated_at": "2026-12-14T20:44:48Z"
+    }
+  ]
+}

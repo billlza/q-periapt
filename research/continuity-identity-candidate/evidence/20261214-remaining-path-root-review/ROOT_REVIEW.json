@@ -1,0 +1,38 @@
+{
+  "repository": "billlza/q-periapt",
+  "reviewed_published_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+  "reviewed_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+  "reviewed_on": "2026-12-14",
+  "original_packet_sha256sums_sha256": "570ccd0afc1fc357a8d66e3be42379734501f12c51c0a399fce72674e51fcf44",
+  "reviewer": "primary engineering review",
+  "packet_validation": {
+    "checksums": "passed",
+    "annotation_locations": 20,
+    "profile_results": 39,
+    "thread_flows": 150,
+    "operation_lines_unchanged": true
+  },
+  "independently_read_sources": [
+    "research/continuity-identity-candidate/tests/owned_connection.rs",
+    "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+    "research/continuity-identity-candidate/tests/owned_connection/enrollment.rs",
+    "research/continuity-reference-app/src/test_support/library.rs",
+    "research/continuity-reference-app/src/witness/account_root_tests/process.rs",
+    "research/continuity-reference-app/src/auth/enrollment_tests/authority/cutover/fixtures.rs",
+    "research/continuity-reference-app/tests/witness_root_operator.py"
+  ],
+  "agreed_classifications": {
+    "marker_publication_controls": 5,
+    "missing_enrollment_record_controls": 5,
+    "role_conflict_and_restoration": 2,
+    "authorized_public_fixture_output": 1
+  },
+  "basis": "The twelve negative-control operations act on fixed records created by the current fresh fixture, before that fixture's first child spawn. Their exact absence/collision/role-conflict observations are the properties under test. The public fixture exporter intentionally accepts the trusted driver's explicit output destination and atomically refuses an existing leaf. These are receiver- and lifecycle-specific authorization conclusions.",
+  "retained_boundary": "Later ordinary pathname operations resolve ancestors again. Absolute/canonical paths are not general sanitizers; the short-lived parent capability is not retained by Setup. The reference Unix output helper does not authenticate the ancestor chain. No claim of protection against arbitrary mutable ancestor namespaces is made.",
+  "disposition_at_review": "Thirteen reviewed classification candidates remain open until exact GitHub IDs and locations are matched. The six separately reviewed command-argument alerts have already been dismissed individually with immutable evidence.",
+  "outstanding": {
+    "narrow_hardening_candidates": 4,
+    "separate_live_or_failure_logging_designs": 3
+  },
+  "source_or_scan_changes": false
+}

@@ -1,0 +1,21 @@
+{
+  "note": "Read-only official documentation check used to constrain a future live-log design; no such design is implemented in this review.",
+  "sources": [
+    {
+      "url": "https://doc.rust-lang.org/std/os/windows/fs/trait.FileExt.html",
+      "observed_version": "1.100.1 (20ddd0171 2026-11-25)",
+      "method": "seek_read",
+      "conclusion": "The offset is explicit, but the shared file cursor still changes. This is not a cursor-independent substitute for Unix read_at.",
+      "quoted_excerpt": "The current cursor is affected by this function",
+      "retrieved_via": "Official documentation opened through the web lookup tool"
+    },
+    {
+      "url": "https://doc.rust-lang.org/std/fs/struct.File.html#method.try_clone",
+      "observed_version": "1.100.1 (20ddd0171 2026-11-25)",
+      "method": "try_clone",
+      "conclusion": "The two File instances share the underlying handle; cursor-changing operations affect both.",
+      "retrieved_via": "Official documentation opened through the web lookup tool"
+    }
+  ],
+  "versioned_doc_attempt": "1.98.1 versioned documentation URLs were not accessible via the web tool; no exact-version run or behavioral test is claimed here."
+}

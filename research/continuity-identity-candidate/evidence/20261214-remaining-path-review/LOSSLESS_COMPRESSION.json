@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "original_name": "remaining-selected-flows.json",
+      "original_bytes": 1125761,
+      "original_sha256": "ce5d8150d6534003a23d39433d17679c79fbbb4df54219fc5f00b561c9d47369",
+      "stored_name": "remaining-selected-flows.json.gz",
+      "gzip_mtime": 0
+    },
+    {
+      "original_name": "published-commit.json",
+      "original_bytes": 292994,
+      "original_sha256": "4db35bb6b6f3ada712974884e4ecff0e7bb656288473a5525b56c191e797b88f",
+      "stored_name": "published-commit.json.gz",
+      "gzip_mtime": 0
+    }
+  ],
+  "note": "Original JSON bytes are preserved exactly inside mtime=0 gzip; filenames only changed to keep the packet compact."
+}

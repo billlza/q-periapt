@@ -1,0 +1,172 @@
+[
+  {
+    "path": "crates/q-periapt-host-store/src/filesystem.rs",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "3c7b28cff0ac255311a8634f7ccc6a0a3f9ce36a201092965432b7df38974257",
+    "current_git_blob": "ea396f34400a768fd919eaeb96cb739847cee809",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/crates/q-periapt-host-store/src/filesystem.rs",
+    "original_scan_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+    "original_scan_sha256": "3c7b28cff0ac255311a8634f7ccc6a0a3f9ce36a201092965432b7df38974257",
+    "original_scan_url": "https://github.com/billlza/q-periapt/blob/562b5de6a113d5482180f58c71a139cb8ff76b1e/crates/q-periapt-host-store/src/filesystem.rs"
+  },
+  {
+    "path": "crates/q-periapt-host-store/src/filesystem/windows.rs",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "24ba87e671f91fb789d73fac492654329f3a12c8ed3beb43fb068b40189ee0b7",
+    "current_git_blob": "ea1cc91b9fbb825d40f9eea7fe4f878dd6b91305",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/crates/q-periapt-host-store/src/filesystem/windows.rs",
+    "original_scan_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+    "original_scan_sha256": "24ba87e671f91fb789d73fac492654329f3a12c8ed3beb43fb068b40189ee0b7",
+    "original_scan_url": "https://github.com/billlza/q-periapt/blob/562b5de6a113d5482180f58c71a139cb8ff76b1e/crates/q-periapt-host-store/src/filesystem/windows.rs"
+  },
+  {
+    "path": "crates/q-periapt-host-store/src/filesystem/windows_native.rs",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "d289589cc88f2de440bd198c9e34639464e9228c450c8bfa84b74cc981f6fca1",
+    "current_git_blob": "7da8bfe9763d2b6325bcd7d41a8ff8cc214005af",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/crates/q-periapt-host-store/src/filesystem/windows_native.rs"
+  },
+  {
+    "path": "research/continuity-identity-candidate/src/crypto/persistence/retirement.rs",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "8949cadc71853226f36811118e6b417accb420622e76256ae7358e947952f84b",
+    "current_git_blob": "100a1b705ba660897ec030296d4b316d8e716cb0",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/src/crypto/persistence/retirement.rs"
+  },
+  {
+    "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "8eb77b3c141bfdfbef0040fb7e9930a1ee0171181e055ae89d0441e1a627e69a",
+    "current_git_blob": "0dbf5698c1dfc0124b3346efc5067a477a829474",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/tests/owned_connection.rs",
+    "original_scan_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+    "original_scan_sha256": "e526b6959057d5a96deebfb3b93cb196e6592d08060e6063bba402b829b84e3e",
+    "original_scan_url": "https://github.com/billlza/q-periapt/blob/562b5de6a113d5482180f58c71a139cb8ff76b1e/research/continuity-identity-candidate/tests/owned_connection.rs"
+  },
+  {
+    "path": "research/continuity-identity-candidate/tests/owned_connection/enrollment.rs",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "bd784dde18a7ba198790398b062164078a4da3803c5a461355bf7473ebd80717",
+    "current_git_blob": "8e480f06751967cfda1eca2e5ec6910d154b7d88",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/tests/owned_connection/enrollment.rs"
+  },
+  {
+    "path": "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "2cdc7adbe135b62fdb2c34c7bf198d2eb1b9091bc34890de3cbc77926baba0a6",
+    "current_git_blob": "9954fca9fe6fb37ba12852a170b5eda22da43088",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+    "original_scan_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+    "original_scan_sha256": "2cdc7adbe135b62fdb2c34c7bf198d2eb1b9091bc34890de3cbc77926baba0a6",
+    "original_scan_url": "https://github.com/billlza/q-periapt/blob/562b5de6a113d5482180f58c71a139cb8ff76b1e/research/continuity-identity-candidate/tests/owned_connection/platform.rs"
+  },
+  {
+    "path": "research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "c07a20c139fe29eb454d094bc06b9bc962b668f875aeb2b6ed0fb9348d3bd699",
+    "current_git_blob": "059edae813edae8826fbda6ef4ec00631206808e",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+    "original_scan_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+    "original_scan_sha256": "49ea89828296fa54615d1deb65210f26ff0df92ca3dfc4ac2193c2ea0fb127b3",
+    "original_scan_url": "https://github.com/billlza/q-periapt/blob/562b5de6a113d5482180f58c71a139cb8ff76b1e/research/continuity-identity-candidate/tests/owned_connection/replacement.rs"
+  },
+  {
+    "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "acbeab9c0e7bcf02ab4b19cb62b9f61b7cfc938da51d8926d542beb9d77ba8c9",
+    "current_git_blob": "2897eab675ca983a377fd8c8eabc0587017fa206",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+    "original_scan_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+    "original_scan_sha256": "acbeab9c0e7bcf02ab4b19cb62b9f61b7cfc938da51d8926d542beb9d77ba8c9",
+    "original_scan_url": "https://github.com/billlza/q-periapt/blob/562b5de6a113d5482180f58c71a139cb8ff76b1e/research/continuity-identity-candidate/tests/owned_connection/retirement.rs"
+  },
+  {
+    "path": "research/continuity-reference-app/src/test_support/library.rs",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "89ef91a533f36bdd27d9f6444feba83fb9903589514a2350001a616af567508b",
+    "current_git_blob": "322d87db3fbd1c29a66a22f079eef2e6d82a4412",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-reference-app/src/test_support/library.rs"
+  },
+  {
+    "path": "research/continuity-identity-candidate/DURABILITY.md",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "0b5c1739362d2a946eb59a7401133d52991b282acef8fe44ac0fbebefd972f45",
+    "current_git_blob": "800c3912cbb9c36b28394244fecda2905c30f3c0",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/DURABILITY.md"
+  },
+  {
+    "path": "research/continuity-identity-candidate/SIGNING_OWNERS.md",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "23eb9a3ab52c0a16e7fe7519302f33b7e27e0ae48e254ff61895c83cc0138a27",
+    "current_git_blob": "d56a02b76e42f23de73cb83507dc7f99697c5ecc",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/SIGNING_OWNERS.md"
+  },
+  {
+    "path": "research/continuity-identity-candidate/CONNECTION_TLS.md",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "f71a962eae69ef82e2d7d45fca48b9424ec385497a8708ca34732f63df8e37fb",
+    "current_git_blob": "33284accfe75dfc05aaf96eb3506f664f178228c",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-identity-candidate/CONNECTION_TLS.md"
+  },
+  {
+    "path": "research/continuity-reference-app/DIRECTORY_LEASES.md",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "b8137d5f881396b93ca3c60aa5fffa474a4ffdb52d24f88fc9a7ca87053d5482",
+    "current_git_blob": "9b600e4370e9bce2ba0fd6ab4378b5c4df5f11a5",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-reference-app/DIRECTORY_LEASES.md"
+  },
+  {
+    "path": "research/continuity-reference-app/src/test_support/directories.rs",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "5f9a758739ec78e789caf32a5a17ccec223d4e93bb68d1dc169aa8a6c827cbbe",
+    "current_git_blob": "c7a43c6b20a1bc2f22bd8c05065c479c7b0b8485",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-reference-app/src/test_support/directories.rs"
+  },
+  {
+    "path": "research/continuity-reference-app/src/auth/enrollment_tests/authority/cutover/fixtures.rs",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "7c0cea5529b79f3d0fd2d6c0158cba536111b659bfb78d295a2064760011dbd6",
+    "current_git_blob": "ae5b855fbf613f945fb4be8075a992cc19cb97a6",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-reference-app/src/auth/enrollment_tests/authority/cutover/fixtures.rs"
+  },
+  {
+    "path": "research/continuity-reference-app/src/witness/account_root_tests/process.rs",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "590714446fd91a60228406a37a2865e3fa56d57460899a21ae67d051b22a39c2",
+    "current_git_blob": "236c63d3a0a8711bcd44a3d15a6e36de4688eefb",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-reference-app/src/witness/account_root_tests/process.rs"
+  },
+  {
+    "path": "artifact/continuity_device_retirement.py",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "c5f8cf4f85539298b348b25c55ae84f4a63d40d4ad9177eb3f98ffcfb7eb4270",
+    "current_git_blob": "c1066384b96988eb54ec5855d57e6f458abb0663",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/artifact/continuity_device_retirement.py"
+  },
+  {
+    "path": "research/continuity-reference-app/tests/witness_root_operator.py",
+    "current_source_commit": "95b6b870017c982462bb3e949cae7274c4adf258",
+    "current_source_tree": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+    "current_sha256": "6ef1d0f8e4624bb1e3a434d65d3d4ea225597b09f55f74a4c905880831184d69",
+    "current_git_blob": "1869c59fa281f8778542aa5bc7d7a17f4ff1f36a",
+    "current_url": "https://github.com/billlza/q-periapt/blob/95b6b870017c982462bb3e949cae7274c4adf258/research/continuity-reference-app/tests/witness_root_operator.py"
+  }
+]

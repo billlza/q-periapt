@@ -1,0 +1,17 @@
+{
+  "annotation_locations_unique": 20,
+  "profile_results": {
+    "16687955092": 20,
+    "16687476738": 19
+  },
+  "thread_flows": 150,
+  "all_operation_lines_identical": true,
+  "current_source_snapshots_hash_verified": 19,
+  "compressed_original_json_bytes_verified": true,
+  "independent_packet_hashes_verified": true,
+  "all_new_packet_files_have_non_rs_extensions": true,
+  "root_clone_head_after_readonly_review": "e55dd651e990aef19d4fd8ebe382e80dc65555c5",
+  "root_clone_tree_after_readonly_review": "a5b4635fe51f71a9ac5041bfcd5c3f3d2662843f",
+  "root_clone_worktree_clean": true,
+  "scope": "Accounting and source/evidence integrity only; no new CodeQL run, test execution, exploit reproduction, source mutation or remote disposition."
+}

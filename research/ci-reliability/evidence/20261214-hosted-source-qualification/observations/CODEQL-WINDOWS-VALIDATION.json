@@ -1,0 +1,162 @@
+{
+  "source_commit": "698d5e3e8724f0d489ea17042a77296d3c2c01bc",
+  "profile": "windows",
+  "codeql_version": "2.27.7",
+  "target": "x86_64-pc-windows-gnu",
+  "profile_shape": {
+    "active_target_quality_passed": true,
+    "codeql_version": "2.27.7",
+    "compiled_sources": {
+      "type": "dict",
+      "length": 382
+    },
+    "compiler": "1.99.0",
+    "compiler_host": "x86_64-unknown-linux-gnu",
+    "extracted_paths_sha256": "de941fa0d156ea8f98c5c949ebbde55ff884358de2aba3f79b763abb5efc58e6",
+    "macro_census_sha256": "85f1d8d90e6cfc9bc6004b893a38c0eda61b9d3cd56608c995965828d2993e60",
+    "metrics": {
+      "type": "dict",
+      "length": 27
+    },
+    "paired_target_quality_passed": false,
+    "profile": "windows",
+    "quality_lock_sha256": "2ea6437d05683c40c344023403bde88c736cd322c9fb453827627c904ae0ca42",
+    "quality_pack_sha256": "55101082de693499420b41e59d4fb35a386fcb276a7d5c6bcb7faeb0b741b633",
+    "quality_queries_sha256": {
+      "type": "dict",
+      "length": 4
+    },
+    "query_ram_mb": 14000,
+    "query_threads": 4,
+    "run_attempt": "1",
+    "run_id": "49383006527",
+    "schema": 1,
+    "source_commit": "698d5e3e8724f0d489ea17042a77296d3c2c01bc",
+    "source_sha256": {
+      "type": "dict",
+      "length": 1266
+    },
+    "target": "x86_64-pc-windows-gnu"
+  },
+  "metrics": [
+    [
+      "extracted_files",
+      1266
+    ],
+    [
+      "source_format_args",
+      3381
+    ],
+    [
+      "source_macro_calls",
+      35328
+    ],
+    [
+      "extraction_errors",
+      0
+    ],
+    [
+      "extraction_warnings",
+      0
+    ],
+    [
+      "ssa_inconsistencies",
+      0
+    ],
+    [
+      "unextracted_elements",
+      0
+    ],
+    [
+      "ast_inconsistencies",
+      0
+    ],
+    [
+      "cfg_inconsistencies",
+      0
+    ],
+    [
+      "successfully_extracted_files",
+      1266
+    ],
+    [
+      "unresolved_source_macro_calls",
+      13195
+    ],
+    [
+      "dataflow_inconsistencies",
+      0
+    ],
+    [
+      "source_format_args_without_expr",
+      0
+    ],
+    [
+      "type_inference_inconsistencies",
+      2976
+    ],
+    [
+      "path_resolution_inconsistencies",
+      1835
+    ],
+    [
+      "source_format_args_without_dataflow_node",
+      0
+    ],
+    [
+      "type_escaping_parameter",
+      2829
+    ],
+    [
+      "type_ill_formed_mention",
+      41
+    ],
+    [
+      "path_multiple_tuple_fields",
+      0
+    ],
+    [
+      "path_multiple_record_fields",
+      35
+    ],
+    [
+      "type_missing_parameter_id",
+      0
+    ],
+    [
+      "path_multiple_canonical_paths",
+      225
+    ],
+    [
+      "path_multiple_path_resolutions",
+      1237
+    ],
+    [
+      "path_multiple_resolved_targets",
+      338
+    ],
+    [
+      "type_noninjective_parameter_id",
+      0
+    ],
+    [
+      "type_nonfunctional_parameter_id",
+      0
+    ],
+    [
+      "type_nonunique_certain_information",
+      106
+    ]
+  ],
+  "extracted_paths_count": 1266,
+  "analysis_completed": true,
+  "query_count": 40,
+  "query_pack": "0.1.48",
+  "changed_paths_checked": [
+    "research/continuity-identity-candidate/tests/owned_connection/process_wait.rs",
+    "research/continuity-identity-candidate/tests/process_wait.rs",
+    "crates/q-periapt-rustls/src/ring_base.rs"
+  ],
+  "changed_path_primary_findings": [],
+  "scope": "Raw SARIF includes existing findings; changed-path count does not assert zero findings across the whole repository. GitHub baseline comparison occurs at aggregate publication."
+}

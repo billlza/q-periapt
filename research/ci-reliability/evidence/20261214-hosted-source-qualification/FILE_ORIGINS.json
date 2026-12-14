@@ -1,0 +1,151 @@
+[
+  {
+    "destination": "receipts/PUBLICATION_RECEIPT_240.json",
+    "source_path": "PUBLICATION_RECEIPT_240.json",
+    "bytes": 506,
+    "sha256": "65fe29321d5b55f70de063404e56aa973930a44969114d0424f64f77f69c5c59",
+    "operation": "byte-exact copy"
+  },
+  {
+    "destination": "receipts/PUBLICATION_RECEIPT_228.json",
+    "source_path": "PUBLICATION_RECEIPT_228.json",
+    "bytes": 533,
+    "sha256": "2e0075b76525fea7933ffab46c94d9a5230fbfb0e7cdcd20e4977f25bda07b56",
+    "operation": "byte-exact copy"
+  },
+  {
+    "destination": "receipts/SUPERSEDED_CI_CANCELLATIONS.json",
+    "source_path": "SUPERSEDED_CI_CANCELLATIONS.json",
+    "bytes": 1756,
+    "sha256": "7e0e16aebebd05ef4ed303375f6b2a222afa813ed28c6b7fd9fc52486cf729ab",
+    "operation": "byte-exact copy"
+  },
+  {
+    "destination": "receipts/PR228_NATIVE_RERUN_REQUEST.json",
+    "source_path": "PR228_NATIVE_RERUN_REQUEST.json",
+    "bytes": 607,
+    "sha256": "9c9698ef152e8ad34cbfa8435aa99a26f9250b819e3a53ce209b2572d9783062",
+    "operation": "byte-exact copy"
+  },
+  {
+    "destination": "receipts/CODEQL_ALERT_DISPOSITIONS_20261214.json",
+    "source_path": "CODEQL_ALERT_DISPOSITIONS_20261214.json",
+    "bytes": 6728,
+    "sha256": "1f4ea50df3d94373b3adae2df5152a2cbc5f876007263349645ef2ed0a85a5d8",
+    "operation": "byte-exact copy"
+  },
+  {
+    "destination": "observations/APT-GITHUB-VALIDATION.json",
+    "source_path": "pr-triage/ci-6aec95d/APT-GITHUB-VALIDATION.json",
+    "bytes": 2285,
+    "sha256": "697ffb15d9d59dc11d9696c084f9e6c6fb7664f514d8f0ae079532a114d8af0a",
+    "operation": "byte-exact copy of local evidence/analysis record"
+  },
+  {
+    "destination": "observations/artifact-tooling-commit-identities.json",
+    "source_path": "pr-triage/ci-6aec95d/artifact-tooling-commit-identities.json",
+    "bytes": 5059,
+    "sha256": "fcc336e60b2fd21a6c8522ed0e961e94769247adcdeb5e41eef5a7170cafdad7",
+    "operation": "byte-exact copy of local evidence/analysis record"
+  },
+  {
+    "destination": "observations/CODEQL-WINDOWS-VALIDATION.json",
+    "source_path": "pr-triage/ci-6aec95d/CODEQL-WINDOWS-VALIDATION.json",
+    "bytes": 3451,
+    "sha256": "efec6bdcde0d8a3273bd9233d55d42e2c84cf8e2493813e9c8ff17be6e58ace3",
+    "operation": "byte-exact copy of local evidence/analysis record"
+  },
+  {
+    "destination": "observations/PR228-NTT-ADMISSION.json",
+    "source_path": "pr-triage/ci-6aec95d/PR228-NTT-ADMISSION.json",
+    "bytes": 1763,
+    "sha256": "598389017b25476ba3edb6953d63accb2092f17192b3018f3c2dccfcd2090476",
+    "operation": "byte-exact copy of local evidence/analysis record"
+  },
+  {
+    "destination": "artifacts/artifact-tooling-checks-16804509987.zip",
+    "source_path": "pr-triage/ci-6aec95d/artifact-tooling-checks-16804509987.zip",
+    "bytes": 107354,
+    "sha256": "8955ce0f2b966d1890ce17faa0522a9db058f37d9db1d7396cf86c323d122093",
+    "operation": "byte-exact original GitHub artifact ZIP copy"
+  },
+  {
+    "destination": "artifacts/codeql-windows-16806879556.zip",
+    "source_path": "pr-triage/ci-6aec95d/codeql-windows-16806879556.zip",
+    "bytes": 998184,
+    "sha256": "3ab721a72375e91095f0e7fd19440fc28ac0e9da9bbdeed307634673cbd04476",
+    "operation": "byte-exact original GitHub artifact ZIP copy"
+  },
+  {
+    "destination": "artifacts/pr228-ntt-admission-16808665734.zip",
+    "source_path": "pr-triage/ci-6aec95d/pr228-ntt-admission-16808665734.zip",
+    "bytes": 2191,
+    "sha256": "b270f4649ab1666b08e1e298f0451a3ba9fba7d378234a0e6dbf80d12c6724e9",
+    "operation": "byte-exact original GitHub artifact ZIP copy"
+  },
+  {
+    "destination": "artifacts/codeql-native-16807327150.zip",
+    "source_path": "pr-triage/ci-6aec95d/codeql-native-16807327150.zip",
+    "bytes": 1069063,
+    "sha256": "021453c798a7157c9a6c273ad518edc29698b6612238ebf8d9311a66ba252a8e",
+    "operation": "byte-exact original GitHub artifact ZIP copy"
+  },
+  {
+    "destination": "artifacts/codeql-wasm-16807313636.zip",
+    "source_path": "pr-triage/ci-6aec95d/codeql-wasm-16807313636.zip",
+    "bytes": 896401,
+    "sha256": "dec8eed6d4ae4b02cf79e6499fa21ebbb12cfeb864df125735bb300fb2c3caf9",
+    "operation": "byte-exact original GitHub artifact ZIP copy"
+  },
+  {
+    "destination": "artifacts/codeql-java-kotlin-16806185334.zip",
+    "source_path": "pr-triage/ci-6aec95d/codeql-java-kotlin-16806185334.zip",
+    "bytes": 110075,
+    "sha256": "2623bd396626415d876f2bb44aa59cc632361853892b440726d42fc33931b4b6",
+    "operation": "byte-exact original GitHub artifact ZIP copy"
+  },
+  {
+    "destination": "artifacts/pr228-ntt-compare-16805949467.zip",
+    "source_path": "pr-triage/ci-6aec95d/pr228-ntt-compare-16805949467.zip",
+    "bytes": 31136,
+    "sha256": "4e84fbdced3d2de55259a61b27a5d9d823f1b11b276082246ead87a49f08ad0c",
+    "operation": "byte-exact original GitHub artifact ZIP copy"
+  },
+  {
+    "destination": "artifacts/pr228-ntt-admission-16808948277.zip",
+    "source_path": "pr-triage/ci-6aec95d/pr228-ntt-admission-16808948277.zip",
+    "bytes": 2188,
+    "sha256": "2f7d1e8a86cb3db628a40890f2e14e277e8888d9b2145a935140372da74ab926",
+    "operation": "byte-exact original GitHub artifact ZIP copy"
+  },
+  {
+    "destination": "observations/PR228-NTT-ADMISSION-ATTEMPT2.json",
+    "source_path": "pr-triage/ci-6aec95d/PR228-NTT-ADMISSION-ATTEMPT2.json",
+    "bytes": 868,
+    "sha256": "277260900cff57d3e1a1491f6f8a4fc5016dd3a017e856e6a8fe6a0cd0e704a3",
+    "operation": "byte-exact copy of local evidence/analysis record"
+  },
+  {
+    "destination": "logs/java-kotlin-151986441844.log.gz",
+    "source_path": "pr-triage/ci-6aec95d/java-kotlin-151986441844.log",
+    "bytes": 42950,
+    "sha256": "26ca5dfb4d644eed4a0fb363aa7eb5847e9bdce2ea3f86af79a1c12f49754674",
+    "operation": "lossless deterministic gzip; mtime=0",
+    "original_bytes": 265290,
+    "original_sha256": "f780c5a41c1aca8a614dc26ad277ea48fd025ae787d358b4d1518c085396ebd7"
+  },
+  {
+    "destination": "receipts/NATIVE_RUNNER_AVAILABILITY_20261214.json",
+    "source_path": "NATIVE_RUNNER_AVAILABILITY_20261214.json",
+    "bytes": 784,
+    "sha256": "3b60e8a8fb2c814e3089054465785ee113045d87878ef74726348cef87ab3345",
+    "operation": "byte-exact copy of parent live GitHub settings receipt"
+  },
+  {
+    "destination": "HOSTED-EVIDENCE-METADATA.json",
+    "source_path": "pr-triage/ci-6aec95d/HOSTED-EVIDENCE-METADATA.json",
+    "bytes": 29686,
+    "sha256": "9cffdb18130807f01c02b1c5d9a6bc29f451a90bbfe46da2094bf7f239268d4b",
+    "operation": "byte-exact copy of public GitHub source/run/job/artifact metadata projection"
+  }
+]
