@@ -1,0 +1,278 @@
+[
+  {
+    "pr": 240,
+    "id": 16700551147,
+    "name": "windows-lifecycle-readback-windows-2025",
+    "sha256": "6bde7e16aba3b98b04e05e0d7ac1217002d2626cdd7daf13243f15723405a328",
+    "expected_bytes": 80534,
+    "members": [
+      {
+        "member": "NETWORK_REVIEW.json",
+        "sha256": "832d9979a47f3229e75bac48f99ca68d6c977172a96e7924631f613084b5cd24",
+        "bytes": 424602,
+        "retained_path": "16700551147/NETWORK_REVIEW.json"
+      }
+    ],
+    "workflow_run_id": 49152664022,
+    "metadata_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16700551147",
+    "archive_digest_matches_github_metadata": true
+  },
+  {
+    "pr": 240,
+    "id": 16700525697,
+    "name": "windows-lifecycle-readback-windows-2022",
+    "sha256": "f3e58da7c7d1783056a5dcd7e5f601ff2bf9ff11e3515e0cd8684d2e25f3876e",
+    "expected_bytes": 80630,
+    "members": [
+      {
+        "member": "NETWORK_REVIEW.json",
+        "sha256": "b80ff8d4ffa25341e4a76f69e488f9691952f2db9cb63243cbc231d2d8ddb7d3",
+        "bytes": 424601,
+        "retained_path": "16700525697/NETWORK_REVIEW.json"
+      }
+    ],
+    "workflow_run_id": 49152664022,
+    "metadata_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16700525697",
+    "archive_digest_matches_github_metadata": true
+  },
+  {
+    "pr": 240,
+    "id": 16699148214,
+    "name": "windows-installed-c-windows-2025-debug",
+    "sha256": "1c0cf8b7b61bc15187455d33b5b5c23ba4279099ea76cd1ac5aa56f5dd85057f",
+    "expected_bytes": 20849754,
+    "members": [
+      {
+        "member": "debug-owned-runtime.stderr",
+        "sha256": "29b42db70fc5246eb8a9ebafe6ab905ee2267c384448645b409cc29831deb859",
+        "bytes": 1561,
+        "retained_path": "16699148214/debug-owned-runtime.stderr"
+      },
+      {
+        "member": "debug-owned-runtime.stdout",
+        "sha256": "556ca8a75eecdc4d9332f9e58137fa223d7d9cd9f1d1943b7663e7849864b3f6",
+        "bytes": 432,
+        "retained_path": "16699148214/debug-owned-runtime.stdout"
+      },
+      {
+        "member": "debug-owner-runtime.stderr",
+        "sha256": "f2f84880e2f11b03f1186ca592a71a47f47dedc96ac9ce3a0e4679e8a8a8f8a9",
+        "bytes": 5699,
+        "retained_path": "16699148214/debug-owner-runtime.stderr"
+      },
+      {
+        "member": "debug-owner-runtime.stdout",
+        "sha256": "21901a7fc0b9af384114412d8271618ba5b918f36d6c084d6c1ae7d7ae10df79",
+        "bytes": 1164,
+        "retained_path": "16699148214/debug-owner-runtime.stdout"
+      },
+      {
+        "member": "RESULT.json",
+        "sha256": "a5b38b0659a26b5e6ddac079db9458dae02d6fa7acf48bf2188f016ec7947fe3",
+        "bytes": 753333,
+        "retained_path": "16699148214/RESULT.json"
+      },
+      {
+        "member": "source-head.stdout",
+        "sha256": "4d1285975cd0b9cb537eab9d432fd5802403cd908594d5d3c03f9b1e9e4e81ec",
+        "bytes": 41,
+        "retained_path": "16699148214/source-head.stdout"
+      },
+      {
+        "member": "wait-diagnostics-contract.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "retained_path": "16699148214/wait-diagnostics-contract.stderr"
+      },
+      {
+        "member": "wait-diagnostics-contract.stdout",
+        "sha256": "0e2641aa64f140836589c9d1d3353e184c4d39df891b616b9b7a71705440b7f9",
+        "bytes": 299,
+        "retained_path": "16699148214/wait-diagnostics-contract.stdout"
+      }
+    ],
+    "workflow_run_id": 49152664022,
+    "metadata_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16699148214",
+    "archive_digest_matches_github_metadata": true
+  },
+  {
+    "pr": 235,
+    "id": 16698418547,
+    "name": "windows-lifecycle-readback-windows-2022",
+    "sha256": "2bf64f37283edabee9119ceac2f3dfcd058a30da46a68f9e5cc3be9916d64377",
+    "expected_bytes": 80821,
+    "members": [
+      {
+        "member": "NETWORK_REVIEW.json",
+        "sha256": "e4acb9113b1ad2735c6395188ee30ab87c3bdfca8411914f448e998790adce6f",
+        "bytes": 424599,
+        "retained_path": "16698418547/NETWORK_REVIEW.json"
+      }
+    ],
+    "workflow_run_id": 49151060035,
+    "metadata_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16698418547",
+    "archive_digest_matches_github_metadata": true
+  },
+  {
+    "pr": 235,
+    "id": 16698164443,
+    "name": "windows-lifecycle-readback-windows-2025",
+    "sha256": "e976834e5c1022a2da796145da4206fe5289258f3ff542cadda82dc09639ce49",
+    "expected_bytes": 80508,
+    "members": [
+      {
+        "member": "NETWORK_REVIEW.json",
+        "sha256": "acf2acf2105c65419c384c2adfa5976241d5a0cec6996d4f728b16fe8fa2e1d0",
+        "bytes": 424601,
+        "retained_path": "16698164443/NETWORK_REVIEW.json"
+      }
+    ],
+    "workflow_run_id": 49151060035,
+    "metadata_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16698164443",
+    "archive_digest_matches_github_metadata": true
+  },
+  {
+    "pr": 235,
+    "id": 16695205931,
+    "name": "windows-installed-c-windows-2025-debug",
+    "sha256": "8c26202e912ac129ff900433604d694d89fecb0717dd96d31d5bf5cbf7e42de1",
+    "expected_bytes": 20847396,
+    "members": [
+      {
+        "member": "debug-owned-runtime.stderr",
+        "sha256": "eae9c539a0826dccaeda0bbf742a89a3b86ab7f1a9ad09d97d915f20af5f3df3",
+        "bytes": 1561,
+        "retained_path": "16695205931/debug-owned-runtime.stderr"
+      },
+      {
+        "member": "debug-owned-runtime.stdout",
+        "sha256": "18fd9992cc09aa622dfd44a2e5afefd5b963a58d20de21c59c5f1cbf37a8b4fb",
+        "bytes": 432,
+        "retained_path": "16695205931/debug-owned-runtime.stdout"
+      },
+      {
+        "member": "debug-owner-runtime.stderr",
+        "sha256": "8e62255583478e610e8834dc47df82cc6553ad8e1f70f902982ed8915f72f663",
+        "bytes": 5697,
+        "retained_path": "16695205931/debug-owner-runtime.stderr"
+      },
+      {
+        "member": "debug-owner-runtime.stdout",
+        "sha256": "3069df3b381109ad2d733c4847cb0b19c3d253d559869f5d605de3f238138145",
+        "bytes": 1164,
+        "retained_path": "16695205931/debug-owner-runtime.stdout"
+      },
+      {
+        "member": "RESULT.json",
+        "sha256": "893a55ff11049b6b4b08e9280ef9b147a2c67ba2573e2ea61a78942c422904d8",
+        "bytes": 742588,
+        "retained_path": "16695205931/RESULT.json"
+      },
+      {
+        "member": "source-head.stdout",
+        "sha256": "e7b39be1ac72035c3e3e880ba8af020e3404a8a91fc4e7ba7c47043ea39b61e0",
+        "bytes": 41,
+        "retained_path": "16695205931/source-head.stdout"
+      },
+      {
+        "member": "wait-diagnostics-contract.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "retained_path": "16695205931/wait-diagnostics-contract.stderr"
+      },
+      {
+        "member": "wait-diagnostics-contract.stdout",
+        "sha256": "be327899378b47460ad38eb161c273773041f0679c870126aaa41eedb82661e3",
+        "bytes": 299,
+        "retained_path": "16695205931/wait-diagnostics-contract.stdout"
+      }
+    ],
+    "workflow_run_id": 49151060035,
+    "metadata_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16695205931",
+    "archive_digest_matches_github_metadata": true
+  },
+  {
+    "pr": 220,
+    "id": 16700905208,
+    "name": "windows-lifecycle-readback-windows-2025",
+    "sha256": "dc2ed5e1c224504d2835ade711e8d73a67d01f025ca01e0bc6e88e6bb2bd96a8",
+    "expected_bytes": 80604,
+    "members": [
+      {
+        "member": "NETWORK_REVIEW.json",
+        "sha256": "d2ba587d1ce6757b66c0f729e829c5a7a394bdb98dbcae94bcc90d68913990b5",
+        "bytes": 424602,
+        "retained_path": "16700905208/NETWORK_REVIEW.json"
+      }
+    ],
+    "workflow_run_id": 49153160836,
+    "metadata_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16700905208",
+    "archive_digest_matches_github_metadata": true
+  },
+  {
+    "pr": 220,
+    "id": 16700577459,
+    "name": "windows-lifecycle-readback-windows-2022",
+    "sha256": "ed487ec25c2e06e8138ddedc8baf17d518aab8ef7616950740d108b4abd9b69d",
+    "expected_bytes": 80549,
+    "members": [
+      {
+        "member": "NETWORK_REVIEW.json",
+        "sha256": "1e9f6724662ba57c091386e16e321192c17dbc5007fcaa64c288a519802bdd62",
+        "bytes": 424601,
+        "retained_path": "16700577459/NETWORK_REVIEW.json"
+      }
+    ],
+    "workflow_run_id": 49153160836,
+    "metadata_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16700577459",
+    "archive_digest_matches_github_metadata": true
+  },
+  {
+    "pr": 220,
+    "id": 16700267748,
+    "name": "windows-installed-c-windows-2025-release",
+    "sha256": "6333fe7406456695680d42accf6221b54578aeb93195dac8313d2edd57882b3a",
+    "expected_bytes": 20056350,
+    "members": [
+      {
+        "member": "release-owned-runtime.stderr",
+        "sha256": "2a6a59a6c0f5d48eec9e8b8284567154c5861c52c1c4375c77b07a7a1ec01d61",
+        "bytes": 1553,
+        "retained_path": "16700267748/release-owned-runtime.stderr"
+      },
+      {
+        "member": "release-owned-runtime.stdout",
+        "sha256": "fda4e16125b449de9cb6e2b5e48a3ac9671c7ca551d01de501871a0886fffb94",
+        "bytes": 432,
+        "retained_path": "16700267748/release-owned-runtime.stdout"
+      },
+      {
+        "member": "release-owner-runtime.stderr",
+        "sha256": "8edd86c351cc83ac2e3e48e06a85a0c56494fcb26de0855f8fdb810c0e314a4b",
+        "bytes": 5690,
+        "retained_path": "16700267748/release-owner-runtime.stderr"
+      },
+      {
+        "member": "release-owner-runtime.stdout",
+        "sha256": "096befd251d328ae53d0e0090c0741aae77ac8443db5ed8f3e25ae17dae29a6c",
+        "bytes": 1164,
+        "retained_path": "16700267748/release-owner-runtime.stdout"
+      },
+      {
+        "member": "RESULT.json",
+        "sha256": "a33e168ff95c70638fd0eec446672e2424f8af8ea6b71866231dfce8bc34b136",
+        "bytes": 741914,
+        "retained_path": "16700267748/RESULT.json"
+      },
+      {
+        "member": "source-head.stdout",
+        "sha256": "5be53848dca5bd8910945fd53b0ae876759f10bd23491a1dbd985ffff99260ea",
+        "bytes": 41,
+        "retained_path": "16700267748/source-head.stdout"
+      }
+    ],
+    "workflow_run_id": 49153160836,
+    "metadata_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16700267748",
+    "archive_digest_matches_github_metadata": true
+  }
+]

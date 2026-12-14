@@ -1,0 +1,11 @@
+[patch.crates-io]
+q-periapt-mlkem-native-sys = { path = "/workspace/scratch/b667f0d3d636/q-periapt-integration/crates/q-periapt-mlkem-native-sys" }
+q-periapt-core = { path = "/workspace/scratch/b667f0d3d636/q-periapt-integration/crates/q-periapt-core" }
+q-periapt-kem = { path = "/workspace/scratch/b667f0d3d636/q-periapt-integration/crates/q-periapt-kem" }
+q-periapt-sig = { path = "/workspace/scratch/b667f0d3d636/q-periapt-integration/crates/q-periapt-sig" }
+q-periapt-backends = { path = "/workspace/scratch/b667f0d3d636/q-periapt-integration/crates/q-periapt-backends" }
+q-periapt-policy = { path = "/workspace/scratch/b667f0d3d636/q-periapt-integration/crates/q-periapt-policy" }
+q-periapt-sdk = { path = "/workspace/scratch/b667f0d3d636/q-periapt-integration/crates/q-periapt-sdk" }
+q-periapt-host-store = { path = "/workspace/scratch/b667f0d3d636/q-periapt-integration/crates/q-periapt-host-store" }
+q-periapt-rustls = { path = "/workspace/scratch/b667f0d3d636/q-periapt-integration/crates/q-periapt-rustls" }
+q-periapt-continuity = { path = "/workspace/scratch/b667f0d3d636/q-periapt-integration/research/continuity-identity-candidate" }

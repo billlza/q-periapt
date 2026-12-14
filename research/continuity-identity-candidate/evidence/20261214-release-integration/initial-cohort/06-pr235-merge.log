@@ -1,0 +1,14 @@
+Auto-merging ARTIFACT.md
+Auto-merging Cargo.lock
+Auto-merging artifact/CODEQL_RUST_ARCHIVES.md
+CONFLICT (content): Merge conflict in artifact/CODEQL_RUST_ARCHIVES.md
+Auto-merging artifact/codeql_rust_quality.py
+Auto-merging artifact/continuity_package.py
+Auto-merging artifact/test_codeql_rust_quality.py
+CONFLICT (content): Merge conflict in artifact/test_codeql_rust_quality.py
+Auto-merging bindings/c/ContinuityPackageConsumer/tests/c_owner.rs
+CONFLICT (content): Merge conflict in bindings/c/ContinuityPackageConsumer/tests/c_owner.rs
+Auto-merging research/continuity-identity-candidate/Cargo.lock
+Auto-merging research/continuity-identity-candidate/tests/owned_connection.rs
+CONFLICT (content): Merge conflict in research/continuity-identity-candidate/tests/owned_connection.rs
+Automatic merge failed; fix conflicts and then commit the result.

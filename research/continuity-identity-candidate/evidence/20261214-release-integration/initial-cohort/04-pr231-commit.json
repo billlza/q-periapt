@@ -1,0 +1,10 @@
+{
+  "commit": "16673f00d042fa2b17e101c14ee9b9e0f4a3f4b5",
+  "tree": "875adbb28e041e367a02079325adc0f706594246",
+  "parents": [
+    "19ab74e7bd0adb5e6f4f9c34b23e4dd65af36239",
+    "fe518f8a4a613f3792e91b3b9564b3ad207d1133"
+  ],
+  "conflicts": [],
+  "additional_dependency_changes": "find-msvc-tools 0.1.17 already part of reviewed PR231"
+}

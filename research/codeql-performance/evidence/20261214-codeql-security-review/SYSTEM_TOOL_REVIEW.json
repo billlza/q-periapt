@@ -1,0 +1,10 @@
+{
+  "patch_sha256": "c4f802fc4e99f4c049af0af33e7e19c297b06e4226332cd92d8c095b2fae8ff4",
+  "files": {
+    "research/continuity-reference-app/src/test_support/directories.rs": "5f9a758739ec78e789caf32a5a17ccec223d4e93bb68d1dc169aa8a6c827cbbe",
+    "research/continuity-reference-app/src/test_support/library.rs": "89ef91a533f36bdd27d9f6444feba83fb9903589514a2350001a616af567508b"
+  },
+  "blocking_findings": [],
+  "reviewed_scope": "Both files are test-only; system_directory is Windows-only; crate::test_support::directories is correct for library_test_support included at crate root; native windows-2025 workflow compiles then executes library and binary tests on the same host; Windows CodeQL cross target only checks/extracts. Missing or nonabsolute compile binding fails closed.",
+  "unchanged": "PowerShell script, literal tool suffixes, filesystem/permission operations, grant arguments and all process assertions."
+}

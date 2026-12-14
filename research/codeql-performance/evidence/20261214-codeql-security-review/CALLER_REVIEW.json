@@ -1,0 +1,74 @@
+{
+  "action_calls": [
+    {
+      "file": ".github/workflows/codeql-memory-control.yml",
+      "line": 29,
+      "value": "- uses: github/codeql-action/setup-codeql@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7"
+    },
+    {
+      "file": ".github/workflows/codeql.yml",
+      "line": 116,
+      "value": "uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7"
+    },
+    {
+      "file": ".github/workflows/codeql.yml",
+      "line": 162,
+      "value": "uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7"
+    },
+    {
+      "file": ".github/workflows/codeql.yml",
+      "line": 256,
+      "value": "- uses: github/codeql-action/setup-codeql@536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
+    },
+    {
+      "file": ".github/workflows/codeql.yml",
+      "line": 396,
+      "value": "- uses: github/codeql-action/setup-codeql@536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
+    },
+    {
+      "file": ".github/workflows/codeql.yml",
+      "line": 484,
+      "value": "- uses: github/codeql-action/setup-codeql@536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
+    },
+    {
+      "file": ".github/workflows/codeql.yml",
+      "line": 603,
+      "value": "- uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
+    },
+    {
+      "file": ".github/workflows/codeql.yml",
+      "line": 609,
+      "value": "- uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
+    },
+    {
+      "file": ".github/workflows/codeql.yml",
+      "line": 614,
+      "value": "- uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
+    },
+    {
+      "file": ".github/workflows/codeql.yml",
+      "line": 619,
+      "value": "- uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
+    }
+  ],
+  "unchanged_production_retention_days": [
+    "retention-days: 14",
+    "retention-days: 14",
+    "retention-days: 14",
+    "retention-days: 14",
+    "retention-days: 14",
+    "retention-days: 14",
+    "retention-days: 14",
+    "retention-days: 14",
+    "retention-days: 14",
+    "retention-days: 14",
+    "retention-days: 14"
+  ],
+  "inline_stdin_auth_value_calls": [],
+  "stale_active_2_27_6_pins": [],
+  "retained_historical_cli_exception": {
+    "workflow": ".github/workflows/codeql-memory-control.yml",
+    "cli": "2.27.1",
+    "reason": "Frozen experiment with separate admitted 39-query contract and credential-filtered child environment; not production analysis."
+  }
+}

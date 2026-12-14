@@ -1,0 +1,10 @@
+{
+  "commit": "f75a0aef048efff00c5ff8ae4463365d49aecd3f",
+  "tree": "37c4d2db6840a40d6c24e9d049dc194a57035d60",
+  "parents": [
+    "16673f00d042fa2b17e101c14ee9b9e0f4a3f4b5",
+    "afcabe85a0bafe0bb6adeef85e4a264723a890f7"
+  ],
+  "conflicts": [],
+  "automatic_overlap_review": "retained cc 1.13.0 and find-msvc-tools 0.1.17; union of workflow apt helper calls and PR240 retry behavior; C owner historical bootstrap diagnostics preserve errors/deadlines; redb old-reader 2.6.4 retained"
+}

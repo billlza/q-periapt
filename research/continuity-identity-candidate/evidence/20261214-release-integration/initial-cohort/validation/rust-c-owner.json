@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/workspace/scratch/b667f0d3d636/toolchains/rust-1.98.1/bin/cargo",
+    "--config",
+    "/workspace/scratch/b667f0d3d636/pr-triage/integration-dec14/c-consumer-patches.toml",
+    "test",
+    "--locked",
+    "--offline",
+    "--test",
+    "c_owner",
+    "--no-run"
+  ],
+  "cwd": "/workspace/scratch/b667f0d3d636/pr-triage/integration-dec14/c-consumer",
+  "exit": 0,
+  "elapsed_seconds": 38.753,
+  "scope": "local source patches; installed archive validation remains CI",
+  "source_commit": "4ae999b19674415ac5dd92eaf686bcc55803b1b4"
+}

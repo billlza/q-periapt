@@ -29,7 +29,7 @@ rules retain their existing roles.
 The two latency `Cargo.toml` files are exact reproduction recipes: their relative
 dependencies resolve only after `prepare_sources.py` installs the archived
 protocol tree in a separate work directory. The pinned
-[CodeQL 2.27.6 extractor](https://github.com/github/codeql/blob/codeql-cli/v2.27.6/rust/extractor/src/main.rs)
+[CodeQL 2.27.7 extractor](https://github.com/github/codeql/blob/codeql-cli/v2.27.7/rust/extractor/src/main.rs)
 selects a source's nearest discovered manifest. During extraction only,
 `retained_latency_manifests` therefore holds each authenticated recipe in an
 exclusive adjacent hard link named `Cargo.toml.codeql-retained` and removes its

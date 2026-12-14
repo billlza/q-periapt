@@ -1,0 +1,25 @@
+{
+  "sha": "4a6794d2e65b87d3b94b58fb2e4ddbd31e95ecba",
+  "common_base_with_240": "64512185129f566ad81101b4a3ece18686e76fec",
+  "paths": [
+    "ARTIFACT.md",
+    "Cargo.lock",
+    "artifact/CODEQL_RUST_ARCHIVES.md",
+    "artifact/codeql_rust_quality.py",
+    "artifact/continuity_package.py",
+    "artifact/continuity_windows_consume.py",
+    "artifact/test_codeql_rust_quality.py",
+    "artifact/test_continuity_package_identity.py",
+    "bindings/c/ContinuityPackageConsumer/tests/c_owner.rs",
+    "bindings/rust/SDKConnectionConsumer/Cargo.toml",
+    "crates/q-periapt-rustls/Cargo.toml",
+    "crates/q-periapt-rustls/examples/netem_bench.rs",
+    "crates/q-periapt-rustls/src/lib.rs",
+    "crates/q-periapt-rustls/src/ring_base.rs",
+    "crates/q-periapt-rustls/tests/handshake.rs",
+    "research/continuity-identity-candidate/Cargo.lock",
+    "research/continuity-identity-candidate/tests/owned_connection.rs",
+    "research/continuity-identity-candidate/tests/owned_connection/process_wait.rs",
+    "research/continuity-identity-candidate/tests/process_wait.rs"
+  ]
+}

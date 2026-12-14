@@ -1,0 +1,60 @@
+{
+  "total_named_tests": 146,
+  "passed": 134,
+  "errors": [
+    [
+      "test_all_mirrors_unavailable_is_failure",
+      "test_ci_apt.AptMirrorAcquisitionTests.test_all_mirrors_unavailable_is_failure"
+    ],
+    [
+      "test_expired_signed_release_is_failure",
+      "test_ci_apt.AptMirrorAcquisitionTests.test_expired_signed_release_is_failure"
+    ],
+    [
+      "test_invalid_signature_is_failure",
+      "test_ci_apt.AptMirrorAcquisitionTests.test_invalid_signature_is_failure"
+    ],
+    [
+      "test_package_hash_mismatch_is_failure",
+      "test_ci_apt.AptMirrorAcquisitionTests.test_package_hash_mismatch_is_failure"
+    ],
+    [
+      "test_unavailable_primary_fetches_verified_package_from_secondary",
+      "test_ci_apt.AptMirrorAcquisitionTests.test_unavailable_primary_fetches_verified_package_from_secondary"
+    ],
+    [
+      "test_expired_release_stops_before_install",
+      "test_ci_apt.AptPrimaryAcquisitionTests.test_expired_release_stops_before_install"
+    ],
+    [
+      "test_future_release_stops_before_install",
+      "test_ci_apt.AptPrimaryAcquisitionTests.test_future_release_stops_before_install"
+    ],
+    [
+      "test_invalid_signature_stops_before_install",
+      "test_ci_apt.AptPrimaryAcquisitionTests.test_invalid_signature_stops_before_install"
+    ],
+    [
+      "test_package_hash_mismatch_remains_failure",
+      "test_ci_apt.AptPrimaryAcquisitionTests.test_package_hash_mismatch_remains_failure"
+    ],
+    [
+      "test_partial_update_failure_is_not_retried_and_never_installs",
+      "test_ci_apt.AptPrimaryAcquisitionTests.test_partial_update_failure_is_not_retried_and_never_installs"
+    ],
+    [
+      "test_unsigned_release_stops_before_install",
+      "test_ci_apt.AptPrimaryAcquisitionTests.test_unsigned_release_stops_before_install"
+    ],
+    [
+      "test_verified_primary_package_ignores_unrelated_external_sources",
+      "test_ci_apt.AptPrimaryAcquisitionTests.test_verified_primary_package_ignores_unrelated_external_sources"
+    ]
+  ],
+  "failed": [],
+  "tools": {
+    "gpg": "/usr/bin/gpg",
+    "gpg-agent": "/usr/bin/gpg-agent",
+    "gpgconf": "/usr/bin/gpgconf"
+  }
+}

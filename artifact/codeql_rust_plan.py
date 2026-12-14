@@ -28,13 +28,13 @@ from evidence_io import (consume_regular_snapshot, fresh_output_directory,
 
 MODES = ("none", "official")
 PRODUCTION_MANIFEST_SHA256 = official.MANIFEST_SHA256
-LAUNCHER_SHA256 = "63a1703830e5c322eac4df1f911cbb6e2bf43bebadb94193a40f71a01a4a2b98"
+LAUNCHER_SHA256 = "4cc0b30cb027a9e162bb7b2ae71a8de688ba5cb71b06fa46e5903d538e5e119c"
 PACK_RELATIVE = "qlpacks/codeql/rust-queries/0.1.48"
 # Derived by streaming the exact authenticated archive, excluding only the
 # target pack whose complete identity is admitted separately.
-RUNTIME_INVENTORY_SHA256 = "55a63746828c5c18bdb06a48273d3170203bf14b69596db4149612ddff8213df"
+RUNTIME_INVENTORY_SHA256 = "ad04ea90708ffb6b884a2940260e2a72bd78fc14e82b591b82522dfa8cf748fa"
 RUNTIME_FILE_COUNT = 2298
-RUNTIME_TOTAL_BYTES = 231832538
+RUNTIME_TOTAL_BYTES = 231846922
 MAX_RUNTIME_FILES = 5000
 MAX_RUNTIME_BYTES = 512 * 1024**2
 MAX_RUNTIME_FILE_BYTES = 64 * 1024**2

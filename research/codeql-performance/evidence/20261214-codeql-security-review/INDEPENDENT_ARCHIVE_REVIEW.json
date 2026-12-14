@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "reviewed_base": "9587efd330f57f9c85158bd7a03e5f2560850d40",
+  "scope": "Independent read-only stream inventory of the official 2.27.7 Rust archive; no extraction or command execution and no reliance on the implementer inventory JSON. Compared archive bytes and all source/compiled/runtime identities with the proposed pins.",
+  "query_sources_equal_previous_2_27_6": true,
+  "queries_unchanged": 40,
+  "query_pack": "0.1.48",
+  "compiler": "1.99.0",
+  "action_commit": "536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
+  "codeql_2_27_6_and_2_27_7_source_commit": "ddc0325ff08acb437bfaf503904ab96360fb169a",
+  "computed": {
+    "tool_bundle_bytes": 98470280,
+    "tool_bundle_sha256": "dd26c2b3ac35582b6001b67a55165fc335f9678ca01634bf050688d3f4ed5ed9",
+    "manifest_sha256": "7d9375675149e0aeeaace061877eb4a73608b5404fc949996b4e2d2036e1bfd2",
+    "query_manifest_sha256": "6a3b1a48b7a82ce51d7f8dacffc115441e11e654cf6b5937cd933ad4d6751670",
+    "pack_file_count": 1354,
+    "pack_total_bytes": 14027201,
+    "pack_inventory_sha256": "5fcb5f3a61956c62be005bd82e02c7b43fb2ece10c0e4cb43b5ae1a179670e08",
+    "compiled_inventory_sha256": "7add204cd789143e32b5485cdc0f53eb4fa2b77acc3776845f3dbb0802e67a03",
+    "runtime_file_count": 2298,
+    "runtime_total_bytes": 231846922,
+    "runtime_inventory_sha256": "ad04ea90708ffb6b884a2940260e2a72bd78fc14e82b591b82522dfa8cf748fa",
+    "launcher_sha256": "4cc0b30cb027a9e162bb7b2ae71a8de688ba5cb71b06fa46e5903d538e5e119c",
+    "query_count": 40
+  }
+}

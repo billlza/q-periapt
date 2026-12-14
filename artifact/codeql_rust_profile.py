@@ -27,7 +27,7 @@ import rust_sdk_profile as sdk
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = {"native": "x86_64-unknown-linux-gnu", "wasm": "wasm32-unknown-unknown",
            "macos": "aarch64-apple-darwin", "windows": "x86_64-pc-windows-gnu"}
-VERSION = "2.27.6"
+VERSION = "2.27.7"
 QUERY_VERSION = "0.1.48"
 # The extractor overrides RUSTUP_TOOLCHAIN with 1.99.0. Match it for both
 # compilation and the explicit sysroot so its procedural-macro ABI agrees.

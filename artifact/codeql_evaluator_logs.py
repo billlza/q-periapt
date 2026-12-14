@@ -149,7 +149,7 @@ class _QueryCompletions:
 
     def __init__(self, query_paths, *, expected_count=39, strict=False, on_progress=None, require_starts=False):
         # Historical 2.27.2/2.27.4 callers retain their fixed 39-query contract.
-        # Current production selects 40 only after admitting the pinned 2.27.6
+        # Current production selects 40 only after admitting the pinned 2.27.7
         # manifest and exact source inventory. Never infer a contract from the
         # number of supplied paths or the untrusted stderr denominator.
         require(type(expected_count) is int and expected_count in (39, 40),

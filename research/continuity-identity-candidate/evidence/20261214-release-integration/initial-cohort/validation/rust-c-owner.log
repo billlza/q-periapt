@@ -1,0 +1,4 @@
+   Compiling q-periapt-continuity v0.2.1 (/workspace/scratch/b667f0d3d636/q-periapt-integration/research/continuity-identity-candidate)
+   Compiling q-periapt-continuity-c-consumer v0.0.0 (/workspace/scratch/b667f0d3d636/pr-triage/integration-dec14/c-consumer)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 38.57s
+  Executable tests/c_owner.rs (/workspace/scratch/b667f0d3d636/pr-triage/integration-dec14/cargo-target/debug/deps/c_owner-84d43effa30ea050)

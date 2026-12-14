@@ -1,0 +1,55 @@
+[
+  {
+    "command": [
+      "gpg",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "gpg (GnuPG) 2.4.7\nlibgcrypt 1.11.0\nCopyright (C) 2024 g10 Code GmbH\nLicense GNU GPL-3.0-or-later <https://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n\nHome: /home/agent/.gnupg\nSupported algorithms:\nPubkey: RSA, ELG, DSA, ECDH, ECDSA, EDDSA\nCipher: IDEA, 3DES, CAST5, BLOWFISH, AES, AES192, AES256, TWOFISH,\n        CAMELLIA128, CAMELLIA192, CAMELLIA256\nHash: SHA1, RIPEMD160, SHA256, SHA384, SHA512, SHA224\nCompression: Uncompressed, ZIP, ZLIB, BZIP2\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "gpg-agent",
+      "--version"
+    ],
+    "exit": 0,
+    "stdout": "gpg-agent (GnuPG) 2.4.7\nlibgcrypt 1.11.0\nCopyright (C) 2024 g10 Code GmbH\nLicense GNU GPL-3.0-or-later <https://gnu.org/licenses/gpl.html>\nThis is free software: you are free to change and redistribute it.\nThere is NO WARRANTY, to the extent permitted by law.\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "gpgconf",
+      "--list-dirs"
+    ],
+    "exit": 0,
+    "stdout": "sysconfdir:/etc/gnupg\nbindir:/usr/bin\nlibexecdir:/usr/lib/gnupg\nlibdir:/usr/lib/x86_64-linux-gnu/gnupg\ndatadir:/usr/share/gnupg\nlocaledir:/usr/share/locale\nsocketdir:/home/agent/.gnupg\ndirmngr-socket:/home/agent/.gnupg/S.dirmngr\nkeyboxd-socket:/home/agent/.gnupg/S.keyboxd\nagent-ssh-socket:/home/agent/.gnupg/S.gpg-agent.ssh\nagent-extra-socket:/home/agent/.gnupg/S.gpg-agent.extra\nagent-browser-socket:/home/agent/.gnupg/S.gpg-agent.browser\nagent-socket:/home/agent/.gnupg/S.gpg-agent\nhomedir:/home/agent/.gnupg\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "ldd",
+      "/usr/bin/gpg-agent"
+    ],
+    "exit": 0,
+    "stdout": "\tlinux-vdso.so.1 (0x00007f0a18640000)\n\tlibgcrypt.so.20 => /lib/x86_64-linux-gnu/libgcrypt.so.20 (0x00007f0a18407000)\n\tlibassuan.so.9 => /lib/x86_64-linux-gnu/libassuan.so.9 (0x00007f0a183f1000)\n\tlibnpth.so.0 => /lib/x86_64-linux-gnu/libnpth.so.0 (0x00007f0a183ea000)\n\tlibgpg-error.so.0 => /lib/x86_64-linux-gnu/libgpg-error.so.0 (0x00007f0a183c0000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f0a181ca000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f0a18642000)\n",
+    "stderr": ""
+  },
+  {
+    "command": [
+      "id"
+    ],
+    "exit": 0,
+    "stdout": "uid=1000(agent) gid=1000(agent) groups=1000(agent)\n",
+    "stderr": ""
+  },
+  {
+    "environment": {
+      "GNUPGHOME": null,
+      "XDG_RUNTIME_DIR": "/home/agent/.local/run",
+      "TMPDIR": "/tmp",
+      "PATH": "/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/override:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin:/opt/codex/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/home/agent/.local/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/bin/fallback"
+    },
+    "python3.14": "/home/agent/.local/bin/python3.14"
+  }
+]

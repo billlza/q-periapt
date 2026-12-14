@@ -1,0 +1,15 @@
+   Compiling q-periapt-continuity-c-consumer v0.0.0 (C:\Users\runneradmin\AppData\Local\Temp\qpc-installed-windows-1bljm4dd\consumer)
+    Finished `release` profile [optimized] target(s) in 53.98s
+     Running packages\q-periapt-continuity-0.2.1\tests\owned_connection.rs (C:\Users\runneradmin\AppData\Local\Temp\qpc-installed-windows-1bljm4dd\build\release\deps\owned_connection-7545712c309bf7c6.exe)
+PUBLIC_SESSION_REOPEN original_context=true exact_outbox=true unknown_commit_reconciled=true app_readbacks=2 independent_processes=true injected_protocol_clock=true enrollment_roster_refresh=true
+PUBLIC_DEVICE_REPLACEMENT local_only=true enrolled_generation_2=true distinct_owner=true original_unknown_delivery=true cleanup_process_exit=true fresh_session=true retired_generation_refused=true
+PUBLIC_RETIREMENT_STAGE setup_complete
+PUBLIC_RETIREMENT_STAGE old_effect_committed
+PUBLIC_RETIREMENT_STAGE replacement_active
+PUBLIC_DEVICE_RETIREMENT required_witness=true complete_report=true recovery_processes=8 fresh_generation_tls=true
+PUBLIC_SERVICE_STAGE enrollment_complete
+PUBLIC_SERVICE_STAGE bootstrap_complete
+PUBLIC_SERVICE_STAGE unknown_delivery_reconciled
+PUBLIC_SERVICE_STAGE restart_complete network_rekeys=1
+PUBLIC_SERVICE_STAGE reverse_delivery_and_cancellation_complete
+OWNED_SERVICE_PUBLIC_REFERENCE processes=true local_private_signers=true persistent_sdk_policy=true unknown_commit_reconciled=true independent_readbacks=3 bidirectional=true network_rekeys=1 exclusive_leases_checked=10 pre_cancel_refused=true durable_revocation=true

@@ -123,7 +123,7 @@ class RustTransferTests(unittest.TestCase):
         mutations = [("schema", True), ("schema", 1), ("profile", "native"), ("target", "wasm32-unknown-unknown"),
                      ("source_commit", "b" * 40), ("run_id", "124"), ("origin_attempt", "3"),
                      ("origin_attempt", 1), ("origin_host", "linux"), ("compiler_host", "x86_64-unknown-linux-gnu"),
-                     ("compiler", "1.98.2"), ("codeql_version", "2.27.1"), ("extraction_inputs_sha256", "e" * 64),
+                     ("compiler", "1.98.2"), ("codeql_version", "2.27.6"), ("extraction_inputs_sha256", "e" * 64),
                      ("database_members", True), ("database_expanded_bytes", 0),
                      ("database_inventory_sha256", "C" * 64), ("extra", 1)]
         for key, value in mutations:
@@ -304,7 +304,7 @@ class RustTransferTests(unittest.TestCase):
     def test_pending_transfer_only_admits_profile_after_linux_quality_succeeds(self):
         self.import_pending_quality()
         inputs = (self.run.evidence / "EXTRACTION_INPUTS.json").read_bytes()
-        with mock.patch.object(self.run, "command", return_value=b"2.27.6\n"), \
+        with mock.patch.object(self.run, "command", return_value=b"2.27.7\n"), \
                 mock.patch.object(profile_module, "collect_quality", side_effect=self.quality_result):
             profile_module.qualify_macos(self.run, "a" * 40)
         profile = transfer.read_json(self.run.evidence / "PROFILE.json")
@@ -320,7 +320,7 @@ class RustTransferTests(unittest.TestCase):
 
     def test_linux_quality_failure_keeps_pending_extraction_without_profile(self):
         self.import_pending_quality()
-        with mock.patch.object(self.run, "command", return_value=b"2.27.6\n"), \
+        with mock.patch.object(self.run, "command", return_value=b"2.27.7\n"), \
                 mock.patch.object(profile_module, "collect_quality", side_effect=ValueError("query timeout")), \
                 self.assertRaisesRegex(ValueError, "query timeout"):
             profile_module.qualify_macos(self.run, "a" * 40)
@@ -344,7 +344,7 @@ class RustTransferTests(unittest.TestCase):
             # Replace the read-only inode, not its mode, to test receipt binding.
             data = path.read_bytes(); path.unlink(); path.write_bytes(data + b" ")
             return result
-        with mock.patch.object(self.run, "command", return_value=b"2.27.6\n"), \
+        with mock.patch.object(self.run, "command", return_value=b"2.27.7\n"), \
                 mock.patch.object(profile_module, "collect_quality", side_effect=replace), \
                 self.assertRaisesRegex(ValueError, "changed during qualification"):
             profile_module.qualify_macos(self.run, "a" * 40)

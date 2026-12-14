@@ -1,0 +1,26 @@
+{
+  "repository": "billlza/q-periapt",
+  "checkout": "/workspace/scratch/b667f0d3d636/q-periapt-integration",
+  "heads": {
+    "240": "9587efd330f57f9c85158bd7a03e5f2560850d40",
+    "main": "76519b35dcc960c4266d757939a327fed090562f",
+    "220": "28ebec18e8d3f7a1faaf27f3ad58671548381095",
+    "230": "014a62589641604411ecb019777e2ede13e0e114",
+    "231": "fe518f8a4a613f3792e91b3b9564b3ad207d1133",
+    "232": "afcabe85a0bafe0bb6adeef85e4a264723a890f7",
+    "235": "4a6794d2e65b87d3b94b58fb2e4ddbd31e95ecba"
+  },
+  "merge_order": [
+    "main",
+    "220",
+    "230",
+    "231",
+    "232",
+    "235"
+  ],
+  "excluded_prs": [
+    236,
+    224,
+    228
+  ]
+}

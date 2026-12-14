@@ -1,0 +1,10 @@
+Auto-merging .github/workflows/independent-continuity.yml
+Auto-merging .github/workflows/reference-account.yml
+Auto-merging .github/workflows/reference-root.yml
+Auto-merging Cargo.lock
+Auto-merging bindings/c/ContinuityPackageConsumer/tests/c_owner.rs
+Auto-merging docs/SDK_DEPENDENCY_POLICY.md
+Auto-merging research/continuity-identity-candidate/Cargo.lock
+Auto-merging research/continuity-openssl-peer/native/Cargo.lock
+Auto-merging research/continuity-reference-app/Cargo.lock
+Automatic merge went well; stopped before committing as requested

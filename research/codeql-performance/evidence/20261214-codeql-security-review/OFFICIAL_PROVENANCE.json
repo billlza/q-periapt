@@ -1,0 +1,69 @@
+{
+  "action_tag": {
+    "url": "https://api.github.com/repos/github/codeql-action/git/refs/tags/v4.39.7",
+    "ref": "refs/tags/v4.39.7",
+    "object": {
+      "sha": "faf3e3d1797bc5b1e86869552ce4a683cbc8d678",
+      "type": "tag",
+      "url": "https://api.github.com/repos/github/codeql-action/git/tags/faf3e3d1797bc5b1e86869552ce4a683cbc8d678"
+    }
+  },
+  "action_peeled_tag": {
+    "url": "https://api.github.com/repos/github/codeql-action/git/tags/faf3e3d1797bc5b1e86869552ce4a683cbc8d678",
+    "tag": "v4.39.7",
+    "object": {
+      "sha": "536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
+      "type": "commit",
+      "url": "https://api.github.com/repos/github/codeql-action/git/commits/536ab0cf61cdc964bbc218ac93b5274e7c297b2c"
+    }
+  },
+  "action_release": {
+    "url": "https://api.github.com/repos/github/codeql-action/releases/482077426",
+    "html_url": "https://github.com/github/codeql-action/releases/tag/v4.39.7",
+    "tag_name": "v4.39.7",
+    "published_at": "2026-12-14T18:03:27Z"
+  },
+  "cli_release": {
+    "url": "https://api.github.com/repos/github/codeql-cli-binaries/releases/469469772",
+    "html_url": "https://github.com/github/codeql-cli-binaries/releases/tag/v2.27.7",
+    "tag_name": "v2.27.7",
+    "published_at": "2026-12-14T17:56:11Z"
+  },
+  "bundle_release": {
+    "url": "https://api.github.com/repos/github/codeql-action/releases/469472489",
+    "html_url": "https://github.com/github/codeql-action/releases/tag/codeql-bundle-v2.27.7",
+    "tag_name": "codeql-bundle-v2.27.7",
+    "published_at": "2026-12-14T17:56:13Z",
+    "rust_linux_archive": {
+      "id": 833157315,
+      "name": "codeql-bundle-rust-linux64.tar.zst",
+      "size": 98470280,
+      "digest": "sha256:dd26c2b3ac35582b6001b67a55165fc335f9678ca01634bf050688d3f4ed5ed9",
+      "url": "https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.7/codeql-bundle-rust-linux64.tar.zst"
+    }
+  },
+  "source_2277_tag": {
+    "url": "https://api.github.com/repos/github/codeql/git/tags/63cac45196d6e6be667dc685c7cf59e6bbf0f730",
+    "tag": "codeql-cli/v2.27.7",
+    "object": {
+      "sha": "ddc0325ff08acb437bfaf503904ab96360fb169a",
+      "type": "commit",
+      "url": "https://api.github.com/repos/github/codeql/git/commits/ddc0325ff08acb437bfaf503904ab96360fb169a"
+    }
+  },
+  "source_2276_tag": {
+    "url": "https://api.github.com/repos/github/codeql/git/tags/bb7d35e156b69846006b916dde824196b1a7e742",
+    "tag": "codeql-cli/v2.27.6",
+    "object": {
+      "sha": "ddc0325ff08acb437bfaf503904ab96360fb169a",
+      "type": "commit",
+      "url": "https://api.github.com/repos/github/codeql/git/commits/ddc0325ff08acb437bfaf503904ab96360fb169a"
+    }
+  },
+  "official_action_external_repository_stdin": {
+    "url": "https://github.com/github/codeql-action/blob/536ab0cf61cdc964bbc218ac93b5274e7c297b2c/src/codeql.ts",
+    "blob_sha": "307a86e9466e60c3605ae8472516174a2b9be08b",
+    "flag_has_no_inline_value": true,
+    "token_supplied_as_stdin": true
+  }
+}
