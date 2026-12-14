@@ -1524,6 +1524,13 @@ class BoundVerifierWiringTests(unittest.TestCase):
             "gradle test --project-dir bindings/kotlin --no-daemon --warning-mode fail",
             source,
         )
+        init = source.index("      - name: Initialize CodeQL")
+        archive = source.index("          cargo build --locked -p q-periapt-ffi --release --target aarch64-apple-darwin")
+        verify = source.index("          lipo target/release/libq_periapt_ffi_abi2.a -verify_arch arm64")
+        self.assertLess(source.index('          test "$(uname -m)" = arm64'), archive)
+        self.assertLess(archive, verify)
+        self.assertLess(verify, init)
+        self.assertLess(init, source.index("          swift build --build-tests"))
         swift_common = (
             ' --package-path bindings/swift --scratch-path "$codeql_swift_scratch"'
             ' --triple arm64-apple-macosx13.0 -Xlinker -L${{ github.workspace }}/target/release'
