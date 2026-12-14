@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "git",
+    "diff",
+    "--check",
+    "e6703982756a0daf65381f0b5a3c7810bcbca3be",
+    "b003f4e44bde8ce778b10f6528b36bc579701143"
+  ],
+  "returncode": 0
+}

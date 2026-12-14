@@ -9,7 +9,8 @@ use p::connection_transport::{
 use q_periapt_continuity_identity_candidate as p;
 use q_periapt_host_store::{
     filesystem::{
-        open_private_database, publish_private_bytes, OwnedPrivateDirectory, PrivateDatabaseError,
+        open_private_database, open_private_file, publish_private_bytes, OwnedPrivateDirectory,
+        PrivateDatabaseError,
     },
     PolicyStore,
 };
@@ -139,6 +140,22 @@ pub(crate) fn read(path: &Path, name: &str, maximum: usize) -> Result<Vec<u8>> {
         .read_to_end(&mut bytes)?;
     if bytes.is_empty() || bytes.len() > maximum {
         return Err("invalid configured file size".into());
+    }
+    Ok(bytes)
+}
+/// Read the original log handle only after its child has finished writing.
+/// Stdio clones share the file cursor; rewinding a live child's log is invalid.
+/// Empty output is valid, unlike the authenticated input records above.
+pub(crate) fn read_completed_log(file: &mut fs::File, maximum: usize) -> Result<Vec<u8>> {
+    use std::io::Seek;
+    let limit = u64::try_from(maximum)?
+        .checked_add(1)
+        .ok_or("completed child log bound overflow")?;
+    file.rewind()?;
+    let mut bytes = Vec::new();
+    file.take(limit).read_to_end(&mut bytes)?;
+    if bytes.len() > maximum {
+        return Err("completed child log exceeded bound".into());
     }
     Ok(bytes)
 }

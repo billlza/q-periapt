@@ -1,0 +1,37 @@
+{
+  "command_injection_query_matches_original_scan_manifest": true,
+  "command_injection_query_sha256": "6e84fbfd06e0c5d7f725b98ab8d99169af5492a09f42dcb95137fbfbbee540e1",
+  "files": [
+    {
+      "bytes": 949,
+      "file": "OFFICIAL_process.model.json",
+      "runtime_member": "qlpacks/codeql/rust-all/0.2.27/codeql/rust/frameworks/stdlib/process.model.json",
+      "sha256": "fcd83cc82324ce73b95cfc86877416f7454c66f4e640aeb8abb2a8fb2be20228",
+      "upstream_commit": "ddc0325ff08acb437bfaf503904ab96360fb169a",
+      "url": "https://github.com/github/codeql/blob/ddc0325ff08acb437bfaf503904ab96360fb169a/rust/ql/lib/codeql/rust/frameworks/stdlib/process.model.json"
+    },
+    {
+      "bytes": 3583,
+      "file": "OFFICIAL_CommandInjectionExtensions.qll",
+      "runtime_member": "qlpacks/codeql/rust-all/0.2.27/codeql/rust/security/CommandInjectionExtensions.qll",
+      "sha256": "6dcba6364bbd89f8c2ac950412d2c104b7aa05dc6231b5cc72cdf23b4982e402",
+      "upstream_commit": "ddc0325ff08acb437bfaf503904ab96360fb169a",
+      "url": "https://github.com/github/codeql/blob/ddc0325ff08acb437bfaf503904ab96360fb169a/rust/ql/lib/codeql/rust/security/CommandInjectionExtensions.qll"
+    },
+    {
+      "bytes": 1395,
+      "file": "OFFICIAL_CommandInjection.ql",
+      "runtime_member": "qlpacks/codeql/rust-queries/0.1.48/queries/security/CWE-078/CommandInjection.ql",
+      "sha256": "6e84fbfd06e0c5d7f725b98ab8d99169af5492a09f42dcb95137fbfbbee540e1",
+      "upstream_commit": "ddc0325ff08acb437bfaf503904ab96360fb169a",
+      "url": "https://github.com/github/codeql/blob/ddc0325ff08acb437bfaf503904ab96360fb169a/rust/ql/src/queries/security/CWE-078/CommandInjection.ql"
+    }
+  ],
+  "model_inference": "The standard library model makes every Command::arg/args argument an unconditional command-injection sink. The reviewed CommandInjection guard implementation does not model absolute paths, private-directory admission, or these receiver parsers. Generic numeric/boolean/fieldless-enum and allowlist checks do not establish these application-specific path-value semantics.",
+  "original_scan_cli": "2.27.6",
+  "reviewed_bundle_sha256": "dd26c2b3ac35582b6001b67a55165fc335f9678ca01634bf050688d3f4ed5ed9",
+  "reviewed_production_action_sha": "536ab0cf61cdc964bbc218ac93b5274e7c297b2c",
+  "reviewed_production_cli": "2.27.7",
+  "same_official_model_bytes_in_both_original_profiles_and_2_27_7": true,
+  "source_commit": "ddc0325ff08acb437bfaf503904ab96360fb169a"
+}

@@ -1,0 +1,122 @@
+{
+  "annotations": {
+    "annotation_count": 34,
+    "bytes": 16259,
+    "file": "ORIGINAL_ANNOTATIONS.json",
+    "sha256": "d11b10c03923b161db78cdd3f8f33184a2da778669711aa4580d39a057da16e4"
+  },
+  "original_runtime_model_entries": {
+    "native": {
+      "qlpacks/codeql/rust-all/0.2.27/codeql/rust/frameworks/stdlib/process.model.json": {
+        "bytes": 949,
+        "mode": 420,
+        "sha256": "fcd83cc82324ce73b95cfc86877416f7454c66f4e640aeb8abb2a8fb2be20228"
+      },
+      "qlpacks/codeql/rust-all/0.2.27/codeql/rust/security/CommandInjectionExtensions.qll": {
+        "bytes": 3583,
+        "mode": 420,
+        "sha256": "6dcba6364bbd89f8c2ac950412d2c104b7aa05dc6231b5cc72cdf23b4982e402"
+      }
+    },
+    "windows": {
+      "qlpacks/codeql/rust-all/0.2.27/codeql/rust/frameworks/stdlib/process.model.json": {
+        "bytes": 949,
+        "mode": 420,
+        "sha256": "fcd83cc82324ce73b95cfc86877416f7454c66f4e640aeb8abb2a8fb2be20228"
+      },
+      "qlpacks/codeql/rust-all/0.2.27/codeql/rust/security/CommandInjectionExtensions.qll": {
+        "bytes": 3583,
+        "mode": 420,
+        "sha256": "6dcba6364bbd89f8c2ac950412d2c104b7aa05dc6231b5cc72cdf23b4982e402"
+      }
+    }
+  },
+  "original_scan_workflow": {
+    "codeql_action_shas": [
+      "819595899d1cfe1cc8699600736abce75d59edb3"
+    ],
+    "sha256": "0b45a8864c748b8d9502aba99db5e63c269147ad0657f23cde76b188b8021344",
+    "source_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+    "url": "https://github.com/billlza/q-periapt/blob/562b5de6a113d5482180f58c71a139cb8ff76b1e/.github/workflows/codeql.yml"
+  },
+  "profile_archives": [
+    {
+      "artifact_id": 16687955092,
+      "artifact_url": "https://github.com/billlza/q-periapt/actions/runs/49129469534/artifacts/16687955092",
+      "artifact_zip_bytes": 1066414,
+      "artifact_zip_sha256": "a0d34d50f4f699ad747a3b923e0d87dd7afd05d0400f12673411fb90fb3a6bac",
+      "download_api_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16687955092/zip",
+      "original_members": {
+        "ANALYSIS_PLAN.json": {
+          "bytes": 16209,
+          "sha256": "4ee171d740f10e20b381355c64d05340bb3953f76b16dcea4e2d0bd50f766bc8"
+        },
+        "ANALYSIS_RUNTIME.json": {
+          "bytes": 492414,
+          "sha256": "787144cce6798d0b3a3a18e36060b3e00063ca4a43992d140694aba7432e73f0"
+        },
+        "PROFILE.json": {
+          "bytes": 359446,
+          "sha256": "59f03cee371cf2d9cf0c8db8d47f7a1f7b1422f580b408c2d0d1ef8b770b5b16"
+        },
+        "results.sarif": {
+          "bytes": 13549711,
+          "sha256": "0879f749ef6d050a4077b59e3e1255dae1b24265f83c5b063213a5b71f7d2f5d"
+        }
+      },
+      "original_tool": {
+        "codeql_sha256": "63a1703830e5c322eac4df1f911cbb6e2bf43bebadb94193a40f71a01a4a2b98",
+        "codeql_version": "2.27.6",
+        "query_pack": "0.1.48",
+        "runtime_inventory_sha256": "55a63746828c5c18bdb06a48273d3170203bf14b69596db4149612ddff8213df",
+        "tool_bundle_bytes": 98453434,
+        "tool_bundle_sha256": "f414638c092843f32185745676a9f737aa7bfbb47606f7756668e94cdad30896"
+      },
+      "profile": "native",
+      "retention": "Selected original SARIF results preserve every codeFlow, rule index, and artifact index. Other results and invocations are omitted only from this review projection. No workflow or scan output was modified.",
+      "run_attempt": "1",
+      "run_id": "49129469534",
+      "source_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+      "target": "x86_64-unknown-linux-gnu"
+    },
+    {
+      "artifact_id": 16687476738,
+      "artifact_url": "https://github.com/billlza/q-periapt/actions/runs/49129469534/artifacts/16687476738",
+      "artifact_zip_bytes": 997395,
+      "artifact_zip_sha256": "15e2709fb46f9c43f036648d85b44be7f59ed8a251794d92b265754243c9a5cb",
+      "download_api_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16687476738/zip",
+      "original_members": {
+        "ANALYSIS_PLAN.json": {
+          "bytes": 16268,
+          "sha256": "0dfa068b7f715fc57d478084e52f70d6a3144f8a3aa54e8c4dde9f2ac449c1d3"
+        },
+        "ANALYSIS_RUNTIME.json": {
+          "bytes": 492414,
+          "sha256": "787144cce6798d0b3a3a18e36060b3e00063ca4a43992d140694aba7432e73f0"
+        },
+        "PROFILE.json": {
+          "bytes": 249911,
+          "sha256": "e63efa15f10340e13d153761b4df8274d778932b04a38462a1286078111b79c4"
+        },
+        "results.sarif": {
+          "bytes": 17491487,
+          "sha256": "df1c9f5f47b95d4b4501cc5b808c638093689aae540db8a67bbcbe70229b9262"
+        }
+      },
+      "original_tool": {
+        "codeql_sha256": "63a1703830e5c322eac4df1f911cbb6e2bf43bebadb94193a40f71a01a4a2b98",
+        "codeql_version": "2.27.6",
+        "query_pack": "0.1.48",
+        "runtime_inventory_sha256": "55a63746828c5c18bdb06a48273d3170203bf14b69596db4149612ddff8213df",
+        "tool_bundle_bytes": 98453434,
+        "tool_bundle_sha256": "f414638c092843f32185745676a9f737aa7bfbb47606f7756668e94cdad30896"
+      },
+      "profile": "windows",
+      "retention": "Selected original SARIF results preserve every codeFlow, rule index, and artifact index. Other results and invocations are omitted only from this review projection. No workflow or scan output was modified.",
+      "run_attempt": "1",
+      "run_id": "49129469534",
+      "source_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+      "target": "x86_64-pc-windows-gnu"
+    }
+  ]
+}

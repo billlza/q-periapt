@@ -18,7 +18,10 @@ fn foreign_enrollment(
 ) -> Result<()> {
     let stdout_path = path.join(format!("successor-{label}.stdout"));
     let stderr_path = path.join(format!("successor-{label}.stderr"));
-    let create = create_private_file;
+    // Keep the authenticated files that receive the child's output. Reading
+    // these handles after wait avoids resolving a potentially changed name.
+    let mut stdout_file = open_private_file(&stdout_path, true)?;
+    let mut stderr_file = open_private_file(&stderr_path, true)?;
     let mut command = Command::new(client);
     if let Some(witness) = witness {
         command.arg("--witness").arg(witness.address.to_string());
@@ -29,20 +32,20 @@ fn foreign_enrollment(
     }
     let mut child = OwnedChild(
         command
-            .stdout(Stdio::from(create(&stdout_path)?))
-            .stderr(Stdio::from(create(&stderr_path)?))
+            .stdout(Stdio::from(stdout_file.try_clone()?))
+            .stderr(Stdio::from(stderr_file.try_clone()?))
             .spawn()?,
     );
     let pid = child.0.id();
     let status = wait(&mut child)?;
-    assert!(fs::metadata(&stdout_path)?.len() <= 8192 && fs::metadata(&stderr_path)?.len() <= 8192);
-    let stderr = fs::read(&stderr_path)?;
+    let stdout = read_completed_log(&mut stdout_file, 8192)?;
+    let stderr = read_completed_log(&mut stderr_file, 8192)?;
     assert!(
         status.success() && stderr.is_empty(),
         "foreign successor {label}: {status}; {}",
         String::from_utf8_lossy(&stderr)
     );
-    let stdout = String::from_utf8(fs::read(&stdout_path)?)?;
+    let stdout = String::from_utf8(stdout)?;
     let lines: Vec<_> = stdout.lines().collect();
     let identifier = |line: &str| {
         line.len() == 64

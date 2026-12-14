@@ -1,0 +1,24 @@
+{
+  "argv": [
+    "/workspace/scratch/b667f0d3d636/toolchains/rust-1.98.1/bin/cargo",
+    "check",
+    "--locked",
+    "--manifest-path",
+    "/workspace/scratch/b667f0d3d636/q-periapt-taint-review/research/continuity-identity-candidate/Cargo.toml",
+    "--test",
+    "owned_connection",
+    "--features",
+    "connection-tls",
+    "--target-dir",
+    "/workspace/scratch/b667f0d3d636/taint-validation/cargo-target"
+  ],
+  "cwd": "/workspace/scratch/b667f0d3d636/q-periapt-taint-review",
+  "returncode": 0,
+  "elapsed_ms": 887,
+  "source_state": "working tree containing final checked_add bound guard; bound to source_commit in SOURCE_BINDING.json",
+  "environment": {
+    "RUSTFLAGS": "-D warnings",
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_HTTP_CAINFO": "/opt/codex/browser-runtime/acs-proxy-ca-bundle.pem"
+  }
+}

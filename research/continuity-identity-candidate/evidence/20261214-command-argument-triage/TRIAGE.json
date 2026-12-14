@@ -1,0 +1,1263 @@
+{
+  "alerts": [
+    {
+      "annotation": {
+        "annotation_level": "failure",
+        "blob_href": "https://github.com/billlza/q-periapt/blob/5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f/research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+        "end_column": 18,
+        "end_line": 108,
+        "message": "This command line depends on a [user-provided value](1).",
+        "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+        "raw_details": null,
+        "start_column": 14,
+        "start_line": 108,
+        "title": "Uncontrolled command line"
+      },
+      "annotation_array_index": 14,
+      "annotation_blob_commit": "5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f",
+      "classification": "false positive",
+      "disposition": "classified false positive pending GitHub alert disposition",
+      "id": "command-argument-01",
+      "original_scan_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+      "original_scan_location": {
+        "column": 14,
+        "line": 108,
+        "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+        "url": "https://github.com/billlza/q-periapt/blob/562b5de6a113d5482180f58c71a139cb8ff76b1e/research/continuity-identity-candidate/tests/owned_connection/publication.rs#L108"
+      },
+      "profiles": {
+        "native": {
+          "file": "SELECTED_RESULTS_native.sarif.gz",
+          "flows": [
+            {
+              "code_flow_index": 0,
+              "node_count": 41,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+                "startColumn": 14,
+                "startLine": 108
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 1,
+              "node_count": 47,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+                "startColumn": 14,
+                "startLine": 108
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 2,
+              "node_count": 41,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+                "startColumn": 14,
+                "startLine": 108
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            }
+          ],
+          "json_pointer": "/runs/0/results/1",
+          "original_result_index": 1027,
+          "partial_fingerprints": {
+            "primaryLocationLineHash": "2964c2988bd3b438:1",
+            "primaryLocationStartColumnFingerprint": "5"
+          },
+          "retained_result_index": 1
+        },
+        "windows": {
+          "file": "SELECTED_RESULTS_windows.sarif.gz",
+          "flows": [
+            {
+              "code_flow_index": 0,
+              "node_count": 60,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+                "startColumn": 14,
+                "startLine": 108
+              },
+              "source": {
+                "endColumn": 71,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+                "startColumn": 22,
+                "startLine": 81
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 1,
+              "node_count": 66,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+                "startColumn": 14,
+                "startLine": 108
+              },
+              "source": {
+                "endColumn": 71,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+                "startColumn": 22,
+                "startLine": 81
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 2,
+              "node_count": 41,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+                "startColumn": 14,
+                "startLine": 108
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 3,
+              "node_count": 47,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+                "startColumn": 14,
+                "startLine": 108
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            }
+          ],
+          "json_pointer": "/runs/0/results/1",
+          "original_result_index": 594,
+          "partial_fingerprints": {
+            "primaryLocationLineHash": "2964c2988bd3b438:1",
+            "primaryLocationStartColumnFingerprint": "5"
+          },
+          "retained_result_index": 1
+        }
+      },
+      "reason": "A validated canonical fixture directory is supplied as one argument to a known qualification client. Its parser consumes this fixed slot as a path value; the value is neither a shell command nor parsed as additional options.",
+      "receiver_consumption": [
+        {
+          "consumption": "Consumes argv[2] as device_path and argv[3] as role, then advances argv by 3; the path value is not re-parsed as an option.",
+          "function": "qpc_consumer_main",
+          "line_at_reviewed_commit": 274,
+          "path": "bindings/c/ContinuityPackageConsumer/client.c",
+          "source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+          "source_sha256": "06df14fd6d2e214ed60a2d6a1064d4ac1fd1e747b59ab5729f930d723e1829e0",
+          "url": "https://github.com/billlza/q-periapt/blob/fd9427682b66dc12b92eb5c43592ac0994d23ae6/bindings/c/ContinuityPackageConsumer/client.c#L274"
+        },
+        {
+          "consumption": "Consumes args[1] as parent path and args[2] as role, then drops 3 arguments.",
+          "function": "run",
+          "line_at_reviewed_commit": 61,
+          "path": "bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/ContinuityClient.kt",
+          "source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+          "source_sha256": "0c454c0ef6f9354f0f37f327c4f796fd6a09939665da4dbb44c5429317f0a2f2",
+          "url": "https://github.com/billlza/q-periapt/blob/fd9427682b66dc12b92eb5c43592ac0994d23ae6/bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/ContinuityClient.kt#L61"
+        },
+        {
+          "consumption": "The --enrollment-parent case stores args[1] as the path and removes exactly 3 arguments.",
+          "function": "Client.run",
+          "line_at_reviewed_commit": 137,
+          "path": "bindings/swift/ContinuityPackageConsumer/Sources/ContinuityClient/Client.swift",
+          "source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+          "source_sha256": "493a44052a412dbcf1d9cd354cad25e264973fb85f5535d7749955943954d2a5",
+          "url": "https://github.com/billlza/q-periapt/blob/fd9427682b66dc12b92eb5c43592ac0994d23ae6/bindings/swift/ContinuityPackageConsumer/Sources/ContinuityClient/Client.swift#L137"
+        }
+      ],
+      "reviewed_source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+      "rule_id": "rust/command-line-injection",
+      "rule_security_severity": "9.8",
+      "stable_call_identity": {
+        "argument_expression": ".arg(path)",
+        "argument_role": "enrollment-parent path value",
+        "function": "publication::invoke"
+      }
+    },
+    {
+      "annotation": {
+        "annotation_level": "failure",
+        "blob_href": "https://github.com/billlza/q-periapt/blob/5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f/research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+        "end_column": 18,
+        "end_line": 111,
+        "message": "This command line depends on a [user-provided value](1).",
+        "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+        "raw_details": null,
+        "start_column": 14,
+        "start_line": 111,
+        "title": "Uncontrolled command line"
+      },
+      "annotation_array_index": 15,
+      "annotation_blob_commit": "5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f",
+      "classification": "false positive",
+      "disposition": "classified false positive pending GitHub alert disposition",
+      "id": "command-argument-02",
+      "original_scan_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+      "original_scan_location": {
+        "column": 14,
+        "line": 111,
+        "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+        "url": "https://github.com/billlza/q-periapt/blob/562b5de6a113d5482180f58c71a139cb8ff76b1e/research/continuity-identity-candidate/tests/owned_connection/publication.rs#L111"
+      },
+      "profiles": {
+        "native": {
+          "file": "SELECTED_RESULTS_native.sarif.gz",
+          "flows": [
+            {
+              "code_flow_index": 0,
+              "node_count": 41,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+                "startColumn": 14,
+                "startLine": 111
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 1,
+              "node_count": 47,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+                "startColumn": 14,
+                "startLine": 111
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 2,
+              "node_count": 41,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+                "startColumn": 14,
+                "startLine": 111
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            }
+          ],
+          "json_pointer": "/runs/0/results/0",
+          "original_result_index": 1026,
+          "partial_fingerprints": {
+            "primaryLocationLineHash": "de9b7948b7fdd381:1",
+            "primaryLocationStartColumnFingerprint": "5"
+          },
+          "retained_result_index": 0
+        },
+        "windows": {
+          "file": "SELECTED_RESULTS_windows.sarif.gz",
+          "flows": [
+            {
+              "code_flow_index": 0,
+              "node_count": 60,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+                "startColumn": 14,
+                "startLine": 111
+              },
+              "source": {
+                "endColumn": 71,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+                "startColumn": 22,
+                "startLine": 81
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 1,
+              "node_count": 66,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+                "startColumn": 14,
+                "startLine": 111
+              },
+              "source": {
+                "endColumn": 71,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+                "startColumn": 22,
+                "startLine": 81
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 2,
+              "node_count": 41,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+                "startColumn": 14,
+                "startLine": 111
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 3,
+              "node_count": 47,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/publication.rs",
+                "startColumn": 14,
+                "startLine": 111
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            }
+          ],
+          "json_pointer": "/runs/0/results/0",
+          "original_result_index": 593,
+          "partial_fingerprints": {
+            "primaryLocationLineHash": "de9b7948b7fdd381:1",
+            "primaryLocationStartColumnFingerprint": "5"
+          },
+          "retained_result_index": 0
+        }
+      },
+      "reason": "A validated canonical fixture directory is supplied as one argument to a known qualification client. Its parser consumes this fixed slot as a path value; the value is neither a shell command nor parsed as additional options.",
+      "receiver_consumption": [
+        {
+          "consumption": "Requires argv[2] equal to the already selected device_path; publication_command treats it as a record directory.",
+          "function": "qpc_consumer_main",
+          "line_at_reviewed_commit": 319,
+          "path": "bindings/c/ContinuityPackageConsumer/client.c",
+          "source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+          "source_sha256": "06df14fd6d2e214ed60a2d6a1064d4ac1fd1e747b59ab5729f930d723e1829e0",
+          "url": "https://github.com/billlza/q-periapt/blob/fd9427682b66dc12b92eb5c43592ac0994d23ae6/bindings/c/ContinuityPackageConsumer/client.c#L319"
+        },
+        {
+          "consumption": "Requires args[1] equal to parent and constructs FixtureRecords(Path.of(parent)).",
+          "function": "publicationCommand",
+          "line_at_reviewed_commit": 21,
+          "path": "bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/Publication.kt",
+          "source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+          "source_sha256": "c27fe3ec5938232d4f2d8a111b8e6669df461bdcca928f2f8719cb1a1cd8f424",
+          "url": "https://github.com/billlza/q-periapt/blob/fd9427682b66dc12b92eb5c43592ac0994d23ae6/bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/Publication.kt#L21"
+        },
+        {
+          "consumption": "Consumes the path at args[1] under the selected EnrollmentParentSelection; the operation remains args[0].",
+          "function": "publicationCommand",
+          "line_at_reviewed_commit": 17,
+          "path": "bindings/swift/ContinuityPackageConsumer/Sources/ContinuityClient/Publication.swift",
+          "source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+          "source_sha256": "dbaa28a1b96853b249dc4ee17419dd9af56a23f88a73d96218f6b81a0611069c",
+          "url": "https://github.com/billlza/q-periapt/blob/fd9427682b66dc12b92eb5c43592ac0994d23ae6/bindings/swift/ContinuityPackageConsumer/Sources/ContinuityClient/Publication.swift#L17"
+        }
+      ],
+      "reviewed_source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+      "rule_id": "rust/command-line-injection",
+      "rule_security_severity": "9.8",
+      "stable_call_identity": {
+        "argument_expression": ".arg(path)",
+        "argument_role": "publication command path operand",
+        "function": "publication::invoke"
+      }
+    },
+    {
+      "annotation": {
+        "annotation_level": "failure",
+        "blob_href": "https://github.com/billlza/q-periapt/blob/5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f/research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+        "end_column": 60,
+        "end_line": 26,
+        "message": "This command line depends on a [user-provided value](1).",
+        "path": "research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+        "raw_details": null,
+        "start_column": 56,
+        "start_line": 26,
+        "title": "Uncontrolled command line"
+      },
+      "annotation_array_index": 18,
+      "annotation_blob_commit": "5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f",
+      "classification": "false positive",
+      "disposition": "classified false positive pending GitHub alert disposition",
+      "id": "command-argument-03",
+      "original_scan_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+      "original_scan_location": {
+        "column": 56,
+        "line": 26,
+        "path": "research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+        "url": "https://github.com/billlza/q-periapt/blob/562b5de6a113d5482180f58c71a139cb8ff76b1e/research/continuity-identity-candidate/tests/owned_connection/replacement.rs#L26"
+      },
+      "profiles": {
+        "native": {
+          "file": "SELECTED_RESULTS_native.sarif.gz",
+          "flows": [
+            {
+              "code_flow_index": 0,
+              "node_count": 39,
+              "sink": {
+                "endColumn": 60,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+                "startColumn": 56,
+                "startLine": 26
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 1,
+              "node_count": 45,
+              "sink": {
+                "endColumn": 60,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+                "startColumn": 56,
+                "startLine": 26
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 2,
+              "node_count": 39,
+              "sink": {
+                "endColumn": 60,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+                "startColumn": 56,
+                "startLine": 26
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 3,
+              "node_count": 39,
+              "sink": {
+                "endColumn": 60,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+                "startColumn": 56,
+                "startLine": 26
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            }
+          ],
+          "json_pointer": "/runs/0/results/2",
+          "original_result_index": 1028,
+          "partial_fingerprints": {
+            "primaryLocationLineHash": "32828b75ad24b9ba:1",
+            "primaryLocationStartColumnFingerprint": "51"
+          },
+          "retained_result_index": 2
+        },
+        "windows": {
+          "file": "SELECTED_RESULTS_windows.sarif.gz",
+          "flows": [
+            {
+              "code_flow_index": 0,
+              "node_count": 58,
+              "sink": {
+                "endColumn": 60,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+                "startColumn": 56,
+                "startLine": 26
+              },
+              "source": {
+                "endColumn": 71,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+                "startColumn": 22,
+                "startLine": 81
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 1,
+              "node_count": 64,
+              "sink": {
+                "endColumn": 60,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+                "startColumn": 56,
+                "startLine": 26
+              },
+              "source": {
+                "endColumn": 71,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+                "startColumn": 22,
+                "startLine": 81
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 2,
+              "node_count": 39,
+              "sink": {
+                "endColumn": 60,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+                "startColumn": 56,
+                "startLine": 26
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 3,
+              "node_count": 45,
+              "sink": {
+                "endColumn": 60,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/replacement.rs",
+                "startColumn": 56,
+                "startLine": 26
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            }
+          ],
+          "json_pointer": "/runs/0/results/2",
+          "original_result_index": 595,
+          "partial_fingerprints": {
+            "primaryLocationLineHash": "32828b75ad24b9ba:1",
+            "primaryLocationStartColumnFingerprint": "51"
+          },
+          "retained_result_index": 2
+        }
+      },
+      "reason": "A validated canonical fixture directory is supplied as one argument to a known qualification client. Its parser consumes this fixed slot as a path value; the value is neither a shell command nor parsed as additional options.",
+      "receiver_consumption": [
+        {
+          "consumption": "Binds const char *path = argv[2] and dispatches fixed enrollment operations from argv[1].",
+          "function": "enrollment_command",
+          "line_at_reviewed_commit": 241,
+          "path": "bindings/c/ContinuityPackageConsumer/enrollment_client.c",
+          "source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+          "source_sha256": "02448871702af392d83a079e78c1ecb26ef7ce18cf55f50c1732d42a597bb7b0",
+          "url": "https://github.com/billlza/q-periapt/blob/fd9427682b66dc12b92eb5c43592ac0994d23ae6/bindings/c/ContinuityPackageConsumer/enrollment_client.c#L241"
+        },
+        {
+          "consumption": "The enrollment operation is args[0]; args[1] remains the path supplied to enrollment/record APIs.",
+          "function": "enrollment",
+          "line_at_reviewed_commit": 99,
+          "path": "bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/Enrollment.kt",
+          "source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+          "source_sha256": "44e0eb0f23f506f80a54e67a98072801f6a28fa4676056037811bf81c34605e1",
+          "url": "https://github.com/billlza/q-periapt/blob/fd9427682b66dc12b92eb5c43592ac0994d23ae6/bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/Enrollment.kt#L99"
+        },
+        {
+          "consumption": "The enrollment operation and path occupy separate fixed slots; the path is not parsed as another option.",
+          "function": "enrollmentCommand",
+          "line_at_reviewed_commit": 228,
+          "path": "bindings/swift/ContinuityPackageConsumer/Sources/ContinuityClient/Enrollment.swift",
+          "source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+          "source_sha256": "fffb81cd67f61815ac2b1b9d5610558d97f310a2d1b4647f3b9d0abdf1ab1703",
+          "url": "https://github.com/billlza/q-periapt/blob/fd9427682b66dc12b92eb5c43592ac0994d23ae6/bindings/swift/ContinuityPackageConsumer/Sources/ContinuityClient/Enrollment.swift#L228"
+        }
+      ],
+      "reviewed_source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+      "rule_id": "rust/command-line-injection",
+      "rule_security_severity": "9.8",
+      "stable_call_identity": {
+        "argument_expression": ".arg(path)",
+        "argument_role": "enrollment command path operand",
+        "function": "replacement::foreign_enrollment"
+      }
+    },
+    {
+      "annotation": {
+        "annotation_level": "failure",
+        "blob_href": "https://github.com/billlza/q-periapt/blob/5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f/research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+        "end_column": 18,
+        "end_line": 49,
+        "message": "This command line depends on a [user-provided value](1).",
+        "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+        "raw_details": null,
+        "start_column": 14,
+        "start_line": 49,
+        "title": "Uncontrolled command line"
+      },
+      "annotation_array_index": 26,
+      "annotation_blob_commit": "5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f",
+      "classification": "false positive",
+      "disposition": "classified false positive pending GitHub alert disposition",
+      "id": "command-argument-04",
+      "original_scan_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+      "original_scan_location": {
+        "column": 14,
+        "line": 49,
+        "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+        "url": "https://github.com/billlza/q-periapt/blob/562b5de6a113d5482180f58c71a139cb8ff76b1e/research/continuity-identity-candidate/tests/owned_connection/retirement.rs#L49"
+      },
+      "profiles": {
+        "native": {
+          "file": "SELECTED_RESULTS_native.sarif.gz",
+          "flows": [
+            {
+              "code_flow_index": 0,
+              "node_count": 47,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 14,
+                "startLine": 49
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 1,
+              "node_count": 47,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 14,
+                "startLine": 49
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            }
+          ],
+          "json_pointer": "/runs/0/results/3",
+          "original_result_index": 1029,
+          "partial_fingerprints": {
+            "primaryLocationLineHash": "66eb6f73b973f89b:1",
+            "primaryLocationStartColumnFingerprint": "5"
+          },
+          "retained_result_index": 3
+        },
+        "windows": {
+          "file": "SELECTED_RESULTS_windows.sarif.gz",
+          "flows": [
+            {
+              "code_flow_index": 0,
+              "node_count": 66,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 14,
+                "startLine": 49
+              },
+              "source": {
+                "endColumn": 71,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+                "startColumn": 22,
+                "startLine": 81
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 1,
+              "node_count": 66,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 14,
+                "startLine": 49
+              },
+              "source": {
+                "endColumn": 71,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+                "startColumn": 22,
+                "startLine": 81
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 2,
+              "node_count": 47,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 14,
+                "startLine": 49
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 3,
+              "node_count": 47,
+              "sink": {
+                "endColumn": 18,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 14,
+                "startLine": 49
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            }
+          ],
+          "json_pointer": "/runs/0/results/3",
+          "original_result_index": 596,
+          "partial_fingerprints": {
+            "primaryLocationLineHash": "66eb6f73b973f89b:1",
+            "primaryLocationStartColumnFingerprint": "5"
+          },
+          "retained_result_index": 3
+        }
+      },
+      "reason": "A validated canonical fixture directory is supplied as one argument to a known qualification client. Its parser consumes this fixed slot as a path value; the value is neither a shell command nor parsed as additional options.",
+      "receiver_consumption": [
+        {
+          "consumption": "Consumes argv[2] as device_path and argv[3] as role, then advances argv by 3; the path value is not re-parsed as an option.",
+          "function": "qpc_consumer_main",
+          "line_at_reviewed_commit": 274,
+          "path": "bindings/c/ContinuityPackageConsumer/client.c",
+          "source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+          "source_sha256": "06df14fd6d2e214ed60a2d6a1064d4ac1fd1e747b59ab5729f930d723e1829e0",
+          "url": "https://github.com/billlza/q-periapt/blob/fd9427682b66dc12b92eb5c43592ac0994d23ae6/bindings/c/ContinuityPackageConsumer/client.c#L274"
+        },
+        {
+          "consumption": "Consumes args[1] as parent path and args[2] as role, then drops 3 arguments.",
+          "function": "run",
+          "line_at_reviewed_commit": 61,
+          "path": "bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/ContinuityClient.kt",
+          "source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+          "source_sha256": "0c454c0ef6f9354f0f37f327c4f796fd6a09939665da4dbb44c5429317f0a2f2",
+          "url": "https://github.com/billlza/q-periapt/blob/fd9427682b66dc12b92eb5c43592ac0994d23ae6/bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/ContinuityClient.kt#L61"
+        },
+        {
+          "consumption": "The --enrollment-parent case stores args[1] as the path and removes exactly 3 arguments.",
+          "function": "Client.run",
+          "line_at_reviewed_commit": 137,
+          "path": "bindings/swift/ContinuityPackageConsumer/Sources/ContinuityClient/Client.swift",
+          "source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+          "source_sha256": "493a44052a412dbcf1d9cd354cad25e264973fb85f5535d7749955943954d2a5",
+          "url": "https://github.com/billlza/q-periapt/blob/fd9427682b66dc12b92eb5c43592ac0994d23ae6/bindings/swift/ContinuityPackageConsumer/Sources/ContinuityClient/Client.swift#L137"
+        }
+      ],
+      "reviewed_source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+      "rule_id": "rust/command-line-injection",
+      "rule_security_severity": "9.8",
+      "stable_call_identity": {
+        "argument_expression": ".arg(path)",
+        "argument_role": "enrollment-parent path value",
+        "function": "retirement::traffic"
+      }
+    },
+    {
+      "annotation": {
+        "annotation_level": "failure",
+        "blob_href": "https://github.com/billlza/q-periapt/blob/5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f/research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+        "end_column": 22,
+        "end_line": 57,
+        "message": "This command line depends on a [user-provided value](1).",
+        "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+        "raw_details": null,
+        "start_column": 18,
+        "start_line": 57,
+        "title": "Uncontrolled command line"
+      },
+      "annotation_array_index": 27,
+      "annotation_blob_commit": "5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f",
+      "classification": "false positive",
+      "disposition": "classified false positive pending GitHub alert disposition",
+      "id": "command-argument-05",
+      "original_scan_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+      "original_scan_location": {
+        "column": 18,
+        "line": 57,
+        "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+        "url": "https://github.com/billlza/q-periapt/blob/562b5de6a113d5482180f58c71a139cb8ff76b1e/research/continuity-identity-candidate/tests/owned_connection/retirement.rs#L57"
+      },
+      "profiles": {
+        "native": {
+          "file": "SELECTED_RESULTS_native.sarif.gz",
+          "flows": [
+            {
+              "code_flow_index": 0,
+              "node_count": 47,
+              "sink": {
+                "endColumn": 22,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 18,
+                "startLine": 57
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 1,
+              "node_count": 47,
+              "sink": {
+                "endColumn": 22,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 18,
+                "startLine": 57
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            }
+          ],
+          "json_pointer": "/runs/0/results/4",
+          "original_result_index": 1030,
+          "partial_fingerprints": {
+            "primaryLocationLineHash": "9174332a63a67ffc:1",
+            "primaryLocationStartColumnFingerprint": "5"
+          },
+          "retained_result_index": 4
+        },
+        "windows": {
+          "file": "SELECTED_RESULTS_windows.sarif.gz",
+          "flows": [
+            {
+              "code_flow_index": 0,
+              "node_count": 66,
+              "sink": {
+                "endColumn": 22,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 18,
+                "startLine": 57
+              },
+              "source": {
+                "endColumn": 71,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+                "startColumn": 22,
+                "startLine": 81
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 1,
+              "node_count": 66,
+              "sink": {
+                "endColumn": 22,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 18,
+                "startLine": 57
+              },
+              "source": {
+                "endColumn": 71,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+                "startColumn": 22,
+                "startLine": 81
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 2,
+              "node_count": 47,
+              "sink": {
+                "endColumn": 22,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 18,
+                "startLine": 57
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 3,
+              "node_count": 47,
+              "sink": {
+                "endColumn": 22,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 18,
+                "startLine": 57
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            }
+          ],
+          "json_pointer": "/runs/0/results/4",
+          "original_result_index": 597,
+          "partial_fingerprints": {
+            "primaryLocationLineHash": "9174332a63a67ffc:1",
+            "primaryLocationStartColumnFingerprint": "5"
+          },
+          "retained_result_index": 4
+        }
+      },
+      "reason": "A validated canonical fixture directory is supplied as one argument to a known qualification client. Its parser consumes this fixed slot as a path value; the value is neither a shell command nor parsed as additional options.",
+      "receiver_consumption": [
+        {
+          "consumption": "Opens the owner using argv[2]; serve consumes argv[2] as path and argv[3] as mode.",
+          "function": "qpc_consumer_main",
+          "line_at_reviewed_commit": 364,
+          "path": "bindings/c/ContinuityPackageConsumer/client.c",
+          "source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+          "source_sha256": "06df14fd6d2e214ed60a2d6a1064d4ac1fd1e747b59ab5729f930d723e1829e0",
+          "url": "https://github.com/billlza/q-periapt/blob/fd9427682b66dc12b92eb5c43592ac0994d23ae6/bindings/c/ContinuityPackageConsumer/client.c#L364"
+        },
+        {
+          "consumption": "openConfigured and serve consume args[1] as path; the selected mode is args[2].",
+          "function": "ordinary",
+          "line_at_reviewed_commit": 157,
+          "path": "bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/ContinuityClient.kt",
+          "source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+          "source_sha256": "0c454c0ef6f9354f0f37f327c4f796fd6a09939665da4dbb44c5429317f0a2f2",
+          "url": "https://github.com/billlza/q-periapt/blob/fd9427682b66dc12b92eb5c43592ac0994d23ae6/bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/ContinuityClient.kt#L157"
+        },
+        {
+          "consumption": "openConfigured and the serve case consume args[1] as path; command/mode remain separate arguments.",
+          "function": "Client.run / openConfigured",
+          "line_at_reviewed_commit": 220,
+          "path": "bindings/swift/ContinuityPackageConsumer/Sources/ContinuityClient/Client.swift",
+          "source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+          "source_sha256": "493a44052a412dbcf1d9cd354cad25e264973fb85f5535d7749955943954d2a5",
+          "url": "https://github.com/billlza/q-periapt/blob/fd9427682b66dc12b92eb5c43592ac0994d23ae6/bindings/swift/ContinuityPackageConsumer/Sources/ContinuityClient/Client.swift#L220"
+        }
+      ],
+      "reviewed_source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+      "rule_id": "rust/command-line-injection",
+      "rule_security_severity": "9.8",
+      "stable_call_identity": {
+        "argument_expression": ".arg(path)",
+        "argument_role": "serve command path operand",
+        "function": "retirement::traffic"
+      }
+    },
+    {
+      "annotation": {
+        "annotation_level": "failure",
+        "blob_href": "https://github.com/billlza/q-periapt/blob/5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f/research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+        "end_column": 26,
+        "end_line": 360,
+        "message": "This command line depends on a [user-provided value](1).",
+        "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+        "raw_details": null,
+        "start_column": 22,
+        "start_line": 360,
+        "title": "Uncontrolled command line"
+      },
+      "annotation_array_index": 28,
+      "annotation_blob_commit": "5fbc4fccdb3b0b10c23b5e117338a10c3d13d02f",
+      "classification": "false positive",
+      "disposition": "classified false positive pending GitHub alert disposition",
+      "id": "command-argument-06",
+      "original_scan_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+      "original_scan_location": {
+        "column": 22,
+        "line": 360,
+        "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+        "url": "https://github.com/billlza/q-periapt/blob/562b5de6a113d5482180f58c71a139cb8ff76b1e/research/continuity-identity-candidate/tests/owned_connection/retirement.rs#L360"
+      },
+      "profiles": {
+        "native": {
+          "file": "SELECTED_RESULTS_native.sarif.gz",
+          "flows": [
+            {
+              "code_flow_index": 0,
+              "node_count": 29,
+              "sink": {
+                "endColumn": 26,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 22,
+                "startLine": 360
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 1,
+              "node_count": 29,
+              "sink": {
+                "endColumn": 26,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 22,
+                "startLine": 360
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 2,
+              "node_count": 29,
+              "sink": {
+                "endColumn": 26,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 22,
+                "startLine": 360
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 3,
+              "node_count": 29,
+              "sink": {
+                "endColumn": 26,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 22,
+                "startLine": 360
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            }
+          ],
+          "json_pointer": "/runs/0/results/5",
+          "original_result_index": 1031,
+          "partial_fingerprints": {
+            "primaryLocationLineHash": "15ce4f0c72ab202e:1",
+            "primaryLocationStartColumnFingerprint": "5"
+          },
+          "retained_result_index": 5
+        },
+        "windows": {
+          "file": "SELECTED_RESULTS_windows.sarif.gz",
+          "flows": [
+            {
+              "code_flow_index": 0,
+              "node_count": 48,
+              "sink": {
+                "endColumn": 26,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 22,
+                "startLine": 360
+              },
+              "source": {
+                "endColumn": 71,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+                "startColumn": 22,
+                "startLine": 81
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 1,
+              "node_count": 48,
+              "sink": {
+                "endColumn": 26,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 22,
+                "startLine": 360
+              },
+              "source": {
+                "endColumn": 71,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/platform.rs",
+                "startColumn": 22,
+                "startLine": 81
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 2,
+              "node_count": 29,
+              "sink": {
+                "endColumn": 26,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 22,
+                "startLine": 360
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            },
+            {
+              "code_flow_index": 3,
+              "node_count": 29,
+              "sink": {
+                "endColumn": 26,
+                "path": "research/continuity-identity-candidate/tests/owned_connection/retirement.rs",
+                "startColumn": 22,
+                "startLine": 360
+              },
+              "source": {
+                "endColumn": 95,
+                "path": "research/continuity-identity-candidate/tests/owned_connection.rs",
+                "startColumn": 43,
+                "startLine": 572
+              },
+              "thread_flow_index": 0
+            }
+          ],
+          "json_pointer": "/runs/0/results/5",
+          "original_result_index": 598,
+          "partial_fingerprints": {
+            "primaryLocationLineHash": "15ce4f0c72ab202e:1",
+            "primaryLocationStartColumnFingerprint": "5"
+          },
+          "retained_result_index": 5
+        }
+      },
+      "reason": "A validated canonical fixture directory is supplied as one argument to a known qualification client. Its parser consumes this fixed slot as a path value; the value is neither a shell command nor parsed as additional options.",
+      "receiver_consumption": [
+        {
+          "consumption": "Requires argc == 4 and binds path = argv[2], mode = argv[3].",
+          "function": "retirement_command",
+          "line_at_reviewed_commit": 55,
+          "path": "bindings/c/ContinuityPackageConsumer/retirement_client.c",
+          "source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+          "source_sha256": "563e7b2fc04a4eb66a0868006d113fc3cf1db24d34caf968128c3768d321344f",
+          "url": "https://github.com/billlza/q-periapt/blob/fd9427682b66dc12b92eb5c43592ac0994d23ae6/bindings/c/ContinuityPackageConsumer/retirement_client.c#L55"
+        },
+        {
+          "consumption": "Requires args.size == 3 and binds path = args[1], mode = args[2].",
+          "function": "retirementCommand",
+          "line_at_reviewed_commit": 10,
+          "path": "bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/Retirement.kt",
+          "source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+          "source_sha256": "7c4f17da0ce381557b7f81e781a69dac6d56dcebcd0da9f6e80d9e2a30c696cd",
+          "url": "https://github.com/billlza/q-periapt/blob/fd9427682b66dc12b92eb5c43592ac0994d23ae6/bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/Retirement.kt#L10"
+        },
+        {
+          "consumption": "Requires args.count == 3 and binds path = args[1], mode = args[2].",
+          "function": "retirementCommand",
+          "line_at_reviewed_commit": 12,
+          "path": "bindings/swift/ContinuityPackageConsumer/Sources/ContinuityClient/Retirement.swift",
+          "source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+          "source_sha256": "bfe9f762556b92b8abba846cbac7273c533449b2c618a471afbe04b9681201ed",
+          "url": "https://github.com/billlza/q-periapt/blob/fd9427682b66dc12b92eb5c43592ac0994d23ae6/bindings/swift/ContinuityPackageConsumer/Sources/ContinuityClient/Retirement.swift#L12"
+        }
+      ],
+      "reviewed_source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+      "rule_id": "rust/command-line-injection",
+      "rule_security_severity": "9.8",
+      "stable_call_identity": {
+        "argument_expression": ".arg(path)",
+        "argument_role": "retired command path operand",
+        "function": "retirement::stage"
+      }
+    }
+  ],
+  "classified_alert_count": 6,
+  "original_scan_commit": "562b5de6a113d5482180f58c71a139cb8ff76b1e",
+  "reviewed_source_commit": "fd9427682b66dc12b92eb5c43592ac0994d23ae6",
+  "schema": 1,
+  "status": "classified false positives pending GitHub alert disposition"
+}
