@@ -1,0 +1,68 @@
+"""Recompute the intervals between hosted step timestamps."""
+from pathlib import Path
+from datetime import datetime
+import hashlib
+import json
+import zipfile
+
+root = Path(__file__).resolve().parent
+jobs = json.loads((root / "jobs.json").read_bytes())
+
+def seconds(row):
+    return int((datetime.fromisoformat(row["completed_at"]) -
+                datetime.fromisoformat(row["started_at"])).total_seconds())
+
+runs = []
+for arm in ("main", 242):
+    job, = [j for j in jobs if j["name"] == "Analyze (swift)" and j["arm"] == arm]
+    assert job["conclusion"] == "success"
+    steps = [s for s in job["steps"] if s["name"] in {
+        "Build Swift binding", "Build the Rust FFI archive for Swift natively"}]
+    assert len(steps) == (1 if arm == "main" else 2)
+    with zipfile.ZipFile(root / f"swift{arm}.zip") as z:
+        commit, tree = z.read("source-identity.txt").decode().splitlines()
+        run, = json.loads(z.read("swift.sarif"))["runs"]
+    assert all(i["executionSuccessful"] for i in run["invocations"])
+    assert run["tool"]["driver"]["semanticVersion"] == "2.27.7"
+    paths = sorted(a["location"]["uri"] for a in run["artifacts"])
+    rules = sorted(r["id"] for x in run["tool"]["extensions"] for r in x.get("rules", []))
+    print(arm, commit, tree, len(paths), "artifact paths,", len(rules),
+          "rule descriptors,", len(run["results"]), "results")
+    runs.append((seconds(job), sum(map(seconds, steps)), paths, rules))
+    print("  job, build steps (seconds):", *runs[-1][:2])
+print("identical artifact URI list:", runs[0][2] == runs[1][2])
+print("identical extension rule IDs:", runs[0][3] == runs[1][3])
+for k, label in enumerate(("job","build")):
+    print(label, "reduction %", round(100*(1-runs[1][k]/runs[0][k]), 3))
+
+for job in jobs:
+    if job["name"] != "Analyze Rust (native)":
+        continue
+    build, = [s for s in job["steps"] if s["name"] == "Compile and extract the actual target"]
+    assert build["conclusion"] == "success"
+    print(job["arm"], "native prepare and whole job (seconds):", seconds(build), seconds(job))
+
+import re
+native = json.loads((root / "native.json").read_bytes())
+for key in ("queries_sha256", "git_input_map_sha256"):
+    assert len({p[key] for p in native.values()}) == 1
+with zipfile.ZipFile(root / "observations.zip") as z:
+    for name, p in native.items():
+        extract = json.loads(z.read(name + "/extract.json"))
+        analysis = json.loads(z.read(name + "/analyze.json"))
+        assert extract["source_commit"] == analysis["source_commit"] == p["source_commit"]
+        assert hashlib.sha256(z.read(name + "/QUERY_INVENTORY.json")).hexdigest() == p["queries_sha256"]
+        assert p["query_count"] == 40
+        m = dict(json.loads(z.read(name + "/Metrics.json")))
+        assert m["extracted_files"] == 1266 and m["extraction_errors"] == m["extraction_warnings"] == 0
+        log = z.read(name + "/extract.stdout").decode()
+        times = {}
+        for match in re.finditer(r'total duration( \(LoadManifest\))?: (?:(\d+)min)?([\d.]+)s',log):
+            times["manifest" if match[1] else "total"] = int(match[2] or 0)*60+float(match[3])
+        print(name, "LoadManifest, extractor, database, analysis (seconds):",
+              round(times["manifest"],3), round(times["total"],3),
+              round(extract["elapsed_seconds"],3),round(analysis["elapsed_seconds"],3))
+    for arm in ("main", "242"):
+        counts = [z.read(f"{arm}/full-attempt-{i}.stderr.429.txt").count(b"Received status code 429")
+                  for i in (1,2,3)]
+        print(arm, "Android minimum job, 429 lines per attempt:", counts)

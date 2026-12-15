@@ -1,0 +1,18 @@
+main cbd9a1593302378f09815933f763c035d0080ae0 f844fad22f7c597701b8fcd7393578d32d074171 95 artifact paths, 28 rule descriptors, 0 results
+  job, build steps (seconds): 1382 1129
+242 1621df1b61353b2e01256c25023df8d83bc4f12a 6db5d382e94afa7946e2cbc41e4ce9f12f2bd1fc 95 artifact paths, 28 rule descriptors, 0 results
+  job, build steps (seconds): 923 678
+identical artifact URI list: True
+identical extension rule IDs: True
+job reduction % 33.213
+build reduction % 39.947
+main native prepare and whole job (seconds): 995 1726
+242 native prepare and whole job (seconds): 1359 2209
+244 native prepare and whole job (seconds): 820 1385
+245 native prepare and whole job (seconds): 903 1635
+main LoadManifest, extractor, database, analysis (seconds): 130.918 338.766 382.758 517.275
+242 LoadManifest, extractor, database, analysis (seconds): 169.245 456.373 519.898 701.53
+244 LoadManifest, extractor, database, analysis (seconds): 104.026 275.385 312.974 433.594
+245 LoadManifest, extractor, database, analysis (seconds): 28.646 254.965 296.799 535.668
+main Android minimum job, 429 lines per attempt: [15, 15, 15]
+242 Android minimum job, 429 lines per attempt: [15, 15, 15]
