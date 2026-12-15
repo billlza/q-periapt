@@ -134,6 +134,8 @@ jobs:
           set -euo pipefail
           sh artifact/python-run.sh research/mlkem-forward-ntt/simd/qualify.py --target avx512bw --ubsan > target/forward-ntt-avx512/simd-avx512bw-ubsan.json
           sh artifact/python-run.sh research/mlkem-forward-ntt/simd/qualify.py --target avx512bw --benchmark > target/forward-ntt-avx512/simd-avx512bw-benchmark.json
+          sh artifact/python-run.sh research/mlkem-forward-ntt/simd/matched/compare_aux.py --ubsan > target/forward-ntt-avx512/paired-ubsan.json
+          sh artifact/python-run.sh research/mlkem-forward-ntt/simd/matched/compare_aux.py --benchmark > target/forward-ntt-avx512/paired-benchmark.json
           ntt_cpu="$(sh artifact/python-run.sh -c 'import os; print(min(os.sched_getaffinity(0)))')"
           taskset -c "$ntt_cpu" sh artifact/python-run.sh \
             research/mlkem-backend-comparison/compare.py --schedule --x1-schedule --ubsan \
