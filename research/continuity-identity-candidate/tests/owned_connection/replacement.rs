@@ -15,7 +15,7 @@ fn foreign_enrollment(
     operation: &str,
     witness: Option<&WitnessFixture>,
     trace: &mut Vec<u8>,
-) -> Result<()> {
+) -> Result<String> {
     let stdout_path = path.join(format!("successor-{label}.stdout"));
     let stderr_path = path.join(format!("successor-{label}.stderr"));
     // Keep the authenticated files that receive the child's output. Reading
@@ -84,7 +84,7 @@ fn foreign_enrollment(
         _ => return Err("unqualified successor enrollment operation".into()),
     }
     trace.extend_from_slice(format!("{label} {pid}\n").as_bytes());
-    Ok(())
+    Ok(stdout)
 }
 
 fn refuse_before_replacement(
@@ -231,6 +231,9 @@ pub(super) fn prepare_with_client(
         p::DeviceDescription::new(device_id, generation, family, validity)?,
     );
     let mut foreign_trace = Vec::new();
+    // Retain the bounded, original-handle observations across the later
+    // signer and journal checks. A subsequent client may change a pathname.
+    let mut enrollment_outputs = BTreeMap::new();
     let mut enrollment = if let Some(client) = client {
         let mut bytes = device_id.to_vec();
         bytes.extend_from_slice(&generation.to_be_bytes());
@@ -242,7 +245,7 @@ pub(super) fn prepare_with_client(
         policy.close();
         sdk.close();
         for operation in ["key", "create", "request", "request-retry"] {
-            foreign_enrollment(
+            let output = foreign_enrollment(
                 client,
                 &path,
                 operation,
@@ -250,6 +253,7 @@ pub(super) fn prepare_with_client(
                 None,
                 &mut foreign_trace,
             )?;
+            assert!(enrollment_outputs.insert(operation, output).is_none());
         }
         assert_eq!(
             read(&path, "enrollment-request", 8192)?,
@@ -268,7 +272,10 @@ pub(super) fn prepare_with_client(
         assert_eq!(request, read(&path, "enrollment-request", 8192)?);
         for (label, phase) in [("create", 1), ("request", 2), ("request-retry", 2)] {
             assert_eq!(
-                fs::read(path.join(format!("successor-{label}.stdout")))?,
+                enrollment_outputs
+                    .get(label)
+                    .ok_or("missing successor output")?
+                    .as_bytes(),
                 format!(
                     "enrollment-phase:{phase}\n{}\n{}\n",
                     hex(identity.as_bytes()),
@@ -332,7 +339,9 @@ pub(super) fn prepare_with_client(
             ("accept-retry", "accept"),
             ("storage", "storage"),
         ] {
-            foreign_enrollment(client, &path, label, operation, None, &mut foreign_trace)?;
+            let output =
+                foreign_enrollment(client, &path, label, operation, None, &mut foreign_trace)?;
+            assert!(enrollment_outputs.insert(label, output).is_none());
         }
         sdk = super::sdk(&path)?;
         policy = protocol_policy(&path, &sdk)?;
@@ -343,7 +352,10 @@ pub(super) fn prepare_with_client(
     if client.is_some() {
         for label in ["accept", "accept-retry", "storage"] {
             assert_eq!(
-                fs::read(path.join(format!("successor-{label}.stdout")))?,
+                enrollment_outputs
+                    .get(label)
+                    .ok_or("missing successor output")?
+                    .as_bytes(),
                 format!(
                     "enrollment-phase:3\n{}\n{}\n",
                     hex(identity.as_bytes()),

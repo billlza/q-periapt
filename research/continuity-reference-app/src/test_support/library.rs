@@ -3,19 +3,8 @@
 use std::{fs::File, io, path::Path, process::Child};
 
 pub(crate) fn create_file(path: &Path) -> io::Result<File> {
-    #[cfg(unix)]
-    {
-        use std::{fs::OpenOptions, os::unix::fs::OpenOptionsExt};
-        OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .mode(0o600)
-            .open(path)
-    }
-    #[cfg(windows)]
-    {
-        q_periapt_host_store::filesystem::open_private_file(path, true).map_err(io::Error::other)
-    }
+    // Reserve one file beneath the authenticated private fixture parent.
+    q_periapt_host_store::filesystem::open_private_file(path, true).map_err(io::Error::other)
 }
 
 pub(crate) fn grant_public_read(path: &Path) -> io::Result<()> {

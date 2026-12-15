@@ -8,19 +8,9 @@ const OLD_PAYLOAD: &[u8] = b"retiring device effect before unavailable receipt";
 // consumer still checks and durably records the complete session/message bytes.
 const NEW_PAYLOAD: &[u8] = b"persisted before process exit";
 
-fn traffic_log(path: &Path, mode: &str, stream: &str) -> Result<Vec<u8>> {
-    // Empty stdout is expected before readiness, and successful stderr is empty.
-    // Keep this log reader distinct from nonempty authenticated input records.
-    let file = fs::File::open(path.join(format!("successor-traffic-{mode}.{stream}")))?;
-    if !file.metadata()?.is_file() {
-        return Err("foreign traffic log is not a file".into());
-    }
-    let mut bytes = Vec::new();
-    file.take(8193).read_to_end(&mut bytes)?;
-    if bytes.len() > 8192 {
-        return Err("foreign traffic log exceeded bound".into());
-    }
-    Ok(bytes)
+struct TrafficLogs {
+    stdout: fs::File,
+    stderr: fs::File,
 }
 
 fn traffic(
@@ -29,18 +19,22 @@ fn traffic(
     session: Option<[u8; 32]>,
     client: Option<&Path>,
     witness: &WitnessFixture,
-) -> Result<(OwnedChild, SocketAddr)> {
+) -> Result<(OwnedChild, SocketAddr, Option<TrafficLogs>)> {
     let (attempt, native_mode) = match (mode, session) {
         ("bootstrap", None) => (0, "retirement-traffic-bootstrap"),
         ("message", Some(_)) => (1, "retirement-traffic-application"),
         _ => return Err("replacement traffic invocation shape".into()),
     };
     let Some(client) = client else {
-        return spawn(path, attempt, native_mode);
+        let (child, address) = spawn(path, attempt, native_mode)?;
+        return Ok((child, address, None));
     };
-    let stdout_path = path.join(format!("successor-traffic-{mode}.stdout"));
-    let stderr_path = path.join(format!("successor-traffic-{mode}.stderr"));
-    let create = create_private_file;
+    let stdout_name = format!("successor-traffic-{mode}.stdout");
+    let stderr_name = format!("successor-traffic-{mode}.stderr");
+    let logs = TrafficLogs {
+        stdout: open_private_file(&path.join(&stdout_name), true)?,
+        stderr: open_private_file(&path.join(&stderr_name), true)?,
+    };
     let mut command = Command::new(client);
     command
         .arg("--witness")
@@ -56,8 +50,8 @@ fn traffic(
             .arg("serve")
             .arg(path)
             .arg(mode)
-            .stdout(Stdio::from(create(&stdout_path)?))
-            .stderr(Stdio::from(create(&stderr_path)?))
+            .stdout(Stdio::from(logs.stdout.try_clone()?))
+            .stderr(Stdio::from(logs.stderr.try_clone()?))
             .spawn()?,
     );
     store(
@@ -67,7 +61,7 @@ fn traffic(
     )?;
     let deadline = Instant::now() + Duration::from_secs(25);
     loop {
-        let output = traffic_log(path, mode, "stdout")?;
+        let output = read_live_log(path, &stdout_name, &logs.stdout, 8192)?;
         let text = std::str::from_utf8(&output)?;
         if let Some((first, _)) = text.split_once('\n') {
             let port: u16 = first
@@ -77,12 +71,12 @@ fn traffic(
             if port == 0 {
                 return Err("foreign replacement returned zero port".into());
             }
-            return Ok((child, SocketAddr::from(([127, 0, 0, 1], port))));
+            return Ok((child, SocketAddr::from(([127, 0, 0, 1], port)), Some(logs)));
         }
         if child.0.try_wait()?.is_some() || Instant::now() >= deadline {
             return Err(format!(
                 "foreign replacement readiness failed: {}",
-                String::from_utf8_lossy(&traffic_log(path, mode, "stderr")?)
+                String::from_utf8_lossy(&read_live_log(path, &stderr_name, &logs.stderr, 8192)?)
             )
             .into());
         }
@@ -92,16 +86,14 @@ fn traffic(
 
 fn finish_traffic(
     child: &mut OwnedChild,
-    path: &Path,
-    mode: &str,
+    logs: Option<TrafficLogs>,
     session: [u8; 32],
     message: Option<p::MessageId>,
-    foreign: bool,
 ) -> Result<()> {
     assert!(wait(child)?.success());
-    if foreign {
-        assert!(traffic_log(path, mode, "stderr")?.is_empty());
-        let stdout = traffic_log(path, mode, "stdout")?;
+    if let Some(mut logs) = logs {
+        assert!(read_completed_log(&mut logs.stderr, 8192)?.is_empty());
+        let stdout = read_completed_log(&mut logs.stdout, 8192)?;
         let text = std::str::from_utf8(&stdout)?;
         let lines: Vec<_> = text.lines().collect();
         let [ready, served, actual_session, actual_message] = lines.as_slice() else {
@@ -567,7 +559,8 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
         p::SigningKeyId::from_trusted_state(array(&s.responder, "signer-id")?)?,
     )
     .is_err());
-    assert_eq!(fs::read(s.responder.join("signer.key"))?, b"QPSRET01");
+    let terminal = read(&s.responder, "signer.key", 8)?;
+    assert_eq!(terminal, b"QPSRET01");
     effect(&s.responder, session, message, OLD_PAYLOAD)?;
     initiator.service.parts()?.0.admit_peer_roster(
         &next.roster,
@@ -579,7 +572,7 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
     initiator.peer_certificate = read(&next.peer, "tls-peer", 8192)?;
     initiator.peer_name = String::from_utf8(read(&next.peer, "tls-peer-name", 256)?)?;
     let endpoint = ConnectionEndpoint::client(&new_context, initiator.credentials(), tls_limits())?;
-    let (mut server, address) =
+    let (mut server, address, captures) =
         traffic(&next.path, "bootstrap", None, client, &witness.configured)?;
     let peer_name = initiator.peer_name.clone();
     let logs = if client.is_some() {
@@ -609,14 +602,7 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
         &logs,
     )?
     .session;
-    finish_traffic(
-        &mut server,
-        &next.path,
-        "bootstrap",
-        fresh,
-        None,
-        client.is_some(),
-    )?;
+    finish_traffic(&mut server, captures, fresh, None)?;
     assert_ne!(fresh, session);
     let fresh_message =
         initiator
@@ -624,7 +610,7 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
             .stores()?
             .0
             .next_message_id(&new_context, fresh, now()?)?;
-    let (mut server, address) = traffic(
+    let (mut server, address, captures) = traffic(
         &next.path,
         "message",
         Some(fresh),
@@ -654,14 +640,7 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
         started,
         &logs,
     )?;
-    finish_traffic(
-        &mut server,
-        &next.path,
-        "message",
-        fresh,
-        Some(fresh_message),
-        client.is_some(),
-    )?;
+    finish_traffic(&mut server, captures, fresh, Some(fresh_message))?;
     effect(&next.path, fresh, fresh_message, NEW_PAYLOAD)?;
     let witness_requests = u64::try_from(witness.request_count()?)?
         .checked_add(u64::from(client.is_some()))
@@ -768,11 +747,9 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
         "successor-enrollment-trace",
         &read(&next.path, "successor-enrollment-trace", 8192)?,
     )?;
-    store(
-        &public,
-        "signer-terminal",
-        &fs::read(s.responder.join("signer.key"))?,
-    )?;
+    let retained = read(&s.responder, "signer.key", 8)?;
+    assert_eq!(retained, terminal, "signer terminal changed before export");
+    store(&public, "signer-terminal", &retained)?;
     store(&public, "result.json", format!("{{\"old_session\":\"{}\",\"old_message\":\"{}\",\"new_session\":\"{}\",\"new_message\":\"{}\",\"report_id\":\"{}\",\"report_sessions\":1,\"unconsumed_deliveries\":1,\"consumed_before\":0,\"host_effects\":1,\"recovery_processes\":8,\"uncertain_process_exits\":3,\"required_witness\":true,\"old_authority_refused\":true,\"original_report_reopened\":true,\"journal_erased\":true,\"signer_erased\":true}}\n", hex(&session), hex(message.as_bytes()), hex(&fresh), hex(fresh_message.as_bytes()), hex(expected.report_id())).as_bytes())?;
     initiator.close();
     witness.join()?;
