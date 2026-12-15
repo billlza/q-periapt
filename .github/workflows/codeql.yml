@@ -134,7 +134,7 @@ jobs:
         if: matrix.language == 'java-kotlin'
         run: |
           cargo build --locked -p q-periapt-ffi --release
-          gradle test --project-dir bindings/kotlin --no-daemon --warning-mode fail
+          bash artifact/gradle-classpath-retry.sh gradle test --project-dir bindings/kotlin --no-daemon --warning-mode fail
 
       - name: Build Swift binding
         if: matrix.language == 'swift'
