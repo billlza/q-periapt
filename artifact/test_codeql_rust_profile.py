@@ -631,6 +631,29 @@ class RustProfileTests(unittest.TestCase):
             self.assertIn("--threads=2", argv)
             self.assertIn("--ram=5500", argv)
             self.assertNotIn("--ram=14000", argv)
+            self.assertEqual(command.call_args.kwargs, {
+                "seconds": 1800, "timeout_policy": profile_module.TimeoutPolicy.LONG_ANALYSIS,
+            })
+
+    @unittest.skipUnless(os.name == "posix", "executable database fixture requires POSIX")
+    def test_only_macos_database_creation_gets_the_extended_deadline(self) -> None:
+        for host, expected in (("darwin", 1800), ("linux", 900)):
+            with self.subTest(host=host), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                self._copy_latency_fixture(root)
+                launcher = root / "database-fixture"
+                launcher.write_text(
+                    "#!" + sys.executable + "\nimport sys\n"
+                    "sys.exit(0 if sys.argv[1:3] == ['database', 'create'] else 1)\n"
+                )
+                launcher.chmod(0o700)
+                run = ProfileRun(root, root / "run", launcher, dict(os.environ), host=host)
+                extract_database(run, root / "database-cluster/rust")
+                run.command("ordinary", [sys.executable, "-c", "pass"])
+                for label, limit in (("extract", expected), ("ordinary", 900)):
+                    for suffix in (".started.json", ".json"):
+                        receipt = json.loads((run.evidence / (label + suffix)).read_text())
+                        self.assertEqual(receipt["maximum_seconds"], limit)
 
     def test_macos_rejects_an_intel_compiler_before_fetch_or_extraction(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
