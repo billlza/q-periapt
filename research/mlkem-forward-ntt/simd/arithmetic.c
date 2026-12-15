@@ -1,0 +1,223 @@
+/* SPDX-License-Identifier: Apache-2.0 OR MIT */
+/* Only this translation unit uses the selected ISA. All offsets, ranks,
+ * shuffles and reduction positions depend exclusively on public indices. */
+#include "arithmetic.h"
+#include <string.h>
+
+#if defined(__AVX512BW__)
+#include <immintrin.h>
+#define LANES 32
+#elif defined(__AVX2__)
+#include <immintrin.h>
+#define LANES 16
+#elif defined(__aarch64__) && defined(__AARCH64EL__)
+#include <arm_neon.h>
+#define LANES 8
+#else
+#error This experiment needs AVX2, AVX-512BW or little-endian AArch64 NEON
+#endif
+
+#include "layout.h"
+typedef int16_t vec __attribute__((vector_size(2 * LANES)));
+typedef uint16_t uvec __attribute__((vector_size(2 * LANES)));
+typedef uint16_t halfvec __attribute__((vector_size(LANES)));
+typedef int32_t acc __attribute__((vector_size(2 * LANES)));
+typedef uint32_t uacc __attribute__((vector_size(2 * LANES)));
+
+static inline vec load(const int16_t *p)
+{
+    vec x;
+    memcpy(&x, p, sizeof(x));
+    return x;
+}
+
+static inline void store(int16_t *p, vec x)
+{
+    memcpy(p, &x, sizeof(x));
+}
+
+static inline vec splat(int16_t value)
+{
+    const vec zero = {0};
+    return zero + value;
+}
+
+/* All factors in signed high products are bounded by 3329. The NEON
+ * doubled product cannot saturate, so shifting its high half is exact. */
+static inline vec high(vec x, vec factor)
+{
+#if LANES == 32
+    return (vec)_mm512_mulhi_epi16((__m512i)x, (__m512i)factor);
+#elif LANES == 16
+    return (vec)_mm256_mulhi_epi16((__m256i)x, (__m256i)factor);
+#else
+    return (vec)vshrq_n_s16(vqdmulhq_s16((int16x8_t)x, (int16x8_t)factor), 1);
+#endif
+}
+
+static inline vec mont(vec x, vec z, vec c)
+{
+    vec m = (vec)((uvec)x * (uvec)c);
+    return high(x, z) - high(m, splat(3329));
+}
+
+static inline vec wide_product(vec y, unsigned k)
+{
+    return mont(y, splat(wide_z[k]), splat(wide_c[k]));
+}
+
+/* The forward input is in [-3328,3328]. The largest seven-layer magnitude
+ * is 16117. The interval checker also supplies both endpoints at each index. */
+#define FORWARD(W) do {                                                       \
+    vec x = LEFT_##W(a, b), y = RIGHT_##W(a, b);                              \
+    vec t = mont(y, load(fw##W##_z + off), load(fw##W##_c + off));            \
+    a = FIRST_##W(x + t, x - t);                                              \
+    b = SECOND_##W(x + t, x - t);                                             \
+} while (0)
+
+__attribute__((noinline)) int forward_ntt(int16_t p[256])
+{
+    for (unsigned w = 128; w >= LANES; w >>= 1) {
+        unsigned k = 128 / w;
+        for (unsigned base = 0; base < 256; base += 2 * w, ++k) {
+            for (unsigned i = base; i < base + w; i += LANES) {
+                vec x = load(p + i), t = wide_product(load(p + i + w), k);
+                store(p + i, x + t);
+                store(p + i + w, x - t);
+            }
+        }
+    }
+    for (unsigned off = 0; off < 128; off += LANES) {
+        vec a = load(p + 2 * off), b = load(p + 2 * off + LANES);
+        FORWARD_TILE
+        store(p + 2 * off, a);
+        store(p + 2 * off + LANES, b);
+    }
+    return 0;
+}
+#undef FORWARD
+
+int forward_ntt_batch(int16_t out[256], const int16_t in[256], unsigned count)
+{
+    for (unsigned i = 0; i < count; ++i) {
+        memcpy(out, in, 256 * sizeof(int16_t));
+        if (forward_ntt(out) != 0) return -1;
+    }
+    return 0;
+}
+
+/* The scale 1441 = R^2/128 mod q accepts every signed 16-bit input.
+ * Both the scale and all twiddles bound their outputs by 2496. Between
+ * reductions at widths 8 and 64, at most three consecutive sums can grow:
+ * 2496 * 8 = 19968. A multiply by Montgomery one restores the bound.
+ * The last sum has magnitude <=4992. Differences obey the same pre-multiply
+ * bound as sums, including in the fused tile. */
+static inline vec scaled(vec x)
+{
+    return mont(x, splat(1441), splat(-10079));
+}
+
+static inline vec inverse_sum(vec sum, unsigned width)
+{
+    return (width == 8 || width == 64) ? wide_product(sum, 0) : sum;
+}
+
+#define INVERSE(W) do {                                                       \
+    vec x = LEFT_##W(a, b), y = RIGHT_##W(a, b);                              \
+    vec sum = inverse_sum(x + y, W);                                          \
+    vec t = mont(y - x, load(iv##W##_z + off), load(iv##W##_c + off));        \
+    a = FIRST_##W(sum, t);                                                    \
+    b = SECOND_##W(sum, t);                                                   \
+} while (0)
+
+void qpn_inverse(int16_t p[256])
+{
+    for (unsigned off = 0; off < 128; off += LANES) {
+        vec a = scaled(load(p + 2 * off)), b = scaled(load(p + 2 * off + LANES));
+        INVERSE_TILE
+        store(p + 2 * off, a);
+        store(p + 2 * off + LANES, b);
+    }
+    for (unsigned w = LANES; w <= 128; w <<= 1) {
+        unsigned k = 256 / w - 1;
+        for (unsigned base = 0; base < 256; base += 2 * w, --k) {
+            for (unsigned i = base; i < base + w; i += LANES) {
+                vec x = load(p + i), y = load(p + i + w);
+                store(p + i, inverse_sum(x + y, w));
+                store(p + i + w, wide_product(y - x, k));
+            }
+        }
+    }
+}
+#undef INVERSE
+
+void qpn_cache(int16_t out[128], const int16_t p[256])
+{
+    for (unsigned i = 0; i < 128; i += LANES) {
+        vec odd = ODD(load(p + 2*i), load(p + 2*i + LANES));
+        store(out + i, mont(odd, load(cache_z + i), load(cache_c + i)));
+    }
+}
+
+static inline acc products(vec x, vec y)
+{
+#if LANES == 32
+    return (acc)_mm512_madd_epi16((__m512i)x, (__m512i)y);
+#elif LANES == 16
+    return (acc)_mm256_madd_epi16((__m256i)x, (__m256i)y);
+#else
+    int16x8_t a = (int16x8_t)x, b = (int16x8_t)y;
+    return (acc)vpaddq_s32(vmull_s16(vget_low_s16(a), vget_low_s16(b)), vmull_high_s16(a, b));
+#endif
+}
+
+/* The left input is unsigned 12-bit, right and cache may be full int16.
+ * For ranks 2..4 each sum is bounded by 8 * 4095 * 32768 < 2^30.
+ * Reduce once after the complete dot product. Packing the low/high halves
+ * interleaves the two coefficients of each quadratic residue. */
+void qpn_dot(int16_t out[256], const int16_t *a, const int16_t *b,
+             const int16_t *cached, unsigned rank)
+{
+    for (unsigned i = 0; i < 256; i += LANES) {
+        acc even = {0}, odd = {0};
+        for (unsigned j = 0; j < rank; ++j) {
+            unsigned pos = i + j * 256;
+            vec x = load(a + pos);
+            uacc y = (uacc)load(b + pos);
+            halfvec h;
+            memcpy(&h, cached + pos / 2, sizeof(h));
+            uacc z = __builtin_convertvector(h, uacc);
+            even += products(x, (vec)((y & 65535u) | (z << 16)));
+            odd += products(x, (vec)((y >> 16) | (y << 16)));
+        }
+        uacc u = (uacc)even, v = (uacc)odd;
+        uvec lo = (uvec)((u & 65535u) | (v << 16));
+        vec hi = (vec)((u >> 16) | (v & 0xffff0000u));
+        vec m = (vec)(lo * (uint16_t)62209);
+        store(out + i, hi - high(m, splat(3329)));
+    }
+}
+
+/* Exhaust every signed lane for the public multipliers, including the
+ * inverse scale and Montgomery one. The reference uses exact division. */
+int verify_twiddles(void);
+int verify_twiddles(void)
+{
+    for (unsigned k = 0; k <= 128; ++k) {
+        int16_t z = k == 128 ? 1441 : wide_z[k];
+        int16_t c = k == 128 ? -10079 : wide_c[k];
+        for (int start = -32768; start < 32768; start += LANES) {
+            int16_t x[LANES], y[LANES];
+            for (int i = 0; i < LANES; ++i) x[i] = (int16_t)(start + i);
+            store(y, mont(load(x), splat(z), splat(c)));
+            for (int i = 0; i < LANES; ++i) {
+                int32_t t = (int32_t)x[i] * z;
+                int32_t m = (int32_t)((uint32_t)t * 62209u & 65535u);
+                if (m >= 32768) m -= 65536;
+                if ((int32_t)y[i] * 65536 != t - m * 3329 ||
+                    y[i] < -2496 || y[i] > 2496) return 0;
+            }
+        }
+    }
+    return 1;
+}
