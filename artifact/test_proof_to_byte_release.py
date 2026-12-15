@@ -1365,11 +1365,14 @@ class BoundVerifierWiringTests(unittest.TestCase):
                 )
                 setup_name = f"Set up Java {version} LTS"
                 setup = extract_named_workflow_step(job, setup_name)
+                setup_id = ("        id: android_java\n" if job_name in
+                            ("bindings-android-gradle", "bindings-android-runtime-16k") else "")
                 self.assertEqual(
                     setup.rstrip(),
                     (
                         f"      - name: {setup_name}\n"
                         f"{condition}"
+                        f"{setup_id}"
                         f"        uses: {PINNED_SETUP_JAVA_ACTION}\n"
                         "        with:\n"
                         "          distribution: temurin\n"
@@ -2320,6 +2323,17 @@ class BoundVerifierWiringTests(unittest.TestCase):
         self.assertIn("target/sdk-android-package/*.stderr", seed)
         for part in (job, seed):
             self.assertEqual(part.count("artifact/android_sdk_package.py"), 1)
+            self.assertEqual(part.count("SETUP_JAVA_HOME: ${{ steps.android_java.outputs.path }}"), 1)
+            selection = (
+                'test "$JAVA_HOME" = "$SETUP_JAVA_HOME"',
+                'selected_java_home=$(realpath -e -- "$SETUP_JAVA_HOME")',
+                'export SETUP_JAVA_HOME="$selected_java_home"',
+                'export JAVA_HOME="$selected_java_home"',
+                'export PATH="$JAVA_HOME/bin:$PATH"',
+                'artifact/android_gradle_cache.py',
+            )
+            positions = [part.index(line) for line in selection]
+            self.assertEqual(positions, sorted(positions))
             self.assertIn('--aar-sha256 "$EXPECTED_AAR_SHA256"', part)
             self.assertIn('--manifest-sha256 "$EXPECTED_MANIFEST_SHA256"', part)
             self.assertNotIn("actions/cache", part)

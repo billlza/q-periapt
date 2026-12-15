@@ -46,18 +46,31 @@ def cache_path() -> Path:
     return cache
 
 
+def jdk_release_sha256() -> str:
+    # Pin the installation selected by setup-java. Never follow a directory
+    # from JAVA_HOME to discover the release file. The snapshot reader walks
+    # the selected path descriptor by descriptor, refusing links throughout.
+    selected = os.environ["SETUP_JAVA_HOME"]
+    java = Path(selected)
+    require(os.environ["JAVA_HOME"] == selected and java.is_absolute() and java != java.parent
+            and ".." not in java.parts and str(java) == selected, "JDK home differs from setup-java")
+
+    def check_release(metadata: os.stat_result) -> None:
+        require(metadata.st_nlink == 1 and metadata.st_size > 0, "invalid JDK release metadata")
+
+    return read_regular_snapshot(java / "release", maximum=MIB, label="JDK release metadata",
+                                 validate_metadata=check_release).sha256
+
+
 def identity() -> dict:
     commit, run_id = os.environ["GITHUB_SHA"], os.environ["GITHUB_RUN_ID"]
     aar, manifest = os.environ["EXPECTED_AAR_SHA256"], os.environ["EXPECTED_MANIFEST_SHA256"]
     require(COMMIT.fullmatch(commit) and re.fullmatch(r"[1-9][0-9]*", run_id)
             and SHA256.fullmatch(aar) and SHA256.fullmatch(manifest), "invalid Android seed identity")
-    java = Path(os.environ["JAVA_HOME"])
-    require(java.is_absolute() and java.resolve() == java, "noncanonical JDK home")
     return {"schema": 1, "run_id": run_id, "source_commit": commit,
             "aar_sha256": aar, "aar_manifest_sha256": manifest,
             "gradle": SDK_GRADLE_VERSION, "agp": SDK_AGP_VERSION,
-            "jdk_release_sha256": read_regular_snapshot(java / "release", maximum=MIB,
-                                                       label="JDK release metadata").sha256,
+            "jdk_release_sha256": jdk_release_sha256(),
             "inputs": {name: read_regular_snapshot(ROOT / name, maximum=MIB,
                        label="Android Gradle project input").sha256 for name in INPUTS}}
 
@@ -153,6 +166,7 @@ def main() -> None:
     args = parser.parse_args()
     cache = cache_path()
     if args.operation == "preflight":
+        jdk_release_sha256()
         require(not os.path.lexists(cache), "producer requires a fresh Gradle module cache")
     elif args.operation == "produce":
         digest = produce(cache, ROOT / "target/android-gradle-seed")

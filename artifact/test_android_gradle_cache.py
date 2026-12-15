@@ -25,7 +25,8 @@ class GradleCacheTests(unittest.TestCase):
             path.write_bytes((seed.ROOT / name).read_bytes())
         self.enterContext(patch.object(seed, "ROOT", self.root))
         self.enterContext(patch.dict(os.environ, {
-            "GITHUB_SHA": "a" * 40, "GITHUB_RUN_ID": "123456789", "JAVA_HOME": str(java),
+            "GITHUB_SHA": "a" * 40, "GITHUB_RUN_ID": "123456789",
+            "JAVA_HOME": str(java), "SETUP_JAVA_HOME": str(java),
             "EXPECTED_AAR_SHA256": "b" * 64, "EXPECTED_MANIFEST_SHA256": "c" * 64,
         }))
         self.source = self.root / "producer/caches/modules-2"
@@ -100,6 +101,41 @@ class GradleCacheTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "seed source"):
             seed.restore(self.consumer, self.incoming, digest)
         self.assertFalse(self.consumer.exists())
+
+    def test_setup_java_selection_and_canonical_spelling_precede_metadata_access(self):
+        selected = str(self.root / "jdk")
+        other = str(self.root / "other")
+        cases = [(selected, other), (other, selected)]
+        for spelling in ("jdk", str(self.root / "other/../jdk"), selected + "/.", selected + "/"):
+            cases.append((spelling, spelling))
+        for home, setup in cases:
+            with self.subTest(home=home, setup=setup), patch.dict(os.environ, {
+                    "JAVA_HOME": home, "SETUP_JAVA_HOME": setup}), patch.object(seed, "read_regular_snapshot") as read:
+                with self.assertRaisesRegex(ValueError, "setup-java"):
+                    seed.jdk_release_sha256()
+                read.assert_not_called()
+
+    def test_jdk_release_requires_an_unlinked_path_and_one_nonempty_file(self):
+        directory = self.root / "jdk"
+        alias = self.root / "alias"
+        alias.symlink_to(directory, target_is_directory=True)
+        with patch.dict(os.environ, {"JAVA_HOME": str(alias), "SETUP_JAVA_HOME": str(alias)}):
+            with self.assertRaises(ValueError):
+                seed.jdk_release_sha256()
+        release = directory / "release"
+        original = directory / "original"
+        release.rename(original)
+        release.symlink_to(original)
+        with self.assertRaises(ValueError):
+            seed.jdk_release_sha256()
+        release.unlink()
+        os.link(original, release)
+        with self.assertRaisesRegex(ValueError, "invalid JDK release"):
+            seed.jdk_release_sha256()
+        release.unlink()
+        release.touch()
+        with self.assertRaisesRegex(ValueError, "invalid JDK release"):
+            seed.jdk_release_sha256()
 
     def test_repacked_cache_with_changed_module_fails_file_digest_check(self):
         self.transfer()
