@@ -220,7 +220,13 @@ jobs:
       RUST_PROFILE: ${{ matrix.profile }}
       CODEQL_EXPECTED_COMMIT: ${{ github.sha }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: "2"
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: main
+          GIT_CONFIG_KEY_1: checkout.workers
+          GIT_CONFIG_VALUE_1: "4"
         with:
           persist-credentials: false
       - name: Verify the pinned Rust setup action
@@ -371,7 +377,13 @@ jobs:
       RUST_PROFILE: macos
       CODEQL_EXPECTED_COMMIT: ${{ github.sha }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: "2"
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: main
+          GIT_CONFIG_KEY_1: checkout.workers
+          GIT_CONFIG_VALUE_1: "4"
         with:
           persist-credentials: false
       - name: Verify the pinned Rust setup action
@@ -481,7 +493,13 @@ jobs:
       CODEQL_TRANSFER_SHA256: ${{ needs.rust-macos-prepare.outputs.transfer_sha256 }}
       CODEQL_TRANSFER_ATTEMPT: ${{ needs.rust-macos-prepare.outputs.origin_attempt }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: "2"
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: main
+          GIT_CONFIG_KEY_1: checkout.workers
+          GIT_CONFIG_VALUE_1: "4"
         with:
           persist-credentials: false
       - uses: github/codeql-action/setup-codeql@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
@@ -586,7 +604,13 @@ jobs:
       actions: read
       security-events: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: "2"
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: main
+          GIT_CONFIG_KEY_1: checkout.workers
+          GIT_CONFIG_VALUE_1: "4"
         with:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333

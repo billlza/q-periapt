@@ -1,0 +1,30 @@
+{
+  "commit": "d8ec5947b794ccdb7bb17d0cc82ae05f1f5d2f57",
+  "tree": "b3ae683426534498589bd4b34c26b2393197b0d8",
+  "file_manifest_sha256": "f881f3c44cbf68246df92b6b9fe0591c0f952b2e63904fa58d5218af9e610666",
+  "file_count": 9184,
+  "file_bytes": 134951178,
+  "archive_count": 24,
+  "opaque_bytes_per_archive": 4194304,
+  "rust_file_count": 1266,
+  "git": "git version 2.56.1",
+  "python": "3.12.16",
+  "system": "Linux",
+  "kernel": "6.18.64",
+  "arch": "x86_64",
+  "affinity": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "pairs": 12,
+  "local_packed_source": true,
+  "median_ms": {
+    "1": 390.53218300000003,
+    "4": 314.66814899999997
+  },
+  "median_paired_reduction_pct": 22.587700647539542,
+  "four_worker_wins": 12,
+  "raw_sha256": "e7177f6dd0c57be245e03e37dd7bd64c020589c3ebc6d5d703e694ad870e1939"
+}

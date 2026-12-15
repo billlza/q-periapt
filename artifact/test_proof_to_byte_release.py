@@ -109,6 +109,14 @@ EXPECTED_SPARSE_CHECKOUT_GIT_ENV = (
     "          GIT_CONFIG_KEY_1: core.ignoreCase\n"
     '          GIT_CONFIG_VALUE_1: "false"\n'
 )
+EXPECTED_RUST_CHECKOUT_GIT_ENV = (
+    "        env:\n"
+    '          GIT_CONFIG_COUNT: "2"\n'
+    "          GIT_CONFIG_KEY_0: init.defaultBranch\n"
+    "          GIT_CONFIG_VALUE_0: main\n"
+    "          GIT_CONFIG_KEY_1: checkout.workers\n"
+    '          GIT_CONFIG_VALUE_1: "4"\n'
+)
 EXPECTED_CHECKOUT_PROVENANCE_STEP = (
     "      - name: Verify checkout provenance\n"
     "        env:\n"
@@ -5915,17 +5923,28 @@ with _temporary_release_test_directories(parents):
             source = path.read_text(encoding="utf-8")
             checkout_steps = extract_action_steps(source, PINNED_CHECKOUT_ACTION)
             self.assertTrue(checkout_steps, path.name)
+            rust_jobs = ("rust", "rust-macos-prepare", "rust-macos-analyze", "rust-publication") \
+                if path == CODEQL_WORKFLOW else ()
+            for job in rust_jobs:
+                steps = extract_action_steps(extract_workflow_job(source, job), PINNED_CHECKOUT_ACTION)
+                self.assertEqual(len(steps), 1, job)
+                self.assertIn(EXPECTED_RUST_CHECKOUT_GIT_ENV, steps[0], job)
             sparse_checkouts = 0
             for step in checkout_steps:
                 with self.subTest(workflow=path.name, checkout_step=step[:80]):
                     sparse = path == CODEQL_WORKFLOW and "          sparse-checkout-cone-mode: false\n" in step
                     sparse_checkouts += int(sparse)
-                    expected = EXPECTED_SPARSE_CHECKOUT_GIT_ENV if sparse else EXPECTED_CHECKOUT_GIT_ENV
+                    expected = EXPECTED_CHECKOUT_GIT_ENV
+                    if path == CODEQL_WORKFLOW:
+                        expected = EXPECTED_SPARSE_CHECKOUT_GIT_ENV if sparse else EXPECTED_RUST_CHECKOUT_GIT_ENV
                     self.assertEqual(step.count(expected), 1)
                     self.assertEqual(step.count("        env:\n"), 1)
             self.assertEqual(sparse_checkouts, 1 if path == CODEQL_WORKFLOW else 0)
-            self.assertEqual(source.count('GIT_CONFIG_COUNT: "1"'), len(checkout_steps) - sparse_checkouts)
-            self.assertEqual(source.count('GIT_CONFIG_COUNT: "2"'), sparse_checkouts)
+            two_settings = sparse_checkouts + len(rust_jobs)
+            self.assertEqual(source.count('GIT_CONFIG_COUNT: "1"'), len(checkout_steps) - two_settings)
+            self.assertEqual(source.count('GIT_CONFIG_COUNT: "2"'), two_settings)
+            for setting in ("GIT_CONFIG_KEY_1: checkout.workers", 'GIT_CONFIG_VALUE_1: "4"'):
+                self.assertEqual(source.count(setting), len(rust_jobs))
             for setting in ("GIT_CONFIG_KEY_1: core.ignoreCase", 'GIT_CONFIG_VALUE_1: "false"'):
                 self.assertEqual(source.count(setting), sparse_checkouts)
             for setting in (

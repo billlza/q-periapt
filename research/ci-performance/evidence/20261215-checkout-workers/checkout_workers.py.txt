@@ -1,0 +1,103 @@
+"""Bounded 1 vs 4 Git worker checkout benchmark. No network. Python 3.11+."""
+from pathlib import Path
+import csv, hashlib, io, json, os, platform, random, shutil, stat, statistics, subprocess, tempfile, time, zipfile
+ROOT = Path(__file__).parent.resolve()
+N, RUST, ARCHIVES, SIZE = 9184,1266,24,4194304
+PAIRS=12
+baseenv = {k:v for k,v in os.environ.items() if not k.startswith("GIT_")}
+baseenv.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, LC_ALL="C")
+def git(p,*args,env=None):
+    return subprocess.run(["git",*args],cwd=p,env=env or baseenv,stdin=subprocess.DEVNULL,stdout=subprocess.PIPE,stderr=subprocess.PIPE,check=True).stdout.decode().strip()
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+def entry_digest(d):
+    return digest(json.dumps(sorted(d.items()),separators=(',',':')).encode())
+def fixture(p):
+    rng = random.Random(20261215)
+    files={}
+    for i in range(N):
+        if i<RUST:
+            name=f"crates/mod{i%77:02}/src/file{i:04}.rs"
+        elif i<N-ARCHIVES:
+            name=f"artifact/evidence-{i%321:03}/sample{i:04}.txt"
+        else:
+            name=f"research/sdk-alpha1/evidence/{i:04}/archive.zip"
+        if i<N-ARCHIVES:
+            data=((f"// synthetic checkout fixture {i} "+rng.randbytes(190).hex()+"\n")*9).encode()
+        else:
+            f=io.BytesIO()
+            with zipfile.ZipFile(f,'w') as z:
+                z.writestr(zipfile.ZipInfo('opaque.bin',(2026,12,15,0,0,0)),rng.randbytes(SIZE))
+            data=f.getvalue()
+        files[name]=(digest(data),len(data),i%57==0)
+        path=p/name
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_bytes(data)
+        path.chmod(0o755 if files[name][2] else 0o644)
+    return files
+def verify(p,files):
+    seen={}
+    for name in files:
+        f=p/name
+        mode=f.lstat().st_mode
+        if not stat.S_ISREG(mode):raise RuntimeError(name)
+        data=f.read_bytes()
+        seen[name]=(digest(data),len(data),bool(mode&stat.S_IXUSR))
+    if files!=seen or git(p,"status","--porcelain","--untracked-files=all"):
+        raise RuntimeError("Unexpected checkout")
+    return entry_digest(seen)
+def measure(src,trial,files,workers,pair,order):
+    git(src,"clone","--quiet","--local","--no-checkout",str(src),str(trial))
+    env=dict(baseenv,GIT_CONFIG_COUNT="1",GIT_CONFIG_KEY_0="checkout.workers",GIT_CONFIG_VALUE_0=str(workers))
+    if git(trial,"config","--get","checkout.workers",env=env)!=str(workers): raise RuntimeError("Git config")
+    if pair==0:
+        env.update(GIT_TRACE2_EVENT=str(trial/"trace"))
+    start=time.perf_counter_ns()
+    git(trial,"checkout","--progress","--force","refs/remotes/origin/main",env=env)
+    ns=time.perf_counter_ns()-start
+    if pair==0:
+        trace=(trial/"trace")
+        children=[json.loads(x) for x in trace.read_text().splitlines()]
+        children=[v for v in children if v.get("event")=="child_start" and "checkout--worker" in v.get("argv",[])]
+        print(f"Warmup {workers=} workers started: {len(children)}",flush=True)
+        if len(children)!=(0 if workers==1 else workers): raise RuntimeError("worker count")
+        trace.unlink()
+    receipt=verify(trial,files)
+    shutil.rmtree(trial)
+    return {"pair":pair,"order":order,"workers":workers,"nanoseconds":ns,"file_manifest_sha256":receipt}
+def main():
+    env=dict(baseenv,GIT_AUTHOR_NAME="fixture",GIT_COMMITTER_NAME="fixture",GIT_AUTHOR_EMAIL="fixture@example.invalid",GIT_COMMITTER_EMAIL="fixture@example.invalid",GIT_AUTHOR_DATE="2026-12-15T00:00:00Z",GIT_COMMITTER_DATE="2026-12-15T00:00:00Z")
+    with tempfile.TemporaryDirectory(prefix='local-',dir=ROOT) as tmp:
+        p=Path(tmp)
+        src=p/"source"
+        git(p,"init","-q","-b","main",str(src))
+        files=fixture(src)
+        git(src,"add","-f",".")
+        git(src,"commit","-qm","Synthetic checkout fixture",env=env)
+        git(src,"repack","-ad","--threads=2")
+        for top in ("crates","artifact","research"):
+            shutil.rmtree(src/top)
+        info={"commit":git(src,"rev-parse","HEAD"),"tree":git(src,"rev-parse","HEAD^{tree}"),"file_manifest_sha256":entry_digest(files),"file_count":len(files),"file_bytes":sum(x[1] for x in files.values()),"archive_count":ARCHIVES,"opaque_bytes_per_archive":SIZE,"rust_file_count":RUST,"git":git(src,"version"),"python":platform.python_version(),"system":platform.system(),"kernel":platform.release(),"arch":platform.machine(),"affinity":sorted(os.sched_getaffinity(0)),"pairs":PAIRS,"local_packed_source":True}
+        print(info,flush=True)
+        results=[]
+        with (ROOT/'samples.csv').open('w',newline='') as handle:
+            for pair in range(PAIRS+1):
+                d={}
+                for order,w in enumerate((1,4) if pair%2 else (4,1),1):
+                    row=measure(src,p/"fresh",files,w,pair,order)
+                    if not results:
+                        writer=csv.DictWriter(handle,fieldnames=list(row))
+                        writer.writeheader()
+                    writer.writerow(row)
+                    handle.flush()
+                    results.append(row)
+                    d[w]=row["nanoseconds"]/1e6
+                print(pair,d,round(100*(1-d[4]/d[1]),2),flush=True)
+        times={w:[r['nanoseconds']/1e6 for r in results if r['pair']>0 and r['workers']==w] for w in (1,4)}
+        gains=[100*(1-b/a) for a,b in zip(times[1],times[4])]
+        info.update(median_ms={k:statistics.median(v) for k,v in times.items()},median_paired_reduction_pct=statistics.median(gains),four_worker_wins=sum(g>0 for g in gains),raw_sha256=digest((ROOT/'samples.csv').read_bytes()))
+        print(info,flush=True)
+        (ROOT/'summary.json').write_text(json.dumps(info,indent=2)+'\n')
+if __name__=='__main__':
+    main()
