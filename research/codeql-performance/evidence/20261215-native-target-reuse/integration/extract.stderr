@@ -1,0 +1,11 @@
+Initializing database at /workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/live-test/database/rust.
+Running build command: []
+Running command in /workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/live-subset: [/workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/codeql/rust/tools/autobuild.sh]
+Finalizing database at /workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/live-test/database/rust.
+Running TRAP import for CodeQL database at /workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/live-test/database/rust...
+Importing TRAP files
+Merging relations
+Finished writing database (relations: 132.66 MiB; string pool: 14.03 MiB).
+TRAP import complete (12.6s).
+Finished zipping source archive (22.25 MiB).
+Successfully created database at /workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/live-test/database/rust.

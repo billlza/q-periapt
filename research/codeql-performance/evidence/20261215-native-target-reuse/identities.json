@@ -1,0 +1,245 @@
+{
+  "changes": {
+    "artifact/codeql_rust_profile.py": {
+      "candidate": {
+        "blob": "dc79de33c5a4da71c16cbed090ef77bcfa0457a7",
+        "sha256": "3348e1bd2e0bea406caf6e57259719bddcf0dc42b31f4b5bb64cf6f6496d5463",
+        "size": 43275
+      },
+      "original": {
+        "blob": "fb41710b7db515eb299219291bcb6077e59e2b51",
+        "sha256": "0f979cf07feb3b534d196417a2ee1a30a3be74b40c8c71f4ffa4bf8439db029f",
+        "size": 41719
+      }
+    },
+    "artifact/test_codeql_rust_profile.py": {
+      "candidate": {
+        "blob": "2b57576e7c9ab3d7b69ec441532270417a0c67c2",
+        "sha256": "9cd75640676e75b68887d3ee2770673d6fc489614099e954e40e6ec5e00359a4",
+        "size": 66775
+      },
+      "original": {
+        "blob": "be768a151c5cf1b3a80373615c88858e559bf190",
+        "sha256": "180458b4d1c3d81be099ea1d8225eb6e80c5dbb78465d9ce1f71975506d496d8",
+        "size": 62708
+      }
+    }
+  },
+  "fixture": {
+    "Cargo.lock": {
+      "blob": "9fc2637b3a0da520bbff084e80cbcad62874b27e",
+      "sha256": "27fb7b4de063b68af402d31d224916aa566863ac45c758adf8441858dd6cdd30",
+      "size": 37807
+    },
+    "Cargo.toml": {
+      "blob": "de65b03c580a7594114a7279291a8d25554a15f6",
+      "sha256": "eb814e2b5731cef3d5d65cbbb855fb2c83c5414df7217f91eea412b85b7fe165",
+      "size": 1629
+    }
+  },
+  "head": "28989a17ea2e5f73c2f5563963696987dc0c9d75",
+  "integration": {
+    "archive_manifest_hashes": {
+      "paper/continuity/artifacts/latency/harness/delivery/Cargo.toml": "e7ae8e88d1189e395de35634ddc15fd38525768c21b68261961b4c03ae8d57a2",
+      "paper/continuity/artifacts/latency/harness/primitives/Cargo.toml": "71b6987ad8cba939d618d8ddbb1f5feb777215c52245d4e9e3e98270673b72a8"
+    },
+    "compiled_sources": 31,
+    "source_sha256": {
+      "crates/q-periapt-backends/benches/combiner.rs": "2ce44d59bad7497696c90199adce58642f5e42829d9a83a6933c270fedaee77b",
+      "crates/q-periapt-backends/benches/primitives.rs": "7c68adbb3deed096a785b5f2459ebc87044dc553839950f0fb40c71c4a3cf3d8",
+      "crates/q-periapt-backends/examples/binding_dk_format_witness.rs": "d79d57e5c7131a8d95231a94ee5758532a1d06075750754700b8b08ab695820e",
+      "crates/q-periapt-backends/examples/gen_fuzz_corpus.rs": "33577ecbcd5a9460ac84547097f457103d871c2a30aa1df82bc4f1c2083c7952",
+      "crates/q-periapt-backends/examples/paired_profile_perf.rs": "3ffdcc96b2ed8888386d1abe6ec2be40859d9341b7f8be0d3e13e8d5750d8c5a",
+      "crates/q-periapt-backends/examples/refvec.rs": "769b1c39efd1c4ca5b760a00593c1458467ecb98b6f76aa7ba307b16113421c5",
+      "crates/q-periapt-backends/src/acvp.rs": "983104731fde7a21f528e08c14e0f8e933ea5d261abba9c9c7851ca1890184ca",
+      "crates/q-periapt-backends/src/acvp_slhdsa.rs": "f0f8193ded4a580b592a17cace899a627c8aea1736625e6171915d19f75922e0",
+      "crates/q-periapt-backends/src/concrete_hybrid_kems_04_vector.rs": "b66bbb68914a1f11df10a0912ed3d59c67878a2491feba40faa46982086c15a3",
+      "crates/q-periapt-backends/src/contextbound_kat.rs": "649428cc9ee6b55e0c73d3e1b52761e03df949720c72958ef93c7b75f2825bfa",
+      "crates/q-periapt-backends/src/contextbound_key.rs": "4ba0073adb2f4b03c6183aa46d3bffa139edc40476873cba103adecbbc1b153b",
+      "crates/q-periapt-backends/src/differential.rs": "48f1850a915403aafe4e734bc820129fbea51eb9df053b917a6a335937aa0a90",
+      "crates/q-periapt-backends/src/enhanced_kat.rs": "648df6dce4db298e65e3b4bd2d50e1ed1521c4130c6e63fe75bdfe863976190a",
+      "crates/q-periapt-backends/src/lib.rs": "926491e796846a7b1add7058eb11f550b86991af87871632534a3199dafb9072",
+      "crates/q-periapt-backends/src/mldsa.rs": "3317e67de5c3f640948f418b3b0b9d2793928f269a8a631f6c0dbdcae62dc400",
+      "crates/q-periapt-backends/src/proptests.rs": "aef09936ba2b6e7d421f84691004b97e0fb7db6549b7277dc98a35b58494649c",
+      "crates/q-periapt-backends/src/slhdsa.rs": "09fff3cb510e16068a895b7d3380e313c2ce17aeb834445fcf3eda1456d02242",
+      "crates/q-periapt-backends/src/streaming_sha3.rs": "75b9110b04f796c6b88cac1fd5fcc07fa68a138cf05f6ac05184701acef670af",
+      "crates/q-periapt-backends/src/xwing_kat.rs": "5b13d3dbd2e0ebc4a748bb69fe6404a838c8b1ee1b4d29b2958e2260c8030637",
+      "crates/q-periapt-backends/src/xwing_vectors.rs": "33e5433b66f65eabcac604da7b1efef21f0707a3fcc0b073df8c160aa7072321",
+      "crates/q-periapt-backends/tests/binding_keyformat_separation.rs": "783c6a596024006e77bef5aad4ed4364e983b5c28792a88e423a34d79e35d997",
+      "crates/q-periapt-backends/tests/mlkem_strict_import.rs": "2deafc1126216d82b2eb8e4c310fac74e84dff91aed01c663fa9fb7a1b4462a7",
+      "crates/q-periapt-core/src/lib.rs": "12b7b299dd1462aba8042ee9b5ce732d92aea4238c1ae4ef864a446232b9c6e2",
+      "crates/q-periapt-kem/src/lib.rs": "040c9fa79f0384e38c14f19faab7b7a6f56f9928228807ea2f81656ab0a62799",
+      "crates/q-periapt-mlkem-native-sys/build.rs": "0424b552509034619ddf12d8f6202c3f38fff71755857771964717d10464b2bd",
+      "crates/q-periapt-mlkem-native-sys/src/build_support.rs": "0cf0cbce143fc4d5c065de1c4c9afc8038d413b6871ec341be36b1afa486a85d",
+      "crates/q-periapt-mlkem-native-sys/src/build_support_tests.rs": "2e0a1370eb78cf9557839e208e4c461940babddea6cc506a1f0214c2914f6c0a",
+      "crates/q-periapt-mlkem-native-sys/src/lib.rs": "940cc339899d0262c66d5b7066fd740515d79842b797828435c50f77f0daf275",
+      "crates/q-periapt-mlkem-native-sys/src/raw.rs": "e8d34c199856412660df4dc11235a3696404bf065a0a69ac9582a667375a88c9",
+      "crates/q-periapt-mlkem-native-sys/src/tests.rs": "d3e2de2ca5b6999232935b93a1711ac0fceeb86a687291ed3cd392bd0372d385",
+      "crates/q-periapt-mlkem-native-sys/src/x86_cpu.rs": "9cc280fd8eb685049d799ff9b8c2b6e12123e093972de58cac910cfec1acd811",
+      "crates/q-periapt-policy/src/lib.rs": "6ef1098054ba4aec44fab69c5bbcd7484ce8addefba461b4d6ee6d37d8fe3253",
+      "crates/q-periapt-sig/src/lib.rs": "6f73b068e53312b0f542bc21f3e1362dff702ed703d7d7e62dff8e1aeea4473d",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages.rs": "3a8c16f24214fcd624ff5de77144a5b3ece9f0981cc2e4c80d4290685f894d82",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages/acknowledgement.rs": "632a2f2db2298719d9cd8158231dc53c5f3994045e5f1e7d817ddfb4467aab8e",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages/closure.rs": "438b1e211925a869a27d377e07e3969032f4f182c736344b31beaf2f53f4b648",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages/closure/archive.rs": "4ab4395d1927e88636ea2fcbb30f83a3ab2dceea97ba72887d4939506a098938",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages/delivery.rs": "022e7d7dee740f1efdf61d57752c729c5d971341e695374eb31f4ad1e5e75b77",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages/fanout.rs": "dfb7d7006c537cc40aa44bfa3bad3398880c3ff6396c1e5838ed4df98ff88d26",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages/fanout/abandonment.rs": "630b1dac17ae9fabf3f50f46452f4d62ec813dc70d356202f128362cd8856a66",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages/fanout/archive.rs": "20ece4a9edb3f5f8c1bd2727771fb91077c003abbcf885a5aa5115e0cd3ca2b2",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages/fanout/codec.rs": "f485d7ab6b201a295ca16a3be658899729af40de9470cb28ebd85019552cb575",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages/progress.rs": "278d064a813412e1470d45c45fb903542c8741db3a4d68bf772ea8ba0302be4c",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages/rekey.rs": "74f8b76dad4fc7f95a5cbaf47bc7cf51ef2231f18bc1f940e68793a050483a10",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages/rekey/completion.rs": "d2ba085119db3cff2ebda780f4824b8b4cbd3a9f6e44531df45db48144a65c1e",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages/rekey/driver.rs": "919fb8badedd7fa6bad4685304093e49100d970f7105a5817e185c67ea51af65",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages/rekey/request.rs": "904ed7ed6f91b0d4ee10450b9fccaaf1efea1453b9abf386e50cec9880399bcd",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages/rekey/response.rs": "e2c1dfe4122c9f2ae41101dfb7b392abcd801f09dd63b5f39e6722f3585cee59",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages/resolution.rs": "6ee1743cfcfc6019ad25252209bddbff21ac7831b3153f4220347c1371d5c2f4",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages/retired.rs": "b68c13b2db9961ce570ead831b3b4bfce236d85cb3ce871913e7e635d1d171b3",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages/terminal.rs": "1958b6ffd884f682118e4b9479400bd60d16a0f1093d8eb511f9480702270c54",
+      "paper/continuity/artifacts/bootstrap/ack/source/research/continuity-identity-candidate/src/durable/messages/traffic.rs": "5e19c0a6719895888a7018db2583c89da50c1de029d443834c357bce342cb6e2",
+      "paper/continuity/artifacts/bootstrap/entry/source/crates/q-periapt-sdk/src/purpose.rs": "9776014b4253eb12d8ffa84fbeb4ae87dcf14d59a32c023a5961fa6c2ec278ad",
+      "paper/continuity/artifacts/bootstrap/entry/source/research/continuity-identity-candidate/src/bootstrap.rs": "f72bce264806a900affe2cac33beb449e77aeaa45e6e264549eaa0f2ece7a286",
+      "paper/continuity/artifacts/bootstrap/initial/source/crates/q-periapt-backends/src/contextbound_key.rs": "4ba0073adb2f4b03c6183aa46d3bffa139edc40476873cba103adecbbc1b153b",
+      "paper/continuity/artifacts/bootstrap/initial/source/crates/q-periapt-backends/src/lib.rs": "d73b6b3a789c27779108dbd5c378f553cd6c3108b8d90ea9f101730d2a237313",
+      "paper/continuity/artifacts/bootstrap/initial/source/crates/q-periapt-core/src/lib.rs": "b2879b876e37f6f9a98f065c55502a1ed90f5d248fd029fef8eaad59bf5ec390",
+      "paper/continuity/artifacts/bootstrap/initial/source/crates/q-periapt-sdk/src/expert.rs": "4a3f2922090b2ef9d20abfcdfdde98c5edd76ee12d2df9ae2608071ea1c84323",
+      "paper/continuity/artifacts/bootstrap/initial/source/crates/q-periapt-sdk/src/expert/replay.rs": "cc95985cd212a2c2f224dcce22bc7fba5f4f331dc190e263085a0261dd0a3713",
+      "paper/continuity/artifacts/bootstrap/initial/source/crates/q-periapt-sdk/src/lib.rs": "38e9c524a60e6019c8a5304cd1d587006ab467ab1718a1fd8899f97823e98be6",
+      "paper/continuity/artifacts/bootstrap/initial/source/research/continuity-identity-candidate/src/bootstrap.rs": "f72bce264806a900affe2cac33beb449e77aeaa45e6e264549eaa0f2ece7a286",
+      "paper/continuity/artifacts/bootstrap/initial/source/research/continuity-identity-candidate/src/bootstrap/response_staged.rs": "3a892deab3d2a209345436ca6d3ddd08f39c549bc98a3d5e7c6026dfaeacff0a",
+      "paper/continuity/artifacts/bootstrap/initial/source/research/continuity-identity-candidate/src/bootstrap/staged.rs": "f633fc0ff32c44156e194ebb6ca6c037a6df09d117d4daf8a69a861cf7d7bafc",
+      "paper/continuity/artifacts/bootstrap/initial/source/research/continuity-identity-candidate/src/contract.rs": "3e6285fee34e5a785655d60cebf0704ba1a1d1385e6fb3e945ee79f682108f7e",
+      "paper/continuity/artifacts/bootstrap/initial/source/research/continuity-identity-candidate/src/crypto.rs": "612dfaa0244219602a559cee7e14c5de5dde496d0f2c72e2d86864d39071f5a4",
+      "paper/continuity/artifacts/bootstrap/initial/source/research/continuity-identity-candidate/src/durable.rs": "664bc3bfad790cc4639168b54bea30fdcdb80520310454cddd80ac66a5b37c42",
+      "paper/continuity/artifacts/bootstrap/initial/source/research/continuity-identity-candidate/src/durable/initiator.rs": "eacfbb8195b357ecdfda7a63cfd1871ba846f23a3e427d29f422d2246063f67c",
+      "paper/continuity/artifacts/bootstrap/initial/source/research/continuity-identity-candidate/src/durable/messages.rs": "3a8c16f24214fcd624ff5de77144a5b3ece9f0981cc2e4c80d4290685f894d82",
+      "paper/continuity/artifacts/bootstrap/initial/source/research/continuity-identity-candidate/src/durable/messages/traffic.rs": "5e19c0a6719895888a7018db2583c89da50c1de029d443834c357bce342cb6e2",
+      "paper/continuity/artifacts/bootstrap/initial/source/research/continuity-identity-candidate/src/durable/prekeys.rs": "1a0ad3a9be71e6b39c44cd24a7478a6280a822a6653b1d504677c9669c5b6c4b",
+      "paper/continuity/artifacts/bootstrap/initial/source/research/continuity-identity-candidate/src/durable/responder.rs": "9e3dcaf9180435e1b439889a9608f4ae40ca87b1d8d4c6b025c329e730e4f30c",
+      "paper/continuity/artifacts/bootstrap/initial/source/research/continuity-identity-candidate/src/durable/write_intent.rs": "502bbd9de26958575704edbd0207c6579c4a07e3b9ed4a57650f407f3fdb312d",
+      "paper/continuity/artifacts/bootstrap/initial/source/research/continuity-identity-candidate/src/manifest.rs": "2d6367086c1ff3957791d52184c4dde16de09ba6bd67d8308cb812366b0ef57c",
+      "paper/continuity/artifacts/bootstrap/initial/source/research/continuity-identity-candidate/src/selection.rs": "287883f353adb49016cbb9779e612cefac15dd3f74becbb630ec18a1c3f39586",
+      "paper/continuity/artifacts/bootstrap/reply/source/crates/q-periapt-backends/src/contextbound_key.rs": "4ba0073adb2f4b03c6183aa46d3bffa139edc40476873cba103adecbbc1b153b",
+      "paper/continuity/artifacts/bootstrap/reply/source/crates/q-periapt-backends/src/lib.rs": "d73b6b3a789c27779108dbd5c378f553cd6c3108b8d90ea9f101730d2a237313",
+      "paper/continuity/artifacts/bootstrap/reply/source/crates/q-periapt-core/src/lib.rs": "b2879b876e37f6f9a98f065c55502a1ed90f5d248fd029fef8eaad59bf5ec390",
+      "paper/continuity/artifacts/bootstrap/reply/source/crates/q-periapt-sdk/src/expert.rs": "4a3f2922090b2ef9d20abfcdfdde98c5edd76ee12d2df9ae2608071ea1c84323",
+      "paper/continuity/artifacts/bootstrap/reply/source/crates/q-periapt-sdk/src/expert/replay.rs": "cc95985cd212a2c2f224dcce22bc7fba5f4f331dc190e263085a0261dd0a3713",
+      "paper/continuity/artifacts/bootstrap/reply/source/crates/q-periapt-sdk/src/lib.rs": "38e9c524a60e6019c8a5304cd1d587006ab467ab1718a1fd8899f97823e98be6",
+      "paper/continuity/artifacts/bootstrap/reply/source/research/continuity-identity-candidate/src/bootstrap.rs": "f72bce264806a900affe2cac33beb449e77aeaa45e6e264549eaa0f2ece7a286",
+      "paper/continuity/artifacts/bootstrap/reply/source/research/continuity-identity-candidate/src/bootstrap/response_staged.rs": "3a892deab3d2a209345436ca6d3ddd08f39c549bc98a3d5e7c6026dfaeacff0a",
+      "paper/continuity/artifacts/bootstrap/reply/source/research/continuity-identity-candidate/src/bootstrap/staged.rs": "f633fc0ff32c44156e194ebb6ca6c037a6df09d117d4daf8a69a861cf7d7bafc",
+      "paper/continuity/artifacts/bootstrap/reply/source/research/continuity-identity-candidate/src/contract.rs": "3e6285fee34e5a785655d60cebf0704ba1a1d1385e6fb3e945ee79f682108f7e",
+      "paper/continuity/artifacts/bootstrap/reply/source/research/continuity-identity-candidate/src/crypto.rs": "612dfaa0244219602a559cee7e14c5de5dde496d0f2c72e2d86864d39071f5a4",
+      "paper/continuity/artifacts/bootstrap/reply/source/research/continuity-identity-candidate/src/durable.rs": "664bc3bfad790cc4639168b54bea30fdcdb80520310454cddd80ac66a5b37c42",
+      "paper/continuity/artifacts/bootstrap/reply/source/research/continuity-identity-candidate/src/durable/initiator.rs": "eacfbb8195b357ecdfda7a63cfd1871ba846f23a3e427d29f422d2246063f67c",
+      "paper/continuity/artifacts/bootstrap/reply/source/research/continuity-identity-candidate/src/durable/messages.rs": "3a8c16f24214fcd624ff5de77144a5b3ece9f0981cc2e4c80d4290685f894d82",
+      "paper/continuity/artifacts/bootstrap/reply/source/research/continuity-identity-candidate/src/durable/messages/traffic.rs": "5e19c0a6719895888a7018db2583c89da50c1de029d443834c357bce342cb6e2",
+      "paper/continuity/artifacts/bootstrap/reply/source/research/continuity-identity-candidate/src/durable/prekeys.rs": "1a0ad3a9be71e6b39c44cd24a7478a6280a822a6653b1d504677c9669c5b6c4b",
+      "paper/continuity/artifacts/bootstrap/reply/source/research/continuity-identity-candidate/src/durable/responder.rs": "9e3dcaf9180435e1b439889a9608f4ae40ca87b1d8d4c6b025c329e730e4f30c",
+      "paper/continuity/artifacts/bootstrap/reply/source/research/continuity-identity-candidate/src/durable/write_intent.rs": "502bbd9de26958575704edbd0207c6579c4a07e3b9ed4a57650f407f3fdb312d",
+      "paper/continuity/artifacts/bootstrap/terminal/source/research/continuity-identity-candidate/src/bootstrap.rs": "f72bce264806a900affe2cac33beb449e77aeaa45e6e264549eaa0f2ece7a286",
+      "paper/continuity/artifacts/bootstrap/terminal/source/research/continuity-identity-candidate/src/bootstrap/response_staged.rs": "3a892deab3d2a209345436ca6d3ddd08f39c549bc98a3d5e7c6026dfaeacff0a",
+      "paper/continuity/artifacts/bootstrap/terminal/source/research/continuity-identity-candidate/src/bootstrap/staged.rs": "f633fc0ff32c44156e194ebb6ca6c037a6df09d117d4daf8a69a861cf7d7bafc",
+      "paper/continuity/artifacts/bootstrap/terminal/source/research/continuity-identity-candidate/src/contract.rs": "3e6285fee34e5a785655d60cebf0704ba1a1d1385e6fb3e945ee79f682108f7e",
+      "paper/continuity/artifacts/bootstrap/terminal/source/research/continuity-identity-candidate/src/crypto.rs": "612dfaa0244219602a559cee7e14c5de5dde496d0f2c72e2d86864d39071f5a4",
+      "paper/continuity/artifacts/bootstrap/terminal/source/research/continuity-identity-candidate/src/durable/initiator.rs": "eacfbb8195b357ecdfda7a63cfd1871ba846f23a3e427d29f422d2246063f67c",
+      "paper/continuity/artifacts/bootstrap/terminal/source/research/continuity-identity-candidate/src/durable/messages.rs": "3a8c16f24214fcd624ff5de77144a5b3ece9f0981cc2e4c80d4290685f894d82",
+      "paper/continuity/artifacts/bootstrap/terminal/source/research/continuity-identity-candidate/src/durable/messages/traffic.rs": "5e19c0a6719895888a7018db2583c89da50c1de029d443834c357bce342cb6e2",
+      "paper/continuity/artifacts/bootstrap/terminal/source/research/continuity-identity-candidate/src/durable/responder.rs": "9e3dcaf9180435e1b439889a9608f4ae40ca87b1d8d4c6b025c329e730e4f30c",
+      "paper/continuity/artifacts/experiment-completion/harness/delivery_fixture.rs": "f7b889421a2b2ab2e8f23968988395b41007c13091ae5a6b0e7cd097cd699d6f",
+      "paper/continuity/artifacts/experiment-completion/harness/delivery_main.rs": "81758850c1f2eb8572db5f759737552bc2673bed63b25d844ac5feb1aa5bfe87",
+      "paper/continuity/artifacts/experiment-completion/harness/parameter_sweep.rs": "650d04bddb91b5127967bb7e9c8efe46e039c934329192924c400de307437e79",
+      "paper/continuity/artifacts/latency/harness/delivery/src/fixture.rs": "b53b81ffad4d91de15947b9b9b5a86000168d7ec2b7d697668428216b05bf410",
+      "paper/continuity/artifacts/latency/harness/delivery/src/main.rs": "6798989c726bb6ead00a66e9ec0206b51e34b007ecde767786940841019e17e9",
+      "paper/continuity/artifacts/latency/harness/primitives/src/main.rs": "ec2e97643e5c48ecf3275872bfd9e7422d6d25915ee905bd7d2ff639a611fd6d"
+    }
+  },
+  "patch_sha256": "63e3d7a5cb409ac91f62fb1fb26b9f8ff1159cee25f923af0237f1be64fc473f",
+  "query_inputs": {
+    "ExtractedPaths.ql": {
+      "blob": "a061b7666f786a32e0f8c89bece45c1e15859ddf",
+      "sha256": "c3e7bc8285c0ce03b1100626d1fd31f6e3721819f564d9d9e0e7d5d10f7c026f",
+      "size": 343
+    },
+    "MacroCalls.ql": {
+      "blob": "c17f5e93272b97274a7bcf2690a6ce2941e83971",
+      "sha256": "2f24bfac0d0dcacacd5e960400afd905e0c070510d83845cd9079273a63be29b",
+      "size": 1018
+    },
+    "Metrics.ql": {
+      "blob": "cedd24eb866c19aa908550bd9c76a80f3a7859d4",
+      "sha256": "1c85c41fd12beb0574fda331e869ea7349988fddedcaa95123181682413689e7",
+      "size": 4703
+    },
+    "codeql-pack.lock.yml": {
+      "blob": "f64c5b4074ad515da396ad1015dd41835adb29da",
+      "sha256": "2ea6437d05683c40c344023403bde88c736cd322c9fb453827627c904ae0ca42",
+      "size": 562
+    },
+    "qlpack.yml": {
+      "blob": "f802d7a9e2f4509638e00d674a2ded5fae1f571e",
+      "sha256": "55101082de693499420b41e59d4fb35a386fcb276a7d5c6bcb7faeb0b741b633",
+      "size": 107
+    }
+  },
+  "rust_archives": {
+    "cargo": {
+      "sha256": "d7674918d28093097614cd9728b6ca60db9ea3038f640f0bd1e9a4188c7568ce",
+      "url": "https://static.rust-lang.org/dist/2026-10-01/cargo-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rust-src": {
+      "sha256": "3f1f9b7ed48f4596fc87889b7b3c61747336a55c9c22db1ab0c697e0aadb77aa",
+      "url": "https://static.rust-lang.org/dist/2026-10-01/rust-src-1.99.0.tar.xz"
+    },
+    "rust-std": {
+      "sha256": "3e58dff2d0b72196b5ea4e90536e174d400de88564a52694686b81e091169933",
+      "url": "https://static.rust-lang.org/dist/2026-10-01/rust-std-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
+    },
+    "rustc": {
+      "sha256": "77171ba2a0345fdf2abc4fedda55d6de078dae7a68527c28be8c77dcc9604bd5",
+      "url": "https://static.rust-lang.org/dist/2026-10-01/rustc-1.99.0-x86_64-unknown-linux-gnu.tar.xz"
+    }
+  },
+  "source_artifact": 16821272724,
+  "source_artifact_sha256": "8c5412f8a646910388861983b0593838d2757313b221cb2af73adb41621a43e4",
+  "source_inventory_sha256": "553fb922fb429c63d7e84b62af8bfbaf2e96a050ed63ca5d443bbc74aab76b0c",
+  "tree": "6db5d382e94afa7946e2cbc41e4ce9f12f2bd1fc",
+  "upstream": {
+    "blob": "aa1d2421de6ca538c76d472a09808305825dd7c6",
+    "bundle_config_lines": [
+      33,
+      41
+    ],
+    "bundle_config_sha256": "9ccacfcc5791e0cb5060c66808b963cbeb290280fa6b30c9778681cc17054cd6",
+    "cargo_config_lines": [
+      219,
+      223
+    ],
+    "commit": "ddc0325ff08acb437bfaf503904ab96360fb169a",
+    "default_dir_lines": [
+      83,
+      95
+    ],
+    "environment_lines": [
+      104,
+      105
+    ],
+    "extractor_binary_sha256": "a24f901545f0b234949c4a42f52d99ea35d8b24c0598c68aaed390a3a0e4d05e",
+    "path": "rust/extractor/src/config.rs",
+    "tag": "codeql-cli/v2.27.7",
+    "tag_object": "63cac45196d6e6be667dc685c7cf59e6bbf0f730"
+  },
+  "workflow_run": 49407136478,
+  "workspace": {
+    "Cargo.lock": {
+      "blob": "61a29d8d077d158738dd5234d81d739aba4389e7",
+      "sha256": "5656c2183bbcd8ff52a7f2e7c071f13d2f0b7ed0c7673f12676ccd21bfd349fc",
+      "size": 70048
+    },
+    "Cargo.toml": {
+      "blob": "f3bc05f6270ecb559111b0f42c16a5e0a50f5458",
+      "sha256": "0b36c3bb9588a1e5662a0e283eee18b05bcc83cf31ef66c0b2d0d0a05d9bb47e",
+      "size": 2030
+    }
+  }
+}
