@@ -294,6 +294,11 @@ def main():
         admit(tmp, target)
         libs, report["build"] = build(tmp, target, args.ubsan)
         lib = libs[target]
+        if target == "neon" and args.ubsan:
+            lib.qpn_check_narrow.argtypes = []
+            lib.qpn_check_narrow.restype = ct.c_uint
+            report["neon_narrow_checks"] = lib.qpn_check_narrow()
+            require(report["neon_narrow_checks"] == 4*65536, "NEON low-word reduction")
         report["forward_polynomials"] = v.check_ntt(lib, montgomery=True)
         report["signed_lane_checks"] = 129 * 65536
         report["operators"] = check_arithmetic(lib)

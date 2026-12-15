@@ -19,12 +19,43 @@ static inline int16x8_t qpn_narrow(qpn_neon_pair value)
 {
     int16x8_t a = vreinterpretq_s16_s32(value.lo);
     int16x8_t b = vreinterpretq_s16_s32(value.hi);
-    int16x8_t m = vmulq_n_s16(vuzp1q_s16(a, b), -3327);
+    /* The Montgomery factor lives in Z/2^16. Multiplication must wrap
+     * in unsigned lanes. Only the following high product is signed. */
+    uint16x8_t lo = vreinterpretq_u16_s16(vuzp1q_s16(a, b));
+    int16x8_t m = vreinterpretq_s16_u16(vmulq_n_u16(lo, 62209u));
     int16x8_t hi = vuzp2q_s16(a, b);
     /* 3329 * m always fits in 31 signed bits. The doubling high multiply
      * cannot saturate, and one arithmetic shift restores the high half. */
     return vsubq_s16(hi, vshrq_n_s16(vqdmulhq_n_s16(m, 3329), 1));
 }
+
+#ifdef QPN_CHECK_SCHEDULE
+/* Check every low word in both signed halves of the accumulation range
+ * and beside zero. The oracle widens the product before taking low bits. */
+unsigned qpn_check_narrow(void);
+unsigned qpn_check_narrow(void)
+{
+    static const int32_t high_words[] = {-16380, -1, 0, 16379};
+    unsigned count = 0;
+    for (unsigned h = 0; h < 4; ++h) {
+        for (int32_t low = 0; low < 65536; low += 8) {
+            int32_t input[8];
+            int16_t result[8];
+            for (int32_t i = 0; i < 8; ++i)
+                input[i] = high_words[h] * 65536 + low + i;
+            qpn_neon_pair value = {vld1q_s32(input), vld1q_s32(input + 4)};
+            vst1q_s16(result, qpn_narrow(value));
+            for (unsigned i = 0; i < 8; ++i) {
+                int32_t m = (int32_t)(((uint32_t)input[i] * 62209u) & 65535u);
+                if (m >= 32768) m -= 65536;
+                if ((int32_t)result[i] * 65536 != input[i] - m * 3329) return 0;
+                ++count;
+            }
+        }
+    }
+    return count;
+}
+#endif
 
 static inline __attribute__((always_inline)) void qpn_neon_dot(
     int16_t out[256], const int16_t *a, const int16_t *b,
