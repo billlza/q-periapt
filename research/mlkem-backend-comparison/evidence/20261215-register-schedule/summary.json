@@ -1,0 +1,482 @@
+{
+  "benchmark.json": {
+    "research-xmm-x1-fused-x4": {
+      "operations": {
+        "512-keyGen": {
+          "paired_reduction_pct": 6.2301,
+          "interval_pct": [
+            2.3644,
+            11.6754
+          ],
+          "wins": 24,
+          "control_ns": 4506.992,
+          "candidate_ns": 4268.727
+        },
+        "512-encap": {
+          "paired_reduction_pct": 4.1843,
+          "interval_pct": [
+            3.691,
+            5.7981
+          ],
+          "wins": 26,
+          "control_ns": 4971.158,
+          "candidate_ns": 4757.07
+        },
+        "512-decap": {
+          "paired_reduction_pct": 6.7802,
+          "interval_pct": [
+            5.4194,
+            9.6992
+          ],
+          "wins": 27,
+          "control_ns": 6660.084,
+          "candidate_ns": 6166.623
+        },
+        "768-keyGen": {
+          "paired_reduction_pct": 4.5444,
+          "interval_pct": [
+            4.3487,
+            5.8691
+          ],
+          "wins": 26,
+          "control_ns": 6502.357,
+          "candidate_ns": 6206.447
+        },
+        "768-encap": {
+          "paired_reduction_pct": 4.8255,
+          "interval_pct": [
+            3.4337,
+            6.6017
+          ],
+          "wins": 28,
+          "control_ns": 7112.68,
+          "candidate_ns": 6730.49
+        },
+        "768-decap": {
+          "paired_reduction_pct": 4.9946,
+          "interval_pct": [
+            3.7976,
+            5.8363
+          ],
+          "wins": 28,
+          "control_ns": 9196.031,
+          "candidate_ns": 8728.014
+        },
+        "1024-keyGen": {
+          "paired_reduction_pct": 4.8516,
+          "interval_pct": [
+            4.1322,
+            5.8122
+          ],
+          "wins": 31,
+          "control_ns": 8632.145,
+          "candidate_ns": 8225.109
+        },
+        "1024-encap": {
+          "paired_reduction_pct": 4.5827,
+          "interval_pct": [
+            3.8959,
+            5.8014
+          ],
+          "wins": 28,
+          "control_ns": 9371.162,
+          "candidate_ns": 8919.455
+        },
+        "1024-decap": {
+          "paired_reduction_pct": 4.4474,
+          "interval_pct": [
+            3.1903,
+            4.9786
+          ],
+          "wins": 31,
+          "control_ns": 12203.133,
+          "candidate_ns": 11628.508
+        }
+      },
+      "range_pct": [
+        4.1843,
+        6.7802
+      ],
+      "positive_lower_bounds": 9,
+      "x1": {
+        "paired_reduction_pct": 8.8254,
+        "interval_pct": [
+          6.633,
+          9.3789
+        ],
+        "wins": 28,
+        "control_ns": 191.355,
+        "candidate_ns": 176.061
+      },
+      "x4": {
+        "paired_reduction_pct": 8.6819,
+        "interval_pct": [
+          7.1594,
+          10.3493
+        ],
+        "wins": 26,
+        "control_ns": 201.013,
+        "candidate_ns": 181.088
+      }
+    },
+    "upstream-avx512-x1-x4": {
+      "operations": {
+        "512-keyGen": {
+          "paired_reduction_pct": 15.1483,
+          "interval_pct": [
+            11.5755,
+            18.3085
+          ],
+          "wins": 30,
+          "control_ns": 4989.311,
+          "candidate_ns": 4268.727
+        },
+        "512-encap": {
+          "paired_reduction_pct": 13.0568,
+          "interval_pct": [
+            11.0186,
+            13.3207
+          ],
+          "wins": 30,
+          "control_ns": 5448.98,
+          "candidate_ns": 4757.07
+        },
+        "512-decap": {
+          "paired_reduction_pct": 14.5698,
+          "interval_pct": [
+            13.6795,
+            16.5723
+          ],
+          "wins": 31,
+          "control_ns": 7224.877,
+          "candidate_ns": 6166.623
+        },
+        "768-keyGen": {
+          "paired_reduction_pct": 15.2723,
+          "interval_pct": [
+            13.7444,
+            15.8955
+          ],
+          "wins": 31,
+          "control_ns": 7345.701,
+          "candidate_ns": 6206.447
+        },
+        "768-encap": {
+          "paired_reduction_pct": 13.8827,
+          "interval_pct": [
+            12.8655,
+            16.9819
+          ],
+          "wins": 30,
+          "control_ns": 7998.51,
+          "candidate_ns": 6730.49
+        },
+        "768-decap": {
+          "paired_reduction_pct": 15.7374,
+          "interval_pct": [
+            14.6638,
+            17.5106
+          ],
+          "wins": 31,
+          "control_ns": 10385.381,
+          "candidate_ns": 8728.014
+        },
+        "1024-keyGen": {
+          "paired_reduction_pct": 14.8069,
+          "interval_pct": [
+            14.2254,
+            15.3886
+          ],
+          "wins": 31,
+          "control_ns": 9632.656,
+          "candidate_ns": 8225.109
+        },
+        "1024-encap": {
+          "paired_reduction_pct": 14.3615,
+          "interval_pct": [
+            14.0621,
+            15.0863
+          ],
+          "wins": 31,
+          "control_ns": 10434.381,
+          "candidate_ns": 8919.455
+        },
+        "1024-decap": {
+          "paired_reduction_pct": 15.9064,
+          "interval_pct": [
+            14.7061,
+            16.9688
+          ],
+          "wins": 31,
+          "control_ns": 13924.428,
+          "candidate_ns": 11628.508
+        }
+      },
+      "range_pct": [
+        13.0568,
+        15.9064
+      ],
+      "positive_lower_bounds": 9,
+      "x1": {
+        "paired_reduction_pct": 24.2515,
+        "interval_pct": [
+          23.0492,
+          25.364
+        ],
+        "wins": 31,
+        "control_ns": 233.991,
+        "candidate_ns": 176.061
+      },
+      "x4": {
+        "paired_reduction_pct": 22.5545,
+        "interval_pct": [
+          21.0223,
+          24.1272
+        ],
+        "wins": 29,
+        "control_ns": 236.434,
+        "candidate_ns": 181.088
+      }
+    }
+  },
+  "benchmark2.json": {
+    "research-xmm-x1-fused-x4": {
+      "operations": {
+        "512-keyGen": {
+          "paired_reduction_pct": 5.0842,
+          "interval_pct": [
+            4.498,
+            5.7569
+          ],
+          "wins": 30,
+          "control_ns": 4347.256,
+          "candidate_ns": 4134.695
+        },
+        "512-encap": {
+          "paired_reduction_pct": 3.6974,
+          "interval_pct": [
+            3.2056,
+            4.4422
+          ],
+          "wins": 30,
+          "control_ns": 4838.357,
+          "candidate_ns": 4661.18
+        },
+        "512-decap": {
+          "paired_reduction_pct": 4.623,
+          "interval_pct": [
+            3.9768,
+            5.3477
+          ],
+          "wins": 29,
+          "control_ns": 6380.119,
+          "candidate_ns": 6103.123
+        },
+        "768-keyGen": {
+          "paired_reduction_pct": 5.3072,
+          "interval_pct": [
+            3.5404,
+            6.8191
+          ],
+          "wins": 29,
+          "control_ns": 6605.729,
+          "candidate_ns": 6316.234
+        },
+        "768-encap": {
+          "paired_reduction_pct": 4.5283,
+          "interval_pct": [
+            2.8973,
+            7.0578
+          ],
+          "wins": 28,
+          "control_ns": 7093.332,
+          "candidate_ns": 6762.486
+        },
+        "768-decap": {
+          "paired_reduction_pct": 4.5165,
+          "interval_pct": [
+            3.5646,
+            5.5226
+          ],
+          "wins": 27,
+          "control_ns": 9306.945,
+          "candidate_ns": 8852.654
+        },
+        "1024-keyGen": {
+          "paired_reduction_pct": 4.7527,
+          "interval_pct": [
+            2.6548,
+            5.0778
+          ],
+          "wins": 26,
+          "control_ns": 8676.516,
+          "candidate_ns": 8223.205
+        },
+        "1024-encap": {
+          "paired_reduction_pct": 4.9039,
+          "interval_pct": [
+            4.2381,
+            5.753
+          ],
+          "wins": 28,
+          "control_ns": 9410.098,
+          "candidate_ns": 8998.367
+        },
+        "1024-decap": {
+          "paired_reduction_pct": 4.7826,
+          "interval_pct": [
+            4.3767,
+            5.4674
+          ],
+          "wins": 30,
+          "control_ns": 12122.83,
+          "candidate_ns": 11540.947
+        }
+      },
+      "range_pct": [
+        3.6974,
+        5.3072
+      ],
+      "positive_lower_bounds": 9,
+      "x1": {
+        "paired_reduction_pct": 7.3874,
+        "interval_pct": [
+          6.1832,
+          8.4888
+        ],
+        "wins": 29,
+        "control_ns": 189.205,
+        "candidate_ns": 175.019
+      },
+      "x4": {
+        "paired_reduction_pct": 8.6542,
+        "interval_pct": [
+          7.6236,
+          8.9681
+        ],
+        "wins": 30,
+        "control_ns": 197.699,
+        "candidate_ns": 180.694
+      }
+    },
+    "upstream-avx512-x1-x4": {
+      "operations": {
+        "512-keyGen": {
+          "paired_reduction_pct": 13.8203,
+          "interval_pct": [
+            13.2308,
+            14.1502
+          ],
+          "wins": 30,
+          "control_ns": 4795.016,
+          "candidate_ns": 4134.695
+        },
+        "512-encap": {
+          "paired_reduction_pct": 13.345,
+          "interval_pct": [
+            12.5259,
+            13.836
+          ],
+          "wins": 31,
+          "control_ns": 5354.381,
+          "candidate_ns": 4661.18
+        },
+        "512-decap": {
+          "paired_reduction_pct": 14.4822,
+          "interval_pct": [
+            13.9246,
+            15.7425
+          ],
+          "wins": 31,
+          "control_ns": 7143.119,
+          "candidate_ns": 6103.123
+        },
+        "768-keyGen": {
+          "paired_reduction_pct": 16.0294,
+          "interval_pct": [
+            14.576,
+            17.7934
+          ],
+          "wins": 30,
+          "control_ns": 7530.682,
+          "candidate_ns": 6316.234
+        },
+        "768-encap": {
+          "paired_reduction_pct": 15.6835,
+          "interval_pct": [
+            13.7788,
+            17.6583
+          ],
+          "wins": 31,
+          "control_ns": 7962.34,
+          "candidate_ns": 6762.486
+        },
+        "768-decap": {
+          "paired_reduction_pct": 15.8543,
+          "interval_pct": [
+            13.767,
+            16.9661
+          ],
+          "wins": 28,
+          "control_ns": 10551.594,
+          "candidate_ns": 8852.654
+        },
+        "1024-keyGen": {
+          "paired_reduction_pct": 15.1108,
+          "interval_pct": [
+            14.3283,
+            16.7038
+          ],
+          "wins": 30,
+          "control_ns": 9739.547,
+          "candidate_ns": 8223.205
+        },
+        "1024-encap": {
+          "paired_reduction_pct": 14.5003,
+          "interval_pct": [
+            13.8898,
+            15.1877
+          ],
+          "wins": 31,
+          "control_ns": 10500.469,
+          "candidate_ns": 8998.367
+        },
+        "1024-decap": {
+          "paired_reduction_pct": 15.1565,
+          "interval_pct": [
+            14.8042,
+            15.4157
+          ],
+          "wins": 31,
+          "control_ns": 13622.506,
+          "candidate_ns": 11540.947
+        }
+      },
+      "range_pct": [
+        13.345,
+        16.0294
+      ],
+      "positive_lower_bounds": 9,
+      "x1": {
+        "paired_reduction_pct": 23.4462,
+        "interval_pct": [
+          22.8835,
+          24.1303
+        ],
+        "wins": 30,
+        "control_ns": 227.485,
+        "candidate_ns": 175.019
+      },
+      "x4": {
+        "paired_reduction_pct": 22.7405,
+        "interval_pct": [
+          21.8233,
+          22.9703
+        ],
+        "wins": 31,
+        "control_ns": 233.59,
+        "candidate_ns": 180.694
+      }
+    }
+  }
+}

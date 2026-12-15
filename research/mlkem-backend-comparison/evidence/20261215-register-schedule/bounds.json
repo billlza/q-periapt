@@ -1,0 +1,11 @@
+{
+  "sha256_in_control_candidate_order": [
+    "e39a3b0f375e6e8c75343c00b32c21ba9b797a42b3bf967f4590b9530f06d9eb",
+    "1692cd009abcb645d57a30d2a90d0614b9348bc17ef7ed1b1760db535dca5d68"
+  ],
+  "page": 4096,
+  "checks": {
+    "keccak_x1_batch": 864,
+    "keccak_x4_batch": 864
+  }
+}

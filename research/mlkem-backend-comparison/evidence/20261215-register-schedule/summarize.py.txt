@@ -1,0 +1,72 @@
+"""Recompute descriptive paired reductions from one or more reports."""
+import json
+import math
+import statistics
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+REG = "research-register-x1-x4"
+PREV = "research-xmm-x1-fused-x4"
+UP = "upstream-avx512-x1-x4"
+
+
+def reduction(section, order, control):
+    samples = section["batches_in_backend_order"]
+    orders = section["randomized_orders"]
+    assert len(samples) == len(orders) == 31
+    assert all(sorted(x) == list(range(len(order))) for x in orders)
+    assert all(len(row) == len(order) and all(math.isfinite(x) and x > 0 for x in row)
+               for row in samples)
+    c, b = order.index(REG), order.index(control)
+    paired = sorted(100 * (1 - row[c] / row[b]) for row in samples)
+    return {"paired_reduction_pct": round(paired[15], 4),
+            "interval_pct": [round(paired[9], 4), round(paired[21], 4)],
+            "wins": sum(x > 0 for x in paired),
+            "control_ns": round(statistics.median(row[b] for row in samples), 3),
+            "candidate_ns": round(statistics.median(row[c] for row in samples), 3)}
+
+
+def check(r):
+    assert len(set(r["backend_order"])) == len(r["backend_order"]) == 11
+    assert r["acvp_cases_per_backend"] == 180
+    assert r["shake_boundary_cases_per_backend"] == dict.fromkeys(r["backend_order"], 154)
+    assert r["keccak_x1_serial_groups_of_four"][REG] == 1634
+    assert r["research_keccak_four_state_cases"][REG] == 1634
+
+
+def summarize(r):
+    check(r)
+    assert r["benchmark"]["pairs"] == 31 and r["benchmark"]["calls_per_batch"] == 512
+    assert len(r["benchmark"]["operations"]) == 9
+    results = {}
+    for control in [PREV, UP]:
+        ops = {op: reduction(section, r["backend_order"], control)
+               for op, section in r["benchmark"]["operations"].items()}
+        values = [row["paired_reduction_pct"] for row in ops.values()]
+        output = {"operations": ops, "range_pct": [min(values), max(values)],
+                  "positive_lower_bounds": sum(row["interval_pct"][0] > 0 for row in ops.values())}
+        for label, key in [("x1", "single_permutation_benchmark"), ("x4", "permutation_benchmark")]:
+            section = r[key]
+            assert section["calls_per_batch"] == 4096
+            output[label] = reduction(section, section["backend_order"], control)
+        results[control] = output
+    return results
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        paths = [Path(name) for name in sys.argv[1:]]
+    else:
+        paths = [HERE / "benchmark.json", HERE / "benchmark2.json"]
+        u = json.loads((HERE / "ubsan.json").read_bytes())
+        check(u)
+        counts = u["integrated_keccak_x1_calls"]
+        assert counts["research-register-x1"] == counts["research-xmm-x1"]
+        counts = u["integrated_keccak_x4_calls"]
+        assert counts[REG] == counts[PREV]
+        first, second = (json.loads(p.read_bytes()) for p in paths)
+        for k in ("source_identity", "comparison_input_sha256", "backend_order", "vector_sha256"):
+            assert first[k] == second[k] == u[k]
+        assert first["library_sha256"] == second["library_sha256"]
+    print(json.dumps({p.name: summarize(json.loads(p.read_bytes())) for p in paths}, indent=2))

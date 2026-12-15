@@ -1,0 +1,538 @@
+
+scratch/reg/research-scheduled-upstream-x1.so:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+0000000000018e60 <qpn_register_x1>:
+   18e60:	vmovq  xmm0,QWORD PTR [rdi]
+   18e64:	vmovq  xmm1,QWORD PTR [rdi+0x8]
+   18e69:	vmovq  xmm2,QWORD PTR [rdi+0x10]
+   18e6e:	vmovq  xmm3,QWORD PTR [rdi+0x18]
+   18e73:	vmovq  xmm4,QWORD PTR [rdi+0x20]
+   18e78:	vmovq  xmm5,QWORD PTR [rdi+0x28]
+   18e7d:	vmovq  xmm6,QWORD PTR [rdi+0x30]
+   18e82:	vmovq  xmm7,QWORD PTR [rdi+0x38]
+   18e87:	vmovq  xmm8,QWORD PTR [rdi+0x40]
+   18e8c:	vmovq  xmm9,QWORD PTR [rdi+0x48]
+   18e91:	vmovq  xmm10,QWORD PTR [rdi+0x50]
+   18e96:	vmovq  xmm11,QWORD PTR [rdi+0x58]
+   18e9b:	vmovq  xmm12,QWORD PTR [rdi+0x60]
+   18ea0:	vmovq  xmm13,QWORD PTR [rdi+0x68]
+   18ea5:	vmovq  xmm14,QWORD PTR [rdi+0x70]
+   18eaa:	vmovq  xmm15,QWORD PTR [rdi+0x78]
+   18eaf:	vmovq  xmm16,QWORD PTR [rdi+0x80]
+   18eb6:	vmovq  xmm17,QWORD PTR [rdi+0x88]
+   18ebd:	vmovq  xmm18,QWORD PTR [rdi+0x90]
+   18ec4:	vmovq  xmm19,QWORD PTR [rdi+0x98]
+   18ecb:	vmovq  xmm20,QWORD PTR [rdi+0xa0]
+   18ed2:	vmovq  xmm21,QWORD PTR [rdi+0xa8]
+   18ed9:	vmovq  xmm22,QWORD PTR [rdi+0xb0]
+   18ee0:	vmovq  xmm23,QWORD PTR [rdi+0xb8]
+   18ee7:	vmovq  xmm24,QWORD PTR [rdi+0xc0]
+   18eee:	lea    rax,[rsi+0xc0]
+   18ef5:	data16 cs nop WORD PTR [rax+rax*1+0x0]
+   18f00:	vmovdqa64 xmm25,xmm0
+   18f06:	vmovdqa64 xmm26,xmm1
+   18f0c:	vmovdqa64 xmm27,xmm2
+   18f12:	vmovdqa64 xmm28,xmm3
+   18f18:	vmovdqa64 xmm29,xmm4
+   18f1e:	vpternlogq xmm25,xmm5,xmm10,0x96
+   18f25:	vpternlogq xmm26,xmm6,xmm11,0x96
+   18f2c:	vpternlogq xmm27,xmm7,xmm12,0x96
+   18f33:	vpternlogq xmm28,xmm8,xmm13,0x96
+   18f3a:	vpternlogq xmm29,xmm9,xmm14,0x96
+   18f41:	vpternlogq xmm25,xmm15,xmm20,0x96
+   18f48:	vpternlogq xmm26,xmm16,xmm21,0x96
+   18f4f:	vpternlogq xmm27,xmm17,xmm22,0x96
+   18f56:	vpternlogq xmm28,xmm18,xmm23,0x96
+   18f5d:	vpternlogq xmm29,xmm19,xmm24,0x96
+   18f64:	vprolq xmm30,xmm26,0x1
+   18f6b:	vpxorq xmm30,xmm30,xmm29
+   18f71:	vprolq xmm29,xmm29,0x1
+   18f78:	vpxorq xmm29,xmm29,xmm27
+   18f7e:	vprolq xmm27,xmm27,0x1
+   18f85:	vpxorq xmm27,xmm27,xmm25
+   18f8b:	vprolq xmm25,xmm25,0x1
+   18f92:	vpxorq xmm25,xmm25,xmm28
+   18f98:	vprolq xmm28,xmm28,0x1
+   18f9f:	vpxorq xmm28,xmm28,xmm26
+   18fa5:	vpxorq xmm0,xmm0,xmm30
+   18fab:	vmovdqa64 xmm31,xmm21
+   18fb1:	vpxorq xmm21,xmm8,xmm29
+   18fb7:	vprolq xmm21,xmm21,0x37
+   18fbe:	vpxorq xmm8,xmm16,xmm27
+   18fc4:	vprolq xmm8,xmm8,0x2d
+   18fcb:	vpxorq xmm16,xmm5,xmm30
+   18fd1:	vprolq xmm16,xmm16,0x24
+   18fd8:	vpxorq xmm5,xmm3,xmm29
+   18fde:	vprolq xmm5,xmm5,0x1c
+   18fe5:	vpxorq xmm3,xmm18,xmm29
+   18feb:	vprolq xmm3,xmm3,0x15
+   18ff2:	vpxorq xmm18,xmm17,xmm28
+   18ff8:	vprolq xmm18,xmm18,0xf
+   18fff:	vpxorq xmm17,xmm11,xmm27
+   19005:	vprolq xmm17,xmm17,0xa
+   1900c:	vpxorq xmm11,xmm7,xmm28
+   19012:	vprolq xmm11,xmm11,0x6
+   19019:	vpxorq xmm7,xmm10,xmm30
+   1901f:	vprolq xmm7,xmm7,0x3
+   19026:	vpxorq xmm10,xmm1,xmm27
+   1902c:	vprolq xmm10,xmm10,0x1
+   19033:	vpxorq xmm1,xmm6,xmm27
+   19039:	vprolq xmm1,xmm1,0x2c
+   19040:	vpxorq xmm6,xmm9,xmm25
+   19046:	vprolq xmm6,xmm6,0x14
+   1904d:	vpxorq xmm9,xmm22,xmm28
+   19053:	vprolq xmm9,xmm9,0x3d
+   1905a:	vpxorq xmm22,xmm14,xmm25
+   19060:	vprolq xmm22,xmm22,0x27
+   19067:	vpxorq xmm14,xmm20,xmm30
+   1906d:	vprolq xmm14,xmm14,0x12
+   19074:	vpxorq xmm20,xmm2,xmm28
+   1907a:	vprolq xmm20,xmm20,0x3e
+   19081:	vpxorq xmm2,xmm12,xmm28
+   19087:	vprolq xmm2,xmm2,0x2b
+   1908e:	vpxorq xmm12,xmm13,xmm29
+   19094:	vprolq xmm12,xmm12,0x19
+   1909b:	vpxorq xmm13,xmm19,xmm25
+   190a1:	vprolq xmm13,xmm13,0x8
+   190a8:	vpxorq xmm19,xmm23,xmm29
+   190ae:	vprolq xmm19,xmm19,0x38
+   190b5:	vpxorq xmm23,xmm15,xmm30
+   190bb:	vprolq xmm23,xmm23,0x29
+   190c2:	vpxorq xmm15,xmm4,xmm25
+   190c8:	vprolq xmm15,xmm15,0x1b
+   190cf:	vpxorq xmm4,xmm24,xmm25
+   190d5:	vprolq xmm4,xmm4,0xe
+   190dc:	vpxorq xmm24,xmm31,xmm27
+   190e2:	vprolq xmm24,xmm24,0x2
+   190e9:	vmovdqa64 xmm25,xmm0
+   190ef:	vmovdqa64 xmm26,xmm1
+   190f5:	vpternlogq xmm0,xmm1,xmm2,0xd2
+   190fc:	vpternlogq xmm1,xmm2,xmm3,0xd2
+   19103:	vpternlogq xmm2,xmm3,xmm4,0xd2
+   1910a:	vpternlogq xmm3,xmm4,xmm25,0xd2
+   19111:	vpternlogq xmm4,xmm25,xmm26,0xd2
+   19118:	vmovdqa64 xmm25,xmm5
+   1911e:	vmovdqa64 xmm26,xmm6
+   19124:	vpternlogq xmm5,xmm6,xmm7,0xd2
+   1912b:	vpternlogq xmm6,xmm7,xmm8,0xd2
+   19132:	vpternlogq xmm7,xmm8,xmm9,0xd2
+   19139:	vpternlogq xmm8,xmm9,xmm25,0xd2
+   19140:	vpternlogq xmm9,xmm25,xmm26,0xd2
+   19147:	vmovdqa64 xmm25,xmm10
+   1914d:	vmovdqa64 xmm26,xmm11
+   19153:	vpternlogq xmm10,xmm11,xmm12,0xd2
+   1915a:	vpternlogq xmm11,xmm12,xmm13,0xd2
+   19161:	vpternlogq xmm12,xmm13,xmm14,0xd2
+   19168:	vpternlogq xmm13,xmm14,xmm25,0xd2
+   1916f:	vpternlogq xmm14,xmm25,xmm26,0xd2
+   19176:	vmovdqa64 xmm25,xmm15
+   1917c:	vmovdqa64 xmm26,xmm16
+   19182:	vpternlogq xmm15,xmm16,xmm17,0xd2
+   19189:	vpternlogq xmm16,xmm17,xmm18,0xd2
+   19190:	vpternlogq xmm17,xmm18,xmm19,0xd2
+   19197:	vpternlogq xmm18,xmm19,xmm25,0xd2
+   1919e:	vpternlogq xmm19,xmm25,xmm26,0xd2
+   191a5:	vmovdqa64 xmm25,xmm20
+   191ab:	vmovdqa64 xmm26,xmm21
+   191b1:	vpternlogq xmm20,xmm21,xmm22,0xd2
+   191b8:	vpternlogq xmm21,xmm22,xmm23,0xd2
+   191bf:	vpternlogq xmm22,xmm23,xmm24,0xd2
+   191c6:	vpternlogq xmm23,xmm24,xmm25,0xd2
+   191cd:	vpternlogq xmm24,xmm25,xmm26,0xd2
+   191d4:	vpbroadcastq xmm31,QWORD PTR [rsi]
+   191da:	vpxorq xmm0,xmm0,xmm31
+   191e0:	add    rsi,0x8
+   191e4:	cmp    rsi,rax
+   191e7:	jne    18f00 <qpn_register_x1+0xa0>
+   191ed:	vmovq  QWORD PTR [rdi],xmm0
+   191f1:	vmovq  QWORD PTR [rdi+0x8],xmm1
+   191f6:	vmovq  QWORD PTR [rdi+0x10],xmm2
+   191fb:	vmovq  QWORD PTR [rdi+0x18],xmm3
+   19200:	vmovq  QWORD PTR [rdi+0x20],xmm4
+   19205:	vmovq  QWORD PTR [rdi+0x28],xmm5
+   1920a:	vmovq  QWORD PTR [rdi+0x30],xmm6
+   1920f:	vmovq  QWORD PTR [rdi+0x38],xmm7
+   19214:	vmovq  QWORD PTR [rdi+0x40],xmm8
+   19219:	vmovq  QWORD PTR [rdi+0x48],xmm9
+   1921e:	vmovq  QWORD PTR [rdi+0x50],xmm10
+   19223:	vmovq  QWORD PTR [rdi+0x58],xmm11
+   19228:	vmovq  QWORD PTR [rdi+0x60],xmm12
+   1922d:	vmovq  QWORD PTR [rdi+0x68],xmm13
+   19232:	vmovq  QWORD PTR [rdi+0x70],xmm14
+   19237:	vmovq  QWORD PTR [rdi+0x78],xmm15
+   1923c:	vmovq  QWORD PTR [rdi+0x80],xmm16
+   19243:	vmovq  QWORD PTR [rdi+0x88],xmm17
+   1924a:	vmovq  QWORD PTR [rdi+0x90],xmm18
+   19251:	vmovq  QWORD PTR [rdi+0x98],xmm19
+   19258:	vmovq  QWORD PTR [rdi+0xa0],xmm20
+   1925f:	vmovq  QWORD PTR [rdi+0xa8],xmm21
+   19266:	vmovq  QWORD PTR [rdi+0xb0],xmm22
+   1926d:	vmovq  QWORD PTR [rdi+0xb8],xmm23
+   19274:	vmovq  QWORD PTR [rdi+0xc0],xmm24
+   1927b:	vpxord xmm0,xmm0,xmm0
+   19281:	vpxord xmm1,xmm1,xmm1
+   19287:	vpxord xmm2,xmm2,xmm2
+   1928d:	vpxord xmm3,xmm3,xmm3
+   19293:	vpxord xmm4,xmm4,xmm4
+   19299:	vpxord xmm5,xmm5,xmm5
+   1929f:	vpxord xmm6,xmm6,xmm6
+   192a5:	vpxord xmm7,xmm7,xmm7
+   192ab:	vpxord xmm8,xmm8,xmm8
+   192b1:	vpxord xmm9,xmm9,xmm9
+   192b7:	vpxord xmm10,xmm10,xmm10
+   192bd:	vpxord xmm11,xmm11,xmm11
+   192c3:	vpxord xmm12,xmm12,xmm12
+   192c9:	vpxord xmm13,xmm13,xmm13
+   192cf:	vpxord xmm14,xmm14,xmm14
+   192d5:	vpxord xmm15,xmm15,xmm15
+   192db:	vpxord xmm16,xmm16,xmm16
+   192e1:	vpxord xmm17,xmm17,xmm17
+   192e7:	vpxord xmm18,xmm18,xmm18
+   192ed:	vpxord xmm19,xmm19,xmm19
+   192f3:	vpxord xmm20,xmm20,xmm20
+   192f9:	vpxord xmm21,xmm21,xmm21
+   192ff:	vpxord xmm22,xmm22,xmm22
+   19305:	vpxord xmm23,xmm23,xmm23
+   1930b:	vpxord xmm24,xmm24,xmm24
+   19311:	vpxord xmm25,xmm25,xmm25
+   19317:	vpxord xmm26,xmm26,xmm26
+   1931d:	vpxord xmm27,xmm27,xmm27
+   19323:	vpxord xmm28,xmm28,xmm28
+   19329:	vpxord xmm29,xmm29,xmm29
+   1932f:	vpxord xmm30,xmm30,xmm30
+   19335:	vpxord xmm31,xmm31,xmm31
+   1933b:	vzeroupper
+   1933e:	ret
+
+Disassembly of section .fini:
+
+scratch/reg/research-scheduled-upstream-x1.so:     file format elf64-x86-64
+
+
+Disassembly of section .init:
+
+Disassembly of section .plt:
+
+Disassembly of section .plt.got:
+
+Disassembly of section .text:
+
+0000000000019340 <qpn_register_x4>:
+   19340:	vmovdqu64 ymm0,YMMWORD PTR [rdi]
+   19346:	vmovdqu64 ymm1,YMMWORD PTR [rdi+0xc8]
+   19350:	vmovdqu64 ymm2,YMMWORD PTR [rdi+0x190]
+   1935a:	vmovdqu64 ymm3,YMMWORD PTR [rdi+0x258]
+   19364:	vpunpcklqdq ymm25,ymm0,ymm1
+   1936a:	vpunpckhqdq ymm26,ymm0,ymm1
+   19370:	vpunpcklqdq ymm27,ymm2,ymm3
+   19376:	vpunpckhqdq ymm28,ymm2,ymm3
+   1937c:	vshufi64x2 ymm0,ymm25,ymm27,0x0
+   19383:	vshufi64x2 ymm1,ymm26,ymm28,0x0
+   1938a:	vshufi64x2 ymm2,ymm25,ymm27,0x3
+   19391:	vshufi64x2 ymm3,ymm26,ymm28,0x3
+   19398:	vmovdqu64 ymm4,YMMWORD PTR [rdi+0x20]
+   1939f:	vmovdqu64 ymm5,YMMWORD PTR [rdi+0xe8]
+   193a9:	vmovdqu64 ymm6,YMMWORD PTR [rdi+0x1b0]
+   193b3:	vmovdqu64 ymm7,YMMWORD PTR [rdi+0x278]
+   193bd:	vpunpcklqdq ymm25,ymm4,ymm5
+   193c3:	vpunpckhqdq ymm26,ymm4,ymm5
+   193c9:	vpunpcklqdq ymm27,ymm6,ymm7
+   193cf:	vpunpckhqdq ymm28,ymm6,ymm7
+   193d5:	vshufi64x2 ymm4,ymm25,ymm27,0x0
+   193dc:	vshufi64x2 ymm5,ymm26,ymm28,0x0
+   193e3:	vshufi64x2 ymm6,ymm25,ymm27,0x3
+   193ea:	vshufi64x2 ymm7,ymm26,ymm28,0x3
+   193f1:	vmovdqu64 ymm8,YMMWORD PTR [rdi+0x40]
+   193f8:	vmovdqu64 ymm9,YMMWORD PTR [rdi+0x108]
+   19402:	vmovdqu64 ymm10,YMMWORD PTR [rdi+0x1d0]
+   1940c:	vmovdqu64 ymm11,YMMWORD PTR [rdi+0x298]
+   19416:	vpunpcklqdq ymm25,ymm8,ymm9
+   1941c:	vpunpckhqdq ymm26,ymm8,ymm9
+   19422:	vpunpcklqdq ymm27,ymm10,ymm11
+   19428:	vpunpckhqdq ymm28,ymm10,ymm11
+   1942e:	vshufi64x2 ymm8,ymm25,ymm27,0x0
+   19435:	vshufi64x2 ymm9,ymm26,ymm28,0x0
+   1943c:	vshufi64x2 ymm10,ymm25,ymm27,0x3
+   19443:	vshufi64x2 ymm11,ymm26,ymm28,0x3
+   1944a:	vmovdqu64 ymm12,YMMWORD PTR [rdi+0x60]
+   19451:	vmovdqu64 ymm13,YMMWORD PTR [rdi+0x128]
+   1945b:	vmovdqu64 ymm14,YMMWORD PTR [rdi+0x1f0]
+   19465:	vmovdqu64 ymm15,YMMWORD PTR [rdi+0x2b8]
+   1946f:	vpunpcklqdq ymm25,ymm12,ymm13
+   19475:	vpunpckhqdq ymm26,ymm12,ymm13
+   1947b:	vpunpcklqdq ymm27,ymm14,ymm15
+   19481:	vpunpckhqdq ymm28,ymm14,ymm15
+   19487:	vshufi64x2 ymm12,ymm25,ymm27,0x0
+   1948e:	vshufi64x2 ymm13,ymm26,ymm28,0x0
+   19495:	vshufi64x2 ymm14,ymm25,ymm27,0x3
+   1949c:	vshufi64x2 ymm15,ymm26,ymm28,0x3
+   194a3:	vmovdqu64 ymm16,YMMWORD PTR [rdi+0x80]
+   194aa:	vmovdqu64 ymm17,YMMWORD PTR [rdi+0x148]
+   194b4:	vmovdqu64 ymm18,YMMWORD PTR [rdi+0x210]
+   194be:	vmovdqu64 ymm19,YMMWORD PTR [rdi+0x2d8]
+   194c8:	vpunpcklqdq ymm25,ymm16,ymm17
+   194ce:	vpunpckhqdq ymm26,ymm16,ymm17
+   194d4:	vpunpcklqdq ymm27,ymm18,ymm19
+   194da:	vpunpckhqdq ymm28,ymm18,ymm19
+   194e0:	vshufi64x2 ymm16,ymm25,ymm27,0x0
+   194e7:	vshufi64x2 ymm17,ymm26,ymm28,0x0
+   194ee:	vshufi64x2 ymm18,ymm25,ymm27,0x3
+   194f5:	vshufi64x2 ymm19,ymm26,ymm28,0x3
+   194fc:	vmovdqu64 ymm20,YMMWORD PTR [rdi+0xa0]
+   19503:	vmovdqu64 ymm21,YMMWORD PTR [rdi+0x168]
+   1950d:	vmovdqu64 ymm22,YMMWORD PTR [rdi+0x230]
+   19517:	vmovdqu64 ymm23,YMMWORD PTR [rdi+0x2f8]
+   19521:	vpunpcklqdq ymm25,ymm20,ymm21
+   19527:	vpunpckhqdq ymm26,ymm20,ymm21
+   1952d:	vpunpcklqdq ymm27,ymm22,ymm23
+   19533:	vpunpckhqdq ymm28,ymm22,ymm23
+   19539:	vshufi64x2 ymm20,ymm25,ymm27,0x0
+   19540:	vshufi64x2 ymm21,ymm26,ymm28,0x0
+   19547:	vshufi64x2 ymm22,ymm25,ymm27,0x3
+   1954e:	vshufi64x2 ymm23,ymm26,ymm28,0x3
+   19555:	vmovq  xmm24,QWORD PTR [rdi+0xc0]
+   1955c:	vpinsrq xmm24,xmm24,QWORD PTR [rdi+0x188],0x1
+   19564:	vmovq  xmm25,QWORD PTR [rdi+0x250]
+   1956b:	vpinsrq xmm25,xmm25,QWORD PTR [rdi+0x318],0x1
+   19573:	vinserti64x2 ymm24,ymm24,xmm25,0x1
+   1957a:	lea    rax,[rsi+0xc0]
+   19581:	data16 cs nop WORD PTR [rax+rax*1+0x0]
+   1958c:	data16 cs nop WORD PTR [rax+rax*1+0x0]
+   19597:	nop    WORD PTR [rax+rax*1+0x0]
+   195a0:	vmovdqa64 ymm25,ymm0
+   195a6:	vmovdqa64 ymm26,ymm1
+   195ac:	vmovdqa64 ymm27,ymm2
+   195b2:	vmovdqa64 ymm28,ymm3
+   195b8:	vmovdqa64 ymm29,ymm4
+   195be:	vpternlogq ymm25,ymm5,ymm10,0x96
+   195c5:	vpternlogq ymm26,ymm6,ymm11,0x96
+   195cc:	vpternlogq ymm27,ymm7,ymm12,0x96
+   195d3:	vpternlogq ymm28,ymm8,ymm13,0x96
+   195da:	vpternlogq ymm29,ymm9,ymm14,0x96
+   195e1:	vpternlogq ymm25,ymm15,ymm20,0x96
+   195e8:	vpternlogq ymm26,ymm16,ymm21,0x96
+   195ef:	vpternlogq ymm27,ymm17,ymm22,0x96
+   195f6:	vpternlogq ymm28,ymm18,ymm23,0x96
+   195fd:	vpternlogq ymm29,ymm19,ymm24,0x96
+   19604:	vprolq ymm30,ymm26,0x1
+   1960b:	vpxorq ymm30,ymm30,ymm29
+   19611:	vprolq ymm29,ymm29,0x1
+   19618:	vpxorq ymm29,ymm29,ymm27
+   1961e:	vprolq ymm27,ymm27,0x1
+   19625:	vpxorq ymm27,ymm27,ymm25
+   1962b:	vprolq ymm25,ymm25,0x1
+   19632:	vpxorq ymm25,ymm25,ymm28
+   19638:	vprolq ymm28,ymm28,0x1
+   1963f:	vpxorq ymm28,ymm28,ymm26
+   19645:	vpxorq ymm0,ymm0,ymm30
+   1964b:	vmovdqa64 ymm31,ymm21
+   19651:	vpxorq ymm21,ymm8,ymm29
+   19657:	vprolq ymm21,ymm21,0x37
+   1965e:	vpxorq ymm8,ymm16,ymm27
+   19664:	vprolq ymm8,ymm8,0x2d
+   1966b:	vpxorq ymm16,ymm5,ymm30
+   19671:	vprolq ymm16,ymm16,0x24
+   19678:	vpxorq ymm5,ymm3,ymm29
+   1967e:	vprolq ymm5,ymm5,0x1c
+   19685:	vpxorq ymm3,ymm18,ymm29
+   1968b:	vprolq ymm3,ymm3,0x15
+   19692:	vpxorq ymm18,ymm17,ymm28
+   19698:	vprolq ymm18,ymm18,0xf
+   1969f:	vpxorq ymm17,ymm11,ymm27
+   196a5:	vprolq ymm17,ymm17,0xa
+   196ac:	vpxorq ymm11,ymm7,ymm28
+   196b2:	vprolq ymm11,ymm11,0x6
+   196b9:	vpxorq ymm7,ymm10,ymm30
+   196bf:	vprolq ymm7,ymm7,0x3
+   196c6:	vpxorq ymm10,ymm1,ymm27
+   196cc:	vprolq ymm10,ymm10,0x1
+   196d3:	vpxorq ymm1,ymm6,ymm27
+   196d9:	vprolq ymm1,ymm1,0x2c
+   196e0:	vpxorq ymm6,ymm9,ymm25
+   196e6:	vprolq ymm6,ymm6,0x14
+   196ed:	vpxorq ymm9,ymm22,ymm28
+   196f3:	vprolq ymm9,ymm9,0x3d
+   196fa:	vpxorq ymm22,ymm14,ymm25
+   19700:	vprolq ymm22,ymm22,0x27
+   19707:	vpxorq ymm14,ymm20,ymm30
+   1970d:	vprolq ymm14,ymm14,0x12
+   19714:	vpxorq ymm20,ymm2,ymm28
+   1971a:	vprolq ymm20,ymm20,0x3e
+   19721:	vpxorq ymm2,ymm12,ymm28
+   19727:	vprolq ymm2,ymm2,0x2b
+   1972e:	vpxorq ymm12,ymm13,ymm29
+   19734:	vprolq ymm12,ymm12,0x19
+   1973b:	vpxorq ymm13,ymm19,ymm25
+   19741:	vprolq ymm13,ymm13,0x8
+   19748:	vpxorq ymm19,ymm23,ymm29
+   1974e:	vprolq ymm19,ymm19,0x38
+   19755:	vpxorq ymm23,ymm15,ymm30
+   1975b:	vprolq ymm23,ymm23,0x29
+   19762:	vpxorq ymm15,ymm4,ymm25
+   19768:	vprolq ymm15,ymm15,0x1b
+   1976f:	vpxorq ymm4,ymm24,ymm25
+   19775:	vprolq ymm4,ymm4,0xe
+   1977c:	vpxorq ymm24,ymm31,ymm27
+   19782:	vprolq ymm24,ymm24,0x2
+   19789:	vmovdqa64 ymm25,ymm0
+   1978f:	vmovdqa64 ymm26,ymm1
+   19795:	vpternlogq ymm0,ymm1,ymm2,0xd2
+   1979c:	vpternlogq ymm1,ymm2,ymm3,0xd2
+   197a3:	vpternlogq ymm2,ymm3,ymm4,0xd2
+   197aa:	vpternlogq ymm3,ymm4,ymm25,0xd2
+   197b1:	vpternlogq ymm4,ymm25,ymm26,0xd2
+   197b8:	vmovdqa64 ymm25,ymm5
+   197be:	vmovdqa64 ymm26,ymm6
+   197c4:	vpternlogq ymm5,ymm6,ymm7,0xd2
+   197cb:	vpternlogq ymm6,ymm7,ymm8,0xd2
+   197d2:	vpternlogq ymm7,ymm8,ymm9,0xd2
+   197d9:	vpternlogq ymm8,ymm9,ymm25,0xd2
+   197e0:	vpternlogq ymm9,ymm25,ymm26,0xd2
+   197e7:	vmovdqa64 ymm25,ymm10
+   197ed:	vmovdqa64 ymm26,ymm11
+   197f3:	vpternlogq ymm10,ymm11,ymm12,0xd2
+   197fa:	vpternlogq ymm11,ymm12,ymm13,0xd2
+   19801:	vpternlogq ymm12,ymm13,ymm14,0xd2
+   19808:	vpternlogq ymm13,ymm14,ymm25,0xd2
+   1980f:	vpternlogq ymm14,ymm25,ymm26,0xd2
+   19816:	vmovdqa64 ymm25,ymm15
+   1981c:	vmovdqa64 ymm26,ymm16
+   19822:	vpternlogq ymm15,ymm16,ymm17,0xd2
+   19829:	vpternlogq ymm16,ymm17,ymm18,0xd2
+   19830:	vpternlogq ymm17,ymm18,ymm19,0xd2
+   19837:	vpternlogq ymm18,ymm19,ymm25,0xd2
+   1983e:	vpternlogq ymm19,ymm25,ymm26,0xd2
+   19845:	vmovdqa64 ymm25,ymm20
+   1984b:	vmovdqa64 ymm26,ymm21
+   19851:	vpternlogq ymm20,ymm21,ymm22,0xd2
+   19858:	vpternlogq ymm21,ymm22,ymm23,0xd2
+   1985f:	vpternlogq ymm22,ymm23,ymm24,0xd2
+   19866:	vpternlogq ymm23,ymm24,ymm25,0xd2
+   1986d:	vpternlogq ymm24,ymm25,ymm26,0xd2
+   19874:	vpbroadcastq ymm31,QWORD PTR [rsi]
+   1987a:	vpxorq ymm0,ymm0,ymm31
+   19880:	add    rsi,0x8
+   19884:	cmp    rsi,rax
+   19887:	jne    195a0 <qpn_register_x4+0x260>
+   1988d:	vpunpcklqdq ymm25,ymm0,ymm1
+   19893:	vpunpckhqdq ymm26,ymm0,ymm1
+   19899:	vpunpcklqdq ymm27,ymm2,ymm3
+   1989f:	vpunpckhqdq ymm28,ymm2,ymm3
+   198a5:	vshufi64x2 ymm0,ymm25,ymm27,0x0
+   198ac:	vshufi64x2 ymm1,ymm26,ymm28,0x0
+   198b3:	vshufi64x2 ymm2,ymm25,ymm27,0x3
+   198ba:	vshufi64x2 ymm3,ymm26,ymm28,0x3
+   198c1:	vmovdqu64 YMMWORD PTR [rdi],ymm0
+   198c7:	vmovdqu64 YMMWORD PTR [rdi+0xc8],ymm1
+   198d1:	vmovdqu64 YMMWORD PTR [rdi+0x190],ymm2
+   198db:	vmovdqu64 YMMWORD PTR [rdi+0x258],ymm3
+   198e5:	vpunpcklqdq ymm25,ymm4,ymm5
+   198eb:	vpunpckhqdq ymm26,ymm4,ymm5
+   198f1:	vpunpcklqdq ymm27,ymm6,ymm7
+   198f7:	vpunpckhqdq ymm28,ymm6,ymm7
+   198fd:	vshufi64x2 ymm4,ymm25,ymm27,0x0
+   19904:	vshufi64x2 ymm5,ymm26,ymm28,0x0
+   1990b:	vshufi64x2 ymm6,ymm25,ymm27,0x3
+   19912:	vshufi64x2 ymm7,ymm26,ymm28,0x3
+   19919:	vmovdqu64 YMMWORD PTR [rdi+0x20],ymm4
+   19920:	vmovdqu64 YMMWORD PTR [rdi+0xe8],ymm5
+   1992a:	vmovdqu64 YMMWORD PTR [rdi+0x1b0],ymm6
+   19934:	vmovdqu64 YMMWORD PTR [rdi+0x278],ymm7
+   1993e:	vpunpcklqdq ymm25,ymm8,ymm9
+   19944:	vpunpckhqdq ymm26,ymm8,ymm9
+   1994a:	vpunpcklqdq ymm27,ymm10,ymm11
+   19950:	vpunpckhqdq ymm28,ymm10,ymm11
+   19956:	vshufi64x2 ymm8,ymm25,ymm27,0x0
+   1995d:	vshufi64x2 ymm9,ymm26,ymm28,0x0
+   19964:	vshufi64x2 ymm10,ymm25,ymm27,0x3
+   1996b:	vshufi64x2 ymm11,ymm26,ymm28,0x3
+   19972:	vmovdqu64 YMMWORD PTR [rdi+0x40],ymm8
+   19979:	vmovdqu64 YMMWORD PTR [rdi+0x108],ymm9
+   19983:	vmovdqu64 YMMWORD PTR [rdi+0x1d0],ymm10
+   1998d:	vmovdqu64 YMMWORD PTR [rdi+0x298],ymm11
+   19997:	vpunpcklqdq ymm25,ymm12,ymm13
+   1999d:	vpunpckhqdq ymm26,ymm12,ymm13
+   199a3:	vpunpcklqdq ymm27,ymm14,ymm15
+   199a9:	vpunpckhqdq ymm28,ymm14,ymm15
+   199af:	vshufi64x2 ymm12,ymm25,ymm27,0x0
+   199b6:	vshufi64x2 ymm13,ymm26,ymm28,0x0
+   199bd:	vshufi64x2 ymm14,ymm25,ymm27,0x3
+   199c4:	vshufi64x2 ymm15,ymm26,ymm28,0x3
+   199cb:	vmovdqu64 YMMWORD PTR [rdi+0x60],ymm12
+   199d2:	vmovdqu64 YMMWORD PTR [rdi+0x128],ymm13
+   199dc:	vmovdqu64 YMMWORD PTR [rdi+0x1f0],ymm14
+   199e6:	vmovdqu64 YMMWORD PTR [rdi+0x2b8],ymm15
+   199f0:	vpunpcklqdq ymm25,ymm16,ymm17
+   199f6:	vpunpckhqdq ymm26,ymm16,ymm17
+   199fc:	vpunpcklqdq ymm27,ymm18,ymm19
+   19a02:	vpunpckhqdq ymm28,ymm18,ymm19
+   19a08:	vshufi64x2 ymm16,ymm25,ymm27,0x0
+   19a0f:	vshufi64x2 ymm17,ymm26,ymm28,0x0
+   19a16:	vshufi64x2 ymm18,ymm25,ymm27,0x3
+   19a1d:	vshufi64x2 ymm19,ymm26,ymm28,0x3
+   19a24:	vmovdqu64 YMMWORD PTR [rdi+0x80],ymm16
+   19a2b:	vmovdqu64 YMMWORD PTR [rdi+0x148],ymm17
+   19a35:	vmovdqu64 YMMWORD PTR [rdi+0x210],ymm18
+   19a3f:	vmovdqu64 YMMWORD PTR [rdi+0x2d8],ymm19
+   19a49:	vpunpcklqdq ymm25,ymm20,ymm21
+   19a4f:	vpunpckhqdq ymm26,ymm20,ymm21
+   19a55:	vpunpcklqdq ymm27,ymm22,ymm23
+   19a5b:	vpunpckhqdq ymm28,ymm22,ymm23
+   19a61:	vshufi64x2 ymm20,ymm25,ymm27,0x0
+   19a68:	vshufi64x2 ymm21,ymm26,ymm28,0x0
+   19a6f:	vshufi64x2 ymm22,ymm25,ymm27,0x3
+   19a76:	vshufi64x2 ymm23,ymm26,ymm28,0x3
+   19a7d:	vmovdqu64 YMMWORD PTR [rdi+0xa0],ymm20
+   19a84:	vmovdqu64 YMMWORD PTR [rdi+0x168],ymm21
+   19a8e:	vmovdqu64 YMMWORD PTR [rdi+0x230],ymm22
+   19a98:	vmovdqu64 YMMWORD PTR [rdi+0x2f8],ymm23
+   19aa2:	vextracti64x2 xmm25,ymm24,0x1
+   19aa9:	vmovq  QWORD PTR [rdi+0xc0],xmm24
+   19ab0:	vpextrq QWORD PTR [rdi+0x188],xmm24,0x1
+   19ab8:	vmovq  QWORD PTR [rdi+0x250],xmm25
+   19abf:	vpextrq QWORD PTR [rdi+0x318],xmm25,0x1
+   19ac7:	vpxord xmm0,xmm0,xmm0
+   19acd:	vpxord xmm1,xmm1,xmm1
+   19ad3:	vpxord xmm2,xmm2,xmm2
+   19ad9:	vpxord xmm3,xmm3,xmm3
+   19adf:	vpxord xmm4,xmm4,xmm4
+   19ae5:	vpxord xmm5,xmm5,xmm5
+   19aeb:	vpxord xmm6,xmm6,xmm6
+   19af1:	vpxord xmm7,xmm7,xmm7
+   19af7:	vpxord xmm8,xmm8,xmm8
+   19afd:	vpxord xmm9,xmm9,xmm9
+   19b03:	vpxord xmm10,xmm10,xmm10
+   19b09:	vpxord xmm11,xmm11,xmm11
+   19b0f:	vpxord xmm12,xmm12,xmm12
+   19b15:	vpxord xmm13,xmm13,xmm13
+   19b1b:	vpxord xmm14,xmm14,xmm14
+   19b21:	vpxord xmm15,xmm15,xmm15
+   19b27:	vpxord xmm16,xmm16,xmm16
+   19b2d:	vpxord xmm17,xmm17,xmm17
+   19b33:	vpxord xmm18,xmm18,xmm18
+   19b39:	vpxord xmm19,xmm19,xmm19
+   19b3f:	vpxord xmm20,xmm20,xmm20
+   19b45:	vpxord xmm21,xmm21,xmm21
+   19b4b:	vpxord xmm22,xmm22,xmm22
+   19b51:	vpxord xmm23,xmm23,xmm23
+   19b57:	vpxord xmm24,xmm24,xmm24
+   19b5d:	vpxord xmm25,xmm25,xmm25
+   19b63:	vpxord xmm26,xmm26,xmm26
+   19b69:	vpxord xmm27,xmm27,xmm27
+   19b6f:	vpxord xmm28,xmm28,xmm28
+   19b75:	vpxord xmm29,xmm29,xmm29
+   19b7b:	vpxord xmm30,xmm30,xmm30
+   19b81:	vpxord xmm31,xmm31,xmm31
+   19b87:	vzeroupper
+   19b8a:	ret
+
+Disassembly of section .fini:
