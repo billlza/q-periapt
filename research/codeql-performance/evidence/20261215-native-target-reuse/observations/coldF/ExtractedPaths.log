@@ -1,0 +1,10 @@
+Resolving data extensions.
+Finished resolving data extensions.
+Merging data extensions.
+Finished merging data extensions.
+WARNING: Not caching stages during query-loading, since max heap size is only 1800 MB.
+Compiling query plan for /workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/quality-queries/ExtractedPaths.ql.
+[1/1] Found in cache: /workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/quality-queries/ExtractedPaths.ql.
+Starting evaluation of qperiapt/codeql-rust-quality/ExtractedPaths.ql.
+[1/1 eval 11.1s] Evaluation done; writing results to /workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/coldF/ExtractedPaths.bqrs.
+Shutting down query evaluator.

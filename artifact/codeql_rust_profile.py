@@ -251,11 +251,11 @@ def prepared_consumers(run: ProfileRun, profile: str):
     # Both checks still execute. Matching native contexts share only this fresh
     # invocation's Cargo intermediates; the later JSON build binds depfiles to
     # the same tracked source inventory before the extractor can run.
-    build = ({"build_target": TARGETS[profile], "build_directory": run.output / "compile"}
-             if profile in {"native", "macos"} else {})
+    directory = run.output / "compile" if profile in {"native", "macos"} else None
+    build = {"build_target": TARGETS[profile], "build_directory": directory} if directory is not None else {}
     consumers.prepare(run.root, context, [COMPILER], environment=run.environment, **build)
     try:
-        yield
+        yield directory.lstat() if directory is not None else None
     finally:
         run.command("remove-consumers", [sys.executable, "-I", "-S", "-B", str(run.root / "artifact/python_bootstrap.py"),
                                         str(run.root / "artifact/codeql_consumer_context.py"), "remove", "--output", str(context)])
@@ -355,6 +355,31 @@ def extract_database(run: ProfileRun, database: Path) -> None:
             run.command("extract", argv)
 
 
+def extract_checked_database(run: ProfileRun, profile: str, preflight: os.stat_result | None) -> None:
+    # CodeQL 2.27.7 gives rust-analyzer a separate scratch target by default.
+    # Ignore inherited overrides under both extractor prefixes. Only native
+    # checks share a target, and only after all compiler depfiles were read.
+    option = "CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET_DIR"
+    run.environment.pop("CODEQL_EXTRACTOR_RUST_CARGO_TARGET_DIR", None)
+    run.environment.pop(option, None)
+    if profile in {"native", "macos"}:
+        directory = run.output / "compile"
+        target = run.environment.get("CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET")
+        sdk.require(preflight is not None and directory.is_dir()
+                    and directory.resolve(strict=True) == directory
+                    and not directory.is_relative_to(run.root.resolve())
+                    and os.path.samestat(preflight, directory.lstat())
+                    and run.environment.get("CARGO_TARGET_DIR") == str(directory)
+                    and run.environment.get("RUSTUP_TOOLCHAIN") == COMPILER
+                    and target == TARGETS[profile] == run.configuration.compiler_host,
+                    "extractor target differs from the fresh native preflight")
+        run.environment[option] = str(directory)
+    try:
+        extract_database(run, run.configuration.database)
+    finally:
+        run.environment.pop(option, None)
+
+
 def prepare(run: ProfileRun, profile: str, expected_commit: str) -> None:
     quality.require_repository_target_absent()
     quality.require_clean_checkout(expected_commit)
@@ -399,13 +424,13 @@ def prepare(run: ProfileRun, profile: str, expected_commit: str) -> None:
         run.command("fetch-" + str(index), ["cargo", "+" + COMPILER, "fetch", "--manifest-path", str(manifest), "--locked"])
     run.environment["CARGO_NET_OFFLINE"] = "true"
     compiled = {}
-    with prepared_consumers(run, profile):
+    with prepared_consumers(run, profile) as preflight:
         for label, cwd, options in compiler_commands(run.root, profile):
             argv = ["cargo", "+" + COMPILER, *options, "--target", TARGETS[profile],
                     "--locked", "--offline", "--message-format=json-render-diagnostics"]
             stdout = run.command("compile-" + label, argv, cwd=cwd)
             compiled.update(collect_compiled_sources(run.root, cwd, stdout, source))
-        extract_database(run, run.configuration.database)
+        extract_checked_database(run, profile, preflight)
     sdk.require(all(sdk.snapshot(run.root / path).sha256 == digest for path, digest in lock_hashes.items()), "workspace lock changed")
     sdk.require(all(sdk.snapshot(run.root / path, maximum=5 * 1024**2).sha256 == digest for path, digest in source.items()), "analyzed Rust source changed")
     quality.require_clean_checkout(expected_commit)

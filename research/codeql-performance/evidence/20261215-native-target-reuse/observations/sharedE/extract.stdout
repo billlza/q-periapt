@@ -1,0 +1,60 @@
+[2026-12-15 09:08:26] [build-stderr] Scanning for files in /workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/subset...
+[2026-12-15 09:08:26] [build-stderr] /workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/sharedE/db: Indexing files in in /workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/subset...
+[2026-12-15 09:08:26] [build-stderr] Running command in /workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/subset: [/workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/codeql/rust/tools/index-files.sh, /workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/sharedE/db/working/files-to-index1170598659883446295.list]
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]  INFO configuration: {
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     scratch_dir: "/workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/sharedE/db/working",
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     trap_dir: "/workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/sharedE/db/trap/rust",
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     source_archive_dir: "/workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/sharedE/db/src",
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     diagnostic_dir: "/workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/sharedE/db/diagnostic/extractors/rust",
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     cargo_target_dir: Some(
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]         "/workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/sharedE/compile",
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     ),
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     cargo_target: Some(
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]         "x86_64-unknown-linux-gnu",
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     ),
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     cargo_features: [],
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     cargo_cfg_overrides: [],
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     cargo_extra_env: {},
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     cargo_extra_args: [],
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     cargo_all_targets: false,
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     logging_flamegraph: None,
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     logging_verbosity: Some(
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]         "progress",
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     ),
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     trap_compression: Zstd,
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     file_list: Some(
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]         "/workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/sharedE/db/working/files-to-index1170598659883446295.list",
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     ),
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     qltest: false,
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     qltest_cargo_check: false,
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     qltest_dependencies: [],
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     qltest_use_nightly: false,
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     qltest_edition: None,
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     sysroot: Some(
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]         "/workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/rust/prefix",
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     ),
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     sysroot_src: Some(
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]         "/workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/rust/prefix/lib/rustlib/src/rust/library",
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     ),
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     rustc_src: None,
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     build_script_command: [],
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     extra_includes: [],
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     proc_macro_server: None,
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     extract_dependencies_as_source: false,
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]     force_library_mode: false,
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout] }
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]  INFO number of inputs: 33
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]  INFO found manifests:
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]   /workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/subset/Cargo.toml
+[2026-12-15 09:08:26] [build-stdout] [2026-12-15 09:08:26] [build-stdout]  INFO project Rust toolchain: 1.99.0-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
+[2026-12-15 09:08:34] [build-stdout] [2026-12-15 09:08:34] [build-stdout]  INFO /workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/subset/crates/q-periapt-backends/src/concrete_hybrid_kems_04_vector.rs:1:1: semantic analyzer unavailable (not loaded as its own module, probably included by `!include`): macro expansion will be skipped.
+[2026-12-15 09:08:34] [build-stdout] [2026-12-15 09:08:34] [build-stdout]  INFO /workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/subset/crates/q-periapt-backends/src/xwing_vectors.rs:1:1: semantic analyzer unavailable (not loaded as its own module, probably included by `!include`): macro expansion will be skipped.
+[2026-12-15 09:09:03] [build-stdout] [2026-12-15 09:09:03] [build-stdout]  INFO total duration (CrateGraph): 0.020s
+[2026-12-15 09:09:03] [build-stdout] [2026-12-15 09:09:03] [build-stdout]  INFO total duration (ParseLibrary): 1.970s
+[2026-12-15 09:09:03] [build-stdout] [2026-12-15 09:09:03] [build-stdout]  INFO total duration (FindManifests): 0.000s
+[2026-12-15 09:09:03] [build-stdout] [2026-12-15 09:09:03] [build-stdout]  INFO total duration (LoadManifest): 1.067s
+[2026-12-15 09:09:03] [build-stdout] [2026-12-15 09:09:03] [build-stdout]  INFO total duration (ExtractLibrary): 17.620s
+[2026-12-15 09:09:03] [build-stdout] [2026-12-15 09:09:03] [build-stdout]  INFO total duration (LoadSource): 6.300s
+[2026-12-15 09:09:03] [build-stdout] [2026-12-15 09:09:03] [build-stdout]  INFO total duration (Parse): 0.000s
+[2026-12-15 09:09:03] [build-stdout] [2026-12-15 09:09:03] [build-stdout]  INFO total duration (Extract): 0.829s
+[2026-12-15 09:09:03] [build-stdout] [2026-12-15 09:09:03] [build-stdout]  INFO total duration: 36.646s

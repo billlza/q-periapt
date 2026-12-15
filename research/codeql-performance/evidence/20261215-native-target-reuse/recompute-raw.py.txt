@@ -1,0 +1,199 @@
+"""Replay the four local CodeQL measurements using only Python's standard library.
+
+Run this script alongside raw-data.zip and raw-data-manifest.json. The script
+reads the ZIP in memory without extracting any files or invoking CodeQL.
+"""
+
+from collections import Counter
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path, PurePosixPath
+import re
+from statistics import mean
+from zipfile import ZIP_DEFLATED, ZipFile
+
+
+ROOT = Path(__file__).resolve().parent
+SAMPLES = ("coldE", "sharedE", "sharedF", "coldF")
+SAMPLE_FILES = (
+    "before.json", "after.json", "before.sha256", "verify.log", "build.stdout",
+    "compiled_sha256.json", "source_sha256.json", "depfile-digests.json",
+    "extract.stdout", "extract.stderr", "ExtractedPaths.json", "MacroCalls.json", "Metrics.json",
+)
+
+
+def check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+
+def semantic_hash(value):
+    return digest((json.dumps(value, sort_keys=True, separators=(",", ":")) + "\n").encode())
+
+
+def unique(pairs):
+    value = {}
+    for key, item in pairs:
+        check(key not in value, f"duplicate key {key}")
+        value[key] = item
+    return value
+
+
+def read_json(data):
+    return json.loads(data, object_pairs_hook=unique)
+
+
+def verified_members():
+    manifest = read_json((ROOT / "raw-data-manifest.json").read_bytes())
+    raw = (ROOT / "raw-data.zip").read_bytes()
+    check(len(raw) == manifest["bytes"] and digest(raw) == manifest["sha256"], "ZIP identity differs")
+    expected = {f"{sample}/{name}" for sample in SAMPLES for name in SAMPLE_FILES}
+    expected.update(("benchmark-subset.log", "quality-subset.log", "measurements.json"))
+    expected.update("integration/" + n for n in (
+        "extract.stdout", "extract.stderr", "source_sha256.json", "live-fixture.log", "archived-manifests.json"))
+    records = manifest["members"]
+    check([item["path"] for item in records] == sorted(expected), "manifest member set differs")
+    check(len(records) == manifest["member_count"], "member count differs")
+    result = {}
+    with ZipFile(BytesIO(raw)) as archive:
+        check(archive.namelist() == sorted(expected), "archive member set or ordering differs")
+        for item, info in zip(records, archive.infolist()):
+            name = info.filename
+            check(info.date_time == (1980, 1, 1, 0, 0, 0) and info.compress_type == ZIP_DEFLATED,
+                  f"ZIP format differs for {name}")
+            check(info.file_size == item["bytes"] <= 1024 * 1024
+                  and info.compress_size == item["compressed_bytes"], f"member size differs for {name}")
+            data = archive.read(info)
+            check(digest(data) == item["sha256"], f"member digest differs for {name}")
+            result[name] = data
+    check(sum(map(len, result.values())) == manifest["uncompressed_bytes"], "total size differs")
+    print(f"Verified {len(result)} members in {len(raw)} bytes, SHA-256 {digest(raw)}")
+    return result
+
+
+def timestamp_ns(value):
+    hh, mm, ss, ns = map(int, re.split(r"[:.]", value))
+    return (3600 * hh + 60 * mm + ss) * 10**9 + ns
+
+
+def canonical_macro(row):
+    path, line, column, description, expansion, context, entity = row
+    check(len(row) == 7 and entity["label"] == description and description and line > 0 and column > 0,
+          "invalid macro entity")
+    check(expansion in {"expanded", "unresolved"} and context in {"code", "export_name"}, "invalid macro status")
+    return (path, line, column, description, expansion == "expanded", context)
+
+
+def main():
+    raw = verified_members()
+    record = read_json(raw["measurements.json"])
+    log = raw["benchmark-subset.log"].decode()
+    starts = re.findall(r"^(\w+) starting analysis ", log, re.M)
+    check(tuple(starts) == SAMPLES, "timing sample order differs")
+    first = None
+    elapsed = {}
+    for name in SAMPLES:
+        def sample(leaf):
+            return raw[f"{name}/{leaf}"]
+
+        def load(leaf):
+            return read_json(sample(leaf))
+
+        def rows(query):
+            return load(query + ".json")["#select"]["tuples"]
+
+        reported = record["samples"][name]
+        reuse = name.startswith("shared")
+        check(reported["arm"] == ("reuse" if reuse else "default"), "arm differs")
+        before, after = load("before.json"), load("after.json")
+        for path, fields in after.items():
+            check(len(fields) == 3 and all(type(x) is int for x in fields), f"invalid metadata for {path}")
+        unchanged = sum(after.get(path) == fields for path, fields in before.items())
+        added = len(after.keys() - before.keys())
+        depfiles = sum(k.endswith(".d") for k in before)
+        check(unchanged == len(before) == reported["preflight_file_count"]
+              == reported["preflight_files_with_unchanged_inode_size_mtime"], f"preflight files changed in {name}")
+        check(added == reported["additional_files"] and depfiles == reported["preflight_depfile_count"],
+              f"preflight counts differ in {name}")
+        dep_hashes = load("depfile-digests.json")
+        check(set(dep_hashes) == {k for k in after if k.endswith(".d")}, "final depfile inventory differs")
+        events = [read_json(line) for line in sample("build.stdout").splitlines()]
+        check([x["success"] for x in events if x["reason"] == "build-finished"] == [True], "build failed")
+        check(all(x["reason"] in {"build-finished", "compiler-artifact", "build-script-executed"}
+                  for x in events), "unexpected Cargo event")
+
+        inputs = unique((line[66:], line[:64]) for line in sample("before.sha256").decode().splitlines())
+        check(sample("verify.log").decode().splitlines() == [path + ": OK" for path in inputs],
+              "input file verification differs")
+        sources, compiled = load("source_sha256.json"), load("compiled_sha256.json")
+        check(all(PurePosixPath(path).suffix == ".rs" for path in sources), "unexpected source path")
+        check(sources == record["fixture"]["source_sha256"] and len(inputs) == record["fixture"]["exact_crate_blobs"] + 2,
+              "source inventory or fixture size differs")
+        check(all(inputs["./" + path] == value for path, value in sources.items()), "source hash differs")
+        check(all(sources.get(path) == value for path, value in compiled.items()), "compiler input differs")
+        check(semantic_hash(sources) == reported["source_map_sha256"]
+              and semantic_hash(compiled) == reported["compiled_map_sha256"], "source map hash differs")
+        paths = [path for path, in rows("ExtractedPaths")]
+        check(sorted(paths) == sorted(sources) and len(paths) == reported["extracted_paths"], "extraction paths differ")
+        check(len(compiled) == reported["compiled_sources"]
+              and sorted(sources.keys() - compiled.keys()) == reported["uncompiled_paths"], "compiled set differs")
+        macros = sorted(canonical_macro(row) for row in rows("MacroCalls"))
+        unresolved = sum(not row[4] for row in macros)
+        check(all(row[0] in sources for row in macros), "unknown macro source")
+        check(not any(not row[4] and row[5] == "code" and row[0] in compiled for row in macros),
+              "active macro missing expansion")
+        check(semantic_hash(macros) == reported["macro_call_multiset_sha256"], "macro multiset differs")
+        metrics = unique(rows("Metrics"))
+        check(metrics == reported["metrics"], "query quality metrics differ")
+        check(metrics["source_macro_calls"] == len(macros) == reported["macro_calls"]
+              and metrics["unresolved_source_macro_calls"] == unresolved == reported["macro_calls_unresolved"],
+              "macro counts differ")
+        check(metrics["successfully_extracted_files"] == metrics["extracted_files"] == len(sources),
+              "extraction count differs")
+        check(all(metrics[k] == 0 for k in ("extraction_warnings", "extraction_errors", "unextracted_elements")),
+              "extraction error, warning or missing element")
+
+        out = sample("extract.stdout")
+        check(digest(out) == reported["extract_log_sha256"], "extractor log digest differs")
+        check((b"cargo_target_dir: Some(" if reuse else b"cargo_target_dir: None") in out, "extractor option differs")
+        check(b"Successfully created database" in sample("extract.stderr"), "missing database completion")
+        stamps = re.findall(r"^" + name + r" (?:starting analysis|finished) (\d\d:\d\d:\d\d\.\d{9})$", log, re.M)
+        begin, end = map(timestamp_ns, stamps)
+        elapsed[name] = {
+            "database_seconds": (end - begin) / 10**9,
+            "load_manifest_seconds": float(re.search(rb"duration \(LoadManifest\): ([0-9.]+)s", out)[1]),
+            "extractor_seconds": float(re.search(rb"INFO total duration: ([0-9.]+)s", out)[1]),
+        }
+        check(all(reported[key] == value for key, value in elapsed[name].items()), "timing differs")
+        observations = (sources, compiled, Counter(macros), metrics, inputs)
+        if first is None:
+            first = observations
+        check(first == observations, f"cross-sample difference in {name}")
+        print(f"{name} retained {unchanged}/{len(before)} file metadata entries including {depfiles} depfiles, "
+              f"added {added}, checked {len(inputs)} inputs, extracted {len(paths)}, compiled {len(compiled)}, "
+              f"observed {len(macros)} macros with {unresolved} unresolved and {len(metrics)} quality metrics")
+
+    print(f"Macro multiset SHA-256 {semantic_hash(sorted(first[2].elements()))}")
+    for key in elapsed[SAMPLES[0]]:
+        means = {arm: mean(elapsed[s][key] for s in SAMPLES if record["samples"][s]["arm"] == arm)
+                 for arm in ("default", "reuse")}
+        check(all(abs(means[a] - record["mean_seconds"][key][a]) < 5.1e-9 for a in means), "mean differs")
+        change = 100 * (means["reuse"] / means["default"] - 1)
+        check(round(change, 4) == record["change_percent"][key], "percentage differs")
+        print(f"{key} default {means['default']:.6f}, reuse {means['reuse']:.6f}, change {change:+.4f}%")
+    integrated = read_json(raw["integration/source_sha256.json"])
+    check(all(integrated.get(k) == v for k, v in first[0].items()), "integration source differs")
+    extra = integrated.keys() - first[0].keys()
+    check(len(extra) == record["source_archive_count"] and all(p.startswith("paper/") for p in extra),
+          "integration archive count differs")
+    check(read_json(raw["integration/archived-manifests.json"])["restored"], "retained recipes were not restored")
+    print(f"Verified {len(integrated)} integration source hashes including {len(extra)} retained archive entries")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,28 @@
+coldE starting analysis 00:07:17.085959129
+coldE finished 00:08:12.437360264
+]     cargo_target_dir: None,
+]  INFO number of inputs: 33
+]  INFO project Rust toolchain: 1.99.0-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
+]  INFO total duration (LoadManifest): 4.172s
+]  INFO total duration: 40.285s
+sharedE starting analysis 00:08:25.554288248
+sharedE finished 00:09:17.254554577
+]     cargo_target_dir: Some(
+]  INFO number of inputs: 33
+]  INFO project Rust toolchain: 1.99.0-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
+]  INFO total duration (LoadManifest): 1.067s
+]  INFO total duration: 36.646s
+sharedF starting analysis 00:09:30.163953174
+sharedF finished 00:10:23.229188109
+]     cargo_target_dir: Some(
+]  INFO number of inputs: 33
+]  INFO project Rust toolchain: 1.99.0-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
+]  INFO total duration (LoadManifest): 1.108s
+]  INFO total duration: 37.210s
+coldF starting analysis 00:10:35.852219152
+coldF finished 00:11:31.609678027
+]     cargo_target_dir: None,
+]  INFO number of inputs: 33
+]  INFO project Rust toolchain: 1.99.0-x86_64-unknown-linux-gnu (overridden by environment variable RUSTUP_TOOLCHAIN)
+]  INFO total duration (LoadManifest): 4.108s
+]  INFO total duration: 40.951s

@@ -111,6 +111,20 @@ jobs:
           javac -version
           gradle --version
 
+      - name: Build the Rust FFI archive for Swift natively
+        if: matrix.language == 'swift'
+        # Keep rustc and its dependencies outside the Rosetta Swift tracer.
+        run: |
+          test "$(uname -m)" = arm64
+          test "$(/usr/sbin/sysctl -n hw.optional.arm64)" = 1
+          rustup target add aarch64-apple-darwin
+          cargo build --locked -p q-periapt-ffi --release --target aarch64-apple-darwin
+          mkdir -p target/release
+          rm -f target/release/libq_periapt_ffi_abi2.a target/release/libq_periapt_ffi_abi2.dylib
+          cp target/aarch64-apple-darwin/release/libq_periapt_ffi_abi2.a target/release/libq_periapt_ffi_abi2.a
+          lipo -info target/release/libq_periapt_ffi_abi2.a
+          lipo target/release/libq_periapt_ffi_abi2.a -verify_arch arm64
+
       - name: Initialize CodeQL
         id: codeql_init
         uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
@@ -138,20 +152,9 @@ jobs:
 
       - name: Build Swift binding
         if: matrix.language == 'swift'
-        # Compiled CodeQL extraction on Apple Silicon uses Rosetta. Keep the
-        # build in that traced process tree, targeting only arm64. XCTest must
-        # then run natively from the exact same freshly built test products.
+        # Trace Swift compilation under Rosetta, then test the same products natively.
         run: |
-          # The tracer can launch a translated shell on Apple Silicon. Check
-          # hardware capability; the Rust target and Swift triple below bind output.
-          test "$(/usr/sbin/sysctl -n hw.optional.arm64)" = 1
           printf 'CODEQL_SWIFT_PROCESS_ARCH=%s\n' "$(uname -m)"
-          rustup target add aarch64-apple-darwin
-          cargo build --locked -p q-periapt-ffi --release --target aarch64-apple-darwin
-          mkdir -p target/release
-          rm -f target/release/libq_periapt_ffi_abi2.a target/release/libq_periapt_ffi_abi2.dylib
-          cp target/aarch64-apple-darwin/release/libq_periapt_ffi_abi2.a target/release/libq_periapt_ffi_abi2.a
-          lipo -info target/release/libq_periapt_ffi_abi2.a
           codeql_swift_scratch="$(mktemp -d "$RUNNER_TEMP/qperiapt-codeql-swift.XXXXXX")"
           swift build --build-tests --package-path bindings/swift --scratch-path "$codeql_swift_scratch" --triple arm64-apple-macosx13.0 -Xlinker -L${{ github.workspace }}/target/release
           /usr/bin/arch -arm64 /usr/bin/xcrun swift test --skip-build --package-path bindings/swift --scratch-path "$codeql_swift_scratch" --triple arm64-apple-macosx13.0 -Xlinker -L${{ github.workspace }}/target/release

@@ -411,8 +411,8 @@ class RustProfileTests(unittest.TestCase):
     def test_extraction_inputs_survive_quality_failure_without_certifying_profile(self) -> None:
         for name, passed in ((name, passed) for name in ("native", "macos") for passed in (False, True)):
             with self.subTest(profile=name, passed=passed), tempfile.TemporaryDirectory() as temporary:
-                root = Path(temporary).resolve()
-                (root / "src").mkdir()
+                root = Path(temporary).resolve() / "checkout"
+                (root / "src").mkdir(parents=True)
                 data = b"pub fn operation() {}\n"
                 (root / "src/lib.rs").write_bytes(data)
                 source = {"src/lib.rs": hashlib.sha256(data).hexdigest()}
@@ -425,8 +425,12 @@ class RustProfileTests(unittest.TestCase):
                 (sysroot / "lib/rustlib/src/rust/library").mkdir(parents=True)
                 shutil.copytree(profile_module.ROOT / "artifact/codeql-rust-quality",
                                 root / "artifact/codeql-rust-quality")
-                run = ProfileRun(root, root / "run", Path(sys.executable), {}, host=profile_module.profile_host(name))
+                output = root.parent / "run"
+                environment = {"CARGO_TARGET_DIR": str(output / "compile"), "RUSTUP_TOOLCHAIN": profile_module.COMPILER}
+                run = ProfileRun(root, output, Path(sys.executable), environment, host=profile_module.profile_host(name))
+                option = "CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET_DIR"
                 def command(label, *_args, **_kwargs):
+                    self.assertNotIn(option, run.environment)
                     return {
                         "codeql-version": b"2.27.7\n",
                         "rust-version": ("rustc 1.99.0 (b940084d7 2026-09-28)\nhost: " + run.configuration.compiler_host + "\n").encode(),
@@ -458,9 +462,10 @@ class RustProfileTests(unittest.TestCase):
                         (run, "command", {"side_effect": command}),
                         (profile_module, "install_metadata_adapter", {}),
                         (profile_module, "run_git_bytes", {"return_value": "\n".join(locks).encode()}),
-                        (profile_module, "prepared_consumers", {"side_effect": lambda _run, _profile: contextlib.nullcontext()}),
+                        (profile_module.consumers, "prepare", {"side_effect": lambda *a, **kw: kw["build_directory"].mkdir()}),
                         (profile_module, "collect_compiled_sources", {"return_value": source}),
-                        (profile_module, "extract_database", {}),
+                        (profile_module, "extract_database", {"side_effect": lambda *_: self.assertEqual(
+                            run.environment[option], str(output / "compile"))}),
                         (profile_module, "collect_quality", {"side_effect": check_quality}),
                     ):
                         stack.enter_context(mock.patch.object(owner, attribute, **kwargs))
@@ -959,7 +964,10 @@ else:
             root = Path(temporary)
             run = ProfileRun(root, root / "run", Path(sys.executable), dict(os.environ))
             state = []
-            with mock.patch.object(profile_module.consumers, "prepare", side_effect=lambda *_a, **_kw: state.append("prepared")), \
+            def prepare(*_args, **kwargs):
+                kwargs["build_directory"].mkdir()
+                state.append("prepared")
+            with mock.patch.object(profile_module.consumers, "prepare", side_effect=prepare), \
                     mock.patch.object(run, "command", side_effect=lambda *_a, **_kw: state.append("removed")) as remove:
                 with self.assertRaisesRegex(RuntimeError, "extraction failed"):
                     with prepared_consumers(run, "native"):
@@ -971,13 +979,35 @@ else:
     def test_consumer_build_reuse_is_limited_to_matching_native_profiles(self) -> None:
         for profile in profile_module.TARGETS:
             with self.subTest(profile=profile), tempfile.TemporaryDirectory() as temporary:
-                root = Path(temporary)
-                run = ProfileRun(root, root / "run", Path(sys.executable), {})
-                with mock.patch.object(profile_module.consumers, "prepare") as prepare, \
+                root = Path(temporary).resolve()
+                output = root / "run"
+                option = "CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET_DIR"
+                legacy = "CODEQL_EXTRACTOR_RUST_CARGO_TARGET_DIR"
+                environment = {option: "stale", legacy: "unrelated", "CARGO_TARGET_DIR": str(output / "compile"),
+                               "RUSTUP_TOOLCHAIN": profile_module.COMPILER,
+                               "CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET": profile_module.TARGETS[profile]}
+                run = ProfileRun(root / "checkout", output, Path(sys.executable), environment,
+                                 host=profile_module.profile_host(profile))
+                def create_target(*_args, **kwargs):
+                    if "build_directory" in kwargs:
+                        kwargs["build_directory"].mkdir()
+                def extract(actual_run, database):
+                    self.assertIs(actual_run, run)
+                    self.assertEqual(database, run.configuration.database)
+                    self.assertNotIn(legacy, run.environment)
+                    if profile in {"native", "macos"}:
+                        self.assertEqual(run.environment[option], str(output / "compile"))
+                    else:
+                        self.assertNotIn(option, run.environment)
+                    raise RuntimeError("extract failed")
+                with mock.patch.object(profile_module.consumers, "prepare", side_effect=create_target) as prepare, \
+                     mock.patch.object(profile_module, "extract_database", side_effect=extract), \
                      mock.patch.object(run, "command") as remove:
-                    with prepared_consumers(run, profile):
+                    with self.assertRaisesRegex(RuntimeError, "extract failed"), prepared_consumers(run, profile) as preflight:
                         remove.assert_not_called()
+                        profile_module.extract_checked_database(run, profile, preflight)
                     remove.assert_called_once()
+                    self.assertNotIn(option, run.environment)
                 options = prepare.call_args.kwargs
                 self.assertIs(options["environment"], run.environment)
                 if profile in {"native", "macos"}:
@@ -985,6 +1015,36 @@ else:
                     self.assertEqual(options["build_directory"], run.output / "compile")
                 else:
                     self.assertEqual(set(options), {"environment"})
+
+    def test_extractor_rejects_replaced_or_mismatched_native_preflight(self) -> None:
+        for mismatch in ("replaced", "link", "missing", "directory", "target", "host", "compiler"):
+            with self.subTest(mismatch=mismatch), tempfile.TemporaryDirectory() as temporary:
+                parent = Path(temporary).resolve()
+                output = parent / "run"
+                build = output / "compile"
+                target = "CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET"
+                environment = {"CARGO_TARGET_DIR": str(build), target: profile_module.TARGETS["native"],
+                               "RUSTUP_TOOLCHAIN": profile_module.COMPILER}
+                run = ProfileRun(parent / "checkout", output, Path(sys.executable), environment,
+                                 host="darwin" if mismatch == "host" else "linux")
+                build.mkdir()
+                preflight = build.lstat()
+                if mismatch in {"replaced", "link", "missing"}:
+                    previous = build.rename(output / "previous")
+                    if mismatch == "replaced":
+                        build.mkdir()
+                    elif mismatch == "link":
+                        build.symlink_to(previous, target_is_directory=True)
+                elif mismatch == "directory":
+                    environment["CARGO_TARGET_DIR"] = str(output / "other")
+                elif mismatch == "target":
+                    environment[target] = profile_module.TARGETS["wasm"]
+                elif mismatch == "compiler":
+                    environment["RUSTUP_TOOLCHAIN"] = "other"
+                with mock.patch.object(profile_module, "extract_database") as extract, \
+                     self.assertRaisesRegex(ValueError, "fresh native preflight"):
+                    profile_module.extract_checked_database(run, "native", preflight)
+                extract.assert_not_called()
 
     def test_failed_consumer_preparation_is_not_removed_twice(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
