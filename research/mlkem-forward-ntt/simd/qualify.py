@@ -83,8 +83,9 @@ def build(tmp, target, checked):
     header.write_text(layout.generate(lanes))
     arithmetic = tmp / "operators.o"
     instrumentation = ["-DQPN_CHECK_SCHEDULE"] if checked else []
+    normalize = ["-DQPN_NORMALIZE"] if target == "neon" else []
     compile_flags = [f for f in flags if f not in ("-shared", "-dynamiclib")]
-    subprocess.run([CC, *compile_flags, isa, *include, *instrumentation, "-c", str(HERE / "arithmetic.c"),
+    subprocess.run([CC, *compile_flags, isa, *include, *instrumentation, *normalize, "-c", str(HERE / "arithmetic.c"),
                     "-o", str(arithmetic)], check=True)
     defs = ["-DQPN_TEST_COUNT_NTT"] if checked else []
     objects = []
@@ -102,12 +103,13 @@ def build(tmp, target, checked):
         upstream, _, _ = compare.build_upstream(
             tmp, flags + ["-DQPN_TEST_KECCAK_REGISTERS"], full=True, scheduled=True, research_x1=True)
         libs["upstream-avx2-registers"] = upstream
-    profiles = {"portable-arithmetic": [], target: ["-DQPN_SIMD", str(arithmetic)],
+    profiles = {"portable-arithmetic": [], target: ["-DQPN_SIMD", *normalize, str(arithmetic)],
                 "wide-forward": ["-DQPN_SIMD", "-DQPN_FORWARD_ONLY", str(arithmetic)]}
     if target != "neon":
         profiles["sse2-forward"] = ["-DQPN_SSE_CONTROL", "-DQPN_TEST_MONTGOMERY_NTT",
                                     "-DQPN_TEST_THREE_LAYER_NTT"]
     else:
+        profiles["neon-four"] = ["-DQPN_SIMD", str(arithmetic)]
         # Hold forward, inverse and Keccak fixed while varying the two keygen hooks.
         for label, switches in (("neon-previous", ["-DQPN_OLD_DOT", "-DQPN_OLD_CACHE"]),
                                 ("neon-cache", ["-DQPN_OLD_DOT"]),
@@ -121,7 +123,8 @@ def build(tmp, target, checked):
         subprocess.run([CC, *flags, *include, *defs, str(source), *options, *objects,
                         "-o", str(path)], check=True)
         libs[name] = ct.CDLL(str(path), mode=ct.RTLD_LOCAL)
-    return libs, {"flags": flags, "operator_isa": isa, "instrumentation": instrumentation, "shared_defines": defs,
+    return libs, {"flags": flags, "operator_isa": isa, "instrumentation": instrumentation,
+                  "normalization": normalize, "shared_defines": defs,
                   "layout_sha256": sha(header), "bridge_sha256": sha(source),
                   "library_sha256": {n: sha(Path(lib._name)) for n, lib in libs.items()}}
 
@@ -176,6 +179,21 @@ def check_arithmetic(lib):
     return {"direct_inverse": len(cases), "cached_rank_products": tests}
 
 
+def check_normalization(lib):
+    for f in (lib.qpn_canonical, lib.qpn_tomont):
+        f.argtypes = [I16]
+        f.restype = None
+    for start in range(-32768, 32768, 256):
+        values = range(start, start+256)
+        canon, scaled = v.Polynomial(*values), v.Polynomial(*values)
+        lib.qpn_canonical(canon)
+        lib.qpn_tomont(scaled)
+        require(list(canon) == [x % 3329 for x in values], f"canonical {start}")
+        require(all(abs(t) <= 2496 and (t-x*65536) % 3329 == 0
+                    for t, x in zip(scaled, values)), f"conversion {start}")
+    return {"canonical": 65536, "to_montgomery": 65536}
+
+
 def counters(lib):
     lib.qpn_calls.argtypes = [ct.c_uint]
     lib.qpn_calls.restype = ct.c_ulong
@@ -200,6 +218,8 @@ def operations(libs, target, checked):
             if checked:
                 before = counters(libs[target])
                 control = counters(libs["wide-forward"])
+                if target == "neon":
+                    prev = [libs[target].qpn_calls(i) for i in (4, 5)]
             calls[key] = v.functions_and_inputs(list(libs.items()), level, op, cases)
             report[key] = {"acvp_cases": len(cases)}
             if checked:
@@ -209,6 +229,13 @@ def operations(libs, target, checked):
                 require([a-b for a, b in zip(counters(libs["wide-forward"]), control)] ==
                         [actual[0], 0, 0, 0], f"forward-only control {key}")
                 report[key]["native_totals"] = actual
+                if target == "neon":
+                    norm = [libs[target].qpn_calls(i)-prev[i-4] for i in (4, 5)]
+                    # The public-key check in encapsulation reduces another k polynomials.
+                    expected = {"keyGen": (2*rank, rank), "encap": (2*rank+1, 0),
+                                "decap": (rank+2, 0)}[op]
+                    require(norm == [n*len(cases) for n in expected], f"normalization {key}: {norm}")
+                    report[key]["normalization_totals"] = norm
     return report, calls
 
 
@@ -303,6 +330,8 @@ def main():
         report["signed_lane_checks"] = 129 * 65536
         report["operators"] = check_arithmetic(lib)
         report["ring_cases"] = ring.verify(lib)
+        if target == "neon":
+            report["normalization"] = check_normalization(lib)
         if args.ubsan:
             report["public_schedule"] = schedule.verify(lib, PROFILES[target][0])
         if target == "neon":

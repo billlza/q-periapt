@@ -58,6 +58,10 @@ def verify(lib, lanes):
         check("inverse", transform(lanes, True), lib.qpn_inverse, a)
         check("cache", [step(6, lanes, 2*i, i) for i in range(0, 128, lanes)],
               lib.qpn_cache, c, b)
+        if lanes == 8:
+            for name, code, func in (("canonical", 8, lib.qpn_canonical),
+                                     ("tomont", 9, lib.qpn_tomont)):
+                check(name, [step(code, lanes, i, 0) for i in range(0, 256, lanes)], func, out)
         stride = 16 if lanes == 8 else lanes
         for k in (2, 3, 4):
             expected = [step(7, k, i + j*256, (i+j*256)//2)

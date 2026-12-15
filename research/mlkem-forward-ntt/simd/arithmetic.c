@@ -43,7 +43,7 @@ static inline vec splat(int16_t value)
     return zero + value;
 }
 
-/* All factors in signed high products are bounded by 3329. The NEON
+/* Montgomery factors in signed high products are bounded by 3329. The NEON
  * doubled product cannot saturate, so shifting its high half is exact. */
 static inline vec high(vec x, vec factor)
 {
@@ -213,6 +213,37 @@ void qpn_dot(int16_t out[256], const int16_t *a, const int16_t *b,
     }
 }
 
+#endif
+
+#ifdef QPN_NORMALIZE
+/* Round x*20159/2^26 to the nearest integer. With |x| <= 32768 the
+ * reciprocal error in coefficient units is <= 32768*447/2^26 < 1/2.
+ * Therefore the integral remainder lies in [-1664,1664]. The product
+ * quotient*q may exceed int16, so compute its low word unsigned. */
+void qpn_canonical(int16_t p[256])
+{
+    for (unsigned i = 0; i < 256; i += LANES) {
+        qpn_step(8, LANES, i, 0);
+        vec x = load(p + i);
+#if LANES == 8
+        int16x8_t top = vqdmulhq_n_s16((int16x8_t)x, 20159);
+        vec quotient = (vec)vrshrq_n_s16(top, 11);
+#else
+        vec quotient = (high(x, splat(20159)) + splat(512)) >> 10;
+#endif
+        vec r = (vec)((uvec)x - (uvec)quotient * (uint16_t)3329);
+        store(p + i, r + ((r >> 15) & splat(3329)));
+    }
+}
+
+/* R^2 = 1353 mod q. The low-word correction is 1353/q mod R. */
+void qpn_tomont(int16_t p[256])
+{
+    for (unsigned i = 0; i < 256; i += LANES) {
+        qpn_step(9, LANES, i, 0);
+        store(p + i, mont(load(p + i), splat(1353), splat(20553)));
+    }
+}
 #endif
 
 /* Exhaust every signed lane for the public multipliers, including the

@@ -8,12 +8,16 @@
 #define MLK_USE_NATIVE_POLY_MULCACHE_COMPUTE
 #define MLK_USE_NATIVE_POLYVEC_BASEMUL_ACC_MONTGOMERY_CACHED
 #endif
+#ifdef QPN_NORMALIZE
+#define MLK_USE_NATIVE_POLY_REDUCE
+#define MLK_USE_NATIVE_POLY_TOMONT
+#endif
 #include "native/api.h"
 
 #ifdef QPN_TEST_COUNT_NTT
-static unsigned long counts[4];
+static unsigned long counts[6];
 unsigned long qpn_calls(unsigned index);
-unsigned long qpn_calls(unsigned index) { return index < 4 ? counts[index] : 0; }
+unsigned long qpn_calls(unsigned index) { return index < 6 ? counts[index] : 0; }
 #define QPN_COUNT(i) (++counts[i])
 #else
 #define QPN_COUNT(i) ((void)0)
@@ -53,6 +57,21 @@ QPN_DOT(2)
 QPN_DOT(3)
 QPN_DOT(4)
 #undef QPN_DOT
+#endif
+#ifdef QPN_NORMALIZE
+static MLK_INLINE int mlk_poly_reduce_native(int16_t p[256])
+{
+    QPN_COUNT(4);
+    qpn_canonical(p);
+    return MLK_NATIVE_FUNC_SUCCESS;
+}
+
+static MLK_INLINE int mlk_poly_tomont_native(int16_t p[256])
+{
+    QPN_COUNT(5);
+    qpn_tomont(p);
+    return MLK_NATIVE_FUNC_SUCCESS;
+}
 #endif
 #undef QPN_COUNT
 #endif
