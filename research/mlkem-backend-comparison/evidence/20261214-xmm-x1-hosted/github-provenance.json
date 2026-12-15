@@ -1,0 +1,279 @@
+{
+  "repository": "billlza/q-periapt",
+  "pr": 243,
+  "run": {
+    "id": 49423529005,
+    "name": "Forward NTT qualification",
+    "workflow_id": 443629854,
+    "run_number": 19,
+    "run_attempt": 1,
+    "path": ".github/workflows/forward-ntt.yml",
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "html_url": "https://github.com/billlza/q-periapt/actions/runs/49423529005",
+    "url": "https://api.github.com/repos/billlza/q-periapt/actions/runs/49423529005",
+    "head_branch": "performance/keccak-xmm-x1-030",
+    "head_sha": "f85cf6478563e9026f191fcfd217ff9ebc3b209c",
+    "created_at": "2026-12-14T23:51:45Z",
+    "updated_at": "2026-12-14T23:55:59Z",
+    "run_started_at": "2026-12-14T23:51:45Z"
+  },
+  "base": {
+    "sha": "4c024b5abb891e9607904098760093119c9310f5",
+    "url": "https://api.github.com/repos/billlza/q-periapt/git/commits/4c024b5abb891e9607904098760093119c9310f5",
+    "html_url": "https://github.com/billlza/q-periapt/commit/4c024b5abb891e9607904098760093119c9310f5",
+    "tree": {
+      "sha": "d6ff540dd177f00fb8712d4cb9521ec6eb788d87",
+      "url": "https://api.github.com/repos/billlza/q-periapt/git/trees/d6ff540dd177f00fb8712d4cb9521ec6eb788d87"
+    },
+    "parents": [
+      {
+        "sha": "95b6b870017c982462bb3e949cae7274c4adf258",
+        "url": "https://api.github.com/repos/billlza/q-periapt/git/commits/95b6b870017c982462bb3e949cae7274c4adf258"
+      }
+    ]
+  },
+  "head": {
+    "sha": "f85cf6478563e9026f191fcfd217ff9ebc3b209c",
+    "url": "https://api.github.com/repos/billlza/q-periapt/git/commits/f85cf6478563e9026f191fcfd217ff9ebc3b209c",
+    "html_url": "https://github.com/billlza/q-periapt/commit/f85cf6478563e9026f191fcfd217ff9ebc3b209c",
+    "tree": {
+      "sha": "737971be5d40c4198052f56737574e3c73ff579c",
+      "url": "https://api.github.com/repos/billlza/q-periapt/git/trees/737971be5d40c4198052f56737574e3c73ff579c"
+    },
+    "parents": [
+      {
+        "sha": "4c024b5abb891e9607904098760093119c9310f5",
+        "url": "https://api.github.com/repos/billlza/q-periapt/git/commits/4c024b5abb891e9607904098760093119c9310f5"
+      }
+    ]
+  },
+  "merge": {
+    "sha": "3c30f120674f55340a9cfc555c2d5513a6f08f45",
+    "url": "https://api.github.com/repos/billlza/q-periapt/git/commits/3c30f120674f55340a9cfc555c2d5513a6f08f45",
+    "html_url": "https://github.com/billlza/q-periapt/commit/3c30f120674f55340a9cfc555c2d5513a6f08f45",
+    "tree": {
+      "sha": "737971be5d40c4198052f56737574e3c73ff579c",
+      "url": "https://api.github.com/repos/billlza/q-periapt/git/trees/737971be5d40c4198052f56737574e3c73ff579c"
+    },
+    "parents": [
+      {
+        "sha": "4c024b5abb891e9607904098760093119c9310f5",
+        "url": "https://api.github.com/repos/billlza/q-periapt/git/commits/4c024b5abb891e9607904098760093119c9310f5"
+      },
+      {
+        "sha": "f85cf6478563e9026f191fcfd217ff9ebc3b209c",
+        "url": "https://api.github.com/repos/billlza/q-periapt/git/commits/f85cf6478563e9026f191fcfd217ff9ebc3b209c"
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "id": 152129830033,
+      "name": "compare",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49423529005,
+      "run_attempt": 1,
+      "head_sha": "f85cf6478563e9026f191fcfd217ff9ebc3b209c",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/49423529005/job/152129830033",
+      "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/152129830033",
+      "started_at": "2026-12-14T23:51:49Z",
+      "completed_at": "2026-12-14T23:55:59Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-14T23:51:50Z",
+          "completed_at": "2026-12-14T23:51:51Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-14T23:51:51Z",
+          "completed_at": "2026-12-14T23:54:36Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-14T23:54:36Z",
+          "completed_at": "2026-12-14T23:54:48Z"
+        },
+        {
+          "name": "Verify native operators and retain paired measurements",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-14T23:54:48Z",
+          "completed_at": "2026-12-14T23:55:54Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-14T23:55:54Z",
+          "completed_at": "2026-12-14T23:55:55Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-14T23:55:55Z",
+          "completed_at": "2026-12-14T23:55:56Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-14T23:55:56Z",
+          "completed_at": "2026-12-14T23:55:56Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-14T23:55:56Z",
+          "completed_at": "2026-12-14T23:55:56Z"
+        }
+      ]
+    },
+    {
+      "id": 152129830545,
+      "name": "Qualify native AVX-512 schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 49423529005,
+      "run_attempt": 1,
+      "head_sha": "f85cf6478563e9026f191fcfd217ff9ebc3b209c",
+      "html_url": "https://github.com/billlza/q-periapt/actions/runs/49423529005/job/152129830545",
+      "url": "https://api.github.com/repos/billlza/q-periapt/actions/jobs/152129830545",
+      "started_at": "2026-12-14T23:51:50Z",
+      "completed_at": "2026-12-14T23:54:53Z",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-14T23:51:51Z",
+          "completed_at": "2026-12-14T23:51:53Z"
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-14T23:51:53Z",
+          "completed_at": "2026-12-14T23:53:07Z"
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-14T23:53:07Z",
+          "completed_at": "2026-12-14T23:53:17Z"
+        },
+        {
+          "name": "Admit native CPU and OS features",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-14T23:53:17Z",
+          "completed_at": "2026-12-14T23:53:18Z"
+        },
+        {
+          "name": "Verify scheduled and mixed Keccak with complete KEM measurements",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-14T23:53:18Z",
+          "completed_at": "2026-12-14T23:54:47Z"
+        },
+        {
+          "name": "Retain native AVX-512 qualification evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-14T23:54:47Z",
+          "completed_at": "2026-12-14T23:54:49Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-14T23:54:49Z",
+          "completed_at": "2026-12-14T23:54:49Z"
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-14T23:54:49Z",
+          "completed_at": "2026-12-14T23:54:50Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-14T23:54:50Z",
+          "completed_at": "2026-12-14T23:54:50Z"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16826840049,
+      "name": "forward-ntt-linux-x86-64",
+      "size_in_bytes": 31209,
+      "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16826840049",
+      "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16826840049/zip",
+      "expired": false,
+      "created_at": "2026-12-14T23:55:55Z",
+      "expires_at": "2027-03-14T23:51:46Z",
+      "updated_at": "2026-12-14T23:55:55Z",
+      "digest": "sha256:5876b31619f81eee3d9d40f82b474721431290e424017d810c06651f09b6ce9a",
+      "workflow_run": {
+        "id": 49423529005,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "performance/keccak-xmm-x1-030",
+        "head_sha": "f85cf6478563e9026f191fcfd217ff9ebc3b209c"
+      }
+    },
+    {
+      "id": 16825535749,
+      "name": "forward-ntt-native-avx512-1",
+      "size_in_bytes": 45860,
+      "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16825535749",
+      "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16825535749/zip",
+      "expired": false,
+      "created_at": "2026-12-14T23:54:49Z",
+      "expires_at": "2027-03-14T23:51:46Z",
+      "updated_at": "2026-12-14T23:54:49Z",
+      "digest": "sha256:41052e9bb31c11d5ece816f7f53eb93de18b38a89b46ff18df3518f86c4c845f",
+      "workflow_run": {
+        "id": 49423529005,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "performance/keccak-xmm-x1-030",
+        "head_sha": "f85cf6478563e9026f191fcfd217ff9ebc3b209c"
+      }
+    }
+  ]
+}
