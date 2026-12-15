@@ -1,0 +1,13 @@
+GitHub job 152150185898 configuration error replay passed both recovery and exhaustion with marker commands.
+.github/workflows/codeql.yml identical YAML structure except for the Kotlin Gradle command prefix.
+.github/workflows/ci.yml identical YAML structure except for the Kotlin Gradle command prefix.
+test_both_jobs_use_the_same_test_command (test_gradle_classpath_retry.KotlinRetryTests.test_both_jobs_use_the_same_test_command) ... ok
+test_exhaustion_and_new_errors_are_terminal (test_gradle_classpath_retry.KotlinRetryTests.test_exhaustion_and_new_errors_are_terminal) ... ok
+test_first_success_does_not_retry (test_gradle_classpath_retry.KotlinRetryTests.test_first_success_does_not_retry) ... ok
+test_other_failures_are_never_retried (test_gradle_classpath_retry.KotlinRetryTests.test_other_failures_are_never_retried) ... ok
+test_retry_keeps_output_and_stops_at_success (test_gradle_classpath_retry.KotlinRetryTests.test_retry_keeps_output_and_stops_at_success) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.133s
+
+OK

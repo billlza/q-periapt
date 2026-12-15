@@ -1,0 +1,21 @@
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+A problem occurred configuring root project 'q-periapt-hybrid'.
+> Could not resolve all artifacts for configuration 'classpath'.
+   > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21.
+     Required by:
+         buildscript of root project 'q-periapt-hybrid' > org.jetbrains.kotlin.jvm:org.jetbrains.kotlin.jvm.gradle.plugin:2.4.21
+      > Repository Gradle Central Plugin Repository is disabled due to earlier error below:
+         > Could not resolve org.jetbrains.kotlin:kotlin-gradle-plugins-bom:2.4.21.
+            > Could not get resource 'https://plugins.gradle.org/m2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.4.21/kotlin-gradle-plugins-bom-2.4.21.pom'.
+               > Could not GET 'https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugins-bom/2.4.21/kotlin-gradle-plugins-bom-2.4.21.pom'.
+                  > Received status code 429 from server: Too Many Requests
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 12s

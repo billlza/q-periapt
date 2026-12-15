@@ -1,0 +1,66 @@
+"""Benchmark complete, fresh worktree inspections on the same generated Git tree."""
+from pathlib import Path
+import hashlib
+import importlib.util
+import json
+import os
+import platform
+import statistics
+import subprocess
+import sys
+import tempfile
+import time
+
+def load_module(directory, name):
+    path = Path(directory).resolve() / "git_provenance.py"
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+original, candidate = map(Path, sys.argv[1:])
+assert (original / "evidence_io.py").read_bytes() == (candidate / "evidence_io.py").read_bytes()
+sys.path.insert(0, str(candidate.resolve()))
+before = load_module(original, "serial")
+after = load_module(candidate, "parallel")
+data = dict(python=sys.version, host=platform.platform(), cpu=sorted(os.sched_getaffinity(0)),
+            source_sha256={m.__name__: hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest()
+                           for m in (before, after, sys.modules["evidence_io"])})
+with tempfile.TemporaryDirectory() as d:
+    tree = Path(d).resolve()
+    def git(*args):
+        return subprocess.check_output(["/usr/bin/git", "-C", str(tree), *args], text=True).strip()
+    git("init", "-q")
+    for i in range(1266):
+        small = tree / "src" / str(i % 40) / f"module{i}.rs"
+        small.parent.mkdir(parents=True, exist_ok=True)
+        small.write_bytes(b"// fixture\n" * (1 + i % 100))
+    for i in range(24):
+        path = tree / "research" / "sdk-alpha1" / "evidence" / str(i) / "archive.zip"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        # Opaque, reproducible fixture bytes. The scanner never decompresses files.
+        with path.open("wb") as f:
+            for j in range(16):
+                f.write(bytes([i, j]) * (512 * 1024))
+    git("add", ".")
+    git("-c", "user.name=Local test", "-c", "user.email=test@invalid.local", "commit", "-qm", "fixture")
+    data["tree"] = git("rev-parse", "HEAD^{tree}")
+    commit = git("rev-parse", "HEAD")
+    def measure(which):
+        start = time.perf_counter_ns()
+        if which == "A":
+            result = before.inspect_worktree(tree)
+        else:
+            result = after.inspect_worktree(tree, parallel_archives=True)
+        elapsed = time.perf_counter_ns() - start
+        assert (result.commit, result.dirty, result.reasons) == (commit, False, ())
+        return elapsed
+    data["warmup_ns"] = [measure(k) for k in "AB"]
+    data["blocks"] = [{"order": order, "ns": {k: measure(k) for k in order}}
+                      for order in (["AB", "BA"] * 6)]
+    data["median_ns"] = {k: statistics.median(b["ns"][k] for b in data["blocks"]) for k in "AB"}
+    data["median_paired_reduction_pct"] = 100 * statistics.median(
+        1 - b["ns"]["B"] / b["ns"]["A"] for b in data["blocks"])
+    data["wins"] = sum(b["ns"]["B"] < b["ns"]["A"] for b in data["blocks"])
+    print(json.dumps(data, indent=2))

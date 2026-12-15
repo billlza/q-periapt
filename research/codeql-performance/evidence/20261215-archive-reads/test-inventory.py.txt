@@ -1,0 +1,24 @@
+from pathlib import Path
+import json,hashlib,subprocess,shutil,tempfile,sys
+a=json.loads(Path('scratch/input.json').read_bytes())
+assert a['source_commit']=='cbd9a1593302378f09815933f763c035d0080ae0' and len(a['source_sha256'])==1266
+with tempfile.TemporaryDirectory() as temp:
+ root=Path(temp)
+ shutil.copytree('paper',root/'paper')
+ shutil.copy('ARTIFACT.md',root/'ARTIFACT.md')
+ shutil.copytree('artifact',root/'artifact')
+ count=0
+ for name,sha in a['source_sha256'].items():
+    path=root/name
+    assert path.resolve().is_relative_to(root) and name.endswith('.rs')
+    if path.exists():
+        assert hashlib.sha256(path.read_bytes()).hexdigest()==sha
+        count+=1
+    else:
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.touch(exist_ok=False)
+ assert count==74
+ subprocess.run(['/usr/bin/git','init','-q'],cwd=root,check=True)
+ subprocess.run(['/usr/bin/git','add','-N','-f','--','*.rs'],cwd=root,check=True)
+ print('Inventory-only test fixture: 1266 path names from main extraction, 74 byte-verified paper sources, 1192 current path placeholders. No Rust compilation or extraction.',flush=True)
+ sys.exit(subprocess.run([sys.executable,'-B','-Werror','-m','unittest','-v','test_git_provenance','test_evidence_io','test_codeql_rust_quality'],cwd=root/'artifact').returncode)
