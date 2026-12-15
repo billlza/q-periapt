@@ -1,0 +1,63 @@
+{
+  "head_sha": "85f689e1c11a00ad39fb54002f4ebdb57ea6ebb9",
+  "cache_helper_blob": "639f29094a9291bcdbcb2a7e705abcfe88600e1e",
+  "evidence_reader_blob": "a0358296cc398609c048e56cbcd960ff81fe7d27",
+  "cpython": "3.14.7",
+  "annotation": 3611,
+  "operation": "identity()",
+  "release_sha256": "6e5af5fd8dd18811f37933a8f9be2d27ef64884b32f6f63a1df24d7a6c1299e0",
+  "calls": [
+    {
+      "operation": "resolve",
+      "target_is_jdk": true
+    },
+    {
+      "operation": "snapshot",
+      "maximum": 1048576,
+      "metadata_check": false
+    },
+    {
+      "operation": "open",
+      "leaf": false,
+      "no_follow": true,
+      "directory": true
+    },
+    {
+      "operation": "open",
+      "leaf": false,
+      "no_follow": true,
+      "directory": true
+    },
+    {
+      "operation": "open",
+      "leaf": false,
+      "no_follow": true,
+      "directory": true
+    },
+    {
+      "operation": "open",
+      "leaf": false,
+      "no_follow": true,
+      "directory": true
+    },
+    {
+      "operation": "open",
+      "leaf": false,
+      "no_follow": true,
+      "directory": true
+    },
+    {
+      "operation": "open",
+      "leaf": false,
+      "no_follow": true,
+      "directory": true
+    },
+    {
+      "operation": "open",
+      "leaf": true,
+      "no_follow": true,
+      "directory": false
+    }
+  ],
+  "changed_java_home_refused_before_access": null
+}

@@ -1,0 +1,85 @@
+"""Compare the precise JDK access sequence for one reported CI annotation."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+from unittest.mock import patch
+
+import android_gradle_cache as cache
+import evidence_io
+
+def blob(path):
+    body = path.read_bytes()
+    return hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest()
+
+versions = {
+    "639f29094a9291bcdbcb2a7e705abcfe88600e1e": ("85f689e1c11a00ad39fb54002f4ebdb57ea6ebb9", 1),
+    "a986e84148f35204ea86a6806b82e45324127fc0": ("d9d079f0ec1082af3bbeb2da9ad1e9d1f40c287a", 0),
+}
+helper = blob(Path(cache.__file__))
+head, expected = versions[helper]
+reader = blob(Path(evidence_io.__file__))
+assert reader == "a0358296cc398609c048e56cbcd960ff81fe7d27"
+jdk = Path(os.environ["SETUP_JAVA_HOME"])
+data = (jdk / "release").read_bytes()
+assert hashlib.sha256(data).hexdigest() == "6e5af5fd8dd18811f37933a8f9be2d27ef64884b32f6f63a1df24d7a6c1299e0"
+calls = []
+active = False
+in_jdk_read = False
+
+def observe_frame(frame, event, arg):
+    global in_jdk_read
+    if not active:
+        return
+    if event == "call" and frame.f_code == Path.resolve.__code__:
+        calls.append(dict(operation="resolve", target_is_jdk=frame.f_locals["self"] == jdk))
+    if frame.f_code == evidence_io.read_regular_snapshot.__code__:
+        if event == "call" and frame.f_locals["path"] == jdk / "release":
+            assert not in_jdk_read
+            in_jdk_read = True
+            calls.append(dict(operation="snapshot", maximum=frame.f_locals["maximum"],
+                              metadata_check=frame.f_locals["validate_metadata"] is not None))
+        elif event == "return":
+            in_jdk_read = False
+
+def observe_open(event, args):
+    if active and event == "open":
+        name, _, flags = args
+        if in_jdk_read:
+            calls.append(dict(operation="open", leaf=name == "release",
+                              no_follow=bool(flags & os.O_NOFOLLOW),
+                              directory=bool(flags & os.O_DIRECTORY)))
+
+sys.addaudithook(observe_open)
+sys.setprofile(observe_frame)
+active = True
+identity = cache.identity()
+active = False
+assert identity["jdk_release_sha256"] == hashlib.sha256(data).hexdigest()
+assert sum(c["operation"] == "resolve" for c in calls) == expected
+opens = [c for c in calls if c["operation"] == "open"]
+assert len(opens) == len((jdk / "release").parts)
+assert all(c["no_follow"] for c in opens)
+assert all(c["directory"] for c in opens[:-1])
+assert opens[-1]["leaf"] and not opens[-1]["directory"]
+assert [c["metadata_check"] for c in calls if c["operation"] == "snapshot"] == [expected == 0]
+verified = list(calls)
+mismatch_rejected = None
+if expected == 0:
+    calls.clear()
+    with patch.dict(os.environ, {"JAVA_HOME": str(jdk.parent)}):
+        active = True
+        try:
+            cache.identity()
+        except ValueError as error:
+            assert "differs from setup-java" in str(error)
+            mismatch_rejected = True
+        finally:
+            active = False
+        assert mismatch_rejected is True and not calls
+sys.setprofile(None)
+print(json.dumps(dict(head_sha=head, cache_helper_blob=helper, evidence_reader_blob=reader,
+                      cpython=sys.version.split()[0], annotation=3611, operation="identity()",
+                      release_sha256=identity["jdk_release_sha256"], calls=verified,
+                      changed_java_home_refused_before_access=mismatch_rejected), indent=2))
