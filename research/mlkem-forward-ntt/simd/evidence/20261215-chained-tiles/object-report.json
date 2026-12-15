@@ -1,0 +1,56 @@
+{
+  "original": {
+    "object_sha256": "b4daddbf96cd46983fdf457f37f02c164597b9369b57ab8e4ea488d7516ea585",
+    "forward_ntt": {
+      "instruction_lines": 275,
+      "division": 1,
+      "two_table_permutations": 64
+    },
+    "qpn_inverse": {
+      "instruction_lines": 379,
+      "division": 1,
+      "two_table_permutations": 64
+    },
+    "qpn_dot": {
+      "instruction_lines": 61,
+      "division": 0,
+      "two_table_permutations": 0
+    }
+  },
+  "refactored": {
+    "object_sha256": "98f4cc3d996e6b1d31967c553383a37bd101b9eddca8a9868e776d6050200970",
+    "forward_ntt": {
+      "instruction_lines": 275,
+      "division": 1,
+      "two_table_permutations": 64
+    },
+    "qpn_inverse": {
+      "instruction_lines": 379,
+      "division": 1,
+      "two_table_permutations": 64
+    },
+    "qpn_dot": {
+      "instruction_lines": 61,
+      "division": 0,
+      "two_table_permutations": 0
+    }
+  },
+  "candidate": {
+    "object_sha256": "a7c50c9ee864f4356eeeccd480c8ff96029cb55022904975fe3fa0aeb3445699",
+    "forward_ntt": {
+      "instruction_lines": 278,
+      "division": 0,
+      "two_table_permutations": 32
+    },
+    "qpn_inverse": {
+      "instruction_lines": 374,
+      "division": 0,
+      "two_table_permutations": 32
+    },
+    "qpn_dot": {
+      "instruction_lines": 63,
+      "division": 0,
+      "two_table_permutations": 0
+    }
+  }
+}
