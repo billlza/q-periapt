@@ -1518,6 +1518,120 @@ jobs:
             target/qperiapt-android-aar/q-periapt-android-0.2.1/SHA256SUMS
           if-no-files-found: error
 
+  # Resolve the Maven classpath once without adding a network dependency to the AAR gate.
+  bindings-android-gradle:
+    needs: bindings-android-aar
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      modules_id: ${{ steps.upload_modules.outputs.artifact-id }}
+      modules_sha256: ${{ steps.upload_modules.outputs.artifact-digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: main
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify checkout provenance
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: |
+          actual_commit=$(git rev-parse --verify 'HEAD^{commit}')
+          test "$actual_commit" = "$EXPECTED_COMMIT"
+      - name: Provision hardened proof Python
+        id: proof_python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14.7"
+          check-latest: false
+          update-environment: false
+      - name: Verify hardened proof Python
+        env:
+          QPERIAPT_PYTHON: ${{ steps.proof_python.outputs.python-path }}
+        run: |
+          case "$QPERIAPT_PYTHON" in /*) ;; *) exit 2 ;; esac
+          "$QPERIAPT_PYTHON" -I -S -c 'import sys; raise SystemExit(0 if sys.implementation.name == "cpython" and sys.version_info[:3] == (3, 14, 7) else 2)'
+      - name: Set up Java 21 LTS
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Verify Java 21 LTS
+        run: |
+          test "$(command -v java)" = "$JAVA_HOME/bin/java"
+          test "$(command -v javac)" = "$JAVA_HOME/bin/javac"
+          java -version
+          javac -version
+      - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd # v4.0.4
+        with:
+          packages: platform-tools
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: abi2-android-sdk-021-aar
+          path: target/workflow-artifact/raw
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Strictly extract the same-run Android AAR artifact
+        env:
+          QPERIAPT_PYTHON: ${{ steps.proof_python.outputs.python-path }}
+        run: sh artifact/python-run.sh artifact/workflow_artifact.py android-sdk-021-aar
+      - name: Install pinned Android SDK inputs for installed consumers
+        run: |
+          license_answers=$(printf 'y\n%.0s' {1..64})
+          sdkmanager --licenses <<< "$license_answers" >/dev/null
+          unset license_answers
+          sdkmanager "platforms;android-35" "build-tools;36.0.0" "ndk;29.0.14206865"
+      - name: Qualify the installed SDK and stage only its resolved Gradle modules
+        env:
+          QPERIAPT_PYTHON: ${{ steps.proof_python.outputs.python-path }}
+          EXPECTED_AAR_SHA256: ${{ needs.bindings-android-aar.outputs.aar_sha256 }}
+          EXPECTED_MANIFEST_SHA256: ${{ needs.bindings-android-aar.outputs.manifest_sha256 }}
+        run: |
+          canonical_java_home=$(realpath -e "$JAVA_HOME")
+          export JAVA_HOME="$canonical_java_home"
+          export PATH="$JAVA_HOME/bin:$PATH"
+          aar="$GITHUB_WORKSPACE/target/qperiapt-android-aar/q-periapt-android-0.2.1/q-periapt-android-0.2.1.aar"
+          manifest="$GITHUB_WORKSPACE/target/qperiapt-android-aar/q-periapt-android-0.2.1/MANIFEST.json"
+          wrapper="$GITHUB_WORKSPACE/artifact/android-agp-consumer/gradlew"
+          sh artifact/python-run.sh artifact/android_gradle_cache.py preflight
+          "$wrapper" --version
+          sh artifact/python-run.sh artifact/android_sdk_package.py \
+            --aar "$aar" --manifest "$manifest" \
+            --aar-sha256 "$EXPECTED_AAR_SHA256" \
+            --manifest-sha256 "$EXPECTED_MANIFEST_SHA256" \
+            --sdk "$ANDROID_HOME" --gradle "$wrapper" \
+            --output "$GITHUB_WORKSPACE/target/sdk-android-package"
+          sh artifact/python-run.sh artifact/android_gradle_cache.py produce
+      - name: Transfer only the same-run dependency archive
+        id: upload_modules
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: target/android-gradle-seed/android-sdk-021-modules.zip
+          archive: false
+          if-no-files-found: error
+          retention-days: 7
+      - name: Verify the uploaded dependency identity
+        env:
+          MODULES_ID: ${{ steps.upload_modules.outputs.artifact-id }}
+          MODULES_SHA256: ${{ steps.upload_modules.outputs.artifact-digest }}
+        run: |
+          [[ "$MODULES_ID" =~ ^[1-9][0-9]*$ ]]
+          test "$(sha256sum target/android-gradle-seed/android-sdk-021-modules.zip | cut -d' ' -f1)" = "$MODULES_SHA256"
+      - name: Preserve the online SDK preparation logs and dependency receipt
+        if: always() && hashFiles('target/sdk-android-package/*.stdout') != ''
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: android-sdk-021-gradle-preparation
+          path: |
+            target/sdk-android-package/*.stdout
+            target/sdk-android-package/*.stderr
+            target/sdk-android-package/*.json
+            target/android-gradle-seed/android-sdk-021-modules/SEED.json
+          if-no-files-found: error
+
   # Execute the same four-ABI AAR at the API 23 floor and on API 35 / 16 KiB.
   # Both targets run full and minimal minified AGP consumers on x86_64 ART.
   # The canonical arm64 runtime and physical-device gates remain separate.
@@ -1543,7 +1657,7 @@ jobs:
       QPERIAPT_ANDROID_RUNTIME_PROFILE: ${{ matrix.profile }}
       ANDROID_RUNTIME_IMAGE: ${{ matrix.image }}
       ANDROID_RUNTIME_AVD: ${{ matrix.avd }}
-    needs: bindings-android-aar
+    needs: [bindings-android-aar, bindings-android-gradle]
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -1622,9 +1736,25 @@ jobs:
             "ndk;29.0.14206865" \
             "$ANDROID_RUNTIME_IMAGE"
           test -c /dev/kvm
-      - name: Qualify the installed Maven SDK and prepare the offline AGP toolchain
+      - name: Require the producing job's exact artifact ID and digest
+        env:
+          MODULES_ID: ${{ needs.bindings-android-gradle.outputs.modules_id }}
+          MODULES_SHA256: ${{ needs.bindings-android-gradle.outputs.modules_sha256 }}
+        run: |
+          [[ "$MODULES_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$MODULES_SHA256" =~ ^[0-9a-f]{64}$ ]]
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.bindings-android-gradle.outputs.modules_id }}
+          path: target/android-gradle-incoming
+          skip-decompress: true
+          digest-mismatch: error
+      - name: Restore the verified dependency seed and qualify both Maven SDK consumers offline
         env:
           QPERIAPT_PYTHON: ${{ steps.proof_python.outputs.python-path }}
+          EXPECTED_AAR_SHA256: ${{ needs.bindings-android-aar.outputs.aar_sha256 }}
+          EXPECTED_MANIFEST_SHA256: ${{ needs.bindings-android-aar.outputs.manifest_sha256 }}
+          EXPECTED_MODULES_SHA256: ${{ needs.bindings-android-gradle.outputs.modules_sha256 }}
         run: |
           canonical_java_home=$(realpath -e "$JAVA_HOME")
           export JAVA_HOME="$canonical_java_home"
@@ -1632,12 +1762,13 @@ jobs:
           aar="$GITHUB_WORKSPACE/target/qperiapt-android-aar/q-periapt-android-0.2.1/q-periapt-android-0.2.1.aar"
           manifest="$GITHUB_WORKSPACE/target/qperiapt-android-aar/q-periapt-android-0.2.1/MANIFEST.json"
           wrapper="$GITHUB_WORKSPACE/artifact/android-agp-consumer/gradlew"
+          sh artifact/python-run.sh artifact/android_gradle_cache.py restore
           "$wrapper" --version
           sh artifact/python-run.sh artifact/android_sdk_package.py \
             --aar "$aar" --manifest "$manifest" \
-            --aar-sha256 "$(sha256sum "$aar" | cut -d' ' -f1)" \
-            --manifest-sha256 "$(sha256sum "$manifest" | cut -d' ' -f1)" \
-            --sdk "$ANDROID_HOME" --gradle "$wrapper" \
+            --aar-sha256 "$EXPECTED_AAR_SHA256" \
+            --manifest-sha256 "$EXPECTED_MANIFEST_SHA256" \
+            --sdk "$ANDROID_HOME" --gradle "$wrapper" --offline \
             --output "$GITHUB_WORKSPACE/target/sdk-android-package"
       - name: Create private Android identities and the selected cold AVD
         env:
