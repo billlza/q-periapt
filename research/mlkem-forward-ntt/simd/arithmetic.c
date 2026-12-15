@@ -2,6 +2,7 @@
 /* Only this translation unit uses the selected ISA. All offsets, ranks,
  * shuffles and reduction positions depend exclusively on public indices. */
 #include "arithmetic.h"
+#include "schedule.h"
 #include <string.h>
 
 #if defined(__AVX512BW__)
@@ -69,6 +70,7 @@ static inline vec wide_product(vec y, unsigned k)
 /* The forward input is in [-3328,3328]. The largest seven-layer magnitude
  * is 16117. The interval checker also supplies both endpoints at each index. */
 #define FORWARD(W) do {                                                       \
+    qpn_step(2, W, 2*off, off);                                               \
     vec x = LEFT_##W(a, b), y = RIGHT_##W(a, b);                              \
     vec t = mont(y, load(fw##W##_z + off), load(fw##W##_c + off));            \
     a = FIRST_##W(x + t, x - t);                                              \
@@ -81,6 +83,7 @@ __attribute__((noinline)) int forward_ntt(int16_t p[256])
         unsigned k = 128 / w;
         for (unsigned base = 0; base < 256; base += 2 * w, ++k) {
             for (unsigned i = base; i < base + w; i += LANES) {
+                qpn_step(1, w, i, k);
                 vec x = load(p + i), t = wide_product(load(p + i + w), k);
                 store(p + i, x + t);
                 store(p + i + w, x - t);
@@ -123,6 +126,7 @@ static inline vec inverse_sum(vec sum, unsigned width)
 }
 
 #define INVERSE(W) do {                                                       \
+    qpn_step(4, W, 2*off, off);                                               \
     vec x = LEFT_##W(a, b), y = RIGHT_##W(a, b);                              \
     vec sum = inverse_sum(x + y, W);                                          \
     vec t = mont(y - x, load(iv##W##_z + off), load(iv##W##_c + off));        \
@@ -133,6 +137,7 @@ static inline vec inverse_sum(vec sum, unsigned width)
 void qpn_inverse(int16_t p[256])
 {
     for (unsigned off = 0; off < 128; off += LANES) {
+        qpn_step(5, 0, 2*off, 2*off + LANES);
         vec a = scaled(load(p + 2 * off)), b = scaled(load(p + 2 * off + LANES));
         INVERSE_TILE
         store(p + 2 * off, a);
@@ -142,6 +147,7 @@ void qpn_inverse(int16_t p[256])
         unsigned k = 256 / w - 1;
         for (unsigned base = 0; base < 256; base += 2 * w, --k) {
             for (unsigned i = base; i < base + w; i += LANES) {
+                qpn_step(3, w, i, k);
                 vec x = load(p + i), y = load(p + i + w);
                 store(p + i, inverse_sum(x + y, w));
                 store(p + i + w, wide_product(y - x, k));
@@ -154,11 +160,19 @@ void qpn_inverse(int16_t p[256])
 void qpn_cache(int16_t out[128], const int16_t p[256])
 {
     for (unsigned i = 0; i < 128; i += LANES) {
+        qpn_step(6, LANES, 2*i, i);
+#if LANES == 8 && !defined(QPN_OLD_CACHE)
+        vec odd = (vec)vld2q_s16(p + 2*i).val[1];
+#else
         vec odd = ODD(load(p + 2*i), load(p + 2*i + LANES));
+#endif
         store(out + i, mont(odd, load(cache_z + i), load(cache_c + i)));
     }
 }
 
+#if LANES == 8 && !defined(QPN_OLD_DOT)
+#include "neon_dot.h"
+#else
 static inline acc products(vec x, vec y)
 {
 #if LANES == 32
@@ -182,6 +196,7 @@ void qpn_dot(int16_t out[256], const int16_t *a, const int16_t *b,
         acc even = {0}, odd = {0};
         for (unsigned j = 0; j < rank; ++j) {
             unsigned pos = i + j * 256;
+            qpn_step(7, rank, pos, pos / 2);
             vec x = load(a + pos);
             uacc y = (uacc)load(b + pos);
             halfvec h;
@@ -197,6 +212,8 @@ void qpn_dot(int16_t out[256], const int16_t *a, const int16_t *b,
         store(out + i, hi - high(m, splat(3329)));
     }
 }
+
+#endif
 
 /* Exhaust every signed lane for the public multipliers, including the
  * inverse scale and Montgomery one. The reference uses exact division. */

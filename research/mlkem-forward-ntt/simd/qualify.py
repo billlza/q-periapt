@@ -29,6 +29,8 @@ def module(path):
 
 
 v = module(NTT / "verify.py")
+schedule = module(HERE / "schedule.py")
+ring = module(HERE / "ring.py")
 ranges = module(HERE / "ranges.py")
 layout = module(HERE / "layout.py")
 compare = module(COMP / "compare.py")
@@ -42,7 +44,8 @@ PROFILES = {"avx2": (16, "-mavx2"), "avx512bw": (32, "-mavx512bw"),
 def admit(tmp, target):
     machine = platform.machine()
     if target == "neon":
-        require(machine == "aarch64" and os.uname().sysname == "Linux", "native Linux arm64 required")
+        require((platform.system(), machine) in (("Linux", "aarch64"), ("Darwin", "arm64")),
+                "native AArch64 required")
         return
     require(machine == "x86_64" and os.uname().sysname == "Linux", "native Linux x86-64 required")
     features = ["avx2"]
@@ -62,7 +65,8 @@ def build(tmp, target, checked):
     flags = list(v.FLAGS)
     if target == "neon":
         flags = [f for f in flags if f not in ("-msse2", "-march=x86-64")]
-        flags.append("-march=armv8-a")
+        if platform.system() == "Darwin":
+            flags[flags.index("-shared")] = "-dynamiclib"
     if checked:
         flags.extend(["-fsanitize=undefined", "-fno-sanitize-recover=all"])
     headers = [tmp, HERE, NTT, COMP, v.SYS / "src", v.SYS / "vendor/mlkem-native",
@@ -78,7 +82,9 @@ def build(tmp, target, checked):
     header = tmp / "layout.h"
     header.write_text(layout.generate(lanes))
     arithmetic = tmp / "operators.o"
-    subprocess.run([CC, *flags, isa, *include, "-c", str(HERE / "arithmetic.c"),
+    instrumentation = ["-DQPN_CHECK_SCHEDULE"] if checked else []
+    compile_flags = [f for f in flags if f not in ("-shared", "-dynamiclib")]
+    subprocess.run([CC, *compile_flags, isa, *include, *instrumentation, "-c", str(HERE / "arithmetic.c"),
                     "-o", str(arithmetic)], check=True)
     defs = ["-DQPN_TEST_COUNT_NTT"] if checked else []
     objects = []
@@ -101,12 +107,21 @@ def build(tmp, target, checked):
     if target != "neon":
         profiles["sse2-forward"] = ["-DQPN_SSE_CONTROL", "-DQPN_TEST_MONTGOMERY_NTT",
                                     "-DQPN_TEST_THREE_LAYER_NTT"]
+    else:
+        # Hold forward, inverse and Keccak fixed while varying the two keygen hooks.
+        for label, switches in (("neon-previous", ["-DQPN_OLD_DOT", "-DQPN_OLD_CACHE"]),
+                                ("neon-cache", ["-DQPN_OLD_DOT"]),
+                                ("neon-dot", ["-DQPN_OLD_CACHE"])):
+            obj = tmp / (label + ".o")
+            subprocess.run([CC, *compile_flags, isa, *include, *switches,
+                            "-c", str(HERE / "arithmetic.c"), "-o", str(obj)], check=True)
+            profiles[label] = ["-DQPN_SIMD", str(obj)]
     for name, options in profiles.items():
         path = tmp / (name + ".so")
         subprocess.run([CC, *flags, *include, *defs, str(source), *options, *objects,
                         "-o", str(path)], check=True)
         libs[name] = ct.CDLL(str(path), mode=ct.RTLD_LOCAL)
-    return libs, {"flags": flags, "operator_isa": isa, "shared_defines": defs,
+    return libs, {"flags": flags, "operator_isa": isa, "instrumentation": instrumentation, "shared_defines": defs,
                   "layout_sha256": sha(header), "bridge_sha256": sha(source),
                   "library_sha256": {n: sha(Path(lib._name)) for n, lib in libs.items()}}
 
@@ -259,15 +274,21 @@ def main():
     mode.add_argument("--benchmark", action="store_true")
     args = parser.parse_args()
     target = args.target
-    cpu = min(os.sched_getaffinity(0))
-    os.sched_setaffinity(0, {cpu})
+    if platform.system() == "Darwin":
+        cpu = None
+        model = subprocess.check_output(["/usr/sbin/sysctl", "-n", "machdep.cpu.brand_string"],
+                                        text=True).strip()
+    else:
+        cpu = min(os.sched_getaffinity(0))
+        os.sched_setaffinity(0, {cpu})
+        model = next((line.split(":", 1)[1].strip()
+                      for line in Path("/proc/cpuinfo").read_text().splitlines()
+                      if line.startswith("model name")), platform.machine())
     report = {"identity": identity(), "target": target, "ubsan": args.ubsan,
               "compiler": subprocess.check_output([CC, "--version"], text=True).splitlines()[0],
               "cpu": cpu, "system": platform.system(), "arch": platform.machine(),
               "python": platform.python_version(),
-              "cpu_model": next((line.split(":", 1)[1].strip()
-                                 for line in Path("/proc/cpuinfo").read_text().splitlines()
-                                 if line.startswith("model name")), platform.machine())}
+              "cpu_model": model}
     with tempfile.TemporaryDirectory() as directory:
         tmp = Path(directory)
         admit(tmp, target)
@@ -276,6 +297,12 @@ def main():
         report["forward_polynomials"] = v.check_ntt(lib, montgomery=True)
         report["signed_lane_checks"] = 129 * 65536
         report["operators"] = check_arithmetic(lib)
+        report["ring_cases"] = ring.verify(lib)
+        if args.ubsan:
+            report["public_schedule"] = schedule.verify(lib, PROFILES[target][0])
+        if target == "neon":
+            report["arm_controls"] = {n: check_arithmetic(obj) for n, obj in libs.items()
+                                      if n.startswith("neon-")}
         report["bounds"] = {target: ranges.verify(lib, "montgomery")}
         if target == "avx2" and args.ubsan:
             report["bounds"]["sse2-forward"] = ranges.verify(libs["sse2-forward"], "montgomery")

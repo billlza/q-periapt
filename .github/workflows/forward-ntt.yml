@@ -152,8 +152,16 @@ jobs:
           if-no-files-found: error
 
   neon:
-    name: Qualify AArch64 NEON arithmetic
-    runs-on: ubuntu-24.04-arm
+    name: Qualify AArch64 NEON arithmetic (${{ matrix.runner }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04-arm
+            platform: Linux aarch64
+          - runner: macos-15
+            platform: Darwin arm64
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -171,16 +179,21 @@ jobs:
           EXPECTED_COMMIT: ${{ github.sha }}
         run: |
           set -euo pipefail
-          test "$(uname -sm)" = "Linux aarch64"
+          test "$(uname -sm)" = "${{ matrix.platform }}"
           test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
           mkdir -p target/forward-ntt-neon
           git rev-parse HEAD HEAD^{tree} > target/forward-ntt-neon/revisions.txt
-          cat /proc/cpuinfo > target/forward-ntt-neon/cpuinfo.txt
+          if [ "$(uname -s)" = Darwin ]; then
+            /usr/sbin/sysctl -n machdep.cpu.brand_string > target/forward-ntt-neon/cpuinfo.txt
+          else
+            cat /proc/cpuinfo > target/forward-ntt-neon/cpuinfo.txt
+          fi
           sh artifact/python-run.sh research/mlkem-forward-ntt/simd/qualify.py --target neon --ubsan > target/forward-ntt-neon/ubsan.json
-          sh artifact/python-run.sh research/mlkem-forward-ntt/simd/qualify.py --target neon --benchmark > target/forward-ntt-neon/timings.json
+          sh artifact/python-run.sh research/mlkem-forward-ntt/simd/qualify.py --target neon --benchmark --seed 203030 > target/forward-ntt-neon/timings.json
+          sh artifact/python-run.sh research/mlkem-forward-ntt/simd/qualify.py --target neon --benchmark --seed 203031 > target/forward-ntt-neon/timings-2.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
-          name: forward-ntt-native-neon-${{ github.run_attempt }}
+          name: forward-ntt-native-neon-${{ matrix.runner }}-${{ github.run_attempt }}
           path: target/forward-ntt-neon/
           if-no-files-found: error
