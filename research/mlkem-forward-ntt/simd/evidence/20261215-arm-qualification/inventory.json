@@ -1,0 +1,487 @@
+[
+  {
+    "label": "arm",
+    "path": "arm.zip",
+    "sha256": "4924021383d17c7c36f87493b4dacaff5a85ae09fcf2a17828a93d84f93f284a",
+    "commit": "f92588619dff00874ca528a5f19c26301868fada",
+    "tree": "5259c6453760454aebc4cea4084cf81e38785df8",
+    "merge": "54eb0421b6a8f57ea96ec7bcaf97649922bd59f1",
+    "run": 49444120456,
+    "artifact_id": 16834819707,
+    "artifact_name": "forward-ntt-native-neon-1",
+    "manifest": "b821407610714c048333eb937672a278e492446f8b9734cb079bd78a62a8d678",
+    "schedule": false,
+    "sets": [
+      [
+        "ubsan.json",
+        [
+          "timings.json"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "x86",
+    "path": "x86.zip",
+    "sha256": "c98d3887d53b13eacea226d5cb2809f9dc1548df0fe489f77aa86480d0da716f",
+    "commit": "f92588619dff00874ca528a5f19c26301868fada",
+    "tree": "5259c6453760454aebc4cea4084cf81e38785df8",
+    "merge": "54eb0421b6a8f57ea96ec7bcaf97649922bd59f1",
+    "run": 49444120456,
+    "artifact_id": 16835667067,
+    "artifact_name": "forward-ntt-linux-x86-64",
+    "manifest": "b821407610714c048333eb937672a278e492446f8b9734cb079bd78a62a8d678",
+    "schedule": false,
+    "sets": [
+      [
+        "simd-avx2-ubsan.json",
+        [
+          "simd-avx2-benchmark.json"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "bw",
+    "path": "bw.zip",
+    "sha256": "b6de9ce85b79bd17f170fd99d1aa686805614e8aaadf00e5bced4bbf7ca770fb",
+    "commit": "f92588619dff00874ca528a5f19c26301868fada",
+    "tree": "5259c6453760454aebc4cea4084cf81e38785df8",
+    "merge": "54eb0421b6a8f57ea96ec7bcaf97649922bd59f1",
+    "run": 49444120456,
+    "artifact_id": 16836610813,
+    "artifact_name": "forward-ntt-native-avx512-1",
+    "manifest": "b821407610714c048333eb937672a278e492446f8b9734cb079bd78a62a8d678",
+    "schedule": false,
+    "sets": [
+      [
+        "simd-avx512bw-ubsan.json",
+        [
+          "simd-avx512bw-benchmark.json"
+        ]
+      ],
+      [
+        "paired-ubsan.json",
+        [
+          "paired-benchmark.json"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "arm-initial",
+    "path": "arm-initial.zip",
+    "sha256": "09a2f4263aee26dead68c84547fae3a9a69973660c3ddc23c83fc4d7ce483cfb",
+    "commit": "9d13b401a408e55d7a519a0eeb6ef357abb2e293",
+    "tree": "cbbad044aaa84780e34a6d024ad5c0c53d09c64d",
+    "merge": "4e81dc0da6bb0a78ffecd8767b6bf260c144edb8",
+    "run": 49455962526,
+    "artifact_id": 16839879502,
+    "artifact_name": "forward-ntt-native-neon-ubuntu-24.04-arm-1",
+    "status": "failed-ubsan",
+    "job": 152240913223,
+    "sets": []
+  },
+  {
+    "label": "x86-initial",
+    "path": "x86-initial.zip",
+    "sha256": "847cea956ad64f74c161bc4eb3794552665fced73d0861f1ee9c9268d304ad0f",
+    "commit": "9d13b401a408e55d7a519a0eeb6ef357abb2e293",
+    "tree": "cbbad044aaa84780e34a6d024ad5c0c53d09c64d",
+    "merge": "4e81dc0da6bb0a78ffecd8767b6bf260c144edb8",
+    "run": 49455962526,
+    "artifact_id": 16840560860,
+    "artifact_name": "forward-ntt-linux-x86-64",
+    "manifest": "a8991608157edd6e876d169cfed2fa6c1b2bf916c1a6810db28ba1d3d7f45af8",
+    "schedule": true,
+    "sets": [
+      [
+        "simd-avx2-ubsan.json",
+        [
+          "simd-avx2-benchmark.json"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "bw-initial",
+    "path": "bw-initial.zip",
+    "sha256": "9004d2b2dac8a18ebfb75093992457c388ffaa257f12ed560bec540bd26e6ea9",
+    "commit": "9d13b401a408e55d7a519a0eeb6ef357abb2e293",
+    "tree": "cbbad044aaa84780e34a6d024ad5c0c53d09c64d",
+    "merge": "4e81dc0da6bb0a78ffecd8767b6bf260c144edb8",
+    "run": 49455962526,
+    "artifact_id": 16841420116,
+    "artifact_name": "forward-ntt-native-avx512-1",
+    "manifest": "a8991608157edd6e876d169cfed2fa6c1b2bf916c1a6810db28ba1d3d7f45af8",
+    "schedule": true,
+    "sets": [
+      [
+        "simd-avx512bw-ubsan.json",
+        [
+          "simd-avx512bw-benchmark.json"
+        ]
+      ],
+      [
+        "paired-ubsan.json",
+        [
+          "paired-benchmark.json"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "arm-new",
+    "path": "arm-new.zip",
+    "sha256": "489c7568adcc259055fa8e6afd1e8ba5d14b29c01bf5b5cd542140aef2f87d31",
+    "commit": "72a389c4b462a7a4d20f52cb38e491b74693985f",
+    "tree": "c07ec140ebc82ab467bf219065d7cf9576349f04",
+    "merge": "876cabc6e62eadd9cf64b0e6f2ad976cd83f766d",
+    "run": 49456321962,
+    "artifact_id": 16841280359,
+    "artifact_name": "forward-ntt-native-neon-ubuntu-24.04-arm-1",
+    "manifest": "4c07dece98bea360dd440b7fc1d451584191c7e9e94db29734d5a380b04f7582",
+    "schedule": true,
+    "sets": [
+      [
+        "ubsan.json",
+        [
+          "timings.json",
+          "timings-2.json"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "x86-new",
+    "path": "x86-new.zip",
+    "sha256": "7ede4527fcd61ccd4c148cbb89d837bd115536a5d4d84c49924e0a29dedba1d4",
+    "commit": "72a389c4b462a7a4d20f52cb38e491b74693985f",
+    "tree": "c07ec140ebc82ab467bf219065d7cf9576349f04",
+    "merge": "876cabc6e62eadd9cf64b0e6f2ad976cd83f766d",
+    "run": 49456321962,
+    "artifact_id": 16840058939,
+    "artifact_name": "forward-ntt-linux-x86-64",
+    "manifest": "4c07dece98bea360dd440b7fc1d451584191c7e9e94db29734d5a380b04f7582",
+    "schedule": true,
+    "sets": [
+      [
+        "simd-avx2-ubsan.json",
+        [
+          "simd-avx2-benchmark.json"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "bw-new",
+    "path": "bw-new.zip",
+    "sha256": "623738090dfd7883e5d8ea49b6c53ed7768a5139122f0b6a83e541fc81703b1a",
+    "commit": "72a389c4b462a7a4d20f52cb38e491b74693985f",
+    "tree": "c07ec140ebc82ab467bf219065d7cf9576349f04",
+    "merge": "876cabc6e62eadd9cf64b0e6f2ad976cd83f766d",
+    "run": 49456321962,
+    "artifact_id": 16839379623,
+    "artifact_name": "forward-ntt-native-avx512-1",
+    "manifest": "4c07dece98bea360dd440b7fc1d451584191c7e9e94db29734d5a380b04f7582",
+    "schedule": true,
+    "sets": [
+      [
+        "simd-avx512bw-ubsan.json",
+        [
+          "simd-avx512bw-benchmark.json"
+        ]
+      ],
+      [
+        "paired-ubsan.json",
+        [
+          "paired-benchmark.json"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "arm-current",
+    "path": "arm-current.zip",
+    "sha256": "a40e996b4fa85519d331268bd58d4e925354305fb2cff59ee46a9d60be70d248",
+    "commit": "0b76a46019ae1574524c4b1d8d4b51a3db86ad41",
+    "tree": "9713a3b098236e88709e53212f37ee671e4fbb40",
+    "merge": "964ed8c28b87287ff20ca8581d4d2c959aec3423",
+    "run": 49457125087,
+    "artifact_id": 16840616835,
+    "artifact_name": "forward-ntt-native-neon-ubuntu-24.04-arm-1",
+    "manifest": "b63f7f65377a52aa751f061ea4cdbe994c697564ae9fec8a972781b4685c7065",
+    "schedule": true,
+    "sets": [
+      [
+        "ubsan.json",
+        [
+          "timings.json",
+          "timings-2.json"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "x86-current",
+    "path": "x86-current.zip",
+    "sha256": "2b212d9bbe5c50b8253582e65512b45ef2a686489b6506eb53ce5766e138da99",
+    "commit": "0b76a46019ae1574524c4b1d8d4b51a3db86ad41",
+    "tree": "9713a3b098236e88709e53212f37ee671e4fbb40",
+    "merge": "964ed8c28b87287ff20ca8581d4d2c959aec3423",
+    "run": 49457125087,
+    "artifact_id": 16840059877,
+    "artifact_name": "forward-ntt-linux-x86-64",
+    "manifest": "b63f7f65377a52aa751f061ea4cdbe994c697564ae9fec8a972781b4685c7065",
+    "schedule": true,
+    "sets": [
+      [
+        "simd-avx2-ubsan.json",
+        [
+          "simd-avx2-benchmark.json"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "bw-current",
+    "path": "bw-current.zip",
+    "sha256": "609703d2f7d22c8d708112895cb60a7e8ab437dc7a716f59ac60547eff4de7fa",
+    "commit": "0b76a46019ae1574524c4b1d8d4b51a3db86ad41",
+    "tree": "9713a3b098236e88709e53212f37ee671e4fbb40",
+    "merge": "964ed8c28b87287ff20ca8581d4d2c959aec3423",
+    "run": 49457125087,
+    "artifact_id": 16840936269,
+    "artifact_name": "forward-ntt-native-avx512-1",
+    "manifest": "b63f7f65377a52aa751f061ea4cdbe994c697564ae9fec8a972781b4685c7065",
+    "schedule": true,
+    "sets": [
+      [
+        "simd-avx512bw-ubsan.json",
+        [
+          "simd-avx512bw-benchmark.json"
+        ]
+      ],
+      [
+        "paired-ubsan.json",
+        [
+          "paired-benchmark.json"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "arm-final",
+    "path": "arm-final.zip",
+    "sha256": "346754579ba0dea8d062d1055937b647b3cbcc3b96e905eb13f91c9da491dd43",
+    "commit": "194154cae036ed146f54ede2367b25ca138332b4",
+    "tree": "8e494fca1e3236984f0fc701b214b7d5f0a4acb7",
+    "merge": "717dd5e0455fbad5233bfd42d5d9a8bcf586cd39",
+    "run": 49457769511,
+    "artifact_id": 16841681079,
+    "artifact_name": "forward-ntt-native-neon-ubuntu-24.04-arm-1",
+    "manifest": "de7ffc4623bf2945799b5aaa168a150b215651eabea8c3e9662ec550bc2e14ce",
+    "schedule": true,
+    "sets": [
+      [
+        "ubsan.json",
+        [
+          "timings.json",
+          "timings-2.json"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "x86-final",
+    "path": "x86-final.zip",
+    "sha256": "b12dcb213c4a0df8e3bca267c7f1abca9bdb4e0cad9a5e1cf046b634ba8f85ca",
+    "commit": "194154cae036ed146f54ede2367b25ca138332b4",
+    "tree": "8e494fca1e3236984f0fc701b214b7d5f0a4acb7",
+    "merge": "717dd5e0455fbad5233bfd42d5d9a8bcf586cd39",
+    "run": 49457769511,
+    "artifact_id": 16841232246,
+    "artifact_name": "forward-ntt-linux-x86-64",
+    "manifest": "de7ffc4623bf2945799b5aaa168a150b215651eabea8c3e9662ec550bc2e14ce",
+    "schedule": true,
+    "sets": [
+      [
+        "simd-avx2-ubsan.json",
+        [
+          "simd-avx2-benchmark.json"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "bw-final",
+    "path": "bw-final.zip",
+    "sha256": "2813f9e5a68a342c7a4de76ef2838483cb2ebe85c35fd78eb1a05c296daba677",
+    "commit": "194154cae036ed146f54ede2367b25ca138332b4",
+    "tree": "8e494fca1e3236984f0fc701b214b7d5f0a4acb7",
+    "merge": "717dd5e0455fbad5233bfd42d5d9a8bcf586cd39",
+    "run": 49457769511,
+    "artifact_id": 16840637670,
+    "artifact_name": "forward-ntt-native-avx512-1",
+    "manifest": "de7ffc4623bf2945799b5aaa168a150b215651eabea8c3e9662ec550bc2e14ce",
+    "schedule": true,
+    "sets": [
+      [
+        "simd-avx512bw-ubsan.json",
+        [
+          "simd-avx512bw-benchmark.json"
+        ]
+      ],
+      [
+        "paired-ubsan.json",
+        [
+          "paired-benchmark.json"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "amd-final",
+    "path": "amd-final",
+    "sha256": {
+      "avx2-benchmark.json": "bc73b0c4993d0563776fd478bd95cdce73d2486fa556a6a5d5af10f340ebca25",
+      "avx2-ubsan.json": "507260f23e6263f33cc1b94a0b547e3499779df7772fe2247784d84913efb73d",
+      "avx512bw-benchmark.json": "ac08d97337c973fd14dd0205958d972597055e0e4342a476f7ae444b8d29c859",
+      "avx512bw-ubsan.json": "f900a1898287d3b6fae3a1a84c4748945917b21fe607fc92dde635dcc8485a90",
+      "matched-benchmark.json": "bab84c399ce1c322b474e76ec7aefc447c17566b9e953f862f075b6fed0b9022",
+      "matched-ubsan.json": "67c3a256cdb019c1184e01534fc030d9be2774cbbaeeac52aea0f61f656dad26"
+    },
+    "commit": "194154cae036ed146f54ede2367b25ca138332b4",
+    "tree": "8e494fca1e3236984f0fc701b214b7d5f0a4acb7",
+    "manifest": "de7ffc4623bf2945799b5aaa168a150b215651eabea8c3e9662ec550bc2e14ce",
+    "schedule": true,
+    "sets": [
+      [
+        "avx2-ubsan.json",
+        [
+          "avx2-benchmark.json"
+        ]
+      ],
+      [
+        "avx512bw-ubsan.json",
+        [
+          "avx512bw-benchmark.json"
+        ]
+      ],
+      [
+        "matched-ubsan.json",
+        [
+          "matched-benchmark.json"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "amd-current",
+    "path": "amd-current",
+    "sha256": {
+      "avx2-benchmark.json": "71af11e0e98419d617946b11c0cfae5345328cac9172ddf29cb4f765fd30b834",
+      "avx2-ubsan.json": "d40d1b9896b93b6b209eda55e20c6f15fbfae5340f6ecec56a7be118c910c21e",
+      "avx512bw-benchmark.json": "2f004c50d208dd3e92042a300f0fce639600051c8d229a02ed0ae3cd437189fd",
+      "avx512bw-ubsan.json": "ee5bec2bb606d9e85a72d007fd192c45475557f22e79092ebca997feb9ae2353",
+      "matched-benchmark.json": "cfcbfb5dad8b0240b5f91b789427416f2722166f6ba76617831e956f3e525db1",
+      "matched-ubsan.json": "2ed1cdadf091d69aad287161f829f675decbf8f9cf08a3cda0c33040a93c6476"
+    },
+    "commit": "0b76a46019ae1574524c4b1d8d4b51a3db86ad41",
+    "tree": "9713a3b098236e88709e53212f37ee671e4fbb40",
+    "manifest": "b63f7f65377a52aa751f061ea4cdbe994c697564ae9fec8a972781b4685c7065",
+    "schedule": true,
+    "sets": [
+      [
+        "avx2-ubsan.json",
+        [
+          "avx2-benchmark.json"
+        ]
+      ],
+      [
+        "avx512bw-ubsan.json",
+        [
+          "avx512bw-benchmark.json"
+        ]
+      ],
+      [
+        "matched-ubsan.json",
+        [
+          "matched-benchmark.json"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "amd-initial",
+    "path": "amd-initial",
+    "sha256": {
+      "avx2-timing.json": "89a31caa9498360190da8ff8b155affb4692afaf1e61e2782f2ce9b77c2d68dc",
+      "avx2-ubsan.json": "ca99e01794a59082eb495329a31ff57efc027585854f0c74aeae8fcdeaac7ca4",
+      "avx512bw-timing.json": "71c35adfb01c038fcfaf27a3683b7bd9cf7d14227485b34c998b6015dc77bea4",
+      "avx512bw-ubsan.json": "326be95cf24f5ce627a8160435ee70c4a56bfec28947504f98675d6d06b38272",
+      "matched-benchmark.json": "ee70f97a4fcbb5529305b12ec0bf7f12dbe8b0bf686ba89f0caeede4915b533f",
+      "matched-ubsan.json": "96d5191cc5efb2f916f695095cf0e245019899dd32030d948ea6dac749f34ce7"
+    },
+    "commit": "9d13b401a408e55d7a519a0eeb6ef357abb2e293",
+    "tree": "cbbad044aaa84780e34a6d024ad5c0c53d09c64d",
+    "manifest": "a8991608157edd6e876d169cfed2fa6c1b2bf916c1a6810db28ba1d3d7f45af8",
+    "schedule": true,
+    "sets": [
+      [
+        "avx2-ubsan.json",
+        [
+          "avx2-timing.json"
+        ]
+      ],
+      [
+        "avx512bw-ubsan.json",
+        [
+          "avx512bw-timing.json"
+        ]
+      ],
+      [
+        "matched-ubsan.json",
+        [
+          "matched-benchmark.json"
+        ]
+      ]
+    ]
+  },
+  {
+    "label": "amd",
+    "path": "amd",
+    "sha256": {
+      "avx2-benchmark.json": "c03bc91b4b79a78fb37d2cf0032c907ff612796d6d86e854e30efcd9bf3b0619",
+      "avx2-ubsan.json": "1bd44236a1fb6e99a38deae866c58cb41bfbdb764fd55b23bcdcb8a1f7e79cc0",
+      "avx512bw-benchmark.json": "a572f7bd465300764f3e35b1a6c8bd46333a449874f7d35a41d32ccaaa33ab6b",
+      "avx512bw-ubsan.json": "9275aef9cfee4cc5c44a6b1d5069c8397ac3e1fc28aed1ad3201c6650e6b38d6",
+      "matched-benchmark.json": "5c9b59ddf18900e398771ddc130e1e459e51d02d4fd3f46a3c09b84e16a2023a",
+      "matched-ubsan.json": "7f79e5010a0bc817d6d899d92bfefec006ccd869e824fe4e133493a0c91e0afa"
+    },
+    "commit": "72a389c4b462a7a4d20f52cb38e491b74693985f",
+    "tree": "c07ec140ebc82ab467bf219065d7cf9576349f04",
+    "manifest": "4c07dece98bea360dd440b7fc1d451584191c7e9e94db29734d5a380b04f7582",
+    "schedule": true,
+    "sets": [
+      [
+        "avx2-ubsan.json",
+        [
+          "avx2-benchmark.json"
+        ]
+      ],
+      [
+        "avx512bw-ubsan.json",
+        [
+          "avx512bw-benchmark.json"
+        ]
+      ],
+      [
+        "matched-ubsan.json",
+        [
+          "matched-benchmark.json"
+        ]
+      ]
+    ]
+  }
+]
