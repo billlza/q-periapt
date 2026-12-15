@@ -1,0 +1,204 @@
+{
+  "repository": "billlza/q-periapt",
+  "observed_utc": "2026-12-14T23:48:30Z",
+  "before_sha256": "89384b23fb1bd635a5f6eaaac4868e2b66d6315850fa7c774d3be520a9d3922b",
+  "source": "GitHub REST GET actions/runs/{id} and actions/runs/{id}/jobs?per_page=100. The post-state does not promote these cancelled workflows to passes.",
+  "runs": [
+    {
+      "id": 49383006591,
+      "head_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+      "attempt": 1,
+      "event": "pull_request",
+      "updated_at": "2026-12-14T23:44:29Z",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "unchanged_successes": 62,
+      "unchanged_required_successes": 33,
+      "changed_previous_successes": [],
+      "cancelled": [
+        {
+          "id": 151986454383,
+          "name": "continuity-spqr-reference (macos-15)",
+          "pre": "queued",
+          "runner": "",
+          "steps": 0
+        },
+        {
+          "id": 151998296470,
+          "name": "continuity-android-aar-arm64",
+          "pre": "queued",
+          "runner": "",
+          "steps": 0
+        },
+        {
+          "id": 151998296491,
+          "name": "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+          "pre": "queued",
+          "runner": "",
+          "steps": 0
+        },
+        {
+          "id": 151998296598,
+          "name": "continuity-installed-kotlin-release",
+          "pre": "queued",
+          "runner": "",
+          "steps": 0
+        },
+        {
+          "id": 151998296604,
+          "name": "continuity-installed-swift-release",
+          "pre": "queued",
+          "runner": "",
+          "steps": 0
+        },
+        {
+          "id": 151998296606,
+          "name": "continuity-installed-android-release",
+          "pre": "queued",
+          "runner": "",
+          "steps": 0
+        },
+        {
+          "id": 151998296609,
+          "name": "continuity-installed-android-debug",
+          "pre": "queued",
+          "runner": "",
+          "steps": 0
+        },
+        {
+          "id": 151998296623,
+          "name": "continuity-installed-swift-debug",
+          "pre": "queued",
+          "runner": "",
+          "steps": 0
+        },
+        {
+          "id": 151998296719,
+          "name": "continuity-installed-kotlin-debug",
+          "pre": "queued",
+          "runner": "",
+          "steps": 0
+        },
+        {
+          "id": 152125723979,
+          "name": "continuity-installed-coverage",
+          "pre": "unmaterialized",
+          "runner": null,
+          "steps": 0
+        }
+      ],
+      "main_run": {
+        "id": 49406454452,
+        "sha": "cbd9a1593302378f09815933f763c035d0080ae0",
+        "status": "queued",
+        "conclusion": null
+      }
+    },
+    {
+      "id": 49383006671,
+      "head_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+      "attempt": 1,
+      "event": "pull_request",
+      "updated_at": "2026-12-14T23:44:57Z",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "unchanged_successes": 7,
+      "unchanged_required_successes": 0,
+      "changed_previous_successes": [],
+      "cancelled": [
+        {
+          "id": 151986441529,
+          "name": "account-validation (macos-15, arm64)",
+          "pre": "queued",
+          "runner": "",
+          "steps": 0
+        },
+        {
+          "id": 151986441819,
+          "name": "root-unactivated / root (macos-15, arm64)",
+          "pre": "queued",
+          "runner": "",
+          "steps": 0
+        },
+        {
+          "id": 151986441936,
+          "name": "root-continuation / root (macos-15, arm64)",
+          "pre": "queued",
+          "runner": "",
+          "steps": 0
+        }
+      ],
+      "main_run": {
+        "id": 49406454557,
+        "sha": "cbd9a1593302378f09815933f763c035d0080ae0",
+        "status": "queued",
+        "conclusion": null
+      }
+    },
+    {
+      "id": 49382994192,
+      "head_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+      "attempt": 1,
+      "event": "push",
+      "updated_at": "2026-12-14T23:47:24Z",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "unchanged_successes": 5,
+      "unchanged_required_successes": 0,
+      "changed_previous_successes": [],
+      "cancelled": [
+        {
+          "id": 151986395322,
+          "name": "account-exchange (macos-15, arm64)",
+          "pre": "queued",
+          "runner": "",
+          "steps": 0
+        },
+        {
+          "id": 151986395407,
+          "name": "account-validation (macos-15, arm64)",
+          "pre": "queued",
+          "runner": "",
+          "steps": 0
+        },
+        {
+          "id": 151986395477,
+          "name": "root-unactivated / root (macos-15, arm64)",
+          "pre": "queued",
+          "runner": "",
+          "steps": 0
+        },
+        {
+          "id": 151986395503,
+          "name": "root-winner / root (macos-15, arm64)",
+          "pre": "queued",
+          "runner": "",
+          "steps": 0
+        },
+        {
+          "id": 151986395578,
+          "name": "root-continuation / root (macos-15, arm64)",
+          "pre": "queued",
+          "runner": "",
+          "steps": 0
+        }
+      ],
+      "main_run": {
+        "id": 49406454557,
+        "sha": "cbd9a1593302378f09815933f763c035d0080ae0",
+        "status": "queued",
+        "conclusion": null
+      }
+    }
+  ],
+  "retained": {
+    "id": 49382994117,
+    "status": "in_progress",
+    "active": [
+      [
+        151986395367,
+        "bootstrap (macos-15, arm64, source)"
+      ]
+    ]
+  }
+}

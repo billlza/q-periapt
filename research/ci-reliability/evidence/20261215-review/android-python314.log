@@ -1,0 +1,24 @@
++ cd src
++ sha256sum /workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/python/cpython-3.14.7-linux-x86_64-gnu/bin/python3.14 .github/workflows/ci.yml artifact/android_gradle_cache.py artifact/test_android_gradle_cache.py artifact/test_proof_to_byte_release.py
+1747426f232ecbe022fc83eef7e56ccedcb9841c3acea82c43f1f6a013c05027  /workspace/scratch/0247e5508a37/codeql-max-round2/cache-improvement/python/cpython-3.14.7-linux-x86_64-gnu/bin/python3.14
+23e4fb6a8a3a9c1dba72c1962a4aeca29c4607840f9701ef403be10015abd802  .github/workflows/ci.yml
+3aa7172c49b5b5e773db8156c044d40470dff145ec3defac158bf74740dbcddc  artifact/android_gradle_cache.py
+1b6af6cd2995ea048768357a0d07b190a8c3ccd7766b2690feb24fdfcb7a4244  artifact/test_android_gradle_cache.py
+89ca3eabdae8b37baa08c22c1b2af9e5119871dc91ea660af42f88b6ccf3b779  artifact/test_proof_to_byte_release.py
++ sh artifact/python-run.sh -c 'import sys; print(sys.version); assert sys.version_info[:3] == (3, 14, 7)'
+3.14.7 (main, Sep 29 2026, 15:01:40) [Clang 22.1.3 ]
++ sh artifact/python-run.sh -m unittest -v artifact/test_android_gradle_cache.py
+test_another_run_commit_or_aar_changes_the_required_receipt (artifact.test_android_gradle_cache.GradleCacheTests.test_another_run_commit_or_aar_changes_the_required_receipt) ... ok
+test_archive_hardlink_and_rebound_destination_are_rejected (artifact.test_android_gradle_cache.GradleCacheTests.test_archive_hardlink_and_rebound_destination_are_rejected) ... ok
+test_existing_consumer_cache_is_never_merged (artifact.test_android_gradle_cache.GradleCacheTests.test_existing_consumer_cache_is_never_merged) ... ok
+test_linked_entries_and_ambient_read_only_cache_are_rejected (artifact.test_android_gradle_cache.GradleCacheTests.test_linked_entries_and_ambient_read_only_cache_are_rejected) ... ok
+test_missing_metadata_local_aar_locks_and_unexpected_roots_are_rejected (artifact.test_android_gradle_cache.GradleCacheTests.test_missing_metadata_local_aar_locks_and_unexpected_roots_are_rejected) ... ok
+test_project_or_jdk_changes_are_rejected (artifact.test_android_gradle_cache.GradleCacheTests.test_project_or_jdk_changes_are_rejected) ... ok
+test_repacked_cache_with_changed_module_fails_file_digest_check (artifact.test_android_gradle_cache.GradleCacheTests.test_repacked_cache_with_changed_module_fails_file_digest_check) ... ok
+test_round_trip_only_modules_and_metadata (artifact.test_android_gradle_cache.GradleCacheTests.test_round_trip_only_modules_and_metadata) ... ok
+test_wrong_digest_malformed_digest_and_extra_transport_are_rejected_before_restore (artifact.test_android_gradle_cache.GradleCacheTests.test_wrong_digest_malformed_digest_and_extra_transport_are_rejected_before_restore) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.090s
+
+OK

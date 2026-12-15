@@ -1,0 +1,9 @@
+# CI and fixture review records — 15 December 2026
+
+The queue snapshots retain the before/after state of three superseded PR 240 workflows canceled after that PR had merged. Their 74 successful jobs, including the 33 required contexts, retain their original IDs and conclusions. Seventeen queued macOS jobs were canceled. No result was transferred to a different source commit or event. The independent interoperability workflow continued running.
+
+`fixture-alert-review.json` is the reviewing assistant's observation record. Each of the eight alert pages was inspected individually, its stated test context checked against source, its specific rationale recorded in GitHub, and its closed state confirmed through the displayed Reopen alert action. It is not a raw GitHub API response. The complete source-based review is retained at commit `b0850fa98bff6658274dfb06c379db3154b8949f` under `research/continuity-identity-candidate/evidence/20261214-fixture-path-review`. The other thirteen locations were strengthened in code and await fresh hosted analysis.
+
+`android-python-original-sarif.zip` preserves the original, unchanged GitHub artifact 16827440960 from CodeQL run 49425705689. Its digest is `7d6217a62dea0a5279b9cab3c020fe745fbfdebbaeaeec43e28eeb7d58e5d29f`. It analyzed merge `c2af15e91e0505a72f6c9feb143964ec292dcc91`, tree `44e66c2b4dd800f2adb4aafe848a6f2dcfb6020e`, and produced alert 3611 for PR 244 head `85f689e1c11a00ad39fb54002f4ebdb57ea6ebb9`. The separate corrective commit is `d9d079f0ec1082af3bbeb2da9ad1e9d1f40c287a`; this record makes no claim about its still-pending hosted result.
+
+`android-python314.log` retains the original nine helper tests before the correction. The correction's 104-test run and JDK alias checks are retained with the corrective commit. These historical and corrected test results keep their separate source bindings.

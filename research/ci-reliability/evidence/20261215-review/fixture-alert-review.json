@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "repository": "billlza/q-periapt",
+  "reviewed_head": "b0850fa98bff6658274dfb06c379db3154b8949f",
+  "reviewed_tree": "88dcd0a4090b829a3f214dfe27c58dd893ac0aab",
+  "source_review_evidence": "research/continuity-identity-candidate/evidence/20261214-fixture-path-review",
+  "record_kind": "assistant observation of each GitHub alert page and its confirmed Reopen alert / dismissed state",
+  "observation_window_utc": [
+    "2026-12-15T00:10:00Z",
+    "2026-12-15T00:22:00Z"
+  ],
+  "alerts": [
+    {
+      "id": 986,
+      "url": "https://github.com/billlza/q-periapt/security/code-scanning/986",
+      "state_observed": "dismissed",
+      "reason_selected": "used in tests",
+      "review_context": "fixed marker read before publication must return OS NotFound in a fresh private fixture; no bytes consumed"
+    },
+    {
+      "id": 987,
+      "url": "https://github.com/billlza/q-periapt/security/code-scanning/987",
+      "state_observed": "dismissed",
+      "reason_selected": "used in tests",
+      "review_context": "fixed marker read after writing the unpublished file must still return OS NotFound; no bytes consumed"
+    },
+    {
+      "id": 1102,
+      "url": "https://github.com/billlza/q-periapt/security/code-scanning/1102",
+      "state_observed": "dismissed",
+      "reason_selected": "used in tests",
+      "review_context": "move the fixed enrollment record to its retained leaf inside the same new private fixture for the lost-record control"
+    },
+    {
+      "id": 1111,
+      "url": "https://github.com/billlza/q-periapt/security/code-scanning/1111",
+      "state_observed": "dismissed",
+      "reason_selected": "used in tests",
+      "review_context": "the retained destination is a fixed leaf inside that new private fixture"
+    },
+    {
+      "id": 1094,
+      "url": "https://github.com/billlza/q-periapt/security/code-scanning/1094",
+      "state_observed": "dismissed",
+      "reason_selected": "used in tests",
+      "review_context": "fixed enrollment metadata must remain absent after Peer.open refuses a lost active record"
+    },
+    {
+      "id": 1103,
+      "url": "https://github.com/billlza/q-periapt/security/code-scanning/1103",
+      "state_observed": "dismissed",
+      "reason_selected": "used in tests",
+      "review_context": "restore the original saved enrollment record inside the same fresh private fixture"
+    },
+    {
+      "id": 1112,
+      "url": "https://github.com/billlza/q-periapt/security/code-scanning/1112",
+      "state_observed": "dismissed",
+      "reason_selected": "used in tests",
+      "review_context": "the restore destination is the original fixed enrollment leaf inside that fixture"
+    },
+    {
+      "id": 3516,
+      "url": "https://github.com/billlza/q-periapt/security/code-scanning/3516",
+      "state_observed": "dismissed",
+      "reason_selected": "used in tests",
+      "review_context": "create an exclusive nonrecursive 0700 test export at explicit CI workspace destinations; existing paths fail"
+    }
+  ],
+  "not_modified": [
+    "query selection",
+    "source inventory",
+    "source test controls",
+    "SARIF bytes"
+  ],
+  "code_repairs": "The thirteen separately modified paths still require a fresh hosted scan; these dispositions do not certify that scan."
+}

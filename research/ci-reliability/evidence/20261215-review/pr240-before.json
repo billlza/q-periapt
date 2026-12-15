@@ -1,0 +1,431 @@
+{
+  "repository": "billlza/q-periapt",
+  "pr": 240,
+  "merged_at": "2026-12-14T22:15:15Z",
+  "before_state_window_utc": [
+    "2026-12-14T23:40:30Z",
+    "2026-12-14T23:43:19Z"
+  ],
+  "basis": "GET pulls/240, git/commits/{sha}, actions/runs/{id}, actions/runs/{id}/jobs?per_page=100, actions/jobs/{id}/logs, branches/main and commits/{head}/check-runs?per_page=100 pages 1 and 2. Only pre-cancellation states shown. Job counts are snapshots. No conclusion is transferred between commits or events.",
+  "commits": [
+    {
+      "role": "head",
+      "sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+      "tree": "f844fad22f7c597701b8fcd7393578d32d074171",
+      "parents": [
+        "0c1ea5c1a1726481b9c33744c98315e1a278e1a8"
+      ]
+    },
+    {
+      "role": "pr_test_merge",
+      "sha": "698d5e3e8724f0d489ea17042a77296d3c2c01bc",
+      "tree": "f844fad22f7c597701b8fcd7393578d32d074171",
+      "parents": [
+        "76519b35dcc960c4266d757939a327fed090562f",
+        "6aec95da7cd60236b869e738ec2137d0471cbeb5"
+      ]
+    },
+    {
+      "role": "main_after_merge",
+      "sha": "cbd9a1593302378f09815933f763c035d0080ae0",
+      "tree": "f844fad22f7c597701b8fcd7393578d32d074171",
+      "parents": [
+        "76519b35dcc960c4266d757939a327fed090562f",
+        "6aec95da7cd60236b869e738ec2137d0471cbeb5"
+      ]
+    }
+  ],
+  "required_on_pr": {
+    "app_id": 15368,
+    "conclusion": "success",
+    "columns": [
+      "id",
+      "name",
+      "completed_at"
+    ],
+    "jobs": [
+      [
+        151986453585,
+        "abi2-linux-package (ubuntu-22.04, x86_64-unknown-linux-gnu)",
+        "2026-12-14T20:30:55Z"
+      ],
+      [
+        151986453212,
+        "abi2-linux-package (ubuntu-22.04-arm, aarch64-unknown-linux-gnu)",
+        "2026-12-14T20:26:25Z"
+      ],
+      [
+        151986454017,
+        "audit",
+        "2026-12-14T21:10:50Z"
+      ],
+      [
+        151986454167,
+        "bindings-kotlin",
+        "2026-12-14T20:35:50Z"
+      ],
+      [
+        151986454103,
+        "bindings-swift",
+        "2026-12-14T21:48:48Z"
+      ],
+      [
+        151986453672,
+        "bindings-wasm",
+        "2026-12-14T20:41:07Z"
+      ],
+      [
+        151986453935,
+        "cross (aarch64-unknown-linux-gnu)",
+        "2026-12-14T20:34:14Z"
+      ],
+      [
+        151986453896,
+        "cross (riscv64gc-unknown-linux-gnu)",
+        "2026-12-14T20:34:37Z"
+      ],
+      [
+        151986453880,
+        "cross (wasm32-unknown-unknown)",
+        "2026-12-14T20:33:14Z"
+      ],
+      [
+        151986453980,
+        "cross (x86_64-unknown-linux-gnu)",
+        "2026-12-14T20:32:33Z"
+      ],
+      [
+        151986454063,
+        "cross-compiler (beta)",
+        "2026-12-14T20:50:02Z"
+      ],
+      [
+        151986453876,
+        "cross-compiler (nightly)",
+        "2026-12-14T20:46:57Z"
+      ],
+      [
+        151986453857,
+        "cross-compiler (stable)",
+        "2026-12-14T20:30:14Z"
+      ],
+      [
+        151986454386,
+        "feature-fence",
+        "2026-12-14T21:03:22Z"
+      ],
+      [
+        151986453280,
+        "formal-easycrypt",
+        "2026-12-14T20:27:50Z"
+      ],
+      [
+        151986453842,
+        "formal-proof",
+        "2026-12-14T20:31:31Z"
+      ],
+      [
+        151986453999,
+        "fuzz",
+        "2026-12-14T20:39:06Z"
+      ],
+      [
+        151986454225,
+        "no_std",
+        "2026-12-14T21:07:42Z"
+      ],
+      [
+        151986454109,
+        "pq-optional-backends",
+        "2026-12-14T20:36:27Z"
+      ],
+      [
+        151986454328,
+        "proverif-proof",
+        "2026-12-14T20:59:59Z"
+      ],
+      [
+        151986453756,
+        "riscv64-run",
+        "2026-12-14T20:49:09Z"
+      ],
+      [
+        151986453761,
+        "sidechannel",
+        "2026-12-14T20:32:43Z"
+      ],
+      [
+        151986454359,
+        "tamarin-proof",
+        "2026-12-14T21:44:50Z"
+      ],
+      [
+        151986453597,
+        "transport",
+        "2026-12-14T21:09:18Z"
+      ],
+      [
+        151986453941,
+        "abi2-windows-package-2022",
+        "2026-12-14T20:36:49Z"
+      ],
+      [
+        151986453950,
+        "Binary CT [x86_64-portable]",
+        "2026-12-14T20:42:06Z"
+      ],
+      [
+        151986454071,
+        "bindings-android-aar",
+        "2026-12-14T21:13:31Z"
+      ],
+      [
+        151986454223,
+        "hqc-draft-candidate",
+        "2026-12-14T21:10:49Z"
+      ],
+      [
+        151986453286,
+        "msrv",
+        "2026-12-14T20:49:37Z"
+      ],
+      [
+        151986453434,
+        "rust-publish-contract",
+        "2026-12-14T20:34:07Z"
+      ],
+      [
+        151986453385,
+        "windows",
+        "2026-12-14T20:40:15Z"
+      ],
+      [
+        151986454127,
+        "Binary CT [aarch64-native]",
+        "2026-12-14T20:24:54Z"
+      ],
+      [
+        151986452665,
+        "check",
+        "2026-12-14T20:43:30Z"
+      ]
+    ]
+  },
+  "runs": [
+    {
+      "old": 49383006591,
+      "event": "pull_request",
+      "workflow": ".github/workflows/ci.yml",
+      "attempt": 1,
+      "checked_out_sha": "698d5e3e8724f0d489ea17042a77296d3c2c01bc",
+      "checkout_log_job": 151986454103,
+      "checkout_line": "2026-12-14T21:10:55.8321400Z 698d5e3e8724f0d489ea17042a77296d3c2c01bc",
+      "success": 62,
+      "active": 0,
+      "queued": 9,
+      "current_main_run": 49406454452,
+      "matching_jobs": [
+        {
+          "name": "continuity-spqr-reference (macos-15)",
+          "runs_on": [
+            "macos-15"
+          ],
+          "old_job": 151986454383,
+          "main_job": 152069841580,
+          "main_status": "queued",
+          "required": false
+        },
+        {
+          "name": "continuity-android-aar-arm64",
+          "runs_on": [
+            "macos-15"
+          ],
+          "old_job": 151998296470,
+          "main_job": 152084624345,
+          "main_status": "queued",
+          "required": false
+        },
+        {
+          "name": "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+          "runs_on": [
+            "macos-15"
+          ],
+          "old_job": 151998296491,
+          "main_job": 152084624454,
+          "main_status": "queued",
+          "required": false
+        },
+        {
+          "name": "continuity-installed-kotlin-release",
+          "runs_on": [
+            "macos-15"
+          ],
+          "old_job": 151998296598,
+          "main_job": 152084624629,
+          "main_status": "queued",
+          "required": false
+        },
+        {
+          "name": "continuity-installed-swift-release",
+          "runs_on": [
+            "macos-15"
+          ],
+          "old_job": 151998296604,
+          "main_job": 152084624442,
+          "main_status": "queued",
+          "required": false
+        },
+        {
+          "name": "continuity-installed-android-release",
+          "runs_on": [
+            "macos-15"
+          ],
+          "old_job": 151998296606,
+          "main_job": 152084624599,
+          "main_status": "queued",
+          "required": false
+        },
+        {
+          "name": "continuity-installed-android-debug",
+          "runs_on": [
+            "macos-15"
+          ],
+          "old_job": 151998296609,
+          "main_job": 152084624559,
+          "main_status": "queued",
+          "required": false
+        },
+        {
+          "name": "continuity-installed-swift-debug",
+          "runs_on": [
+            "macos-15"
+          ],
+          "old_job": 151998296623,
+          "main_job": 152084624645,
+          "main_status": "queued",
+          "required": false
+        },
+        {
+          "name": "continuity-installed-kotlin-debug",
+          "runs_on": [
+            "macos-15"
+          ],
+          "old_job": 151998296719,
+          "main_job": 152084624601,
+          "main_status": "queued",
+          "required": false
+        }
+      ]
+    },
+    {
+      "old": 49383006671,
+      "event": "pull_request",
+      "workflow": ".github/workflows/reference-account.yml",
+      "attempt": 1,
+      "checked_out_sha": "698d5e3e8724f0d489ea17042a77296d3c2c01bc",
+      "checkout_log_job": 151986440912,
+      "checkout_line": "2026-12-14T20:18:48.9914026Z 698d5e3e8724f0d489ea17042a77296d3c2c01bc",
+      "success": 7,
+      "active": 0,
+      "queued": 3,
+      "current_main_run": 49406454557,
+      "matching_jobs": [
+        {
+          "name": "account-validation (macos-15, arm64)",
+          "runs_on": [
+            "macos-15"
+          ],
+          "old_job": 151986441529,
+          "main_job": 152069820837,
+          "main_status": "in_progress",
+          "required": false
+        },
+        {
+          "name": "root-unactivated / root (macos-15, arm64)",
+          "runs_on": [
+            "macos-15"
+          ],
+          "old_job": 151986441819,
+          "main_job": 152069820840,
+          "main_status": "success",
+          "required": false
+        },
+        {
+          "name": "root-continuation / root (macos-15, arm64)",
+          "runs_on": [
+            "macos-15"
+          ],
+          "old_job": 151986441936,
+          "main_job": 152069820793,
+          "main_status": "queued",
+          "required": false
+        }
+      ]
+    },
+    {
+      "old": 49382994192,
+      "event": "push",
+      "workflow": ".github/workflows/reference-account.yml",
+      "attempt": 1,
+      "checked_out_sha": "6aec95da7cd60236b869e738ec2137d0471cbeb5",
+      "checkout_log_job": 151986395374,
+      "checkout_line": "2026-12-14T20:18:31.5209652Z 6aec95da7cd60236b869e738ec2137d0471cbeb5",
+      "success": 5,
+      "active": 0,
+      "queued": 5,
+      "current_main_run": 49406454557,
+      "matching_jobs": [
+        {
+          "name": "account-exchange (macos-15, arm64)",
+          "runs_on": [
+            "macos-15"
+          ],
+          "old_job": 151986395322,
+          "main_job": 152069820947,
+          "main_status": "queued",
+          "required": false
+        },
+        {
+          "name": "account-validation (macos-15, arm64)",
+          "runs_on": [
+            "macos-15"
+          ],
+          "old_job": 151986395407,
+          "main_job": 152069820837,
+          "main_status": "in_progress",
+          "required": false
+        },
+        {
+          "name": "root-unactivated / root (macos-15, arm64)",
+          "runs_on": [
+            "macos-15"
+          ],
+          "old_job": 151986395477,
+          "main_job": 152069820840,
+          "main_status": "success",
+          "required": false
+        },
+        {
+          "name": "root-winner / root (macos-15, arm64)",
+          "runs_on": [
+            "macos-15"
+          ],
+          "old_job": 151986395503,
+          "main_job": 152069821234,
+          "main_status": "queued",
+          "required": false
+        },
+        {
+          "name": "root-continuation / root (macos-15, arm64)",
+          "runs_on": [
+            "macos-15"
+          ],
+          "old_job": 151986395578,
+          "main_job": 152069820793,
+          "main_status": "queued",
+          "required": false
+        }
+      ]
+    }
+  ]
+}
