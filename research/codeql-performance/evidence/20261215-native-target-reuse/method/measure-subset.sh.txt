@@ -1,0 +1,27 @@
+#!/bin/bash
+set -euo pipefail
+unset RUST_LOG
+here="$PWD"
+export CARGO_HOME="$here/cargohome" RUSTUP_HOME="$here/rustup" RUSTUP_TOOLCHAIN=1.99.0 RUSTUP_AUTO_INSTALL=0 CARGO_BUILD_JOBS=4 CARGO_INCREMENTAL=0 RUSTFLAGS="-D warnings" CARGO_NET_OFFLINE=true
+export PATH="$CARGO_HOME/bin:$PATH"
+export CODEQL_VERBOSITY=progress CODEQL_EXTRACTOR_RUST_OPTION_LOGGING_VERBOSITY=progress
+export CODEQL_EXTRACTOR_RUST_OPTION_SYSROOT="$(rustc +1.99.0 --print sysroot)" CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET=x86_64-unknown-linux-gnu
+export CODEQL_EXTRACTOR_RUST_OPTION_SYSROOT_SRC="$CODEQL_EXTRACTOR_RUST_OPTION_SYSROOT/lib/rustlib/src/rust/library"
+cd "$here/subset"
+cargo +1.99.0 metadata --format-version=1 --offline >"$here/subset-metadata.json"
+for sample in "$@"; do
+ out="$here/$sample"; mkdir "$out"; export CARGO_TARGET_DIR="$out/compile"
+ case "$sample" in
+ shared*) export CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET_DIR="$CARGO_TARGET_DIR" ;;
+ cold*) unset CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET_DIR ;;
+ esac
+ cargo +1.99.0 check --workspace --all-targets --target x86_64-unknown-linux-gnu --locked --offline --message-format=json-render-diagnostics >"$out/build.stdout" 2>"$out/build.stderr"
+ find . -type f -print0 | sort -z | xargs -0 sha256sum >"$out/before.sha256"
+ python3 "$here/instrument.py" "$out" before
+ echo "$sample starting analysis $(date -u +%H:%M:%S.%N)"
+ "$here/codeql/codeql" database create "$out/db" --verbosity=progress --language=rust --build-mode=none --source-root="$here/subset" --threads=4 --ram=4096 --common-caches="$out/cache" >"$out/extract.stdout" 2>"$out/extract.stderr"
+ echo "$sample finished $(date -u +%H:%M:%S.%N)"
+ python3 "$here/instrument.py" "$out" after
+ sha256sum --check "$out/before.sha256" >"$out/verify.log"
+ grep -E 'WARN|ERROR|cargo_target_dir|number of inputs|duration \(LoadManifest\)|total duration:|project Rust toolchain:' "$out/extract.stdout" | cut -c73- || true
+done

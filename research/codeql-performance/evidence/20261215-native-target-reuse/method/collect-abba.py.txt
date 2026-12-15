@@ -1,0 +1,109 @@
+"""Validate this standalone local performance experiment against retained source digests."""
+from pathlib import Path
+from zipfile import ZipFile
+from hashlib import sha256
+import dataclasses,datetime,json,os,re,statistics,sys,tomllib
+base=Path.cwd()
+sys.path.insert(0,str(base.parent/'cache-candidate/artifact'))
+import codeql_rust_profile as profile
+native=base.parent/'native.zip'
+sha=lambda p:sha256(Path(p).read_bytes()).hexdigest()
+assert sha(native)=='8c5412f8a646910388861983b0593838d2757313b221cb2af73adb41621a43e4'
+source_record=json.loads(ZipFile(native).read('PROFILE.json'))
+assert len(source_record['source_sha256'])==1266
+official=json.loads(Path('../cache-candidate/artifact/codeql_rust_official.json').read_bytes())
+assert sha('runtime.tar.zst')==official['tool_bundle_sha256']
+src=Path('subset').resolve()
+source={str(p.relative_to(src)):sha(p) for p in src.rglob('*.rs')}
+assert len(source)==33 and all(source_record['source_sha256'][k]==v for k,v in source.items())
+tree=json.loads(Path('subset-tree.json').read_bytes())
+assert len(tree)==236
+from hashlib import sha1
+for d in tree:
+ b=(src/d['path']).read_bytes()
+ assert sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()==d['sha']
+pkg=lambda p:(p['name'],p['version'],p.get('source'),p.get('checksum'))
+lock=tomllib.loads(Path('../pr242/Cargo.lock').read_text())['package']
+subl=tomllib.loads((src/'Cargo.lock').read_text())['package']
+assert set(map(pkg,subl))<=set(map(pkg,lock)) and len(subl)==164
+record={'repository':'billlza/q-periapt','head':'28989a17ea2e5f73c2f5563963696987dc0c9d75','native_merge':source_record['source_commit'],'source_identity_artifact':16821272724,'source_identity_artifact_sha256':sha(native),'source_profile_count':1266,'source_archive_count':74,'query_plan':official,'upstream_profile_config_blob':'aa1d2421de6ca538c76d472a09808305825dd7c6','fixture':{'exact_crate_blobs':len(tree),'locked_external_packages':len(subl)-6,'manifest_sha256':sha(src/'Cargo.toml'),'lock_sha256':sha(src/'Cargo.lock'),'source_sha256':source},'samples':{},'mean_seconds':{},'change_percent':{}}
+def calc_time(t):
+ h,m,s=map(float,t.split(':'))
+ return h*3600+m*60+s
+def body_hash(data):
+ return sha256((json.dumps(data,separators=(',',':'),sort_keys=True)+'\n').encode()).hexdigest()
+log=Path('benchmark-subset.log').read_text()
+final='--final' in sys.argv
+for s in ('coldE','sharedE','sharedF','coldF'):
+ d=Path(s)
+ row={'arm':'reuse' if s.startswith('shared') else 'default'}
+ times=[calc_time(t) for t in re.findall('^'+s+' .*?([0-9]{2}:[0-9]{2}:[0-9.]+)$',log,re.MULTILINE)]
+ row['database_seconds']=round(times[1]-times[0],9)
+ out=(d/'extract.stdout').read_text()
+ if s.startswith('shared'):
+  assert 'cargo_target_dir: Some(' in out and str((d/'compile').resolve()) in out
+ else:assert 'cargo_target_dir: None' in out
+ assert 'number of inputs: 33' in out
+ row['load_manifest_seconds']=float(re.search(r'duration \(LoadManifest\): ([.0-9]+)s',out)[1])
+ row['extractor_seconds']=float(re.search(r'INFO total duration: ([.0-9]+)s',out)[1])
+ row['extractor_warnings_or_errors']=len(re.findall(r'(?m)^.*\[build-(?:stdout|stderr)\]\s+(?:WARN|ERROR)\b',out+(d/'extract.stderr').read_text()))
+ assert row['extractor_warnings_or_errors']==0
+ row['info_skipped_vector_files']=sorted(re.findall(r'INFO .*/([^/]+\.rs):1:1: semantic analyzer unavailable',out))
+ assert len(row['info_skipped_vector_files'])==2
+ assert 'Successfully created database' in (d/'extract.stderr').read_text()
+ assert len((d/'verify.log').read_text().splitlines())==238
+ assert all(l.endswith(': OK') for l in (d/'verify.log').read_text().splitlines())
+ before=json.loads((d/'before.json').read_bytes());after=json.loads((d/'after.json').read_bytes())
+ row['preflight_file_count']=len(before)
+ row['preflight_depfile_count']=sum(k.endswith('.d') for k in before)
+ row['preflight_files_with_unchanged_inode_size_mtime']=sum(after.get(k)==v for k,v in before.items())
+ row['additional_files']=len(after.keys()-before.keys())
+ assert row['preflight_files_with_unchanged_inode_size_mtime']==len(before)
+ paths=profile.quality._parse_extracted_paths(json.loads((d/'ExtractedPaths.json').read_bytes())['#select']['tuples'])
+ assert paths==source.keys()
+ row['extracted_paths']=len(paths)
+ compiled_path=d/'compiled_sha256.json'
+ if (d/'compile').exists():
+  compiled=profile.collect_compiled_sources(src,src,(d/'build.stdout').read_bytes(),source)
+  compiled_path.write_text(json.dumps(compiled,sort_keys=True,indent=2)+'\n')
+ else:compiled=json.loads(compiled_path.read_bytes())
+ row['compiled_sources']=len(compiled)
+ assert all(source[p]==h for p,h in compiled.items())
+ row['uncompiled_paths']=sorted(paths-compiled.keys())
+ with ZipFile(d/'db/src.zip') as z:
+  prefix=str(src).lstrip('/')+'/'
+  exported={f[len(prefix):]:sha256(z.read(f)).hexdigest() for f in z.namelist() if f.startswith(prefix) and f.endswith('.rs')}
+ assert exported==source
+ row['source_map_sha256']=body_hash(exported)
+ row['compiled_map_sha256']=body_hash(compiled)
+ row['extract_log_sha256']=sha(d/'extract.stdout')
+ if final or ((d/'MacroCalls.json').is_file() and (d/'MacroCalls.json').stat().st_size>0):
+  r=json.loads((d/'MacroCalls.json').read_bytes())['#select']['tuples']
+  calls=profile.parse_macro_calls(r)
+  row['macro_calls']=len(calls)
+  row['macro_calls_unresolved']=sum(not c.expanded for c in calls)
+  row['macro_call_multiset_sha256']=body_hash(sorted(dataclasses.astuple(c) for c in calls))
+ if final or ((d/'Metrics.json').is_file() and (d/'Metrics.json').stat().st_size>0):
+  metrics=profile.quality._parse_metrics(json.loads((d/'Metrics.json').read_bytes())['#select']['tuples'])
+  row['metrics']=metrics
+  profile.quality.validate_extraction_quality(frozenset(source),paths,metrics)
+  target=profile.MacroProfile(profile.TARGETS['native'], source, frozenset(compiled), calls, metrics['source_macro_calls'],metrics['unresolved_source_macro_calls'])
+  profile.validate_active_macro_coverage(target)
+  row['fixture_extraction_quality_passed']=True
+  row['fixture_active_macro_coverage_passed']=True
+ record['samples'][s]=row
+ print(s,row['database_seconds'],row['load_manifest_seconds'],row['extractor_seconds'],row['compiled_sources'],row['extracted_paths'],row.get('macro_calls'),row.get('macro_calls_unresolved'),row.get('fixture_extraction_quality_passed'))
+for t in ['database_seconds','load_manifest_seconds','extractor_seconds']:
+ a,b=[statistics.mean(item[t] for item in record['samples'].values() if item['arm']==arm) for arm in ('default','reuse')]
+ record['mean_seconds'][t]={'default':round(a,8),'reuse':round(b,8)}
+ record['change_percent'][t]=round(100*(b/a-1),4)
+for t in ['source_map_sha256','compiled_map_sha256','macro_call_multiset_sha256','metrics','info_skipped_vector_files']:
+ vals=[item[t] for item in record['samples'].values() if t in item]
+ eql=all(v==vals[0] for v in vals)
+ print(t,len(vals),'same',eql)
+ if final:
+  assert len(vals)==4
+  if t!='metrics':assert eql
+ if t=='metrics' and not eql:
+  print('metrics differences',[k for k in vals[0] if len({v[k] for v in vals})>1])
+Path('evidence/measurements.json').write_text(json.dumps(record,indent=2,sort_keys=True)+'\n')

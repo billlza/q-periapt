@@ -1,0 +1,19 @@
+{
+  "archive_source_commit": "947297e59be9d7fc8febb5d81a4e2b945e328208",
+  "manifests": {
+    "paper/continuity/artifacts/latency/harness/delivery/Cargo.toml": {
+      "device": 65040,
+      "inode": 811698,
+      "mode": 33188,
+      "sha256": "e7ae8e88d1189e395de35634ddc15fd38525768c21b68261961b4c03ae8d57a2"
+    },
+    "paper/continuity/artifacts/latency/harness/primitives/Cargo.toml": {
+      "device": 65040,
+      "inode": 811703,
+      "mode": 33188,
+      "sha256": "71b6987ad8cba939d618d8ddbb1f5feb777215c52245d4e9e3e98270673b72a8"
+    }
+  },
+  "restored": true,
+  "schema": 1
+}

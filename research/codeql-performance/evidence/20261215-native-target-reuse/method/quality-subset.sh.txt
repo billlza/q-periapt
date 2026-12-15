@@ -1,0 +1,19 @@
+#!/bin/bash
+set -euo pipefail
+unset RUST_LOG
+here="$PWD"
+for i in $(seq 1 75); do
+ if test -f coldF/verify.log && grep -q 'coldF finished' benchmark-subset.log; then break; fi
+ sleep 3
+done
+test -f coldF/verify.log || exit 2
+for query in ExtractedPaths MacroCalls Metrics; do
+ for sample in "$@"; do
+  out="$here/$sample"
+  test -d "$out/db/db-rust"
+  echo "$sample $query starting $(date -u +%H:%M:%S.%N)"
+  "$here/codeql/codeql" query run --warnings=error --threads=4 --ram=4096 --database="$out/db" --output="$out/$query.bqrs" -- "$here/quality-queries/$query.ql" >"$out/$query.log" 2>&1
+  "$here/codeql/codeql" bqrs decode --format=json "$out/$query.bqrs" >"$out/$query.json"
+  echo "$sample $query complete $(date -u +%H:%M:%S.%N)"
+ done
+done

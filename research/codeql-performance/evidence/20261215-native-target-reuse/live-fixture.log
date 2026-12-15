@@ -1,0 +1,8 @@
+fixture-check invoked at 2026-12-15T00:13:10.831+00:00 (bound 900s)
+fixture-check complete
+compiled source count 31
+compile-workspace invoked at 2026-12-15T00:13:28.561+00:00 (bound 900s)
+compile-workspace complete
+extract invoked at 2026-12-15T00:13:28.667+00:00 (bound 900s)
+extract complete
+PASS: 107/107 distinct source files hashed in fresh db/src.zip, including all 74 bound archive sources. Both retained manifest identities restored. Extractor option cleared.
