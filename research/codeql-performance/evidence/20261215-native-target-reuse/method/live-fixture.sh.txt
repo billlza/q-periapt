@@ -1,0 +1,11 @@
+#!/bin/bash
+set -euo pipefail
+unset RUST_LOG
+here="$PWD"
+export CARGO_HOME="$here/cargohome" RUSTUP_HOME="$here/rustup" RUSTUP_TOOLCHAIN=1.99.0 RUSTUP_AUTO_INSTALL=0 CARGO_BUILD_JOBS=4 RUSTFLAGS="-D warnings" CARGO_NET_OFFLINE=true
+export PATH="$CARGO_HOME/bin:$PATH"
+export CODEQL_VERBOSITY=progress CODEQL_EXTRACTOR_RUST_OPTION_LOGGING_VERBOSITY=progress
+export CODEQL_EXTRACTOR_RUST_OPTION_SYSROOT="$(rustc +1.99.0 --print sysroot)" CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET=x86_64-unknown-linux-gnu
+export CODEQL_EXTRACTOR_RUST_OPTION_SYSROOT_SRC="$CODEQL_EXTRACTOR_RUST_OPTION_SYSROOT/lib/rustlib/src/rust/library"
+unset CARGO_INCREMENTAL
+python/cpython-3.14.7-linux-x86_64-gnu/bin/python3.14 -B -W error live-fixture.py

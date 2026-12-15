@@ -1,0 +1,393 @@
+{
+  "bytes": 354142,
+  "file": "raw-data.zip",
+  "format": {
+    "compression": "DEFLATE",
+    "file_mode": "100644",
+    "level": 9,
+    "order": "lexicographic",
+    "python": "3.14.7",
+    "timestamp": "1980-01-01T00:00:00",
+    "zlib": "1.3.2"
+  },
+  "member_count": 60,
+  "members": [
+    {
+      "bytes": 1336,
+      "compressed_bytes": 378,
+      "path": "benchmark-subset.log",
+      "sha256": "80062d47c4ae9466e543d14dc3c172bc92dfe06d6a7d8392d7d91b111806c209"
+    },
+    {
+      "bytes": 1842,
+      "compressed_bytes": 389,
+      "path": "coldE/ExtractedPaths.json",
+      "sha256": "efb5f93c10136fb3ab2aeda32152c6c5e8d932f8f2239d8ff88775c2bc65f202"
+    },
+    {
+      "bytes": 214626,
+      "compressed_bytes": 7393,
+      "path": "coldE/MacroCalls.json",
+      "sha256": "ade2f58297b19d9a1135497fd67ce275ff1aa41113134bfbd0810a9384200e2a"
+    },
+    {
+      "bytes": 1083,
+      "compressed_bytes": 403,
+      "path": "coldE/Metrics.json",
+      "sha256": "7a0d8b4b21099fab50f4268bcc6ed88d2ad1dd9120c4bdaa7749e97fe529b7cd"
+    },
+    {
+      "bytes": 132169,
+      "compressed_bytes": 20104,
+      "path": "coldE/after.json",
+      "sha256": "2c9fcf7364306b40499b25982e20d770efd5adbedf1fafc6b2cadb2379c15b34"
+    },
+    {
+      "bytes": 132169,
+      "compressed_bytes": 20104,
+      "path": "coldE/before.json",
+      "sha256": "2c9fcf7364306b40499b25982e20d770efd5adbedf1fafc6b2cadb2379c15b34"
+    },
+    {
+      "bytes": 34272,
+      "compressed_bytes": 10853,
+      "path": "coldE/before.sha256",
+      "sha256": "579b8b33542b5cd4d9825e45692e7a51982d1a0ce961b555fb79fe1fb4ae46df"
+    },
+    {
+      "bytes": 133171,
+      "compressed_bytes": 8867,
+      "path": "coldE/build.stdout",
+      "sha256": "99b68b56db3b711373e3531554afbb6a443b8e0e8b1f7cd2c311c5f1500ac9f1"
+    },
+    {
+      "bytes": 3728,
+      "compressed_bytes": 1604,
+      "path": "coldE/compiled_sha256.json",
+      "sha256": "1fc63871bf46b75ad808b90dcedf1bfaaf4d0365bdee94449693c94471bd2ed9"
+    },
+    {
+      "bytes": 21797,
+      "compressed_bytes": 9340,
+      "path": "coldE/depfile-digests.json",
+      "sha256": "0512f18149612c250f07c1ec072dfd12ad8ccf63bacd3873f541b2075041367c"
+    },
+    {
+      "bytes": 849,
+      "compressed_bytes": 300,
+      "path": "coldE/extract.stderr",
+      "sha256": "ed3377837b5cd9ae3aa16e2da9fdf9542ec63d68a1ac8e627b2f2d059f6b6e88"
+    },
+    {
+      "bytes": 7498,
+      "compressed_bytes": 1043,
+      "path": "coldE/extract.stdout",
+      "sha256": "712d375c843f97b069730fdb635e16f9009be3b7d5422f391f71c9c0e105f906"
+    },
+    {
+      "bytes": 3959,
+      "compressed_bytes": 1702,
+      "path": "coldE/source_sha256.json",
+      "sha256": "e76e441a6833fc8b161799646e5be42c5da129bf6ad591aa896d1770ca946b97"
+    },
+    {
+      "bytes": 19516,
+      "compressed_bytes": 1603,
+      "path": "coldE/verify.log",
+      "sha256": "6e8093e6a78800234a875a8a40e3254433f37b8f5d814e13b9fefc8d4ee1e6cf"
+    },
+    {
+      "bytes": 1842,
+      "compressed_bytes": 395,
+      "path": "coldF/ExtractedPaths.json",
+      "sha256": "3aa331fec400e8db98a068c7ca7e549ca385454e8741bcdc320e90049f409fe2"
+    },
+    {
+      "bytes": 214626,
+      "compressed_bytes": 7403,
+      "path": "coldF/MacroCalls.json",
+      "sha256": "99453aacaf962d258522c978156147dcbdcdb00369085af685bbb72c0efb441d"
+    },
+    {
+      "bytes": 1083,
+      "compressed_bytes": 403,
+      "path": "coldF/Metrics.json",
+      "sha256": "7a0d8b4b21099fab50f4268bcc6ed88d2ad1dd9120c4bdaa7749e97fe529b7cd"
+    },
+    {
+      "bytes": 132169,
+      "compressed_bytes": 20123,
+      "path": "coldF/after.json",
+      "sha256": "3583102c37d83c50d549ead59e236ecc5ff956a972b0223618d756043ed0569a"
+    },
+    {
+      "bytes": 132169,
+      "compressed_bytes": 20123,
+      "path": "coldF/before.json",
+      "sha256": "3583102c37d83c50d549ead59e236ecc5ff956a972b0223618d756043ed0569a"
+    },
+    {
+      "bytes": 34272,
+      "compressed_bytes": 10853,
+      "path": "coldF/before.sha256",
+      "sha256": "579b8b33542b5cd4d9825e45692e7a51982d1a0ce961b555fb79fe1fb4ae46df"
+    },
+    {
+      "bytes": 133171,
+      "compressed_bytes": 8869,
+      "path": "coldF/build.stdout",
+      "sha256": "f2c8227c410b10ccd63b2f681c9c1f0c4c9447b7c0ab93c63d47f021b2f582ef"
+    },
+    {
+      "bytes": 3728,
+      "compressed_bytes": 1604,
+      "path": "coldF/compiled_sha256.json",
+      "sha256": "1fc63871bf46b75ad808b90dcedf1bfaaf4d0365bdee94449693c94471bd2ed9"
+    },
+    {
+      "bytes": 21797,
+      "compressed_bytes": 9345,
+      "path": "coldF/depfile-digests.json",
+      "sha256": "60d32344028e62e801294034da4dcfdfc66f90d2846cf9f52891a7bf3e424f2a"
+    },
+    {
+      "bytes": 849,
+      "compressed_bytes": 302,
+      "path": "coldF/extract.stderr",
+      "sha256": "ccd1c4bb715e78710f0ec77c5b42331b49638e154a151c3fc8e81d65efa7e103"
+    },
+    {
+      "bytes": 7502,
+      "compressed_bytes": 1042,
+      "path": "coldF/extract.stdout",
+      "sha256": "4723b8f1af191cbce4845bfbf314a468f50a3486db984458f1118ddb10e2132f"
+    },
+    {
+      "bytes": 3959,
+      "compressed_bytes": 1702,
+      "path": "coldF/source_sha256.json",
+      "sha256": "e76e441a6833fc8b161799646e5be42c5da129bf6ad591aa896d1770ca946b97"
+    },
+    {
+      "bytes": 19516,
+      "compressed_bytes": 1603,
+      "path": "coldF/verify.log",
+      "sha256": "6e8093e6a78800234a875a8a40e3254433f37b8f5d814e13b9fefc8d4ee1e6cf"
+    },
+    {
+      "bytes": 590,
+      "compressed_bytes": 302,
+      "path": "integration/archived-manifests.json",
+      "sha256": "69423283ec115358cc0fe005efd0a108b6e85c2e405c00c2d841f5656f981882"
+    },
+    {
+      "bytes": 914,
+      "compressed_bytes": 306,
+      "path": "integration/extract.stderr",
+      "sha256": "26d0f0937afac1662a5a8eddf589f086a37c89117e6bcdb0fb69ebce2b773855"
+    },
+    {
+      "bytes": 35502,
+      "compressed_bytes": 1767,
+      "path": "integration/extract.stdout",
+      "sha256": "7721ae1bfa7ffddc61f9adae98fea043af2e5fac9d1c8e46c38a0c3eeb1beef6"
+    },
+    {
+      "bytes": 468,
+      "compressed_bytes": 250,
+      "path": "integration/live-fixture.log",
+      "sha256": "0ace45b28f8a2bd31fe314b7c527db64864ad58bd4322aea96fa4bcbfe16c862"
+    },
+    {
+      "bytes": 17334,
+      "compressed_bytes": 4099,
+      "path": "integration/source_sha256.json",
+      "sha256": "4b6b19b36920a6873352bf9b6b173e7efaacc3bceacec072ef50bd560ff79099"
+    },
+    {
+      "bytes": 15490,
+      "compressed_bytes": 3662,
+      "path": "measurements.json",
+      "sha256": "ac9bf885df9c1a4ee92e113cbf7d413dbe93ea45f9877cf33feb2b1aca9022ee"
+    },
+    {
+      "bytes": 1112,
+      "compressed_bytes": 337,
+      "path": "quality-subset.log",
+      "sha256": "4bf4466dcfbfb6ed1d1101ac0af3332e34be336431d51c367f4cefa0021aaa79"
+    },
+    {
+      "bytes": 1842,
+      "compressed_bytes": 392,
+      "path": "sharedE/ExtractedPaths.json",
+      "sha256": "04cb79f53e94fd803d5795300d69300053573d87e556f45852414affa4d2ca04"
+    },
+    {
+      "bytes": 214626,
+      "compressed_bytes": 7386,
+      "path": "sharedE/MacroCalls.json",
+      "sha256": "a21856f50288dcf22563250aaaf4ebe3150fa4a5931a7f7d3b1604cf7de64527"
+    },
+    {
+      "bytes": 1083,
+      "compressed_bytes": 403,
+      "path": "sharedE/Metrics.json",
+      "sha256": "7a0d8b4b21099fab50f4268bcc6ed88d2ad1dd9120c4bdaa7749e97fe529b7cd"
+    },
+    {
+      "bytes": 134868,
+      "compressed_bytes": 20530,
+      "path": "sharedE/after.json",
+      "sha256": "d51af65c490b69593839df976b9d1639ba49f57c18663e68c5d1e9837c412ecb"
+    },
+    {
+      "bytes": 132169,
+      "compressed_bytes": 20122,
+      "path": "sharedE/before.json",
+      "sha256": "f5bbb8d0ef85e7c94396a8b1c58943bd4e8a0d325240f10d07ced5ecae07eb74"
+    },
+    {
+      "bytes": 34272,
+      "compressed_bytes": 10853,
+      "path": "sharedE/before.sha256",
+      "sha256": "579b8b33542b5cd4d9825e45692e7a51982d1a0ce961b555fb79fe1fb4ae46df"
+    },
+    {
+      "bytes": 133553,
+      "compressed_bytes": 8865,
+      "path": "sharedE/build.stdout",
+      "sha256": "11c7701e413f14a09d31ca6349a56eea02524c4f083bcc80b64028b0a86dc3bc"
+    },
+    {
+      "bytes": 3728,
+      "compressed_bytes": 1604,
+      "path": "sharedE/compiled_sha256.json",
+      "sha256": "1fc63871bf46b75ad808b90dcedf1bfaaf4d0365bdee94449693c94471bd2ed9"
+    },
+    {
+      "bytes": 21964,
+      "compressed_bytes": 9406,
+      "path": "sharedE/depfile-digests.json",
+      "sha256": "cd1eecbaae646b1ddbd5addb31d078faa475a21f4d3717625d5dc719be553de2"
+    },
+    {
+      "bytes": 857,
+      "compressed_bytes": 302,
+      "path": "sharedE/extract.stderr",
+      "sha256": "f2a3e9b70f3d2fb9cdd09f501869d75a787fc1fffe88d9718b919e24463613b6"
+    },
+    {
+      "bytes": 7764,
+      "compressed_bytes": 1040,
+      "path": "sharedE/extract.stdout",
+      "sha256": "d3107078a70a13193d58af1a32960bde27dd24cb9316ba8d633adf1981204938"
+    },
+    {
+      "bytes": 3959,
+      "compressed_bytes": 1702,
+      "path": "sharedE/source_sha256.json",
+      "sha256": "e76e441a6833fc8b161799646e5be42c5da129bf6ad591aa896d1770ca946b97"
+    },
+    {
+      "bytes": 19516,
+      "compressed_bytes": 1603,
+      "path": "sharedE/verify.log",
+      "sha256": "6e8093e6a78800234a875a8a40e3254433f37b8f5d814e13b9fefc8d4ee1e6cf"
+    },
+    {
+      "bytes": 1842,
+      "compressed_bytes": 389,
+      "path": "sharedF/ExtractedPaths.json",
+      "sha256": "974c33d3a9ed0824a5504214f74e84d42c03dcd83f28b1e606ce795062f4595b"
+    },
+    {
+      "bytes": 214626,
+      "compressed_bytes": 7390,
+      "path": "sharedF/MacroCalls.json",
+      "sha256": "b683f30f44318dd9517fe13d642cb19d65dafe6349f1f78dc4e64b8c24b40fbb"
+    },
+    {
+      "bytes": 1083,
+      "compressed_bytes": 403,
+      "path": "sharedF/Metrics.json",
+      "sha256": "7a0d8b4b21099fab50f4268bcc6ed88d2ad1dd9120c4bdaa7749e97fe529b7cd"
+    },
+    {
+      "bytes": 134868,
+      "compressed_bytes": 20507,
+      "path": "sharedF/after.json",
+      "sha256": "0daa30304b76a0f0361c644337d05cec1106f842de4f381bcb95e1c2392a64ab"
+    },
+    {
+      "bytes": 132169,
+      "compressed_bytes": 20095,
+      "path": "sharedF/before.json",
+      "sha256": "3a5494611903d38705cb31f30d63c82574a7b2a4ef3fbf3c2d6c5be45313dcdc"
+    },
+    {
+      "bytes": 34272,
+      "compressed_bytes": 10853,
+      "path": "sharedF/before.sha256",
+      "sha256": "579b8b33542b5cd4d9825e45692e7a51982d1a0ce961b555fb79fe1fb4ae46df"
+    },
+    {
+      "bytes": 133553,
+      "compressed_bytes": 8843,
+      "path": "sharedF/build.stdout",
+      "sha256": "b766c21f12deaa8dc273a456353ae09c6d2fda8f6e8bc28a520285714b608835"
+    },
+    {
+      "bytes": 3728,
+      "compressed_bytes": 1604,
+      "path": "sharedF/compiled_sha256.json",
+      "sha256": "1fc63871bf46b75ad808b90dcedf1bfaaf4d0365bdee94449693c94471bd2ed9"
+    },
+    {
+      "bytes": 21964,
+      "compressed_bytes": 9412,
+      "path": "sharedF/depfile-digests.json",
+      "sha256": "48a6cdb149da35c8dae46fffd9d47e668fa7c81c5085ca9ecf2bf85c94714d7f"
+    },
+    {
+      "bytes": 855,
+      "compressed_bytes": 301,
+      "path": "sharedF/extract.stderr",
+      "sha256": "0e3f54d3671c5ee91baf6f9e49aec7f8828686d4700d1783f25b69cd540c38bf"
+    },
+    {
+      "bytes": 7766,
+      "compressed_bytes": 1045,
+      "path": "sharedF/extract.stdout",
+      "sha256": "1ca8ff9e0a93481c0de3227382eb56d7739bf2e9b8e8c5f954c40aa03a3408ac"
+    },
+    {
+      "bytes": 3959,
+      "compressed_bytes": 1702,
+      "path": "sharedF/source_sha256.json",
+      "sha256": "e76e441a6833fc8b161799646e5be42c5da129bf6ad591aa896d1770ca946b97"
+    },
+    {
+      "bytes": 19516,
+      "compressed_bytes": 1603,
+      "path": "sharedF/verify.log",
+      "sha256": "6e8093e6a78800234a875a8a40e3254433f37b8f5d814e13b9fefc8d4ee1e6cf"
+    }
+  ],
+  "order": [
+    "coldE",
+    "sharedE",
+    "sharedF",
+    "coldF"
+  ],
+  "provenance": {
+    "MacroCalls.json": "Raw CodeQL BQRS JSON decoder output. The verifier preserves duplicate macro occurrences and compares sorted path, line, column, label, expansion and context.",
+    "before.json and after.json": "Recorded inode, size in bytes and modification time in nanoseconds for each Cargo target file. This compares metadata, without treating inode equality as a content hash.",
+    "compiled_sha256.json": "Original maps from the repository compiler depfile collector. The depfile digest lists cover final depfiles. The transient depfiles are not included.",
+    "other_outputs": "The remaining sample files are unmodified run outputs. The integration folder contains the archive-inclusive helper check. The measurements are copied byte-for-byte from the original evidence.",
+    "source_sha256.json": "SHA-256 by source-relative path, computed from the original database source archive with the experiment source prefix removed. Source bytes are excluded.",
+    "timing": "Wall-clock stamps bracket database creation in benchmark-subset.log. The original extract.stdout files contain the extractor and manifest durations."
+  },
+  "recompute": "python3 -I -B recompute-raw.py.txt",
+  "sha256": "e45bb506d5732d21ff265f5453a6c1efc628274e3559ee8581047b3c89f7aef7",
+  "uncompressed_bytes": 2906510
+}

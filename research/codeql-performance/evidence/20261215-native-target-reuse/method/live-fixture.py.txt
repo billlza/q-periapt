@@ -1,0 +1,43 @@
+"""Exercise the checked directory with a real Cargo check, depfiles, CLi and archived inputs."""
+from pathlib import Path
+import sys,shutil,os,json,hashlib,zipfile,dataclasses
+base=Path.cwd()
+candidate=base.parent/'cache-candidate'
+sys.path.insert(0,str(candidate/'artifact'))
+import codeql_rust_profile as profile
+native=json.loads(zipfile.ZipFile(base.parent/'native.zip').read('PROFILE.json'))
+src=base/'live-subset'
+out=base/'live-test'
+shutil.copytree(base/'subset',src)
+for prefix in profile.quality.ARCHIVE_ROOTS:
+ shutil.copytree(candidate/prefix,src/prefix)
+sources={str(p.relative_to(src)):hashlib.sha256(p.read_bytes()).hexdigest() for p in src.rglob('*.rs')}
+assert len(sources)==107
+assert all(native['source_sha256'][p]==h for p,h in sources.items())
+assert len(profile.quality.validate_archive_inventory(src,frozenset(sources)))==74
+before={str(p.relative_to(src)):hashlib.sha256(p.read_bytes()).hexdigest() for p in src.rglob('*') if p.is_file()}
+environment=os.environ.copy()
+environment['CARGO_TARGET_DIR']=str(out/'compile')
+run=profile.ProfileRun(src,out,base/'codeql/codeql',environment)
+# Use local fixture paths and a 4096 MB resource limit only in this external test driver.
+run.configuration=dataclasses.replace(run.configuration,codeql=run.codeql,database=out/'database/rust',runner_temp=base,ram_mb=4096)
+assert not (out/'compile').exists()
+args=['cargo','+1.99.0','check','--workspace','--all-targets','--target',profile.TARGETS['native'],'--locked','--offline','--message-format=json-render-diagnostics']
+staged=run.command('fixture-check',args)
+identity=(out/'compile').lstat()
+compiled=profile.collect_compiled_sources(src,src,staged,sources)
+print('compiled source count',len(compiled),flush=True)
+assert compiled and all(hashlib.sha256((src/p).read_bytes()).hexdigest()==h for p,h in compiled.items())
+recheck=run.command('compile-workspace',args)
+assert profile.collect_compiled_sources(src,src,recheck,sources)==compiled
+profile.extract_checked_database(run,'native',identity)
+assert 'CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET_DIR' not in run.environment
+assert all(hashlib.sha256((src/p).read_bytes()).hexdigest()==h for p,h in before.items())
+assert len(profile.quality.validate_archive_inventory(src,frozenset(sources)))==74
+log=(run.evidence/'extract.stdout').read_text()
+assert 'cargo_target_dir: Some(' in log and str(out/'compile') in log and 'number of inputs: 107' in log
+with zipfile.ZipFile(run.configuration.database/'src.zip') as z:
+ prefix=str(src).lstrip('/')+'/'
+ exported={f[len(prefix):]:hashlib.sha256(z.read(f)).hexdigest() for f in z.namelist() if f.startswith(prefix) and f.endswith(".rs")}
+ assert exported==sources
+print('PASS: 107/107 distinct source files hashed in fresh db/src.zip, including all 74 bound archive sources. Both retained manifest identities restored. Extractor option cleared.',flush=True)

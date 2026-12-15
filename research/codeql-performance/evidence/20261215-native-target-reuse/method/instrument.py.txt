@@ -1,0 +1,9 @@
+from pathlib import Path
+import json,hashlib,sys
+out=Path(sys.argv[1]);phase=sys.argv[2]
+items={}
+for p in sorted((out/'compile').rglob('*')):
+    if p.is_file() and not p.is_symlink():
+        stat=p.stat()
+        items[str(p.relative_to(out/'compile'))]=[stat.st_ino,stat.st_size,stat.st_mtime_ns]
+(out/(phase+'.json')).write_text(json.dumps(items,sort_keys=True)+'\n')

@@ -1,0 +1,10 @@
+Verified 60 members in 354142 bytes, SHA-256 e45bb506d5732d21ff265f5453a6c1efc628274e3559ee8581047b3c89f7aef7
+coldE retained 1112/1112 file metadata entries including 158 depfiles, added 0, checked 238 inputs, extracted 33, compiled 31, observed 1744 macros with 0 unresolved and 27 quality metrics
+sharedE retained 1112/1112 file metadata entries including 158 depfiles, added 19, checked 238 inputs, extracted 33, compiled 31, observed 1744 macros with 0 unresolved and 27 quality metrics
+sharedF retained 1112/1112 file metadata entries including 158 depfiles, added 19, checked 238 inputs, extracted 33, compiled 31, observed 1744 macros with 0 unresolved and 27 quality metrics
+coldF retained 1112/1112 file metadata entries including 158 depfiles, added 0, checked 238 inputs, extracted 33, compiled 31, observed 1744 macros with 0 unresolved and 27 quality metrics
+Macro multiset SHA-256 d7ecf2c664c4b3ab75b486c9612ecf8769dd3c7415a1574385f7615f572d2050
+database_seconds default 55.554430, reuse 52.382751, change -5.7091%
+load_manifest_seconds default 4.140000, reuse 1.087500, change -73.7319%
+extractor_seconds default 40.618000, reuse 36.928000, change -9.0846%
+Verified 107 integration source hashes including 74 retained archive entries
