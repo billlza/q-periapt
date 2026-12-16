@@ -1,0 +1,40 @@
+https://github.com/billlza/q-periapt/actions/runs/49838342003/job/153564794605
+Complete job name: qualify (ubuntu-24.04)
+HEAD is now at cb81e79 Merge 47dc63113b5e5a846f072eac0fea76dab309c3c1 into 3f5da1ffe99655efc452712d01a3c87f4194d3f1
+cb81e79b80e3bb448c36e5ce27e1cc2668ce8fae
+PASS 40001 centered inputs and 64 x 65536 + 65 x 131073 Montgomery products
+PASS 4096 inverse vectors, including every basis vector
+PASS 65536 signed coefficients x 4 offsets x 2 SDK widths
+PASS 25 ACVP vectors, 12800 paired outputs and 25 noncanonical public keys
+PASS 40001 centered inputs and 64 x 65536 + 65 x 131073 Montgomery products
+PASS 4096 inverse vectors, including every basis vector
+PASS 65536 signed coefficients x 4 offsets x 2 SDK widths
+PASS 25 ACVP vectors, 12800 paired outputs and 25 noncanonical public keys
+Ran 115 tests in 0.555s
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 23 filtered out; finished in 0.13s
+QP_TABLE,Compact
+QP_SIZES,6184,20480
+QP_BACKEND,mlkem-native-2.1.0/portable-c
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 29 filtered out; finished in 5.04s
+QP_TABLE,Compact
+QP_SIZES,6184,20480
+QP_BACKEND,mlkem-native-2.1.0/portable-c
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 29 filtered out; finished in 5.10s
+Matched pairs 60032
+QP_TABLE,Full
+QP_SIZES,6184,30720
+QP_BACKEND,mlkem-native-2.1.0/portable-c
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 29 filtered out; finished in 5.10s
+QP_TABLE,Full
+QP_SIZES,6184,30720
+QP_BACKEND,mlkem-native-2.1.0/portable-c
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 29 filtered out; finished in 4.91s
+Matched pairs 60032
+SHA256 digest of uploaded artifact is bd5d8f4b65f4e46c574e35ec5f22e8c5d4c3a5c971577b91ee8efc61aa11ab6f
+Artifact download URL: https://github.com/billlza/q-periapt/actions/runs/49838342003/artifacts/17023870337
