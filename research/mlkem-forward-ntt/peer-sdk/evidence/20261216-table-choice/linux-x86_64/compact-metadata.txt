@@ -1,0 +1,3 @@
+QP_TABLE,Compact
+QP_SIZES,6184,20480
+QP_BACKEND,mlkem-native-2.1.0/portable-c
