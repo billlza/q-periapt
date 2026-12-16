@@ -1,0 +1,64 @@
+"""Replay paired timing blocks and compare the two prebuilt archives on each worker."""
+from pathlib import Path
+import csv
+import hashlib
+import json
+import statistics
+
+root = Path(__file__).resolve().parent
+def check(ok, label):
+    if not ok:
+        raise ValueError(label)
+
+rows = []
+summary = []
+for source in json.loads((root / "receipts.json").read_bytes()):
+    path = root / (str(source["id"]) + "-blocks.json")
+    raw = path.read_bytes()
+    check(hashlib.sha256(raw).hexdigest() == source["blocks_sha256"], path.name)
+    data = json.loads(raw)
+    check(data["target"] == "chained" and data["model"] == source["cpu"], "worker identity")
+    check(data["calls_per_batch"] == 512, "batch size")
+    check(data["builds"]["g13"]["source"] == data["builds"]["g15"]["source"], "bridge source")
+    check(data["builds"]["g13"]["archive"] == "ee73d13c43093596918e3a159ea2efcf2df06491e4bb959f7dcc841bb054acc5", "GCC 13 archive")
+    check(data["builds"]["g15"]["archive"] == "2ae6fb87e889f9a80840a360d63dadbc8a1750237cb9e9fea036f8a1fd306bb6", "GCC 15 archive")
+    order = data["order"]
+    check(len(order) == 6 and set(order) == {b+"-"+t for b in ("g13","g15") for t in ("portable","avx2","chained")}, "tier labels")
+    seeds = data["measurements"]
+    check(set(seeds) == {"203036","203037"} and seeds["203036"].keys() == seeds["203037"].keys(), "seeds")
+    for base, candidate in [("g13-avx2","g13-chained"), ("g15-avx2","g15-chained"),
+                            ("g13-chained","g15-chained"), ("g13-avx2","g15-avx2")]:
+        i, j = order.index(base), order.index(candidate)
+        cells = []
+        for seed, operations in sorted(seeds.items()):
+            check(len(operations) == 9, "operations")
+            for name, blocks in sorted(operations.items()):
+                check(len(blocks) == 31, "block count")
+                ratios = []
+                for z in blocks:
+                    check(sorted(z["order"]) == list(range(6)), "permutation")
+                    ns = z["ns"]
+                    check(len(ns) == 6 and all(type(n) is int and n > 0 for n in ns), "times")
+                    ratios.append(ns[j]/ns[i])
+                med = statistics.median
+                cells.append(dict(runner=source["runner"],cpu=data["model"],seed=seed,operation=name,
+                                  baseline=base,candidate=candidate,
+                                  baseline_ns=med(r["ns"][i] for r in blocks)/512,
+                                  candidate_ns=med(r["ns"][j] for r in blocks)/512,
+                                  paired_reduction_pct=100*(1-med(ratios)),
+                                  wins=sum(r < 1 for r in ratios),blocks=len(ratios)))
+        rows.extend(cells)
+        values = [c["paired_reduction_pct"] for c in cells]
+        s = dict(min=min(values),max=max(values),wins=sum(c["wins"] for c in cells),blocks=558)
+        if base[:3] == candidate[:3]:
+            check(s == source["chained_vs_avx2_pct"][base[:3]], "published summary")
+        summary.append(dict(runner=source["runner"],cpu=data["model"],baseline=base,candidate=candidate,
+                            cells=len(cells),faster_cells=sum(v>0 for v in values),
+                            median_reduction_pct=med(values),**s))
+check(len(rows)==216 and len(summary)==12, "complete receipt set")
+for name, items in [("timings.csv",rows),("summary.csv",summary)]:
+    with (root/name).open("w",encoding="utf-8",newline="") as f:
+        w=csv.DictWriter(f,fieldnames=list(items[0]),lineterminator="\n")
+        w.writeheader()
+        w.writerows(items)
+print((root/"summary.csv").read_text())
