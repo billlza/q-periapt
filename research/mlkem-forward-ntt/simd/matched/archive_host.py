@@ -86,6 +86,7 @@ def main():
             data = {"cpu_model": model, "cpu": cpu, "features": flags, "target": target, "ubsan": False,
                     "archive_sha256": expected, "rust": rust_dispatch(tmp, archive, target)}
             libs, data["image_sha256"] = v.link(tmp, archive, False)
+            (args.output/f"{label}-bridges.so").write_bytes((tmp/"bridges.so").read_bytes())
             if target == "avx2":
                 del libs["chained"]
             data["complete_per_tier"], calls = q.operations(libs, target, False)

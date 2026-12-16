@@ -4,6 +4,7 @@ on:
     branches: [performance/030-fixed-archive-replay]
     paths:
       - .github/workflows/mlkem-archive-replay.yml
+      - research/mlkem-forward-ntt/simd/matched/archive_host.py
 permissions:
   contents: read
 
@@ -74,7 +75,7 @@ jobs:
           set -euo pipefail
           python3 -IB - <<'PYTHON'
           from pathlib import Path
-          import json, os
+          import hashlib, json, os
           hosts = set()
           native = set()
           for result in Path("batches").glob("*/selected.txt"):
@@ -86,6 +87,10 @@ jobs:
               for name in ("cargo", "standalone"):
                   for seed in (203032, 203033):
                       d = json.loads((folder/f"{name}-{seed}.json").read_bytes())
+                      for suffix, digest in (("bridges.so", d["image_sha256"]),
+                                             ("dispatch", d["rust"]["executable_sha256"])):
+                          if hashlib.sha256((folder/f"{name}-{suffix}").read_bytes()).hexdigest() != digest:
+                              raise ValueError("binary mismatch")
                       if (d["target"] != target or d["timing"]["seed"] != seed
                               or d["timing"]["backend_order"][-1] != target
                               or len(d["timing"]["operations"]) != 9
