@@ -13,6 +13,36 @@ struct TrafficLogs {
     stderr: fs::File,
 }
 
+// Both C client operands must name the same private replacement directory.
+// Rebuild the sole admitted leaf from its canonical parent before spawning.
+fn traffic_directory(path: &Path) -> Result<PathBuf> {
+    if !path.is_absolute() {
+        return Err("replacement traffic requires an absolute path".into());
+    }
+    let parent = path.parent().ok_or("missing replacement parent")?;
+    let directory = parent.canonicalize()?.join("replacement");
+    if directory.as_os_str() != path.as_os_str() {
+        return Err("noncanonical replacement traffic directory".into());
+    }
+    OwnedPrivateDirectory::open(&directory)?;
+    Ok(directory)
+}
+
+fn traffic_directory_control() -> Result<()> {
+    let fixture = temporary_directory("retirement traffic ")?;
+    let root = fixture.path().canonicalize()?;
+    let expected = root.join("replacement");
+    assert!(traffic_directory(Path::new("replacement")).is_err());
+    assert!(traffic_directory(&expected).is_err());
+    create_private_directory(&expected)?;
+    assert_eq!(traffic_directory(&expected)?, expected);
+    let peer = root.join("replacement-peer");
+    create_private_directory(&peer)?;
+    assert!(traffic_directory(&peer).is_err());
+    assert!(traffic_directory(&peer.join("..").join("replacement")).is_err());
+    Ok(())
+}
+
 fn traffic(
     path: &Path,
     mode: &str,
@@ -29,6 +59,7 @@ fn traffic(
         let (child, address) = spawn(path, attempt, native_mode)?;
         return Ok((child, address, None));
     };
+    let directory = traffic_directory(path)?;
     let stdout_name = format!("successor-traffic-{mode}.stdout");
     let stderr_name = format!("successor-traffic-{mode}.stderr");
     let logs = TrafficLogs {
@@ -40,7 +71,7 @@ fn traffic(
         .arg("--witness")
         .arg(witness.address.to_string())
         .arg("--enrollment-parent")
-        .arg(path)
+        .arg(&directory)
         .arg("2");
     if let Some(session) = session {
         command.arg("--session").arg(hex(&session));
@@ -48,7 +79,7 @@ fn traffic(
     let mut child = OwnedChild(
         command
             .arg("serve")
-            .arg(path)
+            .arg(&directory)
             .arg(mode)
             .stdout(Stdio::from(logs.stdout.try_clone()?))
             .stderr(Stdio::from(logs.stderr.try_clone()?))
@@ -369,6 +400,7 @@ fn stage(path: &Path, attempt: u8, mode: &str, exit: i32, client: Option<&Path>)
 }
 
 pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
+    traffic_directory_control()?;
     if client.is_some_and(|path| !path.is_absolute() || !path.is_file()) {
         return Err("retirement client must be an existing absolute executable".into());
     }
