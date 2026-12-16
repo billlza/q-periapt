@@ -1,0 +1,317 @@
+[
+  {
+    "pr": 249,
+    "sha": "88c6e97cd32fbc352a274f5b1a1a78fd6b41e022",
+    "id": 152845143715,
+    "run": 49629040971,
+    "name": "Analyze Rust (native)",
+    "started_at": "2026-12-15T19:41:29Z",
+    "completed_at": "2026-12-15T20:15:27Z",
+    "url": "https://github.com/billlza/q-periapt/actions/runs/49629040971/job/152845143715",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Compile and extract the actual target",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-15T19:43:14Z",
+        "completed_at": "2026-12-15T20:03:25Z"
+      },
+      {
+        "name": "Run every security-extended query",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-15T20:03:26Z",
+        "completed_at": "2026-12-15T20:15:17Z"
+      }
+    ],
+    "timing_lines": [
+      "2026-12-15T19:43:23.8530777Z fetch-7 complete",
+      "2026-12-15T19:45:39.8531426Z compile-workspace invoked at 2026-12-15T19:45:39.852+00:00 (bound 900s)",
+      "2026-12-15T19:46:14.2330157Z compile-workspace complete",
+      "2026-12-15T19:46:14.4121961Z compile-engine invoked at 2026-12-15T19:46:14.411+00:00 (bound 900s)",
+      "2026-12-15T19:46:33.1419717Z compile-engine complete",
+      "2026-12-15T19:46:33.6359054Z compile-independent-peer invoked at 2026-12-15T19:46:33.635+00:00 (bound 900s)",
+      "2026-12-15T19:46:47.8014435Z compile-independent-peer complete",
+      "2026-12-15T19:46:47.9976293Z compile-reference-account invoked at 2026-12-15T19:46:47.997+00:00 (bound 900s)",
+      "2026-12-15T19:47:21.6565722Z compile-reference-account complete",
+      "2026-12-15T19:47:22.0138663Z compile-spqr invoked at 2026-12-15T19:47:22.013+00:00 (bound 900s)",
+      "2026-12-15T19:47:45.6141475Z compile-spqr complete",
+      "2026-12-15T19:47:45.6329154Z compile-whole-kem invoked at 2026-12-15T19:47:45.632+00:00 (bound 900s)",
+      "2026-12-15T19:47:46.1356082Z compile-whole-kem complete",
+      "2026-12-15T19:47:46.1468031Z compile-continuity-c invoked at 2026-12-15T19:47:46.146+00:00 (bound 900s)",
+      "2026-12-15T19:47:46.2631065Z compile-continuity-c complete",
+      "2026-12-15T19:47:46.6666220Z compile-sdk-rust invoked at 2026-12-15T19:47:46.666+00:00 (bound 900s)",
+      "2026-12-15T19:47:46.7347723Z compile-sdk-rust complete",
+      "2026-12-15T19:47:46.7727416Z extract invoked at 2026-12-15T19:47:46.772+00:00 (bound 900s)",
+      "2026-12-15T19:54:12.7420761Z extract complete",
+      "2026-12-15T19:55:51.0215475Z [1/1 comp 32s] Compiled /home/runner/work/q-periapt/q-periapt/artifact/codeql-rust-quality/ExtractedPaths.ql.",
+      "2026-12-15T19:55:51.0217462Z [1/1 eval 48.2s] Evaluation done; writing results to /home/runner/work/_temp/qperiapt-codeql-native/ExtractedPaths.bqrs.",
+      "2026-12-15T20:02:39.6604405Z [1/1 comp 1m11s] Compiled /home/runner/work/q-periapt/q-periapt/artifact/codeql-rust-quality/Metrics.ql.",
+      "2026-12-15T20:02:39.6605772Z [1/1 eval 5m33s] Evaluation done; writing results to /home/runner/work/_temp/qperiapt-codeql-native/Metrics.bqrs.",
+      "2026-12-15T20:03:13.0395564Z [1/1 comp 21.6s] Compiled /home/runner/work/q-periapt/q-periapt/artifact/codeql-rust-quality/MacroCalls.ql.",
+      "2026-12-15T20:03:13.0398481Z [1/1 eval 7.6s] Evaluation done; writing results to /home/runner/work/_temp/qperiapt-codeql-native/MacroCalls.bqrs.",
+      "2026-12-15T20:03:34.0475915Z analyze invoked at 2026-12-15T20:03:34.046+00:00 (bound 18000s)",
+      "2026-12-15T20:14:59.0726956Z analyze complete"
+    ]
+  },
+  {
+    "pr": 247,
+    "sha": "b62dd7756b18d495b09637723e0694629b604ed8",
+    "id": 153170064283,
+    "run": 49722772782,
+    "name": "Analyze Rust (native)",
+    "started_at": "2026-12-16T05:08:10Z",
+    "completed_at": "2026-12-16T05:40:57Z",
+    "url": "https://github.com/billlza/q-periapt/actions/runs/49722772782/job/153170064283",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Compile and extract the actual target",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-16T05:09:52Z",
+        "completed_at": "2026-12-16T05:29:05Z"
+      },
+      {
+        "name": "Run every security-extended query",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-16T05:29:05Z",
+        "completed_at": "2026-12-16T05:40:46Z"
+      }
+    ],
+    "timing_lines": [
+      "2026-12-16T05:10:01.4776554Z fetch-7 complete",
+      "2026-12-16T05:11:53.5600555Z Consumer preparation took 112.082s",
+      "2026-12-16T05:11:53.5603236Z compile-workspace invoked at 2026-12-16T05:11:53.559+00:00 (bound 900s)",
+      "2026-12-16T05:12:24.0413776Z compile-workspace complete",
+      "2026-12-16T05:12:24.2214340Z compile-engine invoked at 2026-12-16T05:12:24.221+00:00 (bound 900s)",
+      "2026-12-16T05:12:42.1970990Z compile-engine complete",
+      "2026-12-16T05:12:42.6935690Z compile-independent-peer invoked at 2026-12-16T05:12:42.693+00:00 (bound 900s)",
+      "2026-12-16T05:12:55.7935275Z compile-independent-peer complete",
+      "2026-12-16T05:12:55.9896882Z compile-reference-account invoked at 2026-12-16T05:12:55.989+00:00 (bound 900s)",
+      "2026-12-16T05:13:26.1286916Z compile-reference-account complete",
+      "2026-12-16T05:13:26.4847617Z compile-spqr invoked at 2026-12-16T05:13:26.484+00:00 (bound 900s)",
+      "2026-12-16T05:13:47.2240120Z compile-spqr complete",
+      "2026-12-16T05:13:47.2425145Z compile-whole-kem invoked at 2026-12-16T05:13:47.242+00:00 (bound 900s)",
+      "2026-12-16T05:13:47.7323221Z compile-whole-kem complete",
+      "2026-12-16T05:13:47.7432426Z compile-continuity-c invoked at 2026-12-16T05:13:47.742+00:00 (bound 900s)",
+      "2026-12-16T05:13:47.8568179Z compile-continuity-c complete",
+      "2026-12-16T05:13:48.2631439Z compile-sdk-rust invoked at 2026-12-16T05:13:48.262+00:00 (bound 900s)",
+      "2026-12-16T05:13:48.3303139Z compile-sdk-rust complete",
+      "2026-12-16T05:13:48.3694617Z extract invoked at 2026-12-16T05:13:48.369+00:00 (bound 900s)",
+      "2026-12-16T05:20:08.2355213Z extract complete",
+      "2026-12-16T05:21:39.1538816Z [1/1 comp 32.1s] Compiled /home/runner/work/q-periapt/q-periapt/artifact/codeql-rust-quality/ExtractedPaths.ql.",
+      "2026-12-16T05:21:39.1540333Z [1/1 eval 47.3s] Evaluation done; writing results to /home/runner/work/_temp/qperiapt-codeql-native/ExtractedPaths.bqrs.",
+      "2026-12-16T05:28:23.1060979Z [1/1 comp 1m6s] Compiled /home/runner/work/q-periapt/q-periapt/artifact/codeql-rust-quality/Metrics.ql.",
+      "2026-12-16T05:28:23.1062193Z [1/1 eval 5m33s] Evaluation done; writing results to /home/runner/work/_temp/qperiapt-codeql-native/Metrics.bqrs.",
+      "2026-12-16T05:28:55.0869768Z [1/1 comp 20.4s] Compiled /home/runner/work/q-periapt/q-periapt/artifact/codeql-rust-quality/MacroCalls.ql.",
+      "2026-12-16T05:28:55.0871076Z [1/1 eval 7.6s] Evaluation done; writing results to /home/runner/work/_temp/qperiapt-codeql-native/MacroCalls.bqrs.",
+      "2026-12-16T05:29:13.3162296Z analyze invoked at 2026-12-16T05:29:13.315+00:00 (bound 18000s)",
+      "2026-12-16T05:40:29.4952941Z analyze complete"
+    ]
+  },
+  {
+    "pr": 249,
+    "sha": "88c6e97cd32fbc352a274f5b1a1a78fd6b41e022",
+    "id": 152845143555,
+    "run": 49629040971,
+    "name": "Analyze Rust (windows)",
+    "started_at": "2026-12-15T19:39:56Z",
+    "completed_at": "2026-12-15T20:05:35Z",
+    "url": "https://github.com/billlza/q-periapt/actions/runs/49629040971/job/152845143555",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Compile and extract the actual target",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-15T19:42:32Z",
+        "completed_at": "2026-12-15T20:00:44Z"
+      },
+      {
+        "name": "Run every security-extended query",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-15T20:00:45Z",
+        "completed_at": "2026-12-15T20:05:25Z"
+      }
+    ],
+    "timing_lines": [
+      "2026-12-15T19:42:41.8833126Z fetch-7 complete",
+      "2026-12-15T19:44:09.4466197Z compile-host-store invoked at 2026-12-15T19:44:09.446+00:00 (bound 900s)",
+      "2026-12-15T19:44:17.5082837Z compile-host-store complete",
+      "2026-12-15T19:44:17.5313840Z compile-cli-report-unit invoked at 2026-12-15T19:44:17.531+00:00 (bound 900s)",
+      "2026-12-15T19:44:48.6545960Z compile-cli-report-unit complete",
+      "2026-12-15T19:44:48.6871471Z compile-engine-unit invoked at 2026-12-15T19:44:48.686+00:00 (bound 900s)",
+      "2026-12-15T19:46:38.5408406Z compile-engine-unit complete",
+      "2026-12-15T19:46:38.6514358Z compile-engine-connection invoked at 2026-12-15T19:46:38.650+00:00 (bound 900s)",
+      "2026-12-15T19:46:51.9503434Z compile-engine-connection complete",
+      "2026-12-15T19:46:52.0550727Z compile-continuity-c-unit invoked at 2026-12-15T19:46:52.054+00:00 (bound 900s)",
+      "2026-12-15T19:47:33.2543904Z compile-continuity-c-unit complete",
+      "2026-12-15T19:47:33.4327107Z extract invoked at 2026-12-15T19:47:33.432+00:00 (bound 900s)",
+      "2026-12-15T19:54:08.8004745Z extract complete",
+      "2026-12-15T19:55:22.7284071Z [1/1 comp 22.5s] Compiled /home/runner/work/q-periapt/q-periapt/artifact/codeql-rust-quality/ExtractedPaths.ql.",
+      "2026-12-15T19:55:22.7285116Z [1/1 eval 35s] Evaluation done; writing results to /home/runner/work/_temp/qperiapt-codeql-windows/ExtractedPaths.bqrs.",
+      "2026-12-15T20:00:07.1287054Z [1/1 comp 46.2s] Compiled /home/runner/work/q-periapt/q-periapt/artifact/codeql-rust-quality/Metrics.ql.",
+      "2026-12-15T20:00:07.1287706Z [1/1 eval 3m55s] Evaluation done; writing results to /home/runner/work/_temp/qperiapt-codeql-windows/Metrics.bqrs.",
+      "2026-12-15T20:00:31.0049450Z [1/1 comp 14.2s] Compiled /home/runner/work/q-periapt/q-periapt/artifact/codeql-rust-quality/MacroCalls.ql.",
+      "2026-12-15T20:00:31.0050190Z [1/1 eval 6.5s] Evaluation done; writing results to /home/runner/work/_temp/qperiapt-codeql-windows/MacroCalls.bqrs.",
+      "2026-12-15T20:00:50.9294079Z analyze invoked at 2026-12-15T20:00:50.928+00:00 (bound 18000s)",
+      "2026-12-15T20:05:10.5384345Z analyze complete"
+    ]
+  },
+  {
+    "pr": 247,
+    "sha": "b62dd7756b18d495b09637723e0694629b604ed8",
+    "id": 153170064516,
+    "run": 49722772782,
+    "name": "Analyze Rust (windows)",
+    "started_at": "2026-12-16T05:09:19Z",
+    "completed_at": "2026-12-16T05:36:02Z",
+    "url": "https://github.com/billlza/q-periapt/actions/runs/49722772782/job/153170064516",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Compile and extract the actual target",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-16T05:11:41Z",
+        "completed_at": "2026-12-16T05:30:41Z"
+      },
+      {
+        "name": "Run every security-extended query",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-16T05:30:42Z",
+        "completed_at": "2026-12-16T05:35:55Z"
+      }
+    ],
+    "timing_lines": [
+      "2026-12-16T05:11:48.8897808Z fetch-7 complete",
+      "2026-12-16T05:13:14.3903406Z Consumer preparation took 85.501s",
+      "2026-12-16T05:13:14.3905012Z compile-host-store invoked at 2026-12-16T05:13:14.390+00:00 (bound 900s)",
+      "2026-12-16T05:13:22.5460681Z compile-host-store complete",
+      "2026-12-16T05:13:22.5689742Z compile-cli-report-unit invoked at 2026-12-16T05:13:22.568+00:00 (bound 900s)",
+      "2026-12-16T05:13:51.1273528Z compile-cli-report-unit complete",
+      "2026-12-16T05:13:51.1583083Z compile-engine-unit invoked at 2026-12-16T05:13:51.158+00:00 (bound 900s)",
+      "2026-12-16T05:15:36.4287752Z compile-engine-unit complete",
+      "2026-12-16T05:15:36.5351551Z compile-engine-connection invoked at 2026-12-16T05:15:36.534+00:00 (bound 900s)",
+      "2026-12-16T05:15:48.5658620Z compile-engine-connection complete",
+      "2026-12-16T05:15:48.6653975Z compile-continuity-c-unit invoked at 2026-12-16T05:15:48.665+00:00 (bound 900s)",
+      "2026-12-16T05:16:28.8904271Z compile-continuity-c-unit complete",
+      "2026-12-16T05:16:29.0532397Z extract invoked at 2026-12-16T05:16:29.052+00:00 (bound 900s)",
+      "2026-12-16T05:23:26.8052555Z extract complete",
+      "2026-12-16T05:24:43.3614941Z [1/1 comp 22.3s] Compiled /home/runner/work/q-periapt/q-periapt/artifact/codeql-rust-quality/ExtractedPaths.ql.",
+      "2026-12-16T05:24:43.3615790Z [1/1 eval 40.9s] Evaluation done; writing results to /home/runner/work/_temp/qperiapt-codeql-windows/ExtractedPaths.bqrs.",
+      "2026-12-16T05:30:07.6594232Z [1/1 comp 50.3s] Compiled /home/runner/work/q-periapt/q-periapt/artifact/codeql-rust-quality/Metrics.ql.",
+      "2026-12-16T05:30:07.6595095Z [1/1 eval 4m31s] Evaluation done; writing results to /home/runner/work/_temp/qperiapt-codeql-windows/Metrics.bqrs.",
+      "2026-12-16T05:30:31.6697598Z [1/1 comp 14.4s] Compiled /home/runner/work/q-periapt/q-periapt/artifact/codeql-rust-quality/MacroCalls.ql.",
+      "2026-12-16T05:30:31.6698412Z [1/1 eval 6.8s] Evaluation done; writing results to /home/runner/work/_temp/qperiapt-codeql-windows/MacroCalls.bqrs.",
+      "2026-12-16T05:30:48.4427657Z analyze invoked at 2026-12-16T05:30:48.442+00:00 (bound 18000s)",
+      "2026-12-16T05:35:43.5817067Z analyze complete"
+    ]
+  },
+  {
+    "pr": 249,
+    "sha": "88c6e97cd32fbc352a274f5b1a1a78fd6b41e022",
+    "id": 152845143747,
+    "run": 49629040971,
+    "name": "Analyze Rust (wasm)",
+    "started_at": "2026-12-15T19:41:24Z",
+    "completed_at": "2026-12-15T20:01:53Z",
+    "url": "https://github.com/billlza/q-periapt/actions/runs/49629040971/job/152845143747",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Compile and extract the actual target",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-15T19:43:03Z",
+        "completed_at": "2026-12-15T19:57:50Z"
+      },
+      {
+        "name": "Run every security-extended query",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-15T19:57:51Z",
+        "completed_at": "2026-12-15T20:01:43Z"
+      }
+    ],
+    "timing_lines": [
+      "2026-12-15T19:43:11.7250080Z fetch-7 complete",
+      "2026-12-15T19:44:33.0271845Z compile-browser invoked at 2026-12-15T19:44:33.026+00:00 (bound 900s)",
+      "2026-12-15T19:44:55.1786021Z compile-browser complete",
+      "2026-12-15T19:44:55.2929402Z compile-wasm-tests invoked at 2026-12-15T19:44:55.292+00:00 (bound 900s)",
+      "2026-12-15T19:44:58.5953135Z compile-wasm-tests complete",
+      "2026-12-15T19:44:58.6087083Z extract invoked at 2026-12-15T19:44:58.608+00:00 (bound 900s)",
+      "2026-12-15T19:51:54.0096443Z extract complete",
+      "2026-12-15T19:53:01.5087057Z [1/1 comp 21.7s] Compiled /home/runner/work/q-periapt/q-periapt/artifact/codeql-rust-quality/ExtractedPaths.ql.",
+      "2026-12-15T19:53:01.5088040Z [1/1 eval 32s] Evaluation done; writing results to /home/runner/work/_temp/qperiapt-codeql-wasm/ExtractedPaths.bqrs.",
+      "2026-12-15T19:57:18.7047576Z [1/1 comp 48.3s] Compiled /home/runner/work/q-periapt/q-periapt/artifact/codeql-rust-quality/Metrics.ql.",
+      "2026-12-15T19:57:18.7048608Z [1/1 eval 3m25s] Evaluation done; writing results to /home/runner/work/_temp/qperiapt-codeql-wasm/Metrics.bqrs.",
+      "2026-12-15T19:57:40.6388566Z [1/1 comp 13.7s] Compiled /home/runner/work/q-periapt/q-periapt/artifact/codeql-rust-quality/MacroCalls.ql.",
+      "2026-12-15T19:57:40.6389686Z [1/1 eval 5.2s] Evaluation done; writing results to /home/runner/work/_temp/qperiapt-codeql-wasm/MacroCalls.bqrs.",
+      "2026-12-15T19:57:57.0858778Z analyze invoked at 2026-12-15T19:57:57.085+00:00 (bound 18000s)",
+      "2026-12-15T20:01:31.9580444Z analyze complete"
+    ]
+  },
+  {
+    "pr": 247,
+    "sha": "b62dd7756b18d495b09637723e0694629b604ed8",
+    "id": 153170064734,
+    "run": 49722772782,
+    "name": "Analyze Rust (wasm)",
+    "started_at": "2026-12-16T05:11:17Z",
+    "completed_at": "2026-12-16T05:39:43Z",
+    "url": "https://github.com/billlza/q-periapt/actions/runs/49722772782/job/153170064734",
+    "conclusion": "success",
+    "steps": [
+      {
+        "name": "Compile and extract the actual target",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10,
+        "started_at": "2026-12-16T05:12:59Z",
+        "completed_at": "2026-12-16T05:34:11Z"
+      },
+      {
+        "name": "Run every security-extended query",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 12,
+        "started_at": "2026-12-16T05:34:12Z",
+        "completed_at": "2026-12-16T05:39:34Z"
+      }
+    ],
+    "timing_lines": [
+      "2026-12-16T05:13:08.5519570Z fetch-7 complete",
+      "2026-12-16T05:15:06.7897956Z Consumer preparation took 118.238s",
+      "2026-12-16T05:15:06.7899926Z compile-browser invoked at 2026-12-16T05:15:06.789+00:00 (bound 900s)",
+      "2026-12-16T05:15:38.0716584Z compile-browser complete",
+      "2026-12-16T05:15:38.2639661Z compile-wasm-tests invoked at 2026-12-16T05:15:38.263+00:00 (bound 900s)",
+      "2026-12-16T05:15:42.9746177Z compile-wasm-tests complete",
+      "2026-12-16T05:15:42.9966077Z extract invoked at 2026-12-16T05:15:42.996+00:00 (bound 900s)",
+      "2026-12-16T05:25:44.2537002Z extract complete",
+      "2026-12-16T05:27:19.1725438Z [1/1 comp 31.8s] Compiled /home/runner/work/q-periapt/q-periapt/artifact/codeql-rust-quality/ExtractedPaths.ql.",
+      "2026-12-16T05:27:19.1728214Z [1/1 eval 48.6s] Evaluation done; writing results to /home/runner/work/_temp/qperiapt-codeql-wasm/ExtractedPaths.bqrs.",
+      "2026-12-16T05:33:29.6941446Z [1/1 comp 1m9s] Compiled /home/runner/work/q-periapt/q-periapt/artifact/codeql-rust-quality/Metrics.ql.",
+      "2026-12-16T05:33:29.6943354Z [1/1 eval 4m57s] Evaluation done; writing results to /home/runner/work/_temp/qperiapt-codeql-wasm/Metrics.bqrs.",
+      "2026-12-16T05:34:02.4488454Z [1/1 comp 20.6s] Compiled /home/runner/work/q-periapt/q-periapt/artifact/codeql-rust-quality/MacroCalls.ql.",
+      "2026-12-16T05:34:02.4490517Z [1/1 eval 8s] Evaluation done; writing results to /home/runner/work/_temp/qperiapt-codeql-wasm/MacroCalls.bqrs.",
+      "2026-12-16T05:34:19.8253070Z analyze invoked at 2026-12-16T05:34:19.824+00:00 (bound 18000s)",
+      "2026-12-16T05:39:21.6230742Z analyze complete"
+    ]
+  }
+]

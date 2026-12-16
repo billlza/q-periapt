@@ -1,0 +1,61 @@
+"""Report hosted CodeQL steps and the intervals in the retained timing excerpts."""
+from pathlib import Path
+from datetime import datetime
+import csv
+import json
+import re
+here = Path(__file__).resolve().parent
+def check(condition, label):
+    if not condition:
+        raise ValueError(label)
+
+def parse_time(value):
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+def difference(a, b):
+    delta = (parse_time(b) - parse_time(a)).total_seconds()
+    check(0 <= delta < 18000, (a, b))
+    return round(delta, 3)
+
+def span(lines, begin, end):
+    def find(pattern):
+        times = [line.split(" ",1)[0] for line in lines if re.search(pattern, line)]
+        check(len(times) == 1, pattern)
+        return times[0]
+    return difference(find(begin),find(end))
+
+def seconds(x):
+    m = re.fullmatch(r"(?:(\d+)m)?(\d+(?:\.\d+)?)s", x)
+    check(m is not None, x)
+    return int(m[1] or 0)*60 + float(m[2])
+
+data = json.loads((here/"jobs.json").read_bytes())
+rows = []
+for j in data:
+    check(j["conclusion"]=="success", j["name"])
+    def step(pattern):
+        matches = [s for s in j["steps"] if s["name"] == pattern]
+        check(len(matches)==1 and matches[0]["conclusion"]=="success", pattern)
+        s = matches[0]
+        return difference(s["started_at"],s["completed_at"])
+    lines = j["timing_lines"]
+    start = next(line.split()[1] for line in lines if "Z compile-" in line)
+    consumer = span(lines, r"Z fetch-7 complete$", rf"Z {start} invoked at ")
+    compile_time = span(lines, rf"Z {start} invoked at ", r"Z extract invoked at ")
+    extract = span(lines, r"Z extract invoked at ", r"Z extract complete$")
+    metrics = [seconds(line.split()[3].rstrip("]")) for line in lines if "[1/1 " in line and "/Metrics." in line]
+    check(len(metrics)==2, metrics)
+    reported = [line.split()[-1] for line in lines if "Consumer preparation took" in line]
+    check(len(reported) == int(j["pr"] == 247), reported)
+    elapsed = difference(j["started_at"],j["completed_at"])
+    total = step("Compile and extract the actual target")
+    query = step("Run every security-extended query")
+    rows.append([j["pr"],j["id"],j["name"],consumer, compile_time,round(consumer+compile_time,3),
+                 extract,round(sum(metrics),3),total,query,elapsed])
+check(len({(r[0],r[2]) for r in rows}) == len(rows) == 6,"six distinct jobs")
+with (here/"times.csv").open("w",newline="",encoding="utf-8") as f:
+    w = csv.writer(f,lineterminator="\n")
+    w.writerow(["pr","job","target","consumer_gap_s","compiler_s","preflight_s","database_s",
+                "metrics_comp_eval_s","compile_extract_quality_step_s","security_step_s","job_s"])
+    w.writerows(rows)
+print((here/"times.csv").read_text(), end="")
