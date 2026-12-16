@@ -1,0 +1,110 @@
+https://github.com/billlza/q-periapt/actions/runs/49931520140/job/153896022631
+https://github.com/billlza/q-periapt/actions/runs/49931520140/artifacts/17061182977
+sha256:f7c95be8177f5a30308831b3d7cdd51b7ab4afe63e457883af5bf08c96269d81
+Source 9af00942680456d500d7d1a4c3800c9b31e597e6
+Job conclusion failure
+56ed20f4ff8220726b24c6e506452df2237bda4d
+Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: x86_64-pc-linux-gnu
+rustc 1.98.1 (48a229cea 2026-09-01)
+host: x86_64-unknown-linux-gnu
+ec380e590d14883461d5ae7d78e05f0c6cd5e5801b3064e85841e4e9cca0b1a9  Cargo.lock
+807c605361b56b5435eefec2cb420c33b819372c37968a5a7cbd1627344797d5  research/mlkem-forward-ntt/peer-sdk/one-shot-release/encoded.rs.in
+96c782d07c315fcb91c0752caa025b113bbb95993bdccda4699b9331531aa8db  research/mlkem-forward-ntt/peer-sdk/one-shot-release/run.py
+643ad2033d812db9cc941e84d1653f5266d6fd68e7aff0edb32a336bbc2ef361  research/mlkem-forward-ntt/peer-sdk/one-shot-scan/candidate.h
+ccf68208a072fad4aff2c04286fd0498088d64db59783b905070eb23d9bdfef8  research/mlkem-forward-ntt/peer-sdk/one-shot-scan/run.py
+5ed91c66358fcc1976293f7bc4098ba358eedde6818071499a94f8f5e14a4ab9  crates/q-periapt-mlkem-native-sys/src/mlkem_bridge.h
+fdb7d118a0a9e679fa240dc5549d4078c385a240bb228f7f51ff17713e76345b  crates/q-periapt-mlkem-native-sys/src/mlkem_config.h
+6057160bbae3ba7ce63794ac3708e6b6ce16cd018e9d3852f1e7b4f5f50dfad8  crates/q-periapt-mlkem-native-sys/src/mlkem_fips202_aarch64.h
+14ab7f89b1597e4a5bb8d88099b0ae708ff33a9cb8e53018f5cf3612ca47c1be  crates/q-periapt-mlkem-native-sys/src/peer_inverse.h
+5bc2b7f01d198ef44cbebf0b2e70273b883b04c77758f0b39570f5cee98af193  crates/q-periapt-mlkem-native-sys/src/peer_pack.h
+8a4864e24954e611a6e5106e49709fce1dd0ead0793d9965f72fc87e356555bb  crates/q-periapt-mlkem-native-sys/src/portable_one_shot.h
+ff215a8f65da2daa611a51796a863a62dfa4fc9e8de4b54071eebd8a7c1bc9a1  crates/q-periapt-mlkem-native-sys/src/prepared_peer.h
+aa69f0195078cf6b751c449ce64d53af710da4743a792f0bbb80c82682c94f49  crates/q-periapt-mlkem-native-sys/src/mlkem_bridge.c
+88c9210692994677e8ab077c1a56c9bd8354897085eeec56e25743f46d8781b5  crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_native.c
+6d51c2083fc58fededd279edab804ef9300da0ffe3a4be14178c68aa85e7e623  crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_portable.c
+fad6b11a5ec7714de5d5080516cdd148aaf51fd5b0ea4af2d30a8ccc70becca5  crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_x86_64.c
+f28aeea023451296430b3c5b08cefda605f3df82f18b30455e0d4b85fabbfd27  crates/q-periapt-mlkem-native-sys/build.rs
+936eb065e4b25793a4e7a533144e968eb87de5009f0970171588a22c70c3c800  /home/runner/work/_temp/control
+9c72803def7abea74626aa5c70f8fec2eba0f573b1f83117bbab2acd7d30c3c3  /home/runner/work/_temp/candidate
+CORPUS 608f8267fee490154a5a667017d8c071933313ff8306d5616d457b55a443e83f
+READY mlkem-native-2.1.0/portable-c+qp-768-one-shot 128
+READY mlkem-native-2.1.0/portable-c+qp-768-one-shot 128
+PAIR 1 1 4828914 4925748 4941552 4829394
+PAIR 2 0 4988031 4812519 4868152 4967090
+PAIR 3 1 4913821 4992198 4977756 4902724
+PAIR 4 0 5150415 5005348 4974501 5095462
+PAIR 5 1 5019229 5044647 5112037 4912429
+PAIR 6 0 5085808 4916265 4990405 5007821
+PAIR 7 1 4909614 4978158 5208561 4829003
+PAIR 8 0 5011798 4843976 4783225 4875223
+PAIR 9 1 4827912 4901142 4911407 4792880
+PAIR 10 0 4937186 4788934 4777767 4871388
+PAIR 11 1 4817787 4870256 4848132 4743006
+PAIR 12 0 4878368 4743927 4721823 4832569
+PAIR 13 1 4782053 4829745 4821723 4697557
+PAIR 14 0 4861783 4712670 4710957 4825128
+PAIR 15 1 4770637 4853971 4865648 4735064
+PAIR 16 0 4871808 4734092 4732429 4817196
+PAIR 17 1 4723606 4783466 4755514 4649436
+PAIR 18 0 4758418 4627232 4614743 4713862
+PAIR 19 1 4619721 4692169 4734833 4555104
+PAIR 20 0 4673100 4564668 4558669 4673481
+PAIR 21 1 4628174 4783997 4840341 4774532
+PAIR 22 0 4914101 4782404 4770276 4913791
+PAIR 23 1 4958046 5066258 5020441 4899379
+PAIR 24 0 5011257 4866670 4825839 4943505
+PAIR 25 1 4833611 4924536 4866080 4739510
+PAIR 26 0 4874132 4812069 4684517 4790556
+PAIR 27 1 4883455 5061862 4715574 4614883
+PAIR 28 0 5869971 5048502 4693201 4799220
+PAIR 29 1 6457560 7965756 5482321 4670357
+PAIR 30 0 9272612 9337759 7699167 8459995
+PAIR 31 1 8114659 4993510 4728744 4636435
+PAIR 32 0 4791849 4637608 4570748 4714813
+PAIR 33 1 4567903 4651308 4658269 4541053
+PAIR 34 0 4659621 4544538 4520983 4633081
+PAIR 35 1 4628444 4637538 4633641 4530047
+PAIR 36 0 4686030 4560082 4538389 4865238
+PAIR 37 1 4896264 4659109 4704858 4556786
+PAIR 38 0 4742965 4571628 4552130 4652199
+PAIR 39 1 4569956 4655475 4636245 4551598
+PAIR 40 0 4678729 4575465 4544518 4644428
+PAIR 41 1 4549636 4636326 4628113 4549526
+PAIR 42 0 4674583 4537067 4523357 4651167
+PAIR 43 1 4576225 4650597 4651098 4581504
+PAIR 44 0 4808423 4872308 4814062 4903154
+PAIR 45 1 4811027 4935774 4884517 4764367
+PAIR 46 0 4909414 4733121 4783766 4866110
+PAIR 47 1 4726580 4834773 4747611 4654082
+PAIR 48 0 4777737 4663216 4648624 4870877
+PAIR 49 1 4875063 5017266 5066369 4783636
+PAIR 50 0 4893911 4765930 4839019 4945347
+PAIR 51 1 4836315 4903405 4927471 4889554
+PAIR 52 0 5016595 4898978 4885468 5007911
+PAIR 53 1 4899669 5005268 4994141 4860952
+PAIR 54 0 5282603 5180460 4879469 4892709
+PAIR 55 1 4900551 4941302 4986930 4845698
+PAIR 56 0 4956534 4816886 4780240 4890166
+PAIR 57 1 4793681 4901552 4850086 4709946
+PAIR 58 0 4883004 4734843 4712519 4802915
+PAIR 59 1 4723546 4762264 4723256 4632490
+PAIR 60 0 4712219 4570918 4555425 4747101
+PAIR 61 1 4748533 4945038 5080780 4872599
+PAIR 62 0 4968302 4832800 4784747 4877636
+PAIR 63 1 4768483 4840902 4824868 4696876
+PAIR 64 0 4824537 4683456 4647241 4736656
+RESULT 75.9448 74.307 2.3883 2.5297 2.1116 62 64
+test result: ok. 69 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: using `chunks_exact` with a constant chunk size
+error: using `chunks_exact` with a constant chunk size
+error: could not compile `q-periapt-sdk` (example "qp_encoded") due to 2 previous errors
