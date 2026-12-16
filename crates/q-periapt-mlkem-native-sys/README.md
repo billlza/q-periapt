@@ -29,8 +29,10 @@ is required. The active ID for this configuration is
 On other targets and in AVX2 or AVX-512 dispatch builds, the original
 implementation takes precedence. Verify the active ID before measuring.
 
-The bridge checks key canonicality, unpacks the public vector and computes
-the transposed matrix from the public seed. The arithmetic, noise sampling,
+The bridge unpacks the public vector once and checks all 768 coefficients
+before using them. For each 12-bit coefficient x, bit 12 of x + 767 is set
+exactly when x is at least 3329. The check covers only the vector. The
+last 32 bytes are the seed for the transposed public matrix. The arithmetic, noise sampling,
 encoding and workspace cleanup are shared with prepared encapsulation.
 Key generation, decapsulation and the 512 and 1024 parameter sets keep
 their upstream entry points. The candidate still needs binary timing

@@ -72,9 +72,18 @@ static int qpn_portable_one_shot(uint8_t ct[1088], uint8_t ss[32],
     mlk_polymat matrix;
     mlk_polyvec public_vector;
     uint8_t rho[32], digest[32];
-    int rc = mlk_kem_check_pk(pk, NULL);
-    if (rc != 0) return rc;
-    MLK_ADD_PARAM_SET(mlk_unpack_pk)(&public_vector, rho, pk);
+    /* The portable 12-bit decode yields values in [0,4095]. The sum
+     * with 4096 - 3329 fits 13 bits. Its bit 12 detects x >= 3329.
+     * Fold all coefficients before branching. The last 32 bytes are rho. */
+    unsigned bad = 0;
+    mlk_polyvec_frombytes(&public_vector, pk);
+    for (unsigned i = 0; i < 3; ++i) {
+        for (unsigned j = 0; j < 256; ++j) {
+            bad |= (unsigned)public_vector.vec[i].coeffs[j] + 767u;
+        }
+    }
+    if ((bad >> 12) != 0) return MLK_ERR_INVALID_PK;
+    mlk_memcpy(rho, pk + 1152, 32);
     qpn_public_matrix(&matrix, rho);
     mlk_hash_h(digest, pk, 1184);
     return qpn_peer_encrypt(ct, ss, &matrix, &public_vector, digest, m);

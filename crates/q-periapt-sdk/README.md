@@ -61,6 +61,25 @@ identifies the published package bytes and their qualification evidence.
 - [Proofs, performance results and reproduction entry points](https://github.com/billlza/q-periapt/blob/main/docs/EVIDENCE_INDEX.md)
 - [Changelog](https://github.com/billlza/q-periapt/blob/main/CHANGELOG.md)
 
+## One-time recipients in the 0.3 development checkout
+
+The existing `runtime.encapsulate(peer, context)` call accepts an encoded
+recipient without creating or retaining a prepared peer. For a local build
+on `x86_64-unknown-linux-gnu` using portable C, add `portable-one-shot` to
+the SDK dependency's Cargo features. For example, from the workspace root
+you can test that configuration with
+
+```sh
+cargo test --locked --release -p q-periapt-sdk --features portable-one-shot
+```
+
+This opt-in path decodes an ML-KEM-768 public key once and checks every
+coefficient before using it. Invalid encodings remain errors. It needs
+no new caller state. On other targets, or when either x86 dispatch
+feature is enabled, the existing implementation keeps precedence.
+For a key the application is allowed to use repeatedly, see the setup
+and lifetime tradeoffs below.
+
 ## Optional prepared peers in the 0.3 development checkout
 
 Enable the `prepared-peer` Cargo feature on the local SDK dependency. Keep the ordinary `runtime.encapsulate(peer, context)` call for one-time recipients. A prepared peer borrows both the runtime and the exact encoded public key. Use it only where the application protocol already permits repeated use of that recipient key. Use a fresh peer object after a key change.
