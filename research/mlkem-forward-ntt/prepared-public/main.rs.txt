@@ -1,0 +1,139 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+//! Comparative experiment. Deterministic public inputs only.
+use ml_kem::{EncapsulationKey, Key, B32};
+use std::{hint::black_box, io::Read, time::Instant};
+
+macro_rules! owner {
+    ($module:ident, $level:literal, $pk:literal, $ct:literal) => {
+        mod $module {
+            use std::{ffi::c_void, ptr::NonNull};
+            unsafe extern "C" {
+                #[link_name = concat!("qp_create_", stringify!($level))]
+                fn create(out: *mut *mut c_void, ek: *const u8) -> i32;
+                #[link_name = concat!("qp_encap_", stringify!($level))]
+                fn use_key(key: *const c_void, m: *const u8, c: *mut u8, k: *mut u8) -> i32;
+                #[link_name = concat!("qp_drop_", stringify!($level))]
+                fn destroy(key: *mut c_void);
+            }
+            pub(super) struct Public(NonNull<c_void>);
+            impl Public {
+                pub(super) fn new(ek: &[u8; $pk]) -> Result<Self, i32> {
+                    let mut ptr = std::ptr::null_mut();
+                    // SAFETY: the matching constructor reads exactly the typed input,
+                    // stores no borrowed pointers and returns a unique native owner.
+                    let status = unsafe { create(&mut ptr, ek.as_ptr()) };
+                    if status != 0 {
+                        assert!(ptr.is_null());
+                        return Err(status);
+                    }
+                    Ok(Self(NonNull::new(ptr).expect("null on success")))
+                }
+                pub(super) fn apply(&self, m: &[u8; 32]) -> ([u8; $ct], [u8; 32]) {
+                    let mut c = [0; $ct];
+                    let mut k = [0; 32];
+                    // SAFETY: the matching live owner is borrowed for the entire call.
+                    // Both outputs are disjoint local arrays of the required sizes.
+                    let status = unsafe {
+                        use_key(self.0.as_ptr(), m.as_ptr(), c.as_mut_ptr(), k.as_mut_ptr())
+                    };
+                    assert_eq!(status, 0);
+                    (c, k)
+                }
+            }
+            impl Drop for Public {
+                fn drop(&mut self) {
+                    // SAFETY: the C constructor allocated this non-cloneable owner.
+                    unsafe { destroy(self.0.as_ptr()) };
+                }
+            }
+        }
+    };
+}
+owner!(small, 512, 800, 768);
+owner!(medium, 768, 1184, 1088);
+owner!(large, 1024, 1568, 1568);
+
+fn take<const N: usize>(s: &mut &[u8]) -> [u8; N] {
+    let (x, rest) = s.split_at(N);
+    *s = rest;
+    x.try_into().unwrap()
+}
+
+fn shuffle(rng: &mut u64) -> [bool; 32] {
+    let mut first = [false; 32];
+    first[..16].fill(true);
+    for i in (1..32).rev() {
+        *rng ^= *rng << 13;
+        *rng ^= *rng >> 7;
+        *rng ^= *rng << 17;
+        first.swap(i, *rng as usize % (i + 1));
+    }
+    first
+}
+
+macro_rules! compare {
+    ($s:expr, $rng:expr, $module:ident, $ty:ident, $level:literal, $ct:literal) => {{
+        type Other = EncapsulationKey<ml_kem::$ty>;
+        type Public = $module::Public;
+        let mut cases = Vec::new();
+        for _ in 0..25 {
+            let mut pk = take($s);
+            let m = take($s);
+            let ct = take::<$ct>($s);
+            let secret = take($s);
+            let ours = Public::new(&pk).unwrap();
+            let theirs = Other::new(&Key::<Other>::from(pk)).unwrap();
+            pk[0] = 1;
+            pk[1] = (pk[1] & 0xf0) | 0x0d;
+            assert!(matches!(Public::new(&pk), Err(-4)));
+            assert!(Other::new(&Key::<Other>::from(pk)).is_err());
+            assert_eq!(ours.apply(&m), (ct, secret));
+            let (c, k) = theirs.encapsulate_deterministic(&B32::from(m));
+            assert_eq!(c.as_slice(), ct);
+            assert_eq!(k.as_slice(), secret);
+            cases.push((ours, theirs));
+        }
+        let messages: Vec<_> = (0..8192).map(|_| B32::from(take::<32>($s))).collect();
+        for (i, msg) in messages.iter().enumerate() {
+            let (ours, theirs) = &cases[i % 25];
+            let (ct, key) = ours.apply(msg.as_slice().try_into().unwrap());
+            let (c, k) = theirs.encapsulate_deterministic(msg);
+            assert_eq!(c.as_slice(), ct);
+            assert_eq!(k.as_slice(), key);
+        }
+        for (block, first) in shuffle($rng).into_iter().enumerate() {
+            let mut ns = [0u128; 2];
+            let rows = &messages[block * 256..(block + 1) * 256];
+            for native in [first, !first] {
+                let start = Instant::now();
+                if native {
+                    for (i, m) in rows.iter().enumerate() {
+                        let key = &cases[(block * 256 + i) % 25].0;
+                        black_box(
+                            black_box(key).apply(black_box(m.as_slice().try_into().unwrap())),
+                        );
+                    }
+                } else {
+                    for (i, m) in rows.iter().enumerate() {
+                        let key = &cases[(block * 256 + i) % 25].1;
+                        black_box(black_box(key).encapsulate_deterministic(black_box(m)));
+                    }
+                }
+                ns[usize::from(!native)] = start.elapsed().as_nanos();
+            }
+            println!("{},{block},{first},{},{},256", $level, ns[0], ns[1]);
+        }
+    }};
+}
+
+fn main() {
+    let mut seed = std::env::args().nth(1).unwrap().parse::<u64>().unwrap();
+    let mut bytes = Vec::new();
+    std::io::stdin().read_to_end(&mut bytes).unwrap();
+    let s = &mut bytes.as_slice();
+    println!("level,block,qp_first,qp_ns,rustcrypto_ns,calls");
+    compare!(s, &mut seed, small, MlKem512, 512, 768);
+    compare!(s, &mut seed, medium, MlKem768, 768, 1088);
+    compare!(s, &mut seed, large, MlKem1024, 1024, 1568);
+    assert!(s.is_empty());
+}

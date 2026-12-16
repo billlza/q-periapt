@@ -45,7 +45,7 @@ def summarize(path):
                 print(path.name, *result, flush=True)
 
 
-def main(root, out):
+def prepare(root, out):
     out.mkdir(parents=True)
     sysdir = root / "crates/q-periapt-mlkem-native-sys"
     vendor = sysdir / "vendor/mlkem-native"
@@ -88,6 +88,11 @@ def main(root, out):
             "cpu": subprocess.run(machine, capture_output=True, text=True).stdout, "modes": list(modes)}
     (out / "environment.json").write_text(json.dumps(info, indent=2))
     print(info, flush=True)
+    return flags, src, modes
+
+
+def main(root, out):
+    flags, src, modes = prepare(root, out)
     for mode, (wrapper, arch, units) in modes.items():
         for check in (True, False):
             prefix = mode + ("-ubsan" if check else "-release")
