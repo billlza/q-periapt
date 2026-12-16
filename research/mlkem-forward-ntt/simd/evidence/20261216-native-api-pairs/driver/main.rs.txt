@@ -1,0 +1,126 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+//! Timing harness. All seeds below are public fixtures and never used for real keys.
+use ml_kem::{Decapsulate, DecapsulationKey, KeyExport, Seed, B32};
+use q_periapt_mlkem_native_sys as q;
+use std::hint::black_box as bb;
+use std::time::Instant;
+
+const N: usize = 512;
+const CASES: usize = 32;
+
+fn measure(mut f: impl FnMut(usize)) -> u128 {
+    for i in 0..64 {
+        f(i % CASES)
+    }
+    let t = Instant::now();
+    for i in 0..N {
+        f(i % CASES)
+    }
+    t.elapsed().as_nanos()
+}
+
+fn next(x: &mut u64) -> u64 {
+    *x ^= *x << 13;
+    *x ^= *x >> 7;
+    *x ^= *x << 17;
+    *x
+}
+
+macro_rules! batch {
+    ($ty:ident, $level:literal, $rng:expr, $seed:expr) => {{
+        type K = q::$ty;
+        type Other = DecapsulationKey<ml_kem::$ty>;
+        let mut input = Vec::new();
+        for i in 0..CASES {
+            let seed = std::array::from_fn(|n| (i * 67 + n * 13) as u8);
+            let coins = std::array::from_fn(|n| (i * 31 + n * 17 + 1) as u8);
+            let mut pk = [0; K::PUBLIC_KEY_LEN];
+            let mut dk = [0; K::DECAPSULATION_KEY_LEN];
+            let mut ct = [0; K::CIPHERTEXT_LEN];
+            let mut k = [0; 32];
+            K::keypair_derand(&seed, &mut pk, &mut dk).unwrap();
+            K::encapsulate_derand(&pk, &coins, &mut ct, &mut k).unwrap();
+            let mut opened = [0; 32];
+            K::decapsulate(&dk, &ct, &mut opened).unwrap();
+            let sk = Other::from_seed(Seed::from(seed));
+            let ek = sk.encapsulation_key();
+            assert_eq!(ek.to_bytes().as_slice(), pk);
+            let m = B32::from(coins);
+            let (c, secret) = ek.encapsulate_deterministic(&m);
+            assert_eq!(c.as_slice(), ct);
+            assert_eq!(secret.as_slice(), k);
+            assert_eq!(sk.decapsulate(&c).as_slice(), opened);
+            assert_eq!(opened, k);
+            input.push((seed, coins, pk, dk, ct, sk, m, c));
+        }
+        for (op, name) in ["keygen", "encap", "decap"].iter().enumerate() {
+            let mut sides = [false; 32];
+            sides[..16].fill(true);
+            for i in (1..32).rev() {
+                let j = next($rng) as usize % (i + 1);
+                sides.swap(i, j);
+            }
+            for (block, qfirst) in sides.iter().copied().enumerate() {
+                let mut ns = [0u128; 2];
+                for native in [qfirst, !qfirst] {
+                    ns[usize::from(!native)] = match (op, native) {
+                        (0, true) => {
+                            let mut pk = [0; K::PUBLIC_KEY_LEN];
+                            let mut dk = [0; K::DECAPSULATION_KEY_LEN];
+                            measure(|i| {
+                                K::keypair_derand(bb(&input[i].0), &mut pk, &mut dk).unwrap();
+                                bb((&pk, &dk));
+                            })
+                        }
+                        (0, false) => measure(|i| {
+                            bb(Other::from_seed(Seed::from(bb(input[i].0))));
+                        }),
+                        (1, true) => {
+                            let mut ct = [0; K::CIPHERTEXT_LEN];
+                            let mut k = [0; 32];
+                            measure(|i| {
+                                K::encapsulate_derand(
+                                    bb(&input[i].2),
+                                    bb(&input[i].1),
+                                    &mut ct,
+                                    &mut k,
+                                )
+                                .unwrap();
+                                bb((&ct, &k));
+                            })
+                        }
+                        (1, false) => measure(|i| {
+                            bb(bb(input[i].5.encapsulation_key())
+                                .encapsulate_deterministic(bb(&input[i].6)));
+                        }),
+                        (2, true) => {
+                            let mut k = [0; 32];
+                            measure(|i| {
+                                K::decapsulate(bb(&input[i].3), bb(&input[i].4), &mut k).unwrap();
+                                bb(&k);
+                            })
+                        }
+                        (2, false) => measure(|i| {
+                            bb(bb(&input[i].5).decapsulate(bb(&input[i].7)));
+                        }),
+                        _ => unreachable!(),
+                    };
+                }
+                println!(
+                    "{},{},{},{},{},{},{},{}",
+                    $seed, $level, name, block, qfirst, N, ns[0], ns[1]
+                );
+            }
+        }
+    }};
+}
+fn main() {
+    eprintln!("implementation={}", q::active_implementation_id());
+    println!("seed,level,op,block,q_first,calls,q_ns,rustcrypto_ns");
+    for seed in [203038u64, 203039] {
+        let mut rng = seed;
+        batch!(MlKem512, 512, &mut rng, seed);
+        batch!(MlKem768, 768, &mut rng, seed);
+        batch!(MlKem1024, 1024, &mut rng, seed);
+    }
+}

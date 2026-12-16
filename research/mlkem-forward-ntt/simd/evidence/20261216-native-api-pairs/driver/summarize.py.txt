@@ -1,0 +1,21 @@
+import csv, statistics as st
+from pathlib import Path
+rows = list(csv.DictReader(Path("blocks.csv").open()))
+if len(rows) != 576:
+    raise ValueError("incomplete timing matrix")
+with Path("summary.csv").open("w",newline="") as f:
+    w=csv.writer(f,lineterminator="\n")
+    w.writerow("seed level op q_us rustcrypto_us median_ratio_rc_over_q q_wins blocks".split())
+    for seed in ["203038","203039"]:
+        for level in ["512","768","1024"]:
+            for op in ["keygen","encap","decap"]:
+                g=[r for r in rows if (r["seed"],r["level"],r["op"])==(seed,level,op)]
+                if sorted(int(x['block']) for x in g)!=list(range(32)) or sorted(r["q_first"] for r in g)!=["false"]*16+["true"]*16:
+                    raise ValueError("missing block or unbalanced order")
+                if not all(int(r['calls'])==512 and int(r['q_ns'])>0 and int(r['rustcrypto_ns'])>0 for r in g):
+                    raise ValueError("batch size or duration")
+                a=[int(r["q_ns"]) for r in g]
+                b=[int(r["rustcrypto_ns"]) for r in g]
+                ratios=[y/x for x,y in zip(a,b)]
+                w.writerow([seed,level,op,st.median(a)/512000,st.median(b)/512000,st.median(ratios),sum(v>1 for v in ratios),len(g)])
+print(Path('summary.csv').read_text(),end='')

@@ -1,0 +1,82 @@
+name: Compare native ML-KEM and RustCrypto APIs
+on:
+  push:
+    branches: [performance/030-native-api-pairs]
+    paths:
+      - '.github/workflows/native-api-pairs.yml'
+      - 'research/mlkem-forward-ntt/simd/evidence/20261216-native-api-pairs/driver/**'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26, ubuntu-24.04-arm, ubuntu-24.04]
+    timeout-minutes: 20
+    env:
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "4"
+      RUSTFLAGS: "-D warnings"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            crates
+            ctstats
+            models
+            services
+            research/continuity-identity-candidate
+            research/mlkem-forward-ntt/simd/evidence/20261216-native-api-pairs/driver
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: clippy
+      - name: Verify source and compile both implementations into one binary
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p target/mlkem-api-pair
+          for file in main.rs Cargo.toml Cargo.lock summarize.py; do
+            cp "research/mlkem-forward-ntt/simd/evidence/20261216-native-api-pairs/driver/$file.txt" "target/mlkem-api-pair/$file"
+          done
+          cd target/mlkem-api-pair
+          git rev-parse HEAD HEAD^{tree} HEAD:crates/q-periapt-mlkem-native-sys > revisions.txt
+          rustc +1.98.1 -vV > rustc.txt
+          uname -sm > system.txt
+          options=(--offline --locked --release)
+          case "$(uname -sm)" in
+            "Darwin arm64") sysctl -n machdep.cpu.brand_string >> system.txt ;;
+            "Linux aarch64") lscpu >> system.txt ;;
+            "Linux x86_64") lscpu >> system.txt
+              options+=(--features q-periapt-mlkem-native-sys/linux-x86_64-avx512) ;;
+            *) exit 1 ;;
+          esac
+          cargo +1.98.1 fetch --locked
+          cargo +1.98.1 clippy "${options[@]}" -- -D warnings
+          cargo +1.98.1 build "${options[@]}"
+          cp target/release/mlkem-api-pair ./timed
+      - name: Compare public keys, ciphertexts and shared secrets before timing
+        shell: bash
+        working-directory: target/mlkem-api-pair
+        run: |
+          set -euo pipefail
+          ./timed > blocks.csv 2> implementation.txt
+          cat implementation.txt
+          python3 -I -S summarize.py
+          shasum -a 256 Cargo.lock Cargo.toml main.rs timed blocks.csv summary.csv > SHA256SUMS
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: mlkem-api-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: |
+            target/mlkem-api-pair/*.txt
+            target/mlkem-api-pair/*.csv
+            target/mlkem-api-pair/SHA256SUMS
+            target/mlkem-api-pair/timed
+            target/mlkem-api-pair/Cargo.*
+            target/mlkem-api-pair/main.rs
+          if-no-files-found: error

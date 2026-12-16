@@ -1,0 +1,8 @@
+source 2f851475dce0df4e64c2813886f956e13bdda3ed
+host aarch64-apple-darwin
+rustc 1.98.1 (48a229cea 2026-09-01)
+flags -D warnings
+implementation mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a
+7fc97e8cbeba31da4b61404ea7593655d13c27981243a1d38e2b115205ccaf62  target/release/mlkem-api-pair
+c39d6f2883cc0b9c7bc6d1f70787460bf02bac54d7afec4c14551b1be69cf24c  blocks.csv
+4dfff23161dd9573456896a97b3b3470afe1a5d4d436af9d2a07b528f2955f57  Cargo.lock

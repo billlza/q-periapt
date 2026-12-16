@@ -1,0 +1,21 @@
+[package]
+name = "mlkem-api-pair"
+edition = "2021"
+version = "0.0.0"
+publish = false
+
+[workspace]
+
+[[bin]]
+name = "mlkem-api-pair"
+path = "main.rs"
+
+[dependencies]
+ml-kem = { version = "=0.3.8", features = ["hazmat", "zeroize"] }
+q-periapt-mlkem-native-sys = { path = "../../crates/q-periapt-mlkem-native-sys" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+overflow-checks = true

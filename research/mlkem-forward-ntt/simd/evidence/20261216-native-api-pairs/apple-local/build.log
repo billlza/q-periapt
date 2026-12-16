@@ -1,0 +1,22 @@
+   Compiling cmov v0.5.4
+   Compiling typenum v1.20.1
+   Compiling zeroize v1.9.2
+   Compiling rand_core v0.10.1
+   Compiling cfg-if v1.0.5
+   Compiling sponge-cursor v0.1.0
+   Compiling libc v0.2.191
+   Compiling num-traits v0.2.19
+   Compiling q-periapt-mlkem-native-sys v0.2.1 ($ROOT/crates/q-periapt-mlkem-native-sys)
+   Compiling ctutils v0.4.9
+   Compiling cpufeatures v0.3.2
+   Compiling hybrid-array v0.4.16
+   Compiling crypto-common v0.2.2
+   Compiling keccak v0.2.3
+   Compiling module-lattice v0.2.7
+   Compiling digest v0.11.3
+   Compiling kem v0.3.0
+   Compiling sha3 v0.12.0
+   Compiling shake v0.1.0
+   Compiling ml-kem v0.3.8
+   Compiling mlkem-api-pair v0.0.0 ($ROOT/target/mlkem-api-pair)
+    Finished `release` profile [optimized] target(s) in 4.37s
