@@ -1,0 +1,5 @@
+https://github.com/billlza/q-periapt/actions/runs/49902120638/job/153791756834
+https://github.com/billlza/q-periapt/actions/runs/49902120638/artifacts/17047099891
+balanced-compact-sdk-ubuntu-24.04-arm-1.zip
+sha256:9446efd7c7ab8c8f5ed0fabe87837c440b7728aab2c175670646d5437828a581
+Timing records and metadata extracted from Actions stdout. The ZIP digest above is the one reported by Actions.
