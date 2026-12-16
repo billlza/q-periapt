@@ -1,0 +1,49 @@
+name: Replay the 9V74 and 8370C release builds together
+on:
+  push:
+    branches: [performance/030-cross-builds]
+    paths: [.github/workflows/paired-builds.yml, research/mlkem-forward-ntt/simd/matched/paired_builds.py]
+permissions:
+  contents: read
+jobs:
+  pair:
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-22.04, ubuntu-24.04, ubuntu-latest]
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            artifact
+            crates/q-periapt-backends/vectors
+            research/mlkem-forward-ntt
+            research/mlkem-backend-comparison
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        id: python
+        with:
+          python-version: "3.14.7"
+          update-environment: false
+      - name: Time only supported tiers from both pinned archives
+        env:
+          QPERIAPT_PYTHON: ${{ steps.python.outputs.python-path }}
+          SOURCE: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test "$(uname -sm)" = 'Linux x86_64'
+          package=research/mlkem-forward-ntt/simd/evidence/release-builds.tar.xz
+          echo "78baa7415e4495b58c923a9a0a008db8e8d498dfb6073897464f7e6a55ed869e  $package" | sha256sum -c -
+          tar -xJf "$package" release-ci/16963037614.zip release-ci/16962279576.zip
+          mkdir -p release-ci/cross
+          git rev-parse HEAD HEAD^{tree} > release-ci/cross/revisions.txt
+          sh artifact/python-run.sh research/mlkem-forward-ntt/simd/matched/paired_builds.py "$GITHUB_WORKSPACE"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: matched-builds-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: release-ci/cross/
+          if-no-files-found: error

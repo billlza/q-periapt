@@ -1,0 +1,19 @@
+{
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "target": "chained",
+  "chained_vs_avx2_pct": {
+    "g13": {
+      "min": 27.89145434503254,
+      "max": 38.53373325099735,
+      "wins": 542,
+      "blocks": 558
+    },
+    "g15": {
+      "min": 22.412342829815877,
+      "max": 36.590031656180685,
+      "wins": 543,
+      "blocks": 558
+    }
+  },
+  "blocks_sha256": "1104e462ed56e4896f84a63425159fa2c4ceefef2f7e4d9cf0b11dad17ad6e46"
+}
