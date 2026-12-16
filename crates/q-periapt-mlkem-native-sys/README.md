@@ -128,6 +128,30 @@ not by themselves verify this integration.
 
 See [candidate validation and open gates](https://github.com/billlza/q-periapt/blob/v0.2.0-verified-cohort/docs/SDK_X86_CANDIDATE.md).
 
+## Linux x86-64 chained implementation
+
+On `x86_64-unknown-linux-gnu`, build the SDK with
+`cargo build --locked --release -p q-periapt-sdk --features linux-x86_64-avx512`.
+The FFI and backend crates expose the same opt-in feature. This adds chained
+NTT tiles, inverse NTT, cache and dot products, the 12-bit codec, register
+Keccak permutations and a public matrix sampler to the existing dispatch.
+The wire format and public ABI stay unchanged.
+
+The dispatcher checks every AVX2 prerequisite above plus AVX-512F, DQ, BW,
+VL, VBMI and VBMI2. The OS must preserve the XMM, YMM, opmask and ZMM
+register state. With partial support the dispatcher uses the original AVX2
+or portable implementation. Only public matrix XOF bytes enter the
+variable-count sampler.
+
+The build ID is `mlkem-native-2.1.0/x86_64-chained+avx2+portable-dispatch`.
+Use `q_periapt_backends::ml_kem_active_implementation_id()` to identify the
+path in the running process. The new tier reports
+`mlkem-native-2.1.0/x86_64-chained-avx512`. The native qualification job
+requires that tier, exercises all three bridges, checks the release archive
+against the experimental machine code and records measurements by CPU.
+Binary equivalence covers the listed operators. Separate constant-time
+qualification of the active binary is required before default enablement.
+
 ## Vendored source
 
 [`vendor/PROVENANCE.md`](https://github.com/billlza/q-periapt/blob/v0.2.1/crates/q-periapt-mlkem-native-sys/vendor/PROVENANCE.md) records the immutable commit and

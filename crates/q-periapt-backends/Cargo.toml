@@ -17,6 +17,7 @@ workspace = true
 default = []
 # Opt-in Linux candidate; the sys boundary checks CPU and OS AVX state at runtime.
 linux-x86_64-avx2 = ["q-periapt-mlkem-native-sys/linux-x86_64-avx2"]
+linux-x86_64-avx512 = ["q-periapt-mlkem-native-sys/linux-x86_64-avx512"]
 # Optional, OFF-BY-DEFAULT SLH-DSA backend. `dep:` gating keeps it out of the
 # default build while preserving the verified-green core/KEM surface.
 slh-dsa = ["dep:fips205", "dep:rand_core"]
