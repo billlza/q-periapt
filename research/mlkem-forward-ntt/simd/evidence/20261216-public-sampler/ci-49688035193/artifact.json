@@ -1,0 +1,19 @@
+{
+  "id": 16948338611,
+  "name": "forward-ntt-native-avx512-1",
+  "size_in_bytes": 130902,
+  "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16948338611",
+  "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16948338611/zip",
+  "expired": false,
+  "created_at": "2026-12-16T01:04:33Z",
+  "expires_at": "2027-03-16T00:55:46Z",
+  "updated_at": "2026-12-16T01:04:33Z",
+  "digest": "sha256:07cd92c0f846f13f7462ef2676e3a12b15d82abf879f31ad89bfc67419eab343",
+  "workflow_run": {
+    "id": 49688035193,
+    "repository_id": 1279236693,
+    "head_repository_id": 1279236693,
+    "head_branch": "performance/mlkem-public-sampling-030",
+    "head_sha": "7a3624635f859dc5c92759dcf560e0fce23fc6ad"
+  }
+}

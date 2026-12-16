@@ -1,0 +1,22 @@
+INTEL(R) XEON(R) PLATINUM 8573C cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0 13f1663c50833095a854547664e6594bea1e79db a35816beabafccd0b925f779a8fb79163a32ee8d
+same 9 binaries True local matched inputs identical True local harness identical True
+203030
+512-keyGen 6343.0 ns matched-chained +0.206% 17/31 matched-codec +3.880% 22/31 upstream-avx2-registers +4.183% 20/31
+512-encap 7382.0 ns matched-chained +1.068% 21/31 matched-codec +4.593% 24/31 upstream-avx2-registers +4.328% 24/31
+512-decap 9422.5 ns matched-chained +1.273% 18/31 matched-codec +4.353% 30/31 upstream-avx2-registers +3.041% 25/31
+768-keyGen 9251.0 ns matched-chained +5.001% 26/31 matched-codec +7.315% 31/31 upstream-avx2-registers +7.143% 31/31
+768-encap 10183.4 ns matched-chained +4.871% 23/31 matched-codec +7.635% 31/31 upstream-avx2-registers +6.795% 31/31
+768-decap 12925.2 ns matched-chained +3.248% 28/31 matched-codec +6.925% 31/31 upstream-avx2-registers +6.773% 30/31
+1024-keyGen 11607.4 ns matched-chained +6.887% 26/31 matched-codec +9.808% 31/31 upstream-avx2-registers +10.310% 31/31
+1024-encap 13136.8 ns matched-chained +6.461% 31/31 matched-codec +9.927% 31/31 upstream-avx2-registers +9.965% 31/31
+1024-decap 17134.6 ns matched-chained +5.003% 31/31 matched-codec +8.445% 31/31 upstream-avx2-registers +6.824% 31/31
+203031
+512-keyGen 6453.7 ns matched-chained +0.477% 19/31 matched-codec +3.606% 23/31 upstream-avx2-registers +2.961% 19/31
+512-encap 7482.6 ns matched-chained +0.056% 17/31 matched-codec +4.047% 21/31 upstream-avx2-registers +3.164% 20/31
+512-decap 9315.7 ns matched-chained +1.244% 24/31 matched-codec +5.036% 30/31 upstream-avx2-registers +3.446% 29/31
+768-keyGen 8996.5 ns matched-chained +5.154% 28/31 matched-codec +7.597% 31/31 upstream-avx2-registers +8.737% 31/31
+768-encap 10120.7 ns matched-chained +4.019% 27/31 matched-codec +8.144% 31/31 upstream-avx2-registers +7.599% 31/31
+768-decap 12928.2 ns matched-chained +2.734% 22/31 matched-codec +6.945% 31/31 upstream-avx2-registers +6.308% 31/31
+1024-keyGen 11922.2 ns matched-chained +6.603% 28/31 matched-codec +8.427% 31/31 upstream-avx2-registers +10.380% 31/31
+1024-encap 13024.8 ns matched-chained +6.584% 31/31 matched-codec +9.932% 31/31 upstream-avx2-registers +10.570% 31/31
+1024-decap 16843.3 ns matched-chained +4.571% 30/31 matched-codec +8.976% 30/31 upstream-avx2-registers +8.649% 30/31

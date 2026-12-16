@@ -1,0 +1,82 @@
+"""Replay a retained GitHub Actions ZIP from the public matrix sampler comparison."""
+from hashlib import sha256
+from pathlib import Path
+from statistics import median
+import json
+import math
+import sys
+import zipfile
+
+def check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+def object_unique(items):
+    out = dict(items)
+    check(len(items) == len(out), "duplicate JSON key")
+    return out
+
+def read_data(z, name):
+    return json.loads(z.read(name), object_pairs_hook=object_unique)
+
+def replay(path, expected_sha, merge_sha):
+    raw_sha = sha256(path.read_bytes()).hexdigest()
+    check(raw_sha == expected_sha, "archive SHA-256")
+    report = {"archive": path.name, "archive_sha256": raw_sha, "archive_bytes": path.stat().st_size}
+    with zipfile.ZipFile(path) as z:
+        members = z.namelist()
+        check(len(members) == len(set(members)) and len(members) < 100, "member list")
+        check(sum(x.file_size for x in z.infolist()) <= 20*1024**2, "unexpected archive")
+        check(z.testzip() is None, "CRC mismatch")
+        revisions = z.read("revisions.txt").decode().splitlines()
+        check(len(revisions) == 2 and revisions[0] == merge_sha, "unexpected source")
+        report.update(source_commit=revisions[0], source_tree=revisions[1], members=members)
+        u = read_data(z, "sampler-ubsan.json")
+        check(u["ubsan"] and u["sampler_cases"] == 5379 and u["acvp_sampler_calls"] == 1740, "hook counts")
+        check(sum(x["acvp_cases"] for x in u["complete"].values()) == 180, "ACVP total")
+        report.update(cpu=u["cpu_model"], compiler=u["compiler"], sampler_cases=u["sampler_cases"],
+                      acvp_sampler_calls=u["acvp_sampler_calls"], identity=u["identity"]["manifest"],
+                      matched_inputs=u["matched_inputs"])
+        expected_keys = [f"{l}-{op}" for l in (512,768,1024) for op in ("keyGen","encap","decap")]
+        check(set(u["complete"]) == set(expected_keys), "complete operation set")
+        report["seeds"] = {}
+        libhashes = []
+        for seed in (203030,203031):
+            r = read_data(z, f"sampler-{seed}.json")
+            for name in ("cpu_model","compiler","matched_inputs","identity","target","control","sampler_cases"):
+                check(r[name] == u[name], "mismatched checked input " + name)
+            check(not r["ubsan"] and set(r["complete"]) == set(expected_keys), "timed inputs")
+            libhashes.append(r["build"]["library_sha256"])
+            t = r["timing"]
+            names = t["backend_order"]
+            check(t["seed"] == seed and t["calls_per_batch"] == 512 and t["pairs"] == 31, "timing shape")
+            check(set(t["operations"]) == set(expected_keys), "timed operations")
+            check(len(names) == len(set(names)) == 9 and set(names) == set(libhashes[-1]), "comparison set")
+            target = names.index("matched-vbmi")
+            check(r["target"] == names[target] and r["control"] == "matched-chained", "target")
+            cells = report["seeds"][str(seed)] = {}
+            for key in expected_keys:
+                check(r["complete"][key]["acvp_cases"] == u["complete"][key]["acvp_cases"], "ACVP case mismatch")
+                op = t["operations"][key]
+                rows = op["batches"]
+                check(len(rows) == len(op["orders"]) == 31, "sample count")
+                for row,order in zip(rows,op["orders"]):
+                    check(len(row) == 9 and all(math.isfinite(x) and x > 0 for x in row), "invalid sample")
+                    check(sorted(order) == list(range(9)), "permutation")
+                cells[key] = {"target_median_ns": median(row[target] for row in rows)}
+                for i,name in enumerate(names):
+                    if i == target:
+                        continue
+                    ratios = [row[i]/row[target] for row in rows]
+                    m = median(ratios)
+                    wins = sum(x > 1 for x in ratios)
+                    check(op["ratios"][name] == {"median_control_over_target":m,"target_wins":wins}, "stored ratio")
+                    cells[key][name] = {"latency_reduction_pct":100*(1-1/m),"wins":wins,
+                                        "control_median_ns":median(row[i] for row in rows)}
+        report["same_optimized_binaries"] = libhashes[0] == libhashes[1]
+        return report
+
+if __name__ == "__main__":
+    if len(sys.argv) != 4:
+        raise SystemExit("Usage: python3 -IB replay.py.txt archive.zip sha256 merge_sha")
+    print(json.dumps(replay(Path(sys.argv[1]),sys.argv[2],sys.argv[3]),indent=2))

@@ -1,0 +1,819 @@
+{
+  "archive": "avx512-49688035193.zip",
+  "archive_sha256": "07cd92c0f846f13f7462ef2676e3a12b15d82abf879f31ad89bfc67419eab343",
+  "archive_bytes": 130902,
+  "source_commit": "13f1663c50833095a854547664e6594bea1e79db",
+  "source_tree": "a35816beabafccd0b925f779a8fb79163a32ee8d",
+  "members": [
+    "cpuinfo.txt",
+    "isa-probe.c",
+    "compiler.txt",
+    "native-features.json",
+    "paired-benchmark.json",
+    "paired-ubsan.json",
+    "revisions.txt",
+    "sampler-203030.json",
+    "sampler-203031.json",
+    "sampler-ubsan.json",
+    "simd-avx512bw-benchmark.json",
+    "simd-avx512bw-ubsan.json",
+    "timings.json",
+    "ubsan.json"
+  ],
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "sampler_cases": 5379,
+  "acvp_sampler_calls": 1740,
+  "identity": "92dfe43415459d872772083e190cf3fd058d243247ab1d43d13a766aed132ff6",
+  "matched_inputs": {
+    "codec.c": "3432603aaf3cf0fb08b18802d07add3c41a339d73efe90fbeba36b8759891716",
+    "codec.h": "84b93569d304b4186bd4082c4ec66b0126a3b98693556b6342b0c2bcde52e967",
+    "compare_aux.py": "f5912bed4110e0edb96229069cca5528d1619ce51eef1fe6a54bc16f7da3ceac",
+    "compare_sampler.py": "1ccd0f98e858ee78f0ac08f50f9e01ca8a213a493eabe704d9a61cc04b14a36b",
+    "matched_config.h": "92347f7686e79d97d81ac3ce4e4f89e54a793ebf2ad73469d5075d18239d4377",
+    "matched_native.h": "74cc4e242832bc913cd0d2f556b79cede86e13e81c97b27d80afdc92e5cde7d3",
+    "public_sampler.c": "7d15f976f8a6cba8f1480ce74bc9fb583376d5ca24367a67b673e2d4e17274af",
+    "public_sampler.h": "47ace3fbe7ae91b47c2b771d57bf775de7fffec6fc1673af72a11f7abff41600"
+  },
+  "seeds": {
+    "203030": {
+      "512-keyGen": {
+        "target_median_ns": 6343.033203125,
+        "upstream-avx2-registers": {
+          "latency_reduction_pct": 4.1834877366301875,
+          "wins": 20,
+          "control_median_ns": 6646.337890625
+        },
+        "portable-arithmetic": {
+          "latency_reduction_pct": 51.258416328385124,
+          "wins": 31,
+          "control_median_ns": 13204.1796875
+        },
+        "avx512bw": {
+          "latency_reduction_pct": 36.82951865641479,
+          "wins": 31,
+          "control_median_ns": 10033.72265625
+        },
+        "wide-forward": {
+          "latency_reduction_pct": 39.094566695555976,
+          "wins": 31,
+          "control_median_ns": 10598.083984375
+        },
+        "sse2-forward": {
+          "latency_reduction_pct": 41.343730760449816,
+          "wins": 31,
+          "control_median_ns": 10852.09765625
+        },
+        "matched": {
+          "latency_reduction_pct": 7.713261398796534,
+          "wins": 30,
+          "control_median_ns": 6859.10546875
+        },
+        "matched-codec": {
+          "latency_reduction_pct": 3.879960439548602,
+          "wins": 22,
+          "control_median_ns": 6606.970703125
+        },
+        "matched-chained": {
+          "latency_reduction_pct": 0.20591002644473333,
+          "wins": 17,
+          "control_median_ns": 6416.048828125
+        }
+      },
+      "512-encap": {
+        "target_median_ns": 7382.04296875,
+        "upstream-avx2-registers": {
+          "latency_reduction_pct": 4.327653930066888,
+          "wins": 24,
+          "control_median_ns": 7798.29296875
+        },
+        "portable-arithmetic": {
+          "latency_reduction_pct": 56.4197025091608,
+          "wins": 31,
+          "control_median_ns": 16941.873046875
+        },
+        "avx512bw": {
+          "latency_reduction_pct": 39.12752974422272,
+          "wins": 31,
+          "control_median_ns": 12452.111328125
+        },
+        "wide-forward": {
+          "latency_reduction_pct": 53.158647663117776,
+          "wins": 31,
+          "control_median_ns": 15829.798828125
+        },
+        "sse2-forward": {
+          "latency_reduction_pct": 53.39595786728353,
+          "wins": 31,
+          "control_median_ns": 15882.69140625
+        },
+        "matched": {
+          "latency_reduction_pct": 12.140643408525154,
+          "wins": 31,
+          "control_median_ns": 8549.45703125
+        },
+        "matched-codec": {
+          "latency_reduction_pct": 4.593379476361492,
+          "wins": 24,
+          "control_median_ns": 7739.595703125
+        },
+        "matched-chained": {
+          "latency_reduction_pct": 1.0682484615321952,
+          "wins": 21,
+          "control_median_ns": 7441.1640625
+        }
+      },
+      "512-decap": {
+        "target_median_ns": 9422.51171875,
+        "upstream-avx2-registers": {
+          "latency_reduction_pct": 3.0414166260740227,
+          "wins": 25,
+          "control_median_ns": 9672.583984375
+        },
+        "portable-arithmetic": {
+          "latency_reduction_pct": 55.788336057364816,
+          "wins": 31,
+          "control_median_ns": 21360.099609375
+        },
+        "avx512bw": {
+          "latency_reduction_pct": 33.148717464039535,
+          "wins": 31,
+          "control_median_ns": 14229.962890625
+        },
+        "wide-forward": {
+          "latency_reduction_pct": 50.56895207805925,
+          "wins": 31,
+          "control_median_ns": 19149.654296875
+        },
+        "sse2-forward": {
+          "latency_reduction_pct": 50.93335713270517,
+          "wins": 31,
+          "control_median_ns": 19219.19921875
+        },
+        "matched": {
+          "latency_reduction_pct": 10.524556661699835,
+          "wins": 31,
+          "control_median_ns": 10568.1796875
+        },
+        "matched-codec": {
+          "latency_reduction_pct": 4.352804701712576,
+          "wins": 30,
+          "control_median_ns": 9776.888671875
+        },
+        "matched-chained": {
+          "latency_reduction_pct": 1.2730945599256471,
+          "wins": 18,
+          "control_median_ns": 9408.33984375
+        }
+      },
+      "768-keyGen": {
+        "target_median_ns": 9251.033203125,
+        "upstream-avx2-registers": {
+          "latency_reduction_pct": 7.143247234972982,
+          "wins": 31,
+          "control_median_ns": 9856.4921875
+        },
+        "portable-arithmetic": {
+          "latency_reduction_pct": 60.073711663814166,
+          "wins": 31,
+          "control_median_ns": 23084.45703125
+        },
+        "avx512bw": {
+          "latency_reduction_pct": 48.15703938260838,
+          "wins": 31,
+          "control_median_ns": 17964.48046875
+        },
+        "wide-forward": {
+          "latency_reduction_pct": 52.15862302876104,
+          "wins": 31,
+          "control_median_ns": 19250.51953125
+        },
+        "sse2-forward": {
+          "latency_reduction_pct": 53.10129582806573,
+          "wins": 31,
+          "control_median_ns": 19540.640625
+        },
+        "matched": {
+          "latency_reduction_pct": 12.184187505382493,
+          "wins": 31,
+          "control_median_ns": 10357.44921875
+        },
+        "matched-codec": {
+          "latency_reduction_pct": 7.315015752737331,
+          "wins": 31,
+          "control_median_ns": 9756.9296875
+        },
+        "matched-chained": {
+          "latency_reduction_pct": 5.001219426497505,
+          "wins": 26,
+          "control_median_ns": 9567.349609375
+        }
+      },
+      "768-encap": {
+        "target_median_ns": 10183.365234375,
+        "upstream-avx2-registers": {
+          "latency_reduction_pct": 6.795214818719197,
+          "wins": 31,
+          "control_median_ns": 10923.828125
+        },
+        "portable-arithmetic": {
+          "latency_reduction_pct": 62.66866602140865,
+          "wins": 31,
+          "control_median_ns": 27258.771484375
+        },
+        "avx512bw": {
+          "latency_reduction_pct": 50.11212630747437,
+          "wins": 31,
+          "control_median_ns": 20471.26171875
+        },
+        "wide-forward": {
+          "latency_reduction_pct": 60.227639804663,
+          "wins": 31,
+          "control_median_ns": 25578.91796875
+        },
+        "sse2-forward": {
+          "latency_reduction_pct": 60.5693282370741,
+          "wins": 31,
+          "control_median_ns": 25809.92578125
+        },
+        "matched": {
+          "latency_reduction_pct": 16.145512989723432,
+          "wins": 31,
+          "control_median_ns": 12230.6953125
+        },
+        "matched-codec": {
+          "latency_reduction_pct": 7.634690103309016,
+          "wins": 31,
+          "control_median_ns": 10949.970703125
+        },
+        "matched-chained": {
+          "latency_reduction_pct": 4.870545394300729,
+          "wins": 23,
+          "control_median_ns": 10685.013671875
+        }
+      },
+      "768-decap": {
+        "target_median_ns": 12925.208984375,
+        "upstream-avx2-registers": {
+          "latency_reduction_pct": 6.772660325001145,
+          "wins": 30,
+          "control_median_ns": 13833.6640625
+        },
+        "portable-arithmetic": {
+          "latency_reduction_pct": 58.0300447170992,
+          "wins": 31,
+          "control_median_ns": 30805.64453125
+        },
+        "avx512bw": {
+          "latency_reduction_pct": 36.24332738712732,
+          "wins": 31,
+          "control_median_ns": 20384.6328125
+        },
+        "wide-forward": {
+          "latency_reduction_pct": 52.49123898050458,
+          "wins": 31,
+          "control_median_ns": 27268.58984375
+        },
+        "sse2-forward": {
+          "latency_reduction_pct": 52.83215877597597,
+          "wins": 31,
+          "control_median_ns": 27461.34375
+        },
+        "matched": {
+          "latency_reduction_pct": 12.537365192117988,
+          "wins": 31,
+          "control_median_ns": 14812.296875
+        },
+        "matched-codec": {
+          "latency_reduction_pct": 6.924525242270596,
+          "wins": 31,
+          "control_median_ns": 13959.525390625
+        },
+        "matched-chained": {
+          "latency_reduction_pct": 3.2484033719968664,
+          "wins": 28,
+          "control_median_ns": 13473.92578125
+        }
+      },
+      "1024-keyGen": {
+        "target_median_ns": 11607.43359375,
+        "upstream-avx2-registers": {
+          "latency_reduction_pct": 10.310415764350989,
+          "wins": 31,
+          "control_median_ns": 13063.41796875
+        },
+        "portable-arithmetic": {
+          "latency_reduction_pct": 65.59724750471756,
+          "wins": 31,
+          "control_median_ns": 33812.771484375
+        },
+        "avx512bw": {
+          "latency_reduction_pct": 57.01327096769382,
+          "wins": 31,
+          "control_median_ns": 27335.384765625
+        },
+        "wide-forward": {
+          "latency_reduction_pct": 60.19291490571839,
+          "wins": 31,
+          "control_median_ns": 29314.212890625
+        },
+        "sse2-forward": {
+          "latency_reduction_pct": 60.77644051889426,
+          "wins": 31,
+          "control_median_ns": 29737.9765625
+        },
+        "matched": {
+          "latency_reduction_pct": 15.865643400317753,
+          "wins": 31,
+          "control_median_ns": 14084.1796875
+        },
+        "matched-codec": {
+          "latency_reduction_pct": 9.80802101633852,
+          "wins": 31,
+          "control_median_ns": 12884.9140625
+        },
+        "matched-chained": {
+          "latency_reduction_pct": 6.887227740155977,
+          "wins": 26,
+          "control_median_ns": 13014.546875
+        }
+      },
+      "1024-encap": {
+        "target_median_ns": 13136.76171875,
+        "upstream-avx2-registers": {
+          "latency_reduction_pct": 9.96482490088082,
+          "wins": 31,
+          "control_median_ns": 14592.115234375
+        },
+        "portable-arithmetic": {
+          "latency_reduction_pct": 66.16312980467146,
+          "wins": 31,
+          "control_median_ns": 38783.328125
+        },
+        "avx512bw": {
+          "latency_reduction_pct": 56.07001627337975,
+          "wins": 31,
+          "control_median_ns": 30017.154296875
+        },
+        "wide-forward": {
+          "latency_reduction_pct": 64.41736134729818,
+          "wins": 31,
+          "control_median_ns": 36951.015625
+        },
+        "sse2-forward": {
+          "latency_reduction_pct": 64.52031442622517,
+          "wins": 31,
+          "control_median_ns": 36979.140625
+        },
+        "matched": {
+          "latency_reduction_pct": 17.17775975453272,
+          "wins": 31,
+          "control_median_ns": 16118.34375
+        },
+        "matched-codec": {
+          "latency_reduction_pct": 9.92725494383373,
+          "wins": 31,
+          "control_median_ns": 14611.228515625
+        },
+        "matched-chained": {
+          "latency_reduction_pct": 6.460934738765056,
+          "wins": 31,
+          "control_median_ns": 14177.0
+        }
+      },
+      "1024-decap": {
+        "target_median_ns": 17134.62890625,
+        "upstream-avx2-registers": {
+          "latency_reduction_pct": 6.823697196797285,
+          "wins": 31,
+          "control_median_ns": 18336.802734375
+        },
+        "portable-arithmetic": {
+          "latency_reduction_pct": 60.530062482845416,
+          "wins": 31,
+          "control_median_ns": 43080.58984375
+        },
+        "avx512bw": {
+          "latency_reduction_pct": 44.20590137243718,
+          "wins": 31,
+          "control_median_ns": 30524.10546875
+        },
+        "wide-forward": {
+          "latency_reduction_pct": 55.99153761698974,
+          "wins": 31,
+          "control_median_ns": 38576.619140625
+        },
+        "sse2-forward": {
+          "latency_reduction_pct": 56.383425808201984,
+          "wins": 31,
+          "control_median_ns": 39193.099609375
+        },
+        "matched": {
+          "latency_reduction_pct": 12.35362315941817,
+          "wins": 31,
+          "control_median_ns": 19478.171875
+        },
+        "matched-codec": {
+          "latency_reduction_pct": 8.445091621349965,
+          "wins": 31,
+          "control_median_ns": 18467.009765625
+        },
+        "matched-chained": {
+          "latency_reduction_pct": 5.0028931103990875,
+          "wins": 31,
+          "control_median_ns": 17829.740234375
+        }
+      }
+    },
+    "203031": {
+      "512-keyGen": {
+        "target_median_ns": 6453.650390625,
+        "upstream-avx2-registers": {
+          "latency_reduction_pct": 2.9612052721670334,
+          "wins": 19,
+          "control_median_ns": 6620.75390625
+        },
+        "portable-arithmetic": {
+          "latency_reduction_pct": 51.186908047255606,
+          "wins": 31,
+          "control_median_ns": 13223.275390625
+        },
+        "avx512bw": {
+          "latency_reduction_pct": 36.46519495964221,
+          "wins": 31,
+          "control_median_ns": 10200.5
+        },
+        "wide-forward": {
+          "latency_reduction_pct": 38.31744284356326,
+          "wins": 31,
+          "control_median_ns": 10469.478515625
+        },
+        "sse2-forward": {
+          "latency_reduction_pct": 41.14241396563988,
+          "wins": 31,
+          "control_median_ns": 10857.12109375
+        },
+        "matched": {
+          "latency_reduction_pct": 7.282374420758897,
+          "wins": 27,
+          "control_median_ns": 6860.0703125
+        },
+        "matched-codec": {
+          "latency_reduction_pct": 3.6056245718331104,
+          "wins": 23,
+          "control_median_ns": 6592.65625
+        },
+        "matched-chained": {
+          "latency_reduction_pct": 0.47710703079562045,
+          "wins": 19,
+          "control_median_ns": 6415.1640625
+        }
+      },
+      "512-encap": {
+        "target_median_ns": 7482.55078125,
+        "upstream-avx2-registers": {
+          "latency_reduction_pct": 3.1636435861786216,
+          "wins": 20,
+          "control_median_ns": 7747.353515625
+        },
+        "portable-arithmetic": {
+          "latency_reduction_pct": 55.82634768846114,
+          "wins": 31,
+          "control_median_ns": 16946.57421875
+        },
+        "avx512bw": {
+          "latency_reduction_pct": 38.723761304017316,
+          "wins": 31,
+          "control_median_ns": 12409.98828125
+        },
+        "wide-forward": {
+          "latency_reduction_pct": 52.067817036080925,
+          "wins": 31,
+          "control_median_ns": 15796.892578125
+        },
+        "sse2-forward": {
+          "latency_reduction_pct": 52.96366550917999,
+          "wins": 31,
+          "control_median_ns": 15898.208984375
+        },
+        "matched": {
+          "latency_reduction_pct": 11.486796792887255,
+          "wins": 31,
+          "control_median_ns": 8375.634765625
+        },
+        "matched-codec": {
+          "latency_reduction_pct": 4.047001505350101,
+          "wins": 21,
+          "control_median_ns": 7699.712890625
+        },
+        "matched-chained": {
+          "latency_reduction_pct": 0.05631501754429502,
+          "wins": 17,
+          "control_median_ns": 7431.26171875
+        }
+      },
+      "512-decap": {
+        "target_median_ns": 9315.67578125,
+        "upstream-avx2-registers": {
+          "latency_reduction_pct": 3.445934676408402,
+          "wins": 29,
+          "control_median_ns": 9682.115234375
+        },
+        "portable-arithmetic": {
+          "latency_reduction_pct": 56.38325169759989,
+          "wins": 31,
+          "control_median_ns": 21331.3984375
+        },
+        "avx512bw": {
+          "latency_reduction_pct": 33.71597032675129,
+          "wins": 31,
+          "control_median_ns": 14045.5078125
+        },
+        "wide-forward": {
+          "latency_reduction_pct": 51.15865374829636,
+          "wins": 31,
+          "control_median_ns": 19109.970703125
+        },
+        "sse2-forward": {
+          "latency_reduction_pct": 51.605237182860655,
+          "wins": 31,
+          "control_median_ns": 19203.525390625
+        },
+        "matched": {
+          "latency_reduction_pct": 9.891850281536552,
+          "wins": 31,
+          "control_median_ns": 10462.630859375
+        },
+        "matched-codec": {
+          "latency_reduction_pct": 5.03587132515314,
+          "wins": 30,
+          "control_median_ns": 9799.111328125
+        },
+        "matched-chained": {
+          "latency_reduction_pct": 1.2436414792424966,
+          "wins": 24,
+          "control_median_ns": 9447.908203125
+        }
+      },
+      "768-keyGen": {
+        "target_median_ns": 8996.5390625,
+        "upstream-avx2-registers": {
+          "latency_reduction_pct": 8.737464087161106,
+          "wins": 31,
+          "control_median_ns": 9858.916015625
+        },
+        "portable-arithmetic": {
+          "latency_reduction_pct": 60.980141652667584,
+          "wins": 31,
+          "control_median_ns": 23087.548828125
+        },
+        "avx512bw": {
+          "latency_reduction_pct": 49.52902681197814,
+          "wins": 31,
+          "control_median_ns": 17971.521484375
+        },
+        "wide-forward": {
+          "latency_reduction_pct": 52.48965469406257,
+          "wins": 31,
+          "control_median_ns": 19216.619140625
+        },
+        "sse2-forward": {
+          "latency_reduction_pct": 53.713966637825216,
+          "wins": 31,
+          "control_median_ns": 19474.52734375
+        },
+        "matched": {
+          "latency_reduction_pct": 12.848852248081554,
+          "wins": 31,
+          "control_median_ns": 10393.265625
+        },
+        "matched-codec": {
+          "latency_reduction_pct": 7.596938281096389,
+          "wins": 31,
+          "control_median_ns": 9762.794921875
+        },
+        "matched-chained": {
+          "latency_reduction_pct": 5.153936004581949,
+          "wins": 28,
+          "control_median_ns": 9623.48046875
+        }
+      },
+      "768-encap": {
+        "target_median_ns": 10120.65625,
+        "upstream-avx2-registers": {
+          "latency_reduction_pct": 7.599304105576266,
+          "wins": 31,
+          "control_median_ns": 10950.3671875
+        },
+        "portable-arithmetic": {
+          "latency_reduction_pct": 62.67565821207892,
+          "wins": 31,
+          "control_median_ns": 27210.83203125
+        },
+        "avx512bw": {
+          "latency_reduction_pct": 49.721862131168315,
+          "wins": 31,
+          "control_median_ns": 20342.91796875
+        },
+        "wide-forward": {
+          "latency_reduction_pct": 60.19739347908421,
+          "wins": 31,
+          "control_median_ns": 25513.7109375
+        },
+        "sse2-forward": {
+          "latency_reduction_pct": 60.513282719114635,
+          "wins": 31,
+          "control_median_ns": 25717.515625
+        },
+        "matched": {
+          "latency_reduction_pct": 15.584296937576292,
+          "wins": 31,
+          "control_median_ns": 11978.03125
+        },
+        "matched-codec": {
+          "latency_reduction_pct": 8.143580397485096,
+          "wins": 31,
+          "control_median_ns": 11240.822265625
+        },
+        "matched-chained": {
+          "latency_reduction_pct": 4.018762677484789,
+          "wins": 27,
+          "control_median_ns": 10568.6875
+        }
+      },
+      "768-decap": {
+        "target_median_ns": 12928.15234375,
+        "upstream-avx2-registers": {
+          "latency_reduction_pct": 6.308004344444617,
+          "wins": 31,
+          "control_median_ns": 13863.90625
+        },
+        "portable-arithmetic": {
+          "latency_reduction_pct": 57.884292565794546,
+          "wins": 31,
+          "control_median_ns": 30787.22265625
+        },
+        "avx512bw": {
+          "latency_reduction_pct": 35.911500965133044,
+          "wins": 31,
+          "control_median_ns": 20561.642578125
+        },
+        "wide-forward": {
+          "latency_reduction_pct": 52.044861932387064,
+          "wins": 31,
+          "control_median_ns": 27284.37890625
+        },
+        "sse2-forward": {
+          "latency_reduction_pct": 52.914499879673386,
+          "wins": 31,
+          "control_median_ns": 27509.458984375
+        },
+        "matched": {
+          "latency_reduction_pct": 11.591491366859008,
+          "wins": 31,
+          "control_median_ns": 14853.857421875
+        },
+        "matched-codec": {
+          "latency_reduction_pct": 6.9447125423290235,
+          "wins": 31,
+          "control_median_ns": 13940.97265625
+        },
+        "matched-chained": {
+          "latency_reduction_pct": 2.7339710948157125,
+          "wins": 22,
+          "control_median_ns": 13306.181640625
+        }
+      },
+      "1024-keyGen": {
+        "target_median_ns": 11922.173828125,
+        "upstream-avx2-registers": {
+          "latency_reduction_pct": 10.380244976636233,
+          "wins": 31,
+          "control_median_ns": 13073.958984375
+        },
+        "portable-arithmetic": {
+          "latency_reduction_pct": 65.09283776940316,
+          "wins": 31,
+          "control_median_ns": 33881.3125
+        },
+        "avx512bw": {
+          "latency_reduction_pct": 55.949200670231505,
+          "wins": 31,
+          "control_median_ns": 27361.0234375
+        },
+        "wide-forward": {
+          "latency_reduction_pct": 59.05767538339373,
+          "wins": 31,
+          "control_median_ns": 29356.36328125
+        },
+        "sse2-forward": {
+          "latency_reduction_pct": 59.95283291505955,
+          "wins": 31,
+          "control_median_ns": 29771.142578125
+        },
+        "matched": {
+          "latency_reduction_pct": 15.832066521936895,
+          "wins": 31,
+          "control_median_ns": 14202.705078125
+        },
+        "matched-codec": {
+          "latency_reduction_pct": 8.426961751224049,
+          "wins": 31,
+          "control_median_ns": 12896.978515625
+        },
+        "matched-chained": {
+          "latency_reduction_pct": 6.603342414413415,
+          "wins": 28,
+          "control_median_ns": 12512.08203125
+        }
+      },
+      "1024-encap": {
+        "target_median_ns": 13024.83984375,
+        "upstream-avx2-registers": {
+          "latency_reduction_pct": 10.569771939099548,
+          "wins": 31,
+          "control_median_ns": 14603.376953125
+        },
+        "portable-arithmetic": {
+          "latency_reduction_pct": 66.2088821244116,
+          "wins": 31,
+          "control_median_ns": 38805.0546875
+        },
+        "avx512bw": {
+          "latency_reduction_pct": 56.10971999178014,
+          "wins": 31,
+          "control_median_ns": 29964.734375
+        },
+        "wide-forward": {
+          "latency_reduction_pct": 64.64440826342424,
+          "wins": 31,
+          "control_median_ns": 36970.6171875
+        },
+        "sse2-forward": {
+          "latency_reduction_pct": 64.71629149155433,
+          "wins": 31,
+          "control_median_ns": 36998.662109375
+        },
+        "matched": {
+          "latency_reduction_pct": 17.597998941724192,
+          "wins": 31,
+          "control_median_ns": 16165.3125
+        },
+        "matched-codec": {
+          "latency_reduction_pct": 9.93220603259114,
+          "wins": 31,
+          "control_median_ns": 14463.171875
+        },
+        "matched-chained": {
+          "latency_reduction_pct": 6.583586769376282,
+          "wins": 31,
+          "control_median_ns": 13932.138671875
+        }
+      },
+      "1024-decap": {
+        "target_median_ns": 16843.298828125,
+        "upstream-avx2-registers": {
+          "latency_reduction_pct": 8.649040762751925,
+          "wins": 30,
+          "control_median_ns": 18414.73046875
+        },
+        "portable-arithmetic": {
+          "latency_reduction_pct": 60.92633946850604,
+          "wins": 31,
+          "control_median_ns": 43006.08203125
+        },
+        "avx512bw": {
+          "latency_reduction_pct": 44.44348586041345,
+          "wins": 31,
+          "control_median_ns": 30411.576171875
+        },
+        "wide-forward": {
+          "latency_reduction_pct": 56.25712164051574,
+          "wins": 31,
+          "control_median_ns": 38753.39453125
+        },
+        "sse2-forward": {
+          "latency_reduction_pct": 56.78693049971974,
+          "wins": 31,
+          "control_median_ns": 39055.84375
+        },
+        "matched": {
+          "latency_reduction_pct": 13.45265360444101,
+          "wins": 31,
+          "control_median_ns": 19425.1796875
+        },
+        "matched-codec": {
+          "latency_reduction_pct": 8.975976365935011,
+          "wins": 30,
+          "control_median_ns": 18536.919921875
+        },
+        "matched-chained": {
+          "latency_reduction_pct": 4.571075004700775,
+          "wins": 30,
+          "control_median_ns": 17893.533203125
+        }
+      }
+    }
+  },
+  "same_optimized_binaries": true
+}
