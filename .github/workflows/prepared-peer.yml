@@ -52,10 +52,13 @@ jobs:
         run: |
           set -euo pipefail
           export RUSTFLAGS='--cfg qperiapt_performance_evidence'
-          for seed in 203040 203041; do
-            QP_PUBLIC_ORDER=$seed cargo test --locked --release -p q-periapt-sdk --features prepared-peer --lib tests::prepared_peer_measurements -- --exact --nocapture | tee "$RUNNER_TEMP/results/pairs-$seed.log"
+          for variant in compact full; do
+            export QP_TABLE="$variant"
+            for seed in 203040 203041; do
+              QP_PUBLIC_ORDER=$seed cargo test --locked --release -p q-periapt-sdk --features prepared-peer --lib tests::prepared_peer_measurements -- --exact --nocapture | tee "$RUNNER_TEMP/results/$variant-$seed.log"
+            done
+            python3 -I -S -B research/mlkem-forward-ntt/peer-sdk/replay.py "$RUNNER_TEMP/results/$variant" | tee "$RUNNER_TEMP/results/$variant-summary.txt"
           done
-          python3 -I -S -B research/mlkem-forward-ntt/peer-sdk/replay.py "$RUNNER_TEMP/results/pairs" | tee "$RUNNER_TEMP/results/summary.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:

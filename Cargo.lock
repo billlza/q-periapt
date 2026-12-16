@@ -1728,6 +1728,7 @@ dependencies = [
  "q-periapt-policy",
  "q-periapt-sig",
  "sha2 0.11.3",
+ "subtle",
  "zeroize",
 ]
 

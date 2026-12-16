@@ -1375,6 +1375,42 @@ mod prepared_peer {
     }
 
     #[test]
+    fn compact_matches_full_and_one_shot_across_table_changes() {
+        use X25519Precomputation::{Compact, Full};
+        let rt = runtime(Limits::default());
+        let key = rt.generate_with(coins(31)).expect("key");
+        let mut pk = key.public_key().expect("peer").clone();
+        for u in 0..=34u8 {
+            pk.traditional = [0; 32];
+            pk.traditional[0] = u;
+            let mut p = rt.prepare_peer(&pk).expect("pq");
+            if u < 2 {
+                assert_eq!(
+                    p.precompute_x25519_with(Compact),
+                    Err(Error::InvalidKeyShare)
+                );
+                continue;
+            }
+            let installed = p.precompute_x25519_with(Compact).expect("prepare");
+            for mode in [Compact, Full, Compact] {
+                assert_eq!(p.precompute_x25519_with(mode), Ok(installed));
+                for seed in [0, 1, 0x77, 0x80, 0x88, 0xff] {
+                    let fill = |out: &mut [u8]| {
+                        out.fill(seed);
+                        Ok(())
+                    };
+                    check_pair(
+                        &rt.encapsulate_with(&pk, b"table", fill).expect("direct"),
+                        &p.encapsulate_with(b"table", fill).expect("prepared"),
+                    );
+                }
+            }
+        }
+        rt.close();
+        assert!(matches!(rt.prepare_peer(&pk), Err(Error::Closed)));
+    }
+
+    #[test]
     fn shared_prepared_peer_is_read_only_across_threads() {
         let rt = runtime(Limits::default());
         let key = rt.generate_with(coins(31)).expect("key");
@@ -1408,14 +1444,25 @@ fn prepared_peer_measurements() {
     let pk = key.public_key().expect("peer");
     let basic = rt.prepare_peer(pk).expect("prepare");
     let mut table = rt.prepare_peer(pk).expect("prepare");
-    assert!(table.precompute_x25519().expect("table"));
+    let (choice, tbytes) = match std::env::var("QP_TABLE").as_deref() {
+        Ok("compact") => (
+            X25519Precomputation::Compact,
+            std::mem::size_of::<prepared::CompactTable>(),
+        ),
+        Ok("full") | Err(std::env::VarError::NotPresent) => (
+            X25519Precomputation::Full,
+            std::mem::size_of::<curve25519_dalek::edwards::EdwardsBasepointTable>(),
+        ),
+        _ => unreachable!("unknown X25519 benchmark table"),
+    };
+    println!("QP_TABLE,{choice:?}");
+    assert!(table.precompute_x25519_with(choice).expect("table"));
     let seed = std::env::var("QP_PUBLIC_ORDER")
         .unwrap_or_else(|_| "203040".into())
         .parse::<u64>()
         .expect("seed");
     let mut order = seed;
     let mut counter = 0u64;
-    let tbytes = std::mem::size_of::<curve25519_dalek::edwards::EdwardsBasepointTable>();
     println!(
         "QP_SIZES,{},{}",
         std::mem::size_of::<q_periapt_mlkem_native_sys::PreparedPublicKey768>(),
@@ -1462,7 +1509,7 @@ fn prepared_peer_measurements() {
                 let scoped = if mode >= 4 {
                     let mut obj = rt.prepare_peer(black_box(pk)).expect("key");
                     if mode == 5 {
-                        assert!(obj.precompute_x25519().expect("table"));
+                        assert!(obj.precompute_x25519_with(choice).expect("table"));
                     }
                     Some(obj)
                 } else {

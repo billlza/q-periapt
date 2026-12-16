@@ -74,6 +74,22 @@ fn send_twice(rt: &Runtime, pk: &PublicKey) -> Result<[Encapsulation; 2], Error>
 }
 ```
 
-For many calls, bind a mutable peer and call `peer.precompute_x25519()?` once. A true result installs a public table. A false result indicates that the Montgomery coordinate has no Edwards lift. The peer then uses its ordinary X25519 operation. An invalid small-order lift returns an error. The table is optional and adds 30,720 bytes on the measured machine. Its setup cost exceeded the benefit at eight calls. At 128 calls the saving was around 36% including setup on that machine.
+For repeated calls, choose a table only when its setup cost is appropriate for the recipient's expected lifetime.
+
+```rust
+use q_periapt_sdk::{Encapsulation, Error, PublicKey, Runtime, X25519Precomputation};
+
+fn send_batch(rt: &Runtime, pk: &PublicKey, contexts: &[&[u8]]) -> Result<Vec<Encapsulation>, Error> {
+    let mut peer = rt.prepare_peer(pk)?;
+    let _installed = peer.precompute_x25519_with(X25519Precomputation::Compact)?;
+    contexts.iter().map(|ctx| peer.encapsulate(ctx)).collect()
+}
+```
+
+- `Compact` retains 20,480 bytes of extended points on the measured 64-bit target. Its setup is cheaper and it performs more work for each call.
+- `Full` uses Dalek's 30,720-byte fixed-base table. The existing `peer.precompute_x25519()?` selects this mode. Use it for high reuse after measuring the break-even point on your platform.
+- Omitting both calls keeps ordinary X25519 and prepares only ML-KEM. This saves table storage and construction.
+
+Both calls return true when the requested table is installed. A false result indicates that the Montgomery coordinate has no Edwards lift. The peer then uses its ordinary X25519 operation. An invalid small-order lift returns an error. Repeating a choice reuses the allocation. Changing the choice replaces it. The compact implementation is experimental and awaits binary side-channel qualification.
 
 The prepared object has no export or import API. Every call obtains fresh platform randomness and checks runtime admission and operation limits. Construction validates ML-KEM. X25519 also enforces contributory behaviour at use. The caller must still authenticate the peer and handle policy persistence exactly as for ordinary encapsulation.

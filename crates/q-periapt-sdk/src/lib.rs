@@ -593,7 +593,7 @@ impl SharedSecret {
 mod tests;
 
 #[cfg(feature = "prepared-peer")]
-pub use prepared::PreparedPeer;
+pub use prepared::{PreparedPeer, X25519Precomputation};
 
 #[cfg(feature = "prepared-peer")]
 mod prepared {
@@ -648,9 +648,94 @@ mod prepared {
         }
     }
 
+    use curve25519_dalek::{edwards::EdwardsPoint, scalar::clamp_integer, traits::Identity};
+    use subtle::{ConditionallyNegatable, ConditionallySelectable, ConstantTimeEq};
+
+    // Row i contains multiples 1..8 of 16^(STRIDE*i) P. Using extended
+    // points avoids the per-entry affine conversions during construction.
+    const ROWS: usize = 16;
+    const STRIDE: usize = 64 / ROWS;
+    pub(super) struct CompactTable([[EdwardsPoint; 8]; ROWS]);
+
+    impl CompactTable {
+        fn create(point: &EdwardsPoint) -> Self {
+            let mut base = *point;
+            Self(std::array::from_fn(|i| {
+                let mut multiple = EdwardsPoint::identity();
+                let row = std::array::from_fn(|_| {
+                    multiple += base;
+                    multiple
+                });
+                if i + 1 < ROWS {
+                    for _ in 0..4 * STRIDE {
+                        base += base;
+                    }
+                }
+                row
+            }))
+        }
+
+        fn mul_base_clamped(&self, scalar: [u8; 32]) -> EdwardsPoint {
+            // Decompose the clamped *integer*, without reduction mod l.
+            // Digits 0..62 are in [-8,7]. Clamping caps the last nibble
+            // at 7, so the top digit plus carry is at most +8.
+            let clamped = Zeroizing::new(clamp_integer(scalar));
+            let mut digits = Zeroizing::new([0u8; 64]);
+            let mut carry = 0u8;
+            for (i, (digit, byte)) in digits
+                .iter_mut()
+                .zip(clamped.iter().flat_map(|&x| [x & 15, x >> 4]))
+                .enumerate()
+            {
+                let d = byte + carry;
+                carry = if i < 63 { (d + 8) >> 4 } else { 0 };
+                *digit = d.wrapping_sub(carry << 4);
+            }
+
+            // Horner evaluation by column combines all 64 digits with
+            // 12 doublings. Only the public column selects a position.
+            // Scan all eight entries even for zero and select the sign
+            // with subtle. Never index the table by a scalar digit.
+            let mut sum = Zeroizing::new(EdwardsPoint::identity());
+            for col in (0..STRIDE).rev() {
+                if col + 1 < STRIDE {
+                    for _ in 0..4 {
+                        let doubled = *sum + *sum;
+                        *sum = doubled;
+                    }
+                }
+                for (row, &digit) in self.0.iter().zip(digits.iter().skip(col).step_by(STRIDE)) {
+                    let sign = digit >> 7;
+                    let magnitude = (digit ^ 0u8.wrapping_sub(sign)).wrapping_add(sign);
+                    let mut selected = Zeroizing::new(EdwardsPoint::identity());
+                    for (i, entry) in (1u8..=8).zip(row) {
+                        selected.conditional_assign(entry, i.ct_eq(&magnitude));
+                    }
+                    selected.conditional_negate(sign.into());
+                    *sum += *selected;
+                }
+            }
+            *sum
+        }
+    }
+
+    /// Public storage and setup trade-off for a repeatedly used recipient.
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub enum X25519Precomputation {
+        /// A smaller table of extended points with inexpensive construction.
+        Compact,
+        /// Dalek's full fixed-base table for long-lived recipients.
+        Full,
+    }
+
+    enum Table {
+        Compact(Box<CompactTable>),
+        Full(Box<EdwardsBasepointTable>),
+    }
+
     struct Traditional<'a> {
         encoded: &'a [u8; 32],
-        table: Option<Box<EdwardsBasepointTable>>,
+        table: Option<Table>,
     }
 
     impl Kem for Traditional<'_> {
@@ -676,9 +761,10 @@ mod prepared {
             let scalar: &[u8; 32] = randomness
                 .try_into()
                 .map_err(|_| CoreError::InvalidLength)?;
-            // Dalek's clamped table method multiplies by the unreduced
-            // clamped integer, including when the public point has torsion.
-            let point = Zeroizing::new(table.mul_base_clamped(*scalar));
+            let point = Zeroizing::new(match table {
+                Table::Full(t) => t.mul_base_clamped(*scalar),
+                Table::Compact(t) => t.mul_base_clamped(*scalar),
+            });
             let shared = Zeroizing::new(point.to_montgomery());
             if *shared == MontgomeryPoint::default() {
                 return Err(CoreError::InvalidKeyShare);
@@ -747,8 +833,22 @@ mod prepared {
         /// returns false, leaving the standard X25519 operation selected.
         /// A small-order Edwards lift is rejected. Repeated calls are idempotent.
         pub fn precompute_x25519(&mut self) -> Result<bool, Error> {
+            self.precompute_x25519_with(X25519Precomputation::Full)
+        }
+
+        /// Select a table explicitly. Repeating the same choice is cheap.
+        /// Switching replaces the old table only after construction succeeds.
+        /// Returns false for a twist, as in [Self::precompute_x25519].
+        pub fn precompute_x25519_with(
+            &mut self,
+            choice: X25519Precomputation,
+        ) -> Result<bool, Error> {
+            use X25519Precomputation::{Compact, Full};
             let _op = self.runtime.state.begin()?;
-            if self.traditional.table.is_some() {
+            if matches!(
+                (&self.traditional.table, choice),
+                (Some(Table::Full(_)), Full) | (Some(Table::Compact(_)), Compact)
+            ) {
                 return Ok(true);
             }
             let Some(point) = MontgomeryPoint(self.peer.traditional).to_edwards(0) else {
@@ -757,7 +857,10 @@ mod prepared {
             if point.is_small_order() {
                 return Err(Error::InvalidKeyShare);
             }
-            self.traditional.table = Some(Box::new(EdwardsBasepointTable::create(&point)));
+            self.traditional.table = Some(match choice {
+                Full => Table::Full(Box::new(EdwardsBasepointTable::create(&point))),
+                Compact => Table::Compact(Box::new(CompactTable::create(&point))),
+            });
             Ok(true)
         }
 

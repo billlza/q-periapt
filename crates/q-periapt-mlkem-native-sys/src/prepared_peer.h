@@ -6,6 +6,30 @@
 #include "src/fips202/keccakf1600.h"
 #if defined(QPN_MLKEM_BUILD_PORTABLE) && UINTPTR_MAX == UINT64_MAX
 #include "peer_pack.h"
+
+/* In ML-KEM-768 the two noise distributions coincide. The portable
+ * four-way SHAKE computes a discarded fourth output for nonces 0..2.
+ * Reuse one aligned scratch area and sample precisely nonces 0..6.
+ * Leave the native four-way implementations on their original schedule. */
+#if MLKEM_K != 3 || MLKEM_ETA1 != 2 || MLKEM_ETA2 != 2
+#error The prepared sampler requires ML-KEM-768
+#endif
+static void qpn_peer_noise(mlk_polyvec *r, mlk_polyvec *e1, mlk_poly *e2,
+                           const uint8_t seed[MLKEM_SYMBYTES])
+{
+    MLK_ALIGN uint8_t extkey[MLKEM_SYMBYTES + 1];
+    MLK_ALIGN uint8_t buf[MLKEM_ETA1 * MLKEM_N / 4];
+    mlk_poly *const out[7] = {&r->vec[0], &r->vec[1], &r->vec[2],
+                              &e1->vec[0], &e1->vec[1], &e1->vec[2], e2};
+    mlk_memcpy(extkey, seed, MLKEM_SYMBYTES);
+    for (uint8_t i = 0; i < 7; ++i) {
+        extkey[MLKEM_SYMBYTES] = i;
+        mlk_prf_eta1(buf, extkey);
+        MLK_ADD_PARAM_SET(mlk_poly_cbd_eta1)(out[i], buf);
+    }
+    mlk_zeroize(buf, sizeof(buf));
+    mlk_zeroize(extkey, sizeof(extkey));
+}
 #endif
 typedef char qpn_matrix_size[(sizeof(mlk_polymat) == 4608) ? 1 : -1];
 typedef char qpn_vector_size[(sizeof(mlk_polyvec) == 1536) ? 1 : -1];
@@ -47,7 +71,11 @@ int QPN_MLKEM_BRIDGE(768_apply_peer)(uint8_t ct[1088], uint8_t ss[32],
     mlk_memcpy(w.input + 32, in + 6144, 32);
     mlk_hash_g(w.kr, w.input, 64);
     mlk_poly_frommsg(&w.msg, m);
+#if defined(QPN_MLKEM_BUILD_PORTABLE) && UINTPTR_MAX == UINT64_MAX
+    qpn_peer_noise(&w.r, &w.e1, &w.e2, w.kr + 32);
+#else
     MLK_ADD_PARAM_SET(mlk_enc_getnoise_eta1_eta2)(&w.r, &w.e1, &w.e2, w.kr + 32);
+#endif
     mlk_polyvec_ntt(&w.r);
     mlk_polyvec_mulcache_compute(&w.cache, &w.r);
     MLK_ADD_PARAM_SET(mlk_matvec_mul)(&w.u, &matrix, &w.r, &w.cache);

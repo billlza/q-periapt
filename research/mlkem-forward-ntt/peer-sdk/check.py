@@ -22,7 +22,7 @@ for i, case in enumerate(cases):
 with tempfile.TemporaryDirectory() as tmp:
     out = Path(tmp)
     source = (vendor / "mlkem_native.c").read_text()
-    marker = '#include "src/kem.c"'
+    marker = '#include "src/poly_k.c"'
     if source.count(marker) != 1:
         raise ValueError("unexpected SCU")
     extra = '\n#if MLK_CONFIG_PARAMETER_SET == 768\n#include "prepared_peer.h"\n#endif'

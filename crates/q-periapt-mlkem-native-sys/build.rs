@@ -405,7 +405,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         // The upstream SCU clears parameter-specific definitions at its end.
         // Extend only the private build copy while those definitions are live.
         let scu = std::fs::read_to_string(Path::new(VENDORED_ROOT).join("mlkem_native.c"))?;
-        let marker = r#"#include "src/kem.c""#;
+        let marker = r#"#include "src/poly_k.c""#;
         if scu.matches(marker).count() != 1 {
             return Err("unexpected mlkem-native SCU layout".into());
         }
@@ -415,7 +415,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             scu.replace(
                 marker,
                 concat!(
-                    "#include \"src/kem.c\"\n",
+                    "#include \"src/poly_k.c\"\n",
                     "#if MLK_CONFIG_PARAMETER_SET == 768\n",
                     "#include \"prepared_peer.h\"\n",
                     "#endif"
