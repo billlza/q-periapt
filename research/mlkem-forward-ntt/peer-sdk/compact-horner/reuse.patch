@@ -1,0 +1,26 @@
+--- a/crates/q-periapt-sdk/src/lib.rs
++++ b/crates/q-periapt-sdk/src/lib.rs
+@@ -706,17 +706,18 @@
+             // Scan all eight entries even for zero and select the sign
+             // with subtle. Never index the table by a scalar digit.
+             let mut sum = Zeroizing::new(EdwardsPoint::identity());
++            let mut selected = Zeroizing::new(EdwardsPoint::identity());
+             for col in (0..STRIDE).rev() {
+                 if col + 1 < STRIDE {
+-                    for _ in 0..4 {
+-                        let doubled = *sum + *sum;
+-                        *sum = doubled;
+-                    }
++                    // Multiply the accumulated column by 16 using three
++                    // dedicated doublings in dalek and one final addition.
++                    *sum = sum.mul_by_cofactor();
++                    *sum = *sum + *sum;
+                 }
+                 for (row, &digit) in self.0.iter().zip(digits.iter().skip(col).step_by(STRIDE)) {
+                     let sign = digit >> 7;
+                     let magnitude = (digit ^ 0u8.wrapping_sub(sign)).wrapping_add(sign);
+-                    let mut selected = Zeroizing::new(EdwardsPoint::identity());
++                    *selected = EdwardsPoint::identity();
+                     for (i, entry) in (1u8..=8).zip(row) {
+                         selected.conditional_assign(entry, i.ct_eq(&magnitude));
+                     }

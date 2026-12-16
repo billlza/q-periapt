@@ -1,0 +1,70 @@
+name: Measure Compact X25519 column updates
+on:
+  push:
+    branches: [research/030-compact-horner-34770288]
+    paths:
+      - .github/workflows/compact-horner.yml
+      - research/mlkem-forward-ntt/peer-sdk/compact-horner/**
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    env:
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+      RUSTFLAGS: "-D warnings"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: clippy,rustfmt
+      - name: Replay both candidates against the same release SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "347702886ffc8633699fdd9defa27b2b63c63ecf"
+          out="$RUNNER_TEMP/record"
+          dir="research/mlkem-forward-ntt/peer-sdk/compact-horner"
+          file="crates/q-periapt-sdk/src/lib.rs"
+          mkdir "$out"
+          git rev-parse HEAD HEAD^ HEAD^{tree} | tee "$out/revisions.txt"
+          git show HEAD^:"$file" > "$RUNNER_TEMP/control.rs"
+          cmp "$RUNNER_TEMP/control.rs" "$file"
+          lscpu > "$out/cpu.txt"
+          rustc -vV | tee "$out/compiler.txt"
+          (cd "$dir"; sha256sum -c SHA256SUMS)
+          for variant in update reuse; do
+            bench="$RUNNER_TEMP/$variant"
+            git apply --check "$dir/$variant.patch"
+            git apply "$dir/$variant.patch"
+            python3 -I -S -B "$dir/build.py" "$RUNNER_TEMP/control.rs" "$file" "$bench" | tee "$out/$variant.inputs"
+            head -3 "$dir/apple/$variant.inputs" | cmp - "$out/$variant.inputs"
+            (cd "$bench"; sha256sum src/main.rs; cargo clippy --locked --release -- -D warnings; cargo build --locked --release; sha256sum target/release/compact-validation) | tee "$out/$variant.build"
+            "$bench/target/release/compact-validation" | tee "$out/$variant.log"
+            python3 -I -S -B "$dir/replay.py" "$out/$variant.log" | tee "$out/$variant.results"
+            cargo fmt -p q-periapt-sdk -- --check
+            cargo test --locked --release -p q-periapt-sdk --features prepared-peer
+            cargo clippy --locked --release -p q-periapt-sdk --features prepared-peer --all-targets -- -D warnings
+            git apply -R "$dir/$variant.patch"
+            cmp "$RUNNER_TEMP/control.rs" "$file"
+          done
+          git diff --exit-code HEAD
+          (cd "$out"; sha256sum -- * > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: compact-horner-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/record/
+          if-no-files-found: error
+          retention-days: 90
