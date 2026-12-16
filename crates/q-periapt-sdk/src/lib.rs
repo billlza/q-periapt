@@ -708,10 +708,10 @@ mod prepared {
             let mut sum = Zeroizing::new(EdwardsPoint::identity());
             for col in (0..STRIDE).rev() {
                 if col + 1 < STRIDE {
-                    for _ in 0..4 {
-                        let doubled = *sum + *sum;
-                        *sum = doubled;
-                    }
+                    // Multiply the accumulated column by 16 using three
+                    // dedicated doublings in dalek and one final addition.
+                    *sum = sum.mul_by_cofactor();
+                    *sum = *sum + *sum;
                 }
                 for (row, &digit) in self.0.iter().zip(digits.iter().skip(col).step_by(STRIDE)) {
                     let sign = digit >> 7;
