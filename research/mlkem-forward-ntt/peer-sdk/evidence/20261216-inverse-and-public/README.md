@@ -38,6 +38,8 @@ The Mac run verified all 182 relevant source blobs against [47dc6311](https://gi
 
 On the Mac, 93 of 128 matched blocks favoured the integrated candidate. In each of the two seeds the median saving remained positive in both execution orders. The order.txt rows separate control-first (01) and candidate-first (10) blocks. These are descriptive observations for this build and host.
 
+The integrated Linux run completed on [arm64](https://github.com/billlza/q-periapt/actions/runs/49837391369/job/153561414466) and [x86-64](https://github.com/billlza/q-periapt/actions/runs/49837391369/job/153561415245). Arm64 won 127/128 paired blocks with median reductions of 2.092% and 1.987%. x86-64 won 124/128 with reductions of 1.618% and 1.760%. Across the three hosts, all twelve host/seed/order strata had positive median reductions. Both Linux jobs passed the release SDK builds and arithmetic checks. Each integrated-ci.txt links to the corresponding job and artifact and includes selected result lines. The SHA-256 printed by the upload action refers to its archive.
+
 ## Replay
 
 Run `sh verify.sh` from this directory with Python 3.11 or later and shasum. The script verifies stored checksums and recomputes the summaries from their observations. The four workloads are distinct. The runs use small host samples and do not establish a universal switching threshold.
