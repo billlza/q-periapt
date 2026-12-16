@@ -75,8 +75,57 @@ jobs:
     name: Qualify native AVX-512 schedule
     # The existing manual avx512=true path includes this comparison. PRs and
     # development pushes require their own explicit native qualification.
-    if: github.event_name != 'workflow_dispatch'
+    if: ${{ !cancelled() && github.event_name != 'workflow_dispatch' }}
+    needs: avx512-hosts
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Require successful workers
+        env:
+          RESULT: ${{ needs.avx512-hosts.result }}
+        run: test "$RESULT" = success
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: forward-ntt-native-avx512-ubuntu-*
+          path: batches
+      - name: Require native AVX-512 evidence from this revision
+        env:
+          SOURCE: ${{ github.sha }}
+        run: |
+          python3 -IB - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          native = []
+          for runner in ("ubuntu-24.04", "ubuntu-latest"):
+              # Partial reruns can reuse successful jobs from an earlier attempt.
+              folders = Path("batches").glob(f"forward-ntt-native-avx512-{runner}-*")
+              batch = max(folders, key=lambda p: int(p.name.rsplit("-", 1)[1]))
+              if (batch/"revisions.txt").read_text().splitlines()[0] != os.environ["SOURCE"]:
+                  raise ValueError("stale qualification")
+              wide = json.loads((batch/"native-features.json").read_bytes())["native_admitted"]
+              target = "avx512bw" if wide else "avx2"
+              report = json.loads((batch/f"simd-{target}-ubsan.json").read_bytes())
+              if report["target"] != target or not report["ubsan"] or not report["complete"]:
+                  raise ValueError(f"incomplete {target} checks")
+              if wide:
+                  for name in ("simd-avx512bw-benchmark", "paired-ubsan", "paired-benchmark",
+                               "ubsan", "timings"):
+                      if not json.loads((batch/f"{name}.json").read_bytes()):
+                          raise ValueError(f"missing {name} evidence")
+                  native.append(runner)
+          if not native:
+              raise ValueError("No worker completed the native AVX-512 schedule")
+          print("Qualified AVX-512:", native)
+          PYTHON
+
+  avx512-hosts:
+    name: Measure native x86 operators (${{ matrix.runner }})
+    if: github.event_name != 'workflow_dispatch'
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-latest]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -89,6 +138,7 @@ jobs:
           check-latest: false
           update-environment: false
       - name: Admit native CPU and OS features
+        id: admission
         env:
           EXPECTED_COMMIT: ${{ github.sha }}
         run: |
@@ -111,23 +161,36 @@ jobs:
               const int avx512f = __builtin_cpu_supports("avx512f") != 0;
               const int avx512vl = __builtin_cpu_supports("avx512vl") != 0;
               const int avx512dq = __builtin_cpu_supports("avx512dq") != 0;
+              const int avx512bw = __builtin_cpu_supports("avx512bw") != 0;
               const int admitted = avx2 && bmi2 && popcnt && ssse3 && sse41 &&
-                                   avx512f && avx512vl && avx512dq;
+                                   avx512f && avx512vl && avx512dq && avx512bw;
               printf("{\"avx2\":%d,\"bmi2\":%d,\"popcnt\":%d,\"ssse3\":%d,"
                      "\"sse4.1\":%d,\"avx512f\":%d,\"avx512vl\":%d,\"avx512dq\":%d,"
+                     "\"avx512bw\":%d,"
                      "\"native_admitted\":%d}\n", avx2, bmi2, popcnt, ssse3,
-                     sse41, avx512f, avx512vl, avx512dq, admitted);
-              if (!admitted) {
-                  fputs("Native AVX2 and AVX-512F/VL/DQ CPU/OS support is required.\n", stderr);
-              }
-              return admitted ? 0 : 1;
+                     sse41, avx512f, avx512vl, avx512dq, avx512bw, admitted);
+              if (!(avx2 && bmi2 && popcnt && ssse3 && sse41)) return 1;
+              return admitted ? 0 : 78;
           }
           PROBE
           /usr/bin/cc -std=c99 -O2 -march=x86-64 -msse2 -Wall -Wextra -Werror \
             -Wconversion -Wsign-conversion -pedantic-errors \
             target/forward-ntt-avx512/isa-probe.c -o "$RUNNER_TEMP/qperiapt-avx512-isa-probe"
-          "$RUNNER_TEMP/qperiapt-avx512-isa-probe" > target/forward-ntt-avx512/native-features.json
+          status=0
+          "$RUNNER_TEMP/qperiapt-avx512-isa-probe" > target/forward-ntt-avx512/native-features.json || status=$?
+          case "$status" in
+            0) echo 'native=true' >> "$GITHUB_OUTPUT" ;;
+            78) echo 'native=false' >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
+      - name: Exercise the AVX2 tier on hosts without the wider instruction set
+        if: steps.admission.outputs.native == 'false'
+        env:
+          QPERIAPT_PYTHON: ${{ steps.avx512_python.outputs.python-path }}
+        run: |
+          sh artifact/python-run.sh research/mlkem-forward-ntt/simd/qualify.py --target avx2 --ubsan > target/forward-ntt-avx512/simd-avx2-ubsan.json
       - name: Verify scheduled and mixed Keccak with complete KEM measurements
+        if: steps.admission.outputs.native == 'true'
         env:
           QPERIAPT_PYTHON: ${{ steps.avx512_python.outputs.python-path }}
         run: |
@@ -147,7 +210,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: forward-ntt-native-avx512-${{ github.run_attempt }}
+          name: forward-ntt-native-avx512-${{ matrix.runner }}-${{ github.run_attempt }}
           path: target/forward-ntt-avx512/
           if-no-files-found: error
 
