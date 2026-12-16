@@ -1,0 +1,77 @@
+"""Pair-preserving reanalysis of the 31 x 512 sampling and dispatch controls."""
+from pathlib import Path
+from statistics import median
+from math import comb, isfinite
+from zipfile import ZipFile
+from hashlib import sha256
+import json
+
+here = Path(__file__).resolve().parent
+root = here / "20261216-public-sampler"
+dispatch = here / "20261216-chained-dispatch"
+
+
+def check(value):
+    if not value:
+        raise ValueError("inconsistent measurements")
+
+
+def comparison(data, target, control, seed):
+    t = data["timing"]
+    names = t["backend_order"]
+    n = t["pairs"]
+    check((n, t["calls_per_batch"], t["seed"]) == (31, 512, seed))
+    check(len(set(names)) == len(names) and not data["ubsan"])
+    a, b = names.index(target), names.index(control)
+    # Central order statistic interval. The nominal level assumes independent
+    # paired block ratios with a common continuous distribution within a run.
+    tail = max(j for j in range(n//2) if 2*sum(comb(n,k) for k in range(j+1)) <= 0.05*(2**n))
+    coverage = 1 - 2*sum(comb(n,k) for k in range(tail+1))/(2**n)
+    cells = {}
+    for key, cell in t["operations"].items():
+        rows = cell["batches"]
+        check(n == len(rows) == len(cell["orders"]))
+        check(all(sorted(o) == list(range(len(names))) for o in cell["orders"]))
+        check(all(len(r) == len(names) and all(isfinite(z) and z>0 for z in r) for r in rows))
+        ratios = sorted(r[b]/r[a] for r in rows)
+        w = sum(x>1 for x in ratios)
+        check(cell["ratios"][control] == {"median_control_over_target":median(ratios), "target_wins":w})
+        cells[key] = dict(wins=w, low_pct=100*(1-1/ratios[tail+1]),
+                          median_pct=100*(1-1/median(ratios)), high_pct=100*(1-1/ratios[-tail-2]))
+    check(len(cells) == 9)
+    return {"cpu":data["cpu_model"],"compiler":data["compiler"], "seed":seed,"control":control,
+            "candidate":target,"per_cell_nominal_coverage":coverage, "cells":cells}
+
+
+def hosted(folder, label):
+    manifest = json.loads((folder/"artifact.json").read_bytes())
+    archive, = folder.glob("*.zip")
+    check("sha256:" + sha256(archive.read_bytes()).hexdigest() == manifest["digest"])
+    with ZipFile(archive) as z:
+        check(z.testzip() is None and len(z.namelist()) == len(set(z.namelist())))
+        return [json.loads(z.read(f"{label}-{seed}.json")) for seed in
+                ((203030,203031) if label == "sampler" else (203032,203033))]
+
+
+report = {}
+for run in ["local", "ci-49688035193"]:
+    inputs = ([json.loads((root/f"{i}.json").read_bytes()) for i in (203030,203031)] if run == "local"
+              else hosted(root / run, "sampler"))
+    report["sampler-"+run] = [comparison(d,"matched-vbmi","matched-chained",203030+i)
+                               for i, d in enumerate(inputs)]
+report["dispatch-local"] = [comparison(json.loads((dispatch/f"{i}.json").read_bytes()),"chained","avx2",i)
+                            for i in (203032,203033)]
+for path in sorted(dispatch.glob("ci-*")):
+    if (path/"artifact.json").exists():
+        report["dispatch-"+path.name] = [comparison(d,"chained","avx2",203032+i)
+                                         for i,d in enumerate(hosted(path,"archive"))]
+local = dispatch / "cargo-replay-8573C"
+if local.is_dir():
+    remote = hosted(dispatch/"ci-49688935992","archive")
+    report["dispatch-identical-archive-8573C"] = []
+    for i, seed in enumerate((203032, 203033)):
+        r = json.loads((local/f"{seed}.json").read_bytes())
+        for key in ("archive_sha256","sources","complete_per_tier","public_key_checks_per_tier"):
+            check(r[key] == remote[i][key])
+        report["dispatch-identical-archive-8573C"].append(comparison(r,"chained","avx2",seed))
+print(json.dumps(report, indent=2))

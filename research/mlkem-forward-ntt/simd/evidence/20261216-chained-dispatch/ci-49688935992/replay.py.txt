@@ -1,0 +1,95 @@
+"""Verify the Actions artifact and recompute the 31 paired reductions from the raw batches."""
+from hashlib import sha256
+from pathlib import Path
+from statistics import median
+import json
+import math
+import sys
+import zipfile
+
+def check(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+def object_unique(items):
+    out = dict(items)
+    check(len(items) == len(out), "duplicate JSON key")
+    return out
+
+def read_data(z, name):
+    return json.loads(z.read(name), object_pairs_hook=object_unique)
+
+def replay(path, artifact, source):
+    raw_sha = sha256(path.read_bytes()).hexdigest()
+    check("sha256:"+raw_sha == artifact["digest"], "archive SHA-256")
+    check(path.stat().st_size == artifact["size_in_bytes"], "archive length")
+    report = {"archive": path.name, "archive_sha256": raw_sha, "archive_bytes": path.stat().st_size}
+    with zipfile.ZipFile(path) as z:
+        members = z.namelist()
+        check(len(members) == len(set(members)) and len(members) < 100, "member list")
+        check(sum(x.file_size for x in z.infolist()) <= 30*1024**2, "unexpected archive")
+        check(z.testzip() is None, "CRC mismatch")
+        revisions = z.read("revisions.txt").decode().splitlines()
+        check(len(revisions) == 2 and revisions[0] == source, "unexpected source")
+        report.update(source_commit=revisions[0], source_tree=revisions[1], members=members)
+        info = z.read("cpuinfo.txt").decode().splitlines()
+        cpu = next(x.split(":",1)[1].strip() for x in info if x.startswith("model name"))
+        report.update(cpu=cpu,rustc=z.read("rustc.txt").decode().splitlines()[0])
+        if "sys-tests.log" in members:
+            lines=z.read("sys-tests.log").decode().splitlines()
+            report["tests"]=[x for x in lines if x.startswith("test result:")]
+            report["tier_checks"]=[x for x in lines if "matches_portable_bytes_and_failures ... ok" in x]
+        if "native.a" in members:
+            report["native_archive_sha256"]=sha256(z.read("native.a")).hexdigest()
+        if "objects.json" in members and z.getinfo("objects.json").file_size:
+            objs=read_data(z,"objects.json")
+            check(objs["archive_sha256"]==report["native_archive_sha256"],"archive identity")
+            report["objects"]= {n:sorted(v["functions"]) for n,v in objs["units"].items()}
+        keys = [f"{l}-{op}" for l in (512,768,1024) for op in ("keyGen","encap","decap")]
+        report["seeds"] = {}
+        libhashes = []
+        first = None
+        for seed in (203032,203033):
+            name=f"archive-{seed}.json"
+            if name not in members or not z.getinfo(name).file_size:
+                continue
+            r=read_data(z,name)
+            if first is None:
+                first = r
+                report.update(compiler=r["compiler"],public_key_checks_per_tier=r["public_key_checks_per_tier"],
+                              acvp_per_tier=sum(v["acvp_cases"] for v in r["complete_per_tier"].values()))
+            for field in ("cpu_model","compiler","sources","complete_per_tier","public_key_checks_per_tier"):
+                check(r[field] == first[field], "mismatched input " + field)
+            check(r["cpu_model"]==cpu and r["archive_sha256"]==report["native_archive_sha256"],"measurement binding")
+            check(not r["ubsan"] and set(r["complete_per_tier"]) == set(keys), "timed inputs")
+            libhashes.append(r["image_sha256"])
+            t = r["timing"]
+            names = t["backend_order"]
+            check(t["seed"] == seed and t["calls_per_batch"] == 512 and t["pairs"] == 31, "timing shape")
+            check(set(t["operations"]) == set(keys), "timed operations")
+            check(names==["portable","avx2","chained"], "comparison set")
+            target = names.index("chained")
+            cells = report["seeds"][str(seed)] = {}
+            for key in keys:
+                check(r["complete_per_tier"][key]["acvp_cases"] == (10 if key.endswith("decap") else 25), "ACVP")
+                op = t["operations"][key]
+                rows = op["batches"]
+                check(len(rows) == len(op["orders"]) == 31, "sample count")
+                for row,order in zip(rows,op["orders"]):
+                    check(len(row) == 3 and all(math.isfinite(x) and x > 0 for x in row), "invalid sample")
+                    check(sorted(order) == [0,1,2], "permutation")
+                cells[key] = {"target_median_ns": median(row[target] for row in rows)}
+                for i,name in enumerate(names[:2]):
+                    ratios = [row[i]/row[target] for row in rows]
+                    m = median(ratios)
+                    wins = sum(x > 1 for x in ratios)
+                    check(op["ratios"][name] == {"median_control_over_target":m,"target_wins":wins}, "stored ratio")
+                    cells[key][name] = {"latency_reduction_pct":100*(1-1/m),"wins":wins,
+                                        "control_median_ns":median(row[i] for row in rows)}
+        report["same_adaptor"] = len(libhashes)==2 and libhashes[0]==libhashes[1]
+        return report
+
+if __name__ == "__main__":
+    if len(sys.argv) != 4:
+        raise SystemExit("Usage: python3 -IB replay.py.txt archive.zip artifact.json source_sha")
+    print(json.dumps(replay(Path(sys.argv[1]),json.loads(Path(sys.argv[2]).read_bytes()),sys.argv[3]),indent=2))

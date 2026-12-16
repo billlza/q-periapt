@@ -1,0 +1,21 @@
+{'archive': 'mlkem-dispatch-x86-1.zip', 'archive_sha256': 'ed7505b333635ffbfc9ad683ce5d4fe5e49c5c83921549e6bbfaa0a2628e5dfb', 'archive_bytes': 125666, 'source_commit': 'ccf583c494dca37f009c5f8108bf06c5d95eba4c', 'source_tree': '17fdc59e47c91fd6e1c84c1a6cf2829e5e16d1b0', 'members': ['archive-203032.json', 'archive-203033.json', 'cpuinfo.txt', 'native.a', 'objects.json', 'revisions.txt', 'rustc.txt', 'sys-tests.log'], 'cpu': 'Intel(R) Xeon(R) 6973P-C', 'rustc': 'rustc 1.98.1 (48a229cea 2026-09-01)', 'tests': ['test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s', 'test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s'], 'tier_checks': ['test raw::avx2_512::matches_portable_bytes_and_failures ... ok', 'test raw::avx2_1024::matches_portable_bytes_and_failures ... ok', 'test raw::avx2_768::matches_portable_bytes_and_failures ... ok', 'test raw::chained_512::matches_portable_bytes_and_failures ... ok', 'test raw::chained_1024::matches_portable_bytes_and_failures ... ok', 'test raw::chained_768::matches_portable_bytes_and_failures ... ok'], 'native_archive_sha256': 'ee73d13c43093596918e3a159ea2efcf2df06491e4bb959f7dcc841bb054acc5', 'objects': {'arithmetic.c': ['qpn_030_cache', 'qpn_030_dot', 'qpn_030_forward_ntt', 'qpn_030_inverse'], 'codec.c': ['qpn_030_decode12', 'qpn_030_encode12'], 'registers.S': ['qpn_030_register_x1', 'qpn_030_register_x4'], 'sampler.c': ['qpn_030_sample_public']}, 'compiler': 'cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0', 'public_key_checks_per_tier': {'noncanonical': 75, 'valid': 75}, 'acvp_per_tier': 180, 'same_adaptor': True}
+203032
+512-keyGen 5288.0 ns avx2 +16.017% 31/31 portable +63.743% 31/31
+512-encap 6043.1 ns avx2 +15.795% 31/31 portable +65.995% 31/31
+512-decap 7611.7 ns avx2 +13.806% 31/31 portable +64.429% 31/31
+768-keyGen 7911.2 ns avx2 +17.221% 30/31 portable +67.467% 31/31
+768-encap 8742.6 ns avx2 +16.879% 31/31 portable +68.692% 31/31
+768-decap 11097.6 ns avx2 +14.622% 31/31 portable +64.559% 31/31
+1024-keyGen 9948.0 ns avx2 +23.784% 31/31 portable +73.237% 31/31
+1024-encap 11169.0 ns avx2 +22.718% 31/31 portable +73.917% 31/31
+1024-decap 14325.9 ns avx2 +19.681% 31/31 portable +69.361% 31/31
+203033
+512-keyGen 5223.6 ns avx2 +16.179% 31/31 portable +64.008% 31/31
+512-encap 6085.5 ns avx2 +14.608% 31/31 portable +65.965% 31/31
+512-decap 7581.5 ns avx2 +14.249% 31/31 portable +64.551% 31/31
+768-keyGen 7878.5 ns avx2 +16.994% 31/31 portable +67.485% 31/31
+768-encap 8656.7 ns avx2 +17.407% 31/31 portable +68.854% 31/31
+768-decap 11057.5 ns avx2 +15.057% 31/31 portable +64.844% 31/31
+1024-keyGen 9922.7 ns avx2 +24.133% 31/31 portable +73.315% 31/31
+1024-encap 12627.9 ns avx2 +25.603% 31/31 portable +75.097% 31/31
+1024-decap 16260.4 ns avx2 +23.275% 31/31 portable +70.695% 31/31

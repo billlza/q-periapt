@@ -25,3 +25,26 @@ The surrounding Rust and C decapsulation path, runtime timing distributions,
 microarchitectural leakage and binaries emitted by other toolchains require
 separate evidence. A pass for the portable or AVX2 implementation stays scoped
 to that implementation.
+
+## Cargo release archive on the two tested Xeons
+
+The [original artifact](ci-49688935992/) contains the Cargo-built archive
+`ee73d13c43093596918e3a159ea2efcf2df06491e4bb959f7dcc841bb054acc5`,
+its entry points and compiled section digests. This second review used the
+actual GCC 13.3 object members from that archive. The arithmetic and codec
+differ in bytes from GCC 14.2. The linked Keccak code is identical across
+these two builds.
+
+* The forward, inverse and cache bodies have fixed coefficient and table
+  offsets and no conditional jump. The two packers use fixed unrolled
+  addresses and the same 48-byte mask.
+* The dot body uses three conditional jumps. One tests for zero public rank.
+  One closes the public rank loop. The last closes the eight-block output
+  loop. The element offsets match the formulas above.
+* Both permutation bodies retain the single round-table loop and fixed
+  state offsets. The public sampler retains its separate input contract.
+
+The two binaries therefore agree on these public schedule properties.
+This is a manual review of control and address selection for the eight
+operators. It does not measure time or power, cover the rest of the
+decapsulation binary, or extend to arbitrary compiler builds.

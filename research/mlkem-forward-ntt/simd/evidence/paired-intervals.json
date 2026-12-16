@@ -1,0 +1,652 @@
+{
+  "sampler-local": [
+    {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+      "seed": 203030,
+      "control": "matched-chained",
+      "candidate": "matched-vbmi",
+      "per_cell_nominal_coverage": 0.9705506265163422,
+      "cells": {
+        "1024-decap": {
+          "wins": 22,
+          "low_pct": 2.590812103379647,
+          "median_pct": 6.108390418664921,
+          "high_pct": 7.6977801215182495
+        },
+        "1024-encap": {
+          "wins": 25,
+          "low_pct": 4.661425763528904,
+          "median_pct": 7.533072523335216,
+          "high_pct": 10.820964776034392
+        },
+        "1024-keyGen": {
+          "wins": 29,
+          "low_pct": 5.348232831069688,
+          "median_pct": 8.095347878181759,
+          "high_pct": 9.6331234434472
+        },
+        "512-decap": {
+          "wins": 19,
+          "low_pct": -0.93226200740959,
+          "median_pct": 3.3601520494526693,
+          "high_pct": 6.812950030293674
+        },
+        "512-encap": {
+          "wins": 23,
+          "low_pct": 0.9552511584116519,
+          "median_pct": 4.0105232559846655,
+          "high_pct": 10.46410371327683
+        },
+        "512-keyGen": {
+          "wins": 25,
+          "low_pct": 6.845819111604367,
+          "median_pct": 8.903497326434307,
+          "high_pct": 11.797590037990824
+        },
+        "768-decap": {
+          "wins": 20,
+          "low_pct": -0.6287582021792026,
+          "median_pct": 2.20427678794457,
+          "high_pct": 7.24697256649891
+        },
+        "768-encap": {
+          "wins": 29,
+          "low_pct": 5.561578850187243,
+          "median_pct": 9.992229607897151,
+          "high_pct": 15.144935704815277
+        },
+        "768-keyGen": {
+          "wins": 24,
+          "low_pct": 1.391656706192379,
+          "median_pct": 5.490876337819229,
+          "high_pct": 8.204463343357194
+        }
+      }
+    },
+    {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+      "seed": 203031,
+      "control": "matched-chained",
+      "candidate": "matched-vbmi",
+      "per_cell_nominal_coverage": 0.9705506265163422,
+      "cells": {
+        "1024-decap": {
+          "wins": 21,
+          "low_pct": 0.7402843931893055,
+          "median_pct": 3.541797382992695,
+          "high_pct": 6.024638853031117
+        },
+        "1024-encap": {
+          "wins": 24,
+          "low_pct": 2.3339424184839586,
+          "median_pct": 5.740648045374908,
+          "high_pct": 8.283988119993813
+        },
+        "1024-keyGen": {
+          "wins": 25,
+          "low_pct": 3.4502734760226472,
+          "median_pct": 7.5034552448162595,
+          "high_pct": 10.117849966206272
+        },
+        "512-decap": {
+          "wins": 19,
+          "low_pct": -0.4536675771863674,
+          "median_pct": 3.8154672148944635,
+          "high_pct": 7.463135473116866
+        },
+        "512-encap": {
+          "wins": 24,
+          "low_pct": 0.6354774558619214,
+          "median_pct": 4.42011593009124,
+          "high_pct": 7.31039543308386
+        },
+        "512-keyGen": {
+          "wins": 24,
+          "low_pct": 2.387899313209818,
+          "median_pct": 6.78364608492944,
+          "high_pct": 10.189078910651329
+        },
+        "768-decap": {
+          "wins": 21,
+          "low_pct": 0.5045234278904132,
+          "median_pct": 6.043283431228308,
+          "high_pct": 8.233769636321409
+        },
+        "768-encap": {
+          "wins": 22,
+          "low_pct": 1.8785400118505047,
+          "median_pct": 3.3247073397209004,
+          "high_pct": 7.720673867183092
+        },
+        "768-keyGen": {
+          "wins": 27,
+          "low_pct": 6.3447084967604095,
+          "median_pct": 9.22404163387165,
+          "high_pct": 11.905679469803477
+        }
+      }
+    }
+  ],
+  "sampler-ci-49688035193": [
+    {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "seed": 203030,
+      "control": "matched-chained",
+      "candidate": "matched-vbmi",
+      "per_cell_nominal_coverage": 0.9705506265163422,
+      "cells": {
+        "1024-decap": {
+          "wins": 31,
+          "low_pct": 4.294661571806502,
+          "median_pct": 5.0028931103990875,
+          "high_pct": 5.439668912466766
+        },
+        "1024-encap": {
+          "wins": 31,
+          "low_pct": 5.62742913796278,
+          "median_pct": 6.460934738765056,
+          "high_pct": 8.709811273564283
+        },
+        "1024-keyGen": {
+          "wins": 26,
+          "low_pct": 6.610364667379853,
+          "median_pct": 6.887227740155977,
+          "high_pct": 10.810469151357971
+        },
+        "512-decap": {
+          "wins": 18,
+          "low_pct": -1.4372587592435648,
+          "median_pct": 1.2730945599256471,
+          "high_pct": 2.1083563244876924
+        },
+        "512-encap": {
+          "wins": 21,
+          "low_pct": 0.6888781323619364,
+          "median_pct": 1.0682484615321952,
+          "high_pct": 3.796032437906194
+        },
+        "512-keyGen": {
+          "wins": 17,
+          "low_pct": -0.7447562746761394,
+          "median_pct": 0.20591002644473333,
+          "high_pct": 1.672790957266146
+        },
+        "768-decap": {
+          "wins": 28,
+          "low_pct": 2.8535297998680487,
+          "median_pct": 3.2484033719968664,
+          "high_pct": 4.7735027611028436
+        },
+        "768-encap": {
+          "wins": 23,
+          "low_pct": 3.9383981667888257,
+          "median_pct": 4.870545394300729,
+          "high_pct": 6.342046736259643
+        },
+        "768-keyGen": {
+          "wins": 26,
+          "low_pct": 2.955003639945142,
+          "median_pct": 5.001219426497505,
+          "high_pct": 5.581243584993278
+        }
+      }
+    },
+    {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "seed": 203031,
+      "control": "matched-chained",
+      "candidate": "matched-vbmi",
+      "per_cell_nominal_coverage": 0.9705506265163422,
+      "cells": {
+        "1024-decap": {
+          "wins": 30,
+          "low_pct": 4.2989910466226355,
+          "median_pct": 4.571075004700775,
+          "high_pct": 4.685397148633075
+        },
+        "1024-encap": {
+          "wins": 31,
+          "low_pct": 5.486966413849615,
+          "median_pct": 6.583586769376282,
+          "high_pct": 6.769695435778333
+        },
+        "1024-keyGen": {
+          "wins": 28,
+          "low_pct": 5.548731093243009,
+          "median_pct": 6.603342414413415,
+          "high_pct": 6.782513218287878
+        },
+        "512-decap": {
+          "wins": 24,
+          "low_pct": 0.6757123911935614,
+          "median_pct": 1.2436414792424966,
+          "high_pct": 2.055493847947898
+        },
+        "512-encap": {
+          "wins": 17,
+          "low_pct": -1.5319523228642717,
+          "median_pct": 0.05631501754429502,
+          "high_pct": 0.6439750147576473
+        },
+        "512-keyGen": {
+          "wins": 19,
+          "low_pct": -0.9639652303942148,
+          "median_pct": 0.47710703079562045,
+          "high_pct": 1.948820035499732
+        },
+        "768-decap": {
+          "wins": 22,
+          "low_pct": 1.9368024298673792,
+          "median_pct": 2.7339710948157125,
+          "high_pct": 2.9310962062168766
+        },
+        "768-encap": {
+          "wins": 27,
+          "low_pct": 3.541942690878863,
+          "median_pct": 4.018762677484789,
+          "high_pct": 4.591306435897325
+        },
+        "768-keyGen": {
+          "wins": 28,
+          "low_pct": 4.672627835447518,
+          "median_pct": 5.153936004581949,
+          "high_pct": 6.8799833518651266
+        }
+      }
+    }
+  ],
+  "dispatch-local": [
+    {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+      "seed": 203032,
+      "control": "avx2",
+      "candidate": "chained",
+      "per_cell_nominal_coverage": 0.9705506265163422,
+      "cells": {
+        "1024-decap": {
+          "wins": 31,
+          "low_pct": 28.752305084684615,
+          "median_pct": 31.188224880707217,
+          "high_pct": 32.40538514848046
+        },
+        "1024-encap": {
+          "wins": 31,
+          "low_pct": 32.87173497464051,
+          "median_pct": 37.275578906385995,
+          "high_pct": 38.13657297417337
+        },
+        "1024-keyGen": {
+          "wins": 31,
+          "low_pct": 33.88876924218168,
+          "median_pct": 35.667541966921526,
+          "high_pct": 40.45357126751268
+        },
+        "512-decap": {
+          "wins": 30,
+          "low_pct": 21.03924011895367,
+          "median_pct": 24.088638944051855,
+          "high_pct": 27.06379653999551
+        },
+        "512-encap": {
+          "wins": 29,
+          "low_pct": 30.14136433875564,
+          "median_pct": 32.22832994047465,
+          "high_pct": 34.320208063979265
+        },
+        "512-keyGen": {
+          "wins": 31,
+          "low_pct": 29.236762629692848,
+          "median_pct": 31.042473461665953,
+          "high_pct": 35.33386834874117
+        },
+        "768-decap": {
+          "wins": 31,
+          "low_pct": 27.338698531208294,
+          "median_pct": 29.426783343259576,
+          "high_pct": 30.829379130551125
+        },
+        "768-encap": {
+          "wins": 31,
+          "low_pct": 32.342807206017966,
+          "median_pct": 33.806124032601645,
+          "high_pct": 35.70357720409666
+        },
+        "768-keyGen": {
+          "wins": 31,
+          "low_pct": 32.34092870344276,
+          "median_pct": 34.93446446957344,
+          "high_pct": 36.671335257518344
+        }
+      }
+    },
+    {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+      "seed": 203033,
+      "control": "avx2",
+      "candidate": "chained",
+      "per_cell_nominal_coverage": 0.9705506265163422,
+      "cells": {
+        "1024-decap": {
+          "wins": 31,
+          "low_pct": 26.862432510002055,
+          "median_pct": 32.28066778740458,
+          "high_pct": 34.21765049434487
+        },
+        "1024-encap": {
+          "wins": 30,
+          "low_pct": 34.48142996747724,
+          "median_pct": 35.89183824932135,
+          "high_pct": 37.99398094636608
+        },
+        "1024-keyGen": {
+          "wins": 31,
+          "low_pct": 34.285992141105424,
+          "median_pct": 35.338706463158346,
+          "high_pct": 38.858602794485066
+        },
+        "512-decap": {
+          "wins": 31,
+          "low_pct": 24.160087795133833,
+          "median_pct": 27.458906331739108,
+          "high_pct": 28.84222884890928
+        },
+        "512-encap": {
+          "wins": 31,
+          "low_pct": 29.04958039325758,
+          "median_pct": 30.694072988104903,
+          "high_pct": 32.61841087860863
+        },
+        "512-keyGen": {
+          "wins": 30,
+          "low_pct": 28.597224370741824,
+          "median_pct": 29.70435026196595,
+          "high_pct": 30.97889650759358
+        },
+        "768-decap": {
+          "wins": 31,
+          "low_pct": 25.284617707995448,
+          "median_pct": 28.93702855303143,
+          "high_pct": 30.403266202446755
+        },
+        "768-encap": {
+          "wins": 31,
+          "low_pct": 34.42480084521892,
+          "median_pct": 37.45243071208056,
+          "high_pct": 38.725663358575154
+        },
+        "768-keyGen": {
+          "wins": 31,
+          "low_pct": 31.55307326590463,
+          "median_pct": 33.1645008666712,
+          "high_pct": 35.52088906035258
+        }
+      }
+    }
+  ],
+  "dispatch-ci-49688935992": [
+    {
+      "cpu": "Intel(R) Xeon(R) 6973P-C",
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "seed": 203032,
+      "control": "avx2",
+      "candidate": "chained",
+      "per_cell_nominal_coverage": 0.9705506265163422,
+      "cells": {
+        "1024-decap": {
+          "wins": 31,
+          "low_pct": 19.377134882854406,
+          "median_pct": 19.681400369186473,
+          "high_pct": 20.82894360670626
+        },
+        "1024-encap": {
+          "wins": 31,
+          "low_pct": 22.02641615951887,
+          "median_pct": 22.717644113759338,
+          "high_pct": 22.952852774011646
+        },
+        "1024-keyGen": {
+          "wins": 31,
+          "low_pct": 23.03457332664146,
+          "median_pct": 23.78416059216223,
+          "high_pct": 24.916906495456004
+        },
+        "512-decap": {
+          "wins": 31,
+          "low_pct": 12.701252829254495,
+          "median_pct": 13.805663480434916,
+          "high_pct": 15.462048270837858
+        },
+        "512-encap": {
+          "wins": 31,
+          "low_pct": 13.632496056603694,
+          "median_pct": 15.794877958504117,
+          "high_pct": 17.061137438061824
+        },
+        "512-keyGen": {
+          "wins": 31,
+          "low_pct": 14.28071741904622,
+          "median_pct": 16.017155841555343,
+          "high_pct": 19.369871340289734
+        },
+        "768-decap": {
+          "wins": 31,
+          "low_pct": 14.107574445790071,
+          "median_pct": 14.621712821174027,
+          "high_pct": 15.902222416345268
+        },
+        "768-encap": {
+          "wins": 31,
+          "low_pct": 15.971235954052565,
+          "median_pct": 16.87887846399363,
+          "high_pct": 17.785113183435275
+        },
+        "768-keyGen": {
+          "wins": 30,
+          "low_pct": 16.57375699950142,
+          "median_pct": 17.221391120960327,
+          "high_pct": 18.17470170567479
+        }
+      }
+    },
+    {
+      "cpu": "Intel(R) Xeon(R) 6973P-C",
+      "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "seed": 203033,
+      "control": "avx2",
+      "candidate": "chained",
+      "per_cell_nominal_coverage": 0.9705506265163422,
+      "cells": {
+        "1024-decap": {
+          "wins": 31,
+          "low_pct": 21.904597918605482,
+          "median_pct": 23.275409641696033,
+          "high_pct": 23.735802101946913
+        },
+        "1024-encap": {
+          "wins": 31,
+          "low_pct": 25.172219269526042,
+          "median_pct": 25.603386782601934,
+          "high_pct": 26.052413730537626
+        },
+        "1024-keyGen": {
+          "wins": 31,
+          "low_pct": 23.596641971565667,
+          "median_pct": 24.133185072509722,
+          "high_pct": 24.659336154525736
+        },
+        "512-decap": {
+          "wins": 31,
+          "low_pct": 10.791501169204597,
+          "median_pct": 14.248592206217047,
+          "high_pct": 15.51442871720825
+        },
+        "512-encap": {
+          "wins": 31,
+          "low_pct": 12.781877722111245,
+          "median_pct": 14.607906494138623,
+          "high_pct": 16.150733090923442
+        },
+        "512-keyGen": {
+          "wins": 31,
+          "low_pct": 14.041868277382964,
+          "median_pct": 16.178554314062808,
+          "high_pct": 18.95215288909999
+        },
+        "768-decap": {
+          "wins": 31,
+          "low_pct": 13.921242507670117,
+          "median_pct": 15.056506474789122,
+          "high_pct": 15.879410594227961
+        },
+        "768-encap": {
+          "wins": 31,
+          "low_pct": 16.312863665645562,
+          "median_pct": 17.40723939732758,
+          "high_pct": 18.14176218095892
+        },
+        "768-keyGen": {
+          "wins": 31,
+          "low_pct": 15.845433853319035,
+          "median_pct": 16.9940584767181,
+          "high_pct": 17.719062726828604
+        }
+      }
+    }
+  ],
+  "dispatch-identical-archive-8573C": [
+    {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+      "seed": 203032,
+      "control": "avx2",
+      "candidate": "chained",
+      "per_cell_nominal_coverage": 0.9705506265163422,
+      "cells": {
+        "1024-decap": {
+          "wins": 31,
+          "low_pct": 30.31621341920313,
+          "median_pct": 31.635834442640277,
+          "high_pct": 34.00582507250397
+        },
+        "1024-encap": {
+          "wins": 31,
+          "low_pct": 33.81376662129865,
+          "median_pct": 35.129743651974024,
+          "high_pct": 37.42093422397698
+        },
+        "1024-keyGen": {
+          "wins": 31,
+          "low_pct": 36.10842920212244,
+          "median_pct": 38.44946732366263,
+          "high_pct": 40.16114182148534
+        },
+        "512-decap": {
+          "wins": 31,
+          "low_pct": 22.593114529225044,
+          "median_pct": 25.720085251869683,
+          "high_pct": 29.592846777271177
+        },
+        "512-encap": {
+          "wins": 31,
+          "low_pct": 27.60117418630983,
+          "median_pct": 29.116619869077386,
+          "high_pct": 32.0637406438852
+        },
+        "512-keyGen": {
+          "wins": 31,
+          "low_pct": 30.35217908878686,
+          "median_pct": 33.62104761355263,
+          "high_pct": 35.49211086252296
+        },
+        "768-decap": {
+          "wins": 30,
+          "low_pct": 26.033949548101955,
+          "median_pct": 30.237792080994495,
+          "high_pct": 32.67432773827128
+        },
+        "768-encap": {
+          "wins": 31,
+          "low_pct": 33.88451529533667,
+          "median_pct": 36.41218486912662,
+          "high_pct": 38.13856878823214
+        },
+        "768-keyGen": {
+          "wins": 31,
+          "low_pct": 29.54062377866694,
+          "median_pct": 31.311904089988506,
+          "high_pct": 34.343987748026564
+        }
+      }
+    },
+    {
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+      "seed": 203033,
+      "control": "avx2",
+      "candidate": "chained",
+      "per_cell_nominal_coverage": 0.9705506265163422,
+      "cells": {
+        "1024-decap": {
+          "wins": 31,
+          "low_pct": 31.544947195196205,
+          "median_pct": 32.47432447092914,
+          "high_pct": 34.836890450194446
+        },
+        "1024-encap": {
+          "wins": 31,
+          "low_pct": 33.045674952010884,
+          "median_pct": 34.54039436002352,
+          "high_pct": 36.65762986547435
+        },
+        "1024-keyGen": {
+          "wins": 31,
+          "low_pct": 35.999550084710606,
+          "median_pct": 37.3099531474412,
+          "high_pct": 39.45728625799102
+        },
+        "512-decap": {
+          "wins": 31,
+          "low_pct": 23.069776312370916,
+          "median_pct": 25.380883190591675,
+          "high_pct": 28.038400793368478
+        },
+        "512-encap": {
+          "wins": 30,
+          "low_pct": 27.606404199366843,
+          "median_pct": 30.160071681640023,
+          "high_pct": 33.102832330149226
+        },
+        "512-keyGen": {
+          "wins": 31,
+          "low_pct": 30.00565926318488,
+          "median_pct": 31.701586519294068,
+          "high_pct": 33.82194907357806
+        },
+        "768-decap": {
+          "wins": 31,
+          "low_pct": 26.50479287486339,
+          "median_pct": 29.448186024145674,
+          "high_pct": 31.49224778052312
+        },
+        "768-encap": {
+          "wins": 31,
+          "low_pct": 31.84491740432447,
+          "median_pct": 33.07515427955621,
+          "high_pct": 36.57111525463929
+        },
+        "768-keyGen": {
+          "wins": 31,
+          "low_pct": 30.853752422497706,
+          "median_pct": 32.96890942198401,
+          "high_pct": 35.394733980976234
+        }
+      }
+    }
+  ]
+}

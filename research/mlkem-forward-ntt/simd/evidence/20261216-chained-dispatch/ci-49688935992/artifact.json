@@ -1,0 +1,19 @@
+{
+  "id": 16949523063,
+  "name": "mlkem-dispatch-x86-1",
+  "size_in_bytes": 125666,
+  "url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16949523063",
+  "archive_download_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16949523063/zip",
+  "expired": false,
+  "created_at": "2026-12-16T01:10:50Z",
+  "expires_at": "2027-03-16T01:01:42Z",
+  "updated_at": "2026-12-16T01:10:50Z",
+  "digest": "sha256:ed7505b333635ffbfc9ad683ce5d4fe5e49c5c83921549e6bbfaa0a2628e5dfb",
+  "workflow_run": {
+    "id": 49688935992,
+    "repository_id": 1279236693,
+    "head_repository_id": 1279236693,
+    "head_branch": "development/mlkem-chained-dispatch-030",
+    "head_sha": "5b7af7178ce5c2340f1cb25b44c0137bf468ad07"
+  }
+}
