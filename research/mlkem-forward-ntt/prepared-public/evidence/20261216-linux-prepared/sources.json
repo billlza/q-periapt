@@ -1,0 +1,38 @@
+{
+  "paired-x86_64": {
+    "run": 49739490689,
+    "job": 153224525989,
+    "revision": "633023ae4402a71865068236d68a8fe1f89cf437",
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "zip": "16974039009",
+    "sha256": "d2b5ae15c9d6e012bd4cb6ca4c7f1ea5fb9987bf58b88e1242b270bdf8d9649b"
+  },
+  "paired-arm64": {
+    "run": 49739490689,
+    "job": 153224526520,
+    "revision": "633023ae4402a71865068236d68a8fe1f89cf437",
+    "cpu": "Neoverse-N2",
+    "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "zip": "16974921508",
+    "sha256": "d1867c7bd8fe1f5c460bc15300980ae89e3013137c497eba4ee0b74482997c14"
+  },
+  "reuse-x86_64": {
+    "run": 49737634358,
+    "job": 153218451366,
+    "revision": "49bc8a6c380e35c6a434fce415f47990d7c609bc",
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "zip": "16974391446",
+    "sha256": "ab566b24036209a785c4d0a50d8c764770dc2c11de51cddbaa51d487ab961e1b"
+  },
+  "reuse-arm64": {
+    "run": 49737634358,
+    "job": 153218451023,
+    "revision": "49bc8a6c380e35c6a434fce415f47990d7c609bc",
+    "cpu": "Neoverse-V3",
+    "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+    "zip": "16972097816",
+    "sha256": "e33ca8819b9bcbd1d90762ec98baf5d99fde298ecee6775713c63ea915feba12"
+  }
+}
