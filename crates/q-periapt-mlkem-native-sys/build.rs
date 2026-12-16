@@ -402,6 +402,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     if cfg!(feature = "prepared-peer") {
         println!("cargo:rerun-if-changed=src/prepared_peer.h");
         println!("cargo:rerun-if-changed=src/peer_pack.h");
+        println!("cargo:rerun-if-changed=src/peer_inverse.h");
         // The upstream SCU clears parameter-specific definitions at its end.
         // Extend only the private build copy while those definitions are live.
         let scu = std::fs::read_to_string(Path::new(VENDORED_ROOT).join("mlkem_native.c"))?;

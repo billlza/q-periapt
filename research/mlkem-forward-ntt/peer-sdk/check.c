@@ -23,8 +23,82 @@ static int compare_bits(const uint8_t *out, const int16_t p[256], unsigned d)
     return 0;
 }
 
+static int32_t root(unsigned k)
+{
+    int32_t z = 1;
+    for (unsigned b = 0; b < 7; ++b) {
+        z = (z * z) % 3329;
+        if ((k >> b) & 1u) z = (z * 17) % 3329;
+    }
+    return z;
+}
+
+static int verify_inverse(const int16_t input[256])
+{
+    int16_t p[256];
+    int32_t ref[256];
+    memcpy(p, input, sizeof(p));
+    /* 512 * 128 = 2^16. Use the original roots, no Montgomery steps. */
+    for (unsigned i = 0; i < 256; ++i)
+        ref[i] = ((int32_t)input[i] * 512) % 3329;
+    for (unsigned level = 0; level < 7; ++level) {
+        unsigned len = 2u << level;
+        unsigned k = 256u / len;
+        for (unsigned base = 0; base < 256; base += 2 * len) {
+            int32_t z = root(--k);
+            for (unsigned j = base; j < base + len; ++j) {
+                int32_t a = ref[j], b = ref[j + len];
+                ref[j] = (a + b) % 3329;
+                ref[j + len] = ((b-a)*z) % 3329;
+            }
+        }
+    }
+    qpn_peer_inverse(p);
+    for (unsigned i = 0; i < 256; ++i) {
+        REQUIRE(((int32_t)p[i] - ref[i]) % 3329 == 0);
+        const int32_t limit = 5000;
+        REQUIRE(-limit < p[i] && p[i] < limit);
+    }
+    return 0;
+}
+
+static int check_inverse(void)
+{
+    for (int32_t x = -20000; x <= 20000; ++x) {
+        int16_t t = qpn_peer_center((int16_t)x);
+        REQUIRE(t >= -1664 && t <= 1664 && (t-x) % 3329 == 0);
+    }
+    for (unsigned i = 0; i <= 128; ++i) {
+        const int16_t z = i == 128 ? 1441 : qpn_peer_root[i];
+        int32_t factor = i == 128 ? 512 : root(i);
+        for (int32_t x = -32768; x <= 32767; ++x) {
+            int32_t t = qpn_peer_mont((int16_t)x, z);
+            REQUIRE(t > -2500 && t < 2500 && (t-x*factor) % 3329 == 0);
+        }
+    }
+    puts("PASS 40001 centered inputs and 129 x 65536 Montgomery products");
+    uint32_t state = 203040;
+    for (unsigned n = 0; n < 4096; ++n) {
+        int16_t g[256];
+        for (unsigned j = 0; j < 256; ++j) {
+            state ^= state << 13; state ^= state >> 17; state ^= state << 5;
+            g[j] = (int16_t)((int32_t)(state >> 16) - 32768);
+            if (n < 3) {
+                int hi = n == 2 ? (int)(j & 1u) : (int)n;
+                g[j] = hi ? INT16_MAX : INT16_MIN;
+            } else if (n < 259) {
+                g[j] = n == j+3 ? 1 : 0;
+            }
+        }
+        REQUIRE(verify_inverse(g) == 0);
+    }
+    puts("PASS 4096 inverse vectors, including every basis vector");
+    return 0;
+}
+
 int main(void)
 {
+    REQUIRE(check_inverse() == 0);
     int16_t p[256];
     uint8_t buf[320], pk[1184], ctx[6176], m[32], a[1120], b[1120];
     for (int32_t base = -32768; base < 32768; base += 256) {

@@ -6,6 +6,7 @@
 #include "src/fips202/keccakf1600.h"
 #if defined(QPN_MLKEM_BUILD_PORTABLE) && UINTPTR_MAX == UINT64_MAX
 #include "peer_pack.h"
+#include "peer_inverse.h"
 
 /* In ML-KEM-768 the two noise distributions coincide. The portable
  * four-way SHAKE computes a discarded fourth output for nonces 0..2.
@@ -80,8 +81,14 @@ int QPN_MLKEM_BRIDGE(768_apply_peer)(uint8_t ct[1088], uint8_t ss[32],
     mlk_polyvec_mulcache_compute(&w.cache, &w.r);
     MLK_ADD_PARAM_SET(mlk_matvec_mul)(&w.u, &matrix, &w.r, &w.cache);
     mlk_polyvec_basemul_acc_montgomery_cached(&w.v, &public_vector, &w.r, &w.cache);
+#if defined(QPN_MLKEM_BUILD_PORTABLE) && UINTPTR_MAX == UINT64_MAX
+    for (unsigned i = 0; i < MLKEM_K; ++i)
+        qpn_peer_inverse(w.u.vec[i].coeffs);
+    qpn_peer_inverse(w.v.coeffs);
+#else
     mlk_polyvec_invntt_tomont(&w.u);
     mlk_poly_invntt_tomont(&w.v);
+#endif
     mlk_polyvec_add(&w.u, &w.e1);
     mlk_poly_add(&w.v, &w.e2);
     mlk_poly_add(&w.v, &w.msg);
