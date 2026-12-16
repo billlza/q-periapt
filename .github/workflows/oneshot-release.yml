@@ -1,10 +1,10 @@
-name: Measure the integrated portable SDK with fresh public recipients
+name: Measure single-decode validation over the integrated one-shot SDK
 on:
   push:
-    branches: [research/030-oneshot-release-142d3720]
+    branches: [research/030-oneshot-scan-release]
     paths:
       - .github/workflows/oneshot-release.yml
-      - research/mlkem-forward-ntt/peer-sdk/one-shot-release/**
+      - research/mlkem-forward-ntt/peer-sdk/one-shot-scan/**
 permissions:
   contents: read
 jobs:
@@ -40,37 +40,47 @@ jobs:
           set -euo pipefail
           out="$RUNNER_TEMP/receipt"
           mkdir "$out"
+          e=research/mlkem-forward-ntt/peer-sdk/one-shot-scan
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git rev-parse HEAD HEAD^{tree} | tee "$out/source"
           d=research/mlkem-forward-ntt/peer-sdk/one-shot-release
           lscpu > "$out/cpu"
           "$CC" --version | tee "$out/compiler"
           rustc -vV | tee "$out/rust"
-          sha256sum Cargo.lock "$d"/* crates/q-periapt-mlkem-native-sys/{src/*.h,src/*.c,build.rs} | tee "$out/sources.sha256"
+          sha256sum Cargo.lock "$d"/* "$e"/* crates/q-periapt-mlkem-native-sys/{src/*.h,src/*.c,build.rs} | tee "$out/sources.sha256"
           example=crates/q-periapt-sdk/examples/qp_encoded.rs
           mkdir -p "$(dirname "$example")"
           (set -C; cat "$d/encoded.rs.in" > "$example")
           trap 'rm -f "$example"' EXIT
-          cargo build --locked --release -p q-periapt-sdk --example qp_encoded
+          cargo build --locked --release -p q-periapt-sdk --example qp_encoded --features portable-one-shot
           cp target/release/examples/qp_encoded "$RUNNER_TEMP/control"
+          header=crates/q-periapt-mlkem-native-sys/src/portable_one_shot.h
+          echo "8a4864e24954e611a6e5106e49709fce1dd0ead0793d9965f72fc87e356555bb  $header" | sha256sum -c -
+          cp "$header" "$RUNNER_TEMP/baseline.h"
+          cp "$e/candidate.h" "$header"
+          trap 'rm -f "$example"; cp "$RUNNER_TEMP/baseline.h" "$header"' EXIT
           cargo build --locked --release -p q-periapt-sdk --example qp_encoded --features portable-one-shot
           cp target/release/examples/qp_encoded "$RUNNER_TEMP/candidate"
+          if cmp -s "$RUNNER_TEMP/control" "$RUNNER_TEMP/candidate"; then exit 1; fi
           sha256sum "$RUNNER_TEMP"/{control,candidate} | tee "$out/binaries.sha256"
           "$RUNNER_TEMP/control" "$RUNNER_TEMP/keys" create
-          python3 -ISB "$d/run.py" "$RUNNER_TEMP/control" "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/keys" | tee "$out/pairs.log"
-          python3 -ISB "$d/run.py" "$out/pairs.log" | diff -u <(tail -1 "$out/pairs.log") -
-          sha256sum --check "$out/binaries.sha256" "$out/sources.sha256"
-          rm "$example"
-          trap - EXIT
+          python3 -ISB "$e/run.py" "$RUNNER_TEMP/control" "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/keys" | tee "$out/pairs.log"
+          python3 -ISB "$e/run.py" "$out/pairs.log" | diff -u <(tail -1 "$out/pairs.log") -
+          sha256sum --check "$out/binaries.sha256"
           cargo test --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-backends -p q-periapt-sdk --features portable-one-shot,prepared-peer | tee "$out/tests.log"
           cargo test --release --locked -p q-periapt-mlkem-native-sys --features portable-one-shot,linux-x86_64-avx512 | tee "$out/dispatch.log"
           cargo clippy --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-sdk --all-targets --features portable-one-shot,prepared-peer -- -D warnings
+          cmp "$header" "$e/candidate.h"
+          cp "$RUNNER_TEMP/baseline.h" "$header"
+          sha256sum --check "$out/sources.sha256"
+          rm "$example"
+          trap - EXIT
           git diff --exit-code HEAD
           (cd "$out"; sha256sum -- * > SHA256SUMS)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: integrated-sdk-${{ matrix.cc }}-${{ github.run_attempt }}
+          name: scan-sdk-${{ matrix.cc }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/receipt/
           if-no-files-found: error
           retention-days: 90
