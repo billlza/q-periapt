@@ -1,0 +1,58 @@
+{'source': None, 'platform': 'macOS-26.7.3-arm64-arm-64bit-Mach-O', 'cc': 'Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n', 'cpu': '', 'modes': ['portable', 'arm']}
+    Checking cmov v0.5.4
+    Checking zeroize v1.9.2
+    Checking typenum v1.20.1
+   Compiling libc v0.2.191
+    Checking rand_core v0.10.1
+   Compiling cpufeatures v0.3.2
+   Compiling autocfg v1.5.1
+    Checking cfg-if v1.0.5
+    Checking sponge-cursor v0.1.0
+    Checking ctutils v0.4.9
+   Compiling num-traits v0.2.19
+    Checking hybrid-array v0.4.16
+    Checking crypto-common v0.2.2
+    Checking keccak v0.2.3
+    Checking digest v0.11.3
+    Checking kem v0.3.0
+    Checking sha3 v0.12.0
+    Checking shake v0.1.0
+    Checking module-lattice v0.2.7
+    Checking ml-kem v0.3.8
+    Checking qp-prepared-pair v0.0.0 (temporary benchmark directory)
+    Finished `release` profile [optimized] target(s) in 1.77s
+   Compiling cmov v0.5.4
+   Compiling zeroize v1.9.2
+   Compiling typenum v1.20.1
+   Compiling rand_core v0.10.1
+   Compiling cfg-if v1.0.5
+   Compiling sponge-cursor v0.1.0
+   Compiling libc v0.2.191
+   Compiling num-traits v0.2.19
+   Compiling ctutils v0.4.9
+   Compiling cpufeatures v0.3.2
+   Compiling hybrid-array v0.4.16
+   Compiling crypto-common v0.2.2
+   Compiling keccak v0.2.3
+   Compiling module-lattice v0.2.7
+   Compiling digest v0.11.3
+   Compiling kem v0.3.0
+   Compiling sha3 v0.12.0
+   Compiling shake v0.1.0
+   Compiling ml-kem v0.3.8
+   Compiling qp-prepared-pair v0.0.0 (temporary benchmark directory)
+    Finished `release` profile [optimized] target(s) in 4.03s
+portable-203040.csv 512 3.661212890625 2.232259765625 0.6093768383959546 0.6158754905275378 0.608052775816875 0 32
+portable-203040.csv 768 4.224201171875 2.953123046875 0.6958358197506188 0.6985813328377906 0.6943787629530481 0 32
+portable-203040.csv 1024 5.133953125 3.585125 0.6947628670337871 0.7002727612143542 0.6886313822006858 0 32
+portable-203041.csv 512 3.4646796875 2.163572265625 0.6194488469794405 0.6280780663117838 0.6146497844263952 0 32
+portable-203041.csv 768 4.208169921875 2.93660546875 0.6972273554097548 0.7002763548230644 0.6927917974066826 0 32
+portable-203041.csv 1024 5.167478515625 3.5697421875 0.6902511354431047 0.6902511354431047 0.6894306733521351 0 32
+   Compiling qp-prepared-pair v0.0.0 (temporary benchmark directory)
+    Finished `release` profile [optimized] target(s) in 2.36s
+arm-203040.csv 512 1.757162109375 2.44799609375 1.4017582038609033 1.4026861880030204 1.4004863556030926 32 32
+arm-203040.csv 768 1.68758203125 2.965251953125 1.7493934997551348 1.7641700895804926 1.743572102377212 32 32
+arm-203040.csv 1024 2.213705078125 3.60383984375 1.6589932910546183 1.6650211480761061 1.6333763569472899 32 32
+arm-203041.csv 512 1.4630546875 2.15397265625 1.4780697587859577 1.4845725166381614 1.4541105166541617 32 32
+arm-203041.csv 768 1.645181640625 2.9182109375 1.7380928325077987 1.7625182195717801 1.730600700198691 32 32
+arm-203041.csv 1024 2.22680859375 3.597572265625 1.6143485251797414 1.6164045801188793 1.6102295277343535 32 32
