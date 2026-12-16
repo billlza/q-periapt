@@ -1,0 +1,54 @@
+name: Time equivalent Rust quality checks on the retained macOS database
+on:
+  push:
+    branches: [research/030-codeql-rust-quality-batch]
+    paths:
+      - .github/workflows/quality-batch.yml
+      - research/codeql-performance/quality-batch/**
+permissions:
+  contents: read
+  actions: read
+  security-events: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        order: [AB, BA]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            artifact/codeql-rust-quality
+            research/codeql-performance/quality-batch
+      - uses: github/codeql-action/setup-codeql@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+        id: rust_codeql
+        with:
+          tools: https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.7/codeql-bundle-linux64.tar.gz
+          languages: rust
+      - name: Retrieve the immutable macOS extraction from the passing PR 247 run
+        working-directory: ${{ runner.temp }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api repos/billlza/q-periapt/actions/artifacts/17020642842/zip > transfer.zip
+          echo '1e895e3e0e1cce1d59aa882eff6699642a2bf40d145ef01af91a7c46e0c9eb0e  transfer.zip' | sha256sum -c -
+      - name: Use fresh database directories and compare all decoded rows including duplicates
+        shell: bash
+        env:
+          CLI: ${{ steps.rust_codeql.outputs.codeql-path }}
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD HEAD^{tree}
+          python3 -ISBu research/codeql-performance/quality-batch/compare.py "$CLI" "${{ matrix.order }}" "$RUNNER_TEMP" | tee "$RUNNER_TEMP/quality.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: quality-${{ matrix.order }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/quality.txt
+          if-no-files-found: error
+          retention-days: 90
