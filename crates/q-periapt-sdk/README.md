@@ -60,3 +60,20 @@ identifies the published package bytes and their qualification evidence.
 - [0.2.1 package and qualification record](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1)
 - [Proofs, performance results and reproduction entry points](https://github.com/billlza/q-periapt/blob/main/docs/EVIDENCE_INDEX.md)
 - [Changelog](https://github.com/billlza/q-periapt/blob/main/CHANGELOG.md)
+
+## Optional prepared peers in the 0.3 development checkout
+
+Enable the `prepared-peer` Cargo feature on the local SDK dependency. Keep the ordinary `runtime.encapsulate(peer, context)` call for one-time recipients. A prepared peer borrows both the runtime and the exact encoded public key. Use it only where the application protocol already permits repeated use of that recipient key. Use a fresh peer object after a key change.
+
+```rust
+use q_periapt_sdk::{Encapsulation, Error, PublicKey, Runtime};
+
+fn send_twice(rt: &Runtime, pk: &PublicKey) -> Result<[Encapsulation; 2], Error> {
+    let peer = rt.prepare_peer(pk)?;
+    Ok([peer.encapsulate(b"app/first")?, peer.encapsulate(b"app/second")?])
+}
+```
+
+For many calls, bind a mutable peer and call `peer.precompute_x25519()?` once. A true result installs a public table. A false result indicates that the Montgomery coordinate has no Edwards lift. The peer then uses its ordinary X25519 operation. An invalid small-order lift returns an error. The table is optional and adds 30,720 bytes on the measured machine. Its setup cost exceeded the benefit at eight calls. At 128 calls the saving was around 36% including setup on that machine.
+
+The prepared object has no export or import API. Every call obtains fresh platform randomness and checks runtime admission and operation limits. Construction validates ML-KEM. X25519 also enforces contributory behaviour at use. The caller must still authenticate the peer and handle policy persistence exactly as for ordinary encapsulation.
