@@ -15,11 +15,14 @@ publish = ["crates-io"]
 workspace = true
 
 [features]
+prepared-peer = ["q-periapt-backends/prepared-peer", "dep:curve25519-dalek", "dep:subtle"]
 linux-x86_64-avx2 = ["q-periapt-backends/linux-x86_64-avx2"]
 linux-x86_64-avx512 = ["q-periapt-backends/linux-x86_64-avx512"]
 sealed-operations = ["dep:chacha20poly1305"]
 
 [dependencies]
+subtle = { version = "2.6.1", default-features = false, optional = true }
+curve25519-dalek = { version = "=5.1.0", default-features = false, features = ["zeroize", "precomputed-tables"], optional = true }
 q-periapt-core = { version = "=0.2.1", path = "../q-periapt-core" }
 q-periapt-kem = { version = "=0.2.1", path = "../q-periapt-kem" }
 q-periapt-backends = { version = "=0.2.1", path = "../q-periapt-backends" }

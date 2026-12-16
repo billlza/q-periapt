@@ -60,7 +60,7 @@ class MlKemSourceProfilesTests(unittest.TestCase):
                     validate_mlkem_avx512_candidate(self.features, self.current, package_version=version)
 
     def test_every_sdk_source_byte_is_closed_including_tests_and_cpu_guard(self) -> None:
-        self.assertEqual(len(self.current), 28)
+        self.assertEqual(len(self.current), 31)
         self.assertTrue(any(name.startswith("src/chained/") for name in self.current))
         for name in self.current:
             with self.subTest(file=name):
@@ -112,6 +112,9 @@ class MlKemSourceProfilesTests(unittest.TestCase):
             {},
             {"linux-x86_64-avx2": []},
             {**features, "linux-x86_64-avx512": []},
+            {**features, "prepared-peer": ["linux-x86_64-avx512"]},
+            {**features, "default": ["prepared-peer"]},
+            {k: v for k, v in features.items() if k != "prepared-peer"},
             {**features, "default": ["linux-x86_64-avx512"]},
             {**features, "default": ["linux-x86_64-avx2"]},
             {**features, "native": ["linux-x86_64-avx2"]},
@@ -121,6 +124,25 @@ class MlKemSourceProfilesTests(unittest.TestCase):
             with self.subTest(features=mutation):
                 with self.assertRaisesRegex(RustPublishContractError, "feature table"):
                     validate_mlkem_avx512_candidate(mutation, self.current, package_version=SDK_VERSION)
+
+    def test_prepared_peer_stays_opt_in_without_isa_requirements(self) -> None:
+        sdk = tomllib.loads((ROOT / "crates/q-periapt-sdk/Cargo.toml").read_text())
+        self.assertEqual(self.features["prepared-peer"], [])
+        self.assertEqual(sdk["features"].get("default", []), [])
+        self.assertCountEqual(sdk["features"]["prepared-peer"], [
+            "q-periapt-backends/prepared-peer",
+            "dep:curve25519-dalek", "dep:subtle",
+        ])
+        self.assertNotIn("q-periapt-mlkem-native-sys", sdk["dependencies"])
+        backends = tomllib.loads((ROOT / "crates/q-periapt-backends/Cargo.toml").read_text())
+        self.assertEqual(backends["features"]["prepared-peer"], ["q-periapt-mlkem-native-sys/prepared-peer"])
+        self.assertEqual(backends["features"]["default"], [])
+        for name in ("curve25519-dalek", "subtle"):
+            self.assertIs(sdk["dependencies"][name]["optional"], True)
+        for manifest in (sdk, backends):
+            for name, edges in manifest["features"].items():
+                if name != "prepared-peer":
+                    self.assertFalse(any("prepared-peer" in edge for edge in edges))
 
     def test_linux_candidate_remains_opt_in_at_each_public_edge(self) -> None:
         avx2, avx512 = "linux-x86_64-avx2", "linux-x86_64-avx512"
