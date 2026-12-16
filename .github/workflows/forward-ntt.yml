@@ -29,6 +29,12 @@ on:
 permissions:
   contents: read
 
+# Supersede only an older run of this workflow for the same PR.
+# Keep push and manually requested measurements independent.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   compare:
     runs-on: ubuntu-24.04
