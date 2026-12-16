@@ -661,13 +661,22 @@ mod prepared {
         fn create(point: &EdwardsPoint) -> Self {
             let mut base = *point;
             Self(std::array::from_fn(|i| {
-                let mut multiple = EdwardsPoint::identity();
-                let row = std::array::from_fn(|_| {
-                    multiple += base;
+                let mut multiple = base;
+                let row = std::array::from_fn(|j| {
+                    if j != 0 {
+                        multiple += base;
+                    }
                     multiple
                 });
                 if i + 1 < ROWS {
-                    for _ in 0..4 * STRIDE {
+                    // The last entry is 8B. Advance from this point to
+                    // 16^STRIDE B using public, fixed groups of doublings.
+                    const REMAINING: usize = 4 * STRIDE - 3;
+                    base = row[7];
+                    for _ in 0..REMAINING / 3 {
+                        base = base.mul_by_cofactor();
+                    }
+                    for _ in 0..REMAINING % 3 {
                         base += base;
                     }
                 }
@@ -716,6 +725,31 @@ mod prepared {
                 }
             }
             *sum
+        }
+    }
+
+    #[test]
+    fn compact_rows_match_repeated_addition() {
+        use curve25519_dalek::constants::{ED25519_BASEPOINT_POINT, EIGHT_TORSION};
+
+        for torsion in EIGHT_TORSION {
+            for point in [torsion, ED25519_BASEPOINT_POINT + torsion] {
+                let table = CompactTable::create(&point);
+                let mut base = point;
+                for row in &table.0 {
+                    let mut expected = base;
+                    for entry in row {
+                        assert_eq!(*entry, expected);
+                        expected += base;
+                    }
+                    for _ in 0..4 * STRIDE {
+                        base += base;
+                    }
+                }
+                for scalar in [[0; 32], [0x78; 32], [0x88; 32], [0xff; 32]] {
+                    assert_eq!(table.mul_base_clamped(scalar), point.mul_clamped(scalar));
+                }
+            }
         }
     }
 
