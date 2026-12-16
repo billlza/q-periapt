@@ -4,6 +4,20 @@
 
 The Rust feature `linux-x86_64-avx512` in [PR 252](https://github.com/billlza/q-periapt/pull/252) enables the chained implementation on admitted hosts. It leaves the default build unchanged. On AArch64 retain the shipping native implementation. The production control won every paired comparison against the full replacement on the Linux Arm machine.
 
+## Rust sys API
+
+[Direct Rust comparison](https://github.com/billlza/q-periapt/actions/runs/49715667611) measures complete calls from the safe sys interface through the actual dispatcher. Each executable contains the candidate and AVX2-only Rust builds linked to the same Cargo release archive. Two seeds × three parameter sets × three operations give 18 paired medians per host. Each median uses 31 blocks of 512 calls per tier. Both builds produced identical outputs for all 32 deterministic fixtures per level.
+
+| Host | Runtime choice | Latency reduction vs AVX2-only | Lower latency blocks |
+| --- | --- | ---: | ---: |
+| EPYC 9V45 | Chained | 26.50–36.90% | 558/558 |
+| Xeon 6975P-C | Chained | 26.83–37.30% | 558/558 |
+| EPYC 7763 | AVX2 | −0.21–0.09% | 237/558 |
+
+The first two hosts won all 1,116 paired blocks. On EPYC 7763 both Rust builds selected AVX2. The observed change ranged from a 0.21% increase to a 0.09% reduction in median latency. The [complete results](rust-pairs.csv) give control and candidate medians in ns/call. The timed Rust API includes the embedded key check in decapsulation. Protocol and SDK session performance are outside this measurement.
+
+The original ZIPs, Rust driver, pinned archive, all three linked executable images and independent offline replays are in `rust-safe-api.tar.xz`. In the three timed executables, 27 of 27 operator bodies and all referenced constants match the Cargo archive. The same full-path binary assurance limitation described below applies.
+
 ## Same archives across hosts
 
 [First run](https://github.com/billlza/q-periapt/actions/runs/49713994790) and [second run](https://github.com/billlza/q-periapt/actions/runs/49714684519) used the same Cargo and standalone archives, two randomized order seeds, 31 paired blocks per cell and 512 calls per block. Each cell measures key generation, encapsulation or decapsulation for one parameter set, host allocation and seed. The reported reduction is 100 × (1 − median of paired candidate / AVX2 latencies). The C bridge measurements include a common Python FFI boundary. All 108 medians for each archive favored the chained implementation. These observations cover six hosted allocations across four CPU models. Blocks on a single allocation share machine conditions.
@@ -64,7 +78,7 @@ Extract the original artifacts and verify all stored SHA-256 values. Python scri
 set -eu
 sha256sum -c SHA256SUMS
 for f in *.tar.xz; do tar -xJf "$f"; done
-for p in host4 host5 ct_receipts3 arm3 arm4 arm5 new-ci report_host3; do
+for p in host4 host5 ct_receipts3 arm3 arm4 arm5 new-ci rustdata report_host3; do
   (cd "$p" && sha256sum -c SHA256SUMS)
 done
 for p in host4 host5 report_host3; do
@@ -77,4 +91,6 @@ python3 -IB arm4/replay_native.py
 python3 -IB arm5/replay_selective.py
 python3 -IB arm5/cache_equivalence.py
 python3 -IB new-ci/replay.py.txt | cmp - new-ci/results.txt
+python3 -IB rustdata/replay.py.txt | cmp - rust-pairs.csv
+python3 -IB rustdata/identity.py.txt | cmp - rustdata/identity.json
 ```
