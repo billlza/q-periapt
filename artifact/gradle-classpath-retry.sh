@@ -27,12 +27,18 @@ for delay in 0 30 90; do
        ! grep -Fxq "> Could not resolve all artifacts for configuration 'classpath'." "$log" ||
        ! awk '
          /^> Task |Execution failed for task/ { reject = 1 }
-         /Received status code/ {
-             if (previous ~ /Could not GET \047https:\/\/repo\.maven\.apache\.org\/maven2\// &&
-                 /Received status code 429 from server: Too Many Requests$/) limited = 1
-             else reject = 1
+         {
+             # A split status belongs only to the immediately preceding GET.
+             # An inline status must match its own request, even after a 429.
+             central = /^[[:space:]]*(>[[:space:]]+)?Could not GET \047https:\/\/repo\.maven\.apache\.org\/maven2\/[^\047]+\047\./
+             if (/Received status code/) {
+                 inline429 = central && /\047\. Received status code 429 from server: Too Many Requests$/
+                 split429 = previous_get && /^[[:space:]]*(>[[:space:]]+)?Received status code 429 from server: Too Many Requests$/
+                 if (inline429 || split429) limited = 1
+                 else reject = 1
+             }
+             previous_get = central && /\047\.$/
          }
-         { previous = $0 }
          END { exit !(limited && !reject) }
        ' "$log"; then
         exit 1

@@ -13,6 +13,12 @@ LIMIT = """A problem occurred configuring root project 'q-periapt-hybrid'.
       > Received status code 429 from server: Too Many Requests
 """
 
+# Gradle emitted this single-line form in the retained Maven failure 16638320335.
+INLINE = LIMIT.split("   > Could not GET", 1)[0] + (
+    "               > Could not GET 'https://repo.maven.apache.org/maven2/commons-io/"
+    "commons-io/2.16.1/commons-io-2.16.1.pom'. Received status code 429 from server: Too Many Requests\n"
+)
+
 
 class KotlinRetryTests(unittest.TestCase):
     def test_both_jobs_use_the_same_test_command(self):
@@ -30,7 +36,7 @@ class KotlinRetryTests(unittest.TestCase):
                 ("sleep", 'echo "$1" >> "$RUNNER_TEMP/delays"'),
                 ("gradle", '''cd "$RUNNER_TEMP"
 echo "$*" >> commands
-n=$(wc -l < commands)
+n=$(awk 'END {print NR}' commands)
 cat "result$n"
 exit "$(cat "code$n")"'''),
             ):
@@ -54,6 +60,26 @@ exit "$(cat "code$n")"'''),
     def test_retry_keeps_output_and_stops_at_success(self):
         self.exercise([(1, LIMIT), (0, "OK\n")], 0, ["30"])
         self.exercise([(1, LIMIT)] * 2 + [(0, "OK\n")], 0, ["30", "90"])
+
+    def test_single_line_and_split_diagnostics_share_the_retry_budget(self):
+        self.exercise([(1, INLINE), (0, "OK\n")], 0, ["30"])
+        self.exercise([(1, LIMIT), (1, INLINE), (0, "OK\n")], 0, ["30", "90"])
+        self.exercise([(1, INLINE)] * 3, 1, ["30", "90"])
+
+    def test_inline_status_must_belong_to_its_own_request(self):
+        for message in (
+            INLINE.replace("repo.maven.apache.org", "example.org"),
+            INLINE.replace("GET", "HEAD"), INLINE.replace("429", "503"),
+            INLINE.replace("classpath", "compileClasspath"),
+            INLINE.replace("q-periapt-hybrid", "another-project"),
+            INLINE + "> Task :test\n",
+            LIMIT.split("      > Received", 1)[0] + INLINE.splitlines()[-1].replace(
+                "repo.maven.apache.org", "example.org") + "\n",
+            INLINE + INLINE.replace("repo.maven.apache.org", "example.org"),
+            INLINE + INLINE.replace("429", "500"),
+        ):
+            with self.subTest(message=message):
+                self.exercise([(1, message)], 1, [])
 
     def test_exhaustion_and_new_errors_are_terminal(self):
         self.exercise([(1, LIMIT)] * 3, 1, ["30", "90"])
