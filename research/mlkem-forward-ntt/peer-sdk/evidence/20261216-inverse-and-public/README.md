@@ -32,6 +32,12 @@ Each fold.log compares the control, first-layer fold, 32-bit compression split a
 
 The integrated header reuses the upper half of the existing table. Its SHA-256 differs from the pilot. Both sources are pinned in the two-arm harness. Each integrated.log has 64 measured blocks per seed, 32 per execution order, 512 prepared applications per arm per block. The comparison checks all 1,120 output bytes per application. The timer excludes preparation, operating-system randomness, X25519 and the hybrid combiner. Each RESULT reports the seed, implementation, median microseconds per application, median percentage latency reduction, wins and total blocks. The checks use public fixtures and do not measure leakage.
 
+## Independent checks of the integrated source
+
+The Mac run verified all 182 relevant source blobs against [47dc6311](https://github.com/billlza/q-periapt/commit/47dc63113b5e5a846f072eac0fea76dab309c3c1). This set covers the native-sys src and vendor directories, the ML-KEM-768 vector file and both check files. The portable C check passed at O2 with undefined-behaviour instrumentation and at O3 on Apple Silicon. The same check also passed with Apple Clang's `-arch x86_64` under Rosetta. The translated run is a correctness check only. The six object hashes in cross-check.log are compile-only checks of the isolated inverse header with Apple Clang 21, C99, O3 and freestanding targets.
+
+On the Mac, 93 of 128 matched blocks favoured the integrated candidate. In each of the two seeds the median saving remained positive in both execution orders. The order.txt rows separate control-first (01) and candidate-first (10) blocks. These are descriptive observations for this build and host.
+
 ## Replay
 
 Run `sh verify.sh` from this directory with Python 3.11 or later and shasum. The script verifies stored checksums and recomputes the summaries from their observations. The four workloads are distinct. The runs use small host samples and do not establish a universal switching threshold.

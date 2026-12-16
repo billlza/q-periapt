@@ -12,6 +12,7 @@ for host in linux-arm64 linux-x86_64 macos-arm64; do
     replay replay-public.py "$host/public.log" "$host/public.txt"
     if [ -f "$host/integrated.log" ]; then
         replay replay-integrated.py "$host/integrated.log" "$host/integrated.txt"
+        replay order.py "$host/integrated.log" "$host/order.txt"
     fi
 done
 for host in linux-arm64 linux-x86_64; do

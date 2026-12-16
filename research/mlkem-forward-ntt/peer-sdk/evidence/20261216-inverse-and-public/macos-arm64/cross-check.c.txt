@@ -1,0 +1,3 @@
+#include "peer_inverse.h"
+void check_inverse(int16_t input[256]);
+void check_inverse(int16_t input[256]) {qpn_peer_inverse(input);}
