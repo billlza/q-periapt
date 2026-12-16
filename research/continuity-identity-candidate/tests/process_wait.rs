@@ -10,6 +10,7 @@ use std::{
     io::{self, Write},
     path::{Path, PathBuf},
     process::{Command, Stdio},
+    sync::atomic::{AtomicUsize, Ordering},
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error + Send + Sync>>;
@@ -66,12 +67,18 @@ fn fixture_program() -> Result<PathBuf> {
 struct Logs(PathBuf);
 impl Logs {
     fn new() -> Result<Self> {
+        Self::at(SystemTime::now())
+    }
+
+    fn at(now: SystemTime) -> Result<Self> {
+        static NEXT: AtomicUsize = AtomicUsize::new(0);
         let parent =
             std::env::var_os("QPC_FIRST_USE_ROOT").map_or_else(std::env::temp_dir, PathBuf::from);
         let root = parent.join(format!(
-            "qpc-wait-contract-{}-{}",
+            "qpc-wait-contract-{}-{}-{}",
             std::process::id(),
-            SystemTime::now().duration_since(UNIX_EPOCH)?.as_nanos()
+            now.duration_since(UNIX_EPOCH)?.as_nanos(),
+            NEXT.fetch_add(1, Ordering::Relaxed)
         ));
         fs::create_dir(&root)?;
         Ok(Self(root))
@@ -167,7 +174,13 @@ fn timeout_keeps_bounded_logs_and_original_error_after_cleanup() -> Result<()> {
 
 #[test]
 fn completed_children_keep_exit_status_and_skip_diagnostic_reads() -> Result<()> {
-    let logs = Logs::new()?;
+    // Parallel tests can observe the same clock tick on macOS.
+    let tick = SystemTime::now();
+    let logs = Logs::at(tick)?;
+    let other = Logs::at(tick)?;
+    assert_ne!(logs.0, other.0);
+    drop(other);
+    assert!(logs.0.is_dir());
     let mut successful = logs.spawn("success")?;
     assert!(process_wait::wait(&mut successful)?.success());
     drop(successful);
