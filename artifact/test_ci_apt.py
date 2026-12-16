@@ -139,7 +139,23 @@ fi
 if [[ "$CASE" == normal ]]; then exit 0; fi
 if [[ "$CASE" == auth ]]; then echo 'E: Invalid signature' >&2; exit 100; fi
 if [[ "$CASE" == hash ]]; then echo 'E: Hash Sum mismatch' >&2; exit 100; fi
-echo 'E: Failed to fetch https://mirrors.edge.kernel.org/ubuntu/dists/resolute-security/main/binary-amd64v3/Packages.xz  File has unexpected size (856684 != 861960). Mirror sync in progress? [IP: 142.0.200.124 443]' >&2
+if [[ "$CASE" == noble* ]]; then
+    main='https://archive.ubuntu.com/ubuntu/dists/noble-security/main/binary-amd64/Packages.xz'
+    other=${main/main/universe}
+    if [[ "$CASE" != noble-blank ]]; then
+        echo "E: Failed to fetch $main  File has unexpected size (1312668 != 1312512). Mirror sync in progress? [IP: 91.189.91.83 443]" >&2
+    fi
+    case "$CASE" in
+        noble-origin) other=${other/archive.ubuntu.com/example.org} ;;
+        noble-pocket) other=${other/noble-security/noble-updates} ;;
+        noble-arch) other=${other/amd64/arm64} ;;
+        noble-hash) other="$other  Hash Sum mismatch" ;;
+        noble-warning) echo 'W: GPG error' >&2 ;;
+    esac
+    echo "E: Failed to fetch $other  " >&2
+else
+    echo 'E: Failed to fetch https://mirrors.edge.kernel.org/ubuntu/dists/resolute-security/main/binary-amd64v3/Packages.xz  File has unexpected size (856684 != 861960). Mirror sync in progress? [IP: 142.0.200.124 443]' >&2
+fi
 echo 'E: Some index files failed to download. They have been ignored, or old ones used instead.' >&2
 if [[ "$CASE" == mixed ]]; then echo 'E: Invalid signature' >&2; fi
 if [[ "$CASE" == other-status ]]; then exit 77; fi
@@ -148,7 +164,12 @@ exit 100
         for case, retries, rc, commands in (
             ("normal", 1, 0, ["update", "install"]),
             ("sync", 1, 0, ["update", "update", "install"]),
-            ("sync", 0, 100, ["update"]),
+            ("sync", 0, 0, ["update", "update", "install"]),
+            ("noble", 0, 0, ["update", "update", "install"]),
+            *((case, 0, 100, ["update"]) for case in (
+                "noble-blank", "noble-origin", "noble-pocket", "noble-arch", "noble-hash", "noble-warning",
+                "auth", "hash", "mixed",
+            )),
             ("still-syncing", 1, 100, ["update", "update"]),
             ("failed-install", 1, 100, ["update", "update", "install"]),
             ("auth", 1, 100, ["update"]),
@@ -175,6 +196,8 @@ exit 100
                 self.assertEqual(["install" if " install --yes " in line else "update"
                                   for line in calls], commands)
                 for i, line in enumerate(calls):
+                    self.assertIn(f"Acquire::Retries={retries} ", line)
+                    self.assertIn(f"Dir::Etc::sourcelist={root}/sources.list ", line)
                     self.assertIn("APT::Get::AllowUnauthenticated=false", line)
                     self.assertIn("APT::Update::Error-Mode=any", line)
                     self.assertEqual("/refreshed-lists" in line, i > 0 and case != "normal")
