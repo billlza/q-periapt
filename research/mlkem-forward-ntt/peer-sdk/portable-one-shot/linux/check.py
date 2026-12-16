@@ -11,7 +11,10 @@ def replay(path):
     with tempfile.TemporaryDirectory() as tmp:
         tmp=Path(tmp)
         lines=path.read_text().splitlines()
+        arch="aarch64" if path.name.endswith("arm64.txt") else "x86_64"
         if path.name.startswith("sdk-"):
+            if lines.count(f"host: {arch}-unknown-linux-gnu")!=1 or sum(x.startswith("PAIR,") for x in lines)!=384:
+                raise ValueError("host or SDK record count")
             starts=[i for i,row in enumerate(lines) if row.startswith("PAIR,stock,203040,32,1,")]
             if len(starts)!=2:
                 raise ValueError("compiler trials")
@@ -25,7 +28,8 @@ def replay(path):
                     raise ValueError("SDK summary mismatch")
                 print(path.stem,compiler,*[x for x in actual if " all " in x])
         else:
-            arch="aarch64" if path.name.endswith("arm64.txt") else "x86_64"
+            if sum(x.startswith("PORT,") for x in lines)!=768:
+                raise ValueError("C record count")
             for cc in ("gcc","clang"):
                 names=[]
                 for order in ("AB","BA"):
@@ -40,7 +44,7 @@ def replay(path):
                 print(path.stem,cc,actual[-1])
 
 records=sorted(p.glob("*.txt"))
-if not records:
-    raise ValueError("missing records")
+if {x.stem for x in records}!={f"{profile}-{arch}" for profile in ("cycling","fresh","sdk") for arch in ("arm64","x86_64")}:
+    raise ValueError("require all six records")
 for path in records:
     replay(path)
