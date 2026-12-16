@@ -116,6 +116,93 @@ main "$@"
                 sources = trace.with_suffix(".sources").read_text()
                 self.assertEqual("mirror+file:" in sources, "-p" not in flags)
 
+    def test_bounded_mirror_refresh_uses_fresh_lists_and_installs_only_once(self):
+        # Exercise the production child shell with a deterministic APT transcript.
+        # The real timeout and signed archives are covered by Linux tests below.
+        original = SCRIPT.read_text()
+        start = original.index("  sudo -n /usr/bin/timeout")
+        child = original.index("/bin/bash -c", start)
+        script = (original[:start] + "  " + original[child:]).replace(
+            "/usr/bin/apt-get", '"$apt_workspace/apt-stub"'
+        ).replace("sleep 5", ":")
+        stub = """#!/bin/bash
+set -eu
+echo "$*" >> "$TRACE"
+if [[ "$*" == *" install --yes "* ]]; then
+    if [[ "$CASE" == failed-install ]]; then exit 100; fi
+    exit 0
+fi
+if [[ "$*" == *"/refreshed-lists"* ]]; then
+    if [[ "$CASE" == still-syncing ]]; then exit 100; fi
+    exit 0
+fi
+if [[ "$CASE" == normal ]]; then exit 0; fi
+if [[ "$CASE" == auth ]]; then echo 'E: Invalid signature' >&2; exit 100; fi
+if [[ "$CASE" == hash ]]; then echo 'E: Hash Sum mismatch' >&2; exit 100; fi
+if [[ "$CASE" == noble* ]]; then
+    main='https://archive.ubuntu.com/ubuntu/dists/noble-security/main/binary-amd64/Packages.xz'
+    other=${main/main/universe}
+    if [[ "$CASE" != noble-blank ]]; then
+        echo "E: Failed to fetch $main  File has unexpected size (1312668 != 1312512). Mirror sync in progress? [IP: 91.189.91.83 443]" >&2
+    fi
+    case "$CASE" in
+        noble-origin) other=${other/archive.ubuntu.com/example.org} ;;
+        noble-pocket) other=${other/noble-security/noble-updates} ;;
+        noble-arch) other=${other/amd64/arm64} ;;
+        noble-hash) other="$other  Hash Sum mismatch" ;;
+        noble-warning) echo 'W: GPG error' >&2 ;;
+    esac
+    echo "E: Failed to fetch $other  " >&2
+else
+    echo 'E: Failed to fetch https://mirrors.edge.kernel.org/ubuntu/dists/resolute-security/main/binary-amd64v3/Packages.xz  File has unexpected size (856684 != 861960). Mirror sync in progress? [IP: 142.0.200.124 443]' >&2
+fi
+echo 'E: Some index files failed to download. They have been ignored, or old ones used instead.' >&2
+if [[ "$CASE" == mixed ]]; then echo 'E: Invalid signature' >&2; fi
+if [[ "$CASE" == other-status ]]; then exit 77; fi
+exit 100
+"""
+        for case, retries, rc, commands in (
+            ("normal", 1, 0, ["update", "install"]),
+            ("sync", 1, 0, ["update", "update", "install"]),
+            ("sync", 0, 0, ["update", "update", "install"]),
+            ("noble", 0, 0, ["update", "update", "install"]),
+            *((case, 0, 100, ["update"]) for case in (
+                "noble-blank", "noble-origin", "noble-pocket", "noble-arch", "noble-hash", "noble-warning",
+                "auth", "hash", "mixed",
+            )),
+            ("still-syncing", 1, 100, ["update", "update"]),
+            ("failed-install", 1, 100, ["update", "update", "install"]),
+            ("auth", 1, 100, ["update"]),
+            ("hash", 1, 100, ["update"]),
+            ("mixed", 1, 100, ["update"]),
+            ("other-status", 1, 77, ["update"]),
+        ):
+            with self.subTest(case=case, retries=retries), tempfile.TemporaryDirectory() as name:
+                root = Path(name)
+                program = root / "apt-stub"
+                program.write_text(stub)
+                program.chmod(0o700)
+                trace = root / "trace"
+                helper = root / "helper.sh"
+                helper.write_text(script)
+                result = subprocess.run(
+                    ["bash", "-c", 'source "$1"; install_packages "$2" 15 "$3" valgrind',
+                     "test", str(helper), str(root), str(retries)],
+                    env={**os.environ, "TRACE": str(trace), "CASE": case},
+                    capture_output=True, text=True, timeout=10, check=False,
+                )
+                self.assertEqual(result.returncode, rc, result.stderr)
+                calls = trace.read_text().splitlines()
+                self.assertEqual(["install" if " install --yes " in line else "update"
+                                  for line in calls], commands)
+                for i, line in enumerate(calls):
+                    self.assertIn(f"Acquire::Retries={retries} ", line)
+                    self.assertIn(f"Dir::Etc::sourcelist={root}/sources.list ", line)
+                    self.assertIn("APT::Get::AllowUnauthenticated=false", line)
+                    self.assertIn("APT::Update::Error-Mode=any", line)
+                    self.assertEqual("/refreshed-lists" in line, i > 0 and case != "normal")
+                    self.assertEqual("Acquire::https::No-Cache=true" in line, i > 0 and case != "normal")
+
     def test_openssl_workflows_select_primary_mode_and_checkout_its_input(self):
         workflows = SCRIPT.parent.parent / ".github/workflows"
         for name, triggers in (("reference-account", 2), ("reference-root", 0),

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Use APT's bounded mirror failover with the runner's existing archive trust.
 # -n omits recommended packages. -t sets the deadline for update and install together.
-# -p uses only the official primary Ubuntu archive, with no acquisition retries.
+# -p uses only the official primary Ubuntu archive, with zero per-object retries.
 set -euo pipefail
 umask 022
 
@@ -59,17 +59,53 @@ install_packages() {
              -o APT::Get::AllowUnauthenticated=false -o APT::Update::Error-Mode=any
              -o DPkg::Lock::Timeout=30)
     export DEBIAN_FRONTEND=noninteractive
-    /usr/bin/apt-get "${options[@]}" update
+    # APT can cancel a sibling index after the first size mismatch. Noble
+    # then prints its URL with an empty reason. Admit that form only after
+    # a positive size diagnostic for the same origin, pocket and architecture.
+    # A new signed list generation never changes the primary-only source.
+    export LC_ALL=C
+    log="$apt_workspace/update.log"
+    if ! /usr/bin/apt-get "${options[@]}" update 2>&1 | tee "$log"; then
+      status=("${PIPESTATUS[@]}")
+      if (( status[1] != 0 )); then exit "${status[1]}"; fi
+      if (( status[0] != 100 )); then exit "${status[0]}"; fi
+      index="^E: Failed to fetch (https://[^ ]+/dists/[a-z-]+)/(main|universe|restricted|multiverse)/(binary-[a-z0-9]+)/Packages[.](xz|gz|bz2|lz4|zst) +"
+      race="File has unexpected size [(][0-9]+ != [0-9]+[)][.] Mirror sync in progress[?]( \[IP: [^]]+\])?$"
+      generation=""
+      while IFS= read -r line || [[ -n $line ]]; do
+        case "$line" in
+          "E: Some index files failed to download."*) continue ;;
+          "W:"*) exit 100 ;;
+          "E:"*) ;;
+          *) continue ;;
+        esac
+        if [[ $line =~ $index$race ]]; then
+          generation="${BASH_REMATCH[1]}/${BASH_REMATCH[3]}"
+        elif [[ -n $generation && $line =~ ${index}$ &&
+                $generation == "${BASH_REMATCH[1]}/${BASH_REMATCH[3]}" ]]; then
+          continue
+        else
+          exit 100
+        fi
+      done < "$log"
+      [[ -n $generation ]] || exit 100
+      echo "APT mirror index changed during acquisition; refreshing signed lists once" >&2
+      sleep 5
+      mkdir "$apt_workspace/refreshed-lists"
+      options+=(-o "Dir::State::lists=$apt_workspace/refreshed-lists"
+                -o Acquire::https::No-Cache=true -o Acquire::http::No-Cache=true)
+      /usr/bin/apt-get "${options[@]}" update
+    fi
     /usr/bin/apt-get "${options[@]}" install --yes "$@"
   ' bash "$apt_workspace" "$acquisition_retries" "$@"
 }
 
 main() {
   local OPTIND=1 option deadline=360 source_mode=mirrors acquisition_retries=1
-  local -a install_options=()
+  local omit_recommends=0
   while getopts ':npt:' option; do
     case "$option" in
-      n) install_options=(--no-install-recommends) ;;
+      n) omit_recommends=1 ;;
       p) source_mode=primary; acquisition_retries=0 ;;
       t)
         [[ "$OPTARG" =~ ^[1-9][0-9]{0,2}$ && "$OPTARG" -le 900 ]] || {
@@ -94,7 +130,8 @@ main() {
   chmod 0755 "$apt_workspace"
   mkdir -p "$apt_workspace/sourceparts" "$apt_workspace/lists" "$apt_workspace/cache/archives"
   write_sources "$apt_workspace" "${ID:-}" "$suite" "$architecture" "$source_mode"
-  install_packages "$apt_workspace" "$deadline" "$acquisition_retries" "${install_options[@]}" "$@"
+  if (( omit_recommends )); then set -- --no-install-recommends "$@"; fi
+  install_packages "$apt_workspace" "$deadline" "$acquisition_retries" "$@"
 }
 
 if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
