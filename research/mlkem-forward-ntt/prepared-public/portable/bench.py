@@ -13,9 +13,11 @@ def variants(root, out):
     flags, src, _ = run.prepare(root, out)
     flags.extend(["-I"+str(HERE), "-std=c99","-Wconversion","-Wsign-conversion"])
     modes = {"portable": ("mlkem_bridge_portable.c", [], [])}
+    arithmetic = '#define MLK_CONFIG_USE_NATIVE_BACKEND_ARITH\n#define MLK_CONFIG_ARITH_BACKEND_FILE "canonical.h"\n'
+    serial = '#define MLK_CONFIG_SERIAL_FIPS202_ONLY\n'
+    paired = '#define MLK_CONFIG_USE_NATIVE_BACKEND_FIPS202\n#define MLK_CONFIG_FIPS202_BACKEND_FILE "keccak_pair.h"\n'
     for name, config in {
-        "serial": '#define MLK_CONFIG_SERIAL_FIPS202_ONLY\n',
-        "paired": '#define MLK_CONFIG_USE_NATIVE_BACKEND_FIPS202\n#define MLK_CONFIG_FIPS202_BACKEND_FILE "keccak_pair.h"\n',
+        "reduced": arithmetic, "serial_reduce": arithmetic+serial, "paired_reduce": arithmetic+paired
     }.items():
         (out/(name+".h")).write_text('#include "mlkem_config.h"\n'+config)
         source = out/(name+".c")
@@ -29,6 +31,15 @@ if __name__ == "__main__":
     dest=Path(sys.argv[2]).resolve()
     dest.mkdir()
     flags,src,modes=variants(root,dest/"c")
+    w = dest/"c"
+    # Compile the exact C operator inside the ML-KEM single compilation unit.
+    # This driver needs the opaque API instead of the timing header.
+    template = (HERE.parent/"prepared.h").read_text()
+    (w/"prepared.h").write_text(template.replace('#include "measure.h"', '#include "opaque.h"'))
+    subprocess.run(flags+["-O3","-fsanitize=undefined","-fno-sanitize-recover=all",
+                   str(HERE/"exhaustive.c"),"-o","exhaustive"],cwd=w,check=True)
+    subprocess.run([str(w/"exhaustive")],cwd=w,check=True)
+    (w/"prepared.h").unlink()
     for name,(wrapper,_,_) in modes.items():
         w = dest/"c"
         exe = w/name
