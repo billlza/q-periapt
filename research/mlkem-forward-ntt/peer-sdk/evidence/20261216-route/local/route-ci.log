@@ -1,0 +1,239 @@
+   Compiling q-periapt-backends v0.2.1 (WORK/tree/crates/q-periapt-backends)
+   Compiling q-periapt-sdk v0.2.1 (WORK/tree/crates/q-periapt-sdk)
+    Finished `release` profile [optimized] target(s) in 4.83s
+     Running unittests src/lib.rs (target/release/deps/q_periapt_mlkem_native_sys-c0b3451d13eb1fef)
+
+running 29 tests
+test build_support_tests::compiler_family_contract_is_exact_for_each_implementation ... ok
+test build_support_tests::allowlisted_target_metadata_mismatch_fails_closed ... ok
+test build_support_tests::exact_native_target_allowlist_is_selected ... ok
+test build_support_tests::every_non_allowlisted_target_remains_portable ... ok
+test build_support_tests::native_compiler_contract_rejects_missing_duplicate_and_override_arguments ... ok
+test build_support_tests::implementation_ids_are_stable_and_unambiguous ... ok
+test build_support_tests::parser_accepts_exact_rustc_forms ... ok
+test build_support_tests::inherited_c_codegen_options_are_rejected_without_blocking_lints_or_remaps ... ok
+test build_support_tests::parser_rejects_invalid_versions ... ok
+test build_support_tests::parser_rejects_key_for_the_wrong_target_os ... ok
+test build_support_tests::parser_rejects_empty_or_multiline_output ... ok
+test build_support_tests::native_compiler_contract_allows_owned_baselines_and_reproducible_path_maps ... ok
+test build_support_tests::parser_rejects_missing_assignment ... ok
+test build_support_tests::parser_rejects_non_utf8 ... ok
+test build_support_tests::parser_rejects_unsupported_target_os ... ok
+test build_support_tests::target_os_keys_cover_every_supported_apple_family ... ok
+test build_support_tests::x86_candidate_requires_opt_in_and_exact_linux_metadata ... ok
+test build_support_tests::x86_dispatch_compiler_baseline_cannot_be_overridden_or_duplicated ... ok
+test build_support_tests::x86_rust_cpu_overrides_cannot_bypass_runtime_admission ... ok
+test raw::x86_cpu::tests::cache_records_the_selected_backend ... ok
+test raw::x86_cpu::tests::chained_requires_all_extensions_and_os_register_states ... ok
+test raw::x86_cpu::tests::cpu_avx2_without_both_os_register_states_is_insufficient ... ok
+test raw::x86_cpu::tests::every_cpu_requirement_precedes_the_xgetbv_instruction ... ok
+test raw::x86_cpu::tests::every_extension_used_by_the_pinned_assembly_is_required ... ok
+test tests::implementation_identity_is_exact ... ok
+test tests::raw_status_codes_are_mapped_without_fallback ... ok
+test tests::mlkem512_contract ... ok
+test tests::mlkem768_contract ... ok
+test tests::mlkem1024_contract ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/release/deps/q_periapt_sdk-a18e204429610c56)
+
+running 33 tests
+test purpose::tests::directions_labels_context_policy_and_root_are_distinct_domains ... ok
+test purpose::tests::hkdf_matches_rfc5869_appendix_a1_first_block ... ok
+test tests::close_drop_and_resource_bounds_are_enforced ... ok
+test tests::owned_components_reject_other_runtimes_and_retain_revocation_and_implicit_rejection ... ok
+test tests::implicit_rejection_and_public_failure_semantics_are_preserved ... ok
+test tests::malformed_policy_shapes_match_foreign_sdk_length_errors ... ok
+test tests::owned_component_operations_cover_all_pairings_with_one_operation_slot ... ok
+test tests::entropy_failure_returns_quota_and_never_publishes_a_key_or_result ... ok
+test tests::close_during_admitted_operation_does_not_free_live_storage ... ok
+test tests::expert_transfer_checks_format_pairing_and_preserves_contextbound_roundtrips ... ok
+test tests::prepared_peer::prepared_peer_rechecks_limits_close_and_entropy ... ok
+test tests::purpose_derivation_agrees_across_peers_and_revokes_with_its_runtime ... ok
+test tests::purpose_derivation_rejects_invalid_shapes_and_respects_the_operation_budget ... ok
+test tests::runtime_revocation_also_closes_retained_secret_exports ... ok
+test tests::policy_activation_revokes_all_old_owners_but_not_the_replacement ... ok
+test tests::dropping_or_cancelling_owned_preparation_preserves_original_until_owner_closes ... ok
+test tests::sealed_encapsulation_binds_every_input_and_preserves_exact_contextbound_result ... ok
+test tests::policy_owner_keeps_update_authority_out_of_runtime_aliases_and_successors ... ok
+test tests::sealed_key_recovery_replays_after_owner_recreation_without_skipping_quota ... ok
+test tests::owned_streamed_path_matches_original_serialized_staged_path ... ok
+test tests::prepared_peer::peer_digest_matches_streaming_at_rate_boundaries ... ok
+test tests::concurrent_key_admission_keeps_the_exact_limit_and_recovers_capacity ... ok
+test tests::same_document_signed_by_another_root_does_not_share_application_keys ... ok
+test tests::policy_preparation_pins_root_is_monotonic_and_abandonment_leaves_old_live ... ok
+test tests::sealed_operations_authenticate_all_bytes_and_reject_truncation_and_wrong_key ... ok
+test tests::racing_policy_candidates_have_exactly_one_activation_winner ... ok
+test tests::verifies_signature_root_and_monotonic_state ... ok
+test tests::prepared_peer::shared_prepared_peer_is_read_only_across_threads ... ok
+test tests::sealed_operations_recheck_policy_revocation_and_owner_lifecycle ... ok
+test tests::signed_suite_revocation_can_be_persisted_recovered_and_later_reenabled ... ok
+test tests::prepared_peer::prepared_peer_checks_public_inputs_and_twists ... ok
+test tests::prepared_peer::prepared_peer_equality_and_roundtrip ... ok
+test tests::prepared_peer::compact_matches_full_and_one_shot_across_table_changes ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+   Doc-tests q_periapt_mlkem_native_sys
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests q_periapt_sdk
+
+running 8 tests
+test crates/q-periapt-sdk/src/lib.rs - prepared::PreparedPeer (line 804) - compile ... ok
+test crates/q-periapt-sdk/src/lib.rs - prepared::PreparedPeer (line 827) - compile fail ... ok
+test crates/q-periapt-sdk/src/lib.rs - prepared::PreparedPeer (line 817) - compile fail ... ok
+test crates/q-periapt-sdk/src/expert.rs - expert::component_public_key (line 65) - compile fail ... ok
+test crates/q-periapt-sdk/src/lib.rs - prepared::PreparedPeer (line 839) - compile fail ... ok
+test crates/q-periapt-sdk/src/lib.rs - HybridKey (line 455) - compile fail ... ok
+test crates/q-periapt-sdk/src/policy_update.rs - policy_update::PolicyOwner (line 103) - compile fail ... ok
+test crates/q-periapt-sdk/src/purpose.rs - purpose::DerivedKey (line 52) - compile fail ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+    Checking q-periapt-backends v0.2.1 (WORK/tree/crates/q-periapt-backends)
+    Checking q-periapt-sdk v0.2.1 (WORK/tree/crates/q-periapt-sdk)
+    Finished `release` profile [optimized] target(s) in 0.63s
+   Compiling q-periapt-backends v0.2.1 (WORK/tree/crates/q-periapt-backends)
+   Compiling q-periapt-sdk v0.2.1 (WORK/tree/crates/q-periapt-sdk)
+    Finished `release` profile [optimized] target(s) in 4.24s
+     Running unittests src/lib.rs (target/release/deps/q_periapt_sdk-c08523fbb8217e72)
+
+running 23 tests
+test purpose::tests::hkdf_matches_rfc5869_appendix_a1_first_block ... ok
+test purpose::tests::directions_labels_context_policy_and_root_are_distinct_domains ... ok
+test tests::malformed_policy_shapes_match_foreign_sdk_length_errors ... ok
+test tests::entropy_failure_returns_quota_and_never_publishes_a_key_or_result ... ok
+test tests::close_drop_and_resource_bounds_are_enforced ... ok
+test tests::purpose_derivation_agrees_across_peers_and_revokes_with_its_runtime ... ok
+test tests::close_during_admitted_operation_does_not_free_live_storage ... ok
+test tests::expert_transfer_checks_format_pairing_and_preserves_contextbound_roundtrips ... ok
+test tests::implicit_rejection_and_public_failure_semantics_are_preserved ... ok
+test tests::owned_components_reject_other_runtimes_and_retain_revocation_and_implicit_rejection ... ok
+test tests::runtime_revocation_also_closes_retained_secret_exports ... ok
+test tests::concurrent_key_admission_keeps_the_exact_limit_and_recovers_capacity ... ok
+test tests::purpose_derivation_rejects_invalid_shapes_and_respects_the_operation_budget ... ok
+test tests::owned_component_operations_cover_all_pairings_with_one_operation_slot ... ok
+test tests::dropping_or_cancelling_owned_preparation_preserves_original_until_owner_closes ... ok
+test tests::same_document_signed_by_another_root_does_not_share_application_keys ... ok
+test tests::verifies_signature_root_and_monotonic_state ... ok
+test tests::racing_policy_candidates_have_exactly_one_activation_winner ... ok
+test tests::policy_activation_revokes_all_old_owners_but_not_the_replacement ... ok
+test tests::owned_streamed_path_matches_original_serialized_staged_path ... ok
+test tests::policy_owner_keeps_update_authority_out_of_runtime_aliases_and_successors ... ok
+test tests::policy_preparation_pins_root_is_monotonic_and_abandonment_leaves_old_live ... ok
+test tests::signed_suite_revocation_can_be_persisted_recovered_and_later_reenabled ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+   Doc-tests q_periapt_sdk
+
+running 4 tests
+test crates/q-periapt-sdk/src/expert.rs - expert::component_public_key (line 65) - compile fail ... ok
+test crates/q-periapt-sdk/src/policy_update.rs - policy_update::PolicyOwner (line 103) - compile fail ... ok
+test crates/q-periapt-sdk/src/lib.rs - HybridKey (line 455) - compile fail ... ok
+test crates/q-periapt-sdk/src/purpose.rs - purpose::DerivedKey (line 52) - compile fail ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+   Compiling q-periapt-backends v0.2.1 (WORK/tree/crates/q-periapt-backends)
+   Compiling q-periapt-sdk v0.2.1 (WORK/tree/crates/q-periapt-sdk)
+    Finished `release` profile [optimized] target(s) in 4.65s
+     Running unittests src/lib.rs (target/peer-msrv-1.90/release/deps/q_periapt_mlkem_native_sys-c1f27f6cc9115c75)
+
+running 29 tests
+test build_support_tests::every_non_allowlisted_target_remains_portable ... ok
+test build_support_tests::compiler_family_contract_is_exact_for_each_implementation ... ok
+test build_support_tests::allowlisted_target_metadata_mismatch_fails_closed ... ok
+test build_support_tests::implementation_ids_are_stable_and_unambiguous ... ok
+test build_support_tests::exact_native_target_allowlist_is_selected ... ok
+test build_support_tests::inherited_c_codegen_options_are_rejected_without_blocking_lints_or_remaps ... ok
+test build_support_tests::parser_rejects_invalid_versions ... ok
+test build_support_tests::native_compiler_contract_allows_owned_baselines_and_reproducible_path_maps ... ok
+test build_support_tests::native_compiler_contract_rejects_missing_duplicate_and_override_arguments ... ok
+test build_support_tests::parser_rejects_key_for_the_wrong_target_os ... ok
+test build_support_tests::parser_accepts_exact_rustc_forms ... ok
+test build_support_tests::parser_rejects_missing_assignment ... ok
+test build_support_tests::parser_rejects_non_utf8 ... ok
+test build_support_tests::parser_rejects_empty_or_multiline_output ... ok
+test build_support_tests::parser_rejects_unsupported_target_os ... ok
+test build_support_tests::target_os_keys_cover_every_supported_apple_family ... ok
+test build_support_tests::x86_candidate_requires_opt_in_and_exact_linux_metadata ... ok
+test build_support_tests::x86_dispatch_compiler_baseline_cannot_be_overridden_or_duplicated ... ok
+test build_support_tests::x86_rust_cpu_overrides_cannot_bypass_runtime_admission ... ok
+test raw::x86_cpu::tests::cache_records_the_selected_backend ... ok
+test raw::x86_cpu::tests::chained_requires_all_extensions_and_os_register_states ... ok
+test raw::x86_cpu::tests::cpu_avx2_without_both_os_register_states_is_insufficient ... ok
+test raw::x86_cpu::tests::every_cpu_requirement_precedes_the_xgetbv_instruction ... ok
+test raw::x86_cpu::tests::every_extension_used_by_the_pinned_assembly_is_required ... ok
+test tests::implementation_identity_is_exact ... ok
+test tests::raw_status_codes_are_mapped_without_fallback ... ok
+test tests::mlkem512_contract ... ok
+test tests::mlkem768_contract ... ok
+test tests::mlkem1024_contract ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/peer-msrv-1.90/release/deps/q_periapt_sdk-d3b4de580eb5ff56)
+
+running 33 tests
+test purpose::tests::directions_labels_context_policy_and_root_are_distinct_domains ... ok
+test purpose::tests::hkdf_matches_rfc5869_appendix_a1_first_block ... ok
+test tests::close_drop_and_resource_bounds_are_enforced ... ok
+test tests::prepared_peer::peer_digest_matches_streaming_at_rate_boundaries ... ok
+test tests::owned_components_reject_other_runtimes_and_retain_revocation_and_implicit_rejection ... ok
+test tests::malformed_policy_shapes_match_foreign_sdk_length_errors ... ok
+test tests::policy_owner_keeps_update_authority_out_of_runtime_aliases_and_successors ... ok
+test tests::entropy_failure_returns_quota_and_never_publishes_a_key_or_result ... ok
+test tests::expert_transfer_checks_format_pairing_and_preserves_contextbound_roundtrips ... ok
+test tests::close_during_admitted_operation_does_not_free_live_storage ... ok
+test tests::prepared_peer::prepared_peer_rechecks_limits_close_and_entropy ... ok
+test tests::implicit_rejection_and_public_failure_semantics_are_preserved ... ok
+test tests::purpose_derivation_agrees_across_peers_and_revokes_with_its_runtime ... ok
+test tests::policy_preparation_pins_root_is_monotonic_and_abandonment_leaves_old_live ... ok
+test tests::owned_component_operations_cover_all_pairings_with_one_operation_slot ... ok
+test tests::purpose_derivation_rejects_invalid_shapes_and_respects_the_operation_budget ... ok
+test tests::runtime_revocation_also_closes_retained_secret_exports ... ok
+test tests::sealed_operations_authenticate_all_bytes_and_reject_truncation_and_wrong_key ... ok
+test tests::policy_activation_revokes_all_old_owners_but_not_the_replacement ... ok
+test tests::concurrent_key_admission_keeps_the_exact_limit_and_recovers_capacity ... ok
+test tests::dropping_or_cancelling_owned_preparation_preserves_original_until_owner_closes ... ok
+test tests::sealed_encapsulation_binds_every_input_and_preserves_exact_contextbound_result ... ok
+test tests::sealed_key_recovery_replays_after_owner_recreation_without_skipping_quota ... ok
+test tests::owned_streamed_path_matches_original_serialized_staged_path ... ok
+test tests::same_document_signed_by_another_root_does_not_share_application_keys ... ok
+test tests::verifies_signature_root_and_monotonic_state ... ok
+test tests::racing_policy_candidates_have_exactly_one_activation_winner ... ok
+test tests::prepared_peer::shared_prepared_peer_is_read_only_across_threads ... ok
+test tests::sealed_operations_recheck_policy_revocation_and_owner_lifecycle ... ok
+test tests::signed_suite_revocation_can_be_persisted_recovered_and_later_reenabled ... ok
+test tests::prepared_peer::prepared_peer_checks_public_inputs_and_twists ... ok
+test tests::prepared_peer::prepared_peer_equality_and_roundtrip ... ok
+test tests::prepared_peer::compact_matches_full_and_one_shot_across_table_changes ... ok
+
+test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+   Doc-tests q_periapt_mlkem_native_sys
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests q_periapt_sdk
+
+running 8 tests
+test crates/q-periapt-sdk/src/lib.rs - prepared::PreparedPeer (line 804) - compile ... ok
+test crates/q-periapt-sdk/src/expert.rs - expert::component_public_key (line 65) - compile fail ... ok
+test crates/q-periapt-sdk/src/lib.rs - prepared::PreparedPeer (line 827) - compile fail ... ok
+test crates/q-periapt-sdk/src/lib.rs - prepared::PreparedPeer (line 817) - compile fail ... ok
+test crates/q-periapt-sdk/src/lib.rs - prepared::PreparedPeer (line 839) - compile fail ... ok
+test crates/q-periapt-sdk/src/purpose.rs - purpose::DerivedKey (line 52) - compile fail ... ok
+test crates/q-periapt-sdk/src/lib.rs - HybridKey (line 455) - compile fail ... ok
+test crates/q-periapt-sdk/src/policy_update.rs - policy_update::PolicyOwner (line 103) - compile fail ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+

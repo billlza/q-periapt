@@ -1,0 +1,15 @@
+job status success success skipped accepted
+job status success success success accepted
+job status failure success skipped rejected
+job status success failure skipped rejected
+job status success success failure rejected
+reserve False wide 0 None accepted
+reserve False wide 1 None accepted
+reserve False wide -1 None rejected
+reserve True wide 5 None accepted
+reserve True wide -1 None rejected
+reserve True wide 3 stale rejected
+reserve True wide 3 archive rejected
+reserve True wide 3 missing rejected
+reserve True wide 3 dispatch rejected
+reserve True wide 3 partial accepted
