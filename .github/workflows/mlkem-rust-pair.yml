@@ -1,0 +1,98 @@
+name: ML-KEM paired Rust API replay
+on:
+  push:
+    branches: [performance/030-rust-native-pairs]
+    paths:
+      - .github/workflows/mlkem-rust-pair.yml
+      - research/mlkem-forward-ntt/simd/matched/rust_pair.*
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-22.04, ubuntu-24.04, ubuntu-latest]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            crates/q-periapt-backends/vectors
+            crates/q-periapt-mlkem-native-sys/src
+            research/mlkem-forward-ntt
+            research/mlkem-backend-comparison
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        id: python
+        with:
+          python-version: "3.14.7"
+          check-latest: false
+          update-environment: false
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Compare the safe Rust builds linked to one fixed Cargo library
+        env:
+          PYTHON: ${{ steps.python.outputs.python-path }}
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
+          test "$(uname -sm)" = 'Linux x86_64'
+          mkdir -p results
+          git rev-parse HEAD HEAD^{tree} > results/revisions.txt
+          cat /proc/cpuinfo > results/cpuinfo.txt
+          cat /etc/os-release > results/os.txt
+          "$PYTHON" -V > results/python.txt
+          /usr/bin/cc --version > results/link-driver.txt
+          rustc -vV > results/rustc.txt
+          "$PYTHON" -B -Werror research/mlkem-forward-ntt/simd/matched/rust_pair.py
+          cat results/receipt.json
+      - name: Preserve CPU identity and every batch including partial runs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rust-pairs-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
+
+  coverage:
+    needs: replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: rust-pairs-ubuntu-*
+          path: runs
+      - name: Verify binary identity, sample count and actual activation
+        env:
+          SOURCE: ${{ github.sha }}
+        run: |
+          python3 -IB - <<'PYTHON'
+          from pathlib import Path
+          import csv, hashlib, json, os
+          native = []
+          for runner in ("22.04", "24.04", "latest"):
+              ds = Path("runs").glob(f"rust-pairs-ubuntu-{runner}-*")
+              d = max(ds, key=lambda p: int(p.name.rsplit("-", 1)[1]))
+              a = json.loads((d/"receipt.json").read_bytes())
+              if (d/"revisions.txt").read_text().splitlines()[0] != os.environ["SOURCE"]:
+                  raise ValueError("source mismatch")
+              if a["executable_sha256"] != hashlib.sha256((d/"rust-pair").read_bytes()).hexdigest():
+                  raise ValueError("binary mismatch")
+              for seed in (203034, 203035):
+                  data = list(csv.DictReader((d/f"rust-{seed}.csv").read_text().splitlines()))
+                  expected = [(f"{n}-{op}", i) for n in (512,768,1024)
+                              for op in ("keyGen","encap","decap") for i in range(31)]
+                  if [(r["operation"], int(r["block"])) for r in data] != expected:
+                      raise ValueError("incomplete operations")
+              if a["target"] == "chained":
+                  native.append(a["cpu_model"])
+          if not native:
+              raise ValueError("no active AVX-512 measurement")
+          print("AVX-512 hosts", native)
+          PYTHON
