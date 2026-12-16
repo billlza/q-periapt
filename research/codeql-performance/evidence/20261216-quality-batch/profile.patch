@@ -1,0 +1,386 @@
+--- a/artifact/codeql_rust_quality.py
++++ b/artifact/codeql_rust_quality.py
+@@ -25,6 +25,7 @@
+ QUERY_DIR = ARTIFACT_DIR / "codeql-rust-quality"
+ EXTRACTED_PATHS_QUERY = QUERY_DIR / "ExtractedPaths.ql"
+ METRICS_QUERY = QUERY_DIR / "Metrics.ql"
++COMBINED_QUERY = QUERY_DIR / "Combined.ql"
+ UNRESOLVED_MACROS_QUERY = QUERY_DIR / "UnresolvedMacros.ql"
+ FIXED_CODEQL_BINARY = pathlib.Path(
+     "/opt/hostedtoolcache/CodeQL/2.27.7/x64/codeql/codeql"
+@@ -662,12 +663,12 @@
+             ],
+             timeout_seconds=(
+                 CODEQL_METRICS_TIMEOUT_SECONDS
+-                if query == METRICS_QUERY
++                if query in (METRICS_QUERY, COMBINED_QUERY)
+                 else CODEQL_COMMAND_TIMEOUT_SECONDS
+             ),
+             timeout_policy=(
+                 TimeoutPolicy.LONG_ANALYSIS
+-                if query == METRICS_QUERY
++                if query in (METRICS_QUERY, COMBINED_QUERY)
+                 else TimeoutPolicy.STANDARD
+             ),
+             maximum_bytes=MAX_CODEQL_QUERY_DIAGNOSTIC_BYTES,
+@@ -693,10 +694,11 @@
+     _revalidate_fixed_codeql_bindings(bindings)
+ 
+ 
+-def _decode_query(
++def _decode_results(
+     bindings: _FixedCodeQLPathBindings,
+     bqrs: pathlib.Path,
+-) -> list[list[object]]:
++    names: frozenset[str],
++) -> dict[str, list[list[object]]]:
+     _revalidate_fixed_codeql_bindings(bindings)
+     try:
+         result = capture_stdout(
+@@ -728,16 +730,42 @@
+         raise CodeQLRustQualityError(
+             "CodeQL query result is not strict UTF-8 JSON"
+         ) from exc
+-    if not isinstance(decoded, dict) or set(decoded) != {"#select"}:
++    if not isinstance(decoded, dict) or set(decoded) != names:
+         raise CodeQLRustQualityError("CodeQL query result has an unexpected result set")
+-    selected = decoded["#select"]
+-    if not isinstance(selected, dict) or not isinstance(selected.get("tuples"), list):
+-        raise CodeQLRustQualityError("CodeQL query result has no tuple list")
+-    tuples = selected["tuples"]
+-    if not all(isinstance(row, list) for row in tuples):
+-        raise CodeQLRustQualityError("CodeQL query result contains a malformed tuple")
++    results = {}
++    for name, selected in decoded.items():
++        if not isinstance(selected, dict) or not isinstance(selected.get("tuples"), list):
++            raise CodeQLRustQualityError("CodeQL query result has no tuple list")
++        tuples = selected["tuples"]
++        if not all(isinstance(row, list) for row in tuples):
++            raise CodeQLRustQualityError("CodeQL query result contains a malformed tuple")
++        results[name] = tuples
+     _revalidate_fixed_codeql_bindings(bindings)
+-    return tuples
++    return results
++
++
++def _decode_query(
++    bindings: _FixedCodeQLPathBindings,
++    bqrs: pathlib.Path,
++) -> list[list[object]]:
++    return _decode_results(bindings, bqrs, frozenset({"#select"}))["#select"]
++
++
++def _decode_combined(
++    bindings: _FixedCodeQLPathBindings,
++    bqrs: pathlib.Path,
++) -> dict[str, list[list[object]]]:
++    # Retain duplicates and original row order for all downstream validators.
++    tables = {"extractedPaths": ("ExtractedPaths", 1), "metrics": ("Metrics", 2),
++              "#select": ("MacroCalls", 7)}
++    decoded = _decode_results(bindings, bqrs, frozenset(tables))
++    result = {}
++    for key, (name, width) in tables.items():
++        rows = decoded[key]
++        if not rows or any(len(row) != width for row in rows):
++            raise CodeQLRustQualityError(f"missing or malformed {name} rows")
++        result[name] = rows
++    return result
+ 
+ 
+ def _parse_extracted_paths(rows: Sequence[Sequence[object]]) -> frozenset[str]:
+--- a/artifact/codeql_rust_profile.py
++++ b/artifact/codeql_rust_profile.py
+@@ -256,14 +256,23 @@
+     bindings = quality._open_fixed_codeql_bindings(host=run.configuration.platform)
+     rows = {}
+     try:
+-        for name in ("ExtractedPaths", "Metrics", "MacroCalls"):
+-            query = run.root / "artifact/codeql-rust-quality" / (name + ".ql")
+-            bqrs = run.output / (name + ".bqrs")
++        if profile == "macos":
++            bqrs = run.output / "Combined.bqrs"
+             started = time.monotonic()
+-            quality._run_query(bindings, query, bqrs)
+-            rows[name] = quality._decode_query(bindings, bqrs)
+-            sdk.write_json(run.evidence / (name + ".json"), rows[name])
+-            print(f"Quality {name} including decode took {time.monotonic() - started:.3f}s", flush=True)
++            quality._run_query(bindings, quality.COMBINED_QUERY, bqrs)
++            rows = quality._decode_combined(bindings, bqrs)
++            for name, values in rows.items():
++                sdk.write_json(run.evidence / (name + ".json"), values)
++            print(f"Quality Combined including decode took {time.monotonic() - started:.3f}s", flush=True)
++        else:
++            for name in ("ExtractedPaths", "Metrics", "MacroCalls"):
++                query = run.root / "artifact/codeql-rust-quality" / (name + ".ql")
++                bqrs = run.output / (name + ".bqrs")
++                started = time.monotonic()
++                quality._run_query(bindings, query, bqrs)
++                rows[name] = quality._decode_query(bindings, bqrs)
++                sdk.write_json(run.evidence / (name + ".json"), rows[name])
++                print(f"Quality {name} including decode took {time.monotonic() - started:.3f}s", flush=True)
+     finally:
+         quality._close_fixed_codeql_bindings(bindings)
+     paths = quality._parse_extracted_paths(rows["ExtractedPaths"])
+--- a/artifact/test_codeql_rust_quality.py
++++ b/artifact/test_codeql_rust_quality.py
+@@ -30,6 +30,34 @@
+ 
+ 
+ class CodeQLRustQualityTests(unittest.TestCase):
++    def test_combined_tables_preserve_multiplicity_and_validate_shapes(self) -> None:
++        tables = {"extractedPaths": {"tuples": [["one.rs"]]},
++                  "metrics": {"tuples": [["files", 1]]},
++                  "#select": {"tuples": [["one.rs", 2, 3, "a!", "expanded", "code", 4]] * 2}}
++        bindings = mock.Mock(codeql="/codeql")
++        def check(payload, decoder=codeql_rust_quality._decode_combined):
++            with mock.patch.object(codeql_rust_quality, "capture_stdout",
++                                   return_value=BoundedResult(0, json.dumps(payload).encode())), \
++                    mock.patch.object(codeql_rust_quality, "_revalidate_fixed_codeql_bindings") as guard:
++                result = decoder(bindings, pathlib.Path("/tmp/test.bqrs"))
++                self.assertEqual(guard.call_count, 2)
++                return result
++        self.assertEqual(check(tables), {"ExtractedPaths": [["one.rs"]], "Metrics": [["files", 1]],
++                                         "MacroCalls": tables["#select"]["tuples"]})
++        with self.assertRaises(codeql_rust_quality.CodeQLRustQualityError):
++            check(tables, codeql_rust_quality._decode_query)
++        with self.assertRaises(codeql_rust_quality.CodeQLRustQualityError):
++            check({**tables, "unplanned": {"tuples": []}})
++        for name in tables:
++            bad = dict(tables)
++            del bad[name]
++            with self.subTest(name=name), self.assertRaises(codeql_rust_quality.CodeQLRustQualityError):
++                check(bad)
++            for value in ([], {}, {"tuples": []}, {"tuples": [1]}, {"tuples": [[]]}):
++                with self.subTest(name=name, value=value), self.assertRaises(codeql_rust_quality.CodeQLRustQualityError):
++                    check({**tables, name: value})
++
++
+     def test_host_configuration_is_fixed_and_unknown_hosts_are_rejected(self) -> None:
+         mac = codeql_rust_quality.hosted_configuration("darwin")
+         self.assertEqual(mac.compiler_host, "aarch64-apple-darwin")
+@@ -1416,6 +1444,7 @@
+ 
+         for selected, seconds in (
+             (codeql_rust_quality.METRICS_QUERY, 1800),
++            (codeql_rust_quality.COMBINED_QUERY, 1800),
+             (codeql_rust_quality.EXTRACTED_PATHS_QUERY, 300),
+             (codeql_rust_quality.UNRESOLVED_MACROS_QUERY, 300),
+         ):
+--- /dev/null
++++ b/artifact/codeql-rust-quality/Combined.ql
+@@ -0,0 +1,156 @@
++/**
++ * @name Rust quality batch measurement
++ * @description Emits fail-closed extraction, macro, format-argument, and consistency metrics.
++ * @kind table
++ * @id qperiapt/rust-quality/measurement
++ */
++
++import rust
++import codeql.files.FileSystem
++import codeql.rust.Diagnostics
++import codeql.rust.dataflow.DataFlow
++private import codeql.rust.internal.AstConsistency as AstConsistency
++private import codeql.rust.internal.PathResolutionConsistency as PathResolutionConsistency
++private import codeql.rust.internal.typeinference.TypeInferenceConsistency as TypeInferenceConsistency
++private import codeql.rust.controlflow.internal.CfgConsistency as CfgConsistency
++private import codeql.rust.dataflow.internal.SsaImpl::Consistency as SsaConsistency
++private import codeql.rust.dataflow.internal.DataFlowConsistency as DataFlowConsistency
++
++private int metric(string name) {
++  name = "extraction_errors" and result = count(ExtractionError error)
++  or
++  name = "extraction_warnings" and result = count(ExtractionWarning warning)
++  or
++  name = "extracted_files" and
++  result = count(ExtractedFile file | exists(file.getRelativePath()))
++  or
++  name = "successfully_extracted_files" and
++  result = count(SuccessfullyExtractedFile file | exists(file.getRelativePath()))
++  or
++  name = "unextracted_elements" and result = count(Unextracted element)
++  or
++  name = "source_macro_calls" and result = count(MacroCall call | call.fromSource())
++  or
++  name = "unresolved_source_macro_calls" and
++  result = count(MacroCall call | call.fromSource() and not call.hasMacroCallExpansion())
++  or
++  name = "source_format_args" and
++  result = count(FormatArgsArg argument | argument.fromSource())
++  or
++  name = "source_format_args_without_expr" and
++  result = count(FormatArgsArg argument | argument.fromSource() and not argument.hasExpr())
++  or
++  name = "source_format_args_without_dataflow_node" and
++  result =
++    count(FormatArgsArg argument |
++      argument.fromSource() and
++      exists(argument.getExpr()) and
++      not exists(DataFlow::Node node | node.asExpr() = argument.getExpr())
++    )
++  or
++  name = "ast_inconsistencies" and
++  result = sum(string type | | AstConsistency::getAstInconsistencyCounts(type))
++  or
++  name = "path_resolution_inconsistencies" and
++  result =
++    sum(string type | | PathResolutionConsistency::getPathResolutionInconsistencyCounts(type))
++  or
++  name = "path_multiple_path_resolutions" and
++  result = PathResolutionConsistency::getPathResolutionInconsistencyCounts(
++    "Multiple path resolutions"
++  )
++  or
++  name = "path_multiple_resolved_targets" and
++  result = PathResolutionConsistency::getPathResolutionInconsistencyCounts(
++    "Multiple resolved targets"
++  )
++  or
++  name = "path_multiple_record_fields" and
++  result = PathResolutionConsistency::getPathResolutionInconsistencyCounts(
++    "Multiple record fields"
++  )
++  or
++  name = "path_multiple_tuple_fields" and
++  result = PathResolutionConsistency::getPathResolutionInconsistencyCounts(
++    "Multiple tuple fields"
++  )
++  or
++  name = "path_multiple_canonical_paths" and
++  result = PathResolutionConsistency::getPathResolutionInconsistencyCounts(
++    "Multiple canonical paths"
++  )
++  or
++  name = "type_inference_inconsistencies" and
++  result =
++    sum(string type | | TypeInferenceConsistency::getTypeInferenceInconsistencyCounts(type))
++  or
++  name = "type_missing_parameter_id" and
++  result = TypeInferenceConsistency::getTypeInferenceInconsistencyCounts(
++    "Missing type parameter ID"
++  )
++  or
++  name = "type_nonfunctional_parameter_id" and
++  result = TypeInferenceConsistency::getTypeInferenceInconsistencyCounts(
++    "Non-functional type parameter ID"
++  )
++  or
++  name = "type_noninjective_parameter_id" and
++  result = TypeInferenceConsistency::getTypeInferenceInconsistencyCounts(
++    "Non-injective type parameter ID"
++  )
++  or
++  name = "type_ill_formed_mention" and
++  result = TypeInferenceConsistency::getTypeInferenceInconsistencyCounts(
++    "Ill-formed type mention"
++  )
++  or
++  name = "type_nonunique_certain_information" and
++  result = TypeInferenceConsistency::getTypeInferenceInconsistencyCounts(
++    "Non-unique certain type information"
++  )
++  or
++  name = "type_escaping_parameter" and
++  result = TypeInferenceConsistency::getTypeInferenceInconsistencyCounts(
++    "Escaping type parameter"
++  )
++  or
++  name = "cfg_inconsistencies" and
++  result = sum(string type | | CfgConsistency::getCfgInconsistencyCounts(type))
++  or
++  name = "ssa_inconsistencies" and
++  result = sum(string type | | SsaConsistency::getInconsistencyCounts(type))
++  or
++  name = "dataflow_inconsistencies" and
++  result = sum(string type | | DataFlowConsistency::getInconsistencyCounts(type))
++}
++
++query predicate extractedPaths(string path) {
++  exists(SuccessfullyExtractedFile file | path = file.getRelativePath())
++}
++
++query predicate metrics(string name, int value) { value = metric(name) }
++
++private predicate isExportNameValue(MacroCall call) {
++  exists(KeyValueMeta meta |
++    not meta.getPath().hasQualifier() and meta.getPath().getText() = "export_name" and
++    meta.getExpr().(MacroExpr).getMacroCall() = call
++  ) and
++  not exists(call.getACfgNode())
++}
++
++private string context(MacroCall call) {
++  isExportNameValue(call) and result = "export_name"
++  or
++  not isExportNameValue(call) and result = "code"
++}
++
++from MacroCall call, string expansion
++where
++  call.fromSource() and
++  (
++    call.hasMacroCallExpansion() and expansion = "expanded"
++    or
++    not call.hasMacroCallExpansion() and expansion = "unresolved"
++  )
++select call.getFile().getRelativePath(), call.getLocation().getStartLine(),
++  call.getLocation().getStartColumn(), call.toString(), expansion, context(call), call
+--- a/artifact/test_codeql_rust_profile.py
++++ b/artifact/test_codeql_rust_profile.py
+@@ -29,6 +29,56 @@
+ 
+ 
+ class RustProfileTests(unittest.TestCase):
++
++    def test_combined_profile_stays_aligned_with_separate_quality_queries(self):
++        folder = profile_module.quality.QUERY_DIR
++        def body(name):
++            return (folder / (name + ".ql")).read_text().split("*/", 1)[1].strip()
++        metrics = body("Metrics")
++        suffix = "from string name, int value\nwhere value = metric(name)\nselect name, value"
++        self.assertTrue(metrics.endswith(suffix))
++        macros = body("MacroCalls")
++        self.assertTrue(macros.startswith("import rust\n"))
++        self.assertEqual(body("ExtractedPaths"), (
++            "import codeql.files.FileSystem\n\nfrom SuccessfullyExtractedFile file\n"
++            "where exists(file.getRelativePath())\nselect file.getRelativePath()"
++        ))
++        expected = (
++            metrics.removesuffix(suffix)
++            + "query predicate extractedPaths(string path) {\n"
++            + "  exists(SuccessfullyExtractedFile file | path = file.getRelativePath())\n}\n\n"
++            + "query predicate metrics(string name, int value) { value = metric(name) }\n\n"
++            + macros.removeprefix("import rust").lstrip()
++        )
++        self.assertEqual(body("Combined"), expected)
++
++    def test_only_macos_uses_combined_query_and_keeps_three_receipts(self):
++        q = profile_module.quality
++        metrics = {k: 0 for k in q.EXPECTED_METRICS}
++        metrics["source_macro_calls"] = 2
++        src = {"test.rs": "1" * 64}
++        rows = {
++            "ExtractedPaths": [["test.rs"]],
++            "MacroCalls": [["test.rs", 1, 2, "m!", "expanded", "code", {"label": "m!"}]] * 2,
++            "Metrics": [[key, value] for key, value in sorted(metrics.items())],
++        }
++        for profile in profile_module.TARGETS:
++            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
++                run = mock.Mock(root=profile_module.ROOT, output=Path(temp), evidence=Path(temp))
++                stack.enter_context(mock.patch.object(q, "_open_fixed_codeql_bindings"))
++                close = stack.enter_context(mock.patch.object(q, "_close_fixed_codeql_bindings"))
++                query = stack.enter_context(mock.patch.object(q, "_run_query"))
++                validate = stack.enter_context(mock.patch.object(q, "validate_extraction_quality"))
++                stack.enter_context(mock.patch.object(q, "_decode_query", side_effect=lambda b, f: rows[f.stem]))
++                batch = stack.enter_context(mock.patch.object(q, "_decode_combined", return_value=rows))
++                self.assertEqual(profile_module.collect_quality(run, src, src, profile), metrics)
++                close.assert_called_once()
++                validate.assert_called_once_with(frozenset(src), frozenset(src), metrics)
++                self.assertEqual(batch.call_count, int(profile == "macos"))
++                self.assertEqual([x.args[1].stem for x in query.call_args_list],
++                                 ["Combined"] if profile == "macos" else ["ExtractedPaths", "Metrics", "MacroCalls"])
++                self.assertEqual({p.stem: json.loads(p.read_text()) for p in Path(temp).glob("*.json")}, rows)
++
+ 
+     def test_colored_child_diagnostics_fail_without_rewriting_retained_streams(self) -> None:
+         observed_warning = (

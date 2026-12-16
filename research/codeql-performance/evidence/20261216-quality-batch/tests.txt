@@ -1,0 +1,9 @@
+Tests: test_codeql_rust_quality test_codeql_rust_profile test_codeql_rust_transfer test_codeql_rust_publication test_codeql_target_coverage
+Base
+Ran 172 tests in 8.902s
+
+OK
+With profile.patch
+Ran 175 tests in 8.919s
+
+OK
