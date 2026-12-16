@@ -1,0 +1,84 @@
+#![forbid(unsafe_code)]
+
+mod compact {
+    use curve25519_dalek::constants::{ED25519_BASEPOINT_POINT as G, EIGHT_TORSION};
+    use std::hint::black_box;
+    use std::time::Instant;
+    use zeroize::Zeroizing;
+
+// SDK TABLE
+
+    type Setup = fn(&EdwardsPoint) -> CompactTable;
+
+    fn bytes(k: usize) -> [u8; 32] {
+        std::array::from_fn(|i| ((k * 37 + i * 13 + i * k) % 256) as u8)
+    }
+
+    fn verify() {
+        let mut points = 0;
+        let mut products = 0;
+        for t in EIGHT_TORSION {
+            for p in [t, G + t, G.mul_clamped(bytes(points)) + t] {
+                let a = CompactTable::control(&p);
+                let b = CompactTable::create(&p);
+                assert_eq!(a.0, b.0);
+                for k in 0..64 {
+                    let s = match k {
+                        0 => [0; 32],
+                        1 => [0xff; 32],
+                        2 => [0x78; 32],
+                        3 => [0x88; 32],
+                        _ => bytes(k + 13 * points),
+                    };
+                    let expected = p.mul_clamped(s);
+                    assert_eq!(a.mul_base_clamped(s), expected);
+                    assert_eq!(b.mul_base_clamped(s), expected);
+                    products += 1;
+                }
+                points += 1;
+            }
+        }
+        println!("PASS points={points} entries={} products={products}", points * ROWS * 8);
+    }
+
+    #[inline(never)]
+    fn time(setup: Setup, points: &[EdwardsPoint], count: usize, repeat: usize) -> u128 {
+        let start = Instant::now();
+        for i in 0..repeat {
+            let table = setup(black_box(&points[i % points.len()]));
+            black_box(&table);
+            for j in 0..count {
+                black_box(table.mul_base_clamped(black_box(bytes(i * 8 + j))));
+            }
+        }
+        start.elapsed().as_nanos()
+    }
+
+    pub(super) fn run() {
+        verify();
+        let a = CompactTable::control;
+        let b = CompactTable::create;
+        for seed in [17, 73] {
+            let points: Vec<_> = (0..16).map(|i| G.mul_clamped(bytes(seed + i))).collect();
+            for count in [0, 2, 8] {
+                let repeat = 64 / (count + 1);
+                for _ in 0..3 {
+                    black_box(time(a, &points, count, repeat));
+                    black_box(time(b, &points, count, repeat));
+                }
+                for i in 0..32 {
+                    let first = (i + i / 2 + seed / 32) % 2 == 0;
+                    let (x, y, order): (Setup, Setup, _) = if first { (a, b, "AB") } else { (b, a, "BA") };
+                    let u = time(x, &points, count, repeat);
+                    let v = time(y, &points, count, repeat);
+                    let (old, new) = if first { (u, v) } else { (v, u) };
+                    println!("BLOCK {seed} {count} {i} {order} {repeat} {old} {new}");
+                }
+            }
+        }
+    }
+}
+
+fn main() {
+    compact::run();
+}

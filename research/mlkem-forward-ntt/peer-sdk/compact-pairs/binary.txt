@@ -1,0 +1,1 @@
+ddc9616597c96745517f9f855208fa0fd82f612290bae66edf1f2f3f24e619e5  target/release/compact-validation

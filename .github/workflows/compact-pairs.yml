@@ -1,0 +1,72 @@
+name: Reproduce Compact X25519 setup and release checks
+on:
+  push:
+    branches: [research/030-compact-pairs-47dc6311]
+    paths:
+      - ".github/workflows/compact-pairs.yml"
+      - "research/mlkem-forward-ntt/peer-sdk/compact-pairs/**"
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 32
+    env:
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+      RUSTFLAGS: "-D warnings"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        id: py
+        with:
+          python-version: "3.14.7"
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: clippy,rustfmt
+      - name: Run the paired release benchmark against the previous SDK
+        shell: bash
+        env:
+          QPERIAPT_PYTHON: ${{ steps.py.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "e8cd1aa9130f826fe3525fee7722504d5fbd26cb"
+          test "$(git rev-parse HEAD^^)" = "47dc63113b5e5a846f072eac0fea76dab309c3c1"
+          out="$RUNNER_TEMP/record"
+          dir="research/mlkem-forward-ntt/peer-sdk/compact-pairs"
+          bench="$RUNNER_TEMP/compact"
+          mkdir "$out"
+          git rev-parse HEAD HEAD^ HEAD^^ HEAD^{tree} | tee "$out/revisions.txt"
+          git show HEAD^^:crates/q-periapt-sdk/src/lib.rs > "$RUNNER_TEMP/control.rs"
+          lscpu > "$out/cpu.txt"
+          uname -m
+          rustc -vV | tee "$out/compiler.txt"
+          sh artifact/python-run.sh "$dir/build.py" "$RUNNER_TEMP/control.rs" crates/q-periapt-sdk/src/lib.rs "$bench" | tee "$out/inputs.txt"
+          cargo build --release --locked --manifest-path "$bench/Cargo.toml" --target-dir "$bench/target"
+          (cd "$bench/target/release"; sha256sum compact-validation) | tee "$out/binary.txt"
+          "$bench/target/release/compact-validation" | tee "$out/raw.log"
+          sh artifact/python-run.sh "$dir/replay.py" "$out/raw.log" | tee "$out/results.txt"
+      - name: Test the locked SDK with the opt-in peer path
+        shell: bash
+        env:
+          QPERIAPT_PYTHON: ${{ steps.py.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          cargo fmt -p q-periapt-sdk -- --check
+          cargo test --locked --release -p q-periapt-sdk --features prepared-peer
+          cargo clippy --locked --release -p q-periapt-sdk --features prepared-peer --all-targets -- -D warnings
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: compact-x25519-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/record/
+          if-no-files-found: error
