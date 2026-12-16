@@ -25,6 +25,7 @@ REPOSITORY_ROOT = ARTIFACT_DIR.parent
 QUERY_DIR = ARTIFACT_DIR / "codeql-rust-quality"
 EXTRACTED_PATHS_QUERY = QUERY_DIR / "ExtractedPaths.ql"
 METRICS_QUERY = QUERY_DIR / "Metrics.ql"
+COMBINED_QUERY = QUERY_DIR / "Combined.ql"
 UNRESOLVED_MACROS_QUERY = QUERY_DIR / "UnresolvedMacros.ql"
 FIXED_CODEQL_BINARY = pathlib.Path(
     "/opt/hostedtoolcache/CodeQL/2.27.7/x64/codeql/codeql"
@@ -725,12 +726,12 @@ def _run_query(
             ],
             timeout_seconds=(
                 CODEQL_METRICS_TIMEOUT_SECONDS
-                if query == METRICS_QUERY
+                if query in (METRICS_QUERY, COMBINED_QUERY)
                 else CODEQL_COMMAND_TIMEOUT_SECONDS
             ),
             timeout_policy=(
                 TimeoutPolicy.LONG_ANALYSIS
-                if query == METRICS_QUERY
+                if query in (METRICS_QUERY, COMBINED_QUERY)
                 else TimeoutPolicy.STANDARD
             ),
             maximum_bytes=MAX_CODEQL_QUERY_DIAGNOSTIC_BYTES,
@@ -756,10 +757,11 @@ def _run_query(
     _revalidate_fixed_codeql_bindings(bindings)
 
 
-def _decode_query(
+def _decode_results(
     bindings: _FixedCodeQLPathBindings,
     bqrs: pathlib.Path,
-) -> list[list[object]]:
+    names: frozenset[str],
+) -> dict[str, list[list[object]]]:
     _revalidate_fixed_codeql_bindings(bindings)
     try:
         result = capture_stdout(
@@ -791,16 +793,42 @@ def _decode_query(
         raise CodeQLRustQualityError(
             "CodeQL query result is not strict UTF-8 JSON"
         ) from exc
-    if not isinstance(decoded, dict) or set(decoded) != {"#select"}:
+    if not isinstance(decoded, dict) or set(decoded) != names:
         raise CodeQLRustQualityError("CodeQL query result has an unexpected result set")
-    selected = decoded["#select"]
-    if not isinstance(selected, dict) or not isinstance(selected.get("tuples"), list):
-        raise CodeQLRustQualityError("CodeQL query result has no tuple list")
-    tuples = selected["tuples"]
-    if not all(isinstance(row, list) for row in tuples):
-        raise CodeQLRustQualityError("CodeQL query result contains a malformed tuple")
+    results = {}
+    for name, selected in decoded.items():
+        if not isinstance(selected, dict) or not isinstance(selected.get("tuples"), list):
+            raise CodeQLRustQualityError("CodeQL query result has no tuple list")
+        tuples = selected["tuples"]
+        if not all(isinstance(row, list) for row in tuples):
+            raise CodeQLRustQualityError("CodeQL query result contains a malformed tuple")
+        results[name] = tuples
     _revalidate_fixed_codeql_bindings(bindings)
-    return tuples
+    return results
+
+
+def _decode_query(
+    bindings: _FixedCodeQLPathBindings,
+    bqrs: pathlib.Path,
+) -> list[list[object]]:
+    return _decode_results(bindings, bqrs, frozenset({"#select"}))["#select"]
+
+
+def _decode_combined(
+    bindings: _FixedCodeQLPathBindings,
+    bqrs: pathlib.Path,
+) -> dict[str, list[list[object]]]:
+    # Retain duplicates and original row order for all downstream validators.
+    tables = {"extractedPaths": ("ExtractedPaths", 1), "metrics": ("Metrics", 2),
+              "#select": ("MacroCalls", 7)}
+    decoded = _decode_results(bindings, bqrs, frozenset(tables))
+    result = {}
+    for key, (name, width) in tables.items():
+        rows = decoded[key]
+        if not rows or any(len(row) != width for row in rows):
+            raise CodeQLRustQualityError(f"missing or malformed {name} rows")
+        result[name] = rows
+    return result
 
 
 def _parse_extracted_paths(rows: Sequence[Sequence[object]]) -> frozenset[str]:

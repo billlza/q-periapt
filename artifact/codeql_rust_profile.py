@@ -265,12 +265,23 @@ def collect_quality(run: ProfileRun, compiled: dict[str, str], source: dict[str,
     bindings = quality._open_fixed_codeql_bindings(host=run.configuration.platform)
     rows = {}
     try:
-        for name in ("ExtractedPaths", "Metrics", "MacroCalls"):
-            query = run.root / "artifact/codeql-rust-quality" / (name + ".ql")
-            bqrs = run.output / (name + ".bqrs")
-            quality._run_query(bindings, query, bqrs)
-            rows[name] = quality._decode_query(bindings, bqrs)
-            sdk.write_json(run.evidence / (name + ".json"), rows[name])
+        if profile == "macos":
+            bqrs = run.output / "Combined.bqrs"
+            started = time.monotonic()
+            quality._run_query(bindings, quality.COMBINED_QUERY, bqrs)
+            rows = quality._decode_combined(bindings, bqrs)
+            for name, values in rows.items():
+                sdk.write_json(run.evidence / (name + ".json"), values)
+            print(f"Quality Combined including decode took {time.monotonic() - started:.3f}s", flush=True)
+        else:
+            for name in ("ExtractedPaths", "Metrics", "MacroCalls"):
+                query = run.root / "artifact/codeql-rust-quality" / (name + ".ql")
+                bqrs = run.output / (name + ".bqrs")
+                started = time.monotonic()
+                quality._run_query(bindings, query, bqrs)
+                rows[name] = quality._decode_query(bindings, bqrs)
+                sdk.write_json(run.evidence / (name + ".json"), rows[name])
+                print(f"Quality {name} including decode took {time.monotonic() - started:.3f}s", flush=True)
     finally:
         quality._close_fixed_codeql_bindings(bindings)
     paths = quality._parse_extracted_paths(rows["ExtractedPaths"])
