@@ -38,13 +38,21 @@ static MLK_INLINE int mlk_poly_frombytes_native(int16_t a[256], const uint8_t in
 }
 #endif
 
+#ifdef QPN_VBMI_SAMPLE
+#include "public_sampler.h"
+#endif
+
 static MLK_INLINE int mlk_rej_uniform_native(int16_t *r, unsigned len,
                                              const uint8_t *buf, unsigned buflen)
 {
     /* The vendor sampler accepts only complete blocks. Its C tail remains
      * identical to the baseline for partially filled public polynomials. */
     if (len != MLKEM_N || buflen % 12 != 0) return MLK_NATIVE_FUNC_FALLBACK;
+#ifdef QPN_VBMI_SAMPLE
+    return (int)qpn_sample_public(r, buf, buflen);
+#else
     return (int)mlk_rej_uniform_avx2_asm(r, buf, buflen, mlk_rej_uniform_table);
+#endif
 }
 
 static MLK_INLINE int mlk_poly_reduce_native(int16_t p[256])
