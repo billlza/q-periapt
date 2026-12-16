@@ -408,6 +408,23 @@ class RustProfileTests(unittest.TestCase):
     def test_clang_selection_preserves_multicall_symlink_name(self) -> None:
         self._check_clang_selection(symlink=True)
 
+    def test_only_native_cargo_checks_trim_temporary_build_outputs(self) -> None:
+        for profile in ("native", "macos", "windows", "wasm"):
+            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as temporary:
+                base = Path(temporary)
+                settings = dict(CARGO_INCREMENTAL="1", CARGO_PROFILE_DEV_DEBUG="2",
+                                RUSTFLAGS="-D warnings", CARGO_PROFILE_DEV_OVERFLOW_CHECKS="true",
+                                CARGO_PROFILE_DEV_DEBUG_ASSERTIONS="true")
+                run = ProfileRun(base, base / "run", Path(sys.executable), settings.copy(),
+                                 host=profile_module.profile_host(profile))
+                with mock.patch.object(profile_module.quality, "require_repository_target_absent",
+                                       side_effect=RuntimeError("preparation boundary")):
+                    with self.assertRaisesRegex(RuntimeError, "preparation boundary"):
+                        profile_module.prepare(run, profile, "a" * 40)
+                if profile in {"native", "macos"}:
+                    settings.update(CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_DEBUG="0")
+                self.assertEqual(run.environment, settings)
+
     def test_extraction_inputs_survive_quality_failure_without_certifying_profile(self) -> None:
         for name, passed in ((name, passed) for name in ("native", "macos") for passed in (False, True)):
             with self.subTest(profile=name, passed=passed), tempfile.TemporaryDirectory() as temporary:
@@ -431,6 +448,8 @@ class RustProfileTests(unittest.TestCase):
                 option = "CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET_DIR"
                 def command(label, *_args, **_kwargs):
                     self.assertNotIn(option, run.environment)
+                    self.assertEqual(run.environment["CARGO_INCREMENTAL"], "0")
+                    self.assertEqual(run.environment["CARGO_PROFILE_DEV_DEBUG"], "0")
                     return {
                         "codeql-version": b"2.27.7\n",
                         "rust-version": ("rustc 1.99.0 (b940084d7 2026-09-28)\nhost: " + run.configuration.compiler_host + "\n").encode(),
@@ -636,6 +655,29 @@ class RustProfileTests(unittest.TestCase):
             self.assertIn("--threads=2", argv)
             self.assertIn("--ram=5500", argv)
             self.assertNotIn("--ram=14000", argv)
+            self.assertEqual(command.call_args.kwargs, {
+                "seconds": 1800, "timeout_policy": profile_module.TimeoutPolicy.LONG_ANALYSIS,
+            })
+
+    @unittest.skipUnless(os.name == "posix", "executable database fixture requires POSIX")
+    def test_only_macos_database_creation_gets_the_extended_deadline(self) -> None:
+        for host, expected in (("darwin", 1800), ("linux", 900)):
+            with self.subTest(host=host), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                self._copy_latency_fixture(root)
+                launcher = root / "database-fixture"
+                launcher.write_text(
+                    "#!" + sys.executable + "\nimport sys\n"
+                    "sys.exit(0 if sys.argv[1:3] == ['database', 'create'] else 1)\n"
+                )
+                launcher.chmod(0o700)
+                run = ProfileRun(root, root / "run", launcher, dict(os.environ), host=host)
+                extract_database(run, root / "database-cluster/rust")
+                run.command("ordinary", [sys.executable, "-c", "pass"])
+                for label, limit in (("extract", expected), ("ordinary", 900)):
+                    for suffix in (".started.json", ".json"):
+                        receipt = json.loads((run.evidence / (label + suffix)).read_text())
+                        self.assertEqual(receipt["maximum_seconds"], limit)
 
     def test_macos_rejects_an_intel_compiler_before_fetch_or_extraction(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
