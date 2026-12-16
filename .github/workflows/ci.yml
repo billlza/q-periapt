@@ -3015,16 +3015,25 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            artifact
+            formal
       - name: Verify binding proof assumptions and statements
         run: sh artifact/python-run.sh artifact/easycrypt_binding_contract.py
-      - name: Inspect the runner's built-in Docker builder
-        run: docker buildx inspect default
+      - name: Use the runner's built-in BuildKit and Dockerfile frontend
+        run: |
+          set -euo pipefail
+          docker buildx inspect default
+          test "$(head -n 1 formal/Dockerfile)" = '# syntax=docker/dockerfile:1'
+          tail -n +2 formal/Dockerfile > "$RUNNER_TEMP/EasyCrypt.Dockerfile"
+          sha256sum formal/Dockerfile "$RUNNER_TEMP/EasyCrypt.Dockerfile"
       - name: Build the pinned EasyCrypt image (layer-cached)
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
           builder: default
-          file: formal/Dockerfile
+          file: ${{ runner.temp }}/EasyCrypt.Dockerfile
           tags: q-periapt-ec:ci
           load: true
           cache-from: type=gha
