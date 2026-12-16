@@ -1,0 +1,5 @@
+# Consumer-level type checks
+
+On rustc 1.98.1, compile six isolated consumer functions with and without the prepared-peer feature. The one-shot call compiles in both configurations. Without opt-in the preparation method is absent. With opt-in, sharing the object is allowed. Moving either owner before the last use must fail with E0505. Substituting a key at encapsulation must fail with E0061.
+
+From this directory run `python3 -I -S -B check.py DEFAULT_RLIB PREPARED_RLIB` with the two release artifacts and their dependency folders intact. Obtain the paths from Cargo's compiler-artifact JSON output for q-periapt-sdk using the same toolchain. Use `cargo +1.98.1 build --locked --release -p q-periapt-sdk --message-format=json` and repeat with `--features prepared-peer,sealed-operations`. The script only emits metadata and checks diagnostic codes. This local run used the same [offline lock snapshot](../20261216-apple/offline-lock.txt) as the timing suite. The default library is from 9496ec99. The opt-in library includes 17fa80c1. The public Rust signatures are identical across those two revisions.
