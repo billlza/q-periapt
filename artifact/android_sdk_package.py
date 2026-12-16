@@ -167,13 +167,14 @@ def run(args: list[str], log: Path, cwd: Path, env: dict, *, retry_classpath_dow
                 write_command_log(descriptor, f"{log.name}-attempt-{attempt}", result.stdout, result.stderr,
                                   {"argv": args, "cwd": str(cwd), "returncode": result.returncode,
                                    "timeout_seconds": remaining, "attempt": attempt})
-            # Match the Kotlin classpath backoff. The previous 10/20 s waits
-            # exhausted all three attempts within one minute of a Central 429.
-            pause = 30 if attempt == 1 else 90
             if (not retry_classpath_download or result.returncode != 1 or attempt == 3
                     or stdout_remaining <= 0 or stderr_remaining <= 0
-                    or not retryable_maven_classpath_failure(result.stdout, result.stderr)
-                    or deadline - time.monotonic() <= pause + 1):
+                    or not retryable_maven_classpath_failure(result.stdout, result.stderr)):
+                break
+            # Gradle omits Retry-After. Central still returned 429 after 140 s
+            # on the 30/90 schedule. Space out the last attempt in the same budget.
+            pause = 30 if attempt == 1 else 240
+            if deadline - time.monotonic() <= pause + 1:
                 break
             time.sleep(pause)
         write_command_log(descriptor, log.name, result.stdout, result.stderr,

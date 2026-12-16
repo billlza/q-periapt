@@ -646,6 +646,7 @@ FRAMEWORK_PROBES = (
     ("decrypt-after", ("getprop", "vold.decrypt")),
 )
 FRAMEWORK_STABLE_SECONDS = 5
+FRAMEWORK_16K_PREINSTALL_STABLE_SECONDS = 35
 FRAMEWORK_STABLE_SAMPLES = 3
 FRAMEWORK_QUERY_MAX_BYTES = 16384
 
@@ -4166,6 +4167,7 @@ def _wait_framework_ready(
     capability: runtime_state.AndroidCommandCapability,
     *, timeout_seconds: int,
     previous_boot_id: str | None = None,
+    preinstall: bool = False,
 ) -> BoundedResult:
     """Admit one owned emulator after a bounded, stable service observation."""
     _require(capability.device_kind == "emulator", "framework readiness requires an owned emulator")
@@ -4187,6 +4189,14 @@ def _wait_framework_ready(
     process = _same_receipt_process(receipt)
     _require(process is not None and context.backend is not None and process.executable == context.backend,
              "framework readiness requires the receipt-bound live backend")
+    stable_window = FRAMEWORK_STABLE_SECONDS
+    # The API 35 x86 16K system_server died 32 s after boot completion
+    # even after all services passed the short readiness check. Observe
+    # one continuous incarnation before install, under the same deadline.
+    if (preinstall and receipt.adb_profile == "linux-system" and receipt.device_abi == "x86_64"
+            and runtime_state.owned_avd_profile(receipt.adb_profile, receipt.device_abi,
+                                                receipt.avd_name) == "api35-16k"):
+        stable_window = FRAMEWORK_16K_PREINSTALL_STABLE_SECONDS
     identity: tuple[str, int, int] | None = None
     stable_since: float | None = None
     consecutive = 0
@@ -4266,7 +4276,7 @@ def _wait_framework_ready(
         }, sort_keys=True), flush=True)
         if now >= deadline:
             break
-        if consecutive >= FRAMEWORK_STABLE_SAMPLES and stable_seconds >= FRAMEWORK_STABLE_SECONDS:
+        if consecutive >= FRAMEWORK_STABLE_SAMPLES and stable_seconds >= stable_window:
             return BoundedResult(0, b"ready\n")
         time.sleep(min(1.0, deadline - now))
     print("ANDROID_FRAMEWORK_READINESS_DEADLINE", flush=True)
@@ -4943,7 +4953,7 @@ def invoke_operation(
             layout, capability, operation=operation, timeout_seconds=timeout
         )
     if spec.mode == "framework-readiness":
-        return _wait_framework_ready(layout, capability, timeout_seconds=timeout)
+        return _wait_framework_ready(layout, capability, timeout_seconds=timeout, preinstall=True)
     if spec.mode == "emulator-gc-preparation":
         return _prepare_16k_emulator_gc(layout, capability, timeout_seconds=timeout)
     if spec.mode == "package-state":
