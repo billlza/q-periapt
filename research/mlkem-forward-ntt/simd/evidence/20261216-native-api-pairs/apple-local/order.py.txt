@@ -1,0 +1,36 @@
+"""Check whether the paired result changes when either implementation runs first."""
+import csv
+from collections import defaultdict
+from hashlib import sha256
+from pathlib import Path
+from statistics import median
+root = Path(__file__).resolve().parent
+raw = (root / "blocks.csv").read_bytes()
+if sha256(raw).hexdigest() != "c39d6f2883cc0b9c7bc6d1f70787460bf02bac54d7afec4c14551b1be69cf24c":
+    raise ValueError("original Apple Silicon timing digest differs")
+
+groups = defaultdict(list)
+keys = set()
+for row in csv.DictReader(raw.decode("ascii").splitlines()):
+    key = int(row["seed"]), int(row["level"]), row["op"]
+    block = int(row["block"])
+    if (key,block) in keys or not (0 <= block < 32) or int(row["calls"]) != 512:
+        raise ValueError("unexpected block")
+    keys.add((key,block))
+    first = row["q_first"]
+    if first not in ("true","false"):
+        raise ValueError("unknown order")
+    q, rc = int(row["q_ns"]), int(row["rustcrypto_ns"])
+    if min(q,rc) <= 0:
+        raise ValueError("invalid time")
+    groups[key + (first,)].append(rc/q)
+expected = {(s,n,op,b) for s in (203038,203039) for n in (512,768,1024)
+            for op in ("keygen","encap","decap") for b in ("true","false")}
+if set(groups) != expected or {len(g) for g in groups.values()} != {16}:
+    raise ValueError("incomplete or unbalanced ordering")
+with (root/"order-summary.csv").open("w",newline="",encoding="ascii") as f:
+    writer = csv.writer(f,lineterminator="\n")
+    writer.writerow(["seed","level","operation","q_first","blocks","median_rc_over_q","q_wins"])
+    for k,v in sorted(groups.items()):
+        writer.writerow([*k,len(v),median(v),sum(x>1 for x in v)])
+print((root/"order-summary.csv").read_text(),end="")

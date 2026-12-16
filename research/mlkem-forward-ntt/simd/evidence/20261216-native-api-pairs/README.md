@@ -18,6 +18,10 @@ The native arm64 build selected mlkem-native 2.1.0 with Armv8.4-A arithmetic and
 
 Each range spans the two ordering seeds. For each seed and operation the time is the median batch duration divided by 512. The speed ratio is the median of the 32 within-block RustCrypto / Q-Periapt duration ratios. The native interface used less time in all 576 pairs. These are repeated observations on one machine, without CPU affinity or fixed frequency. The ranges are descriptive.
 
+## Effect of measurement order
+
+Splitting the original blocks by which implementation ran first preserves the direction in all 36 groups. Each seed, parameter set and operation has 16 native-first and 16 RustCrypto-first blocks. For ML-KEM-768, the group medians span 1.995–2.021× for key generation, 1.308–1.326× for encapsulation and 1.456–1.503× for decapsulation. These groups reuse the same 576 pairs. Run `python3 -I -S apple-local/order.py.txt` to verify the input digest and reproduce the [order breakdown](apple-local/order-summary.csv).
+
 ## Comparison boundary
 
 Both APIs run in one optimized executable with ThinLTO, one codegen unit and overflow checks. RustCrypto uses the default allocator, hazmat for deterministic encapsulation, and zeroize. Both receive the same 32 fixed public test inputs per parameter set. The harness checks public keys, ciphertexts, shared secrets and successful decapsulation before timing. The seeds 203038 and 203039 control execution order only. For each cell, 16 blocks run Q-Periapt first and 16 run RustCrypto first. Each timed batch follows 64 warm-up operations. Random-number generation, I/O and fixture construction are outside the timed interval.
