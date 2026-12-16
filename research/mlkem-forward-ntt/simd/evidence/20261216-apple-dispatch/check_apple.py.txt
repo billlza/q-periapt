@@ -1,0 +1,68 @@
+"""Run public ACVP vectors through a release sys rlib, offline."""
+from pathlib import Path
+import hashlib, json, os, subprocess, sys, tempfile
+root=Path(sys.argv[1]).resolve()
+out=Path(__file__).resolve().parent
+expected=json.loads((out/'apple-files.json').read_bytes())
+for p,h in expected.items():
+    b=(root/p).read_bytes()
+    if hashlib.sha1(f'blob {len(b)}\0'.encode()+b).hexdigest()!=h:
+        raise ValueError("source does not match "+p)
+print("Verified sys and ACVP Git blobs:",len(expected),flush=True)
+release=root/'target/release'
+rlib=release/'libq_periapt_mlkem_native_sys.rlib'
+def digest(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+print('sys rlib sha256',digest(rlib),flush=True)
+with tempfile.TemporaryDirectory() as tmp:
+    work=Path(tmp)
+    program="""use q_periapt_mlkem_native_sys::{MlKem512, MlKem768, MlKem1024, active_implementation_id, Error};
+fn take<const N:usize>(s:&mut &[u8])->[u8;N] {
+    let (v, tail)=s.split_at(N);
+    *s=tail;
+    v.try_into().unwrap()
+}
+fn main() -> Result<(),Error> {
+  println!("{}",active_implementation_id());
+"""
+    for level in [512,768,1024]:
+        path=root/f'crates/q-periapt-backends/vectors/acvp-ml-kem-{level}.json'
+        data=json.loads(path.read_bytes())
+        inputs=bytearray()
+        for name,fields,n in [('keyGen',['d','z','ek','dk'],25),('encap',['ek','m','c','k'],25),('decap',['dk','c','k'],10)]:
+            assert len(data[name])==n
+            for item in data[name]:
+                for field in fields:
+                    inputs+=bytes.fromhex(item[field])
+        (work/f'{level}.bin').write_bytes(inputs)
+        program+="""
+  {
+    type K = MlKemLEVEL;
+    let s=&mut &include_bytes!("LEVEL.bin")[..];
+    for _ in 0..25 {
+        let mut pk = [0u8;K::PUBLIC_KEY_LEN];
+        let mut dk = [0u8;K::DECAPSULATION_KEY_LEN];
+        K::keypair_derand(&take(s), &mut pk,&mut dk)?;
+        assert_eq!(pk,take(s));
+        assert_eq!(dk,take(s));
+    }
+    for _ in 0..25 {
+        let mut ct=[0u8;K::CIPHERTEXT_LEN];
+        let mut k=[0u8;32];
+        K::encapsulate_derand(&take(s),&take(s),&mut ct,&mut k)?;
+        assert_eq!(ct,take(s));
+        assert_eq!(k,take(s));
+    }
+    for _ in 0..10 {
+        let mut k=[0u8;32];
+        K::decapsulate(&take(s),&take(s),&mut k)?;
+        assert_eq!(k,take(s));
+    }
+    assert!(s.is_empty());
+    println!("ML-KEM-LEVEL 25 key generation + 25 encapsulation + 10 decapsulation passed");
+  }
+""".replace('LEVEL',str(level))
+    program+='  Ok(())\n}\n'
+    (work/'check.rs').write_text(program)
+    subprocess.run(['rustc','+1.98.1','--edition=2021','-Dwarnings','-C','opt-level=3','-C','lto=thin','-C','codegen-units=1','-C','overflow-checks=yes','-L','dependency='+str(release/'deps'),'--extern','q_periapt_mlkem_native_sys='+str(rlib),'check.rs','-o','check'],cwd=work,check=True)
+    subprocess.run([str(work/'check')],cwd=work,check=True)

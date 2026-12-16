@@ -1,0 +1,80 @@
+......................................E.......E.EEE..E
+======================================================================
+ERROR: test_paper_snapshots_preserve_the_full_extraction_and_current_source_inventory (test_codeql_rust_quality.CodeQLRustQualityTests.test_paper_snapshots_preserve_the_full_extraction_and_current_source_inventory)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "$ROOT/artifact/test_codeql_rust_quality.py", line 1802, in test_paper_snapshots_preserve_the_full_extraction_and_current_source_inventory
+    tracked = codeql_rust_quality.tracked_rust_paths()
+  File "$ROOT/artifact/codeql_rust_quality.py", line 605, in tracked_rust_paths
+    raise CodeQLRustQualityError(
+    ...<2 lines>...
+    )
+codeql_rust_quality.CodeQLRustQualityError: tracked Rust source count must be 1269, got 1270
+
+======================================================================
+ERROR: test_reference_recovery_inventory_requires_each_new_source (test_codeql_rust_quality.CodeQLRustQualityTests.test_reference_recovery_inventory_requires_each_new_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "$ROOT/artifact/test_codeql_rust_quality.py", line 2353, in test_reference_recovery_inventory_requires_each_new_source
+    tracked = sorted(codeql_rust_quality.tracked_rust_paths())
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "$ROOT/artifact/codeql_rust_quality.py", line 605, in tracked_rust_paths
+    raise CodeQLRustQualityError(
+    ...<2 lines>...
+    )
+codeql_rust_quality.CodeQLRustQualityError: tracked Rust source count must be 1269, got 1270
+
+======================================================================
+ERROR: test_same_count_archive_substitution_is_rejected (test_codeql_rust_quality.CodeQLRustQualityTests.test_same_count_archive_substitution_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "$ROOT/artifact/test_codeql_rust_quality.py", line 1827, in test_same_count_archive_substitution_is_rejected
+    tracked = codeql_rust_quality.tracked_rust_paths()
+  File "$ROOT/artifact/codeql_rust_quality.py", line 605, in tracked_rust_paths
+    raise CodeQLRustQualityError(
+    ...<2 lines>...
+    )
+codeql_rust_quality.CodeQLRustQualityError: tracked Rust source count must be 1269, got 1270
+
+======================================================================
+ERROR: test_tracked_inventory_is_nonempty_and_nul_terminated (test_codeql_rust_quality.CodeQLRustQualityTests.test_tracked_inventory_is_nonempty_and_nul_terminated)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "$ROOT/artifact/test_codeql_rust_quality.py", line 1492, in test_tracked_inventory_is_nonempty_and_nul_terminated
+    tracked = codeql_rust_quality.tracked_rust_paths()
+  File "$ROOT/artifact/codeql_rust_quality.py", line 605, in tracked_rust_paths
+    raise CodeQLRustQualityError(
+    ...<2 lines>...
+    )
+codeql_rust_quality.CodeQLRustQualityError: tracked Rust source count must be 1269, got 1270
+
+======================================================================
+ERROR: test_tracked_inventory_still_rejects_missing_or_added_lifecycle_sources (test_codeql_rust_quality.CodeQLRustQualityTests.test_tracked_inventory_still_rejects_missing_or_added_lifecycle_sources)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "$ROOT/artifact/test_codeql_rust_quality.py", line 1901, in test_tracked_inventory_still_rejects_missing_or_added_lifecycle_sources
+    tracked = sorted(codeql_rust_quality.tracked_rust_paths())
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "$ROOT/artifact/codeql_rust_quality.py", line 605, in tracked_rust_paths
+    raise CodeQLRustQualityError(
+    ...<2 lines>...
+    )
+codeql_rust_quality.CodeQLRustQualityError: tracked Rust source count must be 1269, got 1270
+
+======================================================================
+ERROR: test_witness_handoff_inventory_requires_each_new_source (test_codeql_rust_quality.CodeQLRustQualityTests.test_witness_handoff_inventory_requires_each_new_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "$ROOT/artifact/test_codeql_rust_quality.py", line 2135, in test_witness_handoff_inventory_requires_each_new_source
+    tracked = sorted(codeql_rust_quality.tracked_rust_paths())
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "$ROOT/artifact/codeql_rust_quality.py", line 605, in tracked_rust_paths
+    raise CodeQLRustQualityError(
+    ...<2 lines>...
+    )
+codeql_rust_quality.CodeQLRustQualityError: tracked Rust source count must be 1269, got 1270
+
+----------------------------------------------------------------------
+Ran 54 tests in 1.150s
+
+FAILED (errors=6)

@@ -1,0 +1,13 @@
+test_candidate_feature_cannot_become_default_or_gain_an_alias (test_mlkem_source_profiles.MlKemSourceProfilesTests.test_candidate_feature_cannot_become_default_or_gain_an_alias) ... ok
+test_development_inputs_and_released_profiles_are_disjoint (test_mlkem_source_profiles.MlKemSourceProfilesTests.test_development_inputs_and_released_profiles_are_disjoint) ... ok
+test_every_sdk_source_byte_is_closed_including_tests_and_cpu_guard (test_mlkem_source_profiles.MlKemSourceProfilesTests.test_every_sdk_source_byte_is_closed_including_tests_and_cpu_guard) ... ok
+test_extra_sources_shadow_headers_and_non_bytes_are_rejected (test_mlkem_source_profiles.MlKemSourceProfilesTests.test_extra_sources_shadow_headers_and_non_bytes_are_rejected) ... ok
+test_linux_candidate_remains_opt_in_at_each_public_edge (test_mlkem_source_profiles.MlKemSourceProfilesTests.test_linux_candidate_remains_opt_in_at_each_public_edge) ... ok
+test_removing_an_isa_requirement_is_not_an_accepted_candidate (test_mlkem_source_profiles.MlKemSourceProfilesTests.test_removing_an_isa_requirement_is_not_an_accepted_candidate) ... ok
+test_unknown_profiles_do_not_inherit_sdk_or_historical_trust (test_mlkem_source_profiles.MlKemSourceProfilesTests.test_unknown_profiles_do_not_inherit_sdk_or_historical_trust) ... ok
+test_workspace_members_and_internal_pins_move_as_one_sdk_release (test_mlkem_source_profiles.MlKemSourceProfilesTests.test_workspace_members_and_internal_pins_move_as_one_sdk_release) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.021s
+
+OK
