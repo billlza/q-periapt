@@ -30,7 +30,10 @@ jobs:
           python-version: "3.14.7"
           check-latest: false
           update-environment: false
-      - name: Replay the exact GCC 14.2 archive on an independent Linux host
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Check runtime dispatch and replay both archives on admitted tiers
         env:
           PYTHON: ${{ steps.python.outputs.python-path }}
           EXPECTED_COMMIT: ${{ github.sha }}
@@ -44,14 +47,9 @@ jobs:
           cat /etc/os-release > results/os.txt
           "$PYTHON" -V > results/python.txt
           /usr/bin/cc --version > results/link-driver.txt
-          cd research/mlkem-forward-ntt/simd
-          gzip -dc evidence/20261216-chained-dispatch/standalone.a.gz > standalone.a
-          echo 'bea04abda08a27f1373a32749cc35f8150a1d9258fd700e11a7124a3d141dbaf  standalone.a' | sha256sum -c -
-          for seed in 203032 203033; do
-            "$PYTHON" -IB -Werror matched/verify_archive.py --archive standalone.a --seed "$seed" \
-              > "$GITHUB_WORKSPACE/results/archive-$seed.json"
-          done
-          sha256sum standalone.a > "$GITHUB_WORKSPACE/results/archive.sha256"
+          rustc -vV > results/rustc.txt
+          "$PYTHON" -IB -Werror research/mlkem-forward-ntt/simd/matched/archive_host.py --output results
+          cat results/selected.txt
       - name: Preserve CPU identity and every batch including partial runs
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -59,3 +57,44 @@ jobs:
           name: fixed-archive-${{ matrix.runner }}-${{ github.run_attempt }}
           path: results/
           if-no-files-found: error
+
+  coverage:
+    needs: replay
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: fixed-archive-*-*
+          path: batches
+      - name: Require at least one complete native chained replay for this source
+        env:
+          SOURCE: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          python3 -IB - <<'PYTHON'
+          from pathlib import Path
+          import json, os
+          hosts = set()
+          native = set()
+          for result in Path("batches").glob("*/selected.txt"):
+              folder = result.parent
+              host = folder.name.rsplit("-", 1)[0]
+              if (folder/"revisions.txt").read_text().splitlines()[0] != os.environ["SOURCE"]:
+                  raise ValueError("stale source")
+              target = result.read_text().strip()
+              for name in ("cargo", "standalone"):
+                  for seed in (203032, 203033):
+                      d = json.loads((folder/f"{name}-{seed}.json").read_bytes())
+                      if (d["target"] != target or d["timing"]["seed"] != seed
+                              or d["timing"]["backend_order"][-1] != target
+                              or len(d["timing"]["operations"]) != 9
+                              or any(len(v["batches"]) != 31 for v in d["timing"]["operations"].values())):
+                          raise ValueError("incomplete host measurements")
+              hosts.add(host)
+              if target == "chained":
+                  native.add(host)
+          if len(hosts) != 3 or not native:
+              raise ValueError("need all three hosts and at least one complete AVX-512 run")
+          print("AVX-512 hosts", sorted(native))
+          PYTHON

@@ -67,8 +67,9 @@ def public_keys(libs):
                 q.require(check(key) == -4, "non-canonical public key")
 
 
-def timings(calls, seed):
-    names = list(TIERS)
+def timings(calls, seed, *, names=None):
+    names = list(TIERS) if names is None else names
+    q.require(names in (list(TIERS), ["portable", "avx2"]), "unexpected timing tiers")
     rng = random.Random(seed)
     result = {"seed": seed, "pairs": 31, "calls_per_batch": 512, "backend_order": names,
               "unit": "ns/call including Python FFI", "operations": {}}
@@ -88,7 +89,7 @@ def timings(calls, seed):
             rows.append(row)
             orders.append(order)
         result["operations"][key] = {"orders": orders, "batches": rows,
-                                     "ratios": q.ratios(rows, names, "chained")}
+                                     "ratios": q.ratios(rows, names, names[-1])}
     return result
 
 
