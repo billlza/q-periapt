@@ -1,0 +1,69 @@
+"""Compare changes in paired latency reductions across ML-KEM sizes."""
+import csv
+import hashlib
+import math
+from collections import defaultdict
+from pathlib import Path
+
+root = Path(__file__).resolve().parent
+sources = {
+    "release-builds.csv": "062d57d453d0a1c1f0fa412b043f7cc9833959ab8d7954a3135d7f6f0d349cb1",
+    "x86-operations.csv": "b02d3533cf792828bd34e0caf33157d0331d0b1c7e04865e098c049408aecd8d",
+    "timings.csv": "088190080a6ac744c56f9020a4b55eb3ff8c7f33946d2f44f277c776aa7794f1",
+}
+def check(ok, what):
+    if not ok:
+        raise ValueError(what)
+
+records = defaultdict(dict)
+for name, sha in sources.items():
+    raw = (root / name).read_bytes()
+    check(hashlib.sha256(raw).hexdigest() == sha, name)
+    for r in csv.DictReader(raw.decode("ascii").splitlines()):
+        cpu = r["cpu"]
+        if name == "x86-operations.csv":
+            build = {"cargo": "g13", "standalone": "standalone"}[r["archive"]]
+            check(r["archive_sha256"].startswith({"g13": "ee73d13c43", "standalone": "bea04abda"}[build]), build)
+            host = r["run_id"] + "/" + r["runner"]
+            reduction = float(r["latency_reduction_pct"])
+        else:
+            base, cand = r["baseline"], r["candidate"]
+            if not (base.endswith("avx2") and cand.endswith("chained")):
+                continue
+            check(base.removesuffix("avx2") == cand.removesuffix("chained"), "mismatched tier")
+            if base == "avx2":
+                # The production build job ran GCC 15 on 9V74 and GCC 13 on 8370C.
+                check("9V74" in cpu or "8370C" in cpu, "unknown archive")
+                build = "g15" if "9V74" in cpu else "g13"
+            else:
+                build = base.split("-")[0]
+                check(build in {"g13", "g15"}, build)
+            host = "49719098897/" + r["runner"] if name == "timings.csv" else "original/" + cpu
+            reduction = float(r.get("paired_reduction_pct") or r["median_reduction_pct"])
+        level, op = (r.get("operation") or r["op"]).split("-")
+        check(op in {"keyGen", "encap", "decap"} and math.isfinite(reduction), op)
+        check(int(r.get("pairs") or r["blocks"]) == 31, "block count")
+        cell = records[(name, host, cpu, build, r["seed"], op)]
+        check(level not in cell, "duplicate level")
+        cell[level] = reduction
+
+rows = []
+groups = defaultdict(list)
+for (name, host, cpu, build, seed, op), values in sorted(records.items()):
+    check(set(values) == {"512", "768", "1024"}, "level coverage")
+    a, b, c = [values[k] for k in ("512", "768", "1024")]
+    rows.append([name, host, cpu, build, seed, op, a, b, c, b-a, c-b, c-a])
+    groups[build, "9V74" if "9V74" in cpu else "other"].append((host, a, b, c))
+check(len(records) == 132 and len({r[1] for r in rows}) == 12, "allocation coverage")
+with (root/"level-contrasts.csv").open("w", newline="", encoding="ascii") as fp:
+    w = csv.writer(fp, lineterminator="\n")
+    w.writerow(["source","allocation","cpu","build","seed","operation",
+                "reduction512_pct","reduction768_pct","reduction1024_pct",
+                "768_minus_512_pp","1024_minus_768_pp","1024_minus_512_pp"])
+    w.writerows(rows)
+for key, cells in sorted(groups.items()):
+    delta = [c-a for _,a,b,c in cells]
+    print(*key, "allocations", len({x[0] for x in cells}), "contrasts", len(delta),
+          "positive", sum(d>0 for d in delta), "range_pp", round(min(delta),3), round(max(delta),3),
+          "strictly_increasing", sum(a<b<c for _,a,b,c in cells),
+          "strictly_decreasing", sum(a>b>c for _,a,b,c in cells))

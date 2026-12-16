@@ -12,6 +12,25 @@ Both locked archives were linked on each worker. The driver randomized the order
 
 The chained tier won 108/108 cell medians and 3,343/3,348 paired blocks. Two workers reported the same Xeon model. The lower result previously observed on 9V74 with the GCC 15 build did not recur on either model here. This experiment did not receive a 9V74 allocation and leaves its cause open.
 
+## Where the 9V74 result differs
+
+The improvement shrank with increasing parameter size in all six 9V74 comparisons. Its **ML-KEM-1024 key generation** saved 2.58% and 2.63% relative to AVX2, versus 11.91% and 11.31% for ML-KEM-512. The 1024 result remained faster than AVX2. The same GCC 15 archive showed the opposite direction on four other allocations.
+
+Within each allocation, archive, operation and order seed, subtract the reduction at 512 from the reduction at 1024. These are differences in percentage points (pp). Each input is the median paired improvement for 31 blocks. Individual blocks from different parameter sizes are not paired.
+
+| Build and subset | Allocations | Contrasts | Positive | 1024 minus 512 (pp) | Strictly decreasing across all three sizes |
+|---|---:|---:|---:|---:|---:|
+| GCC 15 on EPYC 9V74 | 1 | 6 | 0 | −9.33 to −5.63 | 6 |
+| GCC 15 on 9V45, 6975P-C and 8573C | 4 | 24 | 24 | +2.07 to +8.91 | 0 |
+| GCC 13 | 11 | 66 | 66 | +3.85 to +10.97 | 0 |
+| Standalone archive | 6 | 36 | 36 | +1.35 to +11.63 | 0 |
+
+The rows share some of the 12 total allocations. The six 9V74 contrasts share one machine, so a second 9V74 allocation should run both archives on that worker. Retain absolute AVX2 and chained times for each operation. A lower percentage gain could come from either side of the ratio. These observations do not isolate a hardware or compiler cause.
+
+### Replay
+
+Run `python3 -I -S levels.py.txt` after the raw block replay. It checks the SHA-256 of the three inputs, the tier labels, cell uniqueness and coverage, and regenerates [all 132 contrasts](level-contrasts.csv). The two earlier CSV inputs are unchanged copies of [release-builds.csv](https://github.com/billlza/q-periapt/blob/9477ae477a1cbefac2536bcc6d881e33cd746917/research/mlkem-forward-ntt/simd/evidence/20261216-platforms/release-builds.csv) and [x86-operations.csv](https://github.com/billlza/q-periapt/blob/9477ae477a1cbefac2536bcc6d881e33cd746917/research/mlkem-forward-ntt/simd/evidence/20261216-platforms/x86-operations.csv). The [original build identities](https://github.com/billlza/q-periapt/tree/9477ae477a1cbefac2536bcc6d881e33cd746917/research/mlkem-forward-ntt/simd/evidence/20261216-platforms/) identify the two production rows with unprefixed tier names.
+
 ## Inputs and replay
 
 The three raw timing files in this directory match all three recorded SHA-256 digests. Run `python3 -I -S analyze.py.txt` here to regenerate `timings.csv` and `summary.csv` without downloading any artifacts.
