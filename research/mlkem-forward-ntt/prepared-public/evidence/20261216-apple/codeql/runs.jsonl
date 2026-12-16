@@ -1,0 +1,4 @@
+{"i": 0, "arm": "A", "flags": {}, "seconds": 17.288874291814864, "logical_bytes": 742373753, "count": 153, "units": "0820ecc65f6f907223484874ed3cd981df160cc202d002fa0ec261a18354c4ed"}
+{"i": 1, "arm": "B", "flags": {"CARGO_INCREMENTAL": "0", "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "0"}, "seconds": 12.584904292132705, "logical_bytes": 315319640, "count": 153, "units": "0820ecc65f6f907223484874ed3cd981df160cc202d002fa0ec261a18354c4ed"}
+{"i": 2, "arm": "B", "flags": {"CARGO_INCREMENTAL": "0", "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "0"}, "seconds": 10.936782083008438, "logical_bytes": 315319640, "count": 153, "units": "0820ecc65f6f907223484874ed3cd981df160cc202d002fa0ec261a18354c4ed"}
+{"i": 3, "arm": "A", "flags": {}, "seconds": 14.241478709038347, "logical_bytes": 742373740, "count": 153, "units": "0820ecc65f6f907223484874ed3cd981df160cc202d002fa0ec261a18354c4ed"}

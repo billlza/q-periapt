@@ -1,0 +1,36 @@
+"""Native proxy for the Windows CLI link step. Use a new build directory per sample."""
+from pathlib import Path
+import json, hashlib, os, subprocess, tempfile, time
+root=Path('ql').resolve()
+out=Path('cli-results')
+out.mkdir()
+target="aarch64-apple-darwin"
+cmd=["cargo","+1.99.1","test","--no-run","-p","q-periapt-cli","--bin","qperiapt","--all-features","--target",target,"--locked","--offline","--message-format=json-render-diagnostics"]
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+meta=dict(rustc=subprocess.check_output(["rustc","+1.99.1","-vV"],text=True),cmd=cmd,lock=sha((root/'Cargo.lock').read_bytes()),source=sha(json.dumps(sorted((str(p.relative_to(root)),sha(p.read_bytes())) for p in root.rglob("*.rs"))).encode()))
+(out/'env.json').write_text(json.dumps(meta,indent=2)+'\n')
+for i,arm in enumerate("ABBA"):
+    with tempfile.TemporaryDirectory(dir=out.resolve()) as tmp:
+        settings={'CARGO_INCREMENTAL':'0','CARGO_PROFILE_DEV_DEBUG':'0','CARGO_PROFILE_TEST_DEBUG':'0'}
+        env=dict(os.environ,CARGO_TARGET_DIR=tmp,RUSTFLAGS='-D warnings',CARGO_NET_OFFLINE='true')
+        for k in settings:env.pop(k,None)
+        if arm=='B':env.update(settings)
+        start=time.monotonic()
+        result=subprocess.run(cmd,cwd=root,capture_output=True,env=env)
+        secs=time.monotonic()-start
+        err=result.stderr.decode().replace(str(root),'$ROOT').replace(str(Path.home()),'$HOME')
+        (out/f'{i}{arm}.log').write_text(err)
+        if result.returncode or 'warning:' in err:raise SystemExit(err[-800:])
+        units=[]
+        for row in result.stdout.splitlines():
+            r=json.loads(row)
+            if r['reason']=='compiler-artifact':
+                units.append([r['package_id'],r['features'],r['target'],{k:r['profile'][k] for k in ('test','debug_assertions','overflow_checks','opt_level')}])
+        data=json.dumps(sorted(units,key=lambda r:json.dumps(r,sort_keys=True)),sort_keys=True).replace(str(root),'$ROOT').replace(str(Path.home()),'$HOME').encode()
+        (out/f'{i}{arm}.json').write_bytes(data)
+        record=dict(i=i,arm=arm,flags=settings if arm=='B' else {},seconds=secs,logical_bytes=sum(p.stat().st_size for p in Path(tmp).rglob('*') if p.is_file()),count=len(units),units=sha(data))
+        if i==0:reference=record['units']
+        if not units or record['units']!=reference:raise ValueError('unit mismatch')
+        print(record,flush=True)
+        with (out/'runs.jsonl').open('a') as f:print(json.dumps(record),file=f)
