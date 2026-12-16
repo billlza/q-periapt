@@ -1,0 +1,11 @@
+   Compiling wait-contract v0.1.0 ($FIXTURE)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.30s
+     Running process_wait.rs (target/debug/deps/process_wait-e9d0add7a6006030)
+
+running 3 tests
+test owned_wait_fixture_process ... ok
+test completed_children_keep_exit_status_and_skip_diagnostic_reads ... ok
+test timeout_keeps_bounded_logs_and_original_error_after_cleanup ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 25.01s
+

@@ -1,0 +1,15 @@
+
+running 1 test
+test completed_children_keep_exit_status_and_skip_diagnostic_reads ... FAILED
+
+failures:
+
+---- completed_children_keep_exit_status_and_skip_diagnostic_reads stdout ----
+Error: Os { code: 17, kind: AlreadyExists, message: "File exists" }
+
+
+failures:
+    completed_children_keep_exit_status_and_skip_diagnostic_reads
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+

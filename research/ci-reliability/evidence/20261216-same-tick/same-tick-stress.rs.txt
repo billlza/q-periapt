@@ -1,0 +1,18 @@
+
+#[test]
+fn concurrent_log_roots() -> Result<()> {
+    let tick = SystemTime::now();
+    let workers: Vec<_> = (0..16).map(|_| std::thread::spawn(move || {
+        (0..64).map(|_| Logs::at(tick)).collect::<Result<Vec<_>>>()
+    })).collect();
+    let mut logs = Vec::new();
+    for w in workers {
+        logs.extend(w.join().map_err(|_| "thread failed")??);
+    }
+    let paths: std::collections::BTreeSet<_> = logs.iter().map(|l| l.0.clone()).collect();
+    assert_eq!(paths.len(), 1024);
+    assert!(paths.iter().all(|p| p.is_dir()));
+    drop(logs);
+    assert!(paths.iter().all(|p| !p.exists()));
+    Ok(())
+}

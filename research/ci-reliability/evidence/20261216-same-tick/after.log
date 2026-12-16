@@ -1,0 +1,8 @@
+
+running 3 tests
+test owned_wait_fixture_process ... ok
+test completed_children_keep_exit_status_and_skip_diagnostic_reads ... ok
+test timeout_keeps_bounded_logs_and_original_error_after_cleanup ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 25.02s
+
