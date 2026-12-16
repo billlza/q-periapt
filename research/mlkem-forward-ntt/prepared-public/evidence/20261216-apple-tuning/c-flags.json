@@ -1,0 +1,18 @@
+{
+  "baseline_portable": [],
+  "baseline_direct": [],
+  "baseline_serial_direct": [],
+  "baseline_paired_direct": [],
+  "host_portable": [
+    "-mcpu=native"
+  ],
+  "host_direct": [
+    "-mcpu=native"
+  ],
+  "host_serial_direct": [
+    "-mcpu=native"
+  ],
+  "host_paired_direct": [
+    "-mcpu=native"
+  ]
+}
