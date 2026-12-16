@@ -770,20 +770,37 @@ jobs:
           esac
           test "$(rustc -vV | sed -n 's/^host: //p')" = "$EXPECTED_RUST_HOST"
           test "$(uname -m)" = "$EXPECTED_UNAME_MACHINE"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/binary-ct"
+          {
+            printf 'commit=%s\ntree=%s\n' "$GITHUB_SHA" "$(git rev-parse 'HEAD^{tree}')"
+            printf 'run=%s\nattempt=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            uname -srm
+            rustc -vV
+          } > "$RUNNER_TEMP/binary-ct/environment.txt"
       - name: Install Valgrind (provides valgrind/memcheck.h for the shim)
         run: bash artifact/ci_apt.sh valgrind
       - name: Build the ct_verify harness (real Memcheck client requests)
         run: cargo build --locked --release -p q-periapt-ctstats --bin ct_verify --features valgrind
       - name: Memcheck — no secret-dependent control flow (hard gate)
-        run: valgrind --error-exitcode=1 --leak-check=no --track-origins=yes ./target/release/ct_verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/binary-ct"
+          valgrind --version >> "$out/environment.txt"
+          sha256sum ./target/release/ct_verify > "$out/binaries.sha256"
+          valgrind --error-exitcode=1 --leak-check=no --track-origins=yes ./target/release/ct_verify 2>&1 | tee "$out/composition.log"
       - name: Build the shipped-backend binary CT probes
         run: cargo build --locked --release -p q-periapt-ctstats --bin ct_decaps_gap --features valgrind
       - name: Memcheck — shipped ML-KEM provider probes (self-validating)
         run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/binary-ct"
           BIN=./target/release/ct_decaps_gap
+          sha256sum "$BIN" >> "$out/binaries.sha256"
           for parameter in 512 768 1024; do
-            control_log="control-$parameter.memcheck.log"
-            probe_log="probe-$parameter.memcheck.log"
+            control_log="$out/control-$parameter.log"
+            probe_log="$out/probe-$parameter.log"
 
             # Negative control: accept only Valgrind's dedicated sentinel plus a positive
             # summary. A crash, tool startup failure, or unrelated exit must fail the gate.
@@ -814,9 +831,27 @@ jobs:
 
             grep 'ERROR SUMMARY' "$control_log" | tail -1
             grep 'ERROR SUMMARY' "$probe_log" | tail -1
-            rm -f "$control_log" "$probe_log"
             echo "ML-KEM-$parameter shipped-provider CT probe passed on ${{ matrix.runner }}"
           done
+          sha256sum --check --strict "$out/binaries.sha256"
+      - name: Verify the active implementations and seal the complete transcript
+        env:
+          GATE_IDENTITY: ${{ matrix.gate_identity }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/binary-ct"
+          sh artifact/verify-binary-ct-record.sh "$out" "$GATE_IDENTITY" | tee "$out/scope.txt"
+          cd "$out"
+          printf 'BINARY_CT_PASS %s\n' "$GATE_IDENTITY" > result.txt
+          sha256sum environment.txt binaries.sha256 scope.txt composition.log control-*.log probe-*.log result.txt > SHA256SUMS
+          sha256sum --check --strict SHA256SUMS
+          cat result.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: binary-ct-${{ matrix.gate_identity }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/binary-ct/
+          if-no-files-found: error
 
   # Candidate evidence is independent of the default portable x86-64 release lane.
   x86-avx2-candidate:
