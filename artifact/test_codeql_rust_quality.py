@@ -2570,8 +2570,9 @@ class CodeQLRustQualityTests(unittest.TestCase):
     def test_checkout_provenance_binds_commit_and_worktree_bytes(self) -> None:
         commit = "a" * 40
         clean = WorktreeInspection(commit=commit, dirty=False, reasons=())
-        with mock.patch.object(codeql_rust_quality, "inspect_worktree", return_value=clean):
+        with mock.patch.object(codeql_rust_quality, "inspect_worktree", return_value=clean) as inspect:
             codeql_rust_quality.require_clean_checkout(commit)
+            inspect.assert_called_once_with(codeql_rust_quality.REPOSITORY_ROOT, parallel_archives=True)
 
         changed = WorktreeInspection(
             commit=commit,

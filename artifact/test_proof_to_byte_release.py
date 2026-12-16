@@ -1524,6 +1524,24 @@ class BoundVerifierWiringTests(unittest.TestCase):
             "gradle test --project-dir bindings/kotlin --no-daemon --warning-mode fail",
             source,
         )
+        init = source.index("      - name: Initialize CodeQL")
+        archive = source.index("          cargo build --locked -p q-periapt-ffi --release --target aarch64-apple-darwin")
+        verify = source.index("          lipo target/release/libq_periapt_ffi_abi2.a -verify_arch arm64")
+        self.assertLess(source.index('          test "$(uname -m)" = arm64'), archive)
+        self.assertLess(archive, verify)
+        self.assertLess(verify, init)
+        self.assertLess(init, source.index("          swift build --build-tests"))
+        kotlin = extract_named_workflow_step(source, "Build the Rust FFI library for Kotlin")
+        self.assertIn("if: matrix.language == 'java-kotlin'", kotlin)
+        self.assertIn("cargo build --locked -p q-periapt-ffi --release", kotlin)
+        self.assertIn('sha256sum target/release/libq_periapt_ffi_abi2.so > "$RUNNER_TEMP/kotlin-ffi.sha256"', kotlin)
+        self.assertLess(source.index(kotlin), init)
+        binding = extract_named_workflow_step(source, "Build Kotlin binding")
+        self.assertLess(init, source.index(binding))
+        check = 'sha256sum --check "$RUNNER_TEMP/kotlin-ffi.sha256"'
+        self.assertEqual(binding.count(check), 2)
+        self.assertLess(binding.index(check), binding.index("gradle test"))
+        self.assertLess(binding.index("gradle test"), binding.rindex(check))
         swift_common = (
             ' --package-path bindings/swift --scratch-path "$codeql_swift_scratch"'
             ' --triple arm64-apple-macosx13.0 -Xlinker -L${{ github.workspace }}/target/release'
