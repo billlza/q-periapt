@@ -1,0 +1,51 @@
+name: Measure canonical public key decoding on the portable SDK path
+on:
+  push:
+    branches: [research/030-portable-public-decode]
+    paths:
+      - .github/workflows/public-decode.yml
+      - research/mlkem-forward-ntt/peer-sdk/public-decode/**
+permissions:
+  contents: read
+jobs:
+  quantify:
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [ubuntu-24.04, ubuntu-24.04-arm]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            crates/q-periapt-backends/vectors
+            crates/q-periapt-mlkem-native-sys
+            research/mlkem-forward-ntt/peer-sdk/public-decode
+      - name: Check outputs and measure each compiler and placement
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          d=research/mlkem-forward-ntt/peer-sdk/public-decode
+          out="$RUNNER_TEMP/portable"
+          mkdir "$out"
+          git rev-parse HEAD HEAD^{tree} | tee "$out/revisions.txt"
+          lscpu > "$out/cpu.txt"
+          sha256sum "$d"/*.py "$d"/driver.c "$d"/decode.h | tee "$out/inputs.sha256"
+          for cc in gcc clang; do
+            for order in AB BA; do
+              python3 -ISB "$d/measure.py" . "$cc" "$order" | tee "$out/$cc-$order.log"
+            done
+            python3 -ISB "$d/replay.py" "$out/$cc-AB.log" "$out/$cc-BA.log" | tee "$out/$cc-summary.txt"
+          done
+          (cd "$out"; sha256sum -- * > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: decode-${{ matrix.host }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/portable/
+          if-no-files-found: error
+          retention-days: 90
