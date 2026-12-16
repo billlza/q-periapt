@@ -83,6 +83,16 @@ jobs:
         env:
           RESULT: ${{ needs.avx512-hosts.result }}
         run: test "$RESULT" = success
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: artifact
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        id: evidence_python
+        with:
+          python-version: "3.14.7"
+          check-latest: false
+          update-environment: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           pattern: forward-ntt-native-avx512-ubuntu-*
@@ -90,8 +100,9 @@ jobs:
       - name: Require native AVX-512 evidence from this revision
         env:
           SOURCE: ${{ github.sha }}
+          QPERIAPT_PYTHON: ${{ steps.evidence_python.outputs.python-path }}
         run: |
-          python3 -IB - <<'PYTHON'
+          sh artifact/python-run.sh - <<'PYTHON'
           import hashlib, json, os
           from pathlib import Path
           native = []
