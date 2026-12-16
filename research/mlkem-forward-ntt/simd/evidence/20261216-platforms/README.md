@@ -19,6 +19,19 @@ Each Rust executable also returned the active chained tier and validated 32 publ
 
 [Earlier AMD run](https://github.com/billlza/q-periapt/actions/runs/49690520103) measured the standalone archive on EPYC 9V45, with 23.34–35.76% lower latency across 18 cells and 558/558 paired wins. The other two allocations on EPYC 7763 stopped at the old AVX-512 admission test, before timing. The new workflow verifies AVX2 on those hosts and still requires a complete native AVX-512 worker.
 
+## Separate operator comparisons
+
+The following changes are incremental and use different controls from the complete tier comparison. Do not sum the gains. The original workers and a replay of the actual aggregation code are in `x86-qualification.tar.xz`.
+
+| Source | CPU | Change | Latency reduction | Wins |
+| --- | --- | --- | ---: | ---: |
+| [250](https://github.com/billlza/q-periapt/actions/runs/49714954716) | EPYC 9V74 | Chained layout vs matched codec | 1.19–2.15% | 270/279 |
+| 250 | Xeon 6975P-C | Chained layout vs matched codec | 3.02–4.48% | 272/279 |
+| [251](https://github.com/billlza/q-periapt/actions/runs/49714953554) | Xeon 8370C | Chained layout vs matched codec | 2.71–5.32% | 275/279 |
+| 251 | Xeon 8370C | Public VBMI sampler vs matched chained layout | 2.22–7.20% | 549/558 |
+
+The other [worker on PR 251](https://github.com/billlza/q-periapt/actions/runs/49714953554/job/153144307493) reported EPYC 7763. It completed the supported AVX2 UBSan job. Its evidence is excluded from all AVX-512 measurements.
+
 ## Linked binary evidence
 
 [Code and constant identity](LINKED_IDENTITY.md) passed for all 108 comparisons across 12 retained images. Eight fixed-schedule operators per image correspond to the earlier schedule review. The ninth samples the public matrix. The actual timed shared libraries from the second run have the same hashes as the first run for each Ubuntu label and archive. The compiled Rust executables also match. The prior AVX2 binary CT receipt is in `ci-receipts.tar.xz`. Full binary constant-time qualification of the complete active AVX-512 decapsulation path remains open.
@@ -26,6 +39,10 @@ Each Rust executable also returned the active chained tier and validated 32 publ
 ## AArch64
 
 [Production control](https://github.com/billlza/q-periapt/actions/runs/49714461872) holds Keccak, sampler and codecs fixed. On Linux Arm part 0xd49 the research forward transform alone increased median latency by 2.03–5.00%. Replacing all six arithmetic hooks increased it by 5.45–10.43%. The production control won 558/558 blocks against each alternative. The two seeds are from the same host. The earlier Linux and Apple measurements in `neon-previous.tar.xz` use a different control which already had the research forward transform. They answer a different question. No Apple comparison against the shipping native bridge was available in this data cut.
+
+[Selective replacements](https://github.com/billlza/q-periapt/actions/runs/49715242523) retained the shipping forward and inverse NTT on a second Linux Arm host, part 0xd84. The production library digest matches that on part 0xd49. All seven profiles passed 180 ACVP cases each plus 252 direct product checks in total, with zero fallback calls. Comparing the two cache formulas over 128 indices × 65,536 signed inputs gave zero differences modulo 3329 and 983,800 differences in signed representation.
+
+Among 96 active combinations of profile, operation and seed, 90 were slower. The largest improvement was 0.096% for ML-KEM-768 key generation. The 12 inactive controls varied from −0.226% to +0.046%. There is no reproducible advantage here to justify changing the shipping implementation. The raw data, counters, CPU identity, coefficient tables and replay are in `arm-selective.tar.xz`.
 
 ## CI elapsed time
 
@@ -47,7 +64,7 @@ Extract the original artifacts and verify all stored SHA-256 values. Python scri
 set -eu
 sha256sum -c SHA256SUMS
 for f in *.tar.xz; do tar -xJf "$f"; done
-for p in host4 host5 ct_receipts3 arm3 arm4 report_host3; do
+for p in host4 host5 ct_receipts3 arm3 arm4 arm5 new-ci report_host3; do
   (cd "$p" && sha256sum -c SHA256SUMS)
 done
 for p in host4 host5 report_host3; do
@@ -57,4 +74,7 @@ python3 -IB linked_identity.py.txt host5 | cmp - linked_identity.json
 python3 -IB summary.py.txt | cmp - x86-operations.csv
 python3 -IB arm3/replay_arm.py
 python3 -IB arm4/replay_native.py
+python3 -IB arm5/replay_selective.py
+python3 -IB arm5/cache_equivalence.py
+python3 -IB new-ci/replay.py.txt | cmp - new-ci/results.txt
 ```
