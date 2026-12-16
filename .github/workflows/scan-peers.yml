@@ -1,0 +1,41 @@
+name: Compare the single-decode one-shot SDK with three providers
+on:
+  push:
+    branches: [research/030-oneshot-scan-peers]
+    paths:
+      - .github/workflows/scan-peers.yml
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ${{ matrix.host }}
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [ubuntu-24.04, ubuntu-24.04-arm]
+    timeout-minutes: 20
+    env:
+      CARGO_NET_RETRY: "6"
+      CARGO_HTTP_MULTIPLEXING: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Compare one-shot SDK implementations and preserve both orders
+        run: bash research/mlkem-forward-ntt/peer-sdk/scan-peers/run.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: portable-sdk-${{ matrix.host }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/portable-sdk/
+          if-no-files-found: error
+          retention-days: 90
