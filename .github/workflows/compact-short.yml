@@ -1,0 +1,62 @@
+name: Compare short Compact SDK batches with and without preparation
+on:
+  push:
+    branches: [research/030-compact-short-e8cd1aa9]
+    paths:
+      - ".github/workflows/compact-short.yml"
+      - "research/mlkem-forward-ntt/peer-sdk/short-compact/**"
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 32
+    env:
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+      RUSTFLAGS: "-D warnings"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        id: py
+        with:
+          python-version: "3.14.7"
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: clippy,rustfmt
+      - name: Time complete public-fixture SDK calls with per-batch setup
+        shell: bash
+        env:
+          QPERIAPT_PYTHON: ${{ steps.py.outputs.python-path }}
+          RUSTFLAGS: "-D warnings --cfg qperiapt_performance_evidence"
+          QP_TABLE: compact
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "e8cd1aa9130f826fe3525fee7722504d5fbd26cb"
+          git diff --exit-code HEAD^ HEAD -- crates/q-periapt-sdk/src/lib.rs Cargo.lock
+          out="$RUNNER_TEMP/short-compact"
+          mkdir "$out"
+          git rev-parse HEAD HEAD^ HEAD^{tree} | tee "$out/revisions.txt"
+          lscpu > "$out/cpu.txt"
+          rustc -vV | tee "$out/compiler.txt"
+          cargo fmt -p q-periapt-sdk -- --check
+          for seed in 203048 203049; do
+            QP_PUBLIC_ORDER="$seed" cargo test --locked --release -p q-periapt-sdk --features prepared-peer --lib tests::prepared_peer_measurements -- --exact --nocapture | tee "$out/short-$seed.log"
+          done
+          sha256sum target/release/deps/q_periapt_sdk-* | tee "$out/test-files.sha256"
+          sh artifact/python-run.sh research/mlkem-forward-ntt/peer-sdk/short-compact/replay.py "$out" "$(uname -m)" | tee "$out/results.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: sdk-short-compact-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/short-compact/
+          if-no-files-found: error

@@ -1473,21 +1473,28 @@ fn prepared_peer_measurements() {
         q_periapt_backends::ml_kem_active_implementation_id()
     );
     for (label, n, a, b) in [
-        ("pq", 64, 0, 1),
-        ("digest", 64, 1, 2),
-        ("x25519", 64, 2, 3),
-        ("warm", 64, 0, 3),
-        ("two", 2, 0, 4),
-        ("short", 8, 0, 5),
-        ("medium", 32, 0, 5),
-        ("long", 128, 0, 5),
-        ("extended", 512, 0, 5),
+        ("direct1", 1, 0, 5),
+        ("basic1", 1, 4, 5),
+        ("direct2", 2, 0, 5),
+        ("basic2", 2, 4, 5),
+        ("direct3", 3, 0, 5),
+        ("basic3", 3, 4, 5),
+        ("direct4", 4, 0, 5),
+        ("basic4", 4, 4, 5),
+        ("direct5", 5, 0, 5),
+        ("basic5", 5, 4, 5),
+        ("direct6", 6, 0, 5),
+        ("basic6", 6, 4, 5),
+        ("direct7", 7, 0, 5),
+        ("basic7", 7, 4, 5),
+        ("direct8", 8, 0, 5),
+        ("basic8", 8, 4, 5),
     ] {
-        let mut sides = [false; 32];
-        for flag in sides.iter_mut().take(16) {
+        let mut sides = [false; 64];
+        for flag in sides.iter_mut().take(32) {
             *flag = true;
         }
-        for idx in (1..32).rev() {
+        for idx in (1..64).rev() {
             order ^= order << 13;
             order ^= order >> 7;
             order ^= order << 17;
