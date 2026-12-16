@@ -1,0 +1,67 @@
+name: Compare full Compact SDK encapsulation on one worker
+on:
+  push:
+    branches: [research/030-compact-sdk-pairs-c73b3808]
+    paths:
+      - .github/workflows/compact-integrated.yml
+      - research/mlkem-forward-ntt/peer-sdk/compact-integrated/**
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    env:
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+      RUSTFLAGS: "--cfg qperiapt_performance_evidence -D warnings"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Compare both placements and verify every output against direct encapsulation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "c73b3808486bb26ad0e3803d75b48661062c092f"
+          test "$(git rev-parse HEAD^^)" = "347702886ffc8633699fdd9defa27b2b63c63ecf"
+          dir="research/mlkem-forward-ntt/peer-sdk/compact-integrated"
+          src=crates/q-periapt-sdk/src
+          out="$RUNNER_TEMP/record"
+          mkdir "$out"
+          git rev-parse HEAD HEAD^ HEAD^^ HEAD^{tree} | tee "$out/revisions.txt"
+          git show HEAD^^:"$src/lib.rs" > "$RUNNER_TEMP/control.rs"
+          rustc -vV | tee "$out/compiler.txt"
+          lscpu > "$out/cpu.txt"
+          for layout in AB BA; do
+            python3 -I -S -B "$dir/prepare.py" "$RUNNER_TEMP/control.rs" "$layout"
+            sha256sum "$src/lib.rs" "$src/tests.rs" Cargo.lock | tee "$out/$layout.inputs"
+            cargo test --locked --release -p q-periapt-sdk --features prepared-peer --lib --no-run --message-format=json-render-diagnostics > "$RUNNER_TEMP/build.jsonl"
+            exe=$(jq -ers '[.[] | select(.reason=="compiler-artifact" and .target.name=="q_periapt_sdk" and .profile.test and .executable!=null) | .executable] | if length==1 then .[0] else error("SDK executable count") end' "$RUNNER_TEMP/build.jsonl")
+            sha256sum "$exe" | tee "$out/$layout.binary"
+            for seed in 203040 203041; do
+              QP_PUBLIC_ORDER="$seed" "$exe" tests::prepared_peer_measurements --exact --nocapture | tee "$out/$layout-$seed.log"
+            done
+            sha256sum --check "$out/$layout.binary"
+            sha256sum --check "$out/$layout.inputs"
+            git restore --source=HEAD -- "$src/lib.rs" "$src/tests.rs"
+            git diff --exit-code HEAD
+          done
+          python3 -I -S -B "$dir/verify.py" "$out" | tee "$out/summary.txt"
+          (cd "$out"; sha256sum -- * > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: paired-compact-sdk-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/record/
+          if-no-files-found: error
+          retention-days: 90
