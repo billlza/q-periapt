@@ -59,17 +59,40 @@ install_packages() {
              -o APT::Get::AllowUnauthenticated=false -o APT::Update::Error-Mode=any
              -o DPkg::Lock::Timeout=30)
     export DEBIAN_FRONTEND=noninteractive
-    /usr/bin/apt-get "${options[@]}" update
+    # When a mirror publishes Packages between two generations of InRelease,
+    # retry only the index acquisition. Never reuse a partial list generation
+    # or repeat an install. Primary-only jobs keep their one-attempt contract.
+    export LC_ALL=C
+    log="$apt_workspace/update.log"
+    if (( acquisition_retries == 0 )); then
+      /usr/bin/apt-get "${options[@]}" update
+    elif ! /usr/bin/apt-get "${options[@]}" update 2>&1 | tee "$log"; then
+      status=("${PIPESTATUS[@]}")
+      if (( status[1] != 0 )); then exit "${status[1]}"; fi
+      mismatch="^E: Failed to fetch https://[^ ]+/dists/[^ ]+/Packages[.](xz|gz|bz2|lz4|zst) +File has unexpected size [(][0-9]+ != [0-9]+[)][.] Mirror sync in progress[?]"
+      summary="^E: Some index files failed to download[.]"
+      if (( status[0] != 100 )) ||
+         ! grep -Eq "$mismatch" "$log" ||
+         grep -E "^E:" "$log" | grep -Ev "($mismatch|$summary)" >&2; then
+        exit "${status[0]}"
+      fi
+      echo "APT mirror index changed during acquisition; refreshing signed lists once" >&2
+      sleep 5
+      mkdir "$apt_workspace/refreshed-lists"
+      options+=(-o "Dir::State::lists=$apt_workspace/refreshed-lists"
+                -o Acquire::https::No-Cache=true -o Acquire::http::No-Cache=true)
+      /usr/bin/apt-get "${options[@]}" update
+    fi
     /usr/bin/apt-get "${options[@]}" install --yes "$@"
   ' bash "$apt_workspace" "$acquisition_retries" "$@"
 }
 
 main() {
   local OPTIND=1 option deadline=360 source_mode=mirrors acquisition_retries=1
-  local -a install_options=()
+  local omit_recommends=0
   while getopts ':npt:' option; do
     case "$option" in
-      n) install_options=(--no-install-recommends) ;;
+      n) omit_recommends=1 ;;
       p) source_mode=primary; acquisition_retries=0 ;;
       t)
         [[ "$OPTARG" =~ ^[1-9][0-9]{0,2}$ && "$OPTARG" -le 900 ]] || {
@@ -94,7 +117,8 @@ main() {
   chmod 0755 "$apt_workspace"
   mkdir -p "$apt_workspace/sourceparts" "$apt_workspace/lists" "$apt_workspace/cache/archives"
   write_sources "$apt_workspace" "${ID:-}" "$suite" "$architecture" "$source_mode"
-  install_packages "$apt_workspace" "$deadline" "$acquisition_retries" "${install_options[@]}" "$@"
+  if (( omit_recommends )); then set -- --no-install-recommends "$@"; fi
+  install_packages "$apt_workspace" "$deadline" "$acquisition_retries" "$@"
 }
 
 if [[ ${BASH_SOURCE[0]} == "$0" ]]; then

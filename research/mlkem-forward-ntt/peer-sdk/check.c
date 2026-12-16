@@ -71,12 +71,18 @@ static int check_inverse(void)
     for (unsigned i = 0; i <= 128; ++i) {
         const int16_t z = i == 128 ? 1441 : qpn_peer_root[i];
         int32_t factor = i == 128 ? 512 : root(i);
-        for (int32_t x = -32768; x <= 32767; ++x) {
-            int32_t t = qpn_peer_mont((int16_t)x, z);
-            REQUIRE(t > -2500 && t < 2500 && (t-x*factor) % 3329 == 0);
+        if (i >= 64 && i < 128) factor = (factor * 512) % 3329;
+        REQUIRE(z >= -1664 && z <= 1664);
+        const int32_t lo = i < 64 ? -32768 : -65536;
+        const int32_t hi = i < 64 ? 32767 : 65536;
+        for (int32_t x = lo; x <= hi; ++x) {
+            int32_t t = qpn_peer_mont(x, z);
+            REQUIRE(t >= -3328 && t <= 3328 && (t-x*factor) % 3329 == 0);
+            if (x >= INT16_MIN && x <= INT16_MAX)
+                REQUIRE(t > -2500 && t < 2500);
         }
     }
-    puts("PASS 40001 centered inputs and 129 x 65536 Montgomery products");
+    puts("PASS 40001 centered inputs and 64 x 65536 + 65 x 131073 Montgomery products");
     uint32_t state = 203040;
     for (unsigned n = 0; n < 4096; ++n) {
         int16_t g[256];
@@ -86,6 +92,8 @@ static int check_inverse(void)
             if (n < 3) {
                 int hi = n == 2 ? (int)(j & 1u) : (int)n;
                 g[j] = hi ? INT16_MAX : INT16_MIN;
+            } else if (n == 259 || n == 260) {
+                g[j] = ((j >> 1) & 1u) == n-259 ? INT16_MAX : INT16_MIN;
             } else if (n < 259) {
                 g[j] = n == j+3 ? 1 : 0;
             }

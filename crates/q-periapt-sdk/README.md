@@ -90,6 +90,13 @@ fn send_batch(rt: &Runtime, pk: &PublicKey, contexts: &[&[u8]]) -> Result<Vec<En
 - `Full` uses Dalek's 30,720-byte fixed-base table. The existing `peer.precompute_x25519()?` selects this mode. Use it for high reuse after measuring the break-even point on your platform.
 - Omitting both calls keeps ordinary X25519 and prepares only ML-KEM. This saves table storage and construction.
 
+For a rough starting point, the [Linux SDK measurements](https://github.com/billlza/q-periapt/actions/runs/49770279440)
+included setup and fresh OS randomness. On both tested hosts, two encapsulations
+favoured preparing only ML-KEM, eight favoured Compact and 512 favoured Full.
+These are sampled batch sizes. Measure the expected reuse count on your own
+target before choosing a table. Do not extend a key's lifetime to reach a
+faster batch size.
+
 Both calls return true when the requested table is installed. A false result indicates that the Montgomery coordinate has no Edwards lift. The peer then uses its ordinary X25519 operation. An invalid small-order lift returns an error. Repeating a choice reuses the allocation. Changing the choice replaces it. The compact implementation is experimental and awaits binary side-channel qualification.
 
 The prepared object has no export or import API. Every call obtains fresh platform randomness and checks runtime admission and operation limits. Construction validates ML-KEM. X25519 also enforces contributory behaviour at use. The caller must still authenticate the peer and handle policy persistence exactly as for ordinary encapsulation.
