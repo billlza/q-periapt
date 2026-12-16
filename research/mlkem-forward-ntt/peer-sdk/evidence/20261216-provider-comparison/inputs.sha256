@@ -1,0 +1,10 @@
+1eb0c6e238e71ada3b21036b3e6fd110136bc65a95387ff483e5b0e21d040c6d  Cargo.lock
+ca3a63fe8fcf4b4a917cd570d4cc861d35b4767439706f9cd272ea4f0a8cf7ed  crates/q-periapt-sdk/src/lib.rs
+188ac1b4ef2f024a1b5bd4deeb4a71ff8b7032aa79bc49560ec4e95b136ee2f4  crates/q-periapt-sdk/src/tests.rs
+1e25f9a2c9d59b5bb30f6428976fd4c9aaa1f404b3077a9981870ef493456c8b  crates/q-periapt-mlkem-native-sys/src/raw.rs
+e42ee4c001b9754c3e211571f4713659b2e9614e3f0378522adb2b0a5d468912  research/mlkem-forward-ntt/peer-sdk/provider-comparison/Cargo.lock.in
+89b620416d6cb27e8737e65e062992f0a9e177986a292e4c54f045941d989724  research/mlkem-forward-ntt/peer-sdk/provider-comparison/Cargo.toml.in
+4283b30df5dcc48891d1c4962322f5898e4b0ca1fc526785dc794a7718cd7242  research/mlkem-forward-ntt/peer-sdk/provider-comparison/adapter.rs.in
+f7c26dac7008763323b7cdc18d9dddea674342272489752f98443f233873cecd  research/mlkem-forward-ntt/peer-sdk/provider-comparison/compare.rs.in
+0e1f8d8b79923840867300480ad1833de3cab9eb4f44af653797a9a30d08b4f0  research/mlkem-forward-ntt/peer-sdk/provider-comparison/release.rs.in
+0e1f8d8b79923840867300480ad1833de3cab9eb4f44af653797a9a30d08b4f0  crates/q-periapt-sdk/examples/qp_receipt.rs
