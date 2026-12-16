@@ -1,51 +1,41 @@
-name: Verify portable ML-KEM-768 with a fresh key per input
+name: Compare portable candidates inside the one-shot SDK
 on:
   push:
     branches: [research/030-portable-one-shot-1be47b37]
     paths:
       - .github/workflows/portable-one-shot.yml
-      - research/mlkem-forward-ntt/peer-sdk/portable-one-shot/**
 permissions:
   contents: read
 jobs:
-  quantify:
+  compare:
     runs-on: ${{ matrix.host }}
-    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
         host: [ubuntu-24.04, ubuntu-24.04-arm]
+    timeout-minutes: 20
+    env:
+      CARGO_NET_RETRY: "6"
+      CARGO_HTTP_MULTIPLEXING: "false"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
           filter: blob:none
+          sparse-checkout-cone-mode: false
           sparse-checkout: |
-            crates/q-periapt-backends/vectors
-            crates/q-periapt-mlkem-native-sys
-            research/mlkem-forward-ntt/peer-sdk/portable-one-shot
-      - name: Check outputs and measure each compiler and placement
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          d=research/mlkem-forward-ntt/peer-sdk/portable-one-shot
-          out="$RUNNER_TEMP/portable"
-          mkdir "$out"
-          git rev-parse HEAD HEAD^{tree} | tee "$out/revisions.txt"
-          lscpu > "$out/cpu.txt"
-          sha256sum "$d"/*.py "$d"/fresh/rerun.py "$d"/driver.c "$d"/public_matrix.h | tee "$out/inputs.sha256"
-          for cc in gcc clang; do
-            for order in AB BA; do
-              python3 -ISB "$d/fresh/rerun.py" . "$cc" "$order" | tee "$out/$cc-$order.log"
-            done
-            python3 -ISB "$d/replay.py" "$out/$cc-AB.log" "$out/$cc-BA.log" | tee "$out/$cc-summary.txt"
-          done
-          (cd "$out"; sha256sum -- * > SHA256SUMS)
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Compare one-shot SDK implementations and preserve both orders
+        run: bash research/mlkem-forward-ntt/peer-sdk/portable-one-shot/sdk/run.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: fresh-keys-${{ matrix.host }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/portable/
+          name: portable-sdk-${{ matrix.host }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/portable-sdk/
           if-no-files-found: error
           retention-days: 90
