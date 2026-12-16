@@ -1,0 +1,164 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+//! Research driver. The only inputs are deterministic public fixtures.
+use q_periapt_backends::{
+    ml_kem_active_implementation_id, MlKem768, StreamingSha3_256Xof, DEFAULT_SUITE_ID, X25519,
+};
+use q_periapt_core::{Error, Kem};
+use q_periapt_kem::HybridKem;
+use std::{ffi::c_void, hint::black_box, io::Read, ptr::NonNull, time::Instant};
+unsafe extern "C" {
+    fn qp_create_768(out: *mut *mut c_void, ek: *const u8) -> i32;
+    fn qp_encap_768(key: *const c_void, m: *const u8, ct: *mut u8, k: *mut u8) -> i32;
+    fn qp_drop_768(key: *mut c_void);
+}
+struct Peer<'a> {
+    key: &'a [u8; 1184],
+    owner: NonNull<c_void>,
+}
+impl<'a> Peer<'a> {
+    fn new(key: &'a [u8; 1184]) -> Result<Self, Error> {
+        let mut ptr = std::ptr::null_mut();
+        // SAFETY: the typed input has exactly the required length. The constructor
+        // reads it synchronously and returns one owned allocation on success.
+        match unsafe { qp_create_768(&mut ptr, key.as_ptr()) } {
+            0 => Ok(Self {
+                key,
+                owner: NonNull::new(ptr).ok_or(Error::Backend)?,
+            }),
+            -4 => Err(Error::InvalidKeyShare),
+            _ => Err(Error::Backend),
+        }
+    }
+}
+impl Drop for Peer<'_> {
+    fn drop(&mut self) {
+        // SAFETY: the sole owner is being dropped after its final borrow ends.
+        unsafe { qp_drop_768(self.owner.as_ptr()) }
+    }
+}
+impl Kem for Peer<'_> {
+    fn algorithm(&self) -> &'static str {
+        MlKem768.algorithm()
+    }
+    fn encapsulate(&self, pk: &[u8], m: &[u8], ct: &mut [u8], k: &mut [u8]) -> Result<(), Error> {
+        if (pk.len(), m.len(), ct.len(), k.len()) != (1184, 32, 1088, 32) {
+            return Err(Error::InvalidLength);
+        }
+        if pk != self.key {
+            return Err(Error::InvalidKeyShare);
+        }
+        // SAFETY: output borrows are disjoint. Sizes and key identity are checked
+        // above. The owner stays alive for this synchronous call.
+        match unsafe {
+            qp_encap_768(
+                self.owner.as_ptr(),
+                m.as_ptr(),
+                ct.as_mut_ptr(),
+                k.as_mut_ptr(),
+            )
+        } {
+            0 => Ok(()),
+            _ => Err(Error::Backend),
+        }
+    }
+    fn decapsulate(&self, sk: &[u8], ct: &[u8], ss: &mut [u8]) -> Result<(), Error> {
+        MlKem768.decapsulate(sk, ct, ss)
+    }
+}
+
+type Output = ([u8; 1088], [u8; 32], [u8; 32]);
+fn apply<P: Kem>(kem: &P, key: &[u8; 1184], trad: &[u8; 32], r: &[u8; 64], out: &mut Output) {
+    let bound = HybridKem::<P, X25519, StreamingSha3_256Xof>::new_policy_bound(
+        kem,
+        &X25519,
+        DEFAULT_SUITE_ID,
+        2,
+        &[0x6c; 32],
+    )
+    .unwrap();
+    let secret = bound
+        .encapsulate(
+            key,
+            trad,
+            b"qp/hybrid/experiment/v1",
+            &r[..32],
+            &r[32..],
+            &mut out.0,
+            &mut out.1,
+        )
+        .unwrap();
+    out.2.copy_from_slice(secret.as_bytes());
+}
+fn read<const N: usize>() -> [u8; N] {
+    let mut x = [0; N];
+    std::io::stdin().read_exact(&mut x).unwrap();
+    x
+}
+fn main() {
+    eprintln!("baseline={}", ml_kem_active_implementation_id());
+    let keys: Vec<_> = (0..25)
+        .map(|_| (read::<1184>(), X25519::public_key(&read())))
+        .collect();
+    let hot: Vec<_> = keys.iter().map(|v| Peer::new(&v.0).unwrap()).collect();
+    let mut ct = [0u8; 1088];
+    let mut ss = [0u8; 32];
+    assert_eq!(
+        hot[0].encapsulate(&keys[1].0, &[0; 32], &mut ct, &mut ss),
+        Err(Error::InvalidKeyShare)
+    );
+    assert_eq!(
+        hot[0].encapsulate(&keys[0].0, &[0; 31], &mut ct, &mut ss),
+        Err(Error::InvalidLength)
+    );
+    let mut malformed = keys[0].0;
+    malformed[0] = 1;
+    malformed[1] = (malformed[1] & 0xf0) | 0x0d;
+    assert!(matches!(Peer::new(&malformed), Err(Error::InvalidKeyShare)));
+    let mut outputs = [
+        vec![([0; 1088], [0; 32], [0; 32]); 64],
+        vec![([0; 1088], [0; 32], [0; 32]); 64],
+    ];
+    println!("uses,block,prepared_first,baseline_ns,prepared_ns,calls");
+    for uses in [1usize, 2, 4, 8, 0] {
+        let order = read::<34>();
+        assert_eq!(order[2..].iter().filter(|v| **v == 1).count(), 16);
+        for (i, first) in order.into_iter().enumerate() {
+            let inputs: Vec<[u8; 64]> = (0..64).map(|_| read()).collect();
+            let mut times = [0; 2];
+            for which in [first, first ^ 1] {
+                let out = &mut outputs[usize::from(which)];
+                let group = uses.max(1);
+                let started = Instant::now();
+                for j in 0..64 / group {
+                    let index = (i + j) % 25;
+                    let (key, trad) = black_box(&keys[index]);
+                    let cached = if which == 1 && uses > 0 {
+                        Some(Peer::new(key).unwrap())
+                    } else {
+                        None
+                    };
+                    for k in j * group..(j + 1) * group {
+                        if which == 0 {
+                            apply(&MlKem768, key, trad, &inputs[k], &mut out[k]);
+                        } else {
+                            apply(
+                                cached.as_ref().unwrap_or(&hot[index]),
+                                key,
+                                trad,
+                                &inputs[k],
+                                &mut out[k],
+                            );
+                        }
+                    }
+                }
+                black_box(out);
+                times[usize::from(which)] = started.elapsed().as_nanos();
+            }
+            assert!(outputs[0] == outputs[1], "hybrid output mismatch");
+            if i >= 2 {
+                println!("{uses},{},{first},{},{},64", i - 2, times[0], times[1]);
+            }
+        }
+    }
+    assert_eq!(std::io::stdin().read(&mut [0u8; 1]).unwrap(), 0);
+}

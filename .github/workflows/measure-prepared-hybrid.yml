@@ -1,0 +1,37 @@
+name: Measure policy-bound hybrid encapsulation
+on:
+  push:
+    branches: [performance/030-prepared-public-interop]
+    paths:
+      - '.github/workflows/measure-prepared-hybrid.yml'
+      - 'research/mlkem-forward-ntt/prepared-public/hybrid/**'
+      - 'research/mlkem-forward-ntt/prepared-public/*.h'
+      - 'research/mlkem-forward-ntt/prepared-public/run.py'
+permissions:
+  contents: read
+jobs:
+  hybrid:
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Compare full hybrid outputs and timings with a fresh release directory
+        env:
+          CARGO_HTTP_MULTIPLEXING: "false"
+          CARGO_NET_RETRY: "6"
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 -I -S -B research/mlkem-forward-ntt/prepared-public/hybrid/build.py . "$RUNNER_TEMP/hybrid-results"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: prepared-hybrid-apple-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hybrid-results/
+          if-no-files-found: error
