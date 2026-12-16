@@ -1,0 +1,37 @@
+name: Compare folded portable ML-KEM arithmetic
+on:
+  push:
+    branches: [research/030-portable-fold-856a79a1]
+    paths:
+      - 'research/mlkem-forward-ntt/peer-sdk/fold/*.py'
+      - 'research/mlkem-forward-ntt/peer-sdk/fold/*.c'
+      - '.github/workflows/peer-fold.yml'
+permissions:
+  contents: read
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Compare four portable variants over balanced orders
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/record"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/record/revisions.txt"
+          lscpu > "$RUNNER_TEMP/record/cpu.txt"
+          python3 -I -S -B research/mlkem-forward-ntt/peer-sdk/fold/bench.py . | tee "$RUNNER_TEMP/record/fold.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: portable-fold-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/record/
+          if-no-files-found: error
