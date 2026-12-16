@@ -907,6 +907,21 @@ mod prepared {
     }
 
     impl PreparedPeer<'_> {
+        /// Identifies the ML-KEM implementation bound to this recipient during
+        /// preparation. The value is for local diagnostics only.
+        pub fn ml_kem_implementation_id(&self) -> &'static str {
+            self.pq.expanded.implementation_id()
+        }
+
+        /// The installed public table. Returns `None` for ordinary X25519,
+        /// including a twist for which installation returned `Ok(false)`.
+        pub fn x25519_precomputation(&self) -> Option<X25519Precomputation> {
+            self.traditional.table.as_ref().map(|table| match table {
+                Table::Compact(_) => X25519Precomputation::Compact,
+                Table::Full(_) => X25519Precomputation::Full,
+            })
+        }
+
         /// Opt in to a fixed-peer X25519 table for long-lived recipients.
         /// Returns true if installed. A twist input has no Edwards lift and
         /// returns false, leaving the standard X25519 operation selected.

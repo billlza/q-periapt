@@ -99,4 +99,6 @@ faster batch size.
 
 Both calls return true when the requested table is installed. A false result indicates that the Montgomery coordinate has no Edwards lift. The peer then uses its ordinary X25519 operation. An invalid small-order lift returns an error. Repeating a choice reuses the allocation. Changing the choice replaces it. The compact implementation is experimental and awaits binary side-channel qualification.
 
+Use `peer.ml_kem_implementation_id()` for the ML-KEM implementation bound to this key. Check `peer.x25519_precomputation()` for the table actually installed. A value of `None` means this peer uses ordinary X25519. These values are local diagnostics and do not change the wire format or authenticated policy.
+
 The prepared object has no export or import API. Every call obtains fresh platform randomness and checks runtime admission and operation limits. Construction validates ML-KEM. X25519 also enforces contributory behaviour at use. The caller must still authenticate the peer and handle policy persistence exactly as for ordinary encapsulation.

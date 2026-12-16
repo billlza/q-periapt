@@ -1,0 +1,8 @@
+        #[cfg(test)]
+        pub(super) fn compare_rc<P: Kem>(
+            &self, context: &[u8], rng: impl FnMut(&mut [u8]) -> Result<(), Error>, provider: &P,
+        ) -> Result<Encapsulation, Error> {
+            self.runtime.encapsulate_using::<_, _, Digest256>(
+                self.peer, context, rng, provider, &self.traditional,
+            )
+        }
