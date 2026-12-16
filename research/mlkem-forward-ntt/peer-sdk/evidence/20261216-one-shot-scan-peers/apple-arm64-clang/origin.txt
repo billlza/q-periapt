@@ -1,0 +1,17 @@
+rustc 1.98.1 (48a229cea 2026-09-01)
+binary: rustc
+commit-hash: 48a229ceaefd4985c50990b14116b6d856af0985
+commit-date: 2026-09-01
+host: aarch64-apple-darwin
+release: 1.98.1
+LLVM version: 22.1.8
+Apple clang version 21.0.0 (clang-2100.5.3.3)
+Target: arm64-apple-darwin25.6.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
+643ad2033d812db9cc941e84d1653f5266d6fd68e7aff0edb32a336bbc2ef361  trial/candidate.h
+f6a9a537a0e682828961b36fa61f7aca91db3a1957547d7aab162989dda27192  trial/trial.o
+99ad99e965bb606f92bafa4ac0540aa48a153fa8f41410362d710e42a139f901  trial/mlkem_native.c
+a5da92a79e50f267c058aa252f35e1cec72f63fd9a95658325d23986a60d5e5e  fixture/Cargo.lock
+84c81259cf45925a0fe76afdb306ff0132205f0cb84071a4aa512cc4a7b752c8  fixture/src/tests.rs
+8b25a44e95451b297e90db468df3b5da3cc1a6d91e10c3a703d9f685549b8b2f  fixture/target/release/deps/qp_comparison-625896e4f4c60d65
