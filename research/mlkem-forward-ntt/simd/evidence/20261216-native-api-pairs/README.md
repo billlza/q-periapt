@@ -1,6 +1,19 @@
-# Native ML-KEM Rust API comparison on Apple Silicon
+# Native ML-KEM Rust API comparisons
 
 [Source 2f851475](https://github.com/billlza/q-periapt/commit/2f851475dce0df4e64c2813886f956e13bdda3ed) · [macOS, Linux Arm and Linux x86 CI](https://github.com/billlza/q-periapt/actions/runs/49725396385) · [raw blocks](apple-local/blocks.csv) · [seed summaries](apple-local/summary.csv) · [driver](driver/main.rs.txt)
+
+## Linux verification
+
+Both [hosted jobs](https://github.com/billlza/q-periapt/actions/runs/49725396385) verified all deterministic outputs before timing. The native API was faster in 576/576 pairs per job. These ratios compare RustCrypto time with Q-Periapt time. The x86 worker selected AVX2 even though the build exposed the opt-in AVX-512 tier. These Linux results measure the selected paths only.
+
+| Runner | Selected implementation | ML-KEM-768 keygen | Encapsulation | Decapsulation | All 18 cell medians | Raw ZIP |
+|---|---|---:|---:|---:|---:|---|
+| [linux-x86_64](linux-x86_64/summary.csv) | `mlkem-native-2.1.0/x86_64-native-arith+fips202-avx2` | 1.844–1.848 | 1.222–1.222 | 1.379–1.380 | 1.072–2.202 | [16966809432](https://github.com/billlza/q-periapt/actions/runs/49725396385/artifacts/16966809432) |
+| [linux-arm64](linux-arm64/summary.csv) | `mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar` | 2.262–2.266 | 1.269–1.270 | 1.574–1.575 | 1.084–2.266 | [16967134211](https://github.com/billlza/q-periapt/actions/runs/49725396385/artifacts/16967134211) |
+
+[The job receipts](linux-receipts.json) retain the runner-selected implementation, source revision, artifact URL, expiry and ZIP digest. The per-seed CSV files are the exact summary lines printed by each job. The original binary, system information, raw blocks, driver and lockfile are in each ZIP. The GitHub retention deadline for the two ZIPs is 16 March 2027. This timing comparison uses the same API boundaries as the Apple run below.
+
+## Local Apple Silicon results
 
 The native arm64 build selected mlkem-native 2.1.0 with Armv8.4-A arithmetic and FIPS 202. Its C archive matches the [direct parent build](https://github.com/billlza/q-periapt/blob/1e8906cc1038b72f907a94609951c5e21cbf627e/research/mlkem-forward-ntt/simd/evidence/20261216-apple-dispatch/ARM.md). These measurements compare two implementations on one host. They do not measure an improvement introduced by the new x86 code.
 
