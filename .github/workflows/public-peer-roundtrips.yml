@@ -1,0 +1,53 @@
+name: Public SDK peer round trips
+on:
+  push:
+    branches: [research/030-portable-fold-856a79a1]
+    paths:
+      - 'research/mlkem-forward-ntt/peer-sdk/public-client/*'
+      - '.github/workflows/public-peer-roundtrips.yml'
+permissions:
+  contents: read
+jobs:
+  roundtrips:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    env:
+      RUSTFLAGS: '--cfg qperiapt_performance_evidence -D warnings'
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: clippy
+      - name: Verify all combinations using fresh OS randomness
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/record"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/record/revisions.txt"
+          lscpu > "$RUNNER_TEMP/record/cpu.txt"
+          rustc -vV > "$RUNNER_TEMP/record/rustc.txt"
+          tests=crates/q-periapt-sdk/src/tests.rs
+          echo "ee859faea6feb7b3a7703b0f64ef1d45aacb48bdd6a99dad889431254aa85cdc  $tests" | sha256sum -c -
+          printf '\n' >> "$tests"
+          cat research/mlkem-forward-ntt/peer-sdk/public-client/measure.rs.txt >> "$tests"
+          cargo clippy --locked --release -p q-periapt-sdk --features prepared-peer --all-targets -- -D warnings
+          cargo test --locked --release -p q-periapt-sdk --features prepared-peer --lib tests::public_peer_roundtrips -- --exact --nocapture | tee "$RUNNER_TEMP/record/live.log"
+          python3 -I -S -B research/mlkem-forward-ntt/peer-sdk/public-client/replay.py "$RUNNER_TEMP/record/live.log" | tee "$RUNNER_TEMP/record/summary.txt"
+      - name: Check the independent arithmetic experiment
+        run: python3 -I -S -B research/mlkem-forward-ntt/peer-sdk/fold/checks/bounds.py .
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: public-peer-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/record/
+          if-no-files-found: error

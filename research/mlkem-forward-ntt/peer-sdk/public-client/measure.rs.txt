@@ -1,0 +1,79 @@
+#[cfg(all(feature = "prepared-peer", qperiapt_performance_evidence))]
+#[test]
+fn public_peer_roundtrips() {
+    use std::{hint::black_box, time::Instant};
+    let rt = runtime(Limits::default());
+    println!(
+        "HOST_BACKEND,{}",
+        q_periapt_backends::ml_kem_active_implementation_id()
+    );
+    let ctx = b"app/encapsulation/v1";
+    let mut orders = Vec::new();
+    for a in 0..4 {
+        for b in 0..4 {
+            for c in 0..4 {
+                if a != b && b != c && a != c {
+                    orders.push([a, b, c, 6 - a - b - c]);
+                }
+            }
+        }
+    }
+    assert_eq!(orders.len(), 24);
+    for seed in [203044_u64, 203045] {
+        let mut state = seed;
+        for calls in [1, 2, 8, 32, 64, 128, 512] {
+            for idx in (1..orders.len()).rev() {
+                state ^= state << 13;
+                state ^= state >> 7;
+                state ^= state << 17;
+                orders.swap(idx, (state as usize) % (idx + 1));
+            }
+            for (block, order) in orders.iter().enumerate() {
+                // Sample a fresh recipient per block. All four arms see that
+                // same key, but use independent OS randomness per operation.
+                let key = rt.generate_key().expect("recipient");
+                let pk = key.public_key().expect("public key");
+                let mut ns = [0u128; 4];
+                let mut batches = Vec::with_capacity(4);
+                for &mode in order {
+                    let mut batch = Vec::with_capacity(calls);
+                    let start = Instant::now();
+                    if mode == 0 {
+                        for _ in 0..calls {
+                            batch.push(black_box(
+                                rt.encapsulate(black_box(pk), ctx).expect("ordinary"),
+                            ));
+                        }
+                    } else {
+                        let mut peer = rt.prepare_peer(black_box(pk)).expect("prepare");
+                        if mode == 2 {
+                            assert!(peer
+                                .precompute_x25519_with(X25519Precomputation::Compact)
+                                .expect("compact"));
+                        } else if mode == 3 {
+                            assert!(peer.precompute_x25519().expect("full"));
+                        }
+                        for _ in 0..calls {
+                            batch.push(black_box(peer.encapsulate(ctx).expect("prepared")));
+                        }
+                        drop(peer);
+                    }
+                    let elapsed = start.elapsed().as_nanos();
+                    *ns.get_mut(mode).expect("mode") = elapsed;
+                    batches.push(batch);
+                }
+                for batch in batches {
+                    assert_eq!(batch.len(), calls);
+                    for result in batch {
+                        let recovered = key.decapsulate(&result.ciphertext, ctx).expect("decap");
+                        assert!(bytes(&recovered).as_bytes() == bytes(&result.secret).as_bytes());
+                    }
+                }
+                println!(
+                    "LIVE,{seed},{calls},{block},{}{}{}{},{},{},{},{}",
+                    order[0], order[1], order[2], order[3], ns[0], ns[1], ns[2], ns[3]
+                );
+            }
+        }
+    }
+}
