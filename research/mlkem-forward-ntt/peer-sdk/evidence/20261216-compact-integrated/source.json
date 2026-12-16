@@ -58,6 +58,10 @@
       153749566803,
       153749566989
     ],
+    "candidate": [
+      153757270494,
+      153757270984
+    ],
     "integrated": []
   },
   "artifacts": [
@@ -88,6 +92,34 @@
         "head_sha": "347702886ffc8633699fdd9defa27b2b63c63ecf"
       },
       "created_at": "2026-12-16T19:58:54Z"
+    },
+    {
+      "id": 17046230369,
+      "name": "sdk-peers-ubuntu-24.04-1",
+      "size_in_bytes": 16759,
+      "digest": "sha256:874cdeb68b5028cc2cbd95ba124460d7b1f14e13697ace79b85a2578ba4597a7",
+      "workflow_run": {
+        "id": 49892595625,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "performance/030-compact-column-doublings",
+        "head_sha": "c73b3808486bb26ad0e3803d75b48661062c092f"
+      },
+      "created_at": "2026-12-16T20:23:54Z"
+    },
+    {
+      "id": 17044632281,
+      "name": "sdk-peers-ubuntu-24.04-arm-1",
+      "size_in_bytes": 16131,
+      "digest": "sha256:457c70e1acf26212bc6a5475f93d63986113f2400fe49845f494b33af41a11c0",
+      "workflow_run": {
+        "id": 49892595625,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "performance/030-compact-column-doublings",
+        "head_sha": "c73b3808486bb26ad0e3803d75b48661062c092f"
+      },
+      "created_at": "2026-12-16T20:18:48Z"
     }
   ]
 }

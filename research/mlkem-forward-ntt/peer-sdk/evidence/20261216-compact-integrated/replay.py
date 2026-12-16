@@ -6,8 +6,8 @@ from tempfile import TemporaryDirectory
 
 here = Path(__file__).resolve().parent
 
-def verify(host, paired, tmp):
-    tag = 'integrated' if paired else 'baseline'
+def verify(host, paired, tmp, candidate=False):
+    tag = 'integrated' if paired else 'candidate' if candidate else 'baseline'
     rows = (here / f'{tag}-{host}.txt').read_text().splitlines()
     triple = {'x86_64':'x86_64-unknown-linux-gnu', 'arm64':'aarch64-unknown-linux-gnu', 'apple':'aarch64-apple-darwin'}[host]
     if rows.count('host: ' + triple) != 1:
@@ -55,5 +55,7 @@ for host in ('x86_64','arm64','apple'):
     with TemporaryDirectory() as d:
         path = Path(d)
         b = verify(host, False, path)
+        if host != 'apple' and verify(host, False, path, True) != b:
+            raise ValueError('different candidate backend')
         if host in ["apple"] and verify(host, True, path) != b:
             raise ValueError('different backends')
