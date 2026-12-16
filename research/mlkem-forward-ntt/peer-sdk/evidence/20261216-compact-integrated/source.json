@@ -1,0 +1,93 @@
+{
+  "base": "347702886ffc8633699fdd9defa27b2b63c63ecf",
+  "candidate": "c73b3808486bb26ad0e3803d75b48661062c092f",
+  "experiment": "2d4063aae575be5ec89e1f67bf4ba23da4e93651",
+  "apple": {
+    "target": "aarch64-apple-darwin",
+    "toolchain": "1.98.1",
+    "dependency": "https://github.com/integritychain/fips204/tree/b7d86472455be1cd6209fc4f403f8690e1c38225",
+    "manifest_and_source": [
+      [
+        "Cargo.toml",
+        "23c62c76ee0cc85a36dbcf432558f4465bcab4c3"
+      ],
+      [
+        "src/conversion.rs",
+        "b645baefb7043f98edde02b6bdc04125b5f154ab"
+      ],
+      [
+        "src/encodings.rs",
+        "8ee639e580be54acd1c9884f078cab7c3bbaab5e"
+      ],
+      [
+        "src/hashing.rs",
+        "1274ef859dbf865b71a0286cd11e6bc17bfa1614"
+      ],
+      [
+        "src/helpers.rs",
+        "2fb9c6aa4ac5a5609d219567cc58328aaf287df0"
+      ],
+      [
+        "src/high_low.rs",
+        "7bba5b2fddcd5488954c507db5f7e3ea5c0e0bae"
+      ],
+      [
+        "src/lib.rs",
+        "35c8ad0a693eb864567bd6a7db7eec6c592be6a6"
+      ],
+      [
+        "src/ml_dsa.rs",
+        "3fd16742ac27288c90a95e534c01cbba7da4d542"
+      ],
+      [
+        "src/ntt.rs",
+        "a8ea72568f2beb40d63f93ae96fdadba7b051e2d"
+      ],
+      [
+        "src/traits.rs",
+        "676a525eec797806026a8254ac5b2407e7400807"
+      ],
+      [
+        "src/types.rs",
+        "30c2fa2121524c8ce3176924c639ae8b2445b8c4"
+      ]
+    ]
+  },
+  "hosted": {
+    "baseline": [
+      153749566803,
+      153749566989
+    ],
+    "integrated": []
+  },
+  "artifacts": [
+    {
+      "id": 17043551748,
+      "name": "sdk-peers-ubuntu-24.04-arm-1",
+      "size_in_bytes": 15632,
+      "digest": "sha256:1da7e33f62df399dbac44f13b1baa466023526ab38bb32fd141a51c009bd6ea7",
+      "workflow_run": {
+        "id": 49890406851,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "performance/030-compact-reuse-eighth-point",
+        "head_sha": "347702886ffc8633699fdd9defa27b2b63c63ecf"
+      },
+      "created_at": "2026-12-16T19:58:28Z"
+    },
+    {
+      "id": 17042331875,
+      "name": "sdk-peers-ubuntu-24.04-1",
+      "size_in_bytes": 16703,
+      "digest": "sha256:c58f87d4402977b3f2fc30f1845fdd6fc0ffea288554812b79c965d25957e740",
+      "workflow_run": {
+        "id": 49890406851,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "performance/030-compact-reuse-eighth-point",
+        "head_sha": "347702886ffc8633699fdd9defa27b2b63c63ecf"
+      },
+      "created_at": "2026-12-16T19:58:54Z"
+    }
+  ]
+}
