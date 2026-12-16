@@ -262,3 +262,6 @@ define_parameter_set!(
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(feature = "prepared-peer")]
+pub use raw::peer::{PeerSha3, PreparedPublicKey768};

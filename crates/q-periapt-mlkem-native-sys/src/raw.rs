@@ -532,3 +532,156 @@ define_raw_parameter_set!(
     ciphertext_len = 1568,
     embedded_public_key_offset = 1536
 );
+
+#[cfg(feature = "prepared-peer")]
+pub(super) mod peer {
+    use super::{CallResult, Operation};
+    use crate::Error;
+    use core::ffi::c_int;
+
+    type Expand = unsafe extern "C" fn(*mut u8, *const u8) -> c_int;
+    type Apply = unsafe extern "C" fn(*mut u8, *mut u8, *const u8, *const u8) -> c_int;
+
+    macro_rules! define_tier {
+        ($module:ident, $prepare:literal, $apply:literal) => {
+            mod $module {
+                unsafe extern "C" {
+                    #[link_name = $prepare]
+                    pub(super) fn expand(out: *mut u8, pk: *const u8) -> core::ffi::c_int;
+                    #[link_name = $apply]
+                    pub(super) fn apply(
+                        ct: *mut u8,
+                        ss: *mut u8,
+                        key: *const u8,
+                        m: *const u8,
+                    ) -> core::ffi::c_int;
+                }
+            }
+        };
+    }
+    define_tier!(
+        base,
+        "qpn_mlkem_bridge_v2_0_0_768_prepare_peer",
+        "qpn_mlkem_bridge_v2_0_0_768_apply_peer"
+    );
+    #[cfg(qpn_mlkem_x86_dispatch)]
+    define_tier!(
+        avx2,
+        "qpn_mlkem_bridge_v2_0_0_avx2_768_prepare_peer",
+        "qpn_mlkem_bridge_v2_0_0_avx2_768_apply_peer"
+    );
+    #[cfg(all(qpn_mlkem_x86_dispatch, feature = "linux-x86_64-avx512"))]
+    define_tier!(
+        chained,
+        "qpn_mlkem_bridge_v2_0_0_chained_768_prepare_peer",
+        "qpn_mlkem_bridge_v2_0_0_chained_768_apply_peer"
+    );
+
+    fn select() -> (Expand, Apply) {
+        #[cfg(all(qpn_mlkem_x86_dispatch, feature = "linux-x86_64-avx512"))]
+        if super::chained_available() {
+            return (chained::expand, chained::apply);
+        }
+        #[cfg(qpn_mlkem_x86_dispatch)]
+        if super::avx2_available() {
+            return (avx2::expand, avx2::apply);
+        }
+        (base::expand, base::apply)
+    }
+
+    /// Validated, process-local public ML-KEM-768 state. No byte import or export.
+    pub struct PreparedPublicKey768 {
+        bytes: [u8; 6176],
+        apply: Apply,
+    }
+
+    impl PreparedPublicKey768 {
+        /// Validate the encoded peer key and expand it for the current backend.
+        pub fn new(pk: &[u8; 1184]) -> Result<Self, Error> {
+            let (expand, apply) = select();
+            let mut owner = Self {
+                bytes: [0; 6176],
+                apply,
+            };
+            // SAFETY: the selected implementation is admitted. The two distinct
+            // buffers have fixed lengths. C copies only public data and keeps no pointer.
+            let status = unsafe { expand(owner.bytes.as_mut_ptr(), pk.as_ptr()) };
+            crate::map_call(CallResult::Status(Operation::Encapsulate, status))?;
+            Ok(owner)
+        }
+        /// Encapsulate with fresh caller-supplied coins under the original backend.
+        pub fn encapsulate_derand(
+            &self,
+            coins: &[u8; 32],
+            ct: &mut [u8; 1088],
+            ss: &mut [u8; 32],
+        ) -> Result<(), Error> {
+            ct.fill(0);
+            ss.fill(0);
+            // SAFETY: the private function and bytes were paired by select(). The
+            // shared state is immutable and outputs are disjoint exact-size arrays.
+            let status = unsafe {
+                (self.apply)(
+                    ct.as_mut_ptr(),
+                    ss.as_mut_ptr(),
+                    self.bytes.as_ptr(),
+                    coins.as_ptr(),
+                )
+            };
+            let result = crate::map_call(CallResult::Status(Operation::Encapsulate, status));
+            if result.is_err() {
+                ct.fill(0);
+                ss.fill(0);
+            }
+            result
+        }
+    }
+
+    unsafe extern "C" {
+        #[link_name = "qpn_mlkem_bridge_v2_0_0_peer_absorb"]
+        fn absorb(state: *mut u64, pos: u32, data: *const u8, len: usize);
+        #[link_name = "qpn_mlkem_bridge_v2_0_0_peer_finish"]
+        fn finish(state: *mut u64, pos: u32, out: *mut u8);
+    }
+
+    /// Incremental SHA3-256 with the pinned single-state permutation.
+    #[derive(Default)]
+    #[repr(align(64))]
+    pub struct PeerSha3 {
+        state: [u64; 25],
+        pos: usize,
+    }
+
+    impl PeerSha3 {
+        /// Add bytes without retaining a copy of the transcript.
+        pub fn update(&mut self, data: &[u8]) {
+            // SAFETY: state holds 25 lanes. The private cursor starts at zero
+            // and is reduced mod 136 after every call. The input is disjoint.
+            unsafe {
+                absorb(
+                    self.state.as_mut_ptr(),
+                    self.pos as u32,
+                    data.as_ptr(),
+                    data.len(),
+                )
+            };
+            self.pos = (self.pos + data.len() % 136) % 136;
+        }
+        /// Consume the state, apply SHA3 padding and return the digest.
+        pub fn finalize(mut self) -> [u8; 32] {
+            let mut out = [0; 32];
+            // SAFETY: state and output are distinct, fixed-size arrays. The
+            // cursor invariant permits both FIPS 202 padding writes.
+            unsafe { finish(self.state.as_mut_ptr(), self.pos as u32, out.as_mut_ptr()) };
+            out
+        }
+    }
+    impl Drop for PeerSha3 {
+        fn drop(&mut self) {
+            for lane in &mut self.state {
+                // SAFETY: each lane is uniquely borrowed and suitably aligned.
+                unsafe { core::ptr::write_volatile(lane, 0) };
+            }
+        }
+    }
+}
