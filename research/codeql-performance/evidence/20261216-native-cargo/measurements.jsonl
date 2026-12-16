@@ -1,0 +1,8 @@
+{"index": 0, "pair": 0, "arm": "A", "flags": {}, "seconds": 30.275889832992107, "bytes": 657947301, "units": 311, "digest": "2890e8cdb349d2b8ed32c6c1f8d2ab7caf9c80a6421078f11973764f3ac61217"}
+{"index": 1, "pair": 0, "arm": "B", "flags": {"CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_INCREMENTAL": "0"}, "seconds": 15.620307208038867, "bytes": 307161924, "units": 311, "digest": "2890e8cdb349d2b8ed32c6c1f8d2ab7caf9c80a6421078f11973764f3ac61217"}
+{"index": 2, "pair": 1, "arm": "B", "flags": {"CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_INCREMENTAL": "0"}, "seconds": 15.716448915656656, "bytes": 307161924, "units": 311, "digest": "2890e8cdb349d2b8ed32c6c1f8d2ab7caf9c80a6421078f11973764f3ac61217"}
+{"index": 3, "pair": 1, "arm": "A", "flags": {}, "seconds": 15.607391708064824, "bytes": 657946168, "units": 311, "digest": "2890e8cdb349d2b8ed32c6c1f8d2ab7caf9c80a6421078f11973764f3ac61217"}
+{"index": 4, "pair": 2, "arm": "A", "flags": {}, "seconds": 15.36587579222396, "bytes": 657946152, "units": 311, "digest": "2890e8cdb349d2b8ed32c6c1f8d2ab7caf9c80a6421078f11973764f3ac61217"}
+{"index": 5, "pair": 2, "arm": "B", "flags": {"CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_INCREMENTAL": "0"}, "seconds": 13.449190333019942, "bytes": 307161924, "units": 311, "digest": "2890e8cdb349d2b8ed32c6c1f8d2ab7caf9c80a6421078f11973764f3ac61217"}
+{"index": 6, "pair": 3, "arm": "B", "flags": {"CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_INCREMENTAL": "0"}, "seconds": 12.563383916858584, "bytes": 307161924, "units": 311, "digest": "2890e8cdb349d2b8ed32c6c1f8d2ab7caf9c80a6421078f11973764f3ac61217"}
+{"index": 7, "pair": 3, "arm": "A", "flags": {}, "seconds": 15.463976583909243, "bytes": 657946164, "units": 311, "digest": "2890e8cdb349d2b8ed32c6c1f8d2ab7caf9c80a6421078f11973764f3ac61217"}

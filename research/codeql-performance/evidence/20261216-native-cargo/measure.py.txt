@@ -1,0 +1,33 @@
+import hashlib,json,time,sys,pathlib,os,subprocess,tempfile,platform
+out=pathlib.Path(__file__).resolve().parent
+src=out.parent/'snapshot'
+runs=out/'measurements.jsonl'
+cmd=['cargo','+1.99.1','check','--workspace','--all-targets','--features','q-periapt-sdk/sealed-operations,q-periapt-cli/policy-store-migration','--target','aarch64-apple-darwin','--locked','--offline','--message-format=json-render-diagnostics']
+def sha(data):return hashlib.sha256(data).hexdigest()
+def exe(c):return subprocess.check_output(c,cwd=src).decode().strip()
+sources=sorted((str(p.relative_to(src)),sha(p.read_bytes())) for p in src.rglob("*.rs"))
+meta={'rev':(out/'source.txt').read_text().strip(),'cmd':cmd,'rustc':exe(['rustc','+1.99.1','-vV']),'cargo':exe(['cargo','+1.99.1','-V']),'lock':sha((src/'Cargo.lock').read_bytes()),'rust':sha(json.dumps(sources).encode()),'os':platform.platform(),'cpus':os.cpu_count(),'targets':['debug_assertions','test','features','crate_types','kind','name','src_path','package_id','overflow_checks','opt_level']}
+(out/'env.json').write_text(json.dumps(meta,indent=2)+'\n')
+for i,arm in enumerate('ABBAABBA'):
+    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+        env=dict(os.environ,CARGO_TARGET_DIR=tmp,RUSTFLAGS='-D warnings',CARGO_NET_OFFLINE="true")
+        flags={'CARGO_PROFILE_DEV_DEBUG':'0','CARGO_INCREMENTAL':'0'} if arm=='B' else {}
+        for key in ['CARGO_PROFILE_DEV_DEBUG','CARGO_INCREMENTAL']:env.pop(key,None)
+        env.update(flags)
+        start=time.monotonic()
+        r=subprocess.run(cmd,cwd=src,env=env,capture_output=True)
+        seconds=time.monotonic()-start
+        (out/f'{i}{arm}.log').write_bytes(r.stderr)
+        if r.returncode or b'warning:' in r.stderr:sys.exit(r.stderr[-1200:])
+        units=[]
+        for line in r.stdout.splitlines():
+            x=json.loads(line)
+            if x['reason']!='compiler-artifact':continue
+            profile=x['profile'];target=x['target']
+            units.append([profile['debug_assertions'],profile['test'],x['features'],target['crate_types'],target['kind'],target['name'],target['src_path'],x['package_id'],profile['overflow_checks'],profile['opt_level']])
+        units=sorted(units)
+        units_bytes=json.dumps(units,sort_keys=True).replace(str(src),'$ROOT').replace(str(src.as_uri()),'file://$ROOT').replace(str(pathlib.Path.home()),'$HOME').encode()
+        (out/f'{i}{arm}.units.json').write_bytes(units_bytes)
+        row={'index':i,'pair':i//2,'arm':arm,'flags':flags,'seconds':seconds,'bytes':sum(p.stat().st_size for p in pathlib.Path(tmp).rglob('*') if p.is_file()),'units':len(units),'digest':sha(units_bytes)}
+        print(row,flush=True)
+        with runs.open('a') as f:print(json.dumps(row),file=f)
