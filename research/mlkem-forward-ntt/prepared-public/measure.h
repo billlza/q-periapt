@@ -3,7 +3,7 @@
  * A zero reuse count measures the steady state over 25 pre-expanded keys.
  */
 static __attribute__((noinline)) uint64_t MEASURE(
-    int prepared, unsigned reuse, unsigned block, uint8_t pk[KEYS][EK_LEN],
+    unsigned prepared, unsigned reuse, unsigned block, uint8_t pk[KEYS][EK_LEN],
     const PK_CONTEXT hot[KEYS], uint8_t result[CALLS][CT_LEN + 32])
 {
     PK_CONTEXT temporary;

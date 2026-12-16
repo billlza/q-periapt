@@ -11,7 +11,7 @@ static uint8_t messages[BLOCKS][CALLS][32];
 static uint64_t now(void) {
     struct timespec t;
     CHECK(clock_gettime(CLOCK_MONOTONIC, &t) == 0);
-    return (uint64_t)t.tv_sec * 1000000000ULL + t.tv_nsec;
+    return (uint64_t)t.tv_sec * 1000000000ULL + (uint64_t)t.tv_nsec;
 }
 static unsigned random_order(uint32_t *x) {
     *x ^= *x << 13;

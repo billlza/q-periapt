@@ -37,8 +37,8 @@ def report(path):
             print(path.name, *line, flush=True)
 
 
-def main(root, out):
-    flags, src, modes = prepare(root, out)
+def main(root, out, configure=prepare):
+    flags, src, modes = configure(root, out)
     header = (HERE / "prepared.h").read_text()
     if header.count('#include "measure.h"') != 1:
         raise ValueError("unknown measurement interface")
