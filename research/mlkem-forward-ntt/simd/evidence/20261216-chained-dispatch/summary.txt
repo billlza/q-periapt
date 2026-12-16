@@ -1,0 +1,58 @@
+objects.json 5d21d2281cb51682aca9b66ceead25c70bd391b797ef8b2a88aaa23b9c2fedff
+ubsan.json 9f4064068233e4d53c7915a03a49b8017c356347a40bb18a227d4f6f00068215
+203032.json b807b4a46a6bd4e133dffff757fa7a90606fded34b87559a058eea2247e69a11
+1024-decap medians in ns [61352.1, 23445.1, 16099.1]
+    vs portable   73.76% lower paired latency   31/31 wins
+    vs avx2   31.19% lower paired latency   31/31 wins
+1024-encap medians in ns [57213.9, 19551.8, 12714.6]
+    vs portable   78.08% lower paired latency   31/31 wins
+    vs avx2   37.28% lower paired latency   31/31 wins
+1024-keyGen medians in ns [50949.9, 17432.8, 10892.2]
+    vs portable   78.59% lower paired latency   31/31 wins
+    vs avx2   35.67% lower paired latency   31/31 wins
+512-decap medians in ns [28727.6, 11724.8, 8813.7]
+    vs portable   68.94% lower paired latency   31/31 wins
+    vs avx2   24.09% lower paired latency   30/31 wins
+512-encap medians in ns [24923.9, 9868.9, 6686.6]
+    vs portable   72.75% lower paired latency   31/31 wins
+    vs avx2   32.23% lower paired latency   29/31 wins
+512-keyGen medians in ns [19433.2, 8203.6, 5473.2]
+    vs portable   71.40% lower paired latency   31/31 wins
+    vs avx2   31.04% lower paired latency   31/31 wins
+768-decap medians in ns [42160.7, 17368.3, 12047.2]
+    vs portable   71.07% lower paired latency   31/31 wins
+    vs avx2   29.43% lower paired latency   31/31 wins
+768-encap medians in ns [37873.5, 13868.6, 9134.5]
+    vs portable   75.52% lower paired latency   31/31 wins
+    vs avx2   33.81% lower paired latency   31/31 wins
+768-keyGen medians in ns [33069.2, 12566.5, 8374.9]
+    vs portable   74.52% lower paired latency   31/31 wins
+    vs avx2   34.93% lower paired latency   31/31 wins
+203033.json bdd1b5ce724475f7985b5ed0e16f0b61ab9e2e74cefdb4cc25d949f901a71dbd
+1024-decap medians in ns [61975.9, 23677.6, 16025.9]
+    vs portable   74.16% lower paired latency   31/31 wins
+    vs avx2   32.28% lower paired latency   31/31 wins
+1024-encap medians in ns [56205.2, 19521.9, 12385.7]
+    vs portable   78.20% lower paired latency   31/31 wins
+    vs avx2   35.89% lower paired latency   30/31 wins
+1024-keyGen medians in ns [51060.1, 17071.6, 10745.0]
+    vs portable   78.35% lower paired latency   31/31 wins
+    vs avx2   35.34% lower paired latency   31/31 wins
+512-decap medians in ns [27780.4, 11521.9, 8376.8]
+    vs portable   70.36% lower paired latency   31/31 wins
+    vs avx2   27.46% lower paired latency   31/31 wins
+512-encap medians in ns [24441.7, 9471.2, 6426.8]
+    vs portable   73.44% lower paired latency   31/31 wins
+    vs avx2   30.69% lower paired latency   31/31 wins
+512-keyGen medians in ns [19215.5, 8070.2, 5576.1]
+    vs portable   70.65% lower paired latency   31/31 wins
+    vs avx2   29.70% lower paired latency   30/31 wins
+768-decap medians in ns [41223.5, 17087.2, 12223.7]
+    vs portable   70.78% lower paired latency   31/31 wins
+    vs avx2   28.94% lower paired latency   31/31 wins
+768-encap medians in ns [38353.2, 14354.2, 9139.0]
+    vs portable   76.31% lower paired latency   31/31 wins
+    vs avx2   37.45% lower paired latency   31/31 wins
+768-keyGen medians in ns [32060.3, 12332.5, 8306.0]
+    vs portable   74.49% lower paired latency   31/31 wins
+    vs avx2   33.16% lower paired latency   31/31 wins

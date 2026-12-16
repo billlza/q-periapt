@@ -1,0 +1,48 @@
+"""Replay both local release archives and their recorded control comparisons."""
+from pathlib import Path
+from statistics import median
+from hashlib import sha256
+import json
+
+here = Path(__file__).resolve().parent
+
+
+def load(filename):
+    raw = (here / filename).read_bytes()
+    print(filename, sha256(raw).hexdigest())
+    return json.loads(raw)
+
+
+def check(value):
+    if not value:
+        raise ValueError("inconsistent measurements")
+
+
+objects = load("objects.json")
+check(sum(len(u["functions"]) for u in objects["units"].values()) == 9)
+ubsan = load("ubsan.json")
+check(ubsan["ubsan"])
+check(sum(v["acvp_cases"] for v in ubsan["complete_per_tier"].values()) == 180)
+check(ubsan["public_key_checks_per_tier"] == {"valid": 75, "noncanonical": 75})
+for seed in (203032, 203033):
+    r = load(f"{seed}.json")
+    check(not r["ubsan"] and r["sources"] == ubsan["sources"])
+    check(r["archive_sha256"] == objects["archive_sha256"])
+    check(r["complete_per_tier"] == ubsan["complete_per_tier"])
+    check(r["public_key_checks_per_tier"] == ubsan["public_key_checks_per_tier"])
+    t = r["timing"]
+    check(t["seed"] == seed and t["pairs"] == 31 and t["calls_per_batch"] == 512)
+    check(t["backend_order"] == ["portable", "avx2", "chained"])
+    check(set(t["operations"]) == set(r["complete_per_tier"]))
+    for key, op in t["operations"].items():
+        values = op["batches"]
+        check(len(values) == len(op["orders"]) == 31)
+        check(all(sorted(order) == [0, 1, 2] for order in op["orders"]))
+        check(all(len(row) == 3 and min(row) > 0 for row in values))
+        print(key, "medians in ns", [round(median(col), 1) for col in zip(*values)])
+        for i, label in enumerate(t["backend_order"][:2]):
+            ratios = [row[i]/row[2] for row in values]
+            m = median(ratios)
+            wins = sum(x > 1 for x in ratios)
+            check(op["ratios"][label] == {"median_control_over_target":m,"target_wins":wins})
+            print(f"    vs {label}   {100*(1-1/m):.2f}% lower paired latency   {wins}/31 wins")
