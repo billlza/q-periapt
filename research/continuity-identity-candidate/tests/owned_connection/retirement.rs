@@ -13,14 +13,23 @@ struct TrafficLogs {
     stderr: fs::File,
 }
 
-// Both C client operands must name the same private replacement directory.
-// Rebuild the sole admitted leaf from its canonical parent before spawning.
-fn traffic_directory(path: &Path) -> Result<PathBuf> {
-    if !path.is_absolute() {
-        return Err("replacement traffic requires an absolute path".into());
+// The caller selects where the public report is exported. Only a fresh
+// fixture created by this test may supply a device path to a child process.
+fn export_directory(base: &Path) -> Result<PathBuf> {
+    if !base.is_absolute() {
+        return Err("reference evidence path must be absolute".into());
     }
-    let parent = path.parent().ok_or("missing replacement parent")?;
-    let directory = parent.canonicalize()?.join("replacement");
+    let parent = base.parent().ok_or("evidence parent")?;
+    let mut name = base.file_name().ok_or("evidence filename")?.to_os_string();
+    name.push("-device-retirement");
+    OwnedPrivateDirectory::open(parent)?;
+    let directory = parent.join(name);
+    create_private_directory(&directory)?;
+    Ok(directory.canonicalize()?)
+}
+
+fn traffic_directory(fixture: &FixtureDirectory, path: &Path) -> Result<PathBuf> {
+    let directory = fixture.path().canonicalize()?.join("replacement");
     if directory.as_os_str() != path.as_os_str() {
         return Err("noncanonical replacement traffic directory".into());
     }
@@ -32,18 +41,27 @@ fn traffic_directory_control() -> Result<()> {
     let fixture = temporary_directory("retirement traffic ")?;
     let root = fixture.path().canonicalize()?;
     let expected = root.join("replacement");
-    assert!(traffic_directory(Path::new("replacement")).is_err());
-    assert!(traffic_directory(&expected).is_err());
+    assert!(traffic_directory(&fixture, Path::new("replacement")).is_err());
+    assert!(traffic_directory(&fixture, &expected).is_err());
     create_private_directory(&expected)?;
-    assert_eq!(traffic_directory(&expected)?, expected);
+    assert_eq!(traffic_directory(&fixture, &expected)?, expected);
+    assert!(export_directory(Path::new("relative")).is_err());
+    let base = root.join("public evidence");
+    let export = export_directory(&base)?;
+    assert_eq!(export, root.join("public evidence-device-retirement"));
+    assert!(export_directory(&base).is_err());
+    let other = export.join("replacement");
+    create_private_directory(&other)?;
+    assert!(traffic_directory(&fixture, &other).is_err());
     let peer = root.join("replacement-peer");
     create_private_directory(&peer)?;
-    assert!(traffic_directory(&peer).is_err());
-    assert!(traffic_directory(&peer.join("..").join("replacement")).is_err());
+    assert!(traffic_directory(&fixture, &peer).is_err());
+    assert!(traffic_directory(&fixture, &peer.join("..").join("replacement")).is_err());
     Ok(())
 }
 
 fn traffic(
+    fixture: &FixtureDirectory,
     path: &Path,
     mode: &str,
     session: Option<[u8; 32]>,
@@ -59,7 +77,7 @@ fn traffic(
         let (child, address) = spawn(path, attempt, native_mode)?;
         return Ok((child, address, None));
     };
-    let directory = traffic_directory(path)?;
+    let directory = traffic_directory(fixture, path)?;
     let stdout_name = format!("successor-traffic-{mode}.stdout");
     let stderr_name = format!("successor-traffic-{mode}.stderr");
     let logs = TrafficLogs {
@@ -404,6 +422,9 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
     if client.is_some_and(|path| !path.is_absolute() || !path.is_file()) {
         return Err("retirement client must be an existing absolute executable".into());
     }
+    let export = std::env::var_os("QPERIAPT_PUBLIC_SERVICE_EVIDENCE")
+        .map(|base| export_directory(Path::new(&base)))
+        .transpose()?;
     let mut witness = roster_renewal::Witness::start_current()?;
     let s = setup_devices_for(
         Some(&witness.configured),
@@ -416,7 +437,7 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
     )?
     .0;
     eprintln!("PUBLIC_RETIREMENT_STAGE setup_complete");
-    let root = s.responder.parent().ok_or("retirement root")?;
+    let fixture = s._directory.as_ref().ok_or("retirement fixture")?;
     for path in [&s.initiator, &s.responder] {
         store(
             path,
@@ -604,8 +625,14 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
     initiator.peer_certificate = read(&next.peer, "tls-peer", 8192)?;
     initiator.peer_name = String::from_utf8(read(&next.peer, "tls-peer-name", 256)?)?;
     let endpoint = ConnectionEndpoint::client(&new_context, initiator.credentials(), tls_limits())?;
-    let (mut server, address, captures) =
-        traffic(&next.path, "bootstrap", None, client, &witness.configured)?;
+    let (mut server, address, captures) = traffic(
+        fixture,
+        &next.path,
+        "bootstrap",
+        None,
+        client,
+        &witness.configured,
+    )?;
     let peer_name = initiator.peer_name.clone();
     let logs = if client.is_some() {
         [
@@ -643,6 +670,7 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
             .0
             .next_message_id(&new_context, fresh, now()?)?;
     let (mut server, address, captures) = traffic(
+        fixture,
         &next.path,
         "message",
         Some(fresh),
@@ -678,7 +706,8 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
         .checked_add(u64::from(client.is_some()))
         .ok_or("witness request census overflow")?;
     assert!(witness_requests > 0 && witness_requests <= 512);
-    let public = root.join("public");
+    let root = s.responder.parent().ok_or("retirement root")?;
+    let public = export.as_deref().unwrap_or(root).join("public");
     create_private_directory(&public)?;
     let traffic_trace = if client.is_some() {
         let mut trace = String::new();

@@ -623,13 +623,18 @@ fn setup_devices_for(
     if enrolled && (!operational || multi || roster_renewal) {
         return Err("enrollment reference requires its explicit initial-connection profile".into());
     }
-    let (dir, root) = if let Some(path) = std::env::var_os("QPERIAPT_PUBLIC_SERVICE_EVIDENCE") {
+    // Retirement exports only its public records. Its device state always
+    // stays under a fresh directory owned for the lifetime of this setup.
+    let evidence = if retirement {
+        None
+    } else {
+        std::env::var_os("QPERIAPT_PUBLIC_SERVICE_EVIDENCE")
+    };
+    let (dir, root) = if let Some(path) = evidence {
         let mut path = PathBuf::from(path);
-        if advertisement_seconds.is_some() || multi || roster_renewal || replacement || retirement {
+        if advertisement_seconds.is_some() || multi || roster_renewal || replacement {
             let mut name = path.file_name().ok_or("evidence filename")?.to_os_string();
-            name.push(if retirement {
-                "-device-retirement"
-            } else if replacement {
+            name.push(if replacement {
                 "-device-replacement"
             } else if roster_renewal {
                 "-roster-renewal"
