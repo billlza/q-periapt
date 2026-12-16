@@ -1,0 +1,4 @@
+PASS 40001 centered inputs and 129 x 65536 Montgomery products
+PASS 4096 forward and 4096 inverse vectors, including every basis vector
+PASS 40001 centered inputs and 129 x 65536 Montgomery products
+PASS 4096 forward and 4096 inverse vectors, including every basis vector
