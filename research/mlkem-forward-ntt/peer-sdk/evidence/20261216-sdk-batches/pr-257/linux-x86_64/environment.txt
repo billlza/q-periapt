@@ -1,0 +1,14 @@
+https://github.com/billlza/q-periapt/actions/runs/49844092675/job/153585229799
+Complete job name: Binary CT [x86_64-portable]
+HEAD is now at 8a6824b Merge 0e01342f145e1ab8d80e155994be403ad45c5d78 into 3f5da1ffe99655efc452712d01a3c87f4194d3f1
+8a6824b06d5d51844e61362f4d531b55082a1cbb
+rustc 1.98.1 (48a229cea 2026-09-01)
+host: x86_64-unknown-linux-gnu
+LLVM version: 22.1.8
+gate=x86_64-portable
+implementation=mlkem-native-2.1.0/portable-c
+scope=ct_eq,ct_select32,ContextBound,ML-KEM-512/768/1024-expanded-decapsulation
+excluded=PreparedPeer-encapsulation,Compact-X25519
+BINARY_CT_PASS x86_64-portable
+SHA256 digest of uploaded artifact is 7a92c5dd4d1a65526f44aa6d8e58e1d69fa71626e3fd58d7ab995fbb8c464ee0
+Artifact download URL: https://github.com/billlza/q-periapt/actions/runs/49844092675/artifacts/17028717635

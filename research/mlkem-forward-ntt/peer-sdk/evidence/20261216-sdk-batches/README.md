@@ -20,6 +20,33 @@ The warm row excludes preparation. The two-call row measures simple preparation 
 
 The [arm64 Binary CT job](https://github.com/billlza/q-periapt/actions/runs/49842383785/job/153579217255) passed for the composition primitives and the three expanded-key decapsulation wrappers. The corresponding ct directory contains selected public job lines. This is separate from the SDK timing and conformance exercise, and does not include Compact scalar multiplication or prepared encapsulation.
 
+[Linux x86-64](https://github.com/billlza/q-periapt/actions/runs/49842383692/job/153579214488) completed the other 120,064 paired encapsulations on the same revision. At eight uses Compact reduced elapsed time by 30.394% and 30.473% against ordinary SDK calls, winning 64/64 blocks. Full lost all 64 blocks at eight uses.
+
+### Paired comparison of the two Compact implementations
+
+The [table experiment](https://github.com/billlza/q-periapt/actions/runs/49842688800) compares e8cd1aa9 with 47dc6311 on each host. All three workloads won 64/64 blocks on each host. Each row below reports the median reduction in elapsed time across both seeds and orders. Each binary checked 3,072 entries and 1,536 products.
+
+| Work per block iteration | Linux x86-64 | Linux arm64 |
+| --- | ---: | ---: |
+| Build the table | 32.8165% | 31.8061% |
+| Build and multiply twice | 19.2281% | 20.4160% |
+| Build and multiply eight times | 8.3097% | 9.8191% |
+
+### Short SDK batches
+
+The [short-batch experiment](https://github.com/billlza/q-periapt/actions/runs/49846047844) covers 2,048 blocks and 9,216 paired encapsulations per host. The table gives the first reuse count at which both seeds and both execution orders have positive median reductions at that count and every larger tested count through eight.
+
+| Control | Linux x86-64 | Linux arm64 |
+| --- | ---: | ---: |
+| Ordinary SDK calls | 3 | 2 |
+| Prepare ML-KEM only | 5 | 3 |
+
+Against the ML-KEM-only control on x86-64, the second seed with Compact first gave −2.443% at three uses and −2.436% at four. These sample boundaries describe these runners. The API keeps table selection explicit.
+
+## PR 257
+
+[Both Binary CT jobs](https://github.com/billlza/q-periapt/actions/runs/49844092675) passed on merge 8a6824b0. The selected lines in pr-257 record the active providers (x86-64 portable C and arm64 native arithmetic), scope, artifact digests and download links. The original archives hold the transcripts and binary manifests. The covered operations are ct_eq, ct_select32, ContextBound and expanded-key ML-KEM-512/768/1024 decapsulation. PreparedPeer encapsulation and Compact X25519 remain outside these checks.
+
 ## Replay
 
-Run `sh verify.sh` from here with shasum and Python 3.11 or later. The replay script is identical to the one used by the CI jobs. Each row of the summary gives the seed, workload, batch size, median control and treatment times in microseconds per call, median paired reduction percentage, the two execution-order reductions and the win count out of 32. The last line is the number of matched operations per mode.
+Run `sh verify.sh` from here with shasum and Python 3.11 or later. The script replays the standard SDK, paired table and short-batch timings and compares the output with the archived summaries. The Binary CT records are metadata only. Each row of the standard SDK summary gives the seed, workload, batch size, median control and treatment times in microseconds per call, median paired reduction percentage, the two execution-order reductions and the win count out of 32. The last line is the number of matched operations per mode.

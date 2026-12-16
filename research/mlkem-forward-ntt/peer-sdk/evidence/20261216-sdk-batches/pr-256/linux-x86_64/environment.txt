@@ -1,0 +1,35 @@
+https://github.com/billlza/q-periapt/actions/runs/49842383692/job/153579214488
+Complete job name: qualify (ubuntu-24.04)
+HEAD is now at e5d9167 Merge e8cd1aa9130f826fe3525fee7722504d5fbd26cb into 47dc63113b5e5a846f072eac0fea76dab309c3c1
+e5d9167d2abcf878993fe4125b15b077ada4dd7b
+rustc 1.98.1 (48a229cea 2026-09-01)
+host: x86_64-unknown-linux-gnu
+LLVM version: 22.1.8
+Ran 115 tests in 0.498s
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.14s
+QP_TABLE,Compact
+QP_SIZES,6184,20480
+QP_BACKEND,mlkem-native-2.1.0/portable-c
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 5.06s
+QP_TABLE,Compact
+QP_SIZES,6184,20480
+QP_BACKEND,mlkem-native-2.1.0/portable-c
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 5.04s
+Matched pairs 60032
+QP_TABLE,Full
+QP_SIZES,6184,30720
+QP_BACKEND,mlkem-native-2.1.0/portable-c
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 4.89s
+QP_TABLE,Full
+QP_SIZES,6184,30720
+QP_BACKEND,mlkem-native-2.1.0/portable-c
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 4.89s
+Matched pairs 60032
+SHA256 digest of uploaded artifact is 8010d6cb8e295c8bba4f4acb16137e0fbfef1eba65817e52a1d0a28ac47b59e3
+Artifact download URL: https://github.com/billlza/q-periapt/actions/runs/49842383692/artifacts/17027160727

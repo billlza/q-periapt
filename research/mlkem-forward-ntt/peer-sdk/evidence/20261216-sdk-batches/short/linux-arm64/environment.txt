@@ -1,0 +1,24 @@
+https://github.com/billlza/q-periapt/actions/runs/49846047844/job/153592218394
+Complete job name: compare (ubuntu-24.04-arm)
+118ab16184ae9b8ef64953a97a6e42d10ed2c0c8
+118ab16184ae9b8ef64953a97a6e42d10ed2c0c8
+rustc 1.98.1 (48a229cea 2026-09-01)
+host: aarch64-unknown-linux-gnu
+LLVM version: 22.1.8
+118ab16184ae9b8ef64953a97a6e42d10ed2c0c8
+e8cd1aa9130f826fe3525fee7722504d5fbd26cb
+184d69d2011f88bdd899c7a6469ab7d5ce7b2586
+rustc 1.98.1 (48a229cea 2026-09-01)
+host: aarch64-unknown-linux-gnu
+LLVM version: 22.1.8
+QP_TABLE,Compact
+QP_SIZES,6184,20480
+QP_BACKEND,mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.76s
+QP_TABLE,Compact
+QP_SIZES,6184,20480
+QP_BACKEND,mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 30 filtered out; finished in 0.76s
+10df5ad8f8971c715c91758e8b37329171a39a1ef50cd5a1b1d86a1fea696d80  target/release/deps/q_periapt_sdk-a4ec7b266773ddb6
+SHA256 digest of uploaded artifact is 2923014f8355f32c50a7970be07f5fe893dd466644c75e0ef00adeabdffe88eb
+Artifact download URL: https://github.com/billlza/q-periapt/actions/runs/49846047844/artifacts/17024769973

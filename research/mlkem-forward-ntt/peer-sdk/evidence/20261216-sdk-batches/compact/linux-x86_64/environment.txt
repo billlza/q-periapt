@@ -1,0 +1,22 @@
+https://github.com/billlza/q-periapt/actions/runs/49842688800/job/153580267488
+Complete job name: compare (ubuntu-24.04)
+70733789ea9d1b3e9e7e269ea27be33ca07fda27
+70733789ea9d1b3e9e7e269ea27be33ca07fda27
+rustc 1.98.1 (48a229cea 2026-09-01)
+host: x86_64-unknown-linux-gnu
+LLVM version: 22.1.8
+70733789ea9d1b3e9e7e269ea27be33ca07fda27
+e8cd1aa9130f826fe3525fee7722504d5fbd26cb
+47dc63113b5e5a846f072eac0fea76dab309c3c1
+956d7d569e5a98190e94b2cd8f03d0ff2f98e3fa
+rustc 1.98.1 (48a229cea 2026-09-01)
+host: x86_64-unknown-linux-gnu
+LLVM version: 22.1.8
+SDK 1984c20acf81cc7e54ff27731b19cccbba280450ccccae2a55e12c9314faa965
+SDK d85703ddc0f392e1828c24212bbc3e92b88c16f9523d00664d6f4e76b2f3a2d8
+MULTIPLY 73183afcfc2f095e0b6f6f393516b58a9705fccb09149ce63b11c5331a0ad07c
+5afa625ae88554f895a6277ee18ec8751c02660d79dbabf2b92b64d9afb59138  compact-validation
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+SHA256 digest of uploaded artifact is 7c0740e32f29763ce1a298df2b7d09d9e2e5eeacdda3682f019f4081acfa9123
+Artifact download URL: https://github.com/billlza/q-periapt/actions/runs/49842688800/artifacts/17027031994
