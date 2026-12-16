@@ -1,0 +1,16 @@
+{
+  "A": {
+    "Cargo.lock": "1eb0c6e238e71ada3b21036b3e6fd110136bc65a95387ff483e5b0e21d040c6d",
+    "crates/q-periapt-sdk/src/lib.rs": "41f710aa87b26a57e2c47fdd7c27c1ab75954df4535ebf93605f31e7ea2285f9",
+    "crates/q-periapt-sdk/src/tests.rs": "ee859faea6feb7b3a7703b0f64ef1d45aacb48bdd6a99dad889431254aa85cdc",
+    "crates/q-periapt-mlkem-native-sys/src/raw.rs": "43815b00e94ca524ad7f9e28ceedbadb978208d6f2b8380ffe717152c2b1dee4",
+    "executable": "675a4eeebe0ab054da04e2949f4c71e1aab960bb1c889eb3518b8c5df9e297cb"
+  },
+  "B": {
+    "Cargo.lock": "1eb0c6e238e71ada3b21036b3e6fd110136bc65a95387ff483e5b0e21d040c6d",
+    "crates/q-periapt-sdk/src/lib.rs": "ca3a63fe8fcf4b4a917cd570d4cc861d35b4767439706f9cd272ea4f0a8cf7ed",
+    "crates/q-periapt-sdk/src/tests.rs": "188ac1b4ef2f024a1b5bd4deeb4a71ff8b7032aa79bc49560ec4e95b136ee2f4",
+    "crates/q-periapt-mlkem-native-sys/src/raw.rs": "1e25f9a2c9d59b5bb30f6428976fd4c9aaa1f404b3077a9981870ef493456c8b",
+    "executable": "f237fb0874c10c81eaaad08ed74b8aee1da4e5f6d4bdc0e7e57d9b20afd0f790"
+  }
+}
