@@ -1,0 +1,2 @@
+serial ms, parallel ms, paired reduction %, wins 3271.9112 1226.2529 62.4404 8
+serial first %, parallel first % 62.2591 62.6453

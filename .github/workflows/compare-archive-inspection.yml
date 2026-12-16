@@ -1,0 +1,37 @@
+name: Measure tracked ZIP and clean worktree checks
+on:
+  push:
+    branches: [research/030-archive-check-75d56aff]
+    paths:
+      - .github/workflows/compare-archive-inspection.yml
+      - research/codeql-performance/evidence/20261216-archive-inspection/hosted.py
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/archive-time"
+          mkdir "$out"
+          dir=research/codeql-performance/evidence/20261216-archive-inspection
+          git rev-parse HEAD HEAD^ HEAD^{tree} > "$out/commits.txt"
+          python3 -VV > "$out/python.txt"
+          lscpu > "$out/cpu.txt"
+          python3 -ISB -W error "$dir/hosted.py" | tee "$out/timings.log"
+          python3 -ISB -W error "$dir/hosted.py" "$out/timings.log" | diff -u <(grep '^RESULT ' "$out/timings.log") -
+          (cd "$out"; sha256sum -- * > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: archive-time-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/archive-time/
+          if-no-files-found: error
+          retention-days: 90
