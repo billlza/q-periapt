@@ -4,6 +4,9 @@
  * before arithmetic. Rust keeps the opaque bytes private and tier-bound.
  */
 #include "src/fips202/keccakf1600.h"
+#if defined(QPN_MLKEM_BUILD_PORTABLE) && UINTPTR_MAX == UINT64_MAX
+#include "peer_pack.h"
+#endif
 typedef char qpn_matrix_size[(sizeof(mlk_polymat) == 4608) ? 1 : -1];
 typedef char qpn_vector_size[(sizeof(mlk_polyvec) == 1536) ? 1 : -1];
 
@@ -54,9 +57,15 @@ int QPN_MLKEM_BRIDGE(768_apply_peer)(uint8_t ct[1088], uint8_t ss[32],
     mlk_polyvec_add(&w.u, &w.e1);
     mlk_poly_add(&w.v, &w.e2);
     mlk_poly_add(&w.v, &w.msg);
+#if defined(QPN_MLKEM_BUILD_PORTABLE) && UINTPTR_MAX == UINT64_MAX
+    for (unsigned i = 0; i < MLKEM_K; ++i)
+        qpn_peer_emit_10(ct + i*320, w.u.vec[i].coeffs);
+    qpn_peer_emit_4(ct + MLKEM_K*320, w.v.coeffs);
+#else
     mlk_polyvec_reduce(&w.u);
     mlk_poly_reduce(&w.v);
     MLK_ADD_PARAM_SET(mlk_pack_ciphertext)(ct, &w.u, &w.v);
+#endif
     mlk_memcpy(ss, w.kr, 32);
     mlk_zeroize(&w, sizeof(w));
     return 0;

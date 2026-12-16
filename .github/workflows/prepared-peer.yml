@@ -7,7 +7,8 @@ on:
       - 'crates/q-periapt-mlkem-native-sys/**'
       - 'crates/q-periapt-sdk/**'
       - 'Cargo.lock'
-      - 'research/mlkem-forward-ntt/peer-sdk/replay.py'
+      - 'research/mlkem-forward-ntt/peer-sdk/*.py'
+      - 'research/mlkem-forward-ntt/peer-sdk/*.c'
 permissions:
   contents: read
 jobs:
@@ -37,6 +38,7 @@ jobs:
           mkdir "$RUNNER_TEMP/results"
           git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/results/revisions.txt"
           rustc -vV > "$RUNNER_TEMP/results/rustc.txt"
+          python3 -I -S -B research/mlkem-forward-ntt/peer-sdk/check.py . | tee "$RUNNER_TEMP/results/portable.log"
           cargo fmt -p q-periapt-mlkem-native-sys -p q-periapt-sdk -- --check
           cargo test --locked --release -p q-periapt-sdk
           cargo test --locked --release -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features prepared-peer,sealed-operations
