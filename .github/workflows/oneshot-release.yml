@@ -43,14 +43,13 @@ jobs:
           e=research/mlkem-forward-ntt/peer-sdk/one-shot-scan
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git rev-parse HEAD HEAD^{tree} | tee "$out/source"
-          d=research/mlkem-forward-ntt/peer-sdk/one-shot-release
           lscpu > "$out/cpu"
           "$CC" --version | tee "$out/compiler"
           rustc -vV | tee "$out/rust"
-          sha256sum Cargo.lock "$d"/* "$e"/* crates/q-periapt-mlkem-native-sys/{src/*.h,src/*.c,build.rs} | tee "$out/sources.sha256"
+          sha256sum Cargo.lock "$e"/* crates/q-periapt-mlkem-native-sys/{src/*.h,src/*.c,build.rs} | tee "$out/sources.sha256"
           example=crates/q-periapt-sdk/examples/qp_encoded.rs
           mkdir -p "$(dirname "$example")"
-          (set -C; cat "$d/encoded.rs.in" > "$example")
+          (set -C; cat "$e/encoded.rs.in" > "$example")
           trap 'rm -f "$example"' EXIT
           cargo build --locked --release -p q-periapt-sdk --example qp_encoded --features portable-one-shot
           cp target/release/examples/qp_encoded "$RUNNER_TEMP/control"
