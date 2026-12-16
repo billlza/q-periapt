@@ -1,0 +1,55 @@
+name: Verify the paired ML-KEM release measurements
+on:
+  push:
+    branches: ['evidence/030-build-pairs-20261216']
+    paths: ['.github/workflows/verify-030-build-pairs.yml']
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Validate the original archives and reproduce the paired reductions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python3 -I -S - <<'PY'
+          import hashlib, json, statistics, subprocess, io, zipfile
+          import os
+          source = "7d16703677b55e973bb2ac728e2b254635abcbf3"
+          receipts = [{"id":16964402531,"job":153158016913,"runner":"ubuntu-24.04","zip":"73eeb74f84ab450f6bab608e896457d7967d9d731ec7f5f9bc4b2323e39fb709","cpu":"Intel(R) Xeon(R) 6975P-C","target":"chained","chained_vs_avx2_pct":{"g13":{"min":16.76351555445963,"max":27.906926390209787,"wins":558,"blocks":558},"g15":{"min":14.8323161381829,"max":27.94675806522663,"wins":558,"blocks":558}},"blocks_sha256":"2090f9b588d676756d02cc209d99aa3ad945c5145e1eb13a40472cf234232620"},{"id":16963989220,"job":153158017191,"runner":"ubuntu-22.04","zip":"44d63e0b577a2e6f0cdd35895158e739f1284a5b5800070990cf3c6bc918bac7","cpu":"AMD EPYC 9V45 96-Core Processor","target":"chained","chained_vs_avx2_pct":{"g13":{"min":23.972354926795415,"max":34.29539174905349,"wins":556,"blocks":558},"g15":{"min":23.429115999183615,"max":34.30403942664353,"wins":555,"blocks":558}},"blocks_sha256":"cecff940b38dbe34c678a507cf0286324381fd2a044c2fadf895248867bbb39d"},{"id":16965110773,"job":153158017385,"runner":"ubuntu-latest","zip":"61a7f7bbd5de2db0fe178e80024db9c08e677b9d5d1e39c244eaedb15495dcac","cpu":"Intel(R) Xeon(R) 6975P-C","target":"chained","chained_vs_avx2_pct":{"g13":{"min":21.317624044359196,"max":34.004752900220815,"wins":558,"blocks":558},"g15":{"min":20.216995630284572,"max":32.15946381469098,"wins":558,"blocks":558}},"blocks_sha256":"c5208c317baa9866a8696fb7c4946483f7f1b515048f626bb48e6a5864f0b702"}]
+          for ref in receipts:
+              number = str(ref["id"])
+              raw = subprocess.check_output(["gh", "api", "repos/"+os.environ["GITHUB_REPOSITORY"]+"/actions/artifacts/"+number+"/zip"])
+              assert hashlib.sha256(raw).hexdigest() == ref["zip"]
+              with zipfile.ZipFile(io.BytesIO(raw)) as z:
+                  assert z.read("revisions.txt").decode().splitlines()[0] == source
+                  data = z.read("blocks.json")
+                  assert hashlib.sha256(data).hexdigest() == ref["blocks_sha256"]
+                  assert json.loads(z.read("summary.json"))["blocks_sha256"] == ref["blocks_sha256"]
+              doc = json.loads(data)
+              assert doc["model"] == ref["cpu"] and doc["target"] == "chained"
+              assert doc["calls_per_batch"] == 512 and set(doc["measurements"]) == {"203036", "203037"}
+              order = doc["order"]
+              assert set(order) == {"g13-avx2", "g15-avx2", "g13-chained", "g15-chained", "g13-portable", "g15-portable"} and len(order) == 6
+              for build in ("g13", "g15"):
+                  i, j = order.index(build+"-avx2"), order.index(build+"-chained")
+                  wins, reductions = 0, []
+                  for seed, cells in doc["measurements"].items():
+                      assert len(cells) == 9
+                      for op, rows in cells.items():
+                          assert len(rows) == 31
+                          for r in rows:
+                              assert sorted(r["order"]) == list(range(6))
+                              assert len(r["ns"]) == 6 and all(type(n) == int and n > 0 for n in r["ns"])
+                          ratios = [r["ns"][j]/r["ns"][i] for r in rows]
+                          wins += sum(v < 1 for v in ratios)
+                          reductions.append(100*(1-statistics.median(ratios)))
+                  assert ref["chained_vs_avx2_pct"][build] == dict(min=min(reductions),max=max(reductions),wins=wins,blocks=558)
+              print("Verified archive", number, len(data), ref["blocks_sha256"])
+              for k in range(0, len(data), 2048):
+                  print("Measurement", number, k, json.dumps(data[k:k+2048].decode("ascii")))
+          PY
