@@ -32,19 +32,25 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        id: peer_python
+        with:
+          python-version: "3.14.7"
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
           toolchain: 1.98.1
           components: clippy,rustfmt
       - name: Check both SDK modes and immutable peer handling
         shell: bash
+        env:
+          QPERIAPT_PYTHON: ${{ steps.peer_python.outputs.python-path }}
         run: |
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           mkdir "$RUNNER_TEMP/results"
           git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/results/revisions.txt"
           rustc -vV > "$RUNNER_TEMP/results/rustc.txt"
-          python3 -I -S -B research/mlkem-forward-ntt/peer-sdk/check.py . | tee "$RUNNER_TEMP/results/portable.log"
+          sh artifact/python-run.sh research/mlkem-forward-ntt/peer-sdk/check.py . | tee "$RUNNER_TEMP/results/portable.log"
           sh artifact/python-run.sh -m unittest test_mlkem_source_profiles test_rust_sdk_profile test_sdk_readme_coordinates test_rust_publish_contract test_rust_sdk_publication.SdkPublicationSourceTests.test_closed_publication_topology_matches_actual_cargo_production_edges
           cargo fmt -p q-periapt-backends -p q-periapt-mlkem-native-sys -p q-periapt-sdk -- --check
           cargo test --locked --release -p q-periapt-sdk
@@ -56,6 +62,8 @@ jobs:
           cargo test --locked --release -p q-periapt-sdk --features prepared-peer,linux-x86_64-avx512 --lib tests::prepared_peer::
       - name: Verify and retain paired SDK timings
         shell: bash
+        env:
+          QPERIAPT_PYTHON: ${{ steps.peer_python.outputs.python-path }}
         run: |
           set -euo pipefail
           export RUSTFLAGS='--cfg qperiapt_performance_evidence'
@@ -64,7 +72,7 @@ jobs:
             for seed in 203040 203041; do
               QP_PUBLIC_ORDER=$seed cargo test --locked --release -p q-periapt-sdk --features prepared-peer --lib tests::prepared_peer_measurements -- --exact --nocapture | tee "$RUNNER_TEMP/results/$variant-$seed.log"
             done
-            python3 -I -S -B research/mlkem-forward-ntt/peer-sdk/replay.py "$RUNNER_TEMP/results/$variant" | tee "$RUNNER_TEMP/results/$variant-summary.txt"
+            sh artifact/python-run.sh research/mlkem-forward-ntt/peer-sdk/replay.py "$RUNNER_TEMP/results/$variant" | tee "$RUNNER_TEMP/results/$variant-summary.txt"
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
