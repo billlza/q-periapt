@@ -162,6 +162,11 @@ fn configured_build(
     implementation: build_support::MlKemImplementation,
 ) -> cc::Build {
     let mut build = cc::Build::new();
+    if cfg!(feature = "prepared-peer") {
+        build.include(PathBuf::from(
+            env::var_os("OUT_DIR").expect("Cargo OUT_DIR"),
+        ));
+    }
     build.include("src").include(VENDORED_ROOT);
     if let Some((key, version)) = apple_deployment_target {
         build.env(key, version);
@@ -394,6 +399,29 @@ fn validate_native_build_environment(
 
 fn main() -> Result<(), Box<dyn Error>> {
     println!("cargo:rerun-if-changed=src/mlkem_bridge.c");
+    if cfg!(feature = "prepared-peer") {
+        println!("cargo:rerun-if-changed=src/prepared_peer.h");
+        // The upstream SCU clears parameter-specific definitions at its end.
+        // Extend only the private build copy while those definitions are live.
+        let scu = std::fs::read_to_string(Path::new(VENDORED_ROOT).join("mlkem_native.c"))?;
+        let marker = r#"#include "src/kem.c""#;
+        if scu.matches(marker).count() != 1 {
+            return Err("unexpected mlkem-native SCU layout".into());
+        }
+        let out = PathBuf::from(env::var_os("OUT_DIR").ok_or("missing OUT_DIR")?);
+        std::fs::write(
+            out.join("mlkem_native.c"),
+            scu.replace(
+                marker,
+                concat!(
+                    "#include \"src/kem.c\"\n",
+                    "#if MLK_CONFIG_PARAMETER_SET == 768\n",
+                    "#include \"prepared_peer.h\"\n",
+                    "#endif"
+                ),
+            ),
+        )?;
+    }
     println!("cargo:rerun-if-changed={NATIVE_C_WRAPPER}");
     println!("cargo:rerun-if-changed={PORTABLE_C_WRAPPER}");
     println!("cargo:rerun-if-changed={NATIVE_ASSEMBLY_WRAPPER}");
