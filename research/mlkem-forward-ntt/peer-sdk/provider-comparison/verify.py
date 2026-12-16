@@ -32,7 +32,7 @@ def replay(lines,provider):
             def med(j,order=None):
                 return round(median(x[j] for x in vals if order is None or x[3]==order),4)
             print(label,seed or 'all',med(0),med(1),med(2),med(2,'true'),med(2,'false'),sum(x[2]>0 for x in vals),len(vals))
-    print('verified',len(data),'blocks',sum(expected.values())*64,'unique workload inputs',sum(expected.values())*64*4,'timed operations')
+    print('verified',len(data),'blocks',sum(expected.values())*64,'workload inputs',sum(expected.values())*64*4,'timed operations')
 
 def identity(line,mode):
     tag,provider,keys,compact,full,total=line.strip().split(',')

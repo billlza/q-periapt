@@ -1,36 +1,17 @@
-name: Check prepared SDK peers
+name: Repeat the SDK comparison with a sparse checkout
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/prepared-peer.yml'
-      - 'crates/q-periapt-mlkem-native-sys/**'
-      - 'crates/q-periapt-sdk/**'
-      - 'crates/q-periapt-backends/Cargo.toml'
-      - 'crates/q-periapt-backends/src/lib.rs'
-      - 'artifact/rust_sdk_publication.py'
-      - 'artifact/test_rust_sdk_publication.py'
-      - 'artifact/rust_publish_contract.py'
-      - 'artifact/test_mlkem_source_profiles.py'
-      - 'artifact/test_rust_publish_contract.py'
-      - 'Cargo.lock'
-      - 'research/mlkem-forward-ntt/peer-sdk/provider-comparison/**'
-      - 'research/mlkem-forward-ntt/peer-sdk/*.py'
-      - 'research/mlkem-forward-ntt/peer-sdk/*.c'
+  push:
+    branches: [research/030-sdk-checkout-1be47b37]
+    paths: [.github/workflows/prepared-peer.yml]
 permissions:
   contents: read
-
-# Supersede only an older run of this workflow for the same PR.
-# Keep push and manually requested measurements independent.
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   qualify:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-26]
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     env:
@@ -40,6 +21,31 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          # These historical SDK archives have no role in the release harness.
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: core.ignoreCase
+          GIT_CONFIG_VALUE_0: "false"
+      - name: Check checkout and record SDK input sizes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD HEAD^{tree}
+          git ls-files -t -z | python3 -ISB -c '
+          import os, re, sys
+          names = sys.stdin.buffer.read().split(b"\0")[:-1]
+          skipped = {line[2:] for line in names if line.startswith(b"S ")}
+          expected = {x[2:] for x in names if re.fullmatch(rb"research/sdk-alpha1/evidence/.+[.]zip", x[2:])}
+          if len(expected) != 544 or skipped != expected or any(os.path.lexists(p) for p in skipped):
+              raise ValueError("unexpected sparse selection")
+          print("Only the 544 historical SDK ZIPs are absent")'
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         id: peer_python
         with:
@@ -56,7 +62,7 @@ jobs:
           set -euo pipefail
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           mkdir "$RUNNER_TEMP/results"
-          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/results/revisions.txt"
+          git rev-parse HEAD HEAD^{tree} | tee "$RUNNER_TEMP/results/revisions.txt"
           rustc -vV > "$RUNNER_TEMP/results/rustc.txt"
           sh artifact/python-run.sh research/mlkem-forward-ntt/peer-sdk/check.py . | tee "$RUNNER_TEMP/results/portable.log"
           sh artifact/python-run.sh -m unittest test_mlkem_source_profiles test_rust_sdk_profile test_sdk_readme_coordinates test_rust_publish_contract test_rust_sdk_publication.SdkPublicationSourceTests.test_closed_publication_topology_matches_actual_cargo_production_edges

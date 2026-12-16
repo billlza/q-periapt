@@ -26,10 +26,10 @@ for mode in "${profiles[@]}"; do
     if [[ "$mode" == dispatch ]]; then features=prepared-peer,linux-x86_64-avx512; fi
     echo "$features" > "$out/features.txt"
     shasum -a 256 Cargo.lock crates/q-periapt-sdk/src/{lib,tests}.rs \
-        crates/q-periapt-mlkem-native-sys/src/raw.rs "$dir"/*.in "$example" > "$out/inputs.sha256"
+        crates/q-periapt-mlkem-native-sys/src/raw.rs "$dir"/*.in "$example" | tee "$out/inputs.sha256"
     cargo build --release --locked --features "$features" -p q-periapt-sdk --example qp_receipt
     bin="$CARGO_TARGET_DIR/release/examples/qp_receipt"
-    shasum -a 256 "$bin" > "$out/release.sha256"
+    shasum -a 256 "$bin" | tee "$out/release.sha256"
     "$bin" | tee "$out/release.log"
     shasum -a 256 -c "$out/release.sha256"
     cargo test --manifest-path "$temp/fixture/Cargo.toml" --locked --release --features "$features" \
@@ -45,7 +45,7 @@ if len(paths)!=1:
 print(paths[0])
 PY
     )
-    shasum -a 256 "$bench" > "$out/comparison.sha256"
+    shasum -a 256 "$bench" | tee "$out/comparison.sha256"
     "$bench" tests::comparison::compare_providers --exact --nocapture | tee "$out/pairs.log"
     shasum -a 256 -c "$out/comparison.sha256" "$out/release.sha256" "$out/inputs.sha256"
     python3 -ISB "$dir/verify.py" "$out" "$mode" | tee "$out/summary.txt"
