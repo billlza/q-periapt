@@ -1,0 +1,33 @@
+"""Compare the same Rust dispatcher linked to two locked AArch64 sys builds."""
+from pathlib import Path
+import hashlib, json, re, subprocess
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+def inspect(name):
+    root=Path(name)
+    lib=root/'target/release/libq_periapt_mlkem_native_sys.rlib'
+    native={sha(p.read_bytes()) for p in (root/'target/release/build').glob('q-periapt-mlkem-native-sys-*/out/libq_periapt_mlkem_native.a')}
+    assert len(native)==1
+    exe=Path(name+'-dispatch')
+    payload=exe.read_bytes()
+    load=subprocess.check_output(['otool','-l',str(exe)],text=True)
+    sections={}
+    for section in load.split('\nSection\n')[1:]:
+        fields=dict(re.findall(r'^\s*(segname|sectname|offset|size|addr)\s+(\S+)',section.split('\nLoad command')[0],re.M))
+        seg=fields['segname']+','+fields['sectname']
+        off=int(fields['offset'])
+        n=int(fields['size'],0)
+        if not off:
+            continue
+        assert n>0 and off+n<=len(payload) and seg not in sections
+        sections[seg]={'address':fields['addr'],'offset':off,'length':n,'sha256':sha(payload[off:off+n])}
+    assert '__TEXT,__text' in sections
+    return {'exe_sha256':sha(payload),'rlib_sha256':sha(lib.read_bytes()),'archive_sha256':native.pop(),
+            'cargo_lock_sha256':sha((root/'Cargo.lock').read_bytes()),'sections':sections,
+            'dispatch':subprocess.check_output([str(exe.resolve())],text=True).strip()}
+a,b=map(inspect,['parent','accept'])
+assert set(a['sections'])==set(b['sections'])
+assert a['dispatch']==b['dispatch']=='mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a'
+assert a['cargo_lock_sha256']==b['cargo_lock_sha256'] and a['archive_sha256']==b['archive_sha256']
+assert a['sections']['__TEXT,__text']==b['sections']['__TEXT,__text']
+print(json.dumps({'parent':a,'candidate':b,'changed_sections':[k for k in a['sections'] if a['sections'][k]!=b['sections'][k]]},indent=2))

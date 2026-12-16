@@ -1,0 +1,189 @@
+{
+  "parent": {
+    "exe_sha256": "d4ae3abdfa6baca5cb3acd6fdda20d1becf1bfd7a05769760c67d6b407c020ec",
+    "rlib_sha256": "bb976c83a8f2848a70a43d558c5ce3418adcff5f1a3c558cdf3ce2ec438e4fe5",
+    "archive_sha256": "4e7647096c14ec42ac2000889b5b4c85782b9456cec5ab8381d2d42398ce5a7f",
+    "cargo_lock_sha256": "80dbdc3fcf0edea0974cf9742ee4985a2f031e9777a37352f15da630b698551f",
+    "sections": {
+      "__TEXT,__text": {
+        "address": "0x0000000100000888",
+        "offset": 2184,
+        "length": 325048,
+        "sha256": "1b2aca15581fbbcbddac934dc1232ef6cbf07494a6a08eddb1a3d8bf32d2f1d5"
+      },
+      "__TEXT,__stubs": {
+        "address": "0x000000010004fe40",
+        "offset": 327232,
+        "length": 816,
+        "sha256": "1113f5c12a6cb54f4c23e0d80baa5ce059a0cd0e49729aa0266ea944f4a308ff"
+      },
+      "__TEXT,__stub_helper": {
+        "address": "0x0000000100050170",
+        "offset": 328048,
+        "length": 840,
+        "sha256": "a1f79ea80e4fab838ea49096ee713014e5730ea7077ad926d50df452f852fad5"
+      },
+      "__TEXT,__cstring": {
+        "address": "0x00000001000504b8",
+        "offset": 328888,
+        "length": 6056,
+        "sha256": "380ba7f480fa4cd1b547e54d7b267fc27ffc5f9e392367be0471abada5d07240"
+      },
+      "__TEXT,__gcc_except_tab": {
+        "address": "0x0000000100051c60",
+        "offset": 334944,
+        "length": 4420,
+        "sha256": "cb470d266899b1d3d7f2109f30f0625f91aa30bb1e2a09c09348b79ed32323bd"
+      },
+      "__TEXT,__const": {
+        "address": "0x0000000100052dc0",
+        "offset": 339392,
+        "length": 19440,
+        "sha256": "22f588b04875360781c52963d0a2c2a16889d641bbe5aa46288d550d333c9c5b"
+      },
+      "__TEXT,__unwind_info": {
+        "address": "0x00000001000579b0",
+        "offset": 358832,
+        "length": 4912,
+        "sha256": "388c4c910ddfe61cffcd3d70988685ce2017435c43fb982bf18dbab7dd299da3"
+      },
+      "__TEXT,__eh_frame": {
+        "address": "0x0000000100058ce0",
+        "offset": 363744,
+        "length": 26720,
+        "sha256": "ea1b52c62d1a5e5560e71d937f698d5a56a812149351fbec1631d42b3e552553"
+      },
+      "__DATA_CONST,__const": {
+        "address": "0x0000000100060000",
+        "offset": 393216,
+        "length": 7088,
+        "sha256": "b091a3ada523cf7c3db3813e1e0fdb6ca1040abc1a5f5722e5a938a8eb700aea"
+      },
+      "__DATA_CONST,__got": {
+        "address": "0x0000000100061bb0",
+        "offset": 400304,
+        "length": 32,
+        "sha256": "4ae35465a966e71f1154d301f8e2e9eb61e2f0e9efe683eed5ad86e124bc3c7b"
+      },
+      "__DATA,__la_symbol_ptr": {
+        "address": "0x0000000100064000",
+        "offset": 409600,
+        "length": 544,
+        "sha256": "acd7840f0d7462d45c8ea7d73aa7f3a3d49de0baf001b78bdf6c7207b856c641"
+      },
+      "__DATA,__data": {
+        "address": "0x0000000100064220",
+        "offset": 410144,
+        "length": 2504,
+        "sha256": "ba1bba3385b867ca473efe8f710285fe2e4b09e10cc6badbcb920b4f94ba23e0"
+      },
+      "__DATA,__thread_vars": {
+        "address": "0x0000000100064be8",
+        "offset": 412648,
+        "length": 144,
+        "sha256": "a5a8ae5d694b758fe568b2c614cc259f01bc7f6a5c360d16ea3db96b9ac92394"
+      },
+      "__DATA,__thread_data": {
+        "address": "0x0000000100064c78",
+        "offset": 412792,
+        "length": 48,
+        "sha256": "4ff95a576265b1a76cb263fe9e7f9be4261e59f4e1395c3733577adb3e4efb07"
+      }
+    },
+    "dispatch": "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a"
+  },
+  "candidate": {
+    "exe_sha256": "b54f9388f72769cee3c96bdc4afa9ae2d066949a549932f66b98d2e56ea8d205",
+    "rlib_sha256": "431c8422595e21add7d53f3c3fb8a9f8eab377d58d3c961d8d2b7d4d23a5be95",
+    "archive_sha256": "4e7647096c14ec42ac2000889b5b4c85782b9456cec5ab8381d2d42398ce5a7f",
+    "cargo_lock_sha256": "80dbdc3fcf0edea0974cf9742ee4985a2f031e9777a37352f15da630b698551f",
+    "sections": {
+      "__TEXT,__text": {
+        "address": "0x0000000100000888",
+        "offset": 2184,
+        "length": 325048,
+        "sha256": "1b2aca15581fbbcbddac934dc1232ef6cbf07494a6a08eddb1a3d8bf32d2f1d5"
+      },
+      "__TEXT,__stubs": {
+        "address": "0x000000010004fe40",
+        "offset": 327232,
+        "length": 816,
+        "sha256": "1113f5c12a6cb54f4c23e0d80baa5ce059a0cd0e49729aa0266ea944f4a308ff"
+      },
+      "__TEXT,__stub_helper": {
+        "address": "0x0000000100050170",
+        "offset": 328048,
+        "length": 840,
+        "sha256": "a1f79ea80e4fab838ea49096ee713014e5730ea7077ad926d50df452f852fad5"
+      },
+      "__TEXT,__cstring": {
+        "address": "0x00000001000504b8",
+        "offset": 328888,
+        "length": 6056,
+        "sha256": "380ba7f480fa4cd1b547e54d7b267fc27ffc5f9e392367be0471abada5d07240"
+      },
+      "__TEXT,__gcc_except_tab": {
+        "address": "0x0000000100051c60",
+        "offset": 334944,
+        "length": 4420,
+        "sha256": "cb470d266899b1d3d7f2109f30f0625f91aa30bb1e2a09c09348b79ed32323bd"
+      },
+      "__TEXT,__const": {
+        "address": "0x0000000100052dc0",
+        "offset": 339392,
+        "length": 19440,
+        "sha256": "22f588b04875360781c52963d0a2c2a16889d641bbe5aa46288d550d333c9c5b"
+      },
+      "__TEXT,__unwind_info": {
+        "address": "0x00000001000579b0",
+        "offset": 358832,
+        "length": 4912,
+        "sha256": "388c4c910ddfe61cffcd3d70988685ce2017435c43fb982bf18dbab7dd299da3"
+      },
+      "__TEXT,__eh_frame": {
+        "address": "0x0000000100058ce0",
+        "offset": 363744,
+        "length": 26720,
+        "sha256": "ea1b52c62d1a5e5560e71d937f698d5a56a812149351fbec1631d42b3e552553"
+      },
+      "__DATA_CONST,__const": {
+        "address": "0x0000000100060000",
+        "offset": 393216,
+        "length": 7088,
+        "sha256": "b091a3ada523cf7c3db3813e1e0fdb6ca1040abc1a5f5722e5a938a8eb700aea"
+      },
+      "__DATA_CONST,__got": {
+        "address": "0x0000000100061bb0",
+        "offset": 400304,
+        "length": 32,
+        "sha256": "4ae35465a966e71f1154d301f8e2e9eb61e2f0e9efe683eed5ad86e124bc3c7b"
+      },
+      "__DATA,__la_symbol_ptr": {
+        "address": "0x0000000100064000",
+        "offset": 409600,
+        "length": 544,
+        "sha256": "acd7840f0d7462d45c8ea7d73aa7f3a3d49de0baf001b78bdf6c7207b856c641"
+      },
+      "__DATA,__data": {
+        "address": "0x0000000100064220",
+        "offset": 410144,
+        "length": 2504,
+        "sha256": "ba1bba3385b867ca473efe8f710285fe2e4b09e10cc6badbcb920b4f94ba23e0"
+      },
+      "__DATA,__thread_vars": {
+        "address": "0x0000000100064be8",
+        "offset": 412648,
+        "length": 144,
+        "sha256": "a5a8ae5d694b758fe568b2c614cc259f01bc7f6a5c360d16ea3db96b9ac92394"
+      },
+      "__DATA,__thread_data": {
+        "address": "0x0000000100064c78",
+        "offset": 412792,
+        "length": 48,
+        "sha256": "4ff95a576265b1a76cb263fe9e7f9be4261e59f4e1395c3733577adb3e4efb07"
+      }
+    },
+    "dispatch": "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a"
+  },
+  "changed_sections": []
+}

@@ -1,0 +1,6 @@
+Verified sys and ACVP Git blobs: 176
+sys rlib sha256 bb976c83a8f2848a70a43d558c5ce3418adcff5f1a3c558cdf3ce2ec438e4fe5
+mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a
+ML-KEM-512 25 key generation + 25 encapsulation + 10 decapsulation passed
+ML-KEM-768 25 key generation + 25 encapsulation + 10 decapsulation passed
+ML-KEM-1024 25 key generation + 25 encapsulation + 10 decapsulation passed
