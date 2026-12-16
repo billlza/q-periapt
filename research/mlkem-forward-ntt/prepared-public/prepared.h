@@ -64,9 +64,21 @@ static __attribute__((noinline)) int ENCAP(uint8_t ct[CT_LEN], uint8_t ss[32],
     mlk_polyvec_add(&w.u, &w.e1);
     mlk_poly_add(&w.v, &w.e2);
     mlk_poly_add(&w.v, &w.msg);
+#if defined(QP_DIRECT_PACK)
+#if MLKEM_K == 4
+    for (unsigned i = 0; i < MLKEM_K; ++i)
+        qp_emit_11(ct + i*352, w.u.vec[i].coeffs);
+    qp_emit_5(ct + MLKEM_K*352, w.v.coeffs);
+#else
+    for (unsigned i = 0; i < MLKEM_K; ++i)
+        qp_emit_10(ct + i*320, w.u.vec[i].coeffs);
+    qp_emit_4(ct + MLKEM_K*320, w.v.coeffs);
+#endif
+#else
     mlk_polyvec_reduce(&w.u);
     mlk_poly_reduce(&w.v);
     MLK_ADD_PARAM_SET(mlk_pack_ciphertext)(ct, &w.u, &w.v);
+#endif
     mlk_memcpy(ss, w.kr, 32);
     mlk_zeroize(&w, sizeof(w));
     return 0;

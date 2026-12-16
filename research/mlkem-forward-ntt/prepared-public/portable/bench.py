@@ -11,17 +11,19 @@ import compare
 
 def variants(root, out):
     flags, src, _ = run.prepare(root, out)
-    flags.extend(["-I"+str(HERE), "-std=c99","-Wconversion","-Wsign-conversion"])
+    flags.extend(["-I"+str(HERE), "-std=c11","-Wconversion","-Wsign-conversion"])
     modes = {"portable": ("mlkem_bridge_portable.c", [], [])}
     arithmetic = '#define MLK_CONFIG_USE_NATIVE_BACKEND_ARITH\n#define MLK_CONFIG_ARITH_BACKEND_FILE "canonical.h"\n'
     serial = '#define MLK_CONFIG_SERIAL_FIPS202_ONLY\n'
     paired = '#define MLK_CONFIG_USE_NATIVE_BACKEND_FIPS202\n#define MLK_CONFIG_FIPS202_BACKEND_FILE "keccak_pair.h"\n'
+    direct = '#define QP_DIRECT_PACK\n#include "direct.h"\n'
     for name, config in {
-        "reduced": arithmetic, "serial_reduce": arithmetic+serial, "paired_reduce": arithmetic+paired
+        "reduced": arithmetic, "serial_reduce": arithmetic+serial, "paired_reduce": arithmetic+paired,
+        "direct": direct, "serial_direct": direct+serial, "paired_direct": direct+paired
     }.items():
-        (out/(name+".h")).write_text('#include "mlkem_config.h"\n'+config)
+        (out/("cfg_"+name+".h")).write_text('#include "mlkem_config.h"\n'+config)
         source = out/(name+".c")
-        source.write_text('#define QPN_MLKEM_BUILD_PORTABLE\n#define MLK_CONFIG_FILE "'+name+'.h"\n#include "mlkem_bridge.c"\n')
+        source.write_text('#define QPN_MLKEM_BUILD_PORTABLE\n#define MLK_CONFIG_FILE "cfg_'+name+'.h"\n#include "mlkem_bridge.c"\n')
         modes[name] = (source, [], [])
     return flags,src,modes
 
