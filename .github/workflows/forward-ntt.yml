@@ -8,6 +8,7 @@ on:
       - 'research/mlkem-backend-comparison/**'
       - 'crates/q-periapt-mlkem-native-sys/**'
       - 'crates/q-periapt-backends/vectors/**'
+      - 'crates/q-periapt-backends/examples/archive_dispatch.rs'
   push:
     branches: ['development/0.3.0']
     paths:
@@ -16,10 +17,11 @@ on:
       - 'research/mlkem-backend-comparison/**'
       - 'crates/q-periapt-mlkem-native-sys/**'
       - 'crates/q-periapt-backends/vectors/**'
+      - 'crates/q-periapt-backends/examples/archive_dispatch.rs'
   workflow_dispatch:
     inputs:
       avx512:
-        description: Qualify own and upstream AVX-512; require F, VL and DQ CPU/OS support
+        description: Qualify native AVX-512 operators and require a worker with full CPU and OS support
         required: false
         default: false
         type: boolean
@@ -254,7 +256,7 @@ jobs:
           cargo build --locked --release -p q-periapt-mlkem-native-sys --features linux-x86_64-avx512
           rustc --edition=2021 -Dwarnings -C opt-level=3 -C lto=thin -C codegen-units=1 -C overflow-checks=yes -L dependency=target/release/deps \
             --extern q_periapt_mlkem_native_sys=target/release/libq_periapt_mlkem_native_sys.rlib \
-            research/mlkem-forward-ntt/simd/matched/archive_dispatch.rs -o "$out/dispatch"
+            crates/q-periapt-backends/examples/archive_dispatch.rs -o "$out/dispatch"
           "$out/dispatch" | tee "$out/selected.txt"
           sha256sum "$out/dispatch" > "$out/dispatch.sha256"
           if [ "$NATIVE" = true ]; then

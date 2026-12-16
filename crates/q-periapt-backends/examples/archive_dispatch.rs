@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
-//! Exercise the actual Rust dispatcher with each fixed archive. Public fixtures only.
+//! Report the selected ML-KEM implementation after checking all three parameter sets.
+//! The deterministic inputs below are public test fixtures only.
+//!
+//! Run with `cargo run --locked --release -p q-periapt-backends --example archive_dispatch`.
+//! On Linux x86-64, append `--features linux-x86_64-avx512` to test runtime selection.
 use q_periapt_mlkem_native_sys::{active_implementation_id, Error, MlKem1024, MlKem512, MlKem768};
 
 macro_rules! exercise {
