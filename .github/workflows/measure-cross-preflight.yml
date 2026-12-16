@@ -1,0 +1,59 @@
+name: Measure Rust cross-target CodeQL build costs
+on:
+  push:
+    branches: [performance/codeql-cross-preflight-20261216]
+    paths:
+      - '.github/workflows/measure-cross-preflight.yml'
+      - 'research/codeql-performance/evidence/20261216-cross-cargo/measure.py'
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: windows
+            rust_target: x86_64-pc-windows-gnu
+          - profile: wasm
+            rust_target: wasm32-unknown-unknown
+    env:
+      RUST_PROFILE: ${{ matrix.profile }}
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the pinned Rust setup action
+        shell: bash
+        run: test "$(shasum -a 256 .github/actions/rust-toolchain-retry/action.yml | cut -d ' ' -f1)" = 955e1cf233eeaee489693f51064e6b6a0ed9a42c6747a80ed4d3f9982ef85b43
+      - uses: ./.github/actions/rust-toolchain-retry
+        timeout-minutes: 10
+        with:
+          toolchain: 1.99.0
+          components: rust-src
+          targets: ${{ matrix.rust_target }}
+      - name: Install Windows cross compiler
+        if: matrix.profile == 'windows'
+        timeout-minutes: 16
+        run: |
+          bash artifact/ci_apt.sh -n -t 900 gcc-mingw-w64-x86-64-posix binutils-mingw-w64-x86-64
+      - name: Check runner WASM C compiler
+        if: matrix.profile == 'wasm'
+        run: |
+          set -eu
+          command -v clang
+          clang --version
+          printf 'int qperiapt_compiler_check(void) { return 0; }\n' | \
+            clang --target=wasm32-unknown-unknown -x c -c - -o "$RUNNER_TEMP/qperiapt-clang-wasm.o"
+      - name: Compare the same locked host and cross-target commands in fresh directories
+        run: sh artifact/python-run.sh research/codeql-performance/evidence/20261216-cross-cargo/measure.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: cross-preflight-${{ matrix.profile }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/preflight-results/
+          if-no-files-found: error
