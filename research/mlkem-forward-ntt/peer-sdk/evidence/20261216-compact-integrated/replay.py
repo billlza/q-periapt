@@ -57,5 +57,5 @@ for host in ('x86_64','arm64','apple'):
         b = verify(host, False, path)
         if host != 'apple' and verify(host, False, path, True) != b:
             raise ValueError('different candidate backend')
-        if host in ["apple"] and verify(host, True, path) != b:
+        if verify(host, True, path) != b:
             raise ValueError('different backends')

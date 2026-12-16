@@ -62,7 +62,10 @@
       153757270494,
       153757270984
     ],
-    "integrated": []
+    "integrated": [
+      153759320236,
+      153759320670
+    ]
   },
   "artifacts": [
     {
@@ -120,6 +123,34 @@
         "head_sha": "c73b3808486bb26ad0e3803d75b48661062c092f"
       },
       "created_at": "2026-12-16T20:18:48Z"
+    },
+    {
+      "id": 17046821644,
+      "name": "paired-compact-sdk-ubuntu-24.04-1",
+      "digest": "sha256:ef4494d2401684aa5bca4efccee759bb88a2828f06068f5561d9aa4b864db1ce",
+      "size_in_bytes": 13964,
+      "created_at": "2026-12-16T20:40:20Z",
+      "workflow_run": {
+        "id": 49893169658,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "research/030-compact-sdk-pairs-c73b3808",
+        "head_sha": "2d4063aae575be5ec89e1f67bf4ba23da4e93651"
+      }
+    },
+    {
+      "id": 17046547572,
+      "name": "paired-compact-sdk-ubuntu-24.04-arm-1",
+      "digest": "sha256:1708b70ea594f8004a10e5a2beb13aa4abbebfcd2abab565ab2862b52bbc954d",
+      "size_in_bytes": 12520,
+      "created_at": "2026-12-16T20:41:01Z",
+      "workflow_run": {
+        "id": 49893169658,
+        "repository_id": 1279236693,
+        "head_repository_id": 1279236693,
+        "head_branch": "research/030-compact-sdk-pairs-c73b3808",
+        "head_sha": "2d4063aae575be5ec89e1f67bf4ba23da4e93651"
+      }
     }
   ]
 }

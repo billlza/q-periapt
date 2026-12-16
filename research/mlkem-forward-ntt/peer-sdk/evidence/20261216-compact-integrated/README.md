@@ -30,8 +30,10 @@ The [paired test](https://github.com/billlza/q-periapt/tree/2d4063aae575be5ec89e
 | Host | Warm | 8 | 32 | 128 | 512 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Apple arm64 | 1.0177% | 0.7954% | 0.9542% | 1.0407% | 1.0354% |
+| Linux x86_64 | 1.6102% | -0.8311% | 0.3964% | -0.1835% | 1.7458% |
+| Linux arm64 | 1.3213% | 1.0259% | 1.3292% | 1.2045% | 1.2593% |
 
-Both Apple placements and both timing orders favored the updated Compact column step on all five workloads. The [Linux comparison](https://github.com/billlza/q-periapt/actions/runs/49893169658) is a separate experiment, with its own raw timing artifacts.
+Both Apple placements and both timing orders favored the updated Compact column step on all five workloads. The [Linux comparison](https://github.com/billlza/q-periapt/actions/runs/49893169658) also favors the change on arm64. The x86-64 worker showed order effects, especially at eight calls (+10.80% old first, −9.37% new first). The 512-call reduction held across both placements and both timing orders. Short-batch gains on that worker remain unresolved.
 
 Elapsed time reductions are paired medians relative to the old Compact implementation. These numbers and the direct-call comparisons use different denominators. Both studies supply deterministic bytes to the real SDK and exclude platform entropy collection. Separate process and host effects remain. The [component experiment](https://github.com/billlza/q-periapt/tree/6f98d47a3df34c4fe17da0945797df81a8d547d7/research/mlkem-forward-ntt/peer-sdk/evidence/20261216-compact-horner) isolates point arithmetic.
 
@@ -39,7 +41,7 @@ Elapsed time reductions are paired medians relative to the old Compact implement
 
 Linux uses Rust 1.98.1 and the repository lock. The local Apple tests use the same Rust version and a separate offline workspace. The local registry lacked fips204 0.5.1. Cargo used the upstream [v0.5.1 source](https://github.com/integritychain/fips204/tree/b7d86472455be1cd6209fc4f403f8690e1c38225) via a path override. All ten library source blobs and the manifest matched the upstream tree. Only the fips204 registry source and checksum fields differ in the local lock. No dependency version changed. The uninstrumented candidate also passed all 30 SDK tests and 8 doctests on that host with warnings denied.
 
-Files contain selected lines from the job logs or local test output, including all QP_ROW measurements. The GitHub timestamps are stripped. File checksums here refer to these extracts. The separate archive digests in source.json are supplied by GitHub and matched against each upload log. From this directory run
+Files contain selected lines from the job logs or local test output, including all QP_ROW measurements. The GitHub timestamps and the Linux executable path prefix are stripped. File checksums here refer to these extracts. The separate archive digests in source.json are supplied by GitHub and matched against each upload log. From this directory run
 
 ```sh
 shasum -a 256 -c SHA256SUMS
