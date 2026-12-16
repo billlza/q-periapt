@@ -1,0 +1,157 @@
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+"""Check nine operator bodies in the fixed release images of Actions run 49714684519.
+Read ELF, ar, gzip and ZIP bytes only. Nothing from the evidence is executed.
+"""
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import struct
+import sys
+from zipfile import ZipFile
+
+ARCHIVES = {
+    "cargo": "ee73d13c43093596918e3a159ea2efcf2df06491e4bb959f7dcc841bb054acc5",
+    "standalone": "bea04abda08a27f1373a32749cc35f8150a1d9258fd700e11a7124a3d141dbaf",
+}
+ZIPS = {
+    "22.04": "ebda54985de193def78ab290c4a4aabe667c3a7699505d74408dd9aeddf6192b",
+    "24.04": "c5fde683eb7bd46fbe81752edf30345f6a845ac75d606dc25dfdc38408afc170",
+    "latest": "2da9955537409e299bcb2a8a397106f4176d34f74075d0b922bf8c4c5df324db",
+}
+NAMES = ["qpn_030_" + n for n in
+         "forward_ntt inverse cache dot encode12 decode12 register_x1 register_x4 sample_public".split()]
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def require(value, label):
+    if not value:
+        raise ValueError(label)
+
+
+def members(data):
+    require(data.startswith(b"!<arch>\n"), "ar signature")
+    pos = 8
+    while pos < len(data):
+        size = int(data[pos+48:pos+58])
+        item = data[pos+60:pos+60+size]
+        require(data[pos+58:pos+60] == b"`\n" and len(item) == size, "ar member")
+        if item.startswith(b"\x7fELF"):
+            yield item
+        pos += 60 + size + size % 2
+
+
+class Elf:
+    def __init__(self, blob, kind):
+        require(blob[:6] == b"\x7fELF\x02\x01" and
+                struct.unpack_from("<HH", blob, 16) == (kind, 62), "ELF64 x86-64")
+        start, = struct.unpack_from("<Q", blob, 40)
+        step, count, names = struct.unpack_from("<HHH", blob, 58)
+        self.sections = [struct.unpack_from("<IIQQQQIIQQ", blob, start+i*step) for i in range(count)]
+        self.data = [blob[s[4]:s[4]+s[5]] for s in self.sections]
+        self.labels = [self.data[names][s[0]:].split(b"\0", 1)[0] for s in self.sections]
+        table, = [i for i, s in enumerate(self.sections) if s[1] == 2]
+        strings = self.data[self.sections[table][6]]
+        self.symbols = list(struct.iter_unpack("<IBBHQQ", self.data[table]))
+        self.functions = {}
+        self.relas = {}
+        for offset, typ, _, sid, addr, size in self.symbols:
+            if typ & 15 == 2 and size and sid:
+                name = strings[offset:strings.index(b"\0", offset)].decode("ascii")
+                if name in NAMES:
+                    require(name not in self.functions, name)
+                    self.functions[name] = (sid, addr, size)
+        if kind == 1:
+            for i, s in enumerate(self.sections):
+                if s[1] == 4 and self.sections[s[7]][2] & 4:
+                    require(s[6] == table and s[7] not in self.relas, "RELA")
+                    self.relas[s[7]] = list(struct.iter_unpack("<QQq", self.data[i]))
+
+    def body(self, name):
+        sid, addr, size = self.functions[name]
+        sec = self.sections[sid]
+        off = addr - sec[3]
+        require(sec[2] & 7 == 6 and 0 <= off < off+size <= len(self.data[sid]), name)
+        return self.data[sid][off:off+size]
+
+
+def compare(objects, binary):
+    image = Elf(binary, 3)
+    ro, = [i for i, n in enumerate(image.labels) if n == b".rodata"]
+    require(image.sections[ro][2] & 7 == 2, "read-only constants")
+    result, chunks, bases = {}, {}, {}
+    for name in NAMES:
+        obj, = [o for o in objects if name in o.functions]
+        sid, addr, size = obj.functions[name]
+        body = bytearray(image.body(name))
+        require(len(body) == size, name)
+        linked = image.functions[name][1]
+        relas = obj.relas.get(sid, [])
+        for offset, info, addend in relas:
+            # These pinned objects use only R_X86_64_PC32 from code to
+            # constants, with the next instruction four bytes after P.
+            pos = offset - addr
+            require(info & 0xffffffff == 2 and 0 <= pos <= size-4, "PC32")
+            _, _, _, cs, value, _ = obj.symbols[info >> 32]
+            sec = obj.sections[cs]
+            require(obj.labels[cs].startswith(b".rodata") and sec[2] & 7 == 2, "source constants")
+            delta, = struct.unpack_from("<i", body, pos)
+            target = linked + pos + 4 + delta
+            origin = value + addend + 4
+            # Mergeable 16-byte entries may be placed independently. Other
+            # tables must keep a single base address for the whole section.
+            stride = sec[9] if sec[2] & 16 else 64
+            require(stride in (16, 64) and origin % stride == 0 and
+                    0 <= origin <= sec[5]-stride, "constant extent")
+            if not sec[2] & 16:
+                base = target - origin
+                require(bases.setdefault((obj, cs), base) == base, "section placement")
+            p = target - image.sections[ro][3]
+            expected = obj.data[cs][origin:origin+stride]
+            require(0 <= p <= len(image.data[ro])-stride and
+                    image.data[ro][p:p+stride] == expected, f"{name} constants")
+            chunks[obj, cs, origin] = expected
+            body[pos:pos+4] = bytes(4)
+        require(body == obj.body(name), name)
+        result[name] = {"bytes": size, "pc32": len(relas), "normalized_sha256": sha(body)}
+    require(sum(r["pc32"] for r in result.values()) == 97, "relocation count")
+    require(sum(map(len, chunks.values())) == 5600, "constant bytes")
+    return {
+        "functions": result,
+        "constant_bytes": sum(map(len, chunks.values())),
+        "constant_sha256_in_first_reference_order": sha(b"".join(chunks.values())),
+        "body_bytes": sum(r["bytes"] for r in result.values()),
+        "pc32_references": 97,
+    }
+
+
+def main(root):
+    out = {}
+    for tag, digest in ARCHIVES.items():
+        data = gzip.decompress((root / f"{tag}.a.gz").read_bytes())
+        require(sha(data) == digest, tag)
+        objects = [Elf(b, 1) for b in members(data)]
+        report = out[tag] = {"archive_sha256": digest, "images": {}}
+        for runner, checksum in ZIPS.items():
+            path = root / f"fixed-archive-ubuntu-{runner}-1.zip"
+            require(sha(path.read_bytes()) == checksum, runner)
+            with ZipFile(path) as z:
+                for suffix in ("dispatch", "bridges.so"):
+                    member = tag + "-" + suffix
+                    data = z.read(member)
+                    image_hash = sha(data)
+                    for seed in (203032, 203033):
+                        sample = json.loads(z.read(f"{tag}-{seed}.json"))
+                        receipt = sample["rust"]["executable_sha256"] if suffix == "dispatch" else sample["image_sha256"]
+                        require(sample["archive_sha256"] == digest and receipt == image_hash, member)
+                    identity = compare(objects, data)
+                    require(report.setdefault("matched", identity) == identity, "inconsistent operator identity")
+                    report["images"][path.name + "/" + member] = image_hash
+    print(json.dumps(out, indent=2))
+
+
+if __name__ == "__main__":
+    main(Path(sys.argv[1]) if len(sys.argv) == 2 else Path(__file__).resolve().parent)

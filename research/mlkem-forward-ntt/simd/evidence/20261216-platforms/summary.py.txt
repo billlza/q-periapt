@@ -1,0 +1,27 @@
+"""Join the verified receipts by runner label and archive. Run after each offline replay."""
+from pathlib import Path
+import csv
+import json
+import sys
+
+writer=csv.writer(sys.stdout,lineterminator="\n")
+writer.writerow(["run_id","runner","cpu","archive","seed","operation","target_ns_median",
+                 "latency_reduction_pct","wins","blocks","archive_sha256","image_sha256","rust_sha256"])
+previous={}
+for folder,run in [("host4",49713994790),("host5",49714684519)]:
+    hosts=json.loads((Path(folder)/"replay.json").read_bytes())
+    assert len(hosts)==3
+    for label,h in sorted(hosts.items()):
+        for kind in ("cargo","standalone"):
+            data=h[kind]
+            identity=data["archive_sha256"],data["image"],data["rust"]["executable_sha256"]
+            assert data["rust"]["active_id"]=="mlkem-native-2.1.0/x86_64-chained-avx512"
+            if folder=="host4":
+                previous[label,kind]=identity
+            else:
+                assert previous[label,kind]==identity
+            for seed in ("203032","203033"):
+                assert len(data[seed])==9
+                for k,s in data[seed].items():
+                    writer.writerow([run,label,h["cpu"],kind,seed,k,s["ns"],s["latency_reduction_pct"],
+                                     s["wins_vs_avx2"],31,*identity])

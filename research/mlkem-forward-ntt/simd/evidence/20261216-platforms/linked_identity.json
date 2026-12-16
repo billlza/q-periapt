@@ -1,0 +1,130 @@
+{
+  "cargo": {
+    "archive_sha256": "ee73d13c43093596918e3a159ea2efcf2df06491e4bb959f7dcc841bb054acc5",
+    "images": {
+      "fixed-archive-ubuntu-22.04-1.zip/cargo-dispatch": "ad54ee73bfcf3fe6ba1a5f8877a87836f5317ffabeee8d946e7112512c98c44e",
+      "fixed-archive-ubuntu-22.04-1.zip/cargo-bridges.so": "26055ecfa1097f2c563896bf41b42020c2bd3eec0f495848e3a8f68178ad4e33",
+      "fixed-archive-ubuntu-24.04-1.zip/cargo-dispatch": "df39007ae3ef7e3e19ea09790c1f1e08435feeec662392b2a3649e3b8f3187c7",
+      "fixed-archive-ubuntu-24.04-1.zip/cargo-bridges.so": "41a5a003d68f2949bc909a8bbc9f9e4f38b46164582c815c2044713bcc45c39d",
+      "fixed-archive-ubuntu-latest-1.zip/cargo-dispatch": "808c4a46392e0b37c3113cf436c9506b46fca53175317a9f7cf9e41c64fc6005",
+      "fixed-archive-ubuntu-latest-1.zip/cargo-bridges.so": "9cd7ed168679bd61f541ca8e4d20f06c2ff4190809d820010ea39e7d9091b4b0"
+    },
+    "matched": {
+      "functions": {
+        "qpn_030_forward_ntt": {
+          "bytes": 1804,
+          "pc32": 40,
+          "normalized_sha256": "7d090d2f73642f21b9c185bb883c6a666326ea473adc26f0dc0c940a34934fbb"
+        },
+        "qpn_030_inverse": {
+          "bytes": 2366,
+          "pc32": 40,
+          "normalized_sha256": "302f4f9cd19582e47c0c7994e5c4a0abb638590fb0c352781e75dc8b964fbaa5"
+        },
+        "qpn_030_cache": {
+          "bytes": 239,
+          "pc32": 9,
+          "normalized_sha256": "5687988af0b2d4100a99295691418b8edd806e7bad099b49231b5cec51ec6d59"
+        },
+        "qpn_030_dot": {
+          "bytes": 292,
+          "pc32": 0,
+          "normalized_sha256": "92ec39ed188f7c241c53d664f67efa562be318798e3796954bb1e9bd5c15280e"
+        },
+        "qpn_030_encode12": {
+          "bytes": 319,
+          "pc32": 3,
+          "normalized_sha256": "a88ce0be855bbb41de2bd0d942e54c89910c58cd8296758c7654e8ba657e5bac"
+        },
+        "qpn_030_decode12": {
+          "bytes": 385,
+          "pc32": 2,
+          "normalized_sha256": "35cc016a7e27951f7e4235ec4a96a04d494c2ab85c9c60342e61362e1973ecd2"
+        },
+        "qpn_030_register_x1": {
+          "bytes": 1247,
+          "pc32": 0,
+          "normalized_sha256": "180aa44b0ec26ef127a9cf72e5f3102011b3f1b89fd0cfba2f961e99281c0c56"
+        },
+        "qpn_030_register_x4": {
+          "bytes": 2123,
+          "pc32": 0,
+          "normalized_sha256": "0ce8eb4b65709ae8e125375463fa6a497d872c9e887d6223a8257f7430b7557d"
+        },
+        "qpn_030_sample_public": {
+          "bytes": 956,
+          "pc32": 3,
+          "normalized_sha256": "9549716482cecbd5b6fc0c69f6ce700f4658359a87dbe882053520a6e9a96f27"
+        }
+      },
+      "constant_bytes": 5600,
+      "constant_sha256_in_first_reference_order": "447b730de28978892c120ff2a8103466e3871f7c8831aa946226ff12ceb0c5ff",
+      "body_bytes": 9731,
+      "pc32_references": 97
+    }
+  },
+  "standalone": {
+    "archive_sha256": "bea04abda08a27f1373a32749cc35f8150a1d9258fd700e11a7124a3d141dbaf",
+    "images": {
+      "fixed-archive-ubuntu-22.04-1.zip/standalone-dispatch": "0737d2a79c6de9e4cccf89aa3bf0cee29943782b4dc2de179c5618770a89f657",
+      "fixed-archive-ubuntu-22.04-1.zip/standalone-bridges.so": "ebf043f8c5c35c6cfc4e764c367447dae0017bca926730e4a4432de9ec4d7476",
+      "fixed-archive-ubuntu-24.04-1.zip/standalone-dispatch": "ddf4427383716b06873094ed9218231315df7d582b036151c07f105d43b581e6",
+      "fixed-archive-ubuntu-24.04-1.zip/standalone-bridges.so": "8f99389d441508f584fe9bf42353353a368a360e74b9cae40e482837253861db",
+      "fixed-archive-ubuntu-latest-1.zip/standalone-dispatch": "19424d16adabd30b8e2ddb1a4dd74bae7a8fb4f4ccb518dabdd8e9d172fd69a7",
+      "fixed-archive-ubuntu-latest-1.zip/standalone-bridges.so": "cc1941fba6cde914fbfa8232af20818cf69128159ad6addcdfc7a6e2078ae51a"
+    },
+    "matched": {
+      "functions": {
+        "qpn_030_forward_ntt": {
+          "bytes": 1817,
+          "pc32": 40,
+          "normalized_sha256": "3394592a7398fc006cea76ca4b6933158a74a8d168e6415d57e03b1d9ffe6f0c"
+        },
+        "qpn_030_inverse": {
+          "bytes": 2402,
+          "pc32": 40,
+          "normalized_sha256": "9d529155356fc51f28a2c5e574d9b3d0feb2060639be7dbc1fb3b645f1ee3650"
+        },
+        "qpn_030_cache": {
+          "bytes": 235,
+          "pc32": 9,
+          "normalized_sha256": "473f5a512869202bac0e2f974b8a8b98b41146203503c8f6302a170e3f2e27d4"
+        },
+        "qpn_030_dot": {
+          "bytes": 316,
+          "pc32": 0,
+          "normalized_sha256": "32fad863977bd3dc7c012ff8925e92763078fbb53207f8d497de5784304457e2"
+        },
+        "qpn_030_encode12": {
+          "bytes": 315,
+          "pc32": 3,
+          "normalized_sha256": "b566f9ace87d8a28e5ed9f39f19038cf2558903b8a6a944b43482eba7e74dfb3"
+        },
+        "qpn_030_decode12": {
+          "bytes": 381,
+          "pc32": 2,
+          "normalized_sha256": "5b1cadb8a5b057635229e825d35088da02ef3d11246beb71910e2948b1f2bf91"
+        },
+        "qpn_030_register_x1": {
+          "bytes": 1247,
+          "pc32": 0,
+          "normalized_sha256": "180aa44b0ec26ef127a9cf72e5f3102011b3f1b89fd0cfba2f961e99281c0c56"
+        },
+        "qpn_030_register_x4": {
+          "bytes": 2123,
+          "pc32": 0,
+          "normalized_sha256": "0ce8eb4b65709ae8e125375463fa6a497d872c9e887d6223a8257f7430b7557d"
+        },
+        "qpn_030_sample_public": {
+          "bytes": 964,
+          "pc32": 3,
+          "normalized_sha256": "1ddc0717d8a6de1dd4adfab7dad18fe01dd7bf1f5a6ce5cd12fb84d588175fa5"
+        }
+      },
+      "constant_bytes": 5600,
+      "constant_sha256_in_first_reference_order": "447b730de28978892c120ff2a8103466e3871f7c8831aa946226ff12ceb0c5ff",
+      "body_bytes": 9800,
+      "pc32_references": 97
+    }
+  }
+}
