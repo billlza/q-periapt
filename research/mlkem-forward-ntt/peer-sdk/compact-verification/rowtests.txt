@@ -1,0 +1,42 @@
+   Compiling semver v1.0.28
+   Compiling zeroize v1.9.2
+   Compiling cfg-if v1.0.5
+   Compiling subtle v2.6.1
+   Compiling rustc_version v0.4.1
+   Compiling curve25519-dalek v5.1.0
+   Compiling compact-validation v0.0.0 (<build>)
+    Finished `release` profile [optimized] target(s) in 3.37s
+     Running unittests src/lib.rs (target/release/deps/compact_validation-b72956d65c205e7d)
+
+running 1 test
+test prepared::compact_rows_match_repeated_addition ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+    Checking zeroize v1.9.2
+    Checking cfg-if v1.0.5
+    Checking subtle v2.6.1
+    Checking curve25519-dalek v5.1.0
+    Checking compact-validation v0.0.0 (<build>)
+    Finished `release` profile [optimized] target(s) in 0.39s
+   Compiling semver v1.0.28
+   Compiling subtle v2.6.1
+   Compiling cfg-if v1.0.5
+   Compiling zeroize v1.9.2
+   Compiling rustc_version v0.4.1
+   Compiling curve25519-dalek v5.1.0
+   Compiling compact-validation v0.0.0 (<build>)
+    Finished `release` profile [optimized] target(s) in 3.11s
+     Running unittests src/lib.rs (target/release/deps/compact_validation-f8ff72bda65b5a7c)
+
+running 1 test
+test prepared::compact_rows_match_repeated_addition ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+    Checking zeroize v1.9.2
+    Checking cfg-if v1.0.5
+    Checking subtle v2.6.1
+    Checking curve25519-dalek v5.1.0
+    Checking compact-validation v0.0.0 (<build>)
+    Finished `release` profile [optimized] target(s) in 0.37s

@@ -1,0 +1,1 @@
+cc8451b83b2ef1a53614fb0f3ddb3b9356bcc85a08304782121d4d158d6ebc47  target-msrv/release/compact-validation

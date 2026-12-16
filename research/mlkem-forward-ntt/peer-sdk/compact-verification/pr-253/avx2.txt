@@ -1,0 +1,7 @@
+https://github.com/billlza/q-periapt/actions/runs/49835352438/job/153554171733
+Complete job name: x86-avx2-candidate
+HEAD is now at 575aad5 Merge 3f5da1ffe99655efc452712d01a3c87f4194d3f1 into 2f851475dce0df4e64c2813886f956e13bdda3ed
+575aad5214a48ccd305ffb415faf1663ddb16475
+AVX2_BINARY_CT_PASS parameters=512,768,1024
+SHA256 digest of uploaded artifact is cd37649405b793e539fd6d7bc0194be59ab1165de5a3333e961f83e5ea4d45ed
+Artifact download URL: https://github.com/billlza/q-periapt/actions/runs/49835352438/artifacts/17018281922

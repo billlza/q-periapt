@@ -1,0 +1,16 @@
+https://github.com/billlza/q-periapt/actions/runs/49835352438/job/153554172203
+Complete job name: Binary CT [aarch64-native]
+HEAD is now at 575aad5 Merge 3f5da1ffe99655efc452712d01a3c87f4194d3f1 into 2f851475dce0df4e64c2813886f956e13bdda3ed
+575aad5214a48ccd305ffb415faf1663ddb16475
+==3603== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+ct_verify: exercised the constant-time paths (no-op outside Valgrind)
+==3603== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+==3673== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==3675== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+ML-KEM-512 shipped-provider CT probe passed on ubuntu-24.04-arm
+==3682== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==3684== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+ML-KEM-768 shipped-provider CT probe passed on ubuntu-24.04-arm
+==3691== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)
+==3694== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 0 from 0)
+ML-KEM-1024 shipped-provider CT probe passed on ubuntu-24.04-arm
