@@ -1,0 +1,59 @@
+"""Replay all operation ratios from the saved public-sampler measurements."""
+from pathlib import Path
+import hashlib
+import json
+from statistics import median
+
+here = Path(__file__).resolve().parent
+inputs = sorted(here.glob("2030*.json"))
+if not inputs:
+    raise ValueError("no measurements found")
+
+
+def check(ok):
+    if not ok:
+        raise ValueError("inconsistent raw measurements")
+
+
+def load(path):
+    raw = path.read_bytes()
+    data = json.loads(raw)
+    print(path.name, hashlib.sha256(raw).hexdigest())
+    check(data["sampler_cases"] == 5379)
+    check(sum(x["acvp_cases"] for x in data["complete"].values()) == 180)
+    return data
+
+
+checked = load(here / "ubsan.json")
+check(checked["ubsan"] and checked["acvp_sampler_calls"] == 1740)
+for path in inputs:
+    r = load(path)
+    check(not r["ubsan"] and r["identity"] == checked["identity"])
+    check(r["matched_inputs"] == checked["matched_inputs"])
+    t = r["timing"]
+    check(t["pairs"] == 31 and t["calls_per_batch"] == 512)
+    check(t["seed"] == int(path.stem))
+    names = t["backend_order"]
+    check(len(set(names)) == len(names) == 9)
+    target = names.index(r["target"])
+    for level in (512, 768, 1024):
+        for op in ("keyGen", "encap", "decap"):
+            key = f"{level}-{op}"
+            obj = t["operations"][key]
+            rows = obj["batches"]
+            check(len(rows) == len(obj["orders"]) == t["pairs"])
+            for row, order in zip(rows, obj["orders"]):
+                check(sorted(order) == list(range(len(names))))
+                check(len(row) == len(names) and min(row) > 0)
+            delta = {}
+            for i, name in enumerate(names):
+                if i == target:
+                    continue
+                pairs = [row[i]/row[target] for row in rows]
+                ratio = median(pairs)
+                wins = sum(p > 1 for p in pairs)
+                check(obj["ratios"][name] == {"median_control_over_target": ratio, "target_wins": wins})
+                delta[name] = f"{100*(1-1/ratio):+.2f}% ({wins}/31)"
+            print(key, "median ns", round(median(row[target] for row in rows), 2),
+                  "latency reduction vs chained", delta[r["control"]], "vs codec", delta["matched-codec"],
+                  "vs upstream", delta["upstream-avx2-registers"])

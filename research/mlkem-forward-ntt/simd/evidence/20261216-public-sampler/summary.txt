@@ -1,0 +1,21 @@
+ubsan.json ae207a8d6e01447008a36e649b3dac74ea753a0c106208018ab66b2dbd7cc4c7
+203030.json 91edde28606c7a8ed0c0e524b52a32c643a11b730fda607a58f0713df643e72e
+512-keyGen median ns 5632.22 latency reduction vs chained +8.90% (25/31) vs codec +9.94% (28/31) vs upstream +9.11% (26/31)
+512-encap median ns 6802.57 latency reduction vs chained +4.01% (23/31) vs codec +9.60% (27/31) vs upstream +4.68% (22/31)
+512-decap median ns 8760.16 latency reduction vs chained +3.36% (19/31) vs codec +11.54% (27/31) vs upstream +7.19% (26/31)
+768-keyGen median ns 8845.63 latency reduction vs chained +5.49% (24/31) vs codec +7.11% (25/31) vs upstream +7.68% (26/31)
+768-encap median ns 9254.48 latency reduction vs chained +9.99% (29/31) vs codec +12.85% (27/31) vs upstream +14.05% (27/31)
+768-decap median ns 12786.4 latency reduction vs chained +2.20% (20/31) vs codec +8.99% (23/31) vs upstream +4.75% (21/31)
+1024-keyGen median ns 11054.09 latency reduction vs chained +8.10% (29/31) vs codec +11.36% (31/31) vs upstream +14.15% (30/31)
+1024-encap median ns 12261.57 latency reduction vs chained +7.53% (25/31) vs codec +11.02% (30/31) vs upstream +10.74% (28/31)
+1024-decap median ns 16169.48 latency reduction vs chained +6.11% (22/31) vs codec +10.22% (28/31) vs upstream +7.90% (27/31)
+203031.json 30a7c4b9b0453e040a985b4f1e901bf596c453f1a1b79bad6d81f143effa4934
+512-keyGen median ns 5564.37 latency reduction vs chained +6.78% (24/31) vs codec +9.88% (25/31) vs upstream +7.46% (25/31)
+512-encap median ns 6462.46 latency reduction vs chained +4.42% (24/31) vs codec +8.08% (29/31) vs upstream +6.42% (27/31)
+512-decap median ns 8576.06 latency reduction vs chained +3.82% (19/31) vs codec +9.09% (25/31) vs upstream +5.46% (24/31)
+768-keyGen median ns 8081.62 latency reduction vs chained +9.22% (27/31) vs codec +10.08% (29/31) vs upstream +9.63% (29/31)
+768-encap median ns 9286.18 latency reduction vs chained +3.32% (22/31) vs codec +8.32% (26/31) vs upstream +6.72% (27/31)
+768-decap median ns 12159.69 latency reduction vs chained +6.04% (21/31) vs codec +8.03% (27/31) vs upstream +8.19% (26/31)
+1024-keyGen median ns 10973.68 latency reduction vs chained +7.50% (25/31) vs codec +7.58% (28/31) vs upstream +11.11% (28/31)
+1024-encap median ns 12232.03 latency reduction vs chained +5.74% (24/31) vs codec +8.52% (27/31) vs upstream +12.08% (29/31)
+1024-decap median ns 16234.07 latency reduction vs chained +3.54% (21/31) vs codec +10.39% (29/31) vs upstream +7.22% (23/31)
