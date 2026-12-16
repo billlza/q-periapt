@@ -1,0 +1,112 @@
+https://github.com/billlza/q-periapt/actions/runs/49928980308/job/153887186726
+https://github.com/billlza/q-periapt/actions/runs/49928980308/artifacts/17059292008
+sha256:e07567bda17d5f9e17638dc91dda87726069f16da16b9bff667dc2cee5427ec2
+Source 943e0528f1cad92c5cc3a40246419913da34aa3f
+9b1c580d4e8947a77901123ff9814b306012daba
+Ubuntu clang version 18.1.3 (1ubuntu1)
+rustc 1.98.1 (48a229cea 2026-09-01)
+commit-hash: 48a229ceaefd4985c50990b14116b6d856af0985
+host: x86_64-unknown-linux-gnu
+ec380e590d14883461d5ae7d78e05f0c6cd5e5801b3064e85841e4e9cca0b1a9  Cargo.lock
+807c605361b56b5435eefec2cb420c33b819372c37968a5a7cbd1627344797d5  research/mlkem-forward-ntt/peer-sdk/one-shot-release/encoded.rs.in
+96c782d07c315fcb91c0752caa025b113bbb95993bdccda4699b9331531aa8db  research/mlkem-forward-ntt/peer-sdk/one-shot-release/run.py
+5ed91c66358fcc1976293f7bc4098ba358eedde6818071499a94f8f5e14a4ab9  crates/q-periapt-mlkem-native-sys/src/mlkem_bridge.h
+fdb7d118a0a9e679fa240dc5549d4078c385a240bb228f7f51ff17713e76345b  crates/q-periapt-mlkem-native-sys/src/mlkem_config.h
+6057160bbae3ba7ce63794ac3708e6b6ce16cd018e9d3852f1e7b4f5f50dfad8  crates/q-periapt-mlkem-native-sys/src/mlkem_fips202_aarch64.h
+14ab7f89b1597e4a5bb8d88099b0ae708ff33a9cb8e53018f5cf3612ca47c1be  crates/q-periapt-mlkem-native-sys/src/peer_inverse.h
+5bc2b7f01d198ef44cbebf0b2e70273b883b04c77758f0b39570f5cee98af193  crates/q-periapt-mlkem-native-sys/src/peer_pack.h
+8a4864e24954e611a6e5106e49709fce1dd0ead0793d9965f72fc87e356555bb  crates/q-periapt-mlkem-native-sys/src/portable_one_shot.h
+ff215a8f65da2daa611a51796a863a62dfa4fc9e8de4b54071eebd8a7c1bc9a1  crates/q-periapt-mlkem-native-sys/src/prepared_peer.h
+aa69f0195078cf6b751c449ce64d53af710da4743a792f0bbb80c82682c94f49  crates/q-periapt-mlkem-native-sys/src/mlkem_bridge.c
+88c9210692994677e8ab077c1a56c9bd8354897085eeec56e25743f46d8781b5  crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_native.c
+6d51c2083fc58fededd279edab804ef9300da0ffe3a4be14178c68aa85e7e623  crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_portable.c
+fad6b11a5ec7714de5d5080516cdd148aaf51fd5b0ea4af2d30a8ccc70becca5  crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_x86_64.c
+f28aeea023451296430b3c5b08cefda605f3df82f18b30455e0d4b85fabbfd27  crates/q-periapt-mlkem-native-sys/build.rs
+070b34467a9022946c7a98f4bd97cc4ce2a8f0e2284f99535b2fbedf33c9f700  /home/runner/work/_temp/control
+936eb065e4b25793a4e7a533144e968eb87de5009f0970171588a22c70c3c800  /home/runner/work/_temp/candidate
+CORPUS de5729f0169edd187e97d8867b5783927adcec25506a051c8b2fa9c4cf38cc11
+READY mlkem-native-2.1.0/portable-c 128
+READY mlkem-native-2.1.0/portable-c+qp-768-one-shot 128
+PAIR 1 1 5569569 5534920 5547537 5161054
+PAIR 2 0 5565819 5159755 5117115 5556878
+PAIR 3 1 5172640 5547493 5525662 5172118
+PAIR 4 0 5605979 5147355 5128303 5562099
+PAIR 5 1 5177100 5538229 5510413 5158535
+PAIR 6 0 5608916 5185494 5116518 5562374
+PAIR 7 1 5220620 5514254 5574808 5191538
+PAIR 8 0 5584122 5154174 5096109 5549956
+PAIR 9 1 5198721 5562695 5504372 5144953
+PAIR 10 0 5595987 5172902 5196053 5581355
+PAIR 11 1 5216952 5530276 5519336 5137311
+PAIR 12 0 5597426 5160514 5160202 5538343
+PAIR 13 1 5170499 5554700 5546516 5149246
+PAIR 14 0 5595611 5155029 5127580 5552036
+PAIR 15 1 5175581 5546328 5547942 5177544
+PAIR 16 0 5598802 5158988 5146259 5540884
+PAIR 17 1 5176345 5566224 5542942 5177261
+PAIR 18 0 5590446 5152077 5158141 5534955
+PAIR 19 1 5163112 5532563 5555536 5146655
+PAIR 20 0 6057594 5150059 5132452 5542090
+PAIR 21 1 5124638 5545585 5511129 5150939
+PAIR 22 0 5583680 5166850 5157644 5546745
+PAIR 23 1 5175770 5555778 5490523 5163771
+PAIR 24 0 5562853 5168161 5121336 5540453
+PAIR 25 1 5193699 5556997 5494148 5157129
+PAIR 26 0 5525409 5127558 5127432 5495211
+PAIR 27 1 5130696 5479886 5471149 5117176
+PAIR 28 0 5503436 5138938 5122375 5505644
+PAIR 29 1 5132228 5501803 5487981 5120084
+PAIR 30 0 5495111 5119293 5153641 5510024
+PAIR 31 1 5133695 5503673 5497391 5241122
+PAIR 32 0 5504267 5104783 5128436 5484920
+PAIR 33 1 5116728 5487196 5497946 5101716
+PAIR 34 0 5495359 5118860 5157997 5498286
+PAIR 35 1 5182271 5585097 5489816 5118196
+PAIR 36 0 5491572 5128955 5134879 5482819
+PAIR 37 1 5153409 5495865 5491823 5121470
+PAIR 38 0 5512797 5124117 5115388 5494795
+PAIR 39 1 5194195 5507934 5488836 5119528
+PAIR 40 0 5516003 5109651 5113687 5528618
+PAIR 41 1 5137733 5501844 5494390 5149669
+PAIR 42 0 5516034 5123694 5096039 5480084
+PAIR 43 1 5136188 5512177 5486658 5095661
+PAIR 44 0 5512379 5110944 5124318 5503194
+PAIR 45 1 5126293 5515010 5485429 5101375
+PAIR 46 0 5514455 5104512 5110547 5484063
+PAIR 47 1 5157763 5479412 5505209 5118959
+PAIR 48 0 5523743 5122397 5115165 5561138
+PAIR 49 1 5116503 5482356 5502894 5116651
+PAIR 50 0 5531294 5116879 5118799 5504731
+PAIR 51 1 5121162 5499738 5507475 5097717
+PAIR 52 0 5496269 5115583 5133777 5494114
+PAIR 53 1 5159679 5496758 5498377 5098640
+PAIR 54 0 5514503 5124948 5140751 5475165
+PAIR 55 1 5128206 5481093 5474094 5130941
+PAIR 56 0 5512195 5122808 5121139 5484707
+PAIR 57 1 5156119 5507631 5485653 5114358
+PAIR 58 0 5505603 5116654 5106948 5501787
+PAIR 59 1 5142612 5473873 5489694 5134852
+PAIR 60 0 5492767 5113154 5135487 5492566
+PAIR 61 1 5137771 5475473 5488729 5121234
+PAIR 62 0 5505311 5113781 5127520 5487588
+PAIR 63 1 5133753 5483575 5511152 5130640
+PAIR 64 0 5504345 5124541 5111848 5486950
+RESULT 86.0026 80.2649 6.8467 7.1219 6.5557 64 64
+/home/runner/work/_temp/control: OK
+/home/runner/work/_temp/candidate: OK
+test acvp::acvp_ml_kem_768_conformance ... ok
+test differential::ml_kem_768_byte_identical_to_independent_rustcrypto ... ok
+test result: ok. 69 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test tests::implementation_identity_is_exact ... ok
+test tests::fresh_and_expanded_recipients_match ... ok
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test tests::implementation_identity_is_exact ... ok
+test tests::fresh_and_expanded_recipients_match ... ok
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
