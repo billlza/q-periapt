@@ -3193,13 +3193,13 @@ jobs:
           persist-credentials: false
       - name: Verify binding proof assumptions and statements
         run: sh artifact/python-run.sh artifact/easycrypt_binding_contract.py
-      - name: Bootstrap the EasyCrypt BuildKit worker
-        run: bash artifact/easycrypt-builder.sh
+      - name: Inspect the runner's built-in Docker builder
+        run: docker buildx inspect default
       - name: Build the pinned EasyCrypt image (layer-cached)
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
           context: .
-          builder: qp-easycrypt
+          builder: default
           file: formal/Dockerfile
           tags: q-periapt-ec:ci
           load: true
@@ -3221,9 +3221,6 @@ jobs:
              EASYCRYPT=easycrypt sh negative-controls.sh &&
              MAKEFLAGS="" GNUMAKEFLAGS="" MAKEFILES="" \
                make -C continuity EC=easycrypt check'
-      - name: Remove the job-local EasyCrypt builder
-        if: always()
-        run: docker buildx rm --force qp-easycrypt
 
   # Symbolic handshake proof. The lemma-presence check catches a lemma being
   # deleted/stubbed out; the full Tamarin machine-check is a HARD GATE too.
