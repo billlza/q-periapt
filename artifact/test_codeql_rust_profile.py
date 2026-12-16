@@ -408,6 +408,23 @@ class RustProfileTests(unittest.TestCase):
     def test_clang_selection_preserves_multicall_symlink_name(self) -> None:
         self._check_clang_selection(symlink=True)
 
+    def test_only_native_cargo_checks_trim_temporary_build_outputs(self) -> None:
+        for profile in ("native", "macos", "windows", "wasm"):
+            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as temporary:
+                base = Path(temporary)
+                settings = dict(CARGO_INCREMENTAL="1", CARGO_PROFILE_DEV_DEBUG="2",
+                                RUSTFLAGS="-D warnings", CARGO_PROFILE_DEV_OVERFLOW_CHECKS="true",
+                                CARGO_PROFILE_DEV_DEBUG_ASSERTIONS="true")
+                run = ProfileRun(base, base / "run", Path(sys.executable), settings.copy(),
+                                 host=profile_module.profile_host(profile))
+                with mock.patch.object(profile_module.quality, "require_repository_target_absent",
+                                       side_effect=RuntimeError("preparation boundary")):
+                    with self.assertRaisesRegex(RuntimeError, "preparation boundary"):
+                        profile_module.prepare(run, profile, "a" * 40)
+                if profile in {"native", "macos"}:
+                    settings.update(CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_DEBUG="0")
+                self.assertEqual(run.environment, settings)
+
     def test_extraction_inputs_survive_quality_failure_without_certifying_profile(self) -> None:
         for name, passed in ((name, passed) for name in ("native", "macos") for passed in (False, True)):
             with self.subTest(profile=name, passed=passed), tempfile.TemporaryDirectory() as temporary:
@@ -431,6 +448,8 @@ class RustProfileTests(unittest.TestCase):
                 option = "CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET_DIR"
                 def command(label, *_args, **_kwargs):
                     self.assertNotIn(option, run.environment)
+                    self.assertEqual(run.environment["CARGO_INCREMENTAL"], "0")
+                    self.assertEqual(run.environment["CARGO_PROFILE_DEV_DEBUG"], "0")
                     return {
                         "codeql-version": b"2.27.7\n",
                         "rust-version": ("rustc 1.99.0 (b940084d7 2026-09-28)\nhost: " + run.configuration.compiler_host + "\n").encode(),

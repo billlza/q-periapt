@@ -381,6 +381,11 @@ def extract_checked_database(run: ProfileRun, profile: str, preflight: os.stat_r
 
 
 def prepare(run: ProfileRun, profile: str, expected_commit: str) -> None:
+    # These native checks and rust-analyzer share a fresh, single-run Cargo
+    # directory. Keep its dependency artifacts, but skip incremental state and
+    # debug symbols. Preserve dev assertions, overflow checks and depfiles.
+    if profile in {"native", "macos"}:
+        run.environment.update(CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_DEBUG="0")
     quality.require_repository_target_absent()
     quality.require_clean_checkout(expected_commit)
     source = {path: sdk.snapshot(run.root / path, maximum=5 * 1024**2).sha256
@@ -424,7 +429,9 @@ def prepare(run: ProfileRun, profile: str, expected_commit: str) -> None:
         run.command("fetch-" + str(index), ["cargo", "+" + COMPILER, "fetch", "--manifest-path", str(manifest), "--locked"])
     run.environment["CARGO_NET_OFFLINE"] = "true"
     compiled = {}
+    preflight_start = time.monotonic()
     with prepared_consumers(run, profile) as preflight:
+        print(f"Consumer preparation took {time.monotonic() - preflight_start:.3f}s", flush=True)
         for label, cwd, options in compiler_commands(run.root, profile):
             argv = ["cargo", "+" + COMPILER, *options, "--target", TARGETS[profile],
                     "--locked", "--offline", "--message-format=json-render-diagnostics"]
