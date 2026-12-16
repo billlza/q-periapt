@@ -1724,7 +1724,6 @@ dependencies = [
  "q-periapt-backends",
  "q-periapt-core",
  "q-periapt-kem",
- "q-periapt-mlkem-native-sys",
  "q-periapt-policy",
  "q-periapt-sig",
  "sha2 0.11.3",

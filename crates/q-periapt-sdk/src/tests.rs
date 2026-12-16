@@ -1465,7 +1465,7 @@ fn prepared_peer_measurements() {
     let mut counter = 0u64;
     println!(
         "QP_SIZES,{},{}",
-        std::mem::size_of::<q_periapt_mlkem_native_sys::PreparedPublicKey768>(),
+        std::mem::size_of::<q_periapt_backends::prepared_peer::PreparedPublicKey768>(),
         tbytes
     );
     println!(

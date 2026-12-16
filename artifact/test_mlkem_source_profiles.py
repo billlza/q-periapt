@@ -130,14 +130,19 @@ class MlKemSourceProfilesTests(unittest.TestCase):
         self.assertEqual(self.features["prepared-peer"], [])
         self.assertEqual(sdk["features"].get("default", []), [])
         self.assertCountEqual(sdk["features"]["prepared-peer"], [
-            "dep:q-periapt-mlkem-native-sys", "q-periapt-mlkem-native-sys/prepared-peer",
+            "q-periapt-backends/prepared-peer",
             "dep:curve25519-dalek", "dep:subtle",
         ])
-        for name in ("q-periapt-mlkem-native-sys", "curve25519-dalek", "subtle"):
+        self.assertNotIn("q-periapt-mlkem-native-sys", sdk["dependencies"])
+        backends = tomllib.loads((ROOT / "crates/q-periapt-backends/Cargo.toml").read_text())
+        self.assertEqual(backends["features"]["prepared-peer"], ["q-periapt-mlkem-native-sys/prepared-peer"])
+        self.assertEqual(backends["features"]["default"], [])
+        for name in ("curve25519-dalek", "subtle"):
             self.assertIs(sdk["dependencies"][name]["optional"], True)
-        for name, edges in sdk["features"].items():
-            if name != "prepared-peer":
-                self.assertFalse(any("prepared-peer" in edge for edge in edges))
+        for manifest in (sdk, backends):
+            for name, edges in manifest["features"].items():
+                if name != "prepared-peer":
+                    self.assertFalse(any("prepared-peer" in edge for edge in edges))
 
     def test_linux_candidate_remains_opt_in_at_each_public_edge(self) -> None:
         avx2, avx512 = "linux-x86_64-avx2", "linux-x86_64-avx512"

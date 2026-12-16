@@ -15,6 +15,7 @@ workspace = true
 
 [features]
 default = []
+prepared-peer = ["q-periapt-mlkem-native-sys/prepared-peer"]
 # Opt-in Linux candidate; the sys boundary checks CPU and OS AVX state at runtime.
 linux-x86_64-avx2 = ["q-periapt-mlkem-native-sys/linux-x86_64-avx2"]
 linux-x86_64-avx512 = ["q-periapt-mlkem-native-sys/linux-x86_64-avx512"]

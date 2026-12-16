@@ -601,8 +601,8 @@ mod prepared {
     use curve25519_dalek::{
         edwards::EdwardsBasepointTable, montgomery::MontgomeryPoint, traits::BasepointTable,
     };
+    use q_periapt_backends::prepared_peer::{NativeError, PeerSha3, PreparedPublicKey768};
     use q_periapt_core::{Error as CoreError, Kem, Xof256};
-    use q_periapt_mlkem_native_sys::{Error as NativeError, PeerSha3, PreparedPublicKey768};
     use zeroize::Zeroizing;
 
     fn native_error(status: NativeError) -> CoreError {

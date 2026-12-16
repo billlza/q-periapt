@@ -5,6 +5,10 @@ on:
       - '.github/workflows/prepared-peer.yml'
       - 'crates/q-periapt-mlkem-native-sys/**'
       - 'crates/q-periapt-sdk/**'
+      - 'crates/q-periapt-backends/Cargo.toml'
+      - 'crates/q-periapt-backends/src/lib.rs'
+      - 'artifact/rust_sdk_publication.py'
+      - 'artifact/test_rust_sdk_publication.py'
       - 'artifact/rust_publish_contract.py'
       - 'artifact/test_mlkem_source_profiles.py'
       - 'artifact/test_rust_publish_contract.py'
@@ -41,8 +45,8 @@ jobs:
           git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/results/revisions.txt"
           rustc -vV > "$RUNNER_TEMP/results/rustc.txt"
           python3 -I -S -B research/mlkem-forward-ntt/peer-sdk/check.py . | tee "$RUNNER_TEMP/results/portable.log"
-          sh artifact/python-run.sh -m unittest test_mlkem_source_profiles test_rust_sdk_profile test_sdk_readme_coordinates test_rust_publish_contract
-          cargo fmt -p q-periapt-mlkem-native-sys -p q-periapt-sdk -- --check
+          sh artifact/python-run.sh -m unittest test_mlkem_source_profiles test_rust_sdk_profile test_sdk_readme_coordinates test_rust_publish_contract test_rust_sdk_publication.SdkPublicationSourceTests.test_closed_publication_topology_matches_actual_cargo_production_edges
+          cargo fmt -p q-periapt-backends -p q-periapt-mlkem-native-sys -p q-periapt-sdk -- --check
           cargo test --locked --release -p q-periapt-sdk
           cargo test --locked --release -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features prepared-peer,sealed-operations
           cargo clippy --locked --release -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features prepared-peer --all-targets -- -D warnings
