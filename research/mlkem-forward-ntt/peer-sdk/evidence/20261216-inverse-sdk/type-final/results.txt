@@ -1,0 +1,22 @@
+default compact OK ['E0433', 'E0599']
+default wrong_mode OK E0599
+default shared_mutation OK E0599
+default immutable OK E0599
+default one_shot OK compiled
+default prepare OK E0599
+default borrow_public OK E0599
+default borrow_runtime OK E0599
+default substitute OK E0599
+default share OK E0599
+prepared compact OK compiled
+prepared wrong_mode OK E0308
+prepared shared_mutation OK E0502
+prepared immutable OK E0596
+prepared one_shot OK compiled
+prepared prepare OK compiled
+prepared borrow_public OK E0505
+prepared borrow_runtime OK E0505
+prepared substitute OK E0061
+prepared share OK compiled
+prepared README example 1 OK compiled
+prepared README example 2 OK compiled
