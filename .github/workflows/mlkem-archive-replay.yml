@@ -1,0 +1,61 @@
+name: ML-KEM fixed archive replay
+on:
+  push:
+    branches: [performance/030-fixed-archive-replay]
+    paths:
+      - .github/workflows/mlkem-archive-replay.yml
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-22.04, ubuntu-24.04, ubuntu-latest]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            crates/q-periapt-backends/vectors
+            crates/q-periapt-mlkem-native-sys/src
+            research/mlkem-forward-ntt
+            research/mlkem-backend-comparison
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        id: python
+        with:
+          python-version: "3.14.7"
+          check-latest: false
+          update-environment: false
+      - name: Replay the exact GCC 14.2 archive on an independent Linux host
+        env:
+          PYTHON: ${{ steps.python.outputs.python-path }}
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
+          test "$(uname -sm)" = 'Linux x86_64'
+          mkdir -p results
+          git rev-parse HEAD HEAD^{tree} > results/revisions.txt
+          cat /proc/cpuinfo > results/cpuinfo.txt
+          cat /etc/os-release > results/os.txt
+          "$PYTHON" -V > results/python.txt
+          /usr/bin/cc --version > results/link-driver.txt
+          cd research/mlkem-forward-ntt/simd
+          gzip -dc evidence/20261216-chained-dispatch/standalone.a.gz > standalone.a
+          echo 'bea04abda08a27f1373a32749cc35f8150a1d9258fd700e11a7124a3d141dbaf  standalone.a' | sha256sum -c -
+          for seed in 203032 203033; do
+            "$PYTHON" -IB -Werror matched/verify_archive.py --archive standalone.a --seed "$seed" \
+              > "$GITHUB_WORKSPACE/results/archive-$seed.json"
+          done
+          sha256sum standalone.a > "$GITHUB_WORKSPACE/results/archive.sha256"
+      - name: Preserve CPU identity and every batch including partial runs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: fixed-archive-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: results/
+          if-no-files-found: error
