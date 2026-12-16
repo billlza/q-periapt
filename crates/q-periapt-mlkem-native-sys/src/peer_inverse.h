@@ -8,7 +8,8 @@
 #define QPN_PEER_INVERSE_H
 #include <stdint.h>
 
-/* Centered 2^16 * 17^bitreverse7(i) modulo 3329. */
+/* Centered 2^16 * 17^bitreverse7(i) modulo 3329.
+ * The first layer (indices 64..127) includes a factor of 512. */
 static const int16_t qpn_peer_root[128] = {
     -1044, -758, -359, -1517, 1493, 1422, 287, 202,
     -171, 622, 1577, 182, 962, -1202, -1474, 1468,
@@ -18,23 +19,24 @@ static const int16_t qpn_peer_root[128] = {
     516, -8, -320, -666, -1618, -1162, 126, 1469,
     -853, -90, -271, 830, 107, -1421, -247, -951,
     -398, 961, -1508, -725, 448, -1065, 677, -1275,
-    -1103, 430, 555, 843, -1251, 871, 1550, 105,
-    422, 587, 177, -235, -291, -460, 1574, 1653,
-    -246, 778, 1159, -147, -777, 1483, -602, 1119,
-    -1590, 644, -872, 349, 418, 329, -156, -75,
-    817, 1097, 603, 610, 1322, -1285, -1465, 384,
-    -1215, -136, 1218, -1335, -874, 220, -1187, -1659,
-    -1185, -1530, -1278, 794, -1510, -854, -870, 478,
-    -108, -308, 996, 991, 958, -1460, 1522, 1628,
+    1194, 446, 1195, -1154, -1344, -134, 1298, 496,
+    -321, 934, 741, -476, 813, 839, 270, 770,
+    550, -1144, 846, 1303, 1656, 284, 1373, 340,
+    1525, 157, -378, -1078, 960, -1331, 24, 1548,
+    -1150, -937, -861, -606, 1077, 1222, -1055, 197,
+    443, 277, 1093, -1075, -1402, -546, 1463, -513,
+    -842, -1045, 1477, 390, -792, -1149, 646, -1610,
+    1297, -1233, 615, 1384, 1133, 1505, 278, 1286,
 };
 
-/* For any int16_t x and |z| <= 1664, |a| <= 54525952 and
- * |a - 3329*t| <= 163610624. t is the centered low word of
- * a / 3329 modulo 65536. The difference is divisible by 65536.
+/* For |x| <= 65536 and |z| <= 1664, |a| <= 109051904.
+ * t is the centered low word of a / 3329 modulo 65536.
+ * |a - 3329*t| <= 218136576. The integral quotient by 65536
+ * has magnitude <= 3328, or < 2500 for signed 16-bit x.
  * Both shifts operate on unsigned values. Bias before narrowing. */
-static inline int16_t qpn_peer_mont(int16_t x, int16_t z)
+static inline int16_t qpn_peer_mont(int32_t x, int16_t z)
 {
-    const int32_t a = (int32_t)x * z;
+    const int32_t a = x * z;
     const int32_t t = (int32_t)(((uint32_t)a * 62209u + 32768u) & 65535u) - 32768;
     const uint32_t r = (uint32_t)(a - 3329 * t) + 2147483648u;
     return (int16_t)((int32_t)(r >> 16) - 32768);
@@ -66,14 +68,20 @@ static inline void qpn_peer_inverse_layer(int16_t p[256], unsigned len, unsigned
 
 static inline void qpn_peer_inverse(int16_t p[256])
 {
-    /* Initial scale accepts the full signed domain. A Montgomery
-     * product by a centered root has magnitude < 2500. Three layers
-     * double the sum bound up to 20000. At the third layer only
-     * sums need centering, since products already have magnitude
-     * below 2500. The final bound 5000 is below 8q. */
-    for (unsigned i = 0; i < 256; ++i)
-        p[i] = qpn_peer_mont(p[i], 1441);
-    qpn_peer_inverse_layer(p, 2, 0);
+    /* Scale each first-layer sum by 512 (1441 in Montgomery form)
+     * and each difference by 512 times its root. Widen before adding.
+     * Both legs are bounded by 3328. At layer three the sum is at
+     * most 4*3328, within the centering domain. After centering,
+     * all magnitudes are < 2500. Three more layers stay below
+     * 20000, then the final layer stays below 5000. */
+    for (unsigned i = 0; i < 64; ++i) {
+        const int16_t z = qpn_peer_root[127 - i];
+        for (unsigned j = 4*i; j < 4*i + 2; ++j) {
+            const int32_t a = p[j], b = p[j + 2];
+            p[j] = qpn_peer_mont(a + b, 1441);
+            p[j + 2] = qpn_peer_mont(b - a, z);
+        }
+    }
     qpn_peer_inverse_layer(p, 4, 0);
     qpn_peer_inverse_layer(p, 8, 1);
     qpn_peer_inverse_layer(p, 16, 0);
