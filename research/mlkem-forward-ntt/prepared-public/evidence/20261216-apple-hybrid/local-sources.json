@@ -1,0 +1,9 @@
+{
+  "Cargo.lock": "4a52ed31a32c4d56317b26ad8e88092058efe11b26025281f035c759dbe8b2d2",
+  "Cargo.toml": "1985d0ec9306f5b85c41a3c6ad5d0931612e325d9acbc37dd3bfc17ce7aa2a96",
+  "crates/q-periapt-kem/src/lib.rs": "040c9fa79f0384e38c14f19faab7b7a6f56f9928228807ea2f81656ab0a62799",
+  "crates/q-periapt-backends/src/lib.rs": "926491e796846a7b1add7058eb11f550b86991af87871632534a3199dafb9072",
+  "crates/q-periapt-core/src/lib.rs": "12b7b299dd1462aba8042ee9b5ce732d92aea4238c1ae4ef864a446232b9c6e2",
+  "crates/q-periapt-mlkem-native-sys/src/lib.rs": "c7671049c0a53a8b7ca48b678800ca0a2cfe4d3a32c7c2f68c7d779d1a5d0b8a",
+  "crates/q-periapt-backends/src/streaming_sha3.rs": "75b9110b04f796c6b88cac1fd5fcc07fa68a138cf05f6ac05184701acef670af"
+}

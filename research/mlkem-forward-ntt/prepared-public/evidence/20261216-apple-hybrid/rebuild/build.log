@@ -1,0 +1,57 @@
+{'source': None, 'platform': 'macOS-26.7.3-arm64-arm-64bit-Mach-O', 'cc': 'Apple clang version 21.0.0 (clang-2100.5.3.3)\nTarget: arm64-apple-darwin25.6.0\nThread model: posix\nInstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin\n', 'cpu': '', 'modes': ['portable', 'arm']}
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling typenum v1.20.1
+   Compiling libc v0.2.191
+   Compiling version_check v0.9.5
+   Compiling cfg-if v1.0.5
+   Compiling semver v1.0.28
+   Compiling find-msvc-tools v0.1.16
+   Compiling shlex v2.0.1
+   Compiling q-periapt-core v0.2.1 (local package)
+   Compiling subtle v2.6.1
+   Compiling rand_core v0.6.4
+   Compiling rand_core v0.10.1
+   Compiling q-periapt-sig v0.2.1 (local package)
+   Compiling q-periapt-kem v0.2.1 (local package)
+   Compiling cc v1.12.0
+   Compiling rustc_version v0.4.1
+   Compiling generic-array v0.14.7
+   Compiling curve25519-dalek v5.1.0
+   Compiling hybrid-array v0.4.15
+   Compiling q-periapt-mlkem-native-sys v0.2.1 (local package)
+   Compiling crypto-common v0.2.2
+   Compiling syn v2.0.119
+   Compiling cpufeatures v0.2.17
+   Compiling cpufeatures v0.3.1
+   Compiling keccak v0.2.2
+   Compiling keccak v0.1.6
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling digest v0.10.7
+   Compiling zeroize_derive v1.5.0
+   Compiling zeroize v1.9.2
+   Compiling sponge-cursor v0.1.0
+   Compiling digest v0.11.3
+   Compiling sha3 v0.10.9
+   Compiling sha3 v0.12.0
+   Compiling shake v0.1.0
+   Compiling fips204 v0.5.0
+   Compiling x25519-dalek v3.0.0
+   Compiling q-periapt-backends v0.2.1 (local package)
+    Finished `release` profile [optimized] target(s) in 4.35s
+203040 input 90973b4e7184a6d272585f79b626601c121ac895b984c2605d9d5ed3ef398ce1
+baseline=mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a
+pairs-203040.csv 1 43.254875 42.6647109375 0.1151502189655651 0.1976627672957254 -0.32727909571153013 19
+pairs-203040.csv 2 42.94465625 41.3040390625 4.310799704198626 4.132738351263021 4.310799704198626 32
+pairs-203040.csv 4 42.9267578125 40.1901015625 6.227671088346792 6.227671088346792 6.180126843354211 32
+pairs-203040.csv 8 42.8785859375 39.881515625 7.124772447980627 6.787218631584302 7.847619986107085 31
+pairs-203040.csv 0 42.76790625 39.1015625 8.189064291344138 8.531584605460097 7.2067805520855455 32
+203041 input 88c4e104a7e76120376eaf1871f124a616b1c61c660e838e2a99f5cdfb9994c8
+baseline=mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a
+pairs-203041.csv 1 42.5315703125 42.3408203125 0.07128891799499382 -0.13910422661010946 0.5750453035862246 18
+pairs-203041.csv 2 42.672859375 40.867515625 3.997039757899234 4.021840694238249 3.908441788793704 30
+pairs-203041.csv 4 42.6829453125 40.24771875 6.229985110627401 6.2683067281277545 6.012936733723873 32
+pairs-203041.csv 8 42.71484375 39.7552109375 7.6101636717320895 7.17639580571221 7.928119117501997 32
+pairs-203041.csv 0 43.142578125 40.010734375 7.469293568252194 7.789343748601102 7.052831449983893 32
