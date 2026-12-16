@@ -1,0 +1,28 @@
+{
+  "measurement": "57c490e7b944cad5e2f8a3a9e5ef3aa201e157f0",
+  "control": "347702886ffc8633699fdd9defa27b2b63c63ecf",
+  "selected": "c73b3808486bb26ad0e3803d75b48661062c092f",
+  "workflow": "https://github.com/billlza/q-periapt/actions/runs/49891106004",
+  "jobs": [
+    {
+      "id": 153752056718,
+      "host": "linux-x86_64",
+      "archive": {
+        "id": 17041523769,
+        "digest": "sha256:6abcde4a38b6988df565a6524181bd4ee4dc3ca37da6282b17342e360745cd8b",
+        "name": "compact-horner-ubuntu-24.04-1",
+        "bytes": 13426
+      }
+    },
+    {
+      "id": 153752056092,
+      "host": "linux-arm64",
+      "archive": {
+        "id": 17041618546,
+        "digest": "sha256:66e498f2e6dcefeef5bd9459746503bf989187d450ce20c958bcf2e85aaea1fa",
+        "name": "compact-horner-ubuntu-24.04-arm-1",
+        "bytes": 11700
+      }
+    }
+  ]
+}
