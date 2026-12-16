@@ -1,0 +1,57 @@
+name: Verify EasyCrypt using the built-in Dockerfile frontend
+on:
+  push:
+    branches: [research/030-easycrypt-builtin-466a830d]
+    paths: [.github/workflows/verify-easycrypt-builtin.yml]
+permissions:
+  contents: read
+jobs:
+  formal-easycrypt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: main
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            artifact
+            formal
+      - name: Verify binding proof assumptions and statements
+        run: sh artifact/python-run.sh artifact/easycrypt_binding_contract.py
+      - name: Use the runner's built-in BuildKit and Dockerfile frontend
+        run: |
+          set -euo pipefail
+          docker buildx inspect default
+          test "$(head -n 1 formal/Dockerfile)" = '# syntax=docker/dockerfile:1'
+          tail -n +2 formal/Dockerfile > "$RUNNER_TEMP/EasyCrypt.Dockerfile"
+          sha256sum formal/Dockerfile "$RUNNER_TEMP/EasyCrypt.Dockerfile"
+      - name: Build the pinned EasyCrypt image (layer-cached)
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          builder: default
+          file: ${{ runner.temp }}/EasyCrypt.Dockerfile
+          tags: q-periapt-ec:ci
+          load: true
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Machine-check proof, countermodels, and dependency controls (HARD GATE)
+        run: |
+          # Mount the proofs read-only and copy into a container-owned dir: the checkout's committed
+          # .eco is host-owned, so the container's opam user can't rm it in place. Copying makes the
+          # files opam-owned, so `rm -f *.eco` forces a from-scratch re-check.
+          docker run --rm \
+            -v "${{ github.workspace }}/artifact:/work/artifact:ro" \
+            -v "${{ github.workspace }}/formal/easycrypt:/src:ro" \
+            q-periapt-ec:ci opam exec -- sh -c \
+            'sh artifact/python-run.sh artifact/formal_toolchain_contract.py verify-installed --tool easycrypt &&
+             mkdir -p /tmp/ec && cp -r /src/. /tmp/ec && cd /tmp/ec &&
+             rm -f *.eco continuity/*.eco &&
+             MAKEFLAGS="" GNUMAKEFLAGS="" MAKEFILES="" make EC=easycrypt check &&
+             EASYCRYPT=easycrypt sh negative-controls.sh &&
+             MAKEFLAGS="" GNUMAKEFLAGS="" MAKEFILES="" \
+               make -C continuity EC=easycrypt check'
