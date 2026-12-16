@@ -33,6 +33,12 @@ Each Rust executable also returned the active chained tier and validated 32 publ
 
 [Earlier AMD run](https://github.com/billlza/q-periapt/actions/runs/49690520103) measured the standalone archive on EPYC 9V45, with 23.34–35.76% lower latency across 18 cells and 558/558 paired wins. The other two allocations on EPYC 7763 stopped at the old AVX-512 admission test, before timing. The new workflow verifies AVX2 on those hosts and still requires a complete native AVX-512 worker.
 
+## Build effects and the smaller 9V74 gain
+
+[The two production-build workers](https://github.com/billlza/q-periapt/actions/runs/49715221746) at b4bb211 passed the dispatcher, object checks, SDK and FFI tests. Both ran 188 tests in the four-package command, including 35 sys tests. Rebuilding with GCC 15.2 on EPYC 9V74 yielded 2.58–13.53% lower median C-bridge latency versus AVX2. GCC 13.3 on Xeon 8370C yielded 28.30–38.67%. Each candidate won 557/558 blocks.
+
+We then pinned both archives on one Xeon 8573C with a shared adapter design. All four measured paths passed the 180 ACVP cases. The GCC 15 archive yielded 23.61–34.84% reductions, the GCC 13 archive 25.62–36.95%. The smaller advantage seen on 9V74 did not follow the GCC 15 archive to this third host. The two archives still need a paired comparison on the same 9V74 before attributing the difference to hardware or compiler. See [paired medians](release-builds.csv) and `release-builds.tar.xz` for original artifacts, scripts, CPU data, individual samples and linked images.
+
 ## Separate operator comparisons
 
 The following changes are incremental and use different controls from the complete tier comparison. Do not sum the gains. The original workers and a replay of the actual aggregation code are in `x86-qualification.tar.xz`.
@@ -78,7 +84,7 @@ Extract the original artifacts and verify all stored SHA-256 values. Python scri
 set -eu
 sha256sum -c SHA256SUMS
 for f in *.tar.xz; do tar -xJf "$f"; done
-for p in host4 host5 ct_receipts3 arm3 arm4 arm5 new-ci rustdata report_host3; do
+for p in host4 host5 ct_receipts3 arm3 arm4 arm5 new-ci rustdata release-ci report_host3; do
   (cd "$p" && sha256sum -c SHA256SUMS)
 done
 for p in host4 host5 report_host3; do
@@ -93,4 +99,5 @@ python3 -IB arm5/cache_equivalence.py
 python3 -IB new-ci/replay.py.txt | cmp - new-ci/results.txt
 python3 -IB rustdata/replay.py.txt | cmp - rust-pairs.csv
 python3 -IB rustdata/identity.py.txt | cmp - rustdata/identity.json
+python3 -IB release-ci/replay.py.txt | cmp - release-builds.csv
 ```
