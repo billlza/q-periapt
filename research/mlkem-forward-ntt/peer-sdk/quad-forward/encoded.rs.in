@@ -1,0 +1,70 @@
+//! Public-API receipt for the actual release executable. Only fixture policy material is fixed.
+#![forbid(unsafe_code)]
+use q_periapt_backends::{ml_kem_active_implementation_id, MlDsa65, ML_DSA_65_SIG_LEN};
+use q_periapt_policy::policy_signature_message;
+use q_periapt_sdk::{Limits, PublicKey, Runtime};
+use q_periapt_sig::Signer;
+use std::io::{BufRead, Write};
+use std::time::Instant;
+
+fn main() {
+    let p = b"schema_version = 1\npolicy_version = 2\nmin_nist_level = 3\ndefault_profile = \"ContextBound\"\nallowed_kems = [\"ML-KEM-768\", \"X25519\"]\nallowed_sigs = [\"ML-DSA-65\"]\ndeprecated = []\n";
+    let (sk, vk) = MlDsa65::generate([42; 32]);
+    let mut sig = vec![0; ML_DSA_65_SIG_LEN];
+    MlDsa65
+        .sign(&sk, &policy_signature_message(p), &[0; 32], &mut sig)
+        .expect("fixture policy");
+    let rt = Runtime::from_signed_policy(p, &sig, &vk, None, Limits::default()).expect("policy");
+    let name = ml_kem_active_implementation_id();
+    let path = std::env::args().nth(1).expect("public corpus");
+    let context = b"app/encapsulation/v1";
+    if std::env::args().nth(2).is_some() {
+        let mut file = std::fs::OpenOptions::new()
+            .create_new(true)
+            .write(true)
+            .open(path)
+            .expect("create corpus");
+        for _ in 0..65 * 64 {
+            let owner = rt.generate_key().expect("key");
+            file.write_all(&owner.public_key().expect("public").to_bytes())
+                .expect("write");
+        }
+        return;
+    }
+    let data = std::fs::read(path).expect("corpus");
+    assert_eq!(data.len(), 65 * 64 * 1216);
+    let recipients: Vec<_> = data
+        .as_chunks::<1216>()
+        .0
+        .iter()
+        .map(|b| PublicKey::from_bytes(b).expect("decode"))
+        .collect();
+    for _ in 0..128 {
+        let owner = rt.generate_key().expect("key");
+        let sent = rt
+            .encapsulate(owner.public_key().expect("public"), context)
+            .expect("send");
+        let received = owner
+            .decapsulate(&sent.ciphertext, context)
+            .expect("receive");
+        assert!(
+            sent.secret.export_for_protocol().expect("send").as_bytes()
+                == received.export_for_protocol().expect("receive").as_bytes()
+        );
+    }
+    println!("READY {name} 128");
+    for row in std::io::stdin().lock().lines() {
+        let block: usize = row.expect("input").parse().expect("index");
+        let keys = recipients.as_chunks::<64>().0.get(block).expect("bounds");
+        let mut results = Vec::with_capacity(64);
+        let t = Instant::now();
+        for key in keys {
+            results.push(std::hint::black_box(
+                rt.encapsulate(key, context).expect("encapsulate"),
+            ));
+        }
+        let elapsed = t.elapsed().as_nanos();
+        drop(results);
+        println!("{block} {elapsed}");
+    }
+}

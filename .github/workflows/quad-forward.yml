@@ -1,0 +1,118 @@
+name: Measure the parallel public matrix and fused forward transform in the SDK
+on:
+  push:
+    branches: [research/030-quad-forward-sdk]
+    paths:
+      - .github/workflows/quad-forward.yml
+      - research/mlkem-forward-ntt/peer-sdk/quad-forward/**
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 27
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang]
+    env:
+      CC: ${{ matrix.cc }}
+      CARGO_HTTP_MULTIPLEXING: 'false'
+      CARGO_NET_RETRY: '6'
+      RUSTFLAGS: -D warnings
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: clippy
+      - name: Test the selected implementations and time the public SDK call
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/receipt"
+          mkdir "$out"
+          e=research/mlkem-forward-ntt/peer-sdk/quad-forward
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD HEAD^{tree} | tee "$out/source"
+          lscpu > "$out/cpu"
+          "$CC" --version | tee "$out/compiler"
+          rustc -vV | tee "$out/rust"
+          python3 -ISB "$e/build.py" .
+          git diff --exit-code HEAD
+          python3 -ISB research/mlkem-forward-ntt/peer-sdk/check.py . | tee "$out/base-check"
+          sha256sum Cargo.lock "$e"/* crates/q-periapt-mlkem-native-sys/{src/*.h,src/*.c,build.rs} | tee "$out/sources.sha256"
+          example=crates/q-periapt-sdk/examples/qp_encoded.rs
+          mkdir -p "$(dirname "$example")"
+          (set -C; cat "$e/encoded.rs.in" > "$example")
+          trap 'rm -f "$example"' EXIT
+          cargo build --locked --release -p q-periapt-sdk --example qp_encoded --features portable-one-shot
+          cp target/release/examples/qp_encoded "$RUNNER_TEMP/control"
+          header=crates/q-periapt-mlkem-native-sys/src/portable_one_shot.h
+          echo "643ad2033d812db9cc941e84d1653f5266d6fd68e7aff0edb32a336bbc2ef361  $header" | sha256sum -c -
+          cp "$header" "$RUNNER_TEMP/baseline.h"
+          cp "$e/candidate.h" "$header"
+          trap 'rm -f "$example"; cp "$RUNNER_TEMP/baseline.h" "$header"' EXIT
+          cargo build --locked --release -p q-periapt-sdk --example qp_encoded --features portable-one-shot
+          cp target/release/examples/qp_encoded "$RUNNER_TEMP/candidate"
+          if cmp -s "$RUNNER_TEMP/control" "$RUNNER_TEMP/candidate"; then exit 1; fi
+          sha256sum "$RUNNER_TEMP"/{control,candidate} | tee "$out/binaries.sha256"
+          "$RUNNER_TEMP/control" "$RUNNER_TEMP/keys" create
+          python3 -ISB "$e/run.py" "$RUNNER_TEMP/control" "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/keys" | tee "$out/pairs.log"
+          python3 -ISB "$e/run.py" "$out/pairs.log" | diff -u <(tail -1 "$out/pairs.log") -
+          sha256sum --check "$out/binaries.sha256"
+          python3 -ISB research/mlkem-forward-ntt/peer-sdk/check.py . | tee "$out/combined-check"
+          cargo test --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-backends -p q-periapt-sdk --features portable-one-shot,prepared-peer | tee "$out/tests.log"
+          cargo test --release --locked -p q-periapt-mlkem-native-sys --features portable-one-shot,linux-x86_64-avx512 | tee "$out/dispatch.log"
+          cargo clippy --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-sdk --all-targets --features portable-one-shot,prepared-peer -- -D warnings
+          cmp "$header" "$e/candidate.h"
+          cp "$RUNNER_TEMP/baseline.h" "$header"
+          sha256sum --check "$out/sources.sha256"
+          rm "$example"
+          trap - EXIT
+          git diff --exit-code HEAD
+          (cd "$out"; sha256sum -- * > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: quad-forward-sdk-${{ matrix.cc }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/receipt/
+          if-no-files-found: error
+          retention-days: 90
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CARGO_NET_RETRY: '6'
+      CARGO_HTTP_MULTIPLEXING: 'false'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: clippy
+      - name: Time matched one-shot calls against three implementations
+        run: bash research/mlkem-forward-ntt/peer-sdk/quad-forward/run.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: quad-forward-peer-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/portable-sdk
+          if-no-files-found: error
+          retention-days: 90
