@@ -1,0 +1,10 @@
+running 7 tests
+test tests::prepared_peer::prepared_peer_rechecks_limits_close_and_entropy ... ok
+test tests::prepared_peer::peer_digest_matches_streaming_at_rate_boundaries ... ok
+test tests::prepared_peer::shared_prepared_peer_is_read_only_across_threads ... ok
+QP_BOUND,mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a,Compact-Full-Compact,48
+test tests::prepared_peer::compact_release_roundtrip_identifies_bound_provider ... ok
+test tests::prepared_peer::prepared_peer_checks_public_inputs_and_twists ... ok
+test tests::prepared_peer::prepared_peer_equality_and_roundtrip ... ok
+test tests::prepared_peer::compact_matches_full_and_one_shot_across_table_changes ... ok
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.06s

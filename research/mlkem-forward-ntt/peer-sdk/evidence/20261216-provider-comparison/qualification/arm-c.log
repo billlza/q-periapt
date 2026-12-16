@@ -1,0 +1,10 @@
+-O2 -fsanitize=undefined -fno-sanitize-recover=all
+PASS 40001 centered inputs and 64 x 65536 + 65 x 131073 Montgomery products
+PASS 4096 inverse vectors, including every basis vector
+PASS 65536 signed coefficients x 4 offsets x 2 SDK widths
+PASS 25 ACVP vectors, 12800 paired outputs and 25 noncanonical public keys
+-O3
+PASS 40001 centered inputs and 64 x 65536 + 65 x 131073 Montgomery products
+PASS 4096 inverse vectors, including every basis vector
+PASS 65536 signed coefficients x 4 offsets x 2 SDK widths
+PASS 25 ACVP vectors, 12800 paired outputs and 25 noncanonical public keys
