@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 5
+          fetch-depth: 6
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -31,6 +31,9 @@ jobs:
         with:
           toolchain: 1.90.0
       - name: Verify revisions and measure both release executables
+        # The repository selector pins 1.98.1 and takes precedence over rustup default.
+        env:
+          RUSTUP_TOOLCHAIN: 1.90.0
         shell: bash
         run: |
           set -euo pipefail
@@ -40,11 +43,11 @@ jobs:
           out="$RUNNER_TEMP/measure"
           mkdir "$out"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "$after"
-          test "$(git rev-parse HEAD~4)" = "$before"
+          test "$(git rev-parse HEAD~2)" = "$after"
+          test "$(git rev-parse HEAD~5)" = "$before"
           git diff --exit-code "$after" HEAD -- crates Cargo.toml Cargo.lock .cargo
           git diff --exit-code "$before" "$after" -- . ':!crates/q-periapt-sdk/src/lib.rs' ':!crates/q-periapt-sdk/src/tests.rs' ':!artifact/android_bounded_command.py' ':!artifact/test_android_bounded_command.py'
-          git rev-parse HEAD HEAD^ HEAD~4 | tee "$out/revisions.txt"
+          git rev-parse HEAD HEAD~2 HEAD~5 | tee "$out/revisions.txt"
           rustc -vV | tee "$out/compiler.txt"
           lscpu | tee "$out/cpu.txt"
           cc -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -pthread -c "$d/stack.c" -o "$out/stack.o"
