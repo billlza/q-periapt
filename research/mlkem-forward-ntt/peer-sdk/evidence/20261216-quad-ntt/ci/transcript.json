@@ -1,0 +1,53 @@
+[
+  {
+    "version": "before",
+    "case": "transient",
+    "commands": [
+      "update"
+    ],
+    "exit": 100
+  },
+  {
+    "version": "before",
+    "case": "persistent",
+    "commands": [
+      "update"
+    ],
+    "exit": 100
+  },
+  {
+    "version": "before",
+    "case": "mixed",
+    "commands": [
+      "update"
+    ],
+    "exit": 100
+  },
+  {
+    "version": "after",
+    "case": "transient",
+    "commands": [
+      "update",
+      "update",
+      "install"
+    ],
+    "exit": 0
+  },
+  {
+    "version": "after",
+    "case": "persistent",
+    "commands": [
+      "update",
+      "update"
+    ],
+    "exit": 100
+  },
+  {
+    "version": "after",
+    "case": "mixed",
+    "commands": [
+      "update"
+    ],
+    "exit": 100
+  }
+]

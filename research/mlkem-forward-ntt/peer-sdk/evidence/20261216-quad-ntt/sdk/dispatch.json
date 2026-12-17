@@ -1,7 +1,7 @@
 {
   "run": 49937906273,
   "source": "8d823240c21fb36b56def76c2459ac795360a327",
-  "gate": "queued",
+  "gate": "success",
   "gate_url": "https://github.com/billlza/q-periapt/actions/runs/49937906273/job/153922850713",
   "qualified": [
     {

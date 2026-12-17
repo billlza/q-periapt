@@ -1,5 +1,5 @@
 {
-  "snapshot_completed_utc": "2026-12-17T00:17:46Z",
+  "snapshot_completed_utc": "2026-12-17T00:21:55Z",
   "repository": "billlza/q-periapt",
   "pull_requests": [
     {
@@ -11,8 +11,9 @@
       "sha": "105697bc0cfb07b3fb472841e163d20841ab9c42",
       "checks": 94,
       "counts": {
-        "queued": 91,
-        "in_progress": 3
+        "queued": 86,
+        "in_progress": 3,
+        "success": 5
       },
       "failures": []
     },
@@ -60,11 +61,11 @@
       "base": "performance/codeql-ntt-030",
       "draft": true,
       "sha": "24f0fafab77f33ae0af8e0755908cacd32663485",
-      "checks": 58,
+      "checks": 71,
       "counts": {
-        "queued": 19,
-        "in_progress": 28,
-        "success": 11
+        "queued": 21,
+        "success": 24,
+        "in_progress": 26
       },
       "failures": []
     },

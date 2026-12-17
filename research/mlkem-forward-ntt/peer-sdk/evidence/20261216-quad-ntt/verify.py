@@ -91,9 +91,17 @@ if (root/"sdk/dispatch.json").exists():
         for k in [512,768,1024]:
             require(worker["checks"].count(f"test raw::chained_{k}::matches_portable_bytes_and_failures ... ok")==2,"missing differential test")
     print("Native dispatch receipts",len(record["qualified"]))
+require(digest(root/"ci/ci_apt.sh")=="a78d38da7e232ab76e76cd7ca2476ea52614b2e3e4bb656ddc94aa102ca84cd8","apt source")
+transcript=json.loads(contents("ci/transcript.json"))
+require([(v["commands"],v["exit"]) for v in transcript]==[(["update"],100)]*3+
+        [(["update","update","install"],0),(["update","update"],100),(["update"],100)],"DNS transcripts")
+print("Six before/after transcript records verified")
 if (root/"ci/linux.log").is_file():
     log=contents("ci/linux.log")
     require("Ran 19 tests in " in log and "OK" in log.splitlines(),"Linux APT tests")
     require(log.count("full polynomial and cache match")==16,"GCC and Clang endpoint receipts")
     print("Linux verified 19 APT tests and both endpoint implementations")
+require(run(".","paired.py")==contents("paired.csv"),"paired table")
+require(run(".","paired.py","--summary")==contents("quartiles.csv"),"quartile table")
+print("1024 SDK pairs and 16 group summaries verified")
 print("Offline replay OK")

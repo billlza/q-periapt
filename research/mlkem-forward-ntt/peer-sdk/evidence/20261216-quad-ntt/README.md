@@ -6,7 +6,7 @@
 
 [SDK #261](https://github.com/billlza/q-periapt/pull/261) 在 [7e2f2058](https://github.com/billlza/q-periapt/commit/7e2f205869186118f312333bacb51e61c0dea88f) 接入公钥单次解码。对 768 个系数逐项覆盖 0、3328、3329 和 4095，矩阵种子单独处理。开发版在未开启 AVX 分派的 x86_64-unknown-linux-gnu 上启用 `portable-one-shot` 后沿用 `runtime.encapsulate(peer, context)`。不需要构造预处理对象。116 项本地契约测试及[两种 Linux 架构的专项任务](https://github.com/billlza/q-periapt/actions/runs/49936969873)通过。
 
-[105697bc](https://github.com/billlza/q-periapt/commit/105697bc0cfb07b3fb472841e163d20841ab9c42) 仅改动安装依赖的脚本和测试。[原作业](https://github.com/billlza/q-periapt/actions/runs/49936969986/job/153914892423)在 Ubuntu 域名解析暂时失败时中止。现在仅对已配置的主源、指定发行版及精确的临时解析错误刷新一次签名索引。共用初始截止时间，仅允许一次安装。混合错误、来源不符和持续故障会中止。新一轮 [PR 工作流](https://github.com/billlza/q-periapt/actions/runs/49939337720/job/153923495832)独立记录。ci/apt.patch 以 7e2f2058 为基准，sdk/261-single-decode.patch 以 bb9d16f5 为基准。
+[105697bc](https://github.com/billlza/q-periapt/commit/105697bc0cfb07b3fb472841e163d20841ab9c42) 仅改动安装依赖的脚本和测试。[原作业](https://github.com/billlza/q-periapt/actions/runs/49936969986/job/153914892423)在 Ubuntu 域名解析暂时失败时中止。现在仅对已配置的主源、指定发行版及精确的临时解析错误刷新一次签名索引。共用初始截止时间，仅允许一次安装。混合错误、来源不符和持续故障会中止。ci/transcript.json 保留原始诊断回放。用本地替身重放同一诊断，原脚本退出 100，新脚本在第二次更新成功后仅安装一次，持续故障和混合错误均退出 100。可在装有 Bash 与 Git 的机器上运行 `python3 -ISB ci/replay.py ci/ci_apt.sh`。该回放只运行临时替身，不安装软件。新一轮 [PR 工作流](https://github.com/billlza/q-periapt/actions/runs/49939337720/job/153923495832)独立记录。ci/apt.patch 以 7e2f2058 为基准，sdk/261-single-decode.patch 以 bb9d16f5 为基准。
 
 ## 完整 SDK 的单次封装
 
@@ -19,7 +19,7 @@
 | Clang 首轮 | 116.2355 | 114.5413 | 1.4706% | 61/64 |
 | Clang 复测 | 116.8229 | 114.4977 | 1.7838% | 62/64 |
 
-每次启动两个进程，共用 4,160 个不同接收方的公开密钥，预热一块后轮换 ABBA 和 BAAB。每块计时四批，每批 64 次。每个进程先完成 128 次往返校验。实际计时包含 ContextBound 下使用真实随机源的 Runtime::encapsulate，不计入公钥解析、策略加载、密钥生成和返回对象释放。共 65,536 次计时调用。每块分别计算 100 × (1 − 候选耗时 / 对照耗时)，再取中位数。不同运行器的绝对时间分开报告。首轮 Clang 完成计时和便携实现测试后，原生分派测试三项报告 CPU 或系统支持不足。原失败记录保留在 sdk/clang.log。复测拆分了便携计时和必须通过的原生分派验证。
+每次启动两个进程，共用 4,160 个不同接收方的公开密钥，预热一块后轮换 ABBA 和 BAAB。每块计时四批，每批 64 次。每个进程先完成 128 次往返校验。实际计时包含 ContextBound 下使用真实随机源的 Runtime::encapsulate，不计入公钥解析、策略加载、密钥生成和返回对象释放。共 65,536 次计时调用。每块分别计算 100 × (1 − 候选耗时 / 对照耗时)，再取中位数。不同运行器的绝对时间分开报告。首轮 Clang 完成计时和便携实现测试后，原生分派测试三项报告 CPU 或系统支持不足。原失败记录保留在 sdk/clang.log。复测拆分了便携计时和必须通过的原生分派验证。复测工作流 7 项全部通过。3 台 AMD EPYC 9V74 运行器均完成了 GCC 与 Clang 下各 36 项原生测试。
 
 ## 同一 SDK 内替换 ML-KEM 提供方
 
@@ -66,6 +66,14 @@ ntt/bounds.py 直接从 17 的七位倒序幂生成 Montgomery 域旋转因子�
 - 176 项本地针对性测试通过。扩大到 500 项后，Mac 上 480 项通过，10 项跳过，10 项需要 Linux x86-64。[Linux 对相同提交的完整复测](https://github.com/billlza/q-periapt/actions/runs/49938669212/job/153920680207)为 500 项全部通过。当前分支的 1,269 份 Rust 源文件仍需在集成工作流中测量。
 - [#260 的独立 Android 复验](https://github.com/billlza/q-periapt/actions/runs/49927683804)固定到同一测试合并提交 07b7fdfd，六个任务通过。原任务在模拟器的 system_server 崩溃后失败。复验没有改变原 PR 的状态。
 
+## 合入情况
+
+pull-requests.json 记录本次 22 个开放 PR 的提交、检查数量和失败链接。#249、#247、#254 仍有检查排队。#242 全绿，已是 #249 的祖先，对 main 的测试合并不改变文件。#244 的 Swift 修复已在 #249 上验过，旧的覆盖率汇总缺上游分片。#236 的 Kotlin 2.5.0 升级仍受提取器版本限制。未合并、发版或变更默认后端。
+
+[安装脚本与边界检查的 Linux 作业](https://github.com/billlza/q-periapt/actions/runs/49939460221)和 [#261 的账户交换作业](https://github.com/billlza/q-periapt/actions/runs/49939337720/job/153923495832)在此次快照时仍排队。后续状态以作业链接为准。
+
 ## 离线复核
+
+paired.csv 含 1,024 个配对块。A 表示本行的参照实现，B 表示组合候选，顺序列记录计时次序。quartiles.csv 按入口、编译器、轮次和对照分组，列出中位数及四分位数，采用包含首尾样本的线性插值。public 对应真实随机源，fixture 对应固定输入。不同表中各自的降幅不能相加。
 
 解压后在根目录运行 `python3 -ISB verify.py`，使用 Python 3.11 或更高版本。程序会检查全部文件清单、重算计时统计与可达集合，并核对 CI 回执。GitHub 原始制品及其摘要见各目录中的来源记录。若需重新编译，可在 [组合试验提交](https://github.com/billlza/q-periapt/tree/8d823240c21fb36b56def76c2459ac795360a327/research/mlkem-forward-ntt/peer-sdk/quad-forward) 对应的完整仓库下复现 sdk/quad-forward.yml 中的构建。运行 `python3 -ISB ntt/check_bounds.py /path/to/q-periapt clang` 可核对四个端点。
