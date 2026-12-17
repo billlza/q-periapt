@@ -71,10 +71,12 @@ decode with the same API. Select the feature on the local SDK dependency.
 | Target | Feature | Implementation |
 | --- | --- | --- |
 | `x86_64-unknown-linux-gnu` without SIMD dispatch | `portable-one-shot` | Portable C |
+| `aarch64-unknown-linux-musl` | `portable-one-shot` | Portable C |
 | `aarch64-unknown-linux-gnu` | `aarch64-one-shot` | Native ARMv8-A |
 | `aarch64-apple-darwin` | `aarch64-one-shot` | Native Apple Silicon |
 
-For example, on either listed ARM64 target, run the following from the workspace root.
+On ARM64 Linux with musl, use `portable-one-shot`. On ARM64 Linux with glibc
+or on Apple Silicon, run the following from the workspace root.
 
 ```sh
 cargo test --locked --release -p q-periapt-sdk --features aarch64-one-shot

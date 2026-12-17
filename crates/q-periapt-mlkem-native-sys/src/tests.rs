@@ -20,9 +20,12 @@ fn implementation_identity_is_exact() {
         IMPLEMENTATION_ID == "mlkem-native-2.1.0/portable-c+qp-768-one-shot",
         cfg!(all(
             feature = "portable-one-shot",
-            target_arch = "x86_64",
+            any(
+                all(target_arch = "x86_64", target_env = "gnu"),
+                all(target_arch = "aarch64", target_env = "musl")
+            ),
+            target_endian = "little",
             target_os = "linux",
-            target_env = "gnu",
             target_vendor = "unknown",
             target_pointer_width = "64",
             not(qpn_mlkem_x86_dispatch)
@@ -90,7 +93,7 @@ fn implementation_identity_is_exact() {
     }
 }
 
-#[cfg(feature = "aarch64-one-shot")]
+#[cfg(any(feature = "portable-one-shot", feature = "aarch64-one-shot"))]
 #[test]
 fn every_public_coefficient_checks_the_modulus() -> Result<(), Error> {
     for pos in 0..768 {
