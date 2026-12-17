@@ -60,7 +60,7 @@ jobs:
           export CARGO_TARGET_DIR="$RUNNER_TEMP/retirement-build"
           cargo +1.98.1 rustc --lib -- -C link-arg=-Wl,-soname,libq_periapt_continuity_c_consumer.so
           git --no-pager diff --no-index "$root/$runtime/Cargo.lock" Cargo.lock || test "$?" = 1
-          sh "$root/artifact/python-run.sh" -ISB - "$root/$runtime/Cargo.lock" "$c/Cargo.lock" <<'PY'
+          sh "$root/artifact/python-run.sh" - "$root/$runtime/Cargo.lock" "$c/Cargo.lock" <<'PY'
           import sys, tomllib
           def closure(name):
               with open(name,'rb') as f:
