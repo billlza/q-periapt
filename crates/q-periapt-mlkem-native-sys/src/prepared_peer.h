@@ -454,6 +454,57 @@ int QPN_MLKEM_BRIDGE(768_prepare_peer)(uint8_t out[6176], const uint8_t ek[1184]
     return 0;
 }
 
+#if defined(QPN_PEER_SSE2)
+/* Each public pair (a0,a1) multiplies (r0,z*r1/R) and (r1,r0).
+ * Compute the two signed dot products with one pmaddwd per pair of
+ * vectors. Six products sum to at most 6*4095*32768 in magnitude,
+ * including the input bounds of the independent portable reference.
+ * Interleave their low and high halves before the one Montgomery
+ * reduction. As in qpn_peer_eight, the discarded low halves agree. */
+static inline void qpn_peer_dot_eight(int16_t dst[256], const mlk_polyvec *a, unsigned i,
+                                      __m128i e0, __m128i e1, __m128i e2,
+                                      __m128i o0, __m128i o1, __m128i o2)
+{
+    __m128i x, y, z;
+    mlk_memcpy(&x, &a->vec[0].coeffs[i], 16);
+    mlk_memcpy(&y, &a->vec[1].coeffs[i], 16);
+    mlk_memcpy(&z, &a->vec[2].coeffs[i], 16);
+    const __m128i ev = _mm_add_epi32(_mm_madd_epi16(x, e0),
+        _mm_add_epi32(_mm_madd_epi16(y, e1), _mm_madd_epi16(z, e2)));
+    const __m128i od = _mm_add_epi32(_mm_madd_epi16(x, o0),
+        _mm_add_epi32(_mm_madd_epi16(y, o1), _mm_madd_epi16(z, o2)));
+    const __m128i mask = _mm_set1_epi32(65535);
+    const __m128i lo = _mm_or_si128(_mm_and_si128(ev, mask), _mm_slli_epi32(od, 16));
+    const __m128i hi = _mm_or_si128(_mm_srli_epi32(ev, 16), _mm_andnot_si128(mask, od));
+    const __m128i t = _mm_mullo_epi16(lo, _mm_set1_epi16(-3327));
+    const __m128i value = _mm_sub_epi16(hi, _mm_mulhi_epi16(t, _mm_set1_epi16(3329)));
+    mlk_memcpy(dst + i, &value, 16);
+}
+
+/* Share three transformed pairs across the four public rows.
+ * Each root applies to two consecutive pairs with opposite signs.
+ * Only the odd lanes need the root product. No materialized cache. */
+static void qpn_peer_products(mlk_polyvec *u, mlk_poly *v, const mlk_polymat *matrix,
+                              const mlk_polyvec *pk, const mlk_polyvec *r)
+{
+    for (unsigned i = 0; i < 256; i += 8) {
+        const int16_t a = mlk_zetas[64 + i/4], b = mlk_zetas[65 + i/4];
+        const __m128i z = _mm_set_epi16((int16_t)-b, 0, b, 0, (int16_t)-a, 0, a, 0);
+        __m128i e[3], o[3];
+        for (unsigned j = 0; j < 3; ++j) {
+            __m128i x;
+            mlk_memcpy(&x, &r->vec[j].coeffs[i], 16);
+            o[j] = _mm_shufflehi_epi16(_mm_shufflelo_epi16(x, 0xb1), 0xb1);
+            e[j] = _mm_or_si128(_mm_and_si128(x, _mm_set1_epi32(65535)), qpn_peer_eight(x, z));
+        }
+        for (unsigned j = 0; j < 3; ++j)
+            qpn_peer_dot_eight(u->vec[j].coeffs, &matrix->vec[j], i,
+                               e[0], e[1], e[2], o[0], o[1], o[2]);
+        qpn_peer_dot_eight(v->coeffs, pk, i, e[0], e[1], e[2], o[0], o[1], o[2]);
+    }
+}
+#endif
+
 /* Both callers supply aligned public objects and a validated key digest.
  * Only the prepared path crosses the opaque byte-storage boundary. */
 static int qpn_peer_encrypt(uint8_t ct[1088], uint8_t ss[32],
@@ -463,7 +514,9 @@ static int qpn_peer_encrypt(uint8_t ct[1088], uint8_t ss[32],
     struct {
         mlk_polyvec r, e1, u;
         mlk_poly v, e2, msg;
+#if !defined(QPN_PEER_SSE2)
         mlk_polyvec_mulcache cache;
+#endif
         uint8_t input[64], kr[64];
     } w;
     mlk_memcpy(w.input, m, 32);
@@ -477,9 +530,13 @@ static int qpn_peer_encrypt(uint8_t ct[1088], uint8_t ss[32],
     MLK_ADD_PARAM_SET(mlk_enc_getnoise_eta1_eta2)(&w.r, &w.e1, &w.e2, w.kr + 32);
     mlk_polyvec_ntt(&w.r);
 #endif
+#if defined(QPN_PEER_SSE2)
+    qpn_peer_products(&w.u, &w.v, matrix, public_vector, &w.r);
+#else
     mlk_polyvec_mulcache_compute(&w.cache, &w.r);
     MLK_ADD_PARAM_SET(mlk_matvec_mul)(&w.u, matrix, &w.r, &w.cache);
     mlk_polyvec_basemul_acc_montgomery_cached(&w.v, public_vector, &w.r, &w.cache);
+#endif
 #if defined(QPN_MLKEM_BUILD_PORTABLE) && UINTPTR_MAX == UINT64_MAX
     for (unsigned i = 0; i < MLKEM_K; ++i)
         qpn_peer_inverse(w.u.vec[i].coeffs);

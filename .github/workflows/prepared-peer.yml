@@ -17,6 +17,7 @@ on:
       - 'research/mlkem-forward-ntt/peer-sdk/provider-comparison/**'
       - 'research/mlkem-forward-ntt/peer-sdk/*.py'
       - 'research/mlkem-forward-ntt/peer-sdk/*.c'
+      - 'research/mlkem-forward-ntt/peer-sdk/*.h'
 permissions:
   contents: read
 
@@ -27,6 +28,83 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  clang-23:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CC_x86_64_unknown_linux_gnu: clang-23
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+    steps:
+      - name: Install the signed LLVM 23 toolchain alongside Clang 18
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --retry 4 --fail --silent --show-error --location https://apt.llvm.org/llvm-snapshot.gpg.key -o llvm.asc
+          test "$(gpg --batch --show-keys --with-colons llvm.asc | awk -F: '$1=="pub"{pub=1;next} $1=="fpr" && pub{print $10;pub=0}')" = 6084F3CF814B57C1CF12EFD515CF4D18AF4F7421
+          sudo install -m 0644 llvm.asc /usr/share/keyrings/qp-llvm.asc
+          echo 'deb [arch=amd64 signed-by=/usr/share/keyrings/qp-llvm.asc] https://apt.llvm.org/noble/ llvm-toolchain-noble-23 main' | sudo tee /etc/apt/sources.list.d/qp-llvm.list
+          sudo apt-get -o Acquire::Retries=4 -o Dir::Etc::sourcelist=sources.list.d/qp-llvm.list -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0 -o APT::Update::Error-Mode=any update
+          sudo apt-get -o Acquire::Retries=4 -y --no-install-recommends install clang-23 libclang-rt-23-dev
+          clang-18 --version
+          clang-23 --version
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Check Clang 23 arithmetic and the archive used by the release SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/clang23"
+          mkdir "$out"
+          git rev-parse HEAD HEAD^{tree} > "$out/revisions.txt"
+          rustc -vV > "$out/rustc.txt"
+          clang-23 --version > "$out/clang.txt"
+          p=research/mlkem-forward-ntt/peer-sdk
+          src=crates/q-periapt-mlkem-native-sys
+          PATH="/usr/lib/llvm-23/bin:$PATH" sh artifact/python-run.sh "$p/check.py" . | tee "$out/check.log"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/clang23-target"
+          cargo build --release --locked -p q-periapt-sdk --features portable-one-shot
+          archives=("$CARGO_TARGET_DIR"/release/build/q-periapt-mlkem-native-sys-*/out/libq_periapt_mlkem_native.a)
+          test "${#archives[@]}" = 1
+          archive=${archives[0]}
+          sha256sum "$archive" > "$out/archive.sha256"
+          readelf -p .comment "$archive" > "$out/compiler.txt"
+          grep -F 'clang version 23.' "$out/compiler.txt"
+          clang-23 -std=c99 -O3 -Wall -Wextra -Wconversion -Werror -pedantic-errors \
+            -I"$src/src" -I"$src/vendor/mlkem-native" "$p/check_archive.c" "$archive" -o "$RUNNER_TEMP/check-archive"
+          sha256sum "$RUNNER_TEMP/check-archive" > "$out/consumer.sha256"
+          sh artifact/python-run.sh - <<'PY' | "$RUNNER_TEMP/check-archive" | tee "$out/archive.log"
+          import json, pathlib, sys
+          data = pathlib.Path("crates/q-periapt-backends/vectors/acvp-ml-kem-768.json")
+          for case in json.loads(data.read_bytes())["encap"]:
+              for field, width in (("ek", 1184), ("m", 32), ("c", 1088), ("k", 32)):
+                  value = bytes.fromhex(case[field])
+                  if len(value) != width:
+                      raise ValueError(field)
+                  sys.stdout.buffer.write(value)
+          PY
+          sha256sum -c "$out/archive.sha256" "$out/consumer.sha256"
+          cargo test --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-sdk \
+            --features prepared-peer,portable-one-shot | tee "$out/sdk.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: clang23-peer-archive-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/clang23/
+          if-no-files-found: error
+          retention-days: 90
+
   qualify:
     strategy:
       fail-fast: false

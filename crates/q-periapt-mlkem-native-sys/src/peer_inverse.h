@@ -119,6 +119,11 @@ static inline void qpn_peer_stage_eight(int16_t p[256], unsigned len,
         } else {
             z = _mm_set1_epi16(t[0]);
         }
+        /* Keep the inner loop rolled on GCC. Unrolling the wide stages
+         * causes spills in the optimized inverse on baseline x86-64. */
+#if !defined(__clang__) && __GNUC__ >= 8
+#pragma GCC unroll 1
+#endif
         for (unsigned j = 0; j < len; j += 8) {
             int16_t *lo = p + base + j, *hi = lo + (len < 8 ? 8 : len);
             __m128i a, b;
