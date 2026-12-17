@@ -252,6 +252,7 @@ class AndroidSDKBuildCommandTests(unittest.TestCase):
             if log.name == "gradle-version":
                 return b"\nGradle 9.7.1\n"
             if log.name == "maven-publication":
+                self.assertFalse(any(arg.startswith("--max-workers") for arg in command))
                 (self.output / "staged-maven" / sdk.MAVEN_PATH).mkdir(parents=True)
                 return b""
             self.assertEqual(log, self.output / "full")
@@ -293,6 +294,7 @@ class AndroidSDKBuildCommandTests(unittest.TestCase):
         execute.assert_called_once()
         command = execute.call_args.args[0]
         self.assertIn("--offline", command)
+        self.assertFalse(any(arg.startswith("--max-workers") for arg in command))
         self.assertEqual([arg for arg in command if arg.startswith(":")],
                          [":app:captureSdkResolution", ":app:assembleFullRelease"])
         wait.assert_not_called()
@@ -303,6 +305,8 @@ class AndroidSDKBuildCommandTests(unittest.TestCase):
         execute, wait = self.run_consumer(offline=False, results=[self.failure, self.success])
         self.assertEqual(execute.call_count, 2)
         self.assertNotIn("--offline", execute.call_args.args[0])
+        self.assertEqual([arg for arg in execute.call_args.args[0] if arg.startswith("--max-workers")],
+                         ["--max-workers=1"])
         self.assertEqual(execute.call_args_list[0].args, execute.call_args_list[1].args)
         wait.assert_called_once_with(30)
         self.assertEqual(json.loads((self.output / "full-attempt-1.json").read_text())["returncode"], 1)

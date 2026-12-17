@@ -52,7 +52,7 @@ class RustProfileTests(unittest.TestCase):
         )
         self.assertEqual(body("Combined"), expected)
 
-    def test_only_macos_uses_combined_query_and_keeps_three_receipts(self):
+    def test_each_profile_uses_one_combined_query_and_keeps_three_receipts(self):
         q = profile_module.quality
         metrics = {k: 0 for k in q.EXPECTED_METRICS}
         metrics["source_macro_calls"] = 2
@@ -65,20 +65,35 @@ class RustProfileTests(unittest.TestCase):
         for profile in profile_module.TARGETS:
             with self.subTest(profile=profile), tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
                 run = mock.Mock(root=profile_module.ROOT, output=Path(temp), evidence=Path(temp))
-                stack.enter_context(mock.patch.object(q, "_open_fixed_codeql_bindings"))
+                opened = stack.enter_context(mock.patch.object(q, "_open_fixed_codeql_bindings"))
                 close = stack.enter_context(mock.patch.object(q, "_close_fixed_codeql_bindings"))
                 query = stack.enter_context(mock.patch.object(q, "_run_query"))
                 validate = stack.enter_context(mock.patch.object(q, "validate_extraction_quality"))
-                stack.enter_context(mock.patch.object(q, "_decode_query", side_effect=lambda b, f: rows[f.stem]))
+                separate = stack.enter_context(mock.patch.object(q, "_decode_query"))
                 batch = stack.enter_context(mock.patch.object(q, "_decode_combined", return_value=rows))
                 self.assertEqual(profile_module.collect_quality(run, src, src, profile), metrics)
                 close.assert_called_once()
                 validate.assert_called_once_with(frozenset(src), frozenset(src), metrics)
-                self.assertEqual(batch.call_count, int(profile == "macos"))
-                self.assertEqual([x.args[1].stem for x in query.call_args_list],
-                                 ["Combined"] if profile == "macos" else ["ExtractedPaths", "Metrics", "MacroCalls"])
+                query.assert_called_once_with(opened.return_value, q.COMBINED_QUERY, run.output / "Combined.bqrs")
+                batch.assert_called_once_with(opened.return_value, run.output / "Combined.bqrs")
+                separate.assert_not_called()
                 self.assertEqual({p.stem: json.loads(p.read_text()) for p in Path(temp).glob("*.json")}, rows)
 
+    def test_failed_combined_decode_leaves_no_individual_receipts(self):
+        q = profile_module.quality
+        for profile in profile_module.TARGETS:
+            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
+                run = mock.Mock(root=profile_module.ROOT, output=Path(temp), evidence=Path(temp))
+                opened = stack.enter_context(mock.patch.object(q, "_open_fixed_codeql_bindings"))
+                close = stack.enter_context(mock.patch.object(q, "_close_fixed_codeql_bindings"))
+                query = stack.enter_context(mock.patch.object(q, "_run_query"))
+                stack.enter_context(mock.patch.object(
+                    q, "_decode_combined", side_effect=q.CodeQLRustQualityError("bad table")))
+                with self.assertRaisesRegex(q.CodeQLRustQualityError, "bad table"):
+                    profile_module.collect_quality(run, {}, {}, profile)
+                query.assert_called_once_with(opened.return_value, q.COMBINED_QUERY, run.output / "Combined.bqrs")
+                close.assert_called_once_with(opened.return_value)
+                self.assertEqual(list(run.evidence.glob("*.json")), [])
 
     def test_colored_child_diagnostics_fail_without_rewriting_retained_streams(self) -> None:
         observed_warning = (

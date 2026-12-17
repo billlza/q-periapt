@@ -356,9 +356,13 @@ def build(args: argparse.Namespace) -> dict:
             copy(SMOKE / area / name, consumer / "smoke" / area / name)
     for name in FIXTURES:
         copy(ROOT / "bindings" / name, consumer / "fixtures" / name)
+    # Keep the online consumers from issuing a burst of classpath requests
+    # on a cold runner. Publisher and offline emulator builds retain their
+    # original worker settings. All attempts use the same command.
+    consumer_args = common if args.offline else [*common, "--max-workers=1"]
     consumers = {}
     for variant in ("full", "minimal"):
-        build_output = run([*common, "--project-dir", str(consumer / "project"), ":app:captureSdkResolution", f":app:assemble{variant.title()}Release",
+        build_output = run([*consumer_args, "--project-dir", str(consumer / "project"), ":app:captureSdkResolution", f":app:assemble{variant.title()}Release",
              "-PqperiaptSdkMaven=true", f"-PqperiaptVariant={variant}", f"-PqperiaptMavenRepository={installed / 'maven'}",
              f"-PqperiaptSmokeRoot={consumer / 'smoke'}", f"-PqperiaptFixtureAssets={consumer / 'fixtures'}",
              f"-PqperiaptInputCapture={output / (variant + '-inputs.txt')}", f"-PqperiaptJvmCapture={output / (variant + '-jvm.json')}",
