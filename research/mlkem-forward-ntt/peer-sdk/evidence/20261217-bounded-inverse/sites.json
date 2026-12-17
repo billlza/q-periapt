@@ -1,0 +1,2102 @@
+[
+  {
+    "arch": "x86_64",
+    "sha256": "6454a23b613b55280eefac8885f207d49fbf43892b7d197b01f6a5c7ff091cda",
+    "contexts": 1312,
+    "distinct_sites": 148,
+    "immediate_checked_overflow": {
+      "mul": 248,
+      "add": 1014,
+      "sub": 50
+    },
+    "memcheck_exit": 97,
+    "field_rs": [
+      {
+        "pc": "0x1daa6",
+        "line": 615,
+        "column": 17,
+        "operation": "mul",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1dab5",
+        "line": 616,
+        "column": 17,
+        "operation": "mul",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1daed",
+        "line": 623,
+        "column": 43,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1daf3",
+        "line": 623,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1db07",
+        "line": 623,
+        "column": 24,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1db43",
+        "line": 624,
+        "column": 43,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1db49",
+        "line": 624,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1db62",
+        "line": 624,
+        "column": 24,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1db94",
+        "line": 625,
+        "column": 43,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1db9a",
+        "line": 625,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1dbae",
+        "line": 625,
+        "column": 24,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1dbea",
+        "line": 626,
+        "column": 43,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1dbf0",
+        "line": 626,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1dc06",
+        "line": 626,
+        "column": 24,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1dc42",
+        "line": 627,
+        "column": 24,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1dc54",
+        "line": 650,
+        "column": 5,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1dc69",
+        "line": 653,
+        "column": 5,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1dc7b",
+        "line": 656,
+        "column": 5,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1dc9f",
+        "line": 659,
+        "column": 5,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1dcb5",
+        "line": 679,
+        "column": 13,
+        "operation": "mul",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1dcc4",
+        "line": 679,
+        "column": 5,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1de5d",
+        "line": 615,
+        "column": 17,
+        "operation": "mul",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1de72",
+        "line": 616,
+        "column": 17,
+        "operation": "mul",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1deb0",
+        "line": 623,
+        "column": 43,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1deb6",
+        "line": 623,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1decf",
+        "line": 623,
+        "column": 24,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1df06",
+        "line": 624,
+        "column": 43,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1df0c",
+        "line": 624,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1df25",
+        "line": 624,
+        "column": 24,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1df57",
+        "line": 625,
+        "column": 43,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1df5d",
+        "line": 625,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1df71",
+        "line": 625,
+        "column": 24,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1dfa1",
+        "line": 626,
+        "column": 43,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1dfa7",
+        "line": 626,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1dfc0",
+        "line": 626,
+        "column": 24,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1dffc",
+        "line": 627,
+        "column": 24,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1e00e",
+        "line": 650,
+        "column": 5,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1e025",
+        "line": 653,
+        "column": 5,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1e037",
+        "line": 656,
+        "column": 5,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1e049",
+        "line": 659,
+        "column": 5,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1e05f",
+        "line": 679,
+        "column": 13,
+        "operation": "mul",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1e075",
+        "line": 679,
+        "column": 5,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1e1ed",
+        "line": 615,
+        "column": 17,
+        "operation": "mul",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e202",
+        "line": 616,
+        "column": 17,
+        "operation": "mul",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e240",
+        "line": 623,
+        "column": 43,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e246",
+        "line": 623,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e25f",
+        "line": 623,
+        "column": 24,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e296",
+        "line": 624,
+        "column": 43,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e29c",
+        "line": 624,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e2b5",
+        "line": 624,
+        "column": 24,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e2e7",
+        "line": 625,
+        "column": 43,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e2ed",
+        "line": 625,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e301",
+        "line": 625,
+        "column": 24,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e331",
+        "line": 626,
+        "column": 43,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e337",
+        "line": 626,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e350",
+        "line": 626,
+        "column": 24,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e38c",
+        "line": 627,
+        "column": 24,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e39e",
+        "line": 650,
+        "column": 5,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e3b5",
+        "line": 653,
+        "column": 5,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e3c7",
+        "line": 656,
+        "column": 5,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e3d9",
+        "line": 659,
+        "column": 5,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e3ef",
+        "line": 679,
+        "column": 13,
+        "operation": "mul",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1e405",
+        "line": 679,
+        "column": 5,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1eb06",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x1eb14",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x1eb22",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x1eb30",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x1eb3e",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x1eb8c",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x1eb9c",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x1ebac",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x1ebbc",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x1ebcc",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x1eca9",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1ecba",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1eccb",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1ecd9",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1ece7",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1f648",
+        "line": 151,
+        "column": 13,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1f664",
+        "line": 151,
+        "column": 13,
+        "operation": "sub",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1f671",
+        "line": 151,
+        "column": 13,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1f67e",
+        "line": 151,
+        "column": 13,
+        "operation": "sub",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1f68b",
+        "line": 151,
+        "column": 13,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1f698",
+        "line": 151,
+        "column": 13,
+        "operation": "sub",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1f6a5",
+        "line": 151,
+        "column": 13,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1f6b2",
+        "line": 151,
+        "column": 13,
+        "operation": "sub",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1f6bf",
+        "line": 151,
+        "column": 13,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1f6c8",
+        "line": 151,
+        "column": 13,
+        "operation": "sub",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1f770",
+        "line": 204,
+        "column": 21,
+        "operation": "mul",
+        "contexts": 27
+      },
+      {
+        "pc": "0x1f785",
+        "line": 205,
+        "column": 21,
+        "operation": "mul",
+        "contexts": 27
+      },
+      {
+        "pc": "0x1f7a0",
+        "line": 206,
+        "column": 21,
+        "operation": "mul",
+        "contexts": 27
+      },
+      {
+        "pc": "0x1f7b8",
+        "line": 207,
+        "column": 21,
+        "operation": "mul",
+        "contexts": 27
+      },
+      {
+        "pc": "0x1f7ea",
+        "line": 210,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f810",
+        "line": 210,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f82c",
+        "line": 210,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f84e",
+        "line": 210,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f878",
+        "line": 211,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f88a",
+        "line": 211,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f89c",
+        "line": 211,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f8b5",
+        "line": 211,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f8d9",
+        "line": 212,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f8ee",
+        "line": 212,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f900",
+        "line": 212,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f914",
+        "line": 212,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f938",
+        "line": 213,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f952",
+        "line": 213,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f967",
+        "line": 213,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f97b",
+        "line": 213,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f9a1",
+        "line": 214,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f9bb",
+        "line": 214,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f9d5",
+        "line": 214,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1f9ef",
+        "line": 214,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1fa06",
+        "line": 241,
+        "column": 9,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1fa18",
+        "line": 244,
+        "column": 9,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1fa2a",
+        "line": 247,
+        "column": 9,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1fa3c",
+        "line": 250,
+        "column": 9,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1fa52",
+        "line": 271,
+        "column": 19,
+        "operation": "mul",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1fa68",
+        "line": 271,
+        "column": 9,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x204d8",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x204e9",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x204fa",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x20508",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x20516",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x20662",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x20672",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x20682",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x20692",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x206a2",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x206c5",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x206d3",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x206e1",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x206ef",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x206fd",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x21292",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x212a3",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x212b1",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x212bf",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x212cd",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x213e8",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      },
+      {
+        "pc": "0x213f2",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      },
+      {
+        "pc": "0x213fc",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      },
+      {
+        "pc": "0x21406",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      },
+      {
+        "pc": "0x21413",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      },
+      {
+        "pc": "0x21420",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      },
+      {
+        "pc": "0x2142d",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      },
+      {
+        "pc": "0x2143a",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      },
+      {
+        "pc": "0x21447",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      },
+      {
+        "pc": "0x21454",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      }
+    ]
+  },
+  {
+    "arch": "aarch64",
+    "sha256": "e73880758533690759a22877e53bb7b0c4ff386b23fb9c97401e9cb1381aa029",
+    "contexts": 1312,
+    "distinct_sites": 148,
+    "immediate_checked_overflow": {
+      "mul": 248,
+      "add": 1014,
+      "sub": 50
+    },
+    "memcheck_exit": 97,
+    "field_rs": [
+      {
+        "pc": "0x11f68",
+        "line": 615,
+        "column": 17,
+        "operation": "mul",
+        "contexts": 8
+      },
+      {
+        "pc": "0x11f74",
+        "line": 616,
+        "column": 17,
+        "operation": "mul",
+        "contexts": 8
+      },
+      {
+        "pc": "0x11f9c",
+        "line": 623,
+        "column": 43,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x11fa0",
+        "line": 623,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 8
+      },
+      {
+        "pc": "0x11fbc",
+        "line": 623,
+        "column": 24,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x11fdc",
+        "line": 624,
+        "column": 43,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x11fe0",
+        "line": 624,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 8
+      },
+      {
+        "pc": "0x11ffc",
+        "line": 624,
+        "column": 24,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1201c",
+        "line": 625,
+        "column": 43,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x12020",
+        "line": 625,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1203c",
+        "line": 625,
+        "column": 24,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1205c",
+        "line": 626,
+        "column": 43,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x12060",
+        "line": 626,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1207c",
+        "line": 626,
+        "column": 24,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x120b0",
+        "line": 627,
+        "column": 24,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x120c4",
+        "line": 650,
+        "column": 5,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x120d8",
+        "line": 653,
+        "column": 5,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x120ec",
+        "line": 656,
+        "column": 5,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x12100",
+        "line": 659,
+        "column": 5,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x12110",
+        "line": 679,
+        "column": 13,
+        "operation": "mul",
+        "contexts": 8
+      },
+      {
+        "pc": "0x12120",
+        "line": 679,
+        "column": 5,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1227c",
+        "line": 615,
+        "column": 17,
+        "operation": "mul",
+        "contexts": 7
+      },
+      {
+        "pc": "0x12290",
+        "line": 616,
+        "column": 17,
+        "operation": "mul",
+        "contexts": 7
+      },
+      {
+        "pc": "0x122bc",
+        "line": 623,
+        "column": 43,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x122c0",
+        "line": 623,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 7
+      },
+      {
+        "pc": "0x122e0",
+        "line": 623,
+        "column": 24,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x12300",
+        "line": 624,
+        "column": 43,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x12304",
+        "line": 624,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 7
+      },
+      {
+        "pc": "0x12320",
+        "line": 624,
+        "column": 24,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x12340",
+        "line": 625,
+        "column": 43,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x12344",
+        "line": 625,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 7
+      },
+      {
+        "pc": "0x12360",
+        "line": 625,
+        "column": 24,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x12380",
+        "line": 626,
+        "column": 43,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x12384",
+        "line": 626,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 7
+      },
+      {
+        "pc": "0x123a0",
+        "line": 626,
+        "column": 24,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x123d4",
+        "line": 627,
+        "column": 24,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x123e8",
+        "line": 650,
+        "column": 5,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x123fc",
+        "line": 653,
+        "column": 5,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x12410",
+        "line": 656,
+        "column": 5,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x12424",
+        "line": 659,
+        "column": 5,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x12438",
+        "line": 679,
+        "column": 13,
+        "operation": "mul",
+        "contexts": 7
+      },
+      {
+        "pc": "0x12448",
+        "line": 679,
+        "column": 5,
+        "operation": "add",
+        "contexts": 7
+      },
+      {
+        "pc": "0x1258c",
+        "line": 615,
+        "column": 17,
+        "operation": "mul",
+        "contexts": 1
+      },
+      {
+        "pc": "0x125a0",
+        "line": 616,
+        "column": 17,
+        "operation": "mul",
+        "contexts": 1
+      },
+      {
+        "pc": "0x125cc",
+        "line": 623,
+        "column": 43,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x125d0",
+        "line": 623,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 1
+      },
+      {
+        "pc": "0x125f0",
+        "line": 623,
+        "column": 24,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x12610",
+        "line": 624,
+        "column": 43,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x12614",
+        "line": 624,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 1
+      },
+      {
+        "pc": "0x12630",
+        "line": 624,
+        "column": 24,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x12650",
+        "line": 625,
+        "column": 43,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x12654",
+        "line": 625,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 1
+      },
+      {
+        "pc": "0x12670",
+        "line": 625,
+        "column": 24,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x12690",
+        "line": 626,
+        "column": 43,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x12694",
+        "line": 626,
+        "column": 41,
+        "operation": "mul",
+        "contexts": 1
+      },
+      {
+        "pc": "0x126b0",
+        "line": 626,
+        "column": 24,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x126e4",
+        "line": 627,
+        "column": 24,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x126f8",
+        "line": 650,
+        "column": 5,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1270c",
+        "line": 653,
+        "column": 5,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x12720",
+        "line": 656,
+        "column": 5,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x12734",
+        "line": 659,
+        "column": 5,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x12748",
+        "line": 679,
+        "column": 13,
+        "operation": "mul",
+        "contexts": 1
+      },
+      {
+        "pc": "0x12758",
+        "line": 679,
+        "column": 5,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x12c50",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x12c60",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x12c70",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x12c80",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x12c90",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x12cb8",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x12cc8",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x12cd8",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x12ce8",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x12cf8",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x12dac",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x12dc0",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x12dd0",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x12de0",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x12df0",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x13434",
+        "line": 151,
+        "column": 13,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1344c",
+        "line": 151,
+        "column": 13,
+        "operation": "sub",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1345c",
+        "line": 151,
+        "column": 13,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x13470",
+        "line": 151,
+        "column": 13,
+        "operation": "sub",
+        "contexts": 8
+      },
+      {
+        "pc": "0x13480",
+        "line": 151,
+        "column": 13,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x13494",
+        "line": 151,
+        "column": 13,
+        "operation": "sub",
+        "contexts": 8
+      },
+      {
+        "pc": "0x134a4",
+        "line": 151,
+        "column": 13,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x134b8",
+        "line": 151,
+        "column": 13,
+        "operation": "sub",
+        "contexts": 8
+      },
+      {
+        "pc": "0x134c8",
+        "line": 151,
+        "column": 13,
+        "operation": "add",
+        "contexts": 8
+      },
+      {
+        "pc": "0x134dc",
+        "line": 151,
+        "column": 13,
+        "operation": "sub",
+        "contexts": 8
+      },
+      {
+        "pc": "0x1355c",
+        "line": 204,
+        "column": 21,
+        "operation": "mul",
+        "contexts": 27
+      },
+      {
+        "pc": "0x13570",
+        "line": 205,
+        "column": 21,
+        "operation": "mul",
+        "contexts": 27
+      },
+      {
+        "pc": "0x13584",
+        "line": 206,
+        "column": 21,
+        "operation": "mul",
+        "contexts": 27
+      },
+      {
+        "pc": "0x13598",
+        "line": 207,
+        "column": 21,
+        "operation": "mul",
+        "contexts": 27
+      },
+      {
+        "pc": "0x135c8",
+        "line": 210,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x135e8",
+        "line": 210,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x13608",
+        "line": 210,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x13628",
+        "line": 210,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x13648",
+        "line": 211,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1365c",
+        "line": 211,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x13670",
+        "line": 211,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x13688",
+        "line": 211,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x136a8",
+        "line": 212,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x136c0",
+        "line": 212,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x136d4",
+        "line": 212,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x136ec",
+        "line": 212,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1370c",
+        "line": 213,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x13724",
+        "line": 213,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1373c",
+        "line": 213,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x13754",
+        "line": 213,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x13774",
+        "line": 214,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x13788",
+        "line": 214,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x1379c",
+        "line": 214,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x137b4",
+        "line": 214,
+        "column": 28,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x137c8",
+        "line": 241,
+        "column": 9,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x137dc",
+        "line": 244,
+        "column": 9,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x137f0",
+        "line": 247,
+        "column": 9,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x13804",
+        "line": 250,
+        "column": 9,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x13818",
+        "line": 271,
+        "column": 19,
+        "operation": "mul",
+        "contexts": 28
+      },
+      {
+        "pc": "0x13828",
+        "line": 271,
+        "column": 9,
+        "operation": "add",
+        "contexts": 28
+      },
+      {
+        "pc": "0x14000",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14014",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14024",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14034",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14044",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14108",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14118",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14128",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14138",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14148",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14158",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14164",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14170",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x1417c",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14188",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 1
+      },
+      {
+        "pc": "0x148f4",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x1490c",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x1491c",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x1492c",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x1493c",
+        "line": 92,
+        "column": 13,
+        "operation": "add",
+        "contexts": 2
+      },
+      {
+        "pc": "0x14a18",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14a28",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14a34",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14a40",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14a54",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14a60",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14a70",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14a7c",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14a8c",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      },
+      {
+        "pc": "0x14aa0",
+        "line": 358,
+        "column": 67,
+        "operation": "sub",
+        "contexts": 1
+      }
+    ]
+  }
+]

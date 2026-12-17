@@ -1,0 +1,12 @@
+50052263380 portable-confirm-ubuntu-24.04-clang-1 Intel(R) Xeon(R) 6975P-C 8.1807 17.5933
+50052263380 portable-confirm-ubuntu-24.04-gcc-1 AMD EPYC 9V74 80-Core Processor 7.7905 17.2299
+50052263380 portable-confirm-ubuntu-24.04-arm-gcc-1 0xd84 3.758 7.6912
+50052263380 portable-confirm-ubuntu-24.04-arm-clang-1 0xd84 1.1189 2.3968
+50062932596 dot-confirm-ubuntu-24.04-gcc-1 Intel(R) Xeon(R) 6975P-C 0.014 -0.0311
+50062932596 dot-confirm-ubuntu-24.04-arm-clang-1 0xd49 -0.0328 -0.1504
+50062932596 dot-confirm-ubuntu-24.04-arm-gcc-1 0xd49 0.9092 2.4255
+50062932596 dot-confirm-ubuntu-24.04-clang-1 INTEL(R) XEON(R) PLATINUM 8573C 6.8545 3.4907
+50064758331 dot-confirm-ubuntu-24.04-gcc-1 Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz 0.6215 1.8504
+50064758331 dot-confirm-ubuntu-24.04-clang-1 Intel(R) Xeon(R) 6975P-C 0.7189 3.8521
+50064758331 dot-confirm-ubuntu-24.04-arm-gcc-1 0xd49 0.8678 2.398
+50064758331 dot-confirm-ubuntu-24.04-arm-clang-1 0xd49 -0.0973 0.2037

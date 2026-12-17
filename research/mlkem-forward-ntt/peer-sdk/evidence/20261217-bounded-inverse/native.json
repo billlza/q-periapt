@@ -1,0 +1,22 @@
+{
+  "result": {
+    "ExtractedPaths": {
+      "rows": 1269,
+      "sha256": "09ec61afaa48c1974cbe5d8fea525c24d0290cb16af3c3b144b0d43c403d8130"
+    },
+    "MacroCalls": {
+      "rows": 44923,
+      "sha256": "2e9851b2986b8689485521e044f76f0b32366b0bfc44dda3330e15015af31580"
+    },
+    "Metrics": {
+      "rows": 27,
+      "sha256": "8aec5bc9d5bd6e85c81907cd6b7057ab7696e5699243690dc7617be3731369fd"
+    }
+  },
+  "extract_seconds": {
+    "A": 475.44135951499993,
+    "B": 388.61359972499986,
+    "C": 278.25048257899994
+  },
+  "paired_pct": 18.262559209946204
+}

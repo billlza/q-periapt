@@ -1,0 +1,92 @@
+[
+  {
+    "owner": "swift",
+    "language": "C",
+    "id": 16968826266,
+    "serial_sec": 755.49,
+    "max_sec": 188.98,
+    "times": [
+      188.74,
+      188.87,
+      188.98,
+      188.9
+    ],
+    "records": 500,
+    "rejected": 6
+  },
+  {
+    "owner": "swift",
+    "language": "Swift",
+    "id": 16968826266,
+    "serial_sec": 762.08,
+    "max_sec": 190.8,
+    "times": [
+      190.73,
+      190.11,
+      190.8,
+      190.44
+    ],
+    "records": 524,
+    "rejected": 6
+  },
+  {
+    "owner": "kotlin",
+    "language": "C",
+    "id": 16962384214,
+    "serial_sec": 761.29,
+    "max_sec": 190.63,
+    "times": [
+      190.63,
+      190.3,
+      189.75,
+      190.61
+    ],
+    "records": 500,
+    "rejected": 6
+  },
+  {
+    "owner": "kotlin",
+    "language": "Kotlin-serial",
+    "id": 16962384214,
+    "serial_sec": 796.12,
+    "max_sec": 200.96,
+    "times": [
+      198.35,
+      200.96,
+      200.01,
+      196.8
+    ],
+    "records": 528,
+    "rejected": 6
+  },
+  {
+    "owner": "kotlin",
+    "language": "Kotlin-g1",
+    "id": 16962384214,
+    "serial_sec": 799.53,
+    "max_sec": 203.08,
+    "times": [
+      198.52,
+      203.08,
+      199.18,
+      198.75
+    ],
+    "records": 528,
+    "rejected": 6
+  },
+  {
+    "owner": "android",
+    "language": "C",
+    "id": 16958521392,
+    "serial_sec": 763.07,
+    "max_sec": 192.73,
+    "times": [
+      189.13,
+      190.57,
+      190.64,
+      192.73
+    ],
+    "records": 500,
+    "rejected": 6
+  }
+]
