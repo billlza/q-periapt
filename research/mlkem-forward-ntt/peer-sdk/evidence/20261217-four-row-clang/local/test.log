@@ -1,0 +1,11 @@
+gcc (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+-O3
+PASS 65536 CBD2 inputs and 8192 Keccak batches
+PASS 65536 adjacent byte pairs at 64 CBD2 word offsets
+-O2 -fsanitize=undefined -fno-sanitize-recover=all
+PASS 65536 CBD2 inputs and 8192 Keccak batches
+PASS 65536 adjacent byte pairs at 64 CBD2 word offsets

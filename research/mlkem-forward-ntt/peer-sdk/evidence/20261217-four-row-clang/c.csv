@@ -39,3 +39,51 @@ products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,BA,one-shot,96,15084.24609375,1
 products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,BA,prepared,96,5337.75,4337.6875,18.61821,19.02807,18.54742,96
 products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,BA,public matrix,96,6984.671875,6918.7109375,0.90518,2.18141,-0.1592,63
 products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,BA,prepare key,96,9737.49609375,9588.79296875,1.18372,2.53643,0.50836,61
+schedules-clang-23-cbd,Intel(R) Xeon(R) 6975P-C,AB,one-shot,96,14086.25,13611.41796875,3.14894,3.57013,2.74612,95
+schedules-clang-23-cbd,Intel(R) Xeon(R) 6975P-C,AB,prepared,96,4389.3515625,4151.5390625,5.2253,6.43363,4.88998,90
+schedules-clang-23-cbd,Intel(R) Xeon(R) 6975P-C,AB,public matrix,96,6920.703125,6923.19921875,0.02609,0.78666,-0.81171,50
+schedules-clang-23-cbd,Intel(R) Xeon(R) 6975P-C,AB,prepare key,96,9675.33984375,9569.8125,0.87644,2.67642,-0.07861,59
+schedules-clang-23-cbd,Intel(R) Xeon(R) 6975P-C,BA,one-shot,96,14092.3828125,13629.375,3.22646,3.0747,3.28987,92
+schedules-clang-23-cbd,Intel(R) Xeon(R) 6975P-C,BA,prepared,96,4366.56640625,4158.8828125,4.45282,4.88357,3.04614,91
+schedules-clang-23-cbd,Intel(R) Xeon(R) 6975P-C,BA,public matrix,96,6901.8984375,6921.07421875,0.13941,1.07648,-1.03851,51
+schedules-clang-23-cbd,Intel(R) Xeon(R) 6975P-C,BA,prepare key,96,9626.95703125,9541.81640625,1.00332,1.78849,-0.14834,59
+schedules-clang-23-pair,Intel(R) Xeon(R) 6975P-C,AB,one-shot,96,14055.03125,14410.3515625,-2.47491,-2.26556,-2.57505,2
+schedules-clang-23-pair,Intel(R) Xeon(R) 6975P-C,AB,prepared,96,4397.09375,4467.77734375,-1.9444,-1.75819,-2.57289,28
+schedules-clang-23-pair,Intel(R) Xeon(R) 6975P-C,AB,public matrix,96,6929.640625,7270.20703125,-4.80026,-3.23985,-6.2938,3
+schedules-clang-23-pair,Intel(R) Xeon(R) 6975P-C,AB,prepare key,96,9661.09765625,10026.76171875,-3.75762,-3.33284,-4.41156,8
+schedules-clang-23-pair,Intel(R) Xeon(R) 6975P-C,BA,one-shot,96,14082.18359375,14444.5234375,-2.42554,-2.1461,-2.63692,4
+schedules-clang-23-pair,Intel(R) Xeon(R) 6975P-C,BA,prepared,96,4401.828125,4465.8359375,-1.06025,0.6491,-3.07096,32
+schedules-clang-23-pair,Intel(R) Xeon(R) 6975P-C,BA,public matrix,96,6910.62109375,7273.3828125,-5.09781,-3.99815,-6.36924,0
+schedules-clang-23-pair,Intel(R) Xeon(R) 6975P-C,BA,prepare key,96,9693.3828125,9994.59765625,-3.32601,-2.76876,-3.73793,16
+schedules-clang-18-cbd,AMD EPYC 9V45 96-Core Processor,AB,one-shot,96,12363.22265625,12100.58984375,1.96661,2.08549,1.87128,89
+schedules-clang-18-cbd,AMD EPYC 9V45 96-Core Processor,AB,prepared,96,3963.52734375,3709.515625,6.17584,5.89258,6.94605,93
+schedules-clang-18-cbd,AMD EPYC 9V45 96-Core Processor,AB,public matrix,96,5978.95703125,5982.1640625,0.02409,0.2788,-0.33001,50
+schedules-clang-18-cbd,AMD EPYC 9V45 96-Core Processor,AB,prepare key,96,8392.13671875,8427.62109375,-0.41854,-0.20853,-0.55165,29
+schedules-clang-18-cbd,AMD EPYC 9V45 96-Core Processor,BA,one-shot,96,12346.51171875,12128.1328125,1.86302,2.22667,1.34976,93
+schedules-clang-18-cbd,AMD EPYC 9V45 96-Core Processor,BA,prepared,96,3993.5859375,3725.8359375,6.56333,8.0005,5.85149,95
+schedules-clang-18-cbd,AMD EPYC 9V45 96-Core Processor,BA,public matrix,96,6000.1484375,6004.95703125,-0.29123,0.08612,-0.39845,40
+schedules-clang-18-cbd,AMD EPYC 9V45 96-Core Processor,BA,prepare key,96,8431.28515625,8431.63671875,0.0006,0.07055,-0.08985,48
+schedules-clang-18-pair,AMD EPYC 9V45 96-Core Processor,AB,one-shot,96,12304.0546875,12525.48046875,-1.63043,-1.39353,-1.92939,4
+schedules-clang-18-pair,AMD EPYC 9V45 96-Core Processor,AB,prepared,96,3959.66796875,3960.609375,-0.44211,-0.71226,0.27389,47
+schedules-clang-18-pair,AMD EPYC 9V45 96-Core Processor,AB,public matrix,96,5995.5234375,6179.7421875,-2.77813,-2.74662,-3.26986,17
+schedules-clang-18-pair,AMD EPYC 9V45 96-Core Processor,AB,prepare key,96,8407.375,8584.5546875,-2.2249,-1.87434,-2.30169,13
+schedules-clang-18-pair,AMD EPYC 9V45 96-Core Processor,BA,one-shot,96,12423.62890625,12607.89453125,-1.54951,-1.51352,-1.86594,3
+schedules-clang-18-pair,AMD EPYC 9V45 96-Core Processor,BA,prepared,96,3981.453125,3991.8125,-0.04444,0.61297,-1.20496,47
+schedules-clang-18-pair,AMD EPYC 9V45 96-Core Processor,BA,public matrix,96,6048.72265625,6222.96484375,-3.02965,-2.76731,-3.5962,11
+schedules-clang-18-pair,AMD EPYC 9V45 96-Core Processor,BA,prepare key,96,8430.72265625,8628.046875,-2.24678,-2.05532,-2.53552,6
+schedules-gcc-13-cbd,AMD EPYC 9V74 80-Core Processor,AB,one-shot,96,15389.19921875,15442.9921875,-0.25836,-0.01909,-0.5185,33
+schedules-gcc-13-cbd,AMD EPYC 9V74 80-Core Processor,AB,prepared,96,4735.95703125,4698.87109375,0.51061,-0.03232,1.59901,54
+schedules-gcc-13-cbd,AMD EPYC 9V74 80-Core Processor,AB,public matrix,96,7658.1015625,7654.58203125,0.16998,1.30104,-0.71611,52
+schedules-gcc-13-cbd,AMD EPYC 9V74 80-Core Processor,AB,prepare key,96,10816.296875,10822.1171875,0.20591,0.49435,-0.39898,54
+schedules-gcc-13-cbd,AMD EPYC 9V74 80-Core Processor,BA,one-shot,96,15291.328125,15361.1171875,-0.34127,-0.13619,-0.43255,19
+schedules-gcc-13-cbd,AMD EPYC 9V74 80-Core Processor,BA,prepared,96,4690.19140625,4692.5390625,-0.15053,-0.27695,1.45127,46
+schedules-gcc-13-cbd,AMD EPYC 9V74 80-Core Processor,BA,public matrix,96,7589.671875,7586.90625,0.19539,0.70752,-0.34483,51
+schedules-gcc-13-cbd,AMD EPYC 9V74 80-Core Processor,BA,prepare key,96,10768.44921875,10753.94140625,-0.10325,0.60978,-0.5035,44
+schedules-gcc-13-pair,AMD EPYC 9V74 80-Core Processor,AB,one-shot,96,15315.6171875,16242.19140625,-5.96618,-5.72518,-6.1029,0
+schedules-gcc-13-pair,AMD EPYC 9V74 80-Core Processor,AB,prepared,96,4726.1328125,4996.34765625,-5.68011,-6.78212,-4.73134,3
+schedules-gcc-13-pair,AMD EPYC 9V74 80-Core Processor,AB,public matrix,96,7587.91796875,8246.1953125,-8.61066,-7.41526,-9.00935,0
+schedules-gcc-13-pair,AMD EPYC 9V74 80-Core Processor,AB,prepare key,96,10779.79296875,11405.05859375,-5.77605,-5.56248,-6.21076,0
+schedules-gcc-13-pair,AMD EPYC 9V74 80-Core Processor,BA,one-shot,96,15327.15625,16262.09375,-5.89176,-5.69192,-6.07422,0
+schedules-gcc-13-pair,AMD EPYC 9V74 80-Core Processor,BA,prepared,96,4729.859375,4996.8515625,-5.97049,-6.52725,-4.82965,5
+schedules-gcc-13-pair,AMD EPYC 9V74 80-Core Processor,BA,public matrix,96,7613.8984375,8269.0390625,-8.34268,-7.11083,-8.87872,0
+schedules-gcc-13-pair,AMD EPYC 9V74 80-Core Processor,BA,prepare key,96,10798.375,11434.0078125,-5.73333,-5.19893,-6.30728,3

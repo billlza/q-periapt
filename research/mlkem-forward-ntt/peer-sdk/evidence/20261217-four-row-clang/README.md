@@ -1,8 +1,21 @@
-# Four-row products and the Clang 23 comparison
+# Clang noise sampler, workflow fix and compiler study
 
-The raw GitHub Actions ZIPs are kept unchanged under `archives/`. Run `python3 -B replay.py` here to check each archive against `manifest.json`, reproduce all 70 SDK summaries byte for byte and rebuild the two CSVs. The replay script is offline. It reads the archives as data. The provider verifier is the repository version with the same opt-in profile entry as the measurement job.
+The first eight archives describe [#272](https://github.com/billlza/q-periapt/pull/272). Three additional [scheduling archives](https://github.com/billlza/q-periapt/actions/runs/50177827556) compare each isolated change with that exact C implementation. The [second Clang 23 qualification](https://github.com/billlza/q-periapt/actions/runs/50179120728/job/154747049818) is the workflow correction on 5ef46f98. The original run and the corrected run produced identical archive and consumer SHA-256 values.
 
-## Source binding
+Run `python3 -B replay.py` from this directory. It checks the archives in `manifest.json`, reproduces the process summaries byte for byte, checks the C results and rebuilds `sdk.csv`, `c.csv` and `provider-strata.csv`. The latter lists each seed and slot separately, with both internal execution orders. The `wins` field counts paired blocks faster than the named reference. Each block uses public deterministic inputs, so repetitions measure timing variation. The release and benchmark executables are identified separately. Positive percentages indicate lower time for the candidate.
+
+## Choosing the new sampler
+
+The screen at f6fb31d1 keeps the compiler constant inside each A/B comparison. Both C variants were run against 3fda9c19. The `cbd` variant packs the eight eta=2 input bits per byte into two signed coefficients using SSE2. The `pair` variant processes two Keccak states together across the rounds. The latter increased one-shot time on every host. The sampler reduced Clang one-shot time by 1.86–3.23% and prepared encapsulation by 4.45–6.56%. GCC one-shot time increased by 0.26–0.34%. Therefore [#273](https://github.com/billlza/q-periapt/pull/273) gates the sampler on Clang and the existing portable Linux x86-64 SSE2 guard. It retains the original permutation and GCC implementation. This C screen is independent of the four-row change, and their gains must not be summed.
+
+The local script `sh local/test.sh` runs the isolated arithmetic controls at -O3 and with undefined-behavior sanitization. Its Keccak check compares the two schedules. Its sampling oracle reads each bit. The hosted comparison also checks against upstream encryption and all 25 test vectors. The `fix` folder retains the two-line patch and the output of a focused replay of the repository's launcher checks. The local check used the original test methods with the affected workflow in isolation.
+
+## Provider comparisons
+
+For the original five four-row jobs, select the `products-sdk` series in `provider-strata.csv` and the four B slots per job. For ordinary ML-KEM encapsulation the candidate was faster than RustCrypto in 1,280/1,280 paired blocks and faster than libcrux in 1,275/1,280. Each of the 80 host, slot, seed and timing-order medians per reference was positive. The normalized ratios describe repeated measurements with those fixture versions, enabled features and hosts.
+
+## Original four-row data
+
 
 * The [compiler comparison](https://github.com/billlza/q-periapt/actions/runs/50174704206) compares Clang 18.1.3 with 23.1.8 on the same b1bea18d production code. ea95d09e only adds its measurement workflow. The flags select the optional Linux x86-64 portable peer path.
 * The [product comparison](https://github.com/billlza/q-periapt/actions/runs/50174711241) compares b1bea18d with bdbbb95c on the same host and compiler per job. The three measured headers match [PR 272 at 3fda9c19](https://github.com/billlza/q-periapt/pull/272) byte for byte. The changes include the GCC inverse loop directive. See the exact build and test trees inside each archive.

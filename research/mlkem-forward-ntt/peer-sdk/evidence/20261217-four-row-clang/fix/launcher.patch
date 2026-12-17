@@ -1,0 +1,20 @@
+--- a/.github/workflows/prepared-peer.yml
++++ b/.github/workflows/prepared-peer.yml
+@@ -72,7 +72,7 @@
+           clang-23 --version > "$out/clang.txt"
+           p=research/mlkem-forward-ntt/peer-sdk
+           src=crates/q-periapt-mlkem-native-sys
+-          PATH="/usr/lib/llvm-23/bin:$PATH" python3 -ISB "$p/check.py" . | tee "$out/check.log"
++          PATH="/usr/lib/llvm-23/bin:$PATH" sh artifact/python-run.sh "$p/check.py" . | tee "$out/check.log"
+           export CARGO_TARGET_DIR="$RUNNER_TEMP/clang23-target"
+           cargo build --release --locked -p q-periapt-sdk --features portable-one-shot
+           archives=("$CARGO_TARGET_DIR"/release/build/q-periapt-mlkem-native-sys-*/out/libq_periapt_mlkem_native.a)
+@@ -84,7 +84,7 @@
+           clang-23 -std=c99 -O3 -Wall -Wextra -Wconversion -Werror -pedantic-errors \
+             -I"$src/src" -I"$src/vendor/mlkem-native" "$p/check_archive.c" "$archive" -o "$RUNNER_TEMP/check-archive"
+           sha256sum "$RUNNER_TEMP/check-archive" > "$out/consumer.sha256"
+-          python3 -ISB - <<'PY' | "$RUNNER_TEMP/check-archive" | tee "$out/archive.log"
++          sh artifact/python-run.sh - <<'PY' | "$RUNNER_TEMP/check-archive" | tee "$out/archive.log"
+           import json, pathlib, sys
+           data = pathlib.Path("crates/q-periapt-backends/vectors/acvp-ml-kem-768.json")
+           for case in json.loads(data.read_bytes())["encap"]:

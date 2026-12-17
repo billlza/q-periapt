@@ -1,0 +1,12 @@
+REPRODUCED <re.Match object; span=(44, 51), match='python3'> is not None : .github/workflows/prepared-peer.yml:75 invokes Python directly
+test_ci_repository_python_calls_use_one_shot_runner (__main__.Focused.test_ci_repository_python_calls_use_one_shot_runner) ... ok
+test_python_runner_guard_distinguishes_archive_members_and_execution (__main__.Focused.test_python_runner_guard_distinguishes_archive_members_and_execution) ... ok
+test_python_runner_guard_distinguishes_checksum_inputs_and_interpreter_search (__main__.Focused.test_python_runner_guard_distinguishes_checksum_inputs_and_interpreter_search) ... ok
+test_python_runner_guard_distinguishes_sparse_checkout_data_and_execution (__main__.Focused.test_python_runner_guard_distinguishes_sparse_checkout_data_and_execution) ... ok
+test_python_runner_guard_distinguishes_trigger_paths_and_execution (__main__.Focused.test_python_runner_guard_distinguishes_trigger_paths_and_execution) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.028s
+
+OK
+PASS YAML, bash -n, identical archive input 58400 6823dc556071d297a161c22f27469aa40c7b15e88a20398e771b8952ce8f40c0

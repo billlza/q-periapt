@@ -50,11 +50,17 @@ def replay_c(z,prefix,label,cpu,digests=None):
                 baab_pct=round(median(r[2] for r in data if r[3]=='BAAB'),5),wins=sum(t[2]>0 for t in data)))
 def sdk(z,label,cpu):
     def get(p):return z.read('opt/'+p).decode()
-    check(get('A.txt').splitlines()[0]=='b1bea18d1a70f65566ee0a444b79b8d4d739495a',label)
+    cbd=label.startswith('cbd2-sdk-')
+    expected_a='5ef46f986971e15002765699925d75e06de04ded' if cbd else 'b1bea18d1a70f65566ee0a444b79b8d4d739495a'
+    check(get('A.txt').splitlines()[0]==expected_a,label)
     v='ea95d09e805f85a881d0aa6296ad20a02ff57aaf' if label.startswith('clang-18-vs') else 'bdbbb95ca48157fb65668b48fa9e5ac62087f949'
+    if cbd: v='5d7f864980591fc63d9c9932815c0a6ddf838583'
     check(get('B.txt').splitlines()[0]==v,label)
     digests={s:{Path(line.split()[1]).name:line.split()[0] for line in get(s+'.txt').splitlines()[2:]} for s in 'AB'}
     check((digests['A']==digests['B'])==label.startswith('clang-18-vs'),label)
+    if cbd:
+        check(digests['B']['prepared_peer.h']=='89c4134f39aea7f8b39164ab10f68050e72937f05f7847ff0b6bde8f94bd4b08',label)
+        check([p for p in digests['A'] if digests['A'][p]!=digests['B'][p]]==['prepared_peer.h'],label)
     series=defaultdict(list)
     for slot in ['A','B']+[str(i)+'-'+s for i,s in enumerate('ABBABAAB',1)]:
         captured=io.StringIO()
@@ -71,6 +77,10 @@ def sdk(z,label,cpu):
             q,r=(a+d,b+c) if f=='true' else (b+c,a+d)
             data[name].append((q/(2000*int(n)),q/r,100*(1-q/r)))
         for name,items in data.items():
+            for seed in ('203040','203041'):
+                summary,=[line.split() for line in captured.getvalue().splitlines() if line.startswith(name+' '+seed+' ')]
+                strata.append(dict(series=label,host=cpu,slot=slot,task=name,seed=seed,
+                    candidate_outer_pct=summary[5],candidate_inner_pct=summary[6],wins=summary[7],blocks=summary[8]))
             series[name].append([median(t[j] for t in items) for j in range(3)])
     for name,values in series.items():
         def means(j,sl=slice(None)):
@@ -82,7 +92,7 @@ def sdk(z,label,cpu):
           baseline_vs_reference_pct=round(means(2)[0],5),candidate_vs_reference_pct=round(means(2)[1],5)))
     if 'AB/raw.json' in z.namelist(): replay_c(z,'',label,cpu,digests)
 
-ctable,sdk_rows=[],[]
+ctable,sdk_rows,strata=[],[],[]
 for item in json.loads((ROOT/'manifest.json').read_bytes()):
     path=ROOT/'archives'/(str(item['artifact'])+'.zip')
     check(path.stat().st_size==item['size_in_bytes'] and 'sha256:'+sha(path.read_bytes())==item['digest'],path)
@@ -93,12 +103,20 @@ for item in json.loads((ROOT/'manifest.json').read_bytes()):
         elif 'archive.log' in z.namelist():
             check('PASS Cargo release archive, 25 ACVP and 25 noncanonical keys in each of two modes' in z.read('archive.log').decode(),path)
         elif 'experiment.txt' in z.namelist():
+            check(z.read('control.txt').decode().splitlines()[0]=='3fda9c19f631e26beda7324fe35446b8bd14b1d0',path)
+            check(z.read('experiment.txt').decode().splitlines()[0]=='f6fb31d1466a6764511dc3232512c0d828da93ed',path)
             for v in ('cbd','pair'):
+                check(z.read(v+'/check.txt').count(b'PASS 25 ACVP vectors, 12800 three-way outputs and 25 noncanonical public keys')==4,v)
                 replay_c(z,v+'/',item['name']+'-'+v,processor(z.read(v+'/AB/cpu.txt').decode()))
         else:
             raise ValueError(path)
     print('verified',item['artifact'],item['name'])
-check(len(sdk_rows)==49 and len(ctable)>=40,'matrix incomplete')
+check(len(sdk_rows)>=49 and len(ctable)>=88,'matrix incomplete')
+for a,b in [('17172047792','17175160305')]:
+    with ZipFile(ROOT/'archives'/(a+'.zip')) as left, ZipFile(ROOT/'archives'/(b+'.zip')) as right:
+        for p in ('archive.sha256','consumer.sha256'):
+            check(left.read(p).split()[0]==right.read(p).split()[0],p)
+report('provider-strata.csv',strata)
 report('sdk.csv',sdk_rows)
 report('c.csv',ctable)
 print('PASS',len(sdk_rows),'SDK summaries and',len(ctable),'C summaries')
