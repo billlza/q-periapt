@@ -1,0 +1,81 @@
+name: Check all CodeQL profiles and Android consumers on Linux
+on:
+  push:
+    branches: [research/030-verify-combined-and-gradle-72949d46]
+    paths: [.github/workflows/profile-tests.yml]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 2a9c9b77f77c008da9900ff5436ee090ebeaf031
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        id: py
+        with:
+          python-version: "3.14.7"
+          check-latest: false
+          update-environment: false
+      - name: Exercise the complete CodeQL tooling suite on the submitted commit
+        env:
+          QPERIAPT_PYTHON: ${{ steps.py.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "2a9c9b77f77c008da9900ff5436ee090ebeaf031"
+          git rev-parse HEAD HEAD^{tree}
+          uname -sm
+          "$QPERIAPT_PYTHON" -V
+          tests=()
+          for file in artifact/test_codeql*.py; do
+            name=${file##*/}
+            tests+=("${name%.py}")
+          done
+          "$QPERIAPT_PYTHON" -ISB -Werror artifact/python_bootstrap.py -m unittest -v "${tests[@]}" 2>&1 | tee "$RUNNER_TEMP/results.log"
+          grep -Fx "OK" "$RUNNER_TEMP/results.log" || grep -E '^OK \(skipped=[0-9]+\)$' "$RUNNER_TEMP/results.log"
+          grep -E '^Ran 501 tests in ' "$RUNNER_TEMP/results.log"
+          "$QPERIAPT_PYTHON" -ISB -Werror artifact/python_bootstrap.py -m unittest -v test_android_sdk_package test_android_gradle_cache test_android_runtime_state test_android_bounded_command 2>&1 | tee -a "$RUNNER_TEMP/results.log"
+          git diff --exit-code HEAD
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: profile-tests-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/results.log
+          if-no-files-found: error
+          retention-days: 90
+  cold-classpath:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 2a9c9b77f77c008da9900ff5436ee090ebeaf031
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            artifact/android-agp-consumer
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Resolve the actual Android plugin in a fresh Gradle home and check offline reuse
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "2a9c9b77f77c008da9900ff5436ee090ebeaf031"
+          export GRADLE_USER_HOME="$RUNNER_TEMP/clean-gradle"
+          mkdir "$GRADLE_USER_HOME"
+          cp -R artifact/android-agp-consumer "$RUNNER_TEMP/consumer"
+          cd "$RUNNER_TEMP/consumer"
+          args=(--no-daemon --warning-mode fail "-PqperiaptSdkMaven=true" "-PqperiaptSmokeRoot=$RUNNER_TEMP/smoke" "-PqperiaptFixtureAssets=$RUNNER_TEMP/assets")
+          ./gradlew "${args[@]}" --max-workers=1 help
+          ./gradlew "${args[@]}" --offline help
