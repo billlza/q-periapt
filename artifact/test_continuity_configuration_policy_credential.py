@@ -3,6 +3,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest import mock
 import zipfile
 import continuity_configuration_policy_credential as qualification
 import rust_sdk_profile as sdk
@@ -23,10 +24,52 @@ def fixture(destination: Path, language: str, route: str) -> bytes:
         return archive.read(prefix + '/execution/execution.stdout')
 
 
+def grouped_fixture(root, language):
+    lines = [fixture(root, language, label).splitlines() for label in qualification.TESTS]
+    rows = [[line for line in run if line.startswith((b"INDEPENDENT_", b"MANAGED_"))] for run in lines]
+    markers = [line for phase in zip(*rows, strict=True) for line in reversed(phase)]
+    passed = [line for run in reversed(lines) for line in run if line.endswith(b"... ok")]
+    return b"\n".join([b"running 4 tests", *markers, *passed,
+        b"test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out;"])
+
+
 class PolicyCredentialTests(unittest.TestCase):
     def verify(self, stdout, root, language='Swift', route='signed-fixed'):
         carrier, profile = route.split('-')
         return qualification.verify_execution(stdout, root, language=language, carrier=carrier, profile=profile)
+
+    def test_interleaved_matrix_rejects_partial_and_reordered_receipts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            raw = grouped_fixture(root, "Swift")
+            def read(data):
+                return qualification._verify_run(data, root, "Swift", tuple(qualification.TESTS))
+            self.assertEqual(set(read(raw)), set(qualification.TESTS))
+            lines = raw.splitlines()
+            swapped = list(lines)
+            swapped[1], swapped[5] = swapped[5], swapped[1]
+            for bad in (raw.replace(lines[1], b""), raw + b"\n" + lines[1],
+                        raw.replace(lines[-2], lines[-3]), raw.replace(b"7 filtered", b"10 filtered"),
+                        raw + b"\n" + lines[-1], b"\n".join(swapped)):
+                with self.assertRaises(ValueError):
+                    read(bad)
+            (root / "extra").mkdir()
+            with self.assertRaises(ValueError):
+                read(raw)
+
+    def test_macos_uses_all_four_exact_filters_with_one_bounded_child(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            binaries = [root / name for name in ("helper", "client", "receiver")]
+            for path in binaries:
+                path.write_bytes(path.name.encode())
+            def run(argv, name, *, runtime):
+                self.assertEqual(argv, [str(binaries[0]), "--exact", *qualification.TESTS.values(),
+                                        "--show-output", "--test-threads=4"])
+                return grouped_fixture(Path(runtime["QPERIAPT_MANAGED_CONFIGURATION_EVIDENCE"]), "C")
+            with mock.patch.object(qualification.sys, "platform", "darwin"):
+                result = qualification.qualify(root, root, "debug", {}, *binaries, run, language="C")
+            self.assertEqual(set(result["routes"]), set(qualification.TESTS))
 
     def test_all_eight_original_issuer_and_message_routes(self):
         for language in ('C', 'Swift'):

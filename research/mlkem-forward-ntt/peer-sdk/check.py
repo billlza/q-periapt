@@ -25,7 +25,25 @@ with tempfile.TemporaryDirectory() as tmp:
     marker = '#include "src/poly_k.c"'
     if source.count(marker) != 1:
         raise ValueError("unexpected SCU")
-    extra = '\n#if MLK_CONFIG_PARAMETER_SET == 768\n#include "prepared_peer.h"\n#include "portable_one_shot.h"\n#endif'
+    extra = """
+#if MLK_CONFIG_PARAMETER_SET == 768
+#include "prepared_peer.h"
+#include "portable_one_shot.h"
+#ifdef QPN_BATCH_PUBLIC_MATRIX
+static void qpn_reference_permute(uint64_t scalar[25]) { mlk_keccakf1600_permute(scalar); }
+#endif
+static void qpn_reference_expand(uint8_t out[6176], const uint8_t key[1184])
+{
+    mlk_polymat matrix;
+    mlk_polyvec vector;
+    uint8_t rho[32];
+    MLK_ADD_PARAM_SET(mlk_unpack_pk)(&vector, rho, key);
+    mlk_gen_matrix(&matrix, rho, 1);
+    mlk_memcpy(out, &matrix, 4608);
+    mlk_memcpy(out + 4608, &vector, 1536);
+    mlk_hash_h(out + 6144, key, 1184);
+}
+#endif"""
     (out / "mlkem_native.c").write_text(source.replace(marker, marker + extra))
     command = ["clang", "-std=c99", "-pedantic-errors", "-Wall", "-Wextra", "-Werror",
                "-Wconversion", "-Wsign-conversion", "-Wshadow", "-Wpointer-arith",

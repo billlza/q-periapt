@@ -1,0 +1,12 @@
+    /// Exercise only the production Compact multiplication and conversion.
+    pub fn compact_fixture(u: [u8; 32], scalar: [u8; 32]) -> [u8; 32] {
+        let point = MontgomeryPoint(u).to_edwards(0).expect("public lift");
+        assert!(!point.is_small_order());
+        let table = CompactTable::create(&point).expect("public table");
+        let product = Zeroizing::new(table.mul_base_clamped(scalar));
+        let shared = Zeroizing::new(product.to_montgomery());
+        shared.to_bytes()
+    }
+}
+#[doc(hidden)]
+pub use prepared::compact_fixture;
