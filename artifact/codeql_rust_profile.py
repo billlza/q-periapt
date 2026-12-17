@@ -276,6 +276,22 @@ def collect_quality(run: ProfileRun, compiled: dict[str, str], source: dict[str,
     return metrics
 
 
+def bind_extraction_target(run: ProfileRun, profile: str) -> None:
+    # CodeQL otherwise creates a new Cargo target under database/working.
+    # Only use the current profile's checked build. Keep all target triples
+    # and the extractor's own build-script and feature selection unchanged.
+    option = "CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET_DIR"
+    sdk.require(option not in run.environment, "unexpected extractor target directory")
+    if profile == "native":
+        directory = run.output / "compile"
+        sdk.require(run.configuration.platform == "linux"
+                    and run.environment.get("CARGO_TARGET_DIR") == str(directory)
+                    and run.environment.get("CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET") == TARGETS[profile]
+                    and directory.is_dir() and directory.resolve(strict=True) == directory,
+                    "extractor target differs from the compiled profile")
+        run.environment[option] = str(directory)
+
+
 def extract_database(run: ProfileRun, database: Path) -> None:
     # setup-codeql installs the CLI but does not create init's database parent.
     # Require a fresh owned parent; existing analysis state must not be reused.
@@ -355,6 +371,7 @@ def prepare(run: ProfileRun, profile: str, expected_commit: str) -> None:
                     "--locked", "--offline", "--message-format=json-render-diagnostics"]
             stdout = run.command("compile-" + label, argv, cwd=cwd)
             compiled.update(collect_compiled_sources(run.root, cwd, stdout, source))
+        bind_extraction_target(run, profile)
         extract_database(run, run.configuration.database)
     sdk.require(all(sdk.snapshot(run.root / path).sha256 == digest for path, digest in lock_hashes.items()), "workspace lock changed")
     sdk.require(all(sdk.snapshot(run.root / path, maximum=5 * 1024**2).sha256 == digest for path, digest in source.items()), "analyzed Rust source changed")
