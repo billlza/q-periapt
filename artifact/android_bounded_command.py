@@ -646,7 +646,7 @@ FRAMEWORK_PROBES = (
     ("decrypt-after", ("getprop", "vold.decrypt")),
 )
 FRAMEWORK_STABLE_SECONDS = 5
-FRAMEWORK_16K_PREINSTALL_STABLE_SECONDS = 35
+FRAMEWORK_16K_PREINSTALL_STABLE_SECONDS = 52
 FRAMEWORK_STABLE_SAMPLES = 3
 FRAMEWORK_QUERY_MAX_BYTES = 16384
 
@@ -4190,9 +4190,10 @@ def _wait_framework_ready(
     _require(process is not None and context.backend is not None and process.executable == context.backend,
              "framework readiness requires the receipt-bound live backend")
     stable_window = FRAMEWORK_STABLE_SECONDS
-    # The API 35 x86 16K system_server died 32 s after boot completion
-    # even after all services passed the short readiness check. Observe
-    # one continuous incarnation before install, under the same deadline.
+    # On API 35 x86 16K the same system_server died 44 and 46 s after
+    # BOOT_COMPLETED in jobs 154222748038 and 153852514722. Both had
+    # passed 35 s of probes. Keep one continuous incarnation through
+    # this startup interval, within the original 120 s budget.
     if (preinstall and receipt.adb_profile == "linux-system" and receipt.device_abi == "x86_64"
             and runtime_state.owned_avd_profile(receipt.adb_profile, receipt.device_abi,
                                                 receipt.avd_name) == "api35-16k"):

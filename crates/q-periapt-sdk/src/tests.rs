@@ -1482,7 +1482,7 @@ fn prepared_peer_measurements() {
     let (choice, tbytes) = match std::env::var("QP_TABLE").as_deref() {
         Ok("compact") => (
             X25519Precomputation::Compact,
-            std::mem::size_of::<prepared::CompactTable>(),
+            std::mem::size_of::<prepared::CompactRows>(),
         ),
         Ok("full") | Err(std::env::VarError::NotPresent) => (
             X25519Precomputation::Full,

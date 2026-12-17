@@ -66,7 +66,7 @@ pub enum Error {
     InvalidKeyShare,
     /// Platform cryptographic randomness is unavailable.
     Entropy,
-    /// Per-runtime live-key or in-flight operation budget was exhausted.
+    /// A live-key, in-flight operation or Compact table allocation limit was reached.
     ResourceLimit,
     /// Invalid runtime limits.
     InvalidLimits,
@@ -655,14 +655,20 @@ mod prepared {
     // points avoids the per-entry affine conversions during construction.
     const ROWS: usize = 16;
     const STRIDE: usize = 64 / ROWS;
-    pub(super) struct CompactTable([[EdwardsPoint; 8]; ROWS]);
+    pub(super) type CompactRows = [[EdwardsPoint; 8]; ROWS];
+    struct CompactTable(Box<CompactRows>);
 
     impl CompactTable {
-        fn create(point: &EdwardsPoint) -> Self {
+        fn create(point: &EdwardsPoint) -> Result<Self, Error> {
+            // Build one public row at a time. The completed table stays in
+            // its allocation when it moves into the prepared peer.
+            let mut rows = Vec::new();
+            rows.try_reserve_exact(ROWS)
+                .map_err(|_| Error::ResourceLimit)?;
             let mut base = *point;
-            Self(std::array::from_fn(|i| {
+            for i in 0..ROWS {
                 let mut multiple = base;
-                let row = std::array::from_fn(|j| {
+                let row: [EdwardsPoint; 8] = std::array::from_fn(|j| {
                     if j != 0 {
                         multiple += base;
                     }
@@ -680,8 +686,9 @@ mod prepared {
                         base += base;
                     }
                 }
-                row
-            }))
+                rows.push(row);
+            }
+            Ok(Self(rows.try_into().map_err(|_| Error::Backend)?))
         }
 
         fn mul_base_clamped(&self, scalar: [u8; 32]) -> EdwardsPoint {
@@ -734,9 +741,9 @@ mod prepared {
 
         for torsion in EIGHT_TORSION {
             for point in [torsion, ED25519_BASEPOINT_POINT + torsion] {
-                let table = CompactTable::create(&point);
+                let table = CompactTable::create(&point).expect("compact rows");
                 let mut base = point;
-                for row in &table.0 {
+                for row in table.0.iter() {
                     let mut expected = base;
                     for entry in row {
                         assert_eq!(*entry, expected);
@@ -762,8 +769,15 @@ mod prepared {
         Full,
     }
 
+    // Keep the full table's large return slot off the Compact and
+    // already-prepared paths, including builds with cross-crate inlining.
+    #[inline(never)]
+    fn full_table(point: &EdwardsPoint) -> Box<EdwardsBasepointTable> {
+        Box::new(EdwardsBasepointTable::create(point))
+    }
+
     enum Table {
-        Compact(Box<CompactTable>),
+        Compact(CompactTable),
         Full(Box<EdwardsBasepointTable>),
     }
 
@@ -952,8 +966,8 @@ mod prepared {
                 return Err(Error::InvalidKeyShare);
             }
             self.traditional.table = Some(match choice {
-                Full => Table::Full(Box::new(EdwardsBasepointTable::create(&point))),
-                Compact => Table::Compact(Box::new(CompactTable::create(&point))),
+                Full => Table::Full(full_table(&point)),
+                Compact => Table::Compact(CompactTable::create(&point)?),
             });
             Ok(true)
         }
