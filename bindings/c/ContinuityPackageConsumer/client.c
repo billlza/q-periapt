@@ -474,14 +474,18 @@ static int run_consumer(int argc, char **argv) {
     return 0;
 }
 
-/* Only the retirement harness uses this form. Recover the verified directory
- * from the child process, then use the ordinary enrolled responder path. */
+/* The retirement harness sets the verified working directory separately
+ * for the old responder and its successor. */
 static int qpc_consumer_main(int argc, char **argv) {
-    if (argc < 2 || strcmp(argv[1], "--retirement-successor"))
+    int stage = argc >= 2 && !strcmp(argv[1], "--retirement-stage");
+    if (!stage && (argc < 2 || strcmp(argv[1], "--retirement-successor")))
         return run_consumer(argc, argv);
     int message = argc == 5 && !strcmp(argv[3], "message");
-    if (!message && !(argc == 4 && !strcmp(argv[3], "bootstrap")))
+    if (stage) {
+        if (argc != 3) fail("retirement stage arguments");
+    } else if (!message && !(argc == 4 && !strcmp(argv[3], "bootstrap"))) {
         fail("retirement successor arguments");
+    }
 
 #ifdef _WIN32
     DWORD size = GetCurrentDirectoryW(0, NULL);
@@ -501,7 +505,13 @@ static int qpc_consumer_main(int argc, char **argv) {
     if (!root || root[0] != '/') fail("retirement directory");
     const char *leaf = strrchr(root, '/');
 #endif
-    if (!leaf || strcmp(leaf + 1, "replacement")) fail("retirement directory name");
+    if (!leaf || strcmp(leaf + 1, stage ? "responder" : "replacement")) fail("retirement directory name");
+    if (stage) {
+        char *args[] = {argv[0], "retired", root, argv[2], NULL};
+        int status = run_consumer(4, args);
+        free(root);
+        return status;
+    }
     char *args[12] = {argv[0], "--witness", argv[2], "--enrollment-parent", root, "2"};
     int n = 6;
     if (message) {

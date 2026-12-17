@@ -29,9 +29,13 @@ fn export_directory(base: &Path) -> Result<PathBuf> {
 }
 
 fn traffic_directory(fixture: &FixtureDirectory, path: &Path) -> Result<PathBuf> {
-    let directory = fixture.path().canonicalize()?.join("replacement");
+    device_directory(fixture, path, "replacement")
+}
+
+fn device_directory(fixture: &FixtureDirectory, path: &Path, leaf: &str) -> Result<PathBuf> {
+    let directory = fixture.path().canonicalize()?.join(leaf);
     if directory.as_os_str() != path.as_os_str() {
-        return Err("noncanonical replacement traffic directory".into());
+        return Err("noncanonical retirement device directory".into());
     }
     OwnedPrivateDirectory::open(&directory)?;
     Ok(directory)
@@ -58,6 +62,15 @@ fn successor_command(
     command
 }
 
+fn stage_command(client: &Path, directory: &Path, mode: &str) -> Command {
+    let mut command = Command::new(client);
+    command
+        .current_dir(directory)
+        .arg("--retirement-stage")
+        .arg(mode);
+    command
+}
+
 fn traffic_directory_control() -> Result<()> {
     let fixture = temporary_directory("retirement traffic ")?;
     let root = fixture.path().canonicalize()?;
@@ -67,10 +80,24 @@ fn traffic_directory_control() -> Result<()> {
     create_private_directory(&expected)?;
     let admitted = traffic_directory(&fixture, &expected)?;
     assert_eq!(admitted, expected);
-    let client = std::env::current_exe()?;
+    // These command shape checks never spawn the placeholder executable.
+    let client = Path::new("fixture-client");
+    let responder = root.join("responder");
+    create_private_directory(&responder)?;
+    assert!(device_directory(&fixture, &expected, "responder").is_err());
+    assert!(traffic_directory(&fixture, &responder).is_err());
+    let directory = device_directory(&fixture, &responder, "responder")?;
+    let stage = stage_command(client, &directory, "inventory");
+    assert_eq!(stage.get_program(), client.as_os_str());
+    assert_eq!(stage.get_current_dir(), Some(responder.as_path()));
+    let modes = ["--retirement-stage", "inventory"];
+    assert!(stage
+        .get_args()
+        .eq(modes.into_iter().map(std::ffi::OsStr::new)));
     let address = SocketAddr::from(([127, 0, 0, 1], 12345));
     for session in [None, Some([0x12; 32])] {
-        let command = successor_command(&client, &admitted, address, session);
+        let command = successor_command(client, &admitted, address, session);
+        assert_eq!(command.get_program(), client.as_os_str());
         assert_eq!(command.get_current_dir(), Some(admitted.as_path()));
         let mut args = vec!["--retirement-successor", "127.0.0.1:12345"];
         let id = "12".repeat(32);
@@ -417,14 +444,14 @@ pub(super) fn device_process(path: &Path, attempt: u8, mode: &str) -> Result<()>
     owner.close();
     Ok(())
 }
-fn stage(path: &Path, attempt: u8, mode: &str, exit: i32, client: Option<&Path>) -> Result<()> {
+fn stage(setup: &Setup, attempt: u8, mode: &str, exit: i32, client: Option<&Path>) -> Result<()> {
+    let path = setup.responder.as_path();
     let mut process = if let Some(client) = client {
+        let fixture = setup._directory.as_ref().ok_or("retirement fixture")?;
+        let directory = device_directory(fixture, path, "responder")?;
         let log = create_private_file(&path.join(format!("peer-{attempt}.log")))?;
         OwnedChild(
-            Command::new(client)
-                .arg("retired")
-                .arg(path)
-                .arg(mode)
+            stage_command(client, &directory, mode)
                 .stdout(Stdio::from(log.try_clone()?))
                 .stderr(Stdio::from(log))
                 .spawn()?,
@@ -548,7 +575,7 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
         Err(p::AnchorError::Rejected(p::Error::Scope))
     ));
     drop(old_signer);
-    stage(&s.responder, 2, "inventory", 0, client)?;
+    stage(&s, 2, "inventory", 0, client)?;
     let inventory = p::AnchorRetiredCleanupProposal::from_trusted_state(&read(
         &s.responder,
         "retirement-inventory",
@@ -567,7 +594,7 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
             &controller.retired_cleanup_receipt(&inventory)?,
         )?;
     }
-    stage(&s.responder, 3, "prepare-report", 0, client)?;
+    stage(&s, 3, "prepare-report", 0, client)?;
     let expected = report_proposal(&s.responder)?;
     {
         let mut controller = witness
@@ -582,7 +609,7 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
             &controller.retired_report_receipt(&expected)?,
         )?;
     }
-    stage(&s.responder, 4, "report", 77, client)?;
+    stage(&s, 4, "report", 77, client)?;
     if client.is_some() {
         // The foreign process must produce the same complete report. Preserve all
         // native field assertions; a foreign marker or valid prefix is insufficient.
@@ -604,8 +631,8 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
         );
         owner.close();
     }
-    stage(&s.responder, 5, "report-reopen", 0, client)?;
-    stage(&s.responder, 6, "prepare-ack", 0, client)?;
+    stage(&s, 5, "report-reopen", 0, client)?;
+    stage(&s, 6, "prepare-ack", 0, client)?;
     {
         let mut controller = witness
             .configured
@@ -619,9 +646,9 @@ pub(crate) fn exercise(client: Option<&Path>) -> Result<()> {
             &controller.retired_report_acknowledgement_receipt(&expected)?,
         )?;
     }
-    stage(&s.responder, 7, "erase-journal", 77, client)?;
-    stage(&s.responder, 8, "erase-signer", 77, client)?;
-    stage(&s.responder, 9, "verify", 0, client)?;
+    stage(&s, 7, "erase-journal", 77, client)?;
+    stage(&s, 8, "erase-signer", 77, client)?;
+    stage(&s, 9, "verify", 0, client)?;
     // Keep operational-owner refusal independently checked even when the eight
     // cleanup processes execute through a foreign language adapter.
     assert!(matches!(

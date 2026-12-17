@@ -121,6 +121,13 @@ func waitMarker(_ path: String) throws {
             try rootCommand([String(first.dropFirst(5))] + arguments.dropFirst())
             return
         }
+        if arguments.first == "--retirement-stage" {
+            try require(arguments.count == 2, "retirement stage arguments")
+            let root = FileManager.default.currentDirectoryPath
+            try require(root.hasPrefix("/") && root.hasSuffix("/responder"), "retirement directory")
+            try retirementCommand(["retired", root, arguments[1]])
+            return
+        }
         if arguments.first == "retired" {
             try retirementCommand(arguments)
             return

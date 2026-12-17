@@ -55,6 +55,12 @@ private fun run(arguments: List<String>): String {
     if (arguments.firstOrNull()?.startsWith("root:") == true) {
         return rootCommand(listOf(arguments[0].removePrefix("root:")) + arguments.drop(1))
     }
+    if (arguments.firstOrNull() == "--retirement-stage") {
+        require(arguments.size == 2) { "retirement stage arguments" }
+        val root = Path.of("").toRealPath()
+        require(root.isAbsolute && root.fileName?.toString() == "responder") { "retirement directory" }
+        return retirementCommand(listOf("retired", root.toString(), arguments[1]))
+    }
     if (arguments.firstOrNull() == "retired") return retirementCommand(arguments)
     var args = successorArguments(arguments)
     val configuredPeer = args.firstOrNull() == "--peer-configured"
