@@ -67,6 +67,98 @@ static inline int16_t qpn_peer_split(int16_t x, int16_t z)
     return (int16_t)((int32_t)(((a - b) ^ 0x80000000u) >> 16) - 32768);
 }
 
+#if defined(QPN_MLKEM_BUILD_PORTABLE) && defined(__linux__) && \
+    defined(__x86_64__) && defined(__SSE2__) && \
+    defined(__GNUC__) && defined(__OPTIMIZE__) && !defined(__OPTIMIZE_SIZE__)
+#define QPN_PEER_SSE2 1
+#include <emmintrin.h>
+
+/* Eight exact qpn_peer_split products. With R=65536 and
+ * t = signed_low(x*z*(-3327)), x*z and 3329*t have identical low
+ * halves. Subtracting their signed high halves gives (x*z-3329*t)/R
+ * exactly. All products use the existing centered roots. */
+static inline __m128i qpn_peer_eight(__m128i x, __m128i z)
+{
+    const __m128i w = _mm_mullo_epi16(z, _mm_set1_epi16(-3327));
+    const __m128i t = _mm_mullo_epi16(x, w);
+    return _mm_sub_epi16(_mm_mulhi_epi16(x, z),
+                         _mm_mulhi_epi16(t, _mm_set1_epi16(3329)));
+}
+
+/* Same unsigned quotient as qpn_peer_center, shifted by 16 then 10.
+ * -30582 is 34954 modulo 65536. No saturation. */
+static inline __m128i qpn_peer_center_eight(__m128i x)
+{
+    const __m128i y = _mm_add_epi16(x, _mm_set1_epi16(-30582));
+    const __m128i h = _mm_mulhi_epu16(y, _mm_set1_epi16(20159));
+    const __m128i m = _mm_sub_epi16(_mm_srli_epi16(h, 10), _mm_set1_epi16(10));
+    return _mm_sub_epi16(x, _mm_mullo_epi16(m, _mm_set1_epi16(3329)));
+}
+
+/* Each 16-coefficient block at width 2 or 4 comprises four or two
+ * independent groups. Gather all left legs and all right legs, then
+ * interleave the results back into the original coefficient order.
+ * Forward inputs are CBD2 coefficients. Inverse inputs must satisfy
+ * the K=3 dot-product bound below, including the first sum/difference.
+ * All loop limits, twiddle addresses and branches are public. */
+static inline void qpn_peer_stage_eight(int16_t p[256], unsigned len,
+                                        unsigned inverse, unsigned reduce)
+{
+    for (unsigned base = 0; base < 256; base += (len < 8 ? 16 : 2*len)) {
+        const unsigned k = inverse ? 256u/len - 1 - base/(2*len) : 128u/len + base/(2*len);
+        const int16_t *roots = inverse ? qpn_peer_root : mlk_zetas;
+        const int step = inverse ? -1 : 1;
+        const int16_t *t = roots + k;
+        __m128i z;
+        if (len == 2) {
+            z = _mm_set_epi16(t[3*step], t[3*step], t[2*step], t[2*step],
+                              t[step], t[step], t[0], t[0]);
+        } else if (len == 4) {
+            z = _mm_set_epi16(t[step], t[step], t[step], t[step],
+                              t[0], t[0], t[0], t[0]);
+        } else {
+            z = _mm_set1_epi16(t[0]);
+        }
+        for (unsigned j = 0; j < len; j += 8) {
+            int16_t *lo = p + base + j, *hi = lo + (len < 8 ? 8 : len);
+            __m128i a, b;
+            mlk_memcpy(&a, lo, 16);
+            mlk_memcpy(&b, hi, 16);
+            if (len < 8) {
+                if (len == 2) {
+                    a = _mm_shuffle_epi32(a, 0xd8);
+                    b = _mm_shuffle_epi32(b, 0xd8);
+                }
+                const __m128i l = _mm_unpacklo_epi64(a, b);
+                b = _mm_unpackhi_epi64(a, b);
+                a = l;
+            }
+            if (inverse) {
+                const __m128i sum = _mm_add_epi16(a, b);
+                b = qpn_peer_eight(_mm_sub_epi16(b, a), z);
+                a = len == 2 ? qpn_peer_eight(sum, _mm_set1_epi16(1441)) :
+                    reduce ? qpn_peer_center_eight(sum) : sum;
+            } else {
+                const __m128i v = qpn_peer_eight(b, z);
+                b = _mm_sub_epi16(a, v);
+                a = _mm_add_epi16(a, v);
+            }
+            if (len == 2) {
+                const __m128i l = _mm_unpacklo_epi32(a, b);
+                b = _mm_unpackhi_epi32(a, b);
+                a = l;
+            } else if (len == 4) {
+                const __m128i l = _mm_unpacklo_epi64(a, b);
+                b = _mm_unpackhi_epi64(a, b);
+                a = l;
+            }
+            mlk_memcpy(lo, &a, 16);
+            mlk_memcpy(hi, &b, 16);
+        }
+    }
+}
+#endif
+
 static inline void qpn_peer_inverse_layer(int16_t p[256], unsigned len, unsigned reduce)
 {
     unsigned k = 256u / len;
@@ -118,7 +210,15 @@ static inline void qpn_peer_inverse_impl(int16_t p[256], unsigned dot)
  * AArch64 Clang, where the narrower schedule costs more. */
 static inline void qpn_peer_inverse(int16_t p[256])
 {
-#if (defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))) || \
+#if defined(QPN_PEER_SSE2)
+    qpn_peer_stage_eight(p, 2, 1, 0);
+    qpn_peer_stage_eight(p, 4, 1, 0);
+    qpn_peer_stage_eight(p, 8, 1, 1);
+    qpn_peer_stage_eight(p, 16, 1, 0);
+    qpn_peer_stage_eight(p, 32, 1, 0);
+    qpn_peer_stage_eight(p, 64, 1, 1);
+    qpn_peer_stage_eight(p, 128, 1, 0);
+#elif (defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))) || \
     (defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__))
     qpn_peer_inverse_impl(p, 1);
 #else
