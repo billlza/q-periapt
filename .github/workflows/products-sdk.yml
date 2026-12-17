@@ -129,7 +129,7 @@ jobs:
                 file "$(cut -d ' ' -f3- "$o/$side/release.sha256")" > "$o/$side-elf.txt"
               )
             done
-            taskset -pc "$(python3 -c 'import os;print(min(os.sched_getaffinity(0)))')" $
+            taskset -pc "$(python3 -c 'import os;print(min(os.sched_getaffinity(0)))')" "$BASHPID"
             i=0
             for side in A B B A B A A B; do
               i=$(( ${i:-0} + 1 ))
