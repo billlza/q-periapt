@@ -156,9 +156,14 @@ impl F {
             carry = v >> 51;
             v as u64 & MASK
         });
-        let words = [a | (b << 51), (b >> 13) | (c << 38), (c >> 26) | (d << 25), (d >> 39) | (e << 12)];
+        let words = [
+            a | (b << 51),
+            (b >> 13) | (c << 38),
+            (c >> 26) | (d << 25),
+            (d >> 39) | (e << 12),
+        ];
         let mut out = [0u8; 32];
-        for (slot, w) in out.chunks_exact_mut(8).zip(words) {
+        for (slot, w) in out.as_chunks_mut::<8>().0.iter_mut().zip(words) {
             slot.copy_from_slice(&w.to_le_bytes());
         }
         out
@@ -188,7 +193,12 @@ impl Zeroize for Point {
     }
 }
 
-const ID: Point = Point { x: ZERO, y: ONE, z: ONE, t: ZERO };
+const ID: Point = Point {
+    x: ZERO,
+    y: ONE,
+    z: ONE,
+    t: ZERO,
+};
 
 impl Point {
     // Read the two public coordinates through stable dalek APIs. With
@@ -216,7 +226,12 @@ impl Point {
     }
 
     fn cached(self) -> Entry {
-        Entry(self.y.sub(self.x), self.y.add(self.x), self.z.add(self.z), self.t.mul(TWO_D))
+        Entry(
+            self.y.sub(self.x),
+            self.y.add(self.x),
+            self.z.add(self.z),
+            self.t.mul(TWO_D),
+        )
     }
 
     // Complete extended Edwards addition for a = -1, with the right
@@ -230,7 +245,12 @@ impl Point {
         let f = d.sub(c);
         let g = d.add(c);
         let h = b.add(a);
-        Self { x: e.mul(f), y: g.mul(h), z: f.mul(g), t: e.mul(h) }
+        Self {
+            x: e.mul(f),
+            y: g.mul(h),
+            z: f.mul(g),
+            t: e.mul(h),
+        }
     }
 
     fn double(self) -> Self {
@@ -264,7 +284,7 @@ impl Entry {
     }
 
     fn negate_if(&mut self, choice: Choice) {
-        for (a, b) in self.0.0.iter_mut().zip(&mut self.1.0) {
+        for (a, b) in self.0 .0.iter_mut().zip(&mut self.1 .0) {
             u64::conditional_swap(a, b, choice);
         }
         let neg = ZERO.sub(self.3);
@@ -378,7 +398,10 @@ fn compact_rows_match_repeated_addition() {
                 }
             }
             for scalar in [[0; 32], [0x78; 32], [0x88; 32], [0xff; 32]] {
-                assert_eq!(table.mul_base_clamped(scalar), point.mul_clamped(scalar).to_montgomery());
+                assert_eq!(
+                    table.mul_base_clamped(scalar),
+                    point.mul_clamped(scalar).to_montgomery()
+                );
             }
         }
     }
