@@ -25,30 +25,40 @@ fn main() {
     }
     assert_eq!(action, "verify");
     let mut count = 0;
-    for (i, torsion) in EIGHT_TORSION.iter().enumerate() {
-        let public = (ED25519_BASEPOINT_POINT + torsion).to_montgomery();
-        for j in 0..8 {
-            let mut input: [u8; 32] = match j {
-                0 => [0; 32],
-                1 => [255; 32],
-                2 => [0x88; 32],
-                3 => [0x77; 32],
-                4 => [0x80; 32],
-                5 => [0x08; 32],
-                6 => std::array::from_fn(|n| if n % 2 == 0 { 0x0f } else { 0xf0 }),
-                _ => std::array::from_fn(|n| ((n * 137 + i * 47 + 23) % 256) as u8),
-            };
-            let expected = black_box(public.mul_clamped(input).to_bytes());
-            input = black_box(input);
-            // SAFETY: the marker checks all 32 bytes and never retains a pointer.
-            unsafe { fixture_mark(input.as_mut_ptr()) };
-            let mut result = black_box(compact_fixture(black_box(public.to_bytes()), input));
-            // SAFETY: only the final fixture output is released to the comparator.
-            unsafe { fixture_result(result.as_mut_ptr()) };
-            assert_eq!(result, expected);
-            count += 1;
+    let mut base = ED25519_BASEPOINT_POINT;
+    for p in 0usize..8 {
+        for (i, torsion) in EIGHT_TORSION.iter().enumerate() {
+            let public = (base + torsion).to_montgomery();
+            for j in 0usize..16 {
+                let mut input: [u8; 32] = match j {
+                    0 => [0; 32],
+                    1 => [255; 32],
+                    2 => [0x88; 32],
+                    3 => [0x77; 32],
+                    4 => [0x80; 32],
+                    5 => [0x08; 32],
+                    6 => std::array::from_fn(|n| if n % 2 == 0 { 0x0f } else { 0xf0 }),
+                    7 => std::array::from_fn(|n| ((n * 137 + i * 47 + 23) % 256) as u8),
+                    _ => std::array::from_fn(|n| {
+                        ((n * 113 + (i + p * 8) * 71 + j * 31 + j * n * 5) % 256) as u8
+                    }),
+                };
+                let expected = black_box(public.mul_clamped(input).to_bytes());
+                let encode = |x: [u8; 32]| x.iter().map(|t| format!("{t:02x}")).collect::<String>();
+                let public_seed = encode(input);
+                input = black_box(input);
+                // SAFETY: the marker checks all 32 bytes and never retains a pointer.
+                unsafe { fixture_mark(input.as_mut_ptr()) };
+                let mut result = black_box(compact_fixture(black_box(public.to_bytes()), input));
+                // SAFETY: only the final fixture output is released to the comparator.
+                unsafe { fixture_result(result.as_mut_ptr()) };
+                assert_eq!(result, expected);
+                println!("PUBLIC {} {} {}", encode(public.to_bytes()), public_seed, encode(result));
+                count += 1;
+            }
         }
+        base += ED25519_BASEPOINT_POINT;
     }
-    assert_eq!(count, 64);
-    println!("COMPACT_MATCH scalars=64 matches=64 marked_bytes=32 output_flow=64");
+    assert_eq!(count, 1024);
+    println!("COMPACT_MATCH scalars=1024 matches=1024 marked_bytes=32 output_flow=1024");
 }

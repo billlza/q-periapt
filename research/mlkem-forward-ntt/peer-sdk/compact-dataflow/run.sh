@@ -20,7 +20,7 @@ example=crates/q-periapt-sdk/examples/compact_dataflow.rs
 git diff --exit-code HEAD -- crates Cargo.toml Cargo.lock
 test ! -e "$example" && test ! -L "$example"
 mkdir -p "$(dirname "$example")"
-sha256sum "$lib" Cargo.lock "$d/"{driver.rs.in,boundary.rs.in,mark.c,run.sh} > "$o/sources.txt"
+sha256sum "$lib" crates/q-periapt-sdk/src/prepared/compact.rs Cargo.lock "$d/"{driver.rs.in,boundary.rs.in,mark.c,run.sh} > "$o/sources.txt"
 cp "$lib" "$o/original.rs"
 cp "$d/driver.rs.in" "$example"
 trap 'cp "$o/original.rs" "$lib"; rm -f "$example"' EXIT
@@ -63,7 +63,7 @@ tail -n 12 verify.log
 sha256sum -c executable.sha256
 sha256sum *.log *.txt executable.sha256 > SHA256SUMS
 test "$(grep -c 'COMPACT_MATCH' verify.log)" -eq 1
-grep -Fx 'COMPACT_MATCH scalars=64 matches=64 marked_bytes=32 output_flow=64' verify.log
+grep -Fx 'COMPACT_MATCH scalars=1024 matches=1024 marked_bytes=32 output_flow=1024' verify.log
 test "$(grep -c 'ERROR SUMMARY:' verify.log)" -eq 1
 test "$rc" -eq 0
 grep -E '^==[0-9]+== ERROR SUMMARY: 0 errors from 0 contexts \(suppressed: 0 from 0\)$' verify.log

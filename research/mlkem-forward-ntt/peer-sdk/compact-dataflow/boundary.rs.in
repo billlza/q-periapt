@@ -3,8 +3,7 @@
         let point = MontgomeryPoint(u).to_edwards(0).expect("public lift");
         assert!(!point.is_small_order());
         let table = CompactTable::create(&point).expect("public table");
-        let product = Zeroizing::new(table.mul_base_clamped(scalar));
-        let shared = Zeroizing::new(product.to_montgomery());
+        let shared = Zeroizing::new(table.mul_base_clamped(scalar));
         shared.to_bytes()
     }
 }
