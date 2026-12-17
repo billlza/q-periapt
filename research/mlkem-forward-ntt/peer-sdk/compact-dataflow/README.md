@@ -25,3 +25,43 @@ on both Linux architectures report dataflow diagnostics. Keep Compact
 experimental until resolved. The harness neither changes workspace
 overflow settings nor qualifies a distributed library, the complete
 PreparedPeer path, final all-zero handling, or hardware timing.
+
+## Checked arithmetic on the two retained Linux probes
+
+The source check takes a checkout and the exact curve25519-dalek 5.1.0
+crate archive. It verifies the SDK file, Cargo checksum and five source
+digests before using inclusive unsigned bounds. A changed input requires
+review. For an arithmetic-only run use the explicit `--model-only` option.
+
+```sh
+p=research/mlkem-forward-ntt/peer-sdk/compact-dataflow
+python3 -ISB "$p/bounds.py" . /path/to/curve25519-dalek-5.1.0.crate
+python3 -ISB "$p/audit_sites.py" /path/to/artifacts
+```
+
+The second command expects 17115808579.zip and 17114548145.zip from
+[the checked run](https://github.com/billlza/q-periapt/actions/runs/50051609388).
+It reads the pinned ELF files and Memcheck logs with GNU binutils on
+x86-64 Linux. For each reported site it follows the immediate panic
+edge and decodes the Rust caller location using the load segments and
+relative relocations. The 148 sites per build cover the same 40
+(line, column, operation) tuples in the serial u64 field implementation.
+This script deliberately checks those two historical reports only.
+It is separate from the zero-error gate in run.sh.
+
+The arithmetic model assumes nonnegative, weakly reduced limbs at the
+public table boundary. With radix B = 2^51, reduction of an arbitrary
+u64 limb yields at most B - 1 + 8191 * 19. Closure of point addition,
+projective doubling and sign selection allows the same bound at every
+row and column. A product or square has five nonnegative sums with
+weights 77, 59, 41, 23 and 5. Checking the full sums bounds their
+partial sums as well. The script includes carry narrowing, multiplication
+by 19, subtraction after adding 16p, inversion and encoding. It rejects
+an invalid multiplication input, an excessive subtrahend and both
+integer-width overflows.
+
+The mapping identifies the reported guards. The interval argument
+concerns the modeled source operations and relies on the stated entry
+invariant. It does not prove compiler equivalence, timing behavior,
+or completeness of the observed traces. Neither check suppresses or
+reclassifies a Memcheck error.

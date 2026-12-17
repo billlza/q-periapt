@@ -53,7 +53,7 @@ static int verify_inverse(const int16_t input[256])
             }
         }
     }
-    qpn_peer_inverse(p);
+    qpn_peer_inverse_impl(p, 0);
     for (unsigned i = 0; i < 256; ++i) {
         REQUIRE(((int32_t)p[i] - ref[i]) % 3329 == 0);
         const int32_t limit = 5000;
@@ -111,6 +111,29 @@ static int check_inverse(void)
         REQUIRE(verify_inverse(g) == 0);
     }
     puts("PASS 4096 inverse vectors, including every basis vector");
+    /* Compare every admitted first-layer sum and difference for the
+     * scale and all 64 roots. Check the schedules at both extrema. */
+    const int32_t bound = (6 * 4095 + 3329) / 2;
+    REQUIRE(2 * bound <= INT16_MAX);
+    for (unsigned i = 64; i <= 128; ++i) {
+        const int16_t z = i == 128 ? 1441 : qpn_peer_root[i];
+        for (int32_t x = -2*bound; x <= 2*bound; ++x)
+            REQUIRE(qpn_peer_split((int16_t)x, z) == qpn_peer_mont(x, z));
+    }
+    for (unsigned n = 0; n < 4096; ++n) {
+        int16_t a[256], b[256], c[256];
+        for (unsigned j = 0; j < 256; ++j) {
+            state ^= state << 13; state ^= state >> 17; state ^= state << 5;
+            int32_t x = (int32_t)(state % (uint32_t)(2*bound + 1)) - bound;
+            if (n < 4) x = ((n >> ((j >> 1) & 1u)) & 1u) ? bound : -bound;
+            a[j] = b[j] = c[j] = (int16_t)x;
+        }
+        qpn_peer_inverse_impl(a, 0);
+        qpn_peer_inverse_impl(b, 1);
+        qpn_peer_inverse(c);
+        REQUIRE(memcmp(a, b, sizeof(a)) == 0 && memcmp(a, c, sizeof(a)) == 0);
+    }
+    puts("PASS 65 x 55797 dot products and 4096 three-way inverse vectors");
     return 0;
 }
 
