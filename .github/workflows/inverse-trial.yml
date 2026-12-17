@@ -2,9 +2,6 @@ name: Compare two ML-KEM-768 inverse schedules on fresh inputs
 on:
   push:
     branches: [research/030-inverse-c83c9d2d]
-    paths:
-      - '.github/workflows/inverse-trial.yml'
-      - 'research/mlkem-forward-ntt/peer-sdk/inverse-trial/**'
 permissions:
   contents: read
 jobs:
@@ -30,6 +27,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           p=research/mlkem-forward-ntt/peer-sdk/inverse-trial
           o="$RUNNER_TEMP/portable"
           python3 -ISB "$p/screen.py" . "${{ matrix.cc }}" "$o" | tee "$RUNNER_TEMP/summary.txt"
