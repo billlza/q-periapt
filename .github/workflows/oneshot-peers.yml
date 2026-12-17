@@ -1,7 +1,7 @@
-name: Compare baseline and opt-in portable ML-KEM-768 on one SDK worker
+name: Compare old and shared portable expansion in the actual one-shot SDK
 on:
   push:
-    branches: [research/030-oneshot-peers-7d07a3fd]
+    branches: [research/030-shared-sdk-f203c0cc]
 permissions:
   contents: read
 jobs:
@@ -14,6 +14,18 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          path: B
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: A
+          ref: c81197342e513c78647794a64b1a78ff97fab55f
           persist-credentials: false
           filter: blob:none
           sparse-checkout-cone-mode: false
@@ -27,12 +39,39 @@ jobs:
       - name: Verify the two release providers and replay their independent comparisons
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          mkdir "$RUNNER_TEMP/results"
-          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/results/revisions.txt"
-          rustc -vV > "$RUNNER_TEMP/results/rustc.txt"
-          lscpu > "$RUNNER_TEMP/results/cpu.txt"
-          bash research/mlkem-forward-ntt/peer-sdk/provider-comparison/run.sh
+          test "$(git -C B rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C A rev-parse HEAD)" = c81197342e513c78647794a64b1a78ff97fab55f
+          d=research/mlkem-forward-ntt/peer-sdk/provider-comparison
+          diff -qr A/$d B/$d
+          diff -qr A/crates/q-periapt-sdk B/crates/q-periapt-sdk
+          cmp A/Cargo.lock B/Cargo.lock
+          o="$RUNNER_TEMP/results"
+          mkdir "$o"
+          rustc -vV > "$o/rustc.txt"
+          lscpu > "$o/cpu.txt"
+          for side in A B; do
+            (
+              cd "$side"
+              export RUNNER_TEMP="$RUNNER_TEMP/$side"
+              mkdir -p "$RUNNER_TEMP/results"
+              git rev-parse HEAD HEAD^{tree} > "$o/$side.txt"
+              sha256sum crates/q-periapt-mlkem-native-sys/src/{prepared_peer,portable_one_shot}.h >> "$o/$side.txt"
+              sed 's/profiles=(portable opt)/profiles=(opt)/' "$d/run.sh" > "$RUNNER_TEMP/only.sh"
+              bash "$RUNNER_TEMP/only.sh"
+              mv "$RUNNER_TEMP/results/opt" "$o/$side"
+            )
+          done
+          for side in A B B A B A A B; do
+            i=$(( ${i:-0} + 1 ))
+            b=$(cut -d ' ' -f3- "$o/$side/comparison.sha256")
+            sha256sum -c "$o/$side/comparison.sha256"
+            slot="$o/$i-$side"
+            mkdir "$slot"
+            cp "$o/$side/release.log" "$slot/"
+            "$b" tests::comparison::compare_providers --exact --nocapture > "$slot/pairs.log"
+            python3 -ISB "$side/$d/verify.py" "$slot" opt | tee "$slot/summary.txt"
+            sha256sum -c "$o/$side/comparison.sha256"
+          done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
