@@ -2960,7 +2960,7 @@ _SDK_AVX512_LOCAL_SOURCE_SHA256 = {
     "src/chained/codec.h": "905536fa3b678feebe40a4dc17a506bc14d26be2766a6da000bcb72f0eec772a",
     "src/chained/config.h": "ed03929bde1bcbcaa766afcbdd0432b37de77e8fa48bce44dc64b084d5017266",
     "src/chained/fips202.h": "c62b080e9248ff4707cf391470275de041c1224ea2ccf14a85ccd5a8d857a739",
-    "src/chained/layout.h": "ea522f5c8eb80598b8dd811177ff215829c93bed38b75bef7b5ef51b2580ef75",
+    "src/chained/layout.h": "1c3adbe82b0abdf800aa3cdfe697d82eca5b1998e3080de586eac584cd032922",
     "src/chained/native.h": "2fdd9f5b568fa103da1da7e269099a8def4bf30e17b97960f69837485293ffec",
     "src/chained/registers.S": "8aa401b9cf29320b446e01593235f0da66e1af0cd264c0f335536ac8c7f3e5d3",
     "src/chained/sampler.c": "359d2bb0db4bcd4472a2e079925463aea338174c5a859c46fa64656730e13e13",
