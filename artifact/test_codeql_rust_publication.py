@@ -499,6 +499,19 @@ class RustPublicationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "SARIF differs"):
             self.validate("native")
 
+    def test_reordered_macro_rows_require_their_own_recorded_digest(self) -> None:
+        directory = self.paths["native"]
+        census = directory / "MacroCalls.json"
+        profile = self.read(directory / "PROFILE.json")
+        rows = self.read(census)
+        self.write(census, rows[::-1])
+        self.assertNotEqual(self.digest(census), profile["macro_census_sha256"])
+        with self.assertRaisesRegex(ValueError, "quality result bytes differ"):
+            self.validate("native")
+        profile["macro_census_sha256"] = self.digest(census)
+        self.rebind_profile("native", profile)
+        self.validate("native")
+
     def test_completed_marker_cannot_override_active_macro_failure(self) -> None:
         directory = self.paths["native"]
         rows = self.read(directory / "MacroCalls.json")

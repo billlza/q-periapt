@@ -30,6 +30,56 @@ def sarif(profile="native"):
 
 class RustProfileTests(unittest.TestCase):
 
+    def test_combined_profile_stays_aligned_with_separate_quality_queries(self):
+        folder = profile_module.quality.QUERY_DIR
+        def body(name):
+            return (folder / (name + ".ql")).read_text().split("*/", 1)[1].strip()
+        metrics = body("Metrics")
+        suffix = "from string name, int value\nwhere value = metric(name)\nselect name, value"
+        self.assertTrue(metrics.endswith(suffix))
+        macros = body("MacroCalls")
+        self.assertTrue(macros.startswith("import rust\n"))
+        self.assertEqual(body("ExtractedPaths"), (
+            "import codeql.files.FileSystem\n\nfrom SuccessfullyExtractedFile file\n"
+            "where exists(file.getRelativePath())\nselect file.getRelativePath()"
+        ))
+        expected = (
+            metrics.removesuffix(suffix)
+            + "query predicate extractedPaths(string path) {\n"
+            + "  exists(SuccessfullyExtractedFile file | path = file.getRelativePath())\n}\n\n"
+            + "query predicate metrics(string name, int value) { value = metric(name) }\n\n"
+            + macros.removeprefix("import rust").lstrip()
+        )
+        self.assertEqual(body("Combined"), expected)
+
+    def test_only_macos_uses_combined_query_and_keeps_three_receipts(self):
+        q = profile_module.quality
+        metrics = {k: 0 for k in q.EXPECTED_METRICS}
+        metrics["source_macro_calls"] = 2
+        src = {"test.rs": "1" * 64}
+        rows = {
+            "ExtractedPaths": [["test.rs"]],
+            "MacroCalls": [["test.rs", 1, 2, "m!", "expanded", "code", {"label": "m!"}]] * 2,
+            "Metrics": [[key, value] for key, value in sorted(metrics.items())],
+        }
+        for profile in profile_module.TARGETS:
+            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
+                run = mock.Mock(root=profile_module.ROOT, output=Path(temp), evidence=Path(temp))
+                stack.enter_context(mock.patch.object(q, "_open_fixed_codeql_bindings"))
+                close = stack.enter_context(mock.patch.object(q, "_close_fixed_codeql_bindings"))
+                query = stack.enter_context(mock.patch.object(q, "_run_query"))
+                validate = stack.enter_context(mock.patch.object(q, "validate_extraction_quality"))
+                stack.enter_context(mock.patch.object(q, "_decode_query", side_effect=lambda b, f: rows[f.stem]))
+                batch = stack.enter_context(mock.patch.object(q, "_decode_combined", return_value=rows))
+                self.assertEqual(profile_module.collect_quality(run, src, src, profile), metrics)
+                close.assert_called_once()
+                validate.assert_called_once_with(frozenset(src), frozenset(src), metrics)
+                self.assertEqual(batch.call_count, int(profile == "macos"))
+                self.assertEqual([x.args[1].stem for x in query.call_args_list],
+                                 ["Combined"] if profile == "macos" else ["ExtractedPaths", "Metrics", "MacroCalls"])
+                self.assertEqual({p.stem: json.loads(p.read_text()) for p in Path(temp).glob("*.json")}, rows)
+
+
     def test_colored_child_diagnostics_fail_without_rewriting_retained_streams(self) -> None:
         observed_warning = (
             b"[2026-12-09 11:20:07] [build-stdout] "
