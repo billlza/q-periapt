@@ -542,9 +542,22 @@ pub(super) mod peer {
     type Expand = unsafe extern "C" fn(*mut u8, *const u8) -> c_int;
     type Apply = unsafe extern "C" fn(*mut u8, *mut u8, *const u8, *const u8) -> c_int;
 
+    // One pointer per prepared recipient binds expansion, application and
+    // public diagnostics to the same provider for its entire lifetime.
+    struct Provider {
+        name: &'static str,
+        expand: Expand,
+        apply: Apply,
+    }
+
     macro_rules! define_tier {
-        ($module:ident, $prepare:literal, $apply:literal) => {
+        ($module:ident, $id:expr, $prepare:literal, $apply:literal) => {
             mod $module {
+                pub(super) static PROVIDER: super::Provider = super::Provider {
+                    name: $id,
+                    expand,
+                    apply,
+                };
                 unsafe extern "C" {
                     #[link_name = $prepare]
                     pub(super) fn expand(out: *mut u8, pk: *const u8) -> core::ffi::c_int;
@@ -559,56 +572,69 @@ pub(super) mod peer {
             }
         };
     }
+    #[cfg(qpn_mlkem_x86_dispatch)]
+    const BASE_ID: &str = "mlkem-native-2.1.0/portable-c";
+    #[cfg(not(qpn_mlkem_x86_dispatch))]
+    const BASE_ID: &str = crate::IMPLEMENTATION_ID;
+
     define_tier!(
         base,
+        super::BASE_ID,
         "qpn_mlkem_bridge_v2_0_0_768_prepare_peer",
         "qpn_mlkem_bridge_v2_0_0_768_apply_peer"
     );
     #[cfg(qpn_mlkem_x86_dispatch)]
     define_tier!(
         avx2,
+        "mlkem-native-2.1.0/x86_64-native-arith+fips202-avx2",
         "qpn_mlkem_bridge_v2_0_0_avx2_768_prepare_peer",
         "qpn_mlkem_bridge_v2_0_0_avx2_768_apply_peer"
     );
     #[cfg(all(qpn_mlkem_x86_dispatch, feature = "linux-x86_64-avx512"))]
     define_tier!(
         chained,
+        "mlkem-native-2.1.0/x86_64-chained-avx512",
         "qpn_mlkem_bridge_v2_0_0_chained_768_prepare_peer",
         "qpn_mlkem_bridge_v2_0_0_chained_768_apply_peer"
     );
 
-    fn select() -> (Expand, Apply) {
+    fn select() -> &'static Provider {
         #[cfg(all(qpn_mlkem_x86_dispatch, feature = "linux-x86_64-avx512"))]
         if super::chained_available() {
-            return (chained::expand, chained::apply);
+            return &chained::PROVIDER;
         }
         #[cfg(qpn_mlkem_x86_dispatch)]
         if super::avx2_available() {
-            return (avx2::expand, avx2::apply);
+            return &avx2::PROVIDER;
         }
-        (base::expand, base::apply)
+        &base::PROVIDER
     }
 
     /// Validated, process-local public ML-KEM-768 state. No byte import or export.
     pub struct PreparedPublicKey768 {
         bytes: [u8; 6176],
-        apply: Apply,
+        provider: &'static Provider,
     }
 
     impl PreparedPublicKey768 {
         /// Validate the encoded peer key and expand it for the current backend.
         pub fn new(pk: &[u8; 1184]) -> Result<Self, Error> {
-            let (expand, apply) = select();
             let mut owner = Self {
                 bytes: [0; 6176],
-                apply,
+                provider: select(),
             };
             // SAFETY: the selected implementation is admitted. The two distinct
             // buffers have fixed lengths. C copies only public data and keeps no pointer.
-            let status = unsafe { expand(owner.bytes.as_mut_ptr(), pk.as_ptr()) };
+            let status = unsafe { (owner.provider.expand)(owner.bytes.as_mut_ptr(), pk.as_ptr()) };
             crate::map_call(CallResult::Status(Operation::Encapsulate, status))?;
             Ok(owner)
         }
+
+        /// The backend bound to this key at expansion, including runtime dispatch.
+        pub fn implementation_id(&self) -> &'static str {
+            self.provider.name
+        }
+
         /// Encapsulate with fresh caller-supplied coins under the original backend.
         pub fn encapsulate_derand(
             &self,
@@ -621,7 +647,7 @@ pub(super) mod peer {
             // SAFETY: the private function and bytes were paired by select(). The
             // shared state is immutable and outputs are disjoint exact-size arrays.
             let status = unsafe {
-                (self.apply)(
+                (self.provider.apply)(
                     ct.as_mut_ptr(),
                     ss.as_mut_ptr(),
                     self.bytes.as_ptr(),

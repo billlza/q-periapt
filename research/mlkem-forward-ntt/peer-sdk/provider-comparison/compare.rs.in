@@ -1,0 +1,223 @@
+// Fixture-only adapters. Tests use deterministic public inputs, never a product RNG.
+use libcrux_ml_kem::mlkem768 as lc;
+use ml_kem::EncapsulationKey768 as Ek;
+use q_periapt_core::{Error as Ce, Kem};
+use std::{hint::black_box, time::Instant};
+use zeroize::Zeroize;
+
+struct Other<'a> {
+    bound: Option<(&'a [u8; 1184], Ek)>,
+    libcrux: bool,
+}
+
+fn decode(pk: &[u8]) -> Result<Ek, Ce> {
+    Ek::new(pk.try_into().map_err(|_| Ce::InvalidLength)?).map_err(|_| Ce::InvalidKeyShare)
+}
+
+impl Kem for Other<'_> {
+    fn algorithm(&self) -> &'static str {
+        MlKem768.algorithm()
+    }
+    fn encapsulate(
+        &self,
+        pk: &[u8],
+        randomness: &[u8],
+        ct: &mut [u8],
+        ss: &mut [u8],
+    ) -> Result<(), Ce> {
+        if pk.len() != 1184 || ct.len() != 1088 || ss.len() != 32 || randomness.len() != 32 {
+            return Err(Ce::InvalidLength);
+        }
+        if self.libcrux {
+            let vk = lc::MlKem768PublicKey::try_from(pk).map_err(|_| Ce::InvalidLength)?;
+            if !lc::validate_public_key(&vk) {
+                return Err(Ce::InvalidKeyShare);
+            }
+            let (c, mut k) =
+                lc::encapsulate(&vk, randomness.try_into().map_err(|_| Ce::InvalidLength)?);
+            ct.copy_from_slice(c.as_ref());
+            ss.copy_from_slice(&k);
+            k.zeroize();
+        } else {
+            let owned;
+            let vk = if let Some((encoded, vk)) = &self.bound {
+                if pk != *encoded {
+                    return Err(Ce::InvalidKeyShare);
+                }
+                vk
+            } else {
+                owned = decode(pk)?;
+                &owned
+            };
+            let (c, mut k) =
+                vk.encapsulate_deterministic(randomness.try_into().map_err(|_| Ce::InvalidLength)?);
+            ct.copy_from_slice(&c);
+            ss.copy_from_slice(&k);
+            k.zeroize();
+        }
+        Ok(())
+    }
+    fn decapsulate(&self, _: &[u8], _: &[u8], _: &mut [u8]) -> Result<(), Ce> {
+        unreachable!("encapsulation fixture")
+    }
+}
+
+fn paired<T>(
+    label: &str,
+    seed: u64,
+    n: usize,
+    mut run: impl FnMut(bool, &[u8; 64]) -> T,
+    same: impl Fn(&T, &T),
+) {
+    for i in 0..=32u64 {
+        let inputs: Vec<[u8; 64]> = (0..n)
+            .map(|j| {
+                let mut h = sha2::Sha512::new();
+                h.update(b"qp-030-provider-comparison-v1");
+                h.update(seed.to_be_bytes());
+                h.update(i.to_be_bytes());
+                h.update((j as u64).to_be_bytes());
+                h.finalize().into()
+            })
+            .collect();
+        let first = (seed + i) % 2 == 0;
+        let results = [first, !first, !first, first].map(|native| {
+            let mut out = Vec::with_capacity(n);
+            let start = Instant::now();
+            for input in &inputs {
+                out.push(black_box(run(native, black_box(input))));
+            }
+            (start.elapsed().as_nanos(), out)
+        });
+        for j in 0..n {
+            for k in 1..4 {
+                same(&results[0].1[j], &results[k].1[j]);
+            }
+        }
+        if i != 0 {
+            println!(
+                "PAIR,{label},{seed},{n},{i},{first},{},{},{},{}",
+                results[0].0, results[1].0, results[2].0, results[3].0
+            );
+        }
+    }
+}
+
+#[test]
+fn compare_providers() {
+    let rt = runtime(Limits::default());
+    for seed in [203040u64, 203041] {
+        let owner = rt.generate_with(coins((seed % 103) as u8)).expect("key");
+        let pk = owner.public_key().expect("public");
+        let mut peer = rt.prepare_peer(pk).expect("peer");
+        let native = peer.ml_kem_implementation_id();
+        assert_eq!(
+            native,
+            q_periapt_backends::ml_kem_active_implementation_id()
+        );
+        println!("BOUND,{seed},{native}");
+        let direct_rc = Other {
+            bound: None,
+            libcrux: false,
+        };
+        let direct_lc = Other {
+            bound: None,
+            libcrux: true,
+        };
+        let prepared_rc = Other {
+            bound: Some((&pk.pq, decode(&pk.pq).expect("key"))),
+            libcrux: false,
+        };
+        let eq = |x: &Encapsulation, y: &Encapsulation| {
+            assert!(x.ciphertext.to_bytes() == y.ciphertext.to_bytes());
+            assert!(bytes(&x.secret).as_bytes() == bytes(&y.secret).as_bytes());
+        };
+        for (name, sdk, other) in [
+            ("kem_rc", "direct_rc", &direct_rc),
+            ("kem_lc", "direct_lc", &direct_lc),
+        ] {
+            paired(
+                name,
+                seed,
+                64,
+                |us, data| {
+                    let mut ct = [0u8; 1088];
+                    let mut ss = [0u8; 32];
+                    if us {
+                        MlKem768.encapsulate(black_box(&pk.pq), &data[..32], &mut ct, &mut ss)
+                    } else {
+                        other.encapsulate(black_box(&pk.pq), &data[..32], &mut ct, &mut ss)
+                    }
+                    .expect("kem");
+                    (ct, ss)
+                },
+                |x, y| assert!(x == y),
+            );
+            paired(
+                sdk,
+                seed,
+                32,
+                |us, data| {
+                    let mut remain = data.as_slice();
+                    let fill = |out: &mut [u8]| {
+                        let (head, tail) = remain.split_at(out.len());
+                        out.copy_from_slice(head);
+                        remain = tail;
+                        Ok(())
+                    };
+                    let ctx = black_box(b"app/encapsulation/v1");
+                    let result = if us {
+                        rt.encapsulate_with(black_box(pk), ctx, fill)
+                    } else {
+                        rt.encapsulate_using::<_, _, StreamingSha3_256Xof>(
+                            black_box(pk),
+                            ctx,
+                            fill,
+                            other,
+                            &X25519,
+                        )
+                    }
+                    .expect("direct");
+                    assert!(remain.is_empty());
+                    result
+                },
+                eq,
+            );
+        }
+        use X25519Precomputation::{Compact, Full};
+        for (label, table) in [
+            ("warm_rc", None),
+            ("compact_rc", Some(Compact)),
+            ("full_rc", Some(Full)),
+        ] {
+            if let Some(t) = table {
+                assert!(peer.precompute_x25519_with(t).expect("install"));
+            }
+            assert_eq!(peer.x25519_precomputation(), table);
+            paired(
+                label,
+                seed,
+                32,
+                |us, data| {
+                    let mut remain = data.as_slice();
+                    let fill = |out: &mut [u8]| {
+                        let (head, tail) = remain.split_at(out.len());
+                        out.copy_from_slice(head);
+                        remain = tail;
+                        Ok(())
+                    };
+                    let ctx = black_box(b"app/encapsulation/v1");
+                    let result = if us {
+                        black_box(&peer).encapsulate_with(ctx, fill)
+                    } else {
+                        black_box(&peer).compare_rc(ctx, fill, black_box(&prepared_rc))
+                    }
+                    .expect("prepared");
+                    assert!(remain.is_empty());
+                    result
+                },
+                eq,
+            );
+        }
+    }
+}

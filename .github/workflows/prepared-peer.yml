@@ -13,6 +13,7 @@ on:
       - 'artifact/test_mlkem_source_profiles.py'
       - 'artifact/test_rust_publish_contract.py'
       - 'Cargo.lock'
+      - 'research/mlkem-forward-ntt/peer-sdk/provider-comparison/**'
       - 'research/mlkem-forward-ntt/peer-sdk/*.py'
       - 'research/mlkem-forward-ntt/peer-sdk/*.c'
 permissions:
@@ -81,6 +82,8 @@ jobs:
             done
             sh artifact/python-run.sh research/mlkem-forward-ntt/peer-sdk/replay.py "$RUNNER_TEMP/results/$variant" | tee "$RUNNER_TEMP/results/$variant-summary.txt"
           done
+      - name: Verify the release API path and compare independent ML-KEM providers
+        run: bash research/mlkem-forward-ntt/peer-sdk/provider-comparison/run.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:

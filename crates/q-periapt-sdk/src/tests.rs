@@ -1384,6 +1384,11 @@ mod prepared_peer {
             pk.traditional = [0; 32];
             pk.traditional[0] = u;
             let mut p = rt.prepare_peer(&pk).expect("pq");
+            assert_eq!(p.x25519_precomputation(), None);
+            assert_eq!(
+                p.ml_kem_implementation_id(),
+                q_periapt_backends::ml_kem_active_implementation_id()
+            );
             if u < 2 {
                 assert_eq!(
                     p.precompute_x25519_with(Compact),
@@ -1394,6 +1399,7 @@ mod prepared_peer {
             let installed = p.precompute_x25519_with(Compact).expect("prepare");
             for mode in [Compact, Full, Compact] {
                 assert_eq!(p.precompute_x25519_with(mode), Ok(installed));
+                assert_eq!(p.x25519_precomputation(), installed.then_some(mode));
                 for seed in [0, 1, 0x77, 0x80, 0x88, 0xff] {
                     let fill = |out: &mut [u8]| {
                         out.fill(seed);
@@ -1408,6 +1414,35 @@ mod prepared_peer {
         }
         rt.close();
         assert!(matches!(rt.prepare_peer(&pk), Err(Error::Closed)));
+    }
+
+    #[test]
+    fn compact_release_roundtrip_identifies_bound_provider() {
+        let rt = runtime(Limits::default());
+        let key = rt.generate_key().expect("key");
+        let pk = key.public_key().expect("public");
+        let mut peer = rt.prepare_peer(pk).expect("peer");
+        let provider = peer.ml_kem_implementation_id();
+        assert_eq!(
+            provider,
+            q_periapt_backends::ml_kem_active_implementation_id()
+        );
+        assert_eq!(peer.x25519_precomputation(), None);
+        use X25519Precomputation::{Compact, Full};
+        for mode in [Compact, Full, Compact] {
+            assert!(peer.precompute_x25519_with(mode).expect("install"));
+            assert_eq!(peer.x25519_precomputation(), Some(mode));
+            for i in 0..16u8 {
+                let context = [0x46, i];
+                let encapsulated = peer.encapsulate(&context).expect("encapsulate");
+                let plain = key
+                    .decapsulate(&encapsulated.ciphertext, &context)
+                    .expect("decapsulate");
+                assert!(bytes(&encapsulated.secret).as_bytes() == bytes(&plain).as_bytes());
+            }
+            assert_eq!(peer.ml_kem_implementation_id(), provider);
+        }
+        println!("QP_BOUND,{provider},Compact-Full-Compact,48");
     }
 
     #[test]
@@ -1455,8 +1490,9 @@ fn prepared_peer_measurements() {
         ),
         _ => unreachable!("unknown X25519 benchmark table"),
     };
-    println!("QP_TABLE,{choice:?}");
     assert!(table.precompute_x25519_with(choice).expect("table"));
+    assert_eq!(table.x25519_precomputation(), Some(choice));
+    println!("QP_TABLE,{choice:?}");
     let seed = std::env::var("QP_PUBLIC_ORDER")
         .unwrap_or_else(|_| "203040".into())
         .parse::<u64>()
@@ -1468,10 +1504,11 @@ fn prepared_peer_measurements() {
         std::mem::size_of::<q_periapt_backends::prepared_peer::PreparedPublicKey768>(),
         tbytes
     );
-    println!(
-        "QP_BACKEND,{}",
+    assert_eq!(
+        table.ml_kem_implementation_id(),
         q_periapt_backends::ml_kem_active_implementation_id()
     );
+    println!("QP_BACKEND,{}", table.ml_kem_implementation_id());
     for (label, n, a, b) in [
         ("pq", 64, 0, 1),
         ("digest", 64, 1, 2),
