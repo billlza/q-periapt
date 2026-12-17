@@ -1,0 +1,134 @@
+https://github.com/billlza/q-periapt/actions/runs/49937906273/job/153918068836
+https://github.com/billlza/q-periapt/actions/runs/49937906273/artifacts/17064096460
+sha256:d9c5eb1d9a5d89ba488cf42a0aaf6933860d03510c8f449c900962c776497813
+Source 8d823240c21fb36b56def76c2459ac795360a327
+Job conclusion success
+07cf010a8642bec7dd9cf861a39e2c6c4803d85f
+Ubuntu clang version 18.1.3 (1ubuntu1)
+Target: x86_64-pc-linux-gnu
+rustc 1.98.1 (48a229cea 2026-09-01)
+host: x86_64-unknown-linux-gnu
+PASS 40001 centered inputs and 64 x 65536 + 65 x 131073 Montgomery products
+PASS 4096 inverse vectors, including every basis vector
+PASS 768 public coefficient positions x 4 boundary values against upstream
+PASS 65536 signed coefficients x 4 offsets x 2 SDK widths
+PASS 25 ACVP vectors, 12800 three-way outputs and 25 noncanonical public keys
+PASS 40001 centered inputs and 64 x 65536 + 65 x 131073 Montgomery products
+PASS 4096 inverse vectors, including every basis vector
+PASS 768 public coefficient positions x 4 boundary values against upstream
+PASS 65536 signed coefficients x 4 offsets x 2 SDK widths
+PASS 25 ACVP vectors, 12800 three-way outputs and 25 noncanonical public keys
+ec380e590d14883461d5ae7d78e05f0c6cd5e5801b3064e85841e4e9cca0b1a9  Cargo.lock
+e6786dbdb14dfae64cf6791c04e0586d1545b6e03b6db5cce0d98d59a513bcaa  research/mlkem-forward-ntt/peer-sdk/quad-forward/build.py
+35712c388bab96121aec90fa9c5da9153bccb31d694d7ad5b4acaa68eb62e32c  research/mlkem-forward-ntt/peer-sdk/quad-forward/candidate.h
+a0006f525c40caeb9d8172ddab3f50c87b344eb120a99769e3e7cebaba9cb249  research/mlkem-forward-ntt/peer-sdk/quad-forward/compare.rs.in
+643ad2033d812db9cc941e84d1653f5266d6fd68e7aff0edb32a336bbc2ef361  research/mlkem-forward-ntt/peer-sdk/quad-forward/control.h
+78aaad1da70798c351de8e190ada054c920c8fdc3515f514af5d4e17ccaa9503  research/mlkem-forward-ntt/peer-sdk/quad-forward/encoded.rs.in
+b5a32e7173375b5c86da75c207c68d393c9b144117bf300f83b61becc9158ac1  research/mlkem-forward-ntt/peer-sdk/quad-forward/generate.py
+5be01bae1df6cccc7ab7869e20466aa93b9a84380e778fae9bba0f9a5f620f9e  research/mlkem-forward-ntt/peer-sdk/quad-forward/replay.py
+ccf68208a072fad4aff2c04286fd0498088d64db59783b905070eb23d9bdfef8  research/mlkem-forward-ntt/peer-sdk/quad-forward/run.py
+9c7a89721f7513a20fe04921549aa25d235411154512c9d73144fc381da4154c  research/mlkem-forward-ntt/peer-sdk/quad-forward/run.sh
+931bec8f225cb601ebd9b904b115669a291c31f69faca3a72ccc545ac7bfec11  research/mlkem-forward-ntt/peer-sdk/quad-forward/stage.py
+215223c061f013e88e878131c90cf7e56046924cc38935ed7843e0f87fdbeb42  research/mlkem-forward-ntt/peer-sdk/quad-forward/transform.h
+9e8d090556ba3b5dc325841549a3b06b7399229f95acc5c8073a5b005e09ef7d  research/mlkem-forward-ntt/peer-sdk/quad-forward/trial.c
+bddedc7919709589690f6b1d4ffde8bbd40c61c45806536661b25fa59d275985  research/mlkem-forward-ntt/peer-sdk/quad-forward/trial.rs.in
+5ed91c66358fcc1976293f7bc4098ba358eedde6818071499a94f8f5e14a4ab9  crates/q-periapt-mlkem-native-sys/src/mlkem_bridge.h
+fdb7d118a0a9e679fa240dc5549d4078c385a240bb228f7f51ff17713e76345b  crates/q-periapt-mlkem-native-sys/src/mlkem_config.h
+6057160bbae3ba7ce63794ac3708e6b6ce16cd018e9d3852f1e7b4f5f50dfad8  crates/q-periapt-mlkem-native-sys/src/mlkem_fips202_aarch64.h
+14ab7f89b1597e4a5bb8d88099b0ae708ff33a9cb8e53018f5cf3612ca47c1be  crates/q-periapt-mlkem-native-sys/src/peer_inverse.h
+5bc2b7f01d198ef44cbebf0b2e70273b883b04c77758f0b39570f5cee98af193  crates/q-periapt-mlkem-native-sys/src/peer_pack.h
+643ad2033d812db9cc941e84d1653f5266d6fd68e7aff0edb32a336bbc2ef361  crates/q-periapt-mlkem-native-sys/src/portable_one_shot.h
+ff215a8f65da2daa611a51796a863a62dfa4fc9e8de4b54071eebd8a7c1bc9a1  crates/q-periapt-mlkem-native-sys/src/prepared_peer.h
+aa69f0195078cf6b751c449ce64d53af710da4743a792f0bbb80c82682c94f49  crates/q-periapt-mlkem-native-sys/src/mlkem_bridge.c
+88c9210692994677e8ab077c1a56c9bd8354897085eeec56e25743f46d8781b5  crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_native.c
+6d51c2083fc58fededd279edab804ef9300da0ffe3a4be14178c68aa85e7e623  crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_portable.c
+fad6b11a5ec7714de5d5080516cdd148aaf51fd5b0ea4af2d30a8ccc70becca5  crates/q-periapt-mlkem-native-sys/src/mlkem_bridge_x86_64.c
+f28aeea023451296430b3c5b08cefda605f3df82f18b30455e0d4b85fabbfd27  crates/q-periapt-mlkem-native-sys/build.rs
+022d3497ee9f6f2cf99556feb04a98e021a0d62c52249eeb0258086e91b424b2  /home/runner/work/_temp/control
+0048455e23b81b471962afc020ed9677d3bcdcff36adea4a89d24c3251474320  /home/runner/work/_temp/candidate
+CORPUS 6da27056de0ae85f54c3e44b26fb6e3f132d79ab36b7b12d3dc6e9f0acd56b32
+READY mlkem-native-2.1.0/portable-c+qp-768-one-shot 128
+READY mlkem-native-2.1.0/portable-c+qp-768-one-shot 128
+PAIR 1 1 7275530 7394824 7395765 7312328
+PAIR 2 0 7499330 7273877 7304123 7410584
+PAIR 3 1 7359458 7394553 7440940 7285068
+PAIR 4 0 7461980 7270049 7270540 7398381
+PAIR 5 1 7368534 7384024 7384805 7271512
+PAIR 6 0 7492618 7287462 7272354 7388643
+PAIR 7 1 7379134 7398381 7390085 7277904
+PAIR 8 0 7492858 7283585 7271993 7427606
+PAIR 9 1 7392680 7423207 7390506 7299635
+PAIR 10 0 7485724 7281500 7270680 7384654
+PAIR 11 1 7419040 8543192 8781259 7545446
+PAIR 12 0 9346420 8189056 7320875 7560936
+PAIR 13 1 7329210 7452211 7375348 7285739
+PAIR 14 0 7465928 7284988 7264619 7399072
+PAIR 15 1 7305867 7399914 7384274 7300817
+PAIR 16 0 7428718 7295727 7259300 7386779
+PAIR 17 1 7314433 8203152 7416555 7297631
+PAIR 18 0 7427045 7283084 7270359 7399784
+PAIR 19 1 7310145 7425652 7377983 7323450
+PAIR 20 0 7435159 7300748 7260873 7400995
+PAIR 21 1 7323630 7390646 7379856 7276943
+PAIR 22 0 7441051 7273906 7285408 7399032
+PAIR 23 1 7314994 7399262 7393120 7290979
+PAIR 24 0 7430261 7301899 7252636 7437304
+PAIR 25 1 7297061 7408700 7376690 7282093
+PAIR 26 0 7436322 7285599 7269769 7401556
+PAIR 27 1 7304614 7443936 7373905 7276151
+PAIR 28 0 7421313 7333218 7365709 7408199
+PAIR 29 1 7479102 7638031 7378353 7524268
+PAIR 30 0 7501203 7494250 7281832 7645004
+PAIR 31 1 7436301 7617682 7368735 7487989
+PAIR 32 0 7581885 7472179 7280268 7617953
+PAIR 33 1 7404562 7646336 7398391 7474473
+PAIR 34 0 7829221 7296819 7273987 7561287
+PAIR 35 1 7540177 7537572 7530398 7345441
+PAIR 36 0 7691482 7380407 7322167 7430060
+PAIR 37 1 7387240 7557450 7402038 7274097
+PAIR 38 0 7585051 7466529 7270911 7608745
+PAIR 39 1 7418478 7592726 7378042 7474022
+PAIR 40 0 7579671 7459676 7278715 7592896
+PAIR 41 1 7415112 7577648 7385136 7465527
+PAIR 42 0 7541058 7459656 7289646 7607213
+PAIR 43 1 7453594 7623013 7403289 7475626
+PAIR 44 0 7682545 7398831 7274988 7552721
+PAIR 45 1 7628362 7555256 7397008 7292631
+PAIR 46 0 7682314 7372121 7280018 7540557
+PAIR 47 1 7556077 7566697 7387690 7389234
+PAIR 48 0 7705086 7362613 7272304 7528365
+PAIR 49 1 7552640 7506154 7374336 7400335
+PAIR 50 0 7722389 7369166 7285208 7679409
+PAIR 51 1 7526682 7690479 7391517 7530268
+PAIR 52 0 7631428 7496485 7275941 7656917
+PAIR 53 1 7431763 7429148 7420522 7512996
+PAIR 54 0 7571085 7301138 7277955 7668998
+PAIR 55 1 7492868 7646667 7370528 7493039
+PAIR 56 0 7577417 7540508 7283755 7598125
+PAIR 57 1 7452643 7581575 7377452 7448495
+PAIR 58 0 7719063 7285408 7274548 7593227
+PAIR 59 1 7451861 7577107 7379264 7454897
+PAIR 60 0 7524989 7462692 7339069 7402438
+PAIR 61 1 7483249 7534726 7427034 7361391
+PAIR 62 0 7455628 7305787 7267855 7404783
+PAIR 63 1 7307570 7404732 7382952 7292271
+PAIR 64 0 7424380 7305455 7267906 7417537
+RESULT 116.8229 114.4977 1.7838 2.3792 0.8804 62 64
+PASS 40001 centered inputs and 64 x 65536 + 65 x 131073 Montgomery products
+PASS 4096 inverse vectors, including every basis vector
+PASS 768 public coefficient positions x 4 boundary values against upstream
+PASS 65536 signed coefficients x 4 offsets x 2 SDK widths
+PASS 25 ACVP vectors, 12800 three-way outputs and 25 noncanonical public keys
+PASS 40001 centered inputs and 64 x 65536 + 65 x 131073 Montgomery products
+PASS 4096 inverse vectors, including every basis vector
+PASS 768 public coefficient positions x 4 boundary values against upstream
+PASS 65536 signed coefficients x 4 offsets x 2 SDK widths
+PASS 25 ACVP vectors, 12800 three-way outputs and 25 noncanonical public keys
+test result: ok. 69 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s

@@ -1,0 +1,12 @@
+https://github.com/billlza/q-periapt/actions/runs/49936926355/job/153914730135
+https://github.com/billlza/q-periapt/actions/runs/49936926355/artifacts/17062933910
+sha256:e3a9e87ba0dd1e16c1f86e5476bc9216e284cc286436eccda749880df6dafb15
+Source ee4df18af7b17f842c50eab0f9c2ce500fbfea26
+host: x86_64-unknown-linux-gnu
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+35712c388bab96121aec90fa9c5da9153bccb31d694d7ad5b4acaa68eb62e32c trial/candidate.h
+f21ea612d9c033899e16e4cd77150aad215cf92c61866fdc4bba98e53640455e trial/trial.o
+99ad99e965bb606f92bafa4ac0540aa48a153fa8f41410362d710e42a139f901 trial/mlkem_native.c
+f4a31757bfbb32157f24d6899b9bb5856f0a59eac9d100b8d3a20c7713749b10 fixture/Cargo.lock
+84c81259cf45925a0fe76afdb306ff0132205f0cb84071a4aa512cc4a7b752c8 fixture/src/tests.rs
+0f2cfd262b26f8986a917a5dcbf4c5322e38c9d2296c67b7ca51e81713d44593  /home/runner/work/_temp/qp-sdk.zZ1xYo/target/release/deps/qp_comparison-690906284607bd39

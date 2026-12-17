@@ -1,0 +1,100 @@
+--- a/artifact/ci_apt.sh
++++ b/artifact/ci_apt.sh
+@@ -71,6 +71,13 @@
+       if (( status[0] != 100 )); then exit "${status[0]}"; fi
+       index="^E: Failed to fetch (https://[^ ]+/dists/[a-z-]+)/(main|universe|restricted|multiverse)/(binary-[a-z0-9]+)/Packages[.](xz|gz|bz2|lz4|zst) +"
+       race="File has unexpected size [(][0-9]+ != [0-9]+[)][.] Mirror sync in progress[?]( \[IP: [^]]+\])?$"
++      # Primary-only runners can lose DNS for one InRelease while the
++      # other pockets download. Admit only an exact temporary lookup
++      # failure for the configured signed archive, without mixed errors.
++      printf -v quote "\\047"
++      dns="^E: Failed to fetch https://archive[.]ubuntu[.]com/ubuntu/dists/([a-z-]+)/InRelease +Temporary failure resolving ${quote}archive[.]ubuntu[.]com${quote}$"
++      primary="deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://archive.ubuntu.com/ubuntu"
++      lookup=0
+       generation=""
+       while IFS= read -r line || [[ -n $line ]]; do
+         case "$line" in
+@@ -79,7 +86,12 @@
+           "E:"*) ;;
+           *) continue ;;
+         esac
+-        if [[ $line =~ $index$race ]]; then
++        if (( acquisition_retries == 0 )) && [[ -z $generation && $line =~ $dns ]] &&
++           grep -Fxq "$primary ${BASH_REMATCH[1]} main restricted universe multiverse" "$apt_workspace/sources.list"; then
++          lookup=1
++        elif (( lookup )); then
++          exit 100
++        elif [[ $line =~ $index$race ]]; then
+           generation="${BASH_REMATCH[1]}/${BASH_REMATCH[3]}"
+         elif [[ -n $generation && $line =~ ${index}$ &&
+                 $generation == "${BASH_REMATCH[1]}/${BASH_REMATCH[3]}" ]]; then
+@@ -88,8 +100,12 @@
+           exit 100
+         fi
+       done < "$log"
+-      [[ -n $generation ]] || exit 100
+-      echo "APT mirror index changed during acquisition; refreshing signed lists once" >&2
++      if (( lookup )); then
++        echo "Temporary Ubuntu archive lookup failure; refreshing signed lists once" >&2
++      else
++        [[ -n $generation ]] || exit 100
++        echo "APT mirror index changed during acquisition; refreshing signed lists once" >&2
++      fi
+       sleep 5
+       mkdir "$apt_workspace/refreshed-lists"
+       options+=(-o "Dir::State::lists=$apt_workspace/refreshed-lists"
+--- a/artifact/test_ci_apt.py
++++ b/artifact/test_ci_apt.py
+@@ -133,13 +133,25 @@
+     exit 0
+ fi
+ if [[ "$*" == *"/refreshed-lists"* ]]; then
+-    if [[ "$CASE" == still-syncing ]]; then exit 100; fi
++    if [[ "$CASE" == still-syncing || "$CASE" == dns-persistent ]]; then exit 100; fi
+     exit 0
+ fi
+ if [[ "$CASE" == normal ]]; then exit 0; fi
+ if [[ "$CASE" == auth ]]; then echo 'E: Invalid signature' >&2; exit 100; fi
+ if [[ "$CASE" == hash ]]; then echo 'E: Hash Sum mismatch' >&2; exit 100; fi
+-if [[ "$CASE" == noble* ]]; then
++if [[ "$CASE" == dns* ]]; then
++    url=https://archive.ubuntu.com/ubuntu/dists/noble/InRelease
++    host=archive.ubuntu.com
++    case "$CASE" in
++        dns-url) url=${url/archive.ubuntu.com/example.org} ;;
++        dns-host) host=example.org ;;
++        dns-pocket) url=${url/noble/jammy} ;;
++        dns-warning) echo 'W: GPG error' >&2 ;;
++        dns-other) echo 'E: Invalid signature' >&2 ;;
++    esac
++    echo "E: Failed to fetch $url  Temporary failure resolving '$host'" >&2
++    if [[ "$CASE" == dns-mixed ]]; then echo 'E: Hash Sum mismatch' >&2; fi
++elif [[ "$CASE" == noble* ]]; then
+     main='https://archive.ubuntu.com/ubuntu/dists/noble-security/main/binary-amd64/Packages.xz'
+     other=${main/main/universe}
+     if [[ "$CASE" != noble-blank ]]; then
+@@ -163,10 +175,14 @@
+ """
+         for case, retries, rc, commands in (
+             ("normal", 1, 0, ["update", "install"]),
++            ("dns", 0, 0, ["update", "update", "install"]),
++            ("dns", 1, 100, ["update"]),
++            ("dns-persistent", 0, 100, ["update", "update"]),
+             ("sync", 1, 0, ["update", "update", "install"]),
+             ("sync", 0, 0, ["update", "update", "install"]),
+             ("noble", 0, 0, ["update", "update", "install"]),
+             *((case, 0, 100, ["update"]) for case in (
++                "dns-url", "dns-host", "dns-pocket", "dns-warning", "dns-mixed", "dns-other",
+                 "noble-blank", "noble-origin", "noble-pocket", "noble-arch", "noble-hash", "noble-warning",
+                 "auth", "hash", "mixed",
+             )),
+@@ -179,6 +195,9 @@
+         ):
+             with self.subTest(case=case, retries=retries), tempfile.TemporaryDirectory() as name:
+                 root = Path(name)
++                if case.startswith("dns"):
++                    setup = configure(root, mode="primary" if retries == 0 else "mirrors")
++                    self.assertEqual(setup.returncode, 0, setup.stderr)
+                 program = root / "apt-stub"
+                 program.write_text(stub)
+                 program.chmod(0o700)

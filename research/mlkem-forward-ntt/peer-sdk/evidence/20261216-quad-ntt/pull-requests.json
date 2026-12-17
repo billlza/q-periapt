@@ -1,0 +1,400 @@
+{
+  "snapshot_completed_utc": "2026-12-17T00:17:46Z",
+  "repository": "billlza/q-periapt",
+  "pull_requests": [
+    {
+      "number": 261,
+      "url": "https://github.com/billlza/q-periapt/pull/261",
+      "branch": "performance/030-portable-oneshot-sdk",
+      "base": "development/030-peer-provider-qualification",
+      "draft": true,
+      "sha": "105697bc0cfb07b3fb472841e163d20841ab9c42",
+      "checks": 94,
+      "counts": {
+        "queued": 91,
+        "in_progress": 3
+      },
+      "failures": []
+    },
+    {
+      "number": 260,
+      "url": "https://github.com/billlza/q-periapt/pull/260",
+      "branch": "development/030-peer-provider-qualification",
+      "base": "performance/030-compact-column-doublings",
+      "draft": true,
+      "sha": "1be47b3777436bdfae42868ffa9b7629512a768d",
+      "checks": 96,
+      "counts": {
+        "skipped": 2,
+        "success": 73,
+        "failure": 1,
+        "queued": 20
+      },
+      "failures": [
+        {
+          "id": 153852514722,
+          "name": "bindings-android-runtime-16k",
+          "conclusion": "failure",
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49905853185/job/153852514722"
+        }
+      ]
+    },
+    {
+      "number": 259,
+      "url": "https://github.com/billlza/q-periapt/pull/259",
+      "branch": "performance/030-compact-column-doublings",
+      "base": "performance/030-compact-reuse-eighth-point",
+      "draft": true,
+      "sha": "46bdbebc78da197d6f432cd83403419d59b99bb6",
+      "checks": 90,
+      "counts": {
+        "success": 71,
+        "queued": 19
+      },
+      "failures": []
+    },
+    {
+      "number": 258,
+      "url": "https://github.com/billlza/q-periapt/pull/258",
+      "branch": "performance/030-codeql-builds-f2a584d0",
+      "base": "performance/codeql-ntt-030",
+      "draft": true,
+      "sha": "24f0fafab77f33ae0af8e0755908cacd32663485",
+      "checks": 58,
+      "counts": {
+        "queued": 19,
+        "in_progress": 28,
+        "success": 11
+      },
+      "failures": []
+    },
+    {
+      "number": 257,
+      "url": "https://github.com/billlza/q-periapt/pull/257",
+      "branch": "ci/030-retain-binary-ct-records",
+      "base": "development/030-sdk-peer-review-dd1dc864",
+      "draft": true,
+      "sha": "0e01342f145e1ab8d80e155994be403ad45c5d78",
+      "checks": 74,
+      "counts": {
+        "success": 61,
+        "queued": 13
+      },
+      "failures": []
+    },
+    {
+      "number": 256,
+      "url": "https://github.com/billlza/q-periapt/pull/256",
+      "branch": "performance/030-compact-reuse-eighth-point",
+      "base": "performance/030-peer-inverse-first-layer",
+      "draft": true,
+      "sha": "347702886ffc8633699fdd9defa27b2b63c63ecf",
+      "checks": 105,
+      "counts": {
+        "success": 79,
+        "queued": 26
+      },
+      "failures": []
+    },
+    {
+      "number": 255,
+      "url": "https://github.com/billlza/q-periapt/pull/255",
+      "branch": "performance/030-peer-inverse-first-layer",
+      "base": "development/030-sdk-peer-review-dd1dc864",
+      "draft": true,
+      "sha": "77c7556bc9213ac41b16ea63d1de730c8fe92ca6",
+      "checks": 112,
+      "counts": {
+        "success": 85,
+        "queued": 26,
+        "skipped": 1
+      },
+      "failures": []
+    },
+    {
+      "number": 254,
+      "url": "https://github.com/billlza/q-periapt/pull/254",
+      "branch": "performance/codeql-cross-target-outputs-030",
+      "base": "performance/codeql-archive-reads",
+      "draft": false,
+      "sha": "ed26f488061e786bac797b3df8c9668b2f188e12",
+      "checks": 74,
+      "counts": {
+        "success": 61,
+        "queued": 13
+      },
+      "failures": []
+    },
+    {
+      "number": 253,
+      "url": "https://github.com/billlza/q-periapt/pull/253",
+      "branch": "development/030-sdk-peer-review-dd1dc864",
+      "base": "development/mlkem-chained-dispatch-030",
+      "draft": true,
+      "sha": "3f5da1ffe99655efc452712d01a3c87f4194d3f1",
+      "checks": 97,
+      "counts": {
+        "success": 79,
+        "skipped": 1,
+        "queued": 17
+      },
+      "failures": []
+    },
+    {
+      "number": 252,
+      "url": "https://github.com/billlza/q-periapt/pull/252",
+      "branch": "development/mlkem-chained-dispatch-030",
+      "base": "performance/mlkem-public-sampling-030",
+      "draft": true,
+      "sha": "2f851475dce0df4e64c2813886f956e13bdda3ed",
+      "checks": 93,
+      "counts": {
+        "success": 84,
+        "queued": 9
+      },
+      "failures": []
+    },
+    {
+      "number": 251,
+      "url": "https://github.com/billlza/q-periapt/pull/251",
+      "branch": "performance/mlkem-public-sampling-030",
+      "base": "performance/ntt-chained-tiles-030",
+      "draft": true,
+      "sha": "75a04e7553f487fe1d5c35f0fcc4716a910bcbbd",
+      "checks": 78,
+      "counts": {
+        "success": 72,
+        "queued": 6
+      },
+      "failures": []
+    },
+    {
+      "number": 250,
+      "url": "https://github.com/billlza/q-periapt/pull/250",
+      "branch": "performance/ntt-chained-tiles-030",
+      "base": "performance/ntt-simd-030",
+      "draft": true,
+      "sha": "dfbe0febcfc2f0c5ed9c2bf38142d23bb2d1d0e4",
+      "checks": 93,
+      "counts": {
+        "success": 83,
+        "queued": 10
+      },
+      "failures": []
+    },
+    {
+      "number": 249,
+      "url": "https://github.com/billlza/q-periapt/pull/249",
+      "branch": "maintenance/fips204-android-runtime-ci",
+      "base": "main",
+      "draft": false,
+      "sha": "4a951b5bcf50cd10e2131e6d1f7c8a76d8f7d4c4",
+      "checks": 106,
+      "counts": {
+        "success": 94,
+        "queued": 12
+      },
+      "failures": []
+    },
+    {
+      "number": 248,
+      "url": "https://github.com/billlza/q-periapt/pull/248",
+      "branch": "performance/ntt-simd-030",
+      "base": "performance/keccak-registers-030",
+      "draft": true,
+      "sha": "194154cae036ed146f54ede2367b25ca138332b4",
+      "checks": 78,
+      "counts": {
+        "success": 76,
+        "queued": 1,
+        "in_progress": 1
+      },
+      "failures": []
+    },
+    {
+      "number": 247,
+      "url": "https://github.com/billlza/q-periapt/pull/247",
+      "branch": "performance/codeql-archive-reads",
+      "base": "main",
+      "draft": false,
+      "sha": "00752dfdf7938ac13676f7df75f6f9015b51a41b",
+      "checks": 106,
+      "counts": {
+        "success": 90,
+        "queued": 16
+      },
+      "failures": []
+    },
+    {
+      "number": 246,
+      "url": "https://github.com/billlza/q-periapt/pull/246",
+      "branch": "performance/keccak-registers-030",
+      "base": "performance/keccak-theta-030",
+      "draft": true,
+      "sha": "a76889cc016c62d8ffb62c2f9caa3735959de43e",
+      "checks": 76,
+      "counts": {
+        "success": 70,
+        "queued": 6
+      },
+      "failures": []
+    },
+    {
+      "number": 244,
+      "url": "https://github.com/billlza/q-periapt/pull/244",
+      "branch": "maintenance/android-gradle-dependency-transfer",
+      "base": "main",
+      "draft": true,
+      "sha": "f0eb640e2011cf5977b96e49eb48b30f42ef762b",
+      "checks": 95,
+      "counts": {
+        "failure": 2,
+        "success": 85,
+        "cancelled": 8
+      },
+      "failures": [
+        {
+          "id": 153490374666,
+          "name": "continuity-installed-coverage",
+          "conclusion": "failure",
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/153490374666"
+        },
+        {
+          "id": 152599421089,
+          "name": "continuity-installed-android-debug",
+          "conclusion": "cancelled",
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599421089"
+        },
+        {
+          "id": 152599420953,
+          "name": "continuity-installed-android-release",
+          "conclusion": "cancelled",
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420953"
+        },
+        {
+          "id": 152599420834,
+          "name": "continuity-installed-kotlin-release",
+          "conclusion": "cancelled",
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420834"
+        },
+        {
+          "id": 152599420827,
+          "name": "continuity-installed-swift-release",
+          "conclusion": "cancelled",
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420827"
+        },
+        {
+          "id": 152599420772,
+          "name": "continuity-installed-kotlin-debug",
+          "conclusion": "cancelled",
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420772"
+        },
+        {
+          "id": 152599420757,
+          "name": "continuity-installed-swift-debug",
+          "conclusion": "cancelled",
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420757"
+        },
+        {
+          "id": 152599420644,
+          "name": "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+          "conclusion": "cancelled",
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420644"
+        },
+        {
+          "id": 152599420422,
+          "name": "continuity-android-aar-arm64",
+          "conclusion": "cancelled",
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420422"
+        },
+        {
+          "id": 152577298076,
+          "name": "bindings-swift",
+          "conclusion": "failure",
+          "url": "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152577298076"
+        }
+      ]
+    },
+    {
+      "number": 242,
+      "url": "https://github.com/billlza/q-periapt/pull/242",
+      "branch": "performance/codeql-native-swift-dependency",
+      "base": "main",
+      "draft": true,
+      "sha": "28a20856bdb84e45aef01742c10e48bb254e8d92",
+      "checks": 95,
+      "counts": {
+        "success": 95
+      },
+      "failures": []
+    },
+    {
+      "number": 241,
+      "url": "https://github.com/billlza/q-periapt/pull/241",
+      "branch": "performance/keccak-theta-030",
+      "base": "performance/codeql-ntt-030",
+      "draft": true,
+      "sha": "b6792c2a18dad01ea1513787df61b5855e9e9805",
+      "checks": 73,
+      "counts": {
+        "success": 60,
+        "queued": 12,
+        "in_progress": 1
+      },
+      "failures": []
+    },
+    {
+      "number": 236,
+      "url": "https://github.com/billlza/q-periapt/pull/236",
+      "branch": "dependabot/gradle/bindings/kotlin/jvm-2.5.0",
+      "base": "main",
+      "draft": true,
+      "sha": "ecc14208b0c232b80524fcdc2a63223e9c20a3d9",
+      "checks": 93,
+      "counts": {
+        "success": 85,
+        "queued": 4,
+        "in_progress": 2,
+        "neutral": 1,
+        "failure": 1
+      },
+      "failures": [
+        {
+          "id": 149768240204,
+          "name": "Analyze (java-kotlin)",
+          "conclusion": "failure",
+          "url": "https://github.com/billlza/q-periapt/actions/runs/48721346001/job/149768240204"
+        }
+      ]
+    },
+    {
+      "number": 228,
+      "url": "https://github.com/billlza/q-periapt/pull/228",
+      "branch": "performance/codeql-ntt-030",
+      "base": "development/0.3.0",
+      "draft": true,
+      "sha": "f2a584d039a03cd222b0c6ac03faae201d87a79c",
+      "checks": 98,
+      "counts": {
+        "success": 78,
+        "queued": 20
+      },
+      "failures": []
+    },
+    {
+      "number": 224,
+      "url": "https://github.com/billlza/q-periapt/pull/224",
+      "branch": "performance/witness-image-030",
+      "base": "development/0.3.0",
+      "draft": true,
+      "sha": "89dd31f1acefb06a019b42b0896b818240860135",
+      "checks": 101,
+      "counts": {
+        "success": 95,
+        "queued": 5,
+        "in_progress": 1
+      },
+      "failures": []
+    }
+  ]
+}

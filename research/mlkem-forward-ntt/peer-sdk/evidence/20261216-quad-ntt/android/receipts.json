@@ -1,0 +1,105 @@
+{
+  "workflow": 49927683804,
+  "head": "1be47b3777436bdfae42868ffa9b7629512a768d",
+  "checkout": "07b7fdfd8c1f1ba4290df3f9510b2a722851586e",
+  "jobs": [
+    {
+      "name": "bindings-android-aar",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/49927683804/job/153882706754",
+      "start": "2026-12-16T23:05:02Z",
+      "end": "2026-12-16T23:13:15Z",
+      "conclusion": "success"
+    },
+    {
+      "name": "bindings-android-gradle",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/49927683804/job/153887872624",
+      "start": "2026-12-16T23:14:50Z",
+      "end": "2026-12-16T23:19:24Z",
+      "conclusion": "success"
+    },
+    {
+      "name": "bindings-android-runtime-minimum",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/49927683804/job/153891682845",
+      "start": "2026-12-16T23:26:06Z",
+      "end": "2026-12-16T23:47:08Z",
+      "conclusion": "success"
+    },
+    {
+      "name": "bindings-android-runtime-16k",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/49927683804/job/153891682851",
+      "start": "2026-12-16T23:26:00Z",
+      "end": "2026-12-16T23:45:49Z",
+      "conclusion": "success"
+    },
+    {
+      "name": "bindings-android-runtime-replay-api35-16k",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/49927683804/job/153907935748",
+      "start": "2026-12-16T23:47:14Z",
+      "end": "2026-12-16T23:50:39Z",
+      "conclusion": "success"
+    },
+    {
+      "name": "bindings-android-runtime-replay-api23-4k",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/49927683804/job/153907935798",
+      "start": "2026-12-16T23:47:14Z",
+      "end": "2026-12-16T23:50:45Z",
+      "conclusion": "success"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "abi2-android-sdk-021-export-api23-4k-x86_64",
+      "id": 17062941105,
+      "digest": "sha256:487ddcc0cd11a1ffc923e5842291768ffdad5d267611c8490fd10a85fa80d07c",
+      "size_in_bytes": 52658425
+    },
+    {
+      "name": "abi2-android-sdk-021-export-api35-16k-x86_64",
+      "id": 17062686327,
+      "digest": "sha256:a33ca55bcc9d79d23b5343bd0be2928b922759a2096e5fa073a141486aaf974b",
+      "size_in_bytes": 52658356
+    },
+    {
+      "name": "abi2-android-sdk-021-runtime-api23-4k-x86_64",
+      "id": 17061862548,
+      "digest": "sha256:39dd9cc779135025d3a10d65513fbc8794ec43f3acab4f3af0b4a080dbe5843c",
+      "size_in_bytes": 72600125
+    },
+    {
+      "name": "abi2-android-sdk-021-runtime-api35-16k-x86_64",
+      "id": 17061817551,
+      "digest": "sha256:0fa568994ced1f085ad3c15a0dd5473b5741a83eb49c741c0770cbaef73f45a6",
+      "size_in_bytes": 73892198
+    },
+    {
+      "name": "abi2-android-sdk-021-replay-api35-16k-x86_64",
+      "id": 17060394553,
+      "digest": "sha256:d578c60108b7c5a06eb6fe2038c8a95eb507ef9bf78075e8079cef2a59310a09",
+      "size_in_bytes": 1180
+    },
+    {
+      "name": "abi2-android-sdk-021-replay-api23-4k-x86_64",
+      "id": 17060059938,
+      "digest": "sha256:5c8d2e2f161a2986c07e9d49d2e7773a144fdd00321332c514b0228646a102da",
+      "size_in_bytes": 1178
+    },
+    {
+      "name": "android-sdk-021-modules.zip",
+      "id": 17059483065,
+      "digest": "sha256:1e1cbb67ee9bb95a1f5e4a8cdc899055c38db0fe3f2bdbac7cac3ac7123d91e4",
+      "size_in_bytes": 220283231
+    },
+    {
+      "name": "android-sdk-021-gradle-preparation",
+      "id": 17059452949,
+      "digest": "sha256:9bc678f96b8b41fdc4fbfd2b6789d0b62a0833051e5486b2492e3b397e9de28b",
+      "size_in_bytes": 63712
+    },
+    {
+      "name": "abi2-android-sdk-021-aar",
+      "id": 17057169959,
+      "digest": "sha256:14d1dad6ea60447b1d169e89e6ae3328415a8056c102f18daed0ab1b597d2f21",
+      "size_in_bytes": 6637594
+    }
+  ]
+}

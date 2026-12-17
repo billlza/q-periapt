@@ -1,0 +1,10 @@
+clang -O2 -fsanitize=undefined -fno-sanitize-recover=all
+PASS index 96 value -12127, full polynomial and cache match
+PASS index 96 value 12127, full polynomial and cache match
+PASS index 248 value -16117, full polynomial and cache match
+PASS index 248 value 16117, full polynomial and cache match
+clang -O3
+PASS index 96 value -12127, full polynomial and cache match
+PASS index 96 value 12127, full polynomial and cache match
+PASS index 248 value -16117, full polynomial and cache match
+PASS index 248 value 16117, full polynomial and cache match

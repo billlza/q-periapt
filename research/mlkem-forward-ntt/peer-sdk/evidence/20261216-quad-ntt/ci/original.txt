@@ -1,0 +1,9 @@
+https://github.com/billlza/q-periapt/actions/runs/49936969986/job/153914892423
+7e2f205869186118f312333bacb51e61c0dea88f
+bash artifact/ci_apt.sh -p libssl-dev pkg-config
+APT sources: primary-only=https://archive.ubuntu.com/ubuntu; suite=noble; architecture=amd64
+Err:1 https://archive.ubuntu.com/ubuntu noble InRelease
+  Temporary failure resolving 'archive.ubuntu.com'
+E: Failed to fetch https://archive.ubuntu.com/ubuntu/dists/noble/InRelease  Temporary failure resolving 'archive.ubuntu.com'
+E: Some index files failed to download. They have been ignored, or old ones used instead.
+##[error]Process completed with exit code 100.

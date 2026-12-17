@@ -1,0 +1,121 @@
+diff --git a/artifact/rust_publish_contract.py b/artifact/rust_publish_contract.py
+--- a/artifact/rust_publish_contract.py
++++ b/artifact/rust_publish_contract.py
+@@ -2969,7 +2969,7 @@ class MlKemArchiveContract:
+     "src/mlkem_bridge.h": "5ed91c66358fcc1976293f7bc4098ba358eedde6818071499a94f8f5e14a4ab9",
+     "src/peer_inverse.h": "14ab7f89b1597e4a5bb8d88099b0ae708ff33a9cb8e53018f5cf3612ca47c1be",
+     "src/peer_pack.h": "5bc2b7f01d198ef44cbebf0b2e70273b883b04c77758f0b39570f5cee98af193",
+-    "src/portable_one_shot.h": "8a4864e24954e611a6e5106e49709fce1dd0ead0793d9965f72fc87e356555bb",
++    "src/portable_one_shot.h": "643ad2033d812db9cc941e84d1653f5266d6fd68e7aff0edb32a336bbc2ef361",
+     "src/prepared_peer.h": "ff215a8f65da2daa611a51796a863a62dfa4fc9e8de4b54071eebd8a7c1bc9a1",
+     "src/raw.rs": "1e25f9a2c9d59b5bb30f6428976fd4c9aaa1f404b3077a9981870ef493456c8b",
+     "src/tests.rs": "68ce1c6e540c892cb738b726a37a54fe3d54676e2a6bdc1dbef11a7f5de7923d",
+diff --git a/crates/q-periapt-mlkem-native-sys/README.md b/crates/q-periapt-mlkem-native-sys/README.md
+--- a/crates/q-periapt-mlkem-native-sys/README.md
++++ b/crates/q-periapt-mlkem-native-sys/README.md
+@@ -29,8 +29,10 @@ is required. The active ID for this configuration is
+ On other targets and in AVX2 or AVX-512 dispatch builds, the original
+ implementation takes precedence. Verify the active ID before measuring.
+ 
+-The bridge checks key canonicality, unpacks the public vector and computes
+-the transposed matrix from the public seed. The arithmetic, noise sampling,
++The bridge unpacks the public vector once and checks all 768 coefficients
++before using them. For each 12-bit coefficient x, bit 12 of x + 767 is set
++exactly when x is at least 3329. The check covers only the vector. The
++last 32 bytes are the seed for the transposed public matrix. The arithmetic, noise sampling,
+ encoding and workspace cleanup are shared with prepared encapsulation.
+ Key generation, decapsulation and the 512 and 1024 parameter sets keep
+ their upstream entry points. The candidate still needs binary timing
+diff --git a/crates/q-periapt-mlkem-native-sys/src/portable_one_shot.h b/crates/q-periapt-mlkem-native-sys/src/portable_one_shot.h
+--- a/crates/q-periapt-mlkem-native-sys/src/portable_one_shot.h
++++ b/crates/q-periapt-mlkem-native-sys/src/portable_one_shot.h
+@@ -72,9 +72,18 @@ static int qpn_portable_one_shot(uint8_t ct[1088], uint8_t ss[32],
+     mlk_polymat matrix;
+     mlk_polyvec public_vector;
+     uint8_t rho[32], digest[32];
+-    int rc = mlk_kem_check_pk(pk, NULL);
+-    if (rc != 0) return rc;
+-    MLK_ADD_PARAM_SET(mlk_unpack_pk)(&public_vector, rho, pk);
++    /* The portable 12-bit decode yields values in [0,4095]. The sum
++     * with 4096 - 3329 fits 13 bits. Its bit 12 detects x >= 3329.
++     * Fold all coefficients before branching. The last 32 bytes are rho. */
++    unsigned bad = 0;
++    mlk_polyvec_frombytes(&public_vector, pk);
++    for (unsigned i = 0; i < 3; ++i) {
++        for (unsigned j = 0; j < 256; ++j) {
++            bad |= (unsigned)public_vector.vec[i].coeffs[j] + 767u;
++        }
++    }
++    if ((bad >> 12) != 0) return MLK_ERR_INVALID_PK;
++    mlk_memcpy(rho, pk + 1152, 32);
+     qpn_public_matrix(&matrix, rho);
+     mlk_hash_h(digest, pk, 1184);
+     return qpn_peer_encrypt(ct, ss, &matrix, &public_vector, digest, m);
+diff --git a/crates/q-periapt-sdk/README.md b/crates/q-periapt-sdk/README.md
+--- a/crates/q-periapt-sdk/README.md
++++ b/crates/q-periapt-sdk/README.md
+@@ -61,6 +61,25 @@ identifies the published package bytes and their qualification evidence.
+ - [Proofs, performance results and reproduction entry points](https://github.com/billlza/q-periapt/blob/main/docs/EVIDENCE_INDEX.md)
+ - [Changelog](https://github.com/billlza/q-periapt/blob/main/CHANGELOG.md)
+ 
++## One-time recipients in the 0.3 development checkout
++
++The existing `runtime.encapsulate(peer, context)` call accepts an encoded
++recipient without creating or retaining a prepared peer. For a local build
++on `x86_64-unknown-linux-gnu` using portable C, add `portable-one-shot` to
++the SDK dependency's Cargo features. For example, from the workspace root
++you can test that configuration with
++
++```sh
++cargo test --locked --release -p q-periapt-sdk --features portable-one-shot
++```
++
++This opt-in path decodes an ML-KEM-768 public key once and checks every
++coefficient before using it. Invalid encodings remain errors. It needs
++no new caller state. On other targets, or when either x86 dispatch
++feature is enabled, the existing implementation keeps precedence.
++For a key the application is allowed to use repeatedly, see the setup
++and lifetime tradeoffs below.
++
+ ## Optional prepared peers in the 0.3 development checkout
+ 
+ Enable the `prepared-peer` Cargo feature on the local SDK dependency. Keep the ordinary `runtime.encapsulate(peer, context)` call for one-time recipients. A prepared peer borrows both the runtime and the exact encoded public key. Use it only where the application protocol already permits repeated use of that recipient key. Use a fresh peer object after a key change.
+diff --git a/research/mlkem-forward-ntt/peer-sdk/check.c b/research/mlkem-forward-ntt/peer-sdk/check.c
+--- a/research/mlkem-forward-ntt/peer-sdk/check.c
++++ b/research/mlkem-forward-ntt/peer-sdk/check.c
+@@ -104,9 +104,35 @@ static int check_inverse(void)
+     return 0;
+ }
+ 
++/* Probe both nibbles of every coefficient pair. Use 0xff in the
++ * matrix seed to detect an accidental extension of the modulus scan. */
++static int check_encoded_boundaries(void)
++{
++    static const unsigned values[] = {0, 3328, 3329, 4095};
++    uint8_t key[1184] = {0}, coins[32] = {0}, a[1120], b[1120];
++    memset(key + 1152, 0xff, 32);
++    for (unsigned i = 0; i < 768; ++i) {
++        uint8_t *p = key + 3 * (i / 2);
++        for (unsigned j = 0; j < 4; ++j) {
++            const unsigned x = values[j] << (12 * (i % 2));
++            p[0] = (uint8_t)x;
++            p[1] = (uint8_t)(x >> 8);
++            p[2] = (uint8_t)(x >> 16);
++            const int expected = values[j] < 3329 ? 0 : -4;
++            REQUIRE(QPN_MLKEM_INTERNAL(768_enc_derand)(a, a + 1088, key, coins) == expected);
++            REQUIRE(QPN_MLKEM_BRIDGE(768_encapsulate_derand)(b, b + 1088, key, coins) == expected);
++            if (expected == 0) REQUIRE(memcmp(a, b, sizeof(a)) == 0);
++        }
++        memset(p, 0, 3);
++    }
++    puts("PASS 768 public coefficient positions x 4 boundary values against upstream");
++    return 0;
++}
++
+ int main(void)
+ {
+     REQUIRE(check_inverse() == 0);
++    REQUIRE(check_encoded_boundaries() == 0);
+     int16_t p[256];
+     uint8_t buf[320], pk[1184], ctx[6176], m[32], a[1120], b[1120];
+     for (int32_t base = -32768; base < 32768; base += 256) {
