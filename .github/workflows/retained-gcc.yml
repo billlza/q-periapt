@@ -22,7 +22,13 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          path: probes
+          persist-credentials: false
+          sparse-checkout: research/mlkem-forward-ntt/peer-sdk/retained-byte
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
           path: B
+          ref: 2e70494e3926d38ba8df923c8da354f8cb88aac8
           persist-credentials: false
           filter: blob:none
           sparse-checkout-cone-mode: false
@@ -33,7 +39,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           path: A
-          ref: 60be64ce33230a27ef57b82713435d9bf0431c18
+          ref: 51c28227096e2b8e417be0aae60749e24f01afe4
           persist-credentials: false
           filter: blob:none
           sparse-checkout-cone-mode: false
@@ -44,7 +50,7 @@ jobs:
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
           toolchain: 1.98.1
-          components: rustfmt
+          components: rustfmt,clippy
       - name: Use the SDK portable provider through its actual musl target
         run: |
           test "$(uname -m)" = aarch64
@@ -58,8 +64,9 @@ jobs:
       - name: Verify the two release providers and replay their independent comparisons
         run: |
           set -euo pipefail
-          test "$(git -C B rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git -C A rev-parse HEAD)" = 60be64ce33230a27ef57b82713435d9bf0431c18
+          test "$(git -C probes rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C B rev-parse HEAD)" = 2e70494e3926d38ba8df923c8da354f8cb88aac8
+          test "$(git -C A rev-parse HEAD)" = 51c28227096e2b8e417be0aae60749e24f01afe4
           d=research/mlkem-forward-ntt/peer-sdk/provider-comparison
           diff -qr A/$d B/$d
           (cd B && cargo fmt -p q-periapt-backends -p q-periapt-mlkem-native-sys -p q-periapt-sdk -- --check)
@@ -78,6 +85,10 @@ jobs:
           sha256sum A/$n/prepared_peer.h B/$n/prepared_peer.h
           (cd B && python3 -ISB research/mlkem-forward-ntt/peer-sdk/check.py .)
           (cd B && cargo test --locked --release -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features prepared-peer,portable-one-shot)
+          (cd B && cargo test --locked --release -p q-periapt-mlkem-native-sys --features prepared-peer)
+          (cd B && cargo test --locked --release -p q-periapt-mlkem-native-sys --features aarch64-one-shot)
+          (cd B && cargo test --locked --release -p q-periapt-mlkem-native-sys --features portable-one-shot,aarch64-one-shot)
+          (cd B && cargo clippy --locked --release -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features portable-one-shot --all-targets -- -D warnings)
           modes=(${{ matrix.profile }})
           for mode in "${modes[@]}"; do
             o="$RUNNER_TEMP/results/$mode"
@@ -94,7 +105,7 @@ jobs:
             cc --version > "$o/sdk-cc.txt"
             n=crates/q-periapt-mlkem-native-sys/src
             cp B/$n/{prepared_peer,portable_one_shot}.h "$RUNNER_TEMP/"
-            p=B/research/mlkem-forward-ntt/peer-sdk/retained-byte
+            p=probes/research/mlkem-forward-ntt/peer-sdk/retained-byte
             cp "$p/"{unit.c,bench.py} "$RUNNER_TEMP/"
             python3 -ISB "$RUNNER_TEMP/bench.py" A clang "$o/clang" AB
             probes=(gcc)
@@ -104,9 +115,11 @@ jobs:
                 python3 -ISB "$RUNNER_TEMP/bench.py" A "$cc" "$o/$cc/$order" "$order" | tee "$o/$cc/$order.txt"
               done
             done
-            for side in A B; do
+            for side in A B D; do
               (
-                cd "$side"
+                origin=$side
+                if [[ "$side" == D ]]; then origin=B; mode=musl; fi
+                cd "$origin"
                 export RUNNER_TEMP="$RUNNER_TEMP/$mode/$side"
                 mkdir -p "$RUNNER_TEMP/results"
                 sha256sum crates/q-periapt-sdk/src/lib.rs > "$o/$side-lib.txt"
@@ -125,17 +138,27 @@ jobs:
                 fi
               )
             done
-            i=0
-            for side in A B B A B A A B; do
-              i=$(( ${i:-0} + 1 ))
-              b=$(cut -d ' ' -f3- "$o/$side/comparison.sha256")
-              sha256sum -c "$o/$side/comparison.sha256"
-              slot="$o/$i-$side"
-              mkdir "$slot"
-              cp "$o/$side/release.log" "$slot/"
-              "$b" tests::comparison::compare_providers --exact --nocapture > "$slot/pairs.log"
-              python3 -ISB "$side/$d/verify.py" "$slot" "$mode" | tee "$slot/summary.txt"
-              sha256sum -c "$o/$side/comparison.sha256"
+            cmp "$o/A/release.log" "$o/B/release.log"
+            cmp "$o/B.txt" "$o/D.txt"
+            cmp "$o/B/inputs.sha256" "$o/D/inputs.sha256"
+            grep -Fx 'RELEASE,mlkem-native-2.1.0/portable-c+qp-768-one-shot,16,512,256,768' "$o/B/release.log"
+            grep -Fx 'RELEASE,mlkem-native-2.1.0/portable-c,16,512,256,768' "$o/D/release.log"
+            for group in sampler provider; do
+              i=0
+              for side in A B B A B A A B; do
+                i=$(( ${i:-0} + 1 ))
+                label=$side
+                mode=opt
+                if [[ "$side" == A && "$group" == provider ]]; then side=D; mode=musl; fi
+                b=$(cut -d ' ' -f3- "$o/$side/comparison.sha256")
+                sha256sum -c "$o/$side/comparison.sha256"
+                slot="$o/$group/$i-$label"
+                mkdir -p "$slot"
+                cp "$o/$side/release.log" "$slot/"
+                "$b" tests::comparison::compare_providers --exact --nocapture > "$slot/pairs.log"
+                python3 -ISB "B/$d/verify.py" "$slot" "$mode" | tee "$slot/summary.txt"
+                sha256sum -c "$o/$side/comparison.sha256"
+              done
             done
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
