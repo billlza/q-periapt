@@ -1,0 +1,51 @@
+name: Verify SSE2 ML-KEM-768 peer arithmetic and measure fresh and reused calls
+on:
+  push:
+    branches: [research/030-sse2-peer-f6f39e8b]
+permissions:
+  contents: read
+jobs:
+  paired:
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [ubuntu-22.04, ubuntu-24.04]
+        cc: [gcc, clang]
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            crates/q-periapt-mlkem-native-sys
+            crates/q-periapt-backends/vectors
+            research/mlkem-forward-ntt/peer-sdk/sse2-study
+      - name: Verify C outputs and retain balanced timings
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          n=crates/q-periapt-mlkem-native-sys/src
+          p=research/mlkem-forward-ntt/peer-sdk/sse2-study
+          o="$RUNNER_TEMP/results"
+          mkdir "$o"
+          git rev-parse HEAD HEAD^{tree} > "$o/revisions.txt"
+          lscpu > "$o/cpu.txt"
+          test "$(sha256sum "$n/prepared_peer.h" | cut -c1-64)" = 4dce5313f15cdd300da3359f5934b97579bea2ee7b532b3c3d3625f7d821e6cb
+          test "$(sha256sum "$n/peer_inverse.h" | cut -c1-64)" = 1c7fe419b1c62dcddcfb6ce90699a142649eebb7890b2bbcfbdcc85983c655e9
+          cp "$n/portable_one_shot.h" "$p/"
+          cc=${{ matrix.cc }}
+          python3 -ISB "$p/check.py" . "$cc" | tee "$o/check.txt"
+          for order in AB BA; do
+            python3 -ISB "$p/bench.py" . "$cc" "$o/$order" "$order" | tee "$o/$order.txt"
+          done
+          (cd "$o" && sha256sum *.txt */*.txt */*.json > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: sse2-study-${{ matrix.host }}-${{ matrix.cc }}
+          path: ${{ runner.temp }}/results
+          retention-days: 90
+          if-no-files-found: error
