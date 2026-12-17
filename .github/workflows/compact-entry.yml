@@ -1,0 +1,39 @@
+name: Verify the Compact public point and 128 table entry bounds
+on:
+  push:
+    branches: [research/030-compact-entry-7d07a3fd]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+            /research/sdk-alpha1/evidence/20261013-swift-policy-credential/HOST_CAPTURE.zip
+      - name: Bind the source model to the workspace and the exact dependency
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          p=research/mlkem-forward-ntt/peer-sdk/compact-dataflow
+          mkdir "$RUNNER_TEMP/checks"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/checks/revision.txt"
+          curl -fsS --retry 3 --proto '=https' https://static.crates.io/crates/curve25519-dalek/curve25519-dalek-5.1.0.crate -o "$RUNNER_TEMP/dalek.crate"
+          for f in entry bounds; do
+            python3 -ISB "$p/$f.py" . "$RUNNER_TEMP/dalek.crate" | tee "$RUNNER_TEMP/checks/$f.log"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: entry-and-multiplication
+          path: ${{ runner.temp }}/checks
+          retention-days: 90
+          if-no-files-found: error
