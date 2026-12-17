@@ -1,0 +1,53 @@
+name: Validate the submitted APT helper and forward NTT endpoints
+on:
+  push:
+    branches: [research/030-verify-105697bc]
+    paths: [.github/workflows/verify-endpoints.yml]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout: |
+            .github/workflows
+            artifact/ci_apt.sh
+            artifact/test_ci_apt.py
+            crates/q-periapt-mlkem-native-sys
+            research/mlkem-forward-ntt/peer-sdk/forward-endpoints
+          sparse-checkout-cone-mode: false
+      - name: Run both compilers against the pinned upstream source
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "105697bc0cfb07b3fb472841e163d20841ab9c42"
+          git diff --exit-code HEAD^ HEAD -- artifact crates .github/workflows/reference-account.yml
+          git rev-parse HEAD HEAD^
+          d=research/mlkem-forward-ntt/peer-sdk/forward-endpoints
+          python3 -ISB "$d/ntt/bounds.py" | cmp "$d/ntt/bounds.json" -
+          for cc in gcc clang; do
+            python3 -ISB "$d/ntt/check_bounds.py" . "$cc" | tee "$RUNNER_TEMP/$cc.log"
+          done
+      - name: Exercise APT command dispatch and signed local repositories
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          bash -n artifact/ci_apt.sh
+          sha256sum artifact/ci_apt.sh artifact/test_ci_apt.py
+          python3 -ISB -Werror artifact/test_ci_apt.py -v 2>&1 | tee "$RUNNER_TEMP/apt.log"
+          grep -Fx OK "$RUNNER_TEMP/apt.log"
+          grep -E '^Ran 19 tests in ' "$RUNNER_TEMP/apt.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: apt-and-endpoints-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/apt.log
+            ${{ runner.temp }}/gcc.log
+            ${{ runner.temp }}/clang.log
+          if-no-files-found: error
+          retention-days: 90
