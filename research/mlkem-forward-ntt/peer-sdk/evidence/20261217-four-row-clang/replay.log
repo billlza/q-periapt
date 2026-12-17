@@ -13,4 +13,6 @@ verified 17175160305 clang23-peer-archive-1
 verified 17175089125 clang23-peer-archive-1
 verified 17176295433 cbd2-sdk-clang-23-2
 verified 17176716085 cbd2-sdk-clang-18-2
-PASS 63 SDK summaries and 104 C summaries
+verified 17176687689 cbd2-sdk-clang-23-1
+verified 17175669225 cbd2-sdk-clang-18-1
+PASS 77 SDK summaries and 120 C summaries

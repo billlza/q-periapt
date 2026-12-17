@@ -123,7 +123,7 @@ for item in json.loads((ROOT/'manifest.json').read_bytes()):
             raise ValueError(path)
     print('verified',item['artifact'],item['name'])
 replicas={r['series'] for r in sdk_rows if r['series'].startswith('cbd2-sdk-')}
-check({'cbd2-sdk-clang-23-2','cbd2-sdk-clang-18-2'}<=replicas,'missing integrated sample')
+check({f'cbd2-sdk-clang-{c}-{i}' for c in (18,23) for i in (1,2)}==replicas,'missing integrated sample')
 check(len(sdk_rows)==49+7*len(replicas) and len(ctable)==88+8*len(replicas),'matrix incomplete')
 check(len(slots)==8*len(sdk_rows) and len(strata)==2*len(slots),'missing process')
 for a,b in [('17172047792','17175160305')]:

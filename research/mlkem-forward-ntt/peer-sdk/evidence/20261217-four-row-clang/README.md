@@ -8,10 +8,12 @@ Each cell is a percentage reduction in elapsed time. The two C columns give AB /
 
 | Compiler, replica and processor | One-shot C | Prepared C | SDK | Control | Normalized SDK |
 | --- | ---: | ---: | ---: | ---: | ---: |
+| Clang 18, replica 1, AMD EPYC 7763 | 1.63% / 1.63% | 5.13% / 5.15% | 0.753% | 0.475% | 0.296% |
 | Clang 18, replica 2, Xeon 6973P-C | 2.89% / 3.02% | 6.36% / 6.74% | -7.274% | -5.816% | -0.025% |
+| Clang 23, replica 1, AMD EPYC 9V45 | 0.76% / 0.76% | 3.74% / 3.89% | -0.271% | -0.671% | 0.258% |
 | Clang 23, replica 2, AMD EPYC 7763 | 1.42% / 1.48% | 4.18% / 3.21% | 0.218% | -0.111% | 0.342% |
 
-This snapshot includes 2 of four scheduled comparisons. The remaining comparisons had no published sample at capture time. On Xeon 6973P-C with Clang 18 replica 2, Q-Periapt rose from 67.449 to 72.355 µs and the control rose from 70.674 to 74.784 µs. The raw time increased in both execution orders. The normalized difference was only −0.025%. These estimators use different aggregation orders. The simultaneous variation of the control complicates attribution. Keep both observations and leave the sampler in draft until the SDK effect is reproducible.
+All four jobs passed. The candidate won 687 of 768 one-shot C blocks and 734 of 768 prepared C blocks. Median reductions range from 0.76 to 3.02% and 3.21 to 6.74%, respectively. Both within-block timing orders favoured the candidate in all eight load-order cells for each task. For direct_rc, both EPYC 7763 jobs improved and the other two jobs slowed down. Compact normalized reductions ranged from 0.34 to 1.04%, with one raw regression in the four jobs. On Xeon 6973P-C with Clang 18 replica 2, Q-Periapt rose from 67.449 to 72.355 µs and the control rose from 70.674 to 74.784 µs. The raw time increased in both execution orders. The normalized difference was only −0.025%. These estimators use different aggregation orders. The simultaneous variation of the control complicates attribution. The other Clang 18 job ran on a different CPU model. The SDK result remains mixed. Keep the sampler in draft.
 
 The replay command for this directory is `python3 -B replay.py`. See `processes.csv` for every SDK timing slot and reference median.
 

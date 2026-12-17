@@ -118,5 +118,21 @@
     "size_in_bytes": 151139,
     "digest": "sha256:6ca6f9f1661a4b1869ade6bc96bc45aba7beca6a8200fddeca83eb6182d6514a",
     "link": "https://github.com/billlza/q-periapt/actions/runs/50179554618/artifacts/17176716085"
+  },
+  {
+    "run": 50179554618,
+    "artifact": 17176687689,
+    "name": "cbd2-sdk-clang-23-1",
+    "size_in_bytes": 148650,
+    "digest": "sha256:01fe395fb7d56420a48cc67d4e8cc1ef276fadd81b6718826d769a1177145a17",
+    "link": "https://github.com/billlza/q-periapt/actions/runs/50179554618/artifacts/17176687689"
+  },
+  {
+    "run": 50179554618,
+    "artifact": 17175669225,
+    "name": "cbd2-sdk-clang-18-1",
+    "size_in_bytes": 148380,
+    "digest": "sha256:6c68c29506f2f98e661e6236ec48f5d35535ddb3648b1dd20be020186dac6fd8",
+    "link": "https://github.com/billlza/q-periapt/actions/runs/50179554618/artifacts/17175669225"
   }
 ]
