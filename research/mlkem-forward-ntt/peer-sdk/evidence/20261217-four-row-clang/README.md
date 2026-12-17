@@ -1,4 +1,21 @@
-# Clang noise sampler, workflow fix and compiler study
+# Compiler and sampler timings
+
+## Release SDK follow-up
+
+[Clang 23.1.8 Cargo qualification](https://github.com/billlza/q-periapt/actions/runs/50179476636/job/154748268207) passed on tree `4700ad2abd7f94a7dc539f223e27d77b49243213`. Checks included 65,536 byte pairs at 64 word offsets, 25 ACVP vectors, 12,800 three-way outputs, 25 noncanonical keys, 62 Rust unit test executions and eight doctests. The [timing job](https://github.com/billlza/q-periapt/actions/runs/50179554618) compares #272 at `5ef46f98` with #273 at `53d13397`. [The timing commit](https://github.com/billlza/q-periapt/compare/53d133970739b3e00c47201d49ad02711e801219...5d7f864980591fc63d9c9932815c0a6ddf838583) adds only the workflow and two harness files. Of the three measured headers, only prepared_peer.h changes. Its SHA-256 matches the packaged sampler.
+
+Each cell is a percentage reduction in elapsed time. The two C columns give AB / BA load order medians. The last three columns use the complete ContextBound SDK direct_rc case, its paired RustCrypto control, and the per-block Q-Periapt to control ratio. Negative values indicate higher time or a higher ratio.
+
+| Compiler, replica and processor | One-shot C | Prepared C | SDK | Control | Normalized SDK |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Clang 18, replica 2, Xeon 6973P-C | 2.89% / 3.02% | 6.36% / 6.74% | -7.274% | -5.816% | -0.025% |
+| Clang 23, replica 2, AMD EPYC 7763 | 1.42% / 1.48% | 4.18% / 3.21% | 0.218% | -0.111% | 0.342% |
+
+This snapshot includes 2 of four scheduled comparisons. The remaining comparisons had no published sample at capture time. On Xeon 6973P-C with Clang 18 replica 2, Q-Periapt rose from 67.449 to 72.355 µs and the control rose from 70.674 to 74.784 µs. The raw time increased in both execution orders. The normalized difference was only −0.025%. These estimators use different aggregation orders. The simultaneous variation of the control complicates attribution. Keep both observations and leave the sampler in draft until the SDK effect is reproducible.
+
+The replay command for this directory is `python3 -B replay.py`. See `processes.csv` for every SDK timing slot and reference median.
+
+## Clang noise sampler, workflow fix and compiler study
 
 The first eight archives describe [#272](https://github.com/billlza/q-periapt/pull/272). Three additional [scheduling archives](https://github.com/billlza/q-periapt/actions/runs/50177827556) compare each isolated change with that exact C implementation. The [second Clang 23 qualification](https://github.com/billlza/q-periapt/actions/runs/50179120728/job/154747049818) is the workflow correction on 5ef46f98. The original run and the corrected run produced identical archive and consumer SHA-256 values.
 
@@ -23,7 +40,7 @@ For the original five four-row jobs, select the `products-sdk` series in `provid
 
 ## What the timings measure
 
-In `c.csv`, each row represents 96 blocks with four passes and 64 operations per pass. The two shared library load orders AB and BA use distinct public test data. Each block alternates ABBA or BAAB timing order. The saving is the median of 100 × (1 − B/A) over paired blocks. The two order columns separate that median by timing order. All 960 prepared encapsulation blocks favoured B. The ten placement medians ranged from 14.55% to 22.77% for application of a prepared peer, and 2.65% to 8.34% for one-shot encapsulation.
+In `c.csv`, each row represents 96 blocks with four passes and 64 operations per pass. The two shared library load orders AB and BA use distinct public test data. Each block alternates ABBA or BAAB timing order. The saving is the median of 100 × (1 − B/A) over paired blocks. The two order columns separate that median by timing order. For the five four-row product jobs, all 960 prepared encapsulation blocks favoured B. The ten placement medians ranged from 14.55% to 22.77% for application of a prepared peer, and 2.65% to 8.34% for one-shot encapsulation.
 
 In `sdk.csv`, A and B denote builds. Each independent process compares its own Q-Periapt path with the reference on the same public inputs. The two preliminary A and B checks are replayed and excluded from timing estimates. The eight timed processes follow ABBA then BAAB. Each process has 448 paired blocks and 73,728 timed operations across seven workloads. For each workload, take the median Q-Periapt time per process across both seeds and the average of the four medians per build. The reduction is 100 × (1 − mean_B/mean_A). The order columns repeat this separately for the two groups of four. The normalized column applies the same rule to within-block ratios to the reference. The last two columns average each build's four process medians of the percentage saving versus its reference. Host and order sensitivity matter. These are shared workers, with two Clang 18 replicas on the same CPU model.
 

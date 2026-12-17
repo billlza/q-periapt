@@ -1,0 +1,505 @@
+series,host,slot,task,qp_us,reference_us,ratio_median,blocks
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,1-A,kem_rc,15.9493867,16.9240742,0.941323625,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,1-A,direct_rc,71.0285547,72.0110859,0.986731477,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,1-A,kem_lc,15.956207,17.0819922,0.929526708,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,1-A,direct_lc,71.0007656,72.7199922,0.975922403,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,1-A,warm_rc,62.2713281,66.4271406,0.936586891,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,1-A,compact_rc,41.6124609,45.7016719,0.910087548,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,1-A,full_rc,36.6457734,40.8336641,0.897344805,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,2-B,kem_rc,15.2239883,16.9720781,0.896006863,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,2-B,direct_rc,70.3470547,71.994625,0.977581167,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,2-B,kem_lc,15.2216562,17.1151641,0.890298042,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,2-B,direct_lc,70.3065391,72.1685313,0.973893551,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,2-B,warm_rc,61.6489844,66.0660781,0.933085329,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,2-B,compact_rc,41.0547344,45.2311328,0.907212106,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,2-B,full_rc,36.1141484,40.4956406,0.8929583,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,3-B,kem_rc,15.2866719,16.9673945,0.897491246,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,3-B,direct_rc,70.2816406,71.8857187,0.977519125,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,3-B,kem_lc,15.3099844,17.1351992,0.891130074,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,3-B,direct_lc,70.1993047,72.1241484,0.974272819,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,3-B,warm_rc,61.6561641,66.1339609,0.932451979,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,3-B,compact_rc,41.0115313,45.2533047,0.905749577,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,3-B,full_rc,36.1237656,40.5323203,0.892147691,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,4-A,kem_rc,15.988043,16.9305352,0.942493574,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,4-A,direct_rc,71.087875,72.0213437,0.986173034,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,4-A,kem_lc,15.960168,17.1156641,0.933942523,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,4-A,direct_lc,71.2043828,72.9244531,0.978091048,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,4-A,warm_rc,62.3945078,66.51575,0.938322844,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,4-A,compact_rc,41.7177969,45.6550703,0.912287024,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,4-A,full_rc,36.8657422,40.8779375,0.900263489,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,5-B,kem_rc,15.2807969,16.9943125,0.900897529,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,5-B,direct_rc,70.3755938,71.9877031,0.978059662,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,5-B,kem_lc,15.273918,17.1840859,0.892353315,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,5-B,direct_lc,70.3755938,72.2553828,0.975224389,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,5-B,warm_rc,61.7566484,66.1105937,0.934151757,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,5-B,compact_rc,41.0516641,45.3904141,0.904805354,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,5-B,full_rc,36.1657266,40.4962578,0.893173632,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,6-A,kem_rc,15.9774492,16.9198437,0.944991391,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,6-A,direct_rc,71.0909531,72.0878281,0.987444946,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,6-A,kem_lc,15.9317656,17.0864492,0.933194255,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,6-A,direct_lc,71.0729453,72.7748438,0.97662581,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,6-A,warm_rc,62.4367734,66.5903437,0.937961646,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,6-A,compact_rc,41.7055391,45.7315391,0.911299988,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,6-A,full_rc,36.7581953,40.8634609,0.896846899,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,7-A,kem_rc,16.0033477,16.9497109,0.942398954,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,7-A,direct_rc,71.1546875,72.1121484,0.987658438,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,7-A,kem_lc,15.9461406,17.1308906,0.934291471,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,7-A,direct_lc,71.1788437,72.8505,0.977144459,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,7-A,warm_rc,62.4178047,66.4966797,0.939274843,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,7-A,compact_rc,41.8271953,45.7934453,0.911614924,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,7-A,full_rc,36.7489922,40.9679687,0.898108261,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,8-B,kem_rc,15.2446055,17.006457,0.899123292,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,8-B,direct_rc,70.2968125,71.8684844,0.978254977,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,8-B,kem_lc,15.2834336,17.17175,0.889719026,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,8-B,direct_lc,70.3104531,72.2452031,0.973784246,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,8-B,warm_rc,61.6632031,66.0873906,0.933056541,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,8-B,compact_rc,40.9957891,45.2834922,0.906161275,64
+clang-18-vs-23-sdk-1,Intel(R) Xeon(R) 6975P-C,8-B,full_rc,36.0721016,40.5507891,0.889883906,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,1-A,kem_rc,20.7165586,28.8987148,0.717664717,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,1-A,direct_rc,106.4699297,115.3092656,0.924108687,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,1-A,kem_lc,20.7425742,21.3449922,0.974054416,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,1-A,direct_lc,106.3791328,107.0705859,0.994060813,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,1-A,warm_rc,93.8380469,102.7060938,0.913846206,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,1-A,compact_rc,57.8627891,66.2987031,0.872524107,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,1-A,full_rc,52.1485938,60.7802734,0.858068969,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,2-B,kem_rc,19.8318555,28.8651758,0.687276654,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,2-B,direct_rc,104.9430938,115.208375,0.912559155,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,2-B,kem_lc,19.8487187,21.4106914,0.931708039,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,2-B,direct_lc,105.0062422,106.770125,0.984250194,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,2-B,warm_rc,93.1871172,102.7631953,0.906839661,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,2-B,compact_rc,57.2017187,66.4997891,0.860107268,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,2-B,full_rc,51.6271562,60.9966094,0.847726197,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,3-B,kem_rc,19.8471914,29.5013789,0.671365048,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,3-B,direct_rc,105.1085469,115.8891719,0.907714899,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,3-B,kem_lc,19.8491484,21.2242695,0.934162905,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,3-B,direct_lc,105.0084453,106.6724844,0.984706932,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,3-B,warm_rc,93.1893281,102.6562734,0.908752905,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,3-B,compact_rc,57.2444609,66.2186328,0.865007044,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,3-B,full_rc,51.6409766,61.0259687,0.846120267,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,4-A,kem_rc,20.7458672,28.7495547,0.720096815,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,4-A,direct_rc,106.5286641,115.3939609,0.923826493,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,4-A,kem_lc,20.7277852,21.3066367,0.975878661,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,4-A,direct_lc,106.5244453,107.1123828,0.994317892,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,4-A,warm_rc,93.9118516,103.0607578,0.911643353,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,4-A,compact_rc,57.9989219,66.4094844,0.873783253,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,4-A,full_rc,52.1628828,60.4988281,0.862310598,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,5-B,kem_rc,19.8423789,28.682832,0.689563343,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,5-B,direct_rc,105.1196641,114.7824844,0.916476405,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,5-B,kem_lc,19.8705937,21.2355664,0.933833303,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,5-B,direct_lc,105.2920937,106.8136016,0.986041561,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,5-B,warm_rc,93.1911953,102.7621016,0.906962547,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,5-B,compact_rc,57.2808359,66.1869375,0.865086129,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,5-B,full_rc,51.7024453,60.8131484,0.850142074,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,6-A,kem_rc,20.7332695,29.1137344,0.713970317,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,6-A,direct_rc,106.4769766,115.8128672,0.919718145,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,6-A,kem_lc,20.7641445,21.3522344,0.975499269,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,6-A,direct_lc,106.4617109,107.1015156,0.994605172,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,6-A,warm_rc,93.9934219,103.4608047,0.908641793,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,6-A,compact_rc,57.9111641,66.85625,0.86677355,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,6-A,full_rc,52.2175625,61.1068359,0.856168987,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,7-A,kem_rc,20.7259492,29.3133594,0.705153774,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,7-A,direct_rc,106.4573438,116.2551797,0.91644817,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,7-A,kem_lc,20.7981562,21.1758555,0.975973865,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,7-A,direct_lc,106.4055859,107.0881172,0.993663961,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,7-A,warm_rc,93.8656016,103.4966484,0.907051001,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,7-A,compact_rc,57.8800156,66.9303672,0.864809476,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,7-A,full_rc,52.1650234,61.4527813,0.849944692,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,8-B,kem_rc,22.4556953,29.3816797,0.761119158,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,8-B,direct_rc,106.2581875,115.7218906,0.918256903,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,8-B,kem_lc,22.2654258,21.2708281,1.055329582,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,8-B,direct_lc,106.2749375,106.6582969,0.996471997,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,8-B,warm_rc,93.3296641,104.0762266,0.896499878,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,8-B,compact_rc,57.2308203,67.1604609,0.852326851,64
+clang-18-vs-23-sdk-2,AMD EPYC 7763 64-Core Processor,8-B,full_rc,51.7945703,62.1026484,0.834925475,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,1-A,kem_rc,19.7725547,28.275375,0.70036015,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,1-A,direct_rc,104.8579453,113.6680937,0.923531434,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,1-A,kem_lc,19.7738164,21.3030273,0.931086143,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,1-A,direct_lc,104.9111641,106.6803203,0.984073994,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,1-A,warm_rc,92.8529609,101.2041172,0.917733623,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,1-A,compact_rc,56.9310547,65.1702969,0.872373613,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,1-A,full_rc,51.3615547,59.6480703,0.861308791,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,2-B,kem_rc,18.7917148,28.2426602,0.666364396,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,2-B,direct_rc,104.1146953,113.5545859,0.916669405,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,2-B,kem_lc,18.8308516,21.3359375,0.884363628,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,2-B,direct_lc,104.156875,106.5436641,0.977722795,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,2-B,warm_rc,92.0687578,101.3541641,0.907959653,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,2-B,compact_rc,56.276875,65.3736406,0.860543312,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,2-B,full_rc,50.5346406,59.8709766,0.844215598,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,3-B,kem_rc,18.7734375,28.3208438,0.664818953,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,3-B,direct_rc,103.9690156,113.4997891,0.917415089,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,3-B,kem_lc,18.8418398,21.3839883,0.88376959,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,3-B,direct_lc,103.9316016,106.6350781,0.975930575,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,3-B,warm_rc,91.9500078,101.2360391,0.907709597,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,3-B,compact_rc,56.2141797,65.3564922,0.858671915,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,3-B,full_rc,50.5069141,59.8553906,0.844225304,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,4-A,kem_rc,19.789625,28.2544258,0.701868832,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,4-A,direct_rc,105.1369609,113.6920156,0.92457495,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,4-A,kem_lc,19.8035977,21.309207,0.931243036,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,4-A,direct_lc,105.0631562,106.7309453,0.984565421,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,4-A,warm_rc,92.8640547,101.0686094,0.918852788,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,4-A,compact_rc,56.9401406,65.1144844,0.873692243,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,4-A,full_rc,51.3701563,59.6093281,0.861617208,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,5-B,kem_rc,18.8136641,28.2341563,0.665871644,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,5-B,direct_rc,104.0345156,113.7283203,0.916273571,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,5-B,kem_lc,18.8191875,21.3333125,0.884194974,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,5-B,direct_lc,104.1091875,106.6476484,0.976514959,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,5-B,warm_rc,92.0447109,101.3892031,0.907628432,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,5-B,compact_rc,56.2488281,65.3991328,0.859405683,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,5-B,full_rc,50.5094141,59.8769141,0.843841821,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,6-A,kem_rc,19.7317813,28.1895391,0.699502858,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,6-A,direct_rc,104.8906406,113.5870469,0.923933809,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,6-A,kem_lc,19.7457891,21.2577813,0.928889654,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,6-A,direct_lc,104.8830703,106.5637734,0.984800944,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,6-A,warm_rc,92.7790547,101.0190703,0.91851342,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,6-A,compact_rc,56.8804844,65.1250313,0.872017204,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,6-A,full_rc,51.2828828,59.5688437,0.862108374,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,7-A,kem_rc,19.7466992,28.284293,0.701434458,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,7-A,direct_rc,104.8689844,113.5204766,0.92433206,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,7-A,kem_lc,19.7167539,21.297,0.930627515,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,7-A,direct_lc,104.8220156,106.6281094,0.983906729,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,7-A,warm_rc,92.7972344,101.0446797,0.918113381,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,7-A,compact_rc,56.8851953,65.1691172,0.871969394,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,7-A,full_rc,51.3285156,59.6461094,0.861268503,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,8-B,kem_rc,18.7919531,28.2735664,0.664755984,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,8-B,direct_rc,104.1326875,113.6574375,0.916526856,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,8-B,kem_lc,18.8011797,21.3067461,0.885028476,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,8-B,direct_lc,104.1433984,106.6127812,0.977196349,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,8-B,warm_rc,92.0416094,101.4707969,0.907019082,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,8-B,compact_rc,56.2876641,65.4365703,0.861058254,64
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,8-B,full_rc,50.5755625,60.0319062,0.842466932,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,1-A,kem_rc,17.5952266,20.7255508,0.84885187,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,1-A,direct_rc,90.0208125,93.1940859,0.965493462,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,1-A,kem_lc,17.5114727,18.080707,0.968750756,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,1-A,direct_lc,89.9515703,90.7012656,0.99322388,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,1-A,warm_rc,80.7613203,85.9233672,0.94010194,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,1-A,compact_rc,49.569625,54.7182187,0.905472635,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,1-A,full_rc,44.6398672,49.8283672,0.895778584,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,2-B,kem_rc,16.121457,20.6266953,0.778881505,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,2-B,direct_rc,88.5229687,93.1680391,0.950365103,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,2-B,kem_lc,16.1616328,18.2159492,0.889175083,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,2-B,direct_lc,88.5702344,90.6528438,0.977764836,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,2-B,warm_rc,79.2803672,85.8830781,0.923299432,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,2-B,compact_rc,48.0253203,54.6936484,0.877621272,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,2-B,full_rc,43.1432031,49.7730547,0.867562111,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,3-B,kem_rc,16.1067148,20.7705391,0.776630102,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,3-B,direct_rc,88.5506875,93.2062109,0.950145453,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,3-B,kem_lc,16.1508008,18.0941758,0.888983986,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,3-B,direct_lc,88.6473906,90.6173125,0.97730247,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,3-B,warm_rc,79.3285781,86.0113984,0.922914431,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,3-B,compact_rc,48.2326641,54.9797891,0.877187305,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,3-B,full_rc,43.2072031,49.9534687,0.864515648,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,4-A,kem_rc,17.5927344,20.6844375,0.848784611,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,4-A,direct_rc,90.0063359,93.1695234,0.967352948,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,4-A,kem_lc,17.607707,18.2479844,0.967299637,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,4-A,direct_lc,90.0276172,90.7215391,0.992808897,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,4-A,warm_rc,80.7417578,85.8862812,0.93971812,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,4-A,compact_rc,49.4688516,54.7234062,0.904751286,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,4-A,full_rc,44.6035547,49.7498125,0.895477176,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,5-B,kem_rc,16.1168828,20.6778633,0.778168319,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,5-B,direct_rc,88.6729687,93.2577734,0.950060993,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,5-B,kem_lc,16.168875,18.1420156,0.888819678,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,5-B,direct_lc,88.6839141,90.6554219,0.977828068,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,5-B,warm_rc,79.3543984,85.9590391,0.92229679,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,5-B,compact_rc,48.0630313,54.7608672,0.878025898,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,5-B,full_rc,43.1547891,49.8747578,0.865403027,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,6-A,kem_rc,17.5879531,20.6910469,0.847915675,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,6-A,direct_rc,90.0502969,93.1825781,0.966010726,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,6-A,kem_lc,17.5667109,18.0983555,0.969434313,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,6-A,direct_lc,90.09975,90.6573125,0.993357541,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,6-A,warm_rc,80.7090313,85.9453594,0.939997033,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,6-A,compact_rc,49.5371484,54.7987266,0.903856382,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,6-A,full_rc,44.7027656,49.9647422,0.893894682,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,7-A,kem_rc,17.5461289,21.39975,0.820423927,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,7-A,direct_rc,90.0673672,93.9219453,0.958492676,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,7-A,kem_lc,17.5299766,18.1891914,0.968315124,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,7-A,direct_lc,90.0553984,90.6316406,0.993465646,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,7-A,warm_rc,80.6861016,85.8477031,0.939326602,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,7-A,compact_rc,49.4611094,54.7121328,0.904070344,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,7-A,full_rc,44.7403984,49.8655938,0.897237535,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,8-B,kem_rc,16.1475508,20.6978203,0.778134632,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,8-B,direct_rc,88.5863516,93.2229453,0.950300339,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,8-B,kem_lc,16.1762305,18.2107461,0.888302451,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,8-B,direct_lc,88.6200781,90.6447734,0.977805959,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,8-B,warm_rc,79.3003984,86.0205391,0.921348612,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,8-B,compact_rc,48.1020781,54.7377187,0.878397035,64
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,8-B,full_rc,43.1831016,49.8460547,0.866568665,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,1-A,kem_rc,13.5539141,14.8652656,0.912947276,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,1-A,direct_rc,66.6133594,67.8902578,0.980967059,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,1-A,kem_lc,13.4661406,13.2366445,1.016950046,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,1-A,direct_lc,65.4983125,65.2966797,1.003742615,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,1-A,warm_rc,56.8522969,59.9914141,0.949474124,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,1-A,compact_rc,34.9179844,37.9923594,0.919152944,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,1-A,full_rc,32.5322344,35.6655391,0.914851363,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,2-B,kem_rc,12.5565586,14.6070273,0.859458234,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,2-B,direct_rc,64.9089687,66.8941406,0.97127663,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,2-B,kem_lc,12.7515039,13.2477539,0.958374829,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,2-B,direct_lc,65.2401641,65.5870859,0.99272951,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,2-B,warm_rc,57.2352266,61.0803047,0.936363372,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,2-B,compact_rc,34.292875,37.9231172,0.898757973,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,2-B,full_rc,31.3827109,35.223875,0.892384952,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,3-B,kem_rc,12.4044531,14.4664648,0.859065219,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,3-B,direct_rc,63.7595,65.8405156,0.970281422,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,3-B,kem_lc,12.8041211,13.3681328,0.958236601,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,3-B,direct_lc,66.0739062,66.5491719,0.991972811,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,3-B,warm_rc,57.2885937,61.3337344,0.934450372,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,3-B,compact_rc,33.912625,37.8460312,0.895647793,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,3-B,full_rc,32.1572266,36.2019141,0.888843268,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,4-A,kem_rc,13.4993047,14.8076406,0.91257988,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,4-A,direct_rc,66.7665156,68.0432031,0.981911224,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,4-A,kem_lc,13.3331563,13.1073047,1.017110031,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,4-A,direct_lc,66.6539375,66.2646719,1.003725934,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,4-A,warm_rc,58.5308828,61.9029766,0.946802129,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,4-A,compact_rc,35.3312344,38.6107031,0.915950486,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,4-A,full_rc,32.9686094,36.1064375,0.912044944,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,5-B,kem_rc,12.8110273,14.9317148,0.859746483,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,5-B,direct_rc,65.8725937,67.8708359,0.970224552,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,5-B,kem_lc,12.6749688,13.2158906,0.959027566,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,5-B,direct_lc,65.9162578,66.4393828,0.992518149,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,5-B,warm_rc,57.7409062,61.6583594,0.936266962,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,5-B,compact_rc,34.2975234,38.1444063,0.898296231,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,5-B,full_rc,32.1933437,36.1392812,0.890440512,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,6-A,kem_rc,13.5740469,14.899168,0.911778465,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,6-A,direct_rc,66.2493281,67.4340156,0.981648862,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,6-A,kem_lc,13.3485977,13.1403086,1.016572939,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,6-A,direct_lc,65.7681406,65.3389766,1.00376624,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,6-A,warm_rc,57.9263438,60.9242188,0.94754024,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,6-A,compact_rc,34.6496094,37.7229922,0.9180173,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,6-A,full_rc,32.8012109,35.8681719,0.912252507,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,7-A,kem_rc,13.4449492,14.7906445,0.911330233,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,7-A,direct_rc,66.6168359,68.8636641,0.980802875,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,7-A,kem_lc,13.789293,13.5307422,1.017267967,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,7-A,direct_lc,66.4047188,66.2568281,1.003675687,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,7-A,warm_rc,57.3444609,60.5422344,0.947982812,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,7-A,compact_rc,35.2477813,38.4791328,0.917764251,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,7-A,full_rc,32.9759297,36.1273047,0.912419787,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,8-B,kem_rc,12.7128281,14.7758555,0.862125111,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,8-B,direct_rc,64.584625,66.6896016,0.970148195,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,8-B,kem_lc,12.5976992,13.0563945,0.96079901,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,8-B,direct_lc,64.9364922,65.4381016,0.991982945,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,8-B,warm_rc,57.7303438,61.6796406,0.937210527,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,8-B,compact_rc,33.8735312,37.5746328,0.89957191,64
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,8-B,full_rc,31.2458984,35.0240703,0.892434122,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,1-A,kem_rc,17.5611562,20.6838203,0.84868812,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,1-A,direct_rc,90.0841953,93.3617969,0.964917492,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,1-A,kem_lc,17.5943555,18.2471289,0.96877869,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,1-A,direct_lc,90.0459844,90.7440703,0.992187832,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,1-A,warm_rc,80.7725078,85.9979922,0.939001728,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,1-A,compact_rc,49.5062813,54.8203594,0.903583979,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,1-A,full_rc,44.6439609,49.8756406,0.895602248,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,2-B,kem_rc,16.1506992,20.8341875,0.772498407,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,2-B,direct_rc,88.5648594,93.2994688,0.949581477,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,2-B,kem_lc,16.0839961,18.2119648,0.890248942,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,2-B,direct_lc,88.6081953,90.653375,0.978253829,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,2-B,warm_rc,79.3198516,86.0613906,0.921304724,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,2-B,compact_rc,48.024875,54.8237266,0.875868361,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,2-B,full_rc,43.2154609,49.9659297,0.864496618,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,3-B,kem_rc,16.1796094,20.9410234,0.77227497,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,3-B,direct_rc,88.6416016,93.4097109,0.948841843,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,3-B,kem_lc,16.1842266,18.1384141,0.888980681,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,3-B,direct_lc,88.6547422,90.6982891,0.977082453,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,3-B,warm_rc,79.2264219,86.12625,0.920066008,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,3-B,compact_rc,48.0371719,54.9343437,0.874914441,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,3-B,full_rc,43.2222656,50.0260859,0.864035325,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,4-A,kem_rc,17.6276055,20.7351328,0.846535906,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,4-A,direct_rc,90.3696719,93.2191875,0.968878724,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,4-A,kem_lc,17.6111328,18.2359453,0.966990137,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,4-A,direct_lc,90.3202031,90.7187891,0.996383083,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,4-A,warm_rc,80.8705391,86.0031016,0.940294912,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,4-A,compact_rc,49.535125,54.8198672,0.903812707,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,4-A,full_rc,44.7033281,49.9260391,0.894997476,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,5-B,kem_rc,16.1675156,20.8500703,0.77381545,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,5-B,direct_rc,88.6886953,93.5311406,0.947052672,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,5-B,kem_lc,16.1600078,18.1773398,0.889920474,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,5-B,direct_lc,88.5589688,90.631,0.977647093,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,5-B,warm_rc,79.3217422,86.1975938,0.920179286,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,5-B,compact_rc,48.11825,54.9696406,0.875139298,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,5-B,full_rc,43.2788516,50.0693047,0.865150609,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,6-A,kem_rc,17.5406133,20.6965234,0.847828072,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,6-A,direct_rc,90.1298203,93.2210391,0.967102774,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,6-A,kem_lc,17.5880625,18.2019961,0.969454714,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,6-A,direct_lc,90.0999375,90.7981797,0.994027057,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,6-A,warm_rc,80.7576875,85.9234219,0.940378636,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,6-A,compact_rc,49.5363125,54.7788359,0.904178663,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,6-A,full_rc,44.6118047,49.7948516,0.89636353,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,7-A,kem_rc,17.5323945,20.7742695,0.844276915,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,7-A,direct_rc,89.9685859,93.2749609,0.965710799,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,7-A,kem_lc,17.601918,18.2113477,0.969868836,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,7-A,direct_lc,90.0421172,90.6235391,0.993202422,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,7-A,warm_rc,80.7959375,85.9971328,0.939552651,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,7-A,compact_rc,49.5730156,54.8457266,0.902968094,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,7-A,full_rc,44.6362031,49.9290156,0.893473341,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,8-B,kem_rc,16.1646289,20.9788594,0.769360203,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,8-B,direct_rc,88.63475,93.4930469,0.947810409,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,8-B,kem_lc,16.2003477,18.2854687,0.888473397,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,8-B,direct_lc,88.6784844,90.7447109,0.977252063,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,8-B,warm_rc,79.3712578,86.1842422,0.920836595,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,8-B,compact_rc,48.0403828,54.97575,0.874844339,64
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,8-B,full_rc,43.2945703,50.1118672,0.864391246,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,1-A,kem_rc,15.2936641,17.0266094,0.89560471,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,1-A,direct_rc,70.5217734,72.0385234,0.977881069,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,1-A,kem_lc,15.3116953,17.2572383,0.891311161,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,1-A,direct_lc,70.4364844,72.2751641,0.974270482,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,1-A,warm_rc,61.7795391,66.2897344,0.934193669,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,1-A,compact_rc,41.2305391,45.6010625,0.904389515,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,1-A,full_rc,36.1577969,40.6071875,0.891391938,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,2-B,kem_rc,14.1323242,17.0247813,0.827060854,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,2-B,direct_rc,69.0822656,72.1846641,0.956926572,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,2-B,kem_lc,14.0980703,17.1526328,0.824205577,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,2-B,direct_lc,69.1634687,72.5413984,0.953541641,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,2-B,warm_rc,60.4895,66.0680312,0.914679524,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,2-B,compact_rc,40.0624219,45.3366094,0.8849205,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,2-B,full_rc,35.0333047,40.4049844,0.865443599,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,3-B,kem_rc,14.1290781,16.9352148,0.831989192,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,3-B,direct_rc,69.2888516,72.1240156,0.96130247,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,3-B,kem_lc,14.1123828,17.0966211,0.827567198,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,3-B,direct_lc,69.2841875,72.5381719,0.955444596,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,3-B,warm_rc,60.5764063,66.0151016,0.917403279,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,3-B,compact_rc,39.9249922,45.1365703,0.885512068,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,3-B,full_rc,35.019375,40.3541484,0.867104417,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,4-A,kem_rc,15.2617539,17.0405313,0.894337144,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,4-A,direct_rc,70.3355547,72.0288203,0.976379945,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,4-A,kem_lc,15.297043,17.1848594,0.88954205,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,4-A,direct_lc,70.3445625,72.2269297,0.974440879,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,4-A,warm_rc,61.6460391,66.2299766,0.931194459,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,4-A,compact_rc,41.0737187,45.3927891,0.904761234,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,4-A,full_rc,36.1375625,40.534125,0.890913703,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,5-B,kem_rc,14.090457,16.9268906,0.830861363,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,5-B,direct_rc,69.2321875,72.0735156,0.959666651,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,5-B,kem_lc,14.1080352,17.1018398,0.825800724,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,5-B,direct_lc,69.1739219,72.4862031,0.954535884,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,5-B,warm_rc,60.5811016,65.9555859,0.918389067,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,5-B,compact_rc,40.1071641,45.1713594,0.888023625,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,5-B,full_rc,35.0585156,40.3237109,0.867664604,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,6-A,kem_rc,15.2449648,17.6691523,0.863524739,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,6-A,direct_rc,70.3765625,72.7517266,0.967830208,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,6-A,kem_lc,15.2145625,17.1464727,0.891516398,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,6-A,direct_lc,70.4032266,72.2923906,0.97428475,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,6-A,warm_rc,61.8689062,66.2177031,0.933179371,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,6-A,compact_rc,41.1855469,45.4270469,0.907955527,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,6-A,full_rc,36.1923125,40.5731172,0.891323276,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,7-A,kem_rc,15.2668906,16.9820391,0.8988527,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,7-A,direct_rc,70.4785234,72.0070234,0.978729798,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,7-A,kem_lc,15.2815156,17.1977773,0.891360876,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,7-A,direct_lc,70.3592344,72.3588047,0.972839635,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,7-A,warm_rc,61.7489297,66.2145234,0.932943977,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,7-A,compact_rc,41.144875,45.4557422,0.905349616,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,7-A,full_rc,36.16325,40.5133594,0.893247137,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,8-B,kem_rc,14.0929648,17.0237852,0.831332647,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,8-B,direct_rc,69.073625,72.0359609,0.958395199,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,8-B,kem_lc,14.1376641,17.0045781,0.830485075,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,8-B,direct_lc,69.0940625,72.4665625,0.952626076,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,8-B,warm_rc,60.5162422,65.9688359,0.917186118,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,8-B,compact_rc,39.9640156,45.1554687,0.88521948,64
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,8-B,full_rc,34.9944062,40.3095391,0.867562572,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,1-A,kem_rc,18.7409805,28.1401758,0.665647286,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,1-A,direct_rc,103.9729531,113.6593594,0.915025273,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,1-A,kem_lc,18.761875,21.2892773,0.882744627,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,1-A,direct_lc,103.9910313,106.5816406,0.976014718,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,1-A,warm_rc,91.9389766,101.0472656,0.90989923,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,1-A,compact_rc,55.9885391,65.0874609,0.858993811,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,1-A,full_rc,50.4304609,59.5807813,0.847397426,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,2-B,kem_rc,18.4729375,29.1345195,0.636390747,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,2-B,direct_rc,103.652125,114.3220703,0.907143189,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,2-B,kem_lc,18.4902344,21.323918,0.86864525,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,2-B,direct_lc,103.6309766,106.6437031,0.972206517,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,2-B,warm_rc,91.7869687,100.9873906,0.908413054,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,2-B,compact_rc,55.6683438,65.0415781,0.856035024,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,2-B,full_rc,50.2571562,59.5991797,0.843749466,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,3-B,kem_rc,18.3649648,28.1094453,0.655183568,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,3-B,direct_rc,103.6818672,113.4713594,0.914121888,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,3-B,kem_lc,18.4623633,21.2112461,0.867700201,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,3-B,direct_lc,103.6424141,106.6513047,0.971379444,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,3-B,warm_rc,91.7405547,101.0901641,0.907742308,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,3-B,compact_rc,55.7248437,65.0790859,0.855783258,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,3-B,full_rc,50.2734375,59.5982266,0.844596544,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,4-A,kem_rc,18.766957,28.2246211,0.665303458,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,4-A,direct_rc,103.9341953,113.5660547,0.915367824,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,4-A,kem_lc,18.7785352,21.3284492,0.883141442,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,4-A,direct_lc,104.054875,106.8890078,0.974153551,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,4-A,warm_rc,92.0359297,101.1350703,0.909787009,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,4-A,compact_rc,55.9958281,65.1248437,0.859534162,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,4-A,full_rc,50.4273203,59.6058203,0.845339669,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,5-B,kem_rc,18.4735234,28.1993008,0.65576755,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,5-B,direct_rc,103.6350391,113.5622813,0.912657677,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,5-B,kem_lc,18.3940742,21.2519453,0.867803984,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,5-B,direct_lc,103.5443984,106.6565313,0.971708129,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,5-B,warm_rc,91.7692578,101.0433359,0.907510493,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,5-B,compact_rc,55.7433906,65.0394531,0.857119405,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,5-B,full_rc,50.2326563,59.5725547,0.841554774,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,6-A,kem_rc,18.7723164,28.2463789,0.664412414,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,6-A,direct_rc,103.8109922,113.5875781,0.914809626,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,6-A,kem_lc,18.7806562,21.1733164,0.881730113,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,6-A,direct_lc,103.7539453,106.6075312,0.974922128,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,6-A,warm_rc,91.9708203,101.0241719,0.910284551,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,6-A,compact_rc,56.0192266,65.1760469,0.857977841,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,6-A,full_rc,50.5347109,59.5987031,0.848689321,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,7-A,kem_rc,18.7482578,28.2006719,0.665254632,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,7-A,direct_rc,103.8293984,113.6105078,0.914660841,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,7-A,kem_lc,18.7224961,21.2857148,0.882995679,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,7-A,direct_lc,103.7937812,106.6647422,0.974188099,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,7-A,warm_rc,91.9892734,101.0418203,0.910488637,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,7-A,compact_rc,56.0590781,65.1491797,0.860239582,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,7-A,full_rc,50.4900703,59.6030781,0.847638459,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,8-B,kem_rc,18.4787734,28.217625,0.655808086,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,8-B,direct_rc,103.6737969,113.5708125,0.913431215,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,8-B,kem_lc,18.5004531,21.3155742,0.868862354,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,8-B,direct_lc,103.6114844,106.6994297,0.971699869,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,8-B,warm_rc,91.8225781,101.1127656,0.907250358,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,8-B,compact_rc,55.7444922,65.0635703,0.856113195,64
+cbd2-sdk-clang-23-2,AMD EPYC 7763 64-Core Processor,8-B,full_rc,50.2294531,59.5132969,0.844132503,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,1-A,kem_rc,13.6280703,16.1398086,0.845556233,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,1-A,direct_rc,66.1253906,68.8452734,0.961707247,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,1-A,kem_lc,14.9941602,17.5875,0.849767664,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,1-A,direct_lc,66.1215078,69.7889297,0.949085535,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,1-A,warm_rc,57.6956406,62.8377266,0.917912579,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,1-A,compact_rc,38.3315312,42.9473672,0.890487369,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,1-A,full_rc,33.3643047,38.5530313,0.865590342,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,2-B,kem_rc,14.3987383,17.219543,0.846501207,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,2-B,direct_rc,75.3893359,78.2871875,0.961071089,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,2-B,kem_lc,16.4424805,19.7395586,0.838566555,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,2-B,direct_lc,75.2513984,79.3922578,0.946838004,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,2-B,warm_rc,65.6712109,71.7759062,0.913801043,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,2-B,compact_rc,43.1863828,49.0763047,0.878029993,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,2-B,full_rc,37.9737969,44.1749219,0.859785566,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,3-B,kem_rc,14.527125,17.4558242,0.841205662,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,3-B,direct_rc,72.6136797,73.6470625,0.961139961,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,3-B,kem_lc,15.0458984,17.7427852,0.839874323,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,3-B,direct_lc,66.32,69.7290781,0.949598759,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,3-B,warm_rc,58.0597969,63.2213594,0.916596859,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,3-B,compact_rc,40.6090156,46.1345469,0.880849224,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,3-B,full_rc,35.7491484,41.4777422,0.860892508,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,4-A,kem_rc,14.9500742,17.4396602,0.845745195,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,4-A,direct_rc,71.0066875,75.3203047,0.965543401,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,4-A,kem_lc,16.0760937,18.6463047,0.850996478,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,4-A,direct_lc,75.2176484,79.1070625,0.950038085,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,4-A,warm_rc,58.2204062,63.5803125,0.91818193,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,4-A,compact_rc,38.1420156,42.9254141,0.88866762,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,4-A,full_rc,33.3531172,38.6252109,0.862544682,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,5-B,kem_rc,13.6674492,16.4140977,0.83130853,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,5-B,direct_rc,75.3589062,78.3942578,0.960780354,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,5-B,kem_lc,16.4009258,19.8233906,0.83414517,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,5-B,direct_lc,75.4032656,79.5107578,0.946097044,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,5-B,warm_rc,65.4768672,71.7566016,0.910719332,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,5-B,compact_rc,38.1681406,43.4498906,0.875638722,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,5-B,full_rc,33.3072188,38.8771562,0.857506372,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,6-A,kem_rc,13.6290078,16.1051563,0.845996648,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,6-A,direct_rc,66.2157422,68.7045391,0.963371262,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,6-A,kem_lc,14.9354297,17.6081211,0.850367005,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,6-A,direct_lc,66.1685,69.72625,0.949002883,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,6-A,warm_rc,57.8974609,62.9881328,0.916735061,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,6-A,compact_rc,40.3265313,45.5603281,0.88887852,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,6-A,full_rc,33.4092578,38.4881641,0.866703809,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,7-A,kem_rc,13.5955977,17.0450078,0.80021744,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,7-A,direct_rc,66.4477656,69.824625,0.950897388,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,7-A,kem_lc,15.9625898,18.9960898,0.844792778,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,7-A,direct_lc,66.5310234,70.0219453,0.950616499,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,7-A,warm_rc,57.6980703,62.8281172,0.917947917,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,7-A,compact_rc,38.1474375,42.9535625,0.886984296,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,7-A,full_rc,33.3642969,38.5596641,0.865232243,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,8-B,kem_rc,13.519082,16.0889609,0.840418348,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,8-B,direct_rc,66.0585078,68.8078984,0.959471705,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,8-B,kem_lc,14.9534219,17.5880937,0.846344004,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,8-B,direct_lc,66.1266875,69.7613047,0.949121458,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,8-B,warm_rc,57.6364297,63.0895,0.913581475,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,8-B,compact_rc,37.8704688,43.0007031,0.883439873,64
+cbd2-sdk-clang-18-2,Intel(R) Xeon(R) 6973P-C,8-B,full_rc,33.3910781,38.6167891,0.862215664,64

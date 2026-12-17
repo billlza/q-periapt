@@ -75,24 +75,30 @@ def sdk(z,label,cpu):
             _,name,seed,n,i,f,*times=line.split(',')
             a,b,c,d=map(int,times)
             q,r=(a+d,b+c) if f=='true' else (b+c,a+d)
-            data[name].append((q/(2000*int(n)),q/r,100*(1-q/r)))
+            data[name].append((q/(2000*int(n)),q/r,100*(1-q/r),r/(2000*int(n))))
         for name,items in data.items():
             for seed in ('203040','203041'):
                 summary,=[line.split() for line in captured.getvalue().splitlines() if line.startswith(name+' '+seed+' ')]
                 strata.append(dict(series=label,host=cpu,slot=slot,task=name,seed=seed,
                     candidate_outer_pct=summary[5],candidate_inner_pct=summary[6],wins=summary[7],blocks=summary[8]))
-            series[name].append([median(t[j] for t in items) for j in range(3)])
+            vals=[median(t[j] for t in items) for j in range(4)]
+            slots.append(dict(series=label,host=cpu,slot=slot,task=name,
+                qp_us=round(vals[0],7),reference_us=round(vals[3],7),
+                ratio_median=round(vals[1],9),blocks=len(items)))
+            series[name].append(vals)
     for name,values in series.items():
         def means(j,sl=slice(None)):
             return [mean(t[j] for side,t in list(zip('ABBABAAB',values))[sl] if side==s) for s in 'AB']
         a,b=means(0)
+        ra,rb=means(3)
         sdk_rows.append(dict(series=label,host=cpu,task=name,a_us=round(a,6),b_us=round(b,6),
           reduction_pct=comparison(a,b),ref_normalized_pct=comparison(*means(1)),
           abba_pct=comparison(*means(0,slice(0,4))),baab_pct=comparison(*means(0,slice(4,8))),
+          a_reference_us=round(ra,6),b_reference_us=round(rb,6),reference_reduction_pct=comparison(ra,rb),
           baseline_vs_reference_pct=round(means(2)[0],5),candidate_vs_reference_pct=round(means(2)[1],5)))
     if 'AB/raw.json' in z.namelist(): replay_c(z,'',label,cpu,digests)
 
-ctable,sdk_rows,strata=[],[],[]
+ctable,sdk_rows,strata,slots=[],[],[],[]
 for item in json.loads((ROOT/'manifest.json').read_bytes()):
     path=ROOT/'archives'/(str(item['artifact'])+'.zip')
     check(path.stat().st_size==item['size_in_bytes'] and 'sha256:'+sha(path.read_bytes())==item['digest'],path)
@@ -101,6 +107,11 @@ for item in json.loads((ROOT/'manifest.json').read_bytes()):
         if 'opt/A.txt' in z.namelist():
             sdk(z,item['name'],processor(z.read('opt/processor.txt').decode()))
         elif 'archive.log' in z.namelist():
+            if item['artifact']==17175089125:
+                check(z.read('check.log').count(b'PASS 25 ACVP vectors, 12800 three-way outputs and 25 noncanonical public keys')==4,path)
+                check(z.read('revisions.txt').splitlines()[1]==b'4700ad2abd7f94a7dc539f223e27d77b49243213',path)
+                check(z.read('check.log').count(b'PASS 65536 adjacent byte pairs at 64 CBD2 word offsets')==4,path)
+                check(z.read('sdk.log').count(b'31 passed; 0 failed')==2 and b'8 passed; 0 failed' in z.read('sdk.log'),path)
             check('PASS Cargo release archive, 25 ACVP and 25 noncanonical keys in each of two modes' in z.read('archive.log').decode(),path)
         elif 'experiment.txt' in z.namelist():
             check(z.read('control.txt').decode().splitlines()[0]=='3fda9c19f631e26beda7324fe35446b8bd14b1d0',path)
@@ -111,12 +122,16 @@ for item in json.loads((ROOT/'manifest.json').read_bytes()):
         else:
             raise ValueError(path)
     print('verified',item['artifact'],item['name'])
-check(len(sdk_rows)>=49 and len(ctable)>=88,'matrix incomplete')
+replicas={r['series'] for r in sdk_rows if r['series'].startswith('cbd2-sdk-')}
+check({'cbd2-sdk-clang-23-2','cbd2-sdk-clang-18-2'}<=replicas,'missing integrated sample')
+check(len(sdk_rows)==49+7*len(replicas) and len(ctable)==88+8*len(replicas),'matrix incomplete')
+check(len(slots)==8*len(sdk_rows) and len(strata)==2*len(slots),'missing process')
 for a,b in [('17172047792','17175160305')]:
     with ZipFile(ROOT/'archives'/(a+'.zip')) as left, ZipFile(ROOT/'archives'/(b+'.zip')) as right:
         for p in ('archive.sha256','consumer.sha256'):
             check(left.read(p).split()[0]==right.read(p).split()[0],p)
 report('provider-strata.csv',strata)
 report('sdk.csv',sdk_rows)
+report('processes.csv',slots)
 report('c.csv',ctable)
 print('PASS',len(sdk_rows),'SDK summaries and',len(ctable),'C summaries')
