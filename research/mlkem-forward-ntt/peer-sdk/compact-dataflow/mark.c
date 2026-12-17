@@ -13,10 +13,8 @@ void fixture_mark(uint8_t *p) {
 
 void fixture_result(uint8_t *p) {
     uint8_t bits[32] = {0};
-    unsigned any = 0;
     if (VALGRIND_GET_VBITS(p, bits, 32) != 1) abort();
-    for (unsigned i = 0; i < 32; i++) any |= bits[i];
-    if (any == 0) abort();
+    for (unsigned i = 0; i < 32; i++) if (bits[i] == 0) abort();
     (void)VALGRIND_MAKE_MEM_DEFINED(p, 32);
 }
 

@@ -1,4 +1,4 @@
-# Compact release dataflow experiment
+# Compact SDK arithmetic and checked release dataflow
 
 Run from a clean checkout on Ubuntu x86-64 or AArch64 with Rust 1.98.1,
 Cargo, a C compiler, binutils and Valgrind including its client headers.
@@ -8,25 +8,41 @@ and adds an example in order to call the private Compact implementation.
 ```sh
 export RUNNER_TEMP="$(mktemp -d)"
 export GITHUB_SHA="$(git rev-parse HEAD)"
-bash research/mlkem-forward-ntt/peer-sdk/compact-dataflow/run.sh
+bash research/mlkem-forward-ntt/peer-sdk/compact-dataflow/check-sdk.sh
 ```
 
 The fixture marks all 32 bytes of each synthetic scalar undefined just
 before the Compact call. It requires dataflow to the result before
 releasing that output to the comparison against the Montgomery ladder.
-The 64 comparisons cover eight public points and eight input patterns.
+The 1,024 comparisons cover 64 public points and 16 input patterns per point.
 The negative control must exit 99 with exactly one client-check error.
 The probe must exit zero with no suppressions and a clean Memcheck summary.
 Inspect `$RUNNER_TEMP/compact` for the two logs, status, input hashes,
 compiler identity and binary hash, including on a failed probe.
 
-An output match checks correctness only. The checked release experiments
-on both Linux architectures report dataflow diagnostics. Keep Compact
-experimental until resolved. The harness neither changes workspace
-overflow settings nor qualifies a distributed library, the complete
-PreparedPeer path, final all-zero handling, or hardware timing.
+The SDK uses a private radix-51 kernel for Compact. It takes the validated
+public point from dalek and recovers its coordinates by compressing two
+points in a batch. Translation by the order-four point (r,0) exposes rx
+in the second y-coordinate. The sign and curve equation are checked before
+installing the table. A projective Niels entry holds Y-X, Y+X, 2Z and 2dT.
+A signed digit requires one full eight-entry scan. Negation swaps the
+first two fields and negates the last. Dalek remains locked for the public
+lift, Full and ordinary calls. No dependency override is used.
 
-## Checked arithmetic on the two retained Linux probes
+The source-bound width model checks the tight and loose limb bounds by
+induction through each multiplication and square. It also checks the
+canonical encoding bound, field constants and inversion exponent. It is
+a hand-written arithmetic model. The compiled probe covers scalar flow
+through multiplication and conversion to Montgomery u. The independent
+integer ladder checks all shared results and ephemeral public keys.
+The 128 zero-result rejections with unchanged outputs and 768 SDK round
+trips are functional checks. Hardware timing, the complete SDK call and
+a packaged application binary are outside the probe.
+
+## Historical dalek controls
+
+Use the original SDK checkout at c422bfb0 for the source checks below.
+The earlier arithmetic model describes the old implementation only.
 
 The source check takes a checkout and the exact curve25519-dalek 5.1.0
 crate archive. It verifies the SDK file, Cargo checksum and five source
@@ -97,5 +113,5 @@ bash research/mlkem-forward-ntt/peer-sdk/compact-dataflow/expanded.sh
 ```
 
 The field patch and source identities are under `$RUNNER_TEMP/bounded`.
-The unmodified dependency still has the two failing reports above.
+These two reports apply to the historical dalek-based kernel.
 The probe ends at the 32-byte result, before the final zero check.
