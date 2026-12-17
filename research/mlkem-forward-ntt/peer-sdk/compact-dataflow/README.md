@@ -65,3 +65,37 @@ concerns the modeled source operations and relies on the stated entry
 invariant. It does not prove compiler equivalence, timing behavior,
 or completeness of the observed traces. Neither check suppresses or
 reclassifies a Memcheck error.
+
+## Isolated experiment with explicit field widths
+
+The [64-case comparison](https://github.com/billlza/q-periapt/actions/runs/50080517488)
+kept the original probe, checked release profile and locked dependency
+versions. A disposable Cargo path override selects a modified copy of
+curve25519-dalek 5.1.0. Only the serial u64 field file changes. The
+[expanded run](https://github.com/billlza/q-periapt/actions/runs/50081501822)
+requires flow to each of 32 output bytes. On Linux x86-64 and AArch64,
+both controls returned 99 and both probes returned zero with no reports
+or suppressions. A separate Python integer ladder verified all 1,024
+outputs on each host, covering 64 public inputs and 16 scalars per input.
+
+On the modeled domain, addition fits a word and the biased differences
+lie in [0, 2^64). Widening the arithmetic to u128, adding an extra 2^64
+before subtraction and retaining the low word preserves these values.
+The existing product precondition is x < 2^54. Making this explicit with
+a mask leaves every admitted limb unchanged. The entry and arithmetic
+models check this range for Compact. The patch affects the dependency
+throughout the experiment. Its other consumers need separate review.
+
+To repeat the expanded run, use a clean disposable checkout of
+`8d6207968a64697bb52b4d2a38d04f03d1a5e9f0` with the tools listed above
+and Python 3.12. This experimental commit contains the extra scripts.
+
+```sh
+export RUNNER_TEMP="$(mktemp -d)"
+export GITHUB_SHA="$(git rev-parse HEAD)"
+bash research/mlkem-forward-ntt/peer-sdk/compact-dataflow/expanded.sh
+```
+
+The field patch and source identities are under `$RUNNER_TEMP/bounded`.
+The unmodified dependency still has the two failing reports above.
+The probe ends at the 32-byte result, before the final zero check.

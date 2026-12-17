@@ -137,12 +137,65 @@ static int check_inverse(void)
     return 0;
 }
 
+/* Exhaust all acceptance patterns and tail lengths, including starts
+ * close enough to fill the polynomial in the middle of a triple. */
+static int check_public_collector(void)
+{
+    for (unsigned mask = 0; mask < 256; ++mask) {
+        uint8_t stream[12];
+        int16_t values[8];
+        for (unsigned i = 0; i < 8; ++i) {
+            values[i] = (int16_t)((mask >> i) & 1u ? 3328u - i : 3329u + i);
+        }
+        for (unsigned j = 0; j < 4; ++j) {
+            const uint32_t u = (uint32_t)values[2*j] | ((uint32_t)values[2*j+1] << 12);
+            for (unsigned k = 0; k < 3; ++k) stream[3*j+k] = (uint8_t)(u >> (8*k));
+        }
+        for (unsigned n = 0; n <= 256; ++n) {
+            for (unsigned bytes = 0; bytes <= 12; ++bytes) {
+                int16_t dst[258] = {0};
+                dst[0] = dst[257] = -3;
+                dst[n] = -3;
+                const unsigned len = qpn_collect_public(dst+1, n, stream, bytes);
+                unsigned ref = n;
+                REQUIRE(dst[0] == -3 && dst[257] == -3 && dst[n] == -3);
+                for (unsigned i = 0; i < 2*(bytes/3) && ref < 256; ++i) {
+                    if ((mask >> i) & 1u) {
+                        REQUIRE(dst[1+ref] == values[i]);
+                        ++ref;
+                    }
+                }
+                REQUIRE(len == ref);
+            }
+        }
+    }
+    puts("PASS 256 masks x 257 start positions x 13 byte counts");
+    return 0;
+}
+
+static int check_public_expansion(void)
+{
+    uint8_t key[1184] = {0}, prepared[6176], reference[6176];
+    uint32_t seed = 0x416d32e7u;
+    for (unsigned i = 0; i < 1024; ++i) {
+        for (unsigned j = 1152; j < 1184; ++j) {
+            seed ^= seed << 13; seed ^= seed >> 17; seed ^= seed << 5;
+            key[j] = (uint8_t)seed;
+        }
+        qpn_reference_expand(reference, key);
+        REQUIRE(QPN_MLKEM_BRIDGE(768_prepare_peer)(prepared, key) == 0);
+        REQUIRE(memcmp(reference, prepared, 6176) == 0);
+    }
+    puts("PASS 1024 transposed public matrices and complete prepared records");
+    return 0;
+}
+
 /* Probe both nibbles of every coefficient pair. Use 0xff in the
  * matrix seed to detect an accidental extension of the modulus scan. */
 static int check_encoded_boundaries(void)
 {
     static const unsigned values[] = {0, 3328, 3329, 4095};
-    uint8_t key[1184] = {0}, coins[32] = {0}, a[1120], b[1120];
+    uint8_t key[1184] = {0}, coins[32] = {0}, a[1120], b[1120], peer[6176], previous[6176];
     memset(key + 1152, 0xff, 32);
     for (unsigned i = 0; i < 768; ++i) {
         uint8_t *p = key + 3 * (i / 2);
@@ -154,7 +207,14 @@ static int check_encoded_boundaries(void)
             const int expected = values[j] < 3329 ? 0 : -4;
             REQUIRE(QPN_MLKEM_INTERNAL(768_enc_derand)(a, a + 1088, key, coins) == expected);
             REQUIRE(QPN_MLKEM_BRIDGE(768_encapsulate_derand)(b, b + 1088, key, coins) == expected);
-            if (expected == 0) REQUIRE(memcmp(a, b, sizeof(a)) == 0);
+            memset(peer, 0xa5, sizeof(peer));
+            memcpy(previous, peer, sizeof(peer));
+            REQUIRE(QPN_MLKEM_BRIDGE(768_prepare_peer)(peer, key) == expected);
+            if (expected == 0) {
+                REQUIRE(memcmp(a, b, sizeof(a)) == 0);
+                qpn_reference_expand(previous, key);
+            }
+            REQUIRE(memcmp(peer, previous, sizeof(peer)) == 0);
         }
         memset(p, 0, 3);
     }
@@ -165,6 +225,8 @@ static int check_encoded_boundaries(void)
 int main(void)
 {
     REQUIRE(check_inverse() == 0);
+    REQUIRE(check_public_collector() == 0);
+    REQUIRE(check_public_expansion() == 0);
     REQUIRE(check_encoded_boundaries() == 0);
     int16_t p[256];
     uint8_t buf[320], pk[1184], ctx[6176], m[32], a[1120], b[1120];

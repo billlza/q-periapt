@@ -8,6 +8,145 @@
 #include "peer_pack.h"
 #include "peer_inverse.h"
 
+#if MLKEM_K != 3 || MLKEM_N != 256 || MLKEM_Q != 3329 || MLK_XOF_RATE != 168
+#error This implementation only supports ML-KEM-768
+#endif
+#ifdef MLK_USE_NATIVE_NTT_CUSTOM_ORDER
+#error This implementation requires the portable coefficient order
+#endif
+
+/* Public SHAKE128 matrix expansion for one-shot and prepared ML-KEM-768.
+ * Eight consecutive candidates can write at most eight coefficients.
+ * A rejected value is overwritten at the next store. Only the accepted
+ * prefix is consumed. No secret or secret-dependent index enters here. */
+static unsigned qpn_collect_public(int16_t r[256], unsigned n, const uint8_t *s, unsigned bytes)
+{
+    while (bytes >= 12u && n <= 248u) {
+        /* Two overlapping, unaligned-safe loads span exactly 12 bytes.
+         * The first load supplies bits 0..47, the second bits 48..95. */
+#if defined(MLK_SYS_LITTLE_ENDIAN)
+        uint64_t lo, hi;
+        mlk_memcpy(&lo, s, 8);
+        mlk_memcpy(&hi, s + 4, 8);
+        const unsigned x0 = (unsigned)lo & 4095u;
+        const unsigned x1 = (unsigned)(lo >> 12) & 4095u;
+        const unsigned x2 = (unsigned)(lo >> 24) & 4095u;
+        const unsigned x3 = (unsigned)(lo >> 36) & 4095u;
+        const unsigned x4 = (unsigned)(hi >> 16) & 4095u;
+        const unsigned x5 = (unsigned)(hi >> 28) & 4095u;
+        const unsigned x6 = (unsigned)(hi >> 40) & 4095u;
+        const unsigned x7 = (unsigned)(hi >> 52) & 4095u;
+#else
+        const unsigned x0 = (unsigned)((uint32_t)s[0] | ((uint32_t)s[1] << 8)) & 4095u;
+        const unsigned x1 = ((unsigned)((uint32_t)s[1] | ((uint32_t)s[2] << 8)) >> 4);
+        const unsigned x2 = (unsigned)((uint32_t)s[3] | ((uint32_t)s[4] << 8)) & 4095u;
+        const unsigned x3 = ((unsigned)((uint32_t)s[4] | ((uint32_t)s[5] << 8)) >> 4);
+        const unsigned x4 = (unsigned)((uint32_t)s[6] | ((uint32_t)s[7] << 8)) & 4095u;
+        const unsigned x5 = ((unsigned)((uint32_t)s[7] | ((uint32_t)s[8] << 8)) >> 4);
+        const unsigned x6 = (unsigned)((uint32_t)s[9] | ((uint32_t)s[10] << 8)) & 4095u;
+        const unsigned x7 = ((unsigned)((uint32_t)s[10] | ((uint32_t)s[11] << 8)) >> 4);
+#endif
+        r[n] = (int16_t)x0;
+        n += (unsigned)(x0 < 3329u);
+        r[n] = (int16_t)x1;
+        n += (unsigned)(x1 < 3329u);
+        r[n] = (int16_t)x2;
+        n += (unsigned)(x2 < 3329u);
+        r[n] = (int16_t)x3;
+        n += (unsigned)(x3 < 3329u);
+        r[n] = (int16_t)x4;
+        n += (unsigned)(x4 < 3329u);
+        r[n] = (int16_t)x5;
+        n += (unsigned)(x5 < 3329u);
+        r[n] = (int16_t)x6;
+        n += (unsigned)(x6 < 3329u);
+        r[n] = (int16_t)x7;
+        n += (unsigned)(x7 < 3329u);
+        s += 12;
+        bytes -= 12;
+    }
+    while (bytes >= 3 && n < 256) {
+        unsigned a = (unsigned)s[0] | (((unsigned)s[1] & 15u) << 8);
+        unsigned b = ((unsigned)s[1] >> 4) | ((unsigned)s[2] << 4);
+        r[n] = (int16_t)a;
+        n += (unsigned)(a < 3329u);
+        if (n == 256) break;
+        r[n] = (int16_t)b;
+        n += (unsigned)(b < 3329u);
+        bytes -= 3;
+        s += 3;
+    }
+    return n;
+}
+
+#if defined(MLK_SYS_LITTLE_ENDIAN)
+/* SHAKE128 on exactly rho || row || column. The SHAKE suffix 0x1f
+ * follows byte 33 and the last rate bit is bit 63 of lane 20.
+ * Rejection counts and additional squeezes depend only on public rho. */
+static void qpn_public_matrix(mlk_polymat *out, const uint8_t rho[32])
+{
+    MLK_ALIGN uint64_t state[25];
+    for (unsigned i = 0; i < 9; ++i) {
+        int16_t *r = out->vec[i/3].vec[i%3].coeffs;
+        mlk_memcpy(state, rho, 32);
+        for (unsigned j = 5; j < 25; ++j) state[j] = 0;
+        state[4] = 0x1f0000u | (i/3) | ((i%3) << 8);
+        state[20] = UINT64_C(1) << 63;
+        unsigned n = 0;
+        do {
+            mlk_keccakf1600_permute(state);
+            n = qpn_collect_public(r, n, (const uint8_t *)state, MLK_XOF_RATE);
+        } while (n < 256);
+    }
+    mlk_zeroize(state, sizeof(state));
+}
+
+#else
+static void qpn_public_matrix(mlk_polymat *out, const uint8_t rho[32])
+{
+    MLK_ALIGN uint8_t seed[34];
+    MLK_ALIGN uint8_t stream[3 * MLK_XOF_RATE];
+    mlk_memcpy(seed, rho, 32);
+    for (unsigned i = 0; i < 9; ++i) {
+        mlk_xof_ctx state;
+        int16_t *r = out->vec[i/3].vec[i%3].coeffs;
+        seed[32] = (uint8_t)(i/3);
+        seed[33] = (uint8_t)(i%3);
+        mlk_xof_init(&state);
+        mlk_xof_absorb(&state, seed, 34);
+        mlk_xof_squeezeblocks(stream, 3, &state);
+        unsigned n = qpn_collect_public(r, 0, stream, 3 * MLK_XOF_RATE);
+        while (n < 256) {
+            mlk_xof_squeezeblocks(stream, 1, &state);
+            n = qpn_collect_public(r, n, stream, MLK_XOF_RATE);
+        }
+        mlk_xof_release(&state);
+    }
+    mlk_zeroize(seed, sizeof(seed));
+    mlk_zeroize(stream, sizeof(stream));
+}
+
+#endif
+
+static int qpn_public_expand(mlk_polymat *matrix, mlk_polyvec *public_vector,
+                             uint8_t digest[32], const uint8_t pk[1184])
+{
+    /* The portable 12-bit decode yields values in [0,4095]. The sum
+     * with 4096 - 3329 fits 13 bits. Its bit 12 detects x >= 3329.
+     * Fold all coefficients before branching. The last 32 bytes are rho. */
+    unsigned bad = 0;
+    mlk_polyvec_frombytes(public_vector, pk);
+    for (unsigned i = 0; i < 3; ++i) {
+        for (unsigned j = 0; j < 256; ++j) {
+            bad |= (unsigned)public_vector->vec[i].coeffs[j] + 767u;
+        }
+    }
+    if ((bad >> 12) != 0) return MLK_ERR_INVALID_PK;
+    qpn_public_matrix(matrix, pk + 1152);
+    mlk_hash_h(digest, pk, 1184);
+    return 0;
+}
+
 /* The sampler starts at |x| <= 2. Each product has magnitude < 2500,
  * so even 7 successive additions stay below 17503. The stage and
  * twiddle order match the portable ML-KEM-768 transform. */
@@ -73,14 +212,24 @@ int QPN_MLKEM_BRIDGE(768_prepare_peer)(uint8_t out[6176], const uint8_t ek[1184]
 {
     mlk_polymat matrix;
     mlk_polyvec public_vector;
+#if defined(QPN_MLKEM_BUILD_PORTABLE) && UINTPTR_MAX == UINT64_MAX
+    uint8_t digest[32];
+    int rc = qpn_public_expand(&matrix, &public_vector, digest, ek);
+    if (rc != 0) return rc;
+#else
     uint8_t rho[32];
     int rc = mlk_kem_check_pk(ek, NULL);
     if (rc != 0) return rc;
     MLK_ADD_PARAM_SET(mlk_unpack_pk)(&public_vector, rho, ek);
     mlk_gen_matrix(&matrix, rho, 1);
+#endif
     mlk_memcpy(out, &matrix, sizeof(matrix));
     mlk_memcpy(out + 4608, &public_vector, sizeof(public_vector));
+#if defined(QPN_MLKEM_BUILD_PORTABLE) && UINTPTR_MAX == UINT64_MAX
+    mlk_memcpy(out + 6144, digest, 32);
+#else
     mlk_hash_h(out + 6144, ek, 1184);
+#endif
     return 0;
 }
 
