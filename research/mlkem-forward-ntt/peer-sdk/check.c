@@ -224,6 +224,27 @@ static int check_encoded_boundaries(void)
 
 int main(void)
 {
+#ifdef QPN_BATCH_PUBLIC_MATRIX
+    uint64_t seed = UINT64_C(0xde597320f);
+    for (unsigned i = 0; i < 2048; ++i) {
+        uint64_t batch[25][4];
+        uint64_t scalar[4][25];
+        for (unsigned j = 0; j < 4; ++j) {
+            for (unsigned k = 0; k < 25; ++k) {
+                seed ^= seed << 13;
+                seed ^= seed >> 7;
+                seed ^= seed << 17;
+                scalar[j][k] = batch[k][j] = i == 0 ? 0 : seed;
+            }
+            qpn_reference_permute(scalar[j]);
+        }
+        qpn_parallel_permute(batch);
+        for (unsigned j = 0; j < 4; ++j) {
+            for (unsigned k = 0; k < 25; ++k) REQUIRE(scalar[j][k] == batch[k][j]);
+        }
+    }
+    puts("PASS 2048 batches of complete permutations");
+#endif
     REQUIRE(check_inverse() == 0);
     REQUIRE(check_public_collector() == 0);
     REQUIRE(check_public_expansion() == 0);
