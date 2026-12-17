@@ -32,8 +32,8 @@ jobs:
         with:
           toolchain: 1.98.1
       - run: bash artifact/ci_apt.sh -n -t 900 valgrind
-      - name: Check scalar flow and compare 64 results with the Montgomery ladder
-        run: bash research/mlkem-forward-ntt/peer-sdk/compact-dataflow/launch.sh
+      - name: Check scalar flow and compare 1024 results with the Montgomery ladder
+        run: bash research/mlkem-forward-ntt/peer-sdk/compact-dataflow/expanded.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
