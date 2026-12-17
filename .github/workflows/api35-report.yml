@@ -1,0 +1,49 @@
+name: Inspect the two Android runtime receipts on PR 258
+on:
+  push:
+    branches: [research/030-runtime-receipts-24f0fafa]
+    paths: [.github/workflows/api35-report.yml]
+permissions:
+  actions: read
+jobs:
+  summarize:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 4
+    steps:
+      - name: Summarize the pinned emulator receipt without checking out or executing its contents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api repos/billlza/q-periapt/actions/artifacts/17067348922/zip > minimum.zip
+          gh api repos/billlza/q-periapt/actions/artifacts/17067193401/zip > receipt.zip
+          echo '2ff4f4a12b6c8baa87b4e1c60676c7ad9fe8f069eccb66a2dc9d7eb477325613  minimum.zip' | sha256sum -c -
+          echo 'e2bfb18709c119e8b6fd273c8a0c4833a5c3b73ec077e192b5e2ffd9b3d28dcf  receipt.zip' | sha256sum -c -
+          python3 -ISB - <<'PY'
+          import re, zipfile
+          with zipfile.ZipFile("minimum.zip") as z:
+              for name in ("full.stderr","full.stdout"):
+                  for file in z.infolist():
+                      if file.filename.split("/")[-1] != name:
+                          continue
+                      with z.open(file) as reader:
+                          lines=reader.read(8*1024*1024).decode("utf-8","replace").splitlines()
+                      print(name, len(lines))
+                      for line in lines[-72:]:
+                          safe=re.sub(r'[^a-zA-Z0-9_ .():=/,#+-]', '?', line[:300]).replace('::', '..')
+                          print("build |", re.sub(r'[a-zA-Z0-9_-]{32,}', '<id>', safe))
+          with zipfile.ZipFile("receipt.zip") as z:
+              for name in ("adb-install.log","adb-instrumentation.txt", "emulator-crash-logcat.txt", "emulator-recovery-logcat.txt", "emulator-guest-logcat.txt", "emulator-app-exit-info.txt", "emulator.log"):
+                  hits = [f for f in z.infolist() if f.filename.split("/")[-1] == name]
+                  if len(hits) != 1:
+                      print(name, len(hits), "matches")
+                      continue
+                  with z.open(hits[0]) as f:
+                      data = f.read(16*1024*1024).decode("utf-8", "replace")
+                  print(name, len(data))
+                  pattern = r"FATAL EXCEPTION|Fatal signal|Abort message|Fatal error|dead object|system_server.*died|adbd.*offline|lost connection|timed out|signal [0-9]+|crash_dump|crashed|ANR in|backtrace:|Exception:|error:|failed to|system_server.*killed|process: .*pid:|INVALID|zygote.*died|kernel panic|GC overhead|out of memory|SIG(SEGV|BUS|ILL|ABRT)|scudo ERROR|instrumentation.*(died|failed)|#[0-5][0-9] pc .*lib(art|qper|c\.)|reason="
+                  lines = [row for row in data.splitlines() if name in ("adb-install.log","adb-instrumentation.txt") or re.search(pattern, row, re.I)]
+                  for row in lines[-40:]:
+                      safe = re.sub(r'[^a-zA-Z0-9_ .():=/,#+-]', '?', row[:240]).replace('::', '..')
+                      print("diagnostic |", re.sub(r'[a-zA-Z0-9_-]{32,}', '<id>', safe))
+          PY
