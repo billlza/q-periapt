@@ -30,6 +30,71 @@ def sarif(profile="native"):
 
 class RustProfileTests(unittest.TestCase):
 
+    def test_combined_profile_stays_aligned_with_separate_quality_queries(self):
+        folder = profile_module.quality.QUERY_DIR
+        def body(name):
+            return (folder / (name + ".ql")).read_text().split("*/", 1)[1].strip()
+        metrics = body("Metrics")
+        suffix = "from string name, int value\nwhere value = metric(name)\nselect name, value"
+        self.assertTrue(metrics.endswith(suffix))
+        macros = body("MacroCalls")
+        self.assertTrue(macros.startswith("import rust\n"))
+        self.assertEqual(body("ExtractedPaths"), (
+            "import codeql.files.FileSystem\n\nfrom SuccessfullyExtractedFile file\n"
+            "where exists(file.getRelativePath())\nselect file.getRelativePath()"
+        ))
+        expected = (
+            metrics.removesuffix(suffix)
+            + "query predicate extractedPaths(string path) {\n"
+            + "  exists(SuccessfullyExtractedFile file | path = file.getRelativePath())\n}\n\n"
+            + "query predicate metrics(string name, int value) { value = metric(name) }\n\n"
+            + macros.removeprefix("import rust").lstrip()
+        )
+        self.assertEqual(body("Combined"), expected)
+
+    def test_each_profile_uses_one_combined_query_and_keeps_three_receipts(self):
+        q = profile_module.quality
+        metrics = {k: 0 for k in q.EXPECTED_METRICS}
+        metrics["source_macro_calls"] = 2
+        src = {"test.rs": "1" * 64}
+        rows = {
+            "ExtractedPaths": [["test.rs"]],
+            "MacroCalls": [["test.rs", 1, 2, "m!", "expanded", "code", {"label": "m!"}]] * 2,
+            "Metrics": [[key, value] for key, value in sorted(metrics.items())],
+        }
+        for profile in profile_module.TARGETS:
+            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
+                run = mock.Mock(root=profile_module.ROOT, output=Path(temp), evidence=Path(temp))
+                opened = stack.enter_context(mock.patch.object(q, "_open_fixed_codeql_bindings"))
+                close = stack.enter_context(mock.patch.object(q, "_close_fixed_codeql_bindings"))
+                query = stack.enter_context(mock.patch.object(q, "_run_query"))
+                validate = stack.enter_context(mock.patch.object(q, "validate_extraction_quality"))
+                separate = stack.enter_context(mock.patch.object(q, "_decode_query"))
+                batch = stack.enter_context(mock.patch.object(q, "_decode_combined", return_value=rows))
+                self.assertEqual(profile_module.collect_quality(run, src, src, profile), metrics)
+                close.assert_called_once()
+                validate.assert_called_once_with(frozenset(src), frozenset(src), metrics)
+                query.assert_called_once_with(opened.return_value, q.COMBINED_QUERY, run.output / "Combined.bqrs")
+                batch.assert_called_once_with(opened.return_value, run.output / "Combined.bqrs")
+                separate.assert_not_called()
+                self.assertEqual({p.stem: json.loads(p.read_text()) for p in Path(temp).glob("*.json")}, rows)
+
+    def test_failed_combined_decode_leaves_no_individual_receipts(self):
+        q = profile_module.quality
+        for profile in profile_module.TARGETS:
+            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
+                run = mock.Mock(root=profile_module.ROOT, output=Path(temp), evidence=Path(temp))
+                opened = stack.enter_context(mock.patch.object(q, "_open_fixed_codeql_bindings"))
+                close = stack.enter_context(mock.patch.object(q, "_close_fixed_codeql_bindings"))
+                query = stack.enter_context(mock.patch.object(q, "_run_query"))
+                stack.enter_context(mock.patch.object(
+                    q, "_decode_combined", side_effect=q.CodeQLRustQualityError("bad table")))
+                with self.assertRaisesRegex(q.CodeQLRustQualityError, "bad table"):
+                    profile_module.collect_quality(run, {}, {}, profile)
+                query.assert_called_once_with(opened.return_value, q.COMBINED_QUERY, run.output / "Combined.bqrs")
+                close.assert_called_once_with(opened.return_value)
+                self.assertEqual(list(run.evidence.glob("*.json")), [])
+
     def test_colored_child_diagnostics_fail_without_rewriting_retained_streams(self) -> None:
         observed_warning = (
             b"[2026-12-09 11:20:07] [build-stdout] "
@@ -442,6 +507,35 @@ class RustProfileTests(unittest.TestCase):
     def test_clang_selection_preserves_multicall_symlink_name(self) -> None:
         self._check_clang_selection(symlink=True)
 
+    def test_single_run_cargo_checks_trim_only_temporary_build_outputs(self) -> None:
+        for profile in ("native", "macos", "windows", "wasm"):
+            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as temporary:
+                base = Path(temporary)
+                settings = dict(CARGO_INCREMENTAL="1", CARGO_PROFILE_DEV_DEBUG="2",
+                                CARGO_PROFILE_TEST_DEBUG="2", CARGO_PROFILE_TEST_DEBUG_ASSERTIONS="true",
+                                CARGO_PROFILE_TEST_OVERFLOW_CHECKS="true",
+                                RUSTFLAGS="-D warnings", CARGO_PROFILE_DEV_OVERFLOW_CHECKS="true",
+                                CARGO_PROFILE_DEV_DEBUG_ASSERTIONS="true")
+                run = ProfileRun(base, base / "run", Path(sys.executable), settings.copy(),
+                                 host=profile_module.profile_host(profile))
+                with mock.patch.object(profile_module.quality, "require_repository_target_absent",
+                                       side_effect=RuntimeError("preparation boundary")):
+                    with self.assertRaisesRegex(RuntimeError, "preparation boundary"):
+                        profile_module.prepare(run, profile, "a" * 40)
+                settings.update(CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_DEBUG="0")
+                if profile == "windows":
+                    settings["CARGO_PROFILE_TEST_DEBUG"] = "0"
+                self.assertEqual(run.environment, settings)
+
+    def test_windows_retains_the_three_linked_test_owners(self) -> None:
+        commands = compiler_commands(Path("/checkout"), "windows")
+        self.assertEqual(
+            [label for label, _, cmd in commands if cmd[:2] == ["test", "--no-run"]],
+            ["cli-report-unit", "engine-unit", "continuity-c-unit"],
+        )
+        self.assertEqual([label for label, _, cmd in commands if cmd[0] == "check"],
+                         ["host-store", "engine-connection"])
+
     def test_extraction_inputs_survive_quality_failure_without_certifying_profile(self) -> None:
         for name, passed in ((name, passed) for name in ("native", "macos") for passed in (False, True)):
             with self.subTest(profile=name, passed=passed), tempfile.TemporaryDirectory() as temporary:
@@ -636,6 +730,28 @@ class RustProfileTests(unittest.TestCase):
             self.assertIn("--threads=2", argv)
             self.assertIn("--ram=5500", argv)
             self.assertNotIn("--ram=14000", argv)
+            self.assertEqual(command.call_args.kwargs, {
+                "seconds": 1800, "timeout_policy": profile_module.TimeoutPolicy.LONG_ANALYSIS,
+            })
+
+    @unittest.skipUnless(os.name == "posix", "executable database fixture requires POSIX")
+    def test_only_macos_database_creation_gets_the_extended_deadline(self) -> None:
+        for host, expected in (("darwin", 1800), ("linux", 900)):
+            with self.subTest(host=host), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                launcher = root / "database-fixture"
+                launcher.write_text(
+                    "#!" + sys.executable + "\nimport sys\n"
+                    "sys.exit(0 if sys.argv[1:3] == ['database', 'create'] else 1)\n"
+                )
+                launcher.chmod(0o700)
+                run = ProfileRun(root, root / "run", launcher, dict(os.environ), host=host)
+                extract_database(run, root / "database-cluster/rust")
+                run.command("ordinary", [sys.executable, "-c", "pass"])
+                for label, limit in (("extract", expected), ("ordinary", 900)):
+                    for suffix in (".started.json", ".json"):
+                        receipt = json.loads((run.evidence / (label + suffix)).read_text())
+                        self.assertEqual(receipt["maximum_seconds"], limit)
 
     def test_macos_rejects_an_intel_compiler_before_fetch_or_extraction(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

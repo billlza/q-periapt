@@ -192,6 +192,140 @@ class AndroidRuntimeStateTests(unittest.TestCase):
         parent.chmod(0o777)
         return self.active_emulator_receipt(), parent
 
+    def modem_fixture(self) -> tuple[state.OwnedRuntimeReceipt, pathlib.Path]:
+        name = "QPeriapt_Release_16K_API_35_CI_V1"
+        _home, selected, _ini = self.create_avd_fixture(name)
+        modem = selected / "modem_simulator"
+        modem.mkdir(mode=0o700)
+        nvram = modem / "modem_nvram.json"
+        nvram.write_bytes(b'{"sim": 1}\n')
+        nvram.chmod(0o644)
+        prior = self.active_emulator_receipt()
+        payload = state._runtime_receipt_payload(prior)
+        payload.update(adb_profile="linux-system", device_abi="x86_64", avd_name=name)
+        profiles = mock.patch.dict(state.ADB_PROFILE_PATHS, {"linux-system": self.adb})
+        profiles.start()
+        self.addCleanup(profiles.stop)
+        return state._replace_owned_runtime_receipt(prior, payload), nvram
+
+    def test_modem_retirement_preserves_bytes_and_strict_boot_admission(self) -> None:
+        receipt, nvram = self.modem_fixture()
+        original = nvram.stat()
+        data = nvram.read_bytes()
+        for mode in (0o644, 0o664, 0o666):
+            with self.subTest(mode=mode), mock.patch.object(state, "validate_lane_lock_descriptor"):
+                nvram.chmod(mode)
+                with self.assertRaisesRegex(state.AndroidRuntimeStateError, "group/other"):
+                    state.validate_runtime_avd_selection("linux-system", "x86_64", "api35-16k")
+                state.restore_owned_avd_pstore_permissions(receipt)
+                state.validate_runtime_avd_selection("linux-system", "x86_64", "api35-16k")
+                self.assertEqual(stat.S_IMODE(nvram.stat().st_mode), 0o600)
+                self.assertEqual(nvram.stat().st_ino, original.st_ino)
+                self.assertEqual(nvram.read_bytes(), data)
+                with mock.patch.object(state.os, "fchmod", side_effect=AssertionError):
+                    state.restore_owned_avd_pstore_permissions(receipt)
+                self.assertEqual(self.receipt(), receipt)
+
+    def test_modem_retirement_requires_private_parent_and_one_regular_file(self) -> None:
+        receipt, nvram = self.modem_fixture()
+        other = self.root / "other"
+        other.write_bytes(b"unchanged")
+        other.chmod(0o644)
+        with mock.patch.object(state, "validate_lane_lock_descriptor"):
+            for kind in ("symlink", "link", "pipe", "parent", "executable", "oversized"):
+                nvram.unlink()
+                nvram.parent.chmod(0o700)
+                if kind == "symlink":
+                    nvram.symlink_to(other)
+                elif kind == "link":
+                    os.link(other, nvram)
+                elif kind == "pipe":
+                    os.mkfifo(nvram)
+                else:
+                    nvram.write_bytes(b"{}")
+                    nvram.chmod(0o755 if kind == "executable" else 0o644)
+                    if kind == "parent":
+                        nvram.parent.chmod(0o755)
+                    if kind == "oversized":
+                        os.truncate(nvram, 1024 * 1024 + 1)
+                with self.subTest(kind=kind), mock.patch.object(
+                    state.os, "fchmod", side_effect=AssertionError,
+                ), self.assertRaises(state.AndroidRuntimeStateError):
+                    state.restore_owned_avd_pstore_permissions(receipt)
+                self.assertEqual(stat.S_IMODE(other.stat().st_mode), 0o644)
+                self.assertEqual(self.receipt(), receipt)
+
+    def test_modem_retirement_checks_receipt_and_exact_leaf(self) -> None:
+        receipt, nvram = self.modem_fixture()
+        with mock.patch.object(state, "validate_lane_lock_descriptor"):
+            with self.assertRaisesRegex(state.AndroidRuntimeStateError, "receipt changed"):
+                state.restore_owned_avd_pstore_permissions(
+                    dataclasses.replace(receipt, snapshot_sha256="0" * 64)
+                )
+            self.assertEqual(stat.S_IMODE(nvram.stat().st_mode), 0o644)
+            unknown = nvram.with_name("other.json")
+            nvram.rename(unknown)
+            with self.assertRaisesRegex(state.AndroidRuntimeStateError, "group/other"):
+                state.restore_owned_avd_pstore_permissions(receipt)
+            self.assertEqual(stat.S_IMODE(unknown.stat().st_mode), 0o644)
+            self.assertFalse(nvram.exists())
+
+    def test_modem_retirement_detects_replacement_during_chmod(self) -> None:
+        receipt, nvram = self.modem_fixture()
+        original = os.fchmod
+
+        def replace(fd: int, mode: int) -> None:
+            nvram.rename(nvram.with_name("original"))
+            nvram.write_bytes(b"replacement")
+            nvram.chmod(0o644)
+            original(fd, mode)
+
+        with mock.patch.object(state, "validate_lane_lock_descriptor"), mock.patch.object(
+            state.os, "fchmod", side_effect=replace,
+        ), self.assertRaisesRegex(state.AndroidRuntimeStateError, "identity changed"):
+            state.restore_owned_avd_pstore_permissions(receipt)
+        self.assertEqual(stat.S_IMODE(nvram.stat().st_mode), 0o644)
+        self.assertEqual(self.receipt(), receipt)
+
+    def test_modem_retirement_rechecks_receipt_immediately_before_chmod(self) -> None:
+        receipt, nvram = self.modem_fixture()
+        with mock.patch.object(state, "validate_lane_lock_descriptor"), mock.patch.object(
+            state, "load_owned_runtime_receipt", side_effect=[receipt, None],
+        ), mock.patch.object(state.os, "fchmod", side_effect=AssertionError), self.assertRaisesRegex(
+            state.AndroidRuntimeStateError, "receipt changed",
+        ):
+            state.restore_owned_avd_pstore_permissions(receipt)
+        self.assertEqual(stat.S_IMODE(nvram.stat().st_mode), 0o644)
+
+    def test_modem_retirement_detects_a_same_size_write(self) -> None:
+        receipt, nvram = self.modem_fixture()
+        original = os.fchmod
+        before = nvram.stat()
+
+        def rewrite(fd: int, mode: int) -> None:
+            original(fd, mode)
+            nvram.write_bytes(b"x" * before.st_size)
+            os.utime(nvram, ns=(before.st_atime_ns, before.st_mtime_ns))
+
+        with mock.patch.object(state, "validate_lane_lock_descriptor"), mock.patch.object(
+            state.os, "fchmod", side_effect=rewrite,
+        ), self.assertRaisesRegex(state.AndroidRuntimeStateError, "NVRAM bytes changed"):
+            state.restore_owned_avd_pstore_permissions(receipt)
+        self.assertEqual(self.receipt(), receipt)
+
+    def test_modem_retirement_does_not_repair_a_different_profile(self) -> None:
+        receipt, pstore = self.create_sdk_pstore_fixture()
+        modem = pstore.parents[2] / "modem_simulator"
+        modem.mkdir(mode=0o700)
+        nvram = modem / "modem_nvram.json"
+        nvram.write_bytes(b"{}")
+        nvram.chmod(0o644)
+        with mock.patch.object(state, "validate_lane_lock_descriptor"), self.assertRaisesRegex(
+            state.AndroidRuntimeStateError, "group/other",
+        ):
+            state.restore_owned_avd_pstore_permissions(receipt)
+        self.assertEqual(stat.S_IMODE(nvram.stat().st_mode), 0o644)
+
     def test_owned_pstore_restoration_preserves_inode_and_strict_admission(
         self,
     ) -> None:

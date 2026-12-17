@@ -14,13 +14,18 @@ pub(super) struct Approval {
     pub(super) target: VerifiedSessionPolicy,
     pub(super) proof: VerifiedPolicyRenewal,
 }
+// The in-process witness signs and verifies real messages alongside the
+// other debug workers. Match the finite transferred-attempt fixture budget.
+// The transport deadline and its rejection tests stay independent.
+const POLICY_WITNESS_TEST_TIMEOUT: Duration = Duration::from_secs(10);
+
 fn policy_client(f: &Fixture, owner: &mut DeviceEnrollment) -> AnchorClient {
     owner
         .policy_renewal_anchor_client(
             f.c.policy.historical(),
             f.pin.clone(),
             Box::new(f.carrier.clone()),
-            Duration::from_secs(3),
+            POLICY_WITNESS_TEST_TIMEOUT,
         )
         .expect("original P control client")
 }

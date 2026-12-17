@@ -167,11 +167,14 @@ def run(args: list[str], log: Path, cwd: Path, env: dict, *, retry_classpath_dow
                 write_command_log(descriptor, f"{log.name}-attempt-{attempt}", result.stdout, result.stderr,
                                   {"argv": args, "cwd": str(cwd), "returncode": result.returncode,
                                    "timeout_seconds": remaining, "attempt": attempt})
-            pause = 10 if attempt == 1 else 20
             if (not retry_classpath_download or result.returncode != 1 or attempt == 3
                     or stdout_remaining <= 0 or stderr_remaining <= 0
-                    or not retryable_maven_classpath_failure(result.stdout, result.stderr)
-                    or deadline - time.monotonic() <= pause + 1):
+                    or not retryable_maven_classpath_failure(result.stdout, result.stderr)):
+                break
+            # Gradle omits Retry-After. Central still returned 429 after 140 s
+            # on the 30/90 schedule. Space out the last attempt in the same budget.
+            pause = 30 if attempt == 1 else 240
+            if deadline - time.monotonic() <= pause + 1:
                 break
             time.sleep(pause)
         write_command_log(descriptor, log.name, result.stdout, result.stderr,
@@ -353,9 +356,13 @@ def build(args: argparse.Namespace) -> dict:
             copy(SMOKE / area / name, consumer / "smoke" / area / name)
     for name in FIXTURES:
         copy(ROOT / "bindings" / name, consumer / "fixtures" / name)
+    # Keep the online consumers from issuing a burst of classpath requests
+    # on a cold runner. Publisher and offline emulator builds retain their
+    # original worker settings. All attempts use the same command.
+    consumer_args = common if args.offline else [*common, "--max-workers=1"]
     consumers = {}
     for variant in ("full", "minimal"):
-        build_output = run([*common, "--project-dir", str(consumer / "project"), ":app:captureSdkResolution", f":app:assemble{variant.title()}Release",
+        build_output = run([*consumer_args, "--project-dir", str(consumer / "project"), ":app:captureSdkResolution", f":app:assemble{variant.title()}Release",
              "-PqperiaptSdkMaven=true", f"-PqperiaptVariant={variant}", f"-PqperiaptMavenRepository={installed / 'maven'}",
              f"-PqperiaptSmokeRoot={consumer / 'smoke'}", f"-PqperiaptFixtureAssets={consumer / 'fixtures'}",
              f"-PqperiaptInputCapture={output / (variant + '-inputs.txt')}", f"-PqperiaptJvmCapture={output / (variant + '-jvm.json')}",

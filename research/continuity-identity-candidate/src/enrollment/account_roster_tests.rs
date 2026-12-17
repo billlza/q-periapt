@@ -76,6 +76,11 @@ fn snapshot(paths: &EnrollmentPaths) -> (Vec<u8>, Option<Vec<u8>>) {
         .map(|p| p.value().to_vec());
     (image, pending)
 }
+
+// The complete 32-member journal can take several seconds on a shared runner.
+// Separate transport tests enforce the short deadline and late-reply behavior.
+const REFRESH_ATTEMPT: Duration = Duration::from_secs(10);
+
 fn refresh(c: &AccountCase, index: usize, target: &VerifiedDevice) -> Result<(), DurableError> {
     let (paths, intent, original, _) = member(c, index);
     let grant = c.grants.get(index).expect("own G");
@@ -93,7 +98,7 @@ fn refresh(c: &AccountCase, index: usize, target: &VerifiedDevice) -> Result<(),
         c.f.c.policy.historical(),
         c.f.pin.clone(),
         Box::new(c.f.carrier.clone()),
-        Duration::from_secs(3),
+        REFRESH_ATTEMPT,
     )?;
     let proposal = owner.prepare_witnessed_roster_refresh(
         RosterRefreshId::generate().expect("R ID"),
@@ -134,7 +139,7 @@ fn refresh(c: &AccountCase, index: usize, target: &VerifiedDevice) -> Result<(),
         c.f.c.policy.historical(),
         c.f.pin.clone(),
         Box::new(c.f.carrier.clone()),
-        Duration::from_secs(3),
+        REFRESH_ATTEMPT,
     )?;
     assert_eq!(
         owner.commit_witnessed_roster_refresh(

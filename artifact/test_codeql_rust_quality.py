@@ -30,6 +30,34 @@ def clean_metrics(source_count: int = 2) -> dict[str, int]:
 
 
 class CodeQLRustQualityTests(unittest.TestCase):
+    def test_combined_tables_preserve_multiplicity_and_validate_shapes(self) -> None:
+        tables = {"extractedPaths": {"tuples": [["one.rs"]]},
+                  "metrics": {"tuples": [["files", 1]]},
+                  "#select": {"tuples": [["one.rs", 2, 3, "a!", "expanded", "code", 4]] * 2}}
+        bindings = mock.Mock(codeql="/codeql")
+        def check(payload, decoder=codeql_rust_quality._decode_combined):
+            with mock.patch.object(codeql_rust_quality, "capture_stdout",
+                                   return_value=BoundedResult(0, json.dumps(payload).encode())), \
+                    mock.patch.object(codeql_rust_quality, "_revalidate_fixed_codeql_bindings") as guard:
+                result = decoder(bindings, pathlib.Path("/tmp/test.bqrs"))
+                self.assertEqual(guard.call_count, 2)
+                return result
+        self.assertEqual(check(tables), {"ExtractedPaths": [["one.rs"]], "Metrics": [["files", 1]],
+                                         "MacroCalls": tables["#select"]["tuples"]})
+        with self.assertRaises(codeql_rust_quality.CodeQLRustQualityError):
+            check(tables, codeql_rust_quality._decode_query)
+        with self.assertRaises(codeql_rust_quality.CodeQLRustQualityError):
+            check({**tables, "unplanned": {"tuples": []}})
+        for name in tables:
+            bad = dict(tables)
+            del bad[name]
+            with self.subTest(name=name), self.assertRaises(codeql_rust_quality.CodeQLRustQualityError):
+                check(bad)
+            for value in ([], {}, {"tuples": []}, {"tuples": [1]}, {"tuples": [[]]}):
+                with self.subTest(name=name, value=value), self.assertRaises(codeql_rust_quality.CodeQLRustQualityError):
+                    check({**tables, name: value})
+
+
     def test_host_configuration_is_fixed_and_unknown_hosts_are_rejected(self) -> None:
         mac = codeql_rust_quality.hosted_configuration("darwin")
         self.assertEqual(mac.compiler_host, "aarch64-apple-darwin")
@@ -1416,6 +1444,7 @@ class CodeQLRustQualityTests(unittest.TestCase):
 
         for selected, seconds in (
             (codeql_rust_quality.METRICS_QUERY, 1800),
+            (codeql_rust_quality.COMBINED_QUERY, 1800),
             (codeql_rust_quality.EXTRACTED_PATHS_QUERY, 300),
             (codeql_rust_quality.UNRESOLVED_MACROS_QUERY, 300),
         ):
@@ -2570,8 +2599,9 @@ class CodeQLRustQualityTests(unittest.TestCase):
     def test_checkout_provenance_binds_commit_and_worktree_bytes(self) -> None:
         commit = "a" * 40
         clean = WorktreeInspection(commit=commit, dirty=False, reasons=())
-        with mock.patch.object(codeql_rust_quality, "inspect_worktree", return_value=clean):
+        with mock.patch.object(codeql_rust_quality, "inspect_worktree", return_value=clean) as inspect:
             codeql_rust_quality.require_clean_checkout(commit)
+            inspect.assert_called_once_with(codeql_rust_quality.REPOSITORY_ROOT, parallel_archives=True)
 
         changed = WorktreeInspection(
             commit=commit,
