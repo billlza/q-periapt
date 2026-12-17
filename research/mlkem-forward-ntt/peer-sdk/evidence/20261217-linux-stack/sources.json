@@ -1,0 +1,30 @@
+[
+  {
+    "artifact": 17101488048,
+    "sha256": "bde081fad90d5f3f8813fd18e3e8acf32937169d4e473d9e2e607214a8d50800",
+    "folder": "epyc-9v45",
+    "run": 50017677312,
+    "url": "https://github.com/billlza/q-periapt/actions/runs/50017677312/artifacts/17101488048"
+  },
+  {
+    "artifact": 17100532811,
+    "sha256": "34c5baf38b37f260a1591fd2566a36e7cd9e86ae5c2df7654b19a8a31dcb908a",
+    "folder": "n2-old-control-failed",
+    "run": 50017677312,
+    "url": "https://github.com/billlza/q-periapt/actions/runs/50017677312/artifacts/17100532811"
+  },
+  {
+    "artifact": 17105261957,
+    "sha256": "2c069fc1594bb671af6b0b23810fe29b6b97be922d724cf30c6ee89205d648a2",
+    "folder": "epyc-7763",
+    "run": 50032912023,
+    "url": "https://github.com/billlza/q-periapt/actions/runs/50032912023/artifacts/17105261957"
+  },
+  {
+    "artifact": 17105925650,
+    "sha256": "eb9065dba9fd6c932667f8e819348134d3abaac676f1cd5e2847406532c9419e",
+    "folder": "neoverse-n2",
+    "run": 50032912023,
+    "url": "https://github.com/billlza/q-periapt/actions/runs/50032912023/artifacts/17105925650"
+  }
+]

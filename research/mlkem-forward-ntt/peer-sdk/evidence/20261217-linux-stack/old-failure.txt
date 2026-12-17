@@ -1,0 +1,3 @@
+2026-12-17T09:47:45.1107627Z thread 'main' (3286) panicked at crates/q-periapt-sdk/examples/qp_stack.rs:103:13:
+2026-12-17T09:47:45.1107980Z assertion failed: (64000..=68000).contains(&(pad - idle))
+2026-12-17T09:47:45.1118148Z ValueError: missing receipt
