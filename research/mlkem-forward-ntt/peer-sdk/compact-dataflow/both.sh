@@ -5,7 +5,7 @@ t="$RUNNER_TEMP/bounded"
 lib=crates/q-periapt-sdk/src/lib.rs
 examples=crates/q-periapt-sdk/examples
 receipt=research/mlkem-forward-ntt/peer-sdk/provider-comparison/release.rs.in
-mkdir -p "$t" "$examples"
+mkdir -p "$t/home" "$examples"
 test ! -e "$examples/qp_receipt.rs"
 test ! -e "$examples/qp_guard.rs"
 git diff --exit-code HEAD -- Cargo.toml Cargo.lock crates
