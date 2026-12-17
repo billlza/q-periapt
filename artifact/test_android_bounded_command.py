@@ -4881,15 +4881,19 @@ esac
         first = self._framework_guest_sample(pid=549, started=1334)
         recovered = self._framework_guest_sample(pid=3954, started=6350)
         receipt, capability, context, process = self._gc_owner_fixture()
-        for profile, timeout, expected_time, expected_code in (
-            ("api35-16k", 120, 67, 0),  # 32 s on the first server, then 35 s on its successor
-            ("api35-16k", 60, 60, 1),
-            ("api23-4k", 120, 5, 0),
+        for profile, restart, timeout, expected_time, expected_code in (
+            ("api35-16k", 32, 120, 84, 0),
+            ("api35-16k", 44, 120, 96, 0),
+            ("api35-16k", 46, 120, 98, 0),
+            ("api35-16k", 46, 98, 98, 1),  # equality cannot extend the deadline
+            ("api35-16k", 32, 60, 60, 1),
+            ("api35-16k", 120, 120, 52, 0),
+            ("api23-4k", 32, 120, 5, 0),
         ):
             clock = [0.0]
             avd = state.runtime_avd_name("linux-system", "x86_64", profile)
             with (
-                self.subTest(profile=profile, timeout=timeout),
+                self.subTest(profile=profile, restart=restart, timeout=timeout),
                 contextlib.redirect_stdout(io.StringIO()),
                 mock.patch.object(state, "load_capability", return_value=capability),
                 mock.patch.object(state, "load_owned_runtime_receipt", return_value=replace(receipt, avd_name=avd)),
@@ -4901,7 +4905,7 @@ esac
                 mock.patch.object(commands, "_revalidate_emulator_transport_identity") as guard,
                 mock.patch.object(commands.time, "monotonic", side_effect=lambda: clock[0]),
                 mock.patch.object(commands.time, "sleep", side_effect=lambda s: clock.__setitem__(0, clock[0] + s)),
-                mock.patch.object(commands, "capture_stdout", side_effect=[first] * 32 + [recovered] * 36) as query,
+                mock.patch.object(commands, "capture_stdout", side_effect=[first] * restart + [recovered] * 53) as query,
                 mock.patch.object(commands, "run") as install,
             ):
                 result = commands.invoke_operation(commands.AndroidOperation.WAIT_FRAMEWORK_READY,
