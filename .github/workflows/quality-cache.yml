@@ -1,0 +1,76 @@
+name: Measure fresh and same-job compiled Rust quality plans
+on:
+  push:
+    branches: [research/030-quality-cache-1aff49da]
+    paths:
+      - .github/workflows/quality-cache.yml
+      - research/codeql-performance/quality-cache/**
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: native
+            order: AB
+            db: '16886149131'
+            db_hash: '49e8684b17ff042cb860c19d207cac31f93101d3391ba353077f1b65a7f9b46f'
+            profile: '16887902649'
+            profile_hash: '27018b790cf7cd0dcad704c5934bfd6dadb30740344f958516086893a8adc242'
+          - target: windows
+            order: BA
+            db: '16887238593'
+            db_hash: 'b3e0884d3f0c3f7f23a23841e548552c3939c2d5872d398678ae7a1025e10fce'
+            profile: '16887872588'
+            profile_hash: 'b2fec7745609291d8c1f0423848e737458e8e745b09c7a58a6ebe7c5ddc40aaf'
+          - target: wasm
+            order: AB
+            db: '16888455745'
+            db_hash: '6e01575fe02730f8e6c20d6c653202ec56ca131698b64235ad01564e59a05057'
+            profile: '16885959672'
+            profile_hash: '58f95b676b1ac6aa4e5cc35d254f571853d489ed4190f75765a678217ff50124'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            artifact/codeql-rust-quality
+            research/codeql-performance/quality-cache
+      - uses: github/codeql-action/setup-codeql@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+        id: rust_codeql
+        with:
+          tools: https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.7/codeql-bundle-linux64.tar.gz
+          languages: rust
+      - name: Check both retained artifacts from run 49552975832
+        working-directory: ${{ runner.temp }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api repos/billlza/q-periapt/actions/artifacts/${{ matrix.db }}/zip > transfer.zip
+          echo '${{ matrix.db_hash }}  transfer.zip' | sha256sum -c -
+          gh api repos/billlza/q-periapt/actions/artifacts/${{ matrix.profile }}/zip > profile.zip
+          echo '${{ matrix.profile_hash }}  profile.zip' | sha256sum -c -
+      - name: Use fresh database directories and compare all decoded rows including duplicates
+        shell: bash
+        env:
+          CLI: ${{ steps.rust_codeql.outputs.codeql-path }}
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD HEAD^{tree}
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/proof"
+          python3 -ISBu research/codeql-performance/quality-cache/compare.py "$CLI" "${{ matrix.order }}" "$RUNNER_TEMP" 2>&1 | tee "$RUNNER_TEMP/proof/quality.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: quality-cache-${{ matrix.target }}-${{ matrix.order }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/proof/
+          if-no-files-found: error
+          retention-days: 90
