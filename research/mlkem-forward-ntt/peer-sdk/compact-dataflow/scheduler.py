@@ -18,10 +18,14 @@ with tempfile.TemporaryDirectory() as tmp:
     src, exe = d/'check.rs',d/'check'
     src.write_text("\n".join(source))
     subprocess.run(["rustc", "--test","--edition=2021","-Dwarnings",str(src),"-o",str(exe)],check=True)
-    argv = [str(exe), "--exact", *pg.TESTS.values(), "--nocapture", "--test-threads=4"]
+    argv = [str(exe), "--exact", *pg.TESTS.values(), "--show-output", "--test-threads=4"]
     for _ in range(32):
         raw = subprocess.check_output(argv, timeout=20)
-        pg._verify_run(raw, evidence, "Swift", tuple(pg.TESTS))
+        try:
+            pg._verify_run(raw, evidence, "Swift", tuple(pg.TESTS))
+        except ValueError:
+            print(raw.decode(), flush=True)
+            raise
     import os
     bad = subprocess.run(argv, capture_output=True, timeout=20, env=dict(os.environ,REJECT="1"))
     if bad.returncode==0:

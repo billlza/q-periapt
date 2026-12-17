@@ -35,6 +35,7 @@ jobs:
         if: always()
         run: |
           set -euo pipefail
+          cp research/mlkem-forward-ntt/peer-sdk/compact-dataflow/overlay/*.py artifact/
           python3 -ISB research/mlkem-forward-ntt/peer-sdk/compact-dataflow/scheduler.py | tee "$RUNNER_TEMP/checks/scheduler.log"
           (cd artifact && python3 -SB -m unittest -v test_continuity_configuration_policy_credential test_continuity_first_configuration test_continuity_first_account test_continuity_configuration_credential test_continuity_configuration_policy test_mlkem_source_profiles test_rust_publish_contract) 2>&1 | tee "$RUNNER_TEMP/checks/tests.log"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
