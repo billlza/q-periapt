@@ -196,7 +196,7 @@ static void qpn_one_permute(uint64_t a[25])
         const uint64_t b9 = (((a[22] ^ d2) << 61) | ((a[22] ^ d2) >> 3));
         const uint64_t b19 = (((a[23] ^ d3) << 56) | ((a[23] ^ d3) >> 8));
         const uint64_t b4 = (((a[24] ^ d4) << 14) | ((a[24] ^ d4) >> 50));
-        a[0] = b0 ^ ((~b1) & b2) ^ qpn_piota[rnd + 1];
+        a[0] = b0 ^ ((~b1) & b2) ^ qpn_round[rnd + 1];
         a[1] = b1 ^ ((~b2) & b3);
         a[2] = b2 ^ ((~b3) & b4);
         a[3] = b3 ^ ((~b4) & b0);
