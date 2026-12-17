@@ -34,15 +34,9 @@ if not s.endswith(b"\n}\n") or s.count(b"mod prepared {") != 1:
 p.write_bytes(s[:-2]+f.read_bytes())
 PY
 sha256sum "$lib" "$example" "$o/mark.o" > "$o/overlay.txt"
-case "$COMPACT_PROFILE" in
-  workspace) args=() ;;
-  diagnostic)
-    # One-factor attribution only. Never use this as the workspace gate.
-    args=(--config 'profile.release.package.curve25519-dalek.overflow-checks=false') ;;
-  *) exit 2 ;;
-esac
-printf '%s\n' "$COMPACT_PROFILE" "${args[@]}" > "$o/profile.txt"
-RUSTFLAGS="-D warnings" cargo "${args[@]}" rustc --locked --release -p q-periapt-sdk --features prepared-peer --example compact_dataflow -- -L native="$o"
+grep -Fx 'overflow-checks = true' Cargo.toml > "$o/profile.txt"
+sha256sum Cargo.toml >> "$o/profile.txt"
+RUSTFLAGS="-D warnings" cargo rustc --locked --release -p q-periapt-sdk --features prepared-peer --example compact_dataflow -- -L native="$o"
 cp target/release/examples/compact_dataflow "$o/probe"
 cp "$o/original.rs" "$lib"
 rm -f "$example"
@@ -51,7 +45,7 @@ git diff --exit-code HEAD -- crates Cargo.toml Cargo.lock
 sha256sum -c "$o/sources.txt"
 cd "$o"
 sha256sum probe > executable.sha256
-opts=(--tool=memcheck --leak-check=no --track-origins=yes --expensive-definedness-checks=yes --default-suppressions=no)
+opts=(--tool=memcheck --leak-check=no --track-origins=yes --expensive-definedness-checks=yes --default-suppressions=no --error-limit=no)
 rc=0
 valgrind "${opts[@]}" --error-exitcode=99 ./probe control >control.log 2>&1 || rc=$?
 echo "control $rc" > status.txt
@@ -65,11 +59,12 @@ sha256sum -c executable.sha256
 rc=0
 valgrind "${opts[@]}" --error-exitcode=97 ./probe verify >verify.log 2>&1 || rc=$?
 echo "verify $rc" >> status.txt
-tail -n 16 verify.log
-test "$rc" -eq 0
-test "$(grep -c 'COMPACT_PASS' verify.log)" -eq 1
-grep -Fx 'COMPACT_PASS scalars=64 matches=64 marked_bytes=32 output_flow=64' verify.log
-test "$(grep -c 'ERROR SUMMARY:' verify.log)" -eq 1
-grep -E '^==[0-9]+== ERROR SUMMARY: 0 errors from 0 contexts \(suppressed: 0 from 0\)$' verify.log
+tail -n 12 verify.log
 sha256sum -c executable.sha256
 sha256sum *.log *.txt executable.sha256 > SHA256SUMS
+test "$(grep -c 'COMPACT_MATCH' verify.log)" -eq 1
+grep -Fx 'COMPACT_MATCH scalars=64 matches=64 marked_bytes=32 output_flow=64' verify.log
+test "$(grep -c 'ERROR SUMMARY:' verify.log)" -eq 1
+test "$rc" -eq 0
+grep -E '^==[0-9]+== ERROR SUMMARY: 0 errors from 0 contexts \(suppressed: 0 from 0\)$' verify.log
+echo 'PASS Compact workspace dataflow'

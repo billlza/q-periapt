@@ -50,5 +50,5 @@ fn main() {
         }
     }
     assert_eq!(count, 64);
-    println!("COMPACT_PASS scalars=64 matches=64 marked_bytes=32 output_flow=64");
+    println!("COMPACT_MATCH scalars=64 matches=64 marked_bytes=32 output_flow=64");
 }

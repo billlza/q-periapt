@@ -12,12 +12,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [workspace, diagnostic]
         runner: [ubuntu-24.04, ubuntu-24.04-arm]
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     env:
-      COMPACT_PROFILE: ${{ matrix.profile }}
       CARGO_NET_RETRY: "8"
       CARGO_HTTP_MULTIPLEXING: "false"
     steps:
@@ -39,7 +37,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: compact-dataflow-${{ matrix.profile }}-${{ matrix.runner }}-${{ github.run_attempt }}
+          name: compact-dataflow-${{ matrix.runner }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/compact
           retention-days: 90
           if-no-files-found: error
