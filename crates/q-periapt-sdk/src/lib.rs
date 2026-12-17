@@ -655,30 +655,30 @@ mod prepared {
     // points avoids the per-entry affine conversions during construction.
     const ROWS: usize = 16;
     const STRIDE: usize = 64 / ROWS;
-    pub(super) type CompactRows = [[EdwardsPoint; 8]; ROWS];
+    pub(super) type CompactRows = [EdwardsPoint; ROWS * 8];
     struct CompactTable(Box<CompactRows>);
 
     impl CompactTable {
         fn create(point: &EdwardsPoint) -> Result<Self, Error> {
-            // Build one public row at a time. The completed table stays in
-            // its allocation when it moves into the prepared peer.
-            let mut rows = Vec::new();
-            rows.try_reserve_exact(ROWS)
+            // Append public multiples directly to their final allocation.
+            // Avoid materializing a whole row in the caller's stack frame.
+            let mut points = Vec::new();
+            points
+                .try_reserve_exact(ROWS * 8)
                 .map_err(|_| Error::ResourceLimit)?;
             let mut base = *point;
             for i in 0..ROWS {
                 let mut multiple = base;
-                let row: [EdwardsPoint; 8] = std::array::from_fn(|j| {
-                    if j != 0 {
-                        multiple += base;
-                    }
-                    multiple
-                });
+                points.push(multiple);
+                for _ in 1..8 {
+                    multiple += base;
+                    points.push(multiple);
+                }
                 if i + 1 < ROWS {
                     // The last entry is 8B. Advance from this point to
                     // 16^STRIDE B using public, fixed groups of doublings.
                     const REMAINING: usize = 4 * STRIDE - 3;
-                    base = row[7];
+                    base = multiple;
                     for _ in 0..REMAINING / 3 {
                         base = base.mul_by_cofactor();
                     }
@@ -686,9 +686,12 @@ mod prepared {
                         base += base;
                     }
                 }
-                rows.push(row);
             }
-            Ok(Self(rows.try_into().map_err(|_| Error::Backend)?))
+            Ok(Self(points.try_into().map_err(|_| Error::Backend)?))
+        }
+
+        fn rows(&self) -> &[[EdwardsPoint; 8]] {
+            self.0.as_chunks::<8>().0
         }
 
         fn mul_base_clamped(&self, scalar: [u8; 32]) -> EdwardsPoint {
@@ -720,7 +723,8 @@ mod prepared {
                     *sum = sum.mul_by_cofactor();
                     *sum = *sum + *sum;
                 }
-                for (row, &digit) in self.0.iter().zip(digits.iter().skip(col).step_by(STRIDE)) {
+                let column = digits.iter().skip(col).step_by(STRIDE);
+                for (row, &digit) in self.rows().iter().zip(column) {
                     let sign = digit >> 7;
                     let magnitude = (digit ^ 0u8.wrapping_sub(sign)).wrapping_add(sign);
                     let mut selected = Zeroizing::new(EdwardsPoint::identity());
@@ -743,7 +747,8 @@ mod prepared {
             for point in [torsion, ED25519_BASEPOINT_POINT + torsion] {
                 let table = CompactTable::create(&point).expect("compact rows");
                 let mut base = point;
-                for row in table.0.iter() {
+                assert_eq!(table.rows().len(), ROWS);
+                for row in table.rows() {
                     let mut expected = base;
                     for entry in row {
                         assert_eq!(*entry, expected);
