@@ -1,0 +1,53 @@
+[
+  {
+    "id": 152365635315,
+    "name": "continuity-installed-kotlin-release",
+    "url": "https://github.com/billlza/q-periapt/actions/runs/49486494496/job/152365635315",
+    "start": "2026-12-16T00:42:01Z",
+    "end": "2026-12-16T04:26:07Z",
+    "elapsed_sec": 13446,
+    "conclusion": "success",
+    "step": {
+      "name": "Execute installed kotlin owners against native Rust peers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-16T00:45:37Z",
+      "completed_at": "2026-12-16T04:25:14Z"
+    }
+  },
+  {
+    "id": 152365635331,
+    "name": "continuity-installed-android-release",
+    "url": "https://github.com/billlza/q-periapt/actions/runs/49486494496/job/152365635331",
+    "start": "2026-12-15T23:01:25Z",
+    "end": "2026-12-16T03:07:16Z",
+    "elapsed_sec": 14751,
+    "conclusion": "success",
+    "step": {
+      "name": "Execute installed android owners against native Rust peers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-15T23:05:15Z",
+      "completed_at": "2026-12-16T03:06:32Z"
+    }
+  },
+  {
+    "id": 152365635385,
+    "name": "continuity-installed-swift-release",
+    "url": "https://github.com/billlza/q-periapt/actions/runs/49486494496/job/152365635385",
+    "start": "2026-12-16T03:07:20Z",
+    "end": "2026-12-16T06:06:41Z",
+    "elapsed_sec": 10761,
+    "conclusion": "success",
+    "step": {
+      "name": "Execute installed swift owners against native Rust peers",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9,
+      "started_at": "2026-12-16T03:10:54Z",
+      "completed_at": "2026-12-16T06:05:43Z"
+    }
+  }
+]

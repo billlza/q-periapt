@@ -1,0 +1,200 @@
+[
+  {
+    "owner": "android",
+    "artifact": 16958521392,
+    "stdout": "c-configuration-c-release.stdout",
+    "sha256": "457ef591bd018bf925b66083f27852654cc9d47bc201578aae1c08bfaa452709",
+    "seconds": 389.32,
+    "routes": 6,
+    "records": 190,
+    "interleaved": true,
+    "negative_controls": 3
+  },
+  {
+    "owner": "android",
+    "artifact": 16958521392,
+    "stdout": "c-managed-configuration-c-release.stdout",
+    "sha256": "c5b5d924b2d47d9ce85f6fa572d0d23843c1600ef67fda6b01c88ebd6082ca01",
+    "seconds": 258.76,
+    "routes": 4,
+    "records": 244,
+    "interleaved": true,
+    "negative_controls": 3
+  },
+  {
+    "owner": "android",
+    "artifact": 16958521392,
+    "stdout": "c-managed-credential-configuration-c-release.stdout",
+    "sha256": "8a1f942bae5cdc93786d82e75fc81504eb0a873e723bf12dcea0cfc2bf0644f5",
+    "seconds": 267.67,
+    "routes": 4,
+    "records": 424,
+    "interleaved": true,
+    "negative_controls": 3
+  },
+  {
+    "owner": "swift",
+    "artifact": 16968826266,
+    "stdout": "c-configuration-c-release.stdout",
+    "sha256": "b85bd1e71c7d671b61d94bf7a9f535bc7d52f4759d053a2a391367cc395439ed",
+    "seconds": 389.86,
+    "routes": 6,
+    "records": 190,
+    "interleaved": true,
+    "negative_controls": 3
+  },
+  {
+    "owner": "swift",
+    "artifact": 16968826266,
+    "stdout": "c-managed-configuration-c-release.stdout",
+    "sha256": "1c6b5fa078148f3e528737b866720254ef2301d9b1a3a5827ec013ec9a3b1f91",
+    "seconds": 256.2,
+    "routes": 4,
+    "records": 244,
+    "interleaved": true,
+    "negative_controls": 3
+  },
+  {
+    "owner": "swift",
+    "artifact": 16968826266,
+    "stdout": "c-managed-credential-configuration-c-release.stdout",
+    "sha256": "5327b178bb9e04ae31759dba045bd4b915861a7e1daced9ce8466b880a839c2a",
+    "seconds": 260.6,
+    "routes": 4,
+    "records": 424,
+    "interleaved": true,
+    "negative_controls": 3
+  },
+  {
+    "owner": "swift",
+    "artifact": 16968826266,
+    "stdout": "swift-configuration-swift-release.stdout",
+    "sha256": "405436b97fd48922d0c74e4ba803f42659340f16bb9c48f0efbdf61c2f2a9d05",
+    "seconds": 389.04,
+    "routes": 6,
+    "records": 190,
+    "interleaved": true,
+    "negative_controls": 3
+  },
+  {
+    "owner": "swift",
+    "artifact": 16968826266,
+    "stdout": "swift-managed-configuration-swift-release.stdout",
+    "sha256": "5416e59aa8abec7f1a0e8e6e1fcf703dd17edd130de90d85c835318cd46b1183",
+    "seconds": 258.16,
+    "routes": 4,
+    "records": 268,
+    "interleaved": true,
+    "negative_controls": 3
+  },
+  {
+    "owner": "swift",
+    "artifact": 16968826266,
+    "stdout": "swift-managed-credential-configuration-swift-release.stdout",
+    "sha256": "a88ae7aa8c471b92b729d99a7a3dfabb3a81f0acd9d3739b4d11aba584555db0",
+    "seconds": 268.21,
+    "routes": 4,
+    "records": 448,
+    "interleaved": true,
+    "negative_controls": 3
+  },
+  {
+    "owner": "kotlin",
+    "artifact": 16962384214,
+    "stdout": "c-configuration-c-release.stdout",
+    "sha256": "48792efaa6de9ff34f0d8e2b391ef5a804997cbf66c851e8f42407476780cc01",
+    "seconds": 390.59,
+    "routes": 6,
+    "records": 190,
+    "interleaved": true,
+    "negative_controls": 3
+  },
+  {
+    "owner": "kotlin",
+    "artifact": 16962384214,
+    "stdout": "c-managed-configuration-c-release.stdout",
+    "sha256": "9cf85999921c4c87c669ddaf15cc0608a256a3418d56d3a3bcdb484ec6d4bd88",
+    "seconds": 259.23,
+    "routes": 4,
+    "records": 244,
+    "interleaved": true,
+    "negative_controls": 3
+  },
+  {
+    "owner": "kotlin",
+    "artifact": 16962384214,
+    "stdout": "c-managed-credential-configuration-c-release.stdout",
+    "sha256": "37c1153c8de26e3fd08fa76faca766e60b1d4c46740f0fb2e2557105d0f7dfd2",
+    "seconds": 263.91,
+    "routes": 4,
+    "records": 424,
+    "interleaved": true,
+    "negative_controls": 3
+  },
+  {
+    "owner": "kotlin",
+    "artifact": 16962384214,
+    "stdout": "kotlin-configuration-kotlin-release-serial.stdout",
+    "sha256": "6c8fb62971128e38ee790134a56c5b2cb51d9e95105514eb211a81d52b5dd7d8",
+    "seconds": 411.36,
+    "routes": 6,
+    "records": 190,
+    "interleaved": true,
+    "negative_controls": 3
+  },
+  {
+    "owner": "kotlin",
+    "artifact": 16962384214,
+    "stdout": "kotlin-managed-configuration-kotlin-release-serial.stdout",
+    "sha256": "fa3651c9f5fdd7a22fcadef699b3a5e30b737394936eba6b9c8e277e2e7dd2cf",
+    "seconds": 278.19,
+    "routes": 4,
+    "records": 272,
+    "interleaved": true,
+    "negative_controls": 3
+  },
+  {
+    "owner": "kotlin",
+    "artifact": 16962384214,
+    "stdout": "kotlin-managed-credential-configuration-kotlin-release-serial.stdout",
+    "sha256": "9617d922ed8c33e84507dabcb7249396a9135388733550f70adc0a64ae795628",
+    "seconds": 283.04,
+    "routes": 4,
+    "records": 452,
+    "interleaved": true,
+    "negative_controls": 3
+  },
+  {
+    "owner": "kotlin",
+    "artifact": 16962384214,
+    "stdout": "kotlin-configuration-kotlin-release-g1.stdout",
+    "sha256": "dd4e8d06b6922c958d34002efad6dedd4e5405a36814e88f8b5688a20cd43d3b",
+    "seconds": 415.63,
+    "routes": 6,
+    "records": 190,
+    "interleaved": true,
+    "negative_controls": 3
+  },
+  {
+    "owner": "kotlin",
+    "artifact": 16962384214,
+    "stdout": "kotlin-managed-configuration-kotlin-release-g1.stdout",
+    "sha256": "2ef2364eb97eca4d9c60e0e3c59a41fa32e4b9b3a5c9aa47a36c52b44388cf8e",
+    "seconds": 276.52,
+    "routes": 4,
+    "records": 272,
+    "interleaved": true,
+    "negative_controls": 3
+  },
+  {
+    "owner": "kotlin",
+    "artifact": 16962384214,
+    "stdout": "kotlin-managed-credential-configuration-kotlin-release-g1.stdout",
+    "sha256": "2dcc9fa5e2901c28c7baf6260f2f78e75f73a2d851faee0c804c94e56e9e55e3",
+    "seconds": 281.38,
+    "routes": 4,
+    "records": 452,
+    "interleaved": true,
+    "negative_controls": 3
+  }
+]

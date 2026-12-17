@@ -1,0 +1,4 @@
+-O2 -fsanitize=undefined -fno-sanitize-recover=all
+PASS 4096 vectors x 768 coefficients, observed absolute maxima 1602 3180 4888 6541 8169 9462 10683
+-O3
+PASS 4096 vectors x 768 coefficients, observed absolute maxima 1602 3180 4888 6541 8169 9462 10683

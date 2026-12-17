@@ -1,0 +1,1005 @@
+{
+  "portable": [
+    {
+      "phase": "prun",
+      "variant": "",
+      "arch": "aarch64",
+      "cpu": "0xd49",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 18169.89,
+      "candidate_ns": 19919.51,
+      "paired_reduction_pct": -9.577,
+      "sign_interval_pct": [
+        -9.696,
+        -9.507
+      ],
+      "faster_blocks": 0
+    },
+    {
+      "phase": "prun",
+      "variant": "",
+      "arch": "aarch64",
+      "cpu": "0xd49",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 7419.21,
+      "candidate_ns": 9134.58,
+      "paired_reduction_pct": -23.072,
+      "sign_interval_pct": [
+        -23.162,
+        -22.967
+      ],
+      "faster_blocks": 0
+    },
+    {
+      "phase": "prun",
+      "variant": "",
+      "arch": "x86_64",
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 20629.3,
+      "candidate_ns": 22077.07,
+      "paired_reduction_pct": -6.862,
+      "sign_interval_pct": [
+        -7.259,
+        -6.559
+      ],
+      "faster_blocks": 1
+    },
+    {
+      "phase": "prun",
+      "variant": "",
+      "arch": "x86_64",
+      "cpu": "Intel(R) Xeon(R) 6975P-C",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 9372.21,
+      "candidate_ns": 10162.76,
+      "paired_reduction_pct": -8.413,
+      "sign_interval_pct": [
+        -8.813,
+        -7.695
+      ],
+      "faster_blocks": 0
+    },
+    {
+      "phase": "prun",
+      "variant": "",
+      "arch": "aarch64",
+      "cpu": "0xd84",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 14368.88,
+      "candidate_ns": 14003.42,
+      "paired_reduction_pct": 2.561,
+      "sign_interval_pct": [
+        2.535,
+        2.602
+      ],
+      "faster_blocks": 63
+    },
+    {
+      "phase": "prun",
+      "variant": "",
+      "arch": "aarch64",
+      "cpu": "0xd84",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 6927.75,
+      "candidate_ns": 6585.45,
+      "paired_reduction_pct": 4.953,
+      "sign_interval_pct": [
+        4.922,
+        4.977
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "prun",
+      "variant": "",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 23885.11,
+      "candidate_ns": 21638.82,
+      "paired_reduction_pct": 9.324,
+      "sign_interval_pct": [
+        9.021,
+        9.548
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "prun",
+      "variant": "",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 9V45 96-Core Processor",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 11013.65,
+      "candidate_ns": 8908.96,
+      "paired_reduction_pct": 19.292,
+      "sign_interval_pct": [
+        18.903,
+        19.749
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "forward",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 24251.02,
+      "candidate_ns": 24504.17,
+      "paired_reduction_pct": -0.985,
+      "sign_interval_pct": [
+        -1.204,
+        -0.716
+      ],
+      "faster_blocks": 8
+    },
+    {
+      "phase": "scrun",
+      "variant": "forward",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 10897.92,
+      "candidate_ns": 11101.27,
+      "paired_reduction_pct": -2.024,
+      "sign_interval_pct": [
+        -2.523,
+        -1.295
+      ],
+      "faster_blocks": 3
+    },
+    {
+      "phase": "scrun",
+      "variant": "independent",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 24244.2,
+      "candidate_ns": 23050.56,
+      "paired_reduction_pct": 4.914,
+      "sign_interval_pct": [
+        4.824,
+        5.084
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "independent",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 10908.02,
+      "candidate_ns": 9659.7,
+      "paired_reduction_pct": 11.627,
+      "sign_interval_pct": [
+        10.664,
+        11.783
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "inverse",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 24235.29,
+      "candidate_ns": 24278.87,
+      "paired_reduction_pct": -0.163,
+      "sign_interval_pct": [
+        -0.254,
+        -0.031
+      ],
+      "faster_blocks": 22
+    },
+    {
+      "phase": "scrun",
+      "variant": "inverse",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 10913.54,
+      "candidate_ns": 10899.44,
+      "paired_reduction_pct": 0.264,
+      "sign_interval_pct": [
+        -0.36,
+        0.53
+      ],
+      "faster_blocks": 36
+    },
+    {
+      "phase": "scrun",
+      "variant": "narrow",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 24238.29,
+      "candidate_ns": 24212.7,
+      "paired_reduction_pct": 0.054,
+      "sign_interval_pct": [
+        -0.049,
+        0.159
+      ],
+      "faster_blocks": 37
+    },
+    {
+      "phase": "scrun",
+      "variant": "narrow",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 10920.54,
+      "candidate_ns": 10851.3,
+      "paired_reduction_pct": 0.512,
+      "sign_interval_pct": [
+        0.134,
+        1.057
+      ],
+      "faster_blocks": 46
+    },
+    {
+      "phase": "scrun",
+      "variant": "wide",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 24240.99,
+      "candidate_ns": 22768.04,
+      "paired_reduction_pct": 6.092,
+      "sign_interval_pct": [
+        5.959,
+        6.188
+      ],
+      "faster_blocks": 63
+    },
+    {
+      "phase": "scrun",
+      "variant": "wide",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 10910.17,
+      "candidate_ns": 9412.58,
+      "paired_reduction_pct": 13.768,
+      "sign_interval_pct": [
+        13.299,
+        14.236
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "forward",
+      "arch": "aarch64",
+      "cpu": "0xd84",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 14098.71,
+      "candidate_ns": 15013.47,
+      "paired_reduction_pct": -6.47,
+      "sign_interval_pct": [
+        -6.508,
+        -6.432
+      ],
+      "faster_blocks": 0
+    },
+    {
+      "phase": "scrun",
+      "variant": "forward",
+      "arch": "aarch64",
+      "cpu": "0xd84",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 6499.54,
+      "candidate_ns": 7400.01,
+      "paired_reduction_pct": -13.857,
+      "sign_interval_pct": [
+        -13.911,
+        -13.826
+      ],
+      "faster_blocks": 0
+    },
+    {
+      "phase": "scrun",
+      "variant": "independent",
+      "arch": "aarch64",
+      "cpu": "0xd84",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 14100.12,
+      "candidate_ns": 14465.3,
+      "paired_reduction_pct": -2.572,
+      "sign_interval_pct": [
+        -2.621,
+        -2.533
+      ],
+      "faster_blocks": 0
+    },
+    {
+      "phase": "scrun",
+      "variant": "independent",
+      "arch": "aarch64",
+      "cpu": "0xd84",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 6499.27,
+      "candidate_ns": 6852.04,
+      "paired_reduction_pct": -5.419,
+      "sign_interval_pct": [
+        -5.448,
+        -5.383
+      ],
+      "faster_blocks": 0
+    },
+    {
+      "phase": "scrun",
+      "variant": "inverse",
+      "arch": "aarch64",
+      "cpu": "0xd84",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 14099.98,
+      "candidate_ns": 14491.58,
+      "paired_reduction_pct": -2.796,
+      "sign_interval_pct": [
+        -2.846,
+        -2.756
+      ],
+      "faster_blocks": 0
+    },
+    {
+      "phase": "scrun",
+      "variant": "inverse",
+      "arch": "aarch64",
+      "cpu": "0xd84",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 6498.18,
+      "candidate_ns": 6879.75,
+      "paired_reduction_pct": -5.847,
+      "sign_interval_pct": [
+        -5.912,
+        -5.822
+      ],
+      "faster_blocks": 0
+    },
+    {
+      "phase": "scrun",
+      "variant": "narrow",
+      "arch": "aarch64",
+      "cpu": "0xd84",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 14100.09,
+      "candidate_ns": 14613.83,
+      "paired_reduction_pct": -3.654,
+      "sign_interval_pct": [
+        -3.697,
+        -3.597
+      ],
+      "faster_blocks": 0
+    },
+    {
+      "phase": "scrun",
+      "variant": "narrow",
+      "arch": "aarch64",
+      "cpu": "0xd84",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 6499.25,
+      "candidate_ns": 7000.59,
+      "paired_reduction_pct": -7.705,
+      "sign_interval_pct": [
+        -7.771,
+        -7.669
+      ],
+      "faster_blocks": 0
+    },
+    {
+      "phase": "scrun",
+      "variant": "wide",
+      "arch": "aarch64",
+      "cpu": "0xd84",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 14107.92,
+      "candidate_ns": 13956.88,
+      "paired_reduction_pct": 1.077,
+      "sign_interval_pct": [
+        1.035,
+        1.125
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "wide",
+      "arch": "aarch64",
+      "cpu": "0xd84",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 6493.65,
+      "candidate_ns": 6349.25,
+      "paired_reduction_pct": 2.211,
+      "sign_interval_pct": [
+        2.147,
+        2.267
+      ],
+      "faster_blocks": 63
+    },
+    {
+      "phase": "scrun",
+      "variant": "forward",
+      "arch": "aarch64",
+      "cpu": "0xd49",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 18687.88,
+      "candidate_ns": 18209.93,
+      "paired_reduction_pct": 2.504,
+      "sign_interval_pct": [
+        2.429,
+        2.663
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "forward",
+      "arch": "aarch64",
+      "cpu": "0xd49",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 8208.02,
+      "candidate_ns": 7719.38,
+      "paired_reduction_pct": 5.963,
+      "sign_interval_pct": [
+        5.864,
+        6.086
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "independent",
+      "arch": "aarch64",
+      "cpu": "0xd49",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 18714.94,
+      "candidate_ns": 17632.16,
+      "paired_reduction_pct": 5.794,
+      "sign_interval_pct": [
+        5.691,
+        5.885
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "independent",
+      "arch": "aarch64",
+      "cpu": "0xd49",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 8211.68,
+      "candidate_ns": 7112.8,
+      "paired_reduction_pct": 13.353,
+      "sign_interval_pct": [
+        13.205,
+        13.555
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "inverse",
+      "arch": "aarch64",
+      "cpu": "0xd49",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 18700.5,
+      "candidate_ns": 18265.79,
+      "paired_reduction_pct": 2.324,
+      "sign_interval_pct": [
+        2.218,
+        2.414
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "inverse",
+      "arch": "aarch64",
+      "cpu": "0xd49",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 8212.28,
+      "candidate_ns": 7762.0,
+      "paired_reduction_pct": 5.51,
+      "sign_interval_pct": [
+        5.38,
+        5.656
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "narrow",
+      "arch": "aarch64",
+      "cpu": "0xd49",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 18692.49,
+      "candidate_ns": 17680.27,
+      "paired_reduction_pct": 5.43,
+      "sign_interval_pct": [
+        5.334,
+        5.521
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "narrow",
+      "arch": "aarch64",
+      "cpu": "0xd49",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 8227.25,
+      "candidate_ns": 7176.53,
+      "paired_reduction_pct": 12.721,
+      "sign_interval_pct": [
+        12.562,
+        12.878
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "wide",
+      "arch": "aarch64",
+      "cpu": "0xd49",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 18740.99,
+      "candidate_ns": 17670.93,
+      "paired_reduction_pct": 5.69,
+      "sign_interval_pct": [
+        5.571,
+        5.789
+      ],
+      "faster_blocks": 63
+    },
+    {
+      "phase": "scrun",
+      "variant": "wide",
+      "arch": "aarch64",
+      "cpu": "0xd49",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 8303.31,
+      "candidate_ns": 7225.56,
+      "paired_reduction_pct": 12.87,
+      "sign_interval_pct": [
+        12.571,
+        13.145
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "forward",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 30270.53,
+      "candidate_ns": 29529.45,
+      "paired_reduction_pct": 2.448,
+      "sign_interval_pct": [
+        2.415,
+        2.512
+      ],
+      "faster_blocks": 62
+    },
+    {
+      "phase": "scrun",
+      "variant": "forward",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 14474.41,
+      "candidate_ns": 13819.7,
+      "paired_reduction_pct": 4.471,
+      "sign_interval_pct": [
+        4.403,
+        4.632
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "independent",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 30258.93,
+      "candidate_ns": 29074.52,
+      "paired_reduction_pct": 3.949,
+      "sign_interval_pct": [
+        3.882,
+        4.071
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "independent",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 14471.62,
+      "candidate_ns": 13133.99,
+      "paired_reduction_pct": 9.295,
+      "sign_interval_pct": [
+        9.156,
+        9.409
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "inverse",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 30271.02,
+      "candidate_ns": 29140.38,
+      "paired_reduction_pct": 3.761,
+      "sign_interval_pct": [
+        3.685,
+        3.859
+      ],
+      "faster_blocks": 63
+    },
+    {
+      "phase": "scrun",
+      "variant": "inverse",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 14465.56,
+      "candidate_ns": 13224.17,
+      "paired_reduction_pct": 8.675,
+      "sign_interval_pct": [
+        8.539,
+        8.888
+      ],
+      "faster_blocks": 63
+    },
+    {
+      "phase": "scrun",
+      "variant": "narrow",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 30272.22,
+      "candidate_ns": 28119.2,
+      "paired_reduction_pct": 7.147,
+      "sign_interval_pct": [
+        7.028,
+        7.247
+      ],
+      "faster_blocks": 63
+    },
+    {
+      "phase": "scrun",
+      "variant": "narrow",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 14473.54,
+      "candidate_ns": 11997.21,
+      "paired_reduction_pct": 17.223,
+      "sign_interval_pct": [
+        17.051,
+        17.413
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "wide",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "mode": "one_shot",
+      "blocks": 64,
+      "baseline_ns": 30272.57,
+      "candidate_ns": 28426.41,
+      "paired_reduction_pct": 6.094,
+      "sign_interval_pct": [
+        6.016,
+        6.183
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "scrun",
+      "variant": "wide",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "mode": "prepared",
+      "blocks": 64,
+      "baseline_ns": 14463.96,
+      "candidate_ns": 12483.71,
+      "paired_reduction_pct": 13.766,
+      "sign_interval_pct": [
+        13.649,
+        13.886
+      ],
+      "faster_blocks": 64
+    },
+    {
+      "phase": "hrun",
+      "variant": "",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "mode": "one_shot",
+      "blocks": 96,
+      "baseline_ns": 25499.84,
+      "candidate_ns": 23496.72,
+      "paired_reduction_pct": 7.79,
+      "sign_interval_pct": [
+        7.585,
+        7.941
+      ],
+      "faster_blocks": 93
+    },
+    {
+      "phase": "hrun",
+      "variant": "",
+      "arch": "x86_64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "mode": "prepared",
+      "blocks": 96,
+      "baseline_ns": 12036.03,
+      "candidate_ns": 9988.62,
+      "paired_reduction_pct": 17.23,
+      "sign_interval_pct": [
+        16.776,
+        17.42
+      ],
+      "faster_blocks": 96
+    },
+    {
+      "phase": "hrun",
+      "variant": "",
+      "arch": "aarch64",
+      "cpu": "0xd84",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "mode": "one_shot",
+      "blocks": 96,
+      "baseline_ns": 14342.94,
+      "candidate_ns": 13803.95,
+      "paired_reduction_pct": 3.758,
+      "sign_interval_pct": [
+        3.724,
+        3.801
+      ],
+      "faster_blocks": 96
+    },
+    {
+      "phase": "hrun",
+      "variant": "",
+      "arch": "aarch64",
+      "cpu": "0xd84",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "mode": "prepared",
+      "blocks": 96,
+      "baseline_ns": 6938.91,
+      "candidate_ns": 6404.5,
+      "paired_reduction_pct": 7.691,
+      "sign_interval_pct": [
+        7.649,
+        7.719
+      ],
+      "faster_blocks": 96
+    },
+    {
+      "phase": "hrun",
+      "variant": "",
+      "arch": "aarch64",
+      "cpu": "0xd84",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "one_shot",
+      "blocks": 96,
+      "baseline_ns": 14107.27,
+      "candidate_ns": 13949.82,
+      "paired_reduction_pct": 1.119,
+      "sign_interval_pct": [
+        1.089,
+        1.161
+      ],
+      "faster_blocks": 95
+    },
+    {
+      "phase": "hrun",
+      "variant": "",
+      "arch": "aarch64",
+      "cpu": "0xd84",
+      "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+      "mode": "prepared",
+      "blocks": 96,
+      "baseline_ns": 6508.24,
+      "candidate_ns": 6352.42,
+      "paired_reduction_pct": 2.397,
+      "sign_interval_pct": [
+        2.376,
+        2.427
+      ],
+      "faster_blocks": 96
+    }
+  ],
+  "local_gcc14_pct": [
+    6.465,
+    14.762
+  ],
+  "compact": [
+    {
+      "name": "compact-dataflow-diagnostic-ubuntu-24.04-1",
+      "run": 50050656810,
+      "matched": 64,
+      "control": 99,
+      "probe_exit": 0,
+      "contexts": 0,
+      "truncated": false
+    },
+    {
+      "name": "compact-dataflow-workspace-ubuntu-24.04-1",
+      "run": 50050656810,
+      "matched": 64,
+      "control": 99,
+      "probe_exit": 97,
+      "contexts": null,
+      "truncated": true
+    },
+    {
+      "name": "compact-dataflow-diagnostic-ubuntu-24.04-arm-1",
+      "run": 50050656810,
+      "matched": 64,
+      "control": 99,
+      "probe_exit": 0,
+      "contexts": 0,
+      "truncated": false
+    },
+    {
+      "name": "compact-dataflow-workspace-ubuntu-24.04-arm-1",
+      "run": 50050656810,
+      "matched": 64,
+      "control": 99,
+      "probe_exit": 97,
+      "contexts": null,
+      "truncated": true
+    },
+    {
+      "name": "compact-dataflow-ubuntu-24.04-1",
+      "run": 50051609388,
+      "matched": 64,
+      "control": 99,
+      "probe_exit": 97,
+      "contexts": 1312,
+      "truncated": false
+    },
+    {
+      "name": "compact-dataflow-ubuntu-24.04-arm-1",
+      "run": 50051609388,
+      "matched": 64,
+      "control": 99,
+      "probe_exit": 97,
+      "contexts": 1312,
+      "truncated": false
+    },
+    {
+      "name": "compact-fiat-ubuntu-24.04-1",
+      "run": 50050916842,
+      "matched": 64,
+      "control": 99,
+      "probe_exit": 97,
+      "contexts": null,
+      "truncated": true
+    },
+    {
+      "name": "compact-fiat-ubuntu-24.04-arm-1",
+      "run": 50050916842,
+      "matched": 64,
+      "control": 99,
+      "probe_exit": 97,
+      "contexts": null,
+      "truncated": true
+    }
+  ],
+  "macos_release_group_seconds": {
+    "android": 915.75,
+    "swift": 1822.07,
+    "kotlin": 2859.85
+  }
+}

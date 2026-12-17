@@ -1,0 +1,26 @@
+[
+  {
+    "arch": "x86_64",
+    "sha256": "6454a23b613b55280eefac8885f207d49fbf43892b7d197b01f6a5c7ff091cda",
+    "contexts": 1312,
+    "distinct_sites": 148,
+    "immediate_checked_overflow": {
+      "sub": 50,
+      "add": 1014,
+      "mul": 248
+    },
+    "memcheck_exit": 97
+  },
+  {
+    "arch": "aarch64",
+    "sha256": "e73880758533690759a22877e53bb7b0c4ff386b23fb9c97401e9cb1381aa029",
+    "contexts": 1312,
+    "distinct_sites": 148,
+    "immediate_checked_overflow": {
+      "sub": 50,
+      "add": 1014,
+      "mul": 248
+    },
+    "memcheck_exit": 97
+  }
+]
