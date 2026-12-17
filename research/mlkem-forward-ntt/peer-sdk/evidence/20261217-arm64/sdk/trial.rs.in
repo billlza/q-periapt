@@ -1,0 +1,9 @@
+// Linked only into the standalone comparison crate.
+unsafe extern "C" {
+    fn qp_trial_enc(ct: *mut u8, ss: *mut u8, pk: *const u8, m: *const u8, fused: i32) -> i32;
+}
+pub fn enc(ct: &mut [u8; 1088], ss: &mut [u8; 32], pk: &[u8; 1184], m: &[u8; 32], fused: bool) -> bool {
+    // SAFETY: sizes match the C declaration. Outputs are unique, all four
+    // buffers live for this synchronous call, and the callee retains none.
+    unsafe { qp_trial_enc(ct.as_mut_ptr(), ss.as_mut_ptr(), pk.as_ptr(), m.as_ptr(), i32::from(fused)) == 0 }
+}

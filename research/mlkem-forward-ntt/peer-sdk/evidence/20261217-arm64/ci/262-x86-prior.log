@@ -1,0 +1,21 @@
+https://github.com/billlza/q-periapt/actions/runs/49977615742/job/154050782607
+test raw::chained_1024::matches_portable_bytes_and_failures ... FAILED
+test raw::chained_512::matches_portable_bytes_and_failures ... FAILED
+test raw::chained_768::matches_portable_bytes_and_failures ... FAILED
+test raw::avx2_512::matches_portable_bytes_and_failures ... ok
+test raw::avx2_768::matches_portable_bytes_and_failures ... ok
+test raw::avx2_1024::matches_portable_bytes_and_failures ... ok
+---- raw::chained_1024::matches_portable_bytes_and_failures stdout ----
+thread 'raw::chained_1024::matches_portable_bytes_and_failures' (6524) panicked at crates/q-periapt-mlkem-native-sys/src/raw.rs:490:1:
+Chained differential qualification requires CPU and OS support
+---- raw::chained_512::matches_portable_bytes_and_failures stdout ----
+thread 'raw::chained_512::matches_portable_bytes_and_failures' (6525) panicked at crates/q-periapt-mlkem-native-sys/src/raw.rs:398:1:
+Chained differential qualification requires CPU and OS support
+---- raw::chained_768::matches_portable_bytes_and_failures stdout ----
+thread 'raw::chained_768::matches_portable_bytes_and_failures' (6526) panicked at crates/q-periapt-mlkem-native-sys/src/raw.rs:444:1:
+Chained differential qualification requires CPU and OS support
+    raw::chained_1024::matches_portable_bytes_and_failures
+    raw::chained_512::matches_portable_bytes_and_failures
+    raw::chained_768::matches_portable_bytes_and_failures
+test result: FAILED. 34 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+##[error]Process completed with exit code 101.

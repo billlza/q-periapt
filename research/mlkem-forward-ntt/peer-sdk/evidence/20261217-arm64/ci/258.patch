@@ -1,0 +1,137 @@
+diff --git a/artifact/android_sdk_package.py b/artifact/android_sdk_package.py
+--- a/artifact/android_sdk_package.py
++++ b/artifact/android_sdk_package.py
+@@ -356,9 +356,13 @@
+             copy(SMOKE / area / name, consumer / "smoke" / area / name)
+     for name in FIXTURES:
+         copy(ROOT / "bindings" / name, consumer / "fixtures" / name)
++    # Keep the online consumers from issuing a burst of classpath requests
++    # on a cold runner. Publisher and offline emulator builds retain their
++    # original worker settings. All attempts use the same command.
++    consumer_args = common if args.offline else [*common, "--max-workers=1"]
+     consumers = {}
+     for variant in ("full", "minimal"):
+-        build_output = run([*common, "--project-dir", str(consumer / "project"), ":app:captureSdkResolution", f":app:assemble{variant.title()}Release",
++        build_output = run([*consumer_args, "--project-dir", str(consumer / "project"), ":app:captureSdkResolution", f":app:assemble{variant.title()}Release",
+              "-PqperiaptSdkMaven=true", f"-PqperiaptVariant={variant}", f"-PqperiaptMavenRepository={installed / 'maven'}",
+              f"-PqperiaptSmokeRoot={consumer / 'smoke'}", f"-PqperiaptFixtureAssets={consumer / 'fixtures'}",
+              f"-PqperiaptInputCapture={output / (variant + '-inputs.txt')}", f"-PqperiaptJvmCapture={output / (variant + '-jvm.json')}",
+diff --git a/artifact/codeql_rust_profile.py b/artifact/codeql_rust_profile.py
+--- a/artifact/codeql_rust_profile.py
++++ b/artifact/codeql_rust_profile.py
+@@ -254,25 +254,16 @@
+ 
+ def collect_quality(run: ProfileRun, compiled: dict[str, str], source: dict[str, str], profile: str):
+     bindings = quality._open_fixed_codeql_bindings(host=run.configuration.platform)
+-    rows = {}
+     try:
+-        if profile == "macos":
+-            bqrs = run.output / "Combined.bqrs"
+-            started = time.monotonic()
+-            quality._run_query(bindings, quality.COMBINED_QUERY, bqrs)
+-            rows = quality._decode_combined(bindings, bqrs)
+-            for name, values in rows.items():
+-                sdk.write_json(run.evidence / (name + ".json"), values)
+-            print(f"Quality Combined including decode took {time.monotonic() - started:.3f}s", flush=True)
+-        else:
+-            for name in ("ExtractedPaths", "Metrics", "MacroCalls"):
+-                query = run.root / "artifact/codeql-rust-quality" / (name + ".ql")
+-                bqrs = run.output / (name + ".bqrs")
+-                started = time.monotonic()
+-                quality._run_query(bindings, query, bqrs)
+-                rows[name] = quality._decode_query(bindings, bqrs)
+-                sdk.write_json(run.evidence / (name + ".json"), rows[name])
+-                print(f"Quality {name} including decode took {time.monotonic() - started:.3f}s", flush=True)
++        # All four target profiles retain the same three strict JSON receipts.
++        # Decode the entire result before writing any of the individual tables.
++        bqrs = run.output / "Combined.bqrs"
++        started = time.monotonic()
++        quality._run_query(bindings, quality.COMBINED_QUERY, bqrs)
++        rows = quality._decode_combined(bindings, bqrs)
++        for name in ("ExtractedPaths", "Metrics", "MacroCalls"):
++            sdk.write_json(run.evidence / (name + ".json"), rows[name])
++        print(f"Quality Combined including decode took {time.monotonic() - started:.3f}s", flush=True)
+     finally:
+         quality._close_fixed_codeql_bindings(bindings)
+     paths = quality._parse_extracted_paths(rows["ExtractedPaths"])
+diff --git a/artifact/test_android_sdk_package.py b/artifact/test_android_sdk_package.py
+--- a/artifact/test_android_sdk_package.py
++++ b/artifact/test_android_sdk_package.py
+@@ -252,6 +252,7 @@
+             if log.name == "gradle-version":
+                 return b"\nGradle 9.7.1\n"
+             if log.name == "maven-publication":
++                self.assertFalse(any(arg.startswith("--max-workers") for arg in command))
+                 (self.output / "staged-maven" / sdk.MAVEN_PATH).mkdir(parents=True)
+                 return b""
+             self.assertEqual(log, self.output / "full")
+@@ -293,6 +294,7 @@
+         execute.assert_called_once()
+         command = execute.call_args.args[0]
+         self.assertIn("--offline", command)
++        self.assertFalse(any(arg.startswith("--max-workers") for arg in command))
+         self.assertEqual([arg for arg in command if arg.startswith(":")],
+                          [":app:captureSdkResolution", ":app:assembleFullRelease"])
+         wait.assert_not_called()
+@@ -303,6 +305,8 @@
+         execute, wait = self.run_consumer(offline=False, results=[self.failure, self.success])
+         self.assertEqual(execute.call_count, 2)
+         self.assertNotIn("--offline", execute.call_args.args[0])
++        self.assertEqual([arg for arg in execute.call_args.args[0] if arg.startswith("--max-workers")],
++                         ["--max-workers=1"])
+         self.assertEqual(execute.call_args_list[0].args, execute.call_args_list[1].args)
+         wait.assert_called_once_with(30)
+         self.assertEqual(json.loads((self.output / "full-attempt-1.json").read_text())["returncode"], 1)
+diff --git a/artifact/test_codeql_rust_profile.py b/artifact/test_codeql_rust_profile.py
+--- a/artifact/test_codeql_rust_profile.py
++++ b/artifact/test_codeql_rust_profile.py
+@@ -52,7 +52,7 @@
+         )
+         self.assertEqual(body("Combined"), expected)
+ 
+-    def test_only_macos_uses_combined_query_and_keeps_three_receipts(self):
++    def test_each_profile_uses_one_combined_query_and_keeps_three_receipts(self):
+         q = profile_module.quality
+         metrics = {k: 0 for k in q.EXPECTED_METRICS}
+         metrics["source_macro_calls"] = 2
+@@ -65,20 +65,35 @@
+         for profile in profile_module.TARGETS:
+             with self.subTest(profile=profile), tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
+                 run = mock.Mock(root=profile_module.ROOT, output=Path(temp), evidence=Path(temp))
+-                stack.enter_context(mock.patch.object(q, "_open_fixed_codeql_bindings"))
++                opened = stack.enter_context(mock.patch.object(q, "_open_fixed_codeql_bindings"))
+                 close = stack.enter_context(mock.patch.object(q, "_close_fixed_codeql_bindings"))
+                 query = stack.enter_context(mock.patch.object(q, "_run_query"))
+                 validate = stack.enter_context(mock.patch.object(q, "validate_extraction_quality"))
+-                stack.enter_context(mock.patch.object(q, "_decode_query", side_effect=lambda b, f: rows[f.stem]))
++                separate = stack.enter_context(mock.patch.object(q, "_decode_query"))
+                 batch = stack.enter_context(mock.patch.object(q, "_decode_combined", return_value=rows))
+                 self.assertEqual(profile_module.collect_quality(run, src, src, profile), metrics)
+                 close.assert_called_once()
+                 validate.assert_called_once_with(frozenset(src), frozenset(src), metrics)
+-                self.assertEqual(batch.call_count, int(profile == "macos"))
+-                self.assertEqual([x.args[1].stem for x in query.call_args_list],
+-                                 ["Combined"] if profile == "macos" else ["ExtractedPaths", "Metrics", "MacroCalls"])
++                query.assert_called_once_with(opened.return_value, q.COMBINED_QUERY, run.output / "Combined.bqrs")
++                batch.assert_called_once_with(opened.return_value, run.output / "Combined.bqrs")
++                separate.assert_not_called()
+                 self.assertEqual({p.stem: json.loads(p.read_text()) for p in Path(temp).glob("*.json")}, rows)
+ 
++    def test_failed_combined_decode_leaves_no_individual_receipts(self):
++        q = profile_module.quality
++        for profile in profile_module.TARGETS:
++            with self.subTest(profile=profile), tempfile.TemporaryDirectory() as temp, contextlib.ExitStack() as stack:
++                run = mock.Mock(root=profile_module.ROOT, output=Path(temp), evidence=Path(temp))
++                opened = stack.enter_context(mock.patch.object(q, "_open_fixed_codeql_bindings"))
++                close = stack.enter_context(mock.patch.object(q, "_close_fixed_codeql_bindings"))
++                query = stack.enter_context(mock.patch.object(q, "_run_query"))
++                stack.enter_context(mock.patch.object(
++                    q, "_decode_combined", side_effect=q.CodeQLRustQualityError("bad table")))
++                with self.assertRaisesRegex(q.CodeQLRustQualityError, "bad table"):
++                    profile_module.collect_quality(run, {}, {}, profile)
++                query.assert_called_once_with(opened.return_value, q.COMBINED_QUERY, run.output / "Combined.bqrs")
++                close.assert_called_once_with(opened.return_value)
++                self.assertEqual(list(run.evidence.glob("*.json")), [])
+ 
+     def test_colored_child_diagnostics_fail_without_rewriting_retained_streams(self) -> None:
+         observed_warning = (

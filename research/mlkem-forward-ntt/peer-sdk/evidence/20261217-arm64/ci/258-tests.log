@@ -1,0 +1,16 @@
+https://github.com/billlza/q-periapt/actions/runs/49978668447/job/154054196358
+2a9c9b77f77c008da9900ff5436ee090ebeaf031
+HEAD is now at 2a9c9b7 Combine the three Rust extraction checks on all profiles and limit cold Android Gradle workers
+2a9c9b77f77c008da9900ff5436ee090ebeaf031
+2a9c9b77f77c008da9900ff5436ee090ebeaf031
+6be3e71d4cafa76efc8dc6fc7cbff94fe24eef51
+Linux x86_64
+Python 3.14.7
+Ran 501 tests in 17.841s
+OK
+OK
+Ran 501 tests in 17.841s
+Ran 328 tests in 8.495s
+OK
+SHA256 digest of uploaded artifact is f8f8ab04e703ce73d6c8c40f452d081d0c92c4544a218c36357ed8a7b842db93
+Artifact download URL: https://github.com/billlza/q-periapt/actions/runs/49978668447/artifacts/17082123131

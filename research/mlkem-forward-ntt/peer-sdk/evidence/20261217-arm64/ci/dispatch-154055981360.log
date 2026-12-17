@@ -1,0 +1,14 @@
+https://github.com/billlza/q-periapt/actions/runs/49979215915/job/154055981360
+Architecture:                            x86_64
+Model name:                              INTEL(R) XEON(R) PLATINUM 8573C
+HEAD is now at 3b1e416 Merge 2b2903437ac7fdcafa3ef1ef6bdde864d504c400 into 105697bc0cfb07b3fb472841e163d20841ab9c42
+test raw::avx2_512::matches_portable_bytes_and_failures ... ok
+test raw::chained_1024::matches_portable_bytes_and_failures ... ok
+test raw::avx2_768::matches_portable_bytes_and_failures ... ok
+test raw::chained_512::matches_portable_bytes_and_failures ... ok
+test raw::avx2_1024::matches_portable_bytes_and_failures ... ok
+test raw::chained_768::matches_portable_bytes_and_failures ... ok
+test result: ok. 37 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test tests::prepared_peer::compact_release_roundtrip_identifies_bound_provider ... ok
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.13s

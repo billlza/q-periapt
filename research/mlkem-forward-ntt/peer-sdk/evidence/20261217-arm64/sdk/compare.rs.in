@@ -1,0 +1,76 @@
+struct Trial(bool);
+impl Kem for Trial {
+    fn algorithm(&self) -> &'static str { MlKem768.algorithm() }
+    fn encapsulate(&self, pk: &[u8], m: &[u8], ct: &mut [u8], ss: &mut [u8]) -> Result<(), Ce> {
+        if qp_trial::enc(
+            ct.try_into().map_err(|_| Ce::InvalidLength)?,
+            ss.try_into().map_err(|_| Ce::InvalidLength)?,
+            pk.try_into().map_err(|_| Ce::InvalidLength)?,
+            m.try_into().map_err(|_| Ce::InvalidLength)?,
+            self.0,
+        ) { Ok(()) } else { Err(Ce::InvalidKeyShare) }
+    }
+    fn decapsulate(&self, _: &[u8], _: &[u8], _: &mut [u8]) -> Result<(), Ce> {
+        unreachable!("encapsulation fixture")
+    }
+}
+
+fn apply<P: Kem>(rt: &Runtime, pk: &PublicKey, coins: &[u8;64], kem: &P) -> Encapsulation {
+    let mut remain = coins.as_slice();
+    let fill = |out: &mut [u8]| {
+        let (h,t) = remain.split_at(out.len());
+        out.copy_from_slice(h);
+        remain = t;
+        Ok(())
+    };
+    let r = rt.encapsulate_using::<_,_,StreamingSha3_256Xof>(
+        black_box(pk), black_box(b"app/encapsulation/v1"), fill, kem, &X25519).expect("SDK");
+    assert!(remain.is_empty());
+    r
+}
+
+fn compare<P: Kem>(label: &str, rt: &Runtime, keys: &[PublicKey], seed: u64, other: &P) {
+    let mut index = 0usize;
+    paired(label, seed, 32, |candidate, data| {
+        let key = &keys[(index/128)*32 + index%32];
+        index += 1;
+        if candidate {apply(rt, key, data, &Trial(true))}
+        else {apply(rt, key, data, other)}
+    }, |a,b| {
+        assert!(a.ciphertext.to_bytes() == b.ciphertext.to_bytes());
+        assert!(bytes(&a.secret).as_bytes()==bytes(&b.secret).as_bytes());
+    });
+    assert_eq!(index, 33*128);
+}
+
+#[test]
+fn portable_sdk() {
+    let rt = runtime(Limits::default());
+    let mut seen = std::collections::BTreeSet::new();
+    for seed in [203040u64,203041] {
+        let keys: Vec<_> = (0..33*32u64).map(|j| {
+            let mut part=0u8;
+            let owner = rt.generate_with(|out| {
+                let mut h = sha2::Sha512::new();
+                h.update(b"qp-portable-public-key-study-v1");
+                h.update(seed.to_be_bytes());
+                h.update(j.to_be_bytes());
+                h.update([part]);
+                part+=1;
+                out.copy_from_slice(&h.finalize()[..out.len()]);
+                Ok(())
+            }).expect("key");
+            let pk = owner.public_key().expect("public").clone();
+            assert!(seen.insert(pk.pq));
+            pk
+        }).collect();
+        let rc=Other{bound:None,libcrux:false};
+        let lc=Other{bound:None,libcrux:true};
+        compare("single",&rt,&keys,seed,&Trial(false));
+        compare("default",&rt,&keys,seed,&MlKem768);
+        compare("rustcrypto",&rt,&keys,seed,&rc);
+        compare("libcrux",&rt,&keys,seed,&lc);
+    }
+    assert_eq!(seen.len(),2112);
+    println!("VERIFIED 2048 timed and 64 warm-up keys");
+}

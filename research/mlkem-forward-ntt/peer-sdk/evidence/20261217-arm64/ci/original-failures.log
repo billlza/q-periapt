@@ -1,0 +1,25 @@
+https://github.com/billlza/q-periapt/actions/runs/49938113288/job/153919052950
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_rejects_new_credential_without_g_and_uncompleted_low_level_use ... FAILED
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::transferred_cancellation_retains_independently_adopted_policy_and_original_g ... FAILED
+test result: FAILED. 406 passed; 2 failed; 0 ignored; 0 measured; 1063 filtered out; finished in 1115.74s
+https://github.com/billlza/q-periapt/actions/runs/49973691613/job/154037855753
+build |             ? Could not GET ?https://repo.maven.apache.org/maven2/org/ow2/asm/asm-util/9.9/asm-util-9.9.pom?. Received status code 429 from server: Too Many Requests
+build |             ? Could not GET ?https://repo.maven.apache.org/maven2/org/glassfish/jaxb/jaxb-runtime/2.3.2/jaxb-runtime-2.3.2.pom?. Received status code 429 from server: Too Many Requests
+build |             ? Could not GET ?https://repo.maven.apache.org/maven2/net/sf/jopt-simple/jopt-simple/4.9/jopt-simple-4.9.pom?. Received status code 429 from server: Too Many Requests
+build |             ? Could not GET ?https://repo.maven.apache.org/maven2/com/squareup/javapoet/1.13.0/javapoet-1.13.0.pom?. Received status code 429 from server: Too Many Requests
+build |             ? Could not GET ?https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-gradle-plugin/2.2.10/kotlin-gradle-plugin-2.2.10.pom?. Received status code 429 from server: Too Many Requests
+build |             ? Could not GET ?https://repo.maven.apache.org/maven2/com/google/protobuf/protobuf-java-util/3.25.5/protobuf-java-util-3.25.5.pom?. Received status code 429 from server: Too Many Requests
+build |             ? Could not GET ?https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.11.0/gson-2.11.0.pom?. Received status code 429 from server: Too Many Requests
+build |             ? Could not GET ?https://repo.maven.apache.org/maven2/com/google/crypto/tink/tink/1.7.0/tink-1.7.0.pom?. Received status code 429 from server: Too Many Requests
+build |             ? Could not GET ?https://repo.maven.apache.org/maven2/org/tensorflow/tensorflow-lite-metadata/0.2.0/tensorflow-lite-metadata-0.2.0.pom?. Received status code 429 from server: Too Many Requests
+diagnostic | <id>: failed to install /home/runner/work/q-periapt/q-periapt/target/<id>/<id>/proof/qperiapt-android-smoke.apk: cmd: Failure calling service package:
+diagnostic | 12-17 01:04:02.696  1655  1655 E AndroidRuntime: DeadSystemException: The system died? earlier logs will point to the root cause
+diagnostic | 12-17 01:04:02.829  2021  2272 E AndroidRuntime: DeadSystemException: The system died? earlier logs will point to the root cause
+diagnostic | 12-17 01:04:03.244  2029  2370 E AndroidRuntime: DeadSystemException: The system died? earlier logs will point to the root cause
+diagnostic | 12-17 01:04:03.286  2877  2981 E AndroidRuntime: DeadSystemException: The system died? earlier logs will point to the root cause
+diagnostic | 12-17 01:04:03.289  1720  2061 E AndroidRuntime: DeadSystemException: The system died? earlier logs will point to the root cause
+diagnostic | 12-17 01:04:03.302  1894  1894 E AndroidRuntime: DeadSystemException: The system died? earlier logs will point to the root cause
+diagnostic | 12-17 01:04:03.302  1720  1720 E AndroidRuntime: DeadSystemException: The system died? earlier logs will point to the root cause
+diagnostic | 12-17 01:04:03.303  1222  1222 E Zygote  : Zygote failed to write to system_server FD: Connection refused
+diagnostic | 12-17 01:04:03.304  1645  1645 E AndroidRuntime: DeadSystemException: The system died? earlier logs will point to the root cause
+diagnostic | 12-17 01:04:03.305  3991  3991 E AndroidRuntime: DeadSystemException: The system died? earlier logs will point to the root cause

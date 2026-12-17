@@ -1,0 +1,8 @@
+TRIAL gcc sha3
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+70a66d68cfadab701f0d3b353b112dda35d903944246c9dcbadcde7dac6c2f45 trial/candidate.h
+fad42b84a18d323bcf646ccb348353e5cca3959cc578598b473d53ddac0d00bc trial/trial.o
+99ad99e965bb606f92bafa4ac0540aa48a153fa8f41410362d710e42a139f901 trial/mlkem_native.c
+f4a31757bfbb32157f24d6899b9bb5856f0a59eac9d100b8d3a20c7713749b10 fixture/Cargo.lock
+c2342cbf6baa8727573928704b24c2bd8ceae99c67328aaba9a779931c3cae9a fixture/src/tests.rs
+18b8a3d929ae0a92e471b25f689dad2792e69dab1de3cc69e6b84a25efa9d66d  /home/runner/work/_temp/qp-sdk.FgE670/target/release/deps/qp_comparison-eee21e11a617a34b

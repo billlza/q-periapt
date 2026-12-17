@@ -1,0 +1,825 @@
+{
+  "repository": "billlza/q-periapt",
+  "poll_completed": "2026-12-17T04:57:17Z",
+  "pulls": [
+    {
+      "number": 262,
+      "head": "2b2903437ac7fdcafa3ef1ef6bdde864d504c400",
+      "base": "performance/030-portable-oneshot-sdk",
+      "draft": true,
+      "title": "0.3.0 – Decode native ARM64 ML-KEM-768 public keys once behind an SDK feature",
+      "counts": {
+        "queued": 66,
+        "in_progress": 11,
+        "success": 6
+      },
+      "failures": [],
+      "pending": [
+        "require-dispatch",
+        "root-unactivated / root (ubuntu-24.04, x86_64)",
+        "root-continuation / root (ubuntu-24.04, x86_64)",
+        "root-continuation / root (macos-15, arm64)",
+        "root-winner / root (ubuntu-24.04, x86_64)",
+        "Reference library and native hosts (Windows x64)",
+        "root-unactivated / root (macos-15, arm64)",
+        "account-exchange (macos-15, arm64)",
+        "account-validation (ubuntu-24.04, x86_64)",
+        "account-validation (macos-15, arm64)",
+        "root-winner / root (macos-15, arm64)",
+        "account-exchange (ubuntu-24.04, x86_64)",
+        "Binary CT [x86_64-portable]",
+        "continuity-identity-candidate (ubuntu-24.04, 1.98.1, suite)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.90.0, suite)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.98.1, enrollment-root-transferred)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.90.0, enrollment-account-root)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.98.1, enrollment-other)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.98.1, roster-capacity)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.90.0, enrollment-other)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.98.1, enrollment-account-root)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.90.0, enrollment-root-transferred)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.98.1, enrollment-root-next-attempt)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.90.0, release)",
+        "continuity-identity-candidate (macos-15, 1.98.1, capacity)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.98.1, capacity)",
+        "continuity-identity-candidate (macos-15, 1.98.1, release)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.98.1, release)",
+        "continuity-identity-candidate (macos-15, 1.98.1, suite)",
+        "abi2-windows-package-2022",
+        "continuity-identity-candidate (ubuntu-24.04, 1.90.0, roster-capacity)",
+        "windows",
+        "bindings-wasm",
+        "continuity-identity-candidate (ubuntu-24.04, 1.90.0, capacity)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.90.0, enrollment-root-next-attempt)",
+        "cross (riscv64gc-unknown-linux-gnu)",
+        "feature-fence",
+        "proverif-proof",
+        "continuity-spqr-reference (ubuntu-24.04)",
+        "Binary CT [aarch64-native]",
+        "x86-avx2-candidate",
+        "cross (x86_64-unknown-linux-gnu)",
+        "bindings-kotlin",
+        "abi2-linux-package (ubuntu-22.04-arm, aarch64-unknown-linux-gnu)",
+        "tamarin-proof",
+        "bindings-android-aar",
+        "cross-compiler (beta)",
+        "standard-tls-interop",
+        "transport",
+        "formal-easycrypt",
+        "audit",
+        "rust-publish-contract",
+        "abi2-linux-package (ubuntu-22.04, x86_64-unknown-linux-gnu)",
+        "cross-compiler (nightly)",
+        "cross (wasm32-unknown-unknown)",
+        "continuity-spqr-reference (macos-15)",
+        "msrv",
+        "hqc-draft-candidate",
+        "check",
+        "formal-proof",
+        "riscv64-run",
+        "bindings-swift",
+        "cross-compiler (stable)",
+        "sidechannel",
+        "fuzz",
+        "pq-optional-backends",
+        "Qualify AArch64 NEON arithmetic (ubuntu-24.04-arm)",
+        "Measure native x86 operators (ubuntu-latest)",
+        "Qualify AArch64 NEON arithmetic (macos-15)",
+        "compare",
+        "Measure native x86 operators (ubuntu-24.04)",
+        "directory-behavior",
+        "qualify (ubuntu-24.04)",
+        "qualify (macos-26)",
+        "qualify (ubuntu-24.04-arm)",
+        "continuity-evidence",
+        "continuity-publication"
+      ]
+    },
+    {
+      "number": 261,
+      "head": "105697bc0cfb07b3fb472841e163d20841ab9c42",
+      "base": "development/030-peer-provider-qualification",
+      "draft": true,
+      "title": "0.3.0 – Wire portable one-shot ML-KEM-768 into the SDK behind a Cargo feature",
+      "counts": {
+        "success": 84,
+        "queued": 27,
+        "skipped": 1
+      },
+      "failures": [],
+      "pending": [
+        "continuity-installed-swift-release",
+        "continuity-installed-kotlin-release",
+        "continuity-installed-kotlin-debug",
+        "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+        "continuity-installed-swift-debug",
+        "continuity-installed-android-release",
+        "continuity-installed-android-debug",
+        "continuity-android-aar-arm64",
+        "account-exchange (macos-15, arm64)",
+        "root-continuation / root (macos-15, arm64)",
+        "root-unactivated / root (macos-15, arm64)",
+        "root-winner / root (macos-15, arm64)",
+        "account-validation (macos-15, arm64)",
+        "root-continuation / root (macos-15, arm64)",
+        "root-unactivated / root (macos-15, arm64)",
+        "account-exchange (macos-15, arm64)",
+        "root-winner / root (macos-15, arm64)",
+        "account-validation (macos-15, arm64)",
+        "bindings-swift",
+        "continuity-identity-candidate (macos-15, 1.98.1, capacity)",
+        "continuity-identity-candidate (macos-15, 1.98.1, release)",
+        "continuity-identity-candidate (macos-15, 1.98.1, suite)",
+        "continuity-spqr-reference (macos-15)",
+        "bootstrap (macos-15, arm64, installed)",
+        "bootstrap (macos-15, arm64, source)",
+        "Qualify AArch64 NEON arithmetic (macos-15)",
+        "qualify (macos-26)"
+      ]
+    },
+    {
+      "number": 260,
+      "head": "1be47b3777436bdfae42868ffa9b7629512a768d",
+      "base": "performance/030-compact-column-doublings",
+      "draft": true,
+      "title": "0.3.0 – Bind prepared recipients to the actual provider and compare independent ML-KEM implementations",
+      "counts": {
+        "skipped": 2,
+        "success": 73,
+        "failure": 1,
+        "queued": 20
+      },
+      "failures": [
+        [
+          153852514722,
+          "bindings-android-runtime-16k",
+          "failure",
+          "https://github.com/billlza/q-periapt/actions/runs/49905853185/job/153852514722"
+        ]
+      ],
+      "pending": [
+        "continuity-installed-swift-release",
+        "continuity-installed-android-debug",
+        "continuity-installed-kotlin-release",
+        "continuity-installed-android-release",
+        "continuity-installed-swift-debug",
+        "continuity-installed-kotlin-debug",
+        "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+        "continuity-android-aar-arm64",
+        "continuity-identity-candidate (macos-15, 1.98.1, release)",
+        "continuity-identity-candidate (macos-15, 1.98.1, suite)",
+        "continuity-identity-candidate (macos-15, 1.98.1, capacity)",
+        "bindings-swift",
+        "continuity-spqr-reference (macos-15)",
+        "account-validation (macos-15, arm64)",
+        "account-exchange (macos-15, arm64)",
+        "root-continuation / root (macos-15, arm64)",
+        "root-unactivated / root (macos-15, arm64)",
+        "root-winner / root (macos-15, arm64)",
+        "Qualify AArch64 NEON arithmetic (macos-15)",
+        "qualify (macos-26)"
+      ]
+    },
+    {
+      "number": 259,
+      "head": "46bdbebc78da197d6f432cd83403419d59b99bb6",
+      "base": "performance/030-compact-reuse-eighth-point",
+      "draft": true,
+      "title": "0.3.0 – Use three dedicated doublings in each Compact X25519 column advance",
+      "counts": {
+        "success": 71,
+        "queued": 19
+      },
+      "failures": [],
+      "pending": [
+        "continuity-installed-kotlin-debug",
+        "continuity-installed-android-release",
+        "continuity-installed-swift-debug",
+        "continuity-installed-kotlin-release",
+        "continuity-installed-android-debug",
+        "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+        "continuity-installed-swift-release",
+        "continuity-android-aar-arm64",
+        "continuity-identity-candidate (macos-15, 1.98.1, release)",
+        "continuity-identity-candidate (macos-15, 1.98.1, suite)",
+        "continuity-identity-candidate (macos-15, 1.98.1, capacity)",
+        "bindings-swift",
+        "continuity-spqr-reference (macos-15)",
+        "root-unactivated / root (macos-15, arm64)",
+        "root-continuation / root (macos-15, arm64)",
+        "root-winner / root (macos-15, arm64)",
+        "account-validation (macos-15, arm64)",
+        "account-exchange (macos-15, arm64)",
+        "qualify (macos-26)"
+      ]
+    },
+    {
+      "number": 258,
+      "head": "2a9c9b77f77c008da9900ff5436ee090ebeaf031",
+      "base": "performance/codeql-ntt-030",
+      "draft": true,
+      "title": "0.3.0 – Reduce CodeQL build work and time each Rust quality check",
+      "counts": {
+        "queued": 54,
+        "in_progress": 11,
+        "success": 6
+      },
+      "failures": [],
+      "pending": [
+        "bindings-android-aar",
+        "continuity-identity-candidate (ubuntu-24.04, 1.98.1, capacity)",
+        "continuity-identity-candidate (macos-15, 1.98.1, suite)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.90.0, enrollment-other)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.90.0, release)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.98.1, enrollment-account-root)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.98.1, roster-capacity)",
+        "continuity-identity-candidate (macos-15, 1.98.1, capacity)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.90.0, capacity)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.98.1, release)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.98.1, enrollment-root-transferred)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.98.1, enrollment-root-next-attempt)",
+        "continuity-identity-candidate (macos-15, 1.98.1, release)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.90.0, enrollment-account-root)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.98.1, enrollment-other)",
+        "continuity-spqr-reference (ubuntu-24.04)",
+        "proverif-proof",
+        "continuity-identity-candidate (ubuntu-24.04, 1.90.0, roster-capacity)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.90.0, enrollment-root-next-attempt)",
+        "transport",
+        "hqc-draft-candidate",
+        "continuity-identity-candidate (ubuntu-24.04, 1.90.0, enrollment-root-transferred)",
+        "abi2-windows-package-2022",
+        "feature-fence",
+        "continuity-identity-candidate (ubuntu-24.04, 1.98.1, suite)",
+        "cross (x86_64-unknown-linux-gnu)",
+        "bindings-kotlin",
+        "continuity-spqr-reference (macos-15)",
+        "continuity-identity-candidate (ubuntu-24.04, 1.90.0, suite)",
+        "msrv",
+        "Binary CT [x86_64-portable]",
+        "check",
+        "bindings-wasm",
+        "cross (riscv64gc-unknown-linux-gnu)",
+        "abi2-linux-package (ubuntu-22.04-arm, aarch64-unknown-linux-gnu)",
+        "cross-compiler (stable)",
+        "abi2-linux-package (ubuntu-22.04, x86_64-unknown-linux-gnu)",
+        "cross-compiler (beta)",
+        "riscv64-run",
+        "tamarin-proof",
+        "bindings-swift",
+        "formal-easycrypt",
+        "cross (wasm32-unknown-unknown)",
+        "rust-publish-contract",
+        "pq-optional-backends",
+        "cross-compiler (nightly)",
+        "x86-avx2-candidate",
+        "fuzz",
+        "cross (aarch64-unknown-linux-gnu)",
+        "formal-proof",
+        "audit",
+        "windows",
+        "sidechannel",
+        "no_std",
+        "root-continuation / root (macos-15, arm64)",
+        "account-validation (ubuntu-24.04, x86_64)",
+        "account-validation (macos-15, arm64)",
+        "account-exchange (macos-15, arm64)",
+        "account-exchange (ubuntu-24.04, x86_64)",
+        "root-winner / root (macos-15, arm64)",
+        "root-continuation / root (ubuntu-24.04, x86_64)",
+        "root-unactivated / root (macos-15, arm64)",
+        "Reference library and native hosts (Windows x64)",
+        "continuity-publication",
+        "continuity-evidence"
+      ]
+    },
+    {
+      "number": 257,
+      "head": "0e01342f145e1ab8d80e155994be403ad45c5d78",
+      "base": "development/030-sdk-peer-review-dd1dc864",
+      "draft": true,
+      "title": "ci: bind Binary CT results to the active ML-KEM backend and release executables",
+      "counts": {
+        "success": 61,
+        "queued": 13
+      },
+      "failures": [],
+      "pending": [
+        "continuity-installed-android-release",
+        "continuity-installed-kotlin-release",
+        "continuity-installed-swift-release",
+        "continuity-installed-swift-debug",
+        "continuity-installed-kotlin-debug",
+        "continuity-installed-android-debug",
+        "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+        "continuity-android-aar-arm64",
+        "continuity-spqr-reference (macos-15)",
+        "bindings-swift",
+        "continuity-identity-candidate (macos-15, 1.98.1, release)",
+        "continuity-identity-candidate (macos-15, 1.98.1, capacity)",
+        "continuity-identity-candidate (macos-15, 1.98.1, suite)"
+      ]
+    },
+    {
+      "number": 256,
+      "head": "347702886ffc8633699fdd9defa27b2b63c63ecf",
+      "base": "performance/030-peer-inverse-first-layer",
+      "draft": true,
+      "title": "perf(sdk): reuse the eighth public multiple for Compact X25519 setup",
+      "counts": {
+        "success": 79,
+        "queued": 26
+      },
+      "failures": [],
+      "pending": [
+        "continuity-installed-android-release",
+        "continuity-installed-android-debug",
+        "continuity-installed-kotlin-debug",
+        "continuity-installed-kotlin-release",
+        "continuity-installed-swift-debug",
+        "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+        "continuity-installed-swift-release",
+        "continuity-android-aar-arm64",
+        "continuity-identity-candidate (macos-15, 1.98.1, capacity)",
+        "continuity-identity-candidate (macos-15, 1.98.1, release)",
+        "continuity-identity-candidate (macos-15, 1.98.1, suite)",
+        "bindings-swift",
+        "continuity-spqr-reference (macos-15)",
+        "root-winner / root (macos-15, arm64)",
+        "root-unactivated / root (macos-15, arm64)",
+        "account-validation (macos-15, arm64)",
+        "root-continuation / root (macos-15, arm64)",
+        "account-exchange (macos-15, arm64)",
+        "qualify (macos-26)",
+        "root-winner / root (macos-15, arm64)",
+        "account-exchange (macos-15, arm64)",
+        "root-unactivated / root (macos-15, arm64)",
+        "root-continuation / root (macos-15, arm64)",
+        "account-validation (macos-15, arm64)",
+        "bootstrap (macos-15, arm64, source)",
+        "bootstrap (macos-15, arm64, installed)"
+      ]
+    },
+    {
+      "number": 255,
+      "head": "77c7556bc9213ac41b16ea63d1de730c8fe92ca6",
+      "base": "development/030-sdk-peer-review-dd1dc864",
+      "draft": true,
+      "title": "0.3.0 – Fold the first portable inverse layer for prepared ML-KEM-768 peers",
+      "counts": {
+        "success": 86,
+        "queued": 25,
+        "skipped": 1
+      },
+      "failures": [],
+      "pending": [
+        "continuity-installed-android-debug",
+        "continuity-installed-swift-debug",
+        "continuity-installed-kotlin-release",
+        "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+        "continuity-android-aar-arm64",
+        "continuity-installed-kotlin-debug",
+        "continuity-installed-android-release",
+        "continuity-installed-swift-release",
+        "root-unactivated / root (macos-15, arm64)",
+        "account-exchange (macos-15, arm64)",
+        "root-continuation / root (macos-15, arm64)",
+        "root-winner / root (macos-15, arm64)",
+        "account-validation (macos-15, arm64)",
+        "bootstrap (macos-15, arm64, source)",
+        "bootstrap (macos-15, arm64, installed)",
+        "continuity-spqr-reference (macos-15)",
+        "continuity-identity-candidate (macos-15, 1.98.1, suite)",
+        "continuity-identity-candidate (macos-15, 1.98.1, release)",
+        "continuity-identity-candidate (macos-15, 1.98.1, capacity)",
+        "root-continuation / root (macos-15, arm64)",
+        "root-unactivated / root (macos-15, arm64)",
+        "root-winner / root (macos-15, arm64)",
+        "account-exchange (macos-15, arm64)",
+        "account-validation (macos-15, arm64)",
+        "Qualify AArch64 NEON arithmetic (macos-15)"
+      ]
+    },
+    {
+      "number": 254,
+      "head": "ed26f488061e786bac797b3df8c9668b2f188e12",
+      "base": "performance/codeql-archive-reads",
+      "draft": false,
+      "title": "Speed up CodeQL cross-target builds and handle same-line Kotlin classpath rate limits",
+      "counts": {
+        "success": 62,
+        "queued": 12
+      },
+      "failures": [],
+      "pending": [
+        "continuity-installed-kotlin-debug",
+        "continuity-installed-swift-debug",
+        "continuity-installed-android-debug",
+        "continuity-installed-kotlin-release",
+        "continuity-installed-android-release",
+        "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+        "continuity-installed-swift-release",
+        "continuity-android-aar-arm64",
+        "continuity-identity-candidate (macos-15, 1.98.1, capacity)",
+        "continuity-identity-candidate (macos-15, 1.98.1, suite)",
+        "continuity-identity-candidate (macos-15, 1.98.1, release)",
+        "continuity-spqr-reference (macos-15)"
+      ]
+    },
+    {
+      "number": 253,
+      "head": "3f5da1ffe99655efc452712d01a3c87f4194d3f1",
+      "base": "development/mlkem-chained-dispatch-030",
+      "draft": true,
+      "title": "0.3.0 – Add typed prepared peers, compact X25519 and portable ML-KEM-768 reductions",
+      "counts": {
+        "success": 84,
+        "skipped": 1,
+        "queued": 12
+      },
+      "failures": [],
+      "pending": [
+        "continuity-installed-android-release",
+        "continuity-installed-swift-debug",
+        "continuity-installed-android-debug",
+        "continuity-installed-swift-release",
+        "continuity-installed-kotlin-debug",
+        "continuity-installed-kotlin-release",
+        "continuity-android-aar-arm64",
+        "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+        "continuity-identity-candidate (macos-15, 1.98.1, suite)",
+        "continuity-identity-candidate (macos-15, 1.98.1, capacity)",
+        "Qualify AArch64 NEON arithmetic (macos-15)",
+        "qualify (macos-26)"
+      ]
+    },
+    {
+      "number": 252,
+      "head": "2f851475dce0df4e64c2813886f956e13bdda3ed",
+      "base": "performance/mlkem-public-sampling-030",
+      "draft": true,
+      "title": "0.3.0 – Integrate the chained ML-KEM backend and verify the release archive",
+      "counts": {
+        "success": 86,
+        "queued": 7
+      },
+      "failures": [],
+      "pending": [
+        "continuity-installed-android-release",
+        "continuity-installed-swift-release",
+        "continuity-installed-kotlin-debug",
+        "continuity-installed-kotlin-release",
+        "continuity-installed-android-debug",
+        "continuity-installed-swift-debug",
+        "policy-maintenance-package (macos-15, aarch64-apple-darwin)"
+      ]
+    },
+    {
+      "number": 251,
+      "head": "75a04e7553f487fe1d5c35f0fcc4716a910bcbbd",
+      "base": "performance/ntt-chained-tiles-030",
+      "draft": true,
+      "title": "0.3.0 – Qualify public ML-KEM matrix sampling across x86 microarchitectures",
+      "counts": {
+        "success": 72,
+        "cancelled": 5,
+        "in_progress": 1
+      },
+      "failures": [
+        [
+          153158147840,
+          "continuity-installed-android-debug",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49717814762/job/153158147840"
+        ],
+        [
+          153158147823,
+          "continuity-installed-android-release",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49717814762/job/153158147823"
+        ],
+        [
+          153158147820,
+          "continuity-installed-swift-debug",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49717814762/job/153158147820"
+        ],
+        [
+          153158147800,
+          "continuity-installed-kotlin-debug",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49717814762/job/153158147800"
+        ],
+        [
+          153158147796,
+          "continuity-installed-swift-release",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49717814762/job/153158147796"
+        ]
+      ],
+      "pending": [
+        "continuity-installed-kotlin-release"
+      ]
+    },
+    {
+      "number": 250,
+      "head": "dfbe0febcfc2f0c5ed9c2bf38142d23bb2d1d0e4",
+      "base": "performance/ntt-simd-030",
+      "draft": true,
+      "title": "Chain AVX-512BW butterfly layouts and qualify complete ML-KEM against matched controls",
+      "counts": {
+        "success": 84,
+        "queued": 9
+      },
+      "failures": [],
+      "pending": [
+        "continuity-identity-candidate (macos-15, 1.98.1, release)",
+        "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+        "continuity-installed-android-release",
+        "continuity-installed-swift-release",
+        "continuity-installed-kotlin-debug",
+        "continuity-installed-kotlin-release",
+        "continuity-installed-swift-debug",
+        "continuity-installed-android-debug",
+        "continuity-android-aar-arm64"
+      ]
+    },
+    {
+      "number": 249,
+      "head": "4a951b5bcf50cd10e2131e6d1f7c8a76d8f7d4c4",
+      "base": "main",
+      "draft": false,
+      "title": "Update fips204 to 0.5.1 and restore private Android modem state after the 16 KiB run",
+      "counts": {
+        "success": 97,
+        "queued": 9
+      },
+      "failures": [],
+      "pending": [
+        "continuity-installed-kotlin-release",
+        "continuity-installed-swift-debug",
+        "continuity-installed-android-release",
+        "continuity-android-aar-arm64",
+        "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+        "continuity-installed-android-debug",
+        "continuity-installed-swift-release",
+        "continuity-installed-kotlin-debug",
+        "account-validation (macos-15, arm64)"
+      ]
+    },
+    {
+      "number": 248,
+      "head": "194154cae036ed146f54ede2367b25ca138332b4",
+      "base": "performance/keccak-registers-030",
+      "draft": true,
+      "title": "Qualify bounded SIMD NTT, inverse and cached base products for ML-KEM",
+      "counts": {
+        "success": 77,
+        "queued": 1
+      },
+      "failures": [],
+      "pending": [
+        "continuity-installed-android-release"
+      ]
+    },
+    {
+      "number": 247,
+      "head": "00752dfdf7938ac13676f7df75f6f9015b51a41b",
+      "base": "main",
+      "draft": false,
+      "title": "Reduce native CodeQL build artifacts and archive hashing cost, retry Kotlin classpath rate limits",
+      "counts": {
+        "success": 95,
+        "queued": 11
+      },
+      "failures": [],
+      "pending": [
+        "continuity-installed-kotlin-release",
+        "continuity-installed-android-debug",
+        "continuity-installed-swift-debug",
+        "continuity-installed-android-release",
+        "continuity-installed-swift-release",
+        "continuity-installed-kotlin-debug",
+        "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+        "continuity-android-aar-arm64",
+        "continuity-identity-candidate (macos-15, 1.98.1, release)",
+        "continuity-identity-candidate (macos-15, 1.98.1, suite)",
+        "root-continuation / root (macos-15, arm64)"
+      ]
+    },
+    {
+      "number": 246,
+      "head": "a76889cc016c62d8ffb62c2f9caa3735959de43e",
+      "base": "performance/keccak-theta-030",
+      "draft": true,
+      "title": "Qualify a stack-free Keccak register schedule for complete ML-KEM",
+      "counts": {
+        "success": 70,
+        "queued": 5,
+        "in_progress": 1
+      },
+      "failures": [],
+      "pending": [
+        "continuity-installed-swift-debug",
+        "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+        "continuity-installed-android-debug",
+        "continuity-installed-kotlin-release",
+        "continuity-installed-kotlin-debug",
+        "continuity-installed-android-release"
+      ]
+    },
+    {
+      "number": 244,
+      "head": "f0eb640e2011cf5977b96e49eb48b30f42ef762b",
+      "base": "main",
+      "draft": true,
+      "title": "Reuse verified same-run Gradle dependencies for Android runtime CI",
+      "counts": {
+        "failure": 2,
+        "success": 85,
+        "cancelled": 8
+      },
+      "failures": [
+        [
+          153490374666,
+          "continuity-installed-coverage",
+          "failure",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/153490374666"
+        ],
+        [
+          152599421089,
+          "continuity-installed-android-debug",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599421089"
+        ],
+        [
+          152599420953,
+          "continuity-installed-android-release",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420953"
+        ],
+        [
+          152599420834,
+          "continuity-installed-kotlin-release",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420834"
+        ],
+        [
+          152599420827,
+          "continuity-installed-swift-release",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420827"
+        ],
+        [
+          152599420772,
+          "continuity-installed-kotlin-debug",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420772"
+        ],
+        [
+          152599420757,
+          "continuity-installed-swift-debug",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420757"
+        ],
+        [
+          152599420644,
+          "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420644"
+        ],
+        [
+          152599420422,
+          "continuity-android-aar-arm64",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420422"
+        ],
+        [
+          152577298076,
+          "bindings-swift",
+          "failure",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152577298076"
+        ]
+      ],
+      "pending": []
+    },
+    {
+      "number": 242,
+      "head": "28a20856bdb84e45aef01742c10e48bb254e8d92",
+      "base": "main",
+      "draft": true,
+      "title": "Build the Swift Rust dependency natively before CodeQL tracing",
+      "counts": {
+        "success": 95
+      },
+      "failures": [],
+      "pending": []
+    },
+    {
+      "number": 241,
+      "head": "b6792c2a18dad01ea1513787df61b5855e9e9805",
+      "base": "performance/codeql-ntt-030",
+      "draft": true,
+      "title": "Fuse Keccak theta and retain full-KEM paired measurements",
+      "counts": {
+        "success": 61,
+        "queued": 12
+      },
+      "failures": [],
+      "pending": [
+        "continuity-installed-android-release",
+        "continuity-installed-android-debug",
+        "continuity-installed-kotlin-debug",
+        "continuity-installed-swift-debug",
+        "continuity-installed-swift-release",
+        "continuity-installed-kotlin-release",
+        "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+        "continuity-android-aar-arm64",
+        "continuity-identity-candidate (macos-15, 1.98.1, release)",
+        "continuity-identity-candidate (macos-15, 1.98.1, capacity)",
+        "continuity-identity-candidate (macos-15, 1.98.1, suite)",
+        "continuity-spqr-reference (macos-15)"
+      ]
+    },
+    {
+      "number": 236,
+      "head": "ecc14208b0c232b80524fcdc2a63223e9c20a3d9",
+      "base": "main",
+      "draft": true,
+      "title": "Bump jvm from 2.4.21 to 2.5.0 in /bindings/kotlin",
+      "counts": {
+        "success": 87,
+        "queued": 4,
+        "neutral": 1,
+        "failure": 1
+      },
+      "failures": [
+        [
+          149768240204,
+          "Analyze (java-kotlin)",
+          "failure",
+          "https://github.com/billlza/q-periapt/actions/runs/48721346001/job/149768240204"
+        ]
+      ],
+      "pending": [
+        "continuity-android-aar-arm64",
+        "continuity-installed-android-debug",
+        "continuity-installed-swift-release",
+        "continuity-installed-kotlin-debug"
+      ]
+    },
+    {
+      "number": 228,
+      "head": "f2a584d039a03cd222b0c6ac03faae201d87a79c",
+      "base": "development/0.3.0",
+      "draft": true,
+      "title": "Reduce CodeQL overhead and qualify NTT and Keccak operators for 0.3",
+      "counts": {
+        "success": 78,
+        "queued": 20
+      },
+      "failures": [],
+      "pending": [
+        "continuity-installed-kotlin-debug",
+        "continuity-installed-swift-release",
+        "continuity-installed-android-release",
+        "continuity-installed-android-debug",
+        "continuity-installed-swift-debug",
+        "continuity-installed-kotlin-release",
+        "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+        "continuity-android-aar-arm64",
+        "continuity-identity-candidate (macos-15, 1.98.1, suite)",
+        "continuity-identity-candidate (macos-15, 1.98.1, capacity)",
+        "continuity-identity-candidate (macos-15, 1.98.1, release)",
+        "continuity-spqr-reference (macos-15)",
+        "bindings-swift",
+        "root-winner / root (macos-15, arm64)",
+        "account-validation (macos-15, arm64)",
+        "root-continuation / root (macos-15, arm64)",
+        "root-unactivated / root (macos-15, arm64)",
+        "account-exchange (macos-15, arm64)",
+        "Analyze (swift)",
+        "Prepare Rust (macos)"
+      ]
+    },
+    {
+      "number": 224,
+      "head": "89dd31f1acefb06a019b42b0896b818240860135",
+      "base": "development/0.3.0",
+      "draft": true,
+      "title": "Complete the terminal ordered database sync on the admitted file",
+      "counts": {
+        "success": 96,
+        "queued": 3,
+        "in_progress": 2
+      },
+      "failures": [],
+      "pending": [
+        "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+        "continuity-installed-swift-debug",
+        "continuity-installed-kotlin-release",
+        "continuity-installed-swift-release",
+        "continuity-installed-android-release"
+      ]
+    }
+  ]
+}

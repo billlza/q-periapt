@@ -1,0 +1,4 @@
+https://github.com/billlza/q-periapt/actions/runs/49974698047/job/154041170743
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::transferred_cancellation_retains_independently_adopted_policy_and_original_g ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_rejects_new_credential_without_g_and_uncompleted_low_level_use ... ok
+test result: ok. 408 passed; 0 failed; 0 ignored; 0 measured; 1063 filtered out; finished in 1151.12s

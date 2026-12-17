@@ -1,0 +1,9 @@
+https://github.com/billlza/q-periapt/actions/runs/49978668447/job/154054195882
+test "$(git rev-parse HEAD)" = "2a9c9b77f77c008da9900ff5436ee090ebeaf031"
+export GRADLE_USER_HOME="$RUNNER_TEMP/clean-gradle"
+./gradlew "${args[@]}" --max-workers=1 help
+./gradlew "${args[@]}" --offline help
+> Task :help
+BUILD SUCCESSFUL in 44s
+> Task :help
+BUILD SUCCESSFUL in 6s

@@ -1,0 +1,74 @@
+name: Validate the 0.3.0 Android fixtures and Rust 1.90 witness scenarios
+on:
+  push:
+    branches: [research/030-verify-android-witness-72949d46]
+    paths: [.github/workflows/check-android-witness.yml]
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 72949d4605921650959527ce4e5f2ebe62026823
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Check source
+        run: |
+          test "$(git rev-parse HEAD)" = "72949d4605921650959527ce4e5f2ebe62026823"
+          git rev-parse HEAD HEAD^{tree}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        id: py
+        with:
+          python-version: "3.14.7"
+          update-environment: false
+      - name: Run the Android module, service lifecycle and workflow tests
+        env:
+          QPERIAPT_PYTHON: ${{ steps.py.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          sh artifact/python-run.sh -m unittest -v test_android_sdk_package test_android_gradle_cache test_android_bounded_command test_android_runtime_state test_proof_to_byte_release.BoundVerifierWiringTests test_proof_to_byte_release.ProofToByteReleaseMarkerTests.test_release_package_jobs_pin_and_bind_hardened_python test_proof_to_byte_release.ProofToByteReleaseMarkerTests.test_ci_discovers_every_artifact_python_test test_proof_to_byte_release.ProofToByteReleaseMarkerTests.test_ci_repository_python_calls_use_one_shot_runner 2>&1 | tee "$RUNNER_TEMP/tests.log"
+          git diff --exit-code HEAD
+  witness:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      RUSTFLAGS: -D warnings
+      CARGO_HTTP_MULTIPLEXING: 'false'
+      CARGO_NET_RETRY: '10'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 72949d4605921650959527ce4e5f2ebe62026823
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Check source
+        run: |
+          test "$(git rev-parse HEAD)" = "72949d4605921650959527ce4e5f2ebe62026823"
+          git rev-parse HEAD HEAD^{tree}
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.90.0
+      - name: Recheck both original operations and the transport deadline controls
+        run: |
+          set -euo pipefail
+          manifest=research/continuity-identity-candidate/Cargo.toml
+          for pass in 1 2; do
+            cargo +1.90.0 test --manifest-path "$manifest" --all-features --locked --lib -- 'enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::' 'enclosing_witness_deadline_does_not_refresh_between_signed_queries' 'witness_transport_cannot_extend_attempt_or_admit_a_late_authentic_reply' | tee "$RUNNER_TEMP/results-$pass.log"
+            for case in original_credential_roster_rejects_new_credential_without_g_and_uncompleted_low_level_use transferred_cancellation_retains_independently_adopted_policy_and_original_g enclosing_witness_deadline_does_not_refresh_between_signed_queries witness_transport_cannot_extend_attempt_or_admit_a_late_authentic_reply; do
+              grep -F "::$case ... ok" "$RUNNER_TEMP/results-$pass.log"
+            done
+          done
+          git diff --exit-code HEAD

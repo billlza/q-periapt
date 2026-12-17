@@ -1,0 +1,8 @@
+TRIAL clang sha3
+Ubuntu clang version 18.1.3 (1ubuntu1)
+70a66d68cfadab701f0d3b353b112dda35d903944246c9dcbadcde7dac6c2f45 trial/candidate.h
+bbeeeb9bd555d74595fa3b0f901c5b5a8d992a02db264796d15ac6a571575c85 trial/trial.o
+99ad99e965bb606f92bafa4ac0540aa48a153fa8f41410362d710e42a139f901 trial/mlkem_native.c
+f4a31757bfbb32157f24d6899b9bb5856f0a59eac9d100b8d3a20c7713749b10 fixture/Cargo.lock
+c2342cbf6baa8727573928704b24c2bd8ceae99c67328aaba9a779931c3cae9a fixture/src/tests.rs
+ca3f4b71250c1b696b63d84a5a75f480d3b753ff674b0d244479d86feed58d1b  /home/runner/work/_temp/qp-sdk.LawesX/target/release/deps/qp_comparison-95b4a55d21ad00de

@@ -1,0 +1,40 @@
+name: Check ARM development sources, SDK documentation and historical package separation
+on:
+  push:
+    branches: [research/030-verify-arm-source-e32f807b]
+    paths: [.github/workflows/check-arm-release-source.yml]
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: e32f807bdf0181bd3472452695b8de131f0b62ed
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Check source
+        run: |
+          test "$(git rev-parse HEAD)" = "e32f807bdf0181bd3472452695b8de131f0b62ed"
+          git rev-parse HEAD HEAD^{tree}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        id: py
+        with:
+          python-version: "3.14.7"
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Verify source identities, feature forwarding and lock namespaces
+        env:
+          QPERIAPT_PYTHON: ${{ steps.py.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          sh artifact/python-run.sh -m unittest -v test_mlkem_source_profiles test_rust_sdk_profile test_sdk_readme_coordinates test_rust_publish_contract test_rust_sdk_publication test_binary_ct_record
+          git diff --exit-code HEAD

@@ -1,0 +1,6 @@
+https://github.com/billlza/q-periapt/actions/runs/49975840818/job/154044943865
+https://github.com/billlza/q-periapt/actions/runs/49975840818/artifacts/17079494612
+sha256:09fd2153fd9acbfbf5e1c5b7b385a1d9accd3e8137b955cf3dd0e5cdb2781e1b
+Source 2fffea41a408f943a0cdf86d7e14314484a0465d
+Model name:                              Neoverse-N2
+rustc 1.98.1 (48a229cea 2026-09-01)

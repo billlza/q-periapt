@@ -1,0 +1,53 @@
+name: Measure paired ARM SHAKE states and compact public samples
+on:
+  push:
+    branches: [research/030-arm-public-matrix-105697bc]
+    paths:
+      - .github/workflows/arm-public-matrix.yml
+      - research/mlkem-forward-ntt/peer-sdk/arm-public-matrix/**
+permissions:
+  contents: read
+jobs:
+  matrix:
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [ubuntu-24.04-arm]
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout: |
+            crates/q-periapt-mlkem-native-sys
+            crates/q-periapt-backends/vectors
+            research/mlkem-forward-ntt/peer-sdk/arm-public-matrix
+      - name: Verify the public matrices and compare complete encapsulations
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/matrix"
+          mkdir "$out"
+          d=research/mlkem-forward-ntt/peer-sdk/arm-public-matrix
+          git rev-parse HEAD HEAD^{tree} | tee "$out/source"
+          lscpu | tee "$out/cpu"
+          sha256sum "$d"/* | tee "$out/inputs"
+          modes=(neon)
+          if grep -qw sha3 /proc/cpuinfo; then modes+=(sha3); fi
+          cc=${{ matrix.cc }}
+          for mode in "${modes[@]}"; do
+            for order in AB BA; do
+              python3 -ISBu "$d/measure.py" . "$cc" "$order" "$mode" | tee "$out/$cc-$mode-$order.log"
+            done
+            python3 -ISB "$d/replay.py" "$out/$cc-$mode-AB.log" "$out/$cc-$mode-BA.log" | tee "$out/$cc-$mode-summary.txt"
+          done
+          (cd "$out"; sha256sum * > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: arm-public-matrix-${{ matrix.cc }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/matrix
+          if-no-files-found: error
+          retention-days: 90

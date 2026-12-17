@@ -1,0 +1,11 @@
+--- a/crates/q-periapt-sdk/src/lib.rs
++++ b/crates/q-periapt-sdk/src/lib.rs
+@@ -378,7 +378,7 @@
+         context: &[u8],
+         rng: impl FnMut(&mut [u8]) -> Result<(), Error>,
+     ) -> Result<Encapsulation, Error> {
+-        self.encapsulate_using::<_, _, StreamingSha3_256Xof>(peer, context, rng, &MlKem768, &X25519)
++        self.encapsulate_using::<_, _, prepared::Digest256>(peer, context, rng, &MlKem768, &X25519)
+     }
+ 
+     fn encapsulate_using<

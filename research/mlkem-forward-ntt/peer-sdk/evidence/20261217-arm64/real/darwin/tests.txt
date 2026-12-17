@@ -1,0 +1,16 @@
+    Finished `release` profile [optimized] target(s) in 9.55s
+    Finished `release` profile [optimized] target(s) in 4.25s
+90e271b7c147e5264a4c7831a46a5d553f22e6b6e5ba92469602a5d2b53cffd8  control
+1e755b7778c3929b938d9c5f7eff1c48f8119d313d6091e8f66efd988a7b1e6d  candidate
+    Finished `release` profile [optimized] target(s) in 29.22s
+test result: ok. 69 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test tests::fresh_and_expanded_recipients_match ... ok
+test tests::every_public_coefficient_checks_the_modulus ... ok
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+    Finished `release` profile [optimized] target(s) in 2.14s

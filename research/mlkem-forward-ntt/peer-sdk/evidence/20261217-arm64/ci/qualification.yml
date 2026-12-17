@@ -1,0 +1,185 @@
+name: Check prepared SDK peers
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/prepared-peer.yml'
+      - 'crates/q-periapt-mlkem-native-sys/**'
+      - 'crates/q-periapt-sdk/**'
+      - 'crates/q-periapt-backends/Cargo.toml'
+      - 'crates/q-periapt-backends/src/lib.rs'
+      - 'artifact/rust_sdk_publication.py'
+      - 'artifact/test_rust_sdk_publication.py'
+      - 'artifact/rust_publish_contract.py'
+      - 'artifact/test_mlkem_source_profiles.py'
+      - 'artifact/test_rust_publish_contract.py'
+      - 'Cargo.lock'
+      - 'research/mlkem-forward-ntt/peer-sdk/provider-comparison/**'
+      - 'research/mlkem-forward-ntt/peer-sdk/*.py'
+      - 'research/mlkem-forward-ntt/peer-sdk/*.c'
+permissions:
+  contents: read
+
+# Supersede only an older run of this workflow for the same PR.
+# Keep push and manually requested measurements independent.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  qualify:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm, macos-26]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    env:
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          # The SDK jobs use the source tree and fixtures. The archived
+          # distribution ZIPs are independently checked in full by CodeQL.
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        id: peer_python
+        with:
+          python-version: "3.14.7"
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: clippy,rustfmt
+      - name: Check both SDK modes and immutable peer handling
+        shell: bash
+        env:
+          QPERIAPT_PYTHON: ${{ steps.peer_python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/results"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/results/revisions.txt"
+          rustc -vV > "$RUNNER_TEMP/results/rustc.txt"
+          sh artifact/python-run.sh research/mlkem-forward-ntt/peer-sdk/check.py . | tee "$RUNNER_TEMP/results/portable.log"
+          sh artifact/python-run.sh -m unittest test_mlkem_source_profiles test_rust_sdk_profile test_sdk_readme_coordinates test_rust_publish_contract test_rust_sdk_publication.SdkPublicationSourceTests.test_closed_publication_topology_matches_actual_cargo_production_edges
+          cargo fmt -p q-periapt-backends -p q-periapt-mlkem-native-sys -p q-periapt-sdk -- --check
+          cargo test --locked --release -p q-periapt-sdk
+          cargo test --locked --release -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features prepared-peer,sealed-operations
+          cargo clippy --locked --release -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features prepared-peer --all-targets -- -D warnings
+      - name: Check the one-shot feature and active provider
+        run: |
+          cargo test --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-backends -p q-periapt-sdk --features portable-one-shot
+          cargo clippy --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features portable-one-shot --all-targets -- -D warnings
+      - name: Check the native ARM public decode and feature unification
+        if: matrix.runner == 'ubuntu-24.04-arm' || matrix.runner == 'macos-26'
+        run: |
+          cargo test --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-backends -p q-periapt-sdk --features aarch64-one-shot
+          cargo test --release --locked -p q-periapt-mlkem-native-sys --features aarch64-one-shot,portable-one-shot
+          cargo clippy --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features aarch64-one-shot --all-targets -- -D warnings
+      - name: Verify and retain paired SDK timings
+        shell: bash
+        env:
+          QPERIAPT_PYTHON: ${{ steps.peer_python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          export RUSTFLAGS='--cfg qperiapt_performance_evidence'
+          for variant in compact full; do
+            export QP_TABLE="$variant"
+            for seed in 203040 203041; do
+              QP_PUBLIC_ORDER=$seed cargo test --locked --release -p q-periapt-sdk --features prepared-peer --lib tests::prepared_peer_measurements -- --exact --nocapture | tee "$RUNNER_TEMP/results/$variant-$seed.log"
+            done
+            sh artifact/python-run.sh research/mlkem-forward-ntt/peer-sdk/replay.py "$RUNNER_TEMP/results/$variant" | tee "$RUNNER_TEMP/results/$variant-summary.txt"
+          done
+      - name: Verify the release API path and compare independent ML-KEM providers
+        run: bash research/mlkem-forward-ntt/peer-sdk/provider-comparison/run.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: sdk-peers-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/results/
+          if-no-files-found: error
+
+  # Hosted x86 CPUs vary. A slot without the required features cannot attest
+  # to the native path. Keep the actual runtime checks in the Rust tests.
+  dispatch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [a, b, c]
+    outputs:
+      a: ${{ steps.check.outputs.a }}
+      b: ${{ steps.check.outputs.b }}
+      c: ${{ steps.check.outputs.c }}
+    steps:
+      - id: cpu
+        name: Record the native runner feature set
+        shell: bash
+        run: |
+          set -euo pipefail
+          lscpu
+          for flag in xsave avx ssse3 sse4_1 popcnt avx2 bmi2 avx512f avx512dq avx512bw avx512vl avx512vbmi avx512_vbmi2; do
+            if ! grep -qw "$flag" /proc/cpuinfo; then
+              echo "Runner lacks $flag. Native evidence is still required on a qualified runner."
+              exit 0
+            fi
+          done
+          echo "native=true" >> "$GITHUB_OUTPUT"
+      - if: steps.cpu.outputs.native == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - if: steps.cpu.outputs.native == 'true'
+        uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - id: check
+        name: Require both native differential suites on an admitted runner
+        if: steps.cpu.outputs.native == 'true'
+        shell: bash
+        env:
+          SLOT: ${{ matrix.slot }}
+          CARGO_HTTP_MULTIPLEXING: "false"
+          RUSTFLAGS: -D warnings
+          CARGO_NET_RETRY: '6'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cargo test --locked --release -p q-periapt-mlkem-native-sys --features portable-one-shot,aarch64-one-shot,linux-x86_64-avx512 | tee "$RUNNER_TEMP/dispatch.log"
+          for tier in avx2 chained; do
+            for k in 512 768 1024; do
+              grep -Fx "test raw::${tier}_${k}::matches_portable_bytes_and_failures ... ok" "$RUNNER_TEMP/dispatch.log"
+            done
+          done
+          cargo test --locked --release -p q-periapt-sdk --features prepared-peer,linux-x86_64-avx512 --lib tests::prepared_peer:: | tee "$RUNNER_TEMP/peers.log"
+          grep -Fx "test tests::prepared_peer::compact_release_roundtrip_identifies_bound_provider ... ok" "$RUNNER_TEMP/peers.log"
+          git diff --exit-code HEAD
+          echo "$SLOT=passed" >> "$GITHUB_OUTPUT"
+  require-dispatch:
+    needs: dispatch
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require the full dispatch and SDK tests on at least one native runner
+        env:
+          STATUS: ${{ needs.dispatch.result }}
+          A: ${{ needs.dispatch.outputs.a }}
+          B: ${{ needs.dispatch.outputs.b }}
+          C: ${{ needs.dispatch.outputs.c }}
+        run: |
+          set -eu
+          test "$STATUS" = success
+          test "$A" = passed || test "$B" = passed || test "$C" = passed

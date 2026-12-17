@@ -1,0 +1,33 @@
+name: Verify the Android Gradle seed preparation failure on PR 258
+on:
+  push:
+    branches: [research/030-gradle-receipt-72949d46]
+    paths: [.github/workflows/api35-report.yml]
+permissions:
+  actions: read
+jobs:
+  summarize:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 4
+    steps:
+      - name: Summarize the pinned Gradle receipt without checking out or executing its contents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          gh api repos/billlza/q-periapt/actions/artifacts/17081377999/zip > minimum.zip
+          echo 'cf187dd1ae30f9e268816b35067ff8e6fd28ef7c0c240b4163053618705a36ee  minimum.zip' | sha256sum -c -
+          python3 -ISB - <<'PY'
+          import re, zipfile
+          with zipfile.ZipFile("minimum.zip") as z:
+              for name in ("full-attempt-1.stderr","full-attempt-2.stderr","full-attempt-3.stderr","full.stderr","full.stdout"):
+                  for file in z.infolist():
+                      if file.filename.split("/")[-1] != name:
+                          continue
+                      with z.open(file) as reader:
+                          lines=reader.read(8*1024*1024).decode("utf-8","replace").splitlines()
+                      print(name, len(lines))
+                      for line in lines[:85]:
+                          safe=re.sub(r'[^a-zA-Z0-9_ .():=/,#+-]', '?', line[:300]).replace('::', '..')
+                          print("build |", re.sub(r'[a-zA-Z0-9_-]{32,}', '<id>', safe))
+          PY

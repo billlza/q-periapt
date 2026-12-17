@@ -1,0 +1,477 @@
+diff --git a/.github/workflows/prepared-peer.yml b/.github/workflows/prepared-peer.yml
+--- a/.github/workflows/prepared-peer.yml
++++ b/.github/workflows/prepared-peer.yml
+@@ -76,11 +76,12 @@
+         run: |
+           cargo test --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-backends -p q-periapt-sdk --features portable-one-shot
+           cargo clippy --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features portable-one-shot --all-targets -- -D warnings
+-      - name: Verify the x86 runtime dispatch path
+-        if: matrix.runner == 'ubuntu-24.04'
++      - name: Check the native ARM public decode and feature unification
++        if: matrix.runner == 'ubuntu-24.04-arm' || matrix.runner == 'macos-26'
+         run: |
+-          cargo test --locked --release -p q-periapt-mlkem-native-sys --features portable-one-shot,linux-x86_64-avx512
+-          cargo test --locked --release -p q-periapt-sdk --features prepared-peer,linux-x86_64-avx512 --lib tests::prepared_peer::
++          cargo test --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-backends -p q-periapt-sdk --features aarch64-one-shot
++          cargo test --release --locked -p q-periapt-mlkem-native-sys --features aarch64-one-shot,portable-one-shot
++          cargo clippy --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features aarch64-one-shot --all-targets -- -D warnings
+       - name: Verify and retain paired SDK timings
+         shell: bash
+         env:
+@@ -103,3 +104,82 @@
+           name: sdk-peers-${{ matrix.runner }}-${{ github.run_attempt }}
+           path: ${{ runner.temp }}/results/
+           if-no-files-found: error
++
++  # Hosted x86 CPUs vary. A slot without the required features cannot attest
++  # to the native path. Keep the actual runtime checks in the Rust tests.
++  dispatch:
++    runs-on: ubuntu-24.04
++    timeout-minutes: 20
++    strategy:
++      fail-fast: false
++      matrix:
++        slot: [a, b, c]
++    outputs:
++      a: ${{ steps.check.outputs.a }}
++      b: ${{ steps.check.outputs.b }}
++      c: ${{ steps.check.outputs.c }}
++    steps:
++      - id: cpu
++        name: Record the native runner feature set
++        shell: bash
++        run: |
++          set -euo pipefail
++          lscpu
++          for flag in xsave avx ssse3 sse4_1 popcnt avx2 bmi2 avx512f avx512dq avx512bw avx512vl avx512vbmi avx512_vbmi2; do
++            if ! grep -qw "$flag" /proc/cpuinfo; then
++              echo "Runner lacks $flag. Native evidence is still required on a qualified runner."
++              exit 0
++            fi
++          done
++          echo "native=true" >> "$GITHUB_OUTPUT"
++      - if: steps.cpu.outputs.native == 'true'
++        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
++        with:
++          persist-credentials: false
++          filter: blob:none
++          sparse-checkout-cone-mode: false
++          sparse-checkout: |
++            /*
++            !/research/sdk-alpha1/evidence/**/*.zip
++            /research/sdk-alpha1/evidence/**/
++      - if: steps.cpu.outputs.native == 'true'
++        uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
++        with:
++          toolchain: 1.98.1
++      - id: check
++        name: Require both native differential suites on an admitted runner
++        if: steps.cpu.outputs.native == 'true'
++        shell: bash
++        env:
++          SLOT: ${{ matrix.slot }}
++          CARGO_HTTP_MULTIPLEXING: "false"
++          RUSTFLAGS: -D warnings
++          CARGO_NET_RETRY: '6'
++        run: |
++          set -euo pipefail
++          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
++          cargo test --locked --release -p q-periapt-mlkem-native-sys --features portable-one-shot,aarch64-one-shot,linux-x86_64-avx512 | tee "$RUNNER_TEMP/dispatch.log"
++          for tier in avx2 chained; do
++            for k in 512 768 1024; do
++              grep -Fx "test raw::${tier}_${k}::matches_portable_bytes_and_failures ... ok" "$RUNNER_TEMP/dispatch.log"
++            done
++          done
++          cargo test --locked --release -p q-periapt-sdk --features prepared-peer,linux-x86_64-avx512 --lib tests::prepared_peer:: | tee "$RUNNER_TEMP/peers.log"
++          grep -Fx "test tests::prepared_peer::compact_release_roundtrip_identifies_bound_provider ... ok" "$RUNNER_TEMP/peers.log"
++          git diff --exit-code HEAD
++          echo "$SLOT=passed" >> "$GITHUB_OUTPUT"
++  require-dispatch:
++    needs: dispatch
++    if: ${{ !cancelled() }}
++    runs-on: ubuntu-24.04
++    steps:
++      - name: Require the full dispatch and SDK tests on at least one native runner
++        env:
++          STATUS: ${{ needs.dispatch.result }}
++          A: ${{ needs.dispatch.outputs.a }}
++          B: ${{ needs.dispatch.outputs.b }}
++          C: ${{ needs.dispatch.outputs.c }}
++        run: |
++          set -eu
++          test "$STATUS" = success
++          test "$A" = passed || test "$B" = passed || test "$C" = passed
+diff --git a/artifact/rust_publish_contract.py b/artifact/rust_publish_contract.py
+--- a/artifact/rust_publish_contract.py
++++ b/artifact/rust_publish_contract.py
+@@ -2951,7 +2951,8 @@
+ # separate opt-in profile does not change any released source identity.
+ _SDK_AVX512_LOCAL_SOURCE_SHA256 = {
+     **_SDK_021_LOCAL_SOURCE_SHA256,
+-    "build.rs": "f28aeea023451296430b3c5b08cefda605f3df82f18b30455e0d4b85fabbfd27",
++    "build.rs": "030ff1f99734c3789e8cf3ff9e5bca0ce916e4a4e994b35985ab5734228e4e19",
++    "src/aarch64_one_shot.h": "6d51aa9076399751b36c475d81ac930dc3965e1de4b5aced4545e72f2e5fc91a",
+     "src/chained/arithmetic.c": "78ce4aa494da693871fb54095867d586df774a4dc718a5a71cde0a3832c6737c",
+     "src/chained/arithmetic.h": "22d6a01b34e8e7fbcff3ee2429359f2c7f9133ec240bc9ad6010c926e0b92328",
+     "src/chained/bridge.c": "2eb8f97a5621345d64f2504b69e5e332d72b329972a195c69f76e1a0b2632ca6",
+@@ -2965,14 +2966,14 @@
+     "src/chained/sampler.c": "359d2bb0db4bcd4472a2e079925463aea338174c5a859c46fa64656730e13e13",
+     "src/chained/sampler.h": "48db10acfac7547f66dbf5cb25f022a1d798a4e9c967412a27023a6a60992182",
+     "src/lib.rs": "39f1529f752122a11f20976482a06f7831d055457b6207c58c87122b28e97a27",
+-    "src/mlkem_bridge.c": "aa69f0195078cf6b751c449ce64d53af710da4743a792f0bbb80c82682c94f49",
++    "src/mlkem_bridge.c": "815408823daa654fe5714e4c8cfd74c6b656f0b3567a90b6e4e890996175874f",
+     "src/mlkem_bridge.h": "5ed91c66358fcc1976293f7bc4098ba358eedde6818071499a94f8f5e14a4ab9",
+     "src/peer_inverse.h": "14ab7f89b1597e4a5bb8d88099b0ae708ff33a9cb8e53018f5cf3612ca47c1be",
+     "src/peer_pack.h": "5bc2b7f01d198ef44cbebf0b2e70273b883b04c77758f0b39570f5cee98af193",
+     "src/portable_one_shot.h": "643ad2033d812db9cc941e84d1653f5266d6fd68e7aff0edb32a336bbc2ef361",
+     "src/prepared_peer.h": "ff215a8f65da2daa611a51796a863a62dfa4fc9e8de4b54071eebd8a7c1bc9a1",
+     "src/raw.rs": "1e25f9a2c9d59b5bb30f6428976fd4c9aaa1f404b3077a9981870ef493456c8b",
+-    "src/tests.rs": "68ce1c6e540c892cb738b726a37a54fe3d54676e2a6bdc1dbef11a7f5de7923d",
++    "src/tests.rs": "ca8f8ec17e4263585e1cb76476876ad682dbb363a39d9e86ef6796818a8e4dcd",
+     "src/x86_cpu.rs": "534cb10be1d3a8091089c9006e4d087ea802312df1c11b4518d2efa6907386ec",
+ }
+ 
+@@ -2993,6 +2994,7 @@
+         "linux-x86_64-avx512": ["linux-x86_64-avx2"],
+         "prepared-peer": [],
+         "portable-one-shot": ["prepared-peer"],
++        "aarch64-one-shot": ["prepared-peer"],
+     }
+     if features != expected:
+         raise RustPublishContractError(
+diff --git a/artifact/test_mlkem_source_profiles.py b/artifact/test_mlkem_source_profiles.py
+--- a/artifact/test_mlkem_source_profiles.py
++++ b/artifact/test_mlkem_source_profiles.py
+@@ -60,7 +60,8 @@
+                     validate_mlkem_avx512_candidate(self.features, self.current, package_version=version)
+ 
+     def test_every_sdk_source_byte_is_closed_including_tests_and_cpu_guard(self) -> None:
+-        self.assertEqual(len(self.current), 32)
++        self.assertEqual(len(self.current), 33)
++        self.assertIn("src/aarch64_one_shot.h", self.current)
+         self.assertIn("src/portable_one_shot.h", self.current)
+         self.assertTrue(any(name.startswith("src/chained/") for name in self.current))
+         for name in self.current:
+@@ -115,6 +116,10 @@
+             {**features, "linux-x86_64-avx512": []},
+             {**features, "prepared-peer": ["linux-x86_64-avx512"]},
+             {**features, "default": ["prepared-peer"]},
++            {**features, "default": ["aarch64-one-shot"]},
++            {**features, "aarch64-one-shot": []},
++            {**features, "aarch64-one-shot": ["portable-one-shot"]},
++            {k: v for k, v in features.items() if k != "aarch64-one-shot"},
+             {**features, "default": ["portable-one-shot"]},
+             {**features, "portable-one-shot": []},
+             {**features, "portable-one-shot": ["linux-x86_64-avx2"]},
+@@ -150,7 +155,11 @@
+                     self.assertFalse(any("prepared-peer" in edge for edge in edges))
+ 
+     def test_one_shot_only_forwards_the_explicit_feature(self) -> None:
+-        feature = "portable-one-shot"
++        for feature in ("portable-one-shot", "aarch64-one-shot"):
++            with self.subTest(feature=feature):
++                self.check_one_shot_edges(feature)
++
++    def check_one_shot_edges(self, feature: str) -> None:
+         self.assertEqual(self.features[feature], ["prepared-peer"])
+         for crate, dependency in (
+             ("q-periapt-sdk", "q-periapt-backends"),
+diff --git a/crates/q-periapt-backends/Cargo.toml b/crates/q-periapt-backends/Cargo.toml
+--- a/crates/q-periapt-backends/Cargo.toml
++++ b/crates/q-periapt-backends/Cargo.toml
+@@ -15,6 +15,7 @@
+ 
+ [features]
+ portable-one-shot = ["q-periapt-mlkem-native-sys/portable-one-shot"]
++aarch64-one-shot = ["q-periapt-mlkem-native-sys/aarch64-one-shot"]
+ default = []
+ prepared-peer = ["q-periapt-mlkem-native-sys/prepared-peer"]
+ # Opt-in Linux candidate; the sys boundary checks CPU and OS AVX state at runtime.
+diff --git a/crates/q-periapt-mlkem-native-sys/Cargo.toml b/crates/q-periapt-mlkem-native-sys/Cargo.toml
+--- a/crates/q-periapt-mlkem-native-sys/Cargo.toml
++++ b/crates/q-periapt-mlkem-native-sys/Cargo.toml
+@@ -40,6 +40,8 @@
+ prepared-peer = []
+ # Experimental 64-bit portable encapsulation. Does not enable SIMD dispatch.
+ portable-one-shot = ["prepared-peer"]
++# Single public decode on AArch64 Linux GNU and macOS, retaining native assembly.
++aarch64-one-shot = ["prepared-peer"]
+ # Candidate only until Linux runtime, binary CT and performance gates qualify it.
+ # Always includes the same-algorithm portable path and checks CPU/OS support.
+ linux-x86_64-avx2 = []
+diff --git a/crates/q-periapt-mlkem-native-sys/README.md b/crates/q-periapt-mlkem-native-sys/README.md
+--- a/crates/q-periapt-mlkem-native-sys/README.md
++++ b/crates/q-periapt-mlkem-native-sys/README.md
+@@ -29,10 +29,17 @@
+ On other targets and in AVX2 or AVX-512 dispatch builds, the original
+ implementation takes precedence. Verify the active ID before measuring.
+ 
+-The bridge unpacks the public vector once and checks all 768 coefficients
+-before using them. For each 12-bit coefficient x, bit 12 of x + 767 is set
+-exactly when x is at least 3329. The check covers only the vector. The
+-last 32 bytes are the seed for the transposed public matrix. The arithmetic, noise sampling,
++On `aarch64-unknown-linux-gnu` and `aarch64-apple-darwin`, enable
++`aarch64-one-shot` to keep native arithmetic and the platform FIPS 202
++assembly. The native ID gains the suffix `+qp-768-one-shot`. This feature
++is off by default. Android and iOS keep their existing implementations.
++
++Both bridges unpack the public vector once and check all 768 coefficients
++before using them. In portable C, bit 12 of x + 767 is set exactly when
++the 12-bit coefficient x is at least 3329. The ARM code reads 48 groups
++of 24 bytes, restores the even and odd coefficients in order and checks
++that their maximum is below 3329. The last 32 bytes are the seed for the
++transposed public matrix in both cases. The arithmetic, noise sampling,
+ encoding and workspace cleanup are shared with prepared encapsulation.
+ Key generation, decapsulation and the 512 and 1024 parameter sets keep
+ their upstream entry points. The candidate still needs binary timing
+diff --git a/crates/q-periapt-mlkem-native-sys/build.rs b/crates/q-periapt-mlkem-native-sys/build.rs
+--- a/crates/q-periapt-mlkem-native-sys/build.rs
++++ b/crates/q-periapt-mlkem-native-sys/build.rs
+@@ -401,6 +401,11 @@
+     println!("cargo:rerun-if-changed=src/mlkem_bridge.c");
+     // The one-shot candidate is qualified separately from native and dispatch
+     // providers. Feature unification must not replace either native tier.
++    let arm_one_shot = cfg!(feature = "aarch64-one-shot")
++        && matches!(
++            env::var("TARGET")?.as_str(),
++            "aarch64-unknown-linux-gnu" | "aarch64-apple-darwin"
++        );
+     let portable_one_shot = cfg!(feature = "portable-one-shot")
+         && !cfg!(feature = "linux-x86_64-avx2")
+         && env::var("TARGET")? == "x86_64-unknown-linux-gnu";
+@@ -409,6 +414,7 @@
+         println!("cargo:rerun-if-changed=src/peer_pack.h");
+         println!("cargo:rerun-if-changed=src/peer_inverse.h");
+         println!("cargo:rerun-if-changed=src/portable_one_shot.h");
++        println!("cargo:rerun-if-changed=src/aarch64_one_shot.h");
+         // The upstream SCU clears parameter-specific definitions at its end.
+         // Extend only the private build copy while those definitions are live.
+         let scu = std::fs::read_to_string(Path::new(VENDORED_ROOT).join("mlkem_native.c"))?;
+@@ -417,7 +423,9 @@
+             return Err("unexpected mlkem-native SCU layout".into());
+         }
+         let out = PathBuf::from(env::var_os("OUT_DIR").ok_or("missing OUT_DIR")?);
+-        let extra = if portable_one_shot {
++        let extra = if arm_one_shot {
++            "#include \"aarch64_one_shot.h\"\n"
++        } else if portable_one_shot {
+             "#include \"portable_one_shot.h\"\n"
+         } else {
+             ""
+@@ -471,7 +479,17 @@
+     })?;
+     let chained = implementation == build_support::MlKemImplementation::X86_64Dispatch
+         && env::var_os("CARGO_FEATURE_LINUX_X86_64_AVX512").is_some();
+-    let implementation_id = if portable_one_shot {
++    let implementation_id = if arm_one_shot {
++        match implementation {
++            build_support::MlKemImplementation::Aarch64Native => {
++                "mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar+qp-768-one-shot"
++            }
++            build_support::MlKemImplementation::Aarch64NativeSha3 => {
++                "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a+qp-768-one-shot"
++            }
++            _ => return Err("ARM one-shot requires the AArch64 provider".into()),
++        }
++    } else if portable_one_shot {
+         if implementation != build_support::MlKemImplementation::Portable {
+             return Err("one-shot candidate requires the portable C provider".into());
+         }
+diff --git a/crates/q-periapt-mlkem-native-sys/src/aarch64_one_shot.h b/crates/q-periapt-mlkem-native-sys/src/aarch64_one_shot.h
+new file mode 100644
+--- /dev/null
++++ b/crates/q-periapt-mlkem-native-sys/src/aarch64_one_shot.h
+@@ -0,0 +1,44 @@
++/* SPDX-License-Identifier: Apache-2.0 OR MIT
++ * Decode and validate the public ML-KEM-768 vector once. Keep the native
++ * matrix, noise sampling, NTT, compression and platform FIPS 202 profile.
++ */
++#if !defined(QPN_MLKEM_BUILD_NATIVE_AARCH64) || defined(MLK_USE_NATIVE_NTT_CUSTOM_ORDER)
++#error Native AArch64 with standard coefficient order required
++#endif
++#if MLKEM_K != 3 || MLKEM_N != 256 || MLKEM_Q != 3329
++#error This implementation only supports ML-KEM-768
++#endif
++#include <arm_neon.h>
++#define QPN_MLKEM_AARCH64_ONE_SHOT 1
++
++static int qpn_aarch64_one_shot(uint8_t ct[1088], uint8_t ss[32],
++                                const uint8_t pk[1184], const uint8_t m[32])
++{
++    mlk_polymat matrix;
++    mlk_polyvec public_vector;
++    uint8_t rho[32], digest[32];
++    uint16x8_t high = vdupq_n_u16(0);
++
++    /* Each 24-byte read gives eight triples. Deinterleave their two 12-bit
++     * coefficients and restore the original even/odd order on store. The
++     * last read ends at byte 1151, immediately before the public seed. */
++    for (unsigned i = 0; i < 3; ++i) {
++        for (unsigned j = 0; j < 256; j += 16) {
++            const uint8x8x3_t b = vld3_u8(pk + 384 * i + 3 * (j / 2));
++            const uint16x8_t middle = vmovl_u8(b.val[1]);
++            const uint16x8_t even = vandq_u16(
++                vorrq_u16(vmovl_u8(b.val[0]), vshlq_n_u16(middle, 8)), vdupq_n_u16(4095));
++            const uint16x8_t odd = vorrq_u16(vshrq_n_u16(middle, 4), vshll_n_u8(b.val[2], 4));
++            int16x8x2_t pair;
++            pair.val[0] = vreinterpretq_s16_u16(even);
++            pair.val[1] = vreinterpretq_s16_u16(odd);
++            vst2q_s16(public_vector.vec[i].coeffs + j, pair);
++            high = vmaxq_u16(high, vmaxq_u16(even, odd));
++        }
++    }
++    if (vmaxvq_u16(high) >= 3329) return MLK_ERR_INVALID_PK;
++    mlk_memcpy(rho, pk + 1152, 32);
++    mlk_gen_matrix(&matrix, rho, 1);
++    mlk_hash_h(digest, pk, 1184);
++    return qpn_peer_encrypt(ct, ss, &matrix, &public_vector, digest, m);
++}
+diff --git a/crates/q-periapt-mlkem-native-sys/src/mlkem_bridge.c b/crates/q-periapt-mlkem-native-sys/src/mlkem_bridge.c
+--- a/crates/q-periapt-mlkem-native-sys/src/mlkem_bridge.c
++++ b/crates/q-periapt-mlkem-native-sys/src/mlkem_bridge.c
+@@ -2,8 +2,8 @@
+ 
+ #include "mlkem_bridge.h"
+ 
+-#ifdef QPN_MLKEM_PORTABLE_ONE_SHOT
+-#error Only the generated 768 translation unit may select portable one-shot
++#if defined(QPN_MLKEM_PORTABLE_ONE_SHOT) || defined(QPN_MLKEM_AARCH64_ONE_SHOT)
++#error Only the generated 768 translation unit may select one-shot
+ #endif
+ 
+ /*
+@@ -78,7 +78,9 @@
+     const uint8_t public_key[QPN_MLKEM768_PUBLIC_KEY_BYTES],
+     const uint8_t seed[QPN_MLKEM_ENCAPSULATION_SEED_BYTES])
+ {
+-#if defined(QPN_MLKEM_PORTABLE_ONE_SHOT)
++#if defined(QPN_MLKEM_AARCH64_ONE_SHOT)
++  return qpn_aarch64_one_shot(ciphertext, shared_secret, public_key, seed);
++#elif defined(QPN_MLKEM_PORTABLE_ONE_SHOT)
+   return qpn_portable_one_shot(ciphertext, shared_secret, public_key, seed);
+ #else
+   return QPN_MLKEM_INTERNAL(768_enc_derand)(
+diff --git a/crates/q-periapt-mlkem-native-sys/src/tests.rs b/crates/q-periapt-mlkem-native-sys/src/tests.rs
+--- a/crates/q-periapt-mlkem-native-sys/src/tests.rs
++++ b/crates/q-periapt-mlkem-native-sys/src/tests.rs
+@@ -28,6 +28,23 @@
+             not(qpn_mlkem_x86_dispatch)
+         ))
+     );
++    let arm_candidate = cfg!(all(
++        feature = "aarch64-one-shot",
++        target_arch = "aarch64",
++        any(
++            all(
++                target_os = "linux",
++                target_env = "gnu",
++                target_vendor = "unknown"
++            ),
++            all(target_os = "macos", target_vendor = "apple")
++        )
++    ));
++    assert_eq!(
++        IMPLEMENTATION_ID.starts_with("mlkem-native-2.1.0/aarch64-")
++            && IMPLEMENTATION_ID.ends_with("+qp-768-one-shot"),
++        arm_candidate
++    );
+     #[cfg(not(qpn_mlkem_x86_dispatch))]
+     assert!(matches!(
+         IMPLEMENTATION_ID,
+@@ -35,6 +52,8 @@
+             | "mlkem-native-2.1.0/portable-c+qp-768-one-shot"
+             | "mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar"
+             | "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a"
++            | "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a+qp-768-one-shot"
++            | "mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar+qp-768-one-shot"
+     ));
+     #[cfg(not(qpn_mlkem_x86_dispatch))]
+     assert_eq!(active_implementation_id(), IMPLEMENTATION_ID);
+@@ -71,7 +90,33 @@
+     }
+ }
+ 
+-#[cfg(feature = "portable-one-shot")]
++#[cfg(feature = "aarch64-one-shot")]
++#[test]
++fn every_public_coefficient_checks_the_modulus() -> Result<(), Error> {
++    for pos in 0..768 {
++        let start = 3 * (pos / 2);
++        for value in [0_u32, 3328, 3329, 4095] {
++            let mut pk = [0_u8; 1184];
++            let encoded = (value << (12 * (pos % 2))).to_le_bytes();
++            invariant(pk.get_mut(start..start + 3))?.copy_from_slice(invariant(encoded.get(..3))?);
++            let (mut ct, mut ss) = ([0xa5; 1088], [0xa5; 32]);
++            let result = MlKem768::encapsulate_derand(&pk, &[1; 32], &mut ct, &mut ss);
++            if value < 3329 {
++                result?;
++                let prepared = PreparedPublicKey768::new(&pk)?;
++                let (mut other_ct, mut other_ss) = ([0; 1088], [0; 32]);
++                prepared.encapsulate_derand(&[1; 32], &mut other_ct, &mut other_ss)?;
++                assert!(ct == other_ct && ss == other_ss);
++            } else {
++                assert_eq!(result, Err(Error::InvalidPublicKey));
++                assert!(all_zero(&ct) && all_zero(&ss));
++            }
++        }
++    }
++    Ok(())
++}
++
++#[cfg(any(feature = "portable-one-shot", feature = "aarch64-one-shot"))]
+ #[test]
+ fn fresh_and_expanded_recipients_match() -> Result<(), Error> {
+     let mut pk = [0u8; 1184];
+diff --git a/crates/q-periapt-sdk/Cargo.toml b/crates/q-periapt-sdk/Cargo.toml
+--- a/crates/q-periapt-sdk/Cargo.toml
++++ b/crates/q-periapt-sdk/Cargo.toml
+@@ -16,6 +16,7 @@
+ 
+ [features]
+ portable-one-shot = ["q-periapt-backends/portable-one-shot"]
++aarch64-one-shot = ["q-periapt-backends/aarch64-one-shot"]
+ prepared-peer = ["q-periapt-backends/prepared-peer", "dep:curve25519-dalek", "dep:subtle"]
+ linux-x86_64-avx2 = ["q-periapt-backends/linux-x86_64-avx2"]
+ linux-x86_64-avx512 = ["q-periapt-backends/linux-x86_64-avx512"]
+diff --git a/crates/q-periapt-sdk/README.md b/crates/q-periapt-sdk/README.md
+--- a/crates/q-periapt-sdk/README.md
++++ b/crates/q-periapt-sdk/README.md
+@@ -64,19 +64,29 @@
+ ## One-time recipients in the 0.3 development checkout
+ 
+ The existing `runtime.encapsulate(peer, context)` call accepts an encoded
+-recipient without creating or retaining a prepared peer. For a local build
+-on `x86_64-unknown-linux-gnu` using portable C, add `portable-one-shot` to
+-the SDK dependency's Cargo features. For example, from the workspace root
+-you can test that configuration with
++recipient without retaining a prepared peer. If your application uses
++a fresh recipient for each message, you can test a single public-key
++decode with the same API. Select the feature on the local SDK dependency.
++
++| Target | Feature | Implementation |
++| --- | --- | --- |
++| `x86_64-unknown-linux-gnu` without SIMD dispatch | `portable-one-shot` | Portable C |
++| `aarch64-unknown-linux-gnu` | `aarch64-one-shot` | Native ARMv8-A |
++| `aarch64-apple-darwin` | `aarch64-one-shot` | Native Apple Silicon |
++
++For example, on either listed ARM64 target, run the following from the workspace root.
+ 
+ ```sh
+-cargo test --locked --release -p q-periapt-sdk --features portable-one-shot
++cargo test --locked --release -p q-periapt-sdk --features aarch64-one-shot
+ ```
+ 
+-This opt-in path decodes an ML-KEM-768 public key once and checks every
+-coefficient before using it. Invalid encodings remain errors. It needs
+-no new caller state. On other targets, or when either x86 dispatch
+-feature is enabled, the existing implementation keeps precedence.
++Both features are off by default. They validate all 768 ML-KEM public
++coefficients before encryption. Invalid encodings remain errors.
++The ARM option leaves Android and iOS on their existing implementations.
++Enabling x86 SIMD dispatch takes precedence over portable C on x86.
++Check `q_periapt_backends::ml_kem_active_implementation_id()` for the
++`+qp-768-one-shot` suffix when measuring a build.
++
+ For a key the application is allowed to use repeatedly, see the setup
+ and lifetime tradeoffs below.
+ 

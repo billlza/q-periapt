@@ -1,0 +1,61 @@
+https://github.com/billlza/q-periapt/actions/runs/49974761003/job/154041364926
+72949d4605921650959527ce4e5f2ebe62026823
+72949d4605921650959527ce4e5f2ebe62026823
+72949d4605921650959527ce4e5f2ebe62026823
+d4061c4452d0d8a81fe12c16ed715e47947ddb20
+running 22 tests
+test durable::anchoring::tests::witness_transport_cannot_extend_attempt_or_admit_a_late_authentic_reply ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::process::required_policy_credential_process_child ... ok
+test durable::anchoring::tests::enclosing_witness_deadline_does_not_refresh_between_signed_queries ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::required_policy_credential_cycle_authenticated_old_enrollment_format_cannot_claim_new_order ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::required_policy_credential_cycle_closed_g_with_live_predecessor_allows_next_independent_policy ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::required_policy_credential_cycle_supports_next_policy_and_next_g_from_actual_current_identity ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::required_policy_credential_cycle_target_free_cancellation_retires_only_the_original_g ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::required_policy_credential_cycle_preserves_original_receipts_across_commit_and_ack_loss ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::process::required_policy_credential_cycle_process_kills_recover_original_terminal_at_each_store_boundary ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::original_credential_roster_g_then_r_preserves_actual_sealed_assets ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::retirement::required_policy_credential_cycle_retirement_reports_exact_independent_p_at_three_cuts ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::original_credential_roster_r_then_g_keeps_original_history ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_both_orders_preserve_original_policy_without_p_update ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::process::original_credential_roster_g_process_kills_preserve_prior_r_at_each_store_boundary ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_g_then_p_then_r_preserves_both_completed_authorizations ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_closed_targets_share_one_version_floor_in_both_directions ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_alternates_without_replacing_keys_or_assets ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_pending_operations_exclude_each_other_without_writes ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_promotes_old_r_history_and_refuses_authenticated_downgrade ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::transferred_cancellation_retains_independently_adopted_policy_and_original_g ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_rejects_new_credential_without_g_and_uncompleted_low_level_use ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_lost_r_replies_preserve_exact_history_after_expiry ... ok
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 1449 filtered out; finished in 76.75s
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_rejects_new_credential_without_g_and_uncompleted_low_level_use ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::transferred_cancellation_retains_independently_adopted_policy_and_original_g ... ok
+test durable::anchoring::tests::enclosing_witness_deadline_does_not_refresh_between_signed_queries ... ok
+test durable::anchoring::tests::witness_transport_cannot_extend_attempt_or_admit_a_late_authentic_reply ... ok
+running 22 tests
+test durable::anchoring::tests::witness_transport_cannot_extend_attempt_or_admit_a_late_authentic_reply ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::process::required_policy_credential_process_child ... ok
+test durable::anchoring::tests::enclosing_witness_deadline_does_not_refresh_between_signed_queries ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::required_policy_credential_cycle_authenticated_old_enrollment_format_cannot_claim_new_order ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::required_policy_credential_cycle_closed_g_with_live_predecessor_allows_next_independent_policy ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::required_policy_credential_cycle_supports_next_policy_and_next_g_from_actual_current_identity ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::required_policy_credential_cycle_target_free_cancellation_retires_only_the_original_g ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::required_policy_credential_cycle_preserves_original_receipts_across_commit_and_ack_loss ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::process::required_policy_credential_cycle_process_kills_recover_original_terminal_at_each_store_boundary ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::original_credential_roster_g_then_r_preserves_actual_sealed_assets ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::retirement::required_policy_credential_cycle_retirement_reports_exact_independent_p_at_three_cuts ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::original_credential_roster_r_then_g_keeps_original_history ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_both_orders_preserve_original_policy_without_p_update ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::process::original_credential_roster_g_process_kills_preserve_prior_r_at_each_store_boundary ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_g_then_p_then_r_preserves_both_completed_authorizations ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_closed_targets_share_one_version_floor_in_both_directions ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_alternates_without_replacing_keys_or_assets ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_pending_operations_exclude_each_other_without_writes ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_promotes_old_r_history_and_refuses_authenticated_downgrade ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::transferred_cancellation_retains_independently_adopted_policy_and_original_g ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_rejects_new_credential_without_g_and_uncompleted_low_level_use ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_lost_r_replies_preserve_exact_history_after_expiry ... ok
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 1449 filtered out; finished in 74.02s
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::roster::recovery::original_credential_roster_rejects_new_credential_without_g_and_uncompleted_low_level_use ... ok
+test enrollment::tests::witness_renewal::independent_policy::operational::credential_composition::cycle::transferred_cancellation_retains_independently_adopted_policy_and_original_g ... ok
+test durable::anchoring::tests::enclosing_witness_deadline_does_not_refresh_between_signed_queries ... ok
+test durable::anchoring::tests::witness_transport_cannot_extend_attempt_or_admit_a_late_authentic_reply ... ok
