@@ -1,0 +1,99 @@
+name: Compare fresh and same-job Cargo targets during Rust extraction
+on:
+  push:
+    branches: [research/030-codeql-extractor-ff64f360]
+permissions:
+  contents: read
+jobs:
+  rust:
+    name: Paired Rust extraction (${{ matrix.profile }})
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 125
+    permissions:
+      contents: read
+      actions: read
+      # The pinned CodeQL setup action reads repository feature configuration.
+      security-events: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - profile: native
+            runner: ubuntu-24.04
+            bundle: linux64
+            rust_target: wasm32-unknown-unknown
+          - profile: wasm
+            runner: ubuntu-24.04
+            bundle: linux64
+            rust_target: wasm32-unknown-unknown
+          - profile: windows
+            runner: ubuntu-24.04
+            bundle: linux64
+            rust_target: x86_64-pc-windows-gnu
+    env:
+      RUST_PROFILE: ${{ matrix.profile }}
+      CODEQL_EXPECTED_COMMIT: ${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify the pinned Rust setup action
+        shell: bash
+        run: test "$(shasum -a 256 .github/actions/rust-toolchain-retry/action.yml | cut -d ' ' -f1)" = c036fbd446f19ee83c62489ed704f11d3c4cb57d564caeb8aaf0ff58a255a672
+      - uses: ./.github/actions/rust-toolchain-retry
+        timeout-minutes: 10
+        with:
+          toolchain: 1.99.0
+          components: rust-src
+          targets: ${{ matrix.rust_target }}
+      - name: Install Windows cross compiler
+        if: matrix.profile == 'windows'
+        timeout-minutes: 16
+        run: |
+          bash artifact/ci_apt.sh -n -t 900 gcc-mingw-w64-x86-64-posix binutils-mingw-w64-x86-64
+      - name: Prepare fixed native protobuf compiler
+        if: matrix.profile == 'native'
+        timeout-minutes: 3
+        run: sh artifact/python-run.sh artifact/ci_protoc.py
+      - name: Check runner WASM C compiler
+        if: matrix.profile == 'wasm'
+        run: |
+          set -eu
+          command -v clang
+          clang --version
+          printf 'int qperiapt_compiler_check(void) { return 0; }\n' | \
+            clang --target=wasm32-unknown-unknown -x c -c - -o "$RUNNER_TEMP/qperiapt-clang-wasm.o"
+      - name: Check target coverage and publication rejection cases
+        run: |
+          sh artifact/python-run.sh -m unittest -v \
+            test_codeql_rust_quality test_codeql_consumer_context \
+            test_codeql_target_coverage test_codeql_compiler_sources \
+            test_codeql_cargo_metadata test_codeql_rust_profile test_codeql_rust_publication test_codeql_rust_transfer \
+            test_codeql_rust_plan test_codeql_progress
+      - uses: github/codeql-action/setup-codeql@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+        id: rust_codeql
+        with:
+          tools: https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.7/codeql-bundle-${{ matrix.bundle }}.tar.gz
+          languages: rust
+      - name: Check fresh extracts with identical source, macro and consistency requirements
+        timeout-minutes: 113
+        env:
+          CODEQL_BINARY: ${{ steps.rust_codeql.outputs.codeql-path }}
+        run: |
+          set -euo pipefail
+          git rev-parse HEAD HEAD^{tree}
+          test "$(git rev-parse HEAD^)" = "ff64f360d796e1008e109a66674ddb12c53fe1a3"
+          git diff --exit-code HEAD^ HEAD -- artifact crates Cargo.toml Cargo.lock
+          python3 -ISBu research/codeql-performance/target-dir/pair.py
+      - name: Keep both profiles and the extraction logs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: cargo-target-${{ matrix.profile }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/extract-pair
+            ${{ runner.temp }}/qperiapt-codeql-${{ matrix.profile }}/evidence
+            ${{ runner.temp }}/qperiapt-codeql-database/rust/log/database-index-files*.log
+          if-no-files-found: error
+          retention-days: 90

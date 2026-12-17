@@ -1,0 +1,101 @@
+{
+  "target": "windows",
+  "order": "BA",
+  "times": {
+    "B": {
+      "extract": 393.090039252,
+      "prepare": 1092.818449378,
+      "phases": [
+        [
+          "ParseLibrary",
+          "1min29.501s"
+        ],
+        [
+          "LoadManifest",
+          "52.662s"
+        ],
+        [
+          "LoadSource",
+          "58.327s"
+        ],
+        [
+          "Parse",
+          "0.256s"
+        ],
+        [
+          "FindManifests",
+          "0.053s"
+        ],
+        [
+          "ExtractLibrary",
+          "1min05.791s"
+        ],
+        [
+          "CrateGraph",
+          "0.158s"
+        ],
+        [
+          "Extract",
+          "14.304s"
+        ]
+      ]
+    },
+    "A": {
+      "extract": 420.37757663499997,
+      "prepare": 1045.0185793129997,
+      "phases": [
+        [
+          "CrateGraph",
+          "0.153s"
+        ],
+        [
+          "Extract",
+          "13.911s"
+        ],
+        [
+          "ParseLibrary",
+          "1min15.211s"
+        ],
+        [
+          "LoadManifest",
+          "1min55.347s"
+        ],
+        [
+          "ExtractLibrary",
+          "55.655s"
+        ],
+        [
+          "Parse",
+          "0.252s"
+        ],
+        [
+          "FindManifests",
+          "0.051s"
+        ],
+        [
+          "LoadSource",
+          "56.380s"
+        ]
+      ]
+    }
+  },
+  "source": "7c56165b33a2f136642f6354fc3da9b3f75d25f9",
+  "tables": {
+    "ExtractedPaths": {
+      "rows": 1269,
+      "sha256": "09ec61afaa48c1974cbe5d8fea525c24d0290cb16af3c3b144b0d43c403d8130"
+    },
+    "MacroCalls": {
+      "rows": 35543,
+      "sha256": "3f8c00cfb569adfbbedd6d616e491e9e1944ba295686906f0cb7d62fdbaf04ec"
+    },
+    "Metrics": {
+      "rows": 27,
+      "sha256": "4c08af8355487b54fec54ec4afba63d71c768d0d762cfacac357a46e85af9300"
+    }
+  },
+  "reduction_pct": {
+    "extract": 6.491197175983732,
+    "prepare": -4.574068921953911
+  }
+}

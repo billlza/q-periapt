@@ -1,0 +1,3 @@
+cargo_target_dir: Some(
+[2026-12-17 11:12:03] [build-stdout]         "/home/runner/work/_temp/qperiapt-codeql-native/compile",
+[2026-12-17 11:12:03] [build-stdout]     )
