@@ -227,7 +227,7 @@ int main(void)
     uint64_t seed = UINT64_C(0xde597320f);
     for (unsigned i=0; i<2048; ++i) {
         uint64_t batch[25][QPN_TEST_WIDTH];
-        MLK_ALIGN uint64_t scalar[QPN_TEST_WIDTH][25];
+        uint64_t scalar[QPN_TEST_WIDTH][25];
         for (unsigned j=0; j<QPN_TEST_WIDTH; ++j) {
             for (unsigned k=0; k<25; ++k) {
                 seed ^= seed << 13;
@@ -235,7 +235,7 @@ int main(void)
                 seed ^= seed << 17;
                 scalar[j][k]=batch[k][j]=i==0 ? 0 : seed;
             }
-            mlk_keccakf1600_permute(scalar[j]);
+            qpn_reference_permute(scalar[j]);
         }
         qpn_parallel_permute(batch);
         for (unsigned j=0; j<QPN_TEST_WIDTH; ++j) {

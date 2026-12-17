@@ -29,6 +29,7 @@ with tempfile.TemporaryDirectory() as tmp:
 #if MLK_CONFIG_PARAMETER_SET == 768
 #include "prepared_peer.h"
 #include "portable_one_shot.h"
+static void qpn_reference_permute(uint64_t scalar[25]) { mlk_keccakf1600_permute(scalar); }
 static void qpn_reference_expand(uint8_t out[6176], const uint8_t key[1184])
 {
     mlk_polymat matrix;
