@@ -1,0 +1,47 @@
+name: Check independent configuration scheduling
+on:
+  push:
+    branches: [research/030-configuration-routes-ec2aeb68]
+    paths:
+      - 'bindings/c/ContinuityPackageConsumer/tests/first_configuration.rs'
+      - '.github/workflows/configuration-routes.yml'
+      - 'research/continuity-configuration-routes/scheduler.rs'
+permissions:
+  contents: read
+jobs:
+  scheduler:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /bindings/c/ContinuityPackageConsumer/tests/first_configuration.rs
+            /research/continuity-configuration-routes/scheduler.rs
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: rustfmt
+      - name: Exercise the macOS scheduling branch on Linux
+        shell: bash
+        run: |
+          set -euo pipefail
+          f=bindings/c/ContinuityPackageConsumer/tests/first_configuration.rs
+          rustfmt --edition 2021 --config skip_children=true --check "$f"
+          python3 -ISB - "$f" <<'PY'
+          from pathlib import Path
+          import sys
+          text = Path(sys.argv[1]).read_text()
+          result = next(x for x in text.splitlines() if x.startswith("type Result<T>"))
+          source = text[text.index("fn configuration_routes<"):].split("#[test]", 1)[0]
+          guard = 'cfg!(target_os = "macos")'
+          if source.count(guard) != 1:
+              raise ValueError("scheduler guard")
+          tests = Path("research/continuity-configuration-routes/scheduler.rs").read_text()
+          Path("schedule.rs").write_text(result + "\n" + source.replace(guard, "true") + tests)
+          PY
+          rustc --edition 2021 -D warnings --test schedule.rs -o verify
+          timeout 30 ./verify
