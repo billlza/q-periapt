@@ -554,6 +554,8 @@ class RustProfileTests(unittest.TestCase):
                 shutil.copytree(profile_module.ROOT / "artifact/codeql-rust-quality",
                                 root / "artifact/codeql-rust-quality")
                 run = ProfileRun(root, root / "run", Path(sys.executable), {}, host=profile_module.profile_host(name))
+                (run.output / "compile").mkdir()
+                run.environment["CARGO_TARGET_DIR"] = str(run.output / "compile")
                 def command(label, *_args, **_kwargs):
                     return {
                         "codeql-version": b"2.27.7\n",
@@ -905,6 +907,48 @@ else:
             root = Path(temporary)
             with self.assertRaisesRegex(ValueError, "missing"):
                 ProfileRun(root, root / "missing", Path(sys.executable), dict(os.environ), resume=True)
+
+    def test_only_linux_native_reuses_its_compiler_target(self) -> None:
+        option = "CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET_DIR"
+        for name, target in profile_module.TARGETS.items():
+            with self.subTest(profile=name), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                output = root / name
+                directory = output / "compile"
+                environment = dict(CARGO_TARGET_DIR=str(directory), CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET=target)
+                run = ProfileRun(root, output, Path(sys.executable), environment, host=profile_module.profile_host(name))
+                directory.mkdir()
+                profile_module.bind_extraction_target(run, name)
+                if name != "native":
+                    self.assertNotIn(option, run.environment)
+                else:
+                    self.assertEqual(run.environment[option], str(directory))
+                self.assertEqual(run.environment["CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET"], target)
+
+    def test_extractor_rejects_retargeted_shared_or_missing_outputs(self) -> None:
+        for case in ("missing", "link", "foreign", "target", "override", "host"):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temporary:
+                root = Path(temporary).resolve()
+                output = root / "native"
+                directory = output / "compile"
+                other = root / "other"
+                other.mkdir()
+                environment = dict(CARGO_TARGET_DIR=str(directory),
+                                   CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET=profile_module.TARGETS["native"])
+                host = "darwin" if case == "host" else "linux"
+                run = ProfileRun(root, output, Path(sys.executable), environment, host=host)
+                if case == "link":
+                    directory.symlink_to(other, target_is_directory=True)
+                elif case != "missing":
+                    directory.mkdir()
+                if case == "foreign":
+                    environment["CARGO_TARGET_DIR"] = str(other)
+                elif case == "target":
+                    environment["CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET"] = profile_module.TARGETS["wasm"]
+                elif case == "override":
+                    environment["CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET_DIR"] = str(other)
+                with self.assertRaisesRegex(ValueError, "extractor target"):
+                    profile_module.bind_extraction_target(run, "native")
 
     def test_database_parent_exists_before_codeql_runs(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
