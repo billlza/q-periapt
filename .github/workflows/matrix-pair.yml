@@ -1,0 +1,52 @@
+name: Measure public matrix expansion, preparation, one-shot and prepared application
+on:
+  push:
+    branches: [research/030-matrix-pair-f203c0cc]
+    paths:
+      - '.github/workflows/matrix-pair.yml'
+      - 'research/mlkem-forward-ntt/peer-sdk/matrix-pair/**'
+permissions:
+  contents: read
+jobs:
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+        cc: [gcc, clang]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Check exact arithmetic, vectors and paired measurements
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          p=research/mlkem-forward-ntt/peer-sdk/matrix-pair
+          o="$RUNNER_TEMP/portable"
+          mkdir -p "$o"
+          for t in xof-words xof-half direct-half live-words; do
+            d="$RUNNER_TEMP/$t"
+            cp -r "$p" "$d"
+            if [ "$t" != xof-words ]; then cp "$p/$t.h" "$d/prepared_peer.h"; fi
+            python3 -ISB "$d/bench.py" . "${{ matrix.cc }}" "$o/$t" 48 | tee "$RUNNER_TEMP/summary.txt"
+            mv "$RUNNER_TEMP/summary.txt" "$o/$t/"
+            python3 -ISB "$d/check.py" . "${{ matrix.cc }}" | tee "$o/$t/check.txt"
+          done
+          (cd "$o" && sha256sum */*.txt */*.json > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: matrix-pair-${{ matrix.runner }}-${{ matrix.cc }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/portable
+          retention-days: 90
+          if-no-files-found: error
