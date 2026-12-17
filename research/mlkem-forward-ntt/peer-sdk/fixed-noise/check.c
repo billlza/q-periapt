@@ -1,0 +1,290 @@
+/* SPDX-License-Identifier: Apache-2.0 OR MIT
+ * Exercise the SDK's 64-bit portable path even on native ARM hosts.
+ * All byte strings are deterministic public fixtures.
+ */
+#include <stdio.h>
+#include <string.h>
+#include "mlkem_bridge_portable.c"
+
+#define REQUIRE(cond) do { if (!(cond)) { fprintf(stderr, "check failed on line %d\n", __LINE__); return 1; } } while (0)
+
+static int compare_bits(const uint8_t *out, const int16_t p[256], unsigned d)
+{
+    for (unsigned i = 0; i < 256; ++i) {
+        const uint32_t x = (uint32_t)(((int32_t)p[i] % 3329 + 3329) % 3329);
+        const uint32_t want = (((x << d) + 1664u) / 3329u) & ((1u << d) - 1u);
+        uint32_t got = 0;
+        for (unsigned b = 0; b < d; ++b) {
+            const unsigned k = d*i + b;
+            got |= (((uint32_t)out[k/8] >> (k%8)) & 1u) << b;
+        }
+        REQUIRE(want == got);
+    }
+    return 0;
+}
+
+static int32_t root(unsigned k)
+{
+    int32_t z = 1;
+    for (unsigned b = 0; b < 7; ++b) {
+        z = (z * z) % 3329;
+        if ((k >> b) & 1u) z = (z * 17) % 3329;
+    }
+    return z;
+}
+
+static int verify_inverse(const int16_t input[256])
+{
+    int16_t p[256];
+    int32_t ref[256];
+    memcpy(p, input, sizeof(p));
+    /* 512 * 128 = 2^16. Use the original roots, no Montgomery steps. */
+    for (unsigned i = 0; i < 256; ++i)
+        ref[i] = ((int32_t)input[i] * 512) % 3329;
+    for (unsigned level = 0; level < 7; ++level) {
+        unsigned len = 2u << level;
+        unsigned k = 256u / len;
+        for (unsigned base = 0; base < 256; base += 2 * len) {
+            int32_t z = root(--k);
+            for (unsigned j = base; j < base + len; ++j) {
+                int32_t a = ref[j], b = ref[j + len];
+                ref[j] = (a + b) % 3329;
+                ref[j + len] = ((b-a)*z) % 3329;
+            }
+        }
+    }
+    qpn_peer_inverse_impl(p, 0);
+    for (unsigned i = 0; i < 256; ++i) {
+        REQUIRE(((int32_t)p[i] - ref[i]) % 3329 == 0);
+        const int32_t limit = 5000;
+        REQUIRE(-limit < p[i] && p[i] < limit);
+    }
+    return 0;
+}
+
+static int check_inverse(void)
+{
+    for (int32_t x = -20000; x <= 20000; ++x) {
+        int16_t t = qpn_peer_center((int16_t)x);
+        REQUIRE(t >= -1664 && t <= 1664 && (t-x) % 3329 == 0);
+    }
+    for (unsigned i = 0; i <= 128; ++i) {
+        const int16_t z = i == 128 ? 1441 : qpn_peer_root[i];
+        int32_t factor = i == 128 ? 512 : root(i);
+        if (i >= 64 && i < 128) factor = (factor * 512) % 3329;
+        REQUIRE(z >= -1664 && z <= 1664);
+        const int32_t lo = i < 64 ? -32768 : -65536;
+        const int32_t hi = i < 64 ? 32767 : 65536;
+        for (int32_t x = lo; x <= hi; ++x) {
+            int32_t t = qpn_peer_mont(x, z);
+            REQUIRE(t >= -3328 && t <= 3328 && (t-x*factor) % 3329 == 0);
+            if (x >= INT16_MIN && x <= INT16_MAX)
+                REQUIRE(t > -2500 && t < 2500);
+        }
+    }
+    puts("PASS 40001 centered inputs and 64 x 65536 + 65 x 131073 Montgomery products");
+    for (unsigned i = 0; i < 128; ++i) {
+        int32_t z = (root(i) * 65536) % 3329;
+        if (z > 1664) z -= 3329;
+        for (int32_t x = INT16_MIN; x <= INT16_MAX; ++x) {
+            int16_t t = qpn_peer_split((int16_t)x, (int16_t)z);
+            REQUIRE(t == qpn_peer_mont(x, (int16_t)z));
+            REQUIRE(t > -2500 && t < 2500 && (t - x * root(i)) % 3329 == 0);
+        }
+    }
+    puts("PASS 128 x 65536 split Montgomery products");
+    uint32_t state = 203040;
+    for (unsigned n = 0; n < 4096; ++n) {
+        int16_t g[256];
+        for (unsigned j = 0; j < 256; ++j) {
+            state ^= state << 13; state ^= state >> 17; state ^= state << 5;
+            g[j] = (int16_t)((int32_t)(state >> 16) - 32768);
+            if (n < 3) {
+                int hi = n == 2 ? (int)(j & 1u) : (int)n;
+                g[j] = hi ? INT16_MAX : INT16_MIN;
+            } else if (n == 259 || n == 260) {
+                g[j] = ((j >> 1) & 1u) == n-259 ? INT16_MAX : INT16_MIN;
+            } else if (n < 259) {
+                g[j] = n == j+3 ? 1 : 0;
+            }
+        }
+        REQUIRE(verify_inverse(g) == 0);
+    }
+    puts("PASS 4096 inverse vectors, including every basis vector");
+    /* Compare every admitted first-layer sum and difference for the
+     * scale and all 64 roots. Check the schedules at both extrema. */
+    const int32_t bound = (6 * 4095 + 3329) / 2;
+    REQUIRE(2 * bound <= INT16_MAX);
+    for (unsigned i = 64; i <= 128; ++i) {
+        const int16_t z = i == 128 ? 1441 : qpn_peer_root[i];
+        for (int32_t x = -2*bound; x <= 2*bound; ++x)
+            REQUIRE(qpn_peer_split((int16_t)x, z) == qpn_peer_mont(x, z));
+    }
+    for (unsigned n = 0; n < 4096; ++n) {
+        int16_t a[256], b[256], c[256];
+        for (unsigned j = 0; j < 256; ++j) {
+            state ^= state << 13; state ^= state >> 17; state ^= state << 5;
+            int32_t x = (int32_t)(state % (uint32_t)(2*bound + 1)) - bound;
+            if (n < 4) x = ((n >> ((j >> 1) & 1u)) & 1u) ? bound : -bound;
+            a[j] = b[j] = c[j] = (int16_t)x;
+        }
+        qpn_peer_inverse_impl(a, 0);
+        qpn_peer_inverse_impl(b, 1);
+        qpn_peer_inverse(c);
+        REQUIRE(memcmp(a, b, sizeof(a)) == 0 && memcmp(a, c, sizeof(a)) == 0);
+    }
+    puts("PASS 65 x 55797 dot products and 4096 three-way inverse vectors");
+    return 0;
+}
+
+/* Exhaust all acceptance patterns and tail lengths, including starts
+ * close enough to fill the polynomial in the middle of a triple. */
+static int check_public_collector(void)
+{
+    for (unsigned mask = 0; mask < 256; ++mask) {
+        uint8_t stream[12];
+        int16_t values[8];
+        for (unsigned i = 0; i < 8; ++i) {
+            values[i] = (int16_t)((mask >> i) & 1u ? 3328u - i : 3329u + i);
+        }
+        for (unsigned j = 0; j < 4; ++j) {
+            const uint32_t u = (uint32_t)values[2*j] | ((uint32_t)values[2*j+1] << 12);
+            for (unsigned k = 0; k < 3; ++k) stream[3*j+k] = (uint8_t)(u >> (8*k));
+        }
+        for (unsigned n = 0; n <= 256; ++n) {
+            for (unsigned bytes = 0; bytes <= 12; ++bytes) {
+                int16_t dst[258] = {0};
+                dst[0] = dst[257] = -3;
+                dst[n] = -3;
+                const unsigned len = qpn_collect_public(dst+1, n, stream, bytes);
+                unsigned ref = n;
+                REQUIRE(dst[0] == -3 && dst[257] == -3 && dst[n] == -3);
+                for (unsigned i = 0; i < 2*(bytes/3) && ref < 256; ++i) {
+                    if ((mask >> i) & 1u) {
+                        REQUIRE(dst[1+ref] == values[i]);
+                        ++ref;
+                    }
+                }
+                REQUIRE(len == ref);
+            }
+        }
+    }
+    puts("PASS 256 masks x 257 start positions x 13 byte counts");
+    return 0;
+}
+
+static int check_public_expansion(void)
+{
+    uint8_t key[1184] = {0}, prepared[6176], reference[6176];
+    uint32_t seed = 0x416d32e7u;
+    for (unsigned i = 0; i < 1024; ++i) {
+        for (unsigned j = 1152; j < 1184; ++j) {
+            seed ^= seed << 13; seed ^= seed >> 17; seed ^= seed << 5;
+            key[j] = (uint8_t)seed;
+        }
+        qpn_reference_expand(reference, key);
+        REQUIRE(QPN_MLKEM_BRIDGE(768_prepare_peer)(prepared, key) == 0);
+        REQUIRE(memcmp(reference, prepared, 6176) == 0);
+    }
+    puts("PASS 1024 transposed public matrices and complete prepared records");
+    return 0;
+}
+
+/* Probe both nibbles of every coefficient pair. Use 0xff in the
+ * matrix seed to detect an accidental extension of the modulus scan. */
+static int check_encoded_boundaries(void)
+{
+    static const unsigned values[] = {0, 3328, 3329, 4095};
+    uint8_t key[1184] = {0}, coins[32] = {0}, a[1120], b[1120], peer[6176], previous[6176];
+    memset(key + 1152, 0xff, 32);
+    for (unsigned i = 0; i < 768; ++i) {
+        uint8_t *p = key + 3 * (i / 2);
+        for (unsigned j = 0; j < 4; ++j) {
+            const unsigned x = values[j] << (12 * (i % 2));
+            p[0] = (uint8_t)x;
+            p[1] = (uint8_t)(x >> 8);
+            p[2] = (uint8_t)(x >> 16);
+            const int expected = values[j] < 3329 ? 0 : -4;
+            REQUIRE(QPN_MLKEM_INTERNAL(768_enc_derand)(a, a + 1088, key, coins) == expected);
+            REQUIRE(QPN_MLKEM_BRIDGE(768_encapsulate_derand)(b, b + 1088, key, coins) == expected);
+            memset(peer, 0xa5, sizeof(peer));
+            memcpy(previous, peer, sizeof(peer));
+            REQUIRE(QPN_MLKEM_BRIDGE(768_prepare_peer)(peer, key) == expected);
+            if (expected == 0) {
+                REQUIRE(memcmp(a, b, sizeof(a)) == 0);
+                qpn_reference_expand(previous, key);
+            }
+            REQUIRE(memcmp(peer, previous, sizeof(peer)) == 0);
+        }
+        memset(p, 0, 3);
+    }
+    puts("PASS 768 public coefficient positions x 4 boundary values against upstream");
+    return 0;
+}
+
+int main(void)
+{
+#ifdef QPN_BATCH_PUBLIC_MATRIX
+    uint64_t seed = UINT64_C(0xde597320f);
+    for (unsigned i = 0; i < 2048; ++i) {
+        uint64_t batch[25][4];
+        uint64_t scalar[4][25];
+        for (unsigned j = 0; j < 4; ++j) {
+            for (unsigned k = 0; k < 25; ++k) {
+                seed ^= seed << 13;
+                seed ^= seed >> 7;
+                seed ^= seed << 17;
+                scalar[j][k] = batch[k][j] = i == 0 ? 0 : seed;
+            }
+            qpn_reference_permute(scalar[j]);
+        }
+        qpn_parallel_permute(batch);
+        for (unsigned j = 0; j < 4; ++j) {
+            for (unsigned k = 0; k < 25; ++k) REQUIRE(scalar[j][k] == batch[k][j]);
+        }
+    }
+    puts("PASS 2048 batches of complete permutations");
+#endif
+    REQUIRE(check_inverse() == 0);
+    REQUIRE(check_public_collector() == 0);
+    REQUIRE(check_public_expansion() == 0);
+    REQUIRE(check_encoded_boundaries() == 0);
+    int16_t p[256];
+    uint8_t buf[320], pk[1184], ctx[6176], m[32], a[1120], b[1120];
+    for (int32_t base = -32768; base < 32768; base += 256) {
+        for (unsigned off = 0; off < 4; ++off) {
+            for (unsigned j = 0; j < 256; ++j)
+                p[j] = (int16_t)(base + (int32_t)((j + off) % 256));
+            qpn_peer_emit_4(buf, p);
+            REQUIRE(compare_bits(buf, p, 4) == 0);
+            qpn_peer_emit_10(buf, p);
+            REQUIRE(compare_bits(buf, p, 10) == 0);
+        }
+    }
+    puts("PASS 65536 signed coefficients x 4 offsets x 2 SDK widths");
+    for (unsigned i = 0; i < 25; ++i) {
+        REQUIRE(fread(pk, 1, sizeof(pk), stdin) == sizeof(pk));
+        REQUIRE(fread(m, 1, sizeof(m), stdin) == sizeof(m));
+        REQUIRE(fread(a, 1, sizeof(a), stdin) == sizeof(a));
+        REQUIRE(QPN_MLKEM_BRIDGE(768_encapsulate_derand)(b, b + 1088, pk, m) == 0);
+        REQUIRE(memcmp(a, b, sizeof(a)) == 0);
+        REQUIRE(QPN_MLKEM_BRIDGE(768_prepare_peer)(ctx, pk) == 0);
+        REQUIRE(QPN_MLKEM_BRIDGE(768_apply_peer)(b, b + 1088, ctx, m) == 0);
+        REQUIRE(memcmp(a, b, sizeof(a)) == 0);
+        for (unsigned j = 0; j < 512; ++j) {
+            REQUIRE(fread(m, 1, sizeof(m), stdin) == sizeof(m));
+            REQUIRE(QPN_MLKEM_INTERNAL(768_enc_derand)(a, a + 1088, pk, m) == 0);
+            REQUIRE(QPN_MLKEM_BRIDGE(768_encapsulate_derand)(b, b + 1088, pk, m) == 0);
+            REQUIRE(memcmp(a, b, sizeof(a)) == 0);
+            REQUIRE(QPN_MLKEM_BRIDGE(768_apply_peer)(b, b + 1088, ctx, m) == 0);
+            REQUIRE(memcmp(a, b, sizeof(a)) == 0);
+        }
+        pk[0] = 1;
+        pk[1] = (uint8_t)((pk[1] & 240u) | 13u);
+        REQUIRE(QPN_MLKEM_BRIDGE(768_prepare_peer)(ctx, pk) == -4);
+        REQUIRE(QPN_MLKEM_BRIDGE(768_encapsulate_derand)(b, b + 1088, pk, m) == -4);
+    }
+    REQUIRE(fgetc(stdin) == EOF && !ferror(stdin));
+    puts("PASS 25 ACVP vectors, 12800 three-way outputs and 25 noncanonical public keys");
+    return 0;
+}
