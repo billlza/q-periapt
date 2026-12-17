@@ -1,0 +1,17 @@
+# Same-worker comparison of ML-KEM-768 providers
+
+Run `bash research/mlkem-forward-ntt/peer-sdk/provider-comparison/run.sh` from a clean, disposable checkout with RUNNER_TEMP pointing at an empty temporary directory. Use the workflow toolchain. The runner first builds a public-API consumer against the repository lock in release mode. It records the executable and input SHA-256 digests and checks them again after the run. Sixteen independently generated recipients each execute 16 Compact, 16 Full and 16 Compact encapsulation and decapsulation round trips using system randomness. The signed policy is a fixture. No keys or protocol outputs are logged.
+
+The provider identity comes from the descriptor used for expansion and encapsulation. The consumer checks this value against the runtime selector and reads back the table after each change. On Linux x86-64 the script runs the portable profile and an additional dispatch build. Read the provider name in each record before making an ISA claim. A portable result under dispatch only qualifies portable execution. The receipt establishes executable identity and functional coverage. It makes no constant-time claim.
+
+## Paired measurements
+
+A temporary package copies the current SDK source, inserts one test-only generic adapter and adds two independent ML-KEM implementations. It has its own lock to keep the normal SDK dependencies and the existing expanded-key oracle intact. The release and measurement executables have separate hashes. Both use optimization level 3, thin LTO, one codegen unit and overflow checks.
+
+- `kem_rc` and `kem_lc` compare ordinary ML-KEM-768 encapsulation from encoded public keys with RustCrypto ml-kem 0.3.8 and libcrux-ml-kem 0.0.8. All arms validate the public key. The libcrux build enables simd128 on arm64 and simd256 on x86-64 and uses its runtime API.
+- `direct_rc` and `direct_lc` change only the ML-KEM provider inside the same one-shot ContextBound SDK. This isolates the contribution of that component. These are not comparisons with complete third-party protocol suites.
+- `warm_rc`, `compact_rc` and `full_rc` compare pre-expanded native and RustCrypto public keys, using the same ordinary, Compact or Full X25519 path respectively. Setup is excluded. The prepared cases use the same digest implementation and table on both sides.
+
+Each seed runs a warm-up and 32 measured blocks per case. Within each block all four passes receive identical publicly derived bytes. The two providers alternate between outer and inner positions (ABBA and BAAB). The timer excludes random-byte generation, allocation of the enclosing result vector, equality checks and final result disposal. It includes the SDK's entropy-buffer copies. Every ciphertext and shared secret must match across all four passes. There are 18,432 workload-input pairs and 73,728 timed operations per profile. Some workloads deliberately share input bytes.
+
+Run `python3 -ISB verify.py <extracted-profile-directory> <portable|dispatch|linux-arm|apple>` from this directory. Each row gives case, seed, median native and comparison microseconds per call, median paired percentage reduction, native-outer and native-inner reductions, wins and blocks. A negative value means the comparison implementation was faster. The reviewer should check both seeds, both orders and each architecture. The verifier enforces correctness and data completeness without a speed threshold on shared runners.
