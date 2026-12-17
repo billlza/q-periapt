@@ -1,0 +1,37 @@
+gcc (Debian 14.2.0-19) 14.2.0
+baseline text	   data	    bss	    dec	    hex	filename
+ 152349	      0	      0	 152349	  2531d	bridge.o
+prepared_peer.h:89:12:qpn_peer_encrypt.isra	8288	static
+portable_one_shot.h:69:12:qpn_portable_one_shot	7104	static
+prepared_peer.h:72:5:qpn_mlkem_bridge_v2_0_0_768_prepare_peer	6464	static
+mlkem_bridge.c:41:26:qpn_mlkem_bridge_v2_0_0_512_encapsulate_derand	384	static
+mlkem_bridge.c:60:26:qpn_mlkem_bridge_v2_0_0_512_check_public_key	8	static
+mlkem_bridge.c:75:26:qpn_mlkem_bridge_v2_0_0_768_encapsulate_derand	8	static
+mlkem_bridge.c:100:26:qpn_mlkem_bridge_v2_0_0_768_check_public_key	8	static
+mlkem_bridge.c:115:26:qpn_mlkem_bridge_v2_0_0_1024_encapsulate_derand	384	static
+mlkem_bridge.c:134:26:qpn_mlkem_bridge_v2_0_0_1024_check_public_key	8	static
+selected text	   data	    bss	    dec	    hex	filename
+ 150415	      0	      0	 150415	  24b8f	bridge.o
+prepared_peer.h:238:12:qpn_peer_encrypt.isra	8288	static
+prepared_peer.h:131:12:qpn_public_expand	352	static
+portable_one_shot.h:10:12:qpn_portable_one_shot	6272	static
+prepared_peer.h:211:5:qpn_mlkem_bridge_v2_0_0_768_prepare_peer	6240	static
+mlkem_bridge.c:41:26:qpn_mlkem_bridge_v2_0_0_512_encapsulate_derand	384	static
+mlkem_bridge.c:60:26:qpn_mlkem_bridge_v2_0_0_512_check_public_key	8	static
+mlkem_bridge.c:75:26:qpn_mlkem_bridge_v2_0_0_768_encapsulate_derand	8	static
+mlkem_bridge.c:100:26:qpn_mlkem_bridge_v2_0_0_768_check_public_key	8	static
+mlkem_bridge.c:115:26:qpn_mlkem_bridge_v2_0_0_1024_encapsulate_derand	384	static
+mlkem_bridge.c:134:26:qpn_mlkem_bridge_v2_0_0_1024_check_public_key	8	static
+x86 text	   data	    bss	    dec	    hex	filename
+ 153079	      0	      0	 153079	  255f7	bridge.o
+prepared_peer.h:177:13:qpn_public_block	1344	static
+prepared_peer.h:373:12:qpn_peer_encrypt.isra	8288	static
+prepared_peer.h:266:12:qpn_public_expand	288	static
+portable_one_shot.h:10:12:qpn_portable_one_shot	6272	static
+prepared_peer.h:346:5:qpn_mlkem_bridge_v2_0_0_768_prepare_peer	6240	static
+mlkem_bridge.c:41:26:qpn_mlkem_bridge_v2_0_0_512_encapsulate_derand	384	static
+mlkem_bridge.c:60:26:qpn_mlkem_bridge_v2_0_0_512_check_public_key	8	static
+mlkem_bridge.c:75:26:qpn_mlkem_bridge_v2_0_0_768_encapsulate_derand	8	static
+mlkem_bridge.c:100:26:qpn_mlkem_bridge_v2_0_0_768_check_public_key	8	static
+mlkem_bridge.c:115:26:qpn_mlkem_bridge_v2_0_0_1024_encapsulate_derand	384	static
+mlkem_bridge.c:134:26:qpn_mlkem_bridge_v2_0_0_1024_check_public_key	8	static

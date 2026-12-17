@@ -1,0 +1,43 @@
+{
+  "load_order": "AB",
+  "cpu": 0,
+  "platform": "Linux-7.0.0-1020-azure-aarch64-with-glibc2.39",
+  "arch": "aarch64",
+  "flags": [
+    "-std=c99",
+    "-O3",
+    "-pedantic-errors",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wconversion",
+    "-Wsign-conversion",
+    "-Wshadow",
+    "-Wundef",
+    "-fPIC",
+    "-shared"
+  ],
+  "cc": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: aarch64-unknown-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin\n",
+  "sources": {
+    "A": {
+      "code.bin": "1d84f6ff02a495d3413c0ad9ba1331e4fffeacade2e25258b4c0330ce58e93bc",
+      "mlkem_native.c": "1bbfa8c2fbb53bc6bd56be13d30f93927839b3c357967e879b502cbfbcc6f3e3",
+      "portable_one_shot.h": "6167d1e601d00538d03369f293b7c72a7bc1805d6b52a750ebde54412e638032",
+      "prepared_peer.h": "c0d6dac9c85e8a43c80adb9b7febf932294b3d381c66e08f65bbc35e61a34ef8",
+      "unit.so": "1763dbe2ddef3a4bc0aad14ee83d593280a7f9add0888680c1094869b74f34ab"
+    },
+    "B": {
+      "code.bin": "554c9f7587d50e7cb79364eabe9c6d50f61b3d23a2be98bc8ccbc6697656a4e7",
+      "mlkem_native.c": "1bbfa8c2fbb53bc6bd56be13d30f93927839b3c357967e879b502cbfbcc6f3e3",
+      "portable_one_shot.h": "6167d1e601d00538d03369f293b7c72a7bc1805d6b52a750ebde54412e638032",
+      "prepared_peer.h": "0090644b556bf20eb8ef1f9031ce86b40e4fbfcea6c9ef662e9bdb205e310e74",
+      "unit.so": "8bbc6cd4e04e86e510ba8332b14e35717622dbeedfff6f6e292975dad850e6ef"
+    }
+  },
+  "same_binary": false,
+  "revision": "d8a2786cff0c2ea86bede46934ff311ec88c016f",
+  "n": 64,
+  "blocks": 48,
+  "unit": "357b9b1d4687bea207d26c111f95e034fb91736ad72930f4688fbdf4eabb2d63",
+  "script": "2b8850160c497c7121a9152cbb36e37d5073849b33e82a181caf5aaf063cdb00"
+}

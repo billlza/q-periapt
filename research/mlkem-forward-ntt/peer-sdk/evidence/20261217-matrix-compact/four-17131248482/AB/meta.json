@@ -1,0 +1,43 @@
+{
+  "load_order": "AB",
+  "cpu": 0,
+  "platform": "Linux-7.0.0-1018-aws-x86_64-with-glibc2.39",
+  "arch": "x86_64",
+  "flags": [
+    "-std=c99",
+    "-O3",
+    "-pedantic-errors",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-Wconversion",
+    "-Wsign-conversion",
+    "-Wshadow",
+    "-Wundef",
+    "-fPIC",
+    "-shared"
+  ],
+  "cc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "sources": {
+    "A": {
+      "code.bin": "9aa2f46f80af355ff8fed29301530a6652e0aeb0c71bb757b7641cb84a83098a",
+      "mlkem_native.c": "1bbfa8c2fbb53bc6bd56be13d30f93927839b3c357967e879b502cbfbcc6f3e3",
+      "portable_one_shot.h": "6167d1e601d00538d03369f293b7c72a7bc1805d6b52a750ebde54412e638032",
+      "prepared_peer.h": "c0d6dac9c85e8a43c80adb9b7febf932294b3d381c66e08f65bbc35e61a34ef8",
+      "unit.so": "292d0e7c120d3fc623c2666cfe2f06423ec57348460e21f6b49b363e7fa36162"
+    },
+    "B": {
+      "code.bin": "4ab48d7bb665a4680cb68da924ff9dc2d23e2b6394f003bd89e1736ec70eec7f",
+      "mlkem_native.c": "1bbfa8c2fbb53bc6bd56be13d30f93927839b3c357967e879b502cbfbcc6f3e3",
+      "portable_one_shot.h": "6167d1e601d00538d03369f293b7c72a7bc1805d6b52a750ebde54412e638032",
+      "prepared_peer.h": "d2a45f552509dffc68cc2c5b6201d30912d00c6ca89bb3756dabf001b61dfac7",
+      "unit.so": "f3288fa0ca0d5f5eaa70525e698921e877a9733f264acb96013a6f0178f24390"
+    }
+  },
+  "same_binary": false,
+  "revision": "6a555bb737112a02ac08555897a7ade69323f7ec",
+  "n": 64,
+  "blocks": 96,
+  "unit": "357b9b1d4687bea207d26c111f95e034fb91736ad72930f4688fbdf4eabb2d63",
+  "script": "c231868595184178d2fbe87a5aa36c12f19e5e178eca378406a1b878b3190600"
+}

@@ -1,0 +1,73 @@
+--- a/src/backend/serial/u64/field.rs
++++ b/src/backend/serial/u64/field.rs
+@@ -89,7 +89,8 @@
+     /// `out.0[i] == self.0 + _rhs.0[i]` for all `i`
+     fn add_assign(&mut self, _rhs: &'a FieldElement51) {
+         for i in 0..5 {
+-            self.0[i] += _rhs.0[i];
++            debug_assert!(self.0[i].checked_add(_rhs.0[i]).is_some());
++            self.0[i] = (u128::from(self.0[i]) + u128::from(_rhs.0[i])) as u64;
+         }
+     }
+ }
+@@ -148,7 +149,10 @@
+         // Note the constant added in limb 0 is 2^55 - 304, hence our
+         // precondition
+         FieldElement51::reduce(core::array::from_fn(|i| {
+-            self.0[i] + SIXTEEN_P[i] - _rhs.0[i]
++            debug_assert!(self.0[i].checked_add(SIXTEEN_P[i]).is_some());
++            debug_assert!(_rhs.0[i] <= SIXTEEN_P[i]);
++            ((1u128 << 64) + u128::from(self.0[i]) + u128::from(SIXTEEN_P[i])
++                - u128::from(_rhs.0[i])) as u64
+         }))
+     }
+ }
+@@ -185,8 +189,8 @@
+         fn m(x: u64, y: u64) -> u128 { (x as u128) * (y as u128) }
+ 
+         // Alias self, _rhs for more readable formulas
+-        let a: &[u64; 5] = &self.0;
+-        let b: &[u64; 5] = &_rhs.0;
++        let a = bounded_limbs(self.0);
++        let b = bounded_limbs(_rhs.0);
+ 
+         // Precondition: assume input limbs a[i], b[i] are bounded as
+         //
+@@ -355,7 +359,10 @@
+     /// Each limb of the output is < 2^(51 + epsilon) where epsilon = 1e-10
+     pub fn negate(&mut self) {
+         // See commentary in the Sub impl
+-        let neg = FieldElement51::reduce(core::array::from_fn(|i| SIXTEEN_P[i] - self.0[i]));
++        let neg = FieldElement51::reduce(core::array::from_fn(|i| {
++            debug_assert!(self.0[i] <= SIXTEEN_P[i]);
++            ((1u128 << 64) + u128::from(SIXTEEN_P[i]) - u128::from(self.0[i])) as u64
++        }));
+         self.0 = neg.0;
+     }
+ 
+@@ -583,6 +590,15 @@
+     }
+ }
+ 
++// Multiplication and squaring both require limbs strictly below 2^54.
++#[inline(always)]
++fn bounded_limbs(a: [u64; 5]) -> [u64; 5] {
++    a.map(|x| {
++        debug_assert!(x < (1u64 << 54));
++        x & ((1u64 << 54) - 1)
++    })
++}
++
+ /// Given the limbs of \\(x\\), return the limbs of \\(x^2\\).
+ ///
+ /// # Requires
+@@ -592,7 +608,8 @@
+ /// Each entry of the output is < 2^(51 + epsilon) where epsilon = 1e-11
+ #[rustfmt::skip] // keep alignment of c* calculations
+ #[inline(always)]
+-fn square_limbs(mut a: [u64; 5]) -> [u64; 5] {
++fn square_limbs(a: [u64; 5]) -> [u64; 5] {
++    let mut a = bounded_limbs(a);
+     /// Multiply two 64-bit integers with 128 bits of output.
+     #[inline(always)]
+     fn m(x: u64, y: u64) -> u128 {

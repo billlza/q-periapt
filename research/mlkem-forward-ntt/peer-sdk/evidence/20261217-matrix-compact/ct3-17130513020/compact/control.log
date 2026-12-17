@@ -1,0 +1,32 @@
+==6398== Memcheck, a memory error detector
+==6398== Copyright (C) 2002-2022, and GNU GPL'd, by Julian Seward et al.
+==6398== Using Valgrind-3.22.0 and LibVEX; rerun with -h for copyright info
+==6398== Command: ./probe control
+==6398== 
+==6398== Uninitialised byte(s) found during client check request
+==6398==    at 0x14B7A8: fixture_control (in /home/runner/work/_temp/compact/probe)
+==6398==    by 0x112EFB: compact_dataflow::main (in /home/runner/work/_temp/compact/probe)
+==6398==    by 0x1124C7: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /home/runner/work/_temp/compact/probe)
+==6398==    by 0x1124DF: std::rt::lang_start::<()>::{closure#0} (in /home/runner/work/_temp/compact/probe)
+==6398==    by 0x14297B: std::rt::lang_start_internal (in /home/runner/work/_temp/compact/probe)
+==6398==    by 0x1147F3: main (in /home/runner/work/_temp/compact/probe)
+==6398==  Address 0x1ffefff2e0 is on thread 1's stack
+==6398==  in frame #1, created by compact_dataflow::main (???:)
+==6398==  Uninitialised value was created by a client request
+==6398==    at 0x14B55C: fixture_mark (in /home/runner/work/_temp/compact/probe)
+==6398==    by 0x112EF3: compact_dataflow::main (in /home/runner/work/_temp/compact/probe)
+==6398==    by 0x1124C7: std::sys::backtrace::__rust_begin_short_backtrace::<fn(), ()> (in /home/runner/work/_temp/compact/probe)
+==6398==    by 0x1124DF: std::rt::lang_start::<()>::{closure#0} (in /home/runner/work/_temp/compact/probe)
+==6398==    by 0x14297B: std::rt::lang_start_internal (in /home/runner/work/_temp/compact/probe)
+==6398==    by 0x1147F3: main (in /home/runner/work/_temp/compact/probe)
+==6398== 
+COMPACT_CONTROL bytes=32
+==6398== 
+==6398== HEAP SUMMARY:
+==6398==     in use at exit: 544 bytes in 1 blocks
+==6398==   total heap usage: 13 allocs, 12 frees, 3,706 bytes allocated
+==6398== 
+==6398== For a detailed leak analysis, rerun with: --leak-check=full
+==6398== 
+==6398== For lists of detected and suppressed errors, rerun with: -s
+==6398== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 0 from 0)

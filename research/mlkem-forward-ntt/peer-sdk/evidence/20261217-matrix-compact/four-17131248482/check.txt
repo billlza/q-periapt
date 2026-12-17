@@ -1,0 +1,22 @@
+-O2 -fsanitize=undefined -fno-sanitize-recover=all
+PASS 2048 batches of complete permutations
+PASS 40001 centered inputs and 64 x 65536 + 65 x 131073 Montgomery products
+PASS 128 x 65536 split Montgomery products
+PASS 4096 inverse vectors, including every basis vector
+PASS 65 x 55797 dot products and 4096 three-way inverse vectors
+PASS 256 masks x 257 start positions x 13 byte counts
+PASS 1024 transposed public matrices and complete prepared records
+PASS 768 public coefficient positions x 4 boundary values against upstream
+PASS 65536 signed coefficients x 4 offsets x 2 SDK widths
+PASS 25 ACVP vectors, 12800 three-way outputs and 25 noncanonical public keys
+-O3
+PASS 2048 batches of complete permutations
+PASS 40001 centered inputs and 64 x 65536 + 65 x 131073 Montgomery products
+PASS 128 x 65536 split Montgomery products
+PASS 4096 inverse vectors, including every basis vector
+PASS 65 x 55797 dot products and 4096 three-way inverse vectors
+PASS 256 masks x 257 start positions x 13 byte counts
+PASS 1024 transposed public matrices and complete prepared records
+PASS 768 public coefficient positions x 4 boundary values against upstream
+PASS 65536 signed coefficients x 4 offsets x 2 SDK widths
+PASS 25 ACVP vectors, 12800 three-way outputs and 25 noncanonical public keys
