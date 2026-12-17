@@ -1,0 +1,117 @@
+--- a/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h
++++ b/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h
+@@ -108,56 +108,62 @@
+  * single state. On x86-64, four independent states share a round
+  * schedule, with no architecture-specific instructions required. */
+ #if defined(QPN_BATCH_PUBLIC_MATRIX)
+-#define QPN_WORD(i) a[i][lane]
++#define QPN_WORD(i) pair[i]
++typedef uint64_t qpn_lane_pair __attribute__((vector_size(16)));
+ static inline __attribute__((always_inline)) void qpn_parallel_permute(uint64_t a[25][4])
+ #else
+ #define QPN_WORD(i) a[i]
+ static void qpn_scalar_permute(uint64_t a[25])
+ #endif
+ {
+-#if defined(QPN_SCALAR_KECCAK) && defined(__clang__)
++#if defined(QPN_BATCH_PUBLIC_MATRIX)
++    /* Keep just two independent states live across all 24 rounds. */
++    for (unsigned lane = 0; lane < 4; lane += 2) {
++        qpn_lane_pair pair[25];
++        for (unsigned j = 0; j < 25; ++j) mlk_memcpy(&pair[j], &a[j][lane], 16);
++#else
++    {
++        typedef uint64_t qpn_lane_pair;
++#if defined(__clang__)
+ #pragma clang loop unroll_count(2)
+ #endif
+-    for (unsigned rnd = 0; rnd < 24; ++rnd) {
+-#if defined(QPN_BATCH_PUBLIC_MATRIX)
+-        for (unsigned lane = 0; lane < 4; ++lane)
+ #endif
+-        {
+-            const uint64_t c0 = QPN_WORD(0) ^ QPN_WORD(5) ^ QPN_WORD(10) ^ QPN_WORD(15) ^ QPN_WORD(20);
+-            const uint64_t c1 = QPN_WORD(1) ^ QPN_WORD(6) ^ QPN_WORD(11) ^ QPN_WORD(16) ^ QPN_WORD(21);
+-            const uint64_t c2 = QPN_WORD(2) ^ QPN_WORD(7) ^ QPN_WORD(12) ^ QPN_WORD(17) ^ QPN_WORD(22);
+-            const uint64_t c3 = QPN_WORD(3) ^ QPN_WORD(8) ^ QPN_WORD(13) ^ QPN_WORD(18) ^ QPN_WORD(23);
+-            const uint64_t c4 = QPN_WORD(4) ^ QPN_WORD(9) ^ QPN_WORD(14) ^ QPN_WORD(19) ^ QPN_WORD(24);
+-            const uint64_t d0 = c4 ^ ((c1 << 1) | (c1 >> 63));
+-            const uint64_t d1 = c0 ^ ((c2 << 1) | (c2 >> 63));
+-            const uint64_t d2 = c1 ^ ((c3 << 1) | (c3 >> 63));
+-            const uint64_t d3 = c2 ^ ((c4 << 1) | (c4 >> 63));
+-            const uint64_t d4 = c3 ^ ((c0 << 1) | (c0 >> 63));
+-            const uint64_t b0 = (QPN_WORD(0) ^ d0);
+-            const uint64_t b10 = (((QPN_WORD(1) ^ d1) << 1) | ((QPN_WORD(1) ^ d1) >> 63));
+-            const uint64_t b20 = (((QPN_WORD(2) ^ d2) << 62) | ((QPN_WORD(2) ^ d2) >> 2));
+-            const uint64_t b5 = (((QPN_WORD(3) ^ d3) << 28) | ((QPN_WORD(3) ^ d3) >> 36));
+-            const uint64_t b15 = (((QPN_WORD(4) ^ d4) << 27) | ((QPN_WORD(4) ^ d4) >> 37));
+-            const uint64_t b16 = (((QPN_WORD(5) ^ d0) << 36) | ((QPN_WORD(5) ^ d0) >> 28));
+-            const uint64_t b1 = (((QPN_WORD(6) ^ d1) << 44) | ((QPN_WORD(6) ^ d1) >> 20));
+-            const uint64_t b11 = (((QPN_WORD(7) ^ d2) << 6) | ((QPN_WORD(7) ^ d2) >> 58));
+-            const uint64_t b21 = (((QPN_WORD(8) ^ d3) << 55) | ((QPN_WORD(8) ^ d3) >> 9));
+-            const uint64_t b6 = (((QPN_WORD(9) ^ d4) << 20) | ((QPN_WORD(9) ^ d4) >> 44));
+-            const uint64_t b7 = (((QPN_WORD(10) ^ d0) << 3) | ((QPN_WORD(10) ^ d0) >> 61));
+-            const uint64_t b17 = (((QPN_WORD(11) ^ d1) << 10) | ((QPN_WORD(11) ^ d1) >> 54));
+-            const uint64_t b2 = (((QPN_WORD(12) ^ d2) << 43) | ((QPN_WORD(12) ^ d2) >> 21));
+-            const uint64_t b12 = (((QPN_WORD(13) ^ d3) << 25) | ((QPN_WORD(13) ^ d3) >> 39));
+-            const uint64_t b22 = (((QPN_WORD(14) ^ d4) << 39) | ((QPN_WORD(14) ^ d4) >> 25));
+-            const uint64_t b23 = (((QPN_WORD(15) ^ d0) << 41) | ((QPN_WORD(15) ^ d0) >> 23));
+-            const uint64_t b8 = (((QPN_WORD(16) ^ d1) << 45) | ((QPN_WORD(16) ^ d1) >> 19));
+-            const uint64_t b18 = (((QPN_WORD(17) ^ d2) << 15) | ((QPN_WORD(17) ^ d2) >> 49));
+-            const uint64_t b3 = (((QPN_WORD(18) ^ d3) << 21) | ((QPN_WORD(18) ^ d3) >> 43));
+-            const uint64_t b13 = (((QPN_WORD(19) ^ d4) << 8) | ((QPN_WORD(19) ^ d4) >> 56));
+-            const uint64_t b14 = (((QPN_WORD(20) ^ d0) << 18) | ((QPN_WORD(20) ^ d0) >> 46));
+-            const uint64_t b24 = (((QPN_WORD(21) ^ d1) << 2) | ((QPN_WORD(21) ^ d1) >> 62));
+-            const uint64_t b9 = (((QPN_WORD(22) ^ d2) << 61) | ((QPN_WORD(22) ^ d2) >> 3));
+-            const uint64_t b19 = (((QPN_WORD(23) ^ d3) << 56) | ((QPN_WORD(23) ^ d3) >> 8));
+-            const uint64_t b4 = (((QPN_WORD(24) ^ d4) << 14) | ((QPN_WORD(24) ^ d4) >> 50));
++        for (unsigned rnd = 0; rnd < 24; ++rnd) {
++            const qpn_lane_pair c0 = QPN_WORD(0) ^ QPN_WORD(5) ^ QPN_WORD(10) ^ QPN_WORD(15) ^ QPN_WORD(20);
++            const qpn_lane_pair c1 = QPN_WORD(1) ^ QPN_WORD(6) ^ QPN_WORD(11) ^ QPN_WORD(16) ^ QPN_WORD(21);
++            const qpn_lane_pair c2 = QPN_WORD(2) ^ QPN_WORD(7) ^ QPN_WORD(12) ^ QPN_WORD(17) ^ QPN_WORD(22);
++            const qpn_lane_pair c3 = QPN_WORD(3) ^ QPN_WORD(8) ^ QPN_WORD(13) ^ QPN_WORD(18) ^ QPN_WORD(23);
++            const qpn_lane_pair c4 = QPN_WORD(4) ^ QPN_WORD(9) ^ QPN_WORD(14) ^ QPN_WORD(19) ^ QPN_WORD(24);
++            const qpn_lane_pair d0 = c4 ^ ((c1 << 1) | (c1 >> 63));
++            const qpn_lane_pair d1 = c0 ^ ((c2 << 1) | (c2 >> 63));
++            const qpn_lane_pair d2 = c1 ^ ((c3 << 1) | (c3 >> 63));
++            const qpn_lane_pair d3 = c2 ^ ((c4 << 1) | (c4 >> 63));
++            const qpn_lane_pair d4 = c3 ^ ((c0 << 1) | (c0 >> 63));
++            const qpn_lane_pair b0 = (QPN_WORD(0) ^ d0);
++            const qpn_lane_pair b10 = (((QPN_WORD(1) ^ d1) << 1) | ((QPN_WORD(1) ^ d1) >> 63));
++            const qpn_lane_pair b20 = (((QPN_WORD(2) ^ d2) << 62) | ((QPN_WORD(2) ^ d2) >> 2));
++            const qpn_lane_pair b5 = (((QPN_WORD(3) ^ d3) << 28) | ((QPN_WORD(3) ^ d3) >> 36));
++            const qpn_lane_pair b15 = (((QPN_WORD(4) ^ d4) << 27) | ((QPN_WORD(4) ^ d4) >> 37));
++            const qpn_lane_pair b16 = (((QPN_WORD(5) ^ d0) << 36) | ((QPN_WORD(5) ^ d0) >> 28));
++            const qpn_lane_pair b1 = (((QPN_WORD(6) ^ d1) << 44) | ((QPN_WORD(6) ^ d1) >> 20));
++            const qpn_lane_pair b11 = (((QPN_WORD(7) ^ d2) << 6) | ((QPN_WORD(7) ^ d2) >> 58));
++            const qpn_lane_pair b21 = (((QPN_WORD(8) ^ d3) << 55) | ((QPN_WORD(8) ^ d3) >> 9));
++            const qpn_lane_pair b6 = (((QPN_WORD(9) ^ d4) << 20) | ((QPN_WORD(9) ^ d4) >> 44));
++            const qpn_lane_pair b7 = (((QPN_WORD(10) ^ d0) << 3) | ((QPN_WORD(10) ^ d0) >> 61));
++            const qpn_lane_pair b17 = (((QPN_WORD(11) ^ d1) << 10) | ((QPN_WORD(11) ^ d1) >> 54));
++            const qpn_lane_pair b2 = (((QPN_WORD(12) ^ d2) << 43) | ((QPN_WORD(12) ^ d2) >> 21));
++            const qpn_lane_pair b12 = (((QPN_WORD(13) ^ d3) << 25) | ((QPN_WORD(13) ^ d3) >> 39));
++            const qpn_lane_pair b22 = (((QPN_WORD(14) ^ d4) << 39) | ((QPN_WORD(14) ^ d4) >> 25));
++            const qpn_lane_pair b23 = (((QPN_WORD(15) ^ d0) << 41) | ((QPN_WORD(15) ^ d0) >> 23));
++            const qpn_lane_pair b8 = (((QPN_WORD(16) ^ d1) << 45) | ((QPN_WORD(16) ^ d1) >> 19));
++            const qpn_lane_pair b18 = (((QPN_WORD(17) ^ d2) << 15) | ((QPN_WORD(17) ^ d2) >> 49));
++            const qpn_lane_pair b3 = (((QPN_WORD(18) ^ d3) << 21) | ((QPN_WORD(18) ^ d3) >> 43));
++            const qpn_lane_pair b13 = (((QPN_WORD(19) ^ d4) << 8) | ((QPN_WORD(19) ^ d4) >> 56));
++            const qpn_lane_pair b14 = (((QPN_WORD(20) ^ d0) << 18) | ((QPN_WORD(20) ^ d0) >> 46));
++            const qpn_lane_pair b24 = (((QPN_WORD(21) ^ d1) << 2) | ((QPN_WORD(21) ^ d1) >> 62));
++            const qpn_lane_pair b9 = (((QPN_WORD(22) ^ d2) << 61) | ((QPN_WORD(22) ^ d2) >> 3));
++            const qpn_lane_pair b19 = (((QPN_WORD(23) ^ d3) << 56) | ((QPN_WORD(23) ^ d3) >> 8));
++            const qpn_lane_pair b4 = (((QPN_WORD(24) ^ d4) << 14) | ((QPN_WORD(24) ^ d4) >> 50));
+             QPN_WORD(0) = b0 ^ ((~b1) & b2) ^ qpn_piota[rnd];
+             QPN_WORD(1) = b1 ^ ((~b2) & b3);
+             QPN_WORD(2) = b2 ^ ((~b3) & b4);
+@@ -184,6 +190,10 @@
+             QPN_WORD(23) = b23 ^ ((~b24) & b20);
+             QPN_WORD(24) = b24 ^ ((~b20) & b21);
+         }
++#if defined(QPN_BATCH_PUBLIC_MATRIX)
++        for (unsigned j = 0; j < 25; ++j) mlk_memcpy(&a[j][lane], &pair[j], 16);
++        mlk_zeroize(pair, sizeof(pair));
++#endif
+     }
+ }
+ 

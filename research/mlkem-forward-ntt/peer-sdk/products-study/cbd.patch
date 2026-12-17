@@ -1,0 +1,42 @@
+--- a/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h
++++ b/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h
+@@ -338,7 +338,38 @@
+     }
+ }
+ 
+-#if (defined(QPN_SCALAR_KECCAK) || defined(QPN_BATCH_PUBLIC_MATRIX)) && !defined(__clang__)
++#if defined(QPN_PEER_SSE2)
++/* A byte contains two consecutive eta=2 coefficients. Compute both
++ * popcount differences in parallel, interleave in polynomial order,
++ * then sign-extend the byte values [-2,2] into the output words.
++ * Only fixed offsets and SSE2 operations are used. */
++#define QPN_PEER_BYTE_CBD2 1
++static inline void qpn_peer_cbd2(int16_t p[256], const uint8_t buf[128])
++{
++    const __m128i bits = _mm_set1_epi8(0x55);
++    const __m128i mask = _mm_set1_epi8(3);
++    for (unsigned j = 0; j < 128; j += 16) {
++        __m128i x;
++        mlk_memcpy(&x, buf + j, 16);
++        const __m128i d = _mm_add_epi8(_mm_and_si128(x, bits),
++            _mm_and_si128(_mm_srli_epi16(x, 1), bits));
++        const __m128i even = _mm_sub_epi8(_mm_and_si128(d, mask),
++            _mm_and_si128(_mm_srli_epi16(d, 2), mask));
++        const __m128i odd = _mm_sub_epi8(_mm_and_si128(_mm_srli_epi16(d, 4), mask),
++            _mm_and_si128(_mm_srli_epi16(d, 6), mask));
++        const __m128i lo = _mm_unpacklo_epi8(even, odd);
++        const __m128i hi = _mm_unpackhi_epi8(even, odd);
++        const __m128i p0 = _mm_srai_epi16(_mm_unpacklo_epi8(lo, lo), 8);
++        const __m128i p1 = _mm_srai_epi16(_mm_unpackhi_epi8(lo, lo), 8);
++        const __m128i p2 = _mm_srai_epi16(_mm_unpacklo_epi8(hi, hi), 8);
++        const __m128i p3 = _mm_srai_epi16(_mm_unpackhi_epi8(hi, hi), 8);
++        mlk_memcpy(p + 2*j, &p0, 16);
++        mlk_memcpy(p + 2*j + 8, &p1, 16);
++        mlk_memcpy(p + 2*j + 16, &p2, 16);
++        mlk_memcpy(p + 2*j + 24, &p3, 16);
++    }
++}
++#elif (defined(QPN_SCALAR_KECCAK) || defined(QPN_BATCH_PUBLIC_MATRIX)) && !defined(__clang__)
+ #define QPN_PEER_BYTE_CBD2 1
+ /* Each byte supplies two consecutive eta=2 coefficients. Adjacent
+  * bit sums fit in their original two-bit fields. The two differences
