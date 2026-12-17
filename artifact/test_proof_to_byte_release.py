@@ -1333,6 +1333,7 @@ class BoundVerifierWiringTests(unittest.TestCase):
                 "gradle test --project-dir bindings/kotlin",
             ),
             (CI_WORKFLOW, "bindings-android-aar", 21, "sh artifact/android-aar.sh"),
+            (CI_WORKFLOW, "bindings-android-gradle", 21, "sh artifact/python-run.sh artifact/android_sdk_package.py"),
             (
                 CI_WORKFLOW,
                 "bindings-android-runtime-16k",
@@ -1364,11 +1365,14 @@ class BoundVerifierWiringTests(unittest.TestCase):
                 )
                 setup_name = f"Set up Java {version} LTS"
                 setup = extract_named_workflow_step(job, setup_name)
+                setup_id = ("        id: android_java\n" if job_name in
+                            ("bindings-android-gradle", "bindings-android-runtime-16k") else "")
                 self.assertEqual(
                     setup.rstrip(),
                     (
                         f"      - name: {setup_name}\n"
                         f"{condition}"
+                        f"{setup_id}"
                         f"        uses: {PINNED_SETUP_JAVA_ACTION}\n"
                         "        with:\n"
                         "          distribution: temurin\n"
@@ -2290,11 +2294,11 @@ class BoundVerifierWiringTests(unittest.TestCase):
         workflow = CI_WORKFLOW.read_text(encoding="utf-8")
         job = extract_workflow_job(workflow, "bindings-android-runtime-16k")
 
-        self.assertIn("    needs: bindings-android-aar\n", job)
+        self.assertIn("    needs: [bindings-android-aar, bindings-android-gradle]\n", job)
         self.assertIn("    runs-on: ubuntu-24.04\n", job)
         self.assertIn("    timeout-minutes: 60\n", job)
         download_steps = extract_action_steps(job, "actions/download-artifact")
-        self.assertEqual(len(download_steps), 1)
+        self.assertEqual(len(download_steps), 2)
         self.assertEqual(
             download_steps[0],
             f"      - uses: {PINNED_DOWNLOAD_ARTIFACT_ACTION}\n"
@@ -2304,6 +2308,53 @@ class BoundVerifierWiringTests(unittest.TestCase):
             "          skip-decompress: true\n"
             "          digest-mismatch: error\n",
         )
+        self.assertEqual(
+            download_steps[1],
+            f"      - uses: {PINNED_DOWNLOAD_ARTIFACT_ACTION}\n"
+            "        with:\n"
+            "          artifact-ids: ${{ needs.bindings-android-gradle.outputs.modules_id }}\n"
+            "          path: target/android-gradle-incoming\n"
+            "          skip-decompress: true\n"
+            "          digest-mismatch: error\n",
+        )
+        seed = extract_workflow_job(workflow, "bindings-android-gradle")
+        self.assertIn("    needs: bindings-android-aar\n", seed)
+        self.assertIn("    runs-on: ubuntu-24.04\n", seed)
+        self.assertEqual(extract_action_steps(seed, "actions/download-artifact"), [download_steps[0]])
+        self.assertIn("modules_id: ${{ steps.upload_modules.outputs.artifact-id }}", seed)
+        self.assertIn("modules_sha256: ${{ steps.upload_modules.outputs.artifact-digest }}", seed)
+        self.assertIn("EXPECTED_MODULES_SHA256: ${{ needs.bindings-android-gradle.outputs.modules_sha256 }}", job)
+        self.assertLess(job.index('[[ "$MODULES_ID" =~ ^[1-9][0-9]*$ ]]'), job.index(download_steps[1]))
+        self.assertLess(job.index('[[ "$MODULES_SHA256" =~ ^[0-9a-f]{64}$ ]]'), job.index(download_steps[1]))
+        self.assertLess(job.index(download_steps[1]), job.index("artifact/android_gradle_cache.py restore"))
+        self.assertLess(job.index("artifact/android_gradle_cache.py restore"), job.index("artifact/android_sdk_package.py"))
+        self.assertIn('--sdk "$ANDROID_HOME" --gradle "$wrapper" --offline', job)
+        self.assertNotIn("--offline", seed)
+        self.assertNotIn("continue-on-error", seed)
+        self.assertNotIn("github-token:", seed)
+        self.assertNotIn("run-id:", seed)
+        self.assertLess(seed.index("android_gradle_cache.py preflight"), seed.index("android_sdk_package.py"))
+        self.assertLess(seed.index("android_sdk_package.py"), seed.index("android_gradle_cache.py produce"))
+        self.assertLess(seed.index("android_gradle_cache.py produce"), seed.index("id: upload_modules"))
+        self.assertIn("archive: false", seed)
+        self.assertIn("target/android-gradle-seed/android-sdk-021-modules.zip", seed)
+        self.assertIn("target/sdk-android-package/*.stderr", seed)
+        for part in (job, seed):
+            self.assertEqual(part.count("artifact/android_sdk_package.py"), 1)
+            self.assertEqual(part.count("SETUP_JAVA_HOME: ${{ steps.android_java.outputs.path }}"), 1)
+            selection = (
+                'test "$JAVA_HOME" = "$SETUP_JAVA_HOME"',
+                'selected_java_home=$(realpath -e -- "$SETUP_JAVA_HOME")',
+                'export SETUP_JAVA_HOME="$selected_java_home"',
+                'export JAVA_HOME="$selected_java_home"',
+                'export PATH="$JAVA_HOME/bin:$PATH"',
+                'artifact/android_gradle_cache.py',
+            )
+            positions = [part.index(line) for line in selection]
+            self.assertEqual(positions, sorted(positions))
+            self.assertIn('--aar-sha256 "$EXPECTED_AAR_SHA256"', part)
+            self.assertIn('--manifest-sha256 "$EXPECTED_MANIFEST_SHA256"', part)
+            self.assertNotIn("actions/cache", part)
         extractor = extract_named_workflow_step(
             job, "Strictly extract the same-run Android AAR artifact"
         )
@@ -2316,6 +2367,7 @@ class BoundVerifierWiringTests(unittest.TestCase):
             "        run: sh artifact/python-run.sh "
             "artifact/workflow_artifact.py android-sdk-021-aar\n",
         )
+        self.assertEqual(extract_named_workflow_step(seed, "Strictly extract the same-run Android AAR artifact"), extractor)
         self.assertNotIn("merge-multiple:", download_steps[0])
         self.assertNotIn("          run-id:", job)
         self.assertNotIn("          github-token:", job)
@@ -2569,7 +2621,7 @@ class BoundVerifierWiringTests(unittest.TestCase):
         combined = "\n".join(workflow_sources.values())
         expected = {
             ".github/workflows/abi2-platform-candidate.yml": 1,
-            ".github/workflows/ci.yml": 3,
+            ".github/workflows/ci.yml": 4,
             ".github/workflows/continuity-android-installed.yml": 1,
         }
         # Same-run Continuity and explicit cohort replay each provision the NDK.
@@ -6586,6 +6638,13 @@ with _temporary_release_test_directories(parents):
                 CI_WORKFLOW,
                 "bindings-android-aar",
                 ("Android AAR/JNI packaging proof",),
+                False,
+            ),
+            (
+                CI_WORKFLOW,
+                "bindings-android-gradle",
+                ("Strictly extract the same-run Android AAR artifact",
+                 "Qualify the installed SDK and stage only its resolved Gradle modules"),
                 False,
             ),
             (
