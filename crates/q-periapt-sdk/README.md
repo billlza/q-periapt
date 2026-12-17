@@ -124,7 +124,7 @@ Measure setup and encapsulation together on the target host. The earlier
 used a different Compact kernel. Do not extend a key's lifetime to reach
 a faster batch size.
 
-Both calls return true when the requested table is installed. A false result indicates that the Montgomery coordinate has no Edwards lift. The peer then uses its ordinary X25519 operation. An invalid small-order lift returns an error. Repeating a choice reuses the allocation. Changing the choice replaces it. The [Compact checks](../../research/mlkem-forward-ntt/peer-sdk/compact-dataflow/README.md) cover the selected scalar kernel in instrumented Linux release builds. Hardware timing depends on the target.
+Both calls return true when the requested table is installed. A false result indicates that the Montgomery coordinate has no Edwards lift. The peer then uses its ordinary X25519 operation. An invalid small-order lift returns an error. Repeating a choice reuses the allocation. Changing the choice replaces it. The [Compact checks](https://github.com/billlza/q-periapt/blob/8dfba430f1764665d17c33887bbc1506c6d8289c/research/mlkem-forward-ntt/peer-sdk/compact-dataflow/README.md) cover the selected scalar kernel in instrumented Linux release builds. Hardware timing depends on the target.
 
 Use `peer.ml_kem_implementation_id()` for the ML-KEM implementation bound to this key. Check `peer.x25519_precomputation()` for the table actually installed. A value of `None` means this peer uses ordinary X25519. These values are local diagnostics and do not change the wire format or authenticated policy.
 

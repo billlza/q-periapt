@@ -651,9 +651,9 @@ mod prepared {
     use curve25519_dalek::edwards::EdwardsPoint;
 
     mod compact;
-    use compact::CompactTable;
     #[cfg(all(test, qperiapt_performance_evidence))]
     pub(super) use compact::CompactRows;
+    use compact::CompactTable;
 
     /// Public storage and setup trade-off for a repeatedly used recipient.
     #[derive(Clone, Copy, Debug, Eq, PartialEq)]
