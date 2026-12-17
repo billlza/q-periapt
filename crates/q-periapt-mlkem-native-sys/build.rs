@@ -399,10 +399,16 @@ fn validate_native_build_environment(
 
 fn main() -> Result<(), Box<dyn Error>> {
     println!("cargo:rerun-if-changed=src/mlkem_bridge.c");
+    // The one-shot candidate is qualified separately from native and dispatch
+    // providers. Feature unification must not replace either native tier.
+    let portable_one_shot = cfg!(feature = "portable-one-shot")
+        && !cfg!(feature = "linux-x86_64-avx2")
+        && env::var("TARGET")? == "x86_64-unknown-linux-gnu";
     if cfg!(feature = "prepared-peer") {
         println!("cargo:rerun-if-changed=src/prepared_peer.h");
         println!("cargo:rerun-if-changed=src/peer_pack.h");
         println!("cargo:rerun-if-changed=src/peer_inverse.h");
+        println!("cargo:rerun-if-changed=src/portable_one_shot.h");
         // The upstream SCU clears parameter-specific definitions at its end.
         // Extend only the private build copy while those definitions are live.
         let scu = std::fs::read_to_string(Path::new(VENDORED_ROOT).join("mlkem_native.c"))?;
@@ -411,15 +417,17 @@ fn main() -> Result<(), Box<dyn Error>> {
             return Err("unexpected mlkem-native SCU layout".into());
         }
         let out = PathBuf::from(env::var_os("OUT_DIR").ok_or("missing OUT_DIR")?);
+        let extra = if portable_one_shot {
+            "#include \"portable_one_shot.h\"\n"
+        } else {
+            ""
+        };
         std::fs::write(
             out.join("mlkem_native.c"),
             scu.replace(
                 marker,
-                concat!(
-                    "#include \"src/poly_k.c\"\n",
-                    "#if MLK_CONFIG_PARAMETER_SET == 768\n",
-                    "#include \"prepared_peer.h\"\n",
-                    "#endif"
+                &format!(
+                    "{marker}\n#if MLK_CONFIG_PARAMETER_SET == 768\n#include \"prepared_peer.h\"\n{extra}#endif"
                 ),
             ),
         )?;
@@ -463,7 +471,12 @@ fn main() -> Result<(), Box<dyn Error>> {
     })?;
     let chained = implementation == build_support::MlKemImplementation::X86_64Dispatch
         && env::var_os("CARGO_FEATURE_LINUX_X86_64_AVX512").is_some();
-    let implementation_id = if chained {
+    let implementation_id = if portable_one_shot {
+        if implementation != build_support::MlKemImplementation::Portable {
+            return Err("one-shot candidate requires the portable C provider".into());
+        }
+        "mlkem-native-2.1.0/portable-c+qp-768-one-shot"
+    } else if chained {
         "mlkem-native-2.1.0/x86_64-chained+avx2+portable-dispatch"
     } else {
         implementation.id()

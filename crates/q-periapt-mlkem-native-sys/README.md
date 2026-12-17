@@ -19,6 +19,25 @@ Despite the `-sys` suffix, raw C declarations are private. Callers use
 `MlKem512`, `MlKem768`, or `MlKem1024` and provide all output storage in place.
 An error always leaves every output filled with zeroes.
 
+## Experimental one-shot encapsulation in the 0.3 source tree
+
+Enable `portable-one-shot` on the SDK, backend or sys crate to test ML-KEM-768
+on `x86_64-unknown-linux-gnu` without SIMD dispatch. Use the existing
+encapsulation API with an encoded key. No stored peer or new caller state
+is required. The active ID for this configuration is
+`mlkem-native-2.1.0/portable-c+qp-768-one-shot`. The feature is off by default.
+On other targets and in AVX2 or AVX-512 dispatch builds, the original
+implementation takes precedence. Verify the active ID before measuring.
+
+The bridge unpacks the public vector once and checks all 768 coefficients
+before using them. For each 12-bit coefficient x, bit 12 of x + 767 is set
+exactly when x is at least 3329. The check covers only the vector. The
+last 32 bytes are the seed for the transposed public matrix. The arithmetic, noise sampling,
+encoding and workspace cleanup are shared with prepared encapsulation.
+Key generation, decapsulation and the 512 and 1024 parameter sets keep
+their upstream entry points. The candidate still needs binary timing
+qualification and a cumulative stack bound before default enablement.
+
 ## Security boundary
 
 - All upstream KEM entry points and parameter-dependent helpers have static

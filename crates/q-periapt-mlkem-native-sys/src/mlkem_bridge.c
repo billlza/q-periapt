@@ -2,6 +2,10 @@
 
 #include "mlkem_bridge.h"
 
+#ifdef QPN_MLKEM_PORTABLE_ONE_SHOT
+#error Only the generated 768 translation unit may select portable one-shot
+#endif
+
 /*
  * Compile all parameter sets into one target-selected C translation unit. The
  * upstream KEM entry points and parameter-dependent helpers are `static`. The
@@ -74,8 +78,12 @@ QPN_MLKEM_BRIDGE_API int QPN_MLKEM_BRIDGE(768_encapsulate_derand)(
     const uint8_t public_key[QPN_MLKEM768_PUBLIC_KEY_BYTES],
     const uint8_t seed[QPN_MLKEM_ENCAPSULATION_SEED_BYTES])
 {
+#if defined(QPN_MLKEM_PORTABLE_ONE_SHOT)
+  return qpn_portable_one_shot(ciphertext, shared_secret, public_key, seed);
+#else
   return QPN_MLKEM_INTERNAL(768_enc_derand)(
       ciphertext, shared_secret, public_key, seed);
+#endif
 }
 
 QPN_MLKEM_BRIDGE_API int QPN_MLKEM_BRIDGE(768_decapsulate)(

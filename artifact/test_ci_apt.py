@@ -133,13 +133,25 @@ if [[ "$*" == *" install --yes "* ]]; then
     exit 0
 fi
 if [[ "$*" == *"/refreshed-lists"* ]]; then
-    if [[ "$CASE" == still-syncing ]]; then exit 100; fi
+    if [[ "$CASE" == still-syncing || "$CASE" == dns-persistent ]]; then exit 100; fi
     exit 0
 fi
 if [[ "$CASE" == normal ]]; then exit 0; fi
 if [[ "$CASE" == auth ]]; then echo 'E: Invalid signature' >&2; exit 100; fi
 if [[ "$CASE" == hash ]]; then echo 'E: Hash Sum mismatch' >&2; exit 100; fi
-if [[ "$CASE" == noble* ]]; then
+if [[ "$CASE" == dns* ]]; then
+    url=https://archive.ubuntu.com/ubuntu/dists/noble/InRelease
+    host=archive.ubuntu.com
+    case "$CASE" in
+        dns-url) url=${url/archive.ubuntu.com/example.org} ;;
+        dns-host) host=example.org ;;
+        dns-pocket) url=${url/noble/jammy} ;;
+        dns-warning) echo 'W: GPG error' >&2 ;;
+        dns-other) echo 'E: Invalid signature' >&2 ;;
+    esac
+    echo "E: Failed to fetch $url  Temporary failure resolving '$host'" >&2
+    if [[ "$CASE" == dns-mixed ]]; then echo 'E: Hash Sum mismatch' >&2; fi
+elif [[ "$CASE" == noble* ]]; then
     main='https://archive.ubuntu.com/ubuntu/dists/noble-security/main/binary-amd64/Packages.xz'
     other=${main/main/universe}
     if [[ "$CASE" != noble-blank ]]; then
@@ -163,10 +175,14 @@ exit 100
 """
         for case, retries, rc, commands in (
             ("normal", 1, 0, ["update", "install"]),
+            ("dns", 0, 0, ["update", "update", "install"]),
+            ("dns", 1, 100, ["update"]),
+            ("dns-persistent", 0, 100, ["update", "update"]),
             ("sync", 1, 0, ["update", "update", "install"]),
             ("sync", 0, 0, ["update", "update", "install"]),
             ("noble", 0, 0, ["update", "update", "install"]),
             *((case, 0, 100, ["update"]) for case in (
+                "dns-url", "dns-host", "dns-pocket", "dns-warning", "dns-mixed", "dns-other",
                 "noble-blank", "noble-origin", "noble-pocket", "noble-arch", "noble-hash", "noble-warning",
                 "auth", "hash", "mixed",
             )),
@@ -179,6 +195,9 @@ exit 100
         ):
             with self.subTest(case=case, retries=retries), tempfile.TemporaryDirectory() as name:
                 root = Path(name)
+                if case.startswith("dns"):
+                    setup = configure(root, mode="primary" if retries == 0 else "mirrors")
+                    self.assertEqual(setup.returncode, 0, setup.stderr)
                 program = root / "apt-stub"
                 program.write_text(stub)
                 program.chmod(0o700)

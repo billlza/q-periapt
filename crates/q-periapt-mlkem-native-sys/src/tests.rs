@@ -16,10 +16,23 @@ fn all_zero(bytes: &[u8]) -> bool {
 
 #[test]
 fn implementation_identity_is_exact() {
+    assert_eq!(
+        IMPLEMENTATION_ID == "mlkem-native-2.1.0/portable-c+qp-768-one-shot",
+        cfg!(all(
+            feature = "portable-one-shot",
+            target_arch = "x86_64",
+            target_os = "linux",
+            target_env = "gnu",
+            target_vendor = "unknown",
+            target_pointer_width = "64",
+            not(qpn_mlkem_x86_dispatch)
+        ))
+    );
     #[cfg(not(qpn_mlkem_x86_dispatch))]
     assert!(matches!(
         IMPLEMENTATION_ID,
         "mlkem-native-2.1.0/portable-c"
+            | "mlkem-native-2.1.0/portable-c+qp-768-one-shot"
             | "mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar"
             | "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a"
     ));
@@ -56,6 +69,28 @@ fn implementation_identity_is_exact() {
             }
         );
     }
+}
+
+#[cfg(feature = "portable-one-shot")]
+#[test]
+fn fresh_and_expanded_recipients_match() -> Result<(), Error> {
+    let mut pk = [0u8; 1184];
+    let mut sk = [0u8; 2400];
+    for i in 0..=u8::MAX {
+        MlKem768::keypair_derand(&[i; 64], &mut pk, &mut sk)?;
+        let peer = PreparedPublicKey768::new(&pk)?;
+        assert_eq!(peer.implementation_id(), active_implementation_id());
+        let coins = [i.wrapping_add(1); 32];
+        let (mut ct, mut ss) = ([0u8; 1088], [0u8; 32]);
+        let (mut expanded_ct, mut expanded_ss) = ([0u8; 1088], [0u8; 32]);
+        MlKem768::encapsulate_derand(&pk, &coins, &mut ct, &mut ss)?;
+        peer.encapsulate_derand(&coins, &mut expanded_ct, &mut expanded_ss)?;
+        assert!(ct == expanded_ct && ss == expanded_ss);
+        let mut received = [0u8; 32];
+        MlKem768::decapsulate(&sk, &ct, &mut received)?;
+        assert!(received == ss);
+    }
+    Ok(())
 }
 
 macro_rules! parameter_set_test {

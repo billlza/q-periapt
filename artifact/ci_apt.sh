@@ -71,6 +71,13 @@ install_packages() {
       if (( status[0] != 100 )); then exit "${status[0]}"; fi
       index="^E: Failed to fetch (https://[^ ]+/dists/[a-z-]+)/(main|universe|restricted|multiverse)/(binary-[a-z0-9]+)/Packages[.](xz|gz|bz2|lz4|zst) +"
       race="File has unexpected size [(][0-9]+ != [0-9]+[)][.] Mirror sync in progress[?]( \[IP: [^]]+\])?$"
+      # Primary-only runners can lose DNS for one InRelease while the
+      # other pockets download. Admit only an exact temporary lookup
+      # failure for the configured signed archive, without mixed errors.
+      printf -v quote "\\047"
+      dns="^E: Failed to fetch https://archive[.]ubuntu[.]com/ubuntu/dists/([a-z-]+)/InRelease +Temporary failure resolving ${quote}archive[.]ubuntu[.]com${quote}$"
+      primary="deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://archive.ubuntu.com/ubuntu"
+      lookup=0
       generation=""
       while IFS= read -r line || [[ -n $line ]]; do
         case "$line" in
@@ -79,7 +86,12 @@ install_packages() {
           "E:"*) ;;
           *) continue ;;
         esac
-        if [[ $line =~ $index$race ]]; then
+        if (( acquisition_retries == 0 )) && [[ -z $generation && $line =~ $dns ]] &&
+           grep -Fxq "$primary ${BASH_REMATCH[1]} main restricted universe multiverse" "$apt_workspace/sources.list"; then
+          lookup=1
+        elif (( lookup )); then
+          exit 100
+        elif [[ $line =~ $index$race ]]; then
           generation="${BASH_REMATCH[1]}/${BASH_REMATCH[3]}"
         elif [[ -n $generation && $line =~ ${index}$ &&
                 $generation == "${BASH_REMATCH[1]}/${BASH_REMATCH[3]}" ]]; then
@@ -88,8 +100,12 @@ install_packages() {
           exit 100
         fi
       done < "$log"
-      [[ -n $generation ]] || exit 100
-      echo "APT mirror index changed during acquisition; refreshing signed lists once" >&2
+      if (( lookup )); then
+        echo "Temporary Ubuntu archive lookup failure; refreshing signed lists once" >&2
+      else
+        [[ -n $generation ]] || exit 100
+        echo "APT mirror index changed during acquisition; refreshing signed lists once" >&2
+      fi
       sleep 5
       mkdir "$apt_workspace/refreshed-lists"
       options+=(-o "Dir::State::lists=$apt_workspace/refreshed-lists"

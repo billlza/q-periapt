@@ -38,6 +38,8 @@ workspace = true
 [features]
 # Opt-in public key expansion. Standard operations are unchanged.
 prepared-peer = []
+# Experimental 64-bit portable encapsulation. Does not enable SIMD dispatch.
+portable-one-shot = ["prepared-peer"]
 # Candidate only until Linux runtime, binary CT and performance gates qualify it.
 # Always includes the same-algorithm portable path and checks CPU/OS support.
 linux-x86_64-avx2 = []

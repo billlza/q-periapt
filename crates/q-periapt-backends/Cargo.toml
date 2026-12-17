@@ -14,6 +14,7 @@ readme = "README.md"
 workspace = true
 
 [features]
+portable-one-shot = ["q-periapt-mlkem-native-sys/portable-one-shot"]
 default = []
 prepared-peer = ["q-periapt-mlkem-native-sys/prepared-peer"]
 # Opt-in Linux candidate; the sys boundary checks CPU and OS AVX state at runtime.

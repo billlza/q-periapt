@@ -40,6 +40,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          # The SDK jobs use the source tree and fixtures. The archived
+          # distribution ZIPs are independently checked in full by CodeQL.
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         id: peer_python
         with:
@@ -64,9 +72,14 @@ jobs:
           cargo test --locked --release -p q-periapt-sdk
           cargo test --locked --release -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features prepared-peer,sealed-operations
           cargo clippy --locked --release -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features prepared-peer --all-targets -- -D warnings
+      - name: Check the one-shot feature and active provider
+        run: |
+          cargo test --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-backends -p q-periapt-sdk --features portable-one-shot
+          cargo clippy --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features portable-one-shot --all-targets -- -D warnings
       - name: Verify the x86 runtime dispatch path
         if: matrix.runner == 'ubuntu-24.04'
         run: |
+          cargo test --locked --release -p q-periapt-mlkem-native-sys --features portable-one-shot,linux-x86_64-avx512
           cargo test --locked --release -p q-periapt-sdk --features prepared-peer,linux-x86_64-avx512 --lib tests::prepared_peer::
       - name: Verify and retain paired SDK timings
         shell: bash

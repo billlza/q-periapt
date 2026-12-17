@@ -25,7 +25,7 @@ with tempfile.TemporaryDirectory() as tmp:
     marker = '#include "src/poly_k.c"'
     if source.count(marker) != 1:
         raise ValueError("unexpected SCU")
-    extra = '\n#if MLK_CONFIG_PARAMETER_SET == 768\n#include "prepared_peer.h"\n#endif'
+    extra = '\n#if MLK_CONFIG_PARAMETER_SET == 768\n#include "prepared_peer.h"\n#include "portable_one_shot.h"\n#endif'
     (out / "mlkem_native.c").write_text(source.replace(marker, marker + extra))
     command = ["clang", "-std=c99", "-pedantic-errors", "-Wall", "-Wextra", "-Werror",
                "-Wconversion", "-Wsign-conversion", "-Wshadow", "-Wpointer-arith",

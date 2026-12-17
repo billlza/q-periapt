@@ -60,7 +60,8 @@ class MlKemSourceProfilesTests(unittest.TestCase):
                     validate_mlkem_avx512_candidate(self.features, self.current, package_version=version)
 
     def test_every_sdk_source_byte_is_closed_including_tests_and_cpu_guard(self) -> None:
-        self.assertEqual(len(self.current), 31)
+        self.assertEqual(len(self.current), 32)
+        self.assertIn("src/portable_one_shot.h", self.current)
         self.assertTrue(any(name.startswith("src/chained/") for name in self.current))
         for name in self.current:
             with self.subTest(file=name):
@@ -114,6 +115,10 @@ class MlKemSourceProfilesTests(unittest.TestCase):
             {**features, "linux-x86_64-avx512": []},
             {**features, "prepared-peer": ["linux-x86_64-avx512"]},
             {**features, "default": ["prepared-peer"]},
+            {**features, "default": ["portable-one-shot"]},
+            {**features, "portable-one-shot": []},
+            {**features, "portable-one-shot": ["linux-x86_64-avx2"]},
+            {k: v for k, v in features.items() if k != "portable-one-shot"},
             {k: v for k, v in features.items() if k != "prepared-peer"},
             {**features, "default": ["linux-x86_64-avx512"]},
             {**features, "default": ["linux-x86_64-avx2"]},
@@ -143,6 +148,22 @@ class MlKemSourceProfilesTests(unittest.TestCase):
             for name, edges in manifest["features"].items():
                 if name != "prepared-peer":
                     self.assertFalse(any("prepared-peer" in edge for edge in edges))
+
+    def test_one_shot_only_forwards_the_explicit_feature(self) -> None:
+        feature = "portable-one-shot"
+        self.assertEqual(self.features[feature], ["prepared-peer"])
+        for crate, dependency in (
+            ("q-periapt-sdk", "q-periapt-backends"),
+            ("q-periapt-backends", "q-periapt-mlkem-native-sys"),
+        ):
+            manifest = tomllib.loads((ROOT / "crates" / crate / "Cargo.toml").read_text())
+            table = manifest["features"]
+            self.assertEqual(table[feature], [f"{dependency}/{feature}"])
+            self.assertEqual(table.get("default", []), [])
+            self.assertNotIn(feature, manifest["dependencies"][dependency].get("features", []))
+            for name, edges in table.items():
+                if name != feature:
+                    self.assertFalse(any(feature in edge for edge in edges))
 
     def test_linux_candidate_remains_opt_in_at_each_public_edge(self) -> None:
         avx2, avx512 = "linux-x86_64-avx2", "linux-x86_64-avx512"

@@ -55,13 +55,12 @@ int QPN_MLKEM_BRIDGE(768_prepare_peer)(uint8_t out[6176], const uint8_t ek[1184]
     return 0;
 }
 
-int QPN_MLKEM_BRIDGE(768_apply_peer)(uint8_t ct[1088], uint8_t ss[32],
-                                    const uint8_t in[6176], const uint8_t m[32])
+/* Both callers supply aligned public objects and a validated key digest.
+ * Only the prepared path crosses the opaque byte-storage boundary. */
+static int qpn_peer_encrypt(uint8_t ct[1088], uint8_t ss[32],
+                            const mlk_polymat *matrix, const mlk_polyvec *public_vector,
+                            const uint8_t digest[32], const uint8_t m[32])
 {
-    mlk_polymat matrix;
-    mlk_polyvec public_vector;
-    mlk_memcpy(&matrix, in, sizeof(matrix));
-    mlk_memcpy(&public_vector, in + 4608, sizeof(public_vector));
     struct {
         mlk_polyvec r, e1, u;
         mlk_poly v, e2, msg;
@@ -69,7 +68,7 @@ int QPN_MLKEM_BRIDGE(768_apply_peer)(uint8_t ct[1088], uint8_t ss[32],
         uint8_t input[64], kr[64];
     } w;
     mlk_memcpy(w.input, m, 32);
-    mlk_memcpy(w.input + 32, in + 6144, 32);
+    mlk_memcpy(w.input + 32, digest, 32);
     mlk_hash_g(w.kr, w.input, 64);
     mlk_poly_frommsg(&w.msg, m);
 #if defined(QPN_MLKEM_BUILD_PORTABLE) && UINTPTR_MAX == UINT64_MAX
@@ -79,8 +78,8 @@ int QPN_MLKEM_BRIDGE(768_apply_peer)(uint8_t ct[1088], uint8_t ss[32],
 #endif
     mlk_polyvec_ntt(&w.r);
     mlk_polyvec_mulcache_compute(&w.cache, &w.r);
-    MLK_ADD_PARAM_SET(mlk_matvec_mul)(&w.u, &matrix, &w.r, &w.cache);
-    mlk_polyvec_basemul_acc_montgomery_cached(&w.v, &public_vector, &w.r, &w.cache);
+    MLK_ADD_PARAM_SET(mlk_matvec_mul)(&w.u, matrix, &w.r, &w.cache);
+    mlk_polyvec_basemul_acc_montgomery_cached(&w.v, public_vector, &w.r, &w.cache);
 #if defined(QPN_MLKEM_BUILD_PORTABLE) && UINTPTR_MAX == UINT64_MAX
     for (unsigned i = 0; i < MLKEM_K; ++i)
         qpn_peer_inverse(w.u.vec[i].coeffs);
@@ -104,6 +103,16 @@ int QPN_MLKEM_BRIDGE(768_apply_peer)(uint8_t ct[1088], uint8_t ss[32],
     mlk_memcpy(ss, w.kr, 32);
     mlk_zeroize(&w, sizeof(w));
     return 0;
+}
+
+int QPN_MLKEM_BRIDGE(768_apply_peer)(uint8_t ct[1088], uint8_t ss[32],
+                                    const uint8_t in[6176], const uint8_t m[32])
+{
+    mlk_polymat matrix;
+    mlk_polyvec public_vector;
+    mlk_memcpy(&matrix, in, sizeof(matrix));
+    mlk_memcpy(&public_vector, in + 4608, sizeof(public_vector));
+    return qpn_peer_encrypt(ct, ss, &matrix, &public_vector, in + 6144, m);
 }
 
 /* Only the baseline build provides the common SHA3-256 entry points.
