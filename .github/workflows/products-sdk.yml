@@ -78,7 +78,7 @@ jobs:
           cmp A/crates/q-periapt-sdk/Cargo.toml B/crates/q-periapt-sdk/Cargo.toml
           cmp A/Cargo.lock B/Cargo.lock
           diff -qr A/crates/q-periapt-sdk B/crates/q-periapt-sdk
-          diff -qr -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
+          diff -qr -x peer_inverse.h -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
           n=crates/q-periapt-mlkem-native-sys/src
           sha256sum {A,B}/$n/{peer_inverse,prepared_peer}.h
           (cd B && python3 -B -W error -m unittest discover -s artifact -p test_mlkem_source_profiles.py)
