@@ -71,7 +71,6 @@ jobs:
           sha256sum --check "$out/binaries.sha256"
           python3 -ISB research/mlkem-forward-ntt/peer-sdk/check.py . | tee "$out/combined-check"
           cargo test --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-backends -p q-periapt-sdk --features portable-one-shot,prepared-peer | tee "$out/tests.log"
-          cargo test --release --locked -p q-periapt-mlkem-native-sys --features portable-one-shot,linux-x86_64-avx512 | tee "$out/dispatch.log"
           cargo clippy --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-sdk --all-targets --features portable-one-shot,prepared-peer -- -D warnings
           cmp "$header" "$e/candidate.h"
           cp "$RUNNER_TEMP/baseline.h" "$header"
@@ -116,3 +115,85 @@ jobs:
           path: ${{ runner.temp }}/portable-sdk
           if-no-files-found: error
           retention-days: 90
+  dispatch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [a, b, c]
+    outputs:
+      a: ${{ steps.check.outputs.a }}
+      b: ${{ steps.check.outputs.b }}
+      c: ${{ steps.check.outputs.c }}
+    steps:
+      - id: cpu
+        name: Record the native runner feature set
+        shell: bash
+        run: |
+          set -euo pipefail
+          lscpu
+          for flag in avx2 bmi2 avx512f avx512dq avx512bw avx512vl avx512vbmi avx512_vbmi2; do
+            if ! grep -qw "$flag" /proc/cpuinfo; then
+              echo "Runner lacks $flag. Native evidence is still required on a qualified runner."
+              exit 0
+            fi
+          done
+          echo "native=true" >> "$GITHUB_OUTPUT"
+      - if: steps.cpu.outputs.native == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - if: steps.cpu.outputs.native == 'true'
+        uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - id: check
+        name: Require both native differential suites on an admitted runner
+        if: steps.cpu.outputs.native == 'true'
+        shell: bash
+        env:
+          SLOT: ${{ matrix.slot }}
+          RUSTFLAGS: -D warnings
+          CARGO_NET_RETRY: '6'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          e=research/mlkem-forward-ntt/peer-sdk/quad-forward
+          python3 -ISB "$e/build.py" .
+          git diff --exit-code HEAD
+          header=crates/q-periapt-mlkem-native-sys/src/portable_one_shot.h
+          cmp "$header" "$e/control.h"
+          cp "$e/candidate.h" "$header"
+          for cc in gcc clang; do
+            "$cc" --version
+            CC="$cc" CARGO_TARGET_DIR="$RUNNER_TEMP/target-$cc" cargo test --release --locked -p q-periapt-mlkem-native-sys --features portable-one-shot,linux-x86_64-avx512 | tee "$RUNNER_TEMP/$cc.log"
+            for k in 512 768 1024; do
+              grep -Fx "test raw::chained_${k}::matches_portable_bytes_and_failures ... ok" "$RUNNER_TEMP/$cc.log"
+            done
+          done
+          cmp "$header" "$e/candidate.h"
+          cp "$e/control.h" "$header"
+          git diff --exit-code HEAD
+          echo "$SLOT=passed" >> "$GITHUB_OUTPUT"
+  require-dispatch:
+    needs: dispatch
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require at least one complete pair and no failed jobs
+        env:
+          STATUS: ${{ needs.dispatch.result }}
+          A: ${{ needs.dispatch.outputs.a }}
+          B: ${{ needs.dispatch.outputs.b }}
+          C: ${{ needs.dispatch.outputs.c }}
+        run: |
+          set -eu
+          test "$STATUS" = success
+          test "$A" = passed || test "$B" = passed || test "$C" = passed
