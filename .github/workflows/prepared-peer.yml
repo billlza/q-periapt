@@ -76,11 +76,12 @@ jobs:
         run: |
           cargo test --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-backends -p q-periapt-sdk --features portable-one-shot
           cargo clippy --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features portable-one-shot --all-targets -- -D warnings
-      - name: Verify the x86 runtime dispatch path
-        if: matrix.runner == 'ubuntu-24.04'
+      - name: Check the native ARM public decode and feature unification
+        if: matrix.runner == 'ubuntu-24.04-arm' || matrix.runner == 'macos-26'
         run: |
-          cargo test --locked --release -p q-periapt-mlkem-native-sys --features portable-one-shot,linux-x86_64-avx512
-          cargo test --locked --release -p q-periapt-sdk --features prepared-peer,linux-x86_64-avx512 --lib tests::prepared_peer::
+          cargo test --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-backends -p q-periapt-sdk --features aarch64-one-shot
+          cargo test --release --locked -p q-periapt-mlkem-native-sys --features aarch64-one-shot,portable-one-shot
+          cargo clippy --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features aarch64-one-shot --all-targets -- -D warnings
       - name: Verify and retain paired SDK timings
         shell: bash
         env:
@@ -103,3 +104,82 @@ jobs:
           name: sdk-peers-${{ matrix.runner }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/results/
           if-no-files-found: error
+
+  # Hosted x86 CPUs vary. A slot without the required features cannot attest
+  # to the native path. Keep the actual runtime checks in the Rust tests.
+  dispatch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        slot: [a, b, c]
+    outputs:
+      a: ${{ steps.check.outputs.a }}
+      b: ${{ steps.check.outputs.b }}
+      c: ${{ steps.check.outputs.c }}
+    steps:
+      - id: cpu
+        name: Record the native runner feature set
+        shell: bash
+        run: |
+          set -euo pipefail
+          lscpu
+          for flag in xsave avx ssse3 sse4_1 popcnt avx2 bmi2 avx512f avx512dq avx512bw avx512vl avx512vbmi avx512_vbmi2; do
+            if ! grep -qw "$flag" /proc/cpuinfo; then
+              echo "Runner lacks $flag. Native evidence is still required on a qualified runner."
+              exit 0
+            fi
+          done
+          echo "native=true" >> "$GITHUB_OUTPUT"
+      - if: steps.cpu.outputs.native == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - if: steps.cpu.outputs.native == 'true'
+        uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - id: check
+        name: Require both native differential suites on an admitted runner
+        if: steps.cpu.outputs.native == 'true'
+        shell: bash
+        env:
+          SLOT: ${{ matrix.slot }}
+          CARGO_HTTP_MULTIPLEXING: "false"
+          RUSTFLAGS: -D warnings
+          CARGO_NET_RETRY: '6'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          cargo test --locked --release -p q-periapt-mlkem-native-sys --features portable-one-shot,aarch64-one-shot,linux-x86_64-avx512 | tee "$RUNNER_TEMP/dispatch.log"
+          for tier in avx2 chained; do
+            for k in 512 768 1024; do
+              grep -Fx "test raw::${tier}_${k}::matches_portable_bytes_and_failures ... ok" "$RUNNER_TEMP/dispatch.log"
+            done
+          done
+          cargo test --locked --release -p q-periapt-sdk --features prepared-peer,linux-x86_64-avx512 --lib tests::prepared_peer:: | tee "$RUNNER_TEMP/peers.log"
+          grep -Fx "test tests::prepared_peer::compact_release_roundtrip_identifies_bound_provider ... ok" "$RUNNER_TEMP/peers.log"
+          git diff --exit-code HEAD
+          echo "$SLOT=passed" >> "$GITHUB_OUTPUT"
+  require-dispatch:
+    needs: dispatch
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require the full dispatch and SDK tests on at least one native runner
+        env:
+          STATUS: ${{ needs.dispatch.result }}
+          A: ${{ needs.dispatch.outputs.a }}
+          B: ${{ needs.dispatch.outputs.b }}
+          C: ${{ needs.dispatch.outputs.c }}
+        run: |
+          set -eu
+          test "$STATUS" = success
+          test "$A" = passed || test "$B" = passed || test "$C" = passed

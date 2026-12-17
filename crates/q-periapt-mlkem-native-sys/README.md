@@ -29,10 +29,17 @@ is required. The active ID for this configuration is
 On other targets and in AVX2 or AVX-512 dispatch builds, the original
 implementation takes precedence. Verify the active ID before measuring.
 
-The bridge unpacks the public vector once and checks all 768 coefficients
-before using them. For each 12-bit coefficient x, bit 12 of x + 767 is set
-exactly when x is at least 3329. The check covers only the vector. The
-last 32 bytes are the seed for the transposed public matrix. The arithmetic, noise sampling,
+On `aarch64-unknown-linux-gnu` and `aarch64-apple-darwin`, enable
+`aarch64-one-shot` to keep native arithmetic and the platform FIPS 202
+assembly. The native ID gains the suffix `+qp-768-one-shot`. This feature
+is off by default. Android and iOS keep their existing implementations.
+
+Both bridges unpack the public vector once and check all 768 coefficients
+before using them. In portable C, bit 12 of x + 767 is set exactly when
+the 12-bit coefficient x is at least 3329. The ARM code reads 48 groups
+of 24 bytes, restores the even and odd coefficients in order and checks
+that their maximum is below 3329. The last 32 bytes are the seed for the
+transposed public matrix in both cases. The arithmetic, noise sampling,
 encoding and workspace cleanup are shared with prepared encapsulation.
 Key generation, decapsulation and the 512 and 1024 parameter sets keep
 their upstream entry points. The candidate still needs binary timing

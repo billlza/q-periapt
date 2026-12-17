@@ -28,6 +28,23 @@ fn implementation_identity_is_exact() {
             not(qpn_mlkem_x86_dispatch)
         ))
     );
+    let arm_candidate = cfg!(all(
+        feature = "aarch64-one-shot",
+        target_arch = "aarch64",
+        any(
+            all(
+                target_os = "linux",
+                target_env = "gnu",
+                target_vendor = "unknown"
+            ),
+            all(target_os = "macos", target_vendor = "apple")
+        )
+    ));
+    assert_eq!(
+        IMPLEMENTATION_ID.starts_with("mlkem-native-2.1.0/aarch64-")
+            && IMPLEMENTATION_ID.ends_with("+qp-768-one-shot"),
+        arm_candidate
+    );
     #[cfg(not(qpn_mlkem_x86_dispatch))]
     assert!(matches!(
         IMPLEMENTATION_ID,
@@ -35,6 +52,8 @@ fn implementation_identity_is_exact() {
             | "mlkem-native-2.1.0/portable-c+qp-768-one-shot"
             | "mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar"
             | "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a"
+            | "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a+qp-768-one-shot"
+            | "mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar+qp-768-one-shot"
     ));
     #[cfg(not(qpn_mlkem_x86_dispatch))]
     assert_eq!(active_implementation_id(), IMPLEMENTATION_ID);
@@ -71,7 +90,33 @@ fn implementation_identity_is_exact() {
     }
 }
 
-#[cfg(feature = "portable-one-shot")]
+#[cfg(feature = "aarch64-one-shot")]
+#[test]
+fn every_public_coefficient_checks_the_modulus() -> Result<(), Error> {
+    for pos in 0..768 {
+        let start = 3 * (pos / 2);
+        for value in [0_u32, 3328, 3329, 4095] {
+            let mut pk = [0_u8; 1184];
+            let encoded = (value << (12 * (pos % 2))).to_le_bytes();
+            invariant(pk.get_mut(start..start + 3))?.copy_from_slice(invariant(encoded.get(..3))?);
+            let (mut ct, mut ss) = ([0xa5; 1088], [0xa5; 32]);
+            let result = MlKem768::encapsulate_derand(&pk, &[1; 32], &mut ct, &mut ss);
+            if value < 3329 {
+                result?;
+                let prepared = PreparedPublicKey768::new(&pk)?;
+                let (mut other_ct, mut other_ss) = ([0; 1088], [0; 32]);
+                prepared.encapsulate_derand(&[1; 32], &mut other_ct, &mut other_ss)?;
+                assert!(ct == other_ct && ss == other_ss);
+            } else {
+                assert_eq!(result, Err(Error::InvalidPublicKey));
+                assert!(all_zero(&ct) && all_zero(&ss));
+            }
+        }
+    }
+    Ok(())
+}
+
+#[cfg(any(feature = "portable-one-shot", feature = "aarch64-one-shot"))]
 #[test]
 fn fresh_and_expanded_recipients_match() -> Result<(), Error> {
     let mut pk = [0u8; 1184];

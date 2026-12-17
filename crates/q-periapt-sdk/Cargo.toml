@@ -16,6 +16,7 @@ workspace = true
 
 [features]
 portable-one-shot = ["q-periapt-backends/portable-one-shot"]
+aarch64-one-shot = ["q-periapt-backends/aarch64-one-shot"]
 prepared-peer = ["q-periapt-backends/prepared-peer", "dep:curve25519-dalek", "dep:subtle"]
 linux-x86_64-avx2 = ["q-periapt-backends/linux-x86_64-avx2"]
 linux-x86_64-avx512 = ["q-periapt-backends/linux-x86_64-avx512"]
