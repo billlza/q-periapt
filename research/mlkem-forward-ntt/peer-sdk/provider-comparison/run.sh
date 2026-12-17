@@ -16,7 +16,7 @@ export CARGO_TARGET_DIR="$temp/target"
 case "$(rustc -vV | awk '/^host:/ {print $2}')" in
     aarch64-apple-darwin) profiles=(apple) ;;
     aarch64-unknown-linux-gnu) profiles=(linux-arm) ;;
-    x86_64-unknown-linux-gnu) profiles=(portable opt) ;;
+    x86_64-unknown-linux-gnu) profiles=(opt portable) ;;
     *) exit 1 ;;
 esac
 for mode in "${profiles[@]}"; do
