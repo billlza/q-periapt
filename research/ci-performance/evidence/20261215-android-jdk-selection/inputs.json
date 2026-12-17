@@ -1,0 +1,45 @@
+{
+  "base_sha": "85f689e1c11a00ad39fb54002f4ebdb57ea6ebb9",
+  "base_tree": "44e66c2b4dd800f2adb4aafe848a6f2dcfb6020e",
+  "patch_sha256": "5b7740c8b701be8b0a61588e623134e9a916ba7f0940d3326fc2b6b561c33d4b",
+  "candidate_sources": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "original_blob": "03039928b56c876097d0d30ec785ef59c410094b",
+      "candidate_blob": "0c664c72ac0cb3974590899f7f559451d40bf4f2",
+      "sha256": "f3cdcf2aecf3a6fa153ca664f48fdd9652a41be5ada95fbd741084a88ef082ab"
+    },
+    {
+      "path": "artifact/android_gradle_cache.py",
+      "original_blob": "639f29094a9291bcdbcb2a7e705abcfe88600e1e",
+      "candidate_blob": "a986e84148f35204ea86a6806b82e45324127fc0",
+      "sha256": "01c1574705582299d74afda7cff4d2ec07f2c797b9245348d2e361c0ba1f4187"
+    },
+    {
+      "path": "artifact/test_android_gradle_cache.py",
+      "original_blob": "a1f3fb18fb8323bf93f3d19b263c731c6614dc34",
+      "candidate_blob": "29a7c8df9b151761f7363dbfef1bbe9885393dcc",
+      "sha256": "2a29e34936120c20eb599c92725cd548e5c209551b84e989da0855765784c635"
+    },
+    {
+      "path": "artifact/test_proof_to_byte_release.py",
+      "original_blob": "0c4988f8a7b4d99bd3a5bce94bb8e3293fba72f9",
+      "candidate_blob": "d0ff6273a78112dd18a0d3b1b555d235314d3749",
+      "sha256": "3c9b4f6663e00630d780076a12d8261380233a2ed447a0dbdd6676e5abbb941f"
+    }
+  ],
+  "python": {
+    "version": "CPython 3.14.7",
+    "sha256": "1747426f232ecbe022fc83eef7e56ccedcb9841c3acea82c43f1f6a013c05027"
+  },
+  "gradle": {
+    "version": "9.7.1",
+    "sha256": "acd53f1edaf02f1a8ff99879f8a34b302661a057d9b063ae9e35b552f804d20a"
+  },
+  "jdk": {
+    "version": "Temurin JDK 21.0.13.1+2",
+    "sha256": "bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e",
+    "release_sha256": "6e5af5fd8dd18811f37933a8f9be2d27ef64884b32f6f63a1df24d7a6c1299e0"
+  },
+  "platform": "Linux x86_64"
+}
