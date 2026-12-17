@@ -115,18 +115,16 @@ fn send_batch(rt: &Runtime, pk: &PublicKey, contexts: &[&[u8]]) -> Result<Vec<En
 }
 ```
 
-- `Compact` retains 20,480 bytes of extended points on the measured 64-bit target. Its setup is cheaper and it performs more work for each call.
+- `Compact` retains 20,480 bytes of projective Niels points. It uses fixed-width arithmetic and scans all eight entries in each row.
 - `Full` uses Dalek's 30,720-byte fixed-base table. The existing `peer.precompute_x25519()?` selects this mode. Use it for high reuse after measuring the break-even point on your platform.
 - Omitting both calls keeps ordinary X25519 and prepares only ML-KEM. This saves table storage and construction.
 
-For a rough starting point, the [Linux SDK measurements](https://github.com/billlza/q-periapt/actions/runs/49770279440)
-included setup and fresh OS randomness. On both tested hosts, two encapsulations
-favoured preparing only ML-KEM, eight favoured Compact and 512 favoured Full.
-These are sampled batch sizes. Measure the expected reuse count on your own
-target before choosing a table. Do not extend a key's lifetime to reach a
-faster batch size.
+Measure setup and encapsulation together on the target host. The earlier
+[Linux SDK measurements](https://github.com/billlza/q-periapt/actions/runs/49770279440)
+used a different Compact kernel. Do not extend a key's lifetime to reach
+a faster batch size.
 
-Both calls return true when the requested table is installed. A false result indicates that the Montgomery coordinate has no Edwards lift. The peer then uses its ordinary X25519 operation. An invalid small-order lift returns an error. Repeating a choice reuses the allocation. Changing the choice replaces it. The compact implementation is experimental and awaits binary side-channel qualification.
+Both calls return true when the requested table is installed. A false result indicates that the Montgomery coordinate has no Edwards lift. The peer then uses its ordinary X25519 operation. An invalid small-order lift returns an error. Repeating a choice reuses the allocation. Changing the choice replaces it. The [Compact checks](https://github.com/billlza/q-periapt/blob/8dfba430f1764665d17c33887bbc1506c6d8289c/research/mlkem-forward-ntt/peer-sdk/compact-dataflow/README.md) cover the selected scalar kernel in instrumented Linux release builds. Hardware timing depends on the target.
 
 Use `peer.ml_kem_implementation_id()` for the ML-KEM implementation bound to this key. Check `peer.x25519_precomputation()` for the table actually installed. A value of `None` means this peer uses ordinary X25519. These values are local diagnostics and do not change the wire format or authenticated policy.
 

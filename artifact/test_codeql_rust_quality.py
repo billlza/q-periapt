@@ -1802,8 +1802,9 @@ class CodeQLRustQualityTests(unittest.TestCase):
         tracked = codeql_rust_quality.tracked_rust_paths()
         pinned = codeql_rust_quality.pinned_archive_sources()
         self.assertEqual(len(pinned), 68)
-        self.assertEqual(len(tracked - pinned.keys()), 1202)
-        self.assertEqual(len(tracked), 1270)
+        self.assertEqual(len(tracked - pinned.keys()), 1203)
+        self.assertEqual(len(tracked), 1271)
+        self.assertIn("crates/q-periapt-sdk/src/prepared/compact.rs", tracked - pinned.keys())
         dispatcher = "crates/q-periapt-backends/examples/archive_dispatch.rs"
         self.assertIn(dispatcher, tracked - pinned.keys())
         umask_test = "services/q-periapt-policy-agent/tests/private_file_umask.rs"

@@ -80,12 +80,15 @@ static unsigned qpn_collect_public(int16_t r[256], unsigned n, const uint8_t *s,
 }
 
 #if defined(MLK_SYS_LITTLE_ENDIAN)
-/* Four independent public SHAKE states. Compilers can vectorize
- * across the four columns without ISA-specific source or extra flags.
- * The scalar loop is faster on the measured AArch64 targets. */
 #if defined(__linux__) && defined(__x86_64__) && defined(__SSE2__) && \
     defined(__GNUC__) && defined(__OPTIMIZE__) && !defined(__OPTIMIZE_SIZE__)
 #define QPN_BATCH_PUBLIC_MATRIX 1
+#elif defined(__linux__) && defined(__aarch64__) && defined(__GNUC__) && \
+    defined(__OPTIMIZE__) && !defined(__OPTIMIZE_SIZE__)
+#define QPN_SCALAR_KECCAK 1
+#endif
+
+#if defined(QPN_BATCH_PUBLIC_MATRIX) || defined(QPN_SCALAR_KECCAK)
 /* Keccak-f[1600] round constants, in the order used by mlkem-native. */
 static const uint64_t qpn_piota[24] = {
     UINT64_C(0x0000000000000001), UINT64_C(0x0000000000008082),
@@ -101,77 +104,93 @@ static const uint64_t qpn_piota[24] = {
     UINT64_C(0x8000000080008081), UINT64_C(0x8000000000008080),
     UINT64_C(0x0000000080000001), UINT64_C(0x8000000080008008)};
 
-/* a[x + 5*y][lane] holds position (x,y) of one independent state.
- * Rho and pi map (x,y) to (y, 2*x+3*y mod 5). Read all 25 positions
- * before chi updates the same lane. */
-static void qpn_parallel_permute(uint64_t a[25][4])
+/* Rho and pi map (x,y) to (y, 2*x+3*y mod 5). AArch64 uses a
+ * single state. On x86-64, four independent states share a round
+ * schedule, with no architecture-specific instructions required. */
+#if defined(QPN_BATCH_PUBLIC_MATRIX)
+#define QPN_WORD(i) a[i][lane]
+static inline __attribute__((always_inline)) void qpn_parallel_permute(uint64_t a[25][4])
+#else
+#define QPN_WORD(i) a[i]
+static void qpn_scalar_permute(uint64_t a[25])
+#endif
 {
+#if defined(QPN_SCALAR_KECCAK) && defined(__clang__)
+#pragma clang loop unroll_count(2)
+#endif
     for (unsigned rnd = 0; rnd < 24; ++rnd) {
-        for (unsigned lane = 0; lane < 4; ++lane) {
-            const uint64_t c0 = a[0][lane] ^ a[5][lane] ^ a[10][lane] ^ a[15][lane] ^ a[20][lane];
-            const uint64_t c1 = a[1][lane] ^ a[6][lane] ^ a[11][lane] ^ a[16][lane] ^ a[21][lane];
-            const uint64_t c2 = a[2][lane] ^ a[7][lane] ^ a[12][lane] ^ a[17][lane] ^ a[22][lane];
-            const uint64_t c3 = a[3][lane] ^ a[8][lane] ^ a[13][lane] ^ a[18][lane] ^ a[23][lane];
-            const uint64_t c4 = a[4][lane] ^ a[9][lane] ^ a[14][lane] ^ a[19][lane] ^ a[24][lane];
+#if defined(QPN_BATCH_PUBLIC_MATRIX)
+        for (unsigned lane = 0; lane < 4; ++lane)
+#endif
+        {
+            const uint64_t c0 = QPN_WORD(0) ^ QPN_WORD(5) ^ QPN_WORD(10) ^ QPN_WORD(15) ^ QPN_WORD(20);
+            const uint64_t c1 = QPN_WORD(1) ^ QPN_WORD(6) ^ QPN_WORD(11) ^ QPN_WORD(16) ^ QPN_WORD(21);
+            const uint64_t c2 = QPN_WORD(2) ^ QPN_WORD(7) ^ QPN_WORD(12) ^ QPN_WORD(17) ^ QPN_WORD(22);
+            const uint64_t c3 = QPN_WORD(3) ^ QPN_WORD(8) ^ QPN_WORD(13) ^ QPN_WORD(18) ^ QPN_WORD(23);
+            const uint64_t c4 = QPN_WORD(4) ^ QPN_WORD(9) ^ QPN_WORD(14) ^ QPN_WORD(19) ^ QPN_WORD(24);
             const uint64_t d0 = c4 ^ ((c1 << 1) | (c1 >> 63));
             const uint64_t d1 = c0 ^ ((c2 << 1) | (c2 >> 63));
             const uint64_t d2 = c1 ^ ((c3 << 1) | (c3 >> 63));
             const uint64_t d3 = c2 ^ ((c4 << 1) | (c4 >> 63));
             const uint64_t d4 = c3 ^ ((c0 << 1) | (c0 >> 63));
-            const uint64_t b0 = (a[0][lane] ^ d0);
-            const uint64_t b10 = (((a[1][lane] ^ d1) << 1) | ((a[1][lane] ^ d1) >> 63));
-            const uint64_t b20 = (((a[2][lane] ^ d2) << 62) | ((a[2][lane] ^ d2) >> 2));
-            const uint64_t b5 = (((a[3][lane] ^ d3) << 28) | ((a[3][lane] ^ d3) >> 36));
-            const uint64_t b15 = (((a[4][lane] ^ d4) << 27) | ((a[4][lane] ^ d4) >> 37));
-            const uint64_t b16 = (((a[5][lane] ^ d0) << 36) | ((a[5][lane] ^ d0) >> 28));
-            const uint64_t b1 = (((a[6][lane] ^ d1) << 44) | ((a[6][lane] ^ d1) >> 20));
-            const uint64_t b11 = (((a[7][lane] ^ d2) << 6) | ((a[7][lane] ^ d2) >> 58));
-            const uint64_t b21 = (((a[8][lane] ^ d3) << 55) | ((a[8][lane] ^ d3) >> 9));
-            const uint64_t b6 = (((a[9][lane] ^ d4) << 20) | ((a[9][lane] ^ d4) >> 44));
-            const uint64_t b7 = (((a[10][lane] ^ d0) << 3) | ((a[10][lane] ^ d0) >> 61));
-            const uint64_t b17 = (((a[11][lane] ^ d1) << 10) | ((a[11][lane] ^ d1) >> 54));
-            const uint64_t b2 = (((a[12][lane] ^ d2) << 43) | ((a[12][lane] ^ d2) >> 21));
-            const uint64_t b12 = (((a[13][lane] ^ d3) << 25) | ((a[13][lane] ^ d3) >> 39));
-            const uint64_t b22 = (((a[14][lane] ^ d4) << 39) | ((a[14][lane] ^ d4) >> 25));
-            const uint64_t b23 = (((a[15][lane] ^ d0) << 41) | ((a[15][lane] ^ d0) >> 23));
-            const uint64_t b8 = (((a[16][lane] ^ d1) << 45) | ((a[16][lane] ^ d1) >> 19));
-            const uint64_t b18 = (((a[17][lane] ^ d2) << 15) | ((a[17][lane] ^ d2) >> 49));
-            const uint64_t b3 = (((a[18][lane] ^ d3) << 21) | ((a[18][lane] ^ d3) >> 43));
-            const uint64_t b13 = (((a[19][lane] ^ d4) << 8) | ((a[19][lane] ^ d4) >> 56));
-            const uint64_t b14 = (((a[20][lane] ^ d0) << 18) | ((a[20][lane] ^ d0) >> 46));
-            const uint64_t b24 = (((a[21][lane] ^ d1) << 2) | ((a[21][lane] ^ d1) >> 62));
-            const uint64_t b9 = (((a[22][lane] ^ d2) << 61) | ((a[22][lane] ^ d2) >> 3));
-            const uint64_t b19 = (((a[23][lane] ^ d3) << 56) | ((a[23][lane] ^ d3) >> 8));
-            const uint64_t b4 = (((a[24][lane] ^ d4) << 14) | ((a[24][lane] ^ d4) >> 50));
-            a[0][lane] = b0 ^ ((~b1) & b2) ^ qpn_piota[rnd];
-            a[1][lane] = b1 ^ ((~b2) & b3);
-            a[2][lane] = b2 ^ ((~b3) & b4);
-            a[3][lane] = b3 ^ ((~b4) & b0);
-            a[4][lane] = b4 ^ ((~b0) & b1);
-            a[5][lane] = b5 ^ ((~b6) & b7);
-            a[6][lane] = b6 ^ ((~b7) & b8);
-            a[7][lane] = b7 ^ ((~b8) & b9);
-            a[8][lane] = b8 ^ ((~b9) & b5);
-            a[9][lane] = b9 ^ ((~b5) & b6);
-            a[10][lane] = b10 ^ ((~b11) & b12);
-            a[11][lane] = b11 ^ ((~b12) & b13);
-            a[12][lane] = b12 ^ ((~b13) & b14);
-            a[13][lane] = b13 ^ ((~b14) & b10);
-            a[14][lane] = b14 ^ ((~b10) & b11);
-            a[15][lane] = b15 ^ ((~b16) & b17);
-            a[16][lane] = b16 ^ ((~b17) & b18);
-            a[17][lane] = b17 ^ ((~b18) & b19);
-            a[18][lane] = b18 ^ ((~b19) & b15);
-            a[19][lane] = b19 ^ ((~b15) & b16);
-            a[20][lane] = b20 ^ ((~b21) & b22);
-            a[21][lane] = b21 ^ ((~b22) & b23);
-            a[22][lane] = b22 ^ ((~b23) & b24);
-            a[23][lane] = b23 ^ ((~b24) & b20);
-            a[24][lane] = b24 ^ ((~b20) & b21);
+            const uint64_t b0 = (QPN_WORD(0) ^ d0);
+            const uint64_t b10 = (((QPN_WORD(1) ^ d1) << 1) | ((QPN_WORD(1) ^ d1) >> 63));
+            const uint64_t b20 = (((QPN_WORD(2) ^ d2) << 62) | ((QPN_WORD(2) ^ d2) >> 2));
+            const uint64_t b5 = (((QPN_WORD(3) ^ d3) << 28) | ((QPN_WORD(3) ^ d3) >> 36));
+            const uint64_t b15 = (((QPN_WORD(4) ^ d4) << 27) | ((QPN_WORD(4) ^ d4) >> 37));
+            const uint64_t b16 = (((QPN_WORD(5) ^ d0) << 36) | ((QPN_WORD(5) ^ d0) >> 28));
+            const uint64_t b1 = (((QPN_WORD(6) ^ d1) << 44) | ((QPN_WORD(6) ^ d1) >> 20));
+            const uint64_t b11 = (((QPN_WORD(7) ^ d2) << 6) | ((QPN_WORD(7) ^ d2) >> 58));
+            const uint64_t b21 = (((QPN_WORD(8) ^ d3) << 55) | ((QPN_WORD(8) ^ d3) >> 9));
+            const uint64_t b6 = (((QPN_WORD(9) ^ d4) << 20) | ((QPN_WORD(9) ^ d4) >> 44));
+            const uint64_t b7 = (((QPN_WORD(10) ^ d0) << 3) | ((QPN_WORD(10) ^ d0) >> 61));
+            const uint64_t b17 = (((QPN_WORD(11) ^ d1) << 10) | ((QPN_WORD(11) ^ d1) >> 54));
+            const uint64_t b2 = (((QPN_WORD(12) ^ d2) << 43) | ((QPN_WORD(12) ^ d2) >> 21));
+            const uint64_t b12 = (((QPN_WORD(13) ^ d3) << 25) | ((QPN_WORD(13) ^ d3) >> 39));
+            const uint64_t b22 = (((QPN_WORD(14) ^ d4) << 39) | ((QPN_WORD(14) ^ d4) >> 25));
+            const uint64_t b23 = (((QPN_WORD(15) ^ d0) << 41) | ((QPN_WORD(15) ^ d0) >> 23));
+            const uint64_t b8 = (((QPN_WORD(16) ^ d1) << 45) | ((QPN_WORD(16) ^ d1) >> 19));
+            const uint64_t b18 = (((QPN_WORD(17) ^ d2) << 15) | ((QPN_WORD(17) ^ d2) >> 49));
+            const uint64_t b3 = (((QPN_WORD(18) ^ d3) << 21) | ((QPN_WORD(18) ^ d3) >> 43));
+            const uint64_t b13 = (((QPN_WORD(19) ^ d4) << 8) | ((QPN_WORD(19) ^ d4) >> 56));
+            const uint64_t b14 = (((QPN_WORD(20) ^ d0) << 18) | ((QPN_WORD(20) ^ d0) >> 46));
+            const uint64_t b24 = (((QPN_WORD(21) ^ d1) << 2) | ((QPN_WORD(21) ^ d1) >> 62));
+            const uint64_t b9 = (((QPN_WORD(22) ^ d2) << 61) | ((QPN_WORD(22) ^ d2) >> 3));
+            const uint64_t b19 = (((QPN_WORD(23) ^ d3) << 56) | ((QPN_WORD(23) ^ d3) >> 8));
+            const uint64_t b4 = (((QPN_WORD(24) ^ d4) << 14) | ((QPN_WORD(24) ^ d4) >> 50));
+            QPN_WORD(0) = b0 ^ ((~b1) & b2) ^ qpn_piota[rnd];
+            QPN_WORD(1) = b1 ^ ((~b2) & b3);
+            QPN_WORD(2) = b2 ^ ((~b3) & b4);
+            QPN_WORD(3) = b3 ^ ((~b4) & b0);
+            QPN_WORD(4) = b4 ^ ((~b0) & b1);
+            QPN_WORD(5) = b5 ^ ((~b6) & b7);
+            QPN_WORD(6) = b6 ^ ((~b7) & b8);
+            QPN_WORD(7) = b7 ^ ((~b8) & b9);
+            QPN_WORD(8) = b8 ^ ((~b9) & b5);
+            QPN_WORD(9) = b9 ^ ((~b5) & b6);
+            QPN_WORD(10) = b10 ^ ((~b11) & b12);
+            QPN_WORD(11) = b11 ^ ((~b12) & b13);
+            QPN_WORD(12) = b12 ^ ((~b13) & b14);
+            QPN_WORD(13) = b13 ^ ((~b14) & b10);
+            QPN_WORD(14) = b14 ^ ((~b10) & b11);
+            QPN_WORD(15) = b15 ^ ((~b16) & b17);
+            QPN_WORD(16) = b16 ^ ((~b17) & b18);
+            QPN_WORD(17) = b17 ^ ((~b18) & b19);
+            QPN_WORD(18) = b18 ^ ((~b19) & b15);
+            QPN_WORD(19) = b19 ^ ((~b15) & b16);
+            QPN_WORD(20) = b20 ^ ((~b21) & b22);
+            QPN_WORD(21) = b21 ^ ((~b22) & b23);
+            QPN_WORD(22) = b22 ^ ((~b23) & b24);
+            QPN_WORD(23) = b23 ^ ((~b24) & b20);
+            QPN_WORD(24) = b24 ^ ((~b20) & b21);
         }
     }
 }
 
+#undef QPN_WORD
+#endif
+
+#if defined(QPN_BATCH_PUBLIC_MATRIX)
 /* The first three rate blocks supply 336 candidates per polynomial.
  * Save all 25 words for any stream needing an additional permutation. */
 static void qpn_public_block(mlk_polymat *out, const uint8_t rho[32], unsigned first)
@@ -229,7 +248,11 @@ static void qpn_public_matrix(mlk_polymat *out, const uint8_t rho[32])
         state[20] = UINT64_C(1) << 63;
         unsigned n = 0;
         do {
+#if defined(QPN_SCALAR_KECCAK)
+            qpn_scalar_permute(state);
+#else
             mlk_keccakf1600_permute(state);
+#endif
             n = qpn_collect_public(r, n, (const uint8_t *)state, MLK_XOF_RATE);
         } while (n < 256);
     }
@@ -312,19 +335,53 @@ static void qpn_peer_forward(mlk_polyvec *v)
 }
 
 /* In ML-KEM-768 the two noise distributions coincide. The portable
- * four-way SHAKE computes a discarded fourth output for nonces 0..2.
- * Reuse one aligned scratch area and sample precisely nonces 0..6.
- * Leave the native four-way implementations on their original schedule. */
+ * path consumes only nonces 0..6. SHAKE256 absorbs 33 bytes, so byte
+ * 33 holds the suffix and byte 135 the final bit. The 128 output bytes
+ * for eta=2 require one permutation. Wipe all sampler scratch storage. */
 #if MLKEM_K != 3 || MLKEM_ETA1 != 2 || MLKEM_ETA2 != 2
 #error The prepared sampler requires ML-KEM-768
 #endif
 static void qpn_peer_noise(mlk_polyvec *r, mlk_polyvec *e1, mlk_poly *e2,
                            const uint8_t seed[MLKEM_SYMBYTES])
 {
-    MLK_ALIGN uint8_t extkey[MLKEM_SYMBYTES + 1];
-    MLK_ALIGN uint8_t buf[MLKEM_ETA1 * MLKEM_N / 4];
     mlk_poly *const out[7] = {&r->vec[0], &r->vec[1], &r->vec[2],
                               &e1->vec[0], &e1->vec[1], &e1->vec[2], e2};
+#if defined(QPN_BATCH_PUBLIC_MATRIX)
+    /* SHAKE256(seed || nonce, 128). Each input and its padding fit
+     * in a single 136-byte rate block. The second group has three
+     * outputs. Do not write the fourth lane to a polynomial. */
+    MLK_ALIGN uint64_t a[25][4];
+    MLK_ALIGN uint64_t block[16];
+    for (unsigned first = 0; first < 7; first += 4) {
+        mlk_memcpy(block, seed, 32);
+        for (unsigned u = 0; u < 4; ++u) {
+            for (unsigned j = 0; j < 4; ++j) a[j][u] = block[j];
+            a[4][u] = 0x1f00u | (first + u);
+            for (unsigned j = 5; j < 25; ++j) a[j][u] = 0;
+            a[16][u] = UINT64_C(1) << 63;
+        }
+        qpn_parallel_permute(a);
+        for (unsigned u = 0; u < 4 && first + u < 7; ++u) {
+            for (unsigned j = 0; j < 16; ++j) block[j] = a[j][u];
+            MLK_ADD_PARAM_SET(mlk_poly_cbd_eta1)(out[first + u], (const uint8_t *)block);
+        }
+    }
+    mlk_zeroize(block, sizeof(block));
+    mlk_zeroize(a, sizeof(a));
+#elif defined(QPN_SCALAR_KECCAK)
+    MLK_ALIGN uint64_t state[25];
+    for (unsigned i = 0; i < 7; ++i) {
+        mlk_memcpy(state, seed, 32);
+        state[4] = 0x1f00u | i;
+        for (unsigned j = 5; j < 25; ++j) state[j] = 0;
+        state[16] = UINT64_C(1) << 63;
+        qpn_scalar_permute(state);
+        MLK_ADD_PARAM_SET(mlk_poly_cbd_eta1)(out[i], (const uint8_t *)state);
+    }
+    mlk_zeroize(state, sizeof(state));
+#else
+    MLK_ALIGN uint8_t extkey[MLKEM_SYMBYTES + 1];
+    MLK_ALIGN uint8_t buf[MLKEM_ETA1 * MLKEM_N / 4];
     mlk_memcpy(extkey, seed, MLKEM_SYMBYTES);
     for (uint8_t i = 0; i < 7; ++i) {
         extkey[MLKEM_SYMBYTES] = i;
@@ -333,6 +390,7 @@ static void qpn_peer_noise(mlk_polyvec *r, mlk_polyvec *e1, mlk_poly *e2,
     }
     mlk_zeroize(buf, sizeof(buf));
     mlk_zeroize(extkey, sizeof(extkey));
+#endif
 }
 #endif
 typedef char qpn_matrix_size[(sizeof(mlk_polymat) == 4608) ? 1 : -1];

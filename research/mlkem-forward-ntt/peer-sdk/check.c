@@ -245,6 +245,22 @@ int main(void)
     }
     puts("PASS 2048 batches of complete permutations");
 #endif
+#ifdef QPN_SCALAR_KECCAK
+    uint64_t seed = UINT64_C(0xde597320f);
+    for (unsigned i = 0; i < 2048; ++i) {
+        uint64_t a[25], b[25];
+        for (unsigned j = 0; j < 25; ++j) {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            a[j] = b[j] = i == 0 ? 0 : seed;
+        }
+        qpn_reference_permute(a);
+        qpn_scalar_permute(b);
+        REQUIRE(memcmp(a, b, sizeof(a)) == 0);
+    }
+    puts("PASS 2048 scalar complete permutations");
+#endif
     REQUIRE(check_inverse() == 0);
     REQUIRE(check_public_collector() == 0);
     REQUIRE(check_public_expansion() == 0);
