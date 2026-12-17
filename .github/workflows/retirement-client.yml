@@ -28,7 +28,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "27ca31b1afb7fe418191a376bc5a2dbc8958dab0"
           test "$(git rev-parse HEAD^{tree})" = "a7461bae800e4367ad78cab2a64f4b71e352a7f1"
-          git rev-parse HEAD HEAD^{tree}
+          git rev-parse HEAD HEAD^{tree} | tee "$RUNNER_TEMP/retirement.log"
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
           toolchain: 1.98.1
@@ -74,7 +74,7 @@ jobs:
           export QPERIAPT_C_OWNER_CLIENT="$output/client"
           export QPERIAPT_EXPECTED_CONTINUITY_LIBRARY="$output/libq_periapt_continuity_c_consumer.so"
           test_name=c_retired_enrollment_preserves_complete_report_and_original_erasure_across_processes
-          cargo +1.98.1 test --locked --test retirement -- --exact "$test_name" --nocapture 2>&1 | tee "$RUNNER_TEMP/retirement.log"
+          cargo +1.98.1 test --locked --test retirement -- --exact "$test_name" --nocapture 2>&1 | tee -a "$RUNNER_TEMP/retirement.log"
           grep -Fx "test $test_name ... ok" "$RUNNER_TEMP/retirement.log"
           git -C "$root" diff --exit-code HEAD
           cd "$root"
