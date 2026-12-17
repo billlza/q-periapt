@@ -334,6 +334,22 @@ static void qpn_peer_forward(mlk_polyvec *v)
     }
 }
 
+#if (defined(QPN_SCALAR_KECCAK) || defined(QPN_BATCH_PUBLIC_MATRIX)) && !defined(__clang__)
+#define QPN_PEER_BYTE_CBD2 1
+/* Each byte supplies two consecutive eta=2 coefficients. Adjacent
+ * bit sums fit in their original two-bit fields. The two differences
+ * lie in [-2,2]. Process independent bytes with no indexed lookups. */
+static inline void qpn_peer_cbd2(int16_t p[256], const uint8_t buf[128])
+{
+    for (unsigned j = 0; j < 128; ++j) {
+        const unsigned x = buf[j];
+        const unsigned d = (x & 0x55u) + ((x >> 1) & 0x55u);
+        p[2*j] = (int16_t)((int)(d & 3u) - (int)((d >> 2) & 3u));
+        p[2*j+1] = (int16_t)((int)((d >> 4) & 3u) - (int)(d >> 6));
+    }
+}
+#endif
+
 /* In ML-KEM-768 the two noise distributions coincide. The portable
  * path consumes only nonces 0..6. SHAKE256 absorbs 33 bytes, so byte
  * 33 holds the suffix and byte 135 the final bit. The 128 output bytes
@@ -363,7 +379,11 @@ static void qpn_peer_noise(mlk_polyvec *r, mlk_polyvec *e1, mlk_poly *e2,
         qpn_parallel_permute(a);
         for (unsigned u = 0; u < 4 && first + u < 7; ++u) {
             for (unsigned j = 0; j < 16; ++j) block[j] = a[j][u];
+#if defined(QPN_PEER_BYTE_CBD2)
+            qpn_peer_cbd2(out[first + u]->coeffs, (const uint8_t *)block);
+#else
             MLK_ADD_PARAM_SET(mlk_poly_cbd_eta1)(out[first + u], (const uint8_t *)block);
+#endif
         }
     }
     mlk_zeroize(block, sizeof(block));
@@ -376,7 +396,11 @@ static void qpn_peer_noise(mlk_polyvec *r, mlk_polyvec *e1, mlk_poly *e2,
         for (unsigned j = 5; j < 25; ++j) state[j] = 0;
         state[16] = UINT64_C(1) << 63;
         qpn_scalar_permute(state);
+#if defined(QPN_PEER_BYTE_CBD2)
+        qpn_peer_cbd2(out[i]->coeffs, (const uint8_t *)state);
+#else
         MLK_ADD_PARAM_SET(mlk_poly_cbd_eta1)(out[i], (const uint8_t *)state);
+#endif
     }
     mlk_zeroize(state, sizeof(state));
 #else

@@ -222,8 +222,34 @@ static int check_encoded_boundaries(void)
     return 0;
 }
 
+#if defined(QPN_PEER_BYTE_CBD2)
+static int check_cbd2_bytes(void)
+{
+    uint8_t stream[128];
+    int16_t p[256];
+    /* Visit every byte at every offset. The reference reads one bit
+     * at a time, independently of the byte-parallel implementation. */
+    for (unsigned v = 0; v < 256; ++v) {
+        for (unsigned j = 0; j < 128; ++j)
+            stream[j] = (uint8_t)(v + 73u*j);
+        qpn_peer_cbd2(p, stream);
+        for (unsigned i = 0; i < 256; ++i) {
+            const unsigned x = (unsigned)stream[i/2] >> (4u * (i%2));
+            const int pos = (int)(x & 1u) + (int)((x >> 1) & 1u);
+            const int neg = (int)((x >> 2) & 1u) + (int)((x >> 3) & 1u);
+            REQUIRE(p[i] == pos - neg);
+        }
+    }
+    puts("PASS 256 byte values at 128 CBD2 offsets");
+    return 0;
+}
+#endif
+
 int main(void)
 {
+#if defined(QPN_PEER_BYTE_CBD2)
+    REQUIRE(check_cbd2_bytes() == 0);
+#endif
 #ifdef QPN_BATCH_PUBLIC_MATRIX
     uint64_t seed = UINT64_C(0xde597320f);
     for (unsigned i = 0; i < 2048; ++i) {
