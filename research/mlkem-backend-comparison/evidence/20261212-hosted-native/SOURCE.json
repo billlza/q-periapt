@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "repository": "billlza/q-periapt",
+  "pull_request_url": "https://github.com/billlza/q-periapt/pull/228",
+  "workflow_run_id": 49012690868,
+  "workflow_run_url": "https://github.com/billlza/q-periapt/actions/runs/49012690868",
+  "workflow_status": "completed",
+  "workflow_conclusion": "success",
+  "workflow_head_commit": "c558e7e3466716343b345cf7cbf71b4d0a1caba1",
+  "recorded_checkout_commit": "c2386bb14d5bbf6a9ce93eb945b1029dc9816994",
+  "exact_source_tree": "b49789547636823cf7de60c6f8b0a5be33cfa2a4",
+  "source_identity_verification": {
+    "workflow_head_and_recorded_checkout_resolve_to_exact_source_tree": true,
+    "unique_reported_input_files_verified_against_source_tree": 159,
+    "report_input_counts": {
+      "16634586820.zip/timings.json": 159,
+      "16634586820.zip/ubsan.json": 159,
+      "16634073536.zip/timings.json": 156,
+      "16634073536.zip/ubsan.json": 156
+    }
+  },
+  "retention_contract": "The downloaded ZIP bytes and both supplied audit metadata files are copied unchanged. ZIP members are neither edited nor repackaged.",
+  "artifacts": [
+    {
+      "artifact_id": 16634586820,
+      "artifact_name": "forward-ntt-native-avx512-1",
+      "retained_file": "16634586820.zip",
+      "size_in_bytes": 34409,
+      "sha256": "9b874dcf0f3009dce56d3810516f804d2b6222e178d0bf46448eed8af323cc4d",
+      "artifact_api_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16634586820",
+      "created_at": "2026-12-12T19:28:50Z",
+      "recorded_checkout_commit": "c2386bb14d5bbf6a9ce93eb945b1029dc9816994",
+      "recorded_source_tree": "b49789547636823cf7de60c6f8b0a5be33cfa2a4",
+      "zip_crc_verified": true,
+      "members": [
+        {
+          "path": "compiler.txt",
+          "size_in_bytes": 245,
+          "sha256": "3e8cc208c40f60832f67377aa1b03c3e7e858f20cd5d365464944700c0bd7ad1"
+        },
+        {
+          "path": "isa-probe.c",
+          "size_in_bytes": 1069,
+          "sha256": "95cff82c64db5a3db0137fc4592060a58c366113ba5eda675a3d88836c1c39e2"
+        },
+        {
+          "path": "cpuinfo.txt",
+          "size_in_bytes": 5580,
+          "sha256": "7f39893e22c379c1c33fbec3d9975373a1234c6e3c0516e2114790fee6776228"
+        },
+        {
+          "path": "native-features.json",
+          "size_in_bytes": 110,
+          "sha256": "a8eb5889da765c367319154136f4665e1a4ce58fd38e20372d081130ad1b2290"
+        },
+        {
+          "path": "revisions.txt",
+          "size_in_bytes": 82,
+          "sha256": "435b89471e3fe89b36afbbbb6932147cda399e4c81b3898d504482da854429ec"
+        },
+        {
+          "path": "timings.json",
+          "size_in_bytes": 113176,
+          "sha256": "b599181bd07c0f8d398613470a7f80d3766db0fe88d9dccdb6833e2416510197"
+        },
+        {
+          "path": "ubsan.json",
+          "size_in_bytes": 31790,
+          "sha256": "4d67953cfc9c17e39c8042084d649958e367b69fc718fc29d8520de72b7999cb"
+        }
+      ]
+    },
+    {
+      "artifact_id": 16634073536,
+      "artifact_name": "forward-ntt-linux-x86-64",
+      "retained_file": "16634073536.zip",
+      "size_in_bytes": 31361,
+      "sha256": "deede2efbafe2ca141e161b5d4c31dfdfa96dc9e3a53343e06f015cc3ed99fc6",
+      "artifact_api_url": "https://api.github.com/repos/billlza/q-periapt/actions/artifacts/16634073536",
+      "created_at": "2026-12-12T19:21:04Z",
+      "recorded_checkout_commit": "c2386bb14d5bbf6a9ce93eb945b1029dc9816994",
+      "recorded_source_tree": "b49789547636823cf7de60c6f8b0a5be33cfa2a4",
+      "zip_crc_verified": true,
+      "members": [
+        {
+          "path": "revisions.txt",
+          "size_in_bytes": 82,
+          "sha256": "435b89471e3fe89b36afbbbb6932147cda399e4c81b3898d504482da854429ec"
+        },
+        {
+          "path": "ubsan.json",
+          "size_in_bytes": 30462,
+          "sha256": "cf46fa10ab4b216eb4ffdb838b421fc979db3cfd648447bd56ffcc01af07b4ab"
+        },
+        {
+          "path": "timings.json",
+          "size_in_bytes": 101112,
+          "sha256": "3967968a2dd822ff4e9c79f387e67701ab58333efbd907739f1e4bf8b94f9dea"
+        }
+      ]
+    }
+  ],
+  "retained_metadata": [
+    {
+      "path": "forward-ntt-artifacts.json",
+      "size_in_bytes": 1367,
+      "sha256": "07f6c970ea4fa632115d0c9bb71b7744b871e030d10f9f31765da4792a19efb9",
+      "role": "Retained workflow/artifact metadata readback"
+    },
+    {
+      "path": "native-avx512-summary.json",
+      "size_in_bytes": 4720,
+      "sha256": "c3ef7d03967007abe4d2d236753d49e245f720367c1eec959cc9a1f374e78fbb",
+      "role": "Derived audit summary of the retained native timing and correctness reports; not a separate measurement"
+    }
+  ],
+  "native_observation": {
+    "reported_cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "scheduled_profile": "research-transpose-inplace",
+    "paired_kem_batches": 31,
+    "calls_per_kem_batch": 512,
+    "ratio_definition": "Median over paired batches of reference time divided by research-transpose-inplace time; greater than one favors the scheduled profile.",
+    "summary_recomputed_from_raw_batches": true,
+    "scope": "One hosted Intel runner observation, separate from the two prior AMD repetitions. Paired medians independently recomputed from retained raw batches; no confidence intervals calculated here."
+  },
+  "checksums": "SHA256SUMS covers every retained or generated file in this directory except SHA256SUMS itself."
+}

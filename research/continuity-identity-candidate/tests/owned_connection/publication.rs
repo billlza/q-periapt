@@ -98,8 +98,11 @@ fn invoke(
     id: Option<&str>,
     trace: &mut Vec<u8>,
 ) -> Result<String> {
-    let create =
-        |suffix: &str| create_private_file(&path.join(format!("successor-{operation}.{suffix}")));
+    let create = |suffix: &str| {
+        open_private_file(&path.join(format!("successor-{operation}.{suffix}")), true)
+    };
+    let mut stdout_file = create("stdout")?;
+    let mut stderr_file = create("stderr")?;
     let mut command = Command::new(client);
     command
         .arg("--witness")
@@ -114,17 +117,13 @@ fn invoke(
     }
     let mut child = OwnedChild(
         command
-            .stdout(Stdio::from(create("stdout")?))
-            .stderr(Stdio::from(create("stderr")?))
+            .stdout(Stdio::from(stdout_file.try_clone()?))
+            .stderr(Stdio::from(stderr_file.try_clone()?))
             .spawn()?,
     );
     let pid = child.0.id();
     let status = wait(&mut child)?;
-    let stderr_path = path.join(format!("successor-{operation}.stderr"));
-    if fs::metadata(&stderr_path)?.len() > 8192 {
-        return Err("publication diagnostics bound".into());
-    }
-    let stderr = fs::read(stderr_path)?;
+    let stderr = read_completed_log(&mut stderr_file, 8192)?;
     if !status.success() || !stderr.is_empty() {
         return Err(format!(
             "successor publication {operation}: {status}; {}",
@@ -132,7 +131,11 @@ fn invoke(
         )
         .into());
     }
-    let stdout = String::from_utf8(read(path, &format!("successor-{operation}.stdout"), 8192)?)?;
+    let stdout = read_completed_log(&mut stdout_file, 8192)?;
+    if stdout.is_empty() {
+        return Err("invalid configured file size".into());
+    }
+    let stdout = String::from_utf8(stdout)?;
     trace.extend_from_slice(format!("{operation} {pid}\n").as_bytes());
     Ok(stdout)
 }

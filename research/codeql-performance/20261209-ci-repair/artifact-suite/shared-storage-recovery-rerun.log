@@ -1,0 +1,13 @@
+test_missing_incomplete_or_wrong_mode_results_are_rejected (test_continuity_recovery_shared_storage.SharedStorageRecoveryProfileTests.test_missing_incomplete_or_wrong_mode_results_are_rejected) ... ok
+test_model_scope_and_archive_changes_cannot_reuse_the_checkpoint (test_continuity_recovery_shared_storage.SharedStorageRecoveryProfileTests.test_model_scope_and_archive_changes_cannot_reuse_the_checkpoint) ... ok
+test_older_or_swapped_witnesses_cannot_substitute_for_shared_owner_execution (test_continuity_recovery_shared_storage.SharedStorageRecoveryProfileTests.test_older_or_swapped_witnesses_cannot_substitute_for_shared_owner_execution) ... ok
+test_real_certificates_require_the_complete_three_group_inventory (test_continuity_recovery_shared_storage.SharedStorageRecoveryProfileTests.test_real_certificates_require_the_complete_three_group_inventory) ... ok
+test_same_named_theorems_do_not_make_another_model_certificate_acceptable (test_continuity_recovery_shared_storage.SharedStorageRecoveryProfileTests.test_same_named_theorems_do_not_make_another_model_certificate_acceptable) ... ok
+test_shared_storage_failure_retains_its_identity_and_stops_before_witnesses (test_continuity_recovery_shared_storage.SharedStorageRecoveryProfileTests.test_shared_storage_failure_retains_its_identity_and_stops_before_witnesses) ... ok
+test_shared_storage_keeps_the_existing_small_input_and_resource_bounds (test_continuity_recovery_shared_storage.SharedStorageRecoveryProfileTests.test_shared_storage_keeps_the_existing_small_input_and_resource_bounds) ... Replaying positive property 1/20: traffic_key_derivation_requires_prior_root
+ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.068s
+
+OK

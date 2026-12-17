@@ -4,13 +4,18 @@ The CodeQL source census at integration commit `0e2ca2d79ab0000bed79130cec97b311
 
 The isolated `services/q-periapt-policy-agent/tests/private_file_umask.rs` integration test adds one current source. The 0.2.1 census adds fourteen CLI and host-storage Rust files, including the private report staging implementation and its native access regression. It covers 1,188 current files and the same 68 archived snapshots, for a total of 1,256. The Windows cross-compiler builds the CLI binary's unit-test harness with all features. Native Windows Server and macOS execute its report tests.
 
-`codeql_rust_quality.py` pins the exact five `SOURCE_PINS.json` manifests. Each manifest binds every listed file by original path, byte length, SHA-256 and Git blob identity. Inventory admission checks those identities before extraction and again when publication validates current checkout bytes. On the 0.3.0 development branch, ordered close, anchor store operations and commit-sync tests add eight current files. The complete 1,264-file extraction requirement and its zero-diagnostic/integrity checks remain in force.
+`codeql_rust_quality.py` pins the exact five `SOURCE_PINS.json` manifests. Each manifest binds every listed file by original path, byte length, SHA-256 and Git blob identity. Inventory admission checks those identities before extraction and again when publication validates current checkout bytes. The 0.3.0 development branch contains 1,201 current Rust files, including the installed-owner wait helper and its independent diagnostic test, and the same 68 archived snapshots. The complete 1,269-file extraction requirement and its zero-diagnostic/integrity checks remain in force.
 
 The raw macro census retains every snapshot entity and its unresolved state. Paired coverage reports their expanded and unresolved counts separately; only current source macros participate in executable target coverage. A snapshot cannot be admitted as a compiler input, cover an active-source failure, or supply the current-source macro sentinel.
 
 For each table, the retained path is `paper/continuity/artifacts/bootstrap/<packet>/source/` followed by the original path in its first column. The source commit is the historical identity from that packet, not the current build commit.
 
 ## File loading for the pinned Rust extractor
+
+Current production uses the [CodeQL 2.27.7 security release](https://github.com/github/codeql-cli-binaries/releases/tag/v2.27.7)
+with the same Rust 1.99.0 extractor toolchain and query pack 0.1.48. This branch
+retains 1,201 current sources and the 68 bootstrap snapshots. The account below
+preserves the original file-loading qualification and its recorded tool versions.
 
 The Rust 2.27.2 extractor uses rust-analyzer 0.0.352 to load Cargo package file
 roots. The producer explicitly includes this reviewed bootstrap archive directory

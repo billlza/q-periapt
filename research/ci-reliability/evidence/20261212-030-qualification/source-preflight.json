@@ -1,0 +1,57 @@
+{
+  "caller_hash_counts": {
+    ".github/workflows/ci.yml": 1,
+    ".github/workflows/codeql.yml": 2
+  },
+  "fixed_source_census_constants": [
+    1199,
+    68,
+    1267
+  ],
+  "macos_llvm_tools_admission_present": true,
+  "materialized_selected_count": 1506,
+  "materialized_selection_sha256": "00fa09b257d5fb900385d549cef5c2593f2487472e075bb631ebc9d85233e3d7",
+  "proof_input_map_count": 256,
+  "ql_recompile_reason": "All four queries and their dependency pack/lock are byte-identical to the already compiled qualified main source.",
+  "ql_recompiled": false,
+  "query_and_pack_bytes": {
+    "artifact/codeql-rust-quality/ExtractedPaths.ql": {
+      "byte_identical_to_previous_compiled_source": true,
+      "sha256": "c3e7bc8285c0ce03b1100626d1fd31f6e3721819f564d9d9e0e7d5d10f7c026f"
+    },
+    "artifact/codeql-rust-quality/MacroCalls.ql": {
+      "byte_identical_to_previous_compiled_source": true,
+      "sha256": "2f24bfac0d0dcacacd5e960400afd905e0c070510d83845cd9079273a63be29b"
+    },
+    "artifact/codeql-rust-quality/Metrics.ql": {
+      "byte_identical_to_previous_compiled_source": true,
+      "sha256": "1c85c41fd12beb0574fda331e869ea7349988fddedcaa95123181682413689e7"
+    },
+    "artifact/codeql-rust-quality/UnresolvedMacros.ql": {
+      "byte_identical_to_previous_compiled_source": true,
+      "sha256": "2501394e453e19c91c2cee21236df74a75075ee398a5d0b92e76fecc4292937f"
+    },
+    "artifact/codeql-rust-quality/codeql-pack.lock.yml": {
+      "byte_identical_to_previous_compiled_source": true,
+      "sha256": "2ea6437d05683c40c344023403bde88c736cd322c9fb453827627c904ae0ca42"
+    },
+    "artifact/codeql-rust-quality/qlpack.yml": {
+      "byte_identical_to_previous_compiled_source": true,
+      "sha256": "55101082de693499420b41e59d4fb35a386fcb276a7d5c6bcb7faeb0b741b633"
+    }
+  },
+  "query_comparison_commit": "bfd43d15f2a8b1983661aa3f3616a713ad7166c2",
+  "rust_composite_sha256": "c036fbd446f19ee83c62489ed704f11d3c4cb57d564caeb8aaf0ff58a255a672",
+  "schema": 1,
+  "shared_alternates": false,
+  "source_bundle_sha256": "999690fa4e79c18663d2d26c2944c20482251af0c643a389c034db59c89064a6",
+  "source_census": {
+    "archived": 68,
+    "current": 1199,
+    "tracked": 1267
+  },
+  "source_commit": "6dfaad4cb748cba84347fb21b25f761a15bd3196",
+  "source_status": "",
+  "source_tree": "2de31a957e47d0d21a610ad139176ab581257ec7",
+  "standalone_git_directory": true
+}

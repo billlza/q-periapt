@@ -1,0 +1,50 @@
+[
+  {
+    "original_member": "RESULT.json",
+    "bytes": 744681,
+    "sha256": "b6d2c8306f501bfbb65a115a8e0dae255db7f666f888ccde592dd01bbdb997b6",
+    "stored_file": "RESULT.json.gz"
+  },
+  {
+    "original_member": "source-head.stdout",
+    "bytes": 41,
+    "sha256": "849e70a42f298883cb6053e517a594b5adb35dd648454e03c75c033d95d79b39",
+    "stored_file": "source-head.stdout.gz"
+  },
+  {
+    "original_member": "debug-owned-runtime.json",
+    "bytes": 204,
+    "sha256": "42a21fd13d0f2f6aab5e7a585d5f80c3d11b8910915206339b6d82a6f33e6cf7",
+    "stored_file": "debug-owned-runtime.json.gz"
+  },
+  {
+    "original_member": "debug-owned-runtime.stdout",
+    "bytes": 432,
+    "sha256": "889251678cb5af5fc98adeedb38208d40cabf85455aa8e49074010f6c306869f",
+    "stored_file": "debug-owned-runtime.stdout.gz"
+  },
+  {
+    "original_member": "debug-owned-runtime.stderr",
+    "bytes": 1561,
+    "sha256": "ea5fd0c50cfbe2858b8cbcb8313f5e1aafd945028e3409d4a508203e0ec75fd3",
+    "stored_file": "debug-owned-runtime.stderr.gz"
+  },
+  {
+    "original_member": "debug-owner-runtime.json",
+    "bytes": 195,
+    "sha256": "e7e5df4af1fc2124bb7f3dbb074f4d359ad217cd025b1120e8aa900640bb1980",
+    "stored_file": "debug-owner-runtime.json.gz"
+  },
+  {
+    "original_member": "debug-owner-runtime.stdout",
+    "bytes": 1164,
+    "sha256": "d6876053829f5aeb3279496ab2b18d4eea1465e0cdcefce645f323e9bc2a819e",
+    "stored_file": "debug-owner-runtime.stdout.gz"
+  },
+  {
+    "original_member": "debug-owner-runtime.stderr",
+    "bytes": 5699,
+    "sha256": "c3694862bfd3df8c151248a8147c6f35e9c513866812ea966085c30de6f49257",
+    "stored_file": "debug-owner-runtime.stderr.gz"
+  }
+]

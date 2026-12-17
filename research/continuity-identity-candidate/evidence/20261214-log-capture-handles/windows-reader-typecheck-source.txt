@@ -1,0 +1,15 @@
+use std::{fs,io::Read};
+type Result<T> = std::result::Result<T,Box<dyn std::error::Error+Send+Sync>>;
+pub fn read_completed_log(file: &mut fs::File, maximum: usize) -> Result<Vec<u8>> {
+    use std::io::Seek;
+    let limit = u64::try_from(maximum)?
+        .checked_add(1)
+        .ok_or("completed child log bound overflow")?;
+    file.rewind()?;
+    let mut bytes = Vec::new();
+    file.take(limit).read_to_end(&mut bytes)?;
+    if bytes.len() > maximum {
+        return Err("completed child log exceeded bound".into());
+    }
+    Ok(bytes)
+}

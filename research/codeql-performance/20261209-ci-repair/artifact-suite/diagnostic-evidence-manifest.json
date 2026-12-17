@@ -1,0 +1,66 @@
+{
+  "local-validation-summary.json": {
+    "bytes": 4071,
+    "sha256": "38b673bed7837b51979a086fc5d2c1b180650d17c47a67275f81102194668ce5"
+  },
+  "environment-failure-ledger.json": {
+    "bytes": 20090,
+    "sha256": "1be048d02e8a862041228b1968b32875ebb59f50c1cbf6a66e0b313847cb748a"
+  },
+  "permission-before.log": {
+    "bytes": 79103,
+    "sha256": "47c972837cfdef9d54463e214aab1081583014cb53f85cebe325e042f4e8da7d"
+  },
+  "permission-after.log": {
+    "bytes": 647,
+    "sha256": "6eeccf0067535c7920d2ed41de33fbd9833b927d53cb34bc51e5f98ca55fbb8d"
+  },
+  "diagnostics.log": {
+    "bytes": 466,
+    "sha256": "94310909a4f2a4fc28cb235060cb2162d637c486b7581f216d9c8185864fbe21"
+  },
+  "environment-repro.log": {
+    "bytes": 1829,
+    "sha256": "8a5246c0584a923ad38854686842b7550e1c818f1dd962285d4dfbc8e58af056"
+  },
+  "github-environment-repro.log": {
+    "bytes": 2382,
+    "sha256": "82e9ceacc9e7b867e39bd50e54f9e2054af118c6a6b86a93a5c4252590ff5e91"
+  },
+  "gpg-environment-repro.log": {
+    "bytes": 368,
+    "sha256": "9423b88a56a50f330372a8d93ce2b1737ca8090ad4b88d04f42355f9a177dfeb"
+  },
+  "gpg-agent-environment-repro.log": {
+    "bytes": 190,
+    "sha256": "19b3ba8def24782bc5c98c39dd1cf41f498a22ea40bc7ba045dcf996b2800229"
+  },
+  "android-recovery-rerun.log": {
+    "bytes": 1140,
+    "sha256": "b3f5429e01a2bd110f2c50ddf5659202013188a2ee4c51d9ed81877a4bb66891"
+  },
+  "key-scoped-recovery-rerun.log": {
+    "bytes": 1636,
+    "sha256": "f781d81cae8f116c357dd421142537bc891c7f62871b26faca879ba5f17ec814"
+  },
+  "shared-storage-recovery-rerun.log": {
+    "bytes": 1732,
+    "sha256": "e55270e0bf31d6257cc169a3800a595c9af7b6dc9f85f5c74ef0615b1e2a2eec"
+  },
+  "bounded-signal-rerun.log": {
+    "bytes": 267,
+    "sha256": "d9b354170316ba39497cdf4db807d5d9f8bb844fed24805d1fccc4d66bf58156"
+  },
+  "tag-runbook-rerun.log": {
+    "bytes": 284,
+    "sha256": "4c7d0a0b460ad4921dd126c691efcea70b8d7d73eeabe110a1c35e70d9acfe23"
+  },
+  "source-files.sha256": {
+    "bytes": 539,
+    "sha256": "57f270cc27ee2446566d01c710e9cd088f5c2b77b7bfc32e947382ddb6a73a45"
+  },
+  "skipped-tests.txt": {
+    "bytes": 1922,
+    "sha256": "fe78e9466c23fb652e651a4326f8d4053a94a3c4ef88116139f59c37661653be"
+  }
+}

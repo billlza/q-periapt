@@ -1,0 +1,44 @@
+{
+  "original": {
+    "library_sha256": "80f3335b872cf148f29e0492704537db2805bd559e5819adac1dae73d69a21fb",
+    "disassembly_sha256": "59b86b8c385a4a7e1d5d103415f1a40a9b7f02e5c295e9316c0b30d0ca5ab72b",
+    "function_instructions": 418,
+    "conditional_branches": [
+      [
+        54506,
+        "jne    d140 <qpn_keccak_avx512_four+0x480>"
+      ]
+    ],
+    "loops": [
+      {
+        "start": "0xd140",
+        "end": "0xd4ea",
+        "instructions": 131,
+        "stack_memory_operands": 30,
+        "vector_moves": 33,
+        "rounds": 24
+      }
+    ]
+  },
+  "transpose-inplace": {
+    "library_sha256": "56e08f9d3f1a460926ebc7608cd2090b73918fac75ba3417d4f15dd42c97281d",
+    "disassembly_sha256": "5dc47b9115ffbc04710b63a94944dfc7c4d9d614eecf173a0e905315eb79dbab",
+    "function_instructions": 329,
+    "conditional_branches": [
+      [
+        53964,
+        "jne    cf50 <qpn_keccak_avx512_four+0x290>"
+      ]
+    ],
+    "loops": [
+      {
+        "start": "0xcf50",
+        "end": "0xd2cc",
+        "instructions": 132,
+        "stack_memory_operands": 17,
+        "vector_moves": 34,
+        "rounds": 24
+      }
+    ]
+  }
+}

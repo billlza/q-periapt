@@ -1,0 +1,29 @@
+test_activation_never_replaces_existing_endpoint (test_android_bounded_command.AndroidBoundedCommandTests.test_activation_never_replaces_existing_endpoint) ... FAIL
+
+======================================================================
+FAIL: test_activation_never_replaces_existing_endpoint (test_android_bounded_command.AndroidBoundedCommandTests.test_activation_never_replaces_existing_endpoint)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/bf9b7973c493/q-periapt/artifact/android_bounded_command.py", line 3342, in exec_server
+    listener = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+  File "/workspace/scratch/bf9b7973c493/toolchain/python/cpython-3.14.7-linux-x86_64-gnu/lib/python3.14/socket.py", line 236, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
+
+The above exception was the direct cause of the following exception:
+
+android_bounded_command.AndroidCommandError: cannot start the owned adb server: [Errno 1] Operation not permitted
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/scratch/bf9b7973c493/q-periapt/artifact/test_android_bounded_command.py", line 3038, in test_activation_never_replaces_existing_endpoint
+    self.assertRaisesRegex(commands.AndroidCommandError, "already exists"),
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "already exists" does not match "cannot start the owned adb server: [Errno 1] Operation not permitted"
+
+----------------------------------------------------------------------
+Ran 1 test in 0.009s
+
+FAILED (failures=1)

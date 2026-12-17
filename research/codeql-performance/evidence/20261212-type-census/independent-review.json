@@ -1,0 +1,24 @@
+{
+  "reviewed_commit": "9c3bac769ce0cc514f62e0b66168988e18cb8d91",
+  "tree": "6895b33c0225e05119f8733cb1caaf03438079dc",
+  "zero_set_unchanged": true,
+  "existing_expected_and_telemetry_members_preserved": true,
+  "exact_new_member": "type_escaping_parameter",
+  "unchanged_gate_functions": [
+    "_parse_metrics",
+    "validate_extraction_quality",
+    "validate_quality",
+    "validate_unresolved_detail_count"
+  ],
+  "official_categories": [
+    "Missing type parameter ID",
+    "Non-functional type parameter ID",
+    "Non-injective type parameter ID",
+    "Ill-formed type mention",
+    "Non-unique certain type information",
+    "Escaping type parameter"
+  ],
+  "explicit_query_labels_match_all_official_categories": true,
+  "old_metric_count": 26,
+  "new_metric_count": 27
+}

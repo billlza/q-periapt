@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "reviewed_at_utc": "2026-12-13T01:53:01.704541+00:00",
+  "scope": "Independent verification of existing final full Python scans; no scan or source mutation performed by this review.",
+  "branches": [
+    {
+      "scan_directory": "python-scan-main-qualified",
+      "source_commit": "5e94a6dad1c54a77d5c330cda75e95db3b91d046",
+      "source_tree": "2e1512150b39c793b2ca7e89836bc0eaa8fa5317",
+      "python_source_count": 1045,
+      "source_bytes_match_committed_git_blobs": true,
+      "source_bytes_match_codeql_archive": true,
+      "source_worktree_status": "",
+      "query_outputs_verified": 52,
+      "query_output_hashes_verified": true,
+      "tool_warning_or_error_notifications": [],
+      "create_and_analyze_returncodes": [
+        0,
+        0
+      ],
+      "raw_log_hashes_verified": true,
+      "sarif_sha256": "78d0bef84e6f40a9d7393011d86caf929c7a7333e0337530e79cce7db4ad36cf",
+      "full_sarif_records": 1409,
+      "records_by_rule": {
+        "py/path-injection": 1301,
+        "py/command-line-injection": 52,
+        "py/clear-text-storage-sensitive-data": 1,
+        "py/weak-sensitive-data-hashing": 1,
+        "py/code-injection": 1,
+        "py/overly-permissive-file": 53
+      },
+      "primary_locations_on_changed_lines": [],
+      "codeflow_locations_on_changed_lines": [
+        {
+          "rule": "py/path-injection",
+          "locations": [
+            {
+              "path": "artifact/evidence_io.py",
+              "line": 47
+            }
+          ],
+          "changed_call_lines": [
+            281
+          ]
+        },
+        {
+          "rule": "py/path-injection",
+          "locations": [
+            {
+              "path": "artifact/evidence_io.py",
+              "line": 49
+            }
+          ],
+          "changed_call_lines": [
+            281
+          ]
+        },
+        {
+          "rule": "py/path-injection",
+          "locations": [
+            {
+              "path": "artifact/evidence_io.py",
+              "line": 58
+            }
+          ],
+          "changed_call_lines": [
+            281
+          ]
+        },
+        {
+          "rule": "py/command-line-injection",
+          "locations": [
+            {
+              "path": "artifact/bounded_process.py",
+              "line": 356
+            }
+          ],
+          "changed_call_lines": [
+            162
+          ]
+        }
+      ],
+      "codeflow_intersection_note": "Four existing helper sinks have dataflow through modified/moved SDK call lines: fresh_output_directory(args.output) and capture_output(args). Both calls and their sink helpers already exist in comparison_base; helper source blobs are unchanged. This is recorded explicitly and is not a zero-all-codeflow claim.",
+      "sdk_codeflows_to_publication_helpers": [],
+      "recomputation_script_paths": [],
+      "recomputation_script_results_or_flows": [],
+      "unchanged_sdk_finding": {
+        "rule": "py/path-injection",
+        "sink": "JAVA_HOME.resolve()",
+        "line_after": 307,
+        "line_before": 264,
+        "source": "os.environ",
+        "relevance": "Existing distinct environment-derived path; not the retry-log sink."
+      }
+    },
+    {
+      "scan_directory": "python-scan-030-qualified",
+      "source_commit": "d9e1e709c0917c88045ceaf4f382d1a0388f3d6e",
+      "source_tree": "4a6eb283c2fc867dccaf4a45d191861791e2abe8",
+      "python_source_count": 1007,
+      "source_bytes_match_committed_git_blobs": true,
+      "source_bytes_match_codeql_archive": true,
+      "source_worktree_status": "",
+      "query_outputs_verified": 52,
+      "query_output_hashes_verified": true,
+      "tool_warning_or_error_notifications": [],
+      "create_and_analyze_returncodes": [
+        0,
+        0
+      ],
+      "raw_log_hashes_verified": true,
+      "sarif_sha256": "3220124477c28cb7553f19d6ed6f78fe2b802be7568e9af0b1bee39195eb3ba4",
+      "full_sarif_records": 1408,
+      "records_by_rule": {
+        "py/path-injection": 1300,
+        "py/command-line-injection": 52,
+        "py/clear-text-storage-sensitive-data": 1,
+        "py/weak-sensitive-data-hashing": 1,
+        "py/code-injection": 1,
+        "py/overly-permissive-file": 53
+      },
+      "primary_locations_on_changed_lines": [],
+      "codeflow_locations_on_changed_lines": [
+        {
+          "rule": "py/path-injection",
+          "locations": [
+            {
+              "path": "artifact/evidence_io.py",
+              "line": 47
+            }
+          ],
+          "changed_call_lines": [
+            281
+          ]
+        },
+        {
+          "rule": "py/path-injection",
+          "locations": [
+            {
+              "path": "artifact/evidence_io.py",
+              "line": 49
+            }
+          ],
+          "changed_call_lines": [
+            281
+          ]
+        },
+        {
+          "rule": "py/path-injection",
+          "locations": [
+            {
+              "path": "artifact/evidence_io.py",
+              "line": 58
+            }
+          ],
+          "changed_call_lines": [
+            281
+          ]
+        },
+        {
+          "rule": "py/command-line-injection",
+          "locations": [
+            {
+              "path": "artifact/bounded_process.py",
+              "line": 356
+            }
+          ],
+          "changed_call_lines": [
+            162
+          ]
+        }
+      ],
+      "codeflow_intersection_note": "Four existing helper sinks have dataflow through modified/moved SDK call lines: fresh_output_directory(args.output) and capture_output(args). Both calls and their sink helpers already exist in comparison_base; helper source blobs are unchanged. This is recorded explicitly and is not a zero-all-codeflow claim.",
+      "sdk_codeflows_to_publication_helpers": [],
+      "recomputation_script_paths": [
+        "research/mlkem-backend-comparison/evidence/20261213-hosted-native/analyze-hosted.py",
+        "research/mlkem-backend-comparison/evidence/20261213-hosted-native/paired-method.py"
+      ],
+      "recomputation_script_results_or_flows": [],
+      "unchanged_sdk_finding": {
+        "rule": "py/path-injection",
+        "sink": "JAVA_HOME.resolve()",
+        "line_after": 307,
+        "line_before": 264,
+        "source": "os.environ",
+        "relevance": "Existing distinct environment-derived path; not the retry-log sink."
+      }
+    }
+  ],
+  "conclusion": "Both final full Python scans complete with the original two retry-log sinks absent, no primary findings on changed Python lines, and no remaining SDK-to-publication-helper flow. Four codeflow intersections with moved/existing input-admission or subprocess calls are recorded. This offline locality check does not replace GitHub diff-informed execution or its code-scanning verdict. Full SARIF records are retained and are not characterized as newly introduced vulnerabilities."
+}

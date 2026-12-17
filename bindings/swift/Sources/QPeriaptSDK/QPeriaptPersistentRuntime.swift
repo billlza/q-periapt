@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 import CQPeriapt
+import Foundation
 
 /// A persistent policy epoch and its immutable SDK runtime. macOS is the
 /// currently implemented Swift host; other Apple targets report unsupported.
@@ -103,6 +104,27 @@ func runPersistentOperation(_ operation: @escaping @Sendable () throws -> QPeria
     try await runPersistentOperation(operation, discard: { try await $0.close() })
 }
 
+/// A completed task retains its result until its own references are released.
+/// Transfer the owner out of this cell before returning it to the caller, so
+/// task cleanup cannot prolong a persistent store lease after the last owner.
+/// Only the optional reference is mutable, and every access holds the lock.
+final class PersistentOperationResult<Value: Sendable>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var value: Value?
+
+    init(_ value: Value) { self.value = value }
+
+    func take() throws -> Value {
+        try lock.withLock {
+            guard let result = value else {
+                throw QPeriaptSDKError(operation: "persistent result already transferred", code: Q_PERIAPT_ERR_CLOSED)
+            }
+            value = nil
+            return result
+        }
+    }
+}
+
 /// Share admitted-worker cancellation across mutations and public recovery statements.
 /// The result-specific disposer closes only ownership returned by that operation.
 @available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 6.0, *)
@@ -113,13 +135,14 @@ func runPersistentOperation<Result: Sendable>(
     try Task.checkCancellation()
     let worker = Task.detached {
         try Task.checkCancellation()
-        return try operation()
+        return PersistentOperationResult(try operation())
     }
-    let result = try await withTaskCancellationHandler {
+    let transfer = try await withTaskCancellationHandler {
         try await worker.value
     } onCancel: {
         worker.cancel()
     }
+    let result = try transfer.take()
     if Task.isCancelled {
         try await discard(result)
         throw CancellationError()

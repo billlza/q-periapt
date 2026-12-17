@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-13",
+  "repository": "billlza/q-periapt",
+  "qualification_pr": 240,
+  "qualification_head": "c3ee37bfed36190e171bcf9d57a420e120d626ce",
+  "cancelled_superseded_runs": [
+    {
+      "run_id": 49014263122,
+      "head_sha": "c3e87feea1259578be37e404bcf81af32d86a341",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/49014263122",
+      "run_attempt": 1,
+      "reason": "Superseded component source is included in release qualification PR240; retained completed artifacts are unchanged."
+    },
+    {
+      "run_id": 49014263140,
+      "head_sha": "c3e87feea1259578be37e404bcf81af32d86a341",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/49014263140",
+      "run_attempt": 1,
+      "reason": "Superseded component source is included in release qualification PR240; retained completed artifacts are unchanged."
+    },
+    {
+      "run_id": 49009028129,
+      "head_sha": "afff2e65029001ebef0e976660c038f4379ceac5",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/49009028129",
+      "run_attempt": 1,
+      "reason": "Superseded component source is included in release qualification PR240; retained completed artifacts are unchanged."
+    },
+    {
+      "run_id": 49009028101,
+      "head_sha": "afff2e65029001ebef0e976660c038f4379ceac5",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/49009028101",
+      "run_attempt": 1,
+      "reason": "Superseded component source is included in release qualification PR240; retained completed artifacts are unchanged."
+    },
+    {
+      "run_id": 48696254238,
+      "head_sha": "44ef5318ea034d1465a86dc4a0bf4d86050c9ed1",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "url": "https://github.com/billlza/q-periapt/actions/runs/48696254238",
+      "run_attempt": 2,
+      "reason": "Superseded component source is included in release qualification PR240; retained completed artifacts are unchanged."
+    }
+  ],
+  "redb_retry": {
+    "run_id": 48887235811,
+    "head_sha": "c91a2c5fc502ec6b50579dc663eb76f14010cb7f",
+    "action": "rerun_failed_workflow_run_jobs",
+    "tool_result": {
+      "success": true
+    }
+  },
+  "capacity_notice": {
+    "source": "https://github.com/billlza/q-periapt/actions/runs/49014263122/job/150760540369",
+    "text": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times."
+  }
+}

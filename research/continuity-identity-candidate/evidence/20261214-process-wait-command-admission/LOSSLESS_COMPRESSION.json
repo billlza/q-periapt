@@ -1,0 +1,78 @@
+{
+  "compression_level": 9,
+  "files": [
+    {
+      "gzip_bytes": 233,
+      "gzip_path": "cargo-copy-outside-build-rejected.stdout.gz",
+      "gzip_sha256": "1ae6e92aec19d1fd8fbbe4a53ab9cb944232eb4438441c14981b28ddfb591fad",
+      "original_bytes": 428,
+      "original_path": "cargo-copy-outside-build-rejected.stdout",
+      "original_sha256": "d17749d69eddd902c913fc8e69ab9387cbacaa8abde2b4764f1a73939258a25d"
+    },
+    {
+      "gzip_bytes": 150,
+      "gzip_path": "cargo-custom-profile-completed-contract.stdout.gz",
+      "gzip_sha256": "64b9ce37f49b62293586d923b0331a3e64e794bfb4271d92e2415df471b4e4fa",
+      "original_bytes": 186,
+      "original_path": "cargo-custom-profile-completed-contract.stdout",
+      "original_sha256": "005384871bb442d0184b51c134541691c69eb34e934f74830680c29ec2feac0b"
+    },
+    {
+      "gzip_bytes": 150,
+      "gzip_path": "cargo-original-completed-contract.stdout.gz",
+      "gzip_sha256": "64b9ce37f49b62293586d923b0331a3e64e794bfb4271d92e2415df471b4e4fa",
+      "original_bytes": 186,
+      "original_path": "cargo-original-completed-contract.stdout",
+      "original_sha256": "005384871bb442d0184b51c134541691c69eb34e934f74830680c29ec2feac0b"
+    },
+    {
+      "gzip_bytes": 233,
+      "gzip_path": "moved-copy-rejected.stdout.gz",
+      "gzip_sha256": "5523a5591ddd9d31603c26149530a727f0b78e4ab5fdabfa076796e8241d5095",
+      "original_bytes": 430,
+      "original_path": "moved-copy-rejected.stdout",
+      "original_sha256": "67ae99304a5c877a74a46e6e6f0ea9032b333a8b323f98d9796bdf2a6a0ac8d1"
+    },
+    {
+      "gzip_bytes": 150,
+      "gzip_path": "runtime-override-is-not-authority.stdout.gz",
+      "gzip_sha256": "64b9ce37f49b62293586d923b0331a3e64e794bfb4271d92e2415df471b4e4fa",
+      "original_bytes": 186,
+      "original_path": "runtime-override-is-not-authority.stdout",
+      "original_sha256": "005384871bb442d0184b51c134541691c69eb34e934f74830680c29ec2feac0b"
+    },
+    {
+      "gzip_bytes": 209,
+      "gzip_path": "standalone-original-contracts.stdout.gz",
+      "gzip_sha256": "4aeff69daa1dba5229ec45f639a1d8e29673c80450659427cf2d56407183fb3b",
+      "original_bytes": 299,
+      "original_path": "standalone-original-contracts.stdout",
+      "original_sha256": "4e78430d607ac04f5ff9baf001fe1e6bf0d692af6867c408032b23df3ed513f7"
+    },
+    {
+      "gzip_bytes": 230,
+      "gzip_path": "unbound-copy-rejected.stdout.gz",
+      "gzip_sha256": "b683eb54d999c99ef7624033e2974258247e12bb7065368e788984d8f31bf5fd",
+      "original_bytes": 426,
+      "original_path": "unbound-copy-rejected.stdout",
+      "original_sha256": "4d4b18b862b5c6abbf7010a36535536a492cdd42239438f307ceb330b05d7b91"
+    },
+    {
+      "gzip_bytes": 150,
+      "gzip_path": "unicode-space-path-completed-contract.stdout.gz",
+      "gzip_sha256": "64b9ce37f49b62293586d923b0331a3e64e794bfb4271d92e2415df471b4e4fa",
+      "original_bytes": 186,
+      "original_path": "unicode-space-path-completed-contract.stdout",
+      "original_sha256": "005384871bb442d0184b51c134541691c69eb34e934f74830680c29ec2feac0b"
+    }
+  ],
+  "format": "gzip",
+  "mtime": 0,
+  "reason": "Preserve complete original stdout bytes while satisfying git diff --check for new evidence files. No stream was trimmed.",
+  "retained_original_documents": {
+    "README.md": "ORIGINAL_README.md",
+    "SHA256SUMS": "PRECOMPRESSION_SHA256SUMS"
+  },
+  "schema": 1,
+  "zlib_version": "1.3.2"
+}

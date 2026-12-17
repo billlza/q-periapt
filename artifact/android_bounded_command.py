@@ -3587,9 +3587,11 @@ def _write_operation(
             maximum_bytes=output.maximum_bytes,
             stderr=subprocess.STDOUT if spec.stderr_to_stdout else None,
             environment=_client_environment(capability),
-            # Diagnostics remain failed on nonzero exit, but keep the command
-            # statuses and merged error text needed to explain that failure.
-            retain_nonzero=spec.mode == "emulator-diagnostics",
+            # Completed diagnostics and instrumentation remain failed on
+            # nonzero exit, but retain their merged error text for the existing
+            # bounded failure archive. Interrupted/partial writes stay atomic.
+            retain_nonzero=(spec.mode == "emulator-diagnostics"
+                            or spec == OPERATION_SPECS[AndroidOperation.RUN_INSTRUMENTATION]),
         )
     except BaseException as exc:
         primary = exc

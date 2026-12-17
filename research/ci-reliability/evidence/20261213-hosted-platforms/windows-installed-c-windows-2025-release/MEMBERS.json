@@ -1,0 +1,50 @@
+[
+  {
+    "original_member": "RESULT.json",
+    "bytes": 744683,
+    "sha256": "d3d3720e17cabc5ed439ccf44acbbb3d1fd113f689d61426d42b63d61c90797c",
+    "stored_file": "RESULT.json.gz"
+  },
+  {
+    "original_member": "source-head.stdout",
+    "bytes": 41,
+    "sha256": "849e70a42f298883cb6053e517a594b5adb35dd648454e03c75c033d95d79b39",
+    "stored_file": "source-head.stdout.gz"
+  },
+  {
+    "original_member": "release-owned-runtime.json",
+    "bytes": 217,
+    "sha256": "31b6a80551d4eeef1adb8176002b1256c4e4eae2012f32696687d5b1f0e02617",
+    "stored_file": "release-owned-runtime.json.gz"
+  },
+  {
+    "original_member": "release-owned-runtime.stdout",
+    "bytes": 432,
+    "sha256": "17cb5e444235cdfe381c36114abe4184bc5662d6e9e0a9d06531f248681e095a",
+    "stored_file": "release-owned-runtime.stdout.gz"
+  },
+  {
+    "original_member": "release-owned-runtime.stderr",
+    "bytes": 1553,
+    "sha256": "d8afd6cb4928d2642a90d128f4e4cef94b2405864c1701e581021eaeceed7330",
+    "stored_file": "release-owned-runtime.stderr.gz"
+  },
+  {
+    "original_member": "release-owner-runtime.json",
+    "bytes": 208,
+    "sha256": "5855c29027cef8b5ba8f6f4522ef6bf9a8b9fc55c464293defe9e71c686e05c1",
+    "stored_file": "release-owner-runtime.json.gz"
+  },
+  {
+    "original_member": "release-owner-runtime.stdout",
+    "bytes": 1164,
+    "sha256": "f33f96bc18c4e517403da44058660e577d458f5c42c0fc29a1f201361fe8da6a",
+    "stored_file": "release-owner-runtime.stdout.gz"
+  },
+  {
+    "original_member": "release-owner-runtime.stderr",
+    "bytes": 5691,
+    "sha256": "392ef81e2adf8815d6068ecbad09e7772288275564d612d76d117fbc3d879b23",
+    "stored_file": "release-owner-runtime.stderr.gz"
+  }
+]

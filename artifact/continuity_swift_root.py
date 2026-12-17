@@ -4,6 +4,7 @@ from pathlib import Path
 import rust_sdk_profile as sdk
 import continuity_c_root as driver
 from continuity_c_witness import export_selected
+from continuity_root_failure import preserve
 
 SCOPE = ("Installed Swift public root-controller facade and C peer, same-host macOS arm64 and shared "
          "Rust engine; exact original approvals, retirement cleanup, signed witness query loss, mutual TLS, "
@@ -50,11 +51,13 @@ def qualify(outside: Path, output: Path, profile: str, runtime: dict, client: Pa
                    QPC_ROOT_EVIDENCE=str(evidence), QPERIAPT_C_CLIENT=str(selected["peer"]),
                    QPERIAPT_EXPECTED_CONTINUITY_LIBRARY=str(library))
         env.pop("QPERIAPT_PUBLIC_SERVICE_EVIDENCE", None)
-        stdout = run([str(selected["driver"]), "--exact", driver.TEST, "--nocapture"], "root-" + profile + "-" + variant, runtime=env)
-        checked = verify_execution(stdout, evidence, variant=variant)
-        checked["exported_public_files"] = export_selected(checked, evidence,
-            output / "swift-root-public" / profile / variant, SCOPE,
-            replay=lambda path: verify_execution(stdout, path, variant=variant))
+        destination = output / "swift-root-public" / profile / variant
+        stages = driver.STAGES if variant == "original" else driver.alternatives.layout(variant)[0]
+        with preserve(evidence, destination / "failure-diagnostics", stages=stages, scope=SCOPE):
+            stdout = run([str(selected["driver"]), "--exact", driver.TEST, "--nocapture"], "root-" + profile + "-" + variant, runtime=env)
+            checked = verify_execution(stdout, evidence, variant=variant)
+            checked["exported_public_files"] = export_selected(checked, evidence,
+                destination, SCOPE, replay=lambda path: verify_execution(stdout, path, variant=variant))
         result["routes"][variant] = checked
     sdk.require(all(sdk.snapshot(path, maximum=MAX_BINARY).sha256 == digest for path, digest in identities.items()),
                 "Swift root binaries changed during qualification")

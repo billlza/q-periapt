@@ -1,0 +1,26 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running unittests src/lib.rs (/workspace/scratch/0247e5508a37/codeql-max-round2/target/debug/deps/q_periapt_continuity_reference_app-240ecbff2ea9423e)
+
+running 1 test
+test witness::tests::account_root::process::original_cutover_child ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 133 filtered out; finished in 1.06s
+
+Verified real root operator fixture, nonempty private JSON (0600)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.09s
+     Running unittests src/lib.rs (/workspace/scratch/0247e5508a37/codeql-max-round2/target/debug/deps/q_periapt_continuity_reference_app-240ecbff2ea9423e)
+
+running 1 test
+test auth::enrollment_tests::authority::cutover::fixtures::original_root_registry_fixture_child ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 133 filtered out; finished in 4.08s
+
+Verified 27 nonempty generated JSON records with exact 0600 mode.
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running unittests src/lib.rs (/workspace/scratch/0247e5508a37/codeql-max-round2/target/debug/deps/q_periapt_continuity_reference_app-240ecbff2ea9423e)
+
+running 1 test
+test witness::tests::ready_preparation_never_regenerates_missing_or_corrupt_state ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 133 filtered out; finished in 0.23s
+

@@ -1,0 +1,15 @@
+{
+  "profile": "upstream-arith-keccak-avx512",
+  "input_manifest_sha256": "76726633e86fcf1d0eedf3dd4803286cde767ab59f32b577959e3d23648ffe6d",
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "library_sha256": "083116f97f3078cd85f0840a9d077f71eac6a9245608353b3a75e5114c996742",
+  "disassembly_sha256": "d1a1f6f9ca0c51ebe5721f7099037fdc3a00a5220c0cd2fac20d94272edaea7f",
+  "function": "qpn_keccak_avx512_four",
+  "vprolq_count": 29,
+  "vpternlogq_count": 35,
+  "highest_ymm_register": 31,
+  "branches": [
+    "c4ea:\t0f 85 50 fc ff ff    \tjne    c140 <qpn_keccak_avx512_four+0x480>"
+  ],
+  "scope": "Static instruction inspection of one GCC build; no general binary constant-time claim."
+}

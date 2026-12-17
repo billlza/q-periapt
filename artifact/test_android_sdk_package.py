@@ -1,15 +1,294 @@
 """Maven metadata and bundle mutations; synthetic AAR bytes are never runtime evidence."""
+import gzip
 import hashlib
 import json
+import os
 from argparse import Namespace
+from contextlib import ExitStack
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 import zipfile
 
 import android_elf
 import android_sdk_package as sdk
+
+
+class AndroidClasspathDownloadRetryTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name).resolve()
+        self.log = self.root / 'full'
+        fixtures = Path(__file__).parent / 'android-maven-fixtures'
+        self.stderr = (fixtures / 'classpath-429.stderr').read_bytes()
+        self.stdout_gzip = (fixtures / 'classpath-429.stdout.gz').read_bytes()
+        self.stdout = gzip.decompress(self.stdout_gzip)
+        self.command = ['gradle', '--no-daemon', '--warning-mode', 'fail', '--project-dir', str(self.root),
+                        ':app:captureSdkResolution', ':app:assembleFullRelease']
+
+    def failure(self, *, returncode=1, stdout=None, stderr=None):
+        return SimpleNamespace(returncode=returncode,
+                               stdout=self.stdout if stdout is None else stdout,
+                               stderr=self.stderr if stderr is None else stderr)
+
+    def test_retained_real_classpath_failure_is_admitted(self):
+        self.assertEqual(hashlib.sha256(self.stderr).hexdigest(),
+                         '67b4fc6652009af83b250c9c59e553b291c4bfdaec6d7f0730b92e1a1cf77501')
+        self.assertEqual(hashlib.sha256(self.stdout).hexdigest(),
+                         '16480c1d82a4a25eb5f9d909c8a151e5edf39f31ab70c1f9c39301d0f58b2aa9')
+        self.assertEqual(hashlib.sha256(self.stdout_gzip).hexdigest(),
+                         'f5346a419682d6a3de981e0df645d087665fcbaab4583cadff3770755444c96f')
+        self.assertEqual(self.stdout_gzip[4:8], b'\0' * 4)
+        self.assertTrue(sdk.retryable_maven_classpath_failure(self.stdout, self.stderr))
+
+    def test_other_failures_tasks_warnings_origins_and_statuses_are_not_admitted(self):
+        changes = [self.stderr.replace(b'429', b'403', 1), self.stderr.replace(b'429', b'500', 1),
+                   self.stderr.replace(b'repo.maven.apache.org', b'mirror.invalid', 1),
+                   self.stderr.replace(b"configuration 'classpath'", b"configuration 'runtimeClasspath'", 1),
+                   self.stderr.replace(b"* Try:", b"> Dependency verification failed.\n\n* Try:", 1),
+                   self.stderr.replace(b"* Try:", b"> Compilation error.\n\n* Try:", 1),
+                   self.stderr.replace(b"BUILD FAILED in 11s", b"BUILD FAILED in 11s\nchecksum mismatch", 1),
+                   b'warning: checksum differs\n' + self.stderr, self.stderr[:100]]
+        for changed in changes:
+            with self.subTest(stderr=changed[:90]):
+                self.assertFalse(sdk.retryable_maven_classpath_failure(self.stdout, changed))
+        for extra in (b'> Task :app:compileFullReleaseKotlin\n', b'WARNING: dependency verification\n',
+                      b'Deprecated API\n', b'error: compile\n'):
+            with self.subTest(stdout=extra):
+                self.assertFalse(sdk.retryable_maven_classpath_failure(self.stdout + extra, self.stderr))
+
+    def test_retry_retains_each_attempt_and_preserves_one_time_and_output_budget(self):
+        success = SimpleNamespace(returncode=0, stdout=b'> Task :app:assembleFullRelease\n', stderr=b'')
+        with patch.object(sdk, 'capture_output', side_effect=[self.failure(), success]) as run, \
+                patch.object(sdk.time, 'monotonic', side_effect=[1000, 1000, 1005, 1015]), \
+                patch.object(sdk.time, 'sleep') as wait:
+            result = sdk.run(self.command, self.log, self.root, {}, retry_classpath_download=True)
+        self.assertEqual(result, success.stdout)
+        self.assertEqual(run.call_count, 2)
+        self.assertEqual([c.args for c in run.call_args_list], [(self.command,), (self.command,)])
+        self.assertEqual([c.kwargs['timeout_seconds'] for c in run.call_args_list], [900, 885])
+        self.assertEqual(run.call_args_list[1].kwargs['maximum_stdout_bytes'], 16 * 1024 * 1024 - len(self.stdout))
+        self.assertEqual(run.call_args_list[1].kwargs['maximum_stderr_bytes'], 8 * 1024 * 1024 - len(self.stderr))
+        wait.assert_called_once_with(10)
+        self.assertEqual((self.root / 'full-attempt-1.stderr').read_bytes(), self.stderr)
+        self.assertEqual((self.root / 'full-attempt-2.stdout').read_bytes(), success.stdout)
+        self.assertEqual((self.root / 'full.stdout').read_bytes(), success.stdout)
+        self.assertEqual(json.loads((self.root / 'full.json').read_text())['returncode'], 0)
+        self.assertEqual(json.loads((self.root / 'full-attempt-1.json').read_text())['returncode'], 1)
+        self.assertTrue(all(path.stat().st_mode & 0o777 == 0o600 for path in self.root.iterdir()))
+        self.assertFalse(any('.pending-' in path.name for path in self.root.iterdir()))
+
+    def test_three_download_failures_still_fail_with_all_original_logs(self):
+        with patch.object(sdk, 'capture_output', side_effect=[self.failure()] * 3) as run, \
+                patch.object(sdk.time, 'monotonic', side_effect=[0, 0, 11, 21, 22, 42]), \
+                patch.object(sdk.time, 'sleep') as wait:
+            with self.assertRaisesRegex(ValueError, 'command failed'):
+                sdk.run(self.command, self.log, self.root, {}, retry_classpath_download=True)
+        self.assertEqual(run.call_count, 3)
+        self.assertEqual([c.args for c in wait.call_args_list], [(10,), (20,)])
+        self.assertEqual(sorted(p.name for p in self.root.glob('full-attempt-*.json')),
+                         ['full-attempt-1.json', 'full-attempt-2.json', 'full-attempt-3.json'])
+        self.assertEqual((self.root / 'full.stderr').read_bytes(), self.stderr)
+
+    def test_permanent_build_failure_or_termination_is_not_retried(self):
+        for code, data in [(1, self.stderr.replace(b'429', b'403', 1)), (-15, self.stderr), (2, self.stderr)]:
+            log = self.root / f'rejected-{code}'
+            with self.subTest(code=code), patch.object(sdk, 'capture_output', return_value=self.failure(returncode=code, stderr=data)) as run, \
+                    patch.object(sdk.time, 'sleep') as wait:
+                with self.assertRaisesRegex(ValueError, 'command failed'):
+                    sdk.run(self.command, log, self.root, {}, retry_classpath_download=True)
+                self.assertEqual(run.call_count, 1)
+                wait.assert_not_called()
+
+    def test_original_deadline_and_explicit_opt_in_prevent_another_attempt(self):
+        with patch.object(sdk, 'capture_output', return_value=self.failure()) as run, \
+                patch.object(sdk.time, 'monotonic', side_effect=[0, 0, 895]), \
+                patch.object(sdk.time, 'sleep') as wait:
+            with self.assertRaisesRegex(ValueError, 'command failed'):
+                sdk.run(self.command, self.log, self.root, {}, retry_classpath_download=True)
+            self.assertEqual(run.call_count, 1)
+            wait.assert_not_called()
+        with patch.object(sdk, 'capture_output', return_value=self.failure()) as run, \
+                patch.object(sdk.time, 'sleep') as wait:
+            with self.assertRaisesRegex(ValueError, 'command failed'):
+                sdk.run(self.command, self.root / 'ordinary', self.root, {})
+            self.assertEqual(run.call_count, 1)
+            wait.assert_not_called()
+
+    def test_retry_cannot_be_enabled_for_test_offline_or_relaxed_warning_commands(self):
+        for changed in [self.command + [':app:test'], self.command + ['--offline'],
+                        [arg if arg != 'fail' else 'all' for arg in self.command]]:
+            with self.subTest(command=changed), patch.object(sdk, 'capture_output') as run:
+                with self.assertRaisesRegex(ValueError, 'unchanged online SDK build command'):
+                    sdk.run(changed, self.log, self.root, {}, retry_classpath_download=True)
+                run.assert_not_called()
+
+    def test_existing_log_leaves_are_rejected_before_starting_the_command(self):
+        for index, suffix in enumerate(('.stdout', '-attempt-1.stderr', '-attempt-3.json')):
+            folder = self.root / f'case-{index}'
+            folder.mkdir(mode=0o700)
+            retained = folder / ('full' + suffix)
+            retained.write_bytes(b'existing evidence')
+            with self.subTest(suffix=suffix), patch.object(sdk, 'capture_output') as run:
+                with self.assertRaises(ValueError):
+                    sdk.run(self.command, folder / 'full', self.root, {}, retry_classpath_download=True)
+                run.assert_not_called()
+                self.assertEqual(retained.read_bytes(), b'existing evidence')
+                self.assertEqual(list(folder.iterdir()), [retained])
+
+    def test_log_target_must_be_a_private_directory_and_canonical_stem(self):
+        shared = self.root / 'shared'
+        shared.mkdir(mode=0o755)
+        alias = self.root / 'alias'
+        alias.symlink_to(self.root, target_is_directory=True)
+        for log in (shared / 'full', alias / 'full', self.root / 'full.log', Path('relative')):
+            with self.subTest(log=log), patch.object(sdk, 'capture_output') as run:
+                with self.assertRaises(ValueError):
+                    sdk.run(self.command, log, self.root, {}, retry_classpath_download=True)
+                run.assert_not_called()
+        self.assertEqual(list(shared.iterdir()), [])
+
+    def test_named_output_collisions_never_replace_files_or_links(self):
+        saved = self.root / 'saved'
+        saved.write_bytes(b'existing evidence')
+        (self.root / 'full-attempt-2.stdout').symlink_to(saved)
+        with patch.object(sdk, 'capture_output') as run:
+            with self.assertRaises(ValueError):
+                sdk.run(self.command, self.log, self.root, {}, retry_classpath_download=True)
+            run.assert_not_called()
+        self.assertEqual(saved.read_bytes(), b'existing evidence')
+        self.assertTrue((self.root / 'full-attempt-2.stdout').is_symlink())
+        self.assertFalse((self.root / 'full.stdout').exists())
+
+    def test_held_log_directory_preserves_output_when_its_name_changes(self):
+        output, retained = self.root / 'output', self.root / 'retained'
+        output.mkdir(mode=0o700)
+        success = SimpleNamespace(returncode=0, stdout=b'complete output\n', stderr=b'')
+
+        def complete(_args, **_kwargs):
+            output.rename(retained)
+            output.mkdir(mode=0o700)
+            return success
+
+        opened = []
+        original_open = sdk.open_private_directory
+
+        def open_directory(*args, **kwargs):
+            descriptor = original_open(*args, **kwargs)
+            opened.append(descriptor)
+            return descriptor
+
+        with patch.object(sdk, 'capture_output', side_effect=complete), \
+                patch.object(sdk, 'open_private_directory', side_effect=open_directory):
+            self.assertEqual(sdk.run(self.command, output / 'full', self.root, {},
+                                     retry_classpath_download=True), success.stdout)
+        self.assertEqual(list(output.iterdir()), [])
+        self.assertEqual((retained / 'full.stdout').read_bytes(), success.stdout)
+        self.assertEqual((retained / 'full-attempt-1.stdout').read_bytes(), success.stdout)
+        self.assertEqual(json.loads((retained / 'full.json').read_text())['returncode'], 0)
+        self.assertEqual(len(opened), 1)
+        with self.assertRaises(OSError):
+            os.fstat(opened[0])
+
+
+class AndroidSDKBuildCommandTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = Path(folder.name).resolve()
+        self.checkout, self.consumer = self.root / "checkout", self.root / "consumer"
+        self.android, self.java_home = self.root / "android", self.root / "jdk"
+        for path in (self.checkout, self.consumer, self.android, self.java_home):
+            path.mkdir()
+        self.output = self.checkout / "target/sdk"
+        fixtures = Path(__file__).parent / "android-maven-fixtures"
+        self.failure = SimpleNamespace(returncode=1,
+            stdout=gzip.decompress((fixtures / "classpath-429.stdout.gz").read_bytes()),
+            stderr=(fixtures / "classpath-429.stderr").read_bytes())
+        self.success = SimpleNamespace(returncode=0, stdout=b"> Task :app:assembleFullRelease\n", stderr=b"")
+
+    def run_consumer(self, *, offline, results, succeeds=True):
+        """Exercise build's actual argv and run admission; package inputs are fixtures."""
+        class ConsumerBuildComplete(Exception):
+            pass
+
+        args = Namespace(output=self.output, sdk=self.android, aar=self.root / "input.aar",
+                         manifest=self.root / "MANIFEST.json", aar_sha256="a" * 64,
+                         manifest_sha256="b" * 64, gradle="gradle", offline=offline)
+        original_run = sdk.run
+
+        def run_build_command(command, log, cwd, env, **kwargs):
+            if log.name == "java-version":
+                return b"openjdk 21.0.9\n"
+            if log.name == "gradle-version":
+                return b"\nGradle 9.7.1\n"
+            if log.name == "maven-publication":
+                (self.output / "staged-maven" / sdk.MAVEN_PATH).mkdir(parents=True)
+                return b""
+            self.assertEqual(log, self.output / "full")
+            original_run(command, log, cwd, env, **kwargs)
+            # Downstream APK inspection is outside this command-admission test.
+            raise ConsumerBuildComplete
+
+        with ExitStack() as stack:
+            stack.enter_context(patch.object(sdk, "ROOT", self.checkout))
+            stack.enter_context(patch.dict(os.environ, {"JAVA_HOME": str(self.java_home)}))
+            replacements = [
+                (sdk.android, "verify_ndk_r29", "29.0.14206865"),
+                (sdk.android, "find_ndk_toolchain", self.android / "toolchain"),
+                (sdk.android, "verify_aar", {"source_tree_sha256": "c" * 64}),
+                (sdk.android, "audit_aar", ({}, None)),
+                (sdk.shutil, "disk_usage", SimpleNamespace(free=1024 ** 3)),
+                (sdk, "repository_paths", []),
+                (sdk, "canonical_tree_digest", "c" * 64),
+                (sdk, "collector_gradle_home", self.root / "gradle-home"),
+                (sdk, "entries", {}), (sdk, "copy", None),
+                (sdk, "verify_maven", None), (sdk, "verify_bundle", None),
+                (sdk, "snapshot", SimpleNamespace(sha256="d" * 64)),
+                (sdk, "create_tar_gz", None), (sdk, "extract_tar_gz", None),
+                (sdk.tempfile, "mkdtemp", str(self.consumer)),
+            ]
+            for module, name, value in replacements:
+                stack.enter_context(patch.object(module, name, return_value=value))
+            stack.enter_context(patch.object(sdk, "run", side_effect=run_build_command))
+            execute = stack.enter_context(patch.object(sdk, "capture_output", side_effect=results))
+            wait = stack.enter_context(patch.object(sdk.time, "sleep"))
+            expectation = (self.assertRaises(ConsumerBuildComplete) if succeeds else
+                           self.assertRaisesRegex(ValueError, "command failed"))
+            with expectation:
+                sdk.build(args)
+        return execute, wait
+
+    def test_offline_build_reaches_runner_without_download_retry(self):
+        execute, wait = self.run_consumer(offline=True, results=[self.success])
+        execute.assert_called_once()
+        command = execute.call_args.args[0]
+        self.assertIn("--offline", command)
+        self.assertEqual([arg for arg in command if arg.startswith(":")],
+                         [":app:captureSdkResolution", ":app:assembleFullRelease"])
+        wait.assert_not_called()
+        self.assertFalse(list(self.output.glob("full-attempt-*.json")))
+        self.assertEqual(json.loads((self.output / "full.json").read_text())["returncode"], 0)
+
+    def test_online_build_retains_classpath_download_retry(self):
+        execute, wait = self.run_consumer(offline=False, results=[self.failure, self.success])
+        self.assertEqual(execute.call_count, 2)
+        self.assertNotIn("--offline", execute.call_args.args[0])
+        self.assertEqual(execute.call_args_list[0].args, execute.call_args_list[1].args)
+        wait.assert_called_once_with(10)
+        self.assertEqual(json.loads((self.output / "full-attempt-1.json").read_text())["returncode"], 1)
+        self.assertEqual(json.loads((self.output / "full-attempt-2.json").read_text())["returncode"], 0)
+
+    def test_offline_build_failure_is_preserved_without_retry(self):
+        execute, wait = self.run_consumer(offline=True, results=[self.failure], succeeds=False)
+        execute.assert_called_once()
+        self.assertIn("--offline", execute.call_args.args[0])
+        wait.assert_not_called()
+        self.assertFalse(list(self.output.glob("full-attempt-*.json")))
+        self.assertEqual(json.loads((self.output / "full.json").read_text())["returncode"], 1)
 
 
 class AndroidSDKOutputAdmissionTests(unittest.TestCase):
@@ -25,7 +304,7 @@ class AndroidSDKOutputAdmissionTests(unittest.TestCase):
             retained.mkdir()
             (retained / "marker").write_bytes(b"retained evidence")
             for output in (target / "../escaped", target / "redirect/escaped",
-                           target / "dangling", retained, outside / "new"):
+                           target / "dangling", retained, outside / "new", root / "target-sibling/new"):
                 with self.subTest(output=output), patch.object(sdk, "ROOT", root):
                     # Deliberately invalid pins distinguish output admission from
                     # a later rejection. No package, toolchain or subprocess mock.
@@ -37,14 +316,14 @@ class AndroidSDKOutputAdmissionTests(unittest.TestCase):
             self.assertFalse((target / "missing").exists())
             self.assertEqual((retained / "marker").read_bytes(), b"retained evidence")
 
-    def test_valid_nested_output_reaches_the_existing_pin_check_without_creation(self):
+    def test_fresh_boundary_and_nested_outputs_reach_the_existing_pin_check_without_creation(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()
-            output = root / "target/nested/new"
-            with patch.object(sdk, "ROOT", root):
-                args = Namespace(output=output, aar_sha256="invalid", manifest_sha256="invalid")
-                with self.assertRaisesRegex(ValueError, "pinned AAR and manifest"):
-                    sdk.build(args)
+            for output in (root / "target", root / "target/nested/new"):
+                with self.subTest(output=output), patch.object(sdk, "ROOT", root):
+                    args = Namespace(output=output, aar_sha256="invalid", manifest_sha256="invalid")
+                    with self.assertRaisesRegex(ValueError, "pinned AAR and manifest"):
+                        sdk.build(args)
             self.assertFalse((root / "target").exists())
 
 

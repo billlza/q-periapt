@@ -1,0 +1,21 @@
+{
+  "argv": [
+    "/workspace/scratch/b667f0d3d636/toolchains/rust-1.98.1/bin/cargo",
+    "check",
+    "--locked",
+    "--manifest-path",
+    "/workspace/scratch/b667f0d3d636/q-periapt-taint-review/research/continuity-identity-candidate/Cargo.toml",
+    "--test",
+    "owned_connection",
+    "--features",
+    "connection-tls",
+    "--target-dir",
+    "/workspace/scratch/b667f0d3d636/taint-validation/cargo-target"
+  ],
+  "cwd": "/workspace/scratch/b667f0d3d636/q-periapt-taint-review",
+  "returncode": 0,
+  "elapsed_ms": 65550,
+  "source_head": "e6703982756a0daf65381f0b5a3c7810bcbca3be",
+  "scope": "Successful initial locked full-source check before checked_add overflow guard; final source check is CARGO_CHECK_FINAL.json.",
+  "validated_source_commit": "6c10246f5baffae38617a9c36b32ee1a9a6ba341"
+}

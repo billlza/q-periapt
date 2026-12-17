@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/workspace/scratch/b667f0d3d636/toolchains/rust-1.98.1/bin/rustfmt",
+    "--edition",
+    "2021",
+    "--check",
+    "/workspace/scratch/b667f0d3d636/q-periapt-taint-review/research/continuity-identity-candidate/tests/owned_connection.rs"
+  ],
+  "returncode": 0
+}

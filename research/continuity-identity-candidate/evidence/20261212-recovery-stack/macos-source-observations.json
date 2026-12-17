@@ -1,0 +1,20 @@
+{
+  "workflow_run_id": 48644797552,
+  "job_id": 150347982965,
+  "artifact_sha256": "6465d860caac0eab4b183b8bb327806d53644ecc78bdf3688feb5000215fae72",
+  "failure_report_path": "swift-root-debug-bound-transition-process-failure.json",
+  "failure_report_sha256": "92b5c23cbb8bd935c586b87118169097f21922308d3efb0bcec274fd4d5f084a",
+  "thread_stack_markers_bytes": {
+    "stack-begin": 536576,
+    "stack-default-begin": 524288,
+    "stack-default-freeze-original": 524288,
+    "stack-default-preparing": 524288,
+    "stack-default-transition": 524288,
+    "stack-default-transition-retry": 524288,
+    "stack-freeze-original": 536576,
+    "stack-preparing": 536576,
+    "stack-transition": 536576,
+    "stack-transition-retry": 536576
+  },
+  "interpretation": "Markers report thread stack capacity, not maximum observed usage. The process signal is confirmed; no crash backtrace or fault instruction is available. Stack exhaustion is a hypothesis, not an established cause."
+}

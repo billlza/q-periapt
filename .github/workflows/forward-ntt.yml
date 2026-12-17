@@ -5,6 +5,7 @@ on:
     paths:
       - '.github/workflows/forward-ntt.yml'
       - 'research/mlkem-forward-ntt/**'
+      - 'research/mlkem-backend-comparison/**'
       - 'crates/q-periapt-mlkem-native-sys/**'
       - 'crates/q-periapt-backends/vectors/**'
   push:
@@ -12,9 +13,16 @@ on:
     paths:
       - '.github/workflows/forward-ntt.yml'
       - 'research/mlkem-forward-ntt/**'
+      - 'research/mlkem-backend-comparison/**'
       - 'crates/q-periapt-mlkem-native-sys/**'
       - 'crates/q-periapt-backends/vectors/**'
   workflow_dispatch:
+    inputs:
+      avx512:
+        description: Qualify own and upstream AVX-512; require F, VL and DQ CPU/OS support
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -33,20 +41,106 @@ jobs:
           python-version: "3.14.7"
           check-latest: false
           update-environment: false
-      - name: Verify four native builds and retain paired measurements
+      - name: Verify native operators and retain paired measurements
         env:
           QPERIAPT_PYTHON: ${{ steps.ntt_python.outputs.python-path }}
           EXPECTED_COMMIT: ${{ github.sha }}
+          REQUIRE_AVX512: ${{ github.event_name == 'workflow_dispatch' && inputs.avx512 }}
         run: |
           set -euo pipefail
           test "$(uname -sm)" = "Linux x86_64"
           test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
           mkdir -p target/forward-ntt
           git rev-parse HEAD HEAD^{tree} > target/forward-ntt/revisions.txt
-          sh artifact/python-run.sh research/mlkem-forward-ntt/verify.py --three-layer --avx2 --ubsan > target/forward-ntt/ubsan.json
-          sh artifact/python-run.sh research/mlkem-forward-ntt/verify.py --three-layer --avx2 --benchmark > target/forward-ntt/timings.json
+          extra=()
+          if [ "$REQUIRE_AVX512" = "true" ]; then
+            extra+=(--avx512)
+          fi
+          sh artifact/python-run.sh research/mlkem-forward-ntt/verify.py --keccak --avx2 "${extra[@]}" --ubsan > target/forward-ntt/ubsan.json
+          sh artifact/python-run.sh research/mlkem-forward-ntt/verify.py --keccak --avx2 "${extra[@]}" --benchmark --calls-per-batch 512 > target/forward-ntt/timings.json
+          if [ "$REQUIRE_AVX512" = "true" ]; then
+            sh artifact/python-run.sh research/mlkem-backend-comparison/compare.py --schedule --x1-schedule --ubsan > target/forward-ntt/avx512-comparison-ubsan.json
+            sh artifact/python-run.sh research/mlkem-backend-comparison/compare.py --schedule --x1-schedule --benchmark > target/forward-ntt/avx512-comparison-timings.json
+          fi
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
         with:
           name: forward-ntt-linux-x86-64
           path: target/forward-ntt/
+          if-no-files-found: error
+
+  avx512-schedule:
+    name: Qualify native AVX-512 schedule
+    # The existing manual avx512=true path includes this comparison. PRs and
+    # development pushes require their own explicit native qualification.
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        id: avx512_python
+        with:
+          python-version: "3.14.7"
+          check-latest: false
+          update-environment: false
+      - name: Admit native CPU and OS features
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(uname -sm)" = "Linux x86_64"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
+          mkdir -p target/forward-ntt-avx512
+          git rev-parse HEAD HEAD^{tree} > target/forward-ntt-avx512/revisions.txt
+          cat /proc/cpuinfo > target/forward-ntt-avx512/cpuinfo.txt
+          /usr/bin/cc --version > target/forward-ntt-avx512/compiler.txt
+          cat > target/forward-ntt-avx512/isa-probe.c <<'PROBE'
+          #include <stdio.h>
+          int main(void)
+          {
+              const int avx2 = __builtin_cpu_supports("avx2") != 0;
+              const int bmi2 = __builtin_cpu_supports("bmi2") != 0;
+              const int popcnt = __builtin_cpu_supports("popcnt") != 0;
+              const int ssse3 = __builtin_cpu_supports("ssse3") != 0;
+              const int sse41 = __builtin_cpu_supports("sse4.1") != 0;
+              const int avx512f = __builtin_cpu_supports("avx512f") != 0;
+              const int avx512vl = __builtin_cpu_supports("avx512vl") != 0;
+              const int avx512dq = __builtin_cpu_supports("avx512dq") != 0;
+              const int admitted = avx2 && bmi2 && popcnt && ssse3 && sse41 &&
+                                   avx512f && avx512vl && avx512dq;
+              printf("{\"avx2\":%d,\"bmi2\":%d,\"popcnt\":%d,\"ssse3\":%d,"
+                     "\"sse4.1\":%d,\"avx512f\":%d,\"avx512vl\":%d,\"avx512dq\":%d,"
+                     "\"native_admitted\":%d}\n", avx2, bmi2, popcnt, ssse3,
+                     sse41, avx512f, avx512vl, avx512dq, admitted);
+              if (!admitted) {
+                  fputs("Native AVX2 and AVX-512F/VL/DQ CPU/OS support is required.\n", stderr);
+              }
+              return admitted ? 0 : 1;
+          }
+          PROBE
+          /usr/bin/cc -std=c99 -O2 -march=x86-64 -msse2 -Wall -Wextra -Werror \
+            -Wconversion -Wsign-conversion -pedantic-errors \
+            target/forward-ntt-avx512/isa-probe.c -o "$RUNNER_TEMP/qperiapt-avx512-isa-probe"
+          "$RUNNER_TEMP/qperiapt-avx512-isa-probe" > target/forward-ntt-avx512/native-features.json
+      - name: Verify scheduled and mixed Keccak with complete KEM measurements
+        env:
+          QPERIAPT_PYTHON: ${{ steps.avx512_python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          ntt_cpu="$(sh artifact/python-run.sh -c 'import os; print(min(os.sched_getaffinity(0)))')"
+          taskset -c "$ntt_cpu" sh artifact/python-run.sh \
+            research/mlkem-backend-comparison/compare.py --schedule --x1-schedule --ubsan \
+            > target/forward-ntt-avx512/ubsan.json
+          taskset -c "$ntt_cpu" sh artifact/python-run.sh \
+            research/mlkem-backend-comparison/compare.py --schedule --x1-schedule --benchmark \
+            > target/forward-ntt-avx512/timings.json
+      - name: Retain native AVX-512 qualification evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: forward-ntt-native-avx512-${{ github.run_attempt }}
+          path: target/forward-ntt-avx512/
           if-no-files-found: error

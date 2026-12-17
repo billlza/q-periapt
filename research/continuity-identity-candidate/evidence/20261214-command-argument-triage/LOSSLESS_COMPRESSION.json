@@ -1,0 +1,47 @@
+{
+  "compression_level": 9,
+  "files": [
+    {
+      "original_bytes": 359446,
+      "original_name": "PROFILE_native.json",
+      "original_sha256": "59f03cee371cf2d9cf0c8db8d47f7a1f7b1422f580b408c2d0d1ef8b770b5b16",
+      "stored_bytes": 111325,
+      "stored_name": "PROFILE_native.json.gz",
+      "stored_sha256": "9965e6452d87c0b0cd1fe80a3d2c749c01e8edf541326fb1396a760fee6e0d9a"
+    },
+    {
+      "original_bytes": 1367365,
+      "original_name": "SELECTED_RESULTS_native.sarif",
+      "original_sha256": "b54820a6688a3300361a566129053f2d5b255a3dd2017e1b2945fa83ed7ae0fe",
+      "stored_bytes": 54833,
+      "stored_name": "SELECTED_RESULTS_native.sarif.gz",
+      "stored_sha256": "bb3fe627de50b2f99ca3f9d2bd04ee39f6d226b5655894a3c6f049bc05969533"
+    },
+    {
+      "original_bytes": 249911,
+      "original_name": "PROFILE_windows.json",
+      "original_sha256": "e63efa15f10340e13d153761b4df8274d778932b04a38462a1286078111b79c4",
+      "stored_bytes": 77372,
+      "stored_name": "PROFILE_windows.json.gz",
+      "stored_sha256": "b5fabf9705182132b4b16cf449540cd6eab5d615be71e7f9039cd38dbeb89edd"
+    },
+    {
+      "original_bytes": 1809058,
+      "original_name": "SELECTED_RESULTS_windows.sarif",
+      "original_sha256": "26a95303edaed24ec8163cc98cf246f72635b3a8d74618710bcb9550d8c996c9",
+      "stored_bytes": 65042,
+      "stored_name": "SELECTED_RESULTS_windows.sarif.gz",
+      "stored_sha256": "a28d1214983d80d6d88da39dfed9f7469d2a578f4e9e1ea3560718125d33cc22"
+    },
+    {
+      "original_bytes": 618841,
+      "original_name": "SOURCE_SNAPSHOTS.json",
+      "original_sha256": "a51f14a6315b3c398752cd98cdde4288ec23ccc825f3b6e26c879fa994a666fb",
+      "stored_bytes": 125135,
+      "stored_name": "SOURCE_SNAPSHOTS.json.gz",
+      "stored_sha256": "6a41631a108ad38b5380680399d0dcfc06a79742da0fc25a0681564ddf1676eb"
+    }
+  ],
+  "format": "gzip",
+  "mtime": 0
+}

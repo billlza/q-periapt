@@ -27,8 +27,8 @@ import rust_sdk_profile as sdk
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = {"native": "x86_64-unknown-linux-gnu", "wasm": "wasm32-unknown-unknown",
            "macos": "aarch64-apple-darwin", "windows": "x86_64-pc-windows-gnu"}
-VERSION = "2.27.4"
-QUERY_VERSION = "0.1.46"
+VERSION = "2.27.7"
+QUERY_VERSION = "0.1.48"
 # The extractor overrides RUSTUP_TOOLCHAIN with 1.99.0. Match it for both
 # compilation and the explicit sysroot so its procedural-macro ABI agrees.
 COMPILER = "1.99.0"
@@ -115,7 +115,8 @@ class ProfileRun:
                 result = capture_output(argv, timeout_seconds=seconds, maximum_stdout_bytes=32 * 1024**2,
                                         maximum_stderr_bytes=16 * 1024**2, environment=self.environment,
                                         stdout_sink=stdout.write,
-                                        stderr_sink=(evaluator_logs.QueryCompletionSink(stderr.write, progress_queries)
+                                        stderr_sink=(evaluator_logs.QueryCompletionSink(
+                                            stderr.write, progress_queries, expected_count=analysis_plan.official.QUERY_COUNT)
                                                      if progress_queries is not None else stderr.write),
                                         timeout_policy=timeout_policy,
                                         **({"stdin_fd": stdin_fd} if stdin_fd is not None else {}))
@@ -131,10 +132,15 @@ class ProfileRun:
             "finished_at_utc": datetime.now(timezone.utc).isoformat(timespec="milliseconds"),
         })
         sdk.require(result.returncode == 0, "command failed: " + label)
-        sdk.require(re.search(rb"(?im)^\s*(?:warning|error|fatal)\b", result.stderr) is None,
+        # Rust's extractor can color its severity labels even in captured output.
+        # Normalize only the diagnostic view; retained streams and returned bytes
+        # remain exactly as emitted by the child.
+        diagnostic_stderr = re.sub(rb"\x1b\[[0-9;:]*m", b"", result.stderr)
+        diagnostic_output = re.sub(rb"\x1b\[[0-9;:]*m", b"", result.stdout) + diagnostic_stderr
+        sdk.require(re.search(rb"(?im)^\s*(?:warning|error|fatal)\b", diagnostic_stderr) is None,
                     "command emitted diagnostics: " + label)
         sdk.require(re.search(rb"(?m)^.*\[build-(?:stdout|stderr)\]\s+(?:WARN|ERROR)\b",
-                              result.stdout + result.stderr) is None, "extractor diagnostics: " + label)
+                              diagnostic_output) is None, "extractor diagnostics: " + label)
         print(label + " complete", flush=True)
         return result.stdout
 
@@ -226,10 +232,16 @@ def install_metadata_adapter(run: ProfileRun, sysroot: Path, host: str) -> None:
 
 
 @contextlib.contextmanager
-def prepared_consumers(run: ProfileRun):
+def prepared_consumers(run: ProfileRun, profile: str):
     """Keep temporary inputs through extraction and remove them even on failure."""
+    sdk.require(profile in TARGETS, "unknown Rust analysis profile")
     context = run.output / "consumers"
-    consumers.prepare(run.root, context, [COMPILER], environment=run.environment)
+    # Both checks still execute. Matching native contexts share only this fresh
+    # invocation's Cargo intermediates; the later JSON build binds depfiles to
+    # the same tracked source inventory before the extractor can run.
+    build = ({"build_target": TARGETS[profile], "build_directory": run.output / "compile"}
+             if profile in {"native", "macos"} else {})
+    consumers.prepare(run.root, context, [COMPILER], environment=run.environment, **build)
     try:
         yield
     finally:
@@ -318,7 +330,7 @@ def prepare(run: ProfileRun, profile: str, expected_commit: str) -> None:
         run.command("fetch-" + str(index), ["cargo", "+" + COMPILER, "fetch", "--manifest-path", str(manifest), "--locked"])
     run.environment["CARGO_NET_OFFLINE"] = "true"
     compiled = {}
-    with prepared_consumers(run):
+    with prepared_consumers(run, profile):
         for label, cwd, options in compiler_commands(run.root, profile):
             argv = ["cargo", "+" + COMPILER, *options, "--target", TARGETS[profile],
                     "--locked", "--offline", "--message-format=json-render-diagnostics"]
@@ -490,7 +502,9 @@ def analyze(run: ProfileRun, query_pack: Path, *, summary_plan_mode: str = "none
     suite = query_pack / "codeql-suites/rust-security-extended.qls"
     resolved = parse_strict_json_bytes(run.command("resolve-suite", [str(run.codeql), "resolve", "queries", str(suite), "--format=json",
         *(["--qlconfig-file=" + str(context.root / "qlconfig.yml")] if context is not None else [])]), label="CodeQL query inventory")
-    sdk.require(isinstance(resolved, list) and len(resolved) == len(set(resolved)) == 39, "full query suite inventory differs")
+    sdk.require(isinstance(resolved, list)
+                and len(resolved) == len(set(resolved)) == analysis_plan.official.QUERY_COUNT,
+                "full query suite inventory differs")
     inventory = {}
     for value in resolved:
         path = Path(value).resolve(strict=True)

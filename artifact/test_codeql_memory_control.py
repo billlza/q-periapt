@@ -224,6 +224,30 @@ class MemoryControlTests(unittest.TestCase):
         self.assertIn('qlpacks/codeql/rust-queries/0.1.43/queries/summary/SummaryStats.ql',
                       manifest['query_hashes'])
 
+    def test_evaluator_environment_excludes_download_and_codeql_credentials(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            codeql = root / "codeql"
+            codeql.write_bytes(b"unused tool fixture")
+            environments = []
+            credentials = {"GH_TOKEN": "download-token", "GITHUB_TOKEN": "github-token",
+                           "CODEQL_REGISTRIES_AUTH": "registry-token",
+                           "CODEQL_EXTERNAL_REPOSITORY_TOKEN": "repository-token"}
+
+            def stop_after_environment(tool, queries, evidence, environment):
+                environments.append(environment.copy())
+                raise RuntimeError("stop after independent environment inspection")
+
+            with mock.patch.dict(os.environ, {"RUNNER_TEMP": str(root), **credentials}), \
+                    mock.patch.object(control, "prepare_database", return_value=(root / "database", [])), \
+                    mock.patch.object(control, "admit_tool", side_effect=stop_after_environment):
+                with self.assertRaises(RuntimeError):
+                    control.evaluate(codeql, root / "case", "baseline")
+            self.assertEqual(len(environments), 1)
+            for name, value in credentials.items():
+                self.assertNotIn(name, environments[0])
+                self.assertNotIn(value, environments[0].values())
+
     @unittest.skipUnless(os.name == 'posix', 'experiment executes on Linux')
     def test_timeout_is_failure_and_reaps_owned_process(self):
         with tempfile.TemporaryDirectory() as folder:

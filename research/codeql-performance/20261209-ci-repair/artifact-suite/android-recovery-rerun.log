@@ -1,0 +1,11 @@
+test_both_profiles_replay_complete_native_and_java_records (test_continuity_android_recovery.AndroidRecoveryTests.test_both_profiles_replay_complete_native_and_java_records) ... ok
+test_complete_oracle_census_is_required (test_continuity_android_recovery.AndroidRecoveryTests.test_complete_oracle_census_is_required) ... ok
+test_consistently_truncated_report_still_fails_native_comparison (test_continuity_android_recovery.AndroidRecoveryTests.test_consistently_truncated_report_still_fails_native_comparison) ... ok
+test_first_use_archive_counter_report_and_refusal_are_bound (test_continuity_android_recovery.AndroidRecoveryTests.test_first_use_archive_counter_report_and_refusal_are_bound) ... ok
+test_original_identity_role_and_process_completion_are_required (test_continuity_android_recovery.AndroidRecoveryTests.test_original_identity_role_and_process_completion_are_required) ... ok
+test_unknown_cannot_be_relabelled_confirmed (test_continuity_android_recovery.AndroidRecoveryTests.test_unknown_cannot_be_relabelled_confirmed) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.260s
+
+OK
