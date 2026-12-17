@@ -1,0 +1,235 @@
+name: Compare isolated and reused Cargo targets in macOS Rust extraction
+on:
+  push:
+    branches: [research/030-codeql-mac-ff64f360]
+permissions:
+  contents: read
+  actions: read
+  security-events: read
+env:
+  RUST_PROFILE: macos
+  CODEQL_EXPECTED_COMMIT: ${{ github.sha }}
+jobs:
+  origin:
+    runs-on: macos-26
+    timeout-minutes: 180
+    outputs:
+      control: ${{ steps.anchor_a.outputs.transfer_sha256 }}
+      candidate: ${{ steps.anchor_b.outputs.transfer_sha256 }}
+      attempt: ${{ steps.anchor_a.outputs.origin_attempt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Verify the pinned Rust setup action
+        shell: bash
+        run: test "$(shasum -a 256 .github/actions/rust-toolchain-retry/action.yml | cut -d ' ' -f1)" = c036fbd446f19ee83c62489ed704f11d3c4cb57d564caeb8aaf0ff58a255a672
+      - uses: ./.github/actions/rust-toolchain-retry
+        timeout-minutes: 10
+        with:
+          toolchain: 1.99.0
+          components: rust-src
+      - name: Install macOS analysis build dependencies
+        run: |
+          test "$(uname -m)" = arm64
+          if ! command -v protoc >/dev/null; then
+            brew install protobuf
+          fi
+          protoc --version
+      - name: Check target coverage and publication rejection cases
+        run: |
+          sh artifact/python-run.sh -m unittest -v \
+            test_codeql_rust_quality test_codeql_consumer_context \
+            test_codeql_target_coverage test_codeql_compiler_sources \
+            test_codeql_cargo_metadata test_codeql_rust_profile test_codeql_rust_publication test_codeql_rust_transfer \
+            test_codeql_rust_plan test_codeql_progress
+      - uses: github/codeql-action/setup-codeql@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+        id: rust_codeql
+        with:
+          tools: https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.7/codeql-bundle-osx64.tar.gz
+          languages: rust
+      - name: Compile and extract B on a fresh target
+        timeout-minutes: 55
+        env:
+          CODEQL_BINARY: ${{ steps.rust_codeql.outputs.codeql-path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "${CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET_DIR+x}"
+          test ! -e "$RUNNER_TEMP/qperiapt-codeql-macos"
+          test ! -e "$RUNNER_TEMP/qperiapt-codeql-database"
+          if [[ B == B ]]; then
+            export CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET_DIR="$RUNNER_TEMP/qperiapt-codeql-macos/compile"
+          fi
+          sh artifact/python-run.sh artifact/codeql_rust_profile.py prepare --profile macos
+          python3 -ISB - <<'PY_CHECK'
+          import os, pathlib
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          log, = (temp / "qperiapt-codeql-database/rust/log").glob("database-index-files*.log")
+          text = log.read_text()
+          option = "CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET_DIR"
+          if option in os.environ:
+              if "cargo_target_dir: Some(" not in text or os.environ[option] not in text:
+                  raise ValueError("missing target setting")
+          elif "cargo_target_dir: None" not in text:
+              raise ValueError("unexpected target setting")
+          PY_CHECK
+      - name: Export the source-bound macOS database
+        id: export_b
+        timeout-minutes: 15
+        env:
+          CODEQL_BINARY: ${{ steps.rust_codeql.outputs.codeql-path }}
+        run: sh artifact/python-run.sh artifact/codeql_rust_profile.py export --profile "$RUST_PROFILE"
+      - name: Bind the transfer to the preparation job
+        id: anchor_b
+        run: sh artifact/python-run.sh artifact/codeql_rust_transfer.py identity >> "$GITHUB_OUTPUT"
+      - name: Stage B transfer and move the completed build out of the next run
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir "extraction-B"
+          mv qperiapt-codeql-macos qperiapt-codeql-database qperiapt-codeql-macos-transfer "extraction-B/"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: mac-extract-B-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/extraction-B/qperiapt-codeql-macos-transfer
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - name: Compile and extract A on a fresh target
+        timeout-minutes: 55
+        env:
+          CODEQL_BINARY: ${{ steps.rust_codeql.outputs.codeql-path }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "${CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET_DIR+x}"
+          test ! -e "$RUNNER_TEMP/qperiapt-codeql-macos"
+          test ! -e "$RUNNER_TEMP/qperiapt-codeql-database"
+          if [[ A == B ]]; then
+            export CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET_DIR="$RUNNER_TEMP/qperiapt-codeql-macos/compile"
+          fi
+          sh artifact/python-run.sh artifact/codeql_rust_profile.py prepare --profile macos
+          python3 -ISB - <<'PY_CHECK'
+          import os, pathlib
+          temp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          log, = (temp / "qperiapt-codeql-database/rust/log").glob("database-index-files*.log")
+          text = log.read_text()
+          option = "CODEQL_EXTRACTOR_RUST_OPTION_CARGO_TARGET_DIR"
+          if option in os.environ:
+              if "cargo_target_dir: Some(" not in text or os.environ[option] not in text:
+                  raise ValueError("missing target setting")
+          elif "cargo_target_dir: None" not in text:
+              raise ValueError("unexpected target setting")
+          PY_CHECK
+      - name: Export the source-bound macOS database
+        id: export_a
+        timeout-minutes: 15
+        env:
+          CODEQL_BINARY: ${{ steps.rust_codeql.outputs.codeql-path }}
+        run: sh artifact/python-run.sh artifact/codeql_rust_profile.py export --profile "$RUST_PROFILE"
+      - name: Bind the transfer to the preparation job
+        id: anchor_a
+        run: sh artifact/python-run.sh artifact/codeql_rust_transfer.py identity >> "$GITHUB_OUTPUT"
+      - name: Stage A transfer and move the completed build out of the next run
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir "extraction-A"
+          mv qperiapt-codeql-macos qperiapt-codeql-database qperiapt-codeql-macos-transfer "extraction-A/"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: mac-extract-A-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/extraction-A/qperiapt-codeql-macos-transfer
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: mac-profile-pair-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/extraction-*/qperiapt-codeql-database/rust/log/database-index-files*.log
+            ${{ runner.temp }}/extraction-*/qperiapt-codeql-macos/evidence/*.json
+          retention-days: 90
+          if-no-files-found: warn
+  match:
+    needs: origin
+    runs-on: ubuntu-24.04
+    timeout-minutes: 135
+    env:
+      CODEQL_TRANSFER_ATTEMPT: ${{ needs.origin.outputs.attempt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/setup-codeql@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
+        id: rust_codeql
+        with:
+          tools: https://github.com/github/codeql-action/releases/download/codeql-bundle-v2.27.7/codeql-bundle-linux64.tar.gz
+          languages: rust
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: mac-extract-A-${{ needs.origin.outputs.attempt }}
+          path: ${{ runner.temp }}/qperiapt-codeql-macos-transfer
+      - name: Import the anchored macOS database
+        id: import_a
+        timeout-minutes: 15
+        env:
+          CODEQL_TRANSFER_SHA256: ${{ needs.origin.outputs.control }}
+          CODEQL_BINARY: ${{ steps.rust_codeql.outputs.codeql-path }}
+        run: sh artifact/python-run.sh artifact/codeql_rust_profile.py import --profile "$RUST_PROFILE"
+      - name: Qualify the native macOS extraction on Linux
+        timeout-minutes: 45
+        env:
+          CODEQL_TRANSFER_SHA256: ${{ needs.origin.outputs.control }}
+          CODEQL_BINARY: ${{ steps.rust_codeql.outputs.codeql-path }}
+        run: sh artifact/python-run.sh artifact/codeql_rust_profile.py qualify --profile "$RUST_PROFILE"
+      - name: Preserve A receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir -p mac-targets
+          mv qperiapt-codeql-macos/evidence mac-targets/A
+          mkdir qualified-A
+          mv qperiapt-codeql-macos qperiapt-codeql-database qperiapt-codeql-macos-transfer qualified-A/
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: mac-extract-B-${{ needs.origin.outputs.attempt }}
+          path: ${{ runner.temp }}/qperiapt-codeql-macos-transfer
+      - name: Import the anchored macOS database
+        id: import_b
+        timeout-minutes: 15
+        env:
+          CODEQL_TRANSFER_SHA256: ${{ needs.origin.outputs.candidate }}
+          CODEQL_BINARY: ${{ steps.rust_codeql.outputs.codeql-path }}
+        run: sh artifact/python-run.sh artifact/codeql_rust_profile.py import --profile "$RUST_PROFILE"
+      - name: Qualify the native macOS extraction on Linux
+        timeout-minutes: 45
+        env:
+          CODEQL_TRANSFER_SHA256: ${{ needs.origin.outputs.candidate }}
+          CODEQL_BINARY: ${{ steps.rust_codeql.outputs.codeql-path }}
+        run: sh artifact/python-run.sh artifact/codeql_rust_profile.py qualify --profile "$RUST_PROFILE"
+      - name: Preserve B receipts
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir -p mac-targets
+          mv qperiapt-codeql-macos/evidence mac-targets/B
+          mkdir qualified-B
+          mv qperiapt-codeql-macos qperiapt-codeql-database qperiapt-codeql-macos-transfer qualified-B/
+      - name: Compare every decoded row and all input identities
+        run: python3 -ISB research/codeql-performance/mac-targets/compare.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: mac-targets-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/mac-targets/
+          if-no-files-found: error
+          retention-days: 90
