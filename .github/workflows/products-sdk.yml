@@ -1,7 +1,7 @@
-name: Check portable four-row products with Clang 18 and 23 and GCC 13
+name: Recheck the Clang 18 baseline on available EPYC 9V45 runners
 on:
   push:
-    branches: [research/030-portable-products-b1bea18d]
+    branches: [research/030-peer-9v45-clang18]
 permissions:
   contents: read
 jobs:
@@ -9,12 +9,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cc: [clang-18, clang-23, gcc-13]
+        cc: [clang-18]
         profile: [opt]
-        replica: [1, 2]
-        exclude:
-          - cc: gcc-13
-            replica: 2
+        replica: [1, 2, 3, 4]
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
@@ -22,21 +19,18 @@ jobs:
       CARGO_HTTP_MULTIPLEXING: "false"
       CARGO_NET_RETRY: "6"
     steps:
-      - name: Install the signed LLVM 23 toolchain alongside Clang 18
-        if: matrix.cc == 'clang-23'
+      - id: cpu
         shell: bash
         run: |
           set -euo pipefail
-          cd "$RUNNER_TEMP"
-          curl --retry 4 --fail --silent --show-error --location https://apt.llvm.org/llvm-snapshot.gpg.key -o llvm.asc
-          test "$(gpg --batch --show-keys --with-colons llvm.asc | awk -F: '$1=="pub"{pub=1;next} $1=="fpr" && pub{print $10;pub=0}')" = 6084F3CF814B57C1CF12EFD515CF4D18AF4F7421
-          sudo install -m 0644 llvm.asc /usr/share/keyrings/qp-llvm.asc
-          echo 'deb [arch=amd64 signed-by=/usr/share/keyrings/qp-llvm.asc] https://apt.llvm.org/noble/ llvm-toolchain-noble-23 main' | sudo tee /etc/apt/sources.list.d/qp-llvm.list
-          sudo apt-get -o Acquire::Retries=4 -o Dir::Etc::sourcelist=sources.list.d/qp-llvm.list -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0 -o APT::Update::Error-Mode=any update
-          sudo apt-get -o Acquire::Retries=4 -y --no-install-recommends install clang-23 libclang-rt-23-dev
-          clang-18 --version
-          clang-23 --version
+          grep -m 1 'model name' /proc/cpuinfo
+          if grep -q 'AMD EPYC 9V45 ' /proc/cpuinfo; then
+            echo 'admitted=yes' >> "$GITHUB_OUTPUT"
+          else
+            echo 'No 9V45 sample on this host.' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.cpu.outputs.admitted == 'yes'
         with:
           path: B
           persist-credentials: false
@@ -47,6 +41,7 @@ jobs:
             !/research/sdk-alpha1/evidence/**/*.zip
             /research/sdk-alpha1/evidence/**/
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.cpu.outputs.admitted == 'yes'
         with:
           path: A
           ref: b1bea18d1a70f65566ee0a444b79b8d4d739495a
@@ -58,13 +53,16 @@ jobs:
             !/research/sdk-alpha1/evidence/**/*.zip
             /research/sdk-alpha1/evidence/**/
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        if: steps.cpu.outputs.admitted == 'yes'
         with:
           toolchain: 1.98.1
           components: rustfmt
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        if: steps.cpu.outputs.admitted == 'yes'
         with:
           python-version: "3.14.7"
       - name: Verify the two release providers and replay their independent comparisons
+        if: steps.cpu.outputs.admitted == 'yes'
         run: |
           set -euo pipefail
           test "$(git -C B rev-parse HEAD)" = "$GITHUB_SHA"
@@ -147,9 +145,9 @@ jobs:
             done
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always()
+        if: always() && steps.cpu.outputs.admitted == 'yes'
         with:
-          name: products-sdk-${{ matrix.cc }}-${{ matrix.replica }}
+          name: products-sdk-9v45-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
