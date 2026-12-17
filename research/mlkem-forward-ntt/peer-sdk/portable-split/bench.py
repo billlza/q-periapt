@@ -54,15 +54,15 @@ with tempfile.TemporaryDirectory() as d:
     os.sched_setaffinity(0, {cpu})
     meta = dict(cpu=cpu, platform=platform.platform(), arch=platform.machine(), flags=flags,
                 cc=subprocess.check_output([cc, "--version"], text=True), sources=sources,
-                revision=os.environ.get("GITHUB_SHA"), n=n, blocks=64,
+                revision=os.environ.get("GITHUB_SHA"), n=n, blocks=96,
                 unit=digest(HERE / "unit.c"), script=digest(Path(__file__)))
     (out / "meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     (out / "cpu.txt").write_bytes(Path("/proc/cpuinfo").read_bytes().split(b"\n\n")[0])
     buf = ct.create_string_buffer
     pk, peer, gold, result = (buf(k * n) for k in (1184, 6176, 1120, 1120))
     rows = []
-    for b in range(-4, 64):
-        data = hashlib.shake_256(f"QPN768-ec2aeb68-{b}".encode()).digest(n * 96)
+    for b in range(-4, 96):
+        data = hashlib.shake_256(f"QPN768-independent-holdout-{b}".encode()).digest(n * 96)
         coins = data[64 * n:]
         if libs["A"].generate(pk, peer, data, n) or libs["A"].measure(gold, pk, coins, n, 2):
             raise ValueError("upstream")
