@@ -1,6 +1,6 @@
-#include <arm_neon.h>
 /* SPDX-License-Identifier: Apache-2.0 OR MIT */
 #define _POSIX_C_SOURCE 200809L
+#include <arm_neon.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
