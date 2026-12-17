@@ -401,14 +401,18 @@ fn main() -> Result<(), Box<dyn Error>> {
     println!("cargo:rerun-if-changed=src/mlkem_bridge.c");
     // The one-shot candidate is qualified separately from native and dispatch
     // providers. Feature unification must not replace either native tier.
+    let target = env::var("TARGET")?;
     let arm_one_shot = cfg!(feature = "aarch64-one-shot")
         && matches!(
-            env::var("TARGET")?.as_str(),
+            target.as_str(),
             "aarch64-unknown-linux-gnu" | "aarch64-apple-darwin"
         );
     let portable_one_shot = cfg!(feature = "portable-one-shot")
         && !cfg!(feature = "linux-x86_64-avx2")
-        && env::var("TARGET")? == "x86_64-unknown-linux-gnu";
+        && matches!(
+            target.as_str(),
+            "x86_64-unknown-linux-gnu" | "aarch64-unknown-linux-musl"
+        );
     if cfg!(feature = "prepared-peer") {
         println!("cargo:rerun-if-changed=src/prepared_peer.h");
         println!("cargo:rerun-if-changed=src/peer_pack.h");
@@ -453,7 +457,6 @@ fn main() -> Result<(), Box<dyn Error>> {
     println!("cargo:rerun-if-env-changed={WASM_CC_ENV}");
     println!("cargo:rustc-check-cfg=cfg(qpn_mlkem_x86_dispatch)");
 
-    let target = env::var("TARGET")?;
     let target_arch = env::var("CARGO_CFG_TARGET_ARCH")?;
     let target_endian = env::var("CARGO_CFG_TARGET_ENDIAN")?;
     let target_env = env::var("CARGO_CFG_TARGET_ENV")?;

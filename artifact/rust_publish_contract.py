@@ -2951,7 +2951,7 @@ _SDK_021_LOCAL_SOURCE_SHA256 = {
 # separate opt-in profile does not change any released source identity.
 _SDK_AVX512_LOCAL_SOURCE_SHA256 = {
     **_SDK_021_LOCAL_SOURCE_SHA256,
-    "build.rs": "030ff1f99734c3789e8cf3ff9e5bca0ce916e4a4e994b35985ab5734228e4e19",
+    "build.rs": "3b4d2a305a16944da081e822f54a2e24536e371759d44d62c33c2ccd8279ca7d",
     "src/aarch64_one_shot.h": "6d51aa9076399751b36c475d81ac930dc3965e1de4b5aced4545e72f2e5fc91a",
     "src/chained/arithmetic.c": "78ce4aa494da693871fb54095867d586df774a4dc718a5a71cde0a3832c6737c",
     "src/chained/arithmetic.h": "22d6a01b34e8e7fbcff3ee2429359f2c7f9133ec240bc9ad6010c926e0b92328",
@@ -2973,7 +2973,7 @@ _SDK_AVX512_LOCAL_SOURCE_SHA256 = {
     "src/portable_one_shot.h": "6167d1e601d00538d03369f293b7c72a7bc1805d6b52a750ebde54412e638032",
     "src/prepared_peer.h": "44e194321f87ac3c7a5e461f65e897fed54a2462aff8a175ffc09194b80ada4c",
     "src/raw.rs": "1e25f9a2c9d59b5bb30f6428976fd4c9aaa1f404b3077a9981870ef493456c8b",
-    "src/tests.rs": "ca8f8ec17e4263585e1cb76476876ad682dbb363a39d9e86ef6796818a8e4dcd",
+    "src/tests.rs": "9a6d17e2f7db28c1666672e6d719809b7f1fd46b18955e646c2cd38312189e3a",
     "src/x86_cpu.rs": "534cb10be1d3a8091089c9006e4d087ea802312df1c11b4518d2efa6907386ec",
 }
 
