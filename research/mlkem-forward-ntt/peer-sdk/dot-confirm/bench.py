@@ -41,12 +41,15 @@ def build(tmp, side):
     dest = stage / "unit.so"
     subprocess.run([cc, *flags, "-I" + str(stage), "-I" + str(src), "-I" + str(vendor),
                     str(HERE / "unit.c"), "-o", str(dest)], check=True)
+    subprocess.run(["objcopy", "--dump-section", ".text=" + str(stage / "code.bin"),
+                    str(dest), str(stage / "copy.so")], check=True)
+    (stage / "copy.so").unlink()
     return ct.CDLL(str(dest)), {p.name: digest(p) for p in sorted(stage.iterdir())}
 
 
 with tempfile.TemporaryDirectory() as d:
     libs, sources = {}, {}
-    for side in "AB":
+    for side in "BA":
         libs[side], sources[side] = build(Path(d), side)
     same = sources["A"]["unit.so"] == sources["B"]["unit.so"]
     if same and not (cc == "clang" and platform.machine() == "aarch64"):
@@ -63,7 +66,7 @@ with tempfile.TemporaryDirectory() as d:
     pk, peer, gold, result = (buf(k * n) for k in (1184, 6176, 1120, 1120))
     rows = []
     for b in range(-4, 96):
-        data = hashlib.shake_256(f"QPN768-bounded-confirm-v2-{b}".encode()).digest(n * 96)
+        data = hashlib.shake_256(f"QPN768-bounded-reverse-v3-{b}".encode()).digest(n * 96)
         coins = data[64 * n:]
         if libs["A"].generate(pk, peer, data, n) or libs["A"].measure(gold, pk, coins, n, 2):
             raise ValueError("upstream")
