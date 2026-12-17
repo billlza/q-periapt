@@ -245,8 +245,70 @@ static int check_cbd2_bytes(void)
 }
 #endif
 
+#if defined(QPN_PEER_SSE2)
+static int check_eight_lanes(void)
+{
+    int16_t a[8], b[8], out[8];
+    __m128i x, z, y;
+    for (int32_t v = -20000; v <= 20000; v += 8) {
+        for (unsigned j = 0; j < 8; ++j)
+            a[j] = (int16_t)(v == 20000 ? v : v + (int32_t)j);
+        memcpy(&x, a, sizeof(x));
+        y = qpn_peer_center_eight(x);
+        memcpy(out, &y, sizeof(y));
+        for (unsigned j = 0; j < 8; ++j)
+            REQUIRE(out[j] == qpn_peer_center(a[j]));
+    }
+    /* Each signed input meets every forward and inverse root, and the
+     * first sum's scale. Vary the roots within each vector as well. */
+    for (unsigned i = 0; i <= 256; ++i) {
+        for (unsigned j = 0; j < 8; ++j) {
+            unsigned k = (i + 31*j) % 257;
+            b[j] = k < 128 ? mlk_zetas[k] : k < 256 ? qpn_peer_root[k-128] : 1441;
+        }
+        memcpy(&z, b, sizeof(z));
+        for (int32_t v = INT16_MIN; v <= INT16_MAX; v += 8) {
+            for (unsigned j = 0; j < 8; ++j)
+                a[j] = (int16_t)(v + (int32_t)j);
+            memcpy(&x, a, sizeof(x));
+            y = qpn_peer_eight(x, z);
+            memcpy(out, &y, sizeof(y));
+            for (unsigned j = 0; j < 8; ++j)
+                REQUIRE(out[j] == qpn_peer_mont(a[j], b[j]));
+        }
+    }
+    /* Compare the exact representatives after every forward layer. */
+    for (unsigned i = 0; i < 260; ++i) {
+        int16_t p[256], ref[256];
+        for (unsigned j = 0; j < 256; ++j) {
+            int value = i < 256 ? (int)(i == j) : i == 256 ? -2 : i == 257 ? 2 :
+                        i == 258 ? (int)(j % 5) - 2 : (int)(j % 2)*4 - 2;
+            p[j] = ref[j] = (int16_t)value;
+        }
+        for (unsigned len = 128; len >= 2; len /= 2) {
+            qpn_peer_forward_stage(p, len);
+            unsigned k = 128u / len;
+            for (unsigned start = 0; start < 256; start += 2*len) {
+                const int16_t w = mlk_zetas[k++];
+                for (unsigned j = start; j < start + len; ++j) {
+                    const int16_t u = ref[j], t = qpn_peer_mont(ref[j+len], w);
+                    ref[j] = (int16_t)(u+t);
+                    ref[j+len] = (int16_t)(u-t);
+                }
+            }
+            REQUIRE(memcmp(p, ref, sizeof(p)) == 0);
+        }
+    }
+    puts("PASS SSE2: 40001 centered inputs, 257 x 65536 products, 260 x 7 forward layers");
+    return 0;
+}
+#endif
+
 int main(void)
 {
+#if defined(QPN_PEER_SSE2)
+    REQUIRE(check_eight_lanes() == 0);
+#endif
 #if defined(QPN_PEER_BYTE_CBD2)
     REQUIRE(check_cbd2_bytes() == 0);
 #endif

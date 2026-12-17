@@ -310,6 +310,9 @@ static int qpn_public_expand(mlk_polymat *matrix, mlk_polyvec *public_vector,
  * twiddle order match the portable ML-KEM-768 transform. */
 static inline void qpn_peer_forward_stage(int16_t p[256], unsigned len)
 {
+#if defined(QPN_PEER_SSE2)
+    qpn_peer_stage_eight(p, len, 0, 0);
+#else
     for (unsigned i = 0; i < 128u / len; ++i) {
         const int16_t z = mlk_zetas[128u / len + i];
         for (unsigned k = 2 * i * len; k < (2 * i + 1) * len; ++k) {
@@ -318,6 +321,7 @@ static inline void qpn_peer_forward_stage(int16_t p[256], unsigned len)
             p[k + len] = (int16_t)(a - b);
         }
     }
+#endif
 }
 
 static void qpn_peer_forward(mlk_polyvec *v)
