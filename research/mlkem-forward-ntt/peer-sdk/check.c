@@ -227,11 +227,14 @@ static int check_cbd2_bytes(void)
 {
     uint8_t stream[128];
     int16_t p[256];
-    /* Visit every byte at every offset. The reference reads one bit
-     * at a time, independently of the byte-parallel implementation. */
-    for (unsigned v = 0; v < 256; ++v) {
-        for (unsigned j = 0; j < 128; ++j)
-            stream[j] = (uint8_t)(v + 73u*j);
+    /* Cover every 16-bit word at every offset. The SSE2 shifts
+     * operate on adjacent bytes, while the oracle reads single bits. */
+    for (unsigned v = 0; v < 65536u; ++v) {
+        for (unsigned j = 0; j < 128; j += 2) {
+            const unsigned word = v + 73u*j;
+            stream[j] = (uint8_t)word;
+            stream[j+1] = (uint8_t)(word >> 8);
+        }
         qpn_peer_cbd2(p, stream);
         for (unsigned i = 0; i < 256; ++i) {
             const unsigned x = (unsigned)stream[i/2] >> (4u * (i%2));
@@ -240,7 +243,7 @@ static int check_cbd2_bytes(void)
             REQUIRE(p[i] == pos - neg);
         }
     }
-    puts("PASS 256 byte values at 128 CBD2 offsets");
+    puts("PASS 65536 adjacent byte pairs at 64 CBD2 word offsets");
     return 0;
 }
 #endif
