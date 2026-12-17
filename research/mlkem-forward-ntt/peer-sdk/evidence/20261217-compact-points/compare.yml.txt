@@ -1,0 +1,77 @@
+name: Compare direct point writes with row materialization in the SDK
+on:
+  push:
+    branches: [research/030-compact-points-ec2aeb68]
+    paths: ['.github/workflows/compact-stack.yml', 'research/mlkem-forward-ntt/peer-sdk/compact-stack/**']
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [ubuntu-22.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 20
+    env:
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "8"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: rustfmt,clippy
+      - name: Verify revisions and measure both release executables
+        shell: bash
+        run: |
+          set -euo pipefail
+          d=research/mlkem-forward-ntt/peer-sdk/compact-stack
+          before=243b0380bd352711c60263bfd172c44e80d1c560
+          after=ec2aeb68033bcb68e76f1efeb7fbc0b702da4504
+          out="$RUNNER_TEMP/measure"
+          mkdir "$out"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$after"
+          test "$(git rev-parse HEAD^^)" = "$before"
+          git diff --exit-code "$after" HEAD -- crates Cargo.toml Cargo.lock .cargo
+          git diff --exit-code "$before" "$after" -- . ':!crates/q-periapt-sdk/src/lib.rs'
+          git rev-parse HEAD HEAD^ HEAD^^ | tee "$out/revisions.txt"
+          rustc -vV | tee "$out/compiler.txt"
+          lscpu | tee "$out/cpu.txt"
+          cc -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -pthread -c "$d/stack.c" -o "$out/stack.o"
+          sdk=crates/q-periapt-sdk
+          cargo fmt --check -p q-periapt-sdk
+          cargo clippy --locked -p q-periapt-sdk --features prepared-peer --lib --tests -- -D warnings
+          cargo test --release --locked -p q-periapt-sdk --features prepared-peer 2>&1 | tee "$out/sdk-tests.log"
+          mkdir -p "$sdk/examples"
+          cp "$d/receipt.rs" "$sdk/examples/qp_stack.rs"
+          for name in before after; do
+            git restore --source="${!name}" -- "$sdk/src/lib.rs" "$sdk/src/tests.rs"
+            sha256sum "$sdk/src/lib.rs" "$sdk/src/tests.rs" | tee "$out/$name-source.txt"
+            cargo rustc --release --locked -p q-periapt-sdk --features prepared-peer --example qp_stack -- -D warnings -C link-arg="$out/stack.o"
+            cp target/release/examples/qp_stack "$out/$name"
+            sha256sum "$out/$name" | tee "$out/$name-digest.txt"
+          done
+          git diff --exit-code HEAD
+          for i in 1 2 3; do
+            "$out/before" "$RUNNER_TEMP/keys-$i" create
+            python3 -ISB "$d/run.py" "$out/before" "$out/after" "$RUNNER_TEMP/keys-$i" 2> >(tee "$out/controls-$i.log" >&2) | tee "$out/blocks-$i.log"
+            python3 -ISB "$d/run.py" "$out/blocks-$i.log" | tee "$out/summary-$i.txt"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: direct-table-${{ matrix.host }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/measure
+          if-no-files-found: error
+          retention-days: 90

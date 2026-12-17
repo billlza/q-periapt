@@ -1,0 +1,14 @@
+[
+  {
+    "directory": "neoverse-n2",
+    "artifact": 17107380205,
+    "digest": "sha256:a05de92fe1a2fc9d9bbfd1dceb64a5b33051e18f01cda6af2e5567ed3482d34f",
+    "url": "https://github.com/billlza/q-periapt/actions/runs/50034286157/artifacts/17107380205"
+  },
+  {
+    "directory": "epyc-7763",
+    "artifact": 17105143544,
+    "digest": "sha256:904fe73157f858fecb41dd82f0e55eb44bf72d4594266208e879e3c6fcb89b2e",
+    "url": "https://github.com/billlza/q-periapt/actions/runs/50034286157/artifacts/17105143544"
+  }
+]
