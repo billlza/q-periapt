@@ -1,0 +1,55 @@
+name: Compare reusing the sampler storage in portable ML-KEM-768
+on:
+  push:
+    branches: [research/030-compact-sampler-frame-8dfba430]
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [ubuntu-24.04]
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Measure individual frames and compare encrypted outputs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          out="$RUNNER_TEMP/results"
+          mkdir "$out"
+          p=research/mlkem-forward-ntt/peer-sdk/measure-frame
+          n=crates/q-periapt-mlkem-native-sys/src
+          lscpu > "$out/cpu.txt"
+          git rev-parse HEAD HEAD^{tree} > "$out/revisions.txt"
+          sha256sum "$n/"{portable_one_shot,prepared_peer}.h "$p/"{portable_one_shot,prepared_peer}.h > "$out/sources.txt"
+          test "$(sha256sum "$n/prepared_peer.h" | cut -c1-64)" = 44e194321f87ac3c7a5e461f65e897fed54a2462aff8a175ffc09194b80ada4c
+          cmp "$p/portable_one_shot.h" "$n/portable_one_shot.h"
+          python3 -ISB "$p/stack.py" . | tee "$out/stack.txt"
+          for cc in gcc clang; do
+            mkdir "$out/$cc"
+            python3 -ISB "$p/check.py" . "$cc" | tee "$out/$cc/check.txt"
+            test "$(grep -c '^PASS 2048 batches' "$out/$cc/check.txt")" = 2
+            for order in AB BA; do
+              python3 -ISB "$p/bench.py" . "$cc" "$out/$cc/$order" "$order" | tee "$out/$cc/$order.txt"
+            done
+          done
+          (cd "$out" && sha256sum *.txt */*.txt */*/*.txt */*/*.json > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: peer-frame-${{ matrix.host }}
+          path: ${{ runner.temp }}/results
+          retention-days: 90
+          if-no-files-found: error
