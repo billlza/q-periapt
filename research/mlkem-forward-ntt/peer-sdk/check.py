@@ -29,6 +29,7 @@ with tempfile.TemporaryDirectory() as tmp:
 #if MLK_CONFIG_PARAMETER_SET == 768
 #include "prepared_peer.h"
 #include "portable_one_shot.h"
+#include "check_products.h"
 #if defined(QPN_BATCH_PUBLIC_MATRIX) || defined(QPN_SCALAR_KECCAK)
 static void qpn_reference_permute(uint64_t scalar[25]) { mlk_keccakf1600_permute(scalar); }
 #endif
@@ -48,7 +49,7 @@ static void qpn_reference_expand(uint8_t out[6176], const uint8_t key[1184])
     flags = ["-std=c99", "-pedantic-errors", "-Wall", "-Wextra", "-Werror",
              "-Wconversion", "-Wsign-conversion", "-Wshadow", "-Wpointer-arith",
              "-Wmissing-prototypes", "-Wstrict-prototypes", "-Wundef", "-I.",
-             "-I" + str(sysdir / "src"), "-I" + str(vendor), str(HERE / "check.c"), "-o", "check"]
+             "-I" + str(HERE), "-I" + str(sysdir / "src"), "-I" + str(vendor), str(HERE / "check.c"), "-o", "check"]
     # Linux GCC and Clang have distinct portable sampling schedules.
     compilers = ("clang", "gcc") if sys.platform == "linux" else ("clang",)
     for compiler in compilers:

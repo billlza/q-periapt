@@ -308,6 +308,8 @@ int main(void)
 {
 #if defined(QPN_PEER_SSE2)
     REQUIRE(check_eight_lanes() == 0);
+    REQUIRE(qpn_check_products() == 0);
+    puts("PASS 4096 x 4 x 256 exact dot-product coefficients and inverse bounds");
 #endif
 #if defined(QPN_PEER_BYTE_CBD2)
     REQUIRE(check_cbd2_bytes() == 0);
