@@ -30,6 +30,14 @@ static int calibrate(void *context) {
     return context == NULL && pad[65535] == 127;
 }
 
+/* Two non-idle controls share pthread entry and exit overhead. A startup
+ * high-water mark can mask part of the 64 KiB step from the idle floor. */
+static int calibrate_large(void *context) {
+    volatile unsigned char pad[131072];
+    for (size_t i = 0; i < sizeof(pad); ++i) pad[i] = (unsigned char)(i & 127);
+    return context == NULL && pad[131071] == 127;
+}
+
 /* A single synchronous call on a fresh, guarded, caller-owned pthread stack.
  * Scan only the pattern prefix after join. No stack content leaves this function. */
 size_t measure_stack(operation invoke, void *input, unsigned char pattern, int mode) {
@@ -42,8 +50,8 @@ size_t measure_stack(operation invoke, void *input, unsigned char pattern, int m
     if (mprotect(low, STACK_BYTES, PROT_READ | PROT_WRITE)) abort();
     memset(low, pattern, STACK_BYTES);
     struct call arg = {invoke, input, low, 0};
-    if (mode == 0 || mode == 1) {
-        arg.invoke = mode == 0 ? idle : calibrate;
+    if (mode == 0 || mode == 1 || mode == 3) {
+        arg.invoke = mode == 0 ? idle : (mode == 1 ? calibrate : calibrate_large);
         arg.input = NULL;
     } else if (mode != 2 || !input || !invoke) abort();
     pthread_attr_t attr;

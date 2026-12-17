@@ -100,12 +100,15 @@ fn main() {
             };
             let idle = observed(&mut trial, pattern, 0);
             let pad = observed(&mut trial, pattern, 1);
-            assert!((64000..=68000).contains(&(pad - idle)));
+            let large = observed(&mut trial, pattern, 3);
+            eprintln!("CONTROL {idx} {pattern} {idle} {pad} {large}");
+            assert!(idle > 0 && idle < pad && pad >= 65536 && large >= 131072);
+            assert!((64000..=68000).contains(&large.checked_sub(pad).expect("control order")));
             let compact = observed(&mut trial, pattern, 2);
             let repeat = observed(&mut trial, pattern, 2);
             trial.full = true;
             let full = observed(&mut trial, pattern, 2);
-            println!("STACK {idx} {pattern} {idle} {pad} {compact} {repeat} {full}");
+            println!("STACK2 {idx} {pattern} {idle} {pad} {large} {compact} {repeat} {full}");
         }
     }
     for row in std::io::stdin().lock().lines() {

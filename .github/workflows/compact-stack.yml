@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 5
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
@@ -40,11 +40,13 @@ jobs:
           out="$RUNNER_TEMP/measure"
           mkdir "$out"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          test "$(git rev-parse HEAD^)" = "$after"
-          test "$(git rev-parse HEAD^^)" = "$before"
+          test "$(git rev-parse HEAD^)" = "ed634ebba07d2bdc83c70b7c45c41c626ae420a0"
+          test "$(git rev-parse HEAD^^)" = "18b12b6681d5480c30369beb4e3ef6d804e26c27"
+          test "$(git rev-parse HEAD~3)" = "$after"
+          test "$(git rev-parse HEAD~4)" = "$before"
           git diff --exit-code "$after" HEAD -- crates Cargo.toml Cargo.lock .cargo
           git diff --exit-code "$before" "$after" -- . ':!crates/q-periapt-sdk/src/lib.rs' ':!crates/q-periapt-sdk/src/tests.rs'
-          git rev-parse HEAD HEAD^ HEAD^^ | tee "$out/revisions.txt"
+          git rev-parse HEAD HEAD^ HEAD^^ HEAD~3 HEAD~4 | tee "$out/revisions.txt"
           rustc -vV | tee "$out/compiler.txt"
           lscpu | tee "$out/cpu.txt"
           cc -std=c11 -O2 -Wall -Wextra -Wpedantic -Werror -pthread -c "$d/stack.c" -o "$out/stack.o"
@@ -60,7 +62,7 @@ jobs:
           done
           git diff --exit-code HEAD
           "$out/before" "$RUNNER_TEMP/keys" create
-          python3 -ISB "$d/run.py" "$out/before" "$out/after" "$RUNNER_TEMP/keys" | tee "$out/blocks.log"
+          python3 -ISB "$d/run.py" "$out/before" "$out/after" "$RUNNER_TEMP/keys" 2> >(tee "$out/controls.log" >&2) | tee "$out/blocks.log"
           python3 -ISB "$d/run.py" "$out/blocks.log" | tee "$out/summary.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()

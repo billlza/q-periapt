@@ -13,6 +13,7 @@ def replay(lines):
     header=next(it).split()
     require(len(header)==2 and header[0]=="CORPUS" and len(bytes.fromhex(header[1]))==32,"corpus")
     profiles=[]
+    schema=None
     for label in ("before","after"):
         tag,who,profile,n=next(it).split()
         require((tag,who,n)==("READY",label,"32") and profile.startswith("mlkem-native-"),"roundtrips")
@@ -21,11 +22,20 @@ def replay(lines):
         for index in range(4):
             for pattern in (165,90):
                 fields=next(it).split()
-                require(fields[:4]==["STACK",label,str(index),str(pattern)] and len(fields)==9,"stack row")
+                if schema is None:
+                    schema=fields[0]
+                width={"STACK":9,"STACK2":10}.get(schema)
+                require(fields[:4]==[schema,label,str(index),str(pattern)] and len(fields)==width,"stack row")
                 data=list(map(int,fields[4:]))
-                require(0<min(data) and max(data)<2097152 and 64000<=data[1]-data[0]<=68000,"calibration")
+                require(0<min(data) and max(data)<2097152,"range")
+                if schema=="STACK2":
+                    idle,pad,large=data[:3]
+                    require(idle<pad and pad>=65536 and large>=131072 and 64000<=large-pad<=68000,"calibration")
+                else:
+                    require(64000<=data[1]-data[0]<=68000,"calibration")
                 rows.append(data)
-        print("STACK",label,"idle calibration compact repeat switch_to_full",*[f"{min(v)}..{max(v)}" for v in zip(*rows)])
+        controls="idle pad64 pad128" if schema=="STACK2" else "idle calibration"
+        print(schema,label,controls+" compact repeat switch_to_full",*[f"{min(v)}..{max(v)}" for v in zip(*rows)])
     require(profiles[0]==profiles[1],"provider mismatch")
     results={"setup":[[],[]],"eight":[[],[]]}
     for i in range(1,65):
@@ -59,7 +69,7 @@ def main():
         for label,binary in (("before",old),("after",new)):
             p=Popen([binary,corpus],stdin=PIPE,stdout=PIPE,text=True)
             procs.append(p)
-            for tag in ["READY"]+["STACK"]*8:
+            for tag in ["READY"]+["STACK2"]*8:
                 row=p.stdout.readline().split()
                 require(row and row[0]==tag,"missing receipt")
                 emit(tag,label,*row[1:])
