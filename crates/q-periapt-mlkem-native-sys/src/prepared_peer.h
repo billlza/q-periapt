@@ -46,6 +46,30 @@ static unsigned qpn_collect_public(int16_t r[256], unsigned n, const uint8_t *s,
         const unsigned x6 = (unsigned)((uint32_t)s[9] | ((uint32_t)s[10] << 8)) & 4095u;
         const unsigned x7 = ((unsigned)((uint32_t)s[10] | ((uint32_t)s[11] << 8)) >> 4);
 #endif
+#if defined(__aarch64__) && defined(__linux__) && defined(__clang__) && \
+    defined(MLK_SYS_LITTLE_ENDIAN) && defined(__OPTIMIZE__) && !defined(__OPTIMIZE_SIZE__)
+        /* Prefixes within each half are independent of the running
+         * output length. Finish the first four stores before writing
+         * the second half. A rejection only overwrites an unused slot. */
+        const unsigned c0 = (unsigned)(x0 < 3329u);
+        const unsigned c1 = c0 + (unsigned)(x1 < 3329u);
+        const unsigned c2 = c1 + (unsigned)(x2 < 3329u);
+        const unsigned c3 = c2 + (unsigned)(x3 < 3329u);
+        r[n] = (int16_t)x0;
+        r[n + c0] = (int16_t)x1;
+        r[n + c1] = (int16_t)x2;
+        r[n + c2] = (int16_t)x3;
+        n += c3;
+        const unsigned c4 = (unsigned)(x4 < 3329u);
+        const unsigned c5 = c4 + (unsigned)(x5 < 3329u);
+        const unsigned c6 = c5 + (unsigned)(x6 < 3329u);
+        const unsigned c7 = c6 + (unsigned)(x7 < 3329u);
+        r[n] = (int16_t)x4;
+        r[n + c4] = (int16_t)x5;
+        r[n + c5] = (int16_t)x6;
+        r[n + c6] = (int16_t)x7;
+        n += c7;
+#else
         r[n] = (int16_t)x0;
         n += (unsigned)(x0 < 3329u);
         r[n] = (int16_t)x1;
@@ -62,6 +86,7 @@ static unsigned qpn_collect_public(int16_t r[256], unsigned n, const uint8_t *s,
         n += (unsigned)(x6 < 3329u);
         r[n] = (int16_t)x7;
         n += (unsigned)(x7 < 3329u);
+#endif
         s += 12;
         bytes -= 12;
     }
@@ -334,6 +359,22 @@ static void qpn_peer_forward(mlk_polyvec *v)
     }
 }
 
+#if (defined(QPN_SCALAR_KECCAK) || defined(QPN_BATCH_PUBLIC_MATRIX)) && !defined(__clang__)
+#define QPN_PEER_BYTE_CBD2 1
+/* Each byte supplies two consecutive eta=2 coefficients. Adjacent
+ * bit sums fit in their original two-bit fields. The two differences
+ * lie in [-2,2]. Process independent bytes with no indexed lookups. */
+static inline void qpn_peer_cbd2(int16_t p[256], const uint8_t buf[128])
+{
+    for (unsigned j = 0; j < 128; ++j) {
+        const unsigned x = buf[j];
+        const unsigned d = (x & 0x55u) + ((x >> 1) & 0x55u);
+        p[2*j] = (int16_t)((int)(d & 3u) - (int)((d >> 2) & 3u));
+        p[2*j+1] = (int16_t)((int)((d >> 4) & 3u) - (int)(d >> 6));
+    }
+}
+#endif
+
 /* In ML-KEM-768 the two noise distributions coincide. The portable
  * path consumes only nonces 0..6. SHAKE256 absorbs 33 bytes, so byte
  * 33 holds the suffix and byte 135 the final bit. The 128 output bytes
@@ -363,7 +404,11 @@ static void qpn_peer_noise(mlk_polyvec *r, mlk_polyvec *e1, mlk_poly *e2,
         qpn_parallel_permute(a);
         for (unsigned u = 0; u < 4 && first + u < 7; ++u) {
             for (unsigned j = 0; j < 16; ++j) block[j] = a[j][u];
+#if defined(QPN_PEER_BYTE_CBD2)
+            qpn_peer_cbd2(out[first + u]->coeffs, (const uint8_t *)block);
+#else
             MLK_ADD_PARAM_SET(mlk_poly_cbd_eta1)(out[first + u], (const uint8_t *)block);
+#endif
         }
     }
     mlk_zeroize(block, sizeof(block));
@@ -376,7 +421,11 @@ static void qpn_peer_noise(mlk_polyvec *r, mlk_polyvec *e1, mlk_poly *e2,
         for (unsigned j = 5; j < 25; ++j) state[j] = 0;
         state[16] = UINT64_C(1) << 63;
         qpn_scalar_permute(state);
+#if defined(QPN_PEER_BYTE_CBD2)
+        qpn_peer_cbd2(out[i]->coeffs, (const uint8_t *)state);
+#else
         MLK_ADD_PARAM_SET(mlk_poly_cbd_eta1)(out[i], (const uint8_t *)state);
+#endif
     }
     mlk_zeroize(state, sizeof(state));
 #else

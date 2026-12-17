@@ -45,11 +45,14 @@ static void qpn_reference_expand(uint8_t out[6176], const uint8_t key[1184])
 }
 #endif"""
     (out / "mlkem_native.c").write_text(source.replace(marker, marker + extra))
-    command = ["clang", "-std=c99", "-pedantic-errors", "-Wall", "-Wextra", "-Werror",
-               "-Wconversion", "-Wsign-conversion", "-Wshadow", "-Wpointer-arith",
-               "-Wmissing-prototypes", "-Wstrict-prototypes", "-Wundef", "-I.",
-               "-I" + str(sysdir / "src"), "-I" + str(vendor), str(HERE / "check.c"), "-o", "check"]
-    for profile in (["-O2", "-fsanitize=undefined", "-fno-sanitize-recover=all"], ["-O3"]):
-        print(*profile, flush=True)
-        subprocess.run(command + profile, cwd=out, check=True)
-        subprocess.run([str(out / "check")], input=data, cwd=out, check=True)
+    flags = ["-std=c99", "-pedantic-errors", "-Wall", "-Wextra", "-Werror",
+             "-Wconversion", "-Wsign-conversion", "-Wshadow", "-Wpointer-arith",
+             "-Wmissing-prototypes", "-Wstrict-prototypes", "-Wundef", "-I.",
+             "-I" + str(sysdir / "src"), "-I" + str(vendor), str(HERE / "check.c"), "-o", "check"]
+    # Linux GCC and Clang have distinct portable sampling schedules.
+    compilers = ("clang", "gcc") if sys.platform == "linux" else ("clang",)
+    for compiler in compilers:
+        for profile in (["-O2", "-fsanitize=undefined", "-fno-sanitize-recover=all"], ["-O3"]):
+            print(compiler, *profile, flush=True)
+            subprocess.run([compiler, *flags, *profile], cwd=out, check=True)
+            subprocess.run([str(out / "check")], input=data, cwd=out, check=True)
