@@ -1,0 +1,41 @@
+series,host,placement,task,blocks,a_ns,b_ns,reduction_pct,abba_pct,baab_pct,wins
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,AB,one-shot,96,19459.16796875,18360.91796875,5.80424,6.18469,5.42623,96
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,AB,prepared,96,6817.015625,5818.9140625,14.56515,14.9559,14.4919,96
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,AB,public matrix,96,9076.375,8967.02734375,1.37213,1.62763,1.02125,75
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,AB,prepare key,96,12808.59375,12667.23828125,1.05975,0.92085,1.27428,87
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,BA,one-shot,96,19403.94921875,18277.3984375,5.78253,5.91091,5.63779,95
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,BA,prepared,96,6798.6640625,5805.4140625,14.54654,14.3966,14.91531,96
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,BA,public matrix,96,9066.7109375,8927.8984375,1.54253,2.01048,1.05423,83
+products-sdk-gcc-13-1,AMD EPYC 7763 64-Core Processor,BA,prepare key,96,12779.234375,12654.75,0.99126,1.11451,0.85478,87
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,AB,one-shot,96,17072.4609375,15661.94921875,8.33576,8.46397,8.24695,95
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,AB,prepared,96,6472.73828125,5015.1640625,22.57801,22.49339,22.82885,96
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,AB,public matrix,96,7486.2734375,7489.67578125,-0.13157,0.87908,-0.68853,46
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,AB,prepare key,96,10806.515625,10793.6875,-0.09535,0.51605,-0.64358,42
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,BA,one-shot,96,17067.1484375,15677.4375,8.25903,8.38849,8.13531,96
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,BA,prepared,96,6483.9765625,5019.38671875,22.74195,22.70132,22.88142,96
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,BA,public matrix,96,7525.5859375,7527.6171875,0.07487,0.69848,-0.70832,49
+products-sdk-clang-18-2,AMD EPYC 9V74 80-Core Processor,BA,prepare key,96,10792.390625,10810.9765625,-0.12289,0.34177,-0.70208,45
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,AB,one-shot,96,13285.37890625,12932.3828125,2.6529,2.73425,2.50459,95
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,AB,prepared,96,4723.05859375,3908.00390625,17.8698,17.84175,17.92717,96
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,AB,public matrix,96,6165.62109375,6129.86328125,0.39318,0.75098,0.24331,61
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,AB,prepare key,96,8589.5859375,8790.75,-2.15952,-1.87721,-2.34943,0
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,BA,one-shot,96,13160.89453125,12224.68359375,7.26892,7.36351,7.20499,96
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,BA,prepared,96,4809.42578125,3838.4296875,20.9519,20.97188,20.93628,96
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,BA,public matrix,96,6020.859375,6014.0859375,0.43625,0.09776,0.46167,63
+products-sdk-clang-23-1,AMD EPYC 9V45 96-Core Processor,BA,prepare key,96,8393.87890625,8398.33984375,0.10484,0.28414,-0.04224,56
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,AB,one-shot,96,17115.89453125,15760.68359375,8.22159,8.42279,7.88758,96
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,AB,prepared,96,6518.05078125,5032.17578125,22.66905,22.66905,22.66029,96
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,AB,public matrix,96,7538.15234375,7586.80859375,-0.43345,2.02366,-2.1186,46
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,AB,prepare key,96,10874.22265625,10909.23828125,-0.01651,0.64631,-1.4708,47
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,BA,one-shot,96,17097.1484375,15713.15234375,8.16668,8.25493,8.06379,94
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,BA,prepared,96,6509.25390625,5025.45703125,22.76589,23.1159,22.66047,96
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,BA,public matrix,96,7564.90625,7576.8046875,-0.59648,1.56501,-1.73028,43
+products-sdk-clang-18-1,AMD EPYC 9V74 80-Core Processor,BA,prepare key,96,10863.703125,10898.75390625,-0.42119,0.82821,-1.45683,43
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,AB,one-shot,96,15081.015625,14075.21484375,6.5426,6.57075,6.52152,95
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,AB,prepared,96,5348.984375,4340.0078125,18.80746,18.86081,18.76607,96
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,AB,public matrix,96,6980.37109375,6940.03515625,0.58933,2.16836,-1.04612,60
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,AB,prepare key,96,9726.09375,9599.515625,0.99794,1.79961,-0.42744,60
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,BA,one-shot,96,15084.24609375,14031.9453125,6.93822,6.97745,6.93822,96
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,BA,prepared,96,5337.75,4337.6875,18.61821,19.02807,18.54742,96
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,BA,public matrix,96,6984.671875,6918.7109375,0.90518,2.18141,-0.1592,63
+products-sdk-clang-23-2,Intel(R) Xeon(R) 6975P-C,BA,prepare key,96,9737.49609375,9588.79296875,1.18372,2.53643,0.50836,61
