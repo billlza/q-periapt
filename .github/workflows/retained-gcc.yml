@@ -1,0 +1,147 @@
+name: Verify final ARM64 C code and measure portable single-use SDK on musl
+on:
+  push:
+    branches: [research/030-arm-musl-opt-4a207b7b]
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: ubuntu-24.04-arm
+            profile: opt
+          - host: ubuntu-22.04-arm
+            profile: opt
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 35
+    env:
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: B
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: A
+          ref: 60be64ce33230a27ef57b82713435d9bf0431c18
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: rustfmt
+      - name: Use the SDK portable provider through its actual musl target
+        run: |
+          test "$(uname -m)" = aarch64
+          rustup target add aarch64-unknown-linux-musl --toolchain 1.98.1
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends musl-tools
+          command -v musl-gcc
+          echo "CC_aarch64_unknown_linux_musl=musl-gcc" >> "$GITHUB_ENV"
+          echo "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=musl-gcc" >> "$GITHUB_ENV"
+          echo "CARGO_BUILD_TARGET=aarch64-unknown-linux-musl" >> "$GITHUB_ENV"
+      - name: Verify the two release providers and replay their independent comparisons
+        run: |
+          set -euo pipefail
+          test "$(git -C B rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C A rev-parse HEAD)" = 60be64ce33230a27ef57b82713435d9bf0431c18
+          d=research/mlkem-forward-ntt/peer-sdk/provider-comparison
+          diff -qr A/$d B/$d
+          (cd B && cargo fmt -p q-periapt-backends -p q-periapt-mlkem-native-sys -p q-periapt-sdk -- --check)
+          # This fixture has its own Cargo graph. Forward the opt-in to both sides.
+          for side in A B; do
+            sed -i '/^\[features\]$/a portable-one-shot = ["q-periapt-backends/portable-one-shot"]' "$side/$d/Cargo.toml.in"
+            sed -i "s/'portable':{/'musl':{'portable-c'},'opt':{'portable-c+qp-768-one-shot'},'portable':{/" "$side/$d/verify.py"
+          done
+          diff -qr A/$d B/$d
+          cmp A/crates/q-periapt-sdk/src/tests.rs B/crates/q-periapt-sdk/src/tests.rs
+          cmp A/crates/q-periapt-sdk/Cargo.toml B/crates/q-periapt-sdk/Cargo.toml
+          cmp A/Cargo.lock B/Cargo.lock
+          diff -qr A/crates/q-periapt-sdk B/crates/q-periapt-sdk
+          diff -qr -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
+          n=crates/q-periapt-mlkem-native-sys/src
+          sha256sum A/$n/prepared_peer.h B/$n/prepared_peer.h
+          (cd B && python3 -ISB research/mlkem-forward-ntt/peer-sdk/check.py .)
+          (cd B && cargo test --locked --release -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features prepared-peer,portable-one-shot)
+          modes=(${{ matrix.profile }})
+          for mode in "${modes[@]}"; do
+            o="$RUNNER_TEMP/results/$mode"
+            mkdir -p "$o"
+            rustc -vV > "$o/rustc.txt"
+            lscpu > "$o/cpu.txt"
+            sed -n '1,/^$/p' /proc/cpuinfo > "$o/processor.txt"
+            echo "${CARGO_BUILD_TARGET:-$(rustc -vV | awk '/^host:/ {print $2}')}" > "$o/target.txt"
+            if [[ "${CARGO_BUILD_TARGET}" == aarch64-unknown-linux-musl ]]; then
+              dpkg-query -W musl musl-dev musl-tools > "$o/musl.txt"
+            fi
+            echo "$mode" > "$o/mode.txt"
+            sha256sum B/crates/q-periapt-sdk/src/prepared/compact.rs > "$o/compact-source.txt"
+            cc --version > "$o/sdk-cc.txt"
+            n=crates/q-periapt-mlkem-native-sys/src
+            cp B/$n/{prepared_peer,portable_one_shot}.h "$RUNNER_TEMP/"
+            p=B/research/mlkem-forward-ntt/peer-sdk/retained-byte
+            cp "$p/"{unit.c,bench.py} "$RUNNER_TEMP/"
+            python3 -ISB "$RUNNER_TEMP/bench.py" A clang "$o/clang" AB
+            probes=(gcc)
+            for cc in "${probes[@]}"; do
+              mkdir "$o/$cc"
+              for order in AB BA; do
+                python3 -ISB "$RUNNER_TEMP/bench.py" A "$cc" "$o/$cc/$order" "$order" | tee "$o/$cc/$order.txt"
+              done
+            done
+            for side in A B; do
+              (
+                cd "$side"
+                export RUNNER_TEMP="$RUNNER_TEMP/$mode/$side"
+                mkdir -p "$RUNNER_TEMP/results"
+                sha256sum crates/q-periapt-sdk/src/lib.rs > "$o/$side-lib.txt"
+                git rev-parse HEAD HEAD^{tree} > "$o/$side.txt"
+                sha256sum crates/q-periapt-mlkem-native-sys/src/{prepared_peer,portable_one_shot}.h >> "$o/$side.txt"
+                sed -E -e "s/profiles=\\([^)]*\\)/profiles=($mode)/" \
+                  -e '/^    features=prepared-peer$/a\    if [[ "$mode" == opt ]]; then features=prepared-peer,portable-one-shot; fi' \
+                  -e 's@CARGO_TARGET_DIR/release/examples@CARGO_TARGET_DIR/${CARGO_BUILD_TARGET:+$CARGO_BUILD_TARGET/}release/examples@' \
+                  "$d/run.sh" > "$RUNNER_TEMP/only.sh"
+                bash "$RUNNER_TEMP/only.sh"
+                mv "$RUNNER_TEMP/results/$mode" "$o/$side"
+                file "$(cut -d ' ' -f3- "$o/$side/release.sha256")" > "$o/$side-elf.txt"
+                if [[ "${CARGO_BUILD_TARGET}" == aarch64-unknown-linux-musl ]]; then
+                  grep -q 'ARM aarch64' "$o/$side-elf.txt"
+                  grep -Eq 'statically linked|static-pie linked' "$o/$side-elf.txt"
+                fi
+              )
+            done
+            i=0
+            for side in A B B A B A A B; do
+              i=$(( ${i:-0} + 1 ))
+              b=$(cut -d ' ' -f3- "$o/$side/comparison.sha256")
+              sha256sum -c "$o/$side/comparison.sha256"
+              slot="$o/$i-$side"
+              mkdir "$slot"
+              cp "$o/$side/release.log" "$slot/"
+              "$b" tests::comparison::compare_providers --exact --nocapture > "$slot/pairs.log"
+              python3 -ISB "$side/$d/verify.py" "$slot" "$mode" | tee "$slot/summary.txt"
+              sha256sum -c "$o/$side/comparison.sha256"
+            done
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: retained-${{ matrix.profile }}-${{ matrix.host }}
+          path: ${{ runner.temp }}/results
+          retention-days: 90
+          if-no-files-found: error
