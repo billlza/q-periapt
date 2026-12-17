@@ -1,0 +1,83 @@
+name: Check native retirement with the real C client
+on:
+  push:
+    branches: [research/030-verify-retirement-6c2e9731]
+    paths: [.github/workflows/retirement-client.yml]
+permissions:
+  contents: read
+jobs:
+  retirement:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      RUSTFLAGS: -D warnings
+      CARGO_HTTP_MULTIPLEXING: 'false'
+      CARGO_NET_RETRY: '10'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 6c2e9731b7a5b8e28f381e12dbbbce76b2839b95
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Check source
+        run: |
+          test "$(git rev-parse HEAD)" = "6c2e9731b7a5b8e28f381e12dbbbce76b2839b95"
+          git rev-parse HEAD HEAD^{tree}
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Build the source-matched library and run both application exchanges
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$PWD"
+          c="$RUNNER_TEMP/consumer"
+          cp -R bindings/c/ContinuityPackageConsumer "$c"
+          runtime=research/continuity-identity-candidate
+          installed="$c/packages/q-periapt-continuity-0.2.1"
+          mkdir -p "$installed"
+          cp -R "$runtime/tests" "$installed/"
+          cp "$runtime/Cargo.lock" "$c/"
+          cat >> "$c/Cargo.toml" <<EOF
+
+          [patch.crates-io]
+          q-periapt-continuity = { path = "$root/$runtime" }
+          q-periapt-backends = { path = "$root/crates/q-periapt-backends" }
+          q-periapt-policy = { path = "$root/crates/q-periapt-policy" }
+          q-periapt-sig = { path = "$root/crates/q-periapt-sig" }
+          q-periapt-sdk = { path = "$root/crates/q-periapt-sdk" }
+          q-periapt-host-store = { path = "$root/crates/q-periapt-host-store" }
+          q-periapt-rustls = { path = "$root/crates/q-periapt-rustls" }
+          EOF
+          cd "$c"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/retirement-build"
+          cargo +1.98.1 rustc --lib -- -C link-arg=-Wl,-soname,libq_periapt_continuity_c_consumer.so
+          git --no-pager diff --no-index "$root/$runtime/Cargo.lock" Cargo.lock || test "$?" = 1
+          python3 -ISB - "$root/$runtime/Cargo.lock" <<'PY'
+          import sys, tomllib
+          def closure(name):
+              with open(name,'rb') as f:
+                  return {(p["name"],p["version"],p.get("source"),p.get("checksum")) for p in tomllib.load(f)["package"]}
+          before, after = closure(sys.argv[1]), closure("Cargo.lock")
+          if after-before != {("q-periapt-continuity-c-consumer","0.0.0",None,None)}:
+              raise SystemExit("unexpected new dependency")
+          PY
+          output="$CARGO_TARGET_DIR/debug"
+          cc -std=c11 -O0 -Wall -Wextra -Werror -Wpedantic -pthread client.c recovery_client.c opening_client.c -I. -L"$output" -lq_periapt_continuity_c_consumer '-Wl,-rpath,$ORIGIN' -o "$output/client"
+          export QPERIAPT_C_OWNER_CLIENT="$output/client"
+          export QPERIAPT_EXPECTED_CONTINUITY_LIBRARY="$output/libq_periapt_continuity_c_consumer.so"
+          test_name=c_retired_enrollment_preserves_complete_report_and_original_erasure_across_processes
+          cargo +1.98.1 test --locked --test retirement -- --exact "$test_name" --nocapture 2>&1 | tee "$RUNNER_TEMP/retirement.log"
+          grep -Fx "test $test_name ... ok" "$RUNNER_TEMP/retirement.log"
+          git -C "$root" diff --exit-code HEAD
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: retirement-successor-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/retirement.log
+          if-no-files-found: error
+          retention-days: 90

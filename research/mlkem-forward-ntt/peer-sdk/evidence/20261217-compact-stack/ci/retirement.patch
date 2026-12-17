@@ -1,0 +1,199 @@
+diff --git a/bindings/c/ContinuityPackageConsumer/client.c b/bindings/c/ContinuityPackageConsumer/client.c
+--- a/bindings/c/ContinuityPackageConsumer/client.c
++++ b/bindings/c/ContinuityPackageConsumer/client.c
+@@ -254,7 +254,7 @@
+ #include "credential_peer_client.c"
+ #include "peer_roster_client.c"
+ #include "peer_configuration_client.c"
+-static int qpc_consumer_main(int argc, char **argv) {
++static int run_consumer(int argc, char **argv) {
+     if (argc < 2) fail("missing command");
+     if (!strcmp(argv[1], "retired")) return retirement_command(argc, argv);
+     if (!strcmp(argv[1], "peer-configuration-guard")) return configured_peer_guard();
+@@ -474,4 +474,46 @@
+     return 0;
+ }
+ 
++/* Only the retirement harness uses this form. Recover the verified directory
++ * from the child process, then use the ordinary enrolled responder path. */
++static int qpc_consumer_main(int argc, char **argv) {
++    if (argc < 2 || strcmp(argv[1], "--retirement-successor"))
++        return run_consumer(argc, argv);
++    int message = argc == 5 && !strcmp(argv[3], "message");
++    if (!message && !(argc == 4 && !strcmp(argv[3], "bootstrap")))
++        fail("retirement successor arguments");
++
++#ifdef _WIN32
++    DWORD size = GetCurrentDirectoryW(0, NULL);
++    if (!size || size > 32768) fail("retirement directory size");
++    wchar_t *wide = calloc(size, sizeof *wide);
++    if (!wide || GetCurrentDirectoryW(size, wide) != size - 1)
++        fail("retirement directory");
++    int bytes = WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, wide, -1, NULL, 0, NULL, NULL);
++    if (bytes <= 0) fail("retirement directory encoding");
++    char *root = malloc((size_t)bytes);
++    if (!root || WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, wide, -1, root, bytes, NULL, NULL) != bytes)
++        fail("retirement directory encoding");
++    free(wide);
++    const char *leaf = strrchr(root, '\\');
++#else
++    char *root = getcwd(NULL, 0);
++    if (!root || root[0] != '/') fail("retirement directory");
++    const char *leaf = strrchr(root, '/');
++#endif
++    if (!leaf || strcmp(leaf + 1, "replacement")) fail("retirement directory name");
++    char *args[12] = {argv[0], "--witness", argv[2], "--enrollment-parent", root, "2"};
++    int n = 6;
++    if (message) {
++        args[n++] = "--session";
++        args[n++] = argv[4];
++    }
++    args[n++] = "serve";
++    args[n++] = root;
++    args[n++] = argv[3];
++    int status = run_consumer(n, args);
++    free(root);
++    return status;
++}
++
+ #include "consumer_entry.h"
+diff --git a/bindings/swift/ContinuityPackageConsumer/Sources/ContinuityClient/Client.swift b/bindings/swift/ContinuityPackageConsumer/Sources/ContinuityClient/Client.swift
+--- a/bindings/swift/ContinuityPackageConsumer/Sources/ContinuityClient/Client.swift
++++ b/bindings/swift/ContinuityPackageConsumer/Sources/ContinuityClient/Client.swift
+@@ -104,6 +104,17 @@
+             exit(1)
+         }
+     }
++    private static func successorArguments(_ args: [String]) throws -> [String] {
++        guard args.first == "--retirement-successor" else { return args }
++        let message = args.count == 4 && args[2] == "message"
++        try require(message || (args.count == 3 && args[2] == "bootstrap"),
++                    "retirement successor arguments")
++        let root = FileManager.default.currentDirectoryPath
++        try require(root.hasPrefix("/") && root.hasSuffix("/replacement"), "retirement directory")
++        var result = ["--witness", args[1], "--enrollment-parent", root, "2"]
++        if message { result += ["--session", args[3]] }
++        return result + ["serve", root, args[2]]
++    }
+     static func run(_ arguments: [String]) async throws {
+         try verifyLoadedLibrary()
+         if let first = arguments.first, first.hasPrefix("root:") {
+@@ -114,7 +125,7 @@
+             try retirementCommand(arguments)
+             return
+         }
+-        var args = arguments
++        var args = try successorArguments(arguments)
+         var witness: WitnessCarrier = .local
+         var existing: SessionID?
+         var enrollmentParent: EnrollmentParentSelection?
+diff --git a/bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/ContinuityClient.kt b/bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/ContinuityClient.kt
+--- a/bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/ContinuityClient.kt
++++ b/bindings/kotlin/ContinuityPackageConsumer/consumer/src/main/kotlin/consumer/ContinuityClient.kt
+@@ -38,12 +38,25 @@
+     }
+     error("fixture marker deadline")
+ }
++private fun successorArguments(args: List<String>): List<String> {
++    if (args.firstOrNull() != "--retirement-successor") return args
++    val message = args.size == 4 && args[2] == "message"
++    require(message || (args.size == 3 && args[2] == "bootstrap")) { "retirement successor arguments" }
++    val root = Path.of("").toRealPath()
++    require(root.isAbsolute && root.fileName?.toString() == "replacement") { "retirement directory" }
++    return buildList {
++        addAll(listOf("--witness", args[1], "--enrollment-parent", root.toString(), "2"))
++        if (message) addAll(listOf("--session", args[3]))
++        addAll(listOf("serve", root.toString(), args[2]))
++    }
++}
++
+ private fun run(arguments: List<String>): String {
+     if (arguments.firstOrNull()?.startsWith("root:") == true) {
+         return rootCommand(listOf(arguments[0].removePrefix("root:")) + arguments.drop(1))
+     }
+     if (arguments.firstOrNull() == "retired") return retirementCommand(arguments)
+-    var args = arguments
++    var args = successorArguments(arguments)
+     val configuredPeer = args.firstOrNull() == "--peer-configured"
+     if (configuredPeer) args = args.drop(1)
+     val inFlightGC = args.firstOrNull() == "--gc-in-flight"
+diff --git a/research/continuity-identity-candidate/tests/owned_connection/retirement.rs b/research/continuity-identity-candidate/tests/owned_connection/retirement.rs
+--- a/research/continuity-identity-candidate/tests/owned_connection/retirement.rs
++++ b/research/continuity-identity-candidate/tests/owned_connection/retirement.rs
+@@ -37,6 +37,27 @@
+     Ok(directory)
+ }
+ 
++// Pass the verified private directory as process state, never as an option.
++// The installed test clients recover their absolute directory from the OS.
++fn successor_command(
++    client: &Path,
++    directory: &Path,
++    witness: SocketAddr,
++    session: Option<[u8; 32]>,
++) -> Command {
++    let mut command = Command::new(client);
++    command
++        .current_dir(directory)
++        .arg("--retirement-successor")
++        .arg(witness.to_string());
++    if let Some(session) = session {
++        command.arg("message").arg(hex(&session));
++    } else {
++        command.arg("bootstrap");
++    }
++    command
++}
++
+ fn traffic_directory_control() -> Result<()> {
+     let fixture = temporary_directory("retirement traffic ")?;
+     let root = fixture.path().canonicalize()?;
+@@ -44,7 +65,24 @@
+     assert!(traffic_directory(&fixture, Path::new("replacement")).is_err());
+     assert!(traffic_directory(&fixture, &expected).is_err());
+     create_private_directory(&expected)?;
+-    assert_eq!(traffic_directory(&fixture, &expected)?, expected);
++    let admitted = traffic_directory(&fixture, &expected)?;
++    assert_eq!(admitted, expected);
++    let client = std::env::current_exe()?;
++    let address = SocketAddr::from(([127, 0, 0, 1], 12345));
++    for session in [None, Some([0x12; 32])] {
++        let command = successor_command(&client, &admitted, address, session);
++        assert_eq!(command.get_current_dir(), Some(admitted.as_path()));
++        let mut args = vec!["--retirement-successor", "127.0.0.1:12345"];
++        let id = "12".repeat(32);
++        if session.is_some() {
++            args.extend(["message", &id]);
++        } else {
++            args.push("bootstrap");
++        }
++        assert!(command
++            .get_args()
++            .eq(args.into_iter().map(std::ffi::OsStr::new)));
++    }
+     assert!(export_directory(Path::new("relative")).is_err());
+     let base = root.join("public evidence");
+     let export = export_directory(&base)?;
+@@ -84,21 +122,8 @@
+         stdout: open_private_file(&path.join(&stdout_name), true)?,
+         stderr: open_private_file(&path.join(&stderr_name), true)?,
+     };
+-    let mut command = Command::new(client);
+-    command
+-        .arg("--witness")
+-        .arg(witness.address.to_string())
+-        .arg("--enrollment-parent")
+-        .arg(&directory)
+-        .arg("2");
+-    if let Some(session) = session {
+-        command.arg("--session").arg(hex(&session));
+-    }
+     let mut child = OwnedChild(
+-        command
+-            .arg("serve")
+-            .arg(&directory)
+-            .arg(mode)
++        successor_command(client, &directory, witness.address, session)
+             .stdout(Stdio::from(logs.stdout.try_clone()?))
+             .stderr(Stdio::from(logs.stderr.try_clone()?))
+             .spawn()?,

@@ -1,0 +1,36 @@
+{
+  "head": "2a9c9b77f77c008da9900ff5436ee090ebeaf031",
+  "run": "https://github.com/billlza/q-periapt/actions/runs/49978713898",
+  "checks": [
+    [
+      "continuity-identity-candidate (ubuntu-24.04, 1.98.1, enrollment-other)",
+      154054481193,
+      "success"
+    ],
+    [
+      "continuity-identity-candidate (ubuntu-24.04, 1.90.0, enrollment-other)",
+      154054481360,
+      "success"
+    ],
+    [
+      "bindings-android-runtime-16k",
+      154071914724,
+      "success"
+    ],
+    [
+      "bindings-android-runtime-minimum",
+      154071914920,
+      "success"
+    ],
+    [
+      "bindings-android-runtime-replay-api23-4k",
+      154080062339,
+      "success"
+    ],
+    [
+      "bindings-android-runtime-replay-api35-16k",
+      154080062387,
+      "success"
+    ]
+  ]
+}

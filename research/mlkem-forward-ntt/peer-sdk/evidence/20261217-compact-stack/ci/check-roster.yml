@@ -1,0 +1,56 @@
+name: Verify complete roster on Rust 1.90
+on:
+  push:
+    branches: [research/030-verify-roster-ff64f360]
+    paths: [.github/workflows/check-roster.yml]
+permissions:
+  contents: read
+jobs:
+  witness:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 35
+    env:
+      RUSTFLAGS: -D warnings
+      CARGO_HTTP_MULTIPLEXING: 'false'
+      CARGO_NET_RETRY: '10'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ff64f360d796e1008e109a66674ddb12c53fe1a3
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Check source
+        run: |
+          test "$(git rev-parse HEAD)" = "ff64f360d796e1008e109a66674ddb12c53fe1a3"
+          git rev-parse HEAD HEAD^{tree}
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.90.0
+      - name: Exercise the full roster and both independent deadline controls
+        run: |
+          set -euo pipefail
+          manifest=research/continuity-identity-candidate/Cargo.toml
+          cases=(native_common_account_roster_capacity_original_owners_after_complete_g
+                 native_common_account_roster_three_original_owners_after_complete_g
+                 enclosing_witness_deadline_does_not_refresh_between_signed_queries
+                 witness_transport_cannot_extend_attempt_or_admit_a_late_authentic_reply)
+          log="$RUNNER_TEMP/roster.log"
+          cargo +1.90.0 test --manifest-path "$manifest" --all-features --locked --release --lib -- "${cases[@]}" --nocapture 2>&1 | tee "$log"
+          for name in "${cases[@]}"; do
+            grep -F "::$name ... ok" "$log"
+          done
+          grep -Fx 'COMMON_ACCOUNT_ROSTER members=32 original_installations=32 complete_G_then_R=true exact_receipt=true exact_target=true' "$log"
+          grep -F 'test result: ok. 4 passed; 0 failed' "$log"
+          git diff --exit-code HEAD
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: roster-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/roster.log
+          if-no-files-found: error
+          retention-days: 90

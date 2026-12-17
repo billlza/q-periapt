@@ -1,0 +1,128 @@
+https://github.com/billlza/q-periapt/actions/runs/50014975344/job/154173710092
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=begin member=0 elapsed_ms=0
+COMMON_ACCOUNT_ROSTER_PROGRESS members=3 phase=begin member=0 elapsed_ms=0
+COMMON_ACCOUNT_ROSTER_PROGRESS members=3 phase=identities member=0 elapsed_ms=193
+COMMON_ACCOUNT_ROSTER_PROGRESS members=3 phase=credential-renewed member=0 elapsed_ms=501
+test durable::anchoring::tests::witness_transport_cannot_extend_attempt_or_admit_a_late_authentic_reply ... ok
+COMMON_ACCOUNT_ROSTER_PROGRESS members=3 phase=credential-renewed member=1 elapsed_ms=819
+COMMON_ACCOUNT_ROSTER_PROGRESS members=3 phase=credential-renewed member=2 elapsed_ms=1138
+COMMON_ACCOUNT_ROSTER_PROGRESS members=3 phase=target-roster member=0 elapsed_ms=1140
+COMMON_ACCOUNT_ROSTER_PROGRESS members=3 phase=roster-refreshed member=0 elapsed_ms=1411
+COMMON_ACCOUNT_ROSTER_PROGRESS members=3 phase=owner-reopened member=0 elapsed_ms=1505
+COMMON_ACCOUNT_ROSTER_PROGRESS members=3 phase=roster-refreshed member=1 elapsed_ms=1811
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=identities member=0 elapsed_ms=1829
+COMMON_ACCOUNT_ROSTER_PROGRESS members=3 phase=owner-reopened member=1 elapsed_ms=1912
+test durable::anchoring::tests::enclosing_witness_deadline_does_not_refresh_between_signed_queries ... ok
+COMMON_ACCOUNT_ROSTER_PROGRESS members=3 phase=roster-refreshed member=2 elapsed_ms=2164
+COMMON_ACCOUNT_ROSTER_PROGRESS members=3 phase=owner-reopened member=2 elapsed_ms=2255
+COMMON_ACCOUNT_ROSTER_PROGRESS members=3 phase=complete member=3 elapsed_ms=2255
+COMMON_ACCOUNT_ROSTER members=3 original_installations=3 complete_G_then_R=true exact_receipt=true exact_target=true
+test enrollment::tests::witness_renewal::account_renewal::roster::native_common_account_roster_three_original_owners_after_complete_g ... ok
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=0 elapsed_ms=4442
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=1 elapsed_ms=7057
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=2 elapsed_ms=9622
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=3 elapsed_ms=12188
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=4 elapsed_ms=14738
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=5 elapsed_ms=17358
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=6 elapsed_ms=19938
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=7 elapsed_ms=22474
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=8 elapsed_ms=25056
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=9 elapsed_ms=27657
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=10 elapsed_ms=30261
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=11 elapsed_ms=32934
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=12 elapsed_ms=35516
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=13 elapsed_ms=38073
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=14 elapsed_ms=40728
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=15 elapsed_ms=43269
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=16 elapsed_ms=45833
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=17 elapsed_ms=48390
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=18 elapsed_ms=50952
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=19 elapsed_ms=53557
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=20 elapsed_ms=56122
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=21 elapsed_ms=58676
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=22 elapsed_ms=61266
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=23 elapsed_ms=63809
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=24 elapsed_ms=66378
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=25 elapsed_ms=68931
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=26 elapsed_ms=71531
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=27 elapsed_ms=74089
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=28 elapsed_ms=76638
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=29 elapsed_ms=79173
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=30 elapsed_ms=81745
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=credential-renewed member=31 elapsed_ms=84312
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=target-roster member=0 elapsed_ms=84336
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=0 elapsed_ms=86455
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=0 elapsed_ms=87181
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=1 elapsed_ms=89317
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=1 elapsed_ms=90054
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=2 elapsed_ms=92163
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=2 elapsed_ms=92890
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=3 elapsed_ms=94999
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=3 elapsed_ms=95728
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=4 elapsed_ms=97830
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=4 elapsed_ms=98557
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=5 elapsed_ms=100657
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=5 elapsed_ms=101384
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=6 elapsed_ms=103518
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=6 elapsed_ms=104245
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=7 elapsed_ms=106350
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=7 elapsed_ms=107083
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=8 elapsed_ms=109176
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=8 elapsed_ms=109902
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=9 elapsed_ms=112036
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=9 elapsed_ms=112767
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=10 elapsed_ms=114902
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=10 elapsed_ms=115633
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=11 elapsed_ms=117791
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=11 elapsed_ms=118519
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=12 elapsed_ms=120651
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=12 elapsed_ms=121381
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=13 elapsed_ms=123519
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=13 elapsed_ms=124248
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=14 elapsed_ms=126350
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=14 elapsed_ms=127074
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=15 elapsed_ms=129170
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=15 elapsed_ms=129896
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=16 elapsed_ms=131998
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=16 elapsed_ms=132729
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=17 elapsed_ms=134831
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=17 elapsed_ms=135560
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=18 elapsed_ms=137671
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=18 elapsed_ms=138396
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=19 elapsed_ms=140514
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=19 elapsed_ms=141246
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=20 elapsed_ms=143358
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=20 elapsed_ms=144091
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=21 elapsed_ms=146270
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=21 elapsed_ms=146996
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=22 elapsed_ms=149111
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=22 elapsed_ms=149894
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=23 elapsed_ms=152010
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=23 elapsed_ms=152735
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=24 elapsed_ms=154837
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=24 elapsed_ms=155562
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=25 elapsed_ms=157667
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=25 elapsed_ms=158392
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=26 elapsed_ms=160486
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=26 elapsed_ms=161227
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=27 elapsed_ms=163319
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=27 elapsed_ms=164043
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=28 elapsed_ms=166145
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=28 elapsed_ms=166871
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=29 elapsed_ms=168962
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=29 elapsed_ms=169692
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=30 elapsed_ms=171796
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=30 elapsed_ms=172525
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=31 elapsed_ms=174615
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=31 elapsed_ms=175377
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=complete member=32 elapsed_ms=175377
+COMMON_ACCOUNT_ROSTER members=32 original_installations=32 complete_G_then_R=true exact_receipt=true exact_target=true
+test enrollment::tests::witness_renewal::account_renewal::roster::native_common_account_roster_capacity_original_owners_after_complete_g ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 1467 filtered out; finished in 175.47s
+test enrollment::tests::witness_renewal::account_renewal::roster::native_common_account_roster_capacity_original_owners_after_complete_g ... ok
+test enrollment::tests::witness_renewal::account_renewal::roster::native_common_account_roster_three_original_owners_after_complete_g ... ok
+test durable::anchoring::tests::enclosing_witness_deadline_does_not_refresh_between_signed_queries ... ok
+test durable::anchoring::tests::witness_transport_cannot_extend_attempt_or_admit_a_late_authentic_reply ... ok
+COMMON_ACCOUNT_ROSTER members=32 original_installations=32 complete_G_then_R=true exact_receipt=true exact_target=true
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 1467 filtered out; finished in 175.47s
+SHA256 digest of uploaded artifact is 2503a39c78535dbaf600dc1047dde395cdb635751ff74698f7b1a632fad4ee6f

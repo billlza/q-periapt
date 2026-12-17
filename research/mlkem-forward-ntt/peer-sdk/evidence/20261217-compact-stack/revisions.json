@@ -1,0 +1,12 @@
+{
+  "repository": "billlza/q-periapt",
+  "prepared_peer_base": "2b2903437ac7fdcafa3ef1ef6bdde864d504c400",
+  "prepared_peer_candidate": "48ff3ae3207eb90dfe6f21b04e7da838f7386829",
+  "stack_comparison": "18b12b6681d5480c30369beb4e3ef6d804e26c27",
+  "roster_base": "2a9c9b77f77c008da9900ff5436ee090ebeaf031",
+  "roster_fixture": "ff64f360d796e1008e109a66674ddb12c53fe1a3",
+  "roster_verification": "bea88042e2bd31334afc14f8ffc452787deb08e1",
+  "retirement_base": "f2a584d039a03cd222b0c6ac03faae201d87a79c",
+  "retirement_clients": "6c2e9731b7a5b8e28f381e12dbbbce76b2839b95",
+  "retirement_verification": "34ddd17b2502d89599e35b3b6074316632a4a66a"
+}

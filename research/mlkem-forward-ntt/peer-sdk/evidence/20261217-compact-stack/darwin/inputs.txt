@@ -1,0 +1,16 @@
+rustc 1.98.1 (48a229cea 2026-09-01)
+binary: rustc
+commit-hash: 48a229ceaefd4985c50990b14116b6d856af0985
+commit-date: 2026-09-01
+host: aarch64-apple-darwin
+release: 1.98.1
+LLVM version: 22.1.8
+Apple clang version 21.0.0 (clang-2100.5.3.3)
+Darwin arm64
+27.3
+d96fa70bcbf7f6c139361fa720c3d96678b39e3aa449848c8279a8faca22a5e7  darwin/before
+f2f6efbf4e1bc123933e392ad71076f9ed5b888dd9170eb6168bce04d740d5e0  darwin/after
+ca3a63fe8fcf4b4a917cd570d4cc861d35b4767439706f9cd272ea4f0a8cf7ed  before.rs
+fc4a7c75af73afd9422409f873d99c29ea3e41ec90ed7630ecc1b3eec38bb785  after.rs
+e5edd28952eccd537cef7c75605bedec4a62cfbcc0c7e711569304a0000f56db  before.s
+13be515895ab7a7a70a81fe0696dae15264000e9e2df7488887a25bf11f74ea7  after.s

@@ -1,0 +1,9 @@
+https://github.com/billlza/q-periapt/actions/runs/49978713898/job/154054481321
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=target-roster member=0 elapsed_ms=211733
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=0 elapsed_ms=216819
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=0 elapsed_ms=219614
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=roster-refreshed member=1 elapsed_ms=224666
+COMMON_ACCOUNT_ROSTER_PROGRESS members=32 phase=owner-reopened member=1 elapsed_ms=226487
+Error: Anchor(Transport(Custom { kind: TimedOut, error: "anchor attempt deadline expired" }))
+test enrollment::tests::witness_renewal::account_renewal::roster::native_common_account_roster_capacity_original_owners_after_complete_g ... FAILED
+test result: FAILED. 1470 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1559.35s

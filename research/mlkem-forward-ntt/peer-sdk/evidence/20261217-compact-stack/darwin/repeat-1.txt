@@ -1,0 +1,4 @@
+STACK before idle calibration compact repeat switch_to_full 272..272 65672..65672 4624..4624 272..272 65888..65888
+STACK after idle calibration compact repeat switch_to_full 272..272 65672..65672 55488..55488 53168..53168 87760..87760
+RESULT setup 26.0822 26.3363 -0.9636 -0.5496 -1.375 11 64
+RESULT eight 244.3363 244.9344 -0.2314 0.3648 -0.5796 25 64

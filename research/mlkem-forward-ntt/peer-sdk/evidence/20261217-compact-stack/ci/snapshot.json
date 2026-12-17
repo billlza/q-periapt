@@ -1,0 +1,486 @@
+{
+  "observed_at": "2026-12-17T09:16:01Z",
+  "prs": [
+    {
+      "number": 263,
+      "title": "0.3.0 – Reduce X25519 Compact setup stack use and preserve the previous table on allocation failure",
+      "head": "48ff3ae3207eb90dfe6f21b04e7da838f7386829",
+      "draft": true,
+      "base": "performance/030-aarch64-native-one-shot",
+      "counts": {
+        "queued": 92
+      },
+      "failed": []
+    },
+    {
+      "number": 262,
+      "title": "0.3.0 – Decode native ARM64 ML-KEM-768 public keys once behind an SDK feature",
+      "head": "2b2903437ac7fdcafa3ef1ef6bdde864d504c400",
+      "draft": true,
+      "base": "performance/030-portable-oneshot-sdk",
+      "counts": {
+        "success": 80,
+        "queued": 20,
+        "skipped": 1
+      },
+      "failed": []
+    },
+    {
+      "number": 261,
+      "title": "0.3.0 – Wire portable one-shot ML-KEM-768 into the SDK behind a Cargo feature",
+      "head": "105697bc0cfb07b3fb472841e163d20841ab9c42",
+      "draft": true,
+      "base": "development/030-peer-provider-qualification",
+      "counts": {
+        "success": 84,
+        "queued": 27,
+        "skipped": 1
+      },
+      "failed": []
+    },
+    {
+      "number": 260,
+      "title": "0.3.0 – Bind prepared recipients to the actual provider and compare independent ML-KEM implementations",
+      "head": "1be47b3777436bdfae42868ffa9b7629512a768d",
+      "draft": true,
+      "base": "performance/030-compact-column-doublings",
+      "counts": {
+        "skipped": 2,
+        "success": 73,
+        "failure": 1,
+        "queued": 20
+      },
+      "failed": [
+        [
+          153852514722,
+          "bindings-android-runtime-16k",
+          "failure",
+          "https://github.com/billlza/q-periapt/actions/runs/49905853185/job/153852514722"
+        ]
+      ]
+    },
+    {
+      "number": 259,
+      "title": "0.3.0 – Use three dedicated doublings in each Compact X25519 column advance",
+      "head": "46bdbebc78da197d6f432cd83403419d59b99bb6",
+      "draft": true,
+      "base": "performance/030-compact-reuse-eighth-point",
+      "counts": {
+        "success": 71,
+        "queued": 19
+      },
+      "failed": []
+    },
+    {
+      "number": 258,
+      "title": "0.3.0 – Reduce CodeQL build work and time each Rust quality check",
+      "head": "ff64f360d796e1008e109a66674ddb12c53fe1a3",
+      "draft": true,
+      "base": "performance/codeql-ntt-030",
+      "counts": {
+        "queued": 29,
+        "success": 48,
+        "in_progress": 21
+      },
+      "failed": []
+    },
+    {
+      "number": 257,
+      "title": "ci: bind Binary CT results to the active ML-KEM backend and release executables",
+      "head": "0e01342f145e1ab8d80e155994be403ad45c5d78",
+      "draft": true,
+      "base": "development/030-sdk-peer-review-dd1dc864",
+      "counts": {
+        "success": 63,
+        "queued": 10,
+        "in_progress": 1
+      },
+      "failed": []
+    },
+    {
+      "number": 256,
+      "title": "perf(sdk): reuse the eighth public multiple for Compact X25519 setup",
+      "head": "347702886ffc8633699fdd9defa27b2b63c63ecf",
+      "draft": true,
+      "base": "performance/030-peer-inverse-first-layer",
+      "counts": {
+        "success": 80,
+        "queued": 25
+      },
+      "failed": []
+    },
+    {
+      "number": 255,
+      "title": "0.3.0 – Fold the first portable inverse layer for prepared ML-KEM-768 peers",
+      "head": "77c7556bc9213ac41b16ea63d1de730c8fe92ca6",
+      "draft": true,
+      "base": "development/030-sdk-peer-review-dd1dc864",
+      "counts": {
+        "success": 87,
+        "queued": 23,
+        "skipped": 1,
+        "in_progress": 1
+      },
+      "failed": []
+    },
+    {
+      "number": 254,
+      "title": "Speed up CodeQL cross-target builds and handle same-line Kotlin classpath rate limits",
+      "head": "ed26f488061e786bac797b3df8c9668b2f188e12",
+      "draft": false,
+      "base": "performance/codeql-archive-reads",
+      "counts": {
+        "success": 62,
+        "queued": 12
+      },
+      "failed": []
+    },
+    {
+      "number": 253,
+      "title": "0.3.0 – Add typed prepared peers, compact X25519 and portable ML-KEM-768 reductions",
+      "head": "3f5da1ffe99655efc452712d01a3c87f4194d3f1",
+      "draft": true,
+      "base": "development/mlkem-chained-dispatch-030",
+      "counts": {
+        "success": 87,
+        "skipped": 1,
+        "queued": 9
+      },
+      "failed": []
+    },
+    {
+      "number": 252,
+      "title": "0.3.0 – Integrate the chained ML-KEM backend and verify the release archive",
+      "head": "2f851475dce0df4e64c2813886f956e13bdda3ed",
+      "draft": true,
+      "base": "performance/mlkem-public-sampling-030",
+      "counts": {
+        "success": 86,
+        "queued": 7
+      },
+      "failed": []
+    },
+    {
+      "number": 251,
+      "title": "0.3.0 – Qualify public ML-KEM matrix sampling across x86 microarchitectures",
+      "head": "75a04e7553f487fe1d5c35f0fcc4716a910bcbbd",
+      "draft": true,
+      "base": "performance/ntt-chained-tiles-030",
+      "counts": {
+        "success": 73,
+        "queued": 5
+      },
+      "failed": []
+    },
+    {
+      "number": 250,
+      "title": "Chain AVX-512BW butterfly layouts and qualify complete ML-KEM against matched controls",
+      "head": "dfbe0febcfc2f0c5ed9c2bf38142d23bb2d1d0e4",
+      "draft": true,
+      "base": "performance/ntt-simd-030",
+      "counts": {
+        "success": 84,
+        "queued": 9
+      },
+      "failed": []
+    },
+    {
+      "number": 249,
+      "title": "Update fips204 to 0.5.1 and restore private Android modem state after the 16 KiB run",
+      "head": "4a951b5bcf50cd10e2131e6d1f7c8a76d8f7d4c4",
+      "draft": false,
+      "base": "main",
+      "counts": {
+        "success": 97,
+        "queued": 9
+      },
+      "failed": []
+    },
+    {
+      "number": 248,
+      "title": "Qualify bounded SIMD NTT, inverse and cached base products for ML-KEM",
+      "head": "194154cae036ed146f54ede2367b25ca138332b4",
+      "draft": true,
+      "base": "performance/keccak-registers-030",
+      "counts": {
+        "success": 77,
+        "queued": 1
+      },
+      "failed": []
+    },
+    {
+      "number": 247,
+      "title": "Reduce native CodeQL build artifacts and archive hashing cost, retry Kotlin classpath rate limits",
+      "head": "00752dfdf7938ac13676f7df75f6f9015b51a41b",
+      "draft": false,
+      "base": "main",
+      "counts": {
+        "success": 97,
+        "queued": 9
+      },
+      "failed": []
+    },
+    {
+      "number": 246,
+      "title": "Qualify a stack-free Keccak register schedule for complete ML-KEM",
+      "head": "a76889cc016c62d8ffb62c2f9caa3735959de43e",
+      "draft": true,
+      "base": "performance/keccak-theta-030",
+      "counts": {
+        "success": 71,
+        "queued": 5
+      },
+      "failed": []
+    },
+    {
+      "number": 244,
+      "title": "Reuse verified same-run Gradle dependencies for Android runtime CI",
+      "head": "f0eb640e2011cf5977b96e49eb48b30f42ef762b",
+      "draft": true,
+      "base": "main",
+      "counts": {
+        "failure": 2,
+        "success": 85,
+        "cancelled": 8
+      },
+      "failed": [
+        [
+          153490374666,
+          "continuity-installed-coverage",
+          "failure",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/153490374666"
+        ],
+        [
+          152599421089,
+          "continuity-installed-android-debug",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599421089"
+        ],
+        [
+          152599420953,
+          "continuity-installed-android-release",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420953"
+        ],
+        [
+          152599420834,
+          "continuity-installed-kotlin-release",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420834"
+        ],
+        [
+          152599420827,
+          "continuity-installed-swift-release",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420827"
+        ],
+        [
+          152599420772,
+          "continuity-installed-kotlin-debug",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420772"
+        ],
+        [
+          152599420757,
+          "continuity-installed-swift-debug",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420757"
+        ],
+        [
+          152599420644,
+          "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420644"
+        ],
+        [
+          152599420422,
+          "continuity-android-aar-arm64",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152599420422"
+        ],
+        [
+          152577298076,
+          "bindings-swift",
+          "failure",
+          "https://github.com/billlza/q-periapt/actions/runs/49554497176/job/152577298076"
+        ]
+      ]
+    },
+    {
+      "number": 242,
+      "title": "Build the Swift Rust dependency natively before CodeQL tracing",
+      "head": "28a20856bdb84e45aef01742c10e48bb254e8d92",
+      "draft": true,
+      "base": "main",
+      "counts": {
+        "success": 95
+      },
+      "failed": []
+    },
+    {
+      "number": 241,
+      "title": "Fuse Keccak theta and retain full-KEM paired measurements",
+      "head": "b6792c2a18dad01ea1513787df61b5855e9e9805",
+      "draft": true,
+      "base": "performance/codeql-ntt-030",
+      "counts": {
+        "success": 62,
+        "queued": 10,
+        "in_progress": 1
+      },
+      "failed": []
+    },
+    {
+      "number": 236,
+      "title": "Bump jvm from 2.4.21 to 2.5.0 in /bindings/kotlin",
+      "head": "ecc14208b0c232b80524fcdc2a63223e9c20a3d9",
+      "draft": true,
+      "base": "main",
+      "counts": {
+        "failure": 2,
+        "success": 87,
+        "cancelled": 4,
+        "neutral": 1
+      },
+      "failed": [
+        [
+          154108621798,
+          "continuity-installed-coverage",
+          "failure",
+          "https://github.com/billlza/q-periapt/actions/runs/48721346112/job/154108621798"
+        ],
+        [
+          153220678970,
+          "continuity-android-aar-arm64",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/48721346112/job/153220678970"
+        ],
+        [
+          153220678929,
+          "continuity-installed-android-debug",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/48721346112/job/153220678929"
+        ],
+        [
+          153220678857,
+          "continuity-installed-swift-release",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/48721346112/job/153220678857"
+        ],
+        [
+          153220678834,
+          "continuity-installed-kotlin-debug",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/48721346112/job/153220678834"
+        ],
+        [
+          149768240204,
+          "Analyze (java-kotlin)",
+          "failure",
+          "https://github.com/billlza/q-periapt/actions/runs/48721346001/job/149768240204"
+        ]
+      ]
+    },
+    {
+      "number": 228,
+      "title": "Reduce CodeQL overhead and qualify NTT and Keccak operators for 0.3",
+      "head": "6c2e9731b7a5b8e28f381e12dbbbce76b2839b95",
+      "draft": true,
+      "base": "development/0.3.0",
+      "counts": {
+        "success": 15,
+        "queued": 55,
+        "in_progress": 13
+      },
+      "failed": []
+    },
+    {
+      "number": 224,
+      "title": "Complete the terminal ordered database sync on the admitted file",
+      "head": "89dd31f1acefb06a019b42b0896b818240860135",
+      "draft": true,
+      "base": "development/0.3.0",
+      "counts": {
+        "failure": 1,
+        "success": 98,
+        "cancelled": 3
+      },
+      "failed": [
+        [
+          154143449191,
+          "continuity-installed-coverage",
+          "failure",
+          "https://github.com/billlza/q-periapt/actions/runs/48887261320/job/154143449191"
+        ],
+        [
+          153220671740,
+          "policy-maintenance-package (macos-15, aarch64-apple-darwin)",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/48887261320/job/153220671740"
+        ],
+        [
+          153220671230,
+          "continuity-installed-swift-debug",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/48887261320/job/153220671230"
+        ],
+        [
+          153220671224,
+          "continuity-installed-kotlin-release",
+          "cancelled",
+          "https://github.com/billlza/q-periapt/actions/runs/48887261320/job/153220671224"
+        ]
+      ]
+    }
+  ],
+  "rerun_responses": [
+    [
+      49731649234,
+      {
+        "success": true
+      }
+    ],
+    [
+      49731649176,
+      {
+        "success": true
+      }
+    ],
+    [
+      49731646731,
+      {
+        "success": true
+      }
+    ],
+    [
+      49731646745,
+      {
+        "success": true
+      }
+    ],
+    [
+      49717814762,
+      {
+        "success": true
+      }
+    ],
+    [
+      49723876447,
+      {
+        "success": true
+      }
+    ],
+    [
+      49486299267,
+      {
+        "success": true
+      }
+    ],
+    [
+      50016515321,
+      {
+        "success": true
+      }
+    ]
+  ]
+}

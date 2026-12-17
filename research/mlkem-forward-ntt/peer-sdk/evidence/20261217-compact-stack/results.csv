@@ -1,0 +1,15 @@
+platform,set,operation,base_median,candidate_median,unit,median_paired_reduction_pct,base_outer_pct,candidate_outer_pct,wins,pairs
+darwin,initial,idle,272.0,272.0,bytes,0.0,,,0,8
+darwin,initial,calibration,65672.0,65672.0,bytes,0.0,,,0,8
+darwin,initial,compact,55488.0,4624.0,bytes,91.6667,,,8,8
+darwin,initial,repeat,53168.0,272.0,bytes,99.4884,,,8,8
+darwin,initial,switch_to_full,87760.0,65888.0,bytes,24.9225,,,8,8
+darwin,initial,eight,248.2402,247.9406,us/recipient,0.2554,0.7918,-0.5173,34,64
+darwin,initial,setup,26.6769,26.4692,us/recipient,0.5738,1.0038,0.0848,44,64
+darwin,balanced,idle,272.0,272.0,bytes,0.0,,,0,32
+darwin,balanced,calibration,65672.0,65672.0,bytes,0.0,,,0,32
+darwin,balanced,compact,55488.0,4624.0,bytes,91.6667,,,32,32
+darwin,balanced,repeat,53168.0,272.0,bytes,99.4884,,,32,32
+darwin,balanced,switch_to_full,87760.0,65888.0,bytes,24.9225,,,32,32
+darwin,balanced,eight,255.6916,256.3241,us/recipient,0.1438,0.2659,-0.1376,140,256
+darwin,balanced,setup,27.6081,27.2996,us/recipient,0.7754,0.8238,0.7254,196,256

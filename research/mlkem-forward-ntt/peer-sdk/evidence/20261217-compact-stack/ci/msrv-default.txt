@@ -1,0 +1,32 @@
+    Finished `release` profile [optimized] target(s) in 5.44s
+running 23 tests
+test purpose::tests::hkdf_matches_rfc5869_appendix_a1_first_block ... ok
+test purpose::tests::directions_labels_context_policy_and_root_are_distinct_domains ... ok
+test tests::purpose_derivation_agrees_across_peers_and_revokes_with_its_runtime ... ok
+test tests::owned_components_reject_other_runtimes_and_retain_revocation_and_implicit_rejection ... ok
+test tests::owned_component_operations_cover_all_pairings_with_one_operation_slot ... ok
+test tests::malformed_policy_shapes_match_foreign_sdk_length_errors ... ok
+test tests::policy_owner_keeps_update_authority_out_of_runtime_aliases_and_successors ... ok
+test tests::expert_transfer_checks_format_pairing_and_preserves_contextbound_roundtrips ... ok
+test tests::close_drop_and_resource_bounds_are_enforced ... ok
+test tests::entropy_failure_returns_quota_and_never_publishes_a_key_or_result ... ok
+test tests::implicit_rejection_and_public_failure_semantics_are_preserved ... ok
+test tests::purpose_derivation_rejects_invalid_shapes_and_respects_the_operation_budget ... ok
+test tests::close_during_admitted_operation_does_not_free_live_storage ... ok
+test tests::concurrent_key_admission_keeps_the_exact_limit_and_recovers_capacity ... ok
+test tests::owned_streamed_path_matches_original_serialized_staged_path ... ok
+test tests::runtime_revocation_also_closes_retained_secret_exports ... ok
+test tests::dropping_or_cancelling_owned_preparation_preserves_original_until_owner_closes ... ok
+test tests::policy_preparation_pins_root_is_monotonic_and_abandonment_leaves_old_live ... ok
+test tests::same_document_signed_by_another_root_does_not_share_application_keys ... ok
+test tests::verifies_signature_root_and_monotonic_state ... ok
+test tests::policy_activation_revokes_all_old_owners_but_not_the_replacement ... ok
+test tests::racing_policy_candidates_have_exactly_one_activation_winner ... ok
+test tests::signed_suite_revocation_can_be_persisted_recovered_and_later_reenabled ... ok
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+running 4 tests
+test crates/q-periapt-sdk/src/expert.rs - expert::component_public_key (line 65) - compile fail ... ok
+test crates/q-periapt-sdk/src/lib.rs - HybridKey (line 455) - compile fail ... ok
+test crates/q-periapt-sdk/src/policy_update.rs - policy_update::PolicyOwner (line 103) - compile fail ... ok
+test crates/q-periapt-sdk/src/purpose.rs - purpose::DerivedKey (line 52) - compile fail ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
