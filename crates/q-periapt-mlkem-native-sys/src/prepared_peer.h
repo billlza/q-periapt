@@ -80,13 +80,148 @@ static unsigned qpn_collect_public(int16_t r[256], unsigned n, const uint8_t *s,
 }
 
 #if defined(MLK_SYS_LITTLE_ENDIAN)
+/* Four independent public SHAKE states. Compilers can vectorize
+ * across the four columns without ISA-specific source or extra flags.
+ * The scalar loop is faster on the measured AArch64 targets. */
+#if defined(__linux__) && defined(__x86_64__) && defined(__SSE2__) && \
+    defined(__GNUC__) && defined(__OPTIMIZE__) && !defined(__OPTIMIZE_SIZE__)
+#define QPN_BATCH_PUBLIC_MATRIX 1
+/* Keccak-f[1600] round constants, in the order used by mlkem-native. */
+static const uint64_t qpn_piota[24] = {
+    UINT64_C(0x0000000000000001), UINT64_C(0x0000000000008082),
+    UINT64_C(0x800000000000808a), UINT64_C(0x8000000080008000),
+    UINT64_C(0x000000000000808b), UINT64_C(0x0000000080000001),
+    UINT64_C(0x8000000080008081), UINT64_C(0x8000000000008009),
+    UINT64_C(0x000000000000008a), UINT64_C(0x0000000000000088),
+    UINT64_C(0x0000000080008009), UINT64_C(0x000000008000000a),
+    UINT64_C(0x000000008000808b), UINT64_C(0x800000000000008b),
+    UINT64_C(0x8000000000008089), UINT64_C(0x8000000000008003),
+    UINT64_C(0x8000000000008002), UINT64_C(0x8000000000000080),
+    UINT64_C(0x000000000000800a), UINT64_C(0x800000008000000a),
+    UINT64_C(0x8000000080008081), UINT64_C(0x8000000000008080),
+    UINT64_C(0x0000000080000001), UINT64_C(0x8000000080008008)};
+
+/* a[x + 5*y][lane] holds position (x,y) of one independent state.
+ * Rho and pi map (x,y) to (y, 2*x+3*y mod 5). Read all 25 positions
+ * before chi updates the same lane. */
+static void qpn_parallel_permute(uint64_t a[25][4])
+{
+    for (unsigned rnd = 0; rnd < 24; ++rnd) {
+        for (unsigned lane = 0; lane < 4; ++lane) {
+            const uint64_t c0 = a[0][lane] ^ a[5][lane] ^ a[10][lane] ^ a[15][lane] ^ a[20][lane];
+            const uint64_t c1 = a[1][lane] ^ a[6][lane] ^ a[11][lane] ^ a[16][lane] ^ a[21][lane];
+            const uint64_t c2 = a[2][lane] ^ a[7][lane] ^ a[12][lane] ^ a[17][lane] ^ a[22][lane];
+            const uint64_t c3 = a[3][lane] ^ a[8][lane] ^ a[13][lane] ^ a[18][lane] ^ a[23][lane];
+            const uint64_t c4 = a[4][lane] ^ a[9][lane] ^ a[14][lane] ^ a[19][lane] ^ a[24][lane];
+            const uint64_t d0 = c4 ^ ((c1 << 1) | (c1 >> 63));
+            const uint64_t d1 = c0 ^ ((c2 << 1) | (c2 >> 63));
+            const uint64_t d2 = c1 ^ ((c3 << 1) | (c3 >> 63));
+            const uint64_t d3 = c2 ^ ((c4 << 1) | (c4 >> 63));
+            const uint64_t d4 = c3 ^ ((c0 << 1) | (c0 >> 63));
+            const uint64_t b0 = (a[0][lane] ^ d0);
+            const uint64_t b10 = (((a[1][lane] ^ d1) << 1) | ((a[1][lane] ^ d1) >> 63));
+            const uint64_t b20 = (((a[2][lane] ^ d2) << 62) | ((a[2][lane] ^ d2) >> 2));
+            const uint64_t b5 = (((a[3][lane] ^ d3) << 28) | ((a[3][lane] ^ d3) >> 36));
+            const uint64_t b15 = (((a[4][lane] ^ d4) << 27) | ((a[4][lane] ^ d4) >> 37));
+            const uint64_t b16 = (((a[5][lane] ^ d0) << 36) | ((a[5][lane] ^ d0) >> 28));
+            const uint64_t b1 = (((a[6][lane] ^ d1) << 44) | ((a[6][lane] ^ d1) >> 20));
+            const uint64_t b11 = (((a[7][lane] ^ d2) << 6) | ((a[7][lane] ^ d2) >> 58));
+            const uint64_t b21 = (((a[8][lane] ^ d3) << 55) | ((a[8][lane] ^ d3) >> 9));
+            const uint64_t b6 = (((a[9][lane] ^ d4) << 20) | ((a[9][lane] ^ d4) >> 44));
+            const uint64_t b7 = (((a[10][lane] ^ d0) << 3) | ((a[10][lane] ^ d0) >> 61));
+            const uint64_t b17 = (((a[11][lane] ^ d1) << 10) | ((a[11][lane] ^ d1) >> 54));
+            const uint64_t b2 = (((a[12][lane] ^ d2) << 43) | ((a[12][lane] ^ d2) >> 21));
+            const uint64_t b12 = (((a[13][lane] ^ d3) << 25) | ((a[13][lane] ^ d3) >> 39));
+            const uint64_t b22 = (((a[14][lane] ^ d4) << 39) | ((a[14][lane] ^ d4) >> 25));
+            const uint64_t b23 = (((a[15][lane] ^ d0) << 41) | ((a[15][lane] ^ d0) >> 23));
+            const uint64_t b8 = (((a[16][lane] ^ d1) << 45) | ((a[16][lane] ^ d1) >> 19));
+            const uint64_t b18 = (((a[17][lane] ^ d2) << 15) | ((a[17][lane] ^ d2) >> 49));
+            const uint64_t b3 = (((a[18][lane] ^ d3) << 21) | ((a[18][lane] ^ d3) >> 43));
+            const uint64_t b13 = (((a[19][lane] ^ d4) << 8) | ((a[19][lane] ^ d4) >> 56));
+            const uint64_t b14 = (((a[20][lane] ^ d0) << 18) | ((a[20][lane] ^ d0) >> 46));
+            const uint64_t b24 = (((a[21][lane] ^ d1) << 2) | ((a[21][lane] ^ d1) >> 62));
+            const uint64_t b9 = (((a[22][lane] ^ d2) << 61) | ((a[22][lane] ^ d2) >> 3));
+            const uint64_t b19 = (((a[23][lane] ^ d3) << 56) | ((a[23][lane] ^ d3) >> 8));
+            const uint64_t b4 = (((a[24][lane] ^ d4) << 14) | ((a[24][lane] ^ d4) >> 50));
+            a[0][lane] = b0 ^ ((~b1) & b2) ^ qpn_piota[rnd];
+            a[1][lane] = b1 ^ ((~b2) & b3);
+            a[2][lane] = b2 ^ ((~b3) & b4);
+            a[3][lane] = b3 ^ ((~b4) & b0);
+            a[4][lane] = b4 ^ ((~b0) & b1);
+            a[5][lane] = b5 ^ ((~b6) & b7);
+            a[6][lane] = b6 ^ ((~b7) & b8);
+            a[7][lane] = b7 ^ ((~b8) & b9);
+            a[8][lane] = b8 ^ ((~b9) & b5);
+            a[9][lane] = b9 ^ ((~b5) & b6);
+            a[10][lane] = b10 ^ ((~b11) & b12);
+            a[11][lane] = b11 ^ ((~b12) & b13);
+            a[12][lane] = b12 ^ ((~b13) & b14);
+            a[13][lane] = b13 ^ ((~b14) & b10);
+            a[14][lane] = b14 ^ ((~b10) & b11);
+            a[15][lane] = b15 ^ ((~b16) & b17);
+            a[16][lane] = b16 ^ ((~b17) & b18);
+            a[17][lane] = b17 ^ ((~b18) & b19);
+            a[18][lane] = b18 ^ ((~b19) & b15);
+            a[19][lane] = b19 ^ ((~b15) & b16);
+            a[20][lane] = b20 ^ ((~b21) & b22);
+            a[21][lane] = b21 ^ ((~b22) & b23);
+            a[22][lane] = b22 ^ ((~b23) & b24);
+            a[23][lane] = b23 ^ ((~b24) & b20);
+            a[24][lane] = b24 ^ ((~b20) & b21);
+        }
+    }
+}
+
+/* The first three rate blocks supply 336 candidates per polynomial.
+ * Save all 25 words for any stream needing an additional permutation. */
+static void qpn_public_block(mlk_polymat *out, const uint8_t rho[32], unsigned first)
+{
+    MLK_ALIGN uint64_t state[25];
+    MLK_ALIGN uint64_t a[25][4];
+    unsigned used[4] = {0};
+    int16_t *poly[4];
+    mlk_memcpy(state, rho, 32);
+    for (unsigned u = 0; u < 4; ++u) {
+        const unsigned index = first + u;
+        poly[u] = out->vec[index/3].vec[index%3].coeffs;
+        for (unsigned j = 0; j < 4; ++j) a[j][u] = state[j];
+        a[4][u] = 0x1f0000u | (index/3) | ((index%3) << 8);
+        for (unsigned j = 5; j < 25; ++j) a[j][u] = 0;
+        a[20][u] = UINT64_C(1) << 63;
+    }
+    for (unsigned k = 0; k < 3; ++k) {
+        qpn_parallel_permute(a);
+        for (unsigned u = 0; u < 4; ++u) {
+            for (unsigned j = 0; j < 21; ++j) state[j] = a[j][u];
+            used[u] = qpn_collect_public(poly[u], used[u], (const uint8_t *)state, MLK_XOF_RATE);
+        }
+    }
+    for (unsigned u = 0; u < 4; ++u) {
+        if (used[u] == 256) continue;
+        for (unsigned j = 0; j < 25; ++j) state[j] = a[j][u];
+        do {
+            mlk_keccakf1600_permute(state);
+            used[u] = qpn_collect_public(poly[u], used[u], (const uint8_t *)state, MLK_XOF_RATE);
+        } while (used[u] < 256);
+    }
+    mlk_zeroize(a, sizeof(a));
+    mlk_zeroize(state, sizeof(state));
+}
+#endif
+
 /* SHAKE128 on exactly rho || row || column. The SHAKE suffix 0x1f
  * follows byte 33 and the last rate bit is bit 63 of lane 20.
  * Rejection counts and additional squeezes depend only on public rho. */
 static void qpn_public_matrix(mlk_polymat *out, const uint8_t rho[32])
 {
     MLK_ALIGN uint64_t state[25];
-    for (unsigned i = 0; i < 9; ++i) {
+    unsigned i = 0;
+#if defined(QPN_BATCH_PUBLIC_MATRIX)
+    qpn_public_block(out, rho, 0);
+    qpn_public_block(out, rho, 4);
+    i = 8;
+#endif
+    for (; i < 9; ++i) {
         int16_t *r = out->vec[i/3].vec[i%3].coeffs;
         mlk_memcpy(state, rho, 32);
         for (unsigned j = 5; j < 25; ++j) state[j] = 0;

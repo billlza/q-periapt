@@ -2971,7 +2971,7 @@ _SDK_AVX512_LOCAL_SOURCE_SHA256 = {
     "src/peer_inverse.h": "1c7fe419b1c62dcddcfb6ce90699a142649eebb7890b2bbcfbdcc85983c655e9",
     "src/peer_pack.h": "5bc2b7f01d198ef44cbebf0b2e70273b883b04c77758f0b39570f5cee98af193",
     "src/portable_one_shot.h": "6167d1e601d00538d03369f293b7c72a7bc1805d6b52a750ebde54412e638032",
-    "src/prepared_peer.h": "c0d6dac9c85e8a43c80adb9b7febf932294b3d381c66e08f65bbc35e61a34ef8",
+    "src/prepared_peer.h": "d2a45f552509dffc68cc2c5b6201d30912d00c6ca89bb3756dabf001b61dfac7",
     "src/raw.rs": "1e25f9a2c9d59b5bb30f6428976fd4c9aaa1f404b3077a9981870ef493456c8b",
     "src/tests.rs": "ca8f8ec17e4263585e1cb76476876ad682dbb363a39d9e86ef6796818a8e4dcd",
     "src/x86_cpu.rs": "534cb10be1d3a8091089c9006e4d087ea802312df1c11b4518d2efa6907386ec",

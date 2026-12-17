@@ -1,0 +1,95 @@
+name: Confirm four parallel public states with two SDK builds and both portable compilers
+on:
+  push:
+    branches: [research/030-four-public-x86-70d2ca97]
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        probe: [gcc, clang]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: B
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: A
+          ref: 75617f1ec0f2deb2efa6786554144e77796f347d
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Verify the two release providers and replay their independent comparisons
+        run: |
+          set -euo pipefail
+          test "$(git -C B rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C A rev-parse HEAD)" = 75617f1ec0f2deb2efa6786554144e77796f347d
+          d=research/mlkem-forward-ntt/peer-sdk/provider-comparison
+          diff -qr A/$d B/$d
+          diff -qr A/crates/q-periapt-sdk B/crates/q-periapt-sdk
+          cmp A/Cargo.lock B/Cargo.lock
+          o="$RUNNER_TEMP/results"
+          mkdir "$o"
+          rustc -vV > "$o/rustc.txt"
+          lscpu > "$o/cpu.txt"
+          p=B/research/mlkem-forward-ntt/peer-sdk/four-states
+          cp B/crates/q-periapt-mlkem-native-sys/src/{portable_one_shot,prepared_peer}.h "$p/"
+          python3 -ISB "$p/check.py" A "${{ matrix.probe }}" | tee "$o/check.txt"
+          test "$(grep -c '^PASS 2048 batches' "$o/check.txt")" -eq 2
+          for order in AB BA; do
+            python3 -ISB "$p/bench.py" A "${{ matrix.probe }}" "$o/$order" "$order" | tee "$o/$order.txt"
+          done
+          (cd "$o" && sha256sum *.txt */*.txt */*.json > SHA256SUMS)
+          # Use the standard Cargo toolchain on both hosts for the actual SDK.
+          cc --version > "$o/sdk-cc.txt"
+          for side in A B; do
+            (
+              cd "$side"
+              export RUNNER_TEMP="$RUNNER_TEMP/$side"
+              mkdir -p "$RUNNER_TEMP/results"
+              git rev-parse HEAD HEAD^{tree} > "$o/$side.txt"
+              sha256sum crates/q-periapt-mlkem-native-sys/src/{prepared_peer,portable_one_shot}.h >> "$o/$side.txt"
+              sed 's/profiles=(portable opt)/profiles=(opt)/' "$d/run.sh" > "$RUNNER_TEMP/only.sh"
+              bash "$RUNNER_TEMP/only.sh"
+              mv "$RUNNER_TEMP/results/opt" "$o/$side"
+            )
+          done
+          for side in A B B A B A A B; do
+            i=$(( ${i:-0} + 1 ))
+            b=$(cut -d ' ' -f3- "$o/$side/comparison.sha256")
+            sha256sum -c "$o/$side/comparison.sha256"
+            slot="$o/$i-$side"
+            mkdir "$slot"
+            cp "$o/$side/release.log" "$slot/"
+            "$b" tests::comparison::compare_providers --exact --nocapture > "$slot/pairs.log"
+            python3 -ISB "$side/$d/verify.py" "$slot" opt | tee "$slot/summary.txt"
+            sha256sum -c "$o/$side/comparison.sha256"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: matrix-final-${{ matrix.probe }}
+          path: ${{ runner.temp }}/results
+          retention-days: 90
+          if-no-files-found: error
