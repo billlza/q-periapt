@@ -16,13 +16,14 @@ export CARGO_TARGET_DIR="$temp/target"
 case "$(rustc -vV | awk '/^host:/ {print $2}')" in
     aarch64-apple-darwin) profiles=(apple) ;;
     aarch64-unknown-linux-gnu) profiles=(linux-arm) ;;
-    x86_64-unknown-linux-gnu) profiles=(portable dispatch) ;;
+    x86_64-unknown-linux-gnu) profiles=(portable opt) ;;
     *) exit 1 ;;
 esac
 for mode in "${profiles[@]}"; do
     out="$RUNNER_TEMP/results/$mode"
     mkdir -p "$out"
     features=prepared-peer
+    if [[ "$mode" == opt ]]; then features=prepared-peer,portable-one-shot; fi
     if [[ "$mode" == dispatch ]]; then features=prepared-peer,linux-x86_64-avx512; fi
     echo "$features" > "$out/features.txt"
     shasum -a 256 Cargo.lock crates/q-periapt-sdk/src/{lib,tests}.rs \

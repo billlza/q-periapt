@@ -37,7 +37,7 @@ def replay(lines,provider):
 def identity(line,mode):
     tag,provider,keys,compact,full,total=line.strip().split(',')
     profile=provider.removeprefix('mlkem-native-2.1.0/')
-    allowed={'portable':{'portable-c'},'linux-arm':{'aarch64-native-arith+fips202-v8a-scalar'},
+    allowed={'opt':{'portable-c+qp-768-one-shot'},'portable':{'portable-c'},'linux-arm':{'aarch64-native-arith+fips202-v8a-scalar'},
              'apple':{'aarch64-native-arith+fips202-v84a'},
              'dispatch':{'portable-c','x86_64-native-arith+fips202-avx2','x86_64-chained-avx512'}}
     if (profile==provider or profile not in allowed[mode] or
