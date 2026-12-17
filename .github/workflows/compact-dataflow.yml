@@ -1,0 +1,43 @@
+name: Verify Compact against the locked Fiat backend
+on:
+  push:
+    branches: [research/030-compact-fiat-ec2aeb68]
+    paths:
+      - '.github/workflows/compact-dataflow.yml'
+      - 'research/mlkem-forward-ntt/peer-sdk/compact-dataflow/**'
+permissions:
+  contents: read
+jobs:
+  compact:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    env:
+      CARGO_NET_RETRY: "8"
+      CARGO_HTTP_MULTIPLEXING: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - run: bash artifact/ci_apt.sh -n -t 900 valgrind
+      - name: Check scalar flow and compare 64 results with the Montgomery ladder
+        run: bash research/mlkem-forward-ntt/peer-sdk/compact-dataflow/run.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: compact-fiat-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/compact
+          retention-days: 90
+          if-no-files-found: error
