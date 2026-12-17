@@ -401,6 +401,11 @@ fn main() -> Result<(), Box<dyn Error>> {
     println!("cargo:rerun-if-changed=src/mlkem_bridge.c");
     // The one-shot candidate is qualified separately from native and dispatch
     // providers. Feature unification must not replace either native tier.
+    let arm_one_shot = cfg!(feature = "aarch64-one-shot")
+        && matches!(
+            env::var("TARGET")?.as_str(),
+            "aarch64-unknown-linux-gnu" | "aarch64-apple-darwin"
+        );
     let portable_one_shot = cfg!(feature = "portable-one-shot")
         && !cfg!(feature = "linux-x86_64-avx2")
         && env::var("TARGET")? == "x86_64-unknown-linux-gnu";
@@ -409,6 +414,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         println!("cargo:rerun-if-changed=src/peer_pack.h");
         println!("cargo:rerun-if-changed=src/peer_inverse.h");
         println!("cargo:rerun-if-changed=src/portable_one_shot.h");
+        println!("cargo:rerun-if-changed=src/aarch64_one_shot.h");
         // The upstream SCU clears parameter-specific definitions at its end.
         // Extend only the private build copy while those definitions are live.
         let scu = std::fs::read_to_string(Path::new(VENDORED_ROOT).join("mlkem_native.c"))?;
@@ -417,7 +423,9 @@ fn main() -> Result<(), Box<dyn Error>> {
             return Err("unexpected mlkem-native SCU layout".into());
         }
         let out = PathBuf::from(env::var_os("OUT_DIR").ok_or("missing OUT_DIR")?);
-        let extra = if portable_one_shot {
+        let extra = if arm_one_shot {
+            "#include \"aarch64_one_shot.h\"\n"
+        } else if portable_one_shot {
             "#include \"portable_one_shot.h\"\n"
         } else {
             ""
@@ -471,7 +479,17 @@ fn main() -> Result<(), Box<dyn Error>> {
     })?;
     let chained = implementation == build_support::MlKemImplementation::X86_64Dispatch
         && env::var_os("CARGO_FEATURE_LINUX_X86_64_AVX512").is_some();
-    let implementation_id = if portable_one_shot {
+    let implementation_id = if arm_one_shot {
+        match implementation {
+            build_support::MlKemImplementation::Aarch64Native => {
+                "mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar+qp-768-one-shot"
+            }
+            build_support::MlKemImplementation::Aarch64NativeSha3 => {
+                "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a+qp-768-one-shot"
+            }
+            _ => return Err("ARM one-shot requires the AArch64 provider".into()),
+        }
+    } else if portable_one_shot {
         if implementation != build_support::MlKemImplementation::Portable {
             return Err("one-shot candidate requires the portable C provider".into());
         }

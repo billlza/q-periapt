@@ -2951,7 +2951,8 @@ _SDK_021_LOCAL_SOURCE_SHA256 = {
 # separate opt-in profile does not change any released source identity.
 _SDK_AVX512_LOCAL_SOURCE_SHA256 = {
     **_SDK_021_LOCAL_SOURCE_SHA256,
-    "build.rs": "f28aeea023451296430b3c5b08cefda605f3df82f18b30455e0d4b85fabbfd27",
+    "build.rs": "030ff1f99734c3789e8cf3ff9e5bca0ce916e4a4e994b35985ab5734228e4e19",
+    "src/aarch64_one_shot.h": "6d51aa9076399751b36c475d81ac930dc3965e1de4b5aced4545e72f2e5fc91a",
     "src/chained/arithmetic.c": "78ce4aa494da693871fb54095867d586df774a4dc718a5a71cde0a3832c6737c",
     "src/chained/arithmetic.h": "22d6a01b34e8e7fbcff3ee2429359f2c7f9133ec240bc9ad6010c926e0b92328",
     "src/chained/bridge.c": "2eb8f97a5621345d64f2504b69e5e332d72b329972a195c69f76e1a0b2632ca6",
@@ -2965,14 +2966,14 @@ _SDK_AVX512_LOCAL_SOURCE_SHA256 = {
     "src/chained/sampler.c": "359d2bb0db4bcd4472a2e079925463aea338174c5a859c46fa64656730e13e13",
     "src/chained/sampler.h": "48db10acfac7547f66dbf5cb25f022a1d798a4e9c967412a27023a6a60992182",
     "src/lib.rs": "39f1529f752122a11f20976482a06f7831d055457b6207c58c87122b28e97a27",
-    "src/mlkem_bridge.c": "aa69f0195078cf6b751c449ce64d53af710da4743a792f0bbb80c82682c94f49",
+    "src/mlkem_bridge.c": "815408823daa654fe5714e4c8cfd74c6b656f0b3567a90b6e4e890996175874f",
     "src/mlkem_bridge.h": "5ed91c66358fcc1976293f7bc4098ba358eedde6818071499a94f8f5e14a4ab9",
     "src/peer_inverse.h": "14ab7f89b1597e4a5bb8d88099b0ae708ff33a9cb8e53018f5cf3612ca47c1be",
     "src/peer_pack.h": "5bc2b7f01d198ef44cbebf0b2e70273b883b04c77758f0b39570f5cee98af193",
     "src/portable_one_shot.h": "643ad2033d812db9cc941e84d1653f5266d6fd68e7aff0edb32a336bbc2ef361",
     "src/prepared_peer.h": "ff215a8f65da2daa611a51796a863a62dfa4fc9e8de4b54071eebd8a7c1bc9a1",
     "src/raw.rs": "1e25f9a2c9d59b5bb30f6428976fd4c9aaa1f404b3077a9981870ef493456c8b",
-    "src/tests.rs": "68ce1c6e540c892cb738b726a37a54fe3d54676e2a6bdc1dbef11a7f5de7923d",
+    "src/tests.rs": "ca8f8ec17e4263585e1cb76476876ad682dbb363a39d9e86ef6796818a8e4dcd",
     "src/x86_cpu.rs": "534cb10be1d3a8091089c9006e4d087ea802312df1c11b4518d2efa6907386ec",
 }
 
@@ -2993,6 +2994,7 @@ def validate_mlkem_avx512_candidate(
         "linux-x86_64-avx512": ["linux-x86_64-avx2"],
         "prepared-peer": [],
         "portable-one-shot": ["prepared-peer"],
+        "aarch64-one-shot": ["prepared-peer"],
     }
     if features != expected:
         raise RustPublishContractError(

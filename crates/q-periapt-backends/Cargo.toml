@@ -15,6 +15,7 @@ workspace = true
 
 [features]
 portable-one-shot = ["q-periapt-mlkem-native-sys/portable-one-shot"]
+aarch64-one-shot = ["q-periapt-mlkem-native-sys/aarch64-one-shot"]
 default = []
 prepared-peer = ["q-periapt-mlkem-native-sys/prepared-peer"]
 # Opt-in Linux candidate; the sys boundary checks CPU and OS AVX state at runtime.

@@ -64,19 +64,29 @@ identifies the published package bytes and their qualification evidence.
 ## One-time recipients in the 0.3 development checkout
 
 The existing `runtime.encapsulate(peer, context)` call accepts an encoded
-recipient without creating or retaining a prepared peer. For a local build
-on `x86_64-unknown-linux-gnu` using portable C, add `portable-one-shot` to
-the SDK dependency's Cargo features. For example, from the workspace root
-you can test that configuration with
+recipient without retaining a prepared peer. If your application uses
+a fresh recipient for each message, you can test a single public-key
+decode with the same API. Select the feature on the local SDK dependency.
+
+| Target | Feature | Implementation |
+| --- | --- | --- |
+| `x86_64-unknown-linux-gnu` without SIMD dispatch | `portable-one-shot` | Portable C |
+| `aarch64-unknown-linux-gnu` | `aarch64-one-shot` | Native ARMv8-A |
+| `aarch64-apple-darwin` | `aarch64-one-shot` | Native Apple Silicon |
+
+For example, on either listed ARM64 target, run the following from the workspace root.
 
 ```sh
-cargo test --locked --release -p q-periapt-sdk --features portable-one-shot
+cargo test --locked --release -p q-periapt-sdk --features aarch64-one-shot
 ```
 
-This opt-in path decodes an ML-KEM-768 public key once and checks every
-coefficient before using it. Invalid encodings remain errors. It needs
-no new caller state. On other targets, or when either x86 dispatch
-feature is enabled, the existing implementation keeps precedence.
+Both features are off by default. They validate all 768 ML-KEM public
+coefficients before encryption. Invalid encodings remain errors.
+The ARM option leaves Android and iOS on their existing implementations.
+Enabling x86 SIMD dispatch takes precedence over portable C on x86.
+Check `q_periapt_backends::ml_kem_active_implementation_id()` for the
+`+qp-768-one-shot` suffix when measuring a build.
+
 For a key the application is allowed to use repeatedly, see the setup
 and lifetime tradeoffs below.
 

@@ -60,7 +60,8 @@ class MlKemSourceProfilesTests(unittest.TestCase):
                     validate_mlkem_avx512_candidate(self.features, self.current, package_version=version)
 
     def test_every_sdk_source_byte_is_closed_including_tests_and_cpu_guard(self) -> None:
-        self.assertEqual(len(self.current), 32)
+        self.assertEqual(len(self.current), 33)
+        self.assertIn("src/aarch64_one_shot.h", self.current)
         self.assertIn("src/portable_one_shot.h", self.current)
         self.assertTrue(any(name.startswith("src/chained/") for name in self.current))
         for name in self.current:
@@ -115,6 +116,10 @@ class MlKemSourceProfilesTests(unittest.TestCase):
             {**features, "linux-x86_64-avx512": []},
             {**features, "prepared-peer": ["linux-x86_64-avx512"]},
             {**features, "default": ["prepared-peer"]},
+            {**features, "default": ["aarch64-one-shot"]},
+            {**features, "aarch64-one-shot": []},
+            {**features, "aarch64-one-shot": ["portable-one-shot"]},
+            {k: v for k, v in features.items() if k != "aarch64-one-shot"},
             {**features, "default": ["portable-one-shot"]},
             {**features, "portable-one-shot": []},
             {**features, "portable-one-shot": ["linux-x86_64-avx2"]},
@@ -150,7 +155,11 @@ class MlKemSourceProfilesTests(unittest.TestCase):
                     self.assertFalse(any("prepared-peer" in edge for edge in edges))
 
     def test_one_shot_only_forwards_the_explicit_feature(self) -> None:
-        feature = "portable-one-shot"
+        for feature in ("portable-one-shot", "aarch64-one-shot"):
+            with self.subTest(feature=feature):
+                self.check_one_shot_edges(feature)
+
+    def check_one_shot_edges(self, feature: str) -> None:
         self.assertEqual(self.features[feature], ["prepared-peer"])
         for crate, dependency in (
             ("q-periapt-sdk", "q-periapt-backends"),
