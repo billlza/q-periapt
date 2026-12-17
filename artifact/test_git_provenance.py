@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from unittest import mock
 
+import evidence_io
 import git_provenance
 
 
@@ -80,6 +81,24 @@ class GitProvenanceTests(unittest.TestCase):
         with mock.patch.object(git_provenance, "_tracked_blob_id", side_effect=check):
             with self.assertRaisesRegex(RuntimeError, "archive worker failed"):
                 git_provenance.inspect_worktree(self.root, parallel_archives=True)
+
+    def test_git_hash_only_uses_the_selected_object_format(self) -> None:
+        expected = git_provenance.run_git_text(self.root, ["hash-object", "--", "tracked.txt"])
+        with mock.patch.object(evidence_io.hashlib, "sha256", side_effect=AssertionError):
+            actual = git_provenance._tracked_blob_id(self.tracked, "tracked.txt", "sha1")
+        self.assertEqual(actual, expected)
+
+    @unittest.skipIf(os.name == "nt", "Windows keeps the file open without write sharing")
+    def test_stream_rejects_mid_read_size_change(self) -> None:
+        def grow(chunk: bytes) -> None:
+            if chunk == b"clean\n":
+                with self.tracked.open("ab") as output:
+                    output.write(b"changed")
+
+        with self.assertRaisesRegex(evidence_io.EvidenceIOError, "changed while"):
+            evidence_io.stream_regular_file(
+                self.tracked, maximum=256, label="fixture", consume=grow,
+            )
 
     def test_streamed_blob_matches_git_for_empty_and_multichunk_files(self) -> None:
         for algorithm in ("sha1", "sha256"):

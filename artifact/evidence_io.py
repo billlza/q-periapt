@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import math
@@ -13,7 +14,7 @@ import stat
 import sys
 import unicodedata
 from dataclasses import dataclass
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from typing import Any, Literal, NoReturn
 
 if os.name == "nt":
@@ -978,15 +979,15 @@ def _descriptor_identity(descriptor: int, observed: os.stat_result) -> object:
     )
 
 
-def _consume_open_regular_snapshot(
+def _stream_open_regular_file(
     descriptor: int,
     path: pathlib.Path,
     *,
     maximum: int,
     label: str,
-    consume: Callable[[bytes], None] | None = None,
+    consume: Callable[[bytes], None],
     validate_metadata: Callable[[os.stat_result], None] | None = None,
-) -> FileDigestSnapshot:
+) -> int:
     if type(maximum) is not int or maximum <= 0:
         raise EvidenceIOError(f"{label} maximum must be a positive integer")
     try:
@@ -1000,7 +1001,6 @@ def _consume_open_regular_snapshot(
 
         identity_before = _descriptor_identity(descriptor, before)
 
-        hasher = hashlib.sha256()
         total = 0
         remaining = maximum + 1
         while remaining:
@@ -1011,9 +1011,7 @@ def _consume_open_regular_snapshot(
             remaining -= len(chunk)
             if total > maximum:
                 raise EvidenceIOError(f"{label} exceeds {maximum} bytes: {path}")
-            hasher.update(chunk)
-            if consume is not None:
-                consume(chunk)
+            consume(chunk)
         if total > maximum:
             raise EvidenceIOError(f"{label} exceeds {maximum} bytes: {path}")
 
@@ -1026,13 +1024,34 @@ def _consume_open_regular_snapshot(
         ):
             raise EvidenceIOError(f"{label} changed while it was read: {path}")
 
-        return FileDigestSnapshot(
-            path=pathlib.Path(os.path.abspath(path)),
-            size=total,
-            sha256=hasher.hexdigest(),
-        )
+        return total
     except OSError as exc:
         raise EvidenceIOError(f"cannot read {label} {path}: {exc}") from exc
+
+
+def _consume_open_regular_snapshot(
+    descriptor: int,
+    path: pathlib.Path,
+    *,
+    maximum: int,
+    label: str,
+    consume: Callable[[bytes], None] | None = None,
+    validate_metadata: Callable[[os.stat_result], None] | None = None,
+) -> FileDigestSnapshot:
+    hasher = hashlib.sha256()
+
+    def update(chunk: bytes) -> None:
+        hasher.update(chunk)
+        if consume is not None:
+            consume(chunk)
+
+    total = _stream_open_regular_file(
+        descriptor, path, maximum=maximum, label=label,
+        consume=update, validate_metadata=validate_metadata,
+    )
+    return FileDigestSnapshot(
+        path=pathlib.Path(os.path.abspath(path)), size=total, sha256=hasher.hexdigest(),
+    )
 
 
 def _close_snapshot_descriptor(
@@ -1057,6 +1076,38 @@ def _close_snapshot_descriptor(
             raise
 
 
+@contextlib.contextmanager
+def _regular_descriptor(path: pathlib.Path, label: str) -> Iterator[int]:
+    descriptor = _open_regular_no_symlinks(path)
+    primary_error: BaseException | None = None
+    try:
+        yield descriptor
+    except BaseException as exc:
+        primary_error = exc
+        raise
+    finally:
+        _close_snapshot_descriptor(
+            descriptor, path=path, label=label, primary_error=primary_error,
+        )
+
+
+def stream_regular_file(
+    path: pathlib.Path,
+    *,
+    maximum: int,
+    label: str,
+    consume: Callable[[bytes], None],
+    validate_metadata: Callable[[os.stat_result], None] | None = None,
+) -> int:
+    """Stream a bounded stable file to a caller that computes its own digest."""
+
+    with _regular_descriptor(path, label) as descriptor:
+        return _stream_open_regular_file(
+            descriptor, path, maximum=maximum, label=label,
+            consume=consume, validate_metadata=validate_metadata,
+        )
+
+
 def consume_regular_snapshot(
     path: pathlib.Path,
     *,
@@ -1067,26 +1118,10 @@ def consume_regular_snapshot(
 ) -> FileDigestSnapshot:
     """Consume and hash one bounded regular file without reopening its path."""
 
-    descriptor = _open_regular_no_symlinks(path)
-    primary_error: BaseException | None = None
-    try:
+    with _regular_descriptor(path, label) as descriptor:
         return _consume_open_regular_snapshot(
-            descriptor,
-            path,
-            maximum=maximum,
-            label=label,
-            consume=consume,
-            validate_metadata=validate_metadata,
-        )
-    except BaseException as exc:
-        primary_error = exc
-        raise
-    finally:
-        _close_snapshot_descriptor(
-            descriptor,
-            path=path,
-            label=label,
-            primary_error=primary_error,
+            descriptor, path, maximum=maximum, label=label,
+            consume=consume, validate_metadata=validate_metadata,
         )
 
 

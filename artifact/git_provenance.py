@@ -12,7 +12,7 @@ import subprocess
 from dataclasses import dataclass
 from typing import Sequence
 
-from evidence_io import EvidenceIOError, consume_regular_snapshot
+from evidence_io import EvidenceIOError, stream_regular_file
 
 
 GIT = "/usr/bin/git"
@@ -539,7 +539,9 @@ def _tracked_blob_id(path: pathlib.Path, relative: str, algorithm: str) -> str:
     def begin(metadata: os.stat_result) -> None:
         digest.update(f"blob {metadata.st_size}\0".encode("ascii"))
 
-    consume_regular_snapshot(
+    # The comparison uses Git's framed object ID. Hash every byte once,
+    # without computing an unused second digest of the unframed contents.
+    stream_regular_file(
         path,
         maximum=MAX_TRACKED_FILE_BYTES,
         label=f"tracked file {relative}",
