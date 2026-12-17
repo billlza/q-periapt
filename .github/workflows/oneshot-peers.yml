@@ -1,0 +1,42 @@
+name: Compare baseline and opt-in portable ML-KEM-768 on one SDK worker
+on:
+  push:
+    branches: [research/030-oneshot-peers-7d07a3fd]
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Verify the two release providers and replay their independent comparisons
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/results"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/results/revisions.txt"
+          rustc -vV > "$RUNNER_TEMP/results/rustc.txt"
+          lscpu > "$RUNNER_TEMP/results/cpu.txt"
+          bash research/mlkem-forward-ntt/peer-sdk/provider-comparison/run.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: portable-oneshot-sdk
+          path: ${{ runner.temp }}/results
+          retention-days: 90
+          if-no-files-found: error
