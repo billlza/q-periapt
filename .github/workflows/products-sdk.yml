@@ -11,6 +11,10 @@ jobs:
       matrix:
         cc: [clang-18, clang-23, gcc-13]
         profile: [opt]
+        replica: [1, 2]
+        exclude:
+          - cc: gcc-13
+            replica: 2
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
@@ -129,7 +133,6 @@ jobs:
                 file "$(cut -d ' ' -f3- "$o/$side/release.sha256")" > "$o/$side-elf.txt"
               )
             done
-            taskset -pc "$(python3 -c 'import os;print(min(os.sched_getaffinity(0)))')" "$BASHPID"
             i=0
             for side in A B B A B A A B; do
               i=$(( ${i:-0} + 1 ))
@@ -146,7 +149,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: products-sdk-${{ matrix.cc }}
+          name: products-sdk-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
