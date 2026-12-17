@@ -22,7 +22,8 @@ An error always leaves every output filled with zeroes.
 ## Experimental one-shot encapsulation in the 0.3 source tree
 
 Enable `portable-one-shot` on the SDK, backend or sys crate to test ML-KEM-768
-on `x86_64-unknown-linux-gnu` without SIMD dispatch. Use the existing
+on `x86_64-unknown-linux-gnu` without SIMD dispatch or on
+`aarch64-unknown-linux-musl`. Both use portable C. Use the existing
 encapsulation API with an encoded key. No stored peer or new caller state
 is required. The active ID for this configuration is
 `mlkem-native-2.1.0/portable-c+qp-768-one-shot`. The feature is off by default.
