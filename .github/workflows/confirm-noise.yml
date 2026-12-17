@@ -47,7 +47,7 @@ jobs:
           test "$(git -C B rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git -C A rev-parse HEAD)" = c422bfb0a7b0753d483f5214112f170a6f20db97
           d=research/mlkem-forward-ntt/peer-sdk/provider-comparison
-          for f in run.sh verify.py; do cp "B/$d/$f" "A/$d/$f"; done
+          for f in run.sh verify.py Cargo.toml.in; do cp "B/$d/$f" "A/$d/$f"; done
           diff -qr A/$d B/$d
           diff -qr A/crates/q-periapt-sdk B/crates/q-periapt-sdk
           cmp A/Cargo.lock B/Cargo.lock
