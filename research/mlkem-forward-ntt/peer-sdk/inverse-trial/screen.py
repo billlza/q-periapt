@@ -4,6 +4,12 @@ import shutil, subprocess, sys, tempfile
 here = Path(__file__).resolve().parent
 root, cc, dest = sys.argv[1:]
 src = Path(root) / "crates/q-periapt-mlkem-native-sys/src"
+# Compressing the first-layer operands is valid only after the
+# three-polynomial portable dot product, including the mulcache term.
+bound = (6 * 4095 * 32768 + 3329 * 32768) // 65536
+if bound != 13949 or 2 * bound > 32767:
+    raise ValueError("dot product exceeds the halfword schedule")
+print("First-layer input bound", bound, flush=True)
 for label in ("wide", "dot"):
     with tempfile.TemporaryDirectory() as temp:
         d = Path(temp)
