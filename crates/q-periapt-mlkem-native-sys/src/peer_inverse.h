@@ -81,7 +81,7 @@ static inline void qpn_peer_inverse_layer(int16_t p[256], unsigned len, unsigned
     }
 }
 
-static inline void qpn_peer_inverse(int16_t p[256])
+static inline void qpn_peer_inverse_impl(int16_t p[256], unsigned dot)
 {
     /* Scale each first-layer sum by 512 (1441 in Montgomery form)
      * and each difference by 512 times its root. Widen before adding.
@@ -93,8 +93,13 @@ static inline void qpn_peer_inverse(int16_t p[256])
         const int16_t z = qpn_peer_root[127 - i];
         for (unsigned j = 4*i; j < 4*i + 2; ++j) {
             const int32_t a = p[j], b = p[j + 2];
-            p[j] = qpn_peer_mont(a + b, 1441);
-            p[j + 2] = qpn_peer_mont(b - a, z);
+            if (dot) {
+                p[j] = qpn_peer_split((int16_t)(a + b), 1441);
+                p[j + 2] = qpn_peer_split((int16_t)(b - a), z);
+            } else {
+                p[j] = qpn_peer_mont(a + b, 1441);
+                p[j + 2] = qpn_peer_mont(b - a, z);
+            }
         }
     }
     qpn_peer_inverse_layer(p, 4, 0);
@@ -103,6 +108,22 @@ static inline void qpn_peer_inverse(int16_t p[256])
     qpn_peer_inverse_layer(p, 32, 0);
     qpn_peer_inverse_layer(p, 64, 1);
     qpn_peer_inverse_layer(p, 128, 0);
+}
+
+/* Each portable K=3 dot product accumulates six 12-bit by signed
+ * 16-bit products, followed by one Montgomery reduction. Thus
+ * |p[i]| <= floor((6 * 4095 + 3329) / 2) = 13949, including
+ * cached operands. Both |a+b| and |b-a| are at most 27898.
+ * Keep the full-domain schedule on unmeasured targets and on
+ * AArch64 Clang, where the narrower schedule costs more. */
+static inline void qpn_peer_inverse(int16_t p[256])
+{
+#if (defined(__x86_64__) && (defined(__GNUC__) || defined(__clang__))) || \
+    (defined(__aarch64__) && defined(__GNUC__) && !defined(__clang__))
+    qpn_peer_inverse_impl(p, 1);
+#else
+    qpn_peer_inverse_impl(p, 0);
+#endif
 }
 
 #endif

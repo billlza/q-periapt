@@ -1,0 +1,46 @@
+name: Validate Compact bounds and concurrent policy renewal receipts
+on:
+  push:
+    branches: [research/030-compact-bounds-c83c9d2d]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+            /research/sdk-alpha1/evidence/20261013-swift-policy-credential/HOST_CAPTURE.zip
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Verify the package against the workspace lock and run interval checks
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          p=research/mlkem-forward-ntt/peer-sdk/compact-dataflow
+          mkdir "$RUNNER_TEMP/checks"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/checks/revision.txt"
+          curl -fsS --retry 3 --proto '=https' https://static.crates.io/crates/curve25519-dalek/curve25519-dalek-5.1.0.crate -o "$RUNNER_TEMP/dalek.crate"
+          python3 -ISB "$p/bounds.py" . "$RUNNER_TEMP/dalek.crate" | tee "$RUNNER_TEMP/checks/bounds.log"
+      - name: Test the exact libtest filters and proof readers
+        if: always()
+        run: |
+          set -euo pipefail
+          python3 -ISB research/mlkem-forward-ntt/peer-sdk/compact-dataflow/scheduler.py | tee "$RUNNER_TEMP/checks/scheduler.log"
+          (cd artifact && python3 -SB -m unittest -v test_continuity_configuration_policy_credential test_continuity_first_configuration test_continuity_first_account test_continuity_configuration_credential test_continuity_configuration_policy test_mlkem_source_profiles test_rust_publish_contract) 2>&1 | tee "$RUNNER_TEMP/checks/tests.log"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: verified-inputs-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/checks
+          retention-days: 90
+          if-no-files-found: error
