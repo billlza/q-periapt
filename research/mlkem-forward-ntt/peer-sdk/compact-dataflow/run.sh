@@ -34,7 +34,15 @@ if not s.endswith(b"\n}\n") or s.count(b"mod prepared {") != 1:
 p.write_bytes(s[:-2]+f.read_bytes())
 PY
 sha256sum "$lib" "$example" "$o/mark.o" > "$o/overlay.txt"
-RUSTFLAGS="-D warnings" cargo rustc --locked --release -p q-periapt-sdk --features prepared-peer --example compact_dataflow -- -L native="$o"
+case "$COMPACT_PROFILE" in
+  workspace) args=() ;;
+  diagnostic)
+    # One-factor attribution only. Never use this as the workspace gate.
+    args=(--config 'profile.release.package.curve25519-dalek.overflow-checks=false') ;;
+  *) exit 2 ;;
+esac
+printf '%s\n' "$COMPACT_PROFILE" "${args[@]}" > "$o/profile.txt"
+RUSTFLAGS="-D warnings" cargo "${args[@]}" rustc --locked --release -p q-periapt-sdk --features prepared-peer --example compact_dataflow -- -L native="$o"
 cp target/release/examples/compact_dataflow "$o/probe"
 cp "$o/original.rs" "$lib"
 rm -f "$example"
@@ -43,7 +51,7 @@ git diff --exit-code HEAD -- crates Cargo.toml Cargo.lock
 sha256sum -c "$o/sources.txt"
 cd "$o"
 sha256sum probe > executable.sha256
-opts=(--tool=memcheck --leak-check=no --track-origins=yes --default-suppressions=no)
+opts=(--tool=memcheck --leak-check=no --track-origins=yes --expensive-definedness-checks=yes --default-suppressions=no)
 rc=0
 valgrind "${opts[@]}" --error-exitcode=99 ./probe control >control.log 2>&1 || rc=$?
 echo "control $rc" > status.txt
@@ -57,7 +65,7 @@ sha256sum -c executable.sha256
 rc=0
 valgrind "${opts[@]}" --error-exitcode=97 ./probe verify >verify.log 2>&1 || rc=$?
 echo "verify $rc" >> status.txt
-cat verify.log
+tail -n 16 verify.log
 test "$rc" -eq 0
 test "$(grep -c 'COMPACT_PASS' verify.log)" -eq 1
 grep -Fx 'COMPACT_PASS scalars=64 matches=64 marked_bytes=32 output_flow=64' verify.log
