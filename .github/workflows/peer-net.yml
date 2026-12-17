@@ -1,0 +1,67 @@
+name: Measure current portable peer operations against the pre-matrix revision
+on:
+  push:
+    branches: [research/030-direct-7d07a3fd-to-8dfba430]
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: B
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: A
+          ref: 7d07a3fdb8863b61ec9be1f58b6e620d3e72b43c
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Check matched native sources and compare all four operations
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C B rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C A rev-parse HEAD)" = 7d07a3fdb8863b61ec9be1f58b6e620d3e72b43c
+          n=crates/q-periapt-mlkem-native-sys
+          diff -qr -x prepared_peer.h -x portable_one_shot.h "A/$n" "B/$n"
+          out="$RUNNER_TEMP/results"
+          mkdir "$out"
+          lscpu > "$out/cpu.txt"
+          for side in A B; do
+            git -C "$side" rev-parse HEAD HEAD^{tree} > "$out/$side.txt"
+            sha256sum "$side/$n/src/"{portable_one_shot,prepared_peer}.h >> "$out/$side.txt"
+          done
+          p=B/research/mlkem-forward-ntt/peer-sdk/paired-net
+          cp "B/$n/src/"{portable_one_shot,prepared_peer}.h "$p/"
+          for cc in gcc clang; do
+            mkdir -p "$out/$cc"
+            for order in AB BA; do
+              python3 -ISB "$p/bench.py" A "$cc" "$out/$cc/$order" "$order" | tee "$out/$cc/$order.txt"
+            done
+          done
+          (cd "$out" && sha256sum *.txt */*.txt */*/*.txt */*/*.json > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: peer-net-${{ matrix.host }}
+          path: ${{ runner.temp }}/results
+          retention-days: 90
+          if-no-files-found: error
