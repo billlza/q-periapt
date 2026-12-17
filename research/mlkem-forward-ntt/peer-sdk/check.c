@@ -83,6 +83,16 @@ static int check_inverse(void)
         }
     }
     puts("PASS 40001 centered inputs and 64 x 65536 + 65 x 131073 Montgomery products");
+    for (unsigned i = 0; i < 128; ++i) {
+        int32_t z = (root(i) * 65536) % 3329;
+        if (z > 1664) z -= 3329;
+        for (int32_t x = INT16_MIN; x <= INT16_MAX; ++x) {
+            int16_t t = qpn_peer_split((int16_t)x, (int16_t)z);
+            REQUIRE(t == qpn_peer_mont(x, (int16_t)z));
+            REQUIRE(t > -2500 && t < 2500 && (t - x * root(i)) % 3329 == 0);
+        }
+    }
+    puts("PASS 128 x 65536 split Montgomery products");
     uint32_t state = 203040;
     for (unsigned n = 0; n < 4096; ++n) {
         int16_t g[256];

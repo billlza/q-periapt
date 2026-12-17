@@ -8,6 +8,35 @@
 #include "peer_pack.h"
 #include "peer_inverse.h"
 
+/* The sampler starts at |x| <= 2. Each product has magnitude < 2500,
+ * so even 7 successive additions stay below 17503. The stage and
+ * twiddle order match the portable ML-KEM-768 transform. */
+static inline void qpn_peer_forward_stage(int16_t p[256], unsigned len)
+{
+    for (unsigned i = 0; i < 128u / len; ++i) {
+        const int16_t z = mlk_zetas[128u / len + i];
+        for (unsigned k = 2 * i * len; k < (2 * i + 1) * len; ++k) {
+            const int16_t a = p[k], b = qpn_peer_split(p[k + len], z);
+            p[k] = (int16_t)(a + b);
+            p[k + len] = (int16_t)(a - b);
+        }
+    }
+}
+
+static void qpn_peer_forward(mlk_polyvec *v)
+{
+    for (unsigned i = 0; i < 3; ++i) {
+        int16_t *p = v->vec[i].coeffs;
+        qpn_peer_forward_stage(p, 128);
+        qpn_peer_forward_stage(p, 64);
+        qpn_peer_forward_stage(p, 32);
+        qpn_peer_forward_stage(p, 16);
+        qpn_peer_forward_stage(p, 8);
+        qpn_peer_forward_stage(p, 4);
+        qpn_peer_forward_stage(p, 2);
+    }
+}
+
 /* In ML-KEM-768 the two noise distributions coincide. The portable
  * four-way SHAKE computes a discarded fourth output for nonces 0..2.
  * Reuse one aligned scratch area and sample precisely nonces 0..6.
@@ -73,10 +102,11 @@ static int qpn_peer_encrypt(uint8_t ct[1088], uint8_t ss[32],
     mlk_poly_frommsg(&w.msg, m);
 #if defined(QPN_MLKEM_BUILD_PORTABLE) && UINTPTR_MAX == UINT64_MAX
     qpn_peer_noise(&w.r, &w.e1, &w.e2, w.kr + 32);
+    qpn_peer_forward(&w.r);
 #else
     MLK_ADD_PARAM_SET(mlk_enc_getnoise_eta1_eta2)(&w.r, &w.e1, &w.e2, w.kr + 32);
-#endif
     mlk_polyvec_ntt(&w.r);
+#endif
     mlk_polyvec_mulcache_compute(&w.cache, &w.r);
     MLK_ADD_PARAM_SET(mlk_matvec_mul)(&w.u, matrix, &w.r, &w.cache);
     mlk_polyvec_basemul_acc_montgomery_cached(&w.v, public_vector, &w.r, &w.cache);

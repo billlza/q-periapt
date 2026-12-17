@@ -52,6 +52,21 @@ static inline int16_t qpn_peer_center(int16_t x)
     return (int16_t)((int32_t)x - 3329 * m);
 }
 
+/* The low word of x * z * 62209 depends only on each low word.
+ * Split off z * 62209 so the low product and x * z are independent.
+ * For signed 16-bit x, |x*z| <= 54525952 and |t*q| <= 109084672.
+ * The low words cancel. Toggle the sign bit of the unsigned difference
+ * to obtain the biased high word and remove the bias before narrowing. */
+static inline int16_t qpn_peer_split(int16_t x, int16_t z)
+{
+    const uint32_t a = (uint32_t)((int32_t)x * z);
+    const uint16_t w = (uint16_t)((uint32_t)(uint16_t)z * 62209u);
+    const uint16_t m = (uint16_t)((uint32_t)(uint16_t)x * w + 32768u);
+    const int16_t t = (int16_t)((int32_t)m - 32768);
+    const uint32_t b = (uint32_t)((int32_t)t * 3329);
+    return (int16_t)((int32_t)(((a - b) ^ 0x80000000u) >> 16) - 32768);
+}
+
 static inline void qpn_peer_inverse_layer(int16_t p[256], unsigned len, unsigned reduce)
 {
     unsigned k = 256u / len;
@@ -61,7 +76,7 @@ static inline void qpn_peer_inverse_layer(int16_t p[256], unsigned len, unsigned
             const int16_t a = p[j], b = p[j + len];
             const int16_t s = (int16_t)(a + b);
             p[j] = reduce ? qpn_peer_center(s) : s;
-            p[j + len] = qpn_peer_mont((int16_t)(b - a), z);
+            p[j + len] = qpn_peer_split((int16_t)(b - a), z);
         }
     }
 }
