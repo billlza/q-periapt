@@ -654,7 +654,9 @@ jobs:
           targets: riscv64gc-unknown-linux-gnu
       - name: Install the RISC-V user-mode emulator and cross compiler
         run: |
-          bash artifact/ci_apt.sh qemu-user gcc-riscv64-linux-gnu
+          # This pair requires a large signed cross-toolchain download.
+          # Job 154237099112 was still fetching GCC at the 360 s default.
+          bash artifact/ci_apt.sh -t 900 qemu-user gcc-riscv64-linux-gnu
           qemu-riscv64 --version
           riscv64-linux-gnu-gcc --version
       - name: Run the byte-identity KATs on riscv64 under qemu-user
