@@ -4,6 +4,7 @@ use curve25519_dalek::constants::{ED25519_BASEPOINT_POINT, EIGHT_TORSION};
 use q_periapt_sdk::compact_fixture;
 use std::hint::black_box;
 
+#[link(name = "fixture_mark", kind = "static")]
 extern "C" {
     fn fixture_mark(p: *mut u8);
     fn fixture_result(p: *mut u8);

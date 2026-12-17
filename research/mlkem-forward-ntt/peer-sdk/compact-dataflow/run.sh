@@ -14,6 +14,7 @@ case "$(uname -m)" in
 esac
 valgrind --version >> "$o/platform.txt"
 cc -O2 -std=c11 -Wall -Wextra -Werror -c "$d/mark.c" -o "$o/mark.o"
+ar rcs "$o/libfixture_mark.a" "$o/mark.o"
 lib=crates/q-periapt-sdk/src/lib.rs
 example=crates/q-periapt-sdk/examples/compact_dataflow.rs
 git diff --exit-code HEAD -- crates Cargo.toml Cargo.lock
@@ -33,7 +34,7 @@ if not s.endswith(b"\n}\n") or s.count(b"mod prepared {") != 1:
 p.write_bytes(s[:-2]+f.read_bytes())
 PY
 sha256sum "$lib" "$example" "$o/mark.o" > "$o/overlay.txt"
-RUSTFLAGS="-D warnings" cargo rustc --locked --release -p q-periapt-sdk --features prepared-peer --example compact_dataflow -- -C link-arg="$o/mark.o"
+RUSTFLAGS="-D warnings" cargo rustc --locked --release -p q-periapt-sdk --features prepared-peer --example compact_dataflow -- -L native="$o"
 cp target/release/examples/compact_dataflow "$o/probe"
 cp "$o/original.rs" "$lib"
 rm -f "$example"
