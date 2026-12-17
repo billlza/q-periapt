@@ -254,7 +254,7 @@ uint64_t device_peer_open(uint64_t parent, const char *path, uint32_t role, cons
 #include "credential_peer_client.c"
 #include "peer_roster_client.c"
 #include "peer_configuration_client.c"
-static int qpc_consumer_main(int argc, char **argv) {
+static int run_consumer(int argc, char **argv) {
     if (argc < 2) fail("missing command");
     if (!strcmp(argv[1], "retired")) return retirement_command(argc, argv);
     if (!strcmp(argv[1], "peer-configuration-guard")) return configured_peer_guard();
@@ -472,6 +472,48 @@ static int qpc_consumer_main(int argc, char **argv) {
     if (parent) close_owner(parent);
     if (ferror(stdout) || fflush(stdout)) fail("output flush failed");
     return 0;
+}
+
+/* Only the retirement harness uses this form. Recover the verified directory
+ * from the child process, then use the ordinary enrolled responder path. */
+static int qpc_consumer_main(int argc, char **argv) {
+    if (argc < 2 || strcmp(argv[1], "--retirement-successor"))
+        return run_consumer(argc, argv);
+    int message = argc == 5 && !strcmp(argv[3], "message");
+    if (!message && !(argc == 4 && !strcmp(argv[3], "bootstrap")))
+        fail("retirement successor arguments");
+
+#ifdef _WIN32
+    DWORD size = GetCurrentDirectoryW(0, NULL);
+    if (!size || size > 32768) fail("retirement directory size");
+    wchar_t *wide = calloc(size, sizeof *wide);
+    if (!wide || GetCurrentDirectoryW(size, wide) != size - 1)
+        fail("retirement directory");
+    int bytes = WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, wide, -1, NULL, 0, NULL, NULL);
+    if (bytes <= 0) fail("retirement directory encoding");
+    char *root = malloc((size_t)bytes);
+    if (!root || WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, wide, -1, root, bytes, NULL, NULL) != bytes)
+        fail("retirement directory encoding");
+    free(wide);
+    const char *leaf = strrchr(root, '\\');
+#else
+    char *root = getcwd(NULL, 0);
+    if (!root || root[0] != '/') fail("retirement directory");
+    const char *leaf = strrchr(root, '/');
+#endif
+    if (!leaf || strcmp(leaf + 1, "replacement")) fail("retirement directory name");
+    char *args[12] = {argv[0], "--witness", argv[2], "--enrollment-parent", root, "2"};
+    int n = 6;
+    if (message) {
+        args[n++] = "--session";
+        args[n++] = argv[4];
+    }
+    args[n++] = "serve";
+    args[n++] = root;
+    args[n++] = argv[3];
+    int status = run_consumer(n, args);
+    free(root);
+    return status;
 }
 
 #include "consumer_entry.h"

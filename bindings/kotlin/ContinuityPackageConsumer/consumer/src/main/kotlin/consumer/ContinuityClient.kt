@@ -38,12 +38,25 @@ internal fun waitMarker(name: String) {
     }
     error("fixture marker deadline")
 }
+private fun successorArguments(args: List<String>): List<String> {
+    if (args.firstOrNull() != "--retirement-successor") return args
+    val message = args.size == 4 && args[2] == "message"
+    require(message || (args.size == 3 && args[2] == "bootstrap")) { "retirement successor arguments" }
+    val root = Path.of("").toRealPath()
+    require(root.isAbsolute && root.fileName?.toString() == "replacement") { "retirement directory" }
+    return buildList {
+        addAll(listOf("--witness", args[1], "--enrollment-parent", root.toString(), "2"))
+        if (message) addAll(listOf("--session", args[3]))
+        addAll(listOf("serve", root.toString(), args[2]))
+    }
+}
+
 private fun run(arguments: List<String>): String {
     if (arguments.firstOrNull()?.startsWith("root:") == true) {
         return rootCommand(listOf(arguments[0].removePrefix("root:")) + arguments.drop(1))
     }
     if (arguments.firstOrNull() == "retired") return retirementCommand(arguments)
-    var args = arguments
+    var args = successorArguments(arguments)
     val configuredPeer = args.firstOrNull() == "--peer-configured"
     if (configuredPeer) args = args.drop(1)
     val inFlightGC = args.firstOrNull() == "--gc-in-flight"

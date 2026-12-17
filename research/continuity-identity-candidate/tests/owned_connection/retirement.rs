@@ -37,6 +37,27 @@ fn traffic_directory(fixture: &FixtureDirectory, path: &Path) -> Result<PathBuf>
     Ok(directory)
 }
 
+// Pass the verified private directory as process state, never as an option.
+// The installed test clients recover their absolute directory from the OS.
+fn successor_command(
+    client: &Path,
+    directory: &Path,
+    witness: SocketAddr,
+    session: Option<[u8; 32]>,
+) -> Command {
+    let mut command = Command::new(client);
+    command
+        .current_dir(directory)
+        .arg("--retirement-successor")
+        .arg(witness.to_string());
+    if let Some(session) = session {
+        command.arg("message").arg(hex(&session));
+    } else {
+        command.arg("bootstrap");
+    }
+    command
+}
+
 fn traffic_directory_control() -> Result<()> {
     let fixture = temporary_directory("retirement traffic ")?;
     let root = fixture.path().canonicalize()?;
@@ -44,7 +65,24 @@ fn traffic_directory_control() -> Result<()> {
     assert!(traffic_directory(&fixture, Path::new("replacement")).is_err());
     assert!(traffic_directory(&fixture, &expected).is_err());
     create_private_directory(&expected)?;
-    assert_eq!(traffic_directory(&fixture, &expected)?, expected);
+    let admitted = traffic_directory(&fixture, &expected)?;
+    assert_eq!(admitted, expected);
+    let client = std::env::current_exe()?;
+    let address = SocketAddr::from(([127, 0, 0, 1], 12345));
+    for session in [None, Some([0x12; 32])] {
+        let command = successor_command(&client, &admitted, address, session);
+        assert_eq!(command.get_current_dir(), Some(admitted.as_path()));
+        let mut args = vec!["--retirement-successor", "127.0.0.1:12345"];
+        let id = "12".repeat(32);
+        if session.is_some() {
+            args.extend(["message", &id]);
+        } else {
+            args.push("bootstrap");
+        }
+        assert!(command
+            .get_args()
+            .eq(args.into_iter().map(std::ffi::OsStr::new)));
+    }
     assert!(export_directory(Path::new("relative")).is_err());
     let base = root.join("public evidence");
     let export = export_directory(&base)?;
@@ -84,21 +122,8 @@ fn traffic(
         stdout: open_private_file(&path.join(&stdout_name), true)?,
         stderr: open_private_file(&path.join(&stderr_name), true)?,
     };
-    let mut command = Command::new(client);
-    command
-        .arg("--witness")
-        .arg(witness.address.to_string())
-        .arg("--enrollment-parent")
-        .arg(&directory)
-        .arg("2");
-    if let Some(session) = session {
-        command.arg("--session").arg(hex(&session));
-    }
     let mut child = OwnedChild(
-        command
-            .arg("serve")
-            .arg(&directory)
-            .arg(mode)
+        successor_command(client, &directory, witness.address, session)
             .stdout(Stdio::from(logs.stdout.try_clone()?))
             .stderr(Stdio::from(logs.stderr.try_clone()?))
             .spawn()?,
