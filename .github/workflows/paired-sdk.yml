@@ -1,7 +1,7 @@
-name: Match historical Direct on 8370C GCC 11 and 7763 Clang 18 with identical test sources
+name: Check historical Xeon 8370C Direct and EPYC 9V45 Compact on the combined sampler
 on:
   push:
-    branches: [research/030-matched-direct-c3468af6]
+    branches: [research/030-matched-noise-a6ee819e]
 permissions:
   contents: read
 jobs:
@@ -14,47 +14,37 @@ jobs:
             cc: gcc
             replica: 1
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
+            candidate: a6ee819e79fbe0568a400217bce13404b62b141c
           - host: ubuntu-22.04
             cc: gcc
             replica: 2
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
+            candidate: a6ee819e79fbe0568a400217bce13404b62b141c
           - host: ubuntu-22.04
             cc: gcc
             replica: 3
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
+            candidate: a6ee819e79fbe0568a400217bce13404b62b141c
           - host: ubuntu-22.04
             cc: gcc
             replica: 4
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
+            candidate: a6ee819e79fbe0568a400217bce13404b62b141c
           - host: ubuntu-22.04
             cc: gcc
             replica: 5
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
-          - host: ubuntu-22.04
-            cc: gcc
-            replica: 6
-            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
+            candidate: a6ee819e79fbe0568a400217bce13404b62b141c
           - host: ubuntu-24.04
-            cc: clang-18
+            cc: gcc
             replica: 7
             baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
-            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
+            candidate: a6ee819e79fbe0568a400217bce13404b62b141c
           - host: ubuntu-24.04
-            cc: clang-18
+            cc: gcc
             replica: 8
             baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
-            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
-          - host: ubuntu-24.04
-            cc: clang-18
-            replica: 9
-            baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
-            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
+            candidate: a6ee819e79fbe0568a400217bce13404b62b141c
     runs-on: ${{ matrix.host }}
     timeout-minutes: 45
     env:
@@ -77,15 +67,11 @@ jobs:
               pattern='Xeon.*Platinum 8370C([[:space:]]|$)'
               compiler=11.4.0 ;;
             90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7)
-              pattern='AMD EPYC 7763([[:space:]]|$)'
-              compiler=18.1.3 ;;
+              pattern='AMD EPYC 9V45([[:space:]]|$)'
+              compiler=13.3.0 ;;
             *) exit 1 ;;
           esac
-          if [[ "$COMPILER" == clang-18 ]]; then
-            actual=$(clang-18 --version | sed -n '1s/^.*clang version \([0-9.]*\).*/\1/p')
-          else
-            actual=$("$COMPILER" -dumpfullversion)
-          fi
+          actual=$("$COMPILER" -dumpfullversion)
           test -n "$actual"
           printf 'Host %s, compiler %s, expected compiler %s\n' "$model" "$actual" "$compiler" >> "$GITHUB_STEP_SUMMARY"
           if [[ "$actual" = "$compiler" ]] && grep -Eiq "$pattern" <<< "$model"; then
@@ -224,7 +210,7 @@ jobs:
             echo '6053addc69728cc1903347a281654a50f4e4e6f92f26b7f702d439bc23aeaa04  A/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
           fi
           echo '489c1adcded75991569f9dcab9fade5f8cb72e54d58e3827b8c2d43ffd0624a0  B/crates/q-periapt-mlkem-native-sys/src/peer_pack.h' | sha256sum -c -
-          echo 'e9189c1f1e9dfa531f781f17ebc8eb61ef3154e48128bbc88c61abb1eaeeb4e0  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
+          echo '9585581e693a6073ac013678a16cd4f9ae8953b5ea009b4ca6191a9f4a623a5b  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
           diff -qr A/$d B/$d
           for side in A B; do
             (
@@ -295,6 +281,9 @@ jobs:
                 grep -qw bmi1 /proc/cpuinfo
                 mapfile -t bridge < <(find "$t/extra-target" -type f -path '*/release/build/q-periapt-mlkem-native-sys-*/out/*.o' -exec nm -A {} + | awk '/ t qpn_public_wide(\.|$)/ { sub(/:.*/, "", $1); print $1 }' | sort -u)
                 test "${#bridge[@]}" = 1
+                nm -a "${bridge[0]}" > "$o/B/symbols.txt"
+                grep -w qpn_peer_noise_wide "$o/B/symbols.txt"
+                grep -qw avx2 /proc/cpuinfo
                 sha256sum "${bridge[0]}" > "$o/B/wide.sha256"
                 objdump -d "${bridge[0]}" > "$o/B/wide.txt"
               fi
@@ -311,7 +300,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always() && steps.cpu.outputs.selected == 'yes'
         with:
-          name: matched-${{ matrix.cc }}-${{ matrix.replica }}
+          name: targeted-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
