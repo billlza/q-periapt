@@ -191,42 +191,59 @@ static void qpn_scalar_permute(uint64_t a[25])
 #endif
 
 #if defined(QPN_BATCH_PUBLIC_MATRIX)
-/* The first three rate blocks supply 336 candidates per polynomial.
- * Save all 25 words for any stream needing an additional permutation. */
-static void qpn_public_block(mlk_polymat *out, const uint8_t rho[32], unsigned first)
+/* Each row needs three SHAKE128 permutations per polynomial before
+ * rejection tails. The fourth stream computes H(ek) in input order:
+ * SHA3-256 on 1184 bytes takes eight full rate blocks and one last
+ * 96-byte fragment. Carry that state between rows, never between keys. */
+static void qpn_matrix_and_hash(mlk_polymat *out, uint8_t digest[32],
+                                const uint8_t pk[1184])
 {
     MLK_ALIGN uint64_t state[25];
-    MLK_ALIGN uint64_t a[25][4];
-    unsigned used[4] = {0};
-    int16_t *poly[4];
-    mlk_memcpy(state, rho, 32);
-    for (unsigned u = 0; u < 4; ++u) {
-        const unsigned index = first + u;
-        poly[u] = out->vec[index/3].vec[index%3].coeffs;
-        for (unsigned j = 0; j < 4; ++j) a[j][u] = state[j];
-        a[4][u] = 0x1f0000u | (index/3) | ((index%3) << 8);
-        for (unsigned j = 5; j < 25; ++j) a[j][u] = 0;
-        a[20][u] = UINT64_C(1) << 63;
-    }
-    for (unsigned k = 0; k < 3; ++k) {
-        qpn_parallel_permute(a);
-        for (unsigned u = 0; u < 4; ++u) {
-            for (unsigned j = 0; j < 21; ++j) state[j] = a[j][u];
-            used[u] = qpn_collect_public(poly[u], used[u], (const uint8_t *)state, MLK_XOF_RATE);
+    MLK_ALIGN uint64_t a[25][4] = {{0}};
+    for (unsigned row = 0; row < 3; ++row) {
+        unsigned used[3] = {0};
+        mlk_memcpy(state, pk + 1152, 32);
+        for (unsigned u = 0; u < 3; ++u) {
+            for (unsigned j = 0; j < 4; ++j) a[j][u] = state[j];
+            a[4][u] = 0x1f0000u | row | (u << 8);
+            for (unsigned j = 5; j < 25; ++j) a[j][u] = 0;
+            a[20][u] = UINT64_C(1) << 63;
+        }
+        for (unsigned k = 0; k < 3; ++k) {
+            const unsigned block = 3u * row + k;
+            const unsigned words = block == 8u ? 12u : 17u;
+            for (unsigned j = 0; j < words; ++j) {
+                uint64_t word;
+                mlk_memcpy(&word, pk + 136u * block + 8u * j, 8);
+                a[j][3] ^= word;
+            }
+            if (block == 8u) {
+                a[12][3] ^= 0x06u;
+                a[16][3] ^= UINT64_C(1) << 63;
+            }
+            qpn_parallel_permute(a);
+            for (unsigned u = 0; u < 3; ++u) {
+                for (unsigned j = 0; j < 21; ++j) state[j] = a[j][u];
+                used[u] = qpn_collect_public(out->vec[row].vec[u].coeffs, used[u],
+                                             (const uint8_t *)state, MLK_XOF_RATE);
+            }
+        }
+        /* Extra public squeezes never advance the digest stream. */
+        for (unsigned u = 0; u < 3; ++u) {
+            if (used[u] == 256) continue;
+            for (unsigned j = 0; j < 25; ++j) state[j] = a[j][u];
+            do {
+                mlk_keccakf1600_permute(state);
+                used[u] = qpn_collect_public(out->vec[row].vec[u].coeffs, used[u],
+                                             (const uint8_t *)state, MLK_XOF_RATE);
+            } while (used[u] < 256);
         }
     }
-    for (unsigned u = 0; u < 4; ++u) {
-        if (used[u] == 256) continue;
-        for (unsigned j = 0; j < 25; ++j) state[j] = a[j][u];
-        do {
-            mlk_keccakf1600_permute(state);
-            used[u] = qpn_collect_public(poly[u], used[u], (const uint8_t *)state, MLK_XOF_RATE);
-        } while (used[u] < 256);
-    }
+    for (unsigned j = 0; j < 4; ++j) mlk_memcpy(digest + 8u * j, &a[j][3], 8);
     mlk_zeroize(a, sizeof(a));
     mlk_zeroize(state, sizeof(state));
 }
-#endif
+#else
 
 /* SHAKE128 on exactly rho || row || column. The SHAKE suffix 0x1f
  * follows byte 33 and the last rate bit is bit 63 of lane 20.
@@ -234,13 +251,7 @@ static void qpn_public_block(mlk_polymat *out, const uint8_t rho[32], unsigned f
 static void qpn_public_matrix(mlk_polymat *out, const uint8_t rho[32])
 {
     MLK_ALIGN uint64_t state[25];
-    unsigned i = 0;
-#if defined(QPN_BATCH_PUBLIC_MATRIX)
-    qpn_public_block(out, rho, 0);
-    qpn_public_block(out, rho, 4);
-    i = 8;
-#endif
-    for (; i < 9; ++i) {
+    for (unsigned i = 0; i < 9; ++i) {
         int16_t *r = out->vec[i/3].vec[i%3].coeffs;
         mlk_memcpy(state, rho, 32);
         for (unsigned j = 5; j < 25; ++j) state[j] = 0;
@@ -258,6 +269,7 @@ static void qpn_public_matrix(mlk_polymat *out, const uint8_t rho[32])
     }
     mlk_zeroize(state, sizeof(state));
 }
+#endif
 
 #else
 static void qpn_public_matrix(mlk_polymat *out, const uint8_t rho[32])
@@ -300,8 +312,12 @@ static int qpn_public_expand(mlk_polymat *matrix, mlk_polyvec *public_vector,
         }
     }
     if ((bad >> 12) != 0) return MLK_ERR_INVALID_PK;
+#if defined(QPN_BATCH_PUBLIC_MATRIX)
+    qpn_matrix_and_hash(matrix, digest, pk);
+#else
     qpn_public_matrix(matrix, pk + 1152);
     mlk_hash_h(digest, pk, 1184);
+#endif
     return 0;
 }
 
