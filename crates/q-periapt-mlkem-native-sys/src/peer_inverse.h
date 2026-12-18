@@ -162,6 +162,88 @@ static inline void qpn_peer_stage_eight(int16_t p[256], unsigned len,
         }
     }
 }
+#elif defined(QPN_MLKEM_BUILD_PORTABLE) && defined(__linux__) && \
+      defined(__aarch64__) && defined(__ARM_NEON) && defined(MLK_SYS_LITTLE_ENDIAN) && \
+      defined(__GNUC__) && defined(__OPTIMIZE__) && !defined(__OPTIMIZE_SIZE__)
+#define QPN_PEER_NEON 1
+#include <arm_neon.h>
+
+/* R = 65536. The signed products x*z and t*q have identical low
+ * halves. Their doubled high halves therefore differ by exactly twice
+ * the Montgomery result. Neither SQDMULH saturates (|z|,q < 32768).
+ * SHSUB widens before halving and the difference is even. */
+static inline int16x8_t qpn_peer_eight(int16x8_t x, int16x8_t z)
+{
+    const int16x8_t t = vmulq_s16(x, vmulq_n_s16(z, -3327));
+    return vhsubq_s16(vqdmulhq_s16(x, z), vqdmulhq_n_s16(t, 3329));
+}
+
+/* Rounding x*20159/2^26 gives the same quotient as the scalar
+ * implementation for all |x| <= 20000. Exhaustively checked below
+ * in the portable peer test. The high multiply discards 15 bits. */
+static inline int16x8_t qpn_peer_center_eight(int16x8_t x)
+{
+    const int16x8_t m = vrshrq_n_s16(vqdmulhq_n_s16(x, 20159), 11);
+    return vmlsq_n_s16(x, m, 3329);
+}
+
+/* The same public schedule and K=3 bounds as the SSE2 butterflies.
+ * Widths two and four unzip consecutive pairs or quads, respectively.
+ * Zipping after the butterfly restores the portable order. */
+static inline void qpn_peer_stage_eight(int16_t p[256], unsigned len,
+                                        unsigned inverse, unsigned reduce)
+{
+    for (unsigned base = 0; base < 256; base += (len < 8 ? 16 : 2*len)) {
+        const unsigned k = inverse ? 256u/len - 1 - base/(2*len) : 128u/len + base/(2*len);
+        const int16_t *t = (inverse ? qpn_peer_root : mlk_zetas) + k;
+        const int step = inverse ? -1 : 1;
+        int16x8_t z;
+        if (len == 2) {
+            int16x4_t w = vld1_s16(inverse ? t - 3 : t);
+            if (inverse) w = vrev64_s16(w);
+            const int16x8_t v = vcombine_s16(w, w);
+            z = vzip1q_s16(v, v);
+        } else if (len == 4) {
+            z = vcombine_s16(vdup_n_s16(t[0]), vdup_n_s16(t[step]));
+        } else {
+            z = vdupq_n_s16(t[0]);
+        }
+        for (unsigned j = 0; j < len; j += 8) {
+            int16_t *lo = p + base + j, *hi = lo + (len < 8 ? 8 : len);
+            int16x8_t a = vld1q_s16(lo), b = vld1q_s16(hi);
+            if (len == 2) {
+                const int32x4_t x = vreinterpretq_s32_s16(a), y = vreinterpretq_s32_s16(b);
+                a = vreinterpretq_s16_s32(vuzp1q_s32(x, y));
+                b = vreinterpretq_s16_s32(vuzp2q_s32(x, y));
+            } else if (len == 4) {
+                const int16x8_t x = vcombine_s16(vget_low_s16(a), vget_low_s16(b));
+                b = vcombine_s16(vget_high_s16(a), vget_high_s16(b));
+                a = x;
+            }
+            if (inverse) {
+                const int16x8_t sum = vaddq_s16(a, b);
+                b = qpn_peer_eight(vsubq_s16(b, a), z);
+                a = len == 2 ? qpn_peer_eight(sum, vdupq_n_s16(1441)) :
+                    reduce ? qpn_peer_center_eight(sum) : sum;
+            } else {
+                const int16x8_t v = qpn_peer_eight(b, z);
+                b = vsubq_s16(a, v);
+                a = vaddq_s16(a, v);
+            }
+            if (len == 2) {
+                const int32x4_t x = vreinterpretq_s32_s16(a), y = vreinterpretq_s32_s16(b);
+                a = vreinterpretq_s16_s32(vzip1q_s32(x, y));
+                b = vreinterpretq_s16_s32(vzip2q_s32(x, y));
+            } else if (len == 4) {
+                const int16x8_t x = vcombine_s16(vget_low_s16(a), vget_low_s16(b));
+                b = vcombine_s16(vget_high_s16(a), vget_high_s16(b));
+                a = x;
+            }
+            vst1q_s16(lo, a);
+            vst1q_s16(hi, b);
+        }
+    }
+}
 #endif
 
 static inline void qpn_peer_inverse_layer(int16_t p[256], unsigned len, unsigned reduce)
@@ -211,11 +293,10 @@ static inline void qpn_peer_inverse_impl(int16_t p[256], unsigned dot)
  * 16-bit products, followed by one Montgomery reduction. Thus
  * |p[i]| <= floor((6 * 4095 + 3329) / 2) = 13949, including
  * cached operands. Both |a+b| and |b-a| are at most 27898.
- * Keep the full-domain schedule on unmeasured targets and on
- * AArch64 Clang, where the narrower schedule costs more. */
+ * Keep the existing scalar schedule for targets without SIMD. */
 static inline void qpn_peer_inverse(int16_t p[256])
 {
-#if defined(QPN_PEER_SSE2)
+#if defined(QPN_PEER_SSE2) || defined(QPN_PEER_NEON)
     qpn_peer_stage_eight(p, 2, 1, 0);
     qpn_peer_stage_eight(p, 4, 1, 0);
     qpn_peer_stage_eight(p, 8, 1, 1);

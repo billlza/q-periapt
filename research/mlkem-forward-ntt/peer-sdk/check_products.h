@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: Apache-2.0 OR MIT
  * Included within the ML-KEM-768 single-compilation unit for tests only. */
-#if defined(QPN_PEER_SSE2)
+#if defined(QPN_PEER_SSE2) || defined(QPN_PEER_NEON)
 static int qpn_check_products(void)
 {
     mlk_polymat matrix;
