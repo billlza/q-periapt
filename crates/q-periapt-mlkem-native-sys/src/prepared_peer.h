@@ -312,27 +312,32 @@ static void qpn_public_matrix(mlk_polymat *out, const uint8_t rho[32])
 static int qpn_public_expand(mlk_polymat *matrix, mlk_polyvec *public_vector,
                              uint8_t digest[32], const uint8_t pk[1184])
 {
-#if defined(QPN_BATCH_PUBLIC_MATRIX) && !defined(__clang__)
-    /* Unpack four 12-bit public coefficients into four 16-bit lanes.
-     * Separate the two 24-bit pairs, then the two values per pair.
-     * Adding 4096 - 3329 = 767 in each lane cannot carry out of its
-     * 16 bits. Bit 12 detects x >= 3329. Fold before branching. */
-    uint64_t bad = 0;
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_PEER_SSE2)
+    /* Four 24-bit pairs occupy 12 bytes. Place the second six bytes
+     * in the high half, then separate the pairs into 32-bit lanes.
+     * The final load ends four bytes into rho. The masks discard
+     * those bytes before validation and storage. */
+    const __m128i first = _mm_set1_epi64x(0x00ffffff);
+    const __m128i second = _mm_set1_epi64x(0x00ffffff00000000LL);
+    const __m128i low = _mm_set1_epi32(0x00000fff);
+    const __m128i high = _mm_set1_epi32(0x0fff0000);
+    const __m128i limit = _mm_set1_epi16(3328);
+    __m128i bad = _mm_setzero_si128();
     for (unsigned i = 0; i < 3; ++i) {
-        for (unsigned j = 0; j < 64; ++j) {
-            uint64_t x;
-            /* The final load includes two bytes of rho. The masks
-             * discard both before any coefficient is checked or stored. */
-            mlk_memcpy(&x, pk + 384*i + 6*j, 8);
-            const uint64_t pairs = (x & UINT64_C(0xffffff)) |
-                ((x << 8) & UINT64_C(0x00ffffff00000000));
-            const uint64_t lanes = (pairs & UINT64_C(0x00000fff00000fff)) |
-                ((pairs << 4) & UINT64_C(0x0fff00000fff0000));
-            mlk_memcpy(public_vector->vec[i].coeffs + 4*j, &lanes, 8);
-            bad |= lanes + UINT64_C(0x02ff02ff02ff02ff);
+        for (unsigned j = 0; j < 32; ++j) {
+            __m128i x;
+            mlk_memcpy(&x, pk + 384*i + 12*j, 16);
+            const __m128i v = _mm_unpacklo_epi64(x, _mm_srli_si128(x, 6));
+            const __m128i pairs = _mm_or_si128(_mm_and_si128(v, first),
+                _mm_and_si128(_mm_slli_epi64(v, 8), second));
+            const __m128i lanes = _mm_or_si128(_mm_and_si128(pairs, low),
+                _mm_and_si128(_mm_slli_epi32(pairs, 4), high));
+            mlk_memcpy(public_vector->vec[i].coeffs + 8*j, &lanes, 16);
+            /* All lanes are in [0,4095], so signed comparison is exact. */
+            bad = _mm_or_si128(bad, _mm_cmpgt_epi16(lanes, limit));
         }
     }
-    if ((bad & UINT64_C(0x1000100010001000)) != 0) return MLK_ERR_INVALID_PK;
+    if (_mm_movemask_epi8(bad) != 0) return MLK_ERR_INVALID_PK;
 #else
     /* The portable 12-bit decode yields values in [0,4095]. The sum
      * with 4096 - 3329 fits 13 bits. Its bit 12 detects x >= 3329.
