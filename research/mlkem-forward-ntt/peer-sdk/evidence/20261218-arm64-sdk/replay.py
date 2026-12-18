@@ -190,10 +190,13 @@ def integrated(z,m,records,run):
     def rev(key):
         require(z.read(key).decode().splitlines()==[m['sha'],tree],key)
     job='qualify' if m['name'].startswith('sdk-peers-') else 'compact'
-    require(sum(t['name']==job+' (ubuntu-24.04-arm)' and t['conclusion']=='success' for t in run['jobs'])==1,job)
+    arm='-arm-' in m['name']
+    clang='clang-23' in m['name']
+    title='clang-23' if clang else job+(' (ubuntu-24.04-arm)' if arm else ' (ubuntu-24.04)')
+    require(sum(t['name']==title and t['conclusion']=='success' for t in run['jobs'])==1,title)
     if m['name'].startswith('peer-flow-'):
-        for profile in ('arm-native','arm-musl'):
-            pre=profile+'/peer-flow/'
+        for profile in (('arm-native','arm-musl') if arm else ('clang-23',) if clang else ('gcc',)):
+            pre='' if clang else profile+'/peer-flow/'
             rev(pre+'revisions.txt')
             r=guard(Subdir(z,pre),m)
             require(r['profile']==profile,profile)
@@ -216,7 +219,7 @@ def integrated(z,m,records,run):
             p.write_bytes(sub.read('verify.log'))
             independent_result=runpy.run_path(str(root/'flow/reference.py'))['verify'](p)
         require(json.loads(z.read('bounded/independent.log'))==independent_result,'public ladder')
-        records['compact'].append(dict(artifact=m['id'],unmodified_rejections=128,**independent_result))
+        records['compact'].append(dict(artifact=m['id'],job=title,unmodified_rejections=128,**independent_result))
     elif m['name'].startswith('sdk-peers-'):
         rev('revisions.txt')
         require(z.read('portable.log').decode().splitlines().count('NEON portable peer')==4,'NEON executions')
@@ -235,6 +238,33 @@ def integrated(z,m,records,run):
         raise ValueError(m)
 
 
+def binary_ct(z,m,records,run):
+    check_sha(z,'SHA256SUMS')
+    env=z.read('environment.txt').decode().splitlines()
+    require(env[:4]==['commit='+m['sha'],'tree=922a973cfd63d06469b1a5319d3e9ec22c31959e','run='+str(m['run']),'attempt=1'],'binary CT identity')
+    scope=dict(line.split('=',1) for line in z.read('scope.txt').decode().splitlines())
+    arch=scope['gate']
+    require(arch in ('aarch64-native','x86_64-portable') and arch in m['name'],arch)
+    require(scope['scope']=='ct_eq,ct_select32,ContextBound,ML-KEM-512/768/1024-expanded-decapsulation',scope)
+    require(scope['excluded']=='PreparedPeer-encapsulation,Compact-X25519',scope)
+    require(z.read('result.txt').decode().strip()=='BINARY_CT_PASS '+arch,arch)
+    require(sum(t['name']==f'Binary CT [{arch}]' and t['conclusion']=='success' for t in run['jobs'])==1,arch)
+    def summary(log,n):
+        require(log.count('ERROR SUMMARY:')==1 and
+                f'ERROR SUMMARY: {n} errors from {n} contexts (suppressed: 0 from 0)' in log,arch)
+    comp=z.read('composition.log').decode()
+    require('ct_verify: exercised the constant-time paths' in comp,arch)
+    summary(comp,0)
+    for k in (512,768,1024):
+        for mode in ('control','probe'):
+            log=z.read(f'{mode}-{k}.log').decode()
+            require(f'ct_decaps_gap {k} {mode}' in log and 'MLKEM_ACTIVE_IMPLEMENTATION='+scope['implementation'] in log,mode)
+            summary(log,int(mode=='control'))
+            if mode=='probe': require('over valid and invalid ciphertexts' in log,k)
+        records['decapsulation'].append(dict(artifact=m['id'],arch=arch,provider=scope['implementation'],
+            mlkem=k,control=1,probe=0,composition=0,suppressed=0))
+
+
 def replay():
     manifest=json.loads((root/'manifest.json').read_text())
     records=defaultdict(list)
@@ -249,6 +279,10 @@ def replay():
             require(z.testzip() is None and len(z.namelist())==len(set(z.namelist())),path)
             if m.get('incomplete'):
                 print('CHECKSUM ONLY',m['id'],m['incomplete'])
+                continue
+            if m['label']=='prbin':
+                binary_ct(z,m,records,run)
+                print('PASS BINARY CT',m['id'],m['name'])
                 continue
             if m['label']=='prarm':
                 integrated(z,m,records,run)
@@ -277,6 +311,9 @@ def replay():
             print('PASS',m['id'],m['name'])
     for pr in records['integrated_binary']:
         prior,=[r for r in records['binary'] if r['profile']==pr['profile']]
+        pr['prior_hashes_match']=all(pr[k]==prior[k] for k in ('archive_sha256','consumer_sha256','probe_sha256'))
+        if not pr['profile'].startswith('arm-'):
+            continue
         for key in ('archive_sha256','consumer_sha256','probe_sha256'):
             require(pr[key]==prior[key],(key,pr['profile']))
         require({prior['host'],pr['host']}=={'Neoverse-N2','Neoverse-V3'},pr['host'])

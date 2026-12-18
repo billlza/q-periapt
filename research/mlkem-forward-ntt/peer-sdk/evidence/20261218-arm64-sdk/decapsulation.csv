@@ -1,0 +1,4 @@
+artifact,arch,provider,mlkem,control,probe,composition,suppressed
+17180419985,aarch64-native,mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar,512,1,0,0,0
+17180419985,aarch64-native,mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar,768,1,0,0,0
+17180419985,aarch64-native,mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar,1024,1,0,0,0

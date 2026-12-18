@@ -47,3 +47,9 @@ The early Rust libtest serial format puts the test prefix on the first BOUND lin
 `native_providers.csv` reports a separate comparison on GNU native Arm. The same Q-Periapt SDK workload uses alternative ML-KEM providers. Lower elapsed time here compares provider choices within one build. It does not quantify the NEON change or compare complete competing SDK products. The SDK job does not record a CPU model. Do not infer one from a separate job.
 
 `compact.csv` covers the bounded Compact arithmetic probe. Its test builds and marked boundary are described in the repository under `compact-dataflow`. Replay checks the active control and zero-error result, hashes the archived probe, and recomputes 1,024 unique public point/scalar results on 64 points using the independent integer reference. The separate functional test checks 1,024 matches and 128 unchanged rejected outputs. This scope excludes the Full table and the rest of the application.
+
+## Additional checks
+
+`processes.csv` exposes four process pairings for each repetition and workload. Each pXY column is the median matched reduction for baseline process X and candidate process Y. The last two columns report their minimum and maximum. They help distinguish a process-specific variation from a repeatable change. These pairings reuse blocks. No rows were discarded or reweighted after observing their timing.
+
+`decapsulation.csv` rechecks the separately maintained PR Binary CT artifacts. The replay requires a matching merge-preview tree, active provider, exact recorded scope, a successful composition log and a working positive control for each of the three ML-KEM parameter sets. It checks both valid and invalid ciphertext test records. The file `flow/ctstats-excerpt.log` records the separate three-test CI command for implicit rejection and statistical helper tests. Those tests ran as unit tests. No new timing leakage experiment is inferred from them.

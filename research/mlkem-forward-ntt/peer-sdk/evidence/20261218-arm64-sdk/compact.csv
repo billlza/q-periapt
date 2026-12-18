@@ -1,2 +1,3 @@
-artifact,unmodified_rejections,count,points,digest
-17180273462,128,1024,64,eac3e5fbd9d9041ffcbb32a2833f94dc55f45eb82f8250ce6f9bf0608f6d13b4
+artifact,job,unmodified_rejections,count,points,digest
+17180273462,compact (ubuntu-24.04-arm),128,1024,64,eac3e5fbd9d9041ffcbb32a2833f94dc55f45eb82f8250ce6f9bf0608f6d13b4
+17182407953,compact (ubuntu-24.04),128,1024,64,eac3e5fbd9d9041ffcbb32a2833f94dc55f45eb82f8250ce6f9bf0608f6d13b4

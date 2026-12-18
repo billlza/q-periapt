@@ -185,27 +185,31 @@
       },
       {
         "name": "paired (ubuntu-24.04, clang-23, 1, 5ef46f986971e15002765699925d75e06de04ded, 53d133970739b3e00c47...",
-        "status": "queued",
+        "status": "completed",
         "id": 154788550280,
-        "conclusion": null
+        "conclusion": "success",
+        "steps": []
       },
       {
         "name": "paired (ubuntu-24.04, clang-18, 2, 5ef46f986971e15002765699925d75e06de04ded, 53d133970739b3e00c47...",
-        "status": "queued",
+        "status": "completed",
         "id": 154788550323,
-        "conclusion": null
+        "conclusion": "success",
+        "steps": []
       },
       {
         "name": "paired (ubuntu-24.04, clang-23, 2, 5ef46f986971e15002765699925d75e06de04ded, 53d133970739b3e00c47...",
-        "status": "queued",
+        "status": "completed",
         "id": 154788550392,
-        "conclusion": null
+        "conclusion": "success",
+        "steps": []
       },
       {
         "name": "paired (ubuntu-24.04, clang-18, 1, 5ef46f986971e15002765699925d75e06de04ded, 53d133970739b3e00c47...",
-        "status": "queued",
+        "status": "completed",
         "id": 154788550430,
-        "conclusion": null
+        "conclusion": "success",
+        "steps": []
       },
       {
         "name": "paired (ubuntu-24.04-arm, musl-gcc, 1, 53d133970739b3e00c47201d49ad02711e801219, 50d7a926cd903528...",
@@ -269,9 +273,10 @@
     "jobs": [
       {
         "name": "compact (ubuntu-24.04)",
-        "status": "queued",
+        "status": "completed",
         "id": 154789951499,
-        "conclusion": null
+        "conclusion": "success",
+        "steps": []
       },
       {
         "name": "clang-23",
@@ -293,9 +298,10 @@
       },
       {
         "name": "qualify (ubuntu-24.04)",
-        "status": "queued",
+        "status": "in_progress",
         "id": 154789951897,
-        "conclusion": null
+        "conclusion": null,
+        "steps": []
       },
       {
         "name": "compact (ubuntu-24.04-arm)",
@@ -322,6 +328,210 @@
         "status": "queued",
         "id": 154789952278,
         "conclusion": null
+      }
+    ]
+  },
+  "prbin": {
+    "commit": "c1e99bd8daf9fe73d23f97e84c64bc32084b333b",
+    "run": 50191563525,
+    "jobs": [
+      {
+        "name": "rust-publish-contract",
+        "status": "completed",
+        "id": 154789952969,
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "name": "sidechannel",
+        "status": "completed",
+        "id": 154789953192,
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "name": "abi2-linux-package (ubuntu-22.04, x86_64-unknown-linux-gnu)",
+        "status": "completed",
+        "id": 154789953205,
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "name": "Binary CT [aarch64-native]",
+        "status": "completed",
+        "id": 154789953207,
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "name": "no_std",
+        "status": "completed",
+        "id": 154789953221,
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "name": "cross-compiler (beta)",
+        "status": "completed",
+        "id": 154789953229,
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "name": "cross (wasm32-unknown-unknown)",
+        "status": "completed",
+        "id": 154789953248,
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "name": "windows",
+        "status": "completed",
+        "id": 154789953252,
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "name": "cross-compiler (stable)",
+        "status": "in_progress",
+        "id": 154789953314,
+        "conclusion": null,
+        "steps": []
+      },
+      {
+        "name": "proverif-proof",
+        "status": "completed",
+        "id": 154789953326,
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "name": "check",
+        "status": "completed",
+        "id": 154789953327,
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "name": "cross (riscv64gc-unknown-linux-gnu)",
+        "status": "queued",
+        "id": 154789953346,
+        "conclusion": null
+      },
+      {
+        "name": "bindings-android-aar",
+        "status": "in_progress",
+        "id": 154789953354,
+        "conclusion": null,
+        "steps": []
+      },
+      {
+        "name": "abi2-linux-package (ubuntu-22.04-arm, aarch64-unknown-linux-gnu)",
+        "status": "completed",
+        "id": 154789953356,
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "name": "audit",
+        "status": "queued",
+        "id": 154789953391,
+        "conclusion": null
+      },
+      {
+        "name": "bindings-wasm",
+        "status": "queued",
+        "id": 154789953410,
+        "conclusion": null
+      },
+      {
+        "name": "feature-fence",
+        "status": "in_progress",
+        "id": 154789953432,
+        "conclusion": null,
+        "steps": []
+      },
+      {
+        "name": "continuity-spqr-reference (macos-15)",
+        "status": "queued",
+        "id": 154789953439,
+        "conclusion": null
+      },
+      {
+        "name": "abi2-windows-package-2022",
+        "status": "completed",
+        "id": 154789953442,
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "name": "msrv",
+        "status": "queued",
+        "id": 154789953444,
+        "conclusion": null
+      },
+      {
+        "name": "transport",
+        "status": "completed",
+        "id": 154789953452,
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "name": "formal-easycrypt",
+        "status": "queued",
+        "id": 154789953460,
+        "conclusion": null
+      },
+      {
+        "name": "standard-tls-interop",
+        "status": "completed",
+        "id": 154789953489,
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "name": "bindings-swift",
+        "status": "queued",
+        "id": 154789953526,
+        "conclusion": null
+      },
+      {
+        "name": "cross (aarch64-unknown-linux-gnu)",
+        "status": "queued",
+        "id": 154789953527,
+        "conclusion": null
+      },
+      {
+        "name": "x86-avx2-candidate",
+        "status": "queued",
+        "id": 154789953538,
+        "conclusion": null
+      },
+      {
+        "name": "Binary CT [x86_64-portable]",
+        "status": "queued",
+        "id": 154789953550,
+        "conclusion": null
+      },
+      {
+        "name": "cross (x86_64-unknown-linux-gnu)",
+        "status": "queued",
+        "id": 154789953552,
+        "conclusion": null
+      },
+      {
+        "name": "fuzz",
+        "status": "queued",
+        "id": 154789953612,
+        "conclusion": null
+      },
+      {
+        "name": "bindings-kotlin",
+        "status": "completed",
+        "id": 154789953649,
+        "conclusion": "success",
+        "steps": []
       }
     ]
   }

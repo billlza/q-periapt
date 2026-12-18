@@ -1,0 +1,5 @@
+2026-12-18T00:45:40.9062012Z cargo test -p q-periapt-ctstats --locked
+2026-12-18T00:46:01.1236225Z test tests::mlkem_implicit_rejection_no_error_oracle ... ok
+2026-12-18T00:46:01.1236861Z test tests::welch_t_zero_for_identical ... ok
+2026-12-18T00:46:01.1247870Z test tests::hybrid_decaps_no_error_on_invalid_ct ... ok
+2026-12-18T00:46:01.1248515Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

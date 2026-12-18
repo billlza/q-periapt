@@ -25,6 +25,7 @@ def analyze():
     with (root/'sdk.csv').open() as f:
         sdk=list(csv.DictReader(f))
     trials=[]
+    processes=[]
     spread=[]
     by_group=defaultdict(list)
     journal={}
@@ -36,6 +37,21 @@ def analyze():
                 with replay.redirect_stdout(io.StringIO()):
                     replay.rules['replay'](mem)
                 journal[ident]=list(csv.DictReader(io.StringIO(mem.out['paired.csv'])))
+                for rep in range(2):
+                    raw={s:replay.rules['read'](mem/str(rep)/(s+'.log'),replay.QPN) for s in 'AaBb'}
+                    for task in replay.rules['model']['CASES']:
+                        keys=[k for k in raw['A'] if k.split(',')[0]==task]
+                        if len(keys)!=64:
+                            raise ValueError('process blocks')
+                        def pct(a,b):
+                            return round(median(100*(1-raw[b][k][0]/raw[a][k][0]) for k in keys),6)
+                        medians={s:round(median(raw[s][k][0] for k in keys),6) for s in 'AaBb'}
+                        pairs=[pct(a,b) for a in 'Aa' for b in 'Bb']
+                        processes.append(dict(artifact=ident,host=row['host'],job=row['job'],replay_only=row['replay_only'],
+                            rep=rep,case=task,base_0=medians['A'],base_1=medians['a'],
+                            new_0=medians['B'],new_1=medians['b'],repeat_a=pct('A','a'),repeat_b=pct('B','b'),
+                            p00=pairs[0],p01=pairs[1],p10=pairs[2],p11=pairs[3],
+                            min_pair=min(pairs),max_pair=max(pairs)))
         rows=[x for x in journal[ident] if x['case']==row['case']]
         if len(rows)!=128:
             raise ValueError(row)
@@ -75,6 +91,7 @@ def analyze():
                 min_normalized=min(r['normalized'] for r in rs),max_normalized=max(r['normalized'] for r in rs),
                 positive=sum(r['saving']>0 for r in rs),all_strata_positive=sum(r['min_stratum']>0 for r in rs),
                 min_p95_reduction=min(r['p95_reduction'] for r in rs),max_p95_reduction=max(r['p95_reduction'] for r in rs)))
+    save('processes',processes)
     save('matched',trials)
     save('spread',spread)
     save('groups',summary)
