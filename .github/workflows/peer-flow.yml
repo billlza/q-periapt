@@ -1,0 +1,64 @@
+name: Qualify the Cargo release ML-KEM archives with public fixtures
+on:
+  push:
+    branches: [research/030-archive-flow-3faea8c1]
+permissions:
+  contents: read
+jobs:
+  archive-flow:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { host: ubuntu-24.04, profile: gcc }
+          - { host: ubuntu-24.04, profile: clang-23 }
+          - { host: ubuntu-24.04-arm, profile: arm-musl }
+          - { host: ubuntu-24.04-arm, profile: arm-native }
+    name: Archive flow (${{ matrix.profile }})
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 30
+    env:
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Provision the Memcheck runtime and client headers
+        run: bash artifact/ci_apt.sh -n -t 900 valgrind musl-tools
+      - name: Install the signed LLVM 23 toolchain alongside Clang 18
+        if: matrix.profile == 'clang-23'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --retry 4 --fail --silent --show-error --location https://apt.llvm.org/llvm-snapshot.gpg.key -o llvm.asc
+          test "$(gpg --batch --show-keys --with-colons llvm.asc | awk -F: '$1=="pub"{pub=1;next} $1=="fpr" && pub{print $10;pub=0}')" = 6084F3CF814B57C1CF12EFD515CF4D18AF4F7421
+          sudo install -m 0644 llvm.asc /usr/share/keyrings/qp-llvm.asc
+          echo 'deb [arch=amd64 signed-by=/usr/share/keyrings/qp-llvm.asc] https://apt.llvm.org/noble/ llvm-toolchain-noble-23 main' | sudo tee /etc/apt/sources.list.d/qp-llvm.list
+          sudo apt-get -o Acquire::Retries=4 -o Dir::Etc::sourcelist=sources.list.d/qp-llvm.list -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0 -o APT::Update::Error-Mode=any update
+          sudo apt-get -o Acquire::Retries=4 -y --no-install-recommends install clang-23 libclang-rt-23-dev
+          clang-18 --version
+          clang-23 --version
+      - name: Check the release receipt, direct and prepared ML-KEM archive paths
+        run: bash research/mlkem-forward-ntt/peer-sdk/archive-dataflow/run.sh "${{ matrix.profile }}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: peer-flow-${{ matrix.profile }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/peer-flow/*.txt
+            ${{ runner.temp }}/peer-flow/*.sha256
+            ${{ runner.temp }}/peer-flow/*.log
+            ${{ runner.temp }}/peer-flow/SHA256SUMS
+          retention-days: 90
+          if-no-files-found: error
