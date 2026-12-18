@@ -1,25 +1,102 @@
+"""Validate and summarize the prepared-peer setup benchmark."""
+import argparse
 from pathlib import Path
+import re
 from statistics import median
-import sys
-from csv import reader
-names=dict(pq=64,digest=64,x25519=64,warm=64,two=2,short=8,medium=32,long=128,extended=512)
 
-def check(path,seed):
-    rows=[r for r in reader(Path(path).read_text().splitlines()) if r and r[0]=="QP_ROW"]
-    if len(rows)!=len(names)*32:
-        raise ValueError("missing experiment rows")
-    count=0
-    for name,n in names.items():
-        v=[r for r in rows if r[2]==name]
-        if sorted(int(r[4]) for r in v)!=list(range(32)) or sorted(r[5] for r in v)!=["false"]*16+["true"]*16:
-            raise ValueError("unbalanced experiment")
-        if not all(len(r)==8 and int(r[1])==seed and int(r[3])==n and min(int(r[6]),int(r[7]))>0 for r in v):
-            raise ValueError("wrong seed, calls or elapsed time")
-        x,y=([int(r[k])/1000/n for r in v] for k in [6,7])
-        q=[100*(1-b/a) for a,b in zip(x,y)]
-        cuts=[median(p for p,r in zip(q,v) if r[5]==s) for s in ["false","true"]]
-        print(seed,name,n,*[round(t,3) for t in (median(x),median(y),median(q),*cuts)],sum(t>0 for t in q))
-        count+=n*32
-    return count
-if __name__=="__main__":
-    print("Matched pairs",sum(check(f"{sys.argv[1]}-{seed}.log",seed) for seed in (203040,203041)))
+CASES = dict(pq=64, digest=64, x25519=64, warm=64, two=2, short=8, medium=32, long=128, extended=512)
+TABLE_BYTES = {"Compact": 20480, "Full": 30720}
+BACKENDS = {
+    "ubuntu-24.04": "mlkem-native-2.1.0/portable-c",
+    "ubuntu-24.04-arm": "mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar",
+    "macos-26": "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a",
+}
+PREFIX = "test tests::prepared_peer_measurements ... "
+MASK64 = (1 << 64) - 1
+
+
+def schedule(seed):
+    # Mirror the u64 xorshift and in-place shuffle in prepared_peer_measurements.
+    # Keep the state across cases. A true bit puts the right side first.
+    order = seed
+    for case, n in CASES.items():
+        sides = [True]*16 + [False]*16
+        for i in range(31, 0, -1):
+            order ^= (order << 13) & MASK64
+            order ^= order >> 7
+            order ^= (order << 17) & MASK64
+            j = order % (i+1)
+            sides[i], sides[j] = sides[j], sides[i]
+        for block, first in enumerate(sides):
+            yield case, n, block, str(first).lower()
+
+
+def parse(text, seed, table=None, backend=None):
+    lines = [line for line in text.splitlines() if line]
+    if (len(lines) != 32*len(CASES)+6 or lines[0] != "running 1 test"
+            or not re.fullmatch(r"test result: ok[.] 1 passed; 0 failed; 0 ignored; 0 measured; "
+                                r"[0-9]+ filtered out; finished in [0-9]+(?:[.][0-9]+)?s", lines[-1])):
+        raise ValueError("missing benchmark rows or successful test result")
+    # libtest with one test thread can place the prefix before the first line.
+    if lines[1].startswith(PREFIX):
+        lines[1] = lines[1][len(PREFIX):]
+        success = "ok"
+    else:
+        success = PREFIX + "ok"
+    if lines[-2] != success:
+        raise ValueError("wrong benchmark test")
+    actual = lines[1].removeprefix("QP_TABLE,")
+    if (actual not in TABLE_BYTES or lines[1] != f"QP_TABLE,{actual}"
+            or (table is not None and actual != table)):
+        raise ValueError("unexpected X25519 table")
+    # 6,176 bytes of expanded data plus one provider pointer on these runners.
+    if lines[2] != f"QP_SIZES,6184,{TABLE_BYTES[actual]}":
+        raise ValueError("wrong peer or table storage")
+    provider = lines[3].removeprefix("QP_BACKEND,")
+    if (lines[3] != f"QP_BACKEND,{provider}" or not provider.startswith("mlkem-native-2.1.0/")
+            or provider.endswith("/") or (backend is not None and provider != backend)):
+        raise ValueError("unexpected prepared provider")
+    data = {case: [] for case in CASES}
+    for line, (case, n, block, first) in zip(lines[4:-2], schedule(seed), strict=True):
+        fields = line.split(",")
+        if (len(fields) != 8 or fields[:6] != ["QP_ROW", str(seed), case, str(n), str(block), first]
+                or not all(re.fullmatch("[1-9][0-9]*", x) for x in fields[6:])):
+            raise ValueError(f"wrong row, execution order or elapsed time at {case}/{block}")
+        data[case].append((int(fields[6])/1000/n, int(fields[7])/1000/n, first))
+    return actual, provider, data
+
+
+def summarize(seed, data):
+    for case, n in CASES.items():
+        rows = data[case]
+        x, y, order = zip(*rows)
+        savings = [100*(1-b/a) for a,b in zip(x,y)]
+        cuts = [median(p for p,k in zip(savings,order) if k == c) for c in ("false","true")]
+        metrics = (median(x), median(y), median(savings), *cuts)
+        print(seed, case, n, *(round(t,3) for t in metrics), sum(p>0 for p in savings))
+    return sum(CASES.values())*32
+
+
+def check(path, seed):
+    _, _, data = parse(Path(path).read_text(), seed)
+    return summarize(seed, data)
+
+
+def replay(prefix, runner=None):
+    table = {name.lower(): name for name in TABLE_BYTES}.get(Path(prefix).name)
+    backend = BACKENDS[runner] if runner is not None else None
+    verified = []
+    for seed in (203040, 203041):
+        text = Path(f"{prefix}-{seed}.log").read_text()
+        table, backend, data = parse(text, seed, table, backend)
+        verified.append((seed, data))
+    # Emit no partial summary if the second seed is inconsistent.
+    print("Matched pairs", sum(summarize(*item) for item in verified))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("prefix", type=Path)
+    parser.add_argument("--runner", choices=BACKENDS)
+    args = parser.parse_args()
+    replay(args.prefix, args.runner)
