@@ -248,11 +248,17 @@ static int check_cbd2_bytes(void)
 }
 #endif
 
-#if defined(QPN_PEER_SSE2)
+#if defined(QPN_PEER_SSE2) || defined(QPN_PEER_NEON)
 static int check_eight_lanes(void)
 {
     int16_t a[8], b[8], out[8];
+#if defined(QPN_PEER_NEON)
+    int16x8_t x, z, y;
+    puts("NEON portable peer");
+#else
     __m128i x, z, y;
+    puts("SSE2 portable peer");
+#endif
     for (int32_t v = -20000; v <= 20000; v += 8) {
         for (unsigned j = 0; j < 8; ++j)
             a[j] = (int16_t)(v == 20000 ? v : v + (int32_t)j);
@@ -302,14 +308,14 @@ static int check_eight_lanes(void)
             REQUIRE(memcmp(p, ref, sizeof(p)) == 0);
         }
     }
-    puts("PASS SSE2: 40001 centered inputs, 257 x 65536 products, 260 x 7 forward layers");
+    puts("PASS SIMD: 40001 centered inputs, 257 x 65536 products, 260 x 7 forward layers");
     return 0;
 }
 #endif
 
 int main(void)
 {
-#if defined(QPN_PEER_SSE2)
+#if defined(QPN_PEER_SSE2) || defined(QPN_PEER_NEON)
     REQUIRE(check_eight_lanes() == 0);
     REQUIRE(qpn_check_products() == 0);
     puts("PASS 4096 x 4 x 256 exact dot-product coefficients and inverse bounds");
