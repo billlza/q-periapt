@@ -15,6 +15,17 @@
 #error This implementation requires the portable coefficient order
 #endif
 
+/* For a 12-bit candidate the 32-bit difference has its top bit
+ * set exactly when x < 3329. Both forms consume only public data. */
+static inline unsigned qpn_public_accept(unsigned x)
+{
+#if defined(QPN_PEER_SSE2) && !defined(__clang__)
+    return (uint32_t)(x - 3329u) >> 31;
+#else
+    return (unsigned)(x < 3329u);
+#endif
+}
+
 /* Public SHAKE128 matrix expansion for one-shot and prepared ML-KEM-768.
  * Eight consecutive candidates can write at most eight coefficients.
  * A rejected value is overwritten at the next store. Only the accepted
@@ -47,21 +58,21 @@ static unsigned qpn_collect_public(int16_t r[256], unsigned n, const uint8_t *s,
         const unsigned x7 = ((unsigned)((uint32_t)s[10] | ((uint32_t)s[11] << 8)) >> 4);
 #endif
         r[n] = (int16_t)x0;
-        n += (unsigned)(x0 < 3329u);
+        n += qpn_public_accept(x0);
         r[n] = (int16_t)x1;
-        n += (unsigned)(x1 < 3329u);
+        n += qpn_public_accept(x1);
         r[n] = (int16_t)x2;
-        n += (unsigned)(x2 < 3329u);
+        n += qpn_public_accept(x2);
         r[n] = (int16_t)x3;
-        n += (unsigned)(x3 < 3329u);
+        n += qpn_public_accept(x3);
         r[n] = (int16_t)x4;
-        n += (unsigned)(x4 < 3329u);
+        n += qpn_public_accept(x4);
         r[n] = (int16_t)x5;
-        n += (unsigned)(x5 < 3329u);
+        n += qpn_public_accept(x5);
         r[n] = (int16_t)x6;
-        n += (unsigned)(x6 < 3329u);
+        n += qpn_public_accept(x6);
         r[n] = (int16_t)x7;
-        n += (unsigned)(x7 < 3329u);
+        n += qpn_public_accept(x7);
         s += 12;
         bytes -= 12;
     }
@@ -69,10 +80,10 @@ static unsigned qpn_collect_public(int16_t r[256], unsigned n, const uint8_t *s,
         unsigned a = (unsigned)s[0] | (((unsigned)s[1] & 15u) << 8);
         unsigned b = ((unsigned)s[1] >> 4) | ((unsigned)s[2] << 4);
         r[n] = (int16_t)a;
-        n += (unsigned)(a < 3329u);
+        n += qpn_public_accept(a);
         if (n == 256) break;
         r[n] = (int16_t)b;
-        n += (unsigned)(b < 3329u);
+        n += qpn_public_accept(b);
         bytes -= 3;
         s += 3;
     }
@@ -301,6 +312,28 @@ static void qpn_public_matrix(mlk_polymat *out, const uint8_t rho[32])
 static int qpn_public_expand(mlk_polymat *matrix, mlk_polyvec *public_vector,
                              uint8_t digest[32], const uint8_t pk[1184])
 {
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && !defined(__clang__)
+    /* Unpack four 12-bit public coefficients into four 16-bit lanes.
+     * Separate the two 24-bit pairs, then the two values per pair.
+     * Adding 4096 - 3329 = 767 in each lane cannot carry out of its
+     * 16 bits. Bit 12 detects x >= 3329. Fold before branching. */
+    uint64_t bad = 0;
+    for (unsigned i = 0; i < 3; ++i) {
+        for (unsigned j = 0; j < 64; ++j) {
+            uint64_t x;
+            /* The final load includes two bytes of rho. The masks
+             * discard both before any coefficient is checked or stored. */
+            mlk_memcpy(&x, pk + 384*i + 6*j, 8);
+            const uint64_t pairs = (x & UINT64_C(0xffffff)) |
+                ((x << 8) & UINT64_C(0x00ffffff00000000));
+            const uint64_t lanes = (pairs & UINT64_C(0x00000fff00000fff)) |
+                ((pairs << 4) & UINT64_C(0x0fff00000fff0000));
+            mlk_memcpy(public_vector->vec[i].coeffs + 4*j, &lanes, 8);
+            bad |= lanes + UINT64_C(0x02ff02ff02ff02ff);
+        }
+    }
+    if ((bad & UINT64_C(0x1000100010001000)) != 0) return MLK_ERR_INVALID_PK;
+#else
     /* The portable 12-bit decode yields values in [0,4095]. The sum
      * with 4096 - 3329 fits 13 bits. Its bit 12 detects x >= 3329.
      * Fold all coefficients before branching. The last 32 bytes are rho. */
@@ -312,6 +345,7 @@ static int qpn_public_expand(mlk_polymat *matrix, mlk_polyvec *public_vector,
         }
     }
     if ((bad >> 12) != 0) return MLK_ERR_INVALID_PK;
+#endif
 #if defined(QPN_BATCH_PUBLIC_MATRIX)
     qpn_matrix_and_hash(matrix, digest, pk);
 #else

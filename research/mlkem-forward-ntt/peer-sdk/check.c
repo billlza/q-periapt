@@ -198,6 +198,31 @@ static int check_public_collector(void)
             }
         }
     }
+    /* Rotate the full input domain through both the eight-candidate
+     * loop and the two-candidate tail. Compare the accepted prefix. */
+    for (unsigned x = 0; x < 4096; ++x) {
+        uint8_t stream[12];
+        int16_t dst[256];
+        for (unsigned j = 0; j < 4; ++j) {
+            const uint32_t a = (x + 2*j) & 4095u;
+            const uint32_t b = (x + 2*j + 1) & 4095u;
+            const uint32_t pair = a | (b << 12);
+            for (unsigned k = 0; k < 3; ++k) stream[3*j+k] = (uint8_t)(pair >> (8*k));
+        }
+        for (unsigned bytes = 3; bytes <= 12; bytes += 9) {
+            const unsigned len = qpn_collect_public(dst, 0, stream, bytes);
+            unsigned n = 0;
+            for (unsigned j = 0; j < 2*(bytes/3); ++j) {
+                const unsigned value = (x + j) & 4095u;
+                if (value < 3329) {
+                    REQUIRE(n < len && dst[n] == (int16_t)value);
+                    ++n;
+                }
+            }
+            REQUIRE(len == n);
+        }
+    }
+    puts("PASS 4096 public candidates at every bulk and tail position");
     puts("PASS 256 masks x 257 start positions x 13 byte counts");
     return 0;
 }
@@ -238,6 +263,42 @@ static int check_public_hash_stream(void)
         if (i < 1184) key[i] ^= 1u;
     }
     puts("PASS 1184 single-byte changes and three rows with public rejection tails");
+    return 0;
+}
+
+/* Rotate all 3329 valid values through each public coefficient. Vary
+ * input alignment and keep the first two rho bytes at 0xff. For every
+ * noncanonical value, probe each position in the final four lanes. */
+static int check_public_lanes(void)
+{
+    uint8_t storage[1184 + 15], prepared[6176], reference[6176];
+    for (unsigned x = 0; x < 3329; ++x) {
+        uint8_t *key = storage + x % 16;
+        memset(key + 1152, 0xff, 32);
+        for (unsigned j = 0; j < 384; ++j) {
+            const uint32_t a = (x + 2*j) % 3329u;
+            const uint32_t b = (x + 2*j + 1) % 3329u;
+            const uint32_t pair = a | (b << 12);
+            for (unsigned k = 0; k < 3; ++k) key[3*j+k] = (uint8_t)(pair >> (8*k));
+        }
+        REQUIRE(QPN_MLKEM_BRIDGE(768_prepare_peer)(prepared, key) == 0);
+        qpn_reference_expand(reference, key);
+        REQUIRE(memcmp(prepared, reference, sizeof(prepared)) == 0);
+    }
+    memset(storage, 0, sizeof(storage));
+    memset(reference, 0xa5, sizeof(reference));
+    memset(prepared, 0xa5, sizeof(prepared));
+    for (unsigned x = 3329; x < 4096; ++x) {
+        for (unsigned j = 0; j < 4; ++j) {
+            uint8_t *p = storage + 1146 + 3*(j/2);
+            const uint32_t pair = (uint32_t)x << (12*(j%2));
+            for (unsigned k = 0; k < 3; ++k) p[k] = (uint8_t)(pair >> (8*k));
+            REQUIRE(QPN_MLKEM_BRIDGE(768_prepare_peer)(prepared, storage) == -4);
+            REQUIRE(memcmp(prepared, reference, sizeof(prepared)) == 0);
+            memset(p, 0, 3);
+        }
+    }
+    puts("PASS 3329 values at all 768 public positions and 767 rejections per final lane");
     return 0;
 }
 
@@ -427,6 +488,7 @@ int main(void)
     REQUIRE(check_public_collector() == 0);
     REQUIRE(check_public_expansion() == 0);
     REQUIRE(check_public_hash_stream() == 0);
+    REQUIRE(check_public_lanes() == 0);
     REQUIRE(check_encoded_boundaries() == 0);
     REQUIRE(check_compression() == 0);
     int16_t p[256];
