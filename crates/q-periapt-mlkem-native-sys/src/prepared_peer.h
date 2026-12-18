@@ -310,7 +310,7 @@ static int qpn_public_expand(mlk_polymat *matrix, mlk_polyvec *public_vector,
  * twiddle order match the portable ML-KEM-768 transform. */
 static inline void qpn_peer_forward_stage(int16_t p[256], unsigned len)
 {
-#if defined(QPN_PEER_SSE2)
+#if defined(QPN_PEER_SSE2) || defined(QPN_PEER_NEON)
     qpn_peer_stage_eight(p, len, 0, 0);
 #else
     for (unsigned i = 0; i < 128u / len; ++i) {
@@ -534,6 +534,56 @@ static void qpn_peer_products(mlk_polyvec *u, mlk_poly *v, const mlk_polymat *ma
         qpn_peer_dot_eight(v->coeffs, pk, i, e[0], e[1], e[2], o[0], o[1], o[2]);
     }
 }
+#elif defined(QPN_PEER_NEON)
+/* Deinterleave eight coefficient pairs per vector. The four public
+ * rows share r0, r1 and z*r1/R. Accumulate six products in each
+ * signed 32-bit lane (6*4095*32768 < 2^31). The low word determines
+ * the Montgomery correction, whose upper word is SQDMULH >> 1. */
+static inline int16x8_t qpn_peer_finish(int32x4_t l, int32x4_t h)
+{
+    const int16x8_t x = vreinterpretq_s16_s32(l), y = vreinterpretq_s16_s32(h);
+    const uint16x8_t low = vreinterpretq_u16_s16(vuzp1q_s16(x, y));
+    const int16x8_t t = vreinterpretq_s16_u16(vmulq_n_u16(low, 62209u));
+    return vsubq_s16(vuzp2q_s16(x, y), vshrq_n_s16(vqdmulhq_n_s16(t, 3329), 1));
+}
+
+static void qpn_peer_products(mlk_polyvec *u, mlk_poly *v, const mlk_polymat *matrix,
+                              const mlk_polyvec *pk, const mlk_polyvec *r)
+{
+    for (unsigned i = 0; i < 256; i += 16) {
+        const int16x4_t roots = vld1_s16(mlk_zetas + 64 + i/4);
+        const int16x4x2_t pairs = vzip_s16(roots, vneg_s16(roots));
+        const int16x8_t z = vcombine_s16(pairs.val[0], pairs.val[1]);
+        int16x8_t even[3], odd[3], rotated[3];
+        for (unsigned j = 0; j < 3; ++j) {
+            const int16x8x2_t x = vld2q_s16(&r->vec[j].coeffs[i]);
+            even[j] = x.val[0];
+            odd[j] = x.val[1];
+            rotated[j] = qpn_peer_eight(odd[j], z);
+        }
+        for (unsigned row = 0; row < 4; ++row) {
+            const mlk_polyvec *a = row < 3 ? &matrix->vec[row] : pk;
+            mlk_poly *dst = row < 3 ? &u->vec[row] : v;
+            int32x4_t el = vdupq_n_s32(0), eh = el, ol = el, oh = el;
+            for (unsigned j = 0; j < 3; ++j) {
+                const int16x8x2_t x = vld2q_s16(&a->vec[j].coeffs[i]);
+                const int16x4_t l = vget_low_s16(x.val[0]), h = vget_low_s16(x.val[1]);
+                el = vmlal_s16(el, l, vget_low_s16(even[j]));
+                eh = vmlal_high_s16(eh, x.val[0], even[j]);
+                ol = vmlal_s16(ol, l, vget_low_s16(odd[j]));
+                oh = vmlal_high_s16(oh, x.val[0], odd[j]);
+                el = vmlal_s16(el, h, vget_low_s16(rotated[j]));
+                eh = vmlal_high_s16(eh, x.val[1], rotated[j]);
+                ol = vmlal_s16(ol, h, vget_low_s16(even[j]));
+                oh = vmlal_high_s16(oh, x.val[1], even[j]);
+            }
+            int16x8x2_t result;
+            result.val[0] = qpn_peer_finish(el, eh);
+            result.val[1] = qpn_peer_finish(ol, oh);
+            vst2q_s16(&dst->coeffs[i], result);
+        }
+    }
+}
 #endif
 
 /* Both callers supply aligned public objects and a validated key digest.
@@ -545,7 +595,7 @@ static int qpn_peer_encrypt(uint8_t ct[1088], uint8_t ss[32],
     struct {
         mlk_polyvec r, e1, u;
         mlk_poly v, e2, msg;
-#if !defined(QPN_PEER_SSE2)
+#if !defined(QPN_PEER_SSE2) && !defined(QPN_PEER_NEON)
         mlk_polyvec_mulcache cache;
 #endif
         uint8_t input[64], kr[64];
@@ -561,7 +611,7 @@ static int qpn_peer_encrypt(uint8_t ct[1088], uint8_t ss[32],
     MLK_ADD_PARAM_SET(mlk_enc_getnoise_eta1_eta2)(&w.r, &w.e1, &w.e2, w.kr + 32);
     mlk_polyvec_ntt(&w.r);
 #endif
-#if defined(QPN_PEER_SSE2)
+#if defined(QPN_PEER_SSE2) || defined(QPN_PEER_NEON)
     qpn_peer_products(&w.u, &w.v, matrix, public_vector, &w.r);
 #else
     mlk_polyvec_mulcache_compute(&w.cache, &w.r);
