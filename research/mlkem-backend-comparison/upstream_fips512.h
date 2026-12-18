@@ -17,7 +17,12 @@
 #if !defined(__ASSEMBLER__)
 #include "keccak_avx512.h"
 #ifdef QPN_COMPARE_RESEARCH_X1
+#ifdef QPN_TEST_KECCAK_REGISTERS
+void qpn_register_x1(uint64_t *state, const uint64_t *constants);
+#define qpn_keccak_avx512_one(state) qpn_register_x1((state), qpn_keccak_round_constants)
+#else
 #include "keccak_x1_avx512.h"
+#endif
 #endif
 #endif
 #else

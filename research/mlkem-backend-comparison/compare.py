@@ -96,6 +96,13 @@ unsigned long observed_keccak_x1_calls(void) { return qpn_compare_keccak_x1_call
                     "-c", str(sys / "src/mlkem_bridge_x86_64_asm.S"), "-o", str(arithmetic)], check=True)
     permutation = sys / "vendor/mlkem-native/src/fips202/native/x86_64/src/keccak_f1600_x4_avx512_asm.S"
     objects = [arithmetic]
+    if "-DQPN_TEST_KECCAK_REGISTERS" in flags:
+        base.require(research_x1, "fixed registers require research x1 and x4")
+        registers = directory / "keccak-registers.o"
+        subprocess.run(["/usr/bin/cc", "-march=x86-64", "-mavx512f", "-mavx512vl", "-mavx512dq",
+                        "-fPIC", "-Wa,--fatal-warnings", "-c", str(HERE / "keccak_registers.S"),
+                        "-o", str(registers)], check=True)
+        objects.append(registers)
     if not scheduled:
         subprocess.run(["/usr/bin/cc", "-march=x86-64", "-mavx512f", "-mavx512vl", "-mavx512dq", "-fPIC",
                         *include_flags, "-DQPN_MLKEM_BUILD_NATIVE_X86_64", '-DMLK_CONFIG_FILE="upstream_config.h"',
@@ -219,7 +226,7 @@ def main():
         parser.error("--x1-schedule requires --schedule to retain all schedule controls")
     identity = base.source_identity()
     comparison_hashes = {str(path.relative_to(ROOT)): sha(path) for path in sorted(HERE.iterdir())
-                         if path.suffix in (".py", ".h")}
+                         if path.suffix in (".py", ".h", ".S")}
     with tempfile.TemporaryDirectory() as temporary:
         directory = Path(temporary)
         flags = base.FLAGS + (["-fsanitize=undefined", "-fno-sanitize-recover=all"] if args.ubsan else [])
@@ -263,7 +270,17 @@ def main():
             implementations.append((xmm_name, xmm))
             names.append(xmm_name)
             library_paths[xmm_name] = xmm_dir / (name + ".so")
-            singles = [(names[3], full_upstream), (fused_name, fused), (xmm_name, xmm)]
+            register_name = "research-register-x1-x4"
+            register_dir = directory / register_name
+            register_dir.mkdir()
+            registers, register_fixture_hash, _ = build_upstream(
+                register_dir, flags + ["-DQPN_TEST_KECCAK_REGISTERS"],
+                full=True, scheduled=True, research_x1=True)
+            implementations.append((register_name, registers))
+            names.append(register_name)
+            library_paths[register_name] = register_dir / (name + ".so")
+            singles = [(names[3], full_upstream), (fused_name, fused), (xmm_name, xmm),
+                       (register_name, registers)]
         report = {"source_identity": identity, "comparison_input_sha256": comparison_hashes,
                   "generated_fixture_sha256": {names[2]: fixture_hash, names[3]: full_fixture_hash},
                   "unchanged_upstream_x4_assembly_sha256": assembly_hash,
@@ -290,6 +307,10 @@ def main():
             report["xmm_build_defines"] = [
                 "QPN_COMPARE_RESEARCH_X1" if flag == "QPN_COMPARE_UPSTREAM_X1" else flag
                 for flag in report["fused_build_defines"]]
+            report["generated_fixture_sha256"][register_name] = register_fixture_hash
+            report["register_build_defines"] = [
+                "QPN_TEST_KECCAK_REGISTERS" if flag == "QPN_TEST_KECCAK_FUSED_THETA" else flag
+                for flag in report["xmm_build_defines"]]
             # Feed the existing scalar oracle four independent x1 calls per group.
             report["keccak_x1_serial_groups_of_four"] = {
                 name: base.check_keccak(SimpleNamespace(keccak_x4=library.keccak_x1_four_serial), avx512=True)
@@ -299,9 +320,11 @@ def main():
             report["research_keccak_four_state_cases"] = {
                 name: base.check_keccak(library, avx512=True)
                 for name, library in implementations
-                if name == names[1] or name in SCHEDULE_VARIANTS or (args.x1_schedule and name in ("research-scheduled-upstream-x1", fused_name, xmm_name))
+                if name == names[1] or name in SCHEDULE_VARIANTS or (args.x1_schedule and name in ("research-scheduled-upstream-x1", fused_name, xmm_name, register_name))
             }
         counters = {}
+        single_counters = {"upstream-avx512-x1", "mixed-upstream-avx512-x1", "fused-upstream-avx512-x1",
+                           "research-xmm-x1", "research-register-x1"}
         if args.ubsan:
             counters = {names[1]: implementations[1][1].observed_keccak_calls,
                         names[2]: upstream.observed_upstream_keccak_calls,
@@ -317,6 +340,8 @@ def main():
                 counters["fused-upstream-avx512-x1"] = fused.observed_keccak_x1_calls
                 counters[xmm_name] = xmm.observed_upstream_keccak_calls
                 counters["research-xmm-x1"] = xmm.observed_keccak_x1_calls
+                counters[register_name] = registers.observed_upstream_keccak_calls
+                counters["research-register-x1"] = registers.observed_keccak_x1_calls
             for counter in counters.values():
                 counter.restype = ctypes.c_ulong
         if args.benchmark:
@@ -337,7 +362,7 @@ def main():
                 for name, counter in counters.items():
                     count = counter() - before[name]
                     base.require(count >= len(vectors[operation]), f"missing {name} calls")
-                    kind = "integrated_keccak_x1_calls" if name in ("upstream-avx512-x1", "mixed-upstream-avx512-x1", "fused-upstream-avx512-x1", "research-xmm-x1") else "integrated_keccak_x4_calls"
+                    kind = "integrated_keccak_x1_calls" if name in single_counters else "integrated_keccak_x4_calls"
                     report.setdefault(kind, {}).setdefault(name, {})[f"{level}-{operation}"] = count
                 if args.benchmark:
                     report["benchmark"]["operations"][f"{level}-{operation}"] = measure(calls, level + n, names)
@@ -346,6 +371,8 @@ def main():
             x4_calls = report["integrated_keccak_x4_calls"]
             base.require(x1_calls["research-xmm-x1"] == x1_calls["fused-upstream-avx512-x1"] and
                          x4_calls[xmm_name] == x4_calls[fused_name], "x1/x4 call counts differ from fused x4 control")
+            base.require(x1_calls["research-register-x1"] == x1_calls["research-xmm-x1"] and
+                         x4_calls[register_name] == x4_calls[xmm_name], "fixed-register x1/x4 call counts differ")
         base.require(base.source_identity()["input_manifest_sha256"] == identity["input_manifest_sha256"],
                      "frozen compiler inputs changed during comparison")
         base.require(comparison_hashes == {path: sha(ROOT / path) for path in comparison_hashes},
