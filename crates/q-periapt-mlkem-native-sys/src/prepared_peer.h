@@ -656,6 +656,23 @@ int QPN_MLKEM_BRIDGE(768_apply_peer)(uint8_t ct[1088], uint8_t ss[32],
 /* Only the baseline build provides the common SHA3-256 entry points.
  * No AVX requirement may leak into the portable caller. */
 #if !defined(QPN_MLKEM_BUILD_NATIVE_X86_64)
+/* The selection depends only on the CPU. BMI1 uses general-purpose
+ * registers and does not require AVX, OSXSAVE or BMI2. */
+#if defined(QPN_MLKEM_PEER_BMI)
+QPN_MLKEM_BRIDGE_HIDDEN void QPN_MLKEM_BRIDGE(peer_permute_bmi)(uint64_t state[25]);
+#endif
+
+static inline void qpn_peer_permute(uint64_t state[25])
+{
+#if defined(QPN_MLKEM_PEER_BMI)
+    if (__builtin_cpu_supports("bmi")) {
+        QPN_MLKEM_BRIDGE(peer_permute_bmi)(state);
+        return;
+    }
+#endif
+    mlk_keccakf1600_permute(state);
+}
+
 QPN_MLKEM_BRIDGE_HIDDEN void QPN_MLKEM_BRIDGE(peer_absorb)(
     uint64_t state[25], unsigned pos, const uint8_t *data, size_t len);
 QPN_MLKEM_BRIDGE_HIDDEN void QPN_MLKEM_BRIDGE(peer_finish)(
@@ -670,7 +687,7 @@ void QPN_MLKEM_BRIDGE(peer_absorb)(uint64_t state[25], unsigned pos,
         data += take;
         len -= take;
         if (pos == 136u) {
-            mlk_keccakf1600_permute(state);
+            qpn_peer_permute(state);
             pos = 0;
         }
     }
@@ -680,7 +697,7 @@ void QPN_MLKEM_BRIDGE(peer_finish)(uint64_t state[25], unsigned pos, uint8_t out
     const uint8_t domain = 0x06, end = 0x80;
     mlk_keccakf1600_xor_bytes(state, &domain, pos, 1);
     mlk_keccakf1600_xor_bytes(state, &end, 135, 1);
-    mlk_keccakf1600_permute(state);
+    qpn_peer_permute(state);
     mlk_keccakf1600_extract_bytes(state, out, 0, 32);
     mlk_zeroize(state, 25 * sizeof(uint64_t));
 }

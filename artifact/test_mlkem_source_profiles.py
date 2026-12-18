@@ -60,7 +60,8 @@ class MlKemSourceProfilesTests(unittest.TestCase):
                     validate_mlkem_avx512_candidate(self.features, self.current, package_version=version)
 
     def test_every_sdk_source_byte_is_closed_including_tests_and_cpu_guard(self) -> None:
-        self.assertEqual(len(self.current), 33)
+        self.assertEqual(len(self.current), 34)
+        self.assertIn("src/peer_bmi.c", self.current)
         self.assertIn("src/aarch64_one_shot.h", self.current)
         self.assertIn("src/portable_one_shot.h", self.current)
         self.assertTrue(any(name.startswith("src/chained/") for name in self.current))
