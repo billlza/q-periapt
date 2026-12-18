@@ -29,9 +29,12 @@
     "jobs": [
       {
         "name": "compare (ubuntu-22.04-arm)",
-        "status": "queued",
+        "status": "completed",
         "id": 154785013258,
-        "conclusion": null
+        "conclusion": "failure",
+        "steps": [
+          "Verify the portable implementation and both load orders"
+        ]
       }
     ]
   },
@@ -61,10 +64,12 @@
     "jobs": [
       {
         "name": "paired (ubuntu-24.04-arm, musl-gcc, 1, 53d133970739b3e00c47201d49ad02711e801219, 3faea8c15ae512dc...",
-        "status": "in_progress",
+        "status": "completed",
         "id": 154781640315,
-        "conclusion": null,
-        "steps": []
+        "conclusion": "failure",
+        "steps": [
+          "Build the two unchanged SDK releases and interleave matching blocks"
+        ]
       },
       {
         "name": "paired (ubuntu-24.04, clang-18, 1, 5ef46f986971e15002765699925d75e06de04ded, 53d133970739b3e00c47...",
@@ -77,27 +82,39 @@
       },
       {
         "name": "paired (ubuntu-24.04, clang-23, 1, 5ef46f986971e15002765699925d75e06de04ded, 53d133970739b3e00c47...",
-        "status": "queued",
+        "status": "completed",
         "id": 154781640722,
-        "conclusion": null
+        "conclusion": "failure",
+        "steps": [
+          "Build the two unchanged SDK releases and interleave matching blocks"
+        ]
       },
       {
         "name": "paired (ubuntu-24.04, clang-18, 2, 5ef46f986971e15002765699925d75e06de04ded, 53d133970739b3e00c47...",
-        "status": "queued",
+        "status": "completed",
         "id": 154781640728,
-        "conclusion": null
+        "conclusion": "failure",
+        "steps": [
+          "Build the two unchanged SDK releases and interleave matching blocks"
+        ]
       },
       {
         "name": "paired (ubuntu-24.04, clang-23, 2, 5ef46f986971e15002765699925d75e06de04ded, 53d133970739b3e00c47...",
-        "status": "queued",
+        "status": "completed",
         "id": 154781640893,
-        "conclusion": null
+        "conclusion": "failure",
+        "steps": [
+          "Build the two unchanged SDK releases and interleave matching blocks"
+        ]
       },
       {
         "name": "paired (ubuntu-22.04-arm, musl-gcc, 2, 53d133970739b3e00c47201d49ad02711e801219, 3faea8c15ae512dc...",
-        "status": "queued",
+        "status": "completed",
         "id": 154781641392,
-        "conclusion": null
+        "conclusion": "failure",
+        "steps": [
+          "Build the two unchanged SDK releases and interleave matching blocks"
+        ]
       }
     ]
   },
@@ -107,9 +124,12 @@
     "jobs": [
       {
         "name": "paired (ubuntu-22.04-arm, musl-gcc, 2, 53d133970739b3e00c47201d49ad02711e801219, 3faea8c15ae512dc...",
-        "status": "queued",
+        "status": "completed",
         "id": 154784038427,
-        "conclusion": null
+        "conclusion": "failure",
+        "steps": [
+          "Build the two unchanged SDK releases and interleave matching blocks"
+        ]
       }
     ]
   },
@@ -119,9 +139,12 @@
     "jobs": [
       {
         "name": "paired (ubuntu-22.04-arm, musl-gcc, 2, 53d133970739b3e00c47201d49ad02711e801219, 3faea8c15ae512dc...",
-        "status": "queued",
+        "status": "completed",
         "id": 154784998169,
-        "conclusion": null
+        "conclusion": "failure",
+        "steps": [
+          "Build the two unchanged SDK releases and interleave matching blocks"
+        ]
       }
     ]
   },
@@ -131,9 +154,12 @@
     "jobs": [
       {
         "name": "paired (ubuntu-22.04-arm, musl-gcc, 2, 53d133970739b3e00c47201d49ad02711e801219, 50d7a926cd903528...",
-        "status": "queued",
+        "status": "completed",
         "id": 154787499895,
-        "conclusion": null
+        "conclusion": "failure",
+        "steps": [
+          "Build the two unchanged SDK releases and interleave matching blocks"
+        ]
       },
       {
         "name": "paired (ubuntu-24.04-arm, musl-gcc, 1, 53d133970739b3e00c47201d49ad02711e801219, 50d7a926cd903528...",
@@ -152,9 +178,10 @@
     "jobs": [
       {
         "name": "paired (ubuntu-22.04-arm, musl-gcc, 2, 53d133970739b3e00c47201d49ad02711e801219, 50d7a926cd903528...",
-        "status": "queued",
+        "status": "completed",
         "id": 154788549899,
-        "conclusion": null
+        "conclusion": "success",
+        "steps": []
       },
       {
         "name": "paired (ubuntu-24.04, clang-23, 1, 5ef46f986971e15002765699925d75e06de04ded, 53d133970739b3e00c47...",
@@ -233,6 +260,68 @@
         "id": 154787499925,
         "conclusion": "success",
         "steps": []
+      }
+    ]
+  },
+  "prarm": {
+    "run": 50191563573,
+    "commit": "c1e99bd8daf9fe73d23f97e84c64bc32084b333b",
+    "jobs": [
+      {
+        "name": "compact (ubuntu-24.04)",
+        "status": "queued",
+        "id": 154789951499,
+        "conclusion": null
+      },
+      {
+        "name": "clang-23",
+        "status": "queued",
+        "id": 154789951843,
+        "conclusion": null
+      },
+      {
+        "name": "dispatch (b)",
+        "status": "queued",
+        "id": 154789951894,
+        "conclusion": null
+      },
+      {
+        "name": "dispatch (c)",
+        "status": "queued",
+        "id": 154789951895,
+        "conclusion": null
+      },
+      {
+        "name": "qualify (ubuntu-24.04)",
+        "status": "queued",
+        "id": 154789951897,
+        "conclusion": null
+      },
+      {
+        "name": "compact (ubuntu-24.04-arm)",
+        "status": "completed",
+        "id": 154789951904,
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "name": "qualify (ubuntu-24.04-arm)",
+        "status": "completed",
+        "id": 154789951923,
+        "conclusion": "success",
+        "steps": []
+      },
+      {
+        "name": "qualify (macos-26)",
+        "status": "queued",
+        "id": 154789952150,
+        "conclusion": null
+      },
+      {
+        "name": "dispatch (a)",
+        "status": "queued",
+        "id": 154789952278,
+        "conclusion": null
       }
     ]
   }

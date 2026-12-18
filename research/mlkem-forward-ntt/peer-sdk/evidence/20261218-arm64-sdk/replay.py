@@ -102,7 +102,15 @@ def sdk(z,m):
     else:
         check_sha(z,'checksums')
     model=host(z.read('processor.txt').decode())
-    require(model.replace(' ','-')==host(z.read('cpu.txt').decode()).replace(' ','-'),model)
+    cpu=z.read('cpu.txt').decode()
+    if 'Model name:' in cpu:
+        require(model.replace(' ','-')==host(cpu).replace(' ','-'),model)
+    else:
+        # The Jammy lscpu version may lack the model translation.
+        info=z.read('processor.txt').decode()
+        require('musl-gcc-2' in m['name'] and re.search(r'Architecture:\s+aarch64',cpu)
+                and re.search(r'CPU implementer\s*:\s*0x41',info)
+                and re.search(r'CPU part\s*:\s*0x(d49|d84)',info),model)
     cc=z.read('cc.txt').decode().splitlines()[0]
     arm='musl' in m['name']
     revisions=(CLANG,NEON) if arm else (BASE,CLANG)
@@ -145,7 +153,7 @@ def guard(z,m):
     require(z.read('receipt.log').decode().strip()==f'RELEASE,{ident},16,512,256,768',profile)
     require(z.read('status.txt').decode().splitlines()==['control 99','direct 0','prepared 0'],'statuses')
     sources=z.read('sources.sha256').decode()
-    path=root/('local' if profile=='arm-musl' else 'inputs/excluded')
+    path=root/('local' if profile=='arm-musl' or m['label']=='prarm' else 'inputs/excluded')
     for h in ('peer_inverse.h','prepared_peer.h'):
         require(sha((path/h).read_bytes()) in sources,h)
     require(sha((root/'inputs/provider/release.rs.in').read_bytes()) in sources,'release receipt source')
@@ -167,6 +175,66 @@ def guard(z,m):
                 archive_sha256=files[0][:64],consumer_sha256=files[1][:64],probe_sha256=z.read('probe.sha256').decode()[:64])
 
 
+class Subdir:
+    def __init__(self,z,prefix):
+        self.z,self.prefix=z,prefix
+    def read(self,key):
+        return self.z.read(self.prefix+key)
+    def namelist(self):
+        return [k[len(self.prefix):] for k in self.z.namelist() if k.startswith(self.prefix)]
+
+
+def integrated(z,m,records,run):
+    from tempfile import TemporaryDirectory
+    tree='922a973cfd63d06469b1a5319d3e9ec22c31959e'
+    def rev(key):
+        require(z.read(key).decode().splitlines()==[m['sha'],tree],key)
+    job='qualify' if m['name'].startswith('sdk-peers-') else 'compact'
+    require(sum(t['name']==job+' (ubuntu-24.04-arm)' and t['conclusion']=='success' for t in run['jobs'])==1,job)
+    if m['name'].startswith('peer-flow-'):
+        for profile in ('arm-native','arm-musl'):
+            pre=profile+'/peer-flow/'
+            rev(pre+'revisions.txt')
+            r=guard(Subdir(z,pre),m)
+            require(r['profile']==profile,profile)
+            records['integrated_binary'].append(r)
+    elif m['name'].startswith('compact-dataflow-'):
+        rev('compact/revisions.txt')
+        sub=Subdir(z,'compact/')
+        for name in ('SHA256SUMS','executable.sha256'):
+            check_sha(sub,name)
+        require(sub.read('status.txt').splitlines()==[b'control 99',b'verify 0'],'compact status')
+        for name,marker,n in [('control','COMPACT_CONTROL bytes=32',1),
+                              ('verify','COMPACT_MATCH scalars=1024 matches=1024 marked_bytes=32 output_flow=1024',0)]:
+            log=sub.read(name+'.log').decode()
+            require(log.splitlines().count(marker)==1 and log.count('ERROR SUMMARY:')==1,name)
+            require(f'ERROR SUMMARY: {n} errors from {n} contexts (suppressed: 0 from 0)' in log,name)
+        require(z.read('bounded/functional.log').decode().strip()=='PASS 1024 Compact shared results and public keys, 128 untouched rejections','compact functional')
+        require('test result: ok. 31 passed; 0 failed;' in z.read('bounded/release.log').decode(),'SDK tests')
+        with TemporaryDirectory() as t:
+            p=Path(t)/'public.log'
+            p.write_bytes(sub.read('verify.log'))
+            independent_result=runpy.run_path(str(root/'flow/reference.py'))['verify'](p)
+        require(json.loads(z.read('bounded/independent.log'))==independent_result,'public ladder')
+        records['compact'].append(dict(artifact=m['id'],unmodified_rejections=128,**independent_result))
+    elif m['name'].startswith('sdk-peers-'):
+        rev('revisions.txt')
+        require(z.read('portable.log').decode().splitlines().count('NEON portable peer')==4,'NEON executions')
+        sub=Subdir(z,'linux-arm/')
+        check_sha(sub,'SHA256SUMS')
+        out=io.StringIO()
+        with redirect_stdout(out):
+            name=independent['identity'](sub.read('release.log').decode(),'linux-arm')
+            independent['replay'](sub.read('pairs.log').decode().splitlines(),name)
+        require(out.getvalue()==sub.read('summary.txt').decode(),'provider timings')
+        for line in out.getvalue().splitlines():
+            if ' all ' not in line:continue
+            case,_,us,control,saving,abba,baab,wins,count=line.split()
+            records['native_providers'].append(dict(artifact=m['id'],case=case,qp_us=us,control_us=control,saving=saving,abba=abba,baab=baab,wins=wins,count=count))
+    else:
+        raise ValueError(m)
+
+
 def replay():
     manifest=json.loads((root/'manifest.json').read_text())
     records=defaultdict(list)
@@ -181,6 +249,10 @@ def replay():
             require(z.testzip() is None and len(z.namelist())==len(set(z.namelist())),path)
             if m.get('incomplete'):
                 print('CHECKSUM ONLY',m['id'],m['incomplete'])
+                continue
+            if m['label']=='prarm':
+                integrated(z,m,records,run)
+                print('PASS PR 274',m['id'],m['name'])
                 continue
             if m['name'].startswith('neon-screen-'):
                 needle='compare ('+m['name'].split('neon-screen-')[1].rsplit('-',1)[0]+')'
@@ -203,6 +275,11 @@ def replay():
             else:
                 raise ValueError(m['name'])
             print('PASS',m['id'],m['name'])
+    for pr in records['integrated_binary']:
+        prior,=[r for r in records['binary'] if r['profile']==pr['profile']]
+        for key in ('archive_sha256','consumer_sha256','probe_sha256'):
+            require(pr[key]==prior[key],(key,pr['profile']))
+        require({prior['host'],pr['host']}=={'Neoverse-N2','Neoverse-V3'},pr['host'])
     for key,rows in records.items():
         with (root/(key+'.csv')).open('w',newline='') as f:
             w=csv.DictWriter(f,fieldnames=rows[0].keys(),lineterminator='\n')
