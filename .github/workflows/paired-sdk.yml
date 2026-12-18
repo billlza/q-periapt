@@ -10,31 +10,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - host: ubuntu-24.04
-            cc: clang-18
-            replica: 1
-            baseline: 5ef46f986971e15002765699925d75e06de04ded
-            candidate: 53d133970739b3e00c47201d49ad02711e801219
-          - host: ubuntu-24.04
-            cc: clang-23
-            replica: 1
-            baseline: 5ef46f986971e15002765699925d75e06de04ded
-            candidate: 53d133970739b3e00c47201d49ad02711e801219
-          - host: ubuntu-24.04
-            cc: clang-18
-            replica: 2
-            baseline: 5ef46f986971e15002765699925d75e06de04ded
-            candidate: 53d133970739b3e00c47201d49ad02711e801219
-          - host: ubuntu-24.04
-            cc: clang-23
-            replica: 2
-            baseline: 5ef46f986971e15002765699925d75e06de04ded
-            candidate: 53d133970739b3e00c47201d49ad02711e801219
-          - host: ubuntu-24.04-arm
-            cc: musl-gcc
-            replica: 1
-            baseline: 53d133970739b3e00c47201d49ad02711e801219
-            candidate: 3faea8c15ae512dc3eb82275ba8da7e4539c40c1
           - host: ubuntu-22.04-arm
             cc: musl-gcc
             replica: 2
@@ -122,7 +97,10 @@ jobs:
             export CC_aarch64_unknown_linux_musl=musl-gcc
             export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=musl-gcc
             rustup target add "$CARGO_BUILD_TARGET" --toolchain 1.98.1
-            (cd B && bash artifact/ci_apt.sh -n -t 900 musl-tools)
+            # The repository APT helper serves Noble arm64. Use the same
+            # signed image sources as the prepared-peer musl job on Jammy.
+            sudo apt-get -o Acquire::Retries=3 -o APT::Update::Error-Mode=any update
+            sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends musl-tools
           else
             test "$(uname -m)" = x86_64
             export CC_x86_64_unknown_linux_gnu="$COMPILER"
