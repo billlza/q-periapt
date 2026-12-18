@@ -227,6 +227,72 @@ static int check_public_collector(void)
     return 0;
 }
 
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+/* Rotate through all public lanes. Each group of three words sees all
+ * 16-candidate acceptance patterns, with distinct values at each offset.
+ * Check the transition to the byte tail and the output write bounds. */
+static int check_public_words(void)
+{
+    static const unsigned starts[] = {0, 144, 240, 241, 255, 256};
+    for (unsigned mask = 0; mask < 65536u; ++mask) {
+        uint64_t a[25][4] = {{0}};
+        uint8_t stream[168];
+        int16_t ref[112];
+        unsigned accepted = 0;
+        const unsigned u = mask % 3u;
+        for (unsigned i = 0; i < 112; i += 2) {
+            uint32_t pair = 0;
+            for (unsigned t = i; t < i + 2; ++t) {
+                const unsigned x = ((mask >> (t % 16)) & 1u)
+                    ? (mask + 13u*t) % 3329u : 3329u + (mask + 17u*t) % 767u;
+                if (x < 3329u) ref[accepted++] = (int16_t)x;
+                pair |= (uint32_t)x << (12u * (t - i));
+            }
+            for (unsigned k = 0; k < 3; ++k) {
+                stream[3*(i/2)+k] = (uint8_t)(pair >> (8*k));
+            }
+        }
+        for (unsigned j = 0; j < 21; ++j) memcpy(&a[j][u], stream + 8*j, 8);
+        for (unsigned i = 0; i < sizeof(starts)/sizeof(starts[0]); ++i) {
+            int16_t dst[258];
+            const unsigned n = starts[i];
+            const unsigned count = accepted < 256 - n ? accepted : 256 - n;
+            for (unsigned j = 0; j < 258; ++j) dst[j] = -1;
+            REQUIRE(qpn_collect_words(dst + 1, n, a, u) == n + count);
+            REQUIRE(memcmp(dst + 1 + n, ref, count * sizeof(*ref)) == 0);
+            for (unsigned j = 0; j <= n; ++j) REQUIRE(dst[j] == -1);
+            REQUIRE(dst[257] == -1);
+        }
+        for (unsigned j = 0; j < 21; ++j) {
+            REQUIRE(memcmp(&a[j][u], stream + 8*j, 8) == 0);
+        }
+    }
+    puts("PASS all 65536 public 16-candidate masks at six starting lengths");
+    return 0;
+}
+#endif
+
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+/* Exercise the baseline even on AVX2 hosts. Compare both public
+ * expansion paths separately with the upstream matrix and digest. */
+static int check_public_dispatch(const uint8_t key[1184], const uint8_t reference[6176])
+{
+    mlk_polymat768 matrix;
+    uint8_t digest[32];
+    qpn_fill_public(&matrix, digest, key);
+    REQUIRE(memcmp(&matrix, reference, 4608) == 0);
+    REQUIRE(memcmp(digest, reference + 6144, 32) == 0);
+    if (__builtin_cpu_supports("avx2")) {
+        memset(&matrix, 0xa5, sizeof(matrix));
+        memset(digest, 0xa5, sizeof(digest));
+        qpn_public_wide(&matrix, digest, key);
+        REQUIRE(memcmp(&matrix, reference, 4608) == 0);
+        REQUIRE(memcmp(digest, reference + 6144, 32) == 0);
+    }
+    return 0;
+}
+#endif
+
 static int check_public_expansion(void)
 {
     uint8_t key[1184] = {0}, prepared[6176], reference[6176];
@@ -237,10 +303,17 @@ static int check_public_expansion(void)
             key[j] = (uint8_t)seed;
         }
         qpn_reference_expand(reference, key);
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+        REQUIRE(check_public_dispatch(key, reference) == 0);
+#endif
         REQUIRE(QPN_MLKEM_BRIDGE(768_prepare_peer)(prepared, key) == 0);
         REQUIRE(memcmp(reference, prepared, 6176) == 0);
     }
     puts("PASS 1024 transposed public matrices and complete prepared records");
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+    puts(__builtin_cpu_supports("avx2") ? "PASS baseline and AVX2 public matrix routes" :
+                                          "PASS baseline public matrix route");
+#endif
     return 0;
 }
 
@@ -258,6 +331,9 @@ static int check_public_hash_stream(void)
     for (unsigned i = 0; i <= 1184; ++i) {
         if (i < 1184) key[i] ^= 1u;
         qpn_reference_expand(reference, key);
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+        REQUIRE(check_public_dispatch(key, reference) == 0);
+#endif
         REQUIRE(QPN_MLKEM_BRIDGE(768_prepare_peer)(prepared, key) == 0);
         REQUIRE(memcmp(reference, prepared, sizeof(prepared)) == 0);
         if (i < 1184) key[i] ^= 1u;
@@ -486,6 +562,9 @@ int main(void)
 #endif
     REQUIRE(check_inverse() == 0);
     REQUIRE(check_public_collector() == 0);
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+    REQUIRE(check_public_words() == 0);
+#endif
     REQUIRE(check_public_expansion() == 0);
     REQUIRE(check_public_hash_stream() == 0);
     REQUIRE(check_public_lanes() == 0);
