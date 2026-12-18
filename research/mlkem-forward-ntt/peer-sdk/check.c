@@ -227,6 +227,27 @@ static int check_public_collector(void)
     return 0;
 }
 
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+/* Exercise the baseline even on AVX2 hosts. Compare both public
+ * expansion paths separately with the upstream matrix and digest. */
+static int check_public_dispatch(const uint8_t key[1184], const uint8_t reference[6176])
+{
+    mlk_polymat768 matrix;
+    uint8_t digest[32];
+    qpn_fill_public(&matrix, digest, key);
+    REQUIRE(memcmp(&matrix, reference, 4608) == 0);
+    REQUIRE(memcmp(digest, reference + 6144, 32) == 0);
+    if (__builtin_cpu_supports("avx2")) {
+        memset(&matrix, 0xa5, sizeof(matrix));
+        memset(digest, 0xa5, sizeof(digest));
+        qpn_public_wide(&matrix, digest, key);
+        REQUIRE(memcmp(&matrix, reference, 4608) == 0);
+        REQUIRE(memcmp(digest, reference + 6144, 32) == 0);
+    }
+    return 0;
+}
+#endif
+
 static int check_public_expansion(void)
 {
     uint8_t key[1184] = {0}, prepared[6176], reference[6176];
@@ -237,10 +258,17 @@ static int check_public_expansion(void)
             key[j] = (uint8_t)seed;
         }
         qpn_reference_expand(reference, key);
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+        REQUIRE(check_public_dispatch(key, reference) == 0);
+#endif
         REQUIRE(QPN_MLKEM_BRIDGE(768_prepare_peer)(prepared, key) == 0);
         REQUIRE(memcmp(reference, prepared, 6176) == 0);
     }
     puts("PASS 1024 transposed public matrices and complete prepared records");
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+    puts(__builtin_cpu_supports("avx2") ? "PASS baseline and AVX2 public matrix routes" :
+                                          "PASS baseline public matrix route");
+#endif
     return 0;
 }
 
@@ -258,6 +286,9 @@ static int check_public_hash_stream(void)
     for (unsigned i = 0; i <= 1184; ++i) {
         if (i < 1184) key[i] ^= 1u;
         qpn_reference_expand(reference, key);
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+        REQUIRE(check_public_dispatch(key, reference) == 0);
+#endif
         REQUIRE(QPN_MLKEM_BRIDGE(768_prepare_peer)(prepared, key) == 0);
         REQUIRE(memcmp(reference, prepared, sizeof(prepared)) == 0);
         if (i < 1184) key[i] ^= 1u;

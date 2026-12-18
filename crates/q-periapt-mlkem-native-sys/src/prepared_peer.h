@@ -206,8 +206,15 @@ static void qpn_scalar_permute(uint64_t a[25])
  * rejection tails. The fourth stream computes H(ek) in input order:
  * SHA3-256 on 1184 bytes takes eight full rate blocks and one last
  * 96-byte fragment. Carry that state between rows, never between keys. */
+/* build.rs sets this marker only for portable-one-shot on Linux x86-64
+ * GNU without native dispatch. It does not imply CPU support for BMI. */
+#if defined(QPN_MLKEM_PEER_BMI)
+static inline __attribute__((always_inline)) void qpn_fill_public(
+    mlk_polymat *out, uint8_t digest[32], const uint8_t pk[1184])
+#else
 static void qpn_matrix_and_hash(mlk_polymat *out, uint8_t digest[32],
                                 const uint8_t pk[1184])
+#endif
 {
     MLK_ALIGN uint64_t state[25];
     MLK_ALIGN uint64_t a[25][4] = {{0}};
@@ -254,6 +261,25 @@ static void qpn_matrix_and_hash(mlk_polymat *out, uint8_t digest[32],
     mlk_zeroize(a, sizeof(a));
     mlk_zeroize(state, sizeof(state));
 }
+
+#if defined(QPN_MLKEM_PEER_BMI)
+/* A separate function confines wide instructions to public input
+ * expansion. Caller and fallback keep the baseline instruction set. */
+__attribute__((target("avx2"), noinline))
+static void qpn_public_wide(mlk_polymat *out, uint8_t digest[32], const uint8_t pk[1184])
+{
+    qpn_fill_public(out, digest, pk);
+}
+
+static void qpn_matrix_and_hash(mlk_polymat *out, uint8_t digest[32], const uint8_t pk[1184])
+{
+    if (__builtin_cpu_supports("avx2")) {
+        qpn_public_wide(out, digest, pk);
+        return;
+    }
+    qpn_fill_public(out, digest, pk);
+}
+#endif
 #else
 
 /* SHAKE128 on exactly rho || row || column. The SHAKE suffix 0x1f
