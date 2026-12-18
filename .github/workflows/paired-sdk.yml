@@ -78,6 +78,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          export QPERIAPT_PYTHON="$pythonLocation/bin/python3"
           test "$(git -C H rev-parse HEAD)" = "$GITHUB_SHA"
           test "$(git -C A rev-parse HEAD)" = "$EXPECT_A"
           test "$(git -C B rev-parse HEAD)" = "$EXPECT_B"
