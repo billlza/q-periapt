@@ -513,6 +513,17 @@ int main(void)
         REQUIRE(QPN_MLKEM_BRIDGE(768_prepare_peer)(ctx, pk) == 0);
         REQUIRE(QPN_MLKEM_BRIDGE(768_apply_peer)(b, b + 1088, ctx, m) == 0);
         REQUIRE(memcmp(a, b, sizeof(a)) == 0);
+        /* The prepared record has byte alignment at the public boundary. */
+        for (unsigned off = 0; off < 16; ++off) {
+            uint8_t storage[6176 + 17];
+            uint8_t *record = storage + off + 1;
+            memset(storage, 0xa5, sizeof(storage));
+            memcpy(record, ctx, sizeof(ctx));
+            REQUIRE(QPN_MLKEM_BRIDGE(768_apply_peer)(b, b + 1088, record, m) == 0);
+            REQUIRE(memcmp(a, b, sizeof(a)) == 0);
+            REQUIRE(memcmp(ctx, record, sizeof(ctx)) == 0);
+            REQUIRE(storage[off] == 0xa5 && record[sizeof(ctx)] == 0xa5);
+        }
         for (unsigned j = 0; j < 512; ++j) {
             REQUIRE(fread(m, 1, sizeof(m), stdin) == sizeof(m));
             REQUIRE(QPN_MLKEM_INTERNAL(768_enc_derand)(a, a + 1088, pk, m) == 0);
@@ -527,6 +538,7 @@ int main(void)
         REQUIRE(QPN_MLKEM_BRIDGE(768_encapsulate_derand)(b, b + 1088, pk, m) == -4);
     }
     REQUIRE(fgetc(stdin) == EOF && !ferror(stdin));
+    puts("PASS 25 prepared records at all 16 byte alignments");
     puts("PASS 25 ACVP vectors, 12800 three-way outputs and 25 noncanonical public keys");
     return 0;
 }

@@ -1,7 +1,7 @@
 /* SPDX-License-Identifier: Apache-2.0 OR MIT
  * Private ML-KEM-768 extension for the mlkem-native 2.1.0 SCU.
- * Retain only public values. Copy into typed, correctly aligned objects
- * before arithmetic. Rust keeps the opaque bytes private and tier-bound.
+ * Retain only public values. Use fixed-size copies into aligned objects
+ * for arithmetic. Rust keeps the opaque bytes private and tier-bound.
  */
 #include "src/fips202/keccakf1600.h"
 #if defined(QPN_MLKEM_BUILD_PORTABLE) && UINTPTR_MAX == UINT64_MAX
@@ -536,20 +536,22 @@ int QPN_MLKEM_BRIDGE(768_prepare_peer)(uint8_t out[6176], const uint8_t ek[1184]
 }
 
 #if defined(QPN_PEER_SSE2)
-/* Each public pair (a0,a1) multiplies (r0,z*r1/R) and (r1,r0).
+/* Read three 512-byte polynomials per public row with fixed-size copies.
+ * The last 16-byte load ends at 1024 + 2*248 + 16 = 1536.
+ * Each public pair (a0,a1) multiplies (r0,z*r1/R) and (r1,r0).
  * Compute the two signed dot products with one pmaddwd per pair of
  * vectors. Six products sum to at most 6*4095*32768 in magnitude,
  * including the input bounds of the independent portable reference.
  * Interleave their low and high halves before the one Montgomery
  * reduction. As in qpn_peer_eight, the discarded low halves agree. */
-static inline void qpn_peer_dot_eight(int16_t dst[256], const mlk_polyvec *a, unsigned i,
+static inline void qpn_peer_dot_eight(int16_t dst[256], const unsigned char *a, unsigned i,
                                       __m128i e0, __m128i e1, __m128i e2,
                                       __m128i o0, __m128i o1, __m128i o2)
 {
     __m128i x, y, z;
-    mlk_memcpy(&x, &a->vec[0].coeffs[i], 16);
-    mlk_memcpy(&y, &a->vec[1].coeffs[i], 16);
-    mlk_memcpy(&z, &a->vec[2].coeffs[i], 16);
+    mlk_memcpy(&x, a + 2*i, 16);
+    mlk_memcpy(&y, a + 512 + 2*i, 16);
+    mlk_memcpy(&z, a + 1024 + 2*i, 16);
     const __m128i ev = _mm_add_epi32(_mm_madd_epi16(x, e0),
         _mm_add_epi32(_mm_madd_epi16(y, e1), _mm_madd_epi16(z, e2)));
     const __m128i od = _mm_add_epi32(_mm_madd_epi16(x, o0),
@@ -565,8 +567,8 @@ static inline void qpn_peer_dot_eight(int16_t dst[256], const mlk_polyvec *a, un
 /* Share three transformed pairs across the four public rows.
  * Each root applies to two consecutive pairs with opposite signs.
  * Only the odd lanes need the root product. No materialized cache. */
-static void qpn_peer_products(mlk_polyvec *u, mlk_poly *v, const mlk_polymat *matrix,
-                              const mlk_polyvec *pk, const mlk_polyvec *r)
+static void qpn_peer_products(mlk_polyvec *u, mlk_poly *v, const void *matrix,
+                              const void *pk, const mlk_polyvec *r)
 {
     for (unsigned i = 0; i < 256; i += 8) {
         const int16_t a = mlk_zetas[64 + i/4], b = mlk_zetas[65 + i/4];
@@ -579,9 +581,10 @@ static void qpn_peer_products(mlk_polyvec *u, mlk_poly *v, const mlk_polymat *ma
             e[j] = _mm_or_si128(_mm_and_si128(x, _mm_set1_epi32(65535)), qpn_peer_eight(x, z));
         }
         for (unsigned j = 0; j < 3; ++j)
-            qpn_peer_dot_eight(u->vec[j].coeffs, &matrix->vec[j], i,
+            qpn_peer_dot_eight(u->vec[j].coeffs, (const unsigned char *)matrix + j*1536, i,
                                e[0], e[1], e[2], o[0], o[1], o[2]);
-        qpn_peer_dot_eight(v->coeffs, pk, i, e[0], e[1], e[2], o[0], o[1], o[2]);
+        qpn_peer_dot_eight(v->coeffs, (const unsigned char *)pk, i,
+                           e[0], e[1], e[2], o[0], o[1], o[2]);
     }
 }
 #elif defined(QPN_PEER_NEON)
@@ -636,10 +639,19 @@ static void qpn_peer_products(mlk_polyvec *u, mlk_poly *v, const mlk_polymat *ma
 }
 #endif
 
-/* Both callers supply aligned public objects and a validated key digest.
- * Only the prepared path crosses the opaque byte-storage boundary. */
+/* The SSE2 products read unaligned public bytes with fixed-size memcpy.
+ * Both byte storage and the object representation of a typed matrix
+ * are valid inputs. Other products require aligned objects. */
+#if defined(QPN_PEER_SSE2)
+typedef void qpn_peer_matrix_input;
+typedef void qpn_peer_vector_input;
+#else
+typedef mlk_polymat qpn_peer_matrix_input;
+typedef mlk_polyvec qpn_peer_vector_input;
+#endif
 static int qpn_peer_encrypt(uint8_t ct[1088], uint8_t ss[32],
-                            const mlk_polymat *matrix, const mlk_polyvec *public_vector,
+                            const qpn_peer_matrix_input *matrix,
+                            const qpn_peer_vector_input *public_vector,
                             const uint8_t digest[32], const uint8_t m[32])
 {
     struct {
@@ -696,11 +708,15 @@ static int qpn_peer_encrypt(uint8_t ct[1088], uint8_t ss[32],
 int QPN_MLKEM_BRIDGE(768_apply_peer)(uint8_t ct[1088], uint8_t ss[32],
                                     const uint8_t in[6176], const uint8_t m[32])
 {
+#if defined(QPN_PEER_SSE2)
+    return qpn_peer_encrypt(ct, ss, in, in + 4608, in + 6144, m);
+#else
     mlk_polymat matrix;
     mlk_polyvec public_vector;
     mlk_memcpy(&matrix, in, sizeof(matrix));
     mlk_memcpy(&public_vector, in + 4608, sizeof(public_vector));
     return qpn_peer_encrypt(ct, ss, &matrix, &public_vector, in + 6144, m);
+#endif
 }
 
 /* Only the baseline build provides the common SHA3-256 entry points.
