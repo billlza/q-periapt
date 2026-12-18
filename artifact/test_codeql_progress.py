@@ -83,6 +83,43 @@ class EvaluatorObservationTests(unittest.TestCase):
         self.assertEqual(result["eviction_categories"], {"ARRAYS": 1})
         self.assertEqual(result["max_taint_stage_iterations"], {"3": 7})
 
+    def test_stamped_blocks_keep_interior_events_and_the_last_stamp_in_file_order(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            folder = root / "evaluator"
+            folder.mkdir()
+            (folder / "1.log").write_bytes(
+                b"header\n[2026-12-16 07:01:40] first\n[2026-12-16 07:01:41] next\n")
+            (folder / "2.log").write_bytes(
+                b"[2026-12-16 07:01:42] [PROGRESS] Loaded \xff.qlx.\r\n"
+                b"[2026-12-16 07:01:43] TaintReach::Stage2:: (iteration 7)\n"
+                b"[2026-12-16 07:01:39] last\n")
+            observed = logs.observe(root)
+            self.assertEqual(observed["first_timestamp"], "2026-12-16 07:01:40")
+            self.assertEqual(observed["last_timestamp"], "2026-12-16 07:01:39")
+            self.assertEqual(observed["precompiled_query_loads"], ["\ufffd.qlx"])
+            self.assertEqual(observed["max_taint_stage_iterations"], {"2": 7})
+
+            # An invalid final prefix must not hide an earlier valid timestamp.
+            tail = folder / "3.log"
+            tail.write_bytes(b"[2026-12-16 07:01:38] earlier\n[2026-12-16 07:01:4\xff] invalid\n")
+            self.assertEqual(logs.observe(root)["last_timestamp"], "2026-12-16 07:01:38")
+            tail.write_bytes(tail.read_bytes() + b"[2026-12-16 07:01:37] unterminated")
+            self.assertEqual(logs.observe(root)["last_timestamp"], "2026-12-16 07:01:37")
+
+    def test_stamped_blocks_still_check_interior_line_bounds_in_order(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "evaluator").mkdir()
+            stamp = b"[2026-12-16 07:01:40]"
+            (root / "evaluator/a.log").write_bytes(stamp + b"\n")
+            (root / "evaluator/b.log").write_bytes(stamp + b"\n" + stamp + b"x\n" + stamp + b"\n")
+            with self.assertRaisesRegex(logs.ObservationError, "log line exceeds"):
+                logs.observe(root, maximum_line_bytes=len(stamp))
+            with mock.patch.object(logs.time, "monotonic", side_effect=[0, 0, 0, 0, 2]), \
+                    self.assertRaisesRegex(logs.ObservationError, "observation exceeded"):
+                logs.observe(root, maximum_line_bytes=len(stamp), seconds=1)
+
     def test_timestamp_tracks_log_order_across_files_and_ignores_malformed_prefixes(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

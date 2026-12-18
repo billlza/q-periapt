@@ -31,7 +31,7 @@ class MacroCall:
 
     @property
     def key(self) -> tuple[str, int, int, str, str]:
-        return (*self.site, self.context)
+        return self.path, self.line, self.column, self.description, self.context
 
 
 @dataclass(frozen=True)
@@ -124,8 +124,13 @@ def validate_macro_profiles(profiles: Sequence[MacroProfile]) -> dict[str, dict[
     # location) has already been rejected above. Only compiled witnesses
     # count. Since a lookup is made only for an inactive path, a match
     # necessarily comes from a different target. Keep context in the key.
+    # Index witnesses only on paths queried by the inactive branch below.
+    # A path narrows the search, but matching still requires the full key.
+    inactive_paths = {call.path for profile in profiles for call in profile.calls
+                      if not call.expanded and call.path not in profile.compiled_sources
+                      and call.path not in archived}
     covered = {call.key for profile in profiles for call in profile.calls
-               if call.path in profile.compiled_sources
+               if call.path in inactive_paths and call.path in profile.compiled_sources
                and (call.expanded or call.context == "export_name")}
     result = {}
     failures = []

@@ -134,6 +134,20 @@ class TargetMacroCoverageTests(unittest.TestCase):
         self.assertEqual(result["native"]["compiler_export_metadata"], 1)
         self.assertEqual(result["wasm"]["compiler_export_metadata"], 1)
 
+    def test_inactive_export_requires_the_exact_compiled_site_and_context(self) -> None:
+        requested = call("src/web.rs", False, context="export_name")
+        native = profile("native", "src/native.rs", [requested, requested])
+        wasm = profile("wasm", "src/web.rs", [requested])
+        result = validate_macro_profiles([native, wasm])
+        self.assertEqual(result["native"]["inactive_with_compiled_peer"], 2)
+        self.assertEqual(result["wasm"]["compiler_export_metadata"], 1)
+        for changes in ({"column": 6}, {"description": "other!..."}, {"context": "code", "expanded": True}):
+            different = dataclasses.replace(requested, **changes)
+            witness = profile("wasm", "src/web.rs", [different])
+            with self.subTest(changes=changes), self.assertRaisesRegex(
+                    CodeQLRustQualityError, "no compiled peer covers"):
+                validate_macro_profiles([native, witness])
+
     def test_attribute_context_cannot_cover_executable_macro_at_same_location(self) -> None:
         native = profile("native", "src/native.rs", [call("src/web.rs", False)])
         wasm = profile("wasm", "src/web.rs", [call("src/web.rs", False, context="export_name")])

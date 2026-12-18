@@ -17,7 +17,8 @@ def require(condition: bool, message: str) -> None:
         raise ObservationError(message)
 
 
-_TIMESTAMP = re.compile(r"\[([0-9-]{10} [0-9:]{8})\]")
+# The timestamp grammar is ASCII. UTF-8 replacement cannot create a match.
+_TIMESTAMP = re.compile(rb"\[([0-9-]{10} [0-9:]{8})\]")
 _EVICTION_AMOUNT = re.compile(r"[0-9.]+")
 _EVICTION_CATEGORY = re.compile(r"(?:Ki|Mi|Gi|Ti)?B ([A-Z_]+)")
 _TAINT_STAGE = re.compile(r"Stage([0-9])::")
@@ -38,19 +39,13 @@ def observe(evidence: Path, *, pattern: str = "**/*", stdio_prefix: str | None =
     if capture_invocation:
         result["jvm_heap_mb_arguments"] = []
     total_bytes = 0
-    last_prefix = None
 
-    def observe(line: bytes) -> None:
-        nonlocal last_prefix
+    def observe(line: bytes, need_timestamp: bool = True) -> None:
+        if need_timestamp and (stamp := _TIMESTAMP.match(line)):
+            timestamp = stamp[1].decode("ascii")
+            result["first_timestamp"] = result["first_timestamp"] or timestamp
+            result["last_timestamp"] = timestamp
         text = line.decode("utf-8", "replace")
-        # Many lines share one second. Only an exact previously matched
-        # prefix leaves both timestamps unchanged. Still parse every event.
-        if last_prefix is None or not text.startswith(last_prefix):
-            stamp = _TIMESTAMP.match(text)
-            if stamp:
-                last_prefix = stamp[0]
-                result["first_timestamp"] = result["first_timestamp"] or stamp[1]
-                result["last_timestamp"] = stamp[1]
         # Most lines are evaluator detail. A single-character search can
         # rule out both query messages or both progress and pause messages.
         # Markers can coexist anywhere on a line, including with an iteration.
@@ -91,7 +86,7 @@ def observe(evidence: Path, *, pattern: str = "**/*", stdio_prefix: str | None =
                     for category in found:
                         categories = result["eviction_categories"]
                         categories[category] = categories.get(category, 0) + 1
-        if "(iteration " in text and "TaintReach::" in text:
+        if "TaintReach::" in text and "(iteration " in text:
             stage_match = _TAINT_STAGE.search(text)
             last_iteration = None
             if stage_match:
@@ -121,10 +116,18 @@ def observe(evidence: Path, *, pattern: str = "**/*", stdio_prefix: str | None =
                     "evaluator observation exceeded its bound")
             lines = (bytes(pending) + block).split(b"\n")
             pending[:] = lines.pop()
+            # Only the first and last timestamps in file order are retained.
+            # A stamped final complete line determines the latter for this
+            # block. Fall back to ordered matches for an unstamped tail or
+            # while looking for the first timestamp. Always parse every event.
+            last = _TIMESTAMP.match(lines[-1]) if lines else None
+            need_timestamp = last is None or result["first_timestamp"] is None
             for line in lines:
                 if not len(line) <= maximum_line_bytes:
                     raise ObservationError("evaluator log line exceeds its bound")
-                observe(line)
+                observe(line, need_timestamp)
+            if last:
+                result["last_timestamp"] = last[1].decode("ascii")
             require(len(pending) <= maximum_line_bytes, "evaluator log line exceeds its bound")
 
         snapshot = consume_regular_snapshot(path, maximum=maximum_log_bytes,
