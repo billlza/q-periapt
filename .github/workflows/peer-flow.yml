@@ -1,0 +1,47 @@
+name: Qualify the Cargo release ML-KEM archives with public fixtures
+on:
+  push:
+    branches: [research/030-arm-unsigned-50d7a926]
+permissions:
+  contents: read
+jobs:
+  archive-flow:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { host: ubuntu-24.04-arm, profile: arm-musl }
+    name: Archive flow (${{ matrix.profile }})
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 30
+    env:
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Provision the Memcheck runtime and client headers
+        run: bash artifact/ci_apt.sh -n -t 900 valgrind musl-tools
+      - name: Check the release receipt, direct and prepared ML-KEM archive paths
+        run: bash research/mlkem-forward-ntt/peer-sdk/archive-dataflow/run.sh "${{ matrix.profile }}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: peer-flow-${{ matrix.profile }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/peer-flow/*.txt
+            ${{ runner.temp }}/peer-flow/*.sha256
+            ${{ runner.temp }}/peer-flow/*.log
+            ${{ runner.temp }}/peer-flow/SHA256SUMS
+          retention-days: 90
+          if-no-files-found: error
