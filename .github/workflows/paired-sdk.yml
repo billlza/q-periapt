@@ -1,7 +1,7 @@
-name: GCC 11 SDK comparison across the public matrix and compression changes
+name: Compare fused public coefficient validation on GCC 11 and GCC 13
 on:
   push:
-    branches: [research/030-compact-sse2-gcc11-ff0c18ab]
+    branches: [research/030-paired-public-lanes-d0d3e495]
 permissions:
   contents: read
 jobs:
@@ -13,13 +13,23 @@ jobs:
           - host: ubuntu-22.04
             cc: gcc
             replica: 1
-            baseline: 450fd7c626540f0c8f17b895a014a5487c22c418
-            candidate: ff0c18ab3cc9ac2dc0b60c08a304d6df33916fc6
+            baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
+            candidate: d0d3e49542625015a0a4626022cd05c19c0f3794
           - host: ubuntu-22.04
             cc: gcc
             replica: 2
-            baseline: 450fd7c626540f0c8f17b895a014a5487c22c418
-            candidate: ff0c18ab3cc9ac2dc0b60c08a304d6df33916fc6
+            baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
+            candidate: d0d3e49542625015a0a4626022cd05c19c0f3794
+          - host: ubuntu-24.04
+            cc: gcc
+            replica: 3
+            baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
+            candidate: d0d3e49542625015a0a4626022cd05c19c0f3794
+          - host: ubuntu-24.04
+            cc: gcc
+            replica: 4
+            baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
+            candidate: d0d3e49542625015a0a4626022cd05c19c0f3794
     runs-on: ${{ matrix.host }}
     timeout-minutes: 45
     env:
@@ -112,12 +122,16 @@ jobs:
             export CC_x86_64_unknown_linux_gnu="$COMPILER"
           fi
           "$COMPILER" --version > "$o/cc.txt"
-          test "$("$COMPILER" -dumpfullversion)" = 11.4.0
+          case "${{ matrix.host }}" in
+            ubuntu-22.04) test "$("$COMPILER" -dumpfullversion)" = 11.4.0 ;;
+            ubuntu-24.04) test "$("$COMPILER" -dumpversion)" = 13 ;;
+            *) exit 1 ;;
+          esac
           cmp A/Cargo.lock B/Cargo.lock
           diff -qr A/crates/q-periapt-sdk B/crates/q-periapt-sdk
-          diff -qr -x peer_pack.h -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
+          diff -qr -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
           echo '489c1adcded75991569f9dcab9fade5f8cb72e54d58e3827b8c2d43ffd0624a0  B/crates/q-periapt-mlkem-native-sys/src/peer_pack.h' | sha256sum -c -
-          echo '6053addc69728cc1903347a281654a50f4e4e6f92f26b7f702d439bc23aeaa04  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
+          echo '537c25c8a71211f09665b9c328ba4e4dee2b5b1563786d9dd2a00fd732d2ed8d  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
           diff -qr A/$d B/$d
           for side in A B; do
             (
@@ -182,7 +196,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: gcc11-combined-${{ matrix.cc }}-${{ matrix.replica }}
+          name: lanes-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
