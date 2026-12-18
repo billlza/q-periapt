@@ -1,0 +1,45 @@
+name: Compare portable ContextBound SHA3 on x86-64
+on:
+  push:
+    branches: [research/030-transcript-bmi-3c18977a]
+permissions:
+  contents: read
+jobs:
+  screen:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+        replica: [1, 2]
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            crates/q-periapt-mlkem-native-sys
+            research/mlkem-forward-ntt/peer-sdk/transcript
+      - name: Check every public split and measure both compiler families
+        shell: bash
+        run: |
+          set -euo pipefail
+          d=research/mlkem-forward-ntt/peer-sdk/transcript
+          mkdir data
+          lscpu > data/cpu.txt
+          git rev-parse HEAD HEAD^{tree} > data/revision.txt
+          sha256sum "$d"/*.py crates/q-periapt-mlkem-native-sys/{src/prepared_peer.h,vendor/mlkem-native/src/fips202/keccakf1600.c} > data/sources.sha256
+          for compiler in gcc clang; do
+            CC="$compiler" python3 -ISB "$d/build.py"
+            "$compiler" --version > sponge/compiler.txt
+            python3 -ISB "$d/run.py" | tee sponge/report.txt
+            (cd sponge && sha256sum *.so *.c *.txt *.csv > SHA256SUMS && sha256sum -c SHA256SUMS)
+            mv sponge "data/$compiler"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: transcript-${{ matrix.os }}-${{ matrix.replica }}
+          path: data
+          if-no-files-found: error
+          retention-days: 90
