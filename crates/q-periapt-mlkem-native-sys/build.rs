@@ -413,6 +413,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             target.as_str(),
             "x86_64-unknown-linux-gnu" | "aarch64-unknown-linux-musl"
         );
+    let peer_bmi = portable_one_shot && target == "x86_64-unknown-linux-gnu";
     if cfg!(feature = "prepared-peer") {
         println!("cargo:rerun-if-changed=src/prepared_peer.h");
         println!("cargo:rerun-if-changed=src/peer_pack.h");
@@ -427,6 +428,11 @@ fn main() -> Result<(), Box<dyn Error>> {
             return Err("unexpected mlkem-native SCU layout".into());
         }
         let out = PathBuf::from(env::var_os("OUT_DIR").ok_or("missing OUT_DIR")?);
+        let peer_config = if peer_bmi {
+            "#define QPN_MLKEM_PEER_BMI 1\n"
+        } else {
+            ""
+        };
         let extra = if arm_one_shot {
             "#include \"aarch64_one_shot.h\"\n"
         } else if portable_one_shot {
@@ -439,7 +445,7 @@ fn main() -> Result<(), Box<dyn Error>> {
             scu.replace(
                 marker,
                 &format!(
-                    "{marker}\n#if MLK_CONFIG_PARAMETER_SET == 768\n#include \"prepared_peer.h\"\n{extra}#endif"
+                    "{marker}\n#if MLK_CONFIG_PARAMETER_SET == 768\n{peer_config}#include \"prepared_peer.h\"\n{extra}#endif"
                 ),
             ),
         )?;
@@ -555,6 +561,19 @@ fn main() -> Result<(), Box<dyn Error>> {
             .flag("-fvisibility=hidden");
         if freestanding {
             build.flag("-ffreestanding");
+        }
+    }
+
+    // Keep scalar BMI1 instructions outside the baseline translation unit.
+    if peer_bmi {
+        println!("cargo:rerun-if-changed=src/peer_bmi.c");
+        let mut permutation = build.clone();
+        permutation
+            .flag("-mbmi")
+            .flag("-fno-lto")
+            .file("src/peer_bmi.c");
+        for object in permutation.try_compile_intermediates()? {
+            build.object(object);
         }
     }
 

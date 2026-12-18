@@ -99,12 +99,15 @@ impl F {
     #[inline(always)]
     fn square(self) -> F {
         let [a, b, c, d, e] = self.limbs();
+        // Scale single limbs before the wide products. Even 38 times a
+        // masked limb fits in 60 bits. The five column bounds are unchanged.
+        let (a2, b2, d19, e19) = (2 * a, 2 * b, 19 * d, 19 * e);
         Self::reduce([
-            a * a + 38 * (b * e + c * d),
-            2 * a * b + 38 * c * e + 19 * d * d,
-            2 * a * c + b * b + 38 * d * e,
-            2 * (a * d + b * c) + 19 * e * e,
-            2 * (a * e + b * d) + c * c,
+            a * a + b2 * e19 + (2 * c) * d19,
+            a2 * b + (2 * c) * e19 + d * d19,
+            a2 * c + b * b + (2 * d) * e19,
+            a2 * d + b2 * c + e * e19,
+            a2 * e + b2 * d + c * c,
         ])
     }
 
@@ -276,11 +279,21 @@ impl Zeroize for Entry {
 }
 
 impl Entry {
-    fn assign(&mut self, rhs: &Self, choice: Choice) {
-        self.0.assign(&rhs.0, choice);
-        self.1.assign(&rhs.1, choice);
-        self.2.assign(&rhs.2, choice);
-        self.3.assign(&rhs.3, choice);
+    // Exactly one of the identity and eight public multiples matches.
+    // OR each masked candidate into a zero accumulator. No limb depends
+    // on the previous candidate except through the reduction.
+    #[inline(always)]
+    fn include(&mut self, rhs: &Self, choice: Choice) {
+        let mask = u64::conditional_select(&0, &u64::MAX, choice);
+        let merge = |out: &mut F, src: &F| {
+            for (dst, word) in out.0.iter_mut().zip(src.0) {
+                *dst |= word & mask;
+            }
+        };
+        merge(&mut self.0, &rhs.0);
+        merge(&mut self.1, &rhs.1);
+        merge(&mut self.2, &rhs.2);
+        merge(&mut self.3, &rhs.3);
     }
 
     fn negate_if(&mut self, choice: Choice) {
@@ -361,15 +374,41 @@ impl CompactTable {
             for (row, &digit) in self.rows().iter().zip(column) {
                 let sign = digit >> 7;
                 let magnitude = (digit ^ 0u8.wrapping_sub(sign)).wrapping_add(sign);
-                let mut selected = Zeroizing::new(Entry(ONE, ONE, ONE.add(ONE), ZERO));
+                let mut selected = Zeroizing::new(Entry(ZERO, ZERO, ZERO, ZERO));
+                let identity = Entry(ONE, ONE, ONE.add(ONE), ZERO);
+                selected.include(&identity, 0u8.ct_eq(&magnitude));
                 for (i, entry) in (1u8..=8).zip(row) {
-                    selected.assign(entry, i.ct_eq(&magnitude));
+                    selected.include(entry, i.ct_eq(&magnitude));
                 }
                 selected.negate_if(sign.into());
                 *sum = sum.plus(&selected);
             }
         }
         sum.montgomery()
+    }
+}
+
+#[test]
+fn compact_square_matches_product_at_limb_boundaries() {
+    let mut seed = 0x6a09_e667_f3bc_c908u64;
+    for i in 0..4096 {
+        let limbs = std::array::from_fn(|j| {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            let max = (1u64 << 54) - 1;
+            if i < 32 {
+                if i & (1 << j) == 0 {
+                    0
+                } else {
+                    max
+                }
+            } else {
+                seed & max
+            }
+        });
+        let x = F(limbs);
+        assert_eq!(x.square().0, x.mul(x).0);
     }
 }
 

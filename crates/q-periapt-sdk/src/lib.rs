@@ -378,7 +378,13 @@ impl Runtime {
         context: &[u8],
         rng: impl FnMut(&mut [u8]) -> Result<(), Error>,
     ) -> Result<Encapsulation, Error> {
-        self.encapsulate_using::<_, _, StreamingSha3_256Xof>(peer, context, rng, &MlKem768, &X25519)
+        // Reuse the prepared provider's incremental SHA3-256 when it is
+        // already linked. Decapsulation stays on the independent Rust hash.
+        #[cfg(all(feature = "prepared-peer", target_arch = "x86_64", target_os = "linux"))]
+        type Hash = prepared::Digest256;
+        #[cfg(not(all(feature = "prepared-peer", target_arch = "x86_64", target_os = "linux")))]
+        type Hash = StreamingSha3_256Xof;
+        self.encapsulate_using::<_, _, Hash>(peer, context, rng, &MlKem768, &X25519)
     }
 
     fn encapsulate_using<

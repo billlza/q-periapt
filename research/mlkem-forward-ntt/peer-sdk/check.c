@@ -335,7 +335,15 @@ int main(void)
                 seed ^= seed << 17;
                 scalar[j][k] = batch[k][j] = i == 0 ? 0 : seed;
             }
+#if defined(QPN_MLKEM_PEER_BMI)
+            uint64_t single[25];
+            memcpy(single, scalar[j], sizeof(single));
+            qpn_peer_permute(single);
+#endif
             qpn_reference_permute(scalar[j]);
+#if defined(QPN_MLKEM_PEER_BMI)
+            REQUIRE(memcmp(single, scalar[j], sizeof(single)) == 0);
+#endif
         }
         qpn_parallel_permute(batch);
         for (unsigned j = 0; j < 4; ++j) {
@@ -343,6 +351,10 @@ int main(void)
         }
     }
     puts("PASS 2048 batches of complete permutations");
+#if defined(QPN_MLKEM_PEER_BMI)
+    puts(__builtin_cpu_supports("bmi") ? "PASS 8192 BMI1 permutations" :
+          "PASS 8192 baseline permutations on a CPU without BMI1");
+#endif
 #endif
 #ifdef QPN_SCALAR_KECCAK
     uint64_t seed = UINT64_C(0xde597320f);
