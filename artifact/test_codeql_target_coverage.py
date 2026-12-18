@@ -182,6 +182,38 @@ class TargetMacroCoverageTests(unittest.TestCase):
         row = ["src/native.rs", 3, 5, "format!...", "expanded", "code", {"label": "format!..."}]
         self.assertEqual(len(parse_macro_calls([row, row])), 2)
 
+    def test_repeated_paths_still_require_valid_entities_and_exact_spelling(self) -> None:
+        row = ["src/native.rs", 3, 5, "format!...", "expanded", "code", {"label": "format!..."}]
+        for index, value in ((0, "src//native.rs"), (0, "src/./native.rs"),
+                             (0, "src/other.rs/../native.rs"), (2, False),
+                             (4, "unknown"), (5, "unknown"), (6, {"label": "wrong"})):
+            invalid = list(row)
+            invalid[index] = value
+            with self.subTest(index=index, value=value), self.assertRaises(CodeQLRustQualityError):
+                parse_macro_calls([row, row, invalid])
+
+    def test_peer_must_compile_the_exact_witness_even_with_a_third_target(self) -> None:
+        inactive = call("src/web.rs", False)
+        match = dataclasses.replace(inactive, expanded=True)
+        profiles = [
+            profile("native", "src/native.rs", [inactive, inactive]),
+            profile("windows", "src/native.rs", [match]),
+            profile("wasm", "src/web.rs", [dataclasses.replace(match, line=4)]),
+        ]
+        with self.assertRaisesRegex(CodeQLRustQualityError, "no compiled peer"):
+            validate_macro_profiles(profiles)
+        profiles[2] = profile("wasm", "src/web.rs", [match, match])
+        result = validate_macro_profiles(profiles)
+        self.assertEqual(result["native"]["inactive_with_compiled_peer"], 2)
+        self.assertEqual(result["wasm"]["expanded"], 2)
+
+    def test_third_target_cannot_mask_a_conflicting_compiled_entity(self) -> None:
+        profiles = valid_pair()
+        profiles.append(profile("windows", "src/web.rs",
+                                [call("src/web.rs", True), call("src/web.rs", False)]))
+        with self.assertRaisesRegex(CodeQLRustQualityError, "active macro has no expansion"):
+            validate_macro_profiles(profiles)
+
     def test_malformed_locations_contexts_and_entity_labels_are_rejected(self) -> None:
         row = ["src/native.rs", 3, 5, "format!...", "expanded", "code", {"label": "format!..."}]
         for index, value in ((0, "../escape.rs"), (0, "/absolute.rs"), (1, True), (2, 0),

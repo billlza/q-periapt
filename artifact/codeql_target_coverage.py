@@ -46,6 +46,9 @@ class MacroProfile:
 
 def parse_macro_calls(rows: Sequence[Sequence[object]]) -> tuple[MacroCall, ...]:
     calls = []
+    # Path syntax is a property of the exact string. Keep this set local to
+    # one decoded table. Entity shape, labels and counts are checked per row.
+    checked_paths: set[str] = set()
     for row in rows:
         if not (
             len(row) == 7
@@ -59,10 +62,12 @@ def parse_macro_calls(rows: Sequence[Sequence[object]]) -> tuple[MacroCall, ...]
             and row[6].get("label") == row[3]
         ):
             raise CodeQLRustQualityError("macro census contains a malformed entity row")
-        path = PurePosixPath(row[0])
-        if (path.is_absolute() or ".." in path.parts
-                or path.as_posix() != row[0] or path.suffix != ".rs"):
-            raise CodeQLRustQualityError("macro census path is not canonical Rust source")
+        if row[0] not in checked_paths:
+            path = PurePosixPath(row[0])
+            if (path.is_absolute() or ".." in path.parts
+                    or path.as_posix() != row[0] or path.suffix != ".rs"):
+                raise CodeQLRustQualityError("macro census path is not canonical Rust source")
+            checked_paths.add(row[0])
         # Distinct macro entities can have identical source locations and labels.
         # Preserve their multiplicity and reconcile it with the raw metric below.
         calls.append(MacroCall(row[0], row[1], row[2], row[3],
@@ -115,13 +120,13 @@ def validate_macro_profiles(profiles: Sequence[MacroProfile]) -> dict[str, dict[
         validate_active_macro_coverage(profile)
 
     archived = archived_macro_paths(source)
-    covered = {profile.target: {call.key for call in profile.calls
-                               if call.expanded or (call.context == "export_name"
-                                                    and call.path in profile.compiled_sources)}
-               for profile in profiles}
-    unresolved_code = {profile.target: {call.key for call in profile.calls
-                                       if not call.expanded and call.context == "code"}
-                       for profile in profiles}
+    # Every active code failure (including a duplicate at an expanded
+    # location) has already been rejected above. Only compiled witnesses
+    # count. Since a lookup is made only for an inactive path, a match
+    # necessarily comes from a different target. Keep context in the key.
+    covered = {call.key for profile in profiles for call in profile.calls
+               if call.path in profile.compiled_sources
+               and (call.expanded or call.context == "export_name")}
     result = {}
     failures = []
     for profile in profiles:
@@ -143,10 +148,7 @@ def validate_macro_profiles(profiles: Sequence[MacroProfile]) -> dict[str, dict[
                 else:
                     failures.append((profile.target, call.site, "active macro has no expansion"))
                 continue
-            peers = [peer for peer in profiles if peer.target != profile.target
-                     and call.path in peer.compiled_sources]
-            if any(call.key in covered[peer.target]
-                   and call.key not in unresolved_code[peer.target] for peer in peers):
+            if call.key in covered:
                 counts["inactive_with_compiled_peer"] += 1
             else:
                 failures.append((profile.target, call.site, "no compiled peer covers the macro context"))
