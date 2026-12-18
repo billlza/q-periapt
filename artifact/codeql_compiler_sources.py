@@ -20,6 +20,16 @@ def _snapshot(path: Path, maximum: int, label: str):
         raise CodeQLRustQualityError(f"cannot bind {label}: {exc}") from exc
 
 
+def _dependency_tokens(fields: str) -> list[str]:
+    # For printable ASCII without quotes or escapes the only possible
+    # separator is a space. Preserve POSIX parsing for all other inputs,
+    # including Unicode whitespace that str.split would treat differently.
+    if (fields.isascii() and fields.isprintable()
+            and "'" not in fields and '"' not in fields and "\\" not in fields):
+        return fields.split()
+    return shlex.split(fields)
+
+
 def _dependencies(data: bytes, cwd: Path) -> tuple[Path, ...]:
     try:
         text = data.decode("utf-8").replace("\\\n", "")
@@ -29,7 +39,7 @@ def _dependencies(data: bytes, cwd: Path) -> tuple[Path, ...]:
                 continue
             if ": " not in line:
                 raise ValueError("unsupported depfile rule")
-            for token in shlex.split(line.partition(": ")[2]):
+            for token in _dependency_tokens(line.partition(": ")[2]):
                 path = Path(token)
                 paths.append((path if path.is_absolute() else cwd / path).resolve(strict=True))
     except (OSError, UnicodeError, ValueError) as exc:
