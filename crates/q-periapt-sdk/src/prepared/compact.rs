@@ -389,6 +389,30 @@ impl CompactTable {
 }
 
 #[test]
+fn compact_square_matches_product_at_limb_boundaries() {
+    let mut seed = 0x6a09_e667_f3bc_c908u64;
+    for i in 0..4096 {
+        let limbs = std::array::from_fn(|j| {
+            seed ^= seed << 13;
+            seed ^= seed >> 7;
+            seed ^= seed << 17;
+            let max = (1u64 << 54) - 1;
+            if i < 32 {
+                if i & (1 << j) == 0 {
+                    0
+                } else {
+                    max
+                }
+            } else {
+                seed & max
+            }
+        });
+        let x = F(limbs);
+        assert_eq!(x.square().0, x.mul(x).0);
+    }
+}
+
+#[test]
 fn compact_rows_match_repeated_addition() {
     use curve25519_dalek::constants::{ED25519_BASEPOINT_POINT, EIGHT_TORSION};
 

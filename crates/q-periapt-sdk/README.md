@@ -94,6 +94,15 @@ and lifetime tradeoffs below.
 
 ## Optional prepared peers in the 0.3 development checkout
 
+On Linux x86-64, enabling `prepared-peer` also selects the incremental
+peer SHA3-256 implementation for direct encapsulation. Decapsulation
+continues to use RustCrypto SHA3-256. With both `prepared-peer` and
+`portable-one-shot` on x86-64 Linux GNU, the portable build checks BMI1
+at runtime before using a separately compiled scalar Keccak permutation.
+This specialization requires no AVX or BMI2. Enabling the AVX dispatch
+features keeps their existing build selection. The transcript, policy
+binding, wire format and public API are unchanged.
+
 Enable the `prepared-peer` Cargo feature on the local SDK dependency. Keep the ordinary `runtime.encapsulate(peer, context)` call for one-time recipients. A prepared peer borrows both the runtime and the exact encoded public key. Use it only where the application protocol already permits repeated use of that recipient key. Use a fresh peer object after a key change.
 
 ```rust

@@ -1,6 +1,7 @@
 """Build the private portable SDK unit on each 64-bit CI host."""
 import hashlib
 import json
+import platform
 from pathlib import Path
 import subprocess
 import sys
@@ -45,15 +46,27 @@ static void qpn_reference_expand(uint8_t out[6176], const uint8_t key[1184])
     mlk_hash_h(out + 6144, key, 1184);
 }
 #endif"""
+    bmi_object = sys.platform == "linux" and platform.machine() == "x86_64"
+    if bmi_object:
+        extra = extra.replace('#include "prepared_peer.h"',
+                              '#define QPN_MLKEM_PEER_BMI 1\n#include "prepared_peer.h"')
     (out / "mlkem_native.c").write_text(source.replace(marker, marker + extra))
     flags = ["-std=c99", "-pedantic-errors", "-Wall", "-Wextra", "-Werror",
              "-Wconversion", "-Wsign-conversion", "-Wshadow", "-Wpointer-arith",
              "-Wmissing-prototypes", "-Wstrict-prototypes", "-Wundef", "-I.",
-             "-I" + str(HERE), "-I" + str(sysdir / "src"), "-I" + str(vendor), str(HERE / "check.c"), "-o", "check"]
+             "-I" + str(HERE), "-I" + str(sysdir / "src"), "-I" + str(vendor)]
     # Linux GCC and Clang have distinct portable sampling schedules.
     compilers = ("clang", "gcc") if sys.platform == "linux" else ("clang",)
     for compiler in compilers:
         for profile in (["-O2", "-fsanitize=undefined", "-fno-sanitize-recover=all"], ["-O3"]):
             print(compiler, *profile, flush=True)
-            subprocess.run([compiler, *flags, *profile], cwd=out, check=True)
+            objects = []
+            if bmi_object:
+                # Use the same split as the Cargo build. The driver and
+                # CPU dispatch must both be compiled for baseline x86-64.
+                subprocess.run([compiler, *flags, *profile, "-mbmi", "-fno-lto", "-c",
+                                str(sysdir / "src/peer_bmi.c"), "-o", "bmi.o"], cwd=out, check=True)
+                objects.append("bmi.o")
+            subprocess.run([compiler, *flags, *profile, str(HERE / "check.c"), *objects,
+                            "-o", "check"], cwd=out, check=True)
             subprocess.run([str(out / "check")], input=data, cwd=out, check=True)
