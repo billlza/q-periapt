@@ -1,0 +1,124 @@
+name: Verify Compact doubling chains and time both SDKs with setup
+on:
+  push:
+    branches: [research/030-check-doubling-a1d45cfe]
+permissions:
+  contents: read
+
+jobs:
+  compact:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    env:
+      CARGO_NET_RETRY: "8"
+      CARGO_HTTP_MULTIPLEXING: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: clippy,rustfmt
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.14.7"
+      - name: Provision Memcheck and the Arm musl compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          packages=(valgrind)
+          if [[ "$(uname -m)" == aarch64 ]]; then packages+=(musl-tools); fi
+          bash artifact/ci_apt.sh -n -t 900 "${packages[@]}"
+      - name: Check the scalar dataflow boundary and exercise the full traditional call
+        run: bash research/mlkem-forward-ntt/peer-sdk/compact-dataflow/check-sdk.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: compact-dataflow-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/compact/
+            ${{ runner.temp }}/bounded/*.log
+            ${{ runner.temp }}/bounded/*.txt
+          retention-days: 90
+          if-no-files-found: error
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 000f5baf80d99e911342785902990a37db2f8643
+          path: baseline
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Pin both SDKs and alternate compact batches with preparation included
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C baseline rev-parse HEAD)" = 000f5baf80d99e911342785902990a37db2f8643
+          p=research/mlkem-forward-ntt/peer-sdk
+          src=crates/q-periapt-sdk/src/prepared/compact.rs
+          echo "f162d8d49c775f63e0eab2370ec4fc08ffe1df62a1da9111671ed93599947cd4  baseline/$src" | sha256sum -c -
+          echo "523f31fb6cf74022e5d2f40befd5047d70ef6239ecf2bf39c2715cbd49fa22be  $src" | sha256sum -c -
+          cmp Cargo.lock baseline/Cargo.lock
+          cmp "$p/replay.py" "baseline/$p/replay.py"
+          diff -qr -x compact.rs crates/q-periapt-sdk/src baseline/crates/q-periapt-sdk/src
+          cargo fmt -p q-periapt-sdk -- --check
+          grep -F 'compact_doublings_match_complete_addition ... ok' "$RUNNER_TEMP/bounded/tests.log"
+          grep -F 'compact_doublings_match_complete_addition ... ok' "$RUNNER_TEMP/bounded/release.log"
+          d="$RUNNER_TEMP/compare"
+          mkdir -p "$d"/{A,B}
+          lscpu > "$d/cpu.txt"
+          export QPERIAPT_PYTHON="$pythonLocation/bin/python3"
+          export RUSTFLAGS='--cfg qperiapt_performance_evidence' QP_TABLE=compact
+          for side in A B; do
+            (
+              if [[ "$side" == A ]]; then cd baseline; fi
+              git rev-parse HEAD HEAD^{tree} > "$d/$side/revision.txt"
+              cargo test --locked --release -p q-periapt-sdk --features prepared-peer --lib --no-run --message-format=json-render-diagnostics > "$d/$side/build.jsonl"
+              python3 -ISB - "$d/$side/build.jsonl" <<'PY' > "$d/$side/bin"
+          import json,sys
+          with open(sys.argv[1]) as f:
+              exe,=[x["executable"] for x in map(json.loads,f) if x["reason"]=="compiler-artifact" and x["target"]["name"]=="q_periapt_sdk" and x["profile"]["test"] and x["executable"]]
+          print(exe)
+          PY
+              sha256sum "$(cat "$d/$side/bin")" > "$d/$side/binary.sha256"
+            )
+          done
+          core=$(python3 -ISB -c "import os; print(min(os.sched_getaffinity(0)))")
+          echo "$core" > "$d/affinity.txt"
+          for arg in A203040 B203040 B203041 A203041; do
+            side="${arg:0:1}"
+            seed="${arg:1}"
+            QP_PUBLIC_ORDER="$seed" taskset -c "$core" "$(cat "$d/$side/bin")" tests::prepared_peer_measurements --exact --nocapture | tee "$d/$side/compact-$seed.log"
+            grep -q 'test result: ok. 1 passed; 0 failed;' "$d/$side/compact-$seed.log"
+          done
+          for side in A B; do
+            sha256sum -c "$d/$side/binary.sha256"
+            sh artifact/python-run.sh "$p/replay.py" "$d/$side/compact" | tee "$d/$side/summary.txt"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: doubling-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/compare/cpu.txt
+            ${{ runner.temp }}/compare/affinity.txt
+            ${{ runner.temp }}/compare/*/*.log
+            ${{ runner.temp }}/compare/*/*.txt
+            ${{ runner.temp }}/compare/*/*.sha256
+          retention-days: 90
+          if-no-files-found: error
