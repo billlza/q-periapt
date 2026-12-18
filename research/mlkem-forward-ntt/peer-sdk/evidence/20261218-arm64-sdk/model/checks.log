@@ -1,0 +1,16 @@
+test_constant_gain (__main__.Controller.test_constant_gain) ... ok
+test_extra_block (__main__.Controller.test_extra_block) ... ok
+test_handshake (__main__.Controller.test_handshake) ... ok
+test_identical_timings (__main__.Controller.test_identical_timings) ... ok
+test_inverted_inner_order (__main__.Controller.test_inverted_inner_order) ... ok
+test_journal (__main__.Controller.test_journal) ... ok
+test_lost_block (__main__.Controller.test_lost_block) ... ok
+test_missing_test (__main__.Controller.test_missing_test) ... ok
+test_serial_output (__main__.Controller.test_serial_output) ... ok
+test_wrong_provider (__main__.Controller.test_wrong_provider) ... ok
+test_zero_time (__main__.Controller.test_zero_time) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.355s
+
+OK

@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# Run from a clean CI checkout. Keep the oracle-only dependency graph outside it.
+set -euo pipefail
+dir=research/mlkem-forward-ntt/peer-sdk/provider-comparison
+root=$PWD
+temp=$(mktemp -d "${RUNNER_TEMP:?}/qp-providers.XXXXXX")
+ln -s "$root" "$temp/repo"
+python3 -ISB "$dir/stage.py" "$temp/fixture"
+example=crates/q-periapt-sdk/examples/qp_receipt.rs
+mkdir -p "$(dirname "$example")"
+test ! -e "$example" && test ! -L "$example" || exit 1
+( set -C; cat "$dir/release.rs.in" > "$example" )
+trap 'rm -f "$example"' EXIT
+export RUSTFLAGS='-D warnings'
+export CARGO_TARGET_DIR="$temp/target"
+case "$(rustc -vV | awk '/^host:/ {print $2}')" in
+    aarch64-apple-darwin) profiles=(apple) ;;
+    aarch64-unknown-linux-gnu) profiles=(linux-arm) ;;
+    x86_64-unknown-linux-gnu) profiles=(portable dispatch) ;;
+    *) exit 1 ;;
+esac
+for mode in "${profiles[@]}"; do
+    out="$RUNNER_TEMP/results/$mode"
+    mkdir -p "$out"
+    features=prepared-peer
+    if [[ "$mode" == dispatch ]]; then features=prepared-peer,linux-x86_64-avx512; fi
+    echo "$features" > "$out/features.txt"
+    shasum -a 256 Cargo.lock crates/q-periapt-sdk/src/{lib,tests}.rs \
+        crates/q-periapt-mlkem-native-sys/src/raw.rs "$dir"/*.in "$example" > "$out/inputs.sha256"
+    cargo build --release --locked --features "$features" -p q-periapt-sdk --example qp_receipt
+    bin="$CARGO_TARGET_DIR/release/examples/qp_receipt"
+    shasum -a 256 "$bin" > "$out/release.sha256"
+    "$bin" | tee "$out/release.log"
+    shasum -a 256 -c "$out/release.sha256"
+    cargo test --manifest-path "$temp/fixture/Cargo.toml" --locked --release --features "$features" \
+        --lib --no-run --message-format=json-render-diagnostics > "$temp/build.jsonl"
+    bench=$(python3 -ISB - "$temp/build.jsonl" <<'PY'
+import json,sys
+with open(sys.argv[1]) as f:
+    paths=[x["executable"] for x in map(json.loads,f)
+           if x["reason"]=="compiler-artifact" and x["target"]["name"]=="qp_comparison"
+           and x["profile"]["test"] and x["executable"]]
+if len(paths)!=1:
+    raise ValueError("expected one comparison executable")
+print(paths[0])
+PY
+    )
+    shasum -a 256 "$bench" > "$out/comparison.sha256"
+    "$bench" tests::comparison::compare_providers --exact --nocapture | tee "$out/pairs.log"
+    shasum -a 256 -c "$out/comparison.sha256" "$out/release.sha256" "$out/inputs.sha256"
+    python3 -ISB "$dir/verify.py" "$out" "$mode" | tee "$out/summary.txt"
+    (cd "$out"; shasum -a 256 *.txt *.log *.sha256 > SHA256SUMS)
+done
+rm "$example"
+trap - EXIT
+git diff --exit-code HEAD -- Cargo.lock crates/q-periapt-sdk crates/q-periapt-mlkem-native-sys

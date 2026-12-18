@@ -1,0 +1,58 @@
+name: Compare NEON and scalar portable ML-KEM on the same Arm host
+on:
+  push:
+    branches: [research/030-neon-screen-53d13397]
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [ubuntu-22.04-arm]
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          filter: blob:none
+          fetch-depth: 3
+          sparse-checkout: |
+            artifact
+            crates/q-periapt-backends/vectors
+            crates/q-periapt-mlkem-native-sys
+            research/mlkem-forward-ntt/peer-sdk
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.14.7"
+      - name: Verify the portable implementation and both load orders
+        shell: bash
+        run: |
+          set -euo pipefail
+          export QPERIAPT_PYTHON="$pythonLocation/bin/python3"
+          test "$(uname -m)" = aarch64
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          p=research/mlkem-forward-ntt/peer-sdk
+          n=crates/q-periapt-mlkem-native-sys/src
+          o="$RUNNER_TEMP/results"
+          mkdir -p "$o"
+          lscpu > "$o/host.txt"
+          git rev-parse HEAD HEAD^{tree} 53d133970739b3e00c47201d49ad02711e801219 > "$o/revisions.txt"
+          sha256sum "$n"/{peer_inverse,prepared_peer}.h > "$o/sources.sha256"
+          sh artifact/python-run.sh "$p/check.py" . | tee "$o/check.log"
+          test "$(grep -c '^NEON portable peer' "$o/check.log")" -eq 4
+          cp "$n"/{peer_inverse,prepared_peer,portable_one_shot}.h "$p/products-study/"
+          git restore --source=53d133970739b3e00c47201d49ad02711e801219 -- "$n/peer_inverse.h" "$n/prepared_peer.h"
+          for cc in gcc clang; do
+            mkdir -p "$o/$cc"
+            for order in AB BA; do
+              sh artifact/python-run.sh "$p/products-study/bench.py" . "$cc" "$o/$cc/$order" "$order" | tee "$o/$cc/$order.log"
+            done
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: neon-screen-${{ matrix.host }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/results
+          if-no-files-found: error
+          retention-days: 90

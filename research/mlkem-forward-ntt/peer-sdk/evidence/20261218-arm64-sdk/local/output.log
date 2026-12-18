@@ -1,0 +1,4 @@
+-O3
+PASS scalar model: 40001 centered inputs, 257 x 65536 products, 2 x 65536 dot corrections
+-O2 -fsanitize=undefined -fno-sanitize-recover=all
+PASS scalar model: 40001 centered inputs, 257 x 65536 products, 2 x 65536 dot corrections

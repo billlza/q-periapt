@@ -1,0 +1,127 @@
+[
+  {
+    "label": "screen",
+    "run": 50188544882,
+    "sha": "2a71426e074e2fc3c8527e736b4f06116d8c411e",
+    "id": 17177659996,
+    "name": "neon-screen-ubuntu-22.04-arm-1",
+    "digest": "sha256:076ea52fbf8be3512dc87045855c9b8240b560a4979e2bf00ebcb9d64aeb2a46",
+    "size": 1391,
+    "link": "https://github.com/billlza/q-periapt/actions/runs/50188544882/artifacts/17177659996",
+    "incomplete": "Jammy CPython selection before any timing"
+  },
+  {
+    "label": "screen",
+    "run": 50188544882,
+    "sha": "2a71426e074e2fc3c8527e736b4f06116d8c411e",
+    "id": 17179785844,
+    "name": "neon-screen-ubuntu-24.04-arm-1",
+    "digest": "sha256:0a2600df1623ebfc5cda7258e6c7a4c0d82e54c9f0893bbeb0a963b81e4eaf87",
+    "size": 1879,
+    "link": "https://github.com/billlza/q-periapt/actions/runs/50188544882/artifacts/17179785844",
+    "incomplete": "GCC 13 UBSan intercepted the signed low product after Clang passed. Replaced by explicitly unsigned operations."
+  },
+  {
+    "label": "paired",
+    "run": 50189147284,
+    "sha": "8d83d04691b5e7c76bbd31ca3f3f61345d0bf2bc",
+    "id": 17180181651,
+    "name": "paired-sdk-clang-18-1",
+    "digest": "sha256:b6f2962caf21a4fa5d1fecd6e63178c90ee20b244f661c76f9bdaf5edd215c80",
+    "size": 113814,
+    "link": "https://github.com/billlza/q-periapt/actions/runs/50189147284/artifacts/17180181651",
+    "replayed_offline": true
+  },
+  {
+    "label": "flow",
+    "run": 50189409786,
+    "sha": "0cb75f2dec8108f73bd0f4202ad2aaaba3d7928c",
+    "id": 17179379170,
+    "name": "peer-flow-clang-23-1",
+    "digest": "sha256:ddc7235eea0d0dfca00b2f821d32672635fdc4a954a2fa86516b9a5861f08682",
+    "size": 6720,
+    "link": "https://github.com/billlza/q-periapt/actions/runs/50189409786/artifacts/17179379170"
+  },
+  {
+    "label": "flow",
+    "run": 50189409786,
+    "sha": "0cb75f2dec8108f73bd0f4202ad2aaaba3d7928c",
+    "id": 17180430054,
+    "name": "peer-flow-arm-native-1",
+    "digest": "sha256:f6b9913163f9bb51caf5e5d34b1e6d29ca7f8cb5bf7e877e6e453c8e57cb6190",
+    "size": 6300,
+    "link": "https://github.com/billlza/q-periapt/actions/runs/50189409786/artifacts/17180430054"
+  },
+  {
+    "label": "flow",
+    "run": 50189409786,
+    "sha": "0cb75f2dec8108f73bd0f4202ad2aaaba3d7928c",
+    "id": 17180450631,
+    "name": "peer-flow-arm-musl-1",
+    "digest": "sha256:1738ddd6c85545240183488de60e29a69242dbf3b2b5e6b15ecd81a8a901730a",
+    "size": 6320,
+    "link": "https://github.com/billlza/q-periapt/actions/runs/50189409786/artifacts/17180450631",
+    "incomplete": "Superseded Arm build before the unsigned low-word correction. Excluded regardless of outcome."
+  },
+  {
+    "label": "flow",
+    "run": 50189409786,
+    "sha": "0cb75f2dec8108f73bd0f4202ad2aaaba3d7928c",
+    "id": 17180531403,
+    "name": "peer-flow-gcc-1",
+    "digest": "sha256:b15327730e55b63ae139b78d89134eb3ca5caa14840dc7b3df09465c5c2220f1",
+    "size": 6689,
+    "link": "https://github.com/billlza/q-periapt/actions/runs/50189409786/artifacts/17180531403"
+  },
+  {
+    "label": "screenV",
+    "run": 50190852166,
+    "sha": "25ade8a4376cde7eda2136bb6526c9233920a6c3",
+    "id": 17179943502,
+    "name": "neon-screen-ubuntu-24.04-arm-1",
+    "digest": "sha256:4e24f8fcc051b0229e0e199ae90f380306e32c286d8319c58bb8bea23865bd95",
+    "size": 85552,
+    "link": "https://github.com/billlza/q-periapt/actions/runs/50190852166/artifacts/17179943502"
+  },
+  {
+    "label": "screenV",
+    "run": 50190852166,
+    "sha": "25ade8a4376cde7eda2136bb6526c9233920a6c3",
+    "id": 17180576311,
+    "name": "neon-screen-ubuntu-22.04-arm-1",
+    "digest": "sha256:994700bd61036a75a71c83bef75d88e7fd64731b5446067b1c5d292fabc98552",
+    "size": 85047,
+    "link": "https://github.com/billlza/q-periapt/actions/runs/50190852166/artifacts/17180576311"
+  },
+  {
+    "label": "pairedV",
+    "run": 50190852173,
+    "sha": "25ade8a4376cde7eda2136bb6526c9233920a6c3",
+    "id": 17179404465,
+    "name": "paired-sdk-musl-gcc-1",
+    "digest": "sha256:36c0e68bfcc609fcf5cf4abe212768ea998d5d06a0c30e8f6ed34cb108a8795b",
+    "size": 110454,
+    "link": "https://github.com/billlza/q-periapt/actions/runs/50190852173/artifacts/17179404465",
+    "replayed_offline": true
+  },
+  {
+    "label": "flowV",
+    "run": 50190852188,
+    "sha": "25ade8a4376cde7eda2136bb6526c9233920a6c3",
+    "id": 17180860287,
+    "name": "peer-flow-arm-musl-1",
+    "digest": "sha256:4c627a78368016d3b971051538939b3ad43044e740d70962082efb271adbe2a6",
+    "size": 6320,
+    "link": "https://github.com/billlza/q-periapt/actions/runs/50190852188/artifacts/17180860287"
+  },
+  {
+    "label": "pairedF",
+    "run": 50191155193,
+    "sha": "6f1c15976c42bca14e0bba98cb1f13ac0693276d",
+    "id": 17180925650,
+    "name": "paired-sdk-musl-gcc-1",
+    "digest": "sha256:ea388c798bf97a995658272b86ba809c145b0d37c13e023b2b8b5b4b726a950c",
+    "size": 164794,
+    "link": "https://github.com/billlza/q-periapt/actions/runs/50191155193/artifacts/17180925650"
+  }
+]
