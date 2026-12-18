@@ -23,6 +23,35 @@ static int compare_bits(const uint8_t *out, const int16_t p[256], unsigned d)
     return 0;
 }
 
+/* Rotate every signed coefficient through all eight 16-bit lanes.
+ * The odd stride permutes each 256-value interval. Exercise every
+ * output alignment modulo 16 and check both sides of each write. */
+static int check_compression(void)
+{
+    int16_t input[256 + 7];
+    uint8_t output[16 + 15 + 320 + 16];
+    for (int32_t base = -32768; base < 32768; base += 256) {
+        for (unsigned off = 0; off < 16; ++off) {
+            int16_t *p = input + off % 8;
+            uint8_t *buf = output + 16 + off;
+            for (unsigned j = 0; j < 256; ++j)
+                p[j] = (int16_t)(base + (int32_t)((173*j + off) % 256));
+            for (unsigned d = 4; d <= 10; d += 6) {
+                memset(output, 0xa5, sizeof(output));
+                if (d == 4) qpn_peer_emit_4(buf, p);
+                else qpn_peer_emit_10(buf, p);
+                REQUIRE(compare_bits(buf, p, d) == 0);
+                for (unsigned i = 0; i < 16; ++i) {
+                    REQUIRE(output[off + i] == 0xa5);
+                    REQUIRE(buf[32*d + i] == 0xa5);
+                }
+            }
+        }
+    }
+    puts("PASS 65536 signed coefficients x 16 offsets x 2 SDK widths with write guards");
+    return 0;
+}
+
 static int32_t root(unsigned k)
 {
     int32_t z = 1;
@@ -399,6 +428,7 @@ int main(void)
     REQUIRE(check_public_expansion() == 0);
     REQUIRE(check_public_hash_stream() == 0);
     REQUIRE(check_encoded_boundaries() == 0);
+    REQUIRE(check_compression() == 0);
     int16_t p[256];
     uint8_t buf[320], pk[1184], ctx[6176], m[32], a[1120], b[1120];
     for (int32_t base = -32768; base < 32768; base += 256) {
