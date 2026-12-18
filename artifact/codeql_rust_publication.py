@@ -21,8 +21,18 @@ def read_json(path: Path, *, maximum=16 * 1024**2):
     return parse_strict_json_bytes(sdk.snapshot(path, maximum=maximum).data, label=path.name)
 
 
-def read_rows(path: Path):
-    rows = read_json(path)
+_NO_DIGEST = object()
+
+
+def read_rows(path: Path, *, expected_sha256: object = _NO_DIGEST):
+    # The macro census can be several MiB. Validate and decode the very
+    # same bounded snapshot, without a second open and digest pass.
+    snapshot = sdk.snapshot(path, maximum=16 * 1024**2)
+    # Metrics are compared by value. A missing or null digest in a profile
+    # must still fail for both tables that are bound by SHA-256.
+    if expected_sha256 is not _NO_DIGEST:
+        sdk.require(snapshot.sha256 == expected_sha256, "quality result bytes differ")
+    rows = parse_strict_json_bytes(snapshot.data, label=path.name)
     sdk.require(isinstance(rows, list) and all(isinstance(row, list) for row in rows), "invalid quality result rows")
     return rows
 
@@ -139,13 +149,11 @@ def _read_validated_profile(directory: Path, name: str, root: Path,
                 and profile.get("quality_pack_sha256") == sdk.snapshot(root / "artifact/codeql-rust-quality/qlpack.yml").sha256
                 and profile.get("quality_lock_sha256") == sdk.snapshot(root / "artifact/codeql-rust-quality/codeql-pack.lock.yml").sha256,
                 "profile quality query bytes differ")
-    for name_key, filename in (("macro_census_sha256", "MacroCalls.json"),
-                               ("extracted_paths_sha256", "ExtractedPaths.json")):
-        sdk.require(profile.get(name_key) == sdk.snapshot(directory / filename).sha256, "quality result bytes differ")
     metric_rows = read_rows(directory / "Metrics.json")
     metrics = quality._parse_metrics(metric_rows)
     sdk.require(profile.get("metrics") == metrics, "profile metrics differ")
-    paths = quality._parse_extracted_paths(read_rows(directory / "ExtractedPaths.json"))
+    paths = quality._parse_extracted_paths(read_rows(
+        directory / "ExtractedPaths.json", expected_sha256=profile.get("extracted_paths_sha256")))
     quality.validate_extraction_quality(frozenset(source), paths, metrics)
     inventory = read_json(directory / "QUERY_INVENTORY.json")
     pinned = read_json(root / "artifact/codeql_rust_queries.json")
@@ -161,7 +169,8 @@ def _read_validated_profile(directory: Path, name: str, root: Path,
                 "SARIF differs from the completed analysis")
     validate_sarif(parse_strict_json_bytes(sarif.data, label="results.sarif"), name)
     result = MacroProfile(TARGETS[name], source, frozenset(compiled),
-                          parse_macro_calls(read_rows(directory / "MacroCalls.json")),
+                          parse_macro_calls(read_rows(
+                              directory / "MacroCalls.json", expected_sha256=profile.get("macro_census_sha256"))),
                           metrics["source_macro_calls"], metrics["unresolved_source_macro_calls"])
     validate_active_macro_coverage(result)
     return ValidatedProfile(result, sarif.data, profile_snapshot.sha256, analysis_snapshot.sha256)
