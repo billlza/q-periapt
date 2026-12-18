@@ -1,7 +1,7 @@
-name: Compare fused public coefficient validation on GCC 11 and GCC 13
+name: Compare fixed-size prepared reads and public validation with the SSE2 SDK
 on:
   push:
-    branches: [research/030-paired-public-lanes-d0d3e495]
+    branches: [research/030-prepared-reads-b7cd8e98]
 permissions:
   contents: read
 jobs:
@@ -14,22 +14,27 @@ jobs:
             cc: gcc
             replica: 1
             baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
-            candidate: d0d3e49542625015a0a4626022cd05c19c0f3794
+            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
           - host: ubuntu-22.04
             cc: gcc
             replica: 2
             baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
-            candidate: d0d3e49542625015a0a4626022cd05c19c0f3794
+            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
           - host: ubuntu-24.04
             cc: gcc
             replica: 3
             baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
-            candidate: d0d3e49542625015a0a4626022cd05c19c0f3794
+            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
           - host: ubuntu-24.04
             cc: gcc
             replica: 4
             baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
-            candidate: d0d3e49542625015a0a4626022cd05c19c0f3794
+            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
+          - host: ubuntu-24.04
+            cc: clang-18
+            replica: 5
+            baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
+            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
     runs-on: ${{ matrix.host }}
     timeout-minutes: 45
     env:
@@ -124,14 +129,17 @@ jobs:
           "$COMPILER" --version > "$o/cc.txt"
           case "${{ matrix.host }}" in
             ubuntu-22.04) test "$("$COMPILER" -dumpfullversion)" = 11.4.0 ;;
-            ubuntu-24.04) test "$("$COMPILER" -dumpversion)" = 13 ;;
+            ubuntu-24.04)
+              if [[ "$COMPILER" == clang-18 ]]; then grep -q 'clang version 18\.' "$o/cc.txt"
+              else test "$("$COMPILER" -dumpversion)" = 13
+              fi ;;
             *) exit 1 ;;
           esac
           cmp A/Cargo.lock B/Cargo.lock
           diff -qr A/crates/q-periapt-sdk B/crates/q-periapt-sdk
           diff -qr -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
           echo '489c1adcded75991569f9dcab9fade5f8cb72e54d58e3827b8c2d43ffd0624a0  B/crates/q-periapt-mlkem-native-sys/src/peer_pack.h' | sha256sum -c -
-          echo '537c25c8a71211f09665b9c328ba4e4dee2b5b1563786d9dd2a00fd732d2ed8d  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
+          echo '14c616de2e5ed2a06eea0bf09549b271a97f137e37f6dd56560d5f0526fabf4d  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
           diff -qr A/$d B/$d
           for side in A B; do
             (
@@ -196,7 +204,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: lanes-${{ matrix.cc }}-${{ matrix.replica }}
+          name: prepared-reads-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
