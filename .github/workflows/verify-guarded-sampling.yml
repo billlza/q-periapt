@@ -1,0 +1,269 @@
+name: Check portable sampling and both SDK archive dataflow probes on GCC and Clang 23
+on:
+  push:
+    branches: [research/030-archive-noise-a6ee819e]
+permissions:
+  contents: read
+
+jobs:
+  clang-23:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CC_x86_64_unknown_linux_gnu: clang-23
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+    steps:
+      - name: Install the signed LLVM 23 toolchain alongside Clang 18
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --retry 4 --fail --silent --show-error --location https://apt.llvm.org/llvm-snapshot.gpg.key -o llvm.asc
+          test "$(gpg --batch --show-keys --with-colons llvm.asc | awk -F: '$1=="pub"{pub=1;next} $1=="fpr" && pub{print $10;pub=0}')" = 6084F3CF814B57C1CF12EFD515CF4D18AF4F7421
+          sudo install -m 0644 llvm.asc /usr/share/keyrings/qp-llvm.asc
+          echo 'deb [arch=amd64 signed-by=/usr/share/keyrings/qp-llvm.asc] https://apt.llvm.org/noble/ llvm-toolchain-noble-23 main' | sudo tee /etc/apt/sources.list.d/qp-llvm.list
+          sudo apt-get -o Acquire::Retries=4 -o Dir::Etc::sourcelist=sources.list.d/qp-llvm.list -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0 -o APT::Update::Error-Mode=any update
+          sudo apt-get -o Acquire::Retries=4 -y --no-install-recommends install clang-23 libclang-rt-23-dev
+          clang-18 --version
+          clang-23 --version
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Check Clang 23 arithmetic and the archive used by the release SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/clang23"
+          mkdir "$out"
+          git rev-parse HEAD HEAD^{tree} > "$out/revisions.txt"
+          rustc -vV > "$out/rustc.txt"
+          clang-23 --version > "$out/clang.txt"
+          p=research/mlkem-forward-ntt/peer-sdk
+          src=crates/q-periapt-mlkem-native-sys
+          PATH="/usr/lib/llvm-23/bin:$PATH" sh artifact/python-run.sh "$p/check.py" . | tee "$out/check.log"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/clang23-target"
+          cargo build --release --locked -p q-periapt-sdk --features portable-one-shot
+          archives=("$CARGO_TARGET_DIR"/release/build/q-periapt-mlkem-native-sys-*/out/libq_periapt_mlkem_native.a)
+          test "${#archives[@]}" = 1
+          archive=${archives[0]}
+          sha256sum "$archive" > "$out/archive.sha256"
+          readelf -p .comment "$archive" > "$out/compiler.txt"
+          grep -F 'clang version 23.' "$out/compiler.txt"
+          clang-23 -std=c99 -O3 -Wall -Wextra -Wconversion -Werror -pedantic-errors \
+            -I"$src/src" -I"$src/vendor/mlkem-native" "$p/check_archive.c" "$archive" -o "$RUNNER_TEMP/check-archive"
+          sha256sum "$RUNNER_TEMP/check-archive" > "$out/consumer.sha256"
+          sh artifact/python-run.sh - <<'PY' | "$RUNNER_TEMP/check-archive" | tee "$out/archive.log"
+          import json, pathlib, sys
+          data = pathlib.Path("crates/q-periapt-backends/vectors/acvp-ml-kem-768.json")
+          for case in json.loads(data.read_bytes())["encap"]:
+              for field, width in (("ek", 1184), ("m", 32), ("c", 1088), ("k", 32)):
+                  value = bytes.fromhex(case[field])
+                  if len(value) != width:
+                      raise ValueError(field)
+                  sys.stdout.buffer.write(value)
+          PY
+          sha256sum -c "$out/archive.sha256" "$out/consumer.sha256"
+          cargo test --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-sdk \
+            --features prepared-peer,portable-one-shot | tee "$out/sdk.log"
+      - name: Check both release archive entry points under Memcheck
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash artifact/ci_apt.sh -n -t 900 valgrind
+          bash research/mlkem-forward-ntt/peer-sdk/archive-dataflow/run.sh clang-23
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: clang23-peer-archive-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/clang23/
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: peer-flow-clang-23-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/peer-flow/*.txt
+            ${{ runner.temp }}/peer-flow/*.log
+            ${{ runner.temp }}/peer-flow/*.sha256
+            ${{ runner.temp }}/peer-flow/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 90
+
+  qualify:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    env:
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          # The SDK jobs use the source tree and fixtures. The archived
+          # distribution ZIPs are independently checked in full by CodeQL.
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        id: peer_python
+        with:
+          python-version: "3.14.7"
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: clippy,rustfmt
+      - name: Check both SDK modes and immutable peer handling
+        shell: bash
+        env:
+          QPERIAPT_PYTHON: ${{ steps.peer_python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir "$RUNNER_TEMP/results"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/results/revisions.txt"
+          rustc -vV > "$RUNNER_TEMP/results/rustc.txt"
+          sh artifact/python-run.sh research/mlkem-forward-ntt/peer-sdk/check.py . | tee "$RUNNER_TEMP/results/portable.log"
+          if [[ "$(uname -s)/$(uname -m)" == Linux/aarch64 ]]; then
+            test "$(grep -c '^NEON portable peer$' "$RUNNER_TEMP/results/portable.log")" = 4
+          fi
+          sh artifact/python-run.sh -m unittest test_mlkem_source_profiles test_rust_sdk_profile test_sdk_readme_coordinates test_rust_publish_contract test_rust_sdk_publication.SdkPublicationSourceTests.test_closed_publication_topology_matches_actual_cargo_production_edges
+          cargo fmt -p q-periapt-backends -p q-periapt-mlkem-native-sys -p q-periapt-sdk -- --check
+          cargo test --locked --release -p q-periapt-sdk
+          cargo test --locked --release -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features prepared-peer,sealed-operations
+          cargo clippy --locked --release -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features prepared-peer --all-targets -- -D warnings
+      - name: Check the one-shot feature and active provider
+        run: |
+          cargo test --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-backends -p q-periapt-sdk --features portable-one-shot
+          cargo clippy --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features portable-one-shot --all-targets -- -D warnings
+      - name: Check the native ARM public decode and feature unification
+        if: matrix.runner == 'ubuntu-24.04-arm' || matrix.runner == 'macos-26'
+        run: |
+          cargo test --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-backends -p q-periapt-sdk --features aarch64-one-shot
+          cargo test --release --locked -p q-periapt-mlkem-native-sys --features aarch64-one-shot,portable-one-shot
+          cargo clippy --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features aarch64-one-shot --all-targets -- -D warnings
+      - name: Verify and retain paired SDK timings
+        shell: bash
+        env:
+          QPERIAPT_PYTHON: ${{ steps.peer_python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          export RUSTFLAGS='--cfg qperiapt_performance_evidence'
+          for variant in compact full; do
+            export QP_TABLE="$variant"
+            for seed in 203040 203041; do
+              QP_PUBLIC_ORDER=$seed cargo test --locked --release -p q-periapt-sdk --features prepared-peer --lib tests::prepared_peer_measurements -- --exact --nocapture | tee "$RUNNER_TEMP/results/$variant-$seed.log"
+            done
+            sh artifact/python-run.sh research/mlkem-forward-ntt/peer-sdk/replay.py "$RUNNER_TEMP/results/$variant" | tee "$RUNNER_TEMP/results/$variant-summary.txt"
+          done
+      - name: Verify the release API path and compare independent ML-KEM providers
+        run: bash research/mlkem-forward-ntt/peer-sdk/provider-comparison/run.sh
+      - name: Verify the portable one-shot provider on native ARM64 Linux with musl
+        if: matrix.runner == 'ubuntu-24.04-arm'
+        shell: bash
+        env:
+          CARGO_BUILD_TARGET: aarch64-unknown-linux-musl
+          CC_aarch64_unknown_linux_musl: musl-gcc
+          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER: musl-gcc
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = aarch64
+          rustup target add "$CARGO_BUILD_TARGET" --toolchain 1.98.1
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends musl-tools
+          cargo test --locked --release -p q-periapt-mlkem-native-sys --features prepared-peer
+          cargo test --locked --release -p q-periapt-mlkem-native-sys -p q-periapt-sdk --features prepared-peer,portable-one-shot
+          cargo test --locked --release -p q-periapt-mlkem-native-sys --features portable-one-shot,aarch64-one-shot
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: sdk-peers-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/results/
+          if-no-files-found: error
+
+
+  compact:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    env:
+      CARGO_NET_RETRY: "8"
+      CARGO_HTTP_MULTIPLEXING: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: clippy
+      - name: Provision Memcheck and the Arm musl compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          packages=(valgrind)
+          if [[ "$(uname -m)" == aarch64 ]]; then packages+=(musl-tools); fi
+          bash artifact/ci_apt.sh -n -t 900 "${packages[@]}"
+      - name: Check the scalar dataflow boundary and exercise the full traditional call
+        run: bash research/mlkem-forward-ntt/peer-sdk/compact-dataflow/check-sdk.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: compact-dataflow-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/compact/
+            ${{ runner.temp }}/bounded/*.log
+            ${{ runner.temp }}/bounded/*.txt
+          retention-days: 90
+          if-no-files-found: error
+      - name: Check release ML-KEM direct and prepared archive paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$(uname -m)" in
+            aarch64) profiles=(arm-native arm-musl) ;;
+            x86_64) profiles=(gcc) ;;
+            *) exit 2 ;;
+          esac
+          for profile in "${profiles[@]}"; do
+            work="$RUNNER_TEMP/archive-checks/$profile"
+            mkdir -p "$work"
+            RUNNER_TEMP="$work" bash research/mlkem-forward-ntt/peer-sdk/archive-dataflow/run.sh "$profile"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: peer-flow-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/archive-checks/*/peer-flow/*.txt
+            ${{ runner.temp }}/archive-checks/*/peer-flow/*.log
+            ${{ runner.temp }}/archive-checks/*/peer-flow/*.sha256
+            ${{ runner.temp }}/archive-checks/*/peer-flow/SHA256SUMS
+          retention-days: 90
+          if-no-files-found: error
