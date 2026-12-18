@@ -1,0 +1,195 @@
+name: Paired complete SDK comparison on one pinned core
+on:
+  push:
+    branches: [research/030-bmi1-paired-6a4abf60]
+permissions:
+  contents: read
+jobs:
+  paired:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 1
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: 6a4abf60b39724e7b2fc015609ca5535ad26d058
+          - host: ubuntu-24.04
+            cc: clang-18
+            replica: 2
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: 6a4abf60b39724e7b2fc015609ca5535ad26d058
+          - host: ubuntu-24.04
+            cc: clang-23
+            replica: 3
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: 6a4abf60b39724e7b2fc015609ca5535ad26d058
+          - host: ubuntu-24.04
+            cc: clang-23
+            replica: 4
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: 6a4abf60b39724e7b2fc015609ca5535ad26d058
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 45
+    env:
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+      COMPILER: ${{ matrix.cc }}
+      EXPECT_A: ${{ matrix.baseline }}
+      EXPECT_B: ${{ matrix.candidate }}
+    steps:
+      - name: Install the signed LLVM 23 toolchain alongside Clang 18
+        if: matrix.cc == 'clang-23'
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --retry 4 --fail --silent --show-error --location https://apt.llvm.org/llvm-snapshot.gpg.key -o llvm.asc
+          test "$(gpg --batch --show-keys --with-colons llvm.asc | awk -F: '$1=="pub"{pub=1;next} $1=="fpr" && pub{print $10;pub=0}')" = 6084F3CF814B57C1CF12EFD515CF4D18AF4F7421
+          sudo install -m 0644 llvm.asc /usr/share/keyrings/qp-llvm.asc
+          echo 'deb [arch=amd64 signed-by=/usr/share/keyrings/qp-llvm.asc] https://apt.llvm.org/noble/ llvm-toolchain-noble-23 main' | sudo tee /etc/apt/sources.list.d/qp-llvm.list
+          sudo apt-get -o Acquire::Retries=4 -o Dir::Etc::sourcelist=sources.list.d/qp-llvm.list -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0 -o APT::Update::Error-Mode=any update
+          sudo apt-get -o Acquire::Retries=4 -y --no-install-recommends install clang-23 libclang-rt-23-dev
+          clang-18 --version
+          clang-23 --version
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: H
+          persist-credentials: false
+          sparse-checkout: |
+            artifact
+            research/mlkem-forward-ntt/peer-sdk/paired-sdk
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: B
+          ref: ${{ matrix.candidate }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: A
+          ref: ${{ matrix.baseline }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: rustfmt
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.14.7"
+      - name: Build the two unchanged SDK releases and interleave matching blocks
+        shell: bash
+        run: |
+          set -euo pipefail
+          export QPERIAPT_PYTHON="$pythonLocation/bin/python3"
+          test "$(git -C H rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C A rev-parse HEAD)" = "$EXPECT_A"
+          test "$(git -C B rev-parse HEAD)" = "$EXPECT_B"
+          d=research/mlkem-forward-ntt/peer-sdk/provider-comparison
+          h="$PWD/H/research/mlkem-forward-ntt/peer-sdk/paired-sdk"
+          o="$RUNNER_TEMP/results"
+          mkdir "$o"
+          lscpu > "$o/cpu.txt"
+          head -n 28 /proc/cpuinfo > "$o/processor.txt"
+          echo "$GITHUB_SHA" > "$o/harness.txt"
+          sha256sum "$h/"*.py > "$o/drivers.sha256"
+          rustc -vV > "$o/rustc.txt"
+          test "$(rustc --version | cut -d ' ' -f2)" = 1.98.1
+          if [[ "$COMPILER" == musl-gcc ]]; then
+            test "$(uname -m)" = aarch64
+            export CARGO_BUILD_TARGET=aarch64-unknown-linux-musl
+            export CC_aarch64_unknown_linux_musl=musl-gcc
+            export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=musl-gcc
+            rustup target add "$CARGO_BUILD_TARGET" --toolchain 1.98.1
+            # The repository APT helper serves Noble arm64. Use the same
+            # signed image sources as the prepared-peer musl job on Jammy.
+            sudo apt-get -o Acquire::Retries=3 update
+            sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends musl-tools
+          else
+            test "$(uname -m)" = x86_64
+            export CC_x86_64_unknown_linux_gnu="$COMPILER"
+          fi
+          "$COMPILER" --version > "$o/cc.txt"
+          cmp A/Cargo.lock B/Cargo.lock
+          diff -qr -x lib.rs -x compact.rs A/crates/q-periapt-sdk B/crates/q-periapt-sdk
+          diff -qr -x build.rs -x peer_bmi.c -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
+          diff -qr A/$d B/$d
+          for side in A B; do
+            (
+              cd "$side"
+              git rev-parse HEAD HEAD^{tree} > "$o/$side.txt"
+              sha256sum crates/q-periapt-sdk/src/{lib.rs,prepared/compact.rs} >> "$o/$side.txt"
+              sha256sum crates/q-periapt-mlkem-native-sys/src/{peer_inverse,prepared_peer,portable_one_shot}.h >> "$o/$side.txt"
+              export RUNNER_TEMP="$RUNNER_TEMP/$side"
+              mkdir -p "$RUNNER_TEMP/results"
+              sed -i '/^\[features\]$/a portable-one-shot = ["q-periapt-backends/portable-one-shot"]' "$d/Cargo.toml.in"
+              sed -i "s/'portable':{/'opt':{'portable-c+qp-768-one-shot'},'portable':{/" "$d/verify.py"
+              sed -E -e 's/profiles=\([^)]*\)/profiles=(opt)/' \
+                -e 's/^    features=prepared-peer$/    features=prepared-peer,portable-one-shot/' \
+                -e 's@CARGO_TARGET_DIR/release/examples@CARGO_TARGET_DIR/${CARGO_BUILD_TARGET:+$CARGO_BUILD_TARGET/}release/examples@' \
+                "$d/run.sh" > "$RUNNER_TEMP/only.sh"
+              # Run an unmodified receipt and the original independent comparison first.
+              # Then rebuild the fixture only, with the synchronization hook outside timers.
+              bash "$RUNNER_TEMP/only.sh"
+              mv "$RUNNER_TEMP/results/opt" "$o/$side"
+              t=("$RUNNER_TEMP"/qp-providers.*)
+              test "${#t[@]}" = 1
+              sh ../H/artifact/python-run.sh "$h/sync.py" stage "$PWD/$d/compare.rs.in"
+              sh artifact/python-run.sh "$d/stage.py" "$t/extra"
+              export CARGO_TARGET_DIR="$t/extra-target" RUSTFLAGS="-D warnings"
+              cargo test --manifest-path "$t/extra/Cargo.toml" --locked --release --features prepared-peer,portable-one-shot --lib --no-run --message-format=json-render-diagnostics > "$t/test.jsonl"
+              bench=$(sh artifact/python-run.sh - "$t/test.jsonl" <<'PYTHON'
+          import json,sys
+          with open(sys.argv[1]) as f:
+              exe,=[x["executable"] for x in map(json.loads,f) if x["reason"]=="compiler-artifact" and x["target"]["name"]=="qp_comparison" and x["profile"]["test"] and x["executable"]]
+          print(exe)
+          PYTHON
+              )
+              sha256sum -c "$o/$side/comparison.sha256" "$o/$side/release.sha256"
+              (cd "$o/$side" && sha256sum -c SHA256SUMS)
+              mv "$o/$side/comparison.sha256" "$o/$side/original.sha256"
+              sed -i 's/  comparison.sha256$/  original.sha256/' "$o/$side/SHA256SUMS"
+              (cd "$o/$side" && sha256sum -c SHA256SUMS)
+              sha256sum "$bench" > "$o/$side/comparison.sha256"
+              test "$(cut -d' ' -f1 "$o/$side/original.sha256")" != "$(cut -d' ' -f1 "$o/$side/comparison.sha256")"
+              find "$t/extra-target" -path '*/release/build/q-periapt-mlkem-native-sys-*/out/*.o' -type f -print0 | xargs -0 -r readelf -p .comment > "$o/$side/compiler.txt"
+              if [[ "$COMPILER" = clang-* ]]; then grep -qi "clang version ${COMPILER#clang-}\." "$o/$side/compiler.txt"; else grep -q 'GCC:' "$o/$side/compiler.txt"; fi
+              sha256sum "$t/extra/src/tests.rs" > "$o/$side/test-source.sha256"
+              if [[ "$side" == B ]]; then
+                sha256sum crates/q-periapt-mlkem-native-sys/{src/peer_bmi.c,build.rs} >> "$o/$side.txt"
+                mapfile -t bmi < <(find "$t/extra-target" -type f -path '*/release/build/q-periapt-mlkem-native-sys-*/out/*-peer_bmi.o')
+                test "${#bmi[@]}" = 1
+                sha256sum "${bmi[0]}" > "$o/B/bmi.sha256"
+                objdump -d "${bmi[0]}" > "$o/B/bmi.txt"
+                grep -E '[[:space:]]andn[q]?[[:space:]]' "$o/B/bmi.txt" > "$o/B/andn.txt"
+                grep -qw bmi1 /proc/cpuinfo
+              fi
+              git diff --exit-code HEAD -- crates Cargo.toml Cargo.lock
+            )
+          done
+          diff -qr A/$d B/$d
+          test "$(cut -d' ' -f1 "$o/A/test-source.sha256")" = "$(cut -d' ' -f1 "$o/B/test-source.sha256")"
+          (cd H && sh artifact/python-run.sh "$h/sync.py" run "$o")
+          (cd H && sh artifact/python-run.sh "$h/analyze.py" "$o")
+          sha256sum -c "$o"/{A,B}/{release,comparison}.sha256
+          sha256sum -c "$o/drivers.sha256"
+          (cd "$o" && sha256sum */*.log */*.csv *.csv *.txt > checksums)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: paired-sdk-${{ matrix.cc }}-${{ matrix.replica }}
+          path: ${{ runner.temp }}/results
+          retention-days: 90
+          if-no-files-found: error
