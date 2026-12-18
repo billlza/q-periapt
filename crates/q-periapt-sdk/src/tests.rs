@@ -1333,6 +1333,59 @@ mod prepared_peer {
     }
 
     #[test]
+    fn prepared_peer_requires_rebinding_after_policy_activation() -> Result<(), Error> {
+        use X25519Precomputation::{Compact, Full};
+
+        fn prepare_recipient<'a>(
+            rt: &'a Runtime,
+            key: &'a PublicKey,
+            table: Option<X25519Precomputation>,
+        ) -> Result<PreparedPeer<'a>, Error> {
+            let mut peer = rt.prepare_peer(key)?;
+            if let Some(choice) = table {
+                // Accept ordinary X25519 on Ok(false) and propagate errors.
+                peer.precompute_x25519_with(choice)?;
+            }
+            Ok(peer)
+        }
+
+        let rt = runtime(Limits::default());
+        let key = rt.generate_with(coins(31))?;
+        let encoded = key.public_key()?.to_bytes();
+        let pk = PublicKey::from_bytes(&encoded)?;
+        let mut peer = prepare_recipient(&rt, &pk, Some(Compact))?;
+        assert_eq!(peer.x25519_precomputation(), Some(Compact));
+
+        let (policy, signature) = signed_update(3, 42, "");
+        let update = rt.prepare_policy_update(&policy, &signature)?;
+        let sent = peer.encapsulate(b"app/first")?;
+        let opened = key.decapsulate(&sent.ciphertext, b"app/first")?;
+        assert!(bytes(&opened).as_bytes() == bytes(&sent.secret).as_bytes());
+
+        // Simulate the host's atomic state comparison and commit.
+        let mut stored = rt.trusted_state();
+        let (previous, next) = update.states()?;
+        assert_eq!(stored, previous);
+        stored = next;
+        let successor = update.activate_after_persist()?;
+        assert_eq!(successor.trusted_state(), stored);
+        let ctx = b"app/second";
+        assert!(matches!(peer.encapsulate(ctx), Err(Error::Closed)));
+        assert_eq!(peer.precompute_x25519_with(Compact), Err(Error::Closed));
+        assert_eq!(peer.precompute_x25519_with(Full), Err(Error::Closed));
+
+        // Keep the public bytes fixed to isolate the runtime change.
+        let direct = successor.encapsulate_with(&pk, ctx, coins(73))?;
+        for choice in [None, Some(Compact), Some(Full)] {
+            let rebound = prepare_recipient(&successor, &pk, choice)?;
+            assert_eq!(rebound.x25519_precomputation(), choice);
+            let sent = rebound.encapsulate_with(ctx, coins(73))?;
+            check_pair(&direct, &sent);
+        }
+        Ok(())
+    }
+
+    #[test]
     fn prepared_peer_checks_public_inputs_and_twists() {
         let rt = runtime(Limits::default());
         let key = rt.generate_with(coins(11)).expect("key");

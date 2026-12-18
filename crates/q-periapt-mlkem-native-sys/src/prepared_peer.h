@@ -5,8 +5,8 @@
  */
 #include "src/fips202/keccakf1600.h"
 #if defined(QPN_MLKEM_BUILD_PORTABLE) && UINTPTR_MAX == UINT64_MAX
-#include "peer_pack.h"
 #include "peer_inverse.h"
+#include "peer_pack.h"
 
 #if MLKEM_K != 3 || MLKEM_N != 256 || MLKEM_Q != 3329 || MLK_XOF_RATE != 168
 #error This implementation only supports ML-KEM-768

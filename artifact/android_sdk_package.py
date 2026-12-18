@@ -119,6 +119,7 @@ def command_log_directory(log: Path, *, retry_classpath_download: bool):
     try:
         stems = [log.name]
         if retry_classpath_download:
+            # Reject stale evidence from the former three-attempt policy too.
             stems.extend(f"{log.name}-attempt-{attempt}" for attempt in range(1, 4))
         for stem in stems:
             for suffix in (".stdout", ".stderr", ".json"):
@@ -154,9 +155,14 @@ def run(args: list[str], log: Path, cwd: Path, env: dict, *, retry_classpath_dow
                 "dependency retry requires the unchanged online SDK build command")
     deadline = time.monotonic() + 900
     stdout_remaining, stderr_remaining = 16 * 1024 * 1024, 8 * 1024 * 1024
+    attempts = 2 if retry_classpath_download else 1
+    reserve = 300
     with command_log_directory(log, retry_classpath_download=retry_classpath_download) as descriptor:
-        for attempt in range(1, 4 if retry_classpath_download else 2):
+        for attempt in range(1, attempts + 1):
             remaining = int(deadline - time.monotonic()) if retry_classpath_download else 900
+            if attempt > 1 and remaining < reserve:
+                # A late wake-up must still leave enough time for compilation and R8.
+                break
             require(remaining > 0, "command exhausted its original 900-second bound")
             with contextlib.chdir(cwd):
                 result = capture_output(args, timeout_seconds=remaining, maximum_stdout_bytes=stdout_remaining,
@@ -167,19 +173,17 @@ def run(args: list[str], log: Path, cwd: Path, env: dict, *, retry_classpath_dow
                 write_command_log(descriptor, f"{log.name}-attempt-{attempt}", result.stdout, result.stderr,
                                   {"argv": args, "cwd": str(cwd), "returncode": result.returncode,
                                    "timeout_seconds": remaining, "attempt": attempt})
-            if (not retry_classpath_download or result.returncode != 1 or attempt == 3
+            if (attempt == attempts or result.returncode != 1
                     or stdout_remaining <= 0 or stderr_remaining <= 0
                     or not retryable_maven_classpath_failure(result.stdout, result.stderr)):
                 break
-            # Run 50304799605 still received only Central 429s after 289 s.
-            # Gradle omits Retry-After. Stagger the last request across CI runs
-            # and reserve five minutes for resolution, compilation and R8.
-            pause = 30
-            if attempt == 2:
-                run_id = env.get("GITHUB_RUN_ID", "")
-                slot = int(run_id) % 60 if re.fullmatch(r"[0-9]{1,20}", run_id) else 0
-                pause = 360 + slot
-            if deadline - time.monotonic() < pause + 300:
+            # Run 50386770058 reported the same 15 Central POMs on all
+            # three attempts, including the one after a 418-second pause.
+            # Gradle reports no Retry-After here. Allow one staggered retry.
+            run_id = env.get("GITHUB_RUN_ID", "")
+            slot = int(run_id) % 60 if re.fullmatch(r"[0-9]{1,20}", run_id) else 0
+            pause = 480 + slot
+            if deadline - time.monotonic() < pause + reserve:
                 break
             time.sleep(pause)
         write_command_log(descriptor, log.name, result.stdout, result.stderr,
