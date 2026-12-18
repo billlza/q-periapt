@@ -1,0 +1,79 @@
+name: Validate filtered source checkout and CodeQL evidence readers
+on:
+  push:
+    branches: [research/030-verified-checkout-and-log-replay]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - area: source
+            rev: 29c60dcc201f613dcc68b18d2a879cbd593b4ff4
+          - area: logs
+            rev: e29194f471a006767810a8fb1cb7d1a814473872
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: main
+        with:
+          ref: ${{ matrix.rev }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.14.7"
+      - name: Check exact revision and working tree
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ matrix.rev }}"
+          git rev-parse HEAD 'HEAD^{tree}'
+          git status --porcelain
+          git ls-files -t | awk '$1=="S" {n++} END {print n, "excluded paths"}'
+          du -sk .git
+      - name: Validate source selection and checkout contracts
+        if: matrix.area == 'source'
+        run: |
+          set -euo pipefail
+          bash artifact/ci_source_checkout.sh
+          test "$(git ls-files -t | grep -c '^S ')" = 544
+          set -eu
+          python3 -ISB -Werror artifact/python_bootstrap.py - <<'PY'
+          import unittest
+          import test_continuity_workflow_partitions as m
+          prefix = 'test_proof_to_byte_release.ProofToByteReleaseMarkerTests.'
+          selected = [
+              prefix + 'test_ci_check_fetches_full_history_for_evidence_successors',
+              prefix + 'test_checkout_git_init_configuration_is_exact_and_step_scoped',
+              prefix + 'test_ci_checkout_mutations_fail_closed',
+              prefix + 'test_canonical_rust_toolchain_is_source_pinned_and_provisioned',
+              prefix + 'test_python_runner_guard_distinguishes_sparse_checkout_data_and_execution',
+              'test_ci_source_checkout', 'test_codeql_workflow_contract',
+              'test_reference_root_workflow', 'test_reference_account_workflow',
+              'test_rust_toolchain_retry', 'test_standard_tls_interop'
+          ]
+          selected += ['test_continuity_workflow_partitions.ContinuityWorkflowPartitionsTests.' + name
+                       for name in dir(m.ContinuityWorkflowPartitionsTests)
+                       if name.startswith('test_') and not name.startswith('test_actual_enrollment_')]
+          suite = unittest.defaultTestLoader.loadTestsFromNames(selected)
+          result = unittest.TextTestRunner(verbosity=2).run(suite)
+          raise SystemExit(not result.wasSuccessful())
+          PY
+      - name: Validate macro coverage and log observations
+        if: matrix.area == 'logs'
+        run: |
+          set -euo pipefail
+          python3 -ISB -Werror artifact/python_bootstrap.py -m unittest test_codeql_progress test_codeql_rust_plan test_codeql_rust_profile test_codeql_rust_publication test_codeql_compiler_sources test_codeql_target_coverage test_codeql_cargo_metadata test_codeql_rust_transfer test_codeql_consumer_context
+      - name: Check tracked sources
+        run: git diff --exit-code HEAD
