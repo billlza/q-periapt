@@ -19,6 +19,17 @@ def workflow_job(text, name):
     return match[1]
 
 
+def selected_upload_files(root, patterns):
+    # A terminal ** yields only directories on older pathlib versions.
+    # Request the leaf explicitly so immediate and nested files both count.
+    files = set()
+    for pattern in patterns:
+        if pattern.endswith('/**'):
+            pattern += '/*'
+        files.update(path for path in root.glob(pattern) if path.is_file())
+    return files
+
+
 def workflow_steps(job):
     return [step.rstrip() + '\n' for step in re.findall(r'(?ms)^      - .*?(?=^      - |^  #|\Z)', job)]
 
@@ -245,6 +256,20 @@ class ContinuityWorkflowPartitionsTests(unittest.TestCase):
             with self.subTest(change=after), self.assertRaisesRegex(ValueError, 'retain failures'):
                 native(changed)
 
+    def test_terminal_recursive_upload_glob_matches_only_the_selected_files(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            files = ('public/direct', 'public/nested/file', 'private/journal',
+                     'visible/a.public', 'visible/b.private', 'visible/nested/c.public')
+            for name in files:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b'fixture')
+            selected = selected_upload_files(root, ['public/**', 'visible/**/*.public'])
+            self.assertEqual(selected, {root / name for name in (
+                'public/direct', 'public/nested/file', 'visible/a.public', 'visible/nested/c.public')})
+            self.assertEqual(selected_upload_files(root, ['public/*']), {root / 'public/direct'})
+
     def test_installed_jni_public_directories_survive_artifact_selection(self):
         block = self.native.split('  continuity-installed-swift:\n', 1)[1].split('\n  continuity-installed-coverage:', 1)[0]
         retained = block.split('      - name: Retain native packages and selected public execution evidence\n', 1)[1]
@@ -264,7 +289,7 @@ class ContinuityWorkflowPartitionsTests(unittest.TestCase):
                     required.add(path)
             private = root / "target/continuity-installed-swift/private/journal"
             private.parent.mkdir(); private.write_bytes(b"must not be selected")
-            selected = {path for pattern in patterns for path in root.glob(pattern) if path.is_file()}
+            selected = selected_upload_files(root, patterns)
             self.assertEqual(required - selected, set(), "JNI public evidence omitted from uploaded archive")
             self.assertNotIn(private, selected)
 
@@ -300,7 +325,7 @@ class ContinuityWorkflowPartitionsTests(unittest.TestCase):
                 for path in private:
                     path.parent.mkdir(parents=True, exist_ok=True)
                     path.write_bytes(b'private state must not be selected')
-                selected = {path for pattern in patterns for path in root.glob(pattern) if path.is_file()}
+                selected = selected_upload_files(root, patterns)
                 self.assertEqual(required - selected, set(), 'publication raw bytes omitted from uploaded archive')
                 self.assertEqual(private & selected, set(), 'publication upload includes private runtime state')
 
