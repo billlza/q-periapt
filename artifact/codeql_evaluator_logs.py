@@ -17,6 +17,7 @@ def require(condition: bool, message: str) -> None:
         raise ObservationError(message)
 
 
+_TIMESTAMP = re.compile(r"\[([0-9-]{10} [0-9:]{8})\]")
 _EVICTION_AMOUNT = re.compile(r"[0-9.]+")
 _EVICTION_CATEGORY = re.compile(r"(?:Ki|Mi|Gi|Ti)?B ([A-Z_]+)")
 _TAINT_STAGE = re.compile(r"Stage([0-9])::")
@@ -37,47 +38,60 @@ def observe(evidence: Path, *, pattern: str = "**/*", stdio_prefix: str | None =
     if capture_invocation:
         result["jvm_heap_mb_arguments"] = []
     total_bytes = 0
+    last_prefix = None
 
     def observe(line: bytes) -> None:
-        text = line.decode("utf-8", errors="replace")
-        stamp = re.match(r"\[([0-9-]{10} [0-9:]{8})\]", text)
-        if stamp:
-            result["first_timestamp"] = result["first_timestamp"] or stamp[1]
-            result["last_timestamp"] = stamp[1]
-        if "This is codeql execute queries " in text:
-            result["evaluator_start_lines"] += 1
-            result["off_heap_mb_observed"].extend(int(value) for value in re.findall(r"--off-heap-ram=([0-9]+)(?:\s|$)", text))
-            if capture_invocation:
-                result["jvm_heap_mb_arguments"].extend(int(value) for value in
-                    re.findall(r"-J-Xmx([0-9]+)M(?:\s|$)", text))
-        if "[PROGRESS]" in text:
-            result["query_starts"] += "Starting evaluation of " in text
-            result["query_completions"] += "Evaluation done; writing results to " in text
-            # The first marker and final suffix have the same selection as
-            # the former greedy search, without retrying a growing suffix
-            # at every repeated marker in a malformed, bounded log line.
-            trimmed = text.rstrip()
-            marker = "] Loaded "
-            start = trimmed.find(marker)
-            if start >= 0 and trimmed.endswith(".qlx."):
-                loaded = trimmed[start + len(marker):-1]
-                if len(loaded) > len(".qlx"):
-                    result["precompiled_query_loads"].append(loaded)
-        result["query_compilations"] += "Compiling query plan for " in text
-        result["pause_count"] += "Pausing evaluation to " in text
-        if "Pausing evaluation to evict " in text:
-            result["eviction_pause_count"] += 1
-            # Consume each maximal numeric run once. Searching the complete
-            # old pattern could restart at every dot when its suffix failed.
-            found = set()
-            for amount in _EVICTION_AMOUNT.finditer(text):
-                category = _EVICTION_CATEGORY.match(text, amount.end())
-                if category:
-                    found.add(category[1])
-            for category in found:
-                categories = result["eviction_categories"]
-                categories[category] = categories.get(category, 0) + 1
-        if "TaintReach::" in text:
+        nonlocal last_prefix
+        text = line.decode("utf-8", "replace")
+        # Many lines share one second. Only an exact previously matched
+        # prefix leaves both timestamps unchanged. Still parse every event.
+        if last_prefix is None or not text.startswith(last_prefix):
+            stamp = _TIMESTAMP.match(text)
+            if stamp:
+                last_prefix = stamp[0]
+                result["first_timestamp"] = result["first_timestamp"] or stamp[1]
+                result["last_timestamp"] = stamp[1]
+        # Most lines are evaluator detail. A single-character search can
+        # rule out both query messages or both progress and pause messages.
+        # Markers can coexist anywhere on a line, including with an iteration.
+        if "q" in text:
+            if "This is codeql execute queries " in text:
+                result["evaluator_start_lines"] += 1
+                result["off_heap_mb_observed"].extend(int(value) for value in re.findall(r"--off-heap-ram=([0-9]+)(?:\s|$)", text))
+                if capture_invocation:
+                    result["jvm_heap_mb_arguments"].extend(int(value) for value in
+                        re.findall(r"-J-Xmx([0-9]+)M(?:\s|$)", text))
+            if "Compiling query plan for " in text:
+                result["query_compilations"] += 1
+        if "P" in text:
+            if "[PROGRESS]" in text:
+                result["query_starts"] += "Starting evaluation of " in text
+                result["query_completions"] += "Evaluation done; writing results to " in text
+                # The first marker and final suffix have the same selection as
+                # the former greedy search, without retrying a growing suffix
+                # at every repeated marker in a malformed, bounded log line.
+                trimmed = text.rstrip()
+                marker = "] Loaded "
+                start = trimmed.find(marker)
+                if start >= 0 and trimmed.endswith(".qlx."):
+                    loaded = trimmed[start + len(marker):-1]
+                    if len(loaded) > len(".qlx"):
+                        result["precompiled_query_loads"].append(loaded)
+            if "Pausing evaluation to " in text:
+                result["pause_count"] += 1
+                if "Pausing evaluation to evict " in text:
+                    result["eviction_pause_count"] += 1
+                    # Consume each maximal numeric run once. Searching the complete
+                    # old pattern could restart at every dot when its suffix failed.
+                    found = set()
+                    for amount in _EVICTION_AMOUNT.finditer(text):
+                        category = _EVICTION_CATEGORY.match(text, amount.end())
+                        if category:
+                            found.add(category[1])
+                    for category in found:
+                        categories = result["eviction_categories"]
+                        categories[category] = categories.get(category, 0) + 1
+        if "(iteration " in text and "TaintReach::" in text:
             stage_match = _TAINT_STAGE.search(text)
             last_iteration = None
             if stage_match:
@@ -87,7 +101,10 @@ def observe(evidence: Path, *, pattern: str = "**/*", stdio_prefix: str | None =
                 stage, iteration = stage_match[1], last_iteration
                 iterations = result["max_taint_stage_iterations"]
                 iterations[stage] = max(iterations.get(stage, 0), int(iteration))
-        require(time.monotonic() <= deadline, "evaluator observation exceeded its bound")
+        # Keep both per-line bounds inline on this hot path. As with
+        # require(), only a successful comparison admits the input.
+        if not time.monotonic() <= deadline:
+            raise ObservationError("evaluator observation exceeded its bound")
 
     paths = sorted((evidence / "evaluator").glob(pattern))
     require(len(paths) <= 128, "evaluator log member census exceeds its bound")
@@ -105,7 +122,8 @@ def observe(evidence: Path, *, pattern: str = "**/*", stdio_prefix: str | None =
             lines = (bytes(pending) + block).split(b"\n")
             pending[:] = lines.pop()
             for line in lines:
-                require(len(line) <= maximum_line_bytes, "evaluator log line exceeds its bound")
+                if not len(line) <= maximum_line_bytes:
+                    raise ObservationError("evaluator log line exceeds its bound")
                 observe(line)
             require(len(pending) <= maximum_line_bytes, "evaluator log line exceeds its bound")
 

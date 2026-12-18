@@ -190,7 +190,8 @@ class RustPublicationTests(unittest.TestCase):
             self.assertEqual(reads.count(self.root / relative), 1, relative)
         paired = self.read(output / "PAIRED_QUALITY.json")
         for name, directory in self.paths.items():
-            for filename in ("PROFILE.json", "ANALYSIS.json", "results.sarif"):
+            for filename in ("PROFILE.json", "ANALYSIS.json", "results.sarif",
+                             "MacroCalls.json", "ExtractedPaths.json", "Metrics.json"):
                 self.assertEqual(reads.count(directory / filename), 1, filename)
             record = paired["profile_inputs"][name]
             self.assertEqual(record["profile_sha256"], self.digest(directory / "PROFILE.json"))
@@ -497,6 +498,33 @@ class RustPublicationTests(unittest.TestCase):
         self.write(directory / "ANALYSIS.json", analysis)
         (directory / "results.sarif").write_bytes(b"corrupted")
         with self.assertRaisesRegex(ValueError, "SARIF differs"):
+            self.validate("native")
+
+    def test_missing_or_null_quality_digests_are_never_optional(self) -> None:
+        directory = self.paths["native"]
+        original = self.read(directory / "PROFILE.json")
+        for key in ("macro_census_sha256", "extracted_paths_sha256"):
+            for missing in (False, True):
+                changed = dict(original)
+                if missing:
+                    del changed[key]
+                else:
+                    changed[key] = None
+                self.rebind_profile("native", changed)
+                with self.subTest(key=key, missing=missing), \
+                        self.assertRaisesRegex(ValueError, "quality result bytes differ"):
+                    self.validate("native")
+
+    def test_quality_snapshot_checks_digest_before_strict_decoding(self) -> None:
+        directory = self.paths["native"]
+        path = directory / "ExtractedPaths.json"
+        path.write_bytes(b'[{"path": 1, "path": 2}]')
+        with self.assertRaisesRegex(ValueError, "quality result bytes differ"):
+            self.validate("native")
+        profile = self.read(directory / "PROFILE.json")
+        profile["extracted_paths_sha256"] = self.digest(path)
+        self.rebind_profile("native", profile)
+        with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
             self.validate("native")
 
     def test_reordered_macro_rows_require_their_own_recorded_digest(self) -> None:

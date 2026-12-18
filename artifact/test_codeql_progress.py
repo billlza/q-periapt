@@ -16,6 +16,88 @@ from bounded_process import capture_output
 import codeql_evaluator_logs as logs
 
 
+class EvaluatorObservationTests(unittest.TestCase):
+    def test_mixed_messages_and_detail_lines_keep_independent_observations(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "evaluator").mkdir()
+            (root / "evaluator/a.log").write_bytes(
+                b"qP [progress] Compiling other text Pausing other work\n"
+                b"\xffThis is codeql execute queries -J-Xmx3362M --off-heap-ram=9329 "
+                b"Compiling query plan for a.ql [PROGRESS] Starting evaluation of a.ql. "
+                b"Pausing evaluation to evict 2MiB ARRAYS TaintReach::Stage3:: (iteration 7)\r\n"
+                b"TaintReach::Stage3:: (iteration 8)\n"
+                b"[2026-12-16 07:10:34] detail")
+            result = logs.observe(root, capture_invocation=True)
+        self.assertEqual(result["evaluator_start_lines"], 1)
+        self.assertEqual(result["jvm_heap_mb_arguments"], [3362])
+        self.assertEqual(result["off_heap_mb_observed"], [9329])
+        self.assertEqual(result["query_compilations"], 1)
+        self.assertEqual(result["query_starts"], 1)
+        self.assertEqual(result["pause_count"], 1)
+        self.assertEqual(result["eviction_pause_count"], 1)
+        self.assertEqual(result["eviction_categories"], {"ARRAYS": 1})
+        self.assertEqual(result["max_taint_stage_iterations"], {"3": 8})
+        self.assertEqual(result["last_timestamp"], "2026-12-16 07:10:34")
+
+    def test_detail_lines_still_enforce_byte_and_time_bounds(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "evaluator").mkdir()
+            path = root / "evaluator/a.log"
+            path.write_bytes(b"abcd\nabcd\nabcde\n")
+            with self.assertRaisesRegex(logs.ObservationError, "log line exceeds"):
+                logs.observe(root, maximum_line_bytes=4)
+            # Expire on the second detail line, before the third line can
+            # fail its size check. The first line is exactly at both bounds.
+            with mock.patch.object(logs.time, "monotonic", side_effect=[0, 0, 1, 2]), \
+                    self.assertRaisesRegex(logs.ObservationError, "observation exceeded"):
+                logs.observe(root, maximum_line_bytes=4, seconds=1)
+
+    def test_same_second_keeps_each_event_and_the_original_log_digest(self):
+        stamp = b"[2026-12-16 07:01:40] "
+        data = b"\n".join(stamp + line for line in (
+            b"[PROGRESS] Starting evaluation of a.ql.",
+            b"[PROGRESS] Loaded a.qlx.",
+            b"Compiling query plan for a.ql",
+            b"Pausing evaluation to evict 1MiB ARRAYS",
+            b"Pausing evaluation to flush",
+            b"TaintReach::Stage3:: scan",
+            b"TaintReach::Stage3:: (iteration 2) (iteration 7)",
+            b"[PROGRESS] Evaluation done; writing results to a.bqrs.",
+        ))
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "evaluator").mkdir()
+            (root / "evaluator/a.log").write_bytes(data)
+            result = logs.observe(root)
+        self.assertEqual(result["logs"], [{"path": "evaluator/a.log", "bytes": len(data),
+                                           "sha256": hashlib.sha256(data).hexdigest()}])
+        self.assertEqual(result["first_timestamp"], "2026-12-16 07:01:40")
+        self.assertEqual(result["last_timestamp"], result["first_timestamp"])
+        self.assertEqual(result["query_starts"], 1)
+        self.assertEqual(result["query_completions"], 1)
+        self.assertEqual(result["precompiled_query_loads"], ["a.qlx"])
+        self.assertEqual(result["query_compilations"], 1)
+        self.assertEqual(result["pause_count"], 2)
+        self.assertEqual(result["eviction_categories"], {"ARRAYS": 1})
+        self.assertEqual(result["max_taint_stage_iterations"], {"3": 7})
+
+    def test_timestamp_tracks_log_order_across_files_and_ignores_malformed_prefixes(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "evaluator").mkdir()
+            (root / "evaluator/a.log").write_bytes(
+                b"no stamp\n[2026-12-16 07:01:40] first\n[2026-12-16 07:01:41] later")
+            (root / "evaluator/b.log").write_bytes(
+                b"[2026-12-16 07:01:41] same\n[2026-12-16 07:01:39] earlier\n"
+                b"[2026-12-16 07:01:49? Compiling query plan for b.ql")
+            result = logs.observe(root)
+        self.assertEqual(result["first_timestamp"], "2026-12-16 07:01:40")
+        self.assertEqual(result["last_timestamp"], "2026-12-16 07:01:39")
+        self.assertEqual(result["query_compilations"], 1)
+
+
 class QueryCompletionReceiptTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
