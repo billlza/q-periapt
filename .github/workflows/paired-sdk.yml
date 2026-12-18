@@ -1,7 +1,7 @@
-name: Compare historical Direct with identical policy and timing tests
+name: Replicate GCC 11 Direct and Compact with the same two SDK binaries per host
 on:
   push:
-    branches: [research/030-ice-equal-fixture-c3468af6]
+    branches: [research/030-ice-replication-c3468af6]
 permissions:
   contents: read
 jobs:
@@ -12,12 +12,22 @@ jobs:
         include:
           - host: ubuntu-22.04
             cc: gcc
-            replica: 4
+            replica: 1
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
             candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
           - host: ubuntu-22.04
             cc: gcc
-            replica: 6
+            replica: 2
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 3
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 4
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
             candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
     runs-on: ${{ matrix.host }}
@@ -238,7 +248,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: equal-${{ matrix.cc }}-${{ matrix.replica }}
+          name: replica-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
