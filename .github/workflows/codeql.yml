@@ -225,7 +225,7 @@ jobs:
           persist-credentials: false
       - name: Verify the pinned Rust setup action
         shell: bash
-        run: test "$(shasum -a 256 .github/actions/rust-toolchain-retry/action.yml | cut -d ' ' -f1)" = 955e1cf233eeaee489693f51064e6b6a0ed9a42c6747a80ed4d3f9982ef85b43
+        run: test "$(shasum -a 256 .github/actions/rust-toolchain-retry/action.yml | cut -d ' ' -f1)" = 877e12c4a61f00fb69de2b35a2d44d5cc65892a1edd9e074f0a3761bc73b4a61
       - uses: ./.github/actions/rust-toolchain-retry
         timeout-minutes: 10
         with:
@@ -376,7 +376,7 @@ jobs:
           persist-credentials: false
       - name: Verify the pinned Rust setup action
         shell: bash
-        run: test "$(shasum -a 256 .github/actions/rust-toolchain-retry/action.yml | cut -d ' ' -f1)" = 955e1cf233eeaee489693f51064e6b6a0ed9a42c6747a80ed4d3f9982ef85b43
+        run: test "$(shasum -a 256 .github/actions/rust-toolchain-retry/action.yml | cut -d ' ' -f1)" = 877e12c4a61f00fb69de2b35a2d44d5cc65892a1edd9e074f0a3761bc73b4a61
       - uses: ./.github/actions/rust-toolchain-retry
         timeout-minutes: 10
         with:

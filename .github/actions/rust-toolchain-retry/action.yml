@@ -31,7 +31,7 @@ runs:
           test -z "${RUSTUP_DIST_ROOT:-}"
           test "${RUSTUP_DIST_SERVER-https://static.rust-lang.org}" = https://static.rust-lang.org
           test "${RUSTUP_UPDATE_ROOT-https://static.rust-lang.org/rustup}" = https://static.rust-lang.org/rustup
-      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
         id: first
         continue-on-error: true
         with:
@@ -42,7 +42,7 @@ runs:
         if: steps.first.outcome == 'failure'
         shell: bash
         run: sleep 10
-      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
         id: second
         if: steps.first.outcome == 'failure'
         continue-on-error: true
@@ -54,7 +54,7 @@ runs:
         if: steps.second.outcome == 'failure'
         shell: bash
         run: sleep 20
-      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
         id: third
         if: steps.second.outcome == 'failure'
         continue-on-error: true

@@ -16,7 +16,7 @@ from test_proof_to_byte_release import (
 
 ROOT = Path(__file__).resolve().parent.parent
 ACTION = ROOT / ".github/actions/rust-toolchain-retry/action.yml"
-PIN = "dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c"
+PIN = "dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31"
 WRAPPER = "./.github/actions/rust-toolchain-retry"
 
 
