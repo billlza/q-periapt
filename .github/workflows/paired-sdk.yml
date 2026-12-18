@@ -1,7 +1,7 @@
-name: Compare fused SSE2 public decoding with the prepared SDK on Clang and GCC
+name: Compare AVX-512VL dispatch with the prepared SDK on Clang and GCC
 on:
   push:
-    branches: [research/030-sse2-decode-13a71bc3]
+    branches: [research/030-matrix-vl-7f178ec0]
 permissions:
   contents: read
 jobs:
@@ -14,27 +14,27 @@ jobs:
             cc: clang-18
             replica: 1
             baseline: f1a555f8afb453cfc83a3eceef0dcaa696f702b3
-            candidate: 13a71bc3374101a9cb0797619ba577481ee656d3
+            candidate: 7f178ec0daad1985f3f3819e4f4f4b0209186811
           - host: ubuntu-24.04
             cc: clang-18
             replica: 2
             baseline: f1a555f8afb453cfc83a3eceef0dcaa696f702b3
-            candidate: 13a71bc3374101a9cb0797619ba577481ee656d3
+            candidate: 7f178ec0daad1985f3f3819e4f4f4b0209186811
           - host: ubuntu-24.04
             cc: clang-23
             replica: 3
             baseline: f1a555f8afb453cfc83a3eceef0dcaa696f702b3
-            candidate: 13a71bc3374101a9cb0797619ba577481ee656d3
+            candidate: 7f178ec0daad1985f3f3819e4f4f4b0209186811
           - host: ubuntu-22.04
             cc: gcc
             replica: 4
             baseline: f1a555f8afb453cfc83a3eceef0dcaa696f702b3
-            candidate: 13a71bc3374101a9cb0797619ba577481ee656d3
+            candidate: 7f178ec0daad1985f3f3819e4f4f4b0209186811
           - host: ubuntu-24.04
             cc: gcc
             replica: 5
             baseline: f1a555f8afb453cfc83a3eceef0dcaa696f702b3
-            candidate: 13a71bc3374101a9cb0797619ba577481ee656d3
+            candidate: 7f178ec0daad1985f3f3819e4f4f4b0209186811
     runs-on: ${{ matrix.host }}
     timeout-minutes: 45
     env:
@@ -141,7 +141,7 @@ jobs:
           diff -qr -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
           echo '489c1adcded75991569f9dcab9fade5f8cb72e54d58e3827b8c2d43ffd0624a0  B/crates/q-periapt-mlkem-native-sys/src/peer_pack.h' | sha256sum -c -
           echo '14c616de2e5ed2a06eea0bf09549b271a97f137e37f6dd56560d5f0526fabf4d  A/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
-          echo '319f3960ae889b474e7925c132cec599d229bc4f02203cf50574763d87335d68  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
+          echo '6a54346dde1bf025a56d27eedebdbbde43686b9f5b10184f62cd2b0ad395324d  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
           diff -qr A/$d B/$d
           for side in A B; do
             (
@@ -192,6 +192,10 @@ jobs:
                 objdump -d "${bmi[0]}" > "$o/B/bmi.txt"
                 grep -E '[[:space:]]andn[q]?[[:space:]]' "$o/B/bmi.txt" > "$o/B/andn.txt"
                 grep -qw bmi1 /proc/cpuinfo
+                mapfile -t bridge < <(find "$t/extra-target" -type f -path '*/release/build/q-periapt-mlkem-native-sys-*/out/*.o' -exec nm -A {} + | awk '/ t qpn_public_wide(\.|$)/ { sub(/:.*/, "", $1); print $1 }' | sort -u)
+                test "${#bridge[@]}" = 1
+                sha256sum "${bridge[0]}" > "$o/B/wide.sha256"
+                objdump -d "${bridge[0]}" > "$o/B/wide.txt"
               fi
               git diff --exit-code HEAD -- crates Cargo.toml Cargo.lock
             )
@@ -206,7 +210,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: decode-eight-${{ matrix.cc }}-${{ matrix.replica }}
+          name: matrix-vl-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
