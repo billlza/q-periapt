@@ -1,7 +1,7 @@
-name: GCC 11 SDK comparison against the pre-BMI1 baseline
+name: Measure cumulative SDK including public lanes against the pre-BMI1 baseline
 on:
   push:
-    branches: [research/030-pre-bmi-gcc11-ff0c18ab]
+    branches: [research/030-gcc11-cumulative-lanes-d0d3e495]
 permissions:
   contents: read
 jobs:
@@ -14,22 +14,22 @@ jobs:
             cc: gcc
             replica: 1
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: ff0c18ab3cc9ac2dc0b60c08a304d6df33916fc6
+            candidate: d0d3e49542625015a0a4626022cd05c19c0f3794
           - host: ubuntu-22.04
             cc: gcc
             replica: 2
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: ff0c18ab3cc9ac2dc0b60c08a304d6df33916fc6
+            candidate: d0d3e49542625015a0a4626022cd05c19c0f3794
           - host: ubuntu-22.04
             cc: gcc
             replica: 3
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: ff0c18ab3cc9ac2dc0b60c08a304d6df33916fc6
+            candidate: d0d3e49542625015a0a4626022cd05c19c0f3794
           - host: ubuntu-22.04
             cc: gcc
             replica: 4
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: ff0c18ab3cc9ac2dc0b60c08a304d6df33916fc6
+            candidate: d0d3e49542625015a0a4626022cd05c19c0f3794
     runs-on: ${{ matrix.host }}
     timeout-minutes: 45
     env:
@@ -127,7 +127,7 @@ jobs:
           diff -qr -x README.md -x lib.rs -x compact.rs A/crates/q-periapt-sdk B/crates/q-periapt-sdk
           diff -qr -x build.rs -x peer_bmi.c -x peer_pack.h -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
           echo '489c1adcded75991569f9dcab9fade5f8cb72e54d58e3827b8c2d43ffd0624a0  B/crates/q-periapt-mlkem-native-sys/src/peer_pack.h' | sha256sum -c -
-          echo '6053addc69728cc1903347a281654a50f4e4e6f92f26b7f702d439bc23aeaa04  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
+          echo '537c25c8a71211f09665b9c328ba4e4dee2b5b1563786d9dd2a00fd732d2ed8d  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
           diff -qr A/$d B/$d
           for side in A B; do
             (
@@ -192,7 +192,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: pre-bmi-gcc11-${{ matrix.cc }}-${{ matrix.replica }}
+          name: cumulative-lanes-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
