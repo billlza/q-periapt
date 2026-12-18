@@ -14,6 +14,7 @@ on:
       - 'artifact/test_rust_publish_contract.py'
       - 'Cargo.lock'
       - 'research/mlkem-forward-ntt/peer-sdk/compact-dataflow/**'
+      - 'research/mlkem-forward-ntt/peer-sdk/archive-dataflow/**'
       - 'research/mlkem-forward-ntt/peer-sdk/provider-comparison/**'
       - 'research/mlkem-forward-ntt/peer-sdk/*.py'
       - 'research/mlkem-forward-ntt/peer-sdk/*.c'
@@ -97,11 +98,28 @@ jobs:
           sha256sum -c "$out/archive.sha256" "$out/consumer.sha256"
           cargo test --release --locked -p q-periapt-mlkem-native-sys -p q-periapt-sdk \
             --features prepared-peer,portable-one-shot | tee "$out/sdk.log"
+      - name: Check both release archive entry points under Memcheck
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash artifact/ci_apt.sh -n -t 900 valgrind
+          bash research/mlkem-forward-ntt/peer-sdk/archive-dataflow/run.sh clang-23
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
           name: clang23-peer-archive-${{ github.run_attempt }}
           path: ${{ runner.temp }}/clang23/
+          if-no-files-found: error
+          retention-days: 90
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: peer-flow-clang-23-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/peer-flow/*.txt
+            ${{ runner.temp }}/peer-flow/*.log
+            ${{ runner.temp }}/peer-flow/*.sha256
+            ${{ runner.temp }}/peer-flow/SHA256SUMS
           if-no-files-found: error
           retention-days: 90
 
@@ -146,6 +164,9 @@ jobs:
           git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/results/revisions.txt"
           rustc -vV > "$RUNNER_TEMP/results/rustc.txt"
           sh artifact/python-run.sh research/mlkem-forward-ntt/peer-sdk/check.py . | tee "$RUNNER_TEMP/results/portable.log"
+          if [[ "$(uname -s)/$(uname -m)" == Linux/aarch64 ]]; then
+            test "$(grep -c '^NEON portable peer$' "$RUNNER_TEMP/results/portable.log")" = 4
+          fi
           sh artifact/python-run.sh -m unittest test_mlkem_source_profiles test_rust_sdk_profile test_sdk_readme_coordinates test_rust_publish_contract test_rust_sdk_publication.SdkPublicationSourceTests.test_closed_publication_topology_matches_actual_cargo_production_edges
           cargo fmt -p q-periapt-backends -p q-periapt-mlkem-native-sys -p q-periapt-sdk -- --check
           cargo test --locked --release -p q-periapt-sdk
@@ -303,7 +324,13 @@ jobs:
         with:
           toolchain: 1.98.1
           components: clippy
-      - run: bash artifact/ci_apt.sh -n -t 900 valgrind
+      - name: Provision Memcheck and the Arm musl compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          packages=(valgrind)
+          if [[ "$(uname -m)" == aarch64 ]]; then packages+=(musl-tools); fi
+          bash artifact/ci_apt.sh -n -t 900 "${packages[@]}"
       - name: Check the scalar dataflow boundary and exercise the full traditional call
         run: bash research/mlkem-forward-ntt/peer-sdk/compact-dataflow/check-sdk.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -314,5 +341,30 @@ jobs:
             ${{ runner.temp }}/compact/
             ${{ runner.temp }}/bounded/*.log
             ${{ runner.temp }}/bounded/*.txt
+          retention-days: 90
+          if-no-files-found: error
+      - name: Check release ML-KEM direct and prepared archive paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$(uname -m)" in
+            aarch64) profiles=(arm-native arm-musl) ;;
+            x86_64) profiles=(gcc) ;;
+            *) exit 2 ;;
+          esac
+          for profile in "${profiles[@]}"; do
+            work="$RUNNER_TEMP/archive-checks/$profile"
+            mkdir -p "$work"
+            RUNNER_TEMP="$work" bash research/mlkem-forward-ntt/peer-sdk/archive-dataflow/run.sh "$profile"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: peer-flow-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/archive-checks/*/peer-flow/*.txt
+            ${{ runner.temp }}/archive-checks/*/peer-flow/*.log
+            ${{ runner.temp }}/archive-checks/*/peer-flow/*.sha256
+            ${{ runner.temp }}/archive-checks/*/peer-flow/SHA256SUMS
           retention-days: 90
           if-no-files-found: error
