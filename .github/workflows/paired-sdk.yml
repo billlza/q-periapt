@@ -1,7 +1,7 @@
-name: Compare gated AVX2 sampling with the prepared SDK on Clang and GCC
+name: Compare public sampling to the historical SDK with pinned unit test sources
 on:
   push:
-    branches: [research/030-qualify-sampling-c3468af6]
+    branches: [research/030-ice-compare-c3468af6]
 permissions:
   contents: read
 jobs:
@@ -10,30 +10,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - host: ubuntu-24.04
-            cc: clang-18
-            replica: 1
-            baseline: f1a555f8afb453cfc83a3eceef0dcaa696f702b3
-            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
-          - host: ubuntu-24.04
-            cc: clang-18
-            replica: 2
-            baseline: f1a555f8afb453cfc83a3eceef0dcaa696f702b3
-            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
-          - host: ubuntu-24.04
-            cc: clang-23
-            replica: 3
-            baseline: f1a555f8afb453cfc83a3eceef0dcaa696f702b3
-            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
           - host: ubuntu-22.04
             cc: gcc
             replica: 4
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
-          - host: ubuntu-24.04
-            cc: gcc
-            replica: 5
-            baseline: f1a555f8afb453cfc83a3eceef0dcaa696f702b3
             candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
           - host: ubuntu-22.04
             cc: gcc
@@ -143,7 +123,27 @@ jobs:
           esac
           cmp A/Cargo.lock B/Cargo.lock
           if [[ "$EXPECT_A" == 3c18977a0661d449d45ab868d57b6d7f2a1feece ]]; then
-            diff -qr -x README.md -x lib.rs -x compact.rs A/crates/q-periapt-sdk B/crates/q-periapt-sdk
+            # A single new SDK policy test postdates the historical revision.
+            # Check both complete sources and require the exact addition only.
+            echo 'f299501b97e03b0e3449fa37a8192878577ee91b766728f5644f574573a0cb76  A/crates/q-periapt-sdk/src/tests.rs' | sha256sum -c -
+            echo 'c58f56ce784aafc670a69f21f0caf428588e1b7744f983925e79e79e40493610  B/crates/q-periapt-sdk/src/tests.rs' | sha256sum -c -
+            diff -qr -x README.md -x lib.rs -x compact.rs -x tests.rs A/crates/q-periapt-sdk B/crates/q-periapt-sdk
+            python3 -ISB - <<'PY'
+          from pathlib import Path
+          a,b=[Path(k,'crates/q-periapt-sdk') for k in 'AB']
+          def names(root):
+              return {f.relative_to(root) for f in root.rglob('tests.rs')}
+          assert names(a)==names(b)
+          for path in names(a):
+              left=(a/path).read_bytes()
+              right=(b/path).read_bytes()
+              if str(path)=='src/tests.rs':
+                  lines=right.splitlines(keepends=True)
+                  added=b''.join(lines[1335:1388])
+                  assert b'fn prepared_peer_requires_rebinding_after_policy_activation()' in added
+                  right=b''.join(lines[:1335]+lines[1388:])
+              assert left==right
+          PY
             diff -qr -x build.rs -x peer_bmi.c -x peer_pack.h -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
           else
             diff -qr A/crates/q-periapt-sdk B/crates/q-periapt-sdk
@@ -220,7 +220,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: sample-${{ matrix.cc }}-${{ matrix.replica }}
+          name: ice-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
