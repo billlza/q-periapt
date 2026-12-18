@@ -1,7 +1,7 @@
-name: Recheck pre-BMI1 Direct latency on Xeon Platinum 8370C with GCC 11
+name: Recheck SDK latency on 8370C with GCC 11 and 9V45 with GCC 13
 on:
   push:
-    branches: [research/030-8370c-cumulative-b7cd8e98]
+    branches: [research/030-8370c-9v45-recheck-b7cd8e98]
 permissions:
   contents: read
 jobs:
@@ -30,15 +30,15 @@ jobs:
             replica: 4
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
             candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
-          - host: ubuntu-22.04
+          - host: ubuntu-24.04
             cc: gcc
             replica: 5
-            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
             candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
-          - host: ubuntu-22.04
+          - host: ubuntu-24.04
             cc: gcc
             replica: 6
-            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
             candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
     runs-on: ${{ matrix.host }}
     timeout-minutes: 45
@@ -57,11 +57,23 @@ jobs:
           model=$(lscpu | sed -n 's/^Model name: *//p')
           test -n "$model"
           echo "Host CPU $model"
-          if grep -Eiq 'Xeon.*Platinum 8370C([[:space:]]|$)' <<< "$model"; then
+          case "$EXPECT_A" in
+            3c18977a0661d449d45ab868d57b6d7f2a1feece)
+              pattern='Xeon.*Platinum 8370C([[:space:]]|$)'
+              compiler=11.4.0 ;;
+            90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7)
+              pattern='AMD EPYC 9V45([[:space:]]|$)'
+              compiler=13.3.0 ;;
+            *) exit 1 ;;
+          esac
+          actual=$("$COMPILER" -dumpfullversion)
+          printf 'Host %s, compiler %s, expected compiler %s\n' "$model" "$actual" "$compiler" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$actual" = "$compiler" ]] && grep -Eiq "$pattern" <<< "$model"; then
+            echo "compiler=$compiler" >> "$GITHUB_OUTPUT"
             echo selected=yes >> "$GITHUB_OUTPUT"
           else
             echo selected=no >> "$GITHUB_OUTPUT"
-            echo 'Different processor. No timing sample.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'CPU or compiler did not match. No timing sample.' >> "$GITHUB_STEP_SUMMARY"
           fi
       - name: Install the signed LLVM 23 toolchain alongside Clang 18
         if: matrix.cc == 'clang-23'
@@ -152,7 +164,7 @@ jobs:
             export CC_x86_64_unknown_linux_gnu="$COMPILER"
           fi
           "$COMPILER" --version > "$o/cc.txt"
-          test "$("$COMPILER" -dumpfullversion)" = 11.4.0
+          test "$("$COMPILER" -dumpfullversion)" = "${{ steps.cpu.outputs.compiler }}"
           cmp A/Cargo.lock B/Cargo.lock
           diff -qr -x README.md -x lib.rs -x compact.rs A/crates/q-periapt-sdk B/crates/q-periapt-sdk
           diff -qr -x build.rs -x peer_bmi.c -x peer_pack.h -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
@@ -222,7 +234,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always() && steps.cpu.outputs.selected == 'yes'
         with:
-          name: xeon8370-${{ matrix.cc }}-${{ matrix.replica }}
+          name: matched-sdk-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
