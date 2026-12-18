@@ -1,7 +1,7 @@
-name: Compare fixed-size prepared reads and public validation with the SSE2 SDK
+name: Compare fused SSE2 public decoding with the prepared SDK on Clang and GCC
 on:
   push:
-    branches: [research/030-prepared-reads-b7cd8e98]
+    branches: [research/030-sse2-decode-13a71bc3]
 permissions:
   contents: read
 jobs:
@@ -10,31 +10,31 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - host: ubuntu-22.04
-            cc: gcc
-            replica: 1
-            baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
-            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
-          - host: ubuntu-22.04
-            cc: gcc
-            replica: 2
-            baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
-            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
-          - host: ubuntu-24.04
-            cc: gcc
-            replica: 3
-            baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
-            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
-          - host: ubuntu-24.04
-            cc: gcc
-            replica: 4
-            baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
-            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
           - host: ubuntu-24.04
             cc: clang-18
+            replica: 1
+            baseline: f1a555f8afb453cfc83a3eceef0dcaa696f702b3
+            candidate: 13a71bc3374101a9cb0797619ba577481ee656d3
+          - host: ubuntu-24.04
+            cc: clang-18
+            replica: 2
+            baseline: f1a555f8afb453cfc83a3eceef0dcaa696f702b3
+            candidate: 13a71bc3374101a9cb0797619ba577481ee656d3
+          - host: ubuntu-24.04
+            cc: clang-23
+            replica: 3
+            baseline: f1a555f8afb453cfc83a3eceef0dcaa696f702b3
+            candidate: 13a71bc3374101a9cb0797619ba577481ee656d3
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 4
+            baseline: f1a555f8afb453cfc83a3eceef0dcaa696f702b3
+            candidate: 13a71bc3374101a9cb0797619ba577481ee656d3
+          - host: ubuntu-24.04
+            cc: gcc
             replica: 5
-            baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
-            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
+            baseline: f1a555f8afb453cfc83a3eceef0dcaa696f702b3
+            candidate: 13a71bc3374101a9cb0797619ba577481ee656d3
     runs-on: ${{ matrix.host }}
     timeout-minutes: 45
     env:
@@ -131,6 +131,7 @@ jobs:
             ubuntu-22.04) test "$("$COMPILER" -dumpfullversion)" = 11.4.0 ;;
             ubuntu-24.04)
               if [[ "$COMPILER" == clang-18 ]]; then grep -q 'clang version 18\.' "$o/cc.txt"
+              elif [[ "$COMPILER" == clang-23 ]]; then grep -q 'clang version 23\.' "$o/cc.txt"
               else test "$("$COMPILER" -dumpversion)" = 13
               fi ;;
             *) exit 1 ;;
@@ -139,7 +140,8 @@ jobs:
           diff -qr A/crates/q-periapt-sdk B/crates/q-periapt-sdk
           diff -qr -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
           echo '489c1adcded75991569f9dcab9fade5f8cb72e54d58e3827b8c2d43ffd0624a0  B/crates/q-periapt-mlkem-native-sys/src/peer_pack.h' | sha256sum -c -
-          echo '14c616de2e5ed2a06eea0bf09549b271a97f137e37f6dd56560d5f0526fabf4d  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
+          echo '14c616de2e5ed2a06eea0bf09549b271a97f137e37f6dd56560d5f0526fabf4d  A/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
+          echo '319f3960ae889b474e7925c132cec599d229bc4f02203cf50574763d87335d68  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
           diff -qr A/$d B/$d
           for side in A B; do
             (
@@ -204,7 +206,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: prepared-reads-${{ matrix.cc }}-${{ matrix.replica }}
+          name: decode-eight-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
