@@ -1,7 +1,7 @@
-name: Compare historical Direct with identical policy and timing tests
+name: Match historical Direct on 8370C GCC 11 and 7763 Clang 18 with identical test sources
 on:
   push:
-    branches: [research/030-ice-equal-fixture-c3468af6]
+    branches: [research/030-matched-direct-c3468af6]
 permissions:
   contents: read
 jobs:
@@ -12,13 +12,48 @@ jobs:
         include:
           - host: ubuntu-22.04
             cc: gcc
+            replica: 1
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 2
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 3
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
+          - host: ubuntu-22.04
+            cc: gcc
             replica: 4
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 5
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
             candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
           - host: ubuntu-22.04
             cc: gcc
             replica: 6
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
+          - host: ubuntu-24.04
+            cc: clang-18
+            replica: 7
+            baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
+            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
+          - host: ubuntu-24.04
+            cc: clang-18
+            replica: 8
+            baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
+            candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
+          - host: ubuntu-24.04
+            cc: clang-18
+            replica: 9
+            baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
             candidate: c3468af6f237ee5ee6f1761a10dac9b38274611d
     runs-on: ${{ matrix.host }}
     timeout-minutes: 45
@@ -29,21 +64,52 @@ jobs:
       EXPECT_A: ${{ matrix.baseline }}
       EXPECT_B: ${{ matrix.candidate }}
     steps:
-      - name: Install the signed LLVM 23 toolchain alongside Clang 18
-        if: matrix.cc == 'clang-23'
+      - name: Require the CPU model of the historical measurement
+        id: cpu
         shell: bash
         run: |
           set -euo pipefail
-          cd "$RUNNER_TEMP"
-          curl --retry 4 --fail --silent --show-error --location https://apt.llvm.org/llvm-snapshot.gpg.key -o llvm.asc
-          test "$(gpg --batch --show-keys --with-colons llvm.asc | awk -F: '$1=="pub"{pub=1;next} $1=="fpr" && pub{print $10;pub=0}')" = 6084F3CF814B57C1CF12EFD515CF4D18AF4F7421
-          sudo install -m 0644 llvm.asc /usr/share/keyrings/qp-llvm.asc
-          echo 'deb [arch=amd64 signed-by=/usr/share/keyrings/qp-llvm.asc] https://apt.llvm.org/noble/ llvm-toolchain-noble-23 main' | sudo tee /etc/apt/sources.list.d/qp-llvm.list
-          sudo apt-get -o Acquire::Retries=4 -o Dir::Etc::sourcelist=sources.list.d/qp-llvm.list -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0 -o APT::Update::Error-Mode=any update
-          sudo apt-get -o Acquire::Retries=4 -y --no-install-recommends install clang-23 libclang-rt-23-dev
-          clang-18 --version
-          clang-23 --version
+          model=$(lscpu | sed -n 's/^Model name: *//p')
+          test -n "$model"
+          echo "Host CPU $model"
+          case "$EXPECT_A" in
+            3c18977a0661d449d45ab868d57b6d7f2a1feece)
+              pattern='Xeon.*Platinum 8370C([[:space:]]|$)'
+              compiler=11.4.0 ;;
+            90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7)
+              pattern='AMD EPYC 7763([[:space:]]|$)'
+              compiler=18.1.3 ;;
+            *) exit 1 ;;
+          esac
+          if [[ "$COMPILER" == clang-18 ]]; then
+            actual=$(clang-18 --version | sed -n '1s/^.*clang version \([0-9.]*\).*/\1/p')
+          else
+            actual=$("$COMPILER" -dumpfullversion)
+          fi
+          test -n "$actual"
+          printf 'Host %s, compiler %s, expected compiler %s\n' "$model" "$actual" "$compiler" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$actual" = "$compiler" ]] && grep -Eiq "$pattern" <<< "$model"; then
+            echo "compiler=$compiler" >> "$GITHUB_OUTPUT"
+            selected=yes
+            echo selected=yes >> "$GITHUB_OUTPUT"
+          else
+            selected=no
+            echo selected=no >> "$GITHUB_OUTPUT"
+            echo 'CPU or compiler did not match. No timing sample.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          {
+            printf 'model=%s\ncompiler=%s\nexpected=%s\n' "$model" "$actual" "$compiler"
+            printf 'base=%s\ncandidate=%s\nrun=%s\nrevision=%s\n' "$EXPECT_A" "$EXPECT_B" "$GITHUB_RUN_ID" "$GITHUB_SHA"
+            printf 'selected=%s\n' "$selected"
+          } > "$RUNNER_TEMP/host.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: host-${{ matrix.replica }}
+          path: ${{ runner.temp }}/host.txt
+          retention-days: 90
+          if-no-files-found: error
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.cpu.outputs.selected == 'yes'
         with:
           path: H
           persist-credentials: false
@@ -51,6 +117,7 @@ jobs:
             artifact
             research/mlkem-forward-ntt/peer-sdk/paired-sdk
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.cpu.outputs.selected == 'yes'
         with:
           path: B
           ref: ${{ matrix.candidate }}
@@ -62,6 +129,7 @@ jobs:
             !/research/sdk-alpha1/evidence/**/*.zip
             /research/sdk-alpha1/evidence/**/
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.cpu.outputs.selected == 'yes'
         with:
           path: A
           ref: ${{ matrix.baseline }}
@@ -73,13 +141,16 @@ jobs:
             !/research/sdk-alpha1/evidence/**/*.zip
             /research/sdk-alpha1/evidence/**/
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        if: steps.cpu.outputs.selected == 'yes'
         with:
           toolchain: 1.98.1
           components: rustfmt
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        if: steps.cpu.outputs.selected == 'yes'
         with:
           python-version: "3.14.7"
       - name: Build the two unchanged SDK releases and interleave matching blocks
+        if: steps.cpu.outputs.selected == 'yes'
         shell: bash
         run: |
           set -euo pipefail
@@ -122,12 +193,10 @@ jobs:
             *) exit 1 ;;
           esac
           cmp A/Cargo.lock B/Cargo.lock
-          if [[ "$EXPECT_A" == 3c18977a0661d449d45ab868d57b6d7f2a1feece ]]; then
             # A single new SDK policy test postdates the historical revision.
             # Check both complete sources and require the exact addition only.
             echo 'f299501b97e03b0e3449fa37a8192878577ee91b766728f5644f574573a0cb76  A/crates/q-periapt-sdk/src/tests.rs' | sha256sum -c -
             echo 'c58f56ce784aafc670a69f21f0caf428588e1b7744f983925e79e79e40493610  B/crates/q-periapt-sdk/src/tests.rs' | sha256sum -c -
-            diff -qr -x README.md -x lib.rs -x compact.rs -x tests.rs A/crates/q-periapt-sdk B/crates/q-periapt-sdk
             python3 -ISB - <<'PY'
           from pathlib import Path
           a,b=[Path(k,'crates/q-periapt-sdk') for k in 'AB']
@@ -144,11 +213,15 @@ jobs:
                   right=b''.join(lines[:1335]+lines[1388:])
               assert left==right
           PY
+          if [[ "$EXPECT_A" == 3c18977a0661d449d45ab868d57b6d7f2a1feece ]]; then
+            diff -qr -x README.md -x lib.rs -x compact.rs -x tests.rs A/crates/q-periapt-sdk B/crates/q-periapt-sdk
             diff -qr -x build.rs -x peer_bmi.c -x peer_pack.h -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
+            echo 'a3727478e2c3749f4d1f519dccbfcfbafecc170951ac99fb523e76fc0c953251  A/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
           else
-            diff -qr A/crates/q-periapt-sdk B/crates/q-periapt-sdk
+            test "$EXPECT_A" = 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
+            diff -qr -x README.md -x tests.rs A/crates/q-periapt-sdk B/crates/q-periapt-sdk
             diff -qr -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
-            echo '14c616de2e5ed2a06eea0bf09549b271a97f137e37f6dd56560d5f0526fabf4d  A/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
+            echo '6053addc69728cc1903347a281654a50f4e4e6f92f26b7f702d439bc23aeaa04  A/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
           fi
           echo '489c1adcded75991569f9dcab9fade5f8cb72e54d58e3827b8c2d43ffd0624a0  B/crates/q-periapt-mlkem-native-sys/src/peer_pack.h' | sha256sum -c -
           echo 'e9189c1f1e9dfa531f781f17ebc8eb61ef3154e48128bbc88c61abb1eaeeb4e0  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
@@ -236,9 +309,9 @@ jobs:
           sha256sum -c "$o/drivers.sha256"
           (cd "$o" && sha256sum */*.log */*.csv *.csv *.txt > checksums)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always()
+        if: always() && steps.cpu.outputs.selected == 'yes'
         with:
-          name: equal-${{ matrix.cc }}-${{ matrix.replica }}
+          name: matched-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
