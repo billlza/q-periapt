@@ -2,11 +2,12 @@ from __future__ import annotations
 
 import hashlib
 import json
+import shlex
 from pathlib import Path
 import tempfile
 import unittest
 
-from codeql_compiler_sources import collect_compiled_sources
+from codeql_compiler_sources import _dependency_tokens, collect_compiled_sources
 from codeql_rust_quality import CodeQLRustQualityError
 
 
@@ -39,6 +40,29 @@ class CompilerSourceTests(unittest.TestCase):
 
     def success(self) -> dict[str, str]:
         return self.collect(self.artifact, {"reason": "build-finished", "success": True})
+
+    def test_depfile_tokenization_preserves_posix_separators_and_errors(self) -> None:
+        for field in [
+            "", "   ", "src/lib.rs  ./src/lib.rs #not-a-comment ",
+            "src/with\\ space.rs", "'two words' \"\" x", "a\\", "x'abc",
+            "路径/模块.rs", "a\u00a0b", "a\u2003b", "a\u2028b",
+            *(f"x{chr(ch)}y z" for ch in range(128)),
+        ]:
+            with self.subTest(field=field):
+                try:
+                    expected = shlex.split(field)
+                except ValueError:
+                    with self.assertRaises(ValueError):
+                        _dependency_tokens(field)
+                else:
+                    self.assertEqual(_dependency_tokens(field), expected)
+
+    def test_quoted_and_plain_rules_in_one_depfile_are_both_checked(self) -> None:
+        self.depfile.write_text("a: src/lib.rs  src/enabled.rs\nb: 'src/inactive.rs'\n")
+        self.assertEqual(self.success(), self.tracked)
+        self.depfile.write_text("a: src/lib.rs  src/enabled.rs\nb: 'src/inactive.rs\n")
+        with self.assertRaisesRegex(CodeQLRustQualityError, "compiler source dependencies"):
+            self.success()
 
     def test_actual_artifact_depfile_selects_enabled_sources(self) -> None:
         # A stale depfile is intentionally present in the same shared target dir.
