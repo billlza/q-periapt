@@ -1768,13 +1768,38 @@ jobs:
           license_answers=$(printf 'y\n%.0s' {1..64})
           sdkmanager --licenses <<< "$license_answers" >/dev/null
           unset license_answers
-          sdkmanager \
-            "platform-tools" \
-            "emulator" \
-            "platforms;android-35" \
-            "build-tools;36.0.0" \
-            "ndk;29.0.14206865" \
-            "$ANDROID_RUNTIME_IMAGE"
+          set -euo pipefail
+          install_log=$(mktemp "$RUNNER_TEMP/android-sdk-install.XXXXXXXX")
+          trap 'rm -f -- "$install_log"' EXIT
+          for attempt in 1 2 3; do
+            if sdkmanager \
+                "platform-tools" \
+                "emulator" \
+                "platforms;android-35" \
+                "build-tools;36.0.0" \
+                "ndk;29.0.14206865" \
+                "$ANDROID_RUNTIME_IMAGE" 2>&1 | tee "$install_log"; then
+              break
+            else
+              status=("${PIPESTATUS[@]}")
+            fi
+            if (( status[1] != 0 )); then exit "${status[1]}"; fi
+            if (( status[0] != 1 || attempt == 3 )); then exit "${status[0]}"; fi
+
+            # Retry only the observed emulator archive read failure, with no
+            # other diagnostic. sdkmanager uses carriage returns for progress.
+            LC_ALL=C awk '
+              BEGIN { RS = "[\r\n]" }
+              { sub(/^[[:space:]]+/, ""); sub(/[[:space:]]+$/, "") }
+              !length || /^Loading (package information|local repository)\.\.\.$/ { next }
+              $0 == "Warning: An error occurred while preparing SDK package Android Emulator: Error reading Zip content from a SeekableByteChannel." { seen++; next }
+              /^\[[= ]+\] +[0-9]+% +(Loading|Fetch|Computing|Installing|Downloading|Unzipping)/ && !/(Warning:|Error:|Exception)/ { next }
+              { other = 1 }
+              END { exit !(seen == 1 && !other) }
+            ' "$install_log"
+            echo "Android Emulator archive read failed on attempt $attempt/3, retrying the same SDK packages" >&2
+            sleep "$((10 * attempt))"
+          done
           test -c /dev/kvm
       - name: Require the producing job's exact artifact ID and digest
         env:
