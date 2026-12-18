@@ -142,6 +142,29 @@ class ContinuityWorkflowPartitionsTests(unittest.TestCase):
         self.native = (ROOT / '.github/workflows/ci.yml').read_text()
         self.independent = (ROOT / '.github/workflows/independent-continuity.yml').read_text()
 
+    def test_source_partitions_use_only_the_reviewed_archive_exclusion(self):
+        # The CodeQL checkout contract exercises these exact patterns with
+        # both settings of core.ignoreCase, including directories ending in .zip.
+        for name in ('continuity-spqr-reference', 'continuity-identity-candidate'):
+            with self.subTest(job=name):
+                checkout, = (step for step in workflow_steps(workflow_job(self.native, name))
+                             if 'uses: actions/checkout@' in step)
+                self.assertIn('          persist-credentials: false\n', checkout)
+                self.assertIn('          GIT_CONFIG_COUNT: "2"\n', checkout)
+                self.assertIn('          GIT_CONFIG_KEY_1: core.ignoreCase\n'
+                              '          GIT_CONFIG_VALUE_1: "false"\n', checkout)
+                self.assertIn('          filter: blob:none\n'
+                              '          sparse-checkout-cone-mode: false\n', checkout)
+                self.assertEqual(textwrap.dedent(checkout.split('          sparse-checkout: |\n')[1]),
+                                 '/*\n!/research/sdk-alpha1/evidence/**/*.zip\n'
+                                 '/research/sdk-alpha1/evidence/**/\n')
+        for name in ('check', 'rust-publish-contract', 'continuity-installed-swift',
+                     'continuity-android-aar'):
+            checkout, = (step for step in workflow_steps(workflow_job(self.native, name))
+                         if 'uses: actions/checkout@' in step)
+            self.assertNotIn('sparse-checkout:', checkout)
+            self.assertNotIn('filter:', checkout)
+
     def test_current_workloads_are_complete_and_bounded(self):
         native(self.native)
         independent(self.independent)
