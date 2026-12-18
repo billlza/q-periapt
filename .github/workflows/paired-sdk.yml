@@ -1,7 +1,7 @@
-name: Paired SDK latency with SSE2 ciphertext compression
+name: GCC 11 SDK comparison across the public matrix and compression changes
 on:
   push:
-    branches: [research/030-sse2-pack-paired-ff0c18ab]
+    branches: [research/030-compact-sse2-gcc11-ff0c18ab]
 permissions:
   contents: read
 jobs:
@@ -13,22 +13,12 @@ jobs:
           - host: ubuntu-22.04
             cc: gcc
             replica: 1
-            baseline: 56e2a1c5e96c16ac00ee279b98260ee8b32fc653
+            baseline: 450fd7c626540f0c8f17b895a014a5487c22c418
             candidate: ff0c18ab3cc9ac2dc0b60c08a304d6df33916fc6
-          - host: ubuntu-24.04
-            cc: clang-18
-            replica: 2
-            baseline: 56e2a1c5e96c16ac00ee279b98260ee8b32fc653
-            candidate: ff0c18ab3cc9ac2dc0b60c08a304d6df33916fc6
-          - host: ubuntu-24.04
-            cc: clang-23
-            replica: 3
-            baseline: 56e2a1c5e96c16ac00ee279b98260ee8b32fc653
-            candidate: ff0c18ab3cc9ac2dc0b60c08a304d6df33916fc6
-          - host: ubuntu-24.04
+          - host: ubuntu-22.04
             cc: gcc
-            replica: 4
-            baseline: 56e2a1c5e96c16ac00ee279b98260ee8b32fc653
+            replica: 2
+            baseline: 450fd7c626540f0c8f17b895a014a5487c22c418
             candidate: ff0c18ab3cc9ac2dc0b60c08a304d6df33916fc6
     runs-on: ${{ matrix.host }}
     timeout-minutes: 45
@@ -122,6 +112,7 @@ jobs:
             export CC_x86_64_unknown_linux_gnu="$COMPILER"
           fi
           "$COMPILER" --version > "$o/cc.txt"
+          test "$("$COMPILER" -dumpfullversion)" = 11.4.0
           cmp A/Cargo.lock B/Cargo.lock
           diff -qr A/crates/q-periapt-sdk B/crates/q-periapt-sdk
           diff -qr -x peer_pack.h -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
@@ -191,7 +182,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: paired-sdk-${{ matrix.cc }}-${{ matrix.replica }}
+          name: gcc11-combined-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
