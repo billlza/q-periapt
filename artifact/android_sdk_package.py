@@ -171,10 +171,15 @@ def run(args: list[str], log: Path, cwd: Path, env: dict, *, retry_classpath_dow
                     or stdout_remaining <= 0 or stderr_remaining <= 0
                     or not retryable_maven_classpath_failure(result.stdout, result.stderr)):
                 break
-            # Gradle omits Retry-After. Central still returned 429 after 140 s
-            # on the 30/90 schedule. Space out the last attempt in the same budget.
-            pause = 30 if attempt == 1 else 240
-            if deadline - time.monotonic() <= pause + 1:
+            # Run 50304799605 still received only Central 429s after 289 s.
+            # Gradle omits Retry-After. Stagger the last request across CI runs
+            # and reserve five minutes for resolution, compilation and R8.
+            pause = 30
+            if attempt == 2:
+                run_id = env.get("GITHUB_RUN_ID", "")
+                slot = int(run_id) % 60 if re.fullmatch(r"[0-9]{1,20}", run_id) else 0
+                pause = 360 + slot
+            if deadline - time.monotonic() < pause + 300:
                 break
             time.sleep(pause)
         write_command_log(descriptor, log.name, result.stdout, result.stderr,
@@ -357,8 +362,11 @@ def build(args: argparse.Namespace) -> dict:
     for name in FIXTURES:
         copy(ROOT / "bindings" / name, consumer / "fixtures" / name)
     consumers = {}
+    # Limit parallel resolution on the online producer. Replays stay offline.
+    workers = [] if args.offline else ["--max-workers=2"]
     for variant in ("full", "minimal"):
-        build_output = run([*common, "--project-dir", str(consumer / "project"), ":app:captureSdkResolution", f":app:assemble{variant.title()}Release",
+        build_output = run([*common, *workers, "--project-dir", str(consumer / "project"),
+             ":app:captureSdkResolution", f":app:assemble{variant.title()}Release",
              "-PqperiaptSdkMaven=true", f"-PqperiaptVariant={variant}", f"-PqperiaptMavenRepository={installed / 'maven'}",
              f"-PqperiaptSmokeRoot={consumer / 'smoke'}", f"-PqperiaptFixtureAssets={consumer / 'fixtures'}",
              f"-PqperiaptInputCapture={output / (variant + '-inputs.txt')}", f"-PqperiaptJvmCapture={output / (variant + '-jvm.json')}",

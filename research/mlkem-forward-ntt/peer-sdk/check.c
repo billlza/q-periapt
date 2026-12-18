@@ -190,6 +190,28 @@ static int check_public_expansion(void)
     return 0;
 }
 
+/* rho = 4d93 || 0^30 yields only 255, 253 and 251 accepted values
+ * after three squeezes at (0,2), (1,0), (2,0), respectively. Each row
+ * has to finish a polynomial without disturbing the public-key digest.
+ * Change every input byte separately, including each SHA3 rate boundary.
+ * One bit in an otherwise zero coefficient always encodes a valid key. */
+static int check_public_hash_stream(void)
+{
+    uint8_t storage[1185] = {0}, prepared[6176], reference[6176];
+    uint8_t *key = storage + 1;
+    key[1152] = 0x4d;
+    key[1153] = 0x93;
+    for (unsigned i = 0; i <= 1184; ++i) {
+        if (i < 1184) key[i] ^= 1u;
+        qpn_reference_expand(reference, key);
+        REQUIRE(QPN_MLKEM_BRIDGE(768_prepare_peer)(prepared, key) == 0);
+        REQUIRE(memcmp(reference, prepared, sizeof(prepared)) == 0);
+        if (i < 1184) key[i] ^= 1u;
+    }
+    puts("PASS 1184 single-byte changes and three rows with public rejection tails");
+    return 0;
+}
+
 /* Probe both nibbles of every coefficient pair. Use 0xff in the
  * matrix seed to detect an accidental extension of the modulus scan. */
 static int check_encoded_boundaries(void)
@@ -375,6 +397,7 @@ int main(void)
     REQUIRE(check_inverse() == 0);
     REQUIRE(check_public_collector() == 0);
     REQUIRE(check_public_expansion() == 0);
+    REQUIRE(check_public_hash_stream() == 0);
     REQUIRE(check_encoded_boundaries() == 0);
     int16_t p[256];
     uint8_t buf[320], pk[1184], ctx[6176], m[32], a[1120], b[1120];
