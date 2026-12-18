@@ -2,7 +2,8 @@
 
 #include "mlkem_bridge.h"
 
-#if defined(QPN_MLKEM_PORTABLE_ONE_SHOT) || defined(QPN_MLKEM_AARCH64_ONE_SHOT)
+#if defined(QPN_MLKEM_PORTABLE_ONE_SHOT) || defined(QPN_MLKEM_AARCH64_ONE_SHOT) || \
+    defined(QPN_EXPERIMENTAL_AVX2_ROW)
 #error Only the generated 768 translation unit may select one-shot
 #endif
 
@@ -78,7 +79,9 @@ QPN_MLKEM_BRIDGE_API int QPN_MLKEM_BRIDGE(768_encapsulate_derand)(
     const uint8_t public_key[QPN_MLKEM768_PUBLIC_KEY_BYTES],
     const uint8_t seed[QPN_MLKEM_ENCAPSULATION_SEED_BYTES])
 {
-#if defined(QPN_MLKEM_AARCH64_ONE_SHOT)
+#if defined(QPN_EXPERIMENTAL_AVX2_ROW)
+  return qp_row_enc(ciphertext, shared_secret, public_key, seed);
+#elif defined(QPN_MLKEM_AARCH64_ONE_SHOT)
   return qpn_aarch64_one_shot(ciphertext, shared_secret, public_key, seed);
 #elif defined(QPN_MLKEM_PORTABLE_ONE_SHOT)
   return qpn_portable_one_shot(ciphertext, shared_secret, public_key, seed);

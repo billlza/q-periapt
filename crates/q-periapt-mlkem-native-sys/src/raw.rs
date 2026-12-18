@@ -586,7 +586,7 @@ pub(super) mod peer {
     #[cfg(qpn_mlkem_x86_dispatch)]
     define_tier!(
         avx2,
-        "mlkem-native-2.1.0/x86_64-native-arith+fips202-avx2",
+        "mlkem-native-2.1.0/x86_64-native-arith+fips202-avx2+row-768",
         "qpn_mlkem_bridge_v2_0_0_avx2_768_prepare_peer",
         "qpn_mlkem_bridge_v2_0_0_avx2_768_apply_peer"
     );

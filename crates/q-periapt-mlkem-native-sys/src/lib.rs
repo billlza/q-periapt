@@ -43,7 +43,11 @@ pub fn active_implementation_id() -> &'static str {
             return "mlkem-native-2.1.0/x86_64-chained-avx512";
         }
         if raw::avx2_available() {
-            "mlkem-native-2.1.0/x86_64-native-arith+fips202-avx2"
+            if cfg!(feature = "prepared-peer") {
+                "mlkem-native-2.1.0/x86_64-native-arith+fips202-avx2+row-768"
+            } else {
+                "mlkem-native-2.1.0/x86_64-native-arith+fips202-avx2"
+            }
         } else {
             "mlkem-native-2.1.0/portable-c"
         }

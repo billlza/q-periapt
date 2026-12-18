@@ -718,3 +718,10 @@ void QPN_MLKEM_BRIDGE(peer_finish)(uint64_t state[25], unsigned pos, uint8_t out
     mlk_zeroize(state, 25 * sizeof(uint64_t));
 }
 #endif
+
+/* Research comparison only. This file is injected only for prepared-peer.
+ * Retain the upstream portable and chained dispatch implementations. */
+#if defined(QPN_MLKEM_BUILD_NATIVE_X86_64) && !defined(QPN_MLKEM_BUILD_CHAINED)
+#include "experimental_avx2_row.h"
+#define QPN_EXPERIMENTAL_AVX2_ROW 1
+#endif
