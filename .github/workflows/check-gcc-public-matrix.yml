@@ -1,0 +1,76 @@
+name: Validate opt-in GCC Direct and Prepared binaries and Compact
+on:
+  push:
+    branches: [research/030-gcc-peer-c3468af6]
+permissions:
+  contents: read
+
+jobs:
+  compact:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    env:
+      CARGO_NET_RETRY: "8"
+      CARGO_HTTP_MULTIPLEXING: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: clippy
+      - name: Provision Memcheck and the Arm musl compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          packages=(valgrind)
+          if [[ "$(uname -m)" == aarch64 ]]; then packages+=(musl-tools); fi
+          bash artifact/ci_apt.sh -n -t 900 "${packages[@]}"
+      - name: Check the scalar dataflow boundary and exercise the full traditional call
+        run: bash research/mlkem-forward-ntt/peer-sdk/compact-dataflow/check-sdk.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: compact-dataflow-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/compact/
+            ${{ runner.temp }}/bounded/*.log
+            ${{ runner.temp }}/bounded/*.txt
+          retention-days: 90
+          if-no-files-found: error
+      - name: Check release ML-KEM direct and prepared archive paths
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$(uname -m)" in
+            aarch64) profiles=(arm-native arm-musl) ;;
+            x86_64) profiles=(gcc) ;;
+            *) exit 2 ;;
+          esac
+          for profile in "${profiles[@]}"; do
+            work="$RUNNER_TEMP/archive-checks/$profile"
+            mkdir -p "$work"
+            RUNNER_TEMP="$work" bash research/mlkem-forward-ntt/peer-sdk/archive-dataflow/run.sh "$profile"
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: peer-flow-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/archive-checks/*/peer-flow/*.txt
+            ${{ runner.temp }}/archive-checks/*/peer-flow/*.log
+            ${{ runner.temp }}/archive-checks/*/peer-flow/*.sha256
+            ${{ runner.temp }}/archive-checks/*/peer-flow/SHA256SUMS
+          retention-days: 90
+          if-no-files-found: error
