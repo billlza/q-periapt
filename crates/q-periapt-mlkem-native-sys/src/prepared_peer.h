@@ -206,7 +206,7 @@ static void qpn_scalar_permute(uint64_t a[25])
  * rejection tails. The fourth stream computes H(ek) in input order:
  * SHA3-256 on 1184 bytes takes eight full rate blocks and one last
  * 96-byte fragment. Carry that state between rows, never between keys. */
-static void qpn_matrix_and_hash(mlk_polymat *out, uint8_t digest[32],
+static inline __attribute__((always_inline)) void qpn_fill_public(mlk_polymat *out, uint8_t digest[32],
                                 const uint8_t pk[1184])
 {
     MLK_ALIGN uint64_t state[25];
@@ -253,6 +253,22 @@ static void qpn_matrix_and_hash(mlk_polymat *out, uint8_t digest[32],
     for (unsigned j = 0; j < 4; ++j) mlk_memcpy(digest + 8u * j, &a[j][3], 8);
     mlk_zeroize(a, sizeof(a));
     mlk_zeroize(state, sizeof(state));
+}
+/* A separate function confines wide instructions to public input
+ * expansion. Caller and fallback keep the baseline instruction set. */
+__attribute__((target("avx2"), noinline))
+static void qpn_public_wide(mlk_polymat *out, uint8_t digest[32], const uint8_t pk[1184])
+{
+    qpn_fill_public(out, digest, pk);
+}
+
+static void qpn_matrix_and_hash(mlk_polymat *out, uint8_t digest[32], const uint8_t pk[1184])
+{
+    if (__builtin_cpu_supports("avx2")) {
+        qpn_public_wide(out, digest, pk);
+        return;
+    }
+    qpn_fill_public(out, digest, pk);
 }
 #else
 
