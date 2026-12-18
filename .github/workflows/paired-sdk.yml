@@ -1,7 +1,7 @@
-name: Compare public sampling to the historical SDK with pinned unit test sources
+name: Compare historical Direct with identical policy and timing tests
 on:
   push:
-    branches: [research/030-ice-compare-c3468af6]
+    branches: [research/030-ice-equal-fixture-c3468af6]
 permissions:
   contents: read
 jobs:
@@ -175,6 +175,24 @@ jobs:
               test "${#t[@]}" = 1
               sh ../H/artifact/python-run.sh "$h/sync.py" stage "$PWD/$d/compare.rs.in"
               sh artifact/python-run.sh "$d/stage.py" "$t/extra"
+              # Use the newer policy test on both sides, only in the temporary timed
+              # package. Original SDK files and uninstrumented builds stay unchanged.
+              python3 -ISB - "$t/extra/src/tests.rs" crates/q-periapt-sdk/src/tests.rs ../B/crates/q-periapt-sdk/src/tests.rs <<'PY'
+          from pathlib import Path
+          from hashlib import sha256
+          import sys
+          def align(path, own, shared):
+              fixture=path.read_bytes()
+              prefix=own.read_bytes()
+              assert fixture.startswith(prefix+b'\nmod comparison {\n')
+              observed=sha256(fixture).hexdigest()
+              assert observed in ('3c4c59ed4c1ea8d0ffbd5883fe25f36b33e494f2b14f389f405a26cc6a502544','d02d06e788a4f5a94f8d2f4ccde7f0ce1d19d97917c496174f5b170e46541097')
+              print('Independent fixture:', observed)
+              staged=shared.read_bytes()+fixture[len(prefix):]
+              assert sha256(staged).hexdigest()=='d02d06e788a4f5a94f8d2f4ccde7f0ce1d19d97917c496174f5b170e46541097'
+              path.write_bytes(staged)
+          align(*map(Path,sys.argv[1:]))
+          PY
               export CARGO_TARGET_DIR="$t/extra-target" RUSTFLAGS="-D warnings"
               cargo test --manifest-path "$t/extra/Cargo.toml" --locked --release --features prepared-peer,portable-one-shot --lib --no-run --message-format=json-render-diagnostics > "$t/test.jsonl"
               bench=$(sh artifact/python-run.sh - "$t/test.jsonl" <<'PYTHON'
@@ -220,7 +238,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: ice-${{ matrix.cc }}-${{ matrix.replica }}
+          name: equal-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
