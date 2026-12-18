@@ -312,11 +312,14 @@ def replay():
     for pr in records['integrated_binary']:
         prior,=[r for r in records['binary'] if r['profile']==pr['profile']]
         pr['prior_hashes_match']=all(pr[k]==prior[k] for k in ('archive_sha256','consumer_sha256','probe_sha256'))
-        if not pr['profile'].startswith('arm-'):
-            continue
-        for key in ('archive_sha256','consumer_sha256','probe_sha256'):
-            require(pr[key]==prior[key],(key,pr['profile']))
-        require({prior['host'],pr['host']}=={'Neoverse-N2','Neoverse-V3'},pr['host'])
+        require(pr['prior_hashes_match'],pr['profile'])
+        if pr['profile'].startswith('arm-'):
+            require({prior['host'],pr['host']}=={'Neoverse-N2','Neoverse-V3'},pr['host'])
+    require({r['profile'] for r in records['integrated_binary']}=={'arm-native','arm-musl','gcc','clang-23'},'missing release profile')
+    require({(r['arch'],r['mlkem']) for r in records['decapsulation']}=={(a,k) for a in ('x86_64-portable','aarch64-native') for k in (512,768,1024)},'missing decapsulation gate')
+    require(len(records['compact'])==2 and len({r['digest'] for r in records['compact']})==1,'Compact digest')
+    require(len(records['primitive'])==32 and len(records['native_providers'])==7,'workloads')
+    require(len(records['sdk'])==84 and sum(not x['replay_only'] for x in records['sdk'])==42,'paired measurements')
     for key,rows in records.items():
         with (root/(key+'.csv')).open('w',newline='') as f:
             w=csv.DictWriter(f,fieldnames=rows[0].keys(),lineterminator='\n')

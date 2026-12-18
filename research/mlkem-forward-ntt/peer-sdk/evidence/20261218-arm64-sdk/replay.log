@@ -25,16 +25,18 @@ PASS 17182918905 paired-sdk-clang-18-2
 PASS 17183361599 paired-sdk-clang-23-1
 PASS 17183700413 paired-sdk-clang-18-1
 PASS BINARY CT 17180419985 binary-ct-aarch64-native-50191563525-1
+PASS BINARY CT 17183078668 binary-ct-x86_64-portable-50191563525-1
 PASS PR 274 17180273462 compact-dataflow-ubuntu-24.04-arm-1
 PASS PR 274 17180831870 peer-flow-ubuntu-24.04-arm-1
 PASS PR 274 17181540116 sdk-peers-ubuntu-24.04-arm-1
 PASS PR 274 17182407953 compact-dataflow-ubuntu-24.04-1
 PASS PR 274 17183146581 peer-flow-ubuntu-24.04-1
+PASS PR 274 17183835463 peer-flow-clang-23-1
 sdk 84 rows
 binary 4 rows
 primitive 32 rows
-decapsulation 3 rows
+decapsulation 6 rows
 compact 2 rows
-integrated_binary 3 rows
+integrated_binary 4 rows
 native_providers 7 rows
 Matched blocks 10752 in 12 jobs

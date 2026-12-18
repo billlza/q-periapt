@@ -284,6 +284,16 @@
     "link": "https://github.com/billlza/q-periapt/actions/runs/50191563525/artifacts/17180419985"
   },
   {
+    "label": "prbin",
+    "run": 50191563525,
+    "sha": "c1e99bd8daf9fe73d23f97e84c64bc32084b333b",
+    "id": 17183078668,
+    "name": "binary-ct-x86_64-portable-50191563525-1",
+    "digest": "sha256:38ea047262fdef8a8417640908218a8dbb19636c06a7d61a645283e8dd5752b5",
+    "size": 6674,
+    "link": "https://github.com/billlza/q-periapt/actions/runs/50191563525/artifacts/17183078668"
+  },
+  {
     "label": "prarm",
     "run": 50191563573,
     "sha": "c1e99bd8daf9fe73d23f97e84c64bc32084b333b",
@@ -332,5 +342,15 @@
     "digest": "sha256:e4ebcd036bbe1dd2fb728cf0d76429027bd922ea80a778f4ecea9de4f7d97187",
     "size": 7327,
     "link": "https://github.com/billlza/q-periapt/actions/runs/50191563573/artifacts/17183146581"
+  },
+  {
+    "label": "prarm",
+    "run": 50191563573,
+    "sha": "c1e99bd8daf9fe73d23f97e84c64bc32084b333b",
+    "id": 17183835463,
+    "name": "peer-flow-clang-23-1",
+    "digest": "sha256:f6f4af32ceb5f480031be5dc37e9fcbf40fc678637ecf1b23ef58cf225e34919",
+    "size": 6721,
+    "link": "https://github.com/billlza/q-periapt/actions/runs/50191563573/artifacts/17183835463"
   }
 ]

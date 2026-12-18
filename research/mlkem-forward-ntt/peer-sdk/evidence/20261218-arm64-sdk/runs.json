@@ -280,15 +280,17 @@
       },
       {
         "name": "clang-23",
-        "status": "queued",
+        "status": "completed",
         "id": 154789951843,
-        "conclusion": null
+        "conclusion": "success",
+        "steps": []
       },
       {
         "name": "dispatch (b)",
-        "status": "queued",
+        "status": "completed",
         "id": 154789951894,
-        "conclusion": null
+        "conclusion": "success",
+        "steps": []
       },
       {
         "name": "dispatch (c)",
@@ -298,9 +300,9 @@
       },
       {
         "name": "qualify (ubuntu-24.04)",
-        "status": "in_progress",
+        "status": "completed",
         "id": 154789951897,
-        "conclusion": null,
+        "conclusion": "success",
         "steps": []
       },
       {
@@ -393,9 +395,9 @@
       },
       {
         "name": "cross-compiler (stable)",
-        "status": "in_progress",
+        "status": "completed",
         "id": 154789953314,
-        "conclusion": null,
+        "conclusion": "success",
         "steps": []
       },
       {
@@ -420,9 +422,9 @@
       },
       {
         "name": "bindings-android-aar",
-        "status": "in_progress",
+        "status": "completed",
         "id": 154789953354,
-        "conclusion": null,
+        "conclusion": "success",
         "steps": []
       },
       {
@@ -434,21 +436,23 @@
       },
       {
         "name": "audit",
-        "status": "queued",
+        "status": "in_progress",
         "id": 154789953391,
-        "conclusion": null
+        "conclusion": null,
+        "steps": []
       },
       {
         "name": "bindings-wasm",
-        "status": "queued",
+        "status": "in_progress",
         "id": 154789953410,
-        "conclusion": null
+        "conclusion": null,
+        "steps": []
       },
       {
         "name": "feature-fence",
-        "status": "in_progress",
+        "status": "completed",
         "id": 154789953432,
-        "conclusion": null,
+        "conclusion": "success",
         "steps": []
       },
       {
@@ -466,9 +470,10 @@
       },
       {
         "name": "msrv",
-        "status": "queued",
+        "status": "completed",
         "id": 154789953444,
-        "conclusion": null
+        "conclusion": "success",
+        "steps": []
       },
       {
         "name": "transport",
@@ -479,9 +484,10 @@
       },
       {
         "name": "formal-easycrypt",
-        "status": "queued",
+        "status": "in_progress",
         "id": 154789953460,
-        "conclusion": null
+        "conclusion": null,
+        "steps": []
       },
       {
         "name": "standard-tls-interop",
@@ -510,9 +516,10 @@
       },
       {
         "name": "Binary CT [x86_64-portable]",
-        "status": "queued",
+        "status": "completed",
         "id": 154789953550,
-        "conclusion": null
+        "conclusion": "success",
+        "steps": []
       },
       {
         "name": "cross (x86_64-unknown-linux-gnu)",
