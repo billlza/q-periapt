@@ -1,0 +1,50 @@
+name: Compare AVX2 public expansion with stock mlkem-native
+on:
+  push:
+    branches: [research/030-avx2-fourth-lane-1d3b9a14]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: ubuntu-22.04
+            cc: gcc
+          - host: ubuntu-24.04
+            cc: gcc
+          - host: ubuntu-24.04
+            cc: clang-18
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            crates/q-periapt-mlkem-native-sys
+            crates/q-periapt-backends/vectors
+            research/mlkem-forward-ntt/peer-sdk/avx2-public
+      - name: Verify both AVX2 paths and interleave direct encapsulations
+        shell: bash
+        env:
+          CC: ${{ matrix.cc }}
+        run: |
+          set -euo pipefail
+          dir=research/mlkem-forward-ntt/peer-sdk/avx2-public
+          out="$RUNNER_TEMP/public"
+          mkdir "$out"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git rev-parse HEAD 'HEAD^{tree}' > "$out/source.txt"
+          echo '2c17da07199f0d98970dd0576e78d25f5af222a38bf207839d4509cfb462fd17  crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
+          python3 -I -B "$dir/run.py" . "$CC" "$out" 2>&1 | tee "$out/run.log"
+          git diff --exit-code HEAD -- crates "$dir"
+          (cd "$out" && sha256sum source.txt paired.csv measurement.json run.log > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: avx2-public-${{ matrix.host }}-${{ matrix.cc }}
+          path: ${{ runner.temp }}/public
+          if-no-files-found: error
+          retention-days: 90
