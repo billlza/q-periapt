@@ -1,7 +1,7 @@
-name: GCC 11 SDK comparison across the public matrix and compression changes
+name: GCC 11 SDK comparison against the pre-BMI1 baseline
 on:
   push:
-    branches: [research/030-compact-sse2-gcc11-ff0c18ab]
+    branches: [research/030-pre-bmi-gcc11-ff0c18ab]
 permissions:
   contents: read
 jobs:
@@ -13,12 +13,22 @@ jobs:
           - host: ubuntu-22.04
             cc: gcc
             replica: 1
-            baseline: 450fd7c626540f0c8f17b895a014a5487c22c418
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
             candidate: ff0c18ab3cc9ac2dc0b60c08a304d6df33916fc6
           - host: ubuntu-22.04
             cc: gcc
             replica: 2
-            baseline: 450fd7c626540f0c8f17b895a014a5487c22c418
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: ff0c18ab3cc9ac2dc0b60c08a304d6df33916fc6
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 3
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: ff0c18ab3cc9ac2dc0b60c08a304d6df33916fc6
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 4
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
             candidate: ff0c18ab3cc9ac2dc0b60c08a304d6df33916fc6
     runs-on: ${{ matrix.host }}
     timeout-minutes: 45
@@ -114,8 +124,8 @@ jobs:
           "$COMPILER" --version > "$o/cc.txt"
           test "$("$COMPILER" -dumpfullversion)" = 11.4.0
           cmp A/Cargo.lock B/Cargo.lock
-          diff -qr A/crates/q-periapt-sdk B/crates/q-periapt-sdk
-          diff -qr -x peer_pack.h -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
+          diff -qr -x README.md -x lib.rs -x compact.rs A/crates/q-periapt-sdk B/crates/q-periapt-sdk
+          diff -qr -x build.rs -x peer_bmi.c -x peer_pack.h -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
           echo '489c1adcded75991569f9dcab9fade5f8cb72e54d58e3827b8c2d43ffd0624a0  B/crates/q-periapt-mlkem-native-sys/src/peer_pack.h' | sha256sum -c -
           echo '6053addc69728cc1903347a281654a50f4e4e6f92f26b7f702d439bc23aeaa04  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
           diff -qr A/$d B/$d
@@ -182,7 +192,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:
-          name: gcc11-combined-${{ matrix.cc }}-${{ matrix.replica }}
+          name: pre-bmi-gcc11-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
