@@ -1,7 +1,7 @@
-name: Measure cumulative SDK including public lanes against the pre-BMI1 baseline
+name: Recheck pre-BMI1 Direct latency on Xeon Platinum 8370C with GCC 11
 on:
   push:
-    branches: [research/030-gcc11-cumulative-lanes-d0d3e495]
+    branches: [research/030-8370c-cumulative-b7cd8e98]
 permissions:
   contents: read
 jobs:
@@ -14,22 +14,32 @@ jobs:
             cc: gcc
             replica: 1
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: d0d3e49542625015a0a4626022cd05c19c0f3794
+            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
           - host: ubuntu-22.04
             cc: gcc
             replica: 2
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: d0d3e49542625015a0a4626022cd05c19c0f3794
+            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
           - host: ubuntu-22.04
             cc: gcc
             replica: 3
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: d0d3e49542625015a0a4626022cd05c19c0f3794
+            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
           - host: ubuntu-22.04
             cc: gcc
             replica: 4
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: d0d3e49542625015a0a4626022cd05c19c0f3794
+            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 5
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 6
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
     runs-on: ${{ matrix.host }}
     timeout-minutes: 45
     env:
@@ -39,6 +49,20 @@ jobs:
       EXPECT_A: ${{ matrix.baseline }}
       EXPECT_B: ${{ matrix.candidate }}
     steps:
+      - name: Require the CPU model of the historical measurement
+        id: cpu
+        shell: bash
+        run: |
+          set -euo pipefail
+          model=$(lscpu | sed -n 's/^Model name: *//p')
+          test -n "$model"
+          echo "Host CPU $model"
+          if grep -Eiq 'Xeon.*Platinum 8370C([[:space:]]|$)' <<< "$model"; then
+            echo selected=yes >> "$GITHUB_OUTPUT"
+          else
+            echo selected=no >> "$GITHUB_OUTPUT"
+            echo 'Different processor. No timing sample.' >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Install the signed LLVM 23 toolchain alongside Clang 18
         if: matrix.cc == 'clang-23'
         shell: bash
@@ -54,6 +78,7 @@ jobs:
           clang-18 --version
           clang-23 --version
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.cpu.outputs.selected == 'yes'
         with:
           path: H
           persist-credentials: false
@@ -61,6 +86,7 @@ jobs:
             artifact
             research/mlkem-forward-ntt/peer-sdk/paired-sdk
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.cpu.outputs.selected == 'yes'
         with:
           path: B
           ref: ${{ matrix.candidate }}
@@ -72,6 +98,7 @@ jobs:
             !/research/sdk-alpha1/evidence/**/*.zip
             /research/sdk-alpha1/evidence/**/
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: steps.cpu.outputs.selected == 'yes'
         with:
           path: A
           ref: ${{ matrix.baseline }}
@@ -83,13 +110,16 @@ jobs:
             !/research/sdk-alpha1/evidence/**/*.zip
             /research/sdk-alpha1/evidence/**/
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        if: steps.cpu.outputs.selected == 'yes'
         with:
           toolchain: 1.98.1
           components: rustfmt
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        if: steps.cpu.outputs.selected == 'yes'
         with:
           python-version: "3.14.7"
       - name: Build the two unchanged SDK releases and interleave matching blocks
+        if: steps.cpu.outputs.selected == 'yes'
         shell: bash
         run: |
           set -euo pipefail
@@ -127,7 +157,7 @@ jobs:
           diff -qr -x README.md -x lib.rs -x compact.rs A/crates/q-periapt-sdk B/crates/q-periapt-sdk
           diff -qr -x build.rs -x peer_bmi.c -x peer_pack.h -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
           echo '489c1adcded75991569f9dcab9fade5f8cb72e54d58e3827b8c2d43ffd0624a0  B/crates/q-periapt-mlkem-native-sys/src/peer_pack.h' | sha256sum -c -
-          echo '537c25c8a71211f09665b9c328ba4e4dee2b5b1563786d9dd2a00fd732d2ed8d  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
+          echo '14c616de2e5ed2a06eea0bf09549b271a97f137e37f6dd56560d5f0526fabf4d  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
           diff -qr A/$d B/$d
           for side in A B; do
             (
@@ -190,9 +220,9 @@ jobs:
           sha256sum -c "$o/drivers.sha256"
           (cd "$o" && sha256sum */*.log */*.csv *.csv *.txt > checksums)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always()
+        if: always() && steps.cpu.outputs.selected == 'yes'
         with:
-          name: cumulative-lanes-${{ matrix.cc }}-${{ matrix.replica }}
+          name: xeon8370-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
