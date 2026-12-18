@@ -1,7 +1,7 @@
-name: Recheck SDK latency on 8370C with GCC 11 and 9V45 with GCC 13
+name: Match 8370C and 9V45 SDK regression cohorts and retain host receipts
 on:
   push:
-    branches: [research/030-8370c-9v45-recheck-b7cd8e98]
+    branches: [research/030-matched-ice-epyc-b7cd8e98]
 permissions:
   contents: read
 jobs:
@@ -30,14 +30,29 @@ jobs:
             replica: 4
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
             candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
-          - host: ubuntu-24.04
+          - host: ubuntu-22.04
             cc: gcc
             replica: 5
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 6
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
+          - host: ubuntu-24.04
+            cc: gcc
+            replica: 7
             baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
             candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
           - host: ubuntu-24.04
             cc: gcc
-            replica: 6
+            replica: 8
+            baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
+            candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
+          - host: ubuntu-24.04
+            cc: gcc
+            replica: 9
             baseline: 90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7
             candidate: b7cd8e98b59f8483b4a4e9cbf92ac09b30e5b27d
     runs-on: ${{ matrix.host }}
@@ -70,11 +85,24 @@ jobs:
           printf 'Host %s, compiler %s, expected compiler %s\n' "$model" "$actual" "$compiler" >> "$GITHUB_STEP_SUMMARY"
           if [[ "$actual" = "$compiler" ]] && grep -Eiq "$pattern" <<< "$model"; then
             echo "compiler=$compiler" >> "$GITHUB_OUTPUT"
+            selected=yes
             echo selected=yes >> "$GITHUB_OUTPUT"
           else
+            selected=no
             echo selected=no >> "$GITHUB_OUTPUT"
             echo 'CPU or compiler did not match. No timing sample.' >> "$GITHUB_STEP_SUMMARY"
           fi
+          {
+            printf 'model=%s\ncompiler=%s\nexpected=%s\n' "$model" "$actual" "$compiler"
+            printf 'base=%s\ncandidate=%s\nrun=%s\nrevision=%s\n' "$EXPECT_A" "$EXPECT_B" "$GITHUB_RUN_ID" "$GITHUB_SHA"
+            printf 'selected=%s\n' "$selected"
+          } > "$RUNNER_TEMP/host.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: host-${{ matrix.replica }}
+          path: ${{ runner.temp }}/host.txt
+          retention-days: 90
+          if-no-files-found: error
       - name: Install the signed LLVM 23 toolchain alongside Clang 18
         if: matrix.cc == 'clang-23'
         shell: bash
