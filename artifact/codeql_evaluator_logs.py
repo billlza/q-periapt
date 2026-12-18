@@ -17,6 +17,7 @@ def require(condition: bool, message: str) -> None:
         raise ObservationError(message)
 
 
+_TIMESTAMP = re.compile(r"\[([0-9-]{10} [0-9:]{8})\]")
 _EVICTION_AMOUNT = re.compile(r"[0-9.]+")
 _EVICTION_CATEGORY = re.compile(r"(?:Ki|Mi|Gi|Ti)?B ([A-Z_]+)")
 _TAINT_STAGE = re.compile(r"Stage([0-9])::")
@@ -37,13 +38,19 @@ def observe(evidence: Path, *, pattern: str = "**/*", stdio_prefix: str | None =
     if capture_invocation:
         result["jvm_heap_mb_arguments"] = []
     total_bytes = 0
+    last_prefix = None
 
     def observe(line: bytes) -> None:
+        nonlocal last_prefix
         text = line.decode("utf-8", errors="replace")
-        stamp = re.match(r"\[([0-9-]{10} [0-9:]{8})\]", text)
-        if stamp:
-            result["first_timestamp"] = result["first_timestamp"] or stamp[1]
-            result["last_timestamp"] = stamp[1]
+        # Many lines share one second. Only an exact previously matched
+        # prefix leaves both timestamps unchanged. Still parse every event.
+        if last_prefix is None or not text.startswith(last_prefix):
+            stamp = _TIMESTAMP.match(text)
+            if stamp:
+                last_prefix = stamp[0]
+                result["first_timestamp"] = result["first_timestamp"] or stamp[1]
+                result["last_timestamp"] = stamp[1]
         if "This is codeql execute queries " in text:
             result["evaluator_start_lines"] += 1
             result["off_heap_mb_observed"].extend(int(value) for value in re.findall(r"--off-heap-ram=([0-9]+)(?:\s|$)", text))
@@ -63,8 +70,10 @@ def observe(evidence: Path, *, pattern: str = "**/*", stdio_prefix: str | None =
                 loaded = trimmed[start + len(marker):-1]
                 if len(loaded) > len(".qlx"):
                     result["precompiled_query_loads"].append(loaded)
-        result["query_compilations"] += "Compiling query plan for " in text
-        result["pause_count"] += "Pausing evaluation to " in text
+        if "Compiling query plan for " in text:
+            result["query_compilations"] += 1
+        if "Pausing evaluation to " in text:
+            result["pause_count"] += 1
         if "Pausing evaluation to evict " in text:
             result["eviction_pause_count"] += 1
             # Consume each maximal numeric run once. Searching the complete
@@ -77,7 +86,7 @@ def observe(evidence: Path, *, pattern: str = "**/*", stdio_prefix: str | None =
             for category in found:
                 categories = result["eviction_categories"]
                 categories[category] = categories.get(category, 0) + 1
-        if "TaintReach::" in text:
+        if "(iteration " in text and "TaintReach::" in text:
             stage_match = _TAINT_STAGE.search(text)
             last_iteration = None
             if stage_match:
