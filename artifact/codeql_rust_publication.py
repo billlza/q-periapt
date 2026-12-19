@@ -11,28 +11,27 @@ import codeql_rust_plan as plan
 import codeql_rust_quality as quality
 from codeql_rust_profile import (COMPILER, QUERY_VERSION, ROOT, TARGETS, VERSION,
                                  profile_host, validate_sarif, validate_linux_query_memory)
-from codeql_rust_transfer import validate_transfer_record, validate_qualified_profile
+from codeql_rust_transfer import validate_transfer_record, validate_qualified_inputs
 from codeql_target_coverage import MacroProfile, parse_macro_calls, validate_active_macro_coverage, validate_macro_profiles
 from evidence_io import parse_strict_json_bytes
 import rust_sdk_profile as sdk
 
 
-def read_json(path: Path, *, maximum=16 * 1024**2):
-    return parse_strict_json_bytes(sdk.snapshot(path, maximum=maximum).data, label=path.name)
-
-
 _NO_DIGEST = object()
 
 
-def read_rows(path: Path, *, expected_sha256: object = _NO_DIGEST):
-    # The macro census can be several MiB. Validate and decode the very
-    # same bounded snapshot, without a second open and digest pass.
-    snapshot = sdk.snapshot(path, maximum=16 * 1024**2)
-    # Metrics are compared by value. A missing or null digest in a profile
-    # must still fail for both tables that are bound by SHA-256.
+def read_json(path: Path, *, maximum=16 * 1024**2, expected_sha256: object = _NO_DIGEST,
+              mismatch: str = "quality result bytes differ"):
+    # Decode exactly the bytes whose digest was checked. Missing and null
+    # receipt fields must never opt out of the digest check.
+    snapshot = sdk.snapshot(path, maximum=maximum)
     if expected_sha256 is not _NO_DIGEST:
-        sdk.require(snapshot.sha256 == expected_sha256, "quality result bytes differ")
-    rows = parse_strict_json_bytes(snapshot.data, label=path.name)
+        sdk.require(snapshot.sha256 == expected_sha256, mismatch)
+    return parse_strict_json_bytes(snapshot.data, label=path.name)
+
+
+def read_rows(path: Path, *, expected_sha256: object = _NO_DIGEST):
+    rows = read_json(path, expected_sha256=expected_sha256)
     sdk.require(isinstance(rows, list) and all(isinstance(row, list) for row in rows), "invalid quality result rows")
     return rows
 
@@ -66,16 +65,36 @@ def rust_source_digests(root: Path) -> dict[str, str]:
             for path in sorted(quality.tracked_rust_paths(root))}
 
 
+@dataclass(frozen=True)
+class PublicationCheckout:
+    source: dict[str, str]
+    quality_queries: dict[str, str]
+    quality_pack: str
+    quality_lock: str
+    pinned: dict
+
+
+def read_checkout(root: Path) -> PublicationCheckout:
+    pack = root / "artifact/codeql-rust-quality"
+    return PublicationCheckout(
+        rust_source_digests(root),
+        {path.name: sdk.snapshot(path).sha256 for path in sorted(pack.glob("*.ql"))},
+        sdk.snapshot(pack / "qlpack.yml").sha256,
+        sdk.snapshot(pack / "codeql-pack.lock.yml").sha256,
+        read_json(root / "artifact/codeql_rust_queries.json"),
+    )
+
+
 def validate_profile_artifact(directory: Path, name: str, root: Path,
                               expected_commit: str, run_id: str, attempt: int, *,
                               summary_plan_mode: str = "none") -> MacroProfile:
-    return _read_validated_profile(directory, name, root, expected_commit, run_id, attempt,
-                                   rust_source_digests(root), summary_plan_mode).macros
+    return _read_validated_profile(directory, name, read_checkout(root), expected_commit,
+                                   run_id, attempt, summary_plan_mode).macros
 
 
-def _read_validated_profile(directory: Path, name: str, root: Path,
+def _read_validated_profile(directory: Path, name: str, checkout: PublicationCheckout,
                             expected_commit: str, run_id: str, attempt: int,
-                            source: dict[str, str], summary_plan_mode: str) -> ValidatedProfile:
+                            summary_plan_mode: str) -> ValidatedProfile:
     profile_snapshot = sdk.snapshot(directory / "PROFILE.json", maximum=16 * 1024**2)
     analysis_snapshot = sdk.snapshot(directory / "ANALYSIS.json", maximum=16 * 1024**2)
     profile = parse_strict_json_bytes(profile_snapshot.data, label="PROFILE.json")
@@ -123,31 +142,30 @@ def _read_validated_profile(directory: Path, name: str, root: Path,
         sdk.require(re.fullmatch(r"[0-9a-f]{64}", anchor) is not None
                     and anchored_generation == origin_generation,
                     "macOS transfer job-output identity differs")
-        sdk.require(analysis.get("transfer_sha256") == sdk.snapshot(transfer).sha256 == anchor,
-                    "macOS analysis is not bound to the anchored transfer")
+        mismatch = "macOS analysis is not bound to the anchored transfer"
+        sdk.require(analysis.get("transfer_sha256") == anchor, mismatch)
+        record = read_json(transfer, expected_sha256=anchor, mismatch=mismatch)
         inputs_snapshot = sdk.snapshot(directory / "EXTRACTION_INPUTS.json")
         inputs = parse_strict_json_bytes(inputs_snapshot.data, label="publication extraction inputs")
-        validate_transfer_record(read_json(transfer), inputs, inputs_snapshot.sha256,
+        validate_transfer_record(record, inputs, inputs_snapshot.sha256,
                                  expected_commit=expected_commit, run_id=run_id,
                                  analysis_attempt=int(generation))
-        validate_qualified_profile(directory, profile, analysis_attempt=int(generation))
+        validate_qualified_inputs(inputs, inputs_snapshot.sha256, profile, analysis_attempt=int(generation))
     else:
         sdk.require("transfer_sha256" not in analysis and not transfer.exists() and not transfer.is_symlink(),
                     "local Linux profile cannot claim a macOS transfer")
-    memory = directory / "QUERY_MEMORY.json"
-    sdk.require(analysis.get("query_memory_sha256") == sdk.snapshot(memory).sha256,
-                "Linux analysis is not bound to its evaluator memory record")
-    validate_linux_query_memory(read_json(memory), name)
+    memory = read_json(directory / "QUERY_MEMORY.json", expected_sha256=analysis.get("query_memory_sha256"),
+                       mismatch="Linux analysis is not bound to its evaluator memory record")
+    validate_linux_query_memory(memory, name)
+    source = checkout.source
     sdk.require(profile.get("source_sha256") == source, "profile Rust source bytes differ")
     compiled = profile.get("compiled_sources")
     sdk.require(isinstance(compiled, dict) and compiled and set(compiled) <= source.keys()
                 and all(source[path] == digest for path, digest in compiled.items()),
                 "compiler source identity differs")
-    expected_queries = {path.name: sdk.snapshot(path).sha256
-                        for path in sorted((root / "artifact/codeql-rust-quality").glob("*.ql"))}
-    sdk.require(profile.get("quality_queries_sha256") == expected_queries
-                and profile.get("quality_pack_sha256") == sdk.snapshot(root / "artifact/codeql-rust-quality/qlpack.yml").sha256
-                and profile.get("quality_lock_sha256") == sdk.snapshot(root / "artifact/codeql-rust-quality/codeql-pack.lock.yml").sha256,
+    sdk.require(profile.get("quality_queries_sha256") == checkout.quality_queries
+                and profile.get("quality_pack_sha256") == checkout.quality_pack
+                and profile.get("quality_lock_sha256") == checkout.quality_lock,
                 "profile quality query bytes differ")
     metric_rows = read_rows(directory / "Metrics.json")
     metrics = quality._parse_metrics(metric_rows)
@@ -155,11 +173,11 @@ def _read_validated_profile(directory: Path, name: str, root: Path,
     paths = quality._parse_extracted_paths(read_rows(
         directory / "ExtractedPaths.json", expected_sha256=profile.get("extracted_paths_sha256")))
     quality.validate_extraction_quality(frozenset(source), paths, metrics)
-    inventory = read_json(directory / "QUERY_INVENTORY.json")
-    pinned = read_json(root / "artifact/codeql_rust_queries.json")
-    sdk.require(pinned == {"codeql_version": VERSION, "query_pack": QUERY_VERSION, "queries": inventory}
-                and analysis.get("query_inventory_sha256") == sdk.snapshot(directory / "QUERY_INVENTORY.json").sha256,
-                "full security query inventory differs")
+    mismatch = "full security query inventory differs"
+    inventory = read_json(directory / "QUERY_INVENTORY.json",
+                          expected_sha256=analysis.get("query_inventory_sha256"), mismatch=mismatch)
+    sdk.require(checkout.pinned == {"codeql_version": VERSION, "query_pack": QUERY_VERSION, "queries": inventory},
+                mismatch)
     results = analysis.get("query_result_sha256")
     sdk.require(isinstance(results, dict) and set(results) == set(inventory)
                 and all(isinstance(digest, str) and re.fullmatch(r"[0-9a-f]{64}", digest)
@@ -191,9 +209,9 @@ def main() -> None:
     quality.require_repository_target_absent()
     directories = latest_profile_directories(args.inputs.resolve(strict=True), int(attempt))
     # The four receipts must match the same checkout, verified again before the job uploads.
-    source = rust_source_digests(ROOT)
-    profiles = {name: _read_validated_profile(directories[name], name, ROOT, expected, run_id,
-                                              int(attempt), source, args.summary_plan_mode)
+    checkout = read_checkout(ROOT)
+    profiles = {name: _read_validated_profile(directories[name], name, checkout, expected, run_id,
+                                              int(attempt), args.summary_plan_mode)
                 for name in TARGETS}
     result = validate_macro_profiles([profile.macros for profile in profiles.values()])
     args.output.mkdir()

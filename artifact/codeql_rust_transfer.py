@@ -222,11 +222,15 @@ def validate_qualified_profile(directory: Path, profile: dict, *, analysis_attem
     """Require Linux quality results to extend the exact pending origin record."""
     snapshot = sdk.snapshot(directory / "EXTRACTION_INPUTS.json")
     inputs = parse_strict_json_bytes(snapshot.data, label="macOS extraction inputs")
+    validate_qualified_inputs(inputs, snapshot.sha256, profile, analysis_attempt=analysis_attempt)
+
+
+def validate_qualified_inputs(inputs: dict, inputs_sha256: str, profile: dict, *, analysis_attempt: int) -> None:
     sdk.require(isinstance(inputs, dict) and isinstance(profile, dict)
                 and inputs.get("active_target_quality_passed") is False
                 and inputs.get("paired_target_quality_passed") is False
                 and profile.get("active_target_quality_passed") is True
-                and profile.get("extraction_inputs_sha256") == snapshot.sha256
+                and profile.get("extraction_inputs_sha256") == inputs_sha256
                 and all(profile.get(key) == value for key, value in inputs.items()
                         if key != "active_target_quality_passed"),
                 "qualified profile differs from its pending extraction inputs")

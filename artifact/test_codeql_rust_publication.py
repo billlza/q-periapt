@@ -188,9 +188,16 @@ class RustPublicationTests(unittest.TestCase):
         reads = [call.args[0] for call in snapshots.call_args_list]
         for relative in self.sources:
             self.assertEqual(reads.count(self.root / relative), 1, relative)
+        pack = self.root / "artifact/codeql-rust-quality"
+        for path in (*pack.glob("*.ql"), pack / "qlpack.yml", pack / "codeql-pack.lock.yml",
+                     self.root / "artifact/codeql_rust_queries.json"):
+            self.assertEqual(reads.count(path), 1, path.name)
+        for filename in ("TRANSFER.json", "EXTRACTION_INPUTS.json"):
+            self.assertEqual(reads.count(self.paths["macos"] / filename), 1, filename)
         paired = self.read(output / "PAIRED_QUALITY.json")
         for name, directory in self.paths.items():
             for filename in ("PROFILE.json", "ANALYSIS.json", "results.sarif",
+                             "QUERY_MEMORY.json", "QUERY_INVENTORY.json",
                              "MacroCalls.json", "ExtractedPaths.json", "Metrics.json"):
                 self.assertEqual(reads.count(directory / filename), 1, filename)
             record = paired["profile_inputs"][name]
@@ -514,6 +521,20 @@ class RustPublicationTests(unittest.TestCase):
                 with self.subTest(key=key, missing=missing), \
                         self.assertRaisesRegex(ValueError, "quality result bytes differ"):
                     self.validate("native")
+
+    def test_analysis_receipt_digests_are_never_optional(self) -> None:
+        path = self.paths["macos"] / "ANALYSIS.json"
+        original = self.read(path)
+        for key, message in (("transfer_sha256", "anchored transfer"),
+                             ("query_inventory_sha256", "query inventory differs"),
+                             ("query_memory_sha256", "evaluator memory record")):
+            for value in (None, "", "a" * 64):
+                self.write(path, dict(original, **{key: value}))
+                with self.subTest(key=key, value=value), self.assertRaisesRegex(ValueError, message):
+                    self.validate("macos")
+            self.write(path, {k: v for k, v in original.items() if k != key})
+            with self.subTest(key=key, missing=True), self.assertRaisesRegex(ValueError, message):
+                self.validate("macos")
 
     def test_quality_snapshot_checks_digest_before_strict_decoding(self) -> None:
         directory = self.paths["native"]
