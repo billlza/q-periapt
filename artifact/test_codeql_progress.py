@@ -17,6 +17,35 @@ import codeql_evaluator_logs as logs
 
 
 class EvaluatorObservationTests(unittest.TestCase):
+    def test_repeated_iteration_keeps_first_stage_and_last_valid_token(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "evaluator").mkdir()
+            (root / "evaluator/a.log").write_bytes(b"TaintReach::Stage2:: (iteration 7)")
+            (root / "evaluator/b.log").write_bytes(
+                b"[PROGRESS] Starting evaluation of a.ql. Stage2:: (iteration 99) "
+                b"TaintReach::Stage8:: (iteration 7)\n"
+                b"TaintReach::Stage3:: (iteration 7)\n"
+                b"TaintReach::Stage4:: (iteration 7)\n"
+                b"TaintReach::Stage4:: (iteration 7) (iteration 18) (iteration x)\r\n"
+                b"TaintReach::Stage4:: (iteration 5)\n"
+                b"TaintReach::Stage4:: (iteration 5)\n"
+                b"(iteration 55) TaintReach::Stage9::")
+            result = logs.observe(root)
+        self.assertEqual(result["query_starts"], 1)
+        self.assertEqual(result["max_taint_stage_iterations"], {"2": 7, "3": 7, "4": 18})
+
+    def test_repeated_iteration_still_checks_the_line_deadline(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "evaluator").mkdir()
+            line = b"TaintReach::Stage4:: (iteration 17)"
+            (root / "evaluator/a.log").write_bytes(b"\n".join([line, line, line + b"!"]))
+            # The second line expires before the third can fail its size check.
+            with mock.patch.object(logs.time, "monotonic", side_effect=[0, 0, 1, 2]), \
+                    self.assertRaisesRegex(logs.ObservationError, "observation exceeded"):
+                logs.observe(root, maximum_line_bytes=len(line), seconds=1)
+
     def test_mixed_messages_and_detail_lines_keep_independent_observations(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
