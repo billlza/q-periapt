@@ -163,8 +163,12 @@ peers because `Limits::max_live_keys` counts private key owners.
 | Argument | X25519 operation | Additional table storage |
 | --- | --- | ---: |
 | `None` | Ordinary X25519 | 0 bytes |
-| `Some(X25519Precomputation::Compact)` | Projective Niels points, eight entries scanned per row | 20,480 bytes |
+| `Some(X25519Precomputation::Compact)` | Affine Niels points, eight entries scanned per row | 15,360 bytes |
 | `Some(X25519Precomputation::Full)` | Dalek fixed-base table, also selected by `peer.precompute_x25519()?` | 30,720 bytes |
+
+Compact uses another 10,240 bytes of temporary public field data during
+construction. One batch inversion reduces the stored table and saves a
+field multiplication per digit on each subsequent call.
 
 For `precompute_x25519_with`, `Ok(true)` means the requested table is
 installed. `Ok(false)` means the coordinate has no Edwards lift and
@@ -191,9 +195,9 @@ cargo test --locked --release -p q-periapt-sdk --features prepared-peer
 Use `peer.ml_kem_implementation_id()` to identify the bound ML-KEM provider
 locally. The prepared object has no export or import API. The earlier
 [Linux SDK measurements](https://github.com/billlza/q-periapt/actions/runs/49770279440)
-used a different Compact kernel. The
+used a different Compact kernel. The earlier
 [Compact checks](https://github.com/billlza/q-periapt/blob/8dfba430f1764665d17c33887bbc1506c6d8289c/research/mlkem-forward-ntt/peer-sdk/compact-dataflow/README.md)
-cover the selected scalar kernel in instrumented Linux release builds.
+cover the previous projective kernel in instrumented Linux release builds.
 Hardware timing depends on the target.
 
 On Linux x86-64, enabling `prepared-peer` also selects the incremental

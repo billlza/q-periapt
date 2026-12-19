@@ -24,8 +24,11 @@ The SDK uses a private radix-51 kernel for Compact. It takes the validated
 public point from dalek and recovers its coordinates by compressing two
 points in a batch. Translation by the order-four point (r,0) exposes rx
 in the second y-coordinate. The sign and curve equation are checked before
-installing the table. A projective Niels entry holds Y-X, Y+X, 2Z and 2dT.
-A signed digit requires one full eight-entry scan. Negation swaps the
+installing the table. During setup the right operand has projective Niels
+coordinates Y-X, Y+X, 2Z and 2dT. A batch inversion divides all four by
+2Z to store (y-x)/2, (y+x)/2 and dxy with an implicit unit coordinate.
+The neutral entry is (1/2, 1/2, 0). Each of the 64 signed digits requires
+one full eight-entry scan and seven field multiplications. Negation swaps the
 first two fields and negates the last. Dalek remains locked for the public
 lift, Full and ordinary calls. No dependency override is used.
 

@@ -49,7 +49,7 @@ class ReplayTests(unittest.TestCase):
     def test_false_receipts(self):
         source = journal()
         for original, changed in (
-            ("QP_TABLE,Compact","QP_TABLE,Full"), ("6184","6176"), ("20480","30720"),
+            ("QP_TABLE,Compact","QP_TABLE,Full"), ("6184","6176"), ("15360","30720"), ("15360","20480"),
             (X86,ARM), ("QP_BACKEND,",""), ("QP_TABLE,",""), ("QP_ROW,",""),
             ("203040,pq","203041,pq"), (",pq,64,0,",",pq,64,1,"),
             (",pq,64,0,",",pq,32,0,"), (",2000,1000",",0,1000"),
