@@ -1,7 +1,7 @@
-name: Compare sixteen-lane peer transforms against the integrated SDK and the Ice Lake baseline
+name: Compare combined Compact and AVX2 SDK with PR 291 and Ice Lake
 on:
   push:
-    branches: [research/030-paired-peer-ntt-0b3908d9]
+    branches: [research/030-combined-sdk-4479af4f]
 permissions:
   contents: read
 jobs:
@@ -13,33 +13,33 @@ jobs:
           - host: ubuntu-24.04
             cc: clang-18
             replica: 1
-            baseline: 02ede0940f27bc49f1cfce2aaf96ac3787470abf
-            candidate: 0b3908d9f157224c795edb599a6f92fc9084ca32
+            baseline: 000f5baf80d99e911342785902990a37db2f8643
+            candidate: 4479af4f0126c5cf2f2134cb3f84f943388f625e
           - host: ubuntu-24.04
             cc: gcc
             replica: 2
-            baseline: 02ede0940f27bc49f1cfce2aaf96ac3787470abf
-            candidate: 0b3908d9f157224c795edb599a6f92fc9084ca32
+            baseline: 000f5baf80d99e911342785902990a37db2f8643
+            candidate: 4479af4f0126c5cf2f2134cb3f84f943388f625e
           - host: ubuntu-22.04
             cc: gcc
             replica: 3
-            baseline: 02ede0940f27bc49f1cfce2aaf96ac3787470abf
-            candidate: 0b3908d9f157224c795edb599a6f92fc9084ca32
+            baseline: 000f5baf80d99e911342785902990a37db2f8643
+            candidate: 4479af4f0126c5cf2f2134cb3f84f943388f625e
           - host: ubuntu-22.04
             cc: gcc
             replica: 4
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: 0b3908d9f157224c795edb599a6f92fc9084ca32
+            candidate: 4479af4f0126c5cf2f2134cb3f84f943388f625e
           - host: ubuntu-22.04
             cc: gcc
             replica: 5
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: 0b3908d9f157224c795edb599a6f92fc9084ca32
+            candidate: 4479af4f0126c5cf2f2134cb3f84f943388f625e
           - host: ubuntu-22.04
             cc: gcc
             replica: 6
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: 0b3908d9f157224c795edb599a6f92fc9084ca32
+            candidate: 4479af4f0126c5cf2f2134cb3f84f943388f625e
     runs-on: ${{ matrix.host }}
     timeout-minutes: 45
     env:
@@ -176,7 +176,8 @@ jobs:
             *) exit 1 ;;
           esac
           cmp A/Cargo.lock B/Cargo.lock
-          echo '523f31fb6cf74022e5d2f40befd5047d70ef6239ecf2bf39c2715cbd49fa22be  B/crates/q-periapt-sdk/src/prepared/compact.rs' | sha256sum -c -
+          echo '9db7ae2617b8c738f6a6a74756136ea29b65dcfd83208071a7eb89cd2b70add5  B/crates/q-periapt-sdk/src/lib.rs' | sha256sum -c -
+          echo '1333b80ee3d80e3740efe0da735dbf50cf5edacfe1d3db29c4ae29b843632c97  B/crates/q-periapt-sdk/src/prepared/compact.rs' | sha256sum -c -
           (
             cd B
             bash artifact/ci_source_checkout.sh
@@ -210,9 +211,12 @@ jobs:
           PY
             diff -qr -x build.rs -x peer_bmi.c -x peer_pack.h -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
           else
-            test "$EXPECT_A" = 02ede0940f27bc49f1cfce2aaf96ac3787470abf
-            echo '9585581e693a6073ac013678a16cd4f9ae8953b5ea009b4ca6191a9f4a623a5b  A/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
-            diff -qr -x prepared_peer.h A/crates B/crates
+            test "$EXPECT_A" = 000f5baf80d99e911342785902990a37db2f8643
+            echo '14c616de2e5ed2a06eea0bf09549b271a97f137e37f6dd56560d5f0526fabf4d  A/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
+            echo 'f162d8d49c775f63e0eab2370ec4fc08ffe1df62a1da9111671ed93599947cd4  A/crates/q-periapt-sdk/src/prepared/compact.rs' | sha256sum -c -
+            echo '3b8dab94942ad4e299bb6a60eee5d7163bdb931da566d6b323ed6a23f5231fd9  A/crates/q-periapt-sdk/src/lib.rs' | sha256sum -c -
+            diff -qr -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
+            diff -qr -x README.md -x lib.rs -x compact.rs A/crates/q-periapt-sdk B/crates/q-periapt-sdk
             cmp A/crates/q-periapt-sdk/src/tests.rs B/crates/q-periapt-sdk/src/tests.rs
           fi
           echo '489c1adcded75991569f9dcab9fade5f8cb72e54d58e3827b8c2d43ffd0624a0  B/crates/q-periapt-mlkem-native-sys/src/peer_pack.h' | sha256sum -c -
@@ -308,7 +312,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always() && (matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes')
         with:
-          name: stages-${{ matrix.cc }}-${{ matrix.replica }}
+          name: combined-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
