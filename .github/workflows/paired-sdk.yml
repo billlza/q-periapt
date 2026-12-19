@@ -1,7 +1,7 @@
-name: Remeasure 8370C with the exact Ubuntu 22.04 GCC 11.4 build
+name: Measure 8370C and additional Xeon Clang 18 cohorts on Noble
 on:
   push:
-    branches: [research/030-jammy-8370c-859850f7]
+    branches: [research/030-xeon-targets-859850f7]
 permissions:
   contents: read
 jobs:
@@ -11,12 +11,12 @@ jobs:
       max-parallel: 3
       matrix:
         include:
-          - host: ubuntu-22.04
+          - host: ubuntu-24.04
             cc: gcc
             replica: 4
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
             candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
-          - host: ubuntu-22.04
+          - host: ubuntu-24.04
             cc: gcc
             replica: 5
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
@@ -31,12 +31,12 @@ jobs:
             replica: 7
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
             candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
-          - host: ubuntu-22.04
+          - host: ubuntu-24.04
             cc: gcc
             replica: 8
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
             candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
-          - host: ubuntu-22.04
+          - host: ubuntu-24.04
             cc: gcc
             replica: 9
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
@@ -101,7 +101,18 @@ jobs:
             printf 'int main(void) {return 0;}\n' | "$COMPILER" -x c - -o check
             ./check
           fi
-          actual=$("$COMPILER" -dumpfullversion)
+          if ! grep -Eiq "$pattern" <<< "$model" && [[ "${{ matrix.replica }}" -le 7 ]] && grep -Eiq 'Xeon.*697[35]P-C' <<< "$model"; then
+            pattern='Xeon.*697[35]P-C'
+            compiler=18.1.3
+            version='clang version 18.'
+            COMPILER=clang-18
+            EXPECT_A=0b3908d9f157224c795edb599a6f92fc9084ca32
+            echo "COMPILER=$COMPILER" >> "$GITHUB_ENV"
+            echo "EXPECT_A=$EXPECT_A" >> "$GITHUB_ENV"
+          fi
+          echo "baseline=$EXPECT_A" >> "$GITHUB_OUTPUT"
+          echo "cc=$COMPILER" >> "$GITHUB_OUTPUT"
+          if [[ "$COMPILER" == clang-18 ]]; then actual=$("$COMPILER" -dumpversion); else actual=$("$COMPILER" -dumpfullversion); fi
           test -n "$actual"
           printf 'Host %s, compiler %s, expected compiler %s\n' "$model" "$actual" "$compiler" >> "$GITHUB_STEP_SUMMARY"
           if [[ "$actual" = "$compiler" ]] && "$COMPILER" --version | grep -Fq "$version" && grep -Eiq "$pattern" <<< "$model"; then
@@ -149,7 +160,7 @@ jobs:
         if: matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes'
         with:
           path: A
-          ref: ${{ matrix.baseline }}
+          ref: ${{ steps.cpu.outputs.baseline }}
           persist-credentials: false
           filter: blob:none
           sparse-checkout-cone-mode: false
@@ -200,7 +211,7 @@ jobs:
             export CC_x86_64_unknown_linux_gnu="$COMPILER"
           fi
           "$COMPILER" --version > "$o/cc.txt"
-          grep -Fq "11.4.0-1ubuntu1~22.04.4" "$o/cc.txt"
+          if [[ "$COMPILER" != clang-18 ]]; then grep -Fq "11.4.0-1ubuntu1~22.04.4" "$o/cc.txt"; fi
           case "${{ matrix.host }}" in
             ubuntu-22.04) test "$("$COMPILER" -dumpfullversion)" = 11.4.0 ;;
             ubuntu-24.04)
@@ -359,7 +370,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always() && (matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes')
         with:
-          name: ice-jammy-${{ matrix.cc }}-${{ matrix.replica }}
+          name: xeon-${{ steps.cpu.outputs.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
