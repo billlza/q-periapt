@@ -664,7 +664,7 @@ mod prepared {
     /// Public storage and setup trade-off for a repeatedly used recipient.
     #[derive(Clone, Copy, Debug, Eq, PartialEq)]
     pub enum X25519Precomputation {
-        /// A smaller table of projective Niels points with inexpensive construction.
+        /// A smaller table of affine Niels points normalized in one batch.
         Compact,
         /// Dalek's full fixed-base table for long-lived recipients.
         Full,

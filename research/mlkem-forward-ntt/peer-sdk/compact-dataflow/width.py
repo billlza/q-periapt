@@ -3,7 +3,7 @@ import hashlib
 from pathlib import Path
 import sys
 
-SOURCE = "523f31fb6cf74022e5d2f40befd5047d70ef6239ecf2bf39c2715cbd49fa22be"
+SOURCE = "1333b80ee3d80e3740efe0da735dbf50cf5edacfe1d3db29c4ae29b843632c97"
 B = 1 << 51
 P = B**5 - 19
 TIGHT = B - 1 + 8192
@@ -38,7 +38,12 @@ def run(root):
     require(hashlib.sha256(data).hexdigest() == SOURCE, "review changed Compact source")
     # The public coordinate reader masks off the sign bit. Every stored
     # coordinate is either decoded or a product. Every add/sub consumes
-    # tight fields, including the sign change on cached 2dT.
+    # tight fields, including the sign change on normalized dxy.
+    # The setup products take loose Y±X and 2Z, or tight 2dT and
+    # previously reduced products. Each multiplication returns tight limbs.
+    half = (B - 9, B - 1, B - 1, B - 1, B // 2 - 1)
+    require(2 * sum(x * B**i for i, x in enumerate(half)) == P + 1, "affine identity")
+    require(max(half) <= TIGHT, "affine identity limbs")
     require(2 * B - 38 >= TIGHT, "subtraction lower bound")
     loose = max(2 * TIGHT, TIGHT + 2 * B - 2)
     require(loose < 4 * B and loose <= U64, "loose bound")
