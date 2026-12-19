@@ -552,10 +552,178 @@ static void qpn_public_matrix(mlk_polymat *out, const uint8_t rho[32])
 
 #endif
 
+#if defined(QPN_PEER_NEON) && !defined(QPN_MLKEM_FREESTANDING) && !defined(__ANDROID__) && \
+    ((defined(__clang__) && __clang_major__ >= 14) || (!defined(__clang__) && __GNUC__ >= 10))
+#include <sys/auxv.h>
+#if defined(AT_HWCAP) && defined(HWCAP_SHA3)
+#define QPN_PUBLIC_ARM_SHA3 1
+/* Public inputs only. Keep the translation unit at the baseline ISA.
+ * Two states in word-major order share theta, rho/pi and chi. XAR
+ * rotates right, so use the complement of the Keccak rotation. */
+#if defined(__clang__)
+__attribute__((target("sha3"), noinline))
+#else
+__attribute__((target("+sha3"), noinline))
+#endif
+static void qpn_public_sha3_pair(uint64x2_t a[25])
+{
+    for (unsigned rnd = 0; rnd < 24; ++rnd) {
+        const uint64x2_t c0 = veor3q_u64(veor3q_u64(a[0], a[5], a[10]), a[15], a[20]);
+        const uint64x2_t c1 = veor3q_u64(veor3q_u64(a[1], a[6], a[11]), a[16], a[21]);
+        const uint64x2_t c2 = veor3q_u64(veor3q_u64(a[2], a[7], a[12]), a[17], a[22]);
+        const uint64x2_t c3 = veor3q_u64(veor3q_u64(a[3], a[8], a[13]), a[18], a[23]);
+        const uint64x2_t c4 = veor3q_u64(veor3q_u64(a[4], a[9], a[14]), a[19], a[24]);
+        const uint64x2_t d0 = vrax1q_u64(c4, c1);
+        const uint64x2_t d1 = vrax1q_u64(c0, c2);
+        const uint64x2_t d2 = vrax1q_u64(c1, c3);
+        const uint64x2_t d3 = vrax1q_u64(c2, c4);
+        const uint64x2_t d4 = vrax1q_u64(c3, c0);
+        const uint64x2_t b0 = veorq_u64(a[0], d0);
+        const uint64x2_t b10 = vxarq_u64(a[1], d1, 63);
+        const uint64x2_t b20 = vxarq_u64(a[2], d2, 2);
+        const uint64x2_t b5 = vxarq_u64(a[3], d3, 36);
+        const uint64x2_t b15 = vxarq_u64(a[4], d4, 37);
+        const uint64x2_t b16 = vxarq_u64(a[5], d0, 28);
+        const uint64x2_t b1 = vxarq_u64(a[6], d1, 20);
+        const uint64x2_t b11 = vxarq_u64(a[7], d2, 58);
+        const uint64x2_t b21 = vxarq_u64(a[8], d3, 9);
+        const uint64x2_t b6 = vxarq_u64(a[9], d4, 44);
+        const uint64x2_t b7 = vxarq_u64(a[10], d0, 61);
+        const uint64x2_t b17 = vxarq_u64(a[11], d1, 54);
+        const uint64x2_t b2 = vxarq_u64(a[12], d2, 21);
+        const uint64x2_t b12 = vxarq_u64(a[13], d3, 39);
+        const uint64x2_t b22 = vxarq_u64(a[14], d4, 25);
+        const uint64x2_t b23 = vxarq_u64(a[15], d0, 23);
+        const uint64x2_t b8 = vxarq_u64(a[16], d1, 19);
+        const uint64x2_t b18 = vxarq_u64(a[17], d2, 49);
+        const uint64x2_t b3 = vxarq_u64(a[18], d3, 43);
+        const uint64x2_t b13 = vxarq_u64(a[19], d4, 56);
+        const uint64x2_t b14 = vxarq_u64(a[20], d0, 46);
+        const uint64x2_t b24 = vxarq_u64(a[21], d1, 62);
+        const uint64x2_t b9 = vxarq_u64(a[22], d2, 3);
+        const uint64x2_t b19 = vxarq_u64(a[23], d3, 8);
+        const uint64x2_t b4 = vxarq_u64(a[24], d4, 50);
+        a[0] = vbcaxq_u64(b0, b2, b1);
+        a[1] = vbcaxq_u64(b1, b3, b2);
+        a[2] = vbcaxq_u64(b2, b4, b3);
+        a[3] = vbcaxq_u64(b3, b0, b4);
+        a[4] = vbcaxq_u64(b4, b1, b0);
+        a[5] = vbcaxq_u64(b5, b7, b6);
+        a[6] = vbcaxq_u64(b6, b8, b7);
+        a[7] = vbcaxq_u64(b7, b9, b8);
+        a[8] = vbcaxq_u64(b8, b5, b9);
+        a[9] = vbcaxq_u64(b9, b6, b5);
+        a[10] = vbcaxq_u64(b10, b12, b11);
+        a[11] = vbcaxq_u64(b11, b13, b12);
+        a[12] = vbcaxq_u64(b12, b14, b13);
+        a[13] = vbcaxq_u64(b13, b10, b14);
+        a[14] = vbcaxq_u64(b14, b11, b10);
+        a[15] = vbcaxq_u64(b15, b17, b16);
+        a[16] = vbcaxq_u64(b16, b18, b17);
+        a[17] = vbcaxq_u64(b17, b19, b18);
+        a[18] = vbcaxq_u64(b18, b15, b19);
+        a[19] = vbcaxq_u64(b19, b16, b15);
+        a[20] = vbcaxq_u64(b20, b22, b21);
+        a[21] = vbcaxq_u64(b21, b23, b22);
+        a[22] = vbcaxq_u64(b22, b24, b23);
+        a[23] = vbcaxq_u64(b23, b20, b24);
+        a[24] = vbcaxq_u64(b24, b21, b20);
+        a[0] = veorq_u64(a[0], vdupq_n_u64(qpn_piota[rnd]));
+    }
+}
+
+/* Pair the first two columns of each row. Pair its third column
+ * with three consecutive SHA3-256 blocks, retaining the digest across
+ * rows. Additional SHAKE128 blocks use just the short stream. */
+static void qpn_fill_public_arm(mlk_polymat *out, uint8_t digest[32], const uint8_t pk[1184])
+{
+    MLK_ALIGN uint64x2_t a[25];
+    MLK_ALIGN uint64_t hash[25] = {0}, stream[2][25];
+    for (unsigned row = 0; row < 3; ++row) {
+        for (unsigned col = 0; col < 3; col += 2) {
+            const unsigned width = col == 0 ? 2u : 1u;
+            for (unsigned i = 0; i < 25; ++i) a[i] = vdupq_n_u64(0);
+            for (unsigned i = 0; i < 4; ++i) {
+                uint64_t word;
+                mlk_memcpy(&word, pk + 1152 + 8 * i, 8);
+                a[i] = vdupq_n_u64(word);
+            }
+            const uint64_t suffix = 0x1f0000u | row | (col << 8);
+            a[4] = vcombine_u64(vcreate_u64(suffix), vcreate_u64(suffix + 256));
+            a[20] = vdupq_n_u64(UINT64_C(1) << 63);
+            if (col == 2)
+                for (unsigned i = 0; i < 25; ++i) a[i] = vsetq_lane_u64(hash[i], a[i], 1);
+            unsigned n[2] = {0};
+            for (unsigned k = 0; k < 3; ++k) {
+                if (col == 2) {
+                    const unsigned block = row * 3 + k;
+                    const unsigned count = block == 8 ? 12u : 17u;
+                    for (unsigned i = 0; i < count; ++i) {
+                        uint64_t word;
+                        mlk_memcpy(&word, pk + 136 * block + 8 * i, 8);
+                        a[i] = veorq_u64(a[i], vcombine_u64(vcreate_u64(0), vcreate_u64(word)));
+                    }
+                    if (block == 8) {
+                        a[12] = veorq_u64(a[12], vcombine_u64(vcreate_u64(0), vcreate_u64(6)));
+                        a[16] = veorq_u64(a[16], vcombine_u64(vcreate_u64(0), vcreate_u64(UINT64_C(1) << 63)));
+                    }
+                }
+                qpn_public_sha3_pair(a);
+                for (unsigned i = 0; i < 21; ++i) {
+                    stream[0][i] = vgetq_lane_u64(a[i], 0);
+                    stream[1][i] = vgetq_lane_u64(a[i], 1);
+                }
+                for (unsigned j = 0; j < width; ++j)
+                    n[j] = qpn_collect_public(out->vec[row].vec[col+j].coeffs, n[j],
+                                               (const uint8_t *)stream[j], MLK_XOF_RATE);
+            }
+            if (col == 2)
+                for (unsigned i = 0; i < 25; ++i) hash[i] = vgetq_lane_u64(a[i], 1);
+            for (unsigned j = 0; j < width; ++j) {
+                if (n[j] == 256) continue;
+                for (unsigned i = 21; i < 25; ++i)
+                    stream[j][i] = j == 0 ? vgetq_lane_u64(a[i], 0) : vgetq_lane_u64(a[i], 1);
+                do {
+                    qpn_scalar_permute(stream[j]);
+                    n[j] = qpn_collect_public(out->vec[row].vec[col+j].coeffs, n[j],
+                                               (const uint8_t *)stream[j], MLK_XOF_RATE);
+                } while (n[j] < 256);
+            }
+        }
+    }
+    mlk_memcpy(digest, hash, 32);
+    mlk_zeroize(hash, sizeof(hash));
+    mlk_zeroize(stream, sizeof(stream));
+    mlk_zeroize(a, sizeof(a));
+}
+#endif
+#endif
+
 static int qpn_public_expand(mlk_polymat *matrix, mlk_polyvec *public_vector,
                              uint8_t digest[32], const uint8_t pk[1184])
 {
-#if defined(QPN_BATCH_PUBLIC_MATRIX) && !defined(__clang__)
+#if defined(QPN_PEER_NEON)
+    uint16x8_t high = vdupq_n_u16(0);
+
+    /* Each 24-byte read gives eight triples. Deinterleave their two 12-bit
+     * coefficients and restore the original even/odd order on store. The
+     * last read ends at byte 1151, immediately before the public seed. */
+    for (unsigned i = 0; i < 3; ++i) {
+        for (unsigned j = 0; j < 256; j += 16) {
+            const uint8x8x3_t b = vld3_u8(pk + 384 * i + 3 * (j / 2));
+            const uint16x8_t middle = vmovl_u8(b.val[1]);
+            const uint16x8_t even = vandq_u16(
+                vorrq_u16(vmovl_u8(b.val[0]), vshlq_n_u16(middle, 8)), vdupq_n_u16(4095));
+            const uint16x8_t odd = vorrq_u16(vshrq_n_u16(middle, 4), vshll_n_u8(b.val[2], 4));
+            int16x8x2_t pair;
+            pair.val[0] = vreinterpretq_s16_u16(even);
+            pair.val[1] = vreinterpretq_s16_u16(odd);
+            vst2q_s16(public_vector->vec[i].coeffs + j, pair);
+            high = vmaxq_u16(high, vmaxq_u16(even, odd));
+        }
+    }
+    if (vmaxvq_u16(high) >= 3329) return MLK_ERR_INVALID_PK;
+#elif defined(QPN_BATCH_PUBLIC_MATRIX) && !defined(__clang__)
     /* Unpack four 12-bit public coefficients into four 16-bit lanes.
      * Separate the two 24-bit pairs, then the two values per pair.
      * Adding 4096 - 3329 = 767 in each lane cannot carry out of its
@@ -592,6 +760,12 @@ static int qpn_public_expand(mlk_polymat *matrix, mlk_polyvec *public_vector,
 #if defined(QPN_BATCH_PUBLIC_MATRIX)
     qpn_matrix_and_hash(matrix, digest, pk);
 #else
+#if defined(QPN_PUBLIC_ARM_SHA3)
+    if ((getauxval(AT_HWCAP) & HWCAP_SHA3) != 0) {
+        qpn_fill_public_arm(matrix, digest, pk);
+        return 0;
+    }
+#endif
     qpn_public_matrix(matrix, pk + 1152);
     mlk_hash_h(digest, pk, 1184);
 #endif
