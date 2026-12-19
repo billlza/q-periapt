@@ -71,6 +71,18 @@ class CodeQLWorkflowContractTests(unittest.TestCase):
                 self.assertEqual(grants, {"contents": "read", "actions": "read",
                                           "security-events": security_access})
 
+    def test_macos_transfer_upload_keeps_all_files_without_recompression(self) -> None:
+        origin = mapping(self.read("codeql.yml"), "rust-macos-prepare", 2)
+        marker = "      - name: Retain the exact macOS database transfer\n"
+        self.assertEqual(origin.count(marker), 1)
+        upload = origin.split(marker, 1)[1].split("\n      - ", 1)[0]
+        self.assertIn("        uses: actions/upload-artifact@", upload)
+        options = mapping(upload, "with", 8)
+        self.assertIn("          name: codeql-rust-macos-transfer-${{ github.run_attempt }}\n", options)
+        self.assertIn("          path: ${{ runner.temp }}/qperiapt-codeql-macos-transfer\n", options)
+        self.assertIn("          if-no-files-found: error\n", options)
+        self.assertEqual(re.findall(r"^          compression-level: (.+)$", options, re.MULTILINE), ["0"])
+
     def test_macos_quality_runs_after_authenticated_import_before_security_queries(self) -> None:
         workflow = self.read("codeql.yml")
         origin = mapping(workflow, "rust-macos-prepare", 2)

@@ -430,6 +430,8 @@ jobs:
         with:
           name: codeql-rust-macos-transfer-${{ github.run_attempt }}
           path: ${{ runner.temp }}/qperiapt-codeql-macos-transfer
+          # The database is already a ZIP. Store the complete transfer without recompressing it.
+          compression-level: 0
           if-no-files-found: error
           retention-days: 14
       - name: Retain macOS extraction evidence
