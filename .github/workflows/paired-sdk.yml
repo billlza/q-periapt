@@ -1,7 +1,7 @@
-name: Check the integrated SDK on GCC 11 and Clang 18 with an Ice Lake cohort
+name: Compare sixteen-lane peer transforms against the integrated SDK and the Ice Lake baseline
 on:
   push:
-    branches: [research/030-qualify-integrated-sdk]
+    branches: [research/030-paired-peer-ntt-0b3908d9]
 permissions:
   contents: read
 jobs:
@@ -10,31 +10,36 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - host: ubuntu-22.04
-            cc: gcc
-            replica: 1
-            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: 02ede0940f27bc49f1cfce2aaf96ac3787470abf
           - host: ubuntu-24.04
             cc: clang-18
+            replica: 1
+            baseline: 02ede0940f27bc49f1cfce2aaf96ac3787470abf
+            candidate: 0b3908d9f157224c795edb599a6f92fc9084ca32
+          - host: ubuntu-24.04
+            cc: gcc
             replica: 2
-            baseline: 000f5baf80d99e911342785902990a37db2f8643
-            candidate: 02ede0940f27bc49f1cfce2aaf96ac3787470abf
+            baseline: 02ede0940f27bc49f1cfce2aaf96ac3787470abf
+            candidate: 0b3908d9f157224c795edb599a6f92fc9084ca32
           - host: ubuntu-22.04
             cc: gcc
             replica: 3
-            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: 02ede0940f27bc49f1cfce2aaf96ac3787470abf
+            baseline: 02ede0940f27bc49f1cfce2aaf96ac3787470abf
+            candidate: 0b3908d9f157224c795edb599a6f92fc9084ca32
           - host: ubuntu-22.04
             cc: gcc
             replica: 4
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: 02ede0940f27bc49f1cfce2aaf96ac3787470abf
+            candidate: 0b3908d9f157224c795edb599a6f92fc9084ca32
           - host: ubuntu-22.04
             cc: gcc
             replica: 5
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
-            candidate: 02ede0940f27bc49f1cfce2aaf96ac3787470abf
+            candidate: 0b3908d9f157224c795edb599a6f92fc9084ca32
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 6
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: 0b3908d9f157224c795edb599a6f92fc9084ca32
     runs-on: ${{ matrix.host }}
     timeout-minutes: 45
     env:
@@ -46,7 +51,7 @@ jobs:
     steps:
       - name: Require the CPU model of the historical measurement
         id: cpu
-        if: matrix.replica > 2
+        if: matrix.replica > 3
         shell: bash
         run: |
           set -euo pipefail
@@ -80,14 +85,14 @@ jobs:
             printf 'selected=%s\n' "$selected"
           } > "$RUNNER_TEMP/host.txt"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: matrix.replica > 2
+        if: matrix.replica > 3
         with:
           name: host-${{ matrix.replica }}
           path: ${{ runner.temp }}/host.txt
           retention-days: 90
           if-no-files-found: error
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        if: matrix.replica <= 2 || steps.cpu.outputs.selected == 'yes'
+        if: matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes'
         with:
           path: H
           persist-credentials: false
@@ -95,7 +100,7 @@ jobs:
             artifact
             research/mlkem-forward-ntt/peer-sdk/paired-sdk
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        if: matrix.replica <= 2 || steps.cpu.outputs.selected == 'yes'
+        if: matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes'
         with:
           path: B
           ref: ${{ matrix.candidate }}
@@ -107,7 +112,7 @@ jobs:
             !/research/sdk-alpha1/evidence/**/*.zip
             /research/sdk-alpha1/evidence/**/
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        if: matrix.replica <= 2 || steps.cpu.outputs.selected == 'yes'
+        if: matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes'
         with:
           path: A
           ref: ${{ matrix.baseline }}
@@ -119,16 +124,16 @@ jobs:
             !/research/sdk-alpha1/evidence/**/*.zip
             /research/sdk-alpha1/evidence/**/
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
-        if: matrix.replica <= 2 || steps.cpu.outputs.selected == 'yes'
+        if: matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes'
         with:
           toolchain: 1.98.1
           components: rustfmt
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
-        if: matrix.replica <= 2 || steps.cpu.outputs.selected == 'yes'
+        if: matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes'
         with:
           python-version: "3.14.7"
       - name: Build the two unchanged SDK releases and interleave matching blocks
-        if: matrix.replica <= 2 || steps.cpu.outputs.selected == 'yes'
+        if: matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes'
         shell: bash
         run: |
           set -euo pipefail
@@ -205,18 +210,13 @@ jobs:
           PY
             diff -qr -x build.rs -x peer_bmi.c -x peer_pack.h -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
           else
-            echo 'f162d8d49c775f63e0eab2370ec4fc08ffe1df62a1da9111671ed93599947cd4  A/crates/q-periapt-sdk/src/prepared/compact.rs' | sha256sum -c -
-            diff -qr -x compact.rs A/crates/q-periapt-sdk B/crates/q-periapt-sdk
-            diff -qr -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
-            if [[ "$EXPECT_A" == c3468af6f237ee5ee6f1761a10dac9b38274611d ]]; then
-              echo 'e9189c1f1e9dfa531f781f17ebc8eb61ef3154e48128bbc88c61abb1eaeeb4e0  A/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
-            else
-              test "$EXPECT_A" = 000f5baf80d99e911342785902990a37db2f8643
-              echo '14c616de2e5ed2a06eea0bf09549b271a97f137e37f6dd56560d5f0526fabf4d  A/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
-            fi
+            test "$EXPECT_A" = 02ede0940f27bc49f1cfce2aaf96ac3787470abf
+            echo '9585581e693a6073ac013678a16cd4f9ae8953b5ea009b4ca6191a9f4a623a5b  A/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
+            diff -qr -x prepared_peer.h A/crates B/crates
+            cmp A/crates/q-periapt-sdk/src/tests.rs B/crates/q-periapt-sdk/src/tests.rs
           fi
           echo '489c1adcded75991569f9dcab9fade5f8cb72e54d58e3827b8c2d43ffd0624a0  B/crates/q-periapt-mlkem-native-sys/src/peer_pack.h' | sha256sum -c -
-          echo '9585581e693a6073ac013678a16cd4f9ae8953b5ea009b4ca6191a9f4a623a5b  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
+          echo 'f9c87d09a0918097ad597ce18bf3abda4f9e33e9df0b52728a41188224c884e1  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
           diff -qr A/$d B/$d
           for side in A B; do
             (
@@ -289,6 +289,8 @@ jobs:
                 test "${#bridge[@]}" = 1
                 nm -a "${bridge[0]}" > "$o/B/symbols.txt"
                 grep -E ' t qpn_peer_noise_wide(\.|$)' "$o/B/symbols.txt"
+                grep -E ' t qpn_peer_forward_wide(\.|$)' "$o/B/symbols.txt"
+                grep -E ' t qpn_peer_inverse_wide(\.|$)' "$o/B/symbols.txt"
                 grep -qw avx2 /proc/cpuinfo
                 sha256sum "${bridge[0]}" > "$o/B/wide.sha256"
                 objdump -d "${bridge[0]}" > "$o/B/wide.txt"
@@ -304,9 +306,9 @@ jobs:
           sha256sum -c "$o/drivers.sha256"
           (cd "$o" && sha256sum */*.log */*.csv *.csv *.txt > checksums)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: always() && (matrix.replica <= 2 || steps.cpu.outputs.selected == 'yes')
+        if: always() && (matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes')
         with:
-          name: integrated-${{ matrix.cc }}-${{ matrix.replica }}
+          name: stages-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
