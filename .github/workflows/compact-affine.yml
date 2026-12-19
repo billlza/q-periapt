@@ -1,0 +1,195 @@
+name: Compare affine Compact with the integrated SDK including setup
+on:
+  push:
+    branches: [research/030-check-compact-affine-37351bb6]
+permissions:
+  contents: read
+jobs:
+  compact:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            cc: clang-18
+            arch: x86_64
+          - runner: ubuntu-24.04-arm
+            cc: gcc
+            arch: aarch64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 45
+    env:
+      CARGO_NET_RETRY: "8"
+      CARGO_HTTP_MULTIPLEXING: "false"
+      COMPILER: ${{ matrix.cc }}
+      EXPECT_A: 02ede0940f27bc49f1cfce2aaf96ac3787470abf
+      EXPECT_B: 37351bb617c16214595efadb6b69d5fbd69d279c
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: clippy,rustfmt
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.14.7"
+      - name: Pin candidate, machine, compilers and verification tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = "$EXPECT_B"
+          test "$(git diff --name-only HEAD^ HEAD)" = .github/workflows/compact-affine.yml
+          test "$(uname -m)" = "${{ matrix.arch }}"
+          d="$RUNNER_TEMP/compare"
+          mkdir -p "$d"/{A,B}
+          git rev-parse HEAD HEAD^{tree} HEAD^ HEAD~1^{tree} > "$d/harness.txt"
+          lscpu > "$d/cpu.txt"
+          rustc -vV > "$d/rustc.txt"
+          grep -Fx 'release: 1.98.1' "$d/rustc.txt"
+          grep -Fx 'host: ${{ matrix.arch }}-unknown-linux-gnu' "$d/rustc.txt"
+          packages=(valgrind)
+          if [[ "$(uname -m)" == aarch64 ]]; then packages+=(musl-tools); fi
+          bash artifact/ci_apt.sh -n -t 900 "${packages[@]}"
+          "$COMPILER" --version > "$d/cc.txt"
+          if [[ "$COMPILER" == clang-18 ]]; then
+            grep -E 'clang version 18\.' "$d/cc.txt"
+          else
+            test "$("$COMPILER" -dumpversion)" = 13
+          fi
+          echo "CC_${{ matrix.arch }}_unknown_linux_gnu=$COMPILER" >> "$GITHUB_ENV"
+          echo "QPERIAPT_PYTHON=$pythonLocation/bin/python3" >> "$GITHUB_ENV"
+      - name: Run the candidate SDK tests, independent outputs and Compact checks
+        run: bash research/mlkem-forward-ntt/peer-sdk/compact-dataflow/check-sdk.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: compact-dataflow-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/compact/
+            ${{ runner.temp }}/bounded/*.log
+            ${{ runner.temp }}/bounded/*.txt
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.EXPECT_A }}
+          path: baseline
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Build both release SDKs and check the timed binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C baseline rev-parse HEAD)" = "$EXPECT_A"
+          d="$RUNNER_TEMP/compare"
+          p=research/mlkem-forward-ntt/peer-sdk
+          src=crates/q-periapt-sdk/src
+          cmp Cargo.lock baseline/Cargo.lock
+          cmp Cargo.toml baseline/Cargo.toml
+          diff -qr -x lib.rs -x compact.rs "$src" "baseline/$src"
+          echo "523f31fb6cf74022e5d2f40befd5047d70ef6239ecf2bf39c2715cbd49fa22be  baseline/$src/prepared/compact.rs" | sha256sum -c -
+          echo "dfd6c7f2435a19333060c1e6f0b7b61df36c25f735db1c4e616504bc08334995  $src/prepared/compact.rs" | sha256sum -c -
+          echo "3b8dab94942ad4e299bb6a60eee5d7163bdb931da566d6b323ed6a23f5231fd9  baseline/$src/lib.rs" | sha256sum -c -
+          echo "9db7ae2617b8c738f6a6a74756136ea29b65dcfd83208071a7eb89cd2b70add5  $src/lib.rs" | sha256sum -c -
+          echo "c58f56ce784aafc670a69f21f0caf428588e1b7744f983925e79e79e40493610  $src/tests.rs" | sha256sum -c -
+          grep -F 'compact_rows_match_repeated_addition ... ok' "$RUNNER_TEMP/bounded/tests.log"
+          grep -F 'compact_rows_match_repeated_addition ... ok' "$RUNNER_TEMP/bounded/release.log"
+          export RUSTFLAGS='--cfg qperiapt_performance_evidence'
+          for side in A B; do
+            (
+              if [[ "$side" == A ]]; then cd baseline; fi
+              o="$d/$side"
+              git rev-parse HEAD HEAD^{tree} > "$o/revision.txt"
+              git diff --exit-code HEAD -- crates Cargo.toml Cargo.lock
+              cargo fmt -p q-periapt-sdk -- --check
+              rustc -vV | cmp "$d/rustc.txt" -
+              "$COMPILER" --version | cmp "$d/cc.txt" -
+              python3 -ISB "$p/test_setup_replay.py" -v 2>&1 | tee "$o/replay-tests.log"
+              python3 -ISB "$p/compact-dataflow/width.py" . | tee "$o/bounds.log"
+              sha256sum "$src"/{prepared/compact.rs,lib.rs,tests.rs} Cargo.lock "$p/replay.py" > "$o/sources.sha256"
+              build_sdk() {
+                cargo test --locked --release -p q-periapt-sdk --features prepared-peer --lib --no-run --message-format=json-render-diagnostics > "$o/$1.jsonl"
+                python3 -ISB - "$o/$1.jsonl" <<'PY' > "$o/$1.path"
+          import json,sys
+          with open(sys.argv[1]) as f:
+              exe,=[x["executable"] for x in map(json.loads,f) if x["reason"]=="compiler-artifact" and x["target"]["name"]=="q_periapt_sdk" and x["profile"]["test"] and x["executable"]]
+          print(exe)
+          PY
+                cp "$(cat "$o/$1.path")" "$o/$1"
+                (cd "$o"; sha256sum "$1" > "$1.sha256")
+              }
+              build_sdk sdk
+              "$o/sdk" --skip tests::prepared_peer_measurements | tee "$o/release.log"
+              grep -F 'test result: ok. 34 passed; 0 failed;' "$o/release.log"
+              sha256sum -c "$o/sources.sha256"
+              git diff --exit-code HEAD -- crates Cargo.toml Cargo.lock
+            )
+          done
+          if cmp -s "$d/A/sdk" "$d/B/sdk"; then exit 1; fi
+      - name: Alternate the same inputs on one core in both program orders
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="$RUNNER_TEMP/compare"
+          p=research/mlkem-forward-ntt/peer-sdk
+          core=$(python3 -ISB -c 'import os; print(min(os.sched_getaffinity(0)))')
+          echo "$core" > "$d/affinity.txt"
+          export QP_TABLE=compact
+          for group in first second; do
+            if [[ "$group" == first ]]; then
+              order=(A203040 B203040 B203041 A203041)
+            else
+              order=(B203040 A203040 A203041 B203041)
+            fi
+            mkdir -p "$d"/{A,B}/"$group"
+            for arg in "${order[@]}"; do
+              side="${arg:0:1}"
+              seed="${arg:1}"
+              echo "$group $arg" >> "$d/order.txt"
+              (cd "$d/$side"; sha256sum -c sdk.sha256)
+              log="$d/$side/$group/compact-$seed.log"
+              QP_PUBLIC_ORDER="$seed" taskset -c "$core" "$d/$side/sdk" tests::prepared_peer_measurements --exact --nocapture > "$log"
+              grep -F 'test result: ok. 1 passed; 0 failed;' "$log"
+            done
+          done
+          for side in A B; do
+            (
+              if [[ "$side" == A ]]; then cd baseline; fi
+              o="$d/$side"
+              sha256sum -c "$o/sources.sha256"
+              (cd "$o"; sha256sum -c sdk.sha256)
+              for group in first second; do
+                python3 -ISB "$p/replay.py" "$o/$group/compact" --runner "${{ matrix.runner }}" | tee "$o/$group/summary.txt"
+              done
+            )
+          done
+          (cd "$d"; find . -type f \( -name '*.txt' -o -name '*.log' -o -name '*.sha256' \) -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: affine-${{ matrix.runner }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/compare/*.txt
+            ${{ runner.temp }}/compare/*/*.log
+            ${{ runner.temp }}/compare/*/*.txt
+            ${{ runner.temp }}/compare/*/*.sha256
+            ${{ runner.temp }}/compare/*/*/*.log
+            ${{ runner.temp }}/compare/*/*/*.txt
+            ${{ runner.temp }}/compare/SHA256SUMS
+          retention-days: 90
+          if-no-files-found: error
