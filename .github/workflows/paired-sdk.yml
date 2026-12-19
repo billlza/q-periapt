@@ -1,0 +1,329 @@
+name: Compare public-vl-products against its parent and the historical Ice Lake baseline
+on:
+  push:
+    branches: [research/030-paired-public-vl-products-859850f7]
+permissions:
+  contents: read
+jobs:
+  paired:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - host: ubuntu-24.04
+            cc: clang-18
+            replica: 1
+            baseline: 0b3908d9f157224c795edb599a6f92fc9084ca32
+            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
+          - host: ubuntu-24.04
+            cc: gcc
+            replica: 2
+            baseline: 0b3908d9f157224c795edb599a6f92fc9084ca32
+            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 3
+            baseline: 0b3908d9f157224c795edb599a6f92fc9084ca32
+            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 4
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 5
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 6
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
+    runs-on: ${{ matrix.host }}
+    timeout-minutes: 45
+    env:
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+      COMPILER: ${{ matrix.cc }}
+      EXPECT_A: ${{ matrix.baseline }}
+      EXPECT_B: ${{ matrix.candidate }}
+    steps:
+      - name: Require the CPU model of the historical measurement
+        id: cpu
+        if: matrix.replica > 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          model=$(lscpu | sed -n 's/^Model name: *//p')
+          test -n "$model"
+          echo "Host CPU $model"
+          case "$EXPECT_A" in
+            3c18977a0661d449d45ab868d57b6d7f2a1feece)
+              pattern='Xeon.*Platinum 8370C([[:space:]]|$)'
+              compiler=11.4.0 ;;
+            90599ef8520b1c5b76fe1cfaed27a0b1bfa3c6b7)
+              pattern='AMD EPYC 9V45([[:space:]]|$)'
+              compiler=13.3.0 ;;
+            *) exit 1 ;;
+          esac
+          actual=$("$COMPILER" -dumpfullversion)
+          test -n "$actual"
+          printf 'Host %s, compiler %s, expected compiler %s\n' "$model" "$actual" "$compiler" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$actual" = "$compiler" ]] && grep -Eiq "$pattern" <<< "$model"; then
+            echo "compiler=$compiler" >> "$GITHUB_OUTPUT"
+            selected=yes
+            echo selected=yes >> "$GITHUB_OUTPUT"
+          else
+            selected=no
+            echo selected=no >> "$GITHUB_OUTPUT"
+            echo 'CPU or compiler did not match. No timing sample.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+          {
+            printf 'model=%s\ncompiler=%s\nexpected=%s\n' "$model" "$actual" "$compiler"
+            printf 'base=%s\ncandidate=%s\nrun=%s\nrevision=%s\n' "$EXPECT_A" "$EXPECT_B" "$GITHUB_RUN_ID" "$GITHUB_SHA"
+            printf 'selected=%s\n' "$selected"
+          } > "$RUNNER_TEMP/host.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: matrix.replica > 3
+        with:
+          name: host-${{ matrix.replica }}
+          path: ${{ runner.temp }}/host.txt
+          retention-days: 90
+          if-no-files-found: error
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes'
+        with:
+          path: H
+          persist-credentials: false
+          sparse-checkout: |
+            artifact
+            research/mlkem-forward-ntt/peer-sdk/paired-sdk
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes'
+        with:
+          path: B
+          ref: ${{ matrix.candidate }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes'
+        with:
+          path: A
+          ref: ${{ matrix.baseline }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        if: matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes'
+        with:
+          toolchain: 1.98.1
+          components: rustfmt
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        if: matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes'
+        with:
+          python-version: "3.14.7"
+      - name: Build the two unchanged SDK releases and interleave matching blocks
+        if: matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes'
+        shell: bash
+        run: |
+          set -euo pipefail
+          export QPERIAPT_PYTHON="$pythonLocation/bin/python3"
+          test "$(git -C H rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C A rev-parse HEAD)" = "$EXPECT_A"
+          test "$(git -C B rev-parse HEAD)" = "$EXPECT_B"
+          d=research/mlkem-forward-ntt/peer-sdk/provider-comparison
+          h="$PWD/H/research/mlkem-forward-ntt/peer-sdk/paired-sdk"
+          o="$RUNNER_TEMP/results"
+          mkdir "$o"
+          lscpu > "$o/cpu.txt"
+          head -n 28 /proc/cpuinfo > "$o/processor.txt"
+          echo "$GITHUB_SHA" > "$o/harness.txt"
+          sha256sum "$h/"*.py > "$o/drivers.sha256"
+          rustc -vV > "$o/rustc.txt"
+          test "$(rustc --version | cut -d ' ' -f2)" = 1.98.1
+          if [[ "$COMPILER" == musl-gcc ]]; then
+            test "$(uname -m)" = aarch64
+            export CARGO_BUILD_TARGET=aarch64-unknown-linux-musl
+            export CC_aarch64_unknown_linux_musl=musl-gcc
+            export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=musl-gcc
+            rustup target add "$CARGO_BUILD_TARGET" --toolchain 1.98.1
+            # The repository APT helper serves Noble arm64. Use the same
+            # signed image sources as the prepared-peer musl job on Jammy.
+            sudo apt-get -o Acquire::Retries=3 update
+            sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends musl-tools
+          else
+            test "$(uname -m)" = x86_64
+            export CC_x86_64_unknown_linux_gnu="$COMPILER"
+          fi
+          "$COMPILER" --version > "$o/cc.txt"
+          case "${{ matrix.host }}" in
+            ubuntu-22.04) test "$("$COMPILER" -dumpfullversion)" = 11.4.0 ;;
+            ubuntu-24.04)
+              if [[ "$COMPILER" == clang-18 ]]; then grep -q 'clang version 18\.' "$o/cc.txt"
+              elif [[ "$COMPILER" == clang-23 ]]; then grep -q 'clang version 23\.' "$o/cc.txt"
+              else test "$("$COMPILER" -dumpversion)" = 13
+              fi ;;
+            *) exit 1 ;;
+          esac
+          cmp A/Cargo.lock B/Cargo.lock
+          echo '523f31fb6cf74022e5d2f40befd5047d70ef6239ecf2bf39c2715cbd49fa22be  B/crates/q-periapt-sdk/src/prepared/compact.rs' | sha256sum -c -
+          (
+            cd B
+            bash artifact/ci_source_checkout.sh
+            test "$(git ls-files -t | grep -c '^S ')" = 544
+            python3 -ISB -Werror research/mlkem-forward-ntt/peer-sdk/test_setup_replay.py -v
+            python3 -ISB -Werror artifact/python_bootstrap.py -m unittest -v test_ci_source_checkout
+            git diff --exit-code HEAD
+          ) 2>&1 | tee "$o/ci-checks.txt"
+          if [[ "$EXPECT_A" == 3c18977a0661d449d45ab868d57b6d7f2a1feece ]]; then
+            echo 'a3727478e2c3749f4d1f519dccbfcfbafecc170951ac99fb523e76fc0c953251  A/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
+            # A single new SDK policy test postdates the historical revision.
+            # Check both complete sources and require the exact addition only.
+            echo 'f299501b97e03b0e3449fa37a8192878577ee91b766728f5644f574573a0cb76  A/crates/q-periapt-sdk/src/tests.rs' | sha256sum -c -
+            echo 'c58f56ce784aafc670a69f21f0caf428588e1b7744f983925e79e79e40493610  B/crates/q-periapt-sdk/src/tests.rs' | sha256sum -c -
+            diff -qr -x README.md -x lib.rs -x compact.rs -x tests.rs A/crates/q-periapt-sdk B/crates/q-periapt-sdk
+            python3 -ISB - <<'PY'
+          from pathlib import Path
+          a,b=[Path(k,'crates/q-periapt-sdk') for k in 'AB']
+          def names(root):
+              return {f.relative_to(root) for f in root.rglob('tests.rs')}
+          assert names(a)==names(b)
+          for path in names(a):
+              left=(a/path).read_bytes()
+              right=(b/path).read_bytes()
+              if str(path)=='src/tests.rs':
+                  lines=right.splitlines(keepends=True)
+                  added=b''.join(lines[1335:1388])
+                  assert b'fn prepared_peer_requires_rebinding_after_policy_activation()' in added
+                  right=b''.join(lines[:1335]+lines[1388:])
+              assert left==right
+          PY
+            diff -qr -x build.rs -x peer_bmi.c -x peer_pack.h -x prepared_peer.h A/crates/q-periapt-mlkem-native-sys B/crates/q-periapt-mlkem-native-sys
+          else
+            test "$EXPECT_A" = 0b3908d9f157224c795edb599a6f92fc9084ca32
+            echo 'f9c87d09a0918097ad597ce18bf3abda4f9e33e9df0b52728a41188224c884e1  A/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
+            diff -qr -x prepared_peer.h A/crates B/crates
+            cmp A/crates/q-periapt-sdk/src/tests.rs B/crates/q-periapt-sdk/src/tests.rs
+          fi
+          echo '489c1adcded75991569f9dcab9fade5f8cb72e54d58e3827b8c2d43ffd0624a0  B/crates/q-periapt-mlkem-native-sys/src/peer_pack.h' | sha256sum -c -
+          echo 'bbc3477ea2854d4861fc78419617f401bd5fa150d59d9b62f0385b97a69cde00  B/crates/q-periapt-mlkem-native-sys/src/prepared_peer.h' | sha256sum -c -
+          diff -qr A/$d B/$d
+          for side in A B; do
+            (
+              cd "$side"
+              git rev-parse HEAD HEAD^{tree} > "$o/$side.txt"
+              sha256sum crates/q-periapt-sdk/src/{lib.rs,prepared/compact.rs} >> "$o/$side.txt"
+              sha256sum crates/q-periapt-mlkem-native-sys/src/{peer_inverse,prepared_peer,portable_one_shot,peer_pack}.h >> "$o/$side.txt"
+              export RUNNER_TEMP="$RUNNER_TEMP/$side"
+              mkdir -p "$RUNNER_TEMP/results"
+              sed -i '/^\[features\]$/a portable-one-shot = ["q-periapt-backends/portable-one-shot"]' "$d/Cargo.toml.in"
+              sed -i "s/'portable':{/'opt':{'portable-c+qp-768-one-shot'},'portable':{/" "$d/verify.py"
+              sed -E -e 's/profiles=\([^)]*\)/profiles=(opt)/' \
+                -e 's/^    features=prepared-peer$/    features=prepared-peer,portable-one-shot/' \
+                -e 's@CARGO_TARGET_DIR/release/examples@CARGO_TARGET_DIR/${CARGO_BUILD_TARGET:+$CARGO_BUILD_TARGET/}release/examples@' \
+                "$d/run.sh" > "$RUNNER_TEMP/only.sh"
+              # Run an unmodified receipt and the original independent comparison first.
+              # Then rebuild the fixture only, with the synchronization hook outside timers.
+              bash "$RUNNER_TEMP/only.sh"
+              mv "$RUNNER_TEMP/results/opt" "$o/$side"
+              t=("$RUNNER_TEMP"/qp-providers.*)
+              test "${#t[@]}" = 1
+              sh ../H/artifact/python-run.sh "$h/sync.py" stage "$PWD/$d/compare.rs.in"
+              sh artifact/python-run.sh "$d/stage.py" "$t/extra"
+              # Use the newer policy test on both sides, only in the temporary timed
+              # package. Original SDK files and uninstrumented builds stay unchanged.
+              python3 -ISB - "$t/extra/src/tests.rs" crates/q-periapt-sdk/src/tests.rs ../B/crates/q-periapt-sdk/src/tests.rs <<'PY'
+          from pathlib import Path
+          from hashlib import sha256
+          import sys
+          def align(path, own, shared):
+              fixture=path.read_bytes()
+              prefix=own.read_bytes()
+              assert fixture.startswith(prefix+b'\nmod comparison {\n')
+              observed=sha256(fixture).hexdigest()
+              assert observed in ('3c4c59ed4c1ea8d0ffbd5883fe25f36b33e494f2b14f389f405a26cc6a502544','d02d06e788a4f5a94f8d2f4ccde7f0ce1d19d97917c496174f5b170e46541097')
+              print('Independent fixture:', observed)
+              staged=shared.read_bytes()+fixture[len(prefix):]
+              assert sha256(staged).hexdigest()=='d02d06e788a4f5a94f8d2f4ccde7f0ce1d19d97917c496174f5b170e46541097'
+              path.write_bytes(staged)
+          align(*map(Path,sys.argv[1:]))
+          PY
+              export CARGO_TARGET_DIR="$t/extra-target" RUSTFLAGS="-D warnings"
+              cargo test --manifest-path "$t/extra/Cargo.toml" --locked --release --features prepared-peer,portable-one-shot --lib --no-run --message-format=json-render-diagnostics > "$t/test.jsonl"
+              bench=$(sh artifact/python-run.sh - "$t/test.jsonl" <<'PYTHON'
+          import json,sys
+          with open(sys.argv[1]) as f:
+              exe,=[x["executable"] for x in map(json.loads,f) if x["reason"]=="compiler-artifact" and x["target"]["name"]=="qp_comparison" and x["profile"]["test"] and x["executable"]]
+          print(exe)
+          PYTHON
+              )
+              sha256sum -c "$o/$side/comparison.sha256" "$o/$side/release.sha256"
+              (cd "$o/$side" && sha256sum -c SHA256SUMS)
+              mv "$o/$side/comparison.sha256" "$o/$side/original.sha256"
+              sed -i 's/  comparison.sha256$/  original.sha256/' "$o/$side/SHA256SUMS"
+              (cd "$o/$side" && sha256sum -c SHA256SUMS)
+              sha256sum "$bench" > "$o/$side/comparison.sha256"
+              test "$(cut -d' ' -f1 "$o/$side/original.sha256")" != "$(cut -d' ' -f1 "$o/$side/comparison.sha256")"
+              find "$t/extra-target" -path '*/release/build/q-periapt-mlkem-native-sys-*/out/*.o' -type f -print0 | xargs -0 -r readelf -p .comment > "$o/$side/compiler.txt"
+              if [[ "$COMPILER" = clang-* ]]; then grep -qi "clang version ${COMPILER#clang-}\." "$o/$side/compiler.txt"; else grep -q 'GCC:' "$o/$side/compiler.txt"; fi
+              sha256sum "$t/extra/src/tests.rs" > "$o/$side/test-source.sha256"
+              if [[ "$side" == B ]]; then
+                sha256sum crates/q-periapt-mlkem-native-sys/{src/peer_bmi.c,build.rs} >> "$o/$side.txt"
+                mapfile -t bmi < <(find "$t/extra-target" -type f -path '*/release/build/q-periapt-mlkem-native-sys-*/out/*-peer_bmi.o')
+                test "${#bmi[@]}" = 1
+                sha256sum "${bmi[0]}" > "$o/B/bmi.sha256"
+                objdump -d "${bmi[0]}" > "$o/B/bmi.txt"
+                grep -E '[[:space:]]andn[q]?[[:space:]]' "$o/B/bmi.txt" > "$o/B/andn.txt"
+                grep -qw bmi1 /proc/cpuinfo
+                mapfile -t bridge < <(find "$t/extra-target" -type f -path '*/release/build/q-periapt-mlkem-native-sys-*/out/*.o' -exec nm -A {} + | awk '/ t qpn_public_wide(\.|$)/ { sub(/:.*/, "", $1); print $1 }' | sort -u)
+                test "${#bridge[@]}" = 1
+                nm -a "${bridge[0]}" > "$o/B/symbols.txt"
+                grep -E ' t qpn_peer_noise_wide(\.|$)' "$o/B/symbols.txt"
+                grep -E ' t qpn_peer_forward_wide(\.|$)' "$o/B/symbols.txt"
+                grep -E ' t qpn_peer_inverse_wide(\.|$)' "$o/B/symbols.txt"
+                grep -E ' t qpn_peer_products_wide(\.|$)' "$o/B/symbols.txt"
+                grep -E ' t qpn_public_permute_vl(\.|$)' "$o/B/symbols.txt"
+                grep -E ' t qpn_public_vl(\.|$)' "$o/B/symbols.txt"
+                cat > "$RUNNER_TEMP/dispatch.c" <<'EOF'
+          #include <stdio.h>
+          int main(void) {
+              int vl = __builtin_cpu_supports("avx2") && __builtin_cpu_supports("avx512f") &&
+                       __builtin_cpu_supports("avx512vl") && __builtin_cpu_supports("avx512dq") &&
+                       __builtin_cpu_supports("ssse3") && __builtin_cpu_supports("sse4.1");
+              puts(vl ? "public-vl" : "public-avx2");
+              return __builtin_cpu_supports("avx2") ? 0 : 1;
+          }
+          EOF
+                "$COMPILER" -std=c99 -O3 -Wall -Wextra -Werror "$RUNNER_TEMP/dispatch.c" -o "$RUNNER_TEMP/dispatch"
+                "$RUNNER_TEMP/dispatch" | tee "$o/selected.txt"
+                grep -qw avx2 /proc/cpuinfo
+                sha256sum "${bridge[0]}" > "$o/B/wide.sha256"
+                objdump -d "${bridge[0]}" > "$o/B/wide.txt"
+              fi
+              git diff --exit-code HEAD -- crates Cargo.toml Cargo.lock
+            )
+          done
+          diff -qr A/$d B/$d
+          test "$(cut -d' ' -f1 "$o/A/test-source.sha256")" = "$(cut -d' ' -f1 "$o/B/test-source.sha256")"
+          (cd H && sh artifact/python-run.sh "$h/sync.py" run "$o")
+          (cd H && sh artifact/python-run.sh "$h/analyze.py" "$o")
+          sha256sum -c "$o"/{A,B}/{release,comparison}.sha256
+          sha256sum -c "$o/drivers.sha256"
+          (cd "$o" && sha256sum */*.log */*.csv *.csv *.txt > checksums)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always() && (matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes')
+        with:
+          name: public-vl-products-${{ matrix.cc }}-${{ matrix.replica }}
+          path: ${{ runner.temp }}/results
+          retention-days: 90
+          if-no-files-found: error
