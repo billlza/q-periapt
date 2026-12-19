@@ -1,30 +1,16 @@
-name: Compare public-vl-products against its parent and the historical Ice Lake baseline
+name: Qualify Ice Lake on GCC 11.4 and compare Clang 18 across hosts
 on:
   push:
-    branches: [research/030-paired-public-vl-products-859850f7]
+    branches: [research/030-icelake-clang18-859850f7]
 permissions:
   contents: read
 jobs:
   paired:
     strategy:
       fail-fast: false
+      max-parallel: 5
       matrix:
         include:
-          - host: ubuntu-24.04
-            cc: clang-18
-            replica: 1
-            baseline: 0b3908d9f157224c795edb599a6f92fc9084ca32
-            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
-          - host: ubuntu-24.04
-            cc: gcc
-            replica: 2
-            baseline: 0b3908d9f157224c795edb599a6f92fc9084ca32
-            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
-          - host: ubuntu-22.04
-            cc: gcc
-            replica: 3
-            baseline: 0b3908d9f157224c795edb599a6f92fc9084ca32
-            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
           - host: ubuntu-22.04
             cc: gcc
             replica: 4
@@ -35,10 +21,50 @@ jobs:
             replica: 5
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
             candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
-          - host: ubuntu-22.04
+          - host: ubuntu-24.04
             cc: gcc
             replica: 6
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
+          - host: ubuntu-24.04
+            cc: gcc
+            replica: 7
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 8
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
+          - host: ubuntu-22.04
+            cc: gcc
+            replica: 9
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
+          - host: ubuntu-24.04
+            cc: gcc
+            replica: 10
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
+          - host: ubuntu-24.04
+            cc: gcc
+            replica: 11
+            baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
+            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
+          - host: ubuntu-24.04
+            cc: clang-18
+            replica: 1
+            baseline: 0b3908d9f157224c795edb599a6f92fc9084ca32
+            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
+          - host: ubuntu-24.04
+            cc: clang-18
+            replica: 2
+            baseline: 0b3908d9f157224c795edb599a6f92fc9084ca32
+            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
+          - host: ubuntu-24.04
+            cc: clang-18
+            replica: 3
+            baseline: 0b3908d9f157224c795edb599a6f92fc9084ca32
             candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
     runs-on: ${{ matrix.host }}
     timeout-minutes: 45
@@ -67,6 +93,14 @@ jobs:
               compiler=13.3.0 ;;
             *) exit 1 ;;
           esac
+          if grep -Eiq "$pattern" <<< "$model" && [[ "${{ matrix.host }}" = ubuntu-24.04 ]]; then
+            if ! command -v gcc-11 >/dev/null; then
+              sudo apt-get -o Acquire::Retries=3 update
+              sudo apt-get -o Acquire::Retries=3 install --no-install-recommends -y gcc-11
+            fi
+            COMPILER=gcc-11
+            echo "COMPILER=$COMPILER" >> "$GITHUB_ENV"
+          fi
           actual=$("$COMPILER" -dumpfullversion)
           test -n "$actual"
           printf 'Host %s, compiler %s, expected compiler %s\n' "$model" "$actual" "$compiler" >> "$GITHUB_STEP_SUMMARY"
@@ -171,6 +205,7 @@ jobs:
             ubuntu-24.04)
               if [[ "$COMPILER" == clang-18 ]]; then grep -q 'clang version 18\.' "$o/cc.txt"
               elif [[ "$COMPILER" == clang-23 ]]; then grep -q 'clang version 23\.' "$o/cc.txt"
+              elif [[ "$COMPILER" == gcc-11 ]]; then test "$("$COMPILER" -dumpfullversion)" = 11.4.0
               else test "$("$COMPILER" -dumpversion)" = 13
               fi ;;
             *) exit 1 ;;
@@ -323,7 +358,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always() && (matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes')
         with:
-          name: public-vl-products-${{ matrix.cc }}-${{ matrix.replica }}
+          name: matched-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
