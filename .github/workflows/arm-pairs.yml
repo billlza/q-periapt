@@ -1,0 +1,103 @@
+name: Compare portable public SHA3 pairs on AArch64 Linux musl
+on:
+  push:
+    branches: [research/030-musl-sha3-pairs-6c3fffd2]
+permissions:
+  contents: read
+jobs:
+  same-source:
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [musl-gcc, musl-clang]
+    timeout-minutes: 35
+    env:
+      COMPILER: ${{ matrix.cc }}
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: H
+          persist-credentials: false
+          sparse-checkout: research/mlkem-forward-ntt/peer-sdk/paired-sdk
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: A
+          ref: 859850f7b10f5c17c25c0c8d7b6b41003521334f
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: B
+          ref: 6c3fffd2fa621bc98802e3759115ce7219e99148
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Check public row bytes and archive consumers, then run interleaved SDK trials
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C H rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C B rev-parse HEAD^{tree})" = 5b851dd4cff2142d50548fac362e9bfb5812fc49
+          path=H/research/mlkem-forward-ntt/peer-sdk/paired-sdk
+          cp -r "$path" paired-sdk
+          out="$PWD/results-$COMPILER"
+          mkdir -p "$out"
+          sha256sum "$path"/* > "$out/harness.sha256"
+          echo "$GITHUB_SHA" > "$out/harness.txt"
+          lscpu > "$out/host.txt"
+          grep -qw sha3 "$out/host.txt"
+          sudo apt-get -o Acquire::Retries=3 update
+          sudo apt-get -o Acquire::Retries=3 install -y --no-install-recommends musl-tools
+          export CARGO_BUILD_TARGET=aarch64-unknown-linux-musl
+          export CARGO_TARGET_AARCH64_UNKNOWN_LINUX_MUSL_LINKER=musl-gcc
+          rustup target add "$CARGO_BUILD_TARGET" --toolchain 1.98.1
+          mkdir -p arm-test
+          cat > arm-test/musl-clang <<'EOF'
+          #!/bin/bash
+          exec clang-18 --target=aarch64-linux-musl -nostdinc -isystem "$(clang-18 -print-resource-dir)/include" -isystem /usr/include/aarch64-linux-musl "$@"
+          EOF
+          chmod +x arm-test/musl-clang
+          export PATH="$PWD/arm-test:$PATH"
+          python3 -ISB - <<'PY'
+          import json,pathlib
+          src=pathlib.Path('B/crates/q-periapt-backends/vectors/acvp-ml-kem-768.json')
+          pathlib.Path('arm-test/inputs.bin').write_bytes(b''.join(bytes.fromhex(r[k]) for r in json.loads(src.read_bytes())['encap'] for k in ('ek','m','c','k')))
+          PY
+          cat > arm-test/host.c <<'EOF'
+          #include <sys/auxv.h>
+          #include <stdio.h>
+          int main(void) {
+              unsigned long h = getauxval(AT_HWCAP);
+              printf("AT_HWCAP=0x%lx, SHA3=%d\\n", h, (h & HWCAP_SHA3) != 0);
+              return (h & HWCAP_SHA3) == 0;
+          }
+          EOF
+          "$COMPILER" -c arm-test/host.c -o arm-test/host.o
+          musl-gcc -static arm-test/host.o -o arm-test/host
+          ./arm-test/host | tee "$out/hwcap.txt"
+          python3 -ISB B/research/mlkem-forward-ntt/peer-sdk/check.py B | tee "$out/arithmetic.log"
+          export CPU=$(python3 -ISB -c 'import os;print(min(os.sched_getaffinity(0)))')
+          bash paired-sdk/run-arm.sh "$COMPILER"
+          sha256sum -c "$out/harness.sha256"
+          (cd "$out" && sha256sum */*.log */*.csv *.csv *.txt > checksums)
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: arm-pair-${{ matrix.cc }}
+          path: results-${{ matrix.cc }}/
+          if-no-files-found: error
