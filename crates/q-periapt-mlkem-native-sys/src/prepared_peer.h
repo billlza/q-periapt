@@ -860,6 +860,60 @@ static void qpn_peer_inverse_wide(mlk_polyvec *u, mlk_poly *v)
         qpn_peer_stage_sixteen(p, 128, 1, 0);
     }
 }
+
+/* Two consecutive groups of qpn_peer_dot_eight. For each pair, select
+ * the low and high halves of the even and odd dot products separately.
+ * The six signed products sum to at most 6*4095*32768 in magnitude.
+ * The correction has the same low half, so subtract only high halves.
+ * All three loads fit the row, with the last ending at 1024+480+32. */
+__attribute__((target("avx2"), always_inline))
+static inline void qpn_peer_dot_sixteen(int16_t dst[256], const unsigned char *a,
+                                         unsigned i, const __m256i e[3], const __m256i o[3])
+{
+    __m256i x, y, z;
+    mlk_memcpy(&x, a + 2*i, 32);
+    mlk_memcpy(&y, a + 512 + 2*i, 32);
+    mlk_memcpy(&z, a + 1024 + 2*i, 32);
+    const __m256i ev = _mm256_add_epi32(_mm256_madd_epi16(x, e[0]),
+        _mm256_add_epi32(_mm256_madd_epi16(y, e[1]), _mm256_madd_epi16(z, e[2])));
+    const __m256i od = _mm256_add_epi32(_mm256_madd_epi16(x, o[0]),
+        _mm256_add_epi32(_mm256_madd_epi16(y, o[1]), _mm256_madd_epi16(z, o[2])));
+    const __m256i lo = _mm256_blend_epi16(ev, _mm256_slli_epi32(od, 16), 0xaa);
+    const __m256i hi = _mm256_blend_epi16(_mm256_srli_epi32(ev, 16), od, 0xaa);
+    const __m256i t = _mm256_mullo_epi16(lo, _mm256_set1_epi16(-3327));
+    const __m256i value = _mm256_sub_epi16(hi, _mm256_mulhi_epi16(t, _mm256_set1_epi16(3329)));
+    mlk_memcpy(dst + i, &value, 32);
+}
+
+__attribute__((target("avx2"), noinline))
+static void qpn_peer_products_wide(mlk_polyvec *u, mlk_poly *v, const void *matrix,
+                                   const void *pk, const mlk_polyvec *r)
+{
+    const __m256i swap = _mm256_setr_epi8(
+        2,3,0,1,6,7,4,5,10,11,8,9,14,15,12,13,
+        2,3,0,1,6,7,4,5,10,11,8,9,14,15,12,13);
+    for (unsigned i = 0; i < 256; i += 16) {
+        /* One public root per four coefficients. Place +z and -z in
+         * the two odd positions, leaving the even positions unchanged. */
+        __m128i roots = _mm_setzero_si128();
+        mlk_memcpy(&roots, &mlk_zetas[64 + i/4], 8);
+        const __m256i dup = _mm256_shuffle_epi8(_mm256_cvtepu16_epi64(roots),
+            _mm256_setr_epi8(0,1,0,1,0,1,0,1,8,9,8,9,8,9,8,9,
+                             0,1,0,1,0,1,0,1,8,9,8,9,8,9,8,9));
+        const __m256i z = _mm256_sign_epi16(dup,
+            _mm256_setr_epi16(0,1,0,-1,0,1,0,-1,0,1,0,-1,0,1,0,-1));
+        __m256i e[3], o[3];
+        for (unsigned j = 0; j < 3; ++j) {
+            __m256i x;
+            mlk_memcpy(&x, &r->vec[j].coeffs[i], 32);
+            o[j] = _mm256_shuffle_epi8(x, swap);
+            e[j] = _mm256_blend_epi16(x, qpn_peer_sixteen(x, z), 0xaa);
+        }
+        for (unsigned j = 0; j < 3; ++j)
+            qpn_peer_dot_sixteen(u->vec[j].coeffs, (const unsigned char *)matrix + j*1536, i, e, o);
+        qpn_peer_dot_sixteen(v->coeffs, (const unsigned char *)pk, i, e, o);
+    }
+}
 #endif
 
 #if defined(QPN_PEER_SSE2)
@@ -1006,7 +1060,11 @@ static int qpn_peer_encrypt(uint8_t ct[1088], uint8_t ss[32],
     mlk_polyvec_ntt(&w.r);
 #endif
 #if defined(QPN_PEER_SSE2) || defined(QPN_PEER_NEON)
-    qpn_peer_products(&w.u, &w.v, matrix, public_vector, &w.r);
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+    if (wide) qpn_peer_products_wide(&w.u, &w.v, matrix, public_vector, &w.r);
+    else
+#endif
+        qpn_peer_products(&w.u, &w.v, matrix, public_vector, &w.r);
 #else
     mlk_polyvec_mulcache_compute(&w.cache, &w.r);
     MLK_ADD_PARAM_SET(mlk_matvec_mul)(&w.u, matrix, &w.r, &w.cache);
