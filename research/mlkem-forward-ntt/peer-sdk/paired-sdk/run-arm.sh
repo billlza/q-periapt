@@ -14,7 +14,7 @@ rustc -vV > "$o/rustc.txt"
 head -n 25 /proc/cpuinfo > "$o/cpu.txt"
 d=research/mlkem-forward-ntt/peer-sdk/provider-comparison
 test "$(git -C A rev-parse HEAD)" = 859850f7b10f5c17c25c0c8d7b6b41003521334f
-test "$(git -C B rev-parse HEAD)" = 6c3fffd2fa621bc98802e3759115ce7219e99148
+test "$(git -C B rev-parse HEAD)" = 43ba99a46d988f74ff0500b799676d2e50469bd2
 cmp A/Cargo.lock B/Cargo.lock
 diff -qr A/$d B/$d
 diff -qr -x prepared_peer.h A/crates B/crates
@@ -61,10 +61,9 @@ PY
   if [[ "$cc" == musl-clang ]]; then grep -qi 'clang version 18' "$o/$side/objects.txt"
   else grep -q 'GCC:' "$o/$side/objects.txt"; fi
   if [[ "$side" == B ]]; then
-    grep 'qpn_public_sha3_pair' "$o/$side/symbols.txt"
     for obj in "$bench" "$exe"; do
-      objdump -d "$obj" | awk '/^[[:xdigit:]]+ <.*>:/ {fn=$0} /[[:space:]](bcax|rax1|xar|eor3)[[:space:]]/ && /v[0-9]+\.16b|v[0-9]+\.2d/ && fn ~ /qpn_public_sha3_pair/ {print fn,$0}' > "$o/$side/$(basename "$obj").asm"
-      grep -q 'bcax' "$o/$side/$(basename "$obj").asm"
+      objdump -d "$obj" | awk '/^[[:xdigit:]]+ <.*>:/ {fn=$0} /[[:space:]]tbl[[:space:]]/ && fn ~ /qpn_/ {print fn,$0}' > "$o/$side/$(basename "$obj").asm"
+      grep -q 'tbl' "$o/$side/$(basename "$obj").asm"
     done
   fi
   shopt -s nullglob
