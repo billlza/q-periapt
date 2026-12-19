@@ -39,9 +39,10 @@ def observe(evidence: Path, *, pattern: str = "**/*", stdio_prefix: str | None =
         result["jvm_heap_mb_arguments"] = []
     total_bytes = 0
     last_prefix = None
+    last_stage, last_token = None, ""
 
     def observe(line: bytes) -> None:
-        nonlocal last_prefix
+        nonlocal last_prefix, last_stage, last_token
         text = line.decode("utf-8", "replace")
         # Many lines share one second. Only an exact previously matched
         # prefix leaves both timestamps unchanged. Still parse every event.
@@ -91,16 +92,24 @@ def observe(evidence: Path, *, pattern: str = "**/*", stdio_prefix: str | None =
                     for category in found:
                         categories = result["eviction_categories"]
                         categories[category] = categories.get(category, 0) + 1
-        if "(iteration " in text and "TaintReach::" in text:
+        # Many unrelated predicates also report iterations. Rule out
+        # lines without the R in TaintReach before searching for either marker.
+        if "R" in text and "TaintReach::" in text and "(iteration " in text:
             stage_match = _TAINT_STAGE.search(text)
-            last_iteration = None
-            if stage_match:
+            # The first stage and the last valid iteration after it count.
+            # An exact terminal token already recorded for this stage cannot
+            # raise its maximum. Other events and the deadline still apply.
+            if stage_match and not (
+                stage_match[1] == last_stage and text.endswith(last_token, stage_match.end())
+            ):
+                last_iteration = None
                 for iteration_match in _TAINT_ITERATION.finditer(text, stage_match.end()):
-                    last_iteration = iteration_match[1]
-            if last_iteration is not None:
-                stage, iteration = stage_match[1], last_iteration
-                iterations = result["max_taint_stage_iterations"]
-                iterations[stage] = max(iterations.get(stage, 0), int(iteration))
+                    last_iteration = iteration_match
+                if last_iteration is not None:
+                    stage = stage_match[1]
+                    iterations = result["max_taint_stage_iterations"]
+                    iterations[stage] = max(iterations.get(stage, 0), int(last_iteration[1]))
+                    last_stage, last_token = stage, last_iteration[0]
         # Keep both per-line bounds inline on this hot path. As with
         # require(), only a successful comparison admits the input.
         if not time.monotonic() <= deadline:
