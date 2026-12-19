@@ -150,6 +150,42 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(len(result["partitions"]), 6)
         self.assertEqual(len({r["report_sha256"] for r in result["partitions"].values()}), 6)
 
+    def test_absent_or_empty_download_lists_all_six_without_creating_input(self):
+        directory = self.root / "absent" / "download"
+        expected = sorted(path.name for path in self.root.iterdir())
+        self.assertEqual(len(expected), 6)
+        for exists in (False, True):
+            if exists:
+                directory.mkdir(parents=True)
+            with self.subTest(exists=exists), self.assertRaises(ValueError) as error:
+                profiles.verify_partitions(directory, source_commit=COMMIT, source_inputs=SOURCES)
+            self.assertEqual(str(error.exception),
+                             f"installed consumer partition set mismatch: missing={expected}, unexpected_count=0")
+            self.assertEqual(directory.exists(), exists)
+
+    def test_partial_download_lists_missing_profiles_in_order_and_counts_unknown_names(self):
+        self.path("swift", "release").parent.rename(self.root / "untrusted-one")
+        self.path("android", "debug").parent.rename(self.root / "untrusted-two")
+        with self.assertRaises(ValueError) as error:
+            self.verify()
+        self.assertEqual(str(error.exception),
+                         "installed consumer partition set mismatch: missing=['continuity-installed-android-debug', "
+                         "'continuity-installed-swift-release'], unexpected_count=2")
+
+    def test_symlinks_cannot_supply_a_download_or_partition(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            alias = Path(temporary) / "alias"
+            alias.symlink_to(self.root, target_is_directory=True)
+            with self.assertRaisesRegex(ValueError, "input directory"):
+                profiles.verify_partitions(alias, source_commit=COMMIT, source_inputs=SOURCES)
+            folder = self.path().parent
+            saved = folder.rename(Path(temporary) / "saved")
+            folder.symlink_to(saved, target_is_directory=True)
+            with self.assertRaises(ValueError) as error:
+                self.verify()
+            self.assertEqual(str(error.exception),
+                             "partition must be a directory: continuity-installed-kotlin-release")
+
     def test_missing_extra_or_duplicate_profile_is_rejected(self):
         removed = self.path()
         saved = removed.read_bytes()
@@ -159,8 +195,10 @@ class CoverageTests(unittest.TestCase):
         removed.parent.mkdir(); removed.write_bytes(saved)
         extra = self.root / "continuity-installed-kotlin-extra"
         extra.mkdir()
-        with self.assertRaisesRegex(ValueError, "partition set"):
+        with self.assertRaises(ValueError) as error:
             self.verify()
+        self.assertEqual(str(error.exception),
+                         "installed consumer partition set mismatch: missing=[], unexpected_count=1")
         extra.rmdir()
         removed.write_bytes(self.path("kotlin", "debug").read_bytes())
         with self.assertRaisesRegex(ValueError, "profiles"):

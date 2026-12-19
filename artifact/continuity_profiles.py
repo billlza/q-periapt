@@ -48,9 +48,13 @@ def verify_partitions(directory: Path, *, source_commit: str, source_inputs: dic
                 "coverage requires an exact source commit")
     expected = {f"continuity-installed-{consumer}-{profile}"
                 for consumer in CONSUMERS for profile in PROFILES}
-    sdk.require(directory.is_dir() and not directory.is_symlink()
-                and {p.name for p in directory.iterdir()} == expected,
-                "installed consumer partition set is missing, duplicated, or unexpected")
+    sdk.require(not directory.is_symlink(), "partition input directory must not be a symlink")
+    # The downloader may leave no directory when all six producers are cancelled.
+    actual = {p.name for p in directory.iterdir()} if directory.is_dir() else set()
+    # Only the expected names are safe to print in a workflow log.
+    sdk.require(actual == expected,
+                f"installed consumer partition set mismatch: missing={sorted(expected - actual)}, "
+                f"unexpected_count={len(actual - expected)}")
     receipts = {}
     sdk_report = None
     compiler = None
@@ -58,7 +62,8 @@ def verify_partitions(directory: Path, *, source_commit: str, source_inputs: dic
         for profile in PROFILES:
             name = f"continuity-installed-{consumer}-{profile}"
             folder = directory / name
-            sdk.require(folder.is_dir() and not folder.is_symlink(), "partition must be a directory")
+            sdk.require(not folder.is_symlink() and folder.is_dir(),
+                        f"partition must be a directory: {name}")
             pinned = sdk.snapshot(folder / "CONTINUITY_PACKAGE.json")
             row = parse_strict_json_bytes(pinned.data, label="installed consumer partition")
             sdk.require(isinstance(row, dict) and type(row.get("schema_version")) is int
