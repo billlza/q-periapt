@@ -1,0 +1,96 @@
+name: Compare Clang versions and the optional BMI2 ADX SDK build on normalized Compact
+on:
+  push:
+    branches: [research/030-matched-rust-isa-81c3ff80]
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        replica: [1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+    steps:
+      - name: Install the signed LLVM 23 toolchain alongside Clang 18
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          curl --retry 4 --fail --silent --show-error --location https://apt.llvm.org/llvm-snapshot.gpg.key -o llvm.asc
+          test "$(gpg --batch --show-keys --with-colons llvm.asc | awk -F: '$1=="pub"{pub=1;next} $1=="fpr" && pub{print $10;pub=0}')" = 6084F3CF814B57C1CF12EFD515CF4D18AF4F7421
+          sudo install -m 0644 llvm.asc /usr/share/keyrings/qp-llvm.asc
+          echo 'deb [arch=amd64 signed-by=/usr/share/keyrings/qp-llvm.asc] https://apt.llvm.org/noble/ llvm-toolchain-noble-23 main' | sudo tee /etc/apt/sources.list.d/qp-llvm.list
+          sudo apt-get -o Acquire::Retries=4 -o Dir::Etc::sourcelist=sources.list.d/qp-llvm.list -o Dir::Etc::sourceparts=- -o APT::Get::List-Cleanup=0 -o APT::Update::Error-Mode=any update
+          sudo apt-get -o Acquire::Retries=4 -y --no-install-recommends install clang-23 libclang-rt-23-dev
+          clang-18 --version
+          clang-23 --version
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: H
+          sparse-checkout: research/mlkem-forward-ntt/peer-sdk/clang-sdk
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 3e25d28f806ce65237f1f20940c6ea2cec1f7f89
+          path: A
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 81c3ff802b2d4ae9d6eeb07862202b70dcff4835
+          path: B
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Pin the source and interleave SDK binaries with identical hash implementations
+        shell: bash
+        run: |
+          set -euo pipefail
+          o="$RUNNER_TEMP/results"
+          mkdir "$o"
+          test "$(git -C H rev-parse HEAD)" = "$GITHUB_SHA"
+          echo "$GITHUB_SHA" > "$o/harness.txt"
+          h="$PWD/H/research/mlkem-forward-ntt/peer-sdk/clang-sdk"
+          sha256sum "$h/"* > "$o/drivers.sha256"
+          lscpu > "$o/cpu.txt"
+          head -n 25 /proc/cpuinfo > "$o/processor.txt"
+          grep -qw avx2 /proc/cpuinfo
+          export CPU=$(python3 -ISB -c 'import os; print(min(os.sched_getaffinity(0)))')
+          test "$(git -C A rev-parse HEAD)" = 3e25d28f806ce65237f1f20940c6ea2cec1f7f89
+          test "$(git -C B rev-parse HEAD)" = 81c3ff802b2d4ae9d6eeb07862202b70dcff4835
+          test "$(git -C B rev-parse HEAD^{tree})" = 97d1c2b851c9025a5e6c5655e9af01ce66f0f905
+          bash "$h/build.sh" A clang-18 "$o/a18" "$RUNNER_TEMP/a18" generic
+          bash "$h/build.sh" B clang-18 "$o/g18" "$RUNNER_TEMP/g18" generic
+          bash "$h/build.sh" B clang-23 "$o/g23" "$RUNNER_TEMP/g23" generic
+          bash "$h/build.sh" B clang-23 "$o/s23" "$RUNNER_TEMP/s23" scalar
+          for x in g23 s23; do
+            awk '{print $1}' "$o/$x/object-hashes.txt" | sort > "$o/$x/c-digests.txt"
+            test "$(wc -l < "$o/$x/c-digests.txt")" -ge 2
+          done
+          if cmp -s "$o/g23/c-digests.txt" "$o/s23/c-digests.txt"; then echo identical; else echo different; fi > "$o/c-objects.txt"
+          bash "$h/run.sh" "$o" g23-s23 g18-g23 a18-g23
+          sha256sum -c "$o/drivers.sha256"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: clang-sdk-${{ matrix.replica }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/results
+          retention-days: 90
+          if-no-files-found: error
