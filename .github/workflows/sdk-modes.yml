@@ -1,0 +1,63 @@
+name: Compare the same release SDK with portable C, native dispatch and one-shot
+on:
+  push:
+    branches: [research/030-859850f7-sdk-profiles]
+permissions:
+  contents: read
+jobs:
+  same-source:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        cc: [gcc, clang-18]
+    timeout-minutes: 35
+    env:
+      COMPILER: ${{ matrix.cc }}
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "6"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: H
+          persist-credentials: false
+          sparse-checkout: research/mlkem-forward-ntt/peer-sdk/paired-sdk
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: B
+          ref: 859850f7b10f5c17c25c0c8d7b6b41003521334f
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Build three release profiles on the same source and CPU
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C H rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C B rev-parse HEAD^{tree})" = 6d4a72502da0cbf3380bf13b84aaa45496ff420e
+          path=H/research/mlkem-forward-ntt/peer-sdk/paired-sdk
+          mkdir paired-sdk modes
+          cp "$path"/sync.py paired-sdk/
+          cp "$path"/analyze-modes.py .
+          sha256sum "$path"/* > modes/harness.sha256
+          echo "$GITHUB_SHA" > modes/harness.txt
+          lscpu > modes/cpu.txt
+          rustc -vV > modes/rustc.txt
+          "$COMPILER" --version > modes/compiler.txt
+          export CPU=$(python3 -ISB -c 'import os;print(min(os.sched_getaffinity(0)))')
+          bash "$path"/compare.sh
+          sha256sum -c modes/harness.sha256
+          git -C B diff --exit-code HEAD
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: release-profiles-${{ matrix.cc }}
+          path: modes/
+          if-no-files-found: error
