@@ -204,7 +204,7 @@ impl Key {
     pub fn public_key(&self) -> Result<Vec<u8>, JsError> {
         self.inner
             .public_key()
-            .map(|key| key.to_bytes().to_vec())
+            .map(PublicKey::to_vec)
             .map_err(error)
     }
     /// Decapsulate with this key's paired public key and verified runtime.
@@ -237,7 +237,7 @@ pub struct Encapsulation {
 impl Encapsulation {
     /// Public ciphertext to transmit.
     pub fn ciphertext(&self) -> Vec<u8> {
-        self.ciphertext.to_bytes().to_vec()
+        self.ciphertext.to_vec()
     }
     /// Transfer ownership once. Calling twice returns a deterministic error.
     pub fn take_secret(&mut self) -> Result<SharedSecret, JsError> {
