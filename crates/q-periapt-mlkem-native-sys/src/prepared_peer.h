@@ -725,6 +725,143 @@ int QPN_MLKEM_BRIDGE(768_prepare_peer)(uint8_t out[6176], const uint8_t ek[1184]
     return 0;
 }
 
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+/* Same signed high-word identity and bounds as qpn_peer_eight. */
+__attribute__((target("avx2"), always_inline))
+static inline __m256i qpn_peer_sixteen(__m256i x, __m256i z)
+{
+    const __m256i w = _mm256_mullo_epi16(z, _mm256_set1_epi16(-3327));
+    const __m256i t = _mm256_mullo_epi16(x, w);
+    return _mm256_sub_epi16(_mm256_mulhi_epi16(x, z),
+                             _mm256_mulhi_epi16(t, _mm256_set1_epi16(3329)));
+}
+
+/* Same unsigned quotient as qpn_peer_center, shifted by 16 then 10.
+ * -30582 is 34954 modulo 65536. No saturation. */
+__attribute__((target("avx2"), always_inline))
+static inline __m256i qpn_peer_center_sixteen(__m256i x)
+{
+    const __m256i y = _mm256_add_epi16(x, _mm256_set1_epi16(-30582));
+    const __m256i h = _mm256_mulhi_epu16(y, _mm256_set1_epi16(20159));
+    const __m256i m = _mm256_sub_epi16(_mm256_srli_epi16(h, 10), _mm256_set1_epi16(10));
+    return _mm256_sub_epi16(x, _mm256_mullo_epi16(m, _mm256_set1_epi16(3329)));
+}
+
+/* Process 16 butterflies. Below width 16 the low halves hold
+ * coefficients from the first 16 inputs and the high halves the
+ * next 16. Each half follows qpn_peer_stage_eight. The final
+ * permutation restores the original order before both stores. */
+__attribute__((target("avx2"), always_inline))
+static inline void qpn_peer_stage_sixteen(int16_t p[256], unsigned len,
+                                          unsigned inverse, unsigned reduce)
+{
+#if !defined(__clang__) && __GNUC__ >= 8
+#pragma GCC unroll 1
+#endif
+    for (unsigned base = 0; base < 256; base += (len < 16 ? 32 : 2*len)) {
+        const unsigned k = inverse ? 256u/len - 1 - base/(2*len) : 128u/len + base/(2*len);
+        const int16_t *roots = inverse ? qpn_peer_root : mlk_zetas;
+        const int step = inverse ? -1 : 1;
+        const int16_t *t = roots + k;
+        __m256i z;
+        if (len == 2) {
+            __m128i v;
+            mlk_memcpy(&v, inverse ? t - 7 : t, 16);
+            if (inverse)
+                v = _mm_shuffle_epi8(v, _mm_setr_epi8(14,15,12,13,10,11,8,9,6,7,4,5,2,3,0,1));
+            z = _mm256_set_m128i(_mm_unpackhi_epi16(v, v), _mm_unpacklo_epi16(v, v));
+        } else if (len == 4) {
+            const __m128i v = _mm_setr_epi16(t[0], t[0], t[step], t[step],
+                                              t[2*step], t[2*step], t[3*step], t[3*step]);
+            z = _mm256_set_m128i(_mm_unpackhi_epi16(v, v), _mm_unpacklo_epi16(v, v));
+        } else if (len == 8) {
+            z = _mm256_set_m128i(_mm_set1_epi16(t[step]), _mm_set1_epi16(t[0]));
+        } else {
+            z = _mm256_set1_epi16(t[0]);
+        }
+#if !defined(__clang__) && __GNUC__ >= 8
+#pragma GCC unroll 1
+#endif
+        for (unsigned j = 0; j < len; j += 16) {
+            int16_t *lo = p + base + j, *hi = lo + (len < 16 ? 16 : len);
+            __m256i a, b;
+            mlk_memcpy(&a, lo, 32);
+            mlk_memcpy(&b, hi, 32);
+            if (len < 16) {
+                const __m256i l = _mm256_permute2x128_si256(a, b, 0x20);
+                b = _mm256_permute2x128_si256(a, b, 0x31);
+                a = l;
+            }
+            if (len < 8) {
+                if (len == 2) {
+                    a = _mm256_shuffle_epi32(a, 0xd8);
+                    b = _mm256_shuffle_epi32(b, 0xd8);
+                }
+                const __m256i l = _mm256_unpacklo_epi64(a, b);
+                b = _mm256_unpackhi_epi64(a, b);
+                a = l;
+            }
+            if (inverse) {
+                const __m256i sum = _mm256_add_epi16(a, b);
+                b = qpn_peer_sixteen(_mm256_sub_epi16(b, a), z);
+                a = len == 2 ? qpn_peer_sixteen(sum, _mm256_set1_epi16(1441)) :
+                    reduce ? qpn_peer_center_sixteen(sum) : sum;
+            } else {
+                const __m256i v = qpn_peer_sixteen(b, z);
+                b = _mm256_sub_epi16(a, v);
+                a = _mm256_add_epi16(a, v);
+            }
+            if (len == 2) {
+                const __m256i l = _mm256_unpacklo_epi32(a, b);
+                b = _mm256_unpackhi_epi32(a, b);
+                a = l;
+            } else if (len == 4) {
+                const __m256i l = _mm256_unpacklo_epi64(a, b);
+                b = _mm256_unpackhi_epi64(a, b);
+                a = l;
+            }
+            if (len < 16) {
+                const __m256i l = _mm256_permute2x128_si256(a, b, 0x20);
+                b = _mm256_permute2x128_si256(a, b, 0x31);
+                a = l;
+            }
+            mlk_memcpy(lo, &a, 32);
+            mlk_memcpy(hi, &b, 32);
+        }
+    }
+}
+
+__attribute__((target("avx2"), noinline))
+static void qpn_peer_forward_wide(mlk_polyvec *v)
+{
+    for (unsigned i = 0; i < 3; ++i) {
+        int16_t *p = v->vec[i].coeffs;
+        qpn_peer_stage_sixteen(p, 128, 0, 0);
+        qpn_peer_stage_sixteen(p, 64, 0, 0);
+        qpn_peer_stage_sixteen(p, 32, 0, 0);
+        qpn_peer_stage_sixteen(p, 16, 0, 0);
+        qpn_peer_stage_sixteen(p, 8, 0, 0);
+        qpn_peer_stage_sixteen(p, 4, 0, 0);
+        qpn_peer_stage_sixteen(p, 2, 0, 0);
+    }
+}
+
+__attribute__((target("avx2"), noinline))
+static void qpn_peer_inverse_wide(mlk_polyvec *u, mlk_poly *v)
+{
+    for (unsigned i = 0; i < 4; ++i) {
+        int16_t *p = i < 3 ? u->vec[i].coeffs : v->coeffs;
+        qpn_peer_stage_sixteen(p, 2, 1, 0);
+        qpn_peer_stage_sixteen(p, 4, 1, 0);
+        qpn_peer_stage_sixteen(p, 8, 1, 1);
+        qpn_peer_stage_sixteen(p, 16, 1, 0);
+        qpn_peer_stage_sixteen(p, 32, 1, 0);
+        qpn_peer_stage_sixteen(p, 64, 1, 1);
+        qpn_peer_stage_sixteen(p, 128, 1, 0);
+    }
+}
+#endif
+
 #if defined(QPN_PEER_SSE2)
 /* Read three 512-byte polynomials per public row with fixed-size copies.
  * The last 16-byte load ends at 1024 + 2*248 + 16 = 1536.
@@ -858,7 +995,12 @@ static int qpn_peer_encrypt(uint8_t ct[1088], uint8_t ss[32],
     mlk_poly_frommsg(&w.msg, m);
 #if defined(QPN_MLKEM_BUILD_PORTABLE) && UINTPTR_MAX == UINT64_MAX
     qpn_peer_noise(&w.r, &w.e1, &w.e2, w.kr + 32);
-    qpn_peer_forward(&w.r);
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+    const int wide = __builtin_cpu_supports("avx2");
+    if (wide) qpn_peer_forward_wide(&w.r);
+    else
+#endif
+        qpn_peer_forward(&w.r);
 #else
     MLK_ADD_PARAM_SET(mlk_enc_getnoise_eta1_eta2)(&w.r, &w.e1, &w.e2, w.kr + 32);
     mlk_polyvec_ntt(&w.r);
@@ -871,9 +1013,15 @@ static int qpn_peer_encrypt(uint8_t ct[1088], uint8_t ss[32],
     mlk_polyvec_basemul_acc_montgomery_cached(&w.v, public_vector, &w.r, &w.cache);
 #endif
 #if defined(QPN_MLKEM_BUILD_PORTABLE) && UINTPTR_MAX == UINT64_MAX
-    for (unsigned i = 0; i < MLKEM_K; ++i)
-        qpn_peer_inverse(w.u.vec[i].coeffs);
-    qpn_peer_inverse(w.v.coeffs);
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+    if (wide) qpn_peer_inverse_wide(&w.u, &w.v);
+    else
+#endif
+    {
+        for (unsigned i = 0; i < MLKEM_K; ++i)
+            qpn_peer_inverse(w.u.vec[i].coeffs);
+        qpn_peer_inverse(w.v.coeffs);
+    }
 #else
     mlk_polyvec_invntt_tomont(&w.u);
     mlk_poly_invntt_tomont(&w.v);

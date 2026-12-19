@@ -514,6 +514,57 @@ static int check_eight_lanes(void)
 #endif
 
 #if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+/* Check both halves of each vector independently, including the
+ * fourth output, which is stored separately from the three rows. */
+static int check_transform_routes(void)
+{
+    if (!__builtin_cpu_supports("avx2")) {
+        puts("No AVX2 on this host; wide transform comparison not run");
+        return 0;
+    }
+    uint32_t state = 203045u;
+    for (unsigned n = 0; n < 4096; ++n) {
+        mlk_polyvec768 a, b;
+        mlk_poly c, d;
+        for (unsigned i = 0; i < 3; ++i) {
+            for (unsigned j = 0; j < 256; ++j) {
+                state = state * 1664525u + 1013904223u;
+                int x = (int)(state % 5u) - 2;
+                if (n < 768) x = n == 256*i + j ? 1 : 0;
+                if (n == 768 || n == 769) x = n == 768 ? -2 : 2;
+                a.vec[i].coeffs[j] = (int16_t)x;
+            }
+        }
+        b = a;
+        qpn_peer_forward(&a);
+        qpn_peer_forward_wide(&b);
+        for (unsigned i = 0; i < 3; ++i)
+            REQUIRE(memcmp(a.vec[i].coeffs, b.vec[i].coeffs, 512) == 0);
+        for (unsigned i = 0; i < 4; ++i) {
+            int16_t *p = i < 3 ? a.vec[i].coeffs : c.coeffs;
+            for (unsigned j = 0; j < 256; ++j) {
+                state = state * 1664525u + 1013904223u;
+                int x = (int)(state % 27899u) - 13949;
+                if (n < 1024) x = n == 256*i + j ? 13949 : 0;
+                if (n >= 1024 && n < 1028)
+                    x = ((n >> ((j >> 1) & 1u)) & 1u) ? 13949 : -13949;
+                p[j] = (int16_t)x;
+            }
+        }
+        b = a;
+        d = c;
+        qpn_peer_inverse_wide(&b, &d);
+        for (unsigned i = 0; i < 4; ++i) {
+            int16_t *p = i < 3 ? a.vec[i].coeffs : c.coeffs;
+            const int16_t *q = i < 3 ? b.vec[i].coeffs : d.coeffs;
+            qpn_peer_inverse_impl(p, 0);
+            REQUIRE(memcmp(p, q, 512) == 0);
+        }
+    }
+    puts("PASS 4096 AVX2 forward triples and inverse quadruples");
+    return 0;
+}
+
 /* Scalar permutation and bit-level CBD2 oracle. Include every one-bit
  * seed, the all-zero seed and every byte offset within a 32-byte block. */
 static int check_noise_routes(void)
@@ -572,6 +623,7 @@ int main(void)
 {
 #if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
     REQUIRE(check_noise_routes() == 0);
+    REQUIRE(check_transform_routes() == 0);
 #endif
 #if defined(QPN_PEER_SSE2) || defined(QPN_PEER_NEON)
     REQUIRE(check_eight_lanes() == 0);
