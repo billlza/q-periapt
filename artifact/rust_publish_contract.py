@@ -2952,7 +2952,7 @@ _SDK_021_LOCAL_SOURCE_SHA256 = {
 _SDK_AVX512_LOCAL_SOURCE_SHA256 = {
     **_SDK_021_LOCAL_SOURCE_SHA256,
     "build.rs": "e23330f24c97e06d79ed0ac8bb15b33006c3a9eb5dd009f817c6349f60130db6",
-    "src/aarch64_one_shot.h": "6d51aa9076399751b36c475d81ac930dc3965e1de4b5aced4545e72f2e5fc91a",
+    "src/aarch64_one_shot.h": "af8a685c889d474ddf21cabe44ed940b15d86284ec571ddaad6ead24946fedc7",
     "src/chained/arithmetic.c": "78ce4aa494da693871fb54095867d586df774a4dc718a5a71cde0a3832c6737c",
     "src/chained/arithmetic.h": "22d6a01b34e8e7fbcff3ee2429359f2c7f9133ec240bc9ad6010c926e0b92328",
     "src/chained/bridge.c": "2eb8f97a5621345d64f2504b69e5e332d72b329972a195c69f76e1a0b2632ca6",
