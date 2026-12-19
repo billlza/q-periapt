@@ -166,7 +166,7 @@ peers because `Limits::max_live_keys` counts private key owners.
 | `Some(X25519Precomputation::Compact)` | Affine Niels points, eight entries scanned per row | 15,360 bytes |
 | `Some(X25519Precomputation::Full)` | Dalek fixed-base table, also selected by `peer.precompute_x25519()?` | 30,720 bytes |
 
-Compact uses another 10,240 bytes of temporary public field data during
+Compact uses another 5,120 bytes of temporary public field data during
 construction. One batch inversion reduces the stored table and saves a
 field multiplication per digit on each subsequent call.
 

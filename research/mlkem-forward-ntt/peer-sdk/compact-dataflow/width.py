@@ -3,7 +3,7 @@ import hashlib
 from pathlib import Path
 import sys
 
-SOURCE = "1333b80ee3d80e3740efe0da735dbf50cf5edacfe1d3db29c4ae29b843632c97"
+SOURCE = "03fa7b9ce20a5889977e09732965cf8cfd28dba2af2623a5ca82ebafa3e9a969"
 B = 1 << 51
 P = B**5 - 19
 TIGHT = B - 1 + 8192
@@ -36,11 +36,9 @@ def run(root):
     file = root / "crates/q-periapt-sdk/src/prepared/compact.rs"
     data = file.read_bytes()
     require(hashlib.sha256(data).hexdigest() == SOURCE, "review changed Compact source")
-    # The public coordinate reader masks off the sign bit. Every stored
-    # coordinate is either decoded or a product. Every add/sub consumes
-    # tight fields, including the sign change on normalized dxy.
-    # The setup products take loose Y±X and 2Z, or tight 2dT and
-    # previously reduced products. Each multiplication returns tight limbs.
+    # The public coordinate reader masks off the sign bit. During setup
+    # X and Y are tight and 2Z is a loose sum of tight coordinates.
+    # Prefixes, the reciprocal, x/2 and y/2 are products, hence tight.
     half = (B - 9, B - 1, B - 1, B - 1, B // 2 - 1)
     require(2 * sum(x * B**i for i, x in enumerate(half)) == P + 1, "affine identity")
     require(max(half) <= TIGHT, "affine identity limbs")
@@ -49,6 +47,12 @@ def run(root):
     require(loose < 4 * B and loose <= U64, "loose bound")
     require((1 << 64) + loose <= U128, "biased subtraction")
     require(2 * TIGHT <= U64, "addition")
+    # The reverse pass takes a sum and a difference of x/2 and y/2.
+    # A full scan selects one entry. The swap preserves the loose bound.
+    # Only the product dxy is negated, using a tight input to sub().
+    require(2 * TIGHT <= loose < 1 << 53, "2Z, 4d and mixed operands")
+    require(check(loose)[1] <= 8192, "loose by loose product closure")
+    require(check(TIGHT)[1] <= 8192, "half coordinate product closure")
     # In doubles(), xx, yy, zz and the fourth square are tight.
     # E subtracts H=xx+yy. F subtracts G=yy-xx with its 2p bias.
     # The left operands are a square and a doubled square.

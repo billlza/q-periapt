@@ -25,8 +25,11 @@ public point from dalek and recovers its coordinates by compressing two
 points in a batch. Translation by the order-four point (r,0) exposes rx
 in the second y-coordinate. The sign and curve equation are checked before
 installing the table. During setup the right operand has projective Niels
-coordinates Y-X, Y+X, 2Z and 2dT. A batch inversion divides all four by
-2Z to store (y-x)/2, (y+x)/2 and dxy with an implicit unit coordinate.
+coordinates Y-X, Y+X, 2Z and 2dT. The table temporarily stores X, Y
+and 2Z alongside a separate 5,120-byte array of prefix products.
+One batch inversion gives x/2 and y/2. Their difference and sum form
+the first two fields, and 4d times their product gives dxy. Only the
+first two fields may be loose. Their next arithmetic use is multiplication.
 The neutral entry is (1/2, 1/2, 0). Each of the 64 signed digits requires
 one full eight-entry scan and seven field multiplications. Negation swaps the
 first two fields and negates the last. Dalek remains locked for the public

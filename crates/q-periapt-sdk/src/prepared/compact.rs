@@ -305,7 +305,9 @@ impl Point {
     }
 }
 
-// After setup the fields are (y-x)/2, (y+x)/2 and dxy, all tight.
+// After setup the fields are (y-x)/2, (y+x)/2 and dxy. The first
+// two can be loose: selection and sign only mask or swap their limbs
+// before multiplication. Negation consumes the tight third field.
 #[derive(Clone, Copy)]
 pub(crate) struct Entry(F, F, F);
 
@@ -356,9 +358,10 @@ impl CompactTable {
         points
             .try_reserve_exact(ROWS * 8)
             .map_err(|_| Error::ResourceLimit)?;
-        // Temporary public denominators and exclusive prefix products.
-        let mut scales = Vec::new();
-        scales
+        // The third slot holds 2Z until the reverse pass. Only the
+        // exclusive prefix products require an extra allocation.
+        let mut prefixes = Vec::new();
+        prefixes
             .try_reserve_exact(ROWS * 8)
             .map_err(|_| Error::ResourceLimit)?;
         let mut product = ONE;
@@ -367,14 +370,12 @@ impl CompactTable {
             let mut multiple = base;
             let step = base.cached();
             for j in 0..8 {
-                let (entry, scale) = if j == 0 {
-                    step
-                } else {
+                if j != 0 {
                     multiple = multiple.plus_projective(&step);
-                    multiple.cached()
-                };
-                points.push(entry);
-                scales.push((scale, product));
+                }
+                let scale = multiple.z.add(multiple.z);
+                points.push(Entry(multiple.x, multiple.y, scale));
+                prefixes.push(product);
                 product = product.mul(scale);
             }
             if i + 1 < ROWS {
@@ -385,12 +386,15 @@ impl CompactTable {
         // In reverse, reciprocal is the inverse of the product through
         // the current entry. One inversion covers all 128 public points.
         let mut reciprocal = product.inverse();
-        for (entry, (scale, prefix)) in points.iter_mut().zip(scales).rev() {
+        let four_d = TWO_D.add(TWO_D);
+        for (entry, prefix) in points.iter_mut().zip(prefixes).rev() {
             let factor = reciprocal.mul(prefix);
-            reciprocal = reciprocal.mul(scale);
-            entry.0 = entry.0.mul(factor);
-            entry.1 = entry.1.mul(factor);
-            entry.2 = entry.2.mul(factor);
+            reciprocal = reciprocal.mul(entry.2);
+            // X/(2Z) = x/2 and Y/(2Z) = y/2. Recover dxy without
+            // storing either 2dT or a second array of denominators.
+            let x = entry.0.mul(factor);
+            let y = entry.1.mul(factor);
+            *entry = Entry(y.sub(x), y.add(x), x.mul(y).mul(four_d));
         }
         if reciprocal.bytes() != ONE.bytes() {
             return Err(Error::Backend);
@@ -502,6 +506,7 @@ fn compact_rows_match_repeated_addition() {
     use curve25519_dalek::constants::{ED25519_BASEPOINT_POINT, EIGHT_TORSION};
 
     assert_eq!(std::mem::size_of::<CompactRows>(), 15_360);
+    assert_eq!(std::mem::size_of::<[F; ROWS * 8]>(), 5_120);
     assert_eq!(HALF.add(HALF).mul(ONE).bytes(), ONE.bytes());
     for torsion in EIGHT_TORSION {
         for point in [torsion, ED25519_BASEPOINT_POINT + torsion] {
@@ -513,6 +518,13 @@ fn compact_rows_match_repeated_addition() {
                 for entry in row {
                     let actual = ID.plus(entry, ID.z);
                     let affine = Point::public(&expected).expect("public point");
+                    let dxy = affine.t.mul(TWO_D).mul(HALF);
+                    let mixed = entry.2;
+                    assert_eq!(mixed.bytes(), dxy.bytes());
+                    for value in [entry.0, entry.1] {
+                        assert!(value.0.iter().all(|&limb| limb < 1 << 53));
+                    }
+                    assert!(mixed.0.iter().all(|&limb| limb <= MASK + 8192));
                     assert_ne!(actual.z.bytes(), [0; 32]);
                     assert_eq!(actual.x.bytes(), affine.x.mul(actual.z).bytes());
                     assert_eq!(actual.y.bytes(), affine.y.mul(actual.z).bytes());
