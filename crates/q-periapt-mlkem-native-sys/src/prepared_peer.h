@@ -247,6 +247,64 @@ static unsigned qpn_collect_words(int16_t r[256], unsigned n,
 }
 
 #include <immintrin.h>
+
+/* AVX-512VL Keccak-f[1600] for the three public SHAKE128 streams
+ * and H(ek). Each vector has four 64-bit lanes in the existing layout.
+ * XOR3 uses truth table 0x96. Chi is x ^ (~y & z), truth table 0xd2.
+ * Keep this separate from the secret sampler and the baseline code. */
+__attribute__((target("avx2,avx512f,avx512vl"), noinline))
+static void qpn_public_permute_vl(uint64_t a[25][4])
+{
+    __m256i v[25];
+    mlk_memcpy(v, a, sizeof(v));
+    for (unsigned rnd = 0; rnd < 24; ++rnd) {
+#define QPN_XOR3(x,y,z) _mm256_ternarylogic_epi64((x), (y), (z), 0x96)
+#define QPN_PARITY(i) QPN_XOR3(QPN_XOR3(v[i], v[i+5], v[i+10]), v[i+15], v[i+20])
+        const __m256i c0 = QPN_PARITY(0), c1 = QPN_PARITY(1), c2 = QPN_PARITY(2);
+        const __m256i c3 = QPN_PARITY(3), c4 = QPN_PARITY(4);
+#undef QPN_PARITY
+#define QPN_THETA(i,l,r) do { \
+            const __m256i d = _mm256_rol_epi64(r, 1); \
+            v[i] = QPN_XOR3(v[i], l, d); \
+            v[i+5] = QPN_XOR3(v[i+5], l, d); \
+            v[i+10] = QPN_XOR3(v[i+10], l, d); \
+            v[i+15] = QPN_XOR3(v[i+15], l, d); \
+            v[i+20] = QPN_XOR3(v[i+20], l, d); \
+        } while (0)
+        QPN_THETA(0, c4, c1);
+        QPN_THETA(1, c0, c2);
+        QPN_THETA(2, c1, c3);
+        QPN_THETA(3, c2, c4);
+        QPN_THETA(4, c3, c0);
+#undef QPN_THETA
+#undef QPN_XOR3
+        /* Rho and pi in destination row order. */
+#define QPN_ROL(i,n) _mm256_rol_epi64(v[i], n)
+        const __m256i b[25] = {
+            v[0], QPN_ROL(6,44), QPN_ROL(12,43), QPN_ROL(18,21), QPN_ROL(24,14),
+            QPN_ROL(3,28), QPN_ROL(9,20), QPN_ROL(10,3), QPN_ROL(16,45), QPN_ROL(22,61),
+            QPN_ROL(1,1), QPN_ROL(7,6), QPN_ROL(13,25), QPN_ROL(19,8), QPN_ROL(20,18),
+            QPN_ROL(4,27), QPN_ROL(5,36), QPN_ROL(11,10), QPN_ROL(17,15), QPN_ROL(23,56),
+            QPN_ROL(2,62), QPN_ROL(8,55), QPN_ROL(14,39), QPN_ROL(15,41), QPN_ROL(21,2)
+        };
+#undef QPN_ROL
+#define QPN_CHI(i,x,y,z) v[i+x] = _mm256_ternarylogic_epi64(b[i+x], b[i+y], b[i+z], 0xd2)
+#define QPN_ROW(i) do { \
+            QPN_CHI(i,0,1,2); QPN_CHI(i,1,2,3); QPN_CHI(i,2,3,4); \
+            QPN_CHI(i,3,4,0); QPN_CHI(i,4,0,1); \
+        } while (0)
+        QPN_ROW(0);
+        QPN_ROW(5);
+        QPN_ROW(10);
+        QPN_ROW(15);
+        QPN_ROW(20);
+#undef QPN_ROW
+#undef QPN_CHI
+        v[0] = _mm256_xor_si256(v[0], _mm256_set1_epi64x((long long)qpn_piota[rnd]));
+    }
+    mlk_memcpy(a, v, sizeof(v));
+}
+
 /* Each public 8-bit acceptance mask indexes byte pairs in stream order.
  * Expand from high bit to low bit, prepending accepted pairs. If bit 0
  * is clear, append a zero to allow the empty mask in C99. At most seven
@@ -332,8 +390,7 @@ static inline unsigned qpn_collect_wide(int16_t r[256], unsigned n,
 /* build.rs sets this marker only for portable-one-shot on Linux x86-64
  * GNU without native dispatch. It does not imply CPU support for BMI. */
 #if defined(QPN_MLKEM_PEER_BMI)
-/* Both callers pass a constant. Only the AVX2 entry selects the wide
- * collector, after the existing runtime feature check. */
+/* Mode 0 is baseline, 1 uses AVX2 and 2 adds AVX-512VL for Keccak. */
 static inline __attribute__((always_inline)) void qpn_fill_public_mode(
     mlk_polymat *out, uint8_t digest[32], const uint8_t pk[1184], unsigned wide)
 #else
@@ -364,7 +421,11 @@ static void qpn_matrix_and_hash(mlk_polymat *out, uint8_t digest[32],
                 a[12][3] ^= 0x06u;
                 a[16][3] ^= UINT64_C(1) << 63;
             }
-            qpn_parallel_permute(a);
+#if defined(QPN_MLKEM_PEER_BMI)
+            if (wide == 2) qpn_public_permute_vl(a);
+            else
+#endif
+                qpn_parallel_permute(a);
             for (unsigned u = 0; u < 3; ++u) {
 #if defined(QPN_MLKEM_PEER_BMI)
                 int16_t *r = out->vec[row].vec[u].coeffs;
@@ -402,6 +463,21 @@ static void qpn_public_wide(mlk_polymat *out, uint8_t digest[32], const uint8_t 
     qpn_fill_public_mode(out, digest, pk, 1);
 }
 
+/* Only the permutation needs AVX-512. Keep the collector and the
+ * outer loop on AVX2, as in qpn_public_wide. */
+__attribute__((target("avx2"), noinline))
+static void qpn_public_vl(mlk_polymat *out, uint8_t digest[32], const uint8_t pk[1184])
+{
+    qpn_fill_public_mode(out, digest, pk, 2);
+}
+
+static inline int qpn_public_has_vl(void)
+{
+    return __builtin_cpu_supports("avx2") && __builtin_cpu_supports("avx512f") &&
+           __builtin_cpu_supports("avx512vl") && __builtin_cpu_supports("avx512dq") &&
+           __builtin_cpu_supports("ssse3") && __builtin_cpu_supports("sse4.1");
+}
+
 static inline __attribute__((always_inline)) void qpn_fill_public(
     mlk_polymat *out, uint8_t digest[32], const uint8_t pk[1184])
 {
@@ -410,6 +486,10 @@ static inline __attribute__((always_inline)) void qpn_fill_public(
 
 static void qpn_matrix_and_hash(mlk_polymat *out, uint8_t digest[32], const uint8_t pk[1184])
 {
+    if (qpn_public_has_vl()) {
+        qpn_public_vl(out, digest, pk);
+        return;
+    }
     if (__builtin_cpu_supports("avx2")) {
         qpn_public_wide(out, digest, pk);
         return;
@@ -860,6 +940,60 @@ static void qpn_peer_inverse_wide(mlk_polyvec *u, mlk_poly *v)
         qpn_peer_stage_sixteen(p, 128, 1, 0);
     }
 }
+
+/* Two consecutive groups of qpn_peer_dot_eight. For each pair, select
+ * the low and high halves of the even and odd dot products separately.
+ * The six signed products sum to at most 6*4095*32768 in magnitude.
+ * The correction has the same low half, so subtract only high halves.
+ * All three loads fit the row, with the last ending at 1024+480+32. */
+__attribute__((target("avx2"), always_inline))
+static inline void qpn_peer_dot_sixteen(int16_t dst[256], const unsigned char *a,
+                                         unsigned i, const __m256i e[3], const __m256i o[3])
+{
+    __m256i x, y, z;
+    mlk_memcpy(&x, a + 2*i, 32);
+    mlk_memcpy(&y, a + 512 + 2*i, 32);
+    mlk_memcpy(&z, a + 1024 + 2*i, 32);
+    const __m256i ev = _mm256_add_epi32(_mm256_madd_epi16(x, e[0]),
+        _mm256_add_epi32(_mm256_madd_epi16(y, e[1]), _mm256_madd_epi16(z, e[2])));
+    const __m256i od = _mm256_add_epi32(_mm256_madd_epi16(x, o[0]),
+        _mm256_add_epi32(_mm256_madd_epi16(y, o[1]), _mm256_madd_epi16(z, o[2])));
+    const __m256i lo = _mm256_blend_epi16(ev, _mm256_slli_epi32(od, 16), 0xaa);
+    const __m256i hi = _mm256_blend_epi16(_mm256_srli_epi32(ev, 16), od, 0xaa);
+    const __m256i t = _mm256_mullo_epi16(lo, _mm256_set1_epi16(-3327));
+    const __m256i value = _mm256_sub_epi16(hi, _mm256_mulhi_epi16(t, _mm256_set1_epi16(3329)));
+    mlk_memcpy(dst + i, &value, 32);
+}
+
+__attribute__((target("avx2"), noinline))
+static void qpn_peer_products_wide(mlk_polyvec *u, mlk_poly *v, const void *matrix,
+                                   const void *pk, const mlk_polyvec *r)
+{
+    const __m256i swap = _mm256_setr_epi8(
+        2,3,0,1,6,7,4,5,10,11,8,9,14,15,12,13,
+        2,3,0,1,6,7,4,5,10,11,8,9,14,15,12,13);
+    for (unsigned i = 0; i < 256; i += 16) {
+        /* One public root per four coefficients. Place +z and -z in
+         * the two odd positions, leaving the even positions unchanged. */
+        __m128i roots = _mm_setzero_si128();
+        mlk_memcpy(&roots, &mlk_zetas[64 + i/4], 8);
+        const __m256i dup = _mm256_shuffle_epi8(_mm256_cvtepu16_epi64(roots),
+            _mm256_setr_epi8(0,1,0,1,0,1,0,1,8,9,8,9,8,9,8,9,
+                             0,1,0,1,0,1,0,1,8,9,8,9,8,9,8,9));
+        const __m256i z = _mm256_sign_epi16(dup,
+            _mm256_setr_epi16(0,1,0,-1,0,1,0,-1,0,1,0,-1,0,1,0,-1));
+        __m256i e[3], o[3];
+        for (unsigned j = 0; j < 3; ++j) {
+            __m256i x;
+            mlk_memcpy(&x, &r->vec[j].coeffs[i], 32);
+            o[j] = _mm256_shuffle_epi8(x, swap);
+            e[j] = _mm256_blend_epi16(x, qpn_peer_sixteen(x, z), 0xaa);
+        }
+        for (unsigned j = 0; j < 3; ++j)
+            qpn_peer_dot_sixteen(u->vec[j].coeffs, (const unsigned char *)matrix + j*1536, i, e, o);
+        qpn_peer_dot_sixteen(v->coeffs, (const unsigned char *)pk, i, e, o);
+    }
+}
 #endif
 
 #if defined(QPN_PEER_SSE2)
@@ -1006,7 +1140,11 @@ static int qpn_peer_encrypt(uint8_t ct[1088], uint8_t ss[32],
     mlk_polyvec_ntt(&w.r);
 #endif
 #if defined(QPN_PEER_SSE2) || defined(QPN_PEER_NEON)
-    qpn_peer_products(&w.u, &w.v, matrix, public_vector, &w.r);
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+    if (wide) qpn_peer_products_wide(&w.u, &w.v, matrix, public_vector, &w.r);
+    else
+#endif
+        qpn_peer_products(&w.u, &w.v, matrix, public_vector, &w.r);
 #else
     mlk_polyvec_mulcache_compute(&w.cache, &w.r);
     MLK_ADD_PARAM_SET(mlk_matvec_mul)(&w.u, matrix, &w.r, &w.cache);
