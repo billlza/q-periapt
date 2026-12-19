@@ -139,7 +139,7 @@ the shipped path:
 - **SLH-DSA** (FIPS 205) via `fips205 0.5.0`, **off by default** behind the
   `slh-dsa` feature. The former `pqcrypto-hqc`/PQClean dependencies and `hqc` feature
   are removed rather than advisory-suppressed. `research/hqc-fips207-candidate`
-  separately exercises RustCrypto `hqc-kem 0.1.0-rc.0` against the HQC v5 /
+  separately exercises RustCrypto `hqc-kem 0.1.0-rc.2` against the HQC v5 /
   prospective FIPS-207 draft candidate. The crate says it tracks an IPD, but as of
   2026-07-12 the official FIPS 207 IPD is unavailable and NIST says it is coming soon.
   That crate is `publish = false`, has no public suite

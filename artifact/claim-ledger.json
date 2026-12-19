@@ -538,7 +538,7 @@
           "research/hqc-fips207-candidate/scripts/verify.sh"
         ]
       },
-      "boundary": "The publish=false nested workspace pins hqc-kem 0.1.0-rc.0 and tests strict deterministic adapters for HQC-128/192/256 under ContextBound while rejecting CompatXWing. It has no production dependency edge, ABI export, policy identifier, or suite code; retired code 3 remains a tombstone. The upstream crate describes itself as tracking FIPS 207, but as of 2026-07-12 the official NIST FIPS 207 IPD endpoint is unavailable and NIST still calls the standard forthcoming. Dependency audit, cross-target compilation, deterministic round trips, and corrupt-ciphertext implicit rejection are research diagnostics, not official KAT reproduction, constant-time proof, interoperability, final-wire stability, FIPS validation, or production readiness."
+      "boundary": "The publish=false nested workspace pins hqc-kem 0.1.0-rc.2 and tests strict deterministic adapters for HQC-128/192/256 under ContextBound while rejecting CompatXWing. It has no production dependency edge, ABI export, policy identifier, or suite code; retired code 3 remains a tombstone. The upstream crate describes itself as tracking FIPS 207, but as of 2026-07-12 the official NIST FIPS 207 IPD endpoint is unavailable and NIST still calls the standard forthcoming. Dependency audit, cross-target compilation, deterministic round trips, and corrupt-ciphertext implicit rejection are research diagnostics, not official KAT reproduction, constant-time proof, interoperability, final-wire stability, FIPS validation, or production readiness."
     },
     {
       "id": "DEPENDENCY-AUDIT-CLEAN",

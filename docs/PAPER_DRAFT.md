@@ -297,7 +297,7 @@ raw-schema-v5/proof-schema-v8 run under budget schema v10.
 
 The PQClean-HQC dependency/runtime path has since been removed; numeric suite code `3`
 is a permanent tombstone. `research/hqc-fips207-candidate` is a standalone
-`publish = false` RustCrypto `hqc-kem 0.1.0-rc.0` HQC-v5/FIPS-207-draft shadow with no ABI or
+`publish = false` RustCrypto `hqc-kem 0.1.0-rc.2` HQC-v5/FIPS-207-draft shadow with no ABI or
 product-suite identity. Upstream says it tracks an IPD, but as of 2026-07-12 NIST
 still says FIPS 207 is coming soon and no official IPD is retrievable; freezing the
 eventual official text is a promotion gate. The earlier provider migration to

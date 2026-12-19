@@ -421,7 +421,7 @@ HQC is deliberately outside that graph. The old `Hqc128/192/256` and `HqcAsKem`
 PQClean adapter was removed, along with the `hqc` feature. It had a known timing leak,
 three unmaintained dependency advisories, pre-FIPS207 sizes/semantics, and no mapped
 C2PRI/API proof. The independent `research/hqc-fips207-candidate` crate evaluates
-RustCrypto `hqc-kem 0.1.0-rc.0` for the HQC v5 / prospective FIPS-207 draft candidate.
+RustCrypto `hqc-kem 0.1.0-rc.2` for the HQC v5 / prospective FIPS-207 draft candidate.
 The upstream crate describes itself as tracking an IPD, but as of 2026-07-12 the official
 FIPS 207 IPD is not publicly retrievable and NIST still labels it coming soon. The crate is
 `publish = false`, owns no public `HybridSuite` variant or numeric code, does not enter

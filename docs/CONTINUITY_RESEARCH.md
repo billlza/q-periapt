@@ -719,7 +719,7 @@ cursors, UKS/KCI, FS/PCS, and session-level rejection availability remain open.
 
 The former local HQC/PQClean backend has been removed from the Continuity and product
 shipping graphs. Suite code `3` is a permanent tombstone, not an agility slot to recycle.
-The isolated `publish = false` RustCrypto `hqc-kem 0.1.0-rc.0`
+The isolated `publish = false` RustCrypto `hqc-kem 0.1.0-rc.2`
 HQC-v5/FIPS-207-draft shadow
 may inform future comparisons, but it has no ABI/suite identity and cannot enter a
 Continuity construction without a final-standard decision, maintained/audited binary-CT

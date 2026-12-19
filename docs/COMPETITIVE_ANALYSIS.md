@@ -194,7 +194,7 @@ known timing-leaky, and unmaintained; it has now been removed from the publishab
 runtime-suite graph rather than carried as a hedge. Its 193/22,849 Memcheck counts are
 historical older-source evidence, not the current CT gate. The live gate uses a synthetic
 planted secret-indexed leak as its non-vacuity control. The standalone `publish = false`
-RustCrypto `hqc-kem 0.1.0-rc.0` HQC-v5/FIPS-207-draft shadow is useful for format/performance/
+RustCrypto `hqc-kem 0.1.0-rc.2` HQC-v5/FIPS-207-draft shadow is useful for format/performance/
 correctness research only and owns no suite code or ABI. NIST’s
 [HQC selection announcement](https://csrc.nist.gov/News/2025/hqc-announced-as-a-4th-round-selection)
 does not turn an RC into a production implementation. The crate says it tracks an IPD,

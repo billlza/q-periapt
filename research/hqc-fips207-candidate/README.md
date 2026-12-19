@@ -1,8 +1,12 @@
 # HQC v5 / FIPS 207 draft-candidate shadow lane
 
 This directory is an isolated, `publish = false`, `no_std` research workspace
-for evaluating `hqc-kem = 0.1.0-rc.0`. It is intentionally outside the root
+for evaluating `hqc-kem = 0.1.0-rc.2`. It is intentionally outside the root
 Cargo workspace and has its own `Cargo.lock`.
+
+The `rc.0` suffix in `CANDIDATE_FAMILY_ID` preserves the original research
+label. Use this workspace’s [manifest](Cargo.toml) and [lockfile](Cargo.lock)
+to identify the dependency version for a given revision.
 
 The upstream crate describes itself as implementing FIPS 207 and its v5
 candidate. That wording is an upstream tracking claim, not official publication
@@ -47,7 +51,7 @@ is one way only:
 ```text
 q-periapt-hqc-fips207-candidate
   -> q-periapt-core (production trait/error contract)
-  -> hqc-kem 0.1.0-rc.0 (candidate primitive)
+  -> hqc-kem 0.1.0-rc.2 (candidate primitive)
   -> q-periapt-kem (dev-only profile/combiner contract tests)
 ```
 
@@ -68,5 +72,6 @@ bash research/hqc-fips207-candidate/scripts/verify.sh
 The script fails if formatting, Clippy, tests, documentation, dependency audit,
 host build, or any installed cross-target build fails. It explicitly reports
 cross targets that are not installed; a missing target is not reported as a
-successful build. MSRV is pinned in `Cargo.toml` to Rust 1.85 and is checked when
-the `1.85` toolchain is installed.
+successful build. The manifest declares Rust 1.90 as the minimum version. The
+script runs the locked library check with an installed `1.90` or `1.90.0`
+toolchain and reports a skipped check if neither is available.

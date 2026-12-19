@@ -35,9 +35,17 @@ cargo audit --deny warnings
 echo "[gate] cargo build --locked --lib"
 cargo build --locked --lib
 
-if rustup toolchain list | grep -Eq '^1\.85(-|\s)'; then
-  echo "[gate] cargo +1.90 check --locked --lib"
-  cargo +1.90 check --locked --lib
+toolchains="$(rustup toolchain list)"
+msrv=""
+while read -r name _; do
+  if [[ "${name}" =~ ^1\.90(\.0)?(-|$) ]]; then
+    msrv="${name}"
+    break
+  fi
+done <<< "${toolchains}"
+if [[ -n "${msrv}" ]]; then
+  echo "[gate] cargo +${msrv} check --locked --lib"
+  cargo "+${msrv}" check --locked --lib
 else
   echo "[not-run] MSRV toolchain 1.90 is not installed"
 fi
