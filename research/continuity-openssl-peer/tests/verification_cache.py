@@ -267,10 +267,11 @@ class VerificationChecks(unittest.TestCase):
             self.assertIsNone(client.signer)
 
     def test_cli_admits_provider_before_scope_and_closes_it_after_owner_error(self):
-        session = os.urandom(32); scopes = []
+        # Force a leading '-' in the base64url ID so option parsing is exercised on every run.
+        session = b'\xf8' + os.urandom(31); scopes = []
         argv = ['--provider-root', str(fixture.args.provider_root), '--directory', str(fixture.args.private_output),
                 '--client-id', os.urandom(32).hex(), '--key-file', str(fixture.args.private_output / 'unused-key'),
-                'next', '--session', fixture.b64(session)]
+                'next', '--session=' + fixture.b64(session)]
         bad_provider = argv.copy(); bad_provider[1] = str(fixture.args.private_output / 'absent-provider')
         with patch.object(implementation, 'verification_scope', wraps=verification_scope) as scope:
             with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
