@@ -1,14 +1,14 @@
-name: Qualify Ice Lake on GCC 11.4 and compare Clang 18 across hosts
+name: Remeasure 8370C with the exact Ubuntu 22.04 GCC 11.4 build
 on:
   push:
-    branches: [research/030-icelake-clang18-859850f7]
+    branches: [research/030-jammy-8370c-859850f7]
 permissions:
   contents: read
 jobs:
   paired:
     strategy:
       fail-fast: false
-      max-parallel: 5
+      max-parallel: 3
       matrix:
         include:
           - host: ubuntu-22.04
@@ -51,21 +51,6 @@ jobs:
             replica: 11
             baseline: 3c18977a0661d449d45ab868d57b6d7f2a1feece
             candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
-          - host: ubuntu-24.04
-            cc: clang-18
-            replica: 1
-            baseline: 0b3908d9f157224c795edb599a6f92fc9084ca32
-            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
-          - host: ubuntu-24.04
-            cc: clang-18
-            replica: 2
-            baseline: 0b3908d9f157224c795edb599a6f92fc9084ca32
-            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
-          - host: ubuntu-24.04
-            cc: clang-18
-            replica: 3
-            baseline: 0b3908d9f157224c795edb599a6f92fc9084ca32
-            candidate: 859850f7b10f5c17c25c0c8d7b6b41003521334f
     runs-on: ${{ matrix.host }}
     timeout-minutes: 45
     env:
@@ -93,18 +78,33 @@ jobs:
               compiler=13.3.0 ;;
             *) exit 1 ;;
           esac
+          version='11.4.0-1ubuntu1~22.04.4'
           if grep -Eiq "$pattern" <<< "$model" && [[ "${{ matrix.host }}" = ubuntu-24.04 ]]; then
-            if ! command -v gcc-11 >/dev/null; then
-              sudo apt-get -o Acquire::Retries=3 update
-              sudo apt-get -o Acquire::Retries=3 install --no-install-recommends -y gcc-11
-            fi
+            # Keep the Noble system untouched. Extract only the Jammy tools
+            # authenticated by Ubuntu's signed package index into scratch.
+            tools="$RUNNER_TEMP/jammy"
+            mkdir -p "$tools/lists/partial" "$tools/root"
+            cd "$tools"
+            echo 'deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://archive.ubuntu.com/ubuntu jammy-updates main' > jammy.list
+            opts=(-o Dir::Etc::sourcelist="$tools/jammy.list" -o Dir::Etc::sourceparts=-
+                  -o Dir::State::lists="$tools/lists" -o APT::Get::List-Cleanup=0 -o Acquire::Retries=3)
+            apt-get "${opts[@]}" -o APT::Update::Error-Mode=any update
+            apt-get "${opts[@]}" download "gcc-11=$version" "cpp-11=$version" "libgcc-11-dev=$version"
+            for file in *.deb; do
+              test "$(dpkg-deb -f "$file" Version)" = "$version"
+              dpkg-deb -x "$file" root
+            done
+            export PATH="$tools/root/usr/bin:$PATH"
+            echo "$tools/root/usr/bin" >> "$GITHUB_PATH"
             COMPILER=gcc-11
             echo "COMPILER=$COMPILER" >> "$GITHUB_ENV"
+            printf 'int main(void) {return 0;}\n' | "$COMPILER" -x c - -o check
+            ./check
           fi
           actual=$("$COMPILER" -dumpfullversion)
           test -n "$actual"
           printf 'Host %s, compiler %s, expected compiler %s\n' "$model" "$actual" "$compiler" >> "$GITHUB_STEP_SUMMARY"
-          if [[ "$actual" = "$compiler" ]] && grep -Eiq "$pattern" <<< "$model"; then
+          if [[ "$actual" = "$compiler" ]] && "$COMPILER" --version | grep -Fq "$version" && grep -Eiq "$pattern" <<< "$model"; then
             echo "compiler=$compiler" >> "$GITHUB_OUTPUT"
             selected=yes
             echo selected=yes >> "$GITHUB_OUTPUT"
@@ -200,6 +200,7 @@ jobs:
             export CC_x86_64_unknown_linux_gnu="$COMPILER"
           fi
           "$COMPILER" --version > "$o/cc.txt"
+          grep -Fq "11.4.0-1ubuntu1~22.04.4" "$o/cc.txt"
           case "${{ matrix.host }}" in
             ubuntu-22.04) test "$("$COMPILER" -dumpfullversion)" = 11.4.0 ;;
             ubuntu-24.04)
@@ -358,7 +359,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always() && (matrix.replica <= 3 || steps.cpu.outputs.selected == 'yes')
         with:
-          name: matched-${{ matrix.cc }}-${{ matrix.replica }}
+          name: ice-jammy-${{ matrix.cc }}-${{ matrix.replica }}
           path: ${{ runner.temp }}/results
           retention-days: 90
           if-no-files-found: error
