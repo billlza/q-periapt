@@ -1,7 +1,7 @@
 name: Compare portable public SHA3 pairs on AArch64 Linux musl
 on:
   push:
-    branches: [research/030-musl-sha3-pairs-6c3fffd2]
+    branches: [research/030-musl-sha3-archives-6c3fffd2]
 permissions:
   contents: read
 jobs:

@@ -68,7 +68,7 @@ PY
     done
   fi
   shopt -s nullglob
-  archives=("$CARGO_TARGET_DIR"/release/build/q-periapt-mlkem-native-sys-*/out/libq_periapt_mlkem_native.a)
+  archives=("$CARGO_TARGET_DIR/$CARGO_BUILD_TARGET"/release/build/q-periapt-mlkem-native-sys-*/out/libq_periapt_mlkem_native.a)
   test "${#archives[@]}" -gt 0
   lib=crates/q-periapt-mlkem-native-sys
   for archive in "${archives[@]}"; do
