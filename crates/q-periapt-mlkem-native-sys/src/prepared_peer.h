@@ -26,12 +26,56 @@ static inline unsigned qpn_public_accept(unsigned x)
 #endif
 }
 
+#if defined(QPN_PEER_NEON) || (defined(QPN_PEER_SSE2) && defined(QPN_MLKEM_PEER_BMI))
+/* Each public 8-bit acceptance mask indexes byte pairs in stream order.
+ * Expand from high bit to low bit, prepending accepted pairs. If bit 0
+ * is clear, append a zero to allow the empty mask in C99. At most seven
+ * pairs precede that zero. The caller only uses the accepted prefix. */
+#define QPN_IDX1(...) {__VA_ARGS__ 0}, {0,1,__VA_ARGS__}
+#define QPN_IDX2(...) QPN_IDX1(__VA_ARGS__), QPN_IDX1(2,3,__VA_ARGS__)
+#define QPN_IDX3(...) QPN_IDX2(__VA_ARGS__), QPN_IDX2(4,5,__VA_ARGS__)
+#define QPN_IDX4(...) QPN_IDX3(__VA_ARGS__), QPN_IDX3(6,7,__VA_ARGS__)
+#define QPN_IDX5(...) QPN_IDX4(__VA_ARGS__), QPN_IDX4(8,9,__VA_ARGS__)
+#define QPN_IDX6(...) QPN_IDX5(__VA_ARGS__), QPN_IDX5(10,11,__VA_ARGS__)
+#define QPN_IDX7(...) QPN_IDX6(__VA_ARGS__), QPN_IDX6(12,13,__VA_ARGS__)
+static const uint8_t qpn_pack_index[256][16] = {QPN_IDX7(), QPN_IDX7(14,15,)};
+#undef QPN_IDX7
+#undef QPN_IDX6
+#undef QPN_IDX5
+#undef QPN_IDX4
+#undef QPN_IDX3
+#undef QPN_IDX2
+#undef QPN_IDX1
+#endif
+
 /* Public SHAKE128 matrix expansion for one-shot and prepared ML-KEM-768.
  * Eight consecutive candidates can write at most eight coefficients.
  * A rejected value is overwritten at the next store. Only the accepted
  * prefix is consumed. No secret or secret-dependent index enters here. */
 static unsigned qpn_collect_public(int16_t r[256], unsigned n, const uint8_t *s, unsigned bytes)
 {
+#if defined(QPN_PEER_NEON)
+    /* Two overlapping loads cover exactly twelve bytes. For each accepted
+     * 12-bit coefficient, add 256 plus its lane bit. The low byte indexes
+     * the same public shuffle as AVX2 and the high byte gives the count.
+     * The mask and write offset depend only on the public seed. */
+    const uint8x16_t order = {0,1,1,2,3,4,4,5,10,11,11,12,13,14,14,15};
+    const int16x8_t shift = {0,-4,0,-4,0,-4,0,-4};
+    const uint16x8_t weights = {257,258,260,264,272,288,320,384};
+    while (bytes >= 12u && n <= 248u) {
+        const uint8x16_t input = vcombine_u8(vld1_u8(s), vld1_u8(s + 4));
+        const uint16x8_t pairs = vreinterpretq_u16_u8(vqtbl1q_u8(input, order));
+        const uint16x8_t x = vandq_u16(vshlq_u16(pairs, shift), vdupq_n_u16(4095));
+        const uint16x8_t keep = vcltq_u16(x, vdupq_n_u16(3329));
+        const unsigned code = vaddvq_u16(vandq_u16(keep, weights));
+        const uint8x16_t shuffle = vld1q_u8(qpn_pack_index[code & 255u]);
+        const uint8x16_t packed = vqtbl1q_u8(vreinterpretq_u8_u16(x), shuffle);
+        mlk_memcpy(r + n, &packed, 16);
+        n += code >> 8;
+        s += 12;
+        bytes -= 12;
+    }
+#else
     while (bytes >= 12u && n <= 248u) {
         /* Two overlapping, unaligned-safe loads span exactly 12 bytes.
          * The first load supplies bits 0..47, the second bits 48..95. */
@@ -76,6 +120,7 @@ static unsigned qpn_collect_public(int16_t r[256], unsigned n, const uint8_t *s,
         s += 12;
         bytes -= 12;
     }
+#endif
     while (bytes >= 3 && n < 256) {
         unsigned a = (unsigned)s[0] | (((unsigned)s[1] & 15u) << 8);
         unsigned b = ((unsigned)s[1] >> 4) | ((unsigned)s[2] << 4);
@@ -304,26 +349,6 @@ static void qpn_public_permute_vl(uint64_t a[25][4])
     }
     mlk_memcpy(a, v, sizeof(v));
 }
-
-/* Each public 8-bit acceptance mask indexes byte pairs in stream order.
- * Expand from high bit to low bit, prepending accepted pairs. If bit 0
- * is clear, append a zero to allow the empty mask in C99. At most seven
- * pairs precede that zero. The caller only uses the accepted prefix. */
-#define QPN_IDX1(...) {__VA_ARGS__ 0}, {0,1,__VA_ARGS__}
-#define QPN_IDX2(...) QPN_IDX1(__VA_ARGS__), QPN_IDX1(2,3,__VA_ARGS__)
-#define QPN_IDX3(...) QPN_IDX2(__VA_ARGS__), QPN_IDX2(4,5,__VA_ARGS__)
-#define QPN_IDX4(...) QPN_IDX3(__VA_ARGS__), QPN_IDX3(6,7,__VA_ARGS__)
-#define QPN_IDX5(...) QPN_IDX4(__VA_ARGS__), QPN_IDX4(8,9,__VA_ARGS__)
-#define QPN_IDX6(...) QPN_IDX5(__VA_ARGS__), QPN_IDX5(10,11,__VA_ARGS__)
-#define QPN_IDX7(...) QPN_IDX6(__VA_ARGS__), QPN_IDX6(12,13,__VA_ARGS__)
-static const uint8_t qpn_pack_index[256][16] = {QPN_IDX7(), QPN_IDX7(14,15,)};
-#undef QPN_IDX7
-#undef QPN_IDX6
-#undef QPN_IDX5
-#undef QPN_IDX4
-#undef QPN_IDX3
-#undef QPN_IDX2
-#undef QPN_IDX1
 
 /* Avoid assuming a separate CPU feature for population counts. */
 #define QPN_COUNT2(n) n, n+1, n+1, n+2
@@ -555,7 +580,28 @@ static void qpn_public_matrix(mlk_polymat *out, const uint8_t rho[32])
 static int qpn_public_expand(mlk_polymat *matrix, mlk_polyvec *public_vector,
                              uint8_t digest[32], const uint8_t pk[1184])
 {
-#if defined(QPN_BATCH_PUBLIC_MATRIX) && !defined(__clang__)
+#if defined(QPN_PEER_NEON)
+    uint16x8_t high = vdupq_n_u16(0);
+
+    /* Each 24-byte read gives eight triples. Deinterleave their two 12-bit
+     * coefficients and restore the original even/odd order on store. The
+     * last read ends at byte 1151, immediately before the public seed. */
+    for (unsigned i = 0; i < 3; ++i) {
+        for (unsigned j = 0; j < 256; j += 16) {
+            const uint8x8x3_t b = vld3_u8(pk + 384 * i + 3 * (j / 2));
+            const uint16x8_t middle = vmovl_u8(b.val[1]);
+            const uint16x8_t even = vandq_u16(
+                vorrq_u16(vmovl_u8(b.val[0]), vshlq_n_u16(middle, 8)), vdupq_n_u16(4095));
+            const uint16x8_t odd = vorrq_u16(vshrq_n_u16(middle, 4), vshll_n_u8(b.val[2], 4));
+            int16x8x2_t pair;
+            pair.val[0] = vreinterpretq_s16_u16(even);
+            pair.val[1] = vreinterpretq_s16_u16(odd);
+            vst2q_s16(public_vector->vec[i].coeffs + j, pair);
+            high = vmaxq_u16(high, vmaxq_u16(even, odd));
+        }
+    }
+    if (vmaxvq_u16(high) >= 3329) return MLK_ERR_INVALID_PK;
+#elif defined(QPN_BATCH_PUBLIC_MATRIX) && !defined(__clang__)
     /* Unpack four 12-bit public coefficients into four 16-bit lanes.
      * Separate the two 24-bit pairs, then the two values per pair.
      * Adding 4096 - 3329 = 767 in each lane cannot carry out of its
