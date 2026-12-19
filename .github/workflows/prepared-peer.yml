@@ -189,12 +189,13 @@ jobs:
         run: |
           set -euo pipefail
           export RUSTFLAGS='--cfg qperiapt_performance_evidence'
+          sh artifact/python-run.sh research/mlkem-forward-ntt/peer-sdk/test_setup_replay.py
           for variant in compact full; do
             export QP_TABLE="$variant"
             for seed in 203040 203041; do
               QP_PUBLIC_ORDER=$seed cargo test --locked --release -p q-periapt-sdk --features prepared-peer --lib tests::prepared_peer_measurements -- --exact --nocapture | tee "$RUNNER_TEMP/results/$variant-$seed.log"
             done
-            sh artifact/python-run.sh research/mlkem-forward-ntt/peer-sdk/replay.py "$RUNNER_TEMP/results/$variant" | tee "$RUNNER_TEMP/results/$variant-summary.txt"
+            sh artifact/python-run.sh research/mlkem-forward-ntt/peer-sdk/replay.py "$RUNNER_TEMP/results/$variant" --runner "${{ matrix.runner }}" | tee "$RUNNER_TEMP/results/$variant-summary.txt"
           done
       - name: Verify the release API path and compare independent ML-KEM providers
         run: bash research/mlkem-forward-ntt/peer-sdk/provider-comparison/run.sh

@@ -202,12 +202,144 @@ static void qpn_scalar_permute(uint64_t a[25])
 #endif
 
 #if defined(QPN_BATCH_PUBLIC_MATRIX)
+#if defined(QPN_MLKEM_PEER_BMI)
+/* Consume the low 48 bits as four public candidates. The caller
+ * reserves space for all four stores, even if every value is accepted. */
+static inline unsigned qpn_collect_four(int16_t r[256], unsigned n, uint64_t w)
+{
+    const unsigned x0 = (unsigned)w & 4095u;
+    r[n] = (int16_t)x0;
+    n += qpn_public_accept(x0);
+    const unsigned x1 = (unsigned)(w >> 12) & 4095u;
+    r[n] = (int16_t)x1;
+    n += qpn_public_accept(x1);
+    const unsigned x2 = (unsigned)(w >> 24) & 4095u;
+    r[n] = (int16_t)x2;
+    n += qpn_public_accept(x2);
+    const unsigned x3 = (unsigned)(w >> 36) & 4095u;
+    r[n] = (int16_t)x3;
+    n += qpn_public_accept(x3);
+    return n;
+}
+
+/* Each SHAKE128 rate block has seven groups of three 64-bit words.
+ * Read one public lane in place. The four 48-bit windows span bits
+ * 0..47, 48..95, 96..143 and 144..191 of a group in stream order.
+ * At most 16 coefficients are written per group. Near the end, use
+ * the bounded byte collector for each remaining group until full. */
+__attribute__((noinline))
+static unsigned qpn_collect_words(int16_t r[256], unsigned n,
+                                  uint64_t a[25][4], unsigned u)
+{
+    unsigned j = 0;
+    for (; j < 21 && n <= 240; j += 3) {
+        const uint64_t x = a[j][u], y = a[j + 1][u], z = a[j + 2][u];
+        n = qpn_collect_four(r, n, x);
+        n = qpn_collect_four(r, n, (x >> 48) | (y << 16));
+        n = qpn_collect_four(r, n, (y >> 32) | (z << 32));
+        n = qpn_collect_four(r, n, z >> 16);
+    }
+    for (; j < 21 && n < 256; j += 3) {
+        const uint64_t tail[3] = {a[j][u], a[j + 1][u], a[j + 2][u]};
+        n = qpn_collect_public(r, n, (const uint8_t *)tail, sizeof(tail));
+    }
+    return n;
+}
+
+#include <immintrin.h>
+/* Each public 8-bit acceptance mask indexes byte pairs in stream order.
+ * Expand from high bit to low bit, prepending accepted pairs. If bit 0
+ * is clear, append a zero to allow the empty mask in C99. At most seven
+ * pairs precede that zero. The caller only uses the accepted prefix. */
+#define QPN_IDX1(...) {__VA_ARGS__ 0}, {0,1,__VA_ARGS__}
+#define QPN_IDX2(...) QPN_IDX1(__VA_ARGS__), QPN_IDX1(2,3,__VA_ARGS__)
+#define QPN_IDX3(...) QPN_IDX2(__VA_ARGS__), QPN_IDX2(4,5,__VA_ARGS__)
+#define QPN_IDX4(...) QPN_IDX3(__VA_ARGS__), QPN_IDX3(6,7,__VA_ARGS__)
+#define QPN_IDX5(...) QPN_IDX4(__VA_ARGS__), QPN_IDX4(8,9,__VA_ARGS__)
+#define QPN_IDX6(...) QPN_IDX5(__VA_ARGS__), QPN_IDX5(10,11,__VA_ARGS__)
+#define QPN_IDX7(...) QPN_IDX6(__VA_ARGS__), QPN_IDX6(12,13,__VA_ARGS__)
+static const uint8_t qpn_pack_index[256][16] = {QPN_IDX7(), QPN_IDX7(14,15,)};
+#undef QPN_IDX7
+#undef QPN_IDX6
+#undef QPN_IDX5
+#undef QPN_IDX4
+#undef QPN_IDX3
+#undef QPN_IDX2
+#undef QPN_IDX1
+
+/* Avoid assuming a separate CPU feature for population counts. */
+#define QPN_COUNT2(n) n, n+1, n+1, n+2
+#define QPN_COUNT4(n) QPN_COUNT2(n), QPN_COUNT2(n+1), QPN_COUNT2(n+1), QPN_COUNT2(n+2)
+#define QPN_COUNT6(n) QPN_COUNT4(n), QPN_COUNT4(n+1), QPN_COUNT4(n+1), QPN_COUNT4(n+2)
+static const uint8_t qpn_pack_size[256] = {
+    QPN_COUNT6(0), QPN_COUNT6(1), QPN_COUNT6(1), QPN_COUNT6(2)
+};
+#undef QPN_COUNT6
+#undef QPN_COUNT4
+#undef QPN_COUNT2
+
+/* For each 24-byte group, the two overlapping 16-byte halves cover
+ * bytes 0..11 and 12..23 respectively. The shuffled adjacent byte
+ * pairs contain alternating low and high 12-bit values. Compact each
+ * half in order using the public acceptance mask. Both stores fit
+ * when n <= 240. Near the end, copy only the bounded prefix.
+ * Table addresses and output offsets depend on public rho only. */
+__attribute__((target("avx2")))
+static inline unsigned qpn_collect_wide(int16_t r[256], unsigned n,
+                                        uint64_t a[25][4], unsigned u)
+{
+    const __m256i sel = _mm256_setr_epi8(
+        0,1,1,2,3,4,4,5,6,7,7,8,9,10,10,11,
+        4,5,5,6,7,8,8,9,10,11,11,12,13,14,14,15);
+    for (unsigned j = 0; j < 21 && n < 256; j += 3) {
+        const __m256i src = _mm256_setr_epi64x((long long)a[j][u],
+            (long long)a[j + 1][u], (long long)a[j + 1][u], (long long)a[j + 2][u]);
+        const __m256i pairs = _mm256_shuffle_epi8(src, sel);
+        const __m256i lanes = _mm256_blend_epi16(pairs, _mm256_srli_epi16(pairs, 4), 0xaa);
+        const __m256i values = _mm256_and_si256(lanes, _mm256_set1_epi16(4095));
+        const __m256i keep = _mm256_cmpgt_epi16(_mm256_set1_epi16(3329), values);
+        const __m128i bits = _mm_packs_epi16(_mm256_castsi256_si128(keep),
+                                             _mm256_extracti128_si256(keep, 1));
+        const unsigned mask = (unsigned)_mm_movemask_epi8(bits);
+        const unsigned lo = mask & 255u, hi = mask >> 8;
+        __m128i l, h;
+        mlk_memcpy(&l, qpn_pack_index[lo], 16);
+        mlk_memcpy(&h, qpn_pack_index[hi], 16);
+        l = _mm_shuffle_epi8(_mm256_castsi256_si128(values), l);
+        h = _mm_shuffle_epi8(_mm256_extracti128_si256(values, 1), h);
+        const unsigned left = qpn_pack_size[lo], count = left + qpn_pack_size[hi];
+        if (n <= 240) {
+            mlk_memcpy(r + n, &l, 16);
+            mlk_memcpy(r + n + left, &h, 16);
+            n += count;
+        } else {
+            int16_t tail[16];
+            const unsigned take = count < 256 - n ? count : 256 - n;
+            mlk_memcpy(tail, &l, 16);
+            mlk_memcpy(tail + left, &h, 16);
+            mlk_memcpy(r + n, tail, sizeof(*tail) * take);
+            n += take;
+        }
+    }
+    return n;
+}
+#endif
+
 /* Each row needs three SHAKE128 permutations per polynomial before
  * rejection tails. The fourth stream computes H(ek) in input order:
  * SHA3-256 on 1184 bytes takes eight full rate blocks and one last
  * 96-byte fragment. Carry that state between rows, never between keys. */
+/* build.rs sets this marker only for portable-one-shot on Linux x86-64
+ * GNU without native dispatch. It does not imply CPU support for BMI. */
+#if defined(QPN_MLKEM_PEER_BMI)
+/* Both callers pass a constant. Only the AVX2 entry selects the wide
+ * collector, after the existing runtime feature check. */
+static inline __attribute__((always_inline)) void qpn_fill_public_mode(
+    mlk_polymat *out, uint8_t digest[32], const uint8_t pk[1184], unsigned wide)
+#else
 static void qpn_matrix_and_hash(mlk_polymat *out, uint8_t digest[32],
                                 const uint8_t pk[1184])
+#endif
 {
     MLK_ALIGN uint64_t state[25];
     MLK_ALIGN uint64_t a[25][4] = {{0}};
@@ -234,9 +366,15 @@ static void qpn_matrix_and_hash(mlk_polymat *out, uint8_t digest[32],
             }
             qpn_parallel_permute(a);
             for (unsigned u = 0; u < 3; ++u) {
+#if defined(QPN_MLKEM_PEER_BMI)
+                int16_t *r = out->vec[row].vec[u].coeffs;
+                used[u] = wide ? qpn_collect_wide(r, used[u], a, u)
+                               : qpn_collect_words(r, used[u], a, u);
+#else
                 for (unsigned j = 0; j < 21; ++j) state[j] = a[j][u];
                 used[u] = qpn_collect_public(out->vec[row].vec[u].coeffs, used[u],
                                              (const uint8_t *)state, MLK_XOF_RATE);
+#endif
             }
         }
         /* Extra public squeezes never advance the digest stream. */
@@ -254,6 +392,31 @@ static void qpn_matrix_and_hash(mlk_polymat *out, uint8_t digest[32],
     mlk_zeroize(a, sizeof(a));
     mlk_zeroize(state, sizeof(state));
 }
+
+#if defined(QPN_MLKEM_PEER_BMI)
+/* A separate function confines wide instructions to public input
+ * expansion. Caller and fallback keep the baseline instruction set. */
+__attribute__((target("avx2"), noinline))
+static void qpn_public_wide(mlk_polymat *out, uint8_t digest[32], const uint8_t pk[1184])
+{
+    qpn_fill_public_mode(out, digest, pk, 1);
+}
+
+static inline __attribute__((always_inline)) void qpn_fill_public(
+    mlk_polymat *out, uint8_t digest[32], const uint8_t pk[1184])
+{
+    qpn_fill_public_mode(out, digest, pk, 0);
+}
+
+static void qpn_matrix_and_hash(mlk_polymat *out, uint8_t digest[32], const uint8_t pk[1184])
+{
+    if (__builtin_cpu_supports("avx2")) {
+        qpn_public_wide(out, digest, pk);
+        return;
+    }
+    qpn_fill_public(out, digest, pk);
+}
+#endif
 #else
 
 /* SHAKE128 on exactly rho || row || column. The SHAKE suffix 0x1f
@@ -442,8 +605,13 @@ static inline void qpn_peer_cbd2(int16_t p[256], const uint8_t buf[128])
 #if MLKEM_K != 3 || MLKEM_ETA1 != 2 || MLKEM_ETA2 != 2
 #error The prepared sampler requires ML-KEM-768
 #endif
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+static inline __attribute__((always_inline)) void qpn_sample_seven(
+    mlk_polyvec *r, mlk_polyvec *e1, mlk_poly *e2, const uint8_t seed[MLKEM_SYMBYTES])
+#else
 static void qpn_peer_noise(mlk_polyvec *r, mlk_polyvec *e1, mlk_poly *e2,
                            const uint8_t seed[MLKEM_SYMBYTES])
+#endif
 {
     mlk_poly *const out[7] = {&r->vec[0], &r->vec[1], &r->vec[2],
                               &e1->vec[0], &e1->vec[1], &e1->vec[2], e2};
@@ -501,6 +669,28 @@ static void qpn_peer_noise(mlk_polyvec *r, mlk_polyvec *e1, mlk_poly *e2,
     mlk_zeroize(extkey, sizeof(extkey));
 #endif
 }
+
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+/* Dispatch once per encapsulation, including prepared calls. The ISA
+ * test is independent of the seed. Both routes use the same fixed
+ * nonce schedule, store the same seven polynomials and wipe scratch. */
+__attribute__((target("avx2"), noinline))
+static void qpn_peer_noise_wide(mlk_polyvec *r, mlk_polyvec *e1, mlk_poly *e2,
+                                const uint8_t seed[MLKEM_SYMBYTES])
+{
+    qpn_sample_seven(r, e1, e2, seed);
+}
+
+static void qpn_peer_noise(mlk_polyvec *r, mlk_polyvec *e1, mlk_poly *e2,
+                           const uint8_t seed[MLKEM_SYMBYTES])
+{
+    if (__builtin_cpu_supports("avx2")) {
+        qpn_peer_noise_wide(r, e1, e2, seed);
+        return;
+    }
+    qpn_sample_seven(r, e1, e2, seed);
+}
+#endif
 #endif
 typedef char qpn_matrix_size[(sizeof(mlk_polymat) == 4608) ? 1 : -1];
 typedef char qpn_vector_size[(sizeof(mlk_polyvec) == 1536) ? 1 : -1];
@@ -534,6 +724,143 @@ int QPN_MLKEM_BRIDGE(768_prepare_peer)(uint8_t out[6176], const uint8_t ek[1184]
 #endif
     return 0;
 }
+
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+/* Same signed high-word identity and bounds as qpn_peer_eight. */
+__attribute__((target("avx2"), always_inline))
+static inline __m256i qpn_peer_sixteen(__m256i x, __m256i z)
+{
+    const __m256i w = _mm256_mullo_epi16(z, _mm256_set1_epi16(-3327));
+    const __m256i t = _mm256_mullo_epi16(x, w);
+    return _mm256_sub_epi16(_mm256_mulhi_epi16(x, z),
+                             _mm256_mulhi_epi16(t, _mm256_set1_epi16(3329)));
+}
+
+/* Same unsigned quotient as qpn_peer_center, shifted by 16 then 10.
+ * -30582 is 34954 modulo 65536. No saturation. */
+__attribute__((target("avx2"), always_inline))
+static inline __m256i qpn_peer_center_sixteen(__m256i x)
+{
+    const __m256i y = _mm256_add_epi16(x, _mm256_set1_epi16(-30582));
+    const __m256i h = _mm256_mulhi_epu16(y, _mm256_set1_epi16(20159));
+    const __m256i m = _mm256_sub_epi16(_mm256_srli_epi16(h, 10), _mm256_set1_epi16(10));
+    return _mm256_sub_epi16(x, _mm256_mullo_epi16(m, _mm256_set1_epi16(3329)));
+}
+
+/* Process 16 butterflies. Below width 16 the low halves hold
+ * coefficients from the first 16 inputs and the high halves the
+ * next 16. Each half follows qpn_peer_stage_eight. The final
+ * permutation restores the original order before both stores. */
+__attribute__((target("avx2"), always_inline))
+static inline void qpn_peer_stage_sixteen(int16_t p[256], unsigned len,
+                                          unsigned inverse, unsigned reduce)
+{
+#if !defined(__clang__) && __GNUC__ >= 8
+#pragma GCC unroll 1
+#endif
+    for (unsigned base = 0; base < 256; base += (len < 16 ? 32 : 2*len)) {
+        const unsigned k = inverse ? 256u/len - 1 - base/(2*len) : 128u/len + base/(2*len);
+        const int16_t *roots = inverse ? qpn_peer_root : mlk_zetas;
+        const int step = inverse ? -1 : 1;
+        const int16_t *t = roots + k;
+        __m256i z;
+        if (len == 2) {
+            __m128i v;
+            mlk_memcpy(&v, inverse ? t - 7 : t, 16);
+            if (inverse)
+                v = _mm_shuffle_epi8(v, _mm_setr_epi8(14,15,12,13,10,11,8,9,6,7,4,5,2,3,0,1));
+            z = _mm256_set_m128i(_mm_unpackhi_epi16(v, v), _mm_unpacklo_epi16(v, v));
+        } else if (len == 4) {
+            const __m128i v = _mm_setr_epi16(t[0], t[0], t[step], t[step],
+                                              t[2*step], t[2*step], t[3*step], t[3*step]);
+            z = _mm256_set_m128i(_mm_unpackhi_epi16(v, v), _mm_unpacklo_epi16(v, v));
+        } else if (len == 8) {
+            z = _mm256_set_m128i(_mm_set1_epi16(t[step]), _mm_set1_epi16(t[0]));
+        } else {
+            z = _mm256_set1_epi16(t[0]);
+        }
+#if !defined(__clang__) && __GNUC__ >= 8
+#pragma GCC unroll 1
+#endif
+        for (unsigned j = 0; j < len; j += 16) {
+            int16_t *lo = p + base + j, *hi = lo + (len < 16 ? 16 : len);
+            __m256i a, b;
+            mlk_memcpy(&a, lo, 32);
+            mlk_memcpy(&b, hi, 32);
+            if (len < 16) {
+                const __m256i l = _mm256_permute2x128_si256(a, b, 0x20);
+                b = _mm256_permute2x128_si256(a, b, 0x31);
+                a = l;
+            }
+            if (len < 8) {
+                if (len == 2) {
+                    a = _mm256_shuffle_epi32(a, 0xd8);
+                    b = _mm256_shuffle_epi32(b, 0xd8);
+                }
+                const __m256i l = _mm256_unpacklo_epi64(a, b);
+                b = _mm256_unpackhi_epi64(a, b);
+                a = l;
+            }
+            if (inverse) {
+                const __m256i sum = _mm256_add_epi16(a, b);
+                b = qpn_peer_sixteen(_mm256_sub_epi16(b, a), z);
+                a = len == 2 ? qpn_peer_sixteen(sum, _mm256_set1_epi16(1441)) :
+                    reduce ? qpn_peer_center_sixteen(sum) : sum;
+            } else {
+                const __m256i v = qpn_peer_sixteen(b, z);
+                b = _mm256_sub_epi16(a, v);
+                a = _mm256_add_epi16(a, v);
+            }
+            if (len == 2) {
+                const __m256i l = _mm256_unpacklo_epi32(a, b);
+                b = _mm256_unpackhi_epi32(a, b);
+                a = l;
+            } else if (len == 4) {
+                const __m256i l = _mm256_unpacklo_epi64(a, b);
+                b = _mm256_unpackhi_epi64(a, b);
+                a = l;
+            }
+            if (len < 16) {
+                const __m256i l = _mm256_permute2x128_si256(a, b, 0x20);
+                b = _mm256_permute2x128_si256(a, b, 0x31);
+                a = l;
+            }
+            mlk_memcpy(lo, &a, 32);
+            mlk_memcpy(hi, &b, 32);
+        }
+    }
+}
+
+__attribute__((target("avx2"), noinline))
+static void qpn_peer_forward_wide(mlk_polyvec *v)
+{
+    for (unsigned i = 0; i < 3; ++i) {
+        int16_t *p = v->vec[i].coeffs;
+        qpn_peer_stage_sixteen(p, 128, 0, 0);
+        qpn_peer_stage_sixteen(p, 64, 0, 0);
+        qpn_peer_stage_sixteen(p, 32, 0, 0);
+        qpn_peer_stage_sixteen(p, 16, 0, 0);
+        qpn_peer_stage_sixteen(p, 8, 0, 0);
+        qpn_peer_stage_sixteen(p, 4, 0, 0);
+        qpn_peer_stage_sixteen(p, 2, 0, 0);
+    }
+}
+
+__attribute__((target("avx2"), noinline))
+static void qpn_peer_inverse_wide(mlk_polyvec *u, mlk_poly *v)
+{
+    for (unsigned i = 0; i < 4; ++i) {
+        int16_t *p = i < 3 ? u->vec[i].coeffs : v->coeffs;
+        qpn_peer_stage_sixteen(p, 2, 1, 0);
+        qpn_peer_stage_sixteen(p, 4, 1, 0);
+        qpn_peer_stage_sixteen(p, 8, 1, 1);
+        qpn_peer_stage_sixteen(p, 16, 1, 0);
+        qpn_peer_stage_sixteen(p, 32, 1, 0);
+        qpn_peer_stage_sixteen(p, 64, 1, 1);
+        qpn_peer_stage_sixteen(p, 128, 1, 0);
+    }
+}
+#endif
 
 #if defined(QPN_PEER_SSE2)
 /* Read three 512-byte polynomials per public row with fixed-size copies.
@@ -668,7 +995,12 @@ static int qpn_peer_encrypt(uint8_t ct[1088], uint8_t ss[32],
     mlk_poly_frommsg(&w.msg, m);
 #if defined(QPN_MLKEM_BUILD_PORTABLE) && UINTPTR_MAX == UINT64_MAX
     qpn_peer_noise(&w.r, &w.e1, &w.e2, w.kr + 32);
-    qpn_peer_forward(&w.r);
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+    const int wide = __builtin_cpu_supports("avx2");
+    if (wide) qpn_peer_forward_wide(&w.r);
+    else
+#endif
+        qpn_peer_forward(&w.r);
 #else
     MLK_ADD_PARAM_SET(mlk_enc_getnoise_eta1_eta2)(&w.r, &w.e1, &w.e2, w.kr + 32);
     mlk_polyvec_ntt(&w.r);
@@ -681,9 +1013,15 @@ static int qpn_peer_encrypt(uint8_t ct[1088], uint8_t ss[32],
     mlk_polyvec_basemul_acc_montgomery_cached(&w.v, public_vector, &w.r, &w.cache);
 #endif
 #if defined(QPN_MLKEM_BUILD_PORTABLE) && UINTPTR_MAX == UINT64_MAX
-    for (unsigned i = 0; i < MLKEM_K; ++i)
-        qpn_peer_inverse(w.u.vec[i].coeffs);
-    qpn_peer_inverse(w.v.coeffs);
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+    if (wide) qpn_peer_inverse_wide(&w.u, &w.v);
+    else
+#endif
+    {
+        for (unsigned i = 0; i < MLKEM_K; ++i)
+            qpn_peer_inverse(w.u.vec[i].coeffs);
+        qpn_peer_inverse(w.v.coeffs);
+    }
 #else
     mlk_polyvec_invntt_tomont(&w.u);
     mlk_poly_invntt_tomont(&w.v);

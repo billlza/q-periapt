@@ -3,7 +3,7 @@ import hashlib
 from pathlib import Path
 import sys
 
-SOURCE = "f162d8d49c775f63e0eab2370ec4fc08ffe1df62a1da9111671ed93599947cd4"
+SOURCE = "523f31fb6cf74022e5d2f40befd5047d70ef6239ecf2bf39c2715cbd49fa22be"
 B = 1 << 51
 P = B**5 - 19
 TIGHT = B - 1 + 8192
@@ -44,6 +44,15 @@ def run(root):
     require(loose < 4 * B and loose <= U64, "loose bound")
     require((1 << 64) + loose <= U128, "biased subtraction")
     require(2 * TIGHT <= U64, "addition")
+    # In doubles(), xx, yy, zz and the fourth square are tight.
+    # E subtracts H=xx+yy. F subtracts G=yy-xx with its 2p bias.
+    # The left operands are a square and a doubled square.
+    require(loose == 3 * (B - 1) + 8192, "double right bound")
+    require(4 * B - 76 >= loose, "double subtraction lower bound")
+    double = 2 * TIGHT + 4 * (B - 1)
+    require(double < 8 * B and double <= U64, "double loose bound")
+    require((1 << 64) + double <= U128, "double biased subtraction")
+    print("doubling", double, "product bits and slack", check(double))
     print("bounds", TIGHT, loose, "product bits and slack", check(loose), check((1 << 54) - 1))
     try:
         check(1 << 54)

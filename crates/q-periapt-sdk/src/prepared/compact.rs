@@ -55,6 +55,21 @@ impl F {
         out
     }
 
+    // Only the doubling formula needs a difference of loose values.
+    // The left operand is at most twice a tight limb. The right is a
+    // sum or biased difference of tight limbs, at most 3*MASK + 8192.
+    // Bias by 4p. Each result lies in [0, 8B), ready for multiplication.
+    #[inline(always)]
+    fn sub_for_double(self, rhs: F) -> F {
+        let mut out = ZERO;
+        for (i, ((z, x), y)) in out.0.iter_mut().zip(self.0).zip(rhs.0).enumerate() {
+            debug_assert!(x <= 2 * (MASK + 8192) && y <= 3 * MASK + 8192);
+            let bias = if i == 0 { 4 * MASK - 72 } else { 4 * MASK };
+            *z = ((1u128 << 64) + u128::from(x) + u128::from(bias) - u128::from(y)) as u64;
+        }
+        out
+    }
+
     #[inline(always)]
     fn limbs(self) -> [u128; 5] {
         self.0.map(|x| {
@@ -256,8 +271,28 @@ impl Point {
         }
     }
 
-    fn double(self) -> Self {
-        self.plus(&self.cached())
+    // The public counts are 13 during setup and 4 between columns.
+    // With XY = ZT and Y²-X² = Z²+dT², the four factors in complete
+    // self-addition are 2E, 2F, 2G, 2H. Drop the common scale factor.
+    // Only the last step needs T for a subsequent addition or cache.
+    fn doubles(self, count: usize) -> Self {
+        let (mut x, mut y, mut z, mut t) = (self.x, self.y, self.z, self.t);
+        for round in 1..=count {
+            let xx = x.square();
+            let yy = y.square();
+            let zz = z.square();
+            let h = xx.add(yy);
+            let g = yy.sub(xx);
+            let e = x.add(y).square().sub_for_double(h);
+            let f = zz.add(zz).sub_for_double(g);
+            x = e.mul(f);
+            y = g.mul(h);
+            z = f.mul(g);
+            if round == count {
+                t = e.mul(h);
+            }
+        }
+        Self { x, y, z, t }
     }
 
     fn montgomery(self) -> MontgomeryPoint {
@@ -322,17 +357,14 @@ impl CompactTable {
         for i in 0..ROWS {
             let mut multiple = base;
             let step = base.cached();
-            points.push(multiple.cached());
+            points.push(step);
             for _ in 1..8 {
                 multiple = multiple.plus(&step);
                 points.push(multiple.cached());
             }
             if i + 1 < ROWS {
                 // Start at 8B, then double 13 times to obtain 16^4 B.
-                base = multiple;
-                for _ in 0..4 * STRIDE - 3 {
-                    base = base.double();
-                }
+                base = multiple.doubles(4 * STRIDE - 3);
             }
         }
         Ok(Self(points.try_into().map_err(|_| Error::Backend)?))
@@ -366,9 +398,7 @@ impl CompactTable {
         let mut sum = Zeroizing::new(ID);
         for col in (0..STRIDE).rev() {
             if col + 1 < STRIDE {
-                for _ in 0..4 {
-                    *sum = sum.double();
-                }
+                *sum = sum.doubles(4);
             }
             let column = digits.iter().skip(col).step_by(STRIDE);
             for (row, &digit) in self.rows().iter().zip(column) {
@@ -409,6 +439,33 @@ fn compact_square_matches_product_at_limb_boundaries() {
         });
         let x = F(limbs);
         assert_eq!(x.square().0, x.mul(x).0);
+    }
+}
+
+#[test]
+fn compact_doublings_match_complete_addition() {
+    use curve25519_dalek::constants::{ED25519_BASEPOINT_POINT, EIGHT_TORSION};
+
+    for torsion in EIGHT_TORSION {
+        for p in [torsion, ED25519_BASEPOINT_POINT + torsion] {
+            let start = Point::public(&p).expect("public point");
+            for count in [0, 1, 4, 13] {
+                let mut expected = start;
+                for _ in 0..count {
+                    expected = expected.plus(&expected.cached());
+                }
+                let actual = start.doubles(count);
+                assert_ne!(actual.z.bytes(), [0; 32]);
+                assert_ne!(expected.z.bytes(), [0; 32]);
+                for (a, b) in [
+                    (actual.x, expected.x),
+                    (actual.y, expected.y),
+                    (actual.t, expected.t),
+                ] {
+                    assert_eq!(a.mul(expected.z).bytes(), b.mul(actual.z).bytes());
+                }
+            }
+        }
     }
 }
 

@@ -227,6 +227,84 @@ static int check_public_collector(void)
     return 0;
 }
 
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+/* Rotate through all public lanes. Each group of three words sees all
+ * 16-candidate acceptance patterns, with distinct values at each offset.
+ * Check every tail length and the output write bounds. */
+static int check_public_words(void)
+{
+    static const unsigned starts[] = {
+        0, 144, 240, 241, 242, 243, 244, 245, 246, 247,
+        248, 249, 250, 251, 252, 253, 254, 255, 256
+    };
+    const int avx2 = __builtin_cpu_supports("avx2");
+    for (unsigned mask = 0; mask < 65536u; ++mask) {
+        uint64_t a[25][4] = {{0}};
+        uint8_t stream[168];
+        int16_t ref[112];
+        unsigned accepted = 0;
+        const unsigned u = mask % 3u;
+        for (unsigned i = 0; i < 112; i += 2) {
+            uint32_t pair = 0;
+            for (unsigned t = i; t < i + 2; ++t) {
+                const unsigned x = ((mask >> (t % 16)) & 1u)
+                    ? (mask + 13u*t) % 3329u : 3329u + (mask + 17u*t) % 767u;
+                if (x < 3329u) ref[accepted++] = (int16_t)x;
+                pair |= (uint32_t)x << (12u * (t - i));
+            }
+            for (unsigned k = 0; k < 3; ++k) {
+                stream[3*(i/2)+k] = (uint8_t)(pair >> (8*k));
+            }
+        }
+        for (unsigned j = 0; j < 21; ++j) memcpy(&a[j][u], stream + 8*j, 8);
+        uint64_t before[25][4];
+        memcpy(before, a, sizeof(a));
+        for (unsigned i = 0; i < sizeof(starts)/sizeof(starts[0]); ++i) {
+            int16_t dst[258];
+            const unsigned n = starts[i];
+            const unsigned count = accepted < 256 - n ? accepted : 256 - n;
+            for (unsigned j = 0; j < 258; ++j) dst[j] = -1;
+            REQUIRE(qpn_collect_words(dst + 1, n, a, u) == n + count);
+            REQUIRE(memcmp(dst + 1 + n, ref, count * sizeof(*ref)) == 0);
+            for (unsigned j = 0; j <= n; ++j) REQUIRE(dst[j] == -1);
+            REQUIRE(dst[257] == -1);
+            if (avx2) {
+                for (unsigned j = 0; j < 258; ++j) dst[j] = -1;
+                REQUIRE(qpn_collect_wide(dst + 1, n, a, u) == n + count);
+                REQUIRE(memcmp(dst + 1 + n, ref, count * sizeof(*ref)) == 0);
+                for (unsigned j = 0; j <= n; ++j) REQUIRE(dst[j] == -1);
+                REQUIRE(dst[257] == -1);
+            }
+        }
+        REQUIRE(memcmp(before, a, sizeof(a)) == 0);
+    }
+    puts(avx2 ? "PASS all 65536 public masks at 19 starts on baseline and AVX2" :
+                "PASS all 65536 public masks at 19 starts on baseline");
+    return 0;
+}
+#endif
+
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+/* Exercise the baseline even on AVX2 hosts. Compare both public
+ * expansion paths separately with the upstream matrix and digest. */
+static int check_public_dispatch(const uint8_t key[1184], const uint8_t reference[6176])
+{
+    mlk_polymat768 matrix;
+    uint8_t digest[32];
+    qpn_fill_public(&matrix, digest, key);
+    REQUIRE(memcmp(&matrix, reference, 4608) == 0);
+    REQUIRE(memcmp(digest, reference + 6144, 32) == 0);
+    if (__builtin_cpu_supports("avx2")) {
+        memset(&matrix, 0xa5, sizeof(matrix));
+        memset(digest, 0xa5, sizeof(digest));
+        qpn_public_wide(&matrix, digest, key);
+        REQUIRE(memcmp(&matrix, reference, 4608) == 0);
+        REQUIRE(memcmp(digest, reference + 6144, 32) == 0);
+    }
+    return 0;
+}
+#endif
+
 static int check_public_expansion(void)
 {
     uint8_t key[1184] = {0}, prepared[6176], reference[6176];
@@ -237,10 +315,17 @@ static int check_public_expansion(void)
             key[j] = (uint8_t)seed;
         }
         qpn_reference_expand(reference, key);
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+        REQUIRE(check_public_dispatch(key, reference) == 0);
+#endif
         REQUIRE(QPN_MLKEM_BRIDGE(768_prepare_peer)(prepared, key) == 0);
         REQUIRE(memcmp(reference, prepared, 6176) == 0);
     }
     puts("PASS 1024 transposed public matrices and complete prepared records");
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+    puts(__builtin_cpu_supports("avx2") ? "PASS baseline and AVX2 public matrix routes" :
+                                          "PASS baseline public matrix route");
+#endif
     return 0;
 }
 
@@ -258,6 +343,9 @@ static int check_public_hash_stream(void)
     for (unsigned i = 0; i <= 1184; ++i) {
         if (i < 1184) key[i] ^= 1u;
         qpn_reference_expand(reference, key);
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+        REQUIRE(check_public_dispatch(key, reference) == 0);
+#endif
         REQUIRE(QPN_MLKEM_BRIDGE(768_prepare_peer)(prepared, key) == 0);
         REQUIRE(memcmp(reference, prepared, sizeof(prepared)) == 0);
         if (i < 1184) key[i] ^= 1u;
@@ -425,8 +513,118 @@ static int check_eight_lanes(void)
 }
 #endif
 
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+/* Check both halves of each vector independently, including the
+ * fourth output, which is stored separately from the three rows. */
+static int check_transform_routes(void)
+{
+    if (!__builtin_cpu_supports("avx2")) {
+        puts("No AVX2 on this host; wide transform comparison not run");
+        return 0;
+    }
+    uint32_t state = 203045u;
+    for (unsigned n = 0; n < 4096; ++n) {
+        mlk_polyvec768 a, b;
+        mlk_poly c, d;
+        for (unsigned i = 0; i < 3; ++i) {
+            for (unsigned j = 0; j < 256; ++j) {
+                state = state * 1664525u + 1013904223u;
+                int x = (int)(state % 5u) - 2;
+                if (n < 768) x = n == 256*i + j ? 1 : 0;
+                if (n == 768 || n == 769) x = n == 768 ? -2 : 2;
+                a.vec[i].coeffs[j] = (int16_t)x;
+            }
+        }
+        b = a;
+        qpn_peer_forward(&a);
+        qpn_peer_forward_wide(&b);
+        for (unsigned i = 0; i < 3; ++i)
+            REQUIRE(memcmp(a.vec[i].coeffs, b.vec[i].coeffs, 512) == 0);
+        for (unsigned i = 0; i < 4; ++i) {
+            int16_t *p = i < 3 ? a.vec[i].coeffs : c.coeffs;
+            for (unsigned j = 0; j < 256; ++j) {
+                state = state * 1664525u + 1013904223u;
+                int x = (int)(state % 27899u) - 13949;
+                if (n < 1024) x = n == 256*i + j ? 13949 : 0;
+                if (n >= 1024 && n < 1028)
+                    x = ((n >> ((j >> 1) & 1u)) & 1u) ? 13949 : -13949;
+                p[j] = (int16_t)x;
+            }
+        }
+        b = a;
+        d = c;
+        qpn_peer_inverse_wide(&b, &d);
+        for (unsigned i = 0; i < 4; ++i) {
+            int16_t *p = i < 3 ? a.vec[i].coeffs : c.coeffs;
+            const int16_t *q = i < 3 ? b.vec[i].coeffs : d.coeffs;
+            qpn_peer_inverse_impl(p, 0);
+            REQUIRE(memcmp(p, q, 512) == 0);
+        }
+    }
+    puts("PASS 4096 AVX2 forward triples and inverse quadruples");
+    return 0;
+}
+
+/* Scalar permutation and bit-level CBD2 oracle. Include every one-bit
+ * seed, the all-zero seed and every byte offset within a 32-byte block. */
+static int check_noise_routes(void)
+{
+    uint32_t state = 203040u;
+    const int avx2 = __builtin_cpu_supports("avx2");
+    for (unsigned trial = 0; trial < 1024; ++trial) {
+        uint8_t storage[32 + 31] = {0};
+        uint8_t *seed = storage + trial % 32;
+        if (trial > 0 && trial <= 256) {
+            seed[(trial - 1) / 8] = (uint8_t)(1u << ((trial - 1) % 8));
+        } else if (trial > 256) {
+            for (unsigned i = 0; i < 32; ++i) {
+                state = 1664525u * state + 1013904223u;
+                seed[i] = (uint8_t)(state >> 24);
+            }
+        }
+        mlk_polyvec768 r, e;
+        mlk_poly e2;
+        int16_t ref[7][256];
+        for (unsigned nonce = 0; nonce < 7; ++nonce) {
+            uint64_t a[25] = {0};
+            uint8_t *bytes = (uint8_t *)a;
+            memcpy(bytes, seed, 32);
+            bytes[32] = (uint8_t)nonce;
+            bytes[33] = 0x1f;
+            bytes[135] = 0x80;
+            qpn_reference_permute(a);
+            for (unsigned j = 0; j < 256; ++j) {
+                const unsigned x = (unsigned)bytes[j/2] >> (4u * (j%2));
+                const int pos = (int)(x & 1u) + (int)((x >> 1) & 1u);
+                const int neg = (int)((x >> 2) & 1u) + (int)((x >> 3) & 1u);
+                ref[nonce][j] = (int16_t)(pos - neg);
+            }
+        }
+        for (unsigned route = 0; route < (avx2 ? 2u : 1u); ++route) {
+            memset(&r, 0xa5, sizeof(r));
+            memset(&e, 0xa5, sizeof(e));
+            memset(&e2, 0xa5, sizeof(e2));
+            if (route == 0) qpn_sample_seven(&r, &e, &e2, seed);
+            else qpn_peer_noise_wide(&r, &e, &e2, seed);
+            for (unsigned j = 0; j < 3; ++j) {
+                REQUIRE(memcmp(r.vec[j].coeffs, ref[j], sizeof(ref[j])) == 0);
+                REQUIRE(memcmp(e.vec[j].coeffs, ref[j + 3], sizeof(ref[j])) == 0);
+            }
+            REQUIRE(memcmp(e2.coeffs, ref[6], sizeof(ref[6])) == 0);
+        }
+    }
+    puts(avx2 ? "PASS 1024 x 7 noise polynomials on baseline and AVX2" :
+                "PASS 1024 x 7 noise polynomials on baseline");
+    return 0;
+}
+#endif
+
 int main(void)
 {
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+    REQUIRE(check_noise_routes() == 0);
+    REQUIRE(check_transform_routes() == 0);
+#endif
 #if defined(QPN_PEER_SSE2) || defined(QPN_PEER_NEON)
     REQUIRE(check_eight_lanes() == 0);
     REQUIRE(qpn_check_products() == 0);
@@ -486,6 +684,9 @@ int main(void)
 #endif
     REQUIRE(check_inverse() == 0);
     REQUIRE(check_public_collector() == 0);
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+    REQUIRE(check_public_words() == 0);
+#endif
     REQUIRE(check_public_expansion() == 0);
     REQUIRE(check_public_hash_stream() == 0);
     REQUIRE(check_public_lanes() == 0);
