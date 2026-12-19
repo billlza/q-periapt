@@ -521,9 +521,15 @@ fn compact_rows_match_repeated_addition() {
                     negated.negate_if(Choice::from(1));
                     let negative = ID.plus(&negated, ID.z);
                     assert_ne!(negative.z.bytes(), [0; 32]);
-                    assert_eq!(negative.x.bytes(), ZERO.sub(affine.x).mul(negative.z).bytes());
+                    assert_eq!(
+                        negative.x.bytes(),
+                        ZERO.sub(affine.x).mul(negative.z).bytes()
+                    );
                     assert_eq!(negative.y.bytes(), affine.y.mul(negative.z).bytes());
-                    assert_eq!(negative.t.bytes(), ZERO.sub(affine.t).mul(negative.z).bytes());
+                    assert_eq!(
+                        negative.t.bytes(),
+                        ZERO.sub(affine.t).mul(negative.z).bytes()
+                    );
                     expected += base;
                 }
                 for _ in 0..4 * STRIDE {
