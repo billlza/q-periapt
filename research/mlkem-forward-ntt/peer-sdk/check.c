@@ -285,7 +285,7 @@ static int check_public_words(void)
 #endif
 
 #if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
-/* Exercise the baseline even on AVX2 hosts. Compare both public
+/* Exercise the baseline even on AVX2 hosts. Compare all supported public
  * expansion paths separately with the upstream matrix and digest. */
 static int check_public_dispatch(const uint8_t key[1184], const uint8_t reference[6176])
 {
@@ -298,6 +298,13 @@ static int check_public_dispatch(const uint8_t key[1184], const uint8_t referenc
         memset(&matrix, 0xa5, sizeof(matrix));
         memset(digest, 0xa5, sizeof(digest));
         qpn_public_wide(&matrix, digest, key);
+        REQUIRE(memcmp(&matrix, reference, 4608) == 0);
+        REQUIRE(memcmp(digest, reference + 6144, 32) == 0);
+    }
+    if (qpn_public_has_vl()) {
+        memset(&matrix, 0xa5, sizeof(matrix));
+        memset(digest, 0xa5, sizeof(digest));
+        qpn_public_vl(&matrix, digest, key);
         REQUIRE(memcmp(&matrix, reference, 4608) == 0);
         REQUIRE(memcmp(digest, reference + 6144, 32) == 0);
     }
@@ -323,6 +330,7 @@ static int check_public_expansion(void)
     }
     puts("PASS 1024 transposed public matrices and complete prepared records");
 #if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+    if (qpn_public_has_vl()) puts("PASS AVX-512VL public permutations and matrix route");
     puts(__builtin_cpu_supports("avx2") ? "PASS baseline and AVX2 public matrix routes" :
                                           "PASS baseline public matrix route");
 #endif
@@ -655,6 +663,16 @@ int main(void)
             REQUIRE(memcmp(single, scalar[j], sizeof(single)) == 0);
 #endif
         }
+#if defined(QPN_MLKEM_PEER_BMI)
+        if (qpn_public_has_vl()) {
+            uint64_t vl[25][4];
+            memcpy(vl, batch, sizeof(vl));
+            qpn_public_permute_vl(vl);
+            for (unsigned j = 0; j < 4; ++j) {
+                for (unsigned k = 0; k < 25; ++k) REQUIRE(scalar[j][k] == vl[k][j]);
+            }
+        }
+#endif
         qpn_parallel_permute(batch);
         for (unsigned j = 0; j < 4; ++j) {
             for (unsigned k = 0; k < 25; ++k) REQUIRE(scalar[j][k] == batch[k][j]);
