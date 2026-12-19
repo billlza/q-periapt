@@ -66,7 +66,14 @@ identifies the published package bytes and their qualification evidence.
 For a fresh recipient, call `runtime.encapsulate(&key, context)` with a
 `PublicKey`. If you receive public bytes, use `PublicKey::from_bytes` first.
 The following optional features let you test a single ML-KEM public-key
-decode with the same API. Select the feature on the local SDK dependency.
+decode with the same API. Use the development checkout for these features.
+For an application next to a checkout named `q-periapt`, replace the registry
+dependency in the application's `Cargo.toml` and select the feature for your target.
+
+```toml
+[dependencies]
+q-periapt-sdk = { path = "../q-periapt/crates/q-periapt-sdk", features = ["portable-one-shot"] }
+```
 
 | Target | Feature | Implementation |
 | --- | --- | --- |
@@ -75,22 +82,24 @@ decode with the same API. Select the feature on the local SDK dependency.
 | `aarch64-unknown-linux-gnu` | `aarch64-one-shot` | Native ARMv8-A |
 | `aarch64-apple-darwin` | `aarch64-one-shot` | Native Apple Silicon |
 
-On ARM64 Linux with musl, use `portable-one-shot`. On ARM64 Linux with glibc
-or on Apple Silicon, run the following from the workspace root.
+Given an enabled runtime whose trusted state the host has persisted, send
+to a recipient whose public key the application has authenticated.
 
-```sh
-cargo test --locked --release -p q-periapt-sdk --features aarch64-one-shot
+```rust
+use q_periapt_sdk::{Encapsulation, Error, PublicKey, Runtime};
+
+fn send_once(rt: &Runtime, peer: &[u8], context: &[u8]) -> Result<Encapsulation, Error> {
+    rt.encapsulate(&PublicKey::from_bytes(peer)?, context)
+}
 ```
 
 Both features are off by default. They validate all 768 ML-KEM public
 coefficients before encryption. Invalid encodings remain errors.
 The ARM option leaves Android and iOS on their existing implementations.
-Enabling x86 SIMD dispatch takes precedence over portable C on x86.
-Check `q_periapt_backends::ml_kem_active_implementation_id()` for the
-`+qp-768-one-shot` suffix when measuring a build.
-
-For a key the application is allowed to use repeatedly, see the setup
-and lifetime tradeoffs below.
+On x86-64 Linux GNU, `linux-x86_64-avx2` and `linux-x86_64-avx512` take
+precedence over `portable-one-shot`, even when another dependency enables
+dispatch. Check the resolved features in your application with
+`cargo tree -e features -i q-periapt-mlkem-native-sys`.
 
 ## Optional prepared peers in the 0.3 development checkout
 
@@ -99,9 +108,11 @@ key. Keep `runtime.encapsulate(&key, context)` for ephemeral handshake keys.
 
 ### Enable the feature and send twice
 
-For an application next to a checkout named `q-periapt`, replace the
-registry dependency above with this entry in the application's `Cargo.toml`.
-Adjust the relative path to your checkout.
+Enable `prepared-peer` on the SDK to expose `Runtime::prepare_peer` and
+`PreparedPeer`. The one-shot features alone leave this API disabled.
+Use `prepared-peer` on its own as shown below or combine it with the
+one-shot feature for your target in the same dependency entry, for example
+`features = ["prepared-peer", "portable-one-shot"]`.
 
 ```toml
 [dependencies]
@@ -182,14 +193,27 @@ lifetime unchanged.
 
 ### Check your build
 
-Run the SDK tests from the checkout root.
+From the checkout root, use a signed test policy to run 48 round trips
+with the Compact and Full tables. On ARM64 Linux GNU and Apple Silicon,
+replace `portable-one-shot` with `aarch64-one-shot`.
 
 ```sh
-cargo test --locked --release -p q-periapt-sdk --features prepared-peer
+cargo test --locked --release -p q-periapt-sdk --lib \
+  --features prepared-peer,portable-one-shot \
+  tests::prepared_peer::compact_release_roundtrip_identifies_bound_provider -- --exact --nocapture
 ```
 
-Use `peer.ml_kem_implementation_id()` to identify the bound ML-KEM provider
-locally. The prepared object has no export or import API. The earlier
+Look for one passing test and a `QP_BOUND` line. Its second field identifies
+the bound ML-KEM provider. A `+qp-768-one-shot` suffix confirms the one-shot
+build. The portable ID stays the same when the CPU selects AVX2 or
+AVX-512VL inside the implementation.
+
+In your own process, call `peer.ml_kem_implementation_id()` on a prepared
+peer. For a direct-only application, add `q-periapt-backends` as a direct
+dependency from the same checkout and call
+`q_periapt_backends::ml_kem_active_implementation_id()`.
+
+The prepared object has no export or import API. The earlier
 [Linux SDK measurements](https://github.com/billlza/q-periapt/actions/runs/49770279440)
 used a different Compact kernel. The
 [Compact checks](https://github.com/billlza/q-periapt/blob/8dfba430f1764665d17c33887bbc1506c6d8289c/research/mlkem-forward-ntt/peer-sdk/compact-dataflow/README.md)
