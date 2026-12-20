@@ -1164,10 +1164,12 @@ jobs:
           curl --fail --show-error --location --retry 3 --output "$base" \
             https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/QPeriaptContinuity-Apple-0.2.0.zip
           sh artifact/python-run.sh artifact/continuity_apple_r1.py --base-archive "$base" --output "$RUNNER_TEMP/apple-r1"
-      - name: Test Darwin release transaction adapters
+      - name: Test Darwin release adapters and installed connection inputs before building
         env:
           QPERIAPT_PYTHON: ${{ steps.proof_python.outputs.python-path }}
-        run: sh artifact/python-run.sh -m unittest -v artifact/test_release_index.py artifact/test_android_bounded_command.py
+        run: |
+          sh artifact/python-run.sh -m unittest -v artifact/test_release_index.py \
+            artifact/test_android_bounded_command.py artifact/test_sdk_installed_connection.py
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
         with:
           toolchain: 1.98.1
