@@ -680,7 +680,7 @@ def tracked_rust_paths(root: pathlib.Path = REPOSITORY_ROOT) -> frozenset[str]:
 
 def require_clean_checkout(expected_commit: str) -> None:
     try:
-        inspection = inspect_worktree(REPOSITORY_ROOT)
+        inspection = inspect_worktree(REPOSITORY_ROOT, parallel_archives=True)
     except GitProvenanceError as exc:
         raise CodeQLRustQualityError(f"cannot inspect checkout provenance: {exc}") from exc
     if inspection.commit != expected_commit:
