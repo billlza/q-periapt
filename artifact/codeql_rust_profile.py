@@ -381,11 +381,13 @@ def extract_checked_database(run: ProfileRun, profile: str, preflight: os.stat_r
 
 
 def prepare(run: ProfileRun, profile: str, expected_commit: str) -> None:
-    # These native checks and rust-analyzer share a fresh, single-run Cargo
-    # directory. Keep its dependency artifacts, but skip incremental state and
-    # debug symbols. Preserve dev assertions, overflow checks and depfiles.
-    if profile in {"native", "macos"}:
-        run.environment.update(CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_DEBUG="0")
+    # Every profile starts with fresh Cargo outputs. Retain dependency
+    # artifacts and depfiles, but omit incremental state and debug symbols.
+    # Windows also links the three test executables with cargo test --no-run.
+    # Host and cross-target build directories stay separate.
+    run.environment.update(CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_DEBUG="0")
+    if profile == "windows":
+        run.environment["CARGO_PROFILE_TEST_DEBUG"] = "0"
     quality.require_repository_target_absent()
     quality.require_clean_checkout(expected_commit)
     source = {path: sdk.snapshot(run.root / path, maximum=5 * 1024**2).sha256

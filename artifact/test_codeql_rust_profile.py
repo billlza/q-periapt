@@ -408,11 +408,13 @@ class RustProfileTests(unittest.TestCase):
     def test_clang_selection_preserves_multicall_symlink_name(self) -> None:
         self._check_clang_selection(symlink=True)
 
-    def test_only_native_cargo_checks_trim_temporary_build_outputs(self) -> None:
+    def test_single_run_cargo_checks_trim_only_temporary_build_outputs(self) -> None:
         for profile in ("native", "macos", "windows", "wasm"):
             with self.subTest(profile=profile), tempfile.TemporaryDirectory() as temporary:
                 base = Path(temporary)
                 settings = dict(CARGO_INCREMENTAL="1", CARGO_PROFILE_DEV_DEBUG="2",
+                                CARGO_PROFILE_TEST_DEBUG="2", CARGO_PROFILE_TEST_DEBUG_ASSERTIONS="true",
+                                CARGO_PROFILE_TEST_OVERFLOW_CHECKS="true",
                                 RUSTFLAGS="-D warnings", CARGO_PROFILE_DEV_OVERFLOW_CHECKS="true",
                                 CARGO_PROFILE_DEV_DEBUG_ASSERTIONS="true")
                 run = ProfileRun(base, base / "run", Path(sys.executable), settings.copy(),
@@ -421,9 +423,19 @@ class RustProfileTests(unittest.TestCase):
                                        side_effect=RuntimeError("preparation boundary")):
                     with self.assertRaisesRegex(RuntimeError, "preparation boundary"):
                         profile_module.prepare(run, profile, "a" * 40)
-                if profile in {"native", "macos"}:
-                    settings.update(CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_DEBUG="0")
+                settings.update(CARGO_INCREMENTAL="0", CARGO_PROFILE_DEV_DEBUG="0")
+                if profile == "windows":
+                    settings["CARGO_PROFILE_TEST_DEBUG"] = "0"
                 self.assertEqual(run.environment, settings)
+
+    def test_windows_retains_the_three_linked_test_owners(self) -> None:
+        commands = compiler_commands(Path("/checkout"), "windows")
+        self.assertEqual(
+            [label for label, _, cmd in commands if cmd[:2] == ["test", "--no-run"]],
+            ["cli-report-unit", "engine-unit", "continuity-c-unit"],
+        )
+        self.assertEqual([label for label, _, cmd in commands if cmd[0] == "check"],
+                         ["host-store", "engine-connection"])
 
     def test_extraction_inputs_survive_quality_failure_without_certifying_profile(self) -> None:
         for name, passed in ((name, passed) for name in ("native", "macos") for passed in (False, True)):
