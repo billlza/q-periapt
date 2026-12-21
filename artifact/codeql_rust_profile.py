@@ -38,6 +38,9 @@ COMPILER = "1.99.0"
 # compilation/extraction keeps its native hosted policy; its sealed database
 # uses the same Linux query budget.
 LINUX_OFF_HEAP_RAM_MB = 9329
+# On macOS, Rust extraction alone has taken 882 seconds. Database creation
+# also includes TRAP import and finalization within the same 55-minute step.
+MACOS_DATABASE_CREATE_SECONDS = 1800
 WORKSPACE_LOCKFILES = (
     "Cargo.lock",
     "fuzz/Cargo.lock",
@@ -341,10 +344,15 @@ def extract_database(run: ProfileRun, database: Path) -> None:
     run.environment["CODEQL_EXTRACTOR_RUST_OPTION_EXTRA_INCLUDES"] = json.dumps(
         [str(run.root / prefix) for prefix in quality.ARCHIVE_ROOTS])
     with retained_latency_manifests(run):
-        run.command("extract", [str(run.codeql), "database", "create", str(database),
-                                "--language=rust", "--build-mode=none", "--source-root=" + str(run.root),
-                                f"--threads={run.configuration.threads}", f"--ram={run.configuration.ram_mb}",
-                                "--common-caches=" + str(run.output / "cache")])
+        argv = [str(run.codeql), "database", "create", str(database),
+                "--language=rust", "--build-mode=none", "--source-root=" + str(run.root),
+                f"--threads={run.configuration.threads}", f"--ram={run.configuration.ram_mb}",
+                "--common-caches=" + str(run.output / "cache")]
+        if run.configuration.platform == "darwin":
+            run.command("extract", argv, seconds=MACOS_DATABASE_CREATE_SECONDS,
+                        timeout_policy=TimeoutPolicy.LONG_ANALYSIS)
+        else:
+            run.command("extract", argv)
 
 
 def extract_checked_database(run: ProfileRun, profile: str, preflight: os.stat_result | None) -> None:

@@ -549,7 +549,60 @@ def _tracked_blob_id(path: pathlib.Path, relative: str, algorithm: str) -> str:
     return digest.hexdigest()
 
 
-def inspect_worktree(root: pathlib.Path) -> WorktreeInspection:
+def _tracked_entry_reasons(
+    root: pathlib.Path, relative: str, entry: tuple[str, str], object_format: str,
+) -> list[str]:
+    mode, expected_id = entry
+    pure = pathlib.PurePosixPath(relative)
+    if pure.is_absolute() or ".." in pure.parts or pure.as_posix() != relative:
+        raise GitProvenanceError(f"tracked path is not canonical: {relative}")
+    if mode not in {"100644", "100755"}:
+        return [f"unsupported tracked mode {mode}: {relative}"]
+    path = root.joinpath(*pure.parts)
+    try:
+        actual_id = _tracked_blob_id(path, relative, object_format)
+    except EvidenceIOError as exc:
+        return [str(exc)]
+    reasons: list[str] = []
+    if actual_id != expected_id:
+        reasons.append(f"tracked bytes differ from HEAD: {relative}")
+    executable = bool(path.stat().st_mode & (stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH))
+    if executable != (mode == "100755"):
+        reasons.append(f"tracked executable mode differs from HEAD: {relative}")
+    return reasons
+
+
+def _tracked_reasons(
+    root: pathlib.Path, index: dict[str, tuple[str, str]], object_format: str,
+    parallel_archives: bool,
+) -> list[str]:
+    paths = sorted(index)
+    archives = [p for p in paths if p.endswith(".zip")] if parallel_archives else []
+    if len(archives) < 2:
+        return [reason for p in paths
+                for reason in _tracked_entry_reasons(root, p, index[p], object_format)]
+
+    # Rust CodeQL repeatedly reads the full historical evidence set. Schedule
+    # only the ZIPs concurrently, with at most three additional open streams.
+    # All entries use the same bounded snapshot and Git blob comparison.
+    from concurrent.futures import ThreadPoolExecutor
+
+    def check(group: list[str]) -> dict[str, list[str]]:
+        return {p: errors for p in group
+                if (errors := _tracked_entry_reasons(root, p, index[p], object_format))}
+
+    workers = min(3, len(archives))
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        tasks = [pool.submit(check, archives[i::workers]) for i in range(workers)]
+        failures = check([p for p in paths if not p.endswith(".zip")])
+        for task in tasks:
+            failures.update(task.result())
+    return [reason for p in sorted(failures) for reason in failures[p]]
+
+
+def inspect_worktree(
+    root: pathlib.Path, *, parallel_archives: bool = False,
+) -> WorktreeInspection:
     """Compare HEAD, index metadata, and actual tracked bytes without Git stat shortcuts."""
 
     resolved = _repository_root(root)
@@ -579,24 +632,7 @@ def inspect_worktree(root: pathlib.Path) -> WorktreeInspection:
         reasons.append(f"untracked source-input paths present: {len(untracked)}")
 
     object_format = run_git_text(resolved, ["rev-parse", "--show-object-format"])
-    for relative, (mode, expected_id) in sorted(index.items()):
-        pure = pathlib.PurePosixPath(relative)
-        if pure.is_absolute() or ".." in pure.parts or pure.as_posix() != relative:
-            raise GitProvenanceError(f"tracked path is not canonical: {relative}")
-        if mode not in {"100644", "100755"}:
-            reasons.append(f"unsupported tracked mode {mode}: {relative}")
-            continue
-        path = resolved.joinpath(*pure.parts)
-        try:
-            actual_id = _tracked_blob_id(path, relative, object_format)
-        except EvidenceIOError as exc:
-            reasons.append(str(exc))
-            continue
-        if actual_id != expected_id:
-            reasons.append(f"tracked bytes differ from HEAD: {relative}")
-        executable = bool(path.stat().st_mode & (stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH))
-        if executable != (mode == "100755"):
-            reasons.append(f"tracked executable mode differs from HEAD: {relative}")
+    reasons.extend(_tracked_reasons(resolved, index, object_format, parallel_archives))
     return WorktreeInspection(commit=commit, dirty=bool(reasons), reasons=tuple(reasons))
 
 

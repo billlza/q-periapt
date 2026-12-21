@@ -1394,7 +1394,7 @@ jobs:
           javac -version
           gradle --version
       - run: cargo build --locked -p q-periapt-ffi --release
-      - run: gradle test --project-dir bindings/kotlin --no-daemon --warning-mode fail
+      - run: bash artifact/gradle-classpath-retry.sh gradle test --project-dir bindings/kotlin --no-daemon --warning-mode fail
       - name: Execute Android JNI owner API in the host JVM
         run: sh artifact/sdk-jni-host-smoke.sh
       - name: Execute ABI 2 owner API in an independent C consumer
