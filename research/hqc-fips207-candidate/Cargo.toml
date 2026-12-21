@@ -14,7 +14,7 @@ resolver = "2"
 members = ["."]
 
 [dependencies]
-hqc-kem = { version = "=0.1.0-rc.0", default-features = false, features = ["kgen", "ecap", "dcap"] }
+hqc-kem = { version = "=0.1.0-rc.2", default-features = false, features = ["kgen", "ecap", "dcap"] }
 q-periapt-core = { path = "../../crates/q-periapt-core" }
 
 [dev-dependencies]
