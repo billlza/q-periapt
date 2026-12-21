@@ -287,8 +287,11 @@ def consume(args):
         # The shared driver uses an absent override for C; only Swift/Kotlin
         # wrappers supply QPERIAPT_INSTALLED_CLIENT_LANGUAGE.
         environment['QPERIAPT_C_OWNER_CLIENT'] = str(owner_client)
+        # Keep independent debug fixtures from competing for the same runner
+        # during timed handshakes. Each test still runs its concurrent peers.
+        owner_threads = ['--test-threads=1'] if profile == 'debug' else []
         owner = run(['cargo', 'test', '--locked', '--test', 'c_owner', *flags,
-                     '--', '--nocapture'], profile + '-owner-runtime')
+                     '--', '--nocapture', *owner_threads], profile + '-owner-runtime')
         owner_names = re.findall(r'^test ([a-z_:]+) \.\.\. ok$', owner, re.M)
         expected_owner = {
             'c_client_owns_installed_connection_rekeys_and_reconciles_exact_delivery',
