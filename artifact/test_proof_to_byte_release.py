@@ -59,7 +59,7 @@ WINDOWS_RELEASE_RUST_TOOLCHAIN = "1.98.1"
 WINDOWS_RELEASE_RUSTC_VERSION = "rustc 1.98.1 (48a229cea 2026-09-01)"
 WINDOWS_RELEASE_CARGO_VERSION = "cargo 1.98.1 (797e8a9bc 2026-08-05)"
 PINNED_CANONICAL_RUST_ACTION = (
-    "dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c"
+    "dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31"
 )
 RUST_PACKAGE_CONTRACT_SCRIPT = ROOT / "artifact" / "rust-publish-contract.sh"
 RUST_PUBLISH_CONTRACT = ROOT / "artifact" / "rust_publish_contract.py"
@@ -5957,8 +5957,25 @@ with _temporary_release_test_directories(parents):
                 steps = extract_action_steps(source, PINNED_CANONICAL_RUST_ACTION)
                 # The retry wrapper is separately bound to the same action SHA.
                 steps += extract_action_steps(source, "./.github/actions/rust-toolchain-retry")
+                # The same pinned action now also installs the minimum,
+                # matrix and nightly compilers. Bind each exception to its job.
+                other = []
                 minimum = []
                 if path == CI_WORKFLOW:
+                    for job_name, version in (
+                        ("msrv", "1.90.0"),
+                        ("rust-publish-contract", "1.90.0"),
+                        ("continuity-identity-candidate", "1.90.0"),
+                        ("cross-compiler", "${{ matrix.toolchain }}"),
+                        ("fuzz", "nightly-2026-10-07"),
+                    ):
+                        job = extract_workflow_job(source, job_name)
+                        selector = f"          toolchain: {version}\n"
+                        matches = [step for step in extract_action_steps(job, PINNED_CANONICAL_RUST_ACTION)
+                                   if selector in step]
+                        self.assertEqual(len(matches), 1, job_name)
+                        self.assertEqual(matches[0].count(selector), 1)
+                        other.extend(matches)
                     swift = extract_workflow_job(source, "continuity-installed-swift")
                     minimum = [step for step in extract_action_steps(swift, PINNED_CANONICAL_RUST_ACTION)
                                if "          toolchain: 1.90.0\n" in step]
@@ -5966,10 +5983,11 @@ with _temporary_release_test_directories(parents):
                     self.assertIn("        if: matrix.consumer == 'swift'\n", minimum[0])
                     self.assertEqual(minimum[0].count("          toolchain: 1.90.0\n"), 1)
                     self.assertIn('--swift-minimum-toolchain-root "$(rustc +1.90.0 --print sysroot)"', swift)
-                self.assertEqual(len(steps), expected_count + len(minimum))
+                self.assertEqual(len(steps), expected_count + len(minimum) + len(other))
                 canonical = f"          toolchain: {CANONICAL_RUST_TOOLCHAIN}\n"
                 for step in steps:
-                    self.assertEqual(step.count(canonical), 0 if step in minimum else 1)
+                    self.assertEqual(step.count("          toolchain: "), 1)
+                    self.assertEqual(step.count(canonical), 0 if step in minimum + other else 1)
                 self.assertNotIn("cargo +stable", source)
                 self.assertNotIn("toolchain: stable", source)
                 self.assertNotIn("RUSTUP_TOOLCHAIN", source)
@@ -6071,7 +6089,7 @@ with _temporary_release_test_directories(parents):
         for job_name in ("msrv", "rust-publish-contract"):
             selected = extract_workflow_job(ci, job_name)
             self.assertEqual(selected.count("          toolchain: 1.90.0\n"), 1)
-            self.assertIn("dtolnay/rust-toolchain@fa04a1451ff1842e2626ccb99004d0195b455a88", selected)
+            self.assertIn(PINNED_CANONICAL_RUST_ACTION, selected)
         self.assertIn('--report "$report" --report-sha256 "$report_sha256"', package_job)
         self.assertIn("target/sdk-rust-msrv/consumer-Cargo.lock", package_job)
         self.assertNotIn("continue-on-error:", package_job)

@@ -88,7 +88,7 @@ jobs:
             test_continuity_browser_phase \
             2>&1 | tee "$RUNNER_TEMP/continuity-evidence-regressions.log"
           grep -Eq '^Ran [1-9][0-9]* tests? in ' "$RUNNER_TEMP/continuity-evidence-regressions.log"
-      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
         if: matrix.check == 'publication'
         with:
           toolchain: 1.98.1
