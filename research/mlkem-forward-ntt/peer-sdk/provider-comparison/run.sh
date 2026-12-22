@@ -25,8 +25,8 @@ for mode in "${profiles[@]}"; do
     features=prepared-peer
     if [[ "$mode" == dispatch ]]; then features=prepared-peer,linux-x86_64-avx512; fi
     echo "$features" > "$out/features.txt"
-    shasum -a 256 Cargo.lock crates/q-periapt-sdk/src/{lib,tests}.rs \
-        crates/q-periapt-mlkem-native-sys/src/raw.rs "$dir"/*.in "$example" > "$out/inputs.sha256"
+    shasum -a 256 Cargo.lock crates/q-periapt-sdk/src/{lib,tests,prepared/compact}.rs \
+        crates/q-periapt-mlkem-native-sys/src/raw.rs "$dir"/stage.py "$dir"/*.in "$example" > "$out/inputs.sha256"
     cargo build --release --locked --features "$features" -p q-periapt-sdk --example qp_receipt
     bin="$CARGO_TARGET_DIR/release/examples/qp_receipt"
     shasum -a 256 "$bin" > "$out/release.sha256"

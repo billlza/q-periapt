@@ -70,3 +70,27 @@ static void qpn_reference_expand(uint8_t out[6176], const uint8_t key[1184])
             subprocess.run([compiler, *flags, *profile, str(HERE / "check.c"), *objects,
                             "-o", "check"], cwd=out, check=True)
             subprocess.run([str(out / "check")], input=data, cwd=out, check=True)
+
+    if sys.platform == "linux" and platform.machine() == "aarch64":
+        # Test the native x4 layout separately from the portable test unit.
+        # Keep the 768-only injection identical to the Cargo build.
+        native = """
+#if MLK_CONFIG_PARAMETER_SET == 768
+#include "prepared_peer.h"
+#include "aarch64_one_shot.h"
+#include "check_arm_rows.h"
+#endif"""
+        (out / "mlkem_native.c").write_text(source.replace(marker, marker + native))
+        (out / "rows.c").write_text(
+            '#include <string.h>\n#include "mlkem_bridge_native.c"\n'
+            'int main(void) { return qpn_test_public_rows(); }\n')
+        for compiler in compilers:
+            march = "-march=armv8-a+nosha3"
+            subprocess.run([compiler, march, "-I" + str(sysdir / "src"), "-I" + str(vendor),
+                            "-c", str(sysdir / "src/mlkem_bridge_asm.S"), "-o", "asm.o"],
+                           cwd=out, check=True)
+            for profile in (["-O2", "-fsanitize=undefined", "-fno-sanitize-recover=all"], ["-O3"]):
+                subprocess.run([compiler, march, *flags, *profile, "rows.c", "asm.o", "-o", "rows"],
+                               cwd=out, check=True)
+                subprocess.run([str(out / "rows")], cwd=out, check=True)
+                print(compiler, *profile, "PASS 1024 native matrices and public digests", flush=True)
