@@ -15,7 +15,18 @@ type Pause = (
     std::sync::mpsc::Receiver<()>,
 );
 thread_local! {static BEFORE_RETURN:std::cell::RefCell<Option<Pause>>=const{std::cell::RefCell::new(None)};}
-pub(super) fn boundary(name: &str) -> io::Result<()> {
+thread_local! {
+    static BOUNDARIES: std::cell::RefCell<Option<Vec<&'static str>>> = const { std::cell::RefCell::new(None) };
+}
+
+pub(super) fn boundary(name: &'static str) -> io::Result<()> {
+    if matches!(name, "before-order" | "before-full") {
+        BOUNDARIES.with_borrow_mut(|events| {
+            if let Some(events) = events {
+                events.push(name);
+            }
+        });
+    }
     if name == "before-full" {
         BEFORE_RETURN.with(|pause| {
             if let Some((arrived, proceed)) = pause.borrow_mut().take() {
@@ -281,4 +292,95 @@ fn an_ordered_database_can_finish_while_an_unrelated_volume_flush_is_blocked(
         (vec![7; 16384], vec![8; 16384])
     );
     Ok(())
+}
+
+#[test]
+fn a_stable_two_phase_commit_finishes_at_its_second_sync() -> Result<(), CaseError> {
+    let temp = directory().expect("private directory");
+    let path = temp.path().join("witness");
+    let mut owner = OwnedDatabase::provision(&path, |_| Ok::<_, CaseError>(()))?;
+    if !owner.has_ordered_media_commit() {
+        assert!(std::env::var_os("QPERIAPT_REQUIRE_PHYSICAL_MEDIA_PROOF").is_none());
+        return Ok(());
+    }
+    for value in 1..=8 {
+        owner = write(owner, value)?;
+    }
+    let mut measured = Vec::new();
+    for value in 9..=16 {
+        BOUNDARIES.set(Some(Vec::new()));
+        owner = write(owner, value)?;
+        measured.push(BOUNDARIES.take().expect("enabled recorder"));
+    }
+    assert!(
+        measured
+            .iter()
+            .any(|events| events == &["before-order", "before-full"]),
+        "no original ordering point was fulfilled by the final full sync: {measured:?}"
+    );
+    drop(owner);
+    let reopened = OwnedDatabase::open(&path)?;
+    assert_eq!(values(&reopened), (vec![16; 16384], vec![17; 16384]));
+    Ok(())
+}
+
+#[test]
+fn later_backend_writes_and_resizes_invalidate_a_full_receipt() {
+    use crate::filesystem::{BoundedBackend, LockedFileBackend};
+    use redb::StorageBackend;
+    use std::sync::Arc;
+
+    let temp = directory().expect("private directory");
+    let file = std::fs::OpenOptions::new()
+        .read(true)
+        .write(true)
+        .create_new(true)
+        .open(temp.path().join("locked-payload"))
+        .expect("private file");
+    let mut backend = BoundedBackend::new(LockedFileBackend::new(file).expect("exclusive backend"));
+    let receipt = Arc::new(FullReceipt::default());
+    backend.file.receipt = Some(Arc::clone(&receipt));
+    let finish = || receipt.complete(|| backend.file.sync_data());
+    finish().expect("original file full");
+    assert!(*receipt.lock().expect("receipt"));
+    backend.write(0, b"after sync").expect("write to same file");
+    assert!(!*receipt.lock().expect("invalidated write"));
+    finish().expect("new file completion");
+    backend.set_len(3).expect("shorten the same file");
+    assert!(!*receipt.lock().expect("invalidated size"));
+    finish().expect("full after shrink");
+    let err = receipt.complete(|| Err(io::Error::from_raw_os_error(libc::ENOSPC)));
+    assert_eq!(
+        err.expect_err("media failure").raw_os_error(),
+        Some(libc::ENOSPC)
+    );
+    assert!(!*receipt.lock().expect("failed completion"));
+}
+
+#[test]
+fn a_full_receipt_excludes_overlapping_mutation() {
+    use std::sync::mpsc;
+    let receipt = FullReceipt::default();
+    std::thread::scope(|scope| {
+        let (opened, running) = mpsc::channel();
+        let (allow, resume) = mpsc::channel();
+        let shared = &receipt;
+        let complete = scope.spawn(move || {
+            shared.complete(|| {
+                opened.send(()).expect("started");
+                resume.recv().expect("release full");
+                Ok(())
+            })
+        });
+        running.recv().expect("full in progress");
+        assert!(matches!(
+            receipt.0.try_lock(),
+            Err(std::sync::TryLockError::WouldBlock)
+        ));
+        let dirty = scope.spawn(|| receipt.mutate(|| Ok(())));
+        allow.send(()).expect("allow full");
+        complete.join().expect("worker").expect("full");
+        dirty.join().expect("writer").expect("mutation");
+    });
+    assert!(!*receipt.lock().expect("late write must invalidate"));
 }
