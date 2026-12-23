@@ -7,10 +7,16 @@ defect and explicitly excludes the x-only multiplication used by X25519.
 Published 0.2.0 measurements retain their original lockfiles.
 [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620.html)
 
-The active ML-DSA backend pins `fips204` 0.5.1 for
-[RUSTSEC-2026-0682](https://rustsec.org/advisories/RUSTSEC-2026-0682.html).
+The active ML-DSA backend pins `fips204` 0.5.2 for
+[RUSTSEC-2026-0682](https://rustsec.org/advisories/RUSTSEC-2026-0682.html) and
+[RUSTSEC-2026-0707](https://rustsec.org/advisories/RUSTSEC-2026-0707.html).
 The workspace, fuzz targets and three native Continuity lockfiles use the
 same registry checksum. Published measurements keep their recorded versions.
+
+The X25519 differential tests use `orion` 0.18.2 for
+[RUSTSEC-2026-0705](https://rustsec.org/advisories/RUSTSEC-2026-0705.html) and
+[RUSTSEC-2026-0710](https://rustsec.org/advisories/RUSTSEC-2026-0710.html).
+Only the workspace test dependency graph includes this crate.
 
 The maintenance branch uses mlkem-native 2.1.0, `cc` 1.13.0,
 `toml` 1.2.3, `clap` 4.6.10, `zeroize` 1.9.2 and `wasm-bindgen` 0.2.130.
@@ -120,7 +126,7 @@ inside a host process. See the [maintenance command](../crates/q-periapt-cli/REA
 
 ## Deliberate version boundaries
 
-- `fips204` 0.5.1 and `fips205` 0.5.0 retain their upstream SHA3 0.10 and
+- `fips204` 0.5.2 and `fips205` 0.5.0 retain their upstream SHA3 0.10 and
   rand_core 0.6 contracts. Their transitive traits cannot be replaced by forcing
   unrelated major versions. The ML-DSA adapter computes its 32-byte SHAKE128
   pre-hash before calling the 0.5 digest/OID interface, preserving the existing
