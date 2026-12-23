@@ -1222,3 +1222,44 @@ fn close_during_admitted_operation_does_not_free_live_storage() {
     assert_eq!(runtime.state.keys.load(Ordering::Acquire), 0);
     assert_eq!(runtime.state.operations.load(Ordering::Acquire), 0);
 }
+
+#[test]
+fn owned_public_wire_exports_match_and_are_independent() {
+    for salt in [0_u8, 1, 127, 255] {
+        let pk: Vec<_> = (0..PUBLIC_KEY_LEN)
+            .map(|i| (i as u8).wrapping_mul(37).wrapping_add(salt))
+            .collect();
+        let ct: Vec<_> = (0..CIPHERTEXT_LEN)
+            .map(|i| (i as u8).wrapping_mul(71).wrapping_add(salt))
+            .collect();
+        let key = PublicKey::from_bytes(&pk).expect("valid public framing");
+        let ciphertext = Ciphertext::from_bytes(&ct).expect("valid ciphertext framing");
+
+        let mut detached_key = key.to_vec();
+        let mut detached_ct = ciphertext.to_vec();
+        assert_eq!(detached_key, pk);
+        assert_eq!(detached_ct, ct);
+        assert_eq!(detached_key.as_slice(), key.to_bytes());
+        assert_eq!(detached_ct.as_slice(), ciphertext.to_bytes());
+        detached_key.fill(0);
+        detached_ct.fill(0);
+        assert_eq!(key.to_vec(), pk);
+        assert_eq!(ciphertext.to_vec(), ct);
+    }
+}
+
+#[test]
+fn public_wire_framing_still_rejects_short_and_long_inputs() {
+    for len in [0, PUBLIC_KEY_LEN - 1, PUBLIC_KEY_LEN + 1] {
+        assert!(matches!(
+            PublicKey::from_bytes(&vec![0; len]),
+            Err(Error::InvalidLength)
+        ));
+    }
+    for len in [0, CIPHERTEXT_LEN - 1, CIPHERTEXT_LEN + 1] {
+        assert!(matches!(
+            Ciphertext::from_bytes(&vec![0; len]),
+            Err(Error::InvalidLength)
+        ));
+    }
+}

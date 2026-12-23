@@ -26,6 +26,28 @@ impl ParentCheckpoint<'_> {
     }
 }
 impl Owners {
+    // Keep construction copies out of the nested original-journal validation
+    // frame. The returned owner has the same database lease and drop behavior.
+    #[inline(never)]
+    fn parent_owners(
+        path: &Path,
+        key: JournalKey,
+        original: &VerifiedDevice,
+        identity: JournalIdentity,
+        pin: AnchorPin,
+        parent: &ParentCheckpoint<'_>,
+    ) -> Result<Box<Self>, DurableError> {
+        Ok(Box::new(Self {
+            db: open_private_database(path)?,
+            key,
+            owner: bootstrap::storage_owner(original),
+            identity,
+            pin,
+            proposal: parent.proposal.clone(),
+            transferred: None,
+        }))
+    }
+
     fn planned_parent(
         &self,
         parent: &ParentCheckpoint<'_>,
@@ -174,18 +196,10 @@ impl AccountRootJournalRecovery {
         pin: AnchorPin,
         parent: ParentCheckpoint<'_>,
     ) -> Result<Self, DurableError> {
-        let mut owners = Owners {
-            db: open_private_database(path)?,
-            key,
-            owner: bootstrap::storage_owner(original),
-            identity,
-            pin,
-            proposal: parent.proposal.clone(),
-            transferred: None,
-        };
+        let mut owners = Owners::parent_owners(path, key, original, identity, pin, &parent)?;
         owners.reconcile_parent(&parent)?;
         Ok(Self {
-            active: Some(Box::new(owners)),
+            active: Some(owners),
         })
     }
 }
