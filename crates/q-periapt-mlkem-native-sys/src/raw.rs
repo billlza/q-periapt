@@ -10,7 +10,12 @@ mod x86_cpu;
 
 #[cfg(qpn_mlkem_x86_dispatch)]
 pub(super) fn avx2_available() -> bool {
-    x86_cpu::available()
+    x86_cpu::selected() != x86_cpu::Backend::Portable
+}
+
+#[cfg(all(qpn_mlkem_x86_dispatch, feature = "linux-x86_64-avx512"))]
+pub(super) fn chained_available() -> bool {
+    x86_cpu::selected() == x86_cpu::Backend::Chained
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -45,8 +50,12 @@ macro_rules! define_raw_parameter_set {
         encapsulate = ($encapsulate_ffi:ident, $encapsulate:ident, $encapsulate_symbol:literal),
         decapsulate = ($decapsulate_ffi:ident, $decapsulate:ident, $decapsulate_symbol:literal),
         check_public_key = ($check_public_key_ffi:ident, $check_public_key_symbol:literal),
-        avx2 = ($avx2_module:ident, $avx2_keypair_symbol:literal, $avx2_encapsulate_symbol:literal,
-                $avx2_decapsulate_symbol:literal, $avx2_check_public_key_symbol:literal),
+        $(
+            #[$gate:meta]
+            native = ($tier:ident, $module:ident, $available:ident,
+                      $native_keypair:literal, $native_encapsulate:literal,
+                      $native_decapsulate:literal, $native_check:literal),
+        )+
         public_key_len = $public_key_len:literal,
         decapsulation_key_len = $decapsulation_key_len:literal,
         ciphertext_len = $ciphertext_len:literal,
@@ -81,30 +90,31 @@ macro_rules! define_raw_parameter_set {
             fn $check_public_key_ffi(public_key: *const u8) -> c_int;
         }
 
-        #[cfg(qpn_mlkem_x86_dispatch)]
-        mod $avx2_module {
+        $(
+        #[$gate]
+        mod $module {
             use core::ffi::c_int;
             unsafe extern "C" {
-                #[link_name = $avx2_keypair_symbol]
+                #[link_name = $native_keypair]
                 pub(super) fn keypair(
                     public_key: *mut u8,
                     secret_key: *mut u8,
                     seed: *const u8,
                 ) -> c_int;
-                #[link_name = $avx2_encapsulate_symbol]
+                #[link_name = $native_encapsulate]
                 pub(super) fn encapsulate(
                     ciphertext: *mut u8,
                     secret: *mut u8,
                     public_key: *const u8,
                     seed: *const u8,
                 ) -> c_int;
-                #[link_name = $avx2_decapsulate_symbol]
+                #[link_name = $native_decapsulate]
                 pub(super) fn decapsulate(
                     secret: *mut u8,
                     ciphertext: *const u8,
                     secret_key: *const u8,
                 ) -> c_int;
-                #[link_name = $avx2_check_public_key_symbol]
+                #[link_name = $native_check]
                 pub(super) fn check_public_key(public_key: *const u8) -> c_int;
             }
 
@@ -114,8 +124,9 @@ macro_rules! define_raw_parameter_set {
                 // This is a native qualification test, not a skipped success
                 // on hardware that cannot exercise the candidate assembly.
                 assert!(
-                    super::avx2_available(),
-                    "AVX2 differential qualification requires CPU and OS support"
+                    super::$available(),
+                    "{} differential qualification requires CPU and OS support",
+                    stringify!($tier)
                 );
                 for value in 0_u8..32 {
                     // Public deterministic test material, never application keys.
@@ -262,6 +273,7 @@ macro_rules! define_raw_parameter_set {
                 Ok(())
             }
         }
+        )+
 
         pub(super) fn $keypair(
             seed: &[u8; KEY_GENERATION_SEED_LEN],
@@ -270,10 +282,12 @@ macro_rules! define_raw_parameter_set {
         ) -> CallResult {
             let function: unsafe extern "C" fn(*mut u8, *mut u8, *const u8) -> c_int = $keypair_ffi;
             #[cfg(qpn_mlkem_x86_dispatch)]
-            let function = if avx2_available() {
-                $avx2_module::keypair
-            } else {
-                function
+            let function = match x86_cpu::selected() {
+                $(
+                    #[$gate]
+                    x86_cpu::Backend::$tier => $module::keypair,
+                )+
+                _ => function,
             };
             // SAFETY: Exact array types establish all C buffer lengths. Rust's
             // shared/exclusive borrow rules establish that the seed and both
@@ -300,10 +314,12 @@ macro_rules! define_raw_parameter_set {
             let function: unsafe extern "C" fn(*mut u8, *mut u8, *const u8, *const u8) -> c_int =
                 $encapsulate_ffi;
             #[cfg(qpn_mlkem_x86_dispatch)]
-            let function = if avx2_available() {
-                $avx2_module::encapsulate
-            } else {
-                function
+            let function = match x86_cpu::selected() {
+                $(
+                    #[$gate]
+                    x86_cpu::Backend::$tier => $module::encapsulate,
+                )+
+                _ => function,
             };
             // SAFETY: Exact array types establish all buffer lengths and the
             // checked range test establishes that the two shared inputs do not
@@ -332,14 +348,16 @@ macro_rules! define_raw_parameter_set {
             let decapsulate: unsafe extern "C" fn(*mut u8, *const u8, *const u8) -> c_int =
                 $decapsulate_ffi;
             #[cfg(qpn_mlkem_x86_dispatch)]
-            let (check_public_key, decapsulate) = if avx2_available() {
-                (
-                    $avx2_module::check_public_key as unsafe extern "C" fn(*const u8) -> c_int,
-                    $avx2_module::decapsulate
-                        as unsafe extern "C" fn(*mut u8, *const u8, *const u8) -> c_int,
-                )
-            } else {
-                (check_public_key, decapsulate)
+            let (check_public_key, decapsulate) = match x86_cpu::selected() {
+                $(
+                    #[$gate]
+                    x86_cpu::Backend::$tier => (
+                        $module::check_public_key as unsafe extern "C" fn(*const u8) -> c_int,
+                        $module::decapsulate
+                            as unsafe extern "C" fn(*mut u8, *const u8, *const u8) -> c_int,
+                    ),
+                )+
+                _ => (check_public_key, decapsulate),
             };
 
             // Give the public-key check a standalone object, matching the
@@ -397,12 +415,25 @@ define_raw_parameter_set!(
         ffi_mlkem512_check_public_key,
         "qpn_mlkem_bridge_v2_0_0_512_check_public_key"
     ),
-    avx2 = (
+    #[cfg(qpn_mlkem_x86_dispatch)]
+    native = (
+        Avx2,
         avx2_512,
+        avx2_available,
         "qpn_mlkem_bridge_v2_0_0_avx2_512_keypair_derand",
         "qpn_mlkem_bridge_v2_0_0_avx2_512_encapsulate_derand",
         "qpn_mlkem_bridge_v2_0_0_avx2_512_decapsulate",
         "qpn_mlkem_bridge_v2_0_0_avx2_512_check_public_key"
+    ),
+    #[cfg(all(qpn_mlkem_x86_dispatch, feature = "linux-x86_64-avx512"))]
+    native = (
+        Chained,
+        chained_512,
+        chained_available,
+        "qpn_mlkem_bridge_v2_0_0_chained_512_keypair_derand",
+        "qpn_mlkem_bridge_v2_0_0_chained_512_encapsulate_derand",
+        "qpn_mlkem_bridge_v2_0_0_chained_512_decapsulate",
+        "qpn_mlkem_bridge_v2_0_0_chained_512_check_public_key"
     ),
     public_key_len = 800,
     decapsulation_key_len = 1632,
@@ -430,12 +461,25 @@ define_raw_parameter_set!(
         ffi_mlkem768_check_public_key,
         "qpn_mlkem_bridge_v2_0_0_768_check_public_key"
     ),
-    avx2 = (
+    #[cfg(qpn_mlkem_x86_dispatch)]
+    native = (
+        Avx2,
         avx2_768,
+        avx2_available,
         "qpn_mlkem_bridge_v2_0_0_avx2_768_keypair_derand",
         "qpn_mlkem_bridge_v2_0_0_avx2_768_encapsulate_derand",
         "qpn_mlkem_bridge_v2_0_0_avx2_768_decapsulate",
         "qpn_mlkem_bridge_v2_0_0_avx2_768_check_public_key"
+    ),
+    #[cfg(all(qpn_mlkem_x86_dispatch, feature = "linux-x86_64-avx512"))]
+    native = (
+        Chained,
+        chained_768,
+        chained_available,
+        "qpn_mlkem_bridge_v2_0_0_chained_768_keypair_derand",
+        "qpn_mlkem_bridge_v2_0_0_chained_768_encapsulate_derand",
+        "qpn_mlkem_bridge_v2_0_0_chained_768_decapsulate",
+        "qpn_mlkem_bridge_v2_0_0_chained_768_check_public_key"
     ),
     public_key_len = 1184,
     decapsulation_key_len = 2400,
@@ -463,12 +507,25 @@ define_raw_parameter_set!(
         ffi_mlkem1024_check_public_key,
         "qpn_mlkem_bridge_v2_0_0_1024_check_public_key"
     ),
-    avx2 = (
+    #[cfg(qpn_mlkem_x86_dispatch)]
+    native = (
+        Avx2,
         avx2_1024,
+        avx2_available,
         "qpn_mlkem_bridge_v2_0_0_avx2_1024_keypair_derand",
         "qpn_mlkem_bridge_v2_0_0_avx2_1024_encapsulate_derand",
         "qpn_mlkem_bridge_v2_0_0_avx2_1024_decapsulate",
         "qpn_mlkem_bridge_v2_0_0_avx2_1024_check_public_key"
+    ),
+    #[cfg(all(qpn_mlkem_x86_dispatch, feature = "linux-x86_64-avx512"))]
+    native = (
+        Chained,
+        chained_1024,
+        chained_available,
+        "qpn_mlkem_bridge_v2_0_0_chained_1024_keypair_derand",
+        "qpn_mlkem_bridge_v2_0_0_chained_1024_encapsulate_derand",
+        "qpn_mlkem_bridge_v2_0_0_chained_1024_decapsulate",
+        "qpn_mlkem_bridge_v2_0_0_chained_1024_check_public_key"
     ),
     public_key_len = 1568,
     decapsulation_key_len = 3168,

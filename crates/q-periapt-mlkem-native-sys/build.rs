@@ -399,6 +399,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     println!("cargo:rerun-if-changed={NATIVE_ASSEMBLY_WRAPPER}");
     println!("cargo:rerun-if-changed={X86_C_WRAPPER}");
     println!("cargo:rerun-if-changed={X86_ASSEMBLY_WRAPPER}");
+    println!("cargo:rerun-if-changed=src/chained");
     println!("cargo:rerun-if-changed=src/mlkem_bridge.h");
     println!("cargo:rerun-if-changed=src/mlkem_config.h");
     println!("cargo:rerun-if-changed=src/mlkem_fips202_aarch64.h");
@@ -430,10 +431,14 @@ fn main() -> Result<(), Box<dyn Error>> {
             ),
         )
     })?;
-    println!(
-        "cargo:rustc-env=QPN_MLKEM_IMPLEMENTATION_ID={}",
+    let chained = implementation == build_support::MlKemImplementation::X86_64Dispatch
+        && env::var_os("CARGO_FEATURE_LINUX_X86_64_AVX512").is_some();
+    let implementation_id = if chained {
+        "mlkem-native-2.1.0/x86_64-chained+avx2+portable-dispatch"
+    } else {
         implementation.id()
-    );
+    };
+    println!("cargo:rustc-env=QPN_MLKEM_IMPLEMENTATION_ID={implementation_id}");
     if implementation.uses_aarch64_native()
         || implementation == build_support::MlKemImplementation::X86_64Dispatch
     {
@@ -465,19 +470,8 @@ fn main() -> Result<(), Box<dyn Error>> {
     if target == WASM32_UNKNOWN_UNKNOWN {
         validate_wasm_compiler(&compiler)?;
     }
-    build
-        .file(if implementation.uses_aarch64_native() {
-            NATIVE_C_WRAPPER
-        } else {
-            PORTABLE_C_WRAPPER
-        })
-        .warnings(true)
-        .warnings_into_errors(true);
-    if implementation == build_support::MlKemImplementation::X86_64Dispatch {
-        // Keep the portable C wrapper selected above and add the independently
-        // namespaced AVX2 unit. No global compiler AVX2 feature is enabled.
-        build.file(X86_C_WRAPPER);
-    }
+    build.warnings(true).warnings_into_errors(true);
+    let mut registers = build.clone();
     if compiler.is_like_msvc() {
         build.flag("/std:c11").flag("/W4").flag("/WX");
     } else if compiler.is_like_clang() || compiler.is_like_gnu() {
@@ -498,6 +492,44 @@ fn main() -> Result<(), Box<dyn Error>> {
         if freestanding {
             build.flag("-ffreestanding");
         }
+    }
+
+    // Validate the empty baseline before specializing any translation unit.
+    // Never propagate AVX flags to a bridge, the Rust dispatcher or the SCU.
+    if chained {
+        validate_compiler(&build.get_compiler(), implementation, &target_os)?;
+        let mut arithmetic = build.clone();
+        arithmetic
+            .flag("-mavx512bw")
+            .file("src/chained/arithmetic.c")
+            .file("src/chained/codec.c");
+        let mut sampler = build.clone();
+        sampler
+            .flag("-mavx512bw")
+            .flag("-mavx512vbmi")
+            .flag("-mavx512vbmi2")
+            .flag("-mbmi2")
+            .flag("-mpopcnt")
+            .file("src/chained/sampler.c");
+        registers
+            .asm_flag("-Wa,--fatal-warnings")
+            .file("src/chained/registers.S");
+        for unit in [arithmetic, sampler, registers] {
+            for object in unit.try_compile_intermediates()? {
+                build.object(object);
+            }
+        }
+        build
+            .include("vendor/mlkem-native/src")
+            .file("src/chained/bridge.c");
+    }
+    build.file(if implementation.uses_aarch64_native() {
+        NATIVE_C_WRAPPER
+    } else {
+        PORTABLE_C_WRAPPER
+    });
+    if implementation == build_support::MlKemImplementation::X86_64Dispatch {
+        build.file(X86_C_WRAPPER);
     }
 
     if implementation.uses_aarch64_native()
