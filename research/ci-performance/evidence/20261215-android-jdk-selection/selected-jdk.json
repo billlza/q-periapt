@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "scope": "Ubuntu JDK selection and alias compatibility. The hosted observation predates the Gradle seed patch and does not execute it.",
+  "hosted_observation": {
+    "repo": "billlza/q-periapt",
+    "pull_request": 241,
+    "head_sha": "4c024b5abb891e9607904098760093119c9310f5",
+    "checkout_sha": "9b37be1a1cca339cdd7727938f636179fab88862",
+    "workflow": ".github/workflows/ci.yml",
+    "run_id": 49406362605,
+    "run_attempt": 1,
+    "job": "bindings-android-runtime-minimum",
+    "job_id": 152074911144,
+    "url": "https://github.com/billlza/q-periapt/actions/runs/49406362605/job/152074911144",
+    "image": "ubuntu-24.04",
+    "image_release_tag": "ubuntu24/20261129.29",
+    "image_sources_commit": "869a8c5bac4db14fb1aa56a3a3aa28db5b23e253",
+    "setup_java_commit": "b6effb05e454b25005698d916606bdc6ffcbf961",
+    "java_home": "/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64",
+    "selected_job_log_lines": [
+      {
+        "line": 17,
+        "text": "2026-12-14T22:57:59.8089606Z Image: ubuntu-24.04"
+      },
+      {
+        "line": 18,
+        "text": "2026-12-14T22:57:59.8090206Z Version: 20261129.29.1"
+      },
+      {
+        "line": 20,
+        "text": "2026-12-14T22:57:59.8093072Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29"
+      },
+      {
+        "line": 34,
+        "text": "2026-12-14T22:58:00.8401499Z Download action repository 'actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961' (SHA:b6effb05e454b25005698d916606bdc6ffcbf961)"
+      },
+      {
+        "line": 289,
+        "text": "2026-12-14T23:00:48.7129538Z 9b37be1a1cca339cdd7727938f636179fab88862"
+      },
+      {
+        "line": 709,
+        "text": "2026-12-14T23:01:09.1480173Z   Path: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64"
+      },
+      {
+        "line": 731,
+        "text": "2026-12-14T23:01:09.1738936Z   JAVA_HOME: /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/21.0.13-2/x64"
+      },
+      {
+        "line": 737,
+        "text": "2026-12-14T23:01:10.8266397Z OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (build 21.0.13.1+2-LTS, mixed mode, sharing)"
+      }
+    ]
+  },
+  "upstream_sources": [
+    {
+      "repo": "actions/runner-images",
+      "commit": "869a8c5bac4db14fb1aa56a3a3aa28db5b23e253",
+      "path": "images/ubuntu/scripts/build/install-java-tools.sh",
+      "git_blob_sha1": "2b2e65b7d92bffdfdb3376f5820c69bfeb3ef5fa",
+      "line_range": [
+        38,
+        72
+      ],
+      "url": "https://github.com/actions/runner-images/blob/869a8c5bac4db14fb1aa56a3a3aa28db5b23e253/images/ubuntu/scripts/build/install-java-tools.sh#L38-L72",
+      "detail": "The tool cache version directory contains an x64 symlink to the installed Temurin directory.",
+      "sha256": "11a27811fe1f725dba4d0d339ef7d44cd8b999a1917fa8de1b577994a8636017"
+    },
+    {
+      "repo": "actions/runner-images",
+      "commit": "869a8c5bac4db14fb1aa56a3a3aa28db5b23e253",
+      "path": "images/ubuntu/scripts/build/configure-environment.sh",
+      "git_blob_sha1": "a33d3889520c07db3997577fe63d7215acd9917a",
+      "line_range": [
+        42,
+        42
+      ],
+      "url": "https://github.com/actions/runner-images/blob/869a8c5bac4db14fb1aa56a3a3aa28db5b23e253/images/ubuntu/scripts/build/configure-environment.sh#L42-L42",
+      "detail": "The tool cache root is /opt/hostedtoolcache.",
+      "sha256": "71a66be806121cb59352945afbacc72574dbf1e8573818cc9ca724b3249c0300"
+    },
+    {
+      "repo": "actions/setup-java",
+      "commit": "b6effb05e454b25005698d916606bdc6ffcbf961",
+      "path": "src/distributions/base-installer.ts",
+      "git_blob_sha1": "bf8d9d3b7d04e9bc320e1b803a56c061b1e9bb9c",
+      "line_range": [
+        326,
+        340
+      ],
+      "url": "https://github.com/actions/setup-java/blob/b6effb05e454b25005698d916606bdc6ffcbf961/src/distributions/base-installer.ts#L326-L340",
+      "detail": "The selected installation path is exported as JAVA_HOME and the action output path.",
+      "sha256": "597254b2a5cc10bf546257e74bd605d5260f5d2699ec9f33085d2b7a706b99d3"
+    },
+    {
+      "repo": "actions/setup-java",
+      "commit": "b6effb05e454b25005698d916606bdc6ffcbf961",
+      "path": "action.yml",
+      "git_blob_sha1": "396e53c708fa14eaf6f45eaa50e8ae499c1aa498",
+      "line_range": [
+        97,
+        104
+      ],
+      "url": "https://github.com/actions/setup-java/blob/b6effb05e454b25005698d916606bdc6ffcbf961/action.yml#L97-L104",
+      "detail": "The path output contract identifies the same Java home.",
+      "sha256": "54e5e8ef36785d9800698a0889ed17bacbdeb9f9fedcf3bbb0999b722c230bae"
+    }
+  ],
+  "inference": "For this x86_64 image, the image build script (architecture lines 12–18 and installation lines 38–72) links the tool cache x64 path to /usr/lib/jvm/temurin-21-jdk-amd64. The link target is inferred from the exact image source. No readlink result was recorded by the earlier job.",
+  "contract": "Match raw JAVA_HOME to the pinned setup-java output before resolving that output. Use the canonical path in subsequent descriptor-based checks of release. Keep the release digest in the producer and consumer identity."
+}

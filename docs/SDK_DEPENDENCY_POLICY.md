@@ -7,7 +7,18 @@ defect and explicitly excludes the x-only multiplication used by X25519.
 Published 0.2.0 measurements retain their original lockfiles.
 [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620.html)
 
-The 0.2.1 candidate uses mlkem-native 2.1.0, fips204 0.5.0, `cc` 1.13.0,
+The active ML-DSA backend pins `fips204` 0.5.2 for
+[RUSTSEC-2026-0682](https://rustsec.org/advisories/RUSTSEC-2026-0682.html) and
+[RUSTSEC-2026-0707](https://rustsec.org/advisories/RUSTSEC-2026-0707.html).
+The workspace, fuzz targets and three native Continuity lockfiles use the
+same registry checksum. Published measurements keep their recorded versions.
+
+The X25519 differential tests use `orion` 0.18.2 for
+[RUSTSEC-2026-0705](https://rustsec.org/advisories/RUSTSEC-2026-0705.html) and
+[RUSTSEC-2026-0710](https://rustsec.org/advisories/RUSTSEC-2026-0710.html).
+Only the workspace test dependency graph includes this crate.
+
+The maintenance branch uses mlkem-native 2.1.0, `cc` 1.13.0,
 `toml` 1.2.3, `clap` 4.6.10, `zeroize` 1.9.2 and `wasm-bindgen` 0.2.130.
 Its current host-store types and recovery reader use redb 5.0.1. The optional
 migration command retains redb 2.6.4 to read the older disk format.
@@ -115,12 +126,12 @@ inside a host process. See the [maintenance command](../crates/q-periapt-cli/REA
 
 ## Deliberate version boundaries
 
-- `fips204` 0.5.0 and `fips205` 0.5.0 retain their upstream SHA3 0.10 and
+- `fips204` 0.5.2 and `fips205` 0.5.0 retain their upstream SHA3 0.10 and
   rand_core 0.6 contracts. Their transitive traits cannot be replaced by forcing
   unrelated major versions. The ML-DSA adapter computes its 32-byte SHAKE128
   pre-hash before calling the 0.5 digest/OID interface, preserving the existing
-  message-based API. All three parameter sets pass the retained NIST pure and
-  HashML-DSA vectors and the independent RustCrypto differential tests.
+  message-based API. Qualification covers all three parameter sets with the retained
+  NIST pure and HashML-DSA vectors and independent RustCrypto differential tests.
   The five live lockfiles advance together; archived paper and release sources
   retain their original dependency identities.
 - The development-only `ml-kem` 0.2.3 oracle compares every expanded secret-key

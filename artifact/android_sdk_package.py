@@ -167,7 +167,9 @@ def run(args: list[str], log: Path, cwd: Path, env: dict, *, retry_classpath_dow
                 write_command_log(descriptor, f"{log.name}-attempt-{attempt}", result.stdout, result.stderr,
                                   {"argv": args, "cwd": str(cwd), "returncode": result.returncode,
                                    "timeout_seconds": remaining, "attempt": attempt})
-            pause = 10 if attempt == 1 else 20
+            # Match the Kotlin classpath backoff. The previous 10/20 s waits
+            # exhausted all three attempts within one minute of a Central 429.
+            pause = 30 if attempt == 1 else 90
             if (not retry_classpath_download or result.returncode != 1 or attempt == 3
                     or stdout_remaining <= 0 or stderr_remaining <= 0
                     or not retryable_maven_classpath_failure(result.stdout, result.stderr)

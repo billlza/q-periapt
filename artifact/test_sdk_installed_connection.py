@@ -4,6 +4,7 @@ import copy
 import hashlib
 import os
 import tempfile
+import tomllib
 import unittest
 from unittest.mock import patch
 
@@ -13,6 +14,16 @@ from sdk_connection_interop import StaticClientLinkage, verify_client_load, veri
 
 
 class InstalledConnectionAdmissionTests(unittest.TestCase):
+    def test_connection_consumer_pins_match_offline_workspace_lock(self):
+        manifest = tomllib.loads((installed.ROOT / installed.RUST_FIXTURE).read_text(encoding="utf-8"))
+        locked = rust.external_lock((installed.ROOT / "Cargo.lock").read_bytes())
+        for name, dependency in (
+            ("rustls", manifest["dependencies"]["rustls"]),
+            ("rustix", manifest["target"]["cfg(unix)"]["dependencies"]["rustix"]),
+        ):
+            with self.subTest(package=name):
+                self.assertIn(dependency["version"], {f"={version}" for package, version in locked if package == name})
+
     def test_explicit_toolchain_replaces_ambient_compiler_and_selector_settings(self):
         original = {"PATH": "/ambient/bin", "RUSTUP_HOME": "/ambient/rustup",
             "RUSTC": "/ambient/rustc", "RUSTC_WRAPPER": "/ambient/wrapper",
