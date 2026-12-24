@@ -103,6 +103,7 @@ main "$@"
         for flags, deadline, retries, options in (([], "360", "1", []),
                                                   (["-p"], "360", "0", []),
                                                   (["-n", "-t", "900"], "900", "1", ["--no-install-recommends"]),
+                                                  (["-n", "-n"], "360", "1", ["--no-install-recommends"]),
                                                   (["-p", "-n", "-t", "20"], "20", "0", ["--no-install-recommends"])):
             with self.subTest(flags=flags), tempfile.TemporaryDirectory() as name:
                 trace = Path(name) / "dispatch"

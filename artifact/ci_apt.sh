@@ -66,10 +66,10 @@ install_packages() {
 
 main() {
   local OPTIND=1 option deadline=360 source_mode=mirrors acquisition_retries=1
-  local -a install_options=()
+  local omit_recommends=0
   while getopts ':npt:' option; do
     case "$option" in
-      n) install_options=(--no-install-recommends) ;;
+      n) omit_recommends=1 ;;
       p) source_mode=primary; acquisition_retries=0 ;;
       t)
         [[ "$OPTARG" =~ ^[1-9][0-9]{0,2}$ && "$OPTARG" -le 900 ]] || {
@@ -94,7 +94,10 @@ main() {
   chmod 0755 "$apt_workspace"
   mkdir -p "$apt_workspace/sourceparts" "$apt_workspace/lists" "$apt_workspace/cache/archives"
   write_sources "$apt_workspace" "${ID:-}" "$suite" "$architecture" "$source_mode"
-  install_packages "$apt_workspace" "$deadline" "$acquisition_retries" "${install_options[@]}" "$@"
+  if (( omit_recommends )); then
+    set -- --no-install-recommends "$@"
+  fi
+  install_packages "$apt_workspace" "$deadline" "$acquisition_retries" "$@"
 }
 
 if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
