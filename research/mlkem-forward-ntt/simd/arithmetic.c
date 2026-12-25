@@ -67,32 +67,71 @@ static inline vec wide_product(vec y, unsigned k)
     return mont(y, splat(wide_z[k]), splat(wide_c[k]));
 }
 
+/* Chained tiles take both halves directly from the preceding layer.
+ * The generated pair shuffles restore coefficient order at tile exit. */
+#ifdef QPN_CHAINED
+#if LANES != 32
+#error Chained tiles require AVX-512BW
+#endif
+#define FW_LEFT(w,a,b) FW_##w##_A(a,b)
+#define FW_RIGHT(w,a,b) FW_##w##_B(a,b)
+#define IV_LEFT(w,a,b) IV_##w##_A(a,b)
+#define IV_RIGHT(w,a,b) IV_##w##_B(a,b)
+#define LOW(w,x,y) (x)
+#define HIGH(w,x,y) (y)
+#define RESTORE(dir,a,b) do {                                                 \
+    vec first = dir##_END_A(a, b);                                            \
+    b = dir##_END_B(a, b);                                                    \
+    a = first;                                                                \
+} while (0)
+#else
+#define FW_LEFT(w,a,b) LEFT_##w(a,b)
+#define FW_RIGHT(w,a,b) RIGHT_##w(a,b)
+#define IV_LEFT FW_LEFT
+#define IV_RIGHT FW_RIGHT
+#define LOW(w,x,y) FIRST_##w(x,y)
+#define HIGH(w,x,y) SECOND_##w(x,y)
+#define RESTORE(dir,a,b) ((void)0)
+#endif
+
 /* The forward input is in [-3328,3328]. The largest seven-layer magnitude
  * is 16117. The interval checker also supplies both endpoints at each index. */
+static inline void forward_layer(int16_t p[256], unsigned w)
+{
+    unsigned k = 128 / w;
+    for (unsigned base = 0; base < 256; base += 2 * w, ++k) {
+        for (unsigned i = base; i < base + w; i += LANES) {
+            qpn_step(1, w, i, k);
+            vec x = load(p + i), t = wide_product(load(p + i + w), k);
+            store(p + i, x + t);
+            store(p + i + w, x - t);
+        }
+    }
+}
+
 #define FORWARD(W) do {                                                       \
     qpn_step(2, W, 2*off, off);                                               \
-    vec x = LEFT_##W(a, b), y = RIGHT_##W(a, b);                              \
+    vec x = FW_LEFT(W, a, b), y = FW_RIGHT(W, a, b);                          \
     vec t = mont(y, load(fw##W##_z + off), load(fw##W##_c + off));            \
-    a = FIRST_##W(x + t, x - t);                                              \
-    b = SECOND_##W(x + t, x - t);                                             \
+    a = LOW(W, x + t, x - t);                                                 \
+    b = HIGH(W, x + t, x - t);                                                \
 } while (0)
 
 __attribute__((noinline)) int forward_ntt(int16_t p[256])
 {
+#ifdef QPN_CHAINED
+    forward_layer(p, 128);
+    forward_layer(p, 64);
+    forward_layer(p, 32);
+#else
     for (unsigned w = 128; w >= LANES; w >>= 1) {
-        unsigned k = 128 / w;
-        for (unsigned base = 0; base < 256; base += 2 * w, ++k) {
-            for (unsigned i = base; i < base + w; i += LANES) {
-                qpn_step(1, w, i, k);
-                vec x = load(p + i), t = wide_product(load(p + i + w), k);
-                store(p + i, x + t);
-                store(p + i + w, x - t);
-            }
-        }
+        forward_layer(p, w);
     }
+#endif
     for (unsigned off = 0; off < 128; off += LANES) {
         vec a = load(p + 2 * off), b = load(p + 2 * off + LANES);
         FORWARD_TILE
+        RESTORE(FW, a, b);
         store(p + 2 * off, a);
         store(p + 2 * off + LANES, b);
     }
@@ -125,13 +164,26 @@ static inline vec inverse_sum(vec sum, unsigned width)
     return (width == 8 || width == 64) ? wide_product(sum, 0) : sum;
 }
 
+static inline void inverse_layer(int16_t p[256], unsigned w)
+{
+    unsigned k = 256 / w - 1;
+    for (unsigned base = 0; base < 256; base += 2 * w, --k) {
+        for (unsigned i = base; i < base + w; i += LANES) {
+            qpn_step(3, w, i, k);
+            vec x = load(p + i), y = load(p + i + w);
+            store(p + i, inverse_sum(x + y, w));
+            store(p + i + w, wide_product(y - x, k));
+        }
+    }
+}
+
 #define INVERSE(W) do {                                                       \
     qpn_step(4, W, 2*off, off);                                               \
-    vec x = LEFT_##W(a, b), y = RIGHT_##W(a, b);                              \
+    vec x = IV_LEFT(W, a, b), y = IV_RIGHT(W, a, b);                          \
     vec sum = inverse_sum(x + y, W);                                          \
     vec t = mont(y - x, load(iv##W##_z + off), load(iv##W##_c + off));        \
-    a = FIRST_##W(sum, t);                                                    \
-    b = SECOND_##W(sum, t);                                                   \
+    a = LOW(W, sum, t);                                                       \
+    b = HIGH(W, sum, t);                                                      \
 } while (0)
 
 void qpn_inverse(int16_t p[256])
@@ -140,20 +192,19 @@ void qpn_inverse(int16_t p[256])
         qpn_step(5, 0, 2*off, 2*off + LANES);
         vec a = scaled(load(p + 2 * off)), b = scaled(load(p + 2 * off + LANES));
         INVERSE_TILE
+        RESTORE(IV, a, b);
         store(p + 2 * off, a);
         store(p + 2 * off + LANES, b);
     }
+#ifdef QPN_CHAINED
+    inverse_layer(p, 32);
+    inverse_layer(p, 64);
+    inverse_layer(p, 128);
+#else
     for (unsigned w = LANES; w <= 128; w <<= 1) {
-        unsigned k = 256 / w - 1;
-        for (unsigned base = 0; base < 256; base += 2 * w, --k) {
-            for (unsigned i = base; i < base + w; i += LANES) {
-                qpn_step(3, w, i, k);
-                vec x = load(p + i), y = load(p + i + w);
-                store(p + i, inverse_sum(x + y, w));
-                store(p + i + w, wide_product(y - x, k));
-            }
-        }
+        inverse_layer(p, w);
     }
+#endif
 }
 #undef INVERSE
 

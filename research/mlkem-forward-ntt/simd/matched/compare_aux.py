@@ -17,9 +17,21 @@ q = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(q)
 
 
-def build(tmp, metadata, codec):
+def build(tmp, metadata, codec, *, chained=False):
     flags = metadata["flags"]
     name = "matched-codec" if codec else "matched"
+    operator = tmp / "operators.o"
+    if chained:
+        q.require(codec, "paired comparison requires the same codec")
+        name = "matched-chained"
+        header = tmp / "layout.h"
+        header.write_text(q.layout.generate(32, chained=True))
+        operator = tmp / "chained.o"
+        compile_flags = [flag for flag in flags if flag != "-shared"]
+        subprocess.run([q.CC, *compile_flags, "-mavx512bw", "-DQPN_CHAINED",
+                        *metadata["instrumentation"], "-I", str(tmp), "-c",
+                        str(SIMD / "arithmetic.c"), "-o", str(operator)], check=True)
+        metadata["chained_layout_sha256"] = q.sha(header)
     source = tmp / "matched.c"
     base = (q.NTT / "fixture.c").read_text()
     source.write_text(base.replace('"mlkem_config.h"', '"matched_config.h"'))
@@ -33,7 +45,7 @@ def build(tmp, metadata, codec):
                         "-o", str(obj)], check=True)
         extra = ["-DQPN_CODEC12", str(obj)]
     subprocess.run([q.CC, *flags, *metadata["shared_defines"], "-DQPN_TEST_UPSTREAM_AVX2",
-                    *(f"-I{p}" for p in include), *extra, str(source), str(tmp / "operators.o"),
+                    *(f"-I{p}" for p in include), *extra, str(source), str(operator),
                     str(tmp / "registers.o"), str(tmp / "upstream-arithmetic.o"),
                     "-o", str(path)], check=True)
     metadata["matched_fixture_sha256"] = q.sha(source)
@@ -86,10 +98,32 @@ def main():
         libs["matched"] = build(tmp, data, False)
         libs["matched-codec"] = build(tmp, data, True)
         report["codec_cases"] = check_codec(libs["matched-codec"])
+        libs["matched-chained"] = build(tmp, data, True, chained=True)
+        candidate = libs["matched-chained"]
         report["build"] = data
+        report["candidate"] = "matched-chained"
+        report["forward_polynomials"] = q.v.check_ntt(candidate, montgomery=True)
+        report["operators"] = q.check_arithmetic(candidate)
+        report["ring_cases"] = q.ring.verify(candidate)
+        report["bounds"] = q.ranges.verify(candidate, "montgomery")
+        if args.ubsan:
+            report["public_schedule"] = q.schedule.verify(candidate, 32)
         report["complete"], calls = q.operations(libs, "matched-codec", args.ubsan)
+        if args.ubsan:
+            checked, _ = q.operations(libs, "matched-chained", True)
+            q.require(checked == report["complete"], "chained hook count mismatch")
+            report["chained_complete"] = checked
         if args.benchmark:
-            report["timing"] = q.benchmark(libs, "matched-codec", calls, args.seed)
+            timing = q.benchmark(libs, "matched-codec", calls, args.seed)
+            for operation in timing["operations"].values():
+                operation["chained_ratios"] = q.ratios(operation["batches"], list(libs),
+                                                       "matched-chained")
+            names = ["matched-codec", "matched-chained"]
+            paired = q.v.measure_kernels({name: libs[name] for name in names})
+            paired["ratios"] = q.ratios(paired["batches_in_backend_order"], names,
+                                        "matched-chained")
+            timing["chained_forward"] = paired
+            report["timing"] = timing
         q.require(q.identity() == report["identity"] and identity() == report["matched_inputs"],
                   "matched comparison input drift")
         print(json.dumps(report, sort_keys=True, separators=(",", ":")))

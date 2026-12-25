@@ -20,6 +20,7 @@ workspace = true
 # everywhere; the actual dataflow check happens only under Valgrind.
 valgrind = []
 linux-x86_64-avx2 = ["q-periapt-backends/linux-x86_64-avx2"]
+linux-x86_64-avx512 = ["q-periapt-backends/linux-x86_64-avx512"]
 
 [dependencies]
 q-periapt-core = { version = "=0.2.1", path = "../crates/q-periapt-core" }

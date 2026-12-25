@@ -21,6 +21,7 @@ include = [
     "/src/*.c",
     "/src/*.h",
     "/src/*.rs",
+    "/src/chained/**",
     "/vendor/INVENTORY.sha256",
     "/vendor/LICENSE-INVENTORY.md",
     "/vendor/LICENSE.mlkem-native",
@@ -38,6 +39,7 @@ workspace = true
 # Candidate only until Linux runtime, binary CT and performance gates qualify it.
 # Always includes the same-algorithm portable path and checks CPU/OS support.
 linux-x86_64-avx2 = []
+linux-x86_64-avx512 = ["linux-x86_64-avx2"]
 
 [build-dependencies]
 # Pin the current C build driver for repeatable target-specific qualification.

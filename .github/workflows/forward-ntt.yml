@@ -8,6 +8,7 @@ on:
       - 'research/mlkem-backend-comparison/**'
       - 'crates/q-periapt-mlkem-native-sys/**'
       - 'crates/q-periapt-backends/vectors/**'
+      - 'crates/q-periapt-backends/examples/archive_dispatch.rs'
   push:
     branches: ['development/0.3.0']
     paths:
@@ -16,10 +17,11 @@ on:
       - 'research/mlkem-backend-comparison/**'
       - 'crates/q-periapt-mlkem-native-sys/**'
       - 'crates/q-periapt-backends/vectors/**'
+      - 'crates/q-periapt-backends/examples/archive_dispatch.rs'
   workflow_dispatch:
     inputs:
       avx512:
-        description: Qualify own and upstream AVX-512; require F, VL and DQ CPU/OS support
+        description: Qualify native AVX-512 operators and require a worker with full CPU and OS support
         required: false
         default: false
         type: boolean
@@ -73,11 +75,81 @@ jobs:
 
   avx512-schedule:
     name: Qualify native AVX-512 schedule
-    # The existing manual avx512=true path includes this comparison. PRs and
-    # development pushes require their own explicit native qualification.
-    if: github.event_name != 'workflow_dispatch'
+    # SDK and release tests must run on a worker that admitted the full tier.
+    if: ${{ !cancelled() && (github.event_name != 'workflow_dispatch' || inputs.avx512) }}
+    needs: avx512-hosts
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 5
+    steps:
+      - name: Require successful workers
+        env:
+          RESULT: ${{ needs.avx512-hosts.result }}
+        run: test "$RESULT" = success
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: artifact
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        id: evidence_python
+        with:
+          python-version: "3.14.7"
+          check-latest: false
+          update-environment: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          pattern: forward-ntt-native-avx512-ubuntu-*
+          path: batches
+      - name: Require native AVX-512 evidence from this revision
+        env:
+          SOURCE: ${{ github.sha }}
+          QPERIAPT_PYTHON: ${{ steps.evidence_python.outputs.python-path }}
+        run: |
+          sh artifact/python-run.sh - <<'PYTHON'
+          import hashlib, json, os
+          from pathlib import Path
+          native = []
+          for runner in ("ubuntu-24.04", "ubuntu-latest"):
+              # Partial reruns can reuse successful jobs from an earlier attempt.
+              folders = Path("batches").glob(f"forward-ntt-native-avx512-{runner}-*")
+              batch = max(folders, key=lambda p: int(p.name.rsplit("-", 1)[1]))
+              if (batch/"revisions.txt").read_text().splitlines()[0] != os.environ["SOURCE"]:
+                  raise ValueError("stale qualification")
+              wide = json.loads((batch/"native-features.json").read_bytes())["native_admitted"]
+              target = "avx512bw" if wide else "avx2"
+              report = json.loads((batch/f"simd-{target}-ubsan.json").read_bytes())
+              if report["target"] != target or not report["ubsan"] or not report["complete"]:
+                  raise ValueError(f"incomplete {target} checks")
+              if hashlib.sha256((batch/"dispatch").read_bytes()).hexdigest() != (batch/"dispatch.sha256").read_text().split()[0]:
+                  raise ValueError("dispatch binary digest mismatch")
+              if wide:
+                  archive = hashlib.sha256((batch/"native.a").read_bytes()).hexdigest()
+                  for seed in (203032, 203033):
+                      data = json.loads((batch/f"archive-{seed}.json").read_bytes())
+                      if data["archive_sha256"] != archive or data["timing"]["seed"] != seed:
+                          raise ValueError("archive identity mismatch")
+                  for name in ("objects", "simd-avx512bw-benchmark", "paired-ubsan", "paired-benchmark",
+                               "ubsan", "timings", "sampler-ubsan", "sampler-203030", "sampler-203031"):
+                      if not json.loads((batch/f"{name}.json").read_bytes()):
+                          raise ValueError(f"missing {name} evidence")
+                  native.append(runner)
+          if not native:
+              raise ValueError("No worker completed the native AVX-512 schedule")
+          print("Qualified AVX-512:", native)
+          PYTHON
+
+  avx512-hosts:
+    name: Measure native x86 operators (${{ matrix.runner }})
+    if: github.event_name != 'workflow_dispatch' || inputs.avx512
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-latest]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    env:
+      CARGO_HTTP_MULTIPLEXING: "false"
+      CARGO_NET_RETRY: "10"
+      RUSTFLAGS: "-D warnings"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -89,6 +161,7 @@ jobs:
           check-latest: false
           update-environment: false
       - name: Admit native CPU and OS features
+        id: admission
         env:
           EXPECTED_COMMIT: ${{ github.sha }}
         run: |
@@ -111,23 +184,38 @@ jobs:
               const int avx512f = __builtin_cpu_supports("avx512f") != 0;
               const int avx512vl = __builtin_cpu_supports("avx512vl") != 0;
               const int avx512dq = __builtin_cpu_supports("avx512dq") != 0;
+              const int avx512bw = __builtin_cpu_supports("avx512bw") != 0;
+              const int vbmi = __builtin_cpu_supports("avx512vbmi") != 0;
+              const int vbmi2 = __builtin_cpu_supports("avx512vbmi2") != 0;
               const int admitted = avx2 && bmi2 && popcnt && ssse3 && sse41 &&
-                                   avx512f && avx512vl && avx512dq;
+                                   avx512f && avx512vl && avx512dq && avx512bw && vbmi && vbmi2;
               printf("{\"avx2\":%d,\"bmi2\":%d,\"popcnt\":%d,\"ssse3\":%d,"
                      "\"sse4.1\":%d,\"avx512f\":%d,\"avx512vl\":%d,\"avx512dq\":%d,"
+                     "\"avx512bw\":%d,\"vbmi\":%d,\"vbmi2\":%d,"
                      "\"native_admitted\":%d}\n", avx2, bmi2, popcnt, ssse3,
-                     sse41, avx512f, avx512vl, avx512dq, admitted);
-              if (!admitted) {
-                  fputs("Native AVX2 and AVX-512F/VL/DQ CPU/OS support is required.\n", stderr);
-              }
-              return admitted ? 0 : 1;
+                     sse41, avx512f, avx512vl, avx512dq, avx512bw, vbmi, vbmi2, admitted);
+              if (!(avx2 && bmi2 && popcnt && ssse3 && sse41)) return 1;
+              return admitted ? 0 : 78;
           }
           PROBE
           /usr/bin/cc -std=c99 -O2 -march=x86-64 -msse2 -Wall -Wextra -Werror \
             -Wconversion -Wsign-conversion -pedantic-errors \
             target/forward-ntt-avx512/isa-probe.c -o "$RUNNER_TEMP/qperiapt-avx512-isa-probe"
-          "$RUNNER_TEMP/qperiapt-avx512-isa-probe" > target/forward-ntt-avx512/native-features.json
+          status=0
+          "$RUNNER_TEMP/qperiapt-avx512-isa-probe" > target/forward-ntt-avx512/native-features.json || status=$?
+          case "$status" in
+            0) echo 'native=true' >> "$GITHUB_OUTPUT" ;;
+            78) echo 'native=false' >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
+      - name: Exercise the AVX2 tier on hosts without the wider instruction set
+        if: steps.admission.outputs.native == 'false'
+        env:
+          QPERIAPT_PYTHON: ${{ steps.avx512_python.outputs.python-path }}
+        run: |
+          sh artifact/python-run.sh research/mlkem-forward-ntt/simd/qualify.py --target avx2 --ubsan > target/forward-ntt-avx512/simd-avx2-ubsan.json
       - name: Verify scheduled and mixed Keccak with complete KEM measurements
+        if: steps.admission.outputs.native == 'true'
         env:
           QPERIAPT_PYTHON: ${{ steps.avx512_python.outputs.python-path }}
         run: |
@@ -143,11 +231,84 @@ jobs:
           taskset -c "$ntt_cpu" sh artifact/python-run.sh \
             research/mlkem-backend-comparison/compare.py --schedule --x1-schedule --benchmark \
             > target/forward-ntt-avx512/timings.json
+      - name: Verify the public matrix sampler and retain two paired runs
+        if: steps.admission.outputs.native == 'true'
+        env:
+          QPERIAPT_PYTHON: ${{ steps.avx512_python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          out=target/forward-ntt-avx512
+          sampler=research/mlkem-forward-ntt/simd/matched/compare_sampler.py
+          sh artifact/python-run.sh "$sampler" --ubsan > "$out/sampler-ubsan.json"
+          for seed in 203030 203031; do
+            sh artifact/python-run.sh "$sampler" --benchmark --seed "$seed" > "$out/sampler-$seed.json"
+          done
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
+        with:
+          toolchain: 1.98.1
+          components: clippy,rustfmt
+      - name: Verify CPU selection in the linked release binary
+        env:
+          NATIVE: ${{ steps.admission.outputs.native }}
+        run: |
+          set -euo pipefail
+          out=target/forward-ntt-avx512
+          cargo build --locked --release -p q-periapt-mlkem-native-sys --features linux-x86_64-avx512
+          rustc --edition=2021 -Dwarnings -C opt-level=3 -C lto=thin -C codegen-units=1 -C overflow-checks=yes -L dependency=target/release/deps \
+            --extern q_periapt_mlkem_native_sys=target/release/libq_periapt_mlkem_native_sys.rlib \
+            crates/q-periapt-backends/examples/archive_dispatch.rs -o "$out/dispatch"
+          "$out/dispatch" | tee "$out/selected.txt"
+          sha256sum "$out/dispatch" > "$out/dispatch.sha256"
+          if [ "$NATIVE" = true ]; then
+            grep -Fxq 'mlkem-native-2.1.0/x86_64-chained-avx512' "$out/selected.txt"
+          else
+            grep -Fxq 'mlkem-native-2.1.0/x86_64-native-arith+fips202-avx2' "$out/selected.txt"
+            cargo test --locked --release -p q-periapt-mlkem-native-sys --features linux-x86_64-avx2
+          fi
+      - name: Compare both native implementations with the portable control
+        if: steps.admission.outputs.native == 'true'
+        env:
+          EXPECTED_COMMIT: ${{ github.sha }}
+          QPERIAPT_PYTHON: ${{ steps.avx512_python.outputs.python-path }}
+        run: |
+          set -euo pipefail
+          out=target/forward-ntt-avx512
+          mkdir -p "$out"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_COMMIT"
+          git rev-parse HEAD HEAD^{tree} > "$out/revisions.txt"
+          rustc -vV > "$out/rustc.txt"
+          grep -Fxq 'host: x86_64-unknown-linux-gnu' "$out/rustc.txt"
+          cat /proc/cpuinfo > "$out/cpuinfo.txt"
+          cargo test --locked --release -p q-periapt-mlkem-native-sys --features linux-x86_64-avx512 \
+            2>&1 | tee "$out/sys-tests.log"
+          for level in 512 768 1024; do
+            for tier in avx2 chained; do
+              grep -Fq "raw::${tier}_${level}::matches_portable_bytes_and_failures ... ok" "$out/sys-tests.log"
+            done
+          done
+          archives=(target/release/build/q-periapt-mlkem-native-sys-*/out/libq_periapt_mlkem_native.a)
+          test "${#archives[@]}" = 1
+          test -s "${archives[0]}"
+          cp "${archives[0]}" "$out/native.a"
+          scripts=research/mlkem-forward-ntt/simd/matched
+          sh artifact/python-run.sh "$scripts/check_objects.py" --archive "$out/native.a" > "$out/objects.json"
+          for seed in 203032 203033; do
+            sh artifact/python-run.sh "$scripts/verify_archive.py" --archive "$out/native.a" --seed "$seed" \
+              > "$out/archive-$seed.json"
+          done
+      - name: Check SDK and FFI consumers
+        if: steps.admission.outputs.native == 'true'
+        run: |
+          set -euo pipefail
+          packages=(-p q-periapt-mlkem-native-sys -p q-periapt-backends -p q-periapt-sdk -p q-periapt-ffi)
+          cargo fmt -p q-periapt-mlkem-native-sys --check
+          cargo clippy --locked "${packages[@]}" --features q-periapt-ffi/linux-x86_64-avx512 --all-targets -- -D warnings
+          cargo test --locked --release "${packages[@]}" --features q-periapt-sdk/linux-x86_64-avx512,q-periapt-ffi/linux-x86_64-avx512
       - name: Retain native AVX-512 qualification evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: forward-ntt-native-avx512-${{ github.run_attempt }}
+          name: forward-ntt-native-avx512-${{ matrix.runner }}-${{ github.run_attempt }}
           path: target/forward-ntt-avx512/
           if-no-files-found: error
 
