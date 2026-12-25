@@ -18,7 +18,7 @@ The X25519 differential tests use `orion` 0.18.2 for
 [RUSTSEC-2026-0710](https://rustsec.org/advisories/RUSTSEC-2026-0710.html).
 Only the workspace test dependency graph includes this crate.
 
-The maintenance branch uses mlkem-native 2.1.0, `cc` 1.13.0,
+The maintenance branch uses mlkem-native 2.1.0, `cc` 1.14.0,
 `toml` 1.2.3, `clap` 4.6.10, `zeroize` 1.9.2 and `wasm-bindgen` 0.2.130.
 Its current host-store types and recovery reader use redb 5.0.1. The optional
 migration command retains redb 2.6.4 to read the older disk format.
