@@ -1,27 +1,29 @@
 # Windows SDK package profile
 
-[Download the Windows x64 MSVC SDK.](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-c-abi2-0.2.0-x86_64-pc-windows-msvc.zip)
+[Download the Windows x64 MSVC SDK.](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-c-abi2-0.2.1-x86_64-pc-windows-msvc.zip)
 
 ```powershell
-curl.exe -fLO https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-c-abi2-0.2.0-x86_64-pc-windows-msvc.zip
-Expand-Archive -Path q-periapt-c-abi2-0.2.0-x86_64-pc-windows-msvc.zip -DestinationPath .
+curl.exe -fLO https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-c-abi2-0.2.1-x86_64-pc-windows-msvc.zip
+Expand-Archive -Path q-periapt-c-abi2-0.2.1-x86_64-pc-windows-msvc.zip -DestinationPath .
 ```
 
-The Windows producer and verifier have an explicit `sdk-020` profile for
-**0.2.0**, with ABI major **2** and the
-[current closed C export contract](../crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-020.json). The original
+The Windows producer and verifier have an explicit `sdk-021` profile for
+**0.2.1**, with ABI major **2** and the
+[current closed C export contract](../crates/q-periapt-ffi/abi/q-periapt-c-abi-v2-sdk-021.json). The original
 nine declarations, status values and library filenames remain compatible.
 The default `legacy` profile still describes 0.1.5 with nine exports; it cannot
-admit a 0.2.0 archive. Use the explicit profile in both build and verify modes.
+admit a 0.2.1 archive. Use the explicit profile in both build and verify modes.
 
-The [tagged Windows readback and qualification records](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0)
-identify the distributed archive and the workloads executed on native Windows.
+The [0.2.1 release records](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1)
+identify the distributed archive. Use the producer, contract and verifier from
+the same source revision when building and checking a development package.
+For a historical 0.2.0 archive, use the [frozen 0.2.0 tools](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort).
 A local package build has its own build manifest. The released DLL is unsigned;
 the GitHub asset digest verifies its bytes.
 
 ## Build from frozen source
 
-Run in a clean standalone Windows x64 checkout containing the matching 0.2.0
+Run in a clean standalone Windows x64 checkout containing the matching 0.2.1
 source. Use PowerShell 7, Git, CPython 3.11 or newer, CMake/CTest, Visual Studio's
 x64 MSVC tools and Windows SDK, cbindgen 0.29.4, and Rust **1.98.1** with its
 `llvm-tools` component. The producer verifies the exact Rust version and x64
@@ -29,11 +31,11 @@ host, and resolves MSVC tools from a single trusted Visual Studio installation.
 The existing ambient Cargo/build configuration guards remain enforced.
 
 ```powershell
-artifact/windows-package.ps1 -Profile sdk-020
+artifact/windows-package.ps1 -Profile sdk-021
 ```
 
 The default archive is
-`target/qperiapt-windows-sdk-020/q-periapt-c-abi2-0.2.0-x86_64-pc-windows-msvc.zip`.
+`target/qperiapt-windows-sdk-021/q-periapt-c-abi2-0.2.1-x86_64-pc-windows-msvc.zip`.
 If an attempt already exists, keep it and select a fresh `-OutputRoot` below
 this checkout's `target` directory. There is no dirty-source bypass. This is a
 source-freeze requirement, not an instruction to commit other work or erase
@@ -58,7 +60,7 @@ The x64 MSVC build uses its crate-specific `AWS_LC_SYS_CFLAGS` setting to expand
 only the `dllexport` modifier to an empty modifier. This prevents the upstream
 jitterentropy header from adding its internal functions to the SDK DLL table;
 `dllimport`, alignment, noinline, entropy collection and crypto code are retained.
-The final DLL must still export exactly the same 43 SDK functions. No symbols
+The final DLL must still export exactly the same 51 SDK functions. No symbols
 are added to the ABI allowlist, and this export setting does not rewrite binary
 sections or dependency sources. The C build helper applies the same setting. Direct Cargo builds
 of a Windows C DLL need these target-scoped settings as well; ordinary Rust
@@ -101,11 +103,18 @@ third-party notices and Rust 1.98.1 standard-library notice. Existing PE checks
 still require x64, relocation evidence, ASLR/NX and reproducible-link metadata;
 absolute producer paths, unexpected DLL dependencies and payload substitution
 remain rejected. These checks do not constitute a constant-time or security audit.
-The import library must contain exactly the 43 callable SDK symbols and their
-43 import-address symbols. DLL/static-archive export checks remain separate;
+The import library must contain exactly the 51 callable SDK symbols and their
+51 import-address symbols. DLL/static-archive export checks remain separate;
 testing a subset of functions does not establish the complete import surface.
 
 ## Consume the extracted package
+
+Compile C sources that include either header with `/utf-8` on MSVC, including
+on Windows systems that use code page 936. The headers contain UTF-8 comments.
+The CMake example sets the option explicitly so it also works with the
+published 0.2.1 archive. New builds propagate it from both CMake targets
+for MSVC C consumers. For C++ callers, include the C header inside an
+`extern "C"` block to retain C linkage.
 
 The filenames stay `bin/q_periapt_ffi_abi2.dll`,
 `lib/q_periapt_ffi_abi2.lib` (import library) and
@@ -117,12 +126,12 @@ cmake_minimum_required(VERSION 3.20)
 cmake_policy(SET CMP0091 NEW)
 project(SdkConsumer C)
 find_package(QPeriaptABI2 2.0.0 EXACT CONFIG REQUIRED)
-if(NOT QPeriaptABI2_RELEASE_VERSION STREQUAL "0.2.0")
-  message(FATAL_ERROR "A matching 0.2.0 SDK is required")
+if(NOT QPeriaptABI2_RELEASE_VERSION STREQUAL "0.2.1")
+  message(FATAL_ERROR "A matching 0.2.1 SDK is required")
 endif()
 add_executable(sdk-consumer sdk_smoke.c)
 target_compile_features(sdk-consumer PRIVATE c_std_11)
-target_compile_options(sdk-consumer PRIVATE /W4 /WX)
+target_compile_options(sdk-consumer PRIVATE /W4 /WX /utf-8)
 target_link_options(sdk-consumer PRIVATE /WX)
 set_property(TARGET sdk-consumer PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreadedDLL")
 target_link_libraries(sdk-consumer PRIVATE QPeriaptABI2::qperiapt)
@@ -137,7 +146,7 @@ select `QPeriaptABI2::qperiapt_static` and omit the DLL copy command. The static
 library still uses the dynamic MSVC runtime (`/MD` / `MultiThreadedDLL`), and its
 imported target supplies the required native libraries. `/MT` and `/MTd` are
 incompatible. CMake ABI compatibility version `2.0.0` is distinct from the
-library/package version `0.2.0`.
+library/package version `0.2.1`.
 
 Owner operations use platform randomness and verified policy input. The shipped
 policies and roots are public test material. Applications must provision their
@@ -153,7 +162,7 @@ Use digests and source identities obtained through a trusted producer record,
 not values selected by an untrusted archive itself:
 
 ```powershell
-artifact/windows-package.ps1 -Profile sdk-020 -Mode VerifyArchive `
+artifact/windows-package.ps1 -Profile sdk-021 -Mode VerifyArchive `
   -Archive $archive `
   -ExpectedSha256 $trustedArchiveSha256 `
   -ExpectedManifestSha256 $trustedManifestSha256 `
