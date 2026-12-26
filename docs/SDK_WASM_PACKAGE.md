@@ -1,15 +1,15 @@
 # Product WASM SDK package
 
-Install the [0.2.0 npm tarball](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-sdk-wasm-0.2.0.tgz) from GitHub Releases.
+Install the [0.2.1 npm tarball](https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-sdk-wasm-0.2.1.tgz) from GitHub Releases.
 
 ```sh
-npm install https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.0/q-periapt-sdk-wasm-0.2.0.tgz
+npm install https://github.com/billlza/q-periapt/releases/download/abi2-platforms-v0.2.1/q-periapt-sdk-wasm-0.2.1.tgz
 ```
 
 ## Build the package
 
 `artifact/wasm_sdk_package.py` builds a single `q-periapt-sdk-wasm` npm archive
-for 0.2.0. C remains ABI 2; WASM package entry points do not change the
+for 0.2.1. C remains ABI 2; WASM package entry points do not change the
 native ABI, its symbol identities or its existing status codes.
 
 The browser-only `/web/storage` entry now provides `QPeriaptPolicyStore`, an

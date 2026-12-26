@@ -9,8 +9,8 @@ use std::fs::{self, OpenOptions};
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 
-pub(super) fn write(path: &Path, bytes: &[u8]) -> io::Result<()> {
-    write_with(path, |out| out.write_all(bytes))
+pub(super) fn write(path: &Path, bytes: &[u8], input: Option<&Path>) -> io::Result<()> {
+    write_with(path, input, |out| out.write_all(bytes))
 }
 // Follow a requested leaf symlink even when it points to a report that will
 // be created for the first time. Keep the link itself in place.
@@ -33,11 +33,25 @@ fn destination(path: &Path) -> io::Result<(PathBuf, bool)> {
     ))
 }
 
-fn write_with(path: &Path, fill: impl FnOnce(&mut fs::File) -> io::Result<()>) -> io::Result<()> {
+fn write_with(
+    path: &Path,
+    input: Option<&Path>,
+    fill: impl FnOnce(&mut fs::File) -> io::Result<()>,
+) -> io::Result<()> {
     let mut builder = tempfile::Builder::new();
     builder.prefix(".qperiapt-report-");
     let (target, existing) = destination(path)?;
     let original = if existing {
+        // Compare resolved names before opening for write. A different hard link
+        // is safe because publication replaces only the selected directory entry.
+        if let Some(lock) = input {
+            if lock.canonicalize()? == target {
+                return Err(io::Error::new(
+                    io::ErrorKind::InvalidInput,
+                    "SBOM output would replace the input lockfile",
+                ));
+            }
+        }
         // Respect an existing destination's write access. A device or FIFO is
         // a stream and must never be replaced by a newly created regular file.
         let mut original = OpenOptions::new().write(true).open(&target)?;
@@ -139,7 +153,7 @@ mod tests {
         let data = dir.path().join("report.json");
         std::os::unix::fs::symlink("second", &first)?;
         std::os::unix::fs::symlink("report.json", &second)?;
-        write(&first, b"complete")?;
+        write(&first, b"complete", None)?;
         assert_eq!(fs::read(data)?, b"complete");
         assert!(first.is_symlink() && second.is_symlink());
         Ok(())
@@ -149,7 +163,7 @@ mod tests {
     fn concurrently_created_destination_keeps_its_complete_report() -> io::Result<()> {
         let dir = tempfile::tempdir()?;
         let path = dir.path().join("report.json");
-        let error = write_with(&path, |out| {
+        let error = write_with(&path, None, |out| {
             fs::write(&path, b"other writer")?;
             out.write_all(b"this writer")
         })
@@ -164,7 +178,7 @@ mod tests {
         let dir = tempfile::tempdir()?;
         let path = dir.path().join("report.json");
         fs::write(&path, b"previous")?;
-        let e = write_with(&path, |out| {
+        let e = write_with(&path, None, |out| {
             out.write_all(b"partial")?;
             Err(io::Error::new(
                 io::ErrorKind::WriteZero,
@@ -186,7 +200,7 @@ mod tests {
         let path = dir.path().join("report.json");
         fs::write(&path, b"previous")?;
         let outcome = std::panic::catch_unwind(|| {
-            write_with(&path, |out| {
+            write_with(&path, None, |out| {
                 out.write_all(b"partial")?;
                 std::panic::resume_unwind(Box::new(WriterInterrupted));
             })

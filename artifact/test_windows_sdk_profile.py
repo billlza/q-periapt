@@ -255,6 +255,18 @@ class WindowsSDKProfileTests(unittest.TestCase):
         with self.assertRaisesRegex(windows.WindowsPackageError, "asset inventory differs"):
             self.verify()
 
+    def test_msvc_compiles_native_sources_and_c_consumers_as_utf8(self):
+        build = (self.repository / "crates/q-periapt-mlkem-native-sys/build.rs").read_text(encoding="utf-8")
+        msvc = build.split("if compiler.is_like_msvc() {")[-1].split("} else", 1)[0]
+        for flag in ("/std:c11", "/W4", "/WX", "/utf-8"):
+            self.assertIn(f'.flag("{flag}")', msvc)
+        script = (self.repository / "artifact/windows-package.ps1").read_text(encoding="utf-8")
+        for target in ("dynamic-smoke", "static-smoke", "sdk-${linkage}-smoke"):
+            self.assertIn(f"target_compile_options({target} PRIVATE /W4 /WX /utf-8)", script)
+        for target in ("qperiapt", "qperiapt_static"):
+            properties = script.split(f"set_target_properties(QPeriaptABI2::{target} PROPERTIES", 1)[1].split("endif()", 1)[0]
+            self.assertIn('INTERFACE_COMPILE_OPTIONS "$<$<COMPILE_LANG_AND_ID:C,MSVC>:/utf-8>"', properties)
+
     def test_sdk_producer_and_archive_verifier_select_profile_and_same_library_names(self):
         script = (self.repository / "artifact/windows-package.ps1").read_text()
         for required in ('[ValidateSet("legacy", "sdk-021")]', '$Version = "0.2.1"',
