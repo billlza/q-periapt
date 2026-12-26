@@ -104,6 +104,62 @@ fn sbom_follows_input_and_output_symlinks_before_comparing() -> std::io::Result<
     Ok(())
 }
 
+#[cfg(any(unix, windows))]
+#[test]
+fn sbom_rejects_the_lock_under_a_linked_parent_directory() -> std::io::Result<()> {
+    #[cfg(unix)]
+    use std::os::unix::fs::symlink as symlink_dir;
+    #[cfg(windows)]
+    use std::os::windows::fs::symlink_dir;
+
+    let dir = tempfile::tempdir()?;
+    let root = dir.path().join("input");
+    let alias = dir.path().join("alias");
+    fs::create_dir(&root)?;
+    fs::write(root.join("Cargo.lock"), VALID_LOCK)?;
+    symlink_dir(&root, &alias)?;
+    assert_input_preserved(&root, None, &alias.join("Cargo.lock"))?;
+    assert!(alias.is_symlink());
+    Ok(())
+}
+
+#[cfg(windows)]
+#[test]
+fn sbom_keeps_both_files_when_windows_denies_report_replacement() -> std::io::Result<()> {
+    use std::os::windows::fs::OpenOptionsExt;
+
+    let dir = tempfile::tempdir()?;
+    let lock = dir.path().join("Cargo.lock");
+    let report = dir.path().join("report.json");
+    fs::write(&lock, VALID_LOCK)?;
+    fs::write(&report, b"previous report")?;
+    let held = fs::OpenOptions::new()
+        .read(true)
+        .share_mode(0)
+        .open(&report)?;
+    let publish = || {
+        cli()
+            .arg("sbom")
+            .arg("--lock")
+            .arg(&lock)
+            .arg("--out")
+            .arg(&report)
+            .output()
+    };
+    let blocked = publish()?;
+    assert_eq!(blocked.status.code(), Some(1));
+    assert!(blocked.stdout.is_empty());
+    assert!(!blocked.stderr.is_empty());
+    drop(held);
+    assert_eq!(fs::read(&report)?, b"previous report");
+    assert_eq!(fs::read(&lock)?, VALID_LOCK.as_bytes());
+    let retry = publish()?;
+    assert!(retry.status.success(), "{retry:?}");
+    assert_eq!(fs::read(&report)?, sbom(&lock)?.stdout);
+    assert_eq!(fs::read(&lock)?, VALID_LOCK.as_bytes());
+    Ok(())
+}
+
 #[test]
 fn lockfile_syntax_and_output_preservation() -> Result<(), Box<dyn std::error::Error>> {
     let dir = tempfile::tempdir()?;
