@@ -20,6 +20,11 @@ static const uint64_t qpn_keccak_round_constants[24] = {
     UINT64_C(0x8000000080008081), UINT64_C(0x8000000000008080), UINT64_C(0x0000000080000001), UINT64_C(0x8000000080008008),
 };
 
+#ifdef QPN_TEST_KECCAK_REGISTERS
+/* Both entry points receive the same immutable FIPS 202 round table. */
+void qpn_register_x4(uint64_t *state, const uint64_t *constants);
+#define qpn_keccak_avx512_four(state) qpn_register_x4((state), qpn_keccak_round_constants)
+#else
 #ifdef QPN_TEST_KECCAK_TRANSPOSE
 /* Transpose four fixed public-index state slices using unaligned vector I/O.
  * Each tile is its own inverse; the last word of each state stays scalar. */
@@ -513,6 +518,8 @@ static __attribute__((noinline, target("avx512f,avx512vl"))) void qpn_keccak_avx
     state[99] = (uint64_t)_mm256_extract_epi64(a24, 3);
 #endif
 }
+
+#endif /* QPN_TEST_KECCAK_REGISTERS */
 
 #ifdef QPN_TEST_COUNT_NTT
 static unsigned long qpn_test_keccak_calls;

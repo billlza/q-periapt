@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - .github/workflows/directory-lease-contract.yml
+      - artifact/ci_apt.sh
+      - artifact/test_ci_apt.py
       - research/continuity-identity-candidate/**
       - research/continuity-reference-app/**
       - research/continuity-openssl-peer/**
@@ -35,6 +37,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             .cargo
+            artifact
             crates
             ctstats
             models
@@ -60,7 +63,7 @@ jobs:
           git -c color.ui=false diff --no-ext-diff --exit-code -- '*.rs'
       - name: Prepare native OpenSSL on the supported Linux host
         if: matrix.check == 'behavior'
-        run: sudo apt-get update && sudo apt-get install -y libssl-dev pkg-config
+        run: bash artifact/ci_apt.sh -p libssl-dev pkg-config
       - name: Execute signed assignments, persistent reconciliation and the real directory CLI
         if: matrix.check == 'behavior'
         env:

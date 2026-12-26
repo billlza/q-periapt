@@ -11,7 +11,8 @@
 //! profile: the Apple Silicon slices (arm64 macOS, arm64 iOS simulator) pin
 //! the Armv8.4-A SHA3 backends and every other AArch64 target pins the
 //! Armv8-A baseline. The opt-in `linux-x86_64-avx2` candidate links separate
-//! portable and AVX2 units and checks CPU/OS support before selecting AVX2.
+//! portable and AVX2 units. The `linux-x86_64-avx512` feature adds the chained
+//! implementation. Each native tier requires CPU and OS support at runtime.
 //! Other non-AArch64 configurations use portable C.
 //!
 //! All public operations use exact-size arrays and caller-owned output
@@ -33,11 +34,14 @@ mod raw;
 pub const IMPLEMENTATION_ID: &str = env!("QPN_MLKEM_IMPLEMENTATION_ID");
 
 /// Implementation actually selected for this process. In the Linux x86-64
-/// candidate this distinguishes AVX2 execution from the same-algorithm portable
-/// path. It is diagnostic metadata, not a constant-time or performance proof.
+/// candidate this distinguishes chained AVX-512, AVX2 and portable execution.
 pub fn active_implementation_id() -> &'static str {
     #[cfg(qpn_mlkem_x86_dispatch)]
     {
+        #[cfg(feature = "linux-x86_64-avx512")]
+        if raw::chained_available() {
+            return "mlkem-native-2.1.0/x86_64-chained-avx512";
+        }
         if raw::avx2_available() {
             "mlkem-native-2.1.0/x86_64-native-arith+fips202-avx2"
         } else {

@@ -2942,6 +2942,50 @@ _SDK_021_LOCAL_SOURCE_SHA256 = {
 }
 
 
+# Development sources keep the workspace's 0.2.1 dependency pins. This
+# separate opt-in profile does not change any released source identity.
+_SDK_AVX512_LOCAL_SOURCE_SHA256 = {
+    **_SDK_021_LOCAL_SOURCE_SHA256,
+    "build.rs": "7accd4080d096715d314d898ece44546c76590ed8dba5dc8cc1d96610b897dd9",
+    "src/chained/arithmetic.c": "78ce4aa494da693871fb54095867d586df774a4dc718a5a71cde0a3832c6737c",
+    "src/chained/arithmetic.h": "22d6a01b34e8e7fbcff3ee2429359f2c7f9133ec240bc9ad6010c926e0b92328",
+    "src/chained/bridge.c": "2eb8f97a5621345d64f2504b69e5e332d72b329972a195c69f76e1a0b2632ca6",
+    "src/chained/codec.c": "87fc1330a1135698b7ffec0d7f3bdafc9acc6caad5d2539183acfd6dbb9191f4",
+    "src/chained/codec.h": "905536fa3b678feebe40a4dc17a506bc14d26be2766a6da000bcb72f0eec772a",
+    "src/chained/config.h": "ed03929bde1bcbcaa766afcbdd0432b37de77e8fa48bce44dc64b084d5017266",
+    "src/chained/fips202.h": "c62b080e9248ff4707cf391470275de041c1224ea2ccf14a85ccd5a8d857a739",
+    "src/chained/layout.h": "ea522f5c8eb80598b8dd811177ff215829c93bed38b75bef7b5ef51b2580ef75",
+    "src/chained/native.h": "2fdd9f5b568fa103da1da7e269099a8def4bf30e17b97960f69837485293ffec",
+    "src/chained/registers.S": "8aa401b9cf29320b446e01593235f0da66e1af0cd264c0f335536ac8c7f3e5d3",
+    "src/chained/sampler.c": "359d2bb0db4bcd4472a2e079925463aea338174c5a859c46fa64656730e13e13",
+    "src/chained/sampler.h": "48db10acfac7547f66dbf5cb25f022a1d798a4e9c967412a27023a6a60992182",
+    "src/lib.rs": "c7671049c0a53a8b7ca48b678800ca0a2cfe4d3a32c7c2f68c7d779d1a5d0b8a",
+    "src/mlkem_bridge.h": "5ed91c66358fcc1976293f7bc4098ba358eedde6818071499a94f8f5e14a4ab9",
+    "src/raw.rs": "17a24d334c0111d73a7e30b4f641b97600cbb7b98be66e71907f84f4de1ca1e6",
+    "src/tests.rs": "2a4213f5dd411923cdbee6426132a431835acbfe9addda0ecb0dc3757b9de52b",
+    "src/x86_cpu.rs": "534cb10be1d3a8091089c9006e4d087ea802312df1c11b4518d2efa6907386ec",
+}
+
+
+def validate_mlkem_avx512_candidate(
+    features: Mapping[str, object],
+    source_files: Mapping[str, bytes],
+    *,
+    package_version: str,
+) -> None:
+    """Bind both the normalized feature table and every local build input."""
+    if package_version != "0.2.1":
+        raise RustPublishContractError(
+            f"unsupported AVX-512 development package version: {package_version!r}"
+        )
+    expected = {"linux-x86_64-avx2": [], "linux-x86_64-avx512": ["linux-x86_64-avx2"]}
+    if features != expected:
+        raise RustPublishContractError(
+            f"sys crate candidate feature table differs: actual={features!r} expected={expected!r}"
+        )
+    _validate_mlkem_source_bytes(source_files, _SDK_AVX512_LOCAL_SOURCE_SHA256)
+
+
 def _mlkem_source_digests(package_version: str) -> Mapping[str, str]:
     if package_version == "0.1.5":
         return _EXPECTED_LOCAL_SOURCE_SHA256
@@ -2991,7 +3035,12 @@ def validate_packaged_mlkem_native_local_source_digests(
 ) -> None:
     """Require every packaged build/local-source byte to match its audited digest."""
 
-    expected_digests = _mlkem_source_digests(package_version)
+    _validate_mlkem_source_bytes(source_files, _mlkem_source_digests(package_version))
+
+
+def _validate_mlkem_source_bytes(
+    source_files: Mapping[str, bytes], expected_digests: Mapping[str, str],
+) -> None:
     actual_names = set(source_files)
     expected_names = set(expected_digests)
     missing = sorted(expected_names - actual_names)
