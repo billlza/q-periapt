@@ -1,0 +1,29 @@
+{
+  "check_id": 152137807087,
+  "comment_id": 4922248998,
+  "comment_url": "https://github.com/billlza/q-periapt/pull/244#discussion_r4922248998",
+  "comment_body": "## CodeQL / Uncontrolled data used in path expression\n\nThis path depends on a [user-provided value](1).\n\n[Show more details](https://github.com/billlza/q-periapt/security/code-scanning/3611)",
+  "head": "85f689e1c11a00ad39fb54002f4ebdb57ea6ebb9",
+  "path": "artifact/android_gradle_cache.py",
+  "original_line": 55,
+  "run": 49425705689,
+  "python_artifact_id": 16827440960,
+  "python_artifact_digest": "sha256:7d6217a62dea0a5279b9cab3c020fe745fbfdebbaeaeec43e28eeb7d58e5d29f",
+  "alert_id": 3611,
+  "annotation": {
+    "path": "artifact/android_gradle_cache.py",
+    "blob_href": "https://github.com/billlza/q-periapt/blob/85f689e1c11a00ad39fb54002f4ebdb57ea6ebb9/artifact/android_gradle_cache.py",
+    "start_line": 55,
+    "start_column": 36,
+    "end_line": 55,
+    "end_column": 40,
+    "annotation_level": "failure",
+    "title": "Uncontrolled data used in path expression",
+    "message": "This path depends on a [user-provided value](1).",
+    "raw_details": null
+  },
+  "source_commit": "c2af15e91e0505a72f6c9feb143964ec292dcc91",
+  "source_tree": "44e66c2b4dd800f2adb4aafe848a6f2dcfb6020e",
+  "rule_id": "py/path-injection",
+  "sarif_sha256": "84f23698b6e805e21869e30a78074ba3124ee25c2c79d5240172415721176cae"
+}
