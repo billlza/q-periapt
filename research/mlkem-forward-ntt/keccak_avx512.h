@@ -20,6 +20,11 @@ static const uint64_t qpn_keccak_round_constants[24] = {
     UINT64_C(0x8000000080008081), UINT64_C(0x8000000000008080), UINT64_C(0x0000000080000001), UINT64_C(0x8000000080008008),
 };
 
+#ifdef QPN_TEST_KECCAK_REGISTERS
+/* Both entry points receive the same immutable FIPS 202 round table. */
+void qpn_register_x4(uint64_t *state, const uint64_t *constants);
+#define qpn_keccak_avx512_four(state) qpn_register_x4((state), qpn_keccak_round_constants)
+#else
 #ifdef QPN_TEST_KECCAK_TRANSPOSE
 /* Transpose four fixed public-index state slices using unaligned vector I/O.
  * Each tile is its own inverse; the last word of each state stays scalar. */
@@ -136,6 +141,50 @@ static __attribute__((noinline, target("avx512f,avx512vl"))) void qpn_keccak_avx
         const __m256i c4 = _mm256_ternarylogic_epi64(
             _mm256_ternarylogic_epi64(a4, a9, a14, 0x96), a19, a24, 0x96);
 #ifdef QPN_TEST_KECCAK_INPLACE
+#ifdef QPN_TEST_KECCAK_FUSED_THETA
+        /* 0x96 computes A[x,y] ^ C[x-1] ^ ROT(C[x+1], 1) directly.
+         * All five column parities above still use the pre-theta state. */
+        {
+            const __m256i d = _mm256_rol_epi64(c1, 1);
+            a0 = _mm256_ternarylogic_epi64(a0, c4, d, 0x96);
+            a5 = _mm256_ternarylogic_epi64(a5, c4, d, 0x96);
+            a10 = _mm256_ternarylogic_epi64(a10, c4, d, 0x96);
+            a15 = _mm256_ternarylogic_epi64(a15, c4, d, 0x96);
+            a20 = _mm256_ternarylogic_epi64(a20, c4, d, 0x96);
+        }
+        {
+            const __m256i d = _mm256_rol_epi64(c2, 1);
+            a1 = _mm256_ternarylogic_epi64(a1, c0, d, 0x96);
+            a6 = _mm256_ternarylogic_epi64(a6, c0, d, 0x96);
+            a11 = _mm256_ternarylogic_epi64(a11, c0, d, 0x96);
+            a16 = _mm256_ternarylogic_epi64(a16, c0, d, 0x96);
+            a21 = _mm256_ternarylogic_epi64(a21, c0, d, 0x96);
+        }
+        {
+            const __m256i d = _mm256_rol_epi64(c3, 1);
+            a2 = _mm256_ternarylogic_epi64(a2, c1, d, 0x96);
+            a7 = _mm256_ternarylogic_epi64(a7, c1, d, 0x96);
+            a12 = _mm256_ternarylogic_epi64(a12, c1, d, 0x96);
+            a17 = _mm256_ternarylogic_epi64(a17, c1, d, 0x96);
+            a22 = _mm256_ternarylogic_epi64(a22, c1, d, 0x96);
+        }
+        {
+            const __m256i d = _mm256_rol_epi64(c4, 1);
+            a3 = _mm256_ternarylogic_epi64(a3, c2, d, 0x96);
+            a8 = _mm256_ternarylogic_epi64(a8, c2, d, 0x96);
+            a13 = _mm256_ternarylogic_epi64(a13, c2, d, 0x96);
+            a18 = _mm256_ternarylogic_epi64(a18, c2, d, 0x96);
+            a23 = _mm256_ternarylogic_epi64(a23, c2, d, 0x96);
+        }
+        {
+            const __m256i d = _mm256_rol_epi64(c0, 1);
+            a4 = _mm256_ternarylogic_epi64(a4, c3, d, 0x96);
+            a9 = _mm256_ternarylogic_epi64(a9, c3, d, 0x96);
+            a14 = _mm256_ternarylogic_epi64(a14, c3, d, 0x96);
+            a19 = _mm256_ternarylogic_epi64(a19, c3, d, 0x96);
+            a24 = _mm256_ternarylogic_epi64(a24, c3, d, 0x96);
+        }
+#else
         {
             const __m256i d = _mm256_xor_si256(c4, _mm256_rol_epi64(c1, 1));
             a0 = _mm256_xor_si256(a0, d);
@@ -176,6 +225,7 @@ static __attribute__((noinline, target("avx512f,avx512vl"))) void qpn_keccak_avx
             a19 = _mm256_xor_si256(a19, d);
             a24 = _mm256_xor_si256(a24, d);
         }
+#endif
         {
             __m256i carry = a1;
             __m256i next;
@@ -468,6 +518,8 @@ static __attribute__((noinline, target("avx512f,avx512vl"))) void qpn_keccak_avx
     state[99] = (uint64_t)_mm256_extract_epi64(a24, 3);
 #endif
 }
+
+#endif /* QPN_TEST_KECCAK_REGISTERS */
 
 #ifdef QPN_TEST_COUNT_NTT
 static unsigned long qpn_test_keccak_calls;

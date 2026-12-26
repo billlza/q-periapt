@@ -17,6 +17,7 @@ workspace = true
 default = []
 # Opt-in Linux candidate; the sys boundary checks CPU and OS AVX state at runtime.
 linux-x86_64-avx2 = ["q-periapt-mlkem-native-sys/linux-x86_64-avx2"]
+linux-x86_64-avx512 = ["q-periapt-mlkem-native-sys/linux-x86_64-avx512"]
 # Optional, OFF-BY-DEFAULT SLH-DSA backend. `dep:` gating keeps it out of the
 # default build while preserving the verified-green core/KEM surface.
 slh-dsa = ["dep:fips205", "dep:rand_core"]
@@ -30,7 +31,7 @@ q-periapt-sig = { version = "=0.2.1", path = "../q-periapt-sig" }
 q-periapt-mlkem-native-sys = { version = "=0.2.1", path = "../q-periapt-mlkem-native-sys" }
 # FIPS 204 ML-DSA. As above, q-periapt supplies key-generation and signing
 # randomness explicitly, so the default OS-RNG feature is unnecessary here.
-fips204 = { version = "=0.5.1", default-features = false, features = ["ml-dsa-44", "ml-dsa-65", "ml-dsa-87"] }
+fips204 = { version = "=0.5.2", default-features = false, features = ["ml-dsa-44", "ml-dsa-65", "ml-dsa-87"] }
 # X25519: deterministic from a 32-byte scalar (no RNG needed via StaticSecret).
 # `zeroize` makes StaticSecret wipe its scalar on drop (defense-in-depth for ephemeral secrets).
 # Restore upstream's fixed-base table for keygen/encapsulation; the SDK A/B and
@@ -67,9 +68,9 @@ criterion = "0.8"
 # disabling deprecation checks or dropping the assertion. It is dev-only.
 ml-kem = { version = "=0.2.3", features = ["deterministic", "zeroize"] }
 # Independent X25519 (orion, pure-Rust, separate lineage from x25519-dalek) for the
-# X25519 + full-hybrid differential tests. Pin the test oracle to the patch that
-# resolves RUSTSEC-2026-0426 and RUSTSEC-2026-0428; keep it dev-only.
-orion = "=0.18.1"
+# X25519 + full-hybrid differential tests. Keep the patched test oracle
+# dev-only (RUSTSEC-2026-0705 and RUSTSEC-2026-0710).
+orion = "=0.18.2"
 # Independent ML-DSA (RustCrypto) for the signature-layer differential; FIPS 204
 # deterministic keygen/sign give byte-exact comparison + cross-verification.
 ml-dsa = "=0.1.2"

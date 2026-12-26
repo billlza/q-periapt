@@ -49,11 +49,15 @@ enum
 #define QPN_MLKEM_BRIDGE_API \
   QPN_MLKEM_BRIDGE_HIDDEN QPN_MLKEM_BRIDGE_MUST_CHECK
 
-/* Separate hidden namespaces allow portable and AVX2 units to coexist. The
+/* Separate hidden namespaces allow the portable and native units to coexist. The
  * public q_periapt_* ABI is unaffected. Unsupported raw archive symbols are
  * not a same-process security boundary. */
 #if defined(QPN_MLKEM_BUILD_NATIVE_X86_64)
+#if defined(QPN_MLKEM_BUILD_CHAINED)
+#define QPN_MLKEM_BRIDGE(name) qpn_mlkem_bridge_v2_0_0_chained_##name
+#else
 #define QPN_MLKEM_BRIDGE(name) qpn_mlkem_bridge_v2_0_0_avx2_##name
+#endif
 #define QPN_MLKEM_INTERNAL(name) qpn_mlkem_internal_v2_0_0_avx2_##name
 #else
 #define QPN_MLKEM_BRIDGE(name) qpn_mlkem_bridge_v2_0_0_##name
