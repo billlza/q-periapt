@@ -24,14 +24,21 @@ but is not a function value in the official
 [CycloneDX 1.6 schema](https://raw.githubusercontent.com/CycloneDX/specification/1.6/schema/bom-1.6.schema.json).
 Previously captured/published BOM bytes have not been rewritten.
 
-`package_bom.verify(..., profile=BomProfile.NATIVE_SDK_020)` checks the new
-closed inventory. Its historical default remains `BACKENDS_V0_1_5`, retaining
-the old nine-asset acceptance scope. Neither profile can accept the other's
-document. The native profile checks exact algorithm names, primitives, function
+`package_bom.verify(..., profile=BomProfile.NATIVE_SDK_021)` checks the
+0.2.1 native inventory. Use `NATIVE_SDK_020` only for 0.2.0 and the historical
+default `BACKENDS_V0_1_5` for the nine-asset catalogue. Each profile checks
+its own inventory. The native profile checks exact algorithm names, primitives, function
 sets, category presence/values, metadata version/scope and a separately pinned
 TLS snapshot. Missing KDFs, classic group substitution, omitted certificate
 parameters, invented strength claims and broadening RSA-PKCS1v1.5 to a TLS 1.3
 handshake operation are rejected.
+
+For a native SDK package built from this checkout, generate its SBOM with
+`cargo run --locked -p q-periapt-cli -- sbom --subject q-periapt-hybrid-suite --lock Cargo.lock --out sbom.cdx.json`.
+Use the matching verifier and lockfile from the same revision. An application
+can pass its own name or omit the subject for a dependency-only inventory.
+The published 0.2.1 CLI does not accept `--subject`. Historical archive
+verification keeps its original evidence and schema requirements.
 
 TLS algorithm choices come from the same private provider factory used by the
 client and server. The read-only inventory API cannot modify that configuration.
