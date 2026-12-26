@@ -73,7 +73,7 @@ enum Cmd {
         /// Path to Cargo.lock.
         #[arg(long, default_value = "Cargo.lock")]
         lock: PathBuf,
-        /// Write to FILE instead of stdout.
+        /// Write to FILE instead of stdout. FILE must not replace the input lockfile.
         #[arg(long)]
         out: Option<PathBuf>,
     },
@@ -94,11 +94,7 @@ fn canonical_json_bytes(value: &serde_json::Value) -> Result<Vec<u8>, serde_json
     Ok(bytes)
 }
 
-fn emit_to_writer(
-    value: &serde_json::Value,
-    out: Option<&Path>,
-    stdout: &mut impl Write,
-) -> ExitCode {
+fn emit(value: &serde_json::Value, out: Option<&Path>, input: Option<&Path>) -> ExitCode {
     let bytes = match canonical_json_bytes(value) {
         Ok(bytes) => bytes,
         Err(error) => {
@@ -107,7 +103,7 @@ fn emit_to_writer(
         }
     };
     match out {
-        Some(p) => match report_file::write(p, &bytes) {
+        Some(p) => match report_file::write(p, &bytes, input) {
             Ok(()) => {
                 eprintln!("wrote {}", p.display());
                 ExitCode::SUCCESS
@@ -117,18 +113,17 @@ fn emit_to_writer(
                 ExitCode::FAILURE
             }
         },
-        None => match stdout.write_all(&bytes) {
-            Ok(()) => ExitCode::SUCCESS,
-            Err(error) => {
-                eprintln!("error: cannot write stdout: {error}");
-                ExitCode::FAILURE
+        None => {
+            let mut stdout = std::io::stdout().lock();
+            match stdout.write_all(&bytes) {
+                Ok(()) => ExitCode::SUCCESS,
+                Err(error) => {
+                    eprintln!("error: cannot write stdout: {error}");
+                    ExitCode::FAILURE
+                }
             }
-        },
+        }
     }
-}
-
-fn emit(value: &serde_json::Value, out: Option<&Path>) -> ExitCode {
-    emit_to_writer(value, out, &mut std::io::stdout().lock())
 }
 
 fn print_findings(report: &ScanReport) {
@@ -208,7 +203,7 @@ fn main() -> ExitCode {
                                 })
                             }
                         };
-                        emit(&report, None)
+                        emit(&report, None, None)
                     }
                     Err(error) => {
                         eprintln!("error: publication reclamation failed: {error}; retain this control directory and its original records; an I/O failure may follow partial removal");
@@ -234,7 +229,7 @@ fn main() -> ExitCode {
             ))]
             {
                 match policy_store_upgrade::run(&path, &root, &expected_state) {
-                    Ok(report) => emit(&report, None),
+                    Ok(report) => emit(&report, None, None),
                     Err(error) => {
                         eprintln!("error: policy-store upgrade failed: {error}; preserve the file and retry only with the original independent trust and state; no runtime was returned");
                         ExitCode::FAILURE
@@ -254,14 +249,14 @@ fn main() -> ExitCode {
         Cmd::Cbom {
             out,
             native_sdk: false,
-        } => emit(&cbom(), out.as_deref()),
+        } => emit(&cbom(), out.as_deref(), None),
         Cmd::Cbom {
             out,
             native_sdk: true,
         } => {
             #[cfg(feature = "sdk-cbom")]
             match q_periapt_cli::native_sdk_cbom() {
-                Ok(document) => emit(&document, out.as_deref()),
+                Ok(document) => emit(&document, out.as_deref(), None),
                 Err(error) => {
                     eprintln!("error: cannot emit native SDK CBOM: {error}");
                     ExitCode::FAILURE
@@ -276,7 +271,7 @@ fn main() -> ExitCode {
         }
         Cmd::Sbom { lock, subject, out } => match std::fs::read_to_string(&lock) {
             Ok(text) => match try_sbom_with_subject(&text, subject.as_deref()) {
-                Ok(bom) => emit(&bom, out.as_deref()),
+                Ok(bom) => emit(&bom, out.as_deref(), Some(&lock)),
                 Err(error) => {
                     eprintln!("error: invalid lockfile {}: {error}", lock.display());
                     ExitCode::FAILURE

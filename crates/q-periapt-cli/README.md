@@ -14,7 +14,14 @@ This emits the distinct 37-asset
 The default command below remains the backend catalogue and is insufficient for
 new native packages. Package validators must select `BomProfile.NATIVE_SDK_021`.
 
-## Commands
+## Commands from this checkout
+
+The published 0.2.1 CLI lacks `sbom --subject` and can replace its input if
+the output points back to the lockfile. Keep reports in a separate directory.
+For the SBOM example, run `cargo build --locked -p q-periapt-cli` and use
+`target/debug/qperiapt` (or `target\debug\qperiapt.exe` on Windows).
+Record the source revision with the report. The release and development
+binaries can print the same version.
 
 ```sh
 # CycloneDX 1.6 CBOM — the suite's cryptographic assets (algorithms, parameter
@@ -34,6 +41,11 @@ qperiapt scan <path> [--json]
 qperiapt policy-store-upgrade /private/path/policy.redb \
   --root /trusted/path/root.bin --expected-state /trusted/path/state.bin
 ```
+
+Use a separate output file. The development CLI rejects a report path that
+resolves to the input lockfile, including through a symbolic link. Shell
+redirection opens its target before the CLI starts, so never redirect stdout
+to the input file.
 
 The lockfile inventory includes legacy root records and workspace packages. To
 identify the application described by the SBOM, pass its name with `--subject`.
