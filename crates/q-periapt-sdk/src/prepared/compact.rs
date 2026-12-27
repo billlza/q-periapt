@@ -11,6 +11,8 @@ use zeroize::Zeroize;
 const MASK: u64 = (1 << 51) - 1;
 const ZERO: F = F([0; 5]);
 const ONE: F = F([1, 0, 0, 0, 0]);
+// (p+1)/2 = 2^254 - 9.
+const HALF: F = F([MASK - 8, MASK, MASK, MASK, MASK >> 1]);
 // -2 * 121665 / 121666 in GF(2^255-19).
 const TWO_D: F = F([
     1859910466990425,
@@ -243,22 +245,22 @@ impl Point {
         Ok(Self { x, y, z: ONE, t })
     }
 
-    fn cached(self) -> Entry {
-        Entry(
-            self.y.sub(self.x),
-            self.y.add(self.x),
+    // At setup, retain the common denominator separately.
+    fn cached(self) -> (Entry, F) {
+        (
+            Entry(self.y.sub(self.x), self.y.add(self.x), self.t.mul(TWO_D)),
             self.z.add(self.z),
-            self.t.mul(TWO_D),
         )
     }
 
-    // Complete extended Edwards addition for a = -1, with the right
-    // operand in projective Niels coordinates.
-    fn plus(self, rhs: &Entry) -> Self {
+    // Complete extended Edwards addition for a = -1. During setup d
+    // is Z1 * (2Z2). During evaluation each right operand is already
+    // divided by 2Z2, so d = Z1. The same scale applies to all four
+    // factors and cancels in the projective result.
+    fn plus(self, rhs: &Entry, d: F) -> Self {
         let a = self.y.sub(self.x).mul(rhs.0);
         let b = self.y.add(self.x).mul(rhs.1);
-        let c = self.t.mul(rhs.3);
-        let d = self.z.mul(rhs.2);
+        let c = self.t.mul(rhs.2);
         let e = b.sub(a);
         let f = d.sub(c);
         let g = d.add(c);
@@ -300,16 +302,16 @@ impl Point {
     }
 }
 
-// Y-X, Y+X, 2Z, 2dT. The last field is tight at selection.
+// Y-X, Y+X, 2dT at setup. All three coordinates are normalized by
+// 2Z before installation. Each is tight at selection.
 #[derive(Clone, Copy)]
-pub(crate) struct Entry(F, F, F, F);
+pub(crate) struct Entry(F, F, F);
 
 impl Zeroize for Entry {
     fn zeroize(&mut self) {
         self.0.zeroize();
         self.1.zeroize();
         self.2.zeroize();
-        self.3.zeroize();
     }
 }
 
@@ -328,15 +330,14 @@ impl Entry {
         merge(&mut self.0, &rhs.0);
         merge(&mut self.1, &rhs.1);
         merge(&mut self.2, &rhs.2);
-        merge(&mut self.3, &rhs.3);
     }
 
     fn negate_if(&mut self, choice: Choice) {
         for (a, b) in self.0 .0.iter_mut().zip(&mut self.1 .0) {
             u64::conditional_swap(a, b, choice);
         }
-        let neg = ZERO.sub(self.3);
-        self.3.assign(&neg, choice);
+        let neg = ZERO.sub(self.2);
+        self.2.assign(&neg, choice);
     }
 }
 
@@ -353,19 +354,45 @@ impl CompactTable {
         points
             .try_reserve_exact(ROWS * 8)
             .map_err(|_| Error::ResourceLimit)?;
+        // Scratch holds public denominators and their preceding products.
+        // Allocate it only during installation, before any secret operation.
+        let mut scratch = Vec::new();
+        scratch
+            .try_reserve_exact(ROWS * 8)
+            .map_err(|_| Error::ResourceLimit)?;
+        let mut product = ONE;
         let mut base = Point::public(point)?;
         for i in 0..ROWS {
             let mut multiple = base;
-            let step = base.cached();
-            points.push(step);
-            for _ in 1..8 {
-                multiple = multiple.plus(&step);
-                points.push(multiple.cached());
+            let (step, scale) = base.cached();
+            for j in 0..8 {
+                let (entry, denominator) = if j == 0 {
+                    (step, scale)
+                } else {
+                    multiple = multiple.plus(&step, multiple.z.mul(scale));
+                    multiple.cached()
+                };
+                points.push(entry);
+                scratch.push((denominator, product));
+                product = product.mul(denominator);
             }
             if i + 1 < ROWS {
                 // Start at 8B, then double 13 times to obtain 16^4 B.
                 base = multiple.doubles(4 * STRIDE - 3);
             }
+        }
+        // Complete additions keep every Z nonzero. Reject a broken public
+        // table rather than installing it. One inversion serves all rows.
+        if product.bytes() == [0; 32] {
+            return Err(Error::Backend);
+        }
+        let mut reciprocal = product.inverse();
+        for (entry, (denominator, prefix)) in points.iter_mut().zip(scratch).rev() {
+            let factor = prefix.mul(reciprocal);
+            reciprocal = reciprocal.mul(denominator);
+            entry.0 = entry.0.mul(factor);
+            entry.1 = entry.1.mul(factor);
+            entry.2 = entry.2.mul(factor);
         }
         Ok(Self(points.try_into().map_err(|_| Error::Backend)?))
     }
@@ -404,14 +431,14 @@ impl CompactTable {
             for (row, &digit) in self.rows().iter().zip(column) {
                 let sign = digit >> 7;
                 let magnitude = (digit ^ 0u8.wrapping_sub(sign)).wrapping_add(sign);
-                let mut selected = Zeroizing::new(Entry(ZERO, ZERO, ZERO, ZERO));
-                let identity = Entry(ONE, ONE, ONE.add(ONE), ZERO);
+                let mut selected = Zeroizing::new(Entry(ZERO, ZERO, ZERO));
+                let identity = Entry(HALF, HALF, ZERO);
                 selected.include(&identity, 0u8.ct_eq(&magnitude));
                 for (i, entry) in (1u8..=8).zip(row) {
                     selected.include(entry, i.ct_eq(&magnitude));
                 }
                 selected.negate_if(sign.into());
-                *sum = sum.plus(&selected);
+                *sum = sum.plus(&selected, sum.z);
             }
         }
         sum.montgomery()
@@ -452,7 +479,8 @@ fn compact_doublings_match_complete_addition() {
             for count in [0, 1, 4, 13] {
                 let mut expected = start;
                 for _ in 0..count {
-                    expected = expected.plus(&expected.cached());
+                    let (entry, scale) = expected.cached();
+                    expected = expected.plus(&entry, expected.z.mul(scale));
                 }
                 let actual = start.doubles(count);
                 assert_ne!(actual.z.bytes(), [0; 32]);
@@ -470,6 +498,21 @@ fn compact_doublings_match_complete_addition() {
 }
 
 #[test]
+fn compact_normalized_identity_and_table_storage() {
+    assert_eq!(HALF.add(HALF).mul(ONE).bytes(), ONE.bytes());
+    assert_eq!(std::mem::size_of::<CompactRows>(), 15_360);
+    let identity = Entry(HALF, HALF, ZERO);
+    for p in EIGHT_TORSION {
+        let point = Point::public(&p).expect("public point");
+        let sum = point.plus(&identity, point.z);
+        assert_ne!(sum.z.bytes(), [0; 32]);
+        assert_eq!(sum.x.bytes(), point.x.mul(sum.z).bytes());
+        assert_eq!(sum.y.bytes(), point.y.mul(sum.z).bytes());
+        assert_eq!(sum.t.bytes(), point.t.mul(sum.z).bytes());
+    }
+}
+
+#[test]
 fn compact_rows_match_repeated_addition() {
     use curve25519_dalek::constants::{ED25519_BASEPOINT_POINT, EIGHT_TORSION};
 
@@ -481,7 +524,7 @@ fn compact_rows_match_repeated_addition() {
             for row in table.rows() {
                 let mut expected = base;
                 for entry in row {
-                    let actual = ID.plus(entry);
+                    let actual = ID.plus(entry, ID.z);
                     let affine = Point::public(&expected).expect("public point");
                     assert_ne!(actual.z.bytes(), [0; 32]);
                     assert_eq!(actual.x.bytes(), affine.x.mul(actual.z).bytes());

@@ -163,8 +163,12 @@ peers because `Limits::max_live_keys` counts private key owners.
 | Argument | X25519 operation | Additional table storage |
 | --- | --- | ---: |
 | `None` | Ordinary X25519 | 0 bytes |
-| `Some(X25519Precomputation::Compact)` | Projective Niels points, eight entries scanned per row | 20,480 bytes |
+| `Some(X25519Precomputation::Compact)` | Normalized Niels points, eight entries scanned per row | 15,360 bytes |
 | `Some(X25519Precomputation::Full)` | Dalek fixed-base table, also selected by `peer.precompute_x25519()?` | 30,720 bytes |
+
+Compact setup uses an additional 10,240 bytes of temporary public data
+and a single batch inversion to normalize the table. The scratch space
+is released before returning the prepared table.
 
 For `precompute_x25519_with`, `Ok(true)` means the requested table is
 installed. `Ok(false)` means the coordinate has no Edwards lift and

@@ -471,6 +471,34 @@ static void qpn_public_vl(mlk_polymat *out, uint8_t digest[32], const uint8_t pk
     qpn_fill_public_mode(out, digest, pk, 2);
 }
 
+#if defined(__clang__)
+/* Read 24 bytes as two overlapping halves. The last high half
+ * ends at byte 1151. Check all 768 public coefficients before use. */
+__attribute__((target("avx2"), noinline))
+static int qpn_decode_public_avx2(mlk_polyvec *v, const uint8_t pk[1184])
+{
+    const __m256i sel = _mm256_setr_epi8(
+        0,1,1,2,3,4,4,5,6,7,7,8,9,10,10,11,
+        4,5,5,6,7,8,8,9,10,11,11,12,13,14,14,15);
+    __m256i high = _mm256_setzero_si256();
+    for (unsigned i = 0; i < 3; ++i) {
+        for (unsigned j = 0; j < 16; ++j) {
+            const uint8_t *p = pk + 384*i + 24*j;
+            __m128i l, h;
+            mlk_memcpy(&l, p, 16);
+            mlk_memcpy(&h, p + 8, 16);
+            const __m256i pairs = _mm256_shuffle_epi8(_mm256_set_m128i(h, l), sel);
+            const __m256i split = _mm256_blend_epi16(pairs, _mm256_srli_epi16(pairs, 4), 0xaa);
+            const __m256i value = _mm256_and_si256(split, _mm256_set1_epi16(4095));
+            high = _mm256_max_epu16(high, value);
+            mlk_memcpy(v->vec[i].coeffs + 16*j, &value, 32);
+        }
+    }
+    const __m256i bad = _mm256_cmpgt_epi16(high, _mm256_set1_epi16(3328));
+    return _mm256_movemask_epi8(bad) ? MLK_ERR_INVALID_PK : 0;
+}
+
+#endif
 static inline int qpn_public_has_vl(void)
 {
     return __builtin_cpu_supports("avx2") && __builtin_cpu_supports("avx512f") &&
@@ -580,6 +608,14 @@ static int qpn_public_expand(mlk_polymat *matrix, mlk_polyvec *public_vector,
     /* The portable 12-bit decode yields values in [0,4095]. The sum
      * with 4096 - 3329 fits 13 bits. Its bit 12 detects x >= 3329.
      * Fold all coefficients before branching. The last 32 bytes are rho. */
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI) && defined(__clang__)
+    if (__builtin_cpu_supports("avx2") && __builtin_cpu_supports("ssse3") &&
+        __builtin_cpu_supports("sse4.1")) {
+        if (qpn_decode_public_avx2(public_vector, pk) != 0) return MLK_ERR_INVALID_PK;
+        qpn_matrix_and_hash(matrix, digest, pk);
+        return 0;
+    }
+#endif
     unsigned bad = 0;
     mlk_polyvec_frombytes(public_vector, pk);
     for (unsigned i = 0; i < 3; ++i) {

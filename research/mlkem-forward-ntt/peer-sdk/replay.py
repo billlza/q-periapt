@@ -5,7 +5,7 @@ import re
 from statistics import median
 
 CASES = dict(pq=64, digest=64, x25519=64, warm=64, two=2, short=8, medium=32, long=128, extended=512)
-TABLE_BYTES = {"Compact": 20480, "Full": 30720}
+TABLE_BYTES = {"Compact": 15360, "Full": 30720}
 BACKENDS = {
     "ubuntu-24.04": "mlkem-native-2.1.0/portable-c",
     "ubuntu-24.04-arm": "mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar",
