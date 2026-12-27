@@ -47,7 +47,7 @@ jobs:
           update-environment: false
       - name: Prepare native OpenSSL on Linux
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libssl-dev pkg-config
+        run: bash artifact/ci_apt.sh -p libssl-dev pkg-config
       - name: Select native OpenSSL on Apple Silicon
         if: runner.os == 'macOS'
         run: |

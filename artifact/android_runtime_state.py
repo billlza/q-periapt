@@ -2427,9 +2427,9 @@ def _inspect_pstore_contents(directory_fd: int) -> _RetainedPstoreFile | None:
 
 
 def restore_owned_avd_pstore_permissions(receipt: OwnedRuntimeReceipt) -> None:
-    """Restore SDK scratch privacy while preserving its persistent RAM file.
+    """Restore SDK scratch privacy while preserving the emulator files.
 
-    The emulator explicitly chmods this directory to 0777. Keep admission
+    The emulator can chmod pstore to 0777 and share modem NVRAM. Keep admission
     read-only and strict: this mutation belongs solely to owned retirement.
     """
 
@@ -2462,6 +2462,68 @@ def restore_owned_avd_pstore_permissions(receipt: OwnedRuntimeReceipt) -> None:
                 identity(os.fstat(descriptor)) == identity(expected) == identity(named),
                 f"AVD scratch entry identity changed: {leaf}",
             )
+
+    def restore_modem_nvram(avd_fd: int) -> None:
+        # API 35 can leave this file shared after the owned emulator exits.
+        # The AVD and its modem directory must already be private. Retain
+        # both descriptors for the final read-only inventory and recheck.
+        folder = "modem_simulator"
+        leaf = "modem_nvram.json"
+        try:
+            named = os.stat(folder, dir_fd=avd_fd, follow_symlinks=False)
+        except FileNotFoundError:
+            return
+        modem = _open_private_directory_at(
+            avd_fd, folder, display_path=selected / folder, label="AVD modem",
+        )
+        descriptors.append((modem, "AVD modem"))
+        bindings.append((avd_fd, folder, modem, named))
+        recheck_bindings()
+        try:
+            original = os.stat(leaf, dir_fd=modem, follow_symlinks=False)
+        except FileNotFoundError:
+            return
+        if (stat.S_IMODE(original.st_mode) & 0o077) == 0:
+            return  # The full inventory still validates all private entries.
+        _require(
+            stat.S_ISREG(original.st_mode) and original.st_uid == os.geteuid()
+            and original.st_nlink == 1 and 0 < original.st_size <= 1024 * 1024
+            and stat.S_IMODE(original.st_mode) in {0o644, 0o664, 0o666},
+            "unexpected owned modem NVRAM metadata",
+        )
+        fd = os.open(
+            leaf, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | getattr(os, "O_CLOEXEC", 0),
+            dir_fd=modem,
+        )
+        descriptors.append((fd, "AVD modem NVRAM"))
+        bindings.append((modem, leaf, fd, original))
+        recheck_bindings()
+
+        def digest(expected: os.stat_result) -> FileDigestSnapshot:
+            def verify(observed: os.stat_result) -> None:
+                _require(identity(observed) == identity(expected), "modem NVRAM identity changed")
+
+            return consume_regular_snapshot_at(
+                modem, leaf, display_path=selected / folder / leaf, maximum=1024 * 1024,
+                label="owned modem NVRAM", validate_metadata=verify,
+            )
+
+        before = digest(original)
+        _require(load_owned_runtime_receipt() == receipt, "AVD modem retirement receipt changed")
+        recheck_bindings()
+        os.fchmod(fd, 0o600)
+        restored = os.fstat(fd)
+        _require(
+            restored.st_dev == original.st_dev and restored.st_ino == original.st_ino
+            and restored.st_uid == original.st_uid and restored.st_gid == original.st_gid
+            and restored.st_mode == (stat.S_IFREG | 0o600) and restored.st_nlink == 1
+            and restored.st_size == original.st_size and restored.st_mtime_ns == original.st_mtime_ns,
+            "modem NVRAM identity changed while restoring permissions",
+        )
+        bindings[-1] = (modem, leaf, fd, restored)
+        recheck_bindings()
+        _require(digest(restored) == before, "owned modem NVRAM bytes changed")
+        recheck_bindings()
 
     try:
         parent = _open_account_state()
@@ -2502,6 +2564,11 @@ def restore_owned_avd_pstore_permissions(receipt: OwnedRuntimeReceipt) -> None:
                     _read_selected_avd_ini(parent, leaf=ini.name, display_path=ini),
                     expected_path=selected,
                 )
+            elif (
+                leaf == selected.name and receipt.adb_profile == "linux-system"
+                and receipt.device_abi == "x86_64" and selected_profile == "api35-16k"
+            ):
+                restore_modem_nvram(parent)
         if not optional_missing:
             try:
                 observed = os.stat("pstore", dir_fd=parent, follow_symlinks=False)

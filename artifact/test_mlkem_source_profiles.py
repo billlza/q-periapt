@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Separate historical TCB identity from the opt-in SDK 0.2.0 source candidate."""
+"""Separate released ML-KEM source identities from the AVX-512 development candidate."""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ import unittest
 
 from rust_publish_contract import (
     RustPublishContractError,
+    validate_mlkem_avx512_candidate,
     validate_mlkem_native_manifest_features,
     validate_packaged_mlkem_native_source_contract,
 )
@@ -22,6 +23,7 @@ SDK_VERSION = "0.2.1"
 class MlKemSourceProfilesTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
+        cls.features = tomllib.loads((SYS_CRATE / "Cargo.toml").read_text())["features"]
         cls.current = {"build.rs": (SYS_CRATE / "build.rs").read_bytes()}
         cls.current.update({
             path.relative_to(SYS_CRATE).as_posix(): path.read_bytes()
@@ -35,21 +37,17 @@ class MlKemSourceProfilesTests(unittest.TestCase):
             name: source.encode("utf-8") for name, source in fixture["files"].items()
         }
 
-    def test_each_source_version_accepts_only_its_own_complete_bytes(self) -> None:
-        for version, sources in (("0.1.5", self.legacy), (SDK_VERSION, self.current)):
+    def test_development_inputs_and_released_profiles_are_disjoint(self) -> None:
+        validate_packaged_mlkem_native_source_contract(self.legacy, package_version="0.1.5")
+        validate_mlkem_avx512_candidate(self.features, self.current, package_version=SDK_VERSION)
+        with self.assertRaisesRegex(RustPublishContractError, "source.*set differs"):
+            validate_mlkem_avx512_candidate(self.features, self.legacy, package_version=SDK_VERSION)
+        for version in ("0.1.5", "0.2.0", "0.2.1"):
             with self.subTest(version=version):
-                validate_packaged_mlkem_native_source_contract(
-                    sources, package_version=version,
-                )
-                other = self.current if version == "0.1.5" else self.legacy
-                with self.assertRaises(RustPublishContractError):
-                    validate_packaged_mlkem_native_source_contract(
-                        other, package_version=version,
-                    )
-
-    def test_maintenance_source_cannot_be_relabelled_as_previous_sdk(self) -> None:
-        with self.assertRaisesRegex(RustPublishContractError, "source bytes differ"):
-            validate_packaged_mlkem_native_source_contract(self.current, package_version="0.2.0")
+                with self.assertRaisesRegex(RustPublishContractError, "source.*set differs"):
+                    validate_packaged_mlkem_native_source_contract(self.current, package_version=version)
+                with self.assertRaisesRegex(RustPublishContractError, "feature table"):
+                    validate_mlkem_native_manifest_features(self.features, package_version=version)
 
     def test_unknown_profiles_do_not_inherit_sdk_or_historical_trust(self) -> None:
         for version in ("0.2.2", "0.2.0-alpha.1", "0.2.0-alpha.2", "0.1.6", "", None, 2):
@@ -58,26 +56,30 @@ class MlKemSourceProfilesTests(unittest.TestCase):
                     validate_packaged_mlkem_native_source_contract(
                         self.current, package_version=version,
                     )
+                with self.assertRaisesRegex(RustPublishContractError, "unsupported"):
+                    validate_mlkem_avx512_candidate(self.features, self.current, package_version=version)
 
     def test_every_sdk_source_byte_is_closed_including_tests_and_cpu_guard(self) -> None:
-        self.assertEqual(len(self.current), 16)
+        self.assertEqual(len(self.current), 28)
+        self.assertTrue(any(name.startswith("src/chained/") for name in self.current))
         for name in self.current:
             with self.subTest(file=name):
                 mutation = dict(self.current)
                 mutation[name] += b"\n"
                 with self.assertRaisesRegex(RustPublishContractError, "source bytes differ"):
-                    validate_packaged_mlkem_native_source_contract(
-                        mutation, package_version=SDK_VERSION,
+                    validate_mlkem_avx512_candidate(
+                        self.features, mutation, package_version=SDK_VERSION,
                     )
                 del mutation[name]
                 with self.assertRaisesRegex(RustPublishContractError, "source.*set differs"):
-                    validate_packaged_mlkem_native_source_contract(
-                        mutation, package_version=SDK_VERSION,
+                    validate_mlkem_avx512_candidate(
+                        self.features, mutation, package_version=SDK_VERSION,
                     )
 
     def test_extra_sources_shadow_headers_and_non_bytes_are_rejected(self) -> None:
         for name, data in (
             ("src/extra.c", b""),
+            ("src/chained/extra.h", b""),
             ("src/mlkem_native.h", b""),
             ("src/injected.S", b""),
             ("build_extra.rs", b""),
@@ -86,8 +88,8 @@ class MlKemSourceProfilesTests(unittest.TestCase):
             with self.subTest(file=name):
                 mutation = {**self.current, name: data}
                 with self.assertRaises(RustPublishContractError):
-                    validate_packaged_mlkem_native_source_contract(
-                        mutation, package_version=SDK_VERSION,
+                    validate_mlkem_avx512_candidate(
+                        self.features, mutation, package_version=SDK_VERSION,
                     )
 
     def test_removing_an_isa_requirement_is_not_an_accepted_candidate(self) -> None:
@@ -97,17 +99,20 @@ class MlKemSourceProfilesTests(unittest.TestCase):
         self.assertNotEqual(original, changed)
         mutation["src/x86_cpu.rs"] = changed
         with self.assertRaisesRegex(RustPublishContractError, "source bytes differ"):
-            validate_packaged_mlkem_native_source_contract(
-                mutation, package_version=SDK_VERSION,
+            validate_mlkem_avx512_candidate(
+                self.features, mutation, package_version=SDK_VERSION,
             )
 
     def test_candidate_feature_cannot_become_default_or_gain_an_alias(self) -> None:
-        manifest = tomllib.loads((SYS_CRATE / "Cargo.toml").read_text())
-        features = manifest["features"]
-        validate_mlkem_native_manifest_features(features, package_version=SDK_VERSION)
+        features = self.features
         validate_mlkem_native_manifest_features({}, package_version="0.1.5")
+        for version in ("0.2.0", "0.2.1"):
+            validate_mlkem_native_manifest_features({"linux-x86_64-avx2": []}, package_version=version)
         for mutation in (
             {},
+            {"linux-x86_64-avx2": []},
+            {**features, "linux-x86_64-avx512": []},
+            {**features, "default": ["linux-x86_64-avx512"]},
             {**features, "default": ["linux-x86_64-avx2"]},
             {**features, "native": ["linux-x86_64-avx2"]},
             {"linux-x86_64-avx2": ["other/feature"]},
@@ -115,9 +120,22 @@ class MlKemSourceProfilesTests(unittest.TestCase):
         ):
             with self.subTest(features=mutation):
                 with self.assertRaisesRegex(RustPublishContractError, "feature table"):
-                    validate_mlkem_native_manifest_features(mutation, package_version=SDK_VERSION)
-        with self.assertRaisesRegex(RustPublishContractError, "feature table"):
-            validate_mlkem_native_manifest_features(features, package_version="0.1.5")
+                    validate_mlkem_avx512_candidate(mutation, self.current, package_version=SDK_VERSION)
+
+    def test_linux_candidate_remains_opt_in_at_each_public_edge(self) -> None:
+        avx2, avx512 = "linux-x86_64-avx2", "linux-x86_64-avx512"
+        for crate, dependency in (
+            ("q-periapt-backends", "q-periapt-mlkem-native-sys"),
+            ("q-periapt-sdk", "q-periapt-backends"),
+            ("q-periapt-ffi", "q-periapt-backends"),
+        ):
+            with self.subTest(crate=crate):
+                manifest = tomllib.loads((ROOT / "crates" / crate / "Cargo.toml").read_text())
+                table = manifest["features"]
+                self.assertEqual(table.get("default", []), [])
+                self.assertEqual(table[avx2], [f"{dependency}/{avx2}"])
+                self.assertEqual(table[avx512], [f"{dependency}/{avx512}"])
+                self.assertEqual(manifest["dependencies"][dependency].get("features", []), [])
 
     def test_workspace_members_and_internal_pins_move_as_one_sdk_release(self) -> None:
         workspace = tomllib.loads((ROOT / "Cargo.toml").read_text())
