@@ -2,12 +2,16 @@
 import sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from reference import ladder
+from reference import fixture_log, ladder
+from evidence_io import read_regular_snapshot
 
-base = Path(sys.argv[1])
-lines = (base/"bounded/locked.log").read_bytes()
+if sys.argv[1:]:
+    raise SystemExit("run functional.py in the Compact results directory")
+
+lines = read_regular_snapshot(Path("bounded/locked.log"), maximum=1024**2,
+                              label="Compact SDK output").data
 outputs = [line for line in lines.decode().splitlines() if line.startswith('PUBLIC ')]
-probe = [line for line in (base/"compact/verify.log").read_text().splitlines() if line.startswith("PUBLIC ")]
+probe = [line for line in fixture_log().splitlines() if line.startswith("PUBLIC ")]
 if len(outputs)!=1024 or len(probe)!=1024 or b'128 unchanged' not in lines:
     raise ValueError("coverage")
 for line,original in zip(outputs,probe):

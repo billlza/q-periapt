@@ -8,7 +8,9 @@ import sys
 import tempfile
 
 HERE = Path(__file__).resolve().parent
-root = Path(sys.argv[1]).resolve()
+root = HERE.parents[2]
+if sys.argv[1:] != ["."] or Path.cwd() != root:
+    raise SystemExit("run check.py . from the repository root")
 sysdir = root / "crates/q-periapt-mlkem-native-sys"
 vendor = sysdir / "vendor/mlkem-native"
 cases = json.loads((root / "crates/q-periapt-backends/vectors/acvp-ml-kem-768.json").read_bytes())["encap"]
