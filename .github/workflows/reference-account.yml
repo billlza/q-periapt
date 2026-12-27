@@ -163,6 +163,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/research/sdk-alpha1/evidence/**/*.zip
+            /research/sdk-alpha1/evidence/**/
+      - name: Verify source checkout exclusions
+        run: bash artifact/ci_source_checkout.sh
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
           toolchain: 1.98.1

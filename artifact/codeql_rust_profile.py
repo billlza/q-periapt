@@ -166,7 +166,7 @@ def compiler_commands(root: Path, profile: str):
         ]
     return [
         ("workspace", root, ["check", "--workspace", "--all-targets", "--features",
-                              "q-periapt-sdk/sealed-operations,q-periapt-cli/policy-store-migration"]),
+                              "q-periapt-sdk/sealed-operations,q-periapt-sdk/prepared-peer,q-periapt-cli/policy-store-migration"]),
         ("engine", root / consumers.CANDIDATE, ["check", "--all-targets", "--all-features"]),
         ("independent-peer", root / "research/continuity-openssl-peer/native", ["check", "--all-targets", "--all-features"]),
         ("reference-account", root / "research/continuity-reference-app", ["check", "--all-targets", "--all-features"]),

@@ -1,0 +1,38 @@
+    /// Exercise the existing final shared-secret check using synthetic data.
+    pub fn functional_fixture(u: [u8; 32], input: [u8; 32]) -> ([u8; 32], [u8; 32]) {
+        let point = MontgomeryPoint(u).to_edwards(0).expect("public lift");
+        assert!(!point.is_small_order());
+        let context = Traditional {
+            encoded: &u,
+            table: Some(Table::Compact(CompactTable::create(&point).expect("table"))),
+        };
+        let (mut ct, mut ss) = ([0u8; 32], [0u8; 32]);
+        context.encapsulate(&u, &input, &mut ct, &mut ss).expect("Compact");
+        let (mut ct_ref, mut ss_ref) = ([0u8; 32], [0u8; 32]);
+        X25519.encapsulate(&u, &input, &mut ct_ref, &mut ss_ref).expect("ordinary");
+        assert_eq!((ct, ss), (ct_ref, ss_ref));
+        (ct, ss)
+    }
+
+    /// Public installation rejects torsion. Inject private test tables to
+    /// exercise the second check inside Traditional before either output write.
+    pub fn reject_fixture() {
+        for point in &curve25519_dalek::constants::EIGHT_TORSION {
+            assert!(point.is_small_order());
+            let u = point.to_montgomery().to_bytes();
+            let context = Traditional {
+                encoded: &u,
+                table: Some(Table::Compact(CompactTable::create(point).expect("table"))),
+            };
+            for j in 0..16u8 {
+                let input = [j * 17; 32];
+                let (mut ct, mut ss) = ([0xa5u8; 32], [0x5au8; 32]);
+                let result = context.encapsulate(&u, &input, &mut ct, &mut ss);
+                assert!(matches!(result, Err(CoreError::InvalidKeyShare)));
+                assert_eq!((ct, ss), ([0xa5; 32], [0x5a; 32]));
+            }
+        }
+    }
+}
+#[doc(hidden)]
+pub use prepared::{functional_fixture, reject_fixture};

@@ -8,6 +8,7 @@ import os
 import pathlib
 import re
 import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -2055,6 +2056,8 @@ class RustPublishContractTests(unittest.TestCase):
                 "GIT_NO_REPLACE_OBJECTS": "1",
                 "GIT_OPTIONAL_LOCKS": "0",
             }
+            if sys.platform == "darwin":
+                expected_environment["TMPDIR"] = "/tmp"
             expected_suffixes = (
                 [
                     "config",
@@ -2159,6 +2162,17 @@ class RustPublishContractTests(unittest.TestCase):
                     maximum_seconds=300,
                     label="synthetic stage",
                 )
+
+    def test_rustsec_apple_git_uses_a_fixed_temporary_path(self) -> None:
+        for platform in ("darwin", "linux"):
+            with self.subTest(platform=platform), mock.patch.object(
+                rust_publish_contract.sys, "platform", platform
+            ), mock.patch.dict("os.environ", {"TMPDIR": "/caller-controlled"}):
+                env = rust_publish_contract._git_environment()
+                if platform == "darwin":
+                    self.assertEqual(env["TMPDIR"], "/tmp")
+                else:
+                    self.assertNotIn("TMPDIR", env)
 
     def test_rustsec_advisory_database_accepts_a_real_clean_pinned_repository(
         self,

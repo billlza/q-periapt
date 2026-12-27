@@ -83,28 +83,54 @@ class AndroidClasspathDownloadRetryTests(unittest.TestCase):
 
     def test_three_download_failures_still_fail_with_all_original_logs(self):
         with patch.object(sdk, 'capture_output', side_effect=[self.failure()] * 3) as run, \
-                patch.object(sdk.time, 'monotonic', side_effect=[0, 0, 11, 41, 48, 288]), \
+                patch.object(sdk.time, 'monotonic', side_effect=[0, 0, 11, 41, 48, 408]), \
                 patch.object(sdk.time, 'sleep') as wait:
             with self.assertRaisesRegex(ValueError, 'command failed'):
                 sdk.run(self.command, self.log, self.root, {}, retry_classpath_download=True)
         self.assertEqual(run.call_count, 3)
-        self.assertEqual([c.args for c in wait.call_args_list], [(30,), (240,)])
-        self.assertEqual([c.kwargs['timeout_seconds'] for c in run.call_args_list], [900, 859, 612])
+        self.assertEqual([c.args for c in wait.call_args_list], [(30,), (360,)])
+        self.assertEqual([c.kwargs['timeout_seconds'] for c in run.call_args_list], [900, 859, 492])
         self.assertEqual(sorted(p.name for p in self.root.glob('full-attempt-*.json')),
                          ['full-attempt-1.json', 'full-attempt-2.json', 'full-attempt-3.json'])
         self.assertEqual((self.root / 'full.stderr').read_bytes(), self.stderr)
 
+    def test_sustained_429_staggers_the_final_attempt_inside_the_original_budget(self):
+        success = SimpleNamespace(returncode=0, stdout=b'assembled', stderr=b'')
+        for index, (run_id, delay) in enumerate((('120', 360), ('179', 419), ('9' * 5000, 360))):
+            log = self.root / f'cooldown-{index}'
+            with self.subTest(index=index), \
+                    patch.object(sdk, 'capture_output', side_effect=[self.failure(), self.failure(), success]) as run, \
+                    patch.object(sdk.time, 'monotonic', side_effect=[0, 0, 11, 41, 48, 48 + delay]), \
+                    patch.object(sdk.time, 'sleep') as wait:
+                result = sdk.run(self.command, log, self.root, {'GITHUB_RUN_ID': run_id},
+                                 retry_classpath_download=True)
+            self.assertEqual(result, success.stdout)
+            self.assertEqual([c.args for c in wait.call_args_list], [(30,), (delay,)])
+            self.assertEqual([c.kwargs['timeout_seconds'] for c in run.call_args_list], [900, 859, 852 - delay])
+            self.assertEqual([c.args for c in run.call_args_list], [(self.command,)] * 3)
+            self.assertEqual(run.call_args.kwargs['maximum_stderr_bytes'], 8 * 1024 * 1024 - 2 * len(self.stderr))
+            self.assertEqual(log.with_suffix('.stdout').read_bytes(), success.stdout)
+
     def test_second_backoff_requires_time_for_the_last_command(self):
-        # Exactly 241 seconds remain. A 240-second wait would leave no margin.
+        # The last slot would leave only 299 seconds of the original budget.
         with patch.object(sdk, 'capture_output', return_value=self.failure()) as run, \
-                patch.object(sdk.time, 'monotonic', side_effect=[0, 0, 11, 41, 659]), \
+                patch.object(sdk.time, 'monotonic', side_effect=[0, 0, 11, 41, 182]), \
                 patch.object(sdk.time, 'sleep') as wait:
             with self.assertRaisesRegex(ValueError, 'command failed'):
-                sdk.run(self.command, self.log, self.root, {}, retry_classpath_download=True)
+                sdk.run(self.command, self.log, self.root, {'GITHUB_RUN_ID': '179'}, retry_classpath_download=True)
         self.assertEqual(run.call_count, 2)
         wait.assert_called_once_with(30)
         self.assertFalse((self.root / 'full-attempt-3.json').exists())
         self.assertEqual((self.root / 'full.stderr').read_bytes(), self.stderr)
+
+    def test_exact_five_minute_reserve_is_available_to_the_final_attempt(self):
+        success = SimpleNamespace(returncode=0, stdout=b'assembled', stderr=b'')
+        with patch.object(sdk, 'capture_output', side_effect=[self.failure(), self.failure(), success]) as run, \
+                patch.object(sdk.time, 'monotonic', side_effect=[0, 0, 11, 41, 181, 600]), \
+                patch.object(sdk.time, 'sleep') as wait:
+            sdk.run(self.command, self.log, self.root, {'GITHUB_RUN_ID': '179'}, retry_classpath_download=True)
+        self.assertEqual([c.args for c in wait.call_args_list], [(30,), (419,)])
+        self.assertEqual(run.call_args.kwargs['timeout_seconds'], 300)
 
     def test_second_attempt_requires_a_fresh_classpath_429(self):
         for i, changed in enumerate((self.failure(stderr=self.stderr.replace(b'429', b'503', 1)),
@@ -293,6 +319,7 @@ class AndroidSDKBuildCommandTests(unittest.TestCase):
         execute.assert_called_once()
         command = execute.call_args.args[0]
         self.assertIn("--offline", command)
+        self.assertFalse(any(arg.startswith("--max-workers") for arg in command))
         self.assertEqual([arg for arg in command if arg.startswith(":")],
                          [":app:captureSdkResolution", ":app:assembleFullRelease"])
         wait.assert_not_called()
@@ -303,6 +330,7 @@ class AndroidSDKBuildCommandTests(unittest.TestCase):
         execute, wait = self.run_consumer(offline=False, results=[self.failure, self.success])
         self.assertEqual(execute.call_count, 2)
         self.assertNotIn("--offline", execute.call_args.args[0])
+        self.assertEqual(execute.call_args.args[0].count("--max-workers=2"), 1)
         self.assertEqual(execute.call_args_list[0].args, execute.call_args_list[1].args)
         wait.assert_called_once_with(30)
         self.assertEqual(json.loads((self.output / "full-attempt-1.json").read_text())["returncode"], 1)

@@ -246,6 +246,26 @@ fn export_public(
     Ok(())
 }
 
+// Each route has its own fixture, listeners, children and evidence directory.
+// Keep expiry and renewal serial within a route. Join every worker before
+// returning an error so the parent cannot read a partially written export.
+fn configuration_routes<T: Send, const N: usize>(
+    routes: [T; N],
+    run: impl Fn(T) -> Result<()> + Sync,
+) -> Result<()> {
+    if !cfg!(target_os = "macos") {
+        return routes.into_iter().try_for_each(run);
+    }
+    std::thread::scope(|scope| {
+        let run = &run;
+        let workers = routes.map(|route| scope.spawn(move || run(route)));
+        for result in workers.map(|worker| worker.join()) {
+            result.map_err(|_| "configuration route panicked")??;
+        }
+        Ok(())
+    })
+}
+
 #[test]
 fn independent_c_configuration_creates_and_resumes_original_identity() -> Result<()> {
     let language = client_language()?;
@@ -253,7 +273,7 @@ fn independent_c_configuration_creates_and_resumes_original_identity() -> Result
         std::env::var_os("QPC_CONFIGURATION_CLIENT").ok_or("explicit C client path is required")?,
     );
     assert!(client.is_absolute() && client.is_file());
-    for recoverable in [false, true] {
+    configuration_routes([false, true], |recoverable| {
         let reference = fixture::setup(fixture::enrollment::SetupKind::EnrolledExpiringPolicy(60))?;
         let dir = fixture::temporary_directory("continuity-first-configuration-")?;
         let base = dir.path().canonicalize()?;
@@ -468,8 +488,8 @@ fn independent_c_configuration_creates_and_resumes_original_identity() -> Result
         println!(
             "\nINDEPENDENT_CONFIGURATION_PASS language={language} profile={profile} original_request_replayed=true"
         );
-    }
-    Ok(())
+        Ok(())
+    })
 }
 
 #[path = "common/witness.rs"]
@@ -497,7 +517,18 @@ fn managed_first_credential_renewal_preserves_identity_and_delivery() -> Result<
 }
 
 fn witnessed_registration(managed: bool, renewal: first_connection::RenewalKind) -> Result<()> {
-    witnessed_registration_selected(managed, renewal, None)
+    if !cfg!(target_os = "macos") {
+        return witnessed_registration_selected(managed, renewal, None);
+    }
+    let routes = [
+        ("signed", false),
+        ("signed", true),
+        ("tls", false),
+        ("tls", true),
+    ];
+    configuration_routes(routes, |route| {
+        witnessed_registration_selected(managed, renewal, Some(route))
+    })
 }
 
 fn witnessed_registration_selected(

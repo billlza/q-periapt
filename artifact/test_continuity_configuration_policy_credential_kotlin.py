@@ -56,6 +56,11 @@ class KotlinPolicyCredentialTests(unittest.TestCase):
 
 class KotlinCollectorRoutingTests(unittest.TestCase):
     def test_canonical_foreign_collector_calls_use_disjoint_labels(self):
+        for platform in ("linux", "darwin"):
+            with self.subTest(platform=platform):
+                self._check_labels(platform)
+
+    def _check_labels(self, platform):
         import hashlib
         from unittest.mock import patch
         import continuity_first_configuration as configuration
@@ -70,17 +75,36 @@ class KotlinCollectorRoutingTests(unittest.TestCase):
             def run(command, label, *, runtime):
                 self.assertNotIn(label, labels, 'second collector reuses the first collector output prefix')
                 labels.add(label)
-                (Path(runtime['QPERIAPT_MANAGED_CONFIGURATION_EVIDENCE']) / 'proof.bin').write_bytes(b'routing-only')
-                return b'isolated routing stub; not protocol evidence'
-            # Only routing is under test here. Real protocol receipts are checked above.
-            with patch.object(configuration, '_qualify', side_effect=lambda *args, **kwargs: {}), \
-                 patch.object(qualification, 'verify_execution', return_value={'public_readbacks': {'proof.bin': hashlib.sha256(b'routing-only').hexdigest()}}):
+                evidence = Path(runtime["QPERIAPT_MANAGED_CONFIGURATION_EVIDENCE"])
+                collector = runtime["TEST_COLLECTOR"].lower()
+                prefix = "policy-credential-kotlin-debug-" + collector + "-"
+                self.assertTrue(label.startswith(prefix))
+                route = label.removeprefix(prefix)
+                if platform != "darwin":
+                    self.assertEqual(command, [str(helper), "--exact", qualification.TESTS[route], "--nocapture"])
+                    return fixture(evidence, collector, route)
+                self.assertEqual(route, "matrix")
+                self.assertEqual(command, [str(helper), "--exact", *qualification.TESTS.values(),
+                                           "--show-output", "--test-threads=4"])
+                runs = [fixture(evidence, collector, key).splitlines() for key in qualification.TESTS]
+                passed = [line for rows in runs for line in rows if line.endswith(b"... ok")]
+                markers = [line for rows in reversed(runs) for line in rows
+                           if line.startswith((b"INDEPENDENT_", b"MANAGED_"))]
+                return b"\n".join([*passed, *markers,
+                    b"test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out;"])
+            # Isolate earlier phases while exercising both real receipt readers and exports.
+            with patch.object(configuration, '_qualify', side_effect=lambda *args, **kwargs: {}), patch.object(
+                    qualification.sys, 'platform', platform):
                 for collector in ('Serial', 'G1'):
-                    configuration.qualify_foreign(outside, output, 'debug', {'TEST_COLLECTOR': collector}, native,
-                        run, client, language='Kotlin', collector=collector)
-            self.assertEqual(len(labels), 8)
-            self.assertTrue(all(any('-' + collector + '-' in label for collector in ('serial', 'g1')) for label in labels))
-            self.assertEqual(len(list(output.iterdir())), 8)
+                    result = configuration.qualify_foreign(outside, output, 'debug', {'TEST_COLLECTOR': collector},
+                        native, run, client, language='Kotlin', collector=collector)
+                    verified = result['managed_policy_credential_renewal']
+                    self.assertEqual(verified['collector'], collector)
+                    self.assertEqual(set(verified['routes']), set(qualification.TESTS))
+            groups = ("matrix",) if platform == "darwin" else tuple(qualification.TESTS)
+            expected = {f"policy-credential-kotlin-debug-{gc}-{group}" for gc in ("serial", "g1") for group in groups}
+            self.assertEqual(labels, expected)
+            self.assertEqual({p.name for p in output.iterdir()}, {name + "-public" for name in expected})
 
 
 if __name__ == '__main__': unittest.main()

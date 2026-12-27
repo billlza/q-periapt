@@ -162,6 +162,11 @@ fn configured_build(
     implementation: build_support::MlKemImplementation,
 ) -> cc::Build {
     let mut build = cc::Build::new();
+    if cfg!(feature = "prepared-peer") {
+        build.include(PathBuf::from(
+            env::var_os("OUT_DIR").expect("Cargo OUT_DIR"),
+        ));
+    }
     build.include("src").include(VENDORED_ROOT);
     if let Some((key, version)) = apple_deployment_target {
         build.env(key, version);
@@ -394,6 +399,57 @@ fn validate_native_build_environment(
 
 fn main() -> Result<(), Box<dyn Error>> {
     println!("cargo:rerun-if-changed=src/mlkem_bridge.c");
+    // The one-shot candidate is qualified separately from native and dispatch
+    // providers. Feature unification must not replace either native tier.
+    let target = env::var("TARGET")?;
+    let arm_one_shot = cfg!(feature = "aarch64-one-shot")
+        && matches!(
+            target.as_str(),
+            "aarch64-unknown-linux-gnu" | "aarch64-apple-darwin"
+        );
+    let portable_one_shot = cfg!(feature = "portable-one-shot")
+        && !cfg!(feature = "linux-x86_64-avx2")
+        && matches!(
+            target.as_str(),
+            "x86_64-unknown-linux-gnu" | "aarch64-unknown-linux-musl"
+        );
+    let peer_bmi = portable_one_shot && target == "x86_64-unknown-linux-gnu";
+    if cfg!(feature = "prepared-peer") {
+        println!("cargo:rerun-if-changed=src/prepared_peer.h");
+        println!("cargo:rerun-if-changed=src/peer_pack.h");
+        println!("cargo:rerun-if-changed=src/peer_inverse.h");
+        println!("cargo:rerun-if-changed=src/portable_one_shot.h");
+        println!("cargo:rerun-if-changed=src/aarch64_one_shot.h");
+        // The upstream SCU clears parameter-specific definitions at its end.
+        // Extend only the private build copy while those definitions are live.
+        let scu = std::fs::read_to_string(Path::new(VENDORED_ROOT).join("mlkem_native.c"))?;
+        let marker = r#"#include "src/poly_k.c""#;
+        if scu.matches(marker).count() != 1 {
+            return Err("unexpected mlkem-native SCU layout".into());
+        }
+        let out = PathBuf::from(env::var_os("OUT_DIR").ok_or("missing OUT_DIR")?);
+        let peer_config = if peer_bmi {
+            "#define QPN_MLKEM_PEER_BMI 1\n"
+        } else {
+            ""
+        };
+        let extra = if arm_one_shot {
+            "#include \"aarch64_one_shot.h\"\n"
+        } else if portable_one_shot {
+            "#include \"portable_one_shot.h\"\n"
+        } else {
+            ""
+        };
+        std::fs::write(
+            out.join("mlkem_native.c"),
+            scu.replace(
+                marker,
+                &format!(
+                    "{marker}\n#if MLK_CONFIG_PARAMETER_SET == 768\n{peer_config}#include \"prepared_peer.h\"\n{extra}#endif"
+                ),
+            ),
+        )?;
+    }
     println!("cargo:rerun-if-changed={NATIVE_C_WRAPPER}");
     println!("cargo:rerun-if-changed={PORTABLE_C_WRAPPER}");
     println!("cargo:rerun-if-changed={NATIVE_ASSEMBLY_WRAPPER}");
@@ -407,7 +463,6 @@ fn main() -> Result<(), Box<dyn Error>> {
     println!("cargo:rerun-if-env-changed={WASM_CC_ENV}");
     println!("cargo:rustc-check-cfg=cfg(qpn_mlkem_x86_dispatch)");
 
-    let target = env::var("TARGET")?;
     let target_arch = env::var("CARGO_CFG_TARGET_ARCH")?;
     let target_endian = env::var("CARGO_CFG_TARGET_ENDIAN")?;
     let target_env = env::var("CARGO_CFG_TARGET_ENV")?;
@@ -433,7 +488,22 @@ fn main() -> Result<(), Box<dyn Error>> {
     })?;
     let chained = implementation == build_support::MlKemImplementation::X86_64Dispatch
         && env::var_os("CARGO_FEATURE_LINUX_X86_64_AVX512").is_some();
-    let implementation_id = if chained {
+    let implementation_id = if arm_one_shot {
+        match implementation {
+            build_support::MlKemImplementation::Aarch64Native => {
+                "mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar+qp-768-one-shot"
+            }
+            build_support::MlKemImplementation::Aarch64NativeSha3 => {
+                "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a+qp-768-one-shot"
+            }
+            _ => return Err("ARM one-shot requires the AArch64 provider".into()),
+        }
+    } else if portable_one_shot {
+        if implementation != build_support::MlKemImplementation::Portable {
+            return Err("one-shot candidate requires the portable C provider".into());
+        }
+        "mlkem-native-2.1.0/portable-c+qp-768-one-shot"
+    } else if chained {
         "mlkem-native-2.1.0/x86_64-chained+avx2+portable-dispatch"
     } else {
         implementation.id()
@@ -495,6 +565,19 @@ fn main() -> Result<(), Box<dyn Error>> {
             .flag("-fvisibility=hidden");
         if freestanding {
             build.flag("-ffreestanding");
+        }
+    }
+
+    // Keep scalar BMI1 instructions outside the baseline translation unit.
+    if peer_bmi {
+        println!("cargo:rerun-if-changed=src/peer_bmi.c");
+        let mut permutation = build.clone();
+        permutation
+            .flag("-mbmi")
+            .flag("-fno-lto")
+            .file("src/peer_bmi.c");
+        for object in permutation.try_compile_intermediates()? {
+            build.object(object);
         }
     }
 

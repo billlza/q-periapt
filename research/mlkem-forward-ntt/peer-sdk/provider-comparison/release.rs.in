@@ -1,0 +1,43 @@
+//! Public-API receipt for the actual release executable. Only fixture policy material is fixed.
+#![forbid(unsafe_code)]
+use q_periapt_backends::{ml_kem_active_implementation_id, MlDsa65, ML_DSA_65_SIG_LEN};
+use q_periapt_policy::policy_signature_message;
+use q_periapt_sdk::{
+    Limits, Runtime,
+    X25519Precomputation::{Compact, Full},
+};
+use q_periapt_sig::Signer;
+
+fn main() {
+    let p = b"schema_version = 1\npolicy_version = 2\nmin_nist_level = 3\ndefault_profile = \"ContextBound\"\nallowed_kems = [\"ML-KEM-768\", \"X25519\"]\nallowed_sigs = [\"ML-DSA-65\"]\ndeprecated = []\n";
+    let (sk, vk) = MlDsa65::generate([42; 32]);
+    let mut sig = vec![0; ML_DSA_65_SIG_LEN];
+    MlDsa65
+        .sign(&sk, &policy_signature_message(p), &[0; 32], &mut sig)
+        .expect("fixture policy");
+    let rt = Runtime::from_signed_policy(p, &sig, &vk, None, Limits::default()).expect("policy");
+    let name = ml_kem_active_implementation_id();
+    for k in 0..16u8 {
+        let owner = rt.generate_key().expect("key");
+        let key = owner.public_key().expect("public");
+        let mut peer = rt.prepare_peer(key).expect("prepared");
+        assert_eq!(peer.ml_kem_implementation_id(), name);
+        assert_eq!(peer.x25519_precomputation(), None);
+        for (phase, table) in [Compact, Full, Compact].into_iter().enumerate() {
+            assert!(peer.precompute_x25519_with(table).expect("install"));
+            assert_eq!(peer.x25519_precomputation(), Some(table));
+            for i in 0..16u8 {
+                let context = [k, u8::try_from(phase).expect("phase"), i];
+                let result = peer.encapsulate(&context).expect("real RNG");
+                let received = owner
+                    .decapsulate(&result.ciphertext, &context)
+                    .expect("return");
+                let sent = result.secret.export_for_protocol().expect("export");
+                let other = received.export_for_protocol().expect("export");
+                assert!(sent.as_bytes() == other.as_bytes());
+            }
+            assert_eq!(peer.ml_kem_implementation_id(), name);
+        }
+    }
+    println!("RELEASE,{name},16,512,256,768");
+}

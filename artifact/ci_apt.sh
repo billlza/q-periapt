@@ -1,7 +1,7 @@
 #!/bin/bash
 # Use APT's bounded mirror failover with the runner's existing archive trust.
 # -n omits recommended packages. -t sets the deadline for update and install together.
-# -p uses only the official primary Ubuntu archive, with no acquisition retries.
+# -p uses only the official primary Ubuntu archive, with zero per-object retries.
 set -euo pipefail
 umask 022
 
@@ -59,7 +59,59 @@ install_packages() {
              -o APT::Get::AllowUnauthenticated=false -o APT::Update::Error-Mode=any
              -o DPkg::Lock::Timeout=30)
     export DEBIAN_FRONTEND=noninteractive
-    /usr/bin/apt-get "${options[@]}" update
+    # APT can cancel a sibling index after the first size mismatch. Noble
+    # then prints its URL with an empty reason. Admit that form only after
+    # a positive size diagnostic for the same origin, pocket and architecture.
+    # A new signed list generation never changes the primary-only source.
+    export LC_ALL=C
+    log="$apt_workspace/update.log"
+    if ! /usr/bin/apt-get "${options[@]}" update 2>&1 | tee "$log"; then
+      status=("${PIPESTATUS[@]}")
+      if (( status[1] != 0 )); then exit "${status[1]}"; fi
+      if (( status[0] != 100 )); then exit "${status[0]}"; fi
+      index="^E: Failed to fetch (https://[^ ]+/dists/[a-z-]+)/(main|universe|restricted|multiverse)/(binary-[a-z0-9]+)/Packages[.](xz|gz|bz2|lz4|zst) +"
+      race="File has unexpected size [(][0-9]+ != [0-9]+[)][.] Mirror sync in progress[?]( \[IP: [^]]+\])?$"
+      # Primary-only runners can lose DNS for one InRelease while the
+      # other pockets download. Admit only an exact temporary lookup
+      # failure for the configured signed archive, without mixed errors.
+      printf -v quote "\\047"
+      dns="^E: Failed to fetch https://archive[.]ubuntu[.]com/ubuntu/dists/([a-z-]+)/InRelease +Temporary failure resolving ${quote}archive[.]ubuntu[.]com${quote}$"
+      primary="deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://archive.ubuntu.com/ubuntu"
+      lookup=0
+      generation=""
+      while IFS= read -r line || [[ -n $line ]]; do
+        case "$line" in
+          "E: Some index files failed to download."*) continue ;;
+          "W:"*) exit 100 ;;
+          "E:"*) ;;
+          *) continue ;;
+        esac
+        if (( acquisition_retries == 0 )) && [[ -z $generation && $line =~ $dns ]] &&
+           grep -Fxq "$primary ${BASH_REMATCH[1]} main restricted universe multiverse" "$apt_workspace/sources.list"; then
+          lookup=1
+        elif (( lookup )); then
+          exit 100
+        elif [[ $line =~ $index$race ]]; then
+          generation="${BASH_REMATCH[1]}/${BASH_REMATCH[3]}"
+        elif [[ -n $generation && $line =~ ${index}$ &&
+                $generation == "${BASH_REMATCH[1]}/${BASH_REMATCH[3]}" ]]; then
+          continue
+        else
+          exit 100
+        fi
+      done < "$log"
+      if (( lookup )); then
+        echo "Temporary Ubuntu archive lookup failure; refreshing signed lists once" >&2
+      else
+        [[ -n $generation ]] || exit 100
+        echo "APT mirror index changed during acquisition; refreshing signed lists once" >&2
+      fi
+      sleep 5
+      mkdir "$apt_workspace/refreshed-lists"
+      options+=(-o "Dir::State::lists=$apt_workspace/refreshed-lists"
+                -o Acquire::https::No-Cache=true -o Acquire::http::No-Cache=true)
+      /usr/bin/apt-get "${options[@]}" update
+    fi
     /usr/bin/apt-get "${options[@]}" install --yes "$@"
   ' bash "$apt_workspace" "$acquisition_retries" "$@"
 }

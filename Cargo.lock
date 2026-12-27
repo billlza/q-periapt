@@ -1717,6 +1717,7 @@ name = "q-periapt-sdk"
 version = "0.2.1"
 dependencies = [
  "chacha20poly1305",
+ "curve25519-dalek",
  "getrandom 0.4.3",
  "hkdf",
  "hmac",
@@ -1726,6 +1727,7 @@ dependencies = [
  "q-periapt-policy",
  "q-periapt-sig",
  "sha2 0.11.3",
+ "subtle",
  "zeroize",
 ]
 

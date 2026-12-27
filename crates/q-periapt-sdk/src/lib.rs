@@ -46,6 +46,13 @@ use std::{
     },
 };
 
+// Reuse the prepared provider's incremental SHA3-256 when it is
+// already linked. Decapsulation stays on the independent Rust hash.
+#[cfg(all(feature = "prepared-peer", target_arch = "x86_64", target_os = "linux"))]
+type DirectHash = prepared::Digest256;
+#[cfg(not(all(feature = "prepared-peer", target_arch = "x86_64", target_os = "linux")))]
+type DirectHash = StreamingSha3_256Xof;
+
 /// Canonical public-key encoding: ML-KEM-768 public key followed by X25519.
 pub const PUBLIC_KEY_LEN: usize = ML_KEM_768_PK_LEN + 32;
 /// Canonical ciphertext encoding: ML-KEM-768 ciphertext followed by X25519.
@@ -66,7 +73,7 @@ pub enum Error {
     InvalidKeyShare,
     /// Platform cryptographic randomness is unavailable.
     Entropy,
-    /// Per-runtime live-key or in-flight operation budget was exhausted.
+    /// A live-key, in-flight operation or Compact table allocation limit was reached.
     ResourceLimit,
     /// Invalid runtime limits.
     InvalidLimits,
@@ -376,7 +383,22 @@ impl Runtime {
         &self,
         peer: &PublicKey,
         context: &[u8],
+        rng: impl FnMut(&mut [u8]) -> Result<(), Error>,
+    ) -> Result<Encapsulation, Error> {
+        self.encapsulate_using::<_, _, DirectHash>(peer, context, rng, &MlKem768, &X25519)
+    }
+
+    fn encapsulate_using<
+        P: q_periapt_core::Kem,
+        T: q_periapt_core::Kem,
+        H: q_periapt_core::Xof256,
+    >(
+        &self,
+        peer: &PublicKey,
+        context: &[u8],
         mut rng: impl FnMut(&mut [u8]) -> Result<(), Error>,
+        pq: &P,
+        traditional: &T,
     ) -> Result<Encapsulation, Error> {
         let _operation = self.state.begin()?;
         check_context(context)?;
@@ -388,7 +410,17 @@ impl Runtime {
             pq: [0; ML_KEM_768_CT_LEN],
             traditional: [0; 32],
         };
-        let secret = self.state.kem()?.encapsulate(
+        let Configuration::Enabled(decision) = self.state.configuration else {
+            return Err(Error::PolicyDenied);
+        };
+        let secret = HybridKem::<P, T, H>::new_policy_bound(
+            pq,
+            traditional,
+            DEFAULT_SUITE_ID,
+            decision.resolved().policy_version(),
+            &self.state.digest,
+        )?
+        .encapsulate(
             &peer.pq,
             &peer.traditional,
             context,
@@ -582,3 +614,317 @@ impl SharedSecret {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(feature = "prepared-peer")]
+pub use prepared::{PreparedPeer, X25519Precomputation};
+
+#[cfg(feature = "prepared-peer")]
+mod prepared {
+    use super::*;
+    use curve25519_dalek::{
+        edwards::EdwardsBasepointTable, montgomery::MontgomeryPoint, traits::BasepointTable,
+    };
+    use q_periapt_backends::prepared_peer::{NativeError, PeerSha3, PreparedPublicKey768};
+    use q_periapt_core::{Error as CoreError, Kem, Xof256};
+    use zeroize::Zeroizing;
+
+    fn native_error(status: NativeError) -> CoreError {
+        match status {
+            NativeError::InvalidPublicKey => CoreError::InvalidKeyShare,
+            _ => CoreError::Backend,
+        }
+    }
+
+    struct Pq<'a> {
+        encoded: &'a [u8; 1184],
+        expanded: Box<PreparedPublicKey768>,
+    }
+
+    impl Kem for Pq<'_> {
+        fn algorithm(&self) -> &'static str {
+            MlKem768.algorithm()
+        }
+        fn encapsulate(
+            &self,
+            pk: &[u8],
+            randomness: &[u8],
+            ct: &mut [u8],
+            ss: &mut [u8],
+        ) -> Result<(), CoreError> {
+            if pk.len() != 1184 {
+                return Err(CoreError::InvalidLength);
+            }
+            if pk != self.encoded {
+                return Err(CoreError::InvalidKeyShare);
+            }
+            let seed = randomness
+                .try_into()
+                .map_err(|_| CoreError::InvalidLength)?;
+            let out = ct.try_into().map_err(|_| CoreError::InvalidLength)?;
+            let key = ss.try_into().map_err(|_| CoreError::InvalidLength)?;
+            self.expanded
+                .encapsulate_derand(seed, out, key)
+                .map_err(native_error)
+        }
+        fn decapsulate(&self, sk: &[u8], ct: &[u8], ss: &mut [u8]) -> Result<(), CoreError> {
+            MlKem768.decapsulate(sk, ct, ss)
+        }
+    }
+
+    use curve25519_dalek::edwards::EdwardsPoint;
+
+    mod compact;
+    #[cfg(all(test, qperiapt_performance_evidence))]
+    pub(super) use compact::CompactRows;
+    use compact::CompactTable;
+
+    /// Public storage and setup trade-off for a repeatedly used recipient.
+    #[derive(Clone, Copy, Debug, Eq, PartialEq)]
+    pub enum X25519Precomputation {
+        /// A smaller table of normalized Niels points for repeated recipients.
+        Compact,
+        /// Dalek's full fixed-base table for long-lived recipients.
+        Full,
+    }
+
+    // Keep the full table's large return slot off the Compact and
+    // already-prepared paths, including builds with cross-crate inlining.
+    #[inline(never)]
+    fn full_table(point: &EdwardsPoint) -> Box<EdwardsBasepointTable> {
+        Box::new(EdwardsBasepointTable::create(point))
+    }
+
+    enum Table {
+        Compact(CompactTable),
+        Full(Box<EdwardsBasepointTable>),
+    }
+
+    struct Traditional<'a> {
+        encoded: &'a [u8; 32],
+        table: Option<Table>,
+    }
+
+    impl Kem for Traditional<'_> {
+        fn algorithm(&self) -> &'static str {
+            X25519.algorithm()
+        }
+        fn encapsulate(
+            &self,
+            pk: &[u8],
+            randomness: &[u8],
+            ct: &mut [u8],
+            ss: &mut [u8],
+        ) -> Result<(), CoreError> {
+            if (pk.len(), randomness.len(), ct.len(), ss.len()) != (32, 32, 32, 32) {
+                return Err(CoreError::InvalidLength);
+            }
+            if pk != self.encoded {
+                return Err(CoreError::InvalidKeyShare);
+            }
+            let Some(table) = &self.table else {
+                return X25519.encapsulate(pk, randomness, ct, ss);
+            };
+            let scalar: &[u8; 32] = randomness
+                .try_into()
+                .map_err(|_| CoreError::InvalidLength)?;
+            let shared = Zeroizing::new(match table {
+                Table::Full(t) => Zeroizing::new(t.mul_base_clamped(*scalar)).to_montgomery(),
+                Table::Compact(t) => t.mul_base_clamped(*scalar),
+            });
+            if *shared == MontgomeryPoint::default() {
+                return Err(CoreError::InvalidKeyShare);
+            }
+            ct.copy_from_slice(&X25519::public_key(scalar));
+            ss.copy_from_slice(shared.as_bytes());
+            Ok(())
+        }
+        fn decapsulate(&self, sk: &[u8], ct: &[u8], ss: &mut [u8]) -> Result<(), CoreError> {
+            X25519.decapsulate(sk, ct, ss)
+        }
+    }
+
+    #[derive(Default)]
+    pub(super) struct Digest256(PeerSha3);
+    impl Xof256 for Digest256 {
+        fn new() -> Self {
+            Self::default()
+        }
+        fn absorb(&mut self, data: &[u8]) {
+            self.0.update(data);
+        }
+        fn squeeze32(self) -> [u8; 32] {
+            self.0.finalize()
+        }
+    }
+
+    /// Reusable recipient bound to one runtime and one immutable public key.
+    /// Drops its public tables when released. It never retains an ephemeral
+    /// scalar, shared secret, ciphertext or application context.
+    ///
+    /// Only reuse a recipient key if the surrounding protocol permits it.
+    /// Keep using ordinary encapsulation for ephemeral handshake keys.
+    ///
+    /// A table is optional. Choose it explicitly for a stable recipient.
+    ///
+    /// ```no_run
+    /// use q_periapt_sdk::{Error, PublicKey, Runtime, X25519Precomputation};
+    /// fn send(rt: &Runtime, key: &PublicKey) -> Result<(), Error> {
+    ///     let mut peer = rt.prepare_peer(key)?;
+    ///     let _installed = peer.precompute_x25519_with(X25519Precomputation::Compact)?;
+    ///     let _first = peer.encapsulate(b"first")?;
+    ///     let _second = peer.encapsulate(b"second")?;
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// The bound recipient and runtime must outlive every use.
+    ///
+    /// ```compile_fail,E0505
+    /// use q_periapt_sdk::{Error, PublicKey, Runtime};
+    /// fn invalid(rt: &Runtime, key: PublicKey) -> Result<(), Error> {
+    ///     let peer = rt.prepare_peer(&key)?;
+    ///     drop(key);
+    ///     let _ = peer.encapsulate(b"context")?;
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// ```compile_fail,E0505
+    /// use q_periapt_sdk::{Error, PublicKey, Runtime};
+    /// fn invalid(rt: Runtime, key: &PublicKey) -> Result<(), Error> {
+    ///     let peer = rt.prepare_peer(key)?;
+    ///     drop(rt);
+    ///     let _ = peer.encapsulate(b"context")?;
+    ///     Ok(())
+    /// }
+    /// ```
+    ///
+    /// Passing a second public key to the prepared operation is a type error.
+    ///
+    /// ```compile_fail,E0061
+    /// use q_periapt_sdk::{Error, PreparedPeer, PublicKey};
+    /// fn invalid(peer: &PreparedPeer<'_>, other: &PublicKey) -> Result<(), Error> {
+    ///     let _ = peer.encapsulate(other, b"context")?;
+    ///     Ok(())
+    /// }
+    /// ```
+    pub struct PreparedPeer<'a> {
+        runtime: &'a Runtime,
+        peer: &'a PublicKey,
+        pq: Pq<'a>,
+        traditional: Traditional<'a>,
+    }
+
+    impl Runtime {
+        /// Validate and expand the ML-KEM part of a borrowed peer key.
+        /// The X25519 share is checked at use. Preparing a key does not
+        /// grant a lease on the policy or bypass operation quotas.
+        pub fn prepare_peer<'a>(&'a self, peer: &'a PublicKey) -> Result<PreparedPeer<'a>, Error> {
+            let _operation = self.state.begin()?;
+            let expanded = PreparedPublicKey768::new(&peer.pq).map_err(native_error)?;
+            Ok(PreparedPeer {
+                runtime: self,
+                peer,
+                pq: Pq {
+                    encoded: &peer.pq,
+                    expanded: Box::new(expanded),
+                },
+                traditional: Traditional {
+                    encoded: &peer.traditional,
+                    table: None,
+                },
+            })
+        }
+    }
+
+    impl PreparedPeer<'_> {
+        /// Identifies the ML-KEM implementation bound to this recipient during
+        /// preparation. The value is for local diagnostics only.
+        pub fn ml_kem_implementation_id(&self) -> &'static str {
+            self.pq.expanded.implementation_id()
+        }
+
+        /// The installed public table. Returns `None` for ordinary X25519,
+        /// including a twist for which installation returned `Ok(false)`.
+        pub fn x25519_precomputation(&self) -> Option<X25519Precomputation> {
+            self.traditional.table.as_ref().map(|table| match table {
+                Table::Compact(_) => X25519Precomputation::Compact,
+                Table::Full(_) => X25519Precomputation::Full,
+            })
+        }
+
+        /// Opt in to a fixed-peer X25519 table for long-lived recipients.
+        /// Returns true if installed. A twist input has no Edwards lift and
+        /// returns false, leaving the standard X25519 operation selected.
+        /// A small-order Edwards lift is rejected. Repeated calls are idempotent.
+        pub fn precompute_x25519(&mut self) -> Result<bool, Error> {
+            self.precompute_x25519_with(X25519Precomputation::Full)
+        }
+
+        /// Select a table explicitly. Repeating the same choice is cheap.
+        /// Switching replaces the old table only after construction succeeds.
+        /// Returns false for a twist, as in [Self::precompute_x25519].
+        pub fn precompute_x25519_with(
+            &mut self,
+            choice: X25519Precomputation,
+        ) -> Result<bool, Error> {
+            use X25519Precomputation::{Compact, Full};
+            let _op = self.runtime.state.begin()?;
+            if matches!(
+                (&self.traditional.table, choice),
+                (Some(Table::Full(_)), Full) | (Some(Table::Compact(_)), Compact)
+            ) {
+                return Ok(true);
+            }
+            let Some(point) = MontgomeryPoint(self.peer.traditional).to_edwards(0) else {
+                return Ok(false);
+            };
+            if point.is_small_order() {
+                return Err(Error::InvalidKeyShare);
+            }
+            self.traditional.table = Some(match choice {
+                Full => Table::Full(full_table(&point)),
+                Compact => Table::Compact(CompactTable::create(&point)?),
+            });
+            Ok(true)
+        }
+
+        /// Encapsulate under the bound runtime with fresh platform randomness.
+        /// Each call independently checks admission, quotas and context length.
+        pub fn encapsulate(&self, application_context: &[u8]) -> Result<Encapsulation, Error> {
+            self.encapsulate_with(application_context, |out| {
+                getrandom::fill(out).map_err(|_| Error::Entropy)
+            })
+        }
+
+        pub(super) fn encapsulate_with(
+            &self,
+            context: &[u8],
+            rng: impl FnMut(&mut [u8]) -> Result<(), Error>,
+        ) -> Result<Encapsulation, Error> {
+            self.runtime.encapsulate_using::<_, _, Digest256>(
+                self.peer,
+                context,
+                rng,
+                &self.pq,
+                &self.traditional,
+            )
+        }
+
+        #[cfg(test)]
+        pub(super) fn rust_hash(
+            &self,
+            context: &[u8],
+            rng: impl FnMut(&mut [u8]) -> Result<(), Error>,
+        ) -> Result<Encapsulation, Error> {
+            self.runtime
+                .encapsulate_using::<_, _, StreamingSha3_256Xof>(
+                    self.peer,
+                    context,
+                    rng,
+                    &self.pq,
+                    &self.traditional,
+                )
+        }
+    }
+}

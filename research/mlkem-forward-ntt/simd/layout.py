@@ -19,6 +19,19 @@ def generate(lanes, *, chained=False):
     if chained and lanes != 32:
         raise ValueError("chained tiles require AVX-512BW")
     lines = [f"#if LANES != {lanes}", '#error "wrong SIMD layout"', "#endif"]
+    # All chained shuffles have exactly one output lane per input lane
+    # and select nonnegative indices from the concatenation of two inputs.
+    # GCC's vector-mask form therefore uses exactly the same indices.
+    op = "__builtin_shufflevector"
+    if chained:
+        op = "QPN_CHAINED_SHUFFLE"
+        lines.extend([
+            "#if defined(__GNUC__) && !defined(__clang__) && __GNUC__ < 12",
+            "#define QPN_CHAINED_SHUFFLE(x,y,...) __builtin_shuffle((x),(y),((__typeof__(x)){__VA_ARGS__}))",
+            "#else",
+            "#define QPN_CHAINED_SHUFFLE(x,y,...) __builtin_shufflevector((x),(y),__VA_ARGS__)",
+            "#endif",
+        ])
     roots = [pow(17, int(f"{k:07b}"[::-1], 2), Q) for k in range(128)]
 
     def table(name, values):
@@ -28,7 +41,7 @@ def generate(lanes, *, chained=False):
 
     def shuffle(name, indices):
         mask = ", ".join(map(str, indices))
-        lines.append(f"#define {name}(a,b) __builtin_shufflevector((a),(b),{mask})")
+        lines.append(f"#define {name}(a,b) {op}((a),(b),{mask})")
 
     table("wide", roots)
     table("cache", [sign * w for w in roots[64:] for sign in (1, -1)])
@@ -60,7 +73,7 @@ def generate(lanes, *, chained=False):
             for side, group in zip(("A", "B"), (indices[:32], indices[32:])):
                 mask = ", ".join(str(i // 2) for i in group[::2])
                 lines.append(f"#define {name}_{side}(a,b) "
-                             f"((vec)__builtin_shufflevector((acc)(a),(acc)(b),{mask}))")
+                             f"((vec){op}((acc)(a),(acc)(b),{mask}))")
 
         natural = list(range(64))
         for direction, steps in (("FW", reversed(widths)), ("IV", widths)):

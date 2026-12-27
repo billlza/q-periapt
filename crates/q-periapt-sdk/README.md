@@ -60,3 +60,151 @@ identifies the published package bytes and their qualification evidence.
 - [0.2.1 package and qualification record](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1)
 - [Proofs, performance results and reproduction entry points](https://github.com/billlza/q-periapt/blob/main/docs/EVIDENCE_INDEX.md)
 - [Changelog](https://github.com/billlza/q-periapt/blob/main/CHANGELOG.md)
+
+## One-time recipients in the 0.3 development checkout
+
+For a fresh recipient, call `runtime.encapsulate(&key, context)` with a
+`PublicKey`. If you receive public bytes, use `PublicKey::from_bytes` first.
+The following optional features let you test a single ML-KEM public-key
+decode with the same API. Select the feature on the local SDK dependency.
+
+| Target | Feature | Implementation |
+| --- | --- | --- |
+| `x86_64-unknown-linux-gnu` without SIMD dispatch | `portable-one-shot` | Portable C |
+| `aarch64-unknown-linux-musl` | `portable-one-shot` | Portable C |
+| `aarch64-unknown-linux-gnu` | `aarch64-one-shot` | Native ARMv8-A |
+| `aarch64-apple-darwin` | `aarch64-one-shot` | Native Apple Silicon |
+
+On ARM64 Linux with musl, use `portable-one-shot`. On ARM64 Linux with glibc
+or on Apple Silicon, run the following from the workspace root.
+
+```sh
+cargo test --locked --release -p q-periapt-sdk --features aarch64-one-shot
+```
+
+Both features are off by default. They validate all 768 ML-KEM public
+coefficients before encryption. Invalid encodings remain errors.
+The ARM option leaves Android and iOS on their existing implementations.
+Enabling x86 SIMD dispatch takes precedence over portable C on x86.
+Check `q_periapt_backends::ml_kem_active_implementation_id()` for the
+`+qp-768-one-shot` suffix when measuring a build.
+
+For a key the application is allowed to use repeatedly, see the setup
+and lifetime tradeoffs below.
+
+## Optional prepared peers in the 0.3 development checkout
+
+Prepare a recipient only if the protocol already permits reuse of its public
+key. Keep `runtime.encapsulate(&key, context)` for ephemeral handshake keys.
+
+### Enable the feature and send twice
+
+For an application next to a checkout named `q-periapt`, replace the
+registry dependency above with this entry in the application's `Cargo.toml`.
+Adjust the relative path to your checkout.
+
+```toml
+[dependencies]
+q-periapt-sdk = { path = "../q-periapt/crates/q-periapt-sdk", features = ["prepared-peer"] }
+```
+
+Start with an enabled runtime whose trusted state the host has persisted.
+Authenticate the recipient's 1,216 public bytes in your protocol.
+`PublicKey::from_bytes` checks framing, `prepare_peer` validates and expands
+ML-KEM, and encapsulation checks the X25519 contribution.
+
+```rust
+use q_periapt_sdk::{
+    Encapsulation, Error, PreparedPeer, PublicKey, Runtime, X25519Precomputation,
+};
+
+fn prepare_recipient<'a>(
+    rt: &'a Runtime,
+    key: &'a PublicKey,
+    table: Option<X25519Precomputation>,
+) -> Result<PreparedPeer<'a>, Error> {
+    let mut peer = rt.prepare_peer(key)?;
+    if let Some(choice) = table {
+        // Accept ordinary X25519 on Ok(false) and propagate errors.
+        peer.precompute_x25519_with(choice)?;
+    }
+    Ok(peer)
+}
+
+fn send_twice(rt: &Runtime, authenticated_key: &[u8]) -> Result<[Encapsulation; 2], Error> {
+    let key = PublicKey::from_bytes(authenticated_key)?;
+    let peer = prepare_recipient(rt, &key, None)?;
+    Ok([
+        peer.encapsulate(b"app/first")?,
+        peer.encapsulate(b"app/second")?,
+    ])
+}
+```
+
+For reuse across batches, keep the key and runtime alive and call
+`prepare_recipient` once outside the loop. Each encapsulation checks admission
+and operation limits and draws fresh platform randomness. Send the public
+`ciphertext.to_bytes()` for each result. The recipient decapsulates with
+the same context bytes. Keep each `secret` local.
+
+A peer borrows one runtime and one public key. After a key change, prepare
+the new authenticated key. Closing the runtime or activating a policy
+update makes new operations on the old peer return `Error::Closed`. Prepare
+again under the enabled successor, even if the public bytes are unchanged.
+
+### Choose a table and account for setup
+
+Start with `None` to prepare only ML-KEM. All three choices retain 6,176
+bytes of ML-KEM expansion data per peer. The table sizes below are additional
+storage on the measured 64-bit builds. Budget separately for the peer object,
+provider reference and allocator overhead. Bound your own cache of prepared
+peers because `Limits::max_live_keys` counts private key owners.
+
+| Argument | X25519 operation | Additional table storage |
+| --- | --- | ---: |
+| `None` | Ordinary X25519 | 0 bytes |
+| `Some(X25519Precomputation::Compact)` | Normalized Niels points, eight entries scanned per row | 15,360 bytes |
+| `Some(X25519Precomputation::Full)` | Dalek fixed-base table, also selected by `peer.precompute_x25519()?` | 30,720 bytes |
+
+Compact setup uses an additional 10,240 bytes of temporary public data
+and a single batch inversion to normalize the table. The scratch space
+is released before returning the prepared table.
+
+For `precompute_x25519_with`, `Ok(true)` means the requested table is
+installed. `Ok(false)` means the coordinate has no Edwards lift and
+ordinary X25519 remains active. A small-order lift returns
+`Error::InvalidKeyShare`. Check `peer.x25519_precomputation()` for the actual
+table. Repeating a choice reuses it. Switching builds the replacement
+before releasing the previous table.
+
+Measure the complete batch on the same host and build. For `n` permitted
+uses, compare `n × direct` with `prepare + table setup + n × prepared call`.
+For `None`, table setup costs zero. When deciding whether to add a table
+to an existing peer, compare its setup cost with the time saved over the
+remaining calls. Warm timings alone omit setup. Keep the protocol's key
+lifetime unchanged.
+
+### Check your build
+
+Run the SDK tests from the checkout root.
+
+```sh
+cargo test --locked --release -p q-periapt-sdk --features prepared-peer
+```
+
+Use `peer.ml_kem_implementation_id()` to identify the bound ML-KEM provider
+locally. The prepared object has no export or import API. The earlier
+[Linux SDK measurements](https://github.com/billlza/q-periapt/actions/runs/49770279440)
+used a different Compact kernel. The
+[Compact checks](https://github.com/billlza/q-periapt/blob/8dfba430f1764665d17c33887bbc1506c6d8289c/research/mlkem-forward-ntt/peer-sdk/compact-dataflow/README.md)
+cover the selected scalar kernel in instrumented Linux release builds.
+Hardware timing depends on the target.
+
+On Linux x86-64, enabling `prepared-peer` also selects the incremental
+peer SHA3-256 implementation for direct encapsulation. Decapsulation
+continues to use RustCrypto SHA3-256. With both `prepared-peer` and
+`portable-one-shot` on x86-64 Linux GNU, the portable build checks BMI1
+at runtime before using a separately compiled scalar Keccak permutation.
+This specialization requires no AVX or BMI2. Enabling the AVX dispatch
+features keeps their existing build selection. The transcript, policy
+binding, wire format and public API are unchanged.

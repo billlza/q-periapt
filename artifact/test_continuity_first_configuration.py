@@ -181,7 +181,12 @@ class FirstConfigurationTests(unittest.TestCase):
                     policy_route = next((route for route, test in pg.TESTS.items() if test in command), None)
                     if policy_route is not None:
                         from test_continuity_configuration_policy_credential import fixture as pg_fixture
-                        data = pg_fixture(Path(runtime["QPERIAPT_MANAGED_CONFIGURATION_EVIDENCE"]), "Swift", policy_route)
+                        folder = Path(runtime["QPERIAPT_MANAGED_CONFIGURATION_EVIDENCE"])
+                        if "--test-threads=4" in command:
+                            from test_continuity_configuration_policy_credential import grouped_fixture
+                            data = grouped_fixture(folder, "Swift")
+                        else:
+                            data = pg_fixture(folder, "Swift", policy_route)
                     elif credential:
                         from test_continuity_configuration_credential import fixture as credential_fixture
                         data = credential_fixture(Path(runtime["QPERIAPT_MANAGED_CONFIGURATION_EVIDENCE"]), "Swift")
@@ -203,7 +208,8 @@ class FirstConfigurationTests(unittest.TestCase):
                 else:
                     with self.assertRaisesRegex(ValueError, "P/G executable drift" if mutation == "policy-during" else "executable changed" if mutation in ("during", "managed-during", "credential-during") else "native receiver differs"):
                         execute()
-                self.assertEqual(len(calls), {"none": 7, "policy-during": 7, "baseline": 0, "before": 0, "during": 1, "managed-during": 2}.get(mutation, 3))
+                total = 4 if sys.platform == "darwin" else 7
+                self.assertEqual(len(calls), {"none": total, "policy-during": total, "baseline": 0, "before": 0, "during": 1, "managed-during": 2}.get(mutation, 3))
 
     def test_ci_retains_selected_public_configuration_evidence(self):
         workflow = (Path(__file__).resolve().parent.parent / ".github/workflows/ci.yml").read_text()
