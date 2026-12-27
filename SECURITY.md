@@ -3,14 +3,15 @@
 ## Supported releases
 
 Security fixes follow the latest verified ABI 2 publication, currently
-**0.2.0**. Use the [installation guide](docs/SDK_GETTING_STARTED.md) to choose a
-package and the [verified release record](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0) for its scope. The 0.2.0
+**0.2.1**. Use the [installation guide](docs/SDK_GETTING_STARTED.md) to choose a
+package and the [verified release record](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1) for its scope. The 0.2.1
 SDK wrappers require the matching 51-export library. Report vulnerabilities in
 release and preview builds through the same private channel described below.
 
 | Publication | Scope | Supported |
 | --- | --- | --- |
-| [`v0.2.0`](https://github.com/billlza/q-periapt/releases/tag/v0.2.0), [`abi2-platforms-v0.2.0`](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.0) and the [0.2.0 Rust SDK](https://crates.io/crates/q-periapt-sdk/0.2.0) | Current SDK assets and twelve crates.io packages | Yes, within the published scope |
+| [`v0.2.1`](https://github.com/billlza/q-periapt/releases/tag/v0.2.1), [`abi2-platforms-v0.2.1`](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.1) and the [0.2.1 Rust SDK](https://crates.io/crates/q-periapt-sdk/0.2.1) | Current SDK assets and twelve crates.io packages | Yes, within the published scope |
+| `v0.2.0`, `abi2-platforms-v0.2.0` | [Previous verified ABI 2 cohort](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort) | Superseded by 0.2.1 |
 | `v0.1.5`, `abi2-platforms-v0.1.5` | Previous ABI 2 cohort. [Historical verification](https://github.com/billlza/q-periapt/tree/v0.1.5-verified-cohort) | Superseded by 0.2.0 |
 | `v0.1.4`, `abi2-platforms-v0.1.4` | Published 2026-08-30; immutable history recorded at `v0.1.4-verified-cohort`. Superseded by the verified 0.1.5 cohort; downstream builds should upgrade | No |
 | `v0.1.3`, `abi2-platforms-v0.1.3` | Published 2026-08-25: immutable GitHub releases (Apple XCFramework; Android and GNU/Linux), plus the ten `0.1.3` crates on crates.io. Superseded by the published 0.1.4 set; its frozen verified receipts remain the recorded selection in `main`'s trusted results | No |

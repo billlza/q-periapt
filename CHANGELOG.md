@@ -6,6 +6,10 @@ connects each release to its source, packages, proofs and measurements.
 
 ## Unreleased
 
+- The development Rust SDK adds optional prepared recipients and one-shot
+  ML-KEM-768 profiles. Applications must enable the profile explicitly.
+  The published 0.2.1 packages retain their original feature sets.
+
 - The CLI now records the source of each locked dependency in the SBOM.
   The optional `--subject` argument identifies the application described by the
   report. The SDK packaging commands use the suite name explicitly.

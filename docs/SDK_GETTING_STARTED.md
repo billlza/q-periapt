@@ -1,20 +1,12 @@
 # Choose and integrate Q-Periapt
 
-Q-Periapt **0.2.0** was published on 17 November 2026. Get Rust packages
-from [crates.io](https://crates.io/crates/q-periapt-sdk/0.2.0), the Swift SDK from the
-[Apple release](https://github.com/billlza/q-periapt/releases/tag/v0.2.0), and Apple Continuity from the
-[0.2.0 r1 release](https://github.com/billlza/q-periapt/releases/tag/continuity-apple-v0.2.0-r1).
-The [platform release](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.0) provides the other distributions. Verify GitHub downloads against
-`SHA256SUMS` on the corresponding release page. The
-[verified cohort](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0) records the source and package identities.
-
-Some 0.2.0 archives include a README written before publication. To check the
-version in the public registry, run `cargo info q-periapt-sdk@0.2.0 --registry crates-io`.
-The release links above identify the matching platform downloads.
+Use the matching **0.2.1** packages for the current ABI 2 release.
+The [verified release record](https://github.com/billlza/q-periapt/tree/v0.2.1-verified-cohort/release/0.2.1)
+identifies the published source and archives. The 0.3.0 work in this checkout is under development.
 
 ## Maintenance package selection
 
-These instructions select the matching 0.2.1 packages. The preceding links identify the published 0.2.0 cohort. Each GitHub release supplies a `SHA256SUMS` file for verifying its downloads.
+Each GitHub release supplies a `SHA256SUMS` file for verifying its downloads.
 
 | Platform | Start with 0.2.1 |
 | --- | --- |
@@ -28,7 +20,23 @@ These instructions select the matching 0.2.1 packages. The preceding links ident
 
 For persistent sessions in a Linux C application, extract the Continuity native ZIP for your architecture. Use `include/qpc_owner.h` and the stable ABI declaration at `include/abi/qpc-owner-v1.json`. Compare the glibc version reported by `getconf GNU_LIBC_VERSION` with the required symbol versions in `PACKAGE_CONTENTS.json`. The native package guide includes instructions for building on the deployment system. [Linux native package guide](continuity/NATIVE_DISTRIBUTION_0_2_1.md#produce-from-the-installed-package-qualification)
 
+## Previous 0.2.0 packages
+
+Q-Periapt **0.2.0** was published on 17 November 2026. Get Rust packages
+from [crates.io](https://crates.io/crates/q-periapt-sdk/0.2.0), the Swift SDK from the
+[Apple release](https://github.com/billlza/q-periapt/releases/tag/v0.2.0), and Apple Continuity from the
+[0.2.0 r1 release](https://github.com/billlza/q-periapt/releases/tag/continuity-apple-v0.2.0-r1).
+The [platform release](https://github.com/billlza/q-periapt/releases/tag/abi2-platforms-v0.2.0) provides the other distributions. Verify GitHub downloads against
+`SHA256SUMS` on the corresponding release page. The
+[verified cohort](https://github.com/billlza/q-periapt/tree/v0.2.0-verified-cohort/release/0.2.0) records the source and package identities.
+
+Some 0.2.0 archives include a README written before publication. To check the
+version in the public registry, run `cargo info q-periapt-sdk@0.2.0 --registry crates-io`.
+The release links above identify the matching platform downloads.
+
 ## Choose your language
+
+The following examples use the 0.2.0 archives. For 0.2.1, use the [maintenance packages](#maintenance-package-selection) above.
 
 | Platform | Download | Installation |
 | --- | --- | --- |
