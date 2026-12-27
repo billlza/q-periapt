@@ -1,8 +1,13 @@
 """Validate and summarize the prepared-peer setup benchmark."""
 import argparse
+import os
 from pathlib import Path
 import re
 from statistics import median
+import sys
+
+sys.path.append(str(Path(__file__).resolve().parents[3] / "artifact"))
+from evidence_io import read_regular_snapshot
 
 CASES = dict(pq=64, digest=64, x25519=64, warm=64, two=2, short=8, medium=32, long=128, extended=512)
 TABLE_BYTES = {"Compact": 15360, "Full": 30720}
@@ -87,11 +92,26 @@ def replay(prefix, runner=None):
     backend = BACKENDS[runner] if runner is not None else None
     verified = []
     for seed in (203040, 203041):
-        text = Path(f"{prefix}-{seed}.log").read_text()
+        text = read_regular_snapshot(Path(f"{prefix}-{seed}.log"), maximum=16 * 1024**2,
+                                     label="prepared peer results").data.decode()
         table, backend, data = parse(text, seed, table, backend)
         verified.append((seed, data))
     # Emit no partial summary if the second seed is inconsistent.
     print("Matched pairs", sum(summarize(*item) for item in verified))
+
+
+def input_prefix(requested):
+    # CI stores both seeds in the job's results directory. For manual replay
+    # use the directory containing the extracted logs as the working directory.
+    for table in TABLE_BYTES:
+        local = Path(table.lower())
+        if requested == local:
+            return local
+        if "RUNNER_TEMP" in os.environ:
+            prefix = Path(os.environ["RUNNER_TEMP"]) / "results" / local
+            if prefix.is_absolute() and requested == prefix:
+                return prefix
+    raise ValueError("expected a compact or full prefix in the results directory")
 
 
 if __name__ == "__main__":
@@ -99,4 +119,4 @@ if __name__ == "__main__":
     parser.add_argument("prefix", type=Path)
     parser.add_argument("--runner", choices=BACKENDS)
     args = parser.parse_args()
-    replay(args.prefix, args.runner)
+    replay(input_prefix(args.prefix), args.runner)

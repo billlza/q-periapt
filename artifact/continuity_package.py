@@ -402,6 +402,25 @@ def admit_sdk_report(path: Path, expected_digest: str, current_workspace: str,
     return pinned, cohort
 
 
+def _create_evidence_directory(requested: Path) -> Path:
+    """Bind all installed consumers to the same fresh repository output."""
+    target = ROOT / "target"
+    selected = fresh_output_directory(requested, within=target, label="Continuity package evidence")
+    normalized = os.path.normpath(os.fspath(selected))
+    if normalized == os.fspath(target):
+        output = target
+    elif normalized.startswith(os.fspath(target) + os.sep):
+        output = Path(normalized)
+    else:
+        raise ValueError("Continuity evidence must remain under the repository target directory")
+    output.mkdir(parents=True, mode=0o700)
+    # The freshness check precedes creation. Recheck the created directory
+    # before passing it to the C, Swift, Kotlin and Android consumers.
+    if output.resolve(strict=True) != output or not output.is_dir():
+        raise ValueError("Continuity evidence directory changed during creation")
+    return output
+
+
 def qualify(args: argparse.Namespace) -> dict:
     profiles = profiles_contract.validate_profiles(
         profiles_contract.PROFILES if args.build_profile is None else (args.build_profile,))
@@ -437,8 +456,7 @@ def qualify(args: argparse.Namespace) -> dict:
     commit, dirty = sdk.inspect_package_source(ROOT, allow_dirty=False)
     sdk.require(not dirty, "candidate package qualification requires clean source")
     before = source_inputs()
-    output = fresh_output_directory(args.output, within=ROOT / "target", label="Continuity package evidence")
-    output.mkdir(parents=True, mode=0o700)
+    output = _create_evidence_directory(args.output)
     pinned, cohort = admit_sdk_report(
         args.report, args.report_sha256, before["rust_workspace_sha256"], commit, output,
         sdk_run_id=getattr(args, "sdk_run_id", None))

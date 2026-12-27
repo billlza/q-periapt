@@ -89,4 +89,7 @@ def run(root):
 
 
 if __name__ == "__main__":
-    run(Path(sys.argv[1]))
+    root = Path(__file__).resolve().parents[4]
+    if sys.argv[1:] != ["."] or Path.cwd() != root:
+        raise SystemExit("run width.py . from the repository root")
+    run(root)

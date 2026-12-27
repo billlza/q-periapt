@@ -1,10 +1,12 @@
 """Regression cases for both supported libtest output styles and setup variants."""
 import contextlib
 import io
+import os
 from pathlib import Path
 import runpy
 import tempfile
 import unittest
+from unittest import mock
 
 model = runpy.run_path(str(Path(__file__).resolve().with_name("replay.py")))
 parse = model["parse"]
@@ -67,6 +69,31 @@ class ReplayTests(unittest.TestCase):
         lines[4],lines[5] = lines[5],lines[4]
         with self.assertRaises(ValueError):
             parse("\n".join(lines),203040)
+
+    def test_result_prefix_is_selected_from_the_job_catalog(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with mock.patch.dict(os.environ, RUNNER_TEMP=str(root)):
+                for name in ("compact", "full"):
+                    self.assertEqual(model["input_prefix"](Path(name)), Path(name))
+                    prefix = root / "results" / name
+                    self.assertEqual(model["input_prefix"](prefix), prefix)
+                for other in (root / "compact", root / "results" / "unknown"):
+                    with self.assertRaises(ValueError):
+                        model["input_prefix"](other)
+
+    def test_seed_log_must_be_a_regular_input(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for seed in (203040, 203041):
+                (root / f"compact-{seed}.log").write_text(journal(seed))
+            original = root / "compact-203041.log"
+            saved = original.rename(root / "saved.log")
+            original.symlink_to(saved)
+            output = io.StringIO()
+            with self.assertRaises(ValueError), contextlib.redirect_stdout(output):
+                model["replay"](root / "compact")
+            self.assertEqual(output.getvalue(), "")
 
     def test_seed_and_filename_binding(self):
         with tempfile.TemporaryDirectory() as root:

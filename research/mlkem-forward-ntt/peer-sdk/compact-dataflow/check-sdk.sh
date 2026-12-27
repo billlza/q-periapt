@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-p=research/mlkem-forward-ntt/peer-sdk/compact-dataflow
+p="$PWD/research/mlkem-forward-ntt/peer-sdk/compact-dataflow"
 t="$RUNNER_TEMP/bounded"
 lib=crates/q-periapt-sdk/src/lib.rs
 examples=crates/q-periapt-sdk/examples
@@ -49,7 +49,7 @@ cargo test --locked -p q-periapt-sdk --features prepared-peer --lib | tee "$t/te
 grep -F 'test prepared::compact::compact_rows_match_repeated_addition ... ok' "$t/tests.log"
 check_functional locked
 bash "$p/run.sh"
-python3 -ISB "$p/reference.py" "$RUNNER_TEMP/compact/verify.log" | tee "$t/independent.log"
+(cd "$RUNNER_TEMP" && python3 -ISB "$p/reference.py") | tee "$t/independent.log"
 cargo test --release --locked -p q-periapt-sdk --features prepared-peer --lib | tee "$t/release.log"
 git diff --exit-code HEAD -- Cargo.toml Cargo.lock crates
-python3 -ISB "$p/functional.py" "$RUNNER_TEMP" | tee "$t/functional.log"
+(cd "$RUNNER_TEMP" && python3 -ISB "$p/functional.py") | tee "$t/functional.log"

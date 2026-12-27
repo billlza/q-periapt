@@ -229,6 +229,22 @@ class SdkAdmissionTests(unittest.TestCase):
 
 
 class ContinuityPackageTests(unittest.TestCase):
+    def test_fresh_package_outputs_are_bound_to_the_target_directory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            target = root / "target"
+            with patch.object(package, "ROOT", root):
+                for expected in (target, target / "nested" / "swift-debug"):
+                    selected = package._create_evidence_directory(expected)
+                    self.assertEqual(selected, expected)
+                    self.assertTrue(selected.is_dir())
+                    with self.assertRaises(ValueError):
+                        package._create_evidence_directory(expected)
+                sibling = root / "target-other" / "kotlin-release"
+                with self.assertRaises(ValueError):
+                    package._create_evidence_directory(sibling)
+                self.assertFalse(sibling.parent.exists())
+
     def test_interleaved_rlib_cdylib_sources_cannot_replace_fresh_consumer_dependencies(self):
         # Cargo can leave a dependency fingerprint fresh after another source
         # root replaces its unhashed rlib. Exercise real compilation and linking.

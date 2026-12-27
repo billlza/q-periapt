@@ -47,6 +47,12 @@ def identity(line,mode):
     return provider
 
 if __name__=='__main__':
-    path=Path(sys.argv[1])
-    actual=identity((path/'release.log').read_text(),sys.argv[2])
-    replay((path/'pairs.log').read_text().splitlines(),actual)
+    if len(sys.argv) != 2 or sys.argv[1] not in ("portable", "dispatch", "linux-arm", "apple"):
+        raise SystemExit("run verify.py MODE in the extracted profile directory")
+    sys.path.append(str(Path(__file__).resolve().parents[4] / "artifact"))
+    from evidence_io import read_regular_snapshot
+
+    release = read_regular_snapshot(Path("release.log"), maximum=1024**2, label="release identity")
+    pairs = read_regular_snapshot(Path("pairs.log"), maximum=16 * 1024**2, label="paired results")
+    actual = identity(release.data.decode(), sys.argv[1])
+    replay(pairs.data.decode().splitlines(), actual)

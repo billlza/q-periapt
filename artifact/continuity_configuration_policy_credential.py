@@ -8,7 +8,7 @@ import continuity_first_account as account
 import continuity_first_configuration as first
 import continuity_configuration_policy as policy
 import rust_sdk_profile as sdk
-from evidence_io import parse_strict_json_bytes
+from evidence_io import fresh_output_directory, parse_strict_json_bytes
 
 TESTS = {carrier + "-" + profile: "managed_policy_credential_" + carrier + "_" + profile
          for carrier in ("signed", "tls") for profile in ("fixed", "recoverable")}
@@ -64,9 +64,14 @@ def _verify_run(stdout, evidence, language, labels, byteorder=sys.byteorder):
     for row in expected:
         positions = [markers.index(item) for item in row]
         sdk.require(positions == sorted(positions), "P/G phase order")
-    sdk.require(not evidence.is_symlink() and {p.name for p in evidence.iterdir()} == set(labels)
-                and all(not (evidence / key).is_symlink() for key in labels), "P/G scenario set")
-    return {key: _read_route(evidence, language, key, byteorder) for key in labels}
+    # Select directory names from the fixed catalog, never from a client marker.
+    selected = tuple(key for key in TESTS if key in labels)
+    sdk.require(not evidence.is_symlink() and evidence.is_dir(), "P/G evidence directory")
+    entries = {path.name: path for path in evidence.iterdir()}
+    sdk.require(set(entries) == set(selected)
+                and all(not path.is_symlink() and path.is_dir() for path in entries.values()),
+                "P/G scenario set")
+    return {key: _read_route(evidence, language, key, byteorder) for key in selected}
 
 
 def _read_route(evidence, language, label, byteorder):
@@ -95,7 +100,8 @@ def _read_route(evidence, language, label, byteorder):
             "P/G Kotlin registry collection or slot reclamation was not observed")
     directory = folder / "credential"
     members = set(COMMANDS) | {n + "." + ext for n in COMMANDS for ext in ("stdout", "stderr")} | {n + ".bin" for n in INPUTS} | set(RECORDS)
-    sdk.require({p.name for p in directory.iterdir()} == members, "G public inventory")
+    sdk.require(not directory.is_symlink() and directory.is_dir()
+                and {p.name for p in directory.iterdir()} == members, "G public inventory")
     g = {name: sdk.snapshot(directory / name, maximum=1024 * 1024).data for name in members}
     for name in COMMANDS:
         marker = b"QPC_CONFIGURATION_CREDENTIAL_OPERATION\n" if name == "credential-original-identity" else b"QPC_CONFIGURATION_POLICY_CREDENTIAL_OPERATION\n"
@@ -140,6 +146,10 @@ def _read_route(evidence, language, label, byteorder):
 
 def qualify(outside, output, profile, runtime, helper, client, receiver, run, *, language: str, collector: str = "") -> dict:
     sdk.require(language in ("C", "Swift", "Kotlin"), "qualified P/G client language")
+    if profile not in ("debug", "release"):
+        raise ValueError("P/G build profile must be debug or release")
+    sdk.require(output.is_dir() and not output.is_symlink(), "P/G output directory")
+    output = output.resolve(strict=True)
     sdk.require(collector in ("Serial", "G1") if language == "Kotlin" else collector == "", "P/G collector differs")
     binaries = {str(path): sdk.snapshot(Path(path), maximum=256 * 1024**2).sha256 for path in (helper, client, receiver)}
     results = {}
@@ -163,7 +173,9 @@ def qualify(outside, output, profile, runtime, helper, client, receiver, run, *,
             argv.append("--nocapture")
         stdout = run(argv, name, runtime=env)
         current = _verify_run(stdout, evidence, language, labels)
-        exported = output / (name + "-public")
+        exported = fresh_output_directory(output / (name + "-public"), within=output,
+                                          label="P/G public export")
+        exported.mkdir(mode=0o700)
         for route in current.values():
             for relative, digest in route["public_readbacks"].items():
                 sdk.require(sdk.snapshot(evidence / relative).sha256 == digest, "P/G public input drift")

@@ -71,6 +71,23 @@ class PolicyCredentialTests(unittest.TestCase):
                 result = qualification.qualify(root, root, "debug", {}, *binaries, run, language="C")
             self.assertEqual(set(result["routes"]), set(qualification.TESTS))
 
+    def test_export_rejects_a_preexisting_public_directory(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            binaries = [root / name for name in ("helper", "client", "receiver")]
+            for binary in binaries:
+                binary.write_bytes(binary.name.encode())
+            public = root / "policy-credential-c-debug-matrix-public"
+            public.mkdir()
+
+            def run(argv, name, *, runtime):
+                return grouped_fixture(Path(runtime["QPERIAPT_MANAGED_CONFIGURATION_EVIDENCE"]), "C")
+
+            with mock.patch.object(qualification.sys, "platform", "darwin"):
+                with self.assertRaisesRegex(ValueError, "must be fresh"):
+                    qualification.qualify(root, root, "debug", {}, *binaries, run, language="C")
+            self.assertEqual(list(public.iterdir()), [])
+
     def test_all_eight_original_issuer_and_message_routes(self):
         for language in ('C', 'Swift'):
             for route in qualification.TESTS:
