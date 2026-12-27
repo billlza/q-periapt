@@ -17,10 +17,10 @@ class Replay(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.out = Path(self.tmp.name)
-        meta = {"baseline": {"commit": MOD["RELEASE"]}, "blocks": 8, "profiles": {}, "host": HOST}
+        meta = {"control":{"commit": MOD["CONTROL"]}, "baseline": {"commit": MOD["RELEASE"]}, "blocks": 12, "profiles": {}, "host": HOST}
         self.rows = []
-        times = {"v021": 100, "default": 90, "oneshot": 70, "compact": 56}
-        for b in range(8):
+        times = {"v021": 100, "default": 90, "prior_oneshot": 72, "prior_compact": 61, "oneshot": 70, "compact": 56}
+        for b in range(12):
             for i, name in enumerate(MOD["order"](b)):
                 features, provider = MOD["profile"](HOST, name)
                 meta["profiles"][name] = {"provider": provider, "features": features}
@@ -36,22 +36,22 @@ class Replay(unittest.TestCase):
 
     def test_balanced(self):
         for name in MOD["PROFILES"]:
-            self.assertEqual(sorted(MOD["order"](b).index(name) for b in range(8)),
-                             [0, 0, 1, 1, 2, 2, 3, 3])
-        for b in range(8):
+            self.assertEqual(sorted(MOD["order"](b).index(name) for b in range(12)),
+                             [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5])
+        for b in range(12):
             seq = MOD["order"](b)
             self.assertEqual(seq, seq[::-1])
 
     def test_units_and_sign(self):
         rows = list(csv.DictReader(io.StringIO(self.summary().decode())))
-        self.assertEqual(len(rows), 54)
+        self.assertEqual(len(rows), 90)
         for r in rows:
             if r["reference"] == "v021" and r["candidate"] == "oneshot":
                 self.assertEqual(float(r["ref_median_ns"]), 100)
                 self.assertEqual(float(r["candidate_median_ns"]), 70)
                 for k in ("median_saved_pct", "ref_outer_pct", "ref_inner_pct"):
                     self.assertEqual(float(r[k]), 30)
-                self.assertEqual(int(r["wins"]), 8)
+                self.assertEqual(int(r["wins"]), 12)
 
     def test_provider(self):
         self.rows[2]["stdout"] = self.rows[2]["stdout"].replace("mlkem-native", "wrong")

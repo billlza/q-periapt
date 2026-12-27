@@ -1264,6 +1264,46 @@ fn public_wire_framing_still_rejects_short_and_long_inputs() {
     }
 }
 
+#[cfg(all(
+    feature = "portable-one-shot",
+    target_arch = "x86_64",
+    target_os = "linux",
+    target_env = "gnu",
+    target_vendor = "unknown",
+    target_pointer_width = "64",
+    not(feature = "linux-x86_64-avx2"),
+    not(feature = "linux-x86_64-avx512")
+))]
+#[test]
+fn one_shot_context_matches_independent_streaming_hash() {
+    use q_periapt_backends::StreamingSha3_256Xof;
+
+    let rt = runtime(Limits::default());
+    let key = rt.generate_with(coins(23)).expect("key");
+    let peer = key.public_key().expect("peer");
+    for n in [0, 1, 135, 136, 137, 4096, MAX_APPLICATION_CONTEXT_BYTES] {
+        let context = vec![73; n];
+        let expected = rt
+            .encapsulate_using::<_, _, StreamingSha3_256Xof>(
+                peer,
+                &context,
+                coins(81),
+                &MlKem768,
+                &X25519,
+            )
+            .expect("Rust transcript");
+        let sent = rt
+            .encapsulate_with(peer, &context, coins(81))
+            .expect("one-shot");
+        let opened = key
+            .decapsulate(&expected.ciphertext, &context)
+            .expect("decapsulate");
+        assert!(sent.ciphertext.to_bytes() == expected.ciphertext.to_bytes());
+        assert!(bytes(&sent.secret).as_bytes() == bytes(&expected.secret).as_bytes());
+        assert!(bytes(&opened).as_bytes() == bytes(&expected.secret).as_bytes());
+    }
+}
+
 #[cfg(feature = "prepared-peer")]
 mod prepared_peer {
     use super::*;
@@ -1278,7 +1318,7 @@ mod prepared_peer {
     fn peer_digest_matches_streaming_at_rate_boundaries() {
         for n in [0, 1, 7, 8, 135, 136, 137, 271, 272, 273, 2521, 65536, 68114] {
             let data: Vec<_> = (0..n).map(|i| (i % 251) as u8).collect();
-            let mut control = StreamingSha3_256Xof::new();
+            let mut control = q_periapt_backends::StreamingSha3_256Xof::new();
             control.absorb(&data);
             let expected = control.squeeze32();
             for step in [1, 7, 32, 135, 136, 137, 3200] {
