@@ -1,0 +1,116 @@
+name: Read a v0.2.1 policy store on both active lines
+on:
+  push:
+    branches: ['measure/030-policy-reopen-20261227']
+permissions:
+  contents: read
+jobs:
+  reopen:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CARGO_HTTP_MULTIPLEXING: 'false'
+      CARGO_NET_RETRY: '6'
+      CARGO_INCREMENTAL: '0'
+      RELEASE: 77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93
+      INTEGRATED: 879d66e438aad4b541c0cd8225085a46e54860d1
+      MAINTENANCE: deda73a557656cebc2bfcc9c297c2bc55fc9f935
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: integration
+          sparse-checkout: |
+            crates
+            services
+            models
+            ctstats
+            research/continuity-identity-candidate
+            bindings
+            artifact
+            research/030-policy-reopen
+            research/sdk-alpha1/evidence/20261008-storage-format-upgrade
+            .github/workflows
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: release
+          ref: 77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93
+          sparse-checkout: |
+            crates
+            services
+            models
+            ctstats
+            research/continuity-identity-candidate
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: maintenance
+          ref: deda73a557656cebc2bfcc9c297c2bc55fc9f935
+          sparse-checkout: |
+            crates
+            services
+            models
+            ctstats
+            research/continuity-identity-candidate
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Check the revision, workspace lock and host-store source
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/reopen"
+          mkdir "$out"
+          test "$(git -C release rev-parse HEAD)" = "$RELEASE"
+          test "$(git -C maintenance rev-parse HEAD)" = "$MAINTENANCE"
+          test "$(git -C integration rev-parse HEAD)" = "$GITHUB_SHA"
+          git -C integration cat-file -p HEAD | grep -Fx "parent $INTEGRATED"
+          {
+            rustc -vV
+            for d in release integration maintenance; do
+              git -C "$d" rev-parse HEAD 'HEAD^{tree}'
+              sha256sum "$d/Cargo.lock" "$d/crates/q-periapt-host-store/Cargo.toml"
+            done
+            sha256sum integration/research/030-policy-reopen/run.py
+          } | tee "$out/manifest.txt"
+          python3 -ISB - <<'PY'
+          import tomllib
+          from pathlib import Path
+          for root, ver in zip(['release', 'integration', 'maintenance'], ['4.3.0', '4.6.0', '5.0.1']):
+              data = tomllib.loads((Path(root) / 'crates/q-periapt-host-store/Cargo.toml').read_text())
+              if data['dependencies']['redb'] != '=' + ver:
+                  raise ValueError((root, ver))
+          PY
+      - name: Build the release writer
+        run: |
+          set -euo pipefail
+          cd release
+          cargo +1.98.1 build --locked --release -p q-periapt-cli --features policy-store-migration
+          install -m755 target/release/qperiapt "$RUNNER_TEMP/writer"
+          git diff --exit-code HEAD -- Cargo.lock
+      - name: Reopen with each reader using an independent store
+        run: |
+          set -euo pipefail
+          status=0
+          set +e
+          for d in integration maintenance; do
+            (
+              set -euo pipefail
+              cd "$d"
+              cargo +1.98.1 build --locked --release -p q-periapt-cli --features policy-store-migration
+              git diff --exit-code HEAD -- Cargo.lock
+              install -m755 target/release/qperiapt "$RUNNER_TEMP/$d-reader"
+              python3 -ISB ../integration/research/030-policy-reopen/run.py \
+                --writer "$RUNNER_TEMP/writer" --binary "$RUNNER_TEMP/$d-reader" \
+                --output "$RUNNER_TEMP/reopen/$d"
+            )
+            if [[ $? != 0 ]]; then status=1; fi
+          done
+          test "$status" = 0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: release-store-reopen-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/reopen
+          retention-days: 30
+          if-no-files-found: error
