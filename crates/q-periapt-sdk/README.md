@@ -200,11 +200,12 @@ used a different Compact kernel. The
 cover the selected scalar kernel in instrumented Linux release builds.
 Hardware timing depends on the target.
 
-On Linux x86-64, enabling `prepared-peer` also selects the incremental
-peer SHA3-256 implementation for direct encapsulation. Decapsulation
-continues to use RustCrypto SHA3-256. With both `prepared-peer` and
-`portable-one-shot` on x86-64 Linux GNU, the portable build checks BMI1
-at runtime before using a separately compiled scalar Keccak permutation.
-This specialization requires no AVX or BMI2. Enabling the AVX dispatch
-features keeps their existing build selection. The transcript, policy
-binding, wire format and public API are unchanged.
+On x86-64 Linux GNU without the AVX dispatch features, `portable-one-shot`
+selects the bridge's incremental SHA3-256 for both direct encapsulation and
+decapsulation. The bridge checks BMI1 at runtime. The SDK does not require a
+recipient cache or the `prepared-peer` feature to use this path.
+
+On Linux x86-64, `prepared-peer` alone selects the same incremental digest for
+direct encapsulation. All other decapsulation configurations retain RustCrypto
+SHA3-256. The default build, transcript fields, policy binding, entropy source,
+wire encoding and key lifetime stay unchanged.

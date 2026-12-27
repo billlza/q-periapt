@@ -27,9 +27,8 @@ mod policy_update;
 pub use policy_update::{OwnedPolicyUpdate, PolicyOwner, PolicyUpdate};
 
 use q_periapt_backends::{
-    MlDsa65, MlKem768, PreparedMlKem768Key, StreamingSha3_256Xof, DEFAULT_SUITE_ID,
-    ML_DSA_65_SIG_LEN, ML_DSA_65_VK_LEN, ML_KEM_768_CT_LEN, ML_KEM_768_KEYGEN_SEED_LEN,
-    ML_KEM_768_PK_LEN, X25519,
+    MlDsa65, MlKem768, PreparedMlKem768Key, DEFAULT_SUITE_ID, ML_DSA_65_SIG_LEN, ML_DSA_65_VK_LEN,
+    ML_KEM_768_CT_LEN, ML_KEM_768_KEYGEN_SEED_LEN, ML_KEM_768_PK_LEN, X25519,
 };
 use q_periapt_core::{Profile, Secret, ZeroizingBytes, MAX_APPLICATION_CONTEXT_BYTES};
 use q_periapt_kem::{HybridKem, PqCiphertext, TradCiphertext, TradPublicKey, TradSecretKey};
@@ -46,12 +45,67 @@ use std::{
     },
 };
 
-// Reuse the prepared provider's incremental SHA3-256 when it is
-// already linked. Decapsulation stays on the independent Rust hash.
+// The one-shot bridge already links the incremental permutation. Share the
+// adapter without requiring recipient tables or changing the default build.
+#[cfg(any(
+    feature = "prepared-peer",
+    all(
+        feature = "portable-one-shot",
+        target_arch = "x86_64",
+        target_os = "linux",
+        target_env = "gnu",
+        target_vendor = "unknown",
+        target_pointer_width = "64",
+        not(feature = "linux-x86_64-avx2"),
+        not(feature = "linux-x86_64-avx512")
+    )
+))]
+mod transcript {
+    use q_periapt_backends::prepared_peer::PeerSha3;
+    use q_periapt_core::Xof256;
+
+    #[derive(Default)]
+    pub(super) struct Digest256(PeerSha3);
+    impl Xof256 for Digest256 {
+        fn new() -> Self {
+            Self::default()
+        }
+        fn absorb(&mut self, data: &[u8]) {
+            self.0.update(data);
+        }
+        fn squeeze32(self) -> [u8; 32] {
+            self.0.finalize()
+        }
+    }
+}
+
+#[cfg(all(
+    feature = "portable-one-shot",
+    target_arch = "x86_64",
+    target_os = "linux",
+    target_env = "gnu",
+    target_vendor = "unknown",
+    target_pointer_width = "64",
+    not(feature = "linux-x86_64-avx2"),
+    not(feature = "linux-x86_64-avx512")
+))]
+type OneShotHash = transcript::Digest256;
+#[cfg(not(all(
+    feature = "portable-one-shot",
+    target_arch = "x86_64",
+    target_os = "linux",
+    target_env = "gnu",
+    target_vendor = "unknown",
+    target_pointer_width = "64",
+    not(feature = "linux-x86_64-avx2"),
+    not(feature = "linux-x86_64-avx512")
+)))]
+type OneShotHash = q_periapt_backends::StreamingSha3_256Xof;
+
 #[cfg(all(feature = "prepared-peer", target_arch = "x86_64", target_os = "linux"))]
 type DirectHash = prepared::Digest256;
 #[cfg(not(all(feature = "prepared-peer", target_arch = "x86_64", target_os = "linux")))]
-type DirectHash = StreamingSha3_256Xof;
+type DirectHash = OneShotHash;
 
 /// Canonical public-key encoding: ML-KEM-768 public key followed by X25519.
 pub const PUBLIC_KEY_LEN: usize = ML_KEM_768_PK_LEN + 32;
@@ -210,7 +264,7 @@ impl State {
         }
         Ok(lease)
     }
-    fn kem(&self) -> Result<HybridKem<'_, MlKem768, X25519, StreamingSha3_256Xof>, Error> {
+    fn kem(&self) -> Result<HybridKem<'_, MlKem768, X25519, OneShotHash>, Error> {
         let Configuration::Enabled(decision) = self.configuration else {
             return Err(Error::PolicyDenied);
         };
@@ -620,12 +674,13 @@ pub use prepared::{PreparedPeer, X25519Precomputation};
 
 #[cfg(feature = "prepared-peer")]
 mod prepared {
+    pub(super) use super::transcript::Digest256;
     use super::*;
     use curve25519_dalek::{
         edwards::EdwardsBasepointTable, montgomery::MontgomeryPoint, traits::BasepointTable,
     };
-    use q_periapt_backends::prepared_peer::{NativeError, PeerSha3, PreparedPublicKey768};
-    use q_periapt_core::{Error as CoreError, Kem, Xof256};
+    use q_periapt_backends::prepared_peer::{NativeError, PreparedPublicKey768};
+    use q_periapt_core::{Error as CoreError, Kem};
     use zeroize::Zeroizing;
 
     fn native_error(status: NativeError) -> CoreError {
@@ -740,20 +795,6 @@ mod prepared {
         }
         fn decapsulate(&self, sk: &[u8], ct: &[u8], ss: &mut [u8]) -> Result<(), CoreError> {
             X25519.decapsulate(sk, ct, ss)
-        }
-    }
-
-    #[derive(Default)]
-    pub(super) struct Digest256(PeerSha3);
-    impl Xof256 for Digest256 {
-        fn new() -> Self {
-            Self::default()
-        }
-        fn absorb(&mut self, data: &[u8]) {
-            self.0.update(data);
-        }
-        fn squeeze32(self) -> [u8; 32] {
-            self.0.finalize()
         }
     }
 
@@ -918,7 +959,7 @@ mod prepared {
             rng: impl FnMut(&mut [u8]) -> Result<(), Error>,
         ) -> Result<Encapsulation, Error> {
             self.runtime
-                .encapsulate_using::<_, _, StreamingSha3_256Xof>(
+                .encapsulate_using::<_, _, q_periapt_backends::StreamingSha3_256Xof>(
                     self.peer,
                     context,
                     rng,
