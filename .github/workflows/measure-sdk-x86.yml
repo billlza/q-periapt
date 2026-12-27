@@ -67,7 +67,8 @@ jobs:
         working-directory: candidate
         run: |
           set -euo pipefail
-          bash "$PROVIDERS/run.sh" --portable-one-shot
+          cpu=$(python3 -ISB -c 'import os; print(min(os.sched_getaffinity(0)))')
+          taskset -c "$cpu" bash "$PROVIDERS/run.sh" --portable-one-shot
           dir="$RUNNER_TEMP/results/portable-one-shot"
           python3 -ISB "$PROVIDERS/verify.py" "$dir" portable-one-shot | diff -u "$dir/summary.txt" -
           (cd "$dir" && sha256sum --check SHA256SUMS)
@@ -76,6 +77,7 @@ jobs:
         working-directory: candidate
         run: |
           set -euo pipefail
+          python3 -ISB "$SDK_BENCH/test_replay.py"
           dir="$RUNNER_TEMP/results/sdk"
           python3 -ISB "$SDK_BENCH/run.py" --baseline ../baseline --candidate . --out "$dir" --blocks 32
           python3 -ISB "$SDK_BENCH/run.py" --replay "$dir" > "$RUNNER_TEMP/replay.csv"

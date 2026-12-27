@@ -73,7 +73,16 @@ def stage(repo, revision, dest):
                    cwd=repo, check=True)
     subprocess.run(["tar", "-xf", archive], cwd=dest, check=True)
     archive.unlink()
-    return {"commit": sha, "tree": tree, "lock_sha256": digest(dest / "Cargo.lock")}
+    vendor = dest / "crates/q-periapt-mlkem-native-sys/vendor"
+    inventory = vendor / "INVENTORY.sha256"
+    root = vendor / "mlkem-native"
+    entries = inventory.read_text().splitlines()
+    for line in entries:
+        expected, path = line.split("  ", 1)
+        require((root / path).resolve().is_relative_to(root), "invalid vendor inventory path")
+        require(digest(root / path) == expected, f"vendored source mismatch {path}")
+    return {"commit": sha, "tree": tree, "lock_sha256": digest(dest / "Cargo.lock"),
+            "vendor_inventory_sha256": digest(inventory), "vendor_files": len(entries)}
 
 
 def build(src, work, host, name):
@@ -169,6 +178,8 @@ def run(args):
         old = stage(args.baseline, args.baseline_ref, baseline)
         require(old["commit"] == RELEASE, "expected Q-Periapt v0.2.1 release source")
         new = stage(args.candidate, args.candidate_ref, candidate)
+        require(old["vendor_inventory_sha256"] == new["vendor_inventory_sha256"]
+                and old["vendor_files"] > 0, "vendor source inventories differ")
         rustc = output("rustc", "-vV", cwd=candidate)
         require(rustc == output("rustc", "-vV", cwd=baseline), "rustc mismatch")
         host = next(line[6:] for line in rustc.splitlines() if line.startswith("host: "))
