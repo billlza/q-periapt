@@ -26,6 +26,18 @@ static int qpn_check_products(void)
             }
         }
         qpn_peer_products(&u, &v, &matrix, &pk, &r);
+#if defined(QPN_BATCH_PUBLIC_MATRIX) && defined(QPN_MLKEM_PEER_BMI)
+        if (__builtin_cpu_supports("avx2")) {
+            mlk_polyvec wu;
+            mlk_poly wv;
+            qpn_peer_products_wide(&wu, &wv, &matrix, &pk, &r);
+            for (unsigned j = 0; j < 3; ++j)
+                if (memcmp(wu.vec[j].coeffs, u.vec[j].coeffs, 512) != 0)
+                    return 1;
+            if (memcmp(wv.coeffs, v.coeffs, 512) != 0)
+                return 1;
+        }
+#endif
         mlk_polyvec_mulcache_compute(&cache, &r);
         for (unsigned row = 0; row < 4; ++row) {
             const mlk_polyvec *a = row < 3 ? &matrix.vec[row] : &pk;

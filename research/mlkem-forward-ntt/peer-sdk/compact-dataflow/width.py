@@ -3,7 +3,7 @@ import hashlib
 from pathlib import Path
 import sys
 
-SOURCE = "523f31fb6cf74022e5d2f40befd5047d70ef6239ecf2bf39c2715cbd49fa22be"
+SOURCE = "9c03af35f15df73c5e0eb791eeff75af814a77941528054649b4edd5d0819863"
 B = 1 << 51
 P = B**5 - 19
 TIGHT = B - 1 + 8192
@@ -37,11 +37,18 @@ def run(root):
     data = file.read_bytes()
     require(hashlib.sha256(data).hexdigest() == SOURCE, "review changed Compact source")
     # The public coordinate reader masks off the sign bit. Every stored
-    # coordinate is either decoded or a product. Every add/sub consumes
-    # tight fields, including the sign change on cached 2dT.
+    # point coordinate is either decoded or a product. The public
+    # denominators 2Z and Y+/-X are loose, prefix products, reciprocals
+    # and installed fields are tight. In plus(), d is either a product
+    # during setup or the tight Z coordinate during evaluation.
+    # Conditional negation of the third field produces a loose value.
     require(2 * B - 38 >= TIGHT, "subtraction lower bound")
     loose = max(2 * TIGHT, TIGHT + 2 * B - 2)
     require(loose < 4 * B and loose <= U64, "loose bound")
+    require(2 * TIGHT <= loose, "normalization denominator")
+    half = (B-9) + sum((B-1)*B**i for i in (1,2,3)) + (B//2-1)*B**4
+    require(2 * half == P + 1, "normalized identity")
+    require(b"F([MASK - 8, MASK, MASK, MASK, MASK >> 1])" in data, "half limbs")
     require((1 << 64) + loose <= U128, "biased subtraction")
     require(2 * TIGHT <= U64, "addition")
     # In doubles(), xx, yy, zz and the fourth square are tight.

@@ -46,6 +46,13 @@ use std::{
     },
 };
 
+// Reuse the prepared provider's incremental SHA3-256 when it is
+// already linked. Decapsulation stays on the independent Rust hash.
+#[cfg(all(feature = "prepared-peer", target_arch = "x86_64", target_os = "linux"))]
+type DirectHash = prepared::Digest256;
+#[cfg(not(all(feature = "prepared-peer", target_arch = "x86_64", target_os = "linux")))]
+type DirectHash = StreamingSha3_256Xof;
+
 /// Canonical public-key encoding: ML-KEM-768 public key followed by X25519.
 pub const PUBLIC_KEY_LEN: usize = ML_KEM_768_PK_LEN + 32;
 /// Canonical ciphertext encoding: ML-KEM-768 ciphertext followed by X25519.
@@ -378,13 +385,7 @@ impl Runtime {
         context: &[u8],
         rng: impl FnMut(&mut [u8]) -> Result<(), Error>,
     ) -> Result<Encapsulation, Error> {
-        // Reuse the prepared provider's incremental SHA3-256 when it is
-        // already linked. Decapsulation stays on the independent Rust hash.
-        #[cfg(all(feature = "prepared-peer", target_arch = "x86_64", target_os = "linux"))]
-        type Hash = prepared::Digest256;
-        #[cfg(not(all(feature = "prepared-peer", target_arch = "x86_64", target_os = "linux")))]
-        type Hash = StreamingSha3_256Xof;
-        self.encapsulate_using::<_, _, Hash>(peer, context, rng, &MlKem768, &X25519)
+        self.encapsulate_using::<_, _, DirectHash>(peer, context, rng, &MlKem768, &X25519)
     }
 
     fn encapsulate_using<
@@ -664,7 +665,7 @@ mod prepared {
     /// Public storage and setup trade-off for a repeatedly used recipient.
     #[derive(Clone, Copy, Debug, Eq, PartialEq)]
     pub enum X25519Precomputation {
-        /// A smaller table of projective Niels points with inexpensive construction.
+        /// A smaller table of normalized Niels points for repeated recipients.
         Compact,
         /// Dalek's full fixed-base table for long-lived recipients.
         Full,
