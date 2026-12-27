@@ -33,8 +33,15 @@ mod raw;
 /// Exact implementation selected by the build for this target.
 pub const IMPLEMENTATION_ID: &str = env!("QPN_MLKEM_IMPLEMENTATION_ID");
 
+#[cfg(qpn_mlkem_x86_split)]
+const SPLIT_ID: &str = "mlkem-native-2.1.0/x86_64-avx2+qp-768-one-shot";
+#[cfg(qpn_mlkem_x86_split)]
+const ONE_SHOT_ID: &str = "mlkem-native-2.1.0/portable-c+qp-768-one-shot";
+
 /// Implementation actually selected for this process. In the Linux x86-64
 /// candidate this distinguishes chained AVX-512, AVX2 and portable execution.
+/// The split identifier denotes one-shot 768 encapsulation with AVX2 key
+/// generation and decapsulation. Prepared senders use the same public tier.
 pub fn active_implementation_id() -> &'static str {
     #[cfg(qpn_mlkem_x86_dispatch)]
     {
@@ -42,6 +49,15 @@ pub fn active_implementation_id() -> &'static str {
         if raw::chained_available() {
             return "mlkem-native-2.1.0/x86_64-chained-avx512";
         }
+        #[cfg(qpn_mlkem_x86_split)]
+        {
+            if raw::avx2_available() {
+                SPLIT_ID
+            } else {
+                ONE_SHOT_ID
+            }
+        }
+        #[cfg(not(qpn_mlkem_x86_split))]
         if raw::avx2_available() {
             "mlkem-native-2.1.0/x86_64-native-arith+fips202-avx2"
         } else {

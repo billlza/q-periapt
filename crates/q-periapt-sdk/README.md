@@ -205,7 +205,16 @@ selects the bridge's incremental SHA3-256 for both direct encapsulation and
 decapsulation. The bridge checks BMI1 at runtime. The SDK does not require a
 recipient cache or the `prepared-peer` feature to use this path.
 
-On Linux x86-64, `prepared-peer` alone selects the same incremental digest for
-direct encapsulation. All other decapsulation configurations retain RustCrypto
+The experimental `linux-x86_64-split` profile on x86-64 Linux GNU pairs this
+sender and digest with the existing AVX2 key generation and decapsulation
+when the runtime admits AVX2. ML-KEM-768 prepared keys, if requested, use
+the same portable public expansion and encryption as the one-shot sender.
+That implementation can use AVX-512VL for public work on capable CPUs.
+On machines without the native tier, the runtime reports portable one-shot.
+The AVX-512 dispatch feature takes precedence over split. Combining the old
+AVX2 and one-shot flags without the split flag retains the old behavior.
+
+On Linux x86-64, `prepared-peer` alone selects the incremental digest for
+direct encapsulation. Other decapsulation configurations retain RustCrypto
 SHA3-256. The default build, transcript fields, policy binding, entropy source,
 wire encoding and key lifetime stay unchanged.

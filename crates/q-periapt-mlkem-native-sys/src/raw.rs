@@ -13,6 +13,31 @@ pub(super) fn avx2_available() -> bool {
     x86_cpu::selected() != x86_cpu::Backend::Portable
 }
 
+// Only the 768 base unit contains the single-use sender. The receiver
+// and key generation continue to use the unmodified CPU admission path.
+#[cfg(qpn_mlkem_x86_dispatch)]
+fn encapsulation_backend(public_key_len: usize) -> x86_cpu::Backend {
+    if cfg!(qpn_mlkem_x86_split) && public_key_len == crate::MlKem768::PUBLIC_KEY_LEN {
+        x86_cpu::Backend::Portable
+    } else {
+        x86_cpu::selected()
+    }
+}
+
+#[cfg(all(test, qpn_mlkem_x86_split))]
+#[test]
+fn split_changes_only_the_768_sender() {
+    use crate::{MlKem1024, MlKem512, MlKem768};
+
+    let selected = x86_cpu::selected();
+    assert_eq!(encapsulation_backend(MlKem512::PUBLIC_KEY_LEN), selected);
+    assert_eq!(encapsulation_backend(MlKem1024::PUBLIC_KEY_LEN), selected);
+    assert_eq!(
+        encapsulation_backend(MlKem768::PUBLIC_KEY_LEN),
+        x86_cpu::Backend::Portable
+    );
+}
+
 #[cfg(all(qpn_mlkem_x86_dispatch, feature = "linux-x86_64-avx512"))]
 pub(super) fn chained_available() -> bool {
     x86_cpu::selected() == x86_cpu::Backend::Chained
@@ -314,7 +339,7 @@ macro_rules! define_raw_parameter_set {
             let function: unsafe extern "C" fn(*mut u8, *mut u8, *const u8, *const u8) -> c_int =
                 $encapsulate_ffi;
             #[cfg(qpn_mlkem_x86_dispatch)]
-            let function = match x86_cpu::selected() {
+            let function = match encapsulation_backend($public_key_len) {
                 $(
                     #[$gate]
                     x86_cpu::Backend::$tier => $module::encapsulate,
@@ -572,7 +597,9 @@ pub(super) mod peer {
             }
         };
     }
-    #[cfg(qpn_mlkem_x86_dispatch)]
+    #[cfg(qpn_mlkem_x86_split)]
+    const BASE_ID: &str = crate::ONE_SHOT_ID;
+    #[cfg(all(qpn_mlkem_x86_dispatch, not(qpn_mlkem_x86_split)))]
     const BASE_ID: &str = "mlkem-native-2.1.0/portable-c";
     #[cfg(not(qpn_mlkem_x86_dispatch))]
     const BASE_ID: &str = crate::IMPLEMENTATION_ID;
@@ -583,7 +610,14 @@ pub(super) mod peer {
         "qpn_mlkem_bridge_v2_0_0_768_prepare_peer",
         "qpn_mlkem_bridge_v2_0_0_768_apply_peer"
     );
-    #[cfg(qpn_mlkem_x86_dispatch)]
+    #[cfg(qpn_mlkem_x86_split)]
+    static SPLIT: Provider = Provider {
+        name: crate::SPLIT_ID,
+        expand: base::expand,
+        apply: base::apply,
+    };
+
+    #[cfg(all(qpn_mlkem_x86_dispatch, not(qpn_mlkem_x86_split)))]
     define_tier!(
         avx2,
         "mlkem-native-2.1.0/x86_64-native-arith+fips202-avx2",
@@ -603,7 +637,11 @@ pub(super) mod peer {
         if super::chained_available() {
             return &chained::PROVIDER;
         }
-        #[cfg(qpn_mlkem_x86_dispatch)]
+        #[cfg(qpn_mlkem_x86_split)]
+        if super::avx2_available() {
+            return &SPLIT;
+        }
+        #[cfg(all(qpn_mlkem_x86_dispatch, not(qpn_mlkem_x86_split)))]
         if super::avx2_available() {
             return &avx2::PROVIDER;
         }

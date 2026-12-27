@@ -1,0 +1,134 @@
+name: Compare split sender, AVX2, one-shot and v0.2.1
+on:
+  push:
+    branches: ['performance/030-sdk-split-20261228']
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, cc: gcc}
+          - {os: ubuntu-24.04, cc: clang-18}
+          - {os: ubuntu-22.04, cc: gcc}
+          - {os: ubuntu-22.04, cc: clang}
+    env:
+      CC: ${{ matrix.cc }}
+      CARGO_HTTP_MULTIPLEXING: 'false'
+      CARGO_NET_RETRY: '6'
+      SDK_BENCH: research/mlkem-forward-ntt/peer-sdk/sdkbench
+      PROVIDERS: research/mlkem-forward-ntt/peer-sdk/provider-comparison
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: candidate
+          sparse-checkout: |
+            crates
+            ctstats
+            services
+            models
+            artifact
+            research/continuity-identity-candidate
+            research/mlkem-forward-ntt/peer-sdk
+            .github/workflows
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: 77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93
+          path: baseline
+          sparse-checkout: |
+            crates
+            ctstats
+            services
+            models
+            research/continuity-identity-candidate
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: rustfmt,clippy
+      - name: Record source trees, host and toolchain
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/results"
+          mkdir "$out"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C ../baseline rev-parse HEAD)" = 77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93
+          {
+            git rev-parse HEAD HEAD^{tree}
+            git -C ../baseline rev-parse HEAD HEAD^{tree}
+            rustc -vV
+            cargo -V
+            "$CC" --version
+            cat /etc/os-release
+            lscpu
+            taskset -cp $$
+          } | tee "$out/machine.txt"
+          sha256sum Cargo.lock ../baseline/Cargo.lock .github/workflows/measure-sdk-split.yml \
+            "$SDK_BENCH"/* "$PROVIDERS"/{*.in,*.py,run.sh} artifact/evidence_io.py \
+            crates/q-periapt-{sdk,backends,mlkem-native-sys}/Cargo.toml \
+            crates/q-periapt-sdk/src/{lib,tests}.rs \
+            crates/q-periapt-mlkem-native-sys/{build.rs,src/lib.rs,src/raw.rs,src/tests.rs} > "$out/build.sha256"
+      - name: Validate dispatch, existing features and SDK agreement
+        working-directory: candidate
+        env:
+          RUSTFLAGS: '-D warnings'
+        run: |
+          set -euo pipefail
+          sys=q-periapt-mlkem-native-sys
+          sdk=q-periapt-sdk
+          {
+            cargo test --release --locked -p "$sys" --lib --features linux-x86_64-split
+            cargo test --release --locked -p "$sys" --lib --features linux-x86_64-avx2,portable-one-shot implementation_identity_is_exact
+            cargo check --release --locked -p "$sdk" --features linux-x86_64-split,linux-x86_64-avx512
+            cargo test --release --locked -p "$sdk" --lib
+            for features in linux-x86_64-split linux-x86_64-split,prepared-peer; do
+              cargo test --release --locked -p "$sdk" --features "$features"
+              cargo clippy --release --locked -p "$sdk" --features "$features" --all-targets -- -D warnings
+            done
+            cargo clippy --release --locked -p "$sys" --features linux-x86_64-split --lib -- -D warnings
+          } 2>&1 | tee "$RUNNER_TEMP/results/checks.log"
+      - name: Verify formatting
+        if: ${{ !cancelled() }}
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          cargo fmt -p q-periapt-sdk -p q-periapt-backends -p q-periapt-mlkem-native-sys -- --check | tee "$RUNNER_TEMP/results/format.log"
+      - name: Compare seven release profiles on one logical CPU
+        if: ${{ !cancelled() }}
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          python3 -ISB "$SDK_BENCH/test_replay.py"
+          dir="$RUNNER_TEMP/results/sdk"
+          python3 -ISB "$SDK_BENCH/run.py" --baseline ../baseline --candidate . --out "$dir" --blocks 42
+          python3 -ISB "$SDK_BENCH/run.py" --replay "$dir" > "$RUNNER_TEMP/replay.csv"
+          diff -u "$dir/summary.csv" "$RUNNER_TEMP/replay.csv"
+      - name: Compare SDK providers with RustCrypto and libcrux on the same CPU
+        if: ${{ !cancelled() }}
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          python3 -ISB "$PROVIDERS/test_verify.py"
+          cpu=$(python3 -ISB -c 'import os; print(min(os.sched_getaffinity(0)))')
+          echo "$cpu" > "$RUNNER_TEMP/results/provider-cpu.txt"
+          taskset -c "$cpu" bash "$PROVIDERS/run.sh" --split
+          dir="$RUNNER_TEMP/results/split"
+          python3 -ISB "$PROVIDERS/verify.py" "$dir" split | diff -u "$dir/summary.txt" -
+          (cd "$dir" && sha256sum --check SHA256SUMS)
+          sha256sum --check "$RUNNER_TEMP/results/build.sha256"
+      - name: Retain full and partial results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: sdk-split-${{ matrix.os }}-${{ matrix.cc }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/results
+          if-no-files-found: error
+          retention-days: 30

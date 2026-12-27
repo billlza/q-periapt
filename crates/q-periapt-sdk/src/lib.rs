@@ -56,7 +56,7 @@ use std::{
         target_env = "gnu",
         target_vendor = "unknown",
         target_pointer_width = "64",
-        not(feature = "linux-x86_64-avx2"),
+        any(not(feature = "linux-x86_64-avx2"), feature = "linux-x86_64-split"),
         not(feature = "linux-x86_64-avx512")
     )
 ))]
@@ -86,7 +86,7 @@ mod transcript {
     target_env = "gnu",
     target_vendor = "unknown",
     target_pointer_width = "64",
-    not(feature = "linux-x86_64-avx2"),
+    any(not(feature = "linux-x86_64-avx2"), feature = "linux-x86_64-split"),
     not(feature = "linux-x86_64-avx512")
 ))]
 type OneShotHash = transcript::Digest256;
@@ -97,7 +97,7 @@ type OneShotHash = transcript::Digest256;
     target_env = "gnu",
     target_vendor = "unknown",
     target_pointer_width = "64",
-    not(feature = "linux-x86_64-avx2"),
+    any(not(feature = "linux-x86_64-avx2"), feature = "linux-x86_64-split"),
     not(feature = "linux-x86_64-avx512")
 )))]
 type OneShotHash = q_periapt_backends::StreamingSha3_256Xof;

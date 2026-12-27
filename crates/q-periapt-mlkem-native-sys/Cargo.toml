@@ -45,6 +45,8 @@ aarch64-one-shot = ["prepared-peer"]
 # Candidate only until Linux runtime, binary CT and performance gates qualify it.
 # Always includes the same-algorithm portable path and checks CPU/OS support.
 linux-x86_64-avx2 = []
+# Experiment: one-shot ML-KEM-768 send, native key generation and receive.
+linux-x86_64-split = ["linux-x86_64-avx2", "portable-one-shot"]
 linux-x86_64-avx512 = ["linux-x86_64-avx2"]
 
 [build-dependencies]

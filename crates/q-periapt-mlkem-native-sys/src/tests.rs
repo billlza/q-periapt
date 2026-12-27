@@ -78,14 +78,23 @@ fn implementation_identity_is_exact() {
                 return;
             }
         }
-        #[cfg(not(feature = "linux-x86_64-avx512"))]
+        #[cfg(qpn_mlkem_x86_split)]
+        assert_eq!(
+            IMPLEMENTATION_ID,
+            "mlkem-native-2.1.0/x86_64-avx2+qp-768-one-shot-dispatch"
+        );
+        #[cfg(all(not(feature = "linux-x86_64-avx512"), not(qpn_mlkem_x86_split)))]
         assert_eq!(
             IMPLEMENTATION_ID,
             "mlkem-native-2.1.0/x86_64-avx2+portable-dispatch"
         );
         assert_eq!(
             active_implementation_id(),
-            if raw::avx2_available() {
+            if cfg!(qpn_mlkem_x86_split) && raw::avx2_available() {
+                "mlkem-native-2.1.0/x86_64-avx2+qp-768-one-shot"
+            } else if cfg!(qpn_mlkem_x86_split) {
+                "mlkem-native-2.1.0/portable-c+qp-768-one-shot"
+            } else if raw::avx2_available() {
                 "mlkem-native-2.1.0/x86_64-native-arith+fips202-avx2"
             } else {
                 "mlkem-native-2.1.0/portable-c"

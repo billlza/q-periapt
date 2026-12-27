@@ -1271,7 +1271,7 @@ fn public_wire_framing_still_rejects_short_and_long_inputs() {
     target_env = "gnu",
     target_vendor = "unknown",
     target_pointer_width = "64",
-    not(feature = "linux-x86_64-avx2"),
+    any(not(feature = "linux-x86_64-avx2"), feature = "linux-x86_64-split"),
     not(feature = "linux-x86_64-avx512")
 ))]
 #[test]
