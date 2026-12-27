@@ -17,14 +17,15 @@ fn all_zero(bytes: &[u8]) -> bool {
 #[test]
 fn implementation_identity_is_exact() {
     #[cfg(not(qpn_mlkem_x86_dispatch))]
-    assert!(matches!(
-        IMPLEMENTATION_ID,
-        "mlkem-native-2.1.0/portable-c"
-            | "mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar"
-            | "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a"
-    ));
-    #[cfg(not(qpn_mlkem_x86_dispatch))]
-    assert_eq!(active_implementation_id(), IMPLEMENTATION_ID);
+    {
+        let supported = [
+            "mlkem-native-2.1.0/portable-c",
+            "mlkem-native-2.1.0/aarch64-native-arith+fips202-v8a-scalar",
+            "mlkem-native-2.1.0/aarch64-native-arith+fips202-v84a",
+        ];
+        assert!(supported.contains(&IMPLEMENTATION_ID));
+        assert_eq!(active_implementation_id(), IMPLEMENTATION_ID);
+    }
     #[cfg(qpn_mlkem_x86_dispatch)]
     {
         #[cfg(feature = "linux-x86_64-avx512")]
