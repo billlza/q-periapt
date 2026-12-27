@@ -3,6 +3,14 @@
 set -euo pipefail
 dir=research/mlkem-forward-ntt/peer-sdk/provider-comparison
 root=$PWD
+host=$(rustc -vV | awk '/^host:/ {print $2}')
+case "$#:$host:${1-}" in
+    0:aarch64-apple-darwin:) profiles=(apple) ;;
+    0:aarch64-unknown-linux-gnu:) profiles=(linux-arm) ;;
+    0:x86_64-unknown-linux-gnu:) profiles=(portable dispatch) ;;
+    1:x86_64-unknown-linux-gnu:--portable-one-shot) profiles=(portable-one-shot) ;;
+    *) echo "Unsupported host or arguments: $host $*" >&2; exit 1 ;;
+esac
 temp=$(mktemp -d "${RUNNER_TEMP:?}/qp-providers.XXXXXX")
 ln -s "$root" "$temp/repo"
 python3 -ISB "$dir/stage.py" "$temp/fixture"
@@ -13,20 +21,20 @@ test ! -e "$example" && test ! -L "$example" || exit 1
 trap 'rm -f "$example"' EXIT
 export RUSTFLAGS='-D warnings'
 export CARGO_TARGET_DIR="$temp/target"
-case "$(rustc -vV | awk '/^host:/ {print $2}')" in
-    aarch64-apple-darwin) profiles=(apple) ;;
-    aarch64-unknown-linux-gnu) profiles=(linux-arm) ;;
-    x86_64-unknown-linux-gnu) profiles=(portable dispatch) ;;
-    *) exit 1 ;;
-esac
 for mode in "${profiles[@]}"; do
     out="$RUNNER_TEMP/results/$mode"
     mkdir -p "$out"
     features=prepared-peer
     if [[ "$mode" == dispatch ]]; then features=prepared-peer,linux-x86_64-avx512; fi
+    if [[ "$mode" == portable-one-shot ]]; then features=prepared-peer,portable-one-shot; fi
     echo "$features" > "$out/features.txt"
     shasum -a 256 Cargo.lock crates/q-periapt-sdk/src/{lib,tests,prepared/compact}.rs \
         crates/q-periapt-mlkem-native-sys/src/raw.rs "$dir"/stage.py "$dir"/*.in "$example" > "$out/inputs.sha256"
+    if [[ "$mode" == portable-one-shot ]]; then
+        shasum -a 256 "$dir"/{run.sh,verify.py} crates/q-periapt-{sdk,backends,mlkem-native-sys}/Cargo.toml \
+            crates/q-periapt-mlkem-native-sys/{build.rs,src/lib.rs,src/mlkem_bridge.c,src/*.h} \
+            >> "$out/inputs.sha256"
+    fi
     cargo build --release --locked --features "$features" -p q-periapt-sdk --example qp_receipt
     bin="$CARGO_TARGET_DIR/release/examples/qp_receipt"
     shasum -a 256 "$bin" > "$out/release.sha256"

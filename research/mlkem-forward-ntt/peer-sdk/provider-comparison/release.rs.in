@@ -17,9 +17,20 @@ fn main() {
         .expect("fixture policy");
     let rt = Runtime::from_signed_policy(p, &sig, &vk, None, Limits::default()).expect("policy");
     let name = ml_kem_active_implementation_id();
+    #[cfg(feature = "portable-one-shot")]
+    assert_eq!(name, "mlkem-native-2.1.0/portable-c+qp-768-one-shot");
     for k in 0..16u8 {
         let owner = rt.generate_key().expect("key");
         let key = owner.public_key().expect("public");
+        #[cfg(feature = "portable-one-shot")]
+        {
+            let context = [k, 3, 0];
+            let result = rt.encapsulate(key, &context).expect("one-shot");
+            let received = owner.decapsulate(&result.ciphertext, &context).expect("return");
+            let sent = result.secret.export_for_protocol().expect("export");
+            let other = received.export_for_protocol().expect("export");
+            assert!(sent.as_bytes() == other.as_bytes());
+        }
         let mut peer = rt.prepare_peer(key).expect("prepared");
         assert_eq!(peer.ml_kem_implementation_id(), name);
         assert_eq!(peer.x25519_precomputation(), None);
@@ -40,4 +51,6 @@ fn main() {
         }
     }
     println!("RELEASE,{name},16,512,256,768");
+    #[cfg(feature = "portable-one-shot")]
+    println!("ONE_SHOT,{name},16");
 }

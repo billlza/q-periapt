@@ -35,6 +35,12 @@ def replay(lines,provider):
     print('verified',len(data),'blocks',sum(expected.values())*64,'unique workload inputs',sum(expected.values())*64*4,'timed operations')
 
 def identity(line,mode):
+    if mode == 'portable-one-shot':
+        provider = 'mlkem-native-2.1.0/portable-c+qp-768-one-shot'
+        if line.splitlines() != [f'RELEASE,{provider},16,512,256,768', f'ONE_SHOT,{provider},16']:
+            raise ValueError('expected the portable one-shot provider and 16 Direct round trips')
+        print('provider', provider, mode)
+        return provider
     tag,provider,keys,compact,full,total=line.strip().split(',')
     profile=provider.removeprefix('mlkem-native-2.1.0/')
     allowed={'portable':{'portable-c'},'linux-arm':{'aarch64-native-arith+fips202-v8a-scalar'},
@@ -48,5 +54,8 @@ def identity(line,mode):
 
 if __name__=='__main__':
     path=Path(sys.argv[1])
+    if sys.argv[2] == 'portable-one-shot' and (path/'features.txt').read_text().splitlines() != [
+            'prepared-peer,portable-one-shot']:
+        raise ValueError('unexpected one-shot feature selection')
     actual=identity((path/'release.log').read_text(),sys.argv[2])
     replay((path/'pairs.log').read_text().splitlines(),actual)

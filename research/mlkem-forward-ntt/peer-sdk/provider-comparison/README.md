@@ -4,6 +4,28 @@ Run `bash research/mlkem-forward-ntt/peer-sdk/provider-comparison/run.sh` from a
 
 The provider identity comes from the descriptor used for expansion and encapsulation. The consumer checks this value against the runtime selector and reads back the table after each change. On Linux x86-64 the script runs the portable profile and an additional dispatch build. Read the provider name in each record before making an ISA claim. A portable result under dispatch only qualifies portable execution. The receipt establishes executable identity and functional coverage. It makes no constant-time claim.
 
+## Optional Linux x86-64 one-shot run
+
+Use a fresh checkout and a fresh `RUNNER_TEMP` on an x86-64 GNU/Linux runner.
+Run the following at the repository root with the same compiler for both builds.
+
+```sh
+dir=research/mlkem-forward-ntt/peer-sdk/provider-comparison
+bash "$dir/run.sh" --portable-one-shot
+out="$RUNNER_TEMP/results/portable-one-shot"
+(cd "$out" && shasum -a 256 -c SHA256SUMS)
+python3 -ISB "$dir/verify.py" "$out" portable-one-shot
+```
+
+Both builds select `prepared-peer,portable-one-shot` without native dispatch.
+The release example adds 16 public-API Direct round trips with system randomness
+before reporting `ONE_SHOT`. Both that receipt and the two measurement seeds must
+report `mlkem-native-2.1.0/portable-c+qp-768-one-shot`. The build selects that ID
+alongside the header that routes ordinary 768 encapsulation through
+`qpn_portable_one_shot`. The ID does not identify the CPU instructions executed.
+Only `kem_*` and `direct_*` time the ordinary path. The three prepared cases
+remain separate controls. The original no-argument run keeps its previous modes.
+
 ## Paired measurements
 
 A temporary package copies the current SDK source, inserts one test-only generic adapter and adds two independent ML-KEM implementations. It has its own lock to keep the normal SDK dependencies and the existing expanded-key oracle intact. The release and measurement executables have separate hashes. Both use optimization level 3, thin LTO, one codegen unit and overflow checks.
