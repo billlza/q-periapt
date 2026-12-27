@@ -315,6 +315,8 @@ jobs:
       - run: cargo +1.98.1 install cbindgen --version 0.29.4 --locked
       - run: cargo +1.98.1 test --workspace --locked
       - run: cargo +1.98.1 test -p q-periapt-backends --features slh-dsa --locked
+      - name: Check report paths with the native SDK catalogue enabled
+        run: cargo +1.98.1 test --locked -p q-periapt-cli --features sdk-cbom --test reports
       - name: Test Windows packaging trust boundary
         shell: pwsh
         working-directory: artifact

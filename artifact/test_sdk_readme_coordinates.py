@@ -1,4 +1,5 @@
 """Check the actual installation coordinates in SDK and Continuity package documentation."""
+import json
 from pathlib import Path
 import unittest
 
@@ -10,6 +11,8 @@ import jvm_sdk_package as jvm
 import rust_sdk_profile as rust
 import sdk_github_publication_contract as publication
 import wasm_sdk_package as wasm
+import windows_package as windows
+from package_bom import BomProfile
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -31,6 +34,8 @@ class PackageInstallationDocumentationTests(unittest.TestCase):
             "bindings/swift/ContinuityPackageConsumer/ApplePackageREADME.md": (continuity_url, swift_url),
             "bindings/android/PackageREADME.md": (android.COORDINATE, f"q-periapt-android-sdk-{android.VERSION}.tar.gz"),
             "bindings/kotlin/PackageREADME.md": (f"dev.qperiapt:{jvm.NAME}:{jvm.VERSION}", f"releases/download/{platform_tag}/q-periapt-jvm-{jvm.VERSION}-x86_64-unknown-linux-gnu.tar.gz"),
+            "docs/SDK_WASM_PACKAGE.md": (f"releases/download/{platform_tag}/{wasm_archive}",),
+            "crates/q-periapt-sdk-wasm/README.md": (f"releases/download/{platform_tag}/{wasm_archive}",),
             "crates/q-periapt-sdk-wasm/PackageREADME.md": (f"releases/download/{platform_tag}/{wasm_archive}",),
             "docs/SDK_GETTING_STARTED.md": (swift_url, continuity_url, android.COORDINATE, "QPeriaptSDK", wasm_archive),
         }
@@ -41,6 +46,28 @@ class PackageInstallationDocumentationTests(unittest.TestCase):
             for marker in markers:
                 with self.subTest(document=name, marker=marker):
                     self.assertIn(marker, text)
+
+    def test_wasm_offline_compiler_matches_preparation_and_guides(self):
+        prepare = f"npm exec --yes --ignore-scripts --package typescript@{wasm.TYPESCRIPT_VERSION} -- tsc --version"
+        for name in ("crates/q-periapt-sdk-wasm/README.md", "docs/SDK_WASM_PACKAGE.md", ".github/workflows/ci.yml"):
+            with self.subTest(name=name):
+                self.assertIn(prepare, (ROOT / name).read_text(encoding="utf-8"))
+
+    def test_windows_guide_and_inventory_match_the_current_contract(self):
+        contract = json.loads((ROOT / windows.SDK_CONTRACT_PATH).read_bytes())
+        version = contract["package"]["semver"]
+        count = len(contract["abi"]["exports"])
+        profile = windows.PACKAGE_PROFILES[1]
+        guide = (ROOT / "docs/SDK_WINDOWS_PACKAGE.md").read_text(encoding="utf-8")
+        self.assertIn(f"releases/download/{publication.TAGS[1]}/q-periapt-c-abi2-{version}-{windows.TARGET}.zip", guide)
+        self.assertIn(windows.SDK_CONTRACT_PATH, guide)
+        self.assertIn(f"-Profile {profile} -Mode VerifyArchive", guide)
+        self.assertIn(f"{count} SDK functions", guide)
+        self.assertIn(f"{count} callable SDK symbols", guide)
+        self.assertIn(f"{count} import-address symbols", guide)
+        self.assertIn("PRIVATE /W4 /WX /utf-8", guide)
+        native = BomProfile(f"native-{profile}")
+        self.assertIn(f"profile=BomProfile.{native.name}", (ROOT / "docs/SDK_CBOM.md").read_text(encoding="utf-8"))
 
     def test_packaged_service_guide_matches_its_archive(self):
         path, = (name for name, destination in services.DOCS.items() if destination == "README.md")

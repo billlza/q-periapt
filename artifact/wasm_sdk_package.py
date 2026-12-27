@@ -23,6 +23,7 @@ CRATE = ROOT / "crates/q-periapt-sdk-wasm"
 CANDIDATE = ROOT / "research/continuity-identity-candidate"
 NAME = "q-periapt-sdk-wasm"
 VERSION = "0.2.1"
+TYPESCRIPT_VERSION = "7.0.2"
 TARGET = "wasm32-unknown-unknown"
 CONTENTS = "PACKAGE_CONTENTS.json"
 MTIME = 946684800
@@ -228,11 +229,11 @@ def consume(archive: Path, archive_sha: str, manifest_sha: str, output: Path, *,
         result = run([str(node), str(consumer / name)], log, consumer, environment=env)
         require(result.decode().splitlines() == [marker], "WASM SDK consumer completion record differs")
         require(log.with_suffix(".stderr").read_bytes() == b"", "WASM SDK consumer emitted diagnostics")
-    compiler = [*npm, "exec", "--offline", "--ignore-scripts", "--yes", "--package", "typescript@7.0.2", "--", "tsc"]
+    compiler = [*npm, "exec", "--offline", "--ignore-scripts", "--yes", "--package", f"typescript@{TYPESCRIPT_VERSION}", "--", "tsc"]
     compiler_env = dict(env)
     del compiler_env["npm_config_cache"]  # Read the preinstalled tool cache offline.
     typescript_version = run([*compiler, "--version"], output / "typescript-version", consumer, environment=compiler_env)
-    require(typescript_version.decode().strip() == "Version 7.0.2", "TypeScript compiler identity differs")
+    require(typescript_version.decode().strip() == f"Version {TYPESCRIPT_VERSION}", "TypeScript compiler identity differs")
     run([*compiler, "--noEmit", "--strict", "--module", "nodenext", "--target", "es2022",
          "--lib", "es2022,dom,esnext.disposable", "types.mts", "types.cts"],
         output / "typescript", consumer, environment=compiler_env)
@@ -247,7 +248,7 @@ def consume(archive: Path, archive_sha: str, manifest_sha: str, output: Path, *,
         "expected_node_version": expected_node_version,
         "consumer_inputs": {name: snapshot(consumer / name).sha256 for name in CONSUMER_FILES},
         "license_packages": len(licenses["packages"]), "installed_node_tests": "passed",
-        "browser_runtime": "not-run", "typescript": "7.0.2 strict NodeNext passed", "release_claim_eligible": False}
+        "browser_runtime": "not-run", "typescript": f"{TYPESCRIPT_VERSION} strict NodeNext passed", "release_claim_eligible": False}
     return report
 
 
