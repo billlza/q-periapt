@@ -473,7 +473,11 @@ fn main() -> Result<(), Box<dyn Error>> {
     build.warnings(true).warnings_into_errors(true);
     let mut registers = build.clone();
     if compiler.is_like_msvc() {
-        build.flag("/std:c11").flag("/W4").flag("/WX");
+        build
+            .flag("/std:c11")
+            .flag("/W4")
+            .flag("/WX")
+            .flag("/utf-8");
     } else if compiler.is_like_clang() || compiler.is_like_gnu() {
         build
             .flag("-std=c99")

@@ -504,6 +504,14 @@ impl PublicKey {
         traditional.copy_from_slice(&self.traditional);
         bytes
     }
+
+    /// Encode canonical public bytes directly into a newly owned vector.
+    pub fn to_vec(&self) -> Vec<u8> {
+        let mut out = Vec::with_capacity(PUBLIC_KEY_LEN);
+        out.extend_from_slice(&self.pq);
+        out.extend_from_slice(&self.traditional);
+        out
+    }
 }
 
 /// Public hybrid ciphertext. Correct-length invalid PQ ciphertexts are not rejected here.
@@ -531,6 +539,14 @@ impl Ciphertext {
         pq.copy_from_slice(&self.pq);
         traditional.copy_from_slice(&self.traditional);
         bytes
+    }
+
+    /// Encode canonical public bytes directly into a newly owned vector.
+    pub fn to_vec(&self) -> Vec<u8> {
+        let mut out = Vec::with_capacity(CIPHERTEXT_LEN);
+        out.extend_from_slice(&self.pq);
+        out.extend_from_slice(&self.traditional);
+        out
     }
 }
 

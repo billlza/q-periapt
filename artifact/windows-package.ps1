@@ -1472,7 +1472,7 @@ add_executable(dynamic-smoke smoke.c)
 set_property(TARGET dynamic-smoke PROPERTY
   MSVC_RUNTIME_LIBRARY "MultiThreadedDLL")
 target_compile_features(dynamic-smoke PRIVATE c_std_11)
-target_compile_options(dynamic-smoke PRIVATE /W4 /WX)
+target_compile_options(dynamic-smoke PRIVATE /W4 /WX /utf-8)
 target_link_options(dynamic-smoke PRIVATE /WX)
 target_link_libraries(dynamic-smoke PRIVATE QPeriaptABI2::qperiapt)
 add_custom_command(TARGET dynamic-smoke POST_BUILD
@@ -1482,7 +1482,7 @@ add_executable(static-smoke smoke.c)
 set_property(TARGET static-smoke PROPERTY
   MSVC_RUNTIME_LIBRARY "${QPeriaptABI2_STATIC_MSVC_RUNTIME_LIBRARY}")
 target_compile_features(static-smoke PRIVATE c_std_11)
-target_compile_options(static-smoke PRIVATE /W4 /WX)
+target_compile_options(static-smoke PRIVATE /W4 /WX /utf-8)
 target_link_options(static-smoke PRIVATE /WX)
 target_link_libraries(static-smoke PRIVATE QPeriaptABI2::qperiapt_static)
 enable_testing()
@@ -1503,7 +1503,7 @@ foreach(linkage IN ITEMS dynamic static)
   add_executable(sdk-${linkage}-smoke sdk/sdk_smoke.c)
   set_property(TARGET sdk-${linkage}-smoke PROPERTY MSVC_RUNTIME_LIBRARY "MultiThreadedDLL")
   target_compile_features(sdk-${linkage}-smoke PRIVATE c_std_11)
-  target_compile_options(sdk-${linkage}-smoke PRIVATE /W4 /WX)
+  target_compile_options(sdk-${linkage}-smoke PRIVATE /W4 /WX /utf-8)
   target_link_options(sdk-${linkage}-smoke PRIVATE /WX)
   if(linkage STREQUAL "dynamic")
     target_link_libraries(sdk-${linkage}-smoke PRIVATE QPeriaptABI2::qperiapt)
@@ -2180,12 +2180,14 @@ if(NOT TARGET QPeriaptABI2::qperiapt)
   set_target_properties(QPeriaptABI2::qperiapt PROPERTIES
     IMPORTED_LOCATION "${QPeriaptABI2_LIBRARY}"
     IMPORTED_IMPLIB "${QPeriaptABI2_IMPORT_LIBRARY}"
+    INTERFACE_COMPILE_OPTIONS "$<$<COMPILE_LANG_AND_ID:C,MSVC>:/utf-8>"
     INTERFACE_INCLUDE_DIRECTORIES "${QPeriaptABI2_INCLUDE_DIR}")
 endif()
 if(NOT TARGET QPeriaptABI2::qperiapt_static)
   add_library(QPeriaptABI2::qperiapt_static STATIC IMPORTED)
   set_target_properties(QPeriaptABI2::qperiapt_static PROPERTIES
     IMPORTED_LOCATION "${QPeriaptABI2_STATIC_LIBRARY}"
+    INTERFACE_COMPILE_OPTIONS "$<$<COMPILE_LANG_AND_ID:C,MSVC>:/utf-8>"
     INTERFACE_INCLUDE_DIRECTORIES "${QPeriaptABI2_INCLUDE_DIR}")
   set_property(TARGET QPeriaptABI2::qperiapt_static APPEND PROPERTY
     INTERFACE_LINK_LIBRARIES ${_QPERIAPT_ABI2_STATIC_NATIVE_LIBS})
@@ -2217,11 +2219,14 @@ GitHub immutable-release/artifact attestations with Authenticode trust.
 Use `find_package(QPeriaptABI2 2.0.0 EXACT CONFIG REQUIRED)` and link either
 `QPeriaptABI2::qperiapt` or `QPeriaptABI2::qperiapt_static`.
 
+Compile C sources that include the UTF-8 headers with `/utf-8` on MSVC.
+Both imported CMake targets pass this option to MSVC C consumers.
+
 The static library is built against the dynamically linked MSVC runtime.
 Static consumers must compile with `/MD`, represented by CMake's
 `MultiThreadedDLL` value exported as declarative
-`QPeriaptABI2_STATIC_MSVC_RUNTIME_LIBRARY` contract metadata. The package does
-not modify a consuming target automatically; apply that value to its
+`QPeriaptABI2_STATIC_MSVC_RUNTIME_LIBRARY` contract metadata. This CRT setting does
+not modify a consuming target automatically. Apply that value to its
 `MSVC_RUNTIME_LIBRARY` property. Do not mix `/MT`/LIBCMT with this static
 library. Metadata strings returned by the ABI are library-owned static storage
 and must not be freed; all operation buffers remain caller-owned.

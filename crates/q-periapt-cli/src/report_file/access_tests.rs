@@ -66,7 +66,7 @@ $rules.SetAccessRule([System.Security.AccessControl.FileSystemAccessRule]::new($
         )?;
         inspect(&target, ORIGINAL)?
     };
-    write_with(&target, |staged| {
+    write_with(&target, None, |staged| {
         let mut pending = Vec::new();
         for entry in fs::read_dir(dir.path())? {
             let entry = entry?;

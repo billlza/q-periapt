@@ -2934,7 +2934,7 @@ class MlKemArchiveContract:
 # The maintained wrapper is the qualified mlkem-native 2.1.0 source with its Darwin assembler spelling.
 _SDK_021_LOCAL_SOURCE_SHA256 = {
     **_SDK_020_LOCAL_SOURCE_SHA256,
-    "build.rs": "1e89c501e60b698e8fa0f590a03af59d9fafe930da687c9da043cdec0977bd8f",
+    "build.rs": "bae9d9519f10a35b2f0e5981f9f441ae01e61c3c9b378209799405aa678ae4d3",
     "src/mlkem_config.h": "fdb7d118a0a9e679fa240dc5549d4078c385a240bb228f7f51ff17713e76345b",
     "src/build_support.rs": "0cf0cbce143fc4d5c065de1c4c9afc8038d413b6871ec341be36b1afa486a85d",
     "src/lib.rs": "940cc339899d0262c66d5b7066fd740515d79842b797828435c50f77f0daf275",
@@ -2946,7 +2946,7 @@ _SDK_021_LOCAL_SOURCE_SHA256 = {
 # separate opt-in profile does not change any released source identity.
 _SDK_AVX512_LOCAL_SOURCE_SHA256 = {
     **_SDK_021_LOCAL_SOURCE_SHA256,
-    "build.rs": "7accd4080d096715d314d898ece44546c76590ed8dba5dc8cc1d96610b897dd9",
+    "build.rs": "427b5a2d051f2f0d462337ce02725120775a5eb748bfa59e9a7507657646ce23",
     "src/chained/arithmetic.c": "78ce4aa494da693871fb54095867d586df774a4dc718a5a71cde0a3832c6737c",
     "src/chained/arithmetic.h": "22d6a01b34e8e7fbcff3ee2429359f2c7f9133ec240bc9ad6010c926e0b92328",
     "src/chained/bridge.c": "2eb8f97a5621345d64f2504b69e5e332d72b329972a195c69f76e1a0b2632ca6",
