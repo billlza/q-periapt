@@ -1,7 +1,7 @@
-name: Compare the x86 SDK transcript path against its parent and 0.2.1
+name: Compare x86 AVX2 and one-shot SDK profiles against 0.2.1
 on:
   push:
-    branches: ['measure/030-sdk-x86-20261227']
+    branches: ['measure/030-sdk-dispatch-20261227']
 permissions:
   contents: read
 jobs:
@@ -17,7 +17,6 @@ jobs:
       CARGO_HTTP_MULTIPLEXING: 'false'
       CARGO_NET_RETRY: '6'
       SDK_BENCH: research/mlkem-forward-ntt/peer-sdk/sdkbench
-      PROVIDERS: research/mlkem-forward-ntt/peer-sdk/provider-comparison
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -42,21 +41,9 @@ jobs:
             services
             models
             research/continuity-identity-candidate
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-          ref: 879d66e438aad4b541c0cd8225085a46e54860d1
-          path: control
-          sparse-checkout: |
-            crates
-            ctstats
-            services
-            models
-            research/continuity-identity-candidate
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
         with:
           toolchain: 1.98.1
-          components: rustfmt,clippy
       - name: Identify the two builds and the machine
         working-directory: candidate
         run: |
@@ -73,43 +60,20 @@ jobs:
             taskset -cp $$
           } | tee "$RUNNER_TEMP/results/machine.txt"
           sha256sum Cargo.lock ../baseline/Cargo.lock .github/workflows/measure-sdk-x86.yml > "$RUNNER_TEMP/results/build.sha256"
-      - name: Compare one-shot with RustCrypto and libcrux on this worker
-        id: providers
-        working-directory: candidate
-        run: |
-          set -euo pipefail
-          cpu=$(python3 -ISB -c 'import os; print(min(os.sched_getaffinity(0)))')
-          taskset -c "$cpu" bash "$PROVIDERS/run.sh" --portable-one-shot
-          dir="$RUNNER_TEMP/results/portable-one-shot"
-          python3 -ISB "$PROVIDERS/verify.py" "$dir" portable-one-shot | diff -u "$dir/summary.txt" -
-          (cd "$dir" && sha256sum --check SHA256SUMS)
       - name: Measure release APIs against 0.2.1 with operating system entropy
-        if: ${{ !cancelled() }}
         working-directory: candidate
         run: |
           set -euo pipefail
           python3 -ISB "$SDK_BENCH/test_replay.py"
           dir="$RUNNER_TEMP/results/sdk"
-          python3 -ISB "$SDK_BENCH/run.py" --baseline ../baseline --control ../control --candidate . --out "$dir" --blocks 36
+          python3 -ISB "$SDK_BENCH/run.py" --baseline ../baseline --candidate . --out "$dir" --blocks 36
           python3 -ISB "$SDK_BENCH/run.py" --replay "$dir" > "$RUNNER_TEMP/replay.csv"
           diff -u "$dir/summary.csv" "$RUNNER_TEMP/replay.csv"
-      - name: Check the optimized library and both opt-in combinations
-        if: ${{ !cancelled() }}
-        working-directory: candidate
-        env:
-          RUSTFLAGS: '-D warnings'
-        run: |
-          set -euo pipefail
-          for features in portable-one-shot portable-one-shot,prepared-peer; do
-            cargo test --release --locked -p q-periapt-sdk --features "$features"
-            cargo clippy --release --locked -p q-periapt-sdk --features "$features" --all-targets -- -D warnings
-          done
-          cargo fmt -p q-periapt-sdk -p q-periapt-backends -- --check | tee "$RUNNER_TEMP/results/format.log"
       - name: Retain source and execution records
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
-          name: sdk-transcript-x86-${{ matrix.cc }}-${{ github.run_attempt }}
+          name: sdk-dispatch-x86-${{ matrix.cc }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/results
           if-no-files-found: error
           retention-days: 30

@@ -16,14 +16,8 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 RELEASE = "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93"
-CONTROL = "879d66e438aad4b541c0cd8225085a46e54860d1"
-PROFILES = ("v021", "default", "prior_oneshot", "oneshot", "prior_compact", "compact")
-TARGETS = {
-    "x86_64-unknown-linux-gnu": ("portable-one-shot", "portable-c"),
-    "aarch64-unknown-linux-gnu": ("aarch64-one-shot", "aarch64-native-arith+fips202-v8a-scalar"),
-    "aarch64-apple-darwin": ("aarch64-one-shot", "aarch64-native-arith+fips202-v84a"),
-    "aarch64-unknown-linux-musl": ("portable-one-shot", "portable-c"),
-}
+PROFILES = ("v021", "default", "avx2", "oneshot", "avx2_compact", "compact")
+TARGETS = {"x86_64-unknown-linux-gnu": ("portable-one-shot", "portable-c")}
 CASES = {"keygen": (64, 1), "encap": (64, 1), "decap": (64, 1), "reuse": (32, 1),
          "fresh": (16, 1), **{f"batch_{n}": (max(2, 128 // n), n) for n in (1, 8, 32, 128)}}
 FILES = ("consumer.rs.in", "direct.inc", "compact.inc", "run.py")
@@ -57,7 +51,10 @@ def order(block):
 def profile(host, name):
     feature, path = TARGETS[host]
     features = []
-    if name.endswith(("oneshot", "compact")):
+    if name in ("avx2", "avx2_compact"):
+        features.append("linux-x86_64-avx2")
+        path = "x86_64-native-arith+fips202-avx2"
+    elif name in ("oneshot", "compact"):
         features.append(feature)
         path += "+qp-768-one-shot"
     if name.endswith("compact"):
@@ -126,7 +123,6 @@ def summarize(out):
     blocks = meta["blocks"]
     require(type(blocks) is int and blocks >= 12 and blocks % 12 == 0, "need full rotations")
     require(meta["baseline"]["commit"] == RELEASE, "wrong v0.2.1 baseline")
-    require(meta["control"]["commit"] == CONTROL, "wrong integration comparison")
     for name in PROFILES:
         features, provider = profile(meta["host"], name)
         row = meta["profiles"][name]
@@ -149,8 +145,8 @@ def summarize(out):
                 "candidate_median_ns", "median_saved_pct", "ref_outer_pct", "ref_inner_pct"])
     for ref, candidate in (("v021", "default"), ("v021", "oneshot"), ("default", "oneshot"),
                            ("v021", "compact"), ("default", "compact"), ("oneshot", "compact"),
-                           ("prior_oneshot", "oneshot"), ("prior_compact", "compact"),
-                           ("v021", "prior_oneshot"), ("v021", "prior_compact")):
+                           ("oneshot", "avx2"), ("compact", "avx2_compact"),
+                           ("v021", "avx2"), ("v021", "avx2_compact")):
         for case in CASES:
             pairs = [(median(values[b, ref, case]), median(values[b, candidate, case]))
                      for b in range(blocks)]
@@ -181,28 +177,22 @@ def run(args):
         baseline, candidate = work / "baseline", work / "candidate"
         old = stage(args.baseline, args.baseline_ref, baseline)
         require(old["commit"] == RELEASE, "expected Q-Periapt v0.2.1 release source")
-        parent = work / "control"
-        control = stage(args.control, "HEAD", parent)
-        require(control["commit"] == CONTROL, "wrong integration revision")
         new = stage(args.candidate, args.candidate_ref, candidate)
-        require(control["lock_sha256"] == new["lock_sha256"], "lock differs across optimization")
-        require(control["vendor_inventory_sha256"] == new["vendor_inventory_sha256"], "vendor changed")
         require(old["vendor_inventory_sha256"] == new["vendor_inventory_sha256"]
                 and old["vendor_files"] > 0, "vendor source inventories differ")
         rustc = output("rustc", "-vV", cwd=candidate)
         require(rustc == output("rustc", "-vV", cwd=baseline), "rustc mismatch")
         host = next(line[6:] for line in rustc.splitlines() if line.startswith("host: "))
         require(host in TARGETS, f"unsupported native SDK comparison host {host}")
-        meta = {"baseline": old, "control": control, "candidate": new, "host": host, "cpu": cpu_name(),
+        meta = {"baseline": old, "candidate": new, "host": host, "cpu": cpu_name(),
                 "rustc": rustc, "cargo": output("cargo", "-V", cwd=candidate),
                 "cc": output(os.environ.get("CC", "cc"), "--version"), "blocks": args.blocks,
                 "sources": {p: digest(HERE / p) for p in FILES}, "profiles": {}, "affinity": None}
-        require(output("rustc", "-vV", cwd=parent) == rustc, "control rustc mismatch")
         binaries = {}
         for name in PROFILES:
-            src = baseline if name == "v021" else parent if name.startswith("prior_") else candidate
+            src = baseline if name == "v021" else candidate
             binaries[name], meta["profiles"][name] = build(src, work, host, name)
-        for src, revision in ((baseline, old), (parent, control), (candidate, new)):
+        for src, revision in ((baseline, old), (candidate, new)):
             require(digest(src / "Cargo.lock") == revision["lock_sha256"], "lock changed")
         if hasattr(os, "sched_setaffinity"):
             cpu = min(os.sched_getaffinity(0))
@@ -238,7 +228,6 @@ def replay(out):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline", type=Path)
-    parser.add_argument("--control", type=Path)
     parser.add_argument("--baseline-ref", default="HEAD")
     parser.add_argument("--candidate", type=Path)
     parser.add_argument("--candidate-ref", default="HEAD")
@@ -249,8 +238,8 @@ def main():
     if args.replay:
         replay(args.replay)
     else:
-        if not (args.baseline and args.candidate and args.control and args.out):
-            parser.error("--baseline, --candidate, --control and --out are required")
+        if not (args.baseline and args.candidate and args.out):
+            parser.error("--baseline, --candidate, and --out are required")
         if args.blocks < 12 or args.blocks % 12:
             parser.error("--blocks must be a positive multiple of 12")
         run(args)

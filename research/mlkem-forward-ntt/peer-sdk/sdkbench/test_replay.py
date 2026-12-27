@@ -17,9 +17,9 @@ class Replay(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.out = Path(self.tmp.name)
-        meta = {"control":{"commit": MOD["CONTROL"]}, "baseline": {"commit": MOD["RELEASE"]}, "blocks": 12, "profiles": {}, "host": HOST}
+        meta = {"baseline": {"commit": MOD["RELEASE"]}, "blocks": 12, "profiles": {}, "host": HOST}
         self.rows = []
-        times = {"v021": 100, "default": 90, "prior_oneshot": 72, "prior_compact": 61, "oneshot": 70, "compact": 56}
+        times = {"v021": 100, "default": 90, "avx2": 72, "avx2_compact": 61, "oneshot": 70, "compact": 56}
         for b in range(12):
             for i, name in enumerate(MOD["order"](b)):
                 features, provider = MOD["profile"](HOST, name)
@@ -57,6 +57,13 @@ class Replay(unittest.TestCase):
         self.rows[2]["stdout"] = self.rows[2]["stdout"].replace("mlkem-native", "wrong")
         with self.assertRaises(ValueError):
             self.summary()
+
+    def test_native_is_distinct(self):
+        flags, active = MOD["profile"](HOST, "avx2_compact")
+        self.assertEqual(flags, ["linux-x86_64-avx2", "prepared-peer"])
+        self.assertEqual(active, "mlkem-native-2.1.0/x86_64-native-arith+fips202-avx2")
+        self.assertEqual(MOD["profile"](HOST, "oneshot")[0], ["portable-one-shot"])
+        self.assertEqual(MOD["profile"](HOST, "default")[0], [])
 
     def test_order(self):
         self.rows[0], self.rows[1] = self.rows[1], self.rows[0]
