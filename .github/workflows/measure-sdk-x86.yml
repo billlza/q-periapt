@@ -78,6 +78,7 @@ jobs:
         working-directory: candidate
         run: |
           set -euo pipefail
+          python3 -ISB "$PROVIDERS/test_verify.py"
           cpu=$(python3 -ISB -c 'import os; print(min(os.sched_getaffinity(0)))')
           taskset -c "$cpu" bash "$PROVIDERS/run.sh" --portable-one-shot
           dir="$RUNNER_TEMP/results/portable-one-shot"

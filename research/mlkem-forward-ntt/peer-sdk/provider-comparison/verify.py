@@ -3,7 +3,28 @@ import sys
 from pathlib import Path
 from statistics import median
 
+def normalize_libtest(lines, provider):
+    # With one available CPU libtest prints the test name before the first
+    # --nocapture line and its verdict after the last. Validate both layouts.
+    rows = [line for line in lines if line]
+    prefix = "test tests::comparison::compare_providers ... "
+    first, second = (f"BOUND,{seed},{provider}" for seed in (203040, 203041))
+    if (len(rows) != 453 or rows[0] != "running 1 test"
+            or not rows[-1].startswith("test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured;")):
+        raise ValueError("incomplete libtest report")
+    if (rows[1], rows[-2]) == (prefix + first, "ok"):
+        rows[1], rows[-2] = first, prefix + "ok"
+    if (rows[1], rows[226], rows[-2]) != (first, second, prefix + "ok"):
+        raise ValueError("provider or test verdict mismatch")
+    for seed, start in ((203040, 2), (203041, 227)):
+        for row in rows[start:start + 224]:
+            fields = row.split(",")
+            if len(fields) != 10 or fields[0] != "PAIR" or fields[2] != str(seed):
+                raise ValueError("wrong trial group")
+    return rows
+
 def replay(lines,provider):
+    lines = normalize_libtest(lines,provider)
     expected={"kem_rc":64,"direct_rc":32,"kem_lc":64,"direct_lc":32,
               "warm_rc":32,"compact_rc":32,"full_rc":32}
     if [x for x in lines if x.startswith('BOUND,')] != [f'BOUND,{s},{provider}' for s in (203040,203041)]:
