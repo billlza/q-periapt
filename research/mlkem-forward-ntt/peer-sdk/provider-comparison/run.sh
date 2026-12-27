@@ -5,7 +5,7 @@ dir=research/mlkem-forward-ntt/peer-sdk/provider-comparison
 root=$PWD
 temp=$(mktemp -d "${RUNNER_TEMP:?}/qp-providers.XXXXXX")
 ln -s "$root" "$temp/repo"
-python3 -ISB "$dir/stage.py" "$temp/fixture"
+(cd "$temp" && python3 -ISB "$root/$dir/stage.py")
 example=crates/q-periapt-sdk/examples/qp_receipt.rs
 mkdir -p "$(dirname "$example")"
 test ! -e "$example" && test ! -L "$example" || exit 1
@@ -48,7 +48,7 @@ PY
     shasum -a 256 "$bench" > "$out/comparison.sha256"
     "$bench" tests::comparison::compare_providers --exact --nocapture | tee "$out/pairs.log"
     shasum -a 256 -c "$out/comparison.sha256" "$out/release.sha256" "$out/inputs.sha256"
-    python3 -ISB "$dir/verify.py" "$out" "$mode" | tee "$out/summary.txt"
+    (cd "$out" && python3 -ISB "$root/$dir/verify.py" "$mode") | tee "$out/summary.txt"
     (cd "$out"; shasum -a 256 *.txt *.log *.sha256 > SHA256SUMS)
 done
 rm "$example"

@@ -2,6 +2,10 @@
 import hashlib, json
 from pathlib import Path
 import sys
+
+sys.path.append(str(Path(__file__).resolve().parents[4] / "artifact"))
+from evidence_io import read_regular_snapshot
+
 P = (1 << 255) - 19
 
 
@@ -22,9 +26,14 @@ def ladder(point, seed):
     return (a * pow(b, P-2, P) % P).to_bytes(32,"little")
 
 
+def fixture_log():
+    return read_regular_snapshot(Path("compact/verify.log"), maximum=1024**2,
+                                 label="Compact public fixtures").data.decode()
+
+
 def verify(log):
     rows = []
-    for line in Path(log).read_text().splitlines():
+    for line in log.splitlines():
         if not line.startswith("PUBLIC "):
             continue
         _, u, k, v = line.split()
@@ -38,4 +47,6 @@ def verify(log):
 
 
 if __name__=="__main__":
-    print(json.dumps(verify(sys.argv[1]),sort_keys=True))
+    if sys.argv[1:]:
+        raise SystemExit("run reference.py in the Compact results directory")
+    print(json.dumps(verify(fixture_log()), sort_keys=True))
