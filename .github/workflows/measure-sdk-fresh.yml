@@ -1,0 +1,118 @@
+name: Measure signed SDK setup and X25519 on matched Linux runners
+on:
+  push:
+    branches: ['performance/030-sdk-fresh-route-20261228']
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-24.04, cc: gcc, other: clang-18}
+          - {os: ubuntu-24.04, cc: clang-18, other: gcc}
+          - {os: ubuntu-22.04, cc: gcc, other: clang}
+          - {os: ubuntu-22.04, cc: clang, other: gcc}
+    env:
+      CC: ${{ matrix.cc }}
+      CARGO_HTTP_MULTIPLEXING: 'false'
+      CARGO_NET_RETRY: '6'
+      SDK_BENCH: research/mlkem-forward-ntt/peer-sdk/sdkbench
+      RUSTFLAGS: -D warnings
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          path: candidate
+          sparse-checkout: |
+            crates
+            ctstats
+            services
+            models
+            artifact
+            research/hqc-fips207-candidate
+            fuzz
+            research/continuity-identity-candidate
+            research/mlkem-forward-ntt/peer-sdk/sdkbench
+            .github/workflows
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          ref: 77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93
+          path: baseline
+          sparse-checkout: |
+            crates
+            ctstats
+            services
+            models
+            research/continuity-identity-candidate
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: rustfmt,clippy
+
+      - name: Check candidate sources and portable wire fixture
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C ../baseline rev-parse HEAD)" = 77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93
+          mkdir "$RUNNER_TEMP/results"
+          {
+            python3 -ISB "$SDK_BENCH/test_fresh.py"
+            python3 -ISB "$SDK_BENCH/test_replay.py"
+            cargo fmt --check -p q-periapt-backends -p q-periapt-sdk
+            cargo test --release --locked -p q-periapt-sdk --lib
+            cargo test --release --locked -p q-periapt-mlkem-native-sys --lib --features linux-x86_64-split
+            for f in linux-x86_64-split linux-x86_64-split,aws-lc-policy linux-x86_64-split,aws-lc-x25519; do
+              cargo test --release --locked -p q-periapt-sdk --lib --features "$f"
+            done
+            both=linux-x86_64-split,aws-lc-policy,aws-lc-x25519
+            cargo test --release --locked -p q-periapt-sdk --features "$both"
+            cargo test --release --locked -p q-periapt-sdk --features "$both,prepared-peer,sealed-operations"
+            cargo clippy --release --locked -p q-periapt-sdk --features "$both,prepared-peer,sealed-operations" --all-targets -- -D warnings
+          } 2>&1 | tee "$RUNNER_TEMP/results/sdk-checks.log"
+      - name: Compare six locked builds with both C compilers
+        working-directory: candidate
+        run: |
+          set -euo pipefail
+          for compiler in "$CC" "${{ matrix.other }}"; do
+            dir="$RUNNER_TEMP/results/$compiler"
+            CC="$compiler" python3 -ISB "$SDK_BENCH/fresh.py" --baseline ../baseline --out "$dir"
+            python3 -ISB "$SDK_BENCH/fresh.py" --replay "$dir" | diff -u "$dir/summary.csv" -
+            (cd "$dir" && sha256sum --check SHA256SUMS)
+          done
+          python3 -ISB - "$RUNNER_TEMP/results/$CC" "$RUNNER_TEMP/results/${{ matrix.other }}" <<'PYTHON'
+          import json, sys
+          from pathlib import Path
+          a, b = [json.loads((Path(p) / "metadata.json").read_text()) for p in sys.argv[1:]]
+          for key in ("cpu", "affinity", "baseline", "candidate", "rustc", "cargo", "blocks", "sources"):
+              if a[key] != b[key]:
+                  raise SystemExit("mismatched " + key)
+          if a["cc"] == b["cc"] or a["profiles"]["both"]["sha256"] == b["profiles"]["both"]["sha256"]:
+              raise SystemExit("missing independent compiler build")
+          PYTHON
+      - name: Check known answers and independent implementations
+        working-directory: candidate
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          cargo test --release --locked -p q-periapt-backends --lib \
+            --features linux-x86_64-split,aws-lc-policy,aws-lc-x25519 2>&1 | tee "$RUNNER_TEMP/results/backend-checks.log"
+      - name: Check development and frozen source profiles
+        if: ${{ !cancelled() && matrix.os == 'ubuntu-24.04' }}
+        working-directory: candidate
+        run: python3 -B artifact/test_mlkem_source_profiles.py
+      - name: Retain full and partial results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: sdk-fresh-${{ matrix.os }}-${{ matrix.cc }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/results
+          if-no-files-found: error
+          retention-days: 30

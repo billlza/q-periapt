@@ -201,6 +201,21 @@ fn x25519_byte_identical_to_independent_orion() {
         X25519.decapsulate(a, &ct, &mut ss_dec).unwrap();
         assert_eq!(ss_dec, ss, "x25519 decaps != encaps @ {ctr}");
         assert_eq!(ss_dec, orion_dh(a, &ct), "x25519 decaps diverged @ {ctr}");
+        #[cfg(feature = "aws-lc-x25519")]
+        {
+            use crate::AwsLcX25519;
+            assert_eq!(AwsLcX25519::public_key(a.try_into().unwrap()).unwrap(), pk);
+            let mut wire = [0; 32];
+            let mut sent = [0; 32];
+            let mut received = [0; 32];
+            AwsLcX25519
+                .encapsulate(&pk, eph, &mut wire, &mut sent)
+                .unwrap();
+            AwsLcX25519.decapsulate(a, &ct, &mut received).unwrap();
+            assert_eq!(wire, ct);
+            assert_eq!(sent, ss);
+            assert_eq!(received, ss_dec);
+        }
     }
 }
 
@@ -229,6 +244,16 @@ fn x25519_rfc7748_diffie_hellman_kat() {
     let mut ss2 = [0u8; SHARED_SECRET_LEN];
     X25519.decapsulate(&b_priv, &a_pub, &mut ss2).unwrap();
     assert_eq!(ss2, k, "RFC 7748 K (Bob·A)");
+    #[cfg(feature = "aws-lc-x25519")]
+    {
+        use crate::AwsLcX25519;
+        assert_eq!(AwsLcX25519::public_key(&a_priv).unwrap(), a_pub);
+        let mut actual = [0; 32];
+        AwsLcX25519
+            .decapsulate(&b_priv, &a_pub, &mut actual)
+            .unwrap();
+        assert_eq!(actual, k);
+    }
 }
 
 /// Full hybrid CompatXWing chain over the X-Wing seed-dk key format: our `HybridKem`
@@ -402,6 +427,12 @@ fn ml_dsa_65_byte_identical_to_independent_rustcrypto() {
         // --- tampering is rejected ---
         let mut bad = sig;
         bad[100] ^= 1;
+        #[cfg(feature = "aws-lc-policy")]
+        {
+            use crate::AwsLcPolicyVerifier;
+            AwsLcPolicyVerifier.verify(&vk, msg, &sig_rc).unwrap();
+            assert!(AwsLcPolicyVerifier.verify(&vk, msg, &bad).is_err());
+        }
         assert!(
             MlDsa65.verify(&vk, msg, &bad).is_err(),
             "tampered sig accepted @ {ctr}"

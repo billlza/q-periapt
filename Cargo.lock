@@ -1508,6 +1508,7 @@ dependencies = [
 name = "q-periapt-backends"
 version = "0.2.1"
 dependencies = [
+ "aws-lc-rs",
  "criterion",
  "fips204",
  "fips205",

@@ -14,7 +14,7 @@ use crate::{
     check_context, reserve, Ciphertext, Error, HybridKey, KeyLease, KeyMaterial, PublicKey,
     Runtime, SharedSecret,
 };
-use q_periapt_backends::{ExpandedKeyImportError, MlKem768, ML_KEM_768_SK_LEN, X25519};
+use q_periapt_backends::{ExpandedKeyImportError, MlKem768, ML_KEM_768_SK_LEN};
 use q_periapt_core::ZeroizingBytes;
 use q_periapt_kem::{PqCiphertext, TradCiphertext, TradPublicKey, TradSecretKey};
 use std::sync::Arc;
@@ -192,7 +192,7 @@ pub(super) fn import_with(
     )?;
     let public = PublicKey {
         pq: *pq.encapsulation_key(),
-        traditional: X25519::public_key(scalar.as_bytes()),
+        traditional: crate::x25519_public(scalar.as_bytes())?,
     };
     Ok(HybridKey {
         material: Some(KeyMaterial {

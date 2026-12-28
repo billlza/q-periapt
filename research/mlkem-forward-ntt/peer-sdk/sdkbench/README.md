@@ -38,3 +38,42 @@ same worker under the other C compiler. Compare the within-block ratios in
 `sdk` and `sdk-other` separately. Compiler runs are sequential, so their
 absolute times do not form interleaved pairs. The provider benchmark uses
 only the primary compiler. Check the CPU flags on every worker.
+
+## Isolating signed SDK startup and X25519
+
+The experimental Linux GNU build accepts two independent Cargo features on
+q-periapt-sdk. `aws-lc-policy` verifies each signed policy with the ML-DSA-65
+verifier from aws-lc-rs 1.19.0. The signed message, trusted state comparisons,
+revocation checks and signer stay unchanged. No verification result is cached.
+`aws-lc-x25519` selects the same library for ordinary X25519 operations and
+public-key derivation. Optional Compact and Full tables keep their own shared
+point multiplication. The features are off by default. Each provider reports
+errors directly. These experiments introduce a native dependency for the
+selected Rust SDK builds. Include executable size and packaging checks in any
+decision to promote them.
+
+Run on an AVX2-capable Linux x86-64 GNU host. Use clean Git checkouts of this
+branch and v0.2.1 at 77b2b6b6. Output directories must be new.
+
+```sh
+bench=research/mlkem-forward-ntt/peer-sdk/sdkbench
+python3 -ISB "$bench/test_fresh.py"
+CC=gcc python3 -ISB "$bench/fresh.py" --baseline ../baseline --out ../fresh-gcc
+python3 -ISB "$bench/fresh.py" --replay ../fresh-gcc
+```
+
+The six profiles are v0.2.1 default, current default, current split, and
+split with either or both features. Every block rotates and mirrors six
+processes on a pinned logical CPU. A positive paired median is time saved.
+Compare split to both for the incremental effect. The old-release comparison
+includes the dispatch and dependency changes. Report the two order medians
+and wins separately when the effect is small.
+
+The standalone verifier receives the preframed signed message. Runtime includes
+framing, verification, parsing, monotonic checks when supplied, suite resolution,
+allocation and drop. The fixture supplies no previous state. The X25519 public
+microbenchmark uses a fixed test scalar. SDK key generation and encapsulation
+always use platform randomness. Reuse covers encoding, decoding, encapsulation,
+decapsulation, export and agreement. Fresh constructs a new verified Runtime
+and generates a key before that entire exchange. It measures warmed code in
+one process and excludes process startup, signing and storage I/O.

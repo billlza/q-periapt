@@ -14,6 +14,8 @@ readme = "README.md"
 workspace = true
 
 [features]
+aws-lc-policy = ["dep:aws-lc-rs"]
+aws-lc-x25519 = ["dep:aws-lc-rs"]
 portable-one-shot = ["q-periapt-mlkem-native-sys/portable-one-shot"]
 aarch64-one-shot = ["q-periapt-mlkem-native-sys/aarch64-one-shot"]
 default = []
@@ -28,6 +30,8 @@ linux-x86_64-avx512 = ["q-periapt-mlkem-native-sys/linux-x86_64-avx512"]
 slh-dsa = ["dep:fips205", "dep:rand_core"]
 
 [dependencies]
+# Optional SDK experiments use the same exact version already in the TLS lock graph.
+aws-lc-rs = { version = "=1.19.0", optional = true, default-features = false, features = ["aws-lc-sys", "alloc"] }
 q-periapt-core = { version = "=0.2.1", path = "../q-periapt-core" }
 q-periapt-sig = { version = "=0.2.1", path = "../q-periapt-sig" }
 # FIPS 203 ML-KEM through the repository-vendored, target-selected mlkem-native

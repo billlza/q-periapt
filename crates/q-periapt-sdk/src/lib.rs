@@ -26,9 +26,17 @@ pub mod expert;
 mod policy_update;
 pub use policy_update::{OwnedPolicyUpdate, PolicyOwner, PolicyUpdate};
 
+#[cfg(feature = "aws-lc-policy")]
+use q_periapt_backends::AwsLcPolicyVerifier as PolicyVerifier;
+#[cfg(feature = "aws-lc-x25519")]
+use q_periapt_backends::AwsLcX25519 as X25519;
+#[cfg(not(feature = "aws-lc-policy"))]
+use q_periapt_backends::MlDsa65 as PolicyVerifier;
+#[cfg(not(feature = "aws-lc-x25519"))]
+use q_periapt_backends::X25519;
 use q_periapt_backends::{
-    MlDsa65, MlKem768, PreparedMlKem768Key, DEFAULT_SUITE_ID, ML_DSA_65_SIG_LEN, ML_DSA_65_VK_LEN,
-    ML_KEM_768_CT_LEN, ML_KEM_768_KEYGEN_SEED_LEN, ML_KEM_768_PK_LEN, X25519,
+    MlKem768, PreparedMlKem768Key, DEFAULT_SUITE_ID, ML_DSA_65_SIG_LEN, ML_DSA_65_VK_LEN,
+    ML_KEM_768_CT_LEN, ML_KEM_768_KEYGEN_SEED_LEN, ML_KEM_768_PK_LEN,
 };
 use q_periapt_core::{Profile, Secret, ZeroizingBytes, MAX_APPLICATION_CONTEXT_BYTES};
 use q_periapt_kem::{HybridKem, PqCiphertext, TradCiphertext, TradPublicKey, TradSecretKey};
@@ -279,6 +287,16 @@ impl State {
     }
 }
 
+#[cfg(not(feature = "aws-lc-x25519"))]
+fn x25519_public(scalar: &[u8; 32]) -> Result<[u8; 32], q_periapt_core::Error> {
+    Ok(X25519::public_key(scalar))
+}
+
+#[cfg(feature = "aws-lc-x25519")]
+fn x25519_public(scalar: &[u8; 32]) -> Result<[u8; 32], q_periapt_core::Error> {
+    X25519::public_key(scalar)
+}
+
 /// Immutable verified configuration and resource/lifecycle owner.
 /// No constructor accepts an unsigned policy or a 40-byte decision.
 pub struct Runtime {
@@ -327,9 +345,14 @@ impl Runtime {
         {
             return Err(Error::InvalidLimits);
         }
-        let policy =
-            Policy::load_signed_monotonic(&MlDsa65, trust_root, toml, signature, last_trusted)
-                .map_err(|_| Error::PolicyDenied)?;
+        let policy = Policy::load_signed_monotonic(
+            &PolicyVerifier,
+            trust_root,
+            toml,
+            signature,
+            last_trusted,
+        )
+        .map_err(|_| Error::PolicyDenied)?;
         let configuration = match policy.resolve_suite(&[HybridSuite::MlKem768X25519]) {
             Ok(decision) if decision.resolved().profile() == Profile::ContextBound => {
                 Configuration::Enabled(decision)
@@ -410,7 +433,7 @@ impl Runtime {
         let pq = MlKem768::prepare(seed.as_bytes())?;
         let public = PublicKey {
             pq: *pq.encapsulation_key(),
-            traditional: X25519::public_key(traditional.as_bytes()),
+            traditional: x25519_public(traditional.as_bytes())?,
         };
         Ok(HybridKey {
             material: Some(KeyMaterial {
@@ -792,7 +815,7 @@ mod prepared {
             if *shared == MontgomeryPoint::default() {
                 return Err(CoreError::InvalidKeyShare);
             }
-            ct.copy_from_slice(&X25519::public_key(scalar));
+            ct.copy_from_slice(&x25519_public(scalar)?);
             ss.copy_from_slice(shared.as_bytes());
             Ok(())
         }

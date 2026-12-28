@@ -50,6 +50,13 @@ pub mod prepared_peer {
     pub use q_periapt_mlkem_native_sys::{Error as NativeError, PreparedPublicKey768};
 }
 
+#[cfg(any(feature = "aws-lc-policy", feature = "aws-lc-x25519"))]
+mod aws_lc;
+#[cfg(feature = "aws-lc-policy")]
+pub use aws_lc::AwsLcPolicyVerifier;
+#[cfg(feature = "aws-lc-x25519")]
+pub use aws_lc::AwsLcX25519;
+
 mod contextbound_key;
 pub use contextbound_key::{ExpandedKeyImportError, PreparedMlKem768Key};
 mod streaming_sha3;

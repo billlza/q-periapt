@@ -1,5 +1,5 @@
 use super::*;
-use q_periapt_backends::{Sha3_256Xof, ML_DSA_65_SIG_LEN};
+use q_periapt_backends::{MlDsa65, Sha3_256Xof, ML_DSA_65_SIG_LEN, X25519};
 use q_periapt_core::{encode_policy_bound_context, policy_bound_context_len};
 use q_periapt_policy::policy_signature_message;
 use q_periapt_sig::Signer;
@@ -1806,5 +1806,79 @@ fn prepared_peer_measurements() {
                 left.0, right.0
             );
         }
+    }
+}
+
+#[test]
+fn contextbound_bytes_match_portable_sdk_fixture() -> Result<(), Error> {
+    // The default Linux x86-64 SDK at db9ba902 supplies one answer for every
+    // profile. Comparing two operations in the same build alone would miss
+    // a provider changing both ends of the exchange in the same way.
+    let rt = runtime(Limits::default());
+    let mut digest = Sha256::new();
+    for (seed, len) in [
+        (17, 0),
+        (29, 135),
+        (41, 136),
+        (53, 137),
+        (65, MAX_APPLICATION_CONTEXT_BYTES),
+    ] {
+        let key = rt.generate_with(coins(seed))?;
+        let public = key.public_key()?.to_vec();
+        let peer = PublicKey::from_bytes(&public)?;
+        let context = vec![seed; len];
+        let sent = rt.encapsulate_with(&peer, &context, coins(seed + 80))?;
+        let wire = sent.ciphertext.to_vec();
+        let received = key.decapsulate(&Ciphertext::from_bytes(&wire)?, &context)?;
+        let shared = bytes(&sent.secret);
+        assert!(bytes(&received).as_bytes() == shared.as_bytes());
+        digest.update(public);
+        digest.update(wire);
+        digest.update(shared.as_bytes());
+    }
+    let observed: [u8; 32] = digest.finalize().into();
+    assert_eq!(
+        observed,
+        [
+            0x58, 0x1d, 0xae, 0xc4, 0x65, 0x30, 0x91, 0xfb, 0xb7, 0xbe, 0xf3, 0xa4, 0xf4, 0x95,
+            0xc5, 0xdf, 0x1c, 0xc6, 0x2c, 0x28, 0x57, 0xc8, 0x4d, 0x67, 0x70, 0xcc, 0x58, 0xeb,
+            0xf5, 0xad, 0x47, 0x4c
+        ]
+    );
+    Ok(())
+}
+
+#[test]
+fn reapplying_policy_rechecks_signature_and_root_bytes_in_reused_buffers() {
+    let (policy, signature, root) = fixture();
+    let (_, other_root) = MlDsa65::generate([43; 32]);
+    let (_, other_signature) = signed_update(2, 43, "");
+    let mut pin = root.clone();
+    let mut signed = signature.clone();
+    let current = runtime(Limits::default()).trusted_state();
+
+    // A host can refill the same buffers when switching between pinned roots.
+    // Only root A has a previously persisted state in this sequence.
+    let malformed = vec![0xff; ML_DSA_65_SIG_LEN];
+    let prior = Some(&current);
+    let denied = Err(Error::PolicyDenied);
+    for (key, sig, previous, expected) in [
+        (root.as_slice(), signature, prior, Ok(current)),
+        (root, &malformed, prior, denied),
+        (root, &other_signature, prior, denied),
+        (&other_root, &other_signature, None, Ok(current)),
+        (&other_root, signature, None, denied),
+        (root, signature, prior, Ok(current)),
+    ] {
+        pin.copy_from_slice(key);
+        signed.copy_from_slice(sig);
+        let reference = Policy::load_signed_monotonic(&MlDsa65, &pin, policy, &signed, previous)
+            .map(|verified| verified.trusted_state())
+            .map_err(|_| Error::PolicyDenied);
+        let actual =
+            Runtime::from_signed_policy(policy, &signed, &pin, previous, Limits::default())
+                .map(|rt| rt.trusted_state());
+        assert_eq!(reference, expected);
+        assert_eq!(actual, reference);
     }
 }
