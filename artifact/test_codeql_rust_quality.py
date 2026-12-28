@@ -1595,6 +1595,8 @@ class CodeQLRustQualityTests(unittest.TestCase):
             "crates/q-periapt-sdk-wasm/src/lib.rs",
             "crates/q-periapt-host-store/src/lib.rs",
             "crates/q-periapt-ffi/src/sdk.rs",
+            "crates/q-periapt-ffi/src/sdk/registry/tests.rs",
+            "crates/q-periapt-ffi/examples/sdk_registry_perf.rs",
             "bindings/rust/SDKPackageConsumer/src/lib.rs",
             "bindings/c/ContinuityPackageConsumer/tests/enrollment/witness_credential_renewal.rs",
             "bindings/c/ContinuityPackageConsumer/tests/enrollment/witness_policy_expiry.rs",
@@ -1766,8 +1768,8 @@ class CodeQLRustQualityTests(unittest.TestCase):
         tracked = codeql_rust_quality.tracked_rust_paths()
         pinned = codeql_rust_quality.pinned_archive_sources()
         self.assertEqual(len(pinned), 68)
-        self.assertEqual(len(tracked - pinned.keys()), 1198)
-        self.assertEqual(len(tracked), 1266)
+        self.assertEqual(len(tracked - pinned.keys()), 1200)
+        self.assertEqual(len(tracked), 1268)
         umask_test = "services/q-periapt-policy-agent/tests/private_file_umask.rs"
         self.assertIn(umask_test, tracked)
         self.assertEqual(codeql_rust_quality.validate_archive_inventory(codeql_rust_quality.REPOSITORY_ROOT, tracked), frozenset(pinned))
