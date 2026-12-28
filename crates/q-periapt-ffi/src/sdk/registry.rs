@@ -157,6 +157,14 @@ impl<const N: usize> Table<N> {
                 .is_some_and(|(object, _)| object.is_runtime())
     }
 
+    fn checked_live(&self, handle: u64) -> StatusResult<(&Object, u64)> {
+        let (object, parent) = self.live(handle).ok_or(Q_PERIAPT_ERR_CLOSED)?;
+        if !self.parent_live(parent) {
+            return Err(Q_PERIAPT_ERR_CLOSED);
+        }
+        Ok((object, parent))
+    }
+
     fn vacancy(&self) -> Option<usize> {
         // In a packed table the next slot is known, including the full case.
         let candidates = self.slots.get(self.search..self.end)?;
@@ -239,11 +247,17 @@ impl<const N: usize> Registry<N> {
     }
     pub(super) fn get(&self, handle: u64) -> StatusResult<(Object, u64)> {
         let table = self.lock()?;
-        let (object, parent) = table.live(handle).ok_or(Q_PERIAPT_ERR_CLOSED)?;
-        if !table.parent_live(parent) {
-            return Err(Q_PERIAPT_ERR_CLOSED);
-        }
+        let (object, parent) = table.checked_live(handle)?;
         Ok((object.clone(), parent))
+    }
+
+    // Check type and owner before cloning just the key lease. Readers still
+    // acquire the key lock only after releasing the registry mutex.
+    pub(super) fn key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
+        match self.lock()?.checked_live(handle)? {
+            (Object::Key(key), _) => Ok(Arc::clone(key)),
+            _ => Err(Q_PERIAPT_ERR_CLOSED),
+        }
     }
 
     /// Reuse the candidate's already reserved slot under a different, previously

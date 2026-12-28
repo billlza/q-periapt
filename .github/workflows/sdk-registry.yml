@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - .github/workflows/sdk-registry.yml
+      - crates/q-periapt-ffi/src/sdk.rs
       - crates/q-periapt-ffi/src/sdk/registry.rs
       - crates/q-periapt-ffi/src/sdk/registry/**
       - crates/q-periapt-ffi/examples/sdk_registry_perf.rs
@@ -95,6 +96,41 @@ jobs:
               "$bin" > "registry-results/$block-$i-$side.tsv"
             done
           done
+      - name: Report per-operation medians and paired elapsed reductions
+        shell: bash
+        run: |
+          python3 -I -S - <<'PY' | tee registry-results/paired.txt
+          from pathlib import Path
+          import csv, statistics as st
+          p=Path("registry-results");N=32
+          blocks=[]
+          for k in range(N):
+              order='ABBA' if k%2==0 else 'BAAB'
+              group=[]
+              for i,side in enumerate(order):
+                  with (p/f'{k}-{i}-{side}.tsv').open() as f:
+                      rows=list(csv.DictReader(f,delimiter='\t'))
+                  assert len(rows)==8 and [int(x["children"]) for x in rows]==[0,1,2,16,128,512,1023,1]
+                  case={}
+                  for r in rows:
+                      n=int(r['children'])
+                      assert int(r['repeats'])==(16 if n<=2 else 1)
+                      assert int(r['public_reads'])==(2048*int(r['repeats']) if r['layout']=='dense' and n in (1,128,1023) else 0)
+                      for m in ('parent_close_ns','child_close_ns','generate_ns','public_ns'):
+                          val=int(r[m])
+                          if m=='public_ns' and not int(r['public_reads']):continue
+                          if m in ('child_close_ns','generate_ns') and (n==0 or r['layout']=='sparse'):continue
+                          assert val>0
+                          case[(r['layout'],n,m)]=val/int(r['public_reads'] if m=='public_ns' else r['repeats'])
+                  group.append(case)
+              blocks.append([group[i] for i in ([0,3,1,2] if k%2==0 else [1,2,0,3])])
+          med=st.median
+          for key in blocks[0][0]:
+              a=[x[key] for b in blocks for x in b[:2]]; b=[x[key] for b in blocks for x in b[2:]]
+              d=[100*(1-sum(b[k:k+2])/sum(a[k:k+2])) for k in range(0,2*N,2)]
+              q=lambda x:st.quantiles(x,n=100,method='inclusive')[94]
+              print('%s %4d %-16s %11.2f %11.2f | %6.2f%%   %6.2f%%   %6.2f%% | %2d/%d | p95 %8.1f %8.1f'%(*key,med(a),med(b),med(d),med(d[::2]),med(d[1::2]),sum(x>0 for x in d),N,q(a),q(b)))
+          PY
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

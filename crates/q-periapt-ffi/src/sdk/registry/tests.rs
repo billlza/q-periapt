@@ -62,6 +62,8 @@ fn child_drain_allows_explicit_close_and_slot_reuse_while_a_lease_is_held() {
         }
         assert_eq!(registry.close(blocked), Err(Q_PERIAPT_ERR_CLOSED));
         assert!(matches!(registry.get(last), Err(Q_PERIAPT_ERR_CLOSED)));
+        assert!(matches!(registry.key(last), Err(Q_PERIAPT_ERR_CLOSED)));
+        assert!(registry.key(sibling).is_ok());
         assert_eq!(registry.close(explicit), Ok(()));
         assert_eq!(pending.publish(), Err(Q_PERIAPT_ERR_CLOSED));
         // Fill holes behind and ahead of the cursor with unrelated children.

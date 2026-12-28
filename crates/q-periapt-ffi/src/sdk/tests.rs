@@ -707,6 +707,43 @@ fn bounds_aliases_and_panics_do_not_publish_success_fragments() {
 }
 
 #[test]
+fn public_key_export_checks_shape_and_erases_failures_before_and_after_writing() {
+    let _tests = TESTS.lock().expect("serial test guard");
+    let runtime = create();
+    let mut bytes = [0xa5; sdk::PUBLIC_KEY_LEN];
+    // SAFETY: the short output is writable and must be rejected before lookup.
+    assert_eq!(
+        unsafe { q_periapt_sdk_key_public(runtime, out(&mut bytes[1..])) },
+        Q_PERIAPT_ERR_LENGTH
+    );
+    assert_eq!(bytes, [0xa5; sdk::PUBLIC_KEY_LEN]);
+    // SAFETY: full output, wrong handle type. No public bytes were written.
+    assert_eq!(
+        unsafe { q_periapt_sdk_key_public(runtime, out(&mut bytes)) },
+        Q_PERIAPT_ERR_CLOSED
+    );
+    assert_eq!(bytes, [0; sdk::PUBLIC_KEY_LEN]);
+
+    let output = out(&mut bytes);
+    // SAFETY: valid complete output with no inputs. Inject an unwind after
+    // the full raw write to exercise cleanup before a successful commit.
+    let status = unsafe {
+        execute_with_mode(
+            [],
+            [(output, sdk::PUBLIC_KEY_LEN)],
+            CallMode::PublicKey,
+            || {
+                write(output, &[0x33; sdk::PUBLIC_KEY_LEN])?;
+                std::panic::resume_unwind(Box::new("injected failure after public key export"))
+            },
+        )
+    };
+    assert_eq!(status, Q_PERIAPT_ERR_PANIC);
+    assert_eq!(bytes, [0; sdk::PUBLIC_KEY_LEN]);
+    assert_eq!(q_periapt_sdk_close(runtime), 0);
+}
+
+#[test]
 fn global_call_budget_is_bounded_and_disposal_remains_available() {
     let _tests = TESTS.lock().expect("serial test guard");
     let runtime = create();
@@ -720,6 +757,13 @@ fn global_call_budget_is_bounded_and_disposal_remains_available() {
         Q_PERIAPT_ERR_RESOURCE_LIMIT
     );
     assert_eq!(key, 0);
+    let mut public = [0xa5; sdk::PUBLIC_KEY_LEN];
+    // SAFETY: admission rejection precedes handle lookup and any public write.
+    assert_eq!(
+        unsafe { q_periapt_sdk_key_public(runtime, out(&mut public)) },
+        Q_PERIAPT_ERR_RESOURCE_LIMIT
+    );
+    assert_eq!(public, [0; sdk::PUBLIC_KEY_LEN]);
     assert_eq!(q_periapt_sdk_close(runtime), 0);
     drop(leases);
     let replacement = create();
