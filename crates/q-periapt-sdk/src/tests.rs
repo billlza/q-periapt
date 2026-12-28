@@ -1068,6 +1068,52 @@ fn implicit_rejection_and_public_failure_semantics_are_preserved() {
 }
 
 #[test]
+fn keygen_draw_matches_the_two_reserved_segments_and_checks_quota_first() {
+    let owner = runtime(Limits {
+        max_live_keys: 1,
+        max_in_flight: 1,
+    });
+    let failed = owner.generate_from_entropy(|out| {
+        assert_eq!(out.len(), 96);
+        out.fill(0xaa);
+        Err(Error::Entropy)
+    });
+    assert!(matches!(failed, Err(Error::Entropy)));
+    let key = owner
+        .generate_from_entropy(|out| {
+            assert_eq!(out.len(), 96);
+            let (seed, scalar) = out.split_at_mut(64);
+            seed.fill(7);
+            scalar.fill(8);
+            Ok(())
+        })
+        .expect("quota recovered");
+    let mut calls = 0;
+    let denied = owner.generate_from_entropy(|_| {
+        calls += 1;
+        Err(Error::Entropy)
+    });
+    assert!(matches!(denied, Err(Error::ResourceLimit)));
+    assert_eq!(calls, 0);
+    let public = key.public_key().expect("open").to_bytes();
+    let private = expert::export_expanded(&key).expect("test key");
+    drop(key);
+
+    let mut segments = Vec::new();
+    let mut rng = coins(7);
+    let replay = owner
+        .generate_with(|out| {
+            segments.push(out.len());
+            rng(out)
+        })
+        .expect("two segments");
+    assert_eq!(segments, [64, 32]);
+    assert_eq!(replay.public_key().expect("open").to_bytes(), public);
+    let replay_private = expert::export_expanded(&replay).expect("replayed test key");
+    assert!(private.as_bytes() == replay_private.as_bytes());
+}
+
+#[test]
 fn entropy_failure_returns_quota_and_never_publishes_a_key_or_result() {
     let runtime = runtime(Limits {
         max_live_keys: 1,
@@ -1881,4 +1927,106 @@ fn reapplying_policy_rechecks_signature_and_root_bytes_in_reused_buffers() {
         assert_eq!(reference, expected);
         assert_eq!(actual, reference);
     }
+}
+
+#[test]
+fn prepared_root_revalidates_policy_and_keeps_independent_runtime_state() -> Result<(), Error> {
+    use q_periapt_sig::Verifier;
+    let (policy, signature, root) = fixture();
+    let limits = Limits::default();
+    let (_, foreign) = MlDsa65::generate([99; 32]);
+    assert!(matches!(
+        PreparedPolicyRoot::new(root.get(1..).expect("nonempty fixture")),
+        Err(Error::InvalidLength)
+    ));
+    let parsed = ParsedVerifier::new(root)?;
+    let message = policy_signature_message(policy);
+    parsed.verify(root, &message, signature)?;
+    assert!(parsed.verify(&foreign, &message, signature).is_err());
+    assert_eq!(
+        parsed.verify(
+            root,
+            &message,
+            signature.get(1..).expect("nonempty fixture")
+        ),
+        Err(q_periapt_core::Error::InvalidLength)
+    );
+
+    let mut input = root.clone();
+    let pin = PreparedPolicyRoot::new(&input)?;
+    input.copy_from_slice(&foreign);
+    let raw = runtime(limits);
+    let a = pin.verify_policy(policy, signature, Some(&raw.trusted_state()), limits)?;
+    assert_eq!(a.policy_binding()?, raw.policy_binding()?);
+    let b = pin.clone().verify_policy(policy, signature, None, limits)?;
+    let mut invalid = signature.clone();
+    *invalid.first_mut().expect("signature byte") ^= 1;
+    let (different, alternate) = signed_update(2, 42, "# same version, different bytes");
+    let (newer, sig3) = signed_update(3, 42, "");
+    let (_, wrong) = signed_update(2, 99, "");
+    for (text, sig) in [
+        (policy, &invalid),
+        (policy, &wrong),
+        (&different, signature),
+        (&different, &alternate),
+    ] {
+        assert!(matches!(
+            pin.verify_policy(text, sig, Some(&a.trusted_state()), limits),
+            Err(Error::PolicyDenied)
+        ));
+    }
+    assert!(matches!(
+        pin.verify_policy(
+            policy,
+            invalid.get(1..).expect("nonempty fixture"),
+            None,
+            limits
+        ),
+        Err(Error::InvalidLength)
+    ));
+    assert!(matches!(
+        pin.verify_policy(
+            policy,
+            signature,
+            None,
+            Limits {
+                max_live_keys: 0,
+                ..limits
+            }
+        ),
+        Err(Error::InvalidLimits)
+    ));
+    let updated = a
+        .prepare_policy_update(&newer, &sig3)?
+        .activate_after_persist()?;
+    assert_eq!(a.is_enabled(), Err(Error::Closed));
+    assert!(b.is_enabled()?);
+    assert_eq!(
+        updated.policy_binding()?,
+        Runtime::from_signed_policy(&newer, &sig3, root, None, limits)?.policy_binding()?
+    );
+    assert!(matches!(
+        pin.verify_policy(policy, signature, Some(&updated.trusted_state()), limits),
+        Err(Error::PolicyDenied)
+    ));
+    Ok(())
+}
+
+#[test]
+fn prepared_root_supports_independent_concurrent_verification() -> Result<(), Error> {
+    let (policy, signature, root) = fixture();
+    let pin = PreparedPolicyRoot::new(root)?;
+    let reference = runtime(Limits::default()).policy_binding()?;
+    std::thread::scope(|scope| {
+        for _ in 0..4 {
+            scope.spawn(|| {
+                let rt = pin
+                    .verify_policy(policy, signature, None, Limits::default())
+                    .expect("valid");
+                assert_eq!(rt.policy_binding(), Ok(reference));
+                rt.close();
+            });
+        }
+    });
+    Ok(())
 }

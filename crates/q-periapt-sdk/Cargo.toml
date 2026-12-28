@@ -15,6 +15,7 @@ publish = ["crates-io"]
 workspace = true
 
 [features]
+aws-lc-sdk = ["aws-lc-policy", "aws-lc-x25519"]
 aws-lc-policy = ["q-periapt-backends/aws-lc-policy"]
 aws-lc-x25519 = ["q-periapt-backends/aws-lc-x25519"]
 portable-one-shot = ["q-periapt-backends/portable-one-shot"]

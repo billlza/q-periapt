@@ -606,7 +606,13 @@ impl PolicyStore {
         trust: &PolicyRecoveryTrust,
         limits: Limits,
     ) -> Result<Self, StoreError> {
-        Self::open_inner(path, &trust.initial, RecoveryOpen::Required(trust), limits)
+        Self::open_inner(
+            path,
+            &trust.initial,
+            RecoveryOpen::Required(trust),
+            limits,
+            None,
+        )
     }
 
     /// Compare this already-open store's authenticated initial recovery image
@@ -660,6 +666,7 @@ impl PolicyStore {
                 signature: enrollment_signature,
             },
             limits,
+            None,
         )
     }
 
@@ -674,15 +681,13 @@ impl PolicyStore {
         signature: &[u8],
         limits: Limits,
     ) -> Result<Self, StoreError> {
-        let mut store = Self::open_recoverable(path, trust, limits)?;
-        let active = store.active.as_ref().ok_or(StoreError::Closed)?;
-        let previous = active.owner.trusted_state();
-        let requested =
-            Runtime::from_signed_policy(policy, signature, &active.root, Some(&previous), limits)?;
-        if requested.trusted_state() != previous {
-            store.replace_policy(previous, policy, signature)?;
-        }
-        Ok(store)
+        Self::open_inner(
+            path,
+            &trust.initial,
+            RecoveryOpen::Required(trust),
+            limits,
+            Some((policy, signature)),
+        )
     }
 
     /// Build an exact request without reserving authority, changing state, or

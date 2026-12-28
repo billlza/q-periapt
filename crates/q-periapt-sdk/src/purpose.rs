@@ -142,7 +142,7 @@ impl SharedSecret {
         let bytes = derive(
             secret.as_bytes(),
             &self.state.configuration.trusted_state().encode(),
-            &self.state.trust_root_digest,
+            &self.state.trust_root.digest,
             purpose,
             protocol_label,
             context,

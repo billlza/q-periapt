@@ -1,0 +1,89 @@
+name: Signed SDK performance
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/signed-sdk.yml
+      - crates/q-periapt-sdk/**
+      - crates/q-periapt-backends/src/aws_lc.rs
+      - crates/q-periapt-backends/src/mldsa.rs
+      - crates/q-periapt-core/src/lib.rs
+      - crates/q-periapt-ffi/Cargo.toml
+      - crates/q-periapt-host-store/src/policy*
+      - crates/q-periapt-host-store/src/policy/**
+      - research/mlkem-forward-ntt/peer-sdk/sdkbench/owned.*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: signed-sdk-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    env:
+      RUSTFLAGS: "-D warnings"
+      CARGO_NET_RETRY: "10"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: main
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout: |
+            .cargo
+            crates
+            ctstats
+            models
+            services
+            tests
+            bindings/c
+            research/continuity-identity-candidate
+            research/continuity-whole-kem-reference
+            research/continuity-spqr-reference
+            research/hqc-fips207-candidate
+            research/mlkem-forward-ntt/peer-sdk/sdkbench
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
+        with:
+          toolchain: 1.98.1
+      - name: Test the owned providers and host policy lifecycle
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo test --locked --release -p q-periapt-core -p q-periapt-sdk --lib
+          cargo test --locked --release -p q-periapt-sdk -p q-periapt-ffi -p q-periapt-host-store \
+            --features q-periapt-sdk/aws-lc-sdk,q-periapt-ffi/aws-lc-sdk --lib
+      - name: Compare matched signed operations and replay all records
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^1)" = "$BASE"
+          test "$(git rev-parse HEAD^2)" = "$HEAD_SHA"
+          git worktree add --detach "$RUNNER_TEMP/base" "$BASE"
+          runner=research/mlkem-forward-ntt/peer-sdk/sdkbench/owned.py
+          lscpu
+          python3 -I -S "$runner" signed-results --base "$RUNNER_TEMP/base" --work "$RUNNER_TEMP/build"
+          cp signed-results/summary.csv "$RUNNER_TEMP/original.csv"
+          python3 -I -S "$runner" signed-results --replay | diff -u "$RUNNER_TEMP/original.csv" -
+          lscpu > signed-results/cpu.txt
+          printf 'base=%s\nhead=%s\nmerge=%s\n' "$BASE" "$HEAD_SHA" "$GITHUB_SHA" > signed-results/revisions.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: signed-sdk-${{ matrix.runner }}
+          path: signed-results/
+          if-no-files-found: warn
