@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - .github/workflows/sdk-registry.yml
+      - crates/q-periapt-core/src/lib.rs
       - crates/q-periapt-ffi/src/sdk.rs
       - crates/q-periapt-ffi/src/sdk/registry.rs
       - crates/q-periapt-ffi/src/sdk/registry/**
