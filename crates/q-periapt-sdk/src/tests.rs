@@ -1345,6 +1345,7 @@ mod prepared_peer {
         let oversized = vec![0; MAX_APPLICATION_CONTEXT_BYTES + 1];
         for n in [1, 2, 3, 8] {
             let sender = rt.batch_sender(pk, n)?.expect("generated recipient");
+            assert_eq!(sender.uses_prepared_peer(), n >= 2);
             assert_eq!(sender.uses_compact(), n >= 3);
             let busy = rt.state.begin()?;
             assert!(matches!(rt.batch_sender(pk, n), Err(Error::ResourceLimit)));
@@ -1367,10 +1368,11 @@ mod prepared_peer {
                 assert!(bytes(&got).as_bytes() == bytes(&sent.secret).as_bytes());
             }
         }
-        let direct = rt.batch_sender(pk, 2)?.expect("direct");
+        let direct = rt.batch_sender(pk, 1)?.expect("direct");
+        let prepared = rt.batch_sender(pk, 2)?.expect("prepared");
         let compact = rt.batch_sender(pk, 3)?.expect("compact");
         rt.close();
-        for sender in [direct, compact] {
+        for sender in [direct, prepared, compact] {
             assert!(matches!(sender.encapsulate(b"x"), Err(Error::Closed)));
         }
         Ok(())
@@ -1400,6 +1402,10 @@ mod prepared_peer {
             let plan = rt.batch_sender(&pk, 3)?;
             assert_eq!(plan.is_some(), installed);
             if !installed {
+                let pair = rt.batch_sender(&pk, 2)?.expect("no table requested");
+                assert!(pair.uses_prepared_peer());
+                assert!(!pair.uses_compact());
+                pair.encapsulate(b"ordinary")?;
                 unsupported += 1;
             }
         }

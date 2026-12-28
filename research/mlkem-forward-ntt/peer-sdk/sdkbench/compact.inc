@@ -8,6 +8,7 @@ fn batch<const CHECK: bool>(profile: &str, rt: &Runtime, pk: &PublicKey, n: usiz
         "split_batch" => {
             let plan = rt.batch_sender(pk, n).expect("plan").expect("generated key");
             if CHECK {
+                assert_eq!(plan.uses_prepared_peer(), n >= 2);
                 assert_eq!(plan.uses_compact(), n >= 3);
             }
             send_batch(n, owner, || plan.encapsulate(CTX).expect("planned"));

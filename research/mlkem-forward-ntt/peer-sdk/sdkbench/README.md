@@ -27,7 +27,7 @@ Only `batch_N` and `cycle_N` use the selected sender. In the other five cases al
 | split_direct | Direct with prepared-peer compiled in |
 | split_prepared | Prepare ML-KEM only |
 | split_compact | Prepare ML-KEM and install Compact |
-| split_batch | Use the SDK batch plan, Direct for 1–2, Compact from 3 |
+| split_batch | Use the SDK batch plan, Direct for 1, ML-KEM preparation for 2, Compact from 3 |
 
 Each sender batch includes setup, 1–8, 32 or 128 encapsulations for one recipient and disposal. Each cycle batch decodes a serialized public key once and includes setup, 1, 2, 3, 4, 8 or 32 sends plus ciphertext serialization, decoding, decapsulation, secret export and comparison for **every** message. Both report per-message time. Route diagnostics run in untimed probes, and failure to install the requested table stops the benchmark. Do not compare these cases to warm calls or extend the measured key lifetime.
 

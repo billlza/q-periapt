@@ -188,18 +188,23 @@ lifetime unchanged.
 
 With both `linux-x86_64-split` and `prepared-peer`, call
 `runtime.batch_sender(peer, expected_uses)?` for one fixed recipient.
-A zero count returns `Error::InvalidLength`. One or two sends use Direct.
+A zero count returns `Error::InvalidLength`. One send uses Direct.
+Two sends share ML-KEM preparation and retain ordinary X25519.
 At three or more, setup requests Compact. Handle `None` explicitly when
 the table cannot be installed. On `Some(sender)`, inspect
-`sender.uses_compact()` and call `sender.encapsulate(context)?` for
+`sender.uses_prepared_peer()` and `sender.uses_compact()` to identify
+the route. Call `sender.encapsulate(context)?` for
 each message. Drop the sender after the batch. Every call still checks
 runtime admission and draws fresh randomness. The count is a hint and
 never extends the protocol's permitted key lifetime.
 
-The threshold comes from the first measured saving including setup in
-[run 52183444885](https://github.com/billlza/q-periapt/actions/runs/52183444885)
-on Xeon 8573C and EPYC 9V74 hosts with AVX-512VL. Check the crossover
-on other hardware. The existing Direct and explicit table APIs are unchanged.
+[Run 52183444885](https://github.com/billlza/q-periapt/actions/runs/52183444885)
+found consistent Compact savings starting at three sends on Xeon 8573C
+and EPYC 9V74. In [run 52192251618](https://github.com/billlza/q-periapt/actions/runs/52192251618),
+two sends with Compact were slower than Direct on Xeon 8573C and faster
+on EPYC 9V45. ML-KEM-only preparation beat Direct on both with both C
+compilers. Check the crossover on your own hardware. The existing Direct
+and explicit table APIs are unchanged.
 
 ### Check your build
 

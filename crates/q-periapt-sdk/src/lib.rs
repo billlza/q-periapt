@@ -884,7 +884,7 @@ mod prepared {
     #[cfg(feature = "linux-x86_64-split")]
     enum Route<'a> {
         Direct(&'a Runtime, &'a PublicKey),
-        Compact(PreparedPeer<'a>),
+        Prepared(PreparedPeer<'a>),
     }
 
     /// An opt-in sending plan for one immutable, reusable recipient.
@@ -896,7 +896,8 @@ mod prepared {
     impl Runtime {
         /// Plan a nonempty batch for a protocol that permits recipient reuse.
         /// The count is a public performance hint, never an authorization limit.
-        /// One or two sends use Direct, which checks the peer at each send.
+        /// A single send uses Direct and checks the peer at send time.
+        /// Two sends share ML-KEM preparation with ordinary X25519.
         /// Three or more request Compact up front. As with precomputation,
         /// a peer without an Edwards lift returns `Ok(None)` in this case.
         /// No message is sent and no alternative route is selected on failure.
@@ -907,16 +908,18 @@ mod prepared {
         ) -> Result<Option<BatchSender<'a>>, Error> {
             match expected_uses {
                 0 => Err(Error::InvalidLength),
-                1 | 2 => {
+                1 => {
                     let _operation = self.state.begin()?;
                     Ok(Some(BatchSender(Route::Direct(self, peer))))
                 }
                 _ => {
                     let mut prepared = self.prepare_peer(peer)?;
-                    if !prepared.precompute_x25519_with(X25519Precomputation::Compact)? {
+                    if expected_uses >= 3
+                        && !prepared.precompute_x25519_with(X25519Precomputation::Compact)?
+                    {
                         return Ok(None);
                     }
-                    Ok(Some(BatchSender(Route::Compact(prepared))))
+                    Ok(Some(BatchSender(Route::Prepared(prepared))))
                 }
             }
         }
@@ -924,16 +927,24 @@ mod prepared {
 
     #[cfg(feature = "linux-x86_64-split")]
     impl BatchSender<'_> {
+        /// Whether this plan shares ML-KEM preparation across sends.
+        pub fn uses_prepared_peer(&self) -> bool {
+            matches!(&self.0, Route::Prepared(_))
+        }
+
         /// Whether this plan installed a Compact table for the bound peer.
         pub fn uses_compact(&self) -> bool {
-            matches!(&self.0, Route::Compact(_))
+            match &self.0 {
+                Route::Direct(..) => false,
+                Route::Prepared(peer) => peer.x25519_precomputation().is_some(),
+            }
         }
 
         /// Send once with fresh platform randomness and normal SDK admission.
         pub fn encapsulate(&self, context: &[u8]) -> Result<Encapsulation, Error> {
             match &self.0 {
                 Route::Direct(rt, peer) => rt.encapsulate(peer, context),
-                Route::Compact(peer) => peer.encapsulate(context),
+                Route::Prepared(peer) => peer.encapsulate(context),
             }
         }
     }
