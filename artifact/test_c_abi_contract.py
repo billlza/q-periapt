@@ -110,6 +110,33 @@ class CAbiContractTests(unittest.TestCase):
             header = self._write_header(pathlib.Path(temporary))
             c_abi_contract.verify_header(self.contract, header)
 
+    def test_sdk_linkage_guards_cover_only_and_all_functions(self) -> None:
+        crate = self.root / "crates/q-periapt-ffi"
+        contract = c_abi_contract.load_contract(crate / "abi/q-periapt-c-abi-v2-sdk-021.json")
+        header = (crate / "include/q_periapt.h").read_text(encoding="utf-8")
+        opening = '#ifdef __cplusplus\nextern "C" {\n#endif // __cplusplus'
+        closing = '#ifdef __cplusplus\n}  // extern "C"\n#endif  // __cplusplus'
+        self.assertEqual(header.count(opening), 1)
+        self.assertEqual(header.count(closing), 1)
+        old = header.replace(opening, "").replace(closing, "")
+        first = "uint32_t q_periapt_abi_version(void);"
+        self.assertIn(first, header)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = pathlib.Path(temporary)
+            for valid in (header, old):
+                c_abi_contract.verify_header(contract, self._write_header(root, valid))
+            for malformed in (
+                header.replace(closing, ""),
+                header.replace(opening, opening + "\n" + opening),
+                header.replace('extern "C" {', 'extern "C++" {'),
+                header.replace(first, "").replace(opening, first + "\n" + opening),
+                header.replace(first, "#ifdef __cplusplus\n" + first + "\n#endif"),
+                header.replace(first, "#pragma pack(1)\n" + first),
+                header.replace(first, first.replace("uint32_t", "int32_t")),
+            ):
+                with self.assertRaises(CAbiContractError):
+                    c_abi_contract.verify_header(contract, self._write_header(root, malformed))
+
     def test_changed_extra_and_noncanonical_macros_are_rejected(self) -> None:
         original = self._header_text()
         cases = (

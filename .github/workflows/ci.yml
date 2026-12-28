@@ -427,6 +427,10 @@ jobs:
           if ($cargoVersion -cne "cargo 1.98.1 (797e8a9bc 2026-08-05)") { throw "unexpected cargo: $cargoVersion" }
           $hostLines = @(rustc +1.98.1 -vV | Where-Object { $_ -clike "host: *" })
           if ($hostLines.Count -ne 1 -or $hostLines[0] -cne "host: x86_64-pc-windows-msvc") { throw "unexpected Rust host: $hostLines" }
+      - name: Test Windows 2022 CLI reports
+        run: cargo +1.98.1 test --locked -p q-periapt-cli --test reports
+      - name: Test Windows 2022 CLI reports with native SDK inventory
+        run: cargo +1.98.1 test --locked -p q-periapt-cli --features sdk-cbom --test reports
       - name: Test Windows 2022 package trust boundary
         shell: pwsh
         working-directory: artifact

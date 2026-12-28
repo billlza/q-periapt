@@ -182,7 +182,8 @@ def runtime_inputs(node: Path, npm_cli: Path) -> dict:
 
 
 def consume(archive: Path, archive_sha: str, manifest_sha: str, output: Path, *,
-            node: Path, npm_cli: Path, expected_node_version: str | None = None) -> dict:
+            node: Path, npm_cli: Path, expected_node_version: str | None = None,
+            typescript_cache: Path | None = None) -> dict:
     """Install and exercise one pinned archive with an explicitly selected runtime."""
     for digest in (archive_sha, manifest_sha):
         require(re.fullmatch(r"[0-9a-f]{64}", digest) is not None, "expected SHA-256 is malformed")
@@ -229,14 +230,7 @@ def consume(archive: Path, archive_sha: str, manifest_sha: str, output: Path, *,
         result = run([str(node), str(consumer / name)], log, consumer, environment=env)
         require(result.decode().splitlines() == [marker], "WASM SDK consumer completion record differs")
         require(log.with_suffix(".stderr").read_bytes() == b"", "WASM SDK consumer emitted diagnostics")
-    compiler = [*npm, "exec", "--offline", "--ignore-scripts", "--yes", "--package", f"typescript@{TYPESCRIPT_VERSION}", "--", "tsc"]
-    compiler_env = dict(env)
-    del compiler_env["npm_config_cache"]  # Read the preinstalled tool cache offline.
-    typescript_version = run([*compiler, "--version"], output / "typescript-version", consumer, environment=compiler_env)
-    require(typescript_version.decode().strip() == f"Version {TYPESCRIPT_VERSION}", "TypeScript compiler identity differs")
-    run([*compiler, "--noEmit", "--strict", "--module", "nodenext", "--target", "es2022",
-         "--lib", "es2022,dom,esnext.disposable", "types.mts", "types.cts"],
-        output / "typescript", consumer, environment=compiler_env)
+    check_typescript(npm, output, consumer, env, typescript_cache)
     verify(installed, manifest_sha)
     require(snapshot(archive).sha256 == archive_sha, "WASM SDK archive changed during consumption")
     require(before == sources(), "WASM SDK consumer source changed during execution")
@@ -252,7 +246,21 @@ def consume(archive: Path, archive_sha: str, manifest_sha: str, output: Path, *,
     return report
 
 
-def build(output: Path) -> dict:
+def check_typescript(npm: list[str], output: Path, consumer: Path,
+                     env: dict[str, str], typescript_cache: Path | None) -> None:
+    compiler_env = dict(env)
+    del compiler_env["npm_config_cache"]  # Keep the fresh SDK install cache separate.
+    if typescript_cache is not None:
+        npm = [*npm, "--cache", str(typescript_cache.resolve(strict=True))]
+    compiler = [*npm, "exec", "--offline", "--ignore-scripts", "--yes", "--package", f"typescript@{TYPESCRIPT_VERSION}", "--", "tsc"]
+    typescript_version = run([*compiler, "--version"], output / "typescript-version", consumer, environment=compiler_env)
+    require(typescript_version.decode().strip() == f"Version {TYPESCRIPT_VERSION}", "TypeScript compiler identity differs")
+    run([*compiler, "--noEmit", "--strict", "--module", "nodenext", "--target", "es2022",
+         "--lib", "es2022,dom,esnext.disposable", "types.mts", "types.cts"],
+        output / "typescript", consumer, environment=compiler_env)
+
+
+def build(output: Path, *, typescript_cache: Path | None = None) -> dict:
     require(not output.exists(), "WASM SDK output must be a fresh directory")
     require(shutil.disk_usage(ROOT).free >= 1024 ** 3, "WASM SDK build needs at least 1 GiB free")
     require(tomllib.loads((ROOT / "Cargo.toml").read_text())["workspace"]["package"]["version"] == VERSION,
@@ -309,7 +317,8 @@ def build(output: Path) -> dict:
     npm_cli = Path(npm).resolve(strict=True)
     if npm_cli.suffix.lower() in (".cmd", ".ps1"):
         npm_cli = npm_cli.parent / "node_modules/npm/bin/npm-cli.js"
-    report = consume(archive, archive_sha, manifest_sha, output, node=Path(node), npm_cli=npm_cli)
+    report = consume(archive, archive_sha, manifest_sha, output, node=Path(node), npm_cli=npm_cli,
+                     typescript_cache=typescript_cache)
     after = sources()
     write_json(output / "sources-after.json", after)
     require(before == after, "WASM SDK source inputs changed during packaging")
@@ -320,6 +329,8 @@ def build(output: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--typescript-cache", type=Path,
+                        help="Prewarmed npm cache for offline TypeScript checks only (default: npm user cache)")
     parser.add_argument("--archive", type=Path)
     parser.add_argument("--archive-sha256")
     parser.add_argument("--manifest-sha256")
@@ -327,6 +338,8 @@ def main() -> None:
     parser.add_argument("--npm-cli", type=Path)
     parser.add_argument("--expected-node-version")
     args = parser.parse_args()
+    if args.typescript_cache is not None and not args.typescript_cache.is_dir():
+        parser.error("--typescript-cache must be an existing directory")
     options = (args.archive, args.archive_sha256, args.manifest_sha256, args.node, args.npm_cli, args.expected_node_version)
     if any(value is not None for value in options):
         require(all(value is not None for value in options), "archive consumption requires all digest and runtime arguments")
@@ -334,10 +347,11 @@ def main() -> None:
         require(not output.exists(), "WASM SDK consumer output must be a fresh directory")
         output.mkdir(parents=True)
         report = consume(args.archive.absolute(), args.archive_sha256, args.manifest_sha256,
-                         output, node=args.node, npm_cli=args.npm_cli, expected_node_version=args.expected_node_version)
+                         output, node=args.node, npm_cli=args.npm_cli, expected_node_version=args.expected_node_version,
+                         typescript_cache=args.typescript_cache)
         write_json(output / "INSTALLED_CONSUMER.json", report)
     else:
-        report = build(args.output.absolute())
+        report = build(args.output.absolute(), typescript_cache=args.typescript_cache)
     print(json.dumps(report, indent=2))
 
 

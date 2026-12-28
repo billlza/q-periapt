@@ -33,14 +33,38 @@ deliberate plaintext-transfer API is available only through `/expert` or
 `/web/expert`. The old deterministic/KAT crate remains separate. The exports map
 is an integration boundary, not a same-realm adversarial isolation mechanism.
 
-Build from the repository root with pinned Rust 1.98.1, wasm-pack 0.15.0, npm 12.1.0,
-a WASM-capable C compiler and Node >=24:
+The installed package supports Node >=24, including Node 24.0.0 with its bundled
+npm 11.3.0. To build on a POSIX host, use Rust 1.98.1, wasm-pack 0.15.0, a
+WASM-capable C compiler and npm 12.1.0. The pinned npm requires Node 24.15.0
+or later on the 24.x line, or Node >=26 for this producer.
+
+From the repository root, prime TypeScript in the same user's default npm cache
+before running the offline checks.
 
 ```sh
 npm exec --yes --ignore-scripts --package typescript@7.0.2 -- tsc --version
 CC_wasm32_unknown_unknown=/absolute/path/to/clang \
   sh artifact/python-run.sh artifact/wasm_sdk_package.py --output target/sdk-wasm-package
 ```
+
+The consumer clears inherited npm settings and uses empty user and global
+configuration files. If your shell or npm configuration overrides the default
+cache, preloading that directory alone can leave the offline check with
+`ENOTCACHED`. To use a dedicated cache, pass the same trusted directory to npm
+and to the producer or standalone `--archive` command. Keep it outside the
+fresh output directory.
+
+```sh
+cache="$PWD/target/wasm-typescript-cache"
+npm --cache "$cache" exec --yes --ignore-scripts --package typescript@7.0.2 -- tsc --version
+CC_wasm32_unknown_unknown=/absolute/path/to/clang \
+  sh artifact/python-run.sh artifact/wasm_sdk_package.py \
+    --typescript-cache "$cache" --output target/sdk-wasm-package
+```
+
+Only the offline compiler version check and strict NodeNext compilation use
+`--typescript-cache`. Installing the SDK uses a separate cache under the output
+directory.
 
 No global npm installation or publication is performed. The output must be a
 fresh directory; failed attempts and the external consumer directory are kept.
