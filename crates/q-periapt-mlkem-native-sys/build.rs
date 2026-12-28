@@ -8,7 +8,7 @@ mod build_support;
 
 use std::env;
 use std::error::Error;
-use std::io::{self, Write};
+use std::io;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
@@ -420,7 +420,8 @@ fn main() -> Result<(), Box<dyn Error>> {
             "x86_64-unknown-linux-gnu" | "aarch64-unknown-linux-musl"
         );
     let peer_bmi = portable_one_shot && target == "x86_64-unknown-linux-gnu";
-    if cfg!(feature = "prepared-peer") {
+    #[cfg(feature = "prepared-peer")]
+    {
         println!("cargo:rerun-if-changed=src/prepared_peer.h");
         println!("cargo:rerun-if-changed=src/peer_pack.h");
         println!("cargo:rerun-if-changed=src/peer_inverse.h");
@@ -451,7 +452,7 @@ fn main() -> Result<(), Box<dyn Error>> {
                 "{marker}\n#if MLK_CONFIG_PARAMETER_SET == 768\n{peer_config}#include \"prepared_peer.h\"\n{extra}#endif"
             ),
         );
-        return with_prepared_source(&source, |directory| {
+        with_prepared_source(&source, |directory| {
             compile(
                 &target,
                 arm_one_shot,
@@ -459,13 +460,15 @@ fn main() -> Result<(), Box<dyn Error>> {
                 peer_bmi,
                 Some(directory),
             )
-        });
+        })
     }
+    #[cfg(not(feature = "prepared-peer"))]
     compile(&target, arm_one_shot, portable_one_shot, peer_bmi, None)
 }
 
 // Cargo may reuse OUT_DIR across builds. Only expose this invocation's
 // generated translation unit to the compiler, never the entire output tree.
+#[cfg(feature = "prepared-peer")]
 fn with_prepared_source(
     source: &str,
     compile: impl FnOnce(&Path) -> Result<(), Box<dyn Error>>,
@@ -479,28 +482,19 @@ fn with_prepared_source(
         return Err("Cargo OUT_DIR must be an absolute directory without parent traversal".into());
     }
     let root = out.canonicalize()?;
-    let directory = root.join(format!("qpn-peer-{}", std::process::id()));
-    std::fs::create_dir(&directory)?;
-    let path = directory.join("mlkem_native.c");
+    let directory = tempfile::Builder::new()
+        .prefix("qpn-peer-")
+        .tempdir_in(&root)?;
     let result = (|| {
-        if directory.canonicalize()?.parent() != Some(root.as_path()) {
+        use std::io::Write;
+        if directory.path().canonicalize()?.parent() != Some(root.as_path()) {
             return Err("generated source directory left OUT_DIR".into());
         }
-        let mut file = std::fs::File::create_new(&path)?;
-        let written = file.write_all(source.as_bytes());
-        drop(file);
-        let result = written
-            .map_err(Into::into)
-            .and_then(|()| compile(&directory));
-        finish_generated(result, std::fs::remove_file(&path))
+        std::fs::File::create_new(directory.path().join("mlkem_native.c"))?
+            .write_all(source.as_bytes())?;
+        compile(directory.path())
     })();
-    finish_generated(result, std::fs::remove_dir(&directory))
-}
-
-fn finish_generated(
-    result: Result<(), Box<dyn Error>>,
-    cleanup: io::Result<()>,
-) -> Result<(), Box<dyn Error>> {
+    let cleanup = directory.close();
     match (result, cleanup) {
         (result, Ok(())) => result,
         (Ok(()), Err(error)) => Err(error.into()),
