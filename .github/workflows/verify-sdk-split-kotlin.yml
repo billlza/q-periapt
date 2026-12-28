@@ -1,0 +1,132 @@
+name: Verify Kotlin plugin resolution and installed JVM SDK
+
+on:
+  push:
+    branches: ['performance/030-sdk-split-20261228']
+    paths:
+      - 'bindings/kotlin/settings.gradle.kts'
+      - 'bindings/kotlin/consumer/settings.gradle.kts'
+      - '.github/workflows/verify-sdk-split-kotlin.yml'
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+  CARGO_NET_RETRY: "10"
+  CARGO_HTTP_MULTIPLEXING: "false"
+
+jobs:
+  bindings-kotlin:
+    # The native library must keep the same GLIBC 2.35 floor as the Linux SDK.
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: main
+        with:
+          persist-credentials: false
+      - name: Provision hardened package Python
+        id: jvm_python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.14.7"
+          check-latest: false
+          update-environment: false
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
+        with:
+          toolchain: 1.98.1
+          components: llvm-tools
+      - name: Set up Java 25 LTS
+        uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
+        with:
+          distribution: temurin
+          java-version: "25"
+      - name: Verify Java 25 LTS
+        run: |
+          test "$(command -v java)" = "$JAVA_HOME/bin/java"
+          test "$(command -v javac)" = "$JAVA_HOME/bin/javac"
+          java -version
+          javac -version
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          gradle-version: "9.8.0"
+          cache-disabled: true
+      - name: Restore and verify selected Java after Gradle setup
+        run: |
+          # A matching preinstalled Gradle can prepend its shared /usr/bin directory.
+          export PATH="$JAVA_HOME/bin:$PATH"
+          test "$(command -v java)" = "$JAVA_HOME/bin/java"
+          test "$(command -v javac)" = "$JAVA_HOME/bin/javac"
+          printf '%s\n' "$JAVA_HOME/bin" >> "$GITHUB_PATH"
+          command -v java
+          command -v javac
+          java -version
+          javac -version
+          gradle --version
+      - run: cargo build --locked -p q-periapt-ffi --release
+      - name: Resolve the plugin in an empty cache and repeat the source tests offline
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          home=$(mktemp -d "$RUNNER_TEMP/kotlin-gradle.XXXXXXXX")
+          echo "GRADLE_USER_HOME=$home" >> "$GITHUB_ENV"
+          args=(--gradle-user-home "$home" --project-dir bindings/kotlin --no-daemon --warning-mode fail --dependency-verification strict)
+          mkdir -p target/kotlin-resolution
+          gradle "${args[@]}" test 2>&1 | tee target/kotlin-resolution/cold.log
+          mkdir target/kotlin-resolution/cold-tests
+          cp bindings/kotlin/build/test-results/test/TEST-*.xml target/kotlin-resolution/cold-tests/
+          gradle "${args[@]}" --offline --rerun-tasks test 2>&1 | tee target/kotlin-resolution/offline.log
+          mkdir target/kotlin-resolution/offline-tests
+          cp bindings/kotlin/build/test-results/test/TEST-*.xml target/kotlin-resolution/offline-tests/
+          git diff --exit-code HEAD -- bindings/kotlin/gradle/verification-metadata.xml
+          sha256sum bindings/kotlin/{settings.gradle.kts,consumer/settings.gradle.kts,gradle/verification-metadata.xml} \
+            > target/kotlin-resolution/inputs.sha256
+      - name: Execute Android JNI owner API in the host JVM
+        run: sh artifact/sdk-jni-host-smoke.sh
+      - name: Execute ABI 2 owner API in an independent C consumer
+        run: |
+          cc -std=c11 -Wall -Wextra -Werror -pedantic \
+            -Icrates/q-periapt-ffi/include -Ibindings/c bindings/c/sdk_smoke.c \
+            -Ltarget/release -lq_periapt_ffi_abi2 \
+            -Wl,-rpath,${{ github.workspace }}/target/release -o target/sdk-abi2-c-smoke
+          ./target/sdk-abi2-c-smoke
+      - name: Install pinned C header generator
+        run: cargo +1.98.1 install --locked --version 0.29.4 cbindgen
+      - name: Build the matching ABI 2 SDK candidate
+        env:
+          QPERIAPT_PYTHON: ${{ steps.jvm_python.outputs.python-path }}
+          QPERIAPT_C_PACKAGE_OUT_DIR: ${{ github.workspace }}/target/sdk-jvm-native
+        run: sh artifact/c-package.sh --profile sdk-021
+      - name: Install Maven candidate in an independent JVM project
+        env:
+          QPERIAPT_PYTHON: ${{ steps.jvm_python.outputs.python-path }}
+        run: |
+          native_target=$(rustc -vV | sed -n 's/^host: //p')
+          native_name="q-periapt-c-abi2-0.2.1-$native_target"
+          native_archive="target/sdk-jvm-native/$native_name.tar.gz"
+          native_manifest="target/sdk-jvm-native/$native_name/MANIFEST.json"
+          native_sha256=$(shasum -a 256 "$native_archive" | cut -d ' ' -f 1)
+          native_manifest_sha256=$(shasum -a 256 "$native_manifest" | cut -d ' ' -f 1)
+          sh artifact/python-run.sh artifact/jvm_sdk_package.py \
+            --output target/sdk-jvm-package --native-archive "$native_archive" \
+            --native-sha256 "$native_sha256" --native-manifest-sha256 "$native_manifest_sha256"
+      - name: Preserve JVM package and installation evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sdk-split-jvm-${{ github.run_attempt }}
+          path: |
+            target/kotlin-resolution/
+            target/sdk-jvm-package/*.tar.gz
+            target/sdk-jvm-package/*.json
+            target/sdk-jvm-package/*.stdout
+            target/sdk-jvm-package/*.stderr
+            target/sdk-jvm-package/source-test-results/
+            target/sdk-jvm-native/INSTALLED_CONSUMER.json
+          if-no-files-found: error
+          retention-days: 30
