@@ -2072,6 +2072,13 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
+          # Only the nested workspace and its local dependencies are built here.
+          # Cone mode also includes the root manifest and toolchain settings.
+          sparse-checkout: |
+            .cargo
+            crates/q-periapt-core
+            crates/q-periapt-kem
+            research/hqc-fips207-candidate
       - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
         with:
           toolchain: 1.98.1
