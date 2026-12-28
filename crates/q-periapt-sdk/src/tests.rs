@@ -1332,6 +1332,81 @@ mod prepared_peer {
         }
     }
 
+    #[cfg(feature = "linux-x86_64-split")]
+    #[test]
+    fn batch_plan_keeps_per_send_admission() -> Result<(), Error> {
+        let rt = runtime(Limits {
+            max_live_keys: 1,
+            max_in_flight: 1,
+        });
+        let key = rt.generate_with(coins(9))?;
+        let pk = key.public_key()?;
+        assert!(matches!(rt.batch_sender(pk, 0), Err(Error::InvalidLength)));
+        let oversized = vec![0; MAX_APPLICATION_CONTEXT_BYTES + 1];
+        for n in [1, 2, 3, 8] {
+            let sender = rt.batch_sender(pk, n)?.expect("generated recipient");
+            assert_eq!(sender.uses_compact(), n >= 3);
+            let busy = rt.state.begin()?;
+            assert!(matches!(rt.batch_sender(pk, n), Err(Error::ResourceLimit)));
+            assert!(matches!(
+                sender.encapsulate(b"x"),
+                Err(Error::ResourceLimit)
+            ));
+            drop(busy);
+            assert!(matches!(
+                sender.encapsulate(&oversized),
+                Err(Error::InvalidLength)
+            ));
+            let first = sender.encapsulate(b"first")?;
+            let again = sender.encapsulate(b"first")?;
+            assert!(first.ciphertext.to_bytes() != again.ciphertext.to_bytes());
+            for i in 0..n {
+                let context = i.to_le_bytes();
+                let sent = sender.encapsulate(&context)?;
+                let got = key.decapsulate(&sent.ciphertext, &context)?;
+                assert!(bytes(&got).as_bytes() == bytes(&sent.secret).as_bytes());
+            }
+        }
+        let direct = rt.batch_sender(pk, 2)?.expect("direct");
+        let compact = rt.batch_sender(pk, 3)?.expect("compact");
+        rt.close();
+        for sender in [direct, compact] {
+            assert!(matches!(sender.encapsulate(b"x"), Err(Error::Closed)));
+        }
+        Ok(())
+    }
+
+    #[cfg(feature = "linux-x86_64-split")]
+    #[test]
+    fn batch_plan_never_substitutes_a_missing_table() -> Result<(), Error> {
+        let rt = runtime(Limits::default());
+        let key = rt.generate_with(coins(11))?;
+        let mut pk = key.public_key()?.clone();
+        pk.traditional = [0; 32];
+        assert!(matches!(
+            rt.batch_sender(&pk, 3),
+            Err(Error::InvalidKeyShare)
+        ));
+        let sender = rt.batch_sender(&pk, 1)?.expect("direct");
+        assert!(matches!(
+            sender.encapsulate(b"zero"),
+            Err(Error::InvalidKeyShare)
+        ));
+        let mut unsupported = 0;
+        for i in 2..=33 {
+            pk.traditional[0] = i;
+            let mut prepared = rt.prepare_peer(&pk)?;
+            let installed = prepared.precompute_x25519_with(X25519Precomputation::Compact)?;
+            let plan = rt.batch_sender(&pk, 3)?;
+            assert_eq!(plan.is_some(), installed);
+            if !installed {
+                unsupported += 1;
+            }
+        }
+        assert!(unsupported > 0);
+        Ok(())
+    }
+
     #[test]
     fn prepared_peer_equality_and_roundtrip() {
         let rt = runtime(Limits::default());

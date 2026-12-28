@@ -672,6 +672,9 @@ mod tests;
 #[cfg(feature = "prepared-peer")]
 pub use prepared::{PreparedPeer, X25519Precomputation};
 
+#[cfg(all(feature = "prepared-peer", feature = "linux-x86_64-split"))]
+pub use prepared::BatchSender;
+
 #[cfg(feature = "prepared-peer")]
 mod prepared {
     pub(super) use super::transcript::Digest256;
@@ -875,6 +878,63 @@ mod prepared {
                     table: None,
                 },
             })
+        }
+    }
+
+    #[cfg(feature = "linux-x86_64-split")]
+    enum Route<'a> {
+        Direct(&'a Runtime, &'a PublicKey),
+        Compact(PreparedPeer<'a>),
+    }
+
+    /// An opt-in sending plan for one immutable, reusable recipient.
+    /// It holds no quota lease, application context, entropy or shared secret.
+    #[cfg(feature = "linux-x86_64-split")]
+    pub struct BatchSender<'a>(Route<'a>);
+
+    #[cfg(feature = "linux-x86_64-split")]
+    impl Runtime {
+        /// Plan a nonempty batch for a protocol that permits recipient reuse.
+        /// The count is a public performance hint, never an authorization limit.
+        /// One or two sends use Direct, which checks the peer at each send.
+        /// Three or more request Compact up front. As with precomputation,
+        /// a peer without an Edwards lift returns `Ok(None)` in this case.
+        /// No message is sent and no alternative route is selected on failure.
+        pub fn batch_sender<'a>(
+            &'a self,
+            peer: &'a PublicKey,
+            expected_uses: usize,
+        ) -> Result<Option<BatchSender<'a>>, Error> {
+            match expected_uses {
+                0 => Err(Error::InvalidLength),
+                1 | 2 => {
+                    let _operation = self.state.begin()?;
+                    Ok(Some(BatchSender(Route::Direct(self, peer))))
+                }
+                _ => {
+                    let mut prepared = self.prepare_peer(peer)?;
+                    if !prepared.precompute_x25519_with(X25519Precomputation::Compact)? {
+                        return Ok(None);
+                    }
+                    Ok(Some(BatchSender(Route::Compact(prepared))))
+                }
+            }
+        }
+    }
+
+    #[cfg(feature = "linux-x86_64-split")]
+    impl BatchSender<'_> {
+        /// Whether this plan installed a Compact table for the bound peer.
+        pub fn uses_compact(&self) -> bool {
+            matches!(&self.0, Route::Compact(_))
+        }
+
+        /// Send once with fresh platform randomness and normal SDK admission.
+        pub fn encapsulate(&self, context: &[u8]) -> Result<Encapsulation, Error> {
+            match &self.0 {
+                Route::Direct(rt, peer) => rt.encapsulate(peer, context),
+                Route::Compact(peer) => peer.encapsulate(context),
+            }
         }
     }
 

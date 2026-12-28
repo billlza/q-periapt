@@ -184,6 +184,23 @@ to an existing peer, compare its setup cost with the time saved over the
 remaining calls. Warm timings alone omit setup. Keep the protocol's key
 lifetime unchanged.
 
+### Plan a finite batch on the experimental split profile
+
+With both `linux-x86_64-split` and `prepared-peer`, call
+`runtime.batch_sender(peer, expected_uses)?` for one fixed recipient.
+A zero count returns `Error::InvalidLength`. One or two sends use Direct.
+At three or more, setup requests Compact. Handle `None` explicitly when
+the table cannot be installed. On `Some(sender)`, inspect
+`sender.uses_compact()` and call `sender.encapsulate(context)?` for
+each message. Drop the sender after the batch. Every call still checks
+runtime admission and draws fresh randomness. The count is a hint and
+never extends the protocol's permitted key lifetime.
+
+The threshold comes from the first measured saving including setup in
+[run 52183444885](https://github.com/billlza/q-periapt/actions/runs/52183444885)
+on Xeon 8573C and EPYC 9V74 hosts with AVX-512VL. Check the crossover
+on other hardware. The existing Direct and explicit table APIs are unchanged.
+
 ### Check your build
 
 Run the SDK tests from the checkout root.

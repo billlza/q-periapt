@@ -14,10 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: ubuntu-24.04, cc: gcc}
-          - {os: ubuntu-24.04, cc: clang-18}
-          - {os: ubuntu-22.04, cc: gcc}
-          - {os: ubuntu-22.04, cc: clang}
+          - {os: ubuntu-24.04, cc: gcc, other: clang-18}
+          - {os: ubuntu-24.04, cc: clang-18, other: gcc}
+          - {os: ubuntu-22.04, cc: gcc, other: clang}
+          - {os: ubuntu-22.04, cc: clang, other: gcc}
     env:
       CC: ${{ matrix.cc }}
       CARGO_HTTP_MULTIPLEXING: 'false'
@@ -101,14 +101,14 @@ jobs:
         run: |
           set -euo pipefail
           cargo fmt -p q-periapt-sdk -p q-periapt-backends -p q-periapt-mlkem-native-sys -- --check | tee "$RUNNER_TEMP/results/format.log"
-      - name: Compare seven release profiles on one logical CPU
+      - name: Compare ten release profiles on one logical CPU
         if: ${{ !cancelled() }}
         working-directory: candidate
         run: |
           set -euo pipefail
           python3 -ISB "$SDK_BENCH/test_replay.py"
           dir="$RUNNER_TEMP/results/sdk"
-          python3 -ISB "$SDK_BENCH/run.py" --baseline ../baseline --candidate . --out "$dir" --blocks 42
+          python3 -ISB "$SDK_BENCH/run.py" --baseline ../baseline --candidate . --out "$dir" --blocks 40
           python3 -ISB "$SDK_BENCH/run.py" --replay "$dir" > "$RUNNER_TEMP/replay.csv"
           diff -u "$dir/summary.csv" "$RUNNER_TEMP/replay.csv"
       - name: Compare SDK providers with RustCrypto and libcrux on the same CPU
@@ -119,11 +119,35 @@ jobs:
           python3 -ISB "$PROVIDERS/test_verify.py"
           cpu=$(python3 -ISB -c 'import os; print(min(os.sched_getaffinity(0)))')
           echo "$cpu" > "$RUNNER_TEMP/results/provider-cpu.txt"
-          taskset -c "$cpu" bash "$PROVIDERS/run.sh" --split
+          QP_PROVIDER_CPU="$cpu" bash "$PROVIDERS/run.sh" --split
           dir="$RUNNER_TEMP/results/split"
           python3 -ISB "$PROVIDERS/verify.py" "$dir" split | diff -u "$dir/summary.txt" -
           (cd "$dir" && sha256sum --check SHA256SUMS)
           sha256sum --check "$RUNNER_TEMP/results/build.sha256"
+      - name: Rebuild SDK profiles with the other compiler on this host
+        if: ${{ !cancelled() }}
+        working-directory: candidate
+        env:
+          CC: ${{ matrix.other }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/results"
+          dir="$out/sdk-other"
+          "$CC" --version | tee "$out/other-compiler.txt"
+          python3 -ISB "$SDK_BENCH/run.py" --baseline ../baseline --candidate . --out "$dir" --blocks 40
+          python3 -ISB "$SDK_BENCH/run.py" --replay "$dir" | diff -u "$dir/summary.csv" -
+          python3 -ISB - "$out" <<'PYTHON'
+          import json, sys
+          from pathlib import Path
+          root = Path(sys.argv[1])
+          a, b = [json.loads((root / name / "metadata.json").read_text()) for name in ("sdk", "sdk-other")]
+          for key in ("host", "cpu", "affinity", "baseline", "candidate", "rustc", "cargo", "blocks", "sources"):
+              if a[key] != b[key]:
+                  raise SystemExit(f"paired compiler inputs differ in {key}")
+          if a["cc"] == b["cc"] or a["profiles"]["split"]["sha256"] == b["profiles"]["split"]["sha256"]:
+              raise SystemExit("expected distinct C compilers and split builds")
+          PYTHON
+          sha256sum --check "$out/build.sha256"
       - name: Retain full and partial results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

@@ -18,17 +18,18 @@ class Replay(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.out = Path(self.tmp.name)
-        meta = {"baseline": {"commit": MOD["RELEASE"]}, "blocks": 14,
+        meta = {"baseline": {"commit": MOD["RELEASE"]}, "blocks": 20,
                 "profiles": {}, "host": HOST, "affinity": [2],
                 "sources": {p: MOD["digest"](MOD["HERE"] / p) for p in MOD["FILES"]}}
         self.rows = []
         times = {"v021": 100, "avx2": 72, "avx2_compact": 61, "oneshot": 70,
-                 "compact": 56, "split": 66, "split_compact": 55}
-        for b in range(14):
+                 "compact": 56, "split": 66, "split_compact": 55, "split_direct": 65,
+                 "split_prepared": 60, "split_batch": 54}
+        for b in range(20):
             for i, name in enumerate(MOD["order"](b)):
                 features, provider = MOD["profile"](HOST, name)
-                meta["profiles"][name] = {"provider": provider, "features": features}
-                lines = [f"provider,{provider}"]
+                meta["profiles"][name] = {"provider": provider, "features": features, "sha256": "a" * 64}
+                lines = [f"provider,{provider}", f"profile,{name}"]
                 for case, (count, uses) in MOD["CASES"].items():
                     lines.append(f"{case},{count},{uses},{count * uses * times[name]}")
                 self.rows.append(dict(block=b, position=i, profile=name, stdout="\n".join(lines)))
@@ -40,23 +41,23 @@ class Replay(unittest.TestCase):
 
     def test_balanced(self):
         for name in MOD["PROFILES"]:
-            self.assertEqual(sorted(MOD["order"](b).index(name) for b in range(14)),
-                             [0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6])
-        for b in range(14):
+            self.assertEqual(sorted(MOD["order"](b).index(name) for b in range(20)),
+                             sorted(list(range(10)) * 2))
+        for b in range(20):
             seq = MOD["order"](b)
             self.assertEqual(seq, seq[::-1])
 
     def test_units_and_sign(self):
         rows = list(csv.DictReader(io.StringIO(self.summary().decode())))
-        self.assertEqual(len(rows), 225)
-        self.assertEqual(len({(r["reference"], r["candidate"], r["case"]) for r in rows}), 225)
+        self.assertEqual(len(rows), 462)
+        self.assertEqual(len({(r["reference"], r["candidate"], r["case"]) for r in rows}), 462)
         for r in rows:
             if r["reference"] == "v021" and r["candidate"] == "oneshot":
                 self.assertEqual(float(r["ref_median_ns"]), 100)
                 self.assertEqual(float(r["candidate_median_ns"]), 70)
                 for k in ("median_saved_pct", "ref_outer_pct", "ref_inner_pct"):
                     self.assertEqual(float(r[k]), 30)
-                self.assertEqual(int(r["wins"]), 14)
+                self.assertEqual(int(r["wins"]), 20)
 
     def test_artifact_replay(self):
         result = self.summary()
@@ -97,11 +98,12 @@ class Replay(unittest.TestCase):
 
     def test_rotations(self):
         for a, b in MOD["COMPARISONS"]:
-            orders = [MOD["order"](i) for i in range(42)]
-            self.assertEqual(sum(row.index(a) < row.index(b) for row in orders), 21)
+            orders = [MOD["order"](i) for i in range(40)]
+            self.assertEqual(sum(row.index(a) < row.index(b) for row in orders), 20)
         self.assertEqual(set(MOD["CASES"]), {
             "keygen", "encap", "decap", "reuse", "fresh",
-            *(f"batch_{n}" for n in [1, 2, 3, 4, 5, 6, 7, 8, 32, 128])
+            *(f"batch_{n}" for n in [1, 2, 3, 4, 5, 6, 7, 8, 32, 128]),
+            *(f"cycle_{n}" for n in [1, 2, 3, 4, 8, 32])
         })
 
     def test_missing_or_extra_run(self):
@@ -117,6 +119,20 @@ class Replay(unittest.TestCase):
         row["stdout"] = row["stdout"].replace(MOD["profile"](HOST, "split")[1],
                                               MOD["profile"](HOST, "avx2")[1])
         with self.assertRaises(ValueError):
+            self.summary()
+
+    def test_wrong_route(self):
+        row = next(r for r in self.rows if r["profile"] == "split_batch")
+        row["stdout"] = row["stdout"].replace("profile,split_batch", "profile,split_direct")
+        with self.assertRaisesRegex(ValueError, "wrong executable route"):
+            self.summary()
+
+    def test_distinct_binaries(self):
+        path = self.out / "metadata.json"
+        meta = json.loads(path.read_text())
+        meta["profiles"]["split_direct"]["sha256"] = "b" * 64
+        path.write_text(json.dumps(meta))
+        with self.assertRaisesRegex(ValueError, "same executable"):
             self.summary()
 
     def test_metadata(self):

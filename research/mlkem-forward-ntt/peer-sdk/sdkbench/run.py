@@ -15,7 +15,8 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 RELEASE = "77b2b6b62b1c6ee9657cc30ad4ab739643b0ea93"
-PROFILES = ("v021", "avx2", "oneshot", "split", "avx2_compact", "compact", "split_compact")
+SHARED = ("split_compact", "split_direct", "split_prepared", "split_batch")
+PROFILES = ("v021", "avx2", "oneshot", "split", "avx2_compact", "compact", *SHARED)
 ROTATION = 2 * len(PROFILES)
 COMPARISONS = (
     ("v021", "avx2"), ("v021", "oneshot"), ("v021", "split"),
@@ -23,10 +24,14 @@ COMPARISONS = (
     ("avx2", "avx2_compact"), ("oneshot", "compact"), ("split", "split_compact"),
     ("compact", "avx2_compact"), ("compact", "split_compact"), ("avx2_compact", "split_compact"),
     ("v021", "avx2_compact"), ("v021", "compact"), ("v021", "split_compact"),
+    ("split_direct", "split_batch"), ("split_compact", "split_batch"),
+    ("split_prepared", "split_batch"), ("split_direct", "split_prepared"),
+    ("split_direct", "split_compact"), ("split", "split_batch"), ("v021", "split_batch"),
 )
 TARGETS = {"x86_64-unknown-linux-gnu": ("portable-one-shot", "portable-c")}
 CASES = {"keygen": (64, 1), "encap": (64, 1), "decap": (64, 1), "reuse": (32, 1),
-         "fresh": (16, 1), **{f"batch_{n}": (max(2, 128 // n), n) for n in (1, 2, 3, 4, 5, 6, 7, 8, 32, 128)}}
+         "fresh": (16, 1), **{f"batch_{n}": (max(2, 128 // n), n) for n in (1, 2, 3, 4, 5, 6, 7, 8, 32, 128)},
+         **{f"cycle_{n}": (32 // n, n) for n in (1, 2, 3, 4, 8, 32)}}
 FILES = ("consumer.rs.in", "direct.inc", "compact.inc", "run.py")
 SOURCES = ("Cargo.toml", "Cargo.lock", "rust-toolchain.toml", "crates", "models",
            "ctstats", "services", "research/continuity-identity-candidate")
@@ -62,13 +67,13 @@ def profile(host, name):
     if name in ("avx2", "avx2_compact"):
         features.append("linux-x86_64-avx2")
         path = "x86_64-native-arith+fips202-avx2"
-    elif name in ("split", "split_compact"):
+    elif name == "split" or name in SHARED:
         features.append("linux-x86_64-split")
         path = "x86_64-avx2+qp-768-one-shot"
     elif name in ("oneshot", "compact"):
         features.append(feature)
         path += "+qp-768-one-shot"
-    if name.endswith("compact"):
+    if name.endswith("compact") or name in SHARED:
         features.append("prepared-peer")
     return features, "mlkem-native-2.1.0/" + path
 
@@ -117,11 +122,12 @@ def build(src, work, host, name):
     return exe, {"features": features, "provider": provider, "sha256": digest(exe)}
 
 
-def parse_run(log, provider):
+def parse_run(log, provider, name):
     lines = log.splitlines()
     require(lines and lines[0] == "provider," + provider, f"incorrect provider {lines[:1]}")
+    require(len(lines) > 1 and lines[1] == "profile," + name, "wrong executable route")
     values = {}
-    for case, count, uses, elapsed in csv.reader(lines[1:]):
+    for case, count, uses, elapsed in csv.reader(lines[2:]):
         require(case in CASES and case not in values, "unexpected or duplicate case")
         require((int(count), int(uses)) == CASES[case] and int(elapsed) > 0, "invalid timing")
         values[case] = int(elapsed)
@@ -141,6 +147,9 @@ def summarize(out):
         features, provider = profile(meta["host"], name)
         row = meta["profiles"][name]
         require((row["features"], row["provider"]) == (features, provider), "profile mismatch")
+    shared_hash = meta["profiles"]["split_compact"]["sha256"]
+    require(len(shared_hash) == 64 and all(meta["profiles"][n]["sha256"] == shared_hash for n in SHARED),
+            "split batch comparisons require the same executable")
     values = {}
     with (out / "raw.jsonl").open() as f:
         for b in range(blocks):
@@ -150,7 +159,7 @@ def summarize(out):
                 row = json.loads(recorded)
                 require([row["block"], row["position"], row["profile"]] == [b, i, name],
                         "wrong order or missing execution")
-                result = parse_run(row["stdout"], meta["profiles"][name]["provider"])
+                result = parse_run(row["stdout"], meta["profiles"][name]["provider"], name)
                 for case, total in result.items():
                     count, uses = CASES[case]
                     values.setdefault((b, name, case), []).append(total / (count * uses))
@@ -206,6 +215,10 @@ def run(args):
                 "sources": {p: digest(HERE / p) for p in FILES}, "profiles": {}, "affinity": None}
         binaries = {}
         for name in PROFILES:
+            if name in SHARED[1:]:
+                binaries[name] = binaries["split_compact"]
+                meta["profiles"][name] = dict(meta["profiles"]["split_compact"])
+                continue
             src = baseline if name == "v021" else candidate
             binaries[name], meta["profiles"][name] = build(src, work, host, name)
         for src, revision in ((baseline, old), (candidate, new)):
@@ -219,8 +232,8 @@ def run(args):
         with (out / "raw.jsonl").open("x") as journal:
             for b in range(args.blocks):
                 for i, name in enumerate(order(b)):
-                    log = output(binaries[name], cwd=work)
-                    parse_run(log, meta["profiles"][name]["provider"])
+                    log = output(binaries[name], name, cwd=work)
+                    parse_run(log, meta["profiles"][name]["provider"], name)
                     journal.write(json.dumps({"block": b, "position": i, "profile": name,
                                               "stdout": log}) + "\n")
                     journal.flush()
@@ -248,7 +261,7 @@ def main():
     parser.add_argument("--candidate", type=Path)
     parser.add_argument("--candidate-ref", default="HEAD")
     parser.add_argument("--out", type=Path)
-    parser.add_argument("--blocks", type=int, default=42)
+    parser.add_argument("--blocks", type=int, default=40)
     parser.add_argument("--replay", type=Path)
     args = parser.parse_args()
     if args.replay:

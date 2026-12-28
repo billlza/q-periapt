@@ -1,10 +1,6 @@
-fn batch_sender<'a>(rt: &'a Runtime, pk: &'a PublicKey)
-    -> impl Fn(usize) -> q_periapt_sdk::Encapsulation + 'a
-{
-    move |n| {
-        for _ in 1..n {
-            drop(black_box(rt.encapsulate(pk, CTX).expect("direct")));
-        }
-        rt.encapsulate(pk, CTX).expect("direct")
+fn batch<const CHECK: bool>(profile: &str, rt: &Runtime, pk: &PublicKey, n: usize, owner: Option<&HybridKey>) {
+    if CHECK {
+        assert!(matches!(profile, "v021" | "avx2" | "oneshot" | "split"));
     }
+    send_batch(n, owner, || rt.encapsulate(pk, CTX).expect("direct"));
 }

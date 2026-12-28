@@ -32,7 +32,22 @@ fn round_trip(rt: &Runtime, key: &HybridKey) {
     assert!(left.as_bytes() == right.as_bytes(), "round trip");
 }
 
-// Only the repeated-recipient case substitutes a prepared callable.
+// Include recipient decoding once per round-trip batch, and ciphertext
+// encoding, decoding, decapsulation and agreement for every message.
+fn send_batch(n: usize, owner: Option<&HybridKey>, send: impl Fn() -> q_periapt_sdk::Encapsulation) {
+    for _ in 0..n {
+        let sent = black_box(send());
+        if let Some(key) = owner {
+            let wire = black_box(sent.ciphertext.to_bytes());
+            let ct = Ciphertext::from_bytes(&wire).expect("wire");
+            let opened = key.decapsulate(&ct, CTX).expect("open");
+            let a = sent.secret.export_for_protocol().expect("sender");
+            let b = opened.export_for_protocol().expect("recipient");
+            assert!(a.as_bytes() == b.as_bytes(), "batch agreement");
+        }
+    }
+}
+
 include!("sdkbench_batch.inc");
 
 fn measure(name: &str, repeats: usize, uses: usize, mut run: impl FnMut()) {
@@ -64,12 +79,11 @@ fn main() {
             == opened.export_for_protocol().expect("receiver").as_bytes());
         pool.push(result.ciphertext);
     }
-    let batch = batch_sender(&rt, pk);
-    let probe = batch(1);
-    let opened = key.decapsulate(&probe.ciphertext, CTX).expect("batch check");
-    assert!(probe.secret.export_for_protocol().expect("sender").as_bytes()
-        == opened.export_for_protocol().expect("receiver").as_bytes());
-    drop((opened, probe));
+    let profile = std::env::args().nth(1).expect("benchmark profile");
+    println!("profile,{profile}");
+    for n in [1, 2, 3] {
+        batch::<true>(&profile, &rt, pk, n, Some(&key));
+    }
     measure("keygen", 64, 1, || {
         drop(black_box(rt.generate_key().expect("keygen")));
     });
@@ -90,7 +104,14 @@ fn main() {
     });
     for n in [1, 2, 3, 4, 5, 6, 7, 8, 32, 128] {
         measure(&format!("batch_{n}"), (128 / n).max(2), n, || {
-            drop(black_box(batch(n)));
+            batch::<false>(&profile, &rt, pk, n, None);
+        });
+    }
+    for n in [1, 2, 3, 4, 8, 32] {
+        measure(&format!("cycle_{n}"), 32 / n, n, || {
+            let wire = black_box(pk.to_bytes());
+            let peer = PublicKey::from_bytes(&wire).expect("decode batch peer");
+            batch::<false>(&profile, &rt, &peer, n, Some(&key));
         });
     }
 }
