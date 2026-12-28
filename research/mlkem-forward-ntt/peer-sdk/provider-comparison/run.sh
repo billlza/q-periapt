@@ -13,11 +13,17 @@ case "$#:$host:${1-}" in
     *) echo "Unsupported host or arguments: $host $*" >&2; exit 1 ;;
 esac
 # Keep both builds parallel. Pin only the release check and timed comparison.
-pinned=()
+# Bash 3.2 treats an empty array as unbound under nounset. The function's
+# positional arguments always contain the command, even without affinity.
+run_provider_command() {
+    if [[ -n "${QP_PROVIDER_CPU:-}" ]]; then
+        set -- taskset -c "$QP_PROVIDER_CPU" "$@"
+    fi
+    "$@"
+}
 if [[ -n "${QP_PROVIDER_CPU:-}" ]]; then
     [[ "$host" == x86_64-unknown-linux-gnu && "$QP_PROVIDER_CPU" =~ ^[0-9]+$ ]]
-    pinned=(taskset -c "$QP_PROVIDER_CPU")
-    "${pinned[@]}" python3 -ISB -c 'import os; assert os.sched_getaffinity(0) == {int(os.environ["QP_PROVIDER_CPU"])}'
+    run_provider_command python3 -ISB -c 'import os; assert os.sched_getaffinity(0) == {int(os.environ["QP_PROVIDER_CPU"])}'
 fi
 temp=$(mktemp -d "${RUNNER_TEMP:?}/qp-providers.XXXXXX")
 ln -s "$root" "$temp/repo"
@@ -47,7 +53,7 @@ for mode in "${profiles[@]}"; do
     cargo build --release --locked --features "$features" -p q-periapt-sdk --example qp_receipt
     bin="$CARGO_TARGET_DIR/release/examples/qp_receipt"
     shasum -a 256 "$bin" > "$out/release.sha256"
-    "${pinned[@]}" "$bin" | tee "$out/release.log"
+    run_provider_command "$bin" | tee "$out/release.log"
     shasum -a 256 -c "$out/release.sha256"
     cargo test --manifest-path "$temp/fixture/Cargo.toml" --locked --release --features "$features" \
         --lib --no-run --message-format=json-render-diagnostics > "$temp/build.jsonl"
@@ -63,7 +69,7 @@ print(paths[0])
 PY
     )
     shasum -a 256 "$bench" > "$out/comparison.sha256"
-    "${pinned[@]}" "$bench" tests::comparison::compare_providers --exact --nocapture | tee "$out/pairs.log"
+    run_provider_command "$bench" tests::comparison::compare_providers --exact --nocapture | tee "$out/pairs.log"
     shasum -a 256 -c "$out/comparison.sha256" "$out/release.sha256" "$out/inputs.sha256"
     python3 -ISB "$dir/verify.py" "$out" "$mode" | tee "$out/summary.txt"
     (cd "$out"; shasum -a 256 *.txt *.log *.sha256 > SHA256SUMS)
