@@ -156,16 +156,15 @@ fn wasm_compiler(target: &str) -> Result<Option<PathBuf>, Box<dyn Error>> {
 }
 
 fn configured_build(
+    prepared: Option<&Path>,
     apple_deployment_target: Option<&(&'static str, String)>,
     compiler: Option<&Path>,
     freestanding: bool,
     implementation: build_support::MlKemImplementation,
 ) -> cc::Build {
     let mut build = cc::Build::new();
-    if cfg!(feature = "prepared-peer") {
-        build.include(PathBuf::from(
-            env::var_os("OUT_DIR").expect("Cargo OUT_DIR"),
-        ));
+    if let Some(directory) = prepared {
+        build.include(directory);
     }
     build.include("src").include(VENDORED_ROOT);
     if let Some((key, version)) = apple_deployment_target {
@@ -293,12 +292,19 @@ fn validate_compiler(
 }
 
 fn compile_native_assembly(
+    prepared: Option<&Path>,
     apple_deployment_target: Option<&(&'static str, String)>,
     c_compiler: &cc::Tool,
     implementation: build_support::MlKemImplementation,
     target_os: &str,
 ) -> Result<PathBuf, Box<dyn Error>> {
-    let mut assembly = configured_build(apple_deployment_target, None, false, implementation);
+    let mut assembly = configured_build(
+        prepared,
+        apple_deployment_target,
+        None,
+        false,
+        implementation,
+    );
     let assembly_compiler = assembly.get_compiler();
     validate_compiler(&assembly_compiler, implementation, target_os)?;
     if !same_compiler_metadata(c_compiler, &assembly_compiler) {
@@ -414,7 +420,8 @@ fn main() -> Result<(), Box<dyn Error>> {
             "x86_64-unknown-linux-gnu" | "aarch64-unknown-linux-musl"
         );
     let peer_bmi = portable_one_shot && target == "x86_64-unknown-linux-gnu";
-    if cfg!(feature = "prepared-peer") {
+    #[cfg(feature = "prepared-peer")]
+    {
         println!("cargo:rerun-if-changed=src/prepared_peer.h");
         println!("cargo:rerun-if-changed=src/peer_pack.h");
         println!("cargo:rerun-if-changed=src/peer_inverse.h");
@@ -427,7 +434,6 @@ fn main() -> Result<(), Box<dyn Error>> {
         if scu.matches(marker).count() != 1 {
             return Err("unexpected mlkem-native SCU layout".into());
         }
-        let out = PathBuf::from(env::var_os("OUT_DIR").ok_or("missing OUT_DIR")?);
         let peer_config = if peer_bmi {
             "#define QPN_MLKEM_PEER_BMI 1\n"
         } else {
@@ -440,16 +446,71 @@ fn main() -> Result<(), Box<dyn Error>> {
         } else {
             ""
         };
-        std::fs::write(
-            out.join("mlkem_native.c"),
-            scu.replace(
-                marker,
-                &format!(
-                    "{marker}\n#if MLK_CONFIG_PARAMETER_SET == 768\n{peer_config}#include \"prepared_peer.h\"\n{extra}#endif"
-                ),
+        let source = scu.replace(
+            marker,
+            &format!(
+                "{marker}\n#if MLK_CONFIG_PARAMETER_SET == 768\n{peer_config}#include \"prepared_peer.h\"\n{extra}#endif"
             ),
-        )?;
+        );
+        with_prepared_source(&source, |directory| {
+            compile(
+                &target,
+                arm_one_shot,
+                portable_one_shot,
+                peer_bmi,
+                Some(directory),
+            )
+        })
     }
+    #[cfg(not(feature = "prepared-peer"))]
+    compile(&target, arm_one_shot, portable_one_shot, peer_bmi, None)
+}
+
+// Cargo may reuse OUT_DIR across builds. Only expose this invocation's
+// generated translation unit to the compiler, never the entire output tree.
+#[cfg(feature = "prepared-peer")]
+fn with_prepared_source(
+    source: &str,
+    compile: impl FnOnce(&Path) -> Result<(), Box<dyn Error>>,
+) -> Result<(), Box<dyn Error>> {
+    let out = PathBuf::from(env::var_os("OUT_DIR").ok_or("missing OUT_DIR")?);
+    if !out.is_absolute()
+        || out
+            .components()
+            .any(|c| c == std::path::Component::ParentDir)
+    {
+        return Err("Cargo OUT_DIR must be an absolute directory without parent traversal".into());
+    }
+    let root = out.canonicalize()?;
+    let directory = tempfile::Builder::new()
+        .prefix("qpn-peer-")
+        .tempdir_in(&root)?;
+    let result = (|| {
+        use std::io::Write;
+        if directory.path().canonicalize()?.parent() != Some(root.as_path()) {
+            return Err("generated source directory left OUT_DIR".into());
+        }
+        std::fs::File::create_new(directory.path().join("mlkem_native.c"))?
+            .write_all(source.as_bytes())?;
+        compile(directory.path())
+    })();
+    let cleanup = directory.close();
+    match (result, cleanup) {
+        (result, Ok(())) => result,
+        (Ok(()), Err(error)) => Err(error.into()),
+        (Err(error), Err(cleanup)) => {
+            Err(format!("{error}; generated source cleanup: {cleanup}").into())
+        }
+    }
+}
+
+fn compile(
+    target: &str,
+    arm_one_shot: bool,
+    portable_one_shot: bool,
+    peer_bmi: bool,
+    prepared: Option<&Path>,
+) -> Result<(), Box<dyn Error>> {
     println!("cargo:rerun-if-changed={NATIVE_C_WRAPPER}");
     println!("cargo:rerun-if-changed={PORTABLE_C_WRAPPER}");
     println!("cargo:rerun-if-changed={NATIVE_ASSEMBLY_WRAPPER}");
@@ -470,7 +531,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let target_vendor = env::var("CARGO_CFG_TARGET_VENDOR")?;
     let enable_x86_candidate = env::var_os("CARGO_FEATURE_LINUX_X86_64_AVX2").is_some();
     let implementation = build_support::select_mlkem_implementation(
-        &target,
+        target,
         &target_arch,
         &target_endian,
         &target_env,
@@ -525,11 +586,12 @@ fn main() -> Result<(), Box<dyn Error>> {
         }
         println!("cargo:rustc-cfg=qpn_mlkem_x86_dispatch");
     }
-    let apple_deployment_target = apple_deployment_target(&target, &target_os, &target_vendor)?;
-    let wasm_compiler = wasm_compiler(&target)?;
+    let apple_deployment_target = apple_deployment_target(target, &target_os, &target_vendor)?;
+    let wasm_compiler = wasm_compiler(target)?;
     let freestanding = target_arch == "wasm32" || target_os == "none";
 
     let mut build = configured_build(
+        prepared,
         apple_deployment_target.as_ref(),
         wasm_compiler.as_deref(),
         freestanding,
@@ -623,6 +685,7 @@ fn main() -> Result<(), Box<dyn Error>> {
         || implementation == build_support::MlKemImplementation::X86_64Dispatch
     {
         let assembly_object = compile_native_assembly(
+            prepared,
             apple_deployment_target.as_ref(),
             &compiler,
             implementation,

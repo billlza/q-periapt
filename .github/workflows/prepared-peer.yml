@@ -153,6 +153,28 @@ jobs:
         with:
           toolchain: 1.98.1
           components: clippy,rustfmt
+      - name: Check prepared source isolation across incremental builds
+        if: matrix.runner == 'ubuntu-24.04'
+        shell: bash
+        run: |
+          set -euo pipefail
+          CARGO_TARGET_DIR=$(mktemp -d "$RUNNER_TEMP/peer-rebuild.XXXXXXXX")
+          export CARGO_TARGET_DIR
+          build=(cargo build --locked -p q-periapt-mlkem-native-sys --features prepared-peer)
+          "${build[@]}"
+          shopt -s nullglob
+          dirs=("$CARGO_TARGET_DIR"/debug/build/q-periapt-mlkem-native-sys-*/out)
+          test "${#dirs[@]}" = 1
+          out=${dirs[0]}
+          test -d "$out" && test ! -L "$out" || exit 1
+          printf '%s\n' '#error stale source in shared Cargo output' > "$CARGO_TARGET_DIR/sentinel"
+          (set -C; cat "$CARGO_TARGET_DIR/sentinel" > "$out/mlkem_native.c")
+          touch crates/q-periapt-mlkem-native-sys/src/prepared_peer.h
+          "${build[@]}" --message-format=json | jq -es '
+            any(.[]; .reason=="compiler-artifact" and .target.name=="q_periapt_mlkem_native_sys" and .fresh==false)'
+          cmp "$CARGO_TARGET_DIR/sentinel" "$out/mlkem_native.c"
+          staging=("$out"/qpn-peer-*)
+          test "${#staging[@]}" = 0
       - name: Check both SDK modes and immutable peer handling
         shell: bash
         env:
