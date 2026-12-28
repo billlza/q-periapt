@@ -72,7 +72,7 @@ jobs:
             taskset -cp $$
           } | tee "$out/machine.txt"
           sha256sum Cargo.lock ../baseline/Cargo.lock .github/workflows/measure-sdk-split.yml \
-            "$SDK_BENCH"/* "$PROVIDERS"/{*.in,*.py,run.sh} artifact/evidence_io.py \
+            "$SDK_BENCH"/* "$PROVIDERS"/{*.in,*.py,run.sh} artifact/{evidence_io.py,python-run.sh,python-env.sh,python_bootstrap.py} \
             crates/q-periapt-{sdk,backends,mlkem-native-sys}/Cargo.toml \
             crates/q-periapt-sdk/src/{lib,tests}.rs \
             crates/q-periapt-mlkem-native-sys/{build.rs,src/lib.rs,src/raw.rs,src/tests.rs} > "$out/build.sha256"
@@ -106,22 +106,22 @@ jobs:
         working-directory: candidate
         run: |
           set -euo pipefail
-          python3 -ISB "$SDK_BENCH/test_replay.py"
+          sh artifact/python-run.sh "$SDK_BENCH/test_replay.py"
           dir="$RUNNER_TEMP/results/sdk"
-          python3 -ISB "$SDK_BENCH/run.py" --baseline ../baseline --candidate . --out "$dir" --blocks 40
-          python3 -ISB "$SDK_BENCH/run.py" --replay "$dir" > "$RUNNER_TEMP/replay.csv"
+          sh artifact/python-run.sh "$SDK_BENCH/run.py" --baseline ../baseline --candidate . --out "$dir" --blocks 40
+          sh artifact/python-run.sh "$SDK_BENCH/run.py" --replay "$dir" > "$RUNNER_TEMP/replay.csv"
           diff -u "$dir/summary.csv" "$RUNNER_TEMP/replay.csv"
       - name: Compare SDK providers with RustCrypto and libcrux on the same CPU
         if: ${{ !cancelled() }}
         working-directory: candidate
         run: |
           set -euo pipefail
-          python3 -ISB "$PROVIDERS/test_verify.py"
-          cpu=$(python3 -ISB -c 'import os; print(min(os.sched_getaffinity(0)))')
+          sh artifact/python-run.sh "$PROVIDERS/test_verify.py"
+          cpu=$(sh artifact/python-run.sh -c 'import os; print(min(os.sched_getaffinity(0)))')
           echo "$cpu" > "$RUNNER_TEMP/results/provider-cpu.txt"
           QP_PROVIDER_CPU="$cpu" bash "$PROVIDERS/run.sh" --split
           dir="$RUNNER_TEMP/results/split"
-          python3 -ISB "$PROVIDERS/verify.py" "$dir" split | diff -u "$dir/summary.txt" -
+          sh artifact/python-run.sh "$PROVIDERS/verify.py" "$dir" split | diff -u "$dir/summary.txt" -
           (cd "$dir" && sha256sum --check SHA256SUMS)
           sha256sum --check "$RUNNER_TEMP/results/build.sha256"
       - name: Rebuild SDK profiles with the other compiler on this host
@@ -134,9 +134,9 @@ jobs:
           out="$RUNNER_TEMP/results"
           dir="$out/sdk-other"
           "$CC" --version | tee "$out/other-compiler.txt"
-          python3 -ISB "$SDK_BENCH/run.py" --baseline ../baseline --candidate . --out "$dir" --blocks 40
-          python3 -ISB "$SDK_BENCH/run.py" --replay "$dir" | diff -u "$dir/summary.csv" -
-          python3 -ISB - "$out" <<'PYTHON'
+          sh artifact/python-run.sh "$SDK_BENCH/run.py" --baseline ../baseline --candidate . --out "$dir" --blocks 40
+          sh artifact/python-run.sh "$SDK_BENCH/run.py" --replay "$dir" | diff -u "$dir/summary.csv" -
+          sh artifact/python-run.sh - "$out" <<'PYTHON'
           import json, sys
           from pathlib import Path
           root = Path(sys.argv[1])
