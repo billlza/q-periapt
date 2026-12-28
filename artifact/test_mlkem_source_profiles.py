@@ -115,6 +115,8 @@ class MlKemSourceProfilesTests(unittest.TestCase):
             {},
             {"linux-x86_64-avx2": []},
             {**features, "linux-x86_64-avx512": []},
+            {**features, "prepared-peer": []},
+            {**features, "prepared-peer": ["dep:tempfile", "linux-x86_64-avx512"]},
             {**features, "prepared-peer": ["linux-x86_64-avx512"]},
             {**features, "default": ["prepared-peer"]},
             {**features, "default": ["aarch64-one-shot"]},
@@ -143,7 +145,11 @@ class MlKemSourceProfilesTests(unittest.TestCase):
 
     def test_prepared_peer_stays_opt_in_without_isa_requirements(self) -> None:
         sdk = tomllib.loads((ROOT / "crates/q-periapt-sdk/Cargo.toml").read_text())
-        self.assertEqual(self.features["prepared-peer"], [])
+        native = tomllib.loads((SYS_CRATE / "Cargo.toml").read_text())
+        self.assertEqual(self.features["prepared-peer"], ["dep:tempfile"])
+        self.assertEqual(native["build-dependencies"]["tempfile"],
+                         {"version": "=3.27.0", "optional": True})
+        self.assertNotIn("tempfile", native.get("dependencies", {}))
         self.assertEqual(sdk["features"].get("default", []), [])
         self.assertCountEqual(sdk["features"]["prepared-peer"], [
             "q-periapt-backends/prepared-peer",

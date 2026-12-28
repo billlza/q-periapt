@@ -8,7 +8,11 @@ edition="2021"
 publish=false
 
 [lints.rust]
-unexpected_cfgs = {level="warn", check-cfg=["cfg(qperiapt_performance_evidence)"]}
+# This isolated comparison compiles SDK sources without either AWS-LC path.
+unexpected_cfgs = {level="warn", check-cfg=[
+    "cfg(qperiapt_performance_evidence)",
+    'cfg(feature, values("aws-lc-policy", "aws-lc-x25519"))',
+]}
 
 [features]
 portable-one-shot = ["q-periapt-backends/portable-one-shot"]

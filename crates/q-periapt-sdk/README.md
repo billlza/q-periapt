@@ -240,3 +240,24 @@ On Linux x86-64, `prepared-peer` alone selects the incremental digest for
 direct encapsulation. Other decapsulation configurations retain RustCrypto
 SHA3-256. The default build, transcript fields, policy binding, entropy source,
 wire encoding and key lifetime stay unchanged.
+
+### Optional Linux x86-64 GNU deployment profile
+
+For a dedicated Linux GNU x86-64 application, measure the following combination
+against your usual release build. In a multi-target application, put the
+additional feature requests under the GNU target only.
+
+```toml
+[target.x86_64-unknown-linux-gnu.dependencies]
+q-periapt-sdk = { path = "crates/q-periapt-sdk", features = ["linux-x86_64-split", "aws-lc-policy", "aws-lc-x25519"] }
+```
+
+Adjust the path relative to the application manifest. These features require
+this development source. The published 0.2.1 package predates them. The policy
+verifier checks every signature. Ordinary X25519 operations use aws-lc-rs.
+This combination adds a native dependency. For a smaller executable, compare
+`AWS_LC_SYS_SMALL=1 cargo build --locked --release` to the same application
+with `AWS_LC_SYS_SMALL=0`. Apply this setting in the application build.
+It affects other users of the same aws-lc-sys library in that build, so also
+measure any unrelated TLS or bulk encryption workloads before adopting it.
+The SDK does not set this variable or enable these features by default.

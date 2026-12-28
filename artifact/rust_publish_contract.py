@@ -2951,7 +2951,7 @@ _SDK_021_LOCAL_SOURCE_SHA256 = {
 # separate opt-in profile does not change any released source identity.
 _SDK_AVX512_LOCAL_SOURCE_SHA256 = {
     **_SDK_021_LOCAL_SOURCE_SHA256,
-    "build.rs": "a38c5462fe44b73154a04e11a1629e479124da32dd7ee45b234b54e5c6dc8856",
+    "build.rs": "4b84635ae0f59514128991604f05bfb5470707af245ec90211d5dd28d3d86d42",
     "src/aarch64_one_shot.h": "af8a685c889d474ddf21cabe44ed940b15d86284ec571ddaad6ead24946fedc7",
     "src/chained/arithmetic.c": "78ce4aa494da693871fb54095867d586df774a4dc718a5a71cde0a3832c6737c",
     "src/chained/arithmetic.h": "22d6a01b34e8e7fbcff3ee2429359f2c7f9133ec240bc9ad6010c926e0b92328",
@@ -2993,7 +2993,7 @@ def validate_mlkem_avx512_candidate(
     expected = {
         "linux-x86_64-avx2": [],
         "linux-x86_64-avx512": ["linux-x86_64-avx2"],
-        "prepared-peer": [],
+        "prepared-peer": ["dep:tempfile"],
         "portable-one-shot": ["prepared-peer"],
         "linux-x86_64-split": ["linux-x86_64-avx2", "portable-one-shot"],
         "aarch64-one-shot": ["prepared-peer"],

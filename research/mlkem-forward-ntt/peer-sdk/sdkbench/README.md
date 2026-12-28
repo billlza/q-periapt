@@ -77,3 +77,39 @@ always use platform randomness. Reuse covers encoding, decoding, encapsulation,
 decapsulation, export and agreement. Fresh constructs a new verified Runtime
 and generates a key before that entire exchange. It measures warmed code in
 one process and excludes process startup, signing and storage I/O.
+
+## Package and size checks for the Linux GNU candidate
+
+Run on a native Linux x86-64 GNU host with AVX2, BMI2, GCC, Clang, binutils,
+Python 3.10 or later and qemu-user. Use a clean Git checkout.
+
+```sh
+bench=research/mlkem-forward-ntt/peer-sdk/sdkbench
+cargo fetch --locked
+python3 -ISB "$bench/test_footprint.py"
+python3 -ISB "$bench/footprint.py" --out ../footprint --clang clang
+python3 -ISB "$bench/footprint.py" --replay ../footprint
+CC=gcc python3 -ISB "$bench/installed.py" --qemu qemu-x86_64 > ../installed.jsonl
+```
+
+The size experiment holds Rust release settings and the three SDK features
+constant. It compares AWS_LC_SYS_SMALL=0 and 1 under both C compilers.
+Each of 64 blocks runs all four stripped benchmark executables forward and
+backward in rotated order, pinned to one logical CPU. A positive percentage
+is a reduction in elapsed time. Use both order medians and paired wins to
+interpret small changes. Keep results separate by CPU model and compiler.
+Two operating system images do not imply two CPU architectures.
+
+The install check builds seven local .crate files and patches crates.io
+resolution in an external application with one direct SDK dependency.
+The executable only consumes a signed policy. Its size excludes the signing
+fixture used by the timing harness. Native and emulated runs cover signed
+reopen, a changed signature, exchange, serialization and closure. The reported
+build ID identifies the compiled dispatcher. Emulation checks functionality
+only. Non-host target checks compare Cargo resolution only.
+
+A temporary application opts into a Linux GNU x86-64 default with an optional
+target-specific dependency so that disabling defaults remains testable.
+On this candidate, users requesting only AVX2 or one-shot must also disable
+the application's default features. Cargo combines additive feature requests.
+This exercise leaves the SDK, backend and sys crate defaults untouched.
