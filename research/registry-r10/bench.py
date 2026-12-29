@@ -35,7 +35,7 @@ def build(role):
     tree=git(r,'write-tree')
     assert tree==trees[role], (role,tree)
     print('SOURCE',role,tree,flush=True)
-    dest=TARGET/'native'
+    dest=TARGET/role
     env=dict(os.environ,CARGO_TARGET_DIR=str(dest),QPERIAPT_PYTHON=sys.executable)
     run(r,'cargo','fmt','--check','-p','q-periapt-ffi',env=env)
     flags=[] if WINDOWS else ['--','-C','link-arg=-Wl,-soname,libq_periapt_ffi.so.2']
@@ -60,8 +60,8 @@ def compare(name,roles,blocks):
     run(ROOT,*PY,LAB/'run.py','--repo',TMP/'r7',*args,'--blocks',str(blocks),'--out',OUT/name)
     run(ROOT,*PY,LAB/'check_tables.py',OUT/name)
 if __name__=='__main__':
-    assert __debug__ and git(ROOT,'rev-parse','HEAD^')==HEAD and git(ROOT,'rev-parse','HEAD~3')==BASE
-    assert not git(ROOT,'diff','--name-only','HEAD^','HEAD','--','crates','artifact','bindings','Cargo.toml','Cargo.lock')
+    assert __debug__ and git(ROOT,'rev-parse','HEAD~2')==HEAD and git(ROOT,'rev-parse','HEAD~4')==BASE
+    assert not git(ROOT,'diff','--name-only','HEAD~2','HEAD','--','crates','artifact','bindings','Cargo.toml','Cargo.lock')
     print('HOST',platform.platform(),platform.processor(),os.cpu_count(),flush=True)
     trees=json.loads((LAB/'trees.json').read_text())
     OUT.mkdir()

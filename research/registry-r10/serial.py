@@ -34,7 +34,7 @@ def build(role,repo,features,cache):
     src=source(repo)
     rust=get(repo,'rustc','-vV')
     assert 'release: 1.98.1\n' in rust
-    target=cache/'native'
+    target=cache/role
     target.mkdir(exist_ok=True,parents=True)
     env={k:v for k,v in os.environ.items() if k not in (
         'CARGO_ENCODED_RUSTFLAGS','CARGO_BUILD_TARGET','RUSTC_WRAPPER','RUSTC_WORKSPACE_WRAPPER','RUSTC')}
@@ -47,12 +47,7 @@ def build(role,repo,features,cache):
         subprocess.run(['codesign','--verify','--strict',exe],check=True)
     assert source(repo)==src
     git=get(repo,'git','rev-parse','HEAD') if (repo/'.git').exists() else None
-    isolated=cache/role/exe.name
-    isolated.parent.mkdir(exist_ok=True,parents=True)
-    shutil.copyfile(exe,isolated)
-    shutil.copymode(exe,isolated)
-    assert digest(exe)==digest(isolated)
-    return isolated,dict(head=git,rust=rust,cargo=get(repo,'cargo','-V'),command=args,sources=src,
+    return exe,dict(head=git,rust=rust,cargo=get(repo,'cargo','-V'),command=args,sources=src,
                     sha256=digest(exe),size=exe.stat().st_size)
 def parse(data):
     rows=list(csv.reader(io.StringIO(data.decode('ascii')),delimiter='\t'))
