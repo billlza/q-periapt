@@ -2,6 +2,9 @@ name: ABI 2 registry lock comparison
 on:
   push:
     branches: ['performance/030-registry-locks-20261229']
+concurrency:
+  group: abi2-locks-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 env:
@@ -46,7 +49,7 @@ jobs:
       - name: Check source ancestry and record host
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 7218eaed0bcf91330f3b7c95a32d4e9632e8a705
+          test "$(git rev-parse HEAD^)" = 07df462d30a2fa6dd39d46b6ab512429c679d3ea
           git diff --exit-code HEAD^ HEAD -- crates bindings artifact Cargo.lock Cargo.toml
           rustc -Vv
           lscpu
@@ -82,7 +85,7 @@ jobs:
           git -C r5 worktree add --detach ../sets HEAD^
           git -C r5 worktree add --detach ../vlb HEAD^
           git -C vlb apply --index "$GITHUB_WORKSPACE/$HARNESS/r5/vlb.patch"
-          test "$(git -C vlb write-tree)" = f1b4f39bcd85e146980973f7b79c27eebb2638ad
+          test "$(git -C vlb write-tree)" = e645c5f45740b144c56cf8aae3c2901a8bc64699
           for d in prior sets vlb; do
             (
               cd "$d"

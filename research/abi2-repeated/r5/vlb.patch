@@ -106,7 +106,7 @@ index 99061285a..5e84c1c9e 100644
  
      fn invalidate_key_cache(&self, table: &mut Table<N>, handle: u64, object: &Object) {
 diff --git a/crates/q-periapt-ffi/src/sdk/registry/tests.rs b/crates/q-periapt-ffi/src/sdk/registry/tests.rs
-index da6e5a341..1b24e9387 100644
+index da6e5a341..0883e3b27 100644
 --- a/crates/q-periapt-ffi/src/sdk/registry/tests.rs
 +++ b/crates/q-periapt-ffi/src/sdk/registry/tests.rs
 @@ -333,6 +333,47 @@ fn key_hints_are_weak_and_validate_colliding_handles_and_owners() {
@@ -157,3 +157,12 @@ index da6e5a341..1b24e9387 100644
  #[test]
  fn key_hits_observe_table_poison_and_bucket_poison_cannot_revive_a_handle() {
      let registry = Registry::<8>::new();
+@@ -417,7 +458,7 @@ fn closing_one_handle_or_its_parent_invalidates_all_concurrent_readers() {
+             .all(|&v| v == (0, 0)));
+         assert!(registry.key_cache.iter().all(|bucket| bucket
+             .0
+-            .lock()
++            .read()
+             .expect("bucket")
+             .iter()
+             .all(Option::is_none)));
