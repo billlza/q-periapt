@@ -1,0 +1,142 @@
+name: ABI 2 repeated recipients and registry tails
+on:
+  push:
+    branches: ['performance/030-peer-tail-20261229']
+permissions:
+  contents: read
+env:
+  CARGO_NET_RETRY: '10'
+  CARGO_HTTP_MULTIPLEXING: 'false'
+  CARGO_TERM_COLOR: never
+  HARNESS: research/abi2-repeated
+jobs:
+  compare:
+    name: ${{ matrix.subject }} on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+        subject: [registry, peer]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout: |
+            crates
+            ctstats
+            services
+            models
+            artifact
+            bindings
+            research/hqc-fips207-candidate
+            fuzz
+            research/continuity-identity-candidate
+            .github/workflows
+            research/abi2-repeated
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: rustfmt,clippy
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14.7'
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961
+        if: matrix.subject == 'peer'
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Check source ancestry and record host
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = 9645e1e2d29fd155235aaf99c183f86b81f9a690
+          git diff --exit-code HEAD^ HEAD -- crates bindings artifact Cargo.lock Cargo.toml
+          rustc -Vv
+          lscpu
+          mkdir receipts
+      - name: Build and check C and host JVM consumers
+        if: matrix.subject == 'peer'
+        run: |
+          set -euo pipefail
+          bash "$HARNESS/peer/libraries.sh" "$PWD" default aws
+          bash "$HARNESS/peer/build.sh" "$PWD" libs bench default aws
+      - name: Measure per-message exchange and verify replay
+        if: matrix.subject == 'peer'
+        run: |
+          set -euo pipefail
+          python3 -IB "$HARNESS/peer/measure.py" run bench 12
+          mv bench/results receipts/peer
+          python3 -IB "$HARNESS/peer/measure.py" replay receipts/peer > receipts/peer/summary.csv
+          python3 -IB "$HARNESS/peer/measure.py" replay receipts/peer | cmp receipts/peer/summary.csv -
+          cat receipts/peer/summary.csv
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: matrix.subject == 'registry'
+        with:
+          persist-credentials: false
+          path: shards
+          fetch-depth: 2
+          ref: 8419718ab052892ebad3e0ea714c523a987f3a6b
+          sparse-checkout: |
+            crates
+            ctstats
+            services
+            models
+            artifact
+            bindings
+            research/hqc-fips207-candidate
+            fuzz
+            research/continuity-identity-candidate
+            .github/workflows
+      - name: Verify both registry revisions and build in separate targets
+        if: matrix.subject == 'registry'
+        run: |
+          set -euo pipefail
+          test "$(git -C shards rev-parse HEAD)" = 8419718ab052892ebad3e0ea714c523a987f3a6b
+          test "$(git -C shards rev-parse HEAD^)" = d3161a94fd11c2755b494e0e35d6ed8a0af2c6e3
+          git -C shards worktree add --detach ../prior HEAD^
+          export QPERIAPT_PYTHON="$(command -v python3)"
+          for d in prior shards; do
+            (
+              cd "$d"
+              export CARGO_TARGET_DIR="$PWD/target"
+              cargo fmt --check -p q-periapt-ffi
+              cargo rustc -p q-periapt-ffi --release --locked --crate-type cdylib -- -C link-arg=-Wl,-soname,libq_periapt_ffi.so.2
+              cp target/release/libq_periapt_ffi_abi2.so libq_periapt_ffi.so.2
+              sh artifact/python-run.sh artifact/c_abi_contract.py --platform linux --library "$PWD/libq_periapt_ffi.so.2"
+              cargo test -p q-periapt-ffi --release --locked --lib
+              cargo clippy -p q-periapt-ffi --release --locked --all-targets -- -D warnings
+            )
+          done
+      - name: Measure public reads, writer cycles, exchanges and close
+        if: matrix.subject == 'registry'
+        run: |
+          set -euo pipefail
+          for suite in core mixed close wide; do
+            python3 -IB "$HARNESS/registry/run.py" --repo shards --lib prior="$PWD/prior/libq_periapt_ffi.so.2" --lib shards="$PWD/shards/libq_periapt_ffi.so.2" --suite "$suite" --blocks 12 --out "receipts/$suite"
+            echo "RESULTS $suite"
+            cat "receipts/$suite/summary.csv"
+          done
+      - name: Retain checksummed timing tables in the run log
+        if: always()
+        run: |
+          python3 -IB - <<'PY'
+          from pathlib import Path
+          import base64, hashlib, zlib
+          for file in sorted(Path('receipts').glob('*/*')):
+              if not file.is_file(): continue
+              if file.parent.name != 'peer' and file.name not in ('manifest.json','summary.csv','paired.csv','overlap.csv','byprocess.csv'): continue
+              name = file.relative_to('receipts').as_posix()
+              data = file.read_bytes()
+              print('FILE_START',name,hashlib.sha256(data).hexdigest())
+              text = base64.b64encode(zlib.compress(data,9)).decode('ascii')
+              for i in range(0,len(text),1200):
+                  print('FILE_CHUNK',name,i,text[i:i+1200])
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: abi2-${{ matrix.subject }}-${{ matrix.os }}-${{ github.run_attempt }}
+          path: receipts
+          if-no-files-found: error
