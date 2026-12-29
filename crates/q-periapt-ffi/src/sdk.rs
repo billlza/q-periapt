@@ -163,11 +163,38 @@ const ADMISSION_LANE_CAPACITY: usize = Q_PERIAPT_SDK_MAX_CALLS / ADMISSION_LANE_
 
 const _: () = assert!(ADMISSION_LANE_COUNT * ADMISSION_LANE_CAPACITY == Q_PERIAPT_SDK_MAX_CALLS);
 
+// These locks always grant exclusive access. On macOS, use the same
+// write guard on the hot path and for ordered snapshots of all lanes.
+#[cfg(target_os = "macos")]
+type HotLock<T> = std::sync::RwLock<T>;
+
+#[cfg(not(target_os = "macos"))]
+type HotLock<T> = std::sync::Mutex<T>;
+
+#[cfg(target_os = "macos")]
+type HotGuard<'a, T> = std::sync::RwLockWriteGuard<'a, T>;
+
+#[cfg(not(target_os = "macos"))]
+type HotGuard<'a, T> = std::sync::MutexGuard<'a, T>;
+
+#[inline]
+fn exclusive<T>(lock: &HotLock<T>) -> std::sync::LockResult<HotGuard<'_, T>> {
+    #[cfg(target_os = "macos")]
+    {
+        lock.write()
+    }
+
+    #[cfg(not(target_os = "macos"))]
+    {
+        lock.lock()
+    }
+}
+
 #[repr(align(128))]
-struct AdmissionLane(std::sync::Mutex<usize>);
+struct AdmissionLane(HotLock<usize>);
 
 static ADMISSION_LANES: [AdmissionLane; ADMISSION_LANE_COUNT] =
-    [const { AdmissionLane(std::sync::Mutex::new(0)) }; ADMISSION_LANE_COUNT];
+    [const { AdmissionLane(HotLock::new(0)) }; ADMISSION_LANE_COUNT];
 
 fn preferred_lane() -> usize {
     static NEXT_LANE: AtomicUsize = AtomicUsize::new(0);
@@ -186,8 +213,9 @@ fn preferred_lane() -> usize {
     }
 }
 
-fn admission_lane_lock(lane: &AdmissionLane) -> std::sync::MutexGuard<'_, usize> {
-    match lane.0.lock() {
+#[inline]
+fn admission_lane_lock(lane: &AdmissionLane) -> HotGuard<'_, usize> {
+    match exclusive(&lane.0) {
         Ok(count) => count,
         Err(poisoned) => poisoned.into_inner(),
     }

@@ -233,7 +233,7 @@ pub(super) struct Registry<const N: usize> {
 type KeyCacheWays = [Option<KeyCacheEntry>; 2];
 
 #[repr(align(128))]
-struct KeyCacheBucket(Mutex<KeyCacheWays>);
+struct KeyCacheBucket(super::HotLock<KeyCacheWays>);
 
 struct KeyCacheEntry {
     handle: u64,
@@ -243,7 +243,7 @@ struct KeyCacheEntry {
 impl<const N: usize> Registry<N> {
     pub(super) const fn new() -> Self {
         Self {
-            key_cache: [const { KeyCacheBucket(Mutex::new([None, None])) }; 16],
+            key_cache: [const { KeyCacheBucket(super::HotLock::new([None, None])) }; 16],
             table: Mutex::new(Table {
                 key_owners: [[(0, 0); 2]; 16],
                 next: 1,
@@ -307,10 +307,35 @@ impl<const N: usize> Registry<N> {
         usize::from(index)
     }
 
+    #[cfg(target_os = "macos")]
+    #[inline]
+    fn uncached(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
+        match self.lock()?.checked_live(handle)? {
+            (Object::Key(key), _) => Ok(Arc::clone(key)),
+            _ => Err(Q_PERIAPT_ERR_CLOSED),
+        }
+    }
+
     pub(super) fn key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
         let index = Self::key_bucket(handle);
 
-        if let Some(bucket) = self.key_cache_lock(index) {
+        // A contended or poisoned bucket cannot supply a lease. Validate
+        // through the table without waiting behind readers of the same ID.
+        #[cfg(target_os = "macos")]
+        let bucket = self
+            .key_cache
+            .get(index)
+            .and_then(|bucket| bucket.0.try_write().ok());
+
+        #[cfg(target_os = "macos")]
+        if bucket.is_none() {
+            return self.uncached(handle);
+        }
+
+        #[cfg(not(target_os = "macos"))]
+        let bucket = self.key_cache_lock(index);
+
+        if let Some(bucket) = bucket {
             if self.table.is_poisoned() {
                 return Err(Q_PERIAPT_ERR_INTERNAL);
             }
@@ -355,8 +380,9 @@ impl<const N: usize> Registry<N> {
         Ok(key)
     }
 
-    fn key_cache_lock(&self, index: usize) -> Option<MutexGuard<'_, KeyCacheWays>> {
-        self.key_cache.get(index)?.0.lock().ok()
+    #[inline]
+    fn key_cache_lock(&self, index: usize) -> Option<super::HotGuard<'_, KeyCacheWays>> {
+        super::exclusive(&self.key_cache.get(index)?.0).ok()
     }
 
     fn invalidate_key_cache(&self, table: &mut Table<N>, handle: u64, object: &Object) {

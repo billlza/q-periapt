@@ -333,6 +333,49 @@ fn key_hints_are_weak_and_validate_colliding_handles_and_owners() {
     assert_eq!(Arc::strong_count(&next), 1);
 }
 
+#[cfg(target_os = "macos")]
+#[test]
+fn busy_bucket_reads_use_the_checked_table_without_waiting_for_the_bucket() {
+    let registry = Registry::<8>::new();
+    let rt = runtime();
+    let parent = publish(&registry, 0, Object::Runtime(rt.clone()));
+    let first = Arc::new(RwLock::new(rt.generate_key().expect("key")));
+    let a = publish(&registry, parent, Object::Key(first.clone()));
+    let stale = (a + 1..a + 80)
+        .find(|&h| Registry::<8>::key_bucket(h) == Registry::<8>::key_bucket(a))
+        .expect("same bucket");
+    registry.lock().expect("table").next = stale;
+    let closed = publish(
+        &registry,
+        parent,
+        Object::Key(Arc::new(RwLock::new(rt.generate_key().expect("sibling")))),
+    );
+    assert_eq!(closed, stale);
+    registry.close(closed).expect("close sibling");
+    assert!(Arc::ptr_eq(&registry.key(a).expect("warm"), &first));
+
+    std::thread::scope(|scope| {
+        let (tx, rx) = std::sync::mpsc::channel();
+        let held = registry
+            .key_cache_lock(Registry::<8>::key_bucket(a))
+            .expect("busy bucket");
+        let target = &registry;
+        scope.spawn(move || {
+            let live = target.key(a);
+            let rejected = matches!(target.key(stale), Err(Q_PERIAPT_ERR_CLOSED));
+            tx.send((live, rejected)).expect("send observations");
+        });
+        let observation = rx.recv_timeout(Duration::from_secs(10));
+        drop(held);
+        let (live, rejected) = observation.expect("read while bucket is held");
+        assert!(Arc::ptr_eq(&live.expect("checked live key"), &first));
+        assert!(rejected);
+    });
+    registry.close(parent).expect("close parent");
+    assert!(matches!(registry.key(a), Err(Q_PERIAPT_ERR_CLOSED)));
+    assert_eq!(Arc::strong_count(&first), 1);
+}
+
 #[test]
 fn key_hits_observe_table_poison_and_bucket_poison_cannot_revive_a_handle() {
     let registry = Registry::<8>::new();
@@ -415,9 +458,8 @@ fn closing_one_handle_or_its_parent_invalidates_all_concurrent_readers() {
             .iter()
             .flatten()
             .all(|&v| v == (0, 0)));
-        assert!(registry.key_cache.iter().all(|bucket| bucket
-            .0
-            .lock()
+        assert!((0..registry.key_cache.len()).all(|index| registry
+            .key_cache_lock(index)
             .expect("bucket")
             .iter()
             .all(Option::is_none)));
