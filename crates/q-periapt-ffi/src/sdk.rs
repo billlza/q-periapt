@@ -20,7 +20,7 @@ use std::{
     mem::size_of,
     panic::{catch_unwind, AssertUnwindSafe},
     sync::{
-        atomic::{AtomicUsize, Ordering},
+        atomic::{AtomicBool, AtomicUsize, Ordering},
         Arc, RwLock,
     },
 };
@@ -193,57 +193,146 @@ fn admission_lane_lock(lane: &AdmissionLane) -> std::sync::MutexGuard<'_, usize>
     }
 }
 
-struct Admission {
-    lane: &'static AdmissionLane,
+// Reserve exactly one of lane zero's permits. Until calls overlap, avoid
+// both TLS and the lane mutex. A stale hint can change the route only:
+// both routes must always acquire a real permit from the same fixed budget.
+static SOLO_BUSY: AtomicBool = AtomicBool::new(false);
+static CONTENDED: AtomicBool = AtomicBool::new(false);
+
+#[repr(align(128))]
+struct GenerationCount(AtomicUsize);
+
+static ACTIVE_GENERATIONS: GenerationCount = GenerationCount(AtomicUsize::new(0));
+
+enum Admission {
+    Solo,
+    Lane(&'static AdmissionLane),
 }
 
 impl Admission {
+    #[inline]
+    fn try_solo() -> bool {
+        SOLO_BUSY
+            .compare_exchange(false, true, Ordering::Acquire, Ordering::Relaxed)
+            .is_ok()
+    }
+
+    #[inline]
+    fn try_lane(lane: &'static AdmissionLane, count: &mut usize) -> Option<Self> {
+        let capacity = if ADMISSION_LANES
+            .first()
+            .is_some_and(|first| std::ptr::eq(first, lane))
+        {
+            ADMISSION_LANE_CAPACITY.saturating_sub(1)
+        } else {
+            ADMISSION_LANE_CAPACITY
+        };
+
+        if *count >= capacity {
+            return None;
+        }
+
+        *count = count.checked_add(1)?;
+        Some(Self::Lane(lane))
+    }
+
+    #[inline]
     fn enter() -> StatusResult<Self> {
+        if !CONTENDED.load(Ordering::Relaxed) {
+            if Self::try_solo() {
+                return Ok(Self::Solo);
+            }
+            CONTENDED.store(true, Ordering::Relaxed);
+        }
+
         let lane = ADMISSION_LANES
             .get(preferred_lane())
             .ok_or(Q_PERIAPT_ERR_INTERNAL)?;
 
         {
             let mut count = admission_lane_lock(lane);
-            if *count < ADMISSION_LANE_CAPACITY {
-                *count = count.saturating_add(1);
-                return Ok(Self { lane });
+            if let Some(admission) = Self::try_lane(lane, &mut count) {
+                return Ok(admission);
             }
         }
 
         Self::enter_slow()
     }
 
-    // Never reject on a local count. Lock in array order after dropping
-    // the fast guard, so a full snapshot has one linearization point.
+    // Release the preferred lane before locking all lanes in array order.
+    // A failed solo CAS while all 63 lane permits are held proves saturation.
     #[cold]
     fn enter_slow() -> StatusResult<Self> {
         let mut counts = ADMISSION_LANES.each_ref().map(admission_lane_lock);
 
         for (lane, count) in ADMISSION_LANES.iter().zip(counts.iter_mut()) {
-            if **count < ADMISSION_LANE_CAPACITY {
-                **count = count.saturating_add(1);
-                return Ok(Self { lane });
+            if let Some(admission) = Self::try_lane(lane, count) {
+                return Ok(admission);
             }
         }
 
-        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
+        if Self::try_solo() {
+            Ok(Self::Solo)
+        } else {
+            Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
+        }
     }
 }
 
 impl Drop for Admission {
+    #[inline]
     fn drop(&mut self) {
-        let mut count = admission_lane_lock(self.lane);
-        *count = count.saturating_sub(1);
+        match self {
+            Self::Solo => SOLO_BUSY.store(false, Ordering::Release),
+            Self::Lane(lane) => {
+                let mut count = admission_lane_lock(lane);
+                *count = count.saturating_sub(1);
+            }
+        }
     }
 }
 
 #[cfg(test)]
 fn active_calls() -> usize {
     let counts = ADMISSION_LANES.each_ref().map(admission_lane_lock);
+    let solo = usize::from(SOLO_BUSY.load(Ordering::Acquire));
+
     counts
         .iter()
-        .fold(0_usize, |total, count| total.saturating_add(**count))
+        .fold(solo, |total, count| total.saturating_add(**count))
+}
+
+// This count only steers public reads. While generation is active,
+// readers use the checked table path to limit runnable reader pressure.
+// The guard is scoped within an admission and also drops on error or unwind.
+struct Generation;
+
+impl Generation {
+    #[inline]
+    fn start() -> Self {
+        let _ = ACTIVE_GENERATIONS
+            .0
+            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |count| {
+                count.checked_add(1)
+            });
+        Self
+    }
+}
+
+impl Drop for Generation {
+    #[inline]
+    fn drop(&mut self) {
+        let _ = ACTIVE_GENERATIONS
+            .0
+            .fetch_update(Ordering::Relaxed, Ordering::Relaxed, |count| {
+                count.checked_sub(1)
+            });
+    }
+}
+
+#[inline]
+fn should_cache_public_reads() -> bool {
+    CONTENDED.load(Ordering::Relaxed) && ACTIVE_GENERATIONS.0.load(Ordering::Relaxed) == 0
 }
 
 #[derive(Clone, Copy)]
@@ -712,6 +801,7 @@ pub unsafe extern "C" fn q_periapt_sdk_key_generate(handle: u64, out_key: *mut u
     // SAFETY: output validity is required by the public contract.
     unsafe {
         execute([], [(output, 8)], || {
+            let _generation = Generation::start();
             let runtime = runtime(handle)?;
             let mut slot = owner_registry().reserve(handle)?;
             let key = runtime.generate_key().map_err(map_error)?;
@@ -738,7 +828,7 @@ pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptO
             [(output, Q_PERIAPT_SDK_PUBLIC_KEY_LEN)],
             CallMode::PublicKey,
             || {
-                let key = owner_registry().key(handle)?;
+                let key = owner_registry().public_read(handle)?;
                 let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
                 let public_key = key.public_key().map_err(map_error)?;
                 let (pq, traditional) = public_key.as_wire_parts();

@@ -804,6 +804,76 @@ fn concurrent_call_admission_keeps_the_exact_limit_and_recovers_capacity() {
 }
 
 #[test]
+fn solo_and_lane_permits_are_reclaimed_from_another_thread() {
+    let _tests = TESTS.lock().expect("serial test guard");
+    assert_eq!(active_calls(), 0);
+    // Reproduce a fresh process regardless of the order of the other tests.
+    let previous = CONTENDED.swap(false, Ordering::Relaxed);
+    let solo = Admission::enter().expect("first call");
+    assert!(matches!(solo, Admission::Solo));
+    assert!(!should_cache_public_reads());
+    let mut lanes: Vec<_> = (1..Q_PERIAPT_SDK_MAX_CALLS)
+        .map(|_| Admission::enter().expect("lane permit"))
+        .collect();
+    assert!(lanes.iter().all(|p| matches!(p, Admission::Lane(_))));
+    assert!(should_cache_public_reads());
+    assert_eq!(active_calls(), Q_PERIAPT_SDK_MAX_CALLS);
+    assert!(matches!(
+        Admission::enter(),
+        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
+    ));
+
+    std::thread::spawn(move || drop(solo))
+        .join()
+        .expect("solo release");
+    // Only the reserved slot is free. The slow path must check it last.
+    let recovered = Admission::enter().expect("reserved permit");
+    assert!(matches!(recovered, Admission::Solo));
+    let lane = lanes.pop().expect("held lane");
+    std::thread::spawn(move || drop(lane))
+        .join()
+        .expect("lane release");
+    let replacement = Admission::enter().expect("released lane");
+    assert!(matches!(replacement, Admission::Lane(_)));
+    assert!(matches!(
+        Admission::enter(),
+        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
+    ));
+    drop((recovered, replacement, lanes));
+    assert_eq!(active_calls(), 0);
+    CONTENDED.store(previous, Ordering::Relaxed);
+}
+
+#[test]
+fn generation_hint_recovers_after_nested_unwind_and_failed_generation() {
+    let _tests = TESTS.lock().expect("serial test guard");
+    let previous = CONTENDED.swap(true, Ordering::Relaxed);
+    assert!(should_cache_public_reads());
+    let outer = Generation::start();
+    assert!(!should_cache_public_reads());
+    // SAFETY: no borrowed spans or output pointers are involved.
+    let status = unsafe {
+        execute([], [], || {
+            let _inner = Generation::start();
+            std::panic::resume_unwind(Box::new("generation failed"))
+        })
+    };
+    assert_eq!(status, Q_PERIAPT_ERR_PANIC);
+    assert_eq!(active_calls(), 0);
+    assert!(!should_cache_public_reads());
+    drop(outer);
+    assert!(should_cache_public_reads());
+    let mut out_key = u64::MAX;
+    // SAFETY: the destination is a valid writable handle slot.
+    let status = unsafe { q_periapt_sdk_key_generate(0, &mut out_key) };
+    assert_eq!(status, Q_PERIAPT_ERR_CLOSED);
+    assert_eq!(out_key, 0);
+    assert!(should_cache_public_reads());
+    assert_eq!(active_calls(), 0);
+    CONTENDED.store(previous, Ordering::Relaxed);
+}
+
+#[test]
 fn close_waits_for_an_admitted_key_lease_and_never_reuses_its_id() {
     let _tests = TESTS.lock().expect("serial test guard");
     let runtime = create();

@@ -334,6 +334,47 @@ fn key_hints_are_weak_and_validate_colliding_handles_and_owners() {
 }
 
 #[test]
+fn full_bucket_preserves_both_live_keys_until_a_slot_is_invalidated() {
+    let registry = Registry::<8>::new();
+    let rt = runtime();
+    let parent = publish(&registry, 0, Object::Runtime(rt.clone()));
+    let add = || {
+        let key = Arc::new(RwLock::new(rt.generate_key().expect("key")));
+        let handle = publish(&registry, parent, Object::Key(key.clone()));
+        (handle, key)
+    };
+    let (a, first) = add();
+    let index = Registry::<8>::key_bucket(a);
+    let mut collisions = (a + 1..a + 128).filter(|&id| Registry::<8>::key_bucket(id) == index);
+    registry.lock().expect("table").next = collisions.next().expect("second");
+    let (b, second) = add();
+    registry.lock().expect("table").next = collisions.next().expect("third");
+    let (c, third) = add();
+    let cached = || {
+        let bucket = registry.key_cache_lock(index).expect("bucket");
+        bucket
+            .each_ref()
+            .map(|slot| slot.as_ref().map(|entry| entry.handle))
+    };
+    assert!(Arc::ptr_eq(&registry.key(a).expect("first"), &first));
+    assert!(Arc::ptr_eq(&registry.key(b).expect("second"), &second));
+    for _ in 0..4 {
+        assert!(Arc::ptr_eq(&registry.key(c).expect("overflow"), &third));
+        assert_eq!(cached(), [Some(b), Some(a)]);
+    }
+    registry.close(b).expect("invalidate newest");
+    assert_eq!(cached(), [Some(a), None]);
+    assert!(Arc::ptr_eq(&registry.key(c).expect("refill"), &third));
+    assert_eq!(cached(), [Some(c), Some(a)]);
+    assert!(matches!(registry.key(b), Err(Q_PERIAPT_ERR_CLOSED)));
+    registry.close(parent).expect("invalidate both");
+    assert_eq!(cached(), [None, None]);
+    for handle in [a, b, c] {
+        assert!(matches!(registry.key(handle), Err(Q_PERIAPT_ERR_CLOSED)));
+    }
+}
+
+#[test]
 fn key_hits_observe_table_poison_and_bucket_poison_cannot_revive_a_handle() {
     let registry = Registry::<8>::new();
     let rt = runtime();

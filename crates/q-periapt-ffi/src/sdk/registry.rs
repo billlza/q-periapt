@@ -307,6 +307,23 @@ impl<const N: usize> Registry<N> {
         usize::from(index)
     }
 
+    #[inline]
+    pub(super) fn public_read(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
+        if super::should_cache_public_reads() {
+            self.key(handle)
+        } else {
+            self.uncached(handle)
+        }
+    }
+
+    #[inline]
+    fn uncached(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
+        match self.lock()?.checked_live(handle)? {
+            (Object::Key(key), _) => Ok(Arc::clone(key)),
+            _ => Err(Q_PERIAPT_ERR_CLOSED),
+        }
+    }
+
     pub(super) fn key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
         let index = Self::key_bucket(handle);
 
@@ -323,6 +340,12 @@ impl<const N: usize> Registry<N> {
             {
                 return Ok(key);
             }
+            // A full-bucket miss reads directly without evicting live leases.
+            // Never hold a bucket while acquiring the table.
+            if bucket.iter().all(Option::is_some) {
+                drop(bucket);
+                return self.uncached(handle);
+            }
         }
 
         let mut table = self.lock()?;
@@ -335,7 +358,9 @@ impl<const N: usize> Registry<N> {
         if let (Some(owners), Some(mut bucket)) =
             (table.key_owners.get_mut(index), self.key_cache_lock(index))
         {
-            if bucket.iter().flatten().any(|entry| entry.handle == handle) {
+            if bucket.iter().all(Option::is_some)
+                || bucket.iter().flatten().any(|entry| entry.handle == handle)
+            {
                 return Ok(key);
             }
 
