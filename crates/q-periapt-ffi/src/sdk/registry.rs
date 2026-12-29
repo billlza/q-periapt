@@ -6,7 +6,7 @@
 use super::{map_error, StatusResult, Q_PERIAPT_ERR_CLOSED, Q_PERIAPT_ERR_RESOURCE_LIMIT};
 use crate::Q_PERIAPT_ERR_INTERNAL;
 use q_periapt_sdk::{DerivedKey, HybridKey, PolicyUpdate, Runtime, SharedSecret};
-use std::sync::{Arc, Mutex, MutexGuard, RwLock};
+use std::sync::{Arc, Mutex, MutexGuard, RwLock, Weak};
 
 /// Cloning an entry clones a lease, never secret bytes. No backend call is made
 /// under the registry lock. Keys/secrets use shared reads and exclusive disposal.
@@ -118,6 +118,9 @@ enum Slot {
 }
 
 struct Table<const N: usize> {
+    // Writer-side index of all (child, parent) leases, protected by the table.
+    // A key can appear in multiple lanes. Zero is never a live handle.
+    key_owners: [(u64, u64); super::ADMISSION_LANE_COUNT],
     next: u64,
     // Slots before search are occupied. Slots at and after end are vacant.
     // Both Live and Pending occupy a slot, even when publication rolls back.
@@ -224,11 +227,23 @@ impl<const N: usize> Table<N> {
 
 pub(super) struct Registry<const N: usize> {
     table: Mutex<Table<N>>,
+    key_cache: [KeyCacheBucket; super::ADMISSION_LANE_COUNT],
+}
+
+#[repr(align(128))]
+struct KeyCacheBucket(Mutex<Option<KeyCacheEntry>>);
+
+struct KeyCacheEntry {
+    handle: u64,
+    parent: u64,
+    key: Weak<RwLock<HybridKey>>,
 }
 impl<const N: usize> Registry<N> {
     pub(super) const fn new() -> Self {
         Self {
+            key_cache: [const { KeyCacheBucket(Mutex::new(None)) }; super::ADMISSION_LANE_COUNT],
             table: Mutex::new(Table {
+                key_owners: [(0, 0); super::ADMISSION_LANE_COUNT],
                 next: 1,
                 search: 0,
                 end: 0,
@@ -280,12 +295,85 @@ impl<const N: usize> Registry<N> {
         Ok((object.clone(), parent))
     }
 
-    // Check type and owner before cloning just the key lease. Readers still
-    // acquire the key lock only after releasing the registry mutex.
+    // Hits hold one lane only. Misses release it before taking the table.
+    // Publish and invalidate under the table lock, then at most one lane.
+    // A poisoned lane is never consulted or populated again.
     pub(super) fn key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
-        match self.lock()?.checked_live(handle)? {
-            (Object::Key(key), _) => Ok(Arc::clone(key)),
-            _ => Err(Q_PERIAPT_ERR_CLOSED),
+        let index = super::preferred_lane();
+
+        if let Some(bucket) = self.key_cache_lock(index) {
+            if self.table.is_poisoned() {
+                return Err(Q_PERIAPT_ERR_INTERNAL);
+            }
+
+            if let Some(key) = bucket
+                .as_ref()
+                .filter(|entry| entry.handle == handle)
+                .and_then(|entry| Weak::upgrade(&entry.key))
+            {
+                return Ok(key);
+            }
+        }
+
+        let mut table = self.lock()?;
+        let (object, parent) = table.checked_live(handle)?;
+        let key = match object {
+            Object::Key(key) => Arc::clone(key),
+            _ => return Err(Q_PERIAPT_ERR_CLOSED),
+        };
+
+        if let (Some(owner), Some(mut bucket)) =
+            (table.key_owners.get_mut(index), self.key_cache_lock(index))
+        {
+            *bucket = Some(KeyCacheEntry {
+                handle,
+                parent,
+                key: Arc::downgrade(&key),
+            });
+            *owner = (handle, parent);
+        }
+
+        Ok(key)
+    }
+
+    fn key_cache_lock(&self, index: usize) -> Option<MutexGuard<'_, Option<KeyCacheEntry>>> {
+        self.key_cache.get(index)?.0.lock().ok()
+    }
+
+    fn invalidate_key_cache(&self, table: &mut Table<N>, handle: u64, object: &Object) {
+        if matches!(object, Object::Key(_)) {
+            self.invalidate_key_matching(table, |owner, _| owner == handle);
+        } else if object.is_runtime() {
+            self.invalidate_key_parent(table, handle);
+        }
+    }
+
+    fn invalidate_key_parent(&self, table: &mut Table<N>, parent: u64) {
+        self.invalidate_key_matching(table, |_, owner_parent| owner_parent == parent);
+    }
+
+    fn invalidate_key_matching(
+        &self,
+        table: &mut Table<N>,
+        matches_owner: impl Fn(u64, u64) -> bool,
+    ) {
+        for (index, owner) in table.key_owners.iter_mut().enumerate() {
+            let (handle, parent) = *owner;
+
+            if handle == 0 || !matches_owner(handle, parent) {
+                continue;
+            }
+
+            if let Some(mut bucket) = self.key_cache_lock(index) {
+                if bucket
+                    .as_ref()
+                    .is_some_and(|entry| entry.handle == handle && entry.parent == parent)
+                {
+                    *bucket = None;
+                }
+            }
+
+            *owner = (0, 0);
         }
     }
 
@@ -341,7 +429,9 @@ impl<const N: usize> Registry<N> {
     fn take(&self, handle: u64) -> StatusResult<Object> {
         let mut table = self.lock()?;
         let index = table.live_index(handle).ok_or(Q_PERIAPT_ERR_CLOSED)?;
-        table.take_live(index)
+        let object = table.take_live(index)?;
+        self.invalidate_key_cache(&mut table, handle, &object);
+        Ok(object)
     }
     pub(super) fn close(&self, handle: u64) -> StatusResult<()> {
         let object = self.take(handle)?;
@@ -377,6 +467,8 @@ impl<const N: usize> Registry<N> {
                 };
                 let index = cursor + offset;
                 cursor = index + 1;
+                // The parent transition already cleared every matching lane.
+                // checked_live prevents new fills after that transition.
                 let object = table.take_live(index)?;
                 (object, cursor >= table.end)
             };
@@ -442,6 +534,8 @@ impl<const N: usize> Registry<N> {
                 object: Some(Object::Persistent(next)),
             },
         );
+        // Invalidate only leases belonging to the replaced parent.
+        self.invalidate_key_parent(&mut table, handle);
         drop(table);
         // The old and successor wrappers share the store lease. Do not invoke
         // old Object::close here: that would close the newly committed runtime.
