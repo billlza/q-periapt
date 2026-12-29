@@ -38,8 +38,12 @@ public final class QPeriaptSDK {
     public static final class PublicKey {
         private final byte[] bytes;
         public PublicKey(byte[] bytes) {
+            this(bytes, false);
+        }
+
+        private PublicKey(byte[] bytes, boolean adopt) {
             requireLength("public key", bytes, 1216);
-            this.bytes = bytes.clone();
+            this.bytes = adopt ? bytes : bytes.clone();
         }
         public byte[] encoded() { return bytes.clone(); }
     }
@@ -48,8 +52,12 @@ public final class QPeriaptSDK {
     public static final class Ciphertext {
         private final byte[] bytes;
         public Ciphertext(byte[] bytes) {
+            this(bytes, false);
+        }
+
+        private Ciphertext(byte[] bytes, boolean adopt) {
             requireLength("ciphertext", bytes, 1120);
-            this.bytes = bytes.clone();
+            this.bytes = adopt ? bytes : bytes.clone();
         }
         public byte[] encoded() { return bytes.clone(); }
     }
@@ -95,7 +103,7 @@ public final class QPeriaptSDK {
             byte[] ciphertext = new byte[1120];
             return createOwner(() -> QPeriaptAndroid.sdkEncapsulateNative(
                     handle, peer.bytes, applicationContext, ciphertext),
-                    secret -> new Encapsulation(new Ciphertext(ciphertext), new Secret(secret)));
+                    secret -> new Encapsulation(new Ciphertext(ciphertext, true), new Secret(secret)));
         }
 
         /** Revoke all child owners. Native leases keep active operations alive until they finish. */
@@ -160,7 +168,7 @@ public final class QPeriaptSDK {
     public static final class Key implements AutoCloseable {
         private final long handle;
         private Key(long handle) { this.handle = handle; }
-        public PublicKey publicKey() { return new PublicKey(QPeriaptAndroid.sdkKeyPublicNative(handle)); }
+        public PublicKey publicKey() { return new PublicKey(QPeriaptAndroid.sdkKeyPublicNative(handle), true); }
         public Secret decapsulate(Ciphertext ciphertext, byte[] applicationContext) {
             Objects.requireNonNull(ciphertext, "ciphertext");
             checkContext(applicationContext);

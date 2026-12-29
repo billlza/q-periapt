@@ -45,6 +45,88 @@ fn options() -> QPeriaptRuntimeOptions {
 }
 
 #[test]
+fn runtime_root_hits_still_verify_and_create_independent_owners() {
+    let _guard = TESTS.lock().expect("serial");
+    let old = {
+        let mut cache = ROOT_CACHE.lock().expect("cache");
+        std::mem::take(&mut *cache)
+    };
+    drop(old);
+    let run = |opt: &QPeriaptRuntimeOptions, expected| {
+        let mut h = 0;
+        // SAFETY: Inputs live through the call; h is disjoint.
+        let rc = unsafe { q_periapt_sdk_runtime_new(opt, &mut h) };
+        assert_eq!(rc, expected);
+        h
+    };
+    let (policy, sig, key) = fixture();
+    let mut o = options();
+    let a = run(&o, Q_PERIAPT_OK);
+    let first = cached_root(key).expect("published");
+    let mut copy = key.clone();
+    o.trust_root = span(&copy);
+    o.max_live_keys = 1;
+    let b = run(&o, Q_PERIAPT_OK);
+    assert_ne!(a, b);
+    assert!(Arc::ptr_eq(&first, &cached_root(key).expect("hit")));
+
+    let mut other = sig.clone();
+    *other.first_mut().expect("other must not be empty") ^= 1;
+    o.signature = span(&other);
+    run(&o, Q_PERIAPT_ERR_POLICY);
+    o.signature = span(sig);
+    o.policy = span(policy.split_last().expect("policy must not be empty").1);
+    run(&o, Q_PERIAPT_ERR_POLICY);
+    o.policy = span(policy);
+    let newer = [255; 36];
+    o.previous_state = span(&newer);
+    run(&o, Q_PERIAPT_ERR_POLICY);
+    o.previous_state = span(&[]);
+    *copy.get_mut(1951).expect("copy must contain byte 1951") ^= 1;
+    o.trust_root = span(&copy);
+    run(&o, Q_PERIAPT_ERR_POLICY);
+    o.max_live_keys = 0;
+    run(&o, Q_PERIAPT_ERR_LIMITS);
+    assert!(Arc::ptr_eq(&first, &cached_root(key).expect("not evicted")));
+
+    let (sk, pk) = MlDsa65::generate([43; 32]);
+    MlDsa65
+        .sign(&sk, &policy_signature_message(policy), &[0; 32], &mut other)
+        .expect("fixture signing");
+    o = options();
+    o.signature = span(&other);
+    o.trust_root = span(&pk);
+    let c = run(&o, Q_PERIAPT_OK);
+    assert!(Arc::ptr_eq(&first, &cached_root(key).expect("retained")));
+    let second = cached_root(&pk).expect("second published");
+    assert_eq!(q_periapt_sdk_close(c), Q_PERIAPT_OK);
+
+    let (sk3, pk3) = MlDsa65::generate([44; 32]);
+    MlDsa65
+        .sign(
+            &sk3,
+            &policy_signature_message(policy),
+            &[0; 32],
+            &mut other,
+        )
+        .expect("third fixture signing");
+    o.signature = span(&other);
+    o.trust_root = span(&pk3);
+    let d = run(&o, Q_PERIAPT_OK);
+    assert!(cached_root(key).is_none());
+    assert!(Arc::ptr_eq(&second, &cached_root(&pk).expect("retained")));
+    assert!(cached_root(&pk3).is_some());
+    assert_eq!(q_periapt_sdk_close(d), Q_PERIAPT_OK);
+
+    assert_eq!(q_periapt_sdk_close(a), Q_PERIAPT_OK);
+    let mut state = [0; 36];
+    // SAFETY: Exclusive exact-sized output.
+    let rc = unsafe { q_periapt_sdk_runtime_state(b, out(&mut state)) };
+    assert_eq!(rc, Q_PERIAPT_OK);
+    assert_eq!(q_periapt_sdk_close(b), Q_PERIAPT_OK);
+}
+
+#[test]
 fn constructors_reject_short_option_prefixes_before_reading_fields() {
     // Matching layout/revision still requires a complete initialized structure.
     // Unsupported layouts require only the four-byte size word; unsupported

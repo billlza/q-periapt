@@ -986,6 +986,7 @@ if [ "$PLATFORM" = "macos" ]; then
 	cargo_for_package rustc -p q-periapt-ffi --release --locked --crate-type cdylib -- \
 		-C "link-arg=-Wl,-install_name,@rpath/$SHARED_LIB" \
 		-C "link-arg=-Wl,-compatibility_version,$ABI_COMPAT_VERSION" \
+		-C "link-arg=-Wl,-x" \
 		-C "link-arg=-Wl,-current_version,$ABI_COMPAT_VERSION"
 elif [ "$PLATFORM" = "linux" ]; then
 	# Cargo has no stable manifest key for an ELF SONAME. Re-link this single
