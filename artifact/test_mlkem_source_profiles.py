@@ -161,10 +161,33 @@ class MlKemSourceProfilesTests(unittest.TestCase):
         self.assertEqual(backends["features"]["default"], [])
         for name in ("curve25519-dalek", "subtle"):
             self.assertIs(sdk["dependencies"][name]["optional"], True)
-        for manifest in (sdk, backends):
+        # The only additional paths to preparation are explicit repeated sends.
+        # Check exact edges so a default, another provider or an ISA profile
+        # cannot acquire the cache or enable extra features through an alias.
+        ffi = tomllib.loads((ROOT / "crates/q-periapt-ffi/Cargo.toml").read_text())
+        self.assertEqual(ffi["features"].get("default", []), [])
+        self.assertEqual(sdk["features"]["repeated-peer"], ["prepared-peer"])
+        self.assertEqual(sdk["features"]["repeated-peer-compact"], ["repeated-peer"])
+        self.assertEqual(ffi["features"]["repeated-peer"], ["q-periapt-sdk/repeated-peer"])
+        self.assertCountEqual(ffi["features"]["repeated-peer-compact"], [
+            "repeated-peer", "q-periapt-sdk/repeated-peer-compact",
+        ])
+        for manifest, explicit in (
+            (sdk, {"prepared-peer", "repeated-peer", "repeated-peer-compact"}),
+            (backends, {"prepared-peer"}),
+            (ffi, {"repeated-peer", "repeated-peer-compact"}),
+        ):
             for name, edges in manifest["features"].items():
-                if name != "prepared-peer":
-                    self.assertFalse(any("prepared-peer" in edge for edge in edges))
+                if name not in explicit:
+                    self.check_no_recipient_preparation(edges)
+            for dep in manifest["dependencies"].values():
+                if isinstance(dep, dict):
+                    self.check_no_recipient_preparation(dep.get("features", []))
+
+    def check_no_recipient_preparation(self, edges: list[str]) -> None:
+        for edge in edges:
+            self.assertNotIn("prepared-peer", edge)
+            self.assertNotIn("repeated-peer", edge)
 
     def test_one_shot_only_forwards_the_explicit_feature(self) -> None:
         for feature in ("portable-one-shot", "aarch64-one-shot"):
