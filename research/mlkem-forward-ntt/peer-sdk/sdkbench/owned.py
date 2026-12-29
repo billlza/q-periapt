@@ -17,18 +17,45 @@ sys.path.insert(0, str(HERE))
 import fresh
 from run import digest, require
 
-PROFILES = {
-    "base": [], "prior_both": [fresh.POLICY, fresh.X], "head": [],
-    "policy": [fresh.POLICY], "x25519": [fresh.X], "both": ["aws-lc-sdk"],
+MATCH = {
+    "base": "head", "prior_policy": "policy",
+    "prior_x": "x25519", "prior_both": "both",
 }
-OLD = ("base", "prior_both")
+OLD = tuple(MATCH)
+FIXED = {
+    "head": [], "policy": [fresh.POLICY],
+    "x25519": [fresh.X], "both": ["aws-lc-sdk"],
+}
+PROFILES = {name: FIXED[new].copy()
+            for old, new in MATCH.items() for name in (old, new)}
 PIN = {"root_setup": 64, "new_pin_runtime": 24, "pinned_runtime": 24, "pinned_fresh": 16}
-PAIRS = (("base", "head"), ("base", "both"), ("prior_both", "both"),
-         ("head", "policy"), ("head", "x25519"), ("head", "both"))
-BLOCKS = 36
+ALL_CASES = {**fresh.CASES, "generate_only": 128, **PIN}
+PAIRS = (*MATCH.items(), ("head", "policy"), ("x25519", "both"),
+         ("base", "prior_policy"), ("prior_x", "prior_both"))
+BLOCKS = 48
+
+
+def select_head_feature(feature, rustc):
+    require(feature in ("", "arm-sha3-policy"), "unsupported head feature")
+    if feature:
+        require(any(line.startswith(("host: aarch64-", "host: arm"))
+                    for line in rustc.splitlines()), "ARM host required")
+    for name, flags in FIXED.items():
+        PROFILES[name] = flags + ([feature] if feature else [])
 
 
 def harness(profile):
+    current = MATCH.get(profile, profile)
+    data = _pinned_harness(current)
+    text = data.decode() if isinstance(data, bytes) else data
+    route = f'"route,{current}"'
+    require(text.count(route) == 1 and "measure_pinned_root" in text,
+            "missing route or pinned-root harness")
+    text = text.replace(route, f'"route,{profile}"')
+    return text.encode() if isinstance(data, bytes) else text
+
+
+def _pinned_harness(profile):
     template = {"base": "default", "head": "default", "prior_both": "both"}.get(profile, profile)
     code = fresh.harness(template).decode().replace(f'"route,{template}"', f'"route,{profile}"')
     before, sep, after = code.rpartition("\n}")
@@ -47,9 +74,7 @@ def build(src, work, profile):
     target = work / ("old-target" if profile in OLD else "new-target")
     cmd = ["cargo", "build", "--locked", "--release", "-p", "q-periapt-sdk",
            "--example", "owned_cost", "--target-dir", str(target)]
-    flags = "-D warnings --check-cfg=cfg(measure_pinned_root)"
-    if profile not in OLD:
-        flags += " --cfg measure_pinned_root"
+    flags = "-D warnings --check-cfg=cfg(measure_pinned_root) --cfg measure_pinned_root"
     if PROFILES[profile]:
         cmd.extend(["--features", ",".join(PROFILES[profile])])
     with example.open("x") as out:
@@ -76,9 +101,7 @@ def order(block):
 def parse(profile, log, provider):
     records = list(csv.reader(log.splitlines()))
     require(records[:2] == [["provider", provider], ["route", profile]], "provider/route mismatch")
-    cases = {**fresh.CASES, "generate_only": 128}
-    if profile not in OLD:
-        cases.update(PIN)
+    cases = ALL_CASES.copy()
     require(len(records) == len(cases) + 2, "case count")
     values = {}
     for (name, count), row in zip(cases.items(), records[2:]):
@@ -89,6 +112,8 @@ def parse(profile, log, provider):
 
 def summarize(folder):
     meta = json.loads((folder / "metadata.json").read_text())
+    select_head_feature(meta["head_feature"], meta["rustc"])
+    require(meta["profiles"].keys() == PROFILES.keys(), "profile set mismatch")
     require(meta["blocks"] == BLOCKS and meta["provider"].startswith("mlkem-native-"), "metadata")
     for name, flags in PROFILES.items():
         record = meta["profiles"][name]
@@ -118,9 +143,9 @@ def summarize(folder):
             table.writerow([a, b, y, *(round(n, 2) for n in (median(first), median(second),
                             p95(first), p95(second), median(saved))), sum(x > 0 for x in saved), BLOCKS])
         for a, b in PAIRS:
-            for case in (*fresh.CASES, "generate_only"):
+            for case in ALL_CASES:
                 report(a, b, case, case)
-        for name in ("head", "both"):
+        for name in PROFILES:
             setup = [v for group in data[name, "root_setup"] for v in group]
             table.writerow(["", name, "root_setup", "", round(median(setup), 2), "",
                             round(quantiles(setup, n=100, method="inclusive")[94], 2), "", "", BLOCKS])
@@ -141,6 +166,9 @@ def main():
         summarize(args.folder)
         return
     require(args.base and args.work, "specify a base worktree and temporary build directory")
+    head_feature = os.environ.get("SDK_BENCH_HEAD_FEATURE", "")
+    rustc = subprocess.check_output(["rustc", "-vV"], text=True)
+    select_head_feature(head_feature, rustc)
     head = HERE.parents[3]
     work = args.work.resolve()
     work.mkdir(exist_ok=True, parents=True)
@@ -159,7 +187,7 @@ def main():
     meta = dict(profiles=profiles, blocks=BLOCKS, provider=provider, base=commit(args.base),
                 head=commit(head), tree=subprocess.check_output(
                     ["git", "write-tree"], cwd=head, text=True).strip(),
-                rustc=subprocess.check_output(["rustc", "-vV"], text=True),
+                rustc=rustc, head_feature=head_feature,
                 cpu=sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None)
     (args.folder / "metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
     with (args.folder / "raw.jsonl").open("w") as log:
