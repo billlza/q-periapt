@@ -311,6 +311,27 @@ static void test_sdk_inputs(void) {
     check_read_wipe(Q_PERIAPT_SECRET_LEN);
     check_read_wipe(Q_PERIAPT_TRUSTED_POLICY_STATE_LEN);
     check_read_wipe(sizeof(result_bytes) + 1);
+    for (int op = 1; op <= 2; op++) {
+        const jsize sizes[] = {0, 64, 65, 65536};
+        for (size_t i = 0; i < 4; i++) {
+            reset();
+            jsize n = sizes[i];
+            struct array a = {1216, public_bytes}, ctx = {n, public_bytes},
+                         out = {1120, result_bytes};
+            jlong h;
+            if (op == 1) {
+                h = native_sdk_encapsulate(&environment, NULL, 42,
+                    (jbyteArray)&a, (jbyteArray)&ctx, (jbyteArray)&out);
+            } else {
+                a.length = 1120;
+                h = native_sdk_decapsulate(&environment, NULL, 42,
+                    (jbyteArray)&a, (jbyteArray)&ctx);
+            }
+            assert(h == 100);
+            assert(allocation_calls == (size_t)(n > 64));
+            q_periapt_sdk_close(100);
+        }
+    }
     for (int op = 0; op < 6; op++) {
         const jsize good[6][4] = {{1, 3309, 1952, 36}, {1216, 1, 0, 0}, {1120, 1, 0, 0}, {255, 1, 0, 0}, {1, 3309, 0, 0}, {2440, 0, 0, 0}};
         const size_t count = op == 0 ? 4 : (op == 5 ? 1 : 2);
@@ -328,7 +349,17 @@ static void test_sdk_inputs(void) {
                 size_t index = (size_t)variant - 1;
                 arrays[index].length = ((op == 0 || op == 4) && index == 0) || (op != 0 && index == 1) ? 65537 : good[op][index] + 1;
             } else if (variant > (int)count && variant <= (int)(2 * count)) {
-                fail_allocation = (size_t)variant - count;
+                {
+                    if (op == 1 || op == 2) {
+                        arrays[1].length = variant == 3 ? 65 : 65536;
+                        if (variant == 3)
+                            fail_allocation = 1;
+                        else
+                            fail_copy = 2;
+                    } else {
+                        fail_allocation = (size_t)variant - count;
+                    }
+                }
             } else if (variant > (int)(2 * count) && variant <= (int)(3 * count)) {
                 fail_copy = (size_t)variant - 2 * count;
             } else if (variant == (int)(3 * count + 1)) {

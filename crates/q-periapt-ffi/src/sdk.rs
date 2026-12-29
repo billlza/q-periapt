@@ -513,6 +513,59 @@ pub unsafe extern "C" fn q_periapt_sdk_policy_update_activate(
     }
 }
 
+struct RootEntry {
+    bytes: Box<[u8]>,
+    key: sdk::PreparedPolicyRoot,
+}
+
+static ROOT_CACHE: std::sync::Mutex<[Option<Arc<RootEntry>>; 2]> =
+    std::sync::Mutex::new([None, None]);
+
+fn cached_root(bytes: &[u8]) -> Option<Arc<RootEntry>> {
+    // Poison disables reuse, never verification.
+    let entries = ROOT_CACHE.lock().ok()?.clone();
+    entries
+        .into_iter()
+        .flatten()
+        .find(|e| e.bytes.as_ref() == bytes)
+}
+
+fn publish_root(root: Arc<RootEntry>) {
+    let _evicted = {
+        let Ok(mut cache) = ROOT_CACHE.lock() else {
+            return;
+        };
+        // Concurrent misses may have published the same root.
+        if cache.iter().flatten().any(|e| e.bytes == root.bytes) {
+            return;
+        }
+        let [newest, older] = &mut *cache;
+        std::mem::replace(older, newest.replace(root))
+    };
+}
+
+fn verify_runtime(
+    policy: &[u8],
+    sig: &[u8],
+    bytes: &[u8],
+    previous: Option<&TrustedPolicyState>,
+    limits: sdk::Limits,
+) -> Result<(sdk::Runtime, Option<Arc<RootEntry>>), sdk::Error> {
+    // execute checked lengths. Preserve SDK limit errors before key parsing.
+    if !(1..=1024).contains(&limits.max_live_keys) || !(1..=64).contains(&limits.max_in_flight) {
+        return Err(sdk::Error::InvalidLimits);
+    }
+    let (root, miss) = if let Some(hit) = cached_root(bytes) {
+        (hit, false)
+    } else {
+        let bytes: Box<[u8]> = bytes.into();
+        let key = sdk::PreparedPolicyRoot::new(&bytes)?;
+        (Arc::new(RootEntry { bytes, key }), true)
+    };
+    let runtime = root.key.verify_policy(policy, sig, previous, limits)?;
+    Ok((runtime, miss.then_some(root)))
+}
+
 /// Construct a verified immutable runtime; no serialized decision is accepted.
 /// Persist its trusted state atomically before use. A valid policy excluding the
 /// fixed suite/profile creates a disabled runtime; query runtime_enabled. Its
@@ -571,7 +624,7 @@ pub unsafe extern "C" fn q_periapt_sdk_runtime_new(
                 } else {
                     Some(TrustedPolicyState::decode(previous).map_err(|_| Q_PERIAPT_ERR_POLICY)?)
                 };
-                let runtime = sdk::Runtime::from_signed_policy(
+                let (runtime, pending) = verify_runtime(
                     read(config.policy)?,
                     read(config.signature)?,
                     read(config.trust_root)?,
@@ -584,7 +637,11 @@ pub unsafe extern "C" fn q_periapt_sdk_runtime_new(
                 .map_err(map_error)?;
                 slot.install(Object::Runtime(Arc::new(runtime)))?;
                 write(output, &slot.id().to_ne_bytes())?;
-                slot.publish()
+                slot.publish()?;
+                if let Some(root) = pending {
+                    publish_root(root);
+                }
+                Ok(())
             },
         )
     }
