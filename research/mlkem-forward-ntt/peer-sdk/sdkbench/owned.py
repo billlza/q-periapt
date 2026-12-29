@@ -27,9 +27,42 @@ PAIRS = (("base", "head"), ("base", "both"), ("prior_both", "both"),
          ("head", "policy"), ("head", "x25519"), ("head", "both"))
 BLOCKS = 36
 
+NATIVE_PROFILES = {
+    "prior_native": [fresh.SPLIT, fresh.POLICY, fresh.X],
+    "native": [fresh.SPLIT, "aws-lc-sdk"],
+}
+STANDARD = PROFILES, OLD, PAIRS, BLOCKS
+EXTENDED = (
+    PROFILES | NATIVE_PROFILES,
+    OLD + ("prior_native",),
+    PAIRS + (("prior_native", "native"), ("base", "native"), ("both", "native")),
+    48,
+)
+
+
+def linux_x86(rustc):
+    return "host: x86_64-unknown-linux-gnu" in rustc.splitlines()
+
+
+def valid_base_provider(provider):
+    if "native" in PROFILES:
+        return provider == "mlkem-native-2.1.0/portable-c"
+    return provider.startswith("mlkem-native-")
+
+
+def with_profiles(extended, action, *args):
+    global PROFILES, OLD, PAIRS, BLOCKS
+    saved = PROFILES, OLD, PAIRS, BLOCKS
+    PROFILES, OLD, PAIRS, BLOCKS = EXTENDED if extended else STANDARD
+    try:
+        return action(*args)
+    finally:
+        PROFILES, OLD, PAIRS, BLOCKS = saved
+
 
 def harness(profile):
-    template = {"base": "default", "head": "default", "prior_both": "both"}.get(profile, profile)
+    template = {"base": "default", "head": "default", "prior_both": "both",
+                "prior_native": "both", "native": "both"}.get(profile, profile)
     code = fresh.harness(template).decode().replace(f'"route,{template}"', f'"route,{profile}"')
     before, sep, after = code.rpartition("\n}")
     require(sep and not after.strip() and "fn main()" in before, "unexpected SDK template")
@@ -74,6 +107,8 @@ def order(block):
 
 
 def parse(profile, log, provider):
+    if profile in NATIVE_PROFILES:
+        provider = "mlkem-native-2.1.0/x86_64-avx2+qp-768-one-shot"
     records = list(csv.reader(log.splitlines()))
     require(records[:2] == [["provider", provider], ["route", profile]], "provider/route mismatch")
     cases = {**fresh.CASES, "generate_only": 128}
@@ -89,7 +124,14 @@ def parse(profile, log, provider):
 
 def summarize(folder):
     meta = json.loads((folder / "metadata.json").read_text())
-    require(meta["blocks"] == BLOCKS and meta["provider"].startswith("mlkem-native-"), "metadata")
+    extended = "native" in meta["profiles"]
+    require(not extended or linux_x86(meta.get("rustc", "")), "native host mismatch")
+    return with_profiles(extended, _summarize, folder, meta)
+
+
+def _summarize(folder, meta):
+    require(meta["profiles"].keys() == PROFILES.keys(), "profile set mismatch")
+    require(meta["blocks"] == BLOCKS and valid_base_provider(meta["provider"]), "metadata")
     for name, flags in PROFILES.items():
         record = meta["profiles"][name]
         require(record["features"] == flags and record["size"] > 0, "feature or size mismatch")
@@ -141,6 +183,11 @@ def main():
         summarize(args.folder)
         return
     require(args.base and args.work, "specify a base worktree and temporary build directory")
+    rustc = subprocess.check_output(["rustc", "-vV"], text=True)
+    return with_profiles(linux_x86(rustc), _collect, args, rustc)
+
+
+def _collect(args, rustc):
     head = HERE.parents[3]
     work = args.work.resolve()
     work.mkdir(exist_ok=True, parents=True)
@@ -152,6 +199,7 @@ def main():
     def run(name):
         return subprocess.check_output([work / name], text=True)
     provider = run("base").splitlines()[0].split(",")[1]
+    require(valid_base_provider(provider), "base provider mismatch")
     for name in PROFILES:
         parse(name, run(name), provider)
     def commit(src):
@@ -159,7 +207,7 @@ def main():
     meta = dict(profiles=profiles, blocks=BLOCKS, provider=provider, base=commit(args.base),
                 head=commit(head), tree=subprocess.check_output(
                     ["git", "write-tree"], cwd=head, text=True).strip(),
-                rustc=subprocess.check_output(["rustc", "-vV"], text=True),
+                rustc=rustc,
                 cpu=sorted(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else None)
     (args.folder / "metadata.json").write_text(json.dumps(meta, indent=2) + "\n")
     with (args.folder / "raw.jsonl").open("w") as log:
