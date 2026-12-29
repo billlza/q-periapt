@@ -425,6 +425,7 @@ impl Runtime {
         })
     }
 
+    #[inline]
     fn generate_from_entropy(
         &self,
         fill: impl FnOnce(&mut [u8]) -> Result<(), Error>,
@@ -433,6 +434,10 @@ impl Runtime {
         reserve(&self.state.keys, self.state.limits.max_live_keys)?;
         let key_lease = KeyLease(Arc::clone(&self.state));
         let mut traditional = Box::new(ZeroizingBytes::<32>::zeroed());
+        let mut public = PublicKey {
+            pq: [0; ML_KEM_768_PK_LEN],
+            traditional: [0; 32],
+        };
         let pq = {
             // A single platform draw supplies disjoint ML-KEM seed and X25519
             // scalar bytes. Drop the temporary copy before publishing the key.
@@ -443,12 +448,9 @@ impl Runtime {
                 .split_first_chunk::<ML_KEM_768_KEYGEN_SEED_LEN>()
                 .ok_or(Error::Backend)?;
             traditional.as_mut_bytes().copy_from_slice(scalar);
-            MlKem768::prepare(seed)?
+            MlKem768::prepare_into(seed, &mut public.pq)?
         };
-        let public = PublicKey {
-            pq: *pq.encapsulation_key(),
-            traditional: x25519_public(traditional.as_bytes())?,
-        };
+        public.traditional = x25519_public(traditional.as_bytes())?;
         Ok(HybridKey {
             material: Some(KeyMaterial {
                 pq,

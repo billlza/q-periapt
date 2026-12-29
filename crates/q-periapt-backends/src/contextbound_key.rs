@@ -77,10 +77,23 @@ impl MlKem768 {
     /// Generate a ContextBound owner from borrowed deterministic keygen input.
     /// Product callers must obtain this input from their platform CSPRNG.
     pub fn prepare(seed: &[u8; ML_KEM_768_KEYGEN_SEED_LEN]) -> Result<PreparedMlKem768Key, Error> {
-        let (decapsulation_key, encapsulation_key) = Self::generate_zeroizing(seed)?;
+        Self::prepare_into(seed, &mut [0; ML_KEM_768_PK_LEN])
+    }
+
+    /// Like [`Self::prepare`], also writing the checked encapsulation key
+    /// directly into caller-provided storage. The output is cleared on error.
+    #[inline]
+    pub fn prepare_into(
+        seed: &[u8; ML_KEM_768_KEYGEN_SEED_LEN],
+        encapsulation_key: &mut [u8; ML_KEM_768_PK_LEN],
+    ) -> Result<PreparedMlKem768Key, Error> {
+        let mut decapsulation_key = Box::new(ZeroizingBytes::<ML_KEM_768_SK_LEN>::zeroed());
+        NativeMlKem768::keypair_derand(seed, encapsulation_key, decapsulation_key.as_mut_bytes())
+            .map_err(map_mlkem_error)?;
         // A provider inconsistency must fail instead of silently changing which
         // public key the owner publishes. Both compared values are public.
-        if embedded_public_key(decapsulation_key.as_bytes()) != &encapsulation_key {
+        if embedded_public_key(decapsulation_key.as_bytes()) != encapsulation_key {
+            encapsulation_key.fill(0);
             return Err(Error::Backend);
         }
         Ok(PreparedMlKem768Key { decapsulation_key })
@@ -146,6 +159,25 @@ impl PreparedKem for MlKem768 {
         .map_err(map_mlkem_error)?;
         write_exact(ss, secret.as_bytes())
     }
+}
+
+#[cfg(test)]
+#[test]
+fn prepare_into_matches_zeroizing_keypair_and_retains_its_public_view() -> Result<(), Error> {
+    let seed = b"0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ!?";
+    let (expected_sk, expected_pk) = MlKem768::generate_zeroizing(seed)?;
+    let mut output = [0xa5; ML_KEM_768_PK_LEN];
+    let prepared = MlKem768::prepare_into(seed, &mut output)?;
+
+    assert_eq!(output, expected_pk);
+    assert!(prepared.decapsulation_key.as_bytes() == expected_sk.as_bytes());
+    output.fill(0);
+    assert_eq!(prepared.encapsulation_key(), &expected_pk);
+    assert!(core::ptr::eq(
+        prepared.encapsulation_key(),
+        embedded_public_key(prepared.decapsulation_key.as_bytes()),
+    ));
+    Ok(())
 }
 
 #[cfg(test)]
