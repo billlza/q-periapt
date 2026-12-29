@@ -8,10 +8,10 @@ edition="2021"
 publish=false
 
 [lints.rust]
-# This isolated comparison compiles SDK sources without either AWS-LC path.
+# The comparison compiles the SDK without AWS-LC or parallel key generation.
 unexpected_cfgs = {level="warn", check-cfg=[
     "cfg(qperiapt_performance_evidence)",
-    'cfg(feature, values("aws-lc-policy", "aws-lc-x25519"))',
+    'cfg(feature, values("aws-lc-policy", "aws-lc-x25519", "parallel-keygen"))',
 ]}
 
 [features]
