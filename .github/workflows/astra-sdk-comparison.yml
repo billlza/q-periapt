@@ -1,0 +1,90 @@
+name: SDK provider phase timing
+
+on:
+  push:
+    branches: ['performance/030-astra-phases-20261229']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: configured-upgrade-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    env:
+      RUSTFLAGS: "-D warnings"
+      CARGO_NET_RETRY: "10"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: main
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+          sparse-checkout: |
+            .cargo
+            artifact
+            crates
+            ctstats
+            models
+            services
+            tests
+            bindings/c
+            research/continuity-identity-candidate
+            research/continuity-whole-kem-reference
+            research/continuity-spqr-reference
+            research/hqc-fips207-candidate
+            research/mlkem-forward-ntt/peer-sdk/sdkbench
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
+        with:
+          toolchain: 1.98.1
+      - name: Run the four provider builds with identical phase instrumentation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "8a0b2664588cdd026ac45e59f5e07f99b5a9f07d"
+          rustc -vV
+          cc --version
+          mkdir -p signed-results
+          lscpu | tee signed-results/cpu.txt
+          taskset -pc $$
+          cpu=$(awk '/^Cpus_allowed_list:/{split($2,a,/[-,]/);print a[1]}' /proc/self/status)
+          for profile in default aws-lc-policy aws-lc-x25519 aws-lc-sdk; do
+            f="$profile"
+            if [[ "$profile" == default ]]; then f=''; fi
+            cargo build --locked --release -p q-periapt-sdk --example provider_cost --features "$f"
+            cp target/release/examples/provider_cost "$RUNNER_TEMP/$profile"
+            sha256sum "$RUNNER_TEMP/$profile"
+            size "$RUNNER_TEMP/$profile"
+          done
+          for ((block=0; block<12; block++)); do
+            order=ABBA
+            if ((block % 2)); then order=BAAB; fi
+            for pair in 'default aws-lc-policy' 'aws-lc-x25519 aws-lc-sdk'; do
+              read -r a b <<< "$pair"
+              for i in 0 1 2 3; do
+                side=${order:i:1}
+                bin=$a
+                if [[ "$side" == B ]]; then bin=$b; fi
+                echo "profile,$block,$i,$bin"
+                taskset -c "$cpu" "$RUNNER_TEMP/$bin" | tee "signed-results/$bin-$block-$i.csv"
+                grep '^complete,total,6336,' "signed-results/$bin-$block-$i.csv" >/dev/null
+              done
+            done
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: phases-${{ matrix.runner }}
+          path: signed-results/
+          if-no-files-found: warn
