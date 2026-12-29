@@ -786,6 +786,12 @@ pub unsafe extern "C" fn q_periapt_sdk_key_generate(handle: u64, out_key: *mut u
     unsafe {
         execute([], [(output, 8)], || {
             let runtime = runtime(handle)?;
+            #[cfg(all(
+                target_os = "linux",
+                target_pointer_width = "64",
+                target_has_atomic = "64"
+            ))]
+            let _generation = progress::Generation::start();
             let mut slot = owner_registry().reserve(handle)?;
             let key = runtime.generate_key().map_err(map_error)?;
             slot.install(Object::Key(Arc::new(RwLock::new(key))))?;
@@ -805,12 +811,15 @@ pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptO
     // partitions that range into disjoint, exhaustive spans, so the offset
     // cannot wrap. Both writes use OutBuf without borrowing or reading the
     // potentially uninitialized destination.
-    unsafe {
+    let status = unsafe {
         execute_with_mode(
             [],
             [(output, Q_PERIAPT_SDK_PUBLIC_KEY_LEN)],
             CallMode::PublicKey,
             || {
+                #[cfg(any(target_os = "macos", target_os = "linux", windows))]
+                let key = owner_registry().public_read_key(handle)?;
+                #[cfg(not(any(target_os = "macos", target_os = "linux", windows)))]
                 let key = owner_registry().key(handle)?;
                 let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
                 let public_key = key.public_key().map_err(map_error)?;
@@ -831,7 +840,16 @@ pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptO
                 write(suffix, traditional)
             },
         )
+    };
+    #[cfg(all(
+        target_os = "linux",
+        target_pointer_width = "64",
+        target_has_atomic = "64"
+    ))]
+    if status == Q_PERIAPT_OK {
+        progress::after_public_read();
     }
+    status
 }
 
 /// Encapsulate with fresh platform randomness, returning ciphertext and a secret owner.
@@ -1013,3 +1031,47 @@ pub extern "C" fn q_periapt_sdk_close(handle: u64) -> i32 {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(all(
+    target_os = "linux",
+    target_pointer_width = "64",
+    target_has_atomic = "64"
+))]
+mod progress {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    #[repr(align(128))]
+    struct Count(AtomicUsize);
+    // A relaxed sample can only cause or skip a yield. It is shared across
+    // runtimes and never participates in admission or revocation.
+    static ACTIVE: Count = Count(AtomicUsize::new(0));
+    #[must_use]
+    pub(super) struct Generation(());
+    impl Generation {
+        #[inline]
+        pub(super) fn start() -> Self {
+            ACTIVE.0.fetch_add(1, Ordering::Relaxed);
+            Self(())
+        }
+    }
+    impl Drop for Generation {
+        #[inline]
+        fn drop(&mut self) {
+            ACTIVE.0.fetch_sub(1, Ordering::Relaxed);
+        }
+    }
+    std::thread_local! {
+        static READS: std::cell::Cell<u16> = const {std::cell::Cell::new(0)};
+    }
+    // Run after releasing all locks and the permit. Only a scheduling hint.
+    #[inline]
+    pub(super) fn after_public_read() {
+        let sample = READS.try_with(|reads| {
+            let next = reads.get().wrapping_add(1) & 4095;
+            reads.set(next);
+            next == 0
+        });
+        if matches!(sample, Ok(true)) && ACTIVE.0.load(Ordering::Relaxed) != 0 {
+            std::thread::yield_now();
+        }
+    }
+}

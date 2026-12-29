@@ -3,6 +3,13 @@
 //! ownership, not authorization against hostile code in the same address space.
 //! Pending slots and retained operations count against separate hard bounds.
 
+#[cfg(all(
+    target_os = "linux",
+    target_pointer_width = "64",
+    target_has_atomic = "64"
+))]
+mod local;
+
 use super::{map_error, StatusResult, Q_PERIAPT_ERR_CLOSED, Q_PERIAPT_ERR_RESOURCE_LIMIT};
 use crate::Q_PERIAPT_ERR_INTERNAL;
 use q_periapt_sdk::{DerivedKey, HybridKey, PolicyUpdate, Runtime, SharedSecret};
@@ -227,6 +234,12 @@ impl<const N: usize> Table<N> {
 
 pub(super) struct Registry<const N: usize> {
     table: Mutex<Table<N>>,
+    #[cfg(all(
+        target_os = "linux",
+        target_pointer_width = "64",
+        target_has_atomic = "64"
+    ))]
+    tags: [local::Tags; 16],
     key_cache: [KeyCacheBucket; 16],
 }
 
@@ -243,6 +256,12 @@ struct KeyCacheEntry {
 impl<const N: usize> Registry<N> {
     pub(super) const fn new() -> Self {
         Self {
+            #[cfg(all(
+                target_os = "linux",
+                target_pointer_width = "64",
+                target_has_atomic = "64"
+            ))]
+            tags: [const { local::Tags::new() }; 16],
             key_cache: [const { KeyCacheBucket(super::HotLock::new([None, None])) }; 16],
             table: Mutex::new(Table {
                 key_owners: [[(0, 0); 2]; 16],
@@ -307,7 +326,7 @@ impl<const N: usize> Registry<N> {
         usize::from(index)
     }
 
-    #[cfg(target_os = "macos")]
+    #[cfg(any(target_os = "macos", target_os = "linux", windows))]
     #[inline]
     fn uncached(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
         match self.lock()?.checked_live(handle)? {
@@ -316,9 +335,40 @@ impl<const N: usize> Registry<N> {
         }
     }
 
-    pub(super) fn key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
-        let index = Self::key_bucket(handle);
+    #[inline]
+    fn key_in_bucket(&self, handle: u64, index: usize) -> StatusResult<Arc<RwLock<HybridKey>>> {
+        self.lookup_key::<false>(handle, index)
+    }
 
+    #[cfg_attr(target_os = "macos", inline(never))]
+    #[cfg_attr(not(target_os = "macos"), inline(always))]
+    fn lookup_key<const PUBLIC: bool>(
+        &self,
+        handle: u64,
+        index: usize,
+    ) -> StatusResult<Arc<RwLock<HybridKey>>> {
+        // After a busy probe use the checked table briefly for that ID.
+        // A hint never retains or grants access to an object.
+        #[cfg(target_os = "macos")]
+        std::thread_local! {
+            static BUSY: std::cell::Cell<(u64,u8)> = const { std::cell::Cell::new((0,0)) };
+        }
+        #[cfg(target_os = "macos")]
+        if PUBLIC
+            && BUSY
+                .try_with(|busy| {
+                    let (id, remaining) = busy.get();
+                    if id == handle && remaining != 0 {
+                        busy.set((id, remaining - 1));
+                        true
+                    } else {
+                        false
+                    }
+                })
+                .unwrap_or(false)
+        {
+            return self.uncached(handle);
+        }
         // A contended or poisoned bucket cannot supply a lease. Validate
         // through the table without waiting behind readers of the same ID.
         #[cfg(target_os = "macos")]
@@ -329,6 +379,9 @@ impl<const N: usize> Registry<N> {
 
         #[cfg(target_os = "macos")]
         if bucket.is_none() {
+            if PUBLIC {
+                let _ = BUSY.try_with(|busy| busy.set((handle, 7)));
+            }
             return self.uncached(handle);
         }
 
@@ -350,6 +403,16 @@ impl<const N: usize> Registry<N> {
             }
         }
 
+        // On macOS, keep history off the try-write hit and busy paths.
+        #[cfg(target_os = "macos")]
+        if PUBLIC && !Self::seen_recently(handle, index) {
+            return self.uncached(handle);
+        }
+        self.fill_checked(handle, index)
+    }
+
+    #[inline(never)]
+    fn fill_checked(&self, handle: u64, index: usize) -> StatusResult<Arc<RwLock<HybridKey>>> {
         let mut table = self.lock()?;
         let (object, parent) = table.checked_live(handle)?;
         let key = match object {
@@ -375,6 +438,14 @@ impl<const N: usize> Registry<N> {
             let [newest, older] = owners;
             *older = *newest;
             *newest = (handle, parent);
+            #[cfg(all(
+                target_os = "linux",
+                target_pointer_width = "64",
+                target_has_atomic = "64"
+            ))]
+            if let Some(tags) = self.tags.get(index) {
+                tags.publish(owners);
+            }
         }
 
         Ok(key)
@@ -385,10 +456,108 @@ impl<const N: usize> Registry<N> {
         super::exclusive(&self.key_cache.get(index)?.0).ok()
     }
 
+    #[inline]
+    pub(super) fn key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
+        self.key_in_bucket(handle, Self::key_bucket(handle))
+    }
+
+    #[cfg(all(
+        target_os = "linux",
+        target_pointer_width = "64",
+        target_has_atomic = "64"
+    ))]
+    #[inline(always)]
+    fn hot_key(&self, handle: u64, index: usize) -> Option<Arc<RwLock<HybridKey>>> {
+        // Exact IDs are never reused. One matching way suffices, even if the
+        // other way is being moved. A miss goes through a checked lookup.
+        if self.table.is_poisoned()
+            || self.key_cache.get(index)?.0.is_poisoned()
+            || !self.tags.get(index)?.contains(handle)
+        {
+            return None;
+        }
+        local::get(handle)
+    }
+
+    // The history only chooses a lookup path. It never grants a lease.
+    #[cfg(any(target_os = "macos", target_os = "linux", windows))]
+    #[inline]
+    fn seen_recently(handle: u64, index: usize) -> bool {
+        std::thread_local! {
+            static LAST_SEEN: [std::cell::Cell<[u64; 2]>; 16] =
+                const { [const { std::cell::Cell::new([0; 2]) }; 16] };
+        }
+        LAST_SEEN
+            .try_with(|hints| {
+                let Some(hint) = hints.get(index) else {
+                    return false;
+                };
+                let [newest, older] = hint.get();
+                if newest == handle || older == handle {
+                    true
+                } else {
+                    hint.set([handle, newest]);
+                    false
+                }
+            })
+            .unwrap_or(false)
+    }
+
+    #[cfg(any(target_os = "macos", target_os = "linux", windows))]
+    #[cfg_attr(target_os = "macos", inline)]
+    #[cfg_attr(not(target_os = "macos"), inline(always))]
+    pub(super) fn public_read_key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
+        let index = Self::key_bucket(handle);
+        #[cfg(windows)]
+        let index = index.wrapping_add(super::preferred_lane()) & 15;
+        // Independent registries can issue the same numeric ID. Only the
+        // process-wide owner registry may reuse a thread-local weak hint.
+        #[cfg(all(
+            target_os = "linux",
+            target_pointer_width = "64",
+            target_has_atomic = "64"
+        ))]
+        let singleton = std::ptr::addr_eq(self, super::owner_registry());
+        #[cfg(all(
+            target_os = "linux",
+            target_pointer_width = "64",
+            target_has_atomic = "64"
+        ))]
+        if singleton {
+            if let Some(key) = self.hot_key(handle, index) {
+                return Ok(key);
+            }
+        }
+        #[cfg(not(target_os = "macos"))]
+        if !Self::seen_recently(handle, index) {
+            return self.uncached(handle);
+        }
+        let key = self.lookup_key::<true>(handle, index)?;
+        #[cfg(all(
+            target_os = "linux",
+            target_pointer_width = "64",
+            target_has_atomic = "64"
+        ))]
+        if singleton {
+            if let Some(tags) = self.tags.get(index) {
+                tags.remember_if_private(handle, &key);
+            }
+        }
+        Ok(key)
+    }
+
     fn invalidate_key_cache(&self, table: &mut Table<N>, handle: u64, object: &Object) {
         if matches!(object, Object::Key(_)) {
-            let index = Self::key_bucket(handle);
-            if let Some(owners) = table.key_owners.get_mut(index) {
+            #[cfg(not(windows))]
+            {
+                let index = Self::key_bucket(handle);
+                if let Some(owners) = table.key_owners.get_mut(index) {
+                    self.invalidate_key_matching(index, owners, |key, _| key == handle);
+                }
+            }
+            #[cfg(windows)]
+            // The same handle may have a weak entry in every lane.
+            for (index, owners) in table.key_owners.iter_mut().enumerate() {
                 self.invalidate_key_matching(index, owners, |key, _| key == handle);
             }
         } else if object.is_runtime() {
@@ -417,6 +586,14 @@ impl<const N: usize> Registry<N> {
 
         let Some(mut bucket) = self.key_cache_lock(index) else {
             *owners = [(0, 0); 2];
+            #[cfg(all(
+                target_os = "linux",
+                target_pointer_width = "64",
+                target_has_atomic = "64"
+            ))]
+            if let Some(tags) = self.tags.get(index) {
+                tags.publish(owners);
+            }
             return;
         };
 
@@ -438,6 +615,14 @@ impl<const N: usize> Registry<N> {
             std::mem::swap(first, second);
             let [newest, older] = owners;
             std::mem::swap(newest, older);
+        }
+        #[cfg(all(
+            target_os = "linux",
+            target_pointer_width = "64",
+            target_has_atomic = "64"
+        ))]
+        if let Some(tags) = self.tags.get(index) {
+            tags.publish(owners);
         }
     }
 
