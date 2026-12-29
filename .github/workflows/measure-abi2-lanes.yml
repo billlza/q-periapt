@@ -1,0 +1,142 @@
+name: ABI 2 registry admission lanes and key access patterns
+on:
+  push:
+    branches: ['performance/030-registry-lanes-20261229']
+permissions:
+  contents: read
+env:
+  CARGO_NET_RETRY: '10'
+  CARGO_HTTP_MULTIPLEXING: 'false'
+  CARGO_TERM_COLOR: never
+  HARNESS: research/abi2-repeated
+jobs:
+  compare:
+    name: ${{ matrix.subject }} on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+        subject: [registry]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout: |
+            crates
+            ctstats
+            services
+            models
+            artifact
+            bindings
+            research/hqc-fips207-candidate
+            fuzz
+            research/continuity-identity-candidate
+            .github/workflows
+            research/abi2-repeated
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: rustfmt,clippy
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14.7'
+      - name: Check source ancestry and record host
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = f63ccbce17ba7c2787fb12d3681037a1ff17a804
+          git diff --exit-code HEAD^ HEAD -- crates bindings artifact Cargo.lock Cargo.toml
+          rustc -Vv
+          lscpu
+          mkdir receipts
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: matrix.subject == 'registry'
+        with:
+          persist-credentials: false
+          path: lanes
+          fetch-depth: 2
+          ref: 7cae370c198839cb8da099e4dfec1aa53ce155ed
+          sparse-checkout: |
+            crates
+            ctstats
+            services
+            models
+            artifact
+            bindings
+            research/hqc-fips207-candidate
+            fuzz
+            research/continuity-identity-candidate
+            .github/workflows
+      - name: Verify both registry revisions and build in separate targets
+        if: matrix.subject == 'registry'
+        run: |
+          set -euo pipefail
+          test "$(git -C lanes rev-parse HEAD)" = 7cae370c198839cb8da099e4dfec1aa53ce155ed
+          test "$(git -C lanes rev-parse HEAD^)" = d3161a94fd11c2755b494e0e35d6ed8a0af2c6e3
+          git -C lanes worktree add --detach ../prior HEAD^
+          export QPERIAPT_PYTHON="$(command -v python3)"
+          for d in prior lanes; do
+            (
+              cd "$d"
+              export CARGO_TARGET_DIR="$PWD/target"
+              cargo fmt --check -p q-periapt-ffi
+              cargo rustc -p q-periapt-ffi --release --locked --crate-type cdylib -- -C link-arg=-Wl,-soname,libq_periapt_ffi.so.2
+              cp target/release/libq_periapt_ffi_abi2.so libq_periapt_ffi.so.2
+              sh artifact/python-run.sh artifact/c_abi_contract.py --platform linux --library "$PWD/libq_periapt_ffi.so.2"
+              cargo test -p q-periapt-ffi --release --locked --lib
+              cargo clippy -p q-periapt-ffi --release --locked --all-targets -- -D warnings
+            )
+          done
+      - name: Measure public reads, writer cycles, exchanges and close
+        if: matrix.subject == 'registry'
+        run: |
+          set -euo pipefail
+          for suite in core mixed clash shared rotating close wide; do
+            scripts="$HARNESS/registry"
+            kind="$suite"
+            case "$suite" in
+              clash|shared|rotating)
+                scripts="$RUNNER_TEMP/$suite"
+                mkdir -p "$scripts"
+                cp "$HARNESS/registry/"{close.c,run.py,analyze.py} "$scripts"
+                cp "$HARNESS/diagnostics/$suite.c" "$scripts/concurrent.c"
+                kind=reads
+                ;;
+            esac
+            python3 -IB "$scripts/run.py" --repo lanes --lib prior="$PWD/prior/libq_periapt_ffi.so.2" --lib lanes="$PWD/lanes/libq_periapt_ffi.so.2" --suite "$kind" --blocks 12 --out "receipts/$suite"
+            echo "RESULTS $suite"
+            if [[ "$suite" == mixed ]]; then
+              python3 -IB - <<'PY'
+          import csv,gzip,glob
+          for role in ('prior','lanes'):
+              ns=[int(row[2]) for name in glob.glob('receipts/mixed/raw/*-'+role+'.csv.gz') for row in csv.reader(gzip.open(name,'rt')) if row[0]=='elapsed']
+              assert len(ns)==49152
+              print('WRITERS',role,len(ns),max(ns),sum(x>100000 for x in ns))
+          PY
+            fi
+            cat "receipts/$suite/summary.csv"
+          done
+      - name: Retain checksummed timing tables in the run log
+        if: always()
+        run: |
+          python3 -IB - <<'PY'
+          from pathlib import Path
+          import base64, hashlib, zlib
+          for file in sorted(Path('receipts').glob('*/*')):
+              if not file.is_file(): continue
+              if file.parent.name != 'peer' and file.name not in ('manifest.json','summary.csv','paired.csv','overlap.csv','byprocess.csv'): continue
+              name = file.relative_to('receipts').as_posix()
+              data = file.read_bytes()
+              print('FILE_START',name,hashlib.sha256(data).hexdigest())
+              text = base64.b64encode(zlib.compress(data,9)).decode('ascii')
+              for i in range(0,len(text),1200):
+                  print('FILE_CHUNK',name,i,text[i:i+1200])
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: abi2-${{ matrix.subject }}-${{ matrix.os }}-${{ github.run_attempt }}
+          path: receipts
+          if-no-files-found: error
