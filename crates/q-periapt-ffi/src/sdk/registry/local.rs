@@ -73,6 +73,22 @@ pub(super) fn remember(handle: u64, key: &Arc<RwLock<HybridKey>>) {
     });
 }
 
+// Closing on the same thread can release the weak allocation and its
+// ticket immediately. Other threads rely on the published invalidation.
+#[inline]
+pub(super) fn discard(key: &Arc<RwLock<HybridKey>>) {
+    let _ = LOCAL.try_with(|slot| {
+        if let Ok(mut slot) = slot.try_borrow_mut() {
+            if slot
+                .as_ref()
+                .is_some_and(|hint| std::ptr::eq(hint.weak.as_ptr(), Arc::as_ptr(key)))
+            {
+                *slot = None;
+            }
+        }
+    });
+}
+
 pub(super) struct Tags {
     ids: [AtomicU64; 2],
 }

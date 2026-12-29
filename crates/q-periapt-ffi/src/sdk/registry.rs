@@ -43,6 +43,14 @@ impl Object {
         }
     }
     pub(super) fn close(&self) -> StatusResult<()> {
+        #[cfg(all(
+            target_os = "linux",
+            target_pointer_width = "64",
+            target_has_atomic = "64"
+        ))]
+        if let Self::Key(key) = self {
+            local::discard(key);
+        }
         match self {
             Self::Runtime(runtime) => {
                 runtime.close();

@@ -704,6 +704,25 @@ mod local_leases {
     use super::*;
 
     #[test]
+    fn local_close_releases_only_the_matching_weak_reference() {
+        let _tests = crate::sdk::tests::TESTS.lock().expect("serial test guard");
+        let owner = runtime();
+        let make = || Arc::new(RwLock::new(owner.generate_key().expect("key")));
+        let first = make();
+        let second = make();
+        local::remember(7, &first);
+        assert_eq!(Arc::weak_count(&first), 1);
+        Object::Key(second).close().expect("unrelated key");
+        assert!(Arc::ptr_eq(
+            &local::get(7).expect("first still live"),
+            &first
+        ));
+        Object::Key(first.clone()).close().expect("matching key");
+        assert_eq!(Arc::weak_count(&first), 0);
+        assert!(local::get(7).is_none());
+    }
+
+    #[test]
     fn sharing_withdraws_only_the_matching_hint_without_closing_the_key() {
         let _tests = crate::sdk::tests::TESTS.lock().expect("serial test guard");
         let registry = Registry::<3>::new();
