@@ -622,6 +622,11 @@ fn compile(
         freestanding,
         implementation,
     );
+    let plain_portable_tu = implementation == build_support::MlKemImplementation::Portable
+        && !portable_one_shot
+        && !split
+        && !peer_bmi
+        && !cfg!(feature = "prepared-peer");
     let compiler = build.get_compiler();
     validate_compiler(&compiler, implementation, &target_os)?;
     if target == WASM32_UNKNOWN_UNKNOWN {
@@ -629,6 +634,23 @@ fn compile(
     }
     build.warnings(true).warnings_into_errors(true);
     let mut registers = build.clone();
+
+    if plain_portable_tu
+        && target == "x86_64-unknown-linux-gnu"
+        && compiler.is_like_gnu()
+        && !compiler.is_like_clang()
+        && env::var("HOST").as_deref() == Ok(target)
+        && env::var("PROFILE").as_deref() == Ok("release")
+        && env::var("OPT_LEVEL").as_deref() == Ok("3")
+    {
+        // Expose independent work in short counted coefficient loops.
+        // Bound RTL unrolling across all three parameter sets and retain
+        // GCC's instruction budgets for the large Keccak double round.
+        build
+            .flag("-funroll-loops")
+            .flag("--param=max-unroll-times=2");
+    }
+
     if compiler.is_like_msvc() {
         build
             .flag("/std:c11")

@@ -2951,7 +2951,7 @@ _SDK_021_LOCAL_SOURCE_SHA256 = {
 # separate opt-in profile does not change any released source identity.
 _SDK_AVX512_LOCAL_SOURCE_SHA256 = {
     **_SDK_021_LOCAL_SOURCE_SHA256,
-    "build.rs": "4b84635ae0f59514128991604f05bfb5470707af245ec90211d5dd28d3d86d42",
+    "build.rs": "c5569f1795d0f687fa293060b8de21e570a1d9a5a67c732eb7a1c2b281f01b34",
     "src/aarch64_one_shot.h": "af8a685c889d474ddf21cabe44ed940b15d86284ec571ddaad6ead24946fedc7",
     "src/chained/arithmetic.c": "78ce4aa494da693871fb54095867d586df774a4dc718a5a71cde0a3832c6737c",
     "src/chained/arithmetic.h": "22d6a01b34e8e7fbcff3ee2429359f2c7f9133ec240bc9ad6010c926e0b92328",
