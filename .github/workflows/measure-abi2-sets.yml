@@ -1,7 +1,7 @@
-name: ABI 2 registry two-way weak leases and admission lanes
+name: ABI 2 registry read and write pressure
 on:
   push:
-    branches: ['performance/030-registry-sets-20261229']
+    branches: ['performance/030-registry-pressure-20261229']
 permissions:
   contents: read
 env:
@@ -46,7 +46,7 @@ jobs:
       - name: Check source ancestry and record host
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 49a91f5e3458b49e29fd4b0fa6d07a933bb5141f
+          test "$(git rev-parse HEAD^)" = 273815c2dfbb16f8e8ea959a2f737ff8b703ecc9
           git diff --exit-code HEAD^ HEAD -- crates bindings artifact Cargo.lock Cargo.toml
           rustc -Vv
           lscpu
@@ -55,9 +55,9 @@ jobs:
         if: matrix.subject == 'registry'
         with:
           persist-credentials: false
-          path: sets
-          fetch-depth: 2
-          ref: f3d3fde14917586b9859ef89f1e9dcaf06d624bc
+          path: r5
+          fetch-depth: 3
+          ref: 2b39a33d660ae14b1d6f7f2684786530ed34e0bc
           sparse-checkout: |
             crates
             ctstats
@@ -73,11 +73,14 @@ jobs:
         if: matrix.subject == 'registry'
         run: |
           set -euo pipefail
-          test "$(git -C sets rev-parse HEAD)" = f3d3fde14917586b9859ef89f1e9dcaf06d624bc
-          test "$(git -C sets rev-parse HEAD^)" = d3161a94fd11c2755b494e0e35d6ed8a0af2c6e3
-          git -C sets worktree add --detach ../prior HEAD^
+          test "$(git -C r5 rev-parse HEAD)" = 2b39a33d660ae14b1d6f7f2684786530ed34e0bc
+          test "$(git -C r5 rev-parse HEAD^)" = f3d3fde14917586b9859ef89f1e9dcaf06d624bc
+          test "$(git -C r5 rev-parse HEAD~2)" = d3161a94fd11c2755b494e0e35d6ed8a0af2c6e3
+          git -C r5 worktree add --detach ../prior HEAD~2
+          test "$(git -C prior rev-parse HEAD)" = d3161a94fd11c2755b494e0e35d6ed8a0af2c6e3
           export QPERIAPT_PYTHON="$(command -v python3)"
-          for d in prior sets; do
+          git -C r5 worktree add --detach ../sets HEAD^
+          for d in prior r5 sets; do
             (
               cd "$d"
               export CARGO_TARGET_DIR="$PWD/target"
@@ -93,10 +96,26 @@ jobs:
         if: matrix.subject == 'registry'
         run: |
           set -euo pipefail
-          for suite in core mixed clash shared rotating close wide; do
+          common=(--repo r5 --lib prior="$PWD/prior/libq_periapt_ffi.so.2" --lib r5="$PWD/r5/libq_periapt_ffi.so.2" --blocks 12)
+          triad=(--repo r5 --lib prior="$PWD/prior/libq_periapt_ffi.so.2" --lib sets="$PWD/sets/libq_periapt_ffi.so.2" --lib r5="$PWD/r5/libq_periapt_ffi.so.2" --blocks 12)
+          for suite in mixed cold recovery core clash shared rotating close wide; do
+            args=("${common[@]}")
             scripts="$HARNESS/registry"
             kind="$suite"
             case "$suite" in
+              mixed) args=("${triad[@]}") ;;
+              cold|recovery)
+                args=("${triad[@]}")
+                scripts="$RUNNER_TEMP/$suite"
+                mkdir -p "$scripts"
+                cp "$HARNESS/registry/"{concurrent.c,close.c,run.py,analyze.py} "$scripts"
+                if [[ "$suite" = cold ]]; then
+                  sed -i 's/^cases=.*/cases=[(0,1,0)]/' "$scripts/run.py"
+                else
+                  sed -i 's/^cases=\[(0,4,0)\]/cases=[(0,4,0),(0,1,0)]/;s/rev=(i>=n)\^(b%2==1)/rev=False/' "$scripts/run.py" "$scripts/analyze.py"
+                fi
+                kind=reads
+                ;;
               clash|shared|rotating)
                 scripts="$RUNNER_TEMP/$suite"
                 mkdir -p "$scripts"
@@ -105,12 +124,12 @@ jobs:
                 kind=reads
                 ;;
             esac
-            python3 -IB "$scripts/run.py" --repo sets --lib prior="$PWD/prior/libq_periapt_ffi.so.2" --lib sets="$PWD/sets/libq_periapt_ffi.so.2" --suite "$kind" --blocks 12 --out "receipts/$suite"
+            python3 -IB "$scripts/run.py" "${args[@]}" --suite "$kind" --out "receipts/$suite"
             echo "RESULTS $suite"
             if [[ "$suite" == mixed ]]; then
               python3 -IB - <<'PY'
           import csv,gzip,glob
-          for role in ('prior','sets'):
+          for role in ('prior','sets','r5'):
               ns=[int(row[2]) for name in glob.glob('receipts/mixed/raw/*-'+role+'.csv.gz') for row in csv.reader(gzip.open(name,'rt')) if row[0]=='elapsed']
               assert len(ns)==49152
               print('WRITERS',role,len(ns),max(ns),sum(x>100000 for x in ns))
@@ -118,6 +137,12 @@ jobs:
             fi
             cat "receipts/$suite/summary.csv"
           done
+          python3 -IB "$HARNESS/r5/mixed/run.py" "${triad[@]}" --out receipts/diagnostic
+          echo "RESULTS diagnostic"
+          cat receipts/diagnostic/summary.csv receipts/diagnostic/pooled.csv
+          python3 -IB "$HARNESS/r5/overfilled/run.py" "${triad[@]}" --suite reads --out receipts/overfilled
+          echo "RESULTS overfilled"
+          cat receipts/overfilled/summary.csv
       - name: Retain checksummed timing tables in the run log
         if: always()
         run: |
@@ -126,7 +151,8 @@ jobs:
           import base64, hashlib, zlib
           for file in sorted(Path('receipts').glob('*/*')):
               if not file.is_file(): continue
-              if file.parent.name != 'peer' and file.name not in ('manifest.json','summary.csv','paired.csv','overlap.csv','byprocess.csv'): continue
+              if file.name not in ('manifest.json','summary.csv','paired.csv','overlap.csv','byprocess.csv',
+                                   'timer.csv','sustained.csv','pooled.csv'): continue
               name = file.relative_to('receipts').as_posix()
               data = file.read_bytes()
               print('FILE_START',name,hashlib.sha256(data).hexdigest())
