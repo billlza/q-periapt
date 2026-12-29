@@ -613,14 +613,14 @@ cleanup:
 
 /* Result arrays are allocated before a read; native temporary bytes are always
  * wiped, including NewByteArray/SetByteArrayRegion exceptions. */
-static jbyteArray sdk_read_bytes(JNIEnv *env, jlong handle, uintptr_t length,
+static jbyteArray sdk_read_bytes(JNIEnv *env, jlong handle, uint8_t *bytes, size_t length,
         const char *operation, int32_t (*read)(uint64_t, QPeriaptOutput)) {
-    uint8_t bytes[Q_PERIAPT_SDK_EXPANDED_KEY_LEN] = {0};
-    if (length > sizeof(bytes)) {
+    jbyteArray result = NULL;
+    if (length > Q_PERIAPT_SDK_EXPANDED_KEY_LEN) {
         throw_state(env, "SDK output extent exceeds fixed workspace");
-        return NULL;
+        goto cleanup;
     }
-    jbyteArray result = (*env)->NewByteArray(env, (jsize)length);
+    result = (*env)->NewByteArray(env, (jsize)length);
     if (result != NULL) {
         int32_t rc = read((uint64_t)handle, (QPeriaptOutput){bytes, length});
         if (rc != Q_PERIAPT_OK) {
@@ -630,23 +630,27 @@ static jbyteArray sdk_read_bytes(JNIEnv *env, jlong handle, uintptr_t length,
             result = NULL;
         }
     }
-    secure_zero(bytes, sizeof(bytes));
+cleanup:
+    secure_zero(bytes, length);
     return result;
 }
 
 static jbyteArray native_sdk_runtime_state(JNIEnv *env, jclass cls, jlong handle) {
     (void)cls;
-    return sdk_read_bytes(env, handle, Q_PERIAPT_TRUSTED_POLICY_STATE_LEN,
+    uint8_t bytes[Q_PERIAPT_TRUSTED_POLICY_STATE_LEN] = {0};
+    return sdk_read_bytes(env, handle, bytes, sizeof(bytes),
             "q_periapt_sdk_runtime_state", q_periapt_sdk_runtime_state);
 }
 static jbyteArray native_sdk_key_public(JNIEnv *env, jclass cls, jlong handle) {
     (void)cls;
-    return sdk_read_bytes(env, handle, Q_PERIAPT_SDK_PUBLIC_KEY_LEN,
+    uint8_t bytes[Q_PERIAPT_SDK_PUBLIC_KEY_LEN] = {0};
+    return sdk_read_bytes(env, handle, bytes, sizeof(bytes),
             "q_periapt_sdk_key_public", q_periapt_sdk_key_public);
 }
 static jbyteArray native_sdk_secret_export(JNIEnv *env, jclass cls, jlong handle) {
     (void)cls;
-    return sdk_read_bytes(env, handle, Q_PERIAPT_SECRET_LEN,
+    uint8_t bytes[Q_PERIAPT_SECRET_LEN] = {0};
+    return sdk_read_bytes(env, handle, bytes, sizeof(bytes),
             "q_periapt_sdk_secret_export", q_periapt_sdk_secret_export);
 }
 static jlong native_sdk_key_generate(JNIEnv *env, jclass cls, jlong runtime) {
@@ -754,7 +758,8 @@ cleanup:
 
 static jbyteArray native_sdk_derived_key_export(JNIEnv *env, jclass cls, jlong key) {
     (void)cls;
-    return sdk_read_bytes(env, key, Q_PERIAPT_SECRET_LEN,
+    uint8_t bytes[Q_PERIAPT_SECRET_LEN] = {0};
+    return sdk_read_bytes(env, key, bytes, sizeof(bytes),
             "q_periapt_sdk_derived_key_export", q_periapt_sdk_derived_key_export);
 }
 
@@ -791,7 +796,8 @@ cleanup:
 
 static jbyteArray native_sdk_policy_update_states(JNIEnv *env, jclass cls, jlong update) {
     (void)cls;
-    return sdk_read_bytes(env, update, Q_PERIAPT_SDK_POLICY_UPDATE_STATES_LEN,
+    uint8_t bytes[Q_PERIAPT_SDK_POLICY_UPDATE_STATES_LEN] = {0};
+    return sdk_read_bytes(env, update, bytes, sizeof(bytes),
             "q_periapt_sdk_policy_update_states", q_periapt_sdk_policy_update_states);
 }
 
@@ -826,7 +832,8 @@ cleanup:
 
 static jbyteArray native_sdk_expert_key_export(JNIEnv *env, jclass cls, jlong key) {
     (void)cls;
-    return sdk_read_bytes(env, key, Q_PERIAPT_SDK_EXPANDED_KEY_LEN,
+    uint8_t bytes[Q_PERIAPT_SDK_EXPANDED_KEY_LEN] = {0};
+    return sdk_read_bytes(env, key, bytes, sizeof(bytes),
             "q_periapt_sdk_expert_key_export", q_periapt_sdk_expert_key_export);
 }
 
