@@ -936,3 +936,5 @@ fn unpublished_reservations_are_bounded_and_revocation_prevents_late_publication
     assert!(matches!(registry.get(old_id), Err(Q_PERIAPT_ERR_CLOSED)));
     assert!(registry.reserve(0).is_ok());
 }
+
+mod repeated_peer;

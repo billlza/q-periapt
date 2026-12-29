@@ -745,6 +745,11 @@ pub unsafe extern "C" fn q_periapt_sdk_encapsulate(
                 let runtime = runtime(handle)?;
                 let mut slot = owner_registry().reserve(handle)?;
                 let peer = PublicKey::from_bytes(read(peer)?).map_err(map_error)?;
+                #[cfg(feature = "repeated-peer")]
+                let result = runtime
+                    .encapsulate_repeated(&peer, read(context)?)
+                    .map_err(map_error)?;
+                #[cfg(not(feature = "repeated-peer"))]
                 let result = runtime
                     .encapsulate(&peer, read(context)?)
                     .map_err(map_error)?;

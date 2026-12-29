@@ -303,6 +303,8 @@ fn x25519_public(scalar: &[u8; 32]) -> Result<[u8; 32], q_periapt_core::Error> {
 /// No constructor accepts an unsigned policy or a 40-byte decision.
 pub struct Runtime {
     state: Arc<State>,
+    #[cfg(feature = "repeated-peer")]
+    repeated_peer: std::sync::Mutex<Option<Arc<prepared::Cached>>>,
 }
 
 impl Runtime {
@@ -360,6 +362,8 @@ impl Runtime {
             Err(_) => return Err(Error::PolicyDenied),
         };
         Ok(Self {
+            #[cfg(feature = "repeated-peer")]
+            repeated_peer: std::sync::Mutex::new(None),
             state: Arc::new(State {
                 configuration,
                 digest: policy.trusted_state().digest(),
@@ -770,12 +774,12 @@ mod prepared {
         }
     }
 
-    struct Pq<'a> {
+    struct Pq<'a, E = Box<PreparedPublicKey768>> {
         encoded: &'a [u8; 1184],
-        expanded: Box<PreparedPublicKey768>,
+        expanded: E,
     }
 
-    impl Kem for Pq<'_> {
+    impl<E: std::ops::Deref<Target = PreparedPublicKey768>> Kem for Pq<'_, E> {
         fn algorithm(&self) -> &'static str {
             MlKem768.algorithm()
         }
@@ -834,12 +838,12 @@ mod prepared {
         Full(Box<EdwardsBasepointTable>),
     }
 
-    struct Traditional<'a> {
+    struct Traditional<'a, T = Table> {
         encoded: &'a [u8; 32],
-        table: Option<Table>,
+        table: Option<T>,
     }
 
-    impl Kem for Traditional<'_> {
+    impl<T: std::borrow::Borrow<Table>> Kem for Traditional<'_, T> {
         fn algorithm(&self) -> &'static str {
             X25519.algorithm()
         }
@@ -859,6 +863,7 @@ mod prepared {
             let Some(table) = &self.table else {
                 return X25519.encapsulate(pk, randomness, ct, ss);
             };
+            let table: &Table = std::borrow::Borrow::borrow(table);
             let scalar: &[u8; 32] = randomness
                 .try_into()
                 .map_err(|_| CoreError::InvalidLength)?;
@@ -934,6 +939,93 @@ mod prepared {
         peer: &'a PublicKey,
         pq: Pq<'a>,
         traditional: Traditional<'a>,
+    }
+
+    /// Owned public recipient data retained by one runtime.
+    #[cfg(feature = "repeated-peer")]
+    pub(super) struct Cached {
+        peer: PublicKey,
+        expanded: Box<PreparedPublicKey768>,
+        table: Option<Table>,
+    }
+
+    #[cfg(feature = "repeated-peer")]
+    impl Runtime {
+        /// Encapsulates with a single-entry cache of prepared public recipient data.
+        ///
+        /// The `repeated-peer` feature enables this opt-in path. A cache miss
+        /// pays the preparation cost and retains the expanded public key only
+        /// after successful encapsulation. The `repeated-peer-compact` feature
+        /// additionally requests compact X25519 precomputation, trading extra
+        /// preparation time and memory for repeated-recipient performance.
+        /// Recipients without a usable table retain ordinary X25519.
+        ///
+        /// Every encapsulation independently checks runtime lifecycle, policy,
+        /// context and quota, and obtains fresh entropy. Cache synchronization
+        /// does not span preparation or backend operations.
+        ///
+        /// The cache retains no secrets or caller borrows. Replacement or
+        /// runtime destruction releases its reference to the cached data;
+        /// concurrent operations may retain their own references until done.
+        /// Concurrent successful misses may replace one another.
+        ///
+        /// # Errors
+        ///
+        /// Returns preparation, precomputation or encapsulation errors, or
+        /// [`Error::Backend`] if the cache mutex is poisoned.
+        pub fn encapsulate_repeated(
+            &self,
+            peer: &PublicKey,
+            context: &[u8],
+        ) -> Result<Encapsulation, Error> {
+            let cached = {
+                let slot = self.repeated_peer.lock().map_err(|_| Error::Backend)?;
+                slot.as_ref()
+                    .filter(|cached| {
+                        cached.peer.pq == peer.pq && cached.peer.traditional == peer.traditional
+                    })
+                    .map(Arc::clone)
+            };
+
+            if let Some(cached) = cached {
+                let pq = Pq {
+                    encoded: &cached.peer.pq,
+                    expanded: cached.expanded.as_ref(),
+                };
+                let traditional = Traditional {
+                    encoded: &cached.peer.traditional,
+                    table: cached.table.as_ref(),
+                };
+                return self.encapsulate_using_fill::<_, _, Digest256>(
+                    &cached.peer,
+                    context,
+                    |out| getrandom::fill(out).map_err(|_| Error::Entropy),
+                    &pq,
+                    &traditional,
+                );
+            }
+
+            let prepared = self.prepare_peer(peer)?;
+            #[cfg(feature = "repeated-peer-compact")]
+            let prepared = {
+                let mut prepared = prepared;
+                prepared.precompute_x25519_with(X25519Precomputation::Compact)?;
+                prepared
+            };
+
+            let result = prepared.encapsulate(context)?;
+            let cached = Arc::new(Cached {
+                peer: peer.clone(),
+                expanded: prepared.pq.expanded,
+                table: prepared.traditional.table,
+            });
+            let evicted = {
+                let mut slot = self.repeated_peer.lock().map_err(|_| Error::Backend)?;
+                slot.replace(cached)
+            };
+            drop(evicted);
+            Ok(result)
+        }
     }
 
     impl Runtime {

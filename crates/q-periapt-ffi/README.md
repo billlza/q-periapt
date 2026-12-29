@@ -44,3 +44,34 @@ features forward to the owned Rust SDK and add a native dependency. ABI 2
 handles, headers, serialized formats and the separate legacy decision and
 keypair functions retain their contracts. Default builds keep the existing
 providers. Verify binary size and application timings on your target.
+
+## Optional repeated recipients in a development build
+
+Choose one of these native builds when the application authenticates the
+recipient and its protocol already permits reuse of that public key.
+
+```sh
+cargo build --release --locked -p q-periapt-ffi --features repeated-peer
+cargo build --release --locked -p q-periapt-ffi --features repeated-peer-compact
+```
+
+Link the C consumer or the JNI adapter against the resulting ABI 2 library.
+Continue calling `q_periapt_sdk_encapsulate` or the Java runtime's existing
+encapsulation method with the complete recipient key and current context
+on every send. Keep the sending runtime open across messages. There is no
+additional handle, Java object, or borrowed input to keep alive.
+
+The first choice prepares ML-KEM. The second also requests a Compact
+X25519 table. A valid twist keeps ordinary X25519. Preparation errors are
+returned to the caller. Each runtime holds at most one cached recipient,
+matched by all 1,216 public bytes. A different successful recipient can
+replace it. Concurrent calls may temporarily retain previous entries or
+prepare independently. Each send uses fresh randomness and rechecks
+admission and policy. Closing the runtime prevents new operations.
+
+On measured 64-bit builds the ML-KEM expansion uses 6,176 bytes, plus the
+public key and ownership overhead. Compact adds 15,360 bytes of table
+storage and one-time scratch space. Compact setup can cost more than it
+saves on short batches. Leave both features off for single sends, frequent
+key rotation, or when a build must avoid retaining public recipient data.
+Default builds and existing prebuilt packages do not enable either option.

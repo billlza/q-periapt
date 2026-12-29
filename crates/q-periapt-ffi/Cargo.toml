@@ -19,6 +19,8 @@ name = "q_periapt_ffi_abi2"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [features]
+repeated-peer = ["q-periapt-sdk/repeated-peer"]
+repeated-peer-compact = ["repeated-peer", "q-periapt-sdk/repeated-peer-compact"]
 # Forward only the owned SDK providers. The legacy decision/keypair ABI is independent.
 aws-lc-policy = ["q-periapt-sdk/aws-lc-policy"]
 aws-lc-x25519 = ["q-periapt-sdk/aws-lc-x25519"]
