@@ -10,6 +10,54 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
 type Result<T> = std::result::Result<T, Box<dyn StdError>>;
+
+#[test]
+fn configured_rejections_preserve_image_and_revocation_survives_reopen() -> Result<()> {
+    const ROOT_SEED: u8 = 41;
+
+    let folder = directory()?;
+    let path = folder.path().canonicalize()?.join("configured.redb");
+    let current = signed_by(2, true, ROOT_SEED);
+    let limits = Limits::default();
+    drop(provision(&path, &current)?);
+
+    // Keep the caller's pin fixed even for the foreign signer.
+    let open = |document: &Signed| {
+        PolicyStore::open_configured(
+            &path,
+            &document.policy,
+            &document.signature,
+            &current.root,
+            limits,
+        )
+    };
+    let open_and_check = |document: &Signed, version: u32| -> Result<()> {
+        let store = open(document)?;
+        let image = stored_image(&store)?;
+        assert_eq!(image.state.version(), version);
+        assert_eq!(image.root, current.root);
+        assert_eq!(image.policy, document.policy);
+        assert_eq!(image.signature, document.signature);
+        Ok(())
+    };
+
+    // If the rollback had been persisted, the conflicting v2 would now
+    // be a valid upgrade. Try it before supplying the original v2 again.
+    let rollback = signed_by(1, true, ROOT_SEED);
+    let conflict = signed_by(2, false, ROOT_SEED);
+    let foreign = signed_by(3, false, 42);
+    assert!(matches!(open(&rollback), Err(StoreError::Policy(_))));
+    assert!(matches!(open(&conflict), Err(StoreError::Policy(_))));
+    assert!(matches!(open(&foreign), Err(StoreError::Policy(_))));
+    open_and_check(&current, 2)?;
+
+    let revoked = signed_by(3, false, ROOT_SEED);
+    open_and_check(&revoked, 3)?;
+
+    // Check the durable version floor before supplying the revocation again.
+    assert!(matches!(open(&current), Err(StoreError::Policy(_))));
+    open_and_check(&revoked, 3)
+}
 struct Signed {
     policy: Vec<u8>,
     signature: Vec<u8>,
