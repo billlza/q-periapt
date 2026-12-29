@@ -1,0 +1,106 @@
+name: Single-key latency with explicit split dispatch
+
+on:
+  push:
+    branches: ['performance/030-astra-native-pool-20261229']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: configured-upgrade-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    env:
+      RUSTFLAGS: "-D warnings"
+      CARGO_NET_RETRY: "10"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: main
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+          sparse-checkout: |
+            .cargo
+            artifact
+            crates
+            ctstats
+            models
+            services
+            tests
+            bindings/c
+            research/continuity-identity-candidate
+            research/continuity-whole-kem-reference
+            research/continuity-spqr-reference
+            research/hqc-fips207-candidate
+            research/mlkem-forward-ntt/peer-sdk/sdkbench
+      - name: Set up canonical artifact Python
+        id: proof_python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.14.7"
+          check-latest: false
+          update-environment: true
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
+        with:
+          toolchain: 1.98.1
+          components: rustfmt, clippy
+      - name: Reproduce the locally tested candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "8a0b2664588cdd026ac45e59f5e07f99b5a9f07d"
+          git worktree add --detach "$RUNNER_TEMP/sdk" "8a0b2664588cdd026ac45e59f5e07f99b5a9f07d"
+          mkdir signed-results
+          sha256sum keygen.py timing.py
+          rustc -vV
+          lscpu | tee signed-results/cpu.txt
+          cd "$RUNNER_TEMP/sdk"
+          python3 -I -S "$GITHUB_WORKSPACE/keygen.py"
+          cargo fmt -p q-periapt-sdk
+          cargo tree -p q-periapt-sdk --features parallel-keygen >/dev/null
+          git add Cargo.lock crates/q-periapt-sdk
+          git diff --cached --check
+          git write-tree
+          test "$(git write-tree)" = 5f955d6dd6f7e570bb03e0af3ef2d0dcf14d6325
+          cargo test --locked --release -p q-periapt-sdk -p q-periapt-mlkem-native-sys --lib --features q-periapt-sdk/parallel-keygen,q-periapt-sdk/linux-x86_64-split
+          cargo clippy --release --locked -p q-periapt-sdk --all-targets --features parallel-keygen -- -D warnings
+          cargo test --locked --release -p q-periapt-sdk --lib --features parallel-keygen,aws-lc-sdk,linux-x86_64-split
+      - name: Run API single-key benchmark inside and outside the pool
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/sdk"
+          python3 -I -S "$GITHUB_WORKSPACE/timing.py"
+          cargo fmt -p q-periapt-sdk
+          cargo test --locked --release -p q-periapt-sdk --lib --features parallel-keygen,linux-x86_64-split local_keygen_abba_8a0b2664 -- --ignored --nocapture --test-threads=1 2>&1 | tee "$GITHUB_WORKSPACE/signed-results/default.txt"
+          cargo test --locked --release -p q-periapt-sdk --lib --features parallel-keygen,aws-lc-sdk,linux-x86_64-split local_keygen_abba_8a0b2664 -- --ignored --nocapture --test-threads=1 2>&1 | tee "$GITHUB_WORKSPACE/signed-results/combined.txt"
+      - name: Verify active dispatch with signed SDK examples on the same runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/sdk"
+          mkdir -p crates/q-periapt-sdk/examples
+          (cd research/mlkem-forward-ntt/peer-sdk/sdkbench && python3 -B -c 'import fresh,sys;sys.stdout.buffer.write(fresh.harness("both"))') > crates/q-periapt-sdk/examples/matched_native.rs
+          cargo run --locked --release -p q-periapt-sdk --features parallel-keygen,aws-lc-sdk,linux-x86_64-split --example matched_native | tee "$GITHUB_WORKSPACE/signed-results/active-both.csv"
+          (cd research/mlkem-forward-ntt/peer-sdk/sdkbench && python3 -B -c 'import fresh,sys;sys.stdout.buffer.write(fresh.harness("split"))') > crates/q-periapt-sdk/examples/matched_native.rs
+          cargo run --locked --release -p q-periapt-sdk --features parallel-keygen,linux-x86_64-split --example matched_native | tee "$GITHUB_WORKSPACE/signed-results/active-default.csv"
+          grep -Fx 'provider,mlkem-native-2.1.0/x86_64-avx2+qp-768-one-shot' "$GITHUB_WORKSPACE/signed-results/active-both.csv"
+          grep -Fx 'provider,mlkem-native-2.1.0/x86_64-avx2+qp-768-one-shot' "$GITHUB_WORKSPACE/signed-results/active-default.csv"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: single-key-${{ matrix.runner }}
+          path: signed-results/
+          if-no-files-found: warn
