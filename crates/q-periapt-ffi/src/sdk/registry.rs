@@ -147,6 +147,12 @@ impl<const N: usize> Table<N> {
                 return Some(index);
             }
         }
+        self.live_index_miss(handle, slots)
+    }
+
+    #[inline(never)]
+    fn live_index_miss(&self, handle: u64, slots: &[Slot]) -> Option<usize> {
+        let matches_id = |slot: &Slot| matches!(slot, Slot::Live { id, .. } if *id == handle);
         Self::hint_bucket(handle)
             .and_then(|bucket| self.hints.get(bucket))
             .copied()
