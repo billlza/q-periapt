@@ -1,0 +1,75 @@
+name: Measure public SDK recipient setup and repeated exchanges
+on:
+  push:
+    branches: ['performance/030-repeat-peer-cost-20261229']
+permissions:
+  contents: read
+jobs:
+  cycle:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      CARGO_NET_RETRY: '6'
+      CARGO_HTTP_MULTIPLEXING: 'false'
+      CARGO_TERM_COLOR: never
+      RUSTFLAGS: -D warnings
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+      - name: Build both providers from the exact SDK used in PR 314
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = f1c1f871fc526ac256aca7479cfba6429a080598
+          git diff --exit-code HEAD^ HEAD -- crates Cargo.toml Cargo.lock
+          lab=research/repeated-recipient
+          ex=crates/q-periapt-sdk/examples
+          mkdir -p "$ex" bin proof
+          cp "$lab/repeated_recipient.rs" "$ex/repeated_recipient.rs"
+          cp "$lab/prepared.inc" "$ex/sdkbench_batch.inc"
+          cp "$lab/compare.py" .
+          cp "$lab/"{compare.py,repeated_recipient.rs,prepared.inc} proof/
+          { git rev-parse HEAD; uname -m; lscpu; rustc -vV; python3 --version; } >proof/host.txt
+          for p in default aws; do
+            f=prepared-peer
+            if [ "$p" = aws ]; then f=prepared-peer,aws-lc-sdk; fi
+            cargo build --release --locked -p q-periapt-sdk --features "$f" --example repeated_recipient
+            cp target/release/examples/repeated_recipient "bin/prepared-$p"
+          done
+          sha256sum bin/* >proof/SHA256-binaries
+          wc -c bin/* >proof/binary-bytes.txt
+          sha256sum -c proof/SHA256-binaries
+      - name: Measure 18 balanced blocks and verify the paired summaries
+        run: |
+          set -euo pipefail
+          python3 -IB compare.py run
+          sha256sum -c proof/SHA256-binaries
+          python3 -IB proof/compare.py replay >proof/summary.csv
+          python3 -IB proof/compare.py replay | cmp proof/summary.csv -
+          test "$(wc -l <proof/raw.csv)" = 6265
+          grep -E '^(default|aws),[^,]+,[^,]+,cycle_' proof/summary.csv
+          (cd proof && sha256sum raw.csv summary.csv host.txt SHA256-binaries binary-bytes.txt)
+          python3 -I - <<'PY'
+          import csv, pathlib
+          p = pathlib.Path("proof")
+          for name in ("host.txt","SHA256-binaries","binary-bytes.txt"):
+              for line in (p/name).read_text().splitlines():
+                  print("EVIDENCE",name,line)
+          rows=list(csv.DictReader((p/"raw.csv").open()))
+          print("BACKEND",rows[0]["implementation"])
+          for start in range(0,len(rows),116):
+              print("TOTAL_NS",start,",".join(r["total_ns"] for r in rows[start:start+116]))
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: recipient-cycles-${{ runner.arch }}
+          path: proof/
+          if-no-files-found: error
