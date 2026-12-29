@@ -30,7 +30,7 @@ jobs:
           GIT_CONFIG_VALUE_0: main
         with:
           persist-credentials: false
-          fetch-depth: 3
+          fetch-depth: 5
           sparse-checkout: |
             .cargo
             artifact
@@ -52,7 +52,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^^^)" = "8a0b2664588cdd026ac45e59f5e07f99b5a9f07d"
+          test "$(git rev-parse HEAD~4)" = "8a0b2664588cdd026ac45e59f5e07f99b5a9f07d"
           rustc -vV
           cc --version
           mkdir -p signed-results
