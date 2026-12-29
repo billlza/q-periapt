@@ -39,6 +39,7 @@ jobs:
           fetch-depth: 2
           sparse-checkout: |
             .cargo
+            artifact
             crates
             ctstats
             models
@@ -100,7 +101,7 @@ jobs:
       - name: Report per-operation medians and paired elapsed reductions
         shell: bash
         run: |
-          python3 -I -S - <<'PY' | tee registry-results/paired.txt
+          sh artifact/python-run.sh - <<'PY' | tee registry-results/paired.txt
           from pathlib import Path
           import csv, statistics as st
           p=Path("registry-results");N=32
