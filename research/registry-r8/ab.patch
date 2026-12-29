@@ -1,0 +1,205 @@
+diff --git a/crates/q-periapt-ffi/src/sdk.rs b/crates/q-periapt-ffi/src/sdk.rs
+index 840b1da87..d99030b45 100644
+--- a/crates/q-periapt-ffi/src/sdk.rs
++++ b/crates/q-periapt-ffi/src/sdk.rs
+@@ -157,14 +157,13 @@ fn map_error(error: sdk::Error) -> i32 {
+ }
+ 
+ // The preferred lane is only a hint. No call state lives in TLS, and a
+-// permit can be dropped by a different thread. No lane lock spans SDK work.
++// permit can be dropped by a different thread. The slow path never holds its mutex across SDK work.
+ const ADMISSION_LANE_COUNT: usize = 16;
+ const ADMISSION_LANE_CAPACITY: usize = Q_PERIAPT_SDK_MAX_CALLS / ADMISSION_LANE_COUNT;
+ 
+ const _: () = assert!(ADMISSION_LANE_COUNT * ADMISSION_LANE_CAPACITY == Q_PERIAPT_SDK_MAX_CALLS);
+ 
+-// These locks always grant exclusive access. On macOS, use the same
+-// write guard on the hot path and for ordered snapshots of all lanes.
++// Each two-way cache bucket grants exclusive access.
+ #[cfg(target_os = "macos")]
+ type HotLock<T> = std::sync::RwLock<T>;
+ 
+@@ -190,12 +189,6 @@ fn exclusive<T>(lock: &HotLock<T>) -> std::sync::LockResult<HotGuard<'_, T>> {
+     }
+ }
+ 
+-#[repr(align(128))]
+-struct AdmissionLane(HotLock<usize>);
+-
+-static ADMISSION_LANES: [AdmissionLane; ADMISSION_LANE_COUNT] =
+-    [const { AdmissionLane(HotLock::new(0)) }; ADMISSION_LANE_COUNT];
+-
+ fn preferred_lane() -> usize {
+     static NEXT_LANE: AtomicUsize = AtomicUsize::new(0);
+ 
+@@ -213,65 +206,94 @@ fn preferred_lane() -> usize {
+     }
+ }
+ 
+-#[inline]
+-fn admission_lane_lock(lane: &AdmissionLane) -> HotGuard<'_, usize> {
+-    match exclusive(&lane.0) {
+-        Ok(count) => count,
+-        Err(poisoned) => poisoned.into_inner(),
+-    }
+-}
++#[repr(align(128))]
++struct AdmissionLane(AtomicUsize);
++static ADMISSION_LANES: [AdmissionLane; ADMISSION_LANE_COUNT] =
++    [const { AdmissionLane(AtomicUsize::new(0)) }; ADMISSION_LANE_COUNT];
++
++const ADMISSION_FROZEN: usize = 8;
++const ADMISSION_COUNT_MASK: usize = !ADMISSION_FROZEN;
++const _: () = assert!(ADMISSION_LANE_CAPACITY < ADMISSION_FROZEN);
++static ADMISSION_SLOW_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+ 
+-struct Admission {
+-    lane: &'static AdmissionLane,
++struct Admission(&'static AdmissionLane);
++struct AdmissionThaw;
++
++impl Drop for AdmissionThaw {
++    fn drop(&mut self) {
++        for lane in &ADMISSION_LANES {
++            lane.0.fetch_and(ADMISSION_COUNT_MASK, Ordering::Release);
++        }
++    }
+ }
+ 
+ impl Admission {
++    #[inline]
+     fn enter() -> StatusResult<Self> {
+         let lane = ADMISSION_LANES
+             .get(preferred_lane())
+             .ok_or(Q_PERIAPT_ERR_INTERNAL)?;
+ 
++        // A successful CAS is the fast-path linearization point.
++        let observed = match lane
++            .0
++            .compare_exchange(0, 1, Ordering::Acquire, Ordering::Relaxed)
+         {
+-            let mut count = admission_lane_lock(lane);
+-            if *count < ADMISSION_LANE_CAPACITY {
+-                *count = count.saturating_add(1);
+-                return Ok(Self { lane });
+-            }
++            Ok(_) => return Ok(Self(lane)),
++            Err(observed) => observed,
++        };
++        if (1..ADMISSION_LANE_CAPACITY).contains(&observed)
++            && lane
++                .0
++                .compare_exchange(observed, observed + 1, Ordering::Acquire, Ordering::Relaxed)
++                .is_ok()
++        {
++            return Ok(Self(lane));
+         }
+-
+         Self::enter_slow()
+     }
+ 
+-    // Never reject on a local count. Lock in array order after dropping
+-    // the fast guard, so a full snapshot has one linearization point.
+     #[cold]
++    #[inline(never)]
+     fn enter_slow() -> StatusResult<Self> {
+-        let mut counts = ADMISSION_LANES.each_ref().map(admission_lane_lock);
++        let _lock = ADMISSION_SLOW_LOCK
++            .lock()
++            .unwrap_or_else(std::sync::PoisonError::into_inner);
++        // Reverse drop order guarantees thaw before unlocking.
++        let _thaw = AdmissionThaw;
++        for lane in &ADMISSION_LANES {
++            lane.0.fetch_or(ADMISSION_FROZEN, Ordering::AcqRel);
++        }
+ 
+-        for (lane, count) in ADMISSION_LANES.iter().zip(counts.iter_mut()) {
+-            if **count < ADMISSION_LANE_CAPACITY {
+-                **count = count.saturating_add(1);
+-                return Ok(Self { lane });
++        // All increments are now excluded. Drops can only decrease counts.
++        for lane in &ADMISSION_LANES {
++            let count = lane.0.load(Ordering::Acquire) & ADMISSION_COUNT_MASK;
++            if count < ADMISSION_LANE_CAPACITY {
++                // This increment is the slow-path success linearization point.
++                lane.0.fetch_add(1, Ordering::Acquire);
++                return Ok(Self(lane));
+             }
+         }
+-
++        // Every lane was full at its rescan, hence all were full when
++        // the final lane was frozen. Failure linearizes at that freeze.
+         Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
+     }
+ }
+ 
+ impl Drop for Admission {
++    #[inline]
+     fn drop(&mut self) {
+-        let mut count = admission_lane_lock(self.lane);
+-        *count = count.saturating_sub(1);
++        // Subtraction preserves the freeze bit and linearizes release.
++        self.0 .0.fetch_sub(1, Ordering::Release);
+     }
+ }
+ 
+ #[cfg(test)]
+ fn active_calls() -> usize {
+-    let counts = ADMISSION_LANES.each_ref().map(admission_lane_lock);
+-    counts
++    ADMISSION_LANES
+         .iter()
+-        .fold(0_usize, |total, count| total.saturating_add(**count))
++        .map(|lane| lane.0.load(Ordering::Relaxed) & ADMISSION_COUNT_MASK)
++        .sum()
+ }
+ 
+ #[derive(Clone, Copy)]
+@@ -766,7 +788,7 @@ pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptO
+             [(output, Q_PERIAPT_SDK_PUBLIC_KEY_LEN)],
+             CallMode::PublicKey,
+             || {
+-                let key = owner_registry().key(handle)?;
++                let key = owner_registry().public_read_key(handle)?;
+                 let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
+                 let public_key = key.public_key().map_err(map_error)?;
+                 let (pq, traditional) = public_key.as_wire_parts();
+diff --git a/crates/q-periapt-ffi/src/sdk/registry.rs b/crates/q-periapt-ffi/src/sdk/registry.rs
+index 236f191f6..196d578e9 100644
+--- a/crates/q-periapt-ffi/src/sdk/registry.rs
++++ b/crates/q-periapt-ffi/src/sdk/registry.rs
+@@ -316,9 +316,8 @@ impl<const N: usize> Registry<N> {
+         }
+     }
+ 
+-    pub(super) fn key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
+-        let index = Self::key_bucket(handle);
+-
++    #[inline]
++    fn key_in_bucket(&self, handle: u64, index: usize) -> StatusResult<Arc<RwLock<HybridKey>>> {
+         // A contended or poisoned bucket cannot supply a lease. Validate
+         // through the table without waiting behind readers of the same ID.
+         #[cfg(target_os = "macos")]
+@@ -385,10 +384,20 @@ impl<const N: usize> Registry<N> {
+         super::exclusive(&self.key_cache.get(index)?.0).ok()
+     }
+ 
++    #[inline]
++    pub(super) fn key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
++        self.key_in_bucket(handle, Self::key_bucket(handle))
++    }
++    #[inline]
++    pub(super) fn public_read_key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
++        // Shard public reads by lane. The full handle is still checked on each hit.
++        self.key_in_bucket(handle, super::preferred_lane())
++    }
++
+     fn invalidate_key_cache(&self, table: &mut Table<N>, handle: u64, object: &Object) {
+         if matches!(object, Object::Key(_)) {
+-            let index = Self::key_bucket(handle);
+-            if let Some(owners) = table.key_owners.get_mut(index) {
++            // The same handle may have a weak entry in every lane.
++            for (index, owners) in table.key_owners.iter_mut().enumerate() {
+                 self.invalidate_key_matching(index, owners, |key, _| key == handle);
+             }
+         } else if object.is_runtime() {

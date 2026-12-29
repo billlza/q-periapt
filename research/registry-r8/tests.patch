@@ -1,0 +1,181 @@
+diff --git a/crates/q-periapt-ffi/src/sdk/registry/tests.rs b/crates/q-periapt-ffi/src/sdk/registry/tests.rs
+index 7a72b1d0d..e541e0cf3 100644
+--- a/crates/q-periapt-ffi/src/sdk/registry/tests.rs
++++ b/crates/q-periapt-ffi/src/sdk/registry/tests.rs
+@@ -469,3 +469,110 @@ fn closing_one_handle_or_its_parent_invalidates_all_concurrent_readers() {
+         }
+     }
+ }
++
++#[test]
++fn closing_a_sharded_key_invalidates_every_copy_before_disposal() {
++    for cascade in [false, true] {
++        let registry = Registry::<4>::new();
++        let add = || {
++            let rt = runtime();
++            let parent = publish(&registry, 0, Object::Runtime(rt.clone()));
++            let key = Arc::new(RwLock::new(rt.generate_key().expect("key")));
++            let id = publish(&registry, parent, Object::Key(key.clone()));
++            (parent, id, key)
++        };
++        let (parent, id, key) = add();
++        let (other, sibling, survivor) = add();
++        let preferred = crate::sdk::preferred_lane();
++        assert!(Arc::ptr_eq(
++            &registry.public_read_key(id).expect("public lease"),
++            &key
++        ));
++        assert!(registry
++            .key_cache_lock(preferred)
++            .expect("preferred bucket")
++            .iter()
++            .flatten()
++            .any(|entry| entry.handle == id && entry.parent == parent));
++
++        // Exercise both ways deterministically, independent of TLS assignment.
++        for index in 0..registry.key_cache.len() {
++            let mut pair = [(id, &key), (sibling, &survivor)];
++            if index % 2 == 1 {
++                pair.reverse();
++            }
++            for (handle, expected) in pair {
++                let leased = registry.key_in_bucket(handle, index).expect("fill");
++                assert!(Arc::ptr_eq(&leased, expected));
++            }
++        }
++        let check = |target_live: bool, sibling_live: bool| {
++            let table = registry.lock().expect("table");
++            for (index, owners) in table.key_owners.iter().enumerate() {
++                let bucket = registry.key_cache_lock(index).expect("bucket");
++                let mirrored = bucket.each_ref().map(|slot| {
++                    slot.as_ref()
++                        .map_or((0, 0), |entry| (entry.handle, entry.parent))
++                });
++                assert_eq!(*owners, mirrored);
++                assert_eq!(owners.contains(&(id, parent)), target_live);
++                assert_eq!(owners.contains(&(sibling, other)), sibling_live);
++                if !target_live {
++                    assert_eq!(
++                        *owners,
++                        [
++                            if sibling_live {
++                                (sibling, other)
++                            } else {
++                                (0, 0)
++                            },
++                            (0, 0)
++                        ]
++                    );
++                }
++            }
++        };
++        check(true, true);
++        assert_eq!(Arc::strong_count(&key), 2);
++        let victim = if cascade { parent } else { id };
++        std::thread::scope(|scope| {
++            // A stale Weak would still upgrade while the closer waits here.
++            let guard = key.read().expect("hold disposal");
++            let closer = scope.spawn(|| registry.close(victim));
++            let deadline = Instant::now() + Duration::from_secs(5);
++            loop {
++                if let Ok(table) = registry.table.try_lock() {
++                    if table.live_index(id).is_none() {
++                        break;
++                    }
++                }
++                assert!(Instant::now() < deadline, "detach before disposal");
++                std::thread::yield_now();
++            }
++            check(false, true);
++            for index in 0..registry.key_cache.len() {
++                assert!(matches!(
++                    registry.key_in_bucket(id, index),
++                    Err(Q_PERIAPT_ERR_CLOSED)
++                ));
++                let live = registry
++                    .key_in_bucket(sibling, index)
++                    .expect("other parent");
++                assert!(Arc::ptr_eq(&live, &survivor));
++            }
++            drop(guard);
++            assert_eq!(closer.join().expect("closer"), Ok(()));
++        });
++        assert!(matches!(
++            registry.public_read_key(id),
++            Err(Q_PERIAPT_ERR_CLOSED)
++        ));
++        assert_eq!(Arc::strong_count(&key), 1);
++        if !cascade {
++            registry.close(parent).expect("empty parent");
++        }
++        registry.close(other).expect("remaining parent");
++        check(false, false);
++        assert_eq!(Arc::strong_count(&survivor), 1);
++    }
++}
+diff --git a/crates/q-periapt-ffi/src/sdk/tests.rs b/crates/q-periapt-ffi/src/sdk/tests.rs
+index ab8e0f016..749d942f3 100644
+--- a/crates/q-periapt-ffi/src/sdk/tests.rs
++++ b/crates/q-periapt-ffi/src/sdk/tests.rs
+@@ -950,3 +950,61 @@ fn key_public_matches_sdk_on_odd_address_and_wipes_on_closed_rejection() {
+     // contents without touching either adjacent canary.
+     check_export(Q_PERIAPT_ERR_CLOSED, &[0; sdk::PUBLIC_KEY_LEN]);
+ }
++
++#[test]
++fn frozen_lanes_preserve_a_remote_release_and_lend_the_last_permit() {
++    let _tests = TESTS.lock().expect("serial test guard");
++    assert_eq!(active_calls(), 0);
++    let preferred = ADMISSION_LANES
++        .get(preferred_lane())
++        .expect("preferred lane");
++    let mut held: Vec<_> = (0..Q_PERIAPT_SDK_MAX_CALLS)
++        .map(|_| Admission::enter().expect("fill all lanes"))
++        .collect();
++    assert!(matches!(
++        Admission::enter(),
++        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
++    ));
++    assert!(ADMISSION_LANES
++        .iter()
++        .all(|lane| lane.0.load(Ordering::Acquire) == ADMISSION_LANE_CAPACITY));
++
++    // The fast lane filled first, so this permit came from another lane.
++    let borrowed = held.pop().expect("last permit");
++    let donor = borrowed.0;
++    assert!(!std::ptr::eq(donor, preferred));
++    let (tx, rx) = std::sync::mpsc::channel();
++    let slow = ADMISSION_SLOW_LOCK.lock().expect("slow path");
++    let thaw = AdmissionThaw;
++    for lane in &ADMISSION_LANES {
++        lane.0.fetch_or(ADMISSION_FROZEN, Ordering::AcqRel);
++    }
++    let worker = std::thread::spawn(move || {
++        drop(borrowed);
++        let _ = tx.send(());
++    });
++    let released = rx.recv_timeout(std::time::Duration::from_secs(5));
++    let frozen_count = donor.0.load(Ordering::Acquire);
++    let total = active_calls();
++    drop(thaw);
++    drop(slow);
++    worker.join().expect("remote permit drop");
++    released.expect("release progresses while all lanes are frozen");
++    assert_eq!(
++        frozen_count,
++        ADMISSION_FROZEN | (ADMISSION_LANE_CAPACITY - 1)
++    );
++    assert_eq!(total, Q_PERIAPT_SDK_MAX_CALLS - 1);
++
++    let replacement = Admission::enter().expect("borrow only free permit");
++    assert!(std::ptr::eq(replacement.0, donor));
++    assert!(matches!(
++        Admission::enter_slow(),
++        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
++    ));
++    drop(replacement);
++    drop(held);
++    assert!(ADMISSION_LANES
++        .iter()
++        .all(|lane| lane.0.load(Ordering::Acquire) == 0));
++}
