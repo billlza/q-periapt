@@ -74,6 +74,8 @@ pub struct LockedFileBackend {
     inner: redb::backends::FileBackend,
     #[cfg(target_os = "macos")]
     media: (FileSync, File, media::commit::Identity),
+    #[cfg(target_os = "macos")]
+    receipt: Option<std::sync::Arc<media::commit::FullReceipt>>,
     locked: AtomicBool,
 }
 
@@ -94,12 +96,22 @@ impl LockedFileBackend {
             inner,
             #[cfg(target_os = "macos")]
             media,
+            #[cfg(target_os = "macos")]
+            receipt: None,
             locked: AtomicBool::new(true),
         })
     }
 }
 
 impl LockedFileBackend {
+    fn mutate(&self, operation: impl FnOnce() -> std::io::Result<()>) -> std::io::Result<()> {
+        #[cfg(target_os = "macos")]
+        if let Some(receipt) = &self.receipt {
+            return receipt.mutate(operation);
+        }
+        operation()
+    }
+
     /// Whether this open file uses same-volume shared media completions.
     pub fn uses_shared_media_sync(&self) -> bool {
         #[cfg(target_os = "macos")]
@@ -121,13 +133,13 @@ impl StorageBackend for LockedFileBackend {
         self.inner.read(offset, out)
     }
     fn write(&self, offset: u64, data: &[u8]) -> std::io::Result<()> {
-        self.inner.write(offset, data)?;
+        self.mutate(|| self.inner.write(offset, data))?;
         #[cfg(qperiapt_performance_evidence)]
         io_observations::written(data.len());
         Ok(())
     }
     fn set_len(&self, len: u64) -> std::io::Result<()> {
-        self.inner.set_len(len)
+        self.mutate(|| self.inner.set_len(len))
     }
     fn sync_data(&self) -> std::io::Result<()> {
         #[cfg(qperiapt_performance_evidence)]
@@ -304,7 +316,12 @@ impl redb::StorageBackend for BoundedBackend {
         {
             #[cfg(qperiapt_performance_evidence)]
             let start = std::time::Instant::now();
-            media::commit::sync(self.file.media.2, &self.file.media.1, &self.file.media.0)?;
+            media::commit::sync(
+                self.file.media.2,
+                &self.file.media.1,
+                &self.file.media.0,
+                self.file.receipt.as_deref(),
+            )?;
             #[cfg(qperiapt_performance_evidence)]
             io_observations::synced(start.elapsed());
         }

@@ -67,17 +67,22 @@ impl OwnedDatabase {
         mode: DatabaseOpenMode,
     ) -> Result<Self, PrivateDatabaseError> {
         #[cfg(target_os = "macos")]
-        let pinned = file.try_clone().map_err(PrivateDatabaseError::Io)?;
-        let db = super::open_locked_database(file, mode)?;
-        #[cfg(target_os = "macos")]
         {
-            let binding =
-                super::media::commit::Binding::new(pinned).map_err(PrivateDatabaseError::Io)?;
+            let pinned = file.try_clone().map_err(PrivateDatabaseError::Io)?;
+            let receipt = std::sync::Arc::new(super::media::commit::FullReceipt::default());
+            let db = super::open_locked_database_with(file, mode, |mut backend| {
+                if backend.uses_shared_media_sync() {
+                    backend.receipt = Some(receipt.clone());
+                }
+                super::BoundedBackend::new(backend)
+            })?;
+            let binding = super::media::commit::Binding::new(pinned, receipt)
+                .map_err(PrivateDatabaseError::Io)?;
             Ok(Self { db, binding })
         }
         #[cfg(not(target_os = "macos"))]
         {
-            Ok(db.into())
+            super::open_locked_database(file, mode).map(Into::into)
         }
     }
     /// Whether this owner's original file is on a verified device for ordered commits.
