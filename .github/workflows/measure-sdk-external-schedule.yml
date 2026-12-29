@@ -1,0 +1,77 @@
+name: Measure single-key scheduling on Linux
+on:
+  push:
+    branches: ['performance/030-sdk-external-schedule-20261229']
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    env:
+      CARGO_BUILD_JOBS: '3'
+      CARGO_NET_RETRY: '10'
+      CARGO_HTTP_MULTIPLEXING: 'false'
+      EXP: research/sdk-external-schedule
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout: |
+            .cargo
+            artifact
+            crates
+            ctstats
+            models
+            services
+            tests
+            bindings/c
+            research/continuity-identity-candidate
+            research/continuity-whole-kem-reference
+            research/continuity-spqr-reference
+            research/hqc-fips207-candidate
+            research/sdk-external-schedule
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # 1.98.1
+        with:
+          toolchain: 1.98.1
+          components: rustfmt,clippy
+      - name: Verify the exact PR 310 baseline and test both placements
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^)" = 2913c560ccfbaf6bf9d507aa830f8a532ca150e2
+          git diff --exit-code HEAD^ HEAD -- crates Cargo.lock Cargo.toml rust-toolchain.toml
+          {
+            git rev-parse HEAD HEAD^
+            rustc -vV
+            cargo -V
+            cc --version
+            lscpu
+            taskset -cp $$
+          } | tee "$EXP/machine.txt"
+          bash "$EXP/build.sh"
+      - name: Run alternating paired blocks and verify all 18 launches
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash "$EXP/run.sh"
+          {
+            echo '### Single-key scheduling in microseconds'
+            echo 'Positive savings compare parallel generation with serial calls in the same binary.'
+            echo '```csv'
+            cat "$EXP/summary.csv"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sdk-external-schedule-${{ matrix.runner }}
+          path: research/sdk-external-schedule/
+          if-no-files-found: error
