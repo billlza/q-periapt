@@ -156,4 +156,59 @@ fn main() {
     }
     assert_eq!(abi::q_periapt_sdk_close(other), abi::Q_PERIAPT_OK);
     println!("sparse\t1\t16\t0\t{sparse_ns}\t0\t0\t0");
+
+    for (layout, n) in [("refill", 128), ("refill", 1023), ("mixed", 1023)] {
+        reuse_reads(&signature, &root, layout, n);
+    }
+}
+
+fn reuse_reads(signature: &[u8], root: &[u8], layout: &str, n: usize) {
+    const REUSE_READS: usize = 8192;
+    let parent = runtime(signature, root);
+    let mut keys = vec![0; n];
+    generate(parent, &mut keys);
+
+    // Keep the tail occupied and open all interior holes before refilling.
+    let mixed = layout == "mixed";
+    let first = if mixed { 1 } else { n - 2 };
+    let interior = keys.iter_mut().take(n - 1);
+    let holes: Vec<_> = interior.skip(first).step_by(2).collect();
+    for slot in &holes {
+        assert_eq!(abi::q_periapt_sdk_close(**slot), abi::Q_PERIAPT_OK);
+    }
+    let mut fresh = vec![0; holes.len()];
+    generate(parent, &mut fresh);
+    for (slot, key) in holes.into_iter().zip(fresh) {
+        assert_eq!(abi::q_periapt_sdk_close(*slot), abi::Q_PERIAPT_ERR_CLOSED);
+        *slot = key;
+    }
+
+    let order: Vec<_> = if mixed {
+        // 257 is coprime to 1023: each cycle visits every live key.
+        (0..n)
+            .map(|i| *keys.get(i * 257 % n).expect("permuted key"))
+            .collect()
+    } else {
+        vec![*keys.get(n - 2).expect("penultimate key")]
+    };
+    let mut expected = vec![[0; abi::Q_PERIAPT_SDK_PUBLIC_KEY_LEN]; order.len()];
+    for (&key, bytes) in order.iter().zip(&mut expected) {
+        read_public(key, bytes);
+    }
+    let mut actual = vec![[0xff; abi::Q_PERIAPT_SDK_PUBLIC_KEY_LEN]; order.len()];
+    let reads = order.iter().enumerate().cycle().take(REUSE_READS);
+    let start = Instant::now();
+    for (i, &key) in reads {
+        let bytes = actual.get_mut(i).expect("one buffer per key");
+        read_public(black_box(key), bytes);
+        black_box(bytes);
+    }
+    let public_ns = start.elapsed().as_nanos();
+    assert_eq!(actual, expected);
+
+    for key in keys {
+        assert_eq!(abi::q_periapt_sdk_close(key), abi::Q_PERIAPT_OK);
+    }
+    assert_eq!(abi::q_periapt_sdk_close(parent), abi::Q_PERIAPT_OK);
+    println!("{layout}\t{n}\t1\t0\t0\t0\t{REUSE_READS}\t{public_ns}");
 }
