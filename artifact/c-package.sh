@@ -1029,6 +1029,10 @@ cp "$CONTRACT_SOURCE" "$PACKAGE_DIR/$EMBEDDED_CONTRACT"
 cp "$BUILD_DIR/$STATIC_LIB" "$PACKAGE_DIR/lib/$STATIC_LIB"
 cp "$BUILD_DIR/$BUILD_SHARED_LIB" "$PACKAGE_DIR/lib/$SHARED_LIB"
 "$LLVM_STRIP" --strip-debug --enable-deterministic-archives "$PACKAGE_DIR/lib/$STATIC_LIB"
+if [ "$PLATFORM" = linux ] && [ "$C_PACKAGE_PROFILE" = sdk-021 ]; then
+	# Discard local symbols only from the packaged copy, preserving the build output for symbolization.
+	"$LLVM_STRIP" --discard-all "$PACKAGE_DIR/lib/$SHARED_LIB"
+fi
 cp "$ROOT/bindings/c/smoke.c" "$PACKAGE_DIR/share/q-periapt/smoke.c"
 cp "$ROOT/LICENSE" "$PACKAGE_DIR/LICENSE"
 cp "$ROOT/LICENSES/Apache-2.0.txt" "$PACKAGE_DIR/LICENSES/Apache-2.0.txt"
