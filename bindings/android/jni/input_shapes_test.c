@@ -264,8 +264,53 @@ static void expect_java(struct call *call, const char *type, const char *message
     assert(allocation_calls == 0 && copy_calls == 0 && backend_calls == 0);
 }
 
+static int32_t dirty_read(uint64_t handle, QPeriaptOutput out) {
+    assert(!pending && handle == 42 && out.len == (uintptr_t)returned_array.length);
+    (void)write_one(out.data, out.len); /* Leave nonzero bytes even on failure. */
+    return sdk_status;
+}
+
+static void check_read_wipe(size_t n) {
+    enum { READ_OK, FAIL_NEW, FAIL_NATIVE, FAIL_SET };
+    uint8_t guarded[sizeof(result_bytes) + 3];
+    const int oversized = n > sizeof(result_bytes);
+    for (int mode = READ_OK; mode <= FAIL_SET; mode++) {
+        reset();
+        memset(guarded, 0xa5, sizeof(guarded));
+        memset(result_bytes, 0, sizeof(result_bytes));
+        returned_array.length = 0;
+        fail_result_array = mode == FAIL_NEW;
+        fail_output = mode == FAIL_SET;
+        if (mode == FAIL_NATIVE) sdk_status = Q_PERIAPT_ERR_CLOSED;
+        jbyteArray result = sdk_read_bytes(&environment, 42, guarded + 1, n, "probe", dirty_read);
+        for (size_t i = 0; i < sizeof(guarded); i++) {
+            assert(guarded[i] == (i > 0 && i <= n ? 0 : 0xa5));
+        }
+        assert((result == NULL) == pending && pending == (oversized || mode != READ_OK));
+        assert(allocation_calls == 0 && allocation_count == 0);
+        assert(backend_calls == (size_t)(!oversized && mode != FAIL_NEW));
+        assert(output_calls == (size_t)(!oversized && (mode == READ_OK || mode == FAIL_SET)));
+        if (oversized) {
+            assert(strcmp(exception_class, "java/lang/IllegalStateException") == 0);
+        } else if (mode == FAIL_NATIVE) {
+            assert(native_code == Q_PERIAPT_ERR_CLOSED && strcmp(native_operation, "probe") == 0);
+        } else if (mode != READ_OK) {
+            assert(strcmp(exception_class, "java/lang/OutOfMemoryError") == 0);
+        } else {
+            assert(result == (jbyteArray)&returned_array && returned_array.length == (jsize)n);
+            assert(memcmp(result_bytes, public_bytes, n) == 0);
+        }
+    }
+}
+
 static void test_sdk_inputs(void) {
     size_t sdk_cases = 0;
+    check_read_wipe(Q_PERIAPT_SDK_EXPANDED_KEY_LEN);
+    check_read_wipe(Q_PERIAPT_SDK_POLICY_UPDATE_STATES_LEN);
+    check_read_wipe(Q_PERIAPT_SDK_PUBLIC_KEY_LEN);
+    check_read_wipe(Q_PERIAPT_SECRET_LEN);
+    check_read_wipe(Q_PERIAPT_TRUSTED_POLICY_STATE_LEN);
+    check_read_wipe(sizeof(result_bytes) + 1);
     for (int op = 0; op < 6; op++) {
         const jsize good[6][4] = {{1, 3309, 1952, 36}, {1216, 1, 0, 0}, {1120, 1, 0, 0}, {255, 1, 0, 0}, {1, 3309, 0, 0}, {2440, 0, 0, 0}};
         const size_t count = op == 0 ? 4 : (op == 5 ? 1 : 2);
