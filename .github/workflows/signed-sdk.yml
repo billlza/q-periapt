@@ -71,8 +71,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cargo tree --locked -p q-periapt-ffi --features arm-sha3-policy -e features -i keccak@0.1.6 |
-            grep -F 'keccak feature "asm"'
+          graph=(cargo tree --locked -p q-periapt-ffi -e features -i keccak@0.1.6)
+          apple=$("${graph[@]}" --target aarch64-apple-darwin --features arm-sha3-policy)
+          native=$("${graph[@]}" --features arm-sha3-policy)
+          apple_default=$("${graph[@]}" --target aarch64-apple-darwin)
+          asm='keccak feature "asm"'
+          [[ "$apple" == *"$asm"* ]]
+          [[ -n "$native" && "$native" != *"$asm"* ]]
+          [[ -n "$apple_default" && "$apple_default" != *"$asm"* ]]
           cargo test --locked --release -p q-periapt-backends -p q-periapt-sdk -p q-periapt-ffi \
             --features q-periapt-ffi/arm-sha3-policy --lib --tests
       - name: Compare matched signed operations and replay all records

@@ -69,7 +69,7 @@ rand_core = { version = "0.6", default-features = false, optional = true }
 # and keccak/asm with consumers of the same keccak version. The separate
 # sha3 0.12 dependency is unchanged. Upstream checks SHA3 support at runtime
 # and retains its portable fallback; no global CPU features are required.
-[target.'cfg(all(target_arch = "aarch64", target_endian = "little", any(target_os = "macos", all(target_os = "linux", target_env = "gnu"))))'.dependencies.sha3-010]
+[target.'aarch64-apple-darwin'.dependencies.sha3-010]
 package = "sha3"
 version = "=0.10.9"
 optional = true

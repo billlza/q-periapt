@@ -292,9 +292,14 @@ format retains the same two disjoint segments.
 
 Build `q-periapt-sdk` or `q-periapt-ffi` with `--features arm-sha3-policy`
 to request upstream SHA3 assembly support for the default `fips204` ML-DSA
-verifier. This opt-in applies only to little-endian AArch64 macOS and
-GNU/Linux targets and is inert elsewhere. Provider selection and CPU
-admission remain unchanged.
+verifier. This feature is off by default and restricted to
+`aarch64-apple-darwin`. It is inert on all Linux targets and everywhere
+else. Provider selection and CPU admission remain unchanged.
+
+The restriction reflects a measured counterexample to the M1 Max gains:
+on a SHA3-capable Neoverse N2 running Linux, enabling this path slowed
+verification by 26.12% and signed exchange by 11.07%. CPU instruction
+support alone does not establish a performance benefit.
 
 Upstream `keccak` checks CPU support at runtime and retains its portable
 fallback. When enabled, `aws-lc-policy` still takes precedence for SDK
