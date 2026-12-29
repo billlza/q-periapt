@@ -111,6 +111,7 @@ jobs:
               ('dense',16,1,0), ('dense',128,1,2048), ('dense',512,1,0),
               ('dense',1023,1,2048), ('sparse',1,16,0),
               ('refill',128,1,8192), ('refill',1023,1,8192), ('mixed',1023,1,8192),
+              ('churn',1023,1,8192),
           ]
           blocks=[]
           for k in range(N):

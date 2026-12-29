@@ -193,6 +193,43 @@ fn hint_misses_and_collisions_preserve_full_handle_identity() {
 }
 
 #[test]
+fn tail_prediction_survives_complete_hint_eviction() {
+    let registry = Registry::<1024>::new();
+    let owner = runtime();
+    let parent = publish(&registry, 0, Object::Runtime(owner.clone()));
+    let make_key = || Object::Key(Arc::new(RwLock::new(owner.generate_key().expect("key"))));
+    let temporary = publish(&registry, parent, make_key());
+    registry.close(temporary).expect("close temporary");
+
+    // Detach without disposal so the remaining slots can share one lease.
+    let key = make_key();
+    let add = || publish(&registry, parent, key.clone());
+    let stale = add();
+    for _ in 0..1021 {
+        add();
+    }
+    let tail = add();
+    let mut first = stale;
+    for _ in 0..1024 {
+        registry.take(first).expect("detach first");
+        first = add();
+    }
+    assert_eq!(
+        (parent, temporary, stale, tail, first),
+        (1, 2, 3, 1025, 2049)
+    );
+    assert!(registry.key(tail).is_ok());
+    assert!(matches!(registry.key(stale), Err(Q_PERIAPT_ERR_CLOSED)));
+
+    let table = registry.lock().expect("table");
+    assert_eq!((table.run_base, table.tail_base, table.end), (1, 2, 1024));
+    assert!(table.hints.iter().all(|&hint| hint == 1));
+    // Exercise the production prediction directly, without the fallback scan.
+    assert_eq!(table.tail_live_index(tail, &table.slots), Some(1023));
+    assert_eq!(table.tail_live_index(stale, &table.slots), None);
+}
+
+#[test]
 fn allocation_and_lookup_match_a_linear_scan_through_mixed_churn() {
     let registry = Registry::<17>::new();
     let owner = runtime();

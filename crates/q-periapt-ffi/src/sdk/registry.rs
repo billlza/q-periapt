@@ -126,6 +126,8 @@ struct Table<const N: usize> {
     // Consecutive reservations often fill consecutive slots. This only predicts
     // a location; reuse and reserved successor IDs can break that relationship.
     run_base: u64,
+    // Latest tail extension, independent of the original dense run.
+    tail_base: u64,
     // Last published slot per handle residue. Stale entries and collisions are expected.
     hints: [u16; N],
     slots: [Slot; N],
@@ -136,18 +138,17 @@ impl<const N: usize> Table<N> {
         usize::try_from(handle.checked_rem(capacity)?).ok()
     }
 
+    #[inline(always)]
     fn live_index(&self, handle: u64) -> Option<usize> {
         let slots = self.slots.get(..self.end)?;
-        let matches_id = |slot: &Slot| matches!(slot, Slot::Live { id, .. } if *id == handle);
-        if let Some(index) = handle
-            .checked_sub(self.run_base)
-            .and_then(|i| usize::try_from(i).ok())
-        {
-            if slots.get(index).is_some_and(matches_id) {
-                return Some(index);
-            }
-        }
-        self.live_index_miss(handle, slots)
+        self.tail_live_index(handle, slots)
+            .or_else(|| self.live_index_miss(handle, slots))
+    }
+
+    #[inline(always)]
+    fn tail_live_index(&self, handle: u64, slots: &[Slot]) -> Option<usize> {
+        let index = usize::try_from(handle.checked_sub(self.tail_base)?).ok()?;
+        matches!(slots.get(index), Some(Slot::Live { id, .. }) if *id == handle).then_some(index)
     }
 
     #[inline(never)]
@@ -158,6 +159,10 @@ impl<const N: usize> Table<N> {
             .copied()
             .map(usize::from)
             .filter(|&index| slots.get(index).is_some_and(matches_id))
+            .or_else(|| {
+                let index = usize::try_from(handle.checked_sub(self.run_base)?).ok()?;
+                slots.get(index).is_some_and(matches_id).then_some(index)
+            })
             .or_else(|| slots.iter().position(matches_id))
     }
 
@@ -228,6 +233,7 @@ impl<const N: usize> Registry<N> {
                 search: 0,
                 end: 0,
                 run_base: 1,
+                tail_base: 1,
                 hints: [u16::MAX; N],
                 slots: [const { Slot::Vacant }; N],
             }),
@@ -255,6 +261,7 @@ impl<const N: usize> Registry<N> {
         table.search = index + 1;
         if index == table.end {
             table.end = index + 1;
+            table.tail_base = id.saturating_sub(index as u64);
             // A tail refill can evict survivors' hints. Keep their dense base.
             if index == 0 {
                 table.run_base = id;

@@ -160,6 +160,44 @@ fn main() {
     for (layout, n) in [("refill", 128), ("refill", 1023), ("mixed", 1023)] {
         reuse_reads(&signature, &root, layout, n);
     }
+    churn_reads(&signature, &root);
+}
+
+fn churn_reads(signature: &[u8], root: &[u8]) {
+    const CHURN_READS: usize = 8192;
+    let parent = runtime(signature, root);
+    let mut temporary = 0;
+    generate(parent, std::slice::from_mut(&mut temporary));
+    assert_eq!(abi::q_periapt_sdk_close(temporary), abi::Q_PERIAPT_OK);
+
+    let mut keys = [0; 1023];
+    generate(parent, &mut keys);
+    let tail = *keys.last().expect("tail");
+    let mut expected = [0; abi::Q_PERIAPT_SDK_PUBLIC_KEY_LEN];
+    read_public(tail, &mut expected);
+
+    let first = keys.first_mut().expect("first");
+    let stale = *first;
+    for _ in 0..1024 {
+        assert_eq!(abi::q_periapt_sdk_close(*first), abi::Q_PERIAPT_OK);
+        generate(parent, std::slice::from_mut(first));
+    }
+    assert_eq!(abi::q_periapt_sdk_close(stale), abi::Q_PERIAPT_ERR_CLOSED);
+
+    let mut actual = [0xff; abi::Q_PERIAPT_SDK_PUBLIC_KEY_LEN];
+    let start = Instant::now();
+    for _ in 0..CHURN_READS {
+        read_public(black_box(tail), &mut actual);
+        black_box(&actual);
+    }
+    let public_ns = start.elapsed().as_nanos();
+    assert_eq!(actual, expected);
+
+    for &key in &keys {
+        assert_eq!(abi::q_periapt_sdk_close(key), abi::Q_PERIAPT_OK);
+    }
+    assert_eq!(abi::q_periapt_sdk_close(parent), abi::Q_PERIAPT_OK);
+    println!("churn\t1023\t1\t0\t0\t0\t{CHURN_READS}\t{public_ns}");
 }
 
 fn reuse_reads(signature: &[u8], root: &[u8], layout: &str, n: usize) {
