@@ -2134,3 +2134,58 @@ fn prepared_root_supports_independent_concurrent_verification() -> Result<(), Er
     });
     Ok(())
 }
+
+#[cfg(feature = "repeated-peer")]
+#[test]
+fn repeated_peer_is_local_success_only_and_still_checks_admission() {
+    let rt = runtime(Limits {
+        max_live_keys: 2,
+        max_in_flight: 1,
+    });
+    let other = runtime(Limits::default());
+    let first = rt.generate_with(coins(6)).expect("first");
+    let second = rt.generate_with(coins(8)).expect("second");
+    let a = first.public_key().expect("public");
+    let b = second.public_key().expect("public");
+    let entry = || {
+        rt.repeated_peer
+            .lock()
+            .expect("slot")
+            .clone()
+            .expect("populated")
+    };
+    let send = |peer| rt.encapsulate_repeated(peer, b"same context");
+    assert!(rt.repeated_peer.lock().expect("slot").is_none());
+    let x = send(a).expect("prepare");
+    let cached = entry();
+    let same = a.clone();
+    let y = send(&same).expect("same bytes");
+    assert_ne!(x.ciphertext.to_bytes(), y.ciphertext.to_bytes());
+    assert!(Arc::ptr_eq(&cached, &entry()));
+    assert!(other
+        .repeated_peer
+        .lock()
+        .expect("independent slot")
+        .is_none());
+    let busy = rt.state.begin().expect("occupy quota");
+    assert!(matches!(send(a), Err(Error::ResourceLimit)));
+    assert!(matches!(send(b), Err(Error::ResourceLimit)));
+    drop(busy);
+    let invalid = vec![0; MAX_APPLICATION_CONTEXT_BYTES + 1];
+    for key in [a, b] {
+        assert!(matches!(
+            rt.encapsulate_repeated(key, &invalid),
+            Err(Error::InvalidLength)
+        ));
+    }
+    let mut rejected = a.clone();
+    rejected.traditional.fill(0);
+    assert!(matches!(send(&rejected), Err(Error::InvalidKeyShare)));
+    assert!(Arc::ptr_eq(&cached, &entry()));
+    let _sent = send(b).expect("replace");
+    assert!(!Arc::ptr_eq(&cached, &entry()));
+    assert_eq!(Arc::strong_count(&cached), 1);
+    rt.close();
+    assert!(matches!(send(b), Err(Error::Closed)));
+    assert!(matches!(send(a), Err(Error::Closed)));
+}
