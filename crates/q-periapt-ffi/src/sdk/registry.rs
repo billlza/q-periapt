@@ -119,12 +119,83 @@ enum Slot {
 
 struct Table<const N: usize> {
     next: u64,
+    // Slots before search are occupied. Slots at and after end are vacant.
+    // Both Live and Pending occupy a slot, even when publication rolls back.
+    search: usize,
+    end: usize,
+    // Consecutive reservations often fill consecutive slots. This only predicts
+    // a location; reuse and reserved successor IDs can break that relationship.
+    run_base: u64,
     slots: [Slot; N],
 }
 impl<const N: usize> Table<N> {
+    fn live_index(&self, handle: u64) -> Option<usize> {
+        let slots = self.slots.get(..self.end)?;
+        let matches_id = |slot: &Slot| matches!(slot, Slot::Live { id, .. } if *id == handle);
+        if let Some(index) = handle
+            .checked_sub(self.run_base)
+            .and_then(|i| usize::try_from(i).ok())
+        {
+            if slots.get(index).is_some_and(matches_id) {
+                return Some(index);
+            }
+        }
+        slots.iter().position(matches_id)
+    }
+
+    fn live(&self, handle: u64) -> Option<(&Object, u64)> {
+        match self.slots.get(self.live_index(handle)?)? {
+            Slot::Live { object, parent, .. } => Some((object, *parent)),
+            _ => None,
+        }
+    }
+
     fn parent_live(&self, parent: u64) -> bool {
-        parent == 0 || self.slots.iter().any(|slot|
-            matches!(slot, Slot::Live { id, object, .. } if *id == parent && object.is_runtime()))
+        parent == 0
+            || self
+                .live(parent)
+                .is_some_and(|(object, _)| object.is_runtime())
+    }
+
+    fn checked_live(&self, handle: u64) -> StatusResult<(&Object, u64)> {
+        let (object, parent) = self.live(handle).ok_or(Q_PERIAPT_ERR_CLOSED)?;
+        if !self.parent_live(parent) {
+            return Err(Q_PERIAPT_ERR_CLOSED);
+        }
+        Ok((object, parent))
+    }
+
+    fn vacancy(&self) -> Option<usize> {
+        // In a packed table the next slot is known, including the full case.
+        let candidates = self.slots.get(self.search..self.end)?;
+        let index = candidates
+            .iter()
+            .position(|slot| matches!(slot, Slot::Vacant))
+            .map_or(self.end, |offset| self.search + offset);
+        (index < N).then_some(index)
+    }
+
+    // Called for both detached live objects and cancelled reservations.
+    // In-place policy replacement keeps the same slot occupied throughout.
+    fn release(&mut self, index: usize) -> Option<Slot> {
+        let old = std::mem::replace(self.slots.get_mut(index)?, Slot::Vacant);
+        self.search = self.search.min(index);
+        if index + 1 == self.end {
+            self.end = index;
+            while self.end > self.search
+                && matches!(self.slots.get(self.end - 1), Some(Slot::Vacant))
+            {
+                self.end -= 1;
+            }
+        }
+        Some(old)
+    }
+
+    fn take_live(&mut self, index: usize) -> StatusResult<Object> {
+        match self.release(index) {
+            Some(Slot::Live { object, .. }) => Ok(object),
+            _ => Err(Q_PERIAPT_ERR_INTERNAL),
+        }
     }
 }
 
@@ -136,6 +207,9 @@ impl<const N: usize> Registry<N> {
         Self {
             table: Mutex::new(Table {
                 next: 1,
+                search: 0,
+                end: 0,
+                run_base: 1,
                 slots: [const { Slot::Vacant }; N],
             }),
         }
@@ -148,11 +222,7 @@ impl<const N: usize> Registry<N> {
         if !table.parent_live(parent) {
             return Err(Q_PERIAPT_ERR_CLOSED);
         }
-        let index = table
-            .slots
-            .iter()
-            .position(|slot| matches!(slot, Slot::Vacant))
-            .ok_or(Q_PERIAPT_ERR_RESOURCE_LIMIT)?;
+        let index = table.vacancy().ok_or(Q_PERIAPT_ERR_RESOURCE_LIMIT)?;
         let id = table.next;
         // IDs never wrap, including when all old slots have been freed.
         let next = id.checked_add(1).ok_or(Q_PERIAPT_ERR_RESOURCE_LIMIT)?;
@@ -163,6 +233,11 @@ impl<const N: usize> Registry<N> {
             object: None,
         };
         table.next = next;
+        table.search = index + 1;
+        if index == table.end {
+            table.end = index + 1;
+            table.run_base = id.saturating_sub(index as u64);
+        }
         Ok(Reservation {
             registry: self,
             index,
@@ -172,14 +247,17 @@ impl<const N: usize> Registry<N> {
     }
     pub(super) fn get(&self, handle: u64) -> StatusResult<(Object, u64)> {
         let table = self.lock()?;
-        for slot in &table.slots {
-            if let Slot::Live { id, parent, object } = slot {
-                if *id == handle && table.parent_live(*parent) {
-                    return Ok((object.clone(), *parent));
-                }
-            }
+        let (object, parent) = table.checked_live(handle)?;
+        Ok((object.clone(), parent))
+    }
+
+    // Check type and owner before cloning just the key lease. Readers still
+    // acquire the key lock only after releasing the registry mutex.
+    pub(super) fn key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
+        match self.lock()?.checked_live(handle)? {
+            (Object::Key(key), _) => Ok(Arc::clone(key)),
+            _ => Err(Q_PERIAPT_ERR_CLOSED),
         }
-        Err(Q_PERIAPT_ERR_CLOSED)
     }
 
     /// Reuse the candidate's already reserved slot under a different, previously
@@ -233,15 +311,8 @@ impl<const N: usize> Registry<N> {
     }
     fn take(&self, handle: u64) -> StatusResult<Object> {
         let mut table = self.lock()?;
-        for slot in &mut table.slots {
-            if matches!(slot, Slot::Live { id, .. } if *id == handle) {
-                if let Slot::Live { object, .. } = std::mem::replace(slot, Slot::Vacant) {
-                    return Ok(object);
-                }
-                return Err(Q_PERIAPT_ERR_INTERNAL);
-            }
-        }
-        Err(Q_PERIAPT_ERR_CLOSED)
+        let index = table.live_index(handle).ok_or(Q_PERIAPT_ERR_CLOSED)?;
+        table.take_live(index)
     }
     pub(super) fn close(&self, handle: u64) -> StatusResult<()> {
         let object = self.take(handle)?;
@@ -256,29 +327,37 @@ impl<const N: usize> Registry<N> {
     }
     pub(super) fn close_children(&self, handle: u64) -> StatusResult<()> {
         let mut result = Ok(());
-        // Removal is the revocation point. No new child can publish after
-        // it, even if generation was admitted before close. Drain known
-        // children without holding the registry lock across disposal.
+        // Callers remove or replace the parent first. IDs never repeat and
+        // publish rechecks the parent under this same lock. A slot behind
+        // the cursor can be reused, but never for another child of handle.
+        let mut cursor = 0;
         loop {
-            let next = {
-                let table = self.lock()?;
-                table.slots.iter().find_map(|slot| match slot {
-                    Slot::Live { id, parent, .. } if *parent == handle => Some(*id),
-                    _ => None,
-                })
-            };
-            let Some(child) = next else {
-                break;
-            };
-            match self.take(child) {
-                Ok(child) => {
-                    if let Err(error) = child.close() {
-                        result = Err(error);
-                    }
+            let (child, done) = {
+                let mut table = self.lock()?;
+                if cursor >= table.end {
+                    break;
                 }
-                // A simultaneous explicit child close already owns disposal.
-                Err(Q_PERIAPT_ERR_CLOSED) => {}
-                Err(error) => return Err(error),
+                let remaining = table
+                    .slots
+                    .get(cursor..table.end)
+                    .ok_or(Q_PERIAPT_ERR_INTERNAL)?;
+                let Some(offset) = remaining.iter().position(
+                    |slot| matches!(slot, Slot::Live { parent, .. } if *parent == handle),
+                ) else {
+                    break;
+                };
+                let index = cursor + offset;
+                cursor = index + 1;
+                let object = table.take_live(index)?;
+                (object, cursor >= table.end)
+            };
+            // Disposal may wait for a lease. Allow independent operations and
+            // explicit closes to proceed, and keep draining after an error.
+            if let Err(error) = child.close() {
+                result = Err(error);
+            }
+            if done {
+                break;
             }
         }
         result
@@ -430,22 +509,17 @@ impl<const N: usize> Drop for Reservation<'_, N> {
             Ok(table) => table,
             Err(poisoned) => poisoned.into_inner(),
         };
-        let object = match table.slots.get_mut(self.index) {
-            Some(slot @ Slot::Pending { .. }) => {
-                if matches!(slot, Slot::Pending { id, .. } if *id == self.id) {
-                    match std::mem::replace(slot, Slot::Vacant) {
-                        Slot::Pending { object, .. } => object,
-                        _ => None,
-                    }
-                } else {
-                    None
-                }
-            }
-            _ => None,
-        };
+        if !matches!(table.slots.get(self.index), Some(Slot::Pending { id, .. }) if *id == self.id)
+        {
+            return;
+        }
+        let pending = table.release(self.index);
         drop(table);
         // Pending objects have never been made available to another operation.
         // Dropping their sole owner releases/wipes all key/secret storage.
-        drop(object);
+        drop(pending);
     }
 }
+
+#[cfg(test)]
+mod tests;

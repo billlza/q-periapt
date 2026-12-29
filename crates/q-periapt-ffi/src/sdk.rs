@@ -197,28 +197,47 @@ struct InputSpec {
 fn input(span: QPeriaptInput, min: usize, max: usize) -> InputSpec {
     InputSpec { span, min, max }
 }
+#[derive(Clone, Copy)]
+enum CallMode {
+    Standard,
+    // Activation must remain available under call-budget exhaustion. It uses
+    // only resources reserved before the host persists the next policy.
+    Activation,
+    // The public-key export writes every byte via OutBuf on success. Defer
+    // initialization until failure; never borrow its uninitialized output.
+    PublicKey,
+}
 struct OutputGuard<const N: usize> {
     outputs: [QPeriaptOutput; N],
+    initialized: bool,
     committed: bool,
 }
 impl<const N: usize> OutputGuard<N> {
     // Call only after complete range/shape/alias checks and the C validity contract.
-    unsafe fn initialize(outputs: [QPeriaptOutput; N]) -> Self {
-        for output in outputs {
-            // SAFETY: the caller guarantees each validated region is writable.
-            unsafe {
-                std::ptr::write_bytes(output.data, 0, output.len);
-            }
-        }
+    unsafe fn new(outputs: [QPeriaptOutput; N]) -> Self {
         Self {
             outputs,
+            initialized: false,
             committed: false,
         }
+    }
+
+    fn initialize(&mut self) {
+        for output in self.outputs {
+            // SAFETY: the caller guarantees each validated region is writable.
+            unsafe { std::ptr::write_bytes(output.data, 0, output.len) };
+        }
+        self.initialized = true;
     }
 }
 impl<const N: usize> Drop for OutputGuard<N> {
     fn drop(&mut self) {
         if !self.committed {
+            // Even rejection before the first raw write must leave a fully
+            // initialized region before secure_wipe may borrow it as a slice.
+            if !self.initialized {
+                self.initialize();
+            }
             for output in self.outputs {
                 // SAFETY: initialize wrote every byte; the C call still owns the
                 // valid, disjoint region. Erase success fragments even on panic.
@@ -240,16 +259,14 @@ unsafe fn execute<const I: usize, const O: usize>(
     outputs: [(QPeriaptOutput, usize); O],
     operation: impl FnOnce() -> StatusResult<()>,
 ) -> i32 {
-    // SAFETY: the identical public validity contract applies to both paths.
-    unsafe { execute_with_admission(inputs, outputs, true, operation) }
+    // SAFETY: the same public validity contract applies to all modes.
+    unsafe { execute_with_mode(inputs, outputs, CallMode::Standard, operation) }
 }
 
-// Activation, like close, must remain available under call-budget exhaustion.
-// It uses only resources reserved before the host persists the next policy.
-unsafe fn execute_with_admission<const I: usize, const O: usize>(
+unsafe fn execute_with_mode<const I: usize, const O: usize>(
     inputs: [InputSpec; I],
     outputs: [(QPeriaptOutput, usize); O],
-    admit: bool,
+    mode: CallMode,
     operation: impl FnOnce() -> StatusResult<()>,
 ) -> i32 {
     for spec in inputs {
@@ -278,9 +295,12 @@ unsafe fn execute_with_admission<const I: usize, const O: usize>(
         return Q_PERIAPT_ERR_ALIASING;
     }
     // SAFETY: every shape and alias check succeeded; validity is the public C contract.
-    let mut guard = unsafe { OutputGuard::initialize(outputs.map(|(span, _)| span)) };
+    let mut guard = unsafe { OutputGuard::new(outputs.map(|(span, _)| span)) };
+    if !matches!(mode, CallMode::PublicKey) {
+        guard.initialize();
+    }
     let result = catch_unwind(AssertUnwindSafe(|| {
-        let _admission = if admit {
+        let _admission = if !matches!(mode, CallMode::Activation) {
             Some(Admission::enter()?)
         } else {
             None
@@ -382,9 +402,7 @@ pub unsafe extern "C" fn q_periapt_sdk_expert_key_export(
     // SAFETY: the public output validity/lifetime contract applies.
     unsafe {
         execute([], [(output, sdk::expert::EXPANDED_KEY_LEN)], || {
-            let Object::Key(key) = owner_registry().get(handle)?.0 else {
-                return Err(Q_PERIAPT_ERR_CLOSED);
-            };
+            let key = owner_registry().key(handle)?;
             let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
             write(
                 output,
@@ -482,7 +500,7 @@ pub unsafe extern "C" fn q_periapt_sdk_policy_update_activate(
     let output = handle_output(out_runtime);
     // SAFETY: the unmetered transition retains the full shape/alias/output checks.
     unsafe {
-        execute_with_admission([], [(output, 8)], false, || {
+        execute_with_mode([], [(output, 8)], CallMode::Activation, || {
             let (Object::PolicyUpdate { value, successor }, parent) =
                 owner_registry().get(handle)?
             else {
@@ -651,15 +669,37 @@ pub unsafe extern "C" fn q_periapt_sdk_key_generate(handle: u64, out_key: *mut u
 /// `output` is a valid writable region of exactly the published public-key size.
 #[no_mangle]
 pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptOutput) -> i32 {
-    // SAFETY: output validity is required by the public contract.
+    // SAFETY: the caller supplies writable storage. execute_with_mode checks
+    // the entire range before invoking the closure. The length check below
+    // partitions that range into disjoint, exhaustive spans, so the offset
+    // cannot wrap. Both writes use OutBuf without borrowing or reading the
+    // potentially uninitialized destination.
     unsafe {
-        execute([], [(output, Q_PERIAPT_SDK_PUBLIC_KEY_LEN)], || {
-            let Object::Key(key) = owner_registry().get(handle)?.0 else {
-                return Err(Q_PERIAPT_ERR_CLOSED);
-            };
-            let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
-            write(output, &key.public_key().map_err(map_error)?.to_bytes())
-        })
+        execute_with_mode(
+            [],
+            [(output, Q_PERIAPT_SDK_PUBLIC_KEY_LEN)],
+            CallMode::PublicKey,
+            || {
+                let key = owner_registry().key(handle)?;
+                let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
+                let public_key = key.public_key().map_err(map_error)?;
+                let (pq, traditional) = public_key.as_wire_parts();
+                if pq.len().checked_add(traditional.len()) != Some(output.len) {
+                    return Err(Q_PERIAPT_ERR_INTERNAL);
+                }
+
+                let prefix = QPeriaptOutput {
+                    data: output.data,
+                    len: pq.len(),
+                };
+                let suffix = QPeriaptOutput {
+                    data: output.data.wrapping_add(pq.len()),
+                    len: traditional.len(),
+                };
+                write(prefix, pq)?;
+                write(suffix, traditional)
+            },
+        )
     }
 }
 
