@@ -1,0 +1,86 @@
+name: Evaluate pressure-aware GCC scheduling
+
+on:
+  push:
+    branches: ['performance/030-astra-gcc-20261229']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: matched-provider-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-22.04]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    env:
+      RUSTFLAGS: "-D warnings"
+      CARGO_NET_RETRY: "10"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: main
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+          sparse-checkout: |
+            .cargo
+            artifact
+            crates
+            ctstats
+            models
+            services
+            tests
+            bindings/c
+            research/continuity-identity-candidate
+            research/continuity-whole-kem-reference
+            research/continuity-spqr-reference
+            research/hqc-fips207-candidate
+            research/mlkem-forward-ntt/peer-sdk/sdkbench
+      - name: Set up canonical artifact Python
+        id: proof_python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+        with:
+          python-version: "3.14.7"
+          check-latest: false
+          update-environment: false
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
+        with:
+          toolchain: 1.98.1
+      - name: Compare matched signed operations and replay all records
+        shell: bash
+        env:
+          QPERIAPT_PYTHON: ${{ steps.proof_python.outputs.python-path }}
+          BASE: 8a0b2664588cdd026ac45e59f5e07f99b5a9f07d
+          HEAD_SHA: a5faddd7fe4230d417b34bccbcb48ebe3ff70883
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^^)" = "$BASE"
+          test "$(git rev-parse HEAD^)" = "$HEAD_SHA"
+          git worktree add --detach "$RUNNER_TEMP/base" "$BASE"
+          runner=research/mlkem-forward-ntt/peer-sdk/sdkbench/owned.py
+          lscpu
+          cc --version
+          cargo test --locked --release -p q-periapt-mlkem-native-sys -p q-periapt-backends -p q-periapt-sdk --lib
+          sh artifact/python-run.sh "$runner" signed-results --base "$RUNNER_TEMP/base" --work "$RUNNER_TEMP/build"
+          cp signed-results/summary.csv "$RUNNER_TEMP/original.csv"
+          sh artifact/python-run.sh "$runner" signed-results --replay | diff -u "$RUNNER_TEMP/original.csv" -
+          cc --version > signed-results/compiler.txt
+          cat signed-results/metadata.json
+          lscpu > signed-results/cpu.txt
+          printf 'base=%s\nhead=%s\nmeasurement=%s\n' "$BASE" "$HEAD_SHA" "$GITHUB_SHA" > signed-results/revisions.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: signed-sdk-${{ matrix.runner }}
+          path: signed-results/
+          if-no-files-found: warn
