@@ -496,6 +496,16 @@ impl PublicKey {
             traditional: traditional.try_into().map_err(|_| Error::InvalidLength)?,
         })
     }
+    /// Borrow the ML-KEM and traditional public bytes in canonical wire order.
+    ///
+    /// Concatenating the two parts yields exactly the encoding returned by
+    /// [`Self::to_bytes`]. The arrays need not be adjacent in memory.
+    #[must_use]
+    #[inline]
+    pub fn as_wire_parts(&self) -> (&[u8; ML_KEM_768_PK_LEN], &[u8; 32]) {
+        (&self.pq, &self.traditional)
+    }
+
     /// Encode public bytes; this never exports a private key.
     pub fn to_bytes(&self) -> [u8; PUBLIC_KEY_LEN] {
         let mut bytes = [0; PUBLIC_KEY_LEN];

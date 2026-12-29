@@ -669,8 +669,11 @@ pub unsafe extern "C" fn q_periapt_sdk_key_generate(handle: u64, out_key: *mut u
 /// `output` is a valid writable region of exactly the published public-key size.
 #[no_mangle]
 pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptOutput) -> i32 {
-    // SAFETY: the caller supplies writable storage. On success, write copies
-    // all canonical bytes via OutBuf without reading uninitialized storage.
+    // SAFETY: the caller supplies writable storage. execute_with_mode checks
+    // the entire range before invoking the closure. The length check below
+    // partitions that range into disjoint, exhaustive spans, so the offset
+    // cannot wrap. Both writes use OutBuf without borrowing or reading the
+    // potentially uninitialized destination.
     unsafe {
         execute_with_mode(
             [],
@@ -679,7 +682,22 @@ pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptO
             || {
                 let key = owner_registry().key(handle)?;
                 let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
-                write(output, &key.public_key().map_err(map_error)?.to_bytes())
+                let public_key = key.public_key().map_err(map_error)?;
+                let (pq, traditional) = public_key.as_wire_parts();
+                if pq.len().checked_add(traditional.len()) != Some(output.len) {
+                    return Err(Q_PERIAPT_ERR_INTERNAL);
+                }
+
+                let prefix = QPeriaptOutput {
+                    data: output.data,
+                    len: pq.len(),
+                };
+                let suffix = QPeriaptOutput {
+                    data: output.data.wrapping_add(pq.len()),
+                    len: traditional.len(),
+                };
+                write(prefix, pq)?;
+                write(suffix, traditional)
             },
         )
     }

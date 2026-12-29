@@ -898,3 +898,55 @@ fn unpublished_reservations_are_bounded_and_revocation_prevents_late_publication
     assert!(matches!(registry.get(old_id), Err(Q_PERIAPT_ERR_CLOSED)));
     assert!(registry.reserve(0).is_ok());
 }
+
+#[test]
+fn key_public_matches_sdk_on_odd_address_and_wipes_on_closed_rejection() {
+    const CANARY: u8 = 0xa5;
+
+    let _tests = TESTS.lock().expect("serial test guard");
+    let runtime = create();
+    let handle = key(runtime);
+
+    // Obtain the oracle from the SDK encoder, not from an ABI export.
+    // Release the registry entry and read guard before exercising the ABI.
+    let canonical = {
+        let entry = owner_registry().key(handle).expect("registered key");
+        let guard = entry.read().expect("read registered key");
+        let public_key = guard.public_key().expect("live public key");
+        public_key.to_bytes()
+    };
+
+    // Also check the existing initially uninitialized output path.
+    assert_eq!(public(handle), canonical);
+
+    // Choose an odd address regardless of stack alignment, leaving at least
+    // one canary byte on each side of the exact output region.
+    let mut storage = [CANARY; sdk::PUBLIC_KEY_LEN + 3];
+    let offset = 1 + (storage.as_ptr().addr() & 1);
+    let (prefix, rest) = storage.split_at_mut(offset);
+    let (dst, suffix) = rest.split_at_mut(sdk::PUBLIC_KEY_LEN);
+    assert_eq!(dst.as_ptr().addr() & 1, 1);
+
+    let mut check_export = |expected_status: i32, expected: &[u8; sdk::PUBLIC_KEY_LEN]| {
+        // Every destination byte must change, including on the zeroing path.
+        for (slot, &value) in dst.iter_mut().zip(expected) {
+            *slot = !value;
+        }
+
+        // SAFETY: dst is exclusively writable for the duration of the call
+        // and has exactly the published public-key length. Its storage stays
+        // valid independently of whether the handle is still open.
+        let status = unsafe { q_periapt_sdk_key_public(handle, out(dst)) };
+        assert_eq!(status, expected_status);
+        assert_eq!(dst, expected.as_slice());
+        assert!(prefix.iter().chain(suffix.iter()).all(|&byte| byte == CANARY));
+    };
+
+    check_export(0, &canonical);
+
+    assert_eq!(q_periapt_sdk_close(runtime), 0);
+
+    // The span is structurally valid, so rejection must wipe its entire
+    // contents without touching either adjacent canary.
+    check_export(Q_PERIAPT_ERR_CLOSED, &[0; sdk::PUBLIC_KEY_LEN]);
+}
