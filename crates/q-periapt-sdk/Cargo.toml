@@ -16,6 +16,7 @@ workspace = true
 
 [features]
 parallel-keygen = ["dep:rayon"]
+arm-sha3-policy = ["q-periapt-backends/arm-sha3-policy"]
 aws-lc-sdk = ["aws-lc-policy", "aws-lc-x25519"]
 aws-lc-policy = ["q-periapt-backends/aws-lc-policy"]
 aws-lc-x25519 = ["q-periapt-backends/aws-lc-x25519"]

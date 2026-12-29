@@ -2105,3 +2105,25 @@ mod parallel_keygen_checks {
         assert_eq!(draws, 2);
     }
 }
+
+#[test]
+fn public_key_wire_parts_match_canonical_encoding_at_1184() {
+    let mut wire = [0_u8; PUBLIC_KEY_LEN];
+    for (byte, value) in wire.iter_mut().zip((0_u8..=u8::MAX).cycle()) {
+        *byte = value;
+    }
+
+    let key = PublicKey::from_bytes(&wire).expect("exact public key length");
+    let canonical = key.to_bytes();
+    assert_eq!(canonical, wire);
+
+    // Pin the published split independently of the borrowed representation.
+    // The four bytes straddling it are 9e 9f | a0 a1.
+    let (expected_pq, expected_traditional) = canonical.split_at(1184);
+    let (pq, traditional) = key.as_wire_parts();
+    assert_eq!(pq.as_slice(), expected_pq);
+    assert_eq!(traditional.as_slice(), expected_traditional);
+    assert!(pq.ends_with(&[0x9e, 0x9f]));
+    assert!(traditional.starts_with(&[0xa0, 0xa1]));
+}
+
