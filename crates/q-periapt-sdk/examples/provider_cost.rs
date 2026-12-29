@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+//! Signed-policy verification and SDK operation cost. No key material is logged.
 use q_periapt_backends::{MlDsa65, MlKem768, ML_DSA_65_SIG_LEN};
 use q_periapt_policy::policy_signature_message;
 use q_periapt_sdk::{Limits, Runtime};
