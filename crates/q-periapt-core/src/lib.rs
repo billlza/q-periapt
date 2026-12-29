@@ -1,6 +1,6 @@
 #![cfg_attr(not(test), no_std)]
 // `deny` (not `forbid`) so the single, isolated secure-zeroization block in
-// `Secret::drop` can opt in with a local `#[allow(unsafe_code)]`. That is the
+// `secure_wipe` can opt in with a local `#[allow(unsafe_code)]`. That is the
 // ONLY `unsafe` in the crate; everything else is forbidden by the deny.
 #![deny(unsafe_code)]
 #![warn(missing_docs)]
@@ -164,10 +164,20 @@ impl<const N: usize> Drop for ZeroizingBytes<N> {
 /// sponge staging buffers) and so is not protected by [`Secret`]'s own `Drop`.
 #[allow(unsafe_code)]
 pub fn secure_wipe(buf: &mut [u8]) {
-    for b in buf.iter_mut() {
-        // SAFETY: `b` points to one initialized, aligned, writable byte; a volatile
-        // write of 0 is sound and the only `unsafe` operation in the crate.
-        unsafe { core::ptr::write_volatile(b, 0) };
+    let (chunks, tail) = if buf.len() >= 128 {
+        buf.as_chunks_mut::<16>()
+    } else {
+        (&mut [][..], buf)
+    };
+    // SAFETY: These disjoint mutable references cover the initialized buffer
+    // exactly. Both [u8; 16] and u8 have alignment 1, even for a subslice.
+    unsafe {
+        for chunk in chunks {
+            core::ptr::write_volatile(chunk, [0; 16]);
+        }
+        for byte in tail {
+            core::ptr::write_volatile(byte, 0);
+        }
     }
     core::sync::atomic::compiler_fence(core::sync::atomic::Ordering::SeqCst);
 }
@@ -1023,6 +1033,20 @@ mod tests {
         secure_wipe(&mut buf);
         assert_eq!(buf, [0u8; 64], "secure_wipe must zero every byte");
         secure_wipe(&mut []); // empty slice must not panic
+    }
+
+    #[test]
+    fn secure_wipe_preserves_neighbors_at_all_chunk_boundaries() {
+        for start in 0..16 {
+            for len in (0..=160).chain([2399, 2400, 2401]) {
+                let mut buf = [0xabu8; 2417];
+                let (prefix, rest) = buf.split_at_mut(start);
+                let (target, suffix) = rest.split_at_mut(len);
+                secure_wipe(target);
+                assert!(target.iter().all(|&b| b == 0));
+                assert!(prefix.iter().chain(suffix.iter()).all(|&b| b == 0xab));
+            }
+        }
     }
 
     #[test]
