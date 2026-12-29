@@ -1,0 +1,339 @@
+diff --git a/crates/q-periapt-ffi/src/sdk.rs b/crates/q-periapt-ffi/src/sdk.rs
+index acb34dd96..2e312dd6a 100644
+--- a/crates/q-periapt-ffi/src/sdk.rs
++++ b/crates/q-periapt-ffi/src/sdk.rs
+@@ -811,7 +811,7 @@ pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptO
+             [(output, Q_PERIAPT_SDK_PUBLIC_KEY_LEN)],
+             CallMode::PublicKey,
+             || {
+-                let key = owner_registry().key(handle)?;
++                let key = owner_registry().public_read_key(handle)?;
+                 let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
+                 let public_key = key.public_key().map_err(map_error)?;
+                 let (pq, traditional) = public_key.as_wire_parts();
+diff --git a/crates/q-periapt-ffi/src/sdk/registry.rs b/crates/q-periapt-ffi/src/sdk/registry.rs
+index 236f191f6..61caae64e 100644
+--- a/crates/q-periapt-ffi/src/sdk/registry.rs
++++ b/crates/q-periapt-ffi/src/sdk/registry.rs
+@@ -307,7 +307,6 @@ impl<const N: usize> Registry<N> {
+         usize::from(index)
+     }
+ 
+-    #[cfg(target_os = "macos")]
+     #[inline]
+     fn uncached(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
+         match self.lock()?.checked_live(handle)? {
+@@ -316,9 +315,8 @@ impl<const N: usize> Registry<N> {
+         }
+     }
+ 
+-    pub(super) fn key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
+-        let index = Self::key_bucket(handle);
+-
++    #[inline(always)]
++    fn key_in_bucket(&self, handle: u64, index: usize) -> StatusResult<Arc<RwLock<HybridKey>>> {
+         // A contended or poisoned bucket cannot supply a lease. Validate
+         // through the table without waiting behind readers of the same ID.
+         #[cfg(target_os = "macos")]
+@@ -350,6 +348,11 @@ impl<const N: usize> Registry<N> {
+             }
+         }
+ 
++        self.fill_checked(handle, index)
++    }
++
++    #[inline(never)]
++    fn fill_checked(&self, handle: u64, index: usize) -> StatusResult<Arc<RwLock<HybridKey>>> {
+         let mut table = self.lock()?;
+         let (object, parent) = table.checked_live(handle)?;
+         let key = match object {
+@@ -385,10 +388,55 @@ impl<const N: usize> Registry<N> {
+         super::exclusive(&self.key_cache.get(index)?.0).ok()
+     }
+ 
++    #[inline]
++    pub(super) fn key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
++        self.key_in_bucket(handle, Self::key_bucket(handle))
++    }
++
++    // A new ID in a two-way bucket bypasses the two bucket locks and eviction on a miss.
++    // These integer hints never grant a lease. Both lookups validate the ID.
++    #[inline(always)]
++    pub(super) fn public_read_key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
++        std::thread_local! {
++            static LAST_SEEN: [std::cell::Cell<[u64; 2]>; 16] =
++                const { [const { std::cell::Cell::new([0; 2]) }; 16] };
++        }
++        let index = Self::key_bucket(handle);
++        #[cfg(windows)]
++        let index = index.wrapping_add(super::preferred_lane()) & 15;
++        let repeated = LAST_SEEN
++            .try_with(|hints| {
++                let Some(hint) = hints.get(index) else {
++                    return false;
++                };
++                let [newest, older] = hint.get();
++                if newest == handle || older == handle {
++                    true
++                } else {
++                    hint.set([handle, newest]);
++                    false
++                }
++            })
++            .unwrap_or(false);
++        if repeated {
++            self.key_in_bucket(handle, index)
++        } else {
++            self.uncached(handle)
++        }
++    }
++
+     fn invalidate_key_cache(&self, table: &mut Table<N>, handle: u64, object: &Object) {
+         if matches!(object, Object::Key(_)) {
+-            let index = Self::key_bucket(handle);
+-            if let Some(owners) = table.key_owners.get_mut(index) {
++            #[cfg(not(windows))]
++            {
++                let index = Self::key_bucket(handle);
++                if let Some(owners) = table.key_owners.get_mut(index) {
++                    self.invalidate_key_matching(index, owners, |key, _| key == handle);
++                }
++            }
++            #[cfg(windows)]
++            // The same handle may have a weak entry in every lane.
++            for (index, owners) in table.key_owners.iter_mut().enumerate() {
+                 self.invalidate_key_matching(index, owners, |key, _| key == handle);
+             }
+         } else if object.is_runtime() {
+diff --git a/crates/q-periapt-ffi/src/sdk/registry/tests.rs b/crates/q-periapt-ffi/src/sdk/registry/tests.rs
+index 7a72b1d0d..e8670c6c7 100644
+--- a/crates/q-periapt-ffi/src/sdk/registry/tests.rs
++++ b/crates/q-periapt-ffi/src/sdk/registry/tests.rs
+@@ -469,3 +469,227 @@ fn closing_one_handle_or_its_parent_invalidates_all_concurrent_readers() {
+         }
+     }
+ }
++
++#[cfg(windows)]
++#[test]
++fn closing_a_sharded_key_invalidates_every_copy_before_disposal() {
++    for cascade in [false, true] {
++        let registry = Registry::<4>::new();
++        let add = || {
++            let rt = runtime();
++            let parent = publish(&registry, 0, Object::Runtime(rt.clone()));
++            let key = Arc::new(RwLock::new(rt.generate_key().expect("key")));
++            let id = publish(&registry, parent, Object::Key(key.clone()));
++            (parent, id, key)
++        };
++        let (parent, id, key) = add();
++        let (other, sibling, survivor) = add();
++        drop(registry.public_read_key(id).expect("first public read"));
++        let preferred = (Registry::<4>::key_bucket(id) + crate::sdk::preferred_lane()) & 15;
++        assert!(Arc::ptr_eq(
++            &registry.public_read_key(id).expect("public lease"),
++            &key
++        ));
++        assert!(registry
++            .key_cache_lock(preferred)
++            .expect("preferred bucket")
++            .iter()
++            .flatten()
++            .any(|entry| entry.handle == id && entry.parent == parent));
++
++        // Exercise both ways deterministically, independent of TLS assignment.
++        for index in 0..registry.key_cache.len() {
++            let mut pair = [(id, &key), (sibling, &survivor)];
++            if index % 2 == 1 {
++                pair.reverse();
++            }
++            for (handle, expected) in pair {
++                let leased = registry.key_in_bucket(handle, index).expect("fill");
++                assert!(Arc::ptr_eq(&leased, expected));
++            }
++        }
++        let check = |target_live: bool, sibling_live: bool| {
++            let table = registry.lock().expect("table");
++            for (index, owners) in table.key_owners.iter().enumerate() {
++                let bucket = registry.key_cache_lock(index).expect("bucket");
++                let mirrored = bucket.each_ref().map(|slot| {
++                    slot.as_ref()
++                        .map_or((0, 0), |entry| (entry.handle, entry.parent))
++                });
++                assert_eq!(*owners, mirrored);
++                assert_eq!(owners.contains(&(id, parent)), target_live);
++                assert_eq!(owners.contains(&(sibling, other)), sibling_live);
++                if !target_live {
++                    assert_eq!(
++                        *owners,
++                        [
++                            if sibling_live {
++                                (sibling, other)
++                            } else {
++                                (0, 0)
++                            },
++                            (0, 0)
++                        ]
++                    );
++                }
++            }
++        };
++        check(true, true);
++        assert_eq!(Arc::strong_count(&key), 2);
++        let victim = if cascade { parent } else { id };
++        std::thread::scope(|scope| {
++            // A stale Weak would still upgrade while the closer waits here.
++            let guard = key.read().expect("hold disposal");
++            let closer = scope.spawn(|| registry.close(victim));
++            let deadline = Instant::now() + Duration::from_secs(5);
++            loop {
++                if let Ok(table) = registry.table.try_lock() {
++                    if table.live_index(id).is_none() {
++                        break;
++                    }
++                }
++                assert!(Instant::now() < deadline, "detach before disposal");
++                std::thread::yield_now();
++            }
++            check(false, true);
++            for index in 0..registry.key_cache.len() {
++                assert!(matches!(
++                    registry.key_in_bucket(id, index),
++                    Err(Q_PERIAPT_ERR_CLOSED)
++                ));
++                let live = registry
++                    .key_in_bucket(sibling, index)
++                    .expect("other parent");
++                assert!(Arc::ptr_eq(&live, &survivor));
++            }
++            drop(guard);
++            assert_eq!(closer.join().expect("closer"), Ok(()));
++        });
++        assert!(matches!(
++            registry.public_read_key(id),
++            Err(Q_PERIAPT_ERR_CLOSED)
++        ));
++        assert_eq!(Arc::strong_count(&key), 1);
++        if !cascade {
++            registry.close(parent).expect("empty parent");
++        }
++        registry.close(other).expect("remaining parent");
++        check(false, false);
++        assert_eq!(Arc::strong_count(&survivor), 1);
++    }
++}
++
++#[test]
++fn streaming_public_reads_recheck_evicted_keys_and_revoked_owners() {
++    for cascade in [false, true] {
++        let registry = Registry::<40>::new();
++        let rt = runtime();
++        let parent = publish(&registry, 0, Object::Runtime(rt.clone()));
++        let other = runtime();
++        let survivor = publish(&registry, 0, Object::Runtime(other.clone()));
++        let add = |owner: &Runtime, root| {
++            let key = Arc::new(RwLock::new(owner.generate_key().expect("key")));
++            let id = publish(&registry, root, Object::Key(key.clone()));
++            (id, key)
++        };
++        let (first, blocker) = add(&rt, parent);
++        let (live, sibling) = add(&other, survivor);
++        let cached = |handle| {
++            registry
++                .lock()
++                .expect("table")
++                .key_owners
++                .iter()
++                .flatten()
++                .any(|&(id, _)| id == handle)
++        };
++        // Force one real two-way eviction through the ordinary lookup path.
++        let mut keys = Vec::new();
++        for handle in (live + 1..live + 128)
++            .filter(|&h| Registry::<40>::key_bucket(h) == 0)
++            .take(3)
++        {
++            registry.lock().expect("table").next = handle;
++            let (id, key) = add(&rt, parent);
++            assert!(Arc::ptr_eq(&registry.key(id).expect("fill"), &key));
++            keys.push((id, key));
++        }
++        assert_eq!(keys.len(), 3);
++        assert!(!cached(keys.first().expect("evicted key").0));
++        keys.extend((0..28).map(|_| add(&rt, parent)));
++
++        // Observe a successful lookup that left no weak entry in any lane.
++        // Do not assume a particular predictor threshold or lane assignment.
++        let mut skipped = None;
++        for (id, key) in &keys {
++            let lease = registry.public_read_key(*id).expect("stream read");
++            assert!(Arc::ptr_eq(&lease, key));
++            if !cached(*id) {
++                skipped = Some((*id, key));
++            }
++        }
++        let (stale, retained) = skipped.expect("stream must bypass insertion");
++        assert_eq!(Arc::strong_count(retained), 2);
++        let reject = |id| {
++            assert!(matches!(
++                registry.public_read_key(id),
++                Err(Q_PERIAPT_ERR_CLOSED)
++            ));
++        };
++        for id in [0, parent, survivor, stale + (1_u64 << 32), u64::MAX] {
++            reject(id);
++        }
++        let mut pending = registry.reserve(survivor).expect("pending key");
++        pending
++            .install(Object::Key(Arc::new(RwLock::new(
++                other.generate_key().expect("pending material"),
++            ))))
++            .expect("install");
++        reject(pending.id());
++        drop(pending);
++
++        let victim = if cascade { parent } else { stale };
++        std::thread::scope(|scope| {
++            // In the cascade case the target slot is still Live, but its
++            // parent is gone and draining is blocked on an earlier child.
++            let held = if cascade { &blocker } else { retained };
++            let guard = held.read().expect("delay disposal");
++            let closer = scope.spawn(|| registry.close(victim));
++            let deadline = Instant::now() + Duration::from_secs(5);
++            loop {
++                if let Ok(table) = registry.table.try_lock() {
++                    let detached = if cascade { first } else { stale };
++                    if table.live_index(detached).is_none() {
++                        assert_eq!(table.live_index(stale).is_some(), cascade);
++                        break;
++                    }
++                }
++                assert!(Instant::now() < deadline, "detach before waiting");
++                std::thread::yield_now();
++            }
++            reject(stale);
++            assert!(Arc::ptr_eq(
++                &registry.public_read_key(live).expect("survivor"),
++                &sibling
++            ));
++            drop(guard);
++            assert_eq!(closer.join().expect("close worker"), Ok(()));
++        });
++        // Reuse a freed slot with the old low 32 bits and the same bucket.
++        registry.lock().expect("table").next = stale + (1_u64 << 32);
++        let (new, replacement) = add(&other, survivor);
++        assert_eq!(new, stale + (1_u64 << 32));
++        for _ in 0..8 {
++            assert!(Arc::ptr_eq(
++                &registry.public_read_key(new).expect("replacement"),
++                &replacement
++            ));
++            reject(stale);
++        }
++        assert_eq!(Arc::strong_count(retained), 1);
++        if !cascade {
++            registry.close(parent).expect("remaining keys");
++        }
++        registry.close(survivor).expect("other parent");
++    }
++}
