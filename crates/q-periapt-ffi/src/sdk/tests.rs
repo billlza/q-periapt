@@ -796,13 +796,10 @@ fn concurrent_call_admission_keeps_the_exact_limit_and_recovers_capacity() {
     assert!(results
         .iter()
         .all(|result| matches!(result, Ok(_) | Err(Q_PERIAPT_ERR_RESOURCE_LIMIT))));
-    assert_eq!(
-        call_count().load(Ordering::Acquire),
-        Q_PERIAPT_SDK_MAX_CALLS
-    );
+    assert_eq!(active_calls(), Q_PERIAPT_SDK_MAX_CALLS);
     drop(results);
     drop(held);
-    assert_eq!(call_count().load(Ordering::Acquire), 0);
+    assert_eq!(active_calls(), 0);
     assert!(Admission::enter().is_ok());
 }
 

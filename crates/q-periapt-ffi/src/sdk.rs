@@ -68,11 +68,6 @@ fn owner_registry() -> &'static Registry<Q_PERIAPT_SDK_MAX_HANDLES> {
     static OWNERS: Registry<Q_PERIAPT_SDK_MAX_HANDLES> = Registry::new();
     &OWNERS
 }
-fn call_count() -> &'static AtomicUsize {
-    static ACTIVE: AtomicUsize = AtomicUsize::new(0);
-    &ACTIVE
-}
-
 /// Borrowed input bytes. Null is allowed only when length is zero.
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -161,31 +156,94 @@ fn map_error(error: sdk::Error) -> i32 {
     }
 }
 
-struct Admission;
-impl Admission {
-    fn enter() -> StatusResult<Self> {
-        let counter = call_count();
-        let mut current = counter.load(Ordering::Acquire);
-        loop {
-            if current >= Q_PERIAPT_SDK_MAX_CALLS {
-                return Err(Q_PERIAPT_ERR_RESOURCE_LIMIT);
-            }
-            match counter.compare_exchange_weak(
-                current,
-                current + 1,
-                Ordering::AcqRel,
-                Ordering::Acquire,
-            ) {
-                Ok(_) => return Ok(Self),
-                Err(observed) => current = observed,
-            }
-        }
+// The preferred lane is only a hint. No call state lives in TLS, and a
+// permit can be dropped by a different thread. No lane lock spans SDK work.
+const ADMISSION_LANE_COUNT: usize = 16;
+const ADMISSION_LANE_CAPACITY: usize = Q_PERIAPT_SDK_MAX_CALLS / ADMISSION_LANE_COUNT;
+
+const _: () = assert!(ADMISSION_LANE_COUNT * ADMISSION_LANE_CAPACITY == Q_PERIAPT_SDK_MAX_CALLS);
+
+#[repr(align(128))]
+struct AdmissionLane(std::sync::Mutex<usize>);
+
+static ADMISSION_LANES: [AdmissionLane; ADMISSION_LANE_COUNT] =
+    [const { AdmissionLane(std::sync::Mutex::new(0)) }; ADMISSION_LANE_COUNT];
+
+fn preferred_lane() -> usize {
+    static NEXT_LANE: AtomicUsize = AtomicUsize::new(0);
+
+    fn next_lane() -> usize {
+        NEXT_LANE.fetch_add(1, Ordering::Relaxed) % ADMISSION_LANE_COUNT
+    }
+
+    std::thread_local! {
+        static LANE: usize = next_lane();
+    }
+
+    match LANE.try_with(|lane| *lane) {
+        Ok(lane) => lane,
+        Err(_) => next_lane(),
     }
 }
+
+fn admission_lane_lock(lane: &AdmissionLane) -> std::sync::MutexGuard<'_, usize> {
+    match lane.0.lock() {
+        Ok(count) => count,
+        Err(poisoned) => poisoned.into_inner(),
+    }
+}
+
+struct Admission {
+    lane: &'static AdmissionLane,
+}
+
+impl Admission {
+    fn enter() -> StatusResult<Self> {
+        let lane = ADMISSION_LANES
+            .get(preferred_lane())
+            .ok_or(Q_PERIAPT_ERR_INTERNAL)?;
+
+        {
+            let mut count = admission_lane_lock(lane);
+            if *count < ADMISSION_LANE_CAPACITY {
+                *count = count.saturating_add(1);
+                return Ok(Self { lane });
+            }
+        }
+
+        Self::enter_slow()
+    }
+
+    // Never reject on a local count. Lock in array order after dropping
+    // the fast guard, so a full snapshot has one linearization point.
+    #[cold]
+    fn enter_slow() -> StatusResult<Self> {
+        let mut counts = ADMISSION_LANES.each_ref().map(admission_lane_lock);
+
+        for (lane, count) in ADMISSION_LANES.iter().zip(counts.iter_mut()) {
+            if **count < ADMISSION_LANE_CAPACITY {
+                **count = count.saturating_add(1);
+                return Ok(Self { lane });
+            }
+        }
+
+        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
+    }
+}
+
 impl Drop for Admission {
     fn drop(&mut self) {
-        call_count().fetch_sub(1, Ordering::AcqRel);
+        let mut count = admission_lane_lock(self.lane);
+        *count = count.saturating_sub(1);
     }
+}
+
+#[cfg(test)]
+fn active_calls() -> usize {
+    let counts = ADMISSION_LANES.each_ref().map(admission_lane_lock);
+    counts
+        .iter()
+        .fold(0_usize, |total, count| total.saturating_add(**count))
 }
 
 #[derive(Clone, Copy)]
