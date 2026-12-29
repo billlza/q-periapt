@@ -2953,9 +2953,11 @@ class WindowsPackageManifestTests(unittest.TestCase):
         self.assertIn("$env:PATH =", path_binding_body)
         self.assertIn("Assert-TrustedMsvcPath", path_binding_body)
         self.assertGreaterEqual(script.count("-Cl $Cl `"), 3)
-        # Two legacy consumer links plus the SDK dynamic/static consumer loop
-        # must all use the same resolved MSVC compiler boundary.
-        self.assertEqual(3, script.count("Invoke-Checked -FilePath $Cl"))
+        # Both legacy links and both SDK language probes use the resolved cl.exe.
+        self.assertEqual(4, script.count("Invoke-Checked -FilePath $Cl"))
+        self.assertIn("Invoke-Checked -FilePath $Cl -Arguments $cppArguments", script)
+        self.assertIn('"/std:c++17", "/W4", "/WX", "/utf-8", "/MD"', script)
+        self.assertIn("Invoke-Checked -FilePath $cppExe -Arguments @()", script)
         toolchain_test = (
             self.repository_root / "artifact/windows-toolchain-tests.ps1"
         ).read_text(encoding="utf-8")

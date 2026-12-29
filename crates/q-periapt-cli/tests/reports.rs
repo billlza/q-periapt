@@ -126,6 +126,19 @@ fn sbom_rejects_the_lock_under_a_linked_parent_directory() -> std::io::Result<()
 #[cfg(windows)]
 #[test]
 fn sbom_keeps_both_files_when_windows_denies_report_replacement() -> std::io::Result<()> {
+    check_blocked_replacement(0)
+}
+
+#[cfg(windows)]
+#[test]
+fn sbom_recovers_when_only_delete_sharing_is_denied() -> std::io::Result<()> {
+    use windows_sys::Win32::Storage::FileSystem::{FILE_SHARE_READ, FILE_SHARE_WRITE};
+
+    check_blocked_replacement(FILE_SHARE_READ | FILE_SHARE_WRITE)
+}
+
+#[cfg(windows)]
+fn check_blocked_replacement(share_mode: u32) -> std::io::Result<()> {
     use std::os::windows::fs::OpenOptionsExt;
 
     let dir = tempfile::tempdir()?;
@@ -135,7 +148,7 @@ fn sbom_keeps_both_files_when_windows_denies_report_replacement() -> std::io::Re
     fs::write(&report, b"previous report")?;
     let held = fs::OpenOptions::new()
         .read(true)
-        .share_mode(0)
+        .share_mode(share_mode)
         .open(&report)?;
     let publish = || {
         cli()
@@ -153,10 +166,20 @@ fn sbom_keeps_both_files_when_windows_denies_report_replacement() -> std::io::Re
     drop(held);
     assert_eq!(fs::read(&report)?, b"previous report");
     assert_eq!(fs::read(&lock)?, VALID_LOCK.as_bytes());
+    assert_eq!(
+        fs::read_dir(dir.path())?.count(),
+        2,
+        "temporary file left after failure"
+    );
     let retry = publish()?;
     assert!(retry.status.success(), "{retry:?}");
     assert_eq!(fs::read(&report)?, sbom(&lock)?.stdout);
     assert_eq!(fs::read(&lock)?, VALID_LOCK.as_bytes());
+    assert_eq!(
+        fs::read_dir(dir.path())?.count(),
+        2,
+        "temporary file left after retry"
+    );
     Ok(())
 }
 

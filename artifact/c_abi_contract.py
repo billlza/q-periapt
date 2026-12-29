@@ -527,6 +527,30 @@ def _parse_header_declarations(text: str) -> dict[str, str]:
     return declarations
 
 
+def _unwrap_sdk_linkage(text: str) -> str:
+    """Accept the paired cbindgen C++ guards and historical C-only headers."""
+    if "__cplusplus" not in text:
+        return text
+    lines = [line.strip() for line in text.splitlines()]
+    guards = [i for i, line in enumerate(lines) if "__cplusplus" in line]
+    if len(guards) != 2:
+        _fail("SDK header requires a single pair of C++ linkage guards")
+    start, end = guards
+    before = "\n".join(lines[:start])
+    body = "\n".join(lines[start + 3:end])
+    after = "\n".join(lines[end + 3:])
+    if (
+        lines[start:start + 3] != ["#ifdef __cplusplus", 'extern "C" {', "#endif"]
+        or lines[end:end + 3] != ["#ifdef __cplusplus", "}", "#endif"]
+        or _FUNCTION_TOKEN_RE.search(before)
+        or after.strip() != "#endif"
+        or not body.strip()
+        or _DECLARATION_RE.sub("", body).strip()
+    ):
+        _fail("SDK header contains invalid C++ linkage guards or scope")
+    return "\n".join((before, body, after))
+
+
 def verify_header(contract: CAbiContract, header_path: pathlib.Path) -> None:
     """Require exact numeric macros and exact normalized function declarations."""
 
@@ -540,6 +564,7 @@ def verify_header(contract: CAbiContract, header_path: pathlib.Path) -> None:
     stripped = _without_comments(text, "C ABI header")
     expected_structs = contract.document["abi"].get("native_structs", {})
     if expected_structs:
+        stripped = _unwrap_sdk_linkage(stripped)
         # For native-by-value SDK structs, packing or conditional compilation is
         # part of the ABI. Reject unreviewed directives before checking fields.
         allowed = {

@@ -5,6 +5,7 @@ import json
 import re
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import third_party_licenses as licenses
 import wasm_sdk_package as wasm
@@ -162,6 +163,33 @@ class WasmSDKPackageTests(unittest.TestCase):
         changed["rust_workspace_sha256"] = "0" * 64
         with self.assertRaisesRegex(ValueError, "archive source differs"):
             wasm.validate_consumer_source({"sources": changed})
+
+    def test_typescript_cache_is_opt_in_for_both_offline_compiler_calls(self):
+        cache = self.root / "tool cache"
+        cache.mkdir()
+        npm = ["node", "npm-cli.js"]
+        env = {"npm_config_cache": "sdk-install-cache", "npm_config_userconfig": "empty-config"}
+        version = f"Version {wasm.TYPESCRIPT_VERSION}\n".encode()
+        for selected in (None, cache):
+            with self.subTest(cache=selected), patch.object(wasm, "run", return_value=version) as run:
+                wasm.check_typescript(npm, self.root, self.root, env, selected)
+                self.assertEqual(run.call_count, 2)
+                for call in run.call_args_list:
+                    command = call.args[0]
+                    self.assertEqual(command[:command.index("exec")], ["node", "npm-cli.js"] +
+                                     (["--cache", str(cache.resolve())] if selected else []))
+                    self.assertIn("--offline", command)
+                    self.assertIn("--ignore-scripts", command)
+                    self.assertIn(f"typescript@{wasm.TYPESCRIPT_VERSION}", command)
+                    self.assertEqual(call.kwargs["environment"], {"npm_config_userconfig": "empty-config"})
+                self.assertIn("--version", run.call_args_list[0].args[0])
+                self.assertIn("--strict", run.call_args_list[1].args[0])
+                self.assertEqual(env["npm_config_cache"], "sdk-install-cache")
+                self.assertEqual(npm, ["node", "npm-cli.js"])
+        with patch.object(wasm, "run", return_value=b"Version 0.0.0") as run:
+            with self.assertRaisesRegex(ValueError, "compiler identity"):
+                wasm.check_typescript(npm, self.root, self.root, env, cache)
+            self.assertEqual(run.call_count, 1)
 
     def test_ci_consumes_the_produced_archive_on_exact_minimum_runtime(self):
         from test_proof_to_byte_release import extract_workflow_job
