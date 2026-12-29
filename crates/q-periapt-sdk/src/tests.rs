@@ -1114,6 +1114,110 @@ fn keygen_draw_matches_the_two_reserved_segments_and_checks_quota_first() {
 }
 
 #[test]
+fn single_encapsulation_draw_matches_two_replay_draws() {
+    let owner = runtime(Limits::default());
+    let key = owner.generate_with(coins(7)).expect("key");
+    let peer = key.public_key().expect("public");
+    let mut segments = Vec::new();
+    let mut rng = coins(9);
+    let replay = owner
+        .encapsulate_with(peer, b"ctx", |out| {
+            segments.push(out.len());
+            rng(out)
+        })
+        .expect("replay");
+    assert_eq!(segments, [32, 32]);
+    assert_eq!(
+        replay.ciphertext.traditional,
+        x25519_public(&[10; 32]).expect("second segment is the scalar")
+    );
+
+    let calls = std::cell::Cell::new(0);
+    let fill = |out: &mut [u8]| {
+        calls.set(calls.get() + 1);
+        assert_eq!(out.len(), 64);
+        let (coins, scalar) = out.split_at_mut(32);
+        coins.fill(9);
+        scalar.fill(10);
+        Ok(())
+    };
+    let check = |sent: Encapsulation| {
+        assert_eq!(calls.replace(0), 1);
+        assert_eq!(sent.ciphertext.to_bytes(), replay.ciphertext.to_bytes());
+        assert!(bytes(&sent.secret).as_bytes() == bytes(&replay.secret).as_bytes());
+    };
+    for _ in 0..2 {
+        let sent = owner
+            .encapsulate_from_entropy(peer, b"ctx", fill)
+            .expect("single draw");
+        check(sent);
+    }
+    #[cfg(feature = "prepared-peer")]
+    {
+        let prepared = owner.prepare_peer(peer).expect("prepare");
+        let sent = prepared
+            .encapsulate_from_entropy(b"ctx", fill)
+            .expect("prepared single draw");
+        check(sent);
+    }
+}
+
+#[test]
+fn encapsulation_checks_admission_before_entropy_and_recovers_quota() {
+    let mut rt = runtime(Limits {
+        max_live_keys: 1,
+        max_in_flight: 1,
+    });
+    let key = rt.generate_with(coins(7)).expect("key");
+    let peer = key.public_key().expect("public").clone();
+    drop(key);
+
+    let mut draws = 0;
+    let failed = rt.encapsulate_with(&peer, b"ctx", |out| {
+        assert_eq!(out.len(), 32);
+        out.fill(0xaa);
+        draws += 1;
+        if draws == 2 {
+            Err(Error::Entropy)
+        } else {
+            Ok(())
+        }
+    });
+    assert!(matches!(failed, Err(Error::Entropy)));
+    assert_eq!(draws, 2);
+    assert_eq!(rt.state.operations.load(Ordering::Acquire), 0);
+
+    let calls = std::cell::Cell::new(0);
+    let send = |owner: &Runtime, context: &[u8]| {
+        owner
+            .encapsulate_from_entropy(&peer, context, |out| {
+                calls.set(calls.get() + 1);
+                assert_eq!(owner.state.operations.load(Ordering::Acquire), 1);
+                assert_eq!(out.len(), 64);
+                out.fill(0xaa);
+                Err(Error::Entropy)
+            })
+            .err()
+    };
+    assert_eq!(send(&rt, b"ctx"), Some(Error::Entropy));
+    assert_eq!(calls.replace(0), 1);
+    assert_eq!(rt.state.operations.load(Ordering::Acquire), 0);
+
+    let busy = rt.state.begin().expect("quota recovered");
+    assert_eq!(send(&rt, b"ctx"), Some(Error::ResourceLimit));
+    drop(busy);
+    let large = vec![0; MAX_APPLICATION_CONTEXT_BYTES + 1];
+    assert_eq!(send(&rt, &large), Some(Error::InvalidLength));
+
+    let state = Arc::get_mut(&mut rt.state).expect("sole owner");
+    state.configuration = Configuration::Disabled(state.configuration.trusted_state());
+    assert_eq!(send(&rt, b"ctx"), Some(Error::PolicyDenied));
+    rt.close();
+    assert_eq!(send(&rt, b"ctx"), Some(Error::Closed));
+    assert_eq!(calls.get(), 0);
+}
+
+#[test]
 fn entropy_failure_returns_quota_and_never_publishes_a_key_or_result() {
     let runtime = runtime(Limits {
         max_live_keys: 1,
