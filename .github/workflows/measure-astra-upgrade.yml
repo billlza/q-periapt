@@ -1,0 +1,117 @@
+name: Configured policy timing
+
+on:
+  push:
+    branches: ['performance/030-astra-policy-timing-20261229']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: configured-upgrade-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    env:
+      RUSTFLAGS: "-D warnings"
+      CARGO_NET_RETRY: "10"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: main
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+          sparse-checkout: |
+            .cargo
+            artifact
+            crates
+            ctstats
+            models
+            services
+            tests
+            bindings/c
+            research/continuity-identity-candidate
+            research/continuity-whole-kem-reference
+            research/continuity-spqr-reference
+            research/hqc-fips207-candidate
+            research/mlkem-forward-ntt/peer-sdk/sdkbench
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
+        with:
+          toolchain: 1.98.1
+      - name: Prepare identical API timing instrumentation
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^)" = "c2c77aec5212582f7ffa845f71388b7c313d2a1d"
+          test "$(git rev-parse HEAD^^)" = "8a0b2664588cdd026ac45e59f5e07f99b5a9f07d"
+          git worktree add --detach "$RUNNER_TEMP/registry-base" "8a0b2664588cdd026ac45e59f5e07f99b5a9f07d"
+          sha256sum measure-upgrade.py
+          python3 -I -S measure-upgrade.py
+          (cd "$RUNNER_TEMP/registry-base" && python3 -I -S "$GITHUB_WORKSPACE/measure-upgrade.py")
+          rustc -vV
+          lscpu
+          mkdir -p signed-results
+      - name: Run API benchmark with default providers
+        shell: bash
+        env:
+          CARGO_TARGET_DIR: ${{ github.workspace }}/target-default
+        run: |
+          set -euo pipefail
+          profile=default
+          (cd "$RUNNER_TEMP/registry-base" && CARGO_TARGET_DIR="$RUNNER_TEMP/old-default" cargo test --locked --release -p q-periapt-host-store --lib --no-run)
+          cargo test --locked --release -p q-periapt-host-store --lib --no-run
+          a=$(ls "$RUNNER_TEMP/old-default"/release/deps/q_periapt_host_store-????????????????)
+          b=$(ls "$CARGO_TARGET_DIR"/release/deps/q_periapt_host_store-????????????????)
+          sha256sum "$a" "$b" | tee "signed-results/$profile-build.txt"
+          "$a" --ignored --nocapture benchmark_upgrade
+          "$b" --ignored --nocapture benchmark_upgrade
+          for ((block=0; block<32; block++)); do
+            order=ABBA
+            if ((block % 2)); then order=BAAB; fi
+            for i in 0 1 2 3; do
+              side=${order:i:1}
+              bin=$a
+              if [[ "$side" == B ]]; then bin=$b; fi
+              "$bin" --ignored --nocapture benchmark_upgrade | grep -oE "UPGRADE,[0-9]+,[0-9]+,[0-9]+" | tee "signed-results/$profile-$block-$i-$side.csv"
+            done
+          done
+      - name: Run API benchmark with combined providers
+        shell: bash
+        env:
+          CARGO_TARGET_DIR: ${{ github.workspace }}/target-combined
+        run: |
+          set -euo pipefail
+          profile=combined
+          (cd "$RUNNER_TEMP/registry-base" && CARGO_TARGET_DIR="$RUNNER_TEMP/old-combined" cargo test --locked --release -p q-periapt-host-store --lib --no-run -p q-periapt-sdk --features q-periapt-sdk/aws-lc-sdk)
+          cargo test --locked --release -p q-periapt-host-store --lib --no-run -p q-periapt-sdk --features q-periapt-sdk/aws-lc-sdk
+          a=$(ls "$RUNNER_TEMP/old-combined"/release/deps/q_periapt_host_store-????????????????)
+          b=$(ls "$CARGO_TARGET_DIR"/release/deps/q_periapt_host_store-????????????????)
+          sha256sum "$a" "$b" | tee "signed-results/$profile-build.txt"
+          "$a" --ignored --nocapture benchmark_upgrade
+          "$b" --ignored --nocapture benchmark_upgrade
+          for ((block=0; block<32; block++)); do
+            order=ABBA
+            if ((block % 2)); then order=BAAB; fi
+            for i in 0 1 2 3; do
+              side=${order:i:1}
+              bin=$a
+              if [[ "$side" == B ]]; then bin=$b; fi
+              "$bin" --ignored --nocapture benchmark_upgrade | grep -oE "UPGRADE,[0-9]+,[0-9]+,[0-9]+" | tee "signed-results/$profile-$block-$i-$side.csv"
+            done
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: upgrade-${{ matrix.runner }}
+          path: signed-results/
+          if-no-files-found: warn
