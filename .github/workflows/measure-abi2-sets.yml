@@ -1,7 +1,7 @@
-name: ABI 2 registry read and write pressure
+name: ABI 2 registry lock comparison
 on:
   push:
-    branches: ['performance/030-registry-pressure-20261229']
+    branches: ['performance/030-registry-locks-20261229']
 permissions:
   contents: read
 env:
@@ -46,7 +46,7 @@ jobs:
       - name: Check source ancestry and record host
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD^)" = 273815c2dfbb16f8e8ea959a2f737ff8b703ecc9
+          test "$(git rev-parse HEAD^)" = 7218eaed0bcf91330f3b7c95a32d4e9632e8a705
           git diff --exit-code HEAD^ HEAD -- crates bindings artifact Cargo.lock Cargo.toml
           rustc -Vv
           lscpu
@@ -69,7 +69,7 @@ jobs:
             fuzz
             research/continuity-identity-candidate
             .github/workflows
-      - name: Verify both registry revisions and build in separate targets
+      - name: Check tree identities and build each locked release
         if: matrix.subject == 'registry'
         run: |
           set -euo pipefail
@@ -80,7 +80,10 @@ jobs:
           test "$(git -C prior rev-parse HEAD)" = d3161a94fd11c2755b494e0e35d6ed8a0af2c6e3
           export QPERIAPT_PYTHON="$(command -v python3)"
           git -C r5 worktree add --detach ../sets HEAD^
-          for d in prior r5 sets; do
+          git -C r5 worktree add --detach ../vlb HEAD^
+          git -C vlb apply --index "$GITHUB_WORKSPACE/$HARNESS/r5/vlb.patch"
+          test "$(git -C vlb write-tree)" = f1b4f39bcd85e146980973f7b79c27eebb2638ad
+          for d in prior sets vlb; do
             (
               cd "$d"
               export CARGO_TARGET_DIR="$PWD/target"
@@ -88,18 +91,19 @@ jobs:
               cargo rustc -p q-periapt-ffi --release --locked --crate-type cdylib -- -C link-arg=-Wl,-soname,libq_periapt_ffi.so.2
               cp target/release/libq_periapt_ffi_abi2.so libq_periapt_ffi.so.2
               sh artifact/python-run.sh artifact/c_abi_contract.py --platform linux --library "$PWD/libq_periapt_ffi.so.2"
-              cargo test -p q-periapt-ffi --release --locked --lib
-              cargo clippy -p q-periapt-ffi --release --locked --all-targets -- -D warnings
+              if [[ "$d" = vlb ]]; then
+                cargo test -p q-periapt-ffi --release --locked --lib
+                cargo clippy -p q-periapt-ffi --release --locked --all-targets -- -D warnings
+              fi
             )
           done
       - name: Measure public reads, writer cycles, exchanges and close
         if: matrix.subject == 'registry'
         run: |
           set -euo pipefail
-          common=(--repo r5 --lib prior="$PWD/prior/libq_periapt_ffi.so.2" --lib r5="$PWD/r5/libq_periapt_ffi.so.2" --blocks 12)
-          triad=(--repo r5 --lib prior="$PWD/prior/libq_periapt_ffi.so.2" --lib sets="$PWD/sets/libq_periapt_ffi.so.2" --lib r5="$PWD/r5/libq_periapt_ffi.so.2" --blocks 12)
-          for suite in mixed cold recovery core clash shared rotating close wide; do
-            args=("${common[@]}")
+          triad=(--repo vlb --lib prior="$PWD/prior/libq_periapt_ffi.so.2" --lib sets="$PWD/sets/libq_periapt_ffi.so.2" --lib vlb="$PWD/vlb/libq_periapt_ffi.so.2" --blocks 12)
+          for suite in mixed cold recovery shared rotating core; do
+            args=("${triad[@]}")
             scripts="$HARNESS/registry"
             kind="$suite"
             case "$suite" in
@@ -129,7 +133,7 @@ jobs:
             if [[ "$suite" == mixed ]]; then
               python3 -IB - <<'PY'
           import csv,gzip,glob
-          for role in ('prior','sets','r5'):
+          for role in ('prior','sets','vlb'):
               ns=[int(row[2]) for name in glob.glob('receipts/mixed/raw/*-'+role+'.csv.gz') for row in csv.reader(gzip.open(name,'rt')) if row[0]=='elapsed']
               assert len(ns)==49152
               print('WRITERS',role,len(ns),max(ns),sum(x>100000 for x in ns))

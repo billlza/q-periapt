@@ -1,0 +1,159 @@
+diff --git a/crates/q-periapt-ffi/src/sdk.rs b/crates/q-periapt-ffi/src/sdk.rs
+index 28744268c..e0374d01e 100644
+--- a/crates/q-periapt-ffi/src/sdk.rs
++++ b/crates/q-periapt-ffi/src/sdk.rs
+@@ -164,10 +164,10 @@ const ADMISSION_LANE_CAPACITY: usize = Q_PERIAPT_SDK_MAX_CALLS / ADMISSION_LANE_
+ const _: () = assert!(ADMISSION_LANE_COUNT * ADMISSION_LANE_CAPACITY == Q_PERIAPT_SDK_MAX_CALLS);
+ 
+ #[repr(align(128))]
+-struct AdmissionLane(std::sync::Mutex<usize>);
++struct AdmissionLane(std::sync::RwLock<usize>);
+ 
+ static ADMISSION_LANES: [AdmissionLane; ADMISSION_LANE_COUNT] =
+-    [const { AdmissionLane(std::sync::Mutex::new(0)) }; ADMISSION_LANE_COUNT];
++    [const { AdmissionLane(std::sync::RwLock::new(0)) }; ADMISSION_LANE_COUNT];
+ 
+ fn preferred_lane() -> usize {
+     static NEXT_LANE: AtomicUsize = AtomicUsize::new(0);
+@@ -186,9 +186,10 @@ fn preferred_lane() -> usize {
+     }
+ }
+ 
+-fn admission_lane_lock(lane: &AdmissionLane) -> std::sync::MutexGuard<'_, usize> {
+-    match lane.0.lock() {
+-        Ok(count) => count,
++#[inline]
++fn admission_lane_lock(lane: &AdmissionLane) -> std::sync::RwLockWriteGuard<'_, usize> {
++    match lane.0.write() {
++        Ok(guard) => guard,
+         Err(poisoned) => poisoned.into_inner(),
+     }
+ }
+diff --git a/crates/q-periapt-ffi/src/sdk/registry.rs b/crates/q-periapt-ffi/src/sdk/registry.rs
+index 99061285a..5e84c1c9e 100644
+--- a/crates/q-periapt-ffi/src/sdk/registry.rs
++++ b/crates/q-periapt-ffi/src/sdk/registry.rs
+@@ -233,7 +233,7 @@ pub(super) struct Registry<const N: usize> {
+ type KeyCacheWays = [Option<KeyCacheEntry>; 2];
+ 
+ #[repr(align(128))]
+-struct KeyCacheBucket(Mutex<KeyCacheWays>);
++struct KeyCacheBucket(RwLock<KeyCacheWays>);
+ 
+ struct KeyCacheEntry {
+     handle: u64,
+@@ -243,7 +243,7 @@ struct KeyCacheEntry {
+ impl<const N: usize> Registry<N> {
+     pub(super) const fn new() -> Self {
+         Self {
+-            key_cache: [const { KeyCacheBucket(Mutex::new([None, None])) }; 16],
++            key_cache: [const { KeyCacheBucket(RwLock::new([None, None])) }; 16],
+             table: Mutex::new(Table {
+                 key_owners: [[(0, 0); 2]; 16],
+                 next: 1,
+@@ -307,6 +307,14 @@ impl<const N: usize> Registry<N> {
+         usize::from(index)
+     }
+ 
++    #[inline]
++    fn uncached(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
++        match self.lock()?.checked_live(handle)? {
++            (Object::Key(key), _) => Ok(Arc::clone(key)),
++            _ => Err(Q_PERIAPT_ERR_CLOSED),
++        }
++    }
++
+     pub(super) fn key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
+         let index = Self::key_bucket(handle);
+ 
+@@ -323,6 +331,12 @@ impl<const N: usize> Registry<N> {
+             {
+                 return Ok(key);
+             }
++            // A full-bucket miss reads directly without evicting live leases.
++            // Never hold a bucket while acquiring the table.
++            if bucket.iter().all(Option::is_some) {
++                drop(bucket);
++                return self.uncached(handle);
++            }
+         }
+ 
+         let mut table = self.lock()?;
+@@ -335,7 +349,9 @@ impl<const N: usize> Registry<N> {
+         if let (Some(owners), Some(mut bucket)) =
+             (table.key_owners.get_mut(index), self.key_cache_lock(index))
+         {
+-            if bucket.iter().flatten().any(|entry| entry.handle == handle) {
++            if bucket.iter().all(Option::is_some)
++                || bucket.iter().flatten().any(|entry| entry.handle == handle)
++            {
+                 return Ok(key);
+             }
+ 
+@@ -355,8 +371,12 @@ impl<const N: usize> Registry<N> {
+         Ok(key)
+     }
+ 
+-    fn key_cache_lock(&self, index: usize) -> Option<MutexGuard<'_, KeyCacheWays>> {
+-        self.key_cache.get(index)?.0.lock().ok()
++    #[inline]
++    fn key_cache_lock(
++        &self,
++        index: usize,
++    ) -> Option<std::sync::RwLockWriteGuard<'_, KeyCacheWays>> {
++        self.key_cache.get(index)?.0.write().ok()
+     }
+ 
+     fn invalidate_key_cache(&self, table: &mut Table<N>, handle: u64, object: &Object) {
+diff --git a/crates/q-periapt-ffi/src/sdk/registry/tests.rs b/crates/q-periapt-ffi/src/sdk/registry/tests.rs
+index da6e5a341..1b24e9387 100644
+--- a/crates/q-periapt-ffi/src/sdk/registry/tests.rs
++++ b/crates/q-periapt-ffi/src/sdk/registry/tests.rs
+@@ -333,6 +333,47 @@ fn key_hints_are_weak_and_validate_colliding_handles_and_owners() {
+     assert_eq!(Arc::strong_count(&next), 1);
+ }
+ 
++#[test]
++fn full_bucket_preserves_both_live_keys_until_a_slot_is_invalidated() {
++    let registry = Registry::<8>::new();
++    let rt = runtime();
++    let parent = publish(&registry, 0, Object::Runtime(rt.clone()));
++    let add = || {
++        let key = Arc::new(RwLock::new(rt.generate_key().expect("key")));
++        let handle = publish(&registry, parent, Object::Key(key.clone()));
++        (handle, key)
++    };
++    let (a, first) = add();
++    let index = Registry::<8>::key_bucket(a);
++    let mut collisions = (a + 1..a + 128).filter(|&id| Registry::<8>::key_bucket(id) == index);
++    registry.lock().expect("table").next = collisions.next().expect("second");
++    let (b, second) = add();
++    registry.lock().expect("table").next = collisions.next().expect("third");
++    let (c, third) = add();
++    let cached = || {
++        let bucket = registry.key_cache_lock(index).expect("bucket");
++        bucket
++            .each_ref()
++            .map(|slot| slot.as_ref().map(|entry| entry.handle))
++    };
++    assert!(Arc::ptr_eq(&registry.key(a).expect("first"), &first));
++    assert!(Arc::ptr_eq(&registry.key(b).expect("second"), &second));
++    for _ in 0..4 {
++        assert!(Arc::ptr_eq(&registry.key(c).expect("overflow"), &third));
++        assert_eq!(cached(), [Some(b), Some(a)]);
++    }
++    registry.close(b).expect("invalidate newest");
++    assert_eq!(cached(), [Some(a), None]);
++    assert!(Arc::ptr_eq(&registry.key(c).expect("refill"), &third));
++    assert_eq!(cached(), [Some(c), Some(a)]);
++    assert!(matches!(registry.key(b), Err(Q_PERIAPT_ERR_CLOSED)));
++    registry.close(parent).expect("invalidate both");
++    assert_eq!(cached(), [None, None]);
++    for handle in [a, b, c] {
++        assert!(matches!(registry.key(handle), Err(Q_PERIAPT_ERR_CLOSED)));
++    }
++}
++
+ #[test]
+ fn key_hits_observe_table_poison_and_bucket_poison_cannot_revive_a_handle() {
+     let registry = Registry::<8>::new();
