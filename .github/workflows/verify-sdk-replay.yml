@@ -1,0 +1,49 @@
+name: Verify SDK benchmark data and report Linux sizes
+on:
+  push:
+    branches: ['performance/030-sdk-review-data-20261229']
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: research/sdk-replay
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 24bbcc514b6288e968eeece4b0ef49796faea87c
+          path: sdk
+          persist-credentials: false
+          sparse-checkout: research/sdk-jni-e2e
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 817a2bbd5fbf6da3ca8f0d3b4114956f03b49dbf
+          path: schedule
+          persist-credentials: false
+          sparse-checkout: research/sdk-external-schedule
+      - name: Fetch read-only artifact snapshots
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p data
+          gh api "repos/$GITHUB_REPOSITORY/pulls/314" --jq '.body' > data/PR314.md
+          for id in 18150905892 18150751253 18150636526 18149163171; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "data/$id.zip"
+          done
+      - name: Replay both CSV summaries for both architectures and calculate binary sizes
+        run: python3 -I research/sdk-replay/review.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: Q-Periapt-0.3.0-PR314-SDK-Evidence
+          path: evidence/
+          if-no-files-found: error
+          retention-days: 30
