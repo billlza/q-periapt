@@ -1,0 +1,384 @@
+diff --git a/crates/q-periapt-ffi/src/sdk.rs b/crates/q-periapt-ffi/src/sdk.rs
+index 840b1da87..c255537fe 100644
+--- a/crates/q-periapt-ffi/src/sdk.rs
++++ b/crates/q-periapt-ffi/src/sdk.rs
+@@ -157,14 +157,13 @@ fn map_error(error: sdk::Error) -> i32 {
+ }
+ 
+ // The preferred lane is only a hint. No call state lives in TLS, and a
+-// permit can be dropped by a different thread. No lane lock spans SDK work.
++// permit can be dropped by a different thread. No lock spans SDK work.
+ const ADMISSION_LANE_COUNT: usize = 16;
+ const ADMISSION_LANE_CAPACITY: usize = Q_PERIAPT_SDK_MAX_CALLS / ADMISSION_LANE_COUNT;
+ 
+ const _: () = assert!(ADMISSION_LANE_COUNT * ADMISSION_LANE_CAPACITY == Q_PERIAPT_SDK_MAX_CALLS);
+ 
+-// These locks always grant exclusive access. On macOS, use the same
+-// write guard on the hot path and for ordered snapshots of all lanes.
++// Each two-way cache bucket grants exclusive access.
+ #[cfg(target_os = "macos")]
+ type HotLock<T> = std::sync::RwLock<T>;
+ 
+@@ -190,12 +189,6 @@ fn exclusive<T>(lock: &HotLock<T>) -> std::sync::LockResult<HotGuard<'_, T>> {
+     }
+ }
+ 
+-#[repr(align(128))]
+-struct AdmissionLane(HotLock<usize>);
+-
+-static ADMISSION_LANES: [AdmissionLane; ADMISSION_LANE_COUNT] =
+-    [const { AdmissionLane(HotLock::new(0)) }; ADMISSION_LANE_COUNT];
+-
+ fn preferred_lane() -> usize {
+     static NEXT_LANE: AtomicUsize = AtomicUsize::new(0);
+ 
+@@ -213,65 +206,117 @@ fn preferred_lane() -> usize {
+     }
+ }
+ 
+-#[inline]
+-fn admission_lane_lock(lane: &AdmissionLane) -> HotGuard<'_, usize> {
+-    match exclusive(&lane.0) {
+-        Ok(count) => count,
+-        Err(poisoned) => poisoned.into_inner(),
+-    }
+-}
++#[repr(align(128))]
++struct AdmissionLane(AtomicUsize);
++static ADMISSION_LANES: [AdmissionLane; ADMISSION_LANE_COUNT] =
++    [const { AdmissionLane(AtomicUsize::new(0)) }; ADMISSION_LANE_COUNT];
++
++const ADMISSION_FROZEN: usize = ADMISSION_LANE_CAPACITY.next_power_of_two() << 1;
++const ADMISSION_COUNT_MASK: usize = !ADMISSION_FROZEN;
++const _: () = assert!(ADMISSION_LANE_CAPACITY < ADMISSION_FROZEN);
++static ADMISSION_SLOW_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+ 
+ struct Admission {
+     lane: &'static AdmissionLane,
+ }
++// Successful changes of lane counts and the saturation snapshot share a
++// single order. In particular a release on one lane must remain ordered
++// before a later acquisition on another, even while the lanes are frozen.
++// Failed probes only supply hints for another checked compare-exchange.
++struct AdmissionThaw;
++
++impl Drop for AdmissionThaw {
++    fn drop(&mut self) {
++        for lane in &ADMISSION_LANES {
++            lane.0.fetch_and(ADMISSION_COUNT_MASK, Ordering::SeqCst);
++        }
++    }
++}
+ 
+ impl Admission {
++    #[inline]
+     fn enter() -> StatusResult<Self> {
+         let lane = ADMISSION_LANES
+             .get(preferred_lane())
+             .ok_or(Q_PERIAPT_ERR_INTERNAL)?;
+-
++        match lane
++            .0
++            .compare_exchange(0, 1, Ordering::SeqCst, Ordering::Relaxed)
+         {
+-            let mut count = admission_lane_lock(lane);
+-            if *count < ADMISSION_LANE_CAPACITY {
+-                *count = count.saturating_add(1);
++            Ok(_) => Ok(Self { lane }),
++            Err(observed) => Self::enter_contended(lane, observed),
++        }
++    }
++
++    #[cold]
++    fn enter_contended(lane: &'static AdmissionLane, mut observed: usize) -> StatusResult<Self> {
++        for _ in 0..4 {
++            if observed >= ADMISSION_LANE_CAPACITY {
++                break;
++            }
++            match lane.0.compare_exchange(
++                observed,
++                observed + 1,
++                Ordering::SeqCst,
++                Ordering::Relaxed,
++            ) {
++                Ok(_) => return Ok(Self { lane }),
++                Err(current) => observed = current,
++            }
++        }
++        for lane in &ADMISSION_LANES {
++            if lane
++                .0
++                .compare_exchange(0, 1, Ordering::SeqCst, Ordering::Relaxed)
++                .is_ok()
++            {
+                 return Ok(Self { lane });
+             }
+         }
+-
+         Self::enter_slow()
+     }
+ 
+-    // Never reject on a local count. Lock in array order after dropping
+-    // the fast guard, so a full snapshot has one linearization point.
+     #[cold]
++    #[inline(never)]
+     fn enter_slow() -> StatusResult<Self> {
+-        let mut counts = ADMISSION_LANES.each_ref().map(admission_lane_lock);
++        let _lock = ADMISSION_SLOW_LOCK
++            .lock()
++            .unwrap_or_else(std::sync::PoisonError::into_inner);
++        // Reverse drop order guarantees thaw before unlocking.
++        let _thaw = AdmissionThaw;
++        for lane in &ADMISSION_LANES {
++            lane.0.fetch_or(ADMISSION_FROZEN, Ordering::SeqCst);
++        }
+ 
+-        for (lane, count) in ADMISSION_LANES.iter().zip(counts.iter_mut()) {
+-            if **count < ADMISSION_LANE_CAPACITY {
+-                **count = count.saturating_add(1);
++        // All increments are now excluded. Drops can only decrease counts.
++        for lane in &ADMISSION_LANES {
++            let count = lane.0.load(Ordering::SeqCst) & ADMISSION_COUNT_MASK;
++            if count < ADMISSION_LANE_CAPACITY {
++                // This increment is the slow-path success linearization point.
++                lane.0.fetch_add(1, Ordering::SeqCst);
+                 return Ok(Self { lane });
+             }
+         }
+-
++        // Every lane was full at its rescan, hence all were full when
++        // the final lane was frozen. Failure linearizes at that freeze.
+         Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
+     }
+ }
+ 
+ impl Drop for Admission {
++    #[inline]
+     fn drop(&mut self) {
+-        let mut count = admission_lane_lock(self.lane);
+-        *count = count.saturating_sub(1);
++        // Subtraction preserves the freeze bit and linearizes release.
++        self.lane.0.fetch_sub(1, Ordering::SeqCst);
+     }
+ }
+ 
+ #[cfg(test)]
+ fn active_calls() -> usize {
+-    let counts = ADMISSION_LANES.each_ref().map(admission_lane_lock);
+-    counts
++    ADMISSION_LANES
+         .iter()
+-        .fold(0_usize, |total, count| total.saturating_add(**count))
++        .map(|lane| lane.0.load(Ordering::Relaxed) & ADMISSION_COUNT_MASK)
++        .sum()
+ }
+ 
+ #[derive(Clone, Copy)]
+@@ -741,6 +786,8 @@ pub unsafe extern "C" fn q_periapt_sdk_key_generate(handle: u64, out_key: *mut u
+     unsafe {
+         execute([], [(output, 8)], || {
+             let runtime = runtime(handle)?;
++            #[cfg(target_os = "linux")]
++            let _writing = Generation::start();
+             let mut slot = owner_registry().reserve(handle)?;
+             let key = runtime.generate_key().map_err(map_error)?;
+             slot.install(Object::Key(Arc::new(RwLock::new(key))))?;
+@@ -750,6 +797,54 @@ pub unsafe extern "C" fn q_periapt_sdk_key_generate(handle: u64, out_key: *mut u
+     }
+ }
+ 
++#[cfg(target_os = "linux")]
++#[repr(align(128))]
++struct WriterCount(AtomicUsize);
++#[cfg(target_os = "linux")]
++static ACTIVE_WRITERS: WriterCount = WriterCount(AtomicUsize::new(0));
++#[cfg(target_os = "linux")]
++std::thread_local! {
++    static CONTENDED_READS: std::cell::Cell<u16> = const { std::cell::Cell::new(0) };
++}
++
++#[cfg(target_os = "linux")]
++#[must_use]
++struct Generation(());
++#[cfg(target_os = "linux")]
++impl Generation {
++    #[inline]
++    fn start() -> Self {
++        // Admission bounds the number of concurrent writers to 64.
++        ACTIVE_WRITERS.0.fetch_add(1, Ordering::Relaxed);
++        Self(())
++    }
++}
++#[cfg(target_os = "linux")]
++impl Drop for Generation {
++    #[inline]
++    fn drop(&mut self) {
++        ACTIVE_WRITERS.0.fetch_sub(1, Ordering::Relaxed);
++    }
++}
++
++#[cfg(target_os = "linux")]
++#[inline]
++fn after_public_read() {
++    // Scheduling hint only. Callers must have released all guards.
++    if ACTIVE_WRITERS.0.load(Ordering::Relaxed) == 0 {
++        return;
++    }
++    // TLS may be unavailable during thread teardown.
++    let should_yield = CONTENDED_READS.try_with(|reads| {
++        let next = reads.get().wrapping_add(1) & 511;
++        reads.set(next);
++        next == 0
++    });
++    if matches!(should_yield, Ok(true)) {
++        std::thread::yield_now();
++    }
++}
++
+ /// Export only the key's canonical public bytes (1216 bytes).
+ /// # Safety
+ /// `output` is a valid writable region of exactly the published public-key size.
+@@ -760,7 +855,7 @@ pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptO
+     // partitions that range into disjoint, exhaustive spans, so the offset
+     // cannot wrap. Both writes use OutBuf without borrowing or reading the
+     // potentially uninitialized destination.
+-    unsafe {
++    let status = unsafe {
+         execute_with_mode(
+             [],
+             [(output, Q_PERIAPT_SDK_PUBLIC_KEY_LEN)],
+@@ -786,7 +881,12 @@ pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptO
+                 write(suffix, traditional)
+             },
+         )
++    };
++    #[cfg(target_os = "linux")]
++    if status == Q_PERIAPT_OK {
++        after_public_read();
+     }
++    status
+ }
+ 
+ /// Encapsulate with fresh platform randomness, returning ciphertext and a secret owner.
+diff --git a/crates/q-periapt-ffi/src/sdk/tests.rs b/crates/q-periapt-ffi/src/sdk/tests.rs
+index ab8e0f016..4629a068d 100644
+--- a/crates/q-periapt-ffi/src/sdk/tests.rs
++++ b/crates/q-periapt-ffi/src/sdk/tests.rs
+@@ -950,3 +950,117 @@ fn key_public_matches_sdk_on_odd_address_and_wipes_on_closed_rejection() {
+     // contents without touching either adjacent canary.
+     check_export(Q_PERIAPT_ERR_CLOSED, &[0; sdk::PUBLIC_KEY_LEN]);
+ }
++
++#[test]
++fn frozen_lanes_preserve_a_remote_release_and_lend_the_last_permit() {
++    let _tests = TESTS.lock().expect("serial test guard");
++    assert_eq!(active_calls(), 0);
++    let preferred = ADMISSION_LANES
++        .get(preferred_lane())
++        .expect("preferred lane");
++    let mut held: Vec<_> = (0..Q_PERIAPT_SDK_MAX_CALLS)
++        .map(|_| Admission::enter().expect("fill all lanes"))
++        .collect();
++    assert!(matches!(
++        Admission::enter(),
++        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
++    ));
++    assert!(ADMISSION_LANES
++        .iter()
++        .all(|lane| lane.0.load(Ordering::Acquire) == ADMISSION_LANE_CAPACITY));
++
++    let pos = held
++        .iter()
++        .position(|call| !std::ptr::eq(call.lane, preferred))
++        .expect("different lane");
++    let borrowed = held.swap_remove(pos);
++    let donor = borrowed.lane;
++    assert!(!std::ptr::eq(donor, preferred));
++    let (tx, rx) = std::sync::mpsc::channel();
++    let slow = ADMISSION_SLOW_LOCK.lock().expect("slow path");
++    let thaw = AdmissionThaw;
++    for lane in &ADMISSION_LANES {
++        lane.0.fetch_or(ADMISSION_FROZEN, Ordering::AcqRel);
++    }
++    let worker = std::thread::spawn(move || {
++        drop(borrowed);
++        let _ = tx.send(());
++    });
++    let released = rx.recv_timeout(std::time::Duration::from_secs(5));
++    let frozen_count = donor.0.load(Ordering::Acquire);
++    let total = active_calls();
++    drop(thaw);
++    drop(slow);
++    worker.join().expect("remote permit drop");
++    released.expect("release progresses while all lanes are frozen");
++    assert_eq!(
++        frozen_count,
++        ADMISSION_FROZEN | (ADMISSION_LANE_CAPACITY - 1)
++    );
++    assert_eq!(total, Q_PERIAPT_SDK_MAX_CALLS - 1);
++
++    let replacement = Admission::enter().expect("borrow only free permit");
++    assert!(std::ptr::eq(replacement.lane, donor));
++    assert!(matches!(
++        Admission::enter_slow(),
++        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
++    ));
++    drop(replacement);
++    drop(held);
++    assert!(ADMISSION_LANES
++        .iter()
++        .all(|lane| lane.0.load(Ordering::Acquire) == 0));
++}
++
++#[test]
++fn migrating_permits_never_reject_the_remaining_call() {
++    let _tests = TESTS.lock().expect("serial test guard");
++    const WORKERS: usize = 8;
++    const ROUNDS: usize = 128;
++    let enter = || Admission::enter().expect("a permit must be free");
++    let fixed: Vec<_> = (0..Q_PERIAPT_SDK_MAX_CALLS - WORKERS - 1)
++        .map(|_| enter())
++        .collect();
++    let initial: Vec<_> = (0..WORKERS).map(|_| enter()).collect();
++    let start = std::sync::Barrier::new(WORKERS + 1);
++    let moving = std::thread::scope(|scope| {
++        let (mut senders, receivers): (Vec<_>, Vec<_>) = (0..WORKERS)
++            .map(|_| std::sync::mpsc::sync_channel::<Admission>(1))
++            .unzip();
++        senders.rotate_left(1);
++        let workers: Vec<_> = senders
++            .into_iter()
++            .zip(receivers)
++            .zip(initial)
++            .map(|((tx, rx), mut held)| {
++                let gate = &start;
++                scope.spawn(move || {
++                    gate.wait();
++                    for _ in 0..ROUNDS {
++                        tx.send(held).expect("transfer permit");
++                        drop(rx.recv().expect("permit from previous worker"));
++                        held = enter();
++                    }
++                    held
++                })
++            })
++            .collect();
++
++        // Transfers preserve the total. Each worker drops before reacquiring,
++        // so at most 63 permits exist outside this one synchronous probe.
++        start.wait();
++        for _ in 0..ROUNDS {
++            drop(enter());
++        }
++        workers
++            .into_iter()
++            .map(|worker| worker.join().expect("permit migration"))
++            .collect::<Vec<_>>()
++    });
++    let last = enter();
++    assert!(matches!(
++        Admission::enter(),
++        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
++    ));
++    drop((fixed, moving, last));
++}
