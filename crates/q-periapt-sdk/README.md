@@ -285,3 +285,23 @@ bytes from the platform CSPRNG. The first 64 are the ML-KEM seed and the last
 32 are the X25519 input. The temporary buffer is wiped on exit, including
 errors. There is no random-byte pool or key pre-generation. The sealed replay
 format retains the same two disjoint segments.
+
+## Opt-in Arm SHA3 for policy verification
+
+**Development source only.** The published `0.2.1` release predates this feature.
+
+Build `q-periapt-sdk` or `q-periapt-ffi` with `--features arm-sha3-policy`
+to request upstream SHA3 assembly support for the default `fips204` ML-DSA
+verifier. This opt-in applies only to little-endian AArch64 macOS and
+GNU/Linux targets and is inert elsewhere. Provider selection and CPU
+admission remain unchanged.
+
+Upstream `keccak` checks CPU support at runtime and retains its portable
+fallback. When enabled, `aws-lc-policy` still takes precedence for SDK
+verification. On supported targets, Cargo unifies the `asm` feature of
+`sha3` 0.10.9 across consumers, including ordinary `fips204` users such
+as legacy FFI verification.
+
+Neither hardware-path use nor a speedup is guaranteed.
+Qualify each native target with policy signature and differential tests
+and matched full SDK timings with identical provider identities.

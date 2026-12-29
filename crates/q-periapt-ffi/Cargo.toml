@@ -19,7 +19,9 @@ name = "q_periapt_ffi_abi2"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [features]
-# Forward only the owned SDK providers. The legacy decision/keypair ABI is independent.
+# Provider choices apply only to the owned SDK, not the legacy decision/keypair ABI.
+# Cargo can still unify sha3 0.10.9's asm feature for legacy fips204 verification.
+arm-sha3-policy = ["q-periapt-sdk/arm-sha3-policy"]
 aws-lc-policy = ["q-periapt-sdk/aws-lc-policy"]
 aws-lc-x25519 = ["q-periapt-sdk/aws-lc-x25519"]
 aws-lc-sdk = ["aws-lc-policy", "aws-lc-x25519"]

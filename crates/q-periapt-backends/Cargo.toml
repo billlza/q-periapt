@@ -14,6 +14,7 @@ readme = "README.md"
 workspace = true
 
 [features]
+arm-sha3-policy = ["dep:sha3-010"]
 aws-lc-policy = ["dep:aws-lc-rs"]
 aws-lc-x25519 = ["dep:aws-lc-rs"]
 portable-one-shot = ["q-periapt-mlkem-native-sys/portable-one-shot"]
@@ -62,6 +63,18 @@ fips205 = { version = "0.5.0", optional = true }
 # (both already at their latest releases) require rand_core ^0.6.4. rand_core 0.10
 # reshaped the RngCore trait entirely, so the shim cannot implement both.
 rand_core = { version = "0.6", default-features = false, optional = true }
+
+# Unify features with fips204's existing sha3 0.10.9 dependency.
+# Cargo shares these features with other target consumers of that package,
+# and keccak/asm with consumers of the same keccak version. The separate
+# sha3 0.12 dependency is unchanged. Upstream checks SHA3 support at runtime
+# and retains its portable fallback; no global CPU features are required.
+[target.'cfg(all(target_arch = "aarch64", target_endian = "little", any(target_os = "macos", all(target_os = "linux", target_env = "gnu"))))'.dependencies.sha3-010]
+package = "sha3"
+version = "=0.10.9"
+optional = true
+default-features = false
+features = ["zeroize", "asm"]
 
 [dev-dependencies]
 # End-to-end hybrid KEM tests exercise the real backends through q-periapt-kem.
