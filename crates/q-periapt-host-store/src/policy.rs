@@ -266,19 +266,20 @@ impl PolicyStore {
             // fixed pin byte-for-byte, or recovery admission verified the
             // current root against the original trust and signed history.
             // Reuse only this open's verified image, never just its state.
-            if image.policy != policy || image.signature != signature {
+            if image.policy != policy {
+                // Different bytes require a strict upgrade. The owner verifies
+                // them in replace_policy before the write transaction begins.
+                store.replace_policy(image.state, policy, signature)?;
+            } else if image.signature != signature {
+                // Authenticate a re-signature without replacing the stored one.
                 let active = store.active.as_ref().ok_or(StoreError::Closed)?;
-                let previous = active.owner.trusted_state();
-                let requested = Runtime::from_signed_policy(
+                let _verified = Runtime::from_signed_policy(
                     policy,
                     signature,
                     &active.root,
-                    Some(&previous),
+                    Some(&image.state),
                     limits,
                 )?;
-                if requested.trusted_state() != previous {
-                    store.replace_policy(previous, policy, signature)?;
-                }
             }
         }
         Ok(store)

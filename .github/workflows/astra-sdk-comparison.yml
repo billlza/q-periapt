@@ -1,0 +1,221 @@
+name: SDK integration on three platforms
+
+on:
+  push:
+    branches: ['performance/030-astra-combined-checks-20261229']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: combined-api-sdk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04-arm, ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    env:
+      RUSTFLAGS: "-D warnings"
+      CARGO_NET_RETRY: "10"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: main
+        with:
+          persist-credentials: false
+          fetch-depth: 3
+          sparse-checkout: |
+            .cargo
+            artifact
+            crates
+            ctstats
+            models
+            services
+            tests
+            bindings/c
+            research/continuity-identity-candidate
+            research/continuity-whole-kem-reference
+            research/continuity-spqr-reference
+            research/hqc-fips207-candidate
+            research/mlkem-forward-ntt/peer-sdk/sdkbench
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
+        with:
+          toolchain: 1.98.1
+          components: rustfmt, clippy
+      - name: Test the owned providers and host policy lifecycle
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo test --locked --release -p q-periapt-core -p q-periapt-sdk --lib
+          cargo test --locked --release -p q-periapt-sdk -p q-periapt-ffi -p q-periapt-host-store \
+            --features q-periapt-sdk/aws-lc-sdk,q-periapt-ffi/aws-lc-sdk,q-periapt-sdk/parallel-keygen,q-periapt-ffi/arm-sha3-policy --lib
+      - name: Test Arm SHA3 policy forwarding and differential verification
+        if: ${{ matrix.runner == 'ubuntu-24.04-arm' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          graph=(cargo tree --locked -p q-periapt-ffi -e features -i keccak@0.1.6)
+          apple=$("${graph[@]}" --target aarch64-apple-darwin --features arm-sha3-policy)
+          native=$("${graph[@]}" --features arm-sha3-policy)
+          apple_default=$("${graph[@]}" --target aarch64-apple-darwin)
+          asm='keccak feature "asm"'
+          [[ "$apple" == *"$asm"* ]]
+          [[ -n "$native" && "$native" != *"$asm"* ]]
+          [[ -n "$apple_default" && "$apple_default" != *"$asm"* ]]
+          cargo test --locked --release -p q-periapt-backends -p q-periapt-sdk -p q-periapt-ffi \
+            --features q-periapt-ffi/arm-sha3-policy --lib --tests
+      - name: Run the API regression tests and Clippy on the combined sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD^2)" = "f573d544513f9b1e58c34ab78f2527998d694882"
+          mkdir signed-results
+          rustc -vV
+          uname -m
+          if [[ "$RUNNER_OS" == "macOS" ]]; then sysctl -n machdep.cpu.brand_string; else lscpu; fi
+          cargo test --locked --release -p q-periapt-sdk --lib --features parallel-keygen,arm-sha3-policy
+          cargo clippy --release --locked -p q-periapt-sdk --all-targets --features parallel-keygen,arm-sha3-policy -- -D warnings
+          cargo test --locked --release -p q-periapt-sdk --lib --features parallel-keygen,arm-sha3-policy,aws-lc-sdk,prepared-peer,sealed-operations
+      - name: Run API single-key benchmark inside and outside the pool
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I -S "$GITHUB_WORKSPACE/timing.py"
+          cargo fmt -p q-periapt-sdk
+          cargo test --locked --release -p q-periapt-sdk --lib --features parallel-keygen,arm-sha3-policy local_keygen_abba_8a0b2664 -- --ignored --nocapture --test-threads=1 2>&1 | tee "$GITHUB_WORKSPACE/signed-results/default.txt"
+          cargo test --locked --release -p q-periapt-sdk --lib --features parallel-keygen,arm-sha3-policy,aws-lc-sdk local_keygen_abba_8a0b2664 -- --ignored --nocapture --test-threads=1 2>&1 | tee "$GITHUB_WORKSPACE/signed-results/combined.txt"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: single-key-${{ matrix.runner }}
+          path: signed-results/
+          if-no-files-found: warn
+
+  registry:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    env:
+      RUSTFLAGS: "-D warnings"
+      CARGO_NET_RETRY: "10"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        env:
+          GIT_CONFIG_COUNT: "1"
+          GIT_CONFIG_KEY_0: init.defaultBranch
+          GIT_CONFIG_VALUE_0: main
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout: |
+            .cargo
+            artifact
+            crates
+            ctstats
+            models
+            services
+            tests
+            bindings/c
+            research/continuity-identity-candidate
+            research/continuity-whole-kem-reference
+            research/continuity-spqr-reference
+            research/hqc-fips207-candidate
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c # canonical 1.98.1
+        with:
+          toolchain: 1.98.1
+      - name: Build the same ABI workload against the PR base and merge
+        shell: bash
+        env:
+          BASE: 8a0b2664588cdd026ac45e59f5e07f99b5a9f07d
+          HEAD_SHA: f573d544513f9b1e58c34ab78f2527998d694882
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git rev-parse HEAD^1)" = "$BASE"
+          test "$(git rev-parse HEAD^2)" = "$HEAD_SHA"
+          mkdir -p registry-results
+          base_dir="$RUNNER_TEMP/registry-base"
+          git worktree add --detach "$base_dir" "$BASE"
+          example=crates/q-periapt-ffi/examples/sdk_registry_perf.rs
+          cp "$example" "$base_dir/$example"
+          cmp "$example" "$base_dir/$example"
+          {
+            printf 'A=%s\nB=%s\nhead=%s\n' "$BASE" "$GITHUB_SHA" "$HEAD_SHA"
+            rustc -vV
+            lscpu
+            sha256sum "$example"
+          } > registry-results/build.txt
+          for tree in "$base_dir" "$GITHUB_WORKSPACE"; do
+            (cd "$tree" && cargo build --locked --release -p q-periapt-ffi --example sdk_registry_perf)
+          done
+      - name: Collect balanced ABI timings without a wall-clock threshold
+        shell: bash
+        run: |
+          set -euo pipefail
+          program=target/release/examples/sdk_registry_perf
+          a="$RUNNER_TEMP/registry-base/$program"
+          b="$GITHUB_WORKSPACE/$program"
+          sha256sum "$a" "$b" >> registry-results/build.txt
+          "$a" > /dev/null
+          "$b" > /dev/null
+          for ((block=0; block<32; block++)); do
+            order=ABBA
+            if ((block % 2)); then order=BAAB; fi
+            for i in 0 1 2 3; do
+              side=${order:i:1}
+              bin=$a
+              if [[ "$side" == B ]]; then bin=$b; fi
+              "$bin" > "registry-results/$block-$i-$side.tsv"
+            done
+          done
+      - name: Report per-operation medians and paired elapsed reductions
+        shell: bash
+        run: |
+          sh artifact/python-run.sh - <<'PY' | tee registry-results/paired.txt
+          from pathlib import Path
+          import csv, statistics as st
+          p=Path("registry-results");N=32
+          blocks=[]
+          for k in range(N):
+              order='ABBA' if k%2==0 else 'BAAB'
+              group=[]
+              for i,side in enumerate(order):
+                  with (p/f'{k}-{i}-{side}.tsv').open() as f:
+                      rows=list(csv.DictReader(f,delimiter='\t'))
+                  assert len(rows)==8 and [int(x["children"]) for x in rows]==[0,1,2,16,128,512,1023,1]
+                  case={}
+                  for r in rows:
+                      n=int(r['children'])
+                      assert int(r['repeats'])==(16 if n<=2 else 1)
+                      assert int(r['public_reads'])==(2048*int(r['repeats']) if r['layout']=='dense' and n in (1,128,1023) else 0)
+                      for m in ('parent_close_ns','child_close_ns','generate_ns','public_ns'):
+                          val=int(r[m])
+                          if m=='public_ns' and not int(r['public_reads']):continue
+                          if m in ('child_close_ns','generate_ns') and (n==0 or r['layout']=='sparse'):continue
+                          assert val>0
+                          case[(r['layout'],n,m)]=val/int(r['public_reads'] if m=='public_ns' else r['repeats'])
+                  group.append(case)
+              blocks.append([group[i] for i in ([0,3,1,2] if k%2==0 else [1,2,0,3])])
+          med=st.median
+          for key in blocks[0][0]:
+              a=[x[key] for b in blocks for x in b[:2]]; b=[x[key] for b in blocks for x in b[2:]]
+              d=[100*(1-sum(b[k:k+2])/sum(a[k:k+2])) for k in range(0,2*N,2)]
+              q=lambda x:st.quantiles(x,n=100,method='inclusive')[94]
+              print('%s %4d %-16s %11.2f %11.2f | %6.2f%%   %6.2f%%   %6.2f%% | %2d/%d | p95 %8.1f %8.1f'%(*key,med(a),med(b),med(d),med(d[::2]),med(d[1::2]),sum(x>0 for x in d),N,q(a),q(b)))
+          PY
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: sdk-registry-${{ matrix.runner }}
+          path: registry-results/
+          if-no-files-found: warn

@@ -4,7 +4,9 @@ on:
   pull_request:
     paths:
       - .github/workflows/signed-sdk.yml
+      - Cargo.lock
       - crates/q-periapt-sdk/**
+      - crates/q-periapt-backends/Cargo.toml
       - crates/q-periapt-backends/src/aws_lc.rs
       - crates/q-periapt-backends/src/mldsa.rs
       - crates/q-periapt-core/src/lib.rs
@@ -64,6 +66,21 @@ jobs:
           cargo test --locked --release -p q-periapt-core -p q-periapt-sdk --lib
           cargo test --locked --release -p q-periapt-sdk -p q-periapt-ffi -p q-periapt-host-store \
             --features q-periapt-sdk/aws-lc-sdk,q-periapt-ffi/aws-lc-sdk --lib
+      - name: Test Arm SHA3 policy forwarding and differential verification
+        if: ${{ matrix.runner == 'ubuntu-24.04-arm' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          graph=(cargo tree --locked -p q-periapt-ffi -e features -i keccak@0.1.6)
+          apple=$("${graph[@]}" --target aarch64-apple-darwin --features arm-sha3-policy)
+          native=$("${graph[@]}" --features arm-sha3-policy)
+          apple_default=$("${graph[@]}" --target aarch64-apple-darwin)
+          asm='keccak feature "asm"'
+          [[ "$apple" == *"$asm"* ]]
+          [[ -n "$native" && "$native" != *"$asm"* ]]
+          [[ -n "$apple_default" && "$apple_default" != *"$asm"* ]]
+          cargo test --locked --release -p q-periapt-backends -p q-periapt-sdk -p q-periapt-ffi \
+            --features q-periapt-ffi/arm-sha3-policy --lib --tests
       - name: Compare matched signed operations and replay all records
         shell: bash
         env:

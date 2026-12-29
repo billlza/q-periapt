@@ -2030,3 +2030,100 @@ fn prepared_root_supports_independent_concurrent_verification() -> Result<(), Er
     });
     Ok(())
 }
+
+#[cfg(feature = "parallel-keygen")]
+mod parallel_keygen_checks {
+    use super::*;
+
+    fn workers() -> rayon::ThreadPool {
+        rayon::ThreadPoolBuilder::new()
+            .num_threads(2)
+            .build()
+            .expect("keygen workers")
+    }
+
+    #[test]
+    fn deterministic_material_matches_serial() {
+        let pool = workers();
+        let owner = runtime(Limits {
+            max_live_keys: 2,
+            max_in_flight: 1,
+        });
+        let fill = |out: &mut [u8]| {
+            assert_eq!(out.len(), 96);
+            for (byte, value) in out.iter_mut().zip(0_u8..96) {
+                *byte = value;
+            }
+            Ok(())
+        };
+        let serial = owner.generate_from_entropy(fill).expect("serial");
+        let parallel = pool
+            .install(|| owner.generate_parallel_from_entropy(&pool, fill))
+            .expect("parallel");
+        let public = serial.public_key().expect("open").to_bytes();
+        assert!(public == parallel.public_key().expect("open").to_bytes());
+        let a = expert::export_expanded(&serial).expect("serial test key");
+        let b = expert::export_expanded(&parallel).expect("parallel test key");
+        assert!(a.as_bytes() == b.as_bytes());
+    }
+
+    #[test]
+    fn admission_precedes_entropy_and_leases_recover() {
+        let pool = workers();
+        let owner = runtime(Limits {
+            max_live_keys: 1,
+            max_in_flight: 1,
+        });
+        let mut draws = 0;
+        let mut fill = |out: &mut [u8]| {
+            draws += 1;
+            assert_eq!(out.len(), 96);
+            out.fill(8);
+            Ok(())
+        };
+        {
+            let _busy = owner.state.begin().expect("occupy operation quota");
+            let denied = owner.generate_parallel_from_entropy(&pool, &mut fill);
+            assert!(matches!(denied, Err(Error::ResourceLimit)));
+        }
+        let failed = owner.generate_parallel_from_entropy(&pool, |_| Err(Error::Entropy));
+        assert!(matches!(failed, Err(Error::Entropy)));
+        {
+            let _live = owner
+                .generate_parallel_from_entropy(&pool, &mut fill)
+                .expect("both quotas released after failure");
+            let denied = owner.generate_parallel_from_entropy(&pool, &mut fill);
+            assert!(matches!(denied, Err(Error::ResourceLimit)));
+            assert!(matches!(
+                owner.generate_key_parallel(&pool),
+                Err(Error::ResourceLimit)
+            ));
+        }
+        let _next = owner
+            .generate_from_entropy(fill)
+            .expect("key lease released");
+        assert_eq!(draws, 2);
+    }
+}
+
+#[test]
+fn public_key_wire_parts_match_canonical_encoding_at_1184() {
+    let mut wire = [0_u8; PUBLIC_KEY_LEN];
+    for (byte, value) in wire.iter_mut().zip((0_u8..=u8::MAX).cycle()) {
+        *byte = value;
+    }
+
+    let key = PublicKey::from_bytes(&wire).expect("exact public key length");
+    let canonical = key.to_bytes();
+    assert_eq!(canonical, wire);
+
+    // Pin the published split independently of the borrowed representation.
+    // The four bytes straddling it are 9e 9f | a0 a1.
+    let (expected_pq, expected_traditional) = canonical.split_at(1184);
+    let (pq, traditional) = key.as_wire_parts();
+    assert_eq!(pq.as_slice(), expected_pq);
+    assert_eq!(traditional.as_slice(), expected_traditional);
+    assert!(pq.ends_with(&[0x9e, 0x9f]));
+    assert!(traditional.starts_with(&[0xa0, 0xa1]));
+}
+
