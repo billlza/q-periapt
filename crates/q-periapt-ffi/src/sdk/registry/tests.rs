@@ -34,6 +34,10 @@ fn child_drain_allows_explicit_close_and_slot_reuse_while_a_lease_is_held() {
     let sibling = publish(&registry, survivor, key(&other));
     let explicit = publish(&registry, parent, key(&owner));
     let last = publish(&registry, parent, key(&owner));
+    // Hold a valid external lease so a stale weak entry could still upgrade
+    // while the closer is blocked on the first child.
+    let retained = registry.key(last).expect("warm child");
+    let retained_sibling = registry.key(sibling).expect("warm sibling");
     let mut pending = registry.reserve(parent).expect("last free slot");
     pending.install(key(&owner)).expect("install pending key");
     assert!(matches!(
@@ -63,7 +67,11 @@ fn child_drain_allows_explicit_close_and_slot_reuse_while_a_lease_is_held() {
         assert_eq!(registry.close(blocked), Err(Q_PERIAPT_ERR_CLOSED));
         assert!(matches!(registry.get(last), Err(Q_PERIAPT_ERR_CLOSED)));
         assert!(matches!(registry.key(last), Err(Q_PERIAPT_ERR_CLOSED)));
-        assert!(registry.key(sibling).is_ok());
+        assert!(Arc::ptr_eq(
+            &registry.key(sibling).expect("sibling"),
+            &retained_sibling
+        ));
+        assert!(retained.read().is_ok());
         assert_eq!(registry.close(explicit), Ok(()));
         assert_eq!(pending.publish(), Err(Q_PERIAPT_ERR_CLOSED));
         // Fill holes behind and ahead of the cursor with unrelated children.
@@ -295,4 +303,58 @@ fn allocation_and_lookup_match_a_linear_scan_through_mixed_churn() {
             .iter()
             .all(|slot| table.live_index(slot.id()).is_none()));
     }
+}
+
+#[test]
+fn key_hints_are_weak_and_validate_colliding_handles_and_owners() {
+    let registry = Registry::<8>::new();
+    let rt = runtime();
+    let parent = publish(&registry, 0, Object::Runtime(rt.clone()));
+    let make = || Arc::new(RwLock::new(rt.generate_key().expect("key")));
+    let first = make();
+    let next = make();
+    let a = publish(&registry, parent, Object::Key(first.clone()));
+    registry.lock().expect("table").next = a + 16;
+    let b = publish(&registry, parent, Object::Key(next.clone()));
+    for (handle, expected) in [(a, &first), (b, &next), (a, &first)] {
+        let lease = registry.key(handle).expect("live");
+        assert!(Arc::ptr_eq(&lease, expected));
+    }
+    assert_eq!(Arc::strong_count(&first), 2);
+    registry.close(a).expect("explicit close");
+    assert!(matches!(registry.key(a), Err(Q_PERIAPT_ERR_CLOSED)));
+    assert!(Arc::ptr_eq(&registry.key(b).expect("other"), &next));
+    assert!(matches!(registry.key(parent), Err(Q_PERIAPT_ERR_CLOSED)));
+    registry.close(parent).expect("cascade");
+    assert!(matches!(registry.key(b), Err(Q_PERIAPT_ERR_CLOSED)));
+    assert_eq!(Arc::strong_count(&next), 1);
+}
+
+#[test]
+fn key_hits_observe_table_poison_and_bucket_poison_cannot_revive_a_handle() {
+    let registry = Registry::<8>::new();
+    let rt = runtime();
+    let parent = publish(&registry, 0, Object::Runtime(rt.clone()));
+    let make = || Object::Key(Arc::new(RwLock::new(rt.generate_key().expect("key"))));
+    let a = publish(&registry, parent, make());
+    let b = publish(&registry, parent, make());
+    let held = registry.key(a).expect("lease");
+    let _other = registry.key(b).expect("warm second bucket");
+    let fail = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let _guard = registry.key_cache_lock(a).expect("warm bucket");
+        std::panic::resume_unwind(Box::new("injected bucket failure"));
+    }));
+    assert!(fail.is_err());
+    assert!(Arc::ptr_eq(
+        &registry.key(a).expect("checked lookup"),
+        &held
+    ));
+    registry.close(a).expect("close");
+    assert!(matches!(registry.key(a), Err(Q_PERIAPT_ERR_CLOSED)));
+    let fail = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let _guard = registry.lock().expect("unpoisoned table");
+        std::panic::resume_unwind(Box::new("injected registry failure"));
+    }));
+    assert!(fail.is_err());
+    assert!(matches!(registry.key(b), Err(Q_PERIAPT_ERR_INTERNAL)));
 }

@@ -6,7 +6,7 @@
 use super::{map_error, StatusResult, Q_PERIAPT_ERR_CLOSED, Q_PERIAPT_ERR_RESOURCE_LIMIT};
 use crate::Q_PERIAPT_ERR_INTERNAL;
 use q_periapt_sdk::{DerivedKey, HybridKey, PolicyUpdate, Runtime, SharedSecret};
-use std::sync::{Arc, Mutex, MutexGuard, RwLock};
+use std::sync::{Arc, Mutex, MutexGuard, RwLock, Weak};
 
 /// Cloning an entry clones a lease, never secret bytes. No backend call is made
 /// under the registry lock. Keys/secrets use shared reads and exclusive disposal.
@@ -224,10 +224,21 @@ impl<const N: usize> Table<N> {
 
 pub(super) struct Registry<const N: usize> {
     table: Mutex<Table<N>>,
+    key_cache: [KeyCacheBucket; 16],
+}
+
+#[repr(align(128))]
+struct KeyCacheBucket(Mutex<Option<KeyCacheEntry>>);
+
+struct KeyCacheEntry {
+    handle: u64,
+    parent: u64,
+    key: Weak<RwLock<HybridKey>>,
 }
 impl<const N: usize> Registry<N> {
     pub(super) const fn new() -> Self {
         Self {
+            key_cache: [const { KeyCacheBucket(Mutex::new(None)) }; 16],
             table: Mutex::new(Table {
                 next: 1,
                 search: 0,
@@ -283,9 +294,66 @@ impl<const N: usize> Registry<N> {
     // Check type and owner before cloning just the key lease. Readers still
     // acquire the key lock only after releasing the registry mutex.
     pub(super) fn key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
-        match self.lock()?.checked_live(handle)? {
-            (Object::Key(key), _) => Ok(Arc::clone(key)),
+        // Hits take only one bucket. Never wait for the table with a bucket held.
+        if let Some(bucket) = self.key_cache_lock(handle) {
+            if self.table.is_poisoned() {
+                return Err(Q_PERIAPT_ERR_INTERNAL);
+            }
+            if let Some(key) = bucket
+                .as_ref()
+                .filter(|entry| entry.handle == handle)
+                .and_then(|entry| entry.key.upgrade())
+            {
+                return Ok(key);
+            }
+        }
+
+        // Misses validate the handle and parent under the table lock. Fill
+        // before releasing it so removal cannot race a stale insertion.
+        let table = self.lock()?;
+        match table.checked_live(handle)? {
+            (Object::Key(key), parent) => {
+                if let Some(mut bucket) = self.key_cache_lock(handle) {
+                    *bucket = Some(KeyCacheEntry {
+                        handle,
+                        parent,
+                        key: Arc::downgrade(key),
+                    });
+                }
+                Ok(Arc::clone(key))
+            }
             _ => Err(Q_PERIAPT_ERR_CLOSED),
+        }
+    }
+
+    // A poisoned bucket is permanently bypassed for both reads and writes.
+    fn key_cache_lock(&self, handle: u64) -> Option<MutexGuard<'_, Option<KeyCacheEntry>>> {
+        let index = usize::try_from(handle & 15).ok()?;
+        self.key_cache.get(index)?.0.lock().ok()
+    }
+
+    // Writers hold the table first, then at most one bucket at a time.
+    // Invalidate before releasing the table. Handle IDs are never reused.
+    fn invalidate_key_cache(&self, handle: u64, object: &Object) {
+        if matches!(object, Object::Key(_)) {
+            if let Some(mut bucket) = self.key_cache_lock(handle) {
+                if bucket.as_ref().is_some_and(|entry| entry.handle == handle) {
+                    *bucket = None;
+                }
+            }
+        } else if object.is_runtime() {
+            self.invalidate_key_parent(handle);
+        }
+    }
+
+    fn invalidate_key_parent(&self, parent: u64) {
+        for bucket in &self.key_cache {
+            let Ok(mut entry) = bucket.0.lock() else {
+                continue;
+            };
+            if entry.as_ref().is_some_and(|entry| entry.parent == parent) {
+                *entry = None;
+            }
         }
     }
 
@@ -341,7 +409,9 @@ impl<const N: usize> Registry<N> {
     fn take(&self, handle: u64) -> StatusResult<Object> {
         let mut table = self.lock()?;
         let index = table.live_index(handle).ok_or(Q_PERIAPT_ERR_CLOSED)?;
-        table.take_live(index)
+        let object = table.take_live(index)?;
+        self.invalidate_key_cache(handle, &object);
+        Ok(object)
     }
     pub(super) fn close(&self, handle: u64) -> StatusResult<()> {
         let object = self.take(handle)?;
@@ -377,7 +447,12 @@ impl<const N: usize> Registry<N> {
                 };
                 let index = cursor + offset;
                 cursor = index + 1;
+                let child_handle = match table.slots.get(index) {
+                    Some(Slot::Live { id, .. }) => *id,
+                    _ => return Err(Q_PERIAPT_ERR_INTERNAL),
+                };
                 let object = table.take_live(index)?;
+                self.invalidate_key_cache(child_handle, &object);
                 (object, cursor >= table.end)
             };
             // Disposal may wait for a lease. Allow independent operations and
@@ -442,6 +517,8 @@ impl<const N: usize> Registry<N> {
                 object: Some(Object::Persistent(next)),
             },
         );
+        // Invalidate only leases belonging to the replaced parent.
+        self.invalidate_key_parent(handle);
         drop(table);
         // The old and successor wrappers share the store lease. Do not invoke
         // old Object::close here: that would close the newly committed runtime.
