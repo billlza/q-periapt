@@ -939,7 +939,10 @@ fn key_public_matches_sdk_on_odd_address_and_wipes_on_closed_rejection() {
         let status = unsafe { q_periapt_sdk_key_public(handle, out(dst)) };
         assert_eq!(status, expected_status);
         assert_eq!(dst, expected.as_slice());
-        assert!(prefix.iter().chain(suffix.iter()).all(|&byte| byte == CANARY));
+        assert!(prefix
+            .iter()
+            .chain(suffix.iter())
+            .all(|&byte| byte == CANARY));
     };
 
     check_export(0, &canonical);
