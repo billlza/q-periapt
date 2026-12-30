@@ -1,0 +1,879 @@
+diff --git a/crates/q-periapt-ffi/src/sdk.rs b/crates/q-periapt-ffi/src/sdk.rs
+--- a/crates/q-periapt-ffi/src/sdk.rs
++++ b/crates/q-periapt-ffi/src/sdk.rs
+@@ -394,418 +394,442 @@
+     unsafe { execute_with_mode(inputs, outputs, CallMode::Standard, operation) }
+ }
+ 
+-unsafe fn execute_with_mode<const I: usize, const O: usize>(
+-    inputs: [InputSpec; I],
+-    outputs: [(QPeriaptOutput, usize); O],
+-    mode: CallMode,
+-    operation: impl FnOnce() -> StatusResult<()>,
+-) -> i32 {
+-    for spec in inputs {
+-        if spec.span.len < spec.min
+-            || spec.span.len > spec.max
+-            || !region_ok(spec.span.data, spec.span.len)
+-        {
+-            return Q_PERIAPT_ERR_LENGTH;
+-        }
+-        if spec.span.len != 0 && spec.span.data.is_null() {
+-            return Q_PERIAPT_ERR_NULL;
+-        }
+-    }
+-    for (span, expected) in outputs {
+-        if span.len != expected || !region_ok(span.data, span.len) {
+-            return Q_PERIAPT_ERR_LENGTH;
+-        }
+-        if span.data.is_null() {
+-            return Q_PERIAPT_ERR_NULL;
+-        }
+-    }
+-    if outputs_alias(
+-        &inputs.map(|i| (i.span.data, i.span.len)),
+-        &outputs.map(|(o, _)| (o.data.cast_const(), o.len)),
+-    ) {
+-        return Q_PERIAPT_ERR_ALIASING;
+-    }
+-    // SAFETY: every shape and alias check succeeded; validity is the public C contract.
+-    let mut guard = unsafe { OutputGuard::new(outputs.map(|(span, _)| span)) };
+-    if !matches!(mode, CallMode::PublicKey) {
+-        guard.initialize();
+-    }
+-    let result = catch_unwind(AssertUnwindSafe(|| {
+-        let _admission = if !matches!(mode, CallMode::Activation) {
+-            Some(Admission::enter()?)
+-        } else {
+-            None
+-        };
+-        operation()
+-    }))
+-    .unwrap_or(Err(Q_PERIAPT_ERR_PANIC));
+-    match result {
+-        Ok(()) => {
+-            guard.committed = true;
+-            Q_PERIAPT_OK
+-        }
+-        Err(error) => error,
+-    }
+-}
+-
+-unsafe fn read<'a>(span: QPeriaptInput) -> StatusResult<&'a [u8]> {
+-    // SAFETY: execute validated the bounded input; the enclosing C caller
+-    // guarantees its readability and lifetime through this synchronous call.
+-    unsafe { in_slice(span.data, span.len) }.ok_or(Q_PERIAPT_ERR_NULL)
+-}
+-unsafe fn write(span: QPeriaptOutput, bytes: &[u8]) -> StatusResult<()> {
+-    // SAFETY: execute established a valid disjoint output of the exact size.
+-    let mut output = unsafe { out_buf(span.data, span.len) }.ok_or(Q_PERIAPT_ERR_NULL)?;
+-    if output.len() != bytes.len() {
+-        return Err(Q_PERIAPT_ERR_INTERNAL);
+-    }
+-    output.copy_from_slice(bytes);
+-    Ok(())
+-}
+-fn handle_output(out: *mut u64) -> QPeriaptOutput {
+-    QPeriaptOutput {
+-        data: out.cast(),
+-        len: 8,
+-    }
+-}
+-
+-fn runtime(handle: u64) -> StatusResult<Arc<sdk::Runtime>> {
+-    match owner_registry().get(handle)?.0 {
+-        Object::Runtime(runtime) => Ok(runtime),
+-        #[cfg(any(target_os = "macos", target_os = "linux"))]
+-        Object::Persistent(owner) => Ok(Arc::clone(&owner.runtime)),
+-        _ => Err(Q_PERIAPT_ERR_CLOSED),
+-    }
+-}
+-
+-/// Return the additive SDK contract revision, without changing C ABI major 2.
+-#[no_mangle]
+-pub extern "C" fn q_periapt_sdk_extension_version() -> u32 {
+-    const _: [(); Q_PERIAPT_SDK_PUBLIC_KEY_LEN] = [(); sdk::PUBLIC_KEY_LEN];
+-    const _: [(); Q_PERIAPT_SDK_CIPHERTEXT_LEN] = [(); sdk::CIPHERTEXT_LEN];
+-    const _: [(); Q_PERIAPT_SDK_EXPANDED_KEY_LEN] = [(); sdk::expert::EXPANDED_KEY_LEN];
+-    Q_PERIAPT_SDK_EXTENSION_VERSION
+-}
+-
+-/// Explicit expert import of the expanded ContextBound format. Uses fresh
+-/// platform coins for pairwise validation and derives the paired public keys.
+-/// # Safety
+-/// `encoded` is readable/immutable for 2440 bytes; `out_key` is writable for eight
+-/// bytes and disjoint. The caller owns and must protect/erase the input copy.
+-#[no_mangle]
+-pub unsafe extern "C" fn q_periapt_sdk_expert_key_import(
+-    handle: u64,
+-    encoded: QPeriaptInput,
+-    out_key: *mut u64,
+-) -> i32 {
+-    let output = handle_output(out_key);
+-    // SAFETY: execute validates all buffer shapes/aliases before access.
+-    unsafe {
+-        execute(
+-            [input(
+-                encoded,
+-                sdk::expert::EXPANDED_KEY_LEN,
+-                sdk::expert::EXPANDED_KEY_LEN,
+-            )],
+-            [(output, 8)],
+-            || {
+-                let runtime = runtime(handle)?;
+-                let mut slot = owner_registry().reserve(handle)?;
+-                let key =
+-                    sdk::expert::import_expanded(&runtime, read(encoded)?).map_err(map_error)?;
+-                slot.install(Object::Key(Arc::new(RwLock::new(key))))?;
+-                write(output, &slot.id().to_ne_bytes())?;
+-                slot.publish()
+-            },
+-        )
+-    }
+-}
+-
+-/// Explicit plaintext export for professional key transfer. This is not a
+-/// default getter, encrypted storage, an authorization token or a seed key.
+-/// # Safety
+-/// `output` is writable for exactly 2440 bytes; the caller owns its erasure.
+-#[no_mangle]
+-pub unsafe extern "C" fn q_periapt_sdk_expert_key_export(
+-    handle: u64,
+-    output: QPeriaptOutput,
+-) -> i32 {
+-    // SAFETY: the public output validity/lifetime contract applies.
+-    unsafe {
+-        execute([], [(output, sdk::expert::EXPANDED_KEY_LEN)], || {
+-            let key = owner_registry().key(handle)?;
+-            let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
+-            write(
+-                output,
+-                sdk::expert::export_expanded(&key)
+-                    .map_err(map_error)?
+-                    .as_bytes(),
+-            )
+-        })
+-    }
+-}
+-
+-/// Prepare a strictly newer signed policy using the runtime's pinned root.
+-/// No new-policy key operation is possible before explicit activation.
+-/// # Safety
+-/// Policy/signature are readable and immutable, `out_update` is writable for
+-/// eight bytes and disjoint from inputs. Policy <=64 KiB, signature 3309 bytes.
+-#[no_mangle]
+-pub unsafe extern "C" fn q_periapt_sdk_runtime_prepare_update(
+-    handle: u64,
+-    policy: QPeriaptInput,
+-    signature: QPeriaptInput,
+-    out_update: *mut u64,
+-) -> i32 {
+-    let output = handle_output(out_update);
+-    // SAFETY: shapes and aliasing precede reads/publication.
+-    unsafe {
+-        execute(
+-            [input(policy, 1, 65_536), input(signature, 3309, 3309)],
+-            [(output, 8)],
+-            || {
+-                let runtime = match owner_registry().get(handle)?.0 {
+-                    Object::Runtime(runtime) => runtime,
+-                    #[cfg(any(target_os = "macos", target_os = "linux"))]
+-                    Object::Persistent(_) => return Err(Q_PERIAPT_ERR_STORAGE_REQUIRED),
+-                    _ => return Err(Q_PERIAPT_ERR_CLOSED),
+-                };
+-                let mut slot = owner_registry().reserve(handle)?;
+-                let update = runtime
+-                    .prepare_policy_update(read(policy)?, read(signature)?)
+-                    .map_err(map_error)?;
+-                slot.install_policy_update(update)?;
+-                write(output, &slot.id().to_ne_bytes())?;
+-                slot.publish()
+-            },
+-        )
+-    }
+-}
+-
+-/// Return previous || next trusted states (36 bytes each) for the host's atomic
+-/// compare-and-persist operation. These public bytes are not an authority token.
+-/// # Safety
+-/// `output` is writable for exactly 72 bytes for the entire call.
+-#[no_mangle]
+-pub unsafe extern "C" fn q_periapt_sdk_policy_update_states(
+-    handle: u64,
+-    output: QPeriaptOutput,
+-) -> i32 {
+-    // SAFETY: the validated output remains writable throughout the call.
+-    unsafe {
+-        execute(
+-            [],
+-            [(output, Q_PERIAPT_SDK_POLICY_UPDATE_STATES_LEN)],
+-            || {
+-                let Object::PolicyUpdate { value, .. } = owner_registry().get(handle)?.0 else {
+-                    return Err(Q_PERIAPT_ERR_CLOSED);
+-                };
+-                let update = value.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
+-                let (previous, next) = update
+-                    .as_ref()
+-                    .ok_or(Q_PERIAPT_ERR_CLOSED)?
+-                    .states()
+-                    .map_err(map_error)?;
+-                let mut bytes = [0; Q_PERIAPT_SDK_POLICY_UPDATE_STATES_LEN];
+-                let (left, right) = bytes.split_at_mut(36);
+-                left.copy_from_slice(&previous.encode());
+-                right.copy_from_slice(&next.encode());
+-                write(output, &bytes)
+-            },
+-        )
+-    }
+-}
+-
+-/// Activate only after host compare-and-persist succeeds. Consumes the update
+-/// handle, returns a different runtime handle and revokes/drains old children.
+-/// Activation/disposal are exempt from the call budget and need no new slot.
+-/// On failure after persistence, stop old-runtime use and recover from the
+-/// signed policy plus persisted state; the SDK cannot inspect external storage.
+-/// # Safety
+-/// `out_runtime` is writable for eight bytes throughout the call.
+-#[no_mangle]
+-pub unsafe extern "C" fn q_periapt_sdk_policy_update_activate(
+-    handle: u64,
+-    out_runtime: *mut u64,
+-) -> i32 {
+-    let output = handle_output(out_runtime);
+-    // SAFETY: the unmetered transition retains the full shape/alias/output checks.
+-    unsafe {
+-        execute_with_mode([], [(output, 8)], CallMode::Activation, || {
+-            let (Object::PolicyUpdate { value, successor }, parent) =
+-                owner_registry().get(handle)?
+-            else {
+-                return Err(Q_PERIAPT_ERR_CLOSED);
+-            };
+-            let mut update = match value.write() {
+-                Ok(update) => update,
+-                Err(poisoned) => {
+-                    drop(poisoned);
+-                    // Cleanup may recover the poisoned update only to dispose it.
+-                    // Preserve an internal-error result even if disposal succeeds.
+-                    return match owner_registry().close(parent) {
+-                        Ok(()) | Err(Q_PERIAPT_ERR_CLOSED) => Err(Q_PERIAPT_ERR_INTERNAL),
+-                        Err(error) => Err(error),
+-                    };
+-                }
+-            };
+-            write(output, &successor.to_ne_bytes())?;
+-            let (slot, parent) =
+-                owner_registry().activate_policy_update(handle, &value, &mut update)?;
+-            drop(update); // parent disposal must never wait on our own update lock
+-            match owner_registry().close(parent) {
+-                Ok(()) | Err(Q_PERIAPT_ERR_CLOSED) => {} // another closer may own disposal
+-                Err(error) => return Err(error),
+-            }
+-            slot.publish()
+-        })
+-    }
+-}
+-
+-/// Construct a verified immutable runtime; no serialized decision is accepted.
+-/// Persist its trusted state atomically before use. A valid policy excluding the
+-/// fixed suite/profile creates a disabled runtime; query runtime_enabled. Its
+-/// key operations return POLICY, while future signed updates remain possible.
+-///
+-/// # Safety
+-/// `options` initially provides four readable immutable bytes (`struct_size`).
+-/// Matching size requires the eight-byte size/revision prefix; matching revision
+-/// requires the fully initialized complete structure. Unsupported size/revision
+-/// returns LIMITS without reading later fields or writing output. Every accepted
+-/// input buffer is readable and immutable for its length throughout the call;
+-/// `out_runtime` is writable for eight bytes. No input/output regions may overlap.
+-#[no_mangle]
+-pub unsafe extern "C" fn q_periapt_sdk_runtime_new(
+-    options: *const QPeriaptRuntimeOptions,
+-    out_runtime: *mut u64,
+-) -> i32 {
+-    // SAFETY: the caller supplies the readable prefix and, when supported,
+-    // the complete object according to the staged validity contract above.
+-    if let Err(error) =
+-        unsafe { validate_options_prefix(options.cast(), size_of::<QPeriaptRuntimeOptions>()) }
+-    {
+-        return error;
+-    }
+-    // SAFETY: complete initialized structure is required by this function's contract.
+-    let config = unsafe { options.read_unaligned() };
+-    let header = QPeriaptInput {
+-        data: options.cast(),
+-        len: size_of::<QPeriaptRuntimeOptions>(),
+-    };
+-    let output = handle_output(out_runtime);
+-    // SAFETY: the documented C contract covers all input and output buffers.
+-    unsafe {
+-        execute(
+-            [
+-                input(header, header.len, header.len),
+-                input(config.policy, 1, 65_536),
+-                input(config.signature, 3309, 3309),
+-                input(config.trust_root, 1952, 1952),
+-                input(
+-                    config.previous_state,
+-                    if config.previous_state.len == 0 {
+-                        0
+-                    } else {
+-                        TrustedPolicyState::ENCODED_LEN
+-                    },
+-                    TrustedPolicyState::ENCODED_LEN,
+-                ),
+-            ],
+-            [(output, 8)],
+-            || {
+-                let mut slot = owner_registry().reserve(0)?;
+-                let previous = read(config.previous_state)?;
+-                let previous = if previous.is_empty() {
+-                    None
+-                } else {
+-                    Some(TrustedPolicyState::decode(previous).map_err(|_| Q_PERIAPT_ERR_POLICY)?)
+-                };
+-                let runtime = sdk::Runtime::from_signed_policy(
+-                    read(config.policy)?,
+-                    read(config.signature)?,
+-                    read(config.trust_root)?,
+-                    previous.as_ref(),
+-                    sdk::Limits {
+-                        max_live_keys: config.max_live_keys as usize,
+-                        max_in_flight: config.max_in_flight as usize,
+-                    },
+-                )
+-                .map_err(map_error)?;
+-                slot.install(Object::Runtime(Arc::new(runtime)))?;
+-                write(output, &slot.id().to_ne_bytes())?;
+-                slot.publish()
+-            },
+-        )
+-    }
+-}
+-
+-/// Read the authenticated persistent state (36 bytes).
+-/// # Safety
+-/// `output` is a valid writable region of exactly 36 bytes for this call.
+-#[no_mangle]
+-pub unsafe extern "C" fn q_periapt_sdk_runtime_state(handle: u64, output: QPeriaptOutput) -> i32 {
+-    // SAFETY: output validity is required by the public contract.
+-    unsafe {
+-        execute([], [(output, 36)], || {
+-            let runtime = runtime(handle)?;
+-            // An unwind can revoke a persistent epoch before its registry slot
+-            // is explicitly disposed. Closed owners must not report stale
+-            // metadata as a successful recovery-state query.
+-            runtime.is_enabled().map_err(map_error)?;
+-            write(output, &runtime.trusted_state().encode())
+-        })
+-    }
+-}
+-
+-/// Return whether this runtime's authenticated policy permits the fixed suite:
+-/// one means enabled, zero means disabled. This is not a lease across close.
+-/// # Safety
+-/// `out_enabled` is writable for four bytes throughout the call.
+-#[no_mangle]
+-pub unsafe extern "C" fn q_periapt_sdk_runtime_enabled(handle: u64, out_enabled: *mut u32) -> i32 {
+-    let output = QPeriaptOutput {
+-        data: out_enabled.cast(),
+-        len: 4,
+-    };
+-    // SAFETY: the output's validity/lifetime is the caller's contract.
+-    unsafe {
+-        execute([], [(output, 4)], || {
+-            let enabled = u32::from(runtime(handle)?.is_enabled().map_err(map_error)?);
+-            write(output, &enabled.to_ne_bytes())
+-        })
+-    }
+-}
+-
+-/// Generate a hybrid key using platform randomness. Private bytes remain owned.
+-/// # Safety
+-/// `out_key` is writable for eight bytes for this call.
+-#[no_mangle]
+-pub unsafe extern "C" fn q_periapt_sdk_key_generate(handle: u64, out_key: *mut u64) -> i32 {
+-    let output = handle_output(out_key);
+-    // SAFETY: output validity is required by the public contract.
+-    unsafe {
+-        execute([], [(output, 8)], || {
+-            let runtime = runtime(handle)?;
+-            #[cfg(all(
+-                any(target_os = "linux", windows),
+-                target_pointer_width = "64",
+-                target_has_atomic = "64"
+-            ))]
+-            let _generation = progress::Generation::start();
+-            let mut slot = owner_registry().reserve(handle)?;
+-            let key = runtime.generate_key().map_err(map_error)?;
+-            slot.install(Object::Key(Arc::new(RwLock::new(key))))?;
+-            write(output, &slot.id().to_ne_bytes())?;
+-            slot.publish()
+-        })
+-    }
+-}
+-
+-/// Export only the key's canonical public bytes (1216 bytes).
+-/// # Safety
+-/// `output` is a valid writable region of exactly the published public-key size.
+-#[no_mangle]
+-pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptOutput) -> i32 {
++// Inline admission into the ARM64 export so the selected target features
++// also cover the permit acquisition and release.
++#[cfg_attr(all(target_os = "linux", target_arch = "aarch64"), inline(always))]
++unsafe fn execute_with_mode<const I: usize, const O: usize>(
++    inputs: [InputSpec; I],
++    outputs: [(QPeriaptOutput, usize); O],
++    mode: CallMode,
++    operation: impl FnOnce() -> StatusResult<()>,
++) -> i32 {
++    for spec in inputs {
++        if spec.span.len < spec.min
++            || spec.span.len > spec.max
++            || !region_ok(spec.span.data, spec.span.len)
++        {
++            return Q_PERIAPT_ERR_LENGTH;
++        }
++        if spec.span.len != 0 && spec.span.data.is_null() {
++            return Q_PERIAPT_ERR_NULL;
++        }
++    }
++    for (span, expected) in outputs {
++        if span.len != expected || !region_ok(span.data, span.len) {
++            return Q_PERIAPT_ERR_LENGTH;
++        }
++        if span.data.is_null() {
++            return Q_PERIAPT_ERR_NULL;
++        }
++    }
++    if outputs_alias(
++        &inputs.map(|i| (i.span.data, i.span.len)),
++        &outputs.map(|(o, _)| (o.data.cast_const(), o.len)),
++    ) {
++        return Q_PERIAPT_ERR_ALIASING;
++    }
++    // SAFETY: every shape and alias check succeeded; validity is the public C contract.
++    let mut guard = unsafe { OutputGuard::new(outputs.map(|(span, _)| span)) };
++    if !matches!(mode, CallMode::PublicKey) {
++        guard.initialize();
++    }
++    let result = catch_unwind(AssertUnwindSafe(|| {
++        let _admission = if !matches!(mode, CallMode::Activation) {
++            Some(Admission::enter()?)
++        } else {
++            None
++        };
++        operation()
++    }))
++    .unwrap_or(Err(Q_PERIAPT_ERR_PANIC));
++    match result {
++        Ok(()) => {
++            guard.committed = true;
++            Q_PERIAPT_OK
++        }
++        Err(error) => error,
++    }
++}
++
++unsafe fn read<'a>(span: QPeriaptInput) -> StatusResult<&'a [u8]> {
++    // SAFETY: execute validated the bounded input; the enclosing C caller
++    // guarantees its readability and lifetime through this synchronous call.
++    unsafe { in_slice(span.data, span.len) }.ok_or(Q_PERIAPT_ERR_NULL)
++}
++unsafe fn write(span: QPeriaptOutput, bytes: &[u8]) -> StatusResult<()> {
++    // SAFETY: execute established a valid disjoint output of the exact size.
++    let mut output = unsafe { out_buf(span.data, span.len) }.ok_or(Q_PERIAPT_ERR_NULL)?;
++    if output.len() != bytes.len() {
++        return Err(Q_PERIAPT_ERR_INTERNAL);
++    }
++    output.copy_from_slice(bytes);
++    Ok(())
++}
++fn handle_output(out: *mut u64) -> QPeriaptOutput {
++    QPeriaptOutput {
++        data: out.cast(),
++        len: 8,
++    }
++}
++
++fn runtime(handle: u64) -> StatusResult<Arc<sdk::Runtime>> {
++    match owner_registry().get(handle)?.0 {
++        Object::Runtime(runtime) => Ok(runtime),
++        #[cfg(any(target_os = "macos", target_os = "linux"))]
++        Object::Persistent(owner) => Ok(Arc::clone(&owner.runtime)),
++        _ => Err(Q_PERIAPT_ERR_CLOSED),
++    }
++}
++
++/// Return the additive SDK contract revision, without changing C ABI major 2.
++#[no_mangle]
++pub extern "C" fn q_periapt_sdk_extension_version() -> u32 {
++    const _: [(); Q_PERIAPT_SDK_PUBLIC_KEY_LEN] = [(); sdk::PUBLIC_KEY_LEN];
++    const _: [(); Q_PERIAPT_SDK_CIPHERTEXT_LEN] = [(); sdk::CIPHERTEXT_LEN];
++    const _: [(); Q_PERIAPT_SDK_EXPANDED_KEY_LEN] = [(); sdk::expert::EXPANDED_KEY_LEN];
++    Q_PERIAPT_SDK_EXTENSION_VERSION
++}
++
++/// Explicit expert import of the expanded ContextBound format. Uses fresh
++/// platform coins for pairwise validation and derives the paired public keys.
++/// # Safety
++/// `encoded` is readable/immutable for 2440 bytes; `out_key` is writable for eight
++/// bytes and disjoint. The caller owns and must protect/erase the input copy.
++#[no_mangle]
++pub unsafe extern "C" fn q_periapt_sdk_expert_key_import(
++    handle: u64,
++    encoded: QPeriaptInput,
++    out_key: *mut u64,
++) -> i32 {
++    let output = handle_output(out_key);
++    // SAFETY: execute validates all buffer shapes/aliases before access.
++    unsafe {
++        execute(
++            [input(
++                encoded,
++                sdk::expert::EXPANDED_KEY_LEN,
++                sdk::expert::EXPANDED_KEY_LEN,
++            )],
++            [(output, 8)],
++            || {
++                let runtime = runtime(handle)?;
++                let mut slot = owner_registry().reserve(handle)?;
++                let key =
++                    sdk::expert::import_expanded(&runtime, read(encoded)?).map_err(map_error)?;
++                slot.install(Object::Key(Arc::new(RwLock::new(key))))?;
++                write(output, &slot.id().to_ne_bytes())?;
++                slot.publish()
++            },
++        )
++    }
++}
++
++/// Explicit plaintext export for professional key transfer. This is not a
++/// default getter, encrypted storage, an authorization token or a seed key.
++/// # Safety
++/// `output` is writable for exactly 2440 bytes; the caller owns its erasure.
++#[no_mangle]
++pub unsafe extern "C" fn q_periapt_sdk_expert_key_export(
++    handle: u64,
++    output: QPeriaptOutput,
++) -> i32 {
++    // SAFETY: the public output validity/lifetime contract applies.
++    unsafe {
++        execute([], [(output, sdk::expert::EXPANDED_KEY_LEN)], || {
++            let key = owner_registry().key(handle)?;
++            let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
++            write(
++                output,
++                sdk::expert::export_expanded(&key)
++                    .map_err(map_error)?
++                    .as_bytes(),
++            )
++        })
++    }
++}
++
++/// Prepare a strictly newer signed policy using the runtime's pinned root.
++/// No new-policy key operation is possible before explicit activation.
++/// # Safety
++/// Policy/signature are readable and immutable, `out_update` is writable for
++/// eight bytes and disjoint from inputs. Policy <=64 KiB, signature 3309 bytes.
++#[no_mangle]
++pub unsafe extern "C" fn q_periapt_sdk_runtime_prepare_update(
++    handle: u64,
++    policy: QPeriaptInput,
++    signature: QPeriaptInput,
++    out_update: *mut u64,
++) -> i32 {
++    let output = handle_output(out_update);
++    // SAFETY: shapes and aliasing precede reads/publication.
++    unsafe {
++        execute(
++            [input(policy, 1, 65_536), input(signature, 3309, 3309)],
++            [(output, 8)],
++            || {
++                let runtime = match owner_registry().get(handle)?.0 {
++                    Object::Runtime(runtime) => runtime,
++                    #[cfg(any(target_os = "macos", target_os = "linux"))]
++                    Object::Persistent(_) => return Err(Q_PERIAPT_ERR_STORAGE_REQUIRED),
++                    _ => return Err(Q_PERIAPT_ERR_CLOSED),
++                };
++                let mut slot = owner_registry().reserve(handle)?;
++                let update = runtime
++                    .prepare_policy_update(read(policy)?, read(signature)?)
++                    .map_err(map_error)?;
++                slot.install_policy_update(update)?;
++                write(output, &slot.id().to_ne_bytes())?;
++                slot.publish()
++            },
++        )
++    }
++}
++
++/// Return previous || next trusted states (36 bytes each) for the host's atomic
++/// compare-and-persist operation. These public bytes are not an authority token.
++/// # Safety
++/// `output` is writable for exactly 72 bytes for the entire call.
++#[no_mangle]
++pub unsafe extern "C" fn q_periapt_sdk_policy_update_states(
++    handle: u64,
++    output: QPeriaptOutput,
++) -> i32 {
++    // SAFETY: the validated output remains writable throughout the call.
++    unsafe {
++        execute(
++            [],
++            [(output, Q_PERIAPT_SDK_POLICY_UPDATE_STATES_LEN)],
++            || {
++                let Object::PolicyUpdate { value, .. } = owner_registry().get(handle)?.0 else {
++                    return Err(Q_PERIAPT_ERR_CLOSED);
++                };
++                let update = value.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
++                let (previous, next) = update
++                    .as_ref()
++                    .ok_or(Q_PERIAPT_ERR_CLOSED)?
++                    .states()
++                    .map_err(map_error)?;
++                let mut bytes = [0; Q_PERIAPT_SDK_POLICY_UPDATE_STATES_LEN];
++                let (left, right) = bytes.split_at_mut(36);
++                left.copy_from_slice(&previous.encode());
++                right.copy_from_slice(&next.encode());
++                write(output, &bytes)
++            },
++        )
++    }
++}
++
++/// Activate only after host compare-and-persist succeeds. Consumes the update
++/// handle, returns a different runtime handle and revokes/drains old children.
++/// Activation/disposal are exempt from the call budget and need no new slot.
++/// On failure after persistence, stop old-runtime use and recover from the
++/// signed policy plus persisted state; the SDK cannot inspect external storage.
++/// # Safety
++/// `out_runtime` is writable for eight bytes throughout the call.
++#[no_mangle]
++pub unsafe extern "C" fn q_periapt_sdk_policy_update_activate(
++    handle: u64,
++    out_runtime: *mut u64,
++) -> i32 {
++    let output = handle_output(out_runtime);
++    // SAFETY: the unmetered transition retains the full shape/alias/output checks.
++    unsafe {
++        execute_with_mode([], [(output, 8)], CallMode::Activation, || {
++            let (Object::PolicyUpdate { value, successor }, parent) =
++                owner_registry().get(handle)?
++            else {
++                return Err(Q_PERIAPT_ERR_CLOSED);
++            };
++            let mut update = match value.write() {
++                Ok(update) => update,
++                Err(poisoned) => {
++                    drop(poisoned);
++                    // Cleanup may recover the poisoned update only to dispose it.
++                    // Preserve an internal-error result even if disposal succeeds.
++                    return match owner_registry().close(parent) {
++                        Ok(()) | Err(Q_PERIAPT_ERR_CLOSED) => Err(Q_PERIAPT_ERR_INTERNAL),
++                        Err(error) => Err(error),
++                    };
++                }
++            };
++            write(output, &successor.to_ne_bytes())?;
++            let (slot, parent) =
++                owner_registry().activate_policy_update(handle, &value, &mut update)?;
++            drop(update); // parent disposal must never wait on our own update lock
++            match owner_registry().close(parent) {
++                Ok(()) | Err(Q_PERIAPT_ERR_CLOSED) => {} // another closer may own disposal
++                Err(error) => return Err(error),
++            }
++            slot.publish()
++        })
++    }
++}
++
++/// Construct a verified immutable runtime; no serialized decision is accepted.
++/// Persist its trusted state atomically before use. A valid policy excluding the
++/// fixed suite/profile creates a disabled runtime; query runtime_enabled. Its
++/// key operations return POLICY, while future signed updates remain possible.
++///
++/// # Safety
++/// `options` initially provides four readable immutable bytes (`struct_size`).
++/// Matching size requires the eight-byte size/revision prefix; matching revision
++/// requires the fully initialized complete structure. Unsupported size/revision
++/// returns LIMITS without reading later fields or writing output. Every accepted
++/// input buffer is readable and immutable for its length throughout the call;
++/// `out_runtime` is writable for eight bytes. No input/output regions may overlap.
++#[no_mangle]
++pub unsafe extern "C" fn q_periapt_sdk_runtime_new(
++    options: *const QPeriaptRuntimeOptions,
++    out_runtime: *mut u64,
++) -> i32 {
++    // SAFETY: the caller supplies the readable prefix and, when supported,
++    // the complete object according to the staged validity contract above.
++    if let Err(error) =
++        unsafe { validate_options_prefix(options.cast(), size_of::<QPeriaptRuntimeOptions>()) }
++    {
++        return error;
++    }
++    // SAFETY: complete initialized structure is required by this function's contract.
++    let config = unsafe { options.read_unaligned() };
++    let header = QPeriaptInput {
++        data: options.cast(),
++        len: size_of::<QPeriaptRuntimeOptions>(),
++    };
++    let output = handle_output(out_runtime);
++    // SAFETY: the documented C contract covers all input and output buffers.
++    unsafe {
++        execute(
++            [
++                input(header, header.len, header.len),
++                input(config.policy, 1, 65_536),
++                input(config.signature, 3309, 3309),
++                input(config.trust_root, 1952, 1952),
++                input(
++                    config.previous_state,
++                    if config.previous_state.len == 0 {
++                        0
++                    } else {
++                        TrustedPolicyState::ENCODED_LEN
++                    },
++                    TrustedPolicyState::ENCODED_LEN,
++                ),
++            ],
++            [(output, 8)],
++            || {
++                let mut slot = owner_registry().reserve(0)?;
++                let previous = read(config.previous_state)?;
++                let previous = if previous.is_empty() {
++                    None
++                } else {
++                    Some(TrustedPolicyState::decode(previous).map_err(|_| Q_PERIAPT_ERR_POLICY)?)
++                };
++                let runtime = sdk::Runtime::from_signed_policy(
++                    read(config.policy)?,
++                    read(config.signature)?,
++                    read(config.trust_root)?,
++                    previous.as_ref(),
++                    sdk::Limits {
++                        max_live_keys: config.max_live_keys as usize,
++                        max_in_flight: config.max_in_flight as usize,
++                    },
++                )
++                .map_err(map_error)?;
++                slot.install(Object::Runtime(Arc::new(runtime)))?;
++                write(output, &slot.id().to_ne_bytes())?;
++                slot.publish()
++            },
++        )
++    }
++}
++
++/// Read the authenticated persistent state (36 bytes).
++/// # Safety
++/// `output` is a valid writable region of exactly 36 bytes for this call.
++#[no_mangle]
++pub unsafe extern "C" fn q_periapt_sdk_runtime_state(handle: u64, output: QPeriaptOutput) -> i32 {
++    // SAFETY: output validity is required by the public contract.
++    unsafe {
++        execute([], [(output, 36)], || {
++            let runtime = runtime(handle)?;
++            // An unwind can revoke a persistent epoch before its registry slot
++            // is explicitly disposed. Closed owners must not report stale
++            // metadata as a successful recovery-state query.
++            runtime.is_enabled().map_err(map_error)?;
++            write(output, &runtime.trusted_state().encode())
++        })
++    }
++}
++
++/// Return whether this runtime's authenticated policy permits the fixed suite:
++/// one means enabled, zero means disabled. This is not a lease across close.
++/// # Safety
++/// `out_enabled` is writable for four bytes throughout the call.
++#[no_mangle]
++pub unsafe extern "C" fn q_periapt_sdk_runtime_enabled(handle: u64, out_enabled: *mut u32) -> i32 {
++    let output = QPeriaptOutput {
++        data: out_enabled.cast(),
++        len: 4,
++    };
++    // SAFETY: the output's validity/lifetime is the caller's contract.
++    unsafe {
++        execute([], [(output, 4)], || {
++            let enabled = u32::from(runtime(handle)?.is_enabled().map_err(map_error)?);
++            write(output, &enabled.to_ne_bytes())
++        })
++    }
++}
++
++/// Generate a hybrid key using platform randomness. Private bytes remain owned.
++/// # Safety
++/// `out_key` is writable for eight bytes for this call.
++#[no_mangle]
++pub unsafe extern "C" fn q_periapt_sdk_key_generate(handle: u64, out_key: *mut u64) -> i32 {
++    let output = handle_output(out_key);
++    // SAFETY: output validity is required by the public contract.
++    unsafe {
++        execute([], [(output, 8)], || {
++            let runtime = runtime(handle)?;
++            #[cfg(all(
++                any(target_os = "linux", windows),
++                target_pointer_width = "64",
++                target_has_atomic = "64"
++            ))]
++            let _generation = progress::Generation::start();
++            let mut slot = owner_registry().reserve(handle)?;
++            let key = runtime.generate_key().map_err(map_error)?;
++            slot.install(Object::Key(Arc::new(RwLock::new(key))))?;
++            write(output, &slot.id().to_ne_bytes())?;
++            slot.publish()
++        })
++    }
++}
++
++/// Export only the key's canonical public bytes (1216 bytes).
++/// # Safety
++/// `output` is a valid writable region of exactly the published public-key size.
++#[no_mangle]
++pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptOutput) -> i32 {
++    #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
++    if std::arch::is_aarch64_feature_detected!("lse") {
++        // SAFETY: Linux reports LSE support for this process. The caller's
++        // output contract is identical on both paths.
++        return unsafe { public_lse(handle, output) };
++    }
++    // SAFETY: forward the same output contract to the common implementation.
++    unsafe { export_public(handle, output) }
++}
++
++// Keep the generic ABI entry usable on ARMv8.0. Only the inlined atomics
++// change here. Both paths use the same admission, lease and close checks.
++#[cfg(all(target_os = "linux", target_arch = "aarch64"))]
++#[target_feature(enable = "lse")]
++unsafe fn public_lse(handle: u64, output: QPeriaptOutput) -> i32 {
++    // SAFETY: the caller supplied the same output as for the ABI entry.
++    unsafe { export_public(handle, output) }
++}
++
++#[inline(always)]
++unsafe fn export_public(handle: u64, output: QPeriaptOutput) -> i32 {
+     // SAFETY: the caller supplies writable storage. execute_with_mode checks
+     // the entire range before invoking the closure. The length check below
+     // partitions that range into disjoint, exhaustive spans, so the offset
+diff --git a/crates/q-periapt-ffi/src/sdk/tests.rs b/crates/q-periapt-ffi/src/sdk/tests.rs
+--- a/crates/q-periapt-ffi/src/sdk/tests.rs
++++ b/crates/q-periapt-ffi/src/sdk/tests.rs
+@@ -936,6 +936,17 @@
+         let status = unsafe { q_periapt_sdk_key_public(handle, out(dst)) };
+         assert_eq!(status, expected_status);
+         assert_eq!(dst, expected.as_slice());
++        #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
++        {
++            // Exercise the generic implementation even on an LSE host.
++            for (slot, &value) in dst.iter_mut().zip(expected) {
++                *slot = !value;
++            }
++            // SAFETY: the same exclusive region remains live for this call.
++            let generic = unsafe { export_public(handle, out(dst)) };
++            assert_eq!(generic, expected_status);
++            assert_eq!(dst, expected.as_slice());
++        }
+         assert!(prefix
+             .iter()
+             .chain(suffix.iter())
