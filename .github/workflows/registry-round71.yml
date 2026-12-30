@@ -1,0 +1,78 @@
+name: Registry round 71 native ABI comparisons
+on:
+  push:
+    branches: ['performance/030-registry-round71-20261230']
+permissions:
+  contents: read
+concurrency:
+  group: registry-round71-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  measure:
+    name: Native ABI on ${{ matrix.os }} replica ${{ matrix.trial }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-2025, trial: 1}
+          - {os: windows-2025, trial: 2}
+          - {os: windows-2025, trial: 3}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 65
+    env:
+      RUN_SINGLE: 'yes'
+      CARGO_TERM_COLOR: never
+      CARGO_NET_RETRY: '8'
+      CARGO_HTTP_MULTIPLEXING: 'false'
+      AWS_LC_SYS_STATIC_x86_64_pc_windows_msvc: '1'
+      AWS_LC_SYS_USE_SYSTEM_x86_64_pc_windows_msvc: '0'
+      AWS_LC_SYS_CFLAGS_x86_64_pc_windows_msvc: '/Ddllexport='
+      RUSTFLAGS: '-D warnings'
+    steps:
+      - name: Identify the Windows CPU before building
+        if: runner.os == 'Windows'
+        id: cpu
+        shell: pwsh
+        run: |
+          $cpu = @(Get-CimInstance Win32_Processor)
+          $model = ($cpu.Name -join ', ').Trim()
+          Write-Host "MODEL $model"
+          $hit = ($cpu.Count -eq 1) -and ($model -match 'AMD EPYC +7763( |$)') -and ($cpu[0].NumberOfLogicalProcessors -eq 4)
+          "target=$($hit.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
+      - if: runner.os != 'Windows' || steps.cpu.outputs.target == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout: |
+            crates
+            ctstats
+            services
+            models
+            artifact
+            bindings
+            research/hqc-fips207-candidate
+            fuzz
+            research/continuity-identity-candidate
+            .github/workflows
+            research/registry-r71
+      - if: runner.os != 'Windows' || steps.cpu.outputs.target == 'true'
+        uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: rustfmt,clippy
+      - if: runner.os != 'Windows' || steps.cpu.outputs.target == 'true'
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14.7'
+      - if: runner.os == 'Linux'
+        run: lscpu
+      - if: runner.os != 'Windows' || steps.cpu.outputs.target == 'true'
+        name: Check source trees and run balanced native trials
+        run: python -IB -u research/registry-r71/bench.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always() && (runner.os != 'Windows' || steps.cpu.outputs.target == 'true')
+        with:
+          name: registry-round71-${{ matrix.os }}-${{ matrix.trial }}-${{ github.run_attempt }}
+          path: receipts
+          if-no-files-found: warn
