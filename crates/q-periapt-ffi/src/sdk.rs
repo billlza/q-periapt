@@ -68,11 +68,6 @@ fn owner_registry() -> &'static Registry<Q_PERIAPT_SDK_MAX_HANDLES> {
     static OWNERS: Registry<Q_PERIAPT_SDK_MAX_HANDLES> = Registry::new();
     &OWNERS
 }
-fn call_count() -> &'static AtomicUsize {
-    static ACTIVE: AtomicUsize = AtomicUsize::new(0);
-    &ACTIVE
-}
-
 /// Borrowed input bytes. Null is allowed only when length is zero.
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -161,31 +156,167 @@ fn map_error(error: sdk::Error) -> i32 {
     }
 }
 
-struct Admission;
-impl Admission {
-    fn enter() -> StatusResult<Self> {
-        let counter = call_count();
-        let mut current = counter.load(Ordering::Acquire);
-        loop {
-            if current >= Q_PERIAPT_SDK_MAX_CALLS {
-                return Err(Q_PERIAPT_ERR_RESOURCE_LIMIT);
-            }
-            match counter.compare_exchange_weak(
-                current,
-                current + 1,
-                Ordering::AcqRel,
-                Ordering::Acquire,
-            ) {
-                Ok(_) => return Ok(Self),
-                Err(observed) => current = observed,
-            }
+// The preferred lane is only a hint. No call state lives in TLS, and a
+// permit can be dropped by a different thread. No lock spans SDK work.
+const ADMISSION_LANE_COUNT: usize = 16;
+const ADMISSION_LANE_CAPACITY: usize = Q_PERIAPT_SDK_MAX_CALLS / ADMISSION_LANE_COUNT;
+
+const _: () = assert!(ADMISSION_LANE_COUNT * ADMISSION_LANE_CAPACITY == Q_PERIAPT_SDK_MAX_CALLS);
+
+// Each two-way cache bucket grants exclusive access.
+#[cfg(target_os = "macos")]
+type HotLock<T> = std::sync::RwLock<T>;
+
+#[cfg(not(target_os = "macos"))]
+type HotLock<T> = std::sync::Mutex<T>;
+
+#[cfg(target_os = "macos")]
+type HotGuard<'a, T> = std::sync::RwLockWriteGuard<'a, T>;
+
+#[cfg(not(target_os = "macos"))]
+type HotGuard<'a, T> = std::sync::MutexGuard<'a, T>;
+
+#[inline]
+fn exclusive<T>(lock: &HotLock<T>) -> std::sync::LockResult<HotGuard<'_, T>> {
+    #[cfg(target_os = "macos")]
+    {
+        lock.write()
+    }
+
+    #[cfg(not(target_os = "macos"))]
+    {
+        lock.lock()
+    }
+}
+
+fn preferred_lane() -> usize {
+    static NEXT_LANE: AtomicUsize = AtomicUsize::new(0);
+
+    fn next_lane() -> usize {
+        NEXT_LANE.fetch_add(1, Ordering::Relaxed) % ADMISSION_LANE_COUNT
+    }
+
+    std::thread_local! {
+        static LANE: usize = next_lane();
+    }
+
+    match LANE.try_with(|lane| *lane) {
+        Ok(lane) => lane,
+        Err(_) => next_lane(),
+    }
+}
+
+#[repr(align(128))]
+struct AdmissionLane(AtomicUsize);
+static ADMISSION_LANES: [AdmissionLane; ADMISSION_LANE_COUNT] =
+    [const { AdmissionLane(AtomicUsize::new(0)) }; ADMISSION_LANE_COUNT];
+
+const ADMISSION_FROZEN: usize = ADMISSION_LANE_CAPACITY.next_power_of_two() << 1;
+const ADMISSION_COUNT_MASK: usize = !ADMISSION_FROZEN;
+const _: () = assert!(ADMISSION_LANE_CAPACITY < ADMISSION_FROZEN);
+static ADMISSION_SLOW_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
+struct Admission {
+    lane: &'static AdmissionLane,
+}
+// Successful changes of lane counts and the saturation snapshot share a
+// single order. In particular a release on one lane must remain ordered
+// before a later acquisition on another, even while the lanes are frozen.
+// Failed probes only supply hints for another checked compare-exchange.
+struct AdmissionThaw;
+
+impl Drop for AdmissionThaw {
+    fn drop(&mut self) {
+        for lane in &ADMISSION_LANES {
+            lane.0.fetch_and(ADMISSION_COUNT_MASK, Ordering::SeqCst);
         }
     }
 }
-impl Drop for Admission {
-    fn drop(&mut self) {
-        call_count().fetch_sub(1, Ordering::AcqRel);
+
+impl Admission {
+    #[inline]
+    fn enter() -> StatusResult<Self> {
+        let lane = ADMISSION_LANES
+            .get(preferred_lane())
+            .ok_or(Q_PERIAPT_ERR_INTERNAL)?;
+        match lane
+            .0
+            .compare_exchange(0, 1, Ordering::SeqCst, Ordering::Relaxed)
+        {
+            Ok(_) => Ok(Self { lane }),
+            Err(observed) => Self::enter_contended(lane, observed),
+        }
     }
+
+    #[cold]
+    fn enter_contended(lane: &'static AdmissionLane, mut observed: usize) -> StatusResult<Self> {
+        for _ in 0..4 {
+            if observed >= ADMISSION_LANE_CAPACITY {
+                break;
+            }
+            match lane.0.compare_exchange(
+                observed,
+                observed + 1,
+                Ordering::SeqCst,
+                Ordering::Relaxed,
+            ) {
+                Ok(_) => return Ok(Self { lane }),
+                Err(current) => observed = current,
+            }
+        }
+        for lane in &ADMISSION_LANES {
+            if lane
+                .0
+                .compare_exchange(0, 1, Ordering::SeqCst, Ordering::Relaxed)
+                .is_ok()
+            {
+                return Ok(Self { lane });
+            }
+        }
+        Self::enter_slow()
+    }
+
+    #[cold]
+    #[inline(never)]
+    fn enter_slow() -> StatusResult<Self> {
+        let _lock = ADMISSION_SLOW_LOCK
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner);
+        // Reverse drop order guarantees thaw before unlocking.
+        let _thaw = AdmissionThaw;
+        for lane in &ADMISSION_LANES {
+            lane.0.fetch_or(ADMISSION_FROZEN, Ordering::SeqCst);
+        }
+
+        // All increments are now excluded. Drops can only decrease counts.
+        for lane in &ADMISSION_LANES {
+            let count = lane.0.load(Ordering::SeqCst) & ADMISSION_COUNT_MASK;
+            if count < ADMISSION_LANE_CAPACITY {
+                // This increment is the slow-path success linearization point.
+                lane.0.fetch_add(1, Ordering::SeqCst);
+                return Ok(Self { lane });
+            }
+        }
+        // Every lane was full at its rescan, hence all were full when
+        // the final lane was frozen. Failure linearizes at that freeze.
+        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
+    }
+}
+
+impl Drop for Admission {
+    #[inline]
+    fn drop(&mut self) {
+        // Subtraction preserves the freeze bit and linearizes release.
+        self.lane.0.fetch_sub(1, Ordering::SeqCst);
+    }
+}
+
+#[cfg(test)]
+fn active_calls() -> usize {
+    ADMISSION_LANES
+        .iter()
+        .map(|lane| lane.0.load(Ordering::Relaxed) & ADMISSION_COUNT_MASK)
+        .sum()
 }
 
 #[derive(Clone, Copy)]
@@ -655,6 +786,12 @@ pub unsafe extern "C" fn q_periapt_sdk_key_generate(handle: u64, out_key: *mut u
     unsafe {
         execute([], [(output, 8)], || {
             let runtime = runtime(handle)?;
+            #[cfg(all(
+                any(target_os = "linux", windows),
+                target_pointer_width = "64",
+                target_has_atomic = "64"
+            ))]
+            let _generation = progress::Generation::start();
             let mut slot = owner_registry().reserve(handle)?;
             let key = runtime.generate_key().map_err(map_error)?;
             slot.install(Object::Key(Arc::new(RwLock::new(key))))?;
@@ -670,37 +807,36 @@ pub unsafe extern "C" fn q_periapt_sdk_key_generate(handle: u64, out_key: *mut u
 #[no_mangle]
 pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptOutput) -> i32 {
     // SAFETY: the caller supplies writable storage. execute_with_mode checks
-    // the entire range before invoking the closure. The length check below
-    // partitions that range into disjoint, exhaustive spans, so the offset
-    // cannot wrap. Both writes use OutBuf without borrowing or reading the
-    // potentially uninitialized destination.
-    unsafe {
+    // the entire range before invoking the closure. The single OutBuf write
+    // initializes it without reading or borrowing the destination.
+    let status = unsafe {
         execute_with_mode(
             [],
             [(output, Q_PERIAPT_SDK_PUBLIC_KEY_LEN)],
             CallMode::PublicKey,
             || {
+                #[cfg(any(target_os = "macos", target_os = "linux", windows))]
+                let key = owner_registry().public_read_key(handle)?;
+                #[cfg(not(any(target_os = "macos", target_os = "linux", windows)))]
                 let key = owner_registry().key(handle)?;
                 let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
                 let public_key = key.public_key().map_err(map_error)?;
-                let (pq, traditional) = public_key.as_wire_parts();
-                if pq.len().checked_add(traditional.len()) != Some(output.len) {
-                    return Err(Q_PERIAPT_ERR_INTERNAL);
-                }
-
-                let prefix = QPeriaptOutput {
-                    data: output.data,
-                    len: pq.len(),
-                };
-                let suffix = QPeriaptOutput {
-                    data: output.data.wrapping_add(pq.len()),
-                    len: traditional.len(),
-                };
-                write(prefix, pq)?;
-                write(suffix, traditional)
+                write(output, public_key.as_wire_bytes())
             },
         )
+    };
+    #[cfg(all(
+        any(target_os = "linux", windows),
+        target_pointer_width = "64",
+        target_has_atomic = "64"
+    ))]
+    if status == Q_PERIAPT_OK {
+        #[cfg(target_os = "linux")]
+        progress::after_public_read(handle);
+        #[cfg(windows)]
+        progress::after_public_read();
     }
+    status
 }
 
 /// Encapsulate with fresh platform randomness, returning ciphertext and a secret owner.
@@ -882,3 +1018,315 @@ pub extern "C" fn q_periapt_sdk_close(handle: u64) -> i32 {
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(all(
+    target_os = "linux",
+    target_pointer_width = "64",
+    target_has_atomic = "64"
+))]
+mod progress {
+    use std::sync::atomic::{AtomicUsize, Ordering};
+    #[repr(align(128))]
+    struct Count(AtomicUsize);
+    // Preserve the active count across wraparound of the activity epoch.
+    const COUNT: usize = 0x7f;
+    const STEP: usize = COUNT + 1;
+    const _: () = assert!(super::Q_PERIAPT_SDK_MAX_CALLS <= COUNT);
+    // A relaxed sample can only cause or skip a yield. It is shared across
+    // runtimes and never participates in admission or revocation.
+    static ACTIVE: Count = Count(AtomicUsize::new(0));
+    #[must_use]
+    pub(super) struct Generation(());
+    impl Generation {
+        #[inline]
+        pub(super) fn start() -> Self {
+            ACTIVE.0.fetch_add(STEP + 1, Ordering::Relaxed);
+            Self(())
+        }
+    }
+    impl Drop for Generation {
+        #[inline]
+        fn drop(&mut self) {
+            ACTIVE.0.fetch_add(STEP - 1, Ordering::Relaxed);
+        }
+    }
+    // Counts of successful reads. These control the scheduling hint only.
+    // The independent ARM reader uses a longer window than the x86 reader.
+    const PERIOD: u16 = if cfg!(target_arch = "aarch64") {
+        1_792
+    } else {
+        1_280
+    };
+    std::thread_local! {
+        static LAST: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+        static REMAINING: std::cell::Cell<u16> = const { std::cell::Cell::new(PERIOD) };
+        #[cfg(target_arch="aarch64")]
+        static SHARED: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+    }
+    // Routing and scheduling only. A hit never grants access. The next
+    // sample clears the handle even if the calling thread changes keys.
+    #[cfg(target_arch = "aarch64")]
+    #[inline]
+    pub(super) fn recently_shared(handle: u64) -> bool {
+        handle != 0
+            && SHARED
+                .try_with(|last| last.get() == handle)
+                .unwrap_or(false)
+    }
+
+    // Only a slow lookup with another live lease can shorten this budget.
+    // A replica or an old weak hint alone is not evidence of a current reader.
+    #[cfg(target_arch = "aarch64")]
+    #[inline]
+    pub(super) fn shared_reader(handle: u64) {
+        let _ = SHARED.try_with(|last| last.set(handle));
+        let _ = REMAINING.try_with(|left| left.set(left.get().min(64)));
+    }
+    // All permits and locks are gone before the caller invokes this hint.
+    #[inline]
+    pub(super) fn after_public_read(handle: u64) {
+        let sample = REMAINING.try_with(|left| {
+            let n = left.get().wrapping_sub(1);
+            left.set(n);
+            n == 0
+        });
+        if matches!(sample, Ok(true)) {
+            observe(handle);
+        }
+    }
+    // Two matching active samples consume one hint. A generation that
+    // finishes or starts between probes changes the epoch, even when
+    // the number of active writers is unchanged.
+    fn stalled(last: &std::cell::Cell<usize>, word: usize) -> bool {
+        if word & COUNT != 0 && last.get() == word {
+            last.set(0);
+            true
+        } else {
+            last.set(word);
+            false
+        }
+    }
+    #[cold]
+    #[inline(never)]
+    fn observe(handle: u64) {
+        let _ = REMAINING.try_with(|left| left.set(PERIOD));
+        #[cfg(target_arch = "aarch64")]
+        let shared = SHARED
+            .try_with(|last| last.replace(0) == handle)
+            .unwrap_or(false);
+        #[cfg(not(target_arch = "aarch64"))]
+        let shared = {
+            let _ = handle;
+            false
+        };
+        let waiting = LAST
+            .try_with(|last| {
+                if shared {
+                    last.set(0);
+                    false
+                } else {
+                    stalled(last, ACTIVE.0.load(Ordering::Relaxed))
+                }
+            })
+            .unwrap_or(false);
+        if shared || waiting {
+            std::thread::yield_now();
+        }
+    }
+    #[test]
+    fn two_active_samples_are_consumed_once_and_reset_on_progress() {
+        let last = std::cell::Cell::new(0);
+        let first = STEP + 1;
+        let next = 3 * STEP + 1;
+        assert!(!stalled(&last, 0));
+        assert!(!stalled(&last, first));
+        assert!(!stalled(&last, next));
+        assert!(stalled(&last, next));
+        assert!(!stalled(&last, next));
+        assert!(!stalled(&last, 4 * STEP));
+        assert!(!stalled(&last, 4 * STEP));
+        assert!(!stalled(&last, 1));
+        assert!(stalled(&last, 1));
+    }
+    #[cfg(all(test, target_arch = "aarch64"))]
+    #[test]
+    fn only_the_next_sample_uses_the_short_budget() {
+        assert!(!recently_shared(0));
+        shared_reader(7);
+        assert!(recently_shared(7));
+        assert!(!recently_shared(7 + (1_u64 << 32)));
+        for _ in 0..63 {
+            after_public_read(7);
+        }
+        REMAINING.with(|left| assert_eq!(left.get(), 1));
+        shared_reader(7);
+        after_public_read(9);
+        assert!(!recently_shared(7));
+        assert!(!recently_shared(9));
+        REMAINING.with(|left| assert_eq!(left.get(), PERIOD));
+    }
+}
+
+#[cfg(all(windows, target_pointer_width = "64", target_has_atomic = "64"))]
+mod progress {
+    use std::cell::Cell;
+    use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
+    // Low bits count active generations. Both entry and exit advance the
+    // high bits so back-to-back generations can be distinguished even when
+    // the active count is unchanged. Wraparound only affects a yield.
+    const ACTIVE: usize = 0x7f;
+    const EPOCH: usize = 1 << 7;
+    const _: () = assert!(super::Q_PERIAPT_SDK_MAX_CALLS <= ACTIVE);
+    // Two ticks per read make the u16 counter wrap every 32,768 reads.
+    const TICKS: u16 = 2;
+    const COOLDOWN: u8 = 3;
+    #[repr(align(128))]
+    struct Aligned(AtomicUsize);
+    // Racing or wrapped samples can only change a scheduling hint.
+    static WORD: Aligned = Aligned(AtomicUsize::new(0));
+    #[must_use]
+    pub(super) struct Generation(());
+    impl Generation {
+        #[inline]
+        pub(super) fn start() -> Self {
+            WORD.0.fetch_add(EPOCH + 1, Relaxed);
+            Self(())
+        }
+    }
+    impl Drop for Generation {
+        #[inline]
+        fn drop(&mut self) {
+            WORD.0.fetch_add(EPOCH - 1, Relaxed);
+        }
+    }
+    #[derive(Clone, Copy, Default)]
+    struct Sample {
+        previous: Option<usize>,
+        yielded: bool,
+        skip: u8,
+    }
+    // A second matching active sample suggests that the generator stalled.
+    // After progress resumes, skip a few samples before rearming.
+    #[inline]
+    fn transition(s: Sample, word: usize) -> (Sample, bool) {
+        if s.skip != 0 {
+            return (
+                Sample {
+                    skip: s.skip - 1,
+                    ..Sample::default()
+                },
+                false,
+            );
+        }
+        if s.yielded && s.previous != Some(word) {
+            return (
+                Sample {
+                    skip: COOLDOWN,
+                    ..Sample::default()
+                },
+                false,
+            );
+        }
+        let should_yield = word & ACTIVE != 0 && s.previous == Some(word);
+        (
+            Sample {
+                previous: Some(word),
+                yielded: should_yield,
+                skip: 0,
+            },
+            should_yield,
+        )
+    }
+    thread_local! {
+        static READS: Cell<u16> = const { Cell::new(0) };
+        static SAMPLE: Cell<Sample> = const {
+            Cell::new(Sample { previous: None, yielded: false, skip: 0 })
+        };
+    }
+    // Call only after a successful read, with all locks and permits released.
+    #[inline]
+    pub(super) fn after_public_read() {
+        let due = READS
+            .try_with(|reads| {
+                let n = reads.get().wrapping_add(TICKS);
+                reads.set(n);
+                n == 0
+            })
+            .unwrap_or(false);
+        if !due {
+            return;
+        }
+        observe();
+    }
+    #[cold]
+    #[inline(never)]
+    fn observe() {
+        let should_yield = SAMPLE
+            .try_with(|sample| {
+                let s = sample.get();
+                let word = if s.skip == 0 { WORD.0.load(Relaxed) } else { 0 };
+                let (next, should_yield) = transition(s, word);
+                sample.set(next);
+                should_yield
+            })
+            .unwrap_or(false);
+        if should_yield {
+            std::thread::yield_now();
+        }
+    }
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+        #[test]
+        fn sampling_period_is_unchanged() {
+            READS.with(|reads| {
+                reads.set(0);
+                for _ in 1..32_768 {
+                    after_public_read();
+                }
+                assert_eq!(reads.get(), u16::MAX - 1);
+                after_public_read();
+                assert_eq!(reads.get(), 0);
+            });
+        }
+        #[test]
+        fn sampling_and_cooldown() {
+            let active = EPOCH + 1;
+            let changed = 3 * EPOCH + 1;
+            let (s, y) = transition(Sample::default(), 0);
+            assert!(!y);
+            let (s, y) = transition(s, 0);
+            assert!(!y);
+            let (s, y) = transition(s, active);
+            assert!(!y);
+            let (s, y) = transition(s, active);
+            assert!(y);
+            let (s, y) = transition(s, active);
+            assert!(y);
+            let (mut s, y) = transition(s, changed);
+            assert!(!y);
+            assert_eq!(s.skip, COOLDOWN);
+            assert_eq!(s.previous, None);
+            for _ in 0..COOLDOWN {
+                let (next, y) = transition(s, changed);
+                assert!(!y);
+                assert_eq!(next.previous, None);
+                s = next;
+            }
+            assert_eq!(s.skip, 0);
+            let (s, y) = transition(s, changed);
+            assert!(!y);
+            let (_, y) = transition(s, changed);
+            assert!(y);
+        }
+        #[test]
+        fn progress_without_yield_needs_no_cooldown() {
+            let (s, _) = transition(Sample::default(), EPOCH + 1);
+            let (s, y) = transition(s, 2 * EPOCH + 2);
+            assert!(!y);
+            assert_eq!(s.skip, 0);
+            let (_, y) = transition(s, 2 * EPOCH + 2);
+            assert!(y);
+        }
+    }
+}

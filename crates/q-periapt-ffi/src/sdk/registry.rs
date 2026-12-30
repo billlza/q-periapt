@@ -3,10 +3,17 @@
 //! ownership, not authorization against hostile code in the same address space.
 //! Pending slots and retained operations count against separate hard bounds.
 
+#[cfg(all(
+    any(target_os = "linux", windows),
+    target_pointer_width = "64",
+    target_has_atomic = "64"
+))]
+mod local;
+
 use super::{map_error, StatusResult, Q_PERIAPT_ERR_CLOSED, Q_PERIAPT_ERR_RESOURCE_LIMIT};
 use crate::Q_PERIAPT_ERR_INTERNAL;
 use q_periapt_sdk::{DerivedKey, HybridKey, PolicyUpdate, Runtime, SharedSecret};
-use std::sync::{Arc, Mutex, MutexGuard, RwLock};
+use std::sync::{Arc, RwLock, Weak};
 
 /// Cloning an entry clones a lease, never secret bytes. No backend call is made
 /// under the registry lock. Keys/secrets use shared reads and exclusive disposal.
@@ -36,6 +43,14 @@ impl Object {
         }
     }
     pub(super) fn close(&self) -> StatusResult<()> {
+        #[cfg(all(
+            any(target_os = "linux", windows),
+            target_pointer_width = "64",
+            target_has_atomic = "64"
+        ))]
+        if let Self::Key(key) = self {
+            local::discard(key);
+        }
         match self {
             Self::Runtime(runtime) => {
                 runtime.close();
@@ -118,6 +133,9 @@ enum Slot {
 }
 
 struct Table<const N: usize> {
+    // Writer-side index of all (child, parent) leases, protected by the table.
+    // The two tags mirror their bucket. Zero is never a live handle.
+    key_owners: [[(u64, u64); 2]; 16],
     next: u64,
     // Slots before search are occupied. Slots at and after end are vacant.
     // Both Live and Pending occupy a slot, even when publication rolls back.
@@ -222,13 +240,131 @@ impl<const N: usize> Table<N> {
     }
 }
 
+// Keep the raw mutex private. No path, including reservation rollback, may
+// expose a mutable table without also withdrawing publications on unwind.
+mod table_lock {
+    use super::{Registry, StatusResult, Table, Q_PERIAPT_ERR_INTERNAL};
+    use std::sync::{Mutex, MutexGuard};
+
+    pub(super) struct Locked<const N: usize>(Mutex<Table<N>>);
+
+    impl<const N: usize> Locked<N> {
+        pub(super) const fn new(table: Table<N>) -> Self {
+            Self(Mutex::new(table))
+        }
+        pub(super) fn is_poisoned(&self) -> bool {
+            self.0.is_poisoned()
+        }
+    }
+
+    pub(super) struct Guard<'a, const N: usize> {
+        table: MutexGuard<'a, Table<N>>,
+        #[cfg(all(
+            any(target_os = "linux", windows),
+            target_pointer_width = "64",
+            target_has_atomic = "64"
+        ))]
+        tags: &'a [super::local::Tags; 16],
+    }
+    impl<const N: usize> std::ops::Deref for Guard<'_, N> {
+        type Target = Table<N>;
+        fn deref(&self) -> &Self::Target {
+            &self.table
+        }
+    }
+    impl<const N: usize> std::ops::DerefMut for Guard<'_, N> {
+        fn deref_mut(&mut self) -> &mut Self::Target {
+            &mut self.table
+        }
+    }
+
+    #[cfg(all(
+        any(target_os = "linux", windows),
+        target_pointer_width = "64",
+        target_has_atomic = "64"
+    ))]
+    impl<const N: usize> Drop for Guard<'_, N> {
+        fn drop(&mut self) {
+            // The mutex still excludes publication until after this drop.
+            // Every publisher needs an unpoisoned guard. Rollback during an
+            // existing unwind can conservatively evict hints as well.
+            if std::thread::panicking() {
+                for tags in self.tags {
+                    tags.publish(&[(0, 0); 2]);
+                }
+            }
+        }
+    }
+
+    impl<const N: usize> Registry<N> {
+        fn guarded<'a>(&'a self, table: MutexGuard<'a, Table<N>>) -> Guard<'a, N> {
+            Guard {
+                table,
+                #[cfg(all(
+                    any(target_os = "linux", windows),
+                    target_pointer_width = "64",
+                    target_has_atomic = "64"
+                ))]
+                tags: &self.tags,
+            }
+        }
+        pub(super) fn lock(&self) -> StatusResult<Guard<'_, N>> {
+            let table = self.table.0.lock().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
+            Ok(self.guarded(table))
+        }
+        #[cfg(test)]
+        pub(super) fn try_table(&self) -> StatusResult<Guard<'_, N>> {
+            let table = self
+                .table
+                .0
+                .try_lock()
+                .map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
+            Ok(self.guarded(table))
+        }
+        pub(super) fn disposal_lock(&self) -> Guard<'_, N> {
+            self.guarded(
+                self.table
+                    .0
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner),
+            )
+        }
+    }
+}
+
 pub(super) struct Registry<const N: usize> {
-    table: Mutex<Table<N>>,
+    table: table_lock::Locked<N>,
+    #[cfg(all(
+        any(target_os = "linux", windows),
+        target_pointer_width = "64",
+        target_has_atomic = "64"
+    ))]
+    tags: [local::Tags; 16],
+    key_cache: [KeyCacheBucket; 16],
+}
+
+type KeyCacheWays = [Option<KeyCacheEntry>; 2];
+
+#[repr(align(128))]
+struct KeyCacheBucket(super::HotLock<KeyCacheWays>);
+
+struct KeyCacheEntry {
+    handle: u64,
+    parent: u64,
+    key: Weak<RwLock<HybridKey>>,
 }
 impl<const N: usize> Registry<N> {
     pub(super) const fn new() -> Self {
         Self {
-            table: Mutex::new(Table {
+            #[cfg(all(
+                any(target_os = "linux", windows),
+                target_pointer_width = "64",
+                target_has_atomic = "64"
+            ))]
+            tags: [const { local::Tags::new() }; 16],
+            key_cache: [const { KeyCacheBucket(super::HotLock::new([None, None])) }; 16],
+            table: table_lock::Locked::new(Table {
+                key_owners: [[(0, 0); 2]; 16],
                 next: 1,
                 search: 0,
                 end: 0,
@@ -238,9 +374,6 @@ impl<const N: usize> Registry<N> {
                 slots: [const { Slot::Vacant }; N],
             }),
         }
-    }
-    fn lock(&self) -> StatusResult<MutexGuard<'_, Table<N>>> {
-        self.table.lock().map_err(|_| Q_PERIAPT_ERR_INTERNAL)
     }
     pub(super) fn reserve(&self, parent: u64) -> StatusResult<Reservation<'_, N>> {
         let mut table = self.lock()?;
@@ -280,12 +413,390 @@ impl<const N: usize> Registry<N> {
         Ok((object.clone(), parent))
     }
 
-    // Check type and owner before cloning just the key lease. Readers still
-    // acquire the key lock only after releasing the registry mutex.
-    pub(super) fn key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
+    // A bucket prediction never substitutes for a full ID comparison.
+    // Bucket hits do not take the table lock. Misses release the bucket
+    // before locking the table. Publish and invalidate take the table first,
+    // then one bucket at a time. A poisoned bucket is permanently bypassed.
+    fn key_bucket(handle: u64) -> usize {
+        let mixed = (handle ^ (handle >> 4) ^ (handle >> 13)) & 15;
+        let [index, ..] = mixed.to_le_bytes();
+        usize::from(index)
+    }
+
+    #[cfg(any(target_os = "macos", target_os = "linux", windows))]
+    #[inline]
+    fn uncached(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
         match self.lock()?.checked_live(handle)? {
             (Object::Key(key), _) => Ok(Arc::clone(key)),
             _ => Err(Q_PERIAPT_ERR_CLOSED),
+        }
+    }
+
+    #[inline]
+    fn key_in_bucket(&self, handle: u64, index: usize) -> StatusResult<Arc<RwLock<HybridKey>>> {
+        self.lookup_key::<false>(handle, index)
+    }
+
+    #[cfg_attr(target_os = "macos", inline(never))]
+    #[cfg_attr(not(target_os = "macos"), inline(always))]
+    fn lookup_key<const PUBLIC: bool>(
+        &self,
+        handle: u64,
+        index: usize,
+    ) -> StatusResult<Arc<RwLock<HybridKey>>> {
+        // After a busy probe use the checked table briefly for that ID.
+        // A hint never retains or grants access to an object.
+        #[cfg(target_os = "macos")]
+        std::thread_local! {
+            static BUSY: std::cell::Cell<(u64,u8)> = const { std::cell::Cell::new((0,0)) };
+        }
+        #[cfg(target_os = "macos")]
+        if PUBLIC
+            && BUSY
+                .try_with(|busy| {
+                    let (id, remaining) = busy.get();
+                    if id == handle && remaining != 0 {
+                        busy.set((id, remaining - 1));
+                        true
+                    } else {
+                        false
+                    }
+                })
+                .unwrap_or(false)
+        {
+            return self.uncached(handle);
+        }
+        // A contended or poisoned bucket cannot supply a lease. Validate
+        // through the table without waiting behind readers of the same ID.
+        #[cfg(target_os = "macos")]
+        let bucket = self
+            .key_cache
+            .get(index)
+            .and_then(|bucket| bucket.0.try_write().ok());
+
+        #[cfg(target_os = "macos")]
+        if bucket.is_none() {
+            if PUBLIC {
+                let _ = BUSY.try_with(|busy| busy.set((handle, 7)));
+            }
+            return self.uncached(handle);
+        }
+
+        #[cfg(not(target_os = "macos"))]
+        let bucket = self.key_cache_lock(index);
+
+        if let Some(bucket) = bucket {
+            if self.table.is_poisoned() {
+                return Err(Q_PERIAPT_ERR_INTERNAL);
+            }
+
+            if let Some(key) = bucket
+                .iter()
+                .flatten()
+                .find(|entry| entry.handle == handle)
+                .and_then(|entry| Weak::upgrade(&entry.key))
+            {
+                return Ok(key);
+            }
+        }
+
+        // On macOS, keep history off the try-write hit and busy paths.
+        #[cfg(target_os = "macos")]
+        if PUBLIC && !Self::seen_recently(handle, index) {
+            return self.uncached(handle);
+        }
+        self.fill_checked(handle, index)
+    }
+
+    #[inline(never)]
+    fn fill_checked(&self, handle: u64, index: usize) -> StatusResult<Arc<RwLock<HybridKey>>> {
+        let mut table = self.lock()?;
+        let (object, parent) = table.checked_live(handle)?;
+        let key = match object {
+            Object::Key(key) => Arc::clone(key),
+            _ => return Err(Q_PERIAPT_ERR_CLOSED),
+        };
+
+        if let (Some(owners), Some(mut bucket)) =
+            (table.key_owners.get_mut(index), self.key_cache_lock(index))
+        {
+            if bucket.iter().flatten().any(|entry| entry.handle == handle) {
+                return Ok(key);
+            }
+
+            let [first, second] = &mut *bucket;
+            *second = first.take();
+            *first = Some(KeyCacheEntry {
+                handle,
+                parent,
+                key: Arc::downgrade(&key),
+            });
+
+            let [newest, older] = owners;
+            *older = *newest;
+            *newest = (handle, parent);
+            #[cfg(all(
+                any(target_os = "linux", windows),
+                target_pointer_width = "64",
+                target_has_atomic = "64"
+            ))]
+            if let Some(tags) = self.tags.get(index) {
+                tags.publish(owners);
+            }
+        }
+
+        Ok(key)
+    }
+
+    #[inline]
+    fn key_cache_lock(&self, index: usize) -> Option<super::HotGuard<'_, KeyCacheWays>> {
+        super::exclusive(&self.key_cache.get(index)?.0).ok()
+    }
+
+    #[inline]
+    pub(super) fn key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
+        self.key_in_bucket(handle, Self::key_bucket(handle))
+    }
+
+    #[cfg(all(
+        any(target_os = "linux", windows),
+        target_pointer_width = "64",
+        target_has_atomic = "64"
+    ))]
+    #[inline(always)]
+    fn hot_key(&self, handle: u64) -> Option<Arc<RwLock<HybridKey>>> {
+        // A tag checks the current publication. The
+        // full ID and the originating bucket must match before an upgrade.
+        let valid = |index: usize| {
+            // The table guard clears all tags before the mutex can poison.
+            self.key_cache
+                .get(index)
+                .is_some_and(|bucket| !bucket.0.is_poisoned())
+                && self
+                    .tags
+                    .get(index)
+                    .is_some_and(|tags| tags.contains(handle))
+        };
+        #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
+        {
+            // Compute the private bucket directly so the publication loads
+            // need not wait for TLS. Other lanes use the checked shared path.
+            let primary = Self::key_bucket(handle);
+            if !valid(primary) {
+                return None;
+            }
+            local::get_if(handle, |origin| origin == primary)
+        }
+        #[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
+        local::get_if(handle, valid)
+    }
+
+    // The history only chooses a lookup path. It never grants a lease.
+    #[cfg(any(target_os = "macos", target_os = "linux", windows))]
+    #[inline]
+    fn seen_recently(handle: u64, index: usize) -> bool {
+        std::thread_local! {
+            static LAST_SEEN: [std::cell::Cell<[u64; 2]>; 16] =
+                const { [const { std::cell::Cell::new([0; 2]) }; 16] };
+        }
+        LAST_SEEN
+            .try_with(|hints| {
+                let Some(hint) = hints.get(index) else {
+                    return false;
+                };
+                let [newest, older] = hint.get();
+                if newest == handle || older == handle {
+                    true
+                } else {
+                    hint.set([handle, newest]);
+                    false
+                }
+            })
+            .unwrap_or(false)
+    }
+
+    #[cfg(any(target_os = "macos", target_os = "linux", windows))]
+    #[cfg_attr(target_os = "macos", inline)]
+    #[cfg_attr(not(target_os = "macos"), inline(always))]
+    pub(super) fn public_read_key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
+        // Independent registries can issue the same numeric ID. Only the
+        // process-wide owner registry may reuse a thread-local weak hint.
+        #[cfg(all(
+            any(target_os = "linux", windows),
+            target_pointer_width = "64",
+            target_has_atomic = "64"
+        ))]
+        let singleton = std::ptr::addr_eq(self, super::owner_registry());
+        #[cfg(all(
+            any(target_os = "linux", windows),
+            target_pointer_width = "64",
+            target_has_atomic = "64"
+        ))]
+        if singleton {
+            if let Some(key) = self.hot_key(handle) {
+                return Ok(key);
+            }
+        }
+        self.public_read_miss(handle)
+    }
+
+    #[cfg(any(target_os = "macos", target_os = "linux", windows))]
+    // Keep the sharded slow lookup out of the independent reader's frame.
+    #[cfg_attr(
+        any(windows, all(target_os = "linux", target_arch = "aarch64")),
+        inline(never)
+    )]
+    #[cfg_attr(
+        not(any(windows, all(target_os = "linux", target_arch = "aarch64"))),
+        inline(always)
+    )]
+    fn public_read_miss(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
+        let index = Self::key_bucket(handle);
+        #[cfg(all(
+            target_os = "linux",
+            target_arch = "aarch64",
+            target_pointer_width = "64",
+            target_has_atomic = "64"
+        ))]
+        // Preserve the ordinary mapping until an overlapping lease has
+        // been observed on this exact handle. Every bucket is still checked.
+        let index = if super::progress::recently_shared(handle) {
+            index.wrapping_add(super::preferred_lane() & 3) & 15
+        } else {
+            index
+        };
+        #[cfg(windows)]
+        let index = index.wrapping_add(super::preferred_lane()) & 15;
+        #[cfg(all(
+            any(target_os = "linux", windows),
+            target_pointer_width = "64",
+            target_has_atomic = "64"
+        ))]
+        let singleton = std::ptr::addr_eq(self, super::owner_registry());
+        #[cfg(not(target_os = "macos"))]
+        if !Self::seen_recently(handle, index) {
+            return self.uncached(handle);
+        }
+        let key = self.lookup_key::<true>(handle, index)?;
+        #[cfg(all(
+            any(target_os = "linux", windows),
+            target_pointer_width = "64",
+            target_has_atomic = "64"
+        ))]
+        if singleton {
+            if let Some(tags) = self.tags.get(index) {
+                #[cfg(target_os = "linux")]
+                {
+                    tags.remember_if_private(handle, index, &key);
+                    #[cfg(target_arch = "aarch64")]
+                    if !tags.contains(handle) && Arc::strong_count(&key) > 2 {
+                        super::progress::shared_reader(handle);
+                    }
+                }
+                // Windows already partitions readers of a single handle by lane.
+                // Its weak count includes copies in other buckets.
+                #[cfg(windows)]
+                if tags.contains(handle) {
+                    local::remember(handle, index, &key);
+                }
+            }
+        }
+        Ok(key)
+    }
+
+    fn invalidate_key_cache(&self, table: &mut Table<N>, handle: u64, object: &Object) {
+        if matches!(object, Object::Key(_)) {
+            #[cfg(not(any(
+                windows,
+                all(
+                    target_os = "linux",
+                    target_arch = "aarch64",
+                    target_pointer_width = "64",
+                    target_has_atomic = "64"
+                )
+            )))]
+            {
+                let index = Self::key_bucket(handle);
+                if let Some(owners) = table.key_owners.get_mut(index) {
+                    self.invalidate_key_matching(index, owners, |key, _| key == handle);
+                }
+            }
+            #[cfg(any(
+                windows,
+                all(
+                    target_os = "linux",
+                    target_arch = "aarch64",
+                    target_pointer_width = "64",
+                    target_has_atomic = "64"
+                )
+            ))]
+            // The same handle may have a weak entry in every lane.
+            for (index, owners) in table.key_owners.iter_mut().enumerate() {
+                self.invalidate_key_matching(index, owners, |key, _| key == handle);
+            }
+        } else if object.is_runtime() {
+            self.invalidate_key_parent(table, handle);
+        }
+    }
+
+    fn invalidate_key_parent(&self, table: &mut Table<N>, parent: u64) {
+        for (index, owners) in table.key_owners.iter_mut().enumerate() {
+            self.invalidate_key_matching(index, owners, |_, owner_parent| owner_parent == parent);
+        }
+    }
+
+    fn invalidate_key_matching(
+        &self,
+        index: usize,
+        owners: &mut [(u64, u64); 2],
+        matches_owner: impl Fn(u64, u64) -> bool,
+    ) {
+        if !owners
+            .iter()
+            .any(|&(handle, parent)| handle != 0 && matches_owner(handle, parent))
+        {
+            return;
+        }
+
+        let Some(mut bucket) = self.key_cache_lock(index) else {
+            *owners = [(0, 0); 2];
+            #[cfg(all(
+                any(target_os = "linux", windows),
+                target_pointer_width = "64",
+                target_has_atomic = "64"
+            ))]
+            if let Some(tags) = self.tags.get(index) {
+                tags.publish(owners);
+            }
+            return;
+        };
+
+        for (slot, owner) in bucket.iter_mut().zip(owners.iter_mut()) {
+            let (handle, parent) = *owner;
+            if handle != 0
+                && matches_owner(handle, parent)
+                && slot
+                    .as_ref()
+                    .is_some_and(|entry| entry.handle == handle && entry.parent == parent)
+            {
+                *slot = None;
+                *owner = (0, 0);
+            }
+        }
+
+        let [first, second] = &mut *bucket;
+        if first.is_none() {
+            std::mem::swap(first, second);
+            let [newest, older] = owners;
+            std::mem::swap(newest, older);
+        }
+        #[cfg(all(
+            any(target_os = "linux", windows),
+            target_pointer_width = "64",
+            target_has_atomic = "64"
+        ))]
+        if let Some(tags) = self.tags.get(index) {
+            tags.publish(owners);
         }
     }
 
@@ -341,7 +852,9 @@ impl<const N: usize> Registry<N> {
     fn take(&self, handle: u64) -> StatusResult<Object> {
         let mut table = self.lock()?;
         let index = table.live_index(handle).ok_or(Q_PERIAPT_ERR_CLOSED)?;
-        table.take_live(index)
+        let object = table.take_live(index)?;
+        self.invalidate_key_cache(&mut table, handle, &object);
+        Ok(object)
     }
     pub(super) fn close(&self, handle: u64) -> StatusResult<()> {
         let object = self.take(handle)?;
@@ -377,6 +890,8 @@ impl<const N: usize> Registry<N> {
                 };
                 let index = cursor + offset;
                 cursor = index + 1;
+                // The parent transition already cleared all its cached leases.
+                // checked_live prevents new fills after that transition.
                 let object = table.take_live(index)?;
                 (object, cursor >= table.end)
             };
@@ -442,6 +957,8 @@ impl<const N: usize> Registry<N> {
                 object: Some(Object::Persistent(next)),
             },
         );
+        // Invalidate only leases belonging to the replaced parent.
+        self.invalidate_key_parent(&mut table, handle);
         drop(table);
         // The old and successor wrappers share the store lease. Do not invoke
         // old Object::close here: that would close the newly committed runtime.
@@ -540,10 +1057,7 @@ impl<const N: usize> Drop for Reservation<'_, N> {
         }
         // Recover a poisoned lock only for disposal. The poison bit remains,
         // so future public operations fail explicitly with ERR_INTERNAL.
-        let mut table = match self.registry.table.lock() {
-            Ok(table) => table,
-            Err(poisoned) => poisoned.into_inner(),
-        };
+        let mut table = self.registry.disposal_lock();
         if !matches!(table.slots.get(self.index), Some(Slot::Pending { id, .. }) if *id == self.id)
         {
             return;

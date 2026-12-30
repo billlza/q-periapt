@@ -796,13 +796,10 @@ fn concurrent_call_admission_keeps_the_exact_limit_and_recovers_capacity() {
     assert!(results
         .iter()
         .all(|result| matches!(result, Ok(_) | Err(Q_PERIAPT_ERR_RESOURCE_LIMIT))));
-    assert_eq!(
-        call_count().load(Ordering::Acquire),
-        Q_PERIAPT_SDK_MAX_CALLS
-    );
+    assert_eq!(active_calls(), Q_PERIAPT_SDK_MAX_CALLS);
     drop(results);
     drop(held);
-    assert_eq!(call_count().load(Ordering::Acquire), 0);
+    assert_eq!(active_calls(), 0);
     assert!(Admission::enter().is_ok());
 }
 
@@ -952,4 +949,118 @@ fn key_public_matches_sdk_on_odd_address_and_wipes_on_closed_rejection() {
     // The span is structurally valid, so rejection must wipe its entire
     // contents without touching either adjacent canary.
     check_export(Q_PERIAPT_ERR_CLOSED, &[0; sdk::PUBLIC_KEY_LEN]);
+}
+
+#[test]
+fn frozen_lanes_preserve_a_remote_release_and_lend_the_last_permit() {
+    let _tests = TESTS.lock().expect("serial test guard");
+    assert_eq!(active_calls(), 0);
+    let preferred = ADMISSION_LANES
+        .get(preferred_lane())
+        .expect("preferred lane");
+    let mut held: Vec<_> = (0..Q_PERIAPT_SDK_MAX_CALLS)
+        .map(|_| Admission::enter().expect("fill all lanes"))
+        .collect();
+    assert!(matches!(
+        Admission::enter(),
+        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
+    ));
+    assert!(ADMISSION_LANES
+        .iter()
+        .all(|lane| lane.0.load(Ordering::Acquire) == ADMISSION_LANE_CAPACITY));
+
+    let pos = held
+        .iter()
+        .position(|call| !std::ptr::eq(call.lane, preferred))
+        .expect("different lane");
+    let borrowed = held.swap_remove(pos);
+    let donor = borrowed.lane;
+    assert!(!std::ptr::eq(donor, preferred));
+    let (tx, rx) = std::sync::mpsc::channel();
+    let slow = ADMISSION_SLOW_LOCK.lock().expect("slow path");
+    let thaw = AdmissionThaw;
+    for lane in &ADMISSION_LANES {
+        lane.0.fetch_or(ADMISSION_FROZEN, Ordering::AcqRel);
+    }
+    let worker = std::thread::spawn(move || {
+        drop(borrowed);
+        let _ = tx.send(());
+    });
+    let released = rx.recv_timeout(std::time::Duration::from_secs(5));
+    let frozen_count = donor.0.load(Ordering::Acquire);
+    let total = active_calls();
+    drop(thaw);
+    drop(slow);
+    worker.join().expect("remote permit drop");
+    released.expect("release progresses while all lanes are frozen");
+    assert_eq!(
+        frozen_count,
+        ADMISSION_FROZEN | (ADMISSION_LANE_CAPACITY - 1)
+    );
+    assert_eq!(total, Q_PERIAPT_SDK_MAX_CALLS - 1);
+
+    let replacement = Admission::enter().expect("borrow only free permit");
+    assert!(std::ptr::eq(replacement.lane, donor));
+    assert!(matches!(
+        Admission::enter_slow(),
+        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
+    ));
+    drop(replacement);
+    drop(held);
+    assert!(ADMISSION_LANES
+        .iter()
+        .all(|lane| lane.0.load(Ordering::Acquire) == 0));
+}
+
+#[test]
+fn migrating_permits_never_reject_the_remaining_call() {
+    let _tests = TESTS.lock().expect("serial test guard");
+    const WORKERS: usize = 8;
+    const ROUNDS: usize = 128;
+    let enter = || Admission::enter().expect("a permit must be free");
+    let fixed: Vec<_> = (0..Q_PERIAPT_SDK_MAX_CALLS - WORKERS - 1)
+        .map(|_| enter())
+        .collect();
+    let initial: Vec<_> = (0..WORKERS).map(|_| enter()).collect();
+    let start = std::sync::Barrier::new(WORKERS + 1);
+    let moving = std::thread::scope(|scope| {
+        let (mut senders, receivers): (Vec<_>, Vec<_>) = (0..WORKERS)
+            .map(|_| std::sync::mpsc::sync_channel::<Admission>(1))
+            .unzip();
+        senders.rotate_left(1);
+        let workers: Vec<_> = senders
+            .into_iter()
+            .zip(receivers)
+            .zip(initial)
+            .map(|((tx, rx), mut held)| {
+                let gate = &start;
+                scope.spawn(move || {
+                    gate.wait();
+                    for _ in 0..ROUNDS {
+                        tx.send(held).expect("transfer permit");
+                        drop(rx.recv().expect("permit from previous worker"));
+                        held = enter();
+                    }
+                    held
+                })
+            })
+            .collect();
+
+        // Transfers preserve the total. Each worker drops before reacquiring,
+        // so at most 63 permits exist outside this one synchronous probe.
+        start.wait();
+        for _ in 0..ROUNDS {
+            drop(enter());
+        }
+        workers
+            .into_iter()
+            .map(|worker| worker.join().expect("permit migration"))
+            .collect::<Vec<_>>()
+    });
+    let last = enter();
+    assert!(matches!(
+        Admission::enter(),
+        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
+    ));
+    drop((fixed, moving, last));
 }

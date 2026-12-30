@@ -78,10 +78,10 @@ pub fn component_public_key(
     traditional: TraditionalKeySource<'_>,
 ) -> Result<PublicKey, Error> {
     let (pq, traditional) = component_material(runtime, pq, traditional)?;
-    Ok(PublicKey {
-        pq: pq.public.pq,
-        traditional: traditional.public.traditional,
-    })
+    Ok(PublicKey::from_parts(
+        pq.public.as_wire_parts().0,
+        traditional.public.as_wire_parts().1,
+    ))
 }
 
 /// Decapsulate against explicitly selected owned components in one runtime.
@@ -106,7 +106,7 @@ pub fn decapsulate_components(
         PqCiphertext::new(&ciphertext.pq),
         TradSecretKey::new(traditional.traditional.as_bytes()),
         TradCiphertext::new(&ciphertext.traditional),
-        TradPublicKey::new(&traditional.public.traditional),
+        TradPublicKey::new(traditional.public.as_wire_parts().1),
         application_context,
     )?;
     Ok(SharedSecret {
@@ -190,10 +190,10 @@ pub(super) fn import_with(
             ExpandedKeyImportError::Backend => Error::Backend,
         },
     )?;
-    let public = PublicKey {
-        pq: *pq.encapsulation_key(),
-        traditional: X25519::public_key(scalar.as_bytes()),
-    };
+    let public = PublicKey::from_parts(
+        pq.encapsulation_key(),
+        &X25519::public_key(scalar.as_bytes()),
+    );
     Ok(HybridKey {
         material: Some(KeyMaterial {
             pq,
