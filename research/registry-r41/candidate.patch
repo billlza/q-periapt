@@ -1,0 +1,1626 @@
+diff --git a/crates/q-periapt-sdk/src/lib.rs b/crates/q-periapt-sdk/src/lib.rs
+--- a/crates/q-periapt-sdk/src/lib.rs
++++ b/crates/q-periapt-sdk/src/lib.rs
+@@ -347,180 +347,186 @@
+         rng(seed.as_mut_bytes())?;
+         rng(traditional.as_mut_bytes())?;
+         let pq = MlKem768::prepare(seed.as_bytes())?;
+-        let public = PublicKey {
+-            pq: *pq.encapsulation_key(),
+-            traditional: X25519::public_key(traditional.as_bytes()),
+-        };
+-        Ok(HybridKey {
+-            material: Some(KeyMaterial {
+-                pq,
+-                traditional,
+-                public,
+-                lease: key_lease,
+-            }),
+-        })
+-    }
+-
+-    /// Encapsulate with platform randomness and the authenticated policy context.
+-    pub fn encapsulate(
+-        &self,
+-        peer: &PublicKey,
+-        application_context: &[u8],
+-    ) -> Result<Encapsulation, Error> {
+-        self.encapsulate_with(peer, application_context, |out| {
+-            getrandom::fill(out).map_err(|_| Error::Entropy)
+-        })
+-    }
+-
+-    fn encapsulate_with(
+-        &self,
+-        peer: &PublicKey,
+-        context: &[u8],
+-        mut rng: impl FnMut(&mut [u8]) -> Result<(), Error>,
+-    ) -> Result<Encapsulation, Error> {
+-        let _operation = self.state.begin()?;
+-        check_context(context)?;
+-        let mut coins = ZeroizingBytes::<32>::zeroed();
+-        let mut scalar = ZeroizingBytes::<32>::zeroed();
+-        rng(coins.as_mut_bytes())?;
+-        rng(scalar.as_mut_bytes())?;
+-        let mut ciphertext = Ciphertext {
+-            pq: [0; ML_KEM_768_CT_LEN],
+-            traditional: [0; 32],
+-        };
+-        let secret = self.state.kem()?.encapsulate(
+-            &peer.pq,
+-            &peer.traditional,
+-            context,
+-            coins.as_bytes(),
+-            scalar.as_bytes(),
+-            &mut ciphertext.pq,
+-            &mut ciphertext.traditional,
+-        )?;
+-        Ok(Encapsulation {
+-            ciphertext,
+-            secret: SharedSecret {
+-                inner: Some(secret),
+-                state: Arc::clone(&self.state),
+-            },
+-        })
+-    }
+-}
+-impl Drop for Runtime {
+-    fn drop(&mut self) {
+-        self.close();
+-    }
+-}
+-
+-struct KeyLease(Arc<State>);
+-impl Drop for KeyLease {
+-    fn drop(&mut self) {
+-        self.0.keys.fetch_sub(1, Ordering::AcqRel);
+-    }
+-}
+-struct KeyMaterial {
+-    pq: PreparedMlKem768Key,
+-    traditional: Box<ZeroizingBytes<32>>,
+-    public: PublicKey,
+-    lease: KeyLease,
+-}
+-
+-/// Non-cloneable hybrid key tied to its verified runtime and paired public key.
+-///
+-/// ```compile_fail
+-/// use q_periapt_sdk::HybridKey;
+-/// fn copy_private_key(key: &HybridKey) -> HybridKey { key.clone() }
+-/// ```
+-pub struct HybridKey {
+-    material: Option<KeyMaterial>,
+-}
+-impl HybridKey {
+-    /// Return only public bytes. Closed/revoked objects reject access.
+-    pub fn public_key(&self) -> Result<&PublicKey, Error> {
+-        let material = self.material.as_ref().ok_or(Error::Closed)?;
+-        material.lease.0.ensure_open()?;
+-        Ok(&material.public)
+-    }
+-    /// Decapsulate without accepting private keys or unrelated paired public keys.
+-    pub fn decapsulate(
+-        &self,
+-        ciphertext: &Ciphertext,
+-        application_context: &[u8],
+-    ) -> Result<SharedSecret, Error> {
+-        let material = self.material.as_ref().ok_or(Error::Closed)?;
+-        let _operation = material.lease.0.begin()?;
+-        check_context(application_context)?;
+-        let secret = material.lease.0.kem()?.decapsulate_prepared(
+-            &material.pq,
+-            PqCiphertext::new(&ciphertext.pq),
+-            TradSecretKey::new(material.traditional.as_bytes()),
+-            TradCiphertext::new(&ciphertext.traditional),
+-            TradPublicKey::new(&material.public.traditional),
+-            application_context,
+-        )?;
+-        Ok(SharedSecret {
+-            inner: Some(secret),
+-            state: Arc::clone(&material.lease.0),
+-        })
+-    }
+-    /// Erase key storage and release its slot. Repeated close is harmless.
+-    /// Exclusive borrowing prevents disposal during a synchronous native call.
+-    pub fn close(&mut self) {
+-        self.material = None;
+-    }
+-}
+-
+-fn check_context(context: &[u8]) -> Result<(), Error> {
+-    if context.len() > MAX_APPLICATION_CONTEXT_BYTES {
+-        Err(Error::InvalidLength)
+-    } else {
+-        Ok(())
+-    }
+-}
+-
+-/// Public hybrid encapsulation key. Parsing checks framing; KEM operations check validity.
+-#[derive(Clone)]
+-pub struct PublicKey {
+-    pq: [u8; ML_KEM_768_PK_LEN],
+-    traditional: [u8; 32],
+-}
+-impl PublicKey {
+-    /// Decode exactly 1216 public bytes.
+-    pub fn from_bytes(bytes: &[u8]) -> Result<Self, Error> {
+-        if bytes.len() != PUBLIC_KEY_LEN {
+-            return Err(Error::InvalidLength);
+-        }
+-        let (pq, traditional) = bytes.split_at(ML_KEM_768_PK_LEN);
+-        Ok(Self {
+-            pq: pq.try_into().map_err(|_| Error::InvalidLength)?,
+-            traditional: traditional.try_into().map_err(|_| Error::InvalidLength)?,
+-        })
+-    }
+-    /// Borrow the ML-KEM and traditional public bytes in canonical wire order.
+-    ///
+-    /// Concatenating the two parts yields exactly the encoding returned by
+-    /// [`Self::to_bytes`]. The arrays need not be adjacent in memory.
+-    #[must_use]
+-    #[inline]
+-    pub fn as_wire_parts(&self) -> (&[u8; ML_KEM_768_PK_LEN], &[u8; 32]) {
+-        (&self.pq, &self.traditional)
+-    }
+-
+-    /// Encode public bytes; this never exports a private key.
+-    pub fn to_bytes(&self) -> [u8; PUBLIC_KEY_LEN] {
+-        let mut bytes = [0; PUBLIC_KEY_LEN];
+-        let (pq, traditional) = bytes.split_at_mut(ML_KEM_768_PK_LEN);
+-        pq.copy_from_slice(&self.pq);
+-        traditional.copy_from_slice(&self.traditional);
+-        bytes
+-    }
+-
+-    /// Encode canonical public bytes directly into a newly owned vector.
+-    pub fn to_vec(&self) -> Vec<u8> {
+-        let mut out = Vec::with_capacity(PUBLIC_KEY_LEN);
+-        out.extend_from_slice(&self.pq);
+-        out.extend_from_slice(&self.traditional);
+-        out
++        let public = PublicKey::from_parts(
++            pq.encapsulation_key(),
++            &X25519::public_key(traditional.as_bytes()),
++        );
++        Ok(HybridKey {
++            material: Some(KeyMaterial {
++                pq,
++                traditional,
++                public,
++                lease: key_lease,
++            }),
++        })
++    }
++
++    /// Encapsulate with platform randomness and the authenticated policy context.
++    pub fn encapsulate(
++        &self,
++        peer: &PublicKey,
++        application_context: &[u8],
++    ) -> Result<Encapsulation, Error> {
++        self.encapsulate_with(peer, application_context, |out| {
++            getrandom::fill(out).map_err(|_| Error::Entropy)
++        })
++    }
++
++    fn encapsulate_with(
++        &self,
++        peer: &PublicKey,
++        context: &[u8],
++        mut rng: impl FnMut(&mut [u8]) -> Result<(), Error>,
++    ) -> Result<Encapsulation, Error> {
++        let _operation = self.state.begin()?;
++        check_context(context)?;
++        let mut coins = ZeroizingBytes::<32>::zeroed();
++        let mut scalar = ZeroizingBytes::<32>::zeroed();
++        rng(coins.as_mut_bytes())?;
++        rng(scalar.as_mut_bytes())?;
++        let mut ciphertext = Ciphertext {
++            pq: [0; ML_KEM_768_CT_LEN],
++            traditional: [0; 32],
++        };
++        let (pq, traditional) = peer.as_wire_parts();
++        let secret = self.state.kem()?.encapsulate(
++            pq,
++            traditional,
++            context,
++            coins.as_bytes(),
++            scalar.as_bytes(),
++            &mut ciphertext.pq,
++            &mut ciphertext.traditional,
++        )?;
++        Ok(Encapsulation {
++            ciphertext,
++            secret: SharedSecret {
++                inner: Some(secret),
++                state: Arc::clone(&self.state),
++            },
++        })
++    }
++}
++impl Drop for Runtime {
++    fn drop(&mut self) {
++        self.close();
++    }
++}
++
++struct KeyLease(Arc<State>);
++impl Drop for KeyLease {
++    fn drop(&mut self) {
++        self.0.keys.fetch_sub(1, Ordering::AcqRel);
++    }
++}
++struct KeyMaterial {
++    pq: PreparedMlKem768Key,
++    traditional: Box<ZeroizingBytes<32>>,
++    public: PublicKey,
++    lease: KeyLease,
++}
++
++/// Non-cloneable hybrid key tied to its verified runtime and paired public key.
++///
++/// ```compile_fail
++/// use q_periapt_sdk::HybridKey;
++/// fn copy_private_key(key: &HybridKey) -> HybridKey { key.clone() }
++/// ```
++pub struct HybridKey {
++    material: Option<KeyMaterial>,
++}
++impl HybridKey {
++    /// Return only public bytes. Closed/revoked objects reject access.
++    pub fn public_key(&self) -> Result<&PublicKey, Error> {
++        let material = self.material.as_ref().ok_or(Error::Closed)?;
++        material.lease.0.ensure_open()?;
++        Ok(&material.public)
++    }
++    /// Decapsulate without accepting private keys or unrelated paired public keys.
++    pub fn decapsulate(
++        &self,
++        ciphertext: &Ciphertext,
++        application_context: &[u8],
++    ) -> Result<SharedSecret, Error> {
++        let material = self.material.as_ref().ok_or(Error::Closed)?;
++        let _operation = material.lease.0.begin()?;
++        check_context(application_context)?;
++        let secret = material.lease.0.kem()?.decapsulate_prepared(
++            &material.pq,
++            PqCiphertext::new(&ciphertext.pq),
++            TradSecretKey::new(material.traditional.as_bytes()),
++            TradCiphertext::new(&ciphertext.traditional),
++            TradPublicKey::new(material.public.as_wire_parts().1),
++            application_context,
++        )?;
++        Ok(SharedSecret {
++            inner: Some(secret),
++            state: Arc::clone(&material.lease.0),
++        })
++    }
++    /// Erase key storage and release its slot. Repeated close is harmless.
++    /// Exclusive borrowing prevents disposal during a synchronous native call.
++    pub fn close(&mut self) {
++        self.material = None;
++    }
++}
++
++fn check_context(context: &[u8]) -> Result<(), Error> {
++    if context.len() > MAX_APPLICATION_CONTEXT_BYTES {
++        Err(Error::InvalidLength)
++    } else {
++        Ok(())
++    }
++}
++
++/// Public hybrid encapsulation key. Parsing checks framing; KEM operations check validity.
++#[derive(Clone)]
++pub struct PublicKey {
++    wire: [u8; PUBLIC_KEY_LEN],
++}
++impl PublicKey {
++    fn from_parts(pq: &[u8; ML_KEM_768_PK_LEN], traditional: &[u8; 32]) -> Self {
++        let mut wire = [0; PUBLIC_KEY_LEN];
++        let (prefix, suffix) = wire.split_at_mut(ML_KEM_768_PK_LEN);
++        prefix.copy_from_slice(pq);
++        suffix.copy_from_slice(traditional);
++        Self { wire }
++    }
++
++    /// Decode exactly 1216 public bytes.
++    pub fn from_bytes(bytes: &[u8]) -> Result<Self, Error> {
++        Ok(Self {
++            wire: bytes.try_into().map_err(|_| Error::InvalidLength)?,
++        })
++    }
++
++    /// Borrow the canonical ML-KEM-768 and X25519 public bytes as one array.
++    #[must_use]
++    #[inline]
++    pub fn as_wire_bytes(&self) -> &[u8; PUBLIC_KEY_LEN] {
++        &self.wire
++    }
++
++    /// Borrow the two components of [`Self::as_wire_bytes`] in canonical wire order.
++    #[must_use]
++    #[inline]
++    pub fn as_wire_parts(&self) -> (&[u8; ML_KEM_768_PK_LEN], &[u8; 32]) {
++        // The fixed-size array contains both complete components for every key.
++        const _: () = assert!(PUBLIC_KEY_LEN == ML_KEM_768_PK_LEN + 32);
++        (
++            self.wire.first_chunk().expect("fixed ML-KEM prefix"),
++            self.wire.last_chunk().expect("fixed X25519 suffix"),
++        )
++    }
++
++    /// Encode public bytes; this never exports a private key.
++    pub fn to_bytes(&self) -> [u8; PUBLIC_KEY_LEN] {
++        self.wire
++    }
++
++    /// Encode canonical public bytes directly into a newly owned vector.
++    pub fn to_vec(&self) -> Vec<u8> {
++        self.wire.to_vec()
+     }
+ }
+ 
+diff --git a/crates/q-periapt-sdk/src/expert.rs b/crates/q-periapt-sdk/src/expert.rs
+--- a/crates/q-periapt-sdk/src/expert.rs
++++ b/crates/q-periapt-sdk/src/expert.rs
+@@ -78,122 +78,122 @@
+     traditional: TraditionalKeySource<'_>,
+ ) -> Result<PublicKey, Error> {
+     let (pq, traditional) = component_material(runtime, pq, traditional)?;
+-    Ok(PublicKey {
+-        pq: pq.public.pq,
+-        traditional: traditional.public.traditional,
+-    })
+-}
+-
+-/// Decapsulate against explicitly selected owned components in one runtime.
+-///
+-/// The same ContextBound implementation binds both selected public keys and
+-/// ciphertexts. Private key bytes remain inside the owners; the operation uses
+-/// one admission slot, and the result retains their shared runtime revocation.
+-/// Invalid PQ ciphertexts preserve implicit rejection. Protocol authentication,
+-/// key-use policy and atomic prekey consumption remain the protocol's duties.
+-pub fn decapsulate_components(
+-    runtime: &Runtime,
+-    pq: PqKeySource<'_>,
+-    traditional: TraditionalKeySource<'_>,
+-    ciphertext: &Ciphertext,
+-    application_context: &[u8],
+-) -> Result<SharedSecret, Error> {
+-    let (pq, traditional) = component_material(runtime, pq, traditional)?;
+-    let _operation = pq.lease.0.begin()?;
+-    check_context(application_context)?;
+-    let secret = pq.lease.0.kem()?.decapsulate_prepared(
+-        &pq.pq,
+-        PqCiphertext::new(&ciphertext.pq),
+-        TradSecretKey::new(traditional.traditional.as_bytes()),
+-        TradCiphertext::new(&ciphertext.traditional),
+-        TradPublicKey::new(&traditional.public.traditional),
+-        application_context,
+-    )?;
+-    Ok(SharedSecret {
+-        inner: Some(secret),
+-        state: Arc::clone(&pq.lease.0),
+-    })
+-}
+-
+-// QPK + format version 1, suite 1, ContextBound 2, expanded 1, reserved 0.
+-const HEADER: [u8; 8] = [b'Q', b'P', b'K', 1, 1, 2, 1, 0];
+-/// Exact transfer size: 8-byte format header, 2400-byte ML-KEM key, 32-byte X25519 scalar.
+-pub const EXPANDED_KEY_LEN: usize = HEADER.len() + ML_KEM_768_SK_LEN + 32;
+-
+-/// One explicit private-key export. Its heap storage is erased on drop/close.
+-/// No clone, debug, serialization or plaintext persistence implementation is supplied.
+-pub struct ExportedKey {
+-    bytes: Box<ZeroizingBytes<EXPANDED_KEY_LEN>>,
+-}
+-impl ExportedKey {
+-    /// Borrow the explicitly exported plaintext. Copies are the caller's responsibility.
+-    pub fn as_bytes(&self) -> &[u8; EXPANDED_KEY_LEN] {
+-        self.bytes.as_bytes()
+-    }
+-    /// Erase the export immediately. Re-importing the cleared representation fails.
+-    pub fn close(&mut self) {
+-        self.bytes.clear();
+-    }
+-}
+-
+-/// Export an open hybrid key in the fixed expanded format. All external copies
+-/// remain usable after runtime revocation; the application must protect/erase them.
+-pub fn export_expanded(key: &HybridKey) -> Result<ExportedKey, Error> {
+-    let material = key.material.as_ref().ok_or(Error::Closed)?;
+-    let _operation = material.lease.0.begin()?;
+-    let mut bytes = Box::new(ZeroizingBytes::<EXPANDED_KEY_LEN>::zeroed());
+-    let (header, payload) = bytes.as_mut_bytes().split_at_mut(HEADER.len());
+-    header.copy_from_slice(&HEADER);
+-    let (pq, traditional) = payload.split_at_mut(ML_KEM_768_SK_LEN);
+-    material
+-        .pq
+-        .export_expanded_for_expert(pq.try_into().map_err(|_| Error::Backend)?);
+-    traditional.copy_from_slice(material.traditional.as_bytes());
+-    Ok(ExportedKey { bytes })
+-}
+-
+-/// Import plaintext into a separately verified runtime. Reconstructs both public
+-/// keys, uses fresh platform coins for ML-KEM pairwise validation, and never
+-/// accepts this format as a seed-derived/X-Wing key or as an authorization token.
+-pub fn import_expanded(runtime: &Runtime, bytes: &[u8]) -> Result<HybridKey, Error> {
+-    import_with(runtime, bytes, |out| {
+-        getrandom::fill(out).map_err(|_| Error::Entropy)
+-    })
+-}
+-
+-pub(super) fn import_with(
+-    runtime: &Runtime,
+-    bytes: &[u8],
+-    mut rng: impl FnMut(&mut [u8]) -> Result<(), Error>,
+-) -> Result<HybridKey, Error> {
+-    let _operation = runtime.state.begin()?;
+-    if bytes.len() != EXPANDED_KEY_LEN {
+-        return Err(Error::InvalidLength);
+-    }
+-    let (header, payload) = bytes.split_at(HEADER.len());
+-    if header != HEADER {
+-        return Err(Error::InvalidPrivateKey);
+-    }
+-    reserve(&runtime.state.keys, runtime.state.limits.max_live_keys)?;
+-    let lease = KeyLease(Arc::clone(&runtime.state));
+-    let (pq, traditional) = payload.split_at(ML_KEM_768_SK_LEN);
+-    let mut decapsulation_key = Box::new(ZeroizingBytes::<ML_KEM_768_SK_LEN>::zeroed());
+-    decapsulation_key.as_mut_bytes().copy_from_slice(pq);
+-    let mut scalar = Box::new(ZeroizingBytes::<32>::zeroed());
+-    scalar.as_mut_bytes().copy_from_slice(traditional);
+-    let mut coins = ZeroizingBytes::<32>::zeroed();
+-    rng(coins.as_mut_bytes())?;
+-    let pq = MlKem768::import_expanded_for_expert(decapsulation_key, coins.as_bytes()).map_err(
+-        |error| match error {
+-            ExpandedKeyImportError::InvalidKey => Error::InvalidPrivateKey,
+-            ExpandedKeyImportError::ResourceLimit => Error::ResourceLimit,
+-            ExpandedKeyImportError::Backend => Error::Backend,
+-        },
+-    )?;
+-    let public = PublicKey {
+-        pq: *pq.encapsulation_key(),
+-        traditional: X25519::public_key(scalar.as_bytes()),
+-    };
++    Ok(PublicKey::from_parts(
++        pq.public.as_wire_parts().0,
++        traditional.public.as_wire_parts().1,
++    ))
++}
++
++/// Decapsulate against explicitly selected owned components in one runtime.
++///
++/// The same ContextBound implementation binds both selected public keys and
++/// ciphertexts. Private key bytes remain inside the owners; the operation uses
++/// one admission slot, and the result retains their shared runtime revocation.
++/// Invalid PQ ciphertexts preserve implicit rejection. Protocol authentication,
++/// key-use policy and atomic prekey consumption remain the protocol's duties.
++pub fn decapsulate_components(
++    runtime: &Runtime,
++    pq: PqKeySource<'_>,
++    traditional: TraditionalKeySource<'_>,
++    ciphertext: &Ciphertext,
++    application_context: &[u8],
++) -> Result<SharedSecret, Error> {
++    let (pq, traditional) = component_material(runtime, pq, traditional)?;
++    let _operation = pq.lease.0.begin()?;
++    check_context(application_context)?;
++    let secret = pq.lease.0.kem()?.decapsulate_prepared(
++        &pq.pq,
++        PqCiphertext::new(&ciphertext.pq),
++        TradSecretKey::new(traditional.traditional.as_bytes()),
++        TradCiphertext::new(&ciphertext.traditional),
++        TradPublicKey::new(traditional.public.as_wire_parts().1),
++        application_context,
++    )?;
++    Ok(SharedSecret {
++        inner: Some(secret),
++        state: Arc::clone(&pq.lease.0),
++    })
++}
++
++// QPK + format version 1, suite 1, ContextBound 2, expanded 1, reserved 0.
++const HEADER: [u8; 8] = [b'Q', b'P', b'K', 1, 1, 2, 1, 0];
++/// Exact transfer size: 8-byte format header, 2400-byte ML-KEM key, 32-byte X25519 scalar.
++pub const EXPANDED_KEY_LEN: usize = HEADER.len() + ML_KEM_768_SK_LEN + 32;
++
++/// One explicit private-key export. Its heap storage is erased on drop/close.
++/// No clone, debug, serialization or plaintext persistence implementation is supplied.
++pub struct ExportedKey {
++    bytes: Box<ZeroizingBytes<EXPANDED_KEY_LEN>>,
++}
++impl ExportedKey {
++    /// Borrow the explicitly exported plaintext. Copies are the caller's responsibility.
++    pub fn as_bytes(&self) -> &[u8; EXPANDED_KEY_LEN] {
++        self.bytes.as_bytes()
++    }
++    /// Erase the export immediately. Re-importing the cleared representation fails.
++    pub fn close(&mut self) {
++        self.bytes.clear();
++    }
++}
++
++/// Export an open hybrid key in the fixed expanded format. All external copies
++/// remain usable after runtime revocation; the application must protect/erase them.
++pub fn export_expanded(key: &HybridKey) -> Result<ExportedKey, Error> {
++    let material = key.material.as_ref().ok_or(Error::Closed)?;
++    let _operation = material.lease.0.begin()?;
++    let mut bytes = Box::new(ZeroizingBytes::<EXPANDED_KEY_LEN>::zeroed());
++    let (header, payload) = bytes.as_mut_bytes().split_at_mut(HEADER.len());
++    header.copy_from_slice(&HEADER);
++    let (pq, traditional) = payload.split_at_mut(ML_KEM_768_SK_LEN);
++    material
++        .pq
++        .export_expanded_for_expert(pq.try_into().map_err(|_| Error::Backend)?);
++    traditional.copy_from_slice(material.traditional.as_bytes());
++    Ok(ExportedKey { bytes })
++}
++
++/// Import plaintext into a separately verified runtime. Reconstructs both public
++/// keys, uses fresh platform coins for ML-KEM pairwise validation, and never
++/// accepts this format as a seed-derived/X-Wing key or as an authorization token.
++pub fn import_expanded(runtime: &Runtime, bytes: &[u8]) -> Result<HybridKey, Error> {
++    import_with(runtime, bytes, |out| {
++        getrandom::fill(out).map_err(|_| Error::Entropy)
++    })
++}
++
++pub(super) fn import_with(
++    runtime: &Runtime,
++    bytes: &[u8],
++    mut rng: impl FnMut(&mut [u8]) -> Result<(), Error>,
++) -> Result<HybridKey, Error> {
++    let _operation = runtime.state.begin()?;
++    if bytes.len() != EXPANDED_KEY_LEN {
++        return Err(Error::InvalidLength);
++    }
++    let (header, payload) = bytes.split_at(HEADER.len());
++    if header != HEADER {
++        return Err(Error::InvalidPrivateKey);
++    }
++    reserve(&runtime.state.keys, runtime.state.limits.max_live_keys)?;
++    let lease = KeyLease(Arc::clone(&runtime.state));
++    let (pq, traditional) = payload.split_at(ML_KEM_768_SK_LEN);
++    let mut decapsulation_key = Box::new(ZeroizingBytes::<ML_KEM_768_SK_LEN>::zeroed());
++    decapsulation_key.as_mut_bytes().copy_from_slice(pq);
++    let mut scalar = Box::new(ZeroizingBytes::<32>::zeroed());
++    scalar.as_mut_bytes().copy_from_slice(traditional);
++    let mut coins = ZeroizingBytes::<32>::zeroed();
++    rng(coins.as_mut_bytes())?;
++    let pq = MlKem768::import_expanded_for_expert(decapsulation_key, coins.as_bytes()).map_err(
++        |error| match error {
++            ExpandedKeyImportError::InvalidKey => Error::InvalidPrivateKey,
++            ExpandedKeyImportError::ResourceLimit => Error::ResourceLimit,
++            ExpandedKeyImportError::Backend => Error::Backend,
++        },
++    )?;
++    let public = PublicKey::from_parts(
++        pq.encapsulation_key(),
++        &X25519::public_key(scalar.as_bytes()),
++    );
+     Ok(HybridKey {
+         material: Some(KeyMaterial {
+             pq,
+diff --git a/crates/q-periapt-sdk/src/tests.rs b/crates/q-periapt-sdk/src/tests.rs
+--- a/crates/q-periapt-sdk/src/tests.rs
++++ b/crates/q-periapt-sdk/src/tests.rs
+@@ -1279,6 +1279,18 @@
+     // The four bytes straddling it are 9e 9f | a0 a1.
+     let (expected_pq, expected_traditional) = canonical.split_at(1184);
+     let (pq, traditional) = key.as_wire_parts();
++    let borrowed = key.as_wire_bytes();
++    assert_eq!(borrowed, &wire);
++    assert_eq!(std::mem::size_of::<PublicKey>(), PUBLIC_KEY_LEN);
++    assert!(std::ptr::eq(pq.as_ptr(), borrowed.as_ptr()));
++    assert!(std::ptr::eq(
++        traditional.as_ptr(),
++        borrowed.as_ptr().wrapping_add(1184)
++    ));
++    assert_eq!(
++        PublicKey::from_parts(pq, traditional).as_wire_bytes(),
++        borrowed
++    );
+     assert_eq!(pq.as_slice(), expected_pq);
+     assert_eq!(traditional.as_slice(), expected_traditional);
+     assert!(pq.ends_with(&[0x9e, 0x9f]));
+diff --git a/crates/q-periapt-ffi/src/sdk.rs b/crates/q-periapt-ffi/src/sdk.rs
+--- a/crates/q-periapt-ffi/src/sdk.rs
++++ b/crates/q-periapt-ffi/src/sdk.rs
+@@ -807,492 +807,488 @@
+ #[no_mangle]
+ pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptOutput) -> i32 {
+     // SAFETY: the caller supplies writable storage. execute_with_mode checks
+-    // the entire range before invoking the closure. The length check below
+-    // partitions that range into disjoint, exhaustive spans, so the offset
+-    // cannot wrap. Both writes use OutBuf without borrowing or reading the
+-    // potentially uninitialized destination.
+-    let status = unsafe {
+-        execute_with_mode(
+-            [],
+-            [(output, Q_PERIAPT_SDK_PUBLIC_KEY_LEN)],
+-            CallMode::PublicKey,
+-            || {
+-                #[cfg(any(target_os = "macos", target_os = "linux", windows))]
+-                let key = owner_registry().public_read_key(handle)?;
+-                #[cfg(not(any(target_os = "macos", target_os = "linux", windows)))]
+-                let key = owner_registry().key(handle)?;
+-                let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
+-                let public_key = key.public_key().map_err(map_error)?;
+-                let (pq, traditional) = public_key.as_wire_parts();
+-                if pq.len().checked_add(traditional.len()) != Some(output.len) {
+-                    return Err(Q_PERIAPT_ERR_INTERNAL);
+-                }
+-
+-                let prefix = QPeriaptOutput {
+-                    data: output.data,
+-                    len: pq.len(),
+-                };
+-                let suffix = QPeriaptOutput {
+-                    data: output.data.wrapping_add(pq.len()),
+-                    len: traditional.len(),
+-                };
+-                write(prefix, pq)?;
+-                write(suffix, traditional)
+-            },
+-        )
+-    };
+-    #[cfg(all(
+-        any(target_os = "linux", windows),
+-        target_pointer_width = "64",
+-        target_has_atomic = "64"
+-    ))]
+-    if status == Q_PERIAPT_OK {
+-        #[cfg(target_os = "linux")]
+-        progress::after_public_read(handle);
+-        #[cfg(windows)]
+-        progress::after_public_read();
+-    }
+-    status
+-}
+-
+-/// Encapsulate with fresh platform randomness, returning ciphertext and a secret owner.
+-/// # Safety
+-/// Input regions are readable/immutable for the call. Outputs are writable for
+-/// their stated lengths and disjoint from all inputs and each other.
+-#[no_mangle]
+-pub unsafe extern "C" fn q_periapt_sdk_encapsulate(
+-    handle: u64,
+-    peer: QPeriaptInput,
+-    context: QPeriaptInput,
+-    ciphertext: QPeriaptOutput,
+-    out_secret: *mut u64,
+-) -> i32 {
+-    let secret_out = handle_output(out_secret);
+-    // SAFETY: the caller guarantees buffer validity; execute checks shapes/aliasing first.
+-    unsafe {
+-        execute(
+-            [
+-                input(peer, sdk::PUBLIC_KEY_LEN, sdk::PUBLIC_KEY_LEN),
+-                input(context, 0, 65_536),
+-            ],
+-            [(ciphertext, sdk::CIPHERTEXT_LEN), (secret_out, 8)],
+-            || {
+-                let runtime = runtime(handle)?;
+-                let mut slot = owner_registry().reserve(handle)?;
+-                let peer = PublicKey::from_bytes(read(peer)?).map_err(map_error)?;
+-                let result = runtime
+-                    .encapsulate(&peer, read(context)?)
+-                    .map_err(map_error)?;
+-                slot.install(Object::Secret(Arc::new(RwLock::new(result.secret))))?;
+-                write(ciphertext, &result.ciphertext.to_bytes())?;
+-                write(secret_out, &slot.id().to_ne_bytes())?;
+-                slot.publish()
+-            },
+-        )
+-    }
+-}
+-
+-/// Decapsulate with the owner's paired keys and verified runtime. Correct-length
+-/// invalid PQ ciphertexts still succeed with an implicit-rejection secret.
+-/// # Safety
+-/// Inputs are readable/immutable for the call; `out_secret` is writable for
+-/// eight bytes and disjoint from inputs.
+-#[no_mangle]
+-pub unsafe extern "C" fn q_periapt_sdk_decapsulate(
+-    handle: u64,
+-    ciphertext: QPeriaptInput,
+-    context: QPeriaptInput,
+-    out_secret: *mut u64,
+-) -> i32 {
+-    let output = handle_output(out_secret);
+-    // SAFETY: the documented validity/lifetime contract applies to all regions.
+-    unsafe {
+-        execute(
+-            [
+-                input(ciphertext, sdk::CIPHERTEXT_LEN, sdk::CIPHERTEXT_LEN),
+-                input(context, 0, 65_536),
+-            ],
+-            [(output, 8)],
+-            || {
+-                let (object, parent) = owner_registry().get(handle)?;
+-                let Object::Key(key) = object else {
+-                    return Err(Q_PERIAPT_ERR_CLOSED);
+-                };
+-                let mut slot = owner_registry().reserve(parent)?;
+-                let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
+-                let ciphertext = Ciphertext::from_bytes(read(ciphertext)?).map_err(map_error)?;
+-                let secret = key
+-                    .decapsulate(&ciphertext, read(context)?)
+-                    .map_err(map_error)?;
+-                slot.install(Object::Secret(Arc::new(RwLock::new(secret))))?;
+-                write(output, &slot.id().to_ne_bytes())?;
+-                slot.publish()
+-            },
+-        )
+-    }
+-}
+-
+-/// Explicitly copy a combined secret for an external protocol/KDF. The caller
+-/// owns this exported copy; this is not a private-key export or key confirmation.
+-/// # Safety
+-/// `output` is a valid writable region of exactly 32 bytes for the call.
+-#[no_mangle]
+-pub unsafe extern "C" fn q_periapt_sdk_secret_export(handle: u64, output: QPeriaptOutput) -> i32 {
+-    // SAFETY: output validity is required by the public contract.
+-    unsafe {
+-        execute([], [(output, 32)], || {
+-            let Object::Secret(secret) = owner_registry().get(handle)?.0 else {
+-                return Err(Q_PERIAPT_ERR_CLOSED);
+-            };
+-            let secret = secret.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
+-            write(
+-                output,
+-                secret.export_for_protocol().map_err(map_error)?.as_bytes(),
+-            )
+-        })
+-    }
+-}
+-
+-/// Derive an owned 256-bit application key using version-1 HKDF-SHA-256. Binds
+-/// runtime policy/root, fixed suite/profile, purpose, protocol label and context.
+-/// This is not a TLS key schedule, peer authentication or key confirmation.
+-/// # Safety
+-/// Inputs are readable/immutable for the call; `out_key` is writable for eight
+-/// bytes and disjoint from inputs. Label is 1..=255 bytes; context is <=64 KiB.
+-#[no_mangle]
+-pub unsafe extern "C" fn q_periapt_sdk_secret_derive(
+-    handle: u64,
+-    purpose: u32,
+-    protocol_label: QPeriaptInput,
+-    context: QPeriaptInput,
+-    out_key: *mut u64,
+-) -> i32 {
+-    let output = handle_output(out_key);
+-    // SAFETY: execute validates all public extents/aliasing before accessing them.
+-    unsafe {
+-        execute(
+-            [
+-                input(protocol_label, 1, sdk::MAX_PROTOCOL_LABEL_BYTES),
+-                input(context, 0, 65_536),
+-            ],
+-            [(output, 8)],
+-            || {
+-                let purpose = sdk::KeyPurpose::try_from(purpose).map_err(map_error)?;
+-                let (object, parent) = owner_registry().get(handle)?;
+-                let Object::Secret(secret) = object else {
+-                    return Err(Q_PERIAPT_ERR_CLOSED);
+-                };
+-                let mut slot = owner_registry().reserve(parent)?;
+-                let secret = secret.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
+-                let key = secret
+-                    .derive_key(purpose, read(protocol_label)?, read(context)?)
+-                    .map_err(map_error)?;
+-                slot.install(Object::DerivedKey(Arc::new(RwLock::new(key))))?;
+-                write(output, &slot.id().to_ne_bytes())?;
+-                slot.publish()
+-            },
+-        )
+-    }
+-}
+-
+-/// Explicitly copy one derived application key. A KEM-secret handle is rejected.
+-/// The caller owns and must erase the exported copy.
+-/// # Safety
+-/// `output` is writable for exactly 32 bytes for the entire call.
+-#[no_mangle]
+-pub unsafe extern "C" fn q_periapt_sdk_derived_key_export(
+-    handle: u64,
+-    output: QPeriaptOutput,
+-) -> i32 {
+-    // SAFETY: output validity is required by the caller contract.
+-    unsafe {
+-        execute([], [(output, 32)], || {
+-            let Object::DerivedKey(key) = owner_registry().get(handle)?.0 else {
+-                return Err(Q_PERIAPT_ERR_CLOSED);
+-            };
+-            let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
+-            write(
+-                output,
+-                key.export_for_protocol().map_err(map_error)?.as_bytes(),
+-            )
+-        })
+-    }
+-}
+-
+-/// Revoke an owner handle. Runtime close also revokes all child handles and
+-/// disposes those still registered. Operations retain memory until their lease
+-/// ends; no new child can publish after runtime revocation. A concurrent closer
+-/// may already own disposal of a child. Repeated close returns ERR_CLOSED.
+-#[no_mangle]
+-pub extern "C" fn q_periapt_sdk_close(handle: u64) -> i32 {
+-    match catch_unwind(AssertUnwindSafe(|| owner_registry().close(handle))) {
+-        Ok(Ok(())) => Q_PERIAPT_OK,
+-        Ok(Err(error)) => error,
+-        Err(_) => Q_PERIAPT_ERR_PANIC,
+-    }
+-}
+-
+-#[cfg(test)]
+-mod tests;
+-
+-#[cfg(all(
+-    target_os = "linux",
+-    target_pointer_width = "64",
+-    target_has_atomic = "64"
+-))]
+-mod progress {
+-    use std::sync::atomic::{AtomicUsize, Ordering};
+-    #[repr(align(128))]
+-    struct Count(AtomicUsize);
+-    // Preserve the active count across wraparound of the activity epoch.
+-    const COUNT: usize = 0x7f;
+-    const STEP: usize = COUNT + 1;
+-    const _: () = assert!(super::Q_PERIAPT_SDK_MAX_CALLS <= COUNT);
+-    // A relaxed sample can only cause or skip a yield. It is shared across
+-    // runtimes and never participates in admission or revocation.
+-    static ACTIVE: Count = Count(AtomicUsize::new(0));
+-    #[must_use]
+-    pub(super) struct Generation(());
+-    impl Generation {
+-        #[inline]
+-        pub(super) fn start() -> Self {
+-            ACTIVE.0.fetch_add(STEP + 1, Ordering::Relaxed);
+-            Self(())
+-        }
+-    }
+-    impl Drop for Generation {
+-        #[inline]
+-        fn drop(&mut self) {
+-            ACTIVE.0.fetch_add(STEP - 1, Ordering::Relaxed);
+-        }
+-    }
+-    // Counts of successful reads. These control the scheduling hint only.
+-    // The independent ARM reader uses a longer window than the x86 reader.
+-    const PERIOD: u16 = if cfg!(target_arch = "aarch64") {
+-        1_792
+-    } else {
+-        1_280
+-    };
+-    std::thread_local! {
+-        static LAST: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+-        static REMAINING: std::cell::Cell<u16> = const { std::cell::Cell::new(PERIOD) };
+-        #[cfg(target_arch="aarch64")]
+-        static SHARED: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
+-    }
+-    // Routing and scheduling only. A hit never grants access. The next
+-    // sample clears the handle even if the calling thread changes keys.
+-    #[cfg(target_arch = "aarch64")]
+-    #[inline]
+-    pub(super) fn recently_shared(handle: u64) -> bool {
+-        handle != 0
+-            && SHARED
+-                .try_with(|last| last.get() == handle)
+-                .unwrap_or(false)
+-    }
+-
+-    // Only a slow lookup with another live lease can shorten this budget.
+-    // A replica or an old weak hint alone is not evidence of a current reader.
+-    #[cfg(target_arch = "aarch64")]
+-    #[inline]
+-    pub(super) fn shared_reader(handle: u64) {
+-        let _ = SHARED.try_with(|last| last.set(handle));
+-        let _ = REMAINING.try_with(|left| left.set(left.get().min(64)));
+-    }
+-    // All permits and locks are gone before the caller invokes this hint.
+-    #[inline]
+-    pub(super) fn after_public_read(handle: u64) {
+-        let sample = REMAINING.try_with(|left| {
+-            let n = left.get().wrapping_sub(1);
+-            left.set(n);
+-            n == 0
+-        });
+-        if matches!(sample, Ok(true)) {
+-            observe(handle);
+-        }
+-    }
+-    // Two matching active samples consume one hint. A generation that
+-    // finishes or starts between probes changes the epoch, even when
+-    // the number of active writers is unchanged.
+-    fn stalled(last: &std::cell::Cell<usize>, word: usize) -> bool {
+-        if word & COUNT != 0 && last.get() == word {
+-            last.set(0);
+-            true
+-        } else {
+-            last.set(word);
+-            false
+-        }
+-    }
+-    #[cold]
+-    #[inline(never)]
+-    fn observe(handle: u64) {
+-        let _ = REMAINING.try_with(|left| left.set(PERIOD));
+-        #[cfg(target_arch = "aarch64")]
+-        let shared = SHARED
+-            .try_with(|last| last.replace(0) == handle)
+-            .unwrap_or(false);
+-        #[cfg(not(target_arch = "aarch64"))]
+-        let shared = {
+-            let _ = handle;
+-            false
+-        };
+-        let waiting = LAST
+-            .try_with(|last| {
+-                if shared {
+-                    last.set(0);
+-                    false
+-                } else {
+-                    stalled(last, ACTIVE.0.load(Ordering::Relaxed))
+-                }
+-            })
+-            .unwrap_or(false);
+-        if shared || waiting {
+-            std::thread::yield_now();
+-        }
+-    }
+-    #[test]
+-    fn two_active_samples_are_consumed_once_and_reset_on_progress() {
+-        let last = std::cell::Cell::new(0);
+-        let first = STEP + 1;
+-        let next = 3 * STEP + 1;
+-        assert!(!stalled(&last, 0));
+-        assert!(!stalled(&last, first));
+-        assert!(!stalled(&last, next));
+-        assert!(stalled(&last, next));
+-        assert!(!stalled(&last, next));
+-        assert!(!stalled(&last, 4 * STEP));
+-        assert!(!stalled(&last, 4 * STEP));
+-        assert!(!stalled(&last, 1));
+-        assert!(stalled(&last, 1));
+-    }
+-    #[cfg(all(test, target_arch = "aarch64"))]
+-    #[test]
+-    fn only_the_next_sample_uses_the_short_budget() {
+-        assert!(!recently_shared(0));
+-        shared_reader(7);
+-        assert!(recently_shared(7));
+-        assert!(!recently_shared(7 + (1_u64 << 32)));
+-        for _ in 0..63 {
+-            after_public_read(7);
+-        }
+-        REMAINING.with(|left| assert_eq!(left.get(), 1));
+-        shared_reader(7);
+-        after_public_read(9);
+-        assert!(!recently_shared(7));
+-        assert!(!recently_shared(9));
+-        REMAINING.with(|left| assert_eq!(left.get(), PERIOD));
+-    }
+-}
+-
+-#[cfg(all(windows, target_pointer_width = "64", target_has_atomic = "64"))]
+-mod progress {
+-    use std::cell::Cell;
+-    use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
+-    // Low bits count active generations. Both entry and exit advance the
+-    // high bits so back-to-back generations can be distinguished even when
+-    // the active count is unchanged. Wraparound only affects a yield.
+-    const ACTIVE: usize = 0x7f;
+-    const EPOCH: usize = 1 << 7;
+-    const _: () = assert!(super::Q_PERIAPT_SDK_MAX_CALLS <= ACTIVE);
+-    const INTERVAL: usize = 32_768;
+-    const COOLDOWN: u8 = 3;
+-    const _: () = assert!(INTERVAL.is_power_of_two());
+-    #[repr(align(128))]
+-    struct Aligned(AtomicUsize);
+-    // Racing or wrapped samples can only change a scheduling hint.
+-    static WORD: Aligned = Aligned(AtomicUsize::new(0));
+-    #[must_use]
+-    pub(super) struct Generation(());
+-    impl Generation {
+-        #[inline]
+-        pub(super) fn start() -> Self {
+-            WORD.0.fetch_add(EPOCH + 1, Relaxed);
+-            Self(())
+-        }
+-    }
+-    impl Drop for Generation {
+-        #[inline]
+-        fn drop(&mut self) {
+-            WORD.0.fetch_add(EPOCH - 1, Relaxed);
+-        }
+-    }
+-    #[derive(Clone, Copy, Default)]
+-    struct Sample {
+-        previous: Option<usize>,
+-        yielded: bool,
+-        skip: u8,
+-    }
+-    // A second matching active sample suggests that the generator stalled.
+-    // After progress resumes, skip a few samples before rearming.
+-    #[inline]
+-    fn transition(s: Sample, word: usize) -> (Sample, bool) {
+-        if s.skip != 0 {
+-            return (
+-                Sample {
+-                    skip: s.skip - 1,
+-                    ..Sample::default()
+-                },
+-                false,
+-            );
+-        }
+-        if s.yielded && s.previous != Some(word) {
+-            return (
+-                Sample {
+-                    skip: COOLDOWN,
+-                    ..Sample::default()
+-                },
+-                false,
+-            );
+-        }
+-        let should_yield = word & ACTIVE != 0 && s.previous == Some(word);
+-        (
+-            Sample {
+-                previous: Some(word),
+-                yielded: should_yield,
+-                skip: 0,
+-            },
+-            should_yield,
+-        )
+-    }
+-    thread_local! {
+-        static READS: Cell<usize> = const { Cell::new(0) };
+-        static SAMPLE: Cell<Sample> = const {
+-            Cell::new(Sample { previous: None, yielded: false, skip: 0 })
+-        };
+-    }
+-    // Call only after a successful read, with all locks and permits released.
+-    #[inline]
+-    pub(super) fn after_public_read() {
+-        let due = READS
+-            .try_with(|reads| {
+-                let n = (reads.get() + 1) & (INTERVAL - 1);
+-                reads.set(n);
+-                n == 0
+-            })
+-            .unwrap_or(false);
+-        if !due {
+-            return;
+-        }
+-        observe();
+-    }
+-    #[cold]
+-    #[inline(never)]
+-    fn observe() {
+-        let should_yield = SAMPLE
+-            .try_with(|sample| {
+-                let s = sample.get();
+-                let word = if s.skip == 0 { WORD.0.load(Relaxed) } else { 0 };
+-                let (next, should_yield) = transition(s, word);
+-                sample.set(next);
+-                should_yield
+-            })
+-            .unwrap_or(false);
+-        if should_yield {
+-            std::thread::yield_now();
+-        }
+-    }
+-    #[cfg(test)]
+-    mod tests {
+-        use super::*;
++    // the entire range before invoking the closure. The single OutBuf write
++    // initializes it without reading or borrowing the destination.
++    let status = unsafe {
++        execute_with_mode(
++            [],
++            [(output, Q_PERIAPT_SDK_PUBLIC_KEY_LEN)],
++            CallMode::PublicKey,
++            || {
++                #[cfg(any(target_os = "macos", target_os = "linux", windows))]
++                let key = owner_registry().public_read_key(handle)?;
++                #[cfg(not(any(target_os = "macos", target_os = "linux", windows)))]
++                let key = owner_registry().key(handle)?;
++                let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
++                let public_key = key.public_key().map_err(map_error)?;
++                write(output, public_key.as_wire_bytes())
++            },
++        )
++    };
++    #[cfg(all(
++        any(target_os = "linux", windows),
++        target_pointer_width = "64",
++        target_has_atomic = "64"
++    ))]
++    if status == Q_PERIAPT_OK {
++        #[cfg(target_os = "linux")]
++        progress::after_public_read(handle);
++        #[cfg(windows)]
++        progress::after_public_read();
++    }
++    status
++}
++
++/// Encapsulate with fresh platform randomness, returning ciphertext and a secret owner.
++/// # Safety
++/// Input regions are readable/immutable for the call. Outputs are writable for
++/// their stated lengths and disjoint from all inputs and each other.
++#[no_mangle]
++pub unsafe extern "C" fn q_periapt_sdk_encapsulate(
++    handle: u64,
++    peer: QPeriaptInput,
++    context: QPeriaptInput,
++    ciphertext: QPeriaptOutput,
++    out_secret: *mut u64,
++) -> i32 {
++    let secret_out = handle_output(out_secret);
++    // SAFETY: the caller guarantees buffer validity; execute checks shapes/aliasing first.
++    unsafe {
++        execute(
++            [
++                input(peer, sdk::PUBLIC_KEY_LEN, sdk::PUBLIC_KEY_LEN),
++                input(context, 0, 65_536),
++            ],
++            [(ciphertext, sdk::CIPHERTEXT_LEN), (secret_out, 8)],
++            || {
++                let runtime = runtime(handle)?;
++                let mut slot = owner_registry().reserve(handle)?;
++                let peer = PublicKey::from_bytes(read(peer)?).map_err(map_error)?;
++                let result = runtime
++                    .encapsulate(&peer, read(context)?)
++                    .map_err(map_error)?;
++                slot.install(Object::Secret(Arc::new(RwLock::new(result.secret))))?;
++                write(ciphertext, &result.ciphertext.to_bytes())?;
++                write(secret_out, &slot.id().to_ne_bytes())?;
++                slot.publish()
++            },
++        )
++    }
++}
++
++/// Decapsulate with the owner's paired keys and verified runtime. Correct-length
++/// invalid PQ ciphertexts still succeed with an implicit-rejection secret.
++/// # Safety
++/// Inputs are readable/immutable for the call; `out_secret` is writable for
++/// eight bytes and disjoint from inputs.
++#[no_mangle]
++pub unsafe extern "C" fn q_periapt_sdk_decapsulate(
++    handle: u64,
++    ciphertext: QPeriaptInput,
++    context: QPeriaptInput,
++    out_secret: *mut u64,
++) -> i32 {
++    let output = handle_output(out_secret);
++    // SAFETY: the documented validity/lifetime contract applies to all regions.
++    unsafe {
++        execute(
++            [
++                input(ciphertext, sdk::CIPHERTEXT_LEN, sdk::CIPHERTEXT_LEN),
++                input(context, 0, 65_536),
++            ],
++            [(output, 8)],
++            || {
++                let (object, parent) = owner_registry().get(handle)?;
++                let Object::Key(key) = object else {
++                    return Err(Q_PERIAPT_ERR_CLOSED);
++                };
++                let mut slot = owner_registry().reserve(parent)?;
++                let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
++                let ciphertext = Ciphertext::from_bytes(read(ciphertext)?).map_err(map_error)?;
++                let secret = key
++                    .decapsulate(&ciphertext, read(context)?)
++                    .map_err(map_error)?;
++                slot.install(Object::Secret(Arc::new(RwLock::new(secret))))?;
++                write(output, &slot.id().to_ne_bytes())?;
++                slot.publish()
++            },
++        )
++    }
++}
++
++/// Explicitly copy a combined secret for an external protocol/KDF. The caller
++/// owns this exported copy; this is not a private-key export or key confirmation.
++/// # Safety
++/// `output` is a valid writable region of exactly 32 bytes for the call.
++#[no_mangle]
++pub unsafe extern "C" fn q_periapt_sdk_secret_export(handle: u64, output: QPeriaptOutput) -> i32 {
++    // SAFETY: output validity is required by the public contract.
++    unsafe {
++        execute([], [(output, 32)], || {
++            let Object::Secret(secret) = owner_registry().get(handle)?.0 else {
++                return Err(Q_PERIAPT_ERR_CLOSED);
++            };
++            let secret = secret.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
++            write(
++                output,
++                secret.export_for_protocol().map_err(map_error)?.as_bytes(),
++            )
++        })
++    }
++}
++
++/// Derive an owned 256-bit application key using version-1 HKDF-SHA-256. Binds
++/// runtime policy/root, fixed suite/profile, purpose, protocol label and context.
++/// This is not a TLS key schedule, peer authentication or key confirmation.
++/// # Safety
++/// Inputs are readable/immutable for the call; `out_key` is writable for eight
++/// bytes and disjoint from inputs. Label is 1..=255 bytes; context is <=64 KiB.
++#[no_mangle]
++pub unsafe extern "C" fn q_periapt_sdk_secret_derive(
++    handle: u64,
++    purpose: u32,
++    protocol_label: QPeriaptInput,
++    context: QPeriaptInput,
++    out_key: *mut u64,
++) -> i32 {
++    let output = handle_output(out_key);
++    // SAFETY: execute validates all public extents/aliasing before accessing them.
++    unsafe {
++        execute(
++            [
++                input(protocol_label, 1, sdk::MAX_PROTOCOL_LABEL_BYTES),
++                input(context, 0, 65_536),
++            ],
++            [(output, 8)],
++            || {
++                let purpose = sdk::KeyPurpose::try_from(purpose).map_err(map_error)?;
++                let (object, parent) = owner_registry().get(handle)?;
++                let Object::Secret(secret) = object else {
++                    return Err(Q_PERIAPT_ERR_CLOSED);
++                };
++                let mut slot = owner_registry().reserve(parent)?;
++                let secret = secret.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
++                let key = secret
++                    .derive_key(purpose, read(protocol_label)?, read(context)?)
++                    .map_err(map_error)?;
++                slot.install(Object::DerivedKey(Arc::new(RwLock::new(key))))?;
++                write(output, &slot.id().to_ne_bytes())?;
++                slot.publish()
++            },
++        )
++    }
++}
++
++/// Explicitly copy one derived application key. A KEM-secret handle is rejected.
++/// The caller owns and must erase the exported copy.
++/// # Safety
++/// `output` is writable for exactly 32 bytes for the entire call.
++#[no_mangle]
++pub unsafe extern "C" fn q_periapt_sdk_derived_key_export(
++    handle: u64,
++    output: QPeriaptOutput,
++) -> i32 {
++    // SAFETY: output validity is required by the caller contract.
++    unsafe {
++        execute([], [(output, 32)], || {
++            let Object::DerivedKey(key) = owner_registry().get(handle)?.0 else {
++                return Err(Q_PERIAPT_ERR_CLOSED);
++            };
++            let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
++            write(
++                output,
++                key.export_for_protocol().map_err(map_error)?.as_bytes(),
++            )
++        })
++    }
++}
++
++/// Revoke an owner handle. Runtime close also revokes all child handles and
++/// disposes those still registered. Operations retain memory until their lease
++/// ends; no new child can publish after runtime revocation. A concurrent closer
++/// may already own disposal of a child. Repeated close returns ERR_CLOSED.
++#[no_mangle]
++pub extern "C" fn q_periapt_sdk_close(handle: u64) -> i32 {
++    match catch_unwind(AssertUnwindSafe(|| owner_registry().close(handle))) {
++        Ok(Ok(())) => Q_PERIAPT_OK,
++        Ok(Err(error)) => error,
++        Err(_) => Q_PERIAPT_ERR_PANIC,
++    }
++}
++
++#[cfg(test)]
++mod tests;
++
++#[cfg(all(
++    target_os = "linux",
++    target_pointer_width = "64",
++    target_has_atomic = "64"
++))]
++mod progress {
++    use std::sync::atomic::{AtomicUsize, Ordering};
++    #[repr(align(128))]
++    struct Count(AtomicUsize);
++    // Preserve the active count across wraparound of the activity epoch.
++    const COUNT: usize = 0x7f;
++    const STEP: usize = COUNT + 1;
++    const _: () = assert!(super::Q_PERIAPT_SDK_MAX_CALLS <= COUNT);
++    // A relaxed sample can only cause or skip a yield. It is shared across
++    // runtimes and never participates in admission or revocation.
++    static ACTIVE: Count = Count(AtomicUsize::new(0));
++    #[must_use]
++    pub(super) struct Generation(());
++    impl Generation {
++        #[inline]
++        pub(super) fn start() -> Self {
++            ACTIVE.0.fetch_add(STEP + 1, Ordering::Relaxed);
++            Self(())
++        }
++    }
++    impl Drop for Generation {
++        #[inline]
++        fn drop(&mut self) {
++            ACTIVE.0.fetch_add(STEP - 1, Ordering::Relaxed);
++        }
++    }
++    // Counts of successful reads. These control the scheduling hint only.
++    // The independent ARM reader uses a longer window than the x86 reader.
++    const PERIOD: u16 = if cfg!(target_arch = "aarch64") {
++        1_792
++    } else {
++        1_280
++    };
++    std::thread_local! {
++        static LAST: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
++        static REMAINING: std::cell::Cell<u16> = const { std::cell::Cell::new(PERIOD) };
++        #[cfg(target_arch="aarch64")]
++        static SHARED: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
++    }
++    // Routing and scheduling only. A hit never grants access. The next
++    // sample clears the handle even if the calling thread changes keys.
++    #[cfg(target_arch = "aarch64")]
++    #[inline]
++    pub(super) fn recently_shared(handle: u64) -> bool {
++        handle != 0
++            && SHARED
++                .try_with(|last| last.get() == handle)
++                .unwrap_or(false)
++    }
++
++    // Only a slow lookup with another live lease can shorten this budget.
++    // A replica or an old weak hint alone is not evidence of a current reader.
++    #[cfg(target_arch = "aarch64")]
++    #[inline]
++    pub(super) fn shared_reader(handle: u64) {
++        let _ = SHARED.try_with(|last| last.set(handle));
++        let _ = REMAINING.try_with(|left| left.set(left.get().min(64)));
++    }
++    // All permits and locks are gone before the caller invokes this hint.
++    #[inline]
++    pub(super) fn after_public_read(handle: u64) {
++        let sample = REMAINING.try_with(|left| {
++            let n = left.get().wrapping_sub(1);
++            left.set(n);
++            n == 0
++        });
++        if matches!(sample, Ok(true)) {
++            observe(handle);
++        }
++    }
++    // Two matching active samples consume one hint. A generation that
++    // finishes or starts between probes changes the epoch, even when
++    // the number of active writers is unchanged.
++    fn stalled(last: &std::cell::Cell<usize>, word: usize) -> bool {
++        if word & COUNT != 0 && last.get() == word {
++            last.set(0);
++            true
++        } else {
++            last.set(word);
++            false
++        }
++    }
++    #[cold]
++    #[inline(never)]
++    fn observe(handle: u64) {
++        let _ = REMAINING.try_with(|left| left.set(PERIOD));
++        #[cfg(target_arch = "aarch64")]
++        let shared = SHARED
++            .try_with(|last| last.replace(0) == handle)
++            .unwrap_or(false);
++        #[cfg(not(target_arch = "aarch64"))]
++        let shared = {
++            let _ = handle;
++            false
++        };
++        let waiting = LAST
++            .try_with(|last| {
++                if shared {
++                    last.set(0);
++                    false
++                } else {
++                    stalled(last, ACTIVE.0.load(Ordering::Relaxed))
++                }
++            })
++            .unwrap_or(false);
++        if shared || waiting {
++            std::thread::yield_now();
++        }
++    }
++    #[test]
++    fn two_active_samples_are_consumed_once_and_reset_on_progress() {
++        let last = std::cell::Cell::new(0);
++        let first = STEP + 1;
++        let next = 3 * STEP + 1;
++        assert!(!stalled(&last, 0));
++        assert!(!stalled(&last, first));
++        assert!(!stalled(&last, next));
++        assert!(stalled(&last, next));
++        assert!(!stalled(&last, next));
++        assert!(!stalled(&last, 4 * STEP));
++        assert!(!stalled(&last, 4 * STEP));
++        assert!(!stalled(&last, 1));
++        assert!(stalled(&last, 1));
++    }
++    #[cfg(all(test, target_arch = "aarch64"))]
++    #[test]
++    fn only_the_next_sample_uses_the_short_budget() {
++        assert!(!recently_shared(0));
++        shared_reader(7);
++        assert!(recently_shared(7));
++        assert!(!recently_shared(7 + (1_u64 << 32)));
++        for _ in 0..63 {
++            after_public_read(7);
++        }
++        REMAINING.with(|left| assert_eq!(left.get(), 1));
++        shared_reader(7);
++        after_public_read(9);
++        assert!(!recently_shared(7));
++        assert!(!recently_shared(9));
++        REMAINING.with(|left| assert_eq!(left.get(), PERIOD));
++    }
++}
++
++#[cfg(all(windows, target_pointer_width = "64", target_has_atomic = "64"))]
++mod progress {
++    use std::cell::Cell;
++    use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
++    // Low bits count active generations. Both entry and exit advance the
++    // high bits so back-to-back generations can be distinguished even when
++    // the active count is unchanged. Wraparound only affects a yield.
++    const ACTIVE: usize = 0x7f;
++    const EPOCH: usize = 1 << 7;
++    const _: () = assert!(super::Q_PERIAPT_SDK_MAX_CALLS <= ACTIVE);
++    // Two ticks per read make the u16 counter wrap every 32,768 reads.
++    const TICKS: u16 = 2;
++    const COOLDOWN: u8 = 3;
++    #[repr(align(128))]
++    struct Aligned(AtomicUsize);
++    // Racing or wrapped samples can only change a scheduling hint.
++    static WORD: Aligned = Aligned(AtomicUsize::new(0));
++    #[must_use]
++    pub(super) struct Generation(());
++    impl Generation {
++        #[inline]
++        pub(super) fn start() -> Self {
++            WORD.0.fetch_add(EPOCH + 1, Relaxed);
++            Self(())
++        }
++    }
++    impl Drop for Generation {
++        #[inline]
++        fn drop(&mut self) {
++            WORD.0.fetch_add(EPOCH - 1, Relaxed);
++        }
++    }
++    #[derive(Clone, Copy, Default)]
++    struct Sample {
++        previous: Option<usize>,
++        yielded: bool,
++        skip: u8,
++    }
++    // A second matching active sample suggests that the generator stalled.
++    // After progress resumes, skip a few samples before rearming.
++    #[inline]
++    fn transition(s: Sample, word: usize) -> (Sample, bool) {
++        if s.skip != 0 {
++            return (
++                Sample {
++                    skip: s.skip - 1,
++                    ..Sample::default()
++                },
++                false,
++            );
++        }
++        if s.yielded && s.previous != Some(word) {
++            return (
++                Sample {
++                    skip: COOLDOWN,
++                    ..Sample::default()
++                },
++                false,
++            );
++        }
++        let should_yield = word & ACTIVE != 0 && s.previous == Some(word);
++        (
++            Sample {
++                previous: Some(word),
++                yielded: should_yield,
++                skip: 0,
++            },
++            should_yield,
++        )
++    }
++    thread_local! {
++        static READS: Cell<u16> = const { Cell::new(0) };
++        static SAMPLE: Cell<Sample> = const {
++            Cell::new(Sample { previous: None, yielded: false, skip: 0 })
++        };
++    }
++    // Call only after a successful read, with all locks and permits released.
++    #[inline]
++    pub(super) fn after_public_read() {
++        let due = READS
++            .try_with(|reads| {
++                let n = reads.get().wrapping_add(TICKS);
++                reads.set(n);
++                n == 0
++            })
++            .unwrap_or(false);
++        if !due {
++            return;
++        }
++        observe();
++    }
++    #[cold]
++    #[inline(never)]
++    fn observe() {
++        let should_yield = SAMPLE
++            .try_with(|sample| {
++                let s = sample.get();
++                let word = if s.skip == 0 { WORD.0.load(Relaxed) } else { 0 };
++                let (next, should_yield) = transition(s, word);
++                sample.set(next);
++                should_yield
++            })
++            .unwrap_or(false);
++        if should_yield {
++            std::thread::yield_now();
++        }
++    }
++    #[cfg(test)]
++    mod tests {
++        use super::*;
++        #[test]
++        fn sampling_period_is_unchanged() {
++            READS.with(|reads| {
++                reads.set(0);
++                for _ in 1..32_768 {
++                    after_public_read();
++                }
++                assert_eq!(reads.get(), u16::MAX - 1);
++                after_public_read();
++                assert_eq!(reads.get(), 0);
++            });
++        }
+         #[test]
+         fn sampling_and_cooldown() {
+             let active = EPOCH + 1;
+diff --git a/crates/q-periapt-ffi/src/sdk/registry.rs b/crates/q-periapt-ffi/src/sdk/registry.rs
+--- a/crates/q-periapt-ffi/src/sdk/registry.rs
++++ b/crates/q-periapt-ffi/src/sdk/registry.rs
+@@ -554,8 +554,14 @@
+ 
+     #[cfg(any(target_os = "macos", target_os = "linux", windows))]
+     // Keep the sharded slow lookup out of the independent reader's frame.
+-    #[cfg_attr(all(target_os = "linux", target_arch = "aarch64"), inline(never))]
+-    #[cfg_attr(not(all(target_os = "linux", target_arch = "aarch64")), inline(always))]
++    #[cfg_attr(
++        any(windows, all(target_os = "linux", target_arch = "aarch64")),
++        inline(never)
++    )]
++    #[cfg_attr(
++        not(any(windows, all(target_os = "linux", target_arch = "aarch64"))),
++        inline(always)
++    )]
+     fn public_read_miss(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
+         let index = Self::key_bucket(handle);
+         #[cfg(all(
