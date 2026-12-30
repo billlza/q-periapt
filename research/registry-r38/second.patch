@@ -1,0 +1,684 @@
+diff --git a/crates/q-periapt-sdk/src/lib.rs b/crates/q-periapt-sdk/src/lib.rs
+--- a/crates/q-periapt-sdk/src/lib.rs
++++ b/crates/q-periapt-sdk/src/lib.rs
+@@ -347,180 +347,186 @@
+         rng(seed.as_mut_bytes())?;
+         rng(traditional.as_mut_bytes())?;
+         let pq = MlKem768::prepare(seed.as_bytes())?;
+-        let public = PublicKey {
+-            pq: *pq.encapsulation_key(),
+-            traditional: X25519::public_key(traditional.as_bytes()),
+-        };
+-        Ok(HybridKey {
+-            material: Some(KeyMaterial {
+-                pq,
+-                traditional,
+-                public,
+-                lease: key_lease,
+-            }),
+-        })
+-    }
+-
+-    /// Encapsulate with platform randomness and the authenticated policy context.
+-    pub fn encapsulate(
+-        &self,
+-        peer: &PublicKey,
+-        application_context: &[u8],
+-    ) -> Result<Encapsulation, Error> {
+-        self.encapsulate_with(peer, application_context, |out| {
+-            getrandom::fill(out).map_err(|_| Error::Entropy)
+-        })
+-    }
+-
+-    fn encapsulate_with(
+-        &self,
+-        peer: &PublicKey,
+-        context: &[u8],
+-        mut rng: impl FnMut(&mut [u8]) -> Result<(), Error>,
+-    ) -> Result<Encapsulation, Error> {
+-        let _operation = self.state.begin()?;
+-        check_context(context)?;
+-        let mut coins = ZeroizingBytes::<32>::zeroed();
+-        let mut scalar = ZeroizingBytes::<32>::zeroed();
+-        rng(coins.as_mut_bytes())?;
+-        rng(scalar.as_mut_bytes())?;
+-        let mut ciphertext = Ciphertext {
+-            pq: [0; ML_KEM_768_CT_LEN],
+-            traditional: [0; 32],
+-        };
+-        let secret = self.state.kem()?.encapsulate(
+-            &peer.pq,
+-            &peer.traditional,
+-            context,
+-            coins.as_bytes(),
+-            scalar.as_bytes(),
+-            &mut ciphertext.pq,
+-            &mut ciphertext.traditional,
+-        )?;
+-        Ok(Encapsulation {
+-            ciphertext,
+-            secret: SharedSecret {
+-                inner: Some(secret),
+-                state: Arc::clone(&self.state),
+-            },
+-        })
+-    }
+-}
+-impl Drop for Runtime {
+-    fn drop(&mut self) {
+-        self.close();
+-    }
+-}
+-
+-struct KeyLease(Arc<State>);
+-impl Drop for KeyLease {
+-    fn drop(&mut self) {
+-        self.0.keys.fetch_sub(1, Ordering::AcqRel);
+-    }
+-}
+-struct KeyMaterial {
+-    pq: PreparedMlKem768Key,
+-    traditional: Box<ZeroizingBytes<32>>,
+-    public: PublicKey,
+-    lease: KeyLease,
+-}
+-
+-/// Non-cloneable hybrid key tied to its verified runtime and paired public key.
+-///
+-/// ```compile_fail
+-/// use q_periapt_sdk::HybridKey;
+-/// fn copy_private_key(key: &HybridKey) -> HybridKey { key.clone() }
+-/// ```
+-pub struct HybridKey {
+-    material: Option<KeyMaterial>,
+-}
+-impl HybridKey {
+-    /// Return only public bytes. Closed/revoked objects reject access.
+-    pub fn public_key(&self) -> Result<&PublicKey, Error> {
+-        let material = self.material.as_ref().ok_or(Error::Closed)?;
+-        material.lease.0.ensure_open()?;
+-        Ok(&material.public)
+-    }
+-    /// Decapsulate without accepting private keys or unrelated paired public keys.
+-    pub fn decapsulate(
+-        &self,
+-        ciphertext: &Ciphertext,
+-        application_context: &[u8],
+-    ) -> Result<SharedSecret, Error> {
+-        let material = self.material.as_ref().ok_or(Error::Closed)?;
+-        let _operation = material.lease.0.begin()?;
+-        check_context(application_context)?;
+-        let secret = material.lease.0.kem()?.decapsulate_prepared(
+-            &material.pq,
+-            PqCiphertext::new(&ciphertext.pq),
+-            TradSecretKey::new(material.traditional.as_bytes()),
+-            TradCiphertext::new(&ciphertext.traditional),
+-            TradPublicKey::new(&material.public.traditional),
+-            application_context,
+-        )?;
+-        Ok(SharedSecret {
+-            inner: Some(secret),
+-            state: Arc::clone(&material.lease.0),
+-        })
+-    }
+-    /// Erase key storage and release its slot. Repeated close is harmless.
+-    /// Exclusive borrowing prevents disposal during a synchronous native call.
+-    pub fn close(&mut self) {
+-        self.material = None;
+-    }
+-}
+-
+-fn check_context(context: &[u8]) -> Result<(), Error> {
+-    if context.len() > MAX_APPLICATION_CONTEXT_BYTES {
+-        Err(Error::InvalidLength)
+-    } else {
+-        Ok(())
+-    }
+-}
+-
+-/// Public hybrid encapsulation key. Parsing checks framing; KEM operations check validity.
+-#[derive(Clone)]
+-pub struct PublicKey {
+-    pq: [u8; ML_KEM_768_PK_LEN],
+-    traditional: [u8; 32],
+-}
+-impl PublicKey {
+-    /// Decode exactly 1216 public bytes.
+-    pub fn from_bytes(bytes: &[u8]) -> Result<Self, Error> {
+-        if bytes.len() != PUBLIC_KEY_LEN {
+-            return Err(Error::InvalidLength);
+-        }
+-        let (pq, traditional) = bytes.split_at(ML_KEM_768_PK_LEN);
+-        Ok(Self {
+-            pq: pq.try_into().map_err(|_| Error::InvalidLength)?,
+-            traditional: traditional.try_into().map_err(|_| Error::InvalidLength)?,
+-        })
+-    }
+-    /// Borrow the ML-KEM and traditional public bytes in canonical wire order.
+-    ///
+-    /// Concatenating the two parts yields exactly the encoding returned by
+-    /// [`Self::to_bytes`]. The arrays need not be adjacent in memory.
+-    #[must_use]
+-    #[inline]
+-    pub fn as_wire_parts(&self) -> (&[u8; ML_KEM_768_PK_LEN], &[u8; 32]) {
+-        (&self.pq, &self.traditional)
+-    }
+-
+-    /// Encode public bytes; this never exports a private key.
+-    pub fn to_bytes(&self) -> [u8; PUBLIC_KEY_LEN] {
+-        let mut bytes = [0; PUBLIC_KEY_LEN];
+-        let (pq, traditional) = bytes.split_at_mut(ML_KEM_768_PK_LEN);
+-        pq.copy_from_slice(&self.pq);
+-        traditional.copy_from_slice(&self.traditional);
+-        bytes
+-    }
+-
+-    /// Encode canonical public bytes directly into a newly owned vector.
+-    pub fn to_vec(&self) -> Vec<u8> {
+-        let mut out = Vec::with_capacity(PUBLIC_KEY_LEN);
+-        out.extend_from_slice(&self.pq);
+-        out.extend_from_slice(&self.traditional);
+-        out
++        let public = PublicKey::from_parts(
++            pq.encapsulation_key(),
++            &X25519::public_key(traditional.as_bytes()),
++        );
++        Ok(HybridKey {
++            material: Some(KeyMaterial {
++                pq,
++                traditional,
++                public,
++                lease: key_lease,
++            }),
++        })
++    }
++
++    /// Encapsulate with platform randomness and the authenticated policy context.
++    pub fn encapsulate(
++        &self,
++        peer: &PublicKey,
++        application_context: &[u8],
++    ) -> Result<Encapsulation, Error> {
++        self.encapsulate_with(peer, application_context, |out| {
++            getrandom::fill(out).map_err(|_| Error::Entropy)
++        })
++    }
++
++    fn encapsulate_with(
++        &self,
++        peer: &PublicKey,
++        context: &[u8],
++        mut rng: impl FnMut(&mut [u8]) -> Result<(), Error>,
++    ) -> Result<Encapsulation, Error> {
++        let _operation = self.state.begin()?;
++        check_context(context)?;
++        let mut coins = ZeroizingBytes::<32>::zeroed();
++        let mut scalar = ZeroizingBytes::<32>::zeroed();
++        rng(coins.as_mut_bytes())?;
++        rng(scalar.as_mut_bytes())?;
++        let mut ciphertext = Ciphertext {
++            pq: [0; ML_KEM_768_CT_LEN],
++            traditional: [0; 32],
++        };
++        let (pq, traditional) = peer.as_wire_parts();
++        let secret = self.state.kem()?.encapsulate(
++            pq,
++            traditional,
++            context,
++            coins.as_bytes(),
++            scalar.as_bytes(),
++            &mut ciphertext.pq,
++            &mut ciphertext.traditional,
++        )?;
++        Ok(Encapsulation {
++            ciphertext,
++            secret: SharedSecret {
++                inner: Some(secret),
++                state: Arc::clone(&self.state),
++            },
++        })
++    }
++}
++impl Drop for Runtime {
++    fn drop(&mut self) {
++        self.close();
++    }
++}
++
++struct KeyLease(Arc<State>);
++impl Drop for KeyLease {
++    fn drop(&mut self) {
++        self.0.keys.fetch_sub(1, Ordering::AcqRel);
++    }
++}
++struct KeyMaterial {
++    pq: PreparedMlKem768Key,
++    traditional: Box<ZeroizingBytes<32>>,
++    public: PublicKey,
++    lease: KeyLease,
++}
++
++/// Non-cloneable hybrid key tied to its verified runtime and paired public key.
++///
++/// ```compile_fail
++/// use q_periapt_sdk::HybridKey;
++/// fn copy_private_key(key: &HybridKey) -> HybridKey { key.clone() }
++/// ```
++pub struct HybridKey {
++    material: Option<KeyMaterial>,
++}
++impl HybridKey {
++    /// Return only public bytes. Closed/revoked objects reject access.
++    pub fn public_key(&self) -> Result<&PublicKey, Error> {
++        let material = self.material.as_ref().ok_or(Error::Closed)?;
++        material.lease.0.ensure_open()?;
++        Ok(&material.public)
++    }
++    /// Decapsulate without accepting private keys or unrelated paired public keys.
++    pub fn decapsulate(
++        &self,
++        ciphertext: &Ciphertext,
++        application_context: &[u8],
++    ) -> Result<SharedSecret, Error> {
++        let material = self.material.as_ref().ok_or(Error::Closed)?;
++        let _operation = material.lease.0.begin()?;
++        check_context(application_context)?;
++        let secret = material.lease.0.kem()?.decapsulate_prepared(
++            &material.pq,
++            PqCiphertext::new(&ciphertext.pq),
++            TradSecretKey::new(material.traditional.as_bytes()),
++            TradCiphertext::new(&ciphertext.traditional),
++            TradPublicKey::new(material.public.as_wire_parts().1),
++            application_context,
++        )?;
++        Ok(SharedSecret {
++            inner: Some(secret),
++            state: Arc::clone(&material.lease.0),
++        })
++    }
++    /// Erase key storage and release its slot. Repeated close is harmless.
++    /// Exclusive borrowing prevents disposal during a synchronous native call.
++    pub fn close(&mut self) {
++        self.material = None;
++    }
++}
++
++fn check_context(context: &[u8]) -> Result<(), Error> {
++    if context.len() > MAX_APPLICATION_CONTEXT_BYTES {
++        Err(Error::InvalidLength)
++    } else {
++        Ok(())
++    }
++}
++
++/// Public hybrid encapsulation key. Parsing checks framing; KEM operations check validity.
++#[derive(Clone)]
++pub struct PublicKey {
++    wire: [u8; PUBLIC_KEY_LEN],
++}
++impl PublicKey {
++    fn from_parts(pq: &[u8; ML_KEM_768_PK_LEN], traditional: &[u8; 32]) -> Self {
++        let mut wire = [0; PUBLIC_KEY_LEN];
++        let (prefix, suffix) = wire.split_at_mut(ML_KEM_768_PK_LEN);
++        prefix.copy_from_slice(pq);
++        suffix.copy_from_slice(traditional);
++        Self { wire }
++    }
++
++    /// Decode exactly 1216 public bytes.
++    pub fn from_bytes(bytes: &[u8]) -> Result<Self, Error> {
++        Ok(Self {
++            wire: bytes.try_into().map_err(|_| Error::InvalidLength)?,
++        })
++    }
++
++    /// Borrow the canonical ML-KEM-768 and X25519 public bytes as one array.
++    #[must_use]
++    #[inline]
++    pub fn as_wire_bytes(&self) -> &[u8; PUBLIC_KEY_LEN] {
++        &self.wire
++    }
++
++    /// Borrow the two components of [`Self::as_wire_bytes`] in canonical wire order.
++    #[must_use]
++    #[inline]
++    pub fn as_wire_parts(&self) -> (&[u8; ML_KEM_768_PK_LEN], &[u8; 32]) {
++        // The fixed-size array contains both complete components for every key.
++        const _: () = assert!(PUBLIC_KEY_LEN == ML_KEM_768_PK_LEN + 32);
++        (
++            self.wire.first_chunk().expect("fixed ML-KEM prefix"),
++            self.wire.last_chunk().expect("fixed X25519 suffix"),
++        )
++    }
++
++    /// Encode public bytes; this never exports a private key.
++    pub fn to_bytes(&self) -> [u8; PUBLIC_KEY_LEN] {
++        self.wire
++    }
++
++    /// Encode canonical public bytes directly into a newly owned vector.
++    pub fn to_vec(&self) -> Vec<u8> {
++        self.wire.to_vec()
+     }
+ }
+ 
+diff --git a/crates/q-periapt-sdk/src/expert.rs b/crates/q-periapt-sdk/src/expert.rs
+--- a/crates/q-periapt-sdk/src/expert.rs
++++ b/crates/q-periapt-sdk/src/expert.rs
+@@ -78,122 +78,122 @@
+     traditional: TraditionalKeySource<'_>,
+ ) -> Result<PublicKey, Error> {
+     let (pq, traditional) = component_material(runtime, pq, traditional)?;
+-    Ok(PublicKey {
+-        pq: pq.public.pq,
+-        traditional: traditional.public.traditional,
+-    })
+-}
+-
+-/// Decapsulate against explicitly selected owned components in one runtime.
+-///
+-/// The same ContextBound implementation binds both selected public keys and
+-/// ciphertexts. Private key bytes remain inside the owners; the operation uses
+-/// one admission slot, and the result retains their shared runtime revocation.
+-/// Invalid PQ ciphertexts preserve implicit rejection. Protocol authentication,
+-/// key-use policy and atomic prekey consumption remain the protocol's duties.
+-pub fn decapsulate_components(
+-    runtime: &Runtime,
+-    pq: PqKeySource<'_>,
+-    traditional: TraditionalKeySource<'_>,
+-    ciphertext: &Ciphertext,
+-    application_context: &[u8],
+-) -> Result<SharedSecret, Error> {
+-    let (pq, traditional) = component_material(runtime, pq, traditional)?;
+-    let _operation = pq.lease.0.begin()?;
+-    check_context(application_context)?;
+-    let secret = pq.lease.0.kem()?.decapsulate_prepared(
+-        &pq.pq,
+-        PqCiphertext::new(&ciphertext.pq),
+-        TradSecretKey::new(traditional.traditional.as_bytes()),
+-        TradCiphertext::new(&ciphertext.traditional),
+-        TradPublicKey::new(&traditional.public.traditional),
+-        application_context,
+-    )?;
+-    Ok(SharedSecret {
+-        inner: Some(secret),
+-        state: Arc::clone(&pq.lease.0),
+-    })
+-}
+-
+-// QPK + format version 1, suite 1, ContextBound 2, expanded 1, reserved 0.
+-const HEADER: [u8; 8] = [b'Q', b'P', b'K', 1, 1, 2, 1, 0];
+-/// Exact transfer size: 8-byte format header, 2400-byte ML-KEM key, 32-byte X25519 scalar.
+-pub const EXPANDED_KEY_LEN: usize = HEADER.len() + ML_KEM_768_SK_LEN + 32;
+-
+-/// One explicit private-key export. Its heap storage is erased on drop/close.
+-/// No clone, debug, serialization or plaintext persistence implementation is supplied.
+-pub struct ExportedKey {
+-    bytes: Box<ZeroizingBytes<EXPANDED_KEY_LEN>>,
+-}
+-impl ExportedKey {
+-    /// Borrow the explicitly exported plaintext. Copies are the caller's responsibility.
+-    pub fn as_bytes(&self) -> &[u8; EXPANDED_KEY_LEN] {
+-        self.bytes.as_bytes()
+-    }
+-    /// Erase the export immediately. Re-importing the cleared representation fails.
+-    pub fn close(&mut self) {
+-        self.bytes.clear();
+-    }
+-}
+-
+-/// Export an open hybrid key in the fixed expanded format. All external copies
+-/// remain usable after runtime revocation; the application must protect/erase them.
+-pub fn export_expanded(key: &HybridKey) -> Result<ExportedKey, Error> {
+-    let material = key.material.as_ref().ok_or(Error::Closed)?;
+-    let _operation = material.lease.0.begin()?;
+-    let mut bytes = Box::new(ZeroizingBytes::<EXPANDED_KEY_LEN>::zeroed());
+-    let (header, payload) = bytes.as_mut_bytes().split_at_mut(HEADER.len());
+-    header.copy_from_slice(&HEADER);
+-    let (pq, traditional) = payload.split_at_mut(ML_KEM_768_SK_LEN);
+-    material
+-        .pq
+-        .export_expanded_for_expert(pq.try_into().map_err(|_| Error::Backend)?);
+-    traditional.copy_from_slice(material.traditional.as_bytes());
+-    Ok(ExportedKey { bytes })
+-}
+-
+-/// Import plaintext into a separately verified runtime. Reconstructs both public
+-/// keys, uses fresh platform coins for ML-KEM pairwise validation, and never
+-/// accepts this format as a seed-derived/X-Wing key or as an authorization token.
+-pub fn import_expanded(runtime: &Runtime, bytes: &[u8]) -> Result<HybridKey, Error> {
+-    import_with(runtime, bytes, |out| {
+-        getrandom::fill(out).map_err(|_| Error::Entropy)
+-    })
+-}
+-
+-pub(super) fn import_with(
+-    runtime: &Runtime,
+-    bytes: &[u8],
+-    mut rng: impl FnMut(&mut [u8]) -> Result<(), Error>,
+-) -> Result<HybridKey, Error> {
+-    let _operation = runtime.state.begin()?;
+-    if bytes.len() != EXPANDED_KEY_LEN {
+-        return Err(Error::InvalidLength);
+-    }
+-    let (header, payload) = bytes.split_at(HEADER.len());
+-    if header != HEADER {
+-        return Err(Error::InvalidPrivateKey);
+-    }
+-    reserve(&runtime.state.keys, runtime.state.limits.max_live_keys)?;
+-    let lease = KeyLease(Arc::clone(&runtime.state));
+-    let (pq, traditional) = payload.split_at(ML_KEM_768_SK_LEN);
+-    let mut decapsulation_key = Box::new(ZeroizingBytes::<ML_KEM_768_SK_LEN>::zeroed());
+-    decapsulation_key.as_mut_bytes().copy_from_slice(pq);
+-    let mut scalar = Box::new(ZeroizingBytes::<32>::zeroed());
+-    scalar.as_mut_bytes().copy_from_slice(traditional);
+-    let mut coins = ZeroizingBytes::<32>::zeroed();
+-    rng(coins.as_mut_bytes())?;
+-    let pq = MlKem768::import_expanded_for_expert(decapsulation_key, coins.as_bytes()).map_err(
+-        |error| match error {
+-            ExpandedKeyImportError::InvalidKey => Error::InvalidPrivateKey,
+-            ExpandedKeyImportError::ResourceLimit => Error::ResourceLimit,
+-            ExpandedKeyImportError::Backend => Error::Backend,
+-        },
+-    )?;
+-    let public = PublicKey {
+-        pq: *pq.encapsulation_key(),
+-        traditional: X25519::public_key(scalar.as_bytes()),
+-    };
++    Ok(PublicKey::from_parts(
++        pq.public.as_wire_parts().0,
++        traditional.public.as_wire_parts().1,
++    ))
++}
++
++/// Decapsulate against explicitly selected owned components in one runtime.
++///
++/// The same ContextBound implementation binds both selected public keys and
++/// ciphertexts. Private key bytes remain inside the owners; the operation uses
++/// one admission slot, and the result retains their shared runtime revocation.
++/// Invalid PQ ciphertexts preserve implicit rejection. Protocol authentication,
++/// key-use policy and atomic prekey consumption remain the protocol's duties.
++pub fn decapsulate_components(
++    runtime: &Runtime,
++    pq: PqKeySource<'_>,
++    traditional: TraditionalKeySource<'_>,
++    ciphertext: &Ciphertext,
++    application_context: &[u8],
++) -> Result<SharedSecret, Error> {
++    let (pq, traditional) = component_material(runtime, pq, traditional)?;
++    let _operation = pq.lease.0.begin()?;
++    check_context(application_context)?;
++    let secret = pq.lease.0.kem()?.decapsulate_prepared(
++        &pq.pq,
++        PqCiphertext::new(&ciphertext.pq),
++        TradSecretKey::new(traditional.traditional.as_bytes()),
++        TradCiphertext::new(&ciphertext.traditional),
++        TradPublicKey::new(traditional.public.as_wire_parts().1),
++        application_context,
++    )?;
++    Ok(SharedSecret {
++        inner: Some(secret),
++        state: Arc::clone(&pq.lease.0),
++    })
++}
++
++// QPK + format version 1, suite 1, ContextBound 2, expanded 1, reserved 0.
++const HEADER: [u8; 8] = [b'Q', b'P', b'K', 1, 1, 2, 1, 0];
++/// Exact transfer size: 8-byte format header, 2400-byte ML-KEM key, 32-byte X25519 scalar.
++pub const EXPANDED_KEY_LEN: usize = HEADER.len() + ML_KEM_768_SK_LEN + 32;
++
++/// One explicit private-key export. Its heap storage is erased on drop/close.
++/// No clone, debug, serialization or plaintext persistence implementation is supplied.
++pub struct ExportedKey {
++    bytes: Box<ZeroizingBytes<EXPANDED_KEY_LEN>>,
++}
++impl ExportedKey {
++    /// Borrow the explicitly exported plaintext. Copies are the caller's responsibility.
++    pub fn as_bytes(&self) -> &[u8; EXPANDED_KEY_LEN] {
++        self.bytes.as_bytes()
++    }
++    /// Erase the export immediately. Re-importing the cleared representation fails.
++    pub fn close(&mut self) {
++        self.bytes.clear();
++    }
++}
++
++/// Export an open hybrid key in the fixed expanded format. All external copies
++/// remain usable after runtime revocation; the application must protect/erase them.
++pub fn export_expanded(key: &HybridKey) -> Result<ExportedKey, Error> {
++    let material = key.material.as_ref().ok_or(Error::Closed)?;
++    let _operation = material.lease.0.begin()?;
++    let mut bytes = Box::new(ZeroizingBytes::<EXPANDED_KEY_LEN>::zeroed());
++    let (header, payload) = bytes.as_mut_bytes().split_at_mut(HEADER.len());
++    header.copy_from_slice(&HEADER);
++    let (pq, traditional) = payload.split_at_mut(ML_KEM_768_SK_LEN);
++    material
++        .pq
++        .export_expanded_for_expert(pq.try_into().map_err(|_| Error::Backend)?);
++    traditional.copy_from_slice(material.traditional.as_bytes());
++    Ok(ExportedKey { bytes })
++}
++
++/// Import plaintext into a separately verified runtime. Reconstructs both public
++/// keys, uses fresh platform coins for ML-KEM pairwise validation, and never
++/// accepts this format as a seed-derived/X-Wing key or as an authorization token.
++pub fn import_expanded(runtime: &Runtime, bytes: &[u8]) -> Result<HybridKey, Error> {
++    import_with(runtime, bytes, |out| {
++        getrandom::fill(out).map_err(|_| Error::Entropy)
++    })
++}
++
++pub(super) fn import_with(
++    runtime: &Runtime,
++    bytes: &[u8],
++    mut rng: impl FnMut(&mut [u8]) -> Result<(), Error>,
++) -> Result<HybridKey, Error> {
++    let _operation = runtime.state.begin()?;
++    if bytes.len() != EXPANDED_KEY_LEN {
++        return Err(Error::InvalidLength);
++    }
++    let (header, payload) = bytes.split_at(HEADER.len());
++    if header != HEADER {
++        return Err(Error::InvalidPrivateKey);
++    }
++    reserve(&runtime.state.keys, runtime.state.limits.max_live_keys)?;
++    let lease = KeyLease(Arc::clone(&runtime.state));
++    let (pq, traditional) = payload.split_at(ML_KEM_768_SK_LEN);
++    let mut decapsulation_key = Box::new(ZeroizingBytes::<ML_KEM_768_SK_LEN>::zeroed());
++    decapsulation_key.as_mut_bytes().copy_from_slice(pq);
++    let mut scalar = Box::new(ZeroizingBytes::<32>::zeroed());
++    scalar.as_mut_bytes().copy_from_slice(traditional);
++    let mut coins = ZeroizingBytes::<32>::zeroed();
++    rng(coins.as_mut_bytes())?;
++    let pq = MlKem768::import_expanded_for_expert(decapsulation_key, coins.as_bytes()).map_err(
++        |error| match error {
++            ExpandedKeyImportError::InvalidKey => Error::InvalidPrivateKey,
++            ExpandedKeyImportError::ResourceLimit => Error::ResourceLimit,
++            ExpandedKeyImportError::Backend => Error::Backend,
++        },
++    )?;
++    let public = PublicKey::from_parts(
++        pq.encapsulation_key(),
++        &X25519::public_key(scalar.as_bytes()),
++    );
+     Ok(HybridKey {
+         material: Some(KeyMaterial {
+             pq,
+diff --git a/crates/q-periapt-sdk/src/tests.rs b/crates/q-periapt-sdk/src/tests.rs
+--- a/crates/q-periapt-sdk/src/tests.rs
++++ b/crates/q-periapt-sdk/src/tests.rs
+@@ -1279,6 +1279,18 @@
+     // The four bytes straddling it are 9e 9f | a0 a1.
+     let (expected_pq, expected_traditional) = canonical.split_at(1184);
+     let (pq, traditional) = key.as_wire_parts();
++    let borrowed = key.as_wire_bytes();
++    assert_eq!(borrowed, &wire);
++    assert_eq!(std::mem::size_of::<PublicKey>(), PUBLIC_KEY_LEN);
++    assert!(std::ptr::eq(pq.as_ptr(), borrowed.as_ptr()));
++    assert!(std::ptr::eq(
++        traditional.as_ptr(),
++        borrowed.as_ptr().wrapping_add(1184)
++    ));
++    assert_eq!(
++        PublicKey::from_parts(pq, traditional).as_wire_bytes(),
++        borrowed
++    );
+     assert_eq!(pq.as_slice(), expected_pq);
+     assert_eq!(traditional.as_slice(), expected_traditional);
+     assert!(pq.ends_with(&[0x9e, 0x9f]));
+diff --git a/crates/q-periapt-ffi/src/sdk.rs b/crates/q-periapt-ffi/src/sdk.rs
+--- a/crates/q-periapt-ffi/src/sdk.rs
++++ b/crates/q-periapt-ffi/src/sdk.rs
+@@ -807,37 +807,21 @@
+ #[no_mangle]
+ pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptOutput) -> i32 {
+     // SAFETY: the caller supplies writable storage. execute_with_mode checks
+-    // the entire range before invoking the closure. The length check below
+-    // partitions that range into disjoint, exhaustive spans, so the offset
+-    // cannot wrap. Both writes use OutBuf without borrowing or reading the
+-    // potentially uninitialized destination.
+-    let status = unsafe {
+-        execute_with_mode(
+-            [],
+-            [(output, Q_PERIAPT_SDK_PUBLIC_KEY_LEN)],
+-            CallMode::PublicKey,
+-            || {
+-                #[cfg(any(target_os = "macos", target_os = "linux", windows))]
+-                let key = owner_registry().public_read_key(handle)?;
+-                #[cfg(not(any(target_os = "macos", target_os = "linux", windows)))]
+-                let key = owner_registry().key(handle)?;
+-                let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
+-                let public_key = key.public_key().map_err(map_error)?;
+-                let (pq, traditional) = public_key.as_wire_parts();
+-                if pq.len().checked_add(traditional.len()) != Some(output.len) {
+-                    return Err(Q_PERIAPT_ERR_INTERNAL);
+-                }
+-
+-                let prefix = QPeriaptOutput {
+-                    data: output.data,
+-                    len: pq.len(),
+-                };
+-                let suffix = QPeriaptOutput {
+-                    data: output.data.wrapping_add(pq.len()),
+-                    len: traditional.len(),
+-                };
+-                write(prefix, pq)?;
+-                write(suffix, traditional)
++    // the entire range before invoking the closure. The single OutBuf write
++    // initializes it without reading or borrowing the destination.
++    let status = unsafe {
++        execute_with_mode(
++            [],
++            [(output, Q_PERIAPT_SDK_PUBLIC_KEY_LEN)],
++            CallMode::PublicKey,
++            || {
++                #[cfg(any(target_os = "macos", target_os = "linux", windows))]
++                let key = owner_registry().public_read_key(handle)?;
++                #[cfg(not(any(target_os = "macos", target_os = "linux", windows)))]
++                let key = owner_registry().key(handle)?;
++                let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
++                let public_key = key.public_key().map_err(map_error)?;
++                write(output, public_key.as_wire_bytes())
+             },
+         )
+     };
