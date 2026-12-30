@@ -1,0 +1,117 @@
+diff --git a/crates/q-periapt-ffi/src/sdk.rs b/crates/q-periapt-ffi/src/sdk.rs
+--- a/crates/q-periapt-ffi/src/sdk.rs
++++ b/crates/q-periapt-ffi/src/sdk.rs
+@@ -394,49 +394,70 @@
+     unsafe { execute_with_mode(inputs, outputs, CallMode::Standard, operation) }
+ }
+ 
+-unsafe fn execute_with_mode<const I: usize, const O: usize>(
+-    inputs: [InputSpec; I],
+-    outputs: [(QPeriaptOutput, usize); O],
+-    mode: CallMode,
+-    operation: impl FnOnce() -> StatusResult<()>,
+-) -> i32 {
+-    for spec in inputs {
+-        if spec.span.len < spec.min
+-            || spec.span.len > spec.max
+-            || !region_ok(spec.span.data, spec.span.len)
+-        {
+-            return Q_PERIAPT_ERR_LENGTH;
+-        }
+-        if spec.span.len != 0 && spec.span.data.is_null() {
+-            return Q_PERIAPT_ERR_NULL;
+-        }
+-    }
+-    for (span, expected) in outputs {
+-        if span.len != expected || !region_ok(span.data, span.len) {
+-            return Q_PERIAPT_ERR_LENGTH;
+-        }
+-        if span.data.is_null() {
+-            return Q_PERIAPT_ERR_NULL;
+-        }
+-    }
+-    if outputs_alias(
+-        &inputs.map(|i| (i.span.data, i.span.len)),
+-        &outputs.map(|(o, _)| (o.data.cast_const(), o.len)),
+-    ) {
+-        return Q_PERIAPT_ERR_ALIASING;
+-    }
+-    // SAFETY: every shape and alias check succeeded; validity is the public C contract.
+-    let mut guard = unsafe { OutputGuard::new(outputs.map(|(span, _)| span)) };
+-    if !matches!(mode, CallMode::PublicKey) {
+-        guard.initialize();
+-    }
+-    let result = catch_unwind(AssertUnwindSafe(|| {
+-        let _admission = if !matches!(mode, CallMode::Activation) {
+-            Some(Admission::enter()?)
+-        } else {
+-            None
+-        };
+-        operation()
++// Dispatch inside catch_unwind so the inlined permit and lease atomics
++// share the selected instruction set. The ordering and limits are identical.
++#[cfg(all(target_os = "linux", target_arch = "aarch64"))]
++#[target_feature(enable = "lse")]
++unsafe fn admitted_lse(
++    mode: CallMode,
++    operation: impl FnOnce() -> StatusResult<()>,
++) -> StatusResult<()> {
++    admitted(mode, operation)
++}
++
++#[inline(always)]
++fn admitted(mode: CallMode, operation: impl FnOnce() -> StatusResult<()>) -> StatusResult<()> {
++    let _admission = if !matches!(mode, CallMode::Activation) {
++        Some(Admission::enter()?)
++    } else {
++        None
++    };
++    operation()
++}
++
++unsafe fn execute_with_mode<const I: usize, const O: usize>(
++    inputs: [InputSpec; I],
++    outputs: [(QPeriaptOutput, usize); O],
++    mode: CallMode,
++    operation: impl FnOnce() -> StatusResult<()>,
++) -> i32 {
++    for spec in inputs {
++        if spec.span.len < spec.min
++            || spec.span.len > spec.max
++            || !region_ok(spec.span.data, spec.span.len)
++        {
++            return Q_PERIAPT_ERR_LENGTH;
++        }
++        if spec.span.len != 0 && spec.span.data.is_null() {
++            return Q_PERIAPT_ERR_NULL;
++        }
++    }
++    for (span, expected) in outputs {
++        if span.len != expected || !region_ok(span.data, span.len) {
++            return Q_PERIAPT_ERR_LENGTH;
++        }
++        if span.data.is_null() {
++            return Q_PERIAPT_ERR_NULL;
++        }
++    }
++    if outputs_alias(
++        &inputs.map(|i| (i.span.data, i.span.len)),
++        &outputs.map(|(o, _)| (o.data.cast_const(), o.len)),
++    ) {
++        return Q_PERIAPT_ERR_ALIASING;
++    }
++    // SAFETY: every shape and alias check succeeded; validity is the public C contract.
++    let mut guard = unsafe { OutputGuard::new(outputs.map(|(span, _)| span)) };
++    if !matches!(mode, CallMode::PublicKey) {
++        guard.initialize();
++    }
++    let result = catch_unwind(AssertUnwindSafe(|| {
++        #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
++        if matches!(mode, CallMode::PublicKey) && std::arch::is_aarch64_feature_detected!("lse") {
++            // SAFETY: the process supports LSE on this host.
++            return unsafe { admitted_lse(mode, operation) };
++        }
++        admitted(mode, operation)
+     }))
+     .unwrap_or(Err(Q_PERIAPT_ERR_PANIC));
+     match result {

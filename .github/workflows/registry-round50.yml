@@ -1,0 +1,63 @@
+name: Registry round 50 native ABI comparisons
+on:
+  push:
+    branches: ['performance/030-registry-round50-20261230']
+permissions:
+  contents: read
+concurrency:
+  group: registry-round50-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  measure:
+    name: Native ABI on ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 65
+    env:
+      RUN_SINGLE: 'no'
+      CARGO_TERM_COLOR: never
+      CARGO_NET_RETRY: '8'
+      CARGO_HTTP_MULTIPLEXING: 'false'
+      AWS_LC_SYS_STATIC_x86_64_pc_windows_msvc: '1'
+      AWS_LC_SYS_USE_SYSTEM_x86_64_pc_windows_msvc: '0'
+      AWS_LC_SYS_CFLAGS_x86_64_pc_windows_msvc: '/Ddllexport='
+      RUSTFLAGS: '-D warnings'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+          sparse-checkout: |
+            crates
+            ctstats
+            services
+            models
+            artifact
+            bindings
+            research/hqc-fips207-candidate
+            fuzz
+            research/continuity-identity-candidate
+            .github/workflows
+            research/registry-r50
+      - uses: dtolnay/rust-toolchain@2c7215f132e9ebf062739d9130488b56d53c060c
+        with:
+          toolchain: 1.98.1
+          components: rustfmt,clippy
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.14.7'
+      - if: runner.os == 'Windows'
+        run: Get-CimInstance Win32_Processor | Select-Object Name, NumberOfCores, NumberOfLogicalProcessors
+      - if: runner.os == 'Linux'
+        run: lscpu
+      - name: Check source trees and run balanced native trials
+        run: python -IB -u research/registry-r50/bench.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: registry-round50-${{ matrix.os }}-${{ github.run_attempt }}
+          path: receipts
+          if-no-files-found: warn
