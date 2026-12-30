@@ -1,0 +1,52 @@
+"""Exercise the shipped validator with independent, disposable test fixtures."""
+import json
+import os
+from unittest.mock import patch
+
+from test_android_gradle_cache import GradleCacheTests
+import android_gradle_cache as seed
+from deterministic_archive import create_zip
+
+cases = (
+    ("run", "GITHUB_RUN_ID", "987654321"),
+    ("commit", "GITHUB_SHA", "e" * 40),
+    ("aar", "EXPECTED_AAR_SHA256", "e" * 64),
+    ("manifest", "EXPECTED_MANIFEST_SHA256", "e" * 64),
+    ("jdk", None, "jdk/release"),
+    ("repository_configuration", None, "artifact/android-agp-consumer/settings.gradle.kts"),
+    ("gradle_wrapper", None, "artifact/android-agp-consumer/gradle/wrapper/gradle-wrapper.properties"),
+    ("module_contents", None, None),
+    ("archive_digest", None, None),
+)
+results = []
+for name, key, value in cases:
+    fixture = GradleCacheTests()
+    try:
+        fixture.setUp()
+        digest = fixture.transfer()
+        if key:
+            os.environ[key] = value
+        elif value:
+            leaf = fixture.root / value
+            leaf.write_bytes(leaf.read_bytes() + b"\n")
+        elif name == "module_contents":
+            archive = fixture.incoming / seed.ARCHIVE
+            archive.unlink()
+            (fixture.consumer_fixture() / next(iter(fixture.files))).write_bytes(b"changed")
+            digest = create_zip(fixture.out / seed.ROOT_NAME, archive, root_name=seed.ROOT_NAME,
+                                mtime=seed.MTIME, limits=seed.LIMITS).archive_sha256
+        elif name == "archive_digest":
+            digest = "0" * 64
+        try:
+            seed.restore(fixture.consumer, fixture.incoming, digest)
+        except ValueError as error:
+            wanted = "archive SHA-256 differs" if name == "archive_digest" else "Gradle seed source"
+            assert wanted in str(error), str(error)
+            assert not fixture.consumer.exists()
+            results.append(dict(control=name, rejected=True, reason=str(error), cache_created=False))
+        else:
+            raise AssertionError(name + " was unexpectedly accepted")
+    finally:
+        fixture.doCleanups()
+assert len(results) == len(cases)
+print(json.dumps(results, indent=2))

@@ -1,0 +1,53 @@
+{
+  "jdk_release_sha256": "6e5af5fd8dd18811f37933a8f9be2d27ef64884b32f6f63a1df24d7a6c1299e0",
+  "cases": [
+    {
+      "job": "bindings-android-gradle",
+      "scenario": "tool_cache_alias",
+      "returncode": 0,
+      "canonical_jdk_verified": true
+    },
+    {
+      "job": "bindings-android-gradle",
+      "scenario": "canonical",
+      "returncode": 0,
+      "canonical_jdk_verified": true
+    },
+    {
+      "job": "bindings-android-gradle",
+      "scenario": "different_raw_names_same_target",
+      "returncode": 1,
+      "canonical_jdk_verified": false
+    },
+    {
+      "job": "bindings-android-gradle",
+      "scenario": "missing_selection",
+      "returncode": 1,
+      "canonical_jdk_verified": false
+    },
+    {
+      "job": "bindings-android-runtime-16k",
+      "scenario": "tool_cache_alias",
+      "returncode": 0,
+      "canonical_jdk_verified": true
+    },
+    {
+      "job": "bindings-android-runtime-16k",
+      "scenario": "canonical",
+      "returncode": 0,
+      "canonical_jdk_verified": true
+    },
+    {
+      "job": "bindings-android-runtime-16k",
+      "scenario": "different_raw_names_same_target",
+      "returncode": 1,
+      "canonical_jdk_verified": false
+    },
+    {
+      "job": "bindings-android-runtime-16k",
+      "scenario": "missing_selection",
+      "returncode": 1,
+      "canonical_jdk_verified": false
+    }
+  ]
+}

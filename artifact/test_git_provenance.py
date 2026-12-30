@@ -39,6 +39,48 @@ class GitProvenanceTests(unittest.TestCase):
         self.assertFalse(inspection.dirty, inspection.reasons)
         self.assertEqual(inspection.commit, self.commit)
 
+    def test_parallel_archive_checks_preserve_all_diagnostics_and_reread_bytes(self) -> None:
+        paths = [self.root / name for name in ("a.zip", "b.zip", "m.ZIP", "y.zip", "z.zip")]
+        for path in paths:
+            path.write_bytes(b"original")
+        self._git(self.root, "add", ".")
+        self._git(self.root, "commit", "-qm", "archives")
+        with mock.patch.object(git_provenance, "_tracked_blob_id",
+                               wraps=git_provenance._tracked_blob_id) as hashed:
+            self.assertFalse(git_provenance.inspect_worktree(self.root, parallel_archives=True).dirty)
+            self.assertCountEqual([call.args[1] for call in hashed.call_args_list],
+                                  [p.name for p in paths] + ["tracked.txt"])
+        before = paths[0].stat()
+        paths[0].write_bytes(b"modified")
+        os.utime(paths[0], ns=(before.st_atime_ns, before.st_mtime_ns))
+        paths[1].unlink()
+        paths[1].symlink_to(self.tracked)
+        self.tracked.write_bytes(b"dirty")
+        paths[2].write_bytes(b"changed")
+        paths[3].unlink()
+        paths[4].chmod(0o755)
+        serial = git_provenance.inspect_worktree(self.root)
+        self.assertTrue(serial.dirty)
+        self.assertEqual(len(serial.reasons), 6)
+        self.assertIn("tracked bytes differ from HEAD: a.zip", serial.reasons)
+        self.assertEqual(git_provenance.inspect_worktree(self.root, parallel_archives=True), serial)
+
+    def test_parallel_archive_worker_exception_propagates(self) -> None:
+        for name in ("a.zip", "b.zip"):
+            (self.root / name).write_bytes(b"sample")
+        self._git(self.root, "add", ".")
+        self._git(self.root, "commit", "-qm", "archives")
+        original = git_provenance._tracked_blob_id
+
+        def check(path, relative, algorithm):
+            if relative == "b.zip":
+                raise RuntimeError("archive worker failed")
+            return original(path, relative, algorithm)
+
+        with mock.patch.object(git_provenance, "_tracked_blob_id", side_effect=check):
+            with self.assertRaisesRegex(RuntimeError, "archive worker failed"):
+                git_provenance.inspect_worktree(self.root, parallel_archives=True)
+
     def test_streamed_blob_matches_git_for_empty_and_multichunk_files(self) -> None:
         for algorithm in ("sha1", "sha256"):
             with self.subTest(algorithm=algorithm), tempfile.TemporaryDirectory() as directory:

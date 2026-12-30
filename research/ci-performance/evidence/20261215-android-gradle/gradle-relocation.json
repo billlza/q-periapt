@@ -1,0 +1,10 @@
+{
+  "scope": "Synthetic Java dependency, separate Gradle 9.7.1 process and clean directory per build, no Android SDK or product runtime",
+  "seed_sha256": "f20ef89b7274145c9096418cb55101665bc769793980f831980748cb6ae89739",
+  "online_class_sha256": "c72eb364b4589266d271bdf380afb5a3a9fe5d5730752e54ac3bc48caa4a0251",
+  "offline_class_sha256": {
+    "first-offline": "c72eb364b4589266d271bdf380afb5a3a9fe5d5730752e54ac3bc48caa4a0251",
+    "second-offline": "c72eb364b4589266d271bdf380afb5a3a9fe5d5730752e54ac3bc48caa4a0251"
+  },
+  "repository_available_during_replay": false
+}

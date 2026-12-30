@@ -1,0 +1,54 @@
+"""Exercise both exact selection snippets with the hosted Temurin alias shape."""
+from pathlib import Path
+import hashlib
+import json
+import os
+import subprocess
+import tempfile
+from unittest.mock import patch
+
+from android_gradle_cache import jdk_release_sha256
+from test_proof_to_byte_release import CI_WORKFLOW, extract_workflow_job
+
+workflow = CI_WORKFLOW.read_text()
+jdk = CI_WORKFLOW.parents[4] / "jdk21"
+assert jdk.is_dir()
+digest = hashlib.sha256((jdk / "release").read_bytes()).hexdigest()
+expected = [
+    'test "$JAVA_HOME" = "$SETUP_JAVA_HOME"',
+    'selected_java_home=$(realpath -e -- "$SETUP_JAVA_HOME")',
+    'export SETUP_JAVA_HOME="$selected_java_home"',
+    'export JAVA_HOME="$selected_java_home"',
+    'export PATH="$JAVA_HOME/bin:$PATH"',
+]
+results = []
+with tempfile.TemporaryDirectory() as temporary:
+    cache = Path(temporary) / "Java_Temurin-Hotspot_jdk/21.0.13-2"
+    cache.mkdir(parents=True)
+    alias = cache / "x64"
+    alias.symlink_to(jdk, target_is_directory=True)
+    missing = cache / "missing"
+    for job in ("bindings-android-gradle", "bindings-android-runtime-16k"):
+        body = extract_workflow_job(workflow, job)
+        start = body.index(expected[0])
+        steps = body[start:body.index('          aar="', start)].splitlines()
+        commands = [line.strip() for line in steps if not line.strip().startswith("#")]
+        assert commands == expected
+        program = "\n".join(commands + ['printf "%s\\n" "$JAVA_HOME" "$SETUP_JAVA_HOME"'])
+        for case, home, chosen in (
+            ("tool_cache_alias", alias, alias), ("canonical", jdk, jdk),
+            ("different_raw_names_same_target", jdk, alias), ("missing_selection", missing, missing),
+        ):
+            child = subprocess.run(["bash", "-eu", "-c", program], capture_output=True,
+                                   env={"JAVA_HOME": str(home), "SETUP_JAVA_HOME": str(chosen),
+                                        "PATH": "/usr/bin:/bin"}, timeout=10, text=True)
+            if case in ("tool_cache_alias", "canonical"):
+                assert child.returncode == 0 and child.stdout.splitlines() == [str(jdk), str(jdk)]
+                canonical, selected = child.stdout.splitlines()
+                with patch.dict(os.environ, {"JAVA_HOME": canonical, "SETUP_JAVA_HOME": selected}):
+                    assert jdk_release_sha256() == digest
+            else:
+                assert child.returncode != 0 and not child.stdout
+            results.append(dict(job=job, scenario=case, returncode=child.returncode,
+                                canonical_jdk_verified=child.returncode == 0))
+print(json.dumps(dict(jdk_release_sha256=digest, cases=results), indent=2))
