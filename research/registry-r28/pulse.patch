@@ -1,0 +1,538 @@
+diff --git a/crates/q-periapt-ffi/src/sdk.rs b/crates/q-periapt-ffi/src/sdk.rs
+index 90ff74096..e9c1a1ea9 100644
+--- a/crates/q-periapt-ffi/src/sdk.rs
++++ b/crates/q-periapt-ffi/src/sdk.rs
+@@ -787,7 +787,7 @@ pub unsafe extern "C" fn q_periapt_sdk_key_generate(handle: u64, out_key: *mut u
+         execute([], [(output, 8)], || {
+             let runtime = runtime(handle)?;
+             #[cfg(all(
+-                target_os = "linux",
++                any(target_os = "linux", windows),
+                 target_pointer_width = "64",
+                 target_has_atomic = "64"
+             ))]
+@@ -842,11 +842,14 @@ pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptO
+         )
+     };
+     #[cfg(all(
+-        target_os = "linux",
++        any(target_os = "linux", windows),
+         target_pointer_width = "64",
+         target_has_atomic = "64"
+     ))]
+     if status == Q_PERIAPT_OK {
++        #[cfg(target_os = "linux")]
++        progress::after_public_read(handle);
++        #[cfg(windows)]
+         progress::after_public_read();
+     }
+     status
+@@ -1062,16 +1065,179 @@ mod progress {
+     std::thread_local! {
+         static READS: std::cell::Cell<u16> = const {std::cell::Cell::new(0)};
+     }
+-    // Run after releasing all locks and the permit. Only a scheduling hint.
++    std::thread_local! {
++        static SHARED: std::cell::Cell<u64> = const {std::cell::Cell::new(0)};
++    }
++    // Never used for lookup, admission, or permission to continue.
++    pub(super) fn shared_reader(handle: u64) {
++        let _ = SHARED.try_with(|cell| cell.set(handle));
++    }
++    // Only after releasing all locks and the permit.
+     #[inline]
+-    pub(super) fn after_public_read() {
++    pub(super) fn after_public_read(handle: u64) {
+         let sample = READS.try_with(|reads| {
+-            let next = reads.get().wrapping_add(1) & 4095;
++            let next = reads.get().wrapping_add(1) & 2047;
+             reads.set(next);
+-            next == 0
++            next
+         });
+-        if matches!(sample, Ok(true)) && ACTIVE.0.load(Ordering::Relaxed) != 0 {
++        if let Ok(count) = sample {
++            if count & 255 == 0 {
++                check(count, handle);
++            }
++        }
++    }
++    #[cold]
++    #[inline(never)]
++    fn check(count: u16, handle: u64) {
++        let shared = SHARED
++            .try_with(|cell| cell.replace(0) == handle)
++            .unwrap_or(false);
++        if shared || (count == 0 && ACTIVE.0.load(Ordering::Relaxed) != 0) {
+             std::thread::yield_now();
+         }
+     }
+ }
++
++#[cfg(all(windows, target_pointer_width = "64", target_has_atomic = "64"))]
++mod progress {
++    use std::cell::Cell;
++    use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
++    const ACTIVE: usize = 0x7f;
++    const EPOCH: usize = 1 << 7;
++    const _: () = assert!(super::Q_PERIAPT_SDK_MAX_CALLS <= ACTIVE);
++    const INTERVAL: usize = 16384;
++    const COOLDOWN: u8 = 3;
++    #[repr(align(128))]
++    struct Aligned(AtomicUsize);
++    // Racing or wrapped samples can only change a scheduling hint.
++    static WORD: Aligned = Aligned(AtomicUsize::new(0));
++    #[must_use]
++    pub(super) struct Generation(());
++    impl Generation {
++        #[inline]
++        pub(super) fn start() -> Self {
++            WORD.0.fetch_add(EPOCH + 1, Relaxed);
++            Self(())
++        }
++    }
++    impl Drop for Generation {
++        #[inline]
++        fn drop(&mut self) {
++            WORD.0.fetch_add(EPOCH - 1, Relaxed);
++        }
++    }
++    #[derive(Clone, Copy, Default)]
++    struct Sample {
++        previous: Option<usize>,
++        yielded: bool,
++        skip: u8,
++    }
++    #[inline]
++    fn transition(s: Sample, word: usize) -> (Sample, bool) {
++        if s.skip != 0 {
++            return (
++                Sample {
++                    skip: s.skip - 1,
++                    ..Sample::default()
++                },
++                false,
++            );
++        }
++        if s.yielded && s.previous != Some(word) {
++            return (
++                Sample {
++                    skip: COOLDOWN,
++                    ..Sample::default()
++                },
++                false,
++            );
++        }
++        let should_yield = word & ACTIVE != 0 && s.previous == Some(word);
++        (
++            Sample {
++                previous: Some(word),
++                yielded: should_yield,
++                skip: 0,
++            },
++            should_yield,
++        )
++    }
++    thread_local! {
++        static READS:Cell<usize>=const{Cell::new(0)};
++        static SAMPLE:Cell<Sample>=const{Cell::new(Sample{previous:None,yielded:false,skip:0})};
++    }
++    // Call only after a successful read, with all locks and permits released.
++    #[inline]
++    pub(super) fn after_public_read() {
++        let due = READS
++            .try_with(|reads| {
++                let n = (reads.get() + 1) & (INTERVAL - 1);
++                reads.set(n);
++                n == 0
++            })
++            .unwrap_or(false);
++        if !due {
++            return;
++        }
++        observe();
++    }
++    #[cold]
++    #[inline(never)]
++    fn observe() {
++        let should_yield = SAMPLE
++            .try_with(|sample| {
++                let s = sample.get();
++                let word = if s.skip == 0 { WORD.0.load(Relaxed) } else { 0 };
++                let (next, should_yield) = transition(s, word);
++                sample.set(next);
++                should_yield
++            })
++            .unwrap_or(false);
++        if should_yield {
++            std::thread::yield_now();
++        }
++    }
++    #[cfg(test)]
++    mod tests {
++        use super::*;
++        #[test]
++        fn sampling_and_cooldown() {
++            let active = EPOCH + 1;
++            let changed = 3 * EPOCH + 1;
++            let (s, y) = transition(Sample::default(), 0);
++            assert!(!y);
++            let (s, y) = transition(s, 0);
++            assert!(!y);
++            let (s, y) = transition(s, active);
++            assert!(!y);
++            let (s, y) = transition(s, active);
++            assert!(y);
++            let (s, y) = transition(s, active);
++            assert!(y);
++            let (mut s, y) = transition(s, changed);
++            assert!(!y);
++            assert_eq!(s.skip, COOLDOWN);
++            assert_eq!(s.previous, None);
++            for _ in 0..COOLDOWN {
++                let (next, y) = transition(s, changed);
++                assert!(!y);
++                assert_eq!(next.previous, None);
++                s = next;
++            }
++            assert_eq!(s.skip, 0);
++            let (s, y) = transition(s, changed);
++            assert!(!y);
++            let (_, y) = transition(s, changed);
++            assert!(y);
++        }
++        #[test]
++        fn progress_without_yield_needs_no_cooldown() {
++            let (s, _) = transition(Sample::default(), EPOCH + 1);
++            let (s, y) = transition(s, 2 * EPOCH + 2);
++            assert!(!y);
++            assert_eq!(s.skip, 0);
++            let (_, y) = transition(s, 2 * EPOCH + 2);
++            assert!(y);
++        }
++    }
++}
+diff --git a/crates/q-periapt-ffi/src/sdk/registry.rs b/crates/q-periapt-ffi/src/sdk/registry.rs
+index 9ab67a3b6..637d2d6b3 100644
+--- a/crates/q-periapt-ffi/src/sdk/registry.rs
++++ b/crates/q-periapt-ffi/src/sdk/registry.rs
+@@ -4,7 +4,7 @@
+ //! Pending slots and retained operations count against separate hard bounds.
+ 
+ #[cfg(all(
+-    target_os = "linux",
++    any(target_os = "linux", windows),
+     target_pointer_width = "64",
+     target_has_atomic = "64"
+ ))]
+@@ -44,7 +44,7 @@ impl Object {
+     }
+     pub(super) fn close(&self) -> StatusResult<()> {
+         #[cfg(all(
+-            target_os = "linux",
++            any(target_os = "linux", windows),
+             target_pointer_width = "64",
+             target_has_atomic = "64"
+         ))]
+@@ -243,7 +243,7 @@ impl<const N: usize> Table<N> {
+ pub(super) struct Registry<const N: usize> {
+     table: Mutex<Table<N>>,
+     #[cfg(all(
+-        target_os = "linux",
++        any(target_os = "linux", windows),
+         target_pointer_width = "64",
+         target_has_atomic = "64"
+     ))]
+@@ -265,7 +265,7 @@ impl<const N: usize> Registry<N> {
+     pub(super) const fn new() -> Self {
+         Self {
+             #[cfg(all(
+-                target_os = "linux",
++                any(target_os = "linux", windows),
+                 target_pointer_width = "64",
+                 target_has_atomic = "64"
+             ))]
+@@ -447,7 +447,7 @@ impl<const N: usize> Registry<N> {
+             *older = *newest;
+             *newest = (handle, parent);
+             #[cfg(all(
+-                target_os = "linux",
++                any(target_os = "linux", windows),
+                 target_pointer_width = "64",
+                 target_has_atomic = "64"
+             ))]
+@@ -470,7 +470,7 @@ impl<const N: usize> Registry<N> {
+     }
+ 
+     #[cfg(all(
+-        target_os = "linux",
++        any(target_os = "linux", windows),
+         target_pointer_width = "64",
+         target_has_atomic = "64"
+     ))]
+@@ -516,18 +516,25 @@ impl<const N: usize> Registry<N> {
+     #[cfg_attr(not(target_os = "macos"), inline(always))]
+     pub(super) fn public_read_key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
+         let index = Self::key_bucket(handle);
++        #[cfg(all(
++            target_os = "linux",
++            target_arch = "aarch64",
++            target_pointer_width = "64",
++            target_has_atomic = "64"
++        ))]
++        let index = index.wrapping_add(super::preferred_lane() & 3) & 15;
+         #[cfg(windows)]
+         let index = index.wrapping_add(super::preferred_lane()) & 15;
+         // Independent registries can issue the same numeric ID. Only the
+         // process-wide owner registry may reuse a thread-local weak hint.
+         #[cfg(all(
+-            target_os = "linux",
++            any(target_os = "linux", windows),
+             target_pointer_width = "64",
+             target_has_atomic = "64"
+         ))]
+         let singleton = std::ptr::addr_eq(self, super::owner_registry());
+         #[cfg(all(
+-            target_os = "linux",
++            any(target_os = "linux", windows),
+             target_pointer_width = "64",
+             target_has_atomic = "64"
+         ))]
+@@ -536,19 +543,44 @@ impl<const N: usize> Registry<N> {
+                 return Ok(key);
+             }
+         }
++        self.public_read_miss(handle, index)
++    }
++
++    #[cfg(any(target_os = "macos", target_os = "linux", windows))]
++    #[cfg_attr(target_os = "macos", inline(always))]
++    #[cfg_attr(not(target_os = "macos"), inline(never))]
++    fn public_read_miss(&self, handle: u64, index: usize) -> StatusResult<Arc<RwLock<HybridKey>>> {
++        #[cfg(all(
++            any(target_os = "linux", windows),
++            target_pointer_width = "64",
++            target_has_atomic = "64"
++        ))]
++        let singleton = std::ptr::addr_eq(self, super::owner_registry());
+         #[cfg(not(target_os = "macos"))]
+         if !Self::seen_recently(handle, index) {
+             return self.uncached(handle);
+         }
+         let key = self.lookup_key::<true>(handle, index)?;
+         #[cfg(all(
+-            target_os = "linux",
++            any(target_os = "linux", windows),
+             target_pointer_width = "64",
+             target_has_atomic = "64"
+         ))]
+         if singleton {
+             if let Some(tags) = self.tags.get(index) {
+-                tags.remember_if_private(handle, &key);
++                #[cfg(target_os = "linux")]
++                {
++                    tags.remember_if_private(handle, &key);
++                    if !tags.contains(handle) {
++                        super::progress::shared_reader(handle);
++                    }
++                }
++                // Windows already partitions readers of a single handle by lane.
++                // Its weak count includes copies in other buckets.
++                #[cfg(windows)]
++                if tags.contains(handle) {
++                    local::remember(handle, &key);
++                }
+             }
+         }
+         Ok(key)
+@@ -556,14 +588,30 @@ impl<const N: usize> Registry<N> {
+ 
+     fn invalidate_key_cache(&self, table: &mut Table<N>, handle: u64, object: &Object) {
+         if matches!(object, Object::Key(_)) {
+-            #[cfg(not(windows))]
++            #[cfg(not(any(
++                windows,
++                all(
++                    target_os = "linux",
++                    target_arch = "aarch64",
++                    target_pointer_width = "64",
++                    target_has_atomic = "64"
++                )
++            )))]
+             {
+                 let index = Self::key_bucket(handle);
+                 if let Some(owners) = table.key_owners.get_mut(index) {
+                     self.invalidate_key_matching(index, owners, |key, _| key == handle);
+                 }
+             }
+-            #[cfg(windows)]
++            #[cfg(any(
++                windows,
++                all(
++                    target_os = "linux",
++                    target_arch = "aarch64",
++                    target_pointer_width = "64",
++                    target_has_atomic = "64"
++                )
++            ))]
+             // The same handle may have a weak entry in every lane.
+             for (index, owners) in table.key_owners.iter_mut().enumerate() {
+                 self.invalidate_key_matching(index, owners, |key, _| key == handle);
+@@ -595,7 +643,7 @@ impl<const N: usize> Registry<N> {
+         let Some(mut bucket) = self.key_cache_lock(index) else {
+             *owners = [(0, 0); 2];
+             #[cfg(all(
+-                target_os = "linux",
++                any(target_os = "linux", windows),
+                 target_pointer_width = "64",
+                 target_has_atomic = "64"
+             ))]
+@@ -625,7 +673,7 @@ impl<const N: usize> Registry<N> {
+             std::mem::swap(newest, older);
+         }
+         #[cfg(all(
+-            target_os = "linux",
++            any(target_os = "linux", windows),
+             target_pointer_width = "64",
+             target_has_atomic = "64"
+         ))]
+diff --git a/crates/q-periapt-ffi/src/sdk/registry/local.rs b/crates/q-periapt-ffi/src/sdk/registry/local.rs
+index bf9c9c19f..3b0ea7ee3 100644
+--- a/crates/q-periapt-ffi/src/sdk/registry/local.rs
++++ b/crates/q-periapt-ffi/src/sdk/registry/local.rs
+@@ -105,10 +105,11 @@ impl Tags {
+         first.store(a, Ordering::Release);
+         second.store(b, Ordering::Release);
+     }
+-    // A bucket holds one weak reference. Seeing more than one other weak
+-    // reference suggests shared use. A racing estimate may affect performance
++    // A single reader normally has one bucket and one local weak reference.
++    // Extra readers or replicas can raise the count. A racing estimate may affect performance
+     // only. Withdraw just this hint until a later checked publication.
+     #[inline]
++    #[cfg(target_os = "linux")]
+     pub(super) fn remember_if_private(&self, id: u64, key: &Arc<RwLock<HybridKey>>) {
+         if !self.contains(id) {
+             return;
+diff --git a/crates/q-periapt-ffi/src/sdk/registry/tests.rs b/crates/q-periapt-ffi/src/sdk/registry/tests.rs
+index a2957965e..ff187279c 100644
+--- a/crates/q-periapt-ffi/src/sdk/registry/tests.rs
++++ b/crates/q-periapt-ffi/src/sdk/registry/tests.rs
+@@ -470,7 +470,15 @@ fn closing_one_handle_or_its_parent_invalidates_all_concurrent_readers() {
+     }
+ }
+ 
+-#[cfg(windows)]
++#[cfg(any(
++    windows,
++    all(
++        target_os = "linux",
++        target_arch = "aarch64",
++        target_pointer_width = "64",
++        target_has_atomic = "64"
++    )
++))]
+ #[test]
+ fn closing_a_sharded_key_invalidates_every_copy_before_disposal() {
+     for cascade in [false, true] {
+@@ -485,6 +493,14 @@ fn closing_a_sharded_key_invalidates_every_copy_before_disposal() {
+         let (parent, id, key) = add();
+         let (other, sibling, survivor) = add();
+         drop(registry.public_read_key(id).expect("first public read"));
++        #[cfg(all(
++            target_os = "linux",
++            target_arch = "aarch64",
++            target_pointer_width = "64",
++            target_has_atomic = "64"
++        ))]
++        let preferred = (Registry::<4>::key_bucket(id) + (crate::sdk::preferred_lane() & 3)) & 15;
++        #[cfg(windows)]
+         let preferred = (Registry::<4>::key_bucket(id) + crate::sdk::preferred_lane()) & 15;
+         assert!(Arc::ptr_eq(
+             &registry.public_read_key(id).expect("public lease"),
+@@ -517,6 +533,12 @@ fn closing_a_sharded_key_invalidates_every_copy_before_disposal() {
+                         .map_or((0, 0), |entry| (entry.handle, entry.parent))
+                 });
+                 assert_eq!(*owners, mirrored);
++                #[cfg(all(target_pointer_width = "64", target_has_atomic = "64"))]
++                {
++                    let tags = registry.tags.get(index).expect("lane");
++                    assert_eq!(tags.contains(id), target_live);
++                    assert_eq!(tags.contains(sibling), sibling_live);
++                }
+                 assert_eq!(owners.contains(&(id, parent)), target_live);
+                 assert_eq!(owners.contains(&(sibling, other)), sibling_live);
+                 if !target_live {
+@@ -696,7 +718,7 @@ fn streaming_public_reads_recheck_evicted_keys_and_revoked_owners() {
+ }
+ 
+ #[cfg(all(
+-    target_os = "linux",
++    any(target_os = "linux", windows),
+     target_pointer_width = "64",
+     target_has_atomic = "64"
+ ))]
+@@ -722,6 +744,63 @@ mod local_leases {
+         assert!(local::get(7).is_none());
+     }
+ 
++    #[test]
++    fn live_threads_recheck_a_shared_owner_after_close() {
++        let _tests = crate::sdk::tests::TESTS.lock().expect("serial test guard");
++        let registry = crate::sdk::owner_registry();
++        for cascade in [false, true] {
++            let rt = runtime();
++            let parent = publish(registry, 0, Object::Runtime(rt.clone()));
++            let key = Arc::new(RwLock::new(rt.generate_key().expect("key")));
++            let id = publish(registry, parent, Object::Key(key.clone()));
++            std::thread::scope(|scope| {
++                let (ready_tx, ready_rx) = std::sync::mpsc::channel();
++                let mut readers = Vec::new();
++                for _ in 0..4 {
++                    let (go_tx, go_rx) = std::sync::mpsc::channel();
++                    let ready = ready_tx.clone();
++                    let expected = &key;
++                    let handle = scope.spawn(move || {
++                        for _ in 0..32 {
++                            let lease = registry.public_read_key(id).expect("live");
++                            assert!(Arc::ptr_eq(&lease, expected));
++                        }
++                        #[cfg(windows)]
++                        assert!(local::get(id).is_some_and(|lease| Arc::ptr_eq(&lease, expected)));
++                        ready.send(()).expect("ready");
++                        go_rx.recv_timeout(Duration::from_secs(10)).expect("resume");
++                        for _ in 0..4 {
++                            assert!(matches!(
++                                registry.public_read_key(id),
++                                Err(Q_PERIAPT_ERR_CLOSED)
++                            ));
++                        }
++                    });
++                    readers.push((go_tx, handle));
++                }
++                drop(ready_tx);
++                for _ in 0..4 {
++                    ready_rx
++                        .recv_timeout(Duration::from_secs(10))
++                        .expect("ready");
++                }
++                registry
++                    .close(if cascade { parent } else { id })
++                    .expect("close");
++                for (go, h) in readers {
++                    go.send(()).expect("resume");
++                    h.join().expect("finished");
++                }
++            });
++            if !cascade {
++                registry.close(parent).expect("parent");
++            }
++            assert_eq!(Arc::weak_count(&key), 0);
++            assert_eq!(Arc::strong_count(&key), 1);
++        }
++    }
++
++    #[cfg(target_os = "linux")]
+     #[test]
+     fn sharing_withdraws_only_the_matching_hint_without_closing_the_key() {
+         let _tests = crate::sdk::tests::TESTS.lock().expect("serial test guard");
