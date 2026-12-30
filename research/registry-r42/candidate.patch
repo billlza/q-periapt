@@ -1,0 +1,31 @@
+diff --git a/crates/q-periapt-ffi/src/sdk.rs b/crates/q-periapt-ffi/src/sdk.rs
+--- a/crates/q-periapt-ffi/src/sdk.rs
++++ b/crates/q-periapt-ffi/src/sdk.rs
+@@ -806,6 +806,27 @@
+ /// `output` is a valid writable region of exactly the published public-key size.
+ #[no_mangle]
+ pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptOutput) -> i32 {
++    #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
++    if std::arch::is_aarch64_feature_detected!("lse") {
++        // SAFETY: Linux reports LSE support for this process. The caller's
++        // output contract is identical on both paths.
++        return unsafe { public_lse(handle, output) };
++    }
++    // SAFETY: forward the same output contract to the common implementation.
++    unsafe { export_public(handle, output) }
++}
++
++// Keep the generic ABI entry usable on ARMv8.0. Only the inlined atomics
++// change here. Both paths use the same admission, lease and close checks.
++#[cfg(all(target_os = "linux", target_arch = "aarch64"))]
++#[target_feature(enable = "lse")]
++unsafe fn public_lse(handle: u64, output: QPeriaptOutput) -> i32 {
++    // SAFETY: the caller supplied the same output as for the ABI entry.
++    unsafe { export_public(handle, output) }
++}
++
++#[inline(always)]
++unsafe fn export_public(handle: u64, output: QPeriaptOutput) -> i32 {
+     // SAFETY: the caller supplies writable storage. execute_with_mode checks
+     // the entire range before invoking the closure. The length check below
+     // partitions that range into disjoint, exhaustive spans, so the offset
