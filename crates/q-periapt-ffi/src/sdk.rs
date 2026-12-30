@@ -787,7 +787,7 @@ pub unsafe extern "C" fn q_periapt_sdk_key_generate(handle: u64, out_key: *mut u
         execute([], [(output, 8)], || {
             let runtime = runtime(handle)?;
             #[cfg(all(
-                target_os = "linux",
+                any(target_os = "linux", windows),
                 target_pointer_width = "64",
                 target_has_atomic = "64"
             ))]
@@ -842,11 +842,14 @@ pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptO
         )
     };
     #[cfg(all(
-        target_os = "linux",
+        any(target_os = "linux", windows),
         target_pointer_width = "64",
         target_has_atomic = "64"
     ))]
     if status == Q_PERIAPT_OK {
+        #[cfg(target_os = "linux")]
+        progress::after_public_read(handle);
+        #[cfg(windows)]
         progress::after_public_read();
     }
     status
@@ -1041,6 +1044,10 @@ mod progress {
     use std::sync::atomic::{AtomicUsize, Ordering};
     #[repr(align(128))]
     struct Count(AtomicUsize);
+    // Preserve the active count across wraparound of the activity epoch.
+    const COUNT: usize = 0x7f;
+    const STEP: usize = COUNT + 1;
+    const _: () = assert!(super::Q_PERIAPT_SDK_MAX_CALLS <= COUNT);
     // A relaxed sample can only cause or skip a yield. It is shared across
     // runtimes and never participates in admission or revocation.
     static ACTIVE: Count = Count(AtomicUsize::new(0));
@@ -1049,29 +1056,281 @@ mod progress {
     impl Generation {
         #[inline]
         pub(super) fn start() -> Self {
-            ACTIVE.0.fetch_add(1, Ordering::Relaxed);
+            ACTIVE.0.fetch_add(STEP + 1, Ordering::Relaxed);
             Self(())
         }
     }
     impl Drop for Generation {
         #[inline]
         fn drop(&mut self) {
-            ACTIVE.0.fetch_sub(1, Ordering::Relaxed);
+            ACTIVE.0.fetch_add(STEP - 1, Ordering::Relaxed);
         }
     }
+    // Counts of successful reads. These control the scheduling hint only.
+    // The independent ARM reader uses a longer window than the x86 reader.
+    const PERIOD: u16 = if cfg!(target_arch = "aarch64") {
+        1_792
+    } else {
+        1_280
+    };
     std::thread_local! {
-        static READS: std::cell::Cell<u16> = const {std::cell::Cell::new(0)};
+        static LAST: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+        static REMAINING: std::cell::Cell<u16> = const { std::cell::Cell::new(PERIOD) };
+        #[cfg(target_arch="aarch64")]
+        static SHARED: std::cell::Cell<u64> = const { std::cell::Cell::new(0) };
     }
-    // Run after releasing all locks and the permit. Only a scheduling hint.
+    // Routing and scheduling only. A hit never grants access. The next
+    // sample clears the handle even if the calling thread changes keys.
+    #[cfg(target_arch = "aarch64")]
+    #[inline]
+    pub(super) fn recently_shared(handle: u64) -> bool {
+        handle != 0
+            && SHARED
+                .try_with(|last| last.get() == handle)
+                .unwrap_or(false)
+    }
+
+    // Only a slow lookup with another live lease can shorten this budget.
+    // A replica or an old weak hint alone is not evidence of a current reader.
+    #[cfg(target_arch = "aarch64")]
+    #[inline]
+    pub(super) fn shared_reader(handle: u64) {
+        let _ = SHARED.try_with(|last| last.set(handle));
+        let _ = REMAINING.try_with(|left| left.set(left.get().min(64)));
+    }
+    // All permits and locks are gone before the caller invokes this hint.
+    #[inline]
+    pub(super) fn after_public_read(handle: u64) {
+        let sample = REMAINING.try_with(|left| {
+            let n = left.get().wrapping_sub(1);
+            left.set(n);
+            n == 0
+        });
+        if matches!(sample, Ok(true)) {
+            observe(handle);
+        }
+    }
+    // Two matching active samples consume one hint. A generation that
+    // finishes or starts between probes changes the epoch, even when
+    // the number of active writers is unchanged.
+    fn stalled(last: &std::cell::Cell<usize>, word: usize) -> bool {
+        if word & COUNT != 0 && last.get() == word {
+            last.set(0);
+            true
+        } else {
+            last.set(word);
+            false
+        }
+    }
+    #[cold]
+    #[inline(never)]
+    fn observe(handle: u64) {
+        let _ = REMAINING.try_with(|left| left.set(PERIOD));
+        #[cfg(target_arch = "aarch64")]
+        let shared = SHARED
+            .try_with(|last| last.replace(0) == handle)
+            .unwrap_or(false);
+        #[cfg(not(target_arch = "aarch64"))]
+        let shared = {
+            let _ = handle;
+            false
+        };
+        let waiting = LAST
+            .try_with(|last| {
+                if shared {
+                    last.set(0);
+                    false
+                } else {
+                    stalled(last, ACTIVE.0.load(Ordering::Relaxed))
+                }
+            })
+            .unwrap_or(false);
+        if shared || waiting {
+            std::thread::yield_now();
+        }
+    }
+    #[test]
+    fn two_active_samples_are_consumed_once_and_reset_on_progress() {
+        let last = std::cell::Cell::new(0);
+        let first = STEP + 1;
+        let next = 3 * STEP + 1;
+        assert!(!stalled(&last, 0));
+        assert!(!stalled(&last, first));
+        assert!(!stalled(&last, next));
+        assert!(stalled(&last, next));
+        assert!(!stalled(&last, next));
+        assert!(!stalled(&last, 4 * STEP));
+        assert!(!stalled(&last, 4 * STEP));
+        assert!(!stalled(&last, 1));
+        assert!(stalled(&last, 1));
+    }
+    #[cfg(all(test, target_arch = "aarch64"))]
+    #[test]
+    fn only_the_next_sample_uses_the_short_budget() {
+        assert!(!recently_shared(0));
+        shared_reader(7);
+        assert!(recently_shared(7));
+        assert!(!recently_shared(7 + (1_u64 << 32)));
+        for _ in 0..63 {
+            after_public_read(7);
+        }
+        REMAINING.with(|left| assert_eq!(left.get(), 1));
+        shared_reader(7);
+        after_public_read(9);
+        assert!(!recently_shared(7));
+        assert!(!recently_shared(9));
+        REMAINING.with(|left| assert_eq!(left.get(), PERIOD));
+    }
+}
+
+#[cfg(all(windows, target_pointer_width = "64", target_has_atomic = "64"))]
+mod progress {
+    use std::cell::Cell;
+    use std::sync::atomic::{AtomicUsize, Ordering::Relaxed};
+    // Low bits count active generations. Both entry and exit advance the
+    // high bits so back-to-back generations can be distinguished even when
+    // the active count is unchanged. Wraparound only affects a yield.
+    const ACTIVE: usize = 0x7f;
+    const EPOCH: usize = 1 << 7;
+    const _: () = assert!(super::Q_PERIAPT_SDK_MAX_CALLS <= ACTIVE);
+    const INTERVAL: usize = 32_768;
+    const COOLDOWN: u8 = 3;
+    const _: () = assert!(INTERVAL.is_power_of_two());
+    #[repr(align(128))]
+    struct Aligned(AtomicUsize);
+    // Racing or wrapped samples can only change a scheduling hint.
+    static WORD: Aligned = Aligned(AtomicUsize::new(0));
+    #[must_use]
+    pub(super) struct Generation(());
+    impl Generation {
+        #[inline]
+        pub(super) fn start() -> Self {
+            WORD.0.fetch_add(EPOCH + 1, Relaxed);
+            Self(())
+        }
+    }
+    impl Drop for Generation {
+        #[inline]
+        fn drop(&mut self) {
+            WORD.0.fetch_add(EPOCH - 1, Relaxed);
+        }
+    }
+    #[derive(Clone, Copy, Default)]
+    struct Sample {
+        previous: Option<usize>,
+        yielded: bool,
+        skip: u8,
+    }
+    // A second matching active sample suggests that the generator stalled.
+    // After progress resumes, skip a few samples before rearming.
+    #[inline]
+    fn transition(s: Sample, word: usize) -> (Sample, bool) {
+        if s.skip != 0 {
+            return (
+                Sample {
+                    skip: s.skip - 1,
+                    ..Sample::default()
+                },
+                false,
+            );
+        }
+        if s.yielded && s.previous != Some(word) {
+            return (
+                Sample {
+                    skip: COOLDOWN,
+                    ..Sample::default()
+                },
+                false,
+            );
+        }
+        let should_yield = word & ACTIVE != 0 && s.previous == Some(word);
+        (
+            Sample {
+                previous: Some(word),
+                yielded: should_yield,
+                skip: 0,
+            },
+            should_yield,
+        )
+    }
+    thread_local! {
+        static READS: Cell<usize> = const { Cell::new(0) };
+        static SAMPLE: Cell<Sample> = const {
+            Cell::new(Sample { previous: None, yielded: false, skip: 0 })
+        };
+    }
+    // Call only after a successful read, with all locks and permits released.
     #[inline]
     pub(super) fn after_public_read() {
-        let sample = READS.try_with(|reads| {
-            let next = reads.get().wrapping_add(1) & 4095;
-            reads.set(next);
-            next == 0
-        });
-        if matches!(sample, Ok(true)) && ACTIVE.0.load(Ordering::Relaxed) != 0 {
+        let due = READS
+            .try_with(|reads| {
+                let n = (reads.get() + 1) & (INTERVAL - 1);
+                reads.set(n);
+                n == 0
+            })
+            .unwrap_or(false);
+        if !due {
+            return;
+        }
+        observe();
+    }
+    #[cold]
+    #[inline(never)]
+    fn observe() {
+        let should_yield = SAMPLE
+            .try_with(|sample| {
+                let s = sample.get();
+                let word = if s.skip == 0 { WORD.0.load(Relaxed) } else { 0 };
+                let (next, should_yield) = transition(s, word);
+                sample.set(next);
+                should_yield
+            })
+            .unwrap_or(false);
+        if should_yield {
             std::thread::yield_now();
+        }
+    }
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+        #[test]
+        fn sampling_and_cooldown() {
+            let active = EPOCH + 1;
+            let changed = 3 * EPOCH + 1;
+            let (s, y) = transition(Sample::default(), 0);
+            assert!(!y);
+            let (s, y) = transition(s, 0);
+            assert!(!y);
+            let (s, y) = transition(s, active);
+            assert!(!y);
+            let (s, y) = transition(s, active);
+            assert!(y);
+            let (s, y) = transition(s, active);
+            assert!(y);
+            let (mut s, y) = transition(s, changed);
+            assert!(!y);
+            assert_eq!(s.skip, COOLDOWN);
+            assert_eq!(s.previous, None);
+            for _ in 0..COOLDOWN {
+                let (next, y) = transition(s, changed);
+                assert!(!y);
+                assert_eq!(next.previous, None);
+                s = next;
+            }
+            assert_eq!(s.skip, 0);
+            let (s, y) = transition(s, changed);
+            assert!(!y);
+            let (_, y) = transition(s, changed);
+            assert!(y);
+        }
+        #[test]
+        fn progress_without_yield_needs_no_cooldown() {
+            let (s, _) = transition(Sample::default(), EPOCH + 1);
+            let (s, y) = transition(s, 2 * EPOCH + 2);
+            assert!(!y);
+            assert_eq!(s.skip, 0);
+            let (_, y) = transition(s, 2 * EPOCH + 2);
+            assert!(y);
         }
     }
 }

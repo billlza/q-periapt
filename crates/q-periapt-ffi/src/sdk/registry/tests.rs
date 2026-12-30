@@ -470,7 +470,15 @@ fn closing_one_handle_or_its_parent_invalidates_all_concurrent_readers() {
     }
 }
 
-#[cfg(windows)]
+#[cfg(any(
+    windows,
+    all(
+        target_os = "linux",
+        target_arch = "aarch64",
+        target_pointer_width = "64",
+        target_has_atomic = "64"
+    )
+))]
 #[test]
 fn closing_a_sharded_key_invalidates_every_copy_before_disposal() {
     for cascade in [false, true] {
@@ -485,6 +493,14 @@ fn closing_a_sharded_key_invalidates_every_copy_before_disposal() {
         let (parent, id, key) = add();
         let (other, sibling, survivor) = add();
         drop(registry.public_read_key(id).expect("first public read"));
+        #[cfg(all(
+            target_os = "linux",
+            target_arch = "aarch64",
+            target_pointer_width = "64",
+            target_has_atomic = "64"
+        ))]
+        let preferred = Registry::<4>::key_bucket(id);
+        #[cfg(windows)]
         let preferred = (Registry::<4>::key_bucket(id) + crate::sdk::preferred_lane()) & 15;
         assert!(Arc::ptr_eq(
             &registry.public_read_key(id).expect("public lease"),
@@ -517,6 +533,12 @@ fn closing_a_sharded_key_invalidates_every_copy_before_disposal() {
                         .map_or((0, 0), |entry| (entry.handle, entry.parent))
                 });
                 assert_eq!(*owners, mirrored);
+                #[cfg(all(target_pointer_width = "64", target_has_atomic = "64"))]
+                {
+                    let tags = registry.tags.get(index).expect("lane");
+                    assert_eq!(tags.contains(id), target_live);
+                    assert_eq!(tags.contains(sibling), sibling_live);
+                }
                 assert_eq!(owners.contains(&(id, parent)), target_live);
                 assert_eq!(owners.contains(&(sibling, other)), sibling_live);
                 if !target_live {
@@ -696,7 +718,7 @@ fn streaming_public_reads_recheck_evicted_keys_and_revoked_owners() {
 }
 
 #[cfg(all(
-    target_os = "linux",
+    any(target_os = "linux", windows),
     target_pointer_width = "64",
     target_has_atomic = "64"
 ))]
@@ -710,18 +732,76 @@ mod local_leases {
         let make = || Arc::new(RwLock::new(owner.generate_key().expect("key")));
         let first = make();
         let second = make();
-        local::remember(7, &first);
+        local::remember(7, 0, &first);
         assert_eq!(Arc::weak_count(&first), 1);
         Object::Key(second).close().expect("unrelated key");
         assert!(Arc::ptr_eq(
-            &local::get(7).expect("first still live"),
+            &local::get_if(7, |_| true).expect("first still live"),
             &first
         ));
         Object::Key(first.clone()).close().expect("matching key");
         assert_eq!(Arc::weak_count(&first), 0);
-        assert!(local::get(7).is_none());
+        assert!(local::get_if(7, |_| true).is_none());
     }
 
+    #[test]
+    fn live_threads_recheck_a_shared_owner_after_close() {
+        let _tests = crate::sdk::tests::TESTS.lock().expect("serial test guard");
+        let registry = crate::sdk::owner_registry();
+        for cascade in [false, true] {
+            let rt = runtime();
+            let parent = publish(registry, 0, Object::Runtime(rt.clone()));
+            let key = Arc::new(RwLock::new(rt.generate_key().expect("key")));
+            let id = publish(registry, parent, Object::Key(key.clone()));
+            std::thread::scope(|scope| {
+                let (ready_tx, ready_rx) = std::sync::mpsc::channel();
+                let mut readers = Vec::new();
+                for _ in 0..4 {
+                    let (go_tx, go_rx) = std::sync::mpsc::channel();
+                    let ready = ready_tx.clone();
+                    let expected = &key;
+                    let handle = scope.spawn(move || {
+                        for _ in 0..32 {
+                            let lease = registry.public_read_key(id).expect("live");
+                            assert!(Arc::ptr_eq(&lease, expected));
+                        }
+                        #[cfg(windows)]
+                        assert!(local::get_if(id, |_| true)
+                            .is_some_and(|lease| Arc::ptr_eq(&lease, expected)));
+                        ready.send(()).expect("ready");
+                        go_rx.recv_timeout(Duration::from_secs(10)).expect("resume");
+                        for _ in 0..4 {
+                            assert!(matches!(
+                                registry.public_read_key(id),
+                                Err(Q_PERIAPT_ERR_CLOSED)
+                            ));
+                        }
+                    });
+                    readers.push((go_tx, handle));
+                }
+                drop(ready_tx);
+                for _ in 0..4 {
+                    ready_rx
+                        .recv_timeout(Duration::from_secs(10))
+                        .expect("ready");
+                }
+                registry
+                    .close(if cascade { parent } else { id })
+                    .expect("close");
+                for (go, h) in readers {
+                    go.send(()).expect("resume");
+                    h.join().expect("finished");
+                }
+            });
+            if !cascade {
+                registry.close(parent).expect("parent");
+            }
+            assert_eq!(Arc::weak_count(&key), 0);
+            assert_eq!(Arc::strong_count(&key), 1);
+        }
+    }
+
+    #[cfg(target_os = "linux")]
     #[test]
     fn sharing_withdraws_only_the_matching_hint_without_closing_the_key() {
         let _tests = crate::sdk::tests::TESTS.lock().expect("serial test guard");
@@ -743,19 +823,19 @@ mod local_leases {
             // Explicit join also waits for thread-local weak references to drop.
             scope
                 .spawn(|| {
-                    tags.remember_if_private(a, &first);
-                    assert!(registry.hot_key(a, index).is_some());
+                    tags.remember_if_private(a, index, &first);
+                    assert!(registry.hot_key(a).is_some());
                     std::thread::scope(|inner| {
                         inner
-                            .spawn(|| tags.remember_if_private(a, &first))
+                            .spawn(|| tags.remember_if_private(a, index, &first))
                             .join()
                             .expect("finish competing reader");
                     });
-                    assert!(registry.hot_key(a, index).is_none());
+                    assert!(registry.hot_key(a).is_none());
                     assert!(Arc::ptr_eq(&registry.key(a).expect("still live"), &first));
-                    tags.remember_if_private(b, &second);
+                    tags.remember_if_private(b, index, &second);
                     assert!(Arc::ptr_eq(
-                        &registry.hot_key(b, index).expect("other way"),
+                        &registry.hot_key(b).expect("other way"),
                         &second
                     ));
                 })
@@ -800,48 +880,38 @@ mod local_leases {
             // Explicit join also waits for thread-local weak references to drop.
             scope
                 .spawn(|| {
-                    local::remember(a, &first);
+                    local::remember(a, index, &first);
                     assert_eq!(Arc::strong_count(&first), 2);
-                    assert!(Arc::ptr_eq(
-                        &registry.hot_key(a, index).expect("older"),
-                        &first
-                    ));
-                    assert!(registry.hot_key(b, index).is_none());
-                    assert!(registry.hot_key(a, (index + 1) & 15).is_none());
+                    assert!(Arc::ptr_eq(&registry.hot_key(a).expect("older"), &first));
+                    assert!(registry.hot_key(b).is_none());
+                    local::remember(a, (index + 1) & 15, &first);
+                    assert!(registry.hot_key(a).is_none());
+                    local::remember(a, index, &first);
                     for _ in 0..3 {
                         let actual = other.public_read_key(a).expect("independent owner");
                         assert!(Arc::ptr_eq(&actual, &unrelated));
                     }
                     assert!(Arc::ptr_eq(
-                        &registry.hot_key(a, index).expect("unchanged"),
+                        &registry.hot_key(a).expect("unchanged"),
                         &first
                     ));
                     drop(registry.key(c).expect("evict first"));
-                    assert!(registry.hot_key(a, index).is_none());
-                    local::remember(b, &second);
-                    assert!(Arc::ptr_eq(
-                        &registry.hot_key(b, index).expect("older"),
-                        &second
-                    ));
-                    local::remember(c, &third);
-                    assert!(registry.hot_key(b, index).is_none());
-                    assert!(Arc::ptr_eq(
-                        &registry.hot_key(c, index).expect("newest"),
-                        &third
-                    ));
+                    assert!(registry.hot_key(a).is_none());
+                    local::remember(b, index, &second);
+                    assert!(Arc::ptr_eq(&registry.hot_key(b).expect("older"), &second));
+                    local::remember(c, index, &third);
+                    assert!(registry.hot_key(b).is_none());
+                    assert!(Arc::ptr_eq(&registry.hot_key(c).expect("newest"), &third));
                     registry.close(c).expect("remove newest");
-                    assert!(registry.hot_key(c, index).is_none());
-                    local::remember(b, &second);
+                    assert!(registry.hot_key(c).is_none());
+                    local::remember(b, index, &second);
                     assert!(Arc::ptr_eq(
-                        &registry.hot_key(b, index).expect("promoted"),
+                        &registry.hot_key(b).expect("promoted"),
                         &second
                     ));
                     drop(registry.key(a).expect("refill evicted live key"));
-                    local::remember(a, &first);
-                    assert!(Arc::ptr_eq(
-                        &registry.hot_key(a, index).expect("refilled"),
-                        &first
-                    ));
+                    local::remember(a, index, &first);
+                    assert!(Arc::ptr_eq(&registry.hot_key(a).expect("refilled"), &first));
                 })
                 .join()
                 .expect("finish local reader");
@@ -873,11 +943,8 @@ mod local_leases {
                 // Explicit join also waits for thread-local weak references to drop.
                 scope
                     .spawn(|| {
-                        local::remember(id, &target);
-                        assert!(Arc::ptr_eq(
-                            &registry.hot_key(id, index).expect("warm"),
-                            &target
-                        ));
+                        local::remember(id, index, &target);
+                        assert!(Arc::ptr_eq(&registry.hot_key(id).expect("warm"), &target));
                         std::thread::scope(|inner| {
                             let held = if cascade { &first } else { &target };
                             let guard = held.read().expect("hold disposal");
@@ -894,11 +961,11 @@ mod local_leases {
                                 std::thread::yield_now();
                             }
                             // The Weak could still upgrade, even with a revoked parent.
-                            assert!(registry.hot_key(id, index).is_none());
+                            assert!(registry.hot_key(id).is_none());
                             drop(guard);
                             assert_eq!(closer.join().expect("closer"), Ok(()));
                         });
-                        assert!(registry.hot_key(id, index).is_none());
+                        assert!(registry.hot_key(id).is_none());
                         assert!(matches!(registry.key(id), Err(Q_PERIAPT_ERR_CLOSED)));
                     })
                     .join()
@@ -925,8 +992,8 @@ mod local_leases {
                 // Explicit join also waits for thread-local weak references to drop.
                 scope
                     .spawn(|| {
-                        local::remember(id, &key);
-                        assert!(registry.hot_key(id, index).is_some());
+                        local::remember(id, index, &key);
+                        assert!(registry.hot_key(id).is_some());
                         let failed = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
                             if poison_table {
                                 let _guard = registry.lock().expect("table");
@@ -936,7 +1003,7 @@ mod local_leases {
                             std::panic::resume_unwind(Box::new("poison bucket"));
                         }));
                         assert!(failed.is_err());
-                        assert!(registry.hot_key(id, index).is_none());
+                        assert!(registry.hot_key(id).is_none());
                         if poison_table {
                             assert!(matches!(registry.key(id), Err(Q_PERIAPT_ERR_INTERNAL)));
                         } else {
@@ -944,7 +1011,7 @@ mod local_leases {
                             registry
                                 .close(parent)
                                 .expect("revoke through poisoned bucket");
-                            assert!(registry.hot_key(id, index).is_none());
+                            assert!(registry.hot_key(id).is_none());
                         }
                     })
                     .join()

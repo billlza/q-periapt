@@ -28,6 +28,9 @@ impl Drop for Ticket {
 }
 struct Hint {
     handle: u64,
+    // Reuse the exact bucket selected at fill. It must still authorize
+    // this ID on every hit, even while a weak allocation can upgrade.
+    index: usize,
     weak: Weak<RwLock<HybridKey>>,
     // Drop the weak reference before returning the ticket.
     _ticket: Ticket,
@@ -36,12 +39,15 @@ std::thread_local! {
     static LOCAL: RefCell<Option<Hint>> = const { RefCell::new(None) };
 }
 #[inline]
-pub(super) fn get(handle: u64) -> Option<Arc<RwLock<HybridKey>>> {
+pub(super) fn get_if(
+    handle: u64,
+    valid: impl FnOnce(usize) -> bool,
+) -> Option<Arc<RwLock<HybridKey>>> {
     LOCAL
         .try_with(|slot| {
             let slot = slot.try_borrow().ok()?;
             let hint = slot.as_ref()?;
-            if hint.handle == handle {
+            if hint.handle == handle && valid(hint.index) {
                 hint.weak.upgrade()
             } else {
                 None
@@ -51,12 +57,13 @@ pub(super) fn get(handle: u64) -> Option<Arc<RwLock<HybridKey>>> {
         .flatten()
 }
 #[inline]
-pub(super) fn remember(handle: u64, key: &Arc<RwLock<HybridKey>>) {
+pub(super) fn remember(handle: u64, index: usize, key: &Arc<RwLock<HybridKey>>) {
     let _ = LOCAL.try_with(|slot| {
         let Ok(mut slot) = slot.try_borrow_mut() else {
             return;
         };
         if let Some(hint) = slot.as_mut() {
+            hint.index = index;
             if hint.handle != handle {
                 hint.weak = Arc::downgrade(key);
                 hint.handle = handle;
@@ -66,6 +73,7 @@ pub(super) fn remember(handle: u64, key: &Arc<RwLock<HybridKey>>) {
         if let Some(ticket) = Ticket::acquire() {
             *slot = Some(Hint {
                 handle,
+                index,
                 weak: Arc::downgrade(key),
                 _ticket: ticket,
             });
@@ -105,15 +113,16 @@ impl Tags {
         first.store(a, Ordering::Release);
         second.store(b, Ordering::Release);
     }
-    // A bucket holds one weak reference. Seeing more than one other weak
-    // reference suggests shared use. A racing estimate may affect performance
-    // only. Withdraw just this hint until a later checked publication.
+    // A single reader normally has one bucket and one local weak reference.
+    // Extra readers or replicas can raise the count. A racing estimate only
+    // affects routing. A later checked publication can restore this tag.
     #[inline]
-    pub(super) fn remember_if_private(&self, id: u64, key: &Arc<RwLock<HybridKey>>) {
+    #[cfg(target_os = "linux")]
+    pub(super) fn remember_if_private(&self, id: u64, index: usize, key: &Arc<RwLock<HybridKey>>) {
         if !self.contains(id) {
             return;
         }
-        remember(id, key);
+        remember(id, index, key);
         if Arc::weak_count(key) > 2 {
             for tag in &self.ids {
                 let _ = tag.compare_exchange(id, 0, Ordering::AcqRel, Ordering::Relaxed);

@@ -4,7 +4,7 @@
 //! Pending slots and retained operations count against separate hard bounds.
 
 #[cfg(all(
-    target_os = "linux",
+    any(target_os = "linux", windows),
     target_pointer_width = "64",
     target_has_atomic = "64"
 ))]
@@ -44,7 +44,7 @@ impl Object {
     }
     pub(super) fn close(&self) -> StatusResult<()> {
         #[cfg(all(
-            target_os = "linux",
+            any(target_os = "linux", windows),
             target_pointer_width = "64",
             target_has_atomic = "64"
         ))]
@@ -243,7 +243,7 @@ impl<const N: usize> Table<N> {
 pub(super) struct Registry<const N: usize> {
     table: Mutex<Table<N>>,
     #[cfg(all(
-        target_os = "linux",
+        any(target_os = "linux", windows),
         target_pointer_width = "64",
         target_has_atomic = "64"
     ))]
@@ -265,7 +265,7 @@ impl<const N: usize> Registry<N> {
     pub(super) const fn new() -> Self {
         Self {
             #[cfg(all(
-                target_os = "linux",
+                any(target_os = "linux", windows),
                 target_pointer_width = "64",
                 target_has_atomic = "64"
             ))]
@@ -447,7 +447,7 @@ impl<const N: usize> Registry<N> {
             *older = *newest;
             *newest = (handle, parent);
             #[cfg(all(
-                target_os = "linux",
+                any(target_os = "linux", windows),
                 target_pointer_width = "64",
                 target_has_atomic = "64"
             ))]
@@ -470,21 +470,37 @@ impl<const N: usize> Registry<N> {
     }
 
     #[cfg(all(
-        target_os = "linux",
+        any(target_os = "linux", windows),
         target_pointer_width = "64",
         target_has_atomic = "64"
     ))]
     #[inline(always)]
-    fn hot_key(&self, handle: u64, index: usize) -> Option<Arc<RwLock<HybridKey>>> {
-        // Exact IDs are never reused. One matching way suffices, even if the
-        // other way is being moved. A miss goes through a checked lookup.
-        if self.table.is_poisoned()
-            || self.key_cache.get(index)?.0.is_poisoned()
-            || !self.tags.get(index)?.contains(handle)
+    fn hot_key(&self, handle: u64) -> Option<Arc<RwLock<HybridKey>>> {
+        // A tag checks the current publication. The
+        // full ID and the originating bucket must match before an upgrade.
+        let valid = |index: usize| {
+            !self.table.is_poisoned()
+                && self
+                    .key_cache
+                    .get(index)
+                    .is_some_and(|bucket| !bucket.0.is_poisoned())
+                && self
+                    .tags
+                    .get(index)
+                    .is_some_and(|tags| tags.contains(handle))
+        };
+        #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
         {
-            return None;
+            // Compute the private bucket directly so the publication loads
+            // need not wait for TLS. Other lanes use the checked shared path.
+            let primary = Self::key_bucket(handle);
+            if !valid(primary) {
+                return None;
+            }
+            local::get_if(handle, |origin| origin == primary)
         }
-        local::get(handle)
+        #[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
+        local::get_if(handle, valid)
     }
 
     // The history only chooses a lookup path. It never grants a lease.
@@ -515,40 +531,80 @@ impl<const N: usize> Registry<N> {
     #[cfg_attr(target_os = "macos", inline)]
     #[cfg_attr(not(target_os = "macos"), inline(always))]
     pub(super) fn public_read_key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
-        let index = Self::key_bucket(handle);
-        #[cfg(windows)]
-        let index = index.wrapping_add(super::preferred_lane()) & 15;
         // Independent registries can issue the same numeric ID. Only the
         // process-wide owner registry may reuse a thread-local weak hint.
         #[cfg(all(
-            target_os = "linux",
+            any(target_os = "linux", windows),
             target_pointer_width = "64",
             target_has_atomic = "64"
         ))]
         let singleton = std::ptr::addr_eq(self, super::owner_registry());
         #[cfg(all(
-            target_os = "linux",
+            any(target_os = "linux", windows),
             target_pointer_width = "64",
             target_has_atomic = "64"
         ))]
         if singleton {
-            if let Some(key) = self.hot_key(handle, index) {
+            if let Some(key) = self.hot_key(handle) {
                 return Ok(key);
             }
         }
+        self.public_read_miss(handle)
+    }
+
+    #[cfg(any(target_os = "macos", target_os = "linux", windows))]
+    // Keep the sharded slow lookup out of the independent reader's frame.
+    #[cfg_attr(all(target_os = "linux", target_arch = "aarch64"), inline(never))]
+    #[cfg_attr(not(all(target_os = "linux", target_arch = "aarch64")), inline(always))]
+    fn public_read_miss(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
+        let index = Self::key_bucket(handle);
+        #[cfg(all(
+            target_os = "linux",
+            target_arch = "aarch64",
+            target_pointer_width = "64",
+            target_has_atomic = "64"
+        ))]
+        // Preserve the ordinary mapping until an overlapping lease has
+        // been observed on this exact handle. Every bucket is still checked.
+        let index = if super::progress::recently_shared(handle) {
+            index.wrapping_add(super::preferred_lane() & 3) & 15
+        } else {
+            index
+        };
+        #[cfg(windows)]
+        let index = index.wrapping_add(super::preferred_lane()) & 15;
+        #[cfg(all(
+            any(target_os = "linux", windows),
+            target_pointer_width = "64",
+            target_has_atomic = "64"
+        ))]
+        let singleton = std::ptr::addr_eq(self, super::owner_registry());
         #[cfg(not(target_os = "macos"))]
         if !Self::seen_recently(handle, index) {
             return self.uncached(handle);
         }
         let key = self.lookup_key::<true>(handle, index)?;
         #[cfg(all(
-            target_os = "linux",
+            any(target_os = "linux", windows),
             target_pointer_width = "64",
             target_has_atomic = "64"
         ))]
         if singleton {
             if let Some(tags) = self.tags.get(index) {
-                tags.remember_if_private(handle, &key);
+                #[cfg(target_os = "linux")]
+                {
+                    tags.remember_if_private(handle, index, &key);
+                    #[cfg(target_arch = "aarch64")]
+                    if !tags.contains(handle) && Arc::strong_count(&key) > 2 {
+                        super::progress::shared_reader(handle);
+                    }
+                }
+                // Windows already partitions readers of a single handle by lane.
+                // Its weak count includes copies in other buckets.
+                #[cfg(windows)]
+                if tags.contains(handle) {
+                    local::remember(handle, index, &key);
+                }
             }
         }
         Ok(key)
@@ -556,14 +612,30 @@ impl<const N: usize> Registry<N> {
 
     fn invalidate_key_cache(&self, table: &mut Table<N>, handle: u64, object: &Object) {
         if matches!(object, Object::Key(_)) {
-            #[cfg(not(windows))]
+            #[cfg(not(any(
+                windows,
+                all(
+                    target_os = "linux",
+                    target_arch = "aarch64",
+                    target_pointer_width = "64",
+                    target_has_atomic = "64"
+                )
+            )))]
             {
                 let index = Self::key_bucket(handle);
                 if let Some(owners) = table.key_owners.get_mut(index) {
                     self.invalidate_key_matching(index, owners, |key, _| key == handle);
                 }
             }
-            #[cfg(windows)]
+            #[cfg(any(
+                windows,
+                all(
+                    target_os = "linux",
+                    target_arch = "aarch64",
+                    target_pointer_width = "64",
+                    target_has_atomic = "64"
+                )
+            ))]
             // The same handle may have a weak entry in every lane.
             for (index, owners) in table.key_owners.iter_mut().enumerate() {
                 self.invalidate_key_matching(index, owners, |key, _| key == handle);
@@ -595,7 +667,7 @@ impl<const N: usize> Registry<N> {
         let Some(mut bucket) = self.key_cache_lock(index) else {
             *owners = [(0, 0); 2];
             #[cfg(all(
-                target_os = "linux",
+                any(target_os = "linux", windows),
                 target_pointer_width = "64",
                 target_has_atomic = "64"
             ))]
@@ -625,7 +697,7 @@ impl<const N: usize> Registry<N> {
             std::mem::swap(newest, older);
         }
         #[cfg(all(
-            target_os = "linux",
+            any(target_os = "linux", windows),
             target_pointer_width = "64",
             target_has_atomic = "64"
         ))]
