@@ -1,0 +1,106 @@
+diff --git a/crates/q-periapt-ffi/src/sdk.rs b/crates/q-periapt-ffi/src/sdk.rs
+--- a/crates/q-periapt-ffi/src/sdk.rs
++++ b/crates/q-periapt-ffi/src/sdk.rs
+@@ -801,43 +801,65 @@
+     }
+ }
+ 
+-/// Export only the key's canonical public bytes (1216 bytes).
+-/// # Safety
+-/// `output` is a valid writable region of exactly the published public-key size.
+-#[no_mangle]
+-pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptOutput) -> i32 {
+-    // SAFETY: the caller supplies writable storage. execute_with_mode checks
+-    // the entire range before invoking the closure. The length check below
+-    // partitions that range into disjoint, exhaustive spans, so the offset
+-    // cannot wrap. Both writes use OutBuf without borrowing or reading the
+-    // potentially uninitialized destination.
+-    let status = unsafe {
+-        execute_with_mode(
+-            [],
+-            [(output, Q_PERIAPT_SDK_PUBLIC_KEY_LEN)],
+-            CallMode::PublicKey,
+-            || {
+-                #[cfg(any(target_os = "macos", target_os = "linux", windows))]
+-                let key = owner_registry().public_read_key(handle)?;
+-                #[cfg(not(any(target_os = "macos", target_os = "linux", windows)))]
+-                let key = owner_registry().key(handle)?;
+-                let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
+-                let public_key = key.public_key().map_err(map_error)?;
+-                let (pq, traditional) = public_key.as_wire_parts();
+-                if pq.len().checked_add(traditional.len()) != Some(output.len) {
+-                    return Err(Q_PERIAPT_ERR_INTERNAL);
+-                }
+-
+-                let prefix = QPeriaptOutput {
+-                    data: output.data,
+-                    len: pq.len(),
+-                };
+-                let suffix = QPeriaptOutput {
+-                    data: output.data.wrapping_add(pq.len()),
+-                    len: traditional.len(),
+-                };
+-                write(prefix, pq)?;
+-                write(suffix, traditional)
++// Specialize the actual lease and copy inside the panic boundary. Both
++// implementations require the same prevalidated, disjoint output region.
++#[cfg(all(target_os = "linux", target_arch = "aarch64"))]
++#[target_feature(enable = "lse")]
++unsafe fn public_lse(handle: u64, output: QPeriaptOutput) -> StatusResult<()> {
++    // SAFETY: the caller validated the output before dispatch.
++    unsafe { copy_public(handle, output) }
++}
++
++#[inline(always)]
++unsafe fn copy_public(handle: u64, output: QPeriaptOutput) -> StatusResult<()> {
++    #[cfg(any(target_os = "macos", target_os = "linux", windows))]
++    let key = owner_registry().public_read_key(handle)?;
++    #[cfg(not(any(target_os = "macos", target_os = "linux", windows)))]
++    let key = owner_registry().key(handle)?;
++    let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
++    let public_key = key.public_key().map_err(map_error)?;
++    let (pq, traditional) = public_key.as_wire_parts();
++    if pq.len().checked_add(traditional.len()) != Some(output.len) {
++        return Err(Q_PERIAPT_ERR_INTERNAL);
++    }
++
++    let prefix = QPeriaptOutput {
++        data: output.data,
++        len: pq.len(),
++    };
++    let suffix = QPeriaptOutput {
++        data: output.data.wrapping_add(pq.len()),
++        len: traditional.len(),
++    };
++    // SAFETY: the checked spans exactly partition the validated output.
++    unsafe {
++        write(prefix, pq)?;
++        write(suffix, traditional)
++    }
++}
++
++/// Export only the key's canonical public bytes (1216 bytes).
++/// # Safety
++/// `output` is a valid writable region of exactly the published public-key size.
++#[no_mangle]
++pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptOutput) -> i32 {
++    // SAFETY: the caller supplies writable storage. execute_with_mode checks
++    // the range before dispatch. The length check in copy_public splits
++    // the range into disjoint, exhaustive spans, so the offset
++    // cannot wrap. Both writes use OutBuf without borrowing or reading the
++    // potentially uninitialized destination.
++    let status = unsafe {
++        execute_with_mode(
++            [],
++            [(output, Q_PERIAPT_SDK_PUBLIC_KEY_LEN)],
++            CallMode::PublicKey,
++            || {
++                #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
++                if std::arch::is_aarch64_feature_detected!("lse") {
++                    // SAFETY: the CPU supports LSE and the output was checked.
++                    return public_lse(handle, output);
++                }
++                copy_public(handle, output)
+             },
+         )
+     };
