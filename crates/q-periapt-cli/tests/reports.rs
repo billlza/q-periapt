@@ -9,6 +9,157 @@ fn sbom(lock: &Path) -> std::io::Result<std::process::Output> {
     cli().arg("sbom").arg("--lock").arg(lock).output()
 }
 
+const VALID_LOCK: &str = "version = 4\n[[package]]\nname = 'sample'\nversion = '0.1.0'\n";
+
+fn assert_input_preserved(root: &Path, input: Option<&Path>, output: &Path) -> std::io::Result<()> {
+    let mut command = cli();
+    command.current_dir(root).arg("sbom");
+    if let Some(lock) = input {
+        command.arg("--lock").arg(lock);
+    }
+    let result = command.arg("--out").arg(output).output()?;
+    assert_eq!(
+        result.status.code(),
+        Some(1),
+        "output {output:?}: {result:?}"
+    );
+    assert!(result.stdout.is_empty());
+    assert!(String::from_utf8_lossy(&result.stderr).contains("input lockfile"));
+    assert_eq!(fs::read(root.join("Cargo.lock"))?, VALID_LOCK.as_bytes());
+    Ok(())
+}
+
+#[test]
+fn sbom_rejects_output_paths_that_replace_the_input() -> std::io::Result<()> {
+    let dir = tempfile::tempdir()?;
+    let root = dir.path();
+    let lock = root.join("Cargo.lock");
+    fs::write(&lock, VALID_LOCK)?;
+    fs::create_dir(root.join("other"))?;
+    assert_input_preserved(root, None, Path::new("Cargo.lock"))?;
+    for name in [
+        Path::new("./Cargo.lock"),
+        Path::new("other/../Cargo.lock"),
+        &lock,
+    ] {
+        assert_input_preserved(root, Some(&lock), name)?;
+    }
+    let case_variant = root.join("cargo.LOCK");
+    if case_variant.try_exists()? {
+        assert_input_preserved(root, None, &case_variant)?;
+    } else {
+        let result = cli()
+            .current_dir(root)
+            .arg("sbom")
+            .arg("--out")
+            .arg(&case_variant)
+            .output()?;
+        assert!(result.status.success(), "{result:?}");
+        assert_eq!(fs::read(case_variant)?, sbom(&lock)?.stdout);
+        assert_eq!(fs::read(lock)?, VALID_LOCK.as_bytes());
+    }
+    Ok(())
+}
+
+#[test]
+fn sbom_replaces_a_distinct_hard_link_without_changing_the_lock() -> std::io::Result<()> {
+    let dir = tempfile::tempdir()?;
+    let lock = dir.path().join("Cargo.lock");
+    let report = dir.path().join("report.json");
+    fs::write(&lock, VALID_LOCK)?;
+    fs::hard_link(&lock, &report)?;
+    let expected = sbom(&lock)?;
+    assert!(expected.status.success());
+    let result = cli()
+        .arg("sbom")
+        .arg("--lock")
+        .arg(&lock)
+        .arg("--out")
+        .arg(&report)
+        .output()?;
+    assert!(result.status.success(), "{result:?}");
+    assert!(result.stdout.is_empty());
+    assert_eq!(fs::read(report)?, expected.stdout);
+    assert_eq!(fs::read(lock)?, VALID_LOCK.as_bytes());
+    Ok(())
+}
+
+#[cfg(any(unix, windows))]
+#[test]
+fn sbom_follows_input_and_output_symlinks_before_comparing() -> std::io::Result<()> {
+    #[cfg(unix)]
+    use std::os::unix::fs::symlink as symlink_file;
+    #[cfg(windows)]
+    use std::os::windows::fs::symlink_file;
+
+    let dir = tempfile::tempdir()?;
+    let root = dir.path();
+    let lock = root.join("Cargo.lock");
+    let alias = root.join("alias.lock");
+    fs::write(&lock, VALID_LOCK)?;
+    symlink_file("Cargo.lock", &alias)?;
+    assert_input_preserved(root, Some(&alias), &lock)?;
+    assert_input_preserved(root, None, &alias)?;
+    assert!(alias.is_symlink());
+    Ok(())
+}
+
+#[cfg(any(unix, windows))]
+#[test]
+fn sbom_rejects_the_lock_under_a_linked_parent_directory() -> std::io::Result<()> {
+    #[cfg(unix)]
+    use std::os::unix::fs::symlink as symlink_dir;
+    #[cfg(windows)]
+    use std::os::windows::fs::symlink_dir;
+
+    let dir = tempfile::tempdir()?;
+    let root = dir.path().join("input");
+    let alias = dir.path().join("alias");
+    fs::create_dir(&root)?;
+    fs::write(root.join("Cargo.lock"), VALID_LOCK)?;
+    symlink_dir(&root, &alias)?;
+    assert_input_preserved(&root, None, &alias.join("Cargo.lock"))?;
+    assert!(alias.is_symlink());
+    Ok(())
+}
+
+#[cfg(windows)]
+#[test]
+fn sbom_keeps_both_files_when_windows_denies_report_replacement() -> std::io::Result<()> {
+    use std::os::windows::fs::OpenOptionsExt;
+
+    let dir = tempfile::tempdir()?;
+    let lock = dir.path().join("Cargo.lock");
+    let report = dir.path().join("report.json");
+    fs::write(&lock, VALID_LOCK)?;
+    fs::write(&report, b"previous report")?;
+    let held = fs::OpenOptions::new()
+        .read(true)
+        .share_mode(0)
+        .open(&report)?;
+    let publish = || {
+        cli()
+            .arg("sbom")
+            .arg("--lock")
+            .arg(&lock)
+            .arg("--out")
+            .arg(&report)
+            .output()
+    };
+    let blocked = publish()?;
+    assert_eq!(blocked.status.code(), Some(1));
+    assert!(blocked.stdout.is_empty());
+    assert!(!blocked.stderr.is_empty());
+    drop(held);
+    assert_eq!(fs::read(&report)?, b"previous report");
+    assert_eq!(fs::read(&lock)?, VALID_LOCK.as_bytes());
+    let retry = publish()?;
+    assert!(retry.status.success(), "{retry:?}");
+    assert_eq!(fs::read(&report)?, sbom(&lock)?.stdout);
+    assert_eq!(fs::read(&lock)?, VALID_LOCK.as_bytes());
+    Ok(())
+}
+
 #[test]
 fn lockfile_syntax_and_output_preservation() -> Result<(), Box<dyn std::error::Error>> {
     let dir = tempfile::tempdir()?;
