@@ -1,0 +1,25 @@
+diff --git a/crates/q-periapt-ffi/src/sdk.rs b/crates/q-periapt-ffi/src/sdk.rs
+--- a/crates/q-periapt-ffi/src/sdk.rs
++++ b/crates/q-periapt-ffi/src/sdk.rs
+@@ -836,6 +836,21 @@
+                     data: output.data.wrapping_add(pq.len()),
+                     len: traditional.len(),
+                 };
++                #[cfg(all(target_os = "linux", target_arch = "aarch64"))]
++                {
++                    // Fixed spans let the compiler inline the public copy.
++                    // Even the final short span stays inside the checked prefix.
++                    let (blocks, tail) = pq.as_chunks::<128>();
++                    let mut data = prefix.data;
++                    for block in blocks {
++                        let len = block.len();
++                        write(QPeriaptOutput { data, len }, block)?;
++                        data = data.wrapping_add(len);
++                    }
++                    let len = tail.len();
++                    write(QPeriaptOutput { data, len }, tail)?;
++                }
++                #[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
+                 write(prefix, pq)?;
+                 write(suffix, traditional)
+             },
