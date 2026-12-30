@@ -1,0 +1,1206 @@
+diff --git a/crates/q-periapt-ffi/src/sdk.rs b/crates/q-periapt-ffi/src/sdk.rs
+index ddfc9ab86..f9f895993 100644
+--- a/crates/q-periapt-ffi/src/sdk.rs
++++ b/crates/q-periapt-ffi/src/sdk.rs
+@@ -156,12 +156,20 @@ fn map_error(error: sdk::Error) -> i32 {
+     }
+ }
+ 
+-// The preferred lane is only a hint. No call state lives in TLS, and a
+-// permit can be dropped by a different thread. No lock spans SDK work.
+-const ADMISSION_LANE_COUNT: usize = 16;
+-const ADMISSION_LANE_CAPACITY: usize = Q_PERIAPT_SDK_MAX_CALLS / ADMISSION_LANE_COUNT;
+-
+-const _: () = assert!(ADMISSION_LANE_COUNT * ADMISSION_LANE_CAPACITY == Q_PERIAPT_SDK_MAX_CALLS);
++// Linux AArch64 releases an exclusive permit with a single ordered store.
++// Keep the counted lanes where a sequentially consistent store still
++// requires a locked instruction or the new path has not been validated.
++#[cfg(all(target_os = "linux", target_arch = "aarch64"))]
++mod exclusive_admission;
++#[cfg(all(target_os = "linux", target_arch = "aarch64"))]
++use exclusive_admission as admission;
++#[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
++mod shared_admission;
++#[cfg(test)]
++use admission::active_calls;
++use admission::{Admission, ADMISSION_LANE_COUNT};
++#[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
++use shared_admission as admission;
+ 
+ // Each two-way cache bucket grants exclusive access.
+ #[cfg(target_os = "macos")]
+@@ -189,6 +197,7 @@ fn exclusive<T>(lock: &HotLock<T>) -> std::sync::LockResult<HotGuard<'_, T>> {
+     }
+ }
+ 
++// A TLS index is only a preference. A permit can be returned on any thread.
+ fn preferred_lane() -> usize {
+     static NEXT_LANE: AtomicUsize = AtomicUsize::new(0);
+ 
+@@ -206,119 +215,6 @@ fn preferred_lane() -> usize {
+     }
+ }
+ 
+-#[repr(align(128))]
+-struct AdmissionLane(AtomicUsize);
+-static ADMISSION_LANES: [AdmissionLane; ADMISSION_LANE_COUNT] =
+-    [const { AdmissionLane(AtomicUsize::new(0)) }; ADMISSION_LANE_COUNT];
+-
+-const ADMISSION_FROZEN: usize = ADMISSION_LANE_CAPACITY.next_power_of_two() << 1;
+-const ADMISSION_COUNT_MASK: usize = !ADMISSION_FROZEN;
+-const _: () = assert!(ADMISSION_LANE_CAPACITY < ADMISSION_FROZEN);
+-static ADMISSION_SLOW_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+-
+-struct Admission {
+-    lane: &'static AdmissionLane,
+-}
+-// Successful changes of lane counts and the saturation snapshot share a
+-// single order. In particular a release on one lane must remain ordered
+-// before a later acquisition on another, even while the lanes are frozen.
+-// Failed probes only supply hints for another checked compare-exchange.
+-struct AdmissionThaw;
+-
+-impl Drop for AdmissionThaw {
+-    fn drop(&mut self) {
+-        for lane in &ADMISSION_LANES {
+-            lane.0.fetch_and(ADMISSION_COUNT_MASK, Ordering::SeqCst);
+-        }
+-    }
+-}
+-
+-impl Admission {
+-    #[inline]
+-    fn enter() -> StatusResult<Self> {
+-        let lane = ADMISSION_LANES
+-            .get(preferred_lane())
+-            .ok_or(Q_PERIAPT_ERR_INTERNAL)?;
+-        match lane
+-            .0
+-            .compare_exchange(0, 1, Ordering::SeqCst, Ordering::Relaxed)
+-        {
+-            Ok(_) => Ok(Self { lane }),
+-            Err(observed) => Self::enter_contended(lane, observed),
+-        }
+-    }
+-
+-    #[cold]
+-    fn enter_contended(lane: &'static AdmissionLane, mut observed: usize) -> StatusResult<Self> {
+-        for _ in 0..4 {
+-            if observed >= ADMISSION_LANE_CAPACITY {
+-                break;
+-            }
+-            match lane.0.compare_exchange(
+-                observed,
+-                observed + 1,
+-                Ordering::SeqCst,
+-                Ordering::Relaxed,
+-            ) {
+-                Ok(_) => return Ok(Self { lane }),
+-                Err(current) => observed = current,
+-            }
+-        }
+-        for lane in &ADMISSION_LANES {
+-            if lane
+-                .0
+-                .compare_exchange(0, 1, Ordering::SeqCst, Ordering::Relaxed)
+-                .is_ok()
+-            {
+-                return Ok(Self { lane });
+-            }
+-        }
+-        Self::enter_slow()
+-    }
+-
+-    #[cold]
+-    #[inline(never)]
+-    fn enter_slow() -> StatusResult<Self> {
+-        let _lock = ADMISSION_SLOW_LOCK
+-            .lock()
+-            .unwrap_or_else(std::sync::PoisonError::into_inner);
+-        // Reverse drop order guarantees thaw before unlocking.
+-        let _thaw = AdmissionThaw;
+-        for lane in &ADMISSION_LANES {
+-            lane.0.fetch_or(ADMISSION_FROZEN, Ordering::SeqCst);
+-        }
+-
+-        // All increments are now excluded. Drops can only decrease counts.
+-        for lane in &ADMISSION_LANES {
+-            let count = lane.0.load(Ordering::SeqCst) & ADMISSION_COUNT_MASK;
+-            if count < ADMISSION_LANE_CAPACITY {
+-                // This increment is the slow-path success linearization point.
+-                lane.0.fetch_add(1, Ordering::SeqCst);
+-                return Ok(Self { lane });
+-            }
+-        }
+-        // Every lane was full at its rescan, hence all were full when
+-        // the final lane was frozen. Failure linearizes at that freeze.
+-        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
+-    }
+-}
+-
+-impl Drop for Admission {
+-    #[inline]
+-    fn drop(&mut self) {
+-        // Subtraction preserves the freeze bit and linearizes release.
+-        self.lane.0.fetch_sub(1, Ordering::SeqCst);
+-    }
+-}
+-
+-#[cfg(test)]
+-fn active_calls() -> usize {
+-    ADMISSION_LANES
+-        .iter()
+-        .map(|lane| lane.0.load(Ordering::Relaxed) & ADMISSION_COUNT_MASK)
+-        .sum()
+-}
+-
+ #[derive(Clone, Copy)]
+ struct InputSpec {
+     span: QPeriaptInput,
+@@ -815,13 +711,19 @@ pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptO
+             [(output, Q_PERIAPT_SDK_PUBLIC_KEY_LEN)],
+             CallMode::PublicKey,
+             || {
++                let export = |key: &Arc<RwLock<sdk::HybridKey>>| {
++                    let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
++                    let public_key = key.public_key().map_err(map_error)?;
++                    write(output, public_key.as_wire_bytes())
++                };
+                 #[cfg(any(target_os = "macos", target_os = "linux", windows))]
+-                let key = owner_registry().public_read_key(handle)?;
++                {
++                    owner_registry().with_public_key(handle, export)
++                }
+                 #[cfg(not(any(target_os = "macos", target_os = "linux", windows)))]
+-                let key = owner_registry().key(handle)?;
+-                let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
+-                let public_key = key.public_key().map_err(map_error)?;
+-                write(output, public_key.as_wire_bytes())
++                {
++                    export(&owner_registry().key(handle)?)
++                }
+             },
+         )
+     };
+diff --git a/crates/q-periapt-ffi/src/sdk/exclusive_admission.rs b/crates/q-periapt-ffi/src/sdk/exclusive_admission.rs
+new file mode 100644
+index 000000000..b591f5aab
+--- /dev/null
++++ b/crates/q-periapt-ffi/src/sdk/exclusive_admission.rs
+@@ -0,0 +1,176 @@
++// SPDX-License-Identifier: Apache-2.0 OR MIT
++use super::{
++    preferred_lane, StatusResult, Q_PERIAPT_ERR_INTERNAL, Q_PERIAPT_ERR_RESOURCE_LIMIT,
++    Q_PERIAPT_SDK_MAX_CALLS,
++};
++use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
++
++pub(super) const ADMISSION_LANE_COUNT: usize = Q_PERIAPT_SDK_MAX_CALLS;
++
++#[repr(align(128))]
++struct AdmissionLane(AtomicUsize);
++static ADMISSION_LANES: [AdmissionLane; ADMISSION_LANE_COUNT] =
++    [const { AdmissionLane(AtomicUsize::new(0)) }; ADMISSION_LANE_COUNT];
++
++// Each permit has one owner. Only the serialized scanner writes MARKED.
++// A fast claim never recreates a mark, even if it immediately reuses a slot.
++const ADMISSION_HELD: usize = 1;
++const ADMISSION_MARKED: usize = 2;
++static ADMISSION_SLOW_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
++static ADMISSION_SCANNING: AtomicBool = AtomicBool::new(false);
++
++pub(super) struct Admission {
++    lane: &'static AdmissionLane,
++}
++
++struct AdmissionThaw;
++
++impl Drop for AdmissionThaw {
++    fn drop(&mut self) {
++        ADMISSION_SCANNING.store(false, Ordering::SeqCst);
++    }
++}
++
++impl Admission {
++    #[inline]
++    fn claim(lane: &'static AdmissionLane) -> Option<Self> {
++        lane.0
++            .compare_exchange(0, ADMISSION_HELD, Ordering::SeqCst, Ordering::Relaxed)
++            .ok()
++            .map(|_| Self { lane })
++    }
++
++    #[inline]
++    pub(super) fn enter() -> StatusResult<Self> {
++        if ADMISSION_SCANNING.load(Ordering::SeqCst) {
++            return Self::enter_slow();
++        }
++        let preferred = preferred_lane();
++        let lane = ADMISSION_LANES
++            .get(preferred)
++            .ok_or(Q_PERIAPT_ERR_INTERNAL)?;
++        match Self::claim(lane) {
++            Some(call) => Ok(call),
++            None => Self::enter_contended(preferred),
++        }
++    }
++
++    #[cold]
++    fn enter_contended(preferred: usize) -> StatusResult<Self> {
++        // Probe once around the ring. An invocation that passed the gate can
++        // acquire at most one permit, even if the scanner subsequently starts.
++        let (left, right) = ADMISSION_LANES.split_at(preferred);
++        for lane in right.iter().skip(1).chain(left) {
++            if lane.0.load(Ordering::Relaxed) == 0 {
++                if let Some(call) = Self::claim(lane) {
++                    return Ok(call);
++                }
++            }
++        }
++        Self::enter_slow()
++    }
++
++    #[cold]
++    #[inline(never)]
++    fn enter_slow() -> StatusResult<Self> {
++        let _lock = ADMISSION_SLOW_LOCK
++            .lock()
++            .unwrap_or_else(std::sync::PoisonError::into_inner);
++        let _thaw = AdmissionThaw;
++        ADMISSION_SCANNING.store(true, Ordering::SeqCst);
++        loop {
++            let mut changed = false;
++            for lane in &ADMISSION_LANES {
++                if lane.0.load(Ordering::SeqCst) == ADMISSION_MARKED {
++                    continue;
++                }
++                if lane.0.swap(ADMISSION_MARKED, Ordering::SeqCst) == 0 {
++                    return Ok(Self { lane });
++                }
++                changed = true;
++            }
++            // If we saw only marks, all slots were occupied at the first load
++            // of this pass. A drop clears a mark and a fast reclaim writes HELD.
++            // After pass one, every retry requires a fresh claim by a caller
++            // already past the gate. Releases need neither the gate nor a lock.
++            if !changed {
++                return Err(Q_PERIAPT_ERR_RESOURCE_LIMIT);
++            }
++        }
++    }
++}
++
++impl Drop for Admission {
++    #[inline]
++    fn drop(&mut self) {
++        // The sole owner clears either state in the scanner's global order.
++        self.lane.0.store(0, Ordering::SeqCst);
++    }
++}
++
++#[cfg(test)]
++pub(super) fn active_calls() -> usize {
++    ADMISSION_LANES
++        .iter()
++        .filter(|lane| lane.0.load(Ordering::Relaxed) != 0)
++        .count()
++}
++
++#[test]
++fn marked_lanes_preserve_a_remote_release_and_lend_the_last_permit() {
++    let _tests = super::tests::TESTS.lock().expect("serial test guard");
++    assert_eq!(active_calls(), 0);
++    let preferred = ADMISSION_LANES
++        .get(preferred_lane())
++        .expect("preferred lane");
++    let mut held: Vec<_> = (0..Q_PERIAPT_SDK_MAX_CALLS)
++        .map(|_| Admission::enter().expect("fill all lanes"))
++        .collect();
++    assert!(matches!(
++        Admission::enter(),
++        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
++    ));
++    assert!(ADMISSION_LANES
++        .iter()
++        .all(|lane| lane.0.load(Ordering::Acquire) == ADMISSION_MARKED));
++
++    let pos = held
++        .iter()
++        .position(|call| !std::ptr::eq(call.lane, preferred))
++        .expect("different lane");
++    let borrowed = held.swap_remove(pos);
++    let donor = borrowed.lane;
++    assert!(!std::ptr::eq(donor, preferred));
++    let (tx, rx) = std::sync::mpsc::channel();
++    let slow = ADMISSION_SLOW_LOCK.lock().expect("slow path");
++    let thaw = AdmissionThaw;
++    ADMISSION_SCANNING.store(true, Ordering::SeqCst);
++    let worker = std::thread::spawn(move || {
++        drop(borrowed);
++        let _ = tx.send(());
++    });
++    let released = rx.recv_timeout(std::time::Duration::from_secs(5));
++    released.expect("release progresses while the scanner holds the lock");
++    worker.join().expect("remote permit drop");
++    assert_eq!(donor.0.load(Ordering::SeqCst), 0);
++    assert_eq!(active_calls(), Q_PERIAPT_SDK_MAX_CALLS - 1);
++    // Simulate a late fast claimant that had already passed the gate.
++    let late = Admission::claim(donor).expect("reuse the released slot");
++    assert_eq!(active_calls(), Q_PERIAPT_SDK_MAX_CALLS);
++    assert_eq!(donor.0.load(Ordering::SeqCst), ADMISSION_HELD);
++    drop(late);
++    drop(thaw);
++    drop(slow);
++
++    let replacement = Admission::enter().expect("borrow only free permit");
++    assert!(std::ptr::eq(replacement.lane, donor));
++    assert!(matches!(
++        Admission::enter_slow(),
++        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
++    ));
++    drop(replacement);
++    drop(held);
++    assert!(ADMISSION_LANES
++        .iter()
++        .all(|lane| lane.0.load(Ordering::Acquire) == 0));
++}
+diff --git a/crates/q-periapt-ffi/src/sdk/registry.rs b/crates/q-periapt-ffi/src/sdk/registry.rs
+index 48249cc76..cf8d88e6f 100644
+--- a/crates/q-periapt-ffi/src/sdk/registry.rs
++++ b/crates/q-periapt-ffi/src/sdk/registry.rs
+@@ -118,6 +118,31 @@ impl Object {
+     }
+ }
+ 
++// A detached key must be erased even if cache invalidation unwinds.
++// A Windows thread can retain its empty lock, never its key material.
++// Declare this guard before acquiring the table so disposal always follows
++// unlock. A key reader can itself need the table to publish a result.
++struct Detached {
++    object: Object,
++    disposed: bool,
++}
++
++impl Detached {
++    fn close(mut self) -> StatusResult<()> {
++        let result = self.object.close();
++        self.disposed = true;
++        result
++    }
++}
++
++impl Drop for Detached {
++    fn drop(&mut self) {
++        if !self.disposed && matches!(self.object, Object::Key(_)) {
++            let _ = self.object.close();
++        }
++    }
++}
++
+ enum Slot {
+     Vacant,
+     Pending {
+@@ -157,38 +182,57 @@ impl<const N: usize> Table<N> {
+     }
+ 
+     #[inline(always)]
+-    fn live_index(&self, handle: u64) -> Option<usize> {
+-        let slots = self.slots.get(..self.end)?;
+-        self.tail_live_index(handle, slots)
+-            .or_else(|| self.live_index_miss(handle, slots))
++    fn live_at(slot: &Slot, index: usize, handle: u64) -> Option<(usize, &Object, u64)> {
++        match slot {
++            Slot::Live { id, object, parent } if *id == handle => Some((index, object, *parent)),
++            _ => None,
++        }
+     }
+ 
+     #[inline(always)]
+-    fn tail_live_index(&self, handle: u64, slots: &[Slot]) -> Option<usize> {
++    fn tail_live_entry<'a>(
++        &self,
++        handle: u64,
++        slots: &'a [Slot],
++    ) -> Option<(usize, &'a Object, u64)> {
+         let index = usize::try_from(handle.checked_sub(self.tail_base)?).ok()?;
+-        matches!(slots.get(index), Some(Slot::Live { id, .. }) if *id == handle).then_some(index)
++        Self::live_at(slots.get(index)?, index, handle)
++    }
++
++    // Interior refills often miss the dense run but hit their residue hint.
++    // Return the validated slot's fields directly on both common paths.
++    #[inline(always)]
++    fn live_entry(&self, handle: u64) -> Option<(usize, &Object, u64)> {
++        let slots = self.slots.get(..self.end)?;
++        self.tail_live_entry(handle, slots)
++            .or_else(|| {
++                let index = usize::from(*self.hints.get(Self::hint_bucket(handle)?)?);
++                Self::live_at(slots.get(index)?, index, handle)
++            })
++            .or_else(|| {
++                let index = self.live_index_miss(handle, slots)?;
++                Self::live_at(slots.get(index)?, index, handle)
++            })
+     }
+ 
+     #[inline(never)]
+     fn live_index_miss(&self, handle: u64, slots: &[Slot]) -> Option<usize> {
+         let matches_id = |slot: &Slot| matches!(slot, Slot::Live { id, .. } if *id == handle);
+-        Self::hint_bucket(handle)
+-            .and_then(|bucket| self.hints.get(bucket))
+-            .copied()
+-            .map(usize::from)
++        handle
++            .checked_sub(self.run_base)
++            .and_then(|n| usize::try_from(n).ok())
+             .filter(|&index| slots.get(index).is_some_and(matches_id))
+-            .or_else(|| {
+-                let index = usize::try_from(handle.checked_sub(self.run_base)?).ok()?;
+-                slots.get(index).is_some_and(matches_id).then_some(index)
+-            })
+             .or_else(|| slots.iter().position(matches_id))
+     }
+ 
++    #[inline(always)]
++    fn live_index(&self, handle: u64) -> Option<usize> {
++        self.live_entry(handle).map(|(index, ..)| index)
++    }
++
+     fn live(&self, handle: u64) -> Option<(&Object, u64)> {
+-        match self.slots.get(self.live_index(handle)?)? {
+-            Slot::Live { object, parent, .. } => Some((object, *parent)),
+-            _ => None,
+-        }
++        self.live_entry(handle)
++            .map(|(_, object, parent)| (object, parent))
+     }
+ 
+     fn parent_live(&self, parent: u64) -> bool {
+@@ -232,9 +276,12 @@ impl<const N: usize> Table<N> {
+         Some(old)
+     }
+ 
+-    fn take_live(&mut self, index: usize) -> StatusResult<Object> {
++    fn take_live(&mut self, index: usize) -> StatusResult<Detached> {
+         match self.release(index) {
+-            Some(Slot::Live { object, .. }) => Ok(object),
++            Some(Slot::Live { object, .. }) => Ok(Detached {
++                object,
++                disposed: false,
++            }),
+             _ => Err(Q_PERIAPT_ERR_INTERNAL),
+         }
+     }
+@@ -564,9 +611,13 @@ impl<const N: usize> Registry<N> {
+         target_has_atomic = "64"
+     ))]
+     #[inline(always)]
+-    fn hot_key(&self, handle: u64) -> Option<Arc<RwLock<HybridKey>>> {
++    fn visit_hot<T>(
++        &self,
++        handle: u64,
++        visit: impl FnOnce(&Arc<RwLock<HybridKey>>) -> T,
++    ) -> Option<T> {
+         // A tag checks the current publication. The
+-        // full ID and the originating bucket must match before an upgrade.
++        // full ID and the originating bucket must match before a read.
+         let valid = |index: usize| {
+             // The table guard clears all tags before the mutex can poison.
+             self.key_cache
+@@ -585,10 +636,20 @@ impl<const N: usize> Registry<N> {
+             if !valid(primary) {
+                 return None;
+             }
+-            local::get_if(handle, |origin| origin == primary)
++            local::with_if(handle, |origin| origin == primary, visit)
+         }
+         #[cfg(not(all(target_os = "linux", target_arch = "aarch64")))]
+-        local::get_if(handle, valid)
++        local::with_if(handle, valid, visit)
++    }
++
++    #[cfg(all(
++        test,
++        any(target_os = "linux", windows),
++        target_pointer_width = "64",
++        target_has_atomic = "64"
++    ))]
++    fn hot_key(&self, handle: u64) -> Option<Arc<RwLock<HybridKey>>> {
++        self.visit_hot(handle, Arc::clone)
+     }
+ 
+     // The history only chooses a lookup path. It never grants a lease.
+@@ -618,9 +679,13 @@ impl<const N: usize> Registry<N> {
+     #[cfg(any(target_os = "macos", target_os = "linux", windows))]
+     #[cfg_attr(target_os = "macos", inline)]
+     #[cfg_attr(not(target_os = "macos"), inline(always))]
+-    pub(super) fn public_read_key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
++    pub(super) fn with_public_key<T>(
++        &self,
++        handle: u64,
++        visit: impl Fn(&Arc<RwLock<HybridKey>>) -> StatusResult<T>,
++    ) -> StatusResult<T> {
+         // Independent registries can issue the same numeric ID. Only the
+-        // process-wide owner registry may reuse a thread-local weak hint.
++        // process-wide owner registry may reuse a thread-local hint.
+         #[cfg(all(
+             any(target_os = "linux", windows),
+             target_pointer_width = "64",
+@@ -633,11 +698,16 @@ impl<const N: usize> Registry<N> {
+             target_has_atomic = "64"
+         ))]
+         if singleton {
+-            if let Some(key) = self.hot_key(handle) {
+-                return Ok(key);
++            if let Some(result) = self.visit_hot(handle, &visit) {
++                return result;
+             }
+         }
+-        self.public_read_miss(handle)
++        visit(&self.public_read_miss(handle)?)
++    }
++
++    #[cfg(all(test, any(target_os = "macos", target_os = "linux", windows)))]
++    pub(super) fn public_read_key(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
++        self.with_public_key(handle, |key| Ok(Arc::clone(key)))
+     }
+ 
+     #[cfg(any(target_os = "macos", target_os = "linux", windows))]
+@@ -849,17 +919,20 @@ impl<const N: usize> Registry<N> {
+             parent,
+         ))
+     }
+-    fn take(&self, handle: u64) -> StatusResult<Object> {
+-        let mut table = self.lock()?;
+-        let index = table.live_index(handle).ok_or(Q_PERIAPT_ERR_CLOSED)?;
+-        let object = table.take_live(index)?;
+-        self.invalidate_key_cache(&mut table, handle, &object);
+-        Ok(object)
++    fn take(&self, handle: u64) -> StatusResult<Detached> {
++        let detached;
++        {
++            let mut table = self.lock()?;
++            let index = table.live_index(handle).ok_or(Q_PERIAPT_ERR_CLOSED)?;
++            detached = table.take_live(index)?;
++            self.invalidate_key_cache(&mut table, handle, &detached.object);
++        }
++        Ok(detached)
+     }
+     pub(super) fn close(&self, handle: u64) -> StatusResult<()> {
+-        let object = self.take(handle)?;
+-        let is_runtime = object.is_runtime();
+-        let mut result = object.close();
++        let detached = self.take(handle)?;
++        let is_runtime = detached.object.is_runtime();
++        let mut result = detached.close();
+         if is_runtime {
+             if let Err(error) = self.close_children(handle) {
+                 result = Err(error);
+@@ -874,7 +947,8 @@ impl<const N: usize> Registry<N> {
+         // the cursor can be reused, but never for another child of handle.
+         let mut cursor = 0;
+         loop {
+-            let (child, done) = {
++            let child;
++            let done = {
+                 let mut table = self.lock()?;
+                 if cursor >= table.end {
+                     break;
+@@ -892,8 +966,8 @@ impl<const N: usize> Registry<N> {
+                 cursor = index + 1;
+                 // The parent transition already cleared all its cached leases.
+                 // checked_live prevents new fills after that transition.
+-                let object = table.take_live(index)?;
+-                (object, cursor >= table.end)
++                child = table.take_live(index)?;
++                cursor >= table.end
+             };
+             // Disposal may wait for a lease. Allow independent operations and
+             // explicit closes to proceed, and keep draining after an error.
+diff --git a/crates/q-periapt-ffi/src/sdk/registry/local.rs b/crates/q-periapt-ffi/src/sdk/registry/local.rs
+index 7406354cc..01cb12c59 100644
+--- a/crates/q-periapt-ffi/src/sdk/registry/local.rs
++++ b/crates/q-periapt-ffi/src/sdk/registry/local.rs
+@@ -1,11 +1,13 @@
+ // SPDX-License-Identifier: Apache-2.0 OR MIT
+-//! Single-registry, non-owning hints. A TLS hit alone never authorizes use.
+-use super::{Arc, HybridKey, RwLock, Weak};
++//! Bounded, revocable single-registry hints. A TLS hit alone never authorizes use.
++#[cfg(target_os = "linux")]
++use super::Weak;
++use super::{Arc, HybridKey, RwLock};
+ use std::cell::RefCell;
+ use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
+-// Keep at most one weak slot per participating thread and bound their
+-// aggregate count even for idle workers. A weak reference cannot keep a
+-// closed key alive, but its backing allocation can outlive the last owner.
++// A ticket covers one idle allocation per participating thread, including
++// after close. Windows borrows the lock from this slot. Explicit disposal
++// always clears its contents under the write lock, even on another thread.
+ const LIMIT: usize = super::super::Q_PERIAPT_SDK_MAX_CALLS;
+ static RESERVED: AtomicUsize = AtomicUsize::new(0);
+ struct Ticket;
+@@ -29,33 +31,49 @@ impl Drop for Ticket {
+ struct Hint {
+     handle: u64,
+     // Reuse the exact bucket selected at fill. It must still authorize
+-    // this ID on every hit, even while a weak allocation can upgrade.
++    // this ID on every hit, even if the lock is still allocated.
+     index: usize,
++    #[cfg(target_os = "linux")]
+     weak: Weak<RwLock<HybridKey>>,
+-    // Drop the weak reference before returning the ticket.
++    #[cfg(windows)]
++    lock: Arc<RwLock<HybridKey>>,
++    // Release the reference before returning the ticket.
+     _ticket: Ticket,
+ }
+ std::thread_local! {
+     static LOCAL: RefCell<Option<Hint>> = const { RefCell::new(None) };
+ }
+ #[inline]
+-pub(super) fn get_if(
++pub(super) fn with_if<T>(
+     handle: u64,
+     valid: impl FnOnce(usize) -> bool,
+-) -> Option<Arc<RwLock<HybridKey>>> {
++    visit: impl FnOnce(&Arc<RwLock<HybridKey>>) -> T,
++) -> Option<T> {
+     LOCAL
+         .try_with(|slot| {
+             let slot = slot.try_borrow().ok()?;
+             let hint = slot.as_ref()?;
+-            if hint.handle == handle && valid(hint.index) {
+-                hint.weak.upgrade()
+-            } else {
+-                None
++            if hint.handle != handle || !valid(hint.index) {
++                return None;
+             }
++            #[cfg(target_os = "linux")]
++            {
++                Some(visit(&hint.weak.upgrade()?))
++            }
++            #[cfg(windows)]
++            Some(visit(&hint.lock))
+         })
+         .ok()
+         .flatten()
+ }
++
++#[cfg(test)]
++pub(super) fn get_if(
++    handle: u64,
++    valid: impl FnOnce(usize) -> bool,
++) -> Option<Arc<RwLock<HybridKey>>> {
++    with_if(handle, valid, Arc::clone)
++}
+ #[inline]
+ pub(super) fn remember(handle: u64, index: usize, key: &Arc<RwLock<HybridKey>>) {
+     let _ = LOCAL.try_with(|slot| {
+@@ -65,7 +83,14 @@ pub(super) fn remember(handle: u64, index: usize, key: &Arc<RwLock<HybridKey>>)
+         if let Some(hint) = slot.as_mut() {
+             hint.index = index;
+             if hint.handle != handle {
+-                hint.weak = Arc::downgrade(key);
++                #[cfg(target_os = "linux")]
++                {
++                    hint.weak = Arc::downgrade(key);
++                }
++                #[cfg(windows)]
++                {
++                    hint.lock = Arc::clone(key);
++                }
+                 hint.handle = handle;
+             }
+             return;
+@@ -74,23 +99,32 @@ pub(super) fn remember(handle: u64, index: usize, key: &Arc<RwLock<HybridKey>>)
+             *slot = Some(Hint {
+                 handle,
+                 index,
++                #[cfg(target_os = "linux")]
+                 weak: Arc::downgrade(key),
++                #[cfg(windows)]
++                lock: Arc::clone(key),
+                 _ticket: ticket,
+             });
+         }
+     });
+ }
+ 
+-// Closing on the same thread can release the weak allocation and its
++// Closing on the same thread can release the allocation and its
+ // ticket immediately. Other threads rely on the published invalidation.
+ #[inline]
+ pub(super) fn discard(key: &Arc<RwLock<HybridKey>>) {
+     let _ = LOCAL.try_with(|slot| {
+         if let Ok(mut slot) = slot.try_borrow_mut() {
+-            if slot
+-                .as_ref()
+-                .is_some_and(|hint| std::ptr::eq(hint.weak.as_ptr(), Arc::as_ptr(key)))
+-            {
++            if slot.as_ref().is_some_and(|hint| {
++                #[cfg(target_os = "linux")]
++                {
++                    std::ptr::eq(hint.weak.as_ptr(), Arc::as_ptr(key))
++                }
++                #[cfg(windows)]
++                {
++                    Arc::ptr_eq(&hint.lock, key)
++                }
++            }) {
+                 *slot = None;
+             }
+         }
+diff --git a/crates/q-periapt-ffi/src/sdk/registry/tests.rs b/crates/q-periapt-ffi/src/sdk/registry/tests.rs
+index 35c6ce2ed..9b34591c7 100644
+--- a/crates/q-periapt-ffi/src/sdk/registry/tests.rs
++++ b/crates/q-periapt-ffi/src/sdk/registry/tests.rs
+@@ -151,7 +151,7 @@ fn interior_and_scattered_refills_have_direct_slot_hints() {
+     // One middle hole, then every other child including the tail.
+     for (start, stride) in [(511, 1024), (0, 2)] {
+         for &id in keys.iter().skip(start).step_by(stride) {
+-            registry.take(id).expect("detach");
++            registry.take(id).expect("detach").disposed = true;
+         }
+         for id in keys.iter_mut().skip(start).step_by(stride) {
+             let stale = *id;
+@@ -171,6 +171,7 @@ fn interior_and_scattered_refills_have_direct_slot_hints() {
+                 );
+             }
+             assert_eq!(table.live_index(id), Some(i + 1));
++            assert!(matches!(table.checked_live(id), Ok((Object::Key(_), root)) if root == parent));
+         }
+     }
+ }
+@@ -219,7 +220,7 @@ fn tail_prediction_survives_complete_hint_eviction() {
+     let tail = add();
+     let mut first = stale;
+     for _ in 0..1024 {
+-        registry.take(first).expect("detach first");
++        registry.take(first).expect("detach first").disposed = true;
+         first = add();
+     }
+     assert_eq!(
+@@ -233,8 +234,13 @@ fn tail_prediction_survives_complete_hint_eviction() {
+     assert_eq!((table.run_base, table.tail_base, table.end), (1, 2, 1024));
+     assert!(table.hints.iter().all(|&hint| hint == 1));
+     // Exercise the production prediction directly, without the fallback scan.
+-    assert_eq!(table.tail_live_index(tail, &table.slots), Some(1023));
+-    assert_eq!(table.tail_live_index(stale, &table.slots), None);
++    assert_eq!(
++        table
++            .tail_live_entry(tail, &table.slots)
++            .map(|(index, ..)| index),
++        Some(1023)
++    );
++    assert!(table.tail_live_entry(stale, &table.slots).is_none());
+ }
+ 
+ #[test]
+@@ -726,14 +732,17 @@ mod local_leases {
+     use super::*;
+ 
+     #[test]
+-    fn local_close_releases_only_the_matching_weak_reference() {
++    fn local_close_releases_only_the_matching_reference() {
+         let _tests = crate::sdk::tests::TESTS.lock().expect("serial test guard");
+         let owner = runtime();
+         let make = || Arc::new(RwLock::new(owner.generate_key().expect("key")));
+         let first = make();
+         let second = make();
+         local::remember(7, 0, &first);
++        #[cfg(target_os = "linux")]
+         assert_eq!(Arc::weak_count(&first), 1);
++        #[cfg(windows)]
++        assert_eq!(Arc::strong_count(&first), 2);
+         Object::Key(second).close().expect("unrelated key");
+         assert!(Arc::ptr_eq(
+             &local::get_if(7, |_| true).expect("first still live"),
+@@ -742,6 +751,73 @@ mod local_leases {
+         Object::Key(first.clone()).close().expect("matching key");
+         assert_eq!(Arc::weak_count(&first), 0);
+         assert!(local::get_if(7, |_| true).is_none());
++        assert_eq!(Arc::strong_count(&first), 1);
++    }
++
++    #[test]
++    fn idle_reader_cannot_retain_material_or_key_capacity_after_detach() {
++        use crate::sdk::{q_periapt_sdk_key_public, tests::out};
++        let _tests = crate::sdk::tests::TESTS.lock().expect("serial test guard");
++        let registry = crate::sdk::owner_registry();
++        for unwind in [false, true] {
++            let owner = crate::sdk::tests::create();
++            let rt = crate::sdk::runtime(owner).expect("runtime");
++            let key = Arc::new(RwLock::new(rt.generate_key().expect("key")));
++            let id = publish(registry, owner, Object::Key(key.clone()));
++            let _second = rt.generate_key().expect("fill key budget");
++            assert!(matches!(
++                rt.generate_key(),
++                Err(q_periapt_sdk::Error::ResourceLimit)
++            ));
++            std::thread::scope(|scope| {
++                let (ready_tx, ready_rx) = std::sync::mpsc::channel();
++                let (go_tx, go_rx) = std::sync::mpsc::channel();
++                let expected = &key;
++                let reader = scope.spawn(move || {
++                    let mut bytes = [0xa5; q_periapt_sdk::PUBLIC_KEY_LEN];
++                    for _ in 0..4 {
++                        // SAFETY: the output is live, writable and exactly sized.
++                        let status = unsafe { q_periapt_sdk_key_public(id, out(&mut bytes)) };
++                        assert_eq!(status, 0);
++                    }
++                    assert!(local::get_if(id, |_| true).is_some_and(|k| Arc::ptr_eq(&k, expected)));
++                    ready_tx.send(()).expect("idle");
++                    go_rx.recv_timeout(Duration::from_secs(10)).expect("resume");
++                    assert!(registry.hot_key(id).is_none());
++                    bytes.fill(0xa5);
++                    // SAFETY: same valid buffer after revocation.
++                    let status = unsafe { q_periapt_sdk_key_public(id, out(&mut bytes)) };
++                    assert_eq!(status, Q_PERIAPT_ERR_CLOSED);
++                    assert_eq!(bytes, [0; q_periapt_sdk::PUBLIC_KEY_LEN]);
++                });
++                ready_rx
++                    .recv_timeout(Duration::from_secs(10))
++                    .expect("warm");
++                if unwind {
++                    let failure = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
++                        let _detached = registry.take(id).expect("detach");
++                        std::panic::resume_unwind(Box::new("after detach"));
++                    }));
++                    assert!(failure.is_err());
++                } else {
++                    registry.close(id).expect("explicit close");
++                }
++                assert_eq!(Arc::strong_count(&key), if cfg!(windows) { 2 } else { 1 });
++                let empty = key
++                    .read()
++                    .unwrap_or_else(std::sync::PoisonError::into_inner);
++                assert!(matches!(
++                    empty.public_key(),
++                    Err(q_periapt_sdk::Error::Closed)
++                ));
++                drop(empty);
++                let _replacement = rt.generate_key().expect("returned before reader exits");
++                go_tx.send(()).expect("release");
++                reader.join().expect("reader finished");
++            });
++            assert_eq!(Arc::strong_count(&key), 1);
++            registry.close(owner).expect("dispose runtime");
++        }
+     }
+ 
+     #[test]
+@@ -820,7 +896,7 @@ mod local_leases {
+         let index = Registry::<3>::key_bucket(a);
+         let tags = registry.tags.get(index).expect("bucket");
+         std::thread::scope(|scope| {
+-            // Explicit join also waits for thread-local weak references to drop.
++            // Explicit join also waits for thread-local references to drop.
+             scope
+                 .spawn(|| {
+                     tags.remember_if_private(a, index, &first);
+@@ -877,11 +953,11 @@ mod local_leases {
+         assert_eq!(publish(&other, root, Object::Key(unrelated.clone())), a);
+         drop(other.key(a).expect("warm unrelated mirror"));
+         std::thread::scope(|scope| {
+-            // Explicit join also waits for thread-local weak references to drop.
++            // Explicit join also waits for thread-local references to drop.
+             scope
+                 .spawn(|| {
+                     local::remember(a, index, &first);
+-                    assert_eq!(Arc::strong_count(&first), 2);
++                    assert_eq!(Arc::strong_count(&first), if cfg!(windows) { 3 } else { 2 });
+                     assert!(Arc::ptr_eq(&registry.hot_key(a).expect("older"), &first));
+                     assert!(registry.hot_key(b).is_none());
+                     local::remember(a, (index + 1) & 15, &first);
+@@ -940,7 +1016,7 @@ mod local_leases {
+             let victim = if cascade { parent } else { id };
+             let detached = if cascade { blocked } else { id };
+             std::thread::scope(|scope| {
+-                // Explicit join also waits for thread-local weak references to drop.
++                // Explicit join also waits for thread-local references to drop.
+                 scope
+                     .spawn(|| {
+                         local::remember(id, index, &target);
+@@ -960,7 +1036,7 @@ mod local_leases {
+                                 assert!(Instant::now() < deadline, "detach before disposal");
+                                 std::thread::yield_now();
+                             }
+-                            // The Weak could still upgrade, even with a revoked parent.
++                            // The allocation is still accessible, even with a revoked parent.
+                             assert!(registry.hot_key(id).is_none());
+                             drop(guard);
+                             assert_eq!(closer.join().expect("closer"), Ok(()));
+@@ -989,7 +1065,7 @@ mod local_leases {
+             let index = Registry::<2>::key_bucket(id);
+             drop(registry.key(id).expect("warm mirror"));
+             std::thread::scope(|scope| {
+-                // Explicit join also waits for thread-local weak references to drop.
++                // Explicit join also waits for thread-local references to drop.
+                 scope
+                     .spawn(|| {
+                         local::remember(id, index, &key);
+diff --git a/crates/q-periapt-ffi/src/sdk/shared_admission.rs b/crates/q-periapt-ffi/src/sdk/shared_admission.rs
+new file mode 100644
+index 000000000..cd05692cf
+--- /dev/null
++++ b/crates/q-periapt-ffi/src/sdk/shared_admission.rs
+@@ -0,0 +1,185 @@
++// SPDX-License-Identifier: Apache-2.0 OR MIT
++use super::{
++    preferred_lane, StatusResult, Q_PERIAPT_ERR_INTERNAL, Q_PERIAPT_ERR_RESOURCE_LIMIT,
++    Q_PERIAPT_SDK_MAX_CALLS,
++};
++use std::sync::atomic::{AtomicUsize, Ordering};
++
++pub(super) const ADMISSION_LANE_COUNT: usize = 16;
++const ADMISSION_LANE_CAPACITY: usize = Q_PERIAPT_SDK_MAX_CALLS / ADMISSION_LANE_COUNT;
++
++const _: () = assert!(ADMISSION_LANE_COUNT * ADMISSION_LANE_CAPACITY == Q_PERIAPT_SDK_MAX_CALLS);
++
++#[repr(align(128))]
++struct AdmissionLane(AtomicUsize);
++static ADMISSION_LANES: [AdmissionLane; ADMISSION_LANE_COUNT] =
++    [const { AdmissionLane(AtomicUsize::new(0)) }; ADMISSION_LANE_COUNT];
++
++const ADMISSION_FROZEN: usize = ADMISSION_LANE_CAPACITY.next_power_of_two() << 1;
++const ADMISSION_COUNT_MASK: usize = !ADMISSION_FROZEN;
++const _: () = assert!(ADMISSION_LANE_CAPACITY < ADMISSION_FROZEN);
++static ADMISSION_SLOW_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
++
++pub(super) struct Admission {
++    lane: &'static AdmissionLane,
++}
++// Successful changes of lane counts and the saturation snapshot share a
++// single order. In particular a release on one lane must remain ordered
++// before a later acquisition on another, even while the lanes are frozen.
++// Failed probes only supply hints for another checked compare-exchange.
++struct AdmissionThaw;
++
++impl Drop for AdmissionThaw {
++    fn drop(&mut self) {
++        for lane in &ADMISSION_LANES {
++            lane.0.fetch_and(ADMISSION_COUNT_MASK, Ordering::SeqCst);
++        }
++    }
++}
++
++impl Admission {
++    #[inline]
++    pub(super) fn enter() -> StatusResult<Self> {
++        let lane = ADMISSION_LANES
++            .get(preferred_lane())
++            .ok_or(Q_PERIAPT_ERR_INTERNAL)?;
++        match lane
++            .0
++            .compare_exchange(0, 1, Ordering::SeqCst, Ordering::Relaxed)
++        {
++            Ok(_) => Ok(Self { lane }),
++            Err(observed) => Self::enter_contended(lane, observed),
++        }
++    }
++
++    #[cold]
++    fn enter_contended(lane: &'static AdmissionLane, mut observed: usize) -> StatusResult<Self> {
++        for _ in 0..4 {
++            if observed >= ADMISSION_LANE_CAPACITY {
++                break;
++            }
++            match lane.0.compare_exchange(
++                observed,
++                observed + 1,
++                Ordering::SeqCst,
++                Ordering::Relaxed,
++            ) {
++                Ok(_) => return Ok(Self { lane }),
++                Err(current) => observed = current,
++            }
++        }
++        for lane in &ADMISSION_LANES {
++            if lane
++                .0
++                .compare_exchange(0, 1, Ordering::SeqCst, Ordering::Relaxed)
++                .is_ok()
++            {
++                return Ok(Self { lane });
++            }
++        }
++        Self::enter_slow()
++    }
++
++    #[cold]
++    #[inline(never)]
++    fn enter_slow() -> StatusResult<Self> {
++        let _lock = ADMISSION_SLOW_LOCK
++            .lock()
++            .unwrap_or_else(std::sync::PoisonError::into_inner);
++        // Reverse drop order guarantees thaw before unlocking.
++        let _thaw = AdmissionThaw;
++        for lane in &ADMISSION_LANES {
++            lane.0.fetch_or(ADMISSION_FROZEN, Ordering::SeqCst);
++        }
++
++        // All increments are now excluded. Drops can only decrease counts.
++        for lane in &ADMISSION_LANES {
++            let count = lane.0.load(Ordering::SeqCst) & ADMISSION_COUNT_MASK;
++            if count < ADMISSION_LANE_CAPACITY {
++                // This increment is the slow-path success linearization point.
++                lane.0.fetch_add(1, Ordering::SeqCst);
++                return Ok(Self { lane });
++            }
++        }
++        // Every lane was full at its rescan, hence all were full when
++        // the final lane was frozen. Failure linearizes at that freeze.
++        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
++    }
++}
++
++impl Drop for Admission {
++    #[inline]
++    fn drop(&mut self) {
++        // Subtraction preserves the freeze bit and linearizes release.
++        self.lane.0.fetch_sub(1, Ordering::SeqCst);
++    }
++}
++
++#[cfg(test)]
++pub(super) fn active_calls() -> usize {
++    ADMISSION_LANES
++        .iter()
++        .map(|lane| lane.0.load(Ordering::Relaxed) & ADMISSION_COUNT_MASK)
++        .sum()
++}
++
++#[test]
++fn frozen_lanes_preserve_a_remote_release_and_lend_the_last_permit() {
++    let _tests = super::tests::TESTS.lock().expect("serial test guard");
++    assert_eq!(active_calls(), 0);
++    let preferred = ADMISSION_LANES
++        .get(preferred_lane())
++        .expect("preferred lane");
++    let mut held: Vec<_> = (0..Q_PERIAPT_SDK_MAX_CALLS)
++        .map(|_| Admission::enter().expect("fill all lanes"))
++        .collect();
++    assert!(matches!(
++        Admission::enter(),
++        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
++    ));
++    assert!(ADMISSION_LANES
++        .iter()
++        .all(|lane| lane.0.load(Ordering::Acquire) == ADMISSION_LANE_CAPACITY));
++
++    let pos = held
++        .iter()
++        .position(|call| !std::ptr::eq(call.lane, preferred))
++        .expect("different lane");
++    let borrowed = held.swap_remove(pos);
++    let donor = borrowed.lane;
++    assert!(!std::ptr::eq(donor, preferred));
++    let (tx, rx) = std::sync::mpsc::channel();
++    let slow = ADMISSION_SLOW_LOCK.lock().expect("slow path");
++    let thaw = AdmissionThaw;
++    for lane in &ADMISSION_LANES {
++        lane.0.fetch_or(ADMISSION_FROZEN, Ordering::AcqRel);
++    }
++    let worker = std::thread::spawn(move || {
++        drop(borrowed);
++        let _ = tx.send(());
++    });
++    let released = rx.recv_timeout(std::time::Duration::from_secs(5));
++    let frozen_count = donor.0.load(Ordering::Acquire);
++    let total = active_calls();
++    drop(thaw);
++    drop(slow);
++    worker.join().expect("remote permit drop");
++    released.expect("release progresses while all lanes are frozen");
++    assert_eq!(
++        frozen_count,
++        ADMISSION_FROZEN | (ADMISSION_LANE_CAPACITY - 1)
++    );
++    assert_eq!(total, Q_PERIAPT_SDK_MAX_CALLS - 1);
++
++    let replacement = Admission::enter().expect("borrow only free permit");
++    assert!(std::ptr::eq(replacement.lane, donor));
++    assert!(matches!(
++        Admission::enter_slow(),
++        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
++    ));
++    drop(replacement);
++    drop(held);
++    assert!(ADMISSION_LANES
++        .iter()
++        .all(|lane| lane.0.load(Ordering::Acquire) == 0));
++}
+diff --git a/crates/q-periapt-ffi/src/sdk/tests.rs b/crates/q-periapt-ffi/src/sdk/tests.rs
+index 4629a068d..7760ad7b3 100644
+--- a/crates/q-periapt-ffi/src/sdk/tests.rs
++++ b/crates/q-periapt-ffi/src/sdk/tests.rs
+@@ -951,67 +951,6 @@ fn key_public_matches_sdk_on_odd_address_and_wipes_on_closed_rejection() {
+     check_export(Q_PERIAPT_ERR_CLOSED, &[0; sdk::PUBLIC_KEY_LEN]);
+ }
+ 
+-#[test]
+-fn frozen_lanes_preserve_a_remote_release_and_lend_the_last_permit() {
+-    let _tests = TESTS.lock().expect("serial test guard");
+-    assert_eq!(active_calls(), 0);
+-    let preferred = ADMISSION_LANES
+-        .get(preferred_lane())
+-        .expect("preferred lane");
+-    let mut held: Vec<_> = (0..Q_PERIAPT_SDK_MAX_CALLS)
+-        .map(|_| Admission::enter().expect("fill all lanes"))
+-        .collect();
+-    assert!(matches!(
+-        Admission::enter(),
+-        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
+-    ));
+-    assert!(ADMISSION_LANES
+-        .iter()
+-        .all(|lane| lane.0.load(Ordering::Acquire) == ADMISSION_LANE_CAPACITY));
+-
+-    let pos = held
+-        .iter()
+-        .position(|call| !std::ptr::eq(call.lane, preferred))
+-        .expect("different lane");
+-    let borrowed = held.swap_remove(pos);
+-    let donor = borrowed.lane;
+-    assert!(!std::ptr::eq(donor, preferred));
+-    let (tx, rx) = std::sync::mpsc::channel();
+-    let slow = ADMISSION_SLOW_LOCK.lock().expect("slow path");
+-    let thaw = AdmissionThaw;
+-    for lane in &ADMISSION_LANES {
+-        lane.0.fetch_or(ADMISSION_FROZEN, Ordering::AcqRel);
+-    }
+-    let worker = std::thread::spawn(move || {
+-        drop(borrowed);
+-        let _ = tx.send(());
+-    });
+-    let released = rx.recv_timeout(std::time::Duration::from_secs(5));
+-    let frozen_count = donor.0.load(Ordering::Acquire);
+-    let total = active_calls();
+-    drop(thaw);
+-    drop(slow);
+-    worker.join().expect("remote permit drop");
+-    released.expect("release progresses while all lanes are frozen");
+-    assert_eq!(
+-        frozen_count,
+-        ADMISSION_FROZEN | (ADMISSION_LANE_CAPACITY - 1)
+-    );
+-    assert_eq!(total, Q_PERIAPT_SDK_MAX_CALLS - 1);
+-
+-    let replacement = Admission::enter().expect("borrow only free permit");
+-    assert!(std::ptr::eq(replacement.lane, donor));
+-    assert!(matches!(
+-        Admission::enter_slow(),
+-        Err(Q_PERIAPT_ERR_RESOURCE_LIMIT)
+-    ));
+-    drop(replacement);
+-    drop(held);
+-    assert!(ADMISSION_LANES
+-        .iter()
+-        .all(|lane| lane.0.load(Ordering::Acquire) == 0));
+-}
+-
+ #[test]
+ fn migrating_permits_never_reject_the_remaining_call() {
+     let _tests = TESTS.lock().expect("serial test guard");
