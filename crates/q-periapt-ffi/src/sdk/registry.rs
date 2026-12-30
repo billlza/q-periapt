@@ -13,7 +13,7 @@ mod local;
 use super::{map_error, StatusResult, Q_PERIAPT_ERR_CLOSED, Q_PERIAPT_ERR_RESOURCE_LIMIT};
 use crate::Q_PERIAPT_ERR_INTERNAL;
 use q_periapt_sdk::{DerivedKey, HybridKey, PolicyUpdate, Runtime, SharedSecret};
-use std::sync::{Arc, Mutex, MutexGuard, RwLock, Weak};
+use std::sync::{Arc, RwLock, Weak};
 
 /// Cloning an entry clones a lease, never secret bytes. No backend call is made
 /// under the registry lock. Keys/secrets use shared reads and exclusive disposal.
@@ -240,8 +240,100 @@ impl<const N: usize> Table<N> {
     }
 }
 
+// Keep the raw mutex private. No path, including reservation rollback, may
+// expose a mutable table without also withdrawing publications on unwind.
+mod table_lock {
+    use super::{Registry, StatusResult, Table, Q_PERIAPT_ERR_INTERNAL};
+    use std::sync::{Mutex, MutexGuard};
+
+    pub(super) struct Locked<const N: usize>(Mutex<Table<N>>);
+
+    impl<const N: usize> Locked<N> {
+        pub(super) const fn new(table: Table<N>) -> Self {
+            Self(Mutex::new(table))
+        }
+        pub(super) fn is_poisoned(&self) -> bool {
+            self.0.is_poisoned()
+        }
+    }
+
+    pub(super) struct Guard<'a, const N: usize> {
+        table: MutexGuard<'a, Table<N>>,
+        #[cfg(all(
+            any(target_os = "linux", windows),
+            target_pointer_width = "64",
+            target_has_atomic = "64"
+        ))]
+        tags: &'a [super::local::Tags; 16],
+    }
+    impl<const N: usize> std::ops::Deref for Guard<'_, N> {
+        type Target = Table<N>;
+        fn deref(&self) -> &Self::Target {
+            &self.table
+        }
+    }
+    impl<const N: usize> std::ops::DerefMut for Guard<'_, N> {
+        fn deref_mut(&mut self) -> &mut Self::Target {
+            &mut self.table
+        }
+    }
+
+    #[cfg(all(
+        any(target_os = "linux", windows),
+        target_pointer_width = "64",
+        target_has_atomic = "64"
+    ))]
+    impl<const N: usize> Drop for Guard<'_, N> {
+        fn drop(&mut self) {
+            // The mutex still excludes publication until after this drop.
+            // Every publisher needs an unpoisoned guard. Rollback during an
+            // existing unwind can conservatively evict hints as well.
+            if std::thread::panicking() {
+                for tags in self.tags {
+                    tags.publish(&[(0, 0); 2]);
+                }
+            }
+        }
+    }
+
+    impl<const N: usize> Registry<N> {
+        fn guarded<'a>(&'a self, table: MutexGuard<'a, Table<N>>) -> Guard<'a, N> {
+            Guard {
+                table,
+                #[cfg(all(
+                    any(target_os = "linux", windows),
+                    target_pointer_width = "64",
+                    target_has_atomic = "64"
+                ))]
+                tags: &self.tags,
+            }
+        }
+        pub(super) fn lock(&self) -> StatusResult<Guard<'_, N>> {
+            let table = self.table.0.lock().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
+            Ok(self.guarded(table))
+        }
+        #[cfg(test)]
+        pub(super) fn try_table(&self) -> StatusResult<Guard<'_, N>> {
+            let table = self
+                .table
+                .0
+                .try_lock()
+                .map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
+            Ok(self.guarded(table))
+        }
+        pub(super) fn disposal_lock(&self) -> Guard<'_, N> {
+            self.guarded(
+                self.table
+                    .0
+                    .lock()
+                    .unwrap_or_else(std::sync::PoisonError::into_inner),
+            )
+        }
+    }
+}
+
 pub(super) struct Registry<const N: usize> {
-    table: Mutex<Table<N>>,
+    table: table_lock::Locked<N>,
     #[cfg(all(
         any(target_os = "linux", windows),
         target_pointer_width = "64",
@@ -271,7 +363,7 @@ impl<const N: usize> Registry<N> {
             ))]
             tags: [const { local::Tags::new() }; 16],
             key_cache: [const { KeyCacheBucket(super::HotLock::new([None, None])) }; 16],
-            table: Mutex::new(Table {
+            table: table_lock::Locked::new(Table {
                 key_owners: [[(0, 0); 2]; 16],
                 next: 1,
                 search: 0,
@@ -282,9 +374,6 @@ impl<const N: usize> Registry<N> {
                 slots: [const { Slot::Vacant }; N],
             }),
         }
-    }
-    fn lock(&self) -> StatusResult<MutexGuard<'_, Table<N>>> {
-        self.table.lock().map_err(|_| Q_PERIAPT_ERR_INTERNAL)
     }
     pub(super) fn reserve(&self, parent: u64) -> StatusResult<Reservation<'_, N>> {
         let mut table = self.lock()?;
@@ -479,11 +568,10 @@ impl<const N: usize> Registry<N> {
         // A tag checks the current publication. The
         // full ID and the originating bucket must match before an upgrade.
         let valid = |index: usize| {
-            !self.table.is_poisoned()
-                && self
-                    .key_cache
-                    .get(index)
-                    .is_some_and(|bucket| !bucket.0.is_poisoned())
+            // The table guard clears all tags before the mutex can poison.
+            self.key_cache
+                .get(index)
+                .is_some_and(|bucket| !bucket.0.is_poisoned())
                 && self
                     .tags
                     .get(index)
@@ -554,8 +642,14 @@ impl<const N: usize> Registry<N> {
 
     #[cfg(any(target_os = "macos", target_os = "linux", windows))]
     // Keep the sharded slow lookup out of the independent reader's frame.
-    #[cfg_attr(all(target_os = "linux", target_arch = "aarch64"), inline(never))]
-    #[cfg_attr(not(all(target_os = "linux", target_arch = "aarch64")), inline(always))]
+    #[cfg_attr(
+        any(windows, all(target_os = "linux", target_arch = "aarch64")),
+        inline(never)
+    )]
+    #[cfg_attr(
+        not(any(windows, all(target_os = "linux", target_arch = "aarch64"))),
+        inline(always)
+    )]
     fn public_read_miss(&self, handle: u64) -> StatusResult<Arc<RwLock<HybridKey>>> {
         let index = Self::key_bucket(handle);
         #[cfg(all(
@@ -963,10 +1057,7 @@ impl<const N: usize> Drop for Reservation<'_, N> {
         }
         // Recover a poisoned lock only for disposal. The poison bit remains,
         // so future public operations fail explicitly with ERR_INTERNAL.
-        let mut table = match self.registry.table.lock() {
-            Ok(table) => table,
-            Err(poisoned) => poisoned.into_inner(),
-        };
+        let mut table = self.registry.disposal_lock();
         if !matches!(table.slots.get(self.index), Some(Slot::Pending { id, .. }) if *id == self.id)
         {
             return;

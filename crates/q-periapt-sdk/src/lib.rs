@@ -347,10 +347,10 @@ impl Runtime {
         rng(seed.as_mut_bytes())?;
         rng(traditional.as_mut_bytes())?;
         let pq = MlKem768::prepare(seed.as_bytes())?;
-        let public = PublicKey {
-            pq: *pq.encapsulation_key(),
-            traditional: X25519::public_key(traditional.as_bytes()),
-        };
+        let public = PublicKey::from_parts(
+            pq.encapsulation_key(),
+            &X25519::public_key(traditional.as_bytes()),
+        );
         Ok(HybridKey {
             material: Some(KeyMaterial {
                 pq,
@@ -388,9 +388,10 @@ impl Runtime {
             pq: [0; ML_KEM_768_CT_LEN],
             traditional: [0; 32],
         };
+        let (pq, traditional) = peer.as_wire_parts();
         let secret = self.state.kem()?.encapsulate(
-            &peer.pq,
-            &peer.traditional,
+            pq,
+            traditional,
             context,
             coins.as_bytes(),
             scalar.as_bytes(),
@@ -418,6 +419,9 @@ impl Drop for KeyLease {
         self.0.keys.fetch_sub(1, Ordering::AcqRel);
     }
 }
+// Separate the Arc counters, the reader lock and the start of the
+// material when a Linux ARM64 consumer stores an Arc<RwLock<HybridKey>>.
+#[cfg_attr(all(target_os = "linux", target_arch = "aarch64"), repr(align(64)))]
 struct KeyMaterial {
     pq: PreparedMlKem768Key,
     traditional: Box<ZeroizingBytes<32>>,
@@ -455,7 +459,7 @@ impl HybridKey {
             PqCiphertext::new(&ciphertext.pq),
             TradSecretKey::new(material.traditional.as_bytes()),
             TradCiphertext::new(&ciphertext.traditional),
-            TradPublicKey::new(&material.public.traditional),
+            TradPublicKey::new(material.public.as_wire_parts().1),
             application_context,
         )?;
         Ok(SharedSecret {
@@ -481,46 +485,51 @@ fn check_context(context: &[u8]) -> Result<(), Error> {
 /// Public hybrid encapsulation key. Parsing checks framing; KEM operations check validity.
 #[derive(Clone)]
 pub struct PublicKey {
-    pq: [u8; ML_KEM_768_PK_LEN],
-    traditional: [u8; 32],
+    wire: [u8; PUBLIC_KEY_LEN],
 }
 impl PublicKey {
+    fn from_parts(pq: &[u8; ML_KEM_768_PK_LEN], traditional: &[u8; 32]) -> Self {
+        let mut wire = [0; PUBLIC_KEY_LEN];
+        let (prefix, suffix) = wire.split_at_mut(ML_KEM_768_PK_LEN);
+        prefix.copy_from_slice(pq);
+        suffix.copy_from_slice(traditional);
+        Self { wire }
+    }
+
     /// Decode exactly 1216 public bytes.
     pub fn from_bytes(bytes: &[u8]) -> Result<Self, Error> {
-        if bytes.len() != PUBLIC_KEY_LEN {
-            return Err(Error::InvalidLength);
-        }
-        let (pq, traditional) = bytes.split_at(ML_KEM_768_PK_LEN);
         Ok(Self {
-            pq: pq.try_into().map_err(|_| Error::InvalidLength)?,
-            traditional: traditional.try_into().map_err(|_| Error::InvalidLength)?,
+            wire: bytes.try_into().map_err(|_| Error::InvalidLength)?,
         })
     }
-    /// Borrow the ML-KEM and traditional public bytes in canonical wire order.
-    ///
-    /// Concatenating the two parts yields exactly the encoding returned by
-    /// [`Self::to_bytes`]. The arrays need not be adjacent in memory.
+
+    /// Borrow the canonical ML-KEM-768 and X25519 public bytes as one array.
+    #[must_use]
+    #[inline]
+    pub fn as_wire_bytes(&self) -> &[u8; PUBLIC_KEY_LEN] {
+        &self.wire
+    }
+
+    /// Borrow the two components of [`Self::as_wire_bytes`] in canonical wire order.
     #[must_use]
     #[inline]
     pub fn as_wire_parts(&self) -> (&[u8; ML_KEM_768_PK_LEN], &[u8; 32]) {
-        (&self.pq, &self.traditional)
+        // The fixed-size array contains both complete components for every key.
+        const _: () = assert!(PUBLIC_KEY_LEN == ML_KEM_768_PK_LEN + 32);
+        (
+            self.wire.first_chunk().expect("fixed ML-KEM prefix"),
+            self.wire.last_chunk().expect("fixed X25519 suffix"),
+        )
     }
 
     /// Encode public bytes; this never exports a private key.
     pub fn to_bytes(&self) -> [u8; PUBLIC_KEY_LEN] {
-        let mut bytes = [0; PUBLIC_KEY_LEN];
-        let (pq, traditional) = bytes.split_at_mut(ML_KEM_768_PK_LEN);
-        pq.copy_from_slice(&self.pq);
-        traditional.copy_from_slice(&self.traditional);
-        bytes
+        self.wire
     }
 
     /// Encode canonical public bytes directly into a newly owned vector.
     pub fn to_vec(&self) -> Vec<u8> {
-        let mut out = Vec::with_capacity(PUBLIC_KEY_LEN);
-        out.extend_from_slice(&self.pq);
-        out.extend_from_slice(&self.traditional);
-        out
+        self.wire.to_vec()
     }
 }
 

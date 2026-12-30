@@ -807,10 +807,8 @@ pub unsafe extern "C" fn q_periapt_sdk_key_generate(handle: u64, out_key: *mut u
 #[no_mangle]
 pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptOutput) -> i32 {
     // SAFETY: the caller supplies writable storage. execute_with_mode checks
-    // the entire range before invoking the closure. The length check below
-    // partitions that range into disjoint, exhaustive spans, so the offset
-    // cannot wrap. Both writes use OutBuf without borrowing or reading the
-    // potentially uninitialized destination.
+    // the entire range before invoking the closure. The single OutBuf write
+    // initializes it without reading or borrowing the destination.
     let status = unsafe {
         execute_with_mode(
             [],
@@ -823,21 +821,7 @@ pub unsafe extern "C" fn q_periapt_sdk_key_public(handle: u64, output: QPeriaptO
                 let key = owner_registry().key(handle)?;
                 let key = key.read().map_err(|_| Q_PERIAPT_ERR_INTERNAL)?;
                 let public_key = key.public_key().map_err(map_error)?;
-                let (pq, traditional) = public_key.as_wire_parts();
-                if pq.len().checked_add(traditional.len()) != Some(output.len) {
-                    return Err(Q_PERIAPT_ERR_INTERNAL);
-                }
-
-                let prefix = QPeriaptOutput {
-                    data: output.data,
-                    len: pq.len(),
-                };
-                let suffix = QPeriaptOutput {
-                    data: output.data.wrapping_add(pq.len()),
-                    len: traditional.len(),
-                };
-                write(prefix, pq)?;
-                write(suffix, traditional)
+                write(output, public_key.as_wire_bytes())
             },
         )
     };
@@ -1193,9 +1177,9 @@ mod progress {
     const ACTIVE: usize = 0x7f;
     const EPOCH: usize = 1 << 7;
     const _: () = assert!(super::Q_PERIAPT_SDK_MAX_CALLS <= ACTIVE);
-    const INTERVAL: usize = 32_768;
+    // Two ticks per read make the u16 counter wrap every 32,768 reads.
+    const TICKS: u16 = 2;
     const COOLDOWN: u8 = 3;
-    const _: () = assert!(INTERVAL.is_power_of_two());
     #[repr(align(128))]
     struct Aligned(AtomicUsize);
     // Racing or wrapped samples can only change a scheduling hint.
@@ -1254,7 +1238,7 @@ mod progress {
         )
     }
     thread_local! {
-        static READS: Cell<usize> = const { Cell::new(0) };
+        static READS: Cell<u16> = const { Cell::new(0) };
         static SAMPLE: Cell<Sample> = const {
             Cell::new(Sample { previous: None, yielded: false, skip: 0 })
         };
@@ -1264,7 +1248,7 @@ mod progress {
     pub(super) fn after_public_read() {
         let due = READS
             .try_with(|reads| {
-                let n = (reads.get() + 1) & (INTERVAL - 1);
+                let n = reads.get().wrapping_add(TICKS);
                 reads.set(n);
                 n == 0
             })
@@ -1293,6 +1277,18 @@ mod progress {
     #[cfg(test)]
     mod tests {
         use super::*;
+        #[test]
+        fn sampling_period_is_unchanged() {
+            READS.with(|reads| {
+                reads.set(0);
+                for _ in 1..32_768 {
+                    after_public_read();
+                }
+                assert_eq!(reads.get(), u16::MAX - 1);
+                after_public_read();
+                assert_eq!(reads.get(), 0);
+            });
+        }
         #[test]
         fn sampling_and_cooldown() {
             let active = EPOCH + 1;

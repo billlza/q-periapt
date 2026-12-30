@@ -52,7 +52,7 @@ fn child_drain_allows_explicit_close_and_slot_reuse_while_a_lease_is_held() {
         // the actual detach, when the closer is about to wait for our lease.
         let deadline = Instant::now() + Duration::from_secs(5);
         loop {
-            if let Ok(table) = registry.table.try_lock() {
+            if let Ok(table) = registry.try_table() {
                 if !table
                     .slots
                     .iter()
@@ -565,7 +565,7 @@ fn closing_a_sharded_key_invalidates_every_copy_before_disposal() {
             let closer = scope.spawn(|| registry.close(victim));
             let deadline = Instant::now() + Duration::from_secs(5);
             loop {
-                if let Ok(table) = registry.table.try_lock() {
+                if let Ok(table) = registry.try_table() {
                     if table.live_index(id).is_none() {
                         break;
                     }
@@ -680,7 +680,7 @@ fn streaming_public_reads_recheck_evicted_keys_and_revoked_owners() {
             let closer = scope.spawn(|| registry.close(victim));
             let deadline = Instant::now() + Duration::from_secs(5);
             loop {
-                if let Ok(table) = registry.table.try_lock() {
+                if let Ok(table) = registry.try_table() {
                     let detached = if cascade { first } else { stale };
                     if table.live_index(detached).is_none() {
                         assert_eq!(table.live_index(stale).is_some(), cascade);
@@ -951,7 +951,7 @@ mod local_leases {
                             let closer = inner.spawn(|| registry.close(victim));
                             let deadline = Instant::now() + Duration::from_secs(5);
                             loop {
-                                if let Ok(table) = registry.table.try_lock() {
+                                if let Ok(table) = registry.try_table() {
                                     if table.live_index(detached).is_none() {
                                         assert_eq!(table.live_index(id).is_some(), cascade);
                                         break;
@@ -1056,4 +1056,38 @@ fn a_busy_public_read_rechecks_close_during_the_table_only_window() {
         reader.join().expect("finish reader");
     });
     assert_eq!(Arc::strong_count(&key), 1);
+}
+
+#[cfg(all(
+    any(target_os = "linux", windows),
+    target_pointer_width = "64",
+    target_has_atomic = "64"
+))]
+#[test]
+fn table_unwind_revokes_both_ways_in_every_bucket_before_disposal() {
+    let registry = Registry::<4>::new();
+    let rt = runtime();
+    let parent = publish(&registry, 0, Object::Runtime(rt.clone()));
+    let key = || Object::Key(Arc::new(RwLock::new(rt.generate_key().expect("key"))));
+    let a = publish(&registry, parent, key());
+    let b = publish(&registry, parent, key());
+    let pending = registry.reserve(parent).expect("pending");
+    for (index, tags) in registry.tags.iter().enumerate() {
+        drop(registry.fill_checked(a, index).expect("first"));
+        drop(registry.fill_checked(b, index).expect("second"));
+        assert!(tags.contains(a) && tags.contains(b));
+    }
+    let failure = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let _guard = registry.lock().expect("table");
+        std::panic::resume_unwind(Box::new("table failure"));
+    }));
+    assert!(failure.is_err());
+    assert!(registry.table.is_poisoned());
+    assert!(registry
+        .tags
+        .iter()
+        .all(|tags| !tags.contains(a) && !tags.contains(b)));
+    drop(pending);
+    assert!(matches!(registry.key(a), Err(Q_PERIAPT_ERR_INTERNAL)));
+    assert!(matches!(registry.key(b), Err(Q_PERIAPT_ERR_INTERNAL)));
 }

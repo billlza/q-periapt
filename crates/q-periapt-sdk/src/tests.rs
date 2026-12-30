@@ -1279,6 +1279,18 @@ fn public_key_wire_parts_match_canonical_encoding_at_1184() {
     // The four bytes straddling it are 9e 9f | a0 a1.
     let (expected_pq, expected_traditional) = canonical.split_at(1184);
     let (pq, traditional) = key.as_wire_parts();
+    let borrowed = key.as_wire_bytes();
+    assert_eq!(borrowed, &wire);
+    assert_eq!(std::mem::size_of::<PublicKey>(), PUBLIC_KEY_LEN);
+    assert!(std::ptr::eq(pq.as_ptr(), borrowed.as_ptr()));
+    assert!(std::ptr::eq(
+        traditional.as_ptr(),
+        borrowed.as_ptr().wrapping_add(1184)
+    ));
+    assert_eq!(
+        PublicKey::from_parts(pq, traditional).as_wire_bytes(),
+        borrowed
+    );
     assert_eq!(pq.as_slice(), expected_pq);
     assert_eq!(traditional.as_slice(), expected_traditional);
     assert!(pq.ends_with(&[0x9e, 0x9f]));
