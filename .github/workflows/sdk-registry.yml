@@ -105,25 +105,39 @@ jobs:
           from pathlib import Path
           import csv, statistics as st
           p=Path("registry-results");N=32
+          fields='layout children repeats generate_ns parent_close_ns child_close_ns public_reads public_ns'.split()
+          expected=[
+              ('dense',0,16,0), ('dense',1,16,16*2048), ('dense',2,16,0),
+              ('dense',16,1,0), ('dense',128,1,2048), ('dense',512,1,0),
+              ('dense',1023,1,2048), ('sparse',1,16,0),
+              ('refill',128,1,8192), ('refill',1023,1,8192), ('mixed',1023,1,8192),
+              ('churn',1023,1,8192),
+          ]
           blocks=[]
           for k in range(N):
               order='ABBA' if k%2==0 else 'BAAB'
               group=[]
               for i,side in enumerate(order):
                   with (p/f'{k}-{i}-{side}.tsv').open() as f:
-                      rows=list(csv.DictReader(f,delimiter='\t'))
-                  assert len(rows)==8 and [int(x["children"]) for x in rows]==[0,1,2,16,128,512,1023,1]
+                      reader=csv.DictReader(f,delimiter='\t')
+                      assert reader.fieldnames==fields
+                      rows=list(reader)
+                  assert len(rows)==len(expected)
                   case={}
-                  for r in rows:
-                      n=int(r['children'])
-                      assert int(r['repeats'])==(16 if n<=2 else 1)
-                      assert int(r['public_reads'])==(2048*int(r['repeats']) if r['layout']=='dense' and n in (1,128,1023) else 0)
-                      for m in ('parent_close_ns','child_close_ns','generate_ns','public_ns'):
+                  for r,(layout,n,repeats,reads) in zip(rows,expected):
+                      assert None not in r
+                      assert (r['layout'],r['children'],r['repeats'],r['public_reads'])==(
+                          layout,str(n),str(repeats),str(reads))
+                      parent=repeats if layout in ('dense','sparse') else 0
+                      batch=repeats if layout=='dense' and n else 0
+                      for m,count in (('parent_close_ns',parent),('child_close_ns',batch),
+                                      ('generate_ns',batch),('public_ns',reads)):
                           val=int(r[m])
-                          if m=='public_ns' and not int(r['public_reads']):continue
-                          if m in ('child_close_ns','generate_ns') and (n==0 or r['layout']=='sparse'):continue
-                          assert val>0
-                          case[(r['layout'],n,m)]=val/int(r['public_reads'] if m=='public_ns' else r['repeats'])
+                          if count:
+                              assert val>0
+                              case[(layout,n,m)]=val/count
+                          else:
+                              assert val==0
                   group.append(case)
               blocks.append([group[i] for i in ([0,3,1,2] if k%2==0 else [1,2,0,3])])
           med=st.median

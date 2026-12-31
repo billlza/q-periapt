@@ -131,6 +131,105 @@ fn fragmented_reservations_preserve_slot_order_and_exact_handle_identity() {
 }
 
 #[test]
+fn interior_and_scattered_refills_have_direct_slot_hints() {
+    let registry = Registry::<1024>::new();
+    let owner = runtime();
+    let parent = publish(&registry, 0, Object::Runtime(owner.clone()));
+    // Detach without disposal so the layout can share one test key lease.
+    let key = Object::Key(Arc::new(RwLock::new(owner.generate_key().expect("key"))));
+    let add = || publish(&registry, parent, key.clone());
+    let mut keys = std::array::from_fn::<_, 1023, _>(|_| add());
+
+    // One middle hole, then every other child including the tail.
+    for (start, stride) in [(511, 1024), (0, 2)] {
+        for &id in keys.iter().skip(start).step_by(stride) {
+            registry.take(id).expect("detach");
+        }
+        for id in keys.iter_mut().skip(start).step_by(stride) {
+            let stale = *id;
+            *id = add();
+            assert!(matches!(registry.key(stale), Err(Q_PERIAPT_ERR_CLOSED)));
+            assert!(registry.key(*id).is_ok());
+        }
+        let table = registry.lock().expect("table");
+        assert_eq!(table.run_base, parent);
+        for (i, &id) in keys.iter().enumerate() {
+            if id > 1024 {
+                // Inspect the actual hint: a successful fallback scan is not proof.
+                let bucket = usize::try_from(id % 1024).expect("bucket");
+                assert_eq!(
+                    table.hints.get(bucket).copied().map(usize::from),
+                    Some(i + 1)
+                );
+            }
+            assert_eq!(table.live_index(id), Some(i + 1));
+        }
+    }
+}
+
+#[test]
+fn hint_misses_and_collisions_preserve_full_handle_identity() {
+    assert!(matches!(
+        Registry::<0>::new().get(1),
+        Err(Q_PERIAPT_ERR_CLOSED)
+    ));
+    let registry = Registry::<2>::new();
+    let object = Object::Runtime(runtime());
+    let add = || publish(&registry, 0, object.clone());
+    let stale = add();
+    // All three IDs share both their bucket and their low 32 bits.
+    registry.lock().expect("table").next = stale + (1_u64 << 32);
+    let survivor = add();
+    registry.take(stale).expect("detach");
+    registry.lock().expect("table").next = survivor + (1_u64 << 32);
+    let reused = add();
+    let mut table = registry.lock().expect("table");
+    assert_eq!(table.hints.get(1), Some(&0));
+    assert_eq!(table.live_index(stale), None);
+    assert_eq!(table.live_index(survivor), Some(1));
+    assert_eq!(table.live_index(reused), Some(0));
+    table.hints.fill(u16::MAX);
+    assert_eq!(table.live_index(reused), Some(0));
+}
+
+#[test]
+fn tail_prediction_survives_complete_hint_eviction() {
+    let registry = Registry::<1024>::new();
+    let owner = runtime();
+    let parent = publish(&registry, 0, Object::Runtime(owner.clone()));
+    let make_key = || Object::Key(Arc::new(RwLock::new(owner.generate_key().expect("key"))));
+    let temporary = publish(&registry, parent, make_key());
+    registry.close(temporary).expect("close temporary");
+
+    // Detach without disposal so the remaining slots can share one lease.
+    let key = make_key();
+    let add = || publish(&registry, parent, key.clone());
+    let stale = add();
+    for _ in 0..1021 {
+        add();
+    }
+    let tail = add();
+    let mut first = stale;
+    for _ in 0..1024 {
+        registry.take(first).expect("detach first");
+        first = add();
+    }
+    assert_eq!(
+        (parent, temporary, stale, tail, first),
+        (1, 2, 3, 1025, 2049)
+    );
+    assert!(registry.key(tail).is_ok());
+    assert!(matches!(registry.key(stale), Err(Q_PERIAPT_ERR_CLOSED)));
+
+    let table = registry.lock().expect("table");
+    assert_eq!((table.run_base, table.tail_base, table.end), (1, 2, 1024));
+    assert!(table.hints.iter().all(|&hint| hint == 1));
+    // Exercise the production prediction directly, without the fallback scan.
+    assert_eq!(table.tail_live_index(tail, &table.slots), Some(1023));
+    assert_eq!(table.tail_live_index(stale, &table.slots), None);
+}
+
+#[test]
 fn allocation_and_lookup_match_a_linear_scan_through_mixed_churn() {
     let registry = Registry::<17>::new();
     let owner = runtime();
