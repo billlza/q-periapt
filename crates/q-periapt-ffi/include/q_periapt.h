@@ -623,6 +623,10 @@ typedef struct {
     uint32_t max_in_flight;
 } QPeriaptRecoverableStoreOptions;
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 /**
  * Return the C ABI version implemented by this library. Consumers should compare this against
  * [`Q_PERIAPT_ABI_VERSION`] at startup before trusting any length constants or entry points.
@@ -1234,5 +1238,9 @@ int32_t q_periapt_sdk_runtime_recover_authority(uint64_t handle,
                                                 QPeriaptInput signature,
                                                 uint64_t *out_runtime,
                                                 uint32_t *out_outcome);
+
+#ifdef __cplusplus
+}  // extern "C"
+#endif  // __cplusplus
 
 #endif  /* Q_PERIAPT_ABI2_H */

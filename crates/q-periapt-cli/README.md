@@ -47,6 +47,16 @@ resolves to the input lockfile, including through a symbolic link. Shell
 redirection opens its target before the CLI starts, so never redirect stdout
 to the input file.
 
+Use one writer per report path. Give parallel jobs separate output files and
+check their exit codes before publishing a result. On Windows, a reader may
+temporarily fail to open the report during replacement. A handle that denies
+delete sharing can block publication even when it allows reads and writes.
+Close that handle before retrying the command.
+
+The Windows scanner and report tests require permission to create both file
+and directory symlinks. Error 1314 during setup means the runner lacks that
+permission. Run the tests on a host that permits symlink creation.
+
 The lockfile inventory includes legacy root records and workspace packages. To
 identify the application described by the SBOM, pass its name with `--subject`.
 A lockfile alone does not identify a workspace's application. A component's

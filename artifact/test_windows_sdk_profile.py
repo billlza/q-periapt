@@ -263,9 +263,19 @@ class WindowsSDKProfileTests(unittest.TestCase):
         script = (self.repository / "artifact/windows-package.ps1").read_text(encoding="utf-8")
         for target in ("dynamic-smoke", "static-smoke", "sdk-${linkage}-smoke"):
             self.assertIn(f"target_compile_options({target} PRIVATE /W4 /WX /utf-8)", script)
+        option = "QPERIAPT_ABI2_MANUAL_MSVC_CHARSET"
+        self.assertIn('set(_QPERIAPT_ABI2_UTF8 "$<$<AND:$<COMPILE_LANG_AND_ID:C,MSVC>,'
+                      f'$<NOT:$<BOOL:$<TARGET_PROPERTY:{option}>>>>:/utf-8>")', script)
         for target in ("qperiapt", "qperiapt_static"):
             properties = script.split(f"set_target_properties(QPeriaptABI2::{target} PROPERTIES", 1)[1].split("endif()", 1)[0]
-            self.assertIn('INTERFACE_COMPILE_OPTIONS "$<$<COMPILE_LANG_AND_ID:C,MSVC>:/utf-8>"', properties)
+            self.assertIn('INTERFACE_COMPILE_OPTIONS "${_QPERIAPT_ABI2_UTF8}"', properties)
+        # The native compile probes check byte counts on both imported targets.
+        for check in ("foreach(lib IN ITEMS qperiapt qperiapt_static)",
+                      f"PROPERTY {option} ON", "/source-charset:.936 /execution-charset:.936",
+                      "sizeof(text) == 5", "sizeof(text) == 7"):
+            self.assertIn(check, script)
+        guide = (self.repository / "docs/SDK_WINDOWS_PACKAGE.md").read_text(encoding="utf-8")
+        self.assertIn(f"PROPERTY {option} ON", guide)
 
     def test_sdk_producer_and_archive_verifier_select_profile_and_same_library_names(self):
         script = (self.repository / "artifact/windows-package.ps1").read_text()

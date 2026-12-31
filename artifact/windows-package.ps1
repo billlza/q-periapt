@@ -1427,6 +1427,20 @@ function Assert-NativePackage {
         -ConsumerRoot $ConsumerRoot
 
     if ($Profile -eq "sdk-021") {
+        # The published 0.2.1 header still requires a caller-side extern "C".
+        # Exercise direct C++ inclusion on newly built packages only.
+        if ($Mode -eq "Build") {
+            $cppSource = Join-Path $ConsumerRoot "sdk-direct.cpp"
+            Write-Utf8File -Path $cppSource -Content @'
+#include <q_periapt.h>
+#include <cstring>
+int main() {
+    const char *version = q_periapt_version();
+    return q_periapt_abi_version() != Q_PERIAPT_ABI_VERSION ||
+           !version || std::strcmp(version, "@VERSION@") != 0;
+}
+'@.Replace("@VERSION@", $Version)
+        }
         foreach ($linkage in @("dynamic", "static")) {
             $sdkExe = Join-Path $ConsumerRoot "sdk-$linkage-smoke.exe"
             $sdkLibrary = if ($linkage -eq "dynamic") { $importLibrary } else { $staticLibrary }
@@ -1449,6 +1463,22 @@ function Assert-NativePackage {
             $sdkDependencies = (Invoke-Captured -FilePath $Dumpbin -Arguments @("/nologo", "/dependents", $sdkExe)).Stdout
             if (($linkage -eq "static") -and ($sdkDependencies -match '(?i)q_periapt_ffi_abi2\.dll')) {
                 throw "static SDK consumer unexpectedly depends on q_periapt_ffi_abi2.dll"
+            }
+            if ($Mode -eq "Build") {
+                $cppExe = Join-Path $ConsumerRoot "sdk-$linkage-direct.exe"
+                $cppArguments = @(
+                    "/nologo", "/std:c++17", "/W4", "/WX", "/utf-8", "/MD",
+                    $cppSource, "/I$Extracted\include\qperiapt\abi2",
+                    "/Fe:$cppExe", "/Fo:$ConsumerRoot\sdk-$linkage-direct.obj",
+                    "/link", "/WX", $sdkLibrary
+                )
+                if ($linkage -eq "static") { $cppArguments += $NativeStaticLibraries }
+                Invoke-Checked -FilePath $Cl -Arguments $cppArguments
+                $cppImports = (Invoke-Captured -FilePath $Dumpbin -Arguments @("/nologo", "/dependents", $cppExe)).Stdout
+                if (($cppImports -match '(?i)q_periapt_ffi_abi2\.dll') -ne ($linkage -eq "dynamic")) {
+                    throw "unexpected C++ SDK dependency for $linkage linkage"
+                }
+                Invoke-Checked -FilePath $cppExe -Arguments @()
             }
         }
     }
@@ -1516,6 +1546,40 @@ foreach(linkage IN ITEMS dynamic static)
   add_test(NAME sdk-${linkage}-smoke COMMAND sdk-${linkage}-smoke)
 endforeach()
 '@
+        if ($Mode -eq "Build") {
+            # Historical packages lack this property. Check new imports only.
+            $cmakeLists += @'
+
+# U+4E2D U+6587, encoded as UTF-8 with a source BOM and as raw GBK.
+string(ASCII 239 187 191 bom)
+string(ASCII 228 184 173 230 150 135 utf8)
+string(ASCII 214 208 206 196 gbk)
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/default.c" "${bom}const char text[] = \"${utf8}\";\n"
+  "typedef char check_utf8[(sizeof(text) == 7) ? 1 : -1];\n")
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/manual.c" "const char text[] = \"${gbk}\";\n"
+  "typedef char check_gbk[(sizeof(text) == 5) ? 1 : -1];\n")
+set_property(SOURCE "${CMAKE_CURRENT_BINARY_DIR}/manual.c" APPEND PROPERTY COMPILE_OPTIONS
+  /source-charset:.936 /execution-charset:.936)
+file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/bridge.c" [=[
+#include <q_periapt.h>
+int check_abi(void) { return q_periapt_abi_version() == 2; }
+]=])
+set_property(SOURCE "${CMAKE_CURRENT_BINARY_DIR}/bridge.c" APPEND PROPERTY COMPILE_OPTIONS /utf-8)
+foreach(lib IN ITEMS qperiapt qperiapt_static)
+  foreach(mode IN ITEMS default manual)
+    set(probe "${lib}-${mode}-encoding")
+    add_library(${probe} OBJECT "${CMAKE_CURRENT_BINARY_DIR}/${mode}.c")
+    target_compile_features(${probe} PRIVATE c_std_11)
+    target_compile_options(${probe} PRIVATE /W4 /WX)
+    target_link_libraries(${probe} PRIVATE QPeriaptABI2::${lib})
+    if(mode STREQUAL "manual")
+      set_property(TARGET ${probe} PROPERTY QPERIAPT_ABI2_MANUAL_MSVC_CHARSET ON)
+      target_sources(${probe} PRIVATE "${CMAKE_CURRENT_BINARY_DIR}/bridge.c")
+    endif()
+  endforeach()
+endforeach()
+'@
+        }
     }
     Write-Utf8File -Path (Join-Path $cmakeSource "CMakeLists.txt") -Content $cmakeLists
     Invoke-Checked -FilePath "cmake.exe" -Arguments @(
@@ -2175,23 +2239,26 @@ foreach(_required IN ITEMS
     message(FATAL_ERROR "QPeriapt ABI2 package file is missing: ${_required}")
   endif()
 endforeach()
+# The unqualified TARGET_PROPERTY is read on the consuming target.
+set(_QPERIAPT_ABI2_UTF8 "$<$<AND:$<COMPILE_LANG_AND_ID:C,MSVC>,$<NOT:$<BOOL:$<TARGET_PROPERTY:QPERIAPT_ABI2_MANUAL_MSVC_CHARSET>>>>:/utf-8>")
 if(NOT TARGET QPeriaptABI2::qperiapt)
   add_library(QPeriaptABI2::qperiapt SHARED IMPORTED)
   set_target_properties(QPeriaptABI2::qperiapt PROPERTIES
     IMPORTED_LOCATION "${QPeriaptABI2_LIBRARY}"
     IMPORTED_IMPLIB "${QPeriaptABI2_IMPORT_LIBRARY}"
-    INTERFACE_COMPILE_OPTIONS "$<$<COMPILE_LANG_AND_ID:C,MSVC>:/utf-8>"
+    INTERFACE_COMPILE_OPTIONS "${_QPERIAPT_ABI2_UTF8}"
     INTERFACE_INCLUDE_DIRECTORIES "${QPeriaptABI2_INCLUDE_DIR}")
 endif()
 if(NOT TARGET QPeriaptABI2::qperiapt_static)
   add_library(QPeriaptABI2::qperiapt_static STATIC IMPORTED)
   set_target_properties(QPeriaptABI2::qperiapt_static PROPERTIES
     IMPORTED_LOCATION "${QPeriaptABI2_STATIC_LIBRARY}"
-    INTERFACE_COMPILE_OPTIONS "$<$<COMPILE_LANG_AND_ID:C,MSVC>:/utf-8>"
+    INTERFACE_COMPILE_OPTIONS "${_QPERIAPT_ABI2_UTF8}"
     INTERFACE_INCLUDE_DIRECTORIES "${QPeriaptABI2_INCLUDE_DIR}")
   set_property(TARGET QPeriaptABI2::qperiapt_static APPEND PROPERTY
     INTERFACE_LINK_LIBRARIES ${_QPERIAPT_ABI2_STATIC_NATIVE_LIBS})
 endif()
+unset(_QPERIAPT_ABI2_UTF8)
 '@
 $config = $configTemplate.Replace("@VERSION@", $Version).Replace("@NATIVE_LIBS@", $nativeCmake)
 Write-Utf8File -Path (Join-Path $PackageRoot "lib/cmake/QPeriaptABI2/QPeriaptABI2Config.cmake") -Content $config
@@ -2220,7 +2287,10 @@ Use `find_package(QPeriaptABI2 2.0.0 EXACT CONFIG REQUIRED)` and link either
 `QPeriaptABI2::qperiapt` or `QPeriaptABI2::qperiapt_static`.
 
 Compile C sources that include the UTF-8 headers with `/utf-8` on MSVC.
-Both imported CMake targets pass this option to MSVC C consumers.
+Both imports apply it to all MSVC C files in a consuming target, changing
+both source and execution character sets. For mixed encodings, set
+`QPERIAPT_ABI2_MANUAL_MSVC_CHARSET` to `ON` on that consumer and apply `/utf-8`
+only to sources using the headers, or isolate legacy code in an OBJECT library.
 
 The static library is built against the dynamically linked MSVC runtime.
 Static consumers must compile with `/MD`, represented by CMake's

@@ -18,8 +18,14 @@ CC_wasm32_unknown_unknown=/absolute/path/to/upstream/clang \
   sh artifact/python-run.sh artifact/wasm_sdk_package.py --output target/sdk-wasm-package
 ```
 
-The output directory must be new. The producer uses the locked Rust dependencies,
-wasm-pack 0.15.0, npm 12.1.0, Node >=24, and the cached TypeScript 7.0.2 tool offline. The npm
+The output directory must be new. The POSIX producer uses the locked Rust
+dependencies, wasm-pack 0.15.0 and npm 12.1.0. Use Node 24.15.0 or later on the
+24.x line, or Node >=26. The installed package supports Node >=24.
+
+The offline TypeScript 7.0.2 checks use the user's default npm cache and clear
+inherited npm settings. For a dedicated cache, add `--cache "$cache"` before
+`exec` in the npm command and `--typescript-cache "$cache"` to the Python
+command. Use the same trusted absolute directory for both steps. The npm
 archive has no installation scripts or npm runtime dependencies. It exposes
 owned APIs by default; deliberate plaintext transfer uses the `/expert` subpath.
 See the self-contained [package quickstart](https://github.com/billlza/q-periapt/blob/main/crates/q-periapt-sdk-wasm/PackageREADME.md) and

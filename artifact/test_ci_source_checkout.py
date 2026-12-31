@@ -40,6 +40,24 @@ class SourceCheckoutTests(unittest.TestCase):
                     self.assertNotIn("sparse-checkout:", checkout)
                     self.assertNotIn("filter:", checkout)
                     continue
+                if name == "hqc-draft-candidate":
+                    # The independent workspace only needs its own sources and
+                    # two local crates. The general guard expects a non-cone tree.
+                    options, = checkout.split("        with:\n")[1:]
+                    self.assertEqual(
+                        [line for line in options.splitlines() if not line.lstrip().startswith("#")],
+                        [
+                            "          persist-credentials: false",
+                            "          sparse-checkout: |",
+                            "            .cargo",
+                            "            crates/q-periapt-core",
+                            "            crates/q-periapt-kem",
+                            "            research/hqc-fips207-candidate",
+                        ],
+                    )
+                    self.assertNotIn("ci_source_checkout.sh", body)
+                    self.assertIn(checkout + "      - uses: dtolnay/rust-toolchain@", body)
+                    continue
                 following = {
                     "formal-proof": "name: No admits/sorry in the mechanized proofs (hard gate)",
                     "formal-easycrypt": "name: Verify binding proof assumptions and statements",
